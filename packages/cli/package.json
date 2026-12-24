@@ -1,0 +1,13 @@
+{
+  "name": "@ai-research/cli",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "ai-research": "./src/index.ts"
+  },
+  "dependencies": {
+    "@ai-research/schema": "workspace:*",
+    "hyparquet-writer": "^0.18.12"
+  }
+}

@@ -1,0 +1,92 @@
+- id: wave-0-printing-press
+  wave_number: 0
+  name: "Pre-Industrial Epistemic Shock: Movable-Type Printing Press"
+  core_gpt_technology: "Gutenberg mechanical movable-type printing"
+  installation_start_year: 1450
+  turning_point_year: 1517
+  deployment_end_year: 1660
+  dominant_hegemon: "Fragmented European City-States / Empires"
+  institutional_reforms_required:
+    - "Peer-reviewed scientific societies (Royal Society 1660)"
+    - "Copyright and intellectual property statutes"
+    - "Mass literacy and modern university publishing norms"
+  epistemic_social_disruption_notes: "Collapsed cost of text reproduction by orders of magnitude, triggering ~150 years of information disorder, pamphlet propaganda, and religious wars before modern scientific institutions stabilized."
+
+- id: wave-1-industrial-revolution
+  wave_number: 1
+  name: "1st Kondratiev/Perez Wave: Industrial Revolution"
+  core_gpt_technology: "Mechanized cotton textiles, water power, wrought iron"
+  installation_start_year: 1771
+  turning_point_year: 1793
+  deployment_end_year: 1829
+  dominant_hegemon: "Great Britain"
+  institutional_reforms_required:
+    - "Factory labor laws and urban sanitation"
+    - "Canal and turnpike transport charters"
+  epistemic_social_disruption_notes: "Luddite artisan displacement and decades of stagnant working-class wages ('Engels' Pause') before broad real wage gains emerged."
+
+- id: wave-2-steam-railways
+  wave_number: 2
+  name: "2nd Kondratiev/Perez Wave: Age of Steam and Railways"
+  core_gpt_technology: "Steam engines, iron railways, telegraph"
+  installation_start_year: 1829
+  turning_point_year: 1848
+  deployment_end_year: 1875
+  dominant_hegemon: "British Empire"
+  institutional_reforms_required:
+    - "Limited-liability corporate statutes and railway accounting rules"
+    - "Standardized time zones and national telegraph regulation"
+  epistemic_social_disruption_notes: "Railway Mania crash (1847) and European Revolutions of 1848 preceded the Victorian deployment boom."
+
+- id: wave-3-steel-electricity
+  wave_number: 3
+  name: "3rd Kondratiev/Perez Wave: Age of Steel, Electricity, and Heavy Engineering"
+  core_gpt_technology: "Bessemer steel, AC electrical grids, industrial chemistry"
+  installation_start_year: 1875
+  turning_point_year: 1893
+  deployment_end_year: 1914
+  dominant_hegemon: "Britain / Rising United States & Germany"
+  institutional_reforms_required:
+    - "Antitrust legislation (Sherman Act) and utility rate regulation"
+    - "Corporate R&D laboratories and technical universities"
+  epistemic_social_disruption_notes: "Gilded Age inequality, financial panics, and Great-Power industrial arms race culminating in WWI."
+
+- id: wave-4-oil-mass-production
+  wave_number: 4
+  name: "4th Kondratiev/Perez Wave: Age of Oil, Automobiles, and Mass Production"
+  core_gpt_technology: "Internal combustion, assembly line, petrochemicals, broadcast radio/TV"
+  installation_start_year: 1908
+  turning_point_year: 1929
+  deployment_end_year: 1973
+  dominant_hegemon: "United States"
+  institutional_reforms_required:
+    - "Securities regulation (SEC), deposit insurance, and Bretton Woods"
+    - "Collective bargaining, welfare state, and highway/suburban financing"
+  epistemic_social_disruption_notes: "Roaring Twenties frenzy collapsed into the Great Depression and WWII before delivering the 1945-1973 Golden Age of broad productivity and middle-class demand."
+
+- id: wave-5-ict-microprocessors
+  wave_number: 5
+  name: "5th Kondratiev/Perez Wave: Age of Information and Telecommunications"
+  core_gpt_technology: "Microprocessors (Intel 4004), personal computers, fiber internet, mobile cloud"
+  installation_start_year: 1971
+  turning_point_year: 2000
+  deployment_end_year: 2020
+  dominant_hegemon: "United States"
+  institutional_reforms_required:
+    - "Cold War DARPA/DoD procurement base followed by telecom deregulation"
+    - "Open internet protocols (TCP/IP, HTTP) and digital commerce standards"
+  epistemic_social_disruption_notes: "Dot-Com/Telecom crash (2000-2002) cleared speculative debt while cheap dark fiber enabled cloud/mobile diffusion alongside rising social-media polarization."
+
+- id: wave-6-ai-biotech-energy
+  wave_number: 6
+  name: "6th Kondratiev/Perez Wave (Hypothesized): AI, Autonomy, Biotech, and Clean Energy"
+  core_gpt_technology: "Foundation AI models, autonomous agents, computational biology, grid-scale clean/nuclear energy"
+  installation_start_year: 2017
+  turning_point_year: null
+  deployment_end_year: null
+  dominant_hegemon: "Multipolar (US-China Competition)"
+  institutional_reforms_required:
+    - "Autonomous AI liability, copyright, and privacy frameworks"
+    - "Fiscal tax-base modernization beyond pure labor/payroll taxes"
+    - "Electrical grid permitting and cryptographic content provenance (C2PA)"
+  epistemic_social_disruption_notes: "Active installation frenzy colliding with post-WWII record sovereign debt, aging demographics, bot-majority internet traffic, and Great-Power semiconductor competition."

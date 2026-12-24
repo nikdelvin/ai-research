@@ -1,0 +1,521 @@
+# Tier A1 — Open Model, Eval, Pricing, and R&D Providers (Zero API Key)
+- id: epoch-models
+  name: "Epoch AI — Notable and All AI Models"
+  tier: A1
+  ring: "1A"
+  auth_mode: none
+  format: "CSV"
+  license_spdx: "CC-BY-4.0"
+  endpoint_or_url: "https://epoch.ai/data/notable_ai_models.csv"
+  canonical_targets: ["models_tier2", "compute", "metascience_tfp"]
+  refresh_cadence: weekly
+  caveats: "FLOP estimates carry uncertainty ranges; preserve low/mid/high bounds and academic vs. industry categorization."
+
+- id: epoch-benchmarks
+  name: "Epoch AI — Benchmarks and ECI"
+  tier: A1
+  ring: "1A"
+  auth_mode: none
+  format: "ZIP/CSV/Python"
+  license_spdx: "CC-BY-4.0"
+  endpoint_or_url: "https://epoch.ai/benchmarks/use-this-data"
+  canonical_targets: ["evals", "composites"]
+  refresh_cadence: weekly
+  caveats: "Bayesian MCMC ECI reproduction runs via epoch-research/eci-public in analysis/."
+
+- id: evaleval-eee
+  name: "EvalEval — Every Eval Ever (EEE_datastore)"
+  tier: A1
+  ring: "1A"
+  auth_mode: none
+  format: "JSON/Parquet"
+  license_spdx: "MIT"
+  endpoint_or_url: "https://huggingface.co/datasets/evaleval/EEE_datastore"
+  canonical_targets: ["evals"]
+  refresh_cadence: weekly
+  caveats: "Strict anti-contamination clause: ingest aggregate scores and harness metadata ONLY; never store raw test prompts."
+
+- id: metr-horizon
+  name: "METR — Task Time Horizon, RE-Bench, and Developer RCTs"
+  tier: A1
+  ring: "1A"
+  auth_mode: none
+  format: "DVC/CSV/Python"
+  license_spdx: "MIT"
+  endpoint_or_url: "https://github.com/METR/eval-analysis-public"
+  canonical_targets: ["composites", "evals", "real_world_rcts"]
+  refresh_cadence: monthly
+  caveats: "Pin Time Horizon methodology version (1.0 vs. 1.1+) on every composite observation."
+
+- id: lmarena
+  name: "LMArena (Chatbot Arena) Leaderboard Dataset"
+  tier: A1
+  ring: "1A"
+  auth_mode: none
+  format: "Parquet/CSV"
+  license_spdx: "CC-BY-4.0"
+  endpoint_or_url: "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
+  canonical_targets: ["composites"]
+  refresh_cadence: weekly
+  caveats: "Crowdsourced preference exhibits verbosity/style bias; always capture rating_lower and rating_upper."
+
+- id: swebench
+  name: "SWE-bench Official Leaderboard"
+  tier: A1
+  ring: "1A"
+  auth_mode: none
+  format: "JSON"
+  license_spdx: "MIT"
+  endpoint_or_url: "https://raw.githubusercontent.com/swe-bench/swe-bench.github.io/main/data/leaderboards.json"
+  canonical_targets: ["evals"]
+  refresh_cadence: weekly
+  caveats: "Always record scaffold/agent harness alongside pass rate."
+
+- id: terminal-bench
+  name: "Terminal-Bench Leaderboard"
+  tier: A1
+  ring: "1A"
+  auth_mode: none
+  format: "TS/JSON"
+  license_spdx: "Apache-2.0"
+  endpoint_or_url: "https://github.com/harbor-framework/terminal-bench-website"
+  canonical_targets: ["evals"]
+  refresh_cadence: weekly
+  caveats: "Rankings reside in frontend data.ts; validate parser against schema changes."
+
+- id: arc-prize
+  name: "ARC Prize (ARC-AGI-1 and ARC-AGI-2) Leaderboard"
+  tier: A1
+  ring: "1A"
+  auth_mode: none
+  format: "JSON"
+  license_spdx: "Apache-2.0"
+  endpoint_or_url: "https://arcprize.org/media/data/leaderboard/evaluations.json"
+  canonical_targets: ["evals"]
+  refresh_cadence: weekly
+  caveats: "Publishes cost-per-task alongside score—primary anchor for Compute-Normalized Capability."
+
+- id: osworld
+  name: "OSWorld and OSWorld-Verified Leaderboard"
+  tier: A1
+  ring: "1A"
+  auth_mode: none
+  format: "JSON/CSV"
+  license_spdx: "Apache-2.0"
+  endpoint_or_url: "https://os-world.github.io"
+  canonical_targets: ["evals"]
+  refresh_cadence: monthly
+  caveats: "Strictly separate OSWorld-Verified from earlier raw OSWorld runs."
+
+- id: livebench
+  name: "LiveBench Contamination-Free Leaderboard"
+  tier: A1
+  ring: "1A"
+  auth_mode: none
+  format: "CSV/Web"
+  license_spdx: "Apache-2.0"
+  endpoint_or_url: "https://livebench.ai"
+  canonical_targets: ["evals"]
+  refresh_cadence: monthly
+  caveats: "Rolling monthly question refreshes; pin release date version."
+
+- id: openrouter
+  name: "OpenRouter Public Models API"
+  tier: A1
+  ring: "1A"
+  auth_mode: none
+  format: "JSON API"
+  license_spdx: "Public-API-Terms"
+  endpoint_or_url: "https://openrouter.ai/api/v1/models"
+  canonical_targets: ["models_tier2", "pricing_perf"]
+  refresh_cadence: daily
+  caveats: "Flag '-1' pricing sentinel for dynamic routers; note native provider list prices vs. platform fees."
+
+- id: models-dev
+  name: "Models.dev Open Model Catalog"
+  tier: A1
+  ring: "1A"
+  auth_mode: none
+  format: "JSON/TOML"
+  license_spdx: "MIT"
+  endpoint_or_url: "https://models.dev/catalog.json"
+  canonical_targets: ["models_tier2", "pricing_perf"]
+  refresh_cadence: daily
+  caveats: "Community-maintained TOML registry (anomalyco/models.dev); cross-verify against OpenRouter."
+
+- id: litellm-prices
+  name: "LiteLLM Model Prices and Context Window"
+  tier: A1
+  ring: "1A"
+  auth_mode: none
+  format: "JSON"
+  license_spdx: "MIT"
+  endpoint_or_url: "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json"
+  canonical_targets: ["pricing_perf"]
+  refresh_cadence: weekly
+  caveats: "Git commit history enables deterministic historical pricing backfill."
+
+- id: huggingface-hub
+  name: "Hugging Face Hub API and Open Model Cards"
+  tier: A1
+  ring: "1A"
+  auth_mode: none
+  format: "JSON/Markdown"
+  license_spdx: "Per-Model-SPDX"
+  endpoint_or_url: "https://huggingface.co/api/models"
+  canonical_targets: ["models_tier2", "sources"]
+  refresh_cadence: weekly
+  caveats: "Only mirror full README.md snapshots when model license is on PERMISSIVE_SNAPSHOT_LICENSES."
+
+- id: arxiv-api
+  name: "arXiv Public Metadata API"
+  tier: A1
+  ring: "1A"
+  auth_mode: none
+  format: "Atom XML"
+  license_spdx: "Per-Paper-CC-or-arXiv"
+  endpoint_or_url: "https://export.arxiv.org/api/query"
+  canonical_targets: ["sources"]
+  refresh_cadence: weekly
+  caveats: "Respect <=1 req/3s polite rate limit; verify per-paper CC license before full-text mirroring."
+
+- id: semantic-scholar
+  name: "Semantic Scholar Academic Graph API"
+  tier: A1
+  ring: "1A"
+  auth_mode: free_key_optional
+  format: "JSON API"
+  license_spdx: "ODC-BY-1.0"
+  endpoint_or_url: "https://api.semanticscholar.org/graph/v1"
+  canonical_targets: ["sources"]
+  refresh_cadence: monthly
+  caveats: "Optional free API key stabilizes rate limits for citation velocity queries."
+
+# Tier A2 — Open Corpus, Scholarly Supply, and Bot-Internet Providers
+- id: openalex
+  name: "OpenAlex Open Scholarly Graph API"
+  tier: A2
+  ring: "1B"
+  auth_mode: none
+  format: "JSON API"
+  license_spdx: "CC0-1.0"
+  endpoint_or_url: "https://api.openalex.org/works?group_by=primary_topic.field.id"
+  canonical_targets: ["openalex_field_stats", "field_token_stock"]
+  refresh_cadence: monthly
+  caveats: "CC0 public domain; supports live OA vs. paywalled and license-filtered counts across 26 academic fields."
+
+- id: core-ac-uk
+  name: "CORE (COnnecting REpositories) 16,260 Data Providers & API v3"
+  tier: A2
+  ring: "1B"
+  auth_mode: free_key_optional
+  format: "Next.js SSR JSON + REST API v3"
+  license_spdx: "Open-Access-Metadata"
+  endpoint_or_url: "https://core.ac.uk/data-providers"
+  canonical_targets: ["core_data_providers", "field_token_stock"]
+  refresh_cadence: quarterly
+  caveats: "All 16,260 providers extractable from __NEXT_DATA__; per-provider doc/fulltext stats enriched via GET /v3/data-providers/{id}/stats."
+
+- id: scolary
+  name: "Scolary Scholarly Tools Directory"
+  tier: A2
+  ring: "1B"
+  auth_mode: none
+  format: "Astro Island Serialized JSON"
+  license_spdx: "Public-Directory-Metadata"
+  endpoint_or_url: "https://scolary.com/tools"
+  canonical_targets: ["scolary_tools"]
+  refresh_cadence: quarterly
+  caveats: "Embedded deterministically inside Astro <astro-island props> tuple JSON ([0, val] / [1, arr])."
+
+- id: software-heritage
+  name: "Software Heritage Archive Statistics API"
+  tier: A2
+  ring: "1B"
+  auth_mode: none
+  format: "JSON API"
+  license_spdx: "Open-Archive-Stats"
+  endpoint_or_url: "https://archive.softwareheritage.org/api/1/stat/counters/"
+  canonical_targets: ["training_sources", "field_token_stock"]
+  refresh_cadence: quarterly
+  caveats: "Live global counters of deduplicated source-code content blobs, origins, and revisions."
+
+- id: common-crawl
+  name: "Common Crawl Crawl Statistics"
+  tier: A2
+  ring: "1B"
+  auth_mode: none
+  format: "CSV/JSON"
+  license_spdx: "Public-Stats"
+  endpoint_or_url: "https://commoncrawl.github.io/cc-crawl-statistics/"
+  canonical_targets: ["training_sources", "field_token_stock"]
+  refresh_cadence: monthly
+  caveats: "Tracks monthly crawl volume (~300B+ cumulative pages), TLD, MIME, and language distribution."
+
+- id: data-provenance
+  name: "The Data Provenance Initiative"
+  tier: A2
+  ring: "1B"
+  auth_mode: none
+  format: "JSON/CSV"
+  license_spdx: "MIT"
+  endpoint_or_url: "https://dataprovenance.org"
+  canonical_targets: ["usage_evidence", "training_sources"]
+  refresh_cadence: quarterly
+  caveats: "Audits licensing, consent, and robots.txt attrition across pretraining and fine-tuning corpora."
+
+- id: cloudflare-radar
+  name: "Cloudflare Radar Bot and AI Crawler Telemetry"
+  tier: A2
+  ring: "1B"
+  auth_mode: free_key_optional
+  format: "JSON API"
+  license_spdx: "Cloudflare-Radar-Terms"
+  endpoint_or_url: "https://radar.cloudflare.com"
+  canonical_targets: ["sociology_indicators"]
+  refresh_cadence: monthly
+  caveats: "Measures automated vs. human HTML traffic (~57.5% bots) and AI training crawler share (~18%)."
+
+- id: stack-exchange-de
+  name: "Stack Exchange Data Explorer and Archive"
+  tier: A2
+  ring: "1B"
+  auth_mode: none
+  format: "SQL/XML Dump"
+  license_spdx: "CC-BY-SA-4.0"
+  endpoint_or_url: "https://data.stackexchange.com"
+  canonical_targets: ["sociology_indicators", "training_sources"]
+  refresh_cadence: quarterly
+  caveats: "Primary empirical indicator of post-2022 human technical Q&A influx collapse."
+
+- id: bibliographic-meta
+  name: "Bibliographic Catalog and Archive Public Stats (WorldCat / IA / Anna's Archive)"
+  tier: A2
+  ring: "1B"
+  auth_mode: manual_citation
+  format: "Aggregate Metadata Stats Only"
+  license_spdx: "Public-Facts"
+  endpoint_or_url: "https://archive.org"
+  canonical_targets: ["training_sources", "field_token_stock"]
+  refresh_cadence: quarterly
+  caveats: "Strictly aggregate bibliographic counts only; zero copyrighted payloads or torrent links."
+
+# Tier A3 — Open Infrastructure, Energy, Financial, and Macro Providers (Ring 2)
+- id: epoch-datacenters
+  name: "Epoch AI — Frontier Data Centers"
+  tier: A3
+  ring: "2"
+  auth_mode: none
+  format: "CSV/ZIP"
+  license_spdx: "CC-BY-4.0"
+  endpoint_or_url: "https://epoch.ai/data/data_centers/data_centers.csv"
+  canonical_targets: ["data_centers"]
+  refresh_cadence: monthly
+  caveats: "Satellite-verified MW power, cooling infrastructure, owners, timelines, and estimated CapEx."
+
+- id: epoch-chipsales
+  name: "Epoch AI — AI Chip Sales and Hardware"
+  tier: A3
+  ring: "2"
+  auth_mode: none
+  format: "CSV/ZIP"
+  license_spdx: "CC-BY-4.0"
+  endpoint_or_url: "https://epoch.ai/data"
+  canonical_targets: ["chip_supply"]
+  refresh_cadence: quarterly
+  caveats: "Global H100-equivalents, chip generation mix, power draw, and hardware spend."
+
+- id: sec-edgar-xbrl
+  name: "SEC EDGAR XBRL Company Facts API"
+  tier: A3
+  ring: "2"
+  auth_mode: none
+  format: "JSON API"
+  license_spdx: "Public-Domain"
+  endpoint_or_url: "https://data.sec.gov/api/xbrl/"
+  canonical_targets: ["corporate_financials"]
+  refresh_cadence: quarterly
+  caveats: "Zero API key; requires compliant User-Agent header and <=10 req/s rate limit."
+
+- id: lbnl-queued-up
+  name: "Lawrence Berkeley National Lab — Queued Up Interconnection Data"
+  tier: A3
+  ring: "2"
+  auth_mode: none
+  format: "XLSX/CSV"
+  license_spdx: "Public-Domain"
+  endpoint_or_url: "https://emp.lbl.gov/queues"
+  canonical_targets: ["macro_labor_series"]
+  refresh_cadence: annual
+  caveats: "Authoritative empirical record of US transmission interconnection queue delays."
+
+- id: iea-eia-energy
+  name: "U.S. EIA Open Data and IEA Data Centre Electricity"
+  tier: A3
+  ring: "2"
+  auth_mode: free_key_optional
+  format: "JSON/CSV"
+  license_spdx: "Public-Domain"
+  endpoint_or_url: "https://www.eia.gov/opendata/"
+  canonical_targets: ["macro_labor_series", "data_centers"]
+  refresh_cadence: quarterly
+  caveats: "Regional industrial electricity pricing and national data-center power forecasts."
+
+- id: fred-bls
+  name: "Federal Reserve Economic Data (FRED) and U.S. BLS"
+  tier: A3
+  ring: "2"
+  auth_mode: free_key_optional
+  format: "CSV/JSON"
+  license_spdx: "Public-Domain"
+  endpoint_or_url: "https://fred.stlouisfed.org"
+  canonical_targets: ["macro_labor_series", "equity_valuations"]
+  refresh_cadence: quarterly
+  caveats: "ICT CapEx % GDP, labor share of GDP, white-collar wages, entry-level hiring, real 10Y yields (DFII10), and HY credit spreads (BAMLH0A0HYM2)."
+
+- id: shiller-cape
+  name: "Robert Shiller U.S. Stock Markets and CAPE Dataset (1881-Present)"
+  tier: A3
+  ring: "2"
+  auth_mode: none
+  format: "XLS/CSV"
+  license_spdx: "Academic-Open"
+  endpoint_or_url: "https://shillerdata.com"
+  canonical_targets: ["equity_valuations"]
+  refresh_cadence: monthly
+  caveats: "145+ years of monthly/annual S&P 500 real prices, earnings, dividends, long rates, and CAPE ratios for cross-century valuation cycle comparisons."
+
+# Tier A4 — Open Long-Durée Historical, Geopolitical, Demographic, and Metascience Providers (Ring 3)
+- id: jst-macrohistory
+  name: "Jordà-Schularick-Taylor Macrohistory Database"
+  tier: A4
+  ring: "3"
+  auth_mode: none
+  format: "CSV/XLSX"
+  license_spdx: "Academic-Open"
+  endpoint_or_url: "https://www.macrohistory.net/database/"
+  canonical_targets: ["sovereign_macro"]
+  refresh_cadence: annual
+  caveats: "1870-Present sovereign debt, interest rates, asset returns, and financial crises across 18 countries."
+
+- id: maddison-project
+  name: "Maddison Project Database"
+  tier: A4
+  ring: "3"
+  auth_mode: none
+  format: "XLSX/CSV"
+  license_spdx: "CC-BY-4.0"
+  endpoint_or_url: "https://www.rug.nl/ggdc/historicaldevelopment/maddison/"
+  canonical_targets: ["sovereign_macro", "long_waves"]
+  refresh_cadence: annual
+  caveats: "Multi-century real GDP per capita PPP anchor across historical industrial waves."
+
+- id: imf-global-debt
+  name: "IMF Global Debt Database and WEO"
+  tier: A4
+  ring: "3"
+  auth_mode: none
+  format: "JSON/CSV"
+  license_spdx: "IMF-Open-Data"
+  endpoint_or_url: "https://www.imf.org/external/datamapper/datasets/GDD"
+  canonical_targets: ["sovereign_macro"]
+  refresh_cadence: annual
+  caveats: "Tracks post-1950 public and private debt-to-GDP trajectories."
+
+- id: un-wpp
+  name: "UN World Population Prospects"
+  tier: A4
+  ring: "3"
+  auth_mode: none
+  format: "CSV/API"
+  license_spdx: "CC-BY-3.0-IGO"
+  endpoint_or_url: "https://population.un.org/wpp/"
+  canonical_targets: ["demographics_fiscal"]
+  refresh_cadence: annual
+  caveats: "Working-age shares and old-age dependency projections (1950-2100)."
+
+- id: oecd-revenue
+  name: "OECD Global Revenue Statistics"
+  tier: A4
+  ring: "3"
+  auth_mode: none
+  format: "JSON/CSV"
+  license_spdx: "OECD-Open"
+  endpoint_or_url: "https://data.oecd.org"
+  canonical_targets: ["demographics_fiscal"]
+  refresh_cadence: annual
+  caveats: "Quantifies government fiscal reliance on personal income and payroll taxes (60-75% OECD share)."
+
+- id: sipri-milex
+  name: "SIPRI Military Expenditure Database"
+  tier: A4
+  ring: "3"
+  auth_mode: none
+  format: "XLSX/CSV"
+  license_spdx: "Open-Attribution"
+  endpoint_or_url: "https://www.sipri.org/databases/milex"
+  canonical_targets: ["defense_budgets"]
+  refresh_cadence: annual
+  caveats: "Global defense spending since 1949; primary anchor for Sovereign Defense Floor ratios."
+
+- id: penn-world-table
+  name: "Penn World Table (PWT)"
+  tier: A4
+  ring: "3"
+  auth_mode: none
+  format: "XLSX/CSV"
+  license_spdx: "CC-BY-4.0"
+  endpoint_or_url: "https://www.rug.nl/ggdc/productivity/pwt/"
+  canonical_targets: ["metascience_tfp"]
+  refresh_cadence: annual
+  caveats: "Macroeconomic Total Factor Productivity (TFP) ground truth for testing AI Solow Paradox 2.0."
+
+- id: usgs-minerals
+  name: "USGS Mineral Commodity Summaries"
+  tier: A4
+  ring: "3"
+  auth_mode: none
+  format: "CSV/PDF"
+  license_spdx: "Public-Domain"
+  endpoint_or_url: "https://www.usgs.gov/centers/national-minerals-information-center"
+  canonical_targets: ["supply_chokepoints"]
+  refresh_cadence: annual
+  caveats: "Global concentration and production shares for copper, gallium, germanium, and semiconductor inputs."
+
+# Tier B — Optional .env-Gated Enriched Providers
+- id: artificial-analysis
+  name: "Artificial Analysis API v2"
+  tier: B
+  ring: "1A"
+  auth_mode: env_key_required
+  format: "JSON API"
+  license_spdx: "AA-API-Attribution"
+  endpoint_or_url: "https://artificialanalysis.ai/api/v2/language/models/free"
+  canonical_targets: ["composites", "pricing_perf"]
+  refresh_cadence: weekly
+  caveats: "Optional x-api-key; always pin intelligence_index_version major version (e.g. v5.1)."
+
+# Tier D — Independent Forecasting and Bot Security Benchmarks
+- id: metaculus
+  name: "Metaculus Calibrated Forecasting Platform"
+  tier: D
+  ring: "4"
+  auth_mode: free_key_optional
+  format: "JSON API"
+  license_spdx: "Public-Forecast-Attribution"
+  endpoint_or_url: "https://www.metaculus.com/api2/"
+  canonical_targets: ["forecasts"]
+  refresh_cadence: monthly
+  caveats: "External community calibration baseline scored alongside lab and ai-research forecasts."
+
+- id: imperva-bad-bot
+  name: "Imperva (Thales) Annual Bad Bot Report"
+  tier: D
+  ring: "3"
+  auth_mode: manual_citation
+  format: "Annual Report"
+  license_spdx: "Report-Attribution"
+  endpoint_or_url: "https://www.imperva.com/resources/resource-library/reports/bad-bot-report/"
+  canonical_targets: ["sociology_indicators"]
+  refresh_cadence: annual
+  caveats: "Longitudinal global automated vs. human internet traffic benchmark (51% -> 53% bots)."

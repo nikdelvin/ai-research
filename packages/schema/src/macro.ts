@@ -1,0 +1,185 @@
+import { z } from 'zod'
+import { CountryIso2Schema, IsoDateSchema, SlugIdSchema } from './common.ts'
+
+export const DataCenterFacilitySchema = z.object({
+  facility_id: SlugIdSchema,
+  name: z.string().min(1),
+  owner_org_id: SlugIdSchema,
+  operator_org_id: SlugIdSchema.nullable().default(null),
+  country_iso2: CountryIso2Schema,
+  region_state: z.string().min(1),
+  status: z.enum(['operational', 'under_construction', 'permitted', 'announced', 'delayed_or_cancelled']),
+  power_capacity_mw: z.number().positive().nullable().default(null),
+  h100_equivalents_est: z.number().nonnegative().nullable().default(null),
+  capex_usd_b: z.number().nonnegative().nullable().default(null),
+  power_source_mix: z.array(z.enum(['grid', 'natural_gas', 'nuclear_ppa', 'nuclear_smr', 'renewables'])).default([]),
+  water_usage_m_gal_yr: z.number().nonnegative().nullable().default(null),
+  announced_date: IsoDateSchema.nullable().default(null),
+  target_online_date: IsoDateSchema.nullable().default(null),
+  actual_online_date: IsoDateSchema.nullable().default(null),
+  grid_queue_wait_years: z.number().nonnegative().nullable().default(null),
+  zoning_friction_flag: z.boolean().default(false),
+  source_id: SlugIdSchema
+})
+
+export const GlobalComputeSupplySchema = z.object({
+  record_id: SlugIdSchema,
+  period_quarter: z.string().regex(/^\d{4}-Q[1-4]$/, 'Must be YYYY-Q1..Q4'),
+  vendor_org_id: SlugIdSchema,
+  chip_generation: z.string().min(1),
+  shipped_units_est: z.number().int().nonnegative().nullable().default(null),
+  cumulative_h100_eq_millions: z.number().nonnegative().nullable().default(null),
+  estimated_power_gw: z.number().nonnegative().nullable().default(null),
+  implied_hardware_capex_usd_b: z.number().nonnegative().nullable().default(null),
+  foundry_bottleneck_notes: z.string().nullable().default(null),
+  source_id: SlugIdSchema
+})
+
+export const CorporateFinancialSnapshotSchema = z.object({
+  snapshot_id: SlugIdSchema,
+  org_id: SlugIdSchema,
+  sec_cik: z
+    .string()
+    .regex(/^\d{10}$/)
+    .nullable()
+    .default(null),
+  fiscal_period: z.string().min(4),
+  filing_type: z.enum(['10-K', '10-Q', 'private_disclosed']),
+  capex_usd_b: z.number().nonnegative().nullable().default(null),
+  total_debt_usd_b: z.number().nonnegative().nullable().default(null),
+  off_balance_sheet_leases_spv_usd_b: z.number().nonnegative().nullable().default(null),
+  depreciation_amortization_usd_b: z.number().nonnegative().nullable().default(null),
+  gpu_useful_life_years_accounting: z.number().positive().nullable().default(null),
+  free_cash_flow_usd_b: z.number().nullable().default(null),
+  total_revenue_usd_b: z.number().nonnegative().nullable().default(null),
+  ai_attributed_revenue_usd_b: z.number().nonnegative().nullable().default(null),
+  vendor_financing_exposure_usd_b: z.number().nonnegative().nullable().default(null),
+  top_customers_count_disclosed: z.number().int().nonnegative().nullable().default(null),
+  top_customers_revenue_share_pct: z.number().min(0).max(100).nullable().default(null),
+  custom_asic_substitution_share_pct: z.number().min(0).max(100).nullable().default(null),
+  source_id: SlugIdSchema
+})
+
+export const PolicySocialEventSchema = z.object({
+  event_id: SlugIdSchema,
+  date: IsoDateSchema,
+  country_iso2: CountryIso2Schema,
+  jurisdiction: z.string().min(1),
+  category: z.enum([
+    'zoning_moratorium',
+    'grid_tariff_ruling',
+    'community_opposition',
+    'energy_ppa_deal',
+    'sovereign_subsidy',
+    'export_control',
+    'copyright_ruling',
+    'labor_agreement',
+    'liability_law'
+  ]),
+  impact_direction: z.enum(['accelerating', 'constraining', 'mixed']),
+  summary: z.string().min(1),
+  linked_facility_ids: z.array(SlugIdSchema).default([]),
+  source_id: SlugIdSchema
+})
+
+export const HistoricalTechBubbleSchema = z.object({
+  id: SlugIdSchema,
+  name: z.string().min(1),
+  era_start_year: z.number().int().min(1600).max(2050),
+  peak_year: z.number().int().min(1600).max(2050).nullable().default(null),
+  trough_year: z.number().int().min(1600).max(2050).nullable().default(null),
+  peak_capex_pct_gdp_low: z.number().nonnegative().nullable().default(null),
+  peak_capex_pct_gdp_high: z.number().nonnegative().nullable().default(null),
+  asset_useful_life_years: z.number().positive().nullable().default(null),
+  buildout_to_productivity_lag_years: z.number().nonnegative().nullable().default(null),
+  equity_drawdown_pct: z.number().min(0).max(100).nullable().default(null),
+  debt_default_severity: z.enum(['low', 'moderate', 'severe', 'ongoing']),
+  investor_patience_quarters: z.number().int().positive().nullable().default(null),
+  red_flags_present: z.array(z.string().min(1)).min(1),
+  post_crash_infra_survival_notes: z.string().min(1)
+})
+
+export const MacroEconomicSeriesSchema = z.object({
+  obs_id: SlugIdSchema,
+  series_id: z.string().min(1),
+  provider_id: SlugIdSchema,
+  country_iso2: CountryIso2Schema,
+  metric_name: z.enum([
+    'ict_capex_pct_gdp',
+    'labor_share_gdp',
+    'entry_level_hiring_share',
+    'industrial_electricity_price',
+    'white_collar_wage_index',
+    'grid_interconnection_queue_years',
+    'hy_credit_spread_bps',
+    'real_10y_yield_pct'
+  ]),
+  period: z.string().min(4),
+  value: z.number(),
+  unit: z.string().min(1),
+  source_id: SlugIdSchema
+})
+
+export const EquityMarketSnapshotSchema = z.object({
+  snapshot_id: SlugIdSchema,
+  entity_scope: z.enum(['public_company', 'market_index', 'private_lab']),
+  org_id: SlugIdSchema.nullable().default(null),
+  ticker_or_index: z.string().min(1),
+  period: z.string().min(4),
+  market_cap_or_valuation_usd_b: z.number().nonnegative().nullable().default(null),
+  forward_pe: z.number().positive().nullable().default(null),
+  ev_to_ebitda: z.number().positive().nullable().default(null),
+  price_to_sales_or_arr: z.number().positive().nullable().default(null),
+  shiller_cape: z.number().positive().nullable().default(null),
+  index_top10_concentration_pct: z.number().min(0).max(100).nullable().default(null),
+  hy_credit_spread_bps: z.number().nonnegative().nullable().default(null),
+  real_10y_yield_pct: z.number().nullable().default(null),
+  capex_guidance_direction: z.enum(['raised', 'maintained', 'cut', 'not_applicable']).default('not_applicable'),
+  post_earnings_reaction_pct: z.number().nullable().default(null),
+  share_buybacks_usd_b: z.number().nonnegative().nullable().default(null),
+  notes: z.string().nullable().default(null),
+  source_id: SlugIdSchema
+})
+
+export const StructuredFinancingDealSchema = z.object({
+  deal_id: SlugIdSchema,
+  deal_name: z.string().min(1),
+  deal_type: z.enum([
+    'off_balance_sheet_spv',
+    'circular_equity_compute_loop',
+    'vendor_lease_backstop',
+    'gpu_collateralized_debt',
+    'depreciation_life_extension'
+  ]),
+  sponsor_org_id: SlugIdSchema,
+  counterparty_orgs: z.array(z.string().min(1)).min(1),
+  spv_or_vehicle_name: z.string().nullable().default(null),
+  announced_date: IsoDateSchema,
+  principal_or_commitment_usd_b: z.number().nonnegative(),
+  sponsor_equity_share_pct: z.number().min(0).max(100).nullable().default(null),
+  gaap_accounting_mechanism: z
+    .array(
+      z.enum([
+        'ASC_810_VIE_non_consolidation',
+        'ASC_842_short_operating_lease',
+        'ASC_606_equity_cloud_commit',
+        'residual_value_guarantee',
+        'useful_life_extension',
+        'non_recourse_gpu_debt'
+      ])
+    )
+    .min(1),
+  on_balance_sheet_recognized_usd_b: z.number().nonnegative().nullable().default(null),
+  off_balance_sheet_contingent_usd_b: z.number().nonnegative().nullable().default(null),
+  economic_risk_holder_notes: z.string().min(10),
+  source_id: SlugIdSchema
+})
+
+export type DataCenterFacility = z.infer<typeof DataCenterFacilitySchema>
+export type GlobalComputeSupply = z.infer<typeof GlobalComputeSupplySchema>
+export type CorporateFinancialSnapshot = z.infer<typeof CorporateFinancialSnapshotSchema>
+export type PolicySocialEvent = z.infer<typeof PolicySocialEventSchema>
+export type HistoricalTechBubble = z.infer<typeof HistoricalTechBubbleSchema>
+export type MacroEconomicSeries = z.infer<typeof MacroEconomicSeriesSchema>
+export type EquityMarketSnapshot = z.infer<typeof EquityMarketSnapshotSchema>
+export type StructuredFinancingDeal = z.infer<typeof StructuredFinancingDealSchema>

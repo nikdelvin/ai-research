@@ -1,0 +1,483 @@
+- id: google-deepmind/transformer-2017
+  family_id: transformer
+  org_id: google-deepmind
+  era_id: epoch-0-foundations
+  tier: 1
+  name: "Transformer (Vaswani et al.)"
+  release_date: "2017-06-12"
+  parent_model_id: null
+  modality_class: llm_text
+  input_modalities: [text]
+  output_modalities: [text]
+  openness_level: L4_fully_open_science
+  license_spdx: "Apache-2.0"
+  params_total_b: 0.213
+  params_active_b: 0.213
+  context_window_tokens: 512
+  effective_context_95pct: null
+  post_training_tags: [pretrain_base]
+  consumer_hw_runnable_date: "2017-06-12"
+  primary_source_ids: []
+  summary: "Foundational self-attention sequence-to-sequence architecture replacing recurrence."
+
+- id: google-deepmind/bert-large
+  family_id: bert
+  org_id: google-deepmind
+  era_id: epoch-0-foundations
+  tier: 1
+  name: "BERT-Large"
+  release_date: "2018-10-11"
+  parent_model_id: google-deepmind/transformer-2017
+  modality_class: llm_text
+  input_modalities: [text]
+  output_modalities: [embeddings]
+  openness_level: L4_fully_open_science
+  license_spdx: "Apache-2.0"
+  params_total_b: 0.34
+  params_active_b: 0.34
+  context_window_tokens: 512
+  effective_context_95pct: null
+  post_training_tags: [pretrain_base]
+  consumer_hw_runnable_date: "2018-10-11"
+  primary_source_ids: []
+  summary: "Bidirectional masked language modeling establishing pre-train/fine-tune dominance across NLP."
+
+- id: openai/gpt-2-xl
+  family_id: gpt
+  org_id: openai
+  era_id: epoch-0-foundations
+  tier: 1
+  name: "GPT-2 XL (1.5B)"
+  release_date: "2019-11-05"
+  parent_model_id: google-deepmind/transformer-2017
+  modality_class: llm_text
+  input_modalities: [text]
+  output_modalities: [text]
+  openness_level: L2_open_weights_permissive
+  license_spdx: "MIT"
+  params_total_b: 1.5
+  params_active_b: 1.5
+  context_window_tokens: 1024
+  effective_context_95pct: null
+  post_training_tags: [pretrain_base]
+  consumer_hw_runnable_date: "2019-11-05"
+  primary_source_ids: []
+  summary: "Demonstrated zero-shot multitasking from unsupervised decoder-only web pre-training."
+
+- id: openai/gpt-3-175b
+  family_id: gpt
+  org_id: openai
+  era_id: epoch-1-scaling-laws
+  tier: 1
+  name: "GPT-3 (175B)"
+  release_date: "2020-05-28"
+  parent_model_id: openai/gpt-2-xl
+  modality_class: llm_text
+  input_modalities: [text]
+  output_modalities: [text]
+  openness_level: L0_closed_api
+  license_spdx: "Proprietary"
+  params_total_b: 175
+  params_active_b: 175
+  context_window_tokens: 2048
+  effective_context_95pct: null
+  post_training_tags: [pretrain_base]
+  consumer_hw_runnable_date: null
+  primary_source_ids: []
+  summary: "Catalyzed the scaling-laws era, demonstrating emergent in-context few-shot learning at 175B parameters."
+
+- id: google-deepmind/chinchilla-70b
+  family_id: chinchilla
+  org_id: google-deepmind
+  era_id: epoch-1-scaling-laws
+  tier: 1
+  name: "Chinchilla (70B)"
+  release_date: "2022-03-29"
+  parent_model_id: google-deepmind/transformer-2017
+  modality_class: llm_text
+  input_modalities: [text]
+  output_modalities: [text]
+  openness_level: L0_closed_api
+  license_spdx: "Proprietary"
+  params_total_b: 70
+  params_active_b: 70
+  context_window_tokens: 2048
+  effective_context_95pct: null
+  post_training_tags: [pretrain_base]
+  consumer_hw_runnable_date: null
+  primary_source_ids: []
+  summary: "Established compute-optimal token-to-parameter scaling (~20 tokens/param), triggering the Wave 1 data-collection race."
+
+- id: openai/gpt-3.5-turbo
+  family_id: gpt
+  org_id: openai
+  era_id: epoch-2-rlhf-chat
+  tier: 1
+  name: "ChatGPT / GPT-3.5 Turbo"
+  release_date: "2022-11-30"
+  parent_model_id: openai/gpt-3-175b
+  modality_class: llm_text
+  input_modalities: [text, code]
+  output_modalities: [text, code]
+  openness_level: L0_closed_api
+  license_spdx: "Proprietary"
+  params_total_b: null
+  params_active_b: null
+  context_window_tokens: 4096
+  effective_context_95pct: null
+  post_training_tags: [sft, rlhf]
+  consumer_hw_runnable_date: null
+  primary_source_ids: []
+  summary: "RLHF conversational alignment breakthrough triggering mass global adoption and the post-Nov-2022 web slop boundary."
+
+- id: meta-ai/llama-1-65b
+  family_id: llama
+  org_id: meta-ai
+  era_id: epoch-2-rlhf-chat
+  tier: 1
+  name: "LLaMA-1 (65B)"
+  release_date: "2023-02-24"
+  parent_model_id: google-deepmind/chinchilla-70b
+  modality_class: llm_text
+  input_modalities: [text, code]
+  output_modalities: [text, code]
+  openness_level: L1_open_weights_restricted
+  license_spdx: "Non-Commercial-Research"
+  params_total_b: 65.2
+  params_active_b: 65.2
+  context_window_tokens: 2048
+  effective_context_95pct: null
+  post_training_tags: [pretrain_base]
+  consumer_hw_runnable_date: "2023-03-10"
+  primary_source_ids: []
+  summary: "Over-trained open-weight foundation sparking the local quantization and open-source LLM ecosystem."
+
+- id: openai/gpt-4-0314
+  family_id: gpt
+  org_id: openai
+  era_id: epoch-2-rlhf-chat
+  tier: 1
+  name: "GPT-4 (March 2023)"
+  release_date: "2023-03-14"
+  parent_model_id: openai/gpt-3.5-turbo
+  modality_class: omni_multimodal
+  input_modalities: [text, code, image]
+  output_modalities: [text, code]
+  openness_level: L0_closed_api
+  license_spdx: "Proprietary"
+  params_total_b: null
+  params_active_b: null
+  context_window_tokens: 32768
+  effective_context_95pct: null
+  post_training_tags: [sft, rlhf]
+  consumer_hw_runnable_date: null
+  primary_source_ids: []
+  summary: "Epoch 2 frontier anchor setting the baseline for Cost-for-Constant-Capability deflation tracking."
+
+- id: eleutherai/pythia-12b
+  family_id: pythia
+  org_id: eleutherai
+  era_id: epoch-2-rlhf-chat
+  tier: 1
+  name: "Pythia-12B"
+  release_date: "2023-04-03"
+  parent_model_id: google-deepmind/transformer-2017
+  modality_class: llm_text
+  input_modalities: [text, code]
+  output_modalities: [text, code]
+  openness_level: L4_fully_open_science
+  license_spdx: "Apache-2.0"
+  params_total_b: 12
+  params_active_b: 12
+  context_window_tokens: 2048
+  effective_context_95pct: null
+  post_training_tags: [pretrain_base]
+  consumer_hw_runnable_date: "2023-04-03"
+  primary_source_ids: []
+  summary: "Fully open-science scaling suite with 154 intermediate checkpoints trained on The Pile."
+
+- id: mistral-ai/mixtral-8x7b
+  family_id: mistral
+  org_id: mistral-ai
+  era_id: epoch-2-rlhf-chat
+  tier: 1
+  name: "Mixtral 8x7B"
+  release_date: "2023-12-11"
+  parent_model_id: meta-ai/llama-1-65b
+  modality_class: llm_text
+  input_modalities: [text, code]
+  output_modalities: [text, code]
+  openness_level: L2_open_weights_permissive
+  license_spdx: "Apache-2.0"
+  params_total_b: 46.7
+  params_active_b: 12.9
+  context_window_tokens: 32768
+  effective_context_95pct: null
+  post_training_tags: [sft, dpo]
+  consumer_hw_runnable_date: "2023-12-12"
+  primary_source_ids: []
+  summary: "Popularized permissive Apache-2.0 sparse Mixture-of-Experts inference efficiency."
+
+- id: allenai/olmo-7b
+  family_id: olmo
+  org_id: allenai
+  era_id: epoch-3-omni-open-convergence
+  tier: 1
+  name: "OLMo-7B"
+  release_date: "2024-02-01"
+  parent_model_id: eleutherai/pythia-12b
+  modality_class: llm_text
+  input_modalities: [text, code]
+  output_modalities: [text, code]
+  openness_level: L4_fully_open_science
+  license_spdx: "Apache-2.0"
+  params_total_b: 7
+  params_active_b: 7
+  context_window_tokens: 2048
+  effective_context_95pct: null
+  post_training_tags: [pretrain_base, sft, dpo]
+  consumer_hw_runnable_date: "2024-02-01"
+  primary_source_ids: []
+  summary: "Gold-standard L4 open-science LLM trained on Dolma with full training data, code, and logs released."
+
+- id: google-deepmind/gemini-1.5-pro
+  family_id: gemini
+  org_id: google-deepmind
+  era_id: epoch-3-omni-open-convergence
+  tier: 1
+  name: "Gemini 1.5 Pro"
+  release_date: "2024-02-15"
+  parent_model_id: google-deepmind/transformer-2017
+  modality_class: omni_multimodal
+  input_modalities: [text, code, image, audio, video]
+  output_modalities: [text, code]
+  openness_level: L0_closed_api
+  license_spdx: "Proprietary"
+  params_total_b: null
+  params_active_b: null
+  context_window_tokens: 2000000
+  effective_context_95pct: null
+  post_training_tags: [sft, rlhf]
+  consumer_hw_runnable_date: null
+  primary_source_ids: []
+  summary: "Introduced native 1M-2M token multimodal video/audio/code long-context processing."
+
+- id: openai/gpt-4o-2024-05
+  family_id: gpt
+  org_id: openai
+  era_id: epoch-3-omni-open-convergence
+  tier: 1
+  name: "GPT-4o (May 2024)"
+  release_date: "2024-05-13"
+  parent_model_id: openai/gpt-4-0314
+  modality_class: omni_multimodal
+  input_modalities: [text, code, image, audio, video]
+  output_modalities: [text, code, audio, image]
+  openness_level: L0_closed_api
+  license_spdx: "Proprietary"
+  params_total_b: null
+  params_active_b: null
+  context_window_tokens: 128000
+  effective_context_95pct: null
+  post_training_tags: [sft, rlhf]
+  consumer_hw_runnable_date: null
+  primary_source_ids: []
+  summary: "End-to-end native omni-modal model slashing GPT-4-class inference cost and latency."
+
+- id: anthropic/claude-3.5-sonnet-2024-06
+  family_id: claude
+  org_id: anthropic
+  era_id: epoch-3-omni-open-convergence
+  tier: 1
+  name: "Claude 3.5 Sonnet"
+  release_date: "2024-06-20"
+  parent_model_id: null
+  modality_class: llm_code
+  input_modalities: [text, code, image, gui_screen]
+  output_modalities: [text, code]
+  openness_level: L0_closed_api
+  license_spdx: "Proprietary"
+  params_total_b: null
+  params_active_b: null
+  context_window_tokens: 200000
+  effective_context_95pct: null
+  post_training_tags: [sft, rlhf, computer_use]
+  consumer_hw_runnable_date: null
+  primary_source_ids: []
+  summary: "Breakthrough in autonomous software engineering (SWE-bench) and Anthropic's first Computer Use beta (Oct 2024 update)."
+
+- id: meta-ai/llama-3.1-405b
+  family_id: llama
+  org_id: meta-ai
+  era_id: epoch-3-omni-open-convergence
+  tier: 1
+  name: "Llama 3.1 405B"
+  release_date: "2024-07-23"
+  parent_model_id: meta-ai/llama-1-65b
+  modality_class: llm_text
+  input_modalities: [text, code]
+  output_modalities: [text, code]
+  openness_level: L1_open_weights_restricted
+  license_spdx: "Llama-3.1-Community"
+  params_total_b: 405
+  params_active_b: 405
+  context_window_tokens: 128000
+  effective_context_95pct: null
+  post_training_tags: [sft, dpo]
+  consumer_hw_runnable_date: null
+  primary_source_ids: []
+  summary: "First frontier-scale 405B open-weight dense model trained on ~15T tokens."
+
+- id: openai/o1-preview
+  family_id: openai-o
+  org_id: openai
+  era_id: epoch-4-rlvr-agents-computer-use
+  tier: 1
+  name: "OpenAI o1"
+  release_date: "2024-09-12"
+  parent_model_id: openai/gpt-4o-2024-05
+  modality_class: llm_reasoning
+  input_modalities: [text, code, image]
+  output_modalities: [text, code]
+  openness_level: L0_closed_api
+  license_spdx: "Proprietary"
+  params_total_b: null
+  params_active_b: null
+  context_window_tokens: 128000
+  effective_context_95pct: null
+  post_training_tags: [rlvr_grpo, ttc]
+  consumer_hw_runnable_date: null
+  primary_source_ids: []
+  summary: "Initiated Epoch 4: large-scale RL reasoning and test-time compute scaling across math, coding, and science."
+
+- id: alibaba-qwen/qwen-2.5-72b
+  family_id: qwen
+  org_id: alibaba-qwen
+  era_id: epoch-3-omni-open-convergence
+  tier: 1
+  name: "Qwen 2.5 72B"
+  release_date: "2024-09-19"
+  parent_model_id: null
+  modality_class: llm_code
+  input_modalities: [text, code]
+  output_modalities: [text, code]
+  openness_level: L1_open_weights_restricted
+  license_spdx: "Qwen-License"
+  params_total_b: 72.7
+  params_active_b: 72.7
+  context_window_tokens: 131072
+  effective_context_95pct: null
+  post_training_tags: [sft, dpo]
+  consumer_hw_runnable_date: "2024-09-20"
+  primary_source_ids: []
+  summary: "Trained on 18T tokens, establishing high-efficiency open-weight leadership in coding and mathematics."
+
+- id: deepseek/deepseek-v3
+  family_id: deepseek-v
+  org_id: deepseek
+  era_id: epoch-3-omni-open-convergence
+  tier: 1
+  name: "DeepSeek-V3 (671B / 37B Active)"
+  release_date: "2024-12-26"
+  parent_model_id: null
+  modality_class: llm_text
+  input_modalities: [text, code]
+  output_modalities: [text, code]
+  openness_level: L2_open_weights_permissive
+  license_spdx: "MIT"
+  params_total_b: 671
+  params_active_b: 37
+  context_window_tokens: 128000
+  effective_context_95pct: null
+  post_training_tags: [sft, rlvr_grpo]
+  consumer_hw_runnable_date: null
+  primary_source_ids: []
+  summary: "Fine-grained MoE with Multi-Head Latent Attention (MLA) and FP8 training, demonstrating dramatic algorithmic compute efficiency."
+
+- id: deepseek/deepseek-r1
+  family_id: deepseek-r
+  org_id: deepseek
+  era_id: epoch-4-rlvr-agents-computer-use
+  tier: 1
+  name: "DeepSeek-R1"
+  release_date: "2025-01-20"
+  parent_model_id: deepseek/deepseek-v3
+  modality_class: llm_reasoning
+  input_modalities: [text, code]
+  output_modalities: [text, code]
+  openness_level: L2_open_weights_permissive
+  license_spdx: "MIT"
+  params_total_b: 671
+  params_active_b: 37
+  context_window_tokens: 128000
+  effective_context_95pct: null
+  post_training_tags: [rlvr_grpo, ttc]
+  consumer_hw_runnable_date: "2025-01-25"
+  primary_source_ids: []
+  summary: "MIT-licensed open-weight RLVR/GRPO reasoning breakthrough matching closed frontier reasoning and triggering global API price compression."
+
+- id: openai/o3
+  family_id: openai-o
+  org_id: openai
+  era_id: epoch-4-rlvr-agents-computer-use
+  tier: 1
+  name: "OpenAI o3"
+  release_date: "2025-04-16"
+  parent_model_id: openai/o1-preview
+  modality_class: llm_reasoning
+  input_modalities: [text, code, image]
+  output_modalities: [text, code]
+  openness_level: L0_closed_api
+  license_spdx: "Proprietary"
+  params_total_b: null
+  params_active_b: null
+  context_window_tokens: 200000
+  effective_context_95pct: null
+  post_training_tags: [rlvr_grpo, ttc]
+  consumer_hw_runnable_date: null
+  primary_source_ids: []
+  summary: "Agentic tool-integrated reasoning model highlighting test-time compute scaling on ARC-AGI-1, FrontierMath, and SWE-bench."
+
+- id: anthropic/claude-4-sonnet
+  family_id: claude
+  org_id: anthropic
+  era_id: epoch-4-rlvr-agents-computer-use
+  tier: 1
+  name: "Claude 4 (Sonnet / Opus Family)"
+  release_date: "2025-05-22"
+  parent_model_id: anthropic/claude-3.5-sonnet-2024-06
+  modality_class: computer_use_agent
+  input_modalities: [text, code, image, gui_screen]
+  output_modalities: [text, code]
+  openness_level: L0_closed_api
+  license_spdx: "Proprietary"
+  params_total_b: null
+  params_active_b: null
+  context_window_tokens: 200000
+  effective_context_95pct: null
+  post_training_tags: [sft, rlhf, rlvr_grpo, ttc, computer_use]
+  consumer_hw_runnable_date: null
+  primary_source_ids: []
+  summary: "Hybrid extended-thinking coding and computer-use agent architecture driving long-horizon SWE workflows."
+
+- id: openai/gpt-6.1-skydive
+  family_id: gpt
+  org_id: openai
+  era_id: epoch-4-rlvr-agents-computer-use
+  tier: 1
+  name: "GPT-6.1 Terra / Skydive Desktop Computer Use"
+  release_date: "2026-12-01"
+  parent_model_id: openai/o3
+  modality_class: computer_use_agent
+  input_modalities: [text, code, image, audio, video, gui_screen]
+  output_modalities: [text, code, audio]
+  openness_level: L0_closed_api
+  license_spdx: "Proprietary"
+  params_total_b: null
+  params_active_b: null
+  context_window_tokens: null
+  effective_context_95pct: null
+  post_training_tags: [rlvr_grpo, ttc, computer_use]
+  consumer_hw_runnable_date: null
+  primary_source_ids: []
+  summary: "Wave 3 desktop agent paradigm: live screen video + real-time audio + direct OS cursor execution and human-in-the-loop takeover inside ChatGPT desktop."

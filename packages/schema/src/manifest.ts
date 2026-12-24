@@ -1,0 +1,699 @@
+import { mkdirSync, writeFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { z } from 'zod'
+import {
+  ClaimAuditRecordSchema,
+  ForecastEntrySchema,
+  PrismaScreeningLogSchema,
+  ProgressBlockerSchema,
+  RegimeHypothesisSchema,
+  SecurityThreatAuditSchema
+} from './audits.ts'
+import {
+  CompositeIndexPointSchema,
+  DataProviderSchema,
+  EntityAliasSchema,
+  EraSchema,
+  EvalBenchmarkSchema,
+  EvalObservationSchema,
+  MilestoneEventSchema,
+  ModelFamilySchema,
+  ModelReleaseSchema,
+  OrganizationSchema,
+  PricingPerformancePointSchema,
+  PrimarySourceSchema,
+  RealWorldImpactStudySchema,
+  TrainingComputeRecordSchema
+} from './core.ts'
+import {
+  FieldTokenStockObservationSchema,
+  OpenCorpusMixSchema,
+  OpenCorpusSchema,
+  ScientificFieldSchema,
+  SubProviderRecordSchema,
+  TrainingDataSourceSchema,
+  TrainingUsageEvidenceSchema
+} from './corpora.ts'
+import {
+  DefenseGeopoliticsRecordSchema,
+  DemographicTaxProfileSchema,
+  LongWaveCycleSchema,
+  MetascienceTfpSeriesSchema,
+  SociologyIndicatorSchema,
+  SovereignMacroFiscalSchema,
+  SupplyChainChokepointSchema
+} from './history.ts'
+import {
+  CorporateFinancialSnapshotSchema,
+  DataCenterFacilitySchema,
+  EquityMarketSnapshotSchema,
+  GlobalComputeSupplySchema,
+  HistoricalTechBubbleSchema,
+  MacroEconomicSeriesSchema,
+  PolicySocialEventSchema,
+  StructuredFinancingDealSchema
+} from './macro.ts'
+
+export type DatasetTableName =
+  | 'eras'
+  | 'orgs'
+  | 'providers'
+  | 'fields'
+  | 'blockers'
+  | 'regimes'
+  | 'benchmarks'
+  | 'families'
+  | 'models'
+  | 'models_tier2'
+  | 'aliases'
+  | 'sources'
+  | 'evals'
+  | 'composites'
+  | 'pricing_perf'
+  | 'compute'
+  | 'milestones'
+  | 'real_world_rcts'
+  | 'training_sources'
+  | 'open_corpora'
+  | 'open_corpus_mixes'
+  | 'usage_evidence'
+  | 'field_token_stock'
+  | 'core_data_providers'
+  | 'scolary_tools'
+  | 'openalex_field_stats'
+  | 'historical_bubbles'
+  | 'data_centers'
+  | 'chip_supply'
+  | 'corporate_financials'
+  | 'equity_valuations'
+  | 'structured_financing_deals'
+  | 'policy_social_events'
+  | 'macro_labor_series'
+  | 'long_waves'
+  | 'sovereign_macro'
+  | 'demographics_fiscal'
+  | 'metascience_tfp'
+  | 'defense_budgets'
+  | 'supply_chokepoints'
+  | 'sociology_indicators'
+  | 'claim_audits'
+  | 'security_audits'
+  | 'forecasts'
+  | 'prisma_logs'
+
+export interface ForeignKeySpec {
+  readonly field: string
+  readonly targetTable: DatasetTableName
+  readonly isArray?: boolean
+  readonly nullable?: boolean
+}
+
+export interface DatasetEntrySpec {
+  readonly table: DatasetTableName
+  readonly ring: '1A' | '1B' | '2' | '3' | '4'
+  readonly filePath: string
+  readonly format: 'yaml' | 'jsonl'
+  readonly primaryKey: string | null
+  readonly schema: z.ZodType
+  readonly fks: readonly ForeignKeySpec[]
+  readonly searchFields?: {
+    readonly title: string
+    readonly body: readonly string[]
+  }
+}
+
+export const DATASET_MANIFEST: readonly DatasetEntrySpec[] = [
+  // Ring 1A — Registries & Core Observations
+  {
+    table: 'eras',
+    ring: '1A',
+    filePath: 'data/registries/eras.yaml',
+    format: 'yaml',
+    primaryKey: 'id',
+    schema: EraSchema,
+    fks: [],
+    searchFields: { title: 'name', body: ['defining_paradigm', 'anchor_milestone', 'summary'] }
+  },
+  {
+    table: 'orgs',
+    ring: '1A',
+    filePath: 'data/registries/orgs.yaml',
+    format: 'yaml',
+    primaryKey: 'id',
+    schema: OrganizationSchema,
+    fks: [],
+    searchFields: { title: 'name', body: ['org_type', 'country_iso2'] }
+  },
+  {
+    table: 'providers',
+    ring: '1A',
+    filePath: 'data/registries/providers.yaml',
+    format: 'yaml',
+    primaryKey: 'id',
+    schema: DataProviderSchema,
+    fks: [],
+    searchFields: { title: 'name', body: ['tier', 'license_spdx', 'endpoint_or_url', 'caveats'] }
+  },
+  {
+    table: 'fields',
+    ring: '1B',
+    filePath: 'data/registries/fields.yaml',
+    format: 'yaml',
+    primaryKey: 'id',
+    schema: ScientificFieldSchema,
+    fks: [],
+    searchFields: { title: 'name', body: ['parent_group', 'notes'] }
+  },
+  {
+    table: 'blockers',
+    ring: '4',
+    filePath: 'data/registries/blockers.yaml',
+    format: 'yaml',
+    primaryKey: 'id',
+    schema: ProgressBlockerSchema,
+    fks: [{ field: 'affected_field_ids', targetTable: 'fields', isArray: true }],
+    searchFields: {
+      title: 'name',
+      body: ['mechanism', 'bull_falsification_trigger', 'bear_confirmation_trigger']
+    }
+  },
+  {
+    table: 'regimes',
+    ring: '4',
+    filePath: 'data/registries/regimes.yaml',
+    format: 'yaml',
+    primaryKey: 'id',
+    schema: RegimeHypothesisSchema,
+    fks: [],
+    searchFields: { title: 'name', body: ['core_thesis', 'sovereign_floor_interaction'] }
+  },
+  {
+    table: 'benchmarks',
+    ring: '1A',
+    filePath: 'data/registries/benchmarks.yaml',
+    format: 'yaml',
+    primaryKey: 'id',
+    schema: EvalBenchmarkSchema,
+    fks: [
+      { field: 'field_ids', targetTable: 'fields', isArray: true },
+      { field: 'blocker_ids', targetTable: 'blockers', isArray: true }
+    ],
+    searchFields: { title: 'name', body: ['domain', 'saturation_status', 'construct_validity_notes'] }
+  },
+  {
+    table: 'families',
+    ring: '1A',
+    filePath: 'data/registries/families.yaml',
+    format: 'yaml',
+    primaryKey: 'id',
+    schema: ModelFamilySchema,
+    fks: [{ field: 'org_id', targetTable: 'orgs' }],
+    searchFields: { title: 'name', body: ['architecture_lineage', 'org_id'] }
+  },
+  {
+    table: 'models',
+    ring: '1A',
+    filePath: 'data/registries/models.yaml',
+    format: 'yaml',
+    primaryKey: 'id',
+    schema: ModelReleaseSchema,
+    fks: [
+      { field: 'family_id', targetTable: 'families' },
+      { field: 'org_id', targetTable: 'orgs' },
+      { field: 'era_id', targetTable: 'eras' },
+      { field: 'parent_model_id', targetTable: 'models', nullable: true },
+      { field: 'primary_source_ids', targetTable: 'sources', isArray: true }
+    ],
+    searchFields: { title: 'name', body: ['org_id', 'openness_level', 'modality_class', 'summary'] }
+  },
+  {
+    table: 'models_tier2',
+    ring: '1A',
+    filePath: 'data/registries/models-tier2.jsonl',
+    format: 'jsonl',
+    primaryKey: 'id',
+    schema: ModelReleaseSchema,
+    fks: [
+      { field: 'family_id', targetTable: 'families' },
+      { field: 'org_id', targetTable: 'orgs' },
+      { field: 'era_id', targetTable: 'eras' }
+    ]
+  },
+  {
+    table: 'aliases',
+    ring: '1A',
+    filePath: 'data/registries/aliases.yaml',
+    format: 'yaml',
+    primaryKey: null,
+    schema: EntityAliasSchema,
+    fks: [{ field: 'provider_id', targetTable: 'providers' }]
+  },
+  {
+    table: 'sources',
+    ring: '1A',
+    filePath: 'data/observations/sources.jsonl',
+    format: 'jsonl',
+    primaryKey: 'source_id',
+    schema: PrimarySourceSchema,
+    fks: [],
+    searchFields: { title: 'title', body: ['authors_or_org', 'source_kind', 'license_spdx'] }
+  },
+  {
+    table: 'evals',
+    ring: '1A',
+    filePath: 'data/observations/evals.jsonl',
+    format: 'jsonl',
+    primaryKey: 'obs_id',
+    schema: EvalObservationSchema,
+    fks: [
+      { field: 'benchmark_id', targetTable: 'benchmarks' },
+      { field: 'source_id', targetTable: 'sources' }
+    ]
+  },
+  {
+    table: 'composites',
+    ring: '1A',
+    filePath: 'data/observations/composites.jsonl',
+    format: 'jsonl',
+    primaryKey: 'point_id',
+    schema: CompositeIndexPointSchema,
+    fks: [{ field: 'source_id', targetTable: 'sources' }]
+  },
+  {
+    table: 'pricing_perf',
+    ring: '1A',
+    filePath: 'data/observations/pricing-perf.jsonl',
+    format: 'jsonl',
+    primaryKey: 'point_id',
+    schema: PricingPerformancePointSchema,
+    fks: [{ field: 'source_id', targetTable: 'sources' }]
+  },
+  {
+    table: 'compute',
+    ring: '1A',
+    filePath: 'data/observations/compute.jsonl',
+    format: 'jsonl',
+    primaryKey: 'record_id',
+    schema: TrainingComputeRecordSchema,
+    fks: [{ field: 'source_id', targetTable: 'sources' }]
+  },
+  {
+    table: 'milestones',
+    ring: '1A',
+    filePath: 'data/observations/milestones.jsonl',
+    format: 'jsonl',
+    primaryKey: 'event_id',
+    schema: MilestoneEventSchema,
+    fks: [
+      { field: 'epoch_id', targetTable: 'eras' },
+      { field: 'source_id', targetTable: 'sources' }
+    ],
+    searchFields: { title: 'title', body: ['category', 'summary'] }
+  },
+  {
+    table: 'real_world_rcts',
+    ring: '1A',
+    filePath: 'data/observations/real-world-rcts.jsonl',
+    format: 'jsonl',
+    primaryKey: 'study_id',
+    schema: RealWorldImpactStudySchema,
+    fks: [
+      { field: 'field_id', targetTable: 'fields' },
+      { field: 'source_id', targetTable: 'sources' }
+    ],
+    searchFields: { title: 'title', body: ['study_type', 'caveats'] }
+  },
+  // Ring 1B — Corpora & Scholarly Supply
+  {
+    table: 'training_sources',
+    ring: '1B',
+    filePath: 'data/corpora/sources.yaml',
+    format: 'yaml',
+    primaryKey: 'id',
+    schema: TrainingDataSourceSchema,
+    fks: [{ field: 'primary_field_ids', targetTable: 'fields', isArray: true }],
+    searchFields: { title: 'name', body: ['data_wave', 'source_class', 'legal_access_tier', 'notes'] }
+  },
+  {
+    table: 'open_corpora',
+    ring: '1B',
+    filePath: 'data/corpora/open-corpora.yaml',
+    format: 'yaml',
+    primaryKey: 'id',
+    schema: OpenCorpusSchema,
+    fks: [{ field: 'org_id', targetTable: 'orgs' }],
+    searchFields: { title: 'name', body: ['license_spdx', 'notes'] }
+  },
+  {
+    table: 'open_corpus_mixes',
+    ring: '1B',
+    filePath: 'data/corpora/open-corpus-mixes.jsonl',
+    format: 'jsonl',
+    primaryKey: 'mix_id',
+    schema: OpenCorpusMixSchema,
+    fks: [
+      { field: 'corpus_id', targetTable: 'open_corpora' },
+      { field: 'component_source_id', targetTable: 'training_sources' },
+      { field: 'field_id', targetTable: 'fields', nullable: true },
+      { field: 'source_id', targetTable: 'sources' }
+    ]
+  },
+  {
+    table: 'usage_evidence',
+    ring: '1B',
+    filePath: 'data/corpora/usage-evidence.jsonl',
+    format: 'jsonl',
+    primaryKey: 'evidence_id',
+    schema: TrainingUsageEvidenceSchema,
+    fks: [
+      { field: 'org_id', targetTable: 'orgs' },
+      { field: 'source_id', targetTable: 'training_sources' },
+      { field: 'corpus_id', targetTable: 'open_corpora', nullable: true },
+      { field: 'source_id_citation', targetTable: 'sources' }
+    ]
+  },
+  {
+    table: 'field_token_stock',
+    ring: '1B',
+    filePath: 'data/corpora/field-token-stock.jsonl',
+    format: 'jsonl',
+    primaryKey: 'obs_id',
+    schema: FieldTokenStockObservationSchema,
+    fks: [
+      { field: 'field_id', targetTable: 'fields' },
+      { field: 'source_id', targetTable: 'training_sources' },
+      { field: 'source_id_citation', targetTable: 'sources' }
+    ]
+  },
+  {
+    table: 'core_data_providers',
+    ring: '1B',
+    filePath: 'data/corpora/directories/core-data-providers.jsonl',
+    format: 'jsonl',
+    primaryKey: 'record_id',
+    schema: SubProviderRecordSchema,
+    fks: []
+  },
+  {
+    table: 'scolary_tools',
+    ring: '1B',
+    filePath: 'data/corpora/directories/scolary-tools.jsonl',
+    format: 'jsonl',
+    primaryKey: 'record_id',
+    schema: SubProviderRecordSchema,
+    fks: []
+  },
+  {
+    table: 'openalex_field_stats',
+    ring: '1B',
+    filePath: 'data/corpora/directories/openalex-field-stats.jsonl',
+    format: 'jsonl',
+    primaryKey: 'record_id',
+    schema: SubProviderRecordSchema,
+    fks: []
+  },
+  // Ring 2 — Infrastructure, Capital Markets & Cliometrics
+  {
+    table: 'historical_bubbles',
+    ring: '2',
+    filePath: 'data/registries/historical-bubbles.yaml',
+    format: 'yaml',
+    primaryKey: 'id',
+    schema: HistoricalTechBubbleSchema,
+    fks: [],
+    searchFields: { title: 'name', body: ['debt_default_severity', 'post_crash_infra_survival_notes'] }
+  },
+  {
+    table: 'data_centers',
+    ring: '2',
+    filePath: 'data/macro/data-centers.jsonl',
+    format: 'jsonl',
+    primaryKey: 'facility_id',
+    schema: DataCenterFacilitySchema,
+    fks: [
+      { field: 'owner_org_id', targetTable: 'orgs' },
+      { field: 'operator_org_id', targetTable: 'orgs', nullable: true },
+      { field: 'source_id', targetTable: 'sources' }
+    ]
+  },
+  {
+    table: 'chip_supply',
+    ring: '2',
+    filePath: 'data/macro/chip-supply.jsonl',
+    format: 'jsonl',
+    primaryKey: 'record_id',
+    schema: GlobalComputeSupplySchema,
+    fks: [
+      { field: 'vendor_org_id', targetTable: 'orgs' },
+      { field: 'source_id', targetTable: 'sources' }
+    ]
+  },
+  {
+    table: 'corporate_financials',
+    ring: '2',
+    filePath: 'data/macro/corporate-financials.jsonl',
+    format: 'jsonl',
+    primaryKey: 'snapshot_id',
+    schema: CorporateFinancialSnapshotSchema,
+    fks: [
+      { field: 'org_id', targetTable: 'orgs' },
+      { field: 'source_id', targetTable: 'sources' }
+    ]
+  },
+  {
+    table: 'equity_valuations',
+    ring: '2',
+    filePath: 'data/macro/equity-valuations.jsonl',
+    format: 'jsonl',
+    primaryKey: 'snapshot_id',
+    schema: EquityMarketSnapshotSchema,
+    fks: [
+      { field: 'org_id', targetTable: 'orgs', nullable: true },
+      { field: 'source_id', targetTable: 'sources' }
+    ]
+  },
+  {
+    table: 'structured_financing_deals',
+    ring: '2',
+    filePath: 'data/macro/structured-financing-deals.jsonl',
+    format: 'jsonl',
+    primaryKey: 'deal_id',
+    schema: StructuredFinancingDealSchema,
+    fks: [
+      { field: 'sponsor_org_id', targetTable: 'orgs' },
+      { field: 'source_id', targetTable: 'sources' }
+    ],
+    searchFields: {
+      title: 'deal_name',
+      body: ['deal_type', 'spv_or_vehicle_name', 'counterparty_orgs', 'economic_risk_holder_notes']
+    }
+  },
+  {
+    table: 'policy_social_events',
+    ring: '2',
+    filePath: 'data/macro/policy-social-events.jsonl',
+    format: 'jsonl',
+    primaryKey: 'event_id',
+    schema: PolicySocialEventSchema,
+    fks: [
+      { field: 'linked_facility_ids', targetTable: 'data_centers', isArray: true },
+      { field: 'source_id', targetTable: 'sources' }
+    ]
+  },
+  {
+    table: 'macro_labor_series',
+    ring: '2',
+    filePath: 'data/macro/macro-labor-series.jsonl',
+    format: 'jsonl',
+    primaryKey: 'obs_id',
+    schema: MacroEconomicSeriesSchema,
+    fks: [
+      { field: 'provider_id', targetTable: 'providers' },
+      { field: 'source_id', targetTable: 'sources' }
+    ]
+  },
+  // Ring 3 — Long-Durée History, Geopolitics & Metascience
+  {
+    table: 'long_waves',
+    ring: '3',
+    filePath: 'data/history/long-waves.yaml',
+    format: 'yaml',
+    primaryKey: 'id',
+    schema: LongWaveCycleSchema,
+    fks: [],
+    searchFields: {
+      title: 'name',
+      body: ['core_gpt_technology', 'dominant_hegemon', 'epistemic_social_disruption_notes']
+    }
+  },
+  {
+    table: 'sovereign_macro',
+    ring: '3',
+    filePath: 'data/history/sovereign-macro.jsonl',
+    format: 'jsonl',
+    primaryKey: 'record_id',
+    schema: SovereignMacroFiscalSchema,
+    fks: [{ field: 'source_id', targetTable: 'sources' }]
+  },
+  {
+    table: 'demographics_fiscal',
+    ring: '3',
+    filePath: 'data/history/demographics-fiscal.jsonl',
+    format: 'jsonl',
+    primaryKey: 'record_id',
+    schema: DemographicTaxProfileSchema,
+    fks: [{ field: 'source_id', targetTable: 'sources' }]
+  },
+  {
+    table: 'metascience_tfp',
+    ring: '3',
+    filePath: 'data/history/metascience-tfp.jsonl',
+    format: 'jsonl',
+    primaryKey: 'record_id',
+    schema: MetascienceTfpSeriesSchema,
+    fks: [{ field: 'source_id', targetTable: 'sources' }]
+  },
+  {
+    table: 'defense_budgets',
+    ring: '3',
+    filePath: 'data/geopolitics/defense-budgets.jsonl',
+    format: 'jsonl',
+    primaryKey: 'record_id',
+    schema: DefenseGeopoliticsRecordSchema,
+    fks: [{ field: 'source_id', targetTable: 'sources' }]
+  },
+  {
+    table: 'supply_chokepoints',
+    ring: '3',
+    filePath: 'data/geopolitics/supply-chokepoints.yaml',
+    format: 'yaml',
+    primaryKey: 'id',
+    schema: SupplyChainChokepointSchema,
+    fks: [{ field: 'upstream_dependency_ids', targetTable: 'supply_chokepoints', isArray: true }],
+    searchFields: {
+      title: 'name',
+      body: [
+        'category',
+        'dominant_geography',
+        'key_monopoly_companies',
+        'natural_hazard_and_climate_risk',
+        'engineering_defense_and_resilience',
+        'notes'
+      ]
+    }
+  },
+  {
+    table: 'sociology_indicators',
+    ring: '3',
+    filePath: 'data/geopolitics/sociology-indicators.jsonl',
+    format: 'jsonl',
+    primaryKey: 'record_id',
+    schema: SociologyIndicatorSchema,
+    fks: [{ field: 'source_id', targetTable: 'sources' }]
+  },
+  // Ring 4 — Epistemic Audits, Pre-Registered Forecasts & PRISMA
+  {
+    table: 'claim_audits',
+    ring: '4',
+    filePath: 'data/audits/claim-audits.jsonl',
+    format: 'jsonl',
+    primaryKey: 'claim_id',
+    schema: ClaimAuditRecordSchema,
+    fks: [
+      { field: 'issuer_org_id', targetTable: 'orgs' },
+      { field: 'source_id', targetTable: 'sources' }
+    ]
+  },
+  {
+    table: 'security_audits',
+    ring: '4',
+    filePath: 'data/audits/security-audits.jsonl',
+    format: 'jsonl',
+    primaryKey: 'audit_id',
+    schema: SecurityThreatAuditSchema,
+    fks: [
+      { field: 'evaluator_org_id', targetTable: 'orgs', nullable: true },
+      { field: 'source_id', targetTable: 'sources' }
+    ],
+    searchFields: {
+      title: 'target_system',
+      body: ['security_domain', 'eval_framework', 'threat_vector_summary', 'baseline_comparison_notes']
+    }
+  },
+  {
+    table: 'forecasts',
+    ring: '4',
+    filePath: 'data/audits/forecasts.jsonl',
+    format: 'jsonl',
+    primaryKey: 'forecast_id',
+    schema: ForecastEntrySchema,
+    fks: []
+  },
+  {
+    table: 'prisma_logs',
+    ring: '4',
+    filePath: 'data/audits/prisma-logs.jsonl',
+    format: 'jsonl',
+    primaryKey: 'sweep_id',
+    schema: PrismaScreeningLogSchema,
+    fks: []
+  }
+]
+
+export const emitJsonSchemas = (outDir: string): string[] => {
+  mkdirSync(outDir, { recursive: true })
+  const written: string[] = []
+  const seen = new Set<string>()
+  for (const entry of DATASET_MANIFEST) {
+    if (seen.has(entry.table)) continue
+    seen.add(entry.table)
+    const jsonSchema = z.toJSONSchema(entry.schema, { unrepresentable: 'any' })
+    const outPath = join(outDir, `${entry.table}.schema.json`)
+    writeFileSync(outPath, `${JSON.stringify(jsonSchema, null, 2)}\n`, 'utf-8')
+    written.push(outPath)
+  }
+  return written
+}
+
+export interface CroissantFileEntry {
+  readonly table: string
+  readonly filePath: string
+  readonly format: 'yaml' | 'jsonl'
+  readonly rowCount: number
+  readonly sha256: string
+}
+
+export const buildCroissantMetadata = (files: readonly CroissantFileEntry[]) => ({
+  '@context': {
+    '@language': 'en',
+    '@vocab': 'https://schema.org/',
+    cr: 'http://mlcommons.org/croissant/',
+    sc: 'https://schema.org/',
+    data: { '@id': 'cr:data', '@type': '@json' },
+    fileObject: 'cr:fileObject',
+    recordSet: 'cr:recordSet'
+  },
+  '@type': 'sc:Dataset',
+  name: 'ai-research',
+  description:
+    'Unified FAIR open dataset, meta-analysis engine, and observatory tracking AI capabilities, training corpora, infrastructure, macro-history, and trajectories (2017-2040+).',
+  version: '0.1.0-phase1',
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  url: 'https://github.com/nikdelvin/ai-research',
+  datePublished: new Date().toISOString().slice(0, 10),
+  distribution: files.map((f) => ({
+    '@type': 'cr:FileObject',
+    '@id': `file-${f.table}`,
+    name: f.filePath,
+    contentUrl: f.filePath,
+    encodingFormat: f.format === 'yaml' ? 'application/yaml' : 'application/x-ndjson',
+    sha256: f.sha256
+  })),
+  recordSet: files.map((f) => ({
+    '@type': 'cr:RecordSet',
+    '@id': `records-${f.table}`,
+    name: f.table,
+    description: `${f.rowCount} canonical records from ${f.filePath}`,
+    source: { fileObject: { '@id': `file-${f.table}` } }
+  }))
+})

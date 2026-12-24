@@ -2,8 +2,28 @@
 
 **A unified, FAIR-compliant open dataset, reproducible scientific meta-analysis engine, epistemic audit ledger, and interactive observatory tracking artificial intelligence from 2017 Transformers through 2040+ trajectories.**
 
-> **Current Status**: Phase 0 — Master Specification Locked ([SPEC.md](./SPEC.md))  
+> **Current Status**: Phase 1 Complete (`308` validated canonical records, `38` Zod v4 schemas, 16-node hardware SPOF DAG, 13 structural blockers, SQLite FTS5 + Parquet + CI green) — Executing Atomic Phase 2 (`P2.01`)  
 > **Architecture**: Concentric 5-Paper Monograph Program + 7-Lens Living Observatory
+
+## Project Navigation & Clean-Session Self-Containment
+
+| Document | Purpose |
+| :--- | :--- |
+| **[SPEC.md](./SPEC.md)** | Authoritative 16-section technical & scientific specification (schemas, benchmarks, metrics, 3 data waves, cliometrics, provider dictionary) |
+| **[ROADMAP.md](./ROADMAP.md)** | Atomic 90-step execution ledger (`P0.01`–`P6.11`) isolating each data source, company/country/geopolitical/disaster supply-chain audit, forensic SPV/private-credit/governance/equity audit, 6-domain AI Security audit pillar, copyright/China parallel-stack audit, evidence sweep, theory validation, statistical model, manuscript, and lens |
+| **[AGENTS.md](./AGENTS.md)** | Clean-session engineering & scientific constitution (boot sequence, 6-stage loop, guardrails, commands, verified upstream technical quirks) |
+| **[STEP_PROMPT_TEMPLATE.md](./STEP_PROMPT_TEMPLATE.md)** | Copy-paste self-contained prompts to run any roadmap step in a fresh context window (`/plan /grill-me`) |
+| **[ATTRIBUTION.md](./ATTRIBUTION.md)** | Upstream datasets, SPDX licenses, metadata-only rule, and EvalEval anti-contamination compliance ledger |
+
+## Quickstart (`Bun 1.4+`, Zero API Keys Required)
+
+```bash
+bun install
+bun run ci                 # typecheck + biome lint + bun test + validate + build:db + export:parquet
+bun run stats              # inspect populated canonical tables
+bun run search "Skydive"   # full-text FTS5 search across all indexed entities
+bun run query "SELECT id, name, rlvr_verifiability_score_1_5 FROM v_field_capability_matrix LIMIT 8"
+```
 
 ---
 
@@ -43,7 +63,7 @@
 
 - **Metadata & Statistics Only for Training Corpora**: Never stores, mirrors, or links to copyrighted training corpora or shadow-library files.
 - **Open-License Snapshot Discipline**: Full Markdown snapshots committed only for permissively licensed sources; structured analytical digests + SHA-256 hashes + archive URLs for proprietary blogs.
-- **Eval Anti-Contamination**: Aggregate benchmark scores and execution metadata only — never raw evaluation items or answer keys.
+- **Eval Anti-Contamination & Defensive-Only Security**: Aggregate benchmark scores and defensive security audit metrics only — never raw evaluation items, answer keys, exploit code, weaponized jailbreaks, or actionable CBRN protocols.
 - **Empirical Neutrality**: Bidirectional falsification criteria testing both sustainable AI takeover and bubble reset/stagnation equally; strictly academic economic research (not investment advice).
 
-See [SPEC.md](./SPEC.md) for the complete architecture, schema dictionary, benchmark/metric catalogs, provider registry, and Phase 0→6 roadmap, and [ATTRIBUTION.md](./ATTRIBUTION.md) for upstream licenses and citations.
+See [SPEC.md](./SPEC.md) for the complete specification, [ROADMAP.md](./ROADMAP.md) for the 90-step atomic execution ledger, [AGENTS.md](./AGENTS.md) and [STEP_PROMPT_TEMPLATE.md](./STEP_PROMPT_TEMPLATE.md) for clean-session step execution, and [ATTRIBUTION.md](./ATTRIBUTION.md) for upstream licenses and citations.

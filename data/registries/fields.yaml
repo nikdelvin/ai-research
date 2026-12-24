@@ -1,0 +1,279 @@
+- id: field/software-engineering
+  name: "Software Engineering and Code"
+  openalex_field_id: "17"
+  oecd_fos_code: "1.2"
+  parent_group: stem_formal
+  formalization_score_1_5: 5
+  rlvr_verifiability_score_1_5: 5
+  wet_lab_physical_dependency_1_5: 1
+  notes: "Top-1 AI frontier domain: massive open digital code stock (GitHub/GitLab/SWH) combined with near-perfect compiler and unit-test RLVR verifiers."
+
+- id: field/mathematics
+  name: "Mathematics"
+  openalex_field_id: "26"
+  oecd_fos_code: "1.1"
+  parent_group: stem_formal
+  formalization_score_1_5: 5
+  rlvr_verifiability_score_1_5: 5
+  wet_lab_physical_dependency_1_5: 1
+  notes: "Top-2 AI frontier domain: escapes static text scarcity via formal proof assistants (Lean 4) and verifiable symbolic RLVR self-play."
+
+- id: field/cybersecurity
+  name: "Cybersecurity and Offensive/Defensive Systems"
+  openalex_field_id: "17"
+  oecd_fos_code: "1.2"
+  parent_group: stem_formal
+  formalization_score_1_5: 5
+  rlvr_verifiability_score_1_5: 5
+  wet_lab_physical_dependency_1_5: 1
+  notes: "Top-3 AI frontier domain: deterministic digital execution environments (CTFs, CVEs, sandboxes, binaries) provide dense RLVR feedback."
+
+- id: field/computer-science
+  name: "Computer Science and AI Research"
+  openalex_field_id: "17"
+  oecd_fos_code: "1.2"
+  parent_group: stem_formal
+  formalization_score_1_5: 5
+  rlvr_verifiability_score_1_5: 4
+  wet_lab_physical_dependency_1_5: 1
+  notes: "High open preprint saturation (arXiv cs.*) and executable ML experiments; core substrate for RSI proxy benchmarks."
+
+- id: field/physics-astronomy
+  name: "Physics and Astronomy"
+  openalex_field_id: "31"
+  oecd_fos_code: "1.3"
+  parent_group: stem_physical_bio
+  formalization_score_1_5: 5
+  rlvr_verifiability_score_1_5: 3
+  wet_lab_physical_dependency_1_5: 3
+  notes: "Top-4 AI frontier domain: deep arXiv preprint culture and mathematical rigor; theoretical/computational physics scales rapidly while experimental physics hits lab ceilings."
+
+- id: field/biochemistry-molecular-biology
+  name: "Biochemistry, Genetics, and Molecular Biology"
+  openalex_field_id: "13"
+  oecd_fos_code: "1.6"
+  parent_group: stem_physical_bio
+  formalization_score_1_5: 4
+  rlvr_verifiability_score_1_5: 3
+  wet_lab_physical_dependency_1_5: 5
+  notes: "Top-5 AI frontier domain (split): massive open sequence/structure/PMC data drives in-silico breakthroughs, bounded by slow physical wet-lab validation."
+
+- id: field/chemistry
+  name: "Chemistry"
+  openalex_field_id: "16"
+  oecd_fos_code: "1.4"
+  parent_group: stem_physical_bio
+  formalization_score_1_5: 4
+  rlvr_verifiability_score_1_5: 3
+  wet_lab_physical_dependency_1_5: 5
+  notes: "High commercial publisher paywall concentration (ACS/Elsevier) plus irreversible physical synthesis and assay latency."
+
+- id: field/materials-science
+  name: "Materials Science"
+  openalex_field_id: "25"
+  oecd_fos_code: "2.5"
+  parent_group: engineering_applied
+  formalization_score_1_5: 3
+  rlvr_verifiability_score_1_5: 2
+  wet_lab_physical_dependency_1_5: 5
+  notes: "In-silico crystal/DFT screening accelerates candidate generation, while real-world synthesizability and stability require physical lab loops."
+
+- id: field/engineering
+  name: "Mechanical, Electrical, and Civil Engineering"
+  openalex_field_id: "22"
+  oecd_fos_code: "2.1"
+  parent_group: engineering_applied
+  formalization_score_1_5: 3
+  rlvr_verifiability_score_1_5: 3
+  wet_lab_physical_dependency_1_5: 5
+  notes: "Proprietary enterprise CAD/BIM files and paywalled standards limit open training stock; physical prototyping and certification add long latency."
+
+- id: field/chemical-engineering
+  name: "Chemical Engineering"
+  openalex_field_id: "15"
+  oecd_fos_code: "2.4"
+  parent_group: engineering_applied
+  formalization_score_1_5: 3
+  rlvr_verifiability_score_1_5: 2
+  wet_lab_physical_dependency_1_5: 5
+  notes: "Industrial process control data is predominantly proprietary with high safety and physical plant constraints."
+
+- id: field/energy
+  name: "Energy and Power Systems"
+  openalex_field_id: "21"
+  oecd_fos_code: "2.1"
+  parent_group: engineering_applied
+  formalization_score_1_5: 3
+  rlvr_verifiability_score_1_5: 3
+  wet_lab_physical_dependency_1_5: 5
+  notes: "Grid simulation tools exist, but physical hardware, permitting, and multi-decade infrastructure deployment govern impact."
+
+- id: field/earth-planetary-sciences
+  name: "Earth and Planetary Sciences"
+  openalex_field_id: "19"
+  oecd_fos_code: "1.5"
+  parent_group: stem_physical_bio
+  formalization_score_1_5: 3
+  rlvr_verifiability_score_1_5: 3
+  wet_lab_physical_dependency_1_5: 4
+  notes: "Rich open satellite/weather telemetry (ERA5/NOAA) fuels strong forecasting models; field geology remains physical."
+
+- id: field/environmental-science
+  name: "Environmental Science"
+  openalex_field_id: "23"
+  oecd_fos_code: "1.5"
+  parent_group: stem_physical_bio
+  formalization_score_1_5: 2
+  rlvr_verifiability_score_1_5: 2
+  wet_lab_physical_dependency_1_5: 4
+  notes: "Complex open ecological systems resist clean automated verification."
+
+- id: field/agricultural-biological-sciences
+  name: "Agricultural and Biological Sciences"
+  openalex_field_id: "11"
+  oecd_fos_code: "4.1"
+  parent_group: stem_physical_bio
+  formalization_score_1_5: 2
+  rlvr_verifiability_score_1_5: 2
+  wet_lab_physical_dependency_1_5: 5
+  notes: "Long seasonal biological growth cycles and environmental variability limit rapid feedback loops."
+
+- id: field/medicine
+  name: "Clinical Medicine"
+  openalex_field_id: "27"
+  oecd_fos_code: "3.2"
+  parent_group: medicine_health
+  formalization_score_1_5: 3
+  rlvr_verifiability_score_1_5: 2
+  wet_lab_physical_dependency_1_5: 5
+  notes: "Strong PubMed literature base, but real EHR data is HIPAA-locked and autonomous care faces strict FDA/malpractice liability ceilings."
+
+- id: field/neuroscience
+  name: "Neuroscience"
+  openalex_field_id: "28"
+  oecd_fos_code: "3.1"
+  parent_group: medicine_health
+  formalization_score_1_5: 3
+  rlvr_verifiability_score_1_5: 2
+  wet_lab_physical_dependency_1_5: 5
+  notes: "Provides the biological energy (~20W) and sample-efficiency reference baseline; experimental neuro-recording remains slow and invasive."
+
+- id: field/immunology-microbiology
+  name: "Immunology and Microbiology"
+  openalex_field_id: "24"
+  oecd_fos_code: "3.1"
+  parent_group: medicine_health
+  formalization_score_1_5: 3
+  rlvr_verifiability_score_1_5: 2
+  wet_lab_physical_dependency_1_5: 5
+  notes: "High PubMed/sequence availability; major focus of frontier biosecurity/CBRN safety evaluations alongside wet-lab bottlenecks."
+
+- id: field/pharmacology-toxicology
+  name: "Pharmacology, Toxicology, and Pharmaceutics"
+  openalex_field_id: "30"
+  oecd_fos_code: "3.1"
+  parent_group: medicine_health
+  formalization_score_1_5: 3
+  rlvr_verifiability_score_1_5: 2
+  wet_lab_physical_dependency_1_5: 5
+  notes: "Proprietary failed-trial datasets are scarce in public corpora; multi-year human clinical trials cap end-to-end discovery speed."
+
+- id: field/health-professions
+  name: "Health Professions, Nursing, Dentistry, and Veterinary"
+  openalex_field_id: "36"
+  oecd_fos_code: "3.3"
+  parent_group: medicine_health
+  formalization_score_1_5: 2
+  rlvr_verifiability_score_1_5: 1
+  wet_lab_physical_dependency_1_5: 5
+  notes: "High embodied physical care, interpersonal trust, and regulatory licensing requirements."
+
+- id: field/decision-sciences
+  name: "Decision Sciences and Operations Research"
+  openalex_field_id: "18"
+  oecd_fos_code: "1.1"
+  parent_group: stem_formal
+  formalization_score_1_5: 4
+  rlvr_verifiability_score_1_5: 4
+  wet_lab_physical_dependency_1_5: 1
+  notes: "Strong mathematical optimization formalization paired with verifiable simulation solvers."
+
+- id: field/economics-finance
+  name: "Economics, Econometrics, and Finance"
+  openalex_field_id: "20"
+  oecd_fos_code: "5.2"
+  parent_group: social_econ_law
+  formalization_score_1_5: 3
+  rlvr_verifiability_score_1_5: 2
+  wet_lab_physical_dependency_1_5: 1
+  notes: "Abundant public filings and macro data (SEC/FRED/JST), but reflexive non-stationary markets resist simple static verification."
+
+- id: field/business-management
+  name: "Business, Management, and Accounting"
+  openalex_field_id: "14"
+  oecd_fos_code: "5.2"
+  parent_group: social_econ_law
+  formalization_score_1_5: 2
+  rlvr_verifiability_score_1_5: 1
+  wet_lab_physical_dependency_1_5: 2
+  notes: "Tacit organizational context, private ERP/CRM state, and non-verifiable strategic judgment limit full autonomy."
+
+- id: field/law-governance
+  name: "Law, Regulation, and Governance"
+  openalex_field_id: "33"
+  oecd_fos_code: "5.5"
+  parent_group: social_econ_law
+  formalization_score_1_5: 2
+  rlvr_verifiability_score_1_5: 1
+  wet_lab_physical_dependency_1_5: 2
+  notes: "Large statutory/case-law corpora (CourtListener/EUR-Lex), but adversarial interpretation, private negotiations, and legal liability constrain autonomy."
+
+- id: field/social-sciences
+  name: "Social Sciences and Education"
+  openalex_field_id: "33"
+  oecd_fos_code: "5.4"
+  parent_group: social_econ_law
+  formalization_score_1_5: 1
+  rlvr_verifiability_score_1_5: 1
+  wet_lab_physical_dependency_1_5: 2
+  notes: "Low formalization and no automated ground-truth verifier; highly vulnerable to post-2022 synthetic web slop."
+
+- id: field/psychology
+  name: "Psychology and Cognitive Science"
+  openalex_field_id: "32"
+  oecd_fos_code: "5.1"
+  parent_group: social_econ_law
+  formalization_score_1_5: 2
+  rlvr_verifiability_score_1_5: 1
+  wet_lab_physical_dependency_1_5: 3
+  notes: "Replication challenges and complex human behavioral ground truth limit automated verification."
+
+- id: field/arts-humanities
+  name: "Arts and Humanities"
+  openalex_field_id: "12"
+  oecd_fos_code: "6.1"
+  parent_group: humanities
+  formalization_score_1_5: 1
+  rlvr_verifiability_score_1_5: 1
+  wet_lab_physical_dependency_1_5: 1
+  notes: "Aesthetic, historical, and cultural value lacks formal verifiers; acute exposure to Wave 2 synthetic homogenization."
+
+- id: field/computer-use-workflows
+  name: "General Desktop and Enterprise GUI Workflows"
+  openalex_field_id: null
+  oecd_fos_code: null
+  parent_group: engineering_applied
+  formalization_score_1_5: 2
+  rlvr_verifiability_score_1_5: 2
+  wet_lab_physical_dependency_1_5: 1
+  notes: "Primary target of Wave 3 behavioral telemetry (Skydive, Claude Computer Use); gated by enterprise privacy walls and compounding step failure."
+
+- id: field/general-multidisciplinary
+  name: "General Knowledge and Multidisciplinary Reasoning"
+  openalex_field_id: null
+  oecd_fos_code: null
+  parent_group: social_econ_law
+  formalization_score_1_5: 2
+  rlvr_verifiability_score_1_5: 2
+  wet_lab_physical_dependency_1_5: 2
+  notes: "Cross-domain factual calibration, commonsense reasoning, and composite indices (ECI, LMArena, HLE, SimpleQA)."

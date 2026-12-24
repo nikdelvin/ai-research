@@ -1,0 +1,44 @@
+- id: epoch-0-foundations
+  order: 0
+  name: "Epoch 0: Transformer Foundations (2017-2019)"
+  start_year: 2017
+  end_year: 2019
+  defining_paradigm: "Self-attention architecture and unsupervised transfer learning"
+  anchor_milestone: "Attention Is All You Need (Vaswani et al., 2017)"
+  summary: "Birth of the Transformer encoder/decoder paradigms (BERT, GPT-1, GPT-2, RoBERTa, T5) establishing pre-training plus fine-tuning across NLP."
+
+- id: epoch-1-scaling-laws
+  order: 1
+  name: "Epoch 1: Scaling Laws and Pre-Training Surge (2020-2022)"
+  start_year: 2020
+  end_year: 2022
+  defining_paradigm: "Power-law compute/data scaling and in-context few-shot learning"
+  anchor_milestone: "GPT-3 (2020) and Chinchilla Compute-Optimal Scaling (2022)"
+  summary: "Empirical Kaplan and Chinchilla scaling laws drove multi-order-of-magnitude increases in dense pre-training FLOPs and tokens (GPT-3, PaLM, Chinchilla, Codex, BLOOM)."
+
+- id: epoch-2-rlhf-chat
+  order: 2
+  name: "Epoch 2: RLHF, Chat, and Closed-Frontier Surge (2022-2023)"
+  start_year: 2022
+  end_year: 2023
+  defining_paradigm: "Instruction tuning, RLHF alignment, and mass consumer chat adoption"
+  anchor_milestone: "ChatGPT (Nov 2022) and GPT-4 (Mar 2023)"
+  summary: "Post-training alignment unlocked general-purpose conversational assistants while frontier compute concentration shifted leadership from academia to closed commercial labs."
+
+- id: epoch-3-omni-open-convergence
+  order: 3
+  name: "Epoch 3: Native Multimodality, Long Context, and Open-Weight Convergence (2024)"
+  start_year: 2024
+  end_year: 2024
+  defining_paradigm: "Native omni-modal I/O, million-token context, sparse MoE efficiency, and open-weight catch-up"
+  anchor_milestone: "Claude 3.5 Sonnet, GPT-4o, Gemini 1.5 Pro, Llama 3.1, DeepSeek-V3"
+  summary: "Rapid inference-cost collapse via MoE/MLA architectures, native audio/vision streaming, and open-weight models narrowing closed-frontier lag to months."
+
+- id: epoch-4-rlvr-agents-computer-use
+  order: 4
+  name: "Epoch 4: RLVR Reasoning, Test-Time Compute, Agentic SWE, and Real-Time Computer Use (2024-Present)"
+  start_year: 2024
+  end_year: null
+  defining_paradigm: "Reinforcement learning with verifiable rewards (RLVR), inference-time compute scaling, and Wave 3 OS-level behavioral telemetry"
+  anchor_milestone: "OpenAI o1/o3, DeepSeek-R1, Claude Computer Use, OpenAI Skydive (Dec 2026)"
+  summary: "Shift from pure pre-training scale toward verifiable reasoning chains, autonomous multi-hour coding/R&D agents, and real-time screen/audio desktop execution apps."

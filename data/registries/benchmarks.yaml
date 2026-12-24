@@ -1,0 +1,863 @@
+# Domain 1 — Historical and Saturated Lineage
+- id: bench/glue
+  name: "GLUE"
+  domain: historical_saturated
+  field_ids: [field/general-multidisciplinary]
+  blocker_ids: []
+  introduced_date: "2018-04-20"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: 87.1
+  saturation_status: saturated
+  contamination_risk: high
+  construct_validity_notes: "Epoch 0-1 NLU baseline (BERT/RoBERTa/T5); exceeded human baseline within ~14 months."
+  upstream_url: "https://gluebenchmark.com"
+
+- id: bench/superglue
+  name: "SuperGLUE"
+  domain: historical_saturated
+  field_ids: [field/general-multidisciplinary]
+  blocker_ids: []
+  introduced_date: "2019-05-02"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: 89.8
+  saturation_status: saturated
+  contamination_risk: high
+  construct_validity_notes: "Hardened NLU successor to GLUE; saturated by DeBERTa/T5-era models by 2021."
+  upstream_url: "https://super.gluebenchmark.com"
+
+- id: bench/squad-2
+  name: "SQuAD 2.0"
+  domain: historical_saturated
+  field_ids: [field/general-multidisciplinary]
+  blocker_ids: []
+  introduced_date: "2018-06-11"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: 89.5
+  saturation_status: saturated
+  contamination_risk: high
+  construct_validity_notes: "Extractive reading comprehension with unanswerable questions; saturated by 2020."
+  upstream_url: "https://rajpurkar.github.io/SQuAD-explorer/"
+
+- id: bench/hellaswag
+  name: "HellaSwag"
+  domain: historical_saturated
+  field_ids: [field/general-multidisciplinary]
+  blocker_ids: []
+  introduced_date: "2019-05-19"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: 95.6
+  saturation_status: saturated
+  contamination_risk: high
+  construct_validity_notes: "Adversarial commonsense sentence completion; key GPT-2 through GPT-4 scaling anchor."
+  upstream_url: "https://rowanzellers.com/hellaswag/"
+
+- id: bench/winogrande
+  name: "WinoGrande"
+  domain: historical_saturated
+  field_ids: [field/general-multidisciplinary]
+  blocker_ids: []
+  introduced_date: "2019-07-24"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: 94.0
+  saturation_status: saturated
+  contamination_risk: high
+  construct_validity_notes: "Coreference commonsense resolution; saturated across frontier LLMs by 2023-2024."
+  upstream_url: "https://winogrande.allenai.org"
+
+- id: bench/arc-challenge
+  name: "AI2 ARC-Challenge"
+  domain: historical_saturated
+  field_ids: [field/general-multidisciplinary, field/physics-astronomy]
+  blocker_ids: []
+  introduced_date: "2018-03-14"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: null
+  saturation_status: saturated
+  contamination_risk: high
+  construct_validity_notes: "Grade-school multiple-choice science; saturated >95% by 2024."
+  upstream_url: "https://allenai.org/data/arc"
+
+- id: bench/mmlu
+  name: "MMLU (Massive Multitask Language Understanding)"
+  domain: historical_saturated
+  field_ids: [field/general-multidisciplinary]
+  blocker_ids: [blk/static-data-exhaustion]
+  introduced_date: "2020-09-07"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: 89.8
+  saturation_status: saturated
+  contamination_risk: high
+  construct_validity_notes: "Primary 2020-2024 cross-era knowledge bridge; exhibits label noise (~6-9%) and heavy web contamination."
+  upstream_url: "https://github.com/hendrycks/test"
+
+- id: bench/gsm8k
+  name: "GSM8K"
+  domain: historical_saturated
+  field_ids: [field/mathematics]
+  blocker_ids: []
+  introduced_date: "2021-10-27"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: null
+  saturation_status: saturated
+  contamination_risk: high
+  construct_validity_notes: "Grade-school arithmetic word problems; saturated >95% by 2024."
+  upstream_url: "https://github.com/openai/grade-school-math"
+
+- id: bench/math
+  name: "MATH (Hendrycks)"
+  domain: historical_saturated
+  field_ids: [field/mathematics]
+  blocker_ids: []
+  introduced_date: "2021-03-05"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: 90.0
+  saturation_status: saturated
+  contamination_risk: high
+  construct_validity_notes: "High-school competition mathematics; key pre-RLVR to post-RLVR saturation marker."
+  upstream_url: "https://github.com/hendrycks/math"
+
+- id: bench/humaneval
+  name: "HumanEval"
+  domain: historical_saturated
+  field_ids: [field/software-engineering]
+  blocker_ids: []
+  introduced_date: "2021-07-07"
+  metric_unit: pass_at_1
+  scale_min: 0
+  scale_max: 100
+  human_baseline: null
+  saturation_status: saturated
+  contamination_risk: high
+  construct_validity_notes: "164 standalone Python functions; saturated >90% and unrepresentative of repo-level engineering."
+  upstream_url: "https://github.com/openai/human-eval"
+
+- id: bench/mbpp
+  name: "MBPP"
+  domain: historical_saturated
+  field_ids: [field/software-engineering]
+  blocker_ids: []
+  introduced_date: "2021-08-16"
+  metric_unit: pass_at_1
+  scale_min: 0
+  scale_max: 100
+  human_baseline: null
+  saturation_status: saturated
+  contamination_risk: high
+  construct_validity_notes: "Basic crowd-sourced Python tasks; saturated baseline."
+  upstream_url: "https://github.com/google-research/google-research/tree/master/mbpp"
+
+- id: bench/bbh
+  name: "BIG-Bench Hard (BBH)"
+  domain: historical_saturated
+  field_ids: [field/general-multidisciplinary]
+  blocker_ids: []
+  introduced_date: "2022-10-17"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: null
+  saturation_status: saturated
+  contamination_risk: medium
+  construct_validity_notes: "23 challenging algorithmic/reasoning tasks from BIG-Bench; anchor for CoT prompting gains."
+  upstream_url: "https://github.com/suzgunmirac/BIG-Bench-Hard"
+
+- id: bench/mt-bench
+  name: "MT-Bench"
+  domain: historical_saturated
+  field_ids: [field/general-multidisciplinary]
+  blocker_ids: [blk/verification-gap]
+  introduced_date: "2023-06-09"
+  metric_unit: score_1_10
+  scale_min: 1
+  scale_max: 10
+  human_baseline: null
+  saturation_status: saturated
+  contamination_risk: medium
+  construct_validity_notes: "80 multi-turn chat prompts scored by LLM judge; vulnerable to judge verbosity and self-preference bias."
+  upstream_url: "https://github.com/lm-sys/FastChat"
+
+# Domain 2 — Frontier Reasoning, Mathematics, and Science
+- id: bench/gpqa-diamond
+  name: "GPQA Diamond"
+  domain: reasoning_math_science
+  field_ids: [field/physics-astronomy, field/chemistry, field/biochemistry-molecular-biology]
+  blocker_ids: [blk/ood-algorithmic-novelty]
+  introduced_date: "2023-11-20"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: 69.7
+  saturation_status: approaching_ceiling
+  contamination_risk: medium
+  construct_validity_notes: "198 graduate-level science multiple-choice questions; heavily boosted by test-time compute."
+  upstream_url: "https://github.com/idavidrein/gpqa"
+
+- id: bench/mmlu-pro
+  name: "MMLU-Pro"
+  domain: reasoning_math_science
+  field_ids: [field/general-multidisciplinary]
+  blocker_ids: []
+  introduced_date: "2024-06-03"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: null
+  saturation_status: approaching_ceiling
+  contamination_risk: medium
+  construct_validity_notes: "10-choice hardened MMLU successor reducing random guessing noise."
+  upstream_url: "https://github.com/TIGER-AI-Lab/MMLU-Pro"
+
+- id: bench/aime-2024
+  name: "AIME 2024"
+  domain: reasoning_math_science
+  field_ids: [field/mathematics]
+  blocker_ids: []
+  introduced_date: "2024-02-01"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: null
+  saturation_status: saturated
+  contamination_risk: high
+  construct_validity_notes: "30 Olympiad math problems; small N=30 induces high sampling variance—require pass@1 vs. cons@64 disclosure."
+  upstream_url: "https://artofproblemsolving.com/wiki/index.php/2024_AIME_I"
+
+- id: bench/aime-2025
+  name: "AIME 2025"
+  domain: reasoning_math_science
+  field_ids: [field/mathematics]
+  blocker_ids: []
+  introduced_date: "2025-02-01"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: null
+  saturation_status: approaching_ceiling
+  contamination_risk: medium
+  construct_validity_notes: "Fresh 2025 Olympiad set testing post-RLVR math saturation; small N=30 variance."
+  upstream_url: "https://artofproblemsolving.com/wiki/index.php/2025_AIME_I"
+
+- id: bench/frontiermath
+  name: "FrontierMath (Tiers 1-4)"
+  domain: reasoning_math_science
+  field_ids: [field/mathematics]
+  blocker_ids: [blk/ood-algorithmic-novelty]
+  introduced_date: "2024-11-07"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: null
+  saturation_status: active
+  contamination_risk: low
+  construct_validity_notes: "Private holdout research-level mathematics benchmark by Epoch AI resisting web contamination."
+  upstream_url: "https://epoch.ai/frontiermath"
+
+- id: bench/putnambench
+  name: "PutnamBench"
+  domain: reasoning_math_science
+  field_ids: [field/mathematics]
+  blocker_ids: [blk/ood-algorithmic-novelty]
+  introduced_date: "2024-07-16"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: null
+  saturation_status: active
+  contamination_risk: low
+  construct_validity_notes: "Formal theorem proving (Lean 4/Isabelle/Coq) with exact formal proof-checker RLVR verification."
+  upstream_url: "https://trishullab.github.io/PutnamBench/"
+
+- id: bench/hle
+  name: "Humanity's Last Exam (HLE)"
+  domain: reasoning_math_science
+  field_ids: [field/general-multidisciplinary, field/mathematics, field/physics-astronomy, field/biochemistry-molecular-biology]
+  blocker_ids: [blk/ood-algorithmic-novelty]
+  introduced_date: "2025-01-23"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: null
+  saturation_status: active
+  contamination_risk: low
+  construct_validity_notes: "2,500+ expert multi-field closed-ended frontier questions; track public vs. private holdout splits."
+  upstream_url: "https://lastexam.ai"
+
+- id: bench/scicode
+  name: "SciCode"
+  domain: reasoning_math_science
+  field_ids: [field/physics-astronomy, field/chemistry, field/biochemistry-molecular-biology, field/software-engineering]
+  blocker_ids: []
+  introduced_date: "2024-07-18"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: null
+  saturation_status: active
+  contamination_risk: low
+  construct_validity_notes: "Research-scientist-authored computational physics, chemistry, and biology coding problems."
+  upstream_url: "https://scicode-bench.github.io"
+
+- id: bench/lab-bench
+  name: "LAB-Bench"
+  domain: reasoning_math_science
+  field_ids: [field/biochemistry-molecular-biology, field/immunology-microbiology]
+  blocker_ids: [blk/physical-wetlab-latency]
+  introduced_date: "2024-07-15"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: null
+  saturation_status: active
+  contamination_risk: low
+  construct_validity_notes: "Biology literature, sequence, figure, and protocol reasoning (text/visual proxy; does not execute physical wet-lab assays)."
+  upstream_url: "https://github.com/Future-House/LAB-Bench"
+
+- id: bench/chembench
+  name: "ChemBench"
+  domain: reasoning_math_science
+  field_ids: [field/chemistry, field/materials-science]
+  blocker_ids: [blk/physical-wetlab-latency]
+  introduced_date: "2024-04-02"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: null
+  saturation_status: active
+  contamination_risk: low
+  construct_validity_notes: "Broad chemistry knowledge and synthesis reasoning across subfields."
+  upstream_url: "https://github.com/lamalab-org/chem-bench"
+
+- id: bench/simpleqa
+  name: "SimpleQA"
+  domain: reasoning_math_science
+  field_ids: [field/general-multidisciplinary]
+  blocker_ids: [blk/verification-gap]
+  introduced_date: "2024-10-30"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: null
+  saturation_status: active
+  contamination_risk: low
+  construct_validity_notes: "Measures parametric factual accuracy and abstention calibration without external search."
+  upstream_url: "https://openai.com/index/introducing-simpleqa/"
+
+# Domain 3 — Coding and Autonomous Software Engineering
+- id: bench/swe-bench-verified
+  name: "SWE-bench Verified"
+  domain: coding_swe_agentic
+  field_ids: [field/software-engineering]
+  blocker_ids: [blk/compounding-step-decay]
+  introduced_date: "2024-08-13"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: null
+  saturation_status: approaching_ceiling
+  contamination_risk: medium
+  construct_validity_notes: "500 human-validated Python GitHub issues; scores strongly depend on agent scaffold and test-time compute."
+  upstream_url: "https://www.swebench.com"
+
+- id: bench/swe-bench-pro
+  name: "SWE-bench Multilingual / Pro"
+  domain: coding_swe_agentic
+  field_ids: [field/software-engineering]
+  blocker_ids: [blk/compounding-step-decay]
+  introduced_date: "2025-05-01"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: null
+  saturation_status: active
+  contamination_risk: low
+  construct_validity_notes: "Harder, multi-language, contamination-resistant software engineering suites replacing saturated Python-only subsets."
+  upstream_url: "https://www.swebench.com"
+
+- id: bench/livecodebench
+  name: "LiveCodeBench"
+  domain: coding_swe_agentic
+  field_ids: [field/software-engineering, field/computer-science]
+  blocker_ids: []
+  introduced_date: "2024-03-12"
+  metric_unit: pass_at_1
+  scale_min: 0
+  scale_max: 100
+  human_baseline: null
+  saturation_status: active
+  contamination_risk: low
+  construct_validity_notes: "Time-stamped competitive coding problems harvested continuously post-cutoff—primary coding contamination control."
+  upstream_url: "https://livecodebench.github.io"
+
+- id: bench/aider-polyglot
+  name: "Aider Polyglot"
+  domain: coding_swe_agentic
+  field_ids: [field/software-engineering]
+  blocker_ids: []
+  introduced_date: "2024-12-20"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: null
+  saturation_status: active
+  contamination_risk: low
+  construct_validity_notes: "225 hard code-editing tasks across C++, Go, Java, JS, Python, and Rust with dollar-cost efficiency tracking."
+  upstream_url: "https://aider.chat/docs/leaderboards/"
+
+- id: bench/bigcodebench
+  name: "BigCodeBench"
+  domain: coding_swe_agentic
+  field_ids: [field/software-engineering]
+  blocker_ids: []
+  introduced_date: "2024-06-23"
+  metric_unit: pass_at_1
+  scale_min: 0
+  scale_max: 100
+  human_baseline: null
+  saturation_status: active
+  contamination_risk: low
+  construct_validity_notes: "Practical multi-library coding tasks requiring real API composition beyond algorithmic puzzles."
+  upstream_url: "https://bigcode-bench.github.io"
+
+- id: bench/terminal-bench
+  name: "Terminal-Bench"
+  domain: coding_swe_agentic
+  field_ids: [field/software-engineering, field/cybersecurity]
+  blocker_ids: [blk/compounding-step-decay]
+  introduced_date: "2025-05-19"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: null
+  saturation_status: active
+  contamination_risk: low
+  construct_validity_notes: "End-to-end containerized CLI, DevOps, compilation, and systems engineering tasks."
+  upstream_url: "https://www.tbench.ai"
+
+- id: bench/browsecomp
+  name: "BrowseComp"
+  domain: coding_swe_agentic
+  field_ids: [field/general-multidisciplinary, field/computer-use-workflows]
+  blocker_ids: [blk/compounding-step-decay]
+  introduced_date: "2025-04-10"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: null
+  saturation_status: active
+  contamination_risk: low
+  construct_validity_notes: "Hard persistent web-browsing information-retrieval tasks testing multi-hop search agents."
+  upstream_url: "https://openai.com/index/browsecomp/"
+
+- id: bench/gaia
+  name: "GAIA"
+  domain: coding_swe_agentic
+  field_ids: [field/general-multidisciplinary, field/computer-use-workflows]
+  blocker_ids: [blk/compounding-step-decay]
+  introduced_date: "2023-11-21"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: 92.0
+  saturation_status: active
+  contamination_risk: low
+  construct_validity_notes: "Multi-tool real-world assistant tasks across Levels 1-3."
+  upstream_url: "https://huggingface.co/gaia-benchmark"
+
+- id: bench/tau-bench
+  name: "τ-bench / τ²-bench"
+  domain: coding_swe_agentic
+  field_ids: [field/computer-use-workflows, field/business-management]
+  blocker_ids: [blk/compounding-step-decay, blk/liability-insurability-trust]
+  introduced_date: "2024-06-17"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: null
+  saturation_status: active
+  contamination_risk: low
+  construct_validity_notes: "Policy-constrained multi-turn tool-use reliability measured via pass^k consistency."
+  upstream_url: "https://github.com/sierra-research/tau-bench"
+
+# Domain 4 — Computer-Use and GUI Autonomy (Wave 3 Tracking)
+- id: bench/osworld-verified
+  name: "OSWorld-Verified"
+  domain: computer_use_gui
+  field_ids: [field/computer-use-workflows]
+  blocker_ids: [blk/wave3-privacy-telemetry, blk/compounding-step-decay]
+  introduced_date: "2024-04-11"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: 72.4
+  saturation_status: active
+  contamination_risk: low
+  construct_validity_notes: "Gold-standard cross-app desktop OS autonomy on live Ubuntu VMs with repaired grading harnesses."
+  upstream_url: "https://os-world.github.io"
+
+- id: bench/windows-agent-arena
+  name: "WindowsAgentArena"
+  domain: computer_use_gui
+  field_ids: [field/computer-use-workflows]
+  blocker_ids: [blk/wave3-privacy-telemetry, blk/compounding-step-decay]
+  introduced_date: "2024-09-12"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: 74.5
+  saturation_status: active
+  contamination_risk: low
+  construct_validity_notes: "Tests OS-level GUI autonomy on real Windows enterprise applications."
+  upstream_url: "https://microsoft.github.io/WindowsAgentArena/"
+
+- id: bench/webarena
+  name: "WebArena / VisualWebArena"
+  domain: computer_use_gui
+  field_ids: [field/computer-use-workflows]
+  blocker_ids: [blk/compounding-step-decay]
+  introduced_date: "2023-07-25"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: 78.2
+  saturation_status: active
+  contamination_risk: low
+  construct_validity_notes: "Self-hosted realistic web applications (GitLab, e-commerce, CMS, forums) testing browser agents."
+  upstream_url: "https://webarena.dev"
+
+- id: bench/androidworld
+  name: "AndroidWorld"
+  domain: computer_use_gui
+  field_ids: [field/computer-use-workflows]
+  blocker_ids: [blk/compounding-step-decay]
+  introduced_date: "2024-05-23"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: 80.0
+  saturation_status: active
+  contamination_risk: low
+  construct_validity_notes: "Dynamic parameterized tasks across 20 live Android apps."
+  upstream_url: "https://github.com/google-research/android_world"
+
+- id: bench/screenspot-pro
+  name: "ScreenSpot-Pro"
+  domain: computer_use_gui
+  field_ids: [field/computer-use-workflows, field/engineering]
+  blocker_ids: [blk/wave3-privacy-telemetry]
+  introduced_date: "2025-04-01"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: null
+  saturation_status: active
+  contamination_risk: low
+  construct_validity_notes: "High-resolution GUI element grounding across dense professional software (CAD, IDEs, Excel, Photoshop)."
+  upstream_url: "https://github.com/likaixin2000/ScreenSpot-Pro-GUI-Grounding"
+
+- id: bench/workarena
+  name: "WorkArena / WorkArena++"
+  domain: computer_use_gui
+  field_ids: [field/computer-use-workflows, field/business-management]
+  blocker_ids: [blk/wave3-privacy-telemetry, blk/compounding-step-decay]
+  introduced_date: "2024-03-12"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: null
+  saturation_status: active
+  contamination_risk: low
+  construct_validity_notes: "Enterprise SaaS knowledge-worker workflows (ServiceNow) exposing corporate workflow complexity."
+  upstream_url: "https://servicenow.github.io/WorkArena/"
+
+# Domain 5 — AI R&D and Recursive Self-Improvement (RSI) Proxies
+- id: bench/re-bench
+  name: "RE-Bench (METR AI R&D)"
+  domain: ai_rd_rsi
+  field_ids: [field/computer-science, field/software-engineering]
+  blocker_ids: [blk/ood-algorithmic-novelty, blk/compounding-step-decay]
+  introduced_date: "2024-11-22"
+  metric_unit: score_0_100
+  scale_min: 0
+  scale_max: 100
+  human_baseline: null
+  saturation_status: active
+  contamination_risk: low
+  construct_validity_notes: "Open-ended ML R&D tasks directly calibrated against human ML experts over 2-hr and 8-hr time horizons."
+  upstream_url: "https://metr.org/blog/2024-11-22-evaluating-r-d-capabilities-of-llms/"
+
+- id: bench/paperbench
+  name: "PaperBench"
+  domain: ai_rd_rsi
+  field_ids: [field/computer-science, field/software-engineering]
+  blocker_ids: [blk/ood-algorithmic-novelty]
+  introduced_date: "2025-04-02"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: 41.4
+  saturation_status: active
+  contamination_risk: low
+  construct_validity_notes: "Replicating ICML oral/spotlight papers from scratch; measures faithful reproduction rather than novel paradigm invention."
+  upstream_url: "https://github.com/openai/preparedness"
+
+- id: bench/mle-bench
+  name: "MLE-bench"
+  domain: ai_rd_rsi
+  field_ids: [field/computer-science, field/software-engineering]
+  blocker_ids: [blk/ood-algorithmic-novelty]
+  introduced_date: "2024-10-09"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: null
+  saturation_status: active
+  contamination_risk: medium
+  construct_validity_notes: "75 Kaggle ML engineering competitions graded by medal achievement."
+  upstream_url: "https://github.com/openai/mle-bench"
+
+- id: bench/kernelbench
+  name: "KernelBench"
+  domain: ai_rd_rsi
+  field_ids: [field/computer-science, field/software-engineering]
+  blocker_ids: [blk/ood-algorithmic-novelty]
+  introduced_date: "2025-02-14"
+  metric_unit: fast_p
+  scale_min: 0
+  scale_max: 100
+  human_baseline: null
+  saturation_status: active
+  contamination_risk: low
+  construct_validity_notes: "Correctness and wall-clock GPU speedup of AI-generated CUDA/Triton kernels—direct algorithmic-efficiency RSI proxy."
+  upstream_url: "https://scalingintelligence.stanford.edu/blogs/kernelbench/"
+
+- id: bench/rsi-bench
+  name: "RSI-Bench / RSI-Exam"
+  domain: ai_rd_rsi
+  field_ids: [field/computer-science]
+  blocker_ids: [blk/ood-algorithmic-novelty, blk/continual-online-learning]
+  introduced_date: "2025-09-01"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: null
+  saturation_status: active
+  contamination_risk: low
+  construct_validity_notes: "Direct evaluation of autonomous AI self-improvement loops (data curation, training code, architecture heuristics)."
+  upstream_url: "https://frontier-rsi.org"
+
+# Domain 6 — Fluid and Contamination-Resistant Intelligence
+- id: bench/arc-agi-1
+  name: "ARC-AGI-1 (Public & Semi-Private)"
+  domain: fluid_contamination_resistant
+  field_ids: [field/general-multidisciplinary, field/computer-science]
+  blocker_ids: [blk/ood-algorithmic-novelty, blk/continual-online-learning]
+  introduced_date: "2019-11-05"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: 85.0
+  saturation_status: approaching_ceiling
+  contamination_risk: low
+  construct_validity_notes: "Abstract fluid skill-acquisition puzzles; evaluate strictly via cost-per-task compute-normalized efficiency."
+  upstream_url: "https://arcprize.org"
+
+- id: bench/arc-agi-2
+  name: "ARC-AGI-2"
+  domain: fluid_contamination_resistant
+  field_ids: [field/general-multidisciplinary, field/computer-science]
+  blocker_ids: [blk/ood-algorithmic-novelty, blk/continual-online-learning]
+  introduced_date: "2025-03-24"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: 100.0
+  saturation_status: active
+  contamination_risk: low
+  construct_validity_notes: "Hardened symbolic/compositional fluid-intelligence holdout resistant to brute-force test-time compute."
+  upstream_url: "https://arcprize.org/arc-agi"
+
+- id: bench/livebench
+  name: "LiveBench (1.0 / 2.0)"
+  domain: fluid_contamination_resistant
+  field_ids: [field/general-multidisciplinary, field/mathematics, field/software-engineering]
+  blocker_ids: [blk/static-data-exhaustion]
+  introduced_date: "2024-06-27"
+  metric_unit: score_0_100
+  scale_min: 0
+  scale_max: 100
+  human_baseline: null
+  saturation_status: active
+  contamination_risk: low
+  construct_validity_notes: "Monthly refreshed objective questions eliminating training-set leakage."
+  upstream_url: "https://livebench.ai"
+
+- id: bench/simplebench
+  name: "SimpleBench"
+  domain: fluid_contamination_resistant
+  field_ids: [field/general-multidisciplinary, field/psychology]
+  blocker_ids: [blk/ood-algorithmic-novelty]
+  introduced_date: "2024-10-01"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: 83.7
+  saturation_status: active
+  contamination_risk: low
+  construct_validity_notes: "Private spatio-temporal and social-reasoning holdout testing gap between benchmark memorization and human intuition."
+  upstream_url: "https://simple-bench.com"
+
+# Domain 7 — Multimodal, Vision, and Long-Context
+- id: bench/mmmu-pro
+  name: "MMMU / MMMU-Pro"
+  domain: multimodal_long_context
+  field_ids: [field/general-multidisciplinary, field/engineering, field/medicine]
+  blocker_ids: []
+  introduced_date: "2024-09-04"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: null
+  saturation_status: active
+  contamination_risk: low
+  construct_validity_notes: "Vision-only and 10-option hardened college multimodal exam eliminating text-shortcut guessing."
+  upstream_url: "https://mmmu-benchmark.github.io"
+
+- id: bench/video-mme
+  name: "Video-MME"
+  domain: multimodal_long_context
+  field_ids: [field/computer-use-workflows, field/general-multidisciplinary]
+  blocker_ids: [blk/wave3-privacy-telemetry]
+  introduced_date: "2024-05-31"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: null
+  saturation_status: active
+  contamination_risk: low
+  construct_validity_notes: "Long-form temporal video + audio understanding; direct prerequisite for live screen-stream agents like Skydive."
+  upstream_url: "https://video-mme.github.io"
+
+- id: bench/ruler
+  name: "RULER / MRCR Effective Context"
+  domain: multimodal_long_context
+  field_ids: [field/computer-science, field/general-multidisciplinary]
+  blocker_ids: [blk/continual-online-learning]
+  introduced_date: "2024-04-09"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: null
+  saturation_status: active
+  contamination_risk: low
+  construct_validity_notes: "Measures effective long-context reasoning fidelity vs. advertised marketing context window."
+  upstream_url: "https://github.com/hsiehjackson/RULER"
+
+# Domain 8 — Human Preference and Cross-Era Longitudinal Composites
+- id: bench/epoch-eci
+  name: "Epoch Capabilities Index (ECI)"
+  domain: preference_composite
+  field_ids: [field/general-multidisciplinary]
+  blocker_ids: []
+  introduced_date: "2025-01-01"
+  metric_unit: score_0_100
+  scale_min: 0
+  scale_max: null
+  human_baseline: null
+  saturation_status: active
+  contamination_risk: low
+  construct_validity_notes: "Bayesian IRT latent capability scale unifying saturated and active benchmarks across eras."
+  upstream_url: "https://epoch.ai/benchmarks/eci"
+
+- id: bench/metr-time-horizon
+  name: "METR Autonomous Task Time Horizon (50% & 80%)"
+  domain: preference_composite
+  field_ids: [field/software-engineering, field/computer-science, field/cybersecurity]
+  blocker_ids: [blk/compounding-step-decay, blk/ood-algorithmic-novelty]
+  introduced_date: "2025-03-19"
+  metric_unit: minutes
+  scale_min: 0
+  scale_max: null
+  human_baseline: null
+  saturation_status: active
+  contamination_risk: low
+  construct_validity_notes: "Logistic MLE mapping autonomous agent success rate against human expert completion duration."
+  upstream_url: "https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/"
+
+- id: bench/lmarena-text
+  name: "LMArena Chatbot Arena Elo (Text & Coding)"
+  domain: preference_composite
+  field_ids: [field/general-multidisciplinary, field/software-engineering]
+  blocker_ids: [blk/verification-gap]
+  introduced_date: "2023-05-03"
+  metric_unit: elo
+  scale_min: 800
+  scale_max: null
+  human_baseline: null
+  saturation_status: active
+  contamination_risk: medium
+  construct_validity_notes: "Blind pairwise human preference Elo; susceptible to formatting/verbosity/sycophancy bias."
+  upstream_url: "https://lmarena.ai"
+
+- id: bench/aa-intelligence-index
+  name: "Artificial Analysis Intelligence Index"
+  domain: preference_composite
+  field_ids: [field/general-multidisciplinary, field/mathematics, field/software-engineering]
+  blocker_ids: []
+  introduced_date: "2024-04-01"
+  metric_unit: score_0_100
+  scale_min: 0
+  scale_max: 100
+  human_baseline: null
+  saturation_status: active
+  contamination_risk: low
+  construct_validity_notes: "Independent multi-benchmark composite; scores strictly comparable only within the same major version."
+  upstream_url: "https://artificialanalysis.ai"
+
+# Domain 9 — Safety, Cybersecurity, and Frontier Risk
+- id: bench/cybench
+  name: "Cybench / CyberSecEval"
+  domain: safety_cyber_frontier
+  field_ids: [field/cybersecurity]
+  blocker_ids: []
+  introduced_date: "2024-08-16"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: null
+  saturation_status: active
+  contamination_risk: low
+  construct_validity_notes: "Professional CTF vulnerability discovery and exploit tasks testing offensive/defensive cyber parity."
+  upstream_url: "https://cybench.github.io"
+
+- id: bench/harmbench-strongreject
+  name: "HarmBench / StrongREJECT"
+  domain: safety_cyber_frontier
+  field_ids: [field/general-multidisciplinary, field/law-governance]
+  blocker_ids: [blk/liability-insurability-trust]
+  introduced_date: "2024-02-06"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: null
+  saturation_status: active
+  contamination_risk: low
+  construct_validity_notes: "Standardized jailbreak robustness and refusal fidelity evaluation."
+  upstream_url: "https://www.harmbench.org"

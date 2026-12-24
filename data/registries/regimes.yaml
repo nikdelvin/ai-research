@@ -1,0 +1,84 @@
+- id: regime-a-fast-rsi
+  code: A
+  name: "Regime A: Fast Takeoff / Recursive Self-Improvement (RSI)"
+  horizon_window: "2027-2033"
+  core_thesis: "Autonomous AI R&D agents close the algorithmic self-improvement loop, compressing decades of software, ML architecture, and scientific progress into years and overwhelming infrastructure CapEx costs."
+  sovereign_floor_interaction: "National-security competition accelerates state mobilization and emergency grid permitting to avoid falling behind an intelligence discontinuity."
+  confirming_signals_by_year:
+    "2027": "Autonomous agents pass 75% on RE-Bench/PaperBench and independently author merged frontier kernel/architecture speedups."
+    "2030": "Verified AI-invented post-Transformer paradigms accelerate algorithmic efficiency >4x/yr; METR 80% horizon exceeds multi-week autonomous R&D; developer RCT speedups >100%."
+    "2035": "Sustained macroeconomic TFP growth >+3%/yr alongside rapid autonomous breakthroughs across math, software, and computational science."
+    "2040": "Autonomous AI systems drive the majority of frontier R&D and digital production globally."
+  falsifying_signals_by_year:
+    "2027": "Compute-normalized ECI slope flattens; RE-Bench and ARC-AGI-2 private holdouts stall; dev RCTs show <20% real speedup."
+    "2030": "No independently verified AI-invented paradigm-shifting architecture; compounding step decay and continual-learning gaps persist."
+    "2035": "Human researchers still lead conceptual scientific discovery; TFP growth stays near historical 0.5-1.5%/yr band."
+    "2040": "No evidence of closed-loop autonomous scientific self-acceleration."
+
+- id: regime-b-jagged-tool-ai
+  code: B
+  name: "Regime B: Jagged Bounded Domain Superintelligence (Tool-AI)"
+  horizon_window: "2026-2038"
+  core_thesis: "AI achieves extraordinary superhuman capability and profitable ROI in formally verifiable, data-dense digital domains (Code, Math, Cybersecurity, molecular design, narrow GUI workflows) while hitting persistent reliability ceilings in tacit, non-verifiable, and physical domains."
+  sovereign_floor_interaction: "Steady commercial enterprise profits plus defense cyber/ISR adoption sustain continuous R&D without requiring runaway AGI."
+  confirming_signals_by_year:
+    "2027": "Massive gains in SWE-bench Pro, FrontierMath, and Cybench paired with persistent gaps on messy enterprise WorkArena and open-ended judgment."
+    "2030": "Verified AI software/coding/cyber gross profit covers 5-year GPU depreciation while clinical, legal, and wet-lab autonomy remain human-supervised."
+    "2035": "Deep structural transformation of software, finance, and bioinformatics coexisting with steady human employment in physical, relational, and executive roles."
+    "2040": "AI behaves economically like ubiquitous industrial software/computing rather than unified human replacement."
+  falsifying_signals_by_year:
+    "2027": "Either uniform human-level autonomy breaks through messy open-ended domains (Regime A) OR enterprise ROI fails to scale (Regime E)."
+    "2030": "CapEx write-downs freeze frontier scaling OR autonomous general R&D closes the RSI loop."
+    "2035": "Complete cross-domain general autonomy across physical and tacit tasks eliminates the jagged frontier."
+    "2040": "Either runaway ASI or prolonged multi-decade stagnation."
+
+- id: regime-c-multi-wave-scurves
+  code: C
+  name: "Regime C: Multi-Wave S-Curves and Post-Transformer Paradigm Shifts"
+  horizon_window: "2026-2045+"
+  core_thesis: "Pure Transformer scaling hits diminishing returns across Wave 1-3 data walls, creating multi-year plateaus punctuated by distinct architectural breakthroughs (continual online learning, active world models, neuro-symbolic reasoning) over decades."
+  sovereign_floor_interaction: "State basic-science and defense R&D bridge multi-year commercial plateau valleys between architectural waves."
+  confirming_signals_by_year:
+    "2027": "Piecewise structural-break tests detect clear deceleration in Transformer pre-training scaling returns per dollar."
+    "2030": "Distinct non-Transformer architectures demonstrate >10x sample-efficiency and continual-learning gains over static-weight LLMs."
+    "2035": "Second/third paradigm waves unlock embodied robotics and physical-science acceleration after a 3-6 year Transformer plateau."
+    "2040": "Historical trajectory resembles a multi-decade staircase of discrete scientific inventions rather than a single smooth exponential."
+  falsifying_signals_by_year:
+    "2027": "Unbroken smooth scaling of existing Transformer + RLVR pipelines with zero structural deceleration."
+    "2030": "No viable post-Transformer architecture improves sample efficiency or continual learning."
+    "2035": "Either fast continuous RSI occurred already or AI remains permanently plateaued at 2020s capabilities."
+    "2040": "Single uninterrupted exponential or permanent ceiling."
+
+- id: regime-d-physical-institutional-saturation
+  code: D
+  name: "Regime D: Physical, Institutional, and Adoption Saturation (Solow Paradox 2.0)"
+  horizon_window: "2026-2040+"
+  core_thesis: "Cognitive benchmark scores climb high, yet grid/power bottlenecks, legal liability/insurability, corporate privacy walls, wet-lab latency, and organizational inertia decouple benchmark IQ from macroeconomic TFP growth for 10-20+ years (mirroring 1890s Electrification)."
+  sovereign_floor_interaction: "Slow institutional permitting, energy politics, and regulatory liability mandates dominate deployment speed regardless of lab capability."
+  confirming_signals_by_year:
+    "2027": "High ECI/benchmark scores coexist with <15% real-world productivity gains in replicated RCTs and rising grid/zoning delays."
+    "2030": "Penn World Table TFP growth remains flat (<+0.5%/yr delta) while liability exclusions and privacy rules restrict unsupervised enterprise autonomy."
+    "2035": "Productivity begins lifting slowly only after decade-long redesign of corporate workflows, legal liability frameworks, and power grids."
+    "2040": "Full economic diffusion mirrors electrification's 25-40 year institutional reorganization timeline."
+  falsifying_signals_by_year:
+    "2027": "Rapid unsupervised enterprise deployment and >30% replicated multi-sector RCT gains."
+    "2030": "Sustained macroeconomic TFP surge >+1.5%/yr across OECD economies."
+    "2035": "Fast institutional overhaul removes liability and grid bottlenecks within <5 years."
+    "2040": "Immediate frictionless diffusion achieved well before 2035."
+
+- id: regime-e-bubble-reset-digestion
+  code: E
+  name: "Regime E: Financial / CapEx Bubble Reset and Multi-Year Digestion Phase"
+  horizon_window: "2026-2035"
+  core_thesis: "Unclosed capability/reliability gaps, 3-6 yr GPU depreciation overhang, corporate/SPV debt strain, or labor-demand contraction outlast investor patience—triggering a 1847-Railway / 2001-Telecom style capital pullback while cheap surviving infrastructure and open weights diffuse slowly."
+  sovereign_floor_interaction: "Sovereign defense and national-security AI budgets establish a non-zero funding floor preventing total extinction, while private hyperscaler and neocloud CapEx contracts sharply."
+  confirming_signals_by_year:
+    "2027": "Hyperscaler AI CapEx guidance cuts >15-20% YoY, widening neocloud credit spreads, SPV restructurings, and sharp valuation compression."
+    "2030": "Audited net AI profit stays well below 5-yr GPU depreciation breakeven; frontier lab consolidation shrinks private cluster starts while open-weight models commoditize APIs."
+    "2035": "Gradual Perez-style Deployment Phase resumes on lower-cost amortized infrastructure and efficient architectures."
+    "2040": "AI matures as a low-margin utility following an early-cycle financial reset, echoing Telecom post-2001."
+  falsifying_signals_by_year:
+    "2027": "Verified AI net gross profit surges rapidly toward depreciation breakeven with rising hyperscaler ROIC and tight credit spreads."
+    "2030": "Uninterrupted private CapEx expansion funded organically by positive AI free cash flow without debt distress."
+    "2035": "No significant multi-year CapEx contraction or debt restructuring occurs across the cycle."
+    "2040": "Continuous profitable private scaling without an installation-phase financial reset."

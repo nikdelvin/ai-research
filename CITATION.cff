@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this dataset, software, or observatory in your research, please cite it as below."
+title: "ai-research: Unified FAIR Dataset, Meta-Analysis Engine, and Observatory of Artificial Intelligence Progression (2017-2040+)"
+type: dataset
+authors:
+  - family-names: Delvin
+    given-names: Nik
+repository-code: "https://github.com/nikdelvin/ai-research"
+version: "0.1.0-phase1"
+date-released: "2026-12-24"
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - artificial-intelligence
+  - large-language-models
+  - benchmarks
+  - scaling-laws
+  - training-data
+  - meta-analysis
+  - forecasting
+  - macroeconomics

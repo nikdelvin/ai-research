@@ -1,0 +1,119 @@
+- id: transformer
+  org_id: google-deepmind
+  name: "Transformer (Original)"
+  architecture_lineage: encoder_decoder
+  first_release_date: "2017-06-12"
+
+- id: bert
+  org_id: google-deepmind
+  name: "BERT"
+  architecture_lineage: encoder
+  first_release_date: "2018-10-11"
+
+- id: t5
+  org_id: google-deepmind
+  name: "T5"
+  architecture_lineage: encoder_decoder
+  first_release_date: "2019-10-23"
+
+- id: gpt
+  org_id: openai
+  name: "GPT Series"
+  architecture_lineage: decoder_dense
+  first_release_date: "2018-06-11"
+
+- id: openai-o
+  org_id: openai
+  name: "OpenAI o-Series (Reasoning)"
+  architecture_lineage: decoder_moe
+  first_release_date: "2024-09-12"
+
+- id: chinchilla
+  org_id: google-deepmind
+  name: "Chinchilla"
+  architecture_lineage: decoder_dense
+  first_release_date: "2022-03-29"
+
+- id: palm
+  org_id: google-deepmind
+  name: "PaLM"
+  architecture_lineage: decoder_dense
+  first_release_date: "2022-04-04"
+
+- id: gemini
+  org_id: google-deepmind
+  name: "Gemini"
+  architecture_lineage: omni_multimodal
+  first_release_date: "2023-12-06"
+
+- id: gemma
+  org_id: google-deepmind
+  name: "Gemma"
+  architecture_lineage: decoder_dense
+  first_release_date: "2024-02-21"
+
+- id: claude
+  org_id: anthropic
+  name: "Claude"
+  architecture_lineage: omni_multimodal
+  first_release_date: "2023-03-14"
+
+- id: llama
+  org_id: meta-ai
+  name: "Llama"
+  architecture_lineage: decoder_dense
+  first_release_date: "2023-02-24"
+
+- id: deepseek-v
+  org_id: deepseek
+  name: "DeepSeek-V (MLA MoE)"
+  architecture_lineage: decoder_moe
+  first_release_date: "2024-05-06"
+
+- id: deepseek-r
+  org_id: deepseek
+  name: "DeepSeek-R (RLVR Reasoning)"
+  architecture_lineage: decoder_moe
+  first_release_date: "2025-01-20"
+
+- id: qwen
+  org_id: alibaba-qwen
+  name: "Qwen"
+  architecture_lineage: decoder_moe
+  first_release_date: "2023-08-03"
+
+- id: mistral
+  org_id: mistral-ai
+  name: "Mistral / Mixtral"
+  architecture_lineage: decoder_moe
+  first_release_date: "2023-09-27"
+
+- id: grok
+  org_id: xai
+  name: "Grok"
+  architecture_lineage: decoder_moe
+  first_release_date: "2023-11-04"
+
+- id: kimi
+  org_id: moonshot-ai
+  name: "Kimi"
+  architecture_lineage: decoder_moe
+  first_release_date: "2023-10-09"
+
+- id: glm
+  org_id: zhipu-ai
+  name: "GLM"
+  architecture_lineage: decoder_dense
+  first_release_date: "2022-08-04"
+
+- id: olmo
+  org_id: allenai
+  name: "OLMo (Fully Open Science)"
+  architecture_lineage: decoder_dense
+  first_release_date: "2024-02-01"
+
+- id: pythia
+  org_id: eleutherai
+  name: "Pythia"
+  architecture_lineage: decoder_dense
+  first_release_date: "2023-04-03"

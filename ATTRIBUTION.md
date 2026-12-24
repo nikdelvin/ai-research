@@ -6,6 +6,8 @@
 
 > **Metadata-Only & Copyright Compliance Notice**: This repository never downloads, hosts, mirrors, redistributes, or links to copyrighted training corpora, paywalled full-text papers, or shadow-library payloads. Full Markdown snapshots are committed *exclusively* for permissively licensed artifacts (CC-BY, MIT, Apache-2.0, Public Domain). Proprietary lab blog posts, closed system cards, and commercial reports are represented solely as structured analytical digests with provenance metadata, SHA-256 capture hashes, and canonical/Wayback URLs.
 
+> **Defensive-Only Security Audit Notice**: Security, prompt-injection, cyber-asymmetry, alignment, and CBRN uplift records (`data/audits/security-audits.jsonl`) store strictly aggregate metrics, published evaluation citations, and defensive posture (`SecurityThreatAuditSchema.strict()`). Raw exploit code, weaponized jailbreak prompts, malware artifacts, or actionable biological/chemical protocols are strictly prohibited.
+
 > **Non-Investment-Advice Notice**: Corporate financial, CapEx, debt, energy, and historical bubble analyses derived from SEC EDGAR, FRED, JST Macrohistory, and other public sources constitute strictly academic economic research and are not financial, legal, or investment advice.
 
 ---
@@ -59,7 +61,8 @@
 | **SEC EDGAR XBRL API** | `https://data.sec.gov/api/xbrl/` | **U.S. Public Domain** | U.S. Securities and Exchange Commission (10-K / 10-Q filings; compliant `User-Agent`). |
 | **LBNL *Queued Up* Interconnection Data** | Lawrence Berkeley National Laboratory (`emp.lbl.gov`) | U.S. Gov Open Data | Rand et al., Lawrence Berkeley National Laboratory. |
 | **U.S. EIA & IEA Energy Data** | `eia.gov` · `iea.org` | U.S. Public Domain · IEA Terms | U.S. Energy Information Administration; International Energy Agency. |
-| **FRED & U.S. BLS** | `fred.stlouisfed.org` · `bls.gov` | Public / FRED Attribution | Federal Reserve Bank of St. Louis; U.S. Bureau of Labor Statistics. |
+| **FRED & U.S. BLS** | `fred.stlouisfed.org` · `bls.gov` | Public / FRED Attribution | Federal Reserve Bank of St. Louis (incl. DFII10 real yields & BAMLH0A0HYM2 HY spreads); U.S. Bureau of Labor Statistics. |
+| **Robert Shiller Stock Market & CAPE Dataset** | `https://shillerdata.com` (Yale University) | Academic Open Attribution | Robert J. Shiller, *Irrational Exuberance* U.S. Stock Markets 1871–Present dataset (strictly academic research, not investment advice). |
 
 ---
 

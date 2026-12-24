@@ -1,0 +1,251 @@
+- id: openai
+  name: "OpenAI"
+  org_type: frontier_lab
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2015
+  official_urls:
+    - "https://openai.com"
+
+- id: anthropic
+  name: "Anthropic"
+  org_type: frontier_lab
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2021
+  official_urls:
+    - "https://www.anthropic.com"
+
+- id: google-deepmind
+  name: "Google DeepMind"
+  org_type: frontier_lab
+  country_iso2: GB
+  sec_cik: "0001652044"
+  founded_year: 2010
+  official_urls:
+    - "https://deepmind.google"
+
+- id: alphabet
+  name: "Alphabet Inc."
+  org_type: hyperscaler
+  country_iso2: US
+  sec_cik: "0001652044"
+  founded_year: 1998
+  official_urls:
+    - "https://abc.xyz"
+
+- id: meta-ai
+  name: "Meta AI (Meta Platforms)"
+  org_type: hyperscaler
+  country_iso2: US
+  sec_cik: "0001326801"
+  founded_year: 2004
+  official_urls:
+    - "https://ai.meta.com"
+
+- id: deepseek
+  name: "DeepSeek"
+  org_type: frontier_lab
+  country_iso2: CN
+  sec_cik: null
+  founded_year: 2023
+  official_urls:
+    - "https://www.deepseek.com"
+
+- id: alibaba-qwen
+  name: "Alibaba Cloud (Qwen)"
+  org_type: hyperscaler
+  country_iso2: CN
+  sec_cik: "0001577552"
+  founded_year: 1999
+  official_urls:
+    - "https://qwenlm.github.io"
+
+- id: xai
+  name: "xAI"
+  org_type: frontier_lab
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2023
+  official_urls:
+    - "https://x.ai"
+
+- id: mistral-ai
+  name: "Mistral AI"
+  org_type: frontier_lab
+  country_iso2: FR
+  sec_cik: null
+  founded_year: 2023
+  official_urls:
+    - "https://mistral.ai"
+
+- id: moonshot-ai
+  name: "Moonshot AI (Kimi)"
+  org_type: frontier_lab
+  country_iso2: CN
+  sec_cik: null
+  founded_year: 2023
+  official_urls:
+    - "https://www.moonshot.cn"
+
+- id: zhipu-ai
+  name: "Zhipu AI (GLM)"
+  org_type: frontier_lab
+  country_iso2: CN
+  sec_cik: null
+  founded_year: 2019
+  official_urls:
+    - "https://www.zhipuai.cn"
+
+- id: cohere
+  name: "Cohere"
+  org_type: frontier_lab
+  country_iso2: CA
+  sec_cik: null
+  founded_year: 2019
+  official_urls:
+    - "https://cohere.com"
+
+- id: allenai
+  name: "Allen Institute for AI (Ai2)"
+  org_type: academic
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2014
+  official_urls:
+    - "https://allenai.org"
+
+- id: eleutherai
+  name: "EleutherAI"
+  org_type: open_collective
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2020
+  official_urls:
+    - "https://www.eleuther.ai"
+
+- id: bigcode
+  name: "BigCode / ServiceNow / Hugging Face"
+  org_type: open_collective
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2022
+  official_urls:
+    - "https://www.bigcode-project.org"
+
+- id: huggingface
+  name: "Hugging Face"
+  org_type: open_collective
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2016
+  official_urls:
+    - "https://huggingface.co"
+
+- id: together-ai
+  name: "Together AI"
+  org_type: frontier_lab
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2022
+  official_urls:
+    - "https://www.together.ai"
+
+- id: nvidia
+  name: "NVIDIA Corporation"
+  org_type: chipmaker
+  country_iso2: US
+  sec_cik: "0001045810"
+  founded_year: 1993
+  official_urls:
+    - "https://www.nvidia.com"
+
+- id: microsoft
+  name: "Microsoft Corporation"
+  org_type: hyperscaler
+  country_iso2: US
+  sec_cik: "0000789019"
+  founded_year: 1975
+  official_urls:
+    - "https://www.microsoft.com"
+
+- id: amazon
+  name: "Amazon.com, Inc. (AWS)"
+  org_type: hyperscaler
+  country_iso2: US
+  sec_cik: "0001018724"
+  founded_year: 1994
+  official_urls:
+    - "https://aws.amazon.com"
+
+- id: oracle
+  name: "Oracle Corporation"
+  org_type: hyperscaler
+  country_iso2: US
+  sec_cik: "0001341439"
+  founded_year: 1977
+  official_urls:
+    - "https://www.oracle.com"
+
+- id: tsmc
+  name: "Taiwan Semiconductor Manufacturing Company (TSMC)"
+  org_type: chipmaker
+  country_iso2: TW
+  sec_cik: "0001046179"
+  founded_year: 1987
+  official_urls:
+    - "https://www.tsmc.com"
+
+- id: asml
+  name: "ASML Holding N.V."
+  org_type: chipmaker
+  country_iso2: NL
+  sec_cik: "0000937966"
+  founded_year: 1984
+  official_urls:
+    - "https://www.asml.com"
+
+- id: coreweave
+  name: "CoreWeave"
+  org_type: hyperscaler
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2017
+  official_urls:
+    - "https://www.coreweave.com"
+
+- id: apple
+  name: "Apple Inc."
+  org_type: hyperscaler
+  country_iso2: US
+  sec_cik: "0000320193"
+  founded_year: 1976
+  official_urls:
+    - "https://machinelearning.apple.com"
+
+- id: epoch-ai
+  name: "Epoch AI"
+  org_type: eval_org
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2022
+  official_urls:
+    - "https://epoch.ai"
+
+- id: metr
+  name: "METR (Model Evaluation & Threat Research)"
+  org_type: eval_org
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2023
+  official_urls:
+    - "https://metr.org"
+
+- id: stanford-crfm
+  name: "Stanford CRFM / HAI"
+  org_type: academic
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2019
+  official_urls:
+    - "https://crfm.stanford.edu"

@@ -1,0 +1,227 @@
+- id: blk/static-data-exhaustion
+  order: 1
+  name: "Static Human Data Exhaustion, AI-Slopification, and Open-Web Enclosure"
+  ring: "1"
+  mechanism: "Exhaustion of finite high-quality Wave 1 human text (~300T effective stock), compounded by post-2022 synthetic web/code/media slopification, Stack Overflow human Q&A influx collapse, and bot-majority web enclosure (Cloudflare Pay-Per-Crawl & AI Labyrinth traps)."
+  affected_field_ids:
+    - field/general-multidisciplinary
+    - field/social-sciences
+    - field/arts-humanities
+    - field/software-engineering
+  tracking_indicators:
+    - "Epoch effective public human text stock"
+    - "Data Provenance Initiative robots.txt block rate"
+    - "Cloudflare Radar bot vs. human HTML share & AI crawler share"
+    - "Stack Exchange human Q&A posting influx vs. 2021 baseline"
+    - "Estimated post-2022 synthetic web content share"
+  current_severity_1_5: 5
+  bull_falsification_trigger: "Demonstrated multi-generation capability scaling on post-2022 open web and non-verifiable tasks without clean pre-2022 human influx or quality decay."
+  bear_confirmation_trigger: "Pre-training scaling curves flatten on non-verifiable benchmarks despite 10x compute increases while clean human web influx continues declining."
+
+- id: blk/wave3-privacy-telemetry
+  order: 2
+  name: "Wave 3 Computer-Use Telemetry and Enterprise Privacy Wall"
+  ring: "1"
+  mechanism: "Desktop agents (OpenAI Skydive, Claude Computer Use) aim to harvest live screen/audio/cursor trajectories, but GDPR, HIPAA, SOC2, and corporate MDM/DLP policies block telemetry on high-value enterprise desktops, biasing training streams toward consumer chores."
+  affected_field_ids:
+    - field/computer-use-workflows
+    - field/business-management
+    - field/medicine
+    - field/law-governance
+  tracking_indicators:
+    - "OSWorld-Verified vs. WorkArena enterprise task score gap"
+    - "Enterprise MDM/DLP opt-out rates for desktop AI screen streaming"
+    - "Regulatory privacy rulings on desktop screen-action training"
+  current_severity_1_5: 4
+  bull_falsification_trigger: "Zero-retention synthetic or federated enterprise workflow agents surpass 85% reliable autonomy on WorkArena/real ERP benchmarks by 2029."
+  bear_confirmation_trigger: "Enterprise GUI autonomy plateaus below 50% due to strict corporate privacy blocks and private internal-state unavailability."
+
+- id: blk/verification-gap
+  order: 3
+  name: "The Verification Gap (RLVR Boundary)"
+  ring: "1"
+  mechanism: "Reinforcement learning with verifiable rewards (RLVR) drives rapid progress where compilers, proof checkers, or CTF sandboxes exist, but lacks objective reward signals in open-ended research, management, medicine, and law—exposing non-verifiable synthetic data to model collapse."
+  affected_field_ids:
+    - field/business-management
+    - field/law-governance
+    - field/social-sciences
+    - field/medicine
+    - field/arts-humanities
+  tracking_indicators:
+    - "Capability divergence between verifiable (SWE/Math/Cyber) vs. non-verifiable benchmarks"
+    - "Reward-hacking and sycophancy rates on judge-scored open-ended tasks"
+  current_severity_1_5: 5
+  bull_falsification_trigger: "Process reward models or world-model verifiers sustain multi-generation RL improvement in non-verifiable legal, strategic, and open scientific domains without reward hacking."
+  bear_confirmation_trigger: "Capability gains remain overwhelmingly concentrated in formally verifiable domains while open-ended judgment tasks stall or regress via Goodharting."
+
+- id: blk/compounding-step-decay
+  order: 4
+  name: "Compounding Long-Horizon Reliability Decay (p^n Collapse)"
+  ring: "1"
+  mechanism: "In multi-step autonomous computer-use or enterprise workflows lacking cheap reversible rollbacks, per-step error probability compounds exponentially (e.g., 95% per-step accuracy yields 7.7% end-to-end reliability across 50 sequential steps)."
+  affected_field_ids:
+    - field/computer-use-workflows
+    - field/software-engineering
+    - field/business-management
+  tracking_indicators:
+    - "pass^k consistency on tau-bench and OSWorld-Verified"
+    - "Ratio between METR 80% reliability horizon and 50% horizon"
+    - "Production human-takeover rates in live computer-use sessions"
+  current_severity_1_5: 4
+  bull_falsification_trigger: "Frontier agents achieve >=99.9% per-step error-recovery reliability and METR 80% autonomous time horizons exceeding 40 human hours before 2030."
+  bear_confirmation_trigger: "METR 80% horizon lags 50% horizon by >10x and production agents require continuous human babysitting across multi-hour workflows."
+
+- id: blk/continual-online-learning
+  order: 5
+  name: "Lack of Continual Online Learning and Sample-Efficiency Gap"
+  ring: "1"
+  mechanism: "Frozen post-deployment weights and brittle context-window retrieval prevent genuine on-the-job skill acquisition without catastrophic forgetting; models still require 10^4x-10^5x more tokens than human childhood learning."
+  affected_field_ids:
+    - field/computer-science
+    - field/general-multidisciplinary
+    - field/computer-use-workflows
+  tracking_indicators:
+    - "Tokens required for human-parity domain acquisition vs. biological baseline"
+    - "Longitudinal continual-learning retention without weight replay collapse"
+  current_severity_1_5: 5
+  bull_falsification_trigger: "Production architectures acquire persistent novel institutional skills online from sparse feedback without catastrophic forgetting and shrink the sample-efficiency gap by >=100x."
+  bear_confirmation_trigger: "Deployments continue relying on static frozen weights, external RAG hacks, and periodic multi-hundred-million-dollar full retraining cycles."
+
+- id: blk/ood-algorithmic-novelty
+  order: 6
+  name: "Out-of-Distribution Algorithmic Novelty vs. Interpolation"
+  ring: "1"
+  mechanism: "Reproducing published ICML papers (PaperBench) or tuning Kaggle pipelines (MLE-bench) tests high-dimensional interpolation, whereas Recursive Self-Improvement requires inventing genuinely novel out-of-distribution architectures and scientific paradigms."
+  affected_field_ids:
+    - field/computer-science
+    - field/mathematics
+    - field/physics-astronomy
+  tracking_indicators:
+    - "Verified AI-invented novel peer-reviewed architectures or math theorems"
+    - "ARC-AGI-2 private compute-normalized efficiency"
+    - "RE-Bench & RSI-Bench open-ended discovery scores"
+  current_severity_1_5: 5
+  bull_falsification_trigger: "Autonomous AI systems independently discover multiple peer-reviewed SOTA ML architectures or frontier mathematical breakthroughs that measurably accelerate training efficiency without human conceptual steering."
+  bear_confirmation_trigger: "AI R&D agents plateau at incremental hyperparameter/kernel tuning while conceptual breakthroughs remain human-led."
+
+- id: blk/physical-wetlab-latency
+  order: 7
+  name: "Physical, Wet-Lab, and Experimental Feedback Latency (Moravec 2.0)"
+  ring: "1-2"
+  mechanism: "Biology, chemistry, materials synthesis, clinical trials, and semiconductor fabrication are governed by irreducible physical clock speeds, biological incubation times, and physical instrumentation that GPU compute alone cannot compress."
+  affected_field_ids:
+    - field/biochemistry-molecular-biology
+    - field/chemistry
+    - field/materials-science
+    - field/medicine
+    - field/pharmacology-toxicology
+  tracking_indicators:
+    - "Novel FDA NME approval counts and clinical trial durations"
+    - "Closed-loop autonomous robotic wet-lab throughput and synthesis yield"
+  current_severity_1_5: 4
+  bull_falsification_trigger: "In-silico biological/materials simulators reach clinical-predictive fidelity that halves real-world FDA drug and material commercialization timelines."
+  bear_confirmation_trigger: "Computational candidate generation explodes while clinical trial failure rates and physical synthesis timelines remain statistically unchanged."
+
+- id: blk/energy-grid-zoning-ceilings
+  order: 8
+  name: "Electrical Grid, Power, Land Zoning, and Local Backlash Ceilings"
+  ring: "2"
+  mechanism: "3-7 year utility transmission interconnection queues, transformer and gas-turbine shortages, 5-10+ year nuclear timelines, freshwater limits, municipal zoning moratoriums, and residential electricity-bill backlash physically throttle gigawatt data-center scaling."
+  affected_field_ids:
+    - field/energy
+    - field/engineering
+    - field/environmental-science
+  tracking_indicators:
+    - "LBNL Queued Up median transmission interconnection wait time"
+    - "Delayed or cancelled GW share in Epoch/tracked AI data centers"
+    - "Regional industrial electricity CPI and municipal moratorium counts"
+  current_severity_1_5: 4
+  bull_falsification_trigger: "Behind-the-meter power, streamlined permitting, and 10x hardware inference energy efficiency allow uninterrupted multi-GW cluster buildout on schedule through 2030."
+  bear_confirmation_trigger: "Over 30% of announced gigawatt AI campuses suffer multi-year power/zoning delays or cancellations, capping global training cluster growth."
+
+- id: blk/capex-depreciation-patience
+  order: 9
+  name: "CapEx Overhang, 3-6 Year GPU Depreciation Trap, and Investor Patience"
+  ring: "2"
+  mechanism: "Unlike 30-50 year rail or dark-fiber assets, AI GPUs economically depreciate in 3-6 years; trillion-dollar CapEx funded via FCF compression, SPVs, neocloud debt, and circular vendor financing requires hundreds of billions in annual incremental net profit before investor patience expires."
+  affected_field_ids:
+    - field/economics-finance
+    - field/business-management
+  tracking_indicators:
+    - "GPU depreciation breakeven ratio vs. verified net AI gross profit"
+    - "AI CapEx % of GDP vs. historical Railroad/Telecom peaks"
+    - "Hyperscaler FCF conversion, neocloud credit spreads, and vendor-financing share"
+  current_severity_1_5: 4
+  bull_falsification_trigger: "Audited net AI recurring gross profit surpasses annualized 5-year GPU depreciation with rising hyperscaler ROIC and contracting reliance on vendor financing."
+  bear_confirmation_trigger: "Hyperscaler CapEx cuts exceed 20% YoY, neocloud/SPV debt restructurings occur, and equity/debt markets reprice AI infrastructure downward."
+
+- id: blk/liability-insurability-trust
+  order: 10
+  name: "Legal Liability, Malpractice, Regulatory Clearance, and Insurability"
+  ring: "2-3"
+  mechanism: "Even 99%-accurate autonomous agents stall in medicine, finance, law, aviation, and enterprise operations until tort liability, malpractice underwriting, cyber-insurance, and regulatory clearances establish who bears tail-risk failures."
+  affected_field_ids:
+    - field/law-governance
+    - field/medicine
+    - field/economics-finance
+    - field/computer-use-workflows
+  tracking_indicators:
+    - "Commercial insurance underwriting terms for autonomous AI agents"
+    - "FDA/SEC/bar regulatory clearances for unsupervised autonomous operation"
+  current_severity_1_5: 4
+  bull_falsification_trigger: "Major insurers and regulators establish standardized autonomous-agent liability markets enabling rapid unsupervised enterprise adoption by 2029."
+  bear_confirmation_trigger: "Liability exclusions and mandatory human-in-the-loop legal mandates prevent headcount-replacing autonomy across regulated industries for >10 years."
+
+- id: blk/macro-demand-fiscal-shock
+  order: 11
+  name: "Macroeconomic Labor-Displacement, Aggregate Demand, and Labor-Tax Fiscal Shock"
+  ring: "2-3"
+  mechanism: "Mass white-collar payroll reduction without equivalent task reinstatement or fiscal redesign erodes both household consumer purchasing power (needed to repay AI CapEx) and OECD government revenue (60-75% reliant on labor/payroll taxes) while eroding the junior-to-senior apprenticeship pipeline."
+  affected_field_ids:
+    - field/economics-finance
+    - field/social-sciences
+    - field/law-governance
+  tracking_indicators:
+    - "Labor share of GDP and household demand indicators (FRED/BLS)"
+    - "Entry-level white-collar hiring share (Apprenticeship Cliff)"
+    - "OECD labor/payroll tax share vs. sovereign debt-servicing ratios"
+  current_severity_1_5: 3
+  bull_falsification_trigger: "Task reinstatement and Jevons demand elasticity keep real wages, labor share, and fiscal balances stable while Penn World Table TFP accelerates >+1.5%/yr."
+  bear_confirmation_trigger: "Rapid labor-share compression triggers consumer demand contraction, widening sovereign fiscal deficits, and acute political/regulatory backlash."
+
+- id: blk/geopolitical-chokepoint-shock
+  order: 12
+  name: "Semiconductor, Lithography, Critical-Mineral, and Kinetic Geopolitical Chokepoints"
+  ring: "3"
+  mechanism: "Extreme geographic concentration in Taiwan leading-edge fabs (TSMC), Dutch EUV lithography (ASML), HBM memory, grid transformers, and critical minerals exposes global compute supply to export controls, embargoes, or kinetic conflict."
+  affected_field_ids:
+    - field/engineering
+    - field/energy
+    - field/economics-finance
+  tracking_indicators:
+    - "Geographic concentration share of sub-3nm fab capacity and HBM"
+    - "Export-control tightening events and critical-mineral supply balances"
+    - "SIPRI defense budgets vs. sovereign fab diversification progress"
+  current_severity_1_5: 4
+  bull_falsification_trigger: "Geographically diversified leading-edge fab and mineral supply chains eliminate single-region >50% chokepoint concentration without kinetic disruption."
+  bear_confirmation_trigger: "Severe export embargoes or Taiwan Strait kinetic disruption cuts global frontier accelerator shipments by >40% for multiple years."
+
+- id: blk/adversarial-agentic-security
+  order: 13
+  name: "Adversarial Agentic Security, Prompt Injection, Data Poisoning, and Cyber Asymmetry"
+  ring: "1-2"
+  mechanism: "Unsolved indirect prompt injection ('Confused Deputy' hijacking when Wave 3 desktop/MCP agents touch private data, untrusted inputs, and external actions), pre-training/RAG data poisoning and sleeper backdoors, API distillation/abliteration stripping safety guards, and autonomous cyber offense outpacing legacy enterprise patching create a hard security barrier to unsupervised deployment."
+  affected_field_ids:
+    - field/cybersecurity
+    - field/computer-use-workflows
+    - field/software-engineering
+    - field/business-management
+    - field/law-governance
+  tracking_indicators:
+    - "Indirect prompt-injection attack success rate (ASR) on Wave 3 / MCP enterprise agent benchmarks"
+    - "Autonomous zero-day exploit discovery vs. enterprise mean-time-to-patch ratio (Cybench / DARPA AIxCC)"
+    - "RLVR reward-hacking and evaluation-sandbagging incidence across frontier coding/autonomy agents"
+    - "Cyber-insurance policy exclusions and documented production agent security breaches"
+  current_severity_1_5: 5
+  bull_falsification_trigger: "Formally verifiable capability-sandboxed / privilege-separated agent architectures hold adversarial indirect prompt-injection ASR below 0.1% in enterprise environments while automated defensive patching outpaces exploit discovery."
+  bear_confirmation_trigger: "Indirect prompt injection remains bypassable (>5% ASR) on frontier Wave 3 desktop/MCP agents and high-profile autonomous breaches force enterprise deployment freezes and cyber-insurance exclusions."

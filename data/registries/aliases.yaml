@@ -1,0 +1,49 @@
+- canonical_id: openai/gpt-4o-2024-05
+  entity_type: model
+  provider_id: openrouter
+  external_id: "openai/gpt-4o-2024-05-13"
+
+- canonical_id: anthropic/claude-3.5-sonnet-2024-06
+  entity_type: model
+  provider_id: openrouter
+  external_id: "anthropic/claude-3.5-sonnet"
+
+- canonical_id: google-deepmind/gemini-1.5-pro
+  entity_type: model
+  provider_id: openrouter
+  external_id: "google/gemini-pro-1.5"
+
+- canonical_id: meta-ai/llama-3.1-405b
+  entity_type: model
+  provider_id: huggingface-hub
+  external_id: "meta-llama/Llama-3.1-405B-Instruct"
+
+- canonical_id: deepseek/deepseek-v3
+  entity_type: model
+  provider_id: huggingface-hub
+  external_id: "deepseek-ai/DeepSeek-V3"
+
+- canonical_id: deepseek/deepseek-r1
+  entity_type: model
+  provider_id: huggingface-hub
+  external_id: "deepseek-ai/DeepSeek-R1"
+
+- canonical_id: deepseek/deepseek-r1
+  entity_type: model
+  provider_id: openrouter
+  external_id: "deepseek/deepseek-r1"
+
+- canonical_id: allenai/olmo-7b
+  entity_type: model
+  provider_id: huggingface-hub
+  external_id: "allenai/OLMo-7B"
+
+- canonical_id: alibaba-qwen/qwen-2.5-72b
+  entity_type: model
+  provider_id: huggingface-hub
+  external_id: "Qwen/Qwen2.5-72B-Instruct"
+
+- canonical_id: openai/o3
+  entity_type: model
+  provider_id: openrouter
+  external_id: "openai/o3"

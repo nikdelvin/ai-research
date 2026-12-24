@@ -1,0 +1,620 @@
+# Class 1 — Open Scholarly Aggregators and Preprints
+- id: src/openalex
+  name: "OpenAlex Global Scholarly Graph"
+  data_wave: wave_1_static
+  source_class: open_scholarly
+  legal_access_tier: open_permissive
+  doc_count_est: 260000000
+  raw_bytes_est: null
+  tokens_low: null
+  tokens_mid: null
+  tokens_high: null
+  pre_2022_cleanroom_available: true
+  synthetic_contamination_pct_est: 5
+  primary_field_ids: [field/general-multidisciplinary, field/medicine, field/computer-science, field/physics-astronomy, field/biochemistry-molecular-biology]
+  metadata_stats_url: "https://api.openalex.org/works?group_by=primary_topic.field.id"
+  update_cadence: continuous
+  notes: "CC0 bibliographic denominator across 26 academic fields with live OA vs. paywalled splits."
+
+- id: src/core-ac-uk
+  name: "CORE (COnnecting REpositories — 16,260 Data Providers)"
+  data_wave: wave_1_static
+  source_class: open_scholarly
+  legal_access_tier: open_access_restricted
+  doc_count_est: 403000000
+  raw_bytes_est: null
+  tokens_low: 800000000000
+  tokens_mid: 1800000000000
+  tokens_high: 3200000000000
+  pre_2022_cleanroom_available: true
+  synthetic_contamination_pct_est: 5
+  primary_field_ids: [field/general-multidisciplinary, field/medicine, field/social-sciences, field/engineering]
+  metadata_stats_url: "https://core.ac.uk/data-providers"
+  update_cadence: continuous
+  notes: "~403M deduplicated works and ~226M free-to-read full texts harvested from 16,260 global institutional repositories."
+
+- id: src/arxiv
+  name: "arXiv e-Print Archive (LaTeX & PDF)"
+  data_wave: wave_1_static
+  source_class: open_scholarly
+  legal_access_tier: open_access_restricted
+  doc_count_est: 2700000
+  raw_bytes_est: null
+  tokens_low: 20000000000
+  tokens_mid: 35000000000
+  tokens_high: 55000000000
+  pre_2022_cleanroom_available: true
+  synthetic_contamination_pct_est: 8
+  primary_field_ids: [field/physics-astronomy, field/mathematics, field/computer-science]
+  metadata_stats_url: "https://arxiv.org/stats/monthly_submissions"
+  update_cadence: continuous
+  notes: "Highest-density LaTeX mathematical, physics, and CS preprint corpus; anchor of The Pile, RedPajama, and Proof-Pile."
+
+- id: src/pubmed-pmc
+  name: "PubMed and PubMed Central (PMC Open Access)"
+  data_wave: wave_1_static
+  source_class: open_scholarly
+  legal_access_tier: open_permissive
+  doc_count_est: 11000000
+  raw_bytes_est: null
+  tokens_low: 50000000000
+  tokens_mid: 85000000000
+  tokens_high: 130000000000
+  pre_2022_cleanroom_available: true
+  synthetic_contamination_pct_est: 10
+  primary_field_ids: [field/medicine, field/biochemistry-molecular-biology, field/immunology-microbiology, field/pharmacology-toxicology]
+  metadata_stats_url: "https://pmc.ncbi.nlm.nih.gov/tools/openftlist/"
+  update_cadence: continuous
+  notes: "Premier open full-text biomedical XML corpus powering bioinformatics and clinical QA."
+
+- id: src/biorxiv-medrxiv-chemrxiv
+  name: "bioRxiv, medRxiv, and ChemRxiv Preprints"
+  data_wave: wave_1_static
+  source_class: open_scholarly
+  legal_access_tier: open_access_restricted
+  doc_count_est: 400000
+  raw_bytes_est: null
+  tokens_low: 2000000000
+  tokens_mid: 4000000000
+  tokens_high: 7000000000
+  pre_2022_cleanroom_available: true
+  synthetic_contamination_pct_est: 10
+  primary_field_ids: [field/biochemistry-molecular-biology, field/medicine, field/chemistry]
+  metadata_stats_url: "https://www.biorxiv.org"
+  update_cadence: continuous
+  notes: "Rapid life-science and chemistry preprint repositories."
+
+- id: src/s2orc-pes2o
+  name: "Semantic Scholar S2ORC and Ai2 peS2o"
+  data_wave: wave_1_static
+  source_class: open_scholarly
+  legal_access_tier: open_permissive
+  doc_count_est: 40000000
+  raw_bytes_est: null
+  tokens_low: 47000000000
+  tokens_mid: 75000000000
+  tokens_high: 120000000000
+  pre_2022_cleanroom_available: true
+  synthetic_contamination_pct_est: 4
+  primary_field_ids: [field/general-multidisciplinary, field/computer-science, field/medicine, field/biochemistry-molecular-biology]
+  metadata_stats_url: "https://huggingface.co/datasets/allenai/peS2o"
+  update_cadence: annual
+  notes: "Cleaned GROBID-parsed academic pretraining corpus anchoring Dolma and The Common Pile."
+
+- id: src/base-search
+  name: "BASE (Bielefeld Academic Search Engine)"
+  data_wave: wave_1_static
+  source_class: open_scholarly
+  legal_access_tier: open_access_restricted
+  doc_count_est: 350000000
+  raw_bytes_est: null
+  tokens_low: null
+  tokens_mid: null
+  tokens_high: null
+  pre_2022_cleanroom_available: true
+  synthetic_contamination_pct_est: null
+  primary_field_ids: [field/general-multidisciplinary]
+  metadata_stats_url: "https://www.base-search.net"
+  update_cadence: continuous
+  notes: "Major European institutional repository aggregator indexed in Scolary."
+
+- id: src/zenodo-hal-openaire
+  name: "Zenodo, HAL, OpenAIRE, DOAJ, and SSRN"
+  data_wave: wave_1_static
+  source_class: open_scholarly
+  legal_access_tier: open_permissive
+  doc_count_est: 25000000
+  raw_bytes_est: null
+  tokens_low: 40000000000
+  tokens_mid: 90000000000
+  tokens_high: 180000000000
+  pre_2022_cleanroom_available: true
+  synthetic_contamination_pct_est: null
+  primary_field_ids: [field/general-multidisciplinary, field/economics-finance, field/physics-astronomy, field/social-sciences]
+  metadata_stats_url: "https://zenodo.org"
+  update_cadence: continuous
+  notes: "Open-science repositories hosting European research outputs, datasets, and social-science working papers."
+
+- id: src/scolary-directory
+  name: "Scolary Scholarly Discovery Directory"
+  data_wave: wave_1_static
+  source_class: open_scholarly
+  legal_access_tier: open_access_restricted
+  doc_count_est: null
+  raw_bytes_est: null
+  tokens_low: null
+  tokens_mid: null
+  tokens_high: null
+  pre_2022_cleanroom_available: true
+  synthetic_contamination_pct_est: null
+  primary_field_ids: [field/general-multidisciplinary]
+  metadata_stats_url: "https://scolary.com/tools"
+  update_cadence: quarterly
+  notes: "Curated meta-directory of scholarly search engines, clinical registries, and open research tools."
+
+- id: src/bio-sequence-banks
+  name: "GenBank, PDB, UniProt, and AlphaFold DB"
+  data_wave: wave_1_static
+  source_class: open_scholarly
+  legal_access_tier: open_permissive
+  doc_count_est: 250000000
+  raw_bytes_est: null
+  tokens_low: 1000000000000
+  tokens_mid: 5000000000000
+  tokens_high: 20000000000000
+  pre_2022_cleanroom_available: true
+  synthetic_contamination_pct_est: 1
+  primary_field_ids: [field/biochemistry-molecular-biology, field/immunology-microbiology]
+  metadata_stats_url: "https://www.rcsb.org/stats"
+  update_cadence: continuous
+  notes: "Structured genomic/protein sequence and 3D structure databases explaining computational biology's rapid scaling."
+
+# Class 2 — Code Forges and Security Artifacts
+- id: src/github
+  name: "GitHub Public Code Repositories, Issues, and PRs"
+  data_wave: wave_1_static
+  source_class: code_security
+  legal_access_tier: public_web_scraped
+  doc_count_est: 420000000
+  raw_bytes_est: null
+  tokens_low: 1000000000000
+  tokens_mid: 4000000000000
+  tokens_high: 12000000000000
+  pre_2022_cleanroom_available: true
+  synthetic_contamination_pct_est: 30
+  primary_field_ids: [field/software-engineering, field/computer-science, field/cybersecurity]
+  metadata_stats_url: "https://github.com/about"
+  update_cadence: continuous
+  notes: "Primary substrate of Software Engineering dominance; experiencing steep post-2023 AI-generated repo and PR slopification."
+
+- id: src/gitlab-bitbucket
+  name: "GitLab and Bitbucket Public Repositories"
+  data_wave: wave_1_static
+  source_class: code_security
+  legal_access_tier: public_web_scraped
+  doc_count_est: 25000000
+  raw_bytes_est: null
+  tokens_low: 100000000000
+  tokens_mid: 300000000000
+  tokens_high: 800000000000
+  pre_2022_cleanroom_available: true
+  synthetic_contamination_pct_est: 25
+  primary_field_ids: [field/software-engineering, field/cybersecurity]
+  metadata_stats_url: "https://about.gitlab.com"
+  update_cadence: continuous
+  notes: "Secondary public Git forges archived alongside GitHub inside Software Heritage."
+
+- id: src/software-heritage
+  name: "Software Heritage Universal Source Code Archive"
+  data_wave: wave_1_static
+  source_class: code_security
+  legal_access_tier: open_permissive
+  doc_count_est: 20000000000
+  raw_bytes_est: null
+  tokens_low: 1500000000000
+  tokens_mid: 4500000000000
+  tokens_high: 10000000000000
+  pre_2022_cleanroom_available: true
+  synthetic_contamination_pct_est: 15
+  primary_field_ids: [field/software-engineering, field/computer-science]
+  metadata_stats_url: "https://archive.softwareheritage.org/api/1/stat/counters/"
+  update_cadence: continuous
+  notes: "Deduplicated Merkle-DAG archive powering BigCode's The Stack v2 across 600+ programming languages."
+
+- id: src/stack-exchange
+  name: "Stack Overflow and Stack Exchange Network"
+  data_wave: wave_1_static
+  source_class: code_security
+  legal_access_tier: open_access_restricted
+  doc_count_est: 60000000
+  raw_bytes_est: null
+  tokens_low: 15000000000
+  tokens_mid: 25000000000
+  tokens_high: 40000000000
+  pre_2022_cleanroom_available: true
+  synthetic_contamination_pct_est: 15
+  primary_field_ids: [field/software-engineering, field/mathematics, field/physics-astronomy, field/cybersecurity]
+  metadata_stats_url: "https://data.stackexchange.com"
+  update_cadence: quarterly
+  notes: "Ultra-high-signal human debugging Q&A; post-2022 human posting collapsed sharply as devs migrated to private LLM chat."
+
+- id: src/cve-ctf-security
+  name: "NVD/CVE, Exploit-DB, MITRE ATT&CK, and Public CTF Writeups"
+  data_wave: wave_1_static
+  source_class: code_security
+  legal_access_tier: open_permissive
+  doc_count_est: 1000000
+  raw_bytes_est: null
+  tokens_low: 2000000000
+  tokens_mid: 6000000000
+  tokens_high: 15000000000
+  pre_2022_cleanroom_available: true
+  synthetic_contamination_pct_est: 10
+  primary_field_ids: [field/cybersecurity, field/software-engineering]
+  metadata_stats_url: "https://nvd.nist.gov"
+  update_cadence: continuous
+  notes: "Structured vulnerability, exploit PoC, and CTF corpora fueling top-3 cybersecurity capability."
+
+# Class 3 — General and Educational Web Crawls
+- id: src/common-crawl
+  name: "Common Crawl Web Archive (~300B+ Pages)"
+  data_wave: wave_1_static
+  source_class: web_crawl_forums
+  legal_access_tier: public_web_scraped
+  doc_count_est: 300000000000
+  raw_bytes_est: null
+  tokens_low: 15000000000000
+  tokens_mid: 100000000000000
+  tokens_high: 300000000000000
+  pre_2022_cleanroom_available: true
+  synthetic_contamination_pct_est: 45
+  primary_field_ids: [field/general-multidisciplinary, field/social-sciences, field/business-management]
+  metadata_stats_url: "https://commoncrawl.github.io/cc-crawl-statistics/"
+  update_cadence: monthly
+  notes: "Backbone of FineWeb, Dolma, DCLM, and closed LLMs; post-2022 crawls face heavy AI-slopification and robots.txt attrition."
+
+- id: src/wikipedia-wikidata
+  name: "Wikipedia and Wikidata (Multilingual)"
+  data_wave: wave_1_static
+  source_class: web_crawl_forums
+  legal_access_tier: open_permissive
+  doc_count_est: 65000000
+  raw_bytes_est: null
+  tokens_low: 25000000000
+  tokens_mid: 45000000000
+  tokens_high: 75000000000
+  pre_2022_cleanroom_available: true
+  synthetic_contamination_pct_est: 5
+  primary_field_ids: [field/general-multidisciplinary, field/arts-humanities, field/social-sciences]
+  metadata_stats_url: "https://stats.wikimedia.org"
+  update_cadence: monthly
+  notes: "Universal high-trust human-edited factual backbone upsampled heavily across virtually all LLMs."
+
+- id: src/reddit-forums
+  name: "Reddit, Hacker News, and Public Discussion Forums"
+  data_wave: wave_1_static
+  source_class: web_crawl_forums
+  legal_access_tier: commercial_licensed
+  doc_count_est: 15000000000
+  raw_bytes_est: null
+  tokens_low: 300000000000
+  tokens_mid: 700000000000
+  tokens_high: 1500000000000
+  pre_2022_cleanroom_available: true
+  synthetic_contamination_pct_est: 30
+  primary_field_ids: [field/general-multidisciplinary, field/social-sciences, field/psychology]
+  metadata_stats_url: "https://www.redditinc.com"
+  update_cadence: continuous
+  notes: "Shifted from open scraping (Pushshift) to paid commercial licensing (Google, OpenAI) amid rising bot traffic."
+
+# Class 4 — Books, Bibliographic Catalogs, and Shadow Libraries (Metadata/Stock Only)
+- id: src/oclc-worldcat
+  name: "OCLC WorldCat Bibliographic Universe (Denominator Only)"
+  data_wave: wave_1_static
+  source_class: books_catalogs_shadow
+  legal_access_tier: open_access_restricted
+  doc_count_est: 550000000
+  raw_bytes_est: null
+  tokens_low: 15000000000000
+  tokens_mid: 35000000000000
+  tokens_high: 60000000000000
+  pre_2022_cleanroom_available: true
+  synthetic_contamination_pct_est: 5
+  primary_field_ids: [field/arts-humanities, field/social-sciences, field/general-multidisciplinary]
+  metadata_stats_url: "https://www.oclc.org/en/worldcat/inside-worldcat.html"
+  update_cadence: annual
+  notes: "Global bibliographic catalog denominator estimating total published human books across history."
+
+- id: src/internet-archive
+  name: "Internet Archive and Open Library"
+  data_wave: wave_1_static
+  source_class: books_catalogs_shadow
+  legal_access_tier: open_access_restricted
+  doc_count_est: 44000000
+  raw_bytes_est: null
+  tokens_low: 1000000000000
+  tokens_mid: 3000000000000
+  tokens_high: 6000000000000
+  pre_2022_cleanroom_available: true
+  synthetic_contamination_pct_est: 2
+  primary_field_ids: [field/arts-humanities, field/general-multidisciplinary, field/social-sciences]
+  metadata_stats_url: "https://archive.org/about/"
+  update_cadence: continuous
+  notes: "Massive digitized book, web (Wayback Machine), and audio/video preservation archive."
+
+- id: src/project-gutenberg
+  name: "Project Gutenberg and HathiTrust Public Domain"
+  data_wave: wave_1_static
+  source_class: books_catalogs_shadow
+  legal_access_tier: open_permissive
+  doc_count_est: 75000
+  raw_bytes_est: null
+  tokens_low: 6000000000
+  tokens_mid: 10000000000
+  tokens_high: 15000000000
+  pre_2022_cleanroom_available: true
+  synthetic_contamination_pct_est: 0
+  primary_field_ids: [field/arts-humanities, field/general-multidisciplinary]
+  metadata_stats_url: "https://www.gutenberg.org"
+  update_cadence: monthly
+  notes: "Clean public-domain long-context literary baseline included in The Common Pile and Dolma."
+
+- id: src/annas-archive-meta
+  name: "Anna's Archive Aggregate Catalog Stats (LibGen / Sci-Hub / Z-Library / DuXiu)"
+  data_wave: wave_1_static
+  source_class: books_catalogs_shadow
+  legal_access_tier: shadow_gray_market
+  doc_count_est: 140000000
+  raw_bytes_est: null
+  tokens_low: 4000000000000
+  tokens_mid: 10000000000000
+  tokens_high: 20000000000000
+  pre_2022_cleanroom_available: true
+  synthetic_contamination_pct_est: 5
+  primary_field_ids: [field/general-multidisciplinary, field/arts-humanities, field/chemistry, field/medicine, field/physics-astronomy]
+  metadata_stats_url: null
+  update_cadence: quarterly
+  notes: "Metadata-only supply ceiling estimate covering ~40M+ books and ~100M+ academic papers; subject of E3 litigation discovery (Kadrey v. Meta, Bartz v. Anthropic)."
+
+- id: src/books3-historical
+  name: "Books3 / Bibliotik Historical Pretraining Subset"
+  data_wave: wave_1_static
+  source_class: books_catalogs_shadow
+  legal_access_tier: shadow_gray_market
+  doc_count_est: 196640
+  raw_bytes_est: 108000000000
+  tokens_low: 20000000000
+  tokens_mid: 28000000000
+  tokens_high: 35000000000
+  pre_2022_cleanroom_available: true
+  synthetic_contamination_pct_est: 0
+  primary_field_ids: [field/arts-humanities, field/general-multidisciplinary]
+  metadata_stats_url: null
+  update_cadence: static_snapshot
+  notes: "Historical Epoch 1-2 book corpus originally bundled in The Pile; metadata tracked strictly for E1/E3 historical provenance."
+
+# Class 5 — Patents, Legal, Regulatory, and Financial
+- id: src/uspto-epo-patents
+  name: "USPTO, EPO, and Google Patents Full-Text Archives"
+  data_wave: wave_1_static
+  source_class: patents_legal_finance
+  legal_access_tier: open_permissive
+  doc_count_est: 150000000
+  raw_bytes_est: null
+  tokens_low: 500000000000
+  tokens_mid: 1200000000000
+  tokens_high: 2500000000000
+  pre_2022_cleanroom_available: true
+  synthetic_contamination_pct_est: 5
+  primary_field_ids: [field/engineering, field/chemistry, field/materials-science, field/chemical-engineering]
+  metadata_stats_url: "https://patentsview.org"
+  update_cadence: continuous
+  notes: "Public-domain technical disclosure repository compensating partially for paywalled engineering standards."
+
+- id: src/courtlistener-eurlex
+  name: "CourtListener (Free Law Project) and EUR-Lex Statutory Archives"
+  data_wave: wave_1_static
+  source_class: patents_legal_finance
+  legal_access_tier: open_permissive
+  doc_count_est: 15000000
+  raw_bytes_est: null
+  tokens_low: 60000000000
+  tokens_mid: 120000000000
+  tokens_high: 220000000000
+  pre_2022_cleanroom_available: true
+  synthetic_contamination_pct_est: 2
+  primary_field_ids: [field/law-governance]
+  metadata_stats_url: "https://www.courtlistener.com"
+  update_cadence: continuous
+  notes: "Public judicial opinions, dockets, and legislation anchoring legal LLM benchmarks."
+
+- id: src/sec-edgar-filings
+  name: "SEC EDGAR 10-K/10-Q/8-K Corporate Filings"
+  data_wave: wave_1_static
+  source_class: patents_legal_finance
+  legal_access_tier: open_permissive
+  doc_count_est: 25000000
+  raw_bytes_est: null
+  tokens_low: 100000000000
+  tokens_mid: 250000000000
+  tokens_high: 500000000000
+  pre_2022_cleanroom_available: true
+  synthetic_contamination_pct_est: 2
+  primary_field_ids: [field/economics-finance, field/business-management]
+  metadata_stats_url: "https://data.sec.gov/api/xbrl/"
+  update_cadence: continuous
+  notes: "Audited US corporate disclosures serving both financial LLM training and Ring 2 CapEx/debt auditing."
+
+# Class 6 — First-Party Platform Silos
+- id: src/google-search-youtube-books
+  name: "Google First-Party Silo (Search Index, YouTube Audio/Video, Google Books/Scholar)"
+  data_wave: wave_1_static
+  source_class: first_party_platform_silo
+  legal_access_tier: proprietary_first_party
+  doc_count_est: null
+  raw_bytes_est: null
+  tokens_low: 50000000000000
+  tokens_mid: 200000000000000
+  tokens_high: 500000000000000
+  pre_2022_cleanroom_available: true
+  synthetic_contamination_pct_est: 25
+  primary_field_ids: [field/general-multidisciplinary, field/computer-use-workflows, field/arts-humanities]
+  metadata_stats_url: null
+  update_cadence: continuous
+  notes: "Unique multimodal first-party moat (billions of videos, transcripts, search click-graphs, scanned books)."
+
+- id: src/meta-fb-ig-public
+  name: "Meta First-Party Silo (Public Facebook and Instagram Posts & Media)"
+  data_wave: wave_1_static
+  source_class: first_party_platform_silo
+  legal_access_tier: proprietary_first_party
+  doc_count_est: null
+  raw_bytes_est: null
+  tokens_low: 10000000000000
+  tokens_mid: 50000000000000
+  tokens_high: 150000000000000
+  pre_2022_cleanroom_available: true
+  synthetic_contamination_pct_est: 25
+  primary_field_ids: [field/social-sciences, field/general-multidisciplinary, field/psychology]
+  metadata_stats_url: null
+  update_cadence: continuous
+  notes: "Disclosed qualitatively by Meta (E2) for Llama/Meta AI training; verified-identity social graph aids bot filtering."
+
+- id: src/x-twitter-stream
+  name: "X (Twitter) Real-Time Public Conversation Stream"
+  data_wave: wave_1_static
+  source_class: first_party_platform_silo
+  legal_access_tier: proprietary_first_party
+  doc_count_est: null
+  raw_bytes_est: null
+  tokens_low: 2000000000000
+  tokens_mid: 8000000000000
+  tokens_high: 20000000000000
+  pre_2022_cleanroom_available: true
+  synthetic_contamination_pct_est: 35
+  primary_field_ids: [field/social-sciences, field/general-multidisciplinary, field/economics-finance]
+  metadata_stats_url: null
+  update_cadence: continuous
+  notes: "Real-time first-party training and retrieval moat for xAI Grok; exposed to high automated bot volume."
+
+# Class 7 — Commercial Publisher Licensing and Human Expert Pipelines
+- id: src/commercial-publisher-deals
+  name: "Commercial Academic & News Publisher Deals (Springer, Wiley, Taylor & Francis, FT, News Corp)"
+  data_wave: wave_2_curated_rlvr
+  source_class: commercial_licensed_human
+  legal_access_tier: commercial_licensed
+  doc_count_est: null
+  raw_bytes_est: null
+  tokens_low: 100000000000
+  tokens_mid: 500000000000
+  tokens_high: 2000000000000
+  pre_2022_cleanroom_available: true
+  synthetic_contamination_pct_est: 5
+  primary_field_ids: [field/chemistry, field/medicine, field/economics-finance, field/law-governance]
+  metadata_stats_url: null
+  update_cadence: quarterly
+  notes: "Direct licensing agreements bypassing open-web slop and copyright litigation (E2 verified deals)."
+
+- id: src/human-expert-annotation
+  name: "Specialist PhD & Domain Contractor Data Pipelines (Scale, Surge, Mercor)"
+  data_wave: wave_2_curated_rlvr
+  source_class: commercial_licensed_human
+  legal_access_tier: commercial_licensed
+  doc_count_est: null
+  raw_bytes_est: null
+  tokens_low: 1000000000
+  tokens_mid: 10000000000
+  tokens_high: 50000000000
+  pre_2022_cleanroom_available: false
+  synthetic_contamination_pct_est: 10
+  primary_field_ids: [field/software-engineering, field/mathematics, field/physics-astronomy, field/biochemistry-molecular-biology, field/medicine, field/law-governance]
+  metadata_stats_url: null
+  update_cadence: continuous
+  notes: "Low-volume, ultra-high-cost human rubrics, reasoning demonstrations, and post-training preference labels."
+
+# Class 8 — Synthetic Data and RLVR Trajectory Engines
+- id: src/rlvr-formal-rollouts
+  name: "Verifiable RLVR Rollouts (Compilers, Unit Tests, Lean 4 Provers, CTF Sandboxes)"
+  data_wave: wave_2_curated_rlvr
+  source_class: synthetic_rlvr
+  legal_access_tier: proprietary_first_party
+  doc_count_est: null
+  raw_bytes_est: null
+  tokens_low: 1000000000000
+  tokens_mid: 20000000000000
+  tokens_high: 200000000000000
+  pre_2022_cleanroom_available: false
+  synthetic_contamination_pct_est: 100
+  primary_field_ids: [field/software-engineering, field/mathematics, field/cybersecurity, field/computer-science]
+  metadata_stats_url: null
+  update_cadence: continuous
+  notes: "Escapes Shumailov model collapse strictly because deterministic external verifiers reject erroneous trajectories."
+
+- id: src/synthetic-textbooks-distill
+  name: "Synthetic Textbooks, Rewritten Web, and Frontier Distillation Corpora"
+  data_wave: wave_2_curated_rlvr
+  source_class: synthetic_rlvr
+  legal_access_tier: open_permissive
+  doc_count_est: null
+  raw_bytes_est: null
+  tokens_low: 1000000000000
+  tokens_mid: 10000000000000
+  tokens_high: 50000000000000
+  pre_2022_cleanroom_available: false
+  synthetic_contamination_pct_est: 100
+  primary_field_ids: [field/general-multidisciplinary, field/mathematics, field/software-engineering]
+  metadata_stats_url: null
+  update_cadence: continuous
+  notes: "Boosts small-model sample efficiency (Phi, Nemotron, FineMath) but bounded by teacher distribution tails."
+
+# Class 9 — Wave 3 Behavioral, Computer-Use, and Embodied Telemetry
+- id: src/wave3-desktop-computer-use
+  name: "Wave 3 Desktop Computer-Use Telemetry (OpenAI Skydive, Claude Computer Use, OS Agents)"
+  data_wave: wave_3_behavioral_telemetry
+  source_class: wave3_behavioral_telemetry
+  legal_access_tier: proprietary_first_party
+  doc_count_est: null
+  raw_bytes_est: null
+  tokens_low: 100000000000
+  tokens_mid: 2000000000000
+  tokens_high: 50000000000000
+  pre_2022_cleanroom_available: false
+  synthetic_contamination_pct_est: 5
+  primary_field_ids: [field/computer-use-workflows, field/business-management, field/software-engineering]
+  metadata_stats_url: null
+  update_cadence: continuous
+  notes: "Live desktop video + audio + DOM/accessibility trees + cursor actions + human takeover corrections; next multi-trillion-token frontier gated by enterprise GDPR/HIPAA/MDM privacy blocks."
+
+- id: src/wave3-ide-coding-traces
+  name: "Wave 3 IDE and Agentic Coding Interaction Traces (Cursor, Windsurf, Claude Code, Copilot)"
+  data_wave: wave_3_behavioral_telemetry
+  source_class: wave3_behavioral_telemetry
+  legal_access_tier: proprietary_first_party
+  doc_count_est: null
+  raw_bytes_est: null
+  tokens_low: 500000000000
+  tokens_mid: 5000000000000
+  tokens_high: 30000000000000
+  pre_2022_cleanroom_available: false
+  synthetic_contamination_pct_est: 20
+  primary_field_ids: [field/software-engineering, field/cybersecurity]
+  metadata_stats_url: null
+  update_cadence: continuous
+  notes: "Captures real-time edit diffs, terminal failures, test executions, and human accept/reject feedback loops."
+
+- id: src/wave3-embodied-robotics
+  name: "Wave 3 Embodied Robotics Teleoperation and Autonomous Vehicle Fleet Telemetry"
+  data_wave: wave_3_behavioral_telemetry
+  source_class: wave3_behavioral_telemetry
+  legal_access_tier: proprietary_first_party
+  doc_count_est: null
+  raw_bytes_est: null
+  tokens_low: null
+  tokens_mid: null
+  tokens_high: null
+  pre_2022_cleanroom_available: false
+  synthetic_contamination_pct_est: 0
+  primary_field_ids: [field/engineering, field/computer-science]
+  metadata_stats_url: null
+  update_cadence: continuous
+  notes: "Physical-world sensorimotor trajectories; orders of magnitude slower and costlier to collect than digital screen traces."

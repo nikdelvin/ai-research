@@ -1,0 +1,109 @@
+- id: the-pile
+  name: "The Pile"
+  org_id: eleutherai
+  release_date: "2020-12-31"
+  total_tokens_billions: 300
+  raw_size_tb: 0.825
+  license_spdx: "MIT"
+  primary_domains: ["web", "academic", "code", "books", "legal"]
+  upstream_url: "https://pile.eleuther.ai"
+  notes: "Landmark 825 GiB Epoch 1 open pretraining mix combining PubMed, arXiv, GitHub, Stack Exchange, Wikipedia, and Books3."
+
+- id: redpajama-v1
+  name: "RedPajama-Data-1T (v1)"
+  org_id: together-ai
+  release_date: "2023-04-17"
+  total_tokens_billions: 1200
+  raw_size_tb: 5.0
+  license_spdx: "Apache-2.0"
+  primary_domains: ["web", "code", "academic", "books", "qa"]
+  upstream_url: "https://github.com/togethercomputer/RedPajama-Data"
+  notes: "Open reproduction of LLaMA-1's 1.2T token pretraining composition."
+
+- id: redpajama-v2
+  name: "RedPajama-Data-v2"
+  org_id: together-ai
+  release_date: "2023-10-30"
+  total_tokens_billions: 30000
+  raw_size_tb: 100.0
+  license_spdx: "Apache-2.0"
+  primary_domains: ["web"]
+  upstream_url: "https://github.com/togethercomputer/RedPajama-Data"
+  notes: "30T raw/filtered web tokens with 40+ quality signals across 84 Common Crawl dumps."
+
+- id: pes2o
+  name: "peS2o (Pretraining Efficiently on S2ORC)"
+  org_id: allenai
+  release_date: "2023-06-01"
+  total_tokens_billions: 47
+  raw_size_tb: 0.25
+  license_spdx: "ODC-BY-1.0"
+  primary_domains: ["academic", "stem"]
+  upstream_url: "https://huggingface.co/datasets/allenai/peS2o"
+  notes: "GROBID-cleaned S2ORC academic corpus serving as the scientific backbone of Dolma and Common Pile."
+
+- id: dolma
+  name: "Dolma (v1.6 / v1.7)"
+  org_id: allenai
+  release_date: "2024-02-01"
+  total_tokens_billions: 3000
+  raw_size_tb: 12.0
+  license_spdx: "ODC-BY-1.0"
+  primary_domains: ["web", "academic", "code", "books", "forums"]
+  upstream_url: "https://huggingface.co/datasets/allenai/dolma"
+  notes: "3T-token open-science corpus for OLMo with full provenance and peS2o scientific subset (~4-5% share)."
+
+- id: the-stack-v2
+  name: "The Stack v2"
+  org_id: bigcode
+  release_date: "2024-02-28"
+  total_tokens_billions: 900
+  raw_size_tb: 67.5
+  license_spdx: "Permissive-Code-Mix"
+  primary_domains: ["code", "issues", "docs"]
+  upstream_url: "https://huggingface.co/datasets/bigcode/the-stack-v2"
+  notes: "Derived from Software Heritage across 600+ programming languages powering StarCoder2."
+
+- id: fineweb
+  name: "FineWeb"
+  org_id: huggingface
+  release_date: "2024-04-19"
+  total_tokens_billions: 15000
+  raw_size_tb: 44.0
+  license_spdx: "ODC-BY-1.0"
+  primary_domains: ["web"]
+  upstream_url: "https://huggingface.co/datasets/HuggingFaceFW/fineweb"
+  notes: "15T deduplicated and cleaned tokens from 96 Common Crawl snapshots."
+
+- id: fineweb-edu
+  name: "FineWeb-Edu"
+  org_id: huggingface
+  release_date: "2024-05-30"
+  total_tokens_billions: 1300
+  raw_size_tb: 3.8
+  license_spdx: "ODC-BY-1.0"
+  primary_domains: ["educational_web", "stem"]
+  upstream_url: "https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu"
+  notes: "1.3T educational subset filtered via synthetic LLM quality classifiers; huge compute-efficiency multiplier."
+
+- id: dclm-baseline
+  name: "DCLM-Baseline (DataComp-LM)"
+  org_id: apple
+  release_date: "2024-06-17"
+  total_tokens_billions: 3800
+  raw_size_tb: 14.0
+  license_spdx: "CC-BY-4.0"
+  primary_domains: ["web", "educational_web"]
+  upstream_url: "https://huggingface.co/datasets/mlfoundations/dclm-baseline-1.0"
+  notes: "Model-based filtered Common Crawl benchmark proving data-curation quality rivals architectural scaling."
+
+- id: common-pile-v01
+  name: "The Common Pile v0.1"
+  org_id: eleutherai
+  release_date: "2025-06-05"
+  total_tokens_billions: 1800
+  raw_size_tb: 8.0
+  license_spdx: "CC-BY-4.0"
+  primary_domains: ["open_licensed_web", "academic", "code", "public_domain_books", "government"]
+  upstream_url: "https://huggingface.co/common-pile"
+  notes: "8TB strictly open-licensed/public-domain pretraining corpus anchoring CC-BY peS2o, public books, and permissive code."

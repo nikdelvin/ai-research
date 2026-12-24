@@ -1,0 +1,140 @@
+- id: uk-railways-1840s
+  name: "British Railway Mania (1840s)"
+  era_start_year: 1844
+  peak_year: 1847
+  trough_year: 1850
+  peak_capex_pct_gdp_low: 4.0
+  peak_capex_pct_gdp_high: 6.0
+  asset_useful_life_years: 50
+  buildout_to_productivity_lag_years: 20
+  equity_drawdown_pct: 66
+  debt_default_severity: severe
+  investor_patience_quarters: 16
+  red_flags_present:
+    - "Speculative competing routes with overlapping unprofitable mileage"
+    - "Dividends paid out of newly raised capital rather than operating profit"
+    - "Massive private CapEx absorbing ~5% of national GDP"
+  post_crash_infra_survival_notes: "Equity investors suffered massive losses, but the physical 50-year rail tracks survived restructuring and transformed British industrial commerce."
+
+- id: electrification-1890s
+  name: "Electrification and Electric Utilities (1890s-1920s)"
+  era_start_year: 1890
+  peak_year: 1929
+  trough_year: 1932
+  peak_capex_pct_gdp_low: 1.0
+  peak_capex_pct_gdp_high: 2.0
+  asset_useful_life_years: 35
+  buildout_to_productivity_lag_years: 35
+  equity_drawdown_pct: 80
+  debt_default_severity: severe
+  investor_patience_quarters: 24
+  red_flags_present:
+    - "Pyramided utility holding-company debt leverage (Insull collapse)"
+    - "30-40 year lag before factories redesigned workflows around unit-drive motors"
+  post_crash_infra_survival_notes: "Productivity surged only after complete physical factory redesign and New Deal grid regulation; electrical infrastructure endured for decades."
+
+- id: radio-rca-1920s
+  name: "Radio and RCA Boom (1920s)"
+  era_start_year: 1922
+  peak_year: 1929
+  trough_year: 1932
+  peak_capex_pct_gdp_low: 0.3
+  peak_capex_pct_gdp_high: 0.6
+  asset_useful_life_years: 12
+  buildout_to_productivity_lag_years: 10
+  equity_drawdown_pct: 95
+  debt_default_severity: moderate
+  investor_patience_quarters: 20
+  red_flags_present:
+    - "Extreme equity valuation decoupling from near-term earnings"
+    - "Margin-debt retail speculation in flagship frontier equities"
+  post_crash_infra_survival_notes: "RCA stock fell >95% yet broadcast radio penetrated nearly every household within a decade."
+
+- id: dotcom-telecom-1995
+  name: "Dot-Com and Telecom Dark Fiber Overbuild (1995-2002)"
+  era_start_year: 1995
+  peak_year: 2000
+  trough_year: 2002
+  peak_capex_pct_gdp_low: 1.2
+  peak_capex_pct_gdp_high: 1.6
+  asset_useful_life_years: 25
+  buildout_to_productivity_lag_years: 12
+  equity_drawdown_pct: 85
+  debt_default_severity: severe
+  investor_patience_quarters: 18
+  red_flags_present:
+    - "Massive vendor financing by equipment makers (Lucent, Nortel, Cisco)"
+    - "85-95% dark fiber capacity initially unlit; WorldCom accounting fraud"
+    - "High-yield telecom debt surge paired with collapsing bandwidth prices"
+  post_crash_infra_survival_notes: "Debt and equity holders were wiped out, but cheap surviving 25-year dark fiber subsidized the next two decades of Web 2.0, streaming, and cloud computing."
+
+- id: genomics-biotech-2000
+  name: "Human Genome and Genomics Biotech Boom (1999-2002)"
+  era_start_year: 1999
+  peak_year: 2000
+  trough_year: 2002
+  peak_capex_pct_gdp_low: 0.1
+  peak_capex_pct_gdp_high: 0.3
+  asset_useful_life_years: 15
+  buildout_to_productivity_lag_years: 18
+  equity_drawdown_pct: 80
+  debt_default_severity: low
+  investor_patience_quarters: 10
+  red_flags_present:
+    - "Breakthrough reading/sequencing speed mistaken for instant clinical cures"
+    - "Underestimation of physical biology and FDA trial timelines"
+  post_crash_infra_survival_notes: "Sequencing costs fell faster than Moore's Law, eventually powering mRNA vaccines and precision oncology 15-20 years later."
+
+- id: cleantech-solar-2008
+  name: "Cleantech 1.0 and Solar Manufacturing Boom (2006-2012)"
+  era_start_year: 2006
+  peak_year: 2008
+  trough_year: 2012
+  peak_capex_pct_gdp_low: 0.3
+  peak_capex_pct_gdp_high: 0.7
+  asset_useful_life_years: 25
+  buildout_to_productivity_lag_years: 12
+  equity_drawdown_pct: 75
+  debt_default_severity: moderate
+  investor_patience_quarters: 14
+  red_flags_present:
+    - "Hardware commoditization crushed Western VC-backed margins as Chinese manufacturing scaled"
+    - "Heavy reliance on subsidies and policy continuity"
+  post_crash_infra_survival_notes: "Early equity investors lost heavily, yet solar PV became the cheapest marginal electricity source in human history."
+
+- id: av-hype-2015
+  name: "Autonomous Vehicles First Wave (2015-2023)"
+  era_start_year: 2015
+  peak_year: 2021
+  trough_year: 2023
+  peak_capex_pct_gdp_low: 0.1
+  peak_capex_pct_gdp_high: 0.2
+  asset_useful_life_years: 4
+  buildout_to_productivity_lag_years: 10
+  equity_drawdown_pct: 70
+  debt_default_severity: low
+  investor_patience_quarters: 26
+  red_flags_present:
+    - "Repeated unfulfilled 1-2 year executive promises of full nationwide L5 autonomy"
+    - "Long-tail 99.999% safety reliability and liability bottleneck underestimated"
+    - "High annual R&D cash burn with short-lived sensor/compute hardware"
+  post_crash_infra_survival_notes: "Most startups folded or consolidated (Argo, Cruise reset) before disciplined leaders (Waymo) achieved steady commercial robotaxi scaling."
+
+- id: ai-cycle-2022-present
+  name: "Generative AI and Frontier Infrastructure Supercycle (2022-Present)"
+  era_start_year: 2022
+  peak_year: null
+  trough_year: null
+  peak_capex_pct_gdp_low: 1.0
+  peak_capex_pct_gdp_high: 2.5
+  asset_useful_life_years: 5
+  buildout_to_productivity_lag_years: null
+  equity_drawdown_pct: null
+  debt_default_severity: ongoing
+  investor_patience_quarters: null
+  red_flags_present:
+    - "Short 3-6 yr GPU economic useful life vs. 30-50 yr historical rail/fiber assets"
+    - "Circular vendor financing, off-balance-sheet SPVs, and neocloud GPU-backed debt"
+    - "Grid interconnection lead times (3-7 yr) lagging 1.5-2 yr silicon cycles"
+    - "Large gap between annualized infrastructure CapEx and audited net AI gross profit"
+  post_crash_infra_survival_notes: "Active empirical test: tracked neutrally against both Self-Sustaining Value-Return (Regime A/B) and CapEx Reset & Digestion (Regime E)."

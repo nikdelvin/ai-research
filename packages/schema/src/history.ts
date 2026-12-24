@@ -1,0 +1,118 @@
+import { z } from 'zod'
+import { CountryIso2Schema, SlugIdSchema } from './common.ts'
+
+export const LongWaveCycleSchema = z.object({
+  id: SlugIdSchema,
+  wave_number: z.number().int().min(0).max(10),
+  name: z.string().min(1),
+  core_gpt_technology: z.string().min(1),
+  installation_start_year: z.number().int().min(1400).max(2050),
+  turning_point_year: z.number().int().min(1400).max(2050).nullable().default(null),
+  deployment_end_year: z.number().int().min(1400).max(2060).nullable().default(null),
+  dominant_hegemon: z.string().min(1),
+  institutional_reforms_required: z.array(z.string().min(1)).min(1),
+  epistemic_social_disruption_notes: z.string().min(1)
+})
+
+export const SovereignMacroFiscalSchema = z.object({
+  record_id: SlugIdSchema,
+  country_iso2: CountryIso2Schema,
+  year: z.number().int().min(1800).max(2050),
+  gdp_per_capita_ppp: z.number().positive().nullable().default(null),
+  public_debt_pct_gdp: z.number().nonnegative().nullable().default(null),
+  interest_payments_pct_gdp: z.number().nonnegative().nullable().default(null),
+  real_long_rate_pct: z.number().nullable().default(null),
+  financial_crisis_flag: z.boolean().default(false),
+  source_id: SlugIdSchema
+})
+
+export const DemographicTaxProfileSchema = z.object({
+  record_id: SlugIdSchema,
+  country_iso2: CountryIso2Schema,
+  year: z.number().int().min(1950).max(2100),
+  working_age_share_15_64_pct: z.number().min(0).max(100).nullable().default(null),
+  old_age_dependency_ratio: z.number().nonnegative().nullable().default(null),
+  labor_payroll_tax_share_of_total_rev_pct: z.number().min(0).max(100).nullable().default(null),
+  source_id: SlugIdSchema
+})
+
+export const DefenseGeopoliticsRecordSchema = z.object({
+  record_id: SlugIdSchema,
+  country_iso2: CountryIso2Schema,
+  year: z.number().int().min(1949).max(2050),
+  military_spend_usd_b: z.number().nonnegative().nullable().default(null),
+  military_spend_pct_gdp: z.number().nonnegative().nullable().default(null),
+  ai_autonomy_defense_budget_usd_b: z.number().nonnegative().nullable().default(null),
+  sovereign_compute_fund_usd_b: z.number().nonnegative().nullable().default(null),
+  source_id: SlugIdSchema
+})
+
+export const SupplyChainChokepointSchema = z.object({
+  id: SlugIdSchema,
+  name: z.string().min(1),
+  category: z.enum([
+    'semiconductor_fab',
+    'lithography',
+    'optical_mirrors',
+    'lasers_inspection',
+    'wafers_photoresists',
+    'packaging_substrate',
+    'eda_software',
+    'memory',
+    'accelerator_interconnect',
+    'grid_hardware',
+    'power_cooling_equipment',
+    'quartz_crucibles',
+    'critical_mineral',
+    'water'
+  ]),
+  country_iso2s: z.array(CountryIso2Schema).min(1),
+  dominant_geography: z.string().min(1),
+  key_monopoly_companies: z.array(z.string().min(1)).min(1),
+  upstream_dependency_ids: z.array(SlugIdSchema).default([]),
+  top_country_concentration_pct: z.number().min(0).max(100),
+  lead_time_to_diversify_years: z.number().nonnegative(),
+  estimated_global_halt_months_if_failed: z.number().nonnegative().nullable().default(null),
+  kinetic_or_embargo_risk_level: z.enum(['low', 'medium', 'high', 'critical']),
+  natural_hazard_and_climate_risk: z.string().min(1),
+  engineering_defense_and_resilience: z.string().min(1),
+  notes: z.string().min(1)
+})
+
+export const MetascienceTfpSeriesSchema = z.object({
+  record_id: SlugIdSchema,
+  country_iso2: CountryIso2Schema,
+  year: z.number().int().min(1950).max(2050),
+  tfp_index: z.number().positive().nullable().default(null),
+  rd_spend_pct_gdp: z.number().nonnegative().nullable().default(null),
+  researchers_per_million: z.number().nonnegative().nullable().default(null),
+  novel_fda_nme_approvals: z.number().int().nonnegative().nullable().default(null),
+  patent_cd_disruptiveness_index: z.number().nullable().default(null),
+  academic_share_of_frontier_ai_pct: z.number().min(0).max(100).nullable().default(null),
+  source_id: SlugIdSchema
+})
+
+export const SociologyIndicatorSchema = z.object({
+  record_id: SlugIdSchema,
+  country_iso2: z.union([CountryIso2Schema, z.literal('GLOBAL')]),
+  period: z.string().min(4),
+  metric_name: z.enum([
+    'bot_traffic_share_pct',
+    'ai_crawler_share_pct',
+    'synthetic_web_content_pct',
+    'human_qa_influx_index',
+    'entry_level_white_collar_hiring_share_pct',
+    'tertiary_stem_grad_ratio'
+  ]),
+  value: z.number(),
+  unit: z.string().min(1),
+  source_id: SlugIdSchema
+})
+
+export type LongWaveCycle = z.infer<typeof LongWaveCycleSchema>
+export type SovereignMacroFiscal = z.infer<typeof SovereignMacroFiscalSchema>
+export type DemographicTaxProfile = z.infer<typeof DemographicTaxProfileSchema>
+export type DefenseGeopoliticsRecord = z.infer<typeof DefenseGeopoliticsRecordSchema>
+export type SupplyChainChokepoint = z.infer<typeof SupplyChainChokepointSchema>
+export type MetascienceTfpSeries = z.infer<typeof MetascienceTfpSeriesSchema>
+export type SociologyIndicator = z.infer<typeof SociologyIndicatorSchema>

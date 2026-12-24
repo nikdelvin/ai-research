@@ -1,0 +1,244 @@
+# Layer 0 — Raw Ultra-Pure Materials and Planetary Inputs
+- id: spruce-pine-quartz
+  name: "Ultra-High-Purity Quartz (UHPQ) Crucibles for Silicon Ingots"
+  category: quartz_crucibles
+  country_iso2s: [US]
+  dominant_geography: "Spruce Pine, North Carolina (USA)"
+  key_monopoly_companies: ["Sibelco", "The Quartz Corp"]
+  upstream_dependency_ids: []
+  top_country_concentration_pct: 80
+  lead_time_to_diversify_years: 6
+  estimated_global_halt_months_if_failed: 12
+  kinetic_or_embargo_risk_level: medium
+  natural_hazard_and_climate_risk: "Single-town extreme weather and flooding exposure; Hurricane Helene (Sept 2024) temporarily halted mining and rail transport in Spruce Pine."
+  engineering_defense_and_resilience: "Strategic crucible stockpiles (~3-6 months at wafer makers), rapid flood restoration, and slow qualification of synthetic quartz alternatives."
+  notes: "Melting polysilicon into 300mm monocrystalline semiconductor wafers requires ultra-pure quartz crucibles sourced overwhelmingly from one Appalachian deposit."
+
+- id: gallium-germanium
+  name: "Gallium, Germanium, Rare Earths, and Semiconductor Neon/Helium"
+  category: critical_mineral
+  country_iso2s: [CN, UA, US, QA]
+  dominant_geography: "China (Gallium ~98% / Germanium ~60-80% / Rare Earth Refining)"
+  key_monopoly_companies: ["China state-affiliated refiners", "Air Liquide", "Linde"]
+  upstream_dependency_ids: []
+  top_country_concentration_pct: 85
+  lead_time_to_diversify_years: 5
+  estimated_global_halt_months_if_failed: 9
+  kinetic_or_embargo_risk_level: high
+  natural_hazard_and_climate_risk: "Refining pollution/water rules and geopolitical trade route disruptions (Black Sea neon shock in 2022 after Ukraine invasion)."
+  engineering_defense_and_resilience: "Gas recycling systems inside EUV/DUV fabs, strategic stockpiling, and allied refining buildout."
+  notes: "Essential for compound semiconductors, power electronics, optical transceivers, and lithography excimer lasers; primary lever of Chinese retaliatory export controls."
+
+- id: copper-supply
+  name: "Refined Copper for Grid Expansion and Data-Center Power Distribution"
+  category: critical_mineral
+  country_iso2s: [CL, PE, CN]
+  dominant_geography: "Chile & Peru (Mining) / China (Refining ~45%)"
+  key_monopoly_companies: ["Codelco", "Freeport-McMoRan", "BHP", "Jiangxi Copper"]
+  upstream_dependency_ids: []
+  top_country_concentration_pct: 45
+  lead_time_to_diversify_years: 12
+  estimated_global_halt_months_if_failed: 18
+  kinetic_or_embargo_risk_level: medium
+  natural_hazard_and_climate_risk: "Andean seismicity, severe drought in Chilean Atacama mining regions, and long environmental permitting cycles."
+  engineering_defense_and_resilience: "Desalinated water pipelines for mines, aluminum substitution in overhead transmission lines, and urban scrap recycling."
+  notes: "New copper mines require 10-15 years from discovery to production; gigawatt AI data centers compete directly with global grid electrification and EVs."
+
+- id: freshwater-arid-hubs
+  name: "Municipal Freshwater Allocation in Arid Data-Center and Fab Hubs"
+  category: water
+  country_iso2s: [TW, US, IE, ES, AE]
+  dominant_geography: "Taiwan Science Parks, US Southwest, Northern Virginia, Ireland, Spain, Gulf"
+  key_monopoly_companies: ["Regional municipal & industrial water utilities"]
+  upstream_dependency_ids: []
+  top_country_concentration_pct: 35
+  lead_time_to_diversify_years: 3
+  estimated_global_halt_months_if_failed: 6
+  kinetic_or_embargo_risk_level: medium
+  natural_hazard_and_climate_risk: "Climate-driven multi-year droughts (Taiwan 2021 fab-water crisis requiring water-truck convoys; US Southwest Colorado River depletion) and heatwaves reducing cooling efficiency."
+  engineering_defense_and_resilience: "TSMC >85% fab water reclamation & dedicated desalination plants; shift from evaporative cooling towers to closed-loop direct-to-chip liquid cooling."
+  notes: "Water stress triggers both physical fab interruptions and fierce municipal zoning moratoriums against new AI campuses."
+
+# Layer 1 — Wafers, Photoresists, and Packaging Substrates (Japan Quasi-Monopoly)
+- id: japan-wafers-photoresists
+  name: "300mm Silicon Wafers, EUV Photoresists, and Ultra-Pure Etchants"
+  category: wafers_photoresists
+  country_iso2s: [JP]
+  dominant_geography: "Japan (Shin-Etsu, SUMCO, JSR, TOK, Fujifilm)"
+  key_monopoly_companies: ["Shin-Etsu Chemical", "SUMCO", "JSR Corporation", "Tokyo Ohka Kogyo (TOK)", "Fujifilm"]
+  upstream_dependency_ids: [spruce-pine-quartz, gallium-germanium]
+  top_country_concentration_pct: 85
+  lead_time_to_diversify_years: 6
+  estimated_global_halt_months_if_failed: 18
+  kinetic_or_embargo_risk_level: high
+  natural_hazard_and_climate_risk: "High Japanese seismic & tsunami exposure (Nankai Trough megathrust risk; 2011 Tohoku & 2024 Noto earthquakes disrupted regional wafer plants)."
+  engineering_defense_and_resilience: "Japan seismic building codes, multi-site domestic plant dispersion, and Japan METI strategic chemical reserves."
+  notes: "Japan controls ~55-60% of 300mm silicon wafers and ~80-90% of leading-edge EUV photoresists and ultra-pure chemicals; previously weaponized in the 2019 Japan-South Korea trade dispute."
+
+- id: ajinomoto-abf-substrate
+  name: "Ajinomoto Build-up Film (ABF) Insulation Substrate for Advanced GPUs"
+  category: packaging_substrate
+  country_iso2s: [JP, TW]
+  dominant_geography: "Japan (Ajinomoto Fine-Techno, Ibiden) & Taiwan (Unimicron)"
+  key_monopoly_companies: ["Ajinomoto", "Ibiden", "Unimicron", "Shinko Electric"]
+  upstream_dependency_ids: []
+  top_country_concentration_pct: 95
+  lead_time_to_diversify_years: 5
+  estimated_global_halt_months_if_failed: 24
+  kinetic_or_embargo_risk_level: high
+  natural_hazard_and_climate_risk: "Japanese earthquake exposure (Gunma/Gifu plants) and Taiwanese seismic/typhoon exposure at substrate fabs (Unimicron factory fire in 2020 caused global substrate shortages)."
+  engineering_defense_and_resilience: "Cleanroom fire suppression upgrades, multi-plant Japanese capacity expansion, and glass-core substrate R&D."
+  notes: "One Japanese food-seasoning conglomerate (Ajinomoto) holds a ~95%+ global monopoly on the insulating polymer film required inside every NVIDIA, AMD, Google TPU, and Intel server package."
+
+# Layer 2 — EUV Lithography Optical, Laser, and Inspection Monopolies (Europe & Japan)
+- id: zeiss-euv-mirrors
+  name: "Ultra-Smooth EUV Bragg Optical Mirrors"
+  category: optical_mirrors
+  country_iso2s: [DE]
+  dominant_geography: "Oberkochen, Baden-Wuerttemberg, Germany (Carl Zeiss SMT)"
+  key_monopoly_companies: ["Carl Zeiss SMT"]
+  upstream_dependency_ids: []
+  top_country_concentration_pct: 100
+  lead_time_to_diversify_years: 12
+  estimated_global_halt_months_if_failed: 48
+  kinetic_or_embargo_risk_level: critical
+  natural_hazard_and_climate_risk: "Low seismicity, moderate European flood/energy-grid risk; extreme single-site industrial fire or sabotage concentration risk in Oberkochen."
+  engineering_defense_and_resilience: "Deep-cleanroom physical security, bespoke vibration-isolated fabrication halls, and multi-year co-engineering exclusivity with ASML."
+  notes: "100% global single-company monopoly on multi-layer molybdenum-silicon EUV mirrors (flatness equivalent to <0.1mm bump scaled to the size of Germany); without Zeiss mirrors, zero EUV scanners can be built."
+
+- id: trumpf-lasertec-euv-subsystems
+  name: "EUV CO2 Plasma Drive Lasers and Actinic Mask-Inspection Systems"
+  category: lasers_inspection
+  country_iso2s: [DE, JP, US]
+  dominant_geography: "Germany (TRUMPF), Japan (Lasertec), USA (Cymer/ASML)"
+  key_monopoly_companies: ["TRUMPF", "Lasertec", "Cymer (ASML)"]
+  upstream_dependency_ids: [gallium-germanium]
+  top_country_concentration_pct: 100
+  lead_time_to_diversify_years: 8
+  estimated_global_halt_months_if_failed: 36
+  kinetic_or_embargo_risk_level: high
+  natural_hazard_and_climate_risk: "Japan seismic risk (Lasertec Yokohama facilities) and German industrial energy price shocks."
+  engineering_defense_and_resilience: "Specialized dual-country engineering spares and ASML vertical integration of Cymer tin-droplet light sources."
+  notes: "TRUMPF exclusively supplies the 30kW+ CO2 drive lasers hitting 50,000 tin droplets/sec to create 13.5nm plasma; Lasertec holds a ~100% global monopoly on actinic EUV photomask inspection."
+
+- id: asml-euv
+  name: "Extreme Ultraviolet (EUV and High-NA EUV) Lithography Systems"
+  category: lithography
+  country_iso2s: [NL, DE, US]
+  dominant_geography: "Veldhoven, Netherlands (ASML)"
+  key_monopoly_companies: ["ASML"]
+  upstream_dependency_ids: [zeiss-euv-mirrors, trumpf-lasertec-euv-subsystems]
+  top_country_concentration_pct: 100
+  lead_time_to_diversify_years: 10
+  estimated_global_halt_months_if_failed: 48
+  kinetic_or_embargo_risk_level: critical
+  natural_hazard_and_climate_risk: "Low seismicity; long-term Dutch coastal sea-level/flood-defense exposure (Veldhoven sits inland in Noord-Brabant, mitigated by Delta Works); grid congestion in the Netherlands."
+  engineering_defense_and_resilience: "Distributed 5,000+ European/US/Japanese precision sub-tier suppliers, remote kill-switch/maintenance software lockout capability, and strict Dutch/US export controls."
+  notes: "100% global monopoly on EUV/High-NA EUV scanners (~USD 200M-380M each); focal point of US-Netherlands-China semiconductor export restrictions."
+
+# Layer 3 — EDA Design, Foundry Fabrication, CoWoS Packaging, Memory, and Interconnects
+- id: us-eda-software
+  name: "Leading-Edge Electronic Design Automation (EDA) Software Triopoly"
+  category: eda_software
+  country_iso2s: [US, DE]
+  dominant_geography: "California/Oregon (USA) & Germany (Siemens EDA)"
+  key_monopoly_companies: ["Synopsys", "Cadence Design Systems", "Siemens EDA"]
+  upstream_dependency_ids: []
+  top_country_concentration_pct: 80
+  lead_time_to_diversify_years: 7
+  estimated_global_halt_months_if_failed: 24
+  kinetic_or_embargo_risk_level: high
+  natural_hazard_and_climate_risk: "Software IP is geographically replicable (minimal physical disaster exposure), but human R&D teams concentrate in earthquake-prone Silicon Valley."
+  engineering_defense_and_resilience: "Cloud-replicated codebases and global R&D offices; primary chokepoint is legal US BIS export-control licensing rather than physical hazard."
+  notes: "Virtually impossible to tape out sub-5nm AI accelerators without Synopsys, Cadence, or Siemens EDA toolchains and TSMC PDKs."
+
+- id: tsmc-advanced-node
+  name: "Leading-Edge Foundry (<5nm Logic) and CoWoS 2.5D Advanced Packaging"
+  category: semiconductor_fab
+  country_iso2s: [TW]
+  dominant_geography: "Taiwan (Hsinchu, Taichung, Tainan Science Parks)"
+  key_monopoly_companies: ["TSMC"]
+  upstream_dependency_ids: [asml-euv, japan-wafers-photoresists, ajinomoto-abf-substrate, us-eda-software, freshwater-arid-hubs]
+  top_country_concentration_pct: 90
+  lead_time_to_diversify_years: 7
+  estimated_global_halt_months_if_failed: 60
+  kinetic_or_embargo_risk_level: critical
+  natural_hazard_and_climate_risk: "Extreme seismicity along the Philippine Sea-Eurasian plate boundary (1999 Jiji M7.6; April 2024 Hualien M7.4), typhoons, and periodic island droughts (2021). Direct shallow M7.5+ rupture beneath Hsinchu or Tainan remains a severe tail risk."
+  engineering_defense_and_resilience: "World-leading seismic engineering: base-isolation dampers, structural shear walls, automated seismic-trip wafer lockdowns, >85% water recycling, and rapid cleanroom recalibration (restoring >70-80% tool availability within 24h after Hualien 2024). Overseas fabs (Arizona, Kumamoto, Dresden) remain 1-2 nodes behind without full local CoWoS parity."
+  notes: "Primary geopolitical single point of failure in global AI: manufactures ~90%+ of frontier AI accelerators (NVIDIA, Google TPU, AMD, Amazon Trainium, Apple) directly inside the Taiwan Strait flashpoint."
+
+- id: hbm-memory
+  name: "High-Bandwidth Memory (HBM3E and HBM4) Vertical DRAM Stacks"
+  category: memory
+  country_iso2s: [KR, US, JP, TW]
+  dominant_geography: "South Korea (Icheon, Cheongju, Pyeongtaek — ~80%+) & Micron (JP/TW/US)"
+  key_monopoly_companies: ["SK Hynix", "Samsung Electronics", "Micron Technology"]
+  upstream_dependency_ids: [asml-euv, japan-wafers-photoresists]
+  top_country_concentration_pct: 80
+  lead_time_to_diversify_years: 4
+  estimated_global_halt_months_if_failed: 24
+  kinetic_or_embargo_risk_level: high
+  natural_hazard_and_climate_risk: "Korean Peninsula military escalation risk (artillery/missile proximity to Seoul-Icheon-Pyeongtaek belt), Micron Hiroshima/Taiwan seismic risk, and extreme yield sensitivity."
+  engineering_defense_and_resilience: "Micron expansion in Idaho/New York and Japan (Hiroshima), SK Hynix Indiana packaging plant planned, and multi-vendor qualification."
+  notes: "HBM bandwidth and stack yield govern frontier LLM long-context and reasoning inference throughput; SK Hynix dominates NVIDIA's leading-edge HBM supply."
+
+- id: nvidia-broadcom-optical
+  name: "AI Accelerator Architecture, CUDA Ecosystem, and 800G/1.6T Optical Interconnects"
+  category: accelerator_interconnect
+  country_iso2s: [US, CN, TW]
+  dominant_geography: "USA (NVIDIA, Broadcom, Coherent) & China/SE Asia (InnoLight optical assembly)"
+  key_monopoly_companies: ["NVIDIA", "Broadcom", "Coherent", "Lumentum", "InnoLight"]
+  upstream_dependency_ids: [tsmc-advanced-node, hbm-memory, us-eda-software, gallium-germanium]
+  top_country_concentration_pct: 85
+  lead_time_to_diversify_years: 5
+  estimated_global_halt_months_if_failed: 24
+  kinetic_or_embargo_risk_level: high
+  natural_hazard_and_climate_risk: "Upstream dependence on Taiwan/Korea silicon + Indium Phosphide/Gallium Arsenide laser substrates concentrated in China/Japan."
+  engineering_defense_and_resilience: "Hyperscaler custom ASIC diversification (Google TPU, AWS Trainium, Meta MTIA), Ultra Ethernet Consortium vs. InfiniBand, and Thailand/Malaysia optical transceiver assembly shifts."
+  notes: "Multi-hundred-thousand-GPU training clusters fail without ultra-low-latency NVLink/InfiniBand/Ethernet switching and 800G-1.6T silicon-photonics optical transceivers."
+
+# Layer 4 — Data-Center Power Generation, Grid Transmission, and Thermal Industrial Chain
+- id: heavy-duty-gas-turbines
+  name: "Heavy-Duty Industrial Gas Turbines for Behind-the-Meter GW Data Centers"
+  category: power_cooling_equipment
+  country_iso2s: [US, DE, JP]
+  dominant_geography: "USA (GE Vernova), Germany (Siemens Energy), Japan (Mitsubishi Heavy Industries)"
+  key_monopoly_companies: ["GE Vernova", "Siemens Energy", "Mitsubishi Heavy Industries"]
+  upstream_dependency_ids: [copper-supply]
+  top_country_concentration_pct: 75
+  lead_time_to_diversify_years: 5
+  estimated_global_halt_months_if_failed: 24
+  kinetic_or_embargo_risk_level: low
+  natural_hazard_and_climate_risk: "Climate decarbonization mandates colliding with emergency natural-gas buildouts; extreme heatwaves reduce gas-turbine efficiency and spike peak grid load."
+  engineering_defense_and_resilience: "Aero-derivative smaller turbines, nuclear plant restarts (Three Mile Island), and battery/solar hybrids while awaiting multi-year turbine delivery slots."
+  notes: "Order books for large combined-cycle gas turbines are sold out 3-5+ years ahead due to hyperscalers bypassing utility grid queues."
+
+- id: grid-transformers
+  name: "Large Power Transformers (LPTs), HVDC Switchgear, and GOES Electrical Steel"
+  category: grid_hardware
+  country_iso2s: [CH, DE, KR, US, CN]
+  dominant_geography: "Specialized Global Manufacturing (Grain-Oriented Electrical Steel bottleneck)"
+  key_monopoly_companies: ["Hitachi Energy", "Siemens Energy", "GE Vernova", "Hyundai Electric", "Nippon Steel", "Cleveland-Cliffs"]
+  upstream_dependency_ids: [copper-supply]
+  top_country_concentration_pct: 45
+  lead_time_to_diversify_years: 4
+  estimated_global_halt_months_if_failed: 24
+  kinetic_or_embargo_risk_level: medium
+  natural_hazard_and_climate_risk: "Extreme weather (hurricanes, wildfires, winter storms like Texas 2021) destroys aging utility transformers faster than replacements ship, worsening grid waitlists."
+  engineering_defense_and_resilience: "Federal strategic transformer reserves, domestic US GOES steel capacity expansion, and hyperscaler direct long-term reservation contracts."
+  notes: "Multi-year lead times (2-4 years) for utility-scale step-up/step-down transformers directly throttle gigawatt AI campus energization."
+
+- id: liquid-cooling-power-gear
+  name: "Direct-to-Chip Liquid Cooling CDUs, UPS, and High-Density Power Distribution"
+  category: power_cooling_equipment
+  country_iso2s: [US, FR, TW]
+  dominant_geography: "USA (Vertiv, Eaton), France (Schneider Electric), Taiwan (Delta Electronics)"
+  key_monopoly_companies: ["Vertiv", "Schneider Electric", "Eaton", "Delta Electronics"]
+  upstream_dependency_ids: [copper-supply, freshwater-arid-hubs]
+  top_country_concentration_pct: 60
+  lead_time_to_diversify_years: 2
+  estimated_global_halt_months_if_failed: 12
+  kinetic_or_embargo_risk_level: low
+  natural_hazard_and_climate_risk: "Rising ambient wet-bulb temperatures from climate change increase cooling energy overhead (PUE degradation) across Southern US, Middle East, and Asian hubs."
+  engineering_defense_and_resilience: "Closed-loop liquid cooling mandatory for 100kW+ Blackwell/Rubin racks, modular prefabricated power skids, and multi-continent assembly."
+  notes: "Rack power densities jumping from ~15kW to 120kW-600kW+ require specialized liquid Coolant Distribution Units (CDUs) and switchgear with stretched delivery schedules."
