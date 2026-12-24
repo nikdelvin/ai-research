@@ -1,0 +1,42 @@
+# Local raw scrape, PDF, HTML, and API download cache (never commit third-party raw blobs)
+.cache/
+
+# Transient adapter temp files (reviewed staging diffs may be committed intentionally via PR)
+staging/.tmp/
+
+# Derived local databases, analytical exports, and build outputs (rebuilt via `bun run build:db`)
+dist/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.duckdb
+*.duckdb.wal
+*.parquet
+
+# Node / Bun / Astro
+node_modules/
+.astro/
+.turbo/
+.wrangler/
+
+# Python (uv) / Quarto statistical analysis artifacts
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+_site/
+_freeze/
+.quarto/
+
+# Environment secrets (optional Tier-B API keys)
+.env
+.env.*
+!.env.example
+
+# OS / Editor artifacts
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/settings.json

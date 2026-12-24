@@ -1,0 +1,993 @@
+# `ai-research` — Master Technical and Scientific Specification
+
+> **Version**: `1.0.1-spec` (Phase 0 Baseline — includes AI-Slopification & Bot-Majority Internet Addendum)  
+> **Status**: Specification Lock — Pre-Implementation Blueprint  
+> **Scope**: Empirical AI Progression (2017–Present), Global Training-Data Universe, Physical and Macroeconomic Sustainability (1840–Present), Long-Durée Historical and Geopolitical Cycles, and Multi-Decade AI Trajectory Forecasting (2025–2040+)  
+> **Architecture**: Hybrid Data-First Repository (`Bun/TypeScript` + `Zod v4` + `bun:sqlite`/Parquet + `Astro Starlight/React 19` Observatory + `Python/uv/PyMC/Quarto` Reproducible Statistical Suite)
+
+---
+
+## Table of Contents
+
+1. [Vision, Purpose, and Core Falsifiable Theses](#1-vision-purpose-and-core-falsifiable-theses)
+2. [Scope, Historical Horizons, and Inclusion Policy](#2-scope-historical-horizons-and-inclusion-policy)
+3. [System Architecture and Target Repository File Structure](#3-system-architecture-and-target-repository-file-structure)
+4. [Canonical Data Model and Entity Schema Dictionary](#4-canonical-data-model-and-entity-schema-dictionary)
+5. [Master Catalog of Evaluations and Ecological Ground Truth](#5-master-catalog-of-evaluations-and-ecological-ground-truth)
+6. [Master Catalog of Quantitative Metrics, Growth Accounting, and Statistical Models](#6-master-catalog-of-quantitative-metrics-growth-accounting-and-statistical-models)
+7. [Training Data Universe, Three Data Waves, and Scientific Field Analysis](#7-training-data-universe-three-data-waves-and-scientific-field-analysis)
+8. [Physical Infrastructure, Capital Markets, Tech-Bubble Cliometrics, and Macroeconomic Feedback Loops](#8-physical-infrastructure-capital-markets-tech-bubble-cliometrics-and-macroeconomic-feedback-loops)
+9. [Long-Durée Historical Cycles, Geopolitics, Warfare, Sociology, and Metascience](#9-long-durée-historical-cycles-geopolitics-warfare-sociology-and-metascience)
+10. [Structural Bottlenecks, Universal AI Future Trajectories (2025–2040+), and Claim Reality-Check](#10-structural-bottlenecks-universal-ai-future-trajectories-20252040-and-claim-reality-check)
+11. [Master Data-Source and Provider Dictionary](#11-master-data-source-and-provider-dictionary)
+12. [Research Methodology, PRISMA-AI Pipeline, and Web-Search Playbook](#12-research-methodology-prisma-ai-pipeline-and-web-search-playbook)
+13. [Statistical Reproducibility, FAIR Compliance, and Concentric 5-Paper Publication Program](#13-statistical-reproducibility-fair-compliance-and-concentric-5-paper-publication-program)
+14. [Licensing, Provenance, Epistemic Neutrality, and Anti-Contamination Policy](#14-licensing-provenance-epistemic-neutrality-and-anti-contamination-policy)
+15. [Interactive Observatory (7 Core Lenses) and CLI Specification](#15-interactive-observatory-7-core-lenses-and-cli-specification)
+16. [Phased Roadmap and First Concrete Steps (Phase 0 to Phase 6)](#16-phased-roadmap-and-first-concrete-steps-phase-0-to-phase-6)
+
+---
+
+## 1. Vision, Purpose, and Core Falsifiable Theses
+
+### 1.1 Mission
+
+`ai-research` is an open, deterministic, verifiable scientific research platform that consolidates fragmented evidence about artificial intelligence into **one unified single source of truth**, powering:
+
+1. A **machine-validated, FAIR-compliant open dataset** tracking models, architectures, evaluations, training corpora, compute infrastructure, corporate CapEx/debt, macro-historical cycles, and pre-registered forecasts.
+2. A **Living 7-Lens Interactive Observatory** for exploring capability trajectories, model lineages, cost-normalized Pareto frontiers, training-data universes, physical/financial sustainability, and lab-claim audits.
+3. A **Concentric 5-Paper Peer-Reviewed Monograph Program** (targeting *Nature*, *Science*, *Nature Machine Intelligence*, *PNAS*, *JMLR*, and top interdisciplinary/economic venues), backed by reproducible statistical code (`analysis/`) and versioned Zenodo DOIs.
+
+### 1.2 Eight Fundamental Research Questions
+
+Every schema, adapter, benchmark, and statistical model in this repository exists to answer eight falsifiable empirical questions:
+
+1. **Epoch Validation and 4-Factor Growth Accounting (2017–Present)**: What *actually* drove each discontinuity from the 2017 Transformer and 2020 GPT-3 scaling era through RLHF, multimodal/long-context systems, RLVR/test-time compute, and real-time computer-use agents — rigorously decomposed into **Physical Compute × Algorithmic Efficiency × Effective Data/Telemetry × Test-Time Compute** (benchmarked against the human biological baseline)?
+2. **Training Data Structure, Complexity, and Segregation**: What global digital repositories exist (open scholarly aggregators like OpenAlex, CORE + its 16,260 data providers, arXiv, PubMed/PMC, Scolary tools; code forges like GitHub/GitLab/Software Heritage; web crawls; open reference corpora; bibliographic catalogs and shadow libraries; legal/patent/financial archives; commercial licensing deals; and first-party platform silos) and what verified evidence (**E1–E5**) links frontier models to them?
+3. **Scientific Field Token Budgets and Capability Stratification**: How many digital tokens exist and are effectively trained on per scientific field (~25–30 standardized domains), and how does **Digital Token Stock × Structural Formalization × RLVR Verifiability** explain why **Code, Mathematics, Cybersecurity, Physics, and Biology** lead today while wet-lab, clinical, tacit, and physical domains lag?
+4. **Data-Source Exhaustion and Wave 3 Computer-Use Telemetry**: Having largely consumed open static internet text, code, images, audio, and video (**Wave 1–2 Exhaustion**), why are OpenAI (**Skydive** live desktop video/audio/cursor agent), Anthropic (**Claude Computer Use**), Google, and Meta shipping OS-level desktop apps? To capture **Wave 3: Human Procedural and Behavioral Telemetry** — and what friction gates this flywheel (enterprise GDPR/HIPAA/MDM privacy blocks, compounding multi-step reliability decay `p^n`, and Moravec's Paradox 2.0 physical/wet-lab latency)?
+5. **Physical Infrastructure, Capital Debt, Tech-Bubble Cliometrics, and the Labor-Demand Paradox**: Can the electrical grid, land/zoning regimes, semiconductor supply chains, corporate balance sheets (CapEx, debt, off-balance-sheet SPVs, 3–6 year GPU depreciation overhang, circular vendor financing), and macroeconomic consumer demand actually sustain trillion-dollar AI scaling — or do historical GPT bubble patterns (1840s Railroads, 1890s Electrification, 1995–2002 Telecom Dark Fiber) point toward a capital/digestion reset vs. self-sustaining value return?
+6. **Long-Durée Historical Cycles, Geopolitics, Warfare, Demographics, and Metascience**: How do 50–150+ year secular forces — Kondratiev/Perez long waves, post-WWII record sovereign debt/GDP, demographic inversion colliding with labor-tax fiscal bases, Great-Power defense budgets acting as a **Sovereign Defense Floor** vs. Taiwan/EUV/critical-mineral kinetic shocks, the **Junior-to-Senior Apprenticeship Cliff**, epistemic ecosystem decay, and declining human R&D productivity — reshape AI's trajectory?
+7. **Measurement Validity, Ecological Reality, and Lab-Claim Calibration**: How wide is the empirical gap between frontier lab investor/marketing reports (Anthropic, OpenAI, Google DeepMind, Meta, xAI) and independent reality — measured via **Selective Reporting ("File-Drawer") Bias**, **`Δ_hype`** (self-reported vs. independent eval divergence), **Compute-Normalized Capability Curves**, contamination drops, and real-world human **Randomized Controlled Trials (RCTs)**?
+8. **Universal Multi-Decade AI Trajectories (2025–2040+)**: Moving beyond any single narrow forecast (such as "RSI by 2030"), which of **five competing macro-regimes** — Fast RSI, Jagged Bounded Domain Superintelligence, Multi-Wave Post-Transformer S-Curves, Physical/Institutional Saturation, or CapEx Bubble Reset & Digestion — best fits incoming empirical data under **bidirectional falsification triggers** and **pre-registered Brier-scored forecasts**?
+
+### 1.3 Epistemic Stance
+
+- **Empirical Neutrality (Anti-Hype and Anti-Doomer)**: Never assume a priori that AI is either an inevitable superintelligence takeover *or* an imminent bubble collapse. Define explicit quantitative falsification thresholds for **both** hypotheses and let audited measurements decide.
+- **Independent Replication Over Launch Marketing**: Preserve launch-day lab numbers as historical primary records (`source_type: self_reported`), but treat independent, harness-controlled, contamination-resistant evaluations and real-world RCTs as the gold standard for trend estimation.
+- **Concentric Modularity (Anti-Bloat Discipline)**: Core technical and corpus datasets (Ring 1) execute first so the repository produces real empirical artifacts quickly; macroeconomic, historical, geopolitical, and sociological layers (Rings 2–3) attach cleanly through shared canonical schemas and verified quantitative databases without stalling early phases.
+
+### 1.4 Concentric 5-Paper Monograph Program
+
+| Ring | Paper | Core Scope | Target Venues |
+| :--- | :--- | :--- | :--- |
+| **Ring 1** | **Paper I**: *Capability Epochs, 4-Factor Growth Accounting, and Compute-Normalized AI Progress (2017–2026+)* | Bayesian IRT latent trajectories, structural-break changepoints, 4-factor growth decomposition, biological efficiency baseline, compute-normalized Pareto frontiers, 3-stage consumer-hardware proliferation lag, academic vs. industry share. | *Nature Machine Intelligence* / *JMLR* / *PNAS* |
+| **Ring 1** | **Paper II**: *The Global AI Training Data Universe, Scientific Field Token Budgets, and Wave 3 Behavioral Telemetry* | Open scholarly supply (OpenAlex, CORE 16,260, Scolary, arXiv, PubMed), code forges, web/open mixtures, bibliographic/shadow-library ceilings, E1–E5 usage ledger, 25–30 field token × formalization × RLVR matrix, Wave 3 computer-use telemetry and privacy/physical friction. | *Nature* / *Science* / *NeurIPS Datasets & Benchmarks* |
+| **Ring 2** | **Paper III**: *Physical Infrastructure, Capital Debt, Historical Tech-Bubble Cliometrics, and the Automation-Demand Paradox* | Global AI data-center GW/compute buildout, grid queues, zoning/community friction, SEC XBRL CapEx/debt/SPVs, 3–6 yr GPU depreciation math, 1840–2025 GPT bubble comparisons, investor patience clocks, and labor-displacement vs. aggregate-demand equilibria. | *Science* / *Nature* / *Journal of Economic Perspectives* / *QJE* |
+| **Ring 3** | **Paper IV**: *Long-Durée Cycles, Sovereign Defense Floors, Demographic-Fiscal Shocks, Sociological Pipelines, and Metascience Productivity* | Kondratiev/Perez waves, JST/Maddison sovereign debt cycles, UN demographic inversion vs. OECD labor-tax dependency, SIPRI defense floors vs. chip/mineral chokepoints, Apprenticeship Cliff, epistemic pollution, planetary limits, and Penn World Table TFP. | *PNAS* / *Nature Human Behaviour* / *Research Policy* |
+| **Ring 4** | **Paper V**: *Measurement Validity, Structural Bottlenecks, and Universal Multi-Decade AI Trajectories (2025–2040+)* | Selective reporting ("file-drawer") bias, `Δ_hype` claim audits, benchmark construct validity vs. real-world RCTs, 12 structural bottlenecks (including legal liability/insurability), 5 competing macro-regimes (A–E), bidirectional falsification matrix, and Brier-scored forecasts. | *Nature* / *Science* / *Annual Review* |
+
+---
+
+## 2. Scope, Historical Horizons, and Inclusion Policy
+
+### 2.1 Multi-Horizon Temporal Boundaries
+
+1. **AI Empirical Core (2017–Present)**:
+   - **Epoch 0 — Transformer Foundations (2017–2019)**: Architectural lineage milestones (*Attention Is All You Need*, GPT-1, BERT, Transformer-XL, GPT-2, RoBERTa, T5, Megatron-LM).
+   - **Epoch 1 — Scaling Laws and Pre-Training Surge (2020–2022)**: Kaplan/Chinchilla scaling laws, GPT-3, PaLM, Gopher, Minerva, Codex, BLOOM, OPT, early open-weight base models.
+   - **Epoch 2 — RLHF, Chat, and Closed-Frontier Dominance (2022–2023)**: InstructGPT, ChatGPT/GPT-3.5, GPT-4, Claude 1–2, Gemini 1.0, Llama 1–2, Mistral 7B, Mixtral MoE.
+   - **Epoch 3 — Native Multimodality, Long Context, and Open-Weight Convergence (2024)**: GPT-4o, Claude 3.5 Sonnet, Gemini 1.5 Pro (1M–2M context), Llama 3/3.1, Qwen 2.5, DeepSeek-V2/V3 (MLA + ultra-sparse MoE cost collapse).
+   - **Epoch 4 — Reasoning/RLVR, Test-Time Compute, Agentic SWE, and Real-Time Computer Use (2024–2026+)**: o1/o3, DeepSeek-R1 (open RLVR/GRPO), Claude 3.7/4+ & Computer Use, Gemini 2.5/3+, Qwen 3+, OpenAI GPT-5/6 & **Skydive** real-time desktop video/audio/cursor agents, multi-hour autonomous coding and research agents.
+2. **Historical Macro-Economic and GPT Reference Baseline (1450 / 1840–2025)**:
+   - Structural communication parallels from the Printing Press (1450) and Industrial Revolution (1771).
+   - Quantitative cliometrics from 1840s British Railways through 1870–present JST Macrohistory, Electrification (1890s–1920s), Radio (1920s), Cold War DARPA/Semiconductors (1950s–1970s), Dot-Com/Telecom Dark Fiber (1995–2002), Genomics (2000), Cleantech (2008–2012), and Autonomous Vehicles (2015–2025).
+3. **Forecasting Horizon (2025–2040+)**:
+   - Short-term (1–2 yr: 2027–2028), medium-term (3–5 yr: 2030), and long-term (10–15 yr: 2035–2040+) pre-registered quantitative milestones across capabilities, computer use, infrastructure, capital markets, and macro-economic adoption.
+
+### 2.2 Modality Coverage
+
+- **First-Class Primary Track**: Foundation LLMs and Omni models — text, reasoning, code, tool/agentic execution, real-time GUI/computer-use agents, and native multimodal (vision/audio/video-in/out) models.
+- **Extensible Secondary Track**: Dedicated diffusion/image/video/audio generators, scientific domain foundation models (protein/molecular/weather like AlphaFold, Evo, GraphCast), and robotics/embodied VLA world models — supported cleanly via `modality_class` enum without bloating the core LLM registry.
+
+### 2.3 Two-Tier Model Catalog Inclusion Policy
+
+To balance macro-statistical completeness against editorial signal-to-noise:
+
+- **Tier 1 — Curated Milestone Models (~100–150 models)**: Receives a full YAML spec + dedicated Markdown Model Dossier (`content/models/<org>/<model>.md`), release-card digest, architecture notes, lineage links, and verified launch + independent evals. Inclusion requires meeting **at least one** criterion:
+  1. Set a new frontier SOTA on a tracked benchmark or composite index (ECI, LMArena, SWE-bench, ARC-AGI, OSWorld, GPQA, FrontierMath).
+  2. Introduced a landmark architectural, training, or efficiency paradigm (Transformer, Chinchilla, FlashAttention, GQA/MLA, fine-grained MoE, RLVR/GRPO, native omni, real-time desktop video/cursor control).
+  3. Defined an open-weight frontier or consumer-hardware proliferation milestone.
+  4. Exceeded top-decile training compute (`FLOPs`) or mass adoption/API market share.
+- **Tier 2 — Broad Automated Registry (~500–1,500+ models)**: Synced automatically from Epoch AI, OpenRouter, Models.dev, LiteLLM, LMArena, and Hugging Face into normalized JSONL/YAML registries to power statistically complete trend regressions, pricing Pareto frontiers, open-vs-closed lag curves, and selective-reporting bias calculations. Derivative hobbyist fine-tunes/quantized merges lacking independent benchmark coverage or primary-org provenance are excluded.
+
+### 2.4 Five-Level Openness Spectrum (`openness_level`)
+
+| Level | Code | Definition | Examples |
+| :--- | :--- | :--- | :--- |
+| **L0** | `closed_api` | Weights, training data, and code closed; API/product access only. | GPT-4/5/6, Claude 3.5/4, Gemini Pro |
+| **L1** | `open_weights_restricted` | Weights downloadable under non-commercial, MAU-capped, or custom restrictive licenses. | Llama 2/3, Gemma, Mistral Research |
+| **L2** | `open_weights_permissive` | Weights downloadable under OSI-permissive licenses (Apache-2.0, MIT); data/code partial or closed. | DeepSeek-V3/R1, Qwen 2.5/3 (Apache variants), Mistral 7B |
+| **L3** | `open_weights_and_recipe` | Permissive weights + full training code, hyperparameters, and documented reproducible data mix. | StarCoder2, Nemotron open recipes |
+| **L4** | `fully_open_science` | Permissive weights + code + open-licensed/reproducible training data + intermediate checkpoints. | OLMo / OLMo 2 (Ai2), Pythia (EleutherAI), Apertus / Marin |
+
+### 2.5 PRISMA-AI Systematic Screening Protocol
+
+To prevent cherry-picking and survivorship bias across all 5 papers, every major dataset ingestion wave and literature/RCT inclusion sweep records a structured `PrismaScreeningLog` (`data/audits/prisma-logs.jsonl`) capturing:
+1. **Identification**: Upstream databases queried, exact API query/search string, timestamp cutoff, and raw candidate count (`n_identified`).
+2. **Deduplication**: Cross-provider alias collapses (`n_deduplicated`).
+3. **Screening**: Rule-based inclusion/exclusion counts (`n_screened`, `n_excluded`) with explicit reason codes (`out_of_timeframe`, `derivative_finetune`, `unverifiable_source`, `duplicate_checkpoint`, `insufficient_harness_metadata`).
+4. **Included**: Final canonical record count (`n_included`) tied to a reproducible Git commit SHA and Zenodo release version.
+
+---
+
+## 3. System Architecture and Target Repository File Structure
+
+### 3.1 End-to-End Architecture
+
+```mermaid
+flowchart LR
+    subgraph Sources["Upstream Verified Data and Empirical Feeds"]
+        S1["Ring 1A: Models, Evals, and R&D\n(Epoch AI, EEE, METR, LMArena,\nSWE-bench, OSWorld, RE-Bench,\nPaperBench, RSI-Bench, OpenRouter,\nModels.dev, LiteLLM, HF, arXiv)"]
+        S2["Ring 1B: Corpus and Scholarly Supply\n(OpenAlex CC0, CORE 16,260 Providers\n+ API v3, Scolary Astro JSON,\nSoftware Heritage, Common Crawl,\nData Provenance Initiative)"]
+        S3["Ring 2: Infra, Debt, and Macro\n(Epoch Data Centers + Chip Sales,\nSEC EDGAR XBRL, LBNL Queued Up,\nIEA/EIA Energy, FRED/BLS Macro,\nHistorical Bubble Cliometrics)"]
+        S4["Ring 3: Long-Duree and Geopolitics\n(JST Macrohistory, Maddison, IMF,\nUN Demographics, OECD Fiscal,\nSIPRI Defense, Penn World Table,\nUSGS Minerals, Dev/Clinical RCTs)"]
+    end
+
+    subgraph Pipeline["Bun / TypeScript Deterministic Pipeline"]
+        A["Sync and Extraction Adapters\n(Idempotent, PRISMA-Logged)"]
+        B["Entity, Field, and Country Resolver\n(aliases.yaml + fields.yaml)"]
+        C["Staging Diff\n(staging/ + PR Review Gate)"]
+    end
+
+    subgraph Truth["Git Single Source of Truth (FAIR / Zenodo Versioned)"]
+        D1["data/registries/*.yaml\n(Orgs, Models, Eras, Benchmarks,\nFields, Blockers, Regimes, Bubbles)"]
+        D2["data/observations/*.jsonl\n(Evals, Pricing, Compute, RCTs)"]
+        D3["data/corpora/\n(sources, mixes, CORE/Scolary dirs,\nE1-E5 evidence, field-token-stock)"]
+        D4["data/macro/\n(data-centers, chip-supply, financials,\npolicy-social, labor-series)"]
+        D5["data/history/ and data/geopolitics/\n(long-waves, sovereign-debt, demos,\ndefense-budgets, chokepoints, tfp)"]
+        D6["data/audits/ and content/\n(claim-audits, forecasts, PRISMA,\ncurated dossiers and digests)"]
+        Z["packages/schema\n(Zod v4 + JSON Schema / Croissant)"]
+    end
+
+    subgraph Derived["Derived Read and Analytics Layer"]
+        DB["dist/ai-research.sqlite (FTS5)\n+ dist/parquet/*.parquet"]
+        JSON["dist/views/*.json\n(Pareto, IRT, Hype Delta, Domain\nMatrix, CapEx/GDP, Regime Scorecard)"]
+    end
+
+    subgraph Surfaces["Research and Publication Surfaces"]
+        UI["Astro Starlight + React 19\n7-Lens Interactive Observatory"]
+        CLI["Bun CLI Query and Audit Tool"]
+        SCI["analysis/ and manuscript/\n(Python uv, PyMC IRT, Econometrics,\nQuarto/LaTeX -> Papers I-V)"]
+    end
+
+    S1 & S2 & S3 & S4 --> A --> B --> C
+    C -- "Human Review and Merge" --> D1 & D2 & D3 & D4 & D5 & D6
+    Z -. "Validates" .-> D1 & D2 & D3 & D4 & D5 & D6
+    D1 & D2 & D3 & D4 & D5 & D6 --> DB & JSON
+    DB --> CLI & SCI
+    JSON & D6 --> UI
+```
+
+### 3.2 Target Repository File Structure
+
+```text
+ai-research/
+├── SPEC.md                                # Authoritative specification (this file)
+├── README.md                              # Project landing page and quickstart
+├── ATTRIBUTION.md                         # Upstream datasets, SPDX licenses, anti-contamination ledger
+├── LICENSE                                # Dual license: MIT (code) / CC-BY-4.0 (curated data & docs)
+├── CITATION.cff                           # Machine-readable academic citation metadata (Zenodo DOI ready)
+├── .gitignore                             # Excludes .cache/, dist/, node_modules/, .venv/, .env, *.sqlite
+├── package.json                           # Bun workspace root (Phase 1+)
+├── tsconfig.json                          # Strict TS (strict: true, noUncheckedIndexedAccess: true)
+│
+├── data/                                  # GIT SINGLE SOURCE OF TRUTH (Zod-validated)
+│   ├── registries/                        # Human-diffable curated canonical YAML registries
+│   │   ├── orgs.yaml                      # Labs, hyperscalers, research institutes, chipmakers
+│   │   ├── families.yaml                  # Model families (GPT, Claude, Gemini, Llama, DeepSeek, Qwen...)
+│   │   ├── models.yaml                    # Tier-1 milestone models (full lineage & specs)
+│   │   ├── models-tier2.jsonl             # Tier-2 broad automated model registry (~500-1500+)
+│   │   ├── aliases.yaml                   # Cross-provider slug resolver (Epoch <-> OR <-> HF <-> LMArena)
+│   │   ├── eras.yaml                      # 5 AI epochs + historical wave reference definitions
+│   │   ├── benchmarks.yaml                # 55+ eval benchmarks, domains, saturation & construct validity
+│   │   ├── providers.yaml                 # All Tier A1-A4, B, C, D upstream data-source definitions
+│   │   ├── fields.yaml                    # ~25-30 standardized scientific & technical fields
+│   │   ├── blockers.yaml                  # 12 structural progress bottlenecks + falsification criteria
+│   │   ├── regimes.yaml                   # 5 competing 2025-2040+ macro-regime hypotheses (A-E)
+│   │   └── historical-bubbles.yaml        # 1840-2025 GPT/bubble cliometrics comparative registry
+│   │
+│   ├── observations/                      # Append-only immutable Ring 1 fact tables (JSONL)
+│   │   ├── evals.jsonl                    # Multi-observation benchmark scores (harness, effort, source_type)
+│   │   ├── composites.jsonl               # Epoch ECI, METR horizon, AA Index (versioned), LMArena Elo
+│   │   ├── pricing-perf.jsonl             # Point-in-time $/M tokens, TTFT, tok/s, context window
+│   │   ├── compute.jsonl                  # Training FLOPs, hardware, cluster power, CapEx, algo tags
+│   │   ├── sources.jsonl                  # Canonical primary source registry (papers, blogs, system cards)
+│   │   ├── milestones.jsonl               # Dated paradigm shifts, launches, legal/policy turning points
+│   │   └── real-world-rcts.jsonl          # Developer/clinical/legal RCTs & verified frontier discoveries
+│   │
+│   ├── corpora/                           # Ring 1B: Training Data Universe & Scientific Field Stock
+│   │   ├── sources.yaml                   # Tier-1 macro training sources (~100-150 repos/silos/waves)
+│   │   ├── open-corpora.yaml              # Reference open datasets (Dolma, FineWeb, Stack v2, Common Pile...)
+│   │   ├── open-corpus-mixes.jsonl        # Disclosed domain & token composition of open reference corpora
+│   │   ├── usage-evidence.jsonl           # Strict E1-E5 lab/model-to-source evidence ledger
+│   │   ├── field-token-stock.jsonl        # Per-field token supply (low/mid/high, dedup, access_bucket)
+│   │   └── directories/                   # Automated Tier-2 sub-provider directory snapshots
+│   │       ├── core-data-providers.jsonl  # 16,260 CORE institutional/subject repositories + API v3 stats
+│   │       ├── scolary-tools.jsonl        # Scholarly search & open-data tools (decoded from Astro JSON)
+│   │       └── openalex-field-stats.jsonl # Live OpenAlex 26-field OA vs. paywalled work counts
+│   │
+│   ├── macro/                             # Ring 2: Physical Infra, Capital Markets & Macro-Labor
+│   │   ├── data-centers.jsonl             # Global AI data centers (MW/GW, H100-eq, status, zoning, CapEx)
+│   │   ├── chip-supply.jsonl              # Quarterly global AI compute stock & chip shipments
+│   │   ├── corporate-financials.jsonl     # SEC EDGAR XBRL CapEx, debt, leases/SPVs, D&A, FCF, AI rev
+│   │   ├── policy-social-events.jsonl     # Zoning laws, moratoriums, grid rulings, protests, subsidies
+│   │   └── macro-labor-series.jsonl       # FRED/BLS CapEx % GDP, labor share, hiring by tenure, power CPI
+│   │
+│   ├── history/                           # Ring 3A: Long-Durée Secular Cycles & Metascience
+│   │   ├── long-waves.yaml                # Kondratiev / Carlota Perez technological waves (1450-2026+)
+│   │   ├── sovereign-macro.jsonl          # JST Macrohistory + Maddison + IMF sovereign debt/GDP series
+│   │   ├── demographics-fiscal.jsonl      # UN WPP dependency ratios + OECD labor-tax revenue shares
+│   │   └── metascience-tfp.jsonl          # Penn World Table TFP, R&D yield, CD-index, novel FDA/patents
+│   │
+│   ├── geopolitics/                       # Ring 3B: Sovereign Defense, Chokepoints & Planetary Limits
+│   │   ├── defense-budgets.jsonl          # SIPRI military expenditure + sovereign AI/DARPA R&D budgets
+│   │   ├── supply-chokepoints.yaml        # TSMC/EUV/HBM, export controls, USGS critical minerals, water
+│   │   └── sociology-indicators.jsonl     # Elite overproduction, Apprenticeship Cliff, synthetic web share
+│   │
+│   └── audits/                            # Ring 4: Epistemic Auditing, Pre-Registration & PRISMA
+│       ├── claim-audits.jsonl             # Audited lab capability/economic/timeline claims (Δ_hype)
+│       ├── forecasts.jsonl                # Pre-registered timestamped 2027-2040+ probabilistic forecasts
+│       └── prisma-logs.jsonl              # Systematic PRISMA-AI screening & inclusion audit logs
+│
+├── content/                               # Curated Markdown Documentation, Dossiers & Open Snapshots
+│   ├── models/<org>/<model>.md            # Tier-1 Model Dossiers & Release Cards
+│   ├── eras/<epoch>.md                    # Validated Epoch Synthesis Essays (2017-2026+)
+│   ├── sources/
+│   │   ├── open-cards/<org>/<model>.md    # Full Markdown snapshots (open-licensed model cards/papers ONLY)
+│   │   └── digests/<year>/<slug>.md       # Structured digests + SHA-256 + Wayback links (proprietary blogs)
+│   ├── corpora/<source-or-wave>.md        # Deep dives on Wave 1-3, CORE, OpenAlex, Skydive telemetry
+│   ├── fields/<field>.md                  # Scientific Field Capability Dossiers (Code, Math, Cyber, Bio...)
+│   ├── macro/<topic>.md                   # Data-center grid, GPU depreciation, bubble & demand essays
+│   └── audits/<slug>.md                   # Deep lab-claim & methodology audit reports
+│
+├── packages/                              # Bun + TypeScript Workspace Packages (Phase 1+)
+│   ├── schema/                            # Zod v4 schemas, TS types, JSON Schema & Croissant generator
+│   ├── pipeline/                          # Deterministic sync adapters, entity resolver, staging differ
+│   └── cli/                               # Bun CLI (`validate`, `sync`, `build:db`, `query`, `audit`)
+│
+├── apps/
+│   └── playground/                        # Astro Starlight + React 19 7-Lens Interactive Observatory
+│
+├── analysis/                              # Isolated Python (uv) Reproducible Statistical Science Layer
+│   ├── pyproject.toml                     # uv lockfile: duckdb, polars, pymc, arviz, scipy, statsmodels
+│   ├── irt_capability.py                  # Bayesian IRT latent capability & structural-break changepoints
+│   ├── growth_accounting.py               # 4-factor growth decomposition & compute-normalized frontiers
+│   ├── domain_variance.py                 # Per-field token × formalization × RLVR mixed-effects models
+│   ├── bubble_cliometrics.py              # Historical CapEx/GDP, depreciation breakeven & demand sims
+│   ├── bias_and_brier.py                  # Selective reporting bias, Δ_hype & Brier/log-loss calibration
+│   └── figures/                           # Deterministic publication-grade PDF/SVG figures & LaTeX tables
+│
+├── manuscript/                            # Quarto / LaTeX Sources for Concentric 5-Paper Program
+│   ├── paper-1-epochs-scaling/
+│   ├── paper-2-training-data-fields/
+│   ├── paper-3-infra-debt-bubbles/
+│   ├── paper-4-history-geopolitics-tfp/
+│   └── paper-5-validity-trajectories/
+│
+├── staging/                               # Reviewed PR diffs written by sync adapters before canonical merge
+├── dist/                                  # GITIGNORED derived build outputs (SQLite FTS5, Parquet, JSON, Croissant)
+└── .cache/                                # GITIGNORED local raw PDF/HTML scrape & API download cache
+```
+
+### 3.3 Single-Source-of-Truth Invariants
+
+1. **Git files in `data/` and `content/` are canonical**; everything in `dist/` (`ai-research.sqlite`, `parquet/*.parquet`, `views/*.json`, `croissant.json`) is strictly derived and reproducible via `bun run build:db`.
+2. **One Schema Definition (`packages/schema`)**: Zod v4 schemas serve simultaneously as runtime CI validators, TypeScript static types, exported JSON Schemas for editor autocomplete, Croissant dataset metadata, and structured-output schemas for optional LLM extraction.
+3. **Append-Only Temporal Immutability**: Never overwrite historical `EvalObservation`, `PricingPerformancePoint`, `CorporateFinancialSnapshot`, or `ForecastEntry` rows. Record corrections or new snapshots as dated rows with explicit `observed_at` and `source_id` so point-in-time historical reconstruction is always exact.
+
+---
+
+## 4. Canonical Data Model and Entity Schema Dictionary
+
+All canonical IDs use lowercase kebab-case or namespaced slugs (`org/model-version`, `bench/swe-bench-verified`, `field/cybersecurity`, `src/core-ac-uk`, `blk/compounding-step-decay`). Dates follow ISO 8601 (`YYYY-MM-DD` or UTC timestamps); `null` strictly denotes "unknown / not measured" (never `0`).
+
+### 4.1 Core Model, Evaluation, and Growth-Accounting Entities (Ring 1A — 12 Entities)
+
+| Entity | Storage File | Key Fields & Invariants |
+| :--- | :--- | :--- |
+| **`Organization`** | `data/registries/orgs.yaml` | `id`, `name`, `org_type` (`frontier_lab` \| `hyperscaler` \| `academic` \| `open_collective` \| `chipmaker` \| `sovereign` \| `eval_org`), `country_iso2`, `sec_cik` (nullable), `founded_year`, `official_urls[]` |
+| **`ModelFamily`** | `data/registries/families.yaml` | `id`, `org_id`, `name`, `architecture_lineage` (`decoder_dense` \| `decoder_moe` \| `encoder` \| `encoder_decoder` \| `hybrid_ssm` \| `omni_multimodal`), `first_release_date` |
+| **`ModelRelease`** | `data/registries/models.yaml` + `models-tier2.jsonl` | `id` (`org/slug`), `family_id`, `org_id`, `tier` (`1` \| `2`), `name`, `release_date`, `parent_model_id`, `modality_class`, `input_modalities[]`, `output_modalities[]`, `openness_level` (`L0`–`L4`), `license_spdx`, `params_total_b`, `params_active_b`, `context_window_tokens`, `effective_context_95pct`, `post_training_tags[]` (`sft`, `rlhf`, `dpo`, `rlvr_grpo`, `ttc`, `computer_use`), `consumer_hw_runnable_date`, `primary_source_ids[]` |
+| **`EntityAlias`** | `data/registries/aliases.yaml` | `canonical_id`, `entity_type`, `provider_id`, `external_id` (maps vendor slugs across Epoch, OpenRouter, Models.dev, LiteLLM, HF, LMArena, Artificial Analysis, SEC CIK) |
+| **`EvalBenchmark`** | `data/registries/benchmarks.yaml` | `id`, `name`, `domain` (9 domains), `field_ids[]`, `blocker_ids[]`, `introduced_date`, `metric_unit` (`pct` \| `elo` \| `minutes` \| `pass_at_1` \| `fast_p` \| `usd_per_task`), `scale_min`, `scale_max`, `human_baseline`, `saturation_status` (`active` \| `approaching_ceiling` \| `saturated` \| `retired`), `contamination_risk` (`low` \| `medium` \| `high`), `construct_validity_notes`, `upstream_url` |
+| **`EvalObservation`** | `data/observations/evals.jsonl` | `obs_id`, `model_id`, `benchmark_id`, `benchmark_version`, `score`, `ci_low`, `ci_high`, `harness_name`, `harness_version`, `elicitation_mode` (`zero_shot` \| `few_shot` \| `cot` \| `agent_scaffold` \| `ttc_low` \| `ttc_med` \| `ttc_high`), `inference_cost_usd_per_task`, `inference_tokens_per_task`, `source_type` (`self_reported` \| `independent` \| `reproduced`), `observed_at`, `source_id` |
+| **`PricingPerformancePoint`** | `data/observations/pricing-perf.jsonl` | `model_id`, `provider_host`, `observed_at`, `price_input_per_m_usd`, `price_output_per_m_usd`, `price_cached_input_per_m_usd`, `blended_3to1_usd`, `throughput_tok_s`, `ttft_ms`, `is_dynamic_sentinel`, `source_id` |
+| **`TrainingComputeRecord`** | `data/observations/compute.jsonl` | `model_id`, `training_flops_low`, `training_flops_mid`, `training_flops_high`, `training_tokens_trillions`, `hardware_type`, `chip_count_est`, `training_power_mw`, `training_cost_usd_est`, `algo_efficiency_tags[]`, `energy_joules_per_task_est`, `estimation_method`, `confidence`, `source_id` |
+| **`CompositeIndexPoint`** | `data/observations/composites.jsonl` | `model_id`, `index_id` (`epoch_eci` \| `metr_horizon_50` \| `metr_horizon_80` \| `aa_intelligence` \| `lmarena_text` \| `lmarena_code`), `index_version`, `value`, `ci_low`, `ci_high`, `observed_at`, `source_id` |
+| **`RealWorldImpactStudy`** | `data/observations/real-world-rcts.jsonl` | `study_id`, `study_type` (`rct_productivity` \| `clinical_trial` \| `legal_study` \| `verified_scientific_discovery` \| `enterprise_deployment`), `field_id`, `sample_size_n`, `measured_effect_pct`, `perceived_effect_pct`, `ci_low`, `ci_high`, `published_at`, `source_id`, `caveats` |
+| **`PrimarySource`** | `data/observations/sources.jsonl` | `source_id`, `source_kind` (`paper` \| `model_card` \| `system_card` \| `lab_blog` \| `dataset` \| `sec_filing` \| `court_docket` \| `policy_doc` \| `rct_study`), `title`, `authors_or_org`, `published_at`, `captured_at`, `canonical_url`, `wayback_url`, `license_spdx`, `storage_mode` (`full_markdown_snapshot` \| `structured_digest_only` \| `metadata_only`), `content_sha256`, `local_path` |
+| **`MilestoneEvent`** | `data/observations/milestones.jsonl` | `event_id`, `date`, `epoch_id`, `category`, `title`, `summary`, `linked_entity_ids[]`, `source_id` |
+
+### 4.2 Training Data Universe and Scientific Field Entities (Ring 1B — 6 Entities)
+
+| Entity | Storage File | Key Fields & Verified Extraction Notes |
+| :--- | :--- | :--- |
+| **`ScientificField`** | `data/registries/fields.yaml` | `id`, `name`, `openalex_field_id`, `oecd_fos_code`, `parent_group` (`stem_formal` \| `stem_physical_bio` \| `engineering_applied` \| `medicine_health` \| `social_econ_law` \| `humanities`), `formalization_score_1_5`, `rlvr_verifiability_score_1_5`, `wet_lab_physical_dependency_1_5`, `linked_benchmark_ids[]` |
+| **`TrainingDataSource`** | `data/corpora/sources.yaml` | `id`, `name`, `data_wave` (`wave_1_static` \| `wave_2_curated_rlvr` \| `wave_3_behavioral_telemetry`), `source_class` (9 classes), `legal_access_tier` (`open_permissive` \| `open_access_restricted` \| `public_web_scraped` \| `commercial_licensed` \| `proprietary_first_party` \| `shadow_gray_market`), `doc_count_est`, `raw_bytes_est`, `tokens_low`, `tokens_mid`, `tokens_high`, `pre_2022_cleanroom_available`, `synthetic_contamination_pct_est`, `primary_field_ids[]`, `metadata_stats_url`, `update_cadence` |
+| **`SubProviderRecord`** | `data/corpora/directories/*.jsonl` | Unified Tier-2 sub-provider row (`directory_source`: `core_ac_uk` \| `scolary` \| `openalex`, `external_id`, `name`, `normalized_name`, `homepage_url`, `institution_name`, `country_iso2`, `ror_id`, `opendoar_id`, `category`, `is_free`, `metadata_count`, `fulltext_count`, `captured_at`).<br>**Verified CORE Schema (`16,260` records)**: Extracted deterministically from `__NEXT_DATA__.props.pageProps.initialState.dataProviders.data` (`id`, `openDoarId`, `rorId`, `name`, `normalizedName`, `urlHomepage`, `institutionName`, `dataProviderLocation.{countryCode,countryName,latitude,longitude}`); document/full-text counts enriched via `GET https://api.core.ac.uk/v3/data-providers/{id}/stats`.<br>**Verified Scolary Schema**: Decoded deterministically from Astro `<astro-island props>` tuple serialization (`[0, val]` / `[1, arr]`) yielding `{ slug, name, description, category, isFree, icon }`. |
+| **`OpenCorpusMix`** | `data/corpora/open-corpus-mixes.jsonl` | `corpus_id` (`dolma`, `fineweb`, `fineweb_edu`, `the_stack_v2`, `pes2o`, `common_pile_v01`, `redpajama_v2`, `the_pile`, `dclm`, `nemotron_cc`), `version`, `release_date`, `component_source_id`, `field_id`, `tokens_billions`, `share_pct`, `dedup_state`, `license_spdx`, `source_id` |
+| **`TrainingUsageEvidence`** | `data/corpora/usage-evidence.jsonl` | `evidence_id`, `org_id`, `model_id` (nullable if org-wide), `source_id`, `corpus_id`, `evidence_tier` (`E1_DISCLOSED_EXACT` \| `E2_DISCLOSED_QUALITATIVE` \| `E3_LEGAL_REGULATORY_RECORD` \| `E4_EMPIRICAL_FORENSIC` \| `E5_STRUCTURAL_ESTIMATE`), `training_stage` (`pretrain` \| `midtrain` \| `sft` \| `rlvr` \| `synthetic_seed`), `token_share_low_pct`, `token_share_high_pct`, `claim_date`, `source_id_citation`, `verification_notes` |
+| **`FieldTokenStockObservation`** | `data/corpora/field-token-stock.jsonl` | `field_id`, `source_id`, `observed_at`, `access_bucket` (6 tiers), `dedup_state` (`raw` \| `exact_dedup` \| `fuzzy_dedup` \| `quality_filtered`), `doc_count`, `avg_tokens_per_doc_prior`, `tokens_low`, `tokens_mid`, `tokens_high`, `effective_epoch_multiplier`, `estimation_method` (`measured_exact` \| `doc_count_x_avg_tokens` \| `byte_size_conversion` \| `reported_disclosed` \| `extrapolated`), `confidence`, `source_id_citation` |
+
+### 4.3 Physical Infrastructure, Capital Markets, and Cliometrics Entities (Ring 2 — 6 Entities)
+
+| Entity | Storage File | Key Fields & Invariants |
+| :--- | :--- | :--- |
+| **`DataCenterFacility`** | `data/macro/data-centers.jsonl` | `facility_id`, `name`, `owner_org_id`, `operator_org_id`, `country_iso2`, `region_state`, `status` (`operational` \| `under_construction` \| `permitted` \| `announced` \| `delayed_or_cancelled`), `power_capacity_mw`, `h100_equivalents_est`, `capex_usd_b`, `power_source_mix[]` (`grid`, `natural_gas`, `nuclear_ppa`, `nuclear_smr`, `renewables`), `water_usage_m_gal_yr`, `announced_date`, `target_online_date`, `actual_online_date`, `grid_queue_wait_years`, `zoning_friction_flag`, `source_id` |
+| **`GlobalComputeSupply`** | `data/macro/chip-supply.jsonl` | `period_quarter`, `vendor_org_id`, `chip_generation`, `shipped_units_est`, `cumulative_h100_eq_millions`, `estimated_power_gw`, `implied_hardware_capex_usd_b`, `foundry_bottleneck_notes`, `source_id` |
+| **`CorporateFinancialSnapshot`** | `data/macro/corporate-financials.jsonl` | `org_id`, `sec_cik`, `fiscal_period`, `filing_type` (`10-K` \| `10-Q` \| `private_disclosed`), `capex_usd_b`, `total_debt_usd_b`, `off_balance_sheet_leases_spv_usd_b`, `depreciation_amortization_usd_b`, `gpu_useful_life_years_accounting`, `free_cash_flow_usd_b`, `total_revenue_usd_b`, `ai_attributed_revenue_usd_b`, `vendor_financing_exposure_usd_b`, `source_id` |
+| **`PolicySocialEvent`** | `data/macro/policy-social-events.jsonl` | `event_id`, `date`, `country_iso2`, `jurisdiction`, `category` (`zoning_moratorium` \| `grid_tariff_ruling` \| `community_opposition` \| `energy_ppa_deal` \| `sovereign_subsidy` \| `export_control` \| `copyright_ruling` \| `labor_agreement` \| `liability_law`), `impact_direction` (`accelerating` \| `constraining` \| `mixed`), `summary`, `linked_facility_ids[]`, `source_id` |
+| **`HistoricalTechBubble`** | `data/registries/historical-bubbles.yaml` | `bubble_id` (`uk_railways_1840s`, `electrification_1890s`, `radio_rca_1920s`, `dotcom_telecom_1995`, `genomics_2000`, `cleantech_2008`, `av_hype_2015`, `ai_cycle_2022_present`), `era_start_year`, `peak_year`, `trough_year`, `peak_capex_pct_gdp`, `asset_useful_life_years`, `buildout_to_productivity_lag_years`, `equity_drawdown_pct`, `debt_default_severity`, `investor_patience_quarters`, `red_flags_present[]`, `post_crash_infra_survival_notes`, `source_ids[]` |
+| **`MacroEconomicSeries`** | `data/macro/macro-labor-series.jsonl` | `series_id`, `provider_id` (`fred` \| `bls` \| `eia` \| `imf`), `country_iso2`, `metric_name` (`ict_capex_pct_gdp`, `labor_share_gdp`, `entry_level_hiring_share`, `industrial_electricity_price`, `white_collar_wage_index`), `period`, `value`, `unit`, `source_id` |
+
+### 4.4 Long-Durée Historical, Geopolitical, and Metascience Entities (Ring 3 — 6 Entities)
+
+| Entity | Storage File | Key Fields & Invariants |
+| :--- | :--- | :--- |
+| **`LongWaveCycle`** | `data/history/long-waves.yaml` | `wave_id`, `wave_number`, `core_gpt_technology`, `installation_start_year`, `turning_point_year`, `deployment_end_year`, `dominant_hegemon`, `institutional_reforms_required[]`, `epistemic_social_disruption_notes`, `source_ids[]` |
+| **`SovereignMacroFiscal`** | `data/history/sovereign-macro.jsonl` | `country_iso2`, `year`, `gdp_per_capita_ppp` (Maddison), `public_debt_pct_gdp` (JST/IMF), `interest_payments_pct_gdp`, `real_long_rate_pct`, `financial_crisis_flag`, `source_id` |
+| **`DemographicTaxProfile`** | `data/history/demographics-fiscal.jsonl` | `country_iso2`, `year`, `working_age_share_15_64_pct` (UN WPP), `old_age_dependency_ratio`, `labor_payroll_tax_share_of_total_rev_pct` (OECD), `source_id` |
+| **`DefenseGeopoliticsRecord`** | `data/geopolitics/defense-budgets.jsonl` | `country_iso2`, `year`, `military_spend_usd_b` (SIPRI), `military_spend_pct_gdp`, `ai_autonomy_defense_budget_usd_b`, `sovereign_compute_fund_usd_b`, `source_id` |
+| **`SupplyChainChokepoint`** | `data/geopolitics/supply-chokepoints.yaml` | `chokepoint_id` (`tsmc_advanced_node`, `asml_euv`, `hbm_memory`, `grid_transformers`, `copper_supply`, `gallium_germanium`, `freshwater_arid_hubs`), `top_country_concentration_pct`, `lead_time_to_diversify_years`, `kinetic_or_embargo_risk_level`, `source_ids[]` |
+| **`MetascienceTfpSeries`** | `data/history/metascience-tfp.jsonl` | `country_iso2`, `year`, `tfp_index` (Penn World Table), `rd_spend_pct_gdp`, `researchers_per_million`, `novel_fda_nme_approvals`, `patent_cd_disruptiveness_index`, `academic_share_of_frontier_ai_pct`, `source_id` |
+
+### 4.5 Bottlenecks, Trajectories, and Epistemic Audit Entities (Ring 4 — 3 Core + 2 Audit Entities)
+
+| Entity | Storage File | Key Fields & Invariants |
+| :--- | :--- | :--- |
+| **`ProgressBlocker`** | `data/registries/blockers.yaml` | `blocker_id`, `name`, `ring` (`1`–`3`), `mechanism`, `affected_field_ids[]`, `tracking_metric_ids[]`, `current_severity_1_5`, `bull_falsification_trigger` (what proves blocker solved), `bear_confirmation_trigger` (what confirms persistent wall), `source_ids[]` |
+| **`RegimeHypothesis`** | `data/registries/regimes.yaml` | `regime_id` (`regime_a_fast_rsi` \| `regime_b_jagged_tool_ai` \| `regime_c_multi_wave_scurves` \| `regime_d_physical_institutional_saturation` \| `regime_e_bubble_reset_digestion`), `horizon_years`, `core_thesis`, `sovereign_floor_interaction`, `confirming_signals_by_year` (`2027`, `2030`, `2035`, `2040`), `falsifying_signals_by_year` |
+| **`ClaimAuditRecord`** | `data/audits/claim-audits.jsonl` | `claim_id`, `issuer_org_id`, `issuer_role`, `published_at`, `claim_type` (`benchmark` \| `timeline_forecast` \| `economic_impact` \| `safety_rsp` \| `data_disclosure`), `claim_verbatim_or_summary`, `target_date`, `self_reported_value`, `independent_value`, `hype_delta`, `verification_status` (`verified` \| `partially_verified` \| `inflated_or_cherrypicked` \| `unverifiable` \| `falsified` \| `pending`), `methodology_caveats[]`, `source_id` |
+| **`ForecastEntry`** | `data/audits/forecasts.jsonl` | `forecast_id`, `forecaster_type` (`ai_research_preregistered` \| `frontier_lab` \| `metaculus_community` \| `economist_consensus`), `question_text`, `resolution_metric_id`, `resolution_threshold`, `resolution_date`, `registered_at`, `git_commit_or_doi_anchor`, `probability_0_to_1`, `outcome_resolved` (`null` \| `0` \| `1`), `brier_score`, `log_loss` |
+| **`PrismaScreeningLog`** | `data/audits/prisma-logs.jsonl` | `sweep_id`, `paper_id`, `executed_at`, `databases_queried[]`, `search_query_exact`, `n_identified`, `n_deduplicated`, `n_screened`, `n_excluded_by_reason{}`, `n_included`, `git_sha` |
+
+---
+
+## 5. Master Catalog of Evaluations and Ecological Ground Truth
+
+Every benchmark score is stored as an immutable multi-observation record (`EvalObservation`) preserving harness, reasoning effort, cost per task, and `self_reported` vs. `independent` provenance. Benchmarks are grouped into **9 capability domains** plus an **Ecological Validity Ground-Truth Track**.
+
+### 5.1 Domain 1 — Historical and Saturated Lineage (2017–2024 Baselines)
+
+| Benchmark | Primary Metric | Era / Status | Purpose in Meta-Analysis |
+| :--- | :--- | :--- | :--- |
+| **GLUE / SuperGLUE** | Accuracy / Macro-F1 | 2018–2021 (`saturated`) | Epoch 0→1 anchor (BERT, RoBERTa, T5, DeBERTa). |
+| **SQuAD 2.0** | Exact Match / F1 | 2018–2021 (`saturated`) | Reading comprehension saturation curve. |
+| **HellaSwag / WinoGrande / ARC-Challenge** | 0/few-shot Acc | 2019–2023 (`saturated`) | Early commonsense scaling curves (GPT-2 → GPT-4). |
+| **MMLU** | 5-shot / 0-shot Acc | 2020–2024 (`saturated`) | Cross-era general knowledge bridge & saturation half-life. |
+| **GSM8K / MATH** | Pass@1 Acc | 2021–2024 (`saturated`) | Pre-RLVR vs. post-RLVR math saturation wave. |
+| **HumanEval / MBPP** | Pass@1 | 2021–2024 (`saturated`) | Function-level code synthesis baseline (Codex → Claude 3.5). |
+| **BIG-Bench Hard (BBH) / MT-Bench** | Acc / Judge 1–10 | 2022–2024 (`saturated`) | Emergence & RLHF chat-preference inflection anchor. |
+
+### 5.2 Domain 2 — Frontier Reasoning, Mathematics, and Science
+
+| Benchmark | Linked Scientific Field(s) | Status | Construct Validity & Caveats |
+| :--- | :--- | :--- | :--- |
+| **GPQA Diamond** | Physics, Chemistry, Biology | `approaching_ceiling` | PhD-level multiple-choice science; sensitive to CoT/test-time compute. |
+| **MMLU-Pro** | Multi-field Academic | `approaching_ceiling` | 10-option hardened successor to MMLU. |
+| **AIME (2024 / 2025 / 2026)** | Mathematics | `approaching_ceiling` | Olympiad competition math; small `N=30` yields high variance—track CIs. |
+| **FrontierMath (Tiers 1–4)** | Mathematics | `active` | Private holdout research-level mathematics (Epoch AI); resists contamination. |
+| **PutnamBench** | Formal Mathematics | `active` | Formal proof synthesis (Lean 4 / Isabelle / Coq) — pure RLVR verifiable. |
+| **Humanity's Last Exam (HLE)** | Cross-Disciplinary Science | `active` | Expert-authored multi-field questions; high ceiling, requires private split check. |
+| **SciCode / LAB-Bench / ChemBench** | Physics, Biology, Chemistry | `active` | Scientific coding and wet-lab protocol reasoning (non-physical text proxy). |
+| **SimpleQA** | Factual Calibration | `active` | Short-form factuality and hallucination calibration without web search. |
+
+### 5.3 Domain 3 — Coding and Autonomous Software Engineering
+
+| Benchmark | Linked Field | Status | Construct Validity & Caveats |
+| :--- | :--- | :--- | :--- |
+| **SWE-bench Verified** | Software Engineering / Code | `approaching_ceiling` | 500 verified Python GitHub issues; heavily sensitive to agent scaffold & test-time retries. |
+| **SWE-bench Multilingual / Pro** | Software Engineering / Code | `active` | Multi-language, harder, lower-contamination successor suites. |
+| **LiveCodeBench** | Algorithms / Code | `active` | Continuously refreshed competitive coding — primary contamination control. |
+| **Aider Polyglot / BigCodeBench** | Software Engineering / Code | `active` | Multi-language code editing and library-heavy practical coding. |
+| **Terminal-Bench** | Systems / DevOps / CLI | `active` | Real shell/container environment engineering (`tbench.ai`). |
+| **BrowseComp / GAIA / τ-bench (τ²)** | Agentic Tool Use | `active` | Multi-step web research, policy-constrained tool workflows, and `pass^k` consistency. |
+
+### 5.4 Domain 4 — Computer-Use and GUI Autonomy (Wave 3 Tracking)
+
+| Benchmark | Target Environment | Status | Why Critical for Wave 3 Analysis |
+| :--- | :--- | :--- | :--- |
+| **OSWorld / OSWorld-Verified** | Live Ubuntu Desktop VM | `active` | Gold-standard cross-app OS control; `-Verified` removes broken env grading bugs. |
+| **WindowsAgentArena** | Windows Desktop | `active` | Tracks enterprise Windows desktop workflow generalizability. |
+| **WebArena / VisualWebArena** | Self-Hosted Realistic Web Apps | `active` | End-to-end e-commerce, GitLab, Reddit, and CMS web workflows. |
+| **AndroidWorld / ScreenSpot-Pro** | Mobile OS & High-Res GUI Grounding | `active` | Precise pixel/element grounding across professional desktop software (CAD, IDEs, Excel). |
+| **Mind2Web / WorkArena** | Enterprise SaaS (ServiceNow, etc.) | `active` | Enterprise knowledge-worker workflow reliability proxy. |
+
+### 5.5 Domain 5 — AI R&D and Recursive Self-Improvement (RSI) Proxies
+
+| Benchmark | Maintainer | Status | Construct Validity Distinction |
+| :--- | :--- | :--- | :--- |
+| **RE-Bench** | METR | `active` | Open-ended 2-hr vs. 8-hr ML R&D tasks directly benchmarked against human ML experts. |
+| **PaperBench** | OpenAI | `active` | Replicating ICML spotlight/oral papers from scratch — tests *reproduction*, not *novel invention*. |
+| **MLE-bench** | OpenAI | `active` | Real-world Kaggle ML engineering medals (EDA, feature engineering, training). |
+| **KernelBench** | Stanford | `active` | Writing correct, hardware-optimal CUDA/Triton GPU kernels (`fast_p` speedup metric). |
+| **RSI-Bench / RSI-Exam** | Independent / Scale / Frontier | `active` | Direct tests of self-improvement sub-loops (data curation, training scripts, arch tuning). |
+| **MLAgentBench / ScienceAgentBench** | Academic | `active` | Automated experimentation and scientific data-driven discovery pipelines. |
+
+### 5.6 Domain 6 — Fluid and Contamination-Resistant Intelligence
+
+| Benchmark | Status | Role in Meta-Analysis |
+| :--- | :--- | :--- |
+| **ARC-AGI-1 / ARC-AGI-2** | `active` | Novel abstract visual-symbolic reasoning outside training distribution; publishes **cost-per-task efficiency curves**. |
+| **LiveBench (1.0 / 2.0)** | `active` | Monthly-refreshed contamination-free suite across reasoning, coding, math, data analysis. |
+| **SimpleBench** | `active` | Spatio-temporal/social commonsense holdout measuring gap between benchmark memorization and human intuition. |
+
+### 5.7 Domain 7 — Multimodal, Vision, and Long-Context
+
+| Benchmark | Status | Role in Meta-Analysis |
+| :--- | :--- | :--- |
+| **MMMU / MMMU-Pro / MathVista** | `active` | College-level multimodal diagram, chart, and scientific visual reasoning. |
+| **Video-MME** | `active` | Long-form temporal video comprehension (critical for Wave 3 screen-stream agents like Skydive). |
+| **RULER / MRCR / Fiction.liveBench** | `active` | Measures **effective context window at 95% accuracy** vs. advertised marketing context length. |
+
+### 5.8 Domain 8 — Human Preference and Cross-Era Longitudinal Composites
+
+| Composite / Arena | Maintainer | Role in Meta-Analysis |
+| :--- | :--- | :--- |
+| **Epoch Capabilities Index (ECI)** | Epoch AI | Bayesian IRT latent capability scale unifying saturated & active benchmarks (`epoch-research/eci-public`). |
+| **METR Autonomous Task Time Horizon (50% & 80%)** | METR | Logistic MLE mapping agent success against human completion minutes (`METR/eval-analysis-public`, `cross-domain-horizon`). |
+| **LMArena (Text, Coding, Vision, Hard Prompts)** | LMSYS / LMArena | Crowdsourced blind pairwise Bradley-Terry Elo (`lmarena-ai/leaderboard-dataset`); track style/length bias caveats. |
+| **Artificial Analysis Intelligence Index** | Artificial Analysis | Independent multi-domain composite (strictly version-pinned by major version, e.g., `v5.1`). |
+
+### 5.9 Domain 9 — Safety, Cybersecurity, and Frontier Risk
+
+| Benchmark | Linked Field | Role in Meta-Analysis |
+| :--- | :--- | :--- |
+| **Cybench / CyberSecEval** | Cybersecurity | Autonomous CTF exploitation, vulnerability discovery, and offensive/defensive cyber parity. |
+| **HarmBench / StrongREJECT** | Safety / Alignment | Standardized refusal robustness and jailbreak vulnerability. |
+| **Frontier Safety / RSP Bio-Chem-Cyber Evals** | Biosecurity / Cyber / RSI | Lab self-disclosed ASL/Frontier-Safety thresholds (audited for independent third-party verification, e.g., UK AISI / US CAISI / METR / Apollo). |
+
+### 5.10 Ecological Validity Ground-Truth Track (`RealWorldImpactStudy`)
+
+Synthetic benchmarks alone cannot validate real-world impact. We explicitly track three empirical ground-truth series:
+1. **Controlled Productivity RCTs**: e.g., METR's 2025 Early/Late OSS Developer RCTs (crucially measuring **perceived vs. actual wall-clock speedup**), clinical diagnostic RCTs, legal contract-review RCTs, and enterprise customer-support studies.
+2. **Verified Frontier Scientific Discoveries**: Peer-reviewed novel mathematical proofs, experimentally synthesized novel materials, clinically validated drug candidates, or novel algorithms strictly distinguished from *reproducing known literature*.
+3. **Enterprise Autonomous Reliability Audits**: Production failure rates, human-takeover rates, and error-recovery costs in real corporate workflows.
+
+---
+
+## 6. Master Catalog of Quantitative Metrics, Growth Accounting, and Statistical Models
+
+### 6.1 Family 1 — 4-Factor Growth Accounting and Biological Baseline
+
+Decompose observed latent capability growth $\Delta \theta_t$ across four orthogonal factors:
+
+$$\Delta \theta_t \approx \beta_C \Delta \log C_{\text{train}} + \beta_A \Delta \log A_{\text{algo}} + \beta_D \Delta \log D_{\text{eff}} + \beta_T \Delta \log C_{\text{test-time}} + \epsilon_t$$
+
+- **Physical Compute Scaling ($C_{\text{train}}$)**: Pre-training FLOPs, cluster H100-equivalents, training MW, and training CapEx.
+- **Algorithmic Efficiency Multiplier ($A_{\text{algo}}$)**: Effective compute reduction per year required to hit constant loss/capability (via MoE sparsity, FlashAttention, MLA/GQA, FP8/FP4 quantization, Chinchilla-optimal data scaling, distillation).
+- **Effective Data and Telemetry ($D_{\text{eff}}$)**: Deduplicated, quality-filtered tokens + multi-epoch upsampling + RLVR trajectories + Wave 3 behavioral sequences.
+- **Test-Time Compute ($C_{\text{test-time}}$)**: Inference-time reasoning tokens, search rollouts, and agent scaffold compute per task.
+- **Biological Efficiency Baseline (Nature/Science Reference Anchor)**:
+  - *Sample Efficiency Ratio*: $\text{Tokens}_{\text{model}} / \text{Tokens}_{\text{human childhood}}$ (~100M–1B linguistic words by adolescence, currently a $10^4\times$–$10^5\times$ learning-efficiency gap).
+  - *Energy Efficiency Ratio*: $\text{Joules}_{\text{model per task}} / \text{Joules}_{\text{human brain}}$ (anchored to the ~20W human biological power envelope).
+
+### 6.2 Family 2 — Psychometric Latent Capability and Structural-Break Statistics
+
+- **Bayesian 2PL Item Response Theory (IRT)**: Extending `epoch-research/eci-public` via PyMC/ArviZ MCMC:
+  $$P(\text{score}_{m,b}) = \sigma\bigl(\alpha_b (\theta_m - \delta_b)\bigr)$$
+  estimating model latent capability $\theta_m$ (with 95% credible intervals), benchmark difficulty $\delta_b$, and discrimination $\alpha_b$ across 2017–Present without averaging raw percentages.
+- **Piecewise Changepoint / Structural-Break Tests**: Bayesian changepoint models and Chow F-tests to empirically test whether Epoch 3–4 shifts (e.g., RLVR/o1/R1 or Wave 3 computer use) altered the slope of $\theta_t$ vs. smooth trend continuation.
+- **METR Task Horizon Doubling Time**: Months required for the 50% and 80% autonomous task-completion horizon (in human-equivalent minutes) to double.
+- **Benchmark Saturation Half-Life**: Months from benchmark release until frontier scores cross 90% of ceiling/human baseline.
+
+### 6.3 Family 3 — Compute-Normalized Economics and Proliferation Curves
+
+- **Blended API Price (3:1 Input:Output)**: `0.75 * price_input_per_m + 0.25 * price_output_per_m` (USD per million tokens).
+- **Compute-Normalized Capability Curve**: Plotting `score` against **total inference cost (USD) and estimated inference FLOPs per task** — preventing invalid comparisons between a 500-token baseline and a 100k-token test-time-compute run.
+- **Cost-for-Constant-Capability Deflation Rate**: Annualized percentage drop in USD/M tokens (and USD/task) required to achieve a fixed capability threshold (e.g., GPT-4 2023 parity or ECI = 130).
+- **3-Stage Consumer-Hardware Proliferation Lag**:
+  1. *Lag 1 (Closed → Open-Weight)*: Months from a closed frontier capability threshold to L1/L2 open-weight parity.
+  2. *Lag 2 (Open-Weight → Local Consumer Hardware)*: Months until the same capability runs locally on a single consumer GPU / high-memory laptop (quantized 4-bit/8-bit) — simultaneously measuring **closed API margin commoditization** and **dual-use security proliferation**.
+- **Active-Parameter Efficiency & Effective Context Ratio**: $\theta_m / \log_{10}(\text{params}_{\text{active}})$ and `effective_context_95pct / advertised_context_window`.
+
+### 6.4 Family 4 — Corpus Supply and Scientific Field Variance Decomposition
+
+- **Hierarchical Partial Variance Decomposition (Mixed-Effects Model)**:
+  $$\text{Capability}_{m,d} \sim \text{PretrainCompute}_m + \text{TestTimeCompute}_m + \log(\text{EffectiveTokens}_{m,d}) + \text{Formalization}_d + \text{Verifiability}_d + \text{ContamRisk}_{b,t} + u_m + u_d + \epsilon$$
+  with explicit sensitivity sweeps across `tokens_low`, `tokens_mid`, and `tokens_high`.
+- **Open-vs-Paywalled/Shadow Share**: Ratio of permissively licensed tokens to total global digital stock per scientific field.
+- **Domain Capability Readiness Index**: Composite rank combining deduplicated token supply, structural formalization (1–5), and RLVR automated verifiability (1–5), directly tested against empirical benchmark trajectories.
+- **AI-Slopification & Bot-Internet Indices**:
+  - `synthetic_contamination_pct`: Estimated share of newly uploaded text, code, books, images, music, or papers generated by AI post-Nov-2022 per modality.
+  - `pre_2022_cleanroom_ratio`: Share of a training mixture anchored in pre-Nov-2022 "low-background" human corpora vs. post-2022 web crawls.
+  - `bot_vs_human_traffic_pct` & `ai_crawler_share_pct`: Automated vs. human web traffic share and AI scraper/agent share (`Cloudflare Radar`, `Imperva`).
+  - `human_qa_influx_index`: Rolling rate of fresh human-authored technical Q&A and open-source tutorials (e.g., Stack Exchange posting volume vs. 2021 baseline).
+
+### 6.5 Family 5 — Infrastructure, Debt, Tech-Bubble Red Flags, and Labor-Demand Metrics
+
+- **AI CapEx Share of GDP**: Annualized global and US AI infrastructure CapEx divided by nominal GDP — directly benchmarked against historical peaks (1840s UK Railways ~4–6% GDP; 1995–2001 US Telecom ~1.5% GDP).
+- **GPU Depreciation Breakeven Ratio**:
+  $$\text{Breakeven Gap} = \frac{\text{Cumulative Active AI CapEx}}{\text{Economic Useful Life (3–6 yr)}} - \text{Annual Incremental AI Net Gross Profit}$$
+  quantifying the sharp contrast between **3–6 year depreciating silicon** and **30–50 year rail/dark-fiber infrastructure**.
+- **CapEx-to-AI-Revenue Multiple & Adjusted Leverage**: `(On-Balance-Sheet Debt + Off-Balance-Sheet Leases/SPVs) / EBITDA` and hyperscaler Free Cash Flow (FCF) conversion compression.
+- **Circular / Vendor-Financing Concentration Ratio**: Estimated fraction of lab revenue or cloud backlog funded via equity, credit guarantees, or compute credits from the upstream cloud/chip vendor itself.
+- **Grid-to-Silicon Lead-Time Gap**: Median years in utility transmission interconnection queues (`LBNL Queued Up`) divided by GPU architectural generation cycle (~1.5–2 yr).
+- **Investor Patience Clock**: Consecutive quarters of rising CapEx and flat/falling ROIC relative to historical GPT bubble turning points.
+- **Automation-Demand Stress Indicators**: Acemoglu–Restrepo task-displacement vs. task-reinstatement ratio, labor share of GDP, entry-level white-collar hiring share, and Jevons demand-elasticity estimates.
+
+### 6.6 Family 6 — Long-Durée Sovereign, Defense, Demographic, and Metascience Ratios
+
+- **Sovereign Fiscal Headroom Index**: Public Debt/GDP × real interest rate vs. labor/payroll tax dependency (% of OECD government revenue).
+- **Sovereign Defense Floor Ratio**: `(Sovereign Defense AI + State Compute Subsidies) / Private Frontier Training CapEx` — measuring how much state national-security demand cushions a private-market capital pullback.
+- **Academic vs. Industry Frontier Share**: Percentage of Tier-1 / Epoch Notable AI models produced by universities vs. commercial labs over time.
+- **Metascience R&D Yield**: Total Factor Productivity (TFP) growth and novel peer-reviewed discoveries per billion inflation-adjusted R&D dollars.
+
+### 6.7 Family 7 — Measurement Validity and Anti-Hype Audit Metrics
+
+- **Selective Reporting ("File-Drawer") Bias Index**: For each major model release, the fraction of standard active domain benchmarks *omitted* from the launch card/blog relative to the model's peer cohort, tested for asymmetry against independent evaluations.
+- **Self-Reported vs. Independent Divergence (`Δ_hype`)**: $\text{Score}_{\text{self-reported}} - \text{Score}_{\text{independent baseline}}$ on identical benchmark versions.
+- **Scaffold & Compute Inflation Ratio**: Ratio of score gain (and dollar cost) achieved via proprietary agent scaffolds or `best-of-N` test-time search over standardized single-pass `pass@1`.
+- **Compounding Multi-Step Reliability (`pass^k` / Horizon Decay)**: For an $n$-step unverified computer-use or enterprise workflow with per-step reliability $p$, end-to-end success decays as $p^n$ (e.g., $0.95^{50} = 7.7\%$ unless cheap verifiable rollback exists).
+- **Contamination / Holdout Drop**: Score difference between public static benchmarks and private/live holdouts (e.g., `LiveCodeBench`, `FrontierMath`, `ARC-AGI-2` private).
+- **RCT Reality Gap**: Difference between perceived/benchmark-predicted productivity gains and measured wall-clock outcomes in human RCTs.
+
+### 6.8 Family 8 — Proper Forecasting Scoring Rules
+
+All pre-registered forecasts (`ForecastEntry`) — whether from frontier labs, Metaculus, economists, or `ai-research`'s own models — are scored identically upon resolution:
+- **Brier Score**: $\text{BS} = \frac{1}{N}\sum_{i=1}^{N}(p_i - o_i)^2$ (lower is better; 0.25 = random coin flip).
+- **Logarithmic Loss**: $\text{LogLoss} = -\frac{1}{N}\sum_{i=1}^{N}\bigl[o_i\ln(p_i) + (1-o_i)\ln(1-p_i)\bigr]$.
+- **Calibration Reliability Curve**: Predicted probability deciles plotted against empirical realization rates.
+
+---
+
+## 7. Training Data Universe, Three Data Waves, and Scientific Field Analysis
+
+### 7.1 The Three Waves of AI Training Data
+
+| Wave | Era & Status | Primary Modalities & Sources | Structural Ceiling / Bottleneck |
+| :--- | :--- | :--- | :--- |
+| **Wave 1: Static Digital Humanity** | 2017–2025 (**Largely Exhausted**) | Open web (Common Crawl ~300B+ pages), public code forges (GitHub/GitLab/Software Heritage), scholarly papers (arXiv, PubMed/PMC, CORE, OpenAlex), digitized books/catalogs & shadow libraries, Wikipedia, Reddit, Stack Exchange, public image/audio/video. Epoch AI estimates total effective high-quality public human text stock at **~300 trillion tokens** (90% CI: 100T–1,000T). | Finite stock of human-written public text; rising `robots.txt` / licensing walls (Data Provenance Initiative); diminishing returns to multi-epoch repetition. |
+| **Wave 2: Curated, Licensed, and Verifiable RLVR / Synthetic Data** | 2024–Present (**Active Frontier**) | Classifier-filtered educational web (FineWeb-Edu, Dolma, Nemotron-CC), commercial publisher deals (Reddit, Stack Overflow, Springer, Wiley, News Corp, FT), paid human expert annotation (Scale/Surge/Mercor), and **RLVR synthetic rollouts** verified by compilers, unit tests, Lean proof assistants, and CTF sandboxes. | **Verifiable vs. Non-Verifiable Boundary**: Synthetic self-play escapes model collapse (Shumailov et al., *Nature* 2024) *only* where an objective ground-truth verifier exists; open-ended non-verifiable synthetic data degrades distribution tails. |
+| **Wave 3: Human Procedural, Computer-Use, and Embodied Telemetry** | 2025–2030+ (**Emerging Race**) | OS-level live screen video + audio + DOM/accessibility trees + cursor/keyboard trajectories + human-in-the-loop takeover corrections captured via desktop computer-use apps — notably **OpenAI Skydive** (launched Dec 2026 inside ChatGPT desktop), **Anthropic Claude Computer Use**, Google, and Meta desktop/OS agents — plus IDE agent traces and robotics teleoperation. | **Three Hard Frictions**: (1) **Enterprise Privacy Wall** (GDPR/HIPAA/SOC2/corporate MDM blocks screen telemetry on high-value enterprise desktops, biasing data toward consumer workflows); (2) **Compounding `p^n` Step Decay** on irreversible OS actions; (3) **Moravec's Paradox 2.0** (wet-lab, clinical, and physical instrumentation cannot be scraped from screens). |
+
+### 7.2 Segregation Taxonomy (9 Source Classes × 6 Legal/Access Tiers)
+
+Every entry in `data/corpora/sources.yaml` is segregated cleanly across two orthogonal axes:
+
+**Nine Source Classes**:
+1. **Open Scholarly Aggregators and Preprints**: OpenAlex (~250M+ works, CC0 API), **CORE** (`core.ac.uk` — ~403M unique works, ~226M free full-text papers, **16,260 direct institutional data providers**), arXiv, PubMed/PMC, bioRxiv/medRxiv/ChemRxiv, S2ORC / peS2o (~47B–100B+ tokens), BASE (~150M+ docs), Zenodo, DOAJ, HAL, OpenAIRE, SSRN, Baidu Scholar, and the **`scolary.com/tools`** curated directory.
+2. **Code Forges and Security Artifacts**: GitHub, GitLab, Software Heritage (SWH Merkle DAG archive), Bitbucket, package registries (PyPI, npm, crates.io), Stack Overflow / Stack Exchange, CVE/NVD, Exploit-DB, MITRE ATT&CK, and public CTF writeups.
+3. **General and Educational Web Crawls**: Common Crawl (~300B+ pages across 19 years, 3–5B new pages/month), FineWeb (15T tokens), FineWeb-Edu (1.3T), Dolma (3T+), DCLM, Nemotron-CC, C4, Wikipedia/Wikidata, Hacker News, Reddit.
+4. **Books, Bibliographic Catalogs, and Shadow Libraries *(Metadata & Stock Math Only)***: OCLC WorldCat (global published-book denominator), Internet Archive / Open Library, Project Gutenberg, HathiTrust, Books3/BooksCorpus historical lineage, and public metadata statistics published by **Anna's Archive** (indexing LibGen, Sci-Hub, Z-Library/ZArchive, DuXiu, MagzDB — >100M combined cataloged files). *Strict rule: never download, host, or link to copyrighted payloads.*
+5. **Patents, Legal, Regulatory, and Financial**: USPTO, EPO, Google Patents, CourtListener / Free Law Project, EUR-Lex, SEC EDGAR, FRED/World Bank.
+6. **First-Party Platform Silos**: Google Search / YouTube / Google Books / Google Scholar (DeepMind), Meta Facebook / Instagram public posts (Llama / Meta AI), X / Twitter (xAI), Microsoft / LinkedIn / GitHub, ByteDance / Alibaba / Tencent ecosystems.
+7. **Commercial Publisher Licensing and Human Expert Pipelines**: Springer Nature, Wiley, Taylor & Francis, Elsevier, Oxford/Cambridge UP, News Corp, FT, AP, Axel Springer, Reddit, Stack Overflow, Shutterstock, and specialist PhD/contractor annotation networks.
+8. **Synthetic Data and RLVR Trajectory Engines**: Verified math/Lean proof trees, SWE container rollouts, multi-agent self-play, distillation corpora.
+9. **Wave 3 Behavioral, Computer-Use, and Embodied Telemetry**: Desktop screen/DOM/cursor/audio agent sessions (Skydive, Claude Computer Use, IDE coding agents), human takeover corrections, autonomous-vehicle & humanoid teleoperation datasets.
+
+**Six Legal/Access Tiers**: `open_permissive` · `open_access_restricted` · `public_web_scraped` · `commercial_licensed` · `proprietary_first_party` · `shadow_gray_market`.
+
+### 7.3 Strict 5-Tier Usage Evidence Ledger (`E1`–`E5`)
+
+Because closed labs rarely publish full data cards, `data/corpora/usage-evidence.jsonl` enforces a strict epistemic separation between global data *existence* and verified lab *usage*:
+
+| Tier | Code | Qualification Rule | Typical Primary Sources |
+| :--- | :--- | :--- | :--- |
+| **E1** | `E1_DISCLOSED_EXACT` | Exact corpus components and token counts/percentages published by model creators. | OLMo/Dolma, Pythia/The Pile, StarCoder/The Stack v2, Common Pile v0.1, Marin, Apertus papers. |
+| **E2** | `E2_DISCLOSED_QUALITATIVE` | Official lab confirmation of source/category usage or commercial licensing deal without exact token counts. | Tech reports, privacy policies (Meta FB/IG, xAI X), press releases (OpenAI–Reddit/FT/Springer deals). |
+| **E3** | `E3_LEGAL_REGULATORY_RECORD` | Sworn court filings, legal discovery exhibits, judicial orders, or formal regulatory disclosures. | *Kadrey v. Meta*, *Bartz v. Anthropic*, *NYT v. OpenAI* dockets; EU AI Act training-data summaries. |
+| **E4** | `E4_EMPIRICAL_FORENSIC` | Peer-reviewed membership inference, verbatim extraction audits, or corroborated investigative journalism citing primary documents. | Data Provenance Initiative (`dataprovenance.org`), WIMBD, Stanford CRFM, peer-reviewed contamination audits. |
+| **E5** | `E5_STRUCTURAL_ESTIMATE` | Transparent Fermi / econometric extrapolation from total training FLOPs/tokens, open-corpus proxies, and supply ceilings (explicitly tagged as modeled estimate). | Epoch AI data-stock models, `ai-research` domain-mix bounds. |
+
+### 7.4 Token Estimation, Deduplication Waterfall, and Triangulation Methodology
+
+Every `FieldTokenStockObservation` enforces three validation disciplines:
+1. **Explicit Document-to-Token Priors**: Calibrated per document type and script (academic full-text paper: ~5k–12k tokens; book: ~80k–150k tokens; source-code file: ~1k–3k tokens; cleaned web page: ~600–1.5k tokens; tokenizer ratios ~4 chars/token English prose, ~3.2 chars/token code/LaTeX, ~1.5–2 chars/token CJK).
+2. **5-Stage Deduplication Waterfall**: `raw_scraped` → `exact_hash_dedup` → `fuzzy_minhash_dedup` → `quality_edu_filtered` → `effective_upsampled` (capturing the 3x–10x multi-epoch upsampling frontier labs apply to high-density math, code, and papers).
+3. **Cross-Validation Triangulation**: Supply-side estimates derived from OpenAlex, CORE, Software Heritage, Common Crawl, WorldCat, and Anna's Archive metadata are cross-checked against measured open-corpus sizes (`peS2o` ~47B–100B+ tokens, `The Stack v2` hundreds of B–T tokens, `Dolma` 3T, `FineWeb` 15T, `Common Pile v0.1` 8TB) and Epoch AI's ~300T effective human-text stock envelope.
+
+### 7.5 Scientific Field Taxonomy and the Top-5 Frontier Hypothesis
+
+Standardized ~25–30 fields (OpenAlex 26 Fields / OECD FOS + first-class applied tracks for **Software Engineering/Code** and **Cybersecurity**). Each field is scored across **Digital Token Stock**, **Structural Formalization**, **RLVR Verifiability**, and **Physical/Wet-Lab Dependency** to test why the current Top-5 AI frontier leads:
+
+| Field Cluster | Digital Token Stock | Formalization (1–5) | RLVR Verifiability (1–5) | Physical / Tacit Wall (1–5) | Hypothesis & Linked Evals |
+| :--- | :--- | :---: | :---: | :---: | :--- |
+| **1. Software Engineering / Code** | Very High (GitHub/GitLab/SWH + Stack Overflow + docs) | 5 | 5 (Compilers, unit tests, sandboxes) | 1 | **#1 Frontier**: Massive digital stock + near-perfect automated verifier (`SWE-bench`, `LiveCodeBench`, `Terminal-Bench`). |
+| **2. Mathematics** | Medium–High (arXiv, LaTeX papers, textbooks, Lean) | 5 | 5 (Proof checkers, symbolic solvers) | 1 | **#2 Frontier**: Escapes Wave 1 scarcity via formal self-play & RLVR (`AIME`, `FrontierMath`, `PutnamBench`). |
+| **3. Cybersecurity** | High (Source code, CVEs, CTFs, binaries, advisories) | 4–5 | 5 (Sandboxed exploit/patch verification) | 1 | **#3 Frontier**: Fully digital adversarial environment ideal for RLVR (`Cybench`, `CyberSecEval`). |
+| **4. Physics (Theoretical / Comp.)** | High (arXiv `hep`/`quant-ph`/`cond-mat`, simulations) | 4–5 | 3–4 (Numerical/symbolic sims; expr. lags) | 3 (Experimental labs) | **#4 Frontier**: Deep open preprint culture (`arXiv`) + math formalization; experimental verification lags (`GPQA-Phys`, `SciCode`). |
+| **5. Biology (Comp. / Genomic)** | Very High (PubMed/PMC, bioRxiv, PDB, GenBank/FASTA) | 3–4 (Sequences/structures high; wet-lab low) | 2–3 (In-silico folding high; in-vivo assay slow) | 5 (Wet-lab & clinical trials) | **#5 Frontier (Split)**: Explosive in sequence/structure biology; hits hard physical wall in wet-lab validation (`LAB-Bench`, `GPQA-Bio`). |
+| **Chemistry & Materials Science** | Medium–High (Patents, paywalled journals, ChemRxiv) | 3–4 (SMILES/DFT) | 2–3 (DFT approximations vs. lab synthesis) | 5 (Physical synthesis) | High paywall friction (Elsevier/ACS) + physical synthesis bottleneck (`ChemBench`). |
+| **Clinical Medicine & Healthcare** | High text / Locked EHRs (PubMed + HIPAA-walled records) | 2–3 | 1–2 (Longitudinal patient outcomes) | 5 (Regulatory/liability/trials) | Privacy/HIPAA walls + malpractice/FDA liability brake despite strong textbook exam scores. |
+| **Mechanical / Electrical / Civil Eng.** | Medium (Paywalled standards, proprietary CAD/BIM) | 3 | 2–3 (FEA/SPICE sims; field physics) | 5 (Physical manufacturing) | Proprietary enterprise CAD/specs largely absent from open web. |
+| **Law, Economics, Management, Humanities** | Very High prose / Private contracts & firm state | 1–2 | 1 (No objective automated verifier) | 2–4 (Social/institutional trust) | Vulnerable to Wave 2 non-verifiable synthetic collapse, private context gaps, and liability friction. |
+
+### 7.6 Theory of AI-Slopification, Model Collapse vs. Accumulation, Lab Countermeasures, and the Bot-Majority Internet
+
+A defining structural crisis of the post-2022 data era is **AI-Slopification** — the progressive contamination of the open internet, code forges, digital book catalogs, visual/audio platforms, and scientific venues by synthetic AI outputs — occurring simultaneously with **automated bot traffic surpassing human traffic globally**.
+
+#### 1. "Low-Background Data" and Modality-by-Modality Contamination
+
+Analogous to pre-1945 *low-background steel* free of atmospheric nuclear fallout, **pre-November 2022 web, code, book, and media snapshots** constitute humanity's last uncontaminated **"Low-Background Data"** baseline. Post-2022 contamination varies sharply by modality:
+
+| Modality | Post-2022 Slopification Dynamics | Training-Data Consequence |
+| :--- | :--- | :--- |
+| **Open Web, Blogs & SEO** | Automated content farms, programmatic news/support sites, and AI-rewritten articles (~35–50%+ of newly published web text, up to ~74% in high-turnover niches). | Scrapers ingest recursive model prose; stylistic, conceptual, and long-tail diversity decays. |
+| **Code (GitHub & Q&A Commons)** | Explosion of AI-generated boilerplate repos and vibe-coded PRs **paired with** collapsing human Q&A posting on Stack Overflow as developers query LLMs privately. | Two-sided squeeze: raw repo noise rises while *fresh human debugging explanations* for post-2022 libraries/APIs dry up. |
+| **Books & Self-Publishing** | Flood of LLM-written books entering Amazon KDP, digital aggregators, and shadow-library indexes post-2023. | Post-2023 book corpora lose historical high-edit signal unless strictly date-gated or publisher-whitelisted. |
+| **Images, Video & Music** | Synthetic visuals (Midjourney/Flux/Sora/Veo) flooding search/stock/Pinterest; synthetic audio (Suno/Udio) uploading tens of thousands of tracks daily to streaming services. | Recursive visual/harmonic artifacts and aesthetic homogenization poison future multimodal scrapes. |
+| **Scientific Papers** | LLM-assisted paper mills and homogenized peer-review/abstract prose (detectable via post-2023 lexical excess spikes across PubMed/arXiv). | Degrades the cleanest high-density scientific text pool and slows peer-review reliability. |
+
+#### 2. Mathematical Dynamics: Replacement Collapse vs. Accumulation vs. "Model Graying"
+
+- **Replacement → Model Collapse (*Shumailov et al., Nature 2024*)**: Training Generation $n$ recursively on Generation $n-1$'s synthetic outputs triggers **Early Collapse** (erasing rare long-tail facts, minority dialects, and creative outliers first) followed by **Late Collapse** (narrow mode collapse into repetitive noise).
+- **Accumulation → Bounded Error Plateau (*Gerstgrasser et al., ICLR 2024*)**: Retaining a clean baseline of real human data ($\mathcal{D}_n = \mathcal{D}_{\text{real}} \cup \bigcup \mathcal{G}_i$) mathematically prevents unbounded divergence to zero variance.
+- **The Post-2022 Real-World Catch ("Model Graying" & Post-2022 Blindness)**: Accumulation protects *static pre-2022 knowledge*, **not the marginal influx of fresh human data required to learn post-2022 reality** (new software ecosystems, novel scientific findings, evolving human culture). As fresh human publishing declines while synthetic output scales exponentially, the signal-to-noise ratio of every new web crawl decays — stalling pre-training scaling returns and eroding long-tail edge-case generalization.
+
+#### 3. Six Frontier Lab Countermeasures and Their Structural Limits
+
+1. **Pre-2022 Clean-Room Anchors**: Freezing pre-Nov-2022 Common Crawl, GitHub, Wikipedia, and book snapshots as immutable gold base mixtures *(limit: cannot teach post-2022 world knowledge)*.
+2. **Slop Classifiers, Perplexity Quarantine & Deduplication**: Automated detector ensembles and reputation whitelists *(limit: adversarial arms race; frontier slop evades classifiers while aggressive filters strip high-signal human prose)*.
+3. **Verifiable Synthetic / RLVR Bypass**: Discarding noisy web scrapes in favor of compiler-, prover-, or sandbox-verified synthetic trajectories *(limit: widens the Jagged Frontier — solves Code/Math/Cybersecurity while leaving non-verifiable prose, art, strategy, and social domains exposed)*.
+4. **Verified-Identity Silos & Paid Human Licensing**: Relying on commercial publisher deals, specialist PhD annotation networks, and first-party verified-identity graphs (Google/YouTube, Meta FB/IG, X) *(limit: high cost, legal friction, and oligopolistic data moats)*.
+5. **Wave 3 Live Behavioral / Computer-Use Telemetry**: Apps like **OpenAI Skydive**, **Claude Computer Use**, and IDE agents capture live human desktop video/audio/cursor/correction streams that static web slop cannot easily counterfeit *(limit: enterprise GDPR/HIPAA/MDM privacy blocks)*.
+6. **Cryptographic Provenance (C2PA / Hardware Attestation)**: Device-signed captures and signed developer commits *(limit: slow adoption; metadata stripped on re-encoding)*.
+
+#### 4. Systemic Consequences of the Bot-Majority Internet
+
+Empirical network telemetry confirms automated traffic has overtaken human activity globally: **Imperva (Thales)** reports automated traffic crossing **51% → 53%** of total web traffic (47% human; ~37% malicious bots), while **Cloudflare Radar** measures automated HTML requests at **~57.5% vs. 42.5% human** (growing **~94% YoY** on stable sites), with **AI training crawlers alone at ~18%** of verified bot traffic (rivaling traditional search crawlers at ~19%). Five cascading consequences are tracked across Ring 1B and Ring 3 (`sociology-indicators.jsonl`):
+
+1. **The "Agentic Multiplier" (10×–100× HTTP Surge)**: One human prompt to a browsing/research/shopping AI agent generates dozens to hundreds of automated page requests, straining origin infrastructure and distorting web analytics.
+2. **Zero-Click Scraping Tax & Publisher Collapse**: Publishers pay server/CDN costs to serve majority-bot traffic while human ad impressions and search referral clicks fall as users read AI answers in-chat.
+3. **Open-Web Enclosure, Pay-Per-Crawl & Poison Traps**: Publishers and CDNs respond with hard login walls, metered **Pay-Per-Crawl** protocols, and defensive tarpits (e.g., Cloudflare *AI Labyrinth* intentionally feeding infinite synthetic maze pages to unauthorized scrapers — *actively weaponizing model collapse*).
+4. **Collapse of Free Human Knowledge Commons**: Eroding incentives to publish free tutorials, blogs, and Q&A answers creates a self-undermining feedback loop that starves future models of fresh human problem-solving.
+5. **Internet Bifurcation & Proof-of-Humanity Premium**: The web splits into a **bot-saturated free layer** (SEO slop and agent-to-agent commerce) versus **cryptographically/paywall-gated human enclaves** where verified human origin commands a scarcity premium.
+
+---
+
+## 8. Physical Infrastructure, Capital Markets, Tech-Bubble Cliometrics, and Macroeconomic Feedback Loops
+
+### 8.1 Physical Infrastructure, Energy, Land, and Regulatory Reality
+
+Intelligence scaling is bounded by steel, concrete, copper, transformers, water, and local permits — not just loss curves. `data/macro/` tracks:
+- **Global AI Data-Center Pipeline (`data-centers.jsonl`)**: Active, under-construction, permitted, announced, and delayed/cancelled campuses (MW/GW capacity, H100-equivalents, cooling/water footprint, power mix, CapEx USD B), seeded from **Epoch AI's satellite-verified Frontier Data Centers** and **AI Chip Sales** datasets.
+- **Electrical Grid and Power Lead Times**: Comparing 1.5–2 year GPU refresh cycles against **3–7 year utility transmission interconnection queues** (`LBNL Queued Up`), gas-turbine backlogs, and **5–10+ year nuclear SMR/restart schedules**.
+- **Land-Use Laws, Local Backlash, and Settled Mega-Deals (`policy-social-events.jsonl`)**: Tracking municipal zoning moratoriums, agricultural/water-rights restrictions, residential electricity-bill backlash, state/national permitting fast-tracks, hyperscaler nuclear/gas PPAs, and sovereign AI campus agreements (US, EU, UAE, Saudi Arabia, China, India, UK).
+
+### 8.2 Capital Markets, Corporate Debt, and the GPU Depreciation Overhang
+
+Audited quarterly via the free **SEC EDGAR XBRL JSON API** (`data.sec.gov`) plus disclosed neocloud/lab filings (`corporate-financials.jsonl`):
+- **CapEx vs. Verified AI Revenue Gap**: Measuring aggregate annual hyperscaler + neocloud + frontier lab CapEx against actual net incremental AI recurring revenue and gross margins.
+- **Total Leverage and Off-Balance-Sheet Exposure**: Consolidating corporate bonds, GPU-collateralized neocloud debt, off-balance-sheet Special Purpose Vehicles (SPVs), and multi-year take-or-pay cloud/power lease obligations.
+- **The 3–6 Year GPU Depreciation Trap**: Unlike 30–50 year railroads or dark-fiber conduits that survive debt restructurings intact, frontier accelerators face **3–6 year economic obsolescence** (due to rapid architectural/energy-efficiency gains from Hopper → Blackwell → Rubin). Every USD 1T deployed in short-lived silicon demands roughly **USD 170B–330B/yr in net incremental gross profit** just to cover replacement depreciation before earning a positive return on invested capital (ROIC).
+- **Circular / Vendor-Financing Risk**: Tracking equity, credit guarantees, and compute-credit loops between chipmakers, hyperscalers, and frontier labs, alongside bond-market CDS spreads, GPU spot-rental price decay, and hyperscaler FCF compression.
+
+### 8.3 Historical Tech-Bubble and GPT Comparative Cliometrics (1840–2025)
+
+Stored in `data/registries/historical-bubbles.yaml` to empirically test whether the 2022–2026+ AI buildout mirrors classic **Carlota Perez Installation-Phase Frenzies** or breaks historical precedent:
+
+| Historical Cycle | Peak CapEx (% GDP) | Asset Useful Life | Buildout → Macro Productivity Lag | Investor Patience Window | Key Red Flags & Post-Reset Outcome |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| **British Railway Mania (1840s)** | ~4–6% UK GDP | 50+ years | ~15–25 years | ~3–5 years | Speculative mileage overbuild, dividend illusions → 65%+ equity crash; **tracks survived and transformed Britain**. |
+| **Electrification (1890s–1920s)** | ~1–2% US GDP | 30–40 years | **~35–40 years** | Multi-cycle | Factories initially bolted motors onto steam layouts; TFP surged only after complete architectural redesign. |
+| **Radio / RCA (1920s)** | Low CapEx / High Equity | 10–15 years | ~10 years | ~4–6 years | Valuation euphoria decoupled from cash flow → 90%+ crash in 1929–32; radio became ubiquitous. |
+| **Dot-Com & Telecom Dark Fiber (1995–2002)** | ~1.5% US GDP (Telecom) | 25–30 years | ~10–15 years | ~4–5 years | Massive vendor financing (Lucent/Nortel), high-yield telecom debt, 85–95% dark fiber unused → ~80–95% equity/debt wipeout; **cheap surviving fiber powered Web 2.0/Cloud**. |
+| **Genomics / Biotech (2000)** | Moderate VC/Public | IP-based | ~15–20 years | ~2–3 years | Sequencing breakthroughs outpaced clinical wet-lab translation → sharp biotech crash; steady long-term revolution. |
+| **Cleantech / Solar (2008–2012)** | Moderate | 20–25 years | ~10–15 years | ~3–4 years | Commodity manufacturing price collapse crushed early VCs while making solar globally dominant. |
+| **Autonomous Vehicles (2015–2025)** | ~USD 100B+ cumulative | 3–5 yr hardware | ~10+ years (ongoing) | ~6–7 years | "99% works, last 1% tail-risk" delayed deployment past 2018–2020 promises → 2022–23 consolidation before steady Waymo scaling. |
+| **AI Infrastructure Supercycle (2022–Present)** | *Tracked live* | **3–6 years (GPUs)** | *Tracked live* | *Tracked live* | *Tested neutrally against both sustainable-ROI and bubble-reset thresholds below.* |
+
+### 8.4 The Macroeconomic Labor-Displacement and Aggregate-Demand Paradox
+
+A core tension in the bull-case ROI thesis for trillion-dollar AI CapEx is micro-vs-macro coherence:
+- **Microeconomic Incentive**: An individual firm automating 50–90% of white-collar headcount drastically expands short-run profit margins.
+- **Macroeconomic Feedback Loop**: If rapid cross-economy displacement collapses the **labor share of GDP** without offsetting purchasing power, **household consumer demand contracts** — undermining the very end-market revenue needed to service AI CapEx debt.
+
+We model and empirically monitor **three competing macroeconomic equilibria** via `macro-labor-series.jsonl`:
+1. **Equilibrium 1 — Task Reinstatement & Broad Productivity Boom** *(Acemoglu & Restrepo)*: Automation lowers costs while spawning new human-complementing tasks, sustaining wages, employment, and aggregate demand.
+2. **Equilibrium 2 — Jevons Paradox & Elastic Demand Expansion**: Collapsing cost of intelligence (software, healthcare diagnostics, legal counsel, R&D, tutoring) expands total output volume faster than per-unit labor falls.
+3. **Equilibrium 3 — Demand-Collapse & Fiscal Crisis Trap**: Displacement outpaces task reinstatement and fiscal redistribution (UBI/sovereign dividends/capital taxation), triggering consumer demand contraction, tax-base shortfalls, political backlash, and AI CapEx write-downs.
+
+### 8.5 Neutral Two-Way Decision Criteria (Sustainable Takeover vs. Bubble Reset)
+
+| Signal | Supports **Self-Sustaining Value-Return / Streamlined Diffusion** | Supports **CapEx Bubble Reset / Multi-Year Digestion Phase** |
+| :--- | :--- | :--- |
+| **AI Unit Revenue vs. Depreciation** | Verified net AI gross profit crosses annualized 5-yr GPU depreciation breakeven with expanding gross margins. | AI revenue remains a fraction of depreciation overhang; vendor financing rises while GPU rental spot prices fall. |
+| **Enterprise Productivity RCTs** | Replicated multi-sector RCTs show >=20–30% real wall-clock productivity gains and autonomous end-to-end reliability. | RCTs remain flat/modest (<10%) or reveal hidden verification/rework overhead; enterprise pilot churn spikes. |
+| **Capital & Credit Markets** | Hyperscaler ROIC stabilizes/rises; neocloud debt trades cleanly at tight spreads without equity dilution spirals. | Hyperscaler FCF turns sharply negative, investors punish CapEx announcements, SPV/neocloud defaults or restructurings appear. |
+| **Physical & Macro Balance** | Grid/power scaling clears smoothly; demand elasticity / reinstatement sustains consumer purchasing power. | Multi-year grid/zoning delays strand capital, or acute labor/political backlash triggers restrictive moratoria. |
+
+---
+
+## 9. Long-Durée Historical Cycles, Geopolitics, Warfare, Sociology, and Metascience
+
+*Strict Epistemic Rule (Ring 3)*: Every long-durée historical, geopolitical, sociological, and metascience analysis in this repository must anchor to **verified quantitative open databases** (Section 11, Tier A4) — never armchair speculation.
+
+### 9.1 Multi-Century Macro-Economic, Sovereign Debt, and Demographic Supercycles
+
+- **Kondratiev / Carlota Perez Long Waves (`data/history/long-waves.yaml`)**: Situating the 2020s AI wave alongside the Printing Press (1450 epistemic disruption) and five modern industrial surges (1771 Industrial Rev → 1829 Steam/Rail → 1875 Steel/Electricity → 1908 Oil/Mass Production → 1971 ICT → 2020s AI), testing Perez's *Installation → Turning-Point Reset → Institutional Deployment* sequence.
+- **Sovereign Debt and Fiscal-Capacity Collision (`sovereign-macro.jsonl` via JST Macrohistory, Maddison, IMF)**: Unlike 1995–2000 (US federal debt/GDP ~55%, falling interest rates, balanced budgets), the 2020s AI CapEx supercycle collides with post-WWII record sovereign debt (>100–120% GDP in major economies) and elevated debt-servicing burdens.
+- **Demographic Inversion vs. Labor-Tax Fiscal Dependency (`demographics-fiscal.jsonl` via UN WPP & OECD Revenue)**:
+  - Rapidly aging workforces in China, Europe, Japan, South Korea, and the US create structural labor shortages where automation partially *offsets* demographic shrinkage.
+  - Conversely, **60–75% of OECD government revenue relies on personal income and payroll taxes** — meaning significant white-collar labor-share compression threatens pension/healthcare solvency unless governments execute a major fiscal shift toward capital, corporate, compute, or energy taxation.
+
+### 9.2 Geopolitics, Warfare, and the "Sovereign Defense Floor"
+
+Pure private-market bubble analysis misses one of history's strongest empirical regularities: **aviation (WWI/WWII), radar, nuclear fission, semiconductors, ARPANET/Internet, and spaceflight all scaled under state military budgets decades before commercial profitability.**
+
+- **The Sovereign Defense Floor (`data/geopolitics/defense-budgets.jsonl` via SIPRI & National Budgets)**: Tracking global military expenditure (1949–present), defense AI/autonomy budgets (US DoD/DARPA, China, EU, UK, UAE/Saudi sovereign compute funds), and autonomous warfare / cyber / ISR diffusion. Explicitly tests whether national-security competition places a **sovereign funding floor** beneath frontier AI even if private Wall Street CapEx retreats.
+- **Supply-Chain Chokepoints and Kinetic Shock Risk (`supply-chokepoints.yaml`)**: Quantifying single-point-of-failure geographic concentration — Taiwan/TSMC leading-edge fabs, ASML EUV lithography, SK Hynix/Micron HBM memory, US–China export controls, grid transformers, and USGS critical minerals (copper, gallium, germanium, helium) — where geopolitical escalation could trigger a **physical compute supply shock** independent of financial markets.
+
+### 9.3 Sociology, Epistemic Infrastructure, and the Apprenticeship Cliff
+
+- **Elite Overproduction and Social-Contract Stress (`sociology-indicators.jsonl`)**: Tracking cliodynamic tension between expanding tertiary/STEM credential supply and AI compression of entry-level white-collar rungs.
+- **The Junior-to-Senior Apprenticeship Cliff**: If organizations automate junior software engineering, legal drafting, financial modeling, and research-assistant work, the traditional training pipeline that produces senior auditors, architects, and scientists erodes — tracked empirically via entry-level hiring shares and tenure-based wage dispersion.
+- **Epistemic Ecosystem Decay**: Tracking synthetic content pollution of the open web and scientific peer review (AI-generated paper mills) alongside historical parallels to early print-era information disorder.
+- **Global North vs. Global South Asymmetry**: Aging, capital-rich, compute-sovereign economies vs. young, labor-abundant economies reliant on BPO and software outsourcing facing premature de-servicification.
+
+### 9.4 Planetary Resource Ceilings and Metascience Productivity (TFP)
+
+- **Planetary Ceilings Beyond Power**: Freshwater withdrawal stress in arid data-center regions, copper/grid-metal deficits, sub-2nm physical lithography scaling limits, and corporate net-zero emissions collisions.
+- **Metascience Ground Truth (`metascience-tfp.jsonl`)**: Drawing on Bloom et al. (*"Are Ideas Getting Harder to Find?"*) and Park et al. (*Nature* 2023 declining paper/patent CD-index disruptiveness), tracking **Penn World Table Total Factor Productivity (TFP)**, novel FDA drug approvals, R&D yield per researcher, and **Academic vs. Industry Frontier AI Share** (from Epoch AI) to measure whether AI reverses humanity's decades-long decline in scientific discovery productivity.
+
+---
+
+## 10. Structural Bottlenecks, Universal AI Future Trajectories (2025–2040+), and Claim Reality-Check
+
+### 10.1 Twelve Tracked Structural Bottlenecks (`data/registries/blockers.yaml`)
+
+| # | Blocker ID | Ring | Core Mechanism | Primary Tracking Indicators |
+| :---: | :--- | :---: | :--- | :--- |
+| **1** | `blk/static-data-exhaustion` | 1 | Exhaustion of clean Wave 1 text/media + post-2022 **AI-Slopification**, human Q&A influx collapse, and bot-majority open-web enclosure/poison traps. | Epoch effective text stock, DPI `robots.txt` block rate, Cloudflare Radar bot/AI-crawler share, Stack Exchange human Q&A influx, synthetic web share. |
+| **2** | `blk/wave3-privacy-telemetry` | 1 | Corporate GDPR/HIPAA/MDM walls block Wave 3 desktop telemetry (Skydive/Computer Use) on high-value enterprise workflows. | Enterprise vs. consumer OSWorld/WorkArena score gap, telemetry policy opt-out rates. |
+| **3** | `blk/verification-gap` | 1 | RLVR excels in formally verifiable domains (code/math/cyber) but fails to prevent collapse in fuzzy, non-verifiable domains. | Verifiable vs. non-verifiable domain benchmark divergence; Shumailov collapse tests. |
+| **4** | `blk/compounding-step-decay` | 1 | Per-step error compounds exponentially ($p^n$) across long-horizon multi-app workflows lacking cheap rollback. | `pass^k` consistency on τ-bench/OSWorld, METR 80% vs. 50% time-horizon spread. |
+| **5** | `blk/continual-online-learning` | 1 | Static frozen weights + brittle context windows prevent true on-the-job skill acquisition without catastrophic forgetting. | Continual learning benchmarks, sample-efficiency ratio vs. human biological baseline. |
+| **6** | `blk/ood-algorithmic-novelty` | 1 | Interpolating known ML code/papers (PaperBench) ≠ inventing paradigm-shifting novel architectures or scientific theories. | Verified novel peer-reviewed discoveries, ARC-AGI-2 private efficiency, RSI-Bench OOD tasks. |
+| **7** | `blk/physical-wetlab-latency` | 1–2 | Moravec's Paradox 2.0: wet-lab biology, materials synthesis, clinical trials, and fabs face irreducible wall-clock physics. | Novel FDA approval timelines, automated lab-loop cycle times, robotics sim-to-real gap. |
+| **8** | `blk/energy-grid-zoning-ceilings` | 2 | 3–7 yr utility interconnection queues, transformers, nuclear timelines, water/land moratoriums, and local backlash. | LBNL queue wait times, delayed/cancelled GW in `data-centers.jsonl`, industrial electricity CPI. |
+| **9** | `blk/capex-depreciation-patience` | 2 | 3–6 yr GPU depreciation overhang + corporate/SPV debt + circular vendor financing outpacing verified AI net profit. | GPU depreciation breakeven ratio, CapEx/AI-revenue multiple, hyperscaler FCF, neocloud spreads. |
+| **10** | `blk/liability-insurability-trust` | 2–3 | Tort liability, malpractice, regulatory approval (FDA/SEC/bar), and cyber-insurability stall 99%-accurate autonomous deployment. | Insurance underwriting policies, regulatory autonomy clearances, enterprise deployment RCTs. |
+| **11** | `blk/macro-demand-fiscal-shock` | 2–3 | Rapid displacement compresses labor share & OECD labor-tax revenue faster than reinstatement or fiscal redesign. | Labor share of GDP, entry-level hiring share (Apprenticeship Cliff), sovereign debt-service ratios. |
+| **12** | `blk/geopolitical-chokepoint-shock` | 3 | Taiwan/TSMC fab concentration, EUV/HBM embargoes, critical-mineral restrictions, or kinetic conflict disrupt global compute. | Chokepoint concentration indices, export-control events, sovereign fab diversification lead times. |
+
+### 10.2 Five Competing Multi-Decade AI Regime Hypotheses (2025–2040+)
+
+Rather than testing a narrow binary "RSI by 2030" claim, `ai-research` continuously evaluates **five universal macro-regimes**, modulated by **Sovereign Defense Floor** and **Geopolitical Shock** boundary conditions:
+
+| Regime | Core Trajectory Hypothesis | Key Confirming Signals (2027–2040) | Key Falsifying Signals |
+| :--- | :--- | :--- | :--- |
+| **Regime A: Fast Takeoff / Recursive Self-Improvement (RSI)** | Autonomous AI R&D closes the algorithmic self-improvement loop, compressing decades of AI/software progress into years (2027–2033). | Sustained >80% autonomous `RE-Bench`/`PaperBench` at human-expert parity; verified AI-invented SOTA architectures/kernels (`KernelBench`/`RSI-Bench`); METR 80% horizon reaching multi-day/week before 2030; net positive dev RCT speedup >100%. | Persistent `RE-Bench`/`RSI-Bench` ceilings; OOD novelty stalls; changepoint tests show flat or decelerating ECI slope after controlling for test-time compute. |
+| **Regime B: Jagged Bounded Domain Superintelligence (Tool-AI)** | Superhuman performance and profitable ROI in formally verifiable/digital domains (Code, Math, Cyber, molecular design, narrow GUI workflows), paired with persistent ceilings in tacit, non-verifiable, and physical domains. | Huge gains in software/cyber/math/bio-informatics + profitable enterprise software ROI covering GPU depreciation, while `OSWorld` messy enterprise tasks, non-verifiable reasoning, and wet-lab timelines lag significantly. | Either uniform general autonomy across messy open-ended domains (→ Regime A) OR enterprise ROI fails to clear depreciation breakeven (→ Regime E). |
+| **Regime C: Multi-Wave S-Curves and Post-Transformer Paradigms** | Transformer scaling hits Wave 1–3 diminishing returns, creating multi-year plateaus punctuated by non-Transformer paradigm breakthroughs (continual learning, active world models, neuro-symbolic) across 2028–2040+. | Clear structural-break deceleration in pure Transformer scaling followed by step-function jumps from genuinely distinct architectures solving sample efficiency (`10^4x` gap) and continual learning. | Unbroken smooth Transformer scaling without architectural discontinuity (→ Regime A/B) or persistent stagnation across all paradigms. |
+| **Regime D: Physical, Institutional, and Adoption Saturation (Solow Paradox 2.0)** | Frontier models achieve high cognitive benchmarks, yet grid/GW bottlenecks, legal liability/insurability, corporate privacy walls, wet-lab latency, and organizational inertia decouple benchmark IQ from macroeconomic TFP growth for 10–20+ years (mirroring 1890s Electrification). | High ECI/benchmark scores coexisting with flat Penn World Table TFP, modest (<15%) real-world RCT productivity gains, low autonomous enterprise adoption, and multi-year grid/regulatory delays. | Rapid macroeconomic TFP acceleration (>+1.5%/yr sustained) and fast autonomous deployment across regulated sectors. |
+| **Regime E: Financial / CapEx Bubble Reset and Digestion Phase** | Unclosed capability/reliability gaps, 3–6 yr GPU depreciation overhang, corporate/SPV debt strain, or labor-demand contraction outlast investor patience — triggering a 1847-Railway / 2001-Telecom style capital pullback and multi-year consolidation (while cheap surviving infrastructure & open weights diffuse slowly, cushioned partially by Sovereign Defense Floors). | Sharp hyperscaler CapEx cuts (>20% YoY), neocloud/SPV debt restructurings, steep equity/valuation drawdown, contraction in frontier training cluster starts — *unless* offset by direct state/defense compute bailouts. | Verified net AI gross profit overtakes annualized GPU depreciation with rising hyperscaler ROIC and uninterrupted private CapEx expansion. |
+
+### 10.3 Lab-Claim and Shareholder-Hype Audit Protocol (`ClaimAuditRecord`)
+
+To test objectively whether frontier lab reports (Anthropic, OpenAI, Google DeepMind, Meta, xAI) reflect real empirical capabilities vs. investor/shareholder narrative inflation — with **zero ad hominem**:
+1. **Extract Dated Quantitative Claims**: Record exact launch-day benchmark scores, autonomous-capability claims, economic forecasts, and safety/RSP milestones with verbatim links.
+2. **Audit Against Six Objective Checks**:
+   - *Harness & Effort Parity*: Did the headline score use a proprietary scaffold or $10\times$–$100\times$ hidden test-time compute (`Compute-Normalized Capability`)?
+   - *Independent Reproduction (`Δ_hype`)*: Compare against independent evaluations (Epoch AI, METR, Artificial Analysis, LMArena, EvalEval EEE).
+   - *Selective Reporting Check*: Flag omitted standard benchmarks (`File-Drawer Bias Index`).
+   - *Contamination Exposure*: Compare static public benchmark gains against live/private holdouts (`LiveCodeBench`, `FrontierMath`, `ARC-AGI-2`).
+   - *Ecological Reality Check*: Compare claims against real-world human productivity RCTs.
+   - *Retrospective Forecast Calibration*: Score prior 12–36 month lab predictions via **Brier Score** against realized outcomes.
+
+---
+
+## 11. Master Data-Source and Provider Dictionary
+
+### 11.1 Tier A1 — Open Model, Eval, Pricing, and R&D Providers (Zero API Key Required)
+
+| Provider ID | Resource / Verified Endpoint | Format | License / Terms | Canonical Target | Known Caveats |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `epoch-models` | `https://epoch.ai/data/notable_ai_models.csv` & `all_ai_models.csv` | CSV | **CC BY 4.0** | `models`, `compute`, `metascience` (acad share) | FLOP estimates have uncertainty intervals; preserve confidence bounds. |
+| `epoch-benchmarks` | `https://epoch.ai/benchmarks/use-this-data` + `github.com/epoch-research/eci-public` | ZIP/CSV/Py | **CC BY 4.0** / MIT | `evals`, `composites` (ECI) | Bayesian MCMC ECI fit uses `PyMC`/`ArviZ` in `analysis/`. |
+| `evaleval-eee` | `huggingface.co/datasets/evaleval/EEE_datastore` | JSON/Parquet | **MIT** + Anti-Contam | `evals` (multi-harness) | Ingest aggregate scores/metadata ONLY; never mirror test prompts/items. |
+| `metr-horizon` | `github.com/METR/eval-analysis-public` & `METR/cross-domain-horizon` + dev RCT repos | DVC/CSV/Py | Open Research | `composites` (50%/80% horizon), `real-world-rcts`, `evals` (RE-Bench) | Version-pin Time Horizon methodology (1.0 vs. 1.1+). |
+| `lmarena` | `huggingface.co/datasets/lmarena-ai/leaderboard-dataset` | Parquet/CSV | Open Dataset | `composites` (Arena Elo) | Track style/verbosity bias; store confidence intervals (`rating_lower/upper`). |
+| `swebench` | `github.com/swe-bench/swe-bench.github.io` (`data/leaderboards.json`) | JSON | MIT | `evals` (SWE-bench) | Always capture `scaffold`/`harness_name` alongside score. |
+| `terminal-bench` | `github.com/harbor-framework/terminal-bench-website` (`tbench.ai`) | TS/JSON | Open Source | `evals` (Terminal-Bench) | Schema resides in frontend `data.ts`; pin parser tests. |
+| `arc-prize` | `https://arcprize.org/media/data/leaderboard/evaluations.json` & `models.json` | JSON | Public Leaderboard | `evals` (ARC-AGI-1/2 + `$/task`) | Crucial for Compute-Normalized Capability curves. |
+| `osworld` | `os-world.github.io` & OSWorld-Verified public leaderboard JSON/GitHub | JSON/CSV | Apache-2.0 | `evals` (OSWorld-Verified) | Distinguish raw OSWorld from repaired OSWorld-Verified. |
+| `openrouter` | `https://openrouter.ai/api/v1/models` | JSON API | Public API | `models-tier2`, `pricing-perf` | Watch `"-1"` sentinel for dynamic router pricing; note list vs. fee prices. |
+| `models-dev` | `https://models.dev/catalog.json`, `models.json`, `api.json` (`anomalyco/models.dev`) | JSON/TOML | Open Source | `models-tier2`, `pricing-perf`, capabilities | Community-curated TOML validated by CI; cross-check against OpenRouter. |
+| `litellm-prices` | `raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json` | JSON | MIT | `pricing-perf` (historical backfill via git history) | Git commit history enables exact historical pricing backfill! |
+| `huggingface-hub` | `https://huggingface.co/api/models` + open model `README.md` cards | JSON/MD | Per-model SPDX | `models`, `open-cards` | Only snapshot full `README.md` for OSI/CC open-licensed models. |
+| `arxiv-api` | `http://export.arxiv.org/api/query` | Atom XML | arXiv / CC | `sources` (papers) | Rate-limit strictly (<=1 req/3s); respect per-paper license tag. |
+| `semantic-scholar` | Semantic Scholar Academic Graph API (free tier) | JSON API | ODC-BY / API Terms | `sources` (citations, impact) | Optional free key increases rate limit cleanly. |
+
+### 11.2 Tier A2 — Open Corpus and Scholarly Supply Metadata Providers (Zero/Free Auth)
+
+| Provider ID | Resource / Verified Endpoint | Format | License | Canonical Target | Verified Technical Notes |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `openalex` | `https://api.openalex.org/works?group_by=primary_topic.field.id` (filter `is_oa`, `primary_location.license`) | JSON API | **CC0** | `openalex-field-stats`, `field-token-stock` | Live 26-field global work counts split by OA vs. paywalled and year. |
+| `core-ac-uk` | `https://core.ac.uk/data-providers` (`__NEXT_DATA__`) + `GET https://api.core.ac.uk/v3/data-providers/{id}/stats` | HTML/JSON + REST API v3 | Open Access Metadata | `core-data-providers` (**16,260 providers**) | Bulk SSR JSON exposes all 16,260 providers (`id`, `rorId`, `openDoarId`, geo); API v3 (free key) enriches doc/full-text counts. |
+| `scolary` | `https://scolary.com/tools` (`<astro-island props>` serialized tuple JSON) | HTML/Astro JSON | Directory Metadata | `scolary-tools` | Deterministic Astro tuple decoder (`[0, val]` / `[1, arr]`) yields `{slug, name, description, category, isFree, icon}`. |
+| `software-heritage` | `https://archive.softwareheritage.org/api/1/stat/counters/` | JSON API | Open Archive | `sources` (code supply) | Live global counters of deduplicated source-code blobs, repos, and revisions. |
+| `common-crawl` | `https://commoncrawl.github.io/cc-crawl-statistics/` & index stats | CSV/JSON | Public Stats | `sources` (web supply) | Monthly page counts, uncompressed TiB, TLD, and language shares. |
+| `data-provenance` | `https://dataprovenance.org` / GitHub datasets | JSON/CSV | Open Research | `sources`, `usage-evidence`, `blockers` (`robots.txt` attrition) | Audits licensing, consent, and web-domain scraping restrictions. |
+| `open-corpora-cards` | Ai2 Dolma/peS2o, HF FineWeb/FineMath, BigCode The Stack v2, Common Pile v0.1, EleutherAI The Pile | Papers/HF Cards | CC-BY / ODC-BY / Apache | `open-corpora`, `open-corpus-mixes` | Calibrated ground-truth domain mixtures for validating token models. |
+| `bibliographic-meta` | OCLC WorldCat published stats, Internet Archive stats, Anna's Archive public `/datasets` stats page | Metadata Stats Only | Public Facts | `sources`, `field-token-stock` | **Metadata counts ONLY** — never fetch, mirror, or link to copyrighted files. |
+| `cloudflare-radar` | `https://api.cloudflare.com/client/v4/radar/` (Bot/Human & AI Crawler telemetry) | JSON API | Free Token / Public Telemetry | `sociology-indicators`, `blockers` | Tracks live automated vs. human HTML traffic (~57.5% bots) & AI scraper share (~18%). |
+| `stack-exchange-de` | Stack Exchange Data Explorer (`data.stackexchange.com`) & Archive | SQL/XML Dump | **CC BY-SA 4.0** | `sociology-indicators`, `sources` | Measures post-2022 collapse in fresh human technical Q&A posting (`human_qa_influx_index`). |
+
+### 11.3 Tier A3 — Open Physical Infrastructure, Energy, Financial, and Macro Providers
+
+| Provider ID | Resource / Verified Endpoint | Format | License | Canonical Target | Known Caveats |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `epoch-datacenters` | `https://epoch.ai/data/data_centers/data_centers.csv` (+ timelines & cooling CSVs) | CSV/ZIP | **CC BY 4.0** | `data-centers` | Satellite-verified MW, cooling, timelines, owners, and CapEx. |
+| `epoch-chipsales` | `https://epoch.ai/data` (AI Chip Sales & Hardware Hub) | CSV/ZIP | **CC BY 4.0** | `chip-supply` | Global H100-equivalents, vendor mix, power draw, and hardware spend. |
+| `sec-edgar-xbrl` | `https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json` | JSON API | **US Public Domain** | `corporate-financials` | Zero API key; requires compliant `User-Agent` header and <=10 req/s. |
+| `lbnl-queued-up` | Lawrence Berkeley National Lab *Queued Up* interconnection dataset | XLSX/CSV | US Gov Open Data | `macro-labor-series`, `blockers` | Authoritative US utility transmission queue wait times. |
+| `iea-eia-energy` | U.S. EIA Open Data API & IEA Electricity / Data Centre reports | JSON/CSV | Public / IEA Terms | `macro-labor-series`, `data-centers` | Track regional industrial electricity prices near data-center hubs. |
+| `fred-bls` | St. Louis FRED (`fred.stlouisfed.org`) & U.S. BLS APIs | CSV/JSON | Public / FRED Terms | `macro-labor-series` | CapEx % GDP, labor share of GDP, sector employment, and wages. |
+
+### 11.4 Tier A4 — Open Long-Durée Historical, Geopolitical, Demographic, and Metascience Providers (Ring 3)
+
+| Provider ID | Resource | Coverage | License | Canonical Target |
+| :--- | :--- | :--- | :--- | :--- |
+| `jst-macrohistory` | Jordà–Schularick–Taylor Macrohistory Database (`macrohistory.net`) | 1870–Present (18 countries) | Academic Open | `sovereign-macro` (debt, crises, rates, returns) |
+| `maddison-project` | Maddison Project Database (University of Groningen) | 1–Present (global GDP/cap) | **CC BY 4.0** | `sovereign-macro`, `long-waves` |
+| `imf-global-debt` | IMF Global Debt Database & World Economic Outlook | 1950–Present | IMF Open Data | `sovereign-macro` |
+| `un-wpp` | UN World Population Prospects (`population.un.org`) | 1950–2100 | **CC BY 3.0 IGO** | `demographics-fiscal` |
+| `oecd-revenue` | OECD Global Revenue Statistics API | 1965–Present | OECD Open | `demographics-fiscal` (labor/payroll tax share) |
+| `sipri-milex` | SIPRI Military Expenditure Database (`sipri.org`) | 1949–Present | Open Attribution | `defense-budgets` |
+| `penn-world-table` | Penn World Table (PWT) | 1950–Present | **CC BY 4.0** | `metascience-tfp` (TFP, capital stock) |
+| `usgs-minerals` | USGS Mineral Commodity Summaries | Annual Global | US Public Domain | `supply-chokepoints` (copper, gallium, germanium) |
+| `fda-uspto` | FDA Novel Drug Approvals & USPTO PatentsView API | Historical–Present | US Public Domain | `metascience-tfp` |
+
+### 11.5 Tier B — Optional `.env`-Gated Enriched Providers
+
+Core repo runs with **zero secrets**. Optional `.env` adapters unlock higher-resolution enrichment:
+- **Artificial Analysis API v2** (`GET https://artificialanalysis.ai/api/v2/language/models/free`, header `x-api-key`) — independent Intelligence Index (pinned by `intelligence_index_version`), throughput, TTFT, pricing.
+- **CORE API v3 Key** (`CORE_API_KEY`) — higher rate limit for per-provider `/v3/data-providers/{id}/stats` enrichment across the 16,260 providers.
+- **Web Search & Reader APIs** (`EXA_API_KEY`, `TAVILY_API_KEY`, `BRAVE_API_KEY`, `FIRECRAWL_API_KEY`) — automated release-day discovery and clean Markdown extraction.
+- **LLM Structured Extraction** (`GEMINI_API_KEY` or `OPENROUTER_API_KEY`) — Zod-constrained extraction of release cards, system cards, and SEC footnotes into `staging/` for mandatory human review.
+
+### 11.6 Tier C — Official Primary Lab and Hyperscaler Channels (RSS / Release Watchlist)
+
+OpenAI (blog, system cards, API changelog, Skydive notes) · Anthropic (news, research, system cards, RSP updates, alignment science) · Google DeepMind & Gemini (blog, tech reports, model cards) · Meta AI (Llama model cards, papers, FAIR) · DeepSeek (GitHub/HF tech reports) · Alibaba Qwen (blog, HF, GitHub) · xAI (news, model cards) · Mistral AI · Moonshot AI (Kimi) · Zhipu AI (GLM) · Cohere · AllenAI (OLMo/Dolma/Tulu) · EleutherAI · NVIDIA · Microsoft Research · Apple ML Research · Hyperscaler Investor Relations (MSFT, GOOGL, META, AMZN, ORCL, NVDA, TSMC, CoreWeave).
+
+### 11.7 Tier D — Independent Research, Forecasting, Safety, and Policy Trackers
+
+Epoch AI Research · METR · Data Provenance Initiative · Apollo Research · Redwood Research · UK AISI / US CAISI · Stanford CRFM / HAI AI Index · Metaculus (calibrated community forecast baseline) · Imperva (Thales) Annual Bad Bot Reports · C2PA (Coalition for Content Provenance and Authenticity) · SemiAnalysis · Interconnects (Nathan Lambert) · Ahead of AI (Sebastian Raschka) · Simon Willison · Andrej Karpathy · Gwern · Public federal copyright/antitrust litigation dockets (CourtListener/RECAP) · Municipal/state data-center zoning & energy-commission trackers.
+
+---
+
+## 12. Research Methodology, PRISMA-AI Pipeline, and Web-Search Playbook
+
+### 12.1 Deterministic Hybrid Ingestion Workflow
+
+1. **Fetch & Cache**: Bun adapter fetches upstream endpoint with explicit timeout, retry/backoff, and rate limits, saving raw payload to gitignored `.cache/raw/<provider>/<date>/` and computing its `SHA-256` content hash.
+2. **Normalize & Resolve**: Maps external vendor identifiers through `data/registries/aliases.yaml` and `fields.yaml` into canonical IDs; flags any unresolved new model/provider IDs explicitly.
+3. **Validate & Stage**: Validates output strictly against `packages/schema` Zod v4 contracts and writes human-readable diff patches into `staging/<run-id>/` alongside a `PrismaScreeningLog` entry.
+4. **Human / PR Review Gate**: Researcher reviews staging diffs (verifying `E1`–`E5` evidence citations, `self_reported` vs. `independent` eval tags, and zero duplicate entities) before merging into canonical `data/` and `content/`.
+5. **Compile & Export**: `bun run validate && bun run build:db && bun run export:parquet` rebuilds `dist/ai-research.sqlite` (with FTS5 full-text search), `dist/parquet/*.parquet`, `dist/views/*.json`, and `dist/croissant.json`.
+
+### 12.2 Structured Web-Search and Discovery Playbook
+
+Standardized search query templates used during scheduled sweeps and release-day ingestion:
+
+- **New Frontier / Open Model Releases & System Cards**:
+  - `("<Lab>" OR "DeepSeek" OR "Qwen" OR "Mistral") ("model card" OR "system card" OR "technical report") filetype:pdf after:YYYY-MM-DD`
+  - `site:arxiv.org ("technical report" OR "pretraining" OR "reasoning model" OR "computer use") (FLOPs OR "tokens" OR "benchmark")`
+- **Training Data, Publisher Licensing Deals, and Regulatory Disclosures**:
+  - `("OpenAI" OR "Anthropic" OR "Meta" OR "Google") ("licensing deal" OR "training data" OR "EU AI Act" OR "court filing" OR "discovery") (books OR journals OR Reddit OR publisher)`
+  - `("Dolma" OR "FineWeb" OR "Common Pile" OR "Stack v2" OR "peS2o") ("token count" OR "domain distribution" OR "deduplication")`
+- **Wave 3 Computer-Use Telemetry and Privacy Friction**:
+  - `("Skydive" OR "Computer Use" OR "desktop agent") ("screen recording" OR "telemetry" OR "training data" OR "privacy policy" OR "OSWorld")`
+- **Data Centers, Grid Queues, Zoning, and Corporate Debt**:
+  - `("AI data center" OR "Stargate" OR "gigawatt") ("moratorium" OR "zoning" OR "interconnection queue" OR "PPA" OR "nuclear" OR "SPV" OR "GPU debt")`
+- **Ecological Ground Truth (RCTs and Claim Audits)**:
+  - `("randomized controlled trial" OR "RCT") ("LLM" OR "AI coding" OR "AI agent") ("productivity" OR "developers" OR "clinical")`
+
+### 12.3 Release-Day Ingestion Checklist (Tier-1 Model Launch)
+
+1. Archive primary announcement, model card, and system card URLs to Wayback Machine; compute local SHA-256 hash in `.cache/raw/`.
+2. Create `PrimarySource` record (`full_markdown_snapshot` if open-licensed, `structured_digest_only` if proprietary).
+3. Add `ModelRelease` entry + cross-provider aliases in `aliases.yaml`.
+4. Log launch-day benchmarks as `source_type: self_reported` (noting exact harness/reasoning effort and computing initial Selective Reporting Bias score).
+5. Capture Day-0 pricing/context from OpenRouter / Models.dev / LiteLLM.
+6. Log any disclosed training compute (`TrainingComputeRecord`), corpus evidence (`E1`/`E2`), or major timeline/capability claims (`ClaimAuditRecord`).
+7. Follow up at Day +7 and Day +30 to ingest independent evaluations (`Epoch`, `METR`, `LMArena`, `SWE-bench`, `OSWorld`, `ARC-AGI`, `Artificial Analysis`) and compute `Δ_hype`.
+
+---
+
+## 13. Statistical Reproducibility, FAIR Compliance, and Concentric 5-Paper Publication Program
+
+### 13.1 Dual-Runtime Boundary Contract
+
+- **Bun + TypeScript (`packages/`, `apps/playground/`)**: Owns all schema definitions, upstream ingestion adapters, entity resolution, CI validation, SQLite FTS5 + Parquet export, CLI queries, and static web observatory rendering.
+- **Python (`uv` + `analysis/`, `manuscript/`)**: Strictly read-only consumer of `dist/ai-research.sqlite` and `dist/parquet/*.parquet`. Runs deterministic seeded Bayesian IRT (`PyMC`/`ArviZ`), structural-break changepoint tests, hierarchical mixed-effects variance decomposition, cliometric regressions, Brier/log-loss calibration curves, and exports publication-ready vector figures (`PDF`/`SVG`) and `LaTeX` tables directly into `manuscript/paper-{1..5}/`.
+
+### 13.2 FAIR Data Compliance and Zenodo Release Discipline
+
+- **Findable**: Versioned semantic releases (`v1.0.0`, `v1.1.0`, ...) archived automatically to **Zenodo** with persistent DOIs and `CITATION.cff`.
+- **Accessible**: Open GitHub repository + static Parquet/JSON/SQLite release bundles requiring zero credentials.
+- **Interoperable**: Auto-generated JSON Schemas + MLCommons **Croissant (`croissant.json`)** metadata descriptor; standardized ISO 8601 dates, ISO 3166-1 alpha-2 country codes, SPDX licenses, OpenAlex field IDs, ROR IDs, and SEC CIKs.
+- **Reusable**: Deterministic SHA-256 release manifests, fixed MCMC random seeds, PRISMA-AI screening logs, and mandatory **Threats to Validity & Limitations** sections in every manuscript.
+
+---
+
+## 14. Licensing, Provenance, Epistemic Neutrality, and Anti-Contamination Policy
+
+| Domain | Binding Policy Rule |
+| :--- | :--- |
+| **Repository Licensing** | Dual-licensed: **MIT** for all source code (`packages/`, `apps/`, `analysis/`) and **CC BY 4.0** for original curated datasets, registries, and documentation (`data/`, `content/`), honoring stricter upstream attribution in `ATTRIBUTION.md`. |
+| **Copyright Hygiene for Research Sources** | Full Markdown snapshots committed to Git **only** for permissively licensed artifacts (CC-BY/MIT/Apache open model cards, open arXiv papers, open datasets). Proprietary lab blogs, news articles, and closed system cards are committed strictly as **structured analytical digests** + minimal fair-use verbatim quotes + YAML provenance (`published_at`, `captured_at`, `sha256`, canonical + Wayback URLs). Raw HTML/PDFs stay strictly in gitignored `.cache/raw/`. |
+| **Metadata-Only Rule for Training Corpora & Shadow Libraries** | Never download, store, mirror, redistribute, or link to pirated payloads or copyrighted training corpora (shadow libraries, proprietary platform silos). Store only public bibliographic metadata, aggregate counts, token-stock math, and documentary citations. |
+| **Eval Anti-Contamination Compliance** | Store **aggregate benchmark scores and execution metadata ONLY** — never commit raw evaluation prompts, test inputs, or answer keys (strict compliance with `evaleval/EEE_datastore` and frontier benchmark terms). Include explicit no-training canary notice in `ATTRIBUTION.md`. |
+| **Epistemic Neutrality & Zero Ad Hominem** | Every `ClaimAuditRecord` and `TrainingUsageEvidence` record evaluates dated, verifiable quantitative claims backed by primary citations and explicit `E1`–`E5` grading; every `ProgressBlocker` and `RegimeHypothesis` requires bidirectional falsification criteria. |
+| **Non-Investment-Advice Disclaimer** | All corporate CapEx, debt, depreciation, and tech-bubble analyses in Ring 2–3 are strictly academic economic research based on public filings (SEC EDGAR, FRED, JST) — never financial or investment advice. |
+
+---
+
+## 15. Interactive Observatory (7 Core Lenses) and CLI Specification
+
+### 15.1 Seven Core Astro Starlight + React 19 Observatory Lenses
+
+Built as a static-deployable site (Cloudflare Pages/Workers or GitHub Pages) consuming pre-compiled `dist/views/*.json` slices and `content/` Markdown collections:
+
+1. **Lens 1 — Progress, Epochs, and 4-Factor Growth Explorer**: Interactive Bayesian IRT capability curves with 95% credible intervals, structural-break epoch markers, 4-factor growth decomposition, METR 50%/80% time-horizon curves, benchmark saturation waves, and biological efficiency comparison.
+2. **Lens 2 — Model Lineage and Side-by-Side Diff**: Interactive family genealogy tree (2017 Transformer → modern frontier & open-weight families) + side-by-side comparison of architecture, active/total params, effective context, openness level, release cards, and harness-matched evals.
+3. **Lens 3 — Economics and Compute-Normalized Pareto Frontier**: Score vs. inference cost/FLOPs per task, Cost-for-Constant-Capability deflation curve, blended `$/M tokens` vs. throughput/TTFT, and 3-stage Open-Weight & Consumer-Hardware Proliferation Lag.
+4. **Lens 4 — Primary Source and Timeline Reader**: Unified full-text searchable timeline of papers, system cards, open model cards, lab blog digests, legal filings, and milestones cross-linked to model, field, and blocker entities.
+5. **Lens 5 — Training Data and Scientific Domain Atlas**: Three Data Waves visualizer (Wave 1 exhaustion → Wave 2 RLVR → Wave 3 Computer-Use telemetry), searchable CORE 16,260 sub-provider & Scolary tools explorer, Open-Corpus composition treemaps (Dolma/FineWeb/Stack v2/peS2o/Common Pile), filterable E1–E5 usage evidence ledger, and **Field Token Supply × Formalization × RLVR Verifiability vs. Benchmark Capability** quadrant plots.
+6. **Lens 6 — Infrastructure, Capital Markets, Macro-History, and Geopolitics** *(3 clean sub-tabs)*:
+   - *Data Centers & Grid*: Global active vs. pipeline GW/H100-eq map, LBNL grid-queue wait vs. GPU lifecycle gap, zoning/PPA timeline.
+   - *Capital Debt & Bubble Cliometrics*: Hyperscaler CapEx/FCF/Debt/SPV dashboard, 3–6 yr GPU depreciation breakeven calculator, AI CapEx % GDP overlaid on 1840s Railroads & 1995–2002 Telecom Dark Fiber, Automation-Demand equilibria.
+   - *Long-Durée Cycles, Defense & Metascience*: Kondratiev/Perez waves, JST sovereign debt + UN demographics/OECD labor-tax stress, SIPRI Sovereign Defense Floor vs. chokepoints, Apprenticeship Cliff, and Penn World Table TFP / Academic Frontier Share.
+7. **Lens 7 — Bottlenecks, Future Trajectories (2025–2040+), and Claim Reality-Check**: Interactive 12-blocker tracker, 5-Regime (A–E) live evidence scorecard with bidirectional falsification triggers, Lab Claim Audit & `Δ_hype` / File-Drawer Bias dashboard, and live Brier-scored Forecast Calibration leaderboard.
+
+### 15.2 Bun CLI Commands (`packages/cli`)
+
+- `bun run validate` — Zod v4 schema + referential-integrity + citation/license + PRISMA check across all `data/` and `content/`.
+- `bun run sync [adapter]` — Run one or all deterministic open-first (or `.env`-gated) adapters into `staging/` with PRISMA logging.
+- `bun run build:db` — Compile `data/` + `content/` into `dist/ai-research.sqlite` (FTS5 indexed) + `dist/views/*.json` + `dist/croissant.json`.
+- `bun run export:parquet` — Export analytical tables to `dist/parquet/*.parquet` for Python/DuckDB `analysis/`.
+- `bun run query "<sql>"` — Execute ad-hoc SQL or FTS5 queries directly against `dist/ai-research.sqlite`.
+- `bun run diff <model-a> <model-b>` — Terminal side-by-side spec, pricing, compute, and harness-matched eval diff.
+- `bun run corpus-stats [--field <id>]` — Summarize per-field token budgets (`low`/`mid`/`high`), open/paywalled split, and E1–E5 evidence counts.
+- `bun run macro-audit` — Print GPU depreciation breakeven, CapEx % GDP comparison, and active vs. pipeline GW summary.
+- `bun run audit-claims` / `bun run score-forecasts` — Compute `Δ_hype`, Selective Reporting Bias, and Brier/log-loss calibration scores.
+
+### 15.3 Explicit Non-Goals (Out of Core Scope)
+
+- **Live Model Prompt Evaluation Arena**: No live API inference harness for running custom user prompts from the web UI (keeps hosting 100% static and zero-cost).
+- **Dedicated MCP Server**: Deferred as a potential future plugin once the CLI and SQLite query layer stabilize.
+- **Hosting Raw Third-Party Corpora or Benchmark Test Items**: Strictly prohibited by licensing and anti-contamination policy.
+- **Financial or Investment Advisory Services**: All capital-market and bubble analyses are strictly academic research.
+
+---
+
+## 16. Phased Roadmap and First Concrete Steps (Phase 0 to Phase 6)
+
+Execution follows the **Concentric Layered Architecture** so Ring 1 produces working validated data immediately while Rings 2–4 layer cleanly without stalling delivery.
+
+| Phase | Scope & Deliverables | Definition of Done |
+| :--- | :--- | :--- |
+| **Phase 0 (Current)** | `git init`, `SPEC.md`, `README.md`, `ATTRIBUTION.md`, `.gitignore`. | Clean repo initialized; all ToC anchors, links, and governance policies verified. |
+| **Phase 1: Schema & Core Registries (Ring 1 Foundation)** | Bun + TS workspace scaffold (`packages/schema`, `packages/cli`); Zod v4 schemas for all Ring 1–4 entities; JSON Schema + Croissant emitter; seed registries (`orgs`, `eras`, `providers`, `benchmarks`, `fields`, `blockers`, `regimes`, `historical-bubbles`, Tier-1 `corpora/sources.yaml`); `validate`, `build:db` (`bun:sqlite` FTS5), and `export:parquet` CLI commands. | `bun run validate && bun run build:db` exits 0 with unit tests covering schema invariants and referential integrity. |
+| **Phase 2: Model, Eval, Pricing & Compute Adapters (Ring 1A)** | Deterministic zero-auth sync adapters for Epoch AI (`notable_ai_models`, `all_ai_models`, benchmarks), OpenRouter, Models.dev, LiteLLM (with git-history pricing backfill), LMArena, SWE-bench, Terminal-Bench, OSWorld, ARC-AGI, METR, Hugging Face, and arXiv; canonical `aliases.yaml`; PRISMA-logged 2017–2026 baseline backfill. | `models-tier2.jsonl` (~500+ models), `evals.jsonl`, `composites.jsonl`, `pricing-perf.jsonl`, and `compute.jsonl` pass full validation and SQLite query smoke tests. |
+| **Phase 3: Training Corpus & Scholarly Supply Ingestion (Ring 1B)** | Adapters for OpenAlex 26-field OA/paywalled API, verified **CORE 16,260 data providers** (`__NEXT_DATA__` + API v3 top-provider stats), verified **Scolary Astro JSON** tools, Software Heritage counters, and Common Crawl stats; structured `open-corpus-mixes.jsonl` (Dolma, FineWeb, Stack v2, peS2o, Common Pile); initial `usage-evidence.jsonl` (E1–E4) and `field-token-stock.jsonl` across 25–30 fields. | `bun run corpus-stats` produces triangulated `low`/`mid`/`high` token supply budgets for all 25–30 fields including Top-5 comparison (Code, Math, Cyber, Physics, Bio). |
+| **Phase 4: Curated Dossiers, Ring 2 Macro/Infra & Audits** | First 25–30 curated Tier-1 Model Dossiers (2017 Transformer → 2026 frontier + Skydive/Computer Use) and Top-10 Scientific Field Dossiers; Ring 2 adapters for Epoch Data Centers & Chip Sales, **SEC EDGAR XBRL** (MSFT, GOOGL, META, AMZN, NVDA, ORCL, TSMC), LBNL Queued Up, and FRED; `real-world-rcts.jsonl`; initial `claim-audits.jsonl` and **Pre-Registered Forecast Set v1 (2027–2040)** tagged in Git. | `bun run macro-audit`, `audit-claims`, and `score-forecasts` run end-to-end with primary citations verified. |
+| **Phase 5: Ring 3 Long-Durée Layer & Python/Quarto 5-Paper Suite** | Quantitative adapters for JST Macrohistory, Maddison, IMF, UN WPP, OECD Revenue, SIPRI, Penn World Table, and USGS (`data/history/`, `data/geopolitics/`); isolated Python `uv` `analysis/` suite (PyMC Bayesian IRT, changepoints, variance decomposition, depreciation/demand models, Brier calibration); `manuscript/paper-{1..5}/` Quarto/LaTeX drafts & vector figures; **FAIR Zenodo v1.0.0 DOI release**. | All `analysis/*.py` scripts reproduce publication figures deterministically from `dist/parquet/*.parquet`. |
+| **Phase 6: 7-Lens Interactive Observatory & CI/CD** | `apps/playground/` Astro Starlight + React 19 interactive observatory implementing all 7 Core Lenses; automated GitHub Actions CI (`validate`, `build:db`, static build) and public static deployment (Cloudflare Pages / GitHub Pages). | Public static observatory live with zero build errors and automated PR validation gate. |
+
+### Pre-Public Release Gate (Private Development → Clean Public Launch)
+
+- **During Phases 0–6**: The GitHub repository (`nikdelvin/ai-research`) remains **private** while all datasets, statistical revalidations, tests, dossiers, and fixes are built and iterated — while strictly enforcing all public-ready copyright, metadata-only, and anti-contamination guardrails from Day 1.
+- **Public Launch Procedure**: Once all phases, automated tests, statistical revalidations, and audit checks pass, collapse development history into a single clean release commit, verify zero secrets or raw third-party blobs in Git history, switch repository visibility from **private → public**, and publish the initial `v1.0.0` tag for Zenodo DOI minting.
+
+### Immediate Phase 1 First Concrete Steps
+
+Once Phase 0 is reviewed and committed:
+1. Initialize Bun workspace (`package.json`, `tsconfig.json` with `strict: true` and `noUncheckedIndexedAccess: true`).
+2. Implement `packages/schema/` with Zod v4 entity schemas, strict enum validators (`L0`–`L4`, `E1`–`E5`, `source_type`, `regime_id`), and referential-integrity validation rules.
+3. Seed the foundational YAML registries (`orgs.yaml`, `eras.yaml`, `providers.yaml`, `benchmarks.yaml`, `fields.yaml`, `blockers.yaml`, `regimes.yaml`, `historical-bubbles.yaml`, `corpora/sources.yaml`).
+4. Ship `packages/cli/` with `bun run validate` and `bun run build:db` (`bun:sqlite` + FTS5) plus deterministic `node:test` / `bun test` verification suites.
