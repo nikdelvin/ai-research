@@ -20,7 +20,7 @@
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
 | `baidu/dl-scaling-image` | DL scaling Image | T2 | `2017-12-01` | `scientific_domain` | `dense` | `L0_closed_api` | `Proprietary` | 0.121B | — | — |
 | `baidu/dl-scaling-lm` | DL scaling LM | T2 | `2017-12-01` | `llm_text` | `dense` | `L0_closed_api` | `Proprietary` | 0.177B | — | — |
-| `baidu/dl-scaling-speech` | DL scaling speech | T2 | `2017-12-01` | `diffusion_media` | `diffusion` | `L0_closed_api` | `Proprietary` | 0.193B | — | — |
+| `baidu/dl-scaling-speech` | DL scaling speech | T2 | `2017-12-01` | `diffusion_media` | `other` | `L0_closed_api` | `Proprietary` | 0.193B | — | — |
 
 ## Grounded Factual Overview
 

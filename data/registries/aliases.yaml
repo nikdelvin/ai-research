@@ -510,7 +510,7 @@
   entity_type: model
   provider_id: epoch-models
   external_id: "Ripple-65B Preview"
-- canonical_id: tencent/tencent-hy4
+- canonical_id: tencent/hy4
   entity_type: model
   provider_id: epoch-models
   external_id: "Tencent Hy4"
@@ -1290,7 +1290,7 @@
   entity_type: model
   provider_id: epoch-models
   external_id: "ERNIE-4.5-VL-424B-A47B (文心大模型4.5)"
-- canonical_id: cohere/cohere-command-a
+- canonical_id: cohere/command-a
   entity_type: model
   provider_id: epoch-models
   external_id: "Cohere Command A"
@@ -1494,7 +1494,7 @@
   entity_type: model
   provider_id: epoch-models
   external_id: Telechat2-115B
-- canonical_id: alibaba-qwen/qwen2.5-instruct-72b
+- canonical_id: alibaba-qwen/qwen-2.5-72b
   entity_type: model
   provider_id: epoch-models
   external_id: "Qwen2.5 Instruct (72B)"
@@ -14689,7 +14689,7 @@
   entity_type: model
   provider_id: huggingface-hub
   external_id: CohereLabs/aya-101
-- canonical_id: cohere/cohere-command-a
+- canonical_id: cohere/command-a
   entity_type: model
   provider_id: huggingface-hub
   external_id: CohereLabs/c4ai-command-a-03-2025
@@ -15724,7 +15724,440 @@
   entity_type: model
   provider_id: evaleval-eee
   external_id: XiaomiMiMo/MiMo-V2.5
-- canonical_id: cohere/cohere-command-a
+- canonical_id: cohere/command-a
   entity_type: model
   provider_id: evaleval-eee
   external_id: CohereLabs/c4ai-command-a-03-2025
+
+- canonical_id: amazon/nova-lite-v1
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: Amazon Nova Lite
+- canonical_id: amazon/nova-micro-v1
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: Amazon Nova Micro
+- canonical_id: amazon/amazon-nova-pro
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: Amazon Nova Pro
+- canonical_id: anthropic/claude-2
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: Claude 2.0
+- canonical_id: anthropic/claude-2.1
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: Claude 2.1
+- canonical_id: anthropic/claude-3-haiku
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: Claude 3 Haiku (20240307)
+- canonical_id: anthropic/claude-3-opus
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: Claude 3 Opus (20240229)
+- canonical_id: anthropic/claude-3-sonnet
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: Claude 3 Sonnet (20240229)
+- canonical_id: anthropic/claude-3.5-haiku
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: Claude 3.5 Haiku (20241022)
+- canonical_id: anthropic/claude-3.5-sonnet-2024-06
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: Claude 3.5 Sonnet (20240620)
+- canonical_id: anthropic/claude-3.5-sonnet-october-2024
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: Claude 3.5 Sonnet (20241022)
+- canonical_id: anthropic/claude-3.7-sonnet
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: Claude 3.7 Sonnet (20250219)
+- canonical_id: anthropic/claude-opus-4
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: "Claude 4 Opus (20250514, extended thinking)"
+- canonical_id: anthropic/claude-opus-4
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: Claude 4 Opus (20250514)
+- canonical_id: anthropic/claude-4-sonnet
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: "Claude 4 Sonnet (20250514, extended thinking)"
+- canonical_id: anthropic/claude-4-sonnet
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: Claude 4 Sonnet (20250514)
+- canonical_id: anthropic/claude-instant
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: Claude Instant 1.2
+- canonical_id: anthropic/claude
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: Claude v1.3
+- canonical_id: cohere/cohere-command
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: Command
+- canonical_id: cohere/command-r
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: Command R
+- canonical_id: cohere/command-r-plus
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: Command R Plus
+- canonical_id: other-industry/dbrx
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: DBRX Instruct
+- canonical_id: deepseek/deepseek-llm-67b
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: DeepSeek LLM Chat (67B)
+- canonical_id: deepseek/deepseek-v3
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: DeepSeek v3
+- canonical_id: deepseek/deepseek-r1-may-2025
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: DeepSeek-R1-0528
+- canonical_id: tii/falcon-40b
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: Falcon (40B)
+- canonical_id: tii/falcon-7b
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: Falcon (7B)
+- canonical_id: google-deepmind/gemini-1.0-pro
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: Gemini 1.0 Pro (002)
+- canonical_id: google-deepmind/gemini-1.5-flash-may-2024
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: Gemini 1.5 Flash (001)
+- canonical_id: google-deepmind/gemini-1.5-flash-sep-2024
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: Gemini 1.5 Flash (002)
+- canonical_id: google-deepmind/gemini-1.5-pro-may-2024
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: Gemini 1.5 Pro (001)
+- canonical_id: google-deepmind/gemini-1.5-pro-sept-2024
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: Gemini 1.5 Pro (002)
+- canonical_id: google-deepmind/gemini-2.0-flash-feb-2025
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: Gemini 2.0 Flash
+- canonical_id: google-deepmind/gemini-2.5-flash-apr-2025
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: Gemini 2.5 Flash (04-17 preview)
+- canonical_id: google-deepmind/gemini-2.5-flash-lite
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: Gemini 2.5 Flash-Lite
+- canonical_id: google-deepmind/gemini-2.5-pro-mar-2025
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: Gemini 2.5 Pro (03-25 preview)
+- canonical_id: google-deepmind/gemma-7b
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: Gemma (7B)
+- canonical_id: google-deepmind/gemma-2-27b
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: Gemma 2 Instruct (27B)
+- canonical_id: google-deepmind/gemma-2-9b
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: Gemma 2 Instruct (9B)
+- canonical_id: zhipu-ai/glm-4.5-air
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: GLM-4.5-Air-FP8
+- canonical_id: openai/gpt-3.5-davinci-002
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: GPT-3.5 (text-davinci-002)
+- canonical_id: openai/gpt-3.5-turbo-jun-2023
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: GPT-3.5 Turbo (0613)
+- canonical_id: openai/gpt-4-jun-2023
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: GPT-4 (0613)
+- canonical_id: openai/gpt-4-turbo-nov-2023
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: GPT-4 Turbo (1106 preview)
+- canonical_id: openai/gpt-4-turbo-apr-2024
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: GPT-4 Turbo (2024-04-09)
+- canonical_id: openai/gpt-4.1
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: GPT-4.1 (2025-04-14)
+- canonical_id: openai/gpt-4.1-mini
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: GPT-4.1 mini (2025-04-14)
+- canonical_id: openai/gpt-4.1-nano
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: GPT-4.1 nano (2025-04-14)
+- canonical_id: openai/gpt-4o-2024-05
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: GPT-4o (2024-05-13)
+- canonical_id: openai/gpt-4o-aug-2024
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: GPT-4o (2024-08-06)
+- canonical_id: openai/gpt-4o-nov-2024
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: GPT-4o (2024-11-20)
+- canonical_id: openai/gpt-4o-mini
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: GPT-4o mini (2024-07-18)
+- canonical_id: openai/gpt-5
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: GPT-5 (2025-08-07)
+- canonical_id: openai/gpt-5-mini
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: GPT-5 mini (2025-08-07)
+- canonical_id: openai/gpt-5-nano
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: GPT-5 nano (2025-08-07)
+- canonical_id: openai/gpt-oss-120b
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: gpt-oss-120b
+- canonical_id: openai/gpt-oss-20b
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: gpt-oss-20b
+- canonical_id: xai/grok-3
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: Grok 3 Beta
+- canonical_id: xai/grok-3-mini
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: Grok 3 mini Beta
+- canonical_id: xai/grok-4
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: Grok 4 (0709)
+- canonical_id: ai21-labs/jamba-1.5-large
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: Jamba 1.5 Large
+- canonical_id: moonshot-ai/kimi-k2
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: Kimi K2 Instruct
+- canonical_id: meta-ai/llama-1-65b
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: LLaMA (65B)
+- canonical_id: meta-ai/llama-2-13b
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: Llama 2 (13B)
+- canonical_id: meta-ai/llama-2-70b
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: Llama 2 (70B)
+- canonical_id: meta-ai/llama-2-7b
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: Llama 2 (7B)
+- canonical_id: meta-ai/llama-3-70b
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: Llama 3 (70B)
+- canonical_id: meta-ai/llama-3-8b
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: Llama 3 (8B)
+- canonical_id: meta-ai/llama-3.1-405b
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: Llama 3.1 Instruct Turbo (405B)
+- canonical_id: meta-ai/llama-3.1-70b
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: Llama 3.1 Instruct Turbo (70B)
+- canonical_id: meta-ai/llama-3.1-8b
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: Llama 3.1 Instruct Turbo (8B)
+- canonical_id: meta-ai/llama-3.2-11b
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: Llama 3.2 Vision Instruct Turbo (11B)
+- canonical_id: meta-ai/llama-3.2-90b
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: Llama 3.2 Vision Instruct Turbo (90B)
+- canonical_id: meta-ai/llama-3.3-70b
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: Llama 3.3 Instruct Turbo (70B)
+- canonical_id: meta-ai/llama-4-maverick
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: Llama 4 Maverick (17Bx128E) Instruct FP8
+- canonical_id: meta-ai/llama-4-scout
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: Llama 4 Scout (17Bx16E) Instruct
+- canonical_id: mistral-ai/mistral-7b-v0.3
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: Mistral Instruct v0.3 (7B)
+- canonical_id: mistral-ai/mistral-large
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: Mistral Large (2402)
+- canonical_id: mistral-ai/mistral-large-2-nov-2024
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: Mistral Large (2411)
+- canonical_id: mistral-ai/mistral-large-2
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: Mistral Large 2 (2407)
+- canonical_id: mistral-ai/mistral-nemo
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: Mistral NeMo (2402)
+- canonical_id: mistral-ai/mistral-small-3.1
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: Mistral Small 3.1 (2503)
+- canonical_id: mistral-ai/mistral-7b-v0.1
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: Mistral v0.1 (7B)
+- canonical_id: mistral-ai/mixtral-8x22b
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: Mixtral (8x22B)
+- canonical_id: mistral-ai/mixtral-8x7b
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: Mixtral (8x7B 32K seqlen)
+- canonical_id: mistral-ai/mixtral-8x22b
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: Mixtral Instruct (8x22B)
+- canonical_id: mistral-ai/mixtral-8x7b
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: Mixtral Instruct (8x7B)
+- canonical_id: openai/o3
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: o3 (2025-04-16)
+- canonical_id: openai/o4-mini
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: o4-mini (2025-04-16)
+- canonical_id: allenai/olmo-7b
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: OLMo (7B)
+- canonical_id: google-deepmind/palm-2-m
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: PaLM-2 (Bison)
+- canonical_id: google-deepmind/palm-2-l
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: PaLM-2 (Unicorn)
+- canonical_id: other-industry/palmyra-x-003
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: Palmyra X V3 (72B)
+- canonical_id: other-industry/palmyra-x5
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: Palmyra X5
+- canonical_id: other-industry/palmyra-x-004
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: Palmyra-X-004
+- canonical_id: microsoft/phi-2
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: Phi-2
+- canonical_id: microsoft/phi-3-medium-14b
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: Phi-3 (14B)
+- canonical_id: microsoft/phi-3-small-7.4b
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: Phi-3 (7B)
+- canonical_id: alibaba-qwen/qwen1.5-32b
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: Qwen1.5 (32B)
+- canonical_id: alibaba-qwen/qwen1.5-72b
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: Qwen1.5 (72B)
+- canonical_id: alibaba-qwen/qwen2-72b
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: Qwen2 Instruct (72B)
+- canonical_id: alibaba-qwen/qwen-2.5-72b
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: Qwen2.5 Instruct Turbo (72B)
+- canonical_id: alibaba-qwen/qwen2.5-7b
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: Qwen2.5 Instruct Turbo (7B)
+- canonical_id: alibaba-qwen/qwen3-235b-a22b
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: Qwen3 235B A22B FP8 Throughput
+- canonical_id: alibaba-qwen/qwen3-235b-a22b-jul-2025
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: Qwen3 235B A22B Instruct 2507 FP8
+- canonical_id: 01-ai/yi-34b
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: Yi (34B)
+- canonical_id: 01-ai/yi-6b
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: Yi (6B)
+- canonical_id: 01-ai/yi-large
+  entity_type: model
+  provider_id: stanford-helm
+  external_id: Yi Large (Preview)

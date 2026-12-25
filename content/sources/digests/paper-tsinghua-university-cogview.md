@@ -19,7 +19,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `tsinghua-university/cogview` | CogView | T2 | `2021-05-26` | `diffusion_media` | `diffusion` | `L2_open_weights_permissive` | `Open-Weights-Unrestricted` | 4B | — | — |
+| `tsinghua-university/cogview` | CogView | T2 | `2021-05-26` | `diffusion_media` | `dense` | `L2_open_weights_permissive` | `Open-Weights-Unrestricted` | 4B | — | — |
 
 ## Grounded Factual Overview
 

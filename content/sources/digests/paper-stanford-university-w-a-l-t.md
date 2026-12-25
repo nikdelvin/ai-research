@@ -18,7 +18,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `stanford-university/w.a.l.t` | W.A.L.T | T2 | `2023-12-11` | `diffusion_media` | `dense` | `L0_closed_api` | `Proprietary` | 4.719B | — | — |
+| `stanford-university/w.a.l.t` | W.A.L.T | T2 | `2023-12-11` | `diffusion_media` | `diffusion` | `L0_closed_api` | `Proprietary` | 4.719B | — | — |
 
 ## Grounded Factual Overview
 

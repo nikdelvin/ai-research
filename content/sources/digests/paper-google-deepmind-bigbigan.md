@@ -19,7 +19,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `google-deepmind/bigbigan` | BigBiGAN | T2 | `2019-07-04` | `diffusion_media` | `diffusion` | `L2_open_weights_permissive` | `Open-Weights-Unrestricted` | 0.086B | — | — |
+| `google-deepmind/bigbigan` | BigBiGAN | T2 | `2019-07-04` | `diffusion_media` | `vision_cnn` | `L2_open_weights_permissive` | `Open-Weights-Unrestricted` | 0.086B | — | — |
 
 ## Grounded Factual Overview
 

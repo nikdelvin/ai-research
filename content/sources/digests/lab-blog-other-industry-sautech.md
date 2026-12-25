@@ -18,7 +18,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `other-industry/sautech` | SauTech | T2 | `2022-09-14` | `diffusion_media` | `diffusion` | `L0_closed_api` | `Proprietary` | — | — | — |
+| `other-industry/sautech` | SauTech | T2 | `2022-09-14` | `diffusion_media` | `encoder_only` | `L0_closed_api` | `Proprietary` | — | — | — |
 
 ## Grounded Factual Overview
 

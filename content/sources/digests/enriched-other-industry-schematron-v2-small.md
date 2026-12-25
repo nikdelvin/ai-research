@@ -18,8 +18,8 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `other-industry/schematron-v2-small` | Schematron V2 Small | T2 | `2026-09-12` | `llm_text` | `dense` | `L2_open_weights_permissive` | `Open-Weights` | 3B | 128k | — |
-| `other-industry/schematron-v2-turbo` | Schematron V2 Turbo | T2 | `2026-09-12` | `llm_text` | `dense` | `L2_open_weights_permissive` | `Open-Weights` | 3B | 128k | — |
+| `other-industry/schematron-v2-small` | Schematron V2 Small | T2 | `2026-09-12` | `llm_text` | `dense` | `L1_open_weights_restricted` | `Custom-Open-Weights` | 3B | 128k | — |
+| `other-industry/schematron-v2-turbo` | Schematron V2 Turbo | T2 | `2026-09-12` | `llm_text` | `dense` | `L1_open_weights_restricted` | `Custom-Open-Weights` | 3B | 128k | — |
 
 ## Grounded Factual Overview
 

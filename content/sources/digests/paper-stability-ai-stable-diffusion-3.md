@@ -19,7 +19,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `stability-ai/stable-diffusion-3` | Stable Diffusion 3 | T2 | `2024-02-22` | `diffusion_media` | `dense` | `L0_closed_api` | `Proprietary` | 8B | — | — |
+| `stability-ai/stable-diffusion-3` | Stable Diffusion 3 | T2 | `2024-02-22` | `diffusion_media` | `diffusion` | `L0_closed_api` | `Proprietary` | 8B | — | — |
 
 ## Grounded Factual Overview
 

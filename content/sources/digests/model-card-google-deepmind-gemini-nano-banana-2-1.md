@@ -18,7 +18,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `google-deepmind/gemini-nano-banana-2.1` | Nano Banana 2.1 | T2 | `2026-10-06` | `omni_multimodal` | `—` | `L0_closed_api` | `Proprietary` | — | 66k | — |
+| `google-deepmind/gemini-nano-banana-2.1` | Nano Banana 2.1 | T2 | `2026-10-06` | `omni_multimodal` | `diffusion` | `L0_closed_api` | `Proprietary` | — | 66k | — |
 
 ## Grounded Factual Overview
 

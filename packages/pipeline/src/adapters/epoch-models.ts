@@ -239,7 +239,7 @@ export const inferFamilyId = (modelName: string, orgId: string): string | null =
   if (/\b(cogvlm|cogagent)\b/i.test(n)) return 'cogvlm'
   if (/\b(graphcast|gencast)\b/i.test(n)) return 'graphcast'
   if (/\brosettafold\b/i.test(n)) return 'rosettafold'
-  if (/\bwav2vec\b/i.test(n)) return 'wav2vec'
+  if (/\bwave?2vec\b/i.test(n)) return 'wav2vec'
   if (/\bwizardlm\b/i.test(n)) return 'wizardlm'
   if (/\bvicuna\b/i.test(n)) return 'vicuna'
   if (/\bm?bart\b/i.test(n) && orgId === 'meta-ai') return 'bart'
@@ -253,6 +253,8 @@ export const inferFamilyId = (modelName: string, orgId: string): string | null =
   if (/\bmobilenet/i.test(n)) return 'mobilenet'
   if (/\bmogrifier\b/i.test(n)) return 'mogrifier'
   if (/^basic[- ]?l\b/i.test(n)) return 'basic'
+  if (/\bmmlstm\b/i.test(n)) return 'mmlstm'
+  if (/\bmesh[- ]?tensorflow\b/i.test(n)) return 'mesh-tensorflow'
   if (/^transformer$/i.test(n)) return 'transformer'
   return null
 }
@@ -310,6 +312,22 @@ const CONFIRMED_DENSE_FAMILIES = new Set<string>([
  * Conservatively infers `params_active_b = params_total_b` and `architecture_type`
  * ONLY for confirmed non-MoE dense models; never guesses active parameters on MoEs.
  */
+const EXPLICIT_DIFFUSION_NAME_RE =
+  /\b(diffusion|ddpm|ldm|sdxl|sd3|dit[- /]|imagen|dall[-· ]?e[- ]?[23]|sora|veo|runway|gen-[12]|midjourney|flux|movie gen|w\.a\.l\.t|qwen-image|seedance|firefly|lyria|emu|ediff|adm|show-1|ctm|spar3d|gpt-image|chatgpt images|mai-image|nano banana|pixeldance|fugatto|make-a-video|gencast|chai-1|rdt-1b)\b/i
+
+const EXPLICIT_VISION_CNN_RE =
+  /\b(stylegan|biggan|wgan|srgan|pg-swgan|bigbigan|stargan|vqgan|projected-gan|xmc-gan|dncnn|edsr|moco|swin|mobilenet|efficientnet|nasnet|coatnet|shufflenet|senet|pyramidnet|wideresnet|lanet|dinov2|eva-01|bit-l|big-little-net|trinet)\b/i
+
+const EXPLICIT_RL_POLICY_RE =
+  /\b(alphago|alphazero|muzero|alphastar|openai five|dreamerv3|impala|dqn|curl|ti7 dota|robot parkour|agile soccer robot|dd-ppo|walking minotaur|6-act tether)\b|^swift$/i
+
+const EXPLICIT_ENCODER_DECODER_RE = /\b(whisper|t5|ul2|longt5|prott5|parti|bart|codet5)\b/i
+
+const EXPLICIT_ENCODER_ONLY_RE =
+  /\b(hubert|w2v-bert|wav2vec|wave2vec|conformer|contextnet|data2vec-speech|bigssl|proberta|bert|esm)\b/i
+
+const EXPLICIT_SSM_RE = /\b(mamba|hyenadna|jamba)\b/i
+
 export const inferDenseActiveAndArch = (params: {
   readonly modelName: string
   readonly familyId: string | null
@@ -322,19 +340,53 @@ export const inferDenseActiveAndArch = (params: {
   readonly activeB: number | null
   readonly architectureType: ModelRelease['architecture_type']
 } => {
-  const { modelName, familyId, releaseDate, modalityClass, paramsTotalB, paramsActiveB, paramsNotes } = params
+  const { modelName, familyId, releaseDate, paramsTotalB, paramsActiveB, paramsNotes } = params
   const text = `${modelName} ${paramsNotes}`
+  const isExplicitDenseName = /\(dense\)|\bdense baseline\b/i.test(modelName)
   const isExplicitMoe =
-    (paramsTotalB !== null && paramsActiveB !== null && paramsActiveB < paramsTotalB * 0.99) || MOE_GUARD_RE.test(text)
+    !isExplicitDenseName &&
+    ((paramsTotalB !== null && paramsActiveB !== null && paramsActiveB < paramsTotalB * 0.99) ||
+      MOE_GUARD_RE.test(text))
   if (isExplicitMoe) {
     return { activeB: paramsActiveB, architectureType: 'moe' }
   }
+
+  const inferNonMoeArch = (): ModelRelease['architecture_type'] => {
+    if (EXPLICIT_SSM_RE.test(modelName)) return 'hybrid_ssm'
+    if (EXPLICIT_RL_POLICY_RE.test(modelName)) return 'rl_policy'
+    if (EXPLICIT_DIFFUSION_NAME_RE.test(modelName)) return 'diffusion'
+    if (
+      EXPLICIT_ENCODER_DECODER_RE.test(modelName) ||
+      familyId === 't5' ||
+      familyId === 'bart' ||
+      familyId === 'codet5'
+    ) {
+      return 'encoder_decoder'
+    }
+    if (EXPLICIT_ENCODER_ONLY_RE.test(modelName) || familyId === 'bert' || familyId === 'esm') return 'encoder_only'
+    if (
+      EXPLICIT_VISION_CNN_RE.test(modelName) ||
+      familyId === 'vit' ||
+      familyId === 'resnet' ||
+      familyId === 'retinanet' ||
+      familyId === 'resnext' ||
+      familyId === 'deeplab' ||
+      familyId === 'yolo' ||
+      familyId === 'mobilenet'
+    ) {
+      return 'vision_cnn'
+    }
+    return 'dense'
+  }
+
   if (paramsActiveB !== null) {
     const isDenseEqual = paramsTotalB !== null && Math.abs(paramsActiveB - paramsTotalB) <= 0.01
-    return { activeB: paramsActiveB, architectureType: isDenseEqual ? 'dense' : null }
+    return { activeB: paramsActiveB, architectureType: isDenseEqual ? inferNonMoeArch() : null }
   }
   if (paramsTotalB === null) {
-    if (modalityClass === 'diffusion_media') return { activeB: null, architectureType: 'diffusion' }
+    if (EXPLICIT_DIFFUSION_NAME_RE.test(modelName)) return { activeB: null, architectureType: 'diffusion' }
+    if (EXPLICIT_RL_POLICY_RE.test(modelName)) return { activeB: null, architectureType: 'rl_policy' }
+    if (EXPLICIT_VISION_CNN_RE.test(modelName)) return { activeB: null, architectureType: 'vision_cnn' }
     return { activeB: null, architectureType: null }
   }
 
@@ -342,25 +394,10 @@ export const inferDenseActiveAndArch = (params: {
   const isConfirmedDenseFamily = (familyId !== null && CONFIRMED_DENSE_FAMILIES.has(familyId)) || isLlamaDense
   const isPre2024Dense =
     releaseDate < '2024-01-01' &&
-    !/\b(gpt-4|gemini|grok|deepseek|mixtral|ernie|hunyuan|pangu|m6|wu dao|wudao|hyperclova)\b/i.test(modelName)
+    !/\b(gpt-4|gemini|grok|deepseek|mixtral|ernie|hunyuan|pangu|m6|wu dao|wudao|hyperclova|nllb)\b/i.test(modelName)
 
   if (isConfirmedDenseFamily || isPre2024Dense) {
-    const archType: ModelRelease['architecture_type'] =
-      modalityClass === 'diffusion_media'
-        ? 'diffusion'
-        : familyId === 'bert' || familyId === 'esm'
-          ? 'encoder_only'
-          : familyId === 't5' || familyId === 'bart' || familyId === 'codet5'
-            ? 'encoder_decoder'
-            : familyId === 'vit' ||
-                familyId === 'resnet' ||
-                familyId === 'retinanet' ||
-                familyId === 'resnext' ||
-                familyId === 'deeplab' ||
-                familyId === 'yolo'
-              ? 'vision_cnn'
-              : 'dense'
-    return { activeB: paramsTotalB, architectureType: archType }
+    return { activeB: paramsTotalB, architectureType: inferNonMoeArch() }
   }
   return { activeB: null, architectureType: null }
 }
@@ -859,7 +896,14 @@ export const createEpochModelsAdapter = (urls: EpochModelsUrls = {}): SyncAdapte
           const inferredParams = inferParamsFromModelName(`${modelName} ${canonicalModelId}`)
           const rawTotalB = paramsTotalRaw !== null ? roundPrecision(paramsTotalRaw / 1e9, 6) : null
           const rawActiveB = paramsActiveRaw !== null ? roundPrecision(paramsActiveRaw / 1e9, 6) : null
-          const resolvedTotalB = rawTotalB ?? existingParamsTotal ?? inferredParams.totalB
+          const isCrossNameAlias =
+            existing !== undefined &&
+            typeof existing.id === 'string' &&
+            existing.id !== `${orgId}/${sanitizeModelSlug(modelName)}`
+          const resolvedTotalB =
+            isCrossNameAlias && existingParamsTotal !== null
+              ? existingParamsTotal
+              : (rawTotalB ?? existingParamsTotal ?? inferredParams.totalB)
           const initialActiveB =
             rawActiveB ?? existingParamsActive ?? (rawTotalB === null ? inferredParams.activeB : null)
           const existingFamily = typeof existing?.family_id === 'string' ? existing.family_id : null
@@ -901,11 +945,6 @@ export const createEpochModelsAdapter = (urls: EpochModelsUrls = {}): SyncAdapte
             }
           }
 
-          const isCrossNameAlias =
-            existing !== undefined &&
-            typeof existing.id === 'string' &&
-            existing.id !== `${orgId}/${sanitizeModelSlug(modelName)}`
-
           const existingSummary = typeof existing?.summary === 'string' ? existing.summary : null
           const isExistingThinTemplate =
             existingSummary === null ||
@@ -939,11 +978,18 @@ export const createEpochModelsAdapter = (urls: EpochModelsUrls = {}): SyncAdapte
               typeof existing?.modality_class === 'string' &&
               (isCrossNameAlias ||
                 existing.modality_class === 'diffusion_media' ||
-                existing.modality_class === 'scientific_domain')
+                existing.modality_class === 'scientific_domain' ||
+                existing.modality_class === 'omni_multimodal')
                 ? (existing.modality_class as ModelRelease['modality_class'])
                 : modality_class,
-            input_modalities,
-            output_modalities,
+            input_modalities:
+              Array.isArray(existing?.input_modalities) && existing.input_modalities.length > 0
+                ? (existing.input_modalities as ModelRelease['input_modalities'])
+                : input_modalities,
+            output_modalities:
+              Array.isArray(existing?.output_modalities) && existing.output_modalities.length > 0
+                ? (existing.output_modalities as ModelRelease['output_modalities'])
+                : output_modalities,
             openness_level,
             license_spdx,
             architecture_type: resolvedArchType,
@@ -1017,16 +1063,8 @@ export const createEpochModelsAdapter = (urls: EpochModelsUrls = {}): SyncAdapte
           if (isFrontier) algoTags.push('epoch_frontier')
           if (isFoundation) algoTags.push('epoch_foundation')
 
-          let recordId = sanitizeSlug(`comp-epoch-${canonicalModelId.replace('/', '-')}`, 110)
-          let cSuffix = 2
-          while (usedComputeIds.has(recordId)) {
-            recordId = sanitizeSlug(`comp-epoch-${canonicalModelId.replace('/', '-')}-${cSuffix}`, 110)
-            cSuffix += 1
-          }
-          usedComputeIds.add(recordId)
-
-          computeRecords.push({
-            record_id: recordId,
+          const candidateCompute: TrainingComputeRecord = {
+            record_id: sanitizeSlug(`comp-epoch-${canonicalModelId.replace('/', '-')}`, 110),
             model_id: canonicalModelId,
             training_flops_low: bounds.low,
             training_flops_mid: bounds.mid,
@@ -1041,7 +1079,40 @@ export const createEpochModelsAdapter = (urls: EpochModelsUrls = {}): SyncAdapte
             estimation_method: mapEstimationMethod(merged['Training compute estimation method']),
             confidence: mapConfidence(merged.Confidence),
             source_id: isNotable ? notableSourceId : allSourceId
-          })
+          }
+
+          // Deduplicate when multiple Epoch rows alias to the same canonicalModelId (e.g. Base + Instruct twins)
+          const existingIdx = computeRecords.findIndex((r) => r.model_id === canonicalModelId)
+          const prev = existingIdx >= 0 ? computeRecords[existingIdx] : undefined
+          if (!prev) {
+            usedComputeIds.add(candidateCompute.record_id)
+            computeRecords.push(candidateCompute)
+          } else {
+            const richness = (r: TrainingComputeRecord): number =>
+              (r.training_tokens_trillions !== null ? 10 : 0) +
+              (r.training_flops_mid !== null ? 4 : 0) +
+              (r.hardware_type !== null ? 2 : 0) +
+              (r.training_power_mw !== null ? 1 : 0) +
+              (r.training_cost_usd_est !== null ? 1 : 0) +
+              (r.confidence === 'high' ? 2 : r.confidence === 'medium' ? 1 : 0)
+            const [primary, secondary] =
+              richness(candidateCompute) > richness(prev) ? [candidateCompute, prev] : [prev, candidateCompute]
+            computeRecords[existingIdx] = {
+              ...primary,
+              record_id: prev.record_id,
+              training_flops_low: primary.training_flops_low ?? secondary.training_flops_low,
+              training_flops_mid: primary.training_flops_mid ?? secondary.training_flops_mid,
+              training_flops_high: primary.training_flops_high ?? secondary.training_flops_high,
+              training_tokens_trillions: primary.training_tokens_trillions ?? secondary.training_tokens_trillions,
+              hardware_type: primary.hardware_type ?? secondary.hardware_type,
+              chip_count_est: primary.chip_count_est ?? secondary.chip_count_est,
+              training_power_mw: primary.training_power_mw ?? secondary.training_power_mw,
+              training_cost_usd_est: primary.training_cost_usd_est ?? secondary.training_cost_usd_est,
+              algo_efficiency_tags: Array.from(
+                new Set([...primary.algo_efficiency_tags, ...secondary.algo_efficiency_tags])
+              )
+            }
+          }
         }
       }
 

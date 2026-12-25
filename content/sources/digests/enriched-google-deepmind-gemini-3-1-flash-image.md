@@ -18,9 +18,9 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `google-deepmind/gemini-3.1-flash-image` | Nano Banana 2 (Gemini 3.1 Flash Image) | T2 | `2026-06-18` | `omni_multimodal` | `—` | `L0_closed_api` | `Proprietary` | — | 131k | — |
-| `google-deepmind/gemini-3.1-flash-image-preview` | Nano Banana 2 (Gemini 3.1 Flash Image Preview) | T2 | `2026-02-26` | `omni_multimodal` | `—` | `L0_closed_api` | `Proprietary` | — | 66k | — |
-| `google-deepmind/gemini-3.1-flash-lite-image` | Nano Banana 2 Lite (Gemini 3.1 Flash Lite Image) | T2 | `2026-06-30` | `omni_multimodal` | `—` | `L0_closed_api` | `Proprietary` | — | 66k | — |
+| `google-deepmind/gemini-3.1-flash-image` | Nano Banana 2 (Gemini 3.1 Flash Image) | T2 | `2026-06-18` | `omni_multimodal` | `diffusion` | `L0_closed_api` | `Proprietary` | — | 131k | — |
+| `google-deepmind/gemini-3.1-flash-image-preview` | Nano Banana 2 (Gemini 3.1 Flash Image Preview) | T2 | `2026-02-26` | `omni_multimodal` | `diffusion` | `L0_closed_api` | `Proprietary` | — | 66k | — |
+| `google-deepmind/gemini-3.1-flash-lite-image` | Nano Banana 2 Lite (Gemini 3.1 Flash Lite Image) | T2 | `2026-06-30` | `omni_multimodal` | `diffusion` | `L0_closed_api` | `Proprietary` | — | 66k | — |
 
 ## Grounded Factual Overview
 

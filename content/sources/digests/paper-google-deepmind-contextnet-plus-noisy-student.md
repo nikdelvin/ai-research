@@ -18,7 +18,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `google-deepmind/contextnet-plus-noisy-student` | ContextNet + Noisy Student | T2 | `2020-01-19` | `diffusion_media` | `diffusion` | `L0_closed_api` | `Proprietary` | — | — | — |
+| `google-deepmind/contextnet-plus-noisy-student` | ContextNet + Noisy Student | T2 | `2020-01-19` | `diffusion_media` | `encoder_only` | `L0_closed_api` | `Proprietary` | — | — | — |
 
 ## Grounded Factual Overview
 

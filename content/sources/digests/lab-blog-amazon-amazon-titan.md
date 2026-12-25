@@ -18,7 +18,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `amazon/amazon-titan` | Amazon Titan | T2 | `2023-09-28` | `llm_text` | `dense` | `L0_closed_api` | `Proprietary` | 200B | 8k | — |
+| `amazon/amazon-titan` | Amazon Titan | T2 | `2023-09-28` | `omni_multimodal` | `dense` | `L0_closed_api` | `Proprietary` | 200B | 8k | — |
 
 ## Grounded Factual Overview
 

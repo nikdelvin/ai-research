@@ -19,7 +19,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `openai/openai-five` | OpenAI Five | T2 | `2019-12-13` | `scientific_domain` | `dense` | `L0_closed_api` | `Proprietary` | 0.159B | — | — |
+| `openai/openai-five` | OpenAI Five | T2 | `2019-12-13` | `scientific_domain` | `rl_policy` | `L0_closed_api` | `Proprietary` | 0.159B | — | — |
 
 ## Grounded Factual Overview
 

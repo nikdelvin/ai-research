@@ -18,7 +18,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `shanghai-ai-lab/internlm-7b` | internlm-7b | T2 | `2023-07-05` | `llm_text` | `dense` | `L2_open_weights_permissive` | `Open-Weights` | 7B | 2k | 83.5 |
+| `shanghai-ai-lab/internlm-7b` | internlm-7b | T2 | `2023-07-05` | `llm_text` | `dense` | `L1_open_weights_restricted` | `InternLM-License` | 7B | 2k | 83.5 |
 
 ## Grounded Factual Overview
 

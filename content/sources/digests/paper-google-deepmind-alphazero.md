@@ -18,7 +18,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `google-deepmind/alphazero` | AlphaZero | T2 | `2017-12-05` | `scientific_domain` | `—` | `L0_closed_api` | `Proprietary` | — | — | — |
+| `google-deepmind/alphazero` | AlphaZero | T2 | `2017-12-05` | `scientific_domain` | `rl_policy` | `L0_closed_api` | `Proprietary` | — | — | — |
 
 ## Grounded Factual Overview
 

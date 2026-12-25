@@ -18,7 +18,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `other-academic/edsr` | EDSR | T2 | `2017-06-10` | `diffusion_media` | `diffusion` | `L0_closed_api` | `Proprietary` | — | — | — |
+| `other-academic/edsr` | EDSR | T2 | `2017-06-10` | `diffusion_media` | `vision_cnn` | `L0_closed_api` | `Proprietary` | — | — | — |
 
 ## Grounded Factual Overview
 

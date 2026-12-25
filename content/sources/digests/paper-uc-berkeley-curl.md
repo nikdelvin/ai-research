@@ -19,7 +19,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `uc-berkeley/curl` | CURL | T2 | `2020-04-08` | `scientific_domain` | `dense` | `L2_open_weights_permissive` | `Open-Weights-Unrestricted` | 0.000907264B | — | — |
+| `uc-berkeley/curl` | CURL | T2 | `2020-04-08` | `scientific_domain` | `rl_policy` | `L2_open_weights_permissive` | `Open-Weights-Unrestricted` | 0.000907264B | — | — |
 
 ## Grounded Factual Overview
 

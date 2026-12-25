@@ -26,7 +26,7 @@
 
 ## Empirical Evaluation Highlights
 
-- **DeepSeek-V3 (671B / 37B Active)** (`deepseek/deepseek-v3`): `bench/openbookqa`: **95.4** (2026-04-30) · `bench/gsm8k`: **94.0** (2026-04-30) · `bench/arc-challenge`: **93.7** (2024-12-26) · `bench/math`: **91.2** (2026-12-25) · `bench/mbpp`: **89.4** (2025-03-22) · `bench/mmlu`: **87.2** (2026-04-30) · `bench/humaneval`: **85.4** (2025-03-20) · `bench/hellaswag`: **85.2** (2024-12-26)
+- **DeepSeek-V3 (671B / 37B Active)** (`deepseek/deepseek-v3`): `bench/openbookqa`: **95.4** (2026-04-30) · `bench/gsm8k`: **94.0** (2026-04-30) · `bench/arc-challenge`: **93.7** (2024-12-26) · `bench/math`: **91.2** (2026-04-30) · `bench/mbpp`: **89.4** (2025-03-22) · `bench/mmlu`: **87.2** (2026-04-30) · `bench/humaneval`: **85.4** (2025-03-20) · `bench/hellaswag`: **85.2** (2024-12-26)
 
 ## Training Compute & Token Budgets
 

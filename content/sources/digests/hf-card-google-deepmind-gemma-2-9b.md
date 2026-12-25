@@ -26,4 +26,4 @@
 
 ## Empirical Evaluation Highlights
 
-- **Gemma 2 9B** (`google-deepmind/gemma-2-9b`): `bench/openbookqa`: **91.0** (2026-04-30) · `bench/gsm8k`: **84.9** (2024-06-24) · `bench/ifeval`: **74.4** (2026-03-19) · `bench/math`: **72.4** (2026-12-25) · `bench/mmlu`: **72.1** (2026-04-30) · `bench/piqa`: **67.4** (2024-06-24) · `bench/legalbench`: **63.9** (2026-12-25) · `bench/medqa`: **63.0** (2026-12-25)
+- **Gemma 2 9B** (`google-deepmind/gemma-2-9b`): `bench/openbookqa`: **91.0** (2026-04-30) · `bench/gsm8k`: **84.9** (2024-06-24) · `bench/ifeval`: **74.4** (2026-03-19) · `bench/math`: **72.4** (2026-04-30) · `bench/mmlu`: **72.1** (2026-04-30) · `bench/piqa`: **67.4** (2024-06-24) · `bench/legalbench`: **63.9** (2026-12-25) · `bench/medqa`: **63.0** (2026-12-25)

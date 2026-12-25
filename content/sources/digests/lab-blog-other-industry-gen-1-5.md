@@ -18,7 +18,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `other-industry/gen-1.5` | GEN-1.5 | T2 | `2026-08-19` | `robotics_vla` | `—` | `L0_closed_api` | `Proprietary` | — | — | — |
+| `other-industry/gen-1.5` | GEN-1.5 | T2 | `2026-08-19` | `robotics_vla` | `diffusion` | `L0_closed_api` | `Proprietary` | — | — | — |
 
 ## Grounded Factual Overview
 

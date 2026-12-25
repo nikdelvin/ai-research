@@ -642,6 +642,30 @@ export const createPaperEvalsAdapter = (options: PaperEvalsAdapterOptions = {}):
       }
 
       const computeRecords: TrainingComputeRecord[] = []
+      // Curated primary-paper disclosed compute for Tier-1 L4 anchor models omitted from Epoch CSV
+      if (enableOpenCardTokenMining && modelsById.has('allenai/olmo-7b') && sourcesById.has('src-arxiv-2402-00838')) {
+        ctx.prisma.recordIdentified(1)
+        ctx.prisma.recordScreened(1)
+        existingNonSelfTokenModels.add('allenai/olmo-7b')
+        computeRecords.push({
+          record_id: 'comp-paper-allenai-olmo-7b',
+          model_id: 'allenai/olmo-7b',
+          training_flops_low: 1.0e23,
+          training_flops_mid: 1.03e23,
+          training_flops_high: 1.06e23,
+          training_tokens_trillions: 2.46,
+          hardware_type: 'AMD MI250X / NVIDIA A100',
+          chip_count_est: null,
+          training_power_mw: null,
+          training_cost_usd_est: null,
+          algo_efficiency_tags: ['open_science_l4_paper_disclosed', 'dolma_2.46t'],
+          energy_joules_per_task_est: null,
+          estimation_method: 'disclosed_exact',
+          confidence: 'high',
+          source_id: 'src-arxiv-2402-00838'
+        })
+        ctx.prisma.recordIncluded(1)
+      }
       if (enableOpenCardTokenMining) {
         for (const [modelId, model] of Array.from(modelsById.entries()).sort((a, b) => a[0].localeCompare(b[0]))) {
           if (!LLM_MODALITIES.has(String(model.modality_class ?? ''))) continue

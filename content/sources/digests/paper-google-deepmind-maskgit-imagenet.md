@@ -18,7 +18,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `google-deepmind/maskgit-imagenet` | MaskGIT (ImageNet) | T2 | `2022-02-08` | `diffusion_media` | `diffusion` | `L0_closed_api` | `Proprietary` | 0.227B | — | — |
+| `google-deepmind/maskgit-imagenet` | MaskGIT (ImageNet) | T2 | `2022-02-08` | `diffusion_media` | `encoder_only` | `L0_closed_api` | `Proprietary` | 0.227B | — | — |
 
 ## Grounded Factual Overview
 

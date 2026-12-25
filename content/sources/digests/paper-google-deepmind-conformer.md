@@ -18,7 +18,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `google-deepmind/conformer` | Conformer | T2 | `2020-05-16` | `diffusion_media` | `diffusion` | `L0_closed_api` | `Proprietary` | 0.1188B | — | — |
+| `google-deepmind/conformer` | Conformer | T2 | `2020-05-16` | `diffusion_media` | `encoder_only` | `L0_closed_api` | `Proprietary` | 0.1188B | — | — |
 
 ## Grounded Factual Overview
 

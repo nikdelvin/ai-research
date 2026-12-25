@@ -18,7 +18,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `nvidia/stylegan2` | StyleGAN2 | T2 | `2019-12-03` | `diffusion_media` | `diffusion` | `L1_open_weights_restricted` | `Open-Weights-Restricted` | 0.03B | — | — |
+| `nvidia/stylegan2` | StyleGAN2 | T2 | `2019-12-03` | `diffusion_media` | `vision_cnn` | `L1_open_weights_restricted` | `Open-Weights-Restricted` | 0.03B | — | — |
 
 ## Grounded Factual Overview
 

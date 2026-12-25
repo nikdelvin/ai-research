@@ -19,8 +19,8 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `google-deepmind/alphago-master` | AlphaGo Master | T2 | `2017-10-19` | `scientific_domain` | `—` | `L0_closed_api` | `Proprietary` | — | — | — |
-| `google-deepmind/alphago-zero` | AlphaGo Zero | T2 | `2017-10-18` | `scientific_domain` | `dense` | `L0_closed_api` | `Proprietary` | 0.0464002B | — | — |
+| `google-deepmind/alphago-master` | AlphaGo Master | T2 | `2017-10-19` | `scientific_domain` | `rl_policy` | `L0_closed_api` | `Proprietary` | — | — | — |
+| `google-deepmind/alphago-zero` | AlphaGo Zero | T2 | `2017-10-18` | `scientific_domain` | `rl_policy` | `L0_closed_api` | `Proprietary` | 0.0464002B | — | — |
 
 ## Grounded Factual Overview
 

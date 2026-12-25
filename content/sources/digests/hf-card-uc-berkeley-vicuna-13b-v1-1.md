@@ -18,7 +18,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `uc-berkeley/vicuna-13b-v1.1` | vicuna-13b-v1.1 | T2 | `2023-04-12` | `llm_text` | `dense` | `L2_open_weights_permissive` | `Open-Weights` | 13B | 2k | 74.7 |
+| `uc-berkeley/vicuna-13b-v1.1` | vicuna-13b-v1.1 | T2 | `2023-04-12` | `llm_text` | `dense` | `L1_open_weights_restricted` | `Llama-1-Non-Commercial` | 13B | 2k | 74.7 |
 
 ## Grounded Factual Overview
 

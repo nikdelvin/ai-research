@@ -18,7 +18,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `tu-munich/prott5-xl-u50` | ProtT5-XL-U50 | T2 | `2021-05-04` | `scientific_domain` | `dense` | `L1_open_weights_restricted` | `Non-Commercial-Research` | 3B | — | — |
+| `tu-munich/prott5-xl-u50` | ProtT5-XL-U50 | T2 | `2021-05-04` | `scientific_domain` | `encoder_decoder` | `L1_open_weights_restricted` | `Non-Commercial-Research` | 3B | — | — |
 
 ## Grounded Factual Overview
 

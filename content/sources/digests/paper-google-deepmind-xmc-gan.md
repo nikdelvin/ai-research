@@ -18,7 +18,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `google-deepmind/xmc-gan` | XMC-GAN | T2 | `2022-04-14` | `diffusion_media` | `diffusion` | `L0_closed_api` | `Proprietary` | — | — | — |
+| `google-deepmind/xmc-gan` | XMC-GAN | T2 | `2022-04-14` | `diffusion_media` | `vision_cnn` | `L0_closed_api` | `Proprietary` | — | — | — |
 
 ## Grounded Factual Overview
 

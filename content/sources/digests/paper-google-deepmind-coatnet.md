@@ -19,7 +19,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `google-deepmind/coatnet` | CoAtNet | T2 | `2021-06-09` | `scientific_domain` | `dense` | `L0_closed_api` | `Proprietary` | 2.44B | — | — |
+| `google-deepmind/coatnet` | CoAtNet | T2 | `2021-06-09` | `scientific_domain` | `vision_cnn` | `L0_closed_api` | `Proprietary` | 2.44B | — | — |
 
 ## Grounded Factual Overview
 

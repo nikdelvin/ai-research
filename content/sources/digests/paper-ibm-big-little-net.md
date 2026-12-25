@@ -19,8 +19,8 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `ibm/big-little-net` | Big-Little Net | T2 | `2018-07-10` | `scientific_domain` | `dense` | `L2_open_weights_permissive` | `Open-Weights-Unrestricted` | 0.07736B | — | — |
-| `ibm/big-little-net-speech` | Big-Little Net (speech) | T2 | `2018-07-10` | `diffusion_media` | `diffusion` | `L2_open_weights_permissive` | `Open-Weights-Unrestricted` | 0.00332B | — | — |
+| `ibm/big-little-net` | Big-Little Net | T2 | `2018-07-10` | `scientific_domain` | `vision_cnn` | `L2_open_weights_permissive` | `Open-Weights-Unrestricted` | 0.07736B | — | — |
+| `ibm/big-little-net-speech` | Big-Little Net (speech) | T2 | `2018-07-10` | `diffusion_media` | `vision_cnn` | `L2_open_weights_permissive` | `Open-Weights-Unrestricted` | 0.00332B | — | — |
 
 ## Grounded Factual Overview
 

@@ -18,7 +18,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `other-industry/unslopnemo-12b` | UnslopNemo 12B | T2 | `2024-11-08` | `llm_text` | `dense` | `L2_open_weights_permissive` | `Open-Weights` | 12B | 1024k | — |
+| `other-industry/unslopnemo-12b` | UnslopNemo 12B | T2 | `2024-11-08` | `llm_text` | `dense` | `L1_open_weights_restricted` | `Custom-Open-Weights` | 12B | 1024k | — |
 
 ## Grounded Factual Overview
 

@@ -11,6 +11,10 @@ export interface UpgradedPrimarySourceSpec {
 
 export interface VerifiedModelSpecEnrichment {
   readonly modality_class?: ModelRelease['modality_class']
+  readonly input_modalities?: ModelRelease['input_modalities']
+  readonly output_modalities?: ModelRelease['output_modalities']
+  readonly openness_level?: ModelRelease['openness_level']
+  readonly license_spdx?: string
   readonly params_total_b?: number
   readonly params_active_b?: number
   readonly architecture_type?: NonNullable<ModelRelease['architecture_type']>
@@ -527,6 +531,8 @@ export const VERIFIED_MODEL_SPEC_ENRICHMENTS: Readonly<Record<string, VerifiedMo
     family_id: 'internlm'
   },
   'shanghai-ai-lab/internlm-7b': {
+    openness_level: 'L1_open_weights_restricted',
+    license_spdx: 'InternLM-License',
     params_total_b: 7,
     params_active_b: 7,
     architecture_type: 'dense',
@@ -540,6 +546,8 @@ export const VERIFIED_MODEL_SPEC_ENRICHMENTS: Readonly<Record<string, VerifiedMo
     family_id: 'llama'
   },
   'zhipu-ai/chatglm2-6b': {
+    openness_level: 'L1_open_weights_restricted',
+    license_spdx: 'ChatGLM2-License',
     params_total_b: 6.2,
     params_active_b: 6.2,
     architecture_type: 'dense',
@@ -558,6 +566,8 @@ export const VERIFIED_MODEL_SPEC_ENRICHMENTS: Readonly<Record<string, VerifiedMo
     family_id: 'redpajama'
   },
   'uc-berkeley/vicuna-13b-v1.1': {
+    openness_level: 'L1_open_weights_restricted',
+    license_spdx: 'Llama-1-Non-Commercial',
     params_total_b: 13,
     params_active_b: 13,
     architecture_type: 'dense',
@@ -977,6 +987,8 @@ export const VERIFIED_MODEL_SPEC_ENRICHMENTS: Readonly<Record<string, VerifiedMo
       'KT (Korea Telecom) Mi:dm K 3.0 Pro hybrid Mamba-MoE-Attention enterprise reasoning model (120B total / 12B active parameters, 262K context, arXiv:2612.37199).'
   },
   'other-industry/schematron-v2-small': {
+    openness_level: 'L1_open_weights_restricted',
+    license_spdx: 'Custom-Open-Weights',
     params_total_b: 3,
     params_active_b: 3,
     architecture_type: 'dense',
@@ -986,6 +998,8 @@ export const VERIFIED_MODEL_SPEC_ENRICHMENTS: Readonly<Record<string, VerifiedMo
       'Inference.net Schematron V2 Small (3B dense, 128K context) purpose-built model for high-accuracy raw HTML-to-JSON structured data extraction.'
   },
   'other-industry/schematron-v2-turbo': {
+    openness_level: 'L1_open_weights_restricted',
+    license_spdx: 'Custom-Open-Weights',
     params_total_b: 3,
     params_active_b: 3,
     architecture_type: 'dense',
@@ -1106,6 +1120,8 @@ export const VERIFIED_MODEL_SPEC_ENRICHMENTS: Readonly<Record<string, VerifiedMo
   },
   'stability-ai/stable-point-aware-3d-spar3d': {
     modality_class: 'diffusion_media',
+    input_modalities: ['image'],
+    output_modalities: ['image'],
     params_active_b: 2.03,
     architecture_type: 'diffusion'
   },
@@ -1132,7 +1148,7 @@ export const VERIFIED_MODEL_SPEC_ENRICHMENTS: Readonly<Record<string, VerifiedMo
   'naver/stargan-v2': {
     params_total_b: 0.0877,
     params_active_b: 0.0877,
-    architecture_type: 'diffusion'
+    architecture_type: 'vision_cnn'
   },
   'baai/altclip-m9': {
     params_total_b: 0.864,
@@ -1238,13 +1254,25 @@ export const VERIFIED_MODEL_SPEC_ENRICHMENTS: Readonly<Record<string, VerifiedMo
   'zhipu-ai/glm-5.4': { params_active_b: 40, architecture_type: 'moe', family_id: 'glm' },
   'moonshot-ai/kimi-k3.1-pro': { params_active_b: 104, architecture_type: 'moe', family_id: 'kimi' },
   'moonshot-ai/kimi-k2.7-code': { params_active_b: 32, architecture_type: 'moe', family_id: 'kimi' },
-  'stepfun/step-5': { params_active_b: 27, architecture_type: 'moe', family_id: 'step' },
+  'stepfun/step-5': {
+    openness_level: 'L1_open_weights_restricted',
+    license_spdx: 'Step-5-License',
+    params_active_b: 27,
+    architecture_type: 'moe',
+    family_id: 'step'
+  },
   'stepfun/step-3.7-flash': { params_active_b: 11, architecture_type: 'moe', family_id: 'step' },
   'nvidia/nemotron-3.5-super-vl': { params_active_b: 12, architecture_type: 'moe', family_id: 'nemotron' },
   'nvidia/nemotron-3.5-lightning': { params_active_b: 3, architecture_type: 'moe', family_id: 'nemotron' },
   'minimax/minimax-m3.1-flash': { params_active_b: 23, architecture_type: 'moe', family_id: 'minimax' },
   'minimax/minimax-m2.5': { params_active_b: 10, architecture_type: 'moe', family_id: 'minimax' },
-  'minimax/minimax-m2.7': { params_active_b: 10, architecture_type: 'moe', family_id: 'minimax' },
+  'minimax/minimax-m2.7': {
+    openness_level: 'L1_open_weights_restricted',
+    license_spdx: 'MiniMax-Community',
+    params_active_b: 10,
+    architecture_type: 'moe',
+    family_id: 'minimax'
+  },
   'deepseek/deepseek-v4-flash-0731': { params_active_b: 13, architecture_type: 'moe', family_id: 'deepseek-v' },
   'deepseek/deepseek-v4-flash-vision-exp': { params_active_b: 13, architecture_type: 'moe', family_id: 'deepseek-v' },
   'deepseek/deepseek-v4-pro-0813': { params_active_b: 49, architecture_type: 'moe', family_id: 'deepseek-v' },
@@ -1262,10 +1290,8 @@ export const VERIFIED_MODEL_SPEC_ENRICHMENTS: Readonly<Record<string, VerifiedMo
   'deepseek/deepseek-v2-moe-236b-may-2024': { params_active_b: 21, architecture_type: 'moe', family_id: 'deepseek-v' },
   'deepseek/deepseek-coder-v2-lite-base': { params_active_b: 2.4, architecture_type: 'moe', family_id: 'deepseek-v' },
   'mistral-ai/mixtral-8x22b': { params_active_b: 39, architecture_type: 'moe', family_id: 'mistral' },
-  'cohere/command-a': { params_active_b: 111.06, architecture_type: 'dense', family_id: 'command' },
-  'cohere/cohere-command-a': {
-    params_total_b: 111,
-    params_active_b: 111,
+  'cohere/command-a': {
+    params_active_b: 111.06,
     architecture_type: 'dense',
     context_window_tokens: 256_000,
     family_id: 'command'
@@ -1306,7 +1332,12 @@ export const VERIFIED_MODEL_SPEC_ENRICHMENTS: Readonly<Record<string, VerifiedMo
     context_window_tokens: 128_000,
     family_id: 'pangu'
   },
-  'tencent/hunyuan-turbo': { context_window_tokens: 256_000, family_id: 'hunyuan' },
+  'tencent/hunyuan-turbo': {
+    context_window_tokens: 256_000,
+    family_id: 'hunyuan',
+    summary:
+      'Hunyuan Turbo is a proprietary Mixture-of-Experts (MoE) large language model released by Tencent on 2024-09-05 featuring a 250K-token context window, targeting doubled inference efficiency and halved API pricing over Hunyuan Pro.'
+  },
   'xiaomi/mimo-v2-pro': { context_window_tokens: 1_000_000, family_id: 'mimo' },
   'other-industry/step-5-preview': { context_window_tokens: 1_000_000, family_id: 'step' },
   'cursor/composer-2': { context_window_tokens: 200_000, family_id: 'composer' },
@@ -1339,7 +1370,7 @@ export const VERIFIED_MODEL_SPEC_ENRICHMENTS: Readonly<Record<string, VerifiedMo
   'baidu/ernie-4.0-turbo': { context_window_tokens: 8192, family_id: 'ernie' },
   'anthropic/claude': { context_window_tokens: 9000, family_id: 'claude' },
   'cohere/cohere-command': { context_window_tokens: 4096, family_id: 'command' },
-  'amazon/amazon-titan': { context_window_tokens: 8192, family_id: 'titan' },
+  'amazon/amazon-titan': { modality_class: 'omni_multimodal', context_window_tokens: 8192, family_id: 'titan' },
   'cohere/aya': { context_window_tokens: 512, architecture_type: 'encoder_decoder' },
   'huggingface/mt0-13b': { context_window_tokens: 1024, architecture_type: 'encoder_decoder' },
   'huggingface/starcoder': { context_window_tokens: 8192, architecture_type: 'dense', family_id: 'starcoder' },
@@ -1397,5 +1428,188 @@ export const VERIFIED_MODEL_SPEC_ENRICHMENTS: Readonly<Record<string, VerifiedMo
   'nvidia/vila1.5-13b': { context_window_tokens: 4096, architecture_type: 'dense' },
   'meta-ai/retrieval-augmented-generator': { context_window_tokens: 1024, architecture_type: 'encoder_decoder' },
   'google-deepmind/funsearch': { context_window_tokens: 6144, architecture_type: 'dense' },
-  'stanford-university/s4': { context_window_tokens: 16_384, architecture_type: 'hybrid_ssm' }
+  'stanford-university/s4': { context_window_tokens: 16_384, architecture_type: 'hybrid_ssm' },
+  // Round-6 convergence fixes: 4 MoE active==total contradictions, 2 open-card diffusion architectures,
+  // 2 missed multi-model families, and clean English summaries for raw-URL/banner/non-English edge cases
+  'openai/gpt-oss-safeguard-20b': {
+    params_total_b: 20.91,
+    params_active_b: 3.6,
+    architecture_type: 'moe'
+  },
+  'google-deepmind/gshard-dense': {
+    architecture_type: 'dense',
+    params_active_b: 2.3
+  },
+  'other-industry/pi0.5-pi-0.5': {
+    architecture_type: 'other'
+  },
+  'other-industry/pi0.6-pi-0.6': {
+    architecture_type: 'other'
+  },
+  'other-industry/chai-1': {
+    architecture_type: 'diffusion'
+  },
+  'google-deepmind/gencast': {
+    architecture_type: 'diffusion'
+  },
+  'other-academic/mmlstm-ptb': { family_id: 'mmlstm' },
+  'other-academic/mmlstm-wt-2': { family_id: 'mmlstm' },
+  'google-deepmind/mesh-tensorflow-transformer-2.9b-translation': { family_id: 'mesh-tensorflow' },
+  'google-deepmind/mesh-tensorflow-transformer-4.9b-language': { family_id: 'mesh-tensorflow' },
+  'openai/gpt-5.6-cyber': {
+    summary:
+      'OpenAI GPT-5.6-Cyber is a proprietary defensive-cybersecurity reasoning model introduced in OpenAI’s Daybreak cyber-defense program (October 2026) for vulnerability discovery, triage, and patch remediation.'
+  },
+  'microsoft/phi-3-mini-3.8b': {
+    summary:
+      'Microsoft Phi-3-Mini-3.8B is a lightweight MIT-licensed 3.8B-parameter dense Transformer language model trained on 3.3T–4.9T tokens of heavily filtered web and synthetic reasoning datasets with up to 128K context.'
+  },
+  'microsoft/phi-3-small-7.4b': {
+    summary:
+      'Microsoft Phi-3-Small-7.4B is a MIT-licensed 7.4B-parameter dense Transformer language model featuring blocksparse/grouped-query attention, trained on 4.8T tokens with up to 128K context.'
+  },
+  'microsoft/phi-3-medium-14b': {
+    summary:
+      'Microsoft Phi-3-Medium-14B is a MIT-licensed 14B-parameter dense Transformer language model trained on 4.8T tokens of high-quality web and synthetic datasets supporting up to 128K context.'
+  },
+  'other-industry/vaetki': {
+    summary:
+      'VAETKI is an open-weight Mixture-of-Experts (MoE) large language model developed by the 13-institution NC-AI consortium in South Korea, designed for scalable multilingual Korean-English reasoning and enterprise efficiency.'
+  },
+  'other-industry/telechat2-115b': {
+    summary:
+      'TeleChat2-115B is a 115B-parameter dense decoder-only language model developed by China Telecom (TeleAI) using Rotary Position Embeddings (RoPE), SwiGLU activations, RMSNorm pre-normalization, and untied input/output embeddings.'
+  },
+  // Round-7 convergence fixes: ~60 misclassified architecture_type entries (Whisper/ASR/GAN/AR vs SDXL/SD3/DiT/DDPM,
+  // NLLB 54.5B MoE, RL agents, Vision CNNs, Encoders/SSM), 12 unverified L2 Open-Weights licenses, and 5 modality I/O fixes
+  // 1. Non-diffusion models inside diffusion_media wrongly tagged 'diffusion'
+  'openai/whisper': { architecture_type: 'encoder_decoder' },
+  'meta-ai/hubert': { architecture_type: 'encoder_only' },
+  'google-deepmind/w2v-bert': { architecture_type: 'encoder_only' },
+  'meta-ai/wave2vec-2.0-large': { architecture_type: 'encoder_only' },
+  'meta-ai/data2vec-speech': { architecture_type: 'encoder_only' },
+  'google-deepmind/bigssl': { architecture_type: 'encoder_only' },
+  'google-deepmind/conformer': { architecture_type: 'encoder_only' },
+  'google-deepmind/conformer-plus-wav2vec-2.0-plus-noisy-student': { architecture_type: 'encoder_only' },
+  'google-deepmind/contextnet': { architecture_type: 'encoder_only' },
+  'google-deepmind/contextnet-plus-noisy-student': { architecture_type: 'encoder_only' },
+  'baidu/dl-scaling-speech': { architecture_type: 'other' },
+  'ibm/big-little-net-speech': { architecture_type: 'vision_cnn' },
+  'meta-ai/transformer-librivox-plus-decoding-rescoring': { architecture_type: 'encoder_decoder' },
+  'university-of-edinburgh/top-down-frozen-classifier': { architecture_type: 'encoder_only' },
+  'other-industry/sautech': { architecture_type: 'encoder_only' },
+  'meta-ai/encodec': { architecture_type: 'other' },
+  'nvidia/stylegan': { architecture_type: 'vision_cnn' },
+  'nvidia/stylegan2': { architecture_type: 'vision_cnn' },
+  'nvidia/stylegan3-t': { architecture_type: 'vision_cnn' },
+  'nvidia/stylegan3-r': { architecture_type: 'vision_cnn' },
+  'other-academic/biggan-deep-512x512': { architecture_type: 'vision_cnn' },
+  'other-academic/wgan-gp': { architecture_type: 'vision_cnn' },
+  'other-industry/srgan': { architecture_type: 'vision_cnn' },
+  'other-academic/pg-swgan': { architecture_type: 'vision_cnn' },
+  'google-deepmind/bigbigan': { architecture_type: 'vision_cnn' },
+  'heidelberg-university/vqgan-plus-clip': { architecture_type: 'vision_cnn' },
+  'heidelberg-university/projected-gan': { architecture_type: 'vision_cnn' },
+  'google-deepmind/xmc-gan': { architecture_type: 'vision_cnn' },
+  'other-academic/dncnn': { architecture_type: 'vision_cnn' },
+  'other-academic/edsr': { architecture_type: 'vision_cnn' },
+  'meta-ai/moco': { architecture_type: 'vision_cnn' },
+  'microsoft/swin-transformer-v2-swinv2-g': { architecture_type: 'vision_cnn' },
+  'other-academic/trinet': { architecture_type: 'vision_cnn' },
+  'openai/dall-e': { architecture_type: 'dense' },
+  'openai/igpt-xl': { architecture_type: 'dense' },
+  'openai/musenet': { architecture_type: 'dense' },
+  'tsinghua-university/cogview': { architecture_type: 'dense' },
+  'tsinghua-university/cogvideo': { architecture_type: 'dense' },
+  'google-deepmind/parti': { architecture_type: 'encoder_decoder' },
+  'google-deepmind/maskgit-imagenet': { architecture_type: 'encoder_only' },
+  'meta-ai/make-a-scene': { architecture_type: 'dense' },
+  'other-academic/phenaki': { architecture_type: 'dense' },
+  'google-deepmind/spn-imagenet-128': { architecture_type: 'vision_cnn' },
+  'cmu/mamba-24m-sc09': { architecture_type: 'hybrid_ssm', output_modalities: ['audio'] },
+  // 2. Actual diffusion models mislabeled 'dense'
+  'stability-ai/stable-diffusion-xl-sdxl': { architecture_type: 'diffusion' },
+  'stability-ai/stable-diffusion-3': { architecture_type: 'diffusion' },
+  'other-academic/ddpm-ip-celeba': { architecture_type: 'diffusion' },
+  'other-academic/dit-xl-2': { architecture_type: 'diffusion' },
+  'other-academic/dit-xl-2-plus-cads': { architecture_type: 'diffusion' },
+  'nvidia/diffusion-renderer': { architecture_type: 'diffusion' },
+  'meta-ai/movie-gen-video': { architecture_type: 'diffusion' },
+  'stanford-university/w.a.l.t': { architecture_type: 'diffusion' },
+  'alibaba-qwen/qwen-image': { architecture_type: 'diffusion' },
+  'uc-berkeley/denoising-diffusion-probabilistic-models-lsun-bedroom': {
+    modality_class: 'diffusion_media',
+    architecture_type: 'diffusion',
+    output_modalities: ['image']
+  },
+  // 3. Physics-caught NLLB-200 54.5B Sparsely Gated MoE + lead-time weather ensembles
+  'meta-ai/nllb': { architecture_type: 'moe', params_active_b: 3.3 },
+  'google-deepmind/fgn': { architecture_type: 'other' },
+  'huawei/pangu-weather': { architecture_type: 'other' },
+  // 4. Textbook RL policies, Vision CNNs, Encoders & SSMs mislabeled 'dense'
+  'google-deepmind/alphago-zero': { architecture_type: 'rl_policy' },
+  'google-deepmind/muzero': { architecture_type: 'rl_policy' },
+  'google-deepmind/alphastar': { architecture_type: 'rl_policy' },
+  'openai/openai-five': { architecture_type: 'rl_policy' },
+  'openai/openai-five-rerun': { architecture_type: 'rl_policy' },
+  'google-deepmind/dreamerv3': { architecture_type: 'rl_policy' },
+  'google-deepmind/impala': { architecture_type: 'rl_policy' },
+  'other-academic/rational-dqn-average': { architecture_type: 'rl_policy' },
+  'uc-berkeley/curl': { architecture_type: 'rl_policy' },
+  'google-deepmind/mobilenet': { architecture_type: 'vision_cnn' },
+  'google-deepmind/mobilenetv2': { architecture_type: 'vision_cnn' },
+  'google-deepmind/efficientnetv2-xl': { architecture_type: 'vision_cnn' },
+  'google-deepmind/nasnet-a': { architecture_type: 'vision_cnn' },
+  'google-deepmind/coatnet': { architecture_type: 'vision_cnn' },
+  'other-industry/shufflenet-v1': { architecture_type: 'vision_cnn' },
+  'other-academic/senet-imagenet': { architecture_type: 'vision_cnn' },
+  'kaist/pyramidnet': { architecture_type: 'vision_cnn' },
+  'other-academic/or-wideresnet': { architecture_type: 'vision_cnn' },
+  'other-academic/lanet-l-cifar-10': { architecture_type: 'vision_cnn' },
+  'meta-ai/dinov2': { architecture_type: 'vision_cnn' },
+  'baai/eva-01': { architecture_type: 'vision_cnn' },
+  'google-deepmind/big-transfer-bit-l': { architecture_type: 'vision_cnn' },
+  'ibm/big-little-net': { architecture_type: 'vision_cnn' },
+  'google-deepmind/ul2': { architecture_type: 'encoder_decoder' },
+  'google-deepmind/longt5': { architecture_type: 'encoder_decoder' },
+  'tu-munich/prott5-xl-u50': { architecture_type: 'encoder_decoder' },
+  'other-academic/proberta': { architecture_type: 'encoder_only' },
+  'stanford-university/hyenadna': { architecture_type: 'hybrid_ssm' },
+  // 5. Remaining unverified L2 Open-Weights models reconciled to verified L1 restricted / custom licenses
+  'alibaba-qwen/qwen-1-8b': {
+    openness_level: 'L1_open_weights_restricted',
+    license_spdx: 'Qwen-Research-License'
+  },
+  'other-industry/mythomax-l2-13b': {
+    openness_level: 'L1_open_weights_restricted',
+    license_spdx: 'Llama-2-Community'
+  },
+  'other-industry/skyfall-36b-v2': {
+    openness_level: 'L1_open_weights_restricted',
+    license_spdx: 'Custom-Open-Weights'
+  },
+  'other-industry/cydonia-24b-v4.1': {
+    openness_level: 'L1_open_weights_restricted',
+    license_spdx: 'Custom-Open-Weights'
+  },
+  'other-industry/unslopnemo-12b': {
+    openness_level: 'L1_open_weights_restricted',
+    license_spdx: 'Custom-Open-Weights'
+  },
+  // 6. Modality I/O mismatches
+  'microsoft/vall-e': { output_modalities: ['audio'] },
+  'meta-ai/multiband-diffusion': { output_modalities: ['audio'] },
+  // 7. Round-9 robotics_vla modality & architecture audit fixes
+  'nvidia/eagle-2': {
+    modality_class: 'omni_multimodal',
+    input_modalities: ['text', 'image'],
+    output_modalities: ['text']
+  },
+  'tsinghua-university/rdt-1b': { architecture_type: 'diffusion' },
+  'other-academic/robot-parkour': { architecture_type: 'rl_policy' },
+  'other-industry/swift': { architecture_type: 'rl_policy' },
+  'google-deepmind/agile-soccer-robot': { architecture_type: 'rl_policy' },
+  'other-academic/dd-ppo': { architecture_type: 'rl_policy' },
+  'uc-berkeley/walking-minotaur-robot': { architecture_type: 'rl_policy' },
+  'meta-ai/6-act-tether': { architecture_type: 'rl_policy' }
 }

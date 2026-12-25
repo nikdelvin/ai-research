@@ -248,11 +248,13 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
     sql: `
       CREATE VIEW v_model_coverage_inventory AS
       WITH all_models AS (
-        SELECT id, family_id, org_id, era_id, tier, name, release_date, openness_level, license_spdx,
+        SELECT id, family_id, org_id, era_id, tier, name, release_date, parent_model_id,
+               modality_class, openness_level, license_spdx, architecture_type, is_standalone_release,
                params_total_b, params_active_b, context_window_tokens, primary_source_ids, summary
         FROM models
         UNION ALL
-        SELECT id, family_id, org_id, era_id, tier, name, release_date, openness_level, license_spdx,
+        SELECT id, family_id, org_id, era_id, tier, name, release_date, parent_model_id,
+               modality_class, openness_level, license_spdx, architecture_type, is_standalone_release,
                params_total_b, params_active_b, context_window_tokens, primary_source_ids, summary
         FROM models_tier2
       ),
@@ -265,6 +267,7 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
           s.canonical_url,
           s.storage_mode,
           s.local_path,
+          s.citation_count,
           CASE
             WHEN s.storage_mode = 'full_markdown_snapshot' AND s.source_id LIKE 'src-hf-card-%' THEN 1
             WHEN s.storage_mode = 'full_markdown_snapshot' AND s.source_id LIKE 'src-gh-card-%' THEN 2
@@ -294,6 +297,8 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
           AND s.source_id NOT LIKE 'src-browsergym-%'
           AND s.source_id NOT LIKE 'src-screenspot-%'
           AND s.source_id NOT LIKE 'src-frontier-%'
+          AND s.source_id NOT LIKE 'src-hf-open-llm-%'
+          AND s.source_id NOT LIKE 'src-stanford-helm-%'
       ),
       source_share_counts AS (
         SELECT source_id, COUNT(DISTINCT model_id) AS shared_model_count
@@ -309,6 +314,7 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
           mns.canonical_url,
           mns.storage_mode,
           mns.local_path,
+          mns.citation_count,
           ssc.shared_model_count,
           ROW_NUMBER() OVER (PARTITION BY mns.model_id ORDER BY mns.source_rank ASC, mns.source_id ASC) AS rn
         FROM model_non_dataset_sources mns
@@ -328,7 +334,10 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
           MAX(CASE WHEN source_id LIKE 'src-screenspot-%' OR source_id LIKE 'src-windows-agent-arena-%' THEN 1 ELSE 0 END) AS has_screenspot,
           MAX(CASE WHEN source_id LIKE 'src-metr-%' THEN 1 ELSE 0 END) AS has_metr_evals,
           MAX(CASE WHEN source_id LIKE 'src-evaleval-%' THEN 1 ELSE 0 END) AS has_evaleval_eee,
-          MAX(CASE WHEN source_id LIKE 'src-frontier-rsi-%' OR source_id LIKE 'src-kernelbench-%' OR source_id LIKE 'src-livebench-%' OR source_id LIKE 'src-livecodebench-%' OR source_id LIKE 'src-mle-bench-%' OR source_id LIKE 'src-paperbench-%' THEN 1 ELSE 0 END) AS has_frontier_suites
+          MAX(CASE WHEN source_id LIKE 'src-frontier-rsi-%' OR source_id LIKE 'src-kernelbench-%' OR source_id LIKE 'src-livebench-%' OR source_id LIKE 'src-livecodebench-%' OR source_id LIKE 'src-mle-bench-%' OR source_id LIKE 'src-paperbench-%' THEN 1 ELSE 0 END) AS has_frontier_suites,
+          MAX(CASE WHEN source_id LIKE 'src-hf-open-llm-%' THEN 1 ELSE 0 END) AS has_hf_open_llm,
+          MAX(CASE WHEN source_id LIKE 'src-stanford-helm-%' THEN 1 ELSE 0 END) AS has_stanford_helm,
+          MAX(CASE WHEN obs_id LIKE 'eval-paper-%' THEN 1 ELSE 0 END) AS has_paper_evals
         FROM evals
         GROUP BY model_id
       ),
@@ -356,7 +365,8 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
           model_id,
           MAX(training_flops_mid) AS training_flops_mid,
           MAX(training_tokens_trillions) AS training_tokens_trillions,
-          MAX(training_power_mw) AS training_power_mw
+          MAX(training_power_mw) AS training_power_mw,
+          MAX(CASE WHEN record_id LIKE 'comp-hf-card-%' THEN 1 ELSE 0 END) AS has_hf_card_tokens
         FROM compute
         GROUP BY model_id
       ),
@@ -387,8 +397,13 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
           am.tier,
           am.org_id,
           COALESCE(o.name, am.org_id) AS org_name,
+          COALESCE(o.org_type, 'frontier_lab') AS org_type,
           am.era_id,
           am.family_id,
+          am.parent_model_id,
+          am.modality_class,
+          am.architecture_type,
+          am.is_standalone_release,
           am.release_date,
           am.openness_level,
           am.license_spdx,
@@ -397,6 +412,12 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
             WHEN am.summary LIKE 'Org:%' OR am.summary LIKE 'Domain:%' OR am.summary LIKE 'Epoch criteria:%' OR am.summary LIKE 'Ingested from Epoch AI%' THEN 'epoch_structured_template'
             WHEN am.summary LIKE 'Auto-registered from Epoch%' THEN 'epoch_bench_stub'
             WHEN am.summary LIKE 'Ingested from OpenRouter API%' THEN 'openrouter_api_stub'
+            WHEN length(trim(COALESCE(am.summary, ''))) < 40
+              OR trim(am.summary) LIKE 'http://%'
+              OR trim(am.summary) LIKE 'https://%'
+              OR (am.summary LIKE '%[[%' AND am.summary LIKE '%](http%')
+              OR (length(am.summary) > 0 AND length(CAST(am.summary AS BLOB)) > length(am.summary) * 1.45)
+              THEN 'corrupt_or_non_english'
             ELSE 'other_summary'
           END AS description_quality,
           CASE
@@ -437,6 +458,7 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
           bs.title AS primary_source_title,
           bs.canonical_url AS primary_source_url,
           bs.local_path AS local_card_path,
+          bs.citation_count,
           am.params_total_b,
           am.params_active_b,
           am.context_window_tokens,
@@ -464,7 +486,10 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
           COALESCE(ea.has_frontier_suites, 0) AS s_frontier_suites,
           COALESCE(ska.has_hf_card, 0) AS s_hf_cards,
           COALESCE(ska.has_arxiv_or_t1, 0) AS s_arxiv,
-          COALESCE(ska.has_model_cards, 0) AS s_model_cards
+          COALESCE(ska.has_model_cards, 0) AS s_model_cards,
+          COALESCE(ea.has_hf_open_llm, 0) AS s_hf_open_llm,
+          COALESCE(ea.has_stanford_helm, 0) AS s_stanford_helm,
+          CASE WHEN COALESCE(ea.has_paper_evals, 0) = 1 OR COALESCE(ca.has_hf_card_tokens, 0) = 1 THEN 1 ELSE 0 END AS s_paper_evals
         FROM all_models am
         LEFT JOIN orgs o ON o.id = am.org_id
         LEFT JOIN best_source bs ON bs.model_id = am.id AND bs.rn = 1
@@ -481,8 +506,13 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
         tier,
         org_id,
         org_name,
+        org_type,
         era_id,
         family_id,
+        parent_model_id,
+        modality_class,
+        architecture_type,
+        is_standalone_release,
         release_date,
         openness_level,
         license_spdx,
@@ -494,6 +524,7 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
         primary_source_title,
         primary_source_url,
         local_card_path,
+        citation_count,
         params_total_b,
         params_active_b,
         context_window_tokens,
@@ -522,23 +553,17 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
           CASE WHEN s_frontier_suites = 1 THEN 'frontier-suites|' ELSE '' END ||
           CASE WHEN s_hf_cards = 1 THEN 'hf-cards|' ELSE '' END ||
           CASE WHEN s_arxiv = 1 THEN 'arxiv|' ELSE '' END ||
-          CASE WHEN s_model_cards = 1 THEN 'model-cards|' ELSE '' END,
+          CASE WHEN s_model_cards = 1 THEN 'model-cards|' ELSE '' END ||
+          CASE WHEN s_hf_open_llm = 1 THEN 'hf-open-llm|' ELSE '' END ||
+          CASE WHEN s_stanford_helm = 1 THEN 'stanford-helm|' ELSE '' END ||
+          CASE WHEN s_paper_evals = 1 THEN 'paper-evals|' ELSE '' END,
           '|'
         ) AS present_sources,
         trim(
-          CASE WHEN provenance_grade IN ('D_generic_hub_url','E_aggregator_fallback','F_none') THEN 'weak_provenance_url|' ELSE '' END ||
+          CASE WHEN provenance_grade IN ('E_aggregator_fallback','F_none') THEN 'weak_provenance_url|' ELSE '' END ||
           CASE WHEN local_card_status IN ('metadata_only','none') THEN 'no_local_md|' ELSE '' END ||
-          CASE WHEN description_quality IN ('epoch_bench_stub','openrouter_api_stub') THEN 'thin_summary|' ELSE '' END ||
-          CASE WHEN family_id IS NULL THEN 'missing_family|' ELSE '' END ||
-          CASE WHEN params_total_b IS NULL THEN 'missing_params_total|' ELSE '' END ||
-          CASE WHEN params_active_b IS NULL THEN 'missing_params_active|' ELSE '' END ||
-          CASE WHEN context_window_tokens IS NULL THEN 'missing_context|' ELSE '' END ||
-          CASE WHEN training_flops_mid IS NULL THEN 'missing_compute_flops|' ELSE '' END ||
-          CASE WHEN training_tokens_trillions IS NULL THEN 'missing_compute_tokens|' ELSE '' END ||
-          CASE WHEN eval_count = 0 THEN 'missing_evals|' ELSE '' END ||
-          CASE WHEN eci_score IS NULL THEN 'missing_eci|' ELSE '' END ||
-          CASE WHEN s_lmarena = 0 THEN 'missing_lmarena|' ELSE '' END ||
-          CASE WHEN pricing_points = 0 THEN 'missing_pricing|' ELSE '' END,
+          CASE WHEN description_quality IN ('epoch_bench_stub','openrouter_api_stub','epoch_structured_template') THEN 'thin_summary|' ELSE '' END ||
+          CASE WHEN family_id IS NULL AND is_standalone_release = 0 THEN 'missing_family|' ELSE '' END,
           '|'
         ) AS missing_gaps
       FROM base

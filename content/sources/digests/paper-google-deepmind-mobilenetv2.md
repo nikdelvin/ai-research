@@ -18,7 +18,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `google-deepmind/mobilenetv2` | MobileNetV2 | T2 | `2018-06-18` | `scientific_domain` | `dense` | `L0_closed_api` | `Proprietary` | 0.0034B | — | — |
+| `google-deepmind/mobilenetv2` | MobileNetV2 | T2 | `2018-06-18` | `scientific_domain` | `vision_cnn` | `L0_closed_api` | `Proprietary` | 0.0034B | — | — |
 
 ## Grounded Factual Overview
 

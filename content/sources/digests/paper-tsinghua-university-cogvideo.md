@@ -19,7 +19,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `tsinghua-university/cogvideo` | CogVideo | T2 | `2022-05-29` | `diffusion_media` | `diffusion` | `L2_open_weights_permissive` | `Open-Weights-Unrestricted` | 9.4B | — | — |
+| `tsinghua-university/cogvideo` | CogVideo | T2 | `2022-05-29` | `diffusion_media` | `dense` | `L2_open_weights_permissive` | `Open-Weights-Unrestricted` | 9.4B | — | — |
 
 ## Grounded Factual Overview
 

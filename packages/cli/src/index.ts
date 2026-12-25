@@ -34,7 +34,7 @@ Usage:
   bun run query "<sql>" [--json]                                Run read-only SQL query against dist/ai-research.sqlite
   bun run search "<fts>" [--limit N]                            Full-text search across all indexed entities
   bun run analyze:ring1a [--json]                               Run reproducible Ring 1A P2.15 statistical validation suite
-  bun run inventory:models [--json] [--write] [--html <path>]   Generate 30-column 1,202-model coverage inventory & gap audit
+  bun run inventory:models [--json] [--write] [--html <path>]   Generate 5-state epistemic 1,199-model coverage inventory & gap audit
   bun run stats                                                 Print entity counts by ring and artifact health`)
 }
 
@@ -402,7 +402,9 @@ const main = async (): Promise<void> => {
         console.log(JSON.stringify(written.report, null, 2))
         return
       }
-      console.log(`Generated full ${written.report.totalModels}-model coverage inventory:`)
+      console.log(
+        `Generated full ${written.report.totalModels}-model coverage inventory (unfilled_gap: ${written.report.epistemicTotals.unfilled_gap.count} / ${written.report.totalAuditedCells} audited cells):`
+      )
       if (written.markdownPath) console.log(`  Markdown ledger: ${written.markdownPath}`)
       if (written.csvPath) console.log(`  CSV table:       ${written.csvPath}`)
       if (written.jsonPath) console.log(`  JSON summary:    ${written.jsonPath}`)
@@ -416,20 +418,24 @@ const main = async (): Promise<void> => {
       console.log(JSON.stringify(report, null, 2))
       return
     }
-    console.log(`=== Complete ${report.totalModels}-Model Coverage & Gap Inventory ===`)
+    console.log(
+      `=== Complete ${report.totalModels}-Model Coverage & 5-State Epistemic Inventory (unfilled_gap: ${report.epistemicTotals.unfilled_gap.count}/${report.totalAuditedCells}) ===`
+    )
+    console.table(
+      report.epistemicByColumn.map((col) => ({
+        column: col.column,
+        populated: `${col.populated.count} (${col.populated.pct.toFixed(1)}%)`,
+        not_applicable: col.not_applicable.count,
+        undisclosed_proprietary: col.undisclosed_proprietary.count,
+        unreported: col.unreported.count,
+        unfilled_gap: col.unfilled_gap.count
+      }))
+    )
     console.table(
       Object.entries(report.provenanceGrades).map(([grade, s]) => ({
         provenance_grade: grade,
         models: s.count,
         pct: `${s.pct.toFixed(1)}%`
-      }))
-    )
-    console.table(
-      Object.entries(report.fieldCompleteness).map(([field, s]) => ({
-        field,
-        populated: s.count,
-        missing: report.totalModels - s.count,
-        coverage: `${s.pct.toFixed(1)}%`
       }))
     )
     return

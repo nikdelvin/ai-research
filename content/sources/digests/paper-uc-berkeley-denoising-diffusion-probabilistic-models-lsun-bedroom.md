@@ -19,7 +19,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `uc-berkeley/denoising-diffusion-probabilistic-models-lsun-bedroom` | Denoising Diffusion Probabilistic Models (LSUN Bedroom) | T2 | `2021-06-11` | `scientific_domain` | `dense` | `L2_open_weights_permissive` | `Open-Weights-Unrestricted` | 0.256B | — | — |
+| `uc-berkeley/denoising-diffusion-probabilistic-models-lsun-bedroom` | Denoising Diffusion Probabilistic Models (LSUN Bedroom) | T2 | `2021-06-11` | `diffusion_media` | `diffusion` | `L2_open_weights_permissive` | `Open-Weights-Unrestricted` | 0.256B | — | — |
 
 ## Grounded Factual Overview
 

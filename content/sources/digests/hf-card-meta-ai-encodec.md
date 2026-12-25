@@ -18,7 +18,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `meta-ai/encodec` | EnCodec | T2 | `2022-10-24` | `diffusion_media` | `diffusion` | `L1_open_weights_restricted` | `Non-Commercial-Research` | 0.02B | — | — |
+| `meta-ai/encodec` | EnCodec | T2 | `2022-10-24` | `diffusion_media` | `other` | `L1_open_weights_restricted` | `Non-Commercial-Research` | 0.02B | — | — |
 
 ## Grounded Factual Overview
 

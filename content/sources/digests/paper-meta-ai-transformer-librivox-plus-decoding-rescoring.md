@@ -19,7 +19,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `meta-ai/transformer-librivox-plus-decoding-rescoring` | Transformer - LibriVox + Decoding/Rescoring | T2 | `2019-11-19` | `diffusion_media` | `diffusion` | `L2_open_weights_permissive` | `Open-Weights-Unrestricted` | 0.296B | — | — |
+| `meta-ai/transformer-librivox-plus-decoding-rescoring` | Transformer - LibriVox + Decoding/Rescoring | T2 | `2019-11-19` | `diffusion_media` | `encoder_decoder` | `L2_open_weights_permissive` | `Open-Weights-Unrestricted` | 0.296B | — | — |
 
 ## Grounded Factual Overview
 

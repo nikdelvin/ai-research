@@ -18,7 +18,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `other-academic/or-wideresnet` | OR-WideResNet | T2 | `2017-01-07` | `scientific_domain` | `dense` | `L0_closed_api` | `Proprietary` | 0.0182B | — | — |
+| `other-academic/or-wideresnet` | OR-WideResNet | T2 | `2017-01-07` | `scientific_domain` | `vision_cnn` | `L0_closed_api` | `Proprietary` | 0.0182B | — | — |
 
 ## Grounded Factual Overview
 

@@ -19,7 +19,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `google-deepmind/conformer-plus-wav2vec-2.0-plus-noisy-student` | Conformer + Wav2vec 2.0 + Noisy Student | T2 | `2020-10-20` | `diffusion_media` | `diffusion` | `L0_closed_api` | `Proprietary` | 1B | — | — |
+| `google-deepmind/conformer-plus-wav2vec-2.0-plus-noisy-student` | Conformer + Wav2vec 2.0 + Noisy Student | T2 | `2020-10-20` | `diffusion_media` | `encoder_only` | `L0_closed_api` | `Proprietary` | 1B | — | — |
 
 ## Grounded Factual Overview
 

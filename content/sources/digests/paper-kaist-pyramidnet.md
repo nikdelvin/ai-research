@@ -18,7 +18,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `kaist/pyramidnet` | PyramidNet | T2 | `2017-09-06` | `scientific_domain` | `dense` | `L2_open_weights_permissive` | `Open-Weights-Unrestricted` | 0.026B | — | — |
+| `kaist/pyramidnet` | PyramidNet | T2 | `2017-09-06` | `scientific_domain` | `vision_cnn` | `L2_open_weights_permissive` | `Open-Weights-Unrestricted` | 0.026B | — | — |
 
 ## Grounded Factual Overview
 

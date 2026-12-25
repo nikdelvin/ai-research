@@ -26,7 +26,7 @@
 
 ## Empirical Evaluation Highlights
 
-- **GPT-3.5 (davinci-002)** (`openai/gpt-3.5-davinci-002`): `bench/hellaswag`: **81.5** (2026-04-30) · `bench/openbookqa`: **79.6** (2026-04-30) · `bench/legalbench`: **58.0** (2026-12-25) · `bench/mmlu`: **56.8** (2026-12-25) · `bench/medqa`: **52.5** (2026-12-25) · `bench/gsm8k`: **47.9** (2026-04-30) · `bench/math`: **42.8** (2026-12-25) · `bench/wmt14-en-de`: **17.4** (2026-12-25)
+- **GPT-3.5 (davinci-002)** (`openai/gpt-3.5-davinci-002`): `bench/hellaswag`: **81.5** (2026-04-30) · `bench/openbookqa`: **79.6** (2026-04-30) · `bench/legalbench`: **58.0** (2026-12-25) · `bench/mmlu`: **56.8** (2026-04-30) · `bench/medqa`: **52.5** (2026-12-25) · `bench/gsm8k`: **47.9** (2026-04-30) · `bench/math`: **42.8** (2026-04-30) · `bench/wmt14-5pair-en`: **17.4** (2026-12-25)
 
 ## Training Compute & Token Budgets
 

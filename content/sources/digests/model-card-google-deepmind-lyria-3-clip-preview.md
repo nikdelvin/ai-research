@@ -18,9 +18,9 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `google-deepmind/lyria-3-clip-preview` | Lyria 3 Clip Preview | T2 | `2026-03-30` | `omni_multimodal` | `—` | `L0_closed_api` | `Proprietary` | — | 1049k | — |
-| `google-deepmind/lyria-3-pro-preview` | Lyria 3 Pro Preview | T2 | `2026-03-30` | `omni_multimodal` | `—` | `L0_closed_api` | `Proprietary` | — | 1049k | — |
-| `google-deepmind/lyria-4` | Lyria 4 | T2 | `2026-12-15` | `omni_multimodal` | `—` | `L0_closed_api` | `Proprietary` | — | 1049k | — |
+| `google-deepmind/lyria-3-clip-preview` | Lyria 3 Clip Preview | T2 | `2026-03-30` | `omni_multimodal` | `diffusion` | `L0_closed_api` | `Proprietary` | — | 1049k | — |
+| `google-deepmind/lyria-3-pro-preview` | Lyria 3 Pro Preview | T2 | `2026-03-30` | `omni_multimodal` | `diffusion` | `L0_closed_api` | `Proprietary` | — | 1049k | — |
+| `google-deepmind/lyria-4` | Lyria 4 | T2 | `2026-12-15` | `omni_multimodal` | `diffusion` | `L0_closed_api` | `Proprietary` | — | 1049k | — |
 
 ## Grounded Factual Overview
 

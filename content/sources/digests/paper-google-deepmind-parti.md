@@ -19,7 +19,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `google-deepmind/parti` | Parti | T2 | `2022-06-22` | `diffusion_media` | `diffusion` | `L0_closed_api` | `Proprietary` | 20B | — | — |
+| `google-deepmind/parti` | Parti | T2 | `2022-06-22` | `diffusion_media` | `encoder_decoder` | `L0_closed_api` | `Proprietary` | 20B | — | — |
 
 ## Grounded Factual Overview
 

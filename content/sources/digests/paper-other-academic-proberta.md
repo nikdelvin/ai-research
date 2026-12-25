@@ -18,7 +18,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `other-academic/proberta` | ProBERTa | T2 | `2020-09-01` | `scientific_domain` | `dense` | `L1_open_weights_restricted` | `Non-Commercial-Research` | 0.044B | — | — |
+| `other-academic/proberta` | ProBERTa | T2 | `2020-09-01` | `scientific_domain` | `encoder_only` | `L1_open_weights_restricted` | `Non-Commercial-Research` | 0.044B | — | — |
 
 ## Grounded Factual Overview
 

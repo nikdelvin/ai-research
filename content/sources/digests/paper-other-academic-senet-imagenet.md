@@ -18,7 +18,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `other-academic/senet-imagenet` | SENet (ImageNet) | T2 | `2017-09-05` | `scientific_domain` | `dense` | `L0_closed_api` | `Proprietary` | 0.0281B | — | — |
+| `other-academic/senet-imagenet` | SENet (ImageNet) | T2 | `2017-09-05` | `scientific_domain` | `vision_cnn` | `L0_closed_api` | `Proprietary` | 0.0281B | — | — |
 
 ## Grounded Factual Overview
 

@@ -26,7 +26,7 @@
 
 ## Empirical Evaluation Highlights
 
-- **Amazon Nova Pro** (`amazon/amazon-nova-pro`): `bench/openbookqa`: **96.0** (2026-04-30) · `bench/gsm8k`: **93.6** (2026-05-07) · `bench/piqa`: **90.8** (2026-05-07) · `bench/hellaswag`: **88.2** (2026-05-07) · `bench/mmlu`: **83.2** (2026-05-07) · `bench/math`: **82.1** (2026-12-25) · `bench/ifeval`: **81.7** (2026-05-07) · `bench/winogrande`: **81.5** (2026-05-07)
+- **Amazon Nova Pro** (`amazon/amazon-nova-pro`): `bench/openbookqa`: **96.0** (2026-04-30) · `bench/gsm8k`: **93.6** (2026-05-07) · `bench/piqa`: **90.8** (2026-05-07) · `bench/hellaswag`: **88.2** (2026-05-07) · `bench/mmlu`: **83.2** (2026-05-07) · `bench/math`: **82.1** (2026-04-30) · `bench/ifeval`: **81.7** (2026-05-07) · `bench/winogrande`: **81.5** (2026-05-07)
 
 ## Training Compute & Token Budgets
 

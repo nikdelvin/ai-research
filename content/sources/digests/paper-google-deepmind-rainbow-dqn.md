@@ -19,7 +19,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `google-deepmind/rainbow-dqn` | Rainbow DQN | T2 | `2017-10-06` | `scientific_domain` | `—` | `L0_closed_api` | `Proprietary` | — | — | — |
+| `google-deepmind/rainbow-dqn` | Rainbow DQN | T2 | `2017-10-06` | `scientific_domain` | `rl_policy` | `L0_closed_api` | `Proprietary` | — | — | — |
 
 ## Grounded Factual Overview
 

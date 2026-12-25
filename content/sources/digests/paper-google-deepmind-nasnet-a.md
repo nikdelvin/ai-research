@@ -18,7 +18,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `google-deepmind/nasnet-a` | NASNet-A | T2 | `2017-07-21` | `scientific_domain` | `dense` | `L0_closed_api` | `Proprietary` | 0.089B | — | — |
+| `google-deepmind/nasnet-a` | NASNet-A | T2 | `2017-07-21` | `scientific_domain` | `vision_cnn` | `L0_closed_api` | `Proprietary` | 0.089B | — | — |
 
 ## Grounded Factual Overview
 

@@ -19,7 +19,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `google-deepmind/fgn` | FGN | T2 | `2025-06-12` | `scientific_domain` | `moe` | `L0_closed_api` | `Proprietary` | 0.72B / 0.18B | — | — |
+| `google-deepmind/fgn` | FGN | T2 | `2025-06-12` | `scientific_domain` | `other` | `L0_closed_api` | `Proprietary` | 0.72B / 0.18B | — | — |
 
 ## Grounded Factual Overview
 

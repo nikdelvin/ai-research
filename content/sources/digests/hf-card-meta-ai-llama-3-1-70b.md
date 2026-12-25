@@ -26,4 +26,4 @@
 
 ## Empirical Evaluation Highlights
 
-- **Llama 3.1-70B** (`meta-ai/llama-3.1-70b`): `bench/gsm8k`: **93.9** (2026-05-07) · `bench/openbookqa`: **93.8** (2026-04-30) · `bench/piqa`: **90.6** (2026-05-07) · `bench/winogrande`: **86.7** (2026-05-07) · `bench/ifeval`: **86.7** (2026-03-19) · `bench/hellaswag`: **86.7** (2026-05-07) · `bench/mmlu`: **84.4** (2026-05-07) · `bench/math`: **78.3** (2026-12-25)
+- **Llama 3.1-70B** (`meta-ai/llama-3.1-70b`): `bench/gsm8k`: **93.9** (2026-05-07) · `bench/openbookqa`: **93.8** (2026-04-30) · `bench/piqa`: **90.6** (2026-05-07) · `bench/winogrande`: **86.7** (2026-05-07) · `bench/ifeval`: **86.7** (2026-03-19) · `bench/hellaswag`: **86.7** (2026-05-07) · `bench/mmlu`: **84.4** (2026-05-07) · `bench/math`: **78.3** (2026-04-30)

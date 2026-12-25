@@ -57,10 +57,22 @@ export const isWeakFallbackUrl = (url: string | null | undefined): boolean => {
   return WEAK_FALLBACK_URL_SET.has(norm)
 }
 
+const isCorruptOrNonEnglishSummary = (raw: string): boolean => {
+  const s = raw.trim()
+  if (/^https?:\/\/\S+$/i.test(s)) return true
+  if (/\[\[[^\]]+\]\]\(https?:\/\//i.test(s) || /^[\u{1F300}-\u{1FAFF}]/u.test(s)) return true
+  if (s.length > 0) {
+    const nonAscii = (s.match(/[^\x20-\x7E]/g) ?? []).length
+    if (nonAscii / s.length > 0.25) return true
+  }
+  return false
+}
+
 const isThinSummary = (summary: string | undefined): boolean => {
   const s = (summary ?? '').trim()
   if (s.length < 40) return true
-  return /^(Org:|Domain:|Epoch criteria:|Ingested from|Auto-registered)/.test(s)
+  if (/^(Org:|Domain:|Epoch criteria:|Ingested from|Auto-registered)/.test(s)) return true
+  return isCorruptOrNonEnglishSummary(s)
 }
 
 const trimToSentence = (raw: string, maxLen = 420): string => {
@@ -103,7 +115,12 @@ export const extractOpenCardIntroParagraph = (markdown: string): string | null =
       continue
     }
     const clean = trimToSentence(line, 420)
-    if (clean.length >= 45 && !isThinSummary(clean) && !/^https?:\/\//i.test(clean)) {
+    if (
+      clean.length >= 45 &&
+      !isThinSummary(clean) &&
+      !isCorruptOrNonEnglishSummary(line) &&
+      !/^https?:\/\//i.test(clean)
+    ) {
       return clean
     }
   }
@@ -187,7 +204,8 @@ export const synthesizeFactualSummary = (params: {
   const refClause =
     primarySourceTitle &&
     primarySourceTitle.length >= 6 &&
-    !primarySourceTitle.toLowerCase().includes('official primary reference')
+    !primarySourceTitle.toLowerCase().includes('official primary reference') &&
+    !/[\u3040-\u30ff\u4e00-\u9fff\uac00-\ud7af]/.test(primarySourceTitle)
       ? `; documented in ${trimToSentence(primarySourceTitle, 130)}`
       : ''
 
@@ -383,12 +401,29 @@ export const createModelEnrichmentAdapter = (options: ModelEnrichmentAdapterOpti
           continue
         }
 
-        const nextTotal = cur.params_total_b ?? patch.params_total_b ?? null
-        const rawNextActive = cur.params_active_b ?? patch.params_active_b ?? null
+        const isBuggyMoeActive =
+          (patch.architecture_type ?? cur.architecture_type) === 'moe' &&
+          cur.params_total_b !== null &&
+          cur.params_total_b !== undefined &&
+          cur.params_active_b !== null &&
+          cur.params_active_b !== undefined &&
+          cur.params_active_b >= cur.params_total_b * 0.99
+        const nextTotal =
+          isBuggyMoeActive && patch.params_total_b !== undefined
+            ? patch.params_total_b
+            : (cur.params_total_b ?? patch.params_total_b ?? null)
+        const rawNextActive =
+          isBuggyMoeActive && patch.params_active_b !== undefined
+            ? patch.params_active_b
+            : (cur.params_active_b ?? patch.params_active_b ?? null)
         const nextActive =
           nextTotal !== null && rawNextActive !== null && rawNextActive > nextTotal * 1.001 ? null : rawNextActive
         const nextArch = patch.architecture_type ?? cur.architecture_type ?? null
         const nextModality = patch.modality_class ?? cur.modality_class
+        const nextInputModalities = patch.input_modalities ?? cur.input_modalities
+        const nextOutputModalities = patch.output_modalities ?? cur.output_modalities
+        const nextOpenness = patch.openness_level ?? cur.openness_level
+        const nextLicense = patch.license_spdx ?? cur.license_spdx
         const nextCtx = cur.context_window_tokens ?? patch.context_window_tokens ?? null
         const nextFam = cur.family_id ?? patch.family_id ?? null
         const nextParent =
@@ -396,13 +431,19 @@ export const createModelEnrichmentAdapter = (options: ModelEnrichmentAdapterOpti
           (patch.parent_model_id && patch.parent_model_id !== modelId && validModelIds.has(patch.parent_model_id)
             ? patch.parent_model_id
             : null)
-        const nextSummary = patch.summary && isThinSummary(cur.summary) ? patch.summary : cur.summary
+        const hasEmbeddedCjk = /[\u3040-\u30ff\u4e00-\u9fff\uac00-\ud7af]/.test(cur.summary ?? '')
+        const nextSummary =
+          patch.summary && (isThinSummary(cur.summary) || hasEmbeddedCjk) ? patch.summary : cur.summary
 
         const changed =
           nextTotal !== (cur.params_total_b ?? null) ||
           nextActive !== (cur.params_active_b ?? null) ||
           nextArch !== (cur.architecture_type ?? null) ||
           nextModality !== cur.modality_class ||
+          JSON.stringify(nextInputModalities) !== JSON.stringify(cur.input_modalities) ||
+          JSON.stringify(nextOutputModalities) !== JSON.stringify(cur.output_modalities) ||
+          nextOpenness !== cur.openness_level ||
+          nextLicense !== cur.license_spdx ||
           nextCtx !== (cur.context_window_tokens ?? null) ||
           nextFam !== (cur.family_id ?? null) ||
           nextParent !== (cur.parent_model_id ?? null) ||
@@ -412,6 +453,10 @@ export const createModelEnrichmentAdapter = (options: ModelEnrichmentAdapterOpti
           updatedTier2Map.set(modelId, {
             ...cur,
             modality_class: nextModality,
+            input_modalities: nextInputModalities,
+            output_modalities: nextOutputModalities,
+            openness_level: nextOpenness,
+            license_spdx: nextLicense,
             params_total_b: nextTotal,
             params_active_b: nextActive,
             architecture_type: nextArch,

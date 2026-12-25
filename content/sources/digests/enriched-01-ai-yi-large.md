@@ -26,7 +26,7 @@
 
 ## Empirical Evaluation Highlights
 
-- **Yi-Large** (`01-ai/yi-large`): `bench/openbookqa`: **94.6** (2026-04-30) · `bench/mmlu`: **79.3** (2026-04-30) · `bench/math`: **71.2** (2026-04-30) · `bench/gsm8k`: **69.0** (2026-04-30) · `bench/medqa`: **66.0** (2026-12-25) · `bench/mmlu-pro`: **61.7** (2026-08-13) · `bench/legalbench`: **51.9** (2026-12-25) · `bench/wmt14-en-de`: **17.6** (2026-12-25)
+- **Yi-Large** (`01-ai/yi-large`): `bench/openbookqa`: **94.6** (2026-04-30) · `bench/mmlu`: **79.3** (2026-04-30) · `bench/math`: **71.2** (2026-04-30) · `bench/gsm8k`: **69.0** (2026-04-30) · `bench/medqa`: **66.0** (2026-12-25) · `bench/mmlu-pro`: **61.7** (2026-08-13) · `bench/legalbench`: **51.9** (2026-12-25) · `bench/wmt14-5pair-en`: **17.6** (2026-12-25)
 
 ## Training Compute & Token Budgets
 

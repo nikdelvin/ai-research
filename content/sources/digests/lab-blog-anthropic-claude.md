@@ -26,4 +26,4 @@
 
 ## Empirical Evaluation Highlights
 
-- **Claude** (`anthropic/claude`): `bench/gsm8k`: **78.4** (2026-12-25) · `bench/mmlu`: **63.1** (2026-12-25) · `bench/legalbench`: **62.9** (2026-12-25) · `bench/medqa`: **61.8** (2026-12-25) · `bench/math`: **54.0** (2026-12-25) · `bench/wmt14-en-de`: **21.9** (2026-12-25)
+- **Claude** (`anthropic/claude`): `bench/gsm8k`: **78.4** (2026-12-25) · `bench/mmlu`: **63.1** (2026-12-25) · `bench/legalbench`: **62.9** (2026-12-25) · `bench/medqa`: **61.8** (2026-12-25) · `bench/math`: **54.0** (2026-12-25) · `bench/wmt14-5pair-en`: **21.9** (2026-12-25)

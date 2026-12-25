@@ -1346,7 +1346,7 @@ export const createModelCardsAdapter = (options: ModelCardsAdapterOptions = {}):
 
       // 3. Render original analytical Markdown digests under content/sources/digests/<slug>.md
       //    for EVERY canonical model whose primary model-specific source is structured_digest_only
-      //    (achieving 1,202 / 1,202 = 100.0% local Markdown coverage in production runs).
+      //    (achieving 1,199 / 1,199 = 100.0% local Markdown coverage in production runs).
       if (generateDigests) {
         const digestSourceToModels = new Map<string, AnalyticalDigestModelSummary[]>()
         const getSource = (sid: string): PrimarySource | undefined =>

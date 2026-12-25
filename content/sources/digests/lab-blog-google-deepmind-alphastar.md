@@ -18,7 +18,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `google-deepmind/alphastar` | AlphaStar | T2 | `2019-10-30` | `scientific_domain` | `dense` | `L0_closed_api` | `Proprietary` | 0.139B | — | — |
+| `google-deepmind/alphastar` | AlphaStar | T2 | `2019-10-30` | `scientific_domain` | `rl_policy` | `L0_closed_api` | `Proprietary` | 0.139B | — | — |
 
 ## Grounded Factual Overview
 

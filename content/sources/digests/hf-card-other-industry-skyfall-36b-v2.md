@@ -18,7 +18,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `other-industry/skyfall-36b-v2` | Skyfall 36B V2 | T2 | `2025-03-10` | `llm_text` | `dense` | `L2_open_weights_permissive` | `Open-Weights` | 36B | 33k | — |
+| `other-industry/skyfall-36b-v2` | Skyfall 36B V2 | T2 | `2025-03-10` | `llm_text` | `dense` | `L1_open_weights_restricted` | `Custom-Open-Weights` | 36B | 33k | — |
 
 ## Grounded Factual Overview
 

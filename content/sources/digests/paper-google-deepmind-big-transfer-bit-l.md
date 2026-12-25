@@ -18,7 +18,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `google-deepmind/big-transfer-bit-l` | Big Transfer (BiT-L) | T2 | `2019-12-24` | `scientific_domain` | `dense` | `L0_closed_api` | `Proprietary` | 0.928B | — | — |
+| `google-deepmind/big-transfer-bit-l` | Big Transfer (BiT-L) | T2 | `2019-12-24` | `scientific_domain` | `vision_cnn` | `L0_closed_api` | `Proprietary` | 0.928B | — | — |
 
 ## Grounded Factual Overview
 

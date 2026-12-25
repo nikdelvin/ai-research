@@ -19,7 +19,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `google-deepmind/efficientnetv2-xl` | EfficientNetV2-XL | T2 | `2021-06-23` | `scientific_domain` | `dense` | `L2_open_weights_permissive` | `Open-Weights-Unrestricted` | 0.208B | — | — |
+| `google-deepmind/efficientnetv2-xl` | EfficientNetV2-XL | T2 | `2021-06-23` | `scientific_domain` | `vision_cnn` | `L2_open_weights_permissive` | `Open-Weights-Unrestricted` | 0.208B | — | — |
 
 ## Grounded Factual Overview
 

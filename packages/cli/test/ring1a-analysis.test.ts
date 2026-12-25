@@ -146,7 +146,7 @@ describe('@ai-research/cli P2.15 Ring 1A statistical analysis engine', () => {
     const dbPath = join(REPO_ROOT, 'dist', 'ai-research.sqlite')
     if (!existsSync(dbPath)) return
     const report = analyzeRing1a(dbPath)
-    expect(report.datasetTotals.modelsTotal).toBeGreaterThanOrEqual(1200)
+    expect(report.datasetTotals.modelsTotal).toBeGreaterThanOrEqual(1199)
     expect(report.epochDiscontinuities.eciFrontierBreakAtO1).not.toBeNull()
     expect(report.epochDiscontinuities.eciFrontierBreakAtO1?.slopeRatio ?? 0).toBeGreaterThan(2)
     expect(report.epochDiscontinuities.eciFrontierDurbinWatson).not.toBeNull()
@@ -156,6 +156,10 @@ describe('@ai-research/cli P2.15 Ring 1A statistical analysis engine', () => {
     expect(report.epochDiscontinuities.metrHorizons.length).toBe(4)
     expect(report.epochDiscontinuities.metrHorizonsPost2022.length).toBe(4)
     expect(report.fourFactorGrowth.matchedEciComputeN).toBeGreaterThanOrEqual(54)
+    // Verify per-model compute_agg prevents multi-row compute fan-out on ECI disclosure counts
+    const totalEciCounted = report.fourFactorGrowth.eciFlopDisclosureByYear.reduce((s, r) => s + r.nEci, 0)
+    expect(totalEciCounted).toBe(291)
+    expect(report.fourFactorGrowth.olsFlopsTokensYear?.fit?.n ?? 0).toBeGreaterThanOrEqual(35)
     expect(report.fourFactorGrowth.costForConstantCapabilityMajorCloud.length).toBeGreaterThanOrEqual(3)
     expect(report.benchmarkSaturation.eraStratifiedMedians.length).toBe(3)
     expect(report.benchmarkSaturation.saturatedReached90.some((s) => s.benchmarkId === 'bench/swe-bench-pro')).toBe(

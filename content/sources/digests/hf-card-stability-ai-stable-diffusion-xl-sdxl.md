@@ -18,7 +18,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `stability-ai/stable-diffusion-xl-sdxl` | Stable Diffusion XL (SDXL) | T2 | `2023-07-04` | `diffusion_media` | `dense` | `L1_open_weights_restricted` | `Non-Commercial-Research` | 3.4B | — | — |
+| `stability-ai/stable-diffusion-xl-sdxl` | Stable Diffusion XL (SDXL) | T2 | `2023-07-04` | `diffusion_media` | `diffusion` | `L1_open_weights_restricted` | `Non-Commercial-Research` | 3.4B | — | — |
 
 ## Grounded Factual Overview
 

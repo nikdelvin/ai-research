@@ -26,4 +26,4 @@
 
 ## Empirical Evaluation Highlights
 
-- **Jamba 1.5-Large** (`ai21-labs/jamba-1.5-large`): `bench/gsm8k`: **84.6** (2026-12-25) · `bench/medqa`: **69.8** (2026-12-25) · `bench/math`: **69.2** (2026-12-25) · `bench/mmlu`: **68.3** (2026-12-25) · `bench/legalbench`: **67.5** (2026-12-25) · `bench/wmt14-en-de`: **20.3** (2026-12-25)
+- **Jamba 1.5-Large** (`ai21-labs/jamba-1.5-large`): `bench/gsm8k`: **84.6** (2026-12-25) · `bench/medqa`: **69.8** (2026-12-25) · `bench/math`: **69.2** (2026-12-25) · `bench/mmlu`: **68.3** (2026-12-25) · `bench/legalbench`: **67.5** (2026-12-25) · `bench/wmt14-5pair-en`: **20.3** (2026-12-25)

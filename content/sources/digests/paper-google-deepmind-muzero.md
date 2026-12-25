@@ -18,7 +18,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `google-deepmind/muzero` | MuZero | T2 | `2019-11-19` | `scientific_domain` | `dense` | `L0_closed_api` | `Proprietary` | 0.036864B | — | — |
+| `google-deepmind/muzero` | MuZero | T2 | `2019-11-19` | `scientific_domain` | `rl_policy` | `L0_closed_api` | `Proprietary` | 0.036864B | — | — |
 
 ## Grounded Factual Overview
 

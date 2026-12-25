@@ -19,7 +19,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `other-academic/biggan-deep-512x512` | BigGAN-deep 512x512 | T2 | `2018-09-28` | `diffusion_media` | `diffusion` | `L2_open_weights_permissive` | `Open-Weights-Unrestricted` | 0.112695B | — | — |
+| `other-academic/biggan-deep-512x512` | BigGAN-deep 512x512 | T2 | `2018-09-28` | `diffusion_media` | `vision_cnn` | `L2_open_weights_permissive` | `Open-Weights-Unrestricted` | 0.112695B | — | — |
 
 ## Grounded Factual Overview
 

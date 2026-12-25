@@ -18,7 +18,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `google-deepmind/w2v-bert` | W2v-BERT | T2 | `2021-08-07` | `diffusion_media` | `diffusion` | `L0_closed_api` | `Proprietary` | 1B | — | — |
+| `google-deepmind/w2v-bert` | W2v-BERT | T2 | `2021-08-07` | `diffusion_media` | `encoder_only` | `L0_closed_api` | `Proprietary` | 1B | — | — |
 
 ## Grounded Factual Overview
 

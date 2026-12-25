@@ -18,7 +18,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `google-deepmind/gemini-3-pro-image` | Nano Banana Pro (Gemini 3 Pro Image) | T2 | `2026-06-18` | `omni_multimodal` | `—` | `L0_closed_api` | `Proprietary` | — | 131k | — |
+| `google-deepmind/gemini-3-pro-image` | Nano Banana Pro (Gemini 3 Pro Image) | T2 | `2026-06-18` | `omni_multimodal` | `diffusion` | `L0_closed_api` | `Proprietary` | — | 131k | — |
 | `google-deepmind/gemini-3-pro-image-nano-banana-pro` | Gemini 3 Pro Image (Nano Banana Pro) | T2 | `2025-11-20` | `diffusion_media` | `diffusion` | `L0_closed_api` | `Proprietary` | — | 66k | — |
 
 ## Grounded Factual Overview

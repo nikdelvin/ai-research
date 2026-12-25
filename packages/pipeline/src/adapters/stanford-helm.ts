@@ -137,6 +137,7 @@ interface HelmColumnMapping {
   readonly headerPrefix: string
   readonly benchmarkId: string
   readonly elicitationMode: EvalObservation['elicitation_mode']
+  readonly benchmarkVersionOverride?: string
 }
 
 const CAPABILITIES_COLS: readonly HelmColumnMapping[] = [
@@ -149,12 +150,19 @@ const CAPABILITIES_COLS: readonly HelmColumnMapping[] = [
 ]
 
 const LITE_COLS: readonly HelmColumnMapping[] = [
-  { headerPrefix: 'MMLU', benchmarkId: 'bench/mmlu', elicitationMode: 'few_shot' },
+  // HELM Lite evaluates a 5-subject MMLU subset (~8.4pp harder than full 57-subject MMLU); pin explicitly in version
+  {
+    headerPrefix: 'MMLU',
+    benchmarkId: 'bench/mmlu',
+    elicitationMode: 'few_shot',
+    benchmarkVersionOverride: 'helm-lite-v1.13.0-5subj'
+  },
   { headerPrefix: 'MATH', benchmarkId: 'bench/math', elicitationMode: 'cot' },
   { headerPrefix: 'GSM8K', benchmarkId: 'bench/gsm8k', elicitationMode: 'few_shot' },
   { headerPrefix: 'LegalBench', benchmarkId: 'bench/legalbench', elicitationMode: 'few_shot' },
   { headerPrefix: 'MedQA', benchmarkId: 'bench/medqa', elicitationMode: 'few_shot' },
-  { headerPrefix: 'WMT 2014', benchmarkId: 'bench/wmt14-en-de', elicitationMode: 'few_shot' }
+  // Live-verified via groups/wmt_14.json: averages 5 X->EN pairs (cs/de/fr/hi/ru -> en), NOT en->de
+  { headerPrefix: 'WMT 2014', benchmarkId: 'bench/wmt14-5pair-en', elicitationMode: 'few_shot' }
 ]
 
 const round2 = (v: number): number => Math.round(v * 100) / 100
@@ -275,6 +283,31 @@ export const createStanfordHelmAdapter = (options: StanfordHelmAdapterOptions = 
       const seenEvalIds = new Set<string>()
       const seenAliasKeys = new Set<string>()
 
+      // Dedupe against identical Stanford HELM suite observations already ingested via EvalEval EEE
+      // (preserving distinct helm-mmlu 57-subject vs helm-lite 5-subject MMLU and genuinely distinct
+      // extended-thinking runs whose score is not already captured in EEE).
+      const eeeExistingHelmScores = new Map<string, number[]>()
+      for (const existing of loadCanonicalTable(ctx.rootDir, 'evals')) {
+        const oid = String(existing.obs_id ?? '')
+        const mid = String(existing.model_id ?? '')
+        const bid = String(existing.benchmark_id ?? '')
+        const sc = typeof existing.score === 'number' ? existing.score : null
+        if (!mid || !bid) continue
+        const suitePrefix = oid.startsWith('obs-eee-helm-capabilities-')
+          ? 'cap'
+          : oid.startsWith('obs-eee-helm-lite-')
+            ? 'lite'
+            : null
+        if (!suitePrefix) continue
+        const key = `${suitePrefix}|${mid}|${bid}`
+        const list = eeeExistingHelmScores.get(key)
+        if (list) {
+          if (sc !== null) list.push(sc)
+        } else {
+          eeeExistingHelmScores.set(key, sc !== null ? [sc] : [])
+        }
+      }
+
       const processSuite = (params: {
         readonly suiteKey: 'cap' | 'lite'
         readonly table: HelmCoreTable | undefined
@@ -310,11 +343,18 @@ export const createStanfordHelmAdapter = (options: StanfordHelmAdapterOptions = 
           const releaseDate = modelReleaseById.get(mapped.modelId) ?? '2020-01-01'
           const obsDate = params.observedDate.localeCompare(releaseDate) < 0 ? releaseDate : params.observedDate
           const suffix = mapped.thinking ? '-ttc' : ''
+          const isSeparateExtendedThinking = rawLabel.toLowerCase().includes('extended thinking')
 
           let emitted = 0
           for (const { cm, idx } of colIdxPairs) {
             const score = parseHelmScorePct(row[idx]?.value)
             if (score === null) continue
+            const eeeScores = eeeExistingHelmScores.get(`${params.suiteKey}|${mapped.modelId}|${cm.benchmarkId}`)
+            if (eeeScores !== undefined) {
+              if (!isSeparateExtendedThinking || eeeScores.some((es) => Math.abs(es - score) <= 0.15)) {
+                continue
+              }
+            }
             const obsId = sanitizeSlug(
               `eval-helm-${params.suiteKey}-${mapped.modelId.replace('/', '-')}-${cm.benchmarkId.replace('bench/', '')}${suffix}`,
               120
@@ -325,7 +365,7 @@ export const createStanfordHelmAdapter = (options: StanfordHelmAdapterOptions = 
               obs_id: obsId,
               model_id: mapped.modelId,
               benchmark_id: cm.benchmarkId,
-              benchmark_version: params.version,
+              benchmark_version: cm.benchmarkVersionOverride ?? params.version,
               score,
               ci_low: null,
               ci_high: null,

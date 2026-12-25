@@ -18,7 +18,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `google-deepmind/contextnet` | ContextNet | T2 | `2020-05-07` | `diffusion_media` | `diffusion` | `L0_closed_api` | `Proprietary` | 0.1127B | — | — |
+| `google-deepmind/contextnet` | ContextNet | T2 | `2020-05-07` | `diffusion_media` | `encoder_only` | `L0_closed_api` | `Proprietary` | 0.1127B | — | — |
 
 ## Grounded Factual Overview
 

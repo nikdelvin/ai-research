@@ -26,7 +26,7 @@
 
 ## Empirical Evaluation Highlights
 
-- **Llama 3.2 11B** (`meta-ai/llama-3.2-11b`): `bench/gsm8k`: **82.3** (2026-04-30) · `bench/math`: **73.9** (2026-12-25) · `bench/openbookqa`: **72.4** (2026-04-30) · `bench/mmlu`: **56.5** (2026-04-30) · `bench/legalbench`: **43.5** (2026-12-25) · `bench/medqa`: **27.0** (2026-12-25) · `bench/wmt14-en-de`: **17.9** (2026-12-25)
+- **Llama 3.2 11B** (`meta-ai/llama-3.2-11b`): `bench/gsm8k`: **82.3** (2026-04-30) · `bench/math`: **73.9** (2026-04-30) · `bench/openbookqa`: **72.4** (2026-04-30) · `bench/mmlu`: **56.5** (2026-04-30) · `bench/legalbench`: **43.5** (2026-12-25) · `bench/medqa`: **27.0** (2026-12-25) · `bench/wmt14-5pair-en`: **17.9** (2026-12-25)
 
 ## Training Compute & Token Budgets
 

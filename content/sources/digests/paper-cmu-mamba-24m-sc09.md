@@ -19,7 +19,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `cmu/mamba-24m-sc09` | Mamba-24M (SC09) | T2 | `2023-12-01` | `diffusion_media` | `dense` | `L0_closed_api` | `Proprietary` | 0.0234B | — | — |
+| `cmu/mamba-24m-sc09` | Mamba-24M (SC09) | T2 | `2023-12-01` | `diffusion_media` | `hybrid_ssm` | `L0_closed_api` | `Proprietary` | 0.0234B | — | — |
 
 ## Grounded Factual Overview
 

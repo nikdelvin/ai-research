@@ -19,7 +19,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `other-academic/phenaki` | Phenaki | T2 | `2022-10-05` | `diffusion_media` | `diffusion` | `L0_closed_api` | `Proprietary` | 1.8B | — | — |
+| `other-academic/phenaki` | Phenaki | T2 | `2022-10-05` | `diffusion_media` | `dense` | `L0_closed_api` | `Proprietary` | 1.8B | — | — |
 
 ## Grounded Factual Overview
 

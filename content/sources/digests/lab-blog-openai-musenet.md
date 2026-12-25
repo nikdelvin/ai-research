@@ -18,7 +18,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `openai/musenet` | MuseNet | T2 | `2019-04-25` | `diffusion_media` | `diffusion` | `L0_closed_api` | `Proprietary` | 2.03843B | — | — |
+| `openai/musenet` | MuseNet | T2 | `2019-04-25` | `diffusion_media` | `dense` | `L0_closed_api` | `Proprietary` | 2.03843B | — | — |
 
 ## Grounded Factual Overview
 

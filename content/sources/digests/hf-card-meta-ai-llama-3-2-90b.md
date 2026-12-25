@@ -26,4 +26,4 @@
 
 ## Empirical Evaluation Highlights
 
-- **Llama 3.2 90B** (`meta-ai/llama-3.2-90b`): `bench/openbookqa`: **94.2** (2026-04-30) · `bench/gsm8k`: **93.6** (2026-04-30) · `bench/mbpp`: **84.6** (2025-03-22) · `bench/mmlu`: **80.3** (2026-04-30) · `bench/math`: **79.1** (2026-12-25) · `bench/medqa`: **76.9** (2026-12-25) · `bench/humaneval`: **76.8** (2025-03-20) · `bench/ifeval`: **75.2** (2025-03-20)
+- **Llama 3.2 90B** (`meta-ai/llama-3.2-90b`): `bench/openbookqa`: **94.2** (2026-04-30) · `bench/gsm8k`: **93.6** (2026-04-30) · `bench/mbpp`: **84.6** (2025-03-22) · `bench/mmlu`: **80.3** (2026-04-30) · `bench/math`: **79.1** (2026-04-30) · `bench/medqa`: **76.9** (2026-12-25) · `bench/humaneval`: **76.8** (2025-03-20) · `bench/ifeval`: **75.2** (2025-03-20)

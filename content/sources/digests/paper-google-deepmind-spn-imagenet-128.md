@@ -19,7 +19,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `google-deepmind/spn-imagenet-128` | SPN (ImageNet 128) | T2 | `2018-12-04` | `diffusion_media` | `diffusion` | `L0_closed_api` | `Proprietary` | 0.25B | — | — |
+| `google-deepmind/spn-imagenet-128` | SPN (ImageNet 128) | T2 | `2018-12-04` | `diffusion_media` | `vision_cnn` | `L0_closed_api` | `Proprietary` | 0.25B | — | — |
 
 ## Grounded Factual Overview
 

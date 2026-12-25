@@ -18,7 +18,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `other-academic/lanet-l-cifar-10` | LaNet-L (CIFAR-10) | T2 | `2019-06-17` | `scientific_domain` | `dense` | `L1_open_weights_restricted` | `Non-Commercial-Research` | 0.0441B | — | — |
+| `other-academic/lanet-l-cifar-10` | LaNet-L (CIFAR-10) | T2 | `2019-06-17` | `scientific_domain` | `vision_cnn` | `L1_open_weights_restricted` | `Non-Commercial-Research` | 0.0441B | — | — |
 
 ## Grounded Factual Overview
 

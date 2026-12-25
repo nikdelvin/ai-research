@@ -19,7 +19,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `other-academic/rational-dqn-average` | Rational DQN Average | T2 | `2021-02-18` | `scientific_domain` | `dense` | `L0_closed_api` | `Proprietary` | 0.00168346B | — | — |
+| `other-academic/rational-dqn-average` | Rational DQN Average | T2 | `2021-02-18` | `scientific_domain` | `rl_policy` | `L0_closed_api` | `Proprietary` | 0.00168346B | — | — |
 
 ## Grounded Factual Overview
 

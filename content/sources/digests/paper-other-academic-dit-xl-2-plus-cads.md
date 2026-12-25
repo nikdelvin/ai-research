@@ -19,7 +19,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `other-academic/dit-xl-2-plus-cads` | DiT-XL/2 + CADS | T2 | `2023-10-26` | `diffusion_media` | `dense` | `L0_closed_api` | `Proprietary` | 0.675B | — | — |
+| `other-academic/dit-xl-2-plus-cads` | DiT-XL/2 + CADS | T2 | `2023-10-26` | `diffusion_media` | `diffusion` | `L0_closed_api` | `Proprietary` | 0.675B | — | — |
 
 ## Grounded Factual Overview
 

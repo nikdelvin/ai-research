@@ -20,7 +20,7 @@
   org_id: openai
   name: "GPT Series"
   architecture_lineage: decoder_dense
-  first_release_date: "2018-06-11"
+  first_release_date: "2018-06-01"
 
 - id: openai-o
   org_id: openai
@@ -66,9 +66,9 @@
 
 - id: deepseek-v
   org_id: deepseek
-  name: "DeepSeek-V (MLA MoE)"
+  name: "DeepSeek-V / LLM / Coder"
   architecture_lineage: decoder_moe
-  first_release_date: "2024-05-06"
+  first_release_date: "2023-11-02"
 
 - id: deepseek-r
   org_id: deepseek
@@ -104,7 +104,7 @@
   org_id: zhipu-ai
   name: "GLM"
   architecture_lineage: decoder_dense
-  first_release_date: "2022-08-04"
+  first_release_date: "2022-06-22"
 
 - id: olmo
   org_id: allenai
@@ -129,7 +129,7 @@
   org_id: nvidia
   name: "Nemotron"
   architecture_lineage: decoder_dense
-  first_release_date: "2024-02-22"
+  first_release_date: "2023-11-15"
 
 - id: megatron
   org_id: nvidia
@@ -153,25 +153,25 @@
   org_id: tii
   name: "Falcon"
   architecture_lineage: decoder_dense
-  first_release_date: "2023-05-25"
+  first_release_date: "2023-03-15"
 
 - id: yi
   org_id: 01-ai
   name: "Yi"
   architecture_lineage: decoder_dense
-  first_release_date: "2023-11-05"
+  first_release_date: "2023-11-02"
 
 - id: internlm
   org_id: shanghai-ai-lab
   name: "InternLM"
   architecture_lineage: decoder_dense
-  first_release_date: "2023-07-06"
+  first_release_date: "2023-07-05"
 
 - id: baichuan
   org_id: baichuan
   name: "Baichuan"
   architecture_lineage: decoder_dense
-  first_release_date: "2023-06-15"
+  first_release_date: "2023-06-01"
 
 - id: ernie
   org_id: baidu
@@ -195,7 +195,7 @@
   org_id: huggingface
   name: "BLOOM (BigScience)"
   architecture_lineage: decoder_dense
-  first_release_date: "2022-07-12"
+  first_release_date: "2022-07-11"
 
 - id: opt
   org_id: meta-ai
@@ -207,7 +207,7 @@
   org_id: bigcode
   name: "StarCoder"
   architecture_lineage: decoder_dense
-  first_release_date: "2023-05-04"
+  first_release_date: "2023-01-09"
 
 - id: granite
   org_id: ibm
@@ -249,7 +249,7 @@
   org_id: stability-ai
   name: "Stable Diffusion"
   architecture_lineage: diffusion_flow
-  first_release_date: "2022-08-22"
+  first_release_date: "2022-04-13"
 
 - id: flux
   org_id: black-forest-labs
@@ -291,7 +291,7 @@
   org_id: midjourney
   name: "Midjourney"
   architecture_lineage: diffusion_flow
-  first_release_date: "2022-07-12"
+  first_release_date: "2022-02-15"
 
 # Wave 1 Multi-Model Lineage Expansion (All Verified Multi-Release Families)
 - id: muse
@@ -466,7 +466,7 @@
   org_id: google-deepmind
   name: "DeepLab"
   architecture_lineage: vision_cnn_vit
-  first_release_date: "2017-06-17"
+  first_release_date: "2017-04-27"
 
 - id: alphago
   org_id: google-deepmind
@@ -532,7 +532,7 @@
   org_id: other-academic
   name: "Diffusion Transformers (DiT)"
   architecture_lineage: diffusion_flow
-  first_release_date: "2022-12-19"
+  first_release_date: "2022-11-28"
 
 - id: llava
   org_id: other-academic
@@ -712,10 +712,46 @@
   org_id: together-ai
   name: "RedPajama / INCITE"
   architecture_lineage: decoder_dense
-  first_release_date: "2023-05-05"
+  first_release_date: "2023-05-04"
 
 - id: lfm
   org_id: other-industry
   name: "Liquid AI LFM"
   architecture_lineage: hybrid_ssm
   first_release_date: "2024-09-30"
+
+- id: awd-lstm
+  org_id: salesforce
+  name: "AWD-LSTM"
+  architecture_lineage: decoder_dense
+  first_release_date: "2017-07-18"
+
+- id: mobilenet
+  org_id: google-deepmind
+  name: "MobileNet"
+  architecture_lineage: vision_cnn_vit
+  first_release_date: "2017-04-17"
+
+- id: mogrifier
+  org_id: google-deepmind
+  name: "Mogrifier LSTM"
+  architecture_lineage: decoder_dense
+  first_release_date: "2019-09-04"
+
+- id: basic
+  org_id: google-deepmind
+  name: "Google BASIC"
+  architecture_lineage: vision_cnn_vit
+  first_release_date: "2021-11-18"
+
+- id: mmlstm
+  org_id: other-academic
+  name: "MMLSTM"
+  architecture_lineage: decoder_dense
+  first_release_date: "2018-09-14"
+
+- id: mesh-tensorflow
+  org_id: google-deepmind
+  name: "Mesh-TensorFlow Transformer"
+  architecture_lineage: decoder_dense
+  first_release_date: "2018-11-05"

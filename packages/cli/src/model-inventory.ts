@@ -3,7 +3,12 @@ import { mkdirSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 
 export type DescriptionQuality =
-  'curated_prose' | 'epoch_structured_template' | 'epoch_bench_stub' | 'openrouter_api_stub' | 'other_summary'
+  | 'curated_prose'
+  | 'epoch_structured_template'
+  | 'epoch_bench_stub'
+  | 'openrouter_api_stub'
+  | 'corrupt_or_non_english'
+  | 'other_summary'
 
 export type ProvenanceGrade =
   | 'A_verbatim_open_card'
@@ -115,6 +120,15 @@ export const classifyDescriptionQuality = (tier: number, summary: string | null 
   if (/^(Org:|Domain:|Epoch criteria:|Ingested from Epoch AI)/.test(s)) return 'epoch_structured_template'
   if (/^Auto-registered from Epoch/.test(s)) return 'epoch_bench_stub'
   if (/^Ingested from OpenRouter API/.test(s)) return 'openrouter_api_stub'
+  const nonAscii = (s.match(/[^\x20-\x7E]/g) ?? []).length
+  if (
+    s.length < 40 ||
+    /^https?:\/\/\S+$/i.test(s) ||
+    /\[\[[^\]]+\]\]\(https?:\/\//i.test(s) ||
+    (s.length > 0 && nonAscii / s.length > 0.25)
+  ) {
+    return 'corrupt_or_non_english'
+  }
   return 'other_summary'
 }
 
@@ -137,6 +151,7 @@ export const classifyProvenanceGrade = (params: {
 export interface EpistemicRowInput {
   readonly name: string
   readonly release_date: string
+  readonly org_type?: string | null
   readonly family_id: string | null
   readonly is_standalone_release: boolean
   readonly modality_class: string
@@ -162,10 +177,12 @@ export interface EpistemicRowInput {
  * Universal 5-state epistemic cell-status classifier (`populated` | `not_applicable` |
  * `undisclosed_proprietary` | `unreported` | `unfilled_gap`).
  * Enforces strict boundaries:
- * - `undisclosed_proprietary` is restricted strictly to commercial `L0_closed_api` non-paper releases.
+ * - `undisclosed_proprietary` is restricted strictly to commercial `L0_closed_api` releases
+ *   (non-paper releases, plus post-GPT-4 `>= 2023-03-01` commercial technical reports from non-academic orgs).
+ *   Open-weight models, academic orgs, and pre-`2023-03-01` research papers are never marked `undisclosed_proprietary`.
  * - `unreported` is always paired with an explicit machine-readable `UnreportedReason`.
- * - Actionable missing artifacts (`local_card_path`, thin stubs, unresolved non-standalone `family_id`,
- *   or Grade E/F provenance) stay strictly `unfilled_gap` so zero-gap tests catch real regressions.
+ * - Actionable missing artifacts (`local_card_path`, thin/corrupt/non-English summaries, unresolved
+ *   non-standalone `family_id`, or Grade E/F provenance) stay strictly `unfilled_gap` so zero-gap tests catch real regressions.
  */
 export const classifyInventoryCell = (
   column: AuditedEpistemicColumn,
@@ -173,7 +190,8 @@ export const classifyInventoryCell = (
 ): EpistemicCellResolution => {
   const isLlm = LLM_MODALITIES.has(row.modality_class)
   const isPaper = row.primary_source_kind === 'paper'
-  const isClosedCommercial = row.openness_level === 'L0_closed_api' && !isPaper
+  const isCommercialClosedPaper = isPaper && row.release_date >= '2023-03-01' && row.org_type !== 'academic'
+  const isClosedCommercial = row.openness_level === 'L0_closed_api' && (!isPaper || isCommercialClosedPaper)
 
   switch (column) {
     case 'provenance_grade':
@@ -265,6 +283,7 @@ export interface ModelInventoryRow {
   readonly tier: number
   readonly org_id: string
   readonly org_name: string
+  readonly org_type: string
   readonly era_id: string
   readonly family_id: string | null
   readonly parent_model_id: string | null
@@ -369,6 +388,7 @@ interface RawViewRow {
   readonly tier: number
   readonly org_id: string
   readonly org_name: string
+  readonly org_type: string
   readonly era_id: string
   readonly family_id: string | null
   readonly parent_model_id: string | null
@@ -419,7 +439,7 @@ const summarizeGroup = (group: string, items: readonly ModelInventoryRow[]): Gro
 })
 
 /**
- * Compiles the full 1,202-model coverage inventory + Universal 5-State Epistemic Cell-Status audit
+ * Compiles the full 1,199-model coverage inventory + Universal 5-State Epistemic Cell-Status audit
  * directly from `v_model_coverage_inventory` inside compiled `dist/ai-research.sqlite`.
  */
 export const buildModelCoverageInventory = (dbPath: string): ModelCoverageInventoryReport => {
@@ -443,6 +463,7 @@ export const buildModelCoverageInventory = (dbPath: string): ModelCoverageInvent
       const epistemicInput: EpistemicRowInput = {
         name: r.name,
         release_date: r.release_date,
+        org_type: r.org_type,
         family_id: r.family_id,
         is_standalone_release: isStandalone,
         modality_class: r.modality_class,
@@ -489,6 +510,7 @@ export const buildModelCoverageInventory = (dbPath: string): ModelCoverageInvent
         tier: r.tier,
         org_id: r.org_id,
         org_name: r.org_name,
+        org_type: r.org_type,
         era_id: r.era_id,
         family_id: r.family_id,
         parent_model_id: r.parent_model_id,
@@ -608,6 +630,7 @@ export const buildModelCoverageInventory = (dbPath: string): ModelCoverageInvent
       'epoch_structured_template',
       'epoch_bench_stub',
       'openrouter_api_stub',
+      'corrupt_or_non_english',
       'other_summary'
     ]
     const descriptionQualities = Object.fromEntries(
@@ -908,8 +931,9 @@ export const renderInventoryMarkdown = (inv: ModelCoverageInventoryReport): stri
     inv.provenanceGrades.F_none.count
   const localCount = inv.localCardStatuses.open_card_md.count + inv.localCardStatuses.digest_md.count
 
+  const nFmt = n.toLocaleString('en-US')
   const lines: string[] = [
-    '# Complete 1,202-Model Coverage Inventory & 5-State Epistemic Audit Ledger',
+    `# Complete ${nFmt}-Model Coverage Inventory & 5-State Epistemic Audit Ledger`,
     '',
     `> **Reproducible Audit**: Generated directly from SQLite view \`v_model_coverage_inventory\` via \`bun run inventory:models --write\`  `,
     `> **Total Canonical Models**: \`${n}\` (\`22\` Tier-1 + \`${n - 22}\` Tier-2) · **Actionable \`unfilled_gap\` Cells**: **\`${inv.epistemicTotals.unfilled_gap.count} / ${inv.totalAuditedCells}\` (\`${inv.epistemicTotals.unfilled_gap.pct.toFixed(1)}%\`)** · **Local Markdown Artifacts**: \`${localCount}/${n} (${((100 * localCount) / n).toFixed(1)}%)\` · **Official Provenance (Grades A–C)**: \`${offCount}/${n} (${((100 * offCount) / n).toFixed(1)}%)\` · **Grounded Non-Stub Descriptions**: \`${inv.fieldCompleteness.grounded_description_non_stub?.count ?? 0}/${n} (${(inv.fieldCompleteness.grounded_description_non_stub?.pct ?? 0).toFixed(1)}%)\``,
@@ -920,7 +944,7 @@ export const renderInventoryMarkdown = (inv: ModelCoverageInventoryReport): stri
     '',
     '## 1. Universal 5-State Epistemic Resolution Matrix (`unfilled_gap = 0`)',
     '',
-    'Every audited column across all `1,202` models is partitioned into five mutually exclusive states (`sum === 1,202` per row): `populated`, `not_applicable`, `undisclosed_proprietary` (strictly `L0_closed_api` non-paper vendor secrets), `unreported` (paired with explicit `unreported_reason` metadata), and `unfilled_gap` (actionable defects):',
+    `Every audited column across all \`${nFmt}\` models is partitioned into five mutually exclusive states (\`sum === ${nFmt}\` per row): \`populated\`, \`not_applicable\`, \`undisclosed_proprietary\` (commercial \`L0_closed_api\` vendor releases and post-2023-03 commercial tech reports), \`unreported\` (paired with explicit \`unreported_reason\` metadata), and \`unfilled_gap\` (actionable defects):`,
     '',
     '| Audited Column | `populated` | `not_applicable` | `undisclosed_proprietary` | `unreported` | `unfilled_gap` | Primary `unreported_reason` |',
     '| :--- | ---: | ---: | ---: | ---: | ---: | :--- |'
@@ -973,7 +997,7 @@ export const renderInventoryMarkdown = (inv: ModelCoverageInventoryReport): stri
     `| Local Card File | \`metadata_only\` (no local \`.md\` file — \`unfilled_gap\`) | ${inv.localCardStatuses.metadata_only.count} | ${inv.localCardStatuses.metadata_only.pct.toFixed(1)}% |`,
     `| Description Quality | \`curated_prose\` (Tier-1 hand-authored scientific prose) | ${inv.descriptionQualities.curated_prose.count} | ${inv.descriptionQualities.curated_prose.pct.toFixed(1)}% |`,
     `| Description Quality | \`other_summary\` (Epoch/arXiv/OpenRouter/HF prose or factual metadata overview) | ${inv.descriptionQualities.other_summary.count} | ${inv.descriptionQualities.other_summary.pct.toFixed(1)}% |`,
-    `| Description Quality | Thin auto-stubs (\`epoch_structured_template\` + \`epoch_bench_stub\` + \`openrouter_api_stub\`) | ${inv.descriptionQualities.epoch_structured_template.count + inv.descriptionQualities.epoch_bench_stub.count + inv.descriptionQualities.openrouter_api_stub.count} | ${(inv.descriptionQualities.epoch_structured_template.pct + inv.descriptionQualities.epoch_bench_stub.pct + inv.descriptionQualities.openrouter_api_stub.pct).toFixed(1)}% |`,
+    `| Description Quality | Thin/corrupt stubs (\`epoch_structured_template\` + \`epoch_bench_stub\` + \`openrouter_api_stub\` + \`corrupt_or_non_english\`) | ${inv.descriptionQualities.epoch_structured_template.count + inv.descriptionQualities.epoch_bench_stub.count + inv.descriptionQualities.openrouter_api_stub.count + inv.descriptionQualities.corrupt_or_non_english.count} | ${(inv.descriptionQualities.epoch_structured_template.pct + inv.descriptionQualities.epoch_bench_stub.pct + inv.descriptionQualities.openrouter_api_stub.pct + inv.descriptionQualities.corrupt_or_non_english.pct).toFixed(1)}% |`,
     '',
     '---',
     '',
@@ -1119,7 +1143,7 @@ export const renderInventoryHtml = (inv: ModelCoverageInventoryReport): string =
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>ai-research — Complete 1,202-Model Coverage & 5-State Epistemic Inventory</title>
+  <title>ai-research — Complete ${inv.totalModels.toLocaleString('en-US')}-Model Coverage & 5-State Epistemic Inventory</title>
   <style>
     :root { --bg:#0d1117; --card:#161b22; --border:#30363d; --text:#e6edf3; --muted:#8b949e; --accent:#58a6ff; --ok:#3fb950; --warn:#d29922; --bad:#f85149; --purple:#bc8cff; }
     * { box-sizing:border-box; }
@@ -1166,7 +1190,7 @@ export const renderInventoryHtml = (inv: ModelCoverageInventoryReport): string =
 </head>
 <body>
   <header>
-    <h1>ai-research — Complete 1,202-Model Coverage &amp; 5-State Epistemic Inventory</h1>
+    <h1>ai-research — Complete ${inv.totalModels.toLocaleString('en-US')}-Model Coverage &amp; 5-State Epistemic Inventory</h1>
     <div class="sub" id="subtitle"></div>
   </header>
   <section class="kpis" id="kpis"></section>

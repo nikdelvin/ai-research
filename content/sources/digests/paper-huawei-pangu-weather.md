@@ -19,7 +19,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `huawei/pangu-weather` | Pangu-Weather | T2 | `2023-07-05` | `scientific_domain` | `moe` | `L1_open_weights_restricted` | `Non-Commercial-Research` | 0.256B / 0.064B | — | — |
+| `huawei/pangu-weather` | Pangu-Weather | T2 | `2023-07-05` | `scientific_domain` | `other` | `L1_open_weights_restricted` | `Non-Commercial-Research` | 0.256B / 0.064B | — | — |
 
 ## Grounded Factual Overview
 

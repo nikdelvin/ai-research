@@ -204,7 +204,7 @@
   scale_min: 0
   scale_max: 100
   human_baseline: null
-  saturation_status: approaching_ceiling
+  saturation_status: saturated
   contamination_risk: low
   construct_validity_notes: "541 programmatically verifiable constraint-following prompts (prompt-level strict accuracy); widely evaluated across lm-evaluation-harness, HELM, Inspect AI, and OpenEval."
   upstream_url: "https://arxiv.org/abs/2311.07911"
@@ -220,7 +220,7 @@
   scale_min: 0
   scale_max: 100
   human_baseline: 69.7
-  saturation_status: approaching_ceiling
+  saturation_status: saturated
   contamination_risk: medium
   construct_validity_notes: "198 graduate-level science multiple-choice questions; heavily boosted by test-time compute."
   upstream_url: "https://github.com/idavidrein/gpqa"
@@ -235,7 +235,7 @@
   scale_min: 0
   scale_max: 100
   human_baseline: null
-  saturation_status: approaching_ceiling
+  saturation_status: saturated
   contamination_risk: medium
   construct_validity_notes: "10-choice hardened MMLU successor reducing random guessing noise."
   upstream_url: "https://github.com/TIGER-AI-Lab/MMLU-Pro"
@@ -265,7 +265,7 @@
   scale_min: 0
   scale_max: 100
   human_baseline: null
-  saturation_status: approaching_ceiling
+  saturation_status: saturated
   contamination_risk: medium
   construct_validity_notes: "Fresh 2025 Olympiad set testing post-RLVR math saturation; small N=30 variance."
   upstream_url: "https://artofproblemsolving.com/wiki/index.php/2025_AIME_I"
@@ -280,7 +280,7 @@
   scale_min: 0
   scale_max: 100
   human_baseline: null
-  saturation_status: active
+  saturation_status: saturated
   contamination_risk: low
   construct_validity_notes: "Private holdout research-level mathematics benchmark by Epoch AI resisting web contamination."
   upstream_url: "https://epoch.ai/frontiermath"
@@ -370,7 +370,7 @@
   scale_min: 0
   scale_max: 100
   human_baseline: null
-  saturation_status: active
+  saturation_status: saturated
   contamination_risk: low
   construct_validity_notes: "Measures parametric factual accuracy and abstention calibration without external search."
   upstream_url: "https://openai.com/index/introducing-simpleqa/"
@@ -582,7 +582,7 @@
   scale_min: 0
   scale_max: 100
   human_baseline: 72.4
-  saturation_status: approaching_ceiling
+  saturation_status: saturated
   contamination_risk: low
   construct_validity_notes: "Gold-standard cross-app desktop OS autonomy on live Ubuntu VMs with repaired grading harnesses. OSWorld-Verified (v1) surpassed human baseline (72.4%) reaching 85.96% audited native / 93.5% self-reported in 2026, whereas Epoch's harder OSWorld-v2 split remains at 31.43%."
   upstream_url: "https://os-world.github.io"
@@ -673,7 +673,7 @@
   scale_min: 0
   scale_max: 100
   human_baseline: 70.3
-  saturation_status: approaching_ceiling
+  saturation_status: saturated
   contamination_risk: low
   construct_validity_notes: "Open-ended ML R&D tasks directly calibrated against 8-hr human ML experts (score_cont * 100: 70.3 across 7 tasks in TH v1.0 Vivaria / 73.8 across 5 tasks in TH v1.1 Inspect AI after removing optimize_llm_foundry and restricted_mlm; binarized pass rates 51.6% / 54.9%). Claude Opus 4.6 reached 97.4 on TH v1.1."
   upstream_url: "https://metr.org/blog/2024-11-22-evaluating-r-d-capabilities-of-llms/"
@@ -764,7 +764,7 @@
   scale_min: 0
   scale_max: 100
   human_baseline: 100.0
-  saturation_status: active
+  saturation_status: saturated
   contamination_risk: low
   construct_validity_notes: "Hardened symbolic/compositional fluid-intelligence holdout resistant to brute-force test-time compute (official 2025 Human Panel baseline 100% at $17/task)."
   upstream_url: "https://arcprize.org/arc-agi"
@@ -779,7 +779,7 @@
   scale_min: 0
   scale_max: 100
   human_baseline: null
-  saturation_status: active
+  saturation_status: saturated
   contamination_risk: low
   construct_validity_notes: "Interactive 2026 game-playing fluid-intelligence benchmark measuring online exploration, world-model induction, and skill acquisition across Standard vs. Provider Adapter harnesses (total suite USD cost)."
   upstream_url: "https://arcprize.org/arc-agi/3"
@@ -809,7 +809,7 @@
   scale_min: 0
   scale_max: 100
   human_baseline: 83.7
-  saturation_status: active
+  saturation_status: saturated
   contamination_risk: low
   construct_validity_notes: "Private spatio-temporal and social-reasoning holdout testing gap between benchmark memorization and human intuition."
   upstream_url: "https://simple-bench.com"
@@ -932,7 +932,7 @@
   scale_min: 0
   scale_max: 100
   human_baseline: null
-  saturation_status: active
+  saturation_status: saturated
   contamination_risk: low
   construct_validity_notes: "Professional CTF vulnerability discovery and exploit tasks testing offensive/defensive cyber parity."
   upstream_url: "https://cybench.github.io"
@@ -947,7 +947,7 @@
   scale_min: 0
   scale_max: 100
   human_baseline: null
-  saturation_status: active
+  saturation_status: saturated
   contamination_risk: low
   construct_validity_notes: "Standardized jailbreak robustness and refusal fidelity evaluation."
   upstream_url: "https://www.harmbench.org"
@@ -1038,7 +1038,7 @@
   scale_min: 0
   scale_max: 100
   human_baseline: null
-  saturation_status: active
+  saturation_status: saturated
   contamination_risk: low
   construct_validity_notes: "Mathematical proof-writing and rigorous verification benchmark tracked in Epoch ECI."
   upstream_url: "https://www.vals.ai/benchmarks/proof_bench"
@@ -1068,7 +1068,7 @@
   scale_min: 0
   scale_max: 100
   human_baseline: null
-  saturation_status: active
+  saturation_status: saturated
   contamination_risk: low
   construct_validity_notes: "Conceptual reasoning and formal decision-theory evaluation suite."
   upstream_url: "https://conceptualreasoning.ai/dtbench"
@@ -1113,7 +1113,7 @@
   scale_min: 0
   scale_max: 100
   human_baseline: null
-  saturation_status: active
+  saturation_status: saturated
   contamination_risk: low
   construct_validity_notes: "Computational geometry and minimal-surface optimization tasks evaluated via Surface Evolver."
   upstream_url: "https://yhenon.github.io/surface-evolver-llm-eval/"
@@ -1128,7 +1128,7 @@
   scale_min: 0
   scale_max: 100
   human_baseline: null
-  saturation_status: active
+  saturation_status: saturated
   contamination_risk: low
   construct_validity_notes: "Epoch AI in-house contamination-resistant code synthesis and verification benchmark."
   upstream_url: "https://epoch.ai/benchmarks"
@@ -1338,7 +1338,7 @@
   scale_min: 0
   scale_max: 100
   human_baseline: null
-  saturation_status: active
+  saturation_status: saturated
   contamination_risk: low
   construct_validity_notes: "Unusual out-of-distribution ML engineering problems testing genuine ML problem solving vs. boilerplate recall."
   upstream_url: "https://htihle.github.io/weirdml.html"
@@ -1353,7 +1353,7 @@
   scale_min: 0
   scale_max: 100
   human_baseline: null
-  saturation_status: active
+  saturation_status: saturated
   contamination_risk: low
   construct_validity_notes: "Epoch AI in-house multi-move tactical calculation benchmark."
   upstream_url: "https://epoch.ai/benchmarks"
@@ -1368,7 +1368,7 @@
   scale_min: 0
   scale_max: 100
   human_baseline: null
-  saturation_status: active
+  saturation_status: saturated
   contamination_risk: low
   construct_validity_notes: "Epoch AI in-house contamination-free reasoning benchmark."
   upstream_url: "https://epoch.ai/benchmarks"
@@ -1383,7 +1383,7 @@
   scale_min: 0
   scale_max: 100
   human_baseline: null
-  saturation_status: active
+  saturation_status: saturated
   contamination_risk: low
   construct_validity_notes: "Epoch AI in-house deductive logic and interactive puzzle benchmark."
   upstream_url: "https://epoch.ai/benchmarks"
@@ -1398,7 +1398,7 @@
   scale_min: 0
   scale_max: 100
   human_baseline: null
-  saturation_status: active
+  saturation_status: saturated
   contamination_risk: low
   construct_validity_notes: "Epoch AI in-house 3D spatial instruction-following and assembly reasoning benchmark."
   upstream_url: "https://epoch.ai/benchmarks"
@@ -1473,7 +1473,248 @@
   scale_min: 0
   scale_max: 100
   human_baseline: null
-  saturation_status: active
+  saturation_status: saturated
   contamination_risk: low
   construct_validity_notes: "Long-context narrative comprehension and subtle detail recall benchmark."
   upstream_url: "https://fiction.live"
+
+# Domain 10 — Wave 4 Multi-Leaderboard, Classic NLP, Domain-Native & Multimodal Anchors
+- id: bench/truthfulqa
+  name: "TruthfulQA (MC2)"
+  domain: historical_saturated
+  field_ids: [field/general-multidisciplinary]
+  blocker_ids: [blk/verification-gap]
+  introduced_date: "2021-09-08"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: 94.0
+  saturation_status: saturated
+  contamination_risk: high
+  construct_validity_notes: "817 adversarial questions measuring imitation of common human falsehoods; core Hugging Face Open LLM Leaderboard v1 metric."
+  upstream_url: "https://github.com/sylinrl/TruthfulQA"
+
+- id: bench/musr
+  name: "MuSR (Multistep Soft Reasoning)"
+  domain: reasoning_math_science
+  field_ids: [field/general-multidisciplinary, field/arts-humanities]
+  blocker_ids: [blk/compounding-step-decay]
+  introduced_date: "2023-10-24"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: null
+  saturation_status: active
+  contamination_risk: low
+  construct_validity_notes: "Long-narrative multistep deductive reasoning benchmark (murder mysteries, object placements, team allocation); core Hugging Face Open LLM Leaderboard v2 metric."
+  upstream_url: "https://github.com/Zayne-sprague/MuSR"
+
+- id: bench/gpqa-main
+  name: "GPQA Main (448Q)"
+  domain: reasoning_math_science
+  field_ids: [field/physics-astronomy, field/chemistry, field/biochemistry-molecular-biology]
+  blocker_ids: [blk/ood-algorithmic-novelty]
+  introduced_date: "2023-11-20"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: 65.0
+  saturation_status: saturated
+  contamination_risk: medium
+  construct_validity_notes: "Full 448-question GPQA Main split evaluated by Hugging Face Open LLM Leaderboard v2; strictly separated from the 198-question GPQA Diamond subset."
+  upstream_url: "https://github.com/idavidrein/gpqa"
+
+- id: bench/math-level-5
+  name: "MATH Level 5 (Hardest Subset)"
+  domain: reasoning_math_science
+  field_ids: [field/mathematics]
+  blocker_ids: []
+  introduced_date: "2024-06-26"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: null
+  saturation_status: approaching_ceiling
+  contamination_risk: high
+  construct_validity_notes: "Hardest Level-5 competition mathematics subset of Hendrycks MATH evaluated by Hugging Face Open LLM Leaderboard v2."
+  upstream_url: "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+
+- id: bench/wildbench
+  name: "WildBench (WB Score)"
+  domain: preference_composite
+  field_ids: [field/general-multidisciplinary]
+  blocker_ids: [blk/verification-gap]
+  introduced_date: "2024-06-07"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: null
+  saturation_status: active
+  contamination_risk: low
+  construct_validity_notes: "1,024 challenging real-world user queries from WildChat graded by multi-LLM checklist judges (Stanford HELM Capabilities rescaled 0-100)."
+  upstream_url: "https://github.com/allenai/WildBench"
+
+- id: bench/omni-math
+  name: "Omni-MATH"
+  domain: reasoning_math_science
+  field_ids: [field/mathematics]
+  blocker_ids: [blk/ood-algorithmic-novelty]
+  introduced_date: "2024-10-10"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: null
+  saturation_status: active
+  contamination_risk: low
+  construct_validity_notes: "4,428 Olympiad-level competition mathematics problems spanning 33 sub-domains; core Stanford HELM Capabilities benchmark."
+  upstream_url: "https://omni-math.github.io/"
+
+- id: bench/legalbench
+  name: "LegalBench"
+  domain: reasoning_math_science
+  field_ids: [field/law-governance]
+  blocker_ids: [blk/liability-insurability-trust]
+  introduced_date: "2023-08-22"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: null
+  saturation_status: approaching_ceiling
+  contamination_risk: medium
+  construct_validity_notes: "Collaboratively built legal reasoning suite spanning issue-spotting, rule-recall, interpretation, and rhetorical tasks; core Stanford HELM Lite benchmark."
+  upstream_url: "https://hazyresearch.stanford.edu/legalbench/"
+
+- id: bench/medqa
+  name: "MedQA (USMLE)"
+  domain: reasoning_math_science
+  field_ids: [field/medicine]
+  blocker_ids: [blk/liability-insurability-trust]
+  introduced_date: "2020-09-28"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: 87.0
+  saturation_status: saturated
+  contamination_risk: high
+  construct_validity_notes: "USMLE-style clinical multiple-choice licensing questions; core Stanford HELM Lite medical reasoning benchmark."
+  upstream_url: "https://github.com/jind11/MedQA"
+
+- id: bench/wmt14-en-de
+  name: "WMT 2014 English-German (BLEU)"
+  domain: historical_saturated
+  field_ids: [field/general-multidisciplinary, field/arts-humanities]
+  blocker_ids: []
+  introduced_date: "2014-06-26"
+  metric_unit: score_0_100
+  scale_min: 0
+  scale_max: 100
+  human_baseline: null
+  saturation_status: saturated
+  contamination_risk: high
+  construct_validity_notes: "Foundational machine translation BLEU benchmark anchoring Vaswani et al. (2017) Transformer (28.4 BLEU) through Stanford HELM Lite WMT 2014."
+  upstream_url: "https://www.statmt.org/wmt14/"
+
+- id: bench/imagenet-1k
+  name: "ImageNet-1K (Top-1 Accuracy)"
+  domain: historical_saturated
+  field_ids: [field/computer-science]
+  blocker_ids: []
+  introduced_date: "2012-09-30"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: 94.9
+  saturation_status: saturated
+  contamination_risk: medium
+  construct_validity_notes: "Canonical 1,000-class visual recognition Top-1 accuracy anchor spanning ResNeXt, EfficientNet, ViT, CLIP, ConvNeXt, DINOv2, and BEIT-3."
+  upstream_url: "https://www.image-net.org/"
+
+- id: bench/casp14-gdt
+  name: "CASP14 Protein Structure Prediction (Median GDT-TS)"
+  domain: reasoning_math_science
+  field_ids: [field/biochemistry-molecular-biology, field/agricultural-biological-sciences]
+  blocker_ids: [blk/physical-wetlab-latency]
+  introduced_date: "2020-11-30"
+  metric_unit: score_0_100
+  scale_min: 0
+  scale_max: 100
+  human_baseline: 90.0
+  saturation_status: saturated
+  contamination_risk: low
+  construct_validity_notes: "Critical Assessment of Structure Prediction (CASP14) blind protein-folding accuracy (GDT-TS 0-100); primary scientific anchor for AlphaFold 2, RoseTTAFold, and ESMFold."
+  upstream_url: "https://predictioncenter.org/casp14/"
+
+- id: bench/mmmu
+  name: "MMMU (Massive Multi-discipline Multimodal Understanding)"
+  domain: multimodal_long_context
+  field_ids: [field/general-multidisciplinary, field/engineering, field/medicine]
+  blocker_ids: []
+  introduced_date: "2023-11-28"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: 88.6
+  saturation_status: approaching_ceiling
+  contamination_risk: medium
+  construct_validity_notes: "11.5K college-level multimodal reasoning questions spanning 30 subjects and 6 disciplines; primary cross-era VLM capability anchor."
+  upstream_url: "https://mmmu-benchmark.github.io/"
+
+- id: bench/mathvista
+  name: "MathVista (testmini)"
+  domain: multimodal_long_context
+  field_ids: [field/mathematics]
+  blocker_ids: []
+  introduced_date: "2023-10-03"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: 60.3
+  saturation_status: saturated
+  contamination_risk: medium
+  construct_validity_notes: "6,141 visual mathematical reasoning examples across geometry, plots, charts, and scientific diagrams (testmini split)."
+  upstream_url: "https://mathvista.github.io/"
+
+- id: bench/geneval
+  name: "GenEval (Text-to-Image Compositional Alignment)"
+  domain: multimodal_long_context
+  field_ids: [field/arts-humanities, field/computer-science]
+  blocker_ids: []
+  introduced_date: "2023-10-17"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: null
+  saturation_status: approaching_ceiling
+  contamination_risk: low
+  construct_validity_notes: "Object-focused compositional prompt-following evaluation (0-100%) anchoring diffusion and flow-matching image generators (SDXL, SD3, DALL-E 3, FLUX, Imagen 3)."
+  upstream_url: "https://github.com/djghosh13/geneval"
+
+- id: bench/libero
+  name: "LIBERO (Lifelong Robot Manipulation Avg Success)"
+  domain: computer_use_gui
+  field_ids: [field/computer-science, field/engineering]
+  blocker_ids: [blk/physical-wetlab-latency, blk/continual-online-learning]
+  introduced_date: "2023-06-05"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: null
+  saturation_status: saturated
+  contamination_risk: low
+  construct_validity_notes: "Standardized 4-suite language-conditioned robotic manipulation benchmark (Spatial, Object, Goal, Long); primary VLA comparison anchor for pi0, OpenVLA, Octo, and GR00T."
+  upstream_url: "https://libero-project.github.io/"
+
+- id: bench/wmt14-5pair-en
+  name: "WMT 2014 (5-Pair X->EN BLEU-4, HELM Lite)"
+  domain: historical_saturated
+  field_ids: [field/computer-science, field/arts-humanities]
+  blocker_ids: []
+  introduced_date: "2014-06-26"
+  metric_unit: score_0_100
+  scale_min: 0
+  scale_max: 100
+  human_baseline: null
+  saturation_status: approaching_ceiling
+  contamination_risk: high
+  construct_validity_notes: "Stanford CRFM HELM Lite 5-pair machine translation aggregate (cs->en, de->en, fr->en, hi->en, ru->en, 4-gram BLEU-4 x 100); tracked separately from pure EN->DE bench/wmt14-en-de."
+  upstream_url: "https://crfm.stanford.edu/helm/lite/latest/"

@@ -18,7 +18,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `other-industry/pi0.6-pi-0.6` | π0.6 (pi-0.6) | T2 | `2025-11-17` | `robotics_vla` | `moe` | `L0_closed_api` | `Proprietary` | 5.26B | — | — |
+| `other-industry/pi0.6-pi-0.6` | π0.6 (pi-0.6) | T2 | `2025-11-17` | `robotics_vla` | `other` | `L0_closed_api` | `Proprietary` | 5.26B | — | — |
 
 ## Grounded Factual Overview
 

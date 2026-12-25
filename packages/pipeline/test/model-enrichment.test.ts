@@ -166,6 +166,16 @@ Example-7B is an Apache-2.0 licensed dense language model trained on open web an
       'Example-7B is an Apache-2.0 licensed dense language model trained on open web and scientific corpora for reproducible research.'
     )
 
+    // Reject emoji link-list banners and non-English-dominant paragraphs
+    const bannerAndCjkCard = `🎉 Phi-3.5: [[mini-instruct]](https://huggingface.co/microsoft/Phi-3.5-mini-instruct); [[MoE-instruct]](https://huggingface.co/microsoft/Phi-3.5-MoE-instruct)
+
+我们采用标准的 Decoder-only 结构设计了模型，使用 Rotary Embedding 的位置编码方法。
+
+Clean English fallback description explaining the model architecture, training corpus, and benchmark characteristics.`
+    expect(extractOpenCardIntroParagraph(bannerAndCjkCard)).toBe(
+      'Clean English fallback description explaining the model architecture, training corpus, and benchmark characteristics.'
+    )
+
     const synth = synthesizeFactualSummary({
       model: {
         id: 'acme/alpha-30b-a3b',

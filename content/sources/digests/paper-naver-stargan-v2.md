@@ -18,7 +18,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `naver/stargan-v2` | StarGAN v2 | T2 | `2019-12-04` | `diffusion_media` | `diffusion` | `L1_open_weights_restricted` | `Non-Commercial-Research` | 0.0877B | — | — |
+| `naver/stargan-v2` | StarGAN v2 | T2 | `2019-12-04` | `diffusion_media` | `vision_cnn` | `L1_open_weights_restricted` | `Non-Commercial-Research` | 0.0877B | — | — |
 
 ## Grounded Factual Overview
 

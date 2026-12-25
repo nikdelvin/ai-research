@@ -18,7 +18,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `other-industry/shufflenet-v1` | ShuffleNet v1 | T2 | `2017-07-03` | `scientific_domain` | `dense` | `L0_closed_api` | `Proprietary` | 0.00243B | — | — |
+| `other-industry/shufflenet-v1` | ShuffleNet v1 | T2 | `2017-07-03` | `scientific_domain` | `vision_cnn` | `L0_closed_api` | `Proprietary` | 0.00243B | — | — |
 
 ## Grounded Factual Overview
 

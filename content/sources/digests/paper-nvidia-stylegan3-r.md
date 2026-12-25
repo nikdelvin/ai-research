@@ -19,8 +19,8 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `nvidia/stylegan3-r` | StyleGAN3-R | T2 | `2021-06-21` | `diffusion_media` | `diffusion` | `L1_open_weights_restricted` | `Non-Commercial-Research` | 0.00158B | — | — |
-| `nvidia/stylegan3-t` | StyleGAN3-T | T2 | `2021-06-21` | `diffusion_media` | `diffusion` | `L1_open_weights_restricted` | `Non-Commercial-Research` | 0.00223B | — | — |
+| `nvidia/stylegan3-r` | StyleGAN3-R | T2 | `2021-06-21` | `diffusion_media` | `vision_cnn` | `L1_open_weights_restricted` | `Non-Commercial-Research` | 0.00158B | — | — |
+| `nvidia/stylegan3-t` | StyleGAN3-T | T2 | `2021-06-21` | `diffusion_media` | `vision_cnn` | `L1_open_weights_restricted` | `Non-Commercial-Research` | 0.00223B | — | — |
 
 ## Grounded Factual Overview
 

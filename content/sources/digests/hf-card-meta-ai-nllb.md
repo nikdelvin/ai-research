@@ -18,7 +18,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `meta-ai/nllb` | NLLB | T2 | `2022-07-06` | `llm_text` | `dense` | `L1_open_weights_restricted` | `CC-BY-NC-4.0` | 54.5B | 1k | — |
+| `meta-ai/nllb` | NLLB | T2 | `2022-07-06` | `llm_text` | `moe` | `L1_open_weights_restricted` | `CC-BY-NC-4.0` | 54.5B / 3.3B | 1k | — |
 
 ## Grounded Factual Overview
 

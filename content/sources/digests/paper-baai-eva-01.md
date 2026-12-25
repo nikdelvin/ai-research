@@ -18,7 +18,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `baai/eva-01` | EVA-01 | T2 | `2022-11-14` | `scientific_domain` | `dense` | `L2_open_weights_permissive` | `Open-Weights-Unrestricted` | 1.011B | — | — |
+| `baai/eva-01` | EVA-01 | T2 | `2022-11-14` | `scientific_domain` | `vision_cnn` | `L2_open_weights_permissive` | `Open-Weights-Unrestricted` | 1.011B | — | — |
 
 ## Grounded Factual Overview
 

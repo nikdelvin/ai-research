@@ -18,7 +18,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `other-industry/mythomax-l2-13b` | MythoMax 13B | T2 | `2023-07-02` | `llm_text` | `dense` | `L2_open_weights_permissive` | `Open-Weights` | 13B | 4k | — |
+| `other-industry/mythomax-l2-13b` | MythoMax 13B | T2 | `2023-07-02` | `llm_text` | `dense` | `L1_open_weights_restricted` | `Llama-2-Community` | 13B | 4k | — |
 
 ## Grounded Factual Overview
 

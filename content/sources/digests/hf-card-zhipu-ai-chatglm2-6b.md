@@ -18,7 +18,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `zhipu-ai/chatglm2-6b` | chatglm2-6b | T2 | `2023-06-24` | `llm_text` | `dense` | `L2_open_weights_permissive` | `Open-Weights` | 6.2B | 33k | 72.5 |
+| `zhipu-ai/chatglm2-6b` | chatglm2-6b | T2 | `2023-06-24` | `llm_text` | `dense` | `L1_open_weights_restricted` | `ChatGLM2-License` | 6.2B | 33k | 72.5 |
 
 ## Grounded Factual Overview
 

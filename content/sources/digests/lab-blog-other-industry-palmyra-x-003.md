@@ -26,4 +26,4 @@
 
 ## Empirical Evaluation Highlights
 
-- **Palmyra X 003** (`other-industry/palmyra-x-003`): `bench/gsm8k`: **83.1** (2026-12-25) · `bench/math`: **72.3** (2026-12-25) · `bench/legalbench`: **70.9** (2026-12-25) · `bench/mmlu`: **70.2** (2026-12-25) · `bench/medqa`: **68.4** (2026-12-25) · `bench/wmt14-en-de`: **26.2** (2026-12-25)
+- **Palmyra X 003** (`other-industry/palmyra-x-003`): `bench/gsm8k`: **83.1** (2026-12-25) · `bench/math`: **72.3** (2026-12-25) · `bench/legalbench`: **70.9** (2026-12-25) · `bench/mmlu`: **70.2** (2026-12-25) · `bench/medqa`: **68.4** (2026-12-25) · `bench/wmt14-5pair-en`: **26.2** (2026-12-25)

@@ -18,7 +18,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `meta-ai/movie-gen-video` | Movie Gen Video | T2 | `2024-10-04` | `diffusion_media` | `dense` | `L0_closed_api` | `Proprietary` | 30B | — | — |
+| `meta-ai/movie-gen-video` | Movie Gen Video | T2 | `2024-10-04` | `diffusion_media` | `diffusion` | `L0_closed_api` | `Proprietary` | 30B | — | — |
 
 ## Grounded Factual Overview
 

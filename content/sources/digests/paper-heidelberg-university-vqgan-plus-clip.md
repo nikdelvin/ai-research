@@ -18,7 +18,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `heidelberg-university/vqgan-plus-clip` | VQGAN + CLIP | T2 | `2020-12-17` | `diffusion_media` | `diffusion` | `L2_open_weights_permissive` | `Open-Weights-Unrestricted` | — | — | — |
+| `heidelberg-university/vqgan-plus-clip` | VQGAN + CLIP | T2 | `2020-12-17` | `diffusion_media` | `vision_cnn` | `L2_open_weights_permissive` | `Open-Weights-Unrestricted` | — | — | — |
 
 ## Grounded Factual Overview
 

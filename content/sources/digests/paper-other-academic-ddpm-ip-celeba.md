@@ -19,7 +19,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `other-academic/ddpm-ip-celeba` | DDPM-IP (CelebA) | T2 | `2023-01-27` | `diffusion_media` | `dense` | `L2_open_weights_permissive` | `Open-Weights-Unrestricted` | 0.295B | — | — |
+| `other-academic/ddpm-ip-celeba` | DDPM-IP (CelebA) | T2 | `2023-01-27` | `diffusion_media` | `diffusion` | `L2_open_weights_permissive` | `Open-Weights-Unrestricted` | 0.295B | — | — |
 
 ## Grounded Factual Overview
 

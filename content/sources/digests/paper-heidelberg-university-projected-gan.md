@@ -18,7 +18,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `heidelberg-university/projected-gan` | Projected GAN | T2 | `2021-11-01` | `diffusion_media` | `diffusion` | `L2_open_weights_permissive` | `Open-Weights-Unrestricted` | — | — | — |
+| `heidelberg-university/projected-gan` | Projected GAN | T2 | `2021-11-01` | `diffusion_media` | `vision_cnn` | `L2_open_weights_permissive` | `Open-Weights-Unrestricted` | — | — | — |
 
 ## Grounded Factual Overview
 

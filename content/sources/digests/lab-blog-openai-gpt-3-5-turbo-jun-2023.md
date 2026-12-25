@@ -26,4 +26,4 @@
 
 ## Empirical Evaluation Highlights
 
-- **GPT-3.5 Turbo (Jun 2023)** (`openai/gpt-3.5-turbo-jun-2023`): `bench/math`: **66.7** (2026-12-25) · `bench/winogrande`: **63.2** (2023-06-13) · `bench/medqa`: **62.2** (2026-12-25) · `bench/mmlu`: **61.4** (2026-12-25) · `bench/gsm8k`: **57.8** (2023-06-13) · `bench/legalbench`: **52.8** (2026-12-25) · `bench/bbh`: **48.8** (2023-06-13) · `bench/wmt14-en-de`: **18.8** (2026-12-25)
+- **GPT-3.5 Turbo (Jun 2023)** (`openai/gpt-3.5-turbo-jun-2023`): `bench/math`: **66.7** (2026-12-25) · `bench/winogrande`: **63.2** (2023-06-13) · `bench/medqa`: **62.2** (2026-12-25) · `bench/mmlu`: **61.4** (2026-12-25) · `bench/gsm8k`: **57.8** (2023-06-13) · `bench/legalbench`: **52.8** (2026-12-25) · `bench/bbh`: **48.8** (2023-06-13) · `bench/wmt14-5pair-en`: **18.8** (2026-12-25)

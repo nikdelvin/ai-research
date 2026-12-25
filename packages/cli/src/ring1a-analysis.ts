@@ -933,9 +933,19 @@ export const analyzeRing1a = (dbPath: string): Ring1aAnalysisReport => {
     const metrHorizonsPost2022 = fitMetrSeries(0.5)
 
     // Compute frontier by year (2017-2026) + FLOP disclosure rate (linguistic tokens exclude diffusion_media)
+    const COMPUTE_AGG_CTE = `compute_agg AS (
+      SELECT model_id,
+             MAX(training_flops_mid) AS training_flops_mid,
+             MAX(training_tokens_trillions) AS training_tokens_trillions,
+             MAX(training_power_mw) AS training_power_mw
+      FROM compute
+      GROUP BY model_id
+    )`
+
     const computeByYear = db
       .query(
-        `${ALL_MODELS_CTE}
+        `${ALL_MODELS_CTE},
+         ${COMPUTE_AGG_CTE}
          SELECT CAST(substr(m.release_date, 1, 4) AS INT) AS year,
                 COUNT(DISTINCT m.id) AS nModels,
                 COUNT(DISTINCT CASE WHEN c.training_flops_mid IS NOT NULL THEN m.id END) AS nWithFlops,
@@ -943,7 +953,7 @@ export const analyzeRing1a = (dbPath: string): Ring1aAnalysisReport => {
                 MAX(CASE WHEN m.modality_class != 'diffusion_media' THEN c.training_tokens_trillions END) AS maxTokensT,
                 MAX(c.training_power_mw) AS maxPowerMw
          FROM all_m m
-         LEFT JOIN compute c ON c.model_id = m.id
+         LEFT JOIN compute_agg c ON c.model_id = m.id
          WHERE CAST(substr(m.release_date, 1, 4) AS INT) BETWEEN 2017 AND 2026
          GROUP BY year
          ORDER BY year ASC`
@@ -973,10 +983,11 @@ export const analyzeRing1a = (dbPath: string): Ring1aAnalysisReport => {
       flopYears.map((r) => Math.log10(r.maxFlops ?? 1))
     )
 
-    // 2. 4-Factor Growth Accounting (compute x ECI)
+    // 2. 4-Factor Growth Accounting (compute x ECI) — aggregate compute per model_id to prevent fan-out
     const matchedEciCompute = db
       .query(
-        `${ALL_MODELS_CTE}
+        `${ALL_MODELS_CTE},
+         ${COMPUTE_AGG_CTE}
          SELECT cp.model_id AS modelId, m.release_date AS releaseDate,
                 m.openness_level AS opennessLevel, m.era_id AS eraId,
                 m.post_training_tags AS postTrainingTags,
@@ -985,7 +996,7 @@ export const analyzeRing1a = (dbPath: string): Ring1aAnalysisReport => {
                 c.training_tokens_trillions AS tokensT
          FROM composites cp
          JOIN all_m m ON cp.model_id = m.id
-         LEFT JOIN compute c ON c.model_id = m.id
+         LEFT JOIN compute_agg c ON c.model_id = m.id
          WHERE cp.index_id = 'epoch_eci'`
       )
       .all() as Array<{

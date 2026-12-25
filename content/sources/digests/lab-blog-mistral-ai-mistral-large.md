@@ -26,4 +26,4 @@
 
 ## Empirical Evaluation Highlights
 
-- **Mistral Large** (`mistral-ai/mistral-large`): `bench/openbookqa`: **91.3** (2026-04-30) · `bench/ifeval`: **87.7** (2026-11-28) · `bench/mbpp`: **86.3** (2025-03-22) · `bench/humaneval`: **82.9** (2025-03-20) · `bench/gsm8k`: **80.3** (2026-04-30) · `bench/math`: **75.0** (2026-12-25) · `bench/mmlu`: **74.4** (2026-04-30) · `bench/mmlu-pro`: **69.9** (2025-03-20)
+- **Mistral Large** (`mistral-ai/mistral-large`): `bench/openbookqa`: **91.3** (2026-04-30) · `bench/ifeval`: **87.7** (2026-11-28) · `bench/mbpp`: **86.3** (2025-03-22) · `bench/humaneval`: **82.9** (2025-03-20) · `bench/gsm8k`: **80.3** (2026-04-30) · `bench/mmlu`: **74.4** (2026-04-30) · `bench/math`: **71.3** (2026-04-30) · `bench/mmlu-pro`: **69.9** (2025-03-20)

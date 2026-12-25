@@ -18,7 +18,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `nvidia/diffusion-renderer` | Diffusion Renderer | T2 | `2025-03-22` | `diffusion_media` | `dense` | `L1_open_weights_restricted` | `Non-Commercial-Research` | 1.1B | — | — |
+| `nvidia/diffusion-renderer` | Diffusion Renderer | T2 | `2025-03-22` | `diffusion_media` | `diffusion` | `L1_open_weights_restricted` | `Non-Commercial-Research` | 1.1B | — | — |
 
 ## Grounded Factual Overview
 

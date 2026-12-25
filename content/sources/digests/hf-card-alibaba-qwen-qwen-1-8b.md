@@ -18,7 +18,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `alibaba-qwen/qwen-1-8b` | Qwen-1_8B | T2 | `2023-11-30` | `llm_text` | `dense` | `L2_open_weights_permissive` | `Open-Weights` | 1.84B | 8k | 53.4 |
+| `alibaba-qwen/qwen-1-8b` | Qwen-1_8B | T2 | `2023-11-30` | `llm_text` | `dense` | `L1_open_weights_restricted` | `Qwen-Research-License` | 1.84B | 8k | 53.4 |
 
 ## Grounded Factual Overview
 

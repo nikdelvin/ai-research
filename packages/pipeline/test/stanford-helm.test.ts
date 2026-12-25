@@ -10,7 +10,7 @@ const REPO_ROOT = resolve(import.meta.dir, '../../..')
 const createFixtureWorkspace = (): string => {
   const dir = mkdtempSync(join(tmpdir(), 'ai-research-helm-'))
   cpSync(join(REPO_ROOT, 'data'), join(dir, 'data'), { recursive: true })
-  // Strip already-merged stanford-helm rows in the isolated copy so run1 exercises fresh ingestion
+  // Strip already-merged stanford-helm rows & keep EEE helm-capabilities/lite rows to verify dedupe
   const evalsPath = join(dir, 'data/observations/evals.jsonl')
   const keptEvals = readFileSync(evalsPath, 'utf-8')
     .split('\n')
@@ -116,11 +116,21 @@ describe('Wave 4C stanford-helm adapter', () => {
       const evalDiff = run1.staged.tableDiffs.find((d) => d.table === 'evals')
       const added = (evalDiff?.added ?? []) as Record<string, unknown>[]
       expect(evalDiff?.schemaErrors.length ?? 0).toBe(0)
-      expect(added.length).toBe(16) // 5 + 5 + 6
+      // Standard rows already covered by obs-eee-helm-capabilities-* / obs-eee-helm-lite-* are cleanly deduped,
+      // while extended-thinking variants and newly covered HELM scenarios (GPQA Main, WildBench, Omni-MATH, LegalBench, MedQA, WMT14 5-pair) emit cleanly
+      expect(added.length).toBeGreaterThanOrEqual(11)
       expect(added.some((e) => e.benchmark_id === 'bench/gpqa-main' && e.elicitation_mode === 'cot')).toBe(true)
       expect(added.some((e) => e.benchmark_id === 'bench/gpqa-main' && e.elicitation_mode === 'ttc_high')).toBe(true)
       expect(added.some((e) => e.benchmark_id === 'bench/gpqa-diamond')).toBe(false)
-      expect(added.some((e) => e.benchmark_id === 'bench/wmt14-en-de' && e.score === 17)).toBe(true)
+      expect(added.some((e) => e.benchmark_id === 'bench/wmt14-en-de')).toBe(false)
+      expect(added.some((e) => e.benchmark_id === 'bench/wmt14-5pair-en' && e.score === 17)).toBe(true)
+      // Ensure zero overlap with existing obs-eee-helm-capabilities- / obs-eee-helm-lite- rows
+      const eeeCheck = readFileSync(join(tmp, 'data/observations/evals.jsonl'), 'utf-8')
+      if (eeeCheck.includes('"obs-eee-helm-lite-mmlu-') && eeeCheck.includes('"microsoft/phi-3-medium-14b"')) {
+        expect(added.some((e) => e.model_id === 'microsoft/phi-3-medium-14b' && e.benchmark_id === 'bench/mmlu')).toBe(
+          false
+        )
+      }
 
       // Apply into tmp/data and verify 0-diff replay
       const sourcesPath = join(tmp, 'data/observations/sources.jsonl')

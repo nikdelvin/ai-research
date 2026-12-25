@@ -18,7 +18,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `stepfun/step-5` | Step 5 | T2 | `2026-11-30` | `omni_multimodal` | `moe` | `L2_open_weights_permissive` | `Open-Weights` | 604.34B / 27B | 1049k | — |
+| `stepfun/step-5` | Step 5 | T2 | `2026-11-30` | `omni_multimodal` | `moe` | `L1_open_weights_restricted` | `Step-5-License` | 604.34B / 27B | 1049k | — |
 
 ## Grounded Factual Overview
 

@@ -18,7 +18,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `google-deepmind/dreamerv3` | DreamerV3 | T2 | `2023-01-10` | `scientific_domain` | `dense` | `L0_closed_api` | `Proprietary` | 0.2B | — | — |
+| `google-deepmind/dreamerv3` | DreamerV3 | T2 | `2023-01-10` | `scientific_domain` | `rl_policy` | `L0_closed_api` | `Proprietary` | 0.2B | — | — |
 
 ## Grounded Factual Overview
 

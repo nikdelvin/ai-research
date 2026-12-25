@@ -2,19 +2,19 @@
 
 **A unified, FAIR-compliant open dataset, reproducible scientific meta-analysis engine, epistemic audit ledger, and interactive observatory tracking artificial intelligence from 2017 Transformers through 2040+ trajectories.**
 
-> **Current Status**: Phase 2 (`Ring 1A`) Complete, All-Model Provenance Audited & Red-Team Hardened (`23,452` validated canonical records across `30` populated / `54` registered Zod v4 tables; `1,202`-model coverage audit: **`983/1,202` (`81.8%`)** 1-to-1 dedicated cards/papers [`252` verbatim OSI open-cards across `249` files + `731` dedicated HF/paper/card refs], **`1,140/1,202` (`94.8%`)** official lab/paper provenance incl. `157` shared family cards, **`62` (`5.2%`)** weak hub/OpenRouter fallbacks, **`512/1,202` (`42.6%`)** local `.md` artifacts; `18/18` zero-diff offline-reproducible adapters, `19`-node hardware/robotics SPOF DAG, `13` structural blockers, Pass `3e` + `4a–4g` scientific-integrity CI, SQLite FTS5 [`9` SQL views / `10` JSON views] + Parquet + Croissant `0.2.0-phase2` green) — Ready for Atomic Phase 3 (`P3.01`)  
+> **Current Status**: Phase 2 (`Ring 1A`) Complete, Full-Inventory Zero-Gap Milestone Achieved & 11-Round Zero-Flaw Convergence Certified (`24,644` validated canonical records across `30` populated / `54` registered Zod v4 tables; `9,223` deduplicated eval observations across `100` populated / `114` registered benchmarks & `490` evaluated models; `1,199`-model 5-state epistemic audit: **`0 / 17,985` (`0.0%`) `unfilled_gap`**, **`1,199 / 1,199` (`100.0%`)** local `.md` artifacts [`249` verbatim OSI open-cards + `830` grounded analytical digests], **`0 / 1,199`** thin/corrupt/non-English stubs, **`1,196 / 1,199` (`99.7%`)** official lab/paper provenance [`252` Grade `A` + `755` Grade `B` + `189` Grade `C`, `3` audited Grade `D` hubs, `0` Grade `E`/`F`], `22 / 22` exact `0`-diff offline-reproducible adapters, `19`-node hardware/robotics SPOF DAG, `13` structural blockers, Pass `3e` + `4a–4h` scientific-integrity CI, SQLite FTS5 [`9` SQL views / `10` JSON views] + Parquet + Croissant `0.2.0-phase2` green) — Ready for Atomic Phase 3 (`P3.01`)  
 > **Architecture**: Concentric 8-Paper Monograph Program + 10-Lens Living Observatory
 
 ## Project Navigation & Clean-Session Self-Containment
 
 | Document | Purpose |
 | :--- | :--- |
-| **[SPEC.md](./SPEC.md)** | Authoritative 16-section technical & scientific specification (`v1.3.5-spec`: schemas, benchmarks, metrics, 3 data waves, cliometrics, robotics, *Figures Behind*, Paper VIII synthesis, provider dictionary) |
+| **[SPEC.md](./SPEC.md)** | Authoritative 16-section technical & scientific specification (`v1.3.6-spec`: schemas, benchmarks, metrics, 3 data waves, cliometrics, robotics, *Figures Behind*, Paper VIII synthesis, provider dictionary) |
 | **[ROADMAP.md](./ROADMAP.md)** | Atomic 114-step execution ledger (`P0.01`–`P8.14`) isolating each data source, company/country/geopolitical/disaster supply-chain audit, forensic SPV/private-credit/governance/equity audit, robotics/labor replacement audit, documentary psychobiography audit, 6-domain AI Security audit pillar, copyright/China parallel-stack audit, theory validation, statistical model, manuscript, and lens |
 | **[AGENTS.md](./AGENTS.md)** | Clean-session engineering & scientific constitution (boot sequence, 6-stage loop, guardrails, commands, verified upstream technical quirks) |
 | **[STEP_PROMPT_TEMPLATE.md](./STEP_PROMPT_TEMPLATE.md)** | Copy-paste self-contained prompts to run any roadmap step in a fresh context window (`/plan /grill-me`) |
 | **[ATTRIBUTION.md](./ATTRIBUTION.md)** | Upstream datasets, SPDX licenses, metadata-only rule, and EvalEval anti-contamination compliance ledger |
-| **[model-coverage-inventory.md](./content/audits/model-coverage-inventory.md)** | Reproducible 30-column coverage & gap audit ledger across all `1,202` canonical models (`Grades A–F`, local `.md`, specs, evals, 18 sources) |
+| **[model-coverage-inventory.md](./content/audits/model-coverage-inventory.md)** | Reproducible 5-state epistemic & coverage audit ledger across all `1,199` deduplicated canonical models (`0 / 17,985` `unfilled_gap`, `100%` local `.md`, `Grades A–F`, specs, evals, 21 ingestion sources) |
 
 ## Quickstart (`Bun 1.4+`, Zero API Keys Required)
 
@@ -23,7 +23,7 @@ bun install
 bun run ci                 # typecheck + biome lint + bun test + validate + build:db + export:parquet
 bun run stats              # inspect populated canonical tables
 bun run analyze:ring1a     # reproduce Ring 1A (P2.15) structural-break, OLS, lag & bio-baseline metrics
-bun run inventory:models   # inspect 1,202-model 5-tier provenance & spec/eval gap matrix (--write for CSV/MD/HTML)
+bun run inventory:models   # inspect 1,199-model 5-state epistemic provenance & spec/eval matrix (--write for CSV/MD/HTML)
 bun run search "Skydive"   # full-text FTS5 search across all indexed entities
 bun run query "SELECT id, name, rlvr_verifiability_score_1_5 FROM v_field_capability_matrix LIMIT 8"
 ```

@@ -664,16 +664,23 @@ export const createHfCardsAdapter = (options: HfCardsAdapterOptions = {}): SyncA
             (t2.params_active_b === null || t2.params_active_b === undefined) &&
             parsedCfg.denseConfirmed &&
             nextTotalB !== null
+          const isVerifiedSparseMoe =
+            t2.architecture_type === 'moe' &&
+            typeof t2.params_total_b === 'number' &&
+            typeof t2.params_active_b === 'number' &&
+            t2.params_active_b < t2.params_total_b * 0.99
           const nextArchType =
             t2.architecture_type === 'hybrid_ssm'
               ? 'hybrid_ssm'
-              : parsedCfg.isMoe
+              : isVerifiedSparseMoe
                 ? 'moe'
-                : parsedCfg.denseConfirmed && t2.architecture_type === 'moe' && parsedCfg.architectureType !== null
-                  ? parsedCfg.architectureType
-                  : (t2.architecture_type ?? null) === null && parsedCfg.architectureType !== null
+                : parsedCfg.isMoe
+                  ? 'moe'
+                  : parsedCfg.denseConfirmed && t2.architecture_type === 'moe' && parsedCfg.architectureType !== null
                     ? parsedCfg.architectureType
-                    : (t2.architecture_type ?? null)
+                    : (t2.architecture_type ?? null) === null && parsedCfg.architectureType !== null
+                      ? parsedCfg.architectureType
+                      : (t2.architecture_type ?? null)
           const archChanged = nextArchType !== (t2.architecture_type ?? null)
           const inferredFam = (t2.family_id ?? null) === null ? inferFamilyId(t2.name, t2.org_id) : null
           const famChanged = inferredFam !== null

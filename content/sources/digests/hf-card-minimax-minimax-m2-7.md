@@ -18,7 +18,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `minimax/minimax-m2.7` | MiniMax M2.7 | T2 | `2026-03-18` | `llm_text` | `moe` | `L2_open_weights_permissive` | `Open-Weights` | 228.69B / 10B | 197k | — |
+| `minimax/minimax-m2.7` | MiniMax M2.7 | T2 | `2026-03-18` | `llm_text` | `moe` | `L1_open_weights_restricted` | `MiniMax-Community` | 228.69B / 10B | 197k | — |
 
 ## Grounded Factual Overview
 

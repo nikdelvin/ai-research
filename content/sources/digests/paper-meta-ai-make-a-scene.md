@@ -18,7 +18,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `meta-ai/make-a-scene` | Make-A-Scene | T2 | `2022-03-24` | `diffusion_media` | `diffusion` | `L0_closed_api` | `Proprietary` | 4B | — | — |
+| `meta-ai/make-a-scene` | Make-A-Scene | T2 | `2022-03-24` | `diffusion_media` | `dense` | `L0_closed_api` | `Proprietary` | 4B | — | — |
 
 ## Grounded Factual Overview
 

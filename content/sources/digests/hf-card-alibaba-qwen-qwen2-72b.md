@@ -26,7 +26,7 @@
 
 ## Empirical Evaluation Highlights
 
-- **Qwen2-72B** (`alibaba-qwen/qwen2-72b`): `bench/openbookqa`: **95.4** (2026-04-30) · `bench/gsm8k`: **92.5** (2026-05-07) · `bench/piqa`: **92.3** (2026-05-07) · `bench/hellaswag`: **91.3** (2026-05-07) · `bench/winogrande`: **84.7** (2026-05-07) · `bench/mmlu`: **83.8** (2024-06-09) · `bench/ifeval`: **82.5** (2026-11-28) · `bench/math`: **79.0** (2026-12-25)
+- **Qwen2-72B** (`alibaba-qwen/qwen2-72b`): `bench/openbookqa`: **95.4** (2026-04-30) · `bench/gsm8k`: **92.5** (2026-05-07) · `bench/piqa`: **92.3** (2026-05-07) · `bench/hellaswag`: **91.3** (2026-05-07) · `bench/winogrande`: **84.7** (2026-05-07) · `bench/mmlu`: **83.8** (2024-06-09) · `bench/ifeval`: **82.5** (2026-11-28) · `bench/math`: **79.0** (2026-04-30)
 
 ## Training Compute & Token Budgets
 

@@ -26,4 +26,4 @@
 
 ## Empirical Evaluation Highlights
 
-- **Cohere Command** (`cohere/cohere-command`): `bench/openbookqa`: **77.4** (2026-04-30) · `bench/legalbench`: **57.8** (2026-12-25) · `bench/mmlu`: **52.5** (2026-12-25) · `bench/gsm8k`: **45.2** (2026-04-30) · `bench/medqa`: **44.5** (2026-12-25) · `bench/math`: **23.6** (2026-04-30) · `bench/wmt14-en-de`: **8.8** (2026-12-25)
+- **Cohere Command** (`cohere/cohere-command`): `bench/openbookqa`: **77.4** (2026-04-30) · `bench/legalbench`: **57.8** (2026-12-25) · `bench/mmlu`: **52.5** (2026-04-30) · `bench/gsm8k`: **45.2** (2026-04-30) · `bench/medqa`: **44.5** (2026-12-25) · `bench/math`: **23.6** (2026-04-30) · `bench/wmt14-5pair-en`: **8.8** (2026-12-25)

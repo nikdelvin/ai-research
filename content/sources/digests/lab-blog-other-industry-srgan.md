@@ -18,7 +18,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `other-industry/srgan` | SRGAN | T2 | `2017-05-25` | `diffusion_media` | `diffusion` | `L0_closed_api` | `Proprietary` | — | — | — |
+| `other-industry/srgan` | SRGAN | T2 | `2017-05-25` | `diffusion_media` | `vision_cnn` | `L0_closed_api` | `Proprietary` | — | — | — |
 
 ## Grounded Factual Overview
 

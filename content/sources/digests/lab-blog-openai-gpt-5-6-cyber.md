@@ -22,4 +22,4 @@
 
 ## Grounded Factual Overview
 
-- **GPT-5.6 Cyber** (`openai/gpt-5.6-cyber`): https://openai.com/index/expanding-daybreak-as-the-cyber-defense-window-narrows/
+- **GPT-5.6 Cyber** (`openai/gpt-5.6-cyber`): OpenAI GPT-5.6-Cyber is a proprietary defensive-cybersecurity reasoning model introduced in OpenAI’s Daybreak cyber-defense program (October 2026) for vulnerability discovery, triage, and patch remediation.

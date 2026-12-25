@@ -35,6 +35,42 @@
   refresh_cadence: weekly
   caveats: "Official EvalEval Coalition CC-BY-4.0 aggregate warehouse pinned to evaleval/EEE_datastore commit SHA via manifest.json (viewer_parquets are capped at 100 preview rows). Decoded natively via hyparquet + node:zlib ZSTD; strict anti-contamination clause: aggregate score & harness metadata columns ONLY, zero raw prompts."
 
+- id: hf-open-llm
+  name: "Hugging Face Open LLM Leaderboard (v1 & v2)"
+  tier: A1
+  ring: "1A"
+  auth_mode: none
+  format: "Parquet"
+  license_spdx: "ODC-BY-1.0"
+  endpoint_or_url: "https://huggingface.co/api/datasets/open-llm-leaderboard/contents/parquet/default/train/0.parquet"
+  canonical_targets: ["evals"]
+  refresh_cadence: monthly
+  caveats: "Official zero-auth Parquet snapshots for Open LLM Leaderboard v1 (ARC, HellaSwag, MMLU, TruthfulQA, Winogrande, GSM8K) and v2 (unnormalized Raw IFEval, BBH, MATH Lvl 5, GPQA Main 448Q, MuSR, MMLU-Pro). Excludes Flagged and Merged checkpoints; deduplicated against evaleval-eee."
+
+- id: stanford-helm
+  name: "Stanford CRFM HELM (Capabilities & Lite)"
+  tier: A1
+  ring: "1A"
+  auth_mode: none
+  format: "JSON"
+  license_spdx: "Apache-2.0"
+  endpoint_or_url: "https://storage.googleapis.com/crfm-helm-public/capabilities/benchmark_output/releases/v1.12.0/groups/core_scenarios.json"
+  canonical_targets: ["evals", "aliases"]
+  refresh_cadence: monthly
+  caveats: "Zero-auth Stanford CRFM public GCS JSON leaderboards covering HELM Capabilities v1.12.0 (MMLU-Pro, GPQA, IFEval, WildBench, Omni-MATH) and HELM Lite v1.13.0 (MMLU, MATH, GSM8K, LegalBench, MedQA, WMT 2014)."
+
+- id: paper-evals
+  name: "Primary-Paper & Open-Card Verified Benchmark & Token Ledger"
+  tier: A1
+  ring: "1A"
+  auth_mode: none
+  format: "Curated Registry + Local Markdown"
+  license_spdx: "CC-BY-4.0"
+  endpoint_or_url: "https://arxiv.org/"
+  canonical_targets: ["evals", "compute"]
+  refresh_cadence: on_release
+  caveats: "Strictly tagged source_type=self_reported_paper citing canonical primary paper or model-card source_ids; covers Tier-1 classic anchors (Transformer 2017, BERT, GPT-3, Chinchilla), multimodal/domain anchors (MMMU, MathVista, ImageNet-1K, CASP14, GenEval, LIBERO), and deterministic training-token extraction from mirrored permissive HF open-cards."
+
 - id: metr-horizon
   name: "METR — Task Time Horizon (v1.0/v1.1), RE-Bench, and Developer RCTs"
   tier: A1

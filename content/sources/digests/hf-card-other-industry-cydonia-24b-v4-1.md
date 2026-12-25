@@ -18,7 +18,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `other-industry/cydonia-24b-v4.1` | Cydonia 24B V4.1 | T2 | `2025-09-27` | `llm_text` | `dense` | `L2_open_weights_permissive` | `Open-Weights` | 24B | 131k | — |
+| `other-industry/cydonia-24b-v4.1` | Cydonia 24B V4.1 | T2 | `2025-09-27` | `llm_text` | `dense` | `L1_open_weights_restricted` | `Custom-Open-Weights` | 24B | 131k | — |
 
 ## Grounded Factual Overview
 

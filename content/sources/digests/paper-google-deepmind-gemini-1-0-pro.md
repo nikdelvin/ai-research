@@ -28,7 +28,7 @@
 
 ## Empirical Evaluation Highlights
 
-- **Gemini 1.0 Pro** (`google-deepmind/gemini-1.0-pro`): `bench/openbookqa`: **83.6** (2026-11-29) · `bench/gsm8k`: **81.6** (2026-04-30) · `bench/mmlu`: **70.0** (2026-04-30) · `bench/math`: **66.5** (2026-04-30) · `bench/medqa`: **48.3** (2026-12-25) · `bench/legalbench`: **47.5** (2026-12-25) · `bench/gpqa-diamond`: **34.0** (2025-01-27) · `bench/wmt14-en-de`: **19.4** (2026-12-25)
+- **Gemini 1.0 Pro** (`google-deepmind/gemini-1.0-pro`): `bench/openbookqa`: **83.6** (2026-11-29) · `bench/gsm8k`: **81.6** (2026-04-30) · `bench/mmlu`: **70.0** (2026-04-30) · `bench/math`: **66.5** (2026-04-30) · `bench/medqa`: **48.3** (2026-12-25) · `bench/legalbench`: **47.5** (2026-12-25) · `bench/gpqa-diamond`: **34.0** (2025-01-27) · `bench/wmt14-5pair-en`: **19.4** (2026-12-25)
 
 ## Training Compute & Token Budgets
 

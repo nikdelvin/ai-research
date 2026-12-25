@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto'
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { DATASET_MANIFEST, type DatasetTableName } from '@ai-research/schema'
+import { DATASET_MANIFEST, type DatasetTableName, PERMISSIVE_SNAPSHOT_LICENSES } from '@ai-research/schema'
 import { type LoadedDataset, loadDataset } from './loader.ts'
 
 export type ParsedRow = Readonly<Record<string, unknown>>
@@ -378,7 +378,9 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     }
   }
 
-  // Pass 4b: Model active <= total parameters invariant & release-date index
+  // Pass 4b: Model parameter, sparse-MoE, and license-vs-openness invariants & release-date index
+  const PERMISSIVE_SNAPSHOT_SET = new Set<string>(PERMISSIVE_SNAPSHOT_LICENSES)
+  const PERMISSIVE_MODEL_LICENSES = new Set<string>([...PERMISSIVE_SNAPSHOT_LICENSES, 'Open-Weights-Unrestricted'])
   const modelReleaseById = new Map<string, string>()
   for (const table of ['models', 'models_tier2'] as const) {
     for (const row of parsed[table]) {
@@ -388,6 +390,9 @@ export const validateDataset = (rootDir: string): ValidationReport => {
       }
       const total = typeof row.params_total_b === 'number' ? row.params_total_b : null
       const active = typeof row.params_active_b === 'number' ? row.params_active_b : null
+      const arch = typeof row.architecture_type === 'string' ? row.architecture_type : null
+      const openness = typeof row.openness_level === 'string' ? row.openness_level : ''
+      const lic = typeof row.license_spdx === 'string' ? row.license_spdx : ''
       if (total !== null && active !== null && active > total * 1.001) {
         errors.push({
           pass: 'policy',
@@ -396,6 +401,83 @@ export const validateDataset = (rootDir: string): ValidationReport => {
           message: `params_active_b (${active}) exceeds params_total_b (${total})`
         })
       }
+      if (arch === 'moe' && total !== null && active !== null && active >= total * 0.99) {
+        errors.push({
+          pass: 'policy',
+          table,
+          location: `${loaded[table].filePath}#${id}`,
+          message: `architecture_type "moe" requires params_active_b (${active}) < params_total_b (${total})`
+        })
+      }
+      const isPermissiveTier =
+        openness === 'L2_open_weights_permissive' ||
+        openness === 'L3_open_weights_and_recipe' ||
+        openness === 'L4_fully_open_science'
+      if (isPermissiveTier && !PERMISSIVE_MODEL_LICENSES.has(lic)) {
+        errors.push({
+          pass: 'policy',
+          table,
+          location: `${loaded[table].filePath}#${id}`,
+          message: `openness_level "${openness}" requires an OSI/CC permissive SPDX or Open-Weights-Unrestricted license; got "${lic}"`
+        })
+      }
+      if (
+        (openness === 'L0_closed_api' || openness === 'L1_open_weights_restricted') &&
+        PERMISSIVE_SNAPSHOT_SET.has(lic)
+      ) {
+        errors.push({
+          pass: 'policy',
+          table,
+          location: `${loaded[table].filePath}#${id}`,
+          message: `openness_level "${openness}" conflicts with OSI-permissive license_spdx "${lic}"`
+        })
+      }
+    }
+  }
+
+  // Pass 4b.2: Family chronology guard (family.first_release_date <= member.release_date)
+  const familyFirstDateById = new Map<string, string>()
+  for (const row of parsed.families) {
+    if (typeof row.id === 'string' && typeof row.first_release_date === 'string') {
+      familyFirstDateById.set(row.id, row.first_release_date)
+    }
+  }
+  for (const table of ['models', 'models_tier2'] as const) {
+    for (const row of parsed[table]) {
+      const id = String(row.id ?? '?')
+      const famId = typeof row.family_id === 'string' ? row.family_id : null
+      const relDate = typeof row.release_date === 'string' ? row.release_date : null
+      if (!famId || !relDate) continue
+      const famStart = familyFirstDateById.get(famId)
+      if (famStart && relDate < famStart) {
+        errors.push({
+          pass: 'policy',
+          table,
+          location: `${loaded[table].filePath}#${id}`,
+          message: `member release_date (${relDate}) precedes family "${famId}" first_release_date (${famStart})`
+        })
+      }
+    }
+  }
+
+  // Pass 4b.3: Same-source compute deduplication guard (unique model_id × source_id)
+  const seenComputeModelSource = new Map<string, string>()
+  for (const row of parsed.compute) {
+    const recId = String(row.record_id ?? '?')
+    const modelId = typeof row.model_id === 'string' ? row.model_id : ''
+    const sourceId = typeof row.source_id === 'string' ? row.source_id : ''
+    if (!modelId || !sourceId) continue
+    const key = `${modelId}|${sourceId}`
+    const prev = seenComputeModelSource.get(key)
+    if (prev !== undefined) {
+      errors.push({
+        pass: 'policy',
+        table: 'compute',
+        location: `${loaded.compute.filePath}#${recId}`,
+        message: `duplicate compute record for (model_id="${modelId}", source_id="${sourceId}") — already emitted by "${prev}"`
+      })
+    } else {
+      seenComputeModelSource.set(key, recId)
     }
   }
 
@@ -668,6 +750,44 @@ export const validateDataset = (rootDir: string): ValidationReport => {
         table: 'compute',
         location: loc,
         message: `training_flops_low (${low}) exceeds training_flops_high (${high})`
+      })
+    }
+  }
+
+  // Pass 4h: Shared Hugging Face model repo deduplication guard (forbids split-identity duplicate models
+  // sharing an identical canonical https://huggingface.co/<org>/<repo> URL unless explicitly quantized derivatives)
+  const hfUrlBySourceId = new Map<string, string>()
+  for (const src of parsed.sources) {
+    const sid = typeof src.source_id === 'string' ? src.source_id : ''
+    const url = typeof src.canonical_url === 'string' ? src.canonical_url.trim().toLowerCase().replace(/\/+$/, '') : ''
+    if (sid && /^https:\/\/huggingface\.co\/[^/]+\/[^/]+$/.test(url)) {
+      hfUrlBySourceId.set(sid, url)
+    }
+  }
+  const QUANT_DERIVATIVE_RE = /(gguf|int4|int8|fp8|awq|gptq)$/i
+  const modelsByHfUrl = new Map<string, string[]>()
+  for (const table of ['models', 'models_tier2'] as const) {
+    for (const row of parsed[table]) {
+      const id = typeof row.id === 'string' ? row.id : ''
+      const sids = Array.isArray(row.primary_source_ids) ? row.primary_source_ids : []
+      for (const sid of sids) {
+        if (typeof sid !== 'string') continue
+        const hfUrl = hfUrlBySourceId.get(sid)
+        if (!hfUrl) continue
+        const list = modelsByHfUrl.get(hfUrl) ?? []
+        if (!list.includes(id)) list.push(id)
+        modelsByHfUrl.set(hfUrl, list)
+      }
+    }
+  }
+  for (const [hfUrl, modelIds] of modelsByHfUrl.entries()) {
+    const nonQuant = modelIds.filter((mid) => !QUANT_DERIVATIVE_RE.test(mid))
+    if (nonQuant.length > 1) {
+      errors.push({
+        pass: 'policy',
+        table: 'models_tier2',
+        location: `models#${nonQuant.join(',')}`,
+        message: `Split-identity duplicate models share identical Hugging Face repo ${hfUrl}: ${nonQuant.join(', ')}`
       })
     }
   }

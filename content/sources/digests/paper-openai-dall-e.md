@@ -19,7 +19,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `openai/dall-e` | DALL-E | T2 | `2021-01-05` | `diffusion_media` | `diffusion` | `L0_closed_api` | `Proprietary` | 12B | — | — |
+| `openai/dall-e` | DALL-E | T2 | `2021-01-05` | `diffusion_media` | `dense` | `L0_closed_api` | `Proprietary` | 12B | — | — |
 
 ## Grounded Factual Overview
 

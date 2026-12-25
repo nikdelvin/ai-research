@@ -26,4 +26,4 @@
 
 ## Empirical Evaluation Highlights
 
-- **Qwen1.5-32B** (`alibaba-qwen/qwen1.5-32b`): `bench/openbookqa`: **93.2** (2026-04-30) · `bench/piqa`: **87.0** (2026-05-07) · `bench/hellaswag`: **86.5** (2026-05-07) · `bench/gsm8k`: **83.8** (2026-05-07) · `bench/winogrande`: **81.3** (2024-05-15) · `bench/mmlu`: **76.2** (2026-05-07) · `bench/math`: **73.3** (2026-12-25) · `bench/medqa`: **65.6** (2026-12-25)
+- **Qwen1.5-32B** (`alibaba-qwen/qwen1.5-32b`): `bench/openbookqa`: **93.2** (2026-04-30) · `bench/piqa`: **87.0** (2026-05-07) · `bench/hellaswag`: **86.5** (2026-05-07) · `bench/gsm8k`: **83.8** (2026-05-07) · `bench/winogrande`: **81.3** (2024-05-15) · `bench/mmlu`: **76.2** (2026-05-07) · `bench/math`: **73.3** (2026-04-30) · `bench/medqa`: **65.6** (2026-12-25)

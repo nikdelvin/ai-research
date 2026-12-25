@@ -620,7 +620,63 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
         'utf-8'
       )
 
-      // 7. Pass 3e: Milestone dangling linked_entity_id
+      // 7. Pass 3e: Milestone dangling linked_entity_id + Pass 4b MoE active == total contradiction
+      const t2Path = join(tmp, 'data/registries/models-tier2.jsonl')
+      const origT2 = readFileSync(t2Path, 'utf-8').trimEnd()
+      writeFileSync(
+        t2Path,
+        `${origT2}\n${JSON.stringify({
+          id: 'openai/p4-moe-equal-active',
+          family_id: null,
+          org_id: 'openai',
+          era_id: 'epoch-4-rlvr-agents-computer-use',
+          tier: 2,
+          name: 'P4 MoE Equal Active',
+          release_date: '2026-01-01',
+          parent_model_id: null,
+          modality_class: 'llm_text',
+          input_modalities: ['text'],
+          output_modalities: ['text'],
+          openness_level: 'L2_open_weights_permissive',
+          license_spdx: 'Apache-2.0',
+          architecture_type: 'moe',
+          is_standalone_release: true,
+          params_total_b: 20,
+          params_active_b: 20,
+          context_window_tokens: 8192,
+          effective_context_95pct: null,
+          post_training_tags: [],
+          consumer_hw_runnable_date: null,
+          primary_source_ids: ['src-epoch-notable-ai-models-2026-12-24'],
+          summary: 'Synthetic MoE model with active == total to verify Pass 4b catches sparse-MoE contradiction.'
+        })}\n${JSON.stringify({
+          id: 'openai/p4-bad-license-openness',
+          family_id: null,
+          org_id: 'openai',
+          era_id: 'epoch-4-rlvr-agents-computer-use',
+          tier: 2,
+          name: 'P4 Bad License Openness',
+          release_date: '2026-01-01',
+          parent_model_id: null,
+          modality_class: 'llm_text',
+          input_modalities: ['text'],
+          output_modalities: ['text'],
+          openness_level: 'L2_open_weights_permissive',
+          license_spdx: 'Open-Weights',
+          architecture_type: 'dense',
+          is_standalone_release: true,
+          params_total_b: 7,
+          params_active_b: 7,
+          context_window_tokens: 8192,
+          effective_context_95pct: null,
+          post_training_tags: [],
+          consumer_hw_runnable_date: null,
+          primary_source_ids: ['src-hf-card-alibaba-qwen-qwen-2-5-72b'],
+          summary: 'Synthetic L2 model with unverified generic Open-Weights license and duplicate HF repo URL.'
+        })}\n`,
+        'utf-8'
+      )
+
       const msPath = join(tmp, 'data/observations/milestones.jsonl')
       const origMs = readFileSync(msPath, 'utf-8').trimEnd()
       writeFileSync(
@@ -688,6 +744,27 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(rep.errors.some((e) => e.table === 'milestones' && e.message.includes('Dangling linked_entity_id'))).toBe(
         true
       )
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.location.includes('openai/p4-moe-equal-active') &&
+            e.message.includes('architecture_type "moe" requires params_active_b')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.location.includes('openai/p4-bad-license-openness') &&
+            e.message.includes('requires an OSI/CC permissive SPDX')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.message.includes('Split-identity duplicate models share identical Hugging Face repo') &&
+            e.message.includes('openai/p4-bad-license-openness')
+        )
+      ).toBe(true)
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }

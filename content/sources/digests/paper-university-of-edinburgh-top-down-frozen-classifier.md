@@ -18,7 +18,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `university-of-edinburgh/top-down-frozen-classifier` | top-down frozen classifier | T2 | `2021-02-09` | `diffusion_media` | `diffusion` | `L0_closed_api` | `Proprietary` | — | — | — |
+| `university-of-edinburgh/top-down-frozen-classifier` | top-down frozen classifier | T2 | `2021-02-09` | `diffusion_media` | `encoder_only` | `L0_closed_api` | `Proprietary` | — | — | — |
 
 ## Grounded Factual Overview
 

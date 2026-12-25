@@ -19,7 +19,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `google-deepmind/gshard-dense` | GShard (dense) | T2 | `2020-06-30` | `llm_text` | `moe` | `L0_closed_api` | `Proprietary` | 2.3B | — | — |
+| `google-deepmind/gshard-dense` | GShard (dense) | T2 | `2020-06-30` | `llm_text` | `dense` | `L0_closed_api` | `Proprietary` | 2.3B | — | — |
 
 ## Grounded Factual Overview
 

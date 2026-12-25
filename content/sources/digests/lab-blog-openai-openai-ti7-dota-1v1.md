@@ -18,7 +18,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `openai/openai-ti7-dota-1v1` | OpenAI TI7 DOTA 1v1 | T2 | `2017-08-11` | `scientific_domain` | `—` | `L0_closed_api` | `Proprietary` | — | — | — |
+| `openai/openai-ti7-dota-1v1` | OpenAI TI7 DOTA 1v1 | T2 | `2017-08-11` | `scientific_domain` | `rl_policy` | `L0_closed_api` | `Proprietary` | — | — | — |
 
 ## Grounded Factual Overview
 

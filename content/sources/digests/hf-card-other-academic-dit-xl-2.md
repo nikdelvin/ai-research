@@ -18,7 +18,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `other-academic/dit-xl-2` | DiT-XL/2 | T2 | `2023-03-02` | `diffusion_media` | `dense` | `L1_open_weights_restricted` | `Non-Commercial-Research` | 0.675B | — | — |
+| `other-academic/dit-xl-2` | DiT-XL/2 | T2 | `2023-03-02` | `diffusion_media` | `diffusion` | `L1_open_weights_restricted` | `Non-Commercial-Research` | 0.675B | — | — |
 
 ## Grounded Factual Overview
 

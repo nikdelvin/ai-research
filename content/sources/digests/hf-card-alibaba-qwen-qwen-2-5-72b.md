@@ -19,12 +19,10 @@
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
 | `alibaba-qwen/qwen-2.5-72b` | Qwen 2.5 72B | T1 | `2024-09-19` | `llm_code` | `dense` | `L1_open_weights_restricted` | `Qwen-License` | 72.7B | 131k | 127.6 |
-| `alibaba-qwen/qwen2.5-instruct-72b` | Qwen2.5 Instruct (72B) | T2 | `2024-09-19` | `llm_text` | `dense` | `L1_open_weights_restricted` | `Qwen-License` | 72.7B | 33k | — |
 
 ## Grounded Factual Overview
 
 - **Qwen 2.5 72B** (`alibaba-qwen/qwen-2.5-72b`): Trained on 18T tokens, establishing high-efficiency open-weight leadership in coding and mathematics.
-- **Qwen2.5 Instruct (72B)** (`alibaba-qwen/qwen2.5-instruct-72b`): Qwen2.5 is the latest series of Qwen large language models. For Qwen2.5, we release a number of base language models and instruction-tuned language models ranging from 0.5 to 72 billion parameters. Qwen2.5 brings the following improvements upon Qwen2: Significantly more knowledge and has greatly improved capabilities in coding and mathematics, thanks to our specialized expert models in these domains. Significant improvements in instruction following, generating long texts (over 8K tokens), understanding structur...
 
 ## Empirical Evaluation Highlights
 
@@ -33,4 +31,3 @@
 ## Training Compute & Token Budgets
 
 - **Qwen 2.5 72B** (`alibaba-qwen/qwen-2.5-72b`): `7.80e+24 FLOP` · `18T tokens`
-- **Qwen2.5 Instruct (72B)** (`alibaba-qwen/qwen2.5-instruct-72b`): `7.85e+24 FLOP`
