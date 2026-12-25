@@ -53,6 +53,14 @@ import {
   PolicySocialEventSchema,
   StructuredFinancingDealSchema
 } from './macro.ts'
+import { FigureRelationshipSchema, FigureStanceShiftSchema, KeyFigureSchema } from './people.ts'
+import {
+  EmbodiedAiModelSchema,
+  OccupationAutomationExposureSchema,
+  RoboticsDeploymentSeriesSchema,
+  RobotPlatformSchema
+} from './robotics.ts'
+import { CrossRingMechanismSchema, SynthesisFindingSchema } from './synthesis.ts'
 
 export type DatasetTableName =
   | 'eras'
@@ -89,6 +97,10 @@ export type DatasetTableName =
   | 'structured_financing_deals'
   | 'policy_social_events'
   | 'macro_labor_series'
+  | 'robot_platforms'
+  | 'robotics_deployments'
+  | 'occupation_exposure'
+  | 'embodied_models'
   | 'long_waves'
   | 'sovereign_macro'
   | 'demographics_fiscal'
@@ -96,10 +108,15 @@ export type DatasetTableName =
   | 'defense_budgets'
   | 'supply_chokepoints'
   | 'sociology_indicators'
+  | 'key_figures'
+  | 'figure_relationships'
+  | 'figure_stance_shifts'
   | 'claim_audits'
   | 'security_audits'
   | 'forecasts'
   | 'prisma_logs'
+  | 'cross_ring_mechanisms'
+  | 'synthesis_findings'
 
 export interface ForeignKeySpec {
   readonly field: string
@@ -110,7 +127,7 @@ export interface ForeignKeySpec {
 
 export interface DatasetEntrySpec {
   readonly table: DatasetTableName
-  readonly ring: '1A' | '1B' | '2' | '3' | '4'
+  readonly ring: '1A' | '1B' | '2' | '2B' | '3' | '3B' | '4' | 'X'
   readonly filePath: string
   readonly format: 'yaml' | 'jsonl'
   readonly primaryKey: string | null
@@ -218,7 +235,7 @@ export const DATASET_MANIFEST: readonly DatasetEntrySpec[] = [
     primaryKey: 'id',
     schema: ModelReleaseSchema,
     fks: [
-      { field: 'family_id', targetTable: 'families' },
+      { field: 'family_id', targetTable: 'families', nullable: true },
       { field: 'org_id', targetTable: 'orgs' },
       { field: 'era_id', targetTable: 'eras' },
       { field: 'parent_model_id', targetTable: 'models', nullable: true },
@@ -234,10 +251,11 @@ export const DATASET_MANIFEST: readonly DatasetEntrySpec[] = [
     primaryKey: 'id',
     schema: ModelReleaseSchema,
     fks: [
-      { field: 'family_id', targetTable: 'families' },
+      { field: 'family_id', targetTable: 'families', nullable: true },
       { field: 'org_id', targetTable: 'orgs' },
       { field: 'era_id', targetTable: 'eras' }
-    ]
+    ],
+    searchFields: { title: 'name', body: ['org_id', 'openness_level', 'modality_class', 'summary'] }
   },
   {
     table: 'aliases',
@@ -512,6 +530,61 @@ export const DATASET_MANIFEST: readonly DatasetEntrySpec[] = [
       { field: 'source_id', targetTable: 'sources' }
     ]
   },
+  // Ring 2B — Embodied AI, Robotics Scaling & Repetitive-Workspace Labor Replacement
+  {
+    table: 'robot_platforms',
+    ring: '2B',
+    filePath: 'data/robotics/platforms.yaml',
+    format: 'yaml',
+    primaryKey: 'id',
+    schema: RobotPlatformSchema,
+    fks: [{ field: 'org_id', targetTable: 'orgs' }],
+    searchFields: {
+      title: 'name',
+      body: ['form_factor', 'status', 'embodied_ai_stack', 'human_teleop_ratio_notes', 'primary_use_cases', 'notes']
+    }
+  },
+  {
+    table: 'robotics_deployments',
+    ring: '2B',
+    filePath: 'data/robotics/deployments.jsonl',
+    format: 'jsonl',
+    primaryKey: 'record_id',
+    schema: RoboticsDeploymentSeriesSchema,
+    fks: [
+      { field: 'linked_org_id', targetTable: 'orgs', nullable: true },
+      { field: 'source_id', targetTable: 'sources' }
+    ]
+  },
+  {
+    table: 'occupation_exposure',
+    ring: '2B',
+    filePath: 'data/robotics/occupation-exposure.jsonl',
+    format: 'jsonl',
+    primaryKey: 'occ_id',
+    schema: OccupationAutomationExposureSchema,
+    fks: [{ field: 'source_id', targetTable: 'sources' }],
+    searchFields: {
+      title: 'title',
+      body: ['soc_or_isco_code', 'sector_group', 'notes']
+    }
+  },
+  {
+    table: 'embodied_models',
+    ring: '2B',
+    filePath: 'data/robotics/embodied-models.jsonl',
+    format: 'jsonl',
+    primaryKey: 'id',
+    schema: EmbodiedAiModelSchema,
+    fks: [
+      { field: 'org_id', targetTable: 'orgs' },
+      { field: 'source_id', targetTable: 'sources' }
+    ],
+    searchFields: {
+      title: 'name',
+      body: ['architecture_type', 'openness_level', 'zero_shot_eval_notes']
+    }
+  },
   // Ring 3 — Long-Durée History, Geopolitics & Metascience
   {
     table: 'long_waves',
@@ -591,6 +664,57 @@ export const DATASET_MANIFEST: readonly DatasetEntrySpec[] = [
     schema: SociologyIndicatorSchema,
     fks: [{ field: 'source_id', targetTable: 'sources' }]
   },
+  // Ring 3B — Figures Behind (Documentary Psychobiography, Worldviews & Power Networks)
+  {
+    table: 'key_figures',
+    ring: '3B',
+    filePath: 'data/people/figures.yaml',
+    format: 'yaml',
+    primaryKey: 'id',
+    schema: KeyFigureSchema,
+    fks: [
+      { field: 'primary_org_id', targetTable: 'orgs' },
+      { field: 'affiliated_org_ids', targetTable: 'orgs', isArray: true },
+      { field: 'primary_source_ids', targetTable: 'sources', isArray: true }
+    ],
+    searchFields: {
+      title: 'full_name',
+      body: [
+        'cohorts',
+        'formative_background_summary',
+        'personal_growth_trajectory',
+        'stated_worldview_tags',
+        'decision_style_notes',
+        'governance_control_notes',
+        'key_tension_points'
+      ]
+    }
+  },
+  {
+    table: 'figure_relationships',
+    ring: '3B',
+    filePath: 'data/people/relationships.jsonl',
+    format: 'jsonl',
+    primaryKey: 'edge_id',
+    schema: FigureRelationshipSchema,
+    fks: [
+      { field: 'source_figure_id', targetTable: 'key_figures' },
+      { field: 'target_figure_id', targetTable: 'key_figures' },
+      { field: 'source_id', targetTable: 'sources' }
+    ]
+  },
+  {
+    table: 'figure_stance_shifts',
+    ring: '3B',
+    filePath: 'data/people/stance-shifts.jsonl',
+    format: 'jsonl',
+    primaryKey: 'shift_id',
+    schema: FigureStanceShiftSchema,
+    fks: [
+      { field: 'figure_id', targetTable: 'key_figures' },
+      { field: 'source_ids', targetTable: 'sources', isArray: true }
+    ]
+  },
   // Ring 4 — Epistemic Audits, Pre-Registered Forecasts & PRISMA
   {
     table: 'claim_audits',
@@ -637,6 +761,50 @@ export const DATASET_MANIFEST: readonly DatasetEntrySpec[] = [
     primaryKey: 'sweep_id',
     schema: PrismaScreeningLogSchema,
     fks: []
+  },
+  // Ring X — Cross-Domain Epilogue & Living Meta-Analysis Verdict (Paper VIII)
+  {
+    table: 'cross_ring_mechanisms',
+    ring: 'X',
+    filePath: 'data/synthesis/mechanisms.yaml',
+    format: 'yaml',
+    primaryKey: 'id',
+    schema: CrossRingMechanismSchema,
+    fks: [
+      { field: 'linked_blocker_ids', targetTable: 'blockers', isArray: true },
+      { field: 'favors_regime_ids', targetTable: 'regimes', isArray: true },
+      { field: 'opposes_regime_ids', targetTable: 'regimes', isArray: true },
+      { field: 'source_ids', targetTable: 'sources', isArray: true }
+    ],
+    searchFields: {
+      title: 'name',
+      body: ['loop_polarity', 'mechanism_summary', 'transmission_channel', 'counter_mechanism_notes']
+    }
+  },
+  {
+    table: 'synthesis_findings',
+    ring: 'X',
+    filePath: 'data/synthesis/findings.jsonl',
+    format: 'jsonl',
+    primaryKey: 'finding_id',
+    schema: SynthesisFindingSchema,
+    fks: [
+      { field: 'linked_mechanism_ids', targetTable: 'cross_ring_mechanisms', isArray: true },
+      { field: 'linked_blocker_ids', targetTable: 'blockers', isArray: true },
+      { field: 'linked_regime_ids', targetTable: 'regimes', isArray: true },
+      { field: 'source_ids', targetTable: 'sources', isArray: true }
+    ],
+    searchFields: {
+      title: 'title',
+      body: [
+        'finding_kind',
+        'headline_claim',
+        'quantitative_effect_summary',
+        'baseline_or_prior_refuted',
+        'counter_evidence_and_limits',
+        'falsification_trigger'
+      ]
+    }
   }
 ]
 
@@ -677,7 +845,7 @@ export const buildCroissantMetadata = (files: readonly CroissantFileEntry[]) => 
   name: 'ai-research',
   description:
     'Unified FAIR open dataset, meta-analysis engine, and observatory tracking AI capabilities, training corpora, infrastructure, macro-history, and trajectories (2017-2040+).',
-  version: '0.1.0-phase1',
+  version: '0.2.0-phase2',
   license: 'https://creativecommons.org/licenses/by/4.0/',
   url: 'https://github.com/nikdelvin/ai-research',
   datePublished: new Date().toISOString().slice(0, 10),

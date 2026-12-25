@@ -2,18 +2,19 @@
 
 **A unified, FAIR-compliant open dataset, reproducible scientific meta-analysis engine, epistemic audit ledger, and interactive observatory tracking artificial intelligence from 2017 Transformers through 2040+ trajectories.**
 
-> **Current Status**: Phase 1 Complete (`308` validated canonical records, `38` Zod v4 schemas, 16-node hardware SPOF DAG, 13 structural blockers, SQLite FTS5 + Parquet + CI green) — Executing Atomic Phase 2 (`P2.01`)  
-> **Architecture**: Concentric 5-Paper Monograph Program + 7-Lens Living Observatory
+> **Current Status**: Phase 2 (`Ring 1A`) Complete, All-Model Provenance Audited & Red-Team Hardened (`23,452` validated canonical records across `30` populated / `54` registered Zod v4 tables; `1,202`-model coverage audit: **`983/1,202` (`81.8%`)** 1-to-1 dedicated cards/papers [`252` verbatim OSI open-cards across `249` files + `731` dedicated HF/paper/card refs], **`1,140/1,202` (`94.8%`)** official lab/paper provenance incl. `157` shared family cards, **`62` (`5.2%`)** weak hub/OpenRouter fallbacks, **`512/1,202` (`42.6%`)** local `.md` artifacts; `18/18` zero-diff offline-reproducible adapters, `19`-node hardware/robotics SPOF DAG, `13` structural blockers, Pass `3e` + `4a–4g` scientific-integrity CI, SQLite FTS5 [`9` SQL views / `10` JSON views] + Parquet + Croissant `0.2.0-phase2` green) — Ready for Atomic Phase 3 (`P3.01`)  
+> **Architecture**: Concentric 8-Paper Monograph Program + 10-Lens Living Observatory
 
 ## Project Navigation & Clean-Session Self-Containment
 
 | Document | Purpose |
 | :--- | :--- |
-| **[SPEC.md](./SPEC.md)** | Authoritative 16-section technical & scientific specification (schemas, benchmarks, metrics, 3 data waves, cliometrics, provider dictionary) |
-| **[ROADMAP.md](./ROADMAP.md)** | Atomic 90-step execution ledger (`P0.01`–`P6.11`) isolating each data source, company/country/geopolitical/disaster supply-chain audit, forensic SPV/private-credit/governance/equity audit, 6-domain AI Security audit pillar, copyright/China parallel-stack audit, evidence sweep, theory validation, statistical model, manuscript, and lens |
+| **[SPEC.md](./SPEC.md)** | Authoritative 16-section technical & scientific specification (`v1.3.5-spec`: schemas, benchmarks, metrics, 3 data waves, cliometrics, robotics, *Figures Behind*, Paper VIII synthesis, provider dictionary) |
+| **[ROADMAP.md](./ROADMAP.md)** | Atomic 114-step execution ledger (`P0.01`–`P8.14`) isolating each data source, company/country/geopolitical/disaster supply-chain audit, forensic SPV/private-credit/governance/equity audit, robotics/labor replacement audit, documentary psychobiography audit, 6-domain AI Security audit pillar, copyright/China parallel-stack audit, theory validation, statistical model, manuscript, and lens |
 | **[AGENTS.md](./AGENTS.md)** | Clean-session engineering & scientific constitution (boot sequence, 6-stage loop, guardrails, commands, verified upstream technical quirks) |
 | **[STEP_PROMPT_TEMPLATE.md](./STEP_PROMPT_TEMPLATE.md)** | Copy-paste self-contained prompts to run any roadmap step in a fresh context window (`/plan /grill-me`) |
 | **[ATTRIBUTION.md](./ATTRIBUTION.md)** | Upstream datasets, SPDX licenses, metadata-only rule, and EvalEval anti-contamination compliance ledger |
+| **[model-coverage-inventory.md](./content/audits/model-coverage-inventory.md)** | Reproducible 30-column coverage & gap audit ledger across all `1,202` canonical models (`Grades A–F`, local `.md`, specs, evals, 18 sources) |
 
 ## Quickstart (`Bun 1.4+`, Zero API Keys Required)
 
@@ -21,6 +22,8 @@
 bun install
 bun run ci                 # typecheck + biome lint + bun test + validate + build:db + export:parquet
 bun run stats              # inspect populated canonical tables
+bun run analyze:ring1a     # reproduce Ring 1A (P2.15) structural-break, OLS, lag & bio-baseline metrics
+bun run inventory:models   # inspect 1,202-model 5-tier provenance & spec/eval gap matrix (--write for CSV/MD/HTML)
 bun run search "Skydive"   # full-text FTS5 search across all indexed entities
 bun run query "SELECT id, name, rlvr_verifiability_score_1_5 FROM v_field_capability_matrix LIMIT 8"
 ```
@@ -39,21 +42,24 @@ bun run query "SELECT id, name, rlvr_verifiability_score_1_5 FROM v_field_capabi
 
 ---
 
-## Concentric 5-Paper Monograph Program
+## Concentric 8-Paper Monograph Program
 
 | Ring | Manuscript Track | Core Focus |
 | :--- | :--- | :--- |
-| **Ring 1** | **Paper I** | Capability Epochs, 4-Factor Growth Accounting, and Compute-Normalized Progress (2017–2026+) |
-| **Ring 1** | **Paper II** | Global AI Training Data Universe, Scientific Field Token Budgets, and Wave 3 Behavioral Telemetry |
+| **Ring 1A** | **Paper I** | Capability Epochs, 4-Factor Growth Accounting, and Compute-Normalized Progress (2017–2026+) |
+| **Ring 1B** | **Paper II** | Global AI Training Data Universe, Scientific Field Token Budgets, and Wave 3 Behavioral Telemetry |
 | **Ring 2** | **Paper III** | Physical Infrastructure, Capital Debt, Tech-Bubble Cliometrics, and the Automation-Demand Paradox |
+| **Ring 2B** | **Paper VI** | Embodied AI, Robotics Scaling, Unemployment Dynamics, and Repetitive-Workspace Labor Replacement (2015–2040+) |
 | **Ring 3** | **Paper IV** | Long-Durée Cycles, Sovereign Defense Floors, Demographic-Fiscal Shocks, Sociology, and Metascience TFP |
-| **Ring 4** | **Paper V** | Measurement Validity, Structural Bottlenecks, and Universal Multi-Decade AI Trajectories (2025–2040+) |
+| **Ring 3B** | **Paper VII** | *Figures Behind*: Documentary Psychobiography, Worldview Evolution, Governance Forensics, and Power Networks |
+| **Ring 4** | **Paper V** | Measurement Validity, Defensive AI Security Pillar, Structural Bottlenecks, and Universal Trajectories (2025–2040+) |
+| **Ring X** | **Paper VIII** | Cross-Domain Epilogue: Coupled Feedback Loops, Scientific Breakthroughs, and Unified Meta-Analytic Verdict |
 
 ---
 
 ## Technical Stack
 
-- **Data & Observatory Runtime (`Bun` + `TypeScript`)**: Zod v4 canonical schemas (`data/` YAML & append-only JSONL) → compiled `bun:sqlite` (FTS5) + Parquet exports → CLI query/audit tools + static **Astro Starlight & React 19** 7-lens interactive observatory.
+- **Data & Observatory Runtime (`Bun` + `TypeScript`)**: Zod v4 canonical schemas (`data/` YAML & append-only JSONL) → compiled `bun:sqlite` (FTS5) + Parquet exports → CLI query/audit tools + static **Astro Starlight & React 19** 10-lens interactive observatory.
 - **Statistical Reproduction Layer (`Python` `uv` + `Quarto`)**: Read-only consumer of exported SQLite/Parquet views running Bayesian IRT (`PyMC`/`ArviZ`), structural-break changepoint tests, mixed-effects variance decomposition, cliometric regressions, and Brier/log-loss calibration scripts for publication-ready PDF/SVG figures and LaTeX tables.
 - **Zero-Secret Core**: Every core sync, validation, database build, and statistical script runs strictly on free, open upstream datasets; optional `.env` adapters are gated cleanly for extended enrichment.
 
@@ -64,6 +70,7 @@ bun run query "SELECT id, name, rlvr_verifiability_score_1_5 FROM v_field_capabi
 - **Metadata & Statistics Only for Training Corpora**: Never stores, mirrors, or links to copyrighted training corpora or shadow-library files.
 - **Open-License Snapshot Discipline**: Full Markdown snapshots committed only for permissively licensed sources; structured analytical digests + SHA-256 hashes + archive URLs for proprietary blogs.
 - **Eval Anti-Contamination & Defensive-Only Security**: Aggregate benchmark scores and defensive security audit metrics only — never raw evaluation items, answer keys, exploit code, weaponized jailbreaks, or actionable CBRN protocols.
+- **Goldwater Rule & Documentary Psychobiography**: Ring 3B records rely strictly on verifiable public records — never armchair clinical diagnoses, private contact/residential PII, or uncited gossip.
 - **Empirical Neutrality**: Bidirectional falsification criteria testing both sustainable AI takeover and bubble reset/stagnation equally; strictly academic economic research (not investment advice).
 
-See [SPEC.md](./SPEC.md) for the complete specification, [ROADMAP.md](./ROADMAP.md) for the 90-step atomic execution ledger, [AGENTS.md](./AGENTS.md) and [STEP_PROMPT_TEMPLATE.md](./STEP_PROMPT_TEMPLATE.md) for clean-session step execution, and [ATTRIBUTION.md](./ATTRIBUTION.md) for upstream licenses and citations.
+See [SPEC.md](./SPEC.md) for the complete specification, [ROADMAP.md](./ROADMAP.md) for the 114-step atomic execution ledger, [AGENTS.md](./AGENTS.md) and [STEP_PROMPT_TEMPLATE.md](./STEP_PROMPT_TEMPLATE.md) for clean-session step execution, and [ATTRIBUTION.md](./ATTRIBUTION.md) for upstream licenses and citations.

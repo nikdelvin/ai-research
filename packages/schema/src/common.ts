@@ -20,6 +20,8 @@ export const IsoTimestampSchema = z
 
 export const CountryIso2Schema = z.string().regex(/^[A-Z]{2}$/, 'Must be uppercase ISO 3166-1 alpha-2 country code')
 
+export const CountryOrGlobalSchema = z.union([CountryIso2Schema, z.literal('GLOBAL')])
+
 export const Sha256Schema = z.string().regex(/^[a-f0-9]{64}$/, 'Must be lowercase 64-char SHA-256 hex digest')
 
 export const UrlSchema = z.string().url()

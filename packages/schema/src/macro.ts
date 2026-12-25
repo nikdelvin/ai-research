@@ -112,7 +112,14 @@ export const MacroEconomicSeriesSchema = z.object({
     'white_collar_wage_index',
     'grid_interconnection_queue_years',
     'hy_credit_spread_bps',
-    'real_10y_yield_pct'
+    'real_10y_yield_pct',
+    'unemployment_rate_u3_pct',
+    'unemployment_rate_u6_pct',
+    'prime_age_epop_pct',
+    'manufacturing_employment_k',
+    'warehousing_employment_k',
+    'industrial_robot_density_per_10k',
+    'repetitive_job_replacement_rate_pct'
   ]),
   period: z.string().min(4),
   value: z.number(),

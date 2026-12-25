@@ -7,6 +7,7 @@
     "ai-research": "./src/index.ts"
   },
   "dependencies": {
+    "@ai-research/pipeline": "workspace:*",
     "@ai-research/schema": "workspace:*",
     "hyparquet-writer": "^0.18.12"
   }

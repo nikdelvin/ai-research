@@ -1,3 +1,6 @@
+import { createHash } from 'node:crypto'
+import { existsSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { DATASET_MANIFEST, type DatasetTableName } from '@ai-research/schema'
 import { type LoadedDataset, loadDataset } from './loader.ts'
 
@@ -151,18 +154,18 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     allModelIds.add(id)
   }
 
-  // Pass 2c: Unique (provider_id, external_id) in aliases
+  // Pass 2c: Unique (entity_type, provider_id, external_id) in aliases
   const seenAliases = new Set<string>()
   for (let i = 0; i < parsed.aliases.length; i += 1) {
     const row = parsed.aliases[i]
     if (!row) continue
-    const pair = `${String(row.provider_id)}::${String(row.external_id)}`
+    const pair = `${String(row.entity_type)}::${String(row.provider_id)}::${String(row.external_id)}`
     if (seenAliases.has(pair)) {
       errors.push({
         pass: 'uniqueness',
         table: 'aliases',
         location: `${loaded.aliases.filePath}[${i}]`,
-        message: `Duplicate alias mapping for provider/external_id "${pair}"`
+        message: `Duplicate alias mapping for entity_type/provider/external_id "${pair}"`
       })
     }
     seenAliases.add(pair)
@@ -271,7 +274,36 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     }
   }
 
-  // Pass 4: Policy & structural DAG checks (no cyclic parent_model_id or supply-chain upstream cycles)
+  // Pass 3e: Milestone linked_entity_ids resolution
+  const allMilestoneEntityIds = new Set<string>([
+    ...allModelIds,
+    ...pkIndex.orgs,
+    ...pkIndex.benchmarks,
+    ...pkIndex.eras,
+    ...pkIndex.families,
+    ...pkIndex.training_sources,
+    ...pkIndex.fields,
+    ...pkIndex.blockers,
+    ...pkIndex.regimes,
+    ...pkIndex.key_figures,
+    ...pkIndex.robot_platforms
+  ])
+  for (let i = 0; i < parsed.milestones.length; i += 1) {
+    const row = parsed.milestones[i]
+    if (!row || !Array.isArray(row.linked_entity_ids)) continue
+    for (const eid of row.linked_entity_ids) {
+      if (typeof eid !== 'string' || !allMilestoneEntityIds.has(eid)) {
+        errors.push({
+          pass: 'foreign_key',
+          table: 'milestones',
+          location: `${loaded.milestones.filePath}[${i}]`,
+          message: `Dangling linked_entity_id "${String(eid)}" in milestone "${String(row.event_id ?? '?')}"`
+        })
+      }
+    }
+  }
+
+  // Pass 4: Policy, scientific integrity, and structural DAG checks
   for (const cycleMsg of detectParentCycles(parsed.models)) {
     errors.push({ pass: 'policy', table: 'models', location: loaded.models.filePath, message: cycleMsg })
   }
@@ -282,6 +314,362 @@ export const validateDataset = (rootDir: string): ValidationReport => {
       location: loaded.supply_chokepoints.filePath,
       message: cycleMsg
     })
+  }
+  for (const row of parsed.sources) {
+    const sourceId = String(row.source_id ?? '?')
+    const loc = `${loaded.sources.filePath}#${sourceId}`
+    const localPath = typeof row.local_path === 'string' ? row.local_path.trim() : ''
+
+    if (row.storage_mode === 'full_markdown_snapshot') {
+      if (!localPath.startsWith('content/') || localPath.includes('..')) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `full_markdown_snapshot requires local_path under "content/"; got "${localPath || 'null'}"`
+        })
+        continue
+      }
+      const fullPath = join(rootDir, localPath)
+      if (!existsSync(fullPath)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `full_markdown_snapshot file not found on disk: ${localPath}`
+        })
+        continue
+      }
+      if (typeof row.content_sha256 === 'string' && row.content_sha256.length === 64) {
+        const actualSha = createHash('sha256').update(readFileSync(fullPath)).digest('hex')
+        if (actualSha !== row.content_sha256) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message: `full_markdown_snapshot SHA-256 mismatch for ${localPath}: expected ${row.content_sha256}, got ${actualSha}`
+          })
+        }
+      }
+      continue
+    }
+
+    // Pass 4a.2: Non-snapshot local analytical digests MUST live under content/sources/digests/
+    // (mechanically separated from verbatim OSI/CC open-cards/) and MUST exist on disk.
+    if (localPath.length > 0) {
+      if (!localPath.startsWith('content/sources/digests/') || localPath.includes('..')) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `${String(row.storage_mode)} local_path must live under "content/sources/digests/"; got "${localPath}"`
+        })
+        continue
+      }
+      const fullPath = join(rootDir, localPath)
+      if (!existsSync(fullPath)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `${String(row.storage_mode)} digest file not found on disk: ${localPath}`
+        })
+      }
+    }
+  }
+
+  // Pass 4b: Model active <= total parameters invariant & release-date index
+  const modelReleaseById = new Map<string, string>()
+  for (const table of ['models', 'models_tier2'] as const) {
+    for (const row of parsed[table]) {
+      const id = typeof row.id === 'string' ? row.id : ''
+      if (id && typeof row.release_date === 'string') {
+        modelReleaseById.set(id, row.release_date)
+      }
+      const total = typeof row.params_total_b === 'number' ? row.params_total_b : null
+      const active = typeof row.params_active_b === 'number' ? row.params_active_b : null
+      if (total !== null && active !== null && active > total * 1.001) {
+        errors.push({
+          pass: 'policy',
+          table,
+          location: `${loaded[table].filePath}#${id}`,
+          message: `params_active_b (${active}) exceeds params_total_b (${total})`
+        })
+      }
+    }
+  }
+
+  // Pass 4c: Benchmark metadata index & Eval bounds, CI containment, and temporal guards
+  const benchMetaById = new Map<
+    string,
+    { readonly scaleMin: number; readonly scaleMax: number | null; readonly introducedDate: string }
+  >()
+  for (const row of parsed.benchmarks) {
+    if (typeof row.id === 'string' && typeof row.scale_min === 'number' && typeof row.introduced_date === 'string') {
+      benchMetaById.set(row.id, {
+        scaleMin: row.scale_min,
+        scaleMax: typeof row.scale_max === 'number' ? row.scale_max : null,
+        introducedDate: row.introduced_date
+      })
+    }
+  }
+
+  const diffDaysIso = (aIso: string, bIso: string): number =>
+    (Date.parse(`${aIso}T00:00:00Z`) - Date.parse(`${bIso}T00:00:00Z`)) / 86_400_000
+
+  for (const row of parsed.evals) {
+    const obsId = String(row.obs_id ?? '?')
+    const loc = `${loaded.evals.filePath}#${obsId}`
+    const modelId = typeof row.model_id === 'string' ? row.model_id : ''
+    const benchId = typeof row.benchmark_id === 'string' ? row.benchmark_id : ''
+    const score = typeof row.score === 'number' ? row.score : null
+    const ciLow = typeof row.ci_low === 'number' ? row.ci_low : null
+    const ciHigh = typeof row.ci_high === 'number' ? row.ci_high : null
+    const observedAt = typeof row.observed_at === 'string' ? row.observed_at : null
+
+    const bench = benchMetaById.get(benchId)
+    if (bench && score !== null) {
+      if (score < bench.scaleMin - 1e-6 || (bench.scaleMax !== null && score > bench.scaleMax + 1e-6)) {
+        errors.push({
+          pass: 'policy',
+          table: 'evals',
+          location: loc,
+          message: `score (${score}) outside benchmark ${benchId} bounds [${bench.scaleMin}, ${bench.scaleMax ?? '∞'}]`
+        })
+      }
+    }
+    if (ciLow !== null && ciHigh !== null) {
+      if (ciLow > ciHigh + 1e-6) {
+        errors.push({
+          pass: 'policy',
+          table: 'evals',
+          location: loc,
+          message: `inverted confidence interval: ci_low (${ciLow}) > ci_high (${ciHigh})`
+        })
+      } else if (score !== null && (score < ciLow - 0.05 || score > ciHigh + 0.05)) {
+        errors.push({
+          pass: 'policy',
+          table: 'evals',
+          location: loc,
+          message: `score (${score}) falls outside confidence interval [${ciLow}, ${ciHigh}]`
+        })
+      }
+    }
+    if (observedAt) {
+      const modelRelease = modelReleaseById.get(modelId)
+      if (modelRelease) {
+        const deltaModel = diffDaysIso(observedAt, modelRelease)
+        if (deltaModel < -90) {
+          errors.push({
+            pass: 'policy',
+            table: 'evals',
+            location: loc,
+            message: `observed_at (${observedAt}) precedes model ${modelId} release_date (${modelRelease}) by ${Math.round(-deltaModel)} days (>90d limit)`
+          })
+        }
+      }
+      if (bench) {
+        const deltaBench = diffDaysIso(observedAt, bench.introducedDate)
+        if (deltaBench < -30) {
+          errors.push({
+            pass: 'policy',
+            table: 'evals',
+            location: loc,
+            message: `observed_at (${observedAt}) precedes benchmark ${benchId} introduced_date (${bench.introducedDate}) by ${Math.round(-deltaBench)} days (>30d limit)`
+          })
+        }
+      }
+    }
+  }
+
+  // Pass 4d: Pricing 3:1 blended formula, cached-input sanity, and temporal model guard
+  for (const row of parsed.pricing_perf) {
+    const pointId = String(row.point_id ?? '?')
+    const loc = `${loaded.pricing_perf.filePath}#${pointId}`
+    const isSentinel = row.is_dynamic_sentinel === true
+    const inUsd = typeof row.price_input_per_m_usd === 'number' ? row.price_input_per_m_usd : null
+    const outUsd = typeof row.price_output_per_m_usd === 'number' ? row.price_output_per_m_usd : null
+    const cachedUsd = typeof row.price_cached_input_per_m_usd === 'number' ? row.price_cached_input_per_m_usd : null
+    const blendedUsd = typeof row.blended_3to1_usd === 'number' ? row.blended_3to1_usd : null
+
+    if (!isSentinel) {
+      if (inUsd !== null && outUsd !== null && blendedUsd !== null) {
+        const expected = 0.75 * inUsd + 0.25 * outUsd
+        if (Math.abs(blendedUsd - expected) > 0.01) {
+          errors.push({
+            pass: 'policy',
+            table: 'pricing_perf',
+            location: loc,
+            message: `blended_3to1_usd (${blendedUsd}) disagrees with 0.75*in + 0.25*out (${expected.toFixed(4)})`
+          })
+        }
+      }
+      if (cachedUsd !== null && inUsd !== null && cachedUsd > inUsd + 0.001) {
+        errors.push({
+          pass: 'policy',
+          table: 'pricing_perf',
+          location: loc,
+          message: `price_cached_input_per_m_usd (${cachedUsd}) exceeds price_input_per_m_usd (${inUsd})`
+        })
+      }
+    }
+
+    const modelId = typeof row.model_id === 'string' ? row.model_id : ''
+    const observedAt = typeof row.observed_at === 'string' ? row.observed_at : null
+    const modelRelease = modelReleaseById.get(modelId)
+    if (observedAt && modelRelease) {
+      const deltaModel = diffDaysIso(observedAt, modelRelease)
+      if (deltaModel < -90) {
+        errors.push({
+          pass: 'policy',
+          table: 'pricing_perf',
+          location: loc,
+          message: `observed_at (${observedAt}) precedes model ${modelId} release_date (${modelRelease}) by ${Math.round(-deltaModel)} days (>90d limit)`
+        })
+      }
+    }
+  }
+
+  // Pass 4e: PRISMA screening zero-diff accounting invariant
+  for (const row of parsed.prisma_logs) {
+    const sweepId = String(row.sweep_id ?? '?')
+    const loc = `${loaded.prisma_logs.filePath}#${sweepId}`
+    const nIdentified = typeof row.n_identified === 'number' ? row.n_identified : 0
+    const nDedup = typeof row.n_deduplicated === 'number' ? row.n_deduplicated : 0
+    const nScreened = typeof row.n_screened === 'number' ? row.n_screened : 0
+    const nIncluded = typeof row.n_included === 'number' ? row.n_included : 0
+    const exclObj = isRecord(row.n_excluded_by_reason) ? row.n_excluded_by_reason : {}
+    const nExcluded = Object.values(exclObj).reduce<number>((acc, v) => acc + (typeof v === 'number' ? v : 0), 0)
+
+    if (nIdentified - nDedup !== nScreened) {
+      errors.push({
+        pass: 'policy',
+        table: 'prisma_logs',
+        location: loc,
+        message: `PRISMA accounting mismatch: n_identified (${nIdentified}) - n_deduplicated (${nDedup}) !== n_screened (${nScreened})`
+      })
+    }
+    if (nScreened - nExcluded !== nIncluded) {
+      errors.push({
+        pass: 'policy',
+        table: 'prisma_logs',
+        location: loc,
+        message: `PRISMA accounting mismatch: n_screened (${nScreened}) - sum(excluded) (${nExcluded}) !== n_included (${nIncluded})`
+      })
+    }
+  }
+
+  // Pass 4f: Composites bounds, CI containment, vote sanity, and temporal guard (epoch_eci & lmarena_*)
+  for (const row of parsed.composites) {
+    const pointId = String(row.point_id ?? '?')
+    const loc = `${loaded.composites.filePath}#${pointId}`
+    const indexId = typeof row.index_id === 'string' ? row.index_id : ''
+    const modelId = typeof row.model_id === 'string' ? row.model_id : ''
+    const value = typeof row.value === 'number' ? row.value : null
+    const ciLow = typeof row.ci_low === 'number' ? row.ci_low : null
+    const ciHigh = typeof row.ci_high === 'number' ? row.ci_high : null
+    const voteCount = typeof row.vote_count === 'number' ? row.vote_count : null
+    const observedAt = typeof row.observed_at === 'string' ? row.observed_at : null
+
+    if (value !== null) {
+      if (indexId === 'epoch_eci' && (value < 0 || value > 300)) {
+        errors.push({
+          pass: 'policy',
+          table: 'composites',
+          location: loc,
+          message: `epoch_eci value (${value}) outside plausible bounds [0, 300]`
+        })
+      } else if (indexId.startsWith('lmarena_') && (value < 400 || value > 2600)) {
+        errors.push({
+          pass: 'policy',
+          table: 'composites',
+          location: loc,
+          message: `${indexId} Elo value (${value}) outside plausible bounds [400, 2600]`
+        })
+      } else if (indexId.startsWith('metr_horizon_') && value <= 0) {
+        errors.push({
+          pass: 'policy',
+          table: 'composites',
+          location: loc,
+          message: `${indexId} horizon value (${value}) must be strictly positive`
+        })
+      }
+    }
+
+    if (ciLow !== null && ciHigh !== null) {
+      if (ciLow > ciHigh + 1e-6) {
+        errors.push({
+          pass: 'policy',
+          table: 'composites',
+          location: loc,
+          message: `inverted composite confidence interval: ci_low (${ciLow}) > ci_high (${ciHigh})`
+        })
+      } else if (value !== null && (value < ciLow - 0.1 || value > ciHigh + 0.1)) {
+        errors.push({
+          pass: 'policy',
+          table: 'composites',
+          location: loc,
+          message: `composite value (${value}) falls outside confidence interval [${ciLow}, ${ciHigh}]`
+        })
+      }
+    }
+
+    if (voteCount !== null && voteCount <= 0) {
+      errors.push({
+        pass: 'policy',
+        table: 'composites',
+        location: loc,
+        message: `composite vote_count (${voteCount}) must be > 0 when non-null`
+      })
+    }
+
+    if (observedAt && (indexId === 'epoch_eci' || indexId.startsWith('lmarena_'))) {
+      const modelRelease = modelReleaseById.get(modelId)
+      if (modelRelease) {
+        const deltaModel = diffDaysIso(observedAt, modelRelease)
+        if (deltaModel < -90) {
+          errors.push({
+            pass: 'policy',
+            table: 'composites',
+            location: loc,
+            message: `composite observed_at (${observedAt}) precedes model ${modelId} release_date (${modelRelease}) by ${Math.round(-deltaModel)} days (>90d limit)`
+          })
+        }
+      }
+    }
+  }
+
+  // Pass 4g: Compute monotonic FLOP bounds invariant (low <= mid <= high, defense-in-depth)
+  for (const row of parsed.compute) {
+    const recordId = String(row.record_id ?? '?')
+    const loc = `${loaded.compute.filePath}#${recordId}`
+    const low = typeof row.training_flops_low === 'number' ? row.training_flops_low : null
+    const mid = typeof row.training_flops_mid === 'number' ? row.training_flops_mid : null
+    const high = typeof row.training_flops_high === 'number' ? row.training_flops_high : null
+    if (low !== null && mid !== null && low > mid * 1.001) {
+      errors.push({
+        pass: 'policy',
+        table: 'compute',
+        location: loc,
+        message: `training_flops_low (${low}) exceeds training_flops_mid (${mid})`
+      })
+    }
+    if (mid !== null && high !== null && mid > high * 1.001) {
+      errors.push({
+        pass: 'policy',
+        table: 'compute',
+        location: loc,
+        message: `training_flops_mid (${mid}) exceeds training_flops_high (${high})`
+      })
+    }
+    if (low !== null && high !== null && low > high * 1.001) {
+      errors.push({
+        pass: 'policy',
+        table: 'compute',
+        location: loc,
+        message: `training_flops_low (${low}) exceeds training_flops_high (${high})`
+      })
+    }
   }
 
   const totalRows = Object.values(counts).reduce((acc, n) => acc + n, 0)

@@ -1,0 +1,432 @@
+# Seed Registry of 25 Cross-Ring Key Decision-Makers Across All 7 Cohorts (Ring 3B — Paper VII: Figures Behind)
+# Strictly documentary psychobiography & revealed-preference forensics anchored in public records (Goldwater-Rule compliant).
+
+# Cohort 1 — Foundational Scientists & Paradigm Architects
+- id: geoffrey-hinton
+  full_name: "Geoffrey Hinton"
+  birth_year: 1947
+  nationality_iso2s: [GB, CA]
+  cohorts: [foundational_scientist, policy_safety_architect]
+  primary_org_id: university-of-toronto
+  affiliated_org_ids: [alphabet, university-of-edinburgh, cmu]
+  education_and_mentors: ["Cambridge (BA Experimental Psychology)", "University of Edinburgh (PhD AI, Christopher Longuet-Higgins)", "David Rumelhart"]
+  formative_background_summary: "Trained in experimental psychology and cognitive science in Britain; persisted for decades through AI winters defending distributed neural representations against symbolic AI orthodoxy."
+  personal_growth_trajectory: "Shifted from lifelong champion of neural-network scaling (AlexNet 2012, Google Brain) to departing Google in 2023 to issue public existential-risk warnings after observing emergent reasoning in GPT-4; awarded 2024 Nobel Prize in Physics."
+  stated_worldview_tags: [connectionism, biological-inspiration, frontier-risk-warning, public-safety-advocacy]
+  decision_style_notes: "Contrarian scientific persistence over decades; prioritizes first-principles cognitive hypotheses over prevailing consensus."
+  governance_control_notes: "Holds no corporate board or voting control; wields outsized normative influence over scientific legitimacy and government AI risk briefings."
+  key_tension_points: ["Resigned from Google in 2023 to speak freely on AI risks", "Public intellectual divergence with fellow Turing laureate Yann LeCun over AGI risk timelines"]
+  dossier_path: "content/people/cohort-1-2-scientists-and-ai-founders.md"
+  primary_source_ids: []
+
+- id: yoshua-bengio
+  full_name: "Yoshua Bengio"
+  birth_year: 1964
+  nationality_iso2s: [CA, FR]
+  cohorts: [foundational_scientist, policy_safety_architect]
+  primary_org_id: mila-montreal
+  affiliated_org_ids: [university-of-toronto]
+  education_and_mentors: ["McGill University (PhD CS)", "MIT / AT&T Bell Labs (postdoc with Yann LeCun)"]
+  formative_background_summary: "French-Canadian computer scientist who built Mila in Montreal into an open academic counterweight to Silicon Valley industrial labs while co-pioneering neural language models and attention mechanisms."
+  personal_growth_trajectory: "Transitioned from vocal advocate of unconditional open academic publishing to chairing the International AI Safety Report and advocating compute governance and non-agentic 'Scientist AI' architectures after 2023."
+  stated_worldview_tags: [open-academia, precautionary-safety, international-governance, scientist-ai]
+  decision_style_notes: "Consensus-building academic steward who explicitly updates public policy views when capability milestones alter expected risk."
+  governance_control_notes: "Academic institute founder and international government advisory chair; intentionally avoided equity control in commercial frontier labs."
+  key_tension_points: ["Reassessed open-weight proliferation risks after 2023", "Public policy debates with Meta/LeCun over frontier AI regulation"]
+  dossier_path: "content/people/cohort-1-2-scientists-and-ai-founders.md"
+  primary_source_ids: []
+
+- id: yann-lecun
+  full_name: "Yann LeCun"
+  birth_year: 1960
+  nationality_iso2s: [FR, US]
+  cohorts: [foundational_scientist, frontier_ai_leader]
+  primary_org_id: meta-ai
+  affiliated_org_ids: [university-of-toronto]
+  education_and_mentors: ["Sorbonne / UPMC (PhD CS)", "University of Toronto (postdoc with Geoffrey Hinton)", "Bell Labs"]
+  formative_background_summary: "French electrical engineer and pioneer of convolutional neural networks (LeNet) at Bell Labs who built Meta FAIR as an open-research industrial laboratory."
+  personal_growth_trajectory: "Maintained steadfast conviction in open-source research and world-model architectures (JEPA), increasingly critiquing pure autoregressive LLM scaling as insufficient for human-level physical intelligence."
+  stated_worldview_tags: [open-source-ai, world-models-jepa, anti-regulatory-capture, llm-scaling-skeptic]
+  decision_style_notes: "Combative public scientific debater; defends open academic norms inside hyperscaler R&D."
+  governance_control_notes: "Chief AI Scientist at Meta with intellectual authority over FAIR research agenda, bounded by Meta's corporate product leadership."
+  key_tension_points: ["Sharply contests x-risk narratives as potential closed-lab regulatory capture", "Intellectual tension between FAIR world-model research and Meta's commercial Llama scaling teams"]
+  dossier_path: "content/people/cohort-1-2-scientists-and-ai-founders.md"
+  primary_source_ids: []
+
+- id: ashish-vaswani
+  full_name: "Ashish Vaswani"
+  birth_year: 1986
+  nationality_iso2s: [IN, US]
+  cohorts: [foundational_scientist, frontier_ai_leader]
+  primary_org_id: other-industry
+  affiliated_org_ids: [alphabet]
+  education_and_mentors: ["BITS Pilani", "USC Information Sciences Institute (PhD CS, David Chiang)"]
+  formative_background_summary: "Statistical machine-translation researcher who joined Google Brain and became lead author of 'Attention Is All You Need' (2017), triggering Epoch 0."
+  personal_growth_trajectory: "Moved from academic/Google Brain research to serial frontier-AI entrepreneurship (Adept AI, Essential AI) seeking architectural leaps beyond standard Transformers."
+  stated_worldview_tags: [architectural-innovation, self-attention-paradigm, enterprise-human-ai-workflows]
+  decision_style_notes: "Research-first technical founder drawn to small high-density research teams rather than hyperscaler bureaucracy."
+  governance_control_notes: "Startup co-founder without hyperscaler capital-allocation control; illustrates talent dispersion from Google Brain."
+  key_tension_points: ["Departure of all eight Transformer co-authors from Google Brain into competing startups/labs"]
+  dossier_path: "content/people/cohort-1-2-scientists-and-ai-founders.md"
+  primary_source_ids: []
+
+- id: ilya-sutskever
+  full_name: "Ilya Sutskever"
+  birth_year: 1986
+  nationality_iso2s: [IL, CA]
+  cohorts: [foundational_scientist, frontier_ai_leader]
+  primary_org_id: safe-superintelligence
+  affiliated_org_ids: [openai, alphabet, university-of-toronto]
+  education_and_mentors: ["University of Toronto (PhD CS, Geoffrey Hinton)", "Alex Krizhevsky"]
+  formative_background_summary: "Born in Nizhny Novgorod, raised in Jerusalem, and trained under Geoffrey Hinton in Toronto; co-authored AlexNet (2012) and seq2seq before co-founding OpenAI as Chief Scientist."
+  personal_growth_trajectory: "Architected OpenAI's GPT scaling conviction, later pivoted focus toward 'Superalignment' as capabilities surged, played a central role in the Nov-2023 OpenAI board crisis, and left in 2024 to co-found Safe Superintelligence (SSI) insulated from commercial product cycles."
+  stated_worldview_tags: [scaling-conviction, superalignment, pure-research-isolation, post-pretraining-paradigms]
+  decision_style_notes: "Deeply conviction-driven scientist willing to make abrupt, high-stakes institutional breaks when product pressure clashes with research/safety beliefs."
+  governance_control_notes: "Co-founder with concentrated technical control at SSI; previously held OpenAI nonprofit board seat during Nov-2023 governance rupture."
+  key_tension_points: ["Central figure in Nov-2023 OpenAI board firing and subsequent reversal", "Dissolution of OpenAI Superalignment team prior to founding SSI"]
+  dossier_path: "content/people/cohort-1-2-scientists-and-ai-founders.md"
+  primary_source_ids: []
+
+- id: andrej-karpathy
+  full_name: "Andrej Karpathy"
+  birth_year: 1986
+  nationality_iso2s: [SK, CA]
+  cohorts: [foundational_scientist, robotics_leader]
+  primary_org_id: other-industry
+  affiliated_org_ids: [openai, tesla, stanford-university]
+  education_and_mentors: ["University of Toronto (Geoffrey Hinton)", "UBC", "Stanford (PhD CS, Fei-Fei Li)"]
+  formative_background_summary: "Slovak-born computer-vision researcher trained under Fei-Fei Li at Stanford; bridged both frontier LLMs (OpenAI founding member) and physical embodied neural stacks (Tesla Senior Director of AI / Autopilot)."
+  personal_growth_trajectory: "Evolved from industrial AI systems leader (coining 'Software 2.0' at Tesla) to open technical educator and founder of Eureka Labs, translating frontier internals for millions of engineers."
+  stated_worldview_tags: [software-2-0, radical-pedagogical-clarity, hands-on-minimalism, empirical-pragmatism]
+  decision_style_notes: "Bottom-up engineering clarity; favors small transparent implementations and direct empirical inspection over organizational scale."
+  governance_control_notes: "Independent founder/educator with high cultural influence over practitioner norms rather than corporate capital power."
+  key_tension_points: ["Departed both Tesla (2022) and OpenAI (2024) during inflection periods of organizational scaling"]
+  dossier_path: "content/people/cohort-1-2-scientists-and-ai-founders.md"
+  primary_source_ids: []
+
+# Cohort 2 — Frontier AI Lab Founders & CEOs
+- id: sam-altman
+  full_name: "Sam Altman"
+  birth_year: 1985
+  nationality_iso2s: [US]
+  cohorts: [frontier_ai_leader, capital_vc_broker]
+  primary_org_id: openai
+  affiliated_org_ids: [microsoft]
+  education_and_mentors: ["Stanford University (attended)", "Paul Graham (Y Combinator)"]
+  formative_background_summary: "Midwestern startup founder who succeeded Paul Graham as President of Y Combinator before co-founding and becoming CEO of OpenAI, turning a research nonprofit into a global compute and consumer platform."
+  personal_growth_trajectory: "Shifted from early open-source nonprofit co-founder to orchestrator of unprecedented sovereign/hyperscaler compute alliances (Microsoft, Oracle, SoftBank Stargate) and corporate restructuring toward public-benefit equity."
+  stated_worldview_tags: [exponential-scaling, compute-as-currency, iterative-deployment, capital-mobilization]
+  decision_style_notes: "High-velocity dealmaker and narrative strategist who binds competing capital, silicon, and policy stakeholders into parallel commitments."
+  governance_control_notes: "Survived and consolidated executive control after Nov-2023 board ouster; steers OpenAI's governance conversion and multi-hundred-billion compute commitments."
+  key_tension_points: ["Nov-2023 OpenAI board governance rupture", "Musk v. OpenAI litigation over nonprofit-to-for-profit transition", "Departures of multiple original co-founders and safety leads"]
+  dossier_path: "content/people/cohort-1-2-scientists-and-ai-founders.md"
+  primary_source_ids: []
+
+- id: dario-amodei
+  full_name: "Dario Amodei"
+  birth_year: 1983
+  nationality_iso2s: [US]
+  cohorts: [frontier_ai_leader, policy_safety_architect]
+  primary_org_id: anthropic
+  affiliated_org_ids: [openai, baidu, stanford-university]
+  education_and_mentors: ["Caltech (BS Physics)", "Princeton University (PhD Biophysics)", "Stanford (postdoc)"]
+  formative_background_summary: "Biophysicist turned ML researcher (Baidu Silicon Valley, Google Brain) who led OpenAI's safety and GPT-2/GPT-3 research before co-founding Anthropic in 2021 with Daniela Amodei and former OpenAI colleagues."
+  personal_growth_trajectory: "Developed Constitutional AI, mechanistic interpretability, and Responsible Scaling Policies (RSP/ASL) while scaling Anthropic into a top-tier enterprise/coding API competitor backed by Amazon and Google."
+  stated_worldview_tags: [responsible-scaling-policy, empirical-scaling-laws, mechanistic-interpretability, democratic-ai-lead]
+  decision_style_notes: "Analytical physicist framing AI through empirical scaling curves paired with formal safety-threshold governance ('Machines of Loving Grace')."
+  governance_control_notes: "Co-founder & CEO of Anthropic PBC governed alongside a Long-Term Benefit Trust designed to constrain pure short-term profit maximization."
+  key_tension_points: ["2021 schism from OpenAI over safety governance and commercialization pace", "Tension between advocating strict US chip export controls and intense commercial race against OpenAI/Google"]
+  dossier_path: "content/people/cohort-1-2-scientists-and-ai-founders.md"
+  primary_source_ids: []
+
+- id: demis-hassabis
+  full_name: "Demis Hassabis"
+  birth_year: 1976
+  nationality_iso2s: [GB]
+  cohorts: [foundational_scientist, frontier_ai_leader]
+  primary_org_id: google-deepmind
+  affiliated_org_ids: [alphabet]
+  education_and_mentors: ["Cambridge (BA CS)", "UCL (PhD Cognitive Neuroscience, Eleanor Maguire)"]
+  formative_background_summary: "British chess prodigy, game designer (Bullfrog/Elixir), and cognitive neuroscientist who co-founded DeepMind (2010) with an explicit multi-decade mission to 'solve intelligence, and then use that to solve everything else'."
+  personal_growth_trajectory: "Progressed from RL game-playing breakthroughs (AlphaGo) to Nobel-winning scientific AI (AlphaFold, 2024 Nobel Prize in Chemistry) before taking unified command of Google DeepMind and Gemini robotics/LLM scaling."
+  stated_worldview_tags: [scientific-discovery-first, neuroscience-inspired-ai, methodical-rigor, long-horizon-agi]
+  decision_style_notes: "Methodical, systems-oriented strategist balancing long-horizon scientific breakthroughs (Isomorphic Labs) with Alphabet's commercial product velocity."
+  governance_control_notes: "CEO of Google DeepMind inside Alphabet; negotiated research autonomy post-2014 acquisition and unified Google Brain + DeepMind in 2023."
+  key_tension_points: ["Internal Alphabet tension between cautious DeepMind scientific culture and rapid commercial response to ChatGPT/OpenAI"]
+  dossier_path: "content/people/cohort-1-2-scientists-and-ai-founders.md"
+  primary_source_ids: []
+
+- id: mira-murati
+  full_name: "Mira Murati"
+  birth_year: 1988
+  nationality_iso2s: [AL, US]
+  cohorts: [frontier_ai_leader, robotics_leader]
+  primary_org_id: thinking-machines
+  affiliated_org_ids: [openai, tesla]
+  education_and_mentors: ["Colby College", "Dartmouth College (BE Mechanical Engineering)"]
+  formative_background_summary: "Albanian-born mechanical engineer who worked at Zodiac Aerospace, Tesla (Model X), and Leap Motion before rising to CTO of OpenAI, overseeing ChatGPT, DALL-E, GPT-4, and multimodal productization."
+  personal_growth_trajectory: "Served as interim OpenAI CEO during the Nov-2023 board crisis before departing in 2024 to found Thinking Machines Lab alongside prominent OpenAI alumni (John Schulman, Barret Zoph)."
+  stated_worldview_tags: [human-ai-collaboration, open-scientific-craft, multimodal-productization, research-engineering-alignment]
+  decision_style_notes: "Execution-focused engineering leader emphasizing cross-functional product-research integration and deliberate talent assembly."
+  governance_control_notes: "Founder and CEO of Thinking Machines Lab; previously navigated executive leadership during OpenAI's 2023 governance crisis."
+  key_tension_points: ["Departed OpenAI in Sept 2024 amid corporate restructuring and executive turnover", "Direct talent and frontier-model competition with OpenAI"]
+  dossier_path: "content/people/cohort-1-2-scientists-and-ai-founders.md"
+  primary_source_ids: []
+
+- id: elon-musk
+  full_name: "Elon Musk"
+  birth_year: 1971
+  nationality_iso2s: [ZA, CA, US]
+  cohorts: [frontier_ai_leader, robotics_leader, capital_vc_broker]
+  primary_org_id: tesla
+  affiliated_org_ids: [xai, openai]
+  education_and_mentors: ["Queen's University", "University of Pennsylvania (BA Physics & BS Economics)"]
+  formative_background_summary: "South African-born physicist/entrepreneur who scaled Zip2, PayPal, SpaceX, and Tesla before co-founding OpenAI (2015), departing in 2018, and launching both Tesla Optimus humanoid robotics and xAI (Colossus megaclusters)."
+  personal_growth_trajectory: "Shifted from early OpenAI safety co-founder warning of AI as 'summoning the demon' to building one of the fastest-scaled private GPU clusters (xAI Colossus) and staking Tesla's long-term valuation on autonomous vehicles and 20k/week Optimus humanoid production."
+  stated_worldview_tags: [first-principles-manufacturing, vertical-integration, truth-seeking-ai, civilizational-scale-targets]
+  decision_style_notes: "Extreme risk appetite, aggressive public timeline compression ('aspirational schedules'), relentless hardware vertical integration, and direct founder-led intervention."
+  governance_control_notes: "Controlling founder of xAI and dominant CEO/major shareholder of Tesla; actively contests AI governance via both litigation and sovereign policy engagement."
+  key_tension_points: ["Public schism and federal litigation against Sam Altman & OpenAI", "Wide empirical gap between aspirational FSD/Optimus 20k-per-week targets and audited factory production rates"]
+  dossier_path: "content/people/cohort-1-2-scientists-and-ai-founders.md"
+  primary_source_ids: ["src-tesla-optimus-20k-week-2026"]
+
+- id: mark-zuckerberg
+  full_name: "Mark Zuckerberg"
+  birth_year: 1984
+  nationality_iso2s: [US]
+  cohorts: [frontier_ai_leader, hyperscaler_allocator]
+  primary_org_id: meta-ai
+  affiliated_org_ids: []
+  education_and_mentors: ["Harvard University (attended)"]
+  formative_background_summary: "Founder of Facebook/Meta who retained super-voting founder control, enabling unilateral multi-decade capital pivots from mobile to Metaverse and then to massive open-weight AI infrastructure."
+  personal_growth_trajectory: "Pivoted decisively from 2021-2022 Metaverse CapEx backlash to commoditizing closed-lab AI moats via open-weight Llama releases and tens-of-billions GPU clusters funded through ad cash flows and off-balance-sheet SPVs."
+  stated_worldview_tags: [commoditize-the-complement, open-weight-strategy, founder-mode-control, aggressive-capex]
+  decision_style_notes: "Willing to absorb multi-year Wall Street drawdowns to secure platform independence (avoiding Apple/closed-API gatekeepers)."
+  governance_control_notes: "Holds >60% voting control via Meta Class B super-voting shares, insulating long-horizon AI CapEx from activist shareholder vetoes."
+  key_tension_points: ["Massive AI CapEx & off-balance-sheet SPV structures (Project Beignet) testing investor patience", "Competitive tension between open-weight ideology and frontier monetization pressure"]
+  dossier_path: "content/people/cohort-1-2-scientists-and-ai-founders.md"
+  primary_source_ids: []
+
+- id: liang-wenfeng
+  full_name: "Liang Wenfeng"
+  birth_year: 1985
+  nationality_iso2s: [CN]
+  cohorts: [frontier_ai_leader, capital_vc_broker]
+  primary_org_id: deepseek
+  affiliated_org_ids: []
+  education_and_mentors: ["Zhejiang University (BS & MS Electronic Information Engineering)"]
+  formative_background_summary: "Quantitative finance engineer from Guangdong who co-founded High-Flyer Quant, accumulated ~10,000+ NVIDIA GPUs prior to US export controls, and spun out DeepSeek (2023) as a pure research-led frontier lab."
+  personal_growth_trajectory: "Evolved from systematic quant hedge-fund builder into architect of the 2024-2025 open-weight efficiency shock (DeepSeek-V2/V3/R1 MLA + MoE + GRPO), forcing global API price deflation and challenging Western CapEx assumptions."
+  stated_worldview_tags: [algorithmic-efficiency-first, open-weight-research, young-domestic-talent, anti-copycat-originality]
+  decision_style_notes: "Self-funded, low-publicity, research-curiosity driven; hires recent domestic Chinese graduates directly onto frontier architecture problems rather than copying US product playbooks."
+  governance_control_notes: "Controlling founder funded internally by High-Flyer capital without external VC dilution, insulating DeepSeek from short-term SaaS monetization pressure."
+  key_tension_points: ["DeepSeek-R1/V3 efficiency shock compressed Western closed-API margins and triggered Jan-2025 semiconductor equity repricing", "Operates directly under tightening US-China GPU export restrictions"]
+  dossier_path: "content/people/cohort-1-2-scientists-and-ai-founders.md"
+  primary_source_ids: []
+
+- id: arthur-mensch
+  full_name: "Arthur Mensch"
+  birth_year: 1992
+  nationality_iso2s: [FR]
+  cohorts: [frontier_ai_leader]
+  primary_org_id: mistral-ai
+  affiliated_org_ids: [google-deepmind]
+  education_and_mentors: ["Ecole Polytechnique", "ENS Paris-Saclay", "Inria (PhD ML)", "DeepMind Paris"]
+  formative_background_summary: "French ML researcher who contributed to Chinchilla scaling laws and Flamingo at DeepMind Paris before co-founding Mistral AI (2023) with Timothee Lacroix and Guillaume Lample."
+  personal_growth_trajectory: "Positioned Mistral as Europe's sovereign frontier champion, shifting smoothly from viral Apache-2.0 open releases (Mistral 7B, Mixtral) to hybrid open-and-commercial enterprise deployment across EU governments and industry."
+  stated_worldview_tags: [european-ai-sovereignty, parameter-efficiency, pragmatic-open-commercial-hybrid, pro-innovation-eu-policy]
+  decision_style_notes: "Capital-efficient research pragmatism focused on inference cost-per-intelligence and European regulatory engagement."
+  governance_control_notes: "Co-founder & CEO balancing independent European ownership with strategic cloud distribution partnerships."
+  key_tension_points: ["Lobbied actively during EU AI Act negotiations against strict foundation-model compute thresholds", "Navigating capital asymmetry against US hyperscaler labs"]
+  dossier_path: "content/people/cohort-1-2-scientists-and-ai-founders.md"
+  primary_source_ids: []
+
+# Cohort 3 — Robotics & Embodied AI Leaders
+- id: brett-adcock
+  full_name: "Brett Adcock"
+  birth_year: 1986
+  nationality_iso2s: [US]
+  cohorts: [robotics_leader]
+  primary_org_id: figure-ai
+  affiliated_org_ids: []
+  education_and_mentors: ["University of Florida (BS Finance)"]
+  formative_background_summary: "Serial hardware-and-marketplace entrepreneur (Vettery, Archer Aviation eVTOL) who founded Figure AI (2022) to commercialize general-purpose bipedal humanoids for industrial labor shortages."
+  personal_growth_trajectory: "Moved from marketplace and aviation ventures into assembling veteran Boston Dynamics/Tesla robotics engineers, initially partnering with OpenAI before pivoting to proprietary in-house Helix VLA models and BotQ manufacturing."
+  stated_worldview_tags: [commercial-humanoid-urgency, vertical-vla-ownership, industrial-labor-replacement]
+  decision_style_notes: "Aggressive capital-raising and media demonstration cadence paired with rapid strategic pivots (exiting OpenAI partnership to own the embodied AI stack)."
+  governance_control_notes: "Founder and CEO with strong executive direction over Figure AI's multi-billion venture war chest."
+  key_tension_points: ["Public disputes over scale and autonomy of early BMW factory pilots", "Direct commercial race against Tesla Optimus and Chinese humanoid OEMs"]
+  dossier_path: "content/people/cohort-3-4-robotics-and-hardware-stewards.md"
+  primary_source_ids: []
+
+- id: wang-xingxing
+  full_name: "Wang Xingxing"
+  birth_year: 1990
+  nationality_iso2s: [CN]
+  cohorts: [robotics_leader]
+  primary_org_id: unitree-robotics
+  affiliated_org_ids: []
+  education_and_mentors: ["Zhejiang Sci-Tech University", "Shanghai University (ME Mechanical Engineering)"]
+  formative_background_summary: "Hands-on Chinese mechanical engineer who built the low-cost brushless-motor quadruped XDog during graduate school before founding Unitree Robotics in Hangzhou (2016)."
+  personal_growth_trajectory: "Transformed Unitree from a niche quadruped maker into a global cost-disruption leader in humanoids (H1, G1 at ~$16k), proving aggressive in-house actuator engineering can slash hardware BOM by an order of magnitude."
+  stated_worldview_tags: [radical-hardware-cost-compression, in-house-actuator-design, pragmatic-staged-ai-readiness]
+  decision_style_notes: "Hardware-first engineer notably more candid than Western peers about current embodied AI limitations, publicly noting that general humanoid autonomy remains years behind hardware readiness."
+  governance_control_notes: "Founder & CEO steering vertically integrated Hangzhou manufacturing lines with strong Chinese industrial-policy backing."
+  key_tension_points: ["Balancing massive research/demo hardware shipments against slower real-world industrial autonomous ROI", "Western dual-use scrutiny over low-cost Chinese quadrupeds/humanoids"]
+  dossier_path: "content/people/cohort-3-4-robotics-and-hardware-stewards.md"
+  primary_source_ids: []
+
+- id: peng-zhihui
+  full_name: "Peng Zhihui (Zhihui Jun)"
+  birth_year: 1993
+  nationality_iso2s: [CN]
+  cohorts: [robotics_leader]
+  primary_org_id: agibot
+  affiliated_org_ids: [huawei]
+  education_and_mentors: ["University of Electronic Science and Technology of China (ME)", "Huawei Genius Youth Program"]
+  formative_background_summary: "Chinese embedded-systems prodigy, Huawei 'Genius Youth' recruit (Ascend AI), and hugely popular hardware engineering creator who co-founded AgiBot (Zhiyuan Robotics) in Shanghai in 2023."
+  personal_growth_trajectory: "Leveraged Huawei Ascend systems training and Shanghai's automotive/actuator supply chain to scale AgiBot into the #1 global volume shipper of full-size humanoids in 2026 alongside open-source teleoperation datasets (AgiBot World)."
+  stated_worldview_tags: [embodied-data-factories, open-robotics-ecosystems, rapid-industrial-scaling]
+  decision_style_notes: "Combines viral maker/engineering culture with disciplined industrial supply-chain execution and large-scale teleop data collection."
+  governance_control_notes: "Co-founder & CTO guiding AgiBot's hardware/VLA roadmap alongside seasoned industrial manufacturing executives."
+  key_tension_points: ["Competing directly with Tesla Optimus and Unitree on humanoid cost-performance and factory deployment speed"]
+  dossier_path: "content/people/cohort-3-4-robotics-and-hardware-stewards.md"
+  primary_source_ids: []
+
+- id: marc-raibert
+  full_name: "Marc Raibert"
+  birth_year: 1949
+  nationality_iso2s: [US]
+  cohorts: [foundational_scientist, robotics_leader]
+  primary_org_id: boston-dynamics
+  affiliated_org_ids: [mit, cmu]
+  education_and_mentors: ["Northeastern University", "MIT (PhD Brain & Cognitive Sciences)"]
+  formative_background_summary: "Founded the MIT Leg Lab (1980) and Boston Dynamics (1992), spending four decades pioneering dynamic legged locomotion across BigDog, Spot, Stretch, and Atlas."
+  personal_growth_trajectory: "Navigated Boston Dynamics across DARPA defense funding, Google X, SoftBank, and Hyundai ownership before founding the Boston Dynamics AI Institute to bridge classical dynamic control with modern foundation models."
+  stated_worldview_tags: [athletic-intelligence, control-theory-plus-ai, long-horizon-robotics-craft]
+  decision_style_notes: "Engineering-perfectionist builder prioritizing physical dynamic capability and reliability over premature hype."
+  governance_control_notes: "Founder and Executive Director of the AI Institute; transitioned operational CEO duties while shaping long-term research vision."
+  key_tension_points: ["Historical tension between long-horizon robotics R&D timelines and parent-company commercial ROI expectations (Google, SoftBank, Hyundai)"]
+  dossier_path: "content/people/cohort-3-4-robotics-and-hardware-stewards.md"
+  primary_source_ids: []
+
+# Cohort 4 — Hardware & Supply-Chain SPOF Stewards
+- id: jensen-huang
+  full_name: "Jensen Huang"
+  birth_year: 1963
+  nationality_iso2s: [TW, US]
+  cohorts: [hardware_spof_steward, robotics_leader]
+  primary_org_id: nvidia
+  affiliated_org_ids: [stanford-university]
+  education_and_mentors: ["Oregon State University (BS EE)", "Stanford University (MS EE)"]
+  formative_background_summary: "Taiwanese-American electrical engineer who co-founded NVIDIA (1993), made the decade-long bet on CUDA general-purpose GPU computing (2006) long before Wall Street rewarded it, and built the indispensable hardware-software moat of modern AI."
+  personal_growth_trajectory: "Expanded NVIDIA from gaming GPUs to full-stack AI factory infrastructure (CUDA, NVLink, Blackwell/Rubin) and 'Physical AI' robotics platforms (Isaac Sim, GR00T) while managing extreme geopolitical and customer-concentration complexity."
+  stated_worldview_tags: [accelerated-computing-inevitability, full-stack-co-design, physical-ai-factories, flat-organizational-intensity]
+  decision_style_notes: "Founder-CEO with ultra-flat direct-report hierarchy (~50+ direct reports), zero-layer technical candor, and relentless 1-year silicon release cadence."
+  governance_control_notes: "Longest-tenured major semiconductor founder-CEO; wields decisive allocation power over global frontier GPU supply."
+  key_tension_points: ["Extreme ASC 280 revenue concentration (~4-5 hyperscalers building competing custom ASICs)", "Caught between US export controls to China and Chinese domestic Ascend substitution"]
+  dossier_path: "content/people/cohort-3-4-robotics-and-hardware-stewards.md"
+  primary_source_ids: []
+
+- id: morris-chang
+  full_name: "Morris Chang"
+  birth_year: 1931
+  nationality_iso2s: [TW, US]
+  cohorts: [hardware_spof_steward]
+  primary_org_id: tsmc
+  affiliated_org_ids: [mit, stanford-university]
+  education_and_mentors: ["MIT (BS & MS Mechanical Engineering)", "Stanford University (PhD EE)"]
+  formative_background_summary: "Born in Ningbo, educated at MIT and Stanford, rose through Texas Instruments for 25 years before founding TSMC in Taiwan (1987) and inventing the pure-play semiconductor foundry business model."
+  personal_growth_trajectory: "Transformed Taiwan into the indispensable 'Silicon Shield' of global computing through ruthless yield discipline and strict customer non-competition; in retirement, emerged as a candid realist warning that 'globalization is almost dead' in semiconductors."
+  stated_worldview_tags: [pure-play-foundry-trust, manufacturing-yield-discipline, geopolitical-realism, silicon-shield]
+  decision_style_notes: "Long-horizon strategic institutionalist who prioritized customer trust, engineering execution, and cost-structure realism over political wishful thinking."
+  governance_control_notes: "Retired founder whose institutional DNA and strategic warnings still anchor TSMC's governance and global fab-expansion debates."
+  key_tension_points: ["Publicly warned that US semiconductor reshoring faces steep cost and workforce-culture hurdles compared to Taiwan's science-park ecosystem"]
+  dossier_path: "content/people/cohort-3-4-robotics-and-hardware-stewards.md"
+  primary_source_ids: []
+
+- id: cc-wei
+  full_name: "C.C. Wei"
+  birth_year: 1953
+  nationality_iso2s: [TW]
+  cohorts: [hardware_spof_steward]
+  primary_org_id: tsmc
+  affiliated_org_ids: []
+  education_and_mentors: ["National Chiao Tung University (BS EE)", "Yale University (PhD EE)"]
+  formative_background_summary: "Semiconductor device physicist and longtime TSMC operations leader who succeeded Mark Liu and Morris Chang as Chairman and CEO, stewarding leading-edge 3nm/2nm and CoWoS packaging capacity."
+  personal_growth_trajectory: "Navigated TSMC through the post-2023 AI CoWoS packaging crunch while balancing Taiwan core-node concentration against politically mandated overseas fabs in Arizona, Kumamoto, and Dresden."
+  stated_worldview_tags: [customer-trust-neutrality, disciplined-capex-execution, cautious-demand-verification]
+  decision_style_notes: "Disciplined operational realist who insists on verified multi-year hyperscaler demand before committing $30B-$40B+ annual fab CapEx."
+  governance_control_notes: "Chairman & CEO controlling the single highest-impact physical SPOF in global frontier AI compute."
+  key_tension_points: ["Managing cross-Strait geopolitical risk and US/allied export-compliance mandates", "Rationing CoWoS advanced packaging among competing AI chipmakers"]
+  dossier_path: "content/people/cohort-3-4-robotics-and-hardware-stewards.md"
+  primary_source_ids: []
+
+- id: christophe-fouquet
+  full_name: "Christophe Fouquet"
+  birth_year: 1973
+  nationality_iso2s: [FR]
+  cohorts: [hardware_spof_steward]
+  primary_org_id: asml
+  affiliated_org_ids: []
+  education_and_mentors: ["Grenoble INP (MS Physics)"]
+  formative_background_summary: "French semiconductor physicist who spent 15+ years ascending ASML's EUV lithography product leadership before becoming CEO in 2024, stewarding the world's sole monopoly on EUV and High-NA EUV machines."
+  personal_growth_trajectory: "Inherited ASML at the exact intersection of High-NA EUV deployment ($380M+ per scanner) and escalating US-Dutch-Chinese export-control diplomacy over DUV servicing and lithography sales."
+  stated_worldview_tags: [precision-systems-engineering, European-industrial-autonomy, pragmatic-trade-realism]
+  decision_style_notes: "Measured engineering executive defending ASML's complex global supplier web (Zeiss, TRUMPF, Cymer) against abrupt geopolitical fragmentation."
+  governance_control_notes: "CEO of a 100% single-company hardware monopoly subject to Dutch and US bilateral export licensing regimes."
+  key_tension_points: ["US pressure to restrict ASML DUV maintenance in China vs. Dutch commercial autonomy and China revenue exposure"]
+  dossier_path: "content/people/cohort-3-4-robotics-and-hardware-stewards.md"
+  primary_source_ids: []
+
+- id: ren-zhengfei
+  full_name: "Ren Zhengfei"
+  birth_year: 1944
+  nationality_iso2s: [CN]
+  cohorts: [hardware_spof_steward]
+  primary_org_id: huawei
+  affiliated_org_ids: []
+  education_and_mentors: ["Chongqing Institute of Civil Engineering and Architecture", "PLA Engineering Corps"]
+  formative_background_summary: "Former PLA civil engineer who founded Huawei in Shenzhen (1987) with ~21,000 RMB and built it into China's premier telecom, silicon (HiSilicon/Ascend), and systems-engineering industrial champion."
+  personal_growth_trajectory: "After the 2019-2020 US Entity List sanctions cut Huawei off from TSMC and Google, pivoted Huawei into leading China's parallel domestic AI stack (Ascend 910C/920, CloudMatrix, HarmonyOS) while advocating basic mathematics and physics investment."
+  stated_worldview_tags: [industrial-self-reliance, systems-level-engineering, crisis-survival-culture, basic-science-investment]
+  decision_style_notes: "Long-horizon crisis strategist who institutionalizes employee-owned resilience and relentlessly invests >20% of revenue into R&D."
+  governance_control_notes: "Founder holding veto rights within Huawei's private employee-shareholding union governance structure."
+  key_tension_points: ["Direct epicenter of US-China technological decoupling", "Scaling domestic Ascend + SMIC compute to substitute for restricted NVIDIA/TSMC ecosystems"]
+  dossier_path: "content/people/cohort-3-4-robotics-and-hardware-stewards.md"
+  primary_source_ids: []
+
+# Cohort 5 — Hyperscaler Capital & Cloud Allocators
+- id: satya-nadella
+  full_name: "Satya Nadella"
+  birth_year: 1967
+  nationality_iso2s: [IN, US]
+  cohorts: [hyperscaler_allocator, capital_vc_broker]
+  primary_org_id: microsoft
+  affiliated_org_ids: [openai, inflection-ai]
+  education_and_mentors: ["Manipal Institute of Technology", "UW-Milwaukee (MS CS)", "University of Chicago Booth (MBA)"]
+  formative_background_summary: "Indian-born cloud systems executive who revitalized Microsoft's culture ('learn-it-all' growth mindset), scaled Azure into a hyperscale cloud titan, and executed the landmark 2019-2023 OpenAI strategic partnership."
+  personal_growth_trajectory: "Shifted Microsoft from single-partner OpenAI dependence toward a hedged multi-model strategy (recruiting Mustafa Suleyman via the Inflection reverse-acquihire, backing Mistral, and deploying custom Maia silicon) while balancing $80B+ annual CapEx against enterprise ROI."
+  stated_worldview_tags: [growth-mindset-culture, platform-ecosystem-hedging, enterprise-copilot-distribution, disciplined-cloud-economics]
+  decision_style_notes: "Diplomatic institutional strategist who uses balance-sheet partnerships and cloud distribution to capture upside while hedging single-lab tail risks."
+  governance_control_notes: "Chairman & CEO of Microsoft controlling one of the world's largest AI CapEx budgets and Azure compute allocation."
+  key_tension_points: ["Complex contractual tension with OpenAI over AGI-clause thresholds and Stargate exclusivity", "Antitrust scrutiny over the Inflection AI reverse-acquihire structure"]
+  dossier_path: "content/people/cohort-5-7-capital-and-policy-brokers.md"
+  primary_source_ids: []
+
+- id: sundar-pichai
+  full_name: "Sundar Pichai"
+  birth_year: 1972
+  nationality_iso2s: [IN, US]
+  cohorts: [hyperscaler_allocator]
+  primary_org_id: alphabet
+  affiliated_org_ids: [google-deepmind, stanford-university]
+  education_and_mentors: ["IIT Kharagpur", "Stanford University (MS Materials Science)", "Wharton (MBA)"]
+  formative_background_summary: "Indian-born materials engineer and product builder (Google Chrome, Android) who became CEO of Google (2015) and Alphabet (2019), declaring Google 'AI-first' in 2016 while scaling custom TPUs in-house."
+  personal_growth_trajectory: "Navigated the 2022-2023 'Code Red' shock following ChatGPT by merging Google Brain and DeepMind under Demis Hassabis, defending Search ad economics through AI Overviews, and exploiting Google's proprietary TPU cost advantage across Gemini 2.5-4."
+  stated_worldview_tags: [full-stack-tpu-integration, cautious-incumbent-stewardship, search-ecosystem-transition, broad-product-distribution]
+  decision_style_notes: "Consensus-oriented institutional operator prioritizing ecosystem stability, vertical TPU economics, and regulatory durability over provocative public rhetoric."
+  governance_control_notes: "CEO of Alphabet operating under founders Larry Page and Sergey Brin's super-voting Class B control structure."
+  key_tension_points: ["DOJ federal antitrust rulings threatening Search distribution defaults", "Balancing Search ad monetization against zero-click AI answer cannibalization"]
+  dossier_path: "content/people/cohort-5-7-capital-and-policy-brokers.md"
+  primary_source_ids: []

@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { CountryIso2Schema, SlugIdSchema } from './common.ts'
+import { CountryIso2Schema, CountryOrGlobalSchema, SlugIdSchema } from './common.ts'
 
 export const LongWaveCycleSchema = z.object({
   id: SlugIdSchema,
@@ -64,7 +64,10 @@ export const SupplyChainChokepointSchema = z.object({
     'power_cooling_equipment',
     'quartz_crucibles',
     'critical_mineral',
-    'water'
+    'water',
+    'robotics_actuators',
+    'rare_earth_magnets',
+    'tactile_end_effectors'
   ]),
   country_iso2s: z.array(CountryIso2Schema).min(1),
   dominant_geography: z.string().min(1),
@@ -81,7 +84,7 @@ export const SupplyChainChokepointSchema = z.object({
 
 export const MetascienceTfpSeriesSchema = z.object({
   record_id: SlugIdSchema,
-  country_iso2: CountryIso2Schema,
+  country_iso2: CountryOrGlobalSchema,
   year: z.number().int().min(1950).max(2050),
   tfp_index: z.number().positive().nullable().default(null),
   rd_spend_pct_gdp: z.number().nonnegative().nullable().default(null),
@@ -89,12 +92,13 @@ export const MetascienceTfpSeriesSchema = z.object({
   novel_fda_nme_approvals: z.number().int().nonnegative().nullable().default(null),
   patent_cd_disruptiveness_index: z.number().nullable().default(null),
   academic_share_of_frontier_ai_pct: z.number().min(0).max(100).nullable().default(null),
+  industry_academic_collab_share_pct: z.number().min(0).max(100).nullable().default(null),
   source_id: SlugIdSchema
 })
 
 export const SociologyIndicatorSchema = z.object({
   record_id: SlugIdSchema,
-  country_iso2: z.union([CountryIso2Schema, z.literal('GLOBAL')]),
+  country_iso2: CountryOrGlobalSchema,
   period: z.string().min(4),
   metric_name: z.enum([
     'bot_traffic_share_pct',

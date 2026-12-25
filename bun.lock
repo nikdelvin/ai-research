@@ -18,8 +18,16 @@
         "ai-research": "./src/index.ts",
       },
       "dependencies": {
+        "@ai-research/pipeline": "workspace:*",
         "@ai-research/schema": "workspace:*",
         "hyparquet-writer": "^0.18.12",
+      },
+    },
+    "packages/pipeline": {
+      "name": "@ai-research/pipeline",
+      "version": "0.1.0",
+      "dependencies": {
+        "@ai-research/schema": "workspace:*",
       },
     },
     "packages/schema": {
@@ -32,6 +40,8 @@
   },
   "packages": {
     "@ai-research/cli": ["@ai-research/cli@workspace:packages/cli"],
+
+    "@ai-research/pipeline": ["@ai-research/pipeline@workspace:packages/pipeline"],
 
     "@ai-research/schema": ["@ai-research/schema@workspace:packages/schema"],
 

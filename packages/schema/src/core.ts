@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import {
   ConfidenceSchema,
-  CountryIso2Schema,
+  CountryOrGlobalSchema,
   EvalSourceTypeSchema,
   IsoDateSchema,
   IsoTimestampSchema,
@@ -25,11 +25,13 @@ export const OrganizationSchema = z.object({
     'academic',
     'open_collective',
     'chipmaker',
+    'robotics_oem',
+    'capital_investor',
     'sovereign',
     'eval_org',
     'data_provider'
   ]),
-  country_iso2: CountryIso2Schema,
+  country_iso2: CountryOrGlobalSchema,
   sec_cik: z
     .string()
     .regex(/^\d{10}$/)
@@ -54,7 +56,7 @@ export const DataProviderSchema = z.object({
   id: SlugIdSchema,
   name: z.string().min(1),
   tier: z.enum(['A1', 'A2', 'A3', 'A4', 'B', 'C', 'D']),
-  ring: z.enum(['1A', '1B', '2', '3', '4']),
+  ring: z.enum(['1A', '1B', '2', '2B', '3', '3B', '4', 'X']),
   auth_mode: z.enum(['none', 'free_key_optional', 'env_key_required', 'manual_citation']),
   format: z.string().min(1),
   license_spdx: z.string().min(1),
@@ -74,14 +76,20 @@ export const ModelFamilySchema = z.object({
     'encoder',
     'encoder_decoder',
     'hybrid_ssm',
-    'omni_multimodal'
+    'omni_multimodal',
+    'diffusion_flow',
+    'vision_cnn_vit',
+    'scientific_domain',
+    'rl_search',
+    'robotics_vla',
+    'speech_audio'
   ]),
   first_release_date: IsoDateSchema
 })
 
 export const ModelReleaseSchema = z.object({
   id: NamespacedIdSchema,
-  family_id: SlugIdSchema,
+  family_id: SlugIdSchema.nullable().default(null),
   org_id: SlugIdSchema,
   era_id: SlugIdSchema,
   tier: z.union([z.literal(1), z.literal(2)]),
@@ -93,6 +101,21 @@ export const ModelReleaseSchema = z.object({
   output_modalities: z.array(ModalitySchema).min(1),
   openness_level: OpennessLevelSchema,
   license_spdx: z.string().min(1),
+  architecture_type: z
+    .enum([
+      'dense',
+      'moe',
+      'hybrid_ssm',
+      'diffusion',
+      'encoder_only',
+      'encoder_decoder',
+      'vision_cnn',
+      'rl_policy',
+      'other'
+    ])
+    .nullable()
+    .default(null),
+  is_standalone_release: z.boolean().default(false),
   params_total_b: z.number().positive().nullable().default(null),
   params_active_b: z.number().positive().nullable().default(null),
   context_window_tokens: z.number().int().positive().nullable().default(null),
@@ -139,6 +162,8 @@ export const EvalBenchmarkSchema = z.object({
   upstream_url: UrlSchema
 })
 
+export const ReasoningEffortSchema = z.enum(['none', 'low', 'medium', 'high', 'xhigh', 'max'])
+
 /**
  * Strict schema (.strict()) acts as a mechanical anti-contamination guard:
  * raw benchmark prompts, test inputs, or answer keys are rejected at parse time.
@@ -154,8 +179,19 @@ export const EvalObservationSchema = z
     ci_high: z.number().nullable().default(null),
     harness_name: z.string().min(1),
     harness_version: z.string().nullable().default(null),
-    elicitation_mode: z.enum(['zero_shot', 'few_shot', 'cot', 'agent_scaffold', 'ttc_low', 'ttc_med', 'ttc_high']),
+    elicitation_mode: z.enum([
+      'zero_shot',
+      'few_shot',
+      'cot',
+      'agent_scaffold',
+      'ttc_low',
+      'ttc_med',
+      'ttc_high',
+      'ttc_max'
+    ]),
+    reasoning_effort: ReasoningEffortSchema.nullable().default(null),
     inference_cost_usd_per_task: z.number().nonnegative().nullable().default(null),
+    inference_cost_usd_total: z.number().nonnegative().nullable().default(null),
     inference_tokens_per_task: z.number().int().nonnegative().nullable().default(null),
     source_type: EvalSourceTypeSchema,
     observed_at: IsoDateSchema,
@@ -222,13 +258,20 @@ export const CompositeIndexPointSchema = z.object({
     'metr_horizon_80',
     'aa_intelligence',
     'lmarena_text',
+    'lmarena_text_style_control',
     'lmarena_code',
-    'lmarena_vision'
+    'lmarena_vision',
+    'lmarena_webdev'
   ]),
   index_version: z.string().min(1),
   value: z.number(),
   ci_low: z.number().nullable().default(null),
   ci_high: z.number().nullable().default(null),
+  vote_count: z.number().int().nonnegative().nullable().default(null),
+  elicitation_mode: z
+    .enum(['zero_shot', 'cot', 'agent_scaffold', 'ttc_low', 'ttc_med', 'ttc_high', 'ttc_max'])
+    .nullable()
+    .default(null),
   observed_at: IsoDateSchema,
   source_id: SlugIdSchema
 })
@@ -266,7 +309,10 @@ export const PrimarySourceSchema = z
       'sec_filing',
       'court_docket',
       'policy_doc',
-      'rct_study'
+      'rct_study',
+      'media_interview',
+      'earnings_call',
+      'book_biography'
     ]),
     title: z.string().min(1),
     authors_or_org: z.string().min(1),
@@ -277,7 +323,9 @@ export const PrimarySourceSchema = z
     license_spdx: z.string().min(1),
     storage_mode: SourceStorageModeSchema,
     content_sha256: Sha256Schema.nullable().default(null),
-    local_path: z.string().nullable().default(null)
+    local_path: z.string().nullable().default(null),
+    citation_count: z.number().int().nonnegative().nullable().default(null),
+    citation_velocity_per_yr: z.number().nonnegative().nullable().default(null)
   })
   .superRefine((val, ctx) => {
     if (val.storage_mode === 'full_markdown_snapshot' && !isPermissiveSnapshotLicense(val.license_spdx)) {

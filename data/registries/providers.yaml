@@ -24,28 +24,28 @@
   caveats: "Bayesian MCMC ECI reproduction runs via epoch-research/eci-public in analysis/."
 
 - id: evaleval-eee
-  name: "EvalEval — Every Eval Ever (EEE_datastore)"
+  name: "EvalEval — Every Eval Ever (EEE_datastore & Eval Cards Warehouse)"
   tier: A1
   ring: "1A"
   auth_mode: none
-  format: "JSON/Parquet"
-  license_spdx: "MIT"
-  endpoint_or_url: "https://huggingface.co/datasets/evaleval/EEE_datastore"
+  format: "Parquet (ZSTD) + JSON Manifest"
+  license_spdx: "CC-BY-4.0"
+  endpoint_or_url: "https://huggingface.co/datasets/evaleval/card_backend/resolve/main/warehouse/latest/eval_results_view.parquet"
   canonical_targets: ["evals"]
   refresh_cadence: weekly
-  caveats: "Strict anti-contamination clause: ingest aggregate scores and harness metadata ONLY; never store raw test prompts."
+  caveats: "Official EvalEval Coalition CC-BY-4.0 aggregate warehouse pinned to evaleval/EEE_datastore commit SHA via manifest.json (viewer_parquets are capped at 100 preview rows). Decoded natively via hyparquet + node:zlib ZSTD; strict anti-contamination clause: aggregate score & harness metadata columns ONLY, zero raw prompts."
 
 - id: metr-horizon
-  name: "METR — Task Time Horizon, RE-Bench, and Developer RCTs"
+  name: "METR — Task Time Horizon (v1.0/v1.1), RE-Bench, and Developer RCTs"
   tier: A1
   ring: "1A"
   auth_mode: none
-  format: "DVC/CSV/Python"
+  format: "YAML/JSONL/CSV"
   license_spdx: "MIT"
-  endpoint_or_url: "https://github.com/METR/eval-analysis-public"
+  endpoint_or_url: "https://metr.org/assets/benchmark_results_1_1.yaml"
   canonical_targets: ["composites", "evals", "real_world_rcts"]
   refresh_cadence: monthly
-  caveats: "Pin Time Horizon methodology version (1.0 vs. 1.1+) on every composite observation."
+  caveats: "Official zero-auth assets: metr.org/assets/benchmark_results_{1_0,1_1}.yaml (p50/p80 minutes w/ 95% CIs; pin v1.0 vs v1.1), METR/eval-analysis-public runs.jsonl (RE-Bench 7-task v1.0 vs 5-task Inspect v1.1; alias resolves flamingo_2->GPT-5.3-Codex), METR/Measuring-Early-2025-AI-on-Exp-OSS-Devs/data_complete.csv, and Feb/Nov 2026 METR RCT updates."
 
 - id: lmarena
   name: "LMArena (Chatbot Arena) Leaderboard Dataset"
@@ -65,59 +65,95 @@
   ring: "1A"
   auth_mode: none
   format: "JSON"
-  license_spdx: "MIT"
-  endpoint_or_url: "https://raw.githubusercontent.com/swe-bench/swe-bench.github.io/main/data/leaderboards.json"
+  license_spdx: "CC-BY-NC-4.0"
+  endpoint_or_url: "https://raw.githubusercontent.com/SWE-bench/swe-bench.github.io/master/data/leaderboards.json"
   canonical_targets: ["evals"]
   refresh_cadence: weekly
-  caveats: "Always record scaffold/agent harness alongside pass rate."
+  caveats: "Website repo (master branch) is licensed CC-BY-NC-4.0 (SWE-bench code is MIT). Always record scaffold/agent harness alongside pass rate; strictly ignore per_instance_details."
 
 - id: terminal-bench
   name: "Terminal-Bench Leaderboard"
   tier: A1
   ring: "1A"
   auth_mode: none
-  format: "TS/JSON"
+  format: "TS + Public Harbor Hub JSON API"
   license_spdx: "Apache-2.0"
   endpoint_or_url: "https://github.com/harbor-framework/terminal-bench-website"
   canonical_targets: ["evals"]
   refresh_cadence: weekly
-  caveats: "Rankings reside in frontend data.ts; validate parser against schema changes."
+  caveats: "Terminal-Bench 1.0 lives in app/(home)/leaderboard/data.ts; Terminal-Bench 2.0-4.1 live via zero-auth Harbor Hub POST /functions/v1/leaderboard-read API with per-trial cost, tokens, and 95% CIs."
 
 - id: arc-prize
-  name: "ARC Prize (ARC-AGI-1 and ARC-AGI-2) Leaderboard"
+  name: "ARC Prize (ARC-AGI-1, ARC-AGI-2, and ARC-AGI-3) Leaderboard"
   tier: A1
   ring: "1A"
   auth_mode: none
   format: "JSON"
-  license_spdx: "Apache-2.0"
-  endpoint_or_url: "https://arcprize.org/media/data/leaderboard/evaluations.json"
+  license_spdx: "Public-Leaderboard-Attribution"
+  endpoint_or_url: "https://arcprize.org/media/data/leaderboard/v2.json"
   canonical_targets: ["evals"]
   refresh_cadence: weekly
-  caveats: "Publishes cost-per-task alongside score—primary anchor for Compute-Normalized Capability."
+  caveats: "Pre-joined zero-auth endpoints /media/data/leaderboard/{v1,v2,v3}.json (legacy evaluations.json/models.json retired 404). v1/v2 publish USD/task (costPerTask); v3 publishes total suite USD (cost) across Standard vs. Provider Adapter harnesses."
 
 - id: osworld
   name: "OSWorld and OSWorld-Verified Leaderboard"
   tier: A1
   ring: "1A"
   auth_mode: none
-  format: "JSON/CSV"
+  format: "XLSX"
   license_spdx: "Apache-2.0"
-  endpoint_or_url: "https://os-world.github.io"
+  endpoint_or_url: "https://os-world.github.io/static/data/osworld_verified_results.xlsx"
   canonical_targets: ["evals"]
   refresh_cadence: monthly
-  caveats: "Strictly separate OSWorld-Verified from earlier raw OSWorld runs."
+  caveats: "Publishes osworld_verified_results.xlsx (audited Verified runs w/ Excel serial dates and step/a11y/coding/multi-rollout flags) and self_reported_results.xlsx (4 observation-space sheets); strictly separate verified from earlier v1-raw OSWorld runs."
+
+- id: browsergym-leaderboard
+  name: "ServiceNow BrowserGym Official Leaderboard (WebArena & WorkArena)"
+  tier: A1
+  ring: "1A"
+  auth_mode: none
+  format: "JSON"
+  license_spdx: "Apache-2.0"
+  endpoint_or_url: "https://huggingface.co/spaces/ServiceNow/browsergym-leaderboard"
+  canonical_targets: ["evals"]
+  refresh_cadence: monthly
+  caveats: "Zero-auth HF Space hosting official per-agent JSON results w/ std_err across WebArena, VisualWebArena, and WorkArena L1/L2/L3; guard against 2021-01-01 placeholder timestamps."
+
+- id: screenspot-pro
+  name: "ScreenSpot-Pro Official GUI Grounding Leaderboard"
+  tier: A1
+  ring: "1A"
+  auth_mode: none
+  format: "JSON"
+  license_spdx: "Apache-2.0"
+  endpoint_or_url: "https://gui-agent.github.io/grounding-leaderboard/results/screenspot_pro.json"
+  canonical_targets: ["evals"]
+  refresh_cadence: monthly
+  caveats: "High-resolution CAD/IDE/Office GUI pixel grounding benchmark (GUI-Agent/grounding-leaderboard); includes both general foundation VLMs and specialized academic grounding models."
 
 - id: livebench
   name: "LiveBench Contamination-Free Leaderboard"
   tier: A1
   ring: "1A"
   auth_mode: none
-  format: "CSV/Web"
+  format: "CSV/JSON"
   license_spdx: "Apache-2.0"
-  endpoint_or_url: "https://livebench.ai"
+  endpoint_or_url: "https://github.com/LiveBench/livebench.github.io"
   canonical_targets: ["evals"]
   refresh_cadence: monthly
-  caveats: "Rolling monthly question refreshes; pin release date version."
+  caveats: "Rolling dated question refreshes in public/table_YYYY_MM_DD.csv + categories_YYYY_MM_DD.json; global score is unweighted mean of category means."
+
+- id: frontier-suites
+  name: "Frontier Holdouts & AI R&D / RSI Suites (LiveCodeBench, PaperBench, MLE-bench, KernelBench, FrontierRSI, LiveBench)"
+  tier: A1
+  ring: "1A"
+  auth_mode: none
+  format: "JSON/Markdown/HTML/CSV"
+  license_spdx: "MIT"
+  endpoint_or_url: "https://frontier-rsi.org/data.js"
+  canonical_targets: ["evals"]
+  refresh_cadence: monthly
+  caveats: "Consolidates zero-auth primary leaderboards for LiveCodeBench (MIT), OpenAI PaperBench (MIT), OpenAI MLE-bench (MIT, main table only excluding test-set feedback), Stanford KernelBench (arXiv:2502.10517v1), Abundant AI FrontierRSI (data.js w/ suite USD costs), and dated LiveBench CSVs (Apache-2.0). Strictly aggregate scores only (zero raw prompts)."
 
 - id: openrouter
   name: "OpenRouter Public Models API"
@@ -165,7 +201,19 @@
   endpoint_or_url: "https://huggingface.co/api/models"
   canonical_targets: ["models_tier2", "sources"]
   refresh_cadence: weekly
-  caveats: "Only mirror full README.md snapshots when model license is on PERMISSIVE_SNAPSHOT_LICENSES."
+  caveats: "Full-population live SPDX audit across verified official HF repos; mirrors verbatim README.md to content/sources/open-cards/ strictly for PERMISSIVE_SNAPSHOT_LICENSES (mechanically enforced via Zod + Pass 4 disk SHA-256 verification), backfills safetensors parameter counts, and records structured_digest_only for custom/restricted open-weight cards."
+
+- id: model-cards
+  name: "Official Model Cards, System Cards, Technical Reports & Classic GitHub OSI Mirrors"
+  tier: A1
+  ring: "1A"
+  auth_mode: none
+  format: "Markdown/HTML/PDF-Digest"
+  license_spdx: "Per-Source-SPDX-or-Proprietary"
+  endpoint_or_url: "https://raw.githubusercontent.com"
+  canonical_targets: ["models_tier2", "sources"]
+  refresh_cadence: monthly
+  caveats: "Mirrors verified pre-HF classic GitHub OSI-permissive READMEs into content/sources/open-cards/, deduplicates and links official closed-API system cards, model cards, arXiv technical reports, and lab announcements across all canonical models, and generates original analytical Markdown digests under content/sources/digests/ for Tier-1 and ECI-scored proprietary/restricted models (Pass 4a.2 path isolation)."
 
 - id: arxiv-api
   name: "arXiv Public Metadata API"
@@ -177,7 +225,7 @@
   endpoint_or_url: "https://export.arxiv.org/api/query"
   canonical_targets: ["sources"]
   refresh_cadence: weekly
-  caveats: "Respect <=1 req/3s polite rate limit; verify per-paper CC license before full-text mirroring."
+  caveats: "Batched Atom XML harvest respecting <=1 req/3s polite rate limit; always emitted as structured_digest_only and enriched with OpenAlex CC0 cited_by_count & trailing-2yr velocity (with explicit venue-DOI overrides where OpenAlex merges arXiv preprints under published conference/journal DOIs)."
 
 - id: semantic-scholar
   name: "Semantic Scholar Academic Graph API"
@@ -189,7 +237,7 @@
   endpoint_or_url: "https://api.semanticscholar.org/graph/v1"
   canonical_targets: ["sources"]
   refresh_cadence: monthly
-  caveats: "Optional free API key stabilizes rate limits for citation velocity queries."
+  caveats: "Unauthenticated endpoints return HTTP 429; zero-auth citation counts & velocities default to OpenAlex CC0, with optional SEMANTIC_SCHOLAR_API_KEY enrichment hook."
 
 # Tier A2 — Open Corpus, Scholarly Supply, and Bot-Internet Providers
 - id: openalex
@@ -200,9 +248,9 @@
   format: "JSON API"
   license_spdx: "CC0-1.0"
   endpoint_or_url: "https://api.openalex.org/works?group_by=primary_topic.field.id"
-  canonical_targets: ["openalex_field_stats", "field_token_stock"]
+  canonical_targets: ["openalex_field_stats", "field_token_stock", "sources"]
   refresh_cadence: monthly
-  caveats: "CC0 public domain; supports live OA vs. paywalled and license-filtered counts across 26 academic fields."
+  caveats: "CC0 public domain; powers both live OA vs. paywalled field supply across 26 academic fields and zero-auth citation counts/velocities for arXiv PrimarySources (use venue DOIs for NeurIPS/ACL/NAACL/Nature-published preprints)."
 
 - id: core-ac-uk
   name: "CORE (COnnecting REpositories) 16,260 Data Providers & API v3"
@@ -519,3 +567,64 @@
   canonical_targets: ["sociology_indicators"]
   refresh_cadence: annual
   caveats: "Longitudinal global automated vs. human internet traffic benchmark (51% -> 53% bots)."
+
+# Ring 2B — Robotics Deployments, Occupational Dexterity & Comparative Unemployment Providers
+- id: ifr-world-robotics
+  name: "International Federation of Robotics (IFR) World Robotics"
+  tier: A4
+  ring: "2B"
+  auth_mode: manual_citation
+  format: "Statistical Executive Summary / CSV"
+  license_spdx: "Report-Attribution"
+  endpoint_or_url: "https://ifr.org/worldrobotics/"
+  canonical_targets: ["robotics_deployments", "macro_labor_series"]
+  refresh_cadence: annual
+  caveats: "Gold-standard global industrial robot installations, operational stock, and country robot-density statistics."
+
+- id: onet-database
+  name: "O*NET Occupational Task & Physical Dexterity Database"
+  tier: A3
+  ring: "2B"
+  auth_mode: none
+  format: "TSV/XLSX"
+  license_spdx: "CC-BY-4.0"
+  endpoint_or_url: "https://www.onetcenter.org/database.html"
+  canonical_targets: ["occupation_exposure"]
+  refresh_cadence: annual
+  caveats: "Detailed US occupational task routines, manual/finger dexterity, and physical environment scores mapped to BLS SOC codes."
+
+- id: ilostat
+  name: "ILOSTAT International Labour Organization Database"
+  tier: A4
+  ring: "2B"
+  auth_mode: none
+  format: "CSV/SDMX API"
+  license_spdx: "CC-BY-4.0"
+  endpoint_or_url: "https://ilostat.ilo.org/data/"
+  canonical_targets: ["macro_labor_series", "occupation_exposure"]
+  refresh_cadence: quarterly
+  caveats: "Harmonized international unemployment rates and ISCO-08 occupational employment counts across US, China, EU, Japan, and Korea."
+
+- id: eurostat-labor
+  name: "Eurostat Labour Force Survey & Manufacturing Employment API"
+  tier: A4
+  ring: "2B"
+  auth_mode: none
+  format: "JSON-stat / CSV"
+  license_spdx: "CC-BY-4.0"
+  endpoint_or_url: "https://ec.europa.eu/eurostat/data/database"
+  canonical_targets: ["macro_labor_series"]
+  refresh_cadence: monthly
+  caveats: "Harmonized EU-27 and Germany unemployment, manufacturing headcount, and wage dynamics."
+
+- id: humanoid-shipment-trackers
+  name: "Independent Humanoid Shipment Audits (IFR / Counterpoint / SAG)"
+  tier: D
+  ring: "2B"
+  auth_mode: manual_citation
+  format: "Market Audits & OEM Filings"
+  license_spdx: "Report-Attribution"
+  endpoint_or_url: "https://ifr.org/ifr-press-releases/"
+  canonical_targets: ["robot_platforms", "robotics_deployments", "claim_audits"]
+  refresh_cadence: quarterly
+  caveats: "Cross-checks OEM production claims (e.g. Tesla Optimus 20k/week) against independently audited factory/pilot shipments."

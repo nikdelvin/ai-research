@@ -249,3 +249,607 @@
   founded_year: 2019
   official_urls:
     - "https://crfm.stanford.edu"
+
+# Recurring Frontier / Industry Labs (Epoch AI Notable 2017+)
+- id: bytedance
+  name: "ByteDance"
+  org_type: hyperscaler
+  country_iso2: CN
+  sec_cik: null
+  founded_year: 2012
+  official_urls:
+    - "https://seed.bytedance.com"
+
+- id: baidu
+  name: "Baidu"
+  org_type: hyperscaler
+  country_iso2: CN
+  sec_cik: "0001329099"
+  founded_year: 2000
+  official_urls:
+    - "https://research.baidu.com"
+
+- id: tencent
+  name: "Tencent"
+  org_type: hyperscaler
+  country_iso2: CN
+  sec_cik: null
+  founded_year: 1998
+  official_urls:
+    - "https://ai.tencent.com"
+
+- id: lg-ai-research
+  name: "LG AI Research"
+  org_type: frontier_lab
+  country_iso2: KR
+  sec_cik: null
+  founded_year: 2020
+  official_urls:
+    - "https://www.lgresearch.ai"
+
+- id: salesforce
+  name: "Salesforce AI Research"
+  org_type: hyperscaler
+  country_iso2: US
+  sec_cik: "0001108524"
+  founded_year: 1999
+  official_urls:
+    - "https://www.salesforceairesearch.com"
+
+- id: thinking-machines
+  name: "Thinking Machines Lab"
+  org_type: frontier_lab
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2025
+  official_urls:
+    - "https://thinkingmachines.ai"
+
+- id: xiaomi
+  name: "Xiaomi Corp"
+  org_type: hyperscaler
+  country_iso2: CN
+  sec_cik: null
+  founded_year: 2010
+  official_urls:
+    - "https://www.mi.com"
+
+- id: naver
+  name: "NAVER Cloud / AI Lab"
+  org_type: hyperscaler
+  country_iso2: KR
+  sec_cik: null
+  founded_year: 1999
+  official_urls:
+    - "https://naver-career.gitbook.io/en"
+
+- id: ibm
+  name: "IBM Research"
+  org_type: hyperscaler
+  country_iso2: US
+  sec_cik: "0000051143"
+  founded_year: 1911
+  official_urls:
+    - "https://research.ibm.com"
+
+- id: minimax
+  name: "MiniMax"
+  org_type: frontier_lab
+  country_iso2: CN
+  sec_cik: null
+  founded_year: 2021
+  official_urls:
+    - "https://www.minimax.io"
+
+- id: character-ai
+  name: "Character.AI"
+  org_type: frontier_lab
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2021
+  official_urls:
+    - "https://character.ai"
+
+- id: stability-ai
+  name: "Stability AI"
+  org_type: frontier_lab
+  country_iso2: GB
+  sec_cik: null
+  founded_year: 2019
+  official_urls:
+    - "https://stability.ai"
+
+- id: 01-ai
+  name: "01.AI"
+  org_type: frontier_lab
+  country_iso2: CN
+  sec_cik: null
+  founded_year: 2023
+  official_urls:
+    - "https://www.01.ai"
+
+- id: inflection-ai
+  name: "Inflection AI"
+  org_type: frontier_lab
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2022
+  official_urls:
+    - "https://inflection.ai"
+
+- id: runway
+  name: "Runway"
+  org_type: frontier_lab
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2018
+  official_urls:
+    - "https://runwayml.com"
+
+- id: huawei
+  name: "Huawei (Noah's Ark Lab)"
+  org_type: hyperscaler
+  country_iso2: CN
+  sec_cik: null
+  founded_year: 1987
+  official_urls:
+    - "https://www.huawei.com"
+
+- id: sensetime
+  name: "SenseTime"
+  org_type: frontier_lab
+  country_iso2: CN
+  sec_cik: null
+  founded_year: 2014
+  official_urls:
+    - "https://www.sensetime.com"
+
+- id: midjourney
+  name: "Midjourney"
+  org_type: frontier_lab
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2021
+  official_urls:
+    - "https://www.midjourney.com"
+
+- id: ai21-labs
+  name: "AI21 Labs"
+  org_type: frontier_lab
+  country_iso2: IL
+  sec_cik: null
+  founded_year: 2017
+  official_urls:
+    - "https://www.ai21.com"
+
+- id: black-forest-labs
+  name: "Black Forest Labs"
+  org_type: frontier_lab
+  country_iso2: DE
+  sec_cik: null
+  founded_year: 2024
+  official_urls:
+    - "https://blackforestlabs.ai"
+
+- id: tii
+  name: "Technology Innovation Institute (TII)"
+  org_type: sovereign
+  country_iso2: AE
+  sec_cik: null
+  founded_year: 2020
+  official_urls:
+    - "https://www.tii.ae"
+
+- id: baichuan
+  name: "Baichuan Intelligence"
+  org_type: frontier_lab
+  country_iso2: CN
+  sec_cik: null
+  founded_year: 2023
+  official_urls:
+    - "https://www.baichuan-ai.com"
+
+- id: cursor
+  name: "Cursor (Anysphere)"
+  org_type: frontier_lab
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2022
+  official_urls:
+    - "https://cursor.com"
+
+- id: databricks
+  name: "Databricks (incl. MosaicML)"
+  org_type: hyperscaler
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2013
+  official_urls:
+    - "https://www.databricks.com"
+
+- id: cerebras
+  name: "Cerebras Systems"
+  org_type: chipmaker
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2015
+  official_urls:
+    - "https://www.cerebras.ai"
+
+- id: perplexity
+  name: "Perplexity AI"
+  org_type: frontier_lab
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2022
+  official_urls:
+    - "https://www.perplexity.ai"
+
+- id: upstage
+  name: "Upstage AI"
+  org_type: frontier_lab
+  country_iso2: KR
+  sec_cik: null
+  founded_year: 2020
+  official_urls:
+    - "https://www.upstage.ai"
+
+- id: sakana-ai
+  name: "Sakana AI"
+  org_type: frontier_lab
+  country_iso2: JP
+  sec_cik: null
+  founded_year: 2023
+  official_urls:
+    - "https://sakana.ai"
+
+- id: stepfun
+  name: "StepFun"
+  org_type: frontier_lab
+  country_iso2: CN
+  sec_cik: null
+  founded_year: 2023
+  official_urls:
+    - "https://www.stepfun.com"
+
+# Recurring Academic & Public Research Institutions (Epoch AI Notable 2017+)
+- id: tsinghua-university
+  name: "Tsinghua University"
+  org_type: academic
+  country_iso2: CN
+  sec_cik: null
+  founded_year: 1911
+  official_urls:
+    - "https://www.tsinghua.edu.cn"
+
+- id: cmu
+  name: "Carnegie Mellon University (CMU)"
+  org_type: academic
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1900
+  official_urls:
+    - "https://www.cmu.edu"
+
+- id: stanford-university
+  name: "Stanford University"
+  org_type: academic
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1885
+  official_urls:
+    - "https://www.stanford.edu"
+
+- id: university-of-washington
+  name: "University of Washington"
+  org_type: academic
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1861
+  official_urls:
+    - "https://www.washington.edu"
+
+- id: uc-berkeley
+  name: "University of California, Berkeley"
+  org_type: academic
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1868
+  official_urls:
+    - "https://www.berkeley.edu"
+
+- id: university-of-oxford
+  name: "University of Oxford"
+  org_type: academic
+  country_iso2: GB
+  sec_cik: null
+  founded_year: 1800
+  official_urls:
+    - "https://www.ox.ac.uk"
+
+- id: shanghai-ai-lab
+  name: "Shanghai AI Laboratory"
+  org_type: academic
+  country_iso2: CN
+  sec_cik: null
+  founded_year: 2020
+  official_urls:
+    - "https://www.shlab.org.cn"
+
+- id: baai
+  name: "Beijing Academy of Artificial Intelligence (BAAI)"
+  org_type: academic
+  country_iso2: CN
+  sec_cik: null
+  founded_year: 2018
+  official_urls:
+    - "https://www.baai.ac.cn"
+
+- id: kaist
+  name: "Korea Advanced Institute of Science and Technology (KAIST)"
+  org_type: academic
+  country_iso2: KR
+  sec_cik: null
+  founded_year: 1971
+  official_urls:
+    - "https://www.kaist.ac.kr"
+
+- id: mit
+  name: "Massachusetts Institute of Technology (MIT)"
+  org_type: academic
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1861
+  official_urls:
+    - "https://www.mit.edu"
+
+- id: tu-munich
+  name: "Technical University of Munich (TUM)"
+  org_type: academic
+  country_iso2: DE
+  sec_cik: null
+  founded_year: 1868
+  official_urls:
+    - "https://www.tum.de"
+
+- id: heidelberg-university
+  name: "Heidelberg University"
+  org_type: academic
+  country_iso2: DE
+  sec_cik: null
+  founded_year: 1800
+  official_urls:
+    - "https://www.uni-heidelberg.de"
+
+- id: peking-university
+  name: "Peking University"
+  org_type: academic
+  country_iso2: CN
+  sec_cik: null
+  founded_year: 1898
+  official_urls:
+    - "https://www.pku.edu.cn"
+
+- id: university-of-edinburgh
+  name: "University of Edinburgh"
+  org_type: academic
+  country_iso2: GB
+  sec_cik: null
+  founded_year: 1800
+  official_urls:
+    - "https://www.ed.ac.uk"
+
+- id: ttic
+  name: "Toyota Technological Institute at Chicago (TTIC)"
+  org_type: academic
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2003
+  official_urls:
+    - "https://www.ttic.edu"
+
+# Long-Tail Umbrella Organizations (1-2 Model Institutions; Raw Org Names Preserved in Model Summary)
+- id: other-academic
+  name: "Other Academic Institutions (Long Tail)"
+  org_type: academic
+  country_iso2: GLOBAL
+  sec_cik: null
+  founded_year: null
+  official_urls: []
+
+- id: other-industry
+  name: "Other Industry Organizations (Long Tail)"
+  org_type: frontier_lab
+  country_iso2: GLOBAL
+  sec_cik: null
+  founded_year: null
+  official_urls: []
+
+- id: other-government
+  name: "Other Government / National Labs (Long Tail)"
+  org_type: sovereign
+  country_iso2: GLOBAL
+  sec_cik: null
+  founded_year: null
+  official_urls: []
+
+- id: other-collective
+  name: "Other Open Research Collectives (Long Tail)"
+  org_type: open_collective
+  country_iso2: GLOBAL
+  sec_cik: null
+  founded_year: null
+  official_urls: []
+
+# Ring 2B — Robotics OEMs, Embodied AI Labs & Precision Actuator Stewards
+- id: tesla
+  name: "Tesla, Inc."
+  org_type: robotics_oem
+  country_iso2: US
+  sec_cik: "0001318605"
+  founded_year: 2003
+  official_urls:
+    - "https://www.tesla.com/AI"
+
+- id: figure-ai
+  name: "Figure AI"
+  org_type: robotics_oem
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2022
+  official_urls:
+    - "https://www.figure.ai"
+
+- id: unitree-robotics
+  name: "Unitree Robotics"
+  org_type: robotics_oem
+  country_iso2: CN
+  sec_cik: null
+  founded_year: 2016
+  official_urls:
+    - "https://www.unitree.com"
+
+- id: agibot
+  name: "AgiBot (Zhiyuan Robotics)"
+  org_type: robotics_oem
+  country_iso2: CN
+  sec_cik: null
+  founded_year: 2023
+  official_urls:
+    - "https://www.agibot.com"
+
+- id: boston-dynamics
+  name: "Boston Dynamics (Hyundai Motor Group)"
+  org_type: robotics_oem
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1992
+  official_urls:
+    - "https://bostondynamics.com"
+
+- id: agility-robotics
+  name: "Agility Robotics"
+  org_type: robotics_oem
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2015
+  official_urls:
+    - "https://agilityrobotics.com"
+
+- id: physical-intelligence
+  name: "Physical Intelligence (pi)"
+  org_type: frontier_lab
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2024
+  official_urls:
+    - "https://www.physicalintelligence.company"
+
+- id: 1x-technologies
+  name: "1X Technologies"
+  org_type: robotics_oem
+  country_iso2: NO
+  sec_cik: null
+  founded_year: 2014
+  official_urls:
+    - "https://www.1x.tech"
+
+- id: harmonic-drive-systems
+  name: "Harmonic Drive Systems Inc."
+  org_type: robotics_oem
+  country_iso2: JP
+  sec_cik: null
+  founded_year: 1970
+  official_urls:
+    - "https://www.hds.co.jp"
+
+- id: nabtesco
+  name: "Nabtesco Corporation"
+  org_type: robotics_oem
+  country_iso2: JP
+  sec_cik: null
+  founded_year: 2003
+  official_urls:
+    - "https://www.nabtesco.com"
+
+- id: fanuc
+  name: "FANUC Corporation"
+  org_type: robotics_oem
+  country_iso2: JP
+  sec_cik: null
+  founded_year: 1972
+  official_urls:
+    - "https://www.fanuc.co.jp"
+
+# Ring 2 / 3B — Additional Silicon, Academic & Capital Institutions for Key Figures
+- id: university-of-toronto
+  name: "University of Toronto"
+  org_type: academic
+  country_iso2: CA
+  sec_cik: null
+  founded_year: 1827
+  official_urls:
+    - "https://www.utoronto.ca"
+
+- id: mila-montreal
+  name: "Mila — Quebec AI Institute"
+  org_type: academic
+  country_iso2: CA
+  sec_cik: null
+  founded_year: 1993
+  official_urls:
+    - "https://mila.quebec"
+
+- id: safe-superintelligence
+  name: "Safe Superintelligence Inc. (SSI)"
+  org_type: frontier_lab
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2024
+  official_urls:
+    - "https://ssi.inc"
+
+- id: broadcom
+  name: "Broadcom Inc."
+  org_type: chipmaker
+  country_iso2: US
+  sec_cik: "0001730168"
+  founded_year: 1961
+  official_urls:
+    - "https://www.broadcom.com"
+
+- id: amd
+  name: "Advanced Micro Devices, Inc. (AMD)"
+  org_type: chipmaker
+  country_iso2: US
+  sec_cik: "0000002488"
+  founded_year: 1969
+  official_urls:
+    - "https://www.amd.com"
+
+- id: softbank
+  name: "SoftBank Group Corp."
+  org_type: capital_investor
+  country_iso2: JP
+  sec_cik: null
+  founded_year: 1981
+  official_urls:
+    - "https://group.softbank"
+
+- id: blue-owl
+  name: "Blue Owl Capital Inc."
+  org_type: capital_investor
+  country_iso2: US
+  sec_cik: "0001823945"
+  founded_year: 2021
+  official_urls:
+    - "https://www.blueowl.com"
+
+- id: apollo-global
+  name: "Apollo Global Management, Inc."
+  org_type: capital_investor
+  country_iso2: US
+  sec_cik: "0001858681"
+  founded_year: 1990
+  official_urls:
+    - "https://www.apollo.com"

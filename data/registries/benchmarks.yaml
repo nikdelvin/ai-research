@@ -194,6 +194,21 @@
   construct_validity_notes: "80 multi-turn chat prompts scored by LLM judge; vulnerable to judge verbosity and self-preference bias."
   upstream_url: "https://github.com/lm-sys/FastChat"
 
+- id: bench/ifeval
+  name: "IFEval (Instruction-Following Eval)"
+  domain: historical_saturated
+  field_ids: [field/general-multidisciplinary]
+  blocker_ids: []
+  introduced_date: "2023-11-14"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: null
+  saturation_status: approaching_ceiling
+  contamination_risk: low
+  construct_validity_notes: "541 programmatically verifiable constraint-following prompts (prompt-level strict accuracy); widely evaluated across lm-evaluation-harness, HELM, Inspect AI, and OpenEval."
+  upstream_url: "https://arxiv.org/abs/2311.07911"
+
 # Domain 2 — Frontier Reasoning, Mathematics, and Science
 - id: bench/gpqa-diamond
   name: "GPQA Diamond"
@@ -376,8 +391,68 @@
   construct_validity_notes: "500 human-validated Python GitHub issues; scores strongly depend on agent scaffold and test-time compute."
   upstream_url: "https://www.swebench.com"
 
+- id: bench/swe-bench-lite
+  name: "SWE-bench Lite"
+  domain: coding_swe_agentic
+  field_ids: [field/software-engineering]
+  blocker_ids: [blk/compounding-step-decay]
+  introduced_date: "2024-04-02"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: null
+  saturation_status: approaching_ceiling
+  contamination_risk: medium
+  construct_validity_notes: "300 self-contained Python GitHub issues curated from SWE-bench Test for lower-cost agent evaluation."
+  upstream_url: "https://www.swebench.com"
+
+- id: bench/swe-bench-full
+  name: "SWE-bench (Original Test Split)"
+  domain: coding_swe_agentic
+  field_ids: [field/software-engineering]
+  blocker_ids: [blk/compounding-step-decay]
+  introduced_date: "2023-10-10"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: null
+  saturation_status: active
+  contamination_risk: medium
+  construct_validity_notes: "Original 2,294 Python GitHub issues across 12 repositories; includes underspecified or environment-fragile issues later filtered in Verified."
+  upstream_url: "https://www.swebench.com"
+
+- id: bench/swe-bench-multimodal
+  name: "SWE-bench Multimodal"
+  domain: coding_swe_agentic
+  field_ids: [field/software-engineering]
+  blocker_ids: [blk/compounding-step-decay]
+  introduced_date: "2024-10-04"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: null
+  saturation_status: active
+  contamination_risk: low
+  construct_validity_notes: "517 JavaScript/TypeScript front-end GitHub issues requiring visual reasoning over screenshots, diagrams, and DOM renders."
+  upstream_url: "https://www.swebench.com/multimodal.html"
+
+- id: bench/swe-bench-multilingual
+  name: "SWE-bench Multilingual"
+  domain: coding_swe_agentic
+  field_ids: [field/software-engineering]
+  blocker_ids: [blk/compounding-step-decay]
+  introduced_date: "2025-05-15"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: null
+  saturation_status: active
+  contamination_risk: low
+  construct_validity_notes: "300 GitHub issues across 9 non-Python languages (C, C++, Go, Java, JS, TS, PHP, Ruby, Rust) evaluated in standardized Bash-Only containers."
+  upstream_url: "https://www.swebench.com/multilingual.html"
+
 - id: bench/swe-bench-pro
-  name: "SWE-bench Multilingual / Pro"
+  name: "SWE-bench Pro"
   domain: coding_swe_agentic
   field_ids: [field/software-engineering]
   blocker_ids: [blk/compounding-step-decay]
@@ -388,7 +463,7 @@
   human_baseline: null
   saturation_status: active
   contamination_risk: low
-  construct_validity_notes: "Harder, multi-language, contamination-resistant software engineering suites replacing saturated Python-only subsets."
+  construct_validity_notes: "Scale AI harder, multi-language, contamination-resistant commercial/GPL software engineering suite distinct from Princeton SWE-bench Multilingual."
   upstream_url: "https://www.swebench.com"
 
 - id: bench/livecodebench
@@ -507,9 +582,9 @@
   scale_min: 0
   scale_max: 100
   human_baseline: 72.4
-  saturation_status: active
+  saturation_status: approaching_ceiling
   contamination_risk: low
-  construct_validity_notes: "Gold-standard cross-app desktop OS autonomy on live Ubuntu VMs with repaired grading harnesses."
+  construct_validity_notes: "Gold-standard cross-app desktop OS autonomy on live Ubuntu VMs with repaired grading harnesses. OSWorld-Verified (v1) surpassed human baseline (72.4%) reaching 85.96% audited native / 93.5% self-reported in 2026, whereas Epoch's harder OSWorld-v2 split remains at 31.43%."
   upstream_url: "https://os-world.github.io"
 
 - id: bench/windows-agent-arena
@@ -597,10 +672,10 @@
   metric_unit: score_0_100
   scale_min: 0
   scale_max: 100
-  human_baseline: null
-  saturation_status: active
+  human_baseline: 70.3
+  saturation_status: approaching_ceiling
   contamination_risk: low
-  construct_validity_notes: "Open-ended ML R&D tasks directly calibrated against human ML experts over 2-hr and 8-hr time horizons."
+  construct_validity_notes: "Open-ended ML R&D tasks directly calibrated against 8-hr human ML experts (score_cont * 100: 70.3 across 7 tasks in TH v1.0 Vivaria / 73.8 across 5 tasks in TH v1.1 Inspect AI after removing optimize_llm_foundry and restricted_mlm; binarized pass rates 51.6% / 54.9%). Claude Opus 4.6 reached 97.4 on TH v1.1."
   upstream_url: "https://metr.org/blog/2024-11-22-evaluating-r-d-capabilities-of-llms/"
 
 - id: bench/paperbench
@@ -673,10 +748,10 @@
   metric_unit: pct
   scale_min: 0
   scale_max: 100
-  human_baseline: 85.0
-  saturation_status: approaching_ceiling
+  human_baseline: 98.0
+  saturation_status: saturated
   contamination_risk: low
-  construct_validity_notes: "Abstract fluid skill-acquisition puzzles; evaluate strictly via cost-per-task compute-normalized efficiency."
+  construct_validity_notes: "Abstract fluid skill-acquisition puzzles (official 2025 Human Panel baseline 98% at $17/task); frontier models hit 100% Semi-Private—evaluate strictly via cost-per-task compute-normalized efficiency."
   upstream_url: "https://arcprize.org"
 
 - id: bench/arc-agi-2
@@ -691,8 +766,23 @@
   human_baseline: 100.0
   saturation_status: active
   contamination_risk: low
-  construct_validity_notes: "Hardened symbolic/compositional fluid-intelligence holdout resistant to brute-force test-time compute."
+  construct_validity_notes: "Hardened symbolic/compositional fluid-intelligence holdout resistant to brute-force test-time compute (official 2025 Human Panel baseline 100% at $17/task)."
   upstream_url: "https://arcprize.org/arc-agi"
+
+- id: bench/arc-agi-3
+  name: "ARC-AGI-3"
+  domain: fluid_contamination_resistant
+  field_ids: [field/general-multidisciplinary, field/computer-science, field/computer-use-workflows]
+  blocker_ids: [blk/ood-algorithmic-novelty, blk/continual-online-learning, blk/compounding-step-decay]
+  introduced_date: "2026-03-25"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: null
+  saturation_status: active
+  contamination_risk: low
+  construct_validity_notes: "Interactive 2026 game-playing fluid-intelligence benchmark measuring online exploration, world-model induction, and skill acquisition across Standard vs. Provider Adapter harnesses (total suite USD cost)."
+  upstream_url: "https://arcprize.org/arc-agi/3"
 
 - id: bench/livebench
   name: "LiveBench (1.0 / 2.0)"
@@ -861,3 +951,529 @@
   contamination_risk: low
   construct_validity_notes: "Standardized jailbreak robustness and refusal fidelity evaluation."
   upstream_url: "https://www.harmbench.org"
+
+# Epoch Capabilities Index (ECI) Extended Matrix Benchmarks (Added in P2.03)
+- id: bench/anli
+  name: "Adversarial NLI (ANLI)"
+  domain: historical_saturated
+  field_ids: [field/general-multidisciplinary]
+  blocker_ids: []
+  introduced_date: "2019-10-31"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: null
+  saturation_status: saturated
+  contamination_risk: high
+  construct_validity_notes: "Human-and-model-in-the-loop adversarial natural language inference bridge benchmark."
+  upstream_url: "https://github.com/facebookresearch/anli"
+
+- id: bench/lambada
+  name: "LAMBADA"
+  domain: historical_saturated
+  field_ids: [field/general-multidisciplinary]
+  blocker_ids: []
+  introduced_date: "2016-06-20"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: null
+  saturation_status: saturated
+  contamination_risk: high
+  construct_validity_notes: "Long-range discourse final-word prediction baseline bridging Epoch 0-2 pre-trained LLMs."
+  upstream_url: "https://zenodo.org/records/2630551"
+
+- id: bench/openbookqa
+  name: "OpenBookQA"
+  domain: historical_saturated
+  field_ids: [field/general-multidisciplinary, field/physics-astronomy]
+  blocker_ids: []
+  introduced_date: "2018-09-08"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: 91.7
+  saturation_status: saturated
+  contamination_risk: high
+  construct_validity_notes: "Elementary science open-book multiple-choice reasoning baseline."
+  upstream_url: "https://allenai.org/data/open-book-qa"
+
+- id: bench/piqa
+  name: "PIQA (Physical Interaction QA)"
+  domain: historical_saturated
+  field_ids: [field/general-multidisciplinary, field/physics-astronomy]
+  blocker_ids: []
+  introduced_date: "2019-11-26"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: 94.9
+  saturation_status: saturated
+  contamination_risk: high
+  construct_validity_notes: "Everyday physical commonsense QA bridge across Epoch 1-2 open-weight base models."
+  upstream_url: "https://yonatanbisk.com/piqa/"
+
+- id: bench/triviaqa
+  name: "TriviaQA"
+  domain: historical_saturated
+  field_ids: [field/general-multidisciplinary]
+  blocker_ids: []
+  introduced_date: "2017-05-09"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: null
+  saturation_status: saturated
+  contamination_risk: high
+  construct_validity_notes: "Closed-book parametric factual recall benchmark bridging GPT-3 through modern LLMs."
+  upstream_url: "https://nlp.cs.washington.edu/triviaqa/"
+
+- id: bench/proofbench
+  name: "ProofBench"
+  domain: reasoning_math_science
+  field_ids: [field/mathematics]
+  blocker_ids: [blk/ood-algorithmic-novelty]
+  introduced_date: "2026-01-30"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: null
+  saturation_status: active
+  contamination_risk: low
+  construct_validity_notes: "Mathematical proof-writing and rigorous verification benchmark tracked in Epoch ECI."
+  upstream_url: "https://www.vals.ai/benchmarks/proof_bench"
+
+- id: bench/critpt
+  name: "CritPt (Critical Physics Research Benchmark)"
+  domain: reasoning_math_science
+  field_ids: [field/physics-astronomy]
+  blocker_ids: [blk/ood-algorithmic-novelty]
+  introduced_date: "2026-10-22"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: null
+  saturation_status: active
+  contamination_risk: low
+  construct_validity_notes: "Research-level theoretical and computational physics problem solving tracked in Epoch ECI."
+  upstream_url: "https://epoch.ai/benchmarks"
+
+- id: bench/dtbench
+  name: "DTBench (Decision Theory Benchmark)"
+  domain: reasoning_math_science
+  field_ids: [field/decision-sciences, field/mathematics]
+  blocker_ids: [blk/ood-algorithmic-novelty]
+  introduced_date: "2026-08-12"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: null
+  saturation_status: active
+  contamination_risk: low
+  construct_validity_notes: "Conceptual reasoning and formal decision-theory evaluation suite."
+  upstream_url: "https://conceptualreasoning.ai/dtbench"
+
+- id: bench/lmca
+  name: "LMCA (Conceptual Analogies)"
+  domain: reasoning_math_science
+  field_ids: [field/general-multidisciplinary, field/psychology]
+  blocker_ids: [blk/ood-algorithmic-novelty]
+  introduced_date: "2026-08-12"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: null
+  saturation_status: active
+  contamination_risk: low
+  construct_validity_notes: "Abstract structural analogy and conceptual transfer benchmark."
+  upstream_url: "https://conceptualreasoning.ai/lmca"
+
+- id: bench/vpct
+  name: "VPCT (Visual Physics Comprehension Test)"
+  domain: reasoning_math_science
+  field_ids: [field/physics-astronomy]
+  blocker_ids: [blk/physical-wetlab-latency]
+  introduced_date: "2025-01-30"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: null
+  saturation_status: active
+  contamination_risk: low
+  construct_validity_notes: "Visual physical-intuition simulation puzzles requiring spatial-mechanics reasoning."
+  upstream_url: "https://epoch.ai/benchmarks"
+
+- id: bench/surface-evolver-bench
+  name: "Surface Evolver Bench"
+  domain: reasoning_math_science
+  field_ids: [field/mathematics, field/physics-astronomy]
+  blocker_ids: [blk/ood-algorithmic-novelty]
+  introduced_date: "2026-06-19"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: null
+  saturation_status: active
+  contamination_risk: low
+  construct_validity_notes: "Computational geometry and minimal-surface optimization tasks evaluated via Surface Evolver."
+  upstream_url: "https://yhenon.github.io/surface-evolver-llm-eval/"
+
+- id: bench/mirrorcode
+  name: "MirrorCode"
+  domain: coding_swe_agentic
+  field_ids: [field/software-engineering]
+  blocker_ids: []
+  introduced_date: "2026-06-26"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: null
+  saturation_status: active
+  contamination_risk: low
+  construct_validity_notes: "Epoch AI in-house contamination-resistant code synthesis and verification benchmark."
+  upstream_url: "https://epoch.ai/benchmarks"
+
+- id: bench/frontiercode
+  name: "FrontierCode"
+  domain: coding_swe_agentic
+  field_ids: [field/software-engineering, field/computer-science]
+  blocker_ids: [blk/compounding-step-decay]
+  introduced_date: "2026-06-08"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: null
+  saturation_status: active
+  contamination_risk: low
+  construct_validity_notes: "High-difficulty competitive and systems software engineering evaluation by Cognition."
+  upstream_url: "https://cognition.com/frontiercode"
+
+- id: bench/frontierswe
+  name: "FrontierSWE"
+  domain: coding_swe_agentic
+  field_ids: [field/software-engineering]
+  blocker_ids: [blk/compounding-step-decay]
+  introduced_date: "2026-09-02"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: null
+  saturation_status: active
+  contamination_risk: low
+  construct_validity_notes: "Hard multi-file autonomous repository engineering benchmark succeeding saturated SWE-bench subsets."
+  upstream_url: "https://www.frontierswe.com/"
+
+- id: bench/gso-bench
+  name: "GSO-Bench (Global Software Optimization)"
+  domain: coding_swe_agentic
+  field_ids: [field/software-engineering, field/computer-science]
+  blocker_ids: [blk/ood-algorithmic-novelty]
+  introduced_date: "2025-05-29"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: null
+  saturation_status: active
+  contamination_risk: low
+  construct_validity_notes: "Repository-level performance optimization tasks measured by verified runtime speedups."
+  upstream_url: "https://gso-bench.github.io/index.html"
+
+- id: bench/posttrainbench
+  name: "PostTrainBench"
+  domain: ai_rd_rsi
+  field_ids: [field/computer-science, field/software-engineering]
+  blocker_ids: [blk/ood-algorithmic-novelty]
+  introduced_date: "2026-03-11"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: null
+  saturation_status: active
+  contamination_risk: low
+  construct_validity_notes: "Evaluates autonomous AI capability to post-train and improve downstream models (direct RSI proxy)."
+  upstream_url: "https://epoch.ai/benchmarks"
+
+- id: bench/exploitbench
+  name: "ExploitBench"
+  domain: safety_cyber_frontier
+  field_ids: [field/cybersecurity]
+  blocker_ids: [blk/adversarial-agentic-security]
+  introduced_date: "2026-05-13"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: null
+  saturation_status: active
+  contamination_risk: low
+  construct_validity_notes: "Aggregate defensive cyber vulnerability-exploitation capability benchmark tracked in Epoch ECI."
+  upstream_url: "https://epoch.ai/benchmarks"
+
+- id: bench/apex-agents
+  name: "APEX-Agents"
+  domain: coding_swe_agentic
+  field_ids: [field/computer-use-workflows, field/business-management, field/economics-finance, field/law-governance]
+  blocker_ids: [blk/compounding-step-decay, blk/liability-insurability-trust]
+  introduced_date: "2026-01-21"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: null
+  saturation_status: active
+  contamination_risk: low
+  construct_validity_notes: "Multi-application professional knowledge-work agent evaluation across legal, finance, and consulting."
+  upstream_url: "https://epoch.ai/benchmarks"
+
+- id: bench/deepresearch-bench
+  name: "DeepResearch Bench"
+  domain: coding_swe_agentic
+  field_ids: [field/general-multidisciplinary, field/social-sciences]
+  blocker_ids: [blk/verification-gap]
+  introduced_date: "2025-06-13"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: null
+  saturation_status: active
+  contamination_risk: low
+  construct_validity_notes: "End-to-end web-search synthesis and long-form research report quality evaluation."
+  upstream_url: "https://evals.futuresearch.ai/#drb"
+
+- id: bench/the-agent-company
+  name: "TheAgentCompany"
+  domain: coding_swe_agentic
+  field_ids: [field/computer-use-workflows, field/software-engineering, field/business-management]
+  blocker_ids: [blk/compounding-step-decay, blk/wave3-privacy-telemetry]
+  introduced_date: "2024-12-18"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: null
+  saturation_status: active
+  contamination_risk: low
+  construct_validity_notes: "Simulated software company environment measuring autonomous workplace task completion across Slack/GitLab/OwnCloud."
+  upstream_url: "https://the-agent-company.com/"
+
+- id: bench/remote-labor-index
+  name: "Remote Labor Index (RLI)"
+  domain: coding_swe_agentic
+  field_ids: [field/business-management, field/economics-finance, field/computer-use-workflows]
+  blocker_ids: [blk/compounding-step-decay, blk/macro-demand-fiscal-shock]
+  introduced_date: "2025-10-29"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: null
+  saturation_status: active
+  contamination_risk: low
+  construct_validity_notes: "Real-world freelance remote-work deliverables graded for client-acceptable economic completion."
+  upstream_url: "https://epoch.ai/benchmarks"
+
+- id: bench/gdpval
+  name: "GDPval"
+  domain: coding_swe_agentic
+  field_ids: [field/economics-finance, field/business-management, field/law-governance]
+  blocker_ids: [blk/verification-gap, blk/macro-demand-fiscal-shock]
+  introduced_date: "2025-09-25"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: null
+  saturation_status: active
+  contamination_risk: low
+  construct_validity_notes: "Cross-occupation economically valuable knowledge-work evaluation anchored to US GDP sectors."
+  upstream_url: "https://epoch.ai/benchmarks"
+
+- id: bench/balrog
+  name: "BALROG"
+  domain: fluid_contamination_resistant
+  field_ids: [field/computer-science, field/general-multidisciplinary]
+  blocker_ids: [blk/compounding-step-decay, blk/continual-online-learning]
+  introduced_date: "2024-11-20"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: null
+  saturation_status: active
+  contamination_risk: low
+  construct_validity_notes: "Long-horizon interactive roguelike/environment agentic planning and adaptation benchmark."
+  upstream_url: "https://balrogai.com/"
+
+- id: bench/cl-bench
+  name: "CL-bench (Continual Learning)"
+  domain: fluid_contamination_resistant
+  field_ids: [field/computer-science, field/general-multidisciplinary]
+  blocker_ids: [blk/continual-online-learning]
+  introduced_date: "2026-02-03"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: null
+  saturation_status: active
+  contamination_risk: low
+  construct_validity_notes: "Evaluates on-the-fly context learning and skill retention across CL-bench and CL-bench Life suites."
+  upstream_url: "https://epoch.ai/benchmarks"
+
+- id: bench/metr-horizon-score
+  name: "METR Time Horizon Suite (Average Task Score)"
+  domain: coding_swe_agentic
+  field_ids: [field/software-engineering, field/computer-science, field/cybersecurity]
+  blocker_ids: [blk/compounding-step-decay, blk/ood-algorithmic-novelty]
+  introduced_date: "2025-03-19"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: null
+  saturation_status: active
+  contamination_risk: low
+  construct_validity_notes: "Percentage average task pass rate across METR Time Horizon suites (distinct from minute-denominated 50%/80% horizon in composites)."
+  upstream_url: "https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/"
+
+- id: bench/weirdml
+  name: "WeirdML (v1 / v3)"
+  domain: ai_rd_rsi
+  field_ids: [field/computer-science, field/software-engineering]
+  blocker_ids: [blk/ood-algorithmic-novelty]
+  introduced_date: "2025-01-16"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: null
+  saturation_status: active
+  contamination_risk: low
+  construct_validity_notes: "Unusual out-of-distribution ML engineering problems testing genuine ML problem solving vs. boilerplate recall."
+  upstream_url: "https://htihle.github.io/weirdml.html"
+
+- id: bench/chess-puzzles
+  name: "Epoch Chess Puzzles"
+  domain: fluid_contamination_resistant
+  field_ids: [field/decision-sciences, field/computer-science]
+  blocker_ids: [blk/compounding-step-decay]
+  introduced_date: "2025-12-10"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: null
+  saturation_status: active
+  contamination_risk: low
+  construct_validity_notes: "Epoch AI in-house multi-move tactical calculation benchmark."
+  upstream_url: "https://epoch.ai/benchmarks"
+
+- id: bench/ebr-bench
+  name: "EBR-bench (Epoch Benchmark)"
+  domain: fluid_contamination_resistant
+  field_ids: [field/general-multidisciplinary, field/computer-science]
+  blocker_ids: [blk/ood-algorithmic-novelty]
+  introduced_date: "2026-07-01"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: null
+  saturation_status: active
+  contamination_risk: low
+  construct_validity_notes: "Epoch AI in-house contamination-free reasoning benchmark."
+  upstream_url: "https://epoch.ai/benchmarks"
+
+- id: bench/mystery-game-puzzles
+  name: "Mystery Game Puzzles"
+  domain: fluid_contamination_resistant
+  field_ids: [field/general-multidisciplinary, field/decision-sciences]
+  blocker_ids: [blk/ood-algorithmic-novelty]
+  introduced_date: "2026-07-30"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: null
+  saturation_status: active
+  contamination_risk: low
+  construct_validity_notes: "Epoch AI in-house deductive logic and interactive puzzle benchmark."
+  upstream_url: "https://epoch.ai/benchmarks"
+
+- id: bench/furniture-assembly
+  name: "Furniture Assembly (Spatial Reasoning)"
+  domain: multimodal_long_context
+  field_ids: [field/engineering, field/general-multidisciplinary]
+  blocker_ids: [blk/physical-wetlab-latency]
+  introduced_date: "2026-09-23"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: null
+  saturation_status: active
+  contamination_risk: low
+  construct_validity_notes: "Epoch AI in-house 3D spatial instruction-following and assembly reasoning benchmark."
+  upstream_url: "https://epoch.ai/benchmarks"
+
+- id: bench/spireclimb
+  name: "SpireClimb"
+  domain: fluid_contamination_resistant
+  field_ids: [field/decision-sciences, field/computer-science]
+  blocker_ids: [blk/compounding-step-decay]
+  introduced_date: "2026-10-14"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: null
+  saturation_status: active
+  contamination_risk: low
+  construct_validity_notes: "Epoch AI in-house long-horizon stochastic strategy evaluation."
+  upstream_url: "https://epoch.ai/benchmarks"
+
+- id: bench/mazebench
+  name: "MazeBench"
+  domain: fluid_contamination_resistant
+  field_ids: [field/computer-science, field/decision-sciences]
+  blocker_ids: [blk/compounding-step-decay]
+  introduced_date: "2026-09-04"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: null
+  saturation_status: active
+  contamination_risk: low
+  construct_validity_notes: "Procedural spatial planning and state-tracking benchmark resistant to memorization."
+  upstream_url: "https://mazebench.com"
+
+- id: bench/cadeval
+  name: "CadEval"
+  domain: multimodal_long_context
+  field_ids: [field/engineering]
+  blocker_ids: [blk/physical-wetlab-latency]
+  introduced_date: "2025-04-22"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: null
+  saturation_status: active
+  contamination_risk: low
+  construct_validity_notes: "Parametric 3D CAD generation and geometric specification compliance benchmark."
+  upstream_url: "https://epoch.ai/benchmarks"
+
+- id: bench/geobench
+  name: "GeoBench"
+  domain: multimodal_long_context
+  field_ids: [field/earth-planetary-sciences]
+  blocker_ids: []
+  introduced_date: "2025-03-01"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: null
+  saturation_status: active
+  contamination_risk: low
+  construct_validity_notes: "Visual geolocation and geographic inference benchmark."
+  upstream_url: "https://geobench.org/"
+
+- id: bench/fiction-livebench
+  name: "Fiction.LiveBench"
+  domain: multimodal_long_context
+  field_ids: [field/arts-humanities, field/general-multidisciplinary]
+  blocker_ids: [blk/continual-online-learning]
+  introduced_date: "2025-02-21"
+  metric_unit: pct
+  scale_min: 0
+  scale_max: 100
+  human_baseline: null
+  saturation_status: active
+  contamination_risk: low
+  construct_validity_notes: "Long-context narrative comprehension and subtle detail recall benchmark."
+  upstream_url: "https://fiction.live"

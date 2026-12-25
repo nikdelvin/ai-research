@@ -242,3 +242,49 @@
   natural_hazard_and_climate_risk: "Rising ambient wet-bulb temperatures from climate change increase cooling energy overhead (PUE degradation) across Southern US, Middle East, and Asian hubs."
   engineering_defense_and_resilience: "Closed-loop liquid cooling mandatory for 100kW+ Blackwell/Rubin racks, modular prefabricated power skids, and multi-continent assembly."
   notes: "Rack power densities jumping from ~15kW to 120kW-600kW+ require specialized liquid Coolant Distribution Units (CDUs) and switchgear with stretched delivery schedules."
+
+# Layer 6 — Embodied AI & Humanoid Robotics Physical Hardware Chokepoints (Ring 2B)
+- id: ndfeb-rare-earth-magnets
+  name: "Sintered NdFeB Permanent Magnets (Dysprosium/Terbium-Doped) for Robot Servo Motors"
+  category: rare_earth_magnets
+  country_iso2s: [CN, JP]
+  dominant_geography: "China (~90% global rare-earth magnet processing & heavy-REE separation; Japan ~8%)"
+  key_monopoly_companies: ["JL MAG Rare-Earth", "Zhong Ke San Huan", "Proterial (Hitachi Metals)", "Shin-Etsu Chemical"]
+  upstream_dependency_ids: [gallium-germanium]
+  top_country_concentration_pct: 90
+  lead_time_to_diversify_years: 7
+  estimated_global_halt_months_if_failed: 24
+  kinetic_or_embargo_risk_level: critical
+  natural_hazard_and_climate_risk: "Heavy rare-earth mining environmental/tailings regulation and Chinese export-license tightening (2025-2026 dual-use controls)."
+  engineering_defense_and_resilience: "MP Materials / Lynas non-Chinese separation buildout, heavy-REE-reduced grain-boundary diffusion magnets, and ferrite/wound-rotor fallback designs (heavier, lower torque density)."
+  notes: "Each full-size humanoid robot requires ~2-4 kg of high-grade NdFeB permanent magnets across 28-40+ rotary/linear joint actuators; scaling to 1M+ humanoids/yr collides directly with EV traction-motor magnet supply and Chinese export controls."
+
+- id: precision-robot-actuators
+  name: "Harmonic/Cycloidal Reducers, Planetary Roller Screws, and Frameless Torque Motors"
+  category: robotics_actuators
+  country_iso2s: [JP, DE, CN]
+  dominant_geography: "Japan (Harmonic Drive, Nabtesco), Germany (Rollvis/Bosch Rexroth), China (Leaderdrive, Sanhua)"
+  key_monopoly_companies: ["Harmonic Drive Systems", "Nabtesco", "Leaderdrive", "Sanhua Intelligent Controls", "Maxon"]
+  upstream_dependency_ids: [ndfeb-rare-earth-magnets]
+  top_country_concentration_pct: 65
+  lead_time_to_diversify_years: 4
+  estimated_global_halt_months_if_failed: 12
+  kinetic_or_embargo_risk_level: high
+  natural_hazard_and_climate_risk: "Japanese precision-machining seismic risk (Nagano/Mie plants) and ultra-high-precision CNC grinding machine backlogs."
+  engineering_defense_and_resilience: "Rapid Chinese domestic planetary-roller-screw and harmonic-reducer scaling (bringing actuator BOM down 50-70% in 2024-2026) and vertically integrated OEM actuator lines."
+  notes: "Joint actuators and reducers represent ~45-60% of a humanoid robot's Bill of Materials; backlash, wear life under continuous 2-shift load, and CNC thread-grinding throughput gate mass production."
+
+- id: dexterous-tactile-hands
+  name: "Multi-DoF Dexterous Robotic Hands, Miniature Actuators, and Tactile Sensor Arrays"
+  category: tactile_end_effectors
+  country_iso2s: [US, CN, DE, JP]
+  dominant_geography: "Vertically Integrated OEM R&D (USA/China) + Precision Micro-Motor & MEMS Suppliers"
+  key_monopoly_companies: ["Tesla (internal)", "Shadow Robot", "Inspire-Robots", "Maxon", "Faulhaber", "Novanta/ATI"]
+  upstream_dependency_ids: [ndfeb-rare-earth-magnets, precision-robot-actuators]
+  top_country_concentration_pct: 55
+  lead_time_to_diversify_years: 4
+  estimated_global_halt_months_if_failed: 12
+  kinetic_or_embargo_risk_level: medium
+  natural_hazard_and_climate_risk: "Micro-actuator thermal fatigue, tendon/cable stretch, and elastomer tactile-skin delamination under factory oils/abrasion."
+  engineering_defense_and_resilience: "Modular field-replaceable hand cartridges, forearm-mounted actuator relocation (Optimus Gen 3), and hybrid vision-plus-force-torque control."
+  notes: "Widely documented as the #1 hardware engineering and manual-assembly bottleneck delaying Tesla Optimus and peer humanoids from moving from hundreds of pilot units to tens of thousands per week."

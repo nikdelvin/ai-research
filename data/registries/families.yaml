@@ -117,3 +117,605 @@
   name: "Pythia"
   architecture_lineage: decoder_dense
   first_release_date: "2023-04-03"
+
+# Major Notable Model Families (Expanded in P2.02)
+- id: phi
+  org_id: microsoft
+  name: "Phi"
+  architecture_lineage: decoder_dense
+  first_release_date: "2023-06-20"
+
+- id: nemotron
+  org_id: nvidia
+  name: "Nemotron"
+  architecture_lineage: decoder_dense
+  first_release_date: "2024-02-22"
+
+- id: megatron
+  org_id: nvidia
+  name: "Megatron-LM / Megatron-Turing"
+  architecture_lineage: decoder_dense
+  first_release_date: "2019-09-17"
+
+- id: command
+  org_id: cohere
+  name: "Cohere Command"
+  architecture_lineage: decoder_dense
+  first_release_date: "2023-03-01"
+
+- id: nova
+  org_id: amazon
+  name: "Amazon Nova"
+  architecture_lineage: omni_multimodal
+  first_release_date: "2024-12-03"
+
+- id: falcon
+  org_id: tii
+  name: "Falcon"
+  architecture_lineage: decoder_dense
+  first_release_date: "2023-05-25"
+
+- id: yi
+  org_id: 01-ai
+  name: "Yi"
+  architecture_lineage: decoder_dense
+  first_release_date: "2023-11-05"
+
+- id: internlm
+  org_id: shanghai-ai-lab
+  name: "InternLM"
+  architecture_lineage: decoder_dense
+  first_release_date: "2023-07-06"
+
+- id: baichuan
+  org_id: baichuan
+  name: "Baichuan"
+  architecture_lineage: decoder_dense
+  first_release_date: "2023-06-15"
+
+- id: ernie
+  org_id: baidu
+  name: "ERNIE"
+  architecture_lineage: decoder_moe
+  first_release_date: "2019-04-19"
+
+- id: hunyuan
+  org_id: tencent
+  name: "Hunyuan"
+  architecture_lineage: decoder_moe
+  first_release_date: "2023-09-07"
+
+- id: doubao
+  org_id: bytedance
+  name: "Doubao / Seed"
+  architecture_lineage: decoder_moe
+  first_release_date: "2024-05-15"
+
+- id: bloom
+  org_id: huggingface
+  name: "BLOOM (BigScience)"
+  architecture_lineage: decoder_dense
+  first_release_date: "2022-07-12"
+
+- id: opt
+  org_id: meta-ai
+  name: "OPT"
+  architecture_lineage: decoder_dense
+  first_release_date: "2022-05-02"
+
+- id: starcoder
+  org_id: bigcode
+  name: "StarCoder"
+  architecture_lineage: decoder_dense
+  first_release_date: "2023-05-04"
+
+- id: granite
+  org_id: ibm
+  name: "IBM Granite"
+  architecture_lineage: decoder_dense
+  first_release_date: "2023-09-07"
+
+- id: jamba
+  org_id: ai21-labs
+  name: "Jamba (Hybrid SSM-Transformer)"
+  architecture_lineage: hybrid_ssm
+  first_release_date: "2024-03-28"
+
+- id: exaone
+  org_id: lg-ai-research
+  name: "EXAONE"
+  architecture_lineage: decoder_dense
+  first_release_date: "2021-12-14"
+
+- id: minimax
+  org_id: minimax
+  name: "MiniMax"
+  architecture_lineage: decoder_moe
+  first_release_date: "2024-04-17"
+
+- id: inflection
+  org_id: inflection-ai
+  name: "Inflection"
+  architecture_lineage: decoder_dense
+  first_release_date: "2023-06-23"
+
+- id: pangu
+  org_id: huawei
+  name: "PanGu"
+  architecture_lineage: decoder_dense
+  first_release_date: "2021-04-26"
+
+- id: stable-diffusion
+  org_id: stability-ai
+  name: "Stable Diffusion"
+  architecture_lineage: diffusion_flow
+  first_release_date: "2022-08-22"
+
+- id: flux
+  org_id: black-forest-labs
+  name: "FLUX"
+  architecture_lineage: diffusion_flow
+  first_release_date: "2024-08-01"
+
+- id: dall-e
+  org_id: openai
+  name: "DALL-E"
+  architecture_lineage: diffusion_flow
+  first_release_date: "2021-01-05"
+
+- id: sora
+  org_id: openai
+  name: "Sora"
+  architecture_lineage: diffusion_flow
+  first_release_date: "2024-02-15"
+
+- id: whisper
+  org_id: openai
+  name: "Whisper"
+  architecture_lineage: speech_audio
+  first_release_date: "2022-09-21"
+
+- id: alphafold
+  org_id: google-deepmind
+  name: "AlphaFold"
+  architecture_lineage: scientific_domain
+  first_release_date: "2018-12-02"
+
+- id: esm
+  org_id: meta-ai
+  name: "ESM (Evolutionary Scale Modeling)"
+  architecture_lineage: scientific_domain
+  first_release_date: "2020-12-15"
+
+- id: midjourney
+  org_id: midjourney
+  name: "Midjourney"
+  architecture_lineage: diffusion_flow
+  first_release_date: "2022-07-12"
+
+# Wave 1 Multi-Model Lineage Expansion (All Verified Multi-Release Families)
+- id: muse
+  org_id: meta-ai
+  name: "Meta Muse"
+  architecture_lineage: decoder_moe
+  first_release_date: "2026-04-08"
+
+- id: mimo
+  org_id: xiaomi
+  name: "Xiaomi MiMo"
+  architecture_lineage: decoder_moe
+  first_release_date: "2026-03-18"
+
+- id: aion
+  org_id: other-industry
+  name: "Aion Labs"
+  architecture_lineage: decoder_dense
+  first_release_date: "2025-02-04"
+
+- id: vit
+  org_id: google-deepmind
+  name: "Vision Transformer (ViT)"
+  architecture_lineage: vision_cnn_vit
+  first_release_date: "2020-10-22"
+
+- id: sonar
+  org_id: perplexity
+  name: "Perplexity Sonar"
+  architecture_lineage: decoder_dense
+  first_release_date: "2025-01-27"
+
+- id: solar
+  org_id: upstage
+  name: "Upstage Solar"
+  architecture_lineage: decoder_dense
+  first_release_date: "2023-12-13"
+
+- id: rt-vla
+  org_id: google-deepmind
+  name: "Robotics Transformer (RT)"
+  architecture_lineage: robotics_vla
+  first_release_date: "2022-12-13"
+
+- id: lyria
+  org_id: google-deepmind
+  name: "Google Lyria"
+  architecture_lineage: speech_audio
+  first_release_date: "2023-11-16"
+
+- id: mai
+  org_id: microsoft
+  name: "Microsoft MAI"
+  architecture_lineage: omni_multimodal
+  first_release_date: "2025-08-28"
+
+- id: ling
+  org_id: other-industry
+  name: "InclusionAI Ling"
+  architecture_lineage: decoder_moe
+  first_release_date: "2025-10-10"
+
+- id: inkling
+  org_id: thinking-machines
+  name: "Thinking Machines Inkling"
+  architecture_lineage: decoder_dense
+  first_release_date: "2026-07-15"
+
+- id: kaiju
+  org_id: character-ai
+  name: "Character.AI Kaiju"
+  architecture_lineage: decoder_dense
+  first_release_date: "2025-11-07"
+
+- id: pali
+  org_id: google-deepmind
+  name: "PaLI / PaliGemma"
+  architecture_lineage: omni_multimodal
+  first_release_date: "2022-09-14"
+
+- id: veo
+  org_id: google-deepmind
+  name: "Google Veo"
+  architecture_lineage: diffusion_flow
+  first_release_date: "2024-05-14"
+
+- id: data2vec
+  org_id: meta-ai
+  name: "Meta data2vec"
+  architecture_lineage: encoder
+  first_release_date: "2022-01-20"
+
+- id: hyperclova
+  org_id: naver
+  name: "Naver HyperCLOVA"
+  architecture_lineage: decoder_dense
+  first_release_date: "2021-09-10"
+
+- id: nvlm
+  org_id: nvidia
+  name: "NVIDIA NVLM"
+  architecture_lineage: omni_multimodal
+  first_release_date: "2024-09-17"
+
+- id: openai-five
+  org_id: openai
+  name: "OpenAI Five (Dota 2)"
+  architecture_lineage: rl_search
+  first_release_date: "2017-08-11"
+
+- id: palmyra
+  org_id: other-industry
+  name: "Writer Palmyra"
+  architecture_lineage: decoder_dense
+  first_release_date: "2024-01-01"
+
+- id: reka
+  org_id: other-industry
+  name: "Reka"
+  architecture_lineage: omni_multimodal
+  first_release_date: "2024-04-15"
+
+- id: intellect
+  org_id: other-industry
+  name: "Prime Intellect INTELLECT"
+  architecture_lineage: decoder_moe
+  first_release_date: "2024-11-29"
+
+- id: fugu
+  org_id: sakana-ai
+  name: "Sakana AI Fugu"
+  architecture_lineage: decoder_dense
+  first_release_date: "2026-06-24"
+
+- id: codet5
+  org_id: salesforce
+  name: "Salesforce CodeT5"
+  architecture_lineage: encoder_decoder
+  first_release_date: "2021-11-01"
+
+- id: step
+  org_id: stepfun
+  name: "StepFun Step"
+  architecture_lineage: decoder_moe
+  first_release_date: "2024-03-23"
+
+- id: afm
+  org_id: apple
+  name: "Apple Foundation Models (AFM)"
+  architecture_lineage: decoder_dense
+  first_release_date: "2024-07-29"
+
+- id: composer
+  org_id: cursor
+  name: "Cursor Composer"
+  architecture_lineage: decoder_dense
+  first_release_date: "2026-03-19"
+
+- id: mpt
+  org_id: databricks
+  name: "MosaicML MPT"
+  architecture_lineage: decoder_dense
+  first_release_date: "2023-05-05"
+
+- id: gpt-neox
+  org_id: eleutherai
+  name: "EleutherAI GPT-Neo / GPT-NeoX"
+  architecture_lineage: decoder_dense
+  first_release_date: "2021-03-21"
+
+- id: deeplab
+  org_id: google-deepmind
+  name: "DeepLab"
+  architecture_lineage: vision_cnn_vit
+  first_release_date: "2017-06-17"
+
+- id: alphago
+  org_id: google-deepmind
+  name: "AlphaGo / AlphaZero / MuZero"
+  architecture_lineage: rl_search
+  first_release_date: "2017-10-18"
+
+- id: conformer
+  org_id: google-deepmind
+  name: "Google Conformer"
+  architecture_lineage: speech_audio
+  first_release_date: "2020-05-16"
+
+- id: contextnet
+  org_id: google-deepmind
+  name: "Google ContextNet"
+  architecture_lineage: speech_audio
+  first_release_date: "2020-01-19"
+
+- id: imagen
+  org_id: google-deepmind
+  name: "Google Imagen"
+  architecture_lineage: diffusion_flow
+  first_release_date: "2022-05-23"
+
+- id: retinanet
+  org_id: meta-ai
+  name: "RetinaNet"
+  architecture_lineage: vision_cnn_vit
+  first_release_date: "2017-08-07"
+
+- id: resnext
+  org_id: meta-ai
+  name: "ResNeXt"
+  architecture_lineage: vision_cnn_vit
+  first_release_date: "2018-05-02"
+
+- id: make-a
+  org_id: meta-ai
+  name: "Meta Make-A-Scene / Make-A-Video"
+  architecture_lineage: diffusion_flow
+  first_release_date: "2022-03-24"
+
+- id: turing
+  org_id: microsoft
+  name: "Microsoft Turing"
+  architecture_lineage: decoder_dense
+  first_release_date: "2020-02-13"
+
+- id: stylegan
+  org_id: nvidia
+  name: "NVIDIA StyleGAN"
+  architecture_lineage: diffusion_flow
+  first_release_date: "2018-12-12"
+
+- id: clip
+  org_id: openai
+  name: "OpenAI CLIP"
+  architecture_lineage: vision_cnn_vit
+  first_release_date: "2021-01-05"
+
+- id: dit
+  org_id: other-academic
+  name: "Diffusion Transformers (DiT)"
+  architecture_lineage: diffusion_flow
+  first_release_date: "2022-12-19"
+
+- id: llava
+  org_id: other-academic
+  name: "LLaVA"
+  architecture_lineage: omni_multimodal
+  first_release_date: "2023-04-17"
+
+- id: mercury
+  org_id: other-industry
+  name: "Inception Mercury (dLLM)"
+  architecture_lineage: diffusion_flow
+  first_release_date: "2025-02-27"
+
+- id: morph
+  org_id: other-industry
+  name: "Morph"
+  architecture_lineage: decoder_dense
+  first_release_date: "2025-07-07"
+
+- id: longcat
+  org_id: other-industry
+  name: "Meituan LongCat"
+  architecture_lineage: decoder_moe
+  first_release_date: "2025-09-01"
+
+- id: relace
+  org_id: other-industry
+  name: "Relace"
+  architecture_lineage: decoder_dense
+  first_release_date: "2025-09-26"
+
+- id: ax-k
+  org_id: other-industry
+  name: "SKT A.X"
+  architecture_lineage: decoder_dense
+  first_release_date: "2025-12-30"
+
+- id: perceptron
+  org_id: other-industry
+  name: "Perceptron"
+  architecture_lineage: omni_multimodal
+  first_release_date: "2026-05-12"
+
+- id: schematron
+  org_id: other-industry
+  name: "Inference.net Schematron"
+  architecture_lineage: decoder_dense
+  first_release_date: "2026-09-12"
+
+- id: ternary-bonsai
+  org_id: other-industry
+  name: "Ternary Bonsai"
+  architecture_lineage: decoder_dense
+  first_release_date: "2026-09-18"
+
+- id: flint
+  org_id: other-industry
+  name: "RecursiveSI Flint"
+  architecture_lineage: decoder_dense
+  first_release_date: "2026-10-21"
+
+- id: pi0
+  org_id: physical-intelligence
+  name: "Physical Intelligence pi0"
+  architecture_lineage: robotics_vla
+  first_release_date: "2024-10-31"
+
+- id: runway-gen
+  org_id: runway
+  name: "Runway Gen"
+  architecture_lineage: diffusion_flow
+  first_release_date: "2023-02-06"
+
+- id: sensechat
+  org_id: sensetime
+  name: "SenseTime SenseChat"
+  architecture_lineage: decoder_dense
+  first_release_date: "2023-04-10"
+
+- id: yolo
+  org_id: other-academic
+  name: "YOLO Series"
+  architecture_lineage: vision_cnn_vit
+  first_release_date: "2018-04-08"
+
+- id: sam
+  org_id: meta-ai
+  name: "Segment Anything (SAM)"
+  architecture_lineage: vision_cnn_vit
+  first_release_date: "2023-04-05"
+
+- id: dino
+  org_id: meta-ai
+  name: "DINO / DINOv2"
+  architecture_lineage: vision_cnn_vit
+  first_release_date: "2021-04-29"
+
+- id: blip
+  org_id: salesforce
+  name: "Salesforce BLIP"
+  architecture_lineage: omni_multimodal
+  first_release_date: "2022-01-28"
+
+- id: cogvlm
+  org_id: tsinghua-university
+  name: "CogVLM / CogAgent"
+  architecture_lineage: omni_multimodal
+  first_release_date: "2023-11-06"
+
+- id: graphcast
+  org_id: google-deepmind
+  name: "GraphCast / GenCast"
+  architecture_lineage: scientific_domain
+  first_release_date: "2022-12-24"
+
+- id: rosettafold
+  org_id: university-of-washington
+  name: "RoseTTAFold"
+  architecture_lineage: scientific_domain
+  first_release_date: "2021-07-15"
+
+- id: wav2vec
+  org_id: meta-ai
+  name: "Meta wav2vec"
+  architecture_lineage: speech_audio
+  first_release_date: "2019-04-11"
+
+- id: titan
+  org_id: amazon
+  name: "Amazon Titan"
+  architecture_lineage: decoder_dense
+  first_release_date: "2023-09-28"
+
+- id: wizardlm
+  org_id: microsoft
+  name: "WizardLM"
+  architecture_lineage: decoder_dense
+  first_release_date: "2023-04-24"
+
+- id: vicuna
+  org_id: uc-berkeley
+  name: "LMSYS Vicuna"
+  architecture_lineage: decoder_dense
+  first_release_date: "2023-03-30"
+
+- id: bart
+  org_id: meta-ai
+  name: "BART / mBART"
+  architecture_lineage: encoder_decoder
+  first_release_date: "2019-10-29"
+
+- id: xlnet
+  org_id: cmu
+  name: "XLNet / Transformer-XL"
+  architecture_lineage: decoder_dense
+  first_release_date: "2019-01-09"
+
+- id: resnet
+  org_id: microsoft
+  name: "ResNet / EfficientNet / ConvNeXt"
+  architecture_lineage: vision_cnn_vit
+  first_release_date: "2017-01-01"
+
+- id: openvla
+  org_id: stanford-university
+  name: "OpenVLA / Octo"
+  architecture_lineage: robotics_vla
+  first_release_date: "2024-05-20"
+
+- id: scaledown
+  org_id: other-industry
+  name: "ScaleDown"
+  architecture_lineage: decoder_dense
+  first_release_date: "2026-10-13"
+
+- id: redpajama
+  org_id: together-ai
+  name: "RedPajama / INCITE"
+  architecture_lineage: decoder_dense
+  first_release_date: "2023-05-05"
+
+- id: lfm
+  org_id: other-industry
+  name: "Liquid AI LFM"
+  architecture_lineage: hybrid_ssm
+  first_release_date: "2024-09-30"

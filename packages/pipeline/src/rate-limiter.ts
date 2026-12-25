@@ -1,0 +1,162 @@
+export interface ProviderRateLimit {
+  readonly minIntervalMs: number
+  readonly maxConcurrent: number
+}
+
+export interface RateLimiterOptions {
+  readonly overrides?: Readonly<Record<string, ProviderRateLimit>>
+  readonly nowFn?: () => number
+  readonly sleepFn?: (ms: number, signal?: AbortSignal) => Promise<void>
+}
+
+export const FALLBACK_RATE_LIMIT: ProviderRateLimit = {
+  minIntervalMs: 200,
+  maxConcurrent: 4
+}
+
+/**
+ * Default per-provider pacing honoring documented upstream limits in AGENTS.md / SPEC.md.
+ */
+export const DEFAULT_PROVIDER_LIMITS: Readonly<Record<string, ProviderRateLimit>> = {
+  'sec-edgar-xbrl': { minIntervalMs: 120, maxConcurrent: 2 },
+  'arxiv-api': { minIntervalMs: 3100, maxConcurrent: 1 },
+  'core-ac-uk': { minIntervalMs: 500, maxConcurrent: 2 },
+  openalex: { minIntervalMs: 120, maxConcurrent: 4 },
+  'huggingface-hub': { minIntervalMs: 250, maxConcurrent: 4 },
+  'semantic-scholar': { minIntervalMs: 1100, maxConcurrent: 1 },
+  openrouter: { minIntervalMs: 200, maxConcurrent: 4 },
+  'cloudflare-radar': { minIntervalMs: 500, maxConcurrent: 2 }
+}
+
+const createAbortError = (signal: AbortSignal): Error => {
+  if (signal.reason instanceof Error) return signal.reason
+  return new DOMException(typeof signal.reason === 'string' ? signal.reason : 'Operation aborted', 'AbortError')
+}
+
+export const abortableSleep = (ms: number, signal?: AbortSignal): Promise<void> => {
+  if (ms <= 0) {
+    if (signal?.aborted) return Promise.reject(createAbortError(signal))
+    return Promise.resolve()
+  }
+  if (signal?.aborted) {
+    return Promise.reject(createAbortError(signal))
+  }
+  return new Promise<void>((resolve, reject) => {
+    const onAbort = (): void => {
+      clearTimeout(timer)
+      reject(createAbortError(signal as AbortSignal))
+    }
+    const timer = setTimeout(() => {
+      signal?.removeEventListener('abort', onAbort)
+      resolve()
+    }, ms)
+    signal?.addEventListener('abort', onAbort, { once: true })
+  })
+}
+
+interface BucketState {
+  active: number
+  nextAllowedAt: number
+  readonly waiters: Array<() => void>
+}
+
+/**
+ * Per-key concurrency and minimum-interval rate limiter with dynamic Retry-After penalty support.
+ */
+export class RateLimiter {
+  private readonly limits: Readonly<Record<string, ProviderRateLimit>>
+  private readonly nowFn: () => number
+  private readonly sleepFn: (ms: number, signal?: AbortSignal) => Promise<void>
+  private readonly buckets = new Map<string, BucketState>()
+
+  constructor(options: RateLimiterOptions = {}) {
+    this.limits = { ...DEFAULT_PROVIDER_LIMITS, ...options.overrides }
+    this.nowFn = options.nowFn ?? (() => Date.now())
+    this.sleepFn = options.sleepFn ?? abortableSleep
+  }
+
+  getLimit(key: string): ProviderRateLimit {
+    return this.limits[key] ?? FALLBACK_RATE_LIMIT
+  }
+
+  penalize(key: string, delayMs: number): void {
+    if (delayMs <= 0) return
+    const state = this.getOrCreateBucket(key)
+    const until = this.nowFn() + delayMs
+    if (until > state.nextAllowedAt) {
+      state.nextAllowedAt = until
+    }
+  }
+
+  async acquire(key: string, signal?: AbortSignal): Promise<() => void> {
+    if (signal?.aborted) {
+      throw createAbortError(signal)
+    }
+    const limit = this.getLimit(key)
+    const state = this.getOrCreateBucket(key)
+
+    while (state.active >= limit.maxConcurrent) {
+      await this.waitForSlot(state, signal)
+    }
+
+    state.active += 1
+    let released = false
+    const release = (): void => {
+      if (released) return
+      released = true
+      state.active -= 1
+      const next = state.waiters.shift()
+      if (next) next()
+    }
+
+    try {
+      const now = this.nowFn()
+      const scheduledAt = Math.max(now, state.nextAllowedAt)
+      state.nextAllowedAt = scheduledAt + limit.minIntervalMs
+      const waitMs = scheduledAt - now
+      if (waitMs > 0) {
+        await this.sleepFn(waitMs, signal)
+      }
+      return release
+    } catch (err) {
+      release()
+      throw err
+    }
+  }
+
+  async schedule<T>(key: string, fn: () => Promise<T>, signal?: AbortSignal): Promise<T> {
+    const release = await this.acquire(key, signal)
+    try {
+      return await fn()
+    } finally {
+      release()
+    }
+  }
+
+  private getOrCreateBucket(key: string): BucketState {
+    const existing = this.buckets.get(key)
+    if (existing) return existing
+    const created: BucketState = { active: 0, nextAllowedAt: 0, waiters: [] }
+    this.buckets.set(key, created)
+    return created
+  }
+
+  private waitForSlot(state: BucketState, signal?: AbortSignal): Promise<void> {
+    if (signal?.aborted) {
+      return Promise.reject(createAbortError(signal))
+    }
+    return new Promise<void>((resolve, reject) => {
+      const wake = (): void => {
+        signal?.removeEventListener('abort', onAbort)
+        resolve()
+      }
+      const onAbort = (): void => {
+        const idx = state.waiters.indexOf(wake)
+        if (idx !== -1) state.waiters.splice(idx, 1)
+        reject(createAbortError(signal as AbortSignal))
+      }
+      state.waiters.push(wake)
+      signal?.addEventListener('abort', onAbort, { once: true })
+    })
+  }
+}

@@ -1,0 +1,271 @@
+import type { DatasetTableName, PrismaScreeningLog } from '@ai-research/schema'
+import { arcPrizeAdapter } from './adapters/arc-prize.ts'
+import { arxivAdapter } from './adapters/arxiv.ts'
+import { browsergymAdapter } from './adapters/browsergym.ts'
+import { epochBenchmarksAdapter } from './adapters/epoch-benchmarks.ts'
+import { epochModelsAdapter } from './adapters/epoch-models.ts'
+import { evalevalEeeAdapter } from './adapters/evaleval-eee.ts'
+import { frontierSuitesAdapter } from './adapters/frontier-suites.ts'
+import { hfCardsAdapter } from './adapters/hf-cards.ts'
+import { hfOpenLlmAdapter } from './adapters/hf-open-llm.ts'
+import { litellmHistoryAdapter } from './adapters/litellm-history.ts'
+import { lmarenaAdapter } from './adapters/lmarena.ts'
+import { metrAdapter } from './adapters/metr.ts'
+import { modelCardsAdapter } from './adapters/model-cards.ts'
+import { modelEnrichmentAdapter } from './adapters/model-enrichment.ts'
+import { modelsDevAdapter } from './adapters/models-dev.ts'
+import { openRouterAdapter } from './adapters/openrouter.ts'
+import { osworldAdapter } from './adapters/osworld.ts'
+import { paperEvalsAdapter } from './adapters/paper-evals.ts'
+import { screenspotProAdapter } from './adapters/screenspot-pro.ts'
+import { stanfordHelmAdapter } from './adapters/stanford-helm.ts'
+import { swebenchAdapter } from './adapters/swebench.ts'
+import { terminalBenchAdapter } from './adapters/terminal-bench.ts'
+import { AliasResolver } from './alias-resolver.ts'
+import { type CacheMode, HttpCacheClient, type HttpCacheClientOptions, sanitizeSlug } from './http-cache.ts'
+import { PrismaTracker, resolveGitSha } from './prisma.ts'
+import { RateLimiter } from './rate-limiter.ts'
+import { type StagedFileArtifact, type StageRunResult, stageRun } from './staging.ts'
+
+export interface SyncContext {
+  readonly rootDir: string
+  readonly runId: string
+  readonly http: HttpCacheClient
+  readonly rateLimiter: RateLimiter
+  readonly aliases: AliasResolver
+  readonly prisma: PrismaTracker
+  readonly env: Readonly<Record<string, string | undefined>>
+  readonly signal?: AbortSignal
+}
+
+export interface AdapterRunOutput {
+  readonly tables: Partial<Readonly<Record<DatasetTableName, readonly unknown[]>>>
+  readonly stagedFiles?: readonly StagedFileArtifact[]
+  readonly searchQueryExact?: string
+  readonly databasesQueried?: readonly string[]
+}
+
+export interface SyncAdapter {
+  readonly id: string
+  readonly providerId: string
+  readonly description: string
+  readonly ring: '1A' | '1B' | '2' | '2B' | '3' | '3B' | '4' | 'X'
+  readonly paperId: PrismaScreeningLog['paper_id']
+  readonly requiredEnvVars?: readonly string[]
+  readonly optionalEnvVars?: readonly string[]
+  readonly run: (ctx: SyncContext) => Promise<AdapterRunOutput>
+}
+
+export interface RunAdapterOptions {
+  readonly rootDir: string
+  readonly mode?: CacheMode
+  readonly dryRun?: boolean
+  readonly runId?: string
+  readonly stagingBaseDir?: string
+  readonly cacheDir?: string
+  readonly env?: Readonly<Record<string, string | undefined>>
+  readonly fetchFn?: HttpCacheClientOptions['fetchFn']
+  readonly nowFn?: () => Date
+  readonly sleepFn?: HttpCacheClientOptions['sleepFn']
+  readonly signal?: AbortSignal
+}
+
+export type SyncRunResult =
+  | {
+      readonly status: 'skipped_missing_env'
+      readonly adapterId: string
+      readonly providerId: string
+      readonly missingEnvVars: readonly string[]
+    }
+  | {
+      readonly status: 'completed'
+      readonly adapterId: string
+      readonly providerId: string
+      readonly runId: string
+      readonly staged: StageRunResult
+    }
+
+export interface AdapterListing {
+  readonly id: string
+  readonly providerId: string
+  readonly ring: SyncAdapter['ring']
+  readonly description: string
+  readonly ready: boolean
+  readonly missingEnvVars: readonly string[]
+}
+
+/**
+ * Canonical registry of production sync adapters (populated across P2.02 - P5.03).
+ */
+export const ADAPTER_REGISTRY: readonly SyncAdapter[] = [
+  epochModelsAdapter,
+  epochBenchmarksAdapter,
+  openRouterAdapter,
+  modelsDevAdapter,
+  litellmHistoryAdapter,
+  lmarenaAdapter,
+  swebenchAdapter,
+  terminalBenchAdapter,
+  arcPrizeAdapter,
+  osworldAdapter,
+  browsergymAdapter,
+  screenspotProAdapter,
+  metrAdapter,
+  evalevalEeeAdapter,
+  frontierSuitesAdapter,
+  hfCardsAdapter,
+  arxivAdapter,
+  modelCardsAdapter,
+  modelEnrichmentAdapter,
+  hfOpenLlmAdapter,
+  stanfordHelmAdapter,
+  paperEvalsAdapter
+]
+
+export const getAdapterById = (id: string): SyncAdapter | undefined => ADAPTER_REGISTRY.find((a) => a.id === id)
+
+export const listAdapters = (env: Readonly<Record<string, string | undefined>> = process.env): AdapterListing[] =>
+  ADAPTER_REGISTRY.map((adapter) => {
+    const missing = (adapter.requiredEnvVars ?? []).filter((name) => {
+      const val = env[name]
+      return !val || val.trim().length === 0
+    })
+    return {
+      id: adapter.id,
+      providerId: adapter.providerId,
+      ring: adapter.ring,
+      description: adapter.description,
+      ready: missing.length === 0,
+      missingEnvVars: missing
+    }
+  })
+
+export const formatRunId = (adapterId: string, now: Date = new Date()): string => {
+  const iso = now
+    .toISOString()
+    .replace(/[-:]/g, '')
+    .replace(/\.\d{3}Z$/, 'Z')
+  return `${iso}_${sanitizeSlug(adapterId)}`
+}
+
+export const runAdapter = async (adapter: SyncAdapter, options: RunAdapterOptions): Promise<SyncRunResult> => {
+  const env = options.env ?? process.env
+  const missingEnvVars = (adapter.requiredEnvVars ?? []).filter((name) => {
+    const val = env[name]
+    return !val || val.trim().length === 0
+  })
+
+  if (missingEnvVars.length > 0) {
+    return {
+      status: 'skipped_missing_env',
+      adapterId: adapter.id,
+      providerId: adapter.providerId,
+      missingEnvVars
+    }
+  }
+
+  const nowFn = options.nowFn ?? (() => new Date())
+  const startedAt = nowFn()
+  const runId = options.runId ?? formatRunId(adapter.id, startedAt)
+  const sweepId = sanitizeSlug(`sweep-${runId}`, 80)
+
+  const rateLimiter = new RateLimiter({
+    nowFn: () => nowFn().getTime(),
+    sleepFn: options.sleepFn
+  })
+  const http = new HttpCacheClient({
+    rootDir: options.rootDir,
+    cacheDir: options.cacheDir,
+    defaultMode: options.mode ?? 'cache-first-today',
+    rateLimiter,
+    fetchFn: options.fetchFn,
+    nowFn,
+    sleepFn: options.sleepFn,
+    env
+  })
+  const aliases = AliasResolver.fromRootDir(options.rootDir)
+  const prisma = new PrismaTracker({
+    sweepId,
+    paperId: adapter.paperId,
+    databasesQueried: [adapter.providerId],
+    searchQueryExact: `adapter:${adapter.id}`,
+    gitSha: resolveGitSha(options.rootDir),
+    executedAt: startedAt.toISOString()
+  })
+
+  const output = await adapter.run({
+    rootDir: options.rootDir,
+    runId,
+    http,
+    rateLimiter,
+    aliases,
+    prisma,
+    env,
+    signal: options.signal
+  })
+
+  if (output.databasesQueried) {
+    for (const db of output.databasesQueried) prisma.addDatabase(db)
+  }
+  if (output.searchQueryExact) {
+    prisma.setSearchQuery(output.searchQueryExact)
+  }
+
+  const finalizedPrisma = prisma.finalize()
+  const staged = stageRun({
+    rootDir: options.rootDir,
+    runId,
+    adapterId: adapter.id,
+    providerId: adapter.providerId,
+    tables: output.tables,
+    stagedFiles: output.stagedFiles,
+    prismaLog: finalizedPrisma.log,
+    prismaWarnings: finalizedPrisma.warnings,
+    cacheArtifacts: http.getRecordedArtifacts(),
+    unresolvedAliases: aliases.getUnresolved(),
+    dryRun: options.dryRun,
+    createdAt: startedAt.toISOString(),
+    stagingBaseDir: options.stagingBaseDir
+  })
+
+  return {
+    status: 'completed',
+    adapterId: adapter.id,
+    providerId: adapter.providerId,
+    runId,
+    staged
+  }
+}
+
+export * from './adapters/arc-prize.ts'
+export * from './adapters/arxiv.ts'
+export * from './adapters/browsergym.ts'
+export * from './adapters/enrichment-registry.ts'
+export * from './adapters/epoch-benchmarks.ts'
+export * from './adapters/epoch-models.ts'
+export * from './adapters/evaleval-eee.ts'
+export * from './adapters/frontier-suites.ts'
+export * from './adapters/hf-cards.ts'
+export * from './adapters/hf-discovery.ts'
+export * from './adapters/hf-open-llm.ts'
+export * from './adapters/litellm-history.ts'
+export * from './adapters/lmarena.ts'
+export * from './adapters/metr.ts'
+export * from './adapters/model-cards.ts'
+export * from './adapters/model-enrichment.ts'
+export * from './adapters/models-dev.ts'
+export * from './adapters/openrouter.ts'
+export * from './adapters/osworld.ts'
+export * from './adapters/paper-evals.ts'
+export * from './adapters/screenspot-pro.ts'
+export * from './adapters/stanford-helm.ts'
+export * from './adapters/swebench.ts'
+export * from './adapters/terminal-bench.ts'
+export * from './alias-resolver.ts'
+export * from './csv.ts'
+export * from './http-cache.ts'
+export * from './prisma.ts'
+export * from './rate-limiter.ts'
+export * from './staging.ts'
+export * from './xlsx.ts'
+export * from './zip.ts'

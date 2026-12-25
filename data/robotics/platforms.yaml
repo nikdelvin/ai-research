@@ -1,0 +1,182 @@
+# Seed Benchmark Registry of Industrial, Warehouse AMR, and Humanoid Robotics Platforms (Ring 2B)
+# Contrasts OEM production claims (e.g. Tesla Optimus 20k/week = 1.04M/yr) against verified shipment ground truth.
+
+- id: tesla-optimus-gen3
+  org_id: tesla
+  name: "Tesla Optimus (Gen 2 / Gen 3)"
+  form_factor: humanoid_bipedal
+  status: internal_pilot
+  payload_kg: 20
+  dof_total: 50
+  hand_dof_per_hand: 22
+  battery_runtime_hours: 4
+  est_bom_usd: 30000
+  target_asp_usd: 25000
+  claimed_annual_production_units: 1040000
+  verified_annual_shipments_units: 1000
+  human_teleop_ratio_notes: "Internal Fremont pilot & Optimus Academy data-collection fleet; teleoperation and remote-assisted demonstrations documented alongside autonomous neural policy rollouts."
+  embodied_ai_stack: "Tesla End-to-End Vision-Action Neural Stack (FSD lineage)"
+  primary_use_cases:
+    - "Internal EV factory battery-cell sorting and parts kitting"
+    - "General repetitive factory & future domestic tasks"
+  notes: "Targets 20,000 units/week (~1.04M/yr) at scaled Fremont/Gigafactory lines — ~1.7x the entire global industrial robotics industry's 2025 output (603,307 units, IFR). Dexterous 22-DoF hand assembly and tactile durability are primary gating bottlenecks."
+
+- id: agibot-a2
+  org_id: agibot
+  name: "AgiBot (Zhiyuan) Expedition A2 / Genie"
+  form_factor: humanoid_bipedal
+  status: commercial_pilot
+  payload_kg: 15
+  dof_total: 40
+  hand_dof_per_hand: 12
+  battery_runtime_hours: 3
+  est_bom_usd: 22000
+  target_asp_usd: 35000
+  claimed_annual_production_units: 15000
+  verified_annual_shipments_units: 12000
+  human_teleop_ratio_notes: "Backed by dedicated AgiBot World large-scale teleoperation data factory; deployed primarily in commercial service, retail, and structured industrial pilots."
+  embodied_ai_stack: "AgiBot GO-1 Vision-Language-Latent-Action (ViLLA)"
+  primary_use_cases:
+    - "Commercial service and exhibition reception"
+    - "Structured electronics assembly and logistics pilots"
+  notes: "Global volume leader across 2026 independent humanoid shipment trackers (~33-40% share of ~38k cumulative global humanoids through Q3 2026), leveraging China's dense domestic actuator supply chain."
+
+- id: unitree-g1
+  org_id: unitree-robotics
+  name: "Unitree G1 / H2"
+  form_factor: humanoid_bipedal
+  status: mass_production
+  payload_kg: 5
+  dof_total: 43
+  hand_dof_per_hand: 7
+  battery_runtime_hours: 2
+  est_bom_usd: 9000
+  target_asp_usd: 16000
+  claimed_annual_production_units: 20000
+  verified_annual_shipments_units: 10000
+  human_teleop_ratio_notes: "Widely used as an affordable hardware platform for reinforcement learning, teleop datasets, and academic labs rather than autonomous multi-shift industrial work."
+  embodied_ai_stack: "UnifoLM / Open-Ecosystem RL & Third-Party VLA Policies"
+  primary_use_cases:
+    - "Research labs, robotics developer kits, and education"
+    - "Commercial demonstrations and light inspection"
+  notes: "Demonstrates aggressive Chinese hardware BOM compression (~$16k base ASP), though audited deployments remain heavily skewed toward R&D/education rather than unsupervised factory replacement."
+
+- id: figure-02
+  org_id: figure-ai
+  name: "Figure 02 / Figure 03"
+  form_factor: humanoid_bipedal
+  status: commercial_pilot
+  payload_kg: 20
+  dof_total: 40
+  hand_dof_per_hand: 16
+  battery_runtime_hours: 5
+  est_bom_usd: 45000
+  target_asp_usd: 50000
+  claimed_annual_production_units: 100000
+  verified_annual_shipments_units: 500
+  human_teleop_ratio_notes: "Structured automotive sheet-metal loading pilots (BMW Spartanburg) and logistics parcel handling using onboard Helix VLA; human supervision required for exception recovery."
+  embodied_ai_stack: "Figure Helix Dual-System VLA (7Hz semantic + 200Hz visuomotor)"
+  primary_use_cases:
+    - "Automotive body-shop sheet-metal insertion"
+    - "Logistics parcel sorting and warehouse handling"
+  notes: "Transitioned from OpenAI partnership to proprietary in-house Helix VLA architecture targeting BotQ high-volume manufacturing lines."
+
+- id: boston-dynamics-atlas-electric
+  org_id: boston-dynamics
+  name: "Boston Dynamics Electric Atlas"
+  form_factor: humanoid_bipedal
+  status: internal_pilot
+  payload_kg: 25
+  dof_total: 36
+  hand_dof_per_hand: 12
+  battery_runtime_hours: 4
+  est_bom_usd: 75000
+  target_asp_usd: 120000
+  claimed_annual_production_units: 30000
+  verified_annual_shipments_units: 100
+  human_teleop_ratio_notes: "Autonomous automotive engine-cover sequencing pilots inside Hyundai factories with Toyota Research Institute (TRI) Large Behavior Model collaboration."
+  embodied_ai_stack: "Boston Dynamics Whole-Body Control + TRI Large Behavior Models"
+  primary_use_cases:
+    - "Heavy automotive parts sequencing"
+    - "Industrial material handling"
+  notes: "Superhuman 360-degree joint articulation designed explicitly for industrial ergonomics rather than strict human kinematic mimicry."
+
+- id: agility-digit
+  org_id: agility-robotics
+  name: "Agility Robotics Digit"
+  form_factor: humanoid_bipedal
+  status: commercial_pilot
+  payload_kg: 16
+  dof_total: 30
+  hand_dof_per_hand: 2
+  battery_runtime_hours: 3
+  est_bom_usd: 60000
+  target_asp_usd: 100000
+  claimed_annual_production_units: 10000
+  verified_annual_shipments_units: 200
+  human_teleop_ratio_notes: "First paid commercial Robots-as-a-Service (RaaS) humanoid tote-handling deployments (GXO Logistics / Spanx); intentionally uses simple 2-DoF paddle end-effectors to bypass dexterous-hand fragility."
+  embodied_ai_stack: "Agility Arc Fleet Orchestration + Whole-Body Control"
+  primary_use_cases:
+    - "Warehouse tote transfer from AMRs to conveyors"
+    - "Structured fulfillment center logistics"
+  notes: "Illustrates the pragmatic engineering trade-off: sacrificing multi-finger hand dexterity for immediate paid commercial uptime on narrow repetitive tote-moving workflows."
+
+- id: 1x-neo
+  org_id: 1x-technologies
+  name: "1X NEO Beta / Gamma"
+  form_factor: humanoid_bipedal
+  status: commercial_pilot
+  payload_kg: 20
+  dof_total: 37
+  hand_dof_per_hand: 15
+  battery_runtime_hours: 3
+  est_bom_usd: 25000
+  target_asp_usd: 30000
+  claimed_annual_production_units: 10000
+  verified_annual_shipments_units: 200
+  human_teleop_ratio_notes: "Explicitly relies on hybrid autonomous-plus-human-teleoperator fallback in early residential home deployments to safely collect domestic Wave 3B physical data."
+  embodied_ai_stack: "1X World Model + End-to-End Tendon-Driven Policy"
+  primary_use_cases:
+    - "Domestic household chores and home assistance"
+    - "Light eldercare support pilots"
+  notes: "Soft tendon-driven low-mass (~30kg) architecture prioritizes inherent human-contact safety over heavy industrial payload."
+
+- id: amazon-proteus-amr
+  org_id: amazon
+  name: "Amazon Robotics Fleet (Proteus / Sequoia / Sparrow / Vulcan)"
+  form_factor: amr_warehouse
+  status: mass_production
+  payload_kg: 800
+  dof_total: 6
+  hand_dof_per_hand: 0
+  battery_runtime_hours: 12
+  est_bom_usd: 15000
+  target_asp_usd: null
+  claimed_annual_production_units: 250000
+  verified_annual_shipments_units: 200000
+  human_teleop_ratio_notes: "Fully autonomous production fulfillment fleet exceeding 750,000-1,000,000 deployed mobile robots globally; exception handling performed by onsite human associates."
+  embodied_ai_stack: "Amazon Fleet Orchestration + Tactile/Vision Picking (Sparrow/Vulcan)"
+  primary_use_cases:
+    - "Goods-to-person warehouse pod transport"
+    - "High-speed fulfillment picking, sorting, and palletizing"
+  notes: "Empirical gold-standard proof of non-humanoid physical automation at scale: specialized wheeled AMRs + fixed suction/tactile arms dramatically compress labor-per-package without bipedal complexity."
+
+- id: fanuc-industrial-6axis-ref
+  org_id: fanuc
+  name: "FANUC R-2000 / M-20 Industrial 6-Axis Articulated Arm (Reference Baseline)"
+  form_factor: industrial_arm
+  status: mass_production
+  payload_kg: 210
+  dof_total: 6
+  hand_dof_per_hand: 0
+  battery_runtime_hours: null
+  est_bom_usd: 25000
+  target_asp_usd: 55000
+  claimed_annual_production_units: 120000
+  verified_annual_shipments_units: 110000
+  human_teleop_ratio_notes: "Zero teleoperation; deterministic caged 24/7 multi-decade operation (>100,000 hr MTBF) anchored to factory power."
+  embodied_ai_stack: "Deterministic Servo Kinematics + Vision-Guided Bin Picking"
+  primary_use_cases:
+    - "Automotive spot welding, painting, and heavy assembly"
+    - "High-throughput electronics and palletizing cells"
+  notes: "Benchmark baseline representing mature IFR industrial robotics (~603,307 global installations in 2025, 5.079M operational stock): sets the reliability, speed, and TCO hurdle humanoids must beat."
