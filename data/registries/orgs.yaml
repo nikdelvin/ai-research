@@ -999,3 +999,121 @@
   founded_year: 1923
   official_urls:
     - "https://www.trumpf.com"
+
+# Ring 3 — East-Asian Foundry, Substrate, Wafer/Resist, Inspection & HBM Monopolies (P4.06)
+- id: ajinomoto
+  name: "Ajinomoto Co., Inc."
+  org_type: chipmaker
+  country_iso2: JP
+  sec_cik: null
+  founded_year: 1909
+  official_urls:
+    - "https://www.ajinomoto.com"
+
+- id: ibiden
+  name: "IBIDEN Co., Ltd."
+  org_type: chipmaker
+  country_iso2: JP
+  sec_cik: null
+  founded_year: 1912
+  official_urls:
+    - "https://www.ibiden.com"
+
+- id: unimicron
+  name: "Unimicron Technology Corporation"
+  org_type: chipmaker
+  country_iso2: TW
+  sec_cik: null
+  founded_year: 1990
+  official_urls:
+    - "https://www.unimicron.com"
+
+- id: shinko-electric
+  name: "Shinko Electric Industries Co., Ltd."
+  org_type: chipmaker
+  country_iso2: JP
+  sec_cik: null
+  founded_year: 1946
+  official_urls:
+    - "https://www.shinko.co.jp"
+
+- id: shin-etsu
+  name: "Shin-Etsu Chemical Co., Ltd."
+  org_type: chipmaker
+  country_iso2: JP
+  sec_cik: null
+  founded_year: 1926
+  official_urls:
+    - "https://www.shinetsu.co.jp"
+
+- id: sumco
+  name: "SUMCO Corporation"
+  org_type: chipmaker
+  country_iso2: JP
+  sec_cik: null
+  founded_year: 1999
+  official_urls:
+    - "https://www.sumcosi.com"
+
+- id: jsr
+  name: "JSR Corporation"
+  org_type: chipmaker
+  country_iso2: JP
+  sec_cik: null
+  founded_year: 1957
+  official_urls:
+    - "https://www.jsr.co.jp"
+
+- id: tokyo-ohka-kogyo
+  name: "Tokyo Ohka Kogyo Co., Ltd. (TOK)"
+  org_type: chipmaker
+  country_iso2: JP
+  sec_cik: null
+  founded_year: 1940
+  official_urls:
+    - "https://www.tok.co.jp"
+
+- id: fujifilm
+  name: "FUJIFILM Holdings Corporation"
+  org_type: chipmaker
+  country_iso2: JP
+  sec_cik: null
+  founded_year: 1934
+  official_urls:
+    - "https://holdings.fujifilm.com"
+
+- id: lasertec
+  name: "Lasertec Corporation"
+  org_type: chipmaker
+  country_iso2: JP
+  sec_cik: null
+  founded_year: 1960
+  official_urls:
+    - "https://www.lasertec.co.jp"
+
+- id: sk-hynix
+  name: "SK hynix Inc."
+  org_type: chipmaker
+  country_iso2: KR
+  sec_cik: null
+  founded_year: 1983
+  official_urls:
+    - "https://www.skhynix.com"
+
+- id: samsung-electronics
+  name: "Samsung Electronics Co., Ltd."
+  org_type: chipmaker
+  country_iso2: KR
+  sec_cik: null
+  founded_year: 1969
+  official_urls:
+    - "https://www.samsung.com/semiconductor"
+
+- id: micron
+  name: "Micron Technology, Inc."
+  org_type: chipmaker
+  country_iso2: US
+  sec_cik: "0000723125"
+  founded_year: 1978
+  official_urls:
+    - "https://www.micron.com"

@@ -1856,6 +1856,22 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
             e.message.includes('requires at least 1 primary_source_ids entry')
         )
       ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.table === 'supply_chokepoints' &&
+            e.location.includes('p4u-bad-lead') &&
+            e.message.includes('requires non-null annual_capacity_ceiling')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.table === 'supply_chokepoints' &&
+            e.location.includes('p4u-no-source') &&
+            e.message.includes('requires at least 1 sub_tier_dependencies entry')
+        )
+      ).toBe(true)
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }

@@ -1617,6 +1617,9 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     const upstreamIds = Array.isArray(row.upstream_dependency_ids) ? row.upstream_dependency_ids : []
     const primarySourceIds = Array.isArray(row.primary_source_ids) ? row.primary_source_ids : []
     const keySites = Array.isArray(row.key_sites) ? row.key_sites : []
+    const annualCapacityCeiling =
+      typeof row.annual_capacity_ceiling === 'string' ? row.annual_capacity_ceiling.trim() : ''
+    const subTierDeps = Array.isArray(row.sub_tier_dependencies) ? row.sub_tier_dependencies : []
     const lastAuditedAt = typeof row.last_audited_at === 'string' ? row.last_audited_at : null
     const leadMid = typeof row.lead_time_to_diversify_years === 'number' ? row.lead_time_to_diversify_years : null
     const leadLow = typeof row.lead_time_years_low === 'number' ? row.lead_time_years_low : null
@@ -1697,6 +1700,22 @@ export const validateDataset = (rootDir: string): ValidationReport => {
           table: 'supply_chokepoints',
           location: loc,
           message: `audited node (last_audited_at="${lastAuditedAt}") requires at least 1 key_sites entry`
+        })
+      }
+      if (annualCapacityCeiling.length === 0) {
+        errors.push({
+          pass: 'policy',
+          table: 'supply_chokepoints',
+          location: loc,
+          message: `audited node (last_audited_at="${lastAuditedAt}") requires non-null annual_capacity_ceiling`
+        })
+      }
+      if (subTierDeps.length < 1) {
+        errors.push({
+          pass: 'policy',
+          table: 'supply_chokepoints',
+          location: loc,
+          message: `audited node (last_audited_at="${lastAuditedAt}") requires at least 1 sub_tier_dependencies entry`
         })
       }
     }

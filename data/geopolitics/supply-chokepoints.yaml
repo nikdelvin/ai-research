@@ -69,26 +69,66 @@
   upstream_dependency_ids: [spruce-pine-quartz, gallium-germanium]
   top_country_concentration_pct: 85
   lead_time_to_diversify_years: 6
+  lead_time_years_low: 4
+  lead_time_years_high: 10
   estimated_global_halt_months_if_failed: 18
+  halt_months_low: 9
+  halt_months_high: 30
   kinetic_or_embargo_risk_level: high
-  natural_hazard_and_climate_risk: "High Japanese seismic & tsunami exposure (Nankai Trough megathrust risk; 2011 Tohoku & 2024 Noto earthquakes disrupted regional wafer plants)."
-  engineering_defense_and_resilience: "Japan seismic building codes, multi-site domestic plant dispersion, and Japan METI strategic chemical reserves."
-  notes: "Japan controls ~55-60% of 300mm silicon wafers and ~80-90% of leading-edge EUV photoresists and ultra-pure chemicals; previously weaponized in the 2019 Japan-South Korea trade dispute."
+  natural_hazard_and_climate_risk: "High Japanese seismic & tsunami exposure (Nankai Trough megathrust risk; 2011 Tohoku & 2024 Noto earthquakes disrupted regional wafer plants) plus multi-year sovereign M&A consolidation risk."
+  engineering_defense_and_resilience: "Japan seismic building codes, multi-site domestic plant dispersion, METI strategic chemical reserves, and localized overseas plants (Fujifilm Hsinchu TW slurry/materials hub opening late 2026)."
+  annual_capacity_ceiling: "Disaggregated shares: Shin-Etsu Chemical (FY26 ended Mar 31, 2026: ¥2,573.9B total / ¥1,015.7B Electronics Materials) + SUMCO (FY25 ended Dec 31, 2025: ¥409.6B) hold ~45-55% of global 300mm prime silicon wafers (higher in <3nm epi); TOK (FY25 ended Dec 31, 2025: ¥237.0B sales, ¥47.4B OP) + JSR (privatized by JIC 2024; ¥1.84T Mitsui Chemicals buyout announced Nov 9, 2026, DBJ ¥200B preferred equity) + Fujifilm (FY25 ended Mar 31, 2026 Electronics: ¥456.2B sales, ¥100.9B OP) + Shin-Etsu command ~80-90% of global leading-edge EUV photoresists and ultra-pure etchants."
+  key_sites:
+    - "Fukushima / Niigata / Gunma (Isesaki), JP (Shin-Etsu 300mm wafers & EUV photoresists)"
+    - "Saga (Imari) / Nagasaki / Chitose, JP (SUMCO 300mm silicon wafers)"
+    - "Yokkaichi, Mie, JP (JSR Corporation — JIC-privatized 2024, Mitsui Chemicals ¥1.84T exit announced Nov 2026)"
+    - "Kanagawa / Kumamoto / Koriyama, JP (Tokyo Ohka Kogyo EUV photoresists)"
+    - "Shizuoka / Oita, JP & Hsinchu, TW / US / BE hubs (FUJIFILM Electronic Materials)"
+  sub_tier_dependencies:
+    - "Spruce Pine UHPQ quartz crucibles for 300mm Czochralski ingot pulling"
+    - "11N electronic-grade polysilicon feedstock & ultra-pure argon/hydrogen atmospheres"
+    - "Fluorinated polymers, photoacid generators (PAGs) & metal-oxide resist (MOR) tin-cluster precursors"
+    - "Ultra-high-purity hydrogen fluoride (HF) & fluorinated polyimide distillation (2019 JP-KR export-control precedent)"
+  primary_source_ids:
+    - src-shinetsu-fy2026-results
+    - src-sumco-financial-highlights-2026
+    - src-tok-fy2026-results-release
+    - src-mitsui-chemicals-jsr-acquisition-2026
+  last_audited_at: "2026-12-26"
+  notes: "Composite material tier separating two distinct monopoly ratios: ~45-55% Japanese global share in 300mm silicon wafers (Shin-Etsu + SUMCO; ~60% in select prime/epi specs) vs. ~80-90% in leading-edge EUV photoresists (TOK, JSR, Shin-Etsu, Fujifilm) — previously leveraged in the 2019 Japan-South Korea export-control dispute. Unaligned fiscal calendars: Shin-Etsu & Fujifilm end Mar 31; SUMCO & TOK end Dec 31. On Nov 9, 2026, Mitsui Chemicals resolved to acquire 100% of JSR from JIC for ¥1.84T enterprise value (~$11.6B; expected close H2 FY2027), uniting EUV pellicles and CAR/MOR photoresists."
 
 - id: ajinomoto-abf-substrate
   name: "Ajinomoto Build-up Film (ABF) Insulation Substrate for Advanced GPUs"
   category: packaging_substrate
   country_iso2s: [JP, TW]
-  dominant_geography: "Japan (Ajinomoto Fine-Techno, Ibiden) & Taiwan (Unimicron)"
+  dominant_geography: "Japan (Ajinomoto Fine-Techno, Ibiden, Shinko Electric) & Taiwan (Unimicron)"
   key_monopoly_companies: ["Ajinomoto", "Ibiden", "Unimicron", "Shinko Electric"]
   upstream_dependency_ids: []
   top_country_concentration_pct: 95
   lead_time_to_diversify_years: 5
+  lead_time_years_low: 3
+  lead_time_years_high: 8
   estimated_global_halt_months_if_failed: 24
+  halt_months_low: 12
+  halt_months_high: 36
   kinetic_or_embargo_risk_level: high
-  natural_hazard_and_climate_risk: "Japanese earthquake exposure (Gunma/Gifu plants) and Taiwanese seismic/typhoon exposure at substrate fabs (Unimicron factory fire in 2020 caused global substrate shortages)."
-  engineering_defense_and_resilience: "Cleanroom fire suppression upgrades, multi-plant Japanese capacity expansion, and glass-core substrate R&D."
-  notes: "One Japanese food-seasoning conglomerate (Ajinomoto) holds a ~95%+ global monopoly on the insulating polymer film required inside every NVIDIA, AMD, Google TPU, and Intel server package."
+  natural_hazard_and_climate_risk: "Japanese earthquake exposure (Kawasaki/Gunma resin plants; Gifu/Nagano FC-BGA plants) and Taiwanese seismic/typhoon/fire exposure at substrate fabs (Unimicron Taoyuan factory fire in Oct 2020 triggered global ABF substrate shortages)."
+  engineering_defense_and_resilience: "Cleanroom fire-suppression upgrades, Ibiden ~¥500B multi-year Electronics CapEx (Ono & Gama expansions through FY2027), JIC-led Shinko Electric privatization for long-horizon CapEx, and glass-core/TGV substrate R&D."
+  annual_capacity_ceiling: "Ajinomoto Fine-Techno (standalone FY25 ended Mar 31, 2026, merging into parent Apr 1, 2027): ¥98,383M sales, ¥53,012M operating profit (53.9% OPM) — ~95%+ global monopoly on server/GPU ABF insulation film; downstream FC-BGA tier: Ibiden FY25 (ended Mar 31, 2026) ¥416.2B consolidated sales (~68% Electronics, ~¥500B multi-year expansion), Unimicron FY25 (ended Dec 31, 2025) NT$131.24B revenue, Shinko Electric FY25 (ended Mar 31, 2025, delisted June 2025 via JIC) ¥215.02B."
+  key_sites:
+    - "Kawasaki, Kanagawa & Gunma, JP (Ajinomoto Fine-Techno ABF polymer film & varnish lines)"
+    - "Ogaki / Ono / Gama, Gifu, JP (Ibiden high-layer AI server FC-BGA substrate fabs)"
+    - "Taoyuan & Hsinchu, TW (Unimicron ABF/BT substrate campuses)"
+    - "Nagano, JP (Shinko Electric Industries — JIC-privatized & delisted June 2025)"
+  sub_tier_dependencies:
+    - "Ultra-low-CTE silica spherical filler & specialty epoxy thermoset resin chemistry"
+    - "Laser micro-via drilling & semi-additive copper-plating (SAP) equipment"
+    - "High-layer-count (>16-20L) large-body FC-BGA warpage metrology & lamination presses"
+  primary_source_ids:
+    - src-ajinomoto-aft-merger-2026
+    - src-shinko-electric-jic-buyout-2025
+  last_audited_at: "2026-12-26"
+  notes: "One food-seasoning conglomerate (Ajinomoto, founded 1909) sustains a ~95%+ global monopoly and 53.9% standalone operating margin at wholly-owned Ajinomoto Fine-Techno (scheduled for absorption-type merger into parent effective April 1, 2027; board resolution Nov 26, 2026). Fiscal calendars differ: Ajinomoto/Ibiden/Shinko end Mar 31 vs. Unimicron Dec 31. Shinko Electric delisted from TSE Prime in June 2025 following JICC-04 tender offer (with DNP & Mitsui Chemicals). Counter-evidence tracked: glass-core/TGV substrates remain in prototyping/pilot stage with zero 2026 HVM GPU displacement."
 
 # Layer 2 — EUV Lithography Optical, Laser, and Inspection Monopolies (Europe & Japan)
 - id: zeiss-euv-mirrors
@@ -139,24 +179,26 @@
   halt_months_low: 18
   halt_months_high: 48
   kinetic_or_embargo_risk_level: high
-  natural_hazard_and_climate_risk: "Single-site integration concentration at TRUMPF Ditzingen/Schramberg (DE) and German industrial energy-price shocks; Japan seismic risk at Lasertec Yokohama (deferred to P4.06)."
-  engineering_defense_and_resilience: "ASML vertical integration of Cymer (acquired 2013, San Diego CA + Pyeongtaek KR 13,000 m² light-source facility extended in 2025) plus specialized dual-country spares inventories."
-  annual_capacity_ceiling: "Matched to ASML EUV scanner output (~48 recognized CY2025); TRUMPF EUV laser division sales €791M in FY2025/26 (ended Jun 30, 2026; +9.2% YoY vs. €724M FY24/25, €943M FY23/24). Lasertec actinic inspection capacity deferred to P4.06."
+  natural_hazard_and_climate_risk: "Single-site integration concentration at TRUMPF Ditzingen/Schramberg (DE), German industrial energy-price shocks, and Kanto/Tokyo Bay seismic exposure at Lasertec HQ & Innovation Park in Yokohama, Kanagawa (JP)."
+  engineering_defense_and_resilience: "ASML vertical integration of Cymer (acquired 2013, San Diego CA + Pyeongtaek KR 13,000 m² light-source facility extended in 2025), dual-country spares inventories, and Lasertec Yokohama seismic engineering plus fab-side ACTIS A200HiT incoming-inspection redundancy."
+  annual_capacity_ceiling: "Matched to ASML EUV scanner output (~48 recognized CY2025); TRUMPF EUV laser division sales €791M in FY2025/26 (ended Jun 30, 2026; +9.2% YoY vs. €724M FY24/25, €943M FY23/24). Lasertec (100% actinic EUV patterned mask inspection, FY ended Jun 30): FY2025 sales ¥251,477M (OP ¥122,843M, orders ¥105,226M) -> FY2026 sales ¥230,485M (-8.3% YoY, OP ¥105,259M) with rebounding FY2026 orders ¥237,504M driven by High-NA ACTIS A300 & 3x-throughput fab-side ACTIS A200HiT."
   key_sites:
     - "Ditzingen, Baden-Wuerttemberg, DE (TRUMPF HQ & EUV drive-laser amplifier integration)"
     - "Schramberg, Baden-Wuerttemberg, DE (TRUMPF Laser SE manufacturing hub)"
     - "San Diego, CA, US (Cymer/ASML LPP tin-droplet EUV light source)"
     - "Pyeongtaek, KR (Cymer/ASML light-source facility, extended to 13,000 m² in 2025)"
-    - "Yokohama, JP (Lasertec actinic EUV mask inspection — audited in P4.06)"
+    - "Yokohama, Kanagawa, JP (Lasertec HQ & Innovation Park — ACTIS A150/A300/A200HiT actinic EUV mask inspection)"
   sub_tier_dependencies:
     - "Coherent (ex-II-VI) CVD ZnSe infrared optics & synthetic diamond heat-spreader windows for 10.6 um CO2 lasers"
     - "Ultra-pure molten tin droplet generator & high-voltage RF drive-laser amplifiers (>450,000 parts, 17-20+ metric tons)"
-    - "Lasertec actinic EUV photomask inspection sub-monopoly (composite boundary — deferred to P4.06)"
+    - "Lasertec proprietary URASHIMA high-brightness 13.5nm EUV light source & High-NA anamorphic through-pellicle inspection optics (direct fab/mask-shop dependency for tsmc-advanced-node & hbm-memory)"
   primary_source_ids:
     - src-asml-20f-fy2025
     - src-trumpf-euv-lithography-fy2025-26
+    - src-lasertec-company-profile-2026
+    - src-lasertec-actis-a300-2026
   last_audited_at: "2026-12-26"
-  notes: "Composite multi-sub-monopoly node preserving 19-node DAG topology: top_country_concentration_pct=100 reflects 100% single-country concentration per constituent sub-monopoly. P4.05 audits TRUMPF SE + Co. KG (30-40 kW+ CO2 drive lasers, >450k parts, 17-20+ t; FY ends Jun 30) and wholly-owned Cymer/ASML (LPP 50,000 tin droplets/sec 13.5nm source); Lasertec (Yokohama, JP) is deferred to P4.06."
+  notes: "Composite multi-sub-monopoly node preserving 19-node DAG topology: top_country_concentration_pct=100 reflects 100% single-country concentration per constituent sub-monopoly. P4.05 audited TRUMPF SE + Co. KG (30-40 kW+ CO2 drive lasers, >450k parts, 17-20+ t; FY ends Jun 30) and Cymer/ASML (LPP 50,000 tin droplets/sec 13.5nm source); P4.06 completes Lasertec Corporation (Yokohama, JP; FY ends Jun 30), closing the P4.05 deferral. Note direct DAG boundary: Lasertec inspects EUV photomasks directly at wafer fabs/mask shops (tsmc-advanced-node, hbm-memory) rather than inside ASML Veldhoven assembly; kept acyclic via ASML inheritance."
 
 - id: asml-euv
   name: "Extreme Ultraviolet (EUV and High-NA EUV) Lithography Systems"
@@ -222,31 +264,80 @@
   name: "Leading-Edge Foundry (<5nm Logic) and CoWoS 2.5D Advanced Packaging"
   category: semiconductor_fab
   country_iso2s: [TW]
-  dominant_geography: "Taiwan (Hsinchu, Taichung, Tainan Science Parks)"
+  dominant_geography: "Taiwan (Hsinchu, Taichung, Tainan, Kaohsiung, Chiayi Science Parks)"
   key_monopoly_companies: ["TSMC"]
   upstream_dependency_ids: [asml-euv, japan-wafers-photoresists, ajinomoto-abf-substrate, us-eda-software, freshwater-arid-hubs]
   top_country_concentration_pct: 90
   lead_time_to_diversify_years: 7
+  lead_time_years_low: 5
+  lead_time_years_high: 12
   estimated_global_halt_months_if_failed: 60
+  halt_months_low: 24
+  halt_months_high: 84
   kinetic_or_embargo_risk_level: critical
-  natural_hazard_and_climate_risk: "Extreme seismicity along the Philippine Sea-Eurasian plate boundary (1999 Jiji M7.6; April 2024 Hualien M7.4), typhoons, and periodic island droughts (2021). Direct shallow M7.5+ rupture beneath Hsinchu or Tainan remains a severe tail risk."
-  engineering_defense_and_resilience: "World-leading seismic engineering: base-isolation dampers, structural shear walls, automated seismic-trip wafer lockdowns, >85% water recycling, and rapid cleanroom recalibration (restoring >70-80% tool availability within 24h after Hualien 2024). Overseas fabs (Arizona, Kumamoto, Dresden) remain 1-2 nodes behind without full local CoWoS parity."
-  notes: "Primary geopolitical single point of failure in global AI: manufactures ~90%+ of frontier AI accelerators (NVIDIA, Google TPU, AMD, Amazon Trainium, Apple) directly inside the Taiwan Strait flashpoint."
+  natural_hazard_and_climate_risk: "Extreme seismicity along the Philippine Sea-Eurasian plate boundary (1999 Jiji M7.6; Apr 3, 2024 Hualien M7.4 = ~NT$3B net loss Q2 2024; Jan 2025 Taiwan quake = ~NT$5.3B net loss Q1 2025 per FY2025 20-F), typhoons, and periodic island droughts (2021). Direct shallow M7.5+ rupture beneath Hsinchu or Tainan remains a severe tail risk."
+  engineering_defense_and_resilience: "Base-isolation dampers, automated seismic-trip lockdowns, and rapid cleanroom recalibration (>70% overall tool recovery and >80% at newer fabs like Fab 18 within 10 hours of Hualien M7.4, zero EUV damage; near-full recovery within ~2 days). CHIPS Act ($6.6B grant + $5B loans, AZ Fab 21) & Amkor Peoria 10-year packaging pact (June 2026), JASM Kumamoto, and ESMC Dresden (up to €5B EU Chips Act) diversify mature/N4-N3 capacity but trail Taiwan frontier nodes & CoWoS scale."
+  annual_capacity_ceiling: "Audited FY2025 20-F (ended Dec 31, 2025): NT$3,809,054M (US$121,423M, +31.6% YoY; 59.9% GM, 44.6% NM, NT$1,697,604M net income), 15.022M 12-inch eq wafers shipped (>17M annual capacity), 74% <=7nm wafer revenue (3nm 24%, 5nm 36%, 7nm 14%), 58% HPC, 75% North America revenue, NT$1,272,411M (US$40,895M) CapEx, 2026 CapEx guidance US$52-56B, 90,557 FTEs. 9M 2026 (6-K): NT$3,898,727M (+41.1% YoY, 66.8% GM); Nov 2026 YTD (11M) NT$5,047,524M (+45.3% YoY). CoWoS 2.5D packaging: ~75-80k wpm exit-2025 -> ~120-140k+ wpm targeted exit-2026 (TrendForce)."
+  key_sites:
+    - "Hsinchu Science Park, TW (HQ, Fab 12/20 [2nm] & AP; 33,507 FTEs)"
+    - "Southern Taiwan Science Park — Tainan, TW (Fab 14/18 [3nm/5nm] & AP8; 24,702 FTEs)"
+    - "Central Taiwan Science Park — Taichung, TW (Fab 15 & planned F25; 8,830 FTEs)"
+    - "Kaohsiung Nanzih Tech Park, TW (Fab 22 [2nm]; 4,756 FTEs) & Chiayi AP7 (CoWoS)"
+    - "Phoenix, AZ, US (Fab 21 — 4.78M m²; N4 live, N3 H2 2027, 5,290 NA FTEs) + Amkor Peoria 10-yr packaging pact (HVM target H1 2028)"
+    - "Kumamoto, JP (JASM Fab 23 — 476k m², 2,447 JP FTEs; 40-12nm live, Fab 2 expanding)"
+    - "Dresden, DE (ESMC Fab 24 — 514k m², 209 EU FTEs; 28-12nm automotive)"
+  sub_tier_dependencies:
+    - "ASML EUV & High-NA EUV scanners (Veldhoven, NL — zero non-EU commercial substitute)"
+    - "Lasertec ACTIS actinic EUV patterned mask inspection (Yokohama, JP — direct fab/mask-shop dependency)"
+    - "Japanese 300mm silicon wafers & EUV photoresists (Shin-Etsu, SUMCO, JSR, TOK, Fujifilm)"
+    - "Ajinomoto ABF polymer film & Ibiden/Unimicron/Shinko FC-BGA substrates"
+    - "US EDA triopoly PDKs (Synopsys, Cadence, Siemens EDA) & Taiwan HV grid/reclaimed water"
+  primary_source_ids:
+    - src-tsmc-20f-fy2025
+    - src-tsmc-20f-fy2024
+    - src-tsmc-q3-2026-6k
+    - src-amkor-tsmc-arizona-packaging-2026
+  last_audited_at: "2026-12-26"
+  notes: "Three-tier disruption model: Tier 1 seismic event (<0.25 mo: Apr 2024 Hualien M7.4 >70% tool recovery in 10h, NT$3B net loss), Tier 2 localized drought/power/fab shock (1-6 mo: 2021 Taiwan drought; Jan 2025 quake NT$5.3B net loss), Tier 3 Taiwan Strait blockade/kinetic/Hsinchu-Tainan direct M7.5+ rupture (24-84 mo; diversify 5-12 yr). Live P4.04 SQLite reconciliation (2026-Q2, 31.654M H100e): 30.479M H100e (96.29%) fabricated at TSMC (30.087M non-China + 0.392M China-compliant NVIDIA/AMD) vs. 1.175M H100e (3.71%) on domestic SMIC silicon (Huawei + Cambricon). Acyclic HBM4 note: SK Hynix HBM4 logic base dies now depend directly on TSMC logic processes (captured here to avoid a CoWoS<->HBM4 DAG cycle)."
 
 - id: hbm-memory
   name: "High-Bandwidth Memory (HBM3E and HBM4) Vertical DRAM Stacks"
   category: memory
   country_iso2s: [KR, US, JP, TW]
-  dominant_geography: "South Korea (Icheon, Cheongju, Pyeongtaek — ~80%+) & Micron (JP/TW/US)"
+  dominant_geography: "South Korea (Icheon, Cheongju, Pyeongtaek — ~77-82% mid-2026) & Micron (TW/JP/US/SG)"
   key_monopoly_companies: ["SK Hynix", "Samsung Electronics", "Micron Technology"]
   upstream_dependency_ids: [asml-euv, japan-wafers-photoresists]
   top_country_concentration_pct: 80
   lead_time_to_diversify_years: 4
+  lead_time_years_low: 3
+  lead_time_years_high: 7
   estimated_global_halt_months_if_failed: 24
+  halt_months_low: 12
+  halt_months_high: 36
   kinetic_or_embargo_risk_level: high
-  natural_hazard_and_climate_risk: "Korean Peninsula military escalation risk (artillery/missile proximity to Seoul-Icheon-Pyeongtaek belt), Micron Hiroshima/Taiwan seismic risk, and extreme yield sensitivity."
-  engineering_defense_and_resilience: "Micron expansion in Idaho/New York and Japan (Hiroshima), SK Hynix Indiana packaging plant planned, and multi-vendor qualification."
-  notes: "HBM bandwidth and stack yield govern frontier LLM long-context and reasoning inference throughput; SK Hynix dominates NVIDIA's leading-edge HBM supply."
+  natural_hazard_and_climate_risk: "Korean Peninsula military escalation risk (artillery/missile proximity to Seoul-Icheon-Pyeongtaek belt), Micron Taiwan/Hiroshima seismic risk (FY26 long-lived assets: $27.6B TW / 43.1% + $7.2B JP / 11.3%), and extreme TSV/hybrid-bond yield sensitivity."
+  engineering_defense_and_resilience: "Micron CHIPS expansion (up to $6.1B grants across Boise ID [2 fabs] & Clay NY [2 fabs], plus up to ¥536B / ~$3.4B remaining Japan Hiroshima subsidy commitment & Singapore expansion) and SK Hynix $4B+ West Lafayette, IN packaging facility (broke ground Aug 27, 2026; $458M CHIPS package; HBM4E HVM targeted H2 2029)."
+  annual_capacity_ceiling: "Historic 2026 AI memory super-cycle & margin inversion: Micron FY2026 10-K (ended Sep 3, 2026) $133,188M revenue (3.56x FY25 $37,378M; DRAM $100,679M), 80.7% GM, $84,969M net income, $30,712M CapEx, ~61,000 FTEs — Q1 FY2027 10-Q (ended Dec 3, 2026) $63,613M revenue (4.66x YoY!), 86.7% GM, $52,763M OP! SK hynix FY2025 KRW 97.15T revenue (49% OPM) -> 3Q26 KRW 104.62T revenue / KRW 83.33T OP (~80% OPM). Samsung 3Q26 DS KRW 147.1T revenue / KRW 106.5T OP (~72% OPM; DX mobile swung to -KRW 0.8T loss on memory BOM). Mid-2026 HBM revenue shares: SK Hynix ~44-50% (shifting toward ~32-37% as HBM4 ramps), Samsung recovering toward ~33-40%, Micron ~18-23%."
+  key_sites:
+    - "Icheon & Cheongju (M15X), KR (SK Hynix core DRAM/HBM fabs)"
+    - "Pyeongtaek & Hwaseong, KR (Samsung DS DRAM/HBM & turnkey 4nm HBM4 logic base-die foundry)"
+    - "Taichung, TW ($27.6B TW PP&E/ROU) & Hiroshima, JP ($7.2B JP PP&E/ROU) — Micron HBM volume hubs"
+    - "Boise, ID & Clay, NY, US (Micron CHIPS greenfield fabs; $14.5B US PP&E/ROU) & Singapore ($12.3B)"
+    - "West Lafayette, IN, US (SK Hynix $4B+ HBM packaging plant; HVM H2 2029)"
+  sub_tier_dependencies:
+    - "ASML EUV DRAM lithography (1-beta/1-gamma nodes) & Lasertec ACTIS actinic mask inspection"
+    - "TSMC 12nm/5nm/4nm logic base-die foundry (SK Hynix Apr 2024 HBM4 MOU — pulls SK Hynix into Taiwan logic chokepoint)"
+    - "MR-MUF (SK Hynix) vs. TC-NCF (Samsung/Micron) thermal-compression & hybrid bonding tools (Hanmi, ASMPT, Besi)"
+    - "Ultra-thin TSV wafer grinding, known-good-die (KGD) test handlers & ABF/interposer CoWoS integration"
+  primary_source_ids:
+    - src-micron-10k-fy2026
+    - src-micron-10q-q1-fy2027
+    - src-sk-hynix-hbm4-tsmc-mou-2024
+    - src-sk-hynix-q3-2026-results
+    - src-samsung-q3-2026-results
+    - src-counterpoint-dram-hbm-share-2026
+  last_audited_at: "2026-12-26"
+  notes: "Four incompatible fiscal calendars: SK Hynix & Samsung end Dec 31 (KRW); Micron ends ~Aug 31/Sep 3 (US$ 52/53-week). HBM4 (2,048-bit interface, 12H 36GB / 16H 48GB) marks a structural coupling shift: SK Hynix outsources HBM4 logic base dies to TSMC (Apr 2024 MOU), intensifying Taiwan concentration, while Samsung leverages turnkey internal foundry base dies and Micron scales 1-beta HBM4 volume production (Q1 FY27 GM hit 86.7% with zero >10% single customer). Counter-evidence: CXMT (~9% general DRAM) remains blocked from advanced HBM by EUV/equipment export controls; Micron US/JP expansion & SK Hynix Indiana diversify long-term."
 
 - id: nvidia-broadcom-optical
   name: "AI Accelerator Architecture, CUDA Ecosystem, and 800G/1.6T Optical Interconnects"

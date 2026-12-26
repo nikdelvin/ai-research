@@ -157,7 +157,11 @@
     European EUV triopoly (ASML CY2025: 48 EUV systems = €11,602.7M / 47.41% of system sales, Q3 2026 warns 2027-2028
     supply < demand; Carl Zeiss SMT VIE €4,406.9M ASML purchases / €6.144B FY25/26 SMT sales; TRUMPF €791M FY25/26 EUV)
     gates 95.05% of non-China global H100e compute (China 2.94x density penalty) with 6-18 yr diversification & 24-60 mo
-    catastrophic new-tool freeze (vs. 1-6 mo localized fire / 3-12 mo installed-base spares cutoff)
+    catastrophic new-tool freeze (vs. 1-6 mo localized fire / 3-12 mo installed-base spares cutoff). East-Asian execution
+    layer (P4.06): TSMC fabricates 96.29% (30.479M/31.654M) of 2026-Q2 H100e (FY25 NT$3,809B / 74% <=7nm, 24-84 mo halt
+    vs. 10h Hualien M7.4 recovery), Ajinomoto ABF ~95%+ (53.9% OPM), Japan 45-55% 300mm wafers / 80-90% EUV resists /
+    100% Lasertec actinic inspection, and HBM 2026 margin inversion (Micron Q1 FY27 86.7% GM, SK hynix 3Q26 ~80% OPM,
+    Samsung 3Q26 DS ~72% OPM) with HBM4 pulling SK hynix logic base dies into TSMC
   linked_blocker_ids:
     - blk/geopolitical-chokepoint-shock
     - blk/energy-grid-zoning-ceilings
@@ -179,6 +183,14 @@
     - src-bloomberg-asml-remote-disable-2024
     - src-reuters-china-euv-prototype-2025
     - src-canon-nil-fpa1200nz2c-2023
+    - src-tsmc-20f-fy2025
+    - src-tsmc-q3-2026-6k
+    - src-micron-10k-fy2026
+    - src-micron-10q-q1-fy2027
+    - src-lasertec-company-profile-2026
+    - src-mitsui-chemicals-jsr-acquisition-2026
+    - src-sk-hynix-hbm4-tsmc-mou-2024
+    - src-sk-hynix-q3-2026-results
 
 - id: mech-open-weight-proliferation-security-asymmetry
   name: Three-Stage Open-Weight Proliferation Lag vs. Asymmetric Cyber and Cognitive Security Risk
