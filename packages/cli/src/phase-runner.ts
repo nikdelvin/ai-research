@@ -19,7 +19,8 @@ export const AUTO_PHASES = [4, 5, 6, 7, 8] as const
 export const HARD_BLOCKED_STEPS: ReadonlySet<string> = new Set(['P8.14'])
 export const DEFAULT_RUNNER_BRANCH = 'auto/phases-4-8'
 export const DEFAULT_RECIPIENT_EMAIL = 'nikdelvin.dev@gmail.com'
-export const DEFAULT_LOCK_TTL_MINUTES = 90
+export const DEFAULT_LOCK_TTL_MINUTES = 120
+export const MIN_REDTEAM_CHECKS_FOR_CLEAN_ROUND = 12
 export const PROTECTED_BRANCHES: ReadonlySet<string> = new Set(['main', 'master'])
 
 export const RunnerLockSchema = z.object({
@@ -93,7 +94,10 @@ export type GmailThreadState = z.infer<typeof GmailThreadStateSchema>
 export const RunnerStageSchema = z.enum([
   'IMPLEMENTING',
   'CHECKPOINT_1',
-  'CONVERGENCE',
+  'CONVERGENCE_W1',
+  'CONVERGENCE_W2',
+  'CONVERGENCE_W3',
+  'CONVERGENCE_W4',
   'REDTEAM',
   'CHECKPOINT_2',
   'PAUSED_USER',
@@ -174,8 +178,11 @@ export type NextRunnerAction =
       readonly threadId: string | null
     }
   | {
-      readonly kind: 'convergence'
+      readonly kind: 'convergence_wave'
       readonly phase: number
+      readonly wave: 1 | 2 | 3 | 4
+      readonly waveTitle: string
+      readonly nextStage: 'CONVERGENCE_W2' | 'CONVERGENCE_W3' | 'CONVERGENCE_W4' | 'REDTEAM'
     }
   | {
       readonly kind: 'redteam_round'
@@ -326,7 +333,15 @@ export const releaseRunnerLock = (
 
 export const countRecentHeavyUnits = (state: RunnerState, windowHours = 5, nowMs = Date.now()): number => {
   const cutoff = nowMs - windowHours * 3_600_000
-  const heavyActions = new Set(['step', 'convergence', 'redteam_round'])
+  const heavyActions = new Set([
+    'step',
+    'convergence',
+    'convergence_w1',
+    'convergence_w2',
+    'convergence_w3',
+    'convergence_w4',
+    'redteam_round'
+  ])
   return state.history.filter(
     (entry) => entry.status === 'ok' && heavyActions.has(entry.action) && Date.parse(entry.timestamp) >= cutoff
   ).length
@@ -588,6 +603,14 @@ export const recordRedteamRound = (
   readonly converged: boolean
   readonly mdPath: string
 } => {
+  const uniqueChecks = new Set(incoming.checks_run.map((c) => c.trim()).filter((c) => c.length > 0))
+  if (incoming.defects_found_count === 0 && uniqueChecks.size < MIN_REDTEAM_CHECKS_FOR_CLEAN_ROUND) {
+    throw new Error(
+      `Refusing to certify a 0-defect red-team round with only ${uniqueChecks.size} distinct check(s). ` +
+        `A clean round MUST execute and log at least ${MIN_REDTEAM_CHECKS_FOR_CLEAN_ROUND} concrete checks_run vectors across repo-wide and phase-wide lenses.`
+    )
+  }
+
   const state = loadRunnerState(rootDir)
   const existing = loadPhaseRedteamRounds(rootDir, phase)
   const nextZeroStreak =
@@ -714,8 +737,45 @@ export const computeNextAction = (rootDir: string, providedState?: RunnerState):
     }
   }
 
-  if (state.stage === 'CONVERGENCE') {
-    return { kind: 'convergence', phase }
+  if (state.stage === 'CONVERGENCE_W1') {
+    return {
+      kind: 'convergence_wave',
+      phase,
+      wave: 1,
+      waveTitle: 'Forensic Gap Scan & Deep Data / Entity Expansion',
+      nextStage: 'CONVERGENCE_W2'
+    }
+  }
+
+  if (state.stage === 'CONVERGENCE_W2') {
+    return {
+      kind: 'convergence_wave',
+      phase,
+      wave: 2,
+      waveTitle: '100% Phase Sources Inventory, Live SHA-256, OpenAlex Citations & Local .md Cards/Digests',
+      nextStage: 'CONVERGENCE_W3'
+    }
+  }
+
+  if (state.stage === 'CONVERGENCE_W3') {
+    return {
+      kind: 'convergence_wave',
+      phase,
+      wave: 3,
+      waveTitle: 'Complete Individual Entity Dossiers & Analytical / Cross-Ring Findings Re-Sync',
+      nextStage: 'CONVERGENCE_W4'
+    }
+  }
+
+  if (state.stage === 'CONVERGENCE_W4') {
+    return {
+      kind: 'convergence_wave',
+      phase,
+      wave: 4,
+      waveTitle:
+        '5-State Epistemic Inventory (0 unfilled_gap Lock), HTML Explorer, Validator Pass & Doc/FAIR Version Sync',
+      nextStage: 'REDTEAM'
+    }
   }
 
   if (state.stage === 'REDTEAM') {
@@ -811,7 +871,7 @@ export const renderCheckpointEmailHtml = (
         <thead><tr><th style="${thStyle}">Step</th><th style="${thStyle}">Topic</th><th style="${thStyle}">Chosen Option</th><th style="${thStyle}">Rationale</th></tr></thead>
         <tbody>${decRows || `<tr><td colspan="4" style="${tdStyle}">No decisions logged.</td></tr>`}</tbody>
       </table>
-      <p style="font-size:12px;color:#475569"><b>Next Automatic Stage:</b> Phase ${phase} Zero-Gap Convergence + up to 10-round hostile red-team loop (early stop after 2 consecutive 0-flaw rounds).<br/>
+      <p style="font-size:12px;color:#475569"><b>Next Automatic Stage:</b> Phase ${phase} 4-Wave Zero-Gap Convergence (Data Expansion → 100% Sources Provenance &amp; Local Cards → Individual Dossiers → 5-State 0-Gap CI Inventory &amp; Validator Pass) + up to 10-round full-repo &amp; cross-sectional hostile red-team loop (early stop after 2 consecutive 0-flaw rounds each logging &ge;12 checks).<br/>
       <b>Reply Commands on This Thread:</b> <code>PAUSE</code> · <code>RESUME</code> · <code>OVERRIDE P${phase}.XX: &lt;instruction&gt;</code> · <code>REDO P${phase}.XX</code></p>`
   } else if (kind === 'checkpoint_2') {
     const totalFound = rounds.reduce((s, r) => s + r.defects_found_count, 0)

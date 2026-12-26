@@ -134,17 +134,48 @@ describe('phase-runner — deterministic ROADMAP parser, state machine, decision
       expect(md).toContain('# Phase 4 Autonomous `/grill-me` Decision Log')
       expect(md).toContain('**[CHOSEN]**')
 
-      // All Phase 4 steps done -> next action is checkpoint_1
+      // All Phase 4 steps done -> next action is checkpoint_1 -> 4 convergence waves -> redteam
       const initState = loadRunnerState(tmp)
       saveRunnerState(tmp, { ...initState, active_phase: 4, stage: 'IMPLEMENTING' })
       expect(computeNextAction(tmp).kind).toBe('checkpoint_1')
 
-      // Enter REDTEAM: Round 1 finds 2 flaws -> streak stays 0
+      saveRunnerState(tmp, { ...loadRunnerState(tmp), active_phase: 4, stage: 'CONVERGENCE_W1' })
+      const w1 = computeNextAction(tmp)
+      expect(w1.kind).toBe('convergence_wave')
+      if (w1.kind === 'convergence_wave') {
+        expect(w1.wave).toBe(1)
+        expect(w1.nextStage).toBe('CONVERGENCE_W2')
+      }
+
+      saveRunnerState(tmp, { ...loadRunnerState(tmp), active_phase: 4, stage: 'CONVERGENCE_W4' })
+      const w4 = computeNextAction(tmp)
+      expect(w4.kind).toBe('convergence_wave')
+      if (w4.kind === 'convergence_wave') {
+        expect(w4.wave).toBe(4)
+        expect(w4.nextStage).toBe('REDTEAM')
+      }
+
+      // Enter REDTEAM: shallow 0-defect round (< 12 checks) is mechanically rejected
       saveRunnerState(tmp, { ...loadRunnerState(tmp), active_phase: 4, stage: 'REDTEAM', redteam_round: 1 })
+      expect(() =>
+        recordRedteamRound(tmp, 4, {
+          round: 1,
+          recorded_at: '2026-12-26T04:50:00Z',
+          checks_run: ['V01-ci', 'V02-replay'],
+          defects_found_count: 0,
+          defects_fixed_count: 0,
+          defects: [],
+          ci_passed: true,
+          commit_sha: null,
+          notes: 'Shallow rubber-stamp attempt'
+        })
+      ).toThrow(/at least 12 concrete checks_run/)
+
+      // Round 1 finds 1 flaw -> streak stays 0
       const r1 = recordRedteamRound(tmp, 4, {
         round: 1,
         recorded_at: '2026-12-26T05:00:00Z',
-        checks_run: ['V1-offline-replay', 'V2-inventory'],
+        checks_run: ['V01-ci', 'V02-offline-replay'],
         defects_found_count: 1,
         defects_fixed_count: 1,
         defects: [
@@ -156,7 +187,7 @@ describe('phase-runner — deterministic ROADMAP parser, state machine, decision
             detail: 'Bare URL detected',
             proposed_fix: 'Upgrade to dedicated URL',
             fixed: true,
-            root_cause_fix: 'Upgraded URL in ring2-cards.ts'
+            root_cause_fix: 'Upgraded URL in phase4-cards.ts'
           }
         ],
         ci_passed: true,
@@ -167,11 +198,26 @@ describe('phase-runner — deterministic ROADMAP parser, state machine, decision
       expect(r1.state.consecutive_zero_rounds).toBe(0)
       expect(r1.state.redteam_round).toBe(2)
 
-      // Round 2: 0 flaws (1st clean round) -> still continues to Round 3
+      const twelveVectors = [
+        'V01-ci',
+        'V02-offline-replay',
+        'V03-inventories-zero-gap',
+        'V04-sqlite-integrity',
+        'V05-sql-views-fts5',
+        'V06-zero-orphan-md',
+        'V07-zero-broken-links',
+        'V08-zero-unicode-control',
+        'V09-zero-synthetic-sha',
+        'V10-zero-unlinked-digests',
+        'V11-fair-version-sync',
+        'L1-raw-cache-titles'
+      ]
+
+      // Round 2: 0 flaws across >= 12 vectors (1st clean round) -> still continues to Round 3
       const r2 = recordRedteamRound(tmp, 4, {
         round: 2,
         recorded_at: '2026-12-26T05:30:00Z',
-        checks_run: ['V1', 'V2', 'V3'],
+        checks_run: twelveVectors,
         defects_found_count: 0,
         defects_fixed_count: 0,
         defects: [],
@@ -183,11 +229,11 @@ describe('phase-runner — deterministic ROADMAP parser, state machine, decision
       expect(r2.state.consecutive_zero_rounds).toBe(1)
       expect(r2.state.stage).toBe('REDTEAM')
 
-      // Round 3: 0 flaws (2nd consecutive clean round!) -> early-stops -> CHECKPOINT_2
+      // Round 3: 0 flaws across >= 12 vectors + orthogonal lens (2nd consecutive clean round!) -> early-stops -> CHECKPOINT_2
       const r3 = recordRedteamRound(tmp, 4, {
         round: 3,
         recorded_at: '2026-12-26T06:00:00Z',
-        checks_run: ['V1', 'V2', 'V3', 'V4'],
+        checks_run: [...twelveVectors, 'L2-cross-ring-reconciliation', 'L3-temporal-legal'],
         defects_found_count: 0,
         defects_fixed_count: 0,
         defects: [],

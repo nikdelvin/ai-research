@@ -729,7 +729,13 @@ const main = async (): Promise<void> => {
       )
       console.table(phaseSummary)
       console.log(
-        `Next action: ${next.kind}${next.kind === 'step' ? ` (${next.step.id}: ${next.step.title})` : ''} | Red-team: R${state.redteam_round}/${state.max_redteam_rounds} (0-streak: ${state.consecutive_zero_rounds}/${state.zero_streak_target})`
+        `Next action: ${next.kind}${
+          next.kind === 'step'
+            ? ` (${next.step.id}: ${next.step.title})`
+            : next.kind === 'convergence_wave'
+              ? ` (Phase ${next.phase} Wave ${next.wave}/4: ${next.waveTitle})`
+              : ''
+        } | Red-team: R${state.redteam_round}/${state.max_redteam_rounds} (0-streak: ${state.consecutive_zero_rounds}/${state.zero_streak_target})`
       )
       return
     }
