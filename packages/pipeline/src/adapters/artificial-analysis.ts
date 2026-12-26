@@ -1,4 +1,4 @@
-import type { CompositeIndexPoint, EntityAlias, PricingPerformancePoint, PrimarySource } from '@ai-research/schema'
+import type { CompositeIndexPoint, EntityAlias, PricingPerformancePointInput, PrimarySource } from '@ai-research/schema'
 import { sanitizeSlug, sha256Hex } from '../http-cache.ts'
 import type { SyncAdapter, SyncContext } from '../index.ts'
 import { loadCanonicalTable } from '../staging.ts'
@@ -482,7 +482,7 @@ export const createArtificialAnalysisAdapter = (options: ArtificialAnalysisAdapt
       })
 
       const composites: CompositeIndexPoint[] = []
-      const pricingPerf: PricingPerformancePoint[] = []
+      const pricingPerf: PricingPerformancePointInput[] = []
       const aliases: EntityAlias[] = []
       const matchedCanonicalIds = new Set<string>()
       const emittedAliasKeys = new Set<string>()

@@ -1,4 +1,4 @@
-import type { EntityAlias, PricingPerformancePoint, PrimarySource } from '@ai-research/schema'
+import type { EntityAlias, PricingPerformancePointInput, PrimarySource } from '@ai-research/schema'
 import { sanitizeSlug } from '../http-cache.ts'
 import type { SyncAdapter, SyncContext } from '../index.ts'
 import { loadCanonicalTable } from '../staging.ts'
@@ -718,7 +718,7 @@ export const createLiteLlmHistoryAdapter = (options: LiteLlmHistoryAdapterOption
       const index = buildCanonicalIndex(tier1Rows, tier2Rows)
 
       const sources: PrimarySource[] = []
-      const pricingPoints: PricingPerformancePoint[] = []
+      const pricingPoints: PricingPerformancePointInput[] = []
       const newAliases: EntityAlias[] = []
       const latestContextByModel = new Map<string, number>()
 

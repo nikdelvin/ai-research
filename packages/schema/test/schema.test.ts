@@ -21,6 +21,7 @@ import {
   OpenAlexFieldStatSchema,
   OrganizationSchema,
   PolicySocialEventSchema,
+  PricingPerformancePointSchema,
   PrimarySourceSchema,
   ProgressBlockerSchema,
   RegimeHypothesisSchema,
@@ -1685,6 +1686,117 @@ describe('@ai-research/schema governance and policy invariants', () => {
     expect(badStatus.success).toBe(false)
     expect(badDirection.success).toBe(false)
     expect(badMechanism.success).toBe(false)
+  })
+
+  test('PricingPerformancePoint supports legacy LLM token rows, GPU cloud rentals, and secondary hardware pricing', () => {
+    const legacyLlm = PricingPerformancePointSchema.safeParse({
+      point_id: 'pt-llm-legacy',
+      model_id: 'openai/gpt-4o',
+      provider_host: 'openrouter',
+      observed_at: '2026-12-24',
+      price_input_per_m_usd: 2.5,
+      price_output_per_m_usd: 10,
+      blended_3to1_usd: 4.375,
+      source_id: 'src-openrouter-api-2026-12-24'
+    })
+    const gpuRental = PricingPerformancePointSchema.safeParse({
+      point_id: 'gpu-vast-ai-h100-sxm5-80gb-on-demand-2026-12-26',
+      pricing_kind: 'gpu_cloud_rental',
+      model_id: null,
+      provider_host: 'vast-ai',
+      observed_at: '2026-12-26',
+      gpu_generation: 'H100',
+      gpu_form_factor: 'SXM5-80GB',
+      gpu_count_per_unit: 1,
+      vram_gb_per_gpu: 80,
+      pricing_tier: 'on_demand',
+      gpu_hourly_usd: 3.12,
+      gpu_hourly_p25_usd: 2.5,
+      gpu_hourly_min_usd: 1.94,
+      gpu_sample_size_n: 7,
+      evidence_tier: 'E1_DISCLOSED_EXACT',
+      pricing_notes: 'Sample verified offer bundle.',
+      source_id: 'src-vast-ai-gpu-spot-2026'
+    })
+    const gpuSecondary = PricingPerformancePointSchema.safeParse({
+      point_id: 'gpu-hashrateindex-h100-hgx-8x-resale-server-2026-04-08',
+      pricing_kind: 'gpu_secondary_hardware',
+      model_id: null,
+      provider_host: 'hashrateindex',
+      observed_at: '2026-04-08',
+      gpu_generation: 'H100',
+      gpu_form_factor: 'HGX-8x-80GB',
+      gpu_count_per_unit: 8,
+      vram_gb_per_gpu: 80,
+      pricing_tier: 'resale_secondary_server',
+      gpu_secondary_price_usd: 165000,
+      hardware_age_months: 30,
+      evidence_tier: 'E4_EMPIRICAL_FORENSIC',
+      pricing_notes: 'Midpoint of $150k-$180k used 8-GPU HGX H100 server band.',
+      source_id: 'src-hashrateindex-used-gpu-2026-04'
+    })
+    const badKind = PricingPerformancePointSchema.safeParse({
+      point_id: 'gpu-bad-kind',
+      pricing_kind: 'invalid_kind',
+      provider_host: 'vast-ai',
+      observed_at: '2026-12-26',
+      source_id: 'src-vast-ai-gpu-spot-2026'
+    })
+    const badGen = PricingPerformancePointSchema.safeParse({
+      point_id: 'gpu-bad-gen',
+      pricing_kind: 'gpu_cloud_rental',
+      provider_host: 'vast-ai',
+      observed_at: '2026-12-26',
+      gpu_generation: 'RTX4090',
+      gpu_hourly_usd: 0.5,
+      source_id: 'src-vast-ai-gpu-spot-2026'
+    })
+    const badTier = PricingPerformancePointSchema.safeParse({
+      point_id: 'gpu-bad-tier',
+      pricing_kind: 'gpu_cloud_rental',
+      provider_host: 'vast-ai',
+      observed_at: '2026-12-26',
+      gpu_generation: 'H100',
+      pricing_tier: 'auction_made_up',
+      gpu_hourly_usd: 2.5,
+      source_id: 'src-vast-ai-gpu-spot-2026'
+    })
+    const badHourly = PricingPerformancePointSchema.safeParse({
+      point_id: 'gpu-bad-hourly',
+      pricing_kind: 'gpu_cloud_rental',
+      provider_host: 'vast-ai',
+      observed_at: '2026-12-26',
+      gpu_generation: 'H100',
+      pricing_tier: 'on_demand',
+      gpu_hourly_usd: 0,
+      source_id: 'src-vast-ai-gpu-spot-2026'
+    })
+    const badSecondary = PricingPerformancePointSchema.safeParse({
+      point_id: 'gpu-bad-secondary',
+      pricing_kind: 'gpu_secondary_hardware',
+      provider_host: 'hashrateindex',
+      observed_at: '2026-04-08',
+      gpu_generation: 'H100',
+      pricing_tier: 'resale_secondary_card',
+      gpu_secondary_price_usd: -5000,
+      source_id: 'src-hashrateindex-used-gpu-2026-04'
+    })
+    expect(legacyLlm.success).toBe(true)
+    if (legacyLlm.success) {
+      expect(legacyLlm.data.pricing_kind).toBe('llm_api_token')
+      expect(legacyLlm.data.gpu_generation).toBeNull()
+      expect(legacyLlm.data.gpu_hourly_usd).toBeNull()
+      expect(legacyLlm.data.gpu_secondary_price_usd).toBeNull()
+      expect(legacyLlm.data.pricing_tier).toBeNull()
+      expect(legacyLlm.data.evidence_tier).toBeNull()
+    }
+    expect(gpuRental.success).toBe(true)
+    expect(gpuSecondary.success).toBe(true)
+    expect(badKind.success).toBe(false)
+    expect(badGen.success).toBe(false)
+    expect(badTier.success).toBe(false)
+    expect(badHourly.success).toBe(false)
+    expect(badSecondary.success).toBe(false)
   })
 
   test('emitJsonSchemas generates valid JSON Schema for every registered dataset table', () => {

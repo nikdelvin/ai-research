@@ -128,7 +128,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(existsSync(dbResult.dbPath)).toBe(true)
       expect(existsSync(dbResult.croissantPath)).toBe(true)
       expect(dbResult.ftsIndexedRows).toBeGreaterThanOrEqual(200)
-      expect(dbResult.viewsWritten.length).toBe(33)
+      expect(dbResult.viewsWritten.length).toBe(34)
       expect(existsSync(join(tmpDist, 'views', 'v_geopolitical_export_controls.json'))).toBe(true)
       expect(existsSync(join(tmpDist, 'views', 'v_supply_chain_disasters.json'))).toBe(true)
       expect(existsSync(join(tmpDist, 'views', 'v_spof_blast_radius.json'))).toBe(true)
@@ -2883,6 +2883,229 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
             e.message.includes('requires non-null sec_accession_number')
         )
       ).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  })
+
+  test('Pass 4d isolates llm_api_token rows and Pass 4z enforces all 7 GPU spot/secondary invariants', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-pass4z-'))
+    try {
+      cpSync(join(REPO_ROOT, 'data'), join(tmp, 'data'), { recursive: true })
+      cpSync(join(REPO_ROOT, 'content'), join(tmp, 'content'), { recursive: true })
+
+      appendFileSync(
+        join(tmp, 'data', 'observations', 'pricing-perf.jsonl'),
+        `${[
+          // Valid GPU rental row (must produce 0 errors)
+          JSON.stringify({
+            point_id: 'gpu-p4z-valid-rental',
+            pricing_kind: 'gpu_cloud_rental',
+            model_id: null,
+            provider_host: 'vast-ai',
+            observed_at: '2026-12-26',
+            gpu_generation: 'H100',
+            gpu_form_factor: 'SXM5-80GB-test-valid',
+            gpu_count_per_unit: 1,
+            vram_gb_per_gpu: 80,
+            pricing_tier: 'on_demand',
+            gpu_hourly_usd: 3.12,
+            gpu_hourly_p25_usd: 2.5,
+            gpu_hourly_min_usd: 1.94,
+            gpu_sample_size_n: 5,
+            evidence_tier: 'E1_DISCLOSED_EXACT',
+            source_id: 'src-epoch-ai-chip-sales-2026-12-26'
+          }),
+          // Pass 4d: llm_api_token missing model_id and leaking GPU fields
+          JSON.stringify({
+            point_id: 'pt-p4d-bad-llm-null-model',
+            pricing_kind: 'llm_api_token',
+            model_id: null,
+            provider_host: 'openrouter',
+            observed_at: '2026-12-26',
+            price_input_per_m_usd: 1.0,
+            price_output_per_m_usd: 3.0,
+            blended_3to1_usd: 1.5,
+            gpu_generation: 'H100',
+            gpu_hourly_usd: 2.5,
+            source_id: 'src-epoch-ai-chip-sales-2026-12-26'
+          }),
+          // Pass 4z #1: GPU row leaking model_id + LLM prices
+          JSON.stringify({
+            point_id: 'gpu-p4z-bad-isolation',
+            pricing_kind: 'gpu_cloud_rental',
+            model_id: 'openai/gpt-4o',
+            provider_host: 'vast-ai',
+            observed_at: '2026-12-26',
+            price_input_per_m_usd: 2.5,
+            gpu_generation: 'H100',
+            gpu_form_factor: 'iso-test',
+            pricing_tier: 'on_demand',
+            gpu_hourly_usd: 3.0,
+            evidence_tier: 'E1_DISCLOSED_EXACT',
+            source_id: 'src-epoch-ai-chip-sales-2026-12-26'
+          }),
+          // Pass 4z #2: Rental carrying secondary price and missing hourly
+          JSON.stringify({
+            point_id: 'gpu-p4z-bad-exclusivity',
+            pricing_kind: 'gpu_cloud_rental',
+            model_id: null,
+            provider_host: 'vast-ai',
+            observed_at: '2026-12-26',
+            gpu_generation: 'H100',
+            gpu_form_factor: 'excl-test',
+            pricing_tier: 'resale_secondary_card',
+            gpu_hourly_usd: null,
+            gpu_secondary_price_usd: 18000,
+            evidence_tier: 'E4_EMPIRICAL_FORENSIC',
+            source_id: 'src-epoch-ai-chip-sales-2026-12-26'
+          }),
+          // Pass 4z #3: Quartile inversion (min > p25 > median)
+          JSON.stringify({
+            point_id: 'gpu-p4z-bad-quartiles',
+            pricing_kind: 'gpu_cloud_rental',
+            model_id: null,
+            provider_host: 'vast-ai',
+            observed_at: '2026-12-26',
+            gpu_generation: 'H100',
+            gpu_form_factor: 'q-test',
+            pricing_tier: 'on_demand',
+            gpu_hourly_usd: 2.0,
+            gpu_hourly_p25_usd: 3.0,
+            gpu_hourly_min_usd: 4.0,
+            evidence_tier: 'E1_DISCLOSED_EXACT',
+            source_id: 'src-epoch-ai-chip-sales-2026-12-26'
+          }),
+          // Pass 4z #4: RunPod $0.50 unavailable-SKU sentinel leak
+          JSON.stringify({
+            point_id: 'gpu-p4z-bad-runpod-sentinel',
+            pricing_kind: 'gpu_cloud_rental',
+            model_id: null,
+            provider_host: 'runpod-community',
+            observed_at: '2026-12-26',
+            gpu_generation: 'MI300X',
+            gpu_form_factor: 'OAM-192GB',
+            pricing_tier: 'community_p2p',
+            gpu_hourly_usd: 0.5,
+            evidence_tier: 'E1_DISCLOSED_EXACT',
+            source_id: 'src-epoch-ai-chip-sales-2026-12-26'
+          }),
+          // Pass 4z #5: Duplicate composite tuple (duplicates valid row)
+          JSON.stringify({
+            point_id: 'gpu-p4z-bad-dup',
+            pricing_kind: 'gpu_cloud_rental',
+            model_id: null,
+            provider_host: 'vast-ai',
+            observed_at: '2026-12-26',
+            gpu_generation: 'H100',
+            gpu_form_factor: 'SXM5-80GB-test-valid',
+            pricing_tier: 'on_demand',
+            gpu_hourly_usd: 3.5,
+            evidence_tier: 'E1_DISCLOSED_EXACT',
+            source_id: 'src-epoch-ai-chip-sales-2026-12-26'
+          }),
+          // Pass 4z #6: Pre-launch B200 date
+          JSON.stringify({
+            point_id: 'gpu-p4z-bad-launch-date',
+            pricing_kind: 'gpu_cloud_rental',
+            model_id: null,
+            provider_host: 'lambda',
+            observed_at: '2024-01-15',
+            gpu_generation: 'B200',
+            gpu_form_factor: 'HGX-8x-180GB',
+            pricing_tier: 'on_demand',
+            gpu_hourly_usd: 7.69,
+            evidence_tier: 'E1_DISCLOSED_EXACT',
+            source_id: 'src-epoch-ai-chip-sales-2026-12-26'
+          }),
+          // Pass 4z #7: Invalid sample size (rejected by Zod positive int)
+          JSON.stringify({
+            point_id: 'gpu-p4z-bad-sample-n',
+            pricing_kind: 'gpu_cloud_rental',
+            model_id: null,
+            provider_host: 'vast-ai',
+            observed_at: '2026-12-26',
+            gpu_generation: 'H100',
+            gpu_form_factor: 'n-test',
+            pricing_tier: 'on_demand',
+            gpu_hourly_usd: 3.0,
+            gpu_sample_size_n: 0,
+            evidence_tier: 'E1_DISCLOSED_EXACT',
+            source_id: 'src-epoch-ai-chip-sales-2026-12-26'
+          })
+        ].join('\n')}\n`
+      )
+
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(rep.errors.some((e) => e.location.includes('gpu-p4z-valid-rental'))).toBe(false)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.location.includes('pt-p4d-bad-llm-null-model') &&
+            e.message.includes('pricing_kind="llm_api_token" requires non-null model_id')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.location.includes('pt-p4d-bad-llm-null-model') &&
+            e.message.includes('must keep gpu_generation, gpu_hourly_usd, and gpu_secondary_price_usd null')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.location.includes('gpu-p4z-bad-isolation') &&
+            e.message.includes('must keep model_id and all LLM token price fields null')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.location.includes('gpu-p4z-bad-exclusivity') &&
+            e.message.includes('gpu_cloud_rental requires gpu_hourly_usd in (0, 100]')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.location.includes('gpu-p4z-bad-exclusivity') &&
+            e.message.includes('must keep gpu_secondary_price_usd null')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.location.includes('gpu-p4z-bad-quartiles') &&
+            e.message.includes('gpu_hourly_p25_usd (3) exceeds gpu_hourly_usd (2)')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.location.includes('gpu-p4z-bad-quartiles') &&
+            e.message.includes('gpu_hourly_min_usd (4) exceeds upper bound (3)')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) => e.location.includes('gpu-p4z-bad-runpod-sentinel') && e.message.includes('RunPod sentinel guard')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) => e.location.includes('gpu-p4z-bad-dup') && e.message.includes('duplicate GPU pricing_perf tuple')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.location.includes('gpu-p4z-bad-launch-date') &&
+            e.message.includes('precedes B200 commercial-launch floor (2024-09-01)')
+        )
+      ).toBe(true)
+      expect(rep.errors.some((e) => e.pass === 'schema' && e.message.includes('gpu_sample_size_n'))).toBe(true)
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }

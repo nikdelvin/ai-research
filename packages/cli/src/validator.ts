@@ -564,10 +564,34 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     }
   }
 
-  // Pass 4d: Pricing 3:1 blended formula, cached-input sanity, and temporal model guard
+  // Pass 4d: Pricing 3:1 blended formula, cached-input sanity, LLM isolation, and temporal model guard
   for (const row of parsed.pricing_perf) {
+    const pricingKind = typeof row.pricing_kind === 'string' ? row.pricing_kind : 'llm_api_token'
+    if (pricingKind !== 'llm_api_token') continue
     const pointId = String(row.point_id ?? '?')
     const loc = `${loaded.pricing_perf.filePath}#${pointId}`
+    const modelId = typeof row.model_id === 'string' && row.model_id.length > 0 ? row.model_id : null
+    if (modelId === null) {
+      errors.push({
+        pass: 'policy',
+        table: 'pricing_perf',
+        location: loc,
+        message: 'pricing_kind="llm_api_token" requires non-null model_id'
+      })
+    }
+    if (
+      (row.gpu_generation !== null && row.gpu_generation !== undefined) ||
+      (row.gpu_hourly_usd !== null && row.gpu_hourly_usd !== undefined) ||
+      (row.gpu_secondary_price_usd !== null && row.gpu_secondary_price_usd !== undefined)
+    ) {
+      errors.push({
+        pass: 'policy',
+        table: 'pricing_perf',
+        location: loc,
+        message:
+          'pricing_kind="llm_api_token" must keep gpu_generation, gpu_hourly_usd, and gpu_secondary_price_usd null'
+      })
+    }
     const isSentinel = row.is_dynamic_sentinel === true
     const inUsd = typeof row.price_input_per_m_usd === 'number' ? row.price_input_per_m_usd : null
     const outUsd = typeof row.price_output_per_m_usd === 'number' ? row.price_output_per_m_usd : null
@@ -596,9 +620,8 @@ export const validateDataset = (rootDir: string): ValidationReport => {
       }
     }
 
-    const modelId = typeof row.model_id === 'string' ? row.model_id : ''
     const observedAt = typeof row.observed_at === 'string' ? row.observed_at : null
-    const modelRelease = modelReleaseById.get(modelId)
+    const modelRelease = modelId ? modelReleaseById.get(modelId) : undefined
     if (observedAt && modelRelease) {
       const deltaModel = diffDaysIso(observedAt, modelRelease)
       if (deltaModel < -90) {
@@ -2556,6 +2579,192 @@ export const validateDataset = (rootDir: string): ValidationReport => {
             'evidence_tier="E1_DISCLOSED_EXACT" linked to SEC EDGAR filing requires non-null sec_accession_number'
         })
       }
+    }
+  }
+
+  // Pass 4z: GPU spot-rental & secondary-hardware invariants (mutual isolation, bounds, quartiles, RunPod sentinel, uniqueness, launch dates)
+  const GPU_RENTAL_TIERS = new Set([
+    'on_demand',
+    'spot_interruptible',
+    'community_p2p',
+    'reserved_1y',
+    'reserved_cluster',
+    'market_index_blended',
+    'market_index_neocloud'
+  ])
+  const GPU_SECONDARY_TIERS = new Set(['resale_secondary_card', 'resale_secondary_server', 'msrp_new_chip'])
+  const GPU_LAUNCH_FLOORS: Readonly<Record<string, string>> = {
+    A100: '2020-05-01',
+    H100: '2022-09-01',
+    GH200: '2023-08-01',
+    MI300X: '2023-12-01',
+    H200: '2024-01-01',
+    B200: '2024-09-01',
+    GB200: '2024-09-01',
+    B300: '2025-03-01',
+    GB300: '2025-03-01'
+  }
+  const seenGpuKey = new Map<string, string>()
+  for (let i = 0; i < parsed.pricing_perf.length; i += 1) {
+    const row = parsed.pricing_perf[i]
+    if (!row) continue
+    const pricingKind = typeof row.pricing_kind === 'string' ? row.pricing_kind : 'llm_api_token'
+    if (pricingKind === 'llm_api_token') continue
+    const pointId = String(row.point_id ?? i)
+    const loc = `${loaded.pricing_perf.filePath}#${pointId}`
+    const providerHost = typeof row.provider_host === 'string' ? row.provider_host : ''
+    const observedAt = typeof row.observed_at === 'string' ? row.observed_at : ''
+    const gpuGen = typeof row.gpu_generation === 'string' ? row.gpu_generation : null
+    const gpuForm = typeof row.gpu_form_factor === 'string' ? row.gpu_form_factor : ''
+    const pricingTier = typeof row.pricing_tier === 'string' ? row.pricing_tier : null
+    const evidenceTier = typeof row.evidence_tier === 'string' ? row.evidence_tier : null
+    const hourlyUsd = typeof row.gpu_hourly_usd === 'number' ? row.gpu_hourly_usd : null
+    const p25Usd = typeof row.gpu_hourly_p25_usd === 'number' ? row.gpu_hourly_p25_usd : null
+    const minUsd = typeof row.gpu_hourly_min_usd === 'number' ? row.gpu_hourly_min_usd : null
+    const secondaryUsd = typeof row.gpu_secondary_price_usd === 'number' ? row.gpu_secondary_price_usd : null
+    const sampleN = typeof row.gpu_sample_size_n === 'number' ? row.gpu_sample_size_n : null
+
+    // 1. Mutual isolation from LLM token fields + required metadata
+    if (
+      (row.model_id !== null && row.model_id !== undefined) ||
+      (row.price_input_per_m_usd !== null && row.price_input_per_m_usd !== undefined) ||
+      (row.price_output_per_m_usd !== null && row.price_output_per_m_usd !== undefined) ||
+      (row.price_cached_input_per_m_usd !== null && row.price_cached_input_per_m_usd !== undefined) ||
+      (row.blended_3to1_usd !== null && row.blended_3to1_usd !== undefined)
+    ) {
+      errors.push({
+        pass: 'policy',
+        table: 'pricing_perf',
+        location: loc,
+        message: `pricing_kind="${pricingKind}" must keep model_id and all LLM token price fields null`
+      })
+    }
+    if (!gpuGen || !pricingTier || !evidenceTier) {
+      errors.push({
+        pass: 'policy',
+        table: 'pricing_perf',
+        location: loc,
+        message: `pricing_kind="${pricingKind}" requires non-null gpu_generation, pricing_tier, and evidence_tier`
+      })
+    }
+
+    // 2. Rental vs. secondary-hardware mutual exclusivity & bounds
+    if (pricingKind === 'gpu_cloud_rental') {
+      if (hourlyUsd === null || hourlyUsd <= 0 || hourlyUsd > 100) {
+        errors.push({
+          pass: 'policy',
+          table: 'pricing_perf',
+          location: loc,
+          message: `gpu_cloud_rental requires gpu_hourly_usd in (0, 100]; got ${String(hourlyUsd)}`
+        })
+      }
+      if (secondaryUsd !== null) {
+        errors.push({
+          pass: 'policy',
+          table: 'pricing_perf',
+          location: loc,
+          message: `gpu_cloud_rental must keep gpu_secondary_price_usd null; got ${secondaryUsd}`
+        })
+      }
+      if (pricingTier && !GPU_RENTAL_TIERS.has(pricingTier)) {
+        errors.push({
+          pass: 'policy',
+          table: 'pricing_perf',
+          location: loc,
+          message: `gpu_cloud_rental invalid pricing_tier "${pricingTier}"`
+        })
+      }
+    } else if (pricingKind === 'gpu_secondary_hardware') {
+      if (secondaryUsd === null || secondaryUsd < 500 || secondaryUsd > 250_000) {
+        errors.push({
+          pass: 'policy',
+          table: 'pricing_perf',
+          location: loc,
+          message: `gpu_secondary_hardware requires gpu_secondary_price_usd in [500, 250000]; got ${String(secondaryUsd)}`
+        })
+      }
+      if (hourlyUsd !== null) {
+        errors.push({
+          pass: 'policy',
+          table: 'pricing_perf',
+          location: loc,
+          message: `gpu_secondary_hardware must keep gpu_hourly_usd null; got ${hourlyUsd}`
+        })
+      }
+      if (pricingTier && !GPU_SECONDARY_TIERS.has(pricingTier)) {
+        errors.push({
+          pass: 'policy',
+          table: 'pricing_perf',
+          location: loc,
+          message: `gpu_secondary_hardware invalid pricing_tier "${pricingTier}"`
+        })
+      }
+    }
+
+    // 3. Quartile / floor ordering
+    if (p25Usd !== null && hourlyUsd !== null && p25Usd > hourlyUsd + 0.001) {
+      errors.push({
+        pass: 'policy',
+        table: 'pricing_perf',
+        location: loc,
+        message: `gpu_hourly_p25_usd (${p25Usd}) exceeds gpu_hourly_usd (${hourlyUsd})`
+      })
+    }
+    if (minUsd !== null) {
+      const upper = p25Usd ?? hourlyUsd
+      if (upper !== null && minUsd > upper + 0.001) {
+        errors.push({
+          pass: 'policy',
+          table: 'pricing_perf',
+          location: loc,
+          message: `gpu_hourly_min_usd (${minUsd}) exceeds upper bound (${upper})`
+        })
+      }
+    }
+
+    // 4. RunPod sentinel floor (blocks leaked $0.50 unavailable-SKU placeholders)
+    if (providerHost.startsWith('runpod') && hourlyUsd !== null && hourlyUsd < 0.75) {
+      errors.push({
+        pass: 'policy',
+        table: 'pricing_perf',
+        location: loc,
+        message: `RunPod sentinel guard: provider_host="${providerHost}" gpu_hourly_usd (${hourlyUsd}) < $0.75`
+      })
+    }
+
+    // 5. Composite uniqueness
+    const gpuKey = `${pricingKind}|${providerHost}|${gpuGen ?? ''}|${gpuForm}|${pricingTier ?? ''}|${observedAt}`
+    const prevPoint = seenGpuKey.get(gpuKey)
+    if (prevPoint !== undefined) {
+      errors.push({
+        pass: 'policy',
+        table: 'pricing_perf',
+        location: loc,
+        message: `duplicate GPU pricing_perf tuple (${gpuKey}) already emitted by "${prevPoint}"`
+      })
+    } else {
+      seenGpuKey.set(gpuKey, pointId)
+    }
+
+    // 6. Architecture commercial-launch temporal guard
+    const launchFloor = gpuGen ? GPU_LAUNCH_FLOORS[gpuGen] : undefined
+    if (launchFloor && observedAt.length > 0 && observedAt < launchFloor) {
+      errors.push({
+        pass: 'policy',
+        table: 'pricing_perf',
+        location: loc,
+        message: `observed_at (${observedAt}) precedes ${gpuGen} commercial-launch floor (${launchFloor})`
+      })
+    }
+
+    // 7. Sample size floor
+    if (sampleN !== null && sampleN < 1) {
+      errors.push({
+        pass: 'policy',
+        table: 'pricing_perf',
+        location: loc,
+        message: `gpu_sample_size_n (${sampleN}) must be >= 1`
+      })
     }
   }
 

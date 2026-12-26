@@ -1517,3 +1517,48 @@
   founded_year: 1895
   official_urls:
     - "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-20333"
+
+- id: vast-ai
+  name: "Vast.ai, Inc."
+  org_type: hyperscaler
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2018
+  official_urls:
+    - "https://vast.ai"
+
+- id: runpod
+  name: "RunPod, Inc."
+  org_type: hyperscaler
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2022
+  official_urls:
+    - "https://www.runpod.io"
+
+- id: lambda
+  name: "Lambda, Inc."
+  org_type: hyperscaler
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2012
+  official_urls:
+    - "https://lambda.ai"
+
+- id: sf-compute
+  name: "San Francisco Compute Company"
+  org_type: hyperscaler
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2023
+  official_urls:
+    - "https://sfcompute.com"
+
+- id: silicon-data
+  name: "Silicon Data, Inc."
+  org_type: data_provider
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2024
+  official_urls:
+    - "https://www.silicondata.com"

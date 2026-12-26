@@ -3,6 +3,7 @@ import {
   ConfidenceSchema,
   CountryOrGlobalSchema,
   EvalSourceTypeSchema,
+  EvidenceTierSchema,
   IsoDateSchema,
   IsoTimestampSchema,
   isPermissiveSnapshotLicense,
@@ -202,16 +203,47 @@ export const EvalObservationSchema = z
 
 export const PricingPerformancePointSchema = z.object({
   point_id: SlugIdSchema,
-  model_id: NamespacedIdSchema,
+  pricing_kind: z.enum(['llm_api_token', 'gpu_cloud_rental', 'gpu_secondary_hardware']).default('llm_api_token'),
+  model_id: NamespacedIdSchema.nullable().default(null),
   provider_host: z.string().min(1),
   observed_at: IsoDateSchema,
-  price_input_per_m_usd: z.number().nonnegative().nullable(),
-  price_output_per_m_usd: z.number().nonnegative().nullable(),
+  price_input_per_m_usd: z.number().nonnegative().nullable().default(null),
+  price_output_per_m_usd: z.number().nonnegative().nullable().default(null),
   price_cached_input_per_m_usd: z.number().nonnegative().nullable().default(null),
   blended_3to1_usd: z.number().nonnegative().nullable().default(null),
   throughput_tok_s: z.number().positive().nullable().default(null),
   ttft_ms: z.number().nonnegative().nullable().default(null),
   is_dynamic_sentinel: z.boolean().default(false),
+  gpu_generation: z
+    .enum(['A100', 'H100', 'H200', 'GH200', 'B200', 'GB200', 'B300', 'GB300', 'MI300X'])
+    .nullable()
+    .default(null),
+  gpu_form_factor: z.string().min(1).nullable().default(null),
+  gpu_count_per_unit: z.number().int().positive().nullable().default(null),
+  vram_gb_per_gpu: z.number().int().positive().nullable().default(null),
+  pricing_tier: z
+    .enum([
+      'on_demand',
+      'spot_interruptible',
+      'community_p2p',
+      'reserved_1y',
+      'reserved_cluster',
+      'market_index_blended',
+      'market_index_neocloud',
+      'resale_secondary_card',
+      'resale_secondary_server',
+      'msrp_new_chip'
+    ])
+    .nullable()
+    .default(null),
+  gpu_hourly_usd: z.number().positive().nullable().default(null),
+  gpu_hourly_p25_usd: z.number().positive().nullable().default(null),
+  gpu_hourly_min_usd: z.number().positive().nullable().default(null),
+  gpu_sample_size_n: z.number().int().positive().nullable().default(null),
+  gpu_secondary_price_usd: z.number().positive().nullable().default(null),
+  hardware_age_months: z.number().int().nonnegative().nullable().default(null),
+  evidence_tier: EvidenceTierSchema.nullable().default(null),
+  pricing_notes: z.string().min(1).nullable().default(null),
   source_id: SlugIdSchema
 })
 
@@ -358,6 +390,7 @@ export type EntityAlias = z.infer<typeof EntityAliasSchema>
 export type EvalBenchmark = z.infer<typeof EvalBenchmarkSchema>
 export type EvalObservation = z.infer<typeof EvalObservationSchema>
 export type PricingPerformancePoint = z.infer<typeof PricingPerformancePointSchema>
+export type PricingPerformancePointInput = z.input<typeof PricingPerformancePointSchema>
 export type TrainingComputeRecord = z.infer<typeof TrainingComputeRecordSchema>
 export type CompositeIndexPoint = z.infer<typeof CompositeIndexPointSchema>
 export type RealWorldImpactStudy = z.infer<typeof RealWorldImpactStudySchema>

@@ -1,4 +1,4 @@
-import type { EntityAlias, ModelRelease, PricingPerformancePoint, PrimarySource } from '@ai-research/schema'
+import type { EntityAlias, ModelRelease, PricingPerformancePointInput, PrimarySource } from '@ai-research/schema'
 import { sanitizeSlug } from '../http-cache.ts'
 import type { SyncAdapter, SyncContext } from '../index.ts'
 import { loadCanonicalTable } from '../staging.ts'
@@ -308,7 +308,7 @@ export const createOpenRouterAdapter = (urls: OpenRouterAdapterUrls = {}): SyncA
 
       const modelsTier2Stage: Record<string, unknown>[] = []
       const newAliases: EntityAlias[] = []
-      const pricingPoints: PricingPerformancePoint[] = []
+      const pricingPoints: PricingPerformancePointInput[] = []
 
       const usedModelIds = new Set<string>(allCanonicalIds)
       const emittedTier2Ids = new Set<string>()

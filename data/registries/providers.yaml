@@ -469,6 +469,18 @@
   refresh_cadence: monthly
   caveats: "145+ years of monthly S&P 500 real prices, earnings, GS10, CAPE, TR CAPE, and Excess CAPE Yield (1881–2026). Always follow the dynamically versioned GoDaddy blob UUID link on shillerdata.com (legacy bare ie_data.xls stops at 2024.09). Pure-TS OLE2/BIFF8 parser rounds YYYY.MM dates safely (.10=Oct), reads formula cached float64 results, uses col 16 for ECY (not col 18 bond returns), and keeps lagging trailing real earnings null. Paired in equity-cycles with SEC VOO NPORT-P / SSGA SPY (r>=6, issuer-merged vs. security top-10) and Yahoo v8/finance/chart (metadata_only; forward_pe honestly null)."
 
+- id: gpu-spot-prices
+  name: "Live GPU Spot-Rental, Neocloud, Market Index & Secondary Hardware Resale Feeds"
+  tier: A3
+  ring: "2"
+  auth_mode: none
+  format: "JSON API / GraphQL / HTML"
+  license_spdx: "Public-Metadata"
+  endpoint_or_url: "https://console.vast.ai/api/v0/bundles/"
+  canonical_targets: ["pricing_perf", "sources"]
+  refresh_cadence: daily
+  caveats: "Zero-auth multi-provider aggregator combining Vast.ai REST (per-GPU offer stats via num_gpus divisor), RunPod GraphQL POST (strictly gating secureCloud/communityCloud === true and >= $0.75/hr to filter $0.50 unavailable-SKU sentinels on MI300X/H200 NVL), CoreWeave node pricing (4/8/1 GPU divisor), Lambda on-demand & reserved 1-Click clusters, Nebius on-demand & dynamic preemptible floors, Silicon Data IOSCO-examined 30-day RSC daily indices + Neocloud FAQ readings, SF Compute public realized-discount blog (never bypassing auth-gated /pricing or /markets), AWS June 2025 EC2 price-cut disclosure + Vantage live post-cut rates, Epoch AI chip MSRP baselines, and E2/E4 secondary resale bands (zero eBay CAPTCHA scraping)."
+
 # Tier A4 — Open Long-Durée Historical, Geopolitical, Demographic, and Metascience Providers (Ring 3)
 - id: jst-macrohistory
   name: "Jordà-Schularick-Taylor Macrohistory Database"

@@ -15,6 +15,7 @@ import { epochModelsAdapter } from './adapters/epoch-models.ts'
 import { equityCyclesAdapter } from './adapters/equity-cycles.ts'
 import { evalevalEeeAdapter } from './adapters/evaleval-eee.ts'
 import { frontierSuitesAdapter } from './adapters/frontier-suites.ts'
+import { gpuSpotPricesAdapter } from './adapters/gpu-spot-prices.ts'
 import { hfCardsAdapter } from './adapters/hf-cards.ts'
 import { hfOpenLlmAdapter } from './adapters/hf-open-llm.ts'
 import { litellmHistoryAdapter } from './adapters/litellm-history.ts'
@@ -156,7 +157,8 @@ export const ADAPTER_REGISTRY: readonly SyncAdapter[] = [
   epochDatacentersAdapter,
   epochChipsalesAdapter,
   secEdgarAdapter,
-  equityCyclesAdapter
+  equityCyclesAdapter,
+  gpuSpotPricesAdapter
 ]
 
 export const getAdapterById = (id: string): SyncAdapter | undefined => ADAPTER_REGISTRY.find((a) => a.id === id)
@@ -300,6 +302,7 @@ export * from './adapters/epoch-models.ts'
 export * from './adapters/equity-cycles.ts'
 export * from './adapters/evaleval-eee.ts'
 export * from './adapters/frontier-suites.ts'
+export * from './adapters/gpu-spot-prices.ts'
 export * from './adapters/hf-cards.ts'
 export * from './adapters/hf-discovery.ts'
 export * from './adapters/hf-open-llm.ts'

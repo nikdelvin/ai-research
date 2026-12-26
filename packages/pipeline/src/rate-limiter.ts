@@ -40,7 +40,15 @@ export const DEFAULT_PROVIDER_LIMITS: Readonly<Record<string, ProviderRateLimit>
   'shiller-cape': { minIntervalMs: 300, maxConcurrent: 1 },
   'fred-bls': { minIntervalMs: 250, maxConcurrent: 2 },
   'yahoo-finance': { minIntervalMs: 300, maxConcurrent: 2 },
-  'ssga-spy': { minIntervalMs: 300, maxConcurrent: 1 }
+  'ssga-spy': { minIntervalMs: 300, maxConcurrent: 1 },
+  'gpu-spot-prices': { minIntervalMs: 350, maxConcurrent: 2 },
+  'vast-ai': { minIntervalMs: 350, maxConcurrent: 2 },
+  runpod: { minIntervalMs: 350, maxConcurrent: 2 },
+  coreweave: { minIntervalMs: 400, maxConcurrent: 1 },
+  lambda: { minIntervalMs: 400, maxConcurrent: 1 },
+  nebius: { minIntervalMs: 400, maxConcurrent: 1 },
+  'silicon-data': { minIntervalMs: 350, maxConcurrent: 2 },
+  'sf-compute': { minIntervalMs: 400, maxConcurrent: 1 }
 }
 
 const createAbortError = (signal: AbortSignal): Error => {

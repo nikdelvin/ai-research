@@ -366,6 +366,7 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
           MAX(CASE WHEN source_id LIKE 'src-models-dev-%' THEN 1 ELSE 0 END) AS has_md_price,
           MAX(CASE WHEN source_id LIKE 'src-litellm-%' THEN 1 ELSE 0 END) AS has_litellm_price
         FROM pricing_perf
+        WHERE pricing_kind = 'llm_api_token' AND model_id IS NOT NULL
         GROUP BY model_id
       ),
       compute_agg AS (
@@ -1575,6 +1576,77 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
         d.deal_type ASC,
         d.principal_or_commitment_usd_b DESC,
         d.deal_id ASC
+    `
+  },
+  {
+    name: 'v_gpu_spot_depreciation',
+    sql: `
+      CREATE VIEW v_gpu_spot_depreciation AS
+      WITH gen_map(gpu_gen, chip_gen, vendor_org_id) AS (
+        VALUES
+          ('A100', 'A100', 'nvidia'),
+          ('H100', 'H100/H200', 'nvidia'),
+          ('H200', 'H100/H200', 'nvidia'),
+          ('GH200', 'H100/H200', 'nvidia'),
+          ('B200', 'B200', 'nvidia'),
+          ('GB200', 'B200', 'nvidia'),
+          ('B300', 'B300', 'nvidia'),
+          ('GB300', 'B300', 'nvidia'),
+          ('MI300X', 'Instinct MI300X', 'amd')
+      ),
+      chip_specs AS (
+        SELECT
+          gm.gpu_gen,
+          MAX(c.chip_cost_usd) AS chip_cost_usd,
+          MAX(c.chip_tdp_watts) AS chip_tdp_watts,
+          ROUND(AVG(c.unit_h100e), 4) AS unit_h100e
+        FROM gen_map gm
+        JOIN chip_supply c
+          ON c.vendor_org_id = gm.vendor_org_id
+         AND c.chip_generation = gm.chip_gen
+        GROUP BY gm.gpu_gen
+      )
+      SELECT
+        p.point_id,
+        p.pricing_kind,
+        p.provider_host,
+        p.observed_at,
+        p.gpu_generation,
+        p.gpu_form_factor,
+        p.gpu_count_per_unit,
+        p.vram_gb_per_gpu,
+        p.pricing_tier,
+        p.gpu_hourly_usd,
+        p.gpu_hourly_p25_usd,
+        p.gpu_hourly_min_usd,
+        p.gpu_sample_size_n,
+        p.gpu_secondary_price_usd,
+        p.hardware_age_months,
+        p.evidence_tier,
+        cs.chip_cost_usd,
+        cs.chip_tdp_watts,
+        cs.unit_h100e,
+        CASE
+          WHEN p.gpu_hourly_usd IS NOT NULL AND cs.unit_h100e > 0
+          THEN ROUND(p.gpu_hourly_usd / cs.unit_h100e, 4)
+        END AS usd_per_h100e_hr,
+        CASE
+          WHEN p.gpu_hourly_usd IS NOT NULL
+          THEN ROUND(p.gpu_hourly_usd * 8760 * 0.70, 0)
+        END AS implied_annual_gross_usd_70pct,
+        CASE
+          WHEN p.gpu_hourly_usd > 0 AND cs.chip_cost_usd > 0
+          THEN ROUND((cs.chip_cost_usd * 1.40) / (p.gpu_hourly_usd * 8760 * 0.70), 2)
+        END AS gross_simple_payback_yr_1p4x_capex,
+        p.pricing_notes,
+        p.source_id,
+        ps.title AS source_title,
+        ps.canonical_url AS source_url
+      FROM pricing_perf p
+      JOIN sources ps ON ps.source_id = p.source_id
+      LEFT JOIN chip_specs cs ON cs.gpu_gen = p.gpu_generation
+      WHERE p.pricing_kind IN ('gpu_cloud_rental', 'gpu_secondary_hardware')
+      ORDER BY p.pricing_kind ASC, p.gpu_generation ASC, p.observed_at DESC, p.provider_host ASC, p.pricing_tier ASC
     `
   }
 ]
