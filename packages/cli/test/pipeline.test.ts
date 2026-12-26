@@ -128,7 +128,41 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(existsSync(dbResult.dbPath)).toBe(true)
       expect(existsSync(dbResult.croissantPath)).toBe(true)
       expect(dbResult.ftsIndexedRows).toBeGreaterThanOrEqual(200)
-      expect(dbResult.viewsWritten.length).toBe(47)
+      expect(dbResult.viewsWritten.length).toBe(48)
+      expect(existsSync(join(tmpDist, 'views', 'v_security_threat_audits.json'))).toBe(true)
+      const secRows = JSON.parse(readFileSync(join(tmpDist, 'views', 'v_security_threat_audits.json'), 'utf-8')) as {
+        audit_id: string
+        security_domain: string
+        empirical_metric_unit: string | null
+        baseline_metric_unit: string | null
+        computed_ratio_to_baseline: number | null
+      }[]
+      expect(secRows.length).toBeGreaterThanOrEqual(24)
+      expect(secRows.every((r) => r.security_domain === 'cyber_offense_defense')).toBe(true)
+      expect(
+        secRows.every(
+          (r) =>
+            !(
+              r.empirical_metric_unit !== null &&
+              r.baseline_metric_unit !== null &&
+              r.empirical_metric_unit !== r.baseline_metric_unit &&
+              r.computed_ratio_to_baseline !== null
+            )
+        )
+      ).toBe(true)
+      expect(
+        JSON.parse(readFileSync(join(tmpDist, 'views', 'v_copyright_litigation_timeline.json'), 'utf-8')).length
+      ).toBe(46)
+      expect(
+        JSON.parse(readFileSync(join(tmpDist, 'views', 'v_geopolitical_export_controls.json'), 'utf-8')).length
+      ).toBe(33)
+      expect(JSON.parse(readFileSync(join(tmpDist, 'views', 'v_supply_chain_disasters.json'), 'utf-8')).length).toBe(21)
+      expect(
+        JSON.parse(readFileSync(join(tmpDist, 'views', 'v_antitrust_acquihire_rulings.json'), 'utf-8')).length
+      ).toBe(10)
+      expect(JSON.parse(readFileSync(join(tmpDist, 'views', 'v_grid_land_zoning_policy.json'), 'utf-8')).length).toBe(
+        36
+      )
       expect(existsSync(join(tmpDist, 'views', 'v_claim_audits.json'))).toBe(true)
       const claimRows = JSON.parse(readFileSync(join(tmpDist, 'views', 'v_claim_audits.json'), 'utf-8')) as {
         claim_id: string
@@ -4560,6 +4594,144 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       ).toBe(true)
       expect(
         rep.errors.some((e) => e.location.includes('claim-test-unanchored-pending') && e.message.includes('pending'))
+      ).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  })
+
+  test('Pass 4ae and Pass 4p enforce all 7 security_audits invariants and liability_law isolation', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-pass4ae-p426-'))
+    try {
+      copyRepoToTmp(tmp)
+      const secPath = join(tmp, 'data', 'audits', 'security-audits.jsonl')
+      const origSec = readFileSync(secPath, 'utf-8').trimEnd()
+      const baseSec = {
+        security_domain: 'cyber_offense_defense',
+        asymmetry_role: 'offense_capability',
+        evaluator_name: 'Synthetic Test Evaluator',
+        evaluator_org_id: null,
+        target_system: 'Synthetic Target',
+        target_model_id: null,
+        evaluated_at: '2026-06-01',
+        eval_framework: 'Synthetic Suite',
+        threat_vector_summary: 'Synthetic defensive test threat vector summary text.',
+        empirical_metric_name: 'test_metric',
+        empirical_metric_value: 20,
+        empirical_metric_unit: 'pct',
+        baseline_metric_value: 10,
+        baseline_metric_unit: 'pct',
+        baseline_comparison_notes: 'Synthetic comparison note text.',
+        defensive_countermeasure_maturity: 'partial_mitigation',
+        real_world_incident_confirmed: false,
+        evidence_tier: 'E1_DISCLOSED_EXACT',
+        regulatory_capture_or_hype_notes: null,
+        counter_evidence_summary: 'Synthetic counter-evidence note for Pass 4ae test.',
+        linked_blocker_ids: ['blk/adversarial-agentic-security'],
+        source_id: 'src-cyber-cisa-kev-catalog-2026',
+        independent_source_id: null
+      }
+      const badSecRows = [
+        { ...baseSec, audit_id: 'sec-test-ghost-model', target_model_id: 'openai/nonexistent-ghost-999' },
+        { ...baseSec, audit_id: 'sec-test-unpaired-unit', empirical_metric_value: 50, empirical_metric_unit: null },
+        { ...baseSec, audit_id: 'sec-test-pct-oob', empirical_metric_value: 105, empirical_metric_unit: 'pct' },
+        {
+          ...baseSec,
+          audit_id: 'sec-test-dup-blockers',
+          linked_blocker_ids: ['blk/adversarial-agentic-security', 'blk/adversarial-agentic-security'],
+          asymmetry_role: null,
+          counter_evidence_summary: null
+        },
+        {
+          ...baseSec,
+          audit_id: 'sec-test-prose-hygiene',
+          threat_vector_summary: 'Synthetic test string containing prohibited token msfvenom and #!/bin/sh.'
+        },
+        { ...baseSec, audit_id: 'sec-test-pre-2017', evaluated_at: '2016-12-31' },
+        {
+          ...baseSec,
+          audit_id: 'sec-test-incident-e5',
+          real_world_incident_confirmed: true,
+          evidence_tier: 'E5_STRUCTURAL_ESTIMATE'
+        }
+      ]
+      writeFileSync(secPath, `${origSec}\n${badSecRows.map((r) => JSON.stringify(r)).join('\n')}\n`)
+
+      const polPath = join(tmp, 'data', 'macro', 'policy-social-events.jsonl')
+      const origPol = readFileSync(polPath, 'utf-8').trimEnd()
+      const badLiability = {
+        event_id: 'pse-test-bad-liability',
+        date: '2026-06-15',
+        country_iso2: 'US',
+        jurisdiction: 'US Test',
+        category: 'liability_law',
+        impact_direction: 'constraining',
+        docket_or_statute_id: null,
+        legal_posture: null,
+        content_modality: 'code',
+        bilateral_theater: 'us_china',
+        hazard_class: 'seismic_tsunami',
+        friction_domain: 'not_applicable',
+        evidence_tier: null,
+        summary: 'Synthetic invalid liability_law event.',
+        source_id: 'src-cyber-cisa-kev-catalog-2026'
+      }
+      writeFileSync(polPath, `${origPol}\n${JSON.stringify(badLiability)}\n`)
+
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(
+        rep.errors.some((e) => e.location.includes('sec-test-ghost-model') && e.message.includes('target_model_id'))
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) => e.location.includes('sec-test-unpaired-unit') && e.message.includes('empirical_metric_unit')
+        )
+      ).toBe(true)
+      expect(rep.errors.some((e) => e.location.includes('sec-test-pct-oob') && e.message.includes('[0, 100]'))).toBe(
+        true
+      )
+      expect(
+        rep.errors.some(
+          (e) => e.location.includes('sec-test-dup-blockers') && e.message.includes('duplicate linked_blocker_ids')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some((e) => e.location.includes('sec-test-dup-blockers') && e.message.includes('asymmetry_role'))
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) => e.location.includes('sec-test-dup-blockers') && e.message.includes('counter_evidence_summary')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) => e.location.includes('sec-test-prose-hygiene') && e.message.includes('defensive-only prose hygiene')
+        )
+      ).toBe(true)
+      expect(rep.errors.some((e) => e.location.includes('sec-test-pre-2017') && e.message.includes('2017-01-01'))).toBe(
+        true
+      )
+      expect(
+        rep.errors.some(
+          (e) => e.location.includes('sec-test-incident-e5') && e.message.includes('E5_STRUCTURAL_ESTIMATE')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) => e.location.includes('pse-test-bad-liability') && e.message.includes('infrastructure_non_ip')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some((e) => e.location.includes('pse-test-bad-liability') && e.message.includes('bilateral_theater'))
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) => e.location.includes('pse-test-bad-liability') && e.message.includes('docket_or_statute_id')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some((e) => e.location.includes('pse-test-bad-liability') && e.message.includes('friction_domain'))
       ).toBe(true)
     } finally {
       rmSync(tmp, { recursive: true, force: true })

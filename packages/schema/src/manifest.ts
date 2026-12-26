@@ -867,11 +867,20 @@ export const DATASET_MANIFEST: readonly DatasetEntrySpec[] = [
     schema: SecurityThreatAuditSchema,
     fks: [
       { field: 'evaluator_org_id', targetTable: 'orgs', nullable: true },
-      { field: 'source_id', targetTable: 'sources' }
+      { field: 'source_id', targetTable: 'sources' },
+      { field: 'linked_blocker_ids', targetTable: 'blockers', isArray: true },
+      { field: 'independent_source_id', targetTable: 'sources', nullable: true }
     ],
     searchFields: {
       title: 'target_system',
-      body: ['security_domain', 'eval_framework', 'threat_vector_summary', 'baseline_comparison_notes']
+      body: [
+        'security_domain',
+        'asymmetry_role',
+        'eval_framework',
+        'threat_vector_summary',
+        'baseline_comparison_notes',
+        'counter_evidence_summary'
+      ]
     }
   },
   {

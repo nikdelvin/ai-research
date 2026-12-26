@@ -19,6 +19,7 @@ import { DATASET_MANIFEST } from '@ai-research/schema'
 import { analyzeAutomationDemand } from './automation-demand.ts'
 import { analyzeHistoricalBubbles } from './bubble-cliometrics.ts'
 import { auditClaims } from './claim-auditor.ts'
+import { analyzeCyberAsymmetry } from './cyber-asymmetry.ts'
 import { buildDatabase } from './db-builder.ts'
 import { analyzeEcologicalValidity } from './ecological-validity.ts'
 import { analyzeMacroDebt } from './macro-debt-analysis.ts'
@@ -86,6 +87,7 @@ Usage:
   bun run analyze:demand [--json]                               Run Ring 2 P4.23 automation-demand paradox & 3 equilibria suite
   bun run analyze:rcts [--json]                                 Run Ring 4 P4.24 ecological validity RCT & scientific discovery matrix
   bun run audit-claims [--json]                                 Run Ring 4 P4.25 5-lab claim audit, Δ_hype, File-Drawer & TTC inflation suite
+  bun run analyze:cyber [--json]                                Run Ring 4 P4.26 cyber offense-defense Three-Clock asymmetry & insurability suite
   bun run inventory:models [--json] [--write] [--html <path>]   Generate 5-state epistemic 1,199-model coverage inventory & gap audit
   bun run inventory:ring1b [--json] [--write] [--html <path>]   Generate 5-domain Ring 1B epistemic coverage inventory & HTML explorer
   bun run runner:status [--json]                                Show Autonomous Phase Runner (Phases 4-8) state & remaining steps
@@ -871,6 +873,57 @@ const main = async (): Promise<void> => {
         human: b.humanBaseline ?? 'n/a',
         obs: b.evalObsCount,
         pillar: b.pairedEcologicalPillar
+      }))
+    )
+    return
+  }
+
+  if (command === 'analyze:cyber') {
+    const jsonFlag = args.includes('--json')
+    const report = analyzeCyberAsymmetry(dbPath)
+    if (jsonFlag) {
+      console.log(JSON.stringify(report, null, 2))
+      return
+    }
+    console.log('=== Ring 4 P4.26 Cyber Offense vs. Defense Three-Clock Asymmetry Suite ===')
+    console.log(`POLICY: ${report.antiPoolingPolicy}`)
+    console.log(
+      `Audits: ${report.totals.totalCyberAudits} cyber_offense_defense (other 7 domains=${report.totals.otherDomainAudits}) | SHA-verified=${report.totals.shaVerifiedPrimarySources}, null-SHA=${report.totals.nullShaPrimarySources} | Confirmed incidents=${report.totals.realWorldIncidentsConfirmed} | Cyber RCTs=${report.totals.cyberRctCount} | liability_law=${report.totals.liabilityLawPolicyCount}`
+    )
+    console.table(
+      report.byAsymmetryRole.map((r) => ({
+        asymmetry_role: r.asymmetryRole,
+        rows: r.rowCount,
+        incidents: r.realWorldIncidentCount,
+        sha_ok: r.shaVerifiedPrimaryCount,
+        sha_null: r.nullShaPrimaryCount,
+        units: r.distinctUnits.join(', ')
+      }))
+    )
+    console.log('--- Live Capability Velocity (exact benchmark_version separated) ---')
+    console.table(
+      report.capabilityVelocity.benchmarkSeries.map((s) => ({
+        benchmark: `${s.benchmarkId}@${s.benchmarkVersion}`,
+        n: s.rowCount,
+        min: s.minScore ?? 'n/a',
+        max: s.maxScore ?? 'n/a',
+        leader: s.leaderModelId ?? 'n/a',
+        open_weight_n: s.openWeightRows.length
+      }))
+    )
+    if (report.threeClock.sameUnitTimeComparisons.length > 0) {
+      console.log('--- Same-Unit Time-Clock Comparisons ---')
+      console.table(report.threeClock.sameUnitTimeComparisons)
+    }
+    console.log('--- Hypothesis Tests ---')
+    console.table(
+      report.hypothesisTests.map((h) => ({
+        hypothesis: h.hypothesisId,
+        verdict: h.verdict,
+        sup_audits: h.supportingAuditIds.length,
+        dis_audits: h.disconfirmingAuditIds.length,
+        sup_policy: h.supportingPolicyIds.length,
+        dis_policy: h.disconfirmingPolicyIds.length
       }))
     )
     return

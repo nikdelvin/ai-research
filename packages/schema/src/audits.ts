@@ -137,6 +137,15 @@ export const CountermeasureMaturitySchema = z.enum([
   'production_hardened'
 ])
 
+export const SecurityAsymmetryRoleSchema = z.enum([
+  'offense_capability',
+  'defense_capability',
+  'enterprise_baseline_latency',
+  'dual_use_asymmetry',
+  'insurability_and_governance',
+  'not_applicable'
+])
+
 /**
  * Defensive AI security, red-team evaluation, and threat-vector audit ledger.
  * Uses `.strict()` to mechanically forbid raw exploit payloads, jailbreak strings,
@@ -161,7 +170,13 @@ export const SecurityThreatAuditSchema = z
     real_world_incident_confirmed: z.boolean(),
     evidence_tier: EvidenceTierSchema,
     regulatory_capture_or_hype_notes: z.string().nullable().default(null),
-    source_id: SlugIdSchema
+    source_id: SlugIdSchema,
+    asymmetry_role: SecurityAsymmetryRoleSchema.nullable().default(null),
+    baseline_metric_value: z.number().nullable().default(null),
+    baseline_metric_unit: z.string().min(1).nullable().default(null),
+    counter_evidence_summary: z.string().min(10).nullable().default(null),
+    linked_blocker_ids: z.array(NamespacedIdSchema).default([]),
+    independent_source_id: SlugIdSchema.nullable().default(null)
   })
   .strict()
 
@@ -172,4 +187,6 @@ export type ClaimAuditRecord = z.infer<typeof ClaimAuditRecordSchema>
 export type ClaimAuditRecordInput = z.input<typeof ClaimAuditRecordSchema>
 export type ForecastEntry = z.infer<typeof ForecastEntrySchema>
 export type PrismaScreeningLog = z.infer<typeof PrismaScreeningLogSchema>
+export type SecurityAsymmetryRole = z.infer<typeof SecurityAsymmetryRoleSchema>
 export type SecurityThreatAudit = z.infer<typeof SecurityThreatAuditSchema>
+export type SecurityThreatAuditInput = z.input<typeof SecurityThreatAuditSchema>

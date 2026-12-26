@@ -215,6 +215,8 @@ export const PolicySocialEventSchema = z.object({
       'sovereign_permitting_fast_track',
       'sovereign_compute_subsidy',
       'energy_supply_ppa',
+      'cyber_insurability_liability',
+      'cyber_regulation_critical_infra',
       'not_applicable'
     ])
     .nullable()

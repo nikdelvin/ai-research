@@ -22,6 +22,7 @@
     "analyze:demand": "bun packages/cli/src/index.ts analyze:demand",
     "analyze:rcts": "bun packages/cli/src/index.ts analyze:rcts",
     "audit-claims": "bun packages/cli/src/index.ts audit-claims",
+    "analyze:cyber": "bun packages/cli/src/index.ts analyze:cyber",
     "inventory:models": "bun packages/cli/src/index.ts inventory:models",
     "inventory:ring1b": "bun packages/cli/src/index.ts inventory:ring1b",
     "runner:status": "bun packages/cli/src/index.ts runner:status",

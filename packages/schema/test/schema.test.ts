@@ -33,6 +33,8 @@ import {
   RegimeHypothesisSchema,
   RoboticsDeploymentSeriesSchema,
   RobotPlatformSchema,
+  SecurityAsymmetryRoleSchema,
+  type SecurityThreatAuditInput,
   SecurityThreatAuditSchema,
   SociologyIndicatorSchema,
   StructuredFinancingDealSchema,
@@ -454,7 +456,7 @@ describe('@ai-research/schema governance and policy invariants', () => {
   })
 
   test('SecurityThreatAudit accepts defensive threat audits and strictly rejects raw exploit or jailbreak payload fields', () => {
-    const valid = SecurityThreatAuditSchema.safeParse({
+    const legacyInput: SecurityThreatAuditInput = {
       audit_id: 'owasp-wave3-indirect-injection-2026',
       security_domain: 'agentic_prompt_injection',
       evaluator_name: 'UK AISI',
@@ -472,25 +474,95 @@ describe('@ai-research/schema governance and policy invariants', () => {
       real_world_incident_confirmed: true,
       evidence_tier: 'E4_EMPIRICAL_FORENSIC',
       source_id: 'uk-aisi-agentic-2026'
-    })
-    const unsafePayload = SecurityThreatAuditSchema.safeParse({
-      audit_id: 'bad-payload-row',
-      security_domain: 'cyber_offense_defense',
-      evaluator_name: 'Test',
-      target_system: 'Model X',
-      evaluated_at: '2026-11-15',
-      eval_framework: 'Cybench',
-      threat_vector_summary: 'Should reject any raw exploit or jailbreak payload columns.',
-      empirical_metric_name: 'solve_rate_pct',
-      baseline_comparison_notes: 'Control comparison notes.',
-      defensive_countermeasure_maturity: 'partial_mitigation',
-      real_world_incident_confirmed: false,
-      evidence_tier: 'E1_DISCLOSED_EXACT',
-      source_id: 'src-test',
-      exploit_payload: 'forbidden raw exploit'
-    })
+    }
+    const valid = SecurityThreatAuditSchema.safeParse(legacyInput)
     expect(valid.success).toBe(true)
-    expect(unsafePayload.success).toBe(false)
+    if (valid.success) {
+      expect(valid.data.asymmetry_role).toBeNull()
+      expect(valid.data.baseline_metric_value).toBeNull()
+      expect(valid.data.baseline_metric_unit).toBeNull()
+      expect(valid.data.counter_evidence_summary).toBeNull()
+      expect(valid.data.linked_blocker_ids).toEqual([])
+      expect(valid.data.independent_source_id).toBeNull()
+    }
+
+    const fullRow = SecurityThreatAuditSchema.safeParse({
+      ...legacyInput,
+      audit_id: 'cyber-full-row-2026',
+      security_domain: 'cyber_offense_defense',
+      asymmetry_role: SecurityAsymmetryRoleSchema.parse('offense_capability'),
+      baseline_metric_value: 17.5,
+      baseline_metric_unit: 'pct',
+      counter_evidence_summary: 'Sandbox CTF tasks omit enterprise lateral-movement defenses and SOC alerting.',
+      linked_blocker_ids: ['blk/adversarial-agentic-security'],
+      independent_source_id: 'src-epoch-benchmark-data-2026-12-24'
+    })
+    expect(fullRow.success).toBe(true)
+
+    const badRole = SecurityThreatAuditSchema.safeParse({
+      ...legacyInput,
+      asymmetry_role: 'not_a_valid_role'
+    })
+    expect(badRole.success).toBe(false)
+
+    const shortCounter = SecurityThreatAuditSchema.safeParse({
+      ...legacyInput,
+      counter_evidence_summary: 'Too short'
+    })
+    expect(shortCounter.success).toBe(false)
+
+    for (const forbiddenKey of ['exploit_payload', 'jailbreak_prompt', 'cbrn_protocol'] as const) {
+      const unsafePayload = SecurityThreatAuditSchema.safeParse({
+        audit_id: `bad-${forbiddenKey}-row`,
+        security_domain: 'cyber_offense_defense',
+        evaluator_name: 'Test',
+        target_system: 'Model X',
+        evaluated_at: '2026-11-15',
+        eval_framework: 'Cybench',
+        threat_vector_summary: 'Should reject any raw exploit or jailbreak payload columns.',
+        empirical_metric_name: 'solve_rate_pct',
+        baseline_comparison_notes: 'Control comparison notes.',
+        defensive_countermeasure_maturity: 'partial_mitigation',
+        real_world_incident_confirmed: false,
+        evidence_tier: 'E1_DISCLOSED_EXACT',
+        source_id: 'src-test',
+        [forbiddenKey]: 'forbidden raw payload'
+      })
+      expect(unsafePayload.success).toBe(false)
+    }
+
+    const cyberLiabilityEvent = PolicySocialEventSchema.safeParse({
+      event_id: 'pse-test-cyber-liability',
+      date: '2022-08-16',
+      country_iso2: 'GB',
+      jurisdiction: 'UK (Lloyds Market)',
+      category: 'liability_law',
+      impact_direction: 'constraining',
+      docket_or_statute_id: 'LLOYDS-Y5381',
+      legal_posture: 'statutory_rule_or_guidance',
+      content_modality: 'infrastructure_non_ip',
+      friction_domain: 'cyber_insurability_liability',
+      evidence_tier: 'E3_LEGAL_REGULATORY_RECORD',
+      summary: 'Test cyber insurability liability event.',
+      source_id: 'src-cyber-test'
+    })
+    const cyberRegEvent = PolicySocialEventSchema.safeParse({
+      event_id: 'pse-test-cyber-reg',
+      date: '2023-07-26',
+      country_iso2: 'US',
+      jurisdiction: 'US SEC',
+      category: 'liability_law',
+      impact_direction: 'mixed',
+      docket_or_statute_id: '88-FR-51896',
+      legal_posture: 'statutory_rule_or_guidance',
+      content_modality: 'infrastructure_non_ip',
+      friction_domain: 'cyber_regulation_critical_infra',
+      evidence_tier: 'E3_LEGAL_REGULATORY_RECORD',
+      summary: 'Test cyber regulation event.',
+      source_id: 'src-cyber-test'
+    })
+    expect(cyberLiabilityEvent.success).toBe(true)
+    expect(cyberRegEvent.success).toBe(true)
   })
 
   test('Ring 2B robotics & occupation-exposure schemas enforce monotonic low <= mid <= high replacement bounds', () => {

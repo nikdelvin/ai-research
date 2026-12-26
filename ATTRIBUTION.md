@@ -148,3 +148,16 @@
 | **SEC DEF 14A Proxy & Form 4 Filings** | `https://www.sec.gov/edgar/` | **U.S. Public Domain** | U.S. Securities and Exchange Commission filings documenting dual-class voting control, executive governance, and insider transactions. |
 | **Public Federal Litigation Dockets (RECAP / CourtListener)** | `https://www.courtlistener.com` | **U.S. Public Domain** | Public court complaints, exhibits, and board-governance records (e.g., Musk v. OpenAI, antitrust/copyright filings). |
 | **Published Interviews, Lectures, Essays & Academic Records** | Respective publishers, universities, and archived URLs | Structured Digest + Fair-Use Citation | Strictly primary-source attributed via `data/observations/sources.jsonl` (`storage_mode: structured_digest_only`); zero clinical diagnoses or private PII. |
+
+---
+
+## Ring 4 — Defensive AI Security Pillar, Vulnerability Latency & Cyber Insurability (`P4.26`)
+
+| Provider / Dataset | Canonical Source | License / Terms | Required Attribution / Citation |
+| :--- | :--- | :--- | :--- |
+| **CISA KEV Catalog & Binding Operational Directives (`BOD 22-01`, `26-02`, `26-04`)** | `cisa.gov` (`known_exploited_vulnerabilities.json`, `directives/`) | **U.S. Public Domain (`CC0-1.0`)** | Cybersecurity and Infrastructure Security Agency (live JSON v2026.12.23, `1,867` CVEs; official federal patch directives). |
+| **U.S. Federal Register (`SEC 88 FR 51896`, `CIRCIA 89 FR 23644`, `EO 14144`, `EO 14306`) & NIST NVD API v2.0** | `federalregister.gov/api/v1` · `services.nvd.nist.gov/rest/json/cves/2.0` | **U.S. Public Domain (`CC0-1.0`)** | SEC, CISA, Executive Office of the President, and NIST (`454,271` cumulative CVEs; zero-auth public JSON APIs). |
+| **DARPA / ARPA-H AIxCC Finals Results (`2025-08-08`)** | `darpa.mil/news/2025/aixcc-results` | **U.S. Public Domain (`CC0-1.0`)** | Defense Advanced Research Projects Agency (`aicyberchallenge.com` WAF-403 replaced cleanly by official HTTP-200 DARPA release). |
+| **arXiv Cybersecurity Benchmarks & RCTs** | `arxiv.org/abs/{2408.08926,2404.13161,2408.01605,2509.20166,2503.17332,2505.15216,2108.09293,2208.09727,2411.01067,2511.13860}` | **CC BY 4.0** (metadata-only) | Cybench, CyberSecEval 2/3, CyberSOCEval, CVE-Bench, BountyBench, Pearce 2022, Sandoval 2023, Bono & Xu 2024, Bono 2025. |
+| **EU Statutory Frameworks (`NIS2`, `DORA`, `CRA`)** | `eur-lex.europa.eu` (`32022L2555`, `32022R2554`, `32024R2847`) | **EU Public Legal Texts** (`null` SHA) | European Parliament & Council; HTTP `202` automated WAF challenge recorded honestly as `content_sha256: null` (zero bypass). |
+| **Industry Threat-Intel, Patch Agents & Cyber Insurance (`CodeMender`, `DBIR`, `M-Trends`, `Marsh`, `Munich Re`, `Coalition`, `Lloyd's`)** | `deepmind.google` · `verizon.com` · `cloud.google.com` · `marsh.com` · `munichre.com` · `coalitioninc.com` · `lloyds.com` | **Metadata Only + Fair-Use Citation** | `storage_mode: metadata_only`, SHA-256-hashed HTTP-200 primary reports; strictly defensive aggregate metrics only. |

@@ -2992,6 +2992,64 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
       LEFT JOIN benchmarks b ON b.id = c.linked_benchmark_id
       ORDER BY c.issuer_org_id ASC, c.published_at DESC, c.claim_id ASC
     `
+  },
+  {
+    name: 'v_security_threat_audits',
+    sql: `
+      CREATE VIEW v_security_threat_audits AS
+      SELECT
+        sa.audit_id,
+        sa.security_domain,
+        sa.asymmetry_role,
+        sa.evaluator_name,
+        sa.evaluator_org_id,
+        o.name AS evaluator_org_name,
+        sa.target_system,
+        sa.target_model_id,
+        sa.evaluated_at,
+        sa.eval_framework,
+        sa.threat_vector_summary,
+        sa.empirical_metric_name,
+        sa.empirical_metric_value,
+        sa.empirical_metric_unit,
+        sa.baseline_metric_value,
+        sa.baseline_metric_unit,
+        CASE
+          WHEN sa.empirical_metric_value IS NOT NULL
+           AND sa.baseline_metric_value IS NOT NULL
+           AND sa.baseline_metric_value != 0
+           AND sa.empirical_metric_unit IS NOT NULL
+           AND sa.empirical_metric_unit = sa.baseline_metric_unit
+          THEN ROUND(sa.empirical_metric_value / sa.baseline_metric_value, 4)
+          ELSE NULL
+        END AS computed_ratio_to_baseline,
+        CASE
+          WHEN sa.empirical_metric_value IS NOT NULL
+           AND sa.baseline_metric_value IS NOT NULL
+           AND sa.empirical_metric_unit IS NOT NULL
+           AND sa.empirical_metric_unit = sa.baseline_metric_unit
+          THEN ROUND(sa.empirical_metric_value - sa.baseline_metric_value, 4)
+          ELSE NULL
+        END AS computed_delta_vs_baseline,
+        sa.baseline_comparison_notes,
+        sa.defensive_countermeasure_maturity,
+        sa.real_world_incident_confirmed,
+        sa.evidence_tier,
+        sa.regulatory_capture_or_hype_notes,
+        sa.counter_evidence_summary,
+        sa.linked_blocker_ids,
+        sa.source_id,
+        ps.canonical_url AS primary_source_url,
+        ps.content_sha256 AS primary_source_sha256,
+        sa.independent_source_id,
+        isrc.canonical_url AS independent_source_url,
+        isrc.content_sha256 AS independent_source_sha256
+      FROM security_audits sa
+      LEFT JOIN orgs o ON o.id = sa.evaluator_org_id
+      JOIN sources ps ON ps.source_id = sa.source_id
+      LEFT JOIN sources isrc ON isrc.source_id = sa.independent_source_id
+      ORDER BY sa.security_domain ASC, sa.asymmetry_role ASC, sa.evaluated_at DESC, sa.audit_id ASC
+    `
   }
 ]
 

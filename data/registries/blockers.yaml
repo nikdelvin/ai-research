@@ -267,12 +267,13 @@
   order: 10
   name: "Legal Liability, Malpractice, Regulatory Clearance, and Insurability"
   ring: "2-3"
-  mechanism: "Even 99%-accurate autonomous agents stall in medicine, finance, law, aviation, and enterprise operations until tort liability, malpractice underwriting, cyber-insurance, and regulatory clearances establish who bears tail-risk failures. P4.24 (v_ecological_ground_truth) grounds this barrier empirically: raw LLMs hallucinate 69%-88% on federal case law (Dahl et al. 2024) and proprietary commercial legal-RAG tools (Lexis+ AI, Westlaw AI, Ask Practical Law AI) still hallucinate 17%-33% (Magesh et al. 2025); in medicine, autonomous LLMs underperformed physicians across 2,400 real MIMIC-IV EHR cases (Hager et al. 2024) and physician+AI diagnostic RCTs showed null uplift (+2pp, P=0.60, Goh et al. 2024) even though MASAI achieved -44.2% mammography workload under mandatory human oversight."
+  mechanism: "Even 99%-accurate autonomous agents stall in medicine, finance, law, aviation, and enterprise operations until tort liability, malpractice underwriting, cyber-insurance, and regulatory clearances establish who bears tail-risk failures. P4.24 (v_ecological_ground_truth) grounds this barrier empirically: raw LLMs hallucinate 69%-88% on federal case law (Dahl et al. 2024) and proprietary commercial legal-RAG tools (Lexis+ AI, Westlaw AI, Ask Practical Law AI) still hallucinate 17%-33% (Magesh et al. 2025); in medicine, autonomous LLMs underperformed physicians across 2,400 real MIMIC-IV EHR cases (Hager et al. 2024) and physician+AI diagnostic RCTs showed null uplift (+2pp, P=0.60, Goh et al. 2024) even though MASAI achieved -44.2% mammography workload under mandatory human oversight. P4.26 (v_security_threat_audits / analyze:cyber) adds the cyber-insurance bifurcation: commercial attritional cyber rates softened (-4% global, flat US, Marsh GIMI 2026; 86% ransom non-payment, Coalition 2026; Munich Re $14B->$29B proj. 2023-2027), while Lloyd's Y5381 state-backed exclusions carve systemic catastrophe risk onto balance sheets and sovereigns alongside SEC 88 FR 51896 (4-day Form 8-K), EU NIS2/DORA/CRA, and CIRCIA disclosure mandates."
   affected_field_ids:
     - field/law-governance
     - field/medicine
     - field/economics-finance
     - field/computer-use-workflows
+    - field/cybersecurity
   source_ids:
     - src-rct-dahl-2024-legal-hallucinations
     - src-rct-magesh-2025-legal-rag
@@ -283,6 +284,15 @@
     - src-rct-hager-2024-natmed-ehr
     - src-rct-agarwal-2023-radiology-nber
     - src-rct-hernstrom-2025-masai-ldh
+    - src-cyber-lloyds-bulletins-y5381
+    - src-cyber-marsh-gimi-2026
+    - src-cyber-munichre-cyber-2024
+    - src-cyber-coalition-claims-2026
+    - src-cyber-sec-rule-88fr51896
+    - src-cyber-circia-nprm-89fr23644
+    - src-cyber-eu-nis2-2022-2555
+    - src-cyber-eu-dora-2022-2554
+    - src-cyber-eu-cra-2024-2847
   tracking_indicators:
     - "Commercial insurance underwriting terms for autonomous AI agents"
     - "FDA/SEC/bar regulatory clearances for unsupervised autonomous operation"
@@ -394,13 +404,32 @@
   order: 13
   name: "Adversarial Agentic Security, Prompt Injection, Data Poisoning, and Cyber Asymmetry"
   ring: "1-2"
-  mechanism: "Unsolved indirect prompt injection ('Confused Deputy' hijacking when Wave 3 desktop/MCP agents touch private data, untrusted inputs, and external actions), pre-training/RAG data poisoning and sleeper backdoors, API distillation/abliteration stripping safety guards, and autonomous cyber offense outpacing legacy enterprise patching create a hard security barrier to unsupervised deployment."
+  mechanism: "Unsolved indirect prompt injection ('Confused Deputy' hijacking when Wave 3 desktop/MCP agents touch private data, untrusted inputs, and external actions), pre-training/RAG data poisoning and sleeper backdoors, API distillation/abliteration stripping safety guards, and autonomous cyber offense outpacing legacy enterprise patching create a hard security barrier to unsupervised deployment. P4.26 (v_security_threat_audits / analyze:cyber, 26 cyber_offense_defense rows) establishes the Three-Clock Asymmetry: AI discovery/patching parity exists in code harnesses (BountyBench Codex CLI o3-high 90.0% Patch vs 47.5% Exploit; DARPA AIxCC Finals 86% found / 68% patched / 18 real 0-days at ~$152/task; CodeMender 72 OSS fixes), yet Clock 3 legacy deployment severely lags — CISA KEV 2026 surged +56.3% YoY to 383 (1,867 total, 19.60% ransomware, 19.23% edge vendors) with median due window collapsing to 3 days (8.11d mean vs 19.75d in 2025) vs Verizon DBIR 43d enterprise remediation (14.33x slower; 26% remediated; 31% initial access) and Mandiant -7d pre-patch TTE, while NVD (454,271 CVEs) shifted to 15-20% triage and open weights already reach 18.1%-18.4% on ExploitBench v1."
   affected_field_ids:
     - field/cybersecurity
     - field/computer-use-workflows
     - field/software-engineering
     - field/business-management
     - field/law-governance
+  source_ids:
+    - src-epoch-benchmark-data-2026-12-24
+    - src-cyber-cisa-kev-catalog-2026
+    - src-cyber-cisa-bod-26-02
+    - src-cyber-cisa-bod-26-04
+    - src-cyber-nvd-api-total-2026
+    - src-cyber-darpa-aixcc-results-2025
+    - src-cyber-deepmind-codemender-2025
+    - src-cyber-verizon-dbir-2026
+    - src-cyber-mandiant-mtrends-2026
+    - src-cyber-arxiv-cybench-2408-08926
+    - src-cyber-arxiv-cyberseceval2-2404-13161
+    - src-cyber-arxiv-cve-bench-2503-17332
+    - src-cyber-arxiv-bountybench-2505-15216
+    - src-cyber-rct-bono-2025-phishing-triage
+    - src-lab-blog-anthropic-claude-fable-5
+    - src-lab-blog-openai-gpt-5-6-cyber
+    - src-lab-blog-google-deepmind-gemini-4-carbon
+    - src-hf-card-mistral-ai-mistral-5-nano-preview
   tracking_indicators:
     - "Indirect prompt-injection attack success rate (ASR) on Wave 3 / MCP enterprise agent benchmarks"
     - "Autonomous zero-day exploit discovery vs. enterprise mean-time-to-patch ratio (Cybench / DARPA AIxCC)"

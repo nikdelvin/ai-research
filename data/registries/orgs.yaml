@@ -1751,3 +1751,111 @@
   founded_year: 2025
   official_urls:
     - "https://www.humain.com"
+
+- id: darpa
+  name: "Defense Advanced Research Projects Agency (DARPA)"
+  org_type: sovereign
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1958
+  official_urls:
+    - "https://www.darpa.mil"
+
+- id: cisa
+  name: "Cybersecurity and Infrastructure Security Agency (CISA)"
+  org_type: sovereign
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2018
+  official_urls:
+    - "https://www.cisa.gov"
+
+- id: nist
+  name: "National Institute of Standards and Technology (NIST)"
+  org_type: sovereign
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1901
+  official_urls:
+    - "https://www.nist.gov"
+
+- id: uk-aisi
+  name: "UK AI Security Institute (AISI)"
+  org_type: eval_org
+  country_iso2: GB
+  sec_cik: null
+  founded_year: 2023
+  official_urls:
+    - "https://www.aisi.gov.uk"
+
+- id: us-caisi
+  name: "U.S. Center for AI Standards and Innovation (CAISI)"
+  org_type: eval_org
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2025
+  official_urls:
+    - "https://www.nist.gov/caisi"
+
+- id: mitre
+  name: "The MITRE Corporation"
+  org_type: eval_org
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1958
+  official_urls:
+    - "https://www.mitre.org"
+
+- id: lloyds-of-london
+  name: "Lloyd's of London"
+  org_type: capital_investor
+  country_iso2: GB
+  sec_cik: null
+  founded_year: 1871
+  official_urls:
+    - "https://www.lloyds.com"
+
+- id: verizon
+  name: "Verizon Communications Inc. (DBIR)"
+  org_type: data_provider
+  country_iso2: US
+  sec_cik: "0000732712"
+  founded_year: 1983
+  official_urls:
+    - "https://www.verizon.com"
+
+- id: mandiant
+  name: "Mandiant (Google Cloud)"
+  org_type: data_provider
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2004
+  official_urls:
+    - "https://cloud.google.com/security/consulting/mandiant"
+
+- id: european-commission
+  name: "European Commission"
+  org_type: sovereign
+  country_iso2: EU
+  sec_cik: null
+  founded_year: 1958
+  official_urls:
+    - "https://commission.europa.eu"
+
+- id: us-sec
+  name: "U.S. Securities and Exchange Commission (SEC)"
+  org_type: sovereign
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1934
+  official_urls:
+    - "https://www.sec.gov"
+
+- id: us-white-house
+  name: "Executive Office of the President of the United States"
+  org_type: sovereign
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1939
+  official_urls:
+    - "https://www.whitehouse.gov"

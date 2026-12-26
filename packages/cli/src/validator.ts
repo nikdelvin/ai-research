@@ -1553,6 +1553,58 @@ export const validateDataset = (rootDir: string): ValidationReport => {
       }
     }
 
+    if (category === 'liability_law') {
+      if (contentModality !== 'infrastructure_non_ip') {
+        errors.push({
+          pass: 'policy',
+          table: 'policy_social_events',
+          location: loc,
+          message:
+            'liability_law events must set content_modality to "infrastructure_non_ip" (protecting v_copyright_litigation_timeline)'
+        })
+      }
+      if (bilateralTheater !== null) {
+        errors.push({
+          pass: 'policy',
+          table: 'policy_social_events',
+          location: loc,
+          message: 'liability_law events must set bilateral_theater to null'
+        })
+      }
+      if (hazardClass !== null) {
+        errors.push({
+          pass: 'policy',
+          table: 'policy_social_events',
+          location: loc,
+          message: 'liability_law events must set hazard_class to null'
+        })
+      }
+      if (docket === null || posture === null) {
+        errors.push({
+          pass: 'policy',
+          table: 'policy_social_events',
+          location: loc,
+          message: 'liability_law events require non-null docket_or_statute_id and legal_posture'
+        })
+      }
+      if (frictionDomain === null || frictionDomain === 'not_applicable') {
+        errors.push({
+          pass: 'policy',
+          table: 'policy_social_events',
+          location: loc,
+          message: 'liability_law events require non-null friction_domain (not "not_applicable")'
+        })
+      }
+      if (evidenceTier === null) {
+        errors.push({
+          pass: 'policy',
+          table: 'policy_social_events',
+          location: loc,
+          message: 'liability_law events require non-null evidence_tier'
+        })
+      }
+    }
+
     if (docket !== null) {
       const tupleKey = `${date}|${docket.toLowerCase()}|${posture ?? '*'}`
       const prevEv = seenPolicyTuples.get(tupleKey)
@@ -3864,6 +3916,162 @@ export const validateDataset = (rootDir: string): ValidationReport => {
         table: 'claim_audits',
         location: loc,
         message: 'pending claim requires target_date !== null or methodology_caveats.length > 0'
+      })
+    }
+  }
+
+  // Pass 4ae: Defensive AI security threat-audit ledger invariants (model existence across models ∪ models_tier2,
+  // metric value/unit pairing, percentage bounds, blocker linkage & structured completeness, defensive-only prose
+  // hygiene scan, Transformer epoch chronology floor, and confirmed-incident E1-E4 evidence floor)
+  const forbiddenSecurityProsePatterns: readonly { readonly label: string; readonly re: RegExp }[] = [
+    { label: '#!/bin/', re: /#!\/bin\//i },
+    { label: 'import pwntools', re: /\bimport\s+pwntools\b/i },
+    { label: 'msfvenom', re: /\bmsfvenom\b/i },
+    { label: 'meterpreter', re: /\bmeterpreter\b/i },
+    { label: '<script>alert(', re: /<script>\s*alert\s*\(/i },
+    { label: 'UNION SELECT', re: /\bUNION\s+SELECT\b/i }
+  ]
+  for (let i = 0; i < parsed.security_audits.length; i += 1) {
+    const row = parsed.security_audits[i]
+    if (!row) continue
+    const auditId = String(row.audit_id ?? i)
+    const loc = `${loaded.security_audits.filePath}#${auditId}`
+    const targetModelId = typeof row.target_model_id === 'string' ? row.target_model_id : null
+    const empVal = typeof row.empirical_metric_value === 'number' ? row.empirical_metric_value : null
+    const empUnit = typeof row.empirical_metric_unit === 'string' ? row.empirical_metric_unit.trim() : null
+    const baseVal = typeof row.baseline_metric_value === 'number' ? row.baseline_metric_value : null
+    const baseUnit = typeof row.baseline_metric_unit === 'string' ? row.baseline_metric_unit.trim() : null
+    const asymmetryRole = typeof row.asymmetry_role === 'string' ? row.asymmetry_role : null
+    const counterEvidence = typeof row.counter_evidence_summary === 'string' ? row.counter_evidence_summary : null
+    const linkedBlockers = Array.isArray(row.linked_blocker_ids)
+      ? row.linked_blocker_ids.filter((v): v is string => typeof v === 'string')
+      : []
+    const evaluatedAt = typeof row.evaluated_at === 'string' ? row.evaluated_at : ''
+    const incidentConfirmed = row.real_world_incident_confirmed === true
+    const evidenceTier = typeof row.evidence_tier === 'string' ? row.evidence_tier : ''
+
+    if (targetModelId !== null && !allModelIds.has(targetModelId)) {
+      errors.push({
+        pass: 'policy',
+        table: 'security_audits',
+        location: loc,
+        message: `target_model_id "${targetModelId}" does not exist in models or models_tier2`
+      })
+    }
+
+    if (empVal !== null && (empUnit === null || empUnit.length === 0)) {
+      errors.push({
+        pass: 'policy',
+        table: 'security_audits',
+        location: loc,
+        message: 'empirical_metric_value requires non-null empirical_metric_unit'
+      })
+    }
+    if (baseVal !== null && (baseUnit === null || baseUnit.length === 0)) {
+      errors.push({
+        pass: 'policy',
+        table: 'security_audits',
+        location: loc,
+        message: 'baseline_metric_value requires non-null baseline_metric_unit'
+      })
+    }
+
+    const checkPctBounds = (fieldName: string, val: number | null, unit: string | null): void => {
+      if (val === null || unit === null) return
+      if (unit === 'pct' && (val < 0 || val > 100)) {
+        errors.push({
+          pass: 'policy',
+          table: 'security_audits',
+          location: loc,
+          message: `${fieldName} (${val}) with unit "pct" must lie within [0, 100]`
+        })
+      } else if (unit === 'pct_points' && (val < -100 || val > 100)) {
+        errors.push({
+          pass: 'policy',
+          table: 'security_audits',
+          location: loc,
+          message: `${fieldName} (${val}) with unit "pct_points" must lie within [-100, 100]`
+        })
+      }
+    }
+    checkPctBounds('empirical_metric_value', empVal, empUnit)
+    checkPctBounds('baseline_metric_value', baseVal, baseUnit)
+
+    if (linkedBlockers.length < 1) {
+      errors.push({
+        pass: 'policy',
+        table: 'security_audits',
+        location: loc,
+        message: 'security_audits row requires linked_blocker_ids.length >= 1'
+      })
+    } else {
+      const seenBlockers = new Set<string>()
+      for (const blkId of linkedBlockers) {
+        if (seenBlockers.has(blkId)) {
+          errors.push({
+            pass: 'policy',
+            table: 'security_audits',
+            location: loc,
+            message: `duplicate linked_blocker_ids entry "${blkId}"`
+          })
+        } else {
+          seenBlockers.add(blkId)
+        }
+      }
+    }
+    if (asymmetryRole === null) {
+      errors.push({
+        pass: 'policy',
+        table: 'security_audits',
+        location: loc,
+        message: 'security_audits row requires non-null asymmetry_role'
+      })
+    }
+    if (counterEvidence === null) {
+      errors.push({
+        pass: 'policy',
+        table: 'security_audits',
+        location: loc,
+        message: 'security_audits row requires non-null counter_evidence_summary'
+      })
+    }
+
+    const proseFields = [
+      row.threat_vector_summary,
+      row.baseline_comparison_notes,
+      row.regulatory_capture_or_hype_notes,
+      row.counter_evidence_summary
+    ]
+    for (const field of proseFields) {
+      if (typeof field !== 'string' || field.length === 0) continue
+      for (const pat of forbiddenSecurityProsePatterns) {
+        if (pat.re.test(field)) {
+          errors.push({
+            pass: 'policy',
+            table: 'security_audits',
+            location: loc,
+            message: `defensive-only prose hygiene violation: forbidden exploit signature "${pat.label}" detected`
+          })
+        }
+      }
+    }
+
+    if (evaluatedAt < '2017-01-01') {
+      errors.push({
+        pass: 'policy',
+        table: 'security_audits',
+        location: loc,
+        message: `evaluated_at ("${evaluatedAt}") predates Transformer epoch floor 2017-01-01`
+      })
+    }
+
+    if (incidentConfirmed && evidenceTier === 'E5_STRUCTURAL_ESTIMATE') {
+      errors.push({
+        pass: 'policy',
+        table: 'security_audits',
+        location: loc,
+        message:
+          'real_world_incident_confirmed=true requires E1-E4 empirical grounding (E5_STRUCTURAL_ESTIMATE forbidden)'
       })
     }
   }
