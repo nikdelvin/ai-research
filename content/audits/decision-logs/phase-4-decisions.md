@@ -1,6 +1,6 @@
 # Phase 4 Autonomous `/grill-me` Decision Log
 
-> **Total Logged Decisions**: `123` across `25` step(s) · **User Overrides Applied**: `0` · **Schema-Impacting Choices**: `0`  
+> **Total Logged Decisions**: `128` across `26` step(s) · **User Overrides Applied**: `0` · **Schema-Impacting Choices**: `0`  
 > **Audit Policy**: Every architectural, schema, inclusion, or methodology fork encountered during autonomous Phase 4 execution is recorded here with all options considered, the auto-selected `(Recommended)` choice, and its scientific rationale. Reply on the Phase 4 Gmail thread with `OVERRIDE <STEP_ID>: <instruction>` or `REDO <STEP_ID>` to revise any choice.
 
 ## `P4.01` (4 decisions)
@@ -1373,4 +1373,60 @@
 - **Chosen Option**: (Recommended) Reuse all existing canonical sources.jsonl IDs (system cards, lab blogs, leaderboards, P4.24 RCT/discovery sources, E3 copyright dockets, P4.19 Southaven suit) and live-fetch/cache ~15-22 new metadata_only PrimarySource entries under .cache/raw/claim-audits/<YYYY-MM-DD>/ (real SHA-256 on HTTP-200, honest content_sha256: null on WAF-403/Cloudflare/paywall hosts, ZERO bypass, ZERO 404s, ZERO Grade-D bare-root URLs) + 1 PrismaScreeningLog (75 -> 76). Author 8-section content/audits/frontier-lab-claim-audits.md (neutral zero-ad-hominem scorecards for all 5 labs, Epoch MCQ scale-mismatch note, symmetric counter-evidence, bidirectional 2027-2030 falsification triggers). Enrich blk/verification-gap (5/5) and mech-founder-concentration-governance-drift (preserving YAML comments, deduped valid source_ids), append Paper VIII Finding #60 (59 -> 60), update ATTRIBUTION.md, AGENTS.md §5/§6, and mark P4.25 [x] in ROADMAP.md.
 - **Rationale**: Eliminates duplicate PrimarySource entries, enforces non-bypass / zero-synthetic-SHA rules on WAF-gated lab sites, anchors Ring 4 measurement validity directly into blk/verification-gap and mech-founder-concentration-governance-drift, and records Paper VIII Finding #60 cleanly ahead of P4.26-P4.32.
 - **Affected Files**: `data/observations/sources.jsonl`, `data/audits/prisma-logs.jsonl`, `content/audits/frontier-lab-claim-audits.md`, `data/registries/blockers.yaml`, `data/synthesis/mechanisms.yaml`, `data/synthesis/findings.jsonl`, `ATTRIBUTION.md`, `AGENTS.md`, `ROADMAP.md`
+
+## `P4.26` (5 decisions)
+
+### P4.26-Q1: Additive SecurityThreatAuditSchema (.strict() retained), cyber friction domains, FKs/FTS5 & org registry
+- **Recorded**: `2026-12-26T22:58:36Z` · **Reversibility**: `moderate`
+- **Question**: How should P4.26 extend SecurityThreatAuditSchema, PolicySocialEventSchema, manifest FKs/FTS5, and orgs.yaml while preserving the 55-table manifest, .strict() defensive security, and all locked views?
+- **Options Considered**:
+  - (Recommended) Keep 55-table manifest, append_only policies, and .strict() on SecurityThreatAuditSchema; add 6 nullable/defaulted fields (asymmetry_role, baseline_metric_value, baseline_metric_unit, counter_evidence_summary, linked_blocker_ids, independent_source_id) + SecurityAsymmetryRoleSchema + SecurityThreatAuditInput + manifest FKs/FTS5; extend PolicySocialEventSchema.friction_domain with cyber_insurability_liability and cyber_regulation_critical_infra (all rows using category liability_law + infrastructure_non_ip); add non-duplicate cyber/regulatory orgs to orgs.yaml using existing org_type values. **[CHOSEN]**
+  - Keep SecurityThreatAuditSchema at 17 flat fields and encode offense/defense role, baseline numbers, blocker links, and counter-evidence inside free-text baseline_comparison_notes.
+  - Remove .strict() from SecurityThreatAuditSchema or create a separate 56th table for cyber asymmetry audits.
+- **Chosen Option**: (Recommended) Keep 55-table manifest, append_only policies, and .strict() on SecurityThreatAuditSchema; add 6 nullable/defaulted fields (asymmetry_role, baseline_metric_value, baseline_metric_unit, counter_evidence_summary, linked_blocker_ids, independent_source_id) + SecurityAsymmetryRoleSchema + SecurityThreatAuditInput + manifest FKs/FTS5; extend PolicySocialEventSchema.friction_domain with cyber_insurability_liability and cyber_regulation_critical_infra (all rows using category liability_law + infrastructure_non_ip); add non-duplicate cyber/regulatory orgs to orgs.yaml using existing org_type values.
+- **Rationale**: Mirrors P4.24/P4.25 additive schema evolution while preserving .strict() anti-exploit protection, keeping 55 tables untouched, isolating all locked policy_social_events views, and establishing reusable columns for P4.27-P4.31.
+- **Affected Files**: `packages/schema/src/audits.ts`, `packages/schema/src/macro.ts`, `packages/schema/src/manifest.ts`, `packages/schema/test/schema.test.ts`, `data/registries/orgs.yaml`
+
+### P4.26-Q2: Multi-table empirical scope and strict P4.27-P4.32 isolation
+- **Recorded**: `2026-12-26T22:58:36Z` · **Reversibility**: `easy`
+- **Question**: How should P4.26 size and balance security-audits.jsonl, real-world-rcts.jsonl, and policy-social-events.jsonl while honoring strict domain isolation from P4.27-P4.32 and P5.01-P5.06?
+- **Options Considered**:
+  - (Recommended) Populate all 3 ROADMAP.md targets strictly inside Pillar 1/6: security-audits.jsonl (0 -> 24-28 append-only rows, 100% cyber_offense_defense, all 5 asymmetry_role strata with >=4 each for offense/defense/latency/insurability and >=2 dual_use_asymmetry); real-world-rcts.jsonl (42 -> 46-48, untouched P4.24 rows + 4-6 cybersecurity pillar studies passing Pass 4ac); policy-social-events.jsonl (146 -> 156-160, 10-14 chronological liability_law milestones 2021-2026 with infrastructure_non_ip). Leave other 7 security domains=0, forecasts=0, claim_audits=39, and P5.xx untouched; every metric verbatim-verified from live SQLite or cached primary sources. **[CHOSEN]**
+  - Populate only security-audits.jsonl and defer real-world-rcts.jsonl and policy-social-events.jsonl despite explicit ROADMAP.md Target Files.
+  - Pre-populate agentic_prompt_injection (P4.27), weight_security_proliferation (P4.28), or cbrn_dual_use_uplift (P4.29) rows during P4.26.
+- **Chosen Option**: (Recommended) Populate all 3 ROADMAP.md targets strictly inside Pillar 1/6: security-audits.jsonl (0 -> 24-28 append-only rows, 100% cyber_offense_defense, all 5 asymmetry_role strata with >=4 each for offense/defense/latency/insurability and >=2 dual_use_asymmetry); real-world-rcts.jsonl (42 -> 46-48, untouched P4.24 rows + 4-6 cybersecurity pillar studies passing Pass 4ac); policy-social-events.jsonl (146 -> 156-160, 10-14 chronological liability_law milestones 2021-2026 with infrastructure_non_ip). Leave other 7 security domains=0, forecasts=0, claim_audits=39, and P5.xx untouched; every metric verbatim-verified from live SQLite or cached primary sources.
+- **Rationale**: Fulfills all 3 ROADMAP.md Target Files, balances offense, automated defense, legacy latency, and cyber-insurability evidence, and preserves clean boundaries for P4.27-P4.32.
+- **Affected Files**: `data/audits/security-audits.jsonl`, `data/observations/real-world-rcts.jsonl`, `data/macro/policy-social-events.jsonl`, `data/observations/sources.jsonl`, `data/audits/prisma-logs.jsonl`
+
+### P4.26-Q3: Three-Clock offense-vs-defense asymmetry framework and insurability/regulatory-freeze tests
+- **Recorded**: `2026-12-26T22:58:36Z` · **Reversibility**: `easy`
+- **Question**: What analytical framework prevents cross-unit pooling across %, days, USD, and counts while rigorously testing cyber-insurability break and emergency regulatory-freeze hypotheses?
+- **Options Considered**:
+  - (Recommended) Implement zero cross-unit grand mean (stratified strictly by asymmetry_role, empirical_metric_unit, and countermeasure maturity), live Cybench/ExploitBench + field/cybersecurity + P2.15 Lag 1/2 panel, Three-Clock decomposition (Discovery/Exploit Synthesis vs Automated Patching/Verification vs Enterprise/Legacy OT MTTR with Window-of-Vulnerability ratio MTTR_enterprise/TTE_automated), and symmetric tests of Cyber-Insurability Break vs Emergency Regulatory Freeze. **[CHOSEN]**
+  - Compute a single composite cyber-offense-wins score averaging Cybench %, MTTR days, and insurance premium changes.
+  - Write a qualitative essay without an automated SQLite-backed asymmetry engine or explicit Window-of-Vulnerability ratio math.
+- **Chosen Option**: (Recommended) Implement zero cross-unit grand mean (stratified strictly by asymmetry_role, empirical_metric_unit, and countermeasure maturity), live Cybench/ExploitBench + field/cybersecurity + P2.15 Lag 1/2 panel, Three-Clock decomposition (Discovery/Exploit Synthesis vs Automated Patching/Verification vs Enterprise/Legacy OT MTTR with Window-of-Vulnerability ratio MTTR_enterprise/TTE_automated), and symmetric tests of Cyber-Insurability Break vs Emergency Regulatory Freeze.
+- **Rationale**: Extends P4.24/P4.25 anti-pooling discipline to cybersecurity and isolates legacy enterprise/OT patch-deployment latency relative to automated exploit/patch clocks as the true structural asymmetry.
+- **Affected Files**: `packages/cli/src/cyber-asymmetry.ts`, `packages/cli/test/cyber-asymmetry.test.ts`, `content/audits/cybersecurity-offense-defense-asymmetry.md`
+
+### P4.26-Q4: Validator Pass 4ae, Pass 4p liability_law guard, shared View #47 & analyze:cyber CLI
+- **Recorded**: `2026-12-26T22:58:36Z` · **Reversibility**: `moderate`
+- **Question**: What mechanical validation invariants, SQLite projections, and CLI tooling should enforce defensive hygiene and serve as shared infrastructure for P4.26-P4.31?
+- **Options Considered**:
+  - (Recommended) Ship Pass 4ae (7 invariants incl. target_model_id union check, metric/unit pairing, pct bounds, deduped linked_blocker_ids >= 1 + asymmetry_role/counter_evidence_summary completeness, defensive-only prose hygiene scan, >=2017-01-01 floor, confirmed-incident E1-E4 floor) + Pass 4p liability_law guard + negative tests in pipeline.test.ts; shared SQLite View #47 v_security_threat_audits (47 -> 48 exports, same-unit ratio/delta only); and zero-dep packages/cli/src/cyber-asymmetry.ts (bun run analyze:cyber [--json] + tests). **[CHOSEN]**
+  - Add rows to security-audits.jsonl without Pass 4ae, a shared SQLite view, or a reproducible CLI analyzer.
+  - Create a cyber-only SQLite view (v_cyber_only) instead of a shared v_security_threat_audits view reusable across P4.26-P4.31.
+- **Chosen Option**: (Recommended) Ship Pass 4ae (7 invariants incl. target_model_id union check, metric/unit pairing, pct bounds, deduped linked_blocker_ids >= 1 + asymmetry_role/counter_evidence_summary completeness, defensive-only prose hygiene scan, >=2017-01-01 floor, confirmed-incident E1-E4 floor) + Pass 4p liability_law guard + negative tests in pipeline.test.ts; shared SQLite View #47 v_security_threat_audits (47 -> 48 exports, same-unit ratio/delta only); and zero-dep packages/cli/src/cyber-asymmetry.ts (bun run analyze:cyber [--json] + tests).
+- **Rationale**: One shared v_security_threat_audits view and hardened Pass 4ae provide reusable, mechanically tested defensive guardrails across all six AI Security Pillar steps.
+- **Affected Files**: `packages/cli/src/validator.ts`, `packages/cli/src/db-builder.ts`, `packages/cli/src/cyber-asymmetry.ts`, `packages/cli/test/cyber-asymmetry.test.ts`, `packages/cli/test/pipeline.test.ts`, `packages/cli/src/index.ts`, `package.json`
+
+### P4.26-Q5: src-cyber-* primary sources, 8-section monograph, blocker/mechanism sync & Finding #61
+- **Recorded**: `2026-12-26T22:58:36Z` · **Reversibility**: `easy`
+- **Question**: How should P4.26 handle primary-source provenance (WAF-403 hosts & ring1b-cards isolation), monograph structure, blocker/mechanism enrichment, and Paper VIII Finding #61?
+- **Options Considered**:
+  - (Recommended) Reuse all existing canonical cyber/eval/RCT source_ids + live-cache ~18-26 new metadata_only sources strictly using src-cyber-* prefixes (disjoint from ring1b-cards prefixRe, real SHA-256 on HTTP-200 and honest null SHA on WAF-403/paywalls, zero bypass) + PRISMA log (76 -> 77); author 8-section content/audits/cybersecurity-offense-defense-asymmetry.md; enrich blk/adversarial-agentic-security (5/5), blk/liability-insurability-trust (4/5), and mech-open-weight-proliferation-security-asymmetry (preserving YAML comments); append Paper VIII Finding #61 (60 -> 61); update ATTRIBUTION.md, AGENTS.md, and ROADMAP.md [x]. **[CHOSEN]**
+  - Mint duplicate source_ids for existing cyber model blogs or bypass WAF-gated corporate security reports instead of recording honest null SHA.
+- **Chosen Option**: (Recommended) Reuse all existing canonical cyber/eval/RCT source_ids + live-cache ~18-26 new metadata_only sources strictly using src-cyber-* prefixes (disjoint from ring1b-cards prefixRe, real SHA-256 on HTTP-200 and honest null SHA on WAF-403/paywalls, zero bypass) + PRISMA log (76 -> 77); author 8-section content/audits/cybersecurity-offense-defense-asymmetry.md; enrich blk/adversarial-agentic-security (5/5), blk/liability-insurability-trust (4/5), and mech-open-weight-proliferation-security-asymmetry (preserving YAML comments); append Paper VIII Finding #61 (60 -> 61); update ATTRIBUTION.md, AGENTS.md, and ROADMAP.md [x].
+- **Rationale**: Guarantees 0-diff Phase 3 offline replay, obeys non-bypass/zero-synthetic-SHA guardrails, couples Ring 4 security data directly into blockers/mechanisms, and logs Paper VIII Finding #61 cleanly.
+- **Affected Files**: `data/observations/sources.jsonl`, `data/audits/prisma-logs.jsonl`, `content/audits/cybersecurity-offense-defense-asymmetry.md`, `data/registries/blockers.yaml`, `data/synthesis/mechanisms.yaml`, `data/synthesis/findings.jsonl`, `ATTRIBUTION.md`, `AGENTS.md`, `ROADMAP.md`
 
