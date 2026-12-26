@@ -13,12 +13,12 @@
 | **Phase 1** | Bun/TS Workspace, 38 Zod v4 Schemas, 308 Seeds, Validator, SQLite, Parquet & CI | `P1.01` (1) | 1 / 1 | Complete |
 | **Phase 2** | Ring 1A — Models, Evaluations, Compute, Pricing & Epoch Validation | `P2.01`–`P2.15` (15) | 15 / 15 | **Complete** |
 | **Phase 3** | Ring 1B — Training Data Universe, Copyright Moats, Scientific Fields, AI-Slopification & Wave 3 | `P3.01`–`P3.14` (14) | 14 / 14 | **Complete (Zero-Gap Certified)** |
-| **Phase 4** | Curated Dossiers, Ring 2 Infra/SPOF/Forensic SPVs/Private Credit/Governance & Ring 4 AI Security Pillar/Audits | `P4.01`–`P4.32` (32) | 1 / 32 | In Progress (`P4.02` next) |
+| **Phase 4** | Curated Dossiers, Ring 2 Infra/SPOF/Forensic SPVs/Private Credit/Governance & Ring 4 AI Security Pillar/Audits | `P4.01`–`P4.32` (32) | 2 / 32 | In Progress (`P4.03` next) |
 | **Phase 5** | Ring 2B — Embodied AI, Robotics Scaling, Hardware SPOFs, Unemployment & Repetitive-Workspace Replacement | `P5.01`–`P5.09` (9) | 0 / 9 | Pending |
 | **Phase 6** | Ring 3B — *Figures Behind*: Biographies, Documentary Psychobiography, Worldviews & Power/Schism Networks | `P6.01`–`P6.06` (6) | 0 / 6 | Pending |
 | **Phase 7** | Ring 3 Long-Durée History/Geopolitics/China Stack & Python/Quarto 8-Paper Monograph Suite (incl. Paper VIII Epilogue) | `P7.01`–`P7.22` (22) | 0 / 22 | Pending |
 | **Phase 8** | 10-Lens Interactive Observatory, Red-Team Revalidation & Public Release Gate | `P8.01`–`P8.14` (14) | 0 / 14 | Pending |
-| **Total** | **Full Concentric 8-Paper & 10-Lens Program** | **114 Atomic Steps** | **32 / 114** | **Phases 0–3 Complete · Phase 4 In Progress (`P4.02` next)** |
+| **Total** | **Full Concentric 8-Paper & 10-Lens Program** | **114 Atomic Steps** | **33 / 114** | **Phases 0–3 Complete · Phase 4 In Progress (`P4.03` next)** |
 
 ---
 
@@ -246,7 +246,8 @@ To start any step in a fresh session, copy the matching prompt from [STEP_PROMPT
   - **Target Files**: `content/models/<org>/<model>.md` (Transformer 2017, BERT, GPT-2, GPT-3, Chinchilla, ChatGPT, LLaMA-1, GPT-4, Pythia, Mixtral)
   - **Objective & Gate**: Write concise, structured dossiers with verified architecture, compute, release-day vs. independent evals, and primary source digests/snapshots.
 
-- [ ] **`P4.02`** `[DOSSIER]` **Author Tier-1 Anchor Model Dossiers — Wave B (2024–2026+)**
+- [x] **`P4.02`** `[DOSSIER]` **Author Tier-1 Anchor Model Dossiers — Wave B (2024–2026+)**
+  - **Completed**: `2026-12-26` — Authored all `12 / 12` Wave B canonical dossiers under `content/models/<org>/<model>.md` (completing **`22 / 22` Tier-1 anchor models** across Waves A+B) and upgraded [`content/models/README.md`](./content/models/README.md) with the 12-row Wave B matrix + `2025–2026` Tier-2 Frontier Successor Bridge (`GPT-Ada` ECI `177.25`, `Claude Opus 4.6` METR `v1.1` `718.8 min`, `DeepSeek V4.1 Flash 1017` MIT `$0.147/M`, `Kimi K3.1 Pro` `2.78T/104B` MoE); kept `gpt-6.1-skydive` (`0` evals/composites) strictly isolated from `gpt-6.1-terra` (`ECI 167.52`), documented `DeepSeek-V3` vs `Llama 3.1 405B` (`11.5×` FLOP / `9.81×` cost inversion), pure `V3→R1` RLVR ablation (`+6.90` ECI, `AIME +37.50pp`, `KernelBench L2 12×`, `IFEval -4.8pp`, `HarmBench ~46pp` below closed peers), controlled TTC effort curves (`o3` `ARC-AGI-1 41.5%→60.8%` vs `ARC-AGI-2 6.53%`), and `2.43×–4.28×` scaffold variance (`o3 OSWorld` / `Claude 4 Sonnet Terminal-Bench 1.0`); appended `find-wave-b-moe-rlvr-ttc-efficiency-inversion-and-harness-variance-2026` to `data/synthesis/findings.jsonl` (`37` findings, `43,391` canonical rows) and queued `10` Wave B audit flags (`#6`–`#15`) for Phase 4 Wave 1 Convergence.
   - **Depends On**: `P2.15`, `P3.09`, `P3.13`
   - **Target Files**: `content/models/<org>/<model>.md` (OLMo, Gemini 1.5 Pro, GPT-4o, Claude 3.5 Sonnet, Llama 3.1 405B, o1, Qwen 2.5, DeepSeek-V3, DeepSeek-R1, o3, Claude 4, GPT-6.1/Skydive + latest frontier)
   - **Objective & Gate**: Complete Wave B dossiers capturing MoE/MLA efficiency, RLVR/test-time compute, and real-time computer-use architectures.

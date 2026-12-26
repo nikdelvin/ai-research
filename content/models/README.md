@@ -1,7 +1,7 @@
 # Tier-1 Anchor Model Dossiers (`content/models/`)
 
-> **Status**: Wave A (`P4.01`, `2017–2023`): **`10 / 10` Complete** · Wave B (`P4.02`, `2024–2026+`): Pending (`12` models)  
-> **Epistemic Rule**: Every number, evaluation, FLOP estimate, pricing point, citation count, and legal citation below reconciles 1:1 to `dist/ai-research.sqlite` (`43,389` canonical rows) and cached upstream artifacts — zero fabricated specs, zero raw eval prompts, zero magnet links.
+> **Status**: Wave A (`P4.01`, `2017–2023`): **`10 / 10` Complete** · Wave B (`P4.02`, `2024–2026+`): **`12 / 12` Complete (`22 / 22` Tier-1 Anchor Models)**  
+> **Epistemic Rule**: Every number, evaluation, FLOP estimate, pricing point, citation count, and legal citation below reconciles 1:1 to `dist/ai-research.sqlite` (`43,391` canonical rows) and cached upstream artifacts — zero fabricated specs, zero raw eval prompts, zero magnet links.
 
 ## Wave A — Foundations, Scaling Laws & Early Open/Closed Bifurcation (`2017–2023`, `P4.01`)
 
@@ -28,8 +28,53 @@
 4. **Google Brain Merger Labeling**: `Transformer (2017)` and `BERT-Large (2018)` originated at Google Research/Brain (US) and inherit `google-deepmind` (`GB`) from the 2023 merger.
 5. **Corpus Taxonomy Coarseness**: `Transformer (2017)` WMT14 parallel corpora and `GPT-2` WebText map `100%` to `src/common-crawl`; `BERT-Large` folds BooksCorpus (`24.2%`) into the `src/wikipedia-wikidata` row.
 
-## Wave B — Open-Science, Omni-Modal, RLVR & Computer-Use (`2024–2026+`, Pending `P4.02`)
+## Wave B — Open-Science, Omni-Modal, RLVR & Computer-Use (`2024–2026+`, `P4.02`)
 
-`allenai/olmo-7b` · `google-deepmind/gemini-1.5-pro` · `openai/gpt-4o-2024-05` · `anthropic/claude-3.5-sonnet-2024-06` · `meta-ai/llama-3.1-405b` · `openai/o1-preview` · `alibaba-qwen/qwen-2.5-72b` · `deepseek/deepseek-v3` · `deepseek/deepseek-r1` · `openai/o3` · `anthropic/claude-4-sonnet` · `openai/gpt-6.1-skydive`
+| Model | Release | Era | Openness / SPDX | Arch (`Total / Active B`) | Est. FLOPs (MFU) | Tokens (`tok/p`) | ECI (`2026-12`) | Data Tier | Evals / Comps / Prices | Cites (Vel/yr) |
+| :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| [`OLMo-7B`](./allenai/olmo-7b.md) | `2024-02-01` | `epoch-3` | `L4` / `Apache-2.0` | `dense` (`7.0B`) | `1.03e23` *(exact)* | `2.46T` (`351.4`) | — | `E1` | `10 / 33 / 0` | `1,077` (`436/yr`) |
+| [`Gemini 1.5 Pro`](./google-deepmind/gemini-1.5-pro.md) | `2024-02-15` | `epoch-3` | `L0` / `Proprietary` | `moe` (*undisc.*) | *undisc.* (`TPU v4`) | *undisc.* | —† | `E2` | `25 / 0 / 1` | `6,034` (`2,653/yr`) |
+| [`GPT-4o (May 2024)`](./openai/gpt-4o-2024-05.md) | `2024-05-13` | `epoch-3` | `L0` / `Proprietary` | *undisc.* | *undisc.* | *undisc.* | `128.56` | `E2` | `113 / 48 / 12` | — |
+| [`Claude 3.5 Sonnet`](./anthropic/claude-3.5-sonnet-2024-06.md) | `2024-06-20` | `epoch-3` | `L0` / `Proprietary` | *undisc.* | `2.70e25` *(spec.)* | *undisc.* | `130.00`‡ | `E2` | `63 / 48 / 7` | — |
+| [`Llama 3.1 405B`](./meta-ai/llama-3.1-405b.md) | `2024-07-23` | `epoch-3` | `L1` / `Llama-3.1` | `dense` (`405B`) | `3.80e25` (`0.404`) | `15.6T` (`38.5`) | `128.24` | `E2`+`E3` | `51 / 4 / 2` | `33,717` (`16,179/yr`) |
+| [`OpenAI o1 (preview)`](./openai/o1-preview.md) | `2024-09-12` | `epoch-4` | `L0` / `Proprietary` | *undisc.* | *undisc.* | *undisc.* | `133.42` | `E2` | `22 / 35 / 6` | — |
+| [`Qwen 2.5 72B`](./alibaba-qwen/qwen-2.5-72b.md) | `2024-09-19` | `epoch-3` | `L1` / `Qwen-Lic.` | `dense` (`72.7B`) | `7.80e24` | `18.0T` (`247.6`) | `127.56` | `E2` | `57 / 33 / 15` | `13,773` (`6,865/yr`) |
+| [`DeepSeek-V3`](./deepseek/deepseek-v3.md) | `2024-12-26` | `epoch-3` | `L1` / `DeepSeek-Lic.` | `moe` (`671 / 37B`) | `3.30e24` (`0.195`) | `14.8T` | `131.74` | `E2` | `61 / 30 / 30` | `10,573` (`5,256/yr`) |
+| [`DeepSeek-R1`](./deepseek/deepseek-r1.md) | `2025-01-20` | `epoch-4` | `L2` / `MIT` | `moe` (`671 / 37B`) | `3.30e24`§ | `14.8T`§ | `138.64` | `E2` | `50 / 27 / 25` | `21,209` (`11,033/yr`) |
+| [`OpenAI o3`](./openai/o3.md) | `2025-04-16` | `epoch-4` | `L0` / `Proprietary` | *undisc.* | *undisc.* | *undisc.* | `146.89` | `E2` | `82 / 33 / 7` | — |
+| [`Claude 4 Sonnet`](./anthropic/claude-4-sonnet.md) | `2025-05-22` | `epoch-4` | `L0` / `Proprietary` | *undisc.* | *undisc.* | *undisc.* | `142.00` | `E2` | `92 / 35 / 11` | — |
+| [`GPT-6.1 Skydive`](./openai/gpt-6.1-skydive.md) | `2026-12-01` | `epoch-4` | `L0` / `Proprietary` | *undisc.* | *undisc.* | *undisc.* | — | `E2` | `0 / 0 / 0` | — |
 
-- **Companion Synthesis**: [Epoch 0–4 Validation](../eras/epoch-0-to-4-validation.md) · [Training Usage Evidence Ledger](../corpora/training-usage-evidence-ledger.md) · [Copyright Litigation & Licensing Moats](../corpora/copyright-litigation-and-licensing-moats.md)
+*†Tier-2 dated variants `gemini-1.5-pro-may-2024` (`ECI 125.91`) & `sept-2024` (`130.47`) carry ECI · ‡Epoch ECI scale reference anchor (`ci: null`) · §Shared `DeepSeek-V3-Base` (`<1%` / `~2e22` FLOP RLVR incremental).*
+
+## `2025–2026` Tier-2 Frontier Successor Bridge (`models_tier2`, Reference Ceiling)
+
+| Tier-2 Model (`id`) | Release | Openness / SPDX | Arch (`Total / Active B`) | `epoch_eci` | `METR v1.1 p50` | Min Blended (`$/M`) |
+| :--- | :--- | :--- | :--- | :---: | :---: | :---: |
+| `openai/gpt-ada` | `2026-12-21` | `L0` / `Proprietary` | *undisc.* | **`177.25`** | — | — |
+| `anthropic/claude-opus-5.6` | `2026-12-21` | `L0` / `Proprietary` | *undisc.* | **`174.70`** | — | `$8.00` |
+| `openai/gpt-6.3-astra` | `2026-12-11` | `L0` / `Proprietary` | *undisc.* | **`174.66`** | — | `$16.00` |
+| `google-deepmind/gemini-4-neon` | `2026-11-18` | `L0` / `Proprietary` | *undisc.* | **`170.89`** | — | `$6.00` |
+| `openai/gpt-6.1-terra` *(≠ `skydive`!)* | `2026-10-26` | `L0` / `Proprietary` | *undisc.* | **`167.52`** | — | `$2.00` |
+| `meta-ai/muse-wonder` | `2026-10-12` | `L0` / `Proprietary` | *undisc.* | **`161.66`** | — | `$8.00` |
+| `moonshot-ai/kimi-k3.1-pro` | `2026-10-23` | `L1` / `kimi-k3.1-pro` | `moe` (`2,780.1 / 104B`) | **`161.08`** | — | — |
+| `deepseek/deepseek-v4.1-flash-1017` | `2026-10-17` | `L2` / `MIT` | `moe` (`552 / 16B`) | **`158.75`** | — | **`$0.147`** |
+| `alibaba-qwen/qwen-3.8-max` | `2026-07-19` | `L0` / `Proprietary` | `moe` (`2,400 / 95B`) | **`157.40`** | — | `$2.48` |
+| `anthropic/claude-opus-4.6` | `2026-02-05` | `L0` / `Proprietary` | *undisc.* | `155.96` | **`718.8 min`** | `$10.00` |
+| `google-deepmind/gemini-3.1-pro` | `2026-02-19` | `L0` / `Proprietary` | *undisc.* | `155.75` | **`384.1 min`** | `$4.50` |
+| `openai/gpt-5.2` | `2025-12-11` | `L0` / `Proprietary` | *undisc.* | `154.37` | **`352.2 min`** | `$4.81` |
+
+## Cross-Wave Audit Flags Surfaced by `P4.02` (Queued for Phase 4 Wave 1 Convergence)
+
+6. **`src-arxiv-2402-00838` (`OLMo-7B`) & `src-arxiv-2407-21783` (`Llama 3 Herd`)**: Both hold `local_path: null` in `sources.jsonl` (queued for Phase 4 Wave 2 digest capture).
+7. **`google-deepmind/gemini-1.5-pro` Canonical Split**: `0` composites and only `$0/$0` preview pricing sit on the Tier-1 row, while `ECI 125.91/130.47` and `$5.25/M` live on Tier-2 dated variants; `Vals.ai` `GPQA Diamond` (`58.33%`) likely aliases `002` (`2024-09`).
+8. **`openai/gpt-4o-2024-05` OpenRouter Alias Skew**: Unversioned `openrouter` (`$4.375/M`, `$2.50/$10`) routes to the `2024-08-06` SKU rather than `2024-05-13` (`$7.50/M`).
+9. **`meta-ai/llama-3.1-405b` Sparse Historical Series**: Only `1` LMArena snapshot (`2026-12-23` FP8) and `2` pricing rows (`2026-09..12`).
+10. **`openai/o1-preview` Citation Link**: `ue-e2-openai-o1-o3-rlvr` cites `src-e2-wave3-computer-use-ide-disclosures-2024-2026` instead of `src-system-card-openai-o1-2024`.
+11. **`alibaba-qwen/qwen-2.5-72b` Duplicate `MATH L5` + VLM Mis-Attribution**: Identical `59.82%` HF v2 row appears under both `bench/math [level-5]` and `bench/math-level-5`; `bench/osworld-verified [v1] = 5.0%` carries harness `qwen2.5-vl-72b-instruct` (VLM sibling).
+12. **`deepseek/deepseek-v3` License Tag Parity**: `models.yaml` lists `DeepSeek-Model-License` while `src-hf-card-deepseek-deepseek-v3` stores `Custom-Open-Weights`.
+13. **`deepseek/deepseek-r1` Consumer-HW Flag & `rev-05-28` Mixing**: `consumer_hw_runnable_date: 2025-01-25` reflects `1.5B–32B` distilled checkpoints rather than `671B` weights (`~336 GB` 4-bit); `ARC-AGI` `rev-05-28` rows attach to base `r1` alongside Tier-2 `deepseek-r1-may-2025`.
+14. **`openai/o3` Release Date & Pre-Cut Pricing**: Epoch CSV records Dec 20, 2024 preview vs. canonical GA `2025-04-16`; `pricing_perf` starts `2025-06-28` (`$3.50/M`), missing the pre-June-10 `$17.50/M` launch SKU.
+15. **`anthropic/claude-4-sonnet` Display Scope & Missing `METR v1.1`**: `name` reads *"Sonnet / Opus Family"* while all `92`/`35`/`11` rows measure strictly `Sonnet 4`; `metr_horizon_50` carries `v1.0` (`73.66 min`) without `v1.1`.
+
+- **Companion Synthesis**: [Epoch 0–4 Validation](../eras/epoch-0-to-4-validation.md) · [Training Usage Evidence Ledger](../corpora/training-usage-evidence-ledger.md) · [Copyright Litigation & Licensing Moats](../corpora/copyright-litigation-and-licensing-moats.md) · [Wave 3 Computer-Use Telemetry](../corpora/wave3-computer-use-telemetry.md)

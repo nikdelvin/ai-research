@@ -94,5 +94,109 @@
       "content/models/README.md"
     ],
     "user_override_applied": false
+  },
+  {
+    "step_id": "P4.02",
+    "phase": 4,
+    "recorded_at": "2026-12-26T05:09:00.000Z",
+    "question_id": "P4.02-Q1",
+    "topic": "Wave B canonical scope vs. '+ latest frontier' phrase in ROADMAP.md",
+    "question": "Should P4.02 author strictly the 12 canonical Wave B Tier-1 models from data/registries/models.yaml (completing 22/22 Tier-1 coverage) while embedding 2025-2026 Tier-2 frontier successor lineage notes and a Frontier Bridge table in content/models/README.md, or mint ad-hoc Tier-2 dossiers outside models.yaml?",
+    "options": [
+      "(Recommended) Author strictly the 12/12 canonical Tier-1 Wave B models from data/registries/models.yaml (1:1 path naming) + 2025-2026 Tier-2 Frontier Successor Bridge in README.md",
+      "Mint ad-hoc dossiers for selected Tier-2 frontier models outside data/registries/models.yaml"
+    ],
+    "recommended_option": "(Recommended) Author strictly the 12/12 canonical Tier-1 Wave B models from data/registries/models.yaml (1:1 path naming) + 2025-2026 Tier-2 Frontier Successor Bridge in README.md",
+    "chosen_option": "(Recommended) Author strictly the 12/12 canonical Tier-1 Wave B models from data/registries/models.yaml (1:1 path naming) + 2025-2026 Tier-2 Frontier Successor Bridge in README.md",
+    "rationale": "Preserves P4.01-Q1's exact 1:1 models.yaml path contract (22/22 Tier-1 complete), avoids arbitrary selection across 1,177 Tier-2 rows, and still anchors late-2026 frontier ceilings (GPT-Ada ECI 177.25, Claude Opus 5.6 174.70, GPT-6.3 Astra 174.66, Gemini 4 Neon 170.89, Kimi K3.1 Pro 161.08, DeepSeek V4.1 Flash 1017 158.75, Claude Opus 4.6 METR v1.1 718.8 min).",
+    "reversibility": "easy",
+    "affected_files": [
+      "content/models/README.md",
+      "content/models/allenai/olmo-7b.md",
+      "content/models/google-deepmind/gemini-1.5-pro.md",
+      "content/models/openai/gpt-4o-2024-05.md",
+      "content/models/anthropic/claude-3.5-sonnet-2024-06.md",
+      "content/models/meta-ai/llama-3.1-405b.md",
+      "content/models/openai/o1-preview.md",
+      "content/models/alibaba-qwen/qwen-2.5-72b.md",
+      "content/models/deepseek/deepseek-v3.md",
+      "content/models/deepseek/deepseek-r1.md",
+      "content/models/openai/o3.md",
+      "content/models/anthropic/claude-4-sonnet.md",
+      "content/models/openai/gpt-6.1-skydive.md"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P4.02",
+    "phase": 4,
+    "recorded_at": "2026-12-26T05:09:00.000Z",
+    "question_id": "P4.02-Q2",
+    "topic": "GPT-6.1 Skydive zero-eval posture and strict separation from GPT-6.1 Terra",
+    "question": "How should P4.02 handle openai/gpt-6.1-skydive having 0 evals, 0 composites, 0 pricing rows, and 0 compute rows 25 days post-launch?",
+    "options": [
+      "(Recommended) Preserve 0/0/0/0 honestly as a Wave 3 launch-window gap, enforce strict separation from Tier-2 openai/gpt-6.1-terra (ECI 167.52), and anchor desktop reliability limits to P3.13",
+      "Backfill openai/gpt-6.1-terra evals and ECI onto openai/gpt-6.1-skydive"
+    ],
+    "recommended_option": "(Recommended) Preserve 0/0/0/0 honestly as a Wave 3 launch-window gap, enforce strict separation from Tier-2 openai/gpt-6.1-terra (ECI 167.52), and anchor desktop reliability limits to P3.13",
+    "chosen_option": "(Recommended) Preserve 0/0/0/0 honestly as a Wave 3 launch-window gap, enforce strict separation from Tier-2 openai/gpt-6.1-terra (ECI 167.52), and anchor desktop reliability limits to P3.13",
+    "rationale": "Enforces AGENTS.md Section 6 non-conflation rule (gpt-6.1-terra != gpt-6.1-skydive) and zero-fabrication standard while still synthesizing Wave 3 computer-use telemetry and the p^n reliability wall.",
+    "reversibility": "easy",
+    "affected_files": [
+      "content/models/openai/gpt-6.1-skydive.md",
+      "content/models/README.md"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P4.02",
+    "phase": 4,
+    "recorded_at": "2026-12-26T05:09:00.000Z",
+    "question_id": "P4.02-Q3",
+    "topic": "Handling 10 Wave B upstream data, provenance, and aliasing anomalies",
+    "question": "P4.02 surfaced 10 upstream anomalies (null local_path on arXiv 2402.00838 & 2407.21783, Gemini 1.5 Pro Tier-1/Tier-2 split, GPT-4o OpenRouter 2024-08-06 skew, sparse Llama 3.1 405B LMArena/pricing, o1-preview citation link, Qwen 2.5 72B duplicate MATH L5 + VLM OSWorld mis-attribution, DeepSeek-V3 license tag parity, DeepSeek-R1 consumer-HW flag & rev-05-28 mixing, o3 preview date & pre-cut pricing, Claude 4 Sonnet display scope & missing METR v1.1). Should P4.02 mutate Phase 2/3 tables now or queue them for Phase 4 Wave 1 Convergence?",
+    "options": [
+      "(Recommended) Keep P4.02 strictly dossier-scoped; document all 10 anomalies honestly and queue adapter-safe remediation for Phase 4 Wave 1/2 Convergence",
+      "Patch Phase 2/3 JSONL and YAML tables directly inside P4.02"
+    ],
+    "recommended_option": "(Recommended) Keep P4.02 strictly dossier-scoped; document all 10 anomalies honestly and queue adapter-safe remediation for Phase 4 Wave 1/2 Convergence",
+    "chosen_option": "(Recommended) Keep P4.02 strictly dossier-scoped; document all 10 anomalies honestly and queue adapter-safe remediation for Phase 4 Wave 1/2 Convergence",
+    "rationale": "Mirrors P4.01-Q3; avoids breaking 33/33 zero-diff offline adapter replays and certified 0-gap Phase 2/3 inventories while recording every discrepancy transparently as audit flags #6-#15.",
+    "reversibility": "moderate",
+    "affected_files": [
+      "content/models/README.md",
+      "content/models/allenai/olmo-7b.md",
+      "content/models/google-deepmind/gemini-1.5-pro.md",
+      "content/models/openai/gpt-4o-2024-05.md",
+      "content/models/meta-ai/llama-3.1-405b.md",
+      "content/models/openai/o1-preview.md",
+      "content/models/alibaba-qwen/qwen-2.5-72b.md",
+      "content/models/deepseek/deepseek-v3.md",
+      "content/models/deepseek/deepseek-r1.md",
+      "content/models/openai/o3.md",
+      "content/models/anthropic/claude-4-sonnet.md"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P4.02",
+    "phase": 4,
+    "recorded_at": "2026-12-26T05:09:00.000Z",
+    "question_id": "P4.02-Q4",
+    "topic": "Paper VIII synthesis ledger update for Wave B empirical laws",
+    "question": "Should P4.02 append a single verified multi-ring finding covering MoE/FP8 compute inversion, controlled V3->R1 RLVR ablation, controlled TTC effort curves, and harness variance to data/synthesis/findings.jsonl?",
+    "options": [
+      "(Recommended) Append find-wave-b-moe-rlvr-ttc-efficiency-inversion-and-harness-variance-2026 to data/synthesis/findings.jsonl",
+      "Author dossiers only with no synthesis ledger entry"
+    ],
+    "recommended_option": "(Recommended) Append find-wave-b-moe-rlvr-ttc-efficiency-inversion-and-harness-variance-2026 to data/synthesis/findings.jsonl",
+    "chosen_option": "(Recommended) Append find-wave-b-moe-rlvr-ttc-efficiency-inversion-and-harness-variance-2026 to data/synthesis/findings.jsonl",
+    "rationale": "Quantitatively anchors Paper VIII and Lens 10 to Wave B's decisive structural laws (11.5x FLOP / 9.81x cost inversion, +6.90 ECI from <1% GRPO vs -4.8pp IFEval & ~46pp safety gap, OOD TTC ceilings, and 2.43x-4.28x scaffold variance).",
+    "reversibility": "easy",
+    "affected_files": [
+      "data/synthesis/findings.jsonl",
+      "content/models/README.md"
+    ],
+    "user_override_applied": false
   }
 ]
