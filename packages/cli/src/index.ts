@@ -51,6 +51,7 @@ import {
 import { analyzeRing1a } from './ring1a-analysis.ts'
 import { analyzeFields } from './ring1b-field-analysis.ts'
 import { buildRing1bCoverageInventory, writeRing1bInventoryArtifacts } from './ring1b-inventory.ts'
+import { analyzeSpofDag } from './spof-dag-analysis.ts'
 import { validateDataset } from './validator.ts'
 
 const rootDir = resolve(import.meta.dir, '../../..')
@@ -74,6 +75,7 @@ Usage:
   bun run search "<fts>" [--limit N]                            Full-text search across all indexed entities
   bun run analyze:ring1a [--json]                               Run reproducible Ring 1A P2.15 statistical validation suite
   bun run analyze:fields [--json]                               Run reproducible Ring 1B P3.11 28-field token triangulation & OLS suite
+  bun run analyze:spof [--json]                                 Run reproducible Ring 2 P4.11 SPOF DAG & compound-shock modeling suite
   bun run inventory:models [--json] [--write] [--html <path>]   Generate 5-state epistemic 1,199-model coverage inventory & gap audit
   bun run inventory:ring1b [--json] [--write] [--html <path>]   Generate 5-domain Ring 1B epistemic coverage inventory & HTML explorer
   bun run runner:status [--json]                                Show Autonomous Phase Runner (Phases 4-8) state & remaining steps
@@ -564,6 +566,48 @@ const main = async (): Promise<void> => {
     console.table(report.top5VsNonTop5)
     console.table(report.partialVarianceDecompositions)
     console.log('Counter-Evidence Diagnostics:', JSON.stringify(report.counterEvidence, null, 2))
+    return
+  }
+
+  if (command === 'analyze:spof') {
+    const jsonFlag = args.includes('--json')
+    const report = analyzeSpofDag(dbPath)
+    if (jsonFlag) {
+      console.log(JSON.stringify(report, null, 2))
+      return
+    }
+    const t = report.topology
+    const e = report.liveExposure
+    console.log('=== Ring 2 P4.11 End-to-End SPOF DAG & Compound-Shock Modeling Summary ===')
+    console.log(
+      `DAG: ${t.nodeCount} nodes | ${t.edgeCount} edges | ${t.weaklyConnectedComponents} component | cycles=${t.cycleDetected} | maxDepth=${t.maxDagDepth} | audited=${report.auditedNodesCount}/${t.nodeCount} | viewParity=${report.viewParityVerified}`
+    )
+    console.log(`Critical Path: ${t.longestCriticalPath.join(' -> ')}`)
+    console.log(
+      `Live Exposure (${e.chipQuarter}): TSMC=${e.tsmcSharePct}% | Non-China EUV=${e.nonChinaEuvSharePct}% | NVDA=${e.nvidiaSharePct}% | Custom ASIC=${e.customAsicsSharePct}% | Unbuilt DC=+${e.dcUnbuiltExpansionGw} GW (+$${e.dcUnbuiltCapexUsdB}B) | TX+US_SW=${e.txPlusUsSwSharePct}%`
+    )
+    console.table(
+      t.nodes.slice(0, 10).map((n) => ({
+        id: n.id,
+        subsystem: n.subsystem,
+        depth: n.dagDepth,
+        trans_anc: n.transitiveAncestorCount,
+        trans_desc: n.transitiveDescendantCount,
+        halt_mo: `${n.haltMonthsLow ?? '?'}-${n.haltMonthsMid}-${n.haltMonthsHigh ?? '?'}`,
+        events: n.totalLinkedEventsCount,
+        axis: n.blastAxisClass
+      }))
+    )
+    console.table(
+      report.compoundShocks.matrix.map((r) => ({
+        horizon: r.horizonLabel,
+        env: r.envelope,
+        severe_halt: `${(r.atLeastOneSevereSiliconHaltProb * 100).toFixed(1)}%`,
+        throttle: `${(r.atLeastOneGrowthThrottleProb * 100).toFixed(1)}%`,
+        dual: `${(r.simultaneousDualShockProb * 100).toFixed(1)}%`,
+        naive_19: `${(r.naiveIndependentAll19Prob * 100).toFixed(1)}%`
+      }))
+    )
     return
   }
 

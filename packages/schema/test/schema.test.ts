@@ -155,6 +155,50 @@ describe('@ai-research/schema governance and policy invariants', () => {
     })
     expect(missingBear.success).toBe(false)
     expect(missingFalsify.success).toBe(false)
+
+    const defaultLinks = ProgressBlockerSchema.parse({
+      id: 'blk/default-links',
+      order: 1,
+      name: 'Default Links Blocker',
+      ring: '2',
+      mechanism: 'Verifies additive default empty arrays for P4.11 provenance FKs.',
+      tracking_indicators: ['metric-a'],
+      current_severity_1_5: 4,
+      bull_falsification_trigger: 'Valid bull trigger threshold.',
+      bear_confirmation_trigger: 'Valid bear confirmation threshold.'
+    })
+    expect(defaultLinks.linked_chokepoint_ids).toEqual([])
+    expect(defaultLinks.source_ids).toEqual([])
+
+    const validLinks = ProgressBlockerSchema.safeParse({
+      id: 'blk/valid-links',
+      order: 2,
+      name: 'Valid Links Blocker',
+      ring: '3',
+      mechanism: 'Verifies valid SlugId entries for chokepoint and source links.',
+      tracking_indicators: ['metric-a'],
+      current_severity_1_5: 4,
+      bull_falsification_trigger: 'Valid bull trigger threshold.',
+      bear_confirmation_trigger: 'Valid bear confirmation threshold.',
+      linked_chokepoint_ids: ['tsmc-advanced-node'],
+      source_ids: ['src-tsmc-20f-fy2025']
+    })
+    expect(validLinks.success).toBe(true)
+
+    const badSlugLinks = ProgressBlockerSchema.safeParse({
+      id: 'blk/bad-slug-links',
+      order: 3,
+      name: 'Bad Slug Links Blocker',
+      ring: '3',
+      mechanism: 'Verifies malformed SlugId entries are rejected cleanly.',
+      tracking_indicators: ['metric-a'],
+      current_severity_1_5: 4,
+      bull_falsification_trigger: 'Valid bull trigger threshold.',
+      bear_confirmation_trigger: 'Valid bear confirmation threshold.',
+      linked_chokepoint_ids: ['INVALID SLUG!'],
+      source_ids: ['src-tsmc-20f-fy2025']
+    })
+    expect(badSlugLinks.success).toBe(false)
   })
 
   test('SubProviderRecord parses verified CORE 16,260 and Scolary Astro JSON shapes', () => {

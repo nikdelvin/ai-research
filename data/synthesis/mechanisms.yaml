@@ -183,7 +183,13 @@
     2025 Yujing Mw 6.0 ~125.9x less energy / ~NT$5.3B = 1.77x loss); Japan Tohoku/Kumamoto/Noto + HERP Nankai dual-model
     (60-90%+ vs. 20-50%); Helene 14d/27d restart (0 wafer halts); TX 9.174 GW (16.84% global planned, SB 6, ERCOT
     91.1 GW peak / 177.4 GW survey); LBNL ~12x indirect water (800B vs. 66B L), IE CSO 2025 7,663 GWh (23%), NL Delta
-    Fund €28B vs. €40B needed (€12B gap behind AMS -3 to -4.5 m NAP vs. Veldhoven +20-23 m NAP)
+    Fund €28B vs. €40B needed (€12B gap behind AMS -3 to -4.5 m NAP vs. Veldhoven +20-23 m NAP).
+    End-to-end DAG & compound-shock synthesis (P4.11, analyze:spof / v_spof_blast_radius, 0 parity mismatches):
+    19 nodes, 24 edges, 1 component, 0 cycles, max depth 4 (gallium-germanium 9 trans_desc vs. tsmc-advanced-node 1
+    yet 96.29% H100e / 60 mo mid halt; HBM4->TSMC sensitivity edge 24->25 edges, maxDepth 4->5, TSMC desc 1->2, HBM
+    anc 6->10); E5 Poisson 5-cluster common-mode severe silicon halt 6.2%-42.0% (2027-2030), 13.5%-70.6% (2027-2035),
+    20.2%-85.1% (2027-2040) vs. growth throttle 24.4%-75.3% (4y) / 46.7%-95.7% (9y); strongly opposes Regime A,
+    strongly favors Regime D, spurs efficiency in B/C, cushions downside via Sovereign Defense Floor in E.
   linked_blocker_ids:
     - blk/geopolitical-chokepoint-shock
     - blk/energy-grid-zoning-ceilings

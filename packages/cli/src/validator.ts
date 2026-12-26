@@ -1754,6 +1754,20 @@ export const validateDataset = (rootDir: string): ValidationReport => {
         message: `Supply chokepoint "${id}" cannot list itself in upstream_dependency_ids (self-dependency)`
       })
     }
+    const seenUpstream = new Set<string>()
+    for (const depId of upstreamIds) {
+      if (typeof depId !== 'string') continue
+      if (seenUpstream.has(depId)) {
+        errors.push({
+          pass: 'policy',
+          table: 'supply_chokepoints',
+          location: loc,
+          message: `duplicate upstream_dependency_ids entry "${depId}"`
+        })
+      } else {
+        seenUpstream.add(depId)
+      }
+    }
     if (leadLow !== null && leadMid !== null && leadLow > leadMid) {
       errors.push({
         pass: 'policy',
@@ -1942,6 +1956,57 @@ export const validateDataset = (rootDir: string): ValidationReport => {
           })
         }
       }
+    }
+  }
+
+  // Pass 4v: Blocker provenance linkage (deduped linked_chokepoint_ids/source_ids & citation requirement)
+  for (let i = 0; i < parsed.blockers.length; i += 1) {
+    const row = parsed.blockers[i]
+    if (!row) continue
+    const id = String(row.id ?? i)
+    const loc = `${loaded.blockers.filePath}#${id}`
+    const linkedChokepoints = Array.isArray(row.linked_chokepoint_ids)
+      ? row.linked_chokepoint_ids.filter((v): v is string => typeof v === 'string')
+      : []
+    const sourceIds = Array.isArray(row.source_ids)
+      ? row.source_ids.filter((v): v is string => typeof v === 'string')
+      : []
+
+    const seenChokepoints = new Set<string>()
+    for (const cpId of linkedChokepoints) {
+      if (seenChokepoints.has(cpId)) {
+        errors.push({
+          pass: 'policy',
+          table: 'blockers',
+          location: loc,
+          message: `duplicate linked_chokepoint_ids entry "${cpId}"`
+        })
+      } else {
+        seenChokepoints.add(cpId)
+      }
+    }
+
+    const seenSources = new Set<string>()
+    for (const srcId of sourceIds) {
+      if (seenSources.has(srcId)) {
+        errors.push({
+          pass: 'policy',
+          table: 'blockers',
+          location: loc,
+          message: `duplicate source_ids entry "${srcId}"`
+        })
+      } else {
+        seenSources.add(srcId)
+      }
+    }
+
+    if (linkedChokepoints.length > 0 && sourceIds.length < 1) {
+      errors.push({
+        pass: 'policy',
+        table: 'blockers',
+        location: loc,
+        message: 'blockers linking supply_chokepoints require at least 1 primary source_ids citation'
+      })
     }
   }
 

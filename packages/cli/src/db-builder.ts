@@ -1275,6 +1275,106 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
       WHERE p.category = 'natural_disaster_climate'
       ORDER BY p.date ASC, p.hazard_class ASC, p.event_id ASC
     `
+  },
+  {
+    name: 'v_spof_blast_radius',
+    sql: `
+      CREATE VIEW v_spof_blast_radius AS
+      WITH RECURSIVE
+      edges(src_id, dst_id) AS (
+        SELECT je.value AS src_id, sc.id AS dst_id
+        FROM supply_chokepoints sc, json_each(COALESCE(sc.upstream_dependency_ids, '[]')) je
+      ),
+      paths(src_id, dst_id, depth) AS (
+        SELECT src_id, dst_id, 1 AS depth
+        FROM edges
+        UNION
+        SELECT p.src_id, e.dst_id, p.depth + 1 AS depth
+        FROM paths p
+        JOIN edges e ON e.src_id = p.dst_id
+        WHERE p.depth < 32
+      ),
+      depth_agg AS (
+        SELECT dst_id AS node_id, MAX(depth) AS dag_depth
+        FROM paths
+        GROUP BY dst_id
+      ),
+      direct_up_agg AS (
+        SELECT dst_id AS node_id, COUNT(DISTINCT src_id) AS direct_upstream_count
+        FROM edges
+        GROUP BY dst_id
+      ),
+      anc_agg AS (
+        SELECT dst_id AS node_id, COUNT(DISTINCT src_id) AS transitive_ancestor_count
+        FROM paths
+        GROUP BY dst_id
+      ),
+      direct_down_agg AS (
+        SELECT src_id AS node_id, COUNT(DISTINCT dst_id) AS direct_downstream_count
+        FROM edges
+        GROUP BY src_id
+      ),
+      desc_agg AS (
+        SELECT src_id AS node_id, COUNT(DISTINCT dst_id) AS transitive_descendant_count
+        FROM paths
+        GROUP BY src_id
+      ),
+      geo_agg AS (
+        SELECT je.value AS node_id, COUNT(DISTINCT g.event_id) AS geopolitical_events_count
+        FROM v_geopolitical_export_controls g, json_each(COALESCE(g.linked_chokepoint_ids, '[]')) je
+        GROUP BY je.value
+      ),
+      dis_agg AS (
+        SELECT je.value AS node_id, COUNT(DISTINCT d.event_id) AS disaster_events_count
+        FROM v_supply_chain_disasters d, json_each(COALESCE(d.linked_chokepoint_ids, '[]')) je
+        GROUP BY je.value
+      )
+      SELECT
+        sc.id,
+        sc.name,
+        sc.category,
+        CASE
+          WHEN sc.id IN ('ndfeb-rare-earth-magnets', 'precision-robot-actuators', 'dexterous-tactile-hands')
+            THEN 'robotics'
+          WHEN sc.id IN ('copper-supply', 'heavy-duty-gas-turbines', 'grid-transformers', 'liquid-cooling-power-gear')
+            THEN 'power_grid_cooling'
+          WHEN sc.id = 'freshwater-arid-hubs'
+            THEN 'cross_bridge_water'
+          WHEN sc.id = 'gallium-germanium'
+            THEN 'cross_bridge_minerals'
+          ELSE 'silicon_euv_stack'
+        END AS subsystem,
+        sc.dominant_geography,
+        sc.top_country_concentration_pct,
+        COALESCE(da.dag_depth, 0) AS dag_depth,
+        COALESCE(du.direct_upstream_count, 0) AS direct_upstream_count,
+        COALESCE(aa.transitive_ancestor_count, 0) AS transitive_ancestor_count,
+        COALESCE(dd.direct_downstream_count, 0) AS direct_downstream_count,
+        COALESCE(ds.transitive_descendant_count, 0) AS transitive_descendant_count,
+        sc.lead_time_years_low,
+        sc.lead_time_to_diversify_years,
+        sc.lead_time_years_high,
+        sc.halt_months_low,
+        sc.estimated_global_halt_months_if_failed,
+        sc.estimated_global_halt_months_if_failed AS halt_months_mid,
+        sc.halt_months_high,
+        sc.kinetic_or_embargo_risk_level,
+        sc.natural_hazard_risk_level,
+        sc.primary_transport_mode,
+        CASE WHEN sc.last_audited_at IS NOT NULL THEN 1 ELSE 0 END AS audited_flag,
+        COALESCE(ga.geopolitical_events_count, 0) AS geopolitical_events_count,
+        COALESCE(di.disaster_events_count, 0) AS disaster_events_count,
+        COALESCE(ga.geopolitical_events_count, 0) + COALESCE(di.disaster_events_count, 0) AS total_linked_events_count
+      FROM supply_chokepoints sc
+      LEFT JOIN depth_agg da ON da.node_id = sc.id
+      LEFT JOIN direct_up_agg du ON du.node_id = sc.id
+      LEFT JOIN anc_agg aa ON aa.node_id = sc.id
+      LEFT JOIN direct_down_agg dd ON dd.node_id = sc.id
+      LEFT JOIN desc_agg ds ON ds.node_id = sc.id
+      LEFT JOIN geo_agg ga ON ga.node_id = sc.id
+      LEFT JOIN dis_agg di ON di.node_id = sc.id
+      ORDER BY transitive_descendant_count DESC, sc.estimated_global_halt_months_if_failed DESC, sc.id ASC
+    `
   }
 ]
 

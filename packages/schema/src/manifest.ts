@@ -191,10 +191,14 @@ export const DATASET_MANIFEST: readonly DatasetEntrySpec[] = [
     format: 'yaml',
     primaryKey: 'id',
     schema: ProgressBlockerSchema,
-    fks: [{ field: 'affected_field_ids', targetTable: 'fields', isArray: true }],
+    fks: [
+      { field: 'affected_field_ids', targetTable: 'fields', isArray: true },
+      { field: 'linked_chokepoint_ids', targetTable: 'supply_chokepoints', isArray: true },
+      { field: 'source_ids', targetTable: 'sources', isArray: true }
+    ],
     searchFields: {
       title: 'name',
-      body: ['mechanism', 'bull_falsification_trigger', 'bear_confirmation_trigger']
+      body: ['mechanism', 'tracking_indicators', 'bull_falsification_trigger', 'bear_confirmation_trigger']
     }
   },
   {

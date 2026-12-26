@@ -126,18 +126,40 @@
   order: 8
   name: "Electrical Grid, Power, Land Zoning, and Local Backlash Ceilings"
   ring: "2"
-  mechanism: "3-7 year utility transmission interconnection queues, transformer and gas-turbine shortages, 5-10+ year nuclear timelines, freshwater limits, municipal zoning moratoriums, and residential electricity-bill backlash physically throttle gigawatt data-center scaling."
+  mechanism: "Utility transmission delays, sold-out 2029-2031+ heavy-duty gas turbine (GEV $196.7B RPO, Omterra/Siemens Energy €164B backlog, MHI ~37 GW), LPT/GOES steel (Hitachi Energy $9B backlog, sole-US GOES), and cooling/power-gear bottlenecks throttle P4.03's +33.217 GW unbuilt satellite-verified AI expansion (11.824 GW natural-gas linked), compounded by China's 48.3% copper refining share, LBNL ~12x indirect power-plant water intensity, TX 9.174 GW heatwave load (16.84% global planned), arid US Southwest/Gulf water limits, municipal zoning moratoriums, and residential electricity-bill backlash (LBNL Queued Up interconnection queues & permitting moratoriums pending P4.18/P4.19)."
   affected_field_ids:
     - field/energy
     - field/engineering
     - field/environmental-science
+  linked_chokepoint_ids:
+    - copper-supply
+    - freshwater-arid-hubs
+    - heavy-duty-gas-turbines
+    - grid-transformers
+    - liquid-cooling-power-gear
+  source_ids:
+    - src-epoch-data-centers-2026-12-26
+    - src-ge-vernova-10q-q3-2026
+    - src-siemens-energy-omterra-q4-fy2026
+    - src-hitachi-energy-south-boston-va-2026
+    - src-cleveland-cliffs-10k-fy2025
+    - src-vertiv-10q-q3-2026
+    - src-eaton-10q-q3-2026
+    - src-usgs-mcs2026-copper
+    - src-doe-energy-lbnl-dc-report-2024
+    - src-cso-ie-dc-electricity-2025
+    - src-tx-capitol-sb6-89r
+    - src-ercot-peak-2026-batch-zero
+    - src-usbr-colorado-river-24mo
   tracking_indicators:
-    - "LBNL Queued Up median transmission interconnection wait time"
-    - "Delayed or cancelled GW share in Epoch/tracked AI data centers"
-    - "Regional industrial electricity CPI and municipal moratorium counts"
+    - "LBNL Queued Up median transmission interconnection wait time (pending P4.18)"
+    - "Delayed or cancelled GW share in Epoch/tracked AI data centers (+33.217 GW unbuilt baseline)"
+    - "ERCOT 177.4 GW large-load survey and SB 6 curtailment rules"
+    - "Heavy-duty gas turbine, UHV LPT, GOES steel, and CDU delivery lead times / backlogs"
+    - "Direct vs. indirect water disclosure rate across P4.03 campuses (10/101 baseline) & regional electricity CPI"
   current_severity_1_5: 4
-  bull_falsification_trigger: "Behind-the-meter power, streamlined permitting, and 10x hardware inference energy efficiency allow uninterrupted multi-GW cluster buildout on schedule through 2030."
-  bear_confirmation_trigger: "Over 30% of announced gigawatt AI campuses suffer multi-year power/zoning delays or cancellations, capping global training cluster growth."
+  bull_falsification_trigger: "Behind-the-meter power, aero-derivatives/SOFCs/BESS, 40-45°C DLC dry cooling, streamlined permitting, turbine/LPT lead times falling below 18 months, and 10x hardware inference efficiency allow uninterrupted multi-GW cluster buildout on schedule through 2030."
+  bear_confirmation_trigger: "Over 30% of announced gigawatt AI campuses (or >40% of the +33.217 GW satellite-tracked expansion) suffer multi-year turbine, LPT, water, or grid/zoning delays or cancellations, capping global training cluster growth."
 
 - id: blk/capex-depreciation-patience
   order: 9
@@ -193,18 +215,59 @@
   order: 12
   name: "Semiconductor, Lithography, Critical-Mineral, and Kinetic Geopolitical Chokepoints"
   ring: "3"
-  mechanism: "Extreme geographic concentration in Taiwan leading-edge fabs (TSMC), Dutch EUV lithography (ASML), HBM memory, grid transformers, and critical minerals exposes global compute supply to export controls, embargoes, or kinetic conflict."
+  mechanism: "Across the validated 19-node, 24-edge acyclic SPOF DAG (16/19 Ring 2 audited; 3 Ring 2B robotics deferred to P5.03), extreme geographic concentration funnels both GPUs (66.26%) and custom ASICs (24.55%) through Taiwan's TSMC (96.29% of 2026-Q2 H100e; 10-11 day LNG buffer), Europe's EUV triopoly (95.05% non-China H100e; 24-60 mo new-tool freeze), Japanese wafers/resists/ABF/Lasertec, Korean HBM (emerging HBM4 base-die coupling into TSMC), US EDA/optics/Spruce Pine quartz, and Chinese refining monopolies (99% primary Ga, Ge doubled to $4,100/kg, heavy REEs/NdFeB magnets for P5.03 robotics). Across 33 4-theater geopolitical/export-control events and 21 disaster/climate events (2020-2026), Tier-1 buffers absorbed shocks with zero multi-month global AI halts, but Tier-2/3 common-mode compound cliffs (Taiwan Strait blockade, HERP Nankai megathrust, shallow Yujing-type Mw>=7.5 rupture, S. 6088/Ann. 70 retaliation) threaten discontinuous 12-60+ month freezes. Severity stays calibrated at 4/5 (chronic ceiling + tail fragility, not 5/5 ongoing halt)."
   affected_field_ids:
     - field/engineering
     - field/energy
     - field/economics-finance
+  linked_chokepoint_ids:
+    - spruce-pine-quartz
+    - gallium-germanium
+    - freshwater-arid-hubs
+    - japan-wafers-photoresists
+    - ajinomoto-abf-substrate
+    - zeiss-euv-mirrors
+    - trumpf-lasertec-euv-subsystems
+    - asml-euv
+    - us-eda-software
+    - tsmc-advanced-node
+    - hbm-memory
+    - nvidia-broadcom-optical
+    - ndfeb-rare-earth-magnets
+    - precision-robot-actuators
+  source_ids:
+    - src-epoch-ai-chip-sales-2026-12-26
+    - src-asml-20f-fy2025
+    - src-zeiss-annual-report-fy2025-26
+    - src-trumpf-euv-lithography-fy2025-26
+    - src-tsmc-20f-fy2025
+    - src-micron-10q-q1-fy2027
+    - src-sk-hynix-hbm4-tsmc-mou-2024
+    - src-nvidia-10q-q3-fy2027
+    - src-broadcom-10k-fy2026
+    - src-synopsys-10k-fy2026
+    - src-sibelco-helene-spruce-pine-2024
+    - src-eia-taiwan-energy-profile
+    - src-usgs-mcs2026-gallium
+    - src-usgs-mcs2026-rare-earths
+    - src-eca-sr-2025-12-eu-chips-act
+    - src-bis-fr-2026-23529-remote-access-16nm
+    - src-bis-fr-2026-25447-quantum-cryo-ecad
+    - src-govinfo-s6088-enr-2026
+    - src-usgs-eq-2024-hualien-us7000m9g4
+    - src-usgs-eq-2025-yujing-us6000pl8h
+    - src-herp-nankai-trough-eval
+    - src-noaa-nhc-helene-tcr-2024
+    - src-nl-delta-fund
   tracking_indicators:
-    - "Geographic concentration share of sub-3nm fab capacity and HBM"
-    - "Export-control tightening events and critical-mineral supply balances"
-    - "SIPRI defense budgets vs. sovereign fab diversification progress"
+    - "Non-Taiwan <5nm logic + CoWoS-class packaging share vs. TSMC 96.29% 2026-Q2 H100e baseline"
+    - "Taiwan LNG storage days (10-11d baseline vs. 14d target) & PLA quarantine/drill cadence"
+    - "Export-control ladder (91 FR 74970/82664, S. 6088 MATCH Act 150-day clock) & MOFCOM Ann. 18/Ann. 70 status"
+    - "Non-China primary Ga / Ge / heavy-REE / NdFeB magnet capacity & USGS critical-mineral prices"
+    - "SK hynix/TSMC HBM4 base-die coupling, NL Delta Fund €12B gap, & SIPRI defense budgets vs. reshoring execution"
   current_severity_1_5: 4
-  bull_falsification_trigger: "Geographically diversified leading-edge fab and mineral supply chains eliminate single-region >50% chokepoint concentration without kinetic disruption."
-  bear_confirmation_trigger: "Severe export embargoes or Taiwan Strait kinetic disruption cuts global frontier accelerator shipments by >40% for multiple years."
+  bull_falsification_trigger: "Non-Taiwan <5nm logic + CoWoS-class packaging exceeds >=25% of global AI H100e, Taiwan reaches >=30 days LNG storage (or restarts nuclear), non-China primary Ga/Cu refining exceed >=25%/>=65%, and allied export-control diplomacy avoids unilateral FDPR rupture before 2031."
+  bear_confirmation_trigger: "Severe export/mineral embargoes (e.g., Ann. 70 termination or S. 6088 unilateral FDPR), >=7-day CCG LNG-tanker quarantine around Taiwan, or a compound Taiwan/Nankai seismic shock cuts global frontier accelerator shipments by >40% for multiple quarters."
 
 - id: blk/adversarial-agentic-security
   order: 13

@@ -19,6 +19,8 @@ export const ProgressBlockerSchema = z.object({
   ring: z.enum(['1', '1-2', '2', '2B', '2-3', '3', '3B']),
   mechanism: z.string().min(10),
   affected_field_ids: z.array(NamespacedIdSchema).default([]),
+  linked_chokepoint_ids: z.array(SlugIdSchema).default([]),
+  source_ids: z.array(SlugIdSchema).default([]),
   tracking_indicators: z.array(z.string().min(1)).min(1),
   current_severity_1_5: Score1To5Schema,
   bull_falsification_trigger: z.string().min(10),

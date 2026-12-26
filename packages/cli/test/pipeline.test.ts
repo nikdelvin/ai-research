@@ -128,9 +128,10 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(existsSync(dbResult.dbPath)).toBe(true)
       expect(existsSync(dbResult.croissantPath)).toBe(true)
       expect(dbResult.ftsIndexedRows).toBeGreaterThanOrEqual(200)
-      expect(dbResult.viewsWritten.length).toBe(28)
+      expect(dbResult.viewsWritten.length).toBe(29)
       expect(existsSync(join(tmpDist, 'views', 'v_geopolitical_export_controls.json'))).toBe(true)
       expect(existsSync(join(tmpDist, 'views', 'v_supply_chain_disasters.json'))).toBe(true)
+      expect(existsSync(join(tmpDist, 'views', 'v_spof_blast_radius.json'))).toBe(true)
 
       const db = new Database(dbResult.dbPath, { readonly: true })
       try {
@@ -2079,6 +2080,19 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
   natural_hazard_and_climate_risk: "Test."
   engineering_defense_and_resilience: "Test."
   notes: "Should trigger duplicate primary_hazard_types error even while unaudited."
+- id: p4u-dup-upstream
+  name: "Duplicate Upstream Unaudited"
+  category: packaging_substrate
+  country_iso2s: [TW]
+  dominant_geography: "Hsinchu, TW"
+  key_monopoly_companies: ["TestDupUp"]
+  upstream_dependency_ids: [asml-euv, asml-euv]
+  top_country_concentration_pct: 80
+  lead_time_to_diversify_years: 5
+  kinetic_or_embargo_risk_level: high
+  natural_hazard_and_climate_risk: "Test."
+  engineering_defense_and_resilience: "Test."
+  notes: "Should trigger duplicate upstream_dependency_ids error."
 `
       )
 
@@ -2124,6 +2138,14 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
             e.table === 'supply_chokepoints' &&
             e.location.includes('p4u-dup-hazard') &&
             e.message.includes('duplicate primary_hazard_types entry "seismic_tsunami"')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.table === 'supply_chokepoints' &&
+            e.location.includes('p4u-dup-upstream') &&
+            e.message.includes('duplicate upstream_dependency_ids entry "asml-euv"')
         )
       ).toBe(true)
       expect(
@@ -2222,6 +2244,89 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
           )
         ).toBe(true)
       }
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  })
+
+  test('Pass 4v enforces blockers deduped linked_chokepoint_ids/source_ids, citation requirement, and FKs', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-pass4v-'))
+    try {
+      copyRepoToTmp(tmp)
+      appendFileSync(
+        join(tmp, 'data', 'registries', 'blockers.yaml'),
+        `
+- id: blk/p4v-dup-and-dangling
+  order: 98
+  name: "Duplicate and Dangling Blocker Links"
+  ring: "3"
+  mechanism: "Tests duplicate entries and dangling FKs on linked_chokepoint_ids and source_ids."
+  affected_field_ids: []
+  linked_chokepoint_ids: [tsmc-advanced-node, tsmc-advanced-node, nonexistent-spof-node]
+  source_ids: [src-tsmc-20f-fy2025, src-tsmc-20f-fy2025, src-nonexistent-blocker-ref]
+  tracking_indicators: ["test-metric"]
+  current_severity_1_5: 4
+  bull_falsification_trigger: "Valid bull falsification trigger."
+  bear_confirmation_trigger: "Valid bear confirmation trigger."
+- id: blk/p4v-unsourced-chokepoint
+  order: 99
+  name: "Unsourced Chokepoint Blocker"
+  ring: "2"
+  mechanism: "Tests that linking chokepoints requires at least one source_ids citation."
+  affected_field_ids: []
+  linked_chokepoint_ids: [copper-supply]
+  source_ids: []
+  tracking_indicators: ["test-metric"]
+  current_severity_1_5: 4
+  bull_falsification_trigger: "Valid bull falsification trigger."
+  bear_confirmation_trigger: "Valid bear confirmation trigger."
+`
+      )
+
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.table === 'blockers' &&
+            e.location.includes('blk/p4v-dup-and-dangling') &&
+            e.message.includes('duplicate linked_chokepoint_ids entry "tsmc-advanced-node"')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.table === 'blockers' &&
+            e.location.includes('blk/p4v-dup-and-dangling') &&
+            e.message.includes('duplicate source_ids entry "src-tsmc-20f-fy2025"')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.pass === 'foreign_key' &&
+            e.table === 'blockers' &&
+            e.location.includes('blk/p4v-dup-and-dangling') &&
+            e.message.includes('nonexistent-spof-node')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.pass === 'foreign_key' &&
+            e.table === 'blockers' &&
+            e.location.includes('blk/p4v-dup-and-dangling') &&
+            e.message.includes('src-nonexistent-blocker-ref')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.table === 'blockers' &&
+            e.location.includes('blk/p4v-unsourced-chokepoint') &&
+            e.message.includes('require at least 1 primary source_ids citation')
+        )
+      ).toBe(true)
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }
