@@ -1384,5 +1384,121 @@
       "packages/pipeline/test/sec-edgar.test.ts"
     ],
     "user_override_applied": false
+  },
+  {
+    "step_id": "P4.13",
+    "phase": 4,
+    "recorded_at": "2026-12-26T12:43:00Z",
+    "question_id": "P4.13-Q1",
+    "topic": "Multi-horizon panel scope, additive EquityMarketSnapshotSchema extension & zero-dependency binary parsing",
+    "question": "EquityMarketSnapshotSchema lacks fields for Shiller TR CAPE, ECY, real price/earnings, GS10, unmerged top-10 securities weight, IG/Baa10Y spreads, trailing P/E, EV, TTM fundamentals, release date, 5d reaction, and CapEx guidance quotes, while Shiller uses OLE2/BIFF8 .xls, SSGA SPY uses OOXML .xlsx (data starting at XML row r>=6), and VOO uses SEC NPORT-P XML. How should P4.13 define panel scope, schema extension, and binary parsers?",
+    "options": [
+      "(Recommended) Keep 55-table DATASET_MANIFEST; add FTS5 searchFields on equity_valuations; extend EquityMarketSnapshotSchema additively with 19 nullable/defaulted fields; ingest all 1,752 monthly SP500 rows (1881-01..2026-12) joined with FRED DFII10/BAMLH0A0HYM2/BAMLC0A0CM/BAA10Y and VOO NPORT-P (2019-Q3..2026-Q3) + live 2026-12 SSGA SPY issuer-merged vs. security top-10 concentration, plus ~135 quarterly 9-bellwether rows (2024-Q1..latest + 2021-Q4/2022-Q4/2023-Q4 anchors); parse ie_data.xls with pure-TS OLE2/BIFF8 and SPY .xlsx with native node:zlib inflateRawSync XML readers (zero new npm packages)",
+      "Decimate Shiller CAPE to annual rows only (losing exact intra-year peaks like 1929.09, 1999.12, 2021.11, and 2026.08=41.09) and add third-party xlsx npm dependencies",
+      "Store unmerged top-10 security weights in index_top10_concentration_pct (double-counting GOOGL and GOOG) and omit BAA10Y long-horizon credit spreads"
+    ],
+    "recommended_option": "(Recommended) Keep 55-table DATASET_MANIFEST; add FTS5 searchFields on equity_valuations; extend EquityMarketSnapshotSchema additively with 19 nullable/defaulted fields; ingest all 1,752 monthly SP500 rows (1881-01..2026-12) joined with FRED DFII10/BAMLH0A0HYM2/BAMLC0A0CM/BAA10Y and VOO NPORT-P (2019-Q3..2026-Q3) + live 2026-12 SSGA SPY issuer-merged vs. security top-10 concentration, plus ~135 quarterly 9-bellwether rows (2024-Q1..latest + 2021-Q4/2022-Q4/2023-Q4 anchors); parse ie_data.xls with pure-TS OLE2/BIFF8 and SPY .xlsx with native node:zlib inflateRawSync XML readers (zero new npm packages)",
+    "chosen_option": "(Recommended) Keep 55-table DATASET_MANIFEST; add FTS5 searchFields on equity_valuations; extend EquityMarketSnapshotSchema additively with 19 nullable/defaulted fields; ingest all 1,752 monthly SP500 rows (1881-01..2026-12) joined with FRED DFII10/BAMLH0A0HYM2/BAMLC0A0CM/BAA10Y and VOO NPORT-P (2019-Q3..2026-Q3) + live 2026-12 SSGA SPY issuer-merged vs. security top-10 concentration, plus ~135 quarterly 9-bellwether rows (2024-Q1..latest + 2021-Q4/2022-Q4/2023-Q4 anchors); parse ie_data.xls with pure-TS OLE2/BIFF8 and SPY .xlsx with native node:zlib inflateRawSync XML readers (zero new npm packages)",
+    "rationale": "Preserving DATASET_MANIFEST.length === 55 maintains schema/export compatibility while full monthly resolution captures intra-year CAPE peaks (1929.09, 1999.12, 2021.11, 2026.08=41.09). Separating issuer-merged (GOOGL+GOOG) vs. unmerged top-10 weights removes Alphabet dual-class distortion, and pairing 3-year-capped ICE BofA OAS with 41-year Moody's BAA10Y bridges 1999-2000, 2008, 2020, and 2022-2026. Pure-TS OLE2/BIFF8 and node:zlib OOXML parsers adhere to AGENTS.md lean-dependency rules.",
+    "reversibility": "moderate",
+    "affected_files": [
+      "packages/schema/src/macro.ts",
+      "packages/schema/src/manifest.ts",
+      "packages/schema/test/schema.test.ts",
+      "packages/pipeline/src/adapters/equity-cycles.ts"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P4.13",
+    "phase": 4,
+    "recorded_at": "2026-12-26T12:43:00Z",
+    "question_id": "P4.13-Q2",
+    "topic": "Public-company valuation multiples, honest forward_pe null, split/ADR/multi-class normalization & private-lab boundary",
+    "question": "Yahoo v10/quoteSummary and v7/quote return HTTP 401 Invalid Crumb while v8/finance/chart returns split-adjusted daily closes without auth. Meanwhile, TSM ADRs represent 5 ordinary shares, GOOGL/META are dual-class, and SEC companyfacts has overlapping cash tags. How should P4.13 compute valuation multiples and handle forward_pe and private_lab rows?",
+    "options": [
+      "(Recommended) Keep forward_pe strictly null (no crumb bypass or trailing-P/E mislabeling); compute market_cap, enterprise_value, trailing_pe, ev_to_ebitda, and price_to_sales from audited SEC companyfacts (8 cached P4.12 + AVGO CIK 0001730168 + P4.12 FX conventions) paired with Yahoo v8/chart daily close on exact post-earnings trading day (or year-end 2021-2023); normalize splits via events.splits + diluted shares, apply adrRatio=5 for TSM, enforce non-overlapping CashAndSTInvestments tag precedence, and defer private_lab rows to P4.14/P4.17",
+      "Populate forward_pe with audited trailing GAAP P/E or bypass Yahoo v10/quoteSummary cookie/crumb authentication",
+      "Use dei:EntityCommonStockSharesOutstanding without ADR/split adjustment and mix unverified media-rumor private-lab valuations into equity-cycles.ts"
+    ],
+    "recommended_option": "(Recommended) Keep forward_pe strictly null (no crumb bypass or trailing-P/E mislabeling); compute market_cap, enterprise_value, trailing_pe, ev_to_ebitda, and price_to_sales from audited SEC companyfacts (8 cached P4.12 + AVGO CIK 0001730168 + P4.12 FX conventions) paired with Yahoo v8/chart daily close on exact post-earnings trading day (or year-end 2021-2023); normalize splits via events.splits + diluted shares, apply adrRatio=5 for TSM, enforce non-overlapping CashAndSTInvestments tag precedence, and defer private_lab rows to P4.14/P4.17",
+    "chosen_option": "(Recommended) Keep forward_pe strictly null (no crumb bypass or trailing-P/E mislabeling); compute market_cap, enterprise_value, trailing_pe, ev_to_ebitda, and price_to_sales from audited SEC companyfacts (8 cached P4.12 + AVGO CIK 0001730168 + P4.12 FX conventions) paired with Yahoo v8/chart daily close on exact post-earnings trading day (or year-end 2021-2023); normalize splits via events.splits + diluted shares, apply adrRatio=5 for TSM, enforce non-overlapping CashAndSTInvestments tag precedence, and defer private_lab rows to P4.14/P4.17",
+    "rationale": "Refusing to bypass auth gates (HTTP 401) or mislabel trailing GAAP P/E as consensus forward P/E obeys AGENTS.md honesty guardrails. Combining split-normalized diluted shares, TSM adrRatio=5 (preventing 5x ~$9T inflation), and non-overlapping cash tag precedence delivers auditable EV and multiples anchored to E1_DISCLOSED_EXACT filings, while deferring private_lab keeps rumor-based valuations out of a public-filing table.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/pipeline/src/adapters/equity-cycles.ts",
+      "packages/pipeline/test/equity-cycles.test.ts"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P4.13",
+    "phase": 4,
+    "recorded_at": "2026-12-26T12:43:00Z",
+    "question_id": "P4.13-Q3",
+    "topic": "Timestamp-aware post-earnings reaction window (acceptanceDateTime) & verbatim SEC CapEx guidance verification",
+    "question": "US 8-K Item 2.02 filings post after close (>=19:00Z), TSM/ASML 6-Ks post pre-market (<13:30Z), and ASML Q3 2024 leaked mid-session (15:34Z), while CapEx suppliers (NVDA/AVGO/ASML) do not guide hyperscaler CapEx. How should P4.13 define the reaction window and capex_guidance_direction?",
+    "options": [
+      "(Recommended) Compute 1d and 5d post-earnings reactions mechanically from SEC acceptanceDateTime UTC hour (>=19:00Z -> close(T+1)/close(T)-1; <19:00Z -> close(T)/close(T-1)-1 with intraday timestamp noted); verify raised/maintained/cut guidance strictly against cached Public-Domain SEC 8-K Ex 99.1 / 10-Q / 6-K HTML for the 6 CapEx spenders (MSFT/GOOGL/META/AMZN/ORCL/TSM); keep not_applicable for suppliers (NVDA/AVGO/ASML) and non-revision quarters while documenting CapEx YoY% and quotes in capex_guidance_notes",
+      "Apply fixed T+1 returns ignoring pre-market/mid-session timestamps and infer capex_guidance_direction purely from QoQ CapEx changes without verifying SEC 8-K Exhibit 99.1 / 6-K text",
+      "Label NVDA, AVGO, and ASML as capex_guidance_direction='raised' whenever hyperscaler customers raise CapEx"
+    ],
+    "recommended_option": "(Recommended) Compute 1d and 5d post-earnings reactions mechanically from SEC acceptanceDateTime UTC hour (>=19:00Z -> close(T+1)/close(T)-1; <19:00Z -> close(T)/close(T-1)-1 with intraday timestamp noted); verify raised/maintained/cut guidance strictly against cached Public-Domain SEC 8-K Ex 99.1 / 10-Q / 6-K HTML for the 6 CapEx spenders (MSFT/GOOGL/META/AMZN/ORCL/TSM); keep not_applicable for suppliers (NVDA/AVGO/ASML) and non-revision quarters while documenting CapEx YoY% and quotes in capex_guidance_notes",
+    "chosen_option": "(Recommended) Compute 1d and 5d post-earnings reactions mechanically from SEC acceptanceDateTime UTC hour (>=19:00Z -> close(T+1)/close(T)-1; <19:00Z -> close(T)/close(T-1)-1 with intraday timestamp noted); verify raised/maintained/cut guidance strictly against cached Public-Domain SEC 8-K Ex 99.1 / 10-Q / 6-K HTML for the 6 CapEx spenders (MSFT/GOOGL/META/AMZN/ORCL/TSM); keep not_applicable for suppliers (NVDA/AVGO/ASML) and non-revision quarters while documenting CapEx YoY% and quotes in capex_guidance_notes",
+    "rationale": "Using acceptanceDateTime UTC hours eliminates 1-day look-ahead/lag errors across US after-close 8-Ks and European/Taiwanese pre-market or leaked 6-Ks. Verifying guidance revisions verbatim in cached SEC HTML prevents conflating seasonal QoQ spending swings with formal guidance updates, and excluding silicon/litho suppliers keeps the Investor Patience signal clean.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/pipeline/src/adapters/equity-cycles.ts",
+      "packages/pipeline/test/equity-cycles.test.ts"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P4.13",
+    "phase": 4,
+    "recorded_at": "2026-12-26T12:43:00Z",
+    "question_id": "P4.13-Q4",
+    "topic": "Adapter #38 (equity-cycles), SQLite views #30-#31, Ring 2 dossier & Paper VIII Finding #48",
+    "question": "Downstream Ring 2 steps (P4.14, P4.16, P4.17, P4.21, P4.22, P4.32) need reusable SQL surfaces separating the 145-year macro index cycle from the quarterly earnings panel joined with P4.12 financials, plus neutral synthesis with counter-evidence. Should P4.13 ship Adapter #38, both views, the dossier, and Finding #48 together?",
+    "options": [
+      "(Recommended) Build zero-auth Adapter #38 equity-cycles (requiredEnvVars: [], rate-limiter.ts pacing for shiller-cape/fred-bls/yahoo-finance/ssga-spy, providers.yaml caveats, preserveCanonicalSourceEnrichments); add SQL views #30 v_equity_valuation_cycles & #31 v_investor_patience_thermometer (32 JSON exports); author content/macro/equity-valuation-cycles-and-investor-patience-2026.md with steelmanned counter-evidence (strictly non-investment-advice); append Paper VIII Finding #48 (E1_DISCLOSED_EXACT)",
+      "Ingest equity-valuations.jsonl only without SQLite analytical views, Ring 2 dossier, or Paper VIII finding"
+    ],
+    "recommended_option": "(Recommended) Build zero-auth Adapter #38 equity-cycles (requiredEnvVars: [], rate-limiter.ts pacing for shiller-cape/fred-bls/yahoo-finance/ssga-spy, providers.yaml caveats, preserveCanonicalSourceEnrichments); add SQL views #30 v_equity_valuation_cycles & #31 v_investor_patience_thermometer (32 JSON exports); author content/macro/equity-valuation-cycles-and-investor-patience-2026.md with steelmanned counter-evidence (strictly non-investment-advice); append Paper VIII Finding #48 (E1_DISCLOSED_EXACT)",
+    "chosen_option": "(Recommended) Build zero-auth Adapter #38 equity-cycles (requiredEnvVars: [], rate-limiter.ts pacing for shiller-cape/fred-bls/yahoo-finance/ssga-spy, providers.yaml caveats, preserveCanonicalSourceEnrichments); add SQL views #30 v_equity_valuation_cycles & #31 v_investor_patience_thermometer (32 JSON exports); author content/macro/equity-valuation-cycles-and-investor-patience-2026.md with steelmanned counter-evidence (strictly non-investment-advice); append Paper VIII Finding #48 (E1_DISCLOSED_EXACT)",
+    "rationale": "Mirroring P4.12's v_corporate_financials_panel convention gives P4.14-P4.22 and P4.32 canonical SQL views without duplicating ratio math. Steelmanning counter-evidence (buyback-adjusted TR CAPE, July 2026 hyperscaler rallies, benign credit spreads, 1d revenue/macro confounds) enforces strict academic neutrality.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/pipeline/src/adapters/equity-cycles.ts",
+      "packages/pipeline/src/index.ts",
+      "packages/pipeline/src/rate-limiter.ts",
+      "packages/cli/src/db-builder.ts",
+      "data/registries/providers.yaml",
+      "content/macro/equity-valuation-cycles-and-investor-patience-2026.md",
+      "data/synthesis/findings.jsonl"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P4.13",
+    "phase": 4,
+    "recorded_at": "2026-12-26T12:43:00Z",
+    "question_id": "P4.13-Q5",
+    "topic": "Mechanical CI gate (validator.ts Pass 4x) & pure-TS parser / offline replay test suite",
+    "question": "equity_valuations uses append_only write policy and single-row Zod checks cannot detect duplicate keys, raw FRED % vs. bps errors, Shiller col 16/18 swaps, TSM 5x ADR blowups, unmerged>merged top-10 inversions, or ungrounded guidance tags. Which mechanical CI invariants and tests should guard it?",
+    "options": [
+      "(Recommended) Add validator.ts Pass 4x enforcing 7 invariants (unique tuple, scope/period consistency + SP500 >= 1881-01 CAPE, Shiller CAPE/TR_CAPE/ECY bounds, credit-spread bps scale & IG<=HY guard, issuer-merged >= securities top-10 coherence, public-company market_cap [1,10000]/EV/|1d|<=60/date bounds, non-n/a guidance requires notes & earnings_release_date) + negative tests & viewsWritten 30->32 in pipeline.test.ts; add equity-cycles.test.ts covering BIFF8 (.10/col 16), OOXML SPY (r>=6), VOO NPORT-P, FRED bps, Yahoo split/ADR/timestamp reaction, non-overlapping EV, and 0-diff append_only offline replay",
+      "Rely solely on Zod field schemas without Pass 4x cross-field/unit/scale invariants or offline-replay tests"
+    ],
+    "recommended_option": "(Recommended) Add validator.ts Pass 4x enforcing 7 invariants (unique tuple, scope/period consistency + SP500 >= 1881-01 CAPE, Shiller CAPE/TR_CAPE/ECY bounds, credit-spread bps scale & IG<=HY guard, issuer-merged >= securities top-10 coherence, public-company market_cap [1,10000]/EV/|1d|<=60/date bounds, non-n/a guidance requires notes & earnings_release_date) + negative tests & viewsWritten 30->32 in pipeline.test.ts; add equity-cycles.test.ts covering BIFF8 (.10/col 16), OOXML SPY (r>=6), VOO NPORT-P, FRED bps, Yahoo split/ADR/timestamp reaction, non-overlapping EV, and 0-diff append_only offline replay",
+    "chosen_option": "(Recommended) Add validator.ts Pass 4x enforcing 7 invariants (unique tuple, scope/period consistency + SP500 >= 1881-01 CAPE, Shiller CAPE/TR_CAPE/ECY bounds, credit-spread bps scale & IG<=HY guard, issuer-merged >= securities top-10 coherence, public-company market_cap [1,10000]/EV/|1d|<=60/date bounds, non-n/a guidance requires notes & earnings_release_date) + negative tests & viewsWritten 30->32 in pipeline.test.ts; add equity-cycles.test.ts covering BIFF8 (.10/col 16), OOXML SPY (r>=6), VOO NPORT-P, FRED bps, Yahoo split/ADR/timestamp reaction, non-overlapping EV, and 0-diff append_only offline replay",
+    "rationale": "Pass 4x mathematically eliminates every silent upstream defect found during Tick 1 probing (FRED % vs. bps, Shiller col 16/18 swaps, .10 October rounding, dual-class concentration inversions, TSM 5x ADR inflation, and ungrounded guidance tags). Deterministic fixture tests lock 0-diff append_only offline replay ahead of Phase 4 Convergence and V02 red-team sweeps.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/cli/src/validator.ts",
+      "packages/cli/test/pipeline.test.ts",
+      "packages/pipeline/test/equity-cycles.test.ts"
+    ],
+    "user_override_applied": false
   }
 ]
