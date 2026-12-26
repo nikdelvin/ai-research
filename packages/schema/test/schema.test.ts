@@ -7,6 +7,7 @@ import {
   CorporateFinancialSnapshotSchema,
   CrossRingMechanismSchema,
   DATASET_MANIFEST,
+  DataCenterFacilitySchema,
   EmbodiedAiModelSchema,
   EquityMarketSnapshotSchema,
   EvalObservationSchema,
@@ -788,6 +789,114 @@ describe('@ai-research/schema governance and policy invariants', () => {
     expect(consentSoc.success).toBe(true)
     expect(botGrowthSoc.success).toBe(true)
     expect(c2paCountSoc.success).toBe(true)
+  })
+
+  test('DataCenterFacility enforces additive current/planned IT/facility power, PUE bounds, and owner confidence enums', () => {
+    const validOperational = DataCenterFacilitySchema.safeParse({
+      facility_id: 'dc-colossus-2',
+      name: 'Colossus 2',
+      owner_org_id: 'xai',
+      operator_org_id: 'anthropic',
+      owner_confidence: 'confident',
+      project_name: null,
+      tenant_org_ids: ['anthropic', 'cursor', 'reflection-ai', 'xai'],
+      country_iso2: 'US',
+      region_state: 'TN',
+      status: 'operational',
+      current_it_power_mw: 1246,
+      planned_it_power_mw: 2000,
+      current_power_capacity_mw: 1620,
+      power_capacity_mw: 2600,
+      pue_est: 1.3,
+      current_h100_equivalents_est: 1475492.67,
+      h100_equivalents_est: 2500000,
+      current_capex_usd_b: 47.201,
+      capex_usd_b: 82.5,
+      chip_types: ['B200', 'B300'],
+      cooling_technologies: ['air_cooled_chiller', 'dry_cooling_condenser'],
+      cooling_notes: '121 air-cooled chillers and dry cooling air-cooled condensers.',
+      power_source_mix: ['grid', 'natural_gas'],
+      water_usage_m_gal_yr: null,
+      announced_date: null,
+      first_observed_construction_date: '2025-02-28',
+      target_online_date: '2027-06-01',
+      actual_online_date: '2026-01-15',
+      timeline_milestones_count: 8,
+      grid_queue_wait_years: null,
+      zoning_friction_flag: false,
+      snapshot_date: '2026-12-26',
+      source_id: 'src-epoch-data-centers-2026-12-26'
+    })
+    const validGreenfield = DataCenterFacilitySchema.safeParse({
+      facility_id: 'dc-stargate-nm',
+      name: 'OpenAI Stargate New Mexico',
+      owner_org_id: 'oracle',
+      operator_org_id: 'openai',
+      owner_confidence: 'confident',
+      project_name: 'Stargate',
+      tenant_org_ids: ['openai'],
+      country_iso2: 'US',
+      region_state: 'NM',
+      status: 'under_construction',
+      current_it_power_mw: 0,
+      planned_it_power_mw: 1800,
+      current_power_capacity_mw: 0,
+      power_capacity_mw: 2340,
+      pue_est: 1.3,
+      current_h100_equivalents_est: 0,
+      h100_equivalents_est: 1200000,
+      current_capex_usd_b: 0.5,
+      capex_usd_b: 55.2,
+      chip_types: ['GB300'],
+      cooling_technologies: [],
+      cooling_notes: null,
+      power_source_mix: ['natural_gas'],
+      water_usage_m_gal_yr: 7.3,
+      announced_date: null,
+      first_observed_construction_date: '2025-11-01',
+      target_online_date: '2028-01-01',
+      actual_online_date: null,
+      timeline_milestones_count: 4,
+      grid_queue_wait_years: null,
+      zoning_friction_flag: false,
+      snapshot_date: '2026-12-26',
+      source_id: 'src-epoch-data-centers-2026-12-26'
+    })
+    const badPue = DataCenterFacilitySchema.safeParse({
+      facility_id: 'dc-bad-pue',
+      name: 'Bad PUE',
+      owner_org_id: 'xai',
+      country_iso2: 'US',
+      region_state: 'TX',
+      status: 'operational',
+      pue_est: 0.9,
+      source_id: 'src-epoch-data-centers-2026-12-26'
+    })
+    const badConfidence = DataCenterFacilitySchema.safeParse({
+      facility_id: 'dc-bad-conf',
+      name: 'Bad Confidence',
+      owner_org_id: 'xai',
+      owner_confidence: 'rumored',
+      country_iso2: 'US',
+      region_state: 'TX',
+      status: 'operational',
+      source_id: 'src-epoch-data-centers-2026-12-26'
+    })
+    const badNegIt = DataCenterFacilitySchema.safeParse({
+      facility_id: 'dc-neg-it',
+      name: 'Negative IT',
+      owner_org_id: 'xai',
+      country_iso2: 'US',
+      region_state: 'TX',
+      status: 'operational',
+      current_it_power_mw: -10,
+      source_id: 'src-epoch-data-centers-2026-12-26'
+    })
+    expect(validOperational.success).toBe(true)
+    expect(validGreenfield.success).toBe(true)
+    expect(badPue.success).toBe(false)
+    expect(badConfidence.success).toBe(false)
+    expect(badNegIt.success).toBe(false)
   })
 
   test('emitJsonSchemas generates valid JSON Schema for every registered dataset table', () => {

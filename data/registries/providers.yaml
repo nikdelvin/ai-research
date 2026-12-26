@@ -390,12 +390,12 @@
   tier: A3
   ring: "2"
   auth_mode: none
-  format: "CSV/ZIP"
+  format: "ZIP/CSV"
   license_spdx: "CC-BY-4.0"
-  endpoint_or_url: "https://epoch.ai/data/data_centers/data_centers.csv"
-  canonical_targets: ["data_centers"]
+  endpoint_or_url: "https://epoch.ai/data/data_centers/data_centers.zip"
+  canonical_targets: ["data_centers", "sources"]
   refresh_cadence: monthly
-  caveats: "Satellite-verified MW power, cooling infrastructure, owners, timelines, and estimated CapEx."
+  caveats: "Single CC-BY-4.0 ZIP bundling byte-identical data_centers.csv (101 satellite-verified campuses) alongside data_center_timelines.csv (625 rows), data_center_chip_quantities.csv (276 rows), chip_types.csv (32 rows), and 670 chiller/cooling-tower reference SKUs. Current power (MW) in data_centers.csv equals IT power (MW), NOT total facility Power (MW) in timelines.csv (cooling overhead / PUE included)."
 
 - id: epoch-chipsales
   name: "Epoch AI — AI Chip Sales and Hardware"

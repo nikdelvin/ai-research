@@ -9,6 +9,7 @@ import { commonCrawlAdapter } from './adapters/common-crawl.ts'
 import { coreProvidersAdapter } from './adapters/core-providers.ts'
 import { dataProvenanceAdapter } from './adapters/data-provenance.ts'
 import { epochBenchmarksAdapter } from './adapters/epoch-benchmarks.ts'
+import { epochDatacentersAdapter } from './adapters/epoch-datacenters.ts'
 import { epochModelsAdapter } from './adapters/epoch-models.ts'
 import { evalevalEeeAdapter } from './adapters/evaleval-eee.ts'
 import { frontierSuitesAdapter } from './adapters/frontier-suites.ts'
@@ -148,7 +149,8 @@ export const ADAPTER_REGISTRY: readonly SyncAdapter[] = [
   openCorporaCardsAdapter,
   bibliographicMetaAdapter,
   artificialAnalysisAdapter,
-  ring1bCardsAdapter
+  ring1bCardsAdapter,
+  epochDatacentersAdapter
 ]
 
 export const getAdapterById = (id: string): SyncAdapter | undefined => ADAPTER_REGISTRY.find((a) => a.id === id)
@@ -286,6 +288,7 @@ export * from './adapters/core-providers.ts'
 export * from './adapters/data-provenance.ts'
 export * from './adapters/enrichment-registry.ts'
 export * from './adapters/epoch-benchmarks.ts'
+export * from './adapters/epoch-datacenters.ts'
 export * from './adapters/epoch-models.ts'
 export * from './adapters/evaleval-eee.ts'
 export * from './adapters/frontier-suites.ts'

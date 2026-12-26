@@ -128,7 +128,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(existsSync(dbResult.dbPath)).toBe(true)
       expect(existsSync(dbResult.croissantPath)).toBe(true)
       expect(dbResult.ftsIndexedRows).toBeGreaterThanOrEqual(200)
-      expect(dbResult.viewsWritten.length).toBe(23)
+      expect(dbResult.viewsWritten.length).toBe(24)
 
       const db = new Database(dbResult.dbPath, { readonly: true })
       try {
@@ -1539,6 +1539,107 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
             e.table === 'open_corpora' &&
             e.location.includes('orphan-corpus-p4r') &&
             e.message.includes('0 composition rows in open_corpus_mixes')
+        )
+      ).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  })
+
+  test('Pass 4s enforces data_centers PUE >= 1.0, current <= planned MW, status bijection, date ordering, and tenant_org_ids FKs', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-pass4s-'))
+    try {
+      copyRepoToTmp(tmp)
+      appendFileSync(
+        join(tmp, 'data', 'observations', 'sources.jsonl'),
+        `${JSON.stringify({
+          source_id: 'src-p4s-test',
+          source_kind: 'dataset',
+          title: 'Pass 4s Test Source',
+          authors_or_org: 'Epoch AI',
+          published_at: '2026-12-26',
+          captured_at: '2026-12-26T00:00:00Z',
+          canonical_url: 'https://epoch.ai/data/data_centers/data_centers.zip',
+          license_spdx: 'CC-BY-4.0',
+          storage_mode: 'metadata_only'
+        })}\n`
+      )
+      appendFileSync(
+        join(tmp, 'data', 'macro', 'data-centers.jsonl'),
+        `${[
+          JSON.stringify({
+            facility_id: 'dc-p4s-pue-inv',
+            name: 'PUE Inversion Test',
+            owner_org_id: 'xai',
+            country_iso2: 'US',
+            region_state: 'TN',
+            status: 'operational',
+            current_it_power_mw: 1200,
+            planned_it_power_mw: 1200,
+            current_power_capacity_mw: 1000,
+            power_capacity_mw: 1000,
+            source_id: 'src-p4s-test'
+          }),
+          JSON.stringify({
+            facility_id: 'dc-p4s-cur-gt-plan',
+            name: 'Current > Planned Test',
+            owner_org_id: 'xai',
+            country_iso2: 'US',
+            region_state: 'TN',
+            status: 'operational',
+            current_it_power_mw: 900,
+            planned_it_power_mw: 900,
+            current_power_capacity_mw: 1200,
+            power_capacity_mw: 1000,
+            source_id: 'src-p4s-test'
+          }),
+          JSON.stringify({
+            facility_id: 'dc-p4s-op-zero',
+            name: 'Operational Zero MW Test',
+            owner_org_id: 'xai',
+            country_iso2: 'US',
+            region_state: 'TN',
+            status: 'operational',
+            current_power_capacity_mw: 0,
+            power_capacity_mw: 500,
+            source_id: 'src-p4s-test'
+          }),
+          JSON.stringify({
+            facility_id: 'dc-p4s-bad-tenant',
+            name: 'Dangling Tenant Test',
+            owner_org_id: 'xai',
+            tenant_org_ids: ['nonexistent-tenant-org'],
+            country_iso2: 'US',
+            region_state: 'TX',
+            status: 'under_construction',
+            current_power_capacity_mw: 0,
+            power_capacity_mw: 500,
+            source_id: 'src-p4s-test'
+          })
+        ].join('\n')}\n`
+      )
+
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(rep.errors.some((e) => e.location.includes('dc-p4s-pue-inv') && e.message.includes('PUE < 1.0'))).toBe(
+        true
+      )
+      expect(
+        rep.errors.some(
+          (e) => e.location.includes('dc-p4s-cur-gt-plan') && e.message.includes('exceeds power_capacity_mw')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) => e.location.includes('dc-p4s-op-zero') && e.message.includes('requires current_power_capacity_mw > 0')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.table === 'data_centers' &&
+            e.location.includes('dc-p4s-bad-tenant') &&
+            e.message.includes('Dangling tenant_org_id')
         )
       ).toBe(true)
     } finally {

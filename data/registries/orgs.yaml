@@ -880,3 +880,93 @@
   founded_year: 2024
   official_urls:
     - "https://pleias.fr"
+
+# Ring 2 — AI Infrastructure, Neocloud, Sovereign & Tenant Operators (P4.03 Epoch Data Centers)
+- id: nebius
+  name: "Nebius Group N.V."
+  org_type: hyperscaler
+  country_iso2: NL
+  sec_cik: null
+  founded_year: 2024
+  official_urls:
+    - "https://nebius.com"
+
+- id: nscale
+  name: "Nscale"
+  org_type: hyperscaler
+  country_iso2: GB
+  sec_cik: null
+  founded_year: 2024
+  official_urls:
+    - "https://www.nscale.com"
+
+- id: g42
+  name: "G42"
+  org_type: sovereign
+  country_iso2: AE
+  sec_cik: null
+  founded_year: 2018
+  official_urls:
+    - "https://www.g42.ai"
+
+- id: core42
+  name: "Core42 (G42)"
+  org_type: sovereign
+  country_iso2: AE
+  sec_cik: null
+  founded_year: 2023
+  official_urls:
+    - "https://www.core42.ai"
+
+- id: ai-xpv-platform
+  name: "AI XPV Platform"
+  org_type: capital_investor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2025
+  official_urls: []
+
+- id: cipher-mining
+  name: "Cipher Mining Inc."
+  org_type: hyperscaler
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2021
+  official_urls:
+    - "https://www.ciphermining.com"
+
+- id: firmus
+  name: "Firmus Technologies"
+  org_type: hyperscaler
+  country_iso2: AU
+  sec_cik: null
+  founded_year: 2019
+  official_urls:
+    - "https://firmus.co"
+
+- id: china-mobile
+  name: "China Mobile Limited"
+  org_type: hyperscaler
+  country_iso2: CN
+  sec_cik: null
+  founded_year: 1997
+  official_urls:
+    - "https://www.chinamobileltd.com"
+
+- id: china-unicom
+  name: "China Unicom"
+  org_type: hyperscaler
+  country_iso2: CN
+  sec_cik: null
+  founded_year: 1994
+  official_urls:
+    - "https://www.chinaunicom.com.hk"
+
+- id: reflection-ai
+  name: "Reflection AI"
+  org_type: frontier_lab
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2024
+  official_urls:
+    - "https://reflection.ai"

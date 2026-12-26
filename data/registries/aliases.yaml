@@ -16161,3 +16161,113 @@
   entity_type: model
   provider_id: stanford-helm
   external_id: Yi Large (Preview)
+
+# Epoch AI Frontier Data Centers (P4.03) — Owner & Tenant Org Aliases
+- canonical_id: xai
+  entity_type: org
+  provider_id: epoch-datacenters
+  external_id: SpaceXAI
+- canonical_id: alphabet
+  entity_type: org
+  provider_id: epoch-datacenters
+  external_id: Google
+- canonical_id: meta-ai
+  entity_type: org
+  provider_id: epoch-datacenters
+  external_id: Meta
+- canonical_id: alibaba-qwen
+  entity_type: org
+  provider_id: epoch-datacenters
+  external_id: Alibaba
+- canonical_id: softbank
+  entity_type: org
+  provider_id: epoch-datacenters
+  external_id: Softbank
+- canonical_id: amazon
+  entity_type: org
+  provider_id: epoch-datacenters
+  external_id: Amazon
+- canonical_id: microsoft
+  entity_type: org
+  provider_id: epoch-datacenters
+  external_id: Microsoft
+- canonical_id: oracle
+  entity_type: org
+  provider_id: epoch-datacenters
+  external_id: Oracle
+- canonical_id: coreweave
+  entity_type: org
+  provider_id: epoch-datacenters
+  external_id: CoreWeave
+- canonical_id: openai
+  entity_type: org
+  provider_id: epoch-datacenters
+  external_id: OpenAI
+- canonical_id: anthropic
+  entity_type: org
+  provider_id: epoch-datacenters
+  external_id: Anthropic
+- canonical_id: google-deepmind
+  entity_type: org
+  provider_id: epoch-datacenters
+  external_id: Google DeepMind
+- canonical_id: mistral-ai
+  entity_type: org
+  provider_id: epoch-datacenters
+  external_id: Mistral AI
+- canonical_id: bytedance
+  entity_type: org
+  provider_id: epoch-datacenters
+  external_id: ByteDance
+- canonical_id: tencent
+  entity_type: org
+  provider_id: epoch-datacenters
+  external_id: Tencent
+- canonical_id: huawei
+  entity_type: org
+  provider_id: epoch-datacenters
+  external_id: Huawei
+- canonical_id: cursor
+  entity_type: org
+  provider_id: epoch-datacenters
+  external_id: Cursor
+- canonical_id: nebius
+  entity_type: org
+  provider_id: epoch-datacenters
+  external_id: Nebius
+- canonical_id: nscale
+  entity_type: org
+  provider_id: epoch-datacenters
+  external_id: Nscale
+- canonical_id: g42
+  entity_type: org
+  provider_id: epoch-datacenters
+  external_id: G42
+- canonical_id: core42
+  entity_type: org
+  provider_id: epoch-datacenters
+  external_id: Core42
+- canonical_id: ai-xpv-platform
+  entity_type: org
+  provider_id: epoch-datacenters
+  external_id: AI XPV Platform
+- canonical_id: cipher-mining
+  entity_type: org
+  provider_id: epoch-datacenters
+  external_id: Cipher Mining
+- canonical_id: firmus
+  entity_type: org
+  provider_id: epoch-datacenters
+  external_id: Firmus
+- canonical_id: china-mobile
+  entity_type: org
+  provider_id: epoch-datacenters
+  external_id: China Mobile
+- canonical_id: china-unicom
+  entity_type: org
+  provider_id: epoch-datacenters
+  external_id: China Unicom
+- canonical_id: reflection-ai
+  entity_type: org
+  provider_id: epoch-datacenters
+  external_id: Reflection

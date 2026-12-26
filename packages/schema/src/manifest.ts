@@ -470,7 +470,19 @@ export const DATASET_MANIFEST: readonly DatasetEntrySpec[] = [
       { field: 'owner_org_id', targetTable: 'orgs' },
       { field: 'operator_org_id', targetTable: 'orgs', nullable: true },
       { field: 'source_id', targetTable: 'sources' }
-    ]
+    ],
+    searchFields: {
+      title: 'name',
+      body: [
+        'owner_org_id',
+        'operator_org_id',
+        'country_iso2',
+        'region_state',
+        'status',
+        'project_name',
+        'cooling_notes'
+      ]
+    }
   },
   {
     table: 'chip_supply',

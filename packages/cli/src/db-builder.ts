@@ -1090,6 +1090,49 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
       )
       ORDER BY s.metric_name ASC, s.segment ASC, s.period ASC
     `
+  },
+  {
+    name: 'v_datacenter_pipeline',
+    sql: `
+      CREATE VIEW v_datacenter_pipeline AS
+      SELECT
+        dc.facility_id,
+        dc.name,
+        dc.owner_org_id,
+        o.name AS owner_org_name,
+        dc.operator_org_id,
+        dc.owner_confidence,
+        dc.project_name,
+        dc.country_iso2,
+        dc.region_state,
+        dc.status,
+        dc.current_it_power_mw,
+        dc.planned_it_power_mw,
+        dc.current_power_capacity_mw,
+        dc.power_capacity_mw,
+        ROUND(COALESCE(dc.power_capacity_mw, 0) - COALESCE(dc.current_power_capacity_mw, 0), 2) AS unbuilt_expansion_mw,
+        ROUND(COALESCE(dc.current_power_capacity_mw, 0) * 100.0 / NULLIF(dc.power_capacity_mw, 0), 2) AS operational_utilization_pct,
+        dc.pue_est,
+        dc.current_h100_equivalents_est,
+        dc.h100_equivalents_est,
+        dc.current_capex_usd_b,
+        dc.capex_usd_b,
+        ROUND(dc.capex_usd_b * 1000.0 / NULLIF(dc.power_capacity_mw, 0), 2) AS planned_capex_usd_m_per_mw,
+        dc.water_usage_m_gal_yr,
+        dc.cooling_technologies,
+        dc.power_source_mix,
+        dc.zoning_friction_flag,
+        dc.first_observed_construction_date,
+        dc.actual_online_date,
+        dc.target_online_date,
+        dc.timeline_milestones_count,
+        dc.chip_types,
+        dc.tenant_org_ids,
+        dc.source_id
+      FROM data_centers dc
+      JOIN orgs o ON o.id = dc.owner_org_id
+      ORDER BY dc.power_capacity_mw DESC, dc.facility_id ASC
+    `
   }
 ]
 

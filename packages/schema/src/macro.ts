@@ -1,24 +1,49 @@
 import { z } from 'zod'
 import { CountryIso2Schema, IsoDateSchema, SlugIdSchema } from './common.ts'
 
+export const CoolingTechnologySchema = z.enum([
+  'air_cooled_chiller',
+  'water_cooled_chiller',
+  'cooling_tower_evaporative',
+  'dry_cooling_condenser',
+  'liquid_direct_to_chip'
+])
+
+export const OwnerConfidenceSchema = z.enum(['confident', 'likely', 'speculative', 'unreported'])
+
 export const DataCenterFacilitySchema = z.object({
   facility_id: SlugIdSchema,
   name: z.string().min(1),
   owner_org_id: SlugIdSchema,
   operator_org_id: SlugIdSchema.nullable().default(null),
+  owner_confidence: OwnerConfidenceSchema.default('unreported'),
+  project_name: z.string().min(1).nullable().default(null),
+  tenant_org_ids: z.array(SlugIdSchema).default([]),
   country_iso2: CountryIso2Schema,
   region_state: z.string().min(1),
   status: z.enum(['operational', 'under_construction', 'permitted', 'announced', 'delayed_or_cancelled']),
+  current_it_power_mw: z.number().nonnegative().nullable().default(null),
+  planned_it_power_mw: z.number().positive().nullable().default(null),
+  current_power_capacity_mw: z.number().nonnegative().nullable().default(null),
   power_capacity_mw: z.number().positive().nullable().default(null),
+  pue_est: z.number().min(1).max(3).nullable().default(null),
+  current_h100_equivalents_est: z.number().nonnegative().nullable().default(null),
   h100_equivalents_est: z.number().nonnegative().nullable().default(null),
+  current_capex_usd_b: z.number().nonnegative().nullable().default(null),
   capex_usd_b: z.number().nonnegative().nullable().default(null),
+  chip_types: z.array(z.string().min(1)).default([]),
+  cooling_technologies: z.array(CoolingTechnologySchema).default([]),
+  cooling_notes: z.string().nullable().default(null),
   power_source_mix: z.array(z.enum(['grid', 'natural_gas', 'nuclear_ppa', 'nuclear_smr', 'renewables'])).default([]),
   water_usage_m_gal_yr: z.number().nonnegative().nullable().default(null),
   announced_date: IsoDateSchema.nullable().default(null),
+  first_observed_construction_date: IsoDateSchema.nullable().default(null),
   target_online_date: IsoDateSchema.nullable().default(null),
   actual_online_date: IsoDateSchema.nullable().default(null),
+  timeline_milestones_count: z.number().int().nonnegative().default(0),
   grid_queue_wait_years: z.number().nonnegative().nullable().default(null),
   zoning_friction_flag: z.boolean().default(false),
+  snapshot_date: IsoDateSchema.nullable().default(null),
   source_id: SlugIdSchema
 })
 

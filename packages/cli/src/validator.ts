@@ -1331,6 +1331,127 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     }
   }
 
+  // Pass 4s: Ring 2 data_centers power/PUE, H100/CapEx monotonicity, status bijection, date order & tenant_org_ids FKs
+  for (const row of parsed.data_centers) {
+    const fid = String(row.facility_id ?? '?')
+    const loc = `${loaded.data_centers.filePath}#${fid}`
+    const status = typeof row.status === 'string' ? row.status : ''
+    const curIt = typeof row.current_it_power_mw === 'number' ? row.current_it_power_mw : null
+    const planIt = typeof row.planned_it_power_mw === 'number' ? row.planned_it_power_mw : null
+    const curFac = typeof row.current_power_capacity_mw === 'number' ? row.current_power_capacity_mw : null
+    const planFac = typeof row.power_capacity_mw === 'number' ? row.power_capacity_mw : null
+    const curH100 = typeof row.current_h100_equivalents_est === 'number' ? row.current_h100_equivalents_est : null
+    const planH100 = typeof row.h100_equivalents_est === 'number' ? row.h100_equivalents_est : null
+    const curCapex = typeof row.current_capex_usd_b === 'number' ? row.current_capex_usd_b : null
+    const planCapex = typeof row.capex_usd_b === 'number' ? row.capex_usd_b : null
+    const firstDate =
+      typeof row.first_observed_construction_date === 'string' ? row.first_observed_construction_date : null
+    const targetDate = typeof row.target_online_date === 'string' ? row.target_online_date : null
+    const actualDate = typeof row.actual_online_date === 'string' ? row.actual_online_date : null
+    const tenants = Array.isArray(row.tenant_org_ids) ? row.tenant_org_ids : []
+
+    if (curFac !== null && planFac !== null && curFac > planFac + 0.01) {
+      errors.push({
+        pass: 'policy',
+        table: 'data_centers',
+        location: loc,
+        message: `current_power_capacity_mw (${curFac}) exceeds power_capacity_mw (${planFac})`
+      })
+    }
+    if (curIt !== null && planIt !== null && curIt > planIt + 0.01) {
+      errors.push({
+        pass: 'policy',
+        table: 'data_centers',
+        location: loc,
+        message: `current_it_power_mw (${curIt}) exceeds planned_it_power_mw (${planIt})`
+      })
+    }
+    if (curIt !== null && curFac !== null && curIt > curFac + 0.01) {
+      errors.push({
+        pass: 'policy',
+        table: 'data_centers',
+        location: loc,
+        message: `current_it_power_mw (${curIt}) exceeds current_power_capacity_mw (${curFac}) (PUE < 1.0 inversion)`
+      })
+    }
+    if (planIt !== null && planFac !== null && planIt > planFac + 0.01) {
+      errors.push({
+        pass: 'policy',
+        table: 'data_centers',
+        location: loc,
+        message: `planned_it_power_mw (${planIt}) exceeds power_capacity_mw (${planFac}) (PUE < 1.0 inversion)`
+      })
+    }
+    if (curH100 !== null && planH100 !== null && curH100 > planH100 + 1) {
+      errors.push({
+        pass: 'policy',
+        table: 'data_centers',
+        location: loc,
+        message: `current_h100_equivalents_est (${curH100}) exceeds h100_equivalents_est (${planH100})`
+      })
+    }
+    if (curCapex !== null && planCapex !== null && curCapex > planCapex + 0.01) {
+      errors.push({
+        pass: 'policy',
+        table: 'data_centers',
+        location: loc,
+        message: `current_capex_usd_b (${curCapex}) exceeds capex_usd_b (${planCapex})`
+      })
+    }
+    if (status === 'operational' && curFac !== null && curFac <= 0) {
+      errors.push({
+        pass: 'policy',
+        table: 'data_centers',
+        location: loc,
+        message: `status "operational" requires current_power_capacity_mw > 0 (got ${curFac})`
+      })
+    }
+    if (status === 'under_construction' || status === 'permitted' || status === 'announced') {
+      if (curFac !== null && curFac > 0) {
+        errors.push({
+          pass: 'policy',
+          table: 'data_centers',
+          location: loc,
+          message: `pre-operational status "${status}" requires current_power_capacity_mw to be 0 or null (got ${curFac})`
+        })
+      }
+      if (actualDate !== null) {
+        errors.push({
+          pass: 'policy',
+          table: 'data_centers',
+          location: loc,
+          message: `pre-operational status "${status}" cannot set actual_online_date ("${actualDate}")`
+        })
+      }
+    }
+    if (firstDate !== null && targetDate !== null && targetDate < firstDate) {
+      errors.push({
+        pass: 'policy',
+        table: 'data_centers',
+        location: loc,
+        message: `target_online_date ("${targetDate}") precedes first_observed_construction_date ("${firstDate}")`
+      })
+    }
+    if (firstDate !== null && actualDate !== null && actualDate < firstDate) {
+      errors.push({
+        pass: 'policy',
+        table: 'data_centers',
+        location: loc,
+        message: `actual_online_date ("${actualDate}") precedes first_observed_construction_date ("${firstDate}")`
+      })
+    }
+    for (const orgId of tenants) {
+      if (typeof orgId !== 'string' || !pkIndex.orgs.has(orgId)) {
+        errors.push({
+          pass: 'foreign_key',
+          table: 'data_centers',
+          location: loc,
+          message: `Dangling tenant_org_id "${String(orgId)}" not found in orgs`
+        })
+      }
+    }
+  }
+
   const totalRows = Object.values(counts).reduce((acc, n) => acc + n, 0)
 
   return {

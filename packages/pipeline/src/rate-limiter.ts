@@ -34,7 +34,8 @@ export const DEFAULT_PROVIDER_LIMITS: Readonly<Record<string, ProviderRateLimit>
   'c2pa-conformance': { minIntervalMs: 200, maxConcurrent: 2 },
   'artificial-analysis': { minIntervalMs: 500, maxConcurrent: 1 },
   'gemini-api': { minIntervalMs: 1000, maxConcurrent: 1 },
-  'openrouter-llm': { minIntervalMs: 1000, maxConcurrent: 1 }
+  'openrouter-llm': { minIntervalMs: 1000, maxConcurrent: 1 },
+  'epoch-datacenters': { minIntervalMs: 250, maxConcurrent: 2 }
 }
 
 const createAbortError = (signal: AbortSignal): Error => {
