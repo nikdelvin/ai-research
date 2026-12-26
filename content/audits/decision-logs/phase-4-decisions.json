@@ -2082,5 +2082,121 @@
       "packages/pipeline/test/energy-grid.test.ts"
     ],
     "user_override_applied": false
+  },
+  {
+    "step_id": "P4.19",
+    "phase": 4,
+    "recorded_at": "2026-12-26T18:19:00.000Z",
+    "question_id": "P4.19-Q1",
+    "topic": "Additive PolicySocialEventSchema Extensions vs. Unchanged Schema vs. New Table",
+    "question": "PolicySocialEventSchema already defines the five P4.19 categories (zoning_moratorium, grid_tariff_ruling, community_opposition, energy_ppa_deal, sovereign_subsidy), but lacks structured fields for megawatt scale, generation-technology horizon, friction domain, and E1-E5 evidence tier, as well as legal_posture enums for commercial PPAs/MOUs and executive orders/sovereign strategies. How should P4.19 extend schemas while preserving the 55-table manifest and all append_only rows?",
+    "options": [
+      "(Recommended) Keep DATASET_MANIFEST.length === 55 and leave all 110 existing policy_social_events and 101 data_centers rows untouched (append_only, preserving epoch-datacenters.ts 0-diff offline replay). Extend PolicySocialEventSchema strictly additively with 2 legal_posture enum values ('commercial_agreement_or_mou', 'executive_order_or_strategy') and 4 nullable/defaulted structured fields (capacity_mw, power_source_type, friction_domain, evidence_tier); expand policy_social_events.searchFields.body in manifest.ts with 'power_source_type' and 'friction_domain'.",
+      "Leave PolicySocialEventSchema unchanged and record MW capacities, nuclear-vs-gas horizons, friction domains, and E1-E5 evidence tiers strictly inside free-text summaries.",
+      "Add a 56th canonical land-zoning-ppa table (breaking the 55-table manifest contract and downstream Croissant/Parquet schema count)."
+    ],
+    "recommended_option": "(Recommended) Keep DATASET_MANIFEST.length === 55 and leave all 110 existing policy_social_events and 101 data_centers rows untouched (append_only, preserving epoch-datacenters.ts 0-diff offline replay). Extend PolicySocialEventSchema strictly additively with 2 legal_posture enum values ('commercial_agreement_or_mou', 'executive_order_or_strategy') and 4 nullable/defaulted structured fields (capacity_mw, power_source_type, friction_domain, evidence_tier); expand policy_social_events.searchFields.body in manifest.ts with 'power_source_type' and 'friction_domain'.",
+    "chosen_option": "(Recommended) Keep DATASET_MANIFEST.length === 55 and leave all 110 existing policy_social_events and 101 data_centers rows untouched (append_only, preserving epoch-datacenters.ts 0-diff offline replay). Extend PolicySocialEventSchema strictly additively with 2 legal_posture enum values ('commercial_agreement_or_mou', 'executive_order_or_strategy') and 4 nullable/defaulted structured fields (capacity_mw, power_source_type, friction_domain, evidence_tier); expand policy_social_events.searchFields.body in manifest.ts with 'power_source_type' and 'friction_domain'.",
+    "rationale": "Keeping DATASET_MANIFEST.length === 55 mirrors the additive pattern established across P4.12-P4.18 and preserves Parquet, SQLite, and Croissant compatibility. Structured nullable/defaulted fields leave all 110 legacy policy_social_events rows valid byte-for-byte while making MW capacity, nuclear-restart vs. SMR vs. gas delivery horizons, friction taxonomy, and E1-E5 evidence quality directly SQL-queryable.",
+    "reversibility": "moderate",
+    "affected_files": [
+      "packages/schema/src/macro.ts",
+      "packages/schema/src/manifest.ts",
+      "packages/schema/test/schema.test.ts"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P4.19",
+    "phase": 4,
+    "recorded_at": "2026-12-26T18:19:00.000Z",
+    "question_id": "P4.19-Q2",
+    "topic": "Five-Pillar Canonical Event Corpus (+36 append_only Rows -> 146 Total) Across All 5 Categories & All 6 Sovereign Jurisdictions",
+    "question": "What geographic, thematic, and epistemic scope should P4.19 populate in data/macro/policy-social-events.jsonl to satisfy every ROADMAP.md requirement (US, EU, UAE, SA, CN, UK, moratoriums, water/land disputes, residential bill politics, nuclear/gas PPAs) without duplicating P4.10 or leaking into any protected view?",
+    "options": [
+      "(Recommended) Append 36 non-overlapping append_only rows (110 -> 146 total) to data/macro/policy-social-events.jsonl — ALL setting content_modality: 'infrastructure_non_ip', bilateral_theater: null, and hazard_class: null — partitioned across 7 zoning_moratorium, 6 community_opposition, 7 grid_tariff_ruling, 8 horizon-stratified energy_ppa_deal, and 8 sovereign_subsidy rows covering all 6 ROADMAP regions (US, EU, UAE, SA, CN, UK), with Tick 2 verbatim primary-source verification.",
+      "Focus solely on U.S. zoning moratoriums and nuclear PPAs, omitting EU/UAE/Saudi/China/UK sovereign deals or community water/emissions backlash.",
+      "Duplicate P4.10's Texas SB 6 / CSO Ireland / USBR Colorado rows inside new categories or tag unverified headline sovereign pledges as E1_DISCLOSED_EXACT."
+    ],
+    "recommended_option": "(Recommended) Append 36 non-overlapping append_only rows (110 -> 146 total) to data/macro/policy-social-events.jsonl — ALL setting content_modality: 'infrastructure_non_ip', bilateral_theater: null, and hazard_class: null — partitioned across 7 zoning_moratorium, 6 community_opposition, 7 grid_tariff_ruling, 8 horizon-stratified energy_ppa_deal, and 8 sovereign_subsidy rows covering all 6 ROADMAP regions (US, EU, UAE, SA, CN, UK), with Tick 2 verbatim primary-source verification.",
+    "chosen_option": "(Recommended) Append 36 non-overlapping append_only rows (110 -> 146 total) to data/macro/policy-social-events.jsonl — ALL setting content_modality: 'infrastructure_non_ip', bilateral_theater: null, and hazard_class: null — partitioned across 7 zoning_moratorium, 6 community_opposition, 7 grid_tariff_ruling, 8 horizon-stratified energy_ppa_deal, and 8 sovereign_subsidy rows covering all 6 ROADMAP regions (US, EU, UAE, SA, CN, UK), with Tick 2 verbatim primary-source verification.",
+    "rationale": "Balanced coverage across all 5 unpopulated categories and all 6 sovereign jurisdictions closes the exact gap flagged in P4.18 and P4.03 (where only 1/101 campuses carried zoning_friction_flag = 1). Explicitly separating E2_DISCLOSED_QUALITATIVE headline pledges ($500B Stargate, EUR 200B InvestAI, ~$100B HUMAIN) from E1/E3 executed contracts and docketed rulings prevents conflating announcements with energized MW.",
+    "reversibility": "easy",
+    "affected_files": [
+      "data/macro/policy-social-events.jsonl",
+      "content/macro/grid-land-zoning-reality.md"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P4.19",
+    "phase": 4,
+    "recorded_at": "2026-12-26T18:19:00.000Z",
+    "question_id": "P4.19-Q3",
+    "topic": "Energy, Utility & Sovereign Org Expansion (orgs.yaml 185 -> 194) & Zero-WAF-Bypass Source Caching",
+    "question": "Existing data/registries/orgs.yaml (185 rows) lacks the major utility, nuclear IPP, SMR, and Saudi sovereign counterparties referenced in P4.19. How should P4.19 register these orgs and cache primary sources while obeying strict non-bypass rules?",
+    "options": [
+      "(Recommended) Append 9 canonical orgs to data/registries/orgs.yaml (185 -> 194, preserving YAML comments): constellation-energy, talen-energy, entergy, vistra, aep, kairos-power, x-energy, oklo (industrial_supplier, US; resolving SEC CIKs from EDGAR in Tick 2 for public issuers), plus humain (sovereign, SA, sec_cik: null). Reuse existing P4.03/P4.10/P4.18 source_ids and cache 24-32 new metadata_only PrimarySource rows under .cache/raw/grid-land-zoning/2026-12-26/ (real SHA-256 or honest null on WAF-403; zero bypass, zero 404s, zero Grade-D bare-root URLs) + 1 PrismaScreeningLog (70 -> 71).",
+      "Leave energy utilities, nuclear developers, and HUMAIN unlinked as free-text mentions in event summaries.",
+      "Bypass Cloudflare/WAF portals or commit synthetic placeholder SHA-256 hashes for blocked regulatory websites."
+    ],
+    "recommended_option": "(Recommended) Append 9 canonical orgs to data/registries/orgs.yaml (185 -> 194, preserving YAML comments): constellation-energy, talen-energy, entergy, vistra, aep, kairos-power, x-energy, oklo (industrial_supplier, US; resolving SEC CIKs from EDGAR in Tick 2 for public issuers), plus humain (sovereign, SA, sec_cik: null). Reuse existing P4.03/P4.10/P4.18 source_ids and cache 24-32 new metadata_only PrimarySource rows under .cache/raw/grid-land-zoning/2026-12-26/ (real SHA-256 or honest null on WAF-403; zero bypass, zero 404s, zero Grade-D bare-root URLs) + 1 PrismaScreeningLog (70 -> 71).",
+    "chosen_option": "(Recommended) Append 9 canonical orgs to data/registries/orgs.yaml (185 -> 194, preserving YAML comments): constellation-energy, talen-energy, entergy, vistra, aep, kairos-power, x-energy, oklo (industrial_supplier, US; resolving SEC CIKs from EDGAR in Tick 2 for public issuers), plus humain (sovereign, SA, sec_cik: null). Reuse existing P4.03/P4.10/P4.18 source_ids and cache 24-32 new metadata_only PrimarySource rows under .cache/raw/grid-land-zoning/2026-12-26/ (real SHA-256 or honest null on WAF-403; zero bypass, zero 404s, zero Grade-D bare-root URLs) + 1 PrismaScreeningLog (70 -> 71).",
+    "rationale": "Registering all 9 counterparties allows Pass 4p to enforce FK integrity and linked_org_ids.length >= 2 on every energy_ppa_deal row (buyer + energy supplier). Zero-bypass caching with honest null SHA-256 on WAF-403 hosts upholds AGENTS.md section 4 and V09 provenance hygiene.",
+    "reversibility": "easy",
+    "affected_files": [
+      "data/registries/orgs.yaml",
+      "data/observations/sources.jsonl",
+      "data/audits/prisma-logs.jsonl",
+      "ATTRIBUTION.md"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P4.19",
+    "phase": 4,
+    "recorded_at": "2026-12-26T18:19:00.000Z",
+    "question_id": "P4.19-Q4",
+    "topic": "Hardened validator.ts Pass 4p Infrastructure Guards & SQLite View #39 v_grid_land_zoning_policy (39 -> 40 Exports)",
+    "question": "What mechanical validation invariants and SQLite views are required to protect P4.19's 36 infrastructure-policy rows, prevent cross-view leakage, and expose facility-capacity linkages cleanly for downstream Phase 7-8 analysis?",
+    "options": [
+      "(Recommended) Harden validator.ts Pass 4p for all 5 P4.19 categories (content_modality infrastructure_non_ip/null, bilateral_theater null, hazard_class null, non-null friction_domain & evidence_tier, docket/posture on moratoriums & tariff rulings, power_source_type + capacity_mw > 0 + linked_org_ids.length >= 2 on PPAs, sovereign category/sizing checks, and duplicate linked_facility_ids rejection). Add SQLite view #39 v_grid_land_zoning_policy joining policy_social_events + sources + json_each(linked_facility_ids) rollup over data_centers (39 -> 40 JSON exports) + negative Pass 4p unit tests.",
+      "Insert the 36 policy_social_events rows without Pass 4p mechanical guards or a dedicated SQLite view."
+    ],
+    "recommended_option": "(Recommended) Harden validator.ts Pass 4p for all 5 P4.19 categories (content_modality infrastructure_non_ip/null, bilateral_theater null, hazard_class null, non-null friction_domain & evidence_tier, docket/posture on moratoriums & tariff rulings, power_source_type + capacity_mw > 0 + linked_org_ids.length >= 2 on PPAs, sovereign category/sizing checks, and duplicate linked_facility_ids rejection). Add SQLite view #39 v_grid_land_zoning_policy joining policy_social_events + sources + json_each(linked_facility_ids) rollup over data_centers (39 -> 40 JSON exports) + negative Pass 4p unit tests.",
+    "chosen_option": "(Recommended) Harden validator.ts Pass 4p for all 5 P4.19 categories (content_modality infrastructure_non_ip/null, bilateral_theater null, hazard_class null, non-null friction_domain & evidence_tier, docket/posture on moratoriums & tariff rulings, power_source_type + capacity_mw > 0 + linked_org_ids.length >= 2 on PPAs, sovereign category/sizing checks, and duplicate linked_facility_ids rejection). Add SQLite view #39 v_grid_land_zoning_policy joining policy_social_events + sources + json_each(linked_facility_ids) rollup over data_centers (39 -> 40 JSON exports) + negative Pass 4p unit tests.",
+    "rationale": "Pass 4p mechanical guards guarantee zero cross-view contamination (copyright=46, geopolitics=33, disasters=21, antitrust=10) while enforcing completeness on dockets, buyer-seller PPA links, MW sizing, sovereign categories, and linked_facility_ids deduplication. View #39 couples local policy events directly to P4.03's satellite-verified data_centers GW footprint without mutating data_centers.jsonl.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/cli/src/validator.ts",
+      "packages/cli/src/db-builder.ts",
+      "packages/cli/test/pipeline.test.ts"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P4.19",
+    "phase": 4,
+    "recorded_at": "2026-12-26T18:19:00.000Z",
+    "question_id": "P4.19-Q5",
+    "topic": "SQLite-Anchored 7-Section Dossier, Blocker #8 Finalization, Mechanism Enrichment & Paper VIII Finding #54",
+    "question": "How should P4.19 synthesize zoning friction, ratepayer politics, nuclear-vs-gas PPA horizons, and sovereign campus pledges alongside P4.03 and P4.18 without overstating unproven SMRs or unbinding political announcements?",
+    "options": [
+      "(Recommended) Author 7-section SQLite-anchored dossier content/macro/grid-land-zoning-reality.md (P4.03 1/101 blind spot, moratoriums, water/emissions backlash, ratepayer tariffs, nuclear-vs-gas PPA horizon split, 6-region sovereign E1-E3 matrix vs. IEA power price gap, counter-evidence & falsification), finalize blk/energy-grid-zoning-ceilings (removing pending P4.19, severity 4/5), enrich mech-spof-geopolitics-vs-defense-floor, and append Paper VIII Finding #54 (E1_DISCLOSED_EXACT).",
+      "Report announced SMR capacity and sovereign mega-pledges ($500B / EUR 200B / ~$100B) as committed 2026 grid relief without horizon or evidence-tier stratification."
+    ],
+    "recommended_option": "(Recommended) Author 7-section SQLite-anchored dossier content/macro/grid-land-zoning-reality.md (P4.03 1/101 blind spot, moratoriums, water/emissions backlash, ratepayer tariffs, nuclear-vs-gas PPA horizon split, 6-region sovereign E1-E3 matrix vs. IEA power price gap, counter-evidence & falsification), finalize blk/energy-grid-zoning-ceilings (removing pending P4.19, severity 4/5), enrich mech-spof-geopolitics-vs-defense-floor, and append Paper VIII Finding #54 (E1_DISCLOSED_EXACT).",
+    "chosen_option": "(Recommended) Author 7-section SQLite-anchored dossier content/macro/grid-land-zoning-reality.md (P4.03 1/101 blind spot, moratoriums, water/emissions backlash, ratepayer tariffs, nuclear-vs-gas PPA horizon split, 6-region sovereign E1-E3 matrix vs. IEA power price gap, counter-evidence & falsification), finalize blk/energy-grid-zoning-ceilings (removing pending P4.19, severity 4/5), enrich mech-spof-geopolitics-vs-defense-floor, and append Paper VIII Finding #54 (E1_DISCLOSED_EXACT).",
+    "rationale": "Stratifying PPAs by physical energization window and sovereign deals by E1-E3 commitment strength exposes the central Ring 2 paradox: permitting and ratepayer backlash operate in 2024-2026, gas bridges 2025-2027, nuclear restarts arrive 2027-2028, and announced SMRs/gigawatt sovereign pledges materialize 2030+.",
+    "reversibility": "easy",
+    "affected_files": [
+      "content/macro/grid-land-zoning-reality.md",
+      "data/registries/blockers.yaml",
+      "data/synthesis/mechanisms.yaml",
+      "data/synthesis/findings.jsonl",
+      "AGENTS.md",
+      "ROADMAP.md"
+    ],
+    "user_override_applied": false
   }
 ]
