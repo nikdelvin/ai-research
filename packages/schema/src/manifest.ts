@@ -545,11 +545,22 @@ export const DATASET_MANIFEST: readonly DatasetEntrySpec[] = [
     schema: StructuredFinancingDealSchema,
     fks: [
       { field: 'sponsor_org_id', targetTable: 'orgs' },
-      { field: 'source_id', targetTable: 'sources' }
+      { field: 'counterparty_org_ids', targetTable: 'orgs', isArray: true },
+      { field: 'source_id', targetTable: 'sources' },
+      { field: 'secondary_source_ids', targetTable: 'sources', isArray: true }
     ],
     searchFields: {
       title: 'deal_name',
-      body: ['deal_type', 'spv_or_vehicle_name', 'counterparty_orgs', 'economic_risk_holder_notes']
+      body: [
+        'deal_type',
+        'deal_status',
+        'spv_or_vehicle_name',
+        'counterparty_orgs',
+        'gaap_accounting_mechanism',
+        'circular_flow_direction',
+        'reconsolidation_overlap_group',
+        'economic_risk_holder_notes'
+      ]
     }
   },
   {

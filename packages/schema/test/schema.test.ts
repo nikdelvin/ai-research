@@ -1555,6 +1555,138 @@ describe('@ai-research/schema governance and policy invariants', () => {
     expect(badConc.success).toBe(false)
   })
 
+  test('StructuredFinancingDealSchema supports additive P4.14 fields and rejects malformed enums/accessions', () => {
+    const legacy = StructuredFinancingDealSchema.safeParse({
+      deal_id: 'deal-legacy-test',
+      deal_name: 'Legacy SPV Row',
+      deal_type: 'off_balance_sheet_spv',
+      sponsor_org_id: 'meta-ai',
+      counterparty_orgs: ['Blue Owl Capital'],
+      spv_or_vehicle_name: 'Beignet Investor LLC',
+      announced_date: '2025-10-01',
+      principal_or_commitment_usd_b: 27.294,
+      sponsor_equity_share_pct: 20,
+      gaap_accounting_mechanism: ['ASC_810_VIE_non_consolidation', 'residual_value_guarantee'],
+      on_balance_sheet_recognized_usd_b: 1.826,
+      off_balance_sheet_contingent_usd_b: 31.815,
+      economic_risk_holder_notes: 'Legacy payload without additive P4.14 fields should parse with safe defaults.',
+      source_id: 'src-meta-ai-10k-fy2025'
+    })
+    const extended = StructuredFinancingDealSchema.safeParse({
+      deal_id: 'deal-extended-test',
+      deal_name: 'Extended Credit Derivative & Reversal Test',
+      deal_type: 'off_balance_sheet_spv',
+      sponsor_org_id: 'nvidia',
+      counterparty_orgs: ['SB Energy Corp.', 'OpenAI'],
+      counterparty_org_ids: ['sb-energy', 'openai'],
+      spv_or_vehicle_name: 'SB Energy PORTS-Pike VIEs',
+      announced_date: '2026-08-01',
+      as_of_date: '2026-10-25',
+      sec_accession_number: '0001045810-26-000101',
+      evidence_tier: 'E1_DISCLOSED_EXACT',
+      deal_status: 'announced_uncommenced',
+      circular_flow_direction: 'credit_guarantee_to_hardware_demand',
+      principal_or_commitment_usd_b: 105.0,
+      gaap_accounting_mechanism: [
+        'ASC_810_VIE_non_consolidation',
+        'ASC_815_credit_derivative_guarantee',
+        'ASC_850_related_party_revenue',
+        'ASC_842_uncommenced_lease_commitment',
+        'useful_life_shortening_reversal'
+      ],
+      on_balance_sheet_recognized_usd_b: 0.0,
+      off_balance_sheet_contingent_usd_b: 105.0,
+      annual_earnings_or_da_impact_usd_b: -2.92,
+      reconsolidation_overlap_group: 'nvda-sbe-vie',
+      include_in_net_off_bs_sum: false,
+      secondary_source_ids: ['src-bis-bulletin-140-2026'],
+      economic_risk_holder_notes: 'Extended payload validating all additive P4.14 GAAP enums and overlap flags.',
+      source_id: 'src-nvidia-10q-q3-fy2027'
+    })
+    const positiveImpact = StructuredFinancingDealSchema.safeParse({
+      deal_id: 'deal-amzn-depr-reversal',
+      deal_name: 'Amazon AI/ML Useful Life Shortening',
+      deal_type: 'depreciation_life_extension',
+      sponsor_org_id: 'amazon',
+      counterparty_orgs: ['Amazon.com, Inc.'],
+      counterparty_org_ids: ['amazon'],
+      announced_date: '2025-01-01',
+      as_of_date: '2025-12-31',
+      principal_or_commitment_usd_b: 0,
+      gaap_accounting_mechanism: ['useful_life_shortening_reversal'],
+      annual_earnings_or_da_impact_usd_b: 1.4,
+      include_in_net_off_bs_sum: false,
+      economic_risk_holder_notes: 'Shortening AI/ML server useful lives from 6 to 5 years increased FY2025 D&A.',
+      source_id: 'src-amazon-10k-fy2025'
+    })
+    const badAcc = StructuredFinancingDealSchema.safeParse({
+      deal_id: 'deal-bad-acc',
+      deal_name: 'Bad Accession',
+      deal_type: 'off_balance_sheet_spv',
+      sponsor_org_id: 'nvidia',
+      counterparty_orgs: ['SB Energy'],
+      announced_date: '2026-08-01',
+      sec_accession_number: '000104581026000101',
+      principal_or_commitment_usd_b: 10,
+      gaap_accounting_mechanism: ['ASC_815_credit_derivative_guarantee'],
+      economic_risk_holder_notes: 'Malformed SEC accession number must be rejected.',
+      source_id: 'src-nvidia-10q-q3-fy2027'
+    })
+    const badStatus = StructuredFinancingDealSchema.safeParse({
+      deal_id: 'deal-bad-status',
+      deal_name: 'Bad Status',
+      deal_type: 'off_balance_sheet_spv',
+      sponsor_org_id: 'nvidia',
+      counterparty_orgs: ['SB Energy'],
+      announced_date: '2026-08-01',
+      deal_status: 'speculative_rumor',
+      principal_or_commitment_usd_b: 10,
+      gaap_accounting_mechanism: ['ASC_815_credit_derivative_guarantee'],
+      economic_risk_holder_notes: 'Unknown deal_status enum value must be rejected.',
+      source_id: 'src-nvidia-10q-q3-fy2027'
+    })
+    const badDirection = StructuredFinancingDealSchema.safeParse({
+      deal_id: 'deal-bad-dir',
+      deal_name: 'Bad Flow Direction',
+      deal_type: 'circular_equity_compute_loop',
+      sponsor_org_id: 'microsoft',
+      counterparty_orgs: ['OpenAI'],
+      announced_date: '2026-01-01',
+      circular_flow_direction: 'roundtrip_mystery',
+      principal_or_commitment_usd_b: 10,
+      gaap_accounting_mechanism: ['ASC_606_equity_cloud_commit'],
+      economic_risk_holder_notes: 'Invalid circular_flow_direction enum value must be rejected.',
+      source_id: 'src-microsoft-10q-q1-fy2027'
+    })
+    const badMechanism = StructuredFinancingDealSchema.safeParse({
+      deal_id: 'deal-bad-mech',
+      deal_name: 'Bad GAAP Mechanism',
+      deal_type: 'off_balance_sheet_spv',
+      sponsor_org_id: 'meta-ai',
+      counterparty_orgs: ['Blue Owl'],
+      announced_date: '2025-10-01',
+      principal_or_commitment_usd_b: 27,
+      gaap_accounting_mechanism: ['ASC_999_invented_rule'],
+      economic_risk_holder_notes: 'Invalid gaap_accounting_mechanism enum value must be rejected.',
+      source_id: 'src-meta-ai-10k-fy2025'
+    })
+    expect(legacy.success).toBe(true)
+    if (legacy.success) {
+      expect(legacy.data.counterparty_org_ids).toEqual([])
+      expect(legacy.data.evidence_tier).toBe('E1_DISCLOSED_EXACT')
+      expect(legacy.data.deal_status).toBe('active')
+      expect(legacy.data.circular_flow_direction).toBe('not_applicable')
+      expect(legacy.data.include_in_net_off_bs_sum).toBe(true)
+      expect(legacy.data.secondary_source_ids).toEqual([])
+    }
+    expect(extended.success).toBe(true)
+    expect(positiveImpact.success).toBe(true)
+    expect(badAcc.success).toBe(false)
+    expect(badStatus.success).toBe(false)
+    expect(badDirection.success).toBe(false)
+    expect(badMechanism.success).toBe(false)
+  })
+
   test('emitJsonSchemas generates valid JSON Schema for every registered dataset table', () => {
     const tmp = mkdtempSync(join(tmpdir(), 'ai-research-schemas-'))
     try {

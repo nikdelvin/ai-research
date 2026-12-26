@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { CountryIso2Schema, IsoDateSchema, SlugIdSchema } from './common.ts'
+import { CountryIso2Schema, EvidenceTierSchema, IsoDateSchema, SlugIdSchema } from './common.ts'
 
 export const CoolingTechnologySchema = z.enum([
   'air_cooled_chiller',
@@ -303,14 +303,43 @@ export const StructuredFinancingDealSchema = z.object({
         'ASC_606_equity_cloud_commit',
         'residual_value_guarantee',
         'useful_life_extension',
-        'non_recourse_gpu_debt'
+        'non_recourse_gpu_debt',
+        'ASC_815_credit_derivative_guarantee',
+        'ASC_850_related_party_revenue',
+        'ASC_842_uncommenced_lease_commitment',
+        'useful_life_shortening_reversal'
       ])
     )
     .min(1),
   on_balance_sheet_recognized_usd_b: z.number().nonnegative().nullable().default(null),
   off_balance_sheet_contingent_usd_b: z.number().nonnegative().nullable().default(null),
   economic_risk_holder_notes: z.string().min(10),
-  source_id: SlugIdSchema
+  source_id: SlugIdSchema,
+  counterparty_org_ids: z.array(SlugIdSchema).default([]),
+  as_of_date: IsoDateSchema.nullable().default(null),
+  sec_accession_number: z
+    .string()
+    .regex(/^\d{10}-\d{2}-\d{6}$/)
+    .nullable()
+    .default(null),
+  evidence_tier: EvidenceTierSchema.default('E1_DISCLOSED_EXACT'),
+  deal_status: z
+    .enum(['active', 'announced_uncommenced', 'partially_drawn', 'amended_expanded', 'historical_benchmark'])
+    .default('active'),
+  circular_flow_direction: z
+    .enum([
+      'equity_to_cloud_commit',
+      'credit_guarantee_to_hardware_demand',
+      'vendor_backstop_to_neocloud_gpu_purchase',
+      'jv_support_to_related_party_backlog',
+      'debt_collateralized_by_gpus',
+      'not_applicable'
+    ])
+    .default('not_applicable'),
+  annual_earnings_or_da_impact_usd_b: z.number().nullable().default(null),
+  reconsolidation_overlap_group: z.string().min(1).nullable().default(null),
+  include_in_net_off_bs_sum: z.boolean().default(true),
+  secondary_source_ids: z.array(SlugIdSchema).default([])
 })
 
 export type DataCenterFacility = z.infer<typeof DataCenterFacilitySchema>

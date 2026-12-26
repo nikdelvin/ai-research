@@ -1513,6 +1513,69 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
       WHERE eq.entity_scope = 'public_company'
       ORDER BY eq.ticker_or_index ASC, eq.period ASC
     `
+  },
+  {
+    name: 'v_structured_financing_audit',
+    sql: `
+      CREATE VIEW v_structured_financing_audit AS
+      WITH latest_fin AS (
+        SELECT
+          org_id,
+          fiscal_period,
+          total_debt_usd_b,
+          off_balance_sheet_leases_spv_usd_b,
+          capex_usd_b,
+          free_cash_flow_usd_b,
+          ROW_NUMBER() OVER (PARTITION BY org_id ORDER BY period_end_date DESC, filing_type ASC) AS rn
+        FROM corporate_financials
+      )
+      SELECT
+        d.deal_id,
+        d.deal_name,
+        d.deal_type,
+        d.deal_status,
+        d.sponsor_org_id,
+        o.name AS sponsor_name,
+        d.spv_or_vehicle_name,
+        d.counterparty_org_ids,
+        d.counterparty_orgs,
+        d.announced_date,
+        d.as_of_date,
+        d.sec_accession_number,
+        d.evidence_tier,
+        d.circular_flow_direction,
+        d.gaap_accounting_mechanism,
+        d.principal_or_commitment_usd_b,
+        d.sponsor_equity_share_pct,
+        d.on_balance_sheet_recognized_usd_b,
+        d.off_balance_sheet_contingent_usd_b,
+        d.annual_earnings_or_da_impact_usd_b,
+        d.reconsolidation_overlap_group,
+        d.include_in_net_off_bs_sum,
+        CASE
+          WHEN d.include_in_net_off_bs_sum = 1 AND d.deal_status != 'historical_benchmark'
+            THEN COALESCE(d.off_balance_sheet_contingent_usd_b, 0)
+          ELSE 0
+        END AS net_off_bs_contribution_usd_b,
+        lf.fiscal_period AS sponsor_latest_fiscal_period,
+        lf.total_debt_usd_b AS sponsor_on_bs_debt_usd_b,
+        lf.off_balance_sheet_leases_spv_usd_b AS sponsor_reported_off_bs_usd_b,
+        lf.capex_usd_b AS sponsor_latest_capex_usd_b,
+        lf.free_cash_flow_usd_b AS sponsor_latest_fcf_usd_b,
+        d.economic_risk_holder_notes,
+        d.source_id,
+        ps.title AS source_title,
+        ps.canonical_url AS source_url
+      FROM structured_financing_deals d
+      JOIN orgs o ON o.id = d.sponsor_org_id
+      JOIN sources ps ON ps.source_id = d.source_id
+      LEFT JOIN latest_fin lf ON lf.org_id = d.sponsor_org_id AND lf.rn = 1
+      ORDER BY
+        CASE WHEN d.deal_status = 'historical_benchmark' THEN 1 ELSE 0 END ASC,
+        d.deal_type ASC,
+        d.principal_or_commitment_usd_b DESC,
+        d.deal_id ASC
+    `
   }
 ]
 

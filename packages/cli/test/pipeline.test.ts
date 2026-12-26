@@ -128,7 +128,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(existsSync(dbResult.dbPath)).toBe(true)
       expect(existsSync(dbResult.croissantPath)).toBe(true)
       expect(dbResult.ftsIndexedRows).toBeGreaterThanOrEqual(200)
-      expect(dbResult.viewsWritten.length).toBe(32)
+      expect(dbResult.viewsWritten.length).toBe(33)
       expect(existsSync(join(tmpDist, 'views', 'v_geopolitical_export_controls.json'))).toBe(true)
       expect(existsSync(join(tmpDist, 'views', 'v_supply_chain_disasters.json'))).toBe(true)
       expect(existsSync(join(tmpDist, 'views', 'v_spof_blast_radius.json'))).toBe(true)
@@ -2648,6 +2648,239 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
             e.table === 'equity_valuations' &&
             e.location.includes('eq-p4x-bad-pub') &&
             e.message.includes('requires non-null earnings_release_date')
+        )
+      ).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  })
+
+  test('Pass 4y enforces structured_financing_deals dedup, temporal order, historical/depreciation exclusion, SPV/circular guards & E1 SEC accession', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-pass4y-'))
+    try {
+      copyRepoToTmp(tmp)
+      writeFileSync(
+        join(tmp, 'data', 'macro', 'structured-financing-deals.jsonl'),
+        `${[
+          JSON.stringify({
+            deal_id: 'deal-p4y-valid',
+            deal_name: 'Valid SPV Control Row',
+            deal_type: 'off_balance_sheet_spv',
+            sponsor_org_id: 'meta-ai',
+            counterparty_orgs: ['Blue Owl Capital Inc.'],
+            counterparty_org_ids: ['blue-owl'],
+            spv_or_vehicle_name: 'Beignet Investor LLC',
+            announced_date: '2025-10-01',
+            as_of_date: '2025-12-31',
+            sec_accession_number: '0001326801-26-000018',
+            evidence_tier: 'E1_DISCLOSED_EXACT',
+            deal_status: 'active',
+            circular_flow_direction: 'not_applicable',
+            principal_or_commitment_usd_b: 27.294,
+            sponsor_equity_share_pct: 20,
+            gaap_accounting_mechanism: ['ASC_810_VIE_non_consolidation', 'residual_value_guarantee'],
+            on_balance_sheet_recognized_usd_b: 1.826,
+            off_balance_sheet_contingent_usd_b: 31.815,
+            include_in_net_off_bs_sum: true,
+            secondary_source_ids: ['src-meta-ai-10q-q3-fy2026'],
+            economic_risk_holder_notes: 'Control row satisfying all seven Pass 4y invariants.',
+            source_id: 'src-meta-ai-10k-fy2025'
+          }),
+          JSON.stringify({
+            deal_id: 'deal-p4y-dup-and-dates',
+            deal_name: 'Duplicate Arrays & Reversed Date',
+            deal_type: 'gpu_collateralized_debt',
+            sponsor_org_id: 'coreweave',
+            counterparty_orgs: ['NVIDIA'],
+            counterparty_org_ids: ['nvidia', 'nvidia'],
+            announced_date: '2026-09-01',
+            as_of_date: '2026-01-01',
+            evidence_tier: 'E2_DISCLOSED_QUALITATIVE',
+            principal_or_commitment_usd_b: 5.0,
+            gaap_accounting_mechanism: ['non_recourse_gpu_debt', 'non_recourse_gpu_debt'],
+            secondary_source_ids: ['src-nvidia-10k-fy2026', 'src-nvidia-10k-fy2026'],
+            include_in_net_off_bs_sum: false,
+            economic_risk_holder_notes: 'Triggers duplicate arrays and as_of_date < announced_date.',
+            source_id: 'src-nvidia-10q-q3-fy2027'
+          }),
+          JSON.stringify({
+            deal_id: 'deal-p4y-bad-hist',
+            deal_name: 'Historical Benchmark Leaking Into 2026 Off-BS',
+            deal_type: 'circular_equity_compute_loop',
+            sponsor_org_id: 'microsoft',
+            counterparty_orgs: ['OpenAI'],
+            counterparty_org_ids: ['openai'],
+            announced_date: '2000-09-30',
+            as_of_date: '2004-05-17',
+            evidence_tier: 'E1_DISCLOSED_EXACT',
+            deal_status: 'historical_benchmark',
+            circular_flow_direction: 'credit_guarantee_to_hardware_demand',
+            principal_or_commitment_usd_b: 1.148,
+            gaap_accounting_mechanism: ['ASC_606_equity_cloud_commit'],
+            include_in_net_off_bs_sum: true,
+            economic_risk_holder_notes: 'Historical benchmark improperly included in 2026 net off-BS sum.',
+            source_id: 'src-nvidia-10q-q3-fy2027'
+          }),
+          JSON.stringify({
+            deal_id: 'deal-p4y-bad-spv',
+            deal_name: 'SPV Missing Vehicle & Mechanism',
+            deal_type: 'off_balance_sheet_spv',
+            sponsor_org_id: 'nvidia',
+            counterparty_orgs: ['OpenAI'],
+            counterparty_org_ids: ['openai'],
+            spv_or_vehicle_name: null,
+            announced_date: '2026-08-01',
+            as_of_date: '2026-10-25',
+            sec_accession_number: '0001045810-26-000101',
+            principal_or_commitment_usd_b: 105.0,
+            gaap_accounting_mechanism: ['ASC_606_equity_cloud_commit'],
+            include_in_net_off_bs_sum: true,
+            economic_risk_holder_notes: 'Missing vehicle name and SPV/VIE/RVG/ASC-815 accounting mechanism.',
+            source_id: 'src-nvidia-10q-q3-fy2027'
+          }),
+          JSON.stringify({
+            deal_id: 'deal-p4y-bad-depr',
+            deal_name: 'Depreciation Misclassified as Debt',
+            deal_type: 'depreciation_life_extension',
+            sponsor_org_id: 'amazon',
+            counterparty_orgs: ['Amazon'],
+            counterparty_org_ids: ['amazon'],
+            announced_date: '2025-01-01',
+            as_of_date: '2025-12-31',
+            sec_accession_number: '0001018724-26-000004',
+            principal_or_commitment_usd_b: 0,
+            gaap_accounting_mechanism: ['ASC_606_equity_cloud_commit'],
+            include_in_net_off_bs_sum: true,
+            economic_risk_holder_notes:
+              'Income-statement shift missing useful_life mechanism and flagged as off-BS debt.',
+            source_id: 'src-amazon-10k-fy2025'
+          }),
+          JSON.stringify({
+            deal_id: 'deal-p4y-bad-circular-and-e1',
+            deal_name: 'Circular Missing Flow/FK & E1 Missing Accession/Date',
+            deal_type: 'circular_equity_compute_loop',
+            sponsor_org_id: 'nvidia',
+            counterparty_orgs: ['OpenAI'],
+            counterparty_org_ids: [],
+            announced_date: '2026-08-01',
+            as_of_date: null,
+            sec_accession_number: null,
+            evidence_tier: 'E1_DISCLOSED_EXACT',
+            circular_flow_direction: 'not_applicable',
+            principal_or_commitment_usd_b: 20.0,
+            gaap_accounting_mechanism: ['ASC_606_equity_cloud_commit'],
+            include_in_net_off_bs_sum: false,
+            economic_risk_holder_notes: 'Triggers circular flow/FK guard and E1 SEC accession/date guard.',
+            source_id: 'src-nvidia-10q-q3-fy2027'
+          })
+        ].join('\n')}\n`
+      )
+
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(rep.errors.some((e) => e.location.includes('deal-p4y-valid'))).toBe(false)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.table === 'structured_financing_deals' &&
+            e.location.includes('deal-p4y-dup-and-dates') &&
+            e.message.includes('duplicate gaap_accounting_mechanism')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.table === 'structured_financing_deals' &&
+            e.location.includes('deal-p4y-dup-and-dates') &&
+            e.message.includes('duplicate counterparty_org_ids')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.table === 'structured_financing_deals' &&
+            e.location.includes('deal-p4y-dup-and-dates') &&
+            e.message.includes('duplicate secondary_source_ids')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.table === 'structured_financing_deals' &&
+            e.location.includes('deal-p4y-dup-and-dates') &&
+            e.message.includes('as_of_date (2026-01-01) precedes announced_date (2026-09-01)')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.table === 'structured_financing_deals' &&
+            e.location.includes('deal-p4y-bad-hist') &&
+            e.message.includes('deal_status="historical_benchmark" must set include_in_net_off_bs_sum=false')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.table === 'structured_financing_deals' &&
+            e.location.includes('deal-p4y-bad-spv') &&
+            e.message.includes('requires non-null spv_or_vehicle_name')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.table === 'structured_financing_deals' &&
+            e.location.includes('deal-p4y-bad-spv') &&
+            e.message.includes('ASC_815_credit_derivative_guarantee')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.table === 'structured_financing_deals' &&
+            e.location.includes('deal-p4y-bad-depr') &&
+            e.message.includes('requires useful_life_extension or useful_life_shortening_reversal')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.table === 'structured_financing_deals' &&
+            e.location.includes('deal-p4y-bad-depr') &&
+            e.message.includes('deal_type="depreciation_life_extension" must set include_in_net_off_bs_sum=false')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.table === 'structured_financing_deals' &&
+            e.location.includes('deal-p4y-bad-circular-and-e1') &&
+            e.message.includes('requires circular_flow_direction != "not_applicable"')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.table === 'structured_financing_deals' &&
+            e.location.includes('deal-p4y-bad-circular-and-e1') &&
+            e.message.includes('requires at least 1 counterparty_org_ids entry')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.table === 'structured_financing_deals' &&
+            e.location.includes('deal-p4y-bad-circular-and-e1') &&
+            e.message.includes('requires non-null as_of_date')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.table === 'structured_financing_deals' &&
+            e.location.includes('deal-p4y-bad-circular-and-e1') &&
+            e.message.includes('requires non-null sec_accession_number')
         )
       ).toBe(true)
     } finally {

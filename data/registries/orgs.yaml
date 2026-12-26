@@ -11,7 +11,7 @@
   name: "Anthropic"
   org_type: frontier_lab
   country_iso2: US
-  sec_cik: null
+  sec_cik: "0002130357"
   founded_year: 2021
   official_urls:
     - "https://www.anthropic.com"
@@ -209,7 +209,7 @@
   name: "CoreWeave"
   org_type: hyperscaler
   country_iso2: US
-  sec_cik: null
+  sec_cik: "0001769628"
   founded_year: 2017
   official_urls:
     - "https://www.coreweave.com"
@@ -886,7 +886,7 @@
   name: "Nebius Group N.V."
   org_type: hyperscaler
   country_iso2: NL
-  sec_cik: null
+  sec_cik: "0001513845"
   founded_year: 2024
   official_urls:
     - "https://nebius.com"
@@ -1444,3 +1444,76 @@
   founded_year: 2016
   official_urls:
     - "https://www.ymtc.com"
+
+# Ring 2 — Structured Financing SPV, Private-Credit & Historical Telecom Benchmark Entities (P4.14)
+- id: sb-energy
+  name: "SB Energy Corp."
+  org_type: industrial_supplier
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2019
+  official_urls:
+    - "https://sbenergy.com"
+
+- id: crux-ai
+  name: "Crux AI"
+  org_type: frontier_lab
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2026
+  official_urls:
+    - "https://abc.xyz"
+
+- id: blackstone
+  name: "Blackstone Inc."
+  org_type: capital_investor
+  country_iso2: US
+  sec_cik: "0001393818"
+  founded_year: 1985
+  official_urls:
+    - "https://www.blackstone.com"
+
+- id: pimco
+  name: "Pacific Investment Management Company LLC (PIMCO)"
+  org_type: capital_investor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1971
+  official_urls:
+    - "https://www.pimco.com"
+
+- id: blackrock
+  name: "BlackRock, Inc."
+  org_type: capital_investor
+  country_iso2: US
+  sec_cik: "0002012383"
+  founded_year: 1988
+  official_urls:
+    - "https://www.blackrock.com"
+
+- id: magnetar
+  name: "Magnetar Capital"
+  org_type: capital_investor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2005
+  official_urls:
+    - "https://www.magnetar.com"
+
+- id: lucent-technologies
+  name: "Lucent Technologies Inc."
+  org_type: industrial_supplier
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1996
+  official_urls:
+    - "https://www.sec.gov/newsroom/press-releases/2004-67-lucent-settles-sec-enforcement-action-charging-company-11-billion-accounting-fraud"
+
+- id: nortel-networks
+  name: "Nortel Networks Corporation"
+  org_type: industrial_supplier
+  country_iso2: CA
+  sec_cik: null
+  founded_year: 1895
+  official_urls:
+    - "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-20333"

@@ -2402,6 +2402,163 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     }
   }
 
+  // Pass 4y: Structured financing deals anti-double-counting, temporal, GAAP-mechanism, and SEC provenance invariants
+  const sourceUrlById = new Map<string, string>()
+  for (const src of parsed.sources) {
+    if (typeof src.source_id === 'string' && typeof src.canonical_url === 'string') {
+      sourceUrlById.set(src.source_id, src.canonical_url)
+    }
+  }
+  const SPV_REQUIRED_MECHANISMS = new Set([
+    'ASC_810_VIE_non_consolidation',
+    'ASC_842_short_operating_lease',
+    'ASC_815_credit_derivative_guarantee',
+    'residual_value_guarantee'
+  ])
+  for (let i = 0; i < parsed.structured_financing_deals.length; i += 1) {
+    const row = parsed.structured_financing_deals[i]
+    if (!row) continue
+    const dealId = String(row.deal_id ?? i)
+    const loc = `${loaded.structured_financing_deals.filePath}#${dealId}`
+    const dealType = typeof row.deal_type === 'string' ? row.deal_type : ''
+    const dealStatus = typeof row.deal_status === 'string' ? row.deal_status : 'active'
+    const evidenceTier = typeof row.evidence_tier === 'string' ? row.evidence_tier : 'E1_DISCLOSED_EXACT'
+    const announcedDate = typeof row.announced_date === 'string' ? row.announced_date : ''
+    const asOfDate = typeof row.as_of_date === 'string' ? row.as_of_date : null
+    const spvName = typeof row.spv_or_vehicle_name === 'string' ? row.spv_or_vehicle_name.trim() : ''
+    const secAccession = typeof row.sec_accession_number === 'string' ? row.sec_accession_number : null
+    const sourceId = typeof row.source_id === 'string' ? row.source_id : ''
+    const flowDir = typeof row.circular_flow_direction === 'string' ? row.circular_flow_direction : 'not_applicable'
+    const includeNet = row.include_in_net_off_bs_sum === true
+    const mechanisms = Array.isArray(row.gaap_accounting_mechanism)
+      ? row.gaap_accounting_mechanism.filter((v): v is string => typeof v === 'string')
+      : []
+    const counterpartyIds = Array.isArray(row.counterparty_org_ids)
+      ? row.counterparty_org_ids.filter((v): v is string => typeof v === 'string')
+      : []
+    const secondarySrcIds = Array.isArray(row.secondary_source_ids)
+      ? row.secondary_source_ids.filter((v): v is string => typeof v === 'string')
+      : []
+
+    for (const [fieldName, values] of [
+      ['gaap_accounting_mechanism', mechanisms],
+      ['counterparty_org_ids', counterpartyIds],
+      ['secondary_source_ids', secondarySrcIds]
+    ] as const) {
+      const seen = new Set<string>()
+      for (const val of values) {
+        if (seen.has(val)) {
+          errors.push({
+            pass: 'policy',
+            table: 'structured_financing_deals',
+            location: loc,
+            message: `duplicate ${fieldName} entry "${val}"`
+          })
+        } else {
+          seen.add(val)
+        }
+      }
+    }
+
+    if (asOfDate !== null && announcedDate.length > 0 && asOfDate < announcedDate) {
+      errors.push({
+        pass: 'policy',
+        table: 'structured_financing_deals',
+        location: loc,
+        message: `as_of_date (${asOfDate}) precedes announced_date (${announcedDate})`
+      })
+    }
+
+    if (dealStatus === 'historical_benchmark' && includeNet) {
+      errors.push({
+        pass: 'policy',
+        table: 'structured_financing_deals',
+        location: loc,
+        message: 'deal_status="historical_benchmark" must set include_in_net_off_bs_sum=false'
+      })
+    }
+
+    if (dealType === 'off_balance_sheet_spv') {
+      if (spvName.length === 0) {
+        errors.push({
+          pass: 'policy',
+          table: 'structured_financing_deals',
+          location: loc,
+          message: 'deal_type="off_balance_sheet_spv" requires non-null spv_or_vehicle_name'
+        })
+      }
+      if (!mechanisms.some((m) => SPV_REQUIRED_MECHANISMS.has(m))) {
+        errors.push({
+          pass: 'policy',
+          table: 'structured_financing_deals',
+          location: loc,
+          message:
+            'deal_type="off_balance_sheet_spv" requires at least one of ASC_810_VIE_non_consolidation, ASC_842_short_operating_lease, ASC_815_credit_derivative_guarantee, or residual_value_guarantee'
+        })
+      }
+    }
+
+    if (dealType === 'depreciation_life_extension') {
+      if (!mechanisms.includes('useful_life_extension') && !mechanisms.includes('useful_life_shortening_reversal')) {
+        errors.push({
+          pass: 'policy',
+          table: 'structured_financing_deals',
+          location: loc,
+          message:
+            'deal_type="depreciation_life_extension" requires useful_life_extension or useful_life_shortening_reversal in gaap_accounting_mechanism'
+        })
+      }
+      if (includeNet) {
+        errors.push({
+          pass: 'policy',
+          table: 'structured_financing_deals',
+          location: loc,
+          message: 'deal_type="depreciation_life_extension" must set include_in_net_off_bs_sum=false'
+        })
+      }
+    }
+
+    if (dealType === 'circular_equity_compute_loop' || dealType === 'vendor_lease_backstop') {
+      if (flowDir === 'not_applicable') {
+        errors.push({
+          pass: 'policy',
+          table: 'structured_financing_deals',
+          location: loc,
+          message: `deal_type="${dealType}" requires circular_flow_direction != "not_applicable"`
+        })
+      }
+      if (counterpartyIds.length < 1) {
+        errors.push({
+          pass: 'policy',
+          table: 'structured_financing_deals',
+          location: loc,
+          message: `deal_type="${dealType}" requires at least 1 counterparty_org_ids entry`
+        })
+      }
+    }
+
+    if (evidenceTier === 'E1_DISCLOSED_EXACT' && dealStatus !== 'historical_benchmark') {
+      if (asOfDate === null) {
+        errors.push({
+          pass: 'policy',
+          table: 'structured_financing_deals',
+          location: loc,
+          message: 'evidence_tier="E1_DISCLOSED_EXACT" on non-historical deal requires non-null as_of_date'
+        })
+      }
+      const srcUrl = sourceUrlById.get(sourceId) ?? ''
+      if (srcUrl.includes('sec.gov/Archives/edgar/data/') && secAccession === null) {
+        errors.push({
+          pass: 'policy',
+          table: 'structured_financing_deals',
+          location: loc,
+          message:
+            'evidence_tier="E1_DISCLOSED_EXACT" linked to SEC EDGAR filing requires non-null sec_accession_number'
+        })
+      }
+    }
+  }
+
   const totalRows = Object.values(counts).reduce((acc, n) => acc + n, 0)
 
   return {
