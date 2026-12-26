@@ -128,8 +128,9 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(existsSync(dbResult.dbPath)).toBe(true)
       expect(existsSync(dbResult.croissantPath)).toBe(true)
       expect(dbResult.ftsIndexedRows).toBeGreaterThanOrEqual(200)
-      expect(dbResult.viewsWritten.length).toBe(27)
+      expect(dbResult.viewsWritten.length).toBe(28)
       expect(existsSync(join(tmpDist, 'views', 'v_geopolitical_export_controls.json'))).toBe(true)
+      expect(existsSync(join(tmpDist, 'views', 'v_supply_chain_disasters.json'))).toBe(true)
 
       const db = new Database(dbResult.dbPath, { readonly: true })
       try {
@@ -1365,6 +1366,26 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
             summary: 'Escalation with duplicate and dangling chokepoint FK',
             linked_facility_ids: [],
             source_id: 'src-e3-bartz-v-anthropic-ndcal-2025-2026'
+          }),
+          JSON.stringify({
+            event_id: 'pse-p4p-bad-disaster',
+            date: '2026-03-01',
+            country_iso2: 'TW',
+            jurisdiction: 'Hualien County',
+            category: 'natural_disaster_climate',
+            hazard_class: null,
+            impact_direction: 'constraining',
+            docket_or_statute_id: null,
+            legal_posture: null,
+            content_modality: 'books',
+            linked_org_ids: ['tsmc'],
+            bilateral_theater: 'china_taiwan',
+            target_country_iso2s: [],
+            linked_chokepoint_ids: [],
+            monetary_impact_usd_m: null,
+            summary: 'Disaster missing hazard_class/chokepoint, leaking bilateral_theater and modality',
+            linked_facility_ids: [],
+            source_id: 'src-e3-bartz-v-anthropic-ndcal-2025-2026'
           })
         ].join('\n')}\n`
       )
@@ -1428,6 +1449,40 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
             e.pass === 'foreign_key' &&
             e.table === 'policy_social_events' &&
             e.message.includes('nonexistent-chokepoint')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.table === 'policy_social_events' &&
+            e.location.includes('pse-p4p-bad-disaster') &&
+            e.message.includes('natural_disaster_climate events require non-null hazard_class')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.table === 'policy_social_events' &&
+            e.location.includes('pse-p4p-bad-disaster') &&
+            e.message.includes('natural_disaster_climate events require at least 1 linked_chokepoint_ids entry')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.table === 'policy_social_events' &&
+            e.location.includes('pse-p4p-bad-disaster') &&
+            e.message.includes('natural_disaster_climate events must set bilateral_theater to null')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.table === 'policy_social_events' &&
+            e.location.includes('pse-p4p-bad-disaster') &&
+            e.message.includes(
+              'natural_disaster_climate events must set content_modality to "infrastructure_non_ip" or null'
+            )
         )
       ).toBe(true)
     } finally {
@@ -1973,12 +2028,57 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
   maritime_corridors: []
   key_ports_and_airports: []
   kinetic_or_embargo_risk_level: high
+  natural_hazard_risk_level: low
+  primary_hazard_types: [seismic_tsunami]
   natural_hazard_and_climate_risk: "Export controls."
   engineering_defense_and_resilience: "Cloud replicas."
   primary_source_ids: [src-asml-20f-fy2025]
   key_sites: ["Sunnyvale, CA, US"]
   last_audited_at: "2026-12-26"
   notes: "Digital IP should pass with empty ports and corridors."
+- id: p4u-local-utility-ok
+  name: "Audited Local Utility Exempt"
+  category: water
+  country_iso2s: [US, TW]
+  dominant_geography: "Taiwan & US Southwest"
+  key_monopoly_companies: ["Regional Utilities"]
+  upstream_dependency_ids: []
+  top_country_concentration_pct: 35
+  lead_time_to_diversify_years: 3
+  lead_time_years_low: 2
+  lead_time_years_high: 6
+  estimated_global_halt_months_if_failed: 6
+  halt_months_low: 1
+  halt_months_high: 12
+  annual_capacity_ceiling: "Test utility ceiling."
+  sub_tier_dependencies: ["Municipal reservoirs"]
+  primary_transport_mode: local_utility
+  maritime_corridors: []
+  key_ports_and_airports: []
+  kinetic_or_embargo_risk_level: medium
+  natural_hazard_risk_level: high
+  primary_hazard_types: [drought_water_stress, heatwave_wet_bulb]
+  natural_hazard_and_climate_risk: "Drought and wet-bulb heat."
+  engineering_defense_and_resilience: "Water recycling and dry cooling."
+  primary_source_ids: [src-asml-20f-fy2025]
+  key_sites: ["Phoenix, AZ, US"]
+  last_audited_at: "2026-12-26"
+  notes: "Local utility should pass with empty ports and corridors."
+- id: p4u-dup-hazard
+  name: "Duplicate Hazard Unaudited"
+  category: rare_earth_magnets
+  country_iso2s: [CN]
+  dominant_geography: "Baotou, CN"
+  key_monopoly_companies: ["TestMag"]
+  upstream_dependency_ids: []
+  top_country_concentration_pct: 90
+  lead_time_to_diversify_years: 7
+  kinetic_or_embargo_risk_level: critical
+  natural_hazard_risk_level: medium
+  primary_hazard_types: [seismic_tsunami, seismic_tsunami]
+  natural_hazard_and_climate_risk: "Test."
+  engineering_defense_and_resilience: "Test."
+  notes: "Should trigger duplicate primary_hazard_types error even while unaudited."
 `
       )
 
@@ -2017,6 +2117,31 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
         )
       ).toBe(true)
       expect(rep.errors.some((e) => e.location.includes('p4u-digital-ok'))).toBe(false)
+      expect(rep.errors.some((e) => e.location.includes('p4u-local-utility-ok'))).toBe(false)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.table === 'supply_chokepoints' &&
+            e.location.includes('p4u-dup-hazard') &&
+            e.message.includes('duplicate primary_hazard_types entry "seismic_tsunami"')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.table === 'supply_chokepoints' &&
+            e.location.includes('p4u-no-source') &&
+            e.message.includes('requires non-null natural_hazard_risk_level')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.table === 'supply_chokepoints' &&
+            e.location.includes('p4u-no-source') &&
+            e.message.includes('requires at least 1 primary_hazard_types entry')
+        )
+      ).toBe(true)
       expect(
         rep.errors.some(
           (e) =>

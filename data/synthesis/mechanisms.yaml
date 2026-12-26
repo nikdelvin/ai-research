@@ -177,7 +177,13 @@
     91 FR 82664 Cryo-ECAD/BSPD vs. CN Ga/Ge/graphite/Sb/W/Apr 2025 7-HREE + Oct 2025 Ann. 61 0.1% mirror-FDPR suspended
     post-Busan via Ann. 70), us_allies_nl_jp_de=7 (Dec 2026 S. 6088 MATCH Act 150-day clock vs. NL/EU/JP/ASML pushback),
     china_taiwan=6 (8 PLA drills post-2022, Strait Thunder-2025A LNG/port strikes, Justice Mission-2025, remote EUV limits),
-    korean_peninsula=5 (Jun 2024 DPRK-RU Art. 4, Oct 2024 DMZ demolition, Sep 2025 BIS VEU revocation 90 FR 42321)
+    korean_peninsula=5 (Jun 2024 DPRK-RU Art. 4, Oct 2024 DMZ demolition, Sep 2025 BIS VEU revocation 90 FR 42321).
+    Physical/climate hazard layer (P4.10, 16/19 DAG nodes audited = 100% of Ring 2, 19/19 hazard-rated, 21 events in
+    v_supply_chain_disasters): Taiwan proximity-over-magnitude inversion (2024 Hualien Mw 7.4 ~NT$3B / 10h recovery vs.
+    2025 Yujing Mw 6.0 ~125.9x less energy / ~NT$5.3B = 1.77x loss); Japan Tohoku/Kumamoto/Noto + HERP Nankai dual-model
+    (60-90%+ vs. 20-50%); Helene 14d/27d restart (0 wafer halts); TX 9.174 GW (16.84% global planned, SB 6, ERCOT
+    91.1 GW peak / 177.4 GW survey); LBNL ~12x indirect water (800B vs. 66B L), IE CSO 2025 7,663 GWh (23%), NL Delta
+    Fund €28B vs. €40B needed (€12B gap behind AMS -3 to -4.5 m NAP vs. Veldhoven +20-23 m NAP)
   linked_blocker_ids:
     - blk/geopolitical-chokepoint-shock
     - blk/energy-grid-zoning-ceilings
@@ -253,6 +259,17 @@
     - src-usgs-mcs2026-tungsten
     - src-csis-quarantine-taiwan-2024
     - src-csis-blockade-wargame-2025
+    - src-usgs-eq-2024-hualien-us7000m9g4
+    - src-usgs-eq-2025-yujing-us6000pl8h
+    - src-herp-nankai-trough-eval
+    - src-noaa-nhc-helene-tcr-2024
+    - src-nasa-eo-taiwan-drought-2021
+    - src-doe-energy-lbnl-dc-report-2024
+    - src-usbr-colorado-river-24mo
+    - src-cso-ie-dc-electricity-2025
+    - src-tx-capitol-sb6-89r
+    - src-ercot-peak-2026-batch-zero
+    - src-nl-delta-fund
 
 - id: mech-open-weight-proliferation-security-asymmetry
   name: Three-Stage Open-Weight Proliferation Lag vs. Asymmetric Cyber and Cognitive Security Risk

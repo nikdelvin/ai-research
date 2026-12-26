@@ -557,6 +557,7 @@ export const DATASET_MANIFEST: readonly DatasetEntrySpec[] = [
       body: [
         'jurisdiction',
         'category',
+        'hazard_class',
         'bilateral_theater',
         'docket_or_statute_id',
         'summary',
@@ -705,6 +706,8 @@ export const DATASET_MANIFEST: readonly DatasetEntrySpec[] = [
         'maritime_corridors',
         'key_ports_and_airports',
         'reshoring_programs',
+        'natural_hazard_risk_level',
+        'primary_hazard_types',
         'natural_hazard_and_climate_risk',
         'engineering_defense_and_resilience',
         'notes'

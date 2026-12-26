@@ -77,6 +77,19 @@ export const SupplyChainChokepointSchema = z.object({
   lead_time_to_diversify_years: z.number().nonnegative(),
   estimated_global_halt_months_if_failed: z.number().nonnegative().nullable().default(null),
   kinetic_or_embargo_risk_level: z.enum(['low', 'medium', 'high', 'critical']),
+  natural_hazard_risk_level: z.enum(['low', 'medium', 'high', 'critical']).nullable().default(null),
+  primary_hazard_types: z
+    .array(
+      z.enum([
+        'seismic_tsunami',
+        'extreme_weather_flood',
+        'drought_water_stress',
+        'heatwave_wet_bulb',
+        'coastal_flood_sea_level',
+        'industrial_fire_grid'
+      ])
+    )
+    .default([]),
   natural_hazard_and_climate_risk: z.string().min(1),
   engineering_defense_and_resilience: z.string().min(1),
   notes: z.string().min(1),

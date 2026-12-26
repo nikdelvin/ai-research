@@ -115,8 +115,19 @@ export const PolicySocialEventSchema = z.object({
     'geopolitical_escalation',
     'copyright_ruling',
     'labor_agreement',
-    'liability_law'
+    'liability_law',
+    'natural_disaster_climate'
   ]),
+  hazard_class: z
+    .enum([
+      'seismic_tsunami',
+      'extreme_weather_flood',
+      'drought_water_stress',
+      'heatwave_grid_stress',
+      'industrial_fire_accident'
+    ])
+    .nullable()
+    .default(null),
   impact_direction: z.enum(['accelerating', 'constraining', 'mixed']),
   docket_or_statute_id: z.string().min(1).nullable().default(null),
   legal_posture: z

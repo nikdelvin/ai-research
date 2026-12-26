@@ -1209,7 +1209,10 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
         sc.maritime_corridors,
         json_array_length(COALESCE(sc.maritime_corridors, '[]')) AS maritime_corridor_count,
         json_array_length(COALESCE(sc.key_ports_and_airports, '[]')) AS port_airport_count,
-        json_array_length(COALESCE(sc.reshoring_programs, '[]')) AS reshoring_program_count
+        json_array_length(COALESCE(sc.reshoring_programs, '[]')) AS reshoring_program_count,
+        sc.natural_hazard_risk_level,
+        sc.primary_hazard_types,
+        json_array_length(COALESCE(sc.primary_hazard_types, '[]')) AS hazard_type_count
       FROM supply_chokepoints sc
       ORDER BY downstream_dependents_count DESC, sc.top_country_concentration_pct DESC, sc.id ASC
     `
@@ -1241,6 +1244,36 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
       JOIN sources ps ON ps.source_id = p.source_id
       WHERE p.category IN ('export_control', 'geopolitical_escalation')
       ORDER BY p.date ASC, p.bilateral_theater ASC, p.event_id ASC
+    `
+  },
+  {
+    name: 'v_supply_chain_disasters',
+    sql: `
+      CREATE VIEW v_supply_chain_disasters AS
+      SELECT
+        p.event_id,
+        p.date,
+        p.country_iso2,
+        p.jurisdiction,
+        p.category,
+        p.hazard_class,
+        p.impact_direction,
+        p.docket_or_statute_id,
+        p.legal_posture,
+        p.target_country_iso2s,
+        p.linked_org_ids,
+        p.linked_chokepoint_ids,
+        p.linked_facility_ids,
+        json_array_length(COALESCE(p.linked_chokepoint_ids, '[]')) AS linked_chokepoint_count,
+        p.monetary_impact_usd_m,
+        p.summary,
+        p.source_id,
+        ps.title AS source_title,
+        ps.canonical_url AS source_url
+      FROM policy_social_events p
+      JOIN sources ps ON ps.source_id = p.source_id
+      WHERE p.category = 'natural_disaster_climate'
+      ORDER BY p.date ASC, p.hazard_class ASC, p.event_id ASC
     `
   }
 ]

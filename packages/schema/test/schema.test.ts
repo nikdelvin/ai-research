@@ -1241,6 +1241,121 @@ describe('@ai-research/schema governance and policy invariants', () => {
     expect(badTargetCountry.success).toBe(false)
   })
 
+  test('PolicySocialEventSchema and SupplyChainChokepointSchema support additive natural hazard fields with backward-compatible defaults', () => {
+    const validDisaster = PolicySocialEventSchema.safeParse({
+      event_id: 'pse-disaster-test-2024',
+      date: '2024-04-02',
+      country_iso2: 'TW',
+      jurisdiction: 'Hualien County, Taiwan',
+      category: 'natural_disaster_climate',
+      hazard_class: 'seismic_tsunami',
+      impact_direction: 'constraining',
+      content_modality: 'infrastructure_non_ip',
+      linked_org_ids: ['tsmc'],
+      bilateral_theater: null,
+      linked_chokepoint_ids: ['tsmc-advanced-node'],
+      summary: 'M7.4 Hualien earthquake seismic test.',
+      source_id: 'src-tsmc-20f-fy2024'
+    })
+    const badHazardClass = PolicySocialEventSchema.safeParse({
+      event_id: 'pse-bad-hazard-class',
+      date: '2024-04-02',
+      country_iso2: 'TW',
+      jurisdiction: 'Hualien County, Taiwan',
+      category: 'natural_disaster_climate',
+      hazard_class: 'volcanic_ash',
+      impact_direction: 'constraining',
+      summary: 'Invalid hazard class enum.',
+      source_id: 'src-tsmc-20f-fy2024'
+    })
+    const legacyEvent = PolicySocialEventSchema.safeParse({
+      event_id: 'pse-legacy-no-hazard',
+      date: '2024-06-01',
+      country_iso2: 'US',
+      jurisdiction: 'S.D.N.Y.',
+      category: 'copyright_ruling',
+      impact_direction: 'mixed',
+      docket_or_statute_id: '1:24-cv-00002',
+      legal_posture: 'complaint_filed',
+      content_modality: 'books',
+      summary: 'Legacy row omitting hazard_class.',
+      source_id: 'src-e3-bartz-v-anthropic-ndcal-2025-2026'
+    })
+    const validChokepointHazard = SupplyChainChokepointSchema.safeParse({
+      id: 'hazard-ok-node',
+      name: 'Hazard Valid Node',
+      category: 'water',
+      country_iso2s: ['US', 'TW'],
+      dominant_geography: 'Taiwan & US Southwest',
+      key_monopoly_companies: ['Regional Utilities'],
+      top_country_concentration_pct: 35,
+      lead_time_to_diversify_years: 3,
+      kinetic_or_embargo_risk_level: 'medium',
+      natural_hazard_risk_level: 'high',
+      primary_hazard_types: ['drought_water_stress', 'heatwave_wet_bulb'],
+      natural_hazard_and_climate_risk: 'Drought and wet-bulb risk.',
+      engineering_defense_and_resilience: 'Reclamation and DLC.',
+      notes: 'Valid hazard metadata.'
+    })
+    const legacyChokepoint = SupplyChainChokepointSchema.safeParse({
+      id: 'legacy-no-hazard',
+      name: 'Legacy Node',
+      category: 'water',
+      country_iso2s: ['US'],
+      dominant_geography: 'US',
+      key_monopoly_companies: ['Regional Utilities'],
+      top_country_concentration_pct: 35,
+      lead_time_to_diversify_years: 3,
+      kinetic_or_embargo_risk_level: 'medium',
+      natural_hazard_and_climate_risk: 'Drought.',
+      engineering_defense_and_resilience: 'Reclamation.',
+      notes: 'Omits new hazard fields.'
+    })
+    const badHazardType = SupplyChainChokepointSchema.safeParse({
+      id: 'bad-hazard-type',
+      name: 'Bad Hazard Type',
+      category: 'water',
+      country_iso2s: ['US'],
+      dominant_geography: 'US',
+      key_monopoly_companies: ['Regional Utilities'],
+      top_country_concentration_pct: 35,
+      lead_time_to_diversify_years: 3,
+      kinetic_or_embargo_risk_level: 'medium',
+      natural_hazard_risk_level: 'high',
+      primary_hazard_types: ['solar_flare'],
+      natural_hazard_and_climate_risk: 'Test.',
+      engineering_defense_and_resilience: 'Test.',
+      notes: 'Invalid hazard type.'
+    })
+    const badHazardLevel = SupplyChainChokepointSchema.safeParse({
+      id: 'bad-hazard-level',
+      name: 'Bad Hazard Level',
+      category: 'water',
+      country_iso2s: ['US'],
+      dominant_geography: 'US',
+      key_monopoly_companies: ['Regional Utilities'],
+      top_country_concentration_pct: 35,
+      lead_time_to_diversify_years: 3,
+      kinetic_or_embargo_risk_level: 'medium',
+      natural_hazard_risk_level: 'extreme',
+      natural_hazard_and_climate_risk: 'Test.',
+      engineering_defense_and_resilience: 'Test.',
+      notes: 'Invalid hazard level.'
+    })
+    expect(validDisaster.success).toBe(true)
+    expect(badHazardClass.success).toBe(false)
+    expect(legacyEvent.success).toBe(true)
+    if (legacyEvent.success) expect(legacyEvent.data.hazard_class).toBeNull()
+    expect(validChokepointHazard.success).toBe(true)
+    expect(legacyChokepoint.success).toBe(true)
+    if (legacyChokepoint.success) {
+      expect(legacyChokepoint.data.natural_hazard_risk_level).toBeNull()
+      expect(legacyChokepoint.data.primary_hazard_types).toEqual([])
+    }
+    expect(badHazardType.success).toBe(false)
+    expect(badHazardLevel.success).toBe(false)
+  })
+
   test('emitJsonSchemas generates valid JSON Schema for every registered dataset table', () => {
     const tmp = mkdtempSync(join(tmpdir(), 'ai-research-schemas-'))
     try {

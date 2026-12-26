@@ -1223,6 +1223,7 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     const posture = typeof row.legal_posture === 'string' ? row.legal_posture : null
     const contentModality = typeof row.content_modality === 'string' ? row.content_modality : null
     const bilateralTheater = typeof row.bilateral_theater === 'string' ? row.bilateral_theater : null
+    const hazardClass = typeof row.hazard_class === 'string' ? row.hazard_class : null
     const linkedOrgs = Array.isArray(row.linked_org_ids) ? row.linked_org_ids : []
     const targetCountries = Array.isArray(row.target_country_iso2s) ? row.target_country_iso2s : []
     const linkedChokepoints = Array.isArray(row.linked_chokepoint_ids) ? row.linked_chokepoint_ids : []
@@ -1309,6 +1310,42 @@ export const validateDataset = (rootDir: string): ValidationReport => {
           table: 'policy_social_events',
           location: loc,
           message: `${category} events must set content_modality to "infrastructure_non_ip" or null (protecting v_copyright_litigation_timeline)`
+        })
+      }
+    }
+
+    if (category === 'natural_disaster_climate') {
+      if (hazardClass === null) {
+        errors.push({
+          pass: 'policy',
+          table: 'policy_social_events',
+          location: loc,
+          message: 'natural_disaster_climate events require non-null hazard_class'
+        })
+      }
+      if (linkedChokepoints.length < 1) {
+        errors.push({
+          pass: 'policy',
+          table: 'policy_social_events',
+          location: loc,
+          message: 'natural_disaster_climate events require at least 1 linked_chokepoint_ids entry'
+        })
+      }
+      if (bilateralTheater !== null) {
+        errors.push({
+          pass: 'policy',
+          table: 'policy_social_events',
+          location: loc,
+          message: 'natural_disaster_climate events must set bilateral_theater to null'
+        })
+      }
+      if (contentModality !== null && contentModality !== 'infrastructure_non_ip') {
+        errors.push({
+          pass: 'policy',
+          table: 'policy_social_events',
+          location: loc,
+          message:
+            'natural_disaster_climate events must set content_modality to "infrastructure_non_ip" or null (protecting v_copyright_litigation_timeline)'
         })
       }
     }
@@ -1692,6 +1729,11 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     const subTierDeps = Array.isArray(row.sub_tier_dependencies) ? row.sub_tier_dependencies : []
     const lastAuditedAt = typeof row.last_audited_at === 'string' ? row.last_audited_at : null
     const primaryTransportMode = typeof row.primary_transport_mode === 'string' ? row.primary_transport_mode : null
+    const naturalHazardRiskLevel =
+      typeof row.natural_hazard_risk_level === 'string' ? row.natural_hazard_risk_level : null
+    const primaryHazardTypes = Array.isArray(row.primary_hazard_types)
+      ? row.primary_hazard_types.filter((h): h is string => typeof h === 'string')
+      : []
     const maritimeCorridors = Array.isArray(row.maritime_corridors)
       ? row.maritime_corridors.filter((c): c is string => typeof c === 'string')
       : []
@@ -1773,7 +1815,36 @@ export const validateDataset = (rootDir: string): ValidationReport => {
         seenCorridors.add(corridor)
       }
     }
+    const seenHazardTypes = new Set<string>()
+    for (const ht of primaryHazardTypes) {
+      if (seenHazardTypes.has(ht)) {
+        errors.push({
+          pass: 'policy',
+          table: 'supply_chokepoints',
+          location: loc,
+          message: `duplicate primary_hazard_types entry "${ht}"`
+        })
+      } else {
+        seenHazardTypes.add(ht)
+      }
+    }
     if (lastAuditedAt !== null) {
+      if (naturalHazardRiskLevel === null) {
+        errors.push({
+          pass: 'policy',
+          table: 'supply_chokepoints',
+          location: loc,
+          message: `audited node (last_audited_at="${lastAuditedAt}") requires non-null natural_hazard_risk_level`
+        })
+      }
+      if (primaryHazardTypes.length < 1) {
+        errors.push({
+          pass: 'policy',
+          table: 'supply_chokepoints',
+          location: loc,
+          message: `audited node (last_audited_at="${lastAuditedAt}") requires at least 1 primary_hazard_types entry`
+        })
+      }
       if (primarySourceIds.length < 1) {
         errors.push({
           pass: 'policy',
