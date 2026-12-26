@@ -21,7 +21,100 @@ export const DEFAULT_RUNNER_BRANCH = 'auto/phases-4-8'
 export const DEFAULT_RECIPIENT_EMAIL = 'nikdelvin.dev@gmail.com'
 export const DEFAULT_LOCK_TTL_MINUTES = 120
 export const MIN_REDTEAM_CHECKS_FOR_CLEAN_ROUND = 12
+export const MIN_GRILL_MD_BYTES = 350
+export const MIN_PLAN_MD_BYTES = 400
 export const PROTECTED_BRANCHES: ReadonlySet<string> = new Set(['main', 'master'])
+
+export interface RunArtifactStatus {
+  readonly unitSlug: string
+  readonly relDir: string
+  readonly grillRelPath: string
+  readonly planRelPath: string
+  readonly defectsRelPath: string
+  readonly grillReady: boolean
+  readonly planReady: boolean
+  readonly bothReady: boolean
+  readonly grillBytes: number
+  readonly planBytes: number
+  readonly issues: readonly string[]
+}
+
+export const getStepUnitSlug = (stepId: string, isRedo = false): string => {
+  const m = stepId.match(/^P(\d+)\.(\d{2})$/)
+  const base = m ? `phase_${m[1]}_step_${m[2]}` : stepId.toLowerCase().replace(/[^a-z0-9]+/g, '_')
+  return isRedo ? `${base}_redo` : base
+}
+
+export const getConvergenceUnitSlug = (phase: number, wave: 1 | 2 | 3 | 4): string =>
+  `phase_${phase}_convergence_w${wave}`
+
+export const getRedteamUnitSlug = (phase: number, round: number): string => `phase_${phase}_redteam_r${round}`
+
+export const inspectRunArtifacts = (rootDir: string, unitSlug: string): RunArtifactStatus => {
+  const relDir = `runs/${unitSlug}`
+  const grillRelPath = `${relDir}/grill.md`
+  const planRelPath = `${relDir}/plan.md`
+  const defectsRelPath = `${relDir}/defects.json`
+  const grillAbs = join(rootDir, grillRelPath)
+  const planAbs = join(rootDir, planRelPath)
+  const issues: string[] = []
+
+  let grillBytes = 0
+  let grillReady = false
+  if (!existsSync(grillAbs)) {
+    issues.push(`Missing ${grillRelPath}`)
+  } else {
+    const content = readFileSync(grillAbs, 'utf-8')
+    grillBytes = Buffer.byteLength(content, 'utf-8')
+    const hasHeading = /^##\s+/m.test(content)
+    const hasChoice = /\(Recommended\)|\*\*\[CHOSEN\]\*\*|Chosen Option/i.test(content)
+    if (grillBytes < MIN_GRILL_MD_BYTES) {
+      issues.push(`${grillRelPath} is too short (${grillBytes}B < ${MIN_GRILL_MD_BYTES}B minimum)`)
+    }
+    if (!hasHeading) {
+      issues.push(`${grillRelPath} lacks structured "## " Markdown sections`)
+    }
+    if (!hasChoice) {
+      issues.push(`${grillRelPath} must explicitly record (Recommended) / **[CHOSEN]** decisions`)
+    }
+    grillReady = grillBytes >= MIN_GRILL_MD_BYTES && hasHeading && hasChoice
+  }
+
+  let planBytes = 0
+  let planReady = false
+  if (!existsSync(planAbs)) {
+    issues.push(`Missing ${planRelPath}`)
+  } else {
+    const content = readFileSync(planAbs, 'utf-8')
+    planBytes = Buffer.byteLength(content, 'utf-8')
+    const hasHeading = /^##\s+/m.test(content)
+    const hasCoreSections = /Goal|Proposed|Verification|Remediation|Audit/i.test(content)
+    if (planBytes < MIN_PLAN_MD_BYTES) {
+      issues.push(`${planRelPath} is too short (${planBytes}B < ${MIN_PLAN_MD_BYTES}B minimum)`)
+    }
+    if (!hasHeading) {
+      issues.push(`${planRelPath} lacks structured "## " Markdown sections`)
+    }
+    if (!hasCoreSections) {
+      issues.push(`${planRelPath} lacks required Plan/Verification/Remediation sections`)
+    }
+    planReady = planBytes >= MIN_PLAN_MD_BYTES && hasHeading && hasCoreSections
+  }
+
+  return {
+    unitSlug,
+    relDir,
+    grillRelPath,
+    planRelPath,
+    defectsRelPath,
+    grillReady,
+    planReady,
+    bothReady: grillReady && planReady,
+    grillBytes,
+    planBytes,
+    issues
+  }
+}
 
 export const RunnerLockSchema = z.object({
   lock_id: z.string().min(1),
@@ -167,10 +260,12 @@ export interface RoadmapStepSpec {
 export type NextRunnerAction =
   | {
       readonly kind: 'step'
+      readonly substage: 'plan_and_grill' | 'implement'
       readonly phase: number
       readonly step: RoadmapStepSpec
       readonly isRedo: boolean
       readonly userOverride: string | null
+      readonly runArtifacts: RunArtifactStatus
       readonly notifyEachStep: boolean
       readonly subject: string
       readonly threadId: string | null
@@ -187,19 +282,23 @@ export type NextRunnerAction =
     }
   | {
       readonly kind: 'convergence_wave'
+      readonly substage: 'plan_and_grill' | 'implement'
       readonly phase: number
       readonly wave: 1 | 2 | 3 | 4
       readonly waveTitle: string
       readonly nextStage: 'CONVERGENCE_W2' | 'CONVERGENCE_W3' | 'CONVERGENCE_W4' | 'REDTEAM'
+      readonly runArtifacts: RunArtifactStatus
     }
   | {
       readonly kind: 'redteam_round'
+      readonly substage: 'audit_and_plan' | 'fix'
       readonly phase: number
       readonly round: number
       readonly maxRounds: number
       readonly consecutiveZeroRounds: number
       readonly zeroStreakTarget: number
       readonly priorRoundsSummary: string
+      readonly runArtifacts: RunArtifactStatus
     }
   | {
       readonly kind: 'checkpoint_2'
@@ -680,12 +779,15 @@ export const computeNextAction = (rootDir: string, providedState?: RunnerState):
     const target = steps.find((s) => s.id === redoId)
     if (target && !HARD_BLOCKED_STEPS.has(target.id)) {
       const targetThread = state.gmail_threads[String(target.phase)]
+      const runArtifacts = inspectRunArtifacts(rootDir, getStepUnitSlug(target.id, true))
       return {
         kind: 'step',
+        substage: runArtifacts.bothReady ? 'implement' : 'plan_and_grill',
         phase: target.phase,
         step: target,
         isRedo: true,
         userOverride: state.overrides[target.id] ?? null,
+        runArtifacts,
         notifyEachStep: state.notify_each_step,
         subject: targetThread?.subject ?? getPhaseSubject(target.phase),
         threadId: targetThread?.thread_id ?? null,
@@ -718,24 +820,28 @@ export const computeNextAction = (rootDir: string, providedState?: RunnerState):
         reason: `No runnable step found in Phase ${phase}`
       }
     }
-    const recentSameStep = state.history.slice(-3)
+    const runArtifacts = inspectRunArtifacts(rootDir, getStepUnitSlug(runnable.id, false))
+    const substage: 'plan_and_grill' | 'implement' = runArtifacts.bothReady ? 'implement' : 'plan_and_grill'
+    const recentSame = state.history.slice(-3)
     if (
-      recentSameStep.length === 3 &&
-      recentSameStep.every((h) => h.action === 'step' && h.step_or_round === runnable.id)
+      recentSame.length === 3 &&
+      recentSame.every((h) => (h.action === 'step' || h.action === 'plan_and_grill') && h.step_or_round === runnable.id)
     ) {
       return {
         kind: 'paused',
         phase,
         stage: 'PAUSED_ESCALATION',
-        reason: `Anti-spin guard triggered: step ${runnable.id} ran 3 consecutive ticks without advancing (check ROADMAP.md [x] or CI logs).`
+        reason: `Anti-spin guard triggered: step ${runnable.id} (${substage}) ran 3 consecutive ticks without advancing (check runs/${runArtifacts.unitSlug}/, ROADMAP.md [x], or CI logs).`
       }
     }
     return {
       kind: 'step',
+      substage,
       phase,
       step: runnable,
       isRedo: false,
       userOverride: state.overrides[runnable.id] ?? null,
+      runArtifacts,
       notifyEachStep: state.notify_each_step,
       subject: thread?.subject ?? getPhaseSubject(phase),
       threadId: thread?.thread_id ?? null,
@@ -757,44 +863,66 @@ export const computeNextAction = (rootDir: string, providedState?: RunnerState):
     }
   }
 
-  if (state.stage === 'CONVERGENCE_W1') {
-    return {
-      kind: 'convergence_wave',
-      phase,
-      wave: 1,
-      waveTitle: 'Forensic Gap Scan & Deep Data / Entity Expansion',
-      nextStage: 'CONVERGENCE_W2'
+  if (
+    state.stage === 'CONVERGENCE_W1' ||
+    state.stage === 'CONVERGENCE_W2' ||
+    state.stage === 'CONVERGENCE_W3' ||
+    state.stage === 'CONVERGENCE_W4'
+  ) {
+    const waveMap: Readonly<
+      Record<
+        'CONVERGENCE_W1' | 'CONVERGENCE_W2' | 'CONVERGENCE_W3' | 'CONVERGENCE_W4',
+        {
+          readonly wave: 1 | 2 | 3 | 4
+          readonly title: string
+          readonly nextStage: 'CONVERGENCE_W2' | 'CONVERGENCE_W3' | 'CONVERGENCE_W4' | 'REDTEAM'
+        }
+      >
+    > = {
+      CONVERGENCE_W1: {
+        wave: 1,
+        title: 'Forensic Gap Scan & Deep Data / Entity Expansion',
+        nextStage: 'CONVERGENCE_W2'
+      },
+      CONVERGENCE_W2: {
+        wave: 2,
+        title: '100% Phase Sources Inventory, Live SHA-256, OpenAlex Citations & Local .md Cards/Digests',
+        nextStage: 'CONVERGENCE_W3'
+      },
+      CONVERGENCE_W3: {
+        wave: 3,
+        title: 'Complete Individual Entity Dossiers & Analytical / Cross-Ring Findings Re-Sync',
+        nextStage: 'CONVERGENCE_W4'
+      },
+      CONVERGENCE_W4: {
+        wave: 4,
+        title:
+          '5-State Epistemic Inventory (0 unfilled_gap Lock), HTML Explorer, Validator Pass & Doc/FAIR Version Sync',
+        nextStage: 'REDTEAM'
+      }
     }
-  }
-
-  if (state.stage === 'CONVERGENCE_W2') {
-    return {
-      kind: 'convergence_wave',
-      phase,
-      wave: 2,
-      waveTitle: '100% Phase Sources Inventory, Live SHA-256, OpenAlex Citations & Local .md Cards/Digests',
-      nextStage: 'CONVERGENCE_W3'
+    const meta = waveMap[state.stage]
+    const runArtifacts = inspectRunArtifacts(rootDir, getConvergenceUnitSlug(phase, meta.wave))
+    const substage: 'plan_and_grill' | 'implement' = runArtifacts.bothReady ? 'implement' : 'plan_and_grill'
+    const expectedAction =
+      substage === 'plan_and_grill' ? `convergence_w${meta.wave}_plan` : `convergence_w${meta.wave}`
+    const recentSame = state.history.slice(-3)
+    if (recentSame.length === 3 && recentSame.every((h) => h.phase === phase && h.action === expectedAction)) {
+      return {
+        kind: 'paused',
+        phase,
+        stage: 'PAUSED_ESCALATION',
+        reason: `Anti-spin guard triggered: Phase ${phase} Convergence W${meta.wave} (${substage}) ran 3 consecutive ticks without advancing.`
+      }
     }
-  }
-
-  if (state.stage === 'CONVERGENCE_W3') {
     return {
       kind: 'convergence_wave',
+      substage,
       phase,
-      wave: 3,
-      waveTitle: 'Complete Individual Entity Dossiers & Analytical / Cross-Ring Findings Re-Sync',
-      nextStage: 'CONVERGENCE_W4'
-    }
-  }
-
-  if (state.stage === 'CONVERGENCE_W4') {
-    return {
-      kind: 'convergence_wave',
-      phase,
-      wave: 4,
-      waveTitle:
-        '5-State Epistemic Inventory (0 unfilled_gap Lock), HTML Explorer, Validator Pass & Doc/FAIR Version Sync',
-      nextStage: 'REDTEAM'
+      wave: meta.wave,
+      waveTitle: meta.title,
+      nextStage: meta.nextStage,
+      runArtifacts
     }
   }
 
@@ -826,14 +954,32 @@ export const computeNextAction = (rootDir: string, providedState?: RunnerState):
                 `Round ${r.round}: ${r.defects_found_count} found / ${r.defects_fixed_count} fixed (zero_streak=${r.consecutive_zero_rounds}; checks=${r.checks_run.slice(0, 8).join(', ')})`
             )
             .join('\n')
+    const runArtifacts = inspectRunArtifacts(rootDir, getRedteamUnitSlug(phase, state.redteam_round))
+    const substage: 'audit_and_plan' | 'fix' = runArtifacts.bothReady ? 'fix' : 'audit_and_plan'
+    const expectedAction = substage === 'audit_and_plan' ? 'redteam_audit' : 'redteam_round'
+    const roundTag = `R${state.redteam_round}`
+    const recentSame = state.history.slice(-3)
+    if (
+      recentSame.length === 3 &&
+      recentSame.every((h) => h.phase === phase && h.action === expectedAction && h.step_or_round === roundTag)
+    ) {
+      return {
+        kind: 'paused',
+        phase,
+        stage: 'PAUSED_ESCALATION',
+        reason: `Anti-spin guard triggered: Phase ${phase} Red-Team ${roundTag} (${substage}) ran 3 consecutive ticks without advancing.`
+      }
+    }
     return {
       kind: 'redteam_round',
+      substage,
       phase,
       round: state.redteam_round,
       maxRounds: state.max_redteam_rounds,
       consecutiveZeroRounds: state.consecutive_zero_rounds,
       zeroStreakTarget: state.zero_streak_target,
-      priorRoundsSummary: summary
+      priorRoundsSummary: summary,
+      runArtifacts
     }
   }
 
@@ -913,6 +1059,12 @@ export const renderCheckpointEmailHtml = (
       ? `<code>${escapeHtml(options.commitSha)}</code> on <code>${escapeHtml(branch)}</code>`
       : `<code>${escapeHtml(branch)}</code>`
 
+    const stepSlug = getStepUnitSlug(resolvedStepId, false)
+    const stepPlanCheck = inspectRunArtifacts(rootDir, stepSlug)
+    const planRow = stepPlanCheck.bothReady
+      ? `<tr><td style="${thStyle}">Plan &amp; Grill</td><td style="${tdStyle}"><code>${escapeHtml(stepPlanCheck.grillRelPath)}</code> &middot; <code>${escapeHtml(stepPlanCheck.planRelPath)}</code></td></tr>`
+      : ''
+
     bodyInner = `
       <h3 style="margin:0 0 8px;color:#0f172a">&#10003; <code>${escapeHtml(resolvedStepId)}</code> Complete${targetStep ? ` &mdash; ${escapeHtml(targetStep.title)}` : ''}</h3>
       <table style="${tableStyle}">
@@ -921,6 +1073,7 @@ export const renderCheckpointEmailHtml = (
           <tr><td style="${thStyle}">Commit</td><td style="${tdStyle}">${shaLabel}</td></tr>
           <tr><td style="${thStyle}">CI &amp; Dataset</td><td style="${tdStyle}"><b>${valReport.ok ? 'PASS' : 'CHECK'}</b> &middot; ${valReport.totalRows.toLocaleString('en-US')} validated rows (${valReport.errors.length} errors)</td></tr>
           <tr><td style="${thStyle}">Decisions Logged</td><td style="${tdStyle}">${stepDecisions.length} for <code>${escapeHtml(resolvedStepId)}</code> (${decisions.length} total in Phase ${phase})</td></tr>
+          ${planRow}
           <tr><td style="${thStyle}">Next Up</td><td style="${tdStyle}">${nextLabel}</td></tr>
         </tbody>
       </table>
@@ -1106,17 +1259,26 @@ export const preflightRunner = (
   }
 }
 
+export interface CommitUnitOptions {
+  readonly mode?: 'plan' | 'implement'
+  readonly unitSlug?: string
+}
+
+const VALID_UNIT_SLUG_RE = /^phase_([4-8])_(?:step_\d{2}(?:_redo)?|convergence_w[1-4]|redteam_r\d{1,2})$/
+
 export const commitCertifiedUnit = (
   rootDir: string,
   message: string,
   expectedBranch: string = DEFAULT_RUNNER_BRANCH,
-  certifiedStepId?: string
+  certifiedStepId?: string,
+  options: CommitUnitOptions = {}
 ): {
   readonly committed: boolean
   readonly sha: string | null
   readonly branch: string
   readonly error: string | null
 } => {
+  const mode = options.mode ?? 'implement'
   const branch = getCurrentGitBranch(rootDir)
   if (PROTECTED_BRANCHES.has(branch) || branch !== expectedBranch) {
     return {
@@ -1133,36 +1295,69 @@ export const commitCertifiedUnit = (
     return { committed: false, sha: null, branch, error: 'Refusing to commit while staging/ directory exists.' }
   }
 
-  if (certifiedStepId) {
-    if (HARD_BLOCKED_STEPS.has(certifiedStepId)) {
+  const resolvedUnitSlug = options.unitSlug ?? (certifiedStepId ? getStepUnitSlug(certifiedStepId, false) : undefined)
+
+  if (mode === 'plan') {
+    if (!resolvedUnitSlug || !VALID_UNIT_SLUG_RE.test(resolvedUnitSlug)) {
       return {
         committed: false,
         sha: null,
         branch,
-        error: `SECURITY VIOLATION: Step "${certifiedStepId}" is hard-blocked from autonomous commits.`
+        error: `Plan commit requires valid --unit <phase_X_step_YY | phase_X_convergence_wN | phase_X_redteam_rN> (got "${resolvedUnitSlug ?? ''}").`
       }
     }
-    const roadmapPath = join(rootDir, 'ROADMAP.md')
-    if (existsSync(roadmapPath)) {
-      const step = parseRoadmapSteps(rootDir).find((s) => s.id === certifiedStepId)
-      if (!step) {
-        return { committed: false, sha: null, branch, error: `Step "${certifiedStepId}" not found in ROADMAP.md.` }
+    const check = inspectRunArtifacts(rootDir, resolvedUnitSlug)
+    if (!check.bothReady) {
+      return {
+        committed: false,
+        sha: null,
+        branch,
+        error: `Plan artifacts incomplete for "${resolvedUnitSlug}": ${check.issues.join('; ')}`
       }
-      if (!step.completed) {
+    }
+  } else {
+    if (resolvedUnitSlug) {
+      const check = inspectRunArtifacts(rootDir, resolvedUnitSlug)
+      if (!check.bothReady) {
         return {
           committed: false,
           sha: null,
           branch,
-          error: `Step "${certifiedStepId}" is still unchecked [ ] in ROADMAP.md. Mark it [x] before committing.`
+          error: `Refusing implementation commit before runs/${resolvedUnitSlug}/{grill.md,plan.md} are complete: ${check.issues.join('; ')}`
         }
       }
-      const decisions = loadPhaseDecisions(rootDir, step.phase).filter((d) => d.step_id === certifiedStepId)
-      if (decisions.length === 0) {
+    }
+    if (certifiedStepId) {
+      if (HARD_BLOCKED_STEPS.has(certifiedStepId)) {
         return {
           committed: false,
           sha: null,
           branch,
-          error: `Step "${certifiedStepId}" has 0 recorded /grill-me decisions. Run runner:record-decisions before committing.`
+          error: `SECURITY VIOLATION: Step "${certifiedStepId}" is hard-blocked from autonomous commits.`
+        }
+      }
+      const roadmapPath = join(rootDir, 'ROADMAP.md')
+      if (existsSync(roadmapPath)) {
+        const step = parseRoadmapSteps(rootDir).find((s) => s.id === certifiedStepId)
+        if (!step) {
+          return { committed: false, sha: null, branch, error: `Step "${certifiedStepId}" not found in ROADMAP.md.` }
+        }
+        if (!step.completed) {
+          return {
+            committed: false,
+            sha: null,
+            branch,
+            error: `Step "${certifiedStepId}" is still unchecked [ ] in ROADMAP.md. Mark it [x] before committing.`
+          }
+        }
+        const decisions = loadPhaseDecisions(rootDir, step.phase).filter((d) => d.step_id === certifiedStepId)
+        if (decisions.length === 0) {
+          return {
+            committed: false,
+            sha: null,
+            branch,
+            error: `Step "${certifiedStepId}" has 0 recorded /grill-me decisions. Run runner:record-decisions before committing.`
+          }
         }
       }
     }
@@ -1178,9 +1373,13 @@ export const commitCertifiedUnit = (
   if (!add.ok) return { committed: false, sha: null, branch, error: `git add failed: ${add.stderr}` }
 
   const staged = runGit(rootDir, ['diff', '--cached', '--name-only'])
-  const forbiddenStaged = staged.stdout
+  const stagedFiles = staged.stdout
     .split('\n')
-    .filter((f) => f === '.env' || f.startsWith('.env.') || f.startsWith('staging/') || f.startsWith('.cache/'))
+    .map((f) => f.trim())
+    .filter((f) => f.length > 0)
+  const forbiddenStaged = stagedFiles.filter(
+    (f) => f === '.env' || f.startsWith('.env.') || f.startsWith('staging/') || f.startsWith('.cache/')
+  )
   if (forbiddenStaged.length > 0) {
     runGit(rootDir, ['reset'])
     return {
@@ -1188,6 +1387,33 @@ export const commitCertifiedUnit = (
       sha: null,
       branch,
       error: `Refusing to commit forbidden staged paths: ${forbiddenStaged.join(', ')}`
+    }
+  }
+
+  if (mode === 'plan' && resolvedUnitSlug) {
+    const slugMatch = resolvedUnitSlug.match(VALID_UNIT_SLUG_RE)
+    const phaseNum = slugMatch?.[1] ?? ''
+    const isRedteam = resolvedUnitSlug.includes('_redteam_r')
+    const allowedPrefix = `runs/${resolvedUnitSlug}/`
+    const allowedExact = new Set([
+      `content/audits/decision-logs/phase-${phaseNum}-decisions.json`,
+      `content/audits/decision-logs/phase-${phaseNum}-decisions.md`,
+      ...(isRedteam
+        ? [
+            `content/audits/convergence-logs/phase-${phaseNum}-convergence.json`,
+            `content/audits/convergence-logs/phase-${phaseNum}-convergence.md`
+          ]
+        : [])
+    ])
+    const disallowedInPlanMode = stagedFiles.filter((f) => !f.startsWith(allowedPrefix) && !allowedExact.has(f))
+    if (disallowedInPlanMode.length > 0) {
+      runGit(rootDir, ['reset'])
+      return {
+        committed: false,
+        sha: null,
+        branch,
+        error: `Refusing MD-only plan commit: unexpected modified path(s) outside ${allowedPrefix}: ${disallowedInPlanMode.join(', ')}`
+      }
     }
   }
 

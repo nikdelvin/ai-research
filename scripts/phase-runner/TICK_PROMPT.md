@@ -1,6 +1,8 @@
-# `ai-research` Autonomous Phase Runner — Master Single-Tick Runbook (`Phases 4 → 8`)
+# `ai-research` Autonomous Phase Runner — Two-Tick Master Runbook (`Phases 4 → 8`)
 
-> **Execution Model**: Every 30-minute native Antigravity Scheduled Automation tick starts a fresh top-level `pro` conversation inside `/Users/nikdelvin/Projects/ai-research` and executes **EXACTLY ONE atomic work unit** (`step`, `checkpoint_1`, `convergence_wave` `1..4`, `redteam_round` `1..10`, or `checkpoint_2`), backed by deterministic state, lock, validation, and git guards in `packages/cli/src/phase-runner.ts` (`bun run runner:*`).
+> **Execution Model (Strict Two-Tick `/grill-me` + `/plan` → Implementation)**: Every 10-minute native Antigravity Scheduled Automation tick starts a fresh top-level conversation inside `/Users/nikdelvin/Projects/ai-research` and executes **EXACTLY ONE substage** returned by `bun run runner:next --json`:
+> - **Tick 1 (MD-Only Planning / Audit Tick)**: Inspects `SPEC.md`, schemas, and live SQLite **read-only**, writes **`runs/<unit_slug>/grill.md`** FIRST and **`runs/<unit_slug>/plan.md`** SECOND using the templates in `scripts/phase-runner/templates/` (plus `defects.json` for red-team rounds), records `/grill-me` decisions, and commits **strictly MD-only** via `bun run runner:commit --mode plan --unit <unit_slug>`. Zero code, `data/`, or dossier mutations in Tick 1!
+> - **Tick 2 (Fresh Isolated Implementation / Fixer Tick)**: Dispatched automatically on the next tick ONLY once **both** `runs/<unit_slug>/grill.md` AND `runs/<unit_slug>/plan.md` exist and pass `bun run runner:check-plan`. Reads both MD files verbatim, executes the locked plan, passes `bun run format && bun run ci`, commits locally on `auto/phases-4-8`, and delivers the threaded Gmail update (`notify_each_step: true`).
 >
 > **Quality Benchmark**: Replicate the exact scientific, provenance, zero-gap, and hostile-revalidation rigor that took Phase 2 (`0 / 17,985` `unfilled_gap`, `1,199/1,199` local `.md`) and Phase 3 (`0 / 1,306` `unfilled_gap`, `115/115` local `.md`, `33/33` zero-diff offline adapters, `52/52` red-team vectors = `0` defects) to completion. **Never cut corners, never fabricate data or synthetic hashes, and never weaken a test/validator to hide a defect.**
 >
@@ -50,12 +52,12 @@ bun run runner:preflight --branch auto/phases-4-8 --recover-dirty --json
 
 ---
 
-## Step 3 — Resolve & Execute EXACTLY ONE Work Unit
+## Step 3 — Resolve & Execute EXACTLY ONE Work Unit Substage
 
 ```bash
 bun run runner:next --json
 ```
-Dispatch strictly on `kind`:
+Inspect `kind` and `substage` (and `runArtifacts.unitSlug`), then follow the **single matching branch** below:
 
 ---
 
@@ -65,73 +67,78 @@ Dispatch strictly on `kind`:
 
 ---
 
-### Branch B: `step` (`P<X>.<YY>`) — Full 6-Stage Scientific Loop
+### Branch B1: `step` + `substage: "plan_and_grill"` (Tick 1 — MD-Only `/grill-me` & `/plan`)
 
-Execute EVERY stage of the `AGENTS.md` + `STEP_PROMPT_TEMPLATE.md` methodology:
+**HARD CONSTRAINT: Write ONLY `runs/<unitSlug>/grill.md`, `runs/<unitSlug>/plan.md`, and the decision-log update via `runner:record-decisions`. DO NOT touch code, `data/`, `content/` dossiers, or `ROADMAP.md` in Tick 1!**
 
-1. **Stage 1 — Clean-Session Orient & Autonomous `/plan` + `/grill-me`** *(never call `ask_question`)*:
-   - Read `AGENTS.md` in full, the exact `P<X>.<YY>` block (and verify its `Depends On` steps are `[x]`) in `ROADMAP.md`, ONLY the relevant section(s) of `SPEC.md`, the relevant Zod schemas in `packages/schema/src/`, and adjacent existing adapters/validators/tests for conventions.
-   - Formulate **`2–5` real, high-leverage architectural, schema, inclusion, accounting, or falsification questions** for `P<X>.<YY>` (never trivial filler), each with `>= 2` concrete options (`(Recommended)` first).
+1. **Read-Only Orientation**:
+   - Read `AGENTS.md` in full, the exact `<STEP_ID>` block (verifying `Depends On` prerequisites are `[x]`) in `ROADMAP.md`, ONLY the relevant section(s) of `SPEC.md`, the relevant Zod schemas in `packages/schema/src/`, and adjacent existing adapters/validators/tests for conventions.
+   - Run read-only SQLite checks (`bun run stats`, `bun run query "..."`) to ground every design choice in live canonical state.
+2. **Write `runs/<unitSlug>/grill.md` FIRST**:
+   - Follow `scripts/phase-runner/templates/GRILL_TEMPLATE.md` verbatim.
+   - Formulate **`2–5` genuine, high-leverage architectural, schema, inclusion, accounting, or falsification forks** (`Q1..Qk`), each with `>= 2` concrete options (`(Recommended)` first).
    - Auto-select `(Recommended)` — UNLESS `userOverride` is present in `runner:next`, in which case honor `userOverride` and mark `user_override_applied: true`.
+3. **Write `runs/<unitSlug>/plan.md` SECOND**:
+   - Follow `scripts/phase-runner/templates/PLAN_TEMPLATE.md` verbatim, aligning with `<STEP_ID>`'s tag (`[DATA]`, `[THEORY]`, `[EVIDENCE]`, `[AUDIT]`, `[DOSSIER]`, `[STATS]`, `[PAPER]`).
+   - Incorporate every locked decision from `runs/<unitSlug>/grill.md` explicitly (`## Locked Decisions From grill.md`) with exact file paths, schemas, SQL views, validator passes, counter-evidence checks, and verification commands.
+4. **Record `/grill-me` Decisions & Verify Plan Gate**:
+   - Write the step's decisions JSON array (matching `grill.md` 1:1) to `.cache/phase-runner/tmp-decisions.json` and run:
+     ```bash
+     bun run runner:record-decisions --phase <N> --input .cache/phase-runner/tmp-decisions.json --json
+     bun run runner:check-plan --unit <unitSlug> --json
+     ```
+5. **Strict MD-Only Commit & Exit (No Email Yet)**:
+   - Commit via `--mode plan` *(mechanically rejects any staged edits outside `runs/<unitSlug>/` + `content/audits/decision-logs/`)!*
+     ```bash
+     bun run runner:commit --message "plan(<STEP_ID>): grill.md and plan.md" --branch auto/phases-4-8 --mode plan --unit <unitSlug> --json
+     ```
+   - Append `history` via `runner:set-state` (`action: "plan_and_grill"`, `step_or_round: "<STEP_ID>"`, `status: "ok"`, `commit_sha`, `note: "Wrote runs/<unitSlug>/{grill,plan}.md"`).
+   - Release lock (`bun run runner:unlock --lock-id <LOCK_ID>`) and finish cleanly (Tick 2 will implement on the next tick).
 
-2. **Stage 2 — Deterministic Implementation / Ingestion into `.cache/raw/` & `staging/`**:
-   - Follow all `AGENTS.md` Section 4 guardrails (strict metadata-only for copyrighted/shadow corpora, permissive SPDX allowlist for `full_markdown_snapshot`, EEE anti-contamination, defensive-only AI security [zero exploit/jailbreak/CBRN payloads], Goldwater Rule & zero PII for Ring 3B `data/people/`, strict `E1–E5` citations, append-only temporal immutability, non-investment-advice).
-   - Cache all raw HTTP/API/filing responses strictly under gitignored `.cache/raw/<provider>/<YYYY-MM-DD>/` with exact SHA-256 hashes (NEVER fabricate synthetic hashes; set `content_sha256: null` honestly on WAF-403 hosts).
-   - Register any new adapter in `packages/pipeline/src/index.ts`, rate-limit in `rate-limiter.ts`, table policy in `staging.ts`, schema in `packages/schema/src/manifest.ts`, SQL views in `packages/cli/src/db-builder.ts`, and invariant checks in `packages/cli/src/validator.ts`. Preserve existing YAML comments when editing `.yaml` registries.
-   - Emit `PrismaScreeningLog` records for ingestion sweeps, write unit tests covering parsers, invariants, and **`0`-diff offline replay** (`--offline --dry-run`), and merge via `bun run merge <run-id> --apply`.
+---
 
-3. **Stage 3 — Live Data & Anomaly Inspection**:
-   - Run `bun run build:db` and execute real read-only SQL queries (`bun run query "<sql>"`) against `dist/ai-research.sqlite` verifying row counts, distributions, missingness, min/max outliers, null rates, and duplicates. Fix any real data bug immediately before continuing.
+### Branch B2: `step` + `substage: "implement"` (Tick 2 — Fresh Implementation Session)
 
-4. **Stage 4 — Independent Cross-Verification & Steelmanned Counter-Evidence**:
-   - Triangulate headline figures against `>= 1` independent primary source or published reference prior.
-   - Actively hunt and document **steelmanned counter-evidence / alternative interpretations / methodological caveats** (mandatory on `[THEORY]`, `[EVIDENCE]`, `[DOSSIER]`, and `[AUDIT]` steps).
-
-5. **Stage 5 — Dossiers, Synthesis Ledger, Docs & `ROADMAP.md`**:
-   - Write complete, SQLite-anchored Markdown dossiers under `content/` (never thin stubs; every cited figure must match live `dist/ai-research.sqlite`).
-   - Whenever the step establishes a verified empirical law, cross-ring paradox, or falsified myth anchored to primary `source_ids`, append a structured entry to `data/synthesis/findings.jsonl` (and update `data/synthesis/mechanisms.yaml` where applicable).
-   - If empirical data contradicts a hypothesis in `SPEC.md`, refine `SPEC.md` explicitly.
-   - Update `ATTRIBUTION.md` for every new provider, `AGENTS.md` Section 6 for every verified upstream technical quirk, and check off **`P<X>.<YY>` as `[x]`** with today's date and concise empirical summary in `ROADMAP.md` (updating the Phase progress header counts).
-   - On external anti-bot/Cloudflare/WAF/missing-tool blockers: NEVER bypass. Document honest `unreported_reason` / `content_sha256: null`, record via `runner:set-state` (`append_blocker`), and continue.
-   - Clean temporary `staging/` safely:
+1. **Read Locked Artifacts Verbatim**:
+   - Read `AGENTS.md`, `runs/<unitSlug>/grill.md`, and `runs/<unitSlug>/plan.md` IN FULL before writing code. Obey every locked decision and guardrail unless live empirical data reveals a hard upstream contradiction (if so, document the deviation transparently in the dossier & commit note).
+2. **Execute Stages 2–5 From `plan.md`**:
+   - **Stage 2**: Build deterministic adapters/schemas/views/validators/tests; cache raw downloads strictly under `.cache/raw/<provider>/<YYYY-MM-DD>/` with exact SHA-256 hashes (honest `null` on WAF-403 hosts, NEVER bypass CAPTCHA/Cloudflare/WAF); preserve YAML comments; emit `PrismaScreeningLog`; test `0`-diff offline replay; merge via `bun run merge <run-id> --apply`.
+   - **Stage 3**: Run `bun run build:db` and execute the live SQLite verification queries specified in `plan.md` to inspect row counts, nulls, distributions, outliers, and duplicates.
+   - **Stage 4**: Cross-verify headline figures against `>= 1` independent primary source and document steelmanned counter-evidence.
+   - **Stage 5**: Write complete, SQLite-anchored Markdown dossiers under `content/`; append verified empirical laws/paradoxes/falsified myths to `data/synthesis/findings.jsonl`; refine `SPEC.md` if contradicted; update `ATTRIBUTION.md`, `AGENTS.md` §6 quirks, and mark **`<STEP_ID>` as `[x]`** with date & empirical summary in `ROADMAP.md`.
+   - Clean temporary staging:
      ```bash
      bun run runner:clean-staging --json
      ```
-
-6. **Stage 6 — Record `/grill-me` Decisions, Pass CI (Max 2 Retries), Local Commit**:
-   - Write the step's decisions JSON array to `.cache/phase-runner/tmp-decisions.json` (each item matching `DecisionRecordSchema`: `step_id`, `phase`, `recorded_at`, `question_id`, `topic`, `question`, `options`, `recommended_option`, `chosen_option`, `rationale`, `reversibility`, `affected_files`, `user_override_applied`) and run:
-     ```bash
-     bun run runner:record-decisions --phase <N> --input .cache/phase-runner/tmp-decisions.json --json
-     ```
+3. **Stage 6 — CI Gate (Max 2 Retries + Safe Rollback), Local Commit & Threaded Update**:
    - Run `bun run format && bun run ci`.
      - If it fails: diagnose root cause, fix (never weaken checks!), and retry up to **2 times**.
      - If attempt 3 still fails: run `bun run runner:rollback --branch auto/phases-4-8 --json`, render & deliver an `escalation` email (`runner:render-email --kind escalation`), set `stage: "PAUSED_ESCALATION"` via `runner:set-state`, release lock (`runner:unlock`), and stop.
-   - Commit locally on `auto/phases-4-8` with `--step <STEP_ID>` *(mechanically verifies `[x]` in `ROADMAP.md` AND `>= 1` logged `/grill-me` decision)*:
+   - Commit locally on `auto/phases-4-8` *(mechanically verifies `runs/<unitSlug>/{grill,plan}.md`, `[x]` in `ROADMAP.md`, and `>= 1` logged decision)*:
      ```bash
-     bun run runner:commit --message "auto(<STEP_ID>): <concise title>" --branch auto/phases-4-8 --step <STEP_ID> --json
+     bun run runner:commit --message "auto(<STEP_ID>): <concise title>" --branch auto/phases-4-8 --mode implement --unit <unitSlug> --step <STEP_ID> --json
      ```
-   - **Short Per-Step Email Update (When `notifyEachStep` is `true` in `runner:next` / `state.notify_each_step`)**:
-     1. Render a concise inline-CSS HTML update onto the **same Phase `<N>` email topic**:
+   - **Short Per-Step Email Update (When `notifyEachStep` is `true` in `runner:next`)**:
+     1. Render inline-CSS HTML onto the **same Phase `<N>` thread** (automatically links `runs/<unitSlug>/{grill,plan}.md`):
         ```bash
         bun run runner:render-email --kind step_update --phase <N> --step <STEP_ID> --sha <COMMIT_SHA> --note "<1-2 sentence empirical highlight>" --json
         ```
-     2. Deliver on the **same Phase `<N>` Gmail thread** via the **Gmail Delivery Helper** below (never fail the tick if email delivery fails).
-     3. Save `gmail_threads["<N>"]` (`subject`, `thread_id`, `last_message_id`, `last_step_sent_at`, `delivery_mode`) alongside `append_history` in `runner:set-state`.
-   - Append `history` via `runner:set-state` (`action: "step"`, `step_or_round: "<STEP_ID>"`, `status: "ok"`, `commit_sha`, `note`, include `"shift_redo": true` if `isRedo`).
-   - Run `bun run runner:unlock --lock-id <LOCK_ID>` and summarize results.
+     2. Deliver via the **Gmail Delivery Helper** below (never fail tick on email issues).
+     3. Persist `gmail_threads["<N>"]` (`subject`, `thread_id`, `last_message_id`, `last_step_sent_at`, `delivery_mode`) alongside `append_history` (`action: "step"`, `step_or_round: "<STEP_ID>"`, `status: "ok"`, `commit_sha`, `note`, plus `"shift_redo": true` if `isRedo`) via `runner:set-state`.
+   - Release lock (`bun run runner:unlock --lock-id <LOCK_ID>`) and finish.
 
 ---
 
 ### Branch C: `checkpoint_1` (Phase `N` Implementation Complete — Pre-Convergence Report)
 
-1. Render inline-CSS HTML Checkpoint 1 email (summarizing all completed steps + all auto-selected `/grill-me` decisions):
+1. Render inline-CSS HTML Checkpoint 1 email:
    ```bash
    bun run runner:render-email --kind checkpoint_1 --phase <N> --json
    ```
-2. Deliver via the **Gmail Delivery Helper** below (`to: nikdelvin.dev@gmail.com`).
+2. Deliver on the Phase `<N>` thread via the **Gmail Delivery Helper** below.
 3. Advance state via `runner:set-state`:
    - `stage: "CONVERGENCE_W1"`
-   - `gmail_threads["<N>"]`: `{ subject, thread_id, checkpoint1_sent_at: "<ISO>", delivery_mode }`
+   - `gmail_threads["<N>"]`: `{ subject, thread_id, last_message_id, checkpoint1_sent_at: "<ISO>", delivery_mode }`
    - `append_history` entry for `checkpoint_1`.
 4. Release lock (`runner:unlock --lock-id <LOCK_ID>`) and finish.
 
@@ -139,102 +146,107 @@ Execute EVERY stage of the `AGENTS.md` + `STEP_PROMPT_TEMPLATE.md` methodology:
 
 ### Branch D: `convergence_wave` (`Wave 1..4` — Exact Phase 2/3 Zero-Gap Convergence Playbook)
 
-Each of the 4 Convergence Waves executes in its own fresh session, passes `bun run format && bun run ci`, commits locally on `auto/phases-4-8`, and advances `stage` to `nextStage` (`CONVERGENCE_W2` → `CONVERGENCE_W3` → `CONVERGENCE_W4` → `REDTEAM`):
+Each Convergence Wave executes in **2 clean ticks** (`D1: plan_and_grill` → `D2: implement`) before advancing `stage → nextStage` (`CONVERGENCE_W2` → `CONVERGENCE_W3` → `CONVERGENCE_W4` → `REDTEAM`):
 
-#### Wave 1 (`CONVERGENCE_W1`) — Forensic Gap Pre-Scan & Deep Data / Entity Expansion
-1. Run a comprehensive SQL + filesystem forensic pre-scan across EVERY table, registry, adapter, milestone, finding, and metric touched in Phase `N`:
-   - Identify missing key entities (models, orgs, SPOF nodes, companies/SPVs, robotics OEMs, key figures, dockets, security audits, historical benchmarks, milestones, cross-ring mechanisms) compared to `SPEC.md` and `ROADMAP.md`.
-   - Identify null quantitative columns where public primary data genuinely exists (never inventing numbers; fetch from verified primary APIs/filings/papers).
-   - Identify thin/corrupt descriptions, non-English stubs, unlinked rows, and missing Phase `N` entries in `data/observations/milestones.jsonl` & `data/synthesis/findings.jsonl`.
-2. Close EVERY discovered empirical data gap cleanly using verified primary sources cached in `.cache/raw/`, update adapters so offline replay stays `0`-diff, clean staging (`runner:clean-staging`), run `bun run format && bun run ci`, commit via `runner:commit --message "auto(phase-<N>): convergence wave 1 — deep data & entity expansion"`, advance `stage: "CONVERGENCE_W2"`, and unlock.
+#### Branch D1: `convergence_wave` + `substage: "plan_and_grill"` (Tick 1 — Read-Only Forensic Pre-Scan + MD-Only Plan)
+1. Read `scripts/phase-runner/templates/CONVERGENCE_PLAN_GRILL_TEMPLATE.md` for Wave `<wave>` (`1..4`).
+2. Execute the Wave's **mandatory read-only SQL, filesystem, URL/SHA, and dossier pre-scans** against live `dist/ai-research.sqlite`, `data/`, and `content/`.
+3. Write **`runs/phase_<N>_convergence_w<wave>/grill.md`** FIRST (resolving Wave scope, anti-cheating epistemic classification rules, and provenance cutoffs) and **`runs/phase_<N>_convergence_w<wave>/plan.md`** SECOND (concrete Gap Matrix / Sources Table / Dossier Checklist / 5-State Inventory & Validator Pass Blueprint).
+4. Verify plan gate & commit **strictly MD-only**:
+   ```bash
+   bun run runner:check-plan --unit phase_<N>_convergence_w<wave> --json
+   bun run runner:commit --message "plan(phase-<N>): convergence wave <wave> grill.md and plan.md" --branch auto/phases-4-8 --mode plan --unit phase_<N>_convergence_w<wave> --json
+   ```
+5. Append `history` (`action: "convergence_w<wave>_plan"`, `step_or_round: "W<wave>"`, `status: "ok"`, `commit_sha`) via `runner:set-state`, release lock, and exit cleanly (leaving `stage` at `CONVERGENCE_W<wave>` so Tick 2 implements!).
 
-#### Wave 2 (`CONVERGENCE_W2`) — `100%` Phase `N` Sources Inventory & Cryptographic Provenance (`phase<N>-cards.ts`)
-Mirror Phase 2's `model-cards.ts` and Phase 3's `ring1b-cards.ts` to bring **100.0% of Phase `N` `PrimarySource` records** to Grade A–C provenance:
-1. Build and register deterministic adapter `phase<N>-cards.ts` (with unit tests in `packages/pipeline/test/phase<N>-cards.test.ts`):
-   - **Grade-D URL Upgrade**: Replace EVERY bare-root homepage URL (`pathname === '/'`) on curated Phase `N` sources with the exact dedicated primary filing/docket/paper/report URL (`0` Grade-D/E/F curated sources).
-   - **Honest Live HTTP Capture & Zero-Synthetic-SHA**: Fetch every reachable curated Phase `N` URL into `.cache/raw/phase<N>-cards/<YYYY-MM-DD>/` and store its exact cryptographic SHA-256. For any host returning `403`/WAF/anti-bot challenge (NEVER bypass), set `content_sha256: null` honestly and record `capture_status` in the digest.
-   - **Live OpenAlex CC0 Paper Citations**: Populate real `citation_count` and `citation_velocity_per_yr` via zero-auth `api.openalex.org/works` for ALL Phase `N` arXiv/DOI papers.
-   - **`100.0%` Local `.md` Coverage (`0` `metadata_only` stubs left)**:
-     - Commit verbatim `full_markdown_snapshot` open-cards under `content/sources/open-cards/` ONLY for OSI/CC permissive SPDX licenses (Pass `4a` byte-for-byte SHA-256 matched; check existing disk SHA before staging so offline replay has **`0` staged file drift**!).
-     - Render deterministic, grounded, strictly factual analytical Markdown digests (`>= 200` bytes, real linked canonical row counts > `0`, zero copied copyrighted prose) under `content/sources/digests/` for every remaining Phase `N` source (`storage_mode: 'structured_digest_only'`, Pass `4a.2` compliant).
-   - Ensure `preserveCanonicalSourceEnrichments()` protects all enriched fields/SHAs so **ALL zero-auth adapters across Phases 2..`N` replay offline with exact `0` diffs and `0` file drift**.
-2. Clean staging (`runner:clean-staging`), run `bun run format && bun run ci`, commit via `runner:commit --message "auto(phase-<N>): convergence wave 2 — 100% sources provenance & local cards"`, advance `stage: "CONVERGENCE_W3"`, and unlock.
-
-#### Wave 3 (`CONVERGENCE_W3`) — Individual Entity Dossiers & Analytical / Cross-Ring Re-Sync
-1. Audit every `content/` directory targeted by Phase `N` (`content/models/`, `content/infra/`, `content/economics/`, `content/security/`, `content/robotics/`, `content/people/`, `content/history/`, `content/geopolitics/`, `content/papers/`, etc.):
-   - Replace any merged/placeholder stubs with complete, dedicated individual dossiers anchored 1:1 to live `dist/ai-research.sqlite` queries (`0` numerical drift).
-   - Enforce strict ring-specific standards (Goldwater Rule & zero PII in `content/people/`, defensive-only in `content/security/`, bidirectional falsification in `content/audits/`, primary `source_ids` on every claim).
-2. Re-run all relevant analytical scripts (`bun run analyze:ring1a`, `bun run analyze:fields`, and any Phase `N` analysis engines) and synchronize `data/synthesis/findings.jsonl` and `data/synthesis/mechanisms.yaml` with updated live numbers.
-3. Run `bun run format && bun run ci`, commit via `runner:commit --message "auto(phase-<N>): convergence wave 3 — individual dossiers & analytical sync"`, advance `stage: "CONVERGENCE_W4"`, and unlock.
-
-#### Wave 4 (`CONVERGENCE_W4`) — 5-State Epistemic Inventory (`0 unfilled_gap` CI Lock), Validator Pass & Doc/FAIR Version Sync
-1. Build deterministic 5-state epistemic coverage inventory CLI (`packages/cli/src/phase<N>-inventory.ts`, wired as `bun run inventory:phase<N> [--json] [--write] [--html <path>]` in `index.ts` & `package.json`), auditing EVERY domain/entity/column introduced in Phase `N` (including Phase `N` `PrimarySource`s provenance/local `.md`/SHA/citations) under the strict 5-state taxonomy:
-   - `populated | not_applicable | undisclosed_proprietary | unreported | unfilled_gap`
-   - **Strict Anti-Cheating Rule**: NEVER hide a real missing value under `undisclosed_proprietary` (restricted strictly to genuinely private/commercial non-disclosures) or `unreported` (MUST carry an explicit specific `unreported_reason` code after checking primary records). Any Grade-D/E/F curated URL, missing local `.md`, synthetic SHA, corrupt/stub summary, or unlinked required dossier MUST classify as **`unfilled_gap`**!
-   - Emit `content/audits/phase-<N>-coverage-inventory.md` AND `dist/views/phase-<N>-coverage-inventory.{csv,json,html}` (searchable, filterable multi-tab standalone HTML explorer matching `model-coverage-inventory.html` & `ring1b-coverage-inventory.html`).
-   - Add permanent unit test `packages/cli/test/phase<N>-inventory.test.ts` mechanically asserting **`unfilled_gap === 0`** (while existing `model-inventory.test.ts` and `ring1b-inventory.test.ts` continue asserting `0` prior-phase gaps!).
-2. Add a new deterministic validation Pass (`Pass 4s`, `4t`, `4u`, …) in `packages/cli/src/validator.ts` (+ negative tests in `packages/cli/test/pipeline.test.ts`) mechanically locking all Phase `N` domain, provenance, FK, temporal, and guardrail invariants.
-3. Synchronize ALL repo-wide documentation and FAIR release metadata to `0.<N>.0-phase<N>`:
-   - `README.md`, `SPEC.md`, `AGENTS.md`, `ATTRIBUTION.md`, `ROADMAP.md`, `CITATION.cff`, `packages/schema/src/manifest.ts` (`Croissant` version), `packages/cli/src/index.ts` CLI header, `packages/pipeline/src/staging.ts` table count.
-4. Run `bun run format && bun run ci` (up to 2 retries; rollback + escalate + pause on 3rd failure).
-5. Commit via `runner:commit --message "auto(phase-<N>): convergence wave 4 — 0-gap inventory, validator pass & doc sync"`, advance state via `runner:set-state` (`stage: "REDTEAM"`, `redteam_round: 1`, `consecutive_zero_rounds: 0`, `append_history`), and unlock.
+#### Branch D2: `convergence_wave` + `substage: "implement"` (Tick 2 — Execute Locked Convergence Wave)
+Read `runs/phase_<N>_convergence_w<wave>/{grill.md,plan.md}` verbatim and execute the full wave:
+- **Wave 1 (`CONVERGENCE_W1`)**: Close EVERY discovered data/entity/milestone/stub gap from the Forensic Gap Matrix using verified primary sources cached in `.cache/raw/`; keep all adapters `0`-diff offline replayable.
+- **Wave 2 (`CONVERGENCE_W2`)**: Build/register `phase<N>-cards.ts` (+ unit tests): upgrade ALL Grade-D bare-root URLs (`pathname === '/'`) to dedicated primary URLs; live-capture & SHA-256-hash reachable URLs (honest `null` on WAF-403 hosts, zero synthetic SHAs, zero anti-bot bypass); fetch OpenAlex CC0 citations for ALL Phase `<N>` papers; achieve **`100.0%` local `.md` coverage** (verbatim OSI open-cards under `content/sources/open-cards/` with Pass `4a` disk-SHA parity and `0` staged file drift on offline replay + grounded `>= 200B` non-zero-linked digests under `content/sources/digests/`); protect enrichments via `preserveCanonicalSourceEnrichments()`.
+- **Wave 3 (`CONVERGENCE_W3`)**: Author dedicated individual dossiers (retiring merged stubs, zero numerical drift vs. live SQLite, strict Goldwater/security/falsification compliance) + re-run analytical suites & synchronize `data/synthesis/findings.jsonl` and `mechanisms.yaml`.
+- **Wave 4 (`CONVERGENCE_W4`)**: Build deterministic 5-state epistemic inventory (`packages/cli/src/phase<N>-inventory.ts`, `bun run inventory:phase<N>` outputting `.md`/`.csv`/`.json`/standalone `.html`), add permanent unit test `phase<N>-inventory.test.ts` mechanically locking **`unfilled_gap === 0`**, add new `validator.ts` Pass (`Pass 4s+` with negative tests in `pipeline.test.ts`), and synchronize ALL docs & FAIR versions (`README.md`, `SPEC.md`, `AGENTS.md`, `ATTRIBUTION.md`, `ROADMAP.md`, `CITATION.cff`, `Croissant` `0.<N>.0-phase<N>`, CLI header, staging table count).
+- **Commit & Advance**: Run `bun run runner:clean-staging --json && bun run format && bun run ci` (up to 2 retries; rollback + escalate + pause on 3rd failure). Commit via:
+  ```bash
+  bun run runner:commit --message "auto(phase-<N>): convergence wave <wave> — <waveTitle>" --branch auto/phases-4-8 --mode implement --unit phase_<N>_convergence_w<wave> --json
+  ```
+  Advance `stage` → `nextStage` (`CONVERGENCE_W2..W4` or `REDTEAM` with `redteam_round: 1, consecutive_zero_rounds: 0`) + `append_history` (`action: "convergence_w<wave>"`) via `runner:set-state`, release lock, and finish.
 
 ---
 
-### Branch E: `redteam_round` (Hostile Full-Repo & Full-Phase Cross-Sectional Audit — Round `r` of `10`)
+### Branch E: `redteam_round` (Audit-First Two-Tick Hostile Red-Team — Round `r` of `10`)
 
-Adopt a **brutally skeptical, adversarial independent peer-reviewer posture**. Assume subtle bugs, license mismatches, stale prose counts, double-counting, synthetic SHAs, broken links, and encoding corruptions ARE hiding in the repo until empirically disproven.
-
-#### 1. Mandatory Core Repo-Wide Regression Matrix (`V01–V12` — Execute EVERY Round)
-Record every executed check ID in `checks_run` (note: `runner:record-round` **mechanically rejects** any `0`-defect round with `< 12` distinct `checks_run` entries!):
+#### Mandatory Core Repo-Wide Regression Matrix (`V01–V12` — Execute EVERY Round)
 - **`V01-ci-full`**: `bun run ci` exits `0` (`tsc`, `biome`, all `bun test` suites, `validate`, `build:db`, `export:parquet`).
-- **`V02-offline-adapter-replay`**: Replay **100% of zero-auth adapters across Phases 2 through `N`** (`bun run sync <id> --offline --dry-run`) and verify **BOTH `0` data diffs (`added=0, updated=0, conflicts=0, schemaErrors=0`) AND `0` staged file drift**!
-- **`V03-all-epistemic-inventories-zero-gap`**: Run `bun run inventory:models`, `bun run inventory:ring1b`, and every `bun run inventory:phase<4..N>` → verify **`0` `unfilled_gap`** across ALL phases (zero regression!).
-- **`V04-sqlite-integrity`**: Run `PRAGMA integrity_check` and `PRAGMA foreign_key_check` against `dist/ai-research.sqlite` → exact `ok` / `0` rows.
-- **`V05-sql-views-and-fts5`**: Query `COUNT(*)` on **EVERY SQL view (`v_*`)** in `dist/ai-research.sqlite` (zero SQL errors, non-empty where expected) AND run live `bun run search "<term>"` FTS5 probes across every populated ring.
-- **`V06-zero-orphan-source-md`**: Scan `content/sources/open-cards/` and `content/sources/digests/` against `data/observations/sources.jsonl` `local_path` → exact `0` orphans and `0` missing files.
-- **`V07-zero-broken-relative-links`**: Scan ALL `.md` files across root docs and `content/` for broken relative file links → exact `0` broken links.
-- **`V08-zero-encoding-and-control-chars`**: Scan ALL `data/` and authored `content/` files for `U+FFFD` replacement characters and disallowed control characters (`\x00-\x08\x0B\x0C\x0E-\x1F`) → exact `0` hits.
-- **`V09-sha-and-provenance-hygiene`**: Verify `0` synthetic/placeholder SHAs, `0` Grade-D bare-root URLs (`pathname === '/'`) on curated sources/dockets, and `100%` disk SHA-256 parity on `full_markdown_snapshot` open-cards.
-- **`V10-zero-unlinked-digests`**: Verify `0` digests under `content/sources/digests/` report `Total Linked Rows: 0` or fall below `200` bytes.
-- **`V11-workspace-and-secret-hygiene`**: Verify `staging/` absent, `.env` absent, zero secret tokens leaked in `data/` or `content/`, and `git status` clean before recording.
-- **`V12-fair-and-doc-version-sync`**: Verify `CITATION.cff`, `dist/croissant.json`, `README.md`, `SPEC.md`, `AGENTS.md`, `ROADMAP.md`, and `packages/cli/src/index.ts` agree on version (`0.<N>.0-phase<N>`), table/view counts, and headline canonical row counts.
+- **`V02-offline-adapter-replay`**: Replay **100% of zero-auth adapters across Phases 2 through `N`** (`--offline --dry-run`) → verify BOTH `0` data diffs AND `0` staged file drift.
+- **`V03-all-epistemic-inventories-zero-gap`**: Run `inventory:models`, `inventory:ring1b`, and every `inventory:phase<4..N>` → **`0` `unfilled_gap`** across ALL phases.
+- **`V04-sqlite-integrity`**: `PRAGMA integrity_check` & `PRAGMA foreign_key_check` on `dist/ai-research.sqlite` → `ok` / `0` rows.
+- **`V05-sql-views-and-fts5`**: Query `COUNT(*)` on EVERY `v_*` SQL view + run live `bun run search` FTS5 probes across every populated ring.
+- **`V06-zero-orphan-source-md`**: Scan `content/sources/{open-cards,digests}/` vs `sources.jsonl` `local_path` → `0` orphans, `0` missing files *(note: `runs/` is an official tracked workflow directory, not source cards)*.
+- **`V07-zero-broken-relative-links`**: Scan ALL `.md` files across root docs and `content/` for broken relative links → `0` broken links.
+- **`V08-zero-encoding-and-control-chars`**: Scan ALL `data/` and authored `content/` for `U+FFFD` & disallowed control chars (`\x00-\x08\x0B\x0C\x0E-\x1F`) → `0` hits.
+- **`V09-sha-and-provenance-hygiene`**: `0` synthetic SHAs, `0` Grade-D bare-root URLs on curated sources/dockets, `100%` disk SHA-256 parity on `full_markdown_snapshot` open-cards.
+- **`V10-zero-unlinked-digests`**: `0` digests showing `Total Linked Rows: 0` or `< 200` bytes.
+- **`V11-workspace-and-secret-hygiene`**: `staging/` absent, `.env` absent, `0` leaked secret tokens.
+- **`V12-fair-and-doc-version-sync`**: `CITATION.cff`, `dist/croissant.json`, `README.md`, `SPEC.md`, `AGENTS.md`, `ROADMAP.md`, and CLI header agree on `0.<N>.0-phase<N>`, table/view counts, and headline canonical row counts.
 
-#### 2. Mandatory Rotating Deep-Forensic Cross-Sectional Lenses (`L1–L5`)
-In addition to `V01–V12`, EVERY round MUST execute **at least 2 deep manual forensic lenses below**, rotating strictly across rounds so consecutive `0`-flaw rounds NEVER just re-run the same lens (inspect `priorRoundsSummary` and deliberately probe lenses & defect classes NOT covered in the previous round!):
-- **`L1-raw-cache-and-primary-truth`**: Open real cached files under `.cache/raw/` and real verbatim `content/sources/open-cards/*.md` frontmatter; check HTML `<title>` tags for soft-404s or login walls, verify SPDX licenses & primary-table sums verbatim against upstream rows, and verify `null`-SHA hosts are genuinely WAF/403 (not `404` dead links).
-- **`L2-cross-ring-reconciliation-and-math`**: Cross-check numbers cited in `content/` dossiers, `data/synthesis/findings.jsonl`, `data/synthesis/mechanisms.yaml`, and `README`/`SPEC` 1:1 against SQLite aggregates; actively hunt double-counting (settlements, overlapping corpora, mixed annual vs. multi-year cash flows, off-balance-sheet SPVs, circular financing, unit/order-of-magnitude errors).
-- **`L3-temporal-legal-security-goldwater`**: Hunt pre-release temporal anomalies (`observed_at < release_date`), verify metadata-only copyright/shadow-library compliance, defensive-only AI security compliance (zero exploit/jailbreak/CBRN artifacts), Goldwater Rule / anti-doxxing compliance on `data/people/` & `content/people/`, EEE anti-contamination, and bidirectional bull/bear falsification symmetry.
-- **`L4-adapter-schema-and-validator-edges`**: Audit new adapters for refresh clobber bugs, check `preserveCanonicalSourceEnrichments()`, verify every new validator Pass has a failing negative unit test, check `.strict()` enforcement, and verify YAML comment integrity.
-- **`L5-adversarial-epistemic-and-statistical-stress`**: Try to falsify our own `findings.jsonl` conclusions; audit `unreported` / `undisclosed_proprietary` cells in `inventory:phase<N>` to ensure zero lazy gap-hiding; check statistical sensitivity bounds, denominator consistency, and novel cross-phase edge cases absent from `priorRoundsSummary`.
+#### Mandatory Rotating Deep-Forensic Cross-Sectional Lenses (`L1–L5` — At Least 2 Per Round, Orthogonal to Prior Round)
+- **`L1-raw-cache-and-primary-truth`**: Inspect real `.cache/raw/` HTML `<title>`s & verbatim `open-cards/*.md` frontmatter licenses/table sums; verify `null`-SHA hosts are genuinely WAF/403 (not `404`).
+- **`L2-cross-ring-reconciliation-and-math`**: Cross-check numbers in `content/` dossiers, `findings.jsonl`, `mechanisms.yaml`, and root docs 1:1 against SQLite; hunt double-counting, mixed cash-flow horizons, off-balance-sheet SPVs, and unit/order-of-magnitude errors.
+- **`L3-temporal-legal-security-goldwater`**: Hunt pre-release temporal anomalies, metadata-only copyright compliance, defensive-only security compliance, Goldwater Rule / anti-doxxing compliance, EEE anti-contamination, and bidirectional falsification balance.
+- **`L4-adapter-schema-and-validator-edges`**: Audit adapters for refresh clobber bugs, `preserveCanonicalSourceEnrichments()`, negative validator unit tests, `.strict()` enforcement, and YAML comment integrity.
+- **`L5-adversarial-epistemic-and-statistical-stress`**: Try to falsify our own `findings.jsonl` conclusions; audit `unreported` / `undisclosed_proprietary` cells for lazy gap-hiding; probe novel defect classes absent from `priorRoundsSummary`.
 
-#### 3. Root-Cause Remediation (Isolated Fixer Subagent) & Round Certification
-1. **If `defects_found_count > 0`**:
-   - Spawn a fresh subagent via `invoke_subagent(TypeName="self", Role="Phase <N> Red-Team R<r> Fixer", Prompt=...)` passing the complete structured defect list (`id`, `severity`, `category`, `file`, `detail`, `proposed_fix`).
-   - Require the Fixer to resolve EVERY defect at its true root cause (NEVER weaken a validator/test to silence a real bug!), add regression tests where appropriate, refresh inventories (`--write`), clean staging (`runner:clean-staging`), and pass `bun run format && bun run ci`.
-   - Re-verify `bun run ci` exits `0` (up to 2 retries; if unfixable on attempt 3, run `runner:rollback`, deliver `escalation` email, set `PAUSED_ESCALATION`, release lock, and stop).
-2. Write the round record JSON to `.cache/phase-runner/tmp-round.json` (matching `RedteamRoundRecordSchema` minus `phase` & `consecutive_zero_rounds`, with `ci_passed: true` and all executed `V01–V12` + `L*` IDs in `checks_run`) and run:
+#### Branch E1: `redteam_round` + `substage: "audit_and_plan"` (Tick 1 — Read-Only Hostile Audit + MD Plan)
+1. Read `scripts/phase-runner/templates/REDTEAM_AUDIT_PLAN_TEMPLATE.md` and `priorRoundsSummary`.
+2. Execute **read-only** ALL `V01–V12` vectors + at least **2 rotating deep lenses (`L1–L5`)** orthogonal to the previous round. **DO NOT edit repo code/data in Tick 1!**
+3. Write `runs/phase_<N>_redteam_r<r>/grill.md`, `runs/phase_<N>_redteam_r<r>/plan.md`, and `runs/phase_<N>_redteam_r<r>/defects.json`, then verify:
+   ```bash
+   bun run runner:check-plan --unit phase_<N>_redteam_r<r> --json
+   ```
+4. **Branch on `defects_found_count`**:
+   - **If `defects_found_count === 0` (Zero-Defect Fast Path — Skips Tick 2!)**:
+     1. Write round JSON (`ci_passed: true`, `checks_run` containing all `>= 12` executed `V01–V12` + `L*` IDs) to `.cache/phase-runner/tmp-round.json` and run:
+        ```bash
+        bun run runner:record-round --phase <N> --input .cache/phase-runner/tmp-round.json --json
+        ```
+        *(Mechanically requires `>= 12` distinct `checks_run`, increments `consecutive_zero_rounds`, updates `content/audits/convergence-logs/phase-<N>-convergence.{json,md}`, and advances to `CHECKPOINT_2` once `consecutive_zero_rounds >= 2` or `round === 10`.)*
+     2. Commit MD + convergence log cleanly via:
+        ```bash
+        bun run runner:commit --message "auto(phase-<N>): red-team R<r> clean sweep (0 defects)" --branch auto/phases-4-8 --mode plan --unit phase_<N>_redteam_r<r> --json
+        ```
+     3. Append `history` (`action: "redteam_round"`, `step_or_round: "R<r>"`, `status: "ok"`, `commit_sha`) via `runner:set-state`, release lock, and finish!
+   - **If `defects_found_count > 0` (Defects-Found Handoff to Fresh Isolated Tick 2 Fixer)**:
+     1. Commit ONLY `runs/phase_<N>_redteam_r<r>/{grill.md,plan.md,defects.json}` via:
+        ```bash
+        bun run runner:commit --message "plan(phase-<N>): red-team R<r> audit & fix plan (<defects_found_count> defect(s))" --branch auto/phases-4-8 --mode plan --unit phase_<N>_redteam_r<r> --json
+        ```
+     2. Append `history` (`action: "redteam_audit"`, `step_or_round: "R<r>"`, `status: "ok"`, `commit_sha`) via `runner:set-state` (leaving `state.redteam_round` at `r` so Tick 2 fixes it!).
+     3. Release lock and finish cleanly!
+
+#### Branch E2: `redteam_round` + `substage: "fix"` (Tick 2 — Fresh Isolated Root-Cause Fixer Session)
+1. Read `runs/phase_<N>_redteam_r<r>/grill.md`, `runs/phase_<N>_redteam_r<r>/plan.md`, and `runs/phase_<N>_redteam_r<r>/defects.json` verbatim.
+2. Fix **EVERY** listed defect at its true root cause (NEVER weaken a check/test to hide a bug!), add targeted regression tests, refresh inventories (`--write`), clean staging (`bun run runner:clean-staging --json`), and pass `bun run format && bun run ci` (up to 2 retries; rollback + escalate + pause on 3rd failure).
+3. Re-verify every failed vector from `plan.md`, write the completed round JSON (`defects_fixed_count`, `root_cause_fix` populated, `ci_passed: true`, full `checks_run`) to `.cache/phase-runner/tmp-round.json`, and run:
    ```bash
    bun run runner:record-round --phase <N> --input .cache/phase-runner/tmp-round.json --json
    ```
-   *(Mechanically enforces `>= 12` distinct `checks_run` on 0-defect rounds, updates `content/audits/convergence-logs/phase-<N>-convergence.{json,md}`, increments `consecutive_zero_rounds` on 0-flaw CI-passing rounds or resets to `0` on any flaw, and automatically advances `stage` → `"CHECKPOINT_2"` once `consecutive_zero_rounds >= 2` OR `round === 10`.)*
-3. Commit both any root-cause fixes AND the updated `content/audits/convergence-logs/phase-<N>-convergence.{json,md}` cleanly in one atomic local commit:
+4. Commit fixes + updated `content/audits/convergence-logs/phase-<N>-convergence.{json,md}` atomically:
    ```bash
-   bun run runner:commit --message "auto(phase-<N>): red-team R<r> (<defects_found_count> found, <defects_fixed_count> fixed)" --branch auto/phases-4-8 --json
+   bun run runner:commit --message "auto(phase-<N>): red-team R<r> root-cause fixes (<defects_fixed_count> fixed)" --branch auto/phases-4-8 --mode implement --unit phase_<N>_redteam_r<r> --json
    ```
-4. Append `history` via `runner:set-state`, release lock (`runner:unlock --lock-id <LOCK_ID>`), and finish.
+5. Append `history` (`action: "redteam_round"`, `step_or_round: "R<r>"`, `status: "ok"`, `commit_sha`) via `runner:set-state`, release lock, and finish.
 
 ---
 
 ### Branch F: `checkpoint_2` (Phase `N` Certified Complete — Flaws Found/Fixed Report & Automatic Phase Transition)
 
-1. Render inline-CSS HTML Checkpoint 2 email summarizing all convergence waves, red-team rounds, flaws uncovered & root-cause fixes, final 0-gap certification, and transition to Phase `N + 1` (or Pre-`P8.14` Human Release Gate):
+1. Render inline-CSS HTML Checkpoint 2 email:
    ```bash
    bun run runner:render-email --kind checkpoint_2 --phase <N> --json
    ```
-2. Deliver via the **Gmail Delivery Helper** below.
+2. Deliver on the Phase `<N>` thread via the **Gmail Delivery Helper** below.
 3. Advance state via `runner:set-state`:
-   - Update `gmail_threads["<N>"]` (`checkpoint2_sent_at: "<ISO>"`, `delivery_mode`, `thread_id`).
+   - Update `gmail_threads["<N>"]` (`checkpoint2_sent_at: "<ISO>"`, `delivery_mode`, `thread_id`, `last_message_id`).
    - If `phase < 8`: `active_phase: phase + 1, stage: "IMPLEMENTING", redteam_round: 1, consecutive_zero_rounds: 0`.
    - If `phase === 8`: `stage: "AWAITING_HUMAN_RELEASE_GATE"` (**HARD STOP before `P8.14`!**).
 4. Release lock (`runner:unlock --lock-id <LOCK_ID>`) and finish.

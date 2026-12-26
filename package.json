@@ -23,6 +23,7 @@
     "runner:lock": "bun packages/cli/src/index.ts runner:lock",
     "runner:unlock": "bun packages/cli/src/index.ts runner:unlock",
     "runner:preflight": "bun packages/cli/src/index.ts runner:preflight",
+    "runner:check-plan": "bun packages/cli/src/index.ts runner:check-plan",
     "runner:clean-staging": "bun packages/cli/src/index.ts runner:clean-staging",
     "runner:record-decisions": "bun packages/cli/src/index.ts runner:record-decisions",
     "runner:record-round": "bun packages/cli/src/index.ts runner:record-round",

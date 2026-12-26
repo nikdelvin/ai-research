@@ -10,7 +10,11 @@ import {
   computeNextAction,
   countRecentHeavyUnits,
   DEFAULT_RUNNER_BRANCH,
+  getConvergenceUnitSlug,
+  getRedteamUnitSlug,
+  getStepUnitSlug,
   HARD_BLOCKED_STEPS,
+  inspectRunArtifacts,
   loadPhaseDecisions,
   loadRunnerState,
   parseRoadmapSteps,
@@ -441,6 +445,64 @@ describe('phase-runner — deterministic ROADMAP parser, state machine, decision
       git(tmp, ['commit', '-m', 'init'])
       git(tmp, ['checkout', '-b', DEFAULT_RUNNER_BRANCH])
 
+      // Refuses committing P4.01 before runs/phase_4_step_01/{grill.md,plan.md} exist
+      writeFileSync(join(tmp, 'note.txt'), 'draft\n')
+      const missingPlan = commitCertifiedUnit(tmp, 'auto(P4.01): test', DEFAULT_RUNNER_BRANCH, 'P4.01')
+      expect(missingPlan.committed).toBe(false)
+      expect(missingPlan.error).toContain('runs/phase_4_step_01/{grill.md,plan.md}')
+
+      // Seed valid grill.md and plan.md in runs/phase_4_step_01/
+      const runDir = join(tmp, 'runs', 'phase_4_step_01')
+      mkdirSync(runDir, { recursive: true })
+      const sampleGrill = [
+        '# Grill-Me Interrogation — P4.01',
+        '',
+        '## Q1: Dossier Metric Anchoring',
+        '- **Question**: Should Wave A dossiers pull exact numbers from SQLite views or narrative estimates?',
+        '- **Options**:',
+        '  - (Recommended) Anchor every number strictly to live dist/ai-research.sqlite queries **[CHOSEN]**',
+        '  - Hand-transcribe estimates from blog posts',
+        '- **Rationale**: Eliminates cross-document numerical drift and passes Pass 4 validation cleanly across rebuilds.'
+      ].join('\n')
+      const samplePlan = [
+        '# Implementation Plan — P4.01',
+        '',
+        '## Goal Description',
+        'Author Wave A Tier-1 model dossiers anchored to canonical SQLite compute, benchmark, and provenance tables.',
+        '',
+        '## Proposed Changes',
+        '- [NEW] `content/models/openai/gpt-4.md` — Structured dossier with compute, eval, and provenance tables.',
+        '- [MODIFY] `ROADMAP.md` — Mark `P4.01` complete with live counts.',
+        '',
+        '## Verification Plan',
+        '- Run `bun run format && bun run ci` and verify zero broken links or validation errors across all tables.'
+      ].join('\n')
+      writeFileSync(join(runDir, 'grill.md'), sampleGrill)
+      writeFileSync(join(runDir, 'plan.md'), samplePlan)
+
+      // Plan-mode commit rejects leaked code/data edits (note.txt is outside runs/phase_4_step_01/)
+      const leakedPlanCommit = commitCertifiedUnit(
+        tmp,
+        'plan(P4.01): grill and plan',
+        DEFAULT_RUNNER_BRANCH,
+        undefined,
+        {
+          mode: 'plan',
+          unitSlug: 'phase_4_step_01'
+        }
+      )
+      expect(leakedPlanCommit.committed).toBe(false)
+      expect(leakedPlanCommit.error).toContain('Refusing MD-only plan commit')
+      expect(leakedPlanCommit.error).toContain('note.txt')
+
+      // Remove leaked note.txt -> MD-only plan commit succeeds cleanly!
+      rmSync(join(tmp, 'note.txt'))
+      const okPlanCommit = commitCertifiedUnit(tmp, 'plan(P4.01): grill and plan', DEFAULT_RUNNER_BRANCH, undefined, {
+        mode: 'plan',
+        unitSlug: 'phase_4_step_01'
+      })
+      expect(okPlanCommit.committed).toBe(true)
+
       // Refuses committing P4.01 while still unchecked [ ]
       writeFileSync(join(tmp, 'note.txt'), 'draft\n')
       const unchecked = commitCertifiedUnit(tmp, 'auto(P4.01): test', DEFAULT_RUNNER_BRANCH, 'P4.01')
@@ -477,7 +539,11 @@ describe('phase-runner — deterministic ROADMAP parser, state machine, decision
       const okCommit = commitCertifiedUnit(tmp, 'auto(P4.01): test', DEFAULT_RUNNER_BRANCH, 'P4.01')
       expect(okCommit.committed).toBe(true)
 
-      // Refuses committing hard-blocked P8.14
+      // Refuses committing hard-blocked P8.14 even if plan files exist
+      const p814Dir = join(tmp, 'runs', 'phase_8_step_14')
+      mkdirSync(p814Dir, { recursive: true })
+      writeFileSync(join(p814Dir, 'grill.md'), sampleGrill)
+      writeFileSync(join(p814Dir, 'plan.md'), samplePlan)
       const blocked = commitCertifiedUnit(tmp, 'auto(P8.14): forbidden', DEFAULT_RUNNER_BRANCH, 'P8.14')
       expect(blocked.committed).toBe(false)
       expect(blocked.error).toContain('hard-blocked')
@@ -490,6 +556,145 @@ describe('phase-runner — deterministic ROADMAP parser, state machine, decision
       expect(healed.recoveredDirtyTree).toBe(true)
       expect(readFileSync(join(tmp, 'note.txt'), 'utf-8')).toBe('draft\n')
       expect(existsSync(join(tmp, 'staging'))).toBe(false)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  })
+
+  test('routes two-tick plan_and_grill -> implement for steps, redo, convergence waves, and audit_and_plan -> fix for redteam', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-runner-twotick-'))
+    try {
+      expect(getStepUnitSlug('P4.03', false)).toBe('phase_4_step_03')
+      expect(getStepUnitSlug('P4.03', true)).toBe('phase_4_step_03_redo')
+      expect(getConvergenceUnitSlug(4, 2)).toBe('phase_4_convergence_w2')
+      expect(getRedteamUnitSlug(4, 3)).toBe('phase_4_redteam_r3')
+
+      writeFileSync(
+        join(tmp, 'ROADMAP.md'),
+        [
+          '## Phase 4',
+          '- [ ] **`P4.03`** `[DATA]` **Epoch AI Data Centers**',
+          '  - **Depends On**: None',
+          '  - **Target Files**: `data/macro/data-centers.jsonl`',
+          '  - **Objective & Gate**: Ingest data centers.'
+        ].join('\n')
+      )
+
+      const validGrill = [
+        '# Grill-Me — Unit Design Interrogation',
+        '',
+        '## Q1: Schema & Deduplication Key',
+        '- **Question**: How should duplicate campus announcements across dates be deduplicated cleanly?',
+        '- **Options**:',
+        '  - (Recommended) Composite key (campus_id, snapshot_date) preserving append-only history **[CHOSEN]**',
+        '  - Overwrite prior rows in place',
+        '- **Rationale**: Preserves exact append-only temporal immutability per AGENTS.md Section 4 guardrails.'
+      ].join('\n')
+      const validPlan = [
+        '# Implementation Plan — Unit Blueprint',
+        '',
+        '## Goal Description',
+        'Ingest canonical records cleanly with zero contamination, verified SHA-256 caching, and full offline replay parity.',
+        '',
+        '## Proposed Changes',
+        '- [NEW] Adapter, schema mappings, validator assertions, and deterministic parser unit tests.',
+        '',
+        '## Verification Plan',
+        '- Execute `bun run format && bun run ci` and confirm 0-diff offline replay and live SQLite row validation.'
+      ].join('\n')
+
+      // 1. Step starts in plan_and_grill when runs/phase_4_step_03/ is absent
+      const s1 = computeNextAction(tmp)
+      expect(s1.kind).toBe('step')
+      if (s1.kind === 'step') {
+        expect(s1.substage).toBe('plan_and_grill')
+        expect(s1.runArtifacts.unitSlug).toBe('phase_4_step_03')
+        expect(s1.runArtifacts.bothReady).toBe(false)
+      }
+
+      // Thin stubs fail inspectRunArtifacts
+      mkdirSync(join(tmp, 'runs', 'phase_4_step_03'), { recursive: true })
+      writeFileSync(join(tmp, 'runs', 'phase_4_step_03', 'grill.md'), '# stub\n')
+      writeFileSync(join(tmp, 'runs', 'phase_4_step_03', 'plan.md'), '# stub\n')
+      expect(inspectRunArtifacts(tmp, 'phase_4_step_03').bothReady).toBe(false)
+      const s1Still = computeNextAction(tmp)
+      if (s1Still.kind === 'step') expect(s1Still.substage).toBe('plan_and_grill')
+
+      // Valid grill.md + plan.md flip substage automatically to implement
+      writeFileSync(join(tmp, 'runs', 'phase_4_step_03', 'grill.md'), validGrill)
+      writeFileSync(join(tmp, 'runs', 'phase_4_step_03', 'plan.md'), validPlan)
+      const s2 = computeNextAction(tmp)
+      if (s2.kind === 'step') {
+        expect(s2.substage).toBe('implement')
+        expect(s2.runArtifacts.bothReady).toBe(true)
+      }
+
+      // 2. Convergence wave routes plan_and_grill -> implement
+      saveRunnerState(tmp, { ...loadRunnerState(tmp), active_phase: 4, stage: 'CONVERGENCE_W2' })
+      const c1 = computeNextAction(tmp)
+      expect(c1.kind).toBe('convergence_wave')
+      if (c1.kind === 'convergence_wave') expect(c1.substage).toBe('plan_and_grill')
+      mkdirSync(join(tmp, 'runs', 'phase_4_convergence_w2'), { recursive: true })
+      writeFileSync(join(tmp, 'runs', 'phase_4_convergence_w2', 'grill.md'), validGrill)
+      writeFileSync(join(tmp, 'runs', 'phase_4_convergence_w2', 'plan.md'), validPlan)
+      const c2 = computeNextAction(tmp)
+      if (c2.kind === 'convergence_wave') expect(c2.substage).toBe('implement')
+
+      // 3. Red-team round routes audit_and_plan -> fix
+      saveRunnerState(tmp, { ...loadRunnerState(tmp), active_phase: 4, stage: 'REDTEAM', redteam_round: 2 })
+      const rt1 = computeNextAction(tmp)
+      expect(rt1.kind).toBe('redteam_round')
+      if (rt1.kind === 'redteam_round') {
+        expect(rt1.substage).toBe('audit_and_plan')
+        expect(rt1.runArtifacts.unitSlug).toBe('phase_4_redteam_r2')
+      }
+      mkdirSync(join(tmp, 'runs', 'phase_4_redteam_r2'), { recursive: true })
+      writeFileSync(join(tmp, 'runs', 'phase_4_redteam_r2', 'grill.md'), validGrill)
+      writeFileSync(join(tmp, 'runs', 'phase_4_redteam_r2', 'plan.md'), validPlan)
+      const rt2 = computeNextAction(tmp)
+      if (rt2.kind === 'redteam_round') expect(rt2.substage).toBe('fix')
+
+      // 4. Plan anti-spin guard catches 3 consecutive plan_and_grill failures
+      saveRunnerState(tmp, {
+        ...loadRunnerState(tmp),
+        active_phase: 4,
+        stage: 'IMPLEMENTING',
+        history: [
+          {
+            timestamp: '2026-12-26T05:00:00Z',
+            phase: 4,
+            action: 'plan_and_grill',
+            step_or_round: 'P4.03',
+            status: 'ok',
+            commit_sha: null,
+            total_tokens: null,
+            note: ''
+          },
+          {
+            timestamp: '2026-12-26T05:10:00Z',
+            phase: 4,
+            action: 'plan_and_grill',
+            step_or_round: 'P4.03',
+            status: 'ok',
+            commit_sha: null,
+            total_tokens: null,
+            note: ''
+          },
+          {
+            timestamp: '2026-12-26T05:20:00Z',
+            phase: 4,
+            action: 'plan_and_grill',
+            step_or_round: 'P4.03',
+            status: 'ok',
+            commit_sha: null,
+            total_tokens: null,
+            note: ''
+          }
+        ]
+      })
+      rmSync(join(tmp, 'runs', 'phase_4_step_03'), { recursive: true, force: true })
+      const planSpin = computeNextAction(tmp)
+      expect(planSpin.kind).toBe('paused')
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }

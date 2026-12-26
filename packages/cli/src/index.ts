@@ -32,6 +32,7 @@ import {
   DecisionRecordSchema,
   getCurrentGitBranch,
   HARD_BLOCKED_STEPS,
+  inspectRunArtifacts,
   loadPhaseDecisions,
   loadPhaseRedteamRounds,
   loadRunnerState,
@@ -81,12 +82,14 @@ Usage:
   bun run runner:unlock [--lock-id <id>] [--force] [--json]     Release active overlap lock cleanly
   bun run runner:preflight [--branch <name>] [--no-create] [--recover-dirty] [--max-units-per-5h N]
                                                                 Verify branch safety, self-heal crashed ticks, and validate dataset
+  bun run runner:check-plan --unit <slug> [--json]              Verify runs/<slug>/{grill.md,plan.md} structure before commit/implement
   bun run runner:clean-staging [--json]                         Safely remove temporary repo staging/ directory after merge
   bun run runner:record-decisions --phase <N> --input <file>    Append /grill-me decisions to phase-<N>-decisions.{json,md}
   bun run runner:record-round --phase <N> --input <file>        Record hostile red-team round & check 2x zero-flaw early stop
   bun run runner:render-email --kind <k> --phase <N> [--step S] [--sha H] [--note t] Render Gmail HTML into outbox/
   bun run runner:set-state --patch <json|@file> [--json]        Atomically update .cache/phase-runner/state.json (supports pause/resume)
-  bun run runner:commit --message <msg> [--step P<X>.<YY>]      Local-only commit on auto/phases-4-8 (verifies [x] + decisions on --step)
+  bun run runner:commit --message <msg> [--mode plan|implement] [--unit <slug>] [--step P<X>.<YY>]
+                                                                Local-only commit on auto/phases-4-8 (enforces MD-only plan & 2-tick gates)
   bun run runner:rollback [--branch <name>]                     Hard-reset uncommitted edits on auto/phases-4-8 after CI failure
   bun run stats                                                 Print entity counts by ring and artifact health`)
 }
@@ -731,10 +734,12 @@ const main = async (): Promise<void> => {
       console.log(
         `Next action: ${next.kind}${
           next.kind === 'step'
-            ? ` (${next.step.id}: ${next.step.title})`
+            ? ` (${next.step.id} [${next.substage} -> ${next.runArtifacts.relDir}/]: ${next.step.title})`
             : next.kind === 'convergence_wave'
-              ? ` (Phase ${next.phase} Wave ${next.wave}/4: ${next.waveTitle})`
-              : ''
+              ? ` (Phase ${next.phase} Wave ${next.wave}/4 [${next.substage} -> ${next.runArtifacts.relDir}/]: ${next.waveTitle})`
+              : next.kind === 'redteam_round'
+                ? ` (Phase ${next.phase} R${next.round}/${next.maxRounds} [${next.substage} -> ${next.runArtifacts.relDir}/])`
+                : ''
         } | Red-team: R${state.redteam_round}/${state.max_redteam_rounds} (0-streak: ${state.consecutive_zero_rounds}/${state.zero_streak_target})`
       )
       return
@@ -811,6 +816,25 @@ const main = async (): Promise<void> => {
       }
       if (!result.ok) process.exit(1)
       if (result.rateLimited) process.exit(3)
+      return
+    }
+
+    if (command === 'runner:check-plan') {
+      const unitSlug = getFlagValue('--unit')
+      if (!unitSlug) {
+        console.error('Usage: bun run runner:check-plan --unit <slug> [--json]')
+        process.exit(1)
+      }
+      const status = inspectRunArtifacts(rootDir, unitSlug)
+      if (jsonFlag) {
+        console.log(JSON.stringify(status, null, 2))
+      } else if (status.bothReady) {
+        console.log(`[PLAN READY] ${status.relDir}/ (grill.md: ${status.grillBytes}B, plan.md: ${status.planBytes}B)`)
+      } else {
+        console.error(`[PLAN INCOMPLETE] ${status.relDir}/`)
+        for (const issue of status.issues) console.error(`  - ${issue}`)
+      }
+      if (!status.bothReady) process.exit(1)
       return
     }
 
@@ -1017,11 +1041,19 @@ const main = async (): Promise<void> => {
       const message = getFlagValue('--message')
       const branch = getFlagValue('--branch') ?? DEFAULT_RUNNER_BRANCH
       const stepId = getFlagValue('--step')
-      if (!message) {
-        console.error('Usage: bun run runner:commit --message <msg> [--branch <name>] [--step P<X>.<YY>]')
+      const unitSlug = getFlagValue('--unit')
+      const modeRaw = getFlagValue('--mode') ?? 'implement'
+      if (modeRaw !== 'plan' && modeRaw !== 'implement') {
+        console.error(`Invalid --mode "${modeRaw}" (expected "plan" or "implement").`)
         process.exit(1)
       }
-      const res = commitCertifiedUnit(rootDir, message, branch, stepId)
+      if (!message) {
+        console.error(
+          'Usage: bun run runner:commit --message <msg> [--branch <name>] [--mode plan|implement] [--unit <slug>] [--step P<X>.<YY>]'
+        )
+        process.exit(1)
+      }
+      const res = commitCertifiedUnit(rootDir, message, branch, stepId, { mode: modeRaw, unitSlug })
       if (jsonFlag) {
         console.log(JSON.stringify(res, null, 2))
       } else if (res.error) {
