@@ -165,7 +165,13 @@
     13/19 DAG nodes audited): NVIDIA holds 66.26% of 2026-Q2 H100e (81.13% spend) vs. Broadcom-TPU + AWS-Trainium custom
     ASICs at 24.55% (9.07% spend), yet both share the EDA+TSMC+HBM+Spruce Pine funnel; sold-out power gear (GEV $196.7B
     RPO / 36.7 GW 9M26 gas orders, Omterra/Siemens Energy €164B backlog, MHI ~37 GW, Hitachi Energy $9B / $457M VA LPT,
-    Vertiv $15.0B backlog, Eaton $9.55B Boyd Thermal) throttles P4.03's +33.217 GW planned buildout (11.824 GW gas)
+    Vertiv $15.0B backlog, Eaton $9.55B Boyd Thermal) throttles P4.03's +33.217 GW planned buildout (11.824 GW gas).
+    Geographic/corridor & mineral layer (P4.08, 15/19 DAG nodes audited, 19/19 transport-mapped): 9 air-freight nodes
+    bypass Suez container detours (-44.3% EIA 1H25; Cape +46.8%), but Taiwan imported >94% energy (2024), closed nuclear
+    (2025), and holds just 10-11 days LNG stock (1,013 Bcf/yr); USGS MCS 2026 confirms China 48.3% Cu refining vs.
+    Chile 23.0%/Peru 11.7% mining, 99% primary Ga, Ge doubled $1,991->$4,100/kg; EU Chips Act projects 11.7% vs. 20%
+    (ECA SR 12/2025, Magdeburg discontinued), Intel Aug 2025 CHIPS equity swap ($5.7B / 275M sh), Amkor Peoria H1 2028,
+    Rapidus 2nm pilot Apr 2025 -> H2 FY27, KRW 622T Yongin, Big Fund III CNY 344B vs. 3.71% SMIC H100e
   linked_blocker_ids:
     - blk/geopolitical-chokepoint-shock
     - blk/energy-grid-zoning-ceilings
@@ -178,7 +184,9 @@
     Multi-year sovereign industrial policy (CHIPS Act, parallel Chinese DUV/EUV/HBM buildouts, alternative magnet
     chemistries), custom ASICs (24.55% H100e) + Triton/UEC Ethernet + optical diversification to Thailand/Malaysia,
     rapid 2-week Spruce Pine Helene restart + European HPQ buffers, aero-derivatives/Bloom SOFCs/BESS/nuclear restarts,
-    $9B+ transformer expansions, and algorithmic efficiency gains gradually diversify chokepoints over 2028-2035.
+    $9B+ transformer expansions, Cape of Good Hope container rerouting (+10-14d, zero AI fab halt), post-2022 Ukraine
+    neon recycling/new ASUs, copper scrap (~30% US)/aluminum HV substitution, Taiwan LNG 14d target, TSMC AZ N4 parity
+    + Amkor Peoria (2028), and algorithmic efficiency gains gradually diversify chokepoints over 2028-2035.
   empirical_status: empirically_observed
   source_ids:
     - src-epoch-notable-ai-models-2026-12-24
@@ -208,6 +216,21 @@
     - src-vertiv-10q-q3-2026
     - src-eaton-10q-q3-2026
     - src-sibelco-helene-spruce-pine-2024
+    - src-usgs-mcs2026-copper
+    - src-usgs-mcs2026-gallium
+    - src-usgs-mcs2026-germanium
+    - src-usgs-mcs2026-rare-earths
+    - src-usgs-mcs2026-helium
+    - src-fcx-10k-fy2025
+    - src-bhp-20f-fy2026
+    - src-linde-10k-fy2025
+    - src-intel-10k-fy2025
+    - src-amkor-10q-q3-2026
+    - src-eca-sr-2025-12-eu-chips-act
+    - src-eia-taiwan-energy-profile
+    - src-eia-world-oil-transit-chokepoints
+    - src-nist-chips-tsmc-award-2024
+    - src-rapidus-news-topics-2026
 
 - id: mech-open-weight-proliferation-security-asymmetry
   name: Three-Stage Open-Weight Proliferation Lag vs. Asymmetric Cyber and Cognitive Security Risk

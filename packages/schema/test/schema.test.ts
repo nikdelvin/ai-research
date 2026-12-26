@@ -1075,10 +1075,66 @@ describe('@ai-research/schema governance and policy invariants', () => {
       expect(validLegacy.data.halt_months_low).toBeNull()
       expect(validLegacy.data.halt_months_high).toBeNull()
       expect(validLegacy.data.last_audited_at).toBeNull()
+      expect(validLegacy.data.primary_transport_mode).toBeNull()
+      expect(validLegacy.data.maritime_corridors).toEqual([])
+      expect(validLegacy.data.key_ports_and_airports).toEqual([])
+      expect(validLegacy.data.reshoring_programs).toEqual([])
     }
     expect(badNegLeadLow.success).toBe(false)
     expect(badNegHaltHigh.success).toBe(false)
     expect(badAuditDate.success).toBe(false)
+
+    const validLogistics = SupplyChainChokepointSchema.safeParse({
+      id: 'logistics-node-test',
+      name: 'Logistics Enriched Node',
+      category: 'critical_mineral',
+      country_iso2s: ['CL', 'PE', 'CN'],
+      dominant_geography: 'Andes / China',
+      key_monopoly_companies: ['Codelco'],
+      top_country_concentration_pct: 45,
+      lead_time_to_diversify_years: 12,
+      kinetic_or_embargo_risk_level: 'medium',
+      natural_hazard_and_climate_risk: 'Seismicity and drought.',
+      engineering_defense_and_resilience: 'Desalination.',
+      primary_transport_mode: 'ocean_heavy_bulk',
+      maritime_corridors: ['trans_pacific', 'panama_canal'],
+      key_ports_and_airports: ['Port of Antofagasta (CL)', 'Port of Qingdao (CN)'],
+      reshoring_programs: ['EU Critical Raw Materials Act (2024)'],
+      notes: 'Valid logistics fields.'
+    })
+    const badTransportMode = SupplyChainChokepointSchema.safeParse({
+      id: 'bad-transport-mode',
+      name: 'Bad Transport Mode',
+      category: 'critical_mineral',
+      country_iso2s: ['CL'],
+      dominant_geography: 'Chile',
+      key_monopoly_companies: ['Codelco'],
+      top_country_concentration_pct: 45,
+      lead_time_to_diversify_years: 12,
+      kinetic_or_embargo_risk_level: 'medium',
+      natural_hazard_and_climate_risk: 'Risk.',
+      engineering_defense_and_resilience: 'Defense.',
+      primary_transport_mode: 'rail_only',
+      notes: 'Invalid transport enum.'
+    })
+    const badCorridorSlug = SupplyChainChokepointSchema.safeParse({
+      id: 'bad-corridor-slug',
+      name: 'Bad Corridor Slug',
+      category: 'critical_mineral',
+      country_iso2s: ['CL'],
+      dominant_geography: 'Chile',
+      key_monopoly_companies: ['Codelco'],
+      top_country_concentration_pct: 45,
+      lead_time_to_diversify_years: 12,
+      kinetic_or_embargo_risk_level: 'medium',
+      natural_hazard_and_climate_risk: 'Risk.',
+      engineering_defense_and_resilience: 'Defense.',
+      maritime_corridors: ['strait_of_gibraltar'],
+      notes: 'Invalid corridor slug.'
+    })
+    expect(validLogistics.success).toBe(true)
+    expect(badTransportMode.success).toBe(false)
+    expect(badCorridorSlug.success).toBe(false)
   })
 
   test('OrganizationSchema accepts industrial_supplier with populated or null sec_cik and rejects invalid CIK', () => {

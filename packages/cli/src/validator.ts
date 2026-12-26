@@ -1621,6 +1621,11 @@ export const validateDataset = (rootDir: string): ValidationReport => {
       typeof row.annual_capacity_ceiling === 'string' ? row.annual_capacity_ceiling.trim() : ''
     const subTierDeps = Array.isArray(row.sub_tier_dependencies) ? row.sub_tier_dependencies : []
     const lastAuditedAt = typeof row.last_audited_at === 'string' ? row.last_audited_at : null
+    const primaryTransportMode = typeof row.primary_transport_mode === 'string' ? row.primary_transport_mode : null
+    const maritimeCorridors = Array.isArray(row.maritime_corridors)
+      ? row.maritime_corridors.filter((c): c is string => typeof c === 'string')
+      : []
+    const keyPortsAndAirports = Array.isArray(row.key_ports_and_airports) ? row.key_ports_and_airports : []
     const leadMid = typeof row.lead_time_to_diversify_years === 'number' ? row.lead_time_to_diversify_years : null
     const leadLow = typeof row.lead_time_years_low === 'number' ? row.lead_time_years_low : null
     const leadHigh = typeof row.lead_time_years_high === 'number' ? row.lead_time_years_high : null
@@ -1684,6 +1689,19 @@ export const validateDataset = (rootDir: string): ValidationReport => {
         location: loc,
         message: `halt_months_low (${haltLow}) exceeds halt_months_high (${haltHigh})`
       })
+    }
+    const seenCorridors = new Set<string>()
+    for (const corridor of maritimeCorridors) {
+      if (seenCorridors.has(corridor)) {
+        errors.push({
+          pass: 'policy',
+          table: 'supply_chokepoints',
+          location: loc,
+          message: `duplicate maritime_corridors entry "${corridor}"`
+        })
+      } else {
+        seenCorridors.add(corridor)
+      }
     }
     if (lastAuditedAt !== null) {
       if (primarySourceIds.length < 1) {
@@ -1749,6 +1767,39 @@ export const validateDataset = (rootDir: string): ValidationReport => {
           location: loc,
           message: `audited node (last_audited_at="${lastAuditedAt}") requires non-null halt_months_high`
         })
+      }
+      if (primaryTransportMode === null) {
+        errors.push({
+          pass: 'policy',
+          table: 'supply_chokepoints',
+          location: loc,
+          message: `audited node (last_audited_at="${lastAuditedAt}") requires non-null primary_transport_mode`
+        })
+      } else {
+        if (
+          (primaryTransportMode === 'air_freight_dominant' ||
+            primaryTransportMode === 'hybrid_air_sea' ||
+            primaryTransportMode === 'ocean_heavy_bulk') &&
+          keyPortsAndAirports.length < 1
+        ) {
+          errors.push({
+            pass: 'policy',
+            table: 'supply_chokepoints',
+            location: loc,
+            message: `audited physical node (primary_transport_mode="${primaryTransportMode}") requires at least 1 key_ports_and_airports entry`
+          })
+        }
+        if (
+          (primaryTransportMode === 'ocean_heavy_bulk' || primaryTransportMode === 'hybrid_air_sea') &&
+          maritimeCorridors.length < 1
+        ) {
+          errors.push({
+            pass: 'policy',
+            table: 'supply_chokepoints',
+            location: loc,
+            message: `audited maritime/hybrid node (primary_transport_mode="${primaryTransportMode}") requires at least 1 maritime_corridors entry`
+          })
+        }
       }
     }
   }

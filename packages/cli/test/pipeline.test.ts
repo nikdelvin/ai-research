@@ -1802,11 +1802,136 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
   key_sites: ["Oberkochen, DE"]
   last_audited_at: "2026-12-26"
   notes: "Should trigger missing primary_source_ids error."
+- id: p4u-dup-corridor
+  name: "Duplicate Corridor Unaudited"
+  category: critical_mineral
+  country_iso2s: [CL]
+  dominant_geography: "Atacama, CL"
+  key_monopoly_companies: ["TestMiner"]
+  upstream_dependency_ids: []
+  top_country_concentration_pct: 45
+  lead_time_to_diversify_years: 12
+  kinetic_or_embargo_risk_level: medium
+  natural_hazard_and_climate_risk: "Drought."
+  engineering_defense_and_resilience: "Desalination."
+  maritime_corridors: [trans_pacific, trans_pacific]
+  notes: "Should trigger duplicate maritime_corridors error even while unaudited."
+- id: p4u-air-no-ports
+  name: "Audited Air Missing Ports"
+  category: lithography
+  country_iso2s: [NL]
+  dominant_geography: "Veldhoven, NL"
+  key_monopoly_companies: ["TestAir"]
+  upstream_dependency_ids: []
+  top_country_concentration_pct: 100
+  lead_time_to_diversify_years: 10
+  lead_time_years_low: 8
+  lead_time_years_high: 15
+  estimated_global_halt_months_if_failed: 48
+  halt_months_low: 24
+  halt_months_high: 60
+  annual_capacity_ceiling: "Test ceiling."
+  sub_tier_dependencies: ["Test sub-tier"]
+  primary_transport_mode: air_freight_dominant
+  maritime_corridors: []
+  key_ports_and_airports: []
+  kinetic_or_embargo_risk_level: critical
+  natural_hazard_and_climate_risk: "Test hazard."
+  engineering_defense_and_resilience: "Test defense."
+  primary_source_ids: [src-asml-20f-fy2025]
+  key_sites: ["Veldhoven, NL"]
+  last_audited_at: "2026-12-26"
+  notes: "Should trigger missing key_ports_and_airports error."
+- id: p4u-ocean-no-corridor
+  name: "Audited Ocean Missing Corridors"
+  category: critical_mineral
+  country_iso2s: [CL]
+  dominant_geography: "Atacama, CL"
+  key_monopoly_companies: ["TestBulk"]
+  upstream_dependency_ids: []
+  top_country_concentration_pct: 45
+  lead_time_to_diversify_years: 12
+  lead_time_years_low: 8
+  lead_time_years_high: 18
+  estimated_global_halt_months_if_failed: 18
+  halt_months_low: 12
+  halt_months_high: 30
+  annual_capacity_ceiling: "Test ceiling."
+  sub_tier_dependencies: ["Test sub-tier"]
+  primary_transport_mode: ocean_heavy_bulk
+  maritime_corridors: []
+  key_ports_and_airports: ["Port of Antofagasta (CL)"]
+  kinetic_or_embargo_risk_level: medium
+  natural_hazard_and_climate_risk: "Test hazard."
+  engineering_defense_and_resilience: "Test defense."
+  primary_source_ids: [src-asml-20f-fy2025]
+  key_sites: ["Escondida, CL"]
+  last_audited_at: "2026-12-26"
+  notes: "Should trigger missing maritime_corridors error."
+- id: p4u-digital-ok
+  name: "Audited Digital Exempt"
+  category: eda_software
+  country_iso2s: [US]
+  dominant_geography: "California, US"
+  key_monopoly_companies: ["TestEda"]
+  upstream_dependency_ids: []
+  top_country_concentration_pct: 80
+  lead_time_to_diversify_years: 7
+  lead_time_years_low: 5
+  lead_time_years_high: 12
+  estimated_global_halt_months_if_failed: 24
+  halt_months_low: 12
+  halt_months_high: 36
+  annual_capacity_ceiling: "Test ceiling."
+  sub_tier_dependencies: ["PDKs"]
+  primary_transport_mode: digital_ip
+  maritime_corridors: []
+  key_ports_and_airports: []
+  kinetic_or_embargo_risk_level: high
+  natural_hazard_and_climate_risk: "Export controls."
+  engineering_defense_and_resilience: "Cloud replicas."
+  primary_source_ids: [src-asml-20f-fy2025]
+  key_sites: ["Sunnyvale, CA, US"]
+  last_audited_at: "2026-12-26"
+  notes: "Digital IP should pass with empty ports and corridors."
 `
       )
 
       const rep = validateDataset(tmp)
       expect(rep.ok).toBe(false)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.table === 'supply_chokepoints' &&
+            e.location.includes('p4u-dup-corridor') &&
+            e.message.includes('duplicate maritime_corridors entry "trans_pacific"')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.table === 'supply_chokepoints' &&
+            e.location.includes('p4u-no-source') &&
+            e.message.includes('requires non-null primary_transport_mode')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.table === 'supply_chokepoints' &&
+            e.location.includes('p4u-air-no-ports') &&
+            e.message.includes('requires at least 1 key_ports_and_airports entry')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.table === 'supply_chokepoints' &&
+            e.location.includes('p4u-ocean-no-corridor') &&
+            e.message.includes('requires at least 1 maritime_corridors entry')
+        )
+      ).toBe(true)
+      expect(rep.errors.some((e) => e.location.includes('p4u-digital-ok'))).toBe(false)
       expect(
         rep.errors.some(
           (e) =>

@@ -1289,3 +1289,103 @@
   founded_year: 1971
   official_urls:
     - "https://www.deltaww.com"
+
+# Ring 3 — Critical Minerals, Industrial Gases & Sovereign Reshoring Anchors (P4.08)
+- id: intel
+  name: "Intel Corporation"
+  org_type: chipmaker
+  country_iso2: US
+  sec_cik: "0000050863"
+  founded_year: 1968
+  official_urls:
+    - "https://www.intel.com"
+
+- id: amkor
+  name: "Amkor Technology, Inc."
+  org_type: chipmaker
+  country_iso2: US
+  sec_cik: "0001047127"
+  founded_year: 1968
+  official_urls:
+    - "https://amkor.com"
+
+- id: rapidus
+  name: "Rapidus Corporation"
+  org_type: chipmaker
+  country_iso2: JP
+  sec_cik: null
+  founded_year: 2022
+  official_urls:
+    - "https://www.rapidus.inc"
+
+- id: smic
+  name: "Semiconductor Manufacturing International Corporation (SMIC)"
+  org_type: chipmaker
+  country_iso2: CN
+  sec_cik: null
+  founded_year: 2000
+  official_urls:
+    - "https://www.smics.com"
+
+- id: cxmt
+  name: "ChangXin Memory Technologies, Inc. (CXMT)"
+  org_type: chipmaker
+  country_iso2: CN
+  sec_cik: null
+  founded_year: 2016
+  official_urls:
+    - "https://www.cxmt.com"
+
+- id: codelco
+  name: "Corporación Nacional del Cobre de Chile (Codelco)"
+  org_type: industrial_supplier
+  country_iso2: CL
+  sec_cik: null
+  founded_year: 1976
+  official_urls:
+    - "https://www.codelco.com"
+
+- id: freeport-mcmoran
+  name: "Freeport-McMoRan Inc."
+  org_type: industrial_supplier
+  country_iso2: US
+  sec_cik: "0000831259"
+  founded_year: 1987
+  official_urls:
+    - "https://www.fcx.com"
+
+- id: bhp
+  name: "BHP Group Limited"
+  org_type: industrial_supplier
+  country_iso2: AU
+  sec_cik: "0000811809"
+  founded_year: 1885
+  official_urls:
+    - "https://www.bhp.com"
+
+- id: jiangxi-copper
+  name: "Jiangxi Copper Company Limited"
+  org_type: industrial_supplier
+  country_iso2: CN
+  sec_cik: null
+  founded_year: 1979
+  official_urls:
+    - "https://www.jxcc.com"
+
+- id: air-liquide
+  name: "Air Liquide S.A."
+  org_type: industrial_supplier
+  country_iso2: FR
+  sec_cik: null
+  founded_year: 1902
+  official_urls:
+    - "https://www.airliquide.com"
+
+- id: linde
+  name: "Linde plc"
+  org_type: industrial_supplier
+  country_iso2: IE
+  sec_cik: "0001707925"
+  founded_year: 1879
+  official_urls:
+    - "https://www.linde.com"

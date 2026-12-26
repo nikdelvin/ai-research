@@ -1204,7 +1204,12 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
         sc.last_audited_at,
         json_array_length(COALESCE(sc.primary_source_ids, '[]')) AS primary_source_count,
         json_array_length(COALESCE(sc.key_sites, '[]')) AS site_count,
-        json_array_length(COALESCE(sc.sub_tier_dependencies, '[]')) AS sub_tier_count
+        json_array_length(COALESCE(sc.sub_tier_dependencies, '[]')) AS sub_tier_count,
+        sc.primary_transport_mode,
+        sc.maritime_corridors,
+        json_array_length(COALESCE(sc.maritime_corridors, '[]')) AS maritime_corridor_count,
+        json_array_length(COALESCE(sc.key_ports_and_airports, '[]')) AS port_airport_count,
+        json_array_length(COALESCE(sc.reshoring_programs, '[]')) AS reshoring_program_count
       FROM supply_chokepoints sc
       ORDER BY downstream_dependents_count DESC, sc.top_country_concentration_pct DESC, sc.id ASC
     `

@@ -88,7 +88,30 @@ export const SupplyChainChokepointSchema = z.object({
   halt_months_low: z.number().nonnegative().nullable().default(null),
   halt_months_high: z.number().nonnegative().nullable().default(null),
   sub_tier_dependencies: z.array(z.string().min(1)).default([]),
-  last_audited_at: IsoDateSchema.nullable().default(null)
+  last_audited_at: IsoDateSchema.nullable().default(null),
+  primary_transport_mode: z
+    .enum(['air_freight_dominant', 'hybrid_air_sea', 'ocean_heavy_bulk', 'digital_ip', 'local_utility'])
+    .nullable()
+    .default(null),
+  maritime_corridors: z
+    .array(
+      z.enum([
+        'taiwan_strait',
+        'south_china_sea',
+        'malacca_strait',
+        'suez_red_sea',
+        'panama_canal',
+        'trans_pacific',
+        'trans_atlantic',
+        'east_china_sea_korea_strait',
+        'hormuz_arabian_sea',
+        'black_sea_bosphorus',
+        'north_sea_english_channel'
+      ])
+    )
+    .default([]),
+  key_ports_and_airports: z.array(z.string().min(1)).default([]),
+  reshoring_programs: z.array(z.string().min(1)).default([])
 })
 
 export const MetascienceTfpSeriesSchema = z.object({
