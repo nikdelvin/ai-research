@@ -3646,6 +3646,118 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     }
   }
 
+  // Pass 4ac: Ecological ground-truth registry invariants (CI pairing/containment, controlled-effect exclusivity,
+  // 5-tier scientific discovery novelty & verification completeness, non-legacy metadata, chronology)
+  for (let i = 0; i < parsed.real_world_rcts.length; i += 1) {
+    const row = parsed.real_world_rcts[i]
+    if (!row) continue
+    const studyId = String(row.study_id ?? i)
+    const loc = `${loaded.real_world_rcts.filePath}#${studyId}`
+    const studyType = typeof row.study_type === 'string' ? row.study_type : ''
+    const measured = typeof row.measured_effect_pct === 'number' ? row.measured_effect_pct : null
+    const ciLow = typeof row.ci_low === 'number' ? row.ci_low : null
+    const ciHigh = typeof row.ci_high === 'number' ? row.ci_high : null
+    const publishedAt = typeof row.published_at === 'string' ? row.published_at : ''
+    const studyDesign = typeof row.study_design === 'string' ? row.study_design : null
+    const domainPillar = typeof row.domain_pillar === 'string' ? row.domain_pillar : null
+    const noveltyTier = typeof row.novelty_tier === 'string' ? row.novelty_tier : null
+    const controlBaseline = typeof row.control_baseline === 'string' ? row.control_baseline : null
+    const outcomeMetric = typeof row.outcome_metric === 'string' ? row.outcome_metric : null
+    const toolEvaluated = typeof row.tool_or_model_evaluated === 'string' ? row.tool_or_model_evaluated : null
+    const verifiedStatus =
+      typeof row.physical_or_clinical_verified === 'string' ? row.physical_or_clinical_verified : null
+    const evidenceTier = typeof row.evidence_tier === 'string' ? row.evidence_tier : null
+
+    if ((ciLow !== null) !== (ciHigh !== null)) {
+      errors.push({
+        pass: 'policy',
+        table: 'real_world_rcts',
+        location: loc,
+        message: `unpaired confidence interval bounds (ci_low=${String(ciLow)}, ci_high=${String(ciHigh)})`
+      })
+    } else if (ciLow !== null && ciHigh !== null) {
+      if (ciLow > ciHigh) {
+        errors.push({
+          pass: 'policy',
+          table: 'real_world_rcts',
+          location: loc,
+          message: `inverted confidence interval: ci_low (${ciLow}) exceeds ci_high (${ciHigh})`
+        })
+      } else if (measured !== null && (measured < ciLow - 0.05 || measured > ciHigh + 0.05)) {
+        errors.push({
+          pass: 'policy',
+          table: 'real_world_rcts',
+          location: loc,
+          message: `measured_effect_pct (${measured}) lies outside confidence interval [${ciLow}, ${ciHigh}]`
+        })
+      }
+    }
+
+    if (controlBaseline === 'observational_no_control' && (measured !== null || ciLow !== null || ciHigh !== null)) {
+      errors.push({
+        pass: 'policy',
+        table: 'real_world_rcts',
+        location: loc,
+        message:
+          'observational_no_control study must set measured_effect_pct, ci_low, and ci_high to null (controlled-effect exclusivity)'
+      })
+    }
+
+    if (studyType === 'verified_scientific_discovery') {
+      if (noveltyTier === null || noveltyTier === 'not_applicable') {
+        errors.push({
+          pass: 'policy',
+          table: 'real_world_rcts',
+          location: loc,
+          message: 'verified_scientific_discovery requires non-null novelty_tier (not "not_applicable")'
+        })
+      }
+      if (verifiedStatus === null || verifiedStatus === 'not_applicable') {
+        errors.push({
+          pass: 'policy',
+          table: 'real_world_rcts',
+          location: loc,
+          message:
+            'verified_scientific_discovery requires non-null physical_or_clinical_verified (not "not_applicable")'
+        })
+      }
+    } else if (noveltyTier !== null && noveltyTier !== 'not_applicable') {
+      errors.push({
+        pass: 'policy',
+        table: 'real_world_rcts',
+        location: loc,
+        message: `non-discovery study_type "${studyType}" must set novelty_tier to null or "not_applicable" (got "${noveltyTier}")`
+      })
+    }
+
+    if (!studyId.startsWith('study-metr-')) {
+      const missing: string[] = []
+      if (studyDesign === null) missing.push('study_design')
+      if (domainPillar === null) missing.push('domain_pillar')
+      if (controlBaseline === null) missing.push('control_baseline')
+      if (outcomeMetric === null) missing.push('outcome_metric')
+      if (toolEvaluated === null) missing.push('tool_or_model_evaluated')
+      if (evidenceTier === null) missing.push('evidence_tier')
+      if (missing.length > 0) {
+        errors.push({
+          pass: 'policy',
+          table: 'real_world_rcts',
+          location: loc,
+          message: `non-legacy real_world_rcts row requires non-null: ${missing.join(', ')}`
+        })
+      }
+    }
+
+    if (publishedAt < '2017-01-01') {
+      errors.push({
+        pass: 'policy',
+        table: 'real_world_rcts',
+        location: loc,
+        message: `published_at ("${publishedAt}") predates Transformer epoch floor 2017-01-01`
+      })
+    }
+  }
+
   const totalRows = Object.values(counts).reduce((acc, n) => acc + n, 0)
 
   return {

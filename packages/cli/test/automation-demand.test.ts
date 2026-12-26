@@ -118,7 +118,7 @@ describe('P4.23 live SQLite integration via buildDatabase', () => {
     expect(report.anchors.ttmCapexPctCoe).toBe(4.314)
     expect(report.laborShareDecomposition.aiRampVsPre2019PaceRatioCoeGdp).toBeGreaterThanOrEqual(3.5)
     expect(report.laborShareDecomposition.aiRampVsPre2019PaceRatioCoeGdp).toBeLessThanOrEqual(3.65)
-    expect(report.rctContext.length).toBe(4)
+    expect(report.rctContext.length).toBeGreaterThanOrEqual(34)
 
     const serialized = JSON.stringify(report)
     expect(serialized.includes('NaN')).toBe(false)

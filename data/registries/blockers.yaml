@@ -91,13 +91,18 @@
   order: 6
   name: "Out-of-Distribution Algorithmic Novelty vs. Interpolation"
   ring: "1"
-  mechanism: "Reproducing published ICML papers (PaperBench) or tuning Kaggle pipelines (MLE-bench) tests high-dimensional interpolation, whereas Recursive Self-Improvement requires inventing genuinely novel out-of-distribution architectures and scientific paradigms."
+  mechanism: "Reproducing published ICML papers (PaperBench tier0: 21.0% best 20-paper baseline, o1 26.6% vs PhD 41.4%) or tuning Kaggle pipelines (MLE-bench) tests high-dimensional interpolation, whereas Recursive Self-Improvement requires inventing genuinely novel out-of-distribution architectures and scientific paradigms. P4.24 (v_ecological_ground_truth: 13 discovery studies) separates tier2 formal algorithmic breakthroughs (AlphaTensor, FunSearch, AlphaEvolve +23% kernel / +0.7% Borg) from 0 verified autonomous tier4_paradigm_new_theory discoveries as of Dec 2026."
   affected_field_ids:
     - field/computer-science
     - field/mathematics
     - field/physics-astronomy
+  source_ids:
+    - src-discovery-starace-2025-paperbench
+    - src-paper-google-deepmind-alphatensor
+    - src-gh-card-gh-google-deepmind-funsearch
+    - src-discovery-novikov-2025-alphaevolve
   tracking_indicators:
-    - "Verified AI-invented novel peer-reviewed architectures or math theorems"
+    - "Verified AI-invented novel peer-reviewed architectures or math theorems (tier4_paradigm_new_theory count: 0 baseline)"
     - "ARC-AGI-2 private compute-normalized efficiency"
     - "RE-Bench & RSI-Bench open-ended discovery scores"
   current_severity_1_5: 5
@@ -108,16 +113,28 @@
   order: 7
   name: "Physical, Wet-Lab, and Experimental Feedback Latency (Moravec 2.0)"
   ring: "1-2"
-  mechanism: "Biology, chemistry, materials synthesis, clinical trials, and semiconductor fabrication are governed by irreducible physical clock speeds, biological incubation times, and physical instrumentation that GPU compute alone cannot compress."
+  mechanism: "Biology, chemistry, materials synthesis, clinical trials, and semiconductor fabrication are governed by irreducible physical clock speeds, biological incubation times, and physical instrumentation that GPU compute alone cannot compress. P4.24 (v_ecological_ground_truth) documents the screening-vs-physical wall: GNoME's 2.2M DFT predictions faced novelty critique (Cheetham & Seshadri 2024) and A-Lab yielded 0/43 independently confirmed novel materials (Leeman et al. 2024), while AI-native drugs achieved 80-90% Phase I safety but ~40% historical-parity Phase II efficacy (Jayatunga et al. 2024) — contrasting with tier3 validated artifacts (AlphaFold 2 CASP14, Halicin 8/23, MRSA GNN, AlphaProteo, Rentosertib Phase 2a +98.4 mL FVC vs -20.3 mL placebo still awaiting Phase 3)."
   affected_field_ids:
     - field/biochemistry-molecular-biology
     - field/chemistry
     - field/materials-science
     - field/medicine
     - field/pharmacology-toxicology
+  source_ids:
+    - src-paper-google-deepmind-gnome-for-crystal-discovery
+    - src-discovery-cheetham-2024-gnome-critique
+    - src-discovery-leeman-2024-alab-critique
+    - src-paper-google-deepmind-alphafold-3
+    - src-discovery-jumper-2021-alphafold2
+    - src-discovery-jayatunga-2024-ai-drug
+    - src-discovery-stokes-2020-halicin
+    - src-discovery-wong-2024-mrsa
+    - src-lab-blog-google-deepmind-alphaproteo
+    - src-discovery-xu-2025-rentosertib-p2a
   tracking_indicators:
     - "Novel FDA NME approval counts and clinical trial durations"
-    - "Closed-loop autonomous robotic wet-lab throughput and synthesis yield"
+    - "Closed-loop autonomous robotic wet-lab throughput and synthesis yield (A-Lab 0/43 re-audit baseline)"
+    - "AI-discovered drug Phase II clinical transition rate (~40% historical-parity baseline)"
   current_severity_1_5: 4
   bull_falsification_trigger: "In-silico biological/materials simulators reach clinical-predictive fidelity that halves real-world FDA drug and material commercialization timelines."
   bear_confirmation_trigger: "Computational candidate generation explodes while clinical trial failure rates and physical synthesis timelines remain statistically unchanged."
@@ -238,15 +255,26 @@
   order: 10
   name: "Legal Liability, Malpractice, Regulatory Clearance, and Insurability"
   ring: "2-3"
-  mechanism: "Even 99%-accurate autonomous agents stall in medicine, finance, law, aviation, and enterprise operations until tort liability, malpractice underwriting, cyber-insurance, and regulatory clearances establish who bears tail-risk failures."
+  mechanism: "Even 99%-accurate autonomous agents stall in medicine, finance, law, aviation, and enterprise operations until tort liability, malpractice underwriting, cyber-insurance, and regulatory clearances establish who bears tail-risk failures. P4.24 (v_ecological_ground_truth) grounds this barrier empirically: raw LLMs hallucinate 69%-88% on federal case law (Dahl et al. 2024) and proprietary commercial legal-RAG tools (Lexis+ AI, Westlaw AI, Ask Practical Law AI) still hallucinate 17%-33% (Magesh et al. 2025); in medicine, autonomous LLMs underperformed physicians across 2,400 real MIMIC-IV EHR cases (Hager et al. 2024) and physician+AI diagnostic RCTs showed null uplift (+2pp, P=0.60, Goh et al. 2024) even though MASAI achieved -44.2% mammography workload under mandatory human oversight."
   affected_field_ids:
     - field/law-governance
     - field/medicine
     - field/economics-finance
     - field/computer-use-workflows
+  source_ids:
+    - src-rct-dahl-2024-legal-hallucinations
+    - src-rct-magesh-2025-legal-rag
+    - src-rct-choi-2024-lawyering
+    - src-rct-schwarcz-2026-ai-legal-reasoning
+    - src-rct-goh-2024-jama-diagnosis
+    - src-rct-goh-2025-natmed-management
+    - src-rct-hager-2024-natmed-ehr
+    - src-rct-agarwal-2023-radiology-nber
+    - src-rct-hernstrom-2025-masai-ldh
   tracking_indicators:
     - "Commercial insurance underwriting terms for autonomous AI agents"
     - "FDA/SEC/bar regulatory clearances for unsupervised autonomous operation"
+    - "Commercial legal-RAG citation hallucination rate (17%-33% Magesh et al. baseline)"
   current_severity_1_5: 4
   bull_falsification_trigger: "Major insurers and regulators establish standardized autonomous-agent liability markets enabling rapid unsupervised enterprise adoption by 2029."
   bear_confirmation_trigger: "Liability exclusions and mandatory human-in-the-loop legal mandates prevent headcount-replacing autonomy across regulated industries for >10 years."

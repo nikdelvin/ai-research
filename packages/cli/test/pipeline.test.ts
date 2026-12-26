@@ -128,7 +128,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(existsSync(dbResult.dbPath)).toBe(true)
       expect(existsSync(dbResult.croissantPath)).toBe(true)
       expect(dbResult.ftsIndexedRows).toBeGreaterThanOrEqual(200)
-      expect(dbResult.viewsWritten.length).toBe(45)
+      expect(dbResult.viewsWritten.length).toBe(46)
       expect(existsSync(join(tmpDist, 'views', 'v_geopolitical_export_controls.json'))).toBe(true)
       expect(existsSync(join(tmpDist, 'views', 'v_supply_chain_disasters.json'))).toBe(true)
       expect(existsSync(join(tmpDist, 'views', 'v_spof_blast_radius.json'))).toBe(true)
@@ -140,6 +140,30 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(existsSync(join(tmpDist, 'views', 'v_macro_debt_reconsolidation.json'))).toBe(true)
       expect(existsSync(join(tmpDist, 'views', 'v_historical_bubble_cliometrics.json'))).toBe(true)
       expect(existsSync(join(tmpDist, 'views', 'v_automation_demand_signals.json'))).toBe(true)
+      expect(existsSync(join(tmpDist, 'views', 'v_ecological_ground_truth.json'))).toBe(true)
+
+      const ecoRows = JSON.parse(readFileSync(join(tmpDist, 'views', 'v_ecological_ground_truth.json'), 'utf-8')) as {
+        study_id: string
+        domain_pillar: string | null
+        control_baseline: string | null
+        measured_effect_pct: number | null
+        perception_reality_gap_pp: number | null
+        novelty_tier: string | null
+      }[]
+      expect(ecoRows.length).toBeGreaterThanOrEqual(34)
+      const ecoPillars = new Set(ecoRows.map((r) => r.domain_pillar))
+      expect(ecoPillars.has('developer_software')).toBe(true)
+      expect(ecoPillars.has('clinical_medicine')).toBe(true)
+      expect(ecoPillars.has('legal_governance')).toBe(true)
+      expect(ecoPillars.has('enterprise_knowledge_work')).toBe(true)
+      expect(ecoPillars.has('scientific_discovery')).toBe(true)
+      expect(
+        ecoRows.every((r) => !(r.control_baseline === 'observational_no_control' && r.measured_effect_pct !== null))
+      ).toBe(true)
+      expect(ecoRows.filter((r) => r.novelty_tier === 'tier4_paradigm_new_theory').length).toBe(0)
+      const metrEarly = ecoRows.find((r) => r.study_id === 'study-metr-early-2025-oss-dev-rct')
+      expect(metrEarly?.domain_pillar).toBe('developer_software')
+      expect(metrEarly?.perception_reality_gap_pp).toBe(38.8)
 
       const demandRows = JSON.parse(
         readFileSync(join(tmpDist, 'views', 'v_automation_demand_signals.json'), 'utf-8')
@@ -4239,6 +4263,171 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(
         rep.errors.some(
           (e) => e.location.includes('test-p422-bad-completed') && e.message.includes('non-null linked_long_wave_id')
+        )
+      ).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  })
+
+  test('Pass 4ac enforces ecological ground-truth CI pairing/ordering, controlled-effect exclusivity, novelty completeness, non-legacy metadata, and chronology', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-pass4ac-p424-'))
+    try {
+      copyRepoToTmp(tmp)
+      const rctPath = join(tmp, 'data', 'observations', 'real-world-rcts.jsonl')
+      const orig = readFileSync(rctPath, 'utf-8').trimEnd()
+      const base = {
+        field_id: 'field/software-engineering',
+        sample_size_n: 50,
+        perceived_effect_pct: null,
+        source_id: 'src-metr-oss-dev-rct-early-2025',
+        caveats: 'Synthetic negative validator test.'
+      }
+      const badRows = [
+        {
+          ...base,
+          study_id: 'study-test-unpaired-ci',
+          title: 'Unpaired CI',
+          study_type: 'rct_productivity',
+          measured_effect_pct: 10,
+          ci_low: 5,
+          ci_high: null,
+          published_at: '2025-01-01',
+          study_design: 'rct_lab_controlled',
+          domain_pillar: 'developer_software',
+          novelty_tier: 'not_applicable',
+          control_baseline: 'human_standard_tools',
+          outcome_metric: 'speed',
+          tool_or_model_evaluated: 'test',
+          physical_or_clinical_verified: 'not_applicable',
+          evidence_tier: 'E1_DISCLOSED_EXACT'
+        },
+        {
+          ...base,
+          study_id: 'study-test-inverted-ci',
+          title: 'Inverted CI',
+          study_type: 'rct_productivity',
+          measured_effect_pct: 10,
+          ci_low: 15,
+          ci_high: 5,
+          published_at: '2025-01-01',
+          study_design: 'rct_lab_controlled',
+          domain_pillar: 'developer_software',
+          novelty_tier: 'not_applicable',
+          control_baseline: 'human_standard_tools',
+          outcome_metric: 'speed',
+          tool_or_model_evaluated: 'test',
+          physical_or_clinical_verified: 'not_applicable',
+          evidence_tier: 'E1_DISCLOSED_EXACT'
+        },
+        {
+          ...base,
+          study_id: 'study-test-obs-effect',
+          title: 'Observational With Effect',
+          study_type: 'legal_study',
+          measured_effect_pct: 17.5,
+          ci_low: null,
+          ci_high: null,
+          published_at: '2025-01-01',
+          study_design: 'observational_enterprise_audit',
+          domain_pillar: 'legal_governance',
+          novelty_tier: 'not_applicable',
+          control_baseline: 'observational_no_control',
+          outcome_metric: 'hallucination rate',
+          tool_or_model_evaluated: 'test-rag',
+          physical_or_clinical_verified: 'not_applicable',
+          evidence_tier: 'E1_DISCLOSED_EXACT'
+        },
+        {
+          ...base,
+          study_id: 'study-test-disc-missing-tier',
+          title: 'Discovery Missing Novelty',
+          study_type: 'verified_scientific_discovery',
+          measured_effect_pct: null,
+          ci_low: null,
+          ci_high: null,
+          published_at: '2025-01-01',
+          study_design: 'scientific_discovery_experimental',
+          domain_pillar: 'scientific_discovery',
+          novelty_tier: 'not_applicable',
+          control_baseline: 'prior_sota_algorithm',
+          outcome_metric: 'assay',
+          tool_or_model_evaluated: 'test-bio',
+          physical_or_clinical_verified: 'not_applicable',
+          evidence_tier: 'E1_DISCLOSED_EXACT'
+        },
+        {
+          ...base,
+          study_id: 'study-test-nondisc-with-tier',
+          title: 'Non Discovery With Novelty',
+          study_type: 'enterprise_deployment',
+          measured_effect_pct: 12,
+          ci_low: 5,
+          ci_high: 20,
+          published_at: '2025-01-01',
+          study_design: 'rct_field_experiment',
+          domain_pillar: 'enterprise_knowledge_work',
+          novelty_tier: 'tier3_wetlab_or_clinical_validated_artifact',
+          control_baseline: 'human_standard_tools',
+          outcome_metric: 'throughput',
+          tool_or_model_evaluated: 'test-llm',
+          physical_or_clinical_verified: 'not_applicable',
+          evidence_tier: 'E1_DISCLOSED_EXACT'
+        },
+        {
+          ...base,
+          study_id: 'study-test-missing-meta-and-old',
+          title: 'Missing Metadata And Pre 2017',
+          study_type: 'rct_productivity',
+          measured_effect_pct: null,
+          ci_low: null,
+          ci_high: null,
+          published_at: '2016-12-31'
+        }
+      ]
+      writeFileSync(rctPath, `${orig}\n${badRows.map((r) => JSON.stringify(r)).join('\n')}\n`)
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(
+        rep.errors.some(
+          (e) => e.location.includes('study-test-unpaired-ci') && e.message.includes('unpaired confidence')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) => e.location.includes('study-test-inverted-ci') && e.message.includes('inverted confidence')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) => e.location.includes('study-test-obs-effect') && e.message.includes('observational_no_control')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) => e.location.includes('study-test-disc-missing-tier') && e.message.includes('non-null novelty_tier')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.location.includes('study-test-disc-missing-tier') &&
+            e.message.includes('non-null physical_or_clinical_verified')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) => e.location.includes('study-test-nondisc-with-tier') && e.message.includes('must set novelty_tier')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) => e.location.includes('study-test-missing-meta-and-old') && e.message.includes('outcome_metric')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) => e.location.includes('study-test-missing-meta-and-old') && e.message.includes('2017-01-01')
         )
       ).toBe(true)
     } finally {

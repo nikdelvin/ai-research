@@ -346,7 +346,18 @@ export const DATASET_MANIFEST: readonly DatasetEntrySpec[] = [
       { field: 'field_id', targetTable: 'fields' },
       { field: 'source_id', targetTable: 'sources' }
     ],
-    searchFields: { title: 'title', body: ['study_type', 'caveats'] }
+    searchFields: {
+      title: 'title',
+      body: [
+        'study_type',
+        'domain_pillar',
+        'study_design',
+        'novelty_tier',
+        'outcome_metric',
+        'tool_or_model_evaluated',
+        'caveats'
+      ]
+    }
   },
   // Ring 1B — Corpora & Scholarly Supply
   {

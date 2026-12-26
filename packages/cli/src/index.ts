@@ -19,6 +19,7 @@ import { DATASET_MANIFEST } from '@ai-research/schema'
 import { analyzeAutomationDemand } from './automation-demand.ts'
 import { analyzeHistoricalBubbles } from './bubble-cliometrics.ts'
 import { buildDatabase } from './db-builder.ts'
+import { analyzeEcologicalValidity } from './ecological-validity.ts'
 import { analyzeMacroDebt } from './macro-debt-analysis.ts'
 import { buildModelCoverageInventory, writeModelInventoryArtifacts } from './model-inventory.ts'
 import { exportParquet } from './parquet-exporter.ts'
@@ -82,6 +83,7 @@ Usage:
   bun run macro-audit [--json]                                  Run Ring 2 P4.21 GPU depreciation, reconsolidated leverage & credit audit
   bun run analyze:bubbles [--json]                              Run Ring 2 P4.22 historical tech-bubble cliometrics (1840-2026)
   bun run analyze:demand [--json]                               Run Ring 2 P4.23 automation-demand paradox & 3 equilibria suite
+  bun run analyze:rcts [--json]                                 Run Ring 4 P4.24 ecological validity RCT & scientific discovery matrix
   bun run inventory:models [--json] [--write] [--html <path>]   Generate 5-state epistemic 1,199-model coverage inventory & gap audit
   bun run inventory:ring1b [--json] [--write] [--html <path>]   Generate 5-domain Ring 1B epistemic coverage inventory & HTML explorer
   bun run runner:status [--json]                                Show Autonomous Phase Runner (Phases 4-8) state & remaining steps
@@ -799,6 +801,75 @@ const main = async (): Promise<void> => {
     console.log('Alignment Counts:', JSON.stringify(report.scorecard.alignmentCounts))
     console.log(
       `Kaleckian ΔC (ΔMPC=0.50): -3pp=$${p.deltaCAtMinus3PpAnd05MpcUsdB}B | -5pp=$${p.deltaCAtMinus5PpAnd05MpcUsdB}B (${p.ratioMinus5PpDeltaCToHurdleLow}x low hurdle) | -10pp=$${p.deltaCAtMinus10PpAnd05MpcUsdB}B`
+    )
+    return
+  }
+
+  if (command === 'analyze:rcts') {
+    const jsonFlag = args.includes('--json')
+    const report = analyzeEcologicalValidity(dbPath)
+    if (jsonFlag) {
+      console.log(JSON.stringify(report, null, 2))
+      return
+    }
+    const t = report.totals
+    const dm = report.discoveryNoveltyMatrix
+    console.log('=== Ring 4 P4.24 Ecological Ground-Truth Registry & Discovery Novelty Matrix ===')
+    console.log(`POLICY: ${report.antiPoolingPolicy}`)
+    console.log(
+      `Totals: ${t.totalStudies} studies (${t.controlledEffectCount} controlled / ${t.observationalOrDiscreteCount} obs-or-discrete / ${t.discoveryCount} discoveries / tier4=${t.tier4AutonomousCount}) | Unique Sources: ${t.shaVerifiedSourceCount} SHA-verified + ${t.nullShaSourceCount} null-SHA`
+    )
+    console.table(
+      report.stratifiedByPillar.map((p) => ({
+        pillar: p.domainPillar,
+        n: p.totalStudies,
+        controlled: p.controlledEffectCount,
+        obs_disc: p.observationalOrDiscreteCount,
+        median_pct: p.medianControlledEffectPct ?? 'n/a',
+        range_pct:
+          p.minControlledEffectPct !== null && p.maxControlledEffectPct !== null
+            ? `[${p.minControlledEffectPct}, ${p.maxControlledEffectPct}]`
+            : 'n/a',
+        ci_cross_0: `${p.nullOrCrossesZeroCount}/${p.ciReportedCount}`,
+        neg_cnt: p.negativeControlledEffectCount
+      }))
+    )
+    if (report.perceptionRealityLedger.length > 0) {
+      console.log('--- Perception-vs-Reality Gap Ledger ---')
+      console.table(
+        report.perceptionRealityLedger.map((r) => ({
+          study_id: r.studyId,
+          pillar: r.domainPillar,
+          n: r.sampleSizeN ?? 'n/a',
+          measured_pct: r.measuredEffectPct,
+          perceived_pct: r.perceivedEffectPct,
+          gap_pp: r.perceptionRealityGapPp
+        }))
+      )
+    }
+    console.log(
+      `--- 5-Tier Scientific Discovery Novelty Matrix (total=${dm.totalDiscoveryStudies}, tier4=${dm.tier4AutonomousCount}, disputed=${dm.disputedOrPartialIds.length}) ---`
+    )
+    console.table(
+      dm.tiers.map((tier) => ({
+        novelty_tier: tier.noveltyTier,
+        total: tier.total,
+        ver_indep: tier.byVerification.verified_independent ?? 0,
+        ver_author: tier.byVerification.verified_author_lab ?? 0,
+        in_silico: tier.byVerification.in_silico_only ?? 0,
+        disputed: tier.byVerification.disputed_or_partial ?? 0
+      }))
+    )
+    console.log('--- Benchmark-vs-Ecological Validity Chasm ---')
+    console.table(
+      report.benchmarkVsEcologicalChasm.map((b) => ({
+        benchmark: b.benchmarkId,
+        status: b.saturationStatus,
+        max_score: b.maxScore ?? 'n/a',
+        human: b.humanBaseline ?? 'n/a',
+        obs: b.evalObsCount,
+        pillar: b.pairedEcologicalPillar
+      }))
     )
     return
   }

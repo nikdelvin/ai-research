@@ -327,7 +327,59 @@ export const RealWorldImpactStudySchema = z.object({
   ci_high: z.number().nullable().default(null),
   published_at: IsoDateSchema,
   source_id: SlugIdSchema,
-  caveats: z.string().min(1)
+  caveats: z.string().min(1),
+  study_design: z
+    .enum([
+      'rct_lab_controlled',
+      'rct_field_experiment',
+      'prospective_clinical_trial',
+      'quasi_experimental_di_d',
+      'observational_enterprise_audit',
+      'scientific_discovery_benchmark',
+      'scientific_discovery_experimental'
+    ])
+    .nullable()
+    .default(null),
+  domain_pillar: z
+    .enum([
+      'developer_software',
+      'clinical_medicine',
+      'legal_governance',
+      'enterprise_knowledge_work',
+      'scientific_discovery',
+      'cybersecurity',
+      'physical_robotics'
+    ])
+    .nullable()
+    .default(null),
+  novelty_tier: z
+    .enum([
+      'not_applicable',
+      'tier0_literature_reproduction',
+      'tier1_in_silico_screening',
+      'tier2_formal_algorithmic_improvement',
+      'tier3_wetlab_or_clinical_validated_artifact',
+      'tier4_paradigm_new_theory'
+    ])
+    .nullable()
+    .default(null),
+  control_baseline: z
+    .enum([
+      'human_unassisted',
+      'human_standard_tools',
+      'prior_sota_algorithm',
+      'prior_model_generation',
+      'observational_no_control'
+    ])
+    .nullable()
+    .default(null),
+  outcome_metric: z.string().min(1).nullable().default(null),
+  tool_or_model_evaluated: z.string().min(1).nullable().default(null),
+  physical_or_clinical_verified: z
+    .enum(['verified_independent', 'verified_author_lab', 'in_silico_only', 'disputed_or_partial', 'not_applicable'])
+    .nullable()
+    .default(null),
+  evidence_tier: EvidenceTierSchema.nullable().default(null)
 })
 
 export const PrimarySourceSchema = z
@@ -394,5 +446,6 @@ export type PricingPerformancePointInput = z.input<typeof PricingPerformancePoin
 export type TrainingComputeRecord = z.infer<typeof TrainingComputeRecordSchema>
 export type CompositeIndexPoint = z.infer<typeof CompositeIndexPointSchema>
 export type RealWorldImpactStudy = z.infer<typeof RealWorldImpactStudySchema>
+export type RealWorldImpactStudyInput = z.input<typeof RealWorldImpactStudySchema>
 export type PrimarySource = z.infer<typeof PrimarySourceSchema>
 export type MilestoneEvent = z.infer<typeof MilestoneEventSchema>

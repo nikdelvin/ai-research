@@ -2857,6 +2857,82 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
       SELECT * FROM signals
       ORDER BY panel_dimension ASC, indicator_id ASC
     `
+  },
+  {
+    name: 'v_ecological_ground_truth',
+    sql: `
+      CREATE VIEW v_ecological_ground_truth AS
+      SELECT
+        r.study_id,
+        r.title,
+        r.study_type,
+        COALESCE(
+          r.domain_pillar,
+          CASE WHEN r.study_id LIKE 'study-metr-%' THEN 'developer_software' ELSE NULL END
+        ) AS domain_pillar,
+        COALESCE(
+          r.study_design,
+          CASE
+            WHEN r.study_id = 'study-metr-nov-2026-fixed-research-task-pilot' THEN 'rct_lab_controlled'
+            WHEN r.study_id LIKE 'study-metr-%' THEN 'rct_field_experiment'
+            ELSE NULL
+          END
+        ) AS study_design,
+        COALESCE(
+          r.novelty_tier,
+          CASE WHEN r.study_id LIKE 'study-metr-%' THEN 'not_applicable' ELSE NULL END
+        ) AS novelty_tier,
+        COALESCE(
+          r.control_baseline,
+          CASE
+            WHEN r.study_id = 'study-metr-nov-2026-fixed-research-task-pilot' THEN 'prior_model_generation'
+            WHEN r.study_id LIKE 'study-metr-%' THEN 'human_standard_tools'
+            ELSE NULL
+          END
+        ) AS control_baseline,
+        COALESCE(
+          r.physical_or_clinical_verified,
+          CASE WHEN r.study_id LIKE 'study-metr-%' THEN 'not_applicable' ELSE NULL END
+        ) AS physical_or_clinical_verified,
+        r.outcome_metric,
+        r.tool_or_model_evaluated,
+        COALESCE(
+          r.evidence_tier,
+          CASE WHEN r.study_id LIKE 'study-metr-%' THEN 'E1_DISCLOSED_EXACT' ELSE NULL END
+        ) AS evidence_tier,
+        r.field_id,
+        f.name AS field_name,
+        f.formalization_score_1_5,
+        f.rlvr_verifiability_score_1_5,
+        f.wet_lab_physical_dependency_1_5,
+        r.sample_size_n,
+        r.measured_effect_pct,
+        r.perceived_effect_pct,
+        CASE
+          WHEN r.perceived_effect_pct IS NOT NULL AND r.measured_effect_pct IS NOT NULL
+          THEN ROUND(r.perceived_effect_pct - r.measured_effect_pct, 2)
+          ELSE NULL
+        END AS perception_reality_gap_pp,
+        r.ci_low,
+        r.ci_high,
+        CASE
+          WHEN r.ci_low IS NOT NULL AND r.ci_high IS NOT NULL
+          THEN CASE WHEN r.ci_low <= 0 AND r.ci_high >= 0 THEN 1 ELSE 0 END
+          ELSE NULL
+        END AS ci_crosses_zero,
+        r.published_at,
+        r.source_id,
+        s.source_kind,
+        s.authors_or_org,
+        s.canonical_url,
+        s.storage_mode,
+        s.content_sha256,
+        r.caveats
+      FROM real_world_rcts r
+      JOIN fields f ON f.id = r.field_id
+      JOIN sources s ON s.source_id = r.source_id
+      ORDER BY domain_pillar ASC, r.published_at DESC, r.study_id ASC
+    `
   }
 ]
 

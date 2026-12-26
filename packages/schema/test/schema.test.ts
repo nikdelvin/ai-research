@@ -26,6 +26,7 @@ import {
   PricingPerformancePointSchema,
   PrimarySourceSchema,
   ProgressBlockerSchema,
+  RealWorldImpactStudySchema,
   RegimeHypothesisSchema,
   RoboticsDeploymentSeriesSchema,
   RobotPlatformSchema,
@@ -2376,6 +2377,147 @@ describe('@ai-research/schema governance and policy invariants', () => {
     ])
     expect(hbSpec?.searchFields?.body).toContain('financing_regime')
     expect(hbSpec?.searchFields?.body).toContain('asset_survival_class')
+    expect(DATASET_MANIFEST.length).toBe(55)
+  })
+
+  test('RealWorldImpactStudySchema supports legacy 12-field METR rows and additive 20-field ecological rows', () => {
+    const legacy = RealWorldImpactStudySchema.parse({
+      study_id: 'study-metr-early-2025-oss-dev-rct',
+      title: 'METR Early-2025 OSS Dev RCT',
+      study_type: 'rct_productivity',
+      field_id: 'field/software-engineering',
+      sample_size_n: 246,
+      measured_effect_pct: -18.8,
+      perceived_effect_pct: 20,
+      ci_low: -39,
+      ci_high: -1.6,
+      published_at: '2025-07-10',
+      source_id: 'src-metr-oss-dev-rct-early-2025',
+      caveats: 'Legacy 12-field METR row.'
+    })
+    expect(legacy.study_design).toBeNull()
+    expect(legacy.domain_pillar).toBeNull()
+    expect(legacy.novelty_tier).toBeNull()
+    expect(legacy.control_baseline).toBeNull()
+    expect(legacy.outcome_metric).toBeNull()
+    expect(legacy.tool_or_model_evaluated).toBeNull()
+    expect(legacy.physical_or_clinical_verified).toBeNull()
+    expect(legacy.evidence_tier).toBeNull()
+
+    const types = [
+      'rct_productivity',
+      'clinical_trial',
+      'legal_study',
+      'verified_scientific_discovery',
+      'enterprise_deployment'
+    ] as const
+    for (const studyType of types) {
+      const full = RealWorldImpactStudySchema.safeParse({
+        study_id: `study-test-${studyType}`,
+        title: `Test ${studyType}`,
+        study_type: studyType,
+        field_id: 'field/computer-science',
+        sample_size_n: 100,
+        measured_effect_pct: studyType === 'verified_scientific_discovery' ? null : 12.5,
+        perceived_effect_pct: null,
+        ci_low: null,
+        ci_high: null,
+        published_at: '2025-05-01',
+        source_id: 'src-metr-oss-dev-rct-early-2025',
+        caveats: 'Full 20-field row test.',
+        study_design:
+          studyType === 'verified_scientific_discovery' ? 'scientific_discovery_experimental' : 'rct_field_experiment',
+        domain_pillar:
+          studyType === 'clinical_trial'
+            ? 'clinical_medicine'
+            : studyType === 'legal_study'
+              ? 'legal_governance'
+              : studyType === 'verified_scientific_discovery'
+                ? 'scientific_discovery'
+                : studyType === 'enterprise_deployment'
+                  ? 'enterprise_knowledge_work'
+                  : 'developer_software',
+        novelty_tier:
+          studyType === 'verified_scientific_discovery'
+            ? 'tier3_wetlab_or_clinical_validated_artifact'
+            : 'not_applicable',
+        control_baseline:
+          studyType === 'verified_scientific_discovery' ? 'prior_sota_algorithm' : 'human_standard_tools',
+        outcome_metric: 'test metric',
+        tool_or_model_evaluated: 'test model',
+        physical_or_clinical_verified:
+          studyType === 'verified_scientific_discovery' ? 'verified_independent' : 'not_applicable',
+        evidence_tier: 'E1_DISCLOSED_EXACT'
+      })
+      expect(full.success).toBe(true)
+    }
+
+    const badPillar = RealWorldImpactStudySchema.safeParse({
+      study_id: 'study-bad-pillar',
+      title: 'Bad Pillar',
+      study_type: 'rct_productivity',
+      field_id: 'field/software-engineering',
+      published_at: '2025-01-01',
+      source_id: 'src-metr-oss-dev-rct-early-2025',
+      caveats: 'Invalid enum test.',
+      domain_pillar: 'astrology'
+    })
+    expect(badPillar.success).toBe(false)
+
+    const badNovelty = RealWorldImpactStudySchema.safeParse({
+      study_id: 'study-bad-novelty',
+      title: 'Bad Novelty',
+      study_type: 'verified_scientific_discovery',
+      field_id: 'field/chemistry',
+      published_at: '2025-01-01',
+      source_id: 'src-metr-oss-dev-rct-early-2025',
+      caveats: 'Invalid novelty test.',
+      novelty_tier: 'tier5_magic_agi'
+    })
+    expect(badNovelty.success).toBe(false)
+
+    const badVerified = RealWorldImpactStudySchema.safeParse({
+      study_id: 'study-bad-verified',
+      title: 'Bad Verified',
+      study_type: 'verified_scientific_discovery',
+      field_id: 'field/chemistry',
+      published_at: '2025-01-01',
+      source_id: 'src-metr-oss-dev-rct-early-2025',
+      caveats: 'Invalid verification test.',
+      physical_or_clinical_verified: 'twitter_confirmed'
+    })
+    expect(badVerified.success).toBe(false)
+
+    const badDesign = RealWorldImpactStudySchema.safeParse({
+      study_id: 'study-bad-design',
+      title: 'Bad Design',
+      study_type: 'rct_productivity',
+      field_id: 'field/software-engineering',
+      published_at: '2025-01-01',
+      source_id: 'src-metr-oss-dev-rct-early-2025',
+      caveats: 'Invalid study design.',
+      study_design: 'vibes_survey'
+    })
+    expect(badDesign.success).toBe(false)
+
+    const badControl = RealWorldImpactStudySchema.safeParse({
+      study_id: 'study-bad-control',
+      title: 'Bad Control',
+      study_type: 'rct_productivity',
+      field_id: 'field/software-engineering',
+      published_at: '2025-01-01',
+      source_id: 'src-metr-oss-dev-rct-early-2025',
+      caveats: 'Invalid control baseline.',
+      control_baseline: 'crystal_ball'
+    })
+    expect(badControl.success).toBe(false)
+
+    const rctSpec = DATASET_MANIFEST.find((m) => m.table === 'real_world_rcts')
+    expect(rctSpec?.searchFields?.body).toContain('domain_pillar')
+    expect(rctSpec?.searchFields?.body).toContain('study_design')
+    expect(rctSpec?.searchFields?.body).toContain('novelty_tier')
+    expect(rctSpec?.searchFields?.body).toContain('outcome_metric')
+    expect(rctSpec?.searchFields?.body).toContain('tool_or_model_evaluated')
     expect(DATASET_MANIFEST.length).toBe(55)
   })
 

@@ -3,7 +3,7 @@ import type {
   EntityAlias,
   EvalObservation,
   PrimarySource,
-  RealWorldImpactStudy
+  RealWorldImpactStudyInput
 } from '@ai-research/schema'
 import { parseCsvObjects } from '../csv.ts'
 import { sanitizeSlug, sha256Hex } from '../http-cache.ts'
@@ -773,7 +773,7 @@ export const createMetrAdapter = (options: MetrAdapterOptions = {}): SyncAdapter
       //   positive (+) = productivity speedup / faster completion; negative (-) = slowdown / longer completion.
       const rctCheck = verifyEarly2025RctCsv(rctCsvRes.text())
 
-      const realWorldRcts: RealWorldImpactStudy[] = [
+      const realWorldRcts: RealWorldImpactStudyInput[] = [
         {
           study_id: sanitizeSlug(`${idPrefix}study-metr-early-2025-oss-dev-rct`, 118),
           title: 'METR Early-2025 Experienced Open-Source Developer Productivity RCT (arXiv:2507.09089)',

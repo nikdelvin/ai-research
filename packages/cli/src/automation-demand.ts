@@ -48,7 +48,7 @@ export interface RctContextRow {
   readonly study_id: string
   readonly title: string
   readonly field_id: string
-  readonly sample_size_n: number
+  readonly sample_size_n: number | null
   readonly measured_effect_pct: number | null
   readonly perceived_effect_pct: number | null
   readonly source_id: string
