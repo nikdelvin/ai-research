@@ -1439,6 +1439,80 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
       JOIN orgs o ON o.id = cf.org_id
       ORDER BY cf.org_id ASC, cf.period_end_date ASC, cf.filing_type ASC
     `
+  },
+  {
+    name: 'v_equity_valuation_cycles',
+    sql: `
+      CREATE VIEW v_equity_valuation_cycles AS
+      SELECT
+        eq.snapshot_id,
+        eq.ticker_or_index,
+        eq.period,
+        eq.as_of_date,
+        eq.shiller_cape,
+        ROUND(PERCENT_RANK() OVER (ORDER BY eq.shiller_cape) * 100.0, 2) AS shiller_cape_pct_rank,
+        eq.shiller_tr_cape,
+        eq.shiller_excess_cape_yield_pct,
+        eq.shiller_real_price,
+        eq.shiller_real_earnings,
+        eq.shiller_gs10_pct,
+        eq.real_10y_yield_pct,
+        eq.hy_credit_spread_bps,
+        eq.ig_credit_spread_bps,
+        eq.baa_10y_spread_bps,
+        eq.index_top10_concentration_pct,
+        eq.index_top10_securities_pct,
+        eq.notes,
+        eq.source_id
+      FROM equity_valuations eq
+      WHERE eq.entity_scope = 'market_index'
+        AND eq.ticker_or_index = 'SP500'
+      ORDER BY eq.period ASC
+    `
+  },
+  {
+    name: 'v_investor_patience_thermometer',
+    sql: `
+      CREATE VIEW v_investor_patience_thermometer AS
+      SELECT
+        eq.snapshot_id,
+        eq.org_id,
+        o.name AS org_name,
+        eq.ticker_or_index,
+        eq.period,
+        eq.fiscal_period,
+        eq.as_of_date,
+        eq.earnings_release_date,
+        eq.sec_accession_number,
+        eq.market_cap_or_valuation_usd_b,
+        eq.enterprise_value_usd_b,
+        eq.ttm_revenue_usd_b,
+        eq.ttm_ebitda_usd_b,
+        eq.ttm_net_income_usd_b,
+        eq.trailing_pe,
+        eq.forward_pe,
+        eq.ev_to_ebitda,
+        eq.price_to_sales_or_arr,
+        eq.share_buybacks_usd_b,
+        eq.capex_guidance_direction,
+        eq.post_earnings_reaction_pct,
+        eq.post_earnings_5d_reaction_pct,
+        eq.capex_guidance_notes,
+        cf.period_kind AS cf_period_kind,
+        cf.capex_usd_b,
+        cf.operating_cash_flow_usd_b,
+        cf.free_cash_flow_usd_b,
+        cf.share_repurchases_usd_b,
+        eq.notes,
+        eq.source_id
+      FROM equity_valuations eq
+      JOIN orgs o ON o.id = eq.org_id
+      LEFT JOIN corporate_financials cf
+        ON cf.org_id = eq.org_id
+       AND cf.fiscal_period = eq.fiscal_period
+      WHERE eq.entity_scope = 'public_company'
+      ORDER BY eq.ticker_or_index ASC, eq.period ASC
+    `
   }
 ]
 

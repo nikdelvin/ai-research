@@ -36,7 +36,11 @@ export const DEFAULT_PROVIDER_LIMITS: Readonly<Record<string, ProviderRateLimit>
   'gemini-api': { minIntervalMs: 1000, maxConcurrent: 1 },
   'openrouter-llm': { minIntervalMs: 1000, maxConcurrent: 1 },
   'epoch-datacenters': { minIntervalMs: 250, maxConcurrent: 2 },
-  'epoch-chipsales': { minIntervalMs: 250, maxConcurrent: 2 }
+  'epoch-chipsales': { minIntervalMs: 250, maxConcurrent: 2 },
+  'shiller-cape': { minIntervalMs: 300, maxConcurrent: 1 },
+  'fred-bls': { minIntervalMs: 250, maxConcurrent: 2 },
+  'yahoo-finance': { minIntervalMs: 300, maxConcurrent: 2 },
+  'ssga-spy': { minIntervalMs: 300, maxConcurrent: 1 }
 }
 
 const createAbortError = (signal: AbortSignal): Error => {

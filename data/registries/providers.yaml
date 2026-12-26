@@ -455,7 +455,7 @@
   endpoint_or_url: "https://fred.stlouisfed.org"
   canonical_targets: ["macro_labor_series", "equity_valuations"]
   refresh_cadence: quarterly
-  caveats: "ICT CapEx % GDP, labor share of GDP, white-collar wages, entry-level hiring, real 10Y yields (DFII10), and HY credit spreads (BAMLH0A0HYM2)."
+  caveats: "ICT CapEx % GDP, labor share of GDP, white-collar wages, entry-level hiring, real 10Y yields (DFII10, 2003–Present), and credit spreads. Note: ICE BofA OAS series (BAMLH0A0HYM2 HY, BAMLC0A0CM IG) via public fredgraph.csv are capped to a rolling 3-year window even with earlier cosd; Moody's BAA10Y (1986–Present) supplies the 41-year long-horizon spread baseline. Spreads (%) are converted ×100 to bps in equity_valuations."
 
 - id: shiller-cape
   name: "Robert Shiller U.S. Stock Markets and CAPE Dataset (1881-Present)"
@@ -467,7 +467,7 @@
   endpoint_or_url: "https://shillerdata.com"
   canonical_targets: ["equity_valuations"]
   refresh_cadence: monthly
-  caveats: "145+ years of monthly/annual S&P 500 real prices, earnings, dividends, long rates, and CAPE ratios for cross-century valuation cycle comparisons."
+  caveats: "145+ years of monthly S&P 500 real prices, earnings, GS10, CAPE, TR CAPE, and Excess CAPE Yield (1881–2026). Always follow the dynamically versioned GoDaddy blob UUID link on shillerdata.com (legacy bare ie_data.xls stops at 2024.09). Pure-TS OLE2/BIFF8 parser rounds YYYY.MM dates safely (.10=Oct), reads formula cached float64 results, uses col 16 for ECY (not col 18 bond returns), and keeps lagging trailing real earnings null. Paired in equity-cycles with SEC VOO NPORT-P / SSGA SPY (r>=6, issuer-merged vs. security top-10) and Yahoo v8/finance/chart (metadata_only; forward_pe honestly null)."
 
 # Tier A4 — Open Long-Durée Historical, Geopolitical, Demographic, and Metascience Providers (Ring 3)
 - id: jst-macrohistory

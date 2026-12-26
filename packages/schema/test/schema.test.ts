@@ -1474,6 +1474,87 @@ describe('@ai-research/schema governance and policy invariants', () => {
     expect(badFx.success).toBe(false)
   })
 
+  test('EquityMarketSnapshotSchema supports additive P4.13 fields and rejects malformed bounds', () => {
+    const legacy = EquityMarketSnapshotSchema.safeParse({
+      snapshot_id: 'eq-idx-sp500-1999-12',
+      entity_scope: 'market_index',
+      ticker_or_index: 'SP500',
+      period: '1999-12',
+      shiller_cape: 44.2,
+      source_id: 'src-shiller-ie-data'
+    })
+    const extended = EquityMarketSnapshotSchema.safeParse({
+      snapshot_id: 'eq-pub-nvda-2026-q3',
+      entity_scope: 'public_company',
+      org_id: 'nvidia',
+      ticker_or_index: 'NVDA',
+      period: '2026-Q3',
+      as_of_date: '2026-11-19',
+      fiscal_period: 'Q3-FY2027',
+      sec_accession_number: '0001045810-26-000101',
+      market_cap_or_valuation_usd_b: 3500.2,
+      enterprise_value_usd_b: 3480.5,
+      ttm_revenue_usd_b: 290.1,
+      ttm_ebitda_usd_b: 195.4,
+      ttm_net_income_usd_b: 162.8,
+      trailing_pe: 21.5,
+      forward_pe: null,
+      ev_to_ebitda: 17.8,
+      price_to_sales_or_arr: 12.1,
+      shiller_tr_cape: 40.78,
+      shiller_excess_cape_yield_pct: 0.96,
+      shiller_real_price: 6000.1,
+      shiller_real_earnings: 220.4,
+      shiller_gs10_pct: 5.07,
+      index_top10_concentration_pct: 40.56,
+      index_top10_securities_pct: 39.05,
+      ig_credit_spread_bps: 96,
+      baa_10y_spread_bps: 158,
+      earnings_release_date: '2026-11-18',
+      post_earnings_reaction_pct: 2.34,
+      post_earnings_5d_reaction_pct: 4.12,
+      capex_guidance_direction: 'not_applicable',
+      capex_guidance_notes: 'CapEx supplier — excluded from hyperscaler guidance direction.',
+      source_id: 'src-nvidia-10q-q3-fy2027'
+    })
+    const badAcc = EquityMarketSnapshotSchema.safeParse({
+      snapshot_id: 'eq-bad-acc',
+      entity_scope: 'public_company',
+      org_id: 'nvidia',
+      ticker_or_index: 'NVDA',
+      period: '2026-Q3',
+      sec_accession_number: '000104581026000101',
+      source_id: 'src-nvidia-10q-q3-fy2027'
+    })
+    const badIg = EquityMarketSnapshotSchema.safeParse({
+      snapshot_id: 'eq-bad-ig',
+      entity_scope: 'market_index',
+      ticker_or_index: 'SP500',
+      period: '2026-12',
+      ig_credit_spread_bps: -5,
+      source_id: 'src-fred-bamlc0a0cm'
+    })
+    const badConc = EquityMarketSnapshotSchema.safeParse({
+      snapshot_id: 'eq-bad-conc',
+      entity_scope: 'market_index',
+      ticker_or_index: 'SP500',
+      period: '2026-12',
+      index_top10_securities_pct: 105,
+      source_id: 'src-ssga-spy-holdings'
+    })
+    expect(legacy.success).toBe(true)
+    if (legacy.success) {
+      expect(legacy.data.shiller_tr_cape).toBeNull()
+      expect(legacy.data.baa_10y_spread_bps).toBeNull()
+      expect(legacy.data.capex_guidance_notes).toBeNull()
+      expect(legacy.data.capex_guidance_direction).toBe('not_applicable')
+    }
+    expect(extended.success).toBe(true)
+    expect(badAcc.success).toBe(false)
+    expect(badIg.success).toBe(false)
+    expect(badConc.success).toBe(false)
+  })
+
   test('emitJsonSchemas generates valid JSON Schema for every registered dataset table', () => {
     const tmp = mkdtempSync(join(tmpdir(), 'ai-research-schemas-'))
     try {

@@ -253,7 +253,30 @@ export const EquityMarketSnapshotSchema = z.object({
   post_earnings_reaction_pct: z.number().nullable().default(null),
   share_buybacks_usd_b: z.number().nonnegative().nullable().default(null),
   notes: z.string().nullable().default(null),
-  source_id: SlugIdSchema
+  source_id: SlugIdSchema,
+  as_of_date: IsoDateSchema.nullable().default(null),
+  fiscal_period: z.string().min(4).nullable().default(null),
+  sec_accession_number: z
+    .string()
+    .regex(/^\d{10}-\d{2}-\d{6}$/)
+    .nullable()
+    .default(null),
+  shiller_tr_cape: z.number().positive().nullable().default(null),
+  shiller_excess_cape_yield_pct: z.number().nullable().default(null),
+  shiller_real_price: z.number().positive().nullable().default(null),
+  shiller_real_earnings: z.number().nullable().default(null),
+  shiller_gs10_pct: z.number().nullable().default(null),
+  index_top10_securities_pct: z.number().min(0).max(100).nullable().default(null),
+  ig_credit_spread_bps: z.number().nonnegative().nullable().default(null),
+  baa_10y_spread_bps: z.number().nonnegative().nullable().default(null),
+  trailing_pe: z.number().positive().nullable().default(null),
+  enterprise_value_usd_b: z.number().positive().nullable().default(null),
+  ttm_revenue_usd_b: z.number().nonnegative().nullable().default(null),
+  ttm_ebitda_usd_b: z.number().nullable().default(null),
+  ttm_net_income_usd_b: z.number().nullable().default(null),
+  earnings_release_date: IsoDateSchema.nullable().default(null),
+  post_earnings_5d_reaction_pct: z.number().nullable().default(null),
+  capex_guidance_notes: z.string().min(1).nullable().default(null)
 })
 
 export const StructuredFinancingDealSchema = z.object({

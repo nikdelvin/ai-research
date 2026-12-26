@@ -2200,6 +2200,208 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     }
   }
 
+  // Pass 4x: Equity valuations cycle, spread bps, concentration, ADR/split valuation, and CapEx-guidance audit invariants
+  const seenEquityKey = new Map<string, string>()
+  for (let i = 0; i < parsed.equity_valuations.length; i += 1) {
+    const row = parsed.equity_valuations[i]
+    if (!row) continue
+    const snapshotId = String(row.snapshot_id ?? i)
+    const loc = `${loaded.equity_valuations.filePath}#${snapshotId}`
+    const scope = typeof row.entity_scope === 'string' ? row.entity_scope : ''
+    const orgId = typeof row.org_id === 'string' ? row.org_id : null
+    const ticker = typeof row.ticker_or_index === 'string' ? row.ticker_or_index : ''
+    const period = typeof row.period === 'string' ? row.period : ''
+    const cape = typeof row.shiller_cape === 'number' ? row.shiller_cape : null
+    const trCape = typeof row.shiller_tr_cape === 'number' ? row.shiller_tr_cape : null
+    const ecy = typeof row.shiller_excess_cape_yield_pct === 'number' ? row.shiller_excess_cape_yield_pct : null
+    const hyBps = typeof row.hy_credit_spread_bps === 'number' ? row.hy_credit_spread_bps : null
+    const igBps = typeof row.ig_credit_spread_bps === 'number' ? row.ig_credit_spread_bps : null
+    const baaBps = typeof row.baa_10y_spread_bps === 'number' ? row.baa_10y_spread_bps : null
+    const top10Issuer = typeof row.index_top10_concentration_pct === 'number' ? row.index_top10_concentration_pct : null
+    const top10Sec = typeof row.index_top10_securities_pct === 'number' ? row.index_top10_securities_pct : null
+    const mcap = typeof row.market_cap_or_valuation_usd_b === 'number' ? row.market_cap_or_valuation_usd_b : null
+    const ev = typeof row.enterprise_value_usd_b === 'number' ? row.enterprise_value_usd_b : null
+    const reaction1d = typeof row.post_earnings_reaction_pct === 'number' ? row.post_earnings_reaction_pct : null
+    const releaseDate = typeof row.earnings_release_date === 'string' ? row.earnings_release_date : null
+    const capexDir = typeof row.capex_guidance_direction === 'string' ? row.capex_guidance_direction : 'not_applicable'
+    const capexNotes = typeof row.capex_guidance_notes === 'string' ? row.capex_guidance_notes.trim() : ''
+
+    const eqKey = `${scope}|${ticker}|${period}`
+    const prevSnapshot = seenEquityKey.get(eqKey)
+    if (prevSnapshot !== undefined) {
+      errors.push({
+        pass: 'policy',
+        table: 'equity_valuations',
+        location: loc,
+        message: `duplicate equity_valuations tuple (entity_scope="${scope}", ticker_or_index="${ticker}", period="${period}") already emitted by "${prevSnapshot}"`
+      })
+    } else {
+      seenEquityKey.set(eqKey, snapshotId)
+    }
+
+    if (scope === 'public_company') {
+      if (orgId === null) {
+        errors.push({
+          pass: 'policy',
+          table: 'equity_valuations',
+          location: loc,
+          message: 'entity_scope="public_company" requires non-null org_id'
+        })
+      }
+      if (!/^\d{4}-Q[1-4]$/.test(period)) {
+        errors.push({
+          pass: 'policy',
+          table: 'equity_valuations',
+          location: loc,
+          message: `entity_scope="public_company" requires YYYY-Q[1-4] period; got "${period}"`
+        })
+      }
+      if (mcap !== null && (mcap < 1 || mcap > 10_000)) {
+        errors.push({
+          pass: 'policy',
+          table: 'equity_valuations',
+          location: loc,
+          message: `public_company market_cap_or_valuation_usd_b (${mcap}) outside [1, 10000]B sanity guard (check ADR/split factor)`
+        })
+      }
+      if (ev !== null && ev <= 0) {
+        errors.push({
+          pass: 'policy',
+          table: 'equity_valuations',
+          location: loc,
+          message: `enterprise_value_usd_b (${ev}) must be > 0`
+        })
+      }
+    } else if (scope === 'market_index') {
+      if (orgId !== null) {
+        errors.push({
+          pass: 'policy',
+          table: 'equity_valuations',
+          location: loc,
+          message: `entity_scope="market_index" requires org_id=null; got "${orgId}"`
+        })
+      }
+      if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(period)) {
+        errors.push({
+          pass: 'policy',
+          table: 'equity_valuations',
+          location: loc,
+          message: `entity_scope="market_index" requires YYYY-MM period; got "${period}"`
+        })
+      }
+      if (ticker === 'SP500' && period >= '1881-01' && cape === null) {
+        errors.push({
+          pass: 'policy',
+          table: 'equity_valuations',
+          location: loc,
+          message: `SP500 market_index period "${period}" (>= 1881-01) requires non-null shiller_cape`
+        })
+      }
+    }
+
+    if (cape !== null && (cape < 4 || cape > 80)) {
+      errors.push({
+        pass: 'policy',
+        table: 'equity_valuations',
+        location: loc,
+        message: `shiller_cape (${cape}) outside [4, 80] historical bounds`
+      })
+    }
+    if (trCape !== null && cape !== null && trCape < cape * 0.95) {
+      errors.push({
+        pass: 'policy',
+        table: 'equity_valuations',
+        location: loc,
+        message: `shiller_tr_cape (${trCape}) < 0.95 * shiller_cape (${cape}) — possible column swap`
+      })
+    }
+    if (ecy !== null && (ecy < -10 || ecy > 25)) {
+      errors.push({
+        pass: 'policy',
+        table: 'equity_valuations',
+        location: loc,
+        message: `shiller_excess_cape_yield_pct (${ecy}) outside [-10, 25] bounds`
+      })
+    }
+
+    if (hyBps !== null && (hyBps < 100 || hyBps > 3000)) {
+      errors.push({
+        pass: 'policy',
+        table: 'equity_valuations',
+        location: loc,
+        message: `hy_credit_spread_bps (${hyBps}) outside [100, 3000] bps scale guard (check % -> bps conversion)`
+      })
+    }
+    if (igBps !== null && (igBps < 20 || igBps > 1500)) {
+      errors.push({
+        pass: 'policy',
+        table: 'equity_valuations',
+        location: loc,
+        message: `ig_credit_spread_bps (${igBps}) outside [20, 1500] bps scale guard`
+      })
+    }
+    if (igBps !== null && hyBps !== null && igBps > hyBps) {
+      errors.push({
+        pass: 'policy',
+        table: 'equity_valuations',
+        location: loc,
+        message: `ig_credit_spread_bps (${igBps}) exceeds hy_credit_spread_bps (${hyBps})`
+      })
+    }
+    if (baaBps !== null && (baaBps < 50 || baaBps > 1500)) {
+      errors.push({
+        pass: 'policy',
+        table: 'equity_valuations',
+        location: loc,
+        message: `baa_10y_spread_bps (${baaBps}) outside [50, 1500] bps scale guard`
+      })
+    }
+
+    if (top10Issuer !== null && top10Sec !== null && top10Issuer < top10Sec - 0.05) {
+      errors.push({
+        pass: 'policy',
+        table: 'equity_valuations',
+        location: loc,
+        message: `index_top10_concentration_pct (${top10Issuer}) < index_top10_securities_pct (${top10Sec}) beyond 0.05pp tolerance`
+      })
+    }
+
+    if (reaction1d !== null && Math.abs(reaction1d) > 60) {
+      errors.push({
+        pass: 'policy',
+        table: 'equity_valuations',
+        location: loc,
+        message: `post_earnings_reaction_pct (${reaction1d}) exceeds ±60% sanity guard`
+      })
+    }
+    if (releaseDate !== null && releaseDate > '2030-12-31') {
+      errors.push({
+        pass: 'policy',
+        table: 'equity_valuations',
+        location: loc,
+        message: `earnings_release_date (${releaseDate}) exceeds 2030-12-31 sentinel guard`
+      })
+    }
+    if (capexDir !== 'not_applicable') {
+      if (capexNotes.length === 0) {
+        errors.push({
+          pass: 'policy',
+          table: 'equity_valuations',
+          location: loc,
+          message: `capex_guidance_direction="${capexDir}" requires non-null capex_guidance_notes`
+        })
+      }
+      if (releaseDate === null) {
+        errors.push({
+          pass: 'policy',
+          table: 'equity_valuations',
+          location: loc,
+          message: `capex_guidance_direction="${capexDir}" requires non-null earnings_release_date`
+        })
+      }
+    }
+  }
+
   const totalRows = Object.values(counts).reduce((acc, n) => acc + n, 0)
 
   return {

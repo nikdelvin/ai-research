@@ -530,7 +530,11 @@ export const DATASET_MANIFEST: readonly DatasetEntrySpec[] = [
     fks: [
       { field: 'org_id', targetTable: 'orgs', nullable: true },
       { field: 'source_id', targetTable: 'sources' }
-    ]
+    ],
+    searchFields: {
+      title: 'ticker_or_index',
+      body: ['period', 'fiscal_period', 'org_id', 'capex_guidance_direction', 'capex_guidance_notes', 'notes']
+    }
   },
   {
     table: 'structured_financing_deals',

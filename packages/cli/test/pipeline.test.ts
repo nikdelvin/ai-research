@@ -128,7 +128,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(existsSync(dbResult.dbPath)).toBe(true)
       expect(existsSync(dbResult.croissantPath)).toBe(true)
       expect(dbResult.ftsIndexedRows).toBeGreaterThanOrEqual(200)
-      expect(dbResult.viewsWritten.length).toBe(30)
+      expect(dbResult.viewsWritten.length).toBe(32)
       expect(existsSync(join(tmpDist, 'views', 'v_geopolitical_export_controls.json'))).toBe(true)
       expect(existsSync(join(tmpDist, 'views', 'v_supply_chain_disasters.json'))).toBe(true)
       expect(existsSync(join(tmpDist, 'views', 'v_spof_blast_radius.json'))).toBe(true)
@@ -2489,6 +2489,165 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
             e.table === 'corporate_financials' &&
             e.location.includes('cf-p4w-bad-2199') &&
             e.message.includes('2030-12-31 sentinel guard')
+        )
+      ).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  })
+
+  test('Pass 4x enforces equity_valuations uniqueness, scope/period, Shiller bounds, bps scale, top-10, ADR/mcap & guidance', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-pass4x-'))
+    try {
+      copyRepoToTmp(tmp)
+      writeFileSync(
+        join(tmp, 'data', 'macro', 'equity-valuations.jsonl'),
+        `${[
+          JSON.stringify({
+            snapshot_id: 'eq-p4x-ok-idx',
+            entity_scope: 'market_index',
+            org_id: null,
+            ticker_or_index: 'SP500',
+            period: '2026-12',
+            shiller_cape: 38.33,
+            shiller_tr_cape: 40.78,
+            shiller_excess_cape_yield_pct: 0.96,
+            hy_credit_spread_bps: 355,
+            ig_credit_spread_bps: 96,
+            baa_10y_spread_bps: 158,
+            index_top10_concentration_pct: 38.28,
+            index_top10_securities_pct: 36.61,
+            source_id: 'src-nvidia-10k-fy2026'
+          }),
+          JSON.stringify({
+            snapshot_id: 'eq-p4x-bad-dup-idx',
+            entity_scope: 'market_index',
+            org_id: null,
+            ticker_or_index: 'SP500',
+            period: '2026-12',
+            shiller_cape: 38.33,
+            shiller_tr_cape: 30.0,
+            hy_credit_spread_bps: 3.55,
+            ig_credit_spread_bps: 96,
+            baa_10y_spread_bps: 1.58,
+            index_top10_concentration_pct: 36.0,
+            index_top10_securities_pct: 39.0,
+            source_id: 'src-nvidia-10k-fy2026'
+          }),
+          JSON.stringify({
+            snapshot_id: 'eq-p4x-bad-sp500-null',
+            entity_scope: 'market_index',
+            org_id: 'nvidia',
+            ticker_or_index: 'SP500',
+            period: '2026-Q4',
+            shiller_cape: null,
+            source_id: 'src-nvidia-10k-fy2026'
+          }),
+          JSON.stringify({
+            snapshot_id: 'eq-p4x-bad-pub',
+            entity_scope: 'public_company',
+            org_id: null,
+            ticker_or_index: 'TSM',
+            period: '2026-10',
+            market_cap_or_valuation_usd_b: 12000,
+            post_earnings_reaction_pct: 75,
+            capex_guidance_direction: 'raised',
+            earnings_release_date: null,
+            capex_guidance_notes: null,
+            source_id: 'src-tsmc-20f-fy2025'
+          })
+        ].join('\n')}\n`
+      )
+
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(rep.errors.some((e) => e.location.includes('eq-p4x-ok-idx'))).toBe(false)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.table === 'equity_valuations' &&
+            e.location.includes('eq-p4x-bad-dup-idx') &&
+            e.message.includes('duplicate equity_valuations tuple')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.table === 'equity_valuations' &&
+            e.location.includes('eq-p4x-bad-dup-idx') &&
+            e.message.includes('shiller_tr_cape')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.table === 'equity_valuations' &&
+            e.location.includes('eq-p4x-bad-dup-idx') &&
+            e.message.includes('hy_credit_spread_bps (3.55)')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.table === 'equity_valuations' &&
+            e.location.includes('eq-p4x-bad-dup-idx') &&
+            e.message.includes('ig_credit_spread_bps (96) exceeds hy_credit_spread_bps')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.table === 'equity_valuations' &&
+            e.location.includes('eq-p4x-bad-dup-idx') &&
+            e.message.includes('baa_10y_spread_bps (1.58)')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.table === 'equity_valuations' &&
+            e.location.includes('eq-p4x-bad-dup-idx') &&
+            e.message.includes('index_top10_concentration_pct (36)')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.table === 'equity_valuations' &&
+            e.location.includes('eq-p4x-bad-sp500-null') &&
+            e.message.includes('requires org_id=null')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.table === 'equity_valuations' &&
+            e.location.includes('eq-p4x-bad-pub') &&
+            e.message.includes('requires non-null org_id')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.table === 'equity_valuations' &&
+            e.location.includes('eq-p4x-bad-pub') &&
+            e.message.includes('market_cap_or_valuation_usd_b (12000)')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.table === 'equity_valuations' &&
+            e.location.includes('eq-p4x-bad-pub') &&
+            e.message.includes('requires non-null capex_guidance_notes')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.table === 'equity_valuations' &&
+            e.location.includes('eq-p4x-bad-pub') &&
+            e.message.includes('requires non-null earnings_release_date')
         )
       ).toBe(true)
     } finally {
