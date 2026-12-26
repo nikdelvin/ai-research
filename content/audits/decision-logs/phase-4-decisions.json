@@ -550,5 +550,121 @@
       "packages/schema/test/schema.test.ts"
     ],
     "user_override_applied": false
+  },
+  {
+    "step_id": "P4.06",
+    "phase": 4,
+    "recorded_at": "2026-12-26T07:39:00.000Z",
+    "question_id": "P4.06-Q1",
+    "topic": "19-node DAG preservation, 5-node scope, and acyclic HBM4/Lasertec boundary",
+    "question": "P4.06 audits 4 unaudited nodes (tsmc-advanced-node, ajinomoto-abf-substrate, japan-wafers-photoresists, hbm-memory) plus the deferred Japanese Lasertec half of composite node trumpf-lasertec-euv-subsystems, while Lasertec inspects masks directly for wafer fabs and HBM4's 2,048-bit logic base die couples SK Hynix onto TSMC's logic foundry. How should P4.06 handle topology, schema reuse, and DAG edges?",
+    "options": [
+      "(Recommended) Preserve the 19-node DAG topology (pipeline.test.ts:46 locked at 19) and reuse SupplyChainChokepointSchema's 9 forensic fields + v_supply_chokepoints_dag (25 SQL views / 26 JSON exports) with zero schema changes; audit 4 new East-Asian nodes (3/19 -> 7/19) and complete Lasertec (Yokohama, JP) inside trumpf-lasertec-euv-subsystems; keep acyclic upstream_dependency_ids intact and document both HBM4 logic base-die <-> TSMC coupling and Lasertec's direct fab/mask-shop inspection boundary in sub_tier_dependencies, notes, and the dossier for P4.11 modeling",
+      "Split trumpf-lasertec-euv-subsystems, japan-wafers-photoresists, and tsmc-advanced-node (separating CoWoS from front-end logic), expanding the DAG to 22+ nodes and refactoring all 19-node tests and docs",
+      "Add direct DAG edges hbm-memory -> tsmc-advanced-node (for HBM4 base dies) and tsmc-advanced-node -> trumpf-lasertec-euv-subsystems, introducing redundant transitive edges or a CoWoS/HBM4 circular dependency"
+    ],
+    "recommended_option": "(Recommended) Preserve the 19-node DAG topology (pipeline.test.ts:46 locked at 19) and reuse SupplyChainChokepointSchema's 9 forensic fields + v_supply_chokepoints_dag (25 SQL views / 26 JSON exports) with zero schema changes; audit 4 new East-Asian nodes (3/19 -> 7/19) and complete Lasertec (Yokohama, JP) inside trumpf-lasertec-euv-subsystems; keep acyclic upstream_dependency_ids intact and document both HBM4 logic base-die <-> TSMC coupling and Lasertec's direct fab/mask-shop inspection boundary in sub_tier_dependencies, notes, and the dossier for P4.11 modeling",
+    "chosen_option": "(Recommended) Preserve the 19-node DAG topology (pipeline.test.ts:46 locked at 19) and reuse SupplyChainChokepointSchema's 9 forensic fields + v_supply_chokepoints_dag (25 SQL views / 26 JSON exports) with zero schema changes; audit 4 new East-Asian nodes (3/19 -> 7/19) and complete Lasertec (Yokohama, JP) inside trumpf-lasertec-euv-subsystems; keep acyclic upstream_dependency_ids intact and document both HBM4 logic base-die <-> TSMC coupling and Lasertec's direct fab/mask-shop inspection boundary in sub_tier_dependencies, notes, and the dossier for P4.11 modeling",
+    "rationale": "Preserving the 19-node DAG keeps pipeline.test.ts:46 and all cross-repo 19-node citations synchronized while cleanly closing the Lasertec hand-off deferred by P4.05-Q1. Keeping upstream_dependency_ids acyclic prevents Pass 4 DAG cycle errors while capturing the real bidirectional HBM4 base-die <-> CoWoS coupling transparently in sub_tier_dependencies and P4.11 blast-radius notes.",
+    "reversibility": "moderate",
+    "affected_files": [
+      "data/geopolitics/supply-chokepoints.yaml",
+      "content/macro/spof-east-asia-silicon-hbm.md"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P4.06",
+    "phase": 4,
+    "recorded_at": "2026-12-26T07:39:00.000Z",
+    "question_id": "P4.06-Q2",
+    "topic": "East-Asian organization registry expansion and JIC privatization/merger boundaries",
+    "question": "data/registries/orgs.yaml (111 orgs) contains only tsmc (CIK 0001046179) among P4.06 incumbents, while JSR and Shinko Electric underwent JIC privatizations and Ajinomoto Fine-Techno is merging into parent Ajinomoto in April 2027. Which canonical organizations should P4.06 add to orgs.yaml?",
+    "options": [
+      "(Recommended) Append 13 canonical East-Asian/memory semiconductor supply-chain organizations (111 -> 124, org_type: chipmaker, preserving all comments): ajinomoto, ibiden, unimicron, shinko-electric, shin-etsu, sumco, jsr, tokyo-ohka-kogyo, fujifilm, lasertec, sk-hynix, samsung-electronics, and micron (sec_cik: 0000723125); keep Ajinomoto Fine-Techno, JASM, and ESMC inside parent entities and keep challengers (smic, cxmt, intel, rapidus, amkor) in the dossier and P4.07/P4.08",
+      "Add only sk-hynix, samsung-electronics, micron, ajinomoto, and lasertec while leaving Ibiden, Unimicron, Shinko Electric, Shin-Etsu, SUMCO, JSR, TOK, and Fujifilm as free-text strings",
+      "Also mint separate org rows for wholly-owned subsidiary ajinomoto-fine-techno, JVs jasm/esmc, and all challenger fabs (smic, cxmt, rapidus, intel, amkor) inside P4.06"
+    ],
+    "recommended_option": "(Recommended) Append 13 canonical East-Asian/memory semiconductor supply-chain organizations (111 -> 124, org_type: chipmaker, preserving all comments): ajinomoto, ibiden, unimicron, shinko-electric, shin-etsu, sumco, jsr, tokyo-ohka-kogyo, fujifilm, lasertec, sk-hynix, samsung-electronics, and micron (sec_cik: 0000723125); keep Ajinomoto Fine-Techno, JASM, and ESMC inside parent entities and keep challengers (smic, cxmt, intel, rapidus, amkor) in the dossier and P4.07/P4.08",
+    "chosen_option": "(Recommended) Append 13 canonical East-Asian/memory semiconductor supply-chain organizations (111 -> 124, org_type: chipmaker, preserving all comments): ajinomoto, ibiden, unimicron, shinko-electric, shin-etsu, sumco, jsr, tokyo-ohka-kogyo, fujifilm, lasertec, sk-hynix, samsung-electronics, and micron (sec_cik: 0000723125); keep Ajinomoto Fine-Techno, JASM, and ESMC inside parent entities and keep challengers (smic, cxmt, intel, rapidus, amkor) in the dossier and P4.07/P4.08",
+    "rationale": "Mirrors P4.05-Q2: every legally distinct SPOF monopoly named in P4.06 gets a clean canonical orgs.yaml record (with sec_cik 0000723125 on micron ready for P4.12 SEC XBRL), while wholly-owned/merging subsidiaries (Ajinomoto Fine-Techno, JASM, ESMC) stay consolidated inside parent entities (ajinomoto, tsmc) to prevent double-counting.",
+    "reversibility": "easy",
+    "affected_files": [
+      "data/registries/orgs.yaml",
+      "data/geopolitics/supply-chokepoints.yaml",
+      "content/macro/spof-east-asia-silicon-hbm.md"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P4.06",
+    "phase": 4,
+    "recorded_at": "2026-12-26T07:39:00.000Z",
+    "question_id": "P4.06-Q3",
+    "topic": "Primary-source provenance, multi-calendar/multi-currency alignment, and WAF-safe SHA-256 hygiene",
+    "question": "Live sources.jsonl holds 0 dedicated East-Asian foundry, substrate, wafer/resist, Lasertec, or HBM primary filings across four incompatible fiscal calendars and four currencies. How should P4.06 structure provenance, live capture, and period alignment?",
+    "options": [
+      "(Recommended) Append 14-18 dedicated deep-linked metadata_only PrimarySource rows (zero Grade-D bare-root / URLs, zero full_markdown_snapshot on All-Rights-Reserved IR/press docs) anchored by SEC EDGAR TSMC FY2025/FY2024 Form 20-Fs & Q3/Dec 2026 Form 6-Ks and Micron FY2026 Form 10-K & Q1 FY27 Form 10-Q plus official deep IR/press URLs for Lasertec, Ajinomoto, Ibiden, Unimicron, Shinko Electric, Shin-Etsu, SUMCO, TOK, JSR, Fujifilm, SK Hynix, Samsung Electronics, Amkor-TSMC Arizona, and independent market-share/counter-evidence sources; cache live captures in .cache/raw/spof-east-asia/2026-12-26/ (real SHA-256 on HTTP 200, honest null on WAF-403/timeout, zero bypass); enforce an explicit Fiscal Calendar & Currency Alignment Table",
+      "Cite only SEC EDGAR filings for TSMC and Micron and omit dedicated PrimarySource rows for Japanese/Korean non-SEC companies",
+      "Normalize all corporate revenues to USD using rough spot rates without documenting native currencies or fiscal year-end cutoffs"
+    ],
+    "recommended_option": "(Recommended) Append 14-18 dedicated deep-linked metadata_only PrimarySource rows (zero Grade-D bare-root / URLs, zero full_markdown_snapshot on All-Rights-Reserved IR/press docs) anchored by SEC EDGAR TSMC FY2025/FY2024 Form 20-Fs & Q3/Dec 2026 Form 6-Ks and Micron FY2026 Form 10-K & Q1 FY27 Form 10-Q plus official deep IR/press URLs for Lasertec, Ajinomoto, Ibiden, Unimicron, Shinko Electric, Shin-Etsu, SUMCO, TOK, JSR, Fujifilm, SK Hynix, Samsung Electronics, Amkor-TSMC Arizona, and independent market-share/counter-evidence sources; cache live captures in .cache/raw/spof-east-asia/2026-12-26/ (real SHA-256 on HTTP 200, honest null on WAF-403/timeout, zero bypass); enforce an explicit Fiscal Calendar & Currency Alignment Table",
+    "chosen_option": "(Recommended) Append 14-18 dedicated deep-linked metadata_only PrimarySource rows (zero Grade-D bare-root / URLs, zero full_markdown_snapshot on All-Rights-Reserved IR/press docs) anchored by SEC EDGAR TSMC FY2025/FY2024 Form 20-Fs & Q3/Dec 2026 Form 6-Ks and Micron FY2026 Form 10-K & Q1 FY27 Form 10-Q plus official deep IR/press URLs for Lasertec, Ajinomoto, Ibiden, Unimicron, Shinko Electric, Shin-Etsu, SUMCO, TOK, JSR, Fujifilm, SK Hynix, Samsung Electronics, Amkor-TSMC Arizona, and independent market-share/counter-evidence sources; cache live captures in .cache/raw/spof-east-asia/2026-12-26/ (real SHA-256 on HTTP 200, honest null on WAF-403/timeout, zero bypass); enforce an explicit Fiscal Calendar & Currency Alignment Table",
+    "rationale": "Mirrors P4.05-Q3 and AGENTS.md §4 legal/provenance guardrails. Parsing cached SEC EDGAR HTML in Tick 2 extracts exact audited numbers rather than search summaries, and explicit fiscal/currency tables prevent Dec 31 vs. Mar 31 vs. Jun 30 vs. Sep 3 horizon-mixing errors.",
+    "reversibility": "easy",
+    "affected_files": [
+      "data/observations/sources.jsonl",
+      "data/geopolitics/supply-chokepoints.yaml",
+      "content/macro/spof-east-asia-silicon-hbm.md",
+      "ATTRIBUTION.md",
+      "AGENTS.md"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P4.06",
+    "phase": 4,
+    "recorded_at": "2026-12-26T07:39:00.000Z",
+    "question_id": "P4.06-Q4",
+    "topic": "low/mid/high bounds, multi-regime disruption calibration, live P4.04 TSMC-vs-SMIC join, and counter-evidence",
+    "question": "How should P4.06 calibrate uncertainty bounds, multi-regime disruption tiers, live P4.04/P4.03 SQLite cross-reconciliation, and steelmanned counter-evidence across the 4 newly audited East-Asian nodes?",
+    "options": [
+      "(Recommended) Calibrate explicit low/mid/high bounds (tsmc-advanced-node: 5/7/12 yr, 24/60/84 mo; ajinomoto-abf-substrate: 3/5/8 yr, 12/24/36 mo; japan-wafers-photoresists: 4/6/10 yr, 9/18/30 mo; hbm-memory: 3/4/7 yr, 12/24/36 mo; preserve trumpf-lasertec-euv-subsystems at 6/8/12 yr, 18/36/48 mo) with a 3-tier TSMC disruption model (<0.25 mo Hualien recovery vs. 1-6 mo local shock vs. 24-84 mo blockade/kinetic), disaggregate Japan's ~45-55% 300mm wafers vs. ~80-90% EUV photoresists, reconcile live P4.04 SQLite (96.29% TSMC vs. 3.71% SMIC 2026-Q2 H100e) & P4.03 (54.465 GW), audit steelmanned counter-evidence (AZ/Amkor/JASM/ESMC, Intel 18A, Samsung SF2/turnkey HBM4, Rapidus/glass PLP, glass-core, Micron US/JP, CXMT, Hualien 2024) with bidirectional falsification triggers, append Finding #41, and enrich mech-spof-geopolitics-vs-defense-floor",
+      "Retain single-point deterministic estimates without low/high intervals or live chip_supply TSMC-vs-SMIC disaggregation",
+      "Downgrade TSMC concentration below 65% immediately based on Arizona Fab 21 N4 and Amkor Peoria groundbreaking prior to sub-3nm + CoWoS volume parity"
+    ],
+    "recommended_option": "(Recommended) Calibrate explicit low/mid/high bounds (tsmc-advanced-node: 5/7/12 yr, 24/60/84 mo; ajinomoto-abf-substrate: 3/5/8 yr, 12/24/36 mo; japan-wafers-photoresists: 4/6/10 yr, 9/18/30 mo; hbm-memory: 3/4/7 yr, 12/24/36 mo; preserve trumpf-lasertec-euv-subsystems at 6/8/12 yr, 18/36/48 mo) with a 3-tier TSMC disruption model (<0.25 mo Hualien recovery vs. 1-6 mo local shock vs. 24-84 mo blockade/kinetic), disaggregate Japan's ~45-55% 300mm wafers vs. ~80-90% EUV photoresists, reconcile live P4.04 SQLite (96.29% TSMC vs. 3.71% SMIC 2026-Q2 H100e) & P4.03 (54.465 GW), audit steelmanned counter-evidence (AZ/Amkor/JASM/ESMC, Intel 18A, Samsung SF2/turnkey HBM4, Rapidus/glass PLP, glass-core, Micron US/JP, CXMT, Hualien 2024) with bidirectional falsification triggers, append Finding #41, and enrich mech-spof-geopolitics-vs-defense-floor",
+    "chosen_option": "(Recommended) Calibrate explicit low/mid/high bounds (tsmc-advanced-node: 5/7/12 yr, 24/60/84 mo; ajinomoto-abf-substrate: 3/5/8 yr, 12/24/36 mo; japan-wafers-photoresists: 4/6/10 yr, 9/18/30 mo; hbm-memory: 3/4/7 yr, 12/24/36 mo; preserve trumpf-lasertec-euv-subsystems at 6/8/12 yr, 18/36/48 mo) with a 3-tier TSMC disruption model (<0.25 mo Hualien recovery vs. 1-6 mo local shock vs. 24-84 mo blockade/kinetic), disaggregate Japan's ~45-55% 300mm wafers vs. ~80-90% EUV photoresists, reconcile live P4.04 SQLite (96.29% TSMC vs. 3.71% SMIC 2026-Q2 H100e) & P4.03 (54.465 GW), audit steelmanned counter-evidence (AZ/Amkor/JASM/ESMC, Intel 18A, Samsung SF2/turnkey HBM4, Rapidus/glass PLP, glass-core, Micron US/JP, CXMT, Hualien 2024) with bidirectional falsification triggers, append Finding #41, and enrich mech-spof-geopolitics-vs-defense-floor",
+    "rationale": "Disaggregating TSMC's 96.29% empirical share of 2026-Q2 global H100e (vs. 95.05% non-China EUV share from P4.05, since China-compliant NVIDIA/AMD chips are also fabbed at TSMC) sharpens the Ring 2/3 chokepoint diagnosis while explicit low/mid/high ranges and counter-evidence prevent both alarmism and premature reshoring complacency.",
+    "reversibility": "easy",
+    "affected_files": [
+      "data/geopolitics/supply-chokepoints.yaml",
+      "content/macro/spof-east-asia-silicon-hbm.md",
+      "data/synthesis/findings.jsonl",
+      "data/synthesis/mechanisms.yaml"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P4.06",
+    "phase": 4,
+    "recorded_at": "2026-12-26T07:39:00.000Z",
+    "question_id": "P4.06-Q5",
+    "topic": "Mechanical validator tightening (Pass 4u) vs. separate Pass 4v",
+    "question": "Should P4.06 leave Pass 4u untouched, tighten Pass 4u for full audited-node completeness, or add a new Pass 4v / SQLite view #26?",
+    "options": [
+      "(Recommended) Keep v_supply_chokepoints_dag (25 SQL views / 26 JSON exports) and SupplyChainChokepointSchema unchanged, and tighten Pass 4u in packages/cli/src/validator.ts to also enforce annual_capacity_ceiling !== null and sub_tier_dependencies.length >= 1 whenever last_audited_at !== null (+ negative assertions in packages/cli/test/pipeline.test.ts)",
+      "Leave packages/cli/src/validator.ts unchanged and rely only on existing Pass 4u primary_source_ids/key_sites checks",
+      "Add a dedicated Pass 4v and an East-Asia-specific SQLite view #26 inside P4.06"
+    ],
+    "recommended_option": "(Recommended) Keep v_supply_chokepoints_dag (25 SQL views / 26 JSON exports) and SupplyChainChokepointSchema unchanged, and tighten Pass 4u in packages/cli/src/validator.ts to also enforce annual_capacity_ceiling !== null and sub_tier_dependencies.length >= 1 whenever last_audited_at !== null (+ negative assertions in packages/cli/test/pipeline.test.ts)",
+    "chosen_option": "(Recommended) Keep v_supply_chokepoints_dag (25 SQL views / 26 JSON exports) and SupplyChainChokepointSchema unchanged, and tighten Pass 4u in packages/cli/src/validator.ts to also enforce annual_capacity_ceiling !== null and sub_tier_dependencies.length >= 1 whenever last_audited_at !== null (+ negative assertions in packages/cli/test/pipeline.test.ts)",
+    "rationale": "All 3 nodes audited in P4.05 already populate annual_capacity_ceiling and sub_tier_dependencies, so tightening Pass 4u causes zero regressions while mechanically preventing any future SPOF audit (P4.06-P4.10, P5.03) from setting last_audited_at without audited capacity ceilings and sub-tier dependencies.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/cli/src/validator.ts",
+      "packages/cli/test/pipeline.test.ts"
+    ],
+    "user_override_applied": false
   }
 ]
