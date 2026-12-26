@@ -225,18 +225,31 @@
   order: 11
   name: "Macroeconomic Labor-Displacement, Aggregate Demand, and Labor-Tax Fiscal Shock"
   ring: "2-3"
-  mechanism: "Mass white-collar payroll reduction without equivalent task reinstatement or fiscal redesign erodes both household consumer purchasing power (needed to repay AI CapEx) and OECD government revenue (60-75% reliant on labor/payroll taxes) while eroding the junior-to-senior apprenticeship pipeline."
+  mechanism: "Mass white-collar payroll reduction without equivalent task reinstatement or fiscal redesign erodes both household consumer purchasing power (needed to repay AI CapEx) and OECD government revenue (60-75% reliant on labor/payroll taxes) while eroding the junior-to-senior apprenticeship pipeline. Live P4.20 U.S. data (2026-Q3) records COE/GDP crossing below 50% to 49.754% (COE/GDI 49.476%; BLS PRS85006173 93.279, though -426 bps occurred pre-2019 vs. -138 bps in 2024-Q4..2026-Q3), broad ICT A679 at 5.382% GDP ($1,779.7B SAAR, +0.921 pp above 2000-Q4), Tier-2 B935+C30 DC at 1.822% ($602.5B SAAR; Oct-26p DC $105.19B = 68.28% of Private Office), and a Flow-vs-Stock Apprenticeship Cliff paradox: NY Fed recent-grad unemployment hit 5.227% (5.892% Oct-25 peak; 2024 ACS CE 7.783%, CS 6.992%, real BA median -5.37% from 2023) and Indeed Software Dev postings fell to 81.972 (vs. 229.202 Feb-22 peak), yet BLS CPS 11b 20-24 Software Dev stock held flat at 6.21% (140k in 2025 vs. 129k in 2024) alongside 4.0% U-3, 80.7% prime-age EPOP, and expanding Legal (+6.20%), Consulting (+5.28%), and R&D (+2.37%). Severity stays calibrated at 3/5."
   affected_field_ids:
     - field/economics-finance
     - field/social-sciences
     - field/law-governance
+  source_ids:
+    - src-fred-bea-nipa-capex-labor-2026
+    - src-fred-bls-labor-productivity-2026
+    - src-fred-cpiaucsl-deflator-2026
+    - src-fred-indeed-job-postings-2026
+    - src-bls-api-v1-naics51-54-2026
+    - src-census-c30-privsatime-2026
+    - src-nyfed-college-unemployment-2026
+    - src-nyfed-college-underemployment-2026
+    - src-nyfed-college-wages-2026
+    - src-nyfed-college-outcomes-by-major-2024
+    - src-bls-cps-table11b-2019-2025
   tracking_indicators:
-    - "Labor share of GDP and household demand indicators (FRED/BLS)"
-    - "Entry-level white-collar hiring share (Apprenticeship Cliff)"
+    - "BEA COE/GDP % (49.754% Q3 2026), COE/GDI % (49.476%), and BLS PRS85006173 (93.279, 2017=100)"
+    - "3-tier CapEx % GDP: B935 (1.552%), B935+C30 DC (1.822%), broad A679 ICT (5.382%) vs. 2000-Q4 (4.461%)"
+    - "Entry-level flow vs. stock: NY Fed recent-grad unemp (5.227%), Indeed SW dev (81.972), vs. CPS 11b 20-24 SW dev (6.21%) & CSR (13.69%)"
     - "OECD labor/payroll tax share vs. sovereign debt-servicing ratios"
   current_severity_1_5: 3
-  bull_falsification_trigger: "Task reinstatement and Jevons demand elasticity keep real wages, labor share, and fiscal balances stable while Penn World Table TFP accelerates >+1.5%/yr."
-  bear_confirmation_trigger: "Rapid labor-share compression triggers consumer demand contraction, widening sovereign fiscal deficits, and acute political/regulatory backlash."
+  bull_falsification_trigger: "Task reinstatement and Jevons demand elasticity stabilize COE/GDP >50.0%, return NY Fed recent-grad unemployment <4.0%, lift Indeed Software Dev postings >120, and sustain CPS 11b 20-24 software_developers >=6.0% while Penn World Table TFP accelerates >+1.5%/yr."
+  bear_confirmation_trigger: "COE/GDP breaks below 48.0%, CPS 11b 20-24 software_developers falls below 4.5%, NY Fed recent-grad unemployment breaches 7.5%, and Legal/Consulting/NAICS 54 payrolls contract >3% YoY, triggering consumer demand contraction and sovereign fiscal deficits."
 
 - id: blk/geopolitical-chokepoint-shock
   order: 12

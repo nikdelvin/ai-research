@@ -758,7 +758,11 @@ export const DATASET_MANIFEST: readonly DatasetEntrySpec[] = [
     format: 'jsonl',
     primaryKey: 'record_id',
     schema: SociologyIndicatorSchema,
-    fks: [{ field: 'source_id', targetTable: 'sources' }]
+    fks: [{ field: 'source_id', targetTable: 'sources' }],
+    searchFields: {
+      title: 'record_id',
+      body: ['country_iso2', 'period', 'segment', 'metric_name', 'unit']
+    }
   },
   // Ring 3B — Figures Behind (Documentary Psychobiography, Worldviews & Power Networks)
   {

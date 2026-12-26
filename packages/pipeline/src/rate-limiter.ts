@@ -38,7 +38,7 @@ export const DEFAULT_PROVIDER_LIMITS: Readonly<Record<string, ProviderRateLimit>
   'epoch-datacenters': { minIntervalMs: 250, maxConcurrent: 2 },
   'epoch-chipsales': { minIntervalMs: 250, maxConcurrent: 2 },
   'shiller-cape': { minIntervalMs: 300, maxConcurrent: 1 },
-  'fred-bls': { minIntervalMs: 250, maxConcurrent: 2 },
+  'fred-bls': { minIntervalMs: 350, maxConcurrent: 2 },
   'yahoo-finance': { minIntervalMs: 300, maxConcurrent: 2 },
   'ssga-spy': { minIntervalMs: 300, maxConcurrent: 1 },
   'gpu-spot-prices': { minIntervalMs: 350, maxConcurrent: 2 },

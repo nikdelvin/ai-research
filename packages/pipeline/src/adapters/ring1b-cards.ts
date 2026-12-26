@@ -114,6 +114,14 @@ const isRing1bPolicyEvent = (row: CanonicalRow): boolean =>
   row.category === 'copyright_ruling' ||
   (typeof row.content_modality === 'string' && row.content_modality !== 'infrastructure_non_ip')
 
+const NON_RING1B_SOCIOLOGY_METRICS: ReadonlySet<string> = new Set([
+  'entry_level_white_collar_hiring_share_pct',
+  'tertiary_stem_grad_ratio'
+])
+
+const isRing1bSociologyIndicator = (row: CanonicalRow): boolean =>
+  typeof row.metric_name === 'string' && !NON_RING1B_SOCIOLOGY_METRICS.has(row.metric_name)
+
 export const computePhase3SourceIds = (rootDir: string): ReadonlySet<string> => {
   const ids = new Set<string>()
   const collect = (table: Parameters<typeof loadCanonicalTable>[1], col: string): void => {
@@ -132,7 +140,11 @@ export const computePhase3SourceIds = (rootDir: string): ReadonlySet<string> => 
     const val = row.source_id
     if (typeof val === 'string' && val.length > 0) ids.add(val)
   }
-  collect('sociology_indicators', 'source_id')
+  for (const row of loadCanonicalTable(rootDir, 'sociology_indicators')) {
+    if (!isRing1bSociologyIndicator(row)) continue
+    const val = row.source_id
+    if (typeof val === 'string' && val.length > 0) ids.add(val)
+  }
 
   const sourceKindById = new Map<string, string>()
   for (const row of loadCanonicalTable(rootDir, 'sources')) {
@@ -382,6 +394,7 @@ export const createRing1bCardsAdapter = (): SyncAdapter => ({
     }
     const socBySrc = new Map<string, CanonicalRow[]>()
     for (const row of loadCanonicalTable(ctx.rootDir, 'sociology_indicators')) {
+      if (!isRing1bSociologyIndicator(row)) continue
       const k = String(row.source_id ?? '')
       if (!socBySrc.has(k)) socBySrc.set(k, [])
       socBySrc.get(k)?.push(row)

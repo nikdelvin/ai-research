@@ -128,13 +128,15 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(existsSync(dbResult.dbPath)).toBe(true)
       expect(existsSync(dbResult.croissantPath)).toBe(true)
       expect(dbResult.ftsIndexedRows).toBeGreaterThanOrEqual(200)
-      expect(dbResult.viewsWritten.length).toBe(40)
+      expect(dbResult.viewsWritten.length).toBe(42)
       expect(existsSync(join(tmpDist, 'views', 'v_geopolitical_export_controls.json'))).toBe(true)
       expect(existsSync(join(tmpDist, 'views', 'v_supply_chain_disasters.json'))).toBe(true)
       expect(existsSync(join(tmpDist, 'views', 'v_spof_blast_radius.json'))).toBe(true)
       expect(existsSync(join(tmpDist, 'views', 'v_grid_interconnection_queues.json'))).toBe(true)
       expect(existsSync(join(tmpDist, 'views', 'v_electricity_prices_and_dc_load.json'))).toBe(true)
       expect(existsSync(join(tmpDist, 'views', 'v_grid_land_zoning_policy.json'))).toBe(true)
+      expect(existsSync(join(tmpDist, 'views', 'v_macro_capex_and_labor_share.json'))).toBe(true)
+      expect(existsSync(join(tmpDist, 'views', 'v_white_collar_and_apprenticeship_cliff.json'))).toBe(true)
 
       const db = new Database(dbResult.dbPath, { readonly: true })
       try {
@@ -3901,6 +3903,150 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
           (e) =>
             e.location.includes('pse-p419-bad-sov-unsized') &&
             e.message.includes('non-null monetary_impact_usd_m or capacity_mw')
+        )
+      ).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  })
+
+  test('Pass 4aa P4.20 and Pass 4k enforce quarterly regex, labor-share/CapEx units & bounds, fred-bls metadata, and sociology composite uniqueness', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-pass4aa-p420-'))
+    try {
+      copyRepoToTmp(tmp)
+      appendFileSync(
+        join(tmp, 'data', 'macro', 'macro-labor-series.jsonl'),
+        `${[
+          JSON.stringify({
+            obs_id: 'macro-p420-ctrl-valid-q',
+            series_id: 'TEST_A679_PCT',
+            provider_id: 'fred-bls',
+            country_iso2: 'US',
+            region_or_segment: 'bea_ict_broad',
+            metric_name: 'ict_capex_pct_gdp',
+            period: '2026-Q3',
+            period_granularity: 'quarterly',
+            observation_kind: 'actual_final',
+            value: 5.38,
+            unit: 'percent',
+            evidence_tier: 'E1_DISCLOSED_EXACT',
+            source_id: 'src-fred-baa10y-2026'
+          }),
+          JSON.stringify({
+            obs_id: 'macro-p420-bad-quarter',
+            series_id: 'TEST_BAD_Q',
+            provider_id: 'fred-bls',
+            country_iso2: 'US',
+            region_or_segment: 'bea_ict_broad',
+            metric_name: 'ict_capex_pct_gdp',
+            period: '2026-Q5',
+            period_granularity: 'quarterly',
+            observation_kind: 'actual_final',
+            value: 5.38,
+            unit: 'percent',
+            evidence_tier: 'E1_DISCLOSED_EXACT',
+            source_id: 'src-fred-baa10y-2026'
+          }),
+          JSON.stringify({
+            obs_id: 'macro-p420-bad-labor-unit',
+            series_id: 'TEST_BAD_LABOR',
+            provider_id: 'fred-bls',
+            country_iso2: 'US',
+            region_or_segment: 'coe_share_of_gdp',
+            metric_name: 'labor_share_gdp',
+            period: '2026-Q3',
+            period_granularity: 'quarterly',
+            observation_kind: 'actual_final',
+            value: 49.75,
+            unit: 'usd_billions_saar',
+            evidence_tier: 'E1_DISCLOSED_EXACT',
+            source_id: 'src-fred-baa10y-2026'
+          }),
+          JSON.stringify({
+            obs_id: 'macro-p420-bad-capex-oob',
+            series_id: 'TEST_BAD_CAPEX_OOB',
+            provider_id: 'fred-bls',
+            country_iso2: 'US',
+            region_or_segment: 'bea_ict_broad',
+            metric_name: 'ict_capex_pct_gdp',
+            period: '2026-Q3',
+            period_granularity: 'quarterly',
+            observation_kind: 'actual_final',
+            value: 65,
+            unit: 'percent',
+            evidence_tier: 'E1_DISCLOSED_EXACT',
+            source_id: 'src-fred-baa10y-2026'
+          }),
+          JSON.stringify({
+            obs_id: 'macro-p420-missing-tier',
+            series_id: 'TEST_NO_TIER',
+            provider_id: 'fred-bls',
+            country_iso2: 'US',
+            region_or_segment: 'us_aggregate_u3',
+            metric_name: 'unemployment_rate_u3_pct',
+            period: '2026-10',
+            period_granularity: 'monthly',
+            observation_kind: 'actual_final',
+            value: 4.0,
+            unit: 'percent',
+            evidence_tier: null,
+            source_id: 'src-fred-baa10y-2026'
+          })
+        ].join('\n')}\n`
+      )
+      appendFileSync(
+        join(tmp, 'data', 'geopolitics', 'sociology-indicators.jsonl'),
+        `${[
+          JSON.stringify({
+            record_id: 'soc-p4k-dup-a',
+            country_iso2: 'US',
+            period: '2025',
+            segment: 'bls_cps11b_age20_24_test_occ',
+            metric_name: 'entry_level_white_collar_hiring_share_pct',
+            value: 6.21,
+            unit: 'percent',
+            source_id: 'src-fred-baa10y-2026'
+          }),
+          JSON.stringify({
+            record_id: 'soc-p4k-dup-b',
+            country_iso2: 'US',
+            period: '2025',
+            segment: 'bls_cps11b_age20_24_test_occ',
+            metric_name: 'entry_level_white_collar_hiring_share_pct',
+            value: 6.21,
+            unit: 'percent',
+            source_id: 'src-fred-baa10y-2026'
+          })
+        ].join('\n')}\n`
+      )
+
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(rep.errors.some((e) => e.location.includes('macro-p420-ctrl-valid-q'))).toBe(false)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.location.includes('macro-p420-bad-quarter') && e.message.includes('does not match period_granularity')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.location.includes('macro-p420-bad-labor-unit') &&
+            e.message.includes('requires unit "percent" or "index_2017_100"')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some((e) => e.location.includes('macro-p420-bad-capex-oob') && e.message.includes('outside (0, 50]'))
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) => e.location.includes('macro-p420-missing-tier') && e.message.includes('non-null evidence_tier')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) => e.location.includes('soc-p4k-dup-b') && e.message.includes('duplicate sociology_indicators tuple')
         )
       ).toBe(true)
     } finally {

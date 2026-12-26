@@ -952,11 +952,28 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     }
   }
 
-  // Pass 4k: Sociology indicators numeric sanity & percentage bounds guard
+  // Pass 4k: Sociology indicators numeric sanity, percentage bounds & composite uniqueness guard
+  const seenSociologyKey = new Map<string, string>()
   for (const row of parsed.sociology_indicators) {
     const recId = String(row.record_id ?? '?')
     const loc = `${loaded.sociology_indicators.filePath}#${recId}`
+    const countryIso2 = typeof row.country_iso2 === 'string' ? row.country_iso2 : ''
+    const period = typeof row.period === 'string' ? row.period : ''
+    const segment = typeof row.segment === 'string' ? row.segment : ''
     const metric = typeof row.metric_name === 'string' ? row.metric_name : ''
+    const sourceId = typeof row.source_id === 'string' ? row.source_id : ''
+    const socKey = `${countryIso2}|${period}|${segment}|${metric}|${sourceId}`
+    const prevSoc = seenSociologyKey.get(socKey)
+    if (prevSoc !== undefined) {
+      errors.push({
+        pass: 'policy',
+        table: 'sociology_indicators',
+        location: loc,
+        message: `duplicate sociology_indicators tuple (${socKey}) already emitted by "${prevSoc}"`
+      })
+    } else {
+      seenSociologyKey.set(socKey, recId)
+    }
     const val = typeof row.value === 'number' ? row.value : null
     if (val === null) continue
     if (metric === 'traffic_yoy_growth_pct') {
@@ -3093,18 +3110,34 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     }
   }
 
-  // Pass 4aa: Macro & energy-grid series invariants (uniqueness, canonical units, bounds, period granularity, YTD/forecast isolation, required segment)
+  // Pass 4aa: Macro, energy-grid & FRED/BLS/Census/NYFed series invariants (uniqueness, canonical units, bounds, period granularity, YTD/forecast isolation, required metadata)
   const seenMacroKey = new Map<string, string>()
   const ENERGY_GRID_PROVIDERS = new Set(['lbnl-queued-up', 'iea-eia-energy'])
+  const FRED_BLS_PROVIDERS = new Set(['fred-bls'])
   const PRICE_METRICS = new Set([
     'industrial_electricity_price',
     'commercial_electricity_price',
     'residential_electricity_price'
   ])
   const PCT_METRICS = new Set(['datacenter_electricity_share_pct', 'grid_queue_completion_rate_pct'])
+  const LABOR_PCT_METRICS = new Set([
+    'unemployment_rate_u3_pct',
+    'unemployment_rate_u6_pct',
+    'prime_age_epop_pct',
+    'recent_grad_underemployment_pct',
+    'jolts_hires_rate_pct',
+    'entry_level_hiring_share'
+  ])
+  const EMPLOYMENT_K_METRICS = new Set([
+    'white_collar_employment_k',
+    'manufacturing_employment_k',
+    'warehousing_employment_k'
+  ])
+  const WAGE_UNITS = new Set(['usd_per_hour', 'real_usd_per_hour_2022', 'usd_annual_real', 'index_2022_100'])
   const TWH_METRICS = new Set(['electricity_retail_sales_twh', 'datacenter_electricity_twh'])
   const GRANULARITY_REGEX: Readonly<Record<string, RegExp>> = {
     annual: /^\d{4}$/,
+    quarterly: /^\d{4}-Q[1-4]$/,
     monthly: /^\d{4}-(0[1-9]|1[0-2])$/,
     ytd: /^\d{4}-YTD(0[1-9]|1[0-2])$/,
     multi_year_cohort: /^\d{4}-\d{4}$/
@@ -3124,6 +3157,7 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     const unit = typeof row.unit === 'string' ? row.unit : ''
     const obsKind = typeof row.observation_kind === 'string' ? row.observation_kind : null
     const granularity = typeof row.period_granularity === 'string' ? row.period_granularity : null
+    const evidenceTier = typeof row.evidence_tier === 'string' ? row.evidence_tier : null
 
     // 1. Composite uniqueness
     const macroKey = `${providerId}|${seriesId}|${countryIso2}|${regionOrSegment ?? ''}|${metricName}|${period}|${obsKind ?? ''}`
@@ -3231,6 +3265,135 @@ export const validateDataset = (rootDir: string): ValidationReport => {
           message: `metric "grid_queue_active_gw" value ${value} must be >= 0`
         })
       }
+    } else if (metricName === 'ict_capex_pct_gdp') {
+      if (unit !== 'percent') {
+        errors.push({
+          pass: 'policy',
+          table: 'macro_labor_series',
+          location: loc,
+          message: `metric "ict_capex_pct_gdp" requires unit "percent"; got "${unit}"`
+        })
+      }
+      if (!Number.isFinite(value) || value <= 0 || value > 50) {
+        errors.push({
+          pass: 'policy',
+          table: 'macro_labor_series',
+          location: loc,
+          message: `metric "ict_capex_pct_gdp" value ${value} outside (0, 50]`
+        })
+      }
+    } else if (metricName === 'ict_capex_usd_b') {
+      if (unit !== 'usd_billions_saar') {
+        errors.push({
+          pass: 'policy',
+          table: 'macro_labor_series',
+          location: loc,
+          message: `metric "ict_capex_usd_b" requires unit "usd_billions_saar"; got "${unit}"`
+        })
+      }
+      if (!Number.isFinite(value) || value < 0) {
+        errors.push({
+          pass: 'policy',
+          table: 'macro_labor_series',
+          location: loc,
+          message: `metric "ict_capex_usd_b" value ${value} must be >= 0`
+        })
+      }
+    } else if (metricName === 'labor_share_gdp') {
+      if (unit === 'percent') {
+        if (!Number.isFinite(value) || value <= 10 || value > 95) {
+          errors.push({
+            pass: 'policy',
+            table: 'macro_labor_series',
+            location: loc,
+            message: `metric "labor_share_gdp" (percent) value ${value} outside (10, 95]`
+          })
+        }
+      } else if (unit === 'index_2017_100') {
+        if (!Number.isFinite(value) || value <= 40 || value > 200) {
+          errors.push({
+            pass: 'policy',
+            table: 'macro_labor_series',
+            location: loc,
+            message: `metric "labor_share_gdp" (index_2017_100) value ${value} outside (40, 200]`
+          })
+        }
+      } else {
+        errors.push({
+          pass: 'policy',
+          table: 'macro_labor_series',
+          location: loc,
+          message: `metric "labor_share_gdp" requires unit "percent" or "index_2017_100"; got "${unit}"`
+        })
+      }
+    } else if (EMPLOYMENT_K_METRICS.has(metricName)) {
+      if (unit !== 'thousands') {
+        errors.push({
+          pass: 'policy',
+          table: 'macro_labor_series',
+          location: loc,
+          message: `metric "${metricName}" requires unit "thousands"; got "${unit}"`
+        })
+      }
+      if (!Number.isFinite(value) || value <= 0) {
+        errors.push({
+          pass: 'policy',
+          table: 'macro_labor_series',
+          location: loc,
+          message: `metric "${metricName}" value ${value} must be > 0`
+        })
+      }
+    } else if (metricName === 'white_collar_wage_index') {
+      if (!WAGE_UNITS.has(unit)) {
+        errors.push({
+          pass: 'policy',
+          table: 'macro_labor_series',
+          location: loc,
+          message: `metric "white_collar_wage_index" requires unit in {usd_per_hour, real_usd_per_hour_2022, usd_annual_real, index_2022_100}; got "${unit}"`
+        })
+      }
+      if (!Number.isFinite(value) || value <= 0) {
+        errors.push({
+          pass: 'policy',
+          table: 'macro_labor_series',
+          location: loc,
+          message: `metric "white_collar_wage_index" value ${value} must be > 0`
+        })
+      }
+    } else if (LABOR_PCT_METRICS.has(metricName)) {
+      if (unit !== 'percent') {
+        errors.push({
+          pass: 'policy',
+          table: 'macro_labor_series',
+          location: loc,
+          message: `metric "${metricName}" requires unit "percent"; got "${unit}"`
+        })
+      }
+      if (!Number.isFinite(value) || value < 0 || value > 100) {
+        errors.push({
+          pass: 'policy',
+          table: 'macro_labor_series',
+          location: loc,
+          message: `metric "${metricName}" value ${value} outside [0, 100]`
+        })
+      }
+    } else if (metricName === 'job_postings_index') {
+      if (unit !== 'index_feb2020_100') {
+        errors.push({
+          pass: 'policy',
+          table: 'macro_labor_series',
+          location: loc,
+          message: `metric "job_postings_index" requires unit "index_feb2020_100"; got "${unit}"`
+        })
+      }
+      if (!Number.isFinite(value) || value <= 0 || value > 1000) {
+        errors.push({
+          pass: 'policy',
+          table: 'macro_labor_series',
+          location: loc,
+          message: `metric "job_postings_index" value ${value} outside (0, 1000]`
+        })
+      }
     }
 
     // 4. Period vs period_granularity regex alignment
@@ -3275,6 +3438,42 @@ export const validateDataset = (rootDir: string): ValidationReport => {
         location: loc,
         message: `energy-grid provider "${providerId}" requires non-null region_or_segment`
       })
+    }
+
+    // 7. Required metadata fields on fred-bls provider rows
+    if (FRED_BLS_PROVIDERS.has(providerId)) {
+      if (regionOrSegment === null || regionOrSegment.trim().length === 0) {
+        errors.push({
+          pass: 'policy',
+          table: 'macro_labor_series',
+          location: loc,
+          message: 'provider "fred-bls" requires non-null region_or_segment'
+        })
+      }
+      if (obsKind === null) {
+        errors.push({
+          pass: 'policy',
+          table: 'macro_labor_series',
+          location: loc,
+          message: 'provider "fred-bls" requires non-null observation_kind'
+        })
+      }
+      if (granularity === null) {
+        errors.push({
+          pass: 'policy',
+          table: 'macro_labor_series',
+          location: loc,
+          message: 'provider "fred-bls" requires non-null period_granularity'
+        })
+      }
+      if (evidenceTier === null) {
+        errors.push({
+          pass: 'policy',
+          table: 'macro_labor_series',
+          location: loc,
+          message: 'provider "fred-bls" requires non-null evidence_tier'
+        })
+      }
     }
   }
 

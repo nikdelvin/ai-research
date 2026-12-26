@@ -2265,6 +2265,64 @@ describe('@ai-research/schema governance and policy invariants', () => {
     expect(DATASET_MANIFEST.length).toBe(55)
   })
 
+  test('MacroEconomicSeriesSchema supports quarterly granularity and all five P4.20 macro-labor metrics', () => {
+    const newMetrics = [
+      { metric: 'white_collar_employment_k', unit: 'thousands', value: 6500 },
+      { metric: 'ict_capex_usd_b', unit: 'usd_billions_saar', value: 513.2 },
+      { metric: 'job_postings_index', unit: 'index_feb2020_100', value: 82.4 },
+      { metric: 'jolts_hires_rate_pct', unit: 'percent', value: 3.1 },
+      { metric: 'recent_grad_underemployment_pct', unit: 'percent', value: 41.2 }
+    ] as const
+    for (const item of newMetrics) {
+      const parsed = MacroEconomicSeriesSchema.safeParse({
+        obs_id: `test-p420-${item.metric}`,
+        series_id: `TEST_${item.metric}`,
+        provider_id: 'fred-bls',
+        country_iso2: 'US',
+        region_or_segment: 'us_aggregate',
+        metric_name: item.metric,
+        period: '2026-Q3',
+        period_granularity: 'quarterly',
+        observation_kind: 'actual_final',
+        value: item.value,
+        unit: item.unit,
+        evidence_tier: 'E1_DISCLOSED_EXACT',
+        source_id: 'src-test'
+      })
+      expect(parsed.success).toBe(true)
+    }
+    const badGranularity = MacroEconomicSeriesSchema.safeParse({
+      obs_id: 'test-p420-bad-gran',
+      series_id: 'TEST_BAD',
+      provider_id: 'fred-bls',
+      country_iso2: 'US',
+      metric_name: 'ict_capex_pct_gdp',
+      period: '2026-W01',
+      period_granularity: 'weekly',
+      value: 1.5,
+      unit: 'percent',
+      source_id: 'src-test'
+    })
+    const badMetric = MacroEconomicSeriesSchema.safeParse({
+      obs_id: 'test-p420-bad-metric',
+      series_id: 'TEST_BAD_METRIC',
+      provider_id: 'fred-bls',
+      country_iso2: 'US',
+      metric_name: 'made_up_metric',
+      period: '2026-Q3',
+      period_granularity: 'quarterly',
+      value: 1.5,
+      unit: 'percent',
+      source_id: 'src-test'
+    })
+    expect(badGranularity.success).toBe(false)
+    expect(badMetric.success).toBe(false)
+    const socSpec = DATASET_MANIFEST.find((m) => m.table === 'sociology_indicators')
+    expect(socSpec?.searchFields?.title).toBe('record_id')
+    expect(socSpec?.searchFields?.body).toEqual(['country_iso2', 'period', 'segment', 'metric_name', 'unit'])
+    expect(DATASET_MANIFEST.length).toBe(55)
+  })
+
   test('emitJsonSchemas generates valid JSON Schema for every registered dataset table', () => {
     const tmp = mkdtempSync(join(tmpdir(), 'ai-research-schemas-'))
     try {

@@ -1996,6 +1996,153 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
       WHERE p.category IN ('zoning_moratorium', 'grid_tariff_ruling', 'community_opposition', 'energy_ppa_deal', 'sovereign_subsidy')
       ORDER BY p.category ASC, p.date ASC, p.event_id ASC
     `
+  },
+  {
+    name: 'v_macro_capex_and_labor_share',
+    sql: `
+      CREATE VIEW v_macro_capex_and_labor_share AS
+      WITH peak_2000q4 AS (
+        SELECT MAX(value) AS ict_2000q4_pct_gdp
+        FROM macro_labor_series
+        WHERE provider_id = 'fred-bls'
+          AND series_id = 'A679RC1Q027SBEA_PCT_GDP'
+          AND period = '2000-Q4'
+      ),
+      pivoted AS (
+        SELECT
+          m.period,
+          MAX(CASE WHEN m.series_id = 'GDP' THEN m.value END) AS gdp_usd_b,
+          MAX(CASE WHEN m.series_id = 'GDI' THEN m.value END) AS gdi_usd_b,
+          MAX(CASE WHEN m.series_id = 'COE' THEN m.value END) AS coe_usd_b,
+          MAX(CASE WHEN m.series_id = 'A679RC1Q027SBEA' THEN m.value END) AS ict_usd_b,
+          MAX(CASE WHEN m.series_id = 'A679RC1Q027SBEA_PCT_GDP' THEN m.value END) AS ict_pct_gdp,
+          MAX(CASE WHEN m.series_id = 'Y034RC1Q027SBEA' THEN m.value END) AS software_usd_b,
+          MAX(CASE WHEN m.series_id = 'Y034RC1Q027SBEA_PCT_GDP' THEN m.value END) AS software_pct_gdp,
+          MAX(CASE WHEN m.series_id = 'B935RC1Q027SBEA' THEN m.value END) AS computers_usd_b,
+          MAX(CASE WHEN m.series_id = 'B935RC1Q027SBEA_PCT_GDP' THEN m.value END) AS computers_pct_gdp,
+          MAX(CASE WHEN m.series_id = 'B985RC1Q027SBEA' THEN m.value END) AS comm_equip_usd_b,
+          MAX(CASE WHEN m.series_id = 'B985RC1Q027SBEA_PCT_GDP' THEN m.value END) AS comm_equip_pct_gdp,
+          MAX(CASE WHEN m.series_id = 'Y001RC1Q027SBEA' THEN m.value END) AS ipp_usd_b,
+          MAX(CASE WHEN m.series_id = 'Y001RC1Q027SBEA_PCT_GDP' THEN m.value END) AS ipp_pct_gdp,
+          MAX(CASE WHEN m.series_id = 'Y006RC1Q027SBEA' THEN m.value END) AS rd_usd_b,
+          MAX(CASE WHEN m.series_id = 'Y006RC1Q027SBEA_PCT_GDP' THEN m.value END) AS rd_pct_gdp,
+          MAX(CASE WHEN m.series_id = 'PNFI' THEN m.value END) AS pnfi_usd_b,
+          MAX(CASE WHEN m.series_id = 'PNFI_PCT_GDP' THEN m.value END) AS pnfi_pct_gdp,
+          MAX(CASE WHEN m.series_id = 'CENSUS_C30_DATA_CENTER' THEN m.value END) AS dc_construction_usd_b,
+          MAX(CASE WHEN m.series_id = 'CENSUS_C30_DC_PCT_GDP' THEN m.value END) AS dc_construction_pct_gdp,
+          MAX(CASE WHEN m.series_id = 'B935_PLUS_C30_DC' THEN m.value END) AS computers_plus_dc_usd_b,
+          MAX(CASE WHEN m.series_id = 'B935_PLUS_C30_DC_PCT_GDP' THEN m.value END) AS computers_plus_dc_pct_gdp,
+          MAX(CASE WHEN m.series_id = 'COE_PCT_GDP' THEN m.value END) AS coe_pct_gdp,
+          MAX(CASE WHEN m.series_id = 'COE_PCT_GDI' THEN m.value END) AS coe_pct_gdi,
+          MAX(CASE WHEN m.series_id = 'PRS85006173' THEN m.value END) AS bls_labor_share_idx,
+          MAX(CASE WHEN m.series_id = 'PRS84006173' THEN m.value END) AS bls_business_labor_share_idx
+        FROM macro_labor_series m
+        WHERE m.provider_id = 'fred-bls'
+          AND m.period_granularity = 'quarterly'
+        GROUP BY m.period
+      )
+      SELECT
+        p.period,
+        p.gdp_usd_b,
+        p.gdi_usd_b,
+        p.coe_usd_b,
+        p.ict_usd_b,
+        p.ict_pct_gdp,
+        CASE
+          WHEN p.ict_pct_gdp IS NOT NULL AND pk.ict_2000q4_pct_gdp IS NOT NULL
+          THEN ROUND(p.ict_pct_gdp - pk.ict_2000q4_pct_gdp, 3)
+        END AS ict_vs_2000q4_peak_pp,
+        p.software_usd_b,
+        p.software_pct_gdp,
+        p.computers_usd_b,
+        p.computers_pct_gdp,
+        p.comm_equip_usd_b,
+        p.comm_equip_pct_gdp,
+        p.ipp_usd_b,
+        p.ipp_pct_gdp,
+        p.rd_usd_b,
+        p.rd_pct_gdp,
+        p.pnfi_usd_b,
+        p.pnfi_pct_gdp,
+        p.dc_construction_usd_b,
+        p.dc_construction_pct_gdp,
+        p.computers_plus_dc_usd_b,
+        p.computers_plus_dc_pct_gdp,
+        p.coe_pct_gdp,
+        p.coe_pct_gdi,
+        p.bls_labor_share_idx,
+        p.bls_business_labor_share_idx
+      FROM pivoted p
+      CROSS JOIN peak_2000q4 pk
+      ORDER BY p.period ASC
+    `
+  },
+  {
+    name: 'v_white_collar_and_apprenticeship_cliff',
+    sql: `
+      CREATE VIEW v_white_collar_and_apprenticeship_cliff AS
+      SELECT
+        'macro_labor_series' AS panel_table,
+        CASE
+          WHEN m.region_or_segment LIKE 'nyfed_major_%' THEN 'major_outcomes_2024'
+          WHEN m.metric_name IN ('white_collar_employment_k', 'manufacturing_employment_k') THEN 'employment'
+          WHEN m.metric_name = 'white_collar_wage_index' THEN 'wages'
+          WHEN m.metric_name IN ('jolts_hires_rate_pct', 'job_postings_index') THEN 'hiring_flow'
+          WHEN m.metric_name = 'entry_level_hiring_share' THEN 'apprenticeship_stock_cps11b'
+          ELSE 'unemployment_underemployment'
+        END AS panel_domain,
+        m.obs_id AS record_id,
+        m.series_id,
+        m.country_iso2,
+        m.region_or_segment AS segment,
+        m.metric_name,
+        m.period,
+        m.period_granularity,
+        m.observation_kind,
+        m.value,
+        m.unit,
+        m.evidence_tier,
+        m.source_id,
+        ps.title AS source_title,
+        ps.canonical_url AS source_url
+      FROM macro_labor_series m
+      JOIN sources ps ON ps.source_id = m.source_id
+      WHERE m.provider_id = 'fred-bls'
+        AND m.metric_name IN (
+          'white_collar_employment_k',
+          'manufacturing_employment_k',
+          'white_collar_wage_index',
+          'jolts_hires_rate_pct',
+          'job_postings_index',
+          'unemployment_rate_u3_pct',
+          'unemployment_rate_u6_pct',
+          'prime_age_epop_pct',
+          'recent_grad_underemployment_pct',
+          'entry_level_hiring_share'
+        )
+      UNION ALL
+      SELECT
+        'sociology_indicators' AS panel_table,
+        'apprenticeship_stock_cps11b' AS panel_domain,
+        s.record_id,
+        'BLS_CPS11B_SOC' AS series_id,
+        s.country_iso2,
+        s.segment,
+        s.metric_name,
+        s.period,
+        'annual' AS period_granularity,
+        'actual_final' AS observation_kind,
+        s.value,
+        s.unit,
+        'E1_DISCLOSED_EXACT' AS evidence_tier,
+        s.source_id,
+        ps.title AS source_title,
+        ps.canonical_url AS source_url
+      FROM sociology_indicators s
+      JOIN sources ps ON ps.source_id = s.source_id
+      WHERE s.metric_name = 'entry_level_white_collar_hiring_share_pct'
+      ORDER BY panel_domain ASC, segment ASC, metric_name ASC, period ASC, series_id ASC
+    `
   }
 ]
 

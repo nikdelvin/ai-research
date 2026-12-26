@@ -134,7 +134,13 @@
     demand and payroll-tax receipts unless productivity dividends recycle rapidly into lower consumer prices,
     new human-complementary occupations, or capital/compute taxation.
   quantified_elasticity_or_threshold: >-
-    OECD labor/payroll tax share 60-75% vs. robot-FTE breakeven crossing regional manufacturing/warehouse wages
+    OECD labor/payroll tax share 60-75% vs. robot-FTE breakeven crossing regional manufacturing/warehouse wages;
+    U.S. cognitive-front P4.20 baselines (2026): BEA COE/GDP 49.754% (-426 bps 2000-Q3..2019-Q4 vs. -138 bps
+    2024-Q4..2026-Q3; BLS PRS85006173 93.279), broad A679 ICT 5.382% GDP ($1,779.7B SAAR; B935+C30 DC 1.822% /
+    $602.5B SAAR; Oct-26p DC $105.19B = 68.28% of Private Office), NY Fed recent-grad unemp 5.227% (5.892% Oct-25
+    peak; 2024 ACS CE 7.783% / CS 6.992%; real BA early median -5.37% from 2023), Indeed Software Dev 81.972
+    (vs. 229.202 Feb-22 monthly-mean peak), CSR 20-24 share -191 bps (15.60%->13.69%, 2019->2025), vs. flat
+    CPS 11b 20-24 Software Dev stock 6.21% (140k in 2025 vs. 129k in 2024)
   linked_blocker_ids:
     - blk/macro-demand-fiscal-shock
   favors_regime_ids:
@@ -144,10 +150,25 @@
     - regime-a-fast-rsi
   counter_mechanism_notes: >-
     Severe demographic shrinkage across China, Europe, Japan, and South Korea creates structural labor shortages
-    where automation may backfill retiring cohorts rather than trigger mass involuntary unemployment.
-  empirical_status: structural_hypothesis
+    where automation may backfill retiring cohorts rather than trigger mass involuntary unemployment. On the U.S.
+    cognitive front (P4.20), 2021-2022 ZIRP over-hiring unwind, +394 bps DFII10 tightening (-1.08%->2.86%),
+    CS/CE degree supply surges, and pre-2019 secular labor-share trends confound AI displacement claims while
+    U-3 stays 4.0%, prime-age EPOP sits at 80.7%, Information JOLTS rebounded to 3.9%, incumbent real wages beat
+    CPI (+2.96%-4.96%), and Legal (+6.20%), Consulting (+5.28%), and Scientific R&D (+2.37%) hit all-time highs.
+  empirical_status: partially_observed
   source_ids:
     - src-tesla-optimus-20k-week-2026
+    - src-fred-bea-nipa-capex-labor-2026
+    - src-fred-bls-labor-productivity-2026
+    - src-fred-cpiaucsl-deflator-2026
+    - src-fred-indeed-job-postings-2026
+    - src-bls-api-v1-naics51-54-2026
+    - src-census-c30-privsatime-2026
+    - src-nyfed-college-unemployment-2026
+    - src-nyfed-college-underemployment-2026
+    - src-nyfed-college-wages-2026
+    - src-nyfed-college-outcomes-by-major-2024
+    - src-bls-cps-table11b-2019-2025
 
 - id: mech-spof-geopolitics-vs-defense-floor
   name: Hardware Supply-Chain SPOF Concentration vs. Sovereign Defense Floor Underwriting

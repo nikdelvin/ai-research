@@ -249,6 +249,7 @@ export const MacroEconomicSeriesSchema = z.object({
   country_iso2: CountryOrGlobalSchema,
   metric_name: z.enum([
     'ict_capex_pct_gdp',
+    'ict_capex_usd_b',
     'labor_share_gdp',
     'entry_level_hiring_share',
     'industrial_electricity_price',
@@ -257,7 +258,11 @@ export const MacroEconomicSeriesSchema = z.object({
     'electricity_retail_sales_twh',
     'datacenter_electricity_twh',
     'datacenter_electricity_share_pct',
+    'white_collar_employment_k',
     'white_collar_wage_index',
+    'job_postings_index',
+    'jolts_hires_rate_pct',
+    'recent_grad_underemployment_pct',
     'grid_interconnection_queue_years',
     'grid_queue_active_gw',
     'grid_queue_completion_rate_pct',
@@ -280,7 +285,7 @@ export const MacroEconomicSeriesSchema = z.object({
     .enum(['actual_final', 'actual_preliminary', 'estimate', 'projection_base', 'projection_low', 'projection_high'])
     .nullable()
     .default(null),
-  period_granularity: z.enum(['annual', 'monthly', 'ytd', 'multi_year_cohort']).nullable().default(null),
+  period_granularity: z.enum(['annual', 'quarterly', 'monthly', 'ytd', 'multi_year_cohort']).nullable().default(null),
   evidence_tier: EvidenceTierSchema.nullable().default(null),
   notes: z.string().min(1).nullable().default(null)
 })
