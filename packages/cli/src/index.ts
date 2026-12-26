@@ -16,6 +16,7 @@ import {
   type SyncAdapter
 } from '@ai-research/pipeline'
 import { DATASET_MANIFEST } from '@ai-research/schema'
+import { analyzeAutomationDemand } from './automation-demand.ts'
 import { analyzeHistoricalBubbles } from './bubble-cliometrics.ts'
 import { buildDatabase } from './db-builder.ts'
 import { analyzeMacroDebt } from './macro-debt-analysis.ts'
@@ -80,6 +81,7 @@ Usage:
   bun run analyze:spof [--json]                                 Run reproducible Ring 2 P4.11 SPOF DAG & compound-shock modeling suite
   bun run macro-audit [--json]                                  Run Ring 2 P4.21 GPU depreciation, reconsolidated leverage & credit audit
   bun run analyze:bubbles [--json]                              Run Ring 2 P4.22 historical tech-bubble cliometrics (1840-2026)
+  bun run analyze:demand [--json]                               Run Ring 2 P4.23 automation-demand paradox & 3 equilibria suite
   bun run inventory:models [--json] [--write] [--html <path>]   Generate 5-state epistemic 1,199-model coverage inventory & gap audit
   bun run inventory:ring1b [--json] [--write] [--html <path>]   Generate 5-domain Ring 1B epistemic coverage inventory & HTML explorer
   bun run runner:status [--json]                                Show Autonomous Phase Runner (Phases 4-8) state & remaining steps
@@ -754,6 +756,49 @@ const main = async (): Promise<void> => {
     )
     console.log(
       `P4.21 Anchors: 5-Hyperscaler OCF=$${p421.fiveHyperscalerTtmOcfUsdB}B | PV70=${p421.fiveHyperscalerTier3Pv70ToEbitda}x | Contingent Pool=$${p421.netContingentOffBsPoolUsdB}B | 6-Firm Cap=$${p421.sixFirmMarketCapUsdT}T | NVDA P/E=${p421.nvidiaTrailingPe}x | 2026 Patience 5d perm p=${p421.patience2026FiveDayPermP}`
+    )
+    return
+  }
+
+  if (command === 'analyze:demand') {
+    const jsonFlag = args.includes('--json')
+    const report = analyzeAutomationDemand(dbPath)
+    if (jsonFlag) {
+      console.log(JSON.stringify(report, null, 2))
+      return
+    }
+    const a = report.anchors
+    const d = report.laborShareDecomposition
+    const p = report.equilibrium3KaleckianFiscalParadox.capexDemandParadox
+    const eq2 = report.equilibrium2TwoElasticityJevons
+    console.log('=== Ring 2 P4.23 Macroeconomic Labor-Displacement & Aggregate-Demand Paradox ===')
+    console.log(`NOTE: ${report.academicDisclaimer}`)
+    console.log(`VERDICT: ${report.overallVerdict}`)
+    console.log(
+      `Anchors (2026-Q3): GDP=$${a.gdpUsdB}B | GDI=$${a.gdiUsdB}B | COE=$${a.coeUsdB}B (${a.coePctGdp}% GDP / ${a.coePctGdi}% GDI) | BLS=${a.blsLaborShareIdx} | ICT=${a.ictPctGdp}% | B935+DC=${a.computersPlusDcPctGdp}%`
+    )
+    console.log(
+      `5-Hyperscaler Coupling: True-TTM CapEx=$${a.fiveHyperscalerTtmCapexUsdB}B (${a.ttmCapexPctCoe}% COE / ${a.ttmCapexPctGdp}% GDP) | Q-ann=$${a.fiveHyperscalerQAnnCapexUsdB}B (${a.qAnnCapexPctCoe}% COE) | Hurdle=$${p.aiRevHurdleRangeUsdB[0]}B-$${p.aiRevHurdleRangeUsdB[1]}B/yr (${p.aiRevHurdlePctGdpRange[0]}%-${p.aiRevHurdlePctGdpRange[1]}% GDP / ${p.aiRevHurdlePctCoeRange[0]}%-${p.aiRevHurdlePctCoeRange[1]}% COE)`
+    )
+    console.log(
+      `Labor-Share Drift (COE/GDP): pre-2019=${d.coePctGdp[0]?.annualizedBpsOrPtsPerYr} bps/yr | 2019-2024=${d.coePctGdp[1]?.annualizedBpsOrPtsPerYr} bps/yr | 2024-2026=${d.coePctGdp[2]?.annualizedBpsOrPtsPerYr} bps/yr (${d.aiRampVsPre2019PaceRatioCoeGdp}x pace)`
+    )
+    console.log(
+      `Compute-vs-Labor Jevons Proof: ${eq2.computeVsLaborProof.priceDeflationMultiple}x deflation w/ eps_c=${eq2.computeVsLaborProof.epsilonCompute} => spend ratio ${eq2.computeVsLaborProof.computeSpendRatio}x, while sector ΔL=${eq2.computeVsLaborProof.sectorNetLaborChangePct}% (bothCoexist=${eq2.computeVsLaborProof.bothCoexist})`
+    )
+    console.table(
+      report.scorecard.rows.map((r) => ({
+        id: r.indicator_id,
+        panel: r.panel_dimension,
+        base: `${r.baseline_period}:${r.baseline_value}`,
+        latest: `${r.latest_period}:${r.latest_value}`,
+        delta: `${r.delta_value} ${r.delta_unit}`,
+        alignment: r.current_signal_alignment
+      }))
+    )
+    console.log('Alignment Counts:', JSON.stringify(report.scorecard.alignmentCounts))
+    console.log(
+      `Kaleckian ΔC (ΔMPC=0.50): -3pp=$${p.deltaCAtMinus3PpAnd05MpcUsdB}B | -5pp=$${p.deltaCAtMinus5PpAnd05MpcUsdB}B (${p.ratioMinus5PpDeltaCToHurdleLow}x low hurdle) | -10pp=$${p.deltaCAtMinus10PpAnd05MpcUsdB}B`
     )
     return
   }

@@ -128,7 +128,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(existsSync(dbResult.dbPath)).toBe(true)
       expect(existsSync(dbResult.croissantPath)).toBe(true)
       expect(dbResult.ftsIndexedRows).toBeGreaterThanOrEqual(200)
-      expect(dbResult.viewsWritten.length).toBe(44)
+      expect(dbResult.viewsWritten.length).toBe(45)
       expect(existsSync(join(tmpDist, 'views', 'v_geopolitical_export_controls.json'))).toBe(true)
       expect(existsSync(join(tmpDist, 'views', 'v_supply_chain_disasters.json'))).toBe(true)
       expect(existsSync(join(tmpDist, 'views', 'v_spof_blast_radius.json'))).toBe(true)
@@ -139,6 +139,39 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(existsSync(join(tmpDist, 'views', 'v_white_collar_and_apprenticeship_cliff.json'))).toBe(true)
       expect(existsSync(join(tmpDist, 'views', 'v_macro_debt_reconsolidation.json'))).toBe(true)
       expect(existsSync(join(tmpDist, 'views', 'v_historical_bubble_cliometrics.json'))).toBe(true)
+      expect(existsSync(join(tmpDist, 'views', 'v_automation_demand_signals.json'))).toBe(true)
+
+      const demandRows = JSON.parse(
+        readFileSync(join(tmpDist, 'views', 'v_automation_demand_signals.json'), 'utf-8')
+      ) as {
+        indicator_id: string
+        panel_dimension: string
+        baseline_period: string
+        baseline_value: number | null
+        latest_value: number | null
+        delta_value: number | null
+        source_id: string
+      }[]
+      expect(demandRows.length).toBe(16)
+      expect(
+        demandRows.every((r) => r.baseline_value !== null && r.latest_value !== null && r.delta_value !== null)
+      ).toBe(true)
+      expect(demandRows.every((r) => r.source_id.length > 0)).toBe(true)
+      const panelCounts = demandRows.reduce<Record<string, number>>((acc, r) => {
+        acc[r.panel_dimension] = (acc[r.panel_dimension] ?? 0) + 1
+        return acc
+      }, {})
+      expect(panelCounts).toEqual({
+        factor_share: 3,
+        sector_output_employment: 6,
+        wages_and_apprenticeship: 5,
+        capex_demand_coupling: 2
+      })
+      expect(demandRows.find((r) => r.indicator_id === 'coe_share_of_gdp_sec')?.latest_value).toBe(49.754)
+      expect(demandRows.find((r) => r.indicator_id === 'cps11b_age20_24_sw_dev_share_pct')?.baseline_period).toBe(
+        '2020'
+      )
+      expect(demandRows.find((r) => r.indicator_id === 'hyperscaler_ttm_capex_pct_us_coe')?.latest_value).toBe(4.314)
 
       const bubbleRows = JSON.parse(
         readFileSync(join(tmpDist, 'views', 'v_historical_bubble_cliometrics.json'), 'utf-8')

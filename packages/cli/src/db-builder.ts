@@ -2418,6 +2418,445 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
       CROSS JOIN ai_ref
       ORDER BY hb.era_start_year ASC
     `
+  },
+  {
+    name: 'v_automation_demand_signals',
+    sql: `
+      CREATE VIEW v_automation_demand_signals AS
+      WITH h5_orgs(org_id) AS (
+        VALUES ('alphabet'), ('amazon'), ('meta-ai'), ('microsoft'), ('oracle')
+      ),
+      h5_fy22 AS (
+        SELECT ROUND(SUM(cf.capex_usd_b), 3) AS capex_fy22_usd_b
+        FROM corporate_financials cf
+        JOIN h5_orgs h ON h.org_id = cf.org_id
+        WHERE cf.period_kind = 'annual' AND cf.fiscal_period = 'FY2022'
+      ),
+      h5_ttm AS (
+        SELECT ROUND(SUM(r.ttm_capex_usd_b), 3) AS capex_ttm_usd_b
+        FROM v_macro_debt_reconsolidation r
+        JOIN h5_orgs h ON h.org_id = r.org_id
+      ),
+      coe_22q4 AS (
+        SELECT coe_usd_b FROM v_macro_capex_and_labor_share WHERE period = '2022-Q4'
+      ),
+      coe_26q3 AS (
+        SELECT coe_usd_b FROM v_macro_capex_and_labor_share WHERE period = '2026-Q3'
+      ),
+      signals AS (
+        SELECT
+          'coe_share_of_gdp_sec' AS indicator_id,
+          'factor_share' AS panel_dimension,
+          'BEA Compensation of Employees / GDP (Post-2019 Secular Drift)' AS indicator_name,
+          '2019-Q4' AS baseline_period,
+          (SELECT coe_pct_gdp FROM v_macro_capex_and_labor_share WHERE period = '2019-Q4') AS baseline_value,
+          '2026-Q3' AS latest_period,
+          (SELECT coe_pct_gdp FROM v_macro_capex_and_labor_share WHERE period = '2026-Q3') AS latest_value,
+          ROUND(
+            (SELECT coe_pct_gdp FROM v_macro_capex_and_labor_share WHERE period = '2026-Q3') -
+            (SELECT coe_pct_gdp FROM v_macro_capex_and_labor_share WHERE period = '2019-Q4'),
+            3
+          ) AS delta_value,
+          'pp' AS delta_unit,
+          'percent_of_gdp' AS unit,
+          '>= 51.0% (reinstatement stabilizes share)' AS eq1_reinstatement_threshold,
+          '50.0%-51.5% (elastic output offsets labor saving)' AS eq2_jevons_threshold,
+          '< 48.0% (sustained demand-eroding shift)' AS eq3_collapse_threshold,
+          CASE
+            WHEN (SELECT coe_pct_gdp FROM v_macro_capex_and_labor_share WHERE period = '2026-Q3') < 48.0 THEN 'eq3_collapse_confirmed'
+            WHEN (SELECT coe_pct_gdp FROM v_macro_capex_and_labor_share WHERE period = '2026-Q3') < 50.5 THEN 'amber_mixed_or_confounded'
+            ELSE 'eq1_eq2_resilient'
+          END AS current_signal_alignment,
+          'src-fred-bea-nipa-capex-labor-2026' AS source_id
+        UNION ALL
+        SELECT
+          'coe_share_of_gdp_ai_ramp',
+          'factor_share',
+          'BEA Compensation of Employees / GDP (AI-Ramp Window)',
+          '2024-Q4',
+          (SELECT coe_pct_gdp FROM v_macro_capex_and_labor_share WHERE period = '2024-Q4'),
+          '2026-Q3',
+          (SELECT coe_pct_gdp FROM v_macro_capex_and_labor_share WHERE period = '2026-Q3'),
+          ROUND(
+            (SELECT coe_pct_gdp FROM v_macro_capex_and_labor_share WHERE period = '2026-Q3') -
+            (SELECT coe_pct_gdp FROM v_macro_capex_and_labor_share WHERE period = '2024-Q4'),
+            3
+          ),
+          'pp',
+          'percent_of_gdp',
+          '>= -0.5 pp (new tasks absorb automation)',
+          '-0.5 to +0.5 pp (volume growth balances displacement)',
+          '<= -2.5 pp (accelerated capital substitution)',
+          CASE
+            WHEN (
+              (SELECT coe_pct_gdp FROM v_macro_capex_and_labor_share WHERE period = '2026-Q3') -
+              (SELECT coe_pct_gdp FROM v_macro_capex_and_labor_share WHERE period = '2024-Q4')
+            ) <= -2.5 THEN 'eq3_collapse_confirmed'
+            WHEN (
+              (SELECT coe_pct_gdp FROM v_macro_capex_and_labor_share WHERE period = '2026-Q3') -
+              (SELECT coe_pct_gdp FROM v_macro_capex_and_labor_share WHERE period = '2024-Q4')
+            ) <= -0.75 THEN 'amber_mixed_or_confounded'
+            ELSE 'eq1_eq2_resilient'
+          END,
+          'src-fred-bea-nipa-capex-labor-2026'
+        UNION ALL
+        SELECT
+          'bls_nonfarm_labor_share_idx',
+          'factor_share',
+          'BLS Nonfarm Business Labor Share Index (2017=100)',
+          '2019-Q4',
+          (SELECT bls_labor_share_idx FROM v_macro_capex_and_labor_share WHERE period = '2019-Q4'),
+          '2026-Q3',
+          (SELECT bls_labor_share_idx FROM v_macro_capex_and_labor_share WHERE period = '2026-Q3'),
+          ROUND(
+            (SELECT bls_labor_share_idx FROM v_macro_capex_and_labor_share WHERE period = '2026-Q3') -
+            (SELECT bls_labor_share_idx FROM v_macro_capex_and_labor_share WHERE period = '2019-Q4'),
+            3
+          ),
+          'index_pts',
+          'index_2017_100',
+          '>= 97.0 (reinstatement restores business share)',
+          '95.0-99.0 (broad elastic demand stabilizes)',
+          '< 90.0 (structural business labor-share drop)',
+          CASE
+            WHEN (SELECT bls_labor_share_idx FROM v_macro_capex_and_labor_share WHERE period = '2026-Q3') < 90.0 THEN 'eq3_collapse_confirmed'
+            WHEN (SELECT bls_labor_share_idx FROM v_macro_capex_and_labor_share WHERE period = '2026-Q3') < 96.0 THEN 'amber_mixed_or_confounded'
+            ELSE 'eq1_eq2_resilient'
+          END,
+          'src-fred-bls-labor-productivity-2026'
+        UNION ALL
+        SELECT
+          'us_prime_age_epop_pct',
+          'sector_output_employment',
+          'U.S. Prime-Age (25-54) Employment-Population Ratio',
+          '2019-12',
+          (SELECT value FROM macro_labor_series WHERE series_id = 'LNS12300060' AND region_or_segment = 'us_prime_age_25_54_epop' AND period = '2019-12'),
+          '2026-11',
+          (SELECT value FROM macro_labor_series WHERE series_id = 'LNS12300060' AND region_or_segment = 'us_prime_age_25_54_epop' AND period = '2026-11'),
+          ROUND(
+            (SELECT value FROM macro_labor_series WHERE series_id = 'LNS12300060' AND region_or_segment = 'us_prime_age_25_54_epop' AND period = '2026-11') -
+            (SELECT value FROM macro_labor_series WHERE series_id = 'LNS12300060' AND region_or_segment = 'us_prime_age_25_54_epop' AND period = '2019-12'),
+            3
+          ),
+          'pp',
+          'percent',
+          '>= 80.0% (broad workforce absorption)',
+          '>= 80.0% (elastic sectors absorb entrants)',
+          '< 78.5% (non-recession structural drop)',
+          CASE
+            WHEN (SELECT value FROM macro_labor_series WHERE series_id = 'LNS12300060' AND region_or_segment = 'us_prime_age_25_54_epop' AND period = '2026-11') < 78.5 THEN 'eq3_collapse_confirmed'
+            WHEN (SELECT value FROM macro_labor_series WHERE series_id = 'LNS12300060' AND region_or_segment = 'us_prime_age_25_54_epop' AND period = '2026-11') < 80.0 THEN 'amber_mixed_or_confounded'
+            ELSE 'eq1_eq2_resilient'
+          END,
+          (SELECT source_id FROM macro_labor_series WHERE series_id = 'LNS12300060' AND region_or_segment = 'us_prime_age_25_54_epop' AND period = '2026-11')
+        UNION ALL
+        SELECT
+          'us_unemployment_u3_pct',
+          'sector_output_employment',
+          'U.S. Aggregate Unemployment Rate (U-3)',
+          '2019-12',
+          (SELECT value FROM macro_labor_series WHERE series_id = 'UNRATE' AND region_or_segment = 'us_aggregate_u3' AND period = '2019-12'),
+          '2026-11',
+          (SELECT value FROM macro_labor_series WHERE series_id = 'UNRATE' AND region_or_segment = 'us_aggregate_u3' AND period = '2026-11'),
+          ROUND(
+            (SELECT value FROM macro_labor_series WHERE series_id = 'UNRATE' AND region_or_segment = 'us_aggregate_u3' AND period = '2026-11') -
+            (SELECT value FROM macro_labor_series WHERE series_id = 'UNRATE' AND region_or_segment = 'us_aggregate_u3' AND period = '2019-12'),
+            3
+          ),
+          'pp',
+          'percent',
+          '< 4.5% (reinstatement keeps frictional U-3)',
+          '< 4.5% (demand growth clears displaced workers)',
+          '>= 5.5% (structural white-collar spillover)',
+          CASE
+            WHEN (SELECT value FROM macro_labor_series WHERE series_id = 'UNRATE' AND region_or_segment = 'us_aggregate_u3' AND period = '2026-11') >= 5.5 THEN 'eq3_collapse_confirmed'
+            WHEN (SELECT value FROM macro_labor_series WHERE series_id = 'UNRATE' AND region_or_segment = 'us_aggregate_u3' AND period = '2026-11') >= 4.5 THEN 'amber_mixed_or_confounded'
+            ELSE 'eq1_eq2_resilient'
+          END,
+          (SELECT source_id FROM macro_labor_series WHERE series_id = 'UNRATE' AND region_or_segment = 'us_aggregate_u3' AND period = '2026-11')
+        UNION ALL
+        SELECT
+          'naics_51_info_employment_k',
+          'sector_output_employment',
+          'NAICS 51 Information Employment (Thousands)',
+          '2022-10',
+          (SELECT value FROM macro_labor_series WHERE series_id = 'USINFO' AND region_or_segment = 'naics_51_information' AND period = '2022-10'),
+          '2026-11',
+          (SELECT value FROM macro_labor_series WHERE series_id = 'USINFO' AND region_or_segment = 'naics_51_information' AND period = '2026-11'),
+          ROUND(
+            ((SELECT value FROM macro_labor_series WHERE series_id = 'USINFO' AND region_or_segment = 'naics_51_information' AND period = '2026-11') -
+            (SELECT value FROM macro_labor_series WHERE series_id = 'USINFO' AND region_or_segment = 'naics_51_information' AND period = '2022-10')) * 100.0 /
+            (SELECT value FROM macro_labor_series WHERE series_id = 'USINFO' AND region_or_segment = 'naics_51_information' AND period = '2022-10'),
+            2
+          ),
+          'pct',
+          'thousands',
+          '>= -2.0% vs. 2022-10 (new digital roles offset)',
+          '>= +5.0% vs. 2022-10 (Labor-Jevons expansion)',
+          '<= -15.0% vs. 2022-10 (sustained contraction)',
+          CASE
+            WHEN ROUND(((SELECT value FROM macro_labor_series WHERE series_id = 'USINFO' AND region_or_segment = 'naics_51_information' AND period = '2026-11') - (SELECT value FROM macro_labor_series WHERE series_id = 'USINFO' AND region_or_segment = 'naics_51_information' AND period = '2022-10')) * 100.0 / (SELECT value FROM macro_labor_series WHERE series_id = 'USINFO' AND region_or_segment = 'naics_51_information' AND period = '2022-10'), 2) <= -15.0 THEN 'eq3_collapse_confirmed'
+            WHEN ROUND(((SELECT value FROM macro_labor_series WHERE series_id = 'USINFO' AND region_or_segment = 'naics_51_information' AND period = '2026-11') - (SELECT value FROM macro_labor_series WHERE series_id = 'USINFO' AND region_or_segment = 'naics_51_information' AND period = '2022-10')) * 100.0 / (SELECT value FROM macro_labor_series WHERE series_id = 'USINFO' AND region_or_segment = 'naics_51_information' AND period = '2022-10'), 2) < -2.0 THEN 'amber_mixed_or_confounded'
+            ELSE 'eq1_eq2_resilient'
+          END,
+          (SELECT source_id FROM macro_labor_series WHERE series_id = 'USINFO' AND region_or_segment = 'naics_51_information' AND period = '2026-11')
+        UNION ALL
+        SELECT
+          'naics_5415_comp_sys_design_k',
+          'sector_output_employment',
+          'NAICS 5415 Computer Systems Design Employment (Thousands)',
+          '2022-10',
+          (SELECT value FROM macro_labor_series WHERE series_id = 'CES6054150001' AND region_or_segment = 'naics_5415_computer_systems_design' AND period = '2022-10'),
+          '2026-11',
+          (SELECT value FROM macro_labor_series WHERE series_id = 'CES6054150001' AND region_or_segment = 'naics_5415_computer_systems_design' AND period = '2026-11'),
+          ROUND(
+            ((SELECT value FROM macro_labor_series WHERE series_id = 'CES6054150001' AND region_or_segment = 'naics_5415_computer_systems_design' AND period = '2026-11') -
+            (SELECT value FROM macro_labor_series WHERE series_id = 'CES6054150001' AND region_or_segment = 'naics_5415_computer_systems_design' AND period = '2022-10')) * 100.0 /
+            (SELECT value FROM macro_labor_series WHERE series_id = 'CES6054150001' AND region_or_segment = 'naics_5415_computer_systems_design' AND period = '2022-10'),
+            2
+          ),
+          'pct',
+          'thousands',
+          '>= -2.0% vs. 2022-10 (integration/AI ops offset)',
+          '>= +5.0% vs. 2022-10 (software Labor-Jevons)',
+          '<= -10.0% vs. 2022-10 (coding substitution dominates)',
+          CASE
+            WHEN ROUND(((SELECT value FROM macro_labor_series WHERE series_id = 'CES6054150001' AND region_or_segment = 'naics_5415_computer_systems_design' AND period = '2026-11') - (SELECT value FROM macro_labor_series WHERE series_id = 'CES6054150001' AND region_or_segment = 'naics_5415_computer_systems_design' AND period = '2022-10')) * 100.0 / (SELECT value FROM macro_labor_series WHERE series_id = 'CES6054150001' AND region_or_segment = 'naics_5415_computer_systems_design' AND period = '2022-10'), 2) <= -10.0 THEN 'eq3_collapse_confirmed'
+            WHEN ROUND(((SELECT value FROM macro_labor_series WHERE series_id = 'CES6054150001' AND region_or_segment = 'naics_5415_computer_systems_design' AND period = '2026-11') - (SELECT value FROM macro_labor_series WHERE series_id = 'CES6054150001' AND region_or_segment = 'naics_5415_computer_systems_design' AND period = '2022-10')) * 100.0 / (SELECT value FROM macro_labor_series WHERE series_id = 'CES6054150001' AND region_or_segment = 'naics_5415_computer_systems_design' AND period = '2022-10'), 2) < -2.0 THEN 'amber_mixed_or_confounded'
+            ELSE 'eq1_eq2_resilient'
+          END,
+          (SELECT source_id FROM macro_labor_series WHERE series_id = 'CES6054150001' AND region_or_segment = 'naics_5415_computer_systems_design' AND period = '2026-11')
+        UNION ALL
+        SELECT
+          'naics_5411_legal_employment_k',
+          'sector_output_employment',
+          'NAICS 5411 Legal Services Employment (Thousands)',
+          '2022-10',
+          (SELECT value FROM macro_labor_series WHERE series_id = 'CES6054110001' AND region_or_segment = 'naics_5411_legal_services' AND period = '2022-10'),
+          '2026-11',
+          (SELECT value FROM macro_labor_series WHERE series_id = 'CES6054110001' AND region_or_segment = 'naics_5411_legal_services' AND period = '2026-11'),
+          ROUND(
+            ((SELECT value FROM macro_labor_series WHERE series_id = 'CES6054110001' AND region_or_segment = 'naics_5411_legal_services' AND period = '2026-11') -
+            (SELECT value FROM macro_labor_series WHERE series_id = 'CES6054110001' AND region_or_segment = 'naics_5411_legal_services' AND period = '2022-10')) * 100.0 /
+            (SELECT value FROM macro_labor_series WHERE series_id = 'CES6054110001' AND region_or_segment = 'naics_5411_legal_services' AND period = '2022-10'),
+            2
+          ),
+          'pct',
+          'thousands',
+          '>= 0.0% (liability & judgment preserve headcount)',
+          '>= +3.0% (lower drafting cost expands caseloads)',
+          '<= -3.0% (white-collar contraction spreads)',
+          CASE
+            WHEN ROUND(((SELECT value FROM macro_labor_series WHERE series_id = 'CES6054110001' AND region_or_segment = 'naics_5411_legal_services' AND period = '2026-11') - (SELECT value FROM macro_labor_series WHERE series_id = 'CES6054110001' AND region_or_segment = 'naics_5411_legal_services' AND period = '2022-10')) * 100.0 / (SELECT value FROM macro_labor_series WHERE series_id = 'CES6054110001' AND region_or_segment = 'naics_5411_legal_services' AND period = '2022-10'), 2) <= -3.0 THEN 'eq3_collapse_confirmed'
+            WHEN ROUND(((SELECT value FROM macro_labor_series WHERE series_id = 'CES6054110001' AND region_or_segment = 'naics_5411_legal_services' AND period = '2026-11') - (SELECT value FROM macro_labor_series WHERE series_id = 'CES6054110001' AND region_or_segment = 'naics_5411_legal_services' AND period = '2022-10')) * 100.0 / (SELECT value FROM macro_labor_series WHERE series_id = 'CES6054110001' AND region_or_segment = 'naics_5411_legal_services' AND period = '2022-10'), 2) < 0.0 THEN 'amber_mixed_or_confounded'
+            ELSE 'eq1_eq2_resilient'
+          END,
+          (SELECT source_id FROM macro_labor_series WHERE series_id = 'CES6054110001' AND region_or_segment = 'naics_5411_legal_services' AND period = '2026-11')
+        UNION ALL
+        SELECT
+          'naics_5416_consulting_employment_k',
+          'sector_output_employment',
+          'NAICS 5416 Management Consulting Employment (Thousands)',
+          '2022-10',
+          (SELECT value FROM macro_labor_series WHERE series_id = 'CES6054160001' AND region_or_segment = 'naics_5416_management_consulting' AND period = '2022-10'),
+          '2026-11',
+          (SELECT value FROM macro_labor_series WHERE series_id = 'CES6054160001' AND region_or_segment = 'naics_5416_management_consulting' AND period = '2026-11'),
+          ROUND(
+            ((SELECT value FROM macro_labor_series WHERE series_id = 'CES6054160001' AND region_or_segment = 'naics_5416_management_consulting' AND period = '2026-11') -
+            (SELECT value FROM macro_labor_series WHERE series_id = 'CES6054160001' AND region_or_segment = 'naics_5416_management_consulting' AND period = '2022-10')) * 100.0 /
+            (SELECT value FROM macro_labor_series WHERE series_id = 'CES6054160001' AND region_or_segment = 'naics_5416_management_consulting' AND period = '2022-10'),
+            2
+          ),
+          'pct',
+          'thousands',
+          '>= 0.0% (AI-transformation advisory reinstates)',
+          '>= +3.0% (cheaper analysis lifts advisory demand)',
+          '<= -3.0% (broad NAICS 54 headcount contraction)',
+          CASE
+            WHEN ROUND(((SELECT value FROM macro_labor_series WHERE series_id = 'CES6054160001' AND region_or_segment = 'naics_5416_management_consulting' AND period = '2026-11') - (SELECT value FROM macro_labor_series WHERE series_id = 'CES6054160001' AND region_or_segment = 'naics_5416_management_consulting' AND period = '2022-10')) * 100.0 / (SELECT value FROM macro_labor_series WHERE series_id = 'CES6054160001' AND region_or_segment = 'naics_5416_management_consulting' AND period = '2022-10'), 2) <= -3.0 THEN 'eq3_collapse_confirmed'
+            WHEN ROUND(((SELECT value FROM macro_labor_series WHERE series_id = 'CES6054160001' AND region_or_segment = 'naics_5416_management_consulting' AND period = '2026-11') - (SELECT value FROM macro_labor_series WHERE series_id = 'CES6054160001' AND region_or_segment = 'naics_5416_management_consulting' AND period = '2022-10')) * 100.0 / (SELECT value FROM macro_labor_series WHERE series_id = 'CES6054160001' AND region_or_segment = 'naics_5416_management_consulting' AND period = '2022-10'), 2) < 0.0 THEN 'amber_mixed_or_confounded'
+            ELSE 'eq1_eq2_resilient'
+          END,
+          (SELECT source_id FROM macro_labor_series WHERE series_id = 'CES6054160001' AND region_or_segment = 'naics_5416_management_consulting' AND period = '2026-11')
+        UNION ALL
+        SELECT
+          'real_prof_biz_wage_2022_usd',
+          'wages_and_apprenticeship',
+          'Real Avg Hourly Earnings - Prof. & Business Services (2022 USD)',
+          '2022-10',
+          (SELECT value FROM macro_labor_series WHERE series_id = 'CES6000000003_REAL_2022' AND region_or_segment = 'naics_54_56_prof_biz_services' AND period = '2022-10'),
+          '2026-11',
+          (SELECT value FROM macro_labor_series WHERE series_id = 'CES6000000003_REAL_2022' AND region_or_segment = 'naics_54_56_prof_biz_services' AND period = '2026-11'),
+          ROUND(
+            ((SELECT value FROM macro_labor_series WHERE series_id = 'CES6000000003_REAL_2022' AND region_or_segment = 'naics_54_56_prof_biz_services' AND period = '2026-11') -
+            (SELECT value FROM macro_labor_series WHERE series_id = 'CES6000000003_REAL_2022' AND region_or_segment = 'naics_54_56_prof_biz_services' AND period = '2022-10')) * 100.0 /
+            (SELECT value FROM macro_labor_series WHERE series_id = 'CES6000000003_REAL_2022' AND region_or_segment = 'naics_54_56_prof_biz_services' AND period = '2022-10'),
+            2
+          ),
+          'pct',
+          'real_usd_per_hour_2022',
+          '>= 0.0% (productivity lifts real incumbent wages)',
+          '>= 0.0% (higher output supports real wages)',
+          '<= -2.0% (broad white-collar real wage erosion)',
+          CASE
+            WHEN ROUND(((SELECT value FROM macro_labor_series WHERE series_id = 'CES6000000003_REAL_2022' AND region_or_segment = 'naics_54_56_prof_biz_services' AND period = '2026-11') - (SELECT value FROM macro_labor_series WHERE series_id = 'CES6000000003_REAL_2022' AND region_or_segment = 'naics_54_56_prof_biz_services' AND period = '2022-10')) * 100.0 / (SELECT value FROM macro_labor_series WHERE series_id = 'CES6000000003_REAL_2022' AND region_or_segment = 'naics_54_56_prof_biz_services' AND period = '2022-10'), 2) <= -2.0 THEN 'eq3_collapse_confirmed'
+            WHEN ROUND(((SELECT value FROM macro_labor_series WHERE series_id = 'CES6000000003_REAL_2022' AND region_or_segment = 'naics_54_56_prof_biz_services' AND period = '2026-11') - (SELECT value FROM macro_labor_series WHERE series_id = 'CES6000000003_REAL_2022' AND region_or_segment = 'naics_54_56_prof_biz_services' AND period = '2022-10')) * 100.0 / (SELECT value FROM macro_labor_series WHERE series_id = 'CES6000000003_REAL_2022' AND region_or_segment = 'naics_54_56_prof_biz_services' AND period = '2022-10'), 2) < 0.0 THEN 'amber_mixed_or_confounded'
+            ELSE 'eq1_eq2_resilient'
+          END,
+          (SELECT source_id FROM macro_labor_series WHERE series_id = 'CES6000000003_REAL_2022' AND region_or_segment = 'naics_54_56_prof_biz_services' AND period = '2026-11')
+        UNION ALL
+        SELECT
+          'nyfed_recent_grad_unemp_pct',
+          'wages_and_apprenticeship',
+          'NY Fed Recent College Graduate (22-27) Unemployment Rate',
+          '2019-12',
+          (SELECT value FROM macro_labor_series WHERE series_id = 'NYFED_UNEMP_NYU-RG' AND region_or_segment = 'nyfed_recent_graduates_22_27' AND period = '2019-12'),
+          '2026-09',
+          (SELECT value FROM macro_labor_series WHERE series_id = 'NYFED_UNEMP_NYU-RG' AND region_or_segment = 'nyfed_recent_graduates_22_27' AND period = '2026-09'),
+          ROUND(
+            (SELECT value FROM macro_labor_series WHERE series_id = 'NYFED_UNEMP_NYU-RG' AND region_or_segment = 'nyfed_recent_graduates_22_27' AND period = '2026-09') -
+            (SELECT value FROM macro_labor_series WHERE series_id = 'NYFED_UNEMP_NYU-RG' AND region_or_segment = 'nyfed_recent_graduates_22_27' AND period = '2019-12'),
+            3
+          ),
+          'pp',
+          'percent',
+          '< 4.0% (entry-level ladder stays intact)',
+          '< 4.5% (new junior demand absorbs graduates)',
+          '>= 7.5% (severe apprenticeship-cliff rupture)',
+          CASE
+            WHEN (SELECT value FROM macro_labor_series WHERE series_id = 'NYFED_UNEMP_NYU-RG' AND region_or_segment = 'nyfed_recent_graduates_22_27' AND period = '2026-09') >= 7.5 THEN 'eq3_collapse_confirmed'
+            WHEN (SELECT value FROM macro_labor_series WHERE series_id = 'NYFED_UNEMP_NYU-RG' AND region_or_segment = 'nyfed_recent_graduates_22_27' AND period = '2026-09') >= 4.5 THEN 'amber_mixed_or_confounded'
+            ELSE 'eq1_eq2_resilient'
+          END,
+          (SELECT source_id FROM macro_labor_series WHERE series_id = 'NYFED_UNEMP_NYU-RG' AND region_or_segment = 'nyfed_recent_graduates_22_27' AND period = '2026-09')
+        UNION ALL
+        SELECT
+          'indeed_software_dev_postings_idx',
+          'wages_and_apprenticeship',
+          'Indeed Software Development Job Postings (Feb 2020 = 100)',
+          '2022-02',
+          (SELECT value FROM macro_labor_series WHERE series_id = 'IHLIDXUSTPSOFTDEVE' AND region_or_segment = 'indeed_software_development' AND period = '2022-02'),
+          '2026-12',
+          (SELECT value FROM macro_labor_series WHERE series_id = 'IHLIDXUSTPSOFTDEVE' AND region_or_segment = 'indeed_software_development' AND period = '2026-12'),
+          ROUND(
+            ((SELECT value FROM macro_labor_series WHERE series_id = 'IHLIDXUSTPSOFTDEVE' AND region_or_segment = 'indeed_software_development' AND period = '2026-12') -
+            (SELECT value FROM macro_labor_series WHERE series_id = 'IHLIDXUSTPSOFTDEVE' AND region_or_segment = 'indeed_software_development' AND period = '2022-02')) * 100.0 /
+            (SELECT value FROM macro_labor_series WHERE series_id = 'IHLIDXUSTPSOFTDEVE' AND region_or_segment = 'indeed_software_development' AND period = '2022-02'),
+            2
+          ),
+          'pct',
+          'index_feb2020_100',
+          '>= 120.0 (rebound above pre-pandemic flow)',
+          '>= 100.0 (Labor-Jevons restores hiring flow)',
+          '< 60.0 (structural collapse below 2020 baseline)',
+          CASE
+            WHEN (SELECT value FROM macro_labor_series WHERE series_id = 'IHLIDXUSTPSOFTDEVE' AND region_or_segment = 'indeed_software_development' AND period = '2026-12') < 60.0 THEN 'eq3_collapse_confirmed'
+            WHEN (SELECT value FROM macro_labor_series WHERE series_id = 'IHLIDXUSTPSOFTDEVE' AND region_or_segment = 'indeed_software_development' AND period = '2026-12') < 100.0 THEN 'amber_mixed_or_confounded'
+            ELSE 'eq1_eq2_resilient'
+          END,
+          (SELECT source_id FROM macro_labor_series WHERE series_id = 'IHLIDXUSTPSOFTDEVE' AND region_or_segment = 'indeed_software_development' AND period = '2026-12')
+        UNION ALL
+        SELECT
+          'cps11b_age20_24_sw_dev_share_pct',
+          'wages_and_apprenticeship',
+          'BLS CPS 11b Age 20-24 Share - Software Developers (2018-SOC, 2020 Base)',
+          '2020',
+          (SELECT value FROM macro_labor_series WHERE series_id = 'BLS_CPS11B_AGE20_24' AND region_or_segment = 'software_developers' AND period = '2020'),
+          '2025',
+          (SELECT value FROM macro_labor_series WHERE series_id = 'BLS_CPS11B_AGE20_24' AND region_or_segment = 'software_developers' AND period = '2025'),
+          ROUND(
+            (SELECT value FROM macro_labor_series WHERE series_id = 'BLS_CPS11B_AGE20_24' AND region_or_segment = 'software_developers' AND period = '2025') -
+            (SELECT value FROM macro_labor_series WHERE series_id = 'BLS_CPS11B_AGE20_24' AND region_or_segment = 'software_developers' AND period = '2020'),
+            3
+          ),
+          'pp',
+          'percent',
+          '>= 6.0% (junior coding cohort stock intact)',
+          '>= 6.5% (junior hiring expands w/ output)',
+          '< 4.5% (apprenticeship stock hollowing out)',
+          CASE
+            WHEN (SELECT value FROM macro_labor_series WHERE series_id = 'BLS_CPS11B_AGE20_24' AND region_or_segment = 'software_developers' AND period = '2025') < 4.5 THEN 'eq3_collapse_confirmed'
+            WHEN (SELECT value FROM macro_labor_series WHERE series_id = 'BLS_CPS11B_AGE20_24' AND region_or_segment = 'software_developers' AND period = '2025') < 5.5 THEN 'amber_mixed_or_confounded'
+            ELSE 'eq1_eq2_resilient'
+          END,
+          (SELECT source_id FROM macro_labor_series WHERE series_id = 'BLS_CPS11B_AGE20_24' AND region_or_segment = 'software_developers' AND period = '2025')
+        UNION ALL
+        SELECT
+          'cps11b_age20_24_csr_share_pct',
+          'wages_and_apprenticeship',
+          'BLS CPS 11b Age 20-24 Share - Customer Service Reps',
+          '2019',
+          (SELECT value FROM macro_labor_series WHERE series_id = 'BLS_CPS11B_AGE20_24' AND region_or_segment = 'customer_service_representatives' AND period = '2019'),
+          '2025',
+          (SELECT value FROM macro_labor_series WHERE series_id = 'BLS_CPS11B_AGE20_24' AND region_or_segment = 'customer_service_representatives' AND period = '2025'),
+          ROUND(
+            (SELECT value FROM macro_labor_series WHERE series_id = 'BLS_CPS11B_AGE20_24' AND region_or_segment = 'customer_service_representatives' AND period = '2025') -
+            (SELECT value FROM macro_labor_series WHERE series_id = 'BLS_CPS11B_AGE20_24' AND region_or_segment = 'customer_service_representatives' AND period = '2019'),
+            3
+          ),
+          'pp',
+          'percent',
+          '>= 14.5% (entry routine tier preserved)',
+          '>= 15.0% (support volume grows > automation)',
+          '< 11.0% (steep entry-rung replacement)',
+          CASE
+            WHEN (SELECT value FROM macro_labor_series WHERE series_id = 'BLS_CPS11B_AGE20_24' AND region_or_segment = 'customer_service_representatives' AND period = '2025') < 11.0 THEN 'eq3_collapse_confirmed'
+            WHEN (SELECT value FROM macro_labor_series WHERE series_id = 'BLS_CPS11B_AGE20_24' AND region_or_segment = 'customer_service_representatives' AND period = '2025') < 14.5 THEN 'amber_mixed_or_confounded'
+            ELSE 'eq1_eq2_resilient'
+          END,
+          (SELECT source_id FROM macro_labor_series WHERE series_id = 'BLS_CPS11B_AGE20_24' AND region_or_segment = 'customer_service_representatives' AND period = '2025')
+        UNION ALL
+        SELECT
+          'broad_ict_capex_pct_gdp',
+          'capex_demand_coupling',
+          'BEA Broad ICT Investment A679 / Nominal GDP (vs. 2000-Q4 Peak)',
+          '2000-Q4',
+          (SELECT ict_pct_gdp FROM v_macro_capex_and_labor_share WHERE period = '2000-Q4'),
+          '2026-Q3',
+          (SELECT ict_pct_gdp FROM v_macro_capex_and_labor_share WHERE period = '2026-Q3'),
+          ROUND(
+            (SELECT ict_pct_gdp FROM v_macro_capex_and_labor_share WHERE period = '2026-Q3') -
+            (SELECT ict_pct_gdp FROM v_macro_capex_and_labor_share WHERE period = '2000-Q4'),
+            3
+          ),
+          'pp',
+          'percent_of_gdp',
+          '3.5%-4.5% (balanced CapEx matching TFP lift)',
+          '>= 5.0% ONLY if end-user AI revenue covers D&A',
+          '>= 5.0% w/ sub-breakeven revenue (CapEx overhang)',
+          CASE
+            WHEN (SELECT ict_pct_gdp FROM v_macro_capex_and_labor_share WHERE period = '2026-Q3') >= 5.0 THEN 'compute_jevons_capex_surge'
+            ELSE 'eq1_eq2_resilient'
+          END,
+          'src-fred-bea-nipa-capex-labor-2026'
+        UNION ALL
+        SELECT
+          'hyperscaler_ttm_capex_pct_us_coe',
+          'capex_demand_coupling',
+          '5-Hyperscaler Annual/True-TTM CapEx as % of U.S. COE (FY22 vs. 2026-Q3)',
+          '2022-Q4',
+          ROUND((SELECT capex_fy22_usd_b FROM h5_fy22) * 100.0 / (SELECT coe_usd_b FROM coe_22q4), 3),
+          '2026-Q3',
+          ROUND((SELECT capex_ttm_usd_b FROM h5_ttm) * 100.0 / (SELECT coe_usd_b FROM coe_26q3), 3),
+          ROUND(
+            ((SELECT capex_ttm_usd_b FROM h5_ttm) * 100.0 / (SELECT coe_usd_b FROM coe_26q3)) -
+            ((SELECT capex_fy22_usd_b FROM h5_fy22) * 100.0 / (SELECT coe_usd_b FROM coe_22q4)),
+            3
+          ),
+          'pp',
+          'percent_of_us_coe',
+          '< 2.5% (organic CapEx easily absorbed by wage bill)',
+          '2.5%-4.5% funded by expanding elastic demand',
+          '>= 4.0% w/ 6.16%-11.32% COE rev hurdle vs. falling s_L',
+          CASE
+            WHEN ROUND((SELECT capex_ttm_usd_b FROM h5_ttm) * 100.0 / (SELECT coe_usd_b FROM coe_26q3), 3) >= 4.0 THEN 'compute_jevons_capex_surge'
+            ELSE 'eq1_eq2_resilient'
+          END,
+          'src-fred-bea-nipa-capex-labor-2026'
+      )
+      SELECT * FROM signals
+      ORDER BY panel_dimension ASC, indicator_id ASC
+    `
   }
 ]
 

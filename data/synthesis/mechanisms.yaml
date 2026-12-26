@@ -164,7 +164,12 @@
     $602.5B SAAR; Oct-26p DC $105.19B = 68.28% of Private Office), NY Fed recent-grad unemp 5.227% (5.892% Oct-25
     peak; 2024 ACS CE 7.783% / CS 6.992%; real BA early median -5.37% from 2023), Indeed Software Dev 81.972
     (vs. 229.202 Feb-22 monthly-mean peak), CSR 20-24 share -191 bps (15.60%->13.69%, 2019->2025), vs. flat
-    CPS 11b 20-24 Software Dev stock 6.21% (140k in 2025 vs. 129k in 2024)
+    CPS 11b 20-24 Software Dev stock 6.21% (140k in 2025 vs. 129k in 2024); P4.23 (v_automation_demand_signals /
+    bun run analyze:demand) confirms 3.57x COE/GDP pace acceleration (-22.1 -> -36.5 -> -78.9 bps/yr), Compute-Jevons
+    (681.8x-865.8x API drop => 3.69x-3.87x spend at eps_c=1.2; 5-hyperscaler TTM CapEx $709.807B = 4.314% COE vs.
+    1.130% FY22; $1,014.01B-$1,861.98B/yr hurdle = 6.16%-11.32% COE) coexisting w/ -14.98% software Labor-Jevons
+    contraction, Kaleckian ΔC -$826.70B/yr (-5pp, ΔMPC=0.50 = 0.815x low hurdle), and dual-tier receipt shocks at -5pp
+    (-8.56% US federal [84.14%-86.19%] vs. -5.53% OECD narrow / -6.78% broad) — 0/16 collapse triggers hit
   linked_blocker_ids:
     - blk/macro-demand-fiscal-shock
   favors_regime_ids:
@@ -193,6 +198,17 @@
     - src-nyfed-college-wages-2026
     - src-nyfed-college-outcomes-by-major-2024
     - src-bls-cps-table11b-2019-2025
+    - src-acemoglu-restrepo-2019-jep
+    - src-acemoglu-2024-simple-macro-ai
+    - src-jevons-1865-coal-question
+    - src-baumol-1967-unbalanced-growth
+    - src-bessen-2019-automation-jobs
+    - src-korinek-suh-2024-agi-scenarios
+    - src-autor-et-al-2020-superstar-firms
+    - src-karabarbounis-neiman-2014-labor-share
+    - src-us-treasury-mts-fy2026-receipts
+    - src-oecd-revenue-statistics-overview
+    - src-brynjolfsson-li-raymond-2023-genai-work
 
 - id: mech-spof-geopolitics-vs-defense-floor
   name: Hardware Supply-Chain SPOF Concentration vs. Sovereign Defense Floor Underwriting

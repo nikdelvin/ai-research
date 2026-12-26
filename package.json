@@ -19,6 +19,7 @@
     "analyze:spof": "bun packages/cli/src/index.ts analyze:spof",
     "macro-audit": "bun packages/cli/src/index.ts macro-audit",
     "analyze:bubbles": "bun packages/cli/src/index.ts analyze:bubbles",
+    "analyze:demand": "bun packages/cli/src/index.ts analyze:demand",
     "inventory:models": "bun packages/cli/src/index.ts inventory:models",
     "inventory:ring1b": "bun packages/cli/src/index.ts inventory:ring1b",
     "runner:status": "bun packages/cli/src/index.ts runner:status",
