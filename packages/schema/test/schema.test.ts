@@ -17,6 +17,7 @@ import {
   FigureStanceShiftSchema,
   GlobalComputeSupplySchema,
   KeyFigureSchema,
+  MacroEconomicSeriesSchema,
   OccupationAutomationExposureSchema,
   OpenAlexFieldStatSchema,
   OrganizationSchema,
@@ -2077,6 +2078,86 @@ describe('@ai-research/schema governance and policy invariants', () => {
     expect(badRetention.success).toBe(false)
     expect(badHsr.success).toBe(false)
     expect(badRegStatus.success).toBe(false)
+  })
+
+  test('MacroEconomicSeries supports GLOBAL aggregates, energy-grid metrics, and defaults metadata columns safely (P4.18)', () => {
+    const legacyRow = MacroEconomicSeriesSchema.safeParse({
+      obs_id: 'macro-legacy-test',
+      series_id: 'fred-ict-capex',
+      provider_id: 'fred-bls',
+      country_iso2: 'US',
+      metric_name: 'ict_capex_pct_gdp',
+      period: '2025',
+      value: 4.1,
+      unit: 'percent',
+      source_id: 'src-test'
+    })
+    expect(legacyRow.success).toBe(true)
+    if (legacyRow.success) {
+      expect(legacyRow.data.region_or_segment).toBeNull()
+      expect(legacyRow.data.observation_kind).toBeNull()
+      expect(legacyRow.data.period_granularity).toBeNull()
+      expect(legacyRow.data.evidence_tier).toBeNull()
+      expect(legacyRow.data.notes).toBeNull()
+    }
+
+    const globalMetrics = [
+      'industrial_electricity_price',
+      'commercial_electricity_price',
+      'residential_electricity_price',
+      'electricity_retail_sales_twh',
+      'datacenter_electricity_twh',
+      'datacenter_electricity_share_pct',
+      'grid_interconnection_queue_years',
+      'grid_queue_active_gw',
+      'grid_queue_completion_rate_pct'
+    ] as const
+    for (const metric of globalMetrics) {
+      const parsed = MacroEconomicSeriesSchema.safeParse({
+        obs_id: `macro-global-${metric.replace(/_/g, '-')}`,
+        series_id: 'iea-test',
+        provider_id: 'iea-eia-energy',
+        country_iso2: 'GLOBAL',
+        metric_name: metric,
+        period: '2030',
+        value: 3.0,
+        unit: 'percent',
+        source_id: 'src-test',
+        region_or_segment: 'global_base',
+        observation_kind: 'projection_base',
+        period_granularity: 'annual',
+        evidence_tier: 'E1_DISCLOSED_EXACT',
+        notes: 'Test note'
+      })
+      expect(parsed.success).toBe(true)
+    }
+
+    const badKind = MacroEconomicSeriesSchema.safeParse({
+      obs_id: 'macro-bad-kind',
+      series_id: 'iea-test',
+      provider_id: 'iea-eia-energy',
+      country_iso2: 'GLOBAL',
+      metric_name: 'datacenter_electricity_share_pct',
+      period: '2030',
+      value: 3.0,
+      unit: 'percent',
+      source_id: 'src-test',
+      observation_kind: 'speculative_guess'
+    })
+    const badGranularity = MacroEconomicSeriesSchema.safeParse({
+      obs_id: 'macro-bad-granularity',
+      series_id: 'iea-test',
+      provider_id: 'iea-eia-energy',
+      country_iso2: 'US',
+      metric_name: 'industrial_electricity_price',
+      period: '2026-YTD10',
+      value: 9.1,
+      unit: 'cents_per_kwh',
+      source_id: 'src-test',
+      period_granularity: 'weekly'
+    })
+    expect(badKind.success).toBe(false)
+    expect(badGranularity.success).toBe(false)
   })
 
   test('emitJsonSchemas generates valid JSON Schema for every registered dataset table', () => {

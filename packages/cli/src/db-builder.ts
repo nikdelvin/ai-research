@@ -1838,6 +1838,121 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
       WHERE p.category = 'antitrust_merger_ruling'
       ORDER BY p.date ASC, p.event_id ASC
     `
+  },
+  {
+    name: 'v_grid_interconnection_queues',
+    sql: `
+      CREATE VIEW v_grid_interconnection_queues AS
+      SELECT
+        m.obs_id,
+        m.series_id,
+        m.provider_id,
+        m.country_iso2,
+        m.region_or_segment,
+        m.metric_name,
+        m.period,
+        m.period_granularity,
+        m.observation_kind,
+        m.value,
+        m.unit,
+        m.evidence_tier,
+        CASE
+          WHEN m.metric_name = 'grid_interconnection_queue_years'
+          THEN ROUND(m.value / 1.75, 2)
+        END AS grid_to_gpu_cycle_ratio,
+        m.notes,
+        m.source_id,
+        ps.title AS source_title,
+        ps.canonical_url AS source_url
+      FROM macro_labor_series m
+      JOIN sources ps ON ps.source_id = m.source_id
+      WHERE m.metric_name IN (
+        'grid_interconnection_queue_years',
+        'grid_queue_active_gw',
+        'grid_queue_completion_rate_pct'
+      )
+      ORDER BY m.country_iso2 ASC, m.metric_name ASC, m.period ASC, m.region_or_segment ASC
+    `
+  },
+  {
+    name: 'v_electricity_prices_and_dc_load',
+    sql: `
+      CREATE VIEW v_electricity_prices_and_dc_load AS
+      WITH dc_rollups AS (
+        SELECT
+          country_iso2,
+          region_state AS region_key,
+          COUNT(*) AS dc_count,
+          ROUND(SUM(COALESCE(current_power_capacity_mw, 0)) / 1000.0, 3) AS active_gw,
+          ROUND(SUM(COALESCE(power_capacity_mw, 0)) / 1000.0, 3) AS planned_gw
+        FROM data_centers
+        GROUP BY country_iso2, region_state
+        UNION ALL
+        SELECT
+          country_iso2,
+          country_iso2 AS region_key,
+          COUNT(*) AS dc_count,
+          ROUND(SUM(COALESCE(current_power_capacity_mw, 0)) / 1000.0, 3) AS active_gw,
+          ROUND(SUM(COALESCE(power_capacity_mw, 0)) / 1000.0, 3) AS planned_gw
+        FROM data_centers
+        GROUP BY country_iso2
+      ),
+      tagged AS (
+        SELECT
+          m.*,
+          CASE
+            WHEN m.series_id LIKE 'eia-861m-%' THEN 'eia_861m'
+            WHEN m.series_id LIKE 'cso-ie-%' THEN 'cso_ie_metered'
+            WHEN m.series_id = 'iea-elec2026-large-industrial-price' THEN 'iea_large_industrial'
+            ELSE REPLACE(REPLACE(m.series_id, '-share-pct', ''), '-twh', '')
+          END AS series_group
+        FROM macro_labor_series m
+        WHERE m.metric_name IN (
+          'industrial_electricity_price',
+          'commercial_electricity_price',
+          'residential_electricity_price',
+          'electricity_retail_sales_twh',
+          'datacenter_electricity_twh',
+          'datacenter_electricity_share_pct'
+        )
+      )
+      SELECT
+        t.provider_id,
+        t.series_group,
+        t.country_iso2,
+        t.region_or_segment,
+        dc.dc_count,
+        dc.active_gw,
+        dc.planned_gw,
+        t.period,
+        t.period_granularity,
+        t.observation_kind,
+        MAX(CASE WHEN t.metric_name = 'industrial_electricity_price' AND t.unit = 'cents_per_kwh' THEN t.value END) AS ind_price_ckwh,
+        MAX(CASE WHEN t.metric_name = 'commercial_electricity_price' AND t.unit = 'cents_per_kwh' THEN t.value END) AS com_price_ckwh,
+        MAX(CASE WHEN t.metric_name = 'residential_electricity_price' AND t.unit = 'cents_per_kwh' THEN t.value END) AS res_price_ckwh,
+        MAX(CASE WHEN t.metric_name = 'industrial_electricity_price' AND t.unit = 'usd_per_mwh' THEN t.value END) AS iea_large_ind_usd_mwh,
+        MAX(CASE WHEN t.metric_name = 'electricity_retail_sales_twh' AND t.series_id LIKE '%-industrial' THEN t.value END) AS ind_sales_twh,
+        MAX(CASE WHEN t.metric_name = 'electricity_retail_sales_twh' AND t.series_id LIKE '%-commercial' THEN t.value END) AS com_sales_twh,
+        MAX(CASE WHEN t.metric_name = 'electricity_retail_sales_twh' AND (t.series_id LIKE '%-total' OR t.series_id = 'cso-ie-total-metered-twh') THEN t.value END) AS total_sales_twh,
+        MAX(CASE WHEN t.metric_name = 'datacenter_electricity_twh' THEN t.value END) AS dc_electricity_twh,
+        MAX(CASE WHEN t.metric_name = 'datacenter_electricity_share_pct' THEN t.value END) AS dc_electricity_share_pct
+      FROM tagged t
+      LEFT JOIN dc_rollups dc
+        ON dc.country_iso2 = t.country_iso2
+       AND dc.region_key = t.region_or_segment
+      GROUP BY
+        t.provider_id,
+        t.series_group,
+        t.country_iso2,
+        t.region_or_segment,
+        dc.dc_count,
+        dc.active_gw,
+        dc.planned_gw,
+        t.period,
+        t.period_granularity,
+        t.observation_kind
+      ORDER BY t.country_iso2 ASC, COALESCE(dc.planned_gw, -1) DESC, t.region_or_segment ASC, t.period ASC, t.series_group ASC
+    `
   }
 ]
 

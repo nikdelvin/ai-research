@@ -607,7 +607,11 @@ export const DATASET_MANIFEST: readonly DatasetEntrySpec[] = [
     fks: [
       { field: 'provider_id', targetTable: 'providers' },
       { field: 'source_id', targetTable: 'sources' }
-    ]
+    ],
+    searchFields: {
+      title: 'series_id',
+      body: ['provider_id', 'country_iso2', 'region_or_segment', 'metric_name', 'period', 'observation_kind', 'notes']
+    }
   },
   // Ring 2B — Embodied AI, Robotics Scaling & Repetitive-Workspace Labor Replacement
   {

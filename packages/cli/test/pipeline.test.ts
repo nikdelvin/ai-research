@@ -128,10 +128,12 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(existsSync(dbResult.dbPath)).toBe(true)
       expect(existsSync(dbResult.croissantPath)).toBe(true)
       expect(dbResult.ftsIndexedRows).toBeGreaterThanOrEqual(200)
-      expect(dbResult.viewsWritten.length).toBe(37)
+      expect(dbResult.viewsWritten.length).toBe(39)
       expect(existsSync(join(tmpDist, 'views', 'v_geopolitical_export_controls.json'))).toBe(true)
       expect(existsSync(join(tmpDist, 'views', 'v_supply_chain_disasters.json'))).toBe(true)
       expect(existsSync(join(tmpDist, 'views', 'v_spof_blast_radius.json'))).toBe(true)
+      expect(existsSync(join(tmpDist, 'views', 'v_grid_interconnection_queues.json'))).toBe(true)
+      expect(existsSync(join(tmpDist, 'views', 'v_electricity_prices_and_dc_load.json'))).toBe(true)
 
       const db = new Database(dbResult.dbPath, { readonly: true })
       try {
@@ -3499,6 +3501,200 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
         rep.errors.some(
           (e) =>
             e.location.includes('deal-p417-bad-f4') && e.message.includes('requires non-null insider_retention_pct')
+        )
+      ).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  })
+
+  test('Pass 4aa enforces macro_labor_series uniqueness, canonical units, bounds, period granularity, YTD/forecast isolation, and required segment', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-pass4aa-'))
+    try {
+      copyRepoToTmp(tmp)
+      appendFileSync(
+        join(tmp, 'data', 'macro', 'macro-labor-series.jsonl'),
+        `${[
+          // Valid control row (must produce zero errors)
+          JSON.stringify({
+            obs_id: 'macro-p4aa-valid-ctrl',
+            series_id: 'eia-861m-ctrl-test',
+            provider_id: 'iea-eia-energy',
+            country_iso2: 'US',
+            region_or_segment: 'TX',
+            metric_name: 'industrial_electricity_price',
+            period: '2025',
+            period_granularity: 'annual',
+            observation_kind: 'actual_final',
+            value: 6.35,
+            unit: 'cents_per_kwh',
+            evidence_tier: 'E1_DISCLOSED_EXACT',
+            notes: 'Valid control row for Pass 4aa.',
+            source_id: 'src-doe-energy-lbnl-dc-report-2024'
+          }),
+          // #1 Duplicate composite tuple
+          JSON.stringify({
+            obs_id: 'macro-p4aa-bad-dup',
+            series_id: 'eia-861m-ctrl-test',
+            provider_id: 'iea-eia-energy',
+            country_iso2: 'US',
+            region_or_segment: 'TX',
+            metric_name: 'industrial_electricity_price',
+            period: '2025',
+            period_granularity: 'annual',
+            observation_kind: 'actual_final',
+            value: 6.35,
+            unit: 'cents_per_kwh',
+            evidence_tier: 'E1_DISCLOSED_EXACT',
+            notes: 'Duplicate tuple.',
+            source_id: 'src-doe-energy-lbnl-dc-report-2024'
+          }),
+          // #2 Invalid unit for share_pct
+          JSON.stringify({
+            obs_id: 'macro-p4aa-bad-unit',
+            series_id: 'iea-dc-share-test',
+            provider_id: 'iea-eia-energy',
+            country_iso2: 'GLOBAL',
+            region_or_segment: 'global_base',
+            metric_name: 'datacenter_electricity_share_pct',
+            period: '2030',
+            period_granularity: 'annual',
+            observation_kind: 'projection_base',
+            value: 3.0,
+            unit: 'usd_per_mwh',
+            source_id: 'src-doe-energy-lbnl-dc-report-2024'
+          }),
+          // #3 Out-of-bounds queue years (25 > 20) & share pct (105 > 100)
+          JSON.stringify({
+            obs_id: 'macro-p4aa-bad-queue-oob',
+            series_id: 'lbnl-queue-oob',
+            provider_id: 'lbnl-queued-up',
+            country_iso2: 'US',
+            region_or_segment: 'national',
+            metric_name: 'grid_interconnection_queue_years',
+            period: '2025',
+            period_granularity: 'annual',
+            observation_kind: 'actual_final',
+            value: 25,
+            unit: 'years',
+            source_id: 'src-doe-energy-lbnl-dc-report-2024'
+          }),
+          JSON.stringify({
+            obs_id: 'macro-p4aa-bad-pct-oob',
+            series_id: 'iea-pct-oob',
+            provider_id: 'iea-eia-energy',
+            country_iso2: 'IE',
+            region_or_segment: 'national',
+            metric_name: 'datacenter_electricity_share_pct',
+            period: '2025',
+            period_granularity: 'annual',
+            observation_kind: 'actual_final',
+            value: 105,
+            unit: 'percent',
+            source_id: 'src-cso-ie-dc-electricity-2025'
+          }),
+          // #4 period vs period_granularity mismatch
+          JSON.stringify({
+            obs_id: 'macro-p4aa-bad-granularity',
+            series_id: 'eia-gran-test',
+            provider_id: 'iea-eia-energy',
+            country_iso2: 'US',
+            region_or_segment: 'VA',
+            metric_name: 'commercial_electricity_price',
+            period: '2026-YTD10',
+            period_granularity: 'annual',
+            observation_kind: 'actual_preliminary',
+            value: 11.3,
+            unit: 'cents_per_kwh',
+            source_id: 'src-doe-energy-lbnl-dc-report-2024'
+          }),
+          // #5 ytd marked actual_final + future actual > 2026
+          JSON.stringify({
+            obs_id: 'macro-p4aa-bad-ytd-final',
+            series_id: 'eia-ytd-final-test',
+            provider_id: 'iea-eia-energy',
+            country_iso2: 'US',
+            region_or_segment: 'OH',
+            metric_name: 'residential_electricity_price',
+            period: '2026-YTD10',
+            period_granularity: 'ytd',
+            observation_kind: 'actual_final',
+            value: 16.5,
+            unit: 'cents_per_kwh',
+            source_id: 'src-doe-energy-lbnl-dc-report-2024'
+          }),
+          JSON.stringify({
+            obs_id: 'macro-p4aa-bad-future-actual',
+            series_id: 'iea-future-actual-test',
+            provider_id: 'iea-eia-energy',
+            country_iso2: 'GLOBAL',
+            region_or_segment: 'global_base',
+            metric_name: 'datacenter_electricity_twh',
+            period: '2030',
+            period_granularity: 'annual',
+            observation_kind: 'actual_final',
+            value: 946,
+            unit: 'twh',
+            source_id: 'src-doe-energy-lbnl-dc-report-2024'
+          }),
+          // #6 Missing region_or_segment on energy-grid provider
+          JSON.stringify({
+            obs_id: 'macro-p4aa-bad-null-seg',
+            series_id: 'eia-null-seg-test',
+            provider_id: 'iea-eia-energy',
+            country_iso2: 'US',
+            region_or_segment: null,
+            metric_name: 'electricity_retail_sales_twh',
+            period: '2025',
+            period_granularity: 'annual',
+            observation_kind: 'actual_final',
+            value: 1050,
+            unit: 'twh',
+            source_id: 'src-doe-energy-lbnl-dc-report-2024'
+          })
+        ].join('\n')}\n`
+      )
+
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(rep.errors.some((e) => e.location.includes('macro-p4aa-valid-ctrl'))).toBe(false)
+      expect(
+        rep.errors.some(
+          (e) => e.location.includes('macro-p4aa-bad-dup') && e.message.includes('duplicate macro_labor_series tuple')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some((e) => e.location.includes('macro-p4aa-bad-unit') && e.message.includes('requires unit'))
+      ).toBe(true)
+      expect(
+        rep.errors.some((e) => e.location.includes('macro-p4aa-bad-queue-oob') && e.message.includes('[0.1, 20]'))
+      ).toBe(true)
+      expect(
+        rep.errors.some((e) => e.location.includes('macro-p4aa-bad-pct-oob') && e.message.includes('[0, 100]'))
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.location.includes('macro-p4aa-bad-granularity') && e.message.includes('does not match period_granularity')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.location.includes('macro-p4aa-bad-ytd-final') &&
+            e.message.includes('forbids observation_kind="actual_final"')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.location.includes('macro-p4aa-bad-future-actual') && e.message.includes('exceeds 2026 temporal ceiling')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.location.includes('macro-p4aa-bad-null-seg') && e.message.includes('requires non-null region_or_segment')
         )
       ).toBe(true)
     } finally {

@@ -48,7 +48,9 @@ export const DEFAULT_PROVIDER_LIMITS: Readonly<Record<string, ProviderRateLimit>
   lambda: { minIntervalMs: 400, maxConcurrent: 1 },
   nebius: { minIntervalMs: 400, maxConcurrent: 1 },
   'silicon-data': { minIntervalMs: 350, maxConcurrent: 2 },
-  'sf-compute': { minIntervalMs: 400, maxConcurrent: 1 }
+  'sf-compute': { minIntervalMs: 400, maxConcurrent: 1 },
+  'lbnl-queued-up': { minIntervalMs: 500, maxConcurrent: 1 },
+  'iea-eia-energy': { minIntervalMs: 350, maxConcurrent: 2 }
 }
 
 const createAbortError = (signal: AbortSignal): Error => {

@@ -2958,6 +2958,191 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     }
   }
 
+  // Pass 4aa: Macro & energy-grid series invariants (uniqueness, canonical units, bounds, period granularity, YTD/forecast isolation, required segment)
+  const seenMacroKey = new Map<string, string>()
+  const ENERGY_GRID_PROVIDERS = new Set(['lbnl-queued-up', 'iea-eia-energy'])
+  const PRICE_METRICS = new Set([
+    'industrial_electricity_price',
+    'commercial_electricity_price',
+    'residential_electricity_price'
+  ])
+  const PCT_METRICS = new Set(['datacenter_electricity_share_pct', 'grid_queue_completion_rate_pct'])
+  const TWH_METRICS = new Set(['electricity_retail_sales_twh', 'datacenter_electricity_twh'])
+  const GRANULARITY_REGEX: Readonly<Record<string, RegExp>> = {
+    annual: /^\d{4}$/,
+    monthly: /^\d{4}-(0[1-9]|1[0-2])$/,
+    ytd: /^\d{4}-YTD(0[1-9]|1[0-2])$/,
+    multi_year_cohort: /^\d{4}-\d{4}$/
+  }
+  for (let i = 0; i < parsed.macro_labor_series.length; i += 1) {
+    const row = parsed.macro_labor_series[i]
+    if (!row) continue
+    const obsId = String(row.obs_id ?? i)
+    const loc = `${loaded.macro_labor_series.filePath}#${obsId}`
+    const providerId = typeof row.provider_id === 'string' ? row.provider_id : ''
+    const seriesId = typeof row.series_id === 'string' ? row.series_id : ''
+    const countryIso2 = typeof row.country_iso2 === 'string' ? row.country_iso2 : ''
+    const regionOrSegment = typeof row.region_or_segment === 'string' ? row.region_or_segment : null
+    const metricName = typeof row.metric_name === 'string' ? row.metric_name : ''
+    const period = typeof row.period === 'string' ? row.period : ''
+    const value = typeof row.value === 'number' ? row.value : Number.NaN
+    const unit = typeof row.unit === 'string' ? row.unit : ''
+    const obsKind = typeof row.observation_kind === 'string' ? row.observation_kind : null
+    const granularity = typeof row.period_granularity === 'string' ? row.period_granularity : null
+
+    // 1. Composite uniqueness
+    const macroKey = `${providerId}|${seriesId}|${countryIso2}|${regionOrSegment ?? ''}|${metricName}|${period}|${obsKind ?? ''}`
+    const prevObs = seenMacroKey.get(macroKey)
+    if (prevObs !== undefined) {
+      errors.push({
+        pass: 'policy',
+        table: 'macro_labor_series',
+        location: loc,
+        message: `duplicate macro_labor_series tuple (${macroKey}) already emitted by "${prevObs}"`
+      })
+    } else {
+      seenMacroKey.set(macroKey, obsId)
+    }
+
+    // 2. Canonical unit enforcement & 3. Physical/economic domain bounds
+    if (PRICE_METRICS.has(metricName)) {
+      if (unit !== 'cents_per_kwh' && unit !== 'usd_per_mwh') {
+        errors.push({
+          pass: 'policy',
+          table: 'macro_labor_series',
+          location: loc,
+          message: `metric "${metricName}" requires unit "cents_per_kwh" or "usd_per_mwh"; got "${unit}"`
+        })
+      } else if (unit === 'cents_per_kwh' && (!Number.isFinite(value) || value <= 0 || value > 100)) {
+        errors.push({
+          pass: 'policy',
+          table: 'macro_labor_series',
+          location: loc,
+          message: `metric "${metricName}" (cents_per_kwh) value ${value} outside (0, 100]`
+        })
+      } else if (unit === 'usd_per_mwh' && (!Number.isFinite(value) || value <= 0 || value > 1000)) {
+        errors.push({
+          pass: 'policy',
+          table: 'macro_labor_series',
+          location: loc,
+          message: `metric "${metricName}" (usd_per_mwh) value ${value} outside (0, 1000]`
+        })
+      }
+    } else if (metricName === 'grid_interconnection_queue_years') {
+      if (unit !== 'years') {
+        errors.push({
+          pass: 'policy',
+          table: 'macro_labor_series',
+          location: loc,
+          message: `metric "grid_interconnection_queue_years" requires unit "years"; got "${unit}"`
+        })
+      }
+      if (!Number.isFinite(value) || value < 0.1 || value > 20) {
+        errors.push({
+          pass: 'policy',
+          table: 'macro_labor_series',
+          location: loc,
+          message: `metric "grid_interconnection_queue_years" value ${value} outside [0.1, 20]`
+        })
+      }
+    } else if (PCT_METRICS.has(metricName)) {
+      if (unit !== 'percent') {
+        errors.push({
+          pass: 'policy',
+          table: 'macro_labor_series',
+          location: loc,
+          message: `metric "${metricName}" requires unit "percent"; got "${unit}"`
+        })
+      }
+      if (!Number.isFinite(value) || value < 0 || value > 100) {
+        errors.push({
+          pass: 'policy',
+          table: 'macro_labor_series',
+          location: loc,
+          message: `metric "${metricName}" value ${value} outside [0, 100]`
+        })
+      }
+    } else if (TWH_METRICS.has(metricName)) {
+      if (unit !== 'twh') {
+        errors.push({
+          pass: 'policy',
+          table: 'macro_labor_series',
+          location: loc,
+          message: `metric "${metricName}" requires unit "twh"; got "${unit}"`
+        })
+      }
+      if (!Number.isFinite(value) || value < 0) {
+        errors.push({
+          pass: 'policy',
+          table: 'macro_labor_series',
+          location: loc,
+          message: `metric "${metricName}" value ${value} must be >= 0`
+        })
+      }
+    } else if (metricName === 'grid_queue_active_gw') {
+      if (unit !== 'gw') {
+        errors.push({
+          pass: 'policy',
+          table: 'macro_labor_series',
+          location: loc,
+          message: `metric "grid_queue_active_gw" requires unit "gw"; got "${unit}"`
+        })
+      }
+      if (!Number.isFinite(value) || value < 0) {
+        errors.push({
+          pass: 'policy',
+          table: 'macro_labor_series',
+          location: loc,
+          message: `metric "grid_queue_active_gw" value ${value} must be >= 0`
+        })
+      }
+    }
+
+    // 4. Period vs period_granularity regex alignment
+    if (granularity !== null) {
+      const pattern = GRANULARITY_REGEX[granularity]
+      if (pattern && !pattern.test(period)) {
+        errors.push({
+          pass: 'policy',
+          table: 'macro_labor_series',
+          location: loc,
+          message: `period "${period}" does not match period_granularity "${granularity}" format (${pattern.source})`
+        })
+      }
+    }
+
+    // 5. Forecast & YTD isolation
+    if (granularity === 'ytd' && obsKind === 'actual_final') {
+      errors.push({
+        pass: 'policy',
+        table: 'macro_labor_series',
+        location: loc,
+        message: `period_granularity="ytd" forbids observation_kind="actual_final" (period="${period}")`
+      })
+    }
+    if (obsKind === 'actual_final' || obsKind === 'actual_preliminary') {
+      const startYear = Number.parseInt(period.slice(0, 4), 10)
+      if (!Number.isFinite(startYear) || startYear > 2026) {
+        errors.push({
+          pass: 'policy',
+          table: 'macro_labor_series',
+          location: loc,
+          message: `observation_kind="${obsKind}" start year (${period.slice(0, 4)}) exceeds 2026 temporal ceiling`
+        })
+      }
+    }
+
+    // 6. Required region_or_segment on energy-grid providers
+    if (ENERGY_GRID_PROVIDERS.has(providerId) && (regionOrSegment === null || regionOrSegment.trim().length === 0)) {
+      errors.push({
+        pass: 'policy',
+        table: 'macro_labor_series',
+        location: loc,
+        message: `energy-grid provider "${providerId}" requires non-null region_or_segment`
+      })
+    }
+  }
+
   const totalRows = Object.values(counts).reduce((acc, n) => acc + n, 0)
 
   return {

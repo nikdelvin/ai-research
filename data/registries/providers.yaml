@@ -426,24 +426,24 @@
   tier: A3
   ring: "2"
   auth_mode: none
-  format: "XLSX/CSV"
+  format: "PDF/JSON (DOE OSTI mirror)"
   license_spdx: "Public-Domain"
-  endpoint_or_url: "https://emp.lbl.gov/queues"
-  canonical_targets: ["macro_labor_series"]
+  endpoint_or_url: "https://www.osti.gov/api/v1/records/3376147"
+  canonical_targets: ["macro_labor_series", "sources"]
   refresh_cadence: annual
-  caveats: "Authoritative empirical record of US transmission interconnection queue delays."
+  caveats: "Authoritative empirical record of US transmission interconnection queue delays and US data-center electricity usage (2025 Update). emp.lbl.gov/queues and escholarship.org return Cloudflare Managed Challenge HTTP 403 (never bypass); ingest via official Public-Domain DOE OSTI API v1 (with Accept: application/json to avoid XML) and PURL PDFs (3376147 Queued Up 2026 Edition, 3008763 Queued Up 2025 Edition, 3374245 US Data Center Energy Usage 2025 Update; pass timeoutMs: 120_000 for 4.5-18.5 MB PDFs)."
 
 - id: iea-eia-energy
   name: "U.S. EIA Open Data and IEA Data Centre Electricity"
   tier: A3
   ring: "2"
   auth_mode: free_key_optional
-  format: "JSON/CSV"
+  format: "XLSX/HTML/CSV"
   license_spdx: "Public-Domain"
-  endpoint_or_url: "https://www.eia.gov/opendata/"
-  canonical_targets: ["macro_labor_series", "data_centers"]
+  endpoint_or_url: "https://www.eia.gov/electricity/data/eia861m/xls/sales_revenue.xlsx"
+  canonical_targets: ["macro_labor_series", "sources"]
   refresh_cadence: quarterly
-  caveats: "Regional industrial electricity pricing and national data-center power forecasts."
+  caveats: "Zero-auth live ingestion (EIA_API_KEY optional; never required). EIA avgprice_annual.xlsx is stale at 2020 — always use Form 861M sales_revenue.xlsx (2010-2026-10). Monthly-States omits US (read national monthly series from US-YTD skipping MONTH='.' rollups). State-YTD-States 2026 rows are 10-month preliminary YTD (2026-YTD10, actual_preliminary) and excluded from annual electricity_retail_sales_twh to prevent -17% partial-year distortion. IEA energy-and-ai/energy-demand-from-ai embeds semicolon (;) data-chart-csv with stray tabs/nulls; electricity-2026/{demand,grids,prices} mixes ; and , delimiters with wide-format 2019-2025 large-industrial net prices (usd_per_mwh, distinct from EIA retail cents_per_kwh). Also carries CSO Ireland metered DC electricity (2015-2025) reusing src-cso-ie-dc-electricity-2025."
 
 - id: fred-bls
   name: "Federal Reserve Economic Data (FRED) and U.S. BLS"

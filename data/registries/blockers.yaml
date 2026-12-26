@@ -126,7 +126,7 @@
   order: 8
   name: "Electrical Grid, Power, Land Zoning, and Local Backlash Ceilings"
   ring: "2"
-  mechanism: "Utility transmission delays, sold-out 2029-2031+ heavy-duty gas turbine (GEV $196.7B RPO, Omterra/Siemens Energy €164B backlog, MHI ~37 GW), LPT/GOES steel (Hitachi Energy $9B backlog, sole-US GOES), and cooling/power-gear bottlenecks throttle P4.03's +33.217 GW unbuilt satellite-verified AI expansion (11.824 GW natural-gas linked), compounded by China's 48.3% copper refining share, LBNL ~12x indirect power-plant water intensity, TX 9.174 GW heatwave load (16.84% global planned), arid US Southwest/Gulf water limits, municipal zoning moratoriums, and residential electricity-bill backlash (LBNL Queued Up interconnection queues & permitting moratoriums pending P4.18/P4.19)."
+  mechanism: "Utility transmission delays (LBNL Queued Up 2026: 61 mo / 5.08 yr national median IR->COD in 2025 = 2.90x 1.75 yr GPU cycle; PJM ~6.92 yr, CAISO ~9.17 yr, ERCOT ~4.00 yr; 2,061 GW active U.S. queue, natural gas +86% to 253 GW, 13% completion / 75% withdrawn; IEA 2,323 GW global queue), sold-out 2029-2031+ heavy-duty gas turbine (GEV $196.7B RPO, Omterra/Siemens Energy €164B backlog, MHI ~37 GW), LPT/GOES steel (Hitachi Energy $9B backlog, sole-US GOES), and cooling/power-gear bottlenecks throttle P4.03's +33.217 GW unbuilt satellite-verified AI expansion (11.824 GW natural-gas linked), compounded by China's 48.3% copper refining share, LBNL ~12x indirect power-plant water intensity, TX 9.174 GW heatwave load (+50.4% Ind. TWh), VA +61.8% Com. TWh (58.7% state load), OH 2026-YTD10 +22.0% Ind. / +11.9% Res. tariff jump, LBNL 2025 Update 11.8% (9.5%-15.3%, 521-843 TWh) U.S. 2030 DC share vs. IEA 946 TWh (~3.0%) global base, Ireland 23% metered saturation, and municipal zoning moratoriums (pending P4.19)."
   affected_field_ids:
     - field/energy
     - field/engineering
@@ -151,12 +151,20 @@
     - src-tx-capitol-sb6-89r
     - src-ercot-peak-2026-batch-zero
     - src-usbr-colorado-river-24mo
+    - src-lbnl-queued-up-2026
+    - src-lbnl-queued-up-2025
+    - src-lbnl-us-dc-energy-2025-update
+    - src-eia-form-861m-sales-revenue-2026
+    - src-iea-energy-and-ai-demand-2025
+    - src-iea-electricity-2026-grids
+    - src-iea-electricity-2026-prices
   tracking_indicators:
-    - "LBNL Queued Up median transmission interconnection wait time (pending P4.18)"
+    - "LBNL Queued Up median IR->COD wait time (61 mo / 5.08 yr 2025 baseline; 2.90x 1.75 yr GPU cycle)"
     - "Delayed or cancelled GW share in Epoch/tracked AI data centers (+33.217 GW unbuilt baseline)"
+    - "EIA 861M hub-state Com./Ind./Res. tariffs & load (VA 58.7% Com., OH 2026-YTD10 +22% Ind., TX +50.4% Ind.)"
     - "ERCOT 177.4 GW large-load survey and SB 6 curtailment rules"
     - "Heavy-duty gas turbine, UHV LPT, GOES steel, and CDU delivery lead times / backlogs"
-    - "Direct vs. indirect water disclosure rate across P4.03 campuses (10/101 baseline) & regional electricity CPI"
+    - "Direct vs. indirect water disclosure rate across P4.03 campuses (10/101 baseline) & LBNL/IEA DC electricity share"
   current_severity_1_5: 4
   bull_falsification_trigger: "Behind-the-meter power, aero-derivatives/SOFCs/BESS, 40-45°C DLC dry cooling, streamlined permitting, turbine/LPT lead times falling below 18 months, and 10x hardware inference efficiency allow uninterrupted multi-GW cluster buildout on schedule through 2030."
   bear_confirmation_trigger: "Over 30% of announced gigawatt AI campuses (or >40% of the +33.217 GW satellite-tracked expansion) suffer multi-year turbine, LPT, water, or grid/zoning delays or cancellations, capping global training cluster growth."

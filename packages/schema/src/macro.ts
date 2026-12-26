@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { CountryIso2Schema, EvidenceTierSchema, IsoDateSchema, SlugIdSchema } from './common.ts'
+import { CountryIso2Schema, CountryOrGlobalSchema, EvidenceTierSchema, IsoDateSchema, SlugIdSchema } from './common.ts'
 
 export const CoolingTechnologySchema = z.enum([
   'air_cooled_chiller',
@@ -213,14 +213,21 @@ export const MacroEconomicSeriesSchema = z.object({
   obs_id: SlugIdSchema,
   series_id: z.string().min(1),
   provider_id: SlugIdSchema,
-  country_iso2: CountryIso2Schema,
+  country_iso2: CountryOrGlobalSchema,
   metric_name: z.enum([
     'ict_capex_pct_gdp',
     'labor_share_gdp',
     'entry_level_hiring_share',
     'industrial_electricity_price',
+    'commercial_electricity_price',
+    'residential_electricity_price',
+    'electricity_retail_sales_twh',
+    'datacenter_electricity_twh',
+    'datacenter_electricity_share_pct',
     'white_collar_wage_index',
     'grid_interconnection_queue_years',
+    'grid_queue_active_gw',
+    'grid_queue_completion_rate_pct',
     'hy_credit_spread_bps',
     'real_10y_yield_pct',
     'unemployment_rate_u3_pct',
@@ -234,7 +241,15 @@ export const MacroEconomicSeriesSchema = z.object({
   period: z.string().min(4),
   value: z.number(),
   unit: z.string().min(1),
-  source_id: SlugIdSchema
+  source_id: SlugIdSchema,
+  region_or_segment: z.string().min(1).nullable().default(null),
+  observation_kind: z
+    .enum(['actual_final', 'actual_preliminary', 'estimate', 'projection_base', 'projection_low', 'projection_high'])
+    .nullable()
+    .default(null),
+  period_granularity: z.enum(['annual', 'monthly', 'ytd', 'multi_year_cohort']).nullable().default(null),
+  evidence_tier: EvidenceTierSchema.nullable().default(null),
+  notes: z.string().min(1).nullable().default(null)
 })
 
 export const EquityMarketSnapshotSchema = z.object({
@@ -422,5 +437,6 @@ export type CorporateFinancialSnapshot = z.infer<typeof CorporateFinancialSnapsh
 export type PolicySocialEvent = z.infer<typeof PolicySocialEventSchema>
 export type HistoricalTechBubble = z.infer<typeof HistoricalTechBubbleSchema>
 export type MacroEconomicSeries = z.infer<typeof MacroEconomicSeriesSchema>
+export type MacroEconomicSeriesInput = z.input<typeof MacroEconomicSeriesSchema>
 export type EquityMarketSnapshot = z.infer<typeof EquityMarketSnapshotSchema>
 export type StructuredFinancingDeal = z.infer<typeof StructuredFinancingDealSchema>
