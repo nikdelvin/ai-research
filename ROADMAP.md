@@ -13,12 +13,12 @@
 | **Phase 1** | Bun/TS Workspace, 38 Zod v4 Schemas, 308 Seeds, Validator, SQLite, Parquet & CI | `P1.01` (1) | 1 / 1 | Complete |
 | **Phase 2** | Ring 1A — Models, Evaluations, Compute, Pricing & Epoch Validation | `P2.01`–`P2.15` (15) | 15 / 15 | **Complete** |
 | **Phase 3** | Ring 1B — Training Data Universe, Copyright Moats, Scientific Fields, AI-Slopification & Wave 3 | `P3.01`–`P3.14` (14) | 14 / 14 | **Complete (Zero-Gap Certified)** |
-| **Phase 4** | Curated Dossiers, Ring 2 Infra/SPOF/Forensic SPVs/Private Credit/Governance & Ring 4 AI Security Pillar/Audits | `P4.01`–`P4.32` (32) | 0 / 32 | Pending |
+| **Phase 4** | Curated Dossiers, Ring 2 Infra/SPOF/Forensic SPVs/Private Credit/Governance & Ring 4 AI Security Pillar/Audits | `P4.01`–`P4.32` (32) | 1 / 32 | In Progress (`P4.02` next) |
 | **Phase 5** | Ring 2B — Embodied AI, Robotics Scaling, Hardware SPOFs, Unemployment & Repetitive-Workspace Replacement | `P5.01`–`P5.09` (9) | 0 / 9 | Pending |
 | **Phase 6** | Ring 3B — *Figures Behind*: Biographies, Documentary Psychobiography, Worldviews & Power/Schism Networks | `P6.01`–`P6.06` (6) | 0 / 6 | Pending |
 | **Phase 7** | Ring 3 Long-Durée History/Geopolitics/China Stack & Python/Quarto 8-Paper Monograph Suite (incl. Paper VIII Epilogue) | `P7.01`–`P7.22` (22) | 0 / 22 | Pending |
 | **Phase 8** | 10-Lens Interactive Observatory, Red-Team Revalidation & Public Release Gate | `P8.01`–`P8.14` (14) | 0 / 14 | Pending |
-| **Total** | **Full Concentric 8-Paper & 10-Lens Program** | **114 Atomic Steps** | **31 / 114** | **Phases 0–3 Complete · Phase 4 Next (`P4.01`)** |
+| **Total** | **Full Concentric 8-Paper & 10-Lens Program** | **114 Atomic Steps** | **32 / 114** | **Phases 0–3 Complete · Phase 4 In Progress (`P4.02` next)** |
 
 ---
 
@@ -240,7 +240,8 @@ To start any step in a fresh session, copy the matching prompt from [STEP_PROMPT
 
 ## Phase 4 — Curated Dossiers, Ring 2 Infrastructure / SPOF / Forensic SPVs / Private Credit & Governance, and Ring 4 AI Security Pillar / Audits / Forecasts (32 Steps)
 
-- [ ] **`P4.01`** `[DOSSIER]` **Author Tier-1 Anchor Model Dossiers — Wave A (2017–2023)**
+- [x] **`P4.01`** `[DOSSIER]` **Author Tier-1 Anchor Model Dossiers — Wave A (2017–2023)**
+  - **Completed**: `2026-12-26` — Authored all `10 / 10` Wave A canonical dossiers under `content/models/<org>/<model>.md` + index [`content/models/README.md`](./content/models/README.md), reconciling 1:1 to `dist/ai-research.sqlite`, cached Epoch CSV notes, `open-cards/`, and `digests/` (zero broken links, zero raw eval prompts, zero magnet links); documented `2.83×10⁶×` FLOP / `4,771×` power / `85,238×` cost growth (`Transformer 2017` → `GPT-4 0314`), `GPT-3 → LLaMA-1` `2.41×` MFU gain (`3.66×` cheaper despite `1.75×` more FLOPs), `GPT-4` `5.37×` 90% CI span & `21.7×` citation-velocity inversion vs `Pythia-12B`, appended `find-wave-a-scale-mfu-offset-and-transparency-cliff-2026` to `data/synthesis/findings.jsonl`, and logged `5` Wave 1 data-reconciliation flags (`GPT-3` `0.238T` vs `0.300T` tokens, `bench/math [level-5]` vs `bench/math-level-5` duplicate ID, `GPT-3` MMLU `source_id`, Google Brain merger HQ label, and coarse Epoch 0 corpus taxonomy).
   - **Depends On**: `P2.15`, `P3.09`
   - **Target Files**: `content/models/<org>/<model>.md` (Transformer 2017, BERT, GPT-2, GPT-3, Chinchilla, ChatGPT, LLaMA-1, GPT-4, Pythia, Mixtral)
   - **Objective & Gate**: Write concise, structured dossiers with verified architecture, compute, release-day vs. independent evals, and primary source digests/snapshots.

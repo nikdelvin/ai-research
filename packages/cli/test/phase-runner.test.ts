@@ -32,41 +32,56 @@ const git = (cwd: string, args: readonly string[]): void => {
 }
 
 describe('phase-runner — deterministic ROADMAP parser, state machine, decision/red-team logs, and git guards', () => {
-  test('parses all 114 ROADMAP.md steps cleanly, resolves P4.01 next, and mechanically blocks P8.14', () => {
+  test('parses all 114 ROADMAP.md steps cleanly, resolves next unchecked step on fixture, and mechanically blocks P8.14', () => {
     const steps = parseRoadmapSteps(REPO_ROOT)
     expect(steps.length).toBe(114)
-    expect(steps.filter((s) => s.completed).length).toBe(31)
-    expect(steps.filter((s) => !s.completed).length).toBe(83)
+    expect(steps.filter((s) => s.completed).length).toBeGreaterThanOrEqual(31)
+    expect(steps.filter((s) => s.completed).length + steps.filter((s) => !s.completed).length).toBe(114)
     expect(HARD_BLOCKED_STEPS.has('P8.14')).toBe(true)
 
     const p401 = steps.find((s) => s.id === 'P4.01')
     expect(p401?.phase).toBe(4)
-    expect(p401?.completed).toBe(false)
     expect(p401?.dependsOn).toContain('P2.15')
     expect(p401?.dependsOn).toContain('P3.09')
 
-    const next = computeNextAction(REPO_ROOT, {
-      version: '1.0',
-      active_phase: 4,
-      stage: 'IMPLEMENTING',
-      stage_before_pause: null,
-      redteam_round: 1,
-      consecutive_zero_rounds: 0,
-      max_redteam_rounds: 10,
-      zero_streak_target: 2,
-      branch: DEFAULT_RUNNER_BRANCH,
-      recipient_email: 'nikdelvin.dev@gmail.com',
-      pause_reason: null,
-      gmail_threads: {},
-      overrides: {},
-      redo_queue: [],
-      external_blockers: [],
-      history: []
-    })
-    expect(next.kind).toBe('step')
-    if (next.kind === 'step') {
-      expect(next.step.id).toBe('P4.01')
-      expect(next.isRedo).toBe(false)
+    // Assert deterministic next-step resolution on an isolated fixture so advancing live ROADMAP.md never breaks CI
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-runner-next-'))
+    try {
+      writeFileSync(
+        join(tmp, 'ROADMAP.md'),
+        [
+          '## Phase 4',
+          '- [ ] **`P4.01`** `[DOSSIER]` **Wave A**',
+          '  - **Depends On**: `P2.15`, `P3.09`',
+          '- [ ] **`P4.02`** `[DOSSIER]` **Wave B**',
+          '  - **Depends On**: `P2.15`, `P3.09`'
+        ].join('\n')
+      )
+      const next = computeNextAction(tmp, {
+        version: '1.0',
+        active_phase: 4,
+        stage: 'IMPLEMENTING',
+        stage_before_pause: null,
+        redteam_round: 1,
+        consecutive_zero_rounds: 0,
+        max_redteam_rounds: 10,
+        zero_streak_target: 2,
+        branch: DEFAULT_RUNNER_BRANCH,
+        recipient_email: 'nikdelvin.dev@gmail.com',
+        pause_reason: null,
+        gmail_threads: {},
+        overrides: {},
+        redo_queue: [],
+        external_blockers: [],
+        history: []
+      })
+      expect(next.kind).toBe('step')
+      if (next.kind === 'step') {
+        expect(next.step.id).toBe('P4.01')
+        expect(next.isRedo).toBe(false)
+      }
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
     }
 
     const releaseGate = computeNextAction(REPO_ROOT, {
@@ -354,7 +369,11 @@ describe('phase-runner — deterministic ROADMAP parser, state machine, decision
       })
       expect(countRecentHeavyUnits(state, 5, t0)).toBe(2)
 
-      // Anti-spin guard triggers after 3 consecutive runs of the same step without advancing
+      // Anti-spin guard triggers after 3 consecutive runs of the same unchecked step without advancing
+      writeFileSync(
+        join(tmp, 'ROADMAP.md'),
+        ['## Phase 4', '- [ ] **`P4.01`** `[DOSSIER]` **Wave A**', '  - **Depends On**: None'].join('\n')
+      )
       const spinState = RunnerStateSchema.parse({
         version: '1.0',
         active_phase: 4,
@@ -365,7 +384,7 @@ describe('phase-runner — deterministic ROADMAP parser, state machine, decision
           { timestamp: '2026-12-26T06:00:00Z', phase: 4, action: 'step', step_or_round: 'P4.01', status: 'ok' }
         ]
       })
-      const spinNext = computeNextAction(REPO_ROOT, spinState)
+      const spinNext = computeNextAction(tmp, spinState)
       expect(spinNext.kind).toBe('paused')
     } finally {
       rmSync(tmp, { recursive: true, force: true })
