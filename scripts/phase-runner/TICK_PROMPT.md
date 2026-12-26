@@ -45,7 +45,8 @@ bun run runner:preflight --branch auto/phases-4-8 --recover-dirty --json
    - `RESUME` → `bun run runner:set-state --patch '{"resume":true}'` *(restores exact pre-pause stage without losing progress)*
    - `OVERRIDE P<X>.<YY>: <instruction>` → `bun run runner:set-state --patch '{"overrides":{"P<X>.<YY>":"<instruction>"}}'`
    - `REDO P<X>.<YY>` → `bun run runner:set-state --patch '{"enqueue_redo":"P<X>.<YY>"}'`
-4. Save `thread_id` and `last_processed_message_id` into `gmail_threads["<N>"]` via `bun run runner:set-state`. Never fail a tick if Gmail returns 0 matches or is transiently unavailable.
+   - `MUTE_STEPS` / `UNMUTE_STEPS` → `bun run runner:set-state --patch '{"notify_each_step":false|true}'`
+4. Save `thread_id`, `last_message_id`, and `last_processed_message_id` into `gmail_threads["<N>"]` via `bun run runner:set-state`. Never fail a tick if Gmail returns 0 matches or is transiently unavailable.
 
 ---
 
@@ -109,7 +110,14 @@ Execute EVERY stage of the `AGENTS.md` + `STEP_PROMPT_TEMPLATE.md` methodology:
      ```bash
      bun run runner:commit --message "auto(<STEP_ID>): <concise title>" --branch auto/phases-4-8 --step <STEP_ID> --json
      ```
-   - Append `history` via `runner:set-state` (`action: "step"`, `step_or_round: "<STEP_ID>"`, `status: "ok"`, `commit_sha`, include `"shift_redo": true` if `isRedo`).
+   - **Short Per-Step Email Update (When `notifyEachStep` is `true` in `runner:next` / `state.notify_each_step`)**:
+     1. Render a concise inline-CSS HTML update onto the **same Phase `<N>` email topic**:
+        ```bash
+        bun run runner:render-email --kind step_update --phase <N> --step <STEP_ID> --sha <COMMIT_SHA> --note "<1-2 sentence empirical highlight>" --json
+        ```
+     2. Deliver on the **same Phase `<N>` Gmail thread** via the **Gmail Delivery Helper** below (never fail the tick if email delivery fails).
+     3. Save `gmail_threads["<N>"]` (`subject`, `thread_id`, `last_message_id`, `last_step_sent_at`, `delivery_mode`) alongside `append_history` in `runner:set-state`.
+   - Append `history` via `runner:set-state` (`action: "step"`, `step_or_round: "<STEP_ID>"`, `status: "ok"`, `commit_sha`, `note`, include `"shift_redo": true` if `isRedo`).
    - Run `bun run runner:unlock --lock-id <LOCK_ID>` and summarize results.
 
 ---
@@ -233,15 +241,25 @@ In addition to `V01–V12`, EVERY round MUST execute **at least 2 deep manual fo
 
 ---
 
-## Gmail Delivery Helper (Unattended-Safe Send-or-Draft Fallback)
+## Gmail Delivery Helper (Same-Topic Threading + Unattended-Safe Send-or-Draft Fallback)
 
 1. Always invoke bare `gmail` (never by script path) and ALWAYS pass `--html --body-file "<outboxPath>"`.
-2. First attempt sending (or replying on the existing Phase thread if `thread_id` / `last_processed_message_id` exists):
+2. Reuse the **exact same Phase `<N>` email topic/thread** for all `step_update`, `checkpoint_1`, `checkpoint_2`, and `escalation` updates:
+   - Check `replyToMessageId` from `runner:render-email --json` (or refresh via `gmail readonly search 'subject:"[ai-research] Phase <N>"' --max 5` if `null`).
+3. **If a prior message ID `<MESSAGE_ID>` exists in the Phase `<N>` thread** (reply onto the same thread):
+   ```bash
+   gmail mutate reply --message "<MESSAGE_ID>" --to "nikdelvin.dev@gmail.com" --html --body-file "<outboxPath>"
+   ```
+   If blocked by `AGY_UNATTENDED` or policy, create a **threaded reply draft** on the same message:
+   ```bash
+   gmail mutate create-draft --message "<MESSAGE_ID>" --to "nikdelvin.dev@gmail.com" --html --body-file "<outboxPath>"
+   ```
+4. **If NO Phase `<N>` thread exists yet** (first email of Phase `<N>`):
    ```bash
    gmail mutate send --to "nikdelvin.dev@gmail.com" --subject "<subject>" --html --body-file "<outboxPath>"
    ```
-3. If `mutate send` / `mutate reply` is blocked by `AGY_UNATTENDED` (standard Antigravity unattended security boundary) or policy, **immediately fall back to creating a Gmail Draft** (allowed in unattended mode):
+   If blocked by `AGY_UNATTENDED` or policy, create a draft using the exact canonical Phase `<N>` `--subject`:
    ```bash
    gmail mutate create-draft --to "nikdelvin.dev@gmail.com" --subject "<subject>" --html --body-file "<outboxPath>"
    ```
-   Record `delivery_mode: "draft_unattended"` (`"sent"` if sent, `"local_outbox_only"` if both fail). Every rendered HTML report is permanently archived under `.cache/phase-runner/outbox/`. Never fail a tick because of email delivery.
+5. Record `thread_id`, `last_message_id` (from the returned Gmail message/thread ID or a quick `readonly search`), and `delivery_mode` (`"sent"`, `"draft_unattended"`, or `"local_outbox_only"`) in `state.gmail_threads["<N>"]`. Every rendered HTML report is permanently archived under `.cache/phase-runner/outbox/`. Never fail a tick because of email delivery.

@@ -68,8 +68,20 @@ describe('phase-runner — deterministic ROADMAP parser, state machine, decision
         zero_streak_target: 2,
         branch: DEFAULT_RUNNER_BRANCH,
         recipient_email: 'nikdelvin.dev@gmail.com',
+        notify_each_step: true,
         pause_reason: null,
-        gmail_threads: {},
+        gmail_threads: {
+          '4': {
+            subject: '[ai-research] Phase 4 — Custom Topic',
+            thread_id: 'thr_p4_001',
+            last_message_id: 'msg_p4_009',
+            last_processed_message_id: 'msg_p4_008',
+            last_step_sent_at: null,
+            checkpoint1_sent_at: null,
+            checkpoint2_sent_at: null,
+            delivery_mode: 'sent'
+          }
+        },
         overrides: {},
         redo_queue: [],
         external_blockers: [],
@@ -79,6 +91,10 @@ describe('phase-runner — deterministic ROADMAP parser, state machine, decision
       if (next.kind === 'step') {
         expect(next.step.id).toBe('P4.01')
         expect(next.isRedo).toBe(false)
+        expect(next.notifyEachStep).toBe(true)
+        expect(next.subject).toBe('[ai-research] Phase 4 — Custom Topic')
+        expect(next.threadId).toBe('thr_p4_001')
+        expect(next.replyToMessageId).toBe('msg_p4_009')
       }
     } finally {
       rmSync(tmp, { recursive: true, force: true })
@@ -95,6 +111,7 @@ describe('phase-runner — deterministic ROADMAP parser, state machine, decision
       zero_streak_target: 2,
       branch: DEFAULT_RUNNER_BRANCH,
       recipient_email: 'nikdelvin.dev@gmail.com',
+      notify_each_step: true,
       pause_reason: null,
       gmail_threads: {},
       overrides: {},
@@ -310,13 +327,26 @@ describe('phase-runner — deterministic ROADMAP parser, state machine, decision
     }
   })
 
-  test('renders inline-CSS HTML checkpoint emails cleanly against live repo', () => {
+  test('renders inline-CSS HTML checkpoint and same-topic step_update emails cleanly against live repo', () => {
     const email = renderCheckpointEmailHtml(REPO_ROOT, 'checkpoint_1', 4, 'Smoke test note')
     expect(email.subject).toContain('[ai-research] Phase 4')
     expect(email.html).toContain('border-collapse:collapse')
     expect(email.html).toContain('Smoke test note')
     expect(existsSync(email.outboxPath)).toBe(true)
     rmSync(email.outboxPath, { force: true })
+
+    const stepEmail = renderCheckpointEmailHtml(REPO_ROOT, 'step_update', 4, 'Authored 10 Wave A dossiers.', {
+      stepId: 'P4.01',
+      commitSha: '7fcc5a5'
+    })
+    expect(stepEmail.subject).toBe(email.subject)
+    expect(stepEmail.html).toContain('P4.01')
+    expect(stepEmail.html).toContain('7fcc5a5')
+    expect(stepEmail.html).toContain('Authored 10 Wave A dossiers.')
+    expect(stepEmail.html).toContain('MUTE_STEPS')
+    expect(stepEmail.outboxPath).toContain('step_update_P4.01.html')
+    expect(existsSync(stepEmail.outboxPath)).toBe(true)
+    rmSync(stepEmail.outboxPath, { force: true })
   })
 
   test('enforces atomic overlap lockfile, stale TTL reclamation, lock-owner release guard, and 5h unit counting', () => {

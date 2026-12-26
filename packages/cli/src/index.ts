@@ -84,7 +84,7 @@ Usage:
   bun run runner:clean-staging [--json]                         Safely remove temporary repo staging/ directory after merge
   bun run runner:record-decisions --phase <N> --input <file>    Append /grill-me decisions to phase-<N>-decisions.{json,md}
   bun run runner:record-round --phase <N> --input <file>        Record hostile red-team round & check 2x zero-flaw early stop
-  bun run runner:render-email --kind <k> --phase <N> [--note t] Render inline-CSS Gmail HTML into .cache/phase-runner/outbox/
+  bun run runner:render-email --kind <k> --phase <N> [--step S] [--sha H] [--note t] Render Gmail HTML into outbox/
   bun run runner:set-state --patch <json|@file> [--json]        Atomically update .cache/phase-runner/state.json (supports pause/resume)
   bun run runner:commit --message <msg> [--step P<X>.<YY>]      Local-only commit on auto/phases-4-8 (verifies [x] + decisions on --step)
   bun run runner:rollback [--branch <name>]                     Hard-reset uncommitted edits on auto/phases-4-8 after CI failure
@@ -885,10 +885,18 @@ const main = async (): Promise<void> => {
     if (command === 'runner:render-email') {
       const kindRaw = getFlagValue('--kind')
       const phaseRaw = getFlagValue('--phase')
+      const stepId = getFlagValue('--step')
+      const commitSha = getFlagValue('--sha')
       const note = getFlagValue('--note') ?? ''
-      if ((kindRaw !== 'checkpoint_1' && kindRaw !== 'checkpoint_2' && kindRaw !== 'escalation') || !phaseRaw) {
+      if (
+        (kindRaw !== 'step_update' &&
+          kindRaw !== 'checkpoint_1' &&
+          kindRaw !== 'checkpoint_2' &&
+          kindRaw !== 'escalation') ||
+        !phaseRaw
+      ) {
         console.error(
-          'Usage: bun run runner:render-email --kind <checkpoint_1|checkpoint_2|escalation> --phase <4..8> [--note <text>]'
+          'Usage: bun run runner:render-email --kind <step_update|checkpoint_1|checkpoint_2|escalation> --phase <4..8> [--step <P4.01>] [--sha <sha>] [--note <text>]'
         )
         process.exit(1)
       }
@@ -897,10 +905,12 @@ const main = async (): Promise<void> => {
         console.error(`Invalid phase "${phaseRaw}" (expected 4..8).`)
         process.exit(1)
       }
-      const rendered = renderCheckpointEmailHtml(rootDir, kindRaw, phase, note)
+      const rendered = renderCheckpointEmailHtml(rootDir, kindRaw, phase, note, { stepId, commitSha })
       const out = {
         subject: rendered.subject,
         outboxPath: rendered.outboxPath,
+        threadId: rendered.threadId,
+        replyToMessageId: rendered.replyToMessageId,
         htmlBytes: Buffer.byteLength(rendered.html, 'utf-8')
       }
       if (jsonFlag) {

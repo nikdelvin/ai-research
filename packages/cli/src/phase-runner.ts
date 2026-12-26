@@ -83,7 +83,9 @@ export type RedteamRoundRecord = z.infer<typeof RedteamRoundRecordSchema>
 export const GmailThreadStateSchema = z.object({
   subject: z.string().min(1),
   thread_id: z.string().nullable().default(null),
+  last_message_id: z.string().nullable().default(null),
   last_processed_message_id: z.string().nullable().default(null),
+  last_step_sent_at: z.string().nullable().default(null),
   checkpoint1_sent_at: z.string().nullable().default(null),
   checkpoint2_sent_at: z.string().nullable().default(null),
   delivery_mode: z.enum(['sent', 'draft_unattended', 'local_outbox_only']).nullable().default(null)
@@ -131,6 +133,7 @@ export const RunnerStateSchema = z.object({
   zero_streak_target: z.number().int().min(1).max(5).default(2),
   branch: z.string().min(1).default(DEFAULT_RUNNER_BRANCH),
   recipient_email: z.string().email().default(DEFAULT_RECIPIENT_EMAIL),
+  notify_each_step: z.boolean().default(true),
   pause_reason: z.string().nullable().default(null),
   gmail_threads: z.record(z.string(), GmailThreadStateSchema).default({}),
   overrides: z.record(z.string(), z.string()).default({}),
@@ -168,6 +171,10 @@ export type NextRunnerAction =
       readonly step: RoadmapStepSpec
       readonly isRedo: boolean
       readonly userOverride: string | null
+      readonly notifyEachStep: boolean
+      readonly subject: string
+      readonly threadId: string | null
+      readonly replyToMessageId: string | null
     }
   | {
       readonly kind: 'checkpoint_1'
@@ -176,6 +183,7 @@ export type NextRunnerAction =
       readonly decisionsCount: number
       readonly subject: string
       readonly threadId: string | null
+      readonly replyToMessageId: string | null
     }
   | {
       readonly kind: 'convergence_wave'
@@ -202,6 +210,7 @@ export type NextRunnerAction =
       readonly nextPhase: number | null
       readonly subject: string
       readonly threadId: string | null
+      readonly replyToMessageId: string | null
     }
   | {
       readonly kind: 'hard_stop_p8_14'
@@ -670,12 +679,17 @@ export const computeNextAction = (rootDir: string, providedState?: RunnerState):
     const redoId = state.redo_queue[0]
     const target = steps.find((s) => s.id === redoId)
     if (target && !HARD_BLOCKED_STEPS.has(target.id)) {
+      const targetThread = state.gmail_threads[String(target.phase)]
       return {
         kind: 'step',
         phase: target.phase,
         step: target,
         isRedo: true,
-        userOverride: state.overrides[target.id] ?? null
+        userOverride: state.overrides[target.id] ?? null,
+        notifyEachStep: state.notify_each_step,
+        subject: targetThread?.subject ?? getPhaseSubject(target.phase),
+        threadId: targetThread?.thread_id ?? null,
+        replyToMessageId: targetThread?.last_message_id ?? targetThread?.last_processed_message_id ?? null
       }
     }
   }
@@ -691,7 +705,8 @@ export const computeNextAction = (rootDir: string, providedState?: RunnerState):
         completedStepsCount: phaseSteps.length,
         decisionsCount: decisions.length,
         subject: thread?.subject ?? getPhaseSubject(phase),
-        threadId: thread?.thread_id ?? null
+        threadId: thread?.thread_id ?? null,
+        replyToMessageId: thread?.last_message_id ?? thread?.last_processed_message_id ?? null
       }
     }
     const runnable = pending.find((s) => s.dependsOn.every((dep) => completedIds.has(dep))) ?? pending[0]
@@ -720,7 +735,11 @@ export const computeNextAction = (rootDir: string, providedState?: RunnerState):
       phase,
       step: runnable,
       isRedo: false,
-      userOverride: state.overrides[runnable.id] ?? null
+      userOverride: state.overrides[runnable.id] ?? null,
+      notifyEachStep: state.notify_each_step,
+      subject: thread?.subject ?? getPhaseSubject(phase),
+      threadId: thread?.thread_id ?? null,
+      replyToMessageId: thread?.last_message_id ?? thread?.last_processed_message_id ?? null
     }
   }
 
@@ -733,7 +752,8 @@ export const computeNextAction = (rootDir: string, providedState?: RunnerState):
       completedStepsCount: phaseSteps.filter((s) => s.completed).length,
       decisionsCount: decisions.length,
       subject: thread?.subject ?? getPhaseSubject(phase),
-      threadId: thread?.thread_id ?? null
+      threadId: thread?.thread_id ?? null,
+      replyToMessageId: thread?.last_message_id ?? thread?.last_processed_message_id ?? null
     }
   }
 
@@ -793,7 +813,8 @@ export const computeNextAction = (rootDir: string, providedState?: RunnerState):
         exitReason,
         nextPhase: phase < 8 ? phase + 1 : null,
         subject: thread?.subject ?? getPhaseSubject(phase),
-        threadId: thread?.thread_id ?? null
+        threadId: thread?.thread_id ?? null,
+        replyToMessageId: thread?.last_message_id ?? thread?.last_processed_message_id ?? null
       }
     }
     const summary =
@@ -830,8 +851,16 @@ export const computeNextAction = (rootDir: string, providedState?: RunnerState):
     exitReason,
     nextPhase: phase < 8 ? phase + 1 : null,
     subject: thread?.subject ?? getPhaseSubject(phase),
-    threadId: thread?.thread_id ?? null
+    threadId: thread?.thread_id ?? null,
+    replyToMessageId: thread?.last_message_id ?? thread?.last_processed_message_id ?? null
   }
+}
+
+export type RunnerEmailKind = 'step_update' | 'checkpoint_1' | 'checkpoint_2' | 'escalation'
+
+export interface RenderEmailOptions {
+  readonly stepId?: string
+  readonly commitSha?: string
 }
 
 const escapeHtml = (s: string): string =>
@@ -839,12 +868,25 @@ const escapeHtml = (s: string): string =>
 
 export const renderCheckpointEmailHtml = (
   rootDir: string,
-  kind: 'checkpoint_1' | 'checkpoint_2' | 'escalation',
+  kind: RunnerEmailKind,
   phase: number,
-  extraNote = ''
-): { readonly subject: string; readonly html: string; readonly outboxPath: string } => {
-  const subject = getPhaseSubject(phase)
-  const steps = parseRoadmapSteps(rootDir).filter((s) => s.phase === phase && !HARD_BLOCKED_STEPS.has(s.id))
+  extraNote = '',
+  options: RenderEmailOptions = {}
+): {
+  readonly subject: string
+  readonly html: string
+  readonly outboxPath: string
+  readonly threadId: string | null
+  readonly replyToMessageId: string | null
+} => {
+  const state = existsSync(getRunnerStatePath(rootDir)) ? loadRunnerState(rootDir) : null
+  const thread = state?.gmail_threads[String(phase)]
+  const subject = thread?.subject ?? getPhaseSubject(phase)
+  const threadId = thread?.thread_id ?? null
+  const replyToMessageId = thread?.last_message_id ?? thread?.last_processed_message_id ?? null
+
+  const allSteps = parseRoadmapSteps(rootDir)
+  const steps = allSteps.filter((s) => s.phase === phase && !HARD_BLOCKED_STEPS.has(s.id))
   const decisions = loadPhaseDecisions(rootDir, phase)
   const rounds = loadPhaseRedteamRounds(rootDir, phase)
   const valReport = validateDataset(rootDir)
@@ -854,7 +896,37 @@ export const renderCheckpointEmailHtml = (
   const tdStyle = 'padding:8px;border:1px solid #cbd5e1;vertical-align:top'
 
   let bodyInner = ''
-  if (kind === 'checkpoint_1') {
+  if (kind === 'step_update') {
+    const completedInPhase = steps.filter((s) => s.completed)
+    const totalCompleted = allSteps.filter((s) => s.completed).length
+    const targetStep =
+      (options.stepId ? steps.find((s) => s.id === options.stepId) : undefined) ??
+      completedInPhase[completedInPhase.length - 1]
+    const resolvedStepId = options.stepId ?? targetStep?.id ?? `P${phase}.??`
+    const stepDecisions = decisions.filter((d) => d.step_id === resolvedStepId)
+    const nextPending = steps.find((s) => !s.completed)
+    const nextLabel = nextPending
+      ? `<code>${escapeHtml(nextPending.id)}</code> — ${escapeHtml(nextPending.title)}`
+      : `<b>Phase ${phase} Checkpoint 1 (Pre-Convergence Report)</b>`
+    const branch = state?.branch ?? DEFAULT_RUNNER_BRANCH
+    const shaLabel = options.commitSha
+      ? `<code>${escapeHtml(options.commitSha)}</code> on <code>${escapeHtml(branch)}</code>`
+      : `<code>${escapeHtml(branch)}</code>`
+
+    bodyInner = `
+      <h3 style="margin:0 0 8px;color:#0f172a">&#10003; <code>${escapeHtml(resolvedStepId)}</code> Complete${targetStep ? ` &mdash; ${escapeHtml(targetStep.title)}` : ''}</h3>
+      <table style="${tableStyle}">
+        <tbody>
+          <tr><td style="${thStyle};width:150px">Phase Progress</td><td style="${tdStyle}"><b>${completedInPhase.length} / ${steps.length}</b> Phase ${phase} &middot; <b>${totalCompleted} / ${allSteps.length}</b> Total</td></tr>
+          <tr><td style="${thStyle}">Commit</td><td style="${tdStyle}">${shaLabel}</td></tr>
+          <tr><td style="${thStyle}">CI &amp; Dataset</td><td style="${tdStyle}"><b>${valReport.ok ? 'PASS' : 'CHECK'}</b> &middot; ${valReport.totalRows.toLocaleString('en-US')} validated rows (${valReport.errors.length} errors)</td></tr>
+          <tr><td style="${thStyle}">Decisions Logged</td><td style="${tdStyle}">${stepDecisions.length} for <code>${escapeHtml(resolvedStepId)}</code> (${decisions.length} total in Phase ${phase})</td></tr>
+          <tr><td style="${thStyle}">Next Up</td><td style="${tdStyle}">${nextLabel}</td></tr>
+        </tbody>
+      </table>
+      ${extraNote ? `<p style="margin:10px 0;background:#f8fafc;border-left:4px solid #3b82f6;padding:8px 10px;font-size:13px;color:#1e293b">${escapeHtml(extraNote)}</p>` : ''}
+      <p style="margin:10px 0 0;font-size:12px;color:#64748b"><b>Reply on this thread:</b> <code>PAUSE</code> &middot; <code>RESUME</code> &middot; <code>OVERRIDE ${escapeHtml(resolvedStepId)}: &lt;instruction&gt;</code> &middot; <code>REDO ${escapeHtml(resolvedStepId)}</code> &middot; <code>MUTE_STEPS</code></p>`
+  } else if (kind === 'checkpoint_1') {
     const decRows = decisions
       .map(
         (d) =>
@@ -908,9 +980,10 @@ export const renderCheckpointEmailHtml = (
   const html = `<!doctype html><html><body style="font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;line-height:1.5;color:#0f172a;max-width:860px;margin:0 auto;padding:16px">${bodyInner}</body></html>\n`
   const outboxDir = join(rootDir, '.cache', 'phase-runner', 'outbox')
   const stamp = new Date().toISOString().replace(/[:.]/g, '-')
-  const outboxPath = join(outboxDir, `${stamp}_phase-${phase}_${kind}.html`)
+  const suffix = kind === 'step_update' && options.stepId ? `${kind}_${options.stepId}` : kind
+  const outboxPath = join(outboxDir, `${stamp}_phase-${phase}_${suffix}.html`)
   writeAtomicText(outboxPath, html)
-  return { subject, html, outboxPath }
+  return { subject, html, outboxPath, threadId, replyToMessageId }
 }
 
 const runGit = (
