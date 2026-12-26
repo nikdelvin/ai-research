@@ -1850,5 +1850,121 @@
       "packages/schema/test/schema.test.ts"
     ],
     "user_override_applied": false
+  },
+  {
+    "step_id": "P4.17",
+    "phase": 4,
+    "recorded_at": "2026-12-26T15:23:00.000Z",
+    "question_id": "P4.17-Q1",
+    "topic": "Additive Schema Extensions on PolicySocialEventSchema & StructuredFinancingDealSchema",
+    "question": "How should P4.17 extend PolicySocialEventSchema and StructuredFinancingDealSchema to capture reverse-acquihire goodwill, HSR evasion flags, antitrust rulings, and Form 4 retention denominators while preserving the 55-table manifest and all append_only rows?",
+    "options": [
+      "(Recommended) Keep DATASET_MANIFEST.length === 55 and leave all 100 policy_social_events, 35 structured_financing_deals, and 121 corporate_financials rows untouched (append_only). Extend PolicySocialEventSchema additively with category 'antitrust_merger_ruling' and legal_posture 'agency_inquiry_or_clearance'. Extend StructuredFinancingDealSchema additively with 2 deal_type enums ('reverse_acquihire_license_hire', 'secondary_tender_or_insider_liquidity'), 5 gaap_accounting_mechanism enums, and 5 nullable/defaulted governance fields (governance_workaround_type, goodwill_recognized_usd_b, hsr_notified_flag, insider_retention_pct, regulatory_review_status); expand structured_financing_deals.searchFields.body in manifest.ts.",
+      "Leave both schemas unchanged and record reverse-acquihire goodwill, HSR evasion flags, and Form 4 retention denominators strictly in free-text prose.",
+      "Create a new 56th canonical governance-forensics table (breaking the 55-table manifest contract and downstream Croissant/Parquet schema count)."
+    ],
+    "recommended_option": "(Recommended) Keep DATASET_MANIFEST.length === 55 and leave all 100 policy_social_events, 35 structured_financing_deals, and 121 corporate_financials rows untouched (append_only). Extend PolicySocialEventSchema additively with category 'antitrust_merger_ruling' and legal_posture 'agency_inquiry_or_clearance'. Extend StructuredFinancingDealSchema additively with 2 deal_type enums ('reverse_acquihire_license_hire', 'secondary_tender_or_insider_liquidity'), 5 gaap_accounting_mechanism enums, and 5 nullable/defaulted governance fields (governance_workaround_type, goodwill_recognized_usd_b, hsr_notified_flag, insider_retention_pct, regulatory_review_status); expand structured_financing_deals.searchFields.body in manifest.ts.",
+    "chosen_option": "(Recommended) Keep DATASET_MANIFEST.length === 55 and leave all 100 policy_social_events, 35 structured_financing_deals, and 121 corporate_financials rows untouched (append_only). Extend PolicySocialEventSchema additively with category 'antitrust_merger_ruling' and legal_posture 'agency_inquiry_or_clearance'. Extend StructuredFinancingDealSchema additively with 2 deal_type enums ('reverse_acquihire_license_hire', 'secondary_tender_or_insider_liquidity'), 5 gaap_accounting_mechanism enums, and 5 nullable/defaulted governance fields (governance_workaround_type, goodwill_recognized_usd_b, hsr_notified_flag, insider_retention_pct, regulatory_review_status); expand structured_financing_deals.searchFields.body in manifest.ts.",
+    "rationale": "Preserving DATASET_MANIFEST.length === 55 maintains full Parquet/SQLite/Croissant contract parity and mirrors P4.14-Q1, P4.15-Q1, and P4.16-Q1. Nullable/defaulted fields keep all 35 existing structured_financing_deals rows valid byte-for-byte while making ASC 805 goodwill ratios, HSR filing status, and Form 4 retention denominators SQL-queryable.",
+    "reversibility": "moderate",
+    "affected_files": [
+      "packages/schema/src/macro.ts",
+      "packages/schema/src/manifest.ts",
+      "packages/schema/test/schema.test.ts"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P4.17",
+    "phase": 4,
+    "recorded_at": "2026-12-26T15:23:00.000Z",
+    "question_id": "P4.17-Q2",
+    "topic": "Canonical Governance Corpus (+17 deals, +10 antitrust events) & Anti-Double-Counting",
+    "question": "How should P4.17 structure reverse-acquihires, private-lab secondary tender offers, public-executive Form 4 sales, and trans-Atlantic antitrust milestones without disturbing P4.14's $271.096B off-BS sum or v_copyright_litigation_timeline's 46 rows?",
+    "options": [
+      "(Recommended) Append 17 append_only rows (35 -> 52) to structured-financing-deals.jsonl with include_in_net_off_bs_sum: false (8 reverse-acquihires, 4 private/pre-IPO/IPO tenders, 5 public-executive Form 4 10b5-1 sales) and append 10 append_only antitrust_merger_ruling rows (100 -> 110) to policy-social-events.jsonl with content_modality: 'infrastructure_non_ip'.",
+      "Record only the 4 deals explicitly named in ROADMAP.md (Microsoft/Inflection, Amazon/Adept, Google/Character.AI, Meta/Scale) and omit the 2025-2026 wave (Windsurf, Groq, Poolside, Covariant) and antitrust rulings timeline.",
+      "Include reverse-acquihire goodwill or Form 4 sales in include_in_net_off_bs_sum: true (corrupting P4.14's $271.096B off-BS contingent debt total)."
+    ],
+    "recommended_option": "(Recommended) Append 17 append_only rows (35 -> 52) to structured-financing-deals.jsonl with include_in_net_off_bs_sum: false (8 reverse-acquihires, 4 private/pre-IPO/IPO tenders, 5 public-executive Form 4 10b5-1 sales) and append 10 append_only antitrust_merger_ruling rows (100 -> 110) to policy-social-events.jsonl with content_modality: 'infrastructure_non_ip'.",
+    "chosen_option": "(Recommended) Append 17 append_only rows (35 -> 52) to structured-financing-deals.jsonl with include_in_net_off_bs_sum: false (8 reverse-acquihires, 4 private/pre-IPO/IPO tenders, 5 public-executive Form 4 10b5-1 sales) and append 10 append_only antitrust_merger_ruling rows (100 -> 110) to policy-social-events.jsonl with content_modality: 'infrastructure_non_ip'.",
+    "rationale": "Expanding from the 4 early-wave deals to all 8 major 2024-2026 reverse-acquihires captures the ASC 805 goodwill smoking gun ($14.4B Groq, $5.3B Poolside) that directly catalyzed the Dec 17, 2026 FTC-DOJ Policy Statement. Setting include_in_net_off_bs_sum: false and content_modality: 'infrastructure_non_ip' preserves exact parity with P4.14 ($271.096B) and P3.10 (46 copyright rows).",
+    "reversibility": "easy",
+    "affected_files": [
+      "data/macro/structured-financing-deals.jsonl",
+      "data/macro/policy-social-events.jsonl",
+      "content/macro/governance-acquihires-sbc-insiders.md"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P4.17",
+    "phase": 4,
+    "recorded_at": "2026-12-26T15:23:00.000Z",
+    "question_id": "P4.17-Q3",
+    "topic": "SBC Dilution vs. Buyback Cash-Burn Methodology",
+    "question": "How should P4.17 quantify SBC dilution, RSU tax-withholding cash burn, buyback reversals, and Alphabet's $61.933B 9M 2026 equity issuance without mutating append_only corporate_financials rows or breaking sec-edgar.ts offline replay?",
+    "options": [
+      "(Recommended) Keep all 121 append_only corporate_financials rows and sec-edgar.ts untouched (0-diff offline replay preserved); compute SBC/buyback/FCF-SBC ratios in new SQLite view #35 v_governance_forensics_sbc, and triangulate diluted shares, RSU tax withholding, and Alphabet's $61.933B equity issuance verbatim from cached companyfacts JSONs and 10-Q HTMLs in the dossier.",
+      "Modify sec-edgar.ts and re-emit all 121 corporate_financials rows with extra diluted-share and tax-withholding columns (violating append_only immutability on existing historical rows).",
+      "Compute SBC-adjusted FCF manually in prose only without a dedicated SQLite view for P4.21/P4.22 reuse."
+    ],
+    "recommended_option": "(Recommended) Keep all 121 append_only corporate_financials rows and sec-edgar.ts untouched (0-diff offline replay preserved); compute SBC/buyback/FCF-SBC ratios in new SQLite view #35 v_governance_forensics_sbc, and triangulate diluted shares, RSU tax withholding, and Alphabet's $61.933B equity issuance verbatim from cached companyfacts JSONs and 10-Q HTMLs in the dossier.",
+    "chosen_option": "(Recommended) Keep all 121 append_only corporate_financials rows and sec-edgar.ts untouched (0-diff offline replay preserved); compute SBC/buyback/FCF-SBC ratios in new SQLite view #35 v_governance_forensics_sbc, and triangulate diluted shares, RSU tax withholding, and Alphabet's $61.933B equity issuance verbatim from cached companyfacts JSONs and 10-Q HTMLs in the dossier.",
+    "rationale": "Computing derived dilution and SBC-adjusted FCF ratios inside a read-only SQLite view keeps corporate_financials immutable (0-diff offline replay on Adapter #37 sec-edgar) while letting P4.21 stress tests and P4.22 cliometrics query live issuer panels directly. Verbatim triangulation from cached companyfacts JSONs adds RSU tax-withholding cash burn without schema churn.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/cli/src/db-builder.ts",
+      "content/macro/governance-acquihires-sbc-insiders.md"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P4.17",
+    "phase": 4,
+    "recorded_at": "2026-12-26T15:23:00.000Z",
+    "question_id": "P4.17-Q4",
+    "topic": "Org Expansion (179 -> 185), Zero-WAF-Bypass Sources & Goldwater Form 4 Rule",
+    "question": "How should P4.17 register target AI/chip/robotics startups, cache primary regulatory and SEC Form 4/DEF 14A records without bypassing WAF challenges (justice.gov, eur-lex), and frame executive insider sales objectively?",
+    "options": [
+      "(Recommended) Append 6 canonical orgs to data/registries/orgs.yaml (179 -> 185, preserving comments): adept-ai, scale-ai, windsurf, groq, poolside, covariant; reuse P4.12/P4.14 SEC source_ids and cache 14-18 new metadata_only PrimarySource rows under .cache/raw/governance-forensics/2026-12-26/ (ftc.gov, gov.uk CMA, curia PDF, SEC DEF 14A + Form 4; honest null SHA on WAF-blocked hosts, zero bypass) + 1 PrismaScreeningLog; pair every executive Form 4 sale with Rule 10b5-1 flag and DEF 14A insider_retention_pct denominator.",
+      "Leave reverse-acquihire startups unlinked as free text and report raw Form 4 dollar sales without DEF 14A ownership retention denominators or Rule 10b5-1 context."
+    ],
+    "recommended_option": "(Recommended) Append 6 canonical orgs to data/registries/orgs.yaml (179 -> 185, preserving comments): adept-ai, scale-ai, windsurf, groq, poolside, covariant; reuse P4.12/P4.14 SEC source_ids and cache 14-18 new metadata_only PrimarySource rows under .cache/raw/governance-forensics/2026-12-26/ (ftc.gov, gov.uk CMA, curia PDF, SEC DEF 14A + Form 4; honest null SHA on WAF-blocked hosts, zero bypass) + 1 PrismaScreeningLog; pair every executive Form 4 sale with Rule 10b5-1 flag and DEF 14A insider_retention_pct denominator.",
+    "chosen_option": "(Recommended) Append 6 canonical orgs to data/registries/orgs.yaml (179 -> 185, preserving comments): adept-ai, scale-ai, windsurf, groq, poolside, covariant; reuse P4.12/P4.14 SEC source_ids and cache 14-18 new metadata_only PrimarySource rows under .cache/raw/governance-forensics/2026-12-26/ (ftc.gov, gov.uk CMA, curia PDF, SEC DEF 14A + Form 4; honest null SHA on WAF-blocked hosts, zero bypass) + 1 PrismaScreeningLog; pair every executive Form 4 sale with Rule 10b5-1 flag and DEF 14A insider_retention_pct denominator.",
+    "rationale": "Registering all 6 missing counterparties gives every reverse-acquihire row FK-validated counterparty_org_ids. Pairing Form 4 sale totals with Rule 10b5-1 status and DEF 14A ownership retention denominators prevents misleading headline comparisons and upholds AGENTS.md §4 Goldwater-Rule neutrality.",
+    "reversibility": "easy",
+    "affected_files": [
+      "data/registries/orgs.yaml",
+      "data/observations/sources.jsonl",
+      "data/audits/prisma-logs.jsonl",
+      "ATTRIBUTION.md"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P4.17",
+    "phase": 4,
+    "recorded_at": "2026-12-26T15:23:00.000Z",
+    "question_id": "P4.17-Q5",
+    "topic": "Hardened Pass 4p & Pass 4y (11 -> 14), Views #35-#36 (37 Exports) & Finding #52",
+    "question": "What mechanical validation checks, SQLite views, and synthesis updates are required to protect P4.17's governance rows and keep cross-ring totals isolated from P4.14 and P3.10?",
+    "options": [
+      "(Recommended) Harden validator.ts Pass 4p with antitrust_merger_ruling guards (non-null docket/posture, linked_org_ids >= 1, infrastructure_non_ip/null modality) and append Pass 4y #12-#14 (non-off-BS guard, reverse-acquihire completeness & goodwill <= consideration, Form 4 insider_retention_pct required) + negative tests in pipeline.test.ts; extend v_structured_financing_audit and add views #35 v_governance_forensics_sbc & #36 v_antitrust_acquihire_rulings (viewsWritten: 35 -> 37); author 7-section dossier, enrich mech-founder-concentration-governance-drift, and append Paper VIII Finding #52.",
+      "Add governance rows without Pass 4p/4y mechanical guards or views #35/#36, deferring SBC and antitrust indexing to ad-hoc SQL queries."
+    ],
+    "recommended_option": "(Recommended) Harden validator.ts Pass 4p with antitrust_merger_ruling guards (non-null docket/posture, linked_org_ids >= 1, infrastructure_non_ip/null modality) and append Pass 4y #12-#14 (non-off-BS guard, reverse-acquihire completeness & goodwill <= consideration, Form 4 insider_retention_pct required) + negative tests in pipeline.test.ts; extend v_structured_financing_audit and add views #35 v_governance_forensics_sbc & #36 v_antitrust_acquihire_rulings (viewsWritten: 35 -> 37); author 7-section dossier, enrich mech-founder-concentration-governance-drift, and append Paper VIII Finding #52.",
+    "chosen_option": "(Recommended) Harden validator.ts Pass 4p with antitrust_merger_ruling guards (non-null docket/posture, linked_org_ids >= 1, infrastructure_non_ip/null modality) and append Pass 4y #12-#14 (non-off-BS guard, reverse-acquihire completeness & goodwill <= consideration, Form 4 insider_retention_pct required) + negative tests in pipeline.test.ts; extend v_structured_financing_audit and add views #35 v_governance_forensics_sbc & #36 v_antitrust_acquihire_rulings (viewsWritten: 35 -> 37); author 7-section dossier, enrich mech-founder-concentration-governance-drift, and append Paper VIII Finding #52.",
+    "rationale": "Pass 4p guards prevent antitrust events from leaking into v_copyright_litigation_timeline (46 rows locked), while Pass 4y #12-#14 mechanically enforce $271.096B off-BS isolation, goodwill sanity (goodwill <= total consideration), and mandatory DEF 14A retention denominators on every Form 4 executive row.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/cli/src/validator.ts",
+      "packages/cli/src/db-builder.ts",
+      "packages/cli/test/pipeline.test.ts",
+      "content/macro/governance-acquihires-sbc-insiders.md",
+      "data/synthesis/mechanisms.yaml",
+      "data/synthesis/findings.jsonl"
+    ],
+    "user_override_applied": false
   }
 ]

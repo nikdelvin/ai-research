@@ -1,6 +1,6 @@
 # Phase 4 Autonomous `/grill-me` Decision Log
 
-> **Total Logged Decisions**: `78` across `16` step(s) · **User Overrides Applied**: `0` · **Schema-Impacting Choices**: `0`  
+> **Total Logged Decisions**: `83` across `17` step(s) · **User Overrides Applied**: `0` · **Schema-Impacting Choices**: `0`  
 > **Audit Policy**: Every architectural, schema, inclusion, or methodology fork encountered during autonomous Phase 4 execution is recorded here with all options considered, the auto-selected `(Recommended)` choice, and its scientific rationale. Reply on the Phase 4 Gmail thread with `OVERRIDE <STEP_ID>: <instruction>` or `REDO <STEP_ID>` to revise any choice.
 
 ## `P4.01` (4 decisions)
@@ -870,4 +870,59 @@
 - **Chosen Option**: (Recommended) Keep all 7 existing P4.14 Pass 4y invariants intact and append 4 new P4.16 invariants (#8-#11): (#8) deduplicated ultimate_risk_holder_classes, (#9) insurer_pension_credit_channel must set include_in_net_off_bs_sum === false, (#10) private_credit_dc_financing and insurer_pension_credit_channel require non-empty ultimate_risk_holder_classes, non-'not_applicable' liquidity_mismatch_severity and contagion_analog_classification, and non-null covenant_and_redemption_notes, (#11) historical_2008_benchmark requires deal_status === 'historical_benchmark' and include_in_net_off_bs_sum === false; add 4 negative tests, schema tests, and update viewsWritten.length 34 -> 35
 - **Rationale**: Extending Pass 4y from 7 to 11 mechanical invariants guarantees zero regression on P4.14's 23 rows while making manager-AUM double-counting, unlinked risk-holder channels, and 2008 benchmark leakage impossible to pass CI silently.
 - **Affected Files**: `packages/cli/src/validator.ts`, `packages/cli/test/pipeline.test.ts`, `packages/schema/test/schema.test.ts`
+
+## `P4.17` (5 decisions)
+
+### P4.17-Q1: Additive Schema Extensions on PolicySocialEventSchema & StructuredFinancingDealSchema
+- **Recorded**: `2026-12-26T15:23:00.000Z` · **Reversibility**: `moderate`
+- **Question**: How should P4.17 extend PolicySocialEventSchema and StructuredFinancingDealSchema to capture reverse-acquihire goodwill, HSR evasion flags, antitrust rulings, and Form 4 retention denominators while preserving the 55-table manifest and all append_only rows?
+- **Options Considered**:
+  - (Recommended) Keep DATASET_MANIFEST.length === 55 and leave all 100 policy_social_events, 35 structured_financing_deals, and 121 corporate_financials rows untouched (append_only). Extend PolicySocialEventSchema additively with category 'antitrust_merger_ruling' and legal_posture 'agency_inquiry_or_clearance'. Extend StructuredFinancingDealSchema additively with 2 deal_type enums ('reverse_acquihire_license_hire', 'secondary_tender_or_insider_liquidity'), 5 gaap_accounting_mechanism enums, and 5 nullable/defaulted governance fields (governance_workaround_type, goodwill_recognized_usd_b, hsr_notified_flag, insider_retention_pct, regulatory_review_status); expand structured_financing_deals.searchFields.body in manifest.ts. **[CHOSEN]**
+  - Leave both schemas unchanged and record reverse-acquihire goodwill, HSR evasion flags, and Form 4 retention denominators strictly in free-text prose.
+  - Create a new 56th canonical governance-forensics table (breaking the 55-table manifest contract and downstream Croissant/Parquet schema count).
+- **Chosen Option**: (Recommended) Keep DATASET_MANIFEST.length === 55 and leave all 100 policy_social_events, 35 structured_financing_deals, and 121 corporate_financials rows untouched (append_only). Extend PolicySocialEventSchema additively with category 'antitrust_merger_ruling' and legal_posture 'agency_inquiry_or_clearance'. Extend StructuredFinancingDealSchema additively with 2 deal_type enums ('reverse_acquihire_license_hire', 'secondary_tender_or_insider_liquidity'), 5 gaap_accounting_mechanism enums, and 5 nullable/defaulted governance fields (governance_workaround_type, goodwill_recognized_usd_b, hsr_notified_flag, insider_retention_pct, regulatory_review_status); expand structured_financing_deals.searchFields.body in manifest.ts.
+- **Rationale**: Preserving DATASET_MANIFEST.length === 55 maintains full Parquet/SQLite/Croissant contract parity and mirrors P4.14-Q1, P4.15-Q1, and P4.16-Q1. Nullable/defaulted fields keep all 35 existing structured_financing_deals rows valid byte-for-byte while making ASC 805 goodwill ratios, HSR filing status, and Form 4 retention denominators SQL-queryable.
+- **Affected Files**: `packages/schema/src/macro.ts`, `packages/schema/src/manifest.ts`, `packages/schema/test/schema.test.ts`
+
+### P4.17-Q2: Canonical Governance Corpus (+17 deals, +10 antitrust events) & Anti-Double-Counting
+- **Recorded**: `2026-12-26T15:23:00.000Z` · **Reversibility**: `easy`
+- **Question**: How should P4.17 structure reverse-acquihires, private-lab secondary tender offers, public-executive Form 4 sales, and trans-Atlantic antitrust milestones without disturbing P4.14's $271.096B off-BS sum or v_copyright_litigation_timeline's 46 rows?
+- **Options Considered**:
+  - (Recommended) Append 17 append_only rows (35 -> 52) to structured-financing-deals.jsonl with include_in_net_off_bs_sum: false (8 reverse-acquihires, 4 private/pre-IPO/IPO tenders, 5 public-executive Form 4 10b5-1 sales) and append 10 append_only antitrust_merger_ruling rows (100 -> 110) to policy-social-events.jsonl with content_modality: 'infrastructure_non_ip'. **[CHOSEN]**
+  - Record only the 4 deals explicitly named in ROADMAP.md (Microsoft/Inflection, Amazon/Adept, Google/Character.AI, Meta/Scale) and omit the 2025-2026 wave (Windsurf, Groq, Poolside, Covariant) and antitrust rulings timeline.
+  - Include reverse-acquihire goodwill or Form 4 sales in include_in_net_off_bs_sum: true (corrupting P4.14's $271.096B off-BS contingent debt total).
+- **Chosen Option**: (Recommended) Append 17 append_only rows (35 -> 52) to structured-financing-deals.jsonl with include_in_net_off_bs_sum: false (8 reverse-acquihires, 4 private/pre-IPO/IPO tenders, 5 public-executive Form 4 10b5-1 sales) and append 10 append_only antitrust_merger_ruling rows (100 -> 110) to policy-social-events.jsonl with content_modality: 'infrastructure_non_ip'.
+- **Rationale**: Expanding from the 4 early-wave deals to all 8 major 2024-2026 reverse-acquihires captures the ASC 805 goodwill smoking gun ($14.4B Groq, $5.3B Poolside) that directly catalyzed the Dec 17, 2026 FTC-DOJ Policy Statement. Setting include_in_net_off_bs_sum: false and content_modality: 'infrastructure_non_ip' preserves exact parity with P4.14 ($271.096B) and P3.10 (46 copyright rows).
+- **Affected Files**: `data/macro/structured-financing-deals.jsonl`, `data/macro/policy-social-events.jsonl`, `content/macro/governance-acquihires-sbc-insiders.md`
+
+### P4.17-Q3: SBC Dilution vs. Buyback Cash-Burn Methodology
+- **Recorded**: `2026-12-26T15:23:00.000Z` · **Reversibility**: `easy`
+- **Question**: How should P4.17 quantify SBC dilution, RSU tax-withholding cash burn, buyback reversals, and Alphabet's $61.933B 9M 2026 equity issuance without mutating append_only corporate_financials rows or breaking sec-edgar.ts offline replay?
+- **Options Considered**:
+  - (Recommended) Keep all 121 append_only corporate_financials rows and sec-edgar.ts untouched (0-diff offline replay preserved); compute SBC/buyback/FCF-SBC ratios in new SQLite view #35 v_governance_forensics_sbc, and triangulate diluted shares, RSU tax withholding, and Alphabet's $61.933B equity issuance verbatim from cached companyfacts JSONs and 10-Q HTMLs in the dossier. **[CHOSEN]**
+  - Modify sec-edgar.ts and re-emit all 121 corporate_financials rows with extra diluted-share and tax-withholding columns (violating append_only immutability on existing historical rows).
+  - Compute SBC-adjusted FCF manually in prose only without a dedicated SQLite view for P4.21/P4.22 reuse.
+- **Chosen Option**: (Recommended) Keep all 121 append_only corporate_financials rows and sec-edgar.ts untouched (0-diff offline replay preserved); compute SBC/buyback/FCF-SBC ratios in new SQLite view #35 v_governance_forensics_sbc, and triangulate diluted shares, RSU tax withholding, and Alphabet's $61.933B equity issuance verbatim from cached companyfacts JSONs and 10-Q HTMLs in the dossier.
+- **Rationale**: Computing derived dilution and SBC-adjusted FCF ratios inside a read-only SQLite view keeps corporate_financials immutable (0-diff offline replay on Adapter #37 sec-edgar) while letting P4.21 stress tests and P4.22 cliometrics query live issuer panels directly. Verbatim triangulation from cached companyfacts JSONs adds RSU tax-withholding cash burn without schema churn.
+- **Affected Files**: `packages/cli/src/db-builder.ts`, `content/macro/governance-acquihires-sbc-insiders.md`
+
+### P4.17-Q4: Org Expansion (179 -> 185), Zero-WAF-Bypass Sources & Goldwater Form 4 Rule
+- **Recorded**: `2026-12-26T15:23:00.000Z` · **Reversibility**: `easy`
+- **Question**: How should P4.17 register target AI/chip/robotics startups, cache primary regulatory and SEC Form 4/DEF 14A records without bypassing WAF challenges (justice.gov, eur-lex), and frame executive insider sales objectively?
+- **Options Considered**:
+  - (Recommended) Append 6 canonical orgs to data/registries/orgs.yaml (179 -> 185, preserving comments): adept-ai, scale-ai, windsurf, groq, poolside, covariant; reuse P4.12/P4.14 SEC source_ids and cache 14-18 new metadata_only PrimarySource rows under .cache/raw/governance-forensics/2026-12-26/ (ftc.gov, gov.uk CMA, curia PDF, SEC DEF 14A + Form 4; honest null SHA on WAF-blocked hosts, zero bypass) + 1 PrismaScreeningLog; pair every executive Form 4 sale with Rule 10b5-1 flag and DEF 14A insider_retention_pct denominator. **[CHOSEN]**
+  - Leave reverse-acquihire startups unlinked as free text and report raw Form 4 dollar sales without DEF 14A ownership retention denominators or Rule 10b5-1 context.
+- **Chosen Option**: (Recommended) Append 6 canonical orgs to data/registries/orgs.yaml (179 -> 185, preserving comments): adept-ai, scale-ai, windsurf, groq, poolside, covariant; reuse P4.12/P4.14 SEC source_ids and cache 14-18 new metadata_only PrimarySource rows under .cache/raw/governance-forensics/2026-12-26/ (ftc.gov, gov.uk CMA, curia PDF, SEC DEF 14A + Form 4; honest null SHA on WAF-blocked hosts, zero bypass) + 1 PrismaScreeningLog; pair every executive Form 4 sale with Rule 10b5-1 flag and DEF 14A insider_retention_pct denominator.
+- **Rationale**: Registering all 6 missing counterparties gives every reverse-acquihire row FK-validated counterparty_org_ids. Pairing Form 4 sale totals with Rule 10b5-1 status and DEF 14A ownership retention denominators prevents misleading headline comparisons and upholds AGENTS.md §4 Goldwater-Rule neutrality.
+- **Affected Files**: `data/registries/orgs.yaml`, `data/observations/sources.jsonl`, `data/audits/prisma-logs.jsonl`, `ATTRIBUTION.md`
+
+### P4.17-Q5: Hardened Pass 4p & Pass 4y (11 -> 14), Views #35-#36 (37 Exports) & Finding #52
+- **Recorded**: `2026-12-26T15:23:00.000Z` · **Reversibility**: `easy`
+- **Question**: What mechanical validation checks, SQLite views, and synthesis updates are required to protect P4.17's governance rows and keep cross-ring totals isolated from P4.14 and P3.10?
+- **Options Considered**:
+  - (Recommended) Harden validator.ts Pass 4p with antitrust_merger_ruling guards (non-null docket/posture, linked_org_ids >= 1, infrastructure_non_ip/null modality) and append Pass 4y #12-#14 (non-off-BS guard, reverse-acquihire completeness & goodwill <= consideration, Form 4 insider_retention_pct required) + negative tests in pipeline.test.ts; extend v_structured_financing_audit and add views #35 v_governance_forensics_sbc & #36 v_antitrust_acquihire_rulings (viewsWritten: 35 -> 37); author 7-section dossier, enrich mech-founder-concentration-governance-drift, and append Paper VIII Finding #52. **[CHOSEN]**
+  - Add governance rows without Pass 4p/4y mechanical guards or views #35/#36, deferring SBC and antitrust indexing to ad-hoc SQL queries.
+- **Chosen Option**: (Recommended) Harden validator.ts Pass 4p with antitrust_merger_ruling guards (non-null docket/posture, linked_org_ids >= 1, infrastructure_non_ip/null modality) and append Pass 4y #12-#14 (non-off-BS guard, reverse-acquihire completeness & goodwill <= consideration, Form 4 insider_retention_pct required) + negative tests in pipeline.test.ts; extend v_structured_financing_audit and add views #35 v_governance_forensics_sbc & #36 v_antitrust_acquihire_rulings (viewsWritten: 35 -> 37); author 7-section dossier, enrich mech-founder-concentration-governance-drift, and append Paper VIII Finding #52.
+- **Rationale**: Pass 4p guards prevent antitrust events from leaking into v_copyright_litigation_timeline (46 rows locked), while Pass 4y #12-#14 mechanically enforce $271.096B off-BS isolation, goodwill sanity (goodwill <= total consideration), and mandatory DEF 14A retention denominators on every Form 4 executive row.
+- **Affected Files**: `packages/cli/src/validator.ts`, `packages/cli/src/db-builder.ts`, `packages/cli/test/pipeline.test.ts`, `content/macro/governance-acquihires-sbc-insiders.md`, `data/synthesis/mechanisms.yaml`, `data/synthesis/findings.jsonl`
 
