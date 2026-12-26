@@ -28,7 +28,10 @@
     (BIS 143: ~30% banks/PC, ~18% insurers, ~16% funds, ~17.5% untraced non-US, 94x NAIC/Solvency II wedge), $2.6T bank
     NBFI commitments & $531B life-insurer nontraditional liabilities (Fed May 2026 FSR), CoreWeave $46.873B debt /
     $10.974B 2027 wall, -57.5% to -71.3% OD-to-spot repricing, and 2026 Investor Patience shift (-2.10% 1d / -5.28% 5d
-    raised n=7 vs. +5.88% / +10.99% maintained n=3; exact 5d perm p=0.0083)
+    raised n=7 vs. +5.88% / +10.99% maintained n=3; exact 5d perm p=0.0083); P4.22 cliometrics places AI at 16 elapsed
+    qtrs vs. 18-qtr completed median [10-26], #2 all-time CAPE 41.09 (2026-08, 98.92nd pctile; 2026-12 ECY 0.96%),
+    38.28%-40.66% S&P 500 top-10 concentration, and 4.5 yr core silicon life (Y034 Info Equip 2.844% = -0.068 pp vs.
+    2000-Q4)
   linked_blocker_ids:
     - blk/capex-depreciation-patience
   favors_regime_ids:
@@ -75,6 +78,8 @@
     - src-shiller-ie-data-2026
     - src-sec-voo-nport-top10-2026
     - src-ssga-spy-holdings-2026
+    - src-perez-technological-revolutions-2002
+    - src-sec-worldcom-lr17588-2002
 
 - id: mech-slopification-to-wave3-telemetry
   name: Wave 1 Exhaustion and AI-Slopification Forcing the Wave 3 Computer-Use and Teleop Pivot

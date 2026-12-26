@@ -192,7 +192,7 @@
   order: 9
   name: "CapEx Overhang, 3-6 Year GPU Depreciation Trap, and Investor Patience"
   ring: "2"
-  mechanism: "Unlike 30-50 year rail or dark-fiber assets, AI GPUs economically depreciate in 3-6 years while hyperscaler CapEx blends short-lived silicon (50%-70%) with 20-30 yr shells/substations. Live P4.21 reconsolidation (v_macro_debt_reconsolidation / bun run macro-audit) shows 5-hyperscaler True-TTM CapEx reached $709.807B (3.77x $188.466B D&A; latest-Q ann. $930.992B = 4.36x Q-ann. D&A / 4.94x TTM D&A), compressing True-TTM FCF to +$18.290B (-$76.289B SBC-adj; Q-ann. -$203.376B) while lifting leverage from 0.79x ($560.451B T1) -> 1.24x ($882.073B T2) -> 2.60x ($1,854.295B PV70; ORCL 9.88x) -> 3.14x ($2,237.921B nominal), plus NVDA's $178.0B non-overlapping backstops (0.13x->1.19x; exact $271.096B net contingent pool) and CoreWeave's $46.873B debt / $10.974B 2027 wall. A100's 6.5-yr live tail ($1.29-$1.72/hr) refutes Year-4 e-waste panic, yet 12% DDTL WACC + -20%/yr decay turns A100/H100 neocloud NPV negative (-$3,293/-$1,478), AMZN reversed lives 6->5 yr (+$1.4B D&A), and 2026 CapEx raises (n=7) returned -2.10% 1d / -5.28% 5d vs. +5.88% / +10.99% maintained (n=3; exact 5d perm p=0.0083) even as public HY OAS stays calm (355 bps) against BIS 143's ~$1.5T AI debt and 94x NAIC/Solvency II wedge. Severity stays calibrated at 4/5."
+  mechanism: "Unlike 30-50 year rail or dark-fiber assets, AI GPUs economically depreciate in 3-6 years while hyperscaler CapEx blends short-lived silicon (50%-70%) with 20-30 yr shells/substations. Live P4.21 reconsolidation (v_macro_debt_reconsolidation / bun run macro-audit) shows 5-hyperscaler True-TTM CapEx reached $709.807B (3.77x $188.466B D&A; latest-Q ann. $930.992B = 4.36x Q-ann. D&A / 4.94x TTM D&A), compressing True-TTM FCF to +$18.290B (-$76.289B SBC-adj; Q-ann. -$203.376B) while lifting leverage from 0.79x ($560.451B T1) -> 1.24x ($882.073B T2) -> 2.60x ($1,854.295B PV70; ORCL 9.88x) -> 3.14x ($2,237.921B nominal), plus NVDA's $178.0B non-overlapping backstops (0.13x->1.19x; exact $271.096B net contingent pool) and CoreWeave's $46.873B debt / $10.974B 2027 wall. A100's 6.5-yr live tail ($1.29-$1.72/hr) refutes Year-4 e-waste panic, yet 12% DDTL WACC + -20%/yr decay turns A100/H100 neocloud NPV negative (-$3,293/-$1,478), AMZN reversed lives 6->5 yr (+$1.4B D&A), and 2026 CapEx raises (n=7) returned -2.10% 1d / -5.28% 5d vs. +5.88% / +10.99% maintained (n=3; exact 5d perm p=0.0083) even as public HY OAS stays calm (355 bps) against BIS 143's ~$1.5T AI debt and 94x NAIC/Solvency II wedge. P4.22 cliometrics (v_historical_bubble_cliometrics / bun run analyze:bubbles) places AI at 16 right-censored elapsed quarters vs. 18-quarter completed median [10-26], #2 all-time CAPE 41.09 (2026-08, 98.92nd pctile; 2026-12 38.33, ECY 0.96% under DFII10 2.86%), 38.28%-40.66% S&P 500 top-10 concentration, and core silicon life 4.5 yr (vs. 25-50 yr rails/grids/fiber; Y034 Info Equip 2.844% still -0.068 pp below 2000-Q4). Severity stays calibrated at 4/5."
   affected_field_ids:
     - field/economics-finance
     - field/business-management
@@ -220,6 +220,9 @@
     - src-fed-fsr-2026-05-leverage
     - src-fed-feds-2009-36-abcp
     - src-fred-bea-nipa-capex-labor-2026
+    - src-perez-technological-revolutions-2002
+    - src-sec-worldcom-lr17588-2002
+    - src-odlyzko-uk-railway-mania-2010
   tracking_indicators:
     - "5-hyperscaler True-TTM CapEx/D&A (3.77x; Q-ann. 4.36x Q-ann. D&A / 4.94x TTM) & steady-state breakeven vs. net AI gross profit"
     - "4-tier PV70 reconsolidated leverage (2.60x 5-hyperscalers, 9.88x ORCL, 1.19x NVDA w/ $178B backstops) & CoreWeave $10.974B 2027 wall"

@@ -16,6 +16,7 @@ import {
   type SyncAdapter
 } from '@ai-research/pipeline'
 import { DATASET_MANIFEST } from '@ai-research/schema'
+import { analyzeHistoricalBubbles } from './bubble-cliometrics.ts'
 import { buildDatabase } from './db-builder.ts'
 import { analyzeMacroDebt } from './macro-debt-analysis.ts'
 import { buildModelCoverageInventory, writeModelInventoryArtifacts } from './model-inventory.ts'
@@ -78,6 +79,7 @@ Usage:
   bun run analyze:fields [--json]                               Run reproducible Ring 1B P3.11 28-field token triangulation & OLS suite
   bun run analyze:spof [--json]                                 Run reproducible Ring 2 P4.11 SPOF DAG & compound-shock modeling suite
   bun run macro-audit [--json]                                  Run Ring 2 P4.21 GPU depreciation, reconsolidated leverage & credit audit
+  bun run analyze:bubbles [--json]                              Run Ring 2 P4.22 historical tech-bubble cliometrics (1840-2026)
   bun run inventory:models [--json] [--write] [--html <path>]   Generate 5-state epistemic 1,199-model coverage inventory & gap audit
   bun run inventory:ring1b [--json] [--write] [--html <path>]   Generate 5-domain Ring 1B epistemic coverage inventory & HTML explorer
   bun run runner:status [--json]                                Show Autonomous Phase Runner (Phases 4-8) state & remaining steps
@@ -687,6 +689,71 @@ const main = async (): Promise<void> => {
     )
     console.log(
       `Macro CapEx % GDP (2026-Q3 vs 2000-Q4): B935=${report.macroCapexVs2000.period2026Q3.computersPctGdp}% | B935+C30 DC=${report.macroCapexVs2000.period2026Q3.computersPlusDcPctGdp}% | ICT=${report.macroCapexVs2000.period2026Q3.ictPctGdp}% (+${report.macroCapexVs2000.period2026Q3.ictVs2000Q4PeakPp} pp vs 2000-Q4) | Data Centers: ${report.dataCenterPipeline.activeFacilityPowerGw} -> ${report.dataCenterPipeline.plannedFacilityPowerGw} GW ($${report.dataCenterPipeline.activeCapexUsdB}B -> $${report.dataCenterPipeline.plannedCapexUsdB}B)`
+    )
+    return
+  }
+
+  if (command === 'analyze:bubbles') {
+    const jsonFlag = args.includes('--json')
+    const report = analyzeHistoricalBubbles(dbPath)
+    if (jsonFlag) {
+      console.log(JSON.stringify(report, null, 2))
+      return
+    }
+    const cb = report.completedBenchmarks
+    const sh = report.shillerDistribution
+    const p421 = report.p421LiveAnchors
+    console.log('=== Ring 2 P4.22 Historical Tech-Bubble & Equity-Cycle Cliometrics (1840-2026) ===')
+    console.log(`NOTE: ${report.academicDisclaimer}`)
+    console.log(
+      `Cycles: ${report.cycles.length} total (${cb.completedCount} completed, excluded ongoing: ${cb.ongoingExcludedIds.join(', ')}) | Completed Patience Median=${cb.investorPatienceQuarters.median} qtrs [${cb.investorPatienceQuarters.min}-${cb.investorPatienceQuarters.max}] | AI Elapsed=${cb.aiElapsedQuartersSince2022Q4} qtrs (2022-Q4..2026-Q4; ${cb.aiElapsedQuartersSince2024Q1} since 2024-Q1)`
+    )
+    console.table(
+      report.cycles.map((c) => ({
+        id: c.id,
+        start: c.era_start_year,
+        peak: c.peak_year ?? 'ongoing',
+        capex_gdp_mid: c.capex_pct_gdp_mid,
+        life_yr: c.asset_useful_life_years,
+        life_vs_ai: `${c.asset_life_ratio_vs_ai}x`,
+        peak_cape: c.peak_shiller_cape ?? '-',
+        sp500_dd_pct: c.broad_market_drawdown_pct ?? '-',
+        patience_q: c.elapsed_or_completed_patience_quarters,
+        ongoing: c.is_ongoing_cycle === 1 ? 'yes' : 'no',
+        sources: c.source_count
+      }))
+    )
+    console.log(
+      `Shiller S&P 500 (${sh.startPeriod}..${sh.endPeriod}, n=${sh.totalMonths} mo): CAPE mean=${sh.capeStats.mean} sd=${sh.capeStats.sampleSd} | ECY mean=${sh.ecyStats.mean}%`
+    )
+    console.table(
+      sh.anchors.map((a) => ({
+        period: a.period,
+        label: a.label,
+        cape: a.cape,
+        cape_pctile: a.capePctRankStrict,
+        cape_z: a.capeZScore,
+        ecy_pct: a.ecyPct,
+        dfii10_pct: a.real10yYieldPct ?? '-',
+        baa10y_bps: a.baa10yBps ?? '-',
+        hy_oas_bps: a.hyOasBps ?? '-'
+      }))
+    )
+    console.table(
+      report.capexGdpLadder.tiers.map((t) => ({
+        tier: t.tier,
+        series: t.seriesId,
+        q4_2000_pct: t.value2000Q4PctGdp ?? '-',
+        q3_2026_usd_b: t.value2026Q3UsdB,
+        q3_2026_pct: t.value2026Q3PctGdp,
+        delta_pp: t.deltaVs2000Q4Pp ?? '-'
+      }))
+    )
+    console.log(
+      `Multi-Axis Similarity (Equal Weight vs. AI Hybrid): Top-1=${report.multiAxisSimilarity.equalWeightRanking[0]?.id} (d=${report.multiAxisSimilarity.equalWeightRanking[0]?.distance}) | Top-2=${report.multiAxisSimilarity.equalWeightRanking[1]?.id} (d=${report.multiAxisSimilarity.equalWeightRanking[1]?.distance})`
+    )
+    console.log(
+      `P4.21 Anchors: 5-Hyperscaler OCF=$${p421.fiveHyperscalerTtmOcfUsdB}B | PV70=${p421.fiveHyperscalerTier3Pv70ToEbitda}x | Contingent Pool=$${p421.netContingentOffBsPoolUsdB}B | 6-Firm Cap=$${p421.sixFirmMarketCapUsdT}T | NVDA P/E=${p421.nvidiaTrailingPe}x | 2026 Patience 5d perm p=${p421.patience2026FiveDayPermP}`
     )
     return
   }

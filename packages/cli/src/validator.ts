@@ -3477,6 +3477,175 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     }
   }
 
+  // Pass 4ab: Historical tech-bubble cliometrics bounds, chronology, ongoing-vs-completed & provenance invariants
+  for (let i = 0; i < parsed.historical_bubbles.length; i += 1) {
+    const row = parsed.historical_bubbles[i]
+    if (!row) continue
+    const id = String(row.id)
+    const loc = `${loaded.historical_bubbles.spec.filePath}[${i}] (${id})`
+    const eraStart = Number(row.era_start_year)
+    const peakYear = row.peak_year !== null && row.peak_year !== undefined ? Number(row.peak_year) : null
+    const troughYear = row.trough_year !== null && row.trough_year !== undefined ? Number(row.trough_year) : null
+    const capexLow =
+      row.peak_capex_pct_gdp_low !== null && row.peak_capex_pct_gdp_low !== undefined
+        ? Number(row.peak_capex_pct_gdp_low)
+        : null
+    const capexHigh =
+      row.peak_capex_pct_gdp_high !== null && row.peak_capex_pct_gdp_high !== undefined
+        ? Number(row.peak_capex_pct_gdp_high)
+        : null
+    const lifeMid =
+      row.asset_useful_life_years !== null && row.asset_useful_life_years !== undefined
+        ? Number(row.asset_useful_life_years)
+        : null
+    const lifeLow =
+      row.asset_useful_life_years_low !== null && row.asset_useful_life_years_low !== undefined
+        ? Number(row.asset_useful_life_years_low)
+        : null
+    const lifeHigh =
+      row.asset_useful_life_years_high !== null && row.asset_useful_life_years_high !== undefined
+        ? Number(row.asset_useful_life_years_high)
+        : null
+    const eqDd =
+      row.equity_drawdown_pct !== null && row.equity_drawdown_pct !== undefined ? Number(row.equity_drawdown_pct) : null
+    const broadDd =
+      row.broad_market_drawdown_pct !== null && row.broad_market_drawdown_pct !== undefined
+        ? Number(row.broad_market_drawdown_pct)
+        : null
+    const prodLag =
+      row.buildout_to_productivity_lag_years !== null && row.buildout_to_productivity_lag_years !== undefined
+        ? Number(row.buildout_to_productivity_lag_years)
+        : null
+    const patienceQ =
+      row.investor_patience_quarters !== null && row.investor_patience_quarters !== undefined
+        ? Number(row.investor_patience_quarters)
+        : null
+    const peakCape =
+      row.peak_shiller_cape !== null && row.peak_shiller_cape !== undefined ? Number(row.peak_shiller_cape) : null
+    const troughCape =
+      row.trough_shiller_cape !== null && row.trough_shiller_cape !== undefined ? Number(row.trough_shiller_cape) : null
+    const severity = String(row.debt_default_severity)
+    const longWaveId = row.linked_long_wave_id
+    const sourceIds = Array.isArray(row.source_ids) ? (row.source_ids as string[]) : []
+
+    if (capexLow !== null && capexHigh !== null && capexLow > capexHigh) {
+      errors.push({
+        pass: 'policy',
+        table: 'historical_bubbles',
+        location: loc,
+        message: `peak_capex_pct_gdp_low (${capexLow}) exceeds peak_capex_pct_gdp_high (${capexHigh})`
+      })
+    }
+    if (lifeLow !== null && lifeHigh !== null && lifeLow > lifeHigh) {
+      errors.push({
+        pass: 'policy',
+        table: 'historical_bubbles',
+        location: loc,
+        message: `asset_useful_life_years_low (${lifeLow}) exceeds asset_useful_life_years_high (${lifeHigh})`
+      })
+    }
+    if (lifeMid !== null && lifeLow !== null && lifeMid < lifeLow) {
+      errors.push({
+        pass: 'policy',
+        table: 'historical_bubbles',
+        location: loc,
+        message: `asset_useful_life_years (${lifeMid}) is below asset_useful_life_years_low (${lifeLow})`
+      })
+    }
+    if (lifeMid !== null && lifeHigh !== null && lifeMid > lifeHigh) {
+      errors.push({
+        pass: 'policy',
+        table: 'historical_bubbles',
+        location: loc,
+        message: `asset_useful_life_years (${lifeMid}) exceeds asset_useful_life_years_high (${lifeHigh})`
+      })
+    }
+    if (peakYear !== null && eraStart > peakYear) {
+      errors.push({
+        pass: 'policy',
+        table: 'historical_bubbles',
+        location: loc,
+        message: `era_start_year (${eraStart}) exceeds peak_year (${peakYear})`
+      })
+    }
+    if (peakYear !== null && troughYear !== null && peakYear > troughYear) {
+      errors.push({
+        pass: 'policy',
+        table: 'historical_bubbles',
+        location: loc,
+        message: `peak_year (${peakYear}) exceeds trough_year (${troughYear})`
+      })
+    }
+    if (severity === 'ongoing') {
+      const nonNullFields: string[] = []
+      if (peakYear !== null) nonNullFields.push('peak_year')
+      if (troughYear !== null) nonNullFields.push('trough_year')
+      if (eqDd !== null) nonNullFields.push('equity_drawdown_pct')
+      if (broadDd !== null) nonNullFields.push('broad_market_drawdown_pct')
+      if (prodLag !== null) nonNullFields.push('buildout_to_productivity_lag_years')
+      if (patienceQ !== null) nonNullFields.push('investor_patience_quarters')
+      if (nonNullFields.length > 0) {
+        errors.push({
+          pass: 'policy',
+          table: 'historical_bubbles',
+          location: loc,
+          message: `ongoing bubble cycle must keep right-censored fields null; found non-null: ${nonNullFields.join(', ')}`
+        })
+      }
+    } else {
+      const missingFields: string[] = []
+      if (peakYear === null) missingFields.push('peak_year')
+      if (troughYear === null) missingFields.push('trough_year')
+      if (eqDd === null) missingFields.push('equity_drawdown_pct')
+      if (prodLag === null) missingFields.push('buildout_to_productivity_lag_years')
+      if (patienceQ === null) missingFields.push('investor_patience_quarters')
+      if (missingFields.length > 0) {
+        errors.push({
+          pass: 'policy',
+          table: 'historical_bubbles',
+          location: loc,
+          message: `completed bubble cycle (debt_default_severity="${severity}") requires non-null: ${missingFields.join(', ')}`
+        })
+      }
+    }
+    if (peakCape !== null && troughCape !== null && troughCape >= peakCape) {
+      errors.push({
+        pass: 'policy',
+        table: 'historical_bubbles',
+        location: loc,
+        message: `trough_shiller_cape (${troughCape}) must be strictly below peak_shiller_cape (${peakCape})`
+      })
+    }
+    if (longWaveId === null || longWaveId === undefined || String(longWaveId).trim().length === 0) {
+      errors.push({
+        pass: 'policy',
+        table: 'historical_bubbles',
+        location: loc,
+        message: 'historical_bubbles requires non-null linked_long_wave_id'
+      })
+    }
+    if (sourceIds.length === 0) {
+      errors.push({
+        pass: 'policy',
+        table: 'historical_bubbles',
+        location: loc,
+        message: 'historical_bubbles requires at least one source_id citation'
+      })
+    }
+    const seenSources = new Set<string>()
+    for (const sid of sourceIds) {
+      if (seenSources.has(sid)) {
+        errors.push({
+          pass: 'policy',
+          table: 'historical_bubbles',
+          location: loc,
+          message: `duplicate source_id "${sid}" in historical_bubbles.source_ids`
+        })
+      }
+      seenSources.add(sid)
+    }
+  }
+
   const totalRows = Object.values(counts).reduce((acc, n) => acc + n, 0)
 
   return {

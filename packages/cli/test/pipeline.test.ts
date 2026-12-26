@@ -128,7 +128,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(existsSync(dbResult.dbPath)).toBe(true)
       expect(existsSync(dbResult.croissantPath)).toBe(true)
       expect(dbResult.ftsIndexedRows).toBeGreaterThanOrEqual(200)
-      expect(dbResult.viewsWritten.length).toBe(43)
+      expect(dbResult.viewsWritten.length).toBe(44)
       expect(existsSync(join(tmpDist, 'views', 'v_geopolitical_export_controls.json'))).toBe(true)
       expect(existsSync(join(tmpDist, 'views', 'v_supply_chain_disasters.json'))).toBe(true)
       expect(existsSync(join(tmpDist, 'views', 'v_spof_blast_radius.json'))).toBe(true)
@@ -138,6 +138,23 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(existsSync(join(tmpDist, 'views', 'v_macro_capex_and_labor_share.json'))).toBe(true)
       expect(existsSync(join(tmpDist, 'views', 'v_white_collar_and_apprenticeship_cliff.json'))).toBe(true)
       expect(existsSync(join(tmpDist, 'views', 'v_macro_debt_reconsolidation.json'))).toBe(true)
+      expect(existsSync(join(tmpDist, 'views', 'v_historical_bubble_cliometrics.json'))).toBe(true)
+
+      const bubbleRows = JSON.parse(
+        readFileSync(join(tmpDist, 'views', 'v_historical_bubble_cliometrics.json'), 'utf-8')
+      ) as {
+        id: string
+        is_ongoing_cycle: number
+        elapsed_or_completed_patience_quarters: number
+        source_count: number
+        asset_useful_life_years: number
+      }[]
+      expect(bubbleRows.length).toBe(8)
+      const aiBubble = bubbleRows.find((r) => r.id === 'ai-cycle-2022-present')
+      expect(aiBubble?.is_ongoing_cycle).toBe(1)
+      expect(aiBubble?.elapsed_or_completed_patience_quarters).toBe(16)
+      expect(aiBubble?.source_count).toBeGreaterThanOrEqual(1)
+      expect(aiBubble?.asset_useful_life_years).toBe(4.5)
 
       const reconRows = JSON.parse(
         readFileSync(join(tmpDist, 'views', 'v_macro_debt_reconsolidation.json'), 'utf-8')
@@ -4067,6 +4084,128 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(
         rep.errors.some(
           (e) => e.location.includes('soc-p4k-dup-b') && e.message.includes('duplicate sociology_indicators tuple')
+        )
+      ).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  })
+
+  test('Pass 4ab enforces historical_bubbles bounds, chronology, ongoing-vs-completed null invariants, CAPE ordering, and source hygiene', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-pass4ab-p422-'))
+    try {
+      copyRepoToTmp(tmp)
+      const hbPath = join(tmp, 'data', 'registries', 'historical-bubbles.yaml')
+      const orig = readFileSync(hbPath, 'utf-8')
+      const extra = `
+- id: test-p422-inverted-capex
+  name: "Inverted CapEx"
+  era_start_year: 1990
+  peak_year: 1995
+  trough_year: 1997
+  peak_capex_pct_gdp_low: 3.0
+  peak_capex_pct_gdp_high: 1.5
+  asset_useful_life_years: 10
+  asset_useful_life_years_low: 12
+  asset_useful_life_years_high: 8
+  buildout_to_productivity_lag_years: 5
+  equity_drawdown_pct: 50
+  debt_default_severity: moderate
+  investor_patience_quarters: 12
+  peak_shiller_cape: 25
+  trough_shiller_cape: 30
+  linked_long_wave_id: wave-5-ict-microprocessors
+  red_flags_present: ["test"]
+  post_crash_infra_survival_notes: "test"
+  source_ids:
+    - src-shiller-ie-data-2026
+    - src-shiller-ie-data-2026
+
+- id: test-p422-bad-ongoing
+  name: "Bad Ongoing Cycle"
+  era_start_year: 2022
+  peak_year: 2026
+  trough_year: null
+  peak_capex_pct_gdp_low: 1.0
+  peak_capex_pct_gdp_high: 2.0
+  asset_useful_life_years: 4
+  buildout_to_productivity_lag_years: null
+  equity_drawdown_pct: null
+  debt_default_severity: ongoing
+  investor_patience_quarters: null
+  linked_long_wave_id: wave-6-ai-biotech-energy
+  red_flags_present: ["test"]
+  post_crash_infra_survival_notes: "test"
+  source_ids: []
+
+- id: test-p422-bad-completed
+  name: "Bad Completed Missing Patience"
+  era_start_year: 2000
+  peak_year: 2002
+  trough_year: 2001
+  peak_capex_pct_gdp_low: 1.0
+  peak_capex_pct_gdp_high: 2.0
+  asset_useful_life_years: 10
+  buildout_to_productivity_lag_years: 8
+  equity_drawdown_pct: 60
+  debt_default_severity: low
+  investor_patience_quarters: null
+  linked_long_wave_id: null
+  red_flags_present: ["test"]
+  post_crash_infra_survival_notes: "test"
+  source_ids:
+    - src-shiller-ie-data-2026
+`
+      writeFileSync(hbPath, `${orig}\n${extra}`)
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(
+        rep.errors.some(
+          (e) => e.location.includes('test-p422-inverted-capex') && e.message.includes('peak_capex_pct_gdp_low')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) => e.location.includes('test-p422-inverted-capex') && e.message.includes('asset_useful_life_years_low')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) => e.location.includes('test-p422-inverted-capex') && e.message.includes('trough_shiller_cape')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) => e.location.includes('test-p422-inverted-capex') && e.message.includes('duplicate source_id')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) => e.location.includes('test-p422-bad-ongoing') && e.message.includes('right-censored fields null')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) => e.location.includes('test-p422-bad-ongoing') && e.message.includes('at least one source_id')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.location.includes('test-p422-bad-completed') &&
+            e.message.includes('peak_year (2002) exceeds trough_year (2001)')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.location.includes('test-p422-bad-completed') &&
+            e.message.includes('requires non-null: investor_patience_quarters')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) => e.location.includes('test-p422-bad-completed') && e.message.includes('non-null linked_long_wave_id')
         )
       ).toBe(true)
     } finally {

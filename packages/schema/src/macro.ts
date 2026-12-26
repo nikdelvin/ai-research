@@ -239,7 +239,51 @@ export const HistoricalTechBubbleSchema = z.object({
   debt_default_severity: z.enum(['low', 'moderate', 'severe', 'ongoing']),
   investor_patience_quarters: z.number().int().positive().nullable().default(null),
   red_flags_present: z.array(z.string().min(1)).min(1),
-  post_crash_infra_survival_notes: z.string().min(1)
+  post_crash_infra_survival_notes: z.string().min(1),
+  peak_shiller_cape: z.number().positive().nullable().default(null),
+  trough_shiller_cape: z.number().positive().nullable().default(null),
+  peak_excess_cape_yield_pct: z.number().nullable().default(null),
+  peak_index_top10_concentration_pct: z.number().min(0).max(100).nullable().default(null),
+  peak_real_10y_yield_pct: z.number().nullable().default(null),
+  peak_credit_spread_bps: z.number().nonnegative().nullable().default(null),
+  trough_credit_spread_bps: z.number().nonnegative().nullable().default(null),
+  credit_spread_metric_note: z.string().min(1).nullable().default(null),
+  capex_gdp_scope_note: z.string().min(1).nullable().default(null),
+  asset_useful_life_years_low: z.number().positive().nullable().default(null),
+  asset_useful_life_years_high: z.number().positive().nullable().default(null),
+  asset_survival_class: z
+    .enum(['multi_decade_physical', 'medium_decade_hybrid', 'short_obsolescence_silicon', 'ip_protocol_intangible'])
+    .nullable()
+    .default(null),
+  broad_market_drawdown_pct: z.number().min(0).max(100).nullable().default(null),
+  equity_drawdown_scope: z.string().min(1).nullable().default(null),
+  financing_regime: z
+    .enum([
+      'equity_calls_and_debentures',
+      'pyramided_holding_debt_and_margin',
+      'retail_margin_equity',
+      'vendor_financing_and_hy_telecom_debt',
+      'vc_and_public_biotech_equity',
+      'vc_subsidy_and_manufacturing_debt',
+      'corporate_rd_and_spac_equity',
+      'hyperscaler_ocf_spv_leases_and_private_credit'
+    ])
+    .nullable()
+    .default(null),
+  vendor_or_shadow_financing_intensity: z.enum(['low', 'moderate', 'high', 'extreme']).nullable().default(null),
+  financing_structure_notes: z.string().min(1).nullable().default(null),
+  linked_long_wave_id: SlugIdSchema.nullable().default(null),
+  perez_phase_classification: z
+    .enum([
+      'installation_frenzy_to_crash',
+      'deployment_boom_crash',
+      'sector_subcycle_within_wave',
+      'ongoing_installation_test'
+    ])
+    .nullable()
+    .default(null),
+  evidence_tier: EvidenceTierSchema.default('E5_STRUCTURAL_ESTIMATE'),
+  source_ids: z.array(SlugIdSchema).default([])
 })
 
 export const MacroEconomicSeriesSchema = z.object({

@@ -16,6 +16,7 @@ import {
   FigureRelationshipSchema,
   FigureStanceShiftSchema,
   GlobalComputeSupplySchema,
+  HistoricalTechBubbleSchema,
   KeyFigureSchema,
   MacroEconomicSeriesSchema,
   OccupationAutomationExposureSchema,
@@ -2320,6 +2321,61 @@ describe('@ai-research/schema governance and policy invariants', () => {
     const socSpec = DATASET_MANIFEST.find((m) => m.table === 'sociology_indicators')
     expect(socSpec?.searchFields?.title).toBe('record_id')
     expect(socSpec?.searchFields?.body).toEqual(['country_iso2', 'period', 'segment', 'metric_name', 'unit'])
+    expect(DATASET_MANIFEST.length).toBe(55)
+  })
+
+  test('HistoricalTechBubbleSchema supports additive P4.22 cliometrics fields, backward-compatible defaults, and FK manifest wiring', () => {
+    const minimal = HistoricalTechBubbleSchema.parse({
+      id: 'test-minimal-bubble',
+      name: 'Minimal Legacy Bubble Row',
+      era_start_year: 1995,
+      peak_year: 2000,
+      trough_year: 2002,
+      peak_capex_pct_gdp_low: 1.2,
+      peak_capex_pct_gdp_high: 1.6,
+      asset_useful_life_years: 25,
+      buildout_to_productivity_lag_years: 12,
+      equity_drawdown_pct: 85,
+      debt_default_severity: 'severe',
+      investor_patience_quarters: 18,
+      red_flags_present: ['Vendor financing'],
+      post_crash_infra_survival_notes: 'Fiber survived.'
+    })
+    expect(minimal.evidence_tier).toBe('E5_STRUCTURAL_ESTIMATE')
+    expect(minimal.source_ids).toEqual([])
+    expect(minimal.linked_long_wave_id).toBeNull()
+    expect(minimal.peak_shiller_cape).toBeNull()
+    expect(minimal.financing_regime).toBeNull()
+
+    const badEnum = HistoricalTechBubbleSchema.safeParse({
+      id: 'test-bad-enum-bubble',
+      name: 'Bad Enum Bubble',
+      era_start_year: 2022,
+      debt_default_severity: 'ongoing',
+      red_flags_present: ['Flag'],
+      post_crash_infra_survival_notes: 'Ongoing test.',
+      asset_survival_class: 'eternal_gpu'
+    })
+    expect(badEnum.success).toBe(false)
+
+    const badFinancing = HistoricalTechBubbleSchema.safeParse({
+      id: 'test-bad-financing-bubble',
+      name: 'Bad Financing Bubble',
+      era_start_year: 2022,
+      debt_default_severity: 'ongoing',
+      red_flags_present: ['Flag'],
+      post_crash_infra_survival_notes: 'Ongoing test.',
+      financing_regime: 'magic_leverage'
+    })
+    expect(badFinancing.success).toBe(false)
+
+    const hbSpec = DATASET_MANIFEST.find((m) => m.table === 'historical_bubbles')
+    expect(hbSpec?.fks).toEqual([
+      { field: 'linked_long_wave_id', targetTable: 'long_waves', nullable: true },
+      { field: 'source_ids', targetTable: 'sources', isArray: true }
+    ])
+    expect(hbSpec?.searchFields?.body).toContain('financing_regime')
+    expect(hbSpec?.searchFields?.body).toContain('asset_survival_class')
     expect(DATASET_MANIFEST.length).toBe(55)
   })
 

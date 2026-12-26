@@ -460,8 +460,21 @@ export const DATASET_MANIFEST: readonly DatasetEntrySpec[] = [
     format: 'yaml',
     primaryKey: 'id',
     schema: HistoricalTechBubbleSchema,
-    fks: [],
-    searchFields: { title: 'name', body: ['debt_default_severity', 'post_crash_infra_survival_notes'] }
+    fks: [
+      { field: 'linked_long_wave_id', targetTable: 'long_waves', nullable: true },
+      { field: 'source_ids', targetTable: 'sources', isArray: true }
+    ],
+    searchFields: {
+      title: 'name',
+      body: [
+        'debt_default_severity',
+        'financing_regime',
+        'asset_survival_class',
+        'financing_structure_notes',
+        'capex_gdp_scope_note',
+        'post_crash_infra_survival_notes'
+      ]
+    }
   },
   {
     table: 'data_centers',

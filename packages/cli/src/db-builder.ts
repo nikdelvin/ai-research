@@ -2337,6 +2337,87 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
       FROM computed c
       ORDER BY tier3_pv70_to_ebitda DESC NULLS LAST, c.org_id ASC
     `
+  },
+  {
+    name: 'v_historical_bubble_cliometrics',
+    sql: `
+      CREATE VIEW v_historical_bubble_cliometrics AS
+      WITH ai_ref AS (
+        SELECT
+          (SELECT asset_useful_life_years FROM historical_bubbles WHERE id = 'ai-cycle-2022-present') AS ai_life_yr,
+          (SELECT MAX(shiller_cape) FROM equity_valuations WHERE entity_scope = 'market_index' AND ticker_or_index = 'SP500' AND period >= '2022-01') AS ai_peak_cape,
+          (SELECT shiller_cape FROM equity_valuations WHERE entity_scope = 'market_index' AND ticker_or_index = 'SP500' ORDER BY period DESC LIMIT 1) AS latest_cape,
+          (SELECT hy_credit_spread_bps FROM equity_valuations WHERE entity_scope = 'market_index' AND ticker_or_index = 'SP500' AND hy_credit_spread_bps IS NOT NULL ORDER BY period DESC LIMIT 1) AS latest_hy_oas_bps,
+          (SELECT ig_credit_spread_bps FROM equity_valuations WHERE entity_scope = 'market_index' AND ticker_or_index = 'SP500' AND ig_credit_spread_bps IS NOT NULL ORDER BY period DESC LIMIT 1) AS latest_ig_oas_bps,
+          (SELECT baa_10y_spread_bps FROM equity_valuations WHERE entity_scope = 'market_index' AND ticker_or_index = 'SP500' AND baa_10y_spread_bps IS NOT NULL ORDER BY period DESC LIMIT 1) AS latest_baa10y_bps,
+          (SELECT real_10y_yield_pct FROM equity_valuations WHERE entity_scope = 'market_index' AND ticker_or_index = 'SP500' AND real_10y_yield_pct IS NOT NULL ORDER BY period DESC LIMIT 1) AS latest_real_10y_yield_pct,
+          (SELECT computers_pct_gdp FROM v_macro_capex_and_labor_share WHERE computers_plus_dc_pct_gdp IS NOT NULL ORDER BY period DESC LIMIT 1) AS latest_b935_pct_gdp,
+          (SELECT computers_plus_dc_pct_gdp FROM v_macro_capex_and_labor_share WHERE computers_plus_dc_pct_gdp IS NOT NULL ORDER BY period DESC LIMIT 1) AS latest_b935_dc_pct_gdp,
+          (SELECT ict_pct_gdp FROM v_macro_capex_and_labor_share WHERE computers_plus_dc_pct_gdp IS NOT NULL ORDER BY period DESC LIMIT 1) AS latest_ict_pct_gdp
+      )
+      SELECT
+        hb.id,
+        hb.name,
+        hb.era_start_year,
+        hb.peak_year,
+        hb.trough_year,
+        hb.peak_capex_pct_gdp_low,
+        hb.peak_capex_pct_gdp_high,
+        ROUND((hb.peak_capex_pct_gdp_low + hb.peak_capex_pct_gdp_high) / 2.0, 3) AS capex_pct_gdp_mid,
+        hb.capex_gdp_scope_note,
+        hb.asset_useful_life_years,
+        hb.asset_useful_life_years_low,
+        hb.asset_useful_life_years_high,
+        hb.asset_survival_class,
+        ROUND(hb.asset_useful_life_years / NULLIF(ai_ref.ai_life_yr, 0), 2) AS asset_life_ratio_vs_ai,
+        hb.buildout_to_productivity_lag_years,
+        hb.equity_drawdown_pct,
+        hb.broad_market_drawdown_pct,
+        hb.equity_drawdown_scope,
+        hb.debt_default_severity,
+        hb.investor_patience_quarters,
+        CASE WHEN hb.debt_default_severity = 'ongoing' THEN 1 ELSE 0 END AS is_ongoing_cycle,
+        COALESCE(hb.investor_patience_quarters, (2026 - hb.era_start_year) * 4) AS elapsed_or_completed_patience_quarters,
+        hb.peak_shiller_cape,
+        hb.trough_shiller_cape,
+        CASE
+          WHEN hb.peak_shiller_cape IS NOT NULL AND ai_ref.ai_peak_cape IS NOT NULL
+          THEN ROUND((hb.peak_shiller_cape / ai_ref.ai_peak_cape - 1.0) * 100.0, 2)
+        END AS shiller_cape_vs_2026_peak_pct,
+        hb.peak_excess_cape_yield_pct,
+        hb.peak_index_top10_concentration_pct,
+        hb.peak_real_10y_yield_pct,
+        hb.peak_credit_spread_bps,
+        hb.trough_credit_spread_bps,
+        CASE
+          WHEN hb.trough_credit_spread_bps IS NOT NULL AND hb.peak_credit_spread_bps IS NOT NULL
+          THEN hb.trough_credit_spread_bps - hb.peak_credit_spread_bps
+        END AS credit_spread_widening_bps,
+        hb.credit_spread_metric_note,
+        hb.financing_regime,
+        hb.vendor_or_shadow_financing_intensity,
+        hb.financing_structure_notes,
+        hb.linked_long_wave_id,
+        lw.wave_number AS long_wave_number,
+        lw.name AS long_wave_name,
+        hb.perez_phase_classification,
+        hb.evidence_tier,
+        json_array_length(hb.red_flags_present) AS red_flag_count,
+        json_array_length(hb.source_ids) AS source_count,
+        hb.post_crash_infra_survival_notes,
+        ai_ref.latest_b935_pct_gdp AS latest_ai_2026q3_b935_pct_gdp,
+        ai_ref.latest_b935_dc_pct_gdp AS latest_ai_2026q3_b935_dc_pct_gdp,
+        ai_ref.latest_ict_pct_gdp AS latest_ai_2026q3_ict_pct_gdp,
+        ai_ref.latest_cape AS latest_ai_2026_12_cape,
+        ai_ref.latest_hy_oas_bps AS latest_ai_2026_12_hy_oas_bps,
+        ai_ref.latest_ig_oas_bps AS latest_ai_2026_12_ig_oas_bps,
+        ai_ref.latest_baa10y_bps AS latest_ai_2026_12_baa10y_bps,
+        ai_ref.latest_real_10y_yield_pct AS latest_ai_2026_12_real_10y_yield_pct
+      FROM historical_bubbles hb
+      LEFT JOIN long_waves lw ON lw.id = hb.linked_long_wave_id
+      CROSS JOIN ai_ref
+      ORDER BY hb.era_start_year ASC
+    `
   }
 ]
 
