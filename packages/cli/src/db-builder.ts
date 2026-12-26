@@ -1133,6 +1133,42 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
       JOIN orgs o ON o.id = dc.owner_org_id
       ORDER BY dc.power_capacity_mw DESC, dc.facility_id ASC
     `
+  },
+  {
+    name: 'v_chip_supply_quarterly',
+    sql: `
+      CREATE VIEW v_chip_supply_quarterly AS
+      SELECT
+        period_quarter,
+        COUNT(DISTINCT vendor_org_id) AS reporting_vendors_count,
+        COUNT(*) AS total_chip_lines_count,
+        SUM(CASE WHEN COALESCE(shipped_units_est, 0) > 0 THEN 1 ELSE 0 END) AS active_chip_lines_count,
+        SUM(CASE WHEN is_incomplete_quarter = 1 THEN 1 ELSE 0 END) AS incomplete_rows_count,
+        CASE
+          WHEN COUNT(DISTINCT vendor_org_id) = 6
+            AND SUM(CASE WHEN is_incomplete_quarter = 1 THEN 1 ELSE 0 END) = 0
+          THEN 1
+          ELSE 0
+        END AS complete_6vendor_panel_flag,
+        SUM(COALESCE(shipped_units_est, 0)) AS quarterly_shipped_units,
+        SUM(COALESCE(cumulative_units_est, 0)) AS cumulative_shipped_units,
+        ROUND(SUM(COALESCE(quarterly_h100_eq_millions, 0)), 4) AS quarterly_h100_eq_millions,
+        ROUND(SUM(COALESCE(cumulative_h100_eq_millions, 0)), 4) AS cumulative_h100_eq_millions,
+        ROUND(SUM(COALESCE(cumulative_h100_eq_p05_millions, 0)), 4) AS cumulative_h100_eq_p05_millions,
+        ROUND(SUM(COALESCE(cumulative_h100_eq_p95_millions, 0)), 4) AS cumulative_h100_eq_p95_millions,
+        ROUND(SUM(COALESCE(quarterly_power_gw, 0)), 4) AS quarterly_power_gw,
+        ROUND(SUM(COALESCE(estimated_power_gw, 0)), 4) AS cumulative_power_gw,
+        ROUND(SUM(COALESCE(implied_hardware_capex_usd_b, 0)), 4) AS quarterly_priced_capex_usd_b,
+        ROUND(SUM(COALESCE(cumulative_hardware_capex_usd_b, 0)), 4) AS cumulative_priced_capex_usd_b,
+        SUM(CASE WHEN COALESCE(shipped_units_est, 0) > 0 AND implied_hardware_capex_usd_b IS NULL THEN 1 ELSE 0 END) AS unpriced_active_rows_count,
+        SUM(CASE WHEN estimated_power_gw IS NULL THEN 1 ELSE 0 END) AS missing_tdp_rows_count,
+        ROUND(SUM(CASE WHEN is_china_market = 1 THEN COALESCE(cumulative_h100_eq_millions, 0) ELSE 0 END), 4) AS china_market_cumulative_h100_eq_millions,
+        ROUND(SUM(CASE WHEN vendor_org_id = 'nvidia' THEN COALESCE(cumulative_h100_eq_millions, 0) ELSE 0 END), 4) AS nvidia_cumulative_h100_eq_millions,
+        ROUND(SUM(CASE WHEN vendor_org_id = 'nvidia' THEN COALESCE(cumulative_h100_eq_millions, 0) ELSE 0 END) * 100.0 / NULLIF(SUM(COALESCE(cumulative_h100_eq_millions, 0)), 0), 2) AS nvidia_h100_eq_share_pct
+      FROM chip_supply
+      GROUP BY period_quarter
+      ORDER BY period_quarter ASC
+    `
   }
 ]
 

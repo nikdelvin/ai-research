@@ -15,6 +15,7 @@ import {
   FieldTokenStockObservationSchema,
   FigureRelationshipSchema,
   FigureStanceShiftSchema,
+  GlobalComputeSupplySchema,
   KeyFigureSchema,
   OccupationAutomationExposureSchema,
   OpenAlexFieldStatSchema,
@@ -897,6 +898,82 @@ describe('@ai-research/schema governance and policy invariants', () => {
     expect(badPue.success).toBe(false)
     expect(badConfidence.success).toBe(false)
     expect(badNegIt.success).toBe(false)
+  })
+
+  test('GlobalComputeSupplySchema validates extended flow/stock fields, unpriced nulls, and bounds', () => {
+    const validActive = GlobalComputeSupplySchema.safeParse({
+      record_id: 'cs-epoch-nvidia-rubin-r200-2026-q4',
+      period_quarter: '2026-Q4',
+      vendor_org_id: 'nvidia',
+      chip_generation: 'Rubin (R200)',
+      chip_type_linked: 'R200',
+      is_china_market: false,
+      is_incomplete_quarter: true,
+      shipped_units_est: 55484,
+      shipped_units_p05: 40000,
+      shipped_units_p95: 70000,
+      cumulative_units_est: 201961,
+      quarterly_h100_eq_millions: 0.490636,
+      cumulative_h100_eq_millions: 1.785919,
+      cumulative_h100_eq_p05_millions: 1.2,
+      cumulative_h100_eq_p95_millions: 2.3,
+      quarterly_power_gw: 0.127613,
+      estimated_power_gw: 0.46451,
+      chip_tdp_watts: 2300,
+      unit_h100e: 8.84289,
+      chip_cost_usd: 40000,
+      implied_hardware_capex_usd_b: 2.21936,
+      cumulative_hardware_capex_usd_b: 8.07844,
+      foundry_bottleneck_notes: 'Incomplete quarter.',
+      snapshot_date: '2026-12-26',
+      source_id: 'src-epoch-ai-chip-sales-2026-12-26'
+    })
+    const validUnpricedCarry = GlobalComputeSupplySchema.safeParse({
+      record_id: 'cs-epoch-amazon-trainium1-2025-q1',
+      period_quarter: '2025-Q1',
+      vendor_org_id: 'amazon',
+      chip_generation: 'Trainium1',
+      chip_type_linked: 'Trainium1',
+      shipped_units_est: 0,
+      cumulative_units_est: 445000,
+      quarterly_h100_eq_millions: 0,
+      cumulative_h100_eq_millions: 0.094442,
+      quarterly_power_gw: 0,
+      estimated_power_gw: 0.1335,
+      chip_tdp_watts: 300,
+      chip_cost_usd: null,
+      implied_hardware_capex_usd_b: null,
+      cumulative_hardware_capex_usd_b: null,
+      source_id: 'src-epoch-ai-chip-sales-2026-12-26'
+    })
+    const badNegCapex = GlobalComputeSupplySchema.safeParse({
+      record_id: 'cs-bad-capex',
+      period_quarter: '2026-Q2',
+      vendor_org_id: 'nvidia',
+      chip_generation: 'B200',
+      cumulative_hardware_capex_usd_b: -1,
+      source_id: 'src-epoch-ai-chip-sales-2026-12-26'
+    })
+    const badZeroTdp = GlobalComputeSupplySchema.safeParse({
+      record_id: 'cs-bad-tdp',
+      period_quarter: '2026-Q2',
+      vendor_org_id: 'alphabet',
+      chip_generation: 'TPU v8i',
+      chip_tdp_watts: 0,
+      source_id: 'src-epoch-ai-chip-sales-2026-12-26'
+    })
+    const badQuarter = GlobalComputeSupplySchema.safeParse({
+      record_id: 'cs-bad-q',
+      period_quarter: '2026-Q5',
+      vendor_org_id: 'amd',
+      chip_generation: 'Instinct MI300X',
+      source_id: 'src-epoch-ai-chip-sales-2026-12-26'
+    })
+    expect(validActive.success).toBe(true)
+    expect(validUnpricedCarry.success).toBe(true)
+    expect(badNegCapex.success).toBe(false)
+    expect(badZeroTdp.success).toBe(false)
+    expect(badQuarter.success).toBe(false)
   })
 
   test('emitJsonSchemas generates valid JSON Schema for every registered dataset table', () => {

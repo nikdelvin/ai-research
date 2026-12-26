@@ -128,7 +128,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(existsSync(dbResult.dbPath)).toBe(true)
       expect(existsSync(dbResult.croissantPath)).toBe(true)
       expect(dbResult.ftsIndexedRows).toBeGreaterThanOrEqual(200)
-      expect(dbResult.viewsWritten.length).toBe(24)
+      expect(dbResult.viewsWritten.length).toBe(25)
 
       const db = new Database(dbResult.dbPath, { readonly: true })
       try {
@@ -1640,6 +1640,117 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
             e.table === 'data_centers' &&
             e.location.includes('dc-p4s-bad-tenant') &&
             e.message.includes('Dangling tenant_org_id')
+        )
+      ).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  })
+
+  test('Pass 4t enforces chip_supply uniqueness, 90% CI bounds, monotonicity, flow <= stock, and anti-zero-sentinel hygiene', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-pass4t-'))
+    try {
+      copyRepoToTmp(tmp)
+      appendFileSync(
+        join(tmp, 'data', 'observations', 'sources.jsonl'),
+        `${JSON.stringify({
+          source_id: 'src-p4t-test',
+          source_kind: 'dataset',
+          title: 'Pass 4t Test Source',
+          authors_or_org: 'Epoch AI',
+          published_at: '2026-12-26',
+          captured_at: '2026-12-26T00:00:00Z',
+          canonical_url: 'https://epoch.ai/data/ai_chip_sales.zip',
+          license_spdx: 'CC-BY-4.0',
+          storage_mode: 'metadata_only'
+        })}\n`
+      )
+      appendFileSync(
+        join(tmp, 'data', 'macro', 'chip-supply.jsonl'),
+        `${[
+          JSON.stringify({
+            record_id: 'cs-p4t-dup-a',
+            period_quarter: '2024-Q1',
+            vendor_org_id: 'nvidia',
+            chip_generation: 'TestChipA',
+            shipped_units_est: 1000,
+            shipped_units_p05: 900,
+            shipped_units_p95: 1100,
+            cumulative_units_est: 1000,
+            quarterly_h100_eq_millions: 0.001,
+            cumulative_h100_eq_millions: 0.001,
+            source_id: 'src-p4t-test'
+          }),
+          JSON.stringify({
+            record_id: 'cs-p4t-dup-b',
+            period_quarter: '2024-Q1',
+            vendor_org_id: 'nvidia',
+            chip_generation: 'TestChipA',
+            shipped_units_est: 1000,
+            cumulative_units_est: 1000,
+            source_id: 'src-p4t-test'
+          }),
+          JSON.stringify({
+            record_id: 'cs-p4t-bad-ci',
+            period_quarter: '2024-Q2',
+            vendor_org_id: 'nvidia',
+            chip_generation: 'TestChipB',
+            shipped_units_est: 1000,
+            shipped_units_p05: 1200,
+            shipped_units_p95: 1500,
+            cumulative_units_est: 500,
+            quarterly_h100_eq_millions: 0.002,
+            cumulative_h100_eq_millions: 0.001,
+            implied_hardware_capex_usd_b: 0,
+            source_id: 'src-p4t-test'
+          }),
+          JSON.stringify({
+            record_id: 'cs-p4t-mono-1',
+            period_quarter: '2024-Q1',
+            vendor_org_id: 'amd',
+            chip_generation: 'TestChipC',
+            shipped_units_est: 1000,
+            cumulative_units_est: 1000,
+            cumulative_h100_eq_millions: 0.5,
+            source_id: 'src-p4t-test'
+          }),
+          JSON.stringify({
+            record_id: 'cs-p4t-mono-2',
+            period_quarter: '2024-Q2',
+            vendor_org_id: 'amd',
+            chip_generation: 'TestChipC',
+            shipped_units_est: 0,
+            cumulative_units_est: 900,
+            cumulative_h100_eq_millions: 0.4,
+            source_id: 'src-p4t-test'
+          })
+        ].join('\n')}\n`
+      )
+
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(rep.errors.some((e) => e.table === 'chip_supply' && e.message.includes('Duplicate (period_quarter'))).toBe(
+        true
+      )
+      expect(
+        rep.errors.some(
+          (e) => e.location.includes('cs-p4t-bad-ci') && e.message.includes('shipped_units_p05 (1200) exceeds')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.location.includes('cs-p4t-bad-ci') && e.message.includes('shipped_units_est (1000) exceeds cumulative')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) => e.location.includes('cs-p4t-bad-ci') && e.message.includes('zero-sentinel implied_hardware_capex')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) => e.location.includes('cs-p4t-mono-2') && e.message.includes('Non-monotonic cumulative_units_est')
         )
       ).toBe(true)
     } finally {

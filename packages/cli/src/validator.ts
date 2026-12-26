@@ -1452,6 +1452,162 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     }
   }
 
+  // Pass 4t: Global compute supply panel invariants (uniqueness, 90% CI bounds, monotonicity, flow <= stock, anti-zero-sentinel)
+  const seenChipSupplyKeys = new Set<string>()
+  const chipSupplyByLine = new Map<
+    string,
+    Array<{
+      readonly quarter: string
+      readonly loc: string
+      readonly cumUnits: number | null
+      readonly cumH100e: number | null
+    }>
+  >()
+
+  for (let i = 0; i < parsed.chip_supply.length; i += 1) {
+    const row = parsed.chip_supply[i]
+    if (!row) continue
+    const recordId = String(row.record_id ?? i)
+    const loc = `chip_supply[${i}] (${recordId})`
+    const quarter = String(row.period_quarter ?? '')
+    const vendor = String(row.vendor_org_id ?? '')
+    const chipGen = String(row.chip_generation ?? '')
+    const tupleKey = `${quarter}|${vendor}|${chipGen}`
+
+    if (seenChipSupplyKeys.has(tupleKey)) {
+      errors.push({
+        pass: 'policy',
+        table: 'chip_supply',
+        location: loc,
+        message: `Duplicate (period_quarter, vendor_org_id, chip_generation) tuple "${tupleKey}"`
+      })
+    } else {
+      seenChipSupplyKeys.add(tupleKey)
+    }
+
+    const shipped = typeof row.shipped_units_est === 'number' ? row.shipped_units_est : null
+    const shippedP05 = typeof row.shipped_units_p05 === 'number' ? row.shipped_units_p05 : null
+    const shippedP95 = typeof row.shipped_units_p95 === 'number' ? row.shipped_units_p95 : null
+    const cumUnits = typeof row.cumulative_units_est === 'number' ? row.cumulative_units_est : null
+    const qH100e = typeof row.quarterly_h100_eq_millions === 'number' ? row.quarterly_h100_eq_millions : null
+    const cumH100e = typeof row.cumulative_h100_eq_millions === 'number' ? row.cumulative_h100_eq_millions : null
+    const cumH100eP05 =
+      typeof row.cumulative_h100_eq_p05_millions === 'number' ? row.cumulative_h100_eq_p05_millions : null
+    const cumH100eP95 =
+      typeof row.cumulative_h100_eq_p95_millions === 'number' ? row.cumulative_h100_eq_p95_millions : null
+    const qPower = typeof row.quarterly_power_gw === 'number' ? row.quarterly_power_gw : null
+    const estPower = typeof row.estimated_power_gw === 'number' ? row.estimated_power_gw : null
+    const capex = typeof row.implied_hardware_capex_usd_b === 'number' ? row.implied_hardware_capex_usd_b : null
+
+    if (shipped !== null && shippedP05 !== null && shippedP05 > shipped) {
+      errors.push({
+        pass: 'policy',
+        table: 'chip_supply',
+        location: loc,
+        message: `shipped_units_p05 (${shippedP05}) exceeds shipped_units_est (${shipped})`
+      })
+    }
+    if (shipped !== null && shippedP95 !== null && shipped > shippedP95) {
+      errors.push({
+        pass: 'policy',
+        table: 'chip_supply',
+        location: loc,
+        message: `shipped_units_est (${shipped}) exceeds shipped_units_p95 (${shippedP95})`
+      })
+    }
+    if (cumH100e !== null && cumH100eP05 !== null && cumH100eP05 > cumH100e + 1e-6) {
+      errors.push({
+        pass: 'policy',
+        table: 'chip_supply',
+        location: loc,
+        message: `cumulative_h100_eq_p05_millions (${cumH100eP05}) exceeds cumulative_h100_eq_millions (${cumH100e})`
+      })
+    }
+    if (cumH100e !== null && cumH100eP95 !== null && cumH100e > cumH100eP95 + 1e-6) {
+      errors.push({
+        pass: 'policy',
+        table: 'chip_supply',
+        location: loc,
+        message: `cumulative_h100_eq_millions (${cumH100e}) exceeds cumulative_h100_eq_p95_millions (${cumH100eP95})`
+      })
+    }
+
+    if (shipped !== null && cumUnits !== null && shipped > cumUnits * 1.01 + 1) {
+      errors.push({
+        pass: 'policy',
+        table: 'chip_supply',
+        location: loc,
+        message: `shipped_units_est (${shipped}) exceeds cumulative_units_est (${cumUnits})`
+      })
+    }
+    if (qH100e !== null && cumH100e !== null && qH100e > cumH100e * 1.01 + 0.001) {
+      errors.push({
+        pass: 'policy',
+        table: 'chip_supply',
+        location: loc,
+        message: `quarterly_h100_eq_millions (${qH100e}) exceeds cumulative_h100_eq_millions (${cumH100e})`
+      })
+    }
+
+    if (shipped !== null && shipped > 0) {
+      if (capex === 0) {
+        errors.push({
+          pass: 'policy',
+          table: 'chip_supply',
+          location: loc,
+          message: 'Active shipment row cannot store zero-sentinel implied_hardware_capex_usd_b (use null if unpriced)'
+        })
+      }
+      if (estPower === 0) {
+        errors.push({
+          pass: 'policy',
+          table: 'chip_supply',
+          location: loc,
+          message: 'Active shipment row cannot store zero-sentinel estimated_power_gw (use null if TDP missing)'
+        })
+      }
+      if (qPower === 0) {
+        errors.push({
+          pass: 'policy',
+          table: 'chip_supply',
+          location: loc,
+          message: 'Active shipment row cannot store zero-sentinel quarterly_power_gw (use null if TDP missing)'
+        })
+      }
+    }
+
+    const lineKey = `${vendor}|${chipGen}`
+    const bucket = chipSupplyByLine.get(lineKey)
+    const entry = { quarter, loc, cumUnits, cumH100e }
+    if (bucket) bucket.push(entry)
+    else chipSupplyByLine.set(lineKey, [entry])
+  }
+
+  for (const [lineKey, series] of chipSupplyByLine.entries()) {
+    series.sort((a, b) => a.quarter.localeCompare(b.quarter))
+    for (let i = 1; i < series.length; i += 1) {
+      const prev = series[i - 1]
+      const cur = series[i]
+      if (!prev || !cur) continue
+      if (prev.cumUnits !== null && cur.cumUnits !== null && cur.cumUnits < prev.cumUnits * 0.99 - 1) {
+        errors.push({
+          pass: 'policy',
+          table: 'chip_supply',
+          location: cur.loc,
+          message: `Non-monotonic cumulative_units_est for "${lineKey}": ${prev.quarter} (${prev.cumUnits}) -> ${cur.quarter} (${cur.cumUnits})`
+        })
+      }
+      if (prev.cumH100e !== null && cur.cumH100e !== null && cur.cumH100e < prev.cumH100e * 0.99 - 0.001) {
+        errors.push({
+          pass: 'policy',
+          table: 'chip_supply',
+          location: cur.loc,
+          message: `Non-monotonic cumulative_h100_eq_millions for "${lineKey}": ${prev.quarter} (${prev.cumH100e}) -> ${cur.quarter} (${cur.cumH100e})`
+        })
+      }
+    }
+  }
+
   const totalRows = Object.values(counts).reduce((acc, n) => acc + n, 0)
 
   return {

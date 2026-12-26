@@ -970,3 +970,13 @@
   founded_year: 2024
   official_urls:
     - "https://reflection.ai"
+
+# Ring 2 — AI Accelerator Designers (P4.04 Epoch AI Chip Sales)
+- id: cambricon
+  name: "Cambricon Technologies Corporation Limited"
+  org_type: chipmaker
+  country_iso2: CN
+  sec_cik: null
+  founded_year: 2016
+  official_urls:
+    - "https://www.cambricon.com"

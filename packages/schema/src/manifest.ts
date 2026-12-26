@@ -494,7 +494,11 @@ export const DATASET_MANIFEST: readonly DatasetEntrySpec[] = [
     fks: [
       { field: 'vendor_org_id', targetTable: 'orgs' },
       { field: 'source_id', targetTable: 'sources' }
-    ]
+    ],
+    searchFields: {
+      title: 'chip_generation',
+      body: ['period_quarter', 'vendor_org_id', 'chip_type_linked', 'foundry_bottleneck_notes']
+    }
   },
   {
     table: 'corporate_financials',

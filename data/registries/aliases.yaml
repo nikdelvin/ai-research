@@ -16271,3 +16271,29 @@
   entity_type: org
   provider_id: epoch-datacenters
   external_id: Reflection
+
+# Epoch AI Chip Sales (P4.04) — Accelerator Designer Org Aliases
+- canonical_id: nvidia
+  entity_type: org
+  provider_id: epoch-chipsales
+  external_id: Nvidia
+- canonical_id: alphabet
+  entity_type: org
+  provider_id: epoch-chipsales
+  external_id: Google
+- canonical_id: amd
+  entity_type: org
+  provider_id: epoch-chipsales
+  external_id: AMD
+- canonical_id: amazon
+  entity_type: org
+  provider_id: epoch-chipsales
+  external_id: Amazon
+- canonical_id: huawei
+  entity_type: org
+  provider_id: epoch-chipsales
+  external_id: Huawei
+- canonical_id: cambricon
+  entity_type: org
+  provider_id: epoch-chipsales
+  external_id: Cambricon

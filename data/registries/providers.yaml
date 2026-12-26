@@ -402,12 +402,12 @@
   tier: A3
   ring: "2"
   auth_mode: none
-  format: "CSV/ZIP"
+  format: "ZIP/CSV"
   license_spdx: "CC-BY-4.0"
-  endpoint_or_url: "https://epoch.ai/data"
-  canonical_targets: ["chip_supply"]
+  endpoint_or_url: "https://epoch.ai/data/ai_chip_sales.zip"
+  canonical_targets: ["chip_supply", "sources"]
   refresh_cadence: quarterly
-  caveats: "Global H100-equivalents, chip generation mix, power draw, and hardware spend."
+  caveats: "Single CC-BY-4.0 ZIP joined across timelines_by_chip.csv (flow), cumulative_timelines.csv (stock + legacy carry-forwards), and chip_types.csv (China-market flag & fallback TDP); excludes stale cumulative_timelines_by_designer.csv (-4.125M H100e Nvidia lag). Normalizes AMD Instinct MI*, H100/H200, and Rubin (R200); converts Airtable 0-sentinels on unpriced ASICs (Trainium1/3, Siyuan 590, Ascend 950PR) and missing TDPs (TPU v8i, Ascend 950PR) strictly to null while keeping Trainium1 300 W unofficial TDP. Complete 6-vendor overlap spans 2024-Q1..2026-Q2; trailing 2026-Q3/Q4 rows are flagged is_incomplete_quarter. FP8 peak H100e basis."
 
 - id: sec-edgar-xbrl
   name: "SEC EDGAR XBRL Company Facts API"

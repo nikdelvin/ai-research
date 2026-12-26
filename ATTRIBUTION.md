@@ -78,7 +78,7 @@
 
 | Provider / Dataset | Canonical Source | License / Terms | Required Attribution / Notes |
 | :--- | :--- | :--- | :--- |
-| **Epoch AI — Frontier Data Centers & AI Chip Sales** | `https://epoch.ai/data/data_centers/data_centers.zip` · `https://epoch.ai/data/ai-data-centers` · `https://epoch.ai/data` | **CC BY 4.0** | Epoch AI, "Data on Frontier Data Centers" (`101` satellite-verified campuses, `625` timeline rows, `276` chip-quantity rows, `670` chiller/cooling-tower reference SKUs, snapshot `2026-12-26`) & "AI Chip Sales." |
+| **Epoch AI — Frontier Data Centers & AI Chip Sales** | `https://epoch.ai/data/data_centers/data_centers.zip` · `https://epoch.ai/data/ai-data-centers` · `https://epoch.ai/data/ai_chip_sales.zip` · `https://epoch.ai/data/ai-chip-sales` | **CC BY 4.0** | Epoch AI, "Data on Frontier Data Centers" (`101` satellite-verified campuses, `625` timeline rows, `276` chip-quantity rows, `670` chiller/cooling-tower reference SKUs, snapshot `2026-12-26`) & "Data on AI chip sales" (`277` quarterly panel rows across `6` designers, `29` chip lines, `2022-Q1..2026-Q4`, snapshot `2026-12-26`). |
 | **SEC EDGAR XBRL API** | `https://data.sec.gov/api/xbrl/` | **U.S. Public Domain** | U.S. Securities and Exchange Commission (10-K / 10-Q filings; compliant `User-Agent`). |
 | **LBNL *Queued Up* Interconnection Data** | Lawrence Berkeley National Laboratory (`emp.lbl.gov`) | U.S. Gov Open Data | Rand et al., Lawrence Berkeley National Laboratory. |
 | **U.S. EIA & IEA Energy Data** | `eia.gov` · `iea.org` | U.S. Public Domain · IEA Terms | U.S. Energy Information Administration; International Energy Agency. |
