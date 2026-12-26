@@ -1,6 +1,6 @@
 # Phase 4 Autonomous `/grill-me` Decision Log
 
-> **Total Logged Decisions**: `68` across `14` step(s) · **User Overrides Applied**: `0` · **Schema-Impacting Choices**: `0`  
+> **Total Logged Decisions**: `73` across `15` step(s) · **User Overrides Applied**: `0` · **Schema-Impacting Choices**: `0`  
 > **Audit Policy**: Every architectural, schema, inclusion, or methodology fork encountered during autonomous Phase 4 execution is recorded here with all options considered, the auto-selected `(Recommended)` choice, and its scientific rationale. Reply on the Phase 4 Gmail thread with `OVERRIDE <STEP_ID>: <instruction>` or `REDO <STEP_ID>` to revise any choice.
 
 ## `P4.01` (4 decisions)
@@ -761,4 +761,59 @@
 - **Chosen Option**: (Recommended) Add validator.ts Pass 4y enforcing 7 invariants (array dedup, as_of_date >= announced_date, historical_benchmark excluded from net off-BS sum, off_balance_sheet_spv vehicle & GAAP mechanism, depreciation_life_extension non-debt guard, circular flow direction + counterparty FK, and E1 date/SEC accession guard) plus 7 negative tests in pipeline.test.ts (viewsWritten 32->33) and schema tests
 - **Rationale**: Mirroring P4.12 Pass 4w and P4.13 Pass 4x, Pass 4y makes the core accounting-integrity hazards of forensic SPV tracking — double-counting, 2000-vs-2026 dollar mixing, depreciation-as-debt confusion, and missing SEC accession provenance — impossible to pass CI silently.
 - **Affected Files**: `packages/cli/src/validator.ts`, `packages/cli/test/pipeline.test.ts`, `packages/schema/test/schema.test.ts`
+
+## `P4.15` (5 decisions)
+
+### P4.15-Q1: Additive PricingPerformancePointSchema & Ring 1A isolation
+- **Recorded**: `2026-12-26T14:02:00.000Z` · **Reversibility**: `moderate`
+- **Question**: pricing_perf (named as a P4.15 target file in ROADMAP.md) currently enforces non-null model_id for LLM API token pricing and feeds v_model_coverage_inventory, ring1a-analysis.ts, and 4 Ring 1A adapters. How should P4.15 store GPU spot-rental and secondary-hardware observations inside pricing_perf while keeping the 55-table manifest and Ring 1A completely uncontaminated?
+- **Options Considered**:
+  - (Recommended) Keep DATASET_MANIFEST.length === 55 and append_only policy; extend PricingPerformancePointSchema additively with pricing_kind discriminator (default llm_api_token), nullable model_id, and 13 nullable/defaulted GPU fields; export PricingPerformancePointInput for the 4 Ring 1A adapters; filter v_model_coverage_inventory and ring1a-analysis.ts strictly to pricing_kind = 'llm_api_token'; keep pricing_perf out of FTS5 searchFields **[CHOSEN]**
+  - Mint synthetic GPU placeholder entries in data/registries/models-tier2.jsonl to satisfy non-null model_id
+  - Create a new 56th table for GPU spot pricing (violates the 55-table manifest convention and ROADMAP.md target file)
+- **Chosen Option**: (Recommended) Keep DATASET_MANIFEST.length === 55 and append_only policy; extend PricingPerformancePointSchema additively with pricing_kind discriminator (default llm_api_token), nullable model_id, and 13 nullable/defaulted GPU fields; export PricingPerformancePointInput for the 4 Ring 1A adapters; filter v_model_coverage_inventory and ring1a-analysis.ts strictly to pricing_kind = 'llm_api_token'; keep pricing_perf out of FTS5 searchFields
+- **Rationale**: Using pricing_kind as an explicit discriminator inside pricing_perf satisfies ROADMAP.md and preserves DATASET_MANIFEST.length === 55 without mutating existing rows. Exporting PricingPerformancePointInput avoids forcing 4 legacy Ring 1A adapters to emit boilerplate GPU fields, preserving 0-diff offline replay and locking v_model_coverage_inventory at 1,199 models / 0 unfilled_gap.
+- **Affected Files**: `packages/schema/src/core.ts`, `packages/schema/test/schema.test.ts`, `packages/pipeline/src/adapters/openrouter.ts`, `packages/pipeline/src/adapters/models-dev.ts`, `packages/pipeline/src/adapters/litellm-history.ts`, `packages/pipeline/src/adapters/artificial-analysis.ts`, `packages/cli/src/db-builder.ts`, `packages/cli/src/ring1a-analysis.ts`
+
+### P4.15-Q2: Zero-auth Adapter #39 (gpu-spot-prices) & provenance
+- **Recorded**: `2026-12-26T14:02:00.000Z` · **Reversibility**: `easy`
+- **Question**: Which zero-auth live pricing feeds, index series, and secondary-hardware benchmarks should Adapter #39 (gpu-spot-prices) ingest without bypassing auth walls (sfcompute.com/pricing and /markets hosted-authkit) or anti-bot gates (eBay CAPTCHAs), and how should upstream sentinels be filtered?
+- **Options Considered**:
+  - (Recommended) Register provider gpu-spot-prices (55->56) and 5 orgs (vast-ai, runpod, lambda, sf-compute, silicon-data; 168->173); build gpu-spot-prices adapter covering Vast.ai REST API, RunPod GraphQL POST (gated on secureCloud/communityCloud === true to block $0.50 sentinels), CoreWeave (8/4/1 GPU divisor), Lambda, Nebius, Silicon Data 30-day RSC JSON (180 daily blended + 5 neocloud FAQ), SF Compute public /news/realized-discount disclosures, and primary-cited historical/secondary hardware benchmarks (live-verified AWS June 2025 URL, Epoch MSRP, E2/E4 resale bands); 0-diff offline replay **[CHOSEN]**
+  - Scrape only static HTML vendor marketing pages without Vast.ai/RunPod JSON APIs or Silicon Data daily time series
+  - Attempt to scrape CAPTCHA-gated eBay auctions or bypass SF Compute hosted-authkit login walls
+- **Chosen Option**: (Recommended) Register provider gpu-spot-prices (55->56) and 5 orgs (vast-ai, runpod, lambda, sf-compute, silicon-data; 168->173); build gpu-spot-prices adapter covering Vast.ai REST API, RunPod GraphQL POST (gated on secureCloud/communityCloud === true to block $0.50 sentinels), CoreWeave (8/4/1 GPU divisor), Lambda, Nebius, Silicon Data 30-day RSC JSON (180 daily blended + 5 neocloud FAQ), SF Compute public /news/realized-discount disclosures, and primary-cited historical/secondary hardware benchmarks (live-verified AWS June 2025 URL, Epoch MSRP, E2/E4 resale bands); 0-diff offline replay
+- **Rationale**: Every feed in this bundle was live-verified HTTP 200 on 2026-12-26 with zero API keys and zero auth/anti-bot bypasses. Pairing live provider quotes with Silicon Data's IOSCO-examined 30-day series and honest E2/E4 secondary resale bands provides full multi-tier coverage with SHA-256 HttpCacheClient provenance and deterministic offline replay.
+- **Affected Files**: `packages/pipeline/src/adapters/gpu-spot-prices.ts`, `packages/pipeline/src/index.ts`, `packages/pipeline/src/rate-limiter.ts`, `data/registries/providers.yaml`, `data/registries/orgs.yaml`, `packages/pipeline/test/gpu-spot-prices.test.ts`
+
+### P4.15-Q3: 3-layer unit-economics & bidirectional depreciation
+- **Recorded**: `2026-12-26T14:02:00.000Z` · **Reversibility**: `easy`
+- **Question**: How should P4.15 test hyperscalers' 5-6 yr accounting depreciation schedules against live GPU rental markets without falling into naive nominal $/GPU-hr errors or one-sided bear/bull dogma?
+- **Options Considered**:
+  - (Recommended) Triangulate against P4.04 chip_supply and P4.12/P4.14 GAAP useful lives + CoreWeave 7%-15% DDTL debt across (1) compute-normalized $/H100e-hr, (2) net cash-yield payback sensitivity (60%/75%/85% util, 1.40x OEM system cost, TDP*1.40*PUE 1.30 power + colo/ops, hyperscaler 6%-8% WACC vs. levered neocloud 9%-15% DDTL), and (3) bidirectional refutation of both Year-4 $0 bear claims and 6-yr risk-free bull claims **[CHOSEN]**
+  - Report raw nominal $/GPU-hr across vendors without H100e normalization, OPEX deduction, or WACC/debt differentiation
+  - Assume linear depreciation to $0 at Year 3, ignoring live Dec 2026 A100 rents and the late-2026 H100 rebound
+- **Chosen Option**: (Recommended) Triangulate against P4.04 chip_supply and P4.12/P4.14 GAAP useful lives + CoreWeave 7%-15% DDTL debt across (1) compute-normalized $/H100e-hr, (2) net cash-yield payback sensitivity (60%/75%/85% util, 1.40x OEM system cost, TDP*1.40*PUE 1.30 power + colo/ops, hyperscaler 6%-8% WACC vs. levered neocloud 9%-15% DDTL), and (3) bidirectional refutation of both Year-4 $0 bear claims and 6-yr risk-free bull claims
+- **Rationale**: Depreciation is an empirical cash-flow curve, not a single hourly headline. Combining $/H100e-hr, net cash payback after power/colo OPEX, and bidirectional counter-evidence avoids both strawman bubble panic and uncritical acceptance of 6-year straight-line accounting.
+- **Affected Files**: `content/macro/gpu-spot-depreciation-empirical.md`, `packages/cli/src/db-builder.ts`
+
+### P4.15-Q4: SQLite view #33, Ring 2 dossier & Finding #50
+- **Recorded**: `2026-12-26T14:02:00.000Z` · **Reversibility**: `easy`
+- **Question**: How should P4.15 expose GPU spot/salvage economics reproducibly to downstream steps (P4.16, P4.21, P4.22, P8.07) and record its empirical conclusions in the repository synthesis ledger?
+- **Options Considered**:
+  - (Recommended) Add SQLite view #33 v_gpu_spot_depreciation (34 JSON exports) joining GPU pricing_perf rows with sources and chip_supply specs; author 7-section SQLite-anchored Ring 2 dossier content/macro/gpu-spot-depreciation-empirical.md (non-investment-advice); append Paper VIII Finding #50 (E1_DISCLOSED_EXACT) **[CHOSEN]**
+  - Author the Markdown dossier without SQLite view #33 v_gpu_spot_depreciation or Paper VIII Finding #50
+- **Chosen Option**: (Recommended) Add SQLite view #33 v_gpu_spot_depreciation (34 JSON exports) joining GPU pricing_perf rows with sources and chip_supply specs; author 7-section SQLite-anchored Ring 2 dossier content/macro/gpu-spot-depreciation-empirical.md (non-investment-advice); append Paper VIII Finding #50 (E1_DISCLOSED_EXACT)
+- **Rationale**: Mirroring P4.12-P4.14 SQL views, a dedicated view ensures downstream private-credit (P4.16) and depreciation-trap (P4.21) analyses join reproducible canonical rows with exact chip_supply math.
+- **Affected Files**: `packages/cli/src/db-builder.ts`, `packages/cli/test/pipeline.test.ts`, `content/macro/gpu-spot-depreciation-empirical.md`, `data/synthesis/findings.jsonl`
+
+### P4.15-Q5: Mechanical CI gate (Pass 4z + scoped Pass 4d) & tests
+- **Recorded**: `2026-12-26T14:02:00.000Z` · **Reversibility**: `easy`
+- **Question**: Making model_id nullable on pricing_perf removes Zod's non-null check for LLM API rows unless guarded mechanically, and GPU rows introduce sentinel ($0.50 RunPod), quartile-ordering, mutual-exclusion, duplicate-tuple, and launch-date failure modes. What validator pass and test suite should guard pricing_perf?
+- **Options Considered**:
+  - (Recommended) Scope validator.ts Pass 4d strictly to llm_api_token (requiring model_id !== null and null GPU fields); add Pass 4z enforcing 7 invariants on GPU rows (mutual isolation, rental vs. secondary bounds, min <= p25 <= median ordering, RunPod >= $0.75 sentinel floor, composite uniqueness, commercial-launch temporal guard, sample size >= 1); add gpu-spot-prices.test.ts, 8 negative validator tests, schema tests, and update viewsWritten.length 33->34 **[CHOSEN]**
+  - Rely solely on base Zod validation without Pass 4d LLM null-guard, Pass 4z GPU invariants, or offline-replay tests
+- **Chosen Option**: (Recommended) Scope validator.ts Pass 4d strictly to llm_api_token (requiring model_id !== null and null GPU fields); add Pass 4z enforcing 7 invariants on GPU rows (mutual isolation, rental vs. secondary bounds, min <= p25 <= median ordering, RunPod >= $0.75 sentinel floor, composite uniqueness, commercial-launch temporal guard, sample size >= 1); add gpu-spot-prices.test.ts, 8 negative validator tests, schema tests, and update viewsWritten.length 33->34
+- **Rationale**: Pass 4d + Pass 4z close the exact gap created by widening model_id to nullable, mechanically block upstream $0.50 sentinel contamination, prevent pre-launch pricing rows, and guarantee reproducible offline replay via local Bun.serve fixtures.
+- **Affected Files**: `packages/cli/src/validator.ts`, `packages/cli/test/pipeline.test.ts`, `packages/pipeline/test/gpu-spot-prices.test.ts`, `packages/schema/test/schema.test.ts`
 
