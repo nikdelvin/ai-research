@@ -209,6 +209,13 @@
     anc 6->10); E5 Poisson 5-cluster common-mode severe silicon halt 6.2%-42.0% (2027-2030), 13.5%-70.6% (2027-2035),
     20.2%-85.1% (2027-2040) vs. growth throttle 24.4%-75.3% (4y) / 46.7%-95.7% (9y); strongly opposes Regime A,
     strongly favors Regime D, spurs efficiency in B/C, cushions downside via Sovereign Defense Floor in E.
+    Land-use, tariff, PPA & sovereign-campus layer (P4.19, v_grid_land_zoning_policy: 36 events): 19/101 P4.03 campuses
+    (20.329 GW planned; 11/101 = 13.048 GW under constraining moratorium/opposition/tariff rulings vs. 1/101 Epoch flag)
+    expose hub bans (Loudoun SPEX + Nov 2026 substation pause, Amsterdam 2030, NL Bkl >=70 MW/10 ha, Dublin CRU/2025236,
+    Tucson $3.6B rejection), PJM capacity inflation ($28.92 -> $269.92 -> $329.17/MW-day cap), FERC ER24-2172/EL25-49,
+    $819.5B E2 sovereign pledges (US $500B, EU €200B/$206.92B @ $107/MWh, FR €109B/$112.59B) + 5 GW UAE + 1.9 GW HUMAIN
+    vs. sparse satellite-verified non-US GW, and 2025-2026 BTM gas (1.2 GW) vs. 2026-2028 existing/restart nuclear
+    (6.485 GW) vs. 2028-2029 Entergy CCGTs (2.262 GW) vs. 2030-2039 unproven SMRs (9.49 GW incl. 3.99 GW excluded Meta options).
   linked_blocker_ids:
     - blk/geopolitical-chokepoint-shock
     - blk/energy-grid-zoning-ceilings
@@ -226,6 +233,9 @@
     + Amkor Peoria (2028), and algorithmic efficiency gains gradually diversify chokepoints over 2028-2035.
     Reverse Silicon Shield self-harm deterrence, Busan/Ann. 70 rolling mineral truces, Idaho Sb / Boguty W / TZ graphite
     new supply, historical US-NL-JP diplomatic compromises, and 73-yr US-ROK deterrence moderate acute kinetic/embargo risk.
+    Top-down sovereign permitting fast-tracks (White House EO 14318 >100 MW, UK Culham AI Growth Zone 100-500 MW, China
+    East Data West Computing western hubs) and ratepayer-shield take-or-pay tariffs (PUCO Schedule DCT >=85% / 12-yr,
+    GA PSC 15-yr custom contracts) counter local NIMBY moratoriums and cross-subsidy fears while extending existing nuclear life.
   empirical_status: empirically_observed
   source_ids:
     - src-epoch-notable-ai-models-2026-12-24
@@ -295,6 +305,17 @@
     - src-tx-capitol-sb6-89r
     - src-ercot-peak-2026-batch-zero
     - src-nl-delta-fund
+    - src-fr-eo-14318-dc-permitting-2025
+    - src-ec-investai-ip-25-467-2025
+    - src-govuk-ai-action-plan-2025
+    - src-openai-stargate-uae-2025
+    - src-cru-ie-leu-2025236
+    - src-nl-staatsblad-2023-492
+    - src-pjm-imm-bra-2025-2026
+    - src-pjm-imm-bra-2026-2027
+    - src-tln-10k-fy2025
+    - src-etr-10k-fy2025
+    - src-vst-8k-20260109-meta
 
 - id: mech-open-weight-proliferation-security-asymmetry
   name: Three-Stage Open-Weight Proliferation Lag vs. Asymmetric Cyber and Cognitive Security Risk

@@ -591,6 +591,8 @@ export const DATASET_MANIFEST: readonly DatasetEntrySpec[] = [
         'hazard_class',
         'bilateral_theater',
         'docket_or_statute_id',
+        'power_source_type',
+        'friction_domain',
         'summary',
         'linked_org_ids',
         'linked_chokepoint_ids'

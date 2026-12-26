@@ -1953,6 +1953,49 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
         t.observation_kind
       ORDER BY t.country_iso2 ASC, COALESCE(dc.planned_gw, -1) DESC, t.region_or_segment ASC, t.period ASC, t.series_group ASC
     `
+  },
+  {
+    name: 'v_grid_land_zoning_policy',
+    sql: `
+      CREATE VIEW v_grid_land_zoning_policy AS
+      WITH fac_rollup AS (
+        SELECT
+          p.event_id,
+          COUNT(dc.facility_id) AS linked_facility_count,
+          ROUND(SUM(COALESCE(dc.power_capacity_mw, 0)) / 1000.0, 3) AS linked_facility_planned_gw
+        FROM policy_social_events p, json_each(COALESCE(p.linked_facility_ids, '[]')) je
+        JOIN data_centers dc ON dc.facility_id = je.value
+        WHERE p.category IN ('zoning_moratorium', 'grid_tariff_ruling', 'community_opposition', 'energy_ppa_deal', 'sovereign_subsidy')
+        GROUP BY p.event_id
+      )
+      SELECT
+        p.event_id,
+        p.date,
+        p.country_iso2,
+        p.jurisdiction,
+        p.category,
+        p.friction_domain,
+        p.impact_direction,
+        p.docket_or_statute_id,
+        p.legal_posture,
+        p.power_source_type,
+        p.capacity_mw,
+        p.monetary_impact_usd_m,
+        p.evidence_tier,
+        p.linked_org_ids,
+        p.linked_facility_ids,
+        COALESCE(f.linked_facility_count, 0) AS linked_facility_count,
+        COALESCE(f.linked_facility_planned_gw, 0.0) AS linked_facility_planned_gw,
+        p.summary,
+        p.source_id,
+        ps.title AS source_title,
+        ps.canonical_url AS source_url
+      FROM policy_social_events p
+      JOIN sources ps ON ps.source_id = p.source_id
+      LEFT JOIN fac_rollup f ON f.event_id = p.event_id
+      WHERE p.category IN ('zoning_moratorium', 'grid_tariff_ruling', 'community_opposition', 'energy_ppa_deal', 'sovereign_subsidy')
+      ORDER BY p.category ASC, p.date ASC, p.event_id ASC
+    `
   }
 ]
 

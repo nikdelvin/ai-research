@@ -126,7 +126,7 @@
   order: 8
   name: "Electrical Grid, Power, Land Zoning, and Local Backlash Ceilings"
   ring: "2"
-  mechanism: "Utility transmission delays (LBNL Queued Up 2026: 61 mo / 5.08 yr national median IR->COD in 2025 = 2.90x 1.75 yr GPU cycle; PJM ~6.92 yr, CAISO ~9.17 yr, ERCOT ~4.00 yr; 2,061 GW active U.S. queue, natural gas +86% to 253 GW, 13% completion / 75% withdrawn; IEA 2,323 GW global queue), sold-out 2029-2031+ heavy-duty gas turbine (GEV $196.7B RPO, Omterra/Siemens Energy €164B backlog, MHI ~37 GW), LPT/GOES steel (Hitachi Energy $9B backlog, sole-US GOES), and cooling/power-gear bottlenecks throttle P4.03's +33.217 GW unbuilt satellite-verified AI expansion (11.824 GW natural-gas linked), compounded by China's 48.3% copper refining share, LBNL ~12x indirect power-plant water intensity, TX 9.174 GW heatwave load (+50.4% Ind. TWh), VA +61.8% Com. TWh (58.7% state load), OH 2026-YTD10 +22.0% Ind. / +11.9% Res. tariff jump, LBNL 2025 Update 11.8% (9.5%-15.3%, 521-843 TWh) U.S. 2030 DC share vs. IEA 946 TWh (~3.0%) global base, Ireland 23% metered saturation, and municipal zoning moratoriums (pending P4.19)."
+  mechanism: "Utility transmission delays (LBNL Queued Up 2026: 61 mo / 5.08 yr national median IR->COD in 2025 = 2.90x 1.75 yr GPU cycle; PJM ~6.92 yr, CAISO ~9.17 yr, ERCOT ~4.00 yr; 2,061 GW active U.S. queue, natural gas +86% to 253 GW, 13% completion / 75% withdrawn; IEA 2,323 GW global queue), sold-out 2029-2031+ heavy-duty gas turbine (GEV $196.7B RPO, Omterra/Siemens Energy €164B backlog, MHI ~37 GW), LPT/GOES steel (Hitachi Energy $9B backlog, sole-US GOES), and cooling/power-gear bottlenecks throttle P4.03's +33.217 GW unbuilt satellite-verified AI expansion (11.824 GW natural-gas linked), compounded by China's 48.3% copper refining share, LBNL ~12x indirect power-plant water intensity, TX 9.174 GW heatwave load (+50.4% Ind. TWh), VA +61.8% Com. TWh (58.7% state load), OH 2026-YTD10 +22.0% Ind. / +11.9% Res. tariff jump, LBNL 2025 Update 11.8% (9.5%-15.3%, 521-843 TWh) U.S. 2030 DC share vs. IEA 946 TWh (~3.0%) global base, and Ireland 23% metered saturation. P4.19 (v_grid_land_zoning_policy: 36 events, 19/101 linked campuses = 20.329 GW planned vs. 1/101 P4.03 zoning flag; 11/101 = 13.048 GW under constraining moratorium/opposition/tariff rulings) confirms binding hub bans (Loudoun VA SPEX + Nov 2026 substation pause, Amsterdam 2030, NL Bkl >=70 MW/10 ha, Dublin CRU/2025236, Tucson $3.6B rejection), active CAA/water lawsuits (Memphis/Southaven xAI, New Carlisle IN, PWC voided, SE WI), PJM capacity inflation ($28.92 -> $269.92 -> $329.17/MW-day cap) + PUCO Schedule DCT (>=85% / 12-yr), FERC ER24-2172/EL25-49 co-location blocks, and a severe PPA/sovereign horizon split (2025-2026 BTM gas 1.2 GW vs. 2026-2028 existing/restart nuclear 6.485 GW vs. 2028-2029 Entergy CCGTs 2.262 GW vs. 2030-2039 unproven SMRs 9.49 GW incl. 3.99 GW excluded Meta options; $819.5B E2 pledges vs. sparse satellite-verified non-US GW)."
   affected_field_ids:
     - field/energy
     - field/engineering
@@ -158,10 +158,29 @@
     - src-iea-energy-and-ai-demand-2025
     - src-iea-electricity-2026-grids
     - src-iea-electricity-2026-prices
+    - src-loudoun-dc-standards-2026
+    - src-cru-ie-leu-2025236
+    - src-nl-staatsblad-2023-492
+    - src-tucson-spotlight-water-2026
+    - src-selc-xai-southaven-suit-2026
+    - src-tln-8k-20241103-er24-2172
+    - src-tln-10k-fy2025
+    - src-pjm-imm-bra-2025-2026
+    - src-pjm-imm-bra-2026-2027
+    - src-aep-10k-fy2025
+    - src-ceg-8k-20240920-tmi
+    - src-etr-10k-fy2025
+    - src-vst-8k-20260109-meta
+    - src-oklo-10k-fy2025
+    - src-fr-eo-14318-dc-permitting-2025
+    - src-ec-investai-ip-25-467-2025
+    - src-govuk-ai-action-plan-2025
   tracking_indicators:
     - "LBNL Queued Up median IR->COD wait time (61 mo / 5.08 yr 2025 baseline; 2.90x 1.75 yr GPU cycle)"
     - "Delayed or cancelled GW share in Epoch/tracked AI data centers (+33.217 GW unbuilt baseline)"
     - "EIA 861M hub-state Com./Ind./Res. tariffs & load (VA 58.7% Com., OH 2026-YTD10 +22% Ind., TX +50.4% Ind.)"
+    - "P4.19 active moratorium/litigation exposure (11/101 campuses = 13.048 GW baseline vs. 1/101 Epoch flag), PJM BRA clearing price ($329.17/MW-day cap), and Schedule DCT-style >=85% take-or-pay adoption"
+    - "Energization progress vs. PPA horizon split (Crane TMI-1 2027-2028, Entergy CCGTs 2028-2029, SMRs 2030-2039)"
     - "ERCOT 177.4 GW large-load survey and SB 6 curtailment rules"
     - "Heavy-duty gas turbine, UHV LPT, GOES steel, and CDU delivery lead times / backlogs"
     - "Direct vs. indirect water disclosure rate across P4.03 campuses (10/101 baseline) & LBNL/IEA DC electricity share"

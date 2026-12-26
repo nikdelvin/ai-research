@@ -128,12 +128,13 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(existsSync(dbResult.dbPath)).toBe(true)
       expect(existsSync(dbResult.croissantPath)).toBe(true)
       expect(dbResult.ftsIndexedRows).toBeGreaterThanOrEqual(200)
-      expect(dbResult.viewsWritten.length).toBe(39)
+      expect(dbResult.viewsWritten.length).toBe(40)
       expect(existsSync(join(tmpDist, 'views', 'v_geopolitical_export_controls.json'))).toBe(true)
       expect(existsSync(join(tmpDist, 'views', 'v_supply_chain_disasters.json'))).toBe(true)
       expect(existsSync(join(tmpDist, 'views', 'v_spof_blast_radius.json'))).toBe(true)
       expect(existsSync(join(tmpDist, 'views', 'v_grid_interconnection_queues.json'))).toBe(true)
       expect(existsSync(join(tmpDist, 'views', 'v_electricity_prices_and_dc_load.json'))).toBe(true)
+      expect(existsSync(join(tmpDist, 'views', 'v_grid_land_zoning_policy.json'))).toBe(true)
 
       const db = new Database(dbResult.dbPath, { readonly: true })
       try {
@@ -152,6 +153,15 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
           .all() as { id: string; rlvr_verifiability_score_1_5: number }[]
         expect(topFields.length).toBe(5)
         expect(topFields.some((f) => f.id === 'field/software-engineering')).toBe(true)
+
+        const zoningRows = db
+          .query(
+            `SELECT event_id, linked_facility_count, linked_facility_planned_gw FROM v_grid_land_zoning_policy WHERE event_id = 'pse-us-ferc-er24-2172-talen-aws-2024'`
+          )
+          .all() as { event_id: string; linked_facility_count: number; linked_facility_planned_gw: number }[]
+        expect(zoningRows.length).toBe(1)
+        expect(zoningRows[0]?.linked_facility_count).toBe(1)
+        expect(zoningRows[0]?.linked_facility_planned_gw).toBe(0.212)
       } finally {
         db.close()
       }
@@ -3695,6 +3705,202 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
         rep.errors.some(
           (e) =>
             e.location.includes('macro-p4aa-bad-null-seg') && e.message.includes('requires non-null region_or_segment')
+        )
+      ).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  })
+
+  test('Pass 4p P4.19 infrastructure guards enforce isolation, metadata, docket/posture, PPA sizing, sovereign fields, and facility dedupe', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-pass4p-p419-'))
+    try {
+      copyRepoToTmp(tmp)
+      appendFileSync(
+        join(tmp, 'data', 'macro', 'policy-social-events.jsonl'),
+        `${[
+          JSON.stringify({
+            event_id: 'pse-p419-ctrl-valid-ppa',
+            date: '2026-12-20',
+            country_iso2: 'US',
+            jurisdiction: 'Ohio / PJM',
+            category: 'energy_ppa_deal',
+            impact_direction: 'accelerating',
+            docket_or_statute_id: 'TEST-PPA-CTRL-2026',
+            legal_posture: 'commercial_agreement_or_mou',
+            content_modality: 'infrastructure_non_ip',
+            linked_org_ids: ['meta-ai', 'microsoft'],
+            linked_facility_ids: ['dc-aws-berwick'],
+            capacity_mw: 500,
+            power_source_type: 'nuclear_existing_uprate',
+            friction_domain: 'energy_supply_ppa',
+            evidence_tier: 'E1_DISCLOSED_EXACT',
+            summary: 'Valid control PPA row passing every P4.19 Pass 4p check.',
+            source_id: 'src-epoch-data-centers-2026-12-26'
+          }),
+          JSON.stringify({
+            event_id: 'pse-p419-bad-zoning',
+            date: '2026-12-21',
+            country_iso2: 'US',
+            jurisdiction: 'Loudoun County, VA',
+            category: 'zoning_moratorium',
+            impact_direction: 'constraining',
+            docket_or_statute_id: null,
+            legal_posture: null,
+            content_modality: 'books',
+            bilateral_theater: 'us_china',
+            hazard_class: 'drought_water_stress',
+            linked_facility_ids: ['dc-google-arcola', 'dc-google-arcola'],
+            friction_domain: 'not_applicable',
+            evidence_tier: null,
+            summary: 'Violates isolation, dedupe, friction_domain, evidence_tier, docket, and posture guards.',
+            source_id: 'src-epoch-data-centers-2026-12-26'
+          }),
+          JSON.stringify({
+            event_id: 'pse-p419-bad-tariff',
+            date: '2026-12-22',
+            country_iso2: 'US',
+            jurisdiction: 'PJM',
+            category: 'grid_tariff_ruling',
+            impact_direction: 'constraining',
+            docket_or_statute_id: null,
+            legal_posture: null,
+            content_modality: 'infrastructure_non_ip',
+            friction_domain: 'residential_ratepayer_tariff',
+            evidence_tier: 'E3_LEGAL_REGULATORY_RECORD',
+            summary: 'Missing docket and posture on grid_tariff_ruling.',
+            source_id: 'src-epoch-data-centers-2026-12-26'
+          }),
+          JSON.stringify({
+            event_id: 'pse-p419-bad-ppa',
+            date: '2026-12-23',
+            country_iso2: 'US',
+            jurisdiction: 'Pennsylvania',
+            category: 'energy_ppa_deal',
+            impact_direction: 'accelerating',
+            docket_or_statute_id: 'TEST-BAD-PPA-2026',
+            legal_posture: 'commercial_agreement_or_mou',
+            content_modality: 'infrastructure_non_ip',
+            linked_org_ids: ['amazon'],
+            capacity_mw: 0,
+            power_source_type: 'not_applicable',
+            friction_domain: 'energy_supply_ppa',
+            evidence_tier: 'E1_DISCLOSED_EXACT',
+            summary: 'Missing second org, zero MW, and not_applicable power_source_type.',
+            source_id: 'src-epoch-data-centers-2026-12-26'
+          }),
+          JSON.stringify({
+            event_id: 'pse-p419-bad-sov-wrong-domain',
+            date: '2026-12-24',
+            country_iso2: 'US',
+            jurisdiction: 'United States Federal',
+            category: 'sovereign_subsidy',
+            impact_direction: 'accelerating',
+            legal_posture: null,
+            content_modality: 'infrastructure_non_ip',
+            friction_domain: 'zoning_land_use',
+            evidence_tier: 'E2_DISCLOSED_QUALITATIVE',
+            summary: 'Missing posture and wrong friction_domain for sovereign_subsidy.',
+            source_id: 'src-epoch-data-centers-2026-12-26'
+          }),
+          JSON.stringify({
+            event_id: 'pse-p419-bad-sov-unsized',
+            date: '2026-12-25',
+            country_iso2: 'EU',
+            jurisdiction: 'European Union',
+            category: 'sovereign_subsidy',
+            impact_direction: 'accelerating',
+            legal_posture: 'executive_order_or_strategy',
+            content_modality: 'infrastructure_non_ip',
+            friction_domain: 'sovereign_compute_subsidy',
+            monetary_impact_usd_m: null,
+            capacity_mw: null,
+            evidence_tier: 'E2_DISCLOSED_QUALITATIVE',
+            summary: 'sovereign_compute_subsidy missing both monetary_impact_usd_m and capacity_mw.',
+            source_id: 'src-epoch-data-centers-2026-12-26'
+          })
+        ].join('\n')}\n`
+      )
+
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(rep.errors.some((e) => e.location.includes('pse-p419-ctrl-valid-ppa'))).toBe(false)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.location.includes('pse-p419-bad-zoning') &&
+            e.message.includes('duplicate linked_facility_ids entry "dc-google-arcola"')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.location.includes('pse-p419-bad-zoning') &&
+            e.message.includes('protecting v_copyright_litigation_timeline')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) => e.location.includes('pse-p419-bad-zoning') && e.message.includes('bilateral_theater to null')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some((e) => e.location.includes('pse-p419-bad-zoning') && e.message.includes('hazard_class to null'))
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) => e.location.includes('pse-p419-bad-zoning') && e.message.includes('non-null friction_domain')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) => e.location.includes('pse-p419-bad-zoning') && e.message.includes('non-null evidence_tier')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.location.includes('pse-p419-bad-zoning') &&
+            e.message.includes('zoning_moratorium events require non-null docket_or_statute_id')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.location.includes('pse-p419-bad-tariff') &&
+            e.message.includes('grid_tariff_ruling events require non-null docket_or_statute_id')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) => e.location.includes('pse-p419-bad-ppa') && e.message.includes('non-null power_source_type')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some((e) => e.location.includes('pse-p419-bad-ppa') && e.message.includes('capacity_mw > 0'))
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) => e.location.includes('pse-p419-bad-ppa') && e.message.includes('at least 2 linked_org_ids')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) => e.location.includes('pse-p419-bad-sov-wrong-domain') && e.message.includes('non-null legal_posture')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.location.includes('pse-p419-bad-sov-wrong-domain') &&
+            e.message.includes('"sovereign_permitting_fast_track" or "sovereign_compute_subsidy"')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.location.includes('pse-p419-bad-sov-unsized') &&
+            e.message.includes('non-null monetary_impact_usd_m or capacity_mw')
         )
       ).toBe(true)
     } finally {

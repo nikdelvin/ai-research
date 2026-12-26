@@ -2160,6 +2160,111 @@ describe('@ai-research/schema governance and policy invariants', () => {
     expect(badGranularity.success).toBe(false)
   })
 
+  test('PolicySocialEvent supports P4.19 energy/zoning/sovereign fields, new postures, and legacy defaults', () => {
+    const legacy = PolicySocialEventSchema.safeParse({
+      event_id: 'pse-legacy-default-test',
+      date: '2025-01-15',
+      country_iso2: 'US',
+      jurisdiction: 'Federal',
+      category: 'copyright_ruling',
+      impact_direction: 'mixed',
+      summary: 'Legacy event omitting P4.19 fields must retain null defaults.',
+      source_id: 'src-test'
+    })
+    expect(legacy.success).toBe(true)
+    if (legacy.success) {
+      expect(legacy.data.capacity_mw).toBeNull()
+      expect(legacy.data.power_source_type).toBeNull()
+      expect(legacy.data.friction_domain).toBeNull()
+      expect(legacy.data.evidence_tier).toBeNull()
+    }
+
+    const ppa = PolicySocialEventSchema.safeParse({
+      event_id: 'pse-p419-ppa-test',
+      date: '2024-09-20',
+      country_iso2: 'US',
+      jurisdiction: 'Pennsylvania / PJM',
+      category: 'energy_ppa_deal',
+      impact_direction: 'accelerating',
+      docket_or_statute_id: 'TMI-1-CCEC-PPA',
+      legal_posture: 'commercial_agreement_or_mou',
+      content_modality: 'infrastructure_non_ip',
+      linked_org_ids: ['microsoft', 'constellation-energy'],
+      capacity_mw: 835,
+      power_source_type: 'nuclear_restart',
+      friction_domain: 'energy_supply_ppa',
+      evidence_tier: 'E1_DISCLOSED_EXACT',
+      summary: '20-year Crane Clean Energy Center nuclear restart PPA.',
+      source_id: 'src-test'
+    })
+    const eo = PolicySocialEventSchema.safeParse({
+      event_id: 'pse-p419-eo-test',
+      date: '2025-07-23',
+      country_iso2: 'US',
+      jurisdiction: 'United States Federal',
+      category: 'sovereign_subsidy',
+      impact_direction: 'accelerating',
+      docket_or_statute_id: 'EO-14318',
+      legal_posture: 'executive_order_or_strategy',
+      content_modality: 'infrastructure_non_ip',
+      friction_domain: 'sovereign_permitting_fast_track',
+      evidence_tier: 'E3_LEGAL_REGULATORY_RECORD',
+      summary: 'Federal permitting fast-track EO for >=100 MW AI data centers.',
+      source_id: 'src-test'
+    })
+    const badCap = PolicySocialEventSchema.safeParse({
+      event_id: 'pse-p419-bad-cap',
+      date: '2025-01-01',
+      country_iso2: 'US',
+      jurisdiction: 'Test',
+      category: 'energy_ppa_deal',
+      impact_direction: 'accelerating',
+      capacity_mw: -10,
+      summary: 'Negative capacity_mw must fail validation.',
+      source_id: 'src-test'
+    })
+    const badPower = PolicySocialEventSchema.safeParse({
+      event_id: 'pse-p419-bad-power',
+      date: '2025-01-01',
+      country_iso2: 'US',
+      jurisdiction: 'Test',
+      category: 'energy_ppa_deal',
+      impact_direction: 'accelerating',
+      power_source_type: 'fusion_magic',
+      summary: 'Invalid power_source_type must fail validation.',
+      source_id: 'src-test'
+    })
+    const badFriction = PolicySocialEventSchema.safeParse({
+      event_id: 'pse-p419-bad-friction',
+      date: '2025-01-01',
+      country_iso2: 'US',
+      jurisdiction: 'Test',
+      category: 'zoning_moratorium',
+      impact_direction: 'constraining',
+      friction_domain: 'vibes_only',
+      summary: 'Invalid friction_domain must fail validation.',
+      source_id: 'src-test'
+    })
+    const badTier = PolicySocialEventSchema.safeParse({
+      event_id: 'pse-p419-bad-tier',
+      date: '2025-01-01',
+      country_iso2: 'US',
+      jurisdiction: 'Test',
+      category: 'sovereign_subsidy',
+      impact_direction: 'accelerating',
+      evidence_tier: 'E9_RUMOR',
+      summary: 'Invalid evidence_tier must fail validation.',
+      source_id: 'src-test'
+    })
+    expect(ppa.success).toBe(true)
+    expect(eo.success).toBe(true)
+    expect(badCap.success).toBe(false)
+    expect(badPower.success).toBe(false)
+    expect(badFriction.success).toBe(false)
+    expect(badTier.success).toBe(false)
+    expect(DATASET_MANIFEST.length).toBe(55)
+  })
+
   test('emitJsonSchemas generates valid JSON Schema for every registered dataset table', () => {
     const tmp = mkdtempSync(join(tmpdir(), 'ai-research-schemas-'))
     try {

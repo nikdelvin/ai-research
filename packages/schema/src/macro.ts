@@ -162,7 +162,9 @@ export const PolicySocialEventSchema = z.object({
       'settlement_or_license',
       'statutory_rule_or_guidance',
       'enforcement_or_moratorium',
-      'agency_inquiry_or_clearance'
+      'agency_inquiry_or_clearance',
+      'commercial_agreement_or_mou',
+      'executive_order_or_strategy'
     ])
     .nullable()
     .default(null),
@@ -187,6 +189,37 @@ export const PolicySocialEventSchema = z.object({
   target_country_iso2s: z.array(CountryIso2Schema).default([]),
   linked_chokepoint_ids: z.array(SlugIdSchema).default([]),
   monetary_impact_usd_m: z.number().nonnegative().nullable().default(null),
+  capacity_mw: z.number().nonnegative().nullable().default(null),
+  power_source_type: z
+    .enum([
+      'grid_utility',
+      'nuclear_restart',
+      'nuclear_existing_uprate',
+      'nuclear_smr',
+      'natural_gas_grid',
+      'natural_gas_btm',
+      'renewables_storage',
+      'mixed_all_of_above',
+      'not_applicable'
+    ])
+    .nullable()
+    .default(null),
+  friction_domain: z
+    .enum([
+      'zoning_land_use',
+      'water_aquifer',
+      'air_emissions_noise',
+      'residential_ratepayer_tariff',
+      'grid_capacity_moratorium',
+      'co_location_interconnection',
+      'sovereign_permitting_fast_track',
+      'sovereign_compute_subsidy',
+      'energy_supply_ppa',
+      'not_applicable'
+    ])
+    .nullable()
+    .default(null),
+  evidence_tier: EvidenceTierSchema.nullable().default(null),
   summary: z.string().min(1),
   linked_facility_ids: z.array(SlugIdSchema).default([]),
   source_id: SlugIdSchema

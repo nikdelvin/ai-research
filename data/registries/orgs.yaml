@@ -1670,3 +1670,84 @@
   founded_year: 2017
   official_urls:
     - "https://covariant.ai"
+
+- id: constellation-energy
+  name: "Constellation Energy Corporation"
+  org_type: industrial_supplier
+  country_iso2: US
+  sec_cik: "0001868275"
+  founded_year: 2022
+  official_urls:
+    - "https://www.constellationenergy.com"
+
+- id: talen-energy
+  name: "Talen Energy Corporation"
+  org_type: industrial_supplier
+  country_iso2: US
+  sec_cik: "0001622536"
+  founded_year: 2015
+  official_urls:
+    - "https://www.talenenergy.com"
+
+- id: entergy
+  name: "Entergy Corporation"
+  org_type: industrial_supplier
+  country_iso2: US
+  sec_cik: "0000065984"
+  founded_year: 1913
+  official_urls:
+    - "https://www.entergy.com"
+
+- id: vistra
+  name: "Vistra Corp."
+  org_type: industrial_supplier
+  country_iso2: US
+  sec_cik: "0001692819"
+  founded_year: 2016
+  official_urls:
+    - "https://www.vistracorp.com"
+
+- id: aep
+  name: "American Electric Power Company, Inc."
+  org_type: industrial_supplier
+  country_iso2: US
+  sec_cik: "0000004904"
+  founded_year: 1906
+  official_urls:
+    - "https://www.aep.com"
+
+- id: kairos-power
+  name: "Kairos Power LLC"
+  org_type: industrial_supplier
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2016
+  official_urls:
+    - "https://kairospower.com"
+
+- id: x-energy
+  name: "X-energy Reactor Company, LLC"
+  org_type: industrial_supplier
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2009
+  official_urls:
+    - "https://x-energy.com"
+
+- id: oklo
+  name: "Oklo Inc."
+  org_type: industrial_supplier
+  country_iso2: US
+  sec_cik: "0001849056"
+  founded_year: 2013
+  official_urls:
+    - "https://oklo.com"
+
+- id: humain
+  name: "HUMAIN (Saudi Public Investment Fund)"
+  org_type: sovereign
+  country_iso2: SA
+  sec_cik: null
+  founded_year: 2025
+  official_urls:
+    - "https://www.humain.com"

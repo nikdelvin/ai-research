@@ -1235,7 +1235,14 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     }
   }
 
-  // Pass 4p: Policy, copyright litigation & geopolitical/export-control ledger
+  // Pass 4p: Policy, copyright litigation, geopolitical/export-control & P4.19 grid/land/zoning/PPA/sovereign ledger
+  const P419_CATEGORIES = new Set([
+    'zoning_moratorium',
+    'grid_tariff_ruling',
+    'community_opposition',
+    'energy_ppa_deal',
+    'sovereign_subsidy'
+  ])
   const seenPolicyTuples = new Map<string, string>()
   for (const row of parsed.policy_social_events) {
     const evId = String(row.event_id ?? '?')
@@ -1247,9 +1254,15 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     const contentModality = typeof row.content_modality === 'string' ? row.content_modality : null
     const bilateralTheater = typeof row.bilateral_theater === 'string' ? row.bilateral_theater : null
     const hazardClass = typeof row.hazard_class === 'string' ? row.hazard_class : null
+    const frictionDomain = typeof row.friction_domain === 'string' ? row.friction_domain : null
+    const powerSourceType = typeof row.power_source_type === 'string' ? row.power_source_type : null
+    const capacityMw = typeof row.capacity_mw === 'number' ? row.capacity_mw : null
+    const monetaryImpact = typeof row.monetary_impact_usd_m === 'number' ? row.monetary_impact_usd_m : null
+    const evidenceTier = typeof row.evidence_tier === 'string' ? row.evidence_tier : null
     const linkedOrgs = Array.isArray(row.linked_org_ids) ? row.linked_org_ids : []
     const targetCountries = Array.isArray(row.target_country_iso2s) ? row.target_country_iso2s : []
     const linkedChokepoints = Array.isArray(row.linked_chokepoint_ids) ? row.linked_chokepoint_ids : []
+    const linkedFacilities = Array.isArray(row.linked_facility_ids) ? row.linked_facility_ids : []
 
     for (const orgId of linkedOrgs) {
       if (typeof orgId !== 'string' || !pkIndex.orgs.has(orgId)) {
@@ -1289,6 +1302,21 @@ export const validateDataset = (rootDir: string): ValidationReport => {
         })
       } else {
         seenChokepoints.add(cpId)
+      }
+    }
+
+    const seenFacilities = new Set<string>()
+    for (const facId of linkedFacilities) {
+      if (typeof facId !== 'string') continue
+      if (seenFacilities.has(facId)) {
+        errors.push({
+          pass: 'policy',
+          table: 'policy_social_events',
+          location: loc,
+          message: `duplicate linked_facility_ids entry "${facId}"`
+        })
+      } else {
+        seenFacilities.add(facId)
       }
     }
 
@@ -1398,6 +1426,113 @@ export const validateDataset = (rootDir: string): ValidationReport => {
           message:
             'antitrust_merger_ruling events must set content_modality to "infrastructure_non_ip" or null (protecting v_copyright_litigation_timeline)'
         })
+      }
+    }
+
+    if (P419_CATEGORIES.has(category)) {
+      if (contentModality !== null && contentModality !== 'infrastructure_non_ip') {
+        errors.push({
+          pass: 'policy',
+          table: 'policy_social_events',
+          location: loc,
+          message: `${category} events must set content_modality to "infrastructure_non_ip" or null (protecting v_copyright_litigation_timeline)`
+        })
+      }
+      if (bilateralTheater !== null) {
+        errors.push({
+          pass: 'policy',
+          table: 'policy_social_events',
+          location: loc,
+          message: `${category} events must set bilateral_theater to null`
+        })
+      }
+      if (hazardClass !== null) {
+        errors.push({
+          pass: 'policy',
+          table: 'policy_social_events',
+          location: loc,
+          message: `${category} events must set hazard_class to null`
+        })
+      }
+      if (frictionDomain === null || frictionDomain === 'not_applicable') {
+        errors.push({
+          pass: 'policy',
+          table: 'policy_social_events',
+          location: loc,
+          message: `${category} events require non-null friction_domain (not "not_applicable")`
+        })
+      }
+      if (evidenceTier === null) {
+        errors.push({
+          pass: 'policy',
+          table: 'policy_social_events',
+          location: loc,
+          message: `${category} events require non-null evidence_tier`
+        })
+      }
+      if (
+        (category === 'zoning_moratorium' || category === 'grid_tariff_ruling') &&
+        (docket === null || posture === null)
+      ) {
+        errors.push({
+          pass: 'policy',
+          table: 'policy_social_events',
+          location: loc,
+          message: `${category} events require non-null docket_or_statute_id and legal_posture`
+        })
+      }
+      if (category === 'energy_ppa_deal') {
+        if (powerSourceType === null || powerSourceType === 'not_applicable') {
+          errors.push({
+            pass: 'policy',
+            table: 'policy_social_events',
+            location: loc,
+            message: 'energy_ppa_deal events require non-null power_source_type (not "not_applicable")'
+          })
+        }
+        if (capacityMw === null || capacityMw <= 0) {
+          errors.push({
+            pass: 'policy',
+            table: 'policy_social_events',
+            location: loc,
+            message: 'energy_ppa_deal events require capacity_mw > 0'
+          })
+        }
+        if (linkedOrgs.length < 2) {
+          errors.push({
+            pass: 'policy',
+            table: 'policy_social_events',
+            location: loc,
+            message: 'energy_ppa_deal events require at least 2 linked_org_ids entries (buyer and energy supplier)'
+          })
+        }
+      }
+      if (category === 'sovereign_subsidy') {
+        if (posture === null) {
+          errors.push({
+            pass: 'policy',
+            table: 'policy_social_events',
+            location: loc,
+            message: 'sovereign_subsidy events require non-null legal_posture'
+          })
+        }
+        if (frictionDomain !== 'sovereign_permitting_fast_track' && frictionDomain !== 'sovereign_compute_subsidy') {
+          errors.push({
+            pass: 'policy',
+            table: 'policy_social_events',
+            location: loc,
+            message:
+              'sovereign_subsidy events require friction_domain "sovereign_permitting_fast_track" or "sovereign_compute_subsidy"'
+          })
+        }
+        if (frictionDomain === 'sovereign_compute_subsidy' && monetaryImpact === null && capacityMw === null) {
+          errors.push({
+            pass: 'policy',
+            table: 'policy_social_events',
+            location: loc,
+            message: 'sovereign_compute_subsidy events require non-null monetary_impact_usd_m or capacity_mw'
+          })
+        }
       }
     }
 
