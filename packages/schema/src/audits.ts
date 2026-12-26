@@ -45,6 +45,17 @@ export const RegimeHypothesisSchema = z.object({
   falsifying_signals_by_year: RegimeHorizonSignalsSchema
 })
 
+export const ClaimAuditDimensionSchema = z.enum([
+  'delta_hype_benchmark',
+  'selective_reporting_file_drawer',
+  'scaffold_or_ttc_inflation',
+  'contamination_or_holdout_drop',
+  'timeline_forecast_accuracy',
+  'economic_or_deployment_claim',
+  'safety_rsp_commitment',
+  'training_data_disclosure'
+])
+
 export const ClaimAuditRecordSchema = z.object({
   claim_id: SlugIdSchema,
   issuer_org_id: SlugIdSchema,
@@ -65,7 +76,15 @@ export const ClaimAuditRecordSchema = z.object({
     'pending'
   ]),
   methodology_caveats: z.array(z.string().min(1)).default([]),
-  source_id: SlugIdSchema
+  source_id: SlugIdSchema,
+  audit_dimension: ClaimAuditDimensionSchema.nullable().default(null),
+  metric_unit: z.string().min(1).nullable().default(null),
+  linked_model_id: NamespacedIdSchema.nullable().default(null),
+  linked_benchmark_id: NamespacedIdSchema.nullable().default(null),
+  independent_source_id: SlugIdSchema.nullable().default(null),
+  evidence_tier: EvidenceTierSchema.nullable().default(null),
+  resolution_evaluated_at: IsoDateSchema.nullable().default(null),
+  counter_evidence_summary: z.string().min(10).nullable().default(null)
 })
 
 export const ForecastEntrySchema = z.object({
@@ -148,7 +167,9 @@ export const SecurityThreatAuditSchema = z
 
 export type ProgressBlocker = z.infer<typeof ProgressBlockerSchema>
 export type RegimeHypothesis = z.infer<typeof RegimeHypothesisSchema>
+export type ClaimAuditDimension = z.infer<typeof ClaimAuditDimensionSchema>
 export type ClaimAuditRecord = z.infer<typeof ClaimAuditRecordSchema>
+export type ClaimAuditRecordInput = z.input<typeof ClaimAuditRecordSchema>
 export type ForecastEntry = z.infer<typeof ForecastEntrySchema>
 export type PrismaScreeningLog = z.infer<typeof PrismaScreeningLogSchema>
 export type SecurityThreatAudit = z.infer<typeof SecurityThreatAuditSchema>

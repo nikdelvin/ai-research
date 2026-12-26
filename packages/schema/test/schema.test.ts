@@ -3,6 +3,9 @@ import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import {
+  ClaimAuditDimensionSchema,
+  type ClaimAuditRecordInput,
+  ClaimAuditRecordSchema,
   CommonCrawlCrawlStatSchema,
   CorporateFinancialSnapshotSchema,
   CrossRingMechanismSchema,
@@ -2518,6 +2521,95 @@ describe('@ai-research/schema governance and policy invariants', () => {
     expect(rctSpec?.searchFields?.body).toContain('novelty_tier')
     expect(rctSpec?.searchFields?.body).toContain('outcome_metric')
     expect(rctSpec?.searchFields?.body).toContain('tool_or_model_evaluated')
+    expect(DATASET_MANIFEST.length).toBe(55)
+  })
+
+  test('ClaimAuditRecordSchema supports additive P4.25 fields, legacy 13-field rows, FKs, FTS5, and strict enum/counter-evidence checks', () => {
+    const legacy = ClaimAuditRecordSchema.parse({
+      claim_id: 'claim-tesla-optimus-20k-week',
+      issuer_org_id: 'tesla',
+      issuer_role: 'OEM Leadership / Optimus Production Target',
+      published_at: '2026-12-24',
+      claim_type: 'timeline_forecast',
+      claim_summary: 'Tesla targets scaling Optimus humanoid robot manufacturing to 20,000 units per week.',
+      target_date: '2028-12-31',
+      self_reported_value: 1040000,
+      independent_value: 38000,
+      hype_delta: null,
+      verification_status: 'pending',
+      methodology_caveats: ['Compares annualized target against global shipments.'],
+      source_id: 'src-tesla-optimus-20k-week-2026'
+    })
+    expect(legacy.audit_dimension).toBeNull()
+    expect(legacy.metric_unit).toBeNull()
+    expect(legacy.linked_model_id).toBeNull()
+    expect(legacy.linked_benchmark_id).toBeNull()
+    expect(legacy.independent_source_id).toBeNull()
+    expect(legacy.evidence_tier).toBeNull()
+    expect(legacy.resolution_evaluated_at).toBeNull()
+    expect(legacy.counter_evidence_summary).toBeNull()
+
+    const statuses = [
+      'verified',
+      'partially_verified',
+      'inflated_or_cherrypicked',
+      'unverifiable',
+      'falsified',
+      'pending'
+    ] as const
+    for (const status of statuses) {
+      const fullInput: ClaimAuditRecordInput = {
+        claim_id: `claim-test-${status.replaceAll('_', '-')}`,
+        issuer_org_id: 'openai',
+        issuer_role: 'Frontier Lab System Card',
+        published_at: '2025-04-16',
+        claim_type: 'benchmark',
+        claim_summary: `Full 21-field claim audit parsing test for status ${status}.`,
+        target_date: status === 'pending' ? '2028-01-01' : null,
+        self_reported_value: 60.0,
+        independent_value: 50.0,
+        hype_delta: 10.0,
+        verification_status: status,
+        methodology_caveats: ['Version-matched evaluation caveat for unit test.'],
+        source_id: 'src-system-card-openai-o3-2025',
+        audit_dimension: 'delta_hype_benchmark',
+        metric_unit: 'pct_pp',
+        linked_model_id: 'openai/o3',
+        linked_benchmark_id: 'bench/arc-agi-1',
+        independent_source_id: 'src-arc-prize-v1-2026-12-21',
+        evidence_tier: 'E1_DISCLOSED_EXACT',
+        resolution_evaluated_at: '2026-12-21',
+        counter_evidence_summary: 'Legitimate scaffold and test-time compute variation can explain part of the spread.'
+      }
+      const parsedFull = ClaimAuditRecordSchema.parse(fullInput)
+      expect(parsedFull.audit_dimension).toBe('delta_hype_benchmark')
+      expect(parsedFull.evidence_tier).toBe('E1_DISCLOSED_EXACT')
+    }
+
+    expect(ClaimAuditDimensionSchema.safeParse('partisan_spin').success).toBe(false)
+    const shortCounter = ClaimAuditRecordSchema.safeParse({
+      claim_id: 'claim-bad-counter',
+      issuer_org_id: 'openai',
+      issuer_role: 'Lab Blog',
+      published_at: '2025-01-01',
+      claim_type: 'benchmark',
+      claim_summary: 'Test claim with too-short counter evidence string.',
+      verification_status: 'verified',
+      source_id: 'src-system-card-openai-o3-2025',
+      counter_evidence_summary: 'Too short'
+    })
+    expect(shortCounter.success).toBe(false)
+
+    const spec = DATASET_MANIFEST.find((m) => m.table === 'claim_audits')
+    expect(
+      spec?.fks.some((fk) => fk.field === 'linked_benchmark_id' && fk.targetTable === 'benchmarks' && fk.nullable)
+    ).toBe(true)
+    expect(
+      spec?.fks.some((fk) => fk.field === 'independent_source_id' && fk.targetTable === 'sources' && fk.nullable)
+    ).toBe(true)
+    expect(spec?.searchFields?.title).toBe('claim_summary')
+    expect(spec?.searchFields?.body).toContain('audit_dimension')
+    expect(spec?.searchFields?.body).toContain('counter_evidence_summary')
     expect(DATASET_MANIFEST.length).toBe(55)
   })
 

@@ -128,7 +128,22 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(existsSync(dbResult.dbPath)).toBe(true)
       expect(existsSync(dbResult.croissantPath)).toBe(true)
       expect(dbResult.ftsIndexedRows).toBeGreaterThanOrEqual(200)
-      expect(dbResult.viewsWritten.length).toBe(46)
+      expect(dbResult.viewsWritten.length).toBe(47)
+      expect(existsSync(join(tmpDist, 'views', 'v_claim_audits.json'))).toBe(true)
+      const claimRows = JSON.parse(readFileSync(join(tmpDist, 'views', 'v_claim_audits.json'), 'utf-8')) as {
+        claim_id: string
+        issuer_org_id: string
+        audit_dimension: string | null
+        evidence_tier: string | null
+        is_resolved: number
+      }[]
+      expect(claimRows.length).toBeGreaterThanOrEqual(36)
+      for (const lab of ['openai', 'anthropic', 'google-deepmind', 'meta-ai', 'xai']) {
+        expect(claimRows.filter((r) => r.issuer_org_id === lab).length).toBeGreaterThanOrEqual(6)
+      }
+      const teslaClaim = claimRows.find((r) => r.claim_id === 'claim-tesla-optimus-20k-week')
+      expect(teslaClaim?.audit_dimension).toBe('timeline_forecast_accuracy')
+      expect(teslaClaim?.evidence_tier).toBe('E2_DISCLOSED_QUALITATIVE')
       expect(existsSync(join(tmpDist, 'views', 'v_geopolitical_export_controls.json'))).toBe(true)
       expect(existsSync(join(tmpDist, 'views', 'v_supply_chain_disasters.json'))).toBe(true)
       expect(existsSync(join(tmpDist, 'views', 'v_spof_blast_radius.json'))).toBe(true)
@@ -4429,6 +4444,122 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
         rep.errors.some(
           (e) => e.location.includes('study-test-missing-meta-and-old') && e.message.includes('2017-01-01')
         )
+      ).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  })
+
+  test('Pass 4ad enforces claim_audits model existence, hype_delta parity, resolved grounding/chronology, non-legacy completeness, epoch floor, and pending anchor', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-pass4ad-p425-'))
+    try {
+      copyRepoToTmp(tmp)
+      const claimPath = join(tmp, 'data', 'audits', 'claim-audits.jsonl')
+      const orig = readFileSync(claimPath, 'utf-8').trimEnd()
+      const base = {
+        issuer_org_id: 'openai',
+        issuer_role: 'Frontier Lab System Card',
+        published_at: '2025-04-16',
+        claim_type: 'benchmark',
+        claim_summary: 'Synthetic negative validator test claim for Pass 4ad coverage.',
+        target_date: null,
+        self_reported_value: null,
+        independent_value: null,
+        hype_delta: null,
+        verification_status: 'verified',
+        methodology_caveats: ['Synthetic negative test caveat.'],
+        source_id: 'src-system-card-openai-o3-2025',
+        audit_dimension: 'delta_hype_benchmark',
+        metric_unit: 'pct_pp',
+        linked_model_id: null,
+        linked_benchmark_id: null,
+        independent_source_id: 'src-arc-prize-v1-2026-12-21',
+        evidence_tier: 'E1_DISCLOSED_EXACT',
+        resolution_evaluated_at: '2026-12-21',
+        counter_evidence_summary: 'Steelmanned counter-evidence note for synthetic negative validator test.'
+      }
+      const badRows = [
+        {
+          ...base,
+          claim_id: 'claim-test-dangling-model',
+          linked_model_id: 'openai/nonexistent-ghost-999'
+        },
+        {
+          ...base,
+          claim_id: 'claim-test-delta-mismatch',
+          self_reported_value: 60.0,
+          independent_value: 45.0,
+          hype_delta: 20.0
+        },
+        {
+          ...base,
+          claim_id: 'claim-test-resolved-bad-grounding',
+          independent_source_id: null,
+          resolution_evaluated_at: '2025-01-01',
+          methodology_caveats: []
+        },
+        {
+          ...base,
+          claim_id: 'claim-test-missing-nonlegacy-meta',
+          audit_dimension: null,
+          counter_evidence_summary: null
+        },
+        {
+          ...base,
+          claim_id: 'claim-test-pre-2017',
+          published_at: '2016-12-31'
+        },
+        {
+          ...base,
+          claim_id: 'claim-test-unanchored-pending',
+          verification_status: 'pending',
+          target_date: null,
+          methodology_caveats: []
+        }
+      ]
+      writeFileSync(claimPath, `${orig}\n${badRows.map((r) => JSON.stringify(r)).join('\n')}\n`)
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(
+        rep.errors.some(
+          (e) => e.location.includes('claim-test-dangling-model') && e.message.includes('linked_model_id')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some((e) => e.location.includes('claim-test-delta-mismatch') && e.message.includes('hype_delta'))
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) => e.location.includes('claim-test-resolved-bad-grounding') && e.message.includes('independent_source_id')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.location.includes('claim-test-resolved-bad-grounding') && e.message.includes('resolution_evaluated_at')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) => e.location.includes('claim-test-resolved-bad-grounding') && e.message.includes('methodology_caveats')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) => e.location.includes('claim-test-missing-nonlegacy-meta') && e.message.includes('audit_dimension')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.location.includes('claim-test-missing-nonlegacy-meta') && e.message.includes('counter_evidence_summary')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some((e) => e.location.includes('claim-test-pre-2017') && e.message.includes('2017-01-01'))
+      ).toBe(true)
+      expect(
+        rep.errors.some((e) => e.location.includes('claim-test-unanchored-pending') && e.message.includes('pending'))
       ).toBe(true)
     } finally {
       rmSync(tmp, { recursive: true, force: true })

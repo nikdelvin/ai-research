@@ -451,7 +451,11 @@
     GOOGL/AMZN/META/ORCL ($0 buybacks at GOOGL/META/ORCL; >$81B new equity via GOOGL $61.9B + ORCL $19.9B ATM) vs.
     NVDA 9M-FY27 $61.166B buybacks (10.12x SBC); dual-class voting wedges reach 60.8% (Zuckerberg, 4.51x econ),
     52.7% (Page+Brin), and 72.32% (CoreWeave founders), while Ellison pledges 413M ORCL shares (38.2% stake) and
-    founders Huang (98.64%), Zuckerberg (98.18%), and Bezos (90.38%) retain >90% post-Form-4 under 100% Rule 10b5-1
+    founders Huang (98.64%), Zuckerberg (98.18%), and Bezos (90.38%) retain >90% post-Form-4 under 100% Rule 10b5-1;
+    P4.25 claim audit (v_claim_audits: 39 claims, bun run audit-claims) confirms converging safety-policy softening
+    amid race pressure — Anthropic RSP v3.0 (Feb 2026) dropped unilateral hard-pause triggers for a Roadmap/Risk Report,
+    xAI published its RMF PDF 6 weeks post-Grok 4 launch (39.7%-39.9% HarmBench vs 98.0%-98.4% Claude 4/o3), and
+    pretraining E1 disclosures vanished across closed frontier labs outside E3 litigation (Bartz/Reddit/Kadrey/NYT)
   linked_blocker_ids:
     - blk/capex-depreciation-patience
     - blk/liability-insurability-trust
@@ -486,3 +490,11 @@
     - src-amzn-def14a-2026
     - src-orcl-def14a-2026
     - src-crwv-def14a-2026
+    - src-anthropic-rsp-v3-announcement-2026
+    - src-openai-preparedness-framework-v2-pdf
+    - src-deepmind-fsf-2-0-2025
+    - src-meta-frontier-ai-framework-2025
+    - src-xai-rmf-pdf-2025
+    - src-metr-common-elements-meta-2025
+    - src-epoch-frontiermath-openai-funding-2025
+    - src-simonwillison-llama4-lmarena-2025

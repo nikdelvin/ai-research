@@ -40,19 +40,31 @@
   order: 3
   name: "The Verification Gap (RLVR Boundary)"
   ring: "1"
-  mechanism: "Reinforcement learning with verifiable rewards (RLVR) drives rapid progress where compilers, proof checkers, or CTF sandboxes exist, but lacks objective reward signals in open-ended research, management, medicine, and law—exposing non-verifiable synthetic data to model collapse."
+  mechanism: "Reinforcement learning with verifiable rewards (RLVR) drives rapid progress where compilers, proof checkers, or CTF sandboxes exist, but lacks objective reward signals in open-ended research, management, medicine, and law—exposing non-verifiable synthetic data to model collapse. P4.25 (v_claim_audits: 39 claims, bun run audit-claims) compounds this with measurement opacity: 86.8% (125/144) of exact-version eval Δ_hype pairs stem from third-party leaderboard scaffolds, exact-version ARC-AGI-2 TTC cost spreads reach 11.16x-498.36x ($0.06-$38.99/task), 4/5 frontier labs show positive File-Drawer percentile asymmetry (+3.78pp to +19.19pp vs -4.90pp Google DeepMind), and matched-model holdout drops span -12.14pp to -55.37pp."
   affected_field_ids:
     - field/business-management
     - field/law-governance
     - field/social-sciences
     - field/medicine
     - field/arts-humanities
+  source_ids:
+    - src-arc-prize-v2-2026-12-21
+    - src-epoch-benchmark-data-2026-12-24
+    - src-epoch-frontiermath-openai-funding-2025
+    - src-tbench-1-0-2026-12-24
+    - src-tbench-2-0-2026-12-24
+    - src-osworld-verified-2026-12-24
+    - src-swebench-leaderboards-2026-12-24
+    - src-simonwillison-llama4-lmarena-2025
+    - src-cfr-amodei-march-2025-transcript
   tracking_indicators:
     - "Capability divergence between verifiable (SWE/Math/Cyber) vs. non-verifiable benchmarks"
     - "Reward-hacking and sycophancy rates on judge-scored open-ended tasks"
+    - "Exact-version File-Drawer percentile asymmetry (-4.90pp to +19.19pp baseline) & ARC-AGI-2 TTC cost multipliers (5.92x-498.36x)"
+    - "Third-party scaffold share of exact-version Δ_hype pairs (125/144 = 86.8% baseline) & Epoch MCQ scale-mismatch quarantine (50 pairs)"
   current_severity_1_5: 5
-  bull_falsification_trigger: "Process reward models or world-model verifiers sustain multi-generation RL improvement in non-verifiable legal, strategic, and open scientific domains without reward hacking."
-  bear_confirmation_trigger: "Capability gains remain overwhelmingly concentrated in formally verifiable domains while open-ended judgment tasks stall or regress via Goodharting."
+  bull_falsification_trigger: "Process reward models or world-model verifiers sustain multi-generation RL improvement in non-verifiable legal, strategic, and open scientific domains without reward hacking, while >=80% of frontier launch cards co-report cost-normalized third-party evals."
+  bear_confirmation_trigger: "Capability gains remain overwhelmingly concentrated in formally verifiable domains while open-ended judgment tasks stall or regress via Goodharting and launch reporting omits >20x TTC cost spreads."
 
 - id: blk/compounding-step-decay
   order: 4

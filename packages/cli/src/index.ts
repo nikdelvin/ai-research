@@ -18,6 +18,7 @@ import {
 import { DATASET_MANIFEST } from '@ai-research/schema'
 import { analyzeAutomationDemand } from './automation-demand.ts'
 import { analyzeHistoricalBubbles } from './bubble-cliometrics.ts'
+import { auditClaims } from './claim-auditor.ts'
 import { buildDatabase } from './db-builder.ts'
 import { analyzeEcologicalValidity } from './ecological-validity.ts'
 import { analyzeMacroDebt } from './macro-debt-analysis.ts'
@@ -84,6 +85,7 @@ Usage:
   bun run analyze:bubbles [--json]                              Run Ring 2 P4.22 historical tech-bubble cliometrics (1840-2026)
   bun run analyze:demand [--json]                               Run Ring 2 P4.23 automation-demand paradox & 3 equilibria suite
   bun run analyze:rcts [--json]                                 Run Ring 4 P4.24 ecological validity RCT & scientific discovery matrix
+  bun run audit-claims [--json]                                 Run Ring 4 P4.25 5-lab claim audit, Δ_hype, File-Drawer & TTC inflation suite
   bun run inventory:models [--json] [--write] [--html <path>]   Generate 5-state epistemic 1,199-model coverage inventory & gap audit
   bun run inventory:ring1b [--json] [--write] [--html <path>]   Generate 5-domain Ring 1B epistemic coverage inventory & HTML explorer
   bun run runner:status [--json]                                Show Autonomous Phase Runner (Phases 4-8) state & remaining steps
@@ -869,6 +871,91 @@ const main = async (): Promise<void> => {
         human: b.humanBaseline ?? 'n/a',
         obs: b.evalObsCount,
         pillar: b.pairedEcologicalPillar
+      }))
+    )
+    return
+  }
+
+  if (command === 'audit-claims') {
+    const jsonFlag = args.includes('--json')
+    const report = auditClaims(dbPath)
+    if (jsonFlag) {
+      console.log(JSON.stringify(report, null, 2))
+      return
+    }
+    const s = report.ledgerSummary
+    const dh = report.exactVersionDeltaHype
+    console.log('=== Ring 4 P4.25 Frontier-Lab Claim Audit & Anti-Hype Ledger ===')
+    console.log(`POLICY: ${s.antiPoolingPolicy}`)
+    console.log(
+      `Claims: ${s.totalClaims} total (${s.resolvedClaims} resolved / ${s.pendingOrUnverifiableClaims} pending-or-unverifiable) | Primary sources: ${s.shaVerifiedPrimarySources} SHA-verified + ${s.nullShaPrimarySources} null-SHA`
+    )
+    console.table(
+      Object.entries(s.frontierLabCoverage).map(([org, c]) => ({
+        org_id: org,
+        total: c.total,
+        resolved: c.resolved,
+        verified: c.verified,
+        partial: c.partiallyVerified,
+        inflated: c.inflatedOrCherrypicked,
+        falsified: c.falsified,
+        unver: c.unverifiable,
+        pending: c.pending
+      }))
+    )
+    console.log(
+      `--- Exact-Version Δ_hype (valid=${dh.validMatchedPairCount}, quarantined_epoch_mcq=${dh.scaleMismatchQuarantinedCount}, cross_version_unmatched=${dh.crossVersionUnmatchedCount}) ---`
+    )
+    console.table(
+      dh.byOrgSummary.slice(0, 10).map((o) => ({
+        org_id: o.orgId,
+        pairs: o.pairCount,
+        median_pp: o.medianDeltaMaxPp ?? 'n/a',
+        min_pp: o.minDeltaMaxPp ?? 'n/a',
+        max_pp: o.maxDeltaMaxPp ?? 'n/a',
+        pos: o.positivePairCount,
+        neg: o.negativePairCount
+      }))
+    )
+    console.log('--- Cohort-Controlled File-Drawer Bias Index (2024+ models, >= 5 ind benchmarks) ---')
+    console.table(
+      report.fileDrawerBias.frontierLabs.map((f) => ({
+        org_id: f.orgId,
+        cohort: f.cohortModels,
+        with_sr: f.modelsWithAnySelfReport,
+        sr_cov_pct: f.modelSelfReportCoveragePct ?? 'n/a',
+        ind_benches: f.totalIndependentBenchmarks,
+        sr_benches: f.totalSelfReportedBenchmarksOnCohort,
+        pct_sr: f.meanIndPercentileOnSelfReported ?? 'n/a',
+        pct_omit: f.meanIndPercentileOnOmitted ?? 'n/a',
+        asym_pp: f.percentileAsymmetryPp ?? 'n/a'
+      }))
+    )
+    console.log(
+      `--- Exact-Version Scaffold & TTC Cost Inflation (pairs>=8pp=${report.scaffoldAndTtcInflation.pairCount}, with_cost_mult=${report.scaffoldAndTtcInflation.pairsWithCostMultiplierCount}) ---`
+    )
+    console.table(
+      report.scaffoldAndTtcInflation.topByCostMultiplier.slice(0, 10).map((r) => ({
+        model: r.modelId,
+        bench: `${r.benchmarkId}@${r.benchmarkVersion}`,
+        min: r.minScore,
+        max: r.maxScore,
+        spread_pp: r.scoreSpreadPp,
+        min_usd: r.minCostUsd ?? 'n/a',
+        max_usd: r.maxCostUsd ?? 'n/a',
+        mult_x: r.costMultiplierX ?? 'n/a'
+      }))
+    )
+    console.log('--- Matched-Model Holdout & Contamination Drops ---')
+    console.table(
+      report.holdoutAndContaminationDrops.map((h) => ({
+        transition: h.label,
+        n: h.matchedModelCount,
+        mean_pp: h.meanDeltaPp ?? 'n/a',
+        median_pp: h.medianDeltaPp ?? 'n/a',
+        worst_pp: h.worstDropPp ?? 'n/a',
+        worst_model: h.worstDropModelId ?? 'n/a',
+        kind: h.interpretation
       }))
     )
     return

@@ -2933,6 +2933,65 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
       JOIN sources s ON s.source_id = r.source_id
       ORDER BY domain_pillar ASC, r.published_at DESC, r.study_id ASC
     `
+  },
+  {
+    name: 'v_claim_audits',
+    sql: `
+      CREATE VIEW v_claim_audits AS
+      SELECT
+        c.claim_id,
+        c.issuer_org_id,
+        o.name AS issuer_org_name,
+        c.issuer_role,
+        c.published_at,
+        c.claim_type,
+        COALESCE(
+          c.audit_dimension,
+          CASE WHEN c.claim_id = 'claim-tesla-optimus-20k-week' THEN 'timeline_forecast_accuracy' ELSE NULL END
+        ) AS audit_dimension,
+        c.claim_summary,
+        c.target_date,
+        c.self_reported_value,
+        c.independent_value,
+        c.hype_delta,
+        COALESCE(
+          c.metric_unit,
+          CASE WHEN c.claim_id = 'claim-tesla-optimus-20k-week' THEN 'units_per_year' ELSE NULL END
+        ) AS metric_unit,
+        CASE
+          WHEN c.self_reported_value IS NOT NULL AND c.independent_value IS NOT NULL AND c.independent_value != 0
+          THEN ROUND(c.self_reported_value / c.independent_value, 4)
+          ELSE NULL
+        END AS computed_ratio_self_to_ind,
+        c.verification_status,
+        CASE
+          WHEN c.verification_status IN ('verified', 'partially_verified', 'inflated_or_cherrypicked', 'falsified')
+          THEN 1
+          ELSE 0
+        END AS is_resolved,
+        COALESCE(
+          c.evidence_tier,
+          CASE WHEN c.claim_id = 'claim-tesla-optimus-20k-week' THEN 'E2_DISCLOSED_QUALITATIVE' ELSE NULL END
+        ) AS evidence_tier,
+        c.resolution_evaluated_at,
+        c.linked_model_id,
+        c.linked_benchmark_id,
+        b.name AS benchmark_name,
+        c.source_id,
+        ps.canonical_url AS primary_source_url,
+        ps.content_sha256 AS primary_source_sha256,
+        c.independent_source_id,
+        isrc.canonical_url AS independent_source_url,
+        isrc.content_sha256 AS independent_source_sha256,
+        c.methodology_caveats,
+        c.counter_evidence_summary
+      FROM claim_audits c
+      JOIN orgs o ON o.id = c.issuer_org_id
+      JOIN sources ps ON ps.source_id = c.source_id
+      LEFT JOIN sources isrc ON isrc.source_id = c.independent_source_id
+      LEFT JOIN benchmarks b ON b.id = c.linked_benchmark_id
+      ORDER BY c.issuer_org_id ASC, c.published_at DESC, c.claim_id ASC
+    `
   }
 ]
 

@@ -3758,6 +3758,116 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     }
   }
 
+  // Pass 4ad: Lab-claim & anti-hype audit ledger invariants (model existence across models ∪ models_tier2,
+  // hype_delta arithmetic parity, resolved-claim grounding/chronology, non-legacy completeness, Transformer epoch
+  // floor, pending anchor guard — preserving untouched legacy claim-tesla-optimus-20k-week)
+  const resolvedClaimStatuses = new Set(['verified', 'partially_verified', 'inflated_or_cherrypicked', 'falsified'])
+  for (let i = 0; i < parsed.claim_audits.length; i += 1) {
+    const row = parsed.claim_audits[i]
+    if (!row) continue
+    const claimId = String(row.claim_id ?? i)
+    const loc = `${loaded.claim_audits.filePath}#${claimId}`
+    const isLegacyTesla = claimId === 'claim-tesla-optimus-20k-week'
+    const publishedAt = typeof row.published_at === 'string' ? row.published_at : ''
+    const targetDate = typeof row.target_date === 'string' ? row.target_date : null
+    const selfVal = typeof row.self_reported_value === 'number' ? row.self_reported_value : null
+    const indVal = typeof row.independent_value === 'number' ? row.independent_value : null
+    const hypeDelta = typeof row.hype_delta === 'number' ? row.hype_delta : null
+    const status = typeof row.verification_status === 'string' ? row.verification_status : ''
+    const caveats = Array.isArray(row.methodology_caveats) ? row.methodology_caveats : []
+    const auditDimension = typeof row.audit_dimension === 'string' ? row.audit_dimension : null
+    const metricUnit = typeof row.metric_unit === 'string' ? row.metric_unit : null
+    const linkedModelId = typeof row.linked_model_id === 'string' ? row.linked_model_id : null
+    const indSourceId = typeof row.independent_source_id === 'string' ? row.independent_source_id : null
+    const evidenceTier = typeof row.evidence_tier === 'string' ? row.evidence_tier : null
+    const resolutionAt = typeof row.resolution_evaluated_at === 'string' ? row.resolution_evaluated_at : null
+    const counterEvidence = typeof row.counter_evidence_summary === 'string' ? row.counter_evidence_summary : null
+
+    if (linkedModelId !== null && !allModelIds.has(linkedModelId)) {
+      errors.push({
+        pass: 'policy',
+        table: 'claim_audits',
+        location: loc,
+        message: `linked_model_id "${linkedModelId}" does not exist in models or models_tier2`
+      })
+    }
+
+    if (selfVal !== null && indVal !== null && hypeDelta !== null) {
+      const expected = selfVal - indVal
+      if (Math.abs(hypeDelta - expected) > 0.05) {
+        errors.push({
+          pass: 'policy',
+          table: 'claim_audits',
+          location: loc,
+          message: `hype_delta (${hypeDelta}) deviates from self_reported_value - independent_value (${expected.toFixed(4)}) by > 0.05`
+        })
+      }
+    }
+
+    if (resolvedClaimStatuses.has(status)) {
+      if (caveats.length === 0) {
+        errors.push({
+          pass: 'policy',
+          table: 'claim_audits',
+          location: loc,
+          message: `resolved claim (${status}) requires methodology_caveats.length >= 1`
+        })
+      }
+      if (!isLegacyTesla) {
+        if (indSourceId === null) {
+          errors.push({
+            pass: 'policy',
+            table: 'claim_audits',
+            location: loc,
+            message: `resolved non-legacy claim (${status}) requires non-null independent_source_id`
+          })
+        }
+        if (resolutionAt === null || resolutionAt < publishedAt) {
+          errors.push({
+            pass: 'policy',
+            table: 'claim_audits',
+            location: loc,
+            message: `resolved non-legacy claim (${status}) requires resolution_evaluated_at >= published_at (got ${String(resolutionAt)} vs ${publishedAt})`
+          })
+        }
+      }
+    }
+
+    if (!isLegacyTesla) {
+      const missing: string[] = []
+      if (auditDimension === null) missing.push('audit_dimension')
+      if (metricUnit === null) missing.push('metric_unit')
+      if (evidenceTier === null) missing.push('evidence_tier')
+      if (counterEvidence === null) missing.push('counter_evidence_summary')
+      if (missing.length > 0) {
+        errors.push({
+          pass: 'policy',
+          table: 'claim_audits',
+          location: loc,
+          message: `non-legacy claim_audits row requires non-null: ${missing.join(', ')}`
+        })
+      }
+    }
+
+    if (publishedAt < '2017-01-01') {
+      errors.push({
+        pass: 'policy',
+        table: 'claim_audits',
+        location: loc,
+        message: `published_at ("${publishedAt}") predates Transformer epoch floor 2017-01-01`
+      })
+    }
+
+    if (status === 'pending' && targetDate === null && caveats.length === 0) {
+      errors.push({
+        pass: 'policy',
+        table: 'claim_audits',
+        location: loc,
+        message: 'pending claim requires target_date !== null or methodology_caveats.length > 0'
+      })
+    }
+  }
+
   const totalRows = Object.values(counts).reduce((acc, n) => acc + n, 0)
 
   return {

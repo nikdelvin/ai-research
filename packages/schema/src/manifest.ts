@@ -849,8 +849,14 @@ export const DATASET_MANIFEST: readonly DatasetEntrySpec[] = [
     schema: ClaimAuditRecordSchema,
     fks: [
       { field: 'issuer_org_id', targetTable: 'orgs' },
-      { field: 'source_id', targetTable: 'sources' }
-    ]
+      { field: 'source_id', targetTable: 'sources' },
+      { field: 'linked_benchmark_id', targetTable: 'benchmarks', nullable: true },
+      { field: 'independent_source_id', targetTable: 'sources', nullable: true }
+    ],
+    searchFields: {
+      title: 'claim_summary',
+      body: ['issuer_org_id', 'claim_type', 'audit_dimension', 'verification_status', 'counter_evidence_summary']
+    }
   },
   {
     table: 'security_audits',
