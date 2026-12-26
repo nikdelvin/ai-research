@@ -676,13 +676,19 @@ export const DATASET_MANIFEST: readonly DatasetEntrySpec[] = [
     format: 'yaml',
     primaryKey: 'id',
     schema: SupplyChainChokepointSchema,
-    fks: [{ field: 'upstream_dependency_ids', targetTable: 'supply_chokepoints', isArray: true }],
+    fks: [
+      { field: 'upstream_dependency_ids', targetTable: 'supply_chokepoints', isArray: true },
+      { field: 'primary_source_ids', targetTable: 'sources', isArray: true }
+    ],
     searchFields: {
       title: 'name',
       body: [
         'category',
         'dominant_geography',
         'key_monopoly_companies',
+        'key_sites',
+        'annual_capacity_ceiling',
+        'sub_tier_dependencies',
         'natural_hazard_and_climate_risk',
         'engineering_defense_and_resilience',
         'notes'

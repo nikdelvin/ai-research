@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { CountryIso2Schema, CountryOrGlobalSchema, SlugIdSchema } from './common.ts'
+import { CountryIso2Schema, CountryOrGlobalSchema, IsoDateSchema, SlugIdSchema } from './common.ts'
 
 export const LongWaveCycleSchema = z.object({
   id: SlugIdSchema,
@@ -79,7 +79,16 @@ export const SupplyChainChokepointSchema = z.object({
   kinetic_or_embargo_risk_level: z.enum(['low', 'medium', 'high', 'critical']),
   natural_hazard_and_climate_risk: z.string().min(1),
   engineering_defense_and_resilience: z.string().min(1),
-  notes: z.string().min(1)
+  notes: z.string().min(1),
+  primary_source_ids: z.array(SlugIdSchema).default([]),
+  key_sites: z.array(z.string().min(1)).default([]),
+  annual_capacity_ceiling: z.string().min(1).nullable().default(null),
+  lead_time_years_low: z.number().nonnegative().nullable().default(null),
+  lead_time_years_high: z.number().nonnegative().nullable().default(null),
+  halt_months_low: z.number().nonnegative().nullable().default(null),
+  halt_months_high: z.number().nonnegative().nullable().default(null),
+  sub_tier_dependencies: z.array(z.string().min(1)).default([]),
+  last_audited_at: IsoDateSchema.nullable().default(null)
 })
 
 export const MetascienceTfpSeriesSchema = z.object({

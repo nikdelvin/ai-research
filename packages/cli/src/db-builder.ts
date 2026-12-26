@@ -1169,6 +1169,45 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
       GROUP BY period_quarter
       ORDER BY period_quarter ASC
     `
+  },
+  {
+    name: 'v_supply_chokepoints_dag',
+    sql: `
+      CREATE VIEW v_supply_chokepoints_dag AS
+      SELECT
+        sc.id,
+        sc.name,
+        sc.category,
+        sc.dominant_geography,
+        sc.country_iso2s,
+        sc.key_monopoly_companies,
+        sc.top_country_concentration_pct,
+        sc.kinetic_or_embargo_risk_level,
+        json_array_length(COALESCE(sc.upstream_dependency_ids, '[]')) AS upstream_count,
+        (
+          SELECT COUNT(*)
+          FROM supply_chokepoints child
+          WHERE EXISTS (
+            SELECT 1
+            FROM json_each(COALESCE(child.upstream_dependency_ids, '[]')) je
+            WHERE je.value = sc.id
+          )
+        ) AS downstream_dependents_count,
+        sc.lead_time_years_low,
+        sc.lead_time_to_diversify_years,
+        sc.lead_time_years_high,
+        sc.halt_months_low,
+        sc.estimated_global_halt_months_if_failed,
+        sc.halt_months_high,
+        sc.annual_capacity_ceiling,
+        CASE WHEN sc.last_audited_at IS NOT NULL THEN 1 ELSE 0 END AS audited_flag,
+        sc.last_audited_at,
+        json_array_length(COALESCE(sc.primary_source_ids, '[]')) AS primary_source_count,
+        json_array_length(COALESCE(sc.key_sites, '[]')) AS site_count,
+        json_array_length(COALESCE(sc.sub_tier_dependencies, '[]')) AS sub_tier_count
+      FROM supply_chokepoints sc
+      ORDER BY downstream_dependents_count DESC, sc.top_country_concentration_pct DESC, sc.id ASC
+    `
   }
 ]
 

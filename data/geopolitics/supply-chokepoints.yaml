@@ -95,16 +95,34 @@
   name: "Ultra-Smooth EUV Bragg Optical Mirrors"
   category: optical_mirrors
   country_iso2s: [DE]
-  dominant_geography: "Oberkochen, Baden-Wuerttemberg, Germany (Carl Zeiss SMT)"
+  dominant_geography: "Oberkochen & Wetzlar, Germany (Carl Zeiss SMT GmbH)"
   key_monopoly_companies: ["Carl Zeiss SMT"]
   upstream_dependency_ids: []
   top_country_concentration_pct: 100
   lead_time_to_diversify_years: 12
+  lead_time_years_low: 10
+  lead_time_years_high: 18
   estimated_global_halt_months_if_failed: 48
+  halt_months_low: 24
+  halt_months_high: 60
   kinetic_or_embargo_risk_level: critical
-  natural_hazard_and_climate_risk: "Low seismicity, moderate European flood/energy-grid risk; extreme single-site industrial fire or sabotage concentration risk in Oberkochen."
-  engineering_defense_and_resilience: "Deep-cleanroom physical security, bespoke vibration-isolated fabrication halls, and multi-year co-engineering exclusivity with ASML."
-  notes: "100% global single-company monopoly on multi-layer molybdenum-silicon EUV mirrors (flatness equivalent to <0.1mm bump scaled to the size of Germany); without Zeiss mirrors, zero EUV scanners can be built."
+  natural_hazard_and_climate_risk: "Low seismicity, moderate European flood/energy-grid risk; extreme single-site industrial fire or sabotage concentration risk across Oberkochen and Wetzlar cleanroom optical halls."
+  engineering_defense_and_resilience: "Deep-cleanroom physical security, bespoke vibration-isolated fabrication halls, ~25,000 m² Oberkochen expansion + Roßdorf R&D cleanroom additions, and ASML 2021 framework agreement (24.9% equity stake, variable pricing, minimum adjusted FCF-floor prepayments, €1,907.5M long-term loans at 0.01%-1% capped interest guaranteed by Carl Zeiss AG, and €1,191.9M advance payments as of Dec 31, 2025)."
+  annual_capacity_ceiling: "Single-customer optical columns matched to ASML EUV ramp (~48 EUV systems recognized in FY2025; +30% Low-NA capacity target in 2027); SMT segment revenue €6.144B in FY2025/26 (ended Sep 30, 2026; +22% YoY vs. €5.055B FY24/25) vs. €4,406.9M ASML CY2025 purchases (FY offset + non-ASML/DUV/service delta)."
+  key_sites:
+    - "Oberkochen, Baden-Wuerttemberg, DE (SMT HQ & EUV optical column fab, ~25,000 m² expansion)"
+    - "Wetzlar, Hesse, DE (precision lithography optical systems & testing)"
+    - "Roßdorf, Hesse, DE (SMT R&D cleanroom expansion)"
+  sub_tier_dependencies:
+    - "SCHOTT ZERODUR near-zero-expansion glass-ceramic mirror substrates (Mainz, DE)"
+    - "Corning ULE / EXTREME ULE titania-silicate mirror & photomask blanks (Canton, NY, US)"
+    - "Multi-layer Mo/Si Bragg coating deposition & picometer-accuracy metrology tooling"
+  primary_source_ids:
+    - src-asml-20f-fy2025
+    - src-zeiss-annual-report-fy2025-26
+    - src-subtier-schott-zerodur-euv
+  last_audited_at: "2026-12-26"
+  notes: "100% global single-company monopoly on multi-layer molybdenum-silicon EUV Bragg mirrors; audited ASML FY2025 Form 20-F Note 25 classifies Carl Zeiss SMT Holding GmbH & Co. KG as an unconsolidated VIE ('two companies, one business': €3,325.9M CY2023 -> €3,946.5M CY2024 -> €4,406.9M CY2025 purchases; €22.5M CY2025 High-NA R&D funding). Fiscal calendars differ: ZEISS ends Sep 30 vs. ASML Dec 31."
 
 - id: trumpf-lasertec-euv-subsystems
   name: "EUV CO2 Plasma Drive Lasers and Actinic Mask-Inspection Systems"
@@ -115,11 +133,30 @@
   upstream_dependency_ids: [gallium-germanium]
   top_country_concentration_pct: 100
   lead_time_to_diversify_years: 8
+  lead_time_years_low: 6
+  lead_time_years_high: 12
   estimated_global_halt_months_if_failed: 36
+  halt_months_low: 18
+  halt_months_high: 48
   kinetic_or_embargo_risk_level: high
-  natural_hazard_and_climate_risk: "Japan seismic risk (Lasertec Yokohama facilities) and German industrial energy price shocks."
-  engineering_defense_and_resilience: "Specialized dual-country engineering spares and ASML vertical integration of Cymer tin-droplet light sources."
-  notes: "TRUMPF exclusively supplies the 30kW+ CO2 drive lasers hitting 50,000 tin droplets/sec to create 13.5nm plasma; Lasertec holds a ~100% global monopoly on actinic EUV photomask inspection."
+  natural_hazard_and_climate_risk: "Single-site integration concentration at TRUMPF Ditzingen/Schramberg (DE) and German industrial energy-price shocks; Japan seismic risk at Lasertec Yokohama (deferred to P4.06)."
+  engineering_defense_and_resilience: "ASML vertical integration of Cymer (acquired 2013, San Diego CA + Pyeongtaek KR 13,000 m² light-source facility extended in 2025) plus specialized dual-country spares inventories."
+  annual_capacity_ceiling: "Matched to ASML EUV scanner output (~48 recognized CY2025); TRUMPF EUV laser division sales €791M in FY2025/26 (ended Jun 30, 2026; +9.2% YoY vs. €724M FY24/25, €943M FY23/24). Lasertec actinic inspection capacity deferred to P4.06."
+  key_sites:
+    - "Ditzingen, Baden-Wuerttemberg, DE (TRUMPF HQ & EUV drive-laser amplifier integration)"
+    - "Schramberg, Baden-Wuerttemberg, DE (TRUMPF Laser SE manufacturing hub)"
+    - "San Diego, CA, US (Cymer/ASML LPP tin-droplet EUV light source)"
+    - "Pyeongtaek, KR (Cymer/ASML light-source facility, extended to 13,000 m² in 2025)"
+    - "Yokohama, JP (Lasertec actinic EUV mask inspection — audited in P4.06)"
+  sub_tier_dependencies:
+    - "Coherent (ex-II-VI) CVD ZnSe infrared optics & synthetic diamond heat-spreader windows for 10.6 um CO2 lasers"
+    - "Ultra-pure molten tin droplet generator & high-voltage RF drive-laser amplifiers (>450,000 parts, 17-20+ metric tons)"
+    - "Lasertec actinic EUV photomask inspection sub-monopoly (composite boundary — deferred to P4.06)"
+  primary_source_ids:
+    - src-asml-20f-fy2025
+    - src-trumpf-euv-lithography-fy2025-26
+  last_audited_at: "2026-12-26"
+  notes: "Composite multi-sub-monopoly node preserving 19-node DAG topology: top_country_concentration_pct=100 reflects 100% single-country concentration per constituent sub-monopoly. P4.05 audits TRUMPF SE + Co. KG (30-40 kW+ CO2 drive lasers, >450k parts, 17-20+ t; FY ends Jun 30) and wholly-owned Cymer/ASML (LPP 50,000 tin droplets/sec 13.5nm source); Lasertec (Yokohama, JP) is deferred to P4.06."
 
 - id: asml-euv
   name: "Extreme Ultraviolet (EUV and High-NA EUV) Lithography Systems"
@@ -130,11 +167,40 @@
   upstream_dependency_ids: [zeiss-euv-mirrors, trumpf-lasertec-euv-subsystems]
   top_country_concentration_pct: 100
   lead_time_to_diversify_years: 10
+  lead_time_years_low: 8
+  lead_time_years_high: 15
   estimated_global_halt_months_if_failed: 48
+  halt_months_low: 24
+  halt_months_high: 60
   kinetic_or_embargo_risk_level: critical
-  natural_hazard_and_climate_risk: "Low seismicity; long-term Dutch coastal sea-level/flood-defense exposure (Veldhoven sits inland in Noord-Brabant, mitigated by Delta Works); grid congestion in the Netherlands."
-  engineering_defense_and_resilience: "Distributed 5,000+ European/US/Japanese precision sub-tier suppliers, remote kill-switch/maintenance software lockout capability, and strict Dutch/US export controls."
-  notes: "100% global monopoly on EUV/High-NA EUV scanners (~USD 200M-380M each); focal point of US-Netherlands-China semiconductor export restrictions."
+  natural_hazard_and_climate_risk: "Low seismicity; inland Noord-Brabant Veldhoven site mitigated by Delta Works flood infrastructure; Dutch grid congestion constrains rapid campus expansion. Localized subcomponent risk exemplified by Jan 2022 ASML Berlin (ex-Berliner Glas) fire disclosed in FY2022 Form 20-F Item 3D."
+  engineering_defense_and_resilience: "5,100 global suppliers (900 product-related = 72% of €16.2B spend, 4,200 non-product-related = 28%; 47% NL, 12% NA, 7% Asia), >44,209 FTEs (Q3 2026 >45,500), remote maintenance/diagnostics lockout capability (Bloomberg May 2024), strict Dutch/US export-control licensing, and Brainport Eindhoven campus expansion."
+  annual_capacity_ceiling: "CY2025 recognized: 48 EUV systems (€11,602.7M = 47.41% of €24,474.3M system sales: 44 NXE €10,445.8M + 4 EXE €1,156.9M); total net sales €32,667.3M (backlog €38.8B; IBM service/options €8,193.0M). Q3 2026 6-K guides FY2026 €44-45B, plans +30% Low-NA EUV & DUVi capacity in 2027, investigates >30% in 2028, and warns planned 2027-2028 supply will not fully meet demand."
+  key_sites:
+    - "Veldhoven, Noord-Brabant, NL (HQ & final EUV/High-NA assembly)"
+    - "Eindhoven / Brainport (BIC North), NL (planned new campus expansion)"
+    - "Berlin, DE (ASML Berlin GmbH / ex-Berliner Glas, 10 buildings, 53,000 m² wafer clamps & optical modules)"
+    - "San Diego, CA, US (Cymer/ASML EUV light-source R&D & manufacturing)"
+    - "Wilton, CT, US (5 buildings — lithography optics, sensors & mechatronics)"
+    - "Linkou & Tainan, TW (manufacturing, service & logistics hubs)"
+    - "Pyeongtaek, KR (Cymer light-source site, 13,000 m²)"
+  sub_tier_dependencies:
+    - "5,100 global suppliers (900 product-related generating 72% of €16.2B spend)"
+    - "Carl Zeiss SMT sole-source EUV/High-NA optical columns (€4,406.9M CY2025 purchases; unconsolidated VIE)"
+    - "TRUMPF sole-source CO2 drive laser amplifiers (Ditzingen/Schramberg, DE)"
+    - "ASML Berlin GmbH electrostatic wafer clamps & reticle optical modules (acquired Oct 2020 for €257.1M)"
+    - "Wilton, CT precision alignment & wafer-stage mechatronics"
+  primary_source_ids:
+    - src-asml-20f-fy2025
+    - src-asml-20f-fy2022-berlin-fire
+    - src-asml-q3-2026-results
+    - src-asml-investor-day-2024
+    - src-bloomberg-asml-remote-disable-2024
+    - src-reuters-china-euv-prototype-2025
+    - src-canon-nil-fpa1200nz2c-2023
+    - src-canon-nil-tie-delivery-2024
+  last_audited_at: "2026-12-26"
+  notes: "100% global monopoly on EUV (NXE:3800E: 1.26 MW, 230 wph) and High-NA EUV (EXE:5000A: 1.37 MW, 53 wph; EXE:5200B: 175 wph shipped Apr 2025). Two-regime disruption: Tier 1 localized component fire (1-6 mo mitigation, 2022 Berlin precedent), Tier 2 catastrophic Veldhoven/Oberkochen loss (24-60 mo freeze on new capacity while installed scanners run), Tier 3 installed-base spares/software cutoff (3-12 mo degradation; May 2024 remote-disablement tether). Counter-evidence tracked: China Shenzhen 13.5nm photon-generating EUV prototype (no working chips yet), Canon FPA-1200NZ2C NIL (14nm/5nm-equiv), and DUV SAQP multi-patterning."
 
 # Layer 3 — EDA Design, Foundry Fabrication, CoWoS Packaging, Memory, and Interconnects
 - id: us-eda-software

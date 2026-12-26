@@ -153,7 +153,11 @@
     demand floor for frontier compute and robotics while export controls and kinetic/seismic SPOF risk cap global
     physical supply expansion.
   quantified_elasticity_or_threshold: >-
-    19 single-point-of-failure supply nodes with >70%-100% regional monopoly share vs. multi-year fab/grid lead times
+    19 single-point-of-failure supply nodes with >70%-100% regional monopoly share vs. multi-year fab/grid lead times;
+    European EUV triopoly (ASML CY2025: 48 EUV systems = €11,602.7M / 47.41% of system sales, Q3 2026 warns 2027-2028
+    supply < demand; Carl Zeiss SMT VIE €4,406.9M ASML purchases / €6.144B FY25/26 SMT sales; TRUMPF €791M FY25/26 EUV)
+    gates 95.05% of non-China global H100e compute (China 2.94x density penalty) with 6-18 yr diversification & 24-60 mo
+    catastrophic new-tool freeze (vs. 1-6 mo localized fire / 3-12 mo installed-base spares cutoff)
   linked_blocker_ids:
     - blk/geopolitical-chokepoint-shock
     - blk/energy-grid-zoning-ceilings
@@ -168,6 +172,13 @@
   empirical_status: empirically_observed
   source_ids:
     - src-epoch-notable-ai-models-2026-12-24
+    - src-asml-20f-fy2025
+    - src-asml-q3-2026-results
+    - src-zeiss-annual-report-fy2025-26
+    - src-trumpf-euv-lithography-fy2025-26
+    - src-bloomberg-asml-remote-disable-2024
+    - src-reuters-china-euv-prototype-2025
+    - src-canon-nil-fpa1200nz2c-2023
 
 - id: mech-open-weight-proliferation-security-asymmetry
   name: Three-Stage Open-Weight Proliferation Lag vs. Asymmetric Cyber and Cognitive Security Risk

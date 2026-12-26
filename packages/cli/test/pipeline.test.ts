@@ -128,7 +128,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(existsSync(dbResult.dbPath)).toBe(true)
       expect(existsSync(dbResult.croissantPath)).toBe(true)
       expect(dbResult.ftsIndexedRows).toBeGreaterThanOrEqual(200)
-      expect(dbResult.viewsWritten.length).toBe(25)
+      expect(dbResult.viewsWritten.length).toBe(26)
 
       const db = new Database(dbResult.dbPath, { readonly: true })
       try {
@@ -1751,6 +1751,109 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(
         rep.errors.some(
           (e) => e.location.includes('cs-p4t-mono-2') && e.message.includes('Non-monotonic cumulative_units_est')
+        )
+      ).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  })
+
+  test('Pass 4u enforces supply_chokepoints monotonic bounds, audited-node completeness, self-dependency, and primary_source_ids FK', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-pass4u-'))
+    try {
+      copyRepoToTmp(tmp)
+      appendFileSync(
+        join(tmp, 'data', 'geopolitics', 'supply-chokepoints.yaml'),
+        `
+- id: p4u-bad-lead
+  name: "Inverted Lead Bounds"
+  category: lithography
+  country_iso2s: [NL]
+  dominant_geography: "Veldhoven, NL"
+  key_monopoly_companies: ["TestCo"]
+  upstream_dependency_ids: [p4u-bad-lead]
+  top_country_concentration_pct: 100
+  lead_time_to_diversify_years: 10
+  lead_time_years_low: 12
+  lead_time_years_high: 15
+  estimated_global_halt_months_if_failed: 48
+  halt_months_low: 24
+  halt_months_high: 36
+  kinetic_or_embargo_risk_level: high
+  natural_hazard_and_climate_risk: "Test hazard."
+  engineering_defense_and_resilience: "Test defense."
+  primary_source_ids: [src-nonexistent-p4u-fk]
+  key_sites: []
+  last_audited_at: "2026-12-26"
+  notes: "Should trigger Pass 4u and Pass 3 errors."
+- id: p4u-no-source
+  name: "Audited Missing Source"
+  category: optical_mirrors
+  country_iso2s: [DE]
+  dominant_geography: "Oberkochen, DE"
+  key_monopoly_companies: ["TestOptics"]
+  upstream_dependency_ids: []
+  top_country_concentration_pct: 100
+  lead_time_to_diversify_years: 12
+  kinetic_or_embargo_risk_level: critical
+  natural_hazard_and_climate_risk: "Test hazard."
+  engineering_defense_and_resilience: "Test defense."
+  primary_source_ids: []
+  key_sites: ["Oberkochen, DE"]
+  last_audited_at: "2026-12-26"
+  notes: "Should trigger missing primary_source_ids error."
+`
+      )
+
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.table === 'supply_chokepoints' &&
+            e.location.includes('p4u-bad-lead') &&
+            e.message.includes('lead_time_years_low (12) exceeds lead_time_to_diversify_years (10)')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.table === 'supply_chokepoints' &&
+            e.location.includes('p4u-bad-lead') &&
+            e.message.includes('estimated_global_halt_months_if_failed (48) exceeds halt_months_high (36)')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.table === 'supply_chokepoints' &&
+            e.location.includes('p4u-bad-lead') &&
+            e.message.includes('self-dependency')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.table === 'supply_chokepoints' &&
+            e.location.includes('p4u-bad-lead') &&
+            e.message.includes('requires at least 1 key_sites entry')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.pass === 'foreign_key' &&
+            e.table === 'supply_chokepoints' &&
+            e.location.includes('p4u-bad-lead') &&
+            e.message.includes('src-nonexistent-p4u-fk')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.table === 'supply_chokepoints' &&
+            e.location.includes('p4u-no-source') &&
+            e.message.includes('requires at least 1 primary_source_ids entry')
         )
       ).toBe(true)
     } finally {

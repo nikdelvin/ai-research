@@ -1608,6 +1608,100 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     }
   }
 
+  // Pass 4u: Supply-chain SPOF DAG forensic bounds, audited-node completeness, and self-dependency checks
+  for (let i = 0; i < parsed.supply_chokepoints.length; i += 1) {
+    const row = parsed.supply_chokepoints[i]
+    if (!row) continue
+    const id = String(row.id ?? i)
+    const loc = `${loaded.supply_chokepoints.filePath}#${id}`
+    const upstreamIds = Array.isArray(row.upstream_dependency_ids) ? row.upstream_dependency_ids : []
+    const primarySourceIds = Array.isArray(row.primary_source_ids) ? row.primary_source_ids : []
+    const keySites = Array.isArray(row.key_sites) ? row.key_sites : []
+    const lastAuditedAt = typeof row.last_audited_at === 'string' ? row.last_audited_at : null
+    const leadMid = typeof row.lead_time_to_diversify_years === 'number' ? row.lead_time_to_diversify_years : null
+    const leadLow = typeof row.lead_time_years_low === 'number' ? row.lead_time_years_low : null
+    const leadHigh = typeof row.lead_time_years_high === 'number' ? row.lead_time_years_high : null
+    const haltMid =
+      typeof row.estimated_global_halt_months_if_failed === 'number' ? row.estimated_global_halt_months_if_failed : null
+    const haltLow = typeof row.halt_months_low === 'number' ? row.halt_months_low : null
+    const haltHigh = typeof row.halt_months_high === 'number' ? row.halt_months_high : null
+
+    if (upstreamIds.includes(id)) {
+      errors.push({
+        pass: 'policy',
+        table: 'supply_chokepoints',
+        location: loc,
+        message: `Supply chokepoint "${id}" cannot list itself in upstream_dependency_ids (self-dependency)`
+      })
+    }
+    if (leadLow !== null && leadMid !== null && leadLow > leadMid) {
+      errors.push({
+        pass: 'policy',
+        table: 'supply_chokepoints',
+        location: loc,
+        message: `lead_time_years_low (${leadLow}) exceeds lead_time_to_diversify_years (${leadMid})`
+      })
+    }
+    if (leadHigh !== null && leadMid !== null && leadMid > leadHigh) {
+      errors.push({
+        pass: 'policy',
+        table: 'supply_chokepoints',
+        location: loc,
+        message: `lead_time_to_diversify_years (${leadMid}) exceeds lead_time_years_high (${leadHigh})`
+      })
+    }
+    if (leadLow !== null && leadHigh !== null && leadLow > leadHigh) {
+      errors.push({
+        pass: 'policy',
+        table: 'supply_chokepoints',
+        location: loc,
+        message: `lead_time_years_low (${leadLow}) exceeds lead_time_years_high (${leadHigh})`
+      })
+    }
+    if (haltLow !== null && haltMid !== null && haltLow > haltMid) {
+      errors.push({
+        pass: 'policy',
+        table: 'supply_chokepoints',
+        location: loc,
+        message: `halt_months_low (${haltLow}) exceeds estimated_global_halt_months_if_failed (${haltMid})`
+      })
+    }
+    if (haltHigh !== null && haltMid !== null && haltMid > haltHigh) {
+      errors.push({
+        pass: 'policy',
+        table: 'supply_chokepoints',
+        location: loc,
+        message: `estimated_global_halt_months_if_failed (${haltMid}) exceeds halt_months_high (${haltHigh})`
+      })
+    }
+    if (haltLow !== null && haltHigh !== null && haltLow > haltHigh) {
+      errors.push({
+        pass: 'policy',
+        table: 'supply_chokepoints',
+        location: loc,
+        message: `halt_months_low (${haltLow}) exceeds halt_months_high (${haltHigh})`
+      })
+    }
+    if (lastAuditedAt !== null) {
+      if (primarySourceIds.length < 1) {
+        errors.push({
+          pass: 'policy',
+          table: 'supply_chokepoints',
+          location: loc,
+          message: `audited node (last_audited_at="${lastAuditedAt}") requires at least 1 primary_source_ids entry`
+        })
+      }
+      if (keySites.length < 1) {
+        errors.push({
+          pass: 'policy',
+          table: 'supply_chokepoints',
+          location: loc,
+          message: `audited node (last_audited_at="${lastAuditedAt}") requires at least 1 key_sites entry`
+        })
+      }
+    }
+  }
+
   const totalRows = Object.values(counts).reduce((acc, n) => acc + n, 0)
 
   return {

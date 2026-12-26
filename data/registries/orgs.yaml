@@ -980,3 +980,22 @@
   founded_year: 2016
   official_urls:
     - "https://www.cambricon.com"
+
+# Ring 3 — European EUV Lithography & Optical Monopolies (P4.05)
+- id: carl-zeiss-smt
+  name: "Carl Zeiss SMT GmbH"
+  org_type: chipmaker
+  country_iso2: DE
+  sec_cik: null
+  founded_year: 2001
+  official_urls:
+    - "https://www.zeiss.com/semiconductor-manufacturing-technology"
+
+- id: trumpf
+  name: "TRUMPF SE + Co. KG"
+  org_type: chipmaker
+  country_iso2: DE
+  sec_cik: null
+  founded_year: 1923
+  official_urls:
+    - "https://www.trumpf.com"

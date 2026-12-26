@@ -28,6 +28,7 @@ import {
   SociologyIndicatorSchema,
   StructuredFinancingDealSchema,
   SubProviderRecordSchema,
+  SupplyChainChokepointSchema,
   SynthesisFindingSchema,
   TrainingDataSourceSchema
 } from '../src/index.ts'
@@ -974,6 +975,109 @@ describe('@ai-research/schema governance and policy invariants', () => {
     expect(badNegCapex.success).toBe(false)
     expect(badZeroTdp.success).toBe(false)
     expect(badQuarter.success).toBe(false)
+  })
+
+  test('SupplyChainChokepointSchema supports additive forensic audit fields, legacy defaults, and bounds', () => {
+    const validAudited = SupplyChainChokepointSchema.safeParse({
+      id: 'asml-euv-test',
+      name: 'EUV Lithography Systems',
+      category: 'lithography',
+      country_iso2s: ['NL', 'DE', 'US'],
+      dominant_geography: 'Veldhoven, NL',
+      key_monopoly_companies: ['ASML'],
+      upstream_dependency_ids: ['zeiss-euv-mirrors'],
+      top_country_concentration_pct: 100,
+      lead_time_to_diversify_years: 10,
+      lead_time_years_low: 8,
+      lead_time_years_high: 15,
+      estimated_global_halt_months_if_failed: 48,
+      halt_months_low: 24,
+      halt_months_high: 60,
+      kinetic_or_embargo_risk_level: 'critical',
+      natural_hazard_and_climate_risk: 'Single-site fire and grid congestion exposure.',
+      engineering_defense_and_resilience: '5,100 suppliers and remote lockout capability.',
+      annual_capacity_ceiling: '48 EUV systems recognized in CY2025.',
+      key_sites: ['Veldhoven, NL', 'Berlin, DE'],
+      sub_tier_dependencies: ['Carl Zeiss SMT optical columns'],
+      primary_source_ids: ['src-asml-20f-fy2025'],
+      last_audited_at: '2026-12-26',
+      notes: 'Audited European EUV node.'
+    })
+    const validLegacy = SupplyChainChokepointSchema.safeParse({
+      id: 'legacy-node-test',
+      name: 'Legacy Unaudited Node',
+      category: 'critical_mineral',
+      country_iso2s: ['US'],
+      dominant_geography: 'Appalachia, US',
+      key_monopoly_companies: ['Sibelco'],
+      top_country_concentration_pct: 80,
+      lead_time_to_diversify_years: 6,
+      kinetic_or_embargo_risk_level: 'medium',
+      natural_hazard_and_climate_risk: 'Flood exposure.',
+      engineering_defense_and_resilience: 'Crucible stockpiles.',
+      notes: 'Legacy node omitting all 9 additive fields.'
+    })
+    const badNegLeadLow = SupplyChainChokepointSchema.safeParse({
+      id: 'bad-lead-low',
+      name: 'Bad Lead Low',
+      category: 'lithography',
+      country_iso2s: ['NL'],
+      dominant_geography: 'Veldhoven, NL',
+      key_monopoly_companies: ['ASML'],
+      top_country_concentration_pct: 100,
+      lead_time_to_diversify_years: 10,
+      lead_time_years_low: -1,
+      kinetic_or_embargo_risk_level: 'critical',
+      natural_hazard_and_climate_risk: 'Risk.',
+      engineering_defense_and_resilience: 'Defense.',
+      notes: 'Negative lead_time_years_low should fail.'
+    })
+    const badNegHaltHigh = SupplyChainChokepointSchema.safeParse({
+      id: 'bad-halt-high',
+      name: 'Bad Halt High',
+      category: 'lithography',
+      country_iso2s: ['NL'],
+      dominant_geography: 'Veldhoven, NL',
+      key_monopoly_companies: ['ASML'],
+      top_country_concentration_pct: 100,
+      lead_time_to_diversify_years: 10,
+      halt_months_high: -5,
+      kinetic_or_embargo_risk_level: 'critical',
+      natural_hazard_and_climate_risk: 'Risk.',
+      engineering_defense_and_resilience: 'Defense.',
+      notes: 'Negative halt_months_high should fail.'
+    })
+    const badAuditDate = SupplyChainChokepointSchema.safeParse({
+      id: 'bad-audit-date',
+      name: 'Bad Audit Date',
+      category: 'lithography',
+      country_iso2s: ['NL'],
+      dominant_geography: 'Veldhoven, NL',
+      key_monopoly_companies: ['ASML'],
+      top_country_concentration_pct: 100,
+      lead_time_to_diversify_years: 10,
+      last_audited_at: '2026/12/26',
+      kinetic_or_embargo_risk_level: 'critical',
+      natural_hazard_and_climate_risk: 'Risk.',
+      engineering_defense_and_resilience: 'Defense.',
+      notes: 'Non-ISO date should fail.'
+    })
+    expect(validAudited.success).toBe(true)
+    expect(validLegacy.success).toBe(true)
+    if (validLegacy.success) {
+      expect(validLegacy.data.primary_source_ids).toEqual([])
+      expect(validLegacy.data.key_sites).toEqual([])
+      expect(validLegacy.data.sub_tier_dependencies).toEqual([])
+      expect(validLegacy.data.annual_capacity_ceiling).toBeNull()
+      expect(validLegacy.data.lead_time_years_low).toBeNull()
+      expect(validLegacy.data.lead_time_years_high).toBeNull()
+      expect(validLegacy.data.halt_months_low).toBeNull()
+      expect(validLegacy.data.halt_months_high).toBeNull()
+      expect(validLegacy.data.last_audited_at).toBeNull()
+    }
+    expect(badNegLeadLow.success).toBe(false)
+    expect(badNegHaltHigh.success).toBe(false)
+    expect(badAuditDate.success).toBe(false)
   })
 
   test('emitJsonSchemas generates valid JSON Schema for every registered dataset table', () => {
