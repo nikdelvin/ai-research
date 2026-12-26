@@ -1500,5 +1500,119 @@
       "packages/pipeline/test/equity-cycles.test.ts"
     ],
     "user_override_applied": false
+  },
+  {
+    "step_id": "P4.14",
+    "phase": 4,
+    "recorded_at": "2026-12-26T13:21:00.000Z",
+    "question_id": "P4.14-Q1",
+    "topic": "Additive StructuredFinancingDealSchema, overlap flags & array FKs",
+    "question": "StructuredFinancingDealSchema currently lacks GAAP enum coverage for credit-derivative guarantees (ASC 815), related-party revenue (ASC 850), uncommenced leases (ASC 842), and Amazon's useful-life shortening reversal (6->5 yrs), and lacks structured fields for FK-validated counterparties, filing accession/dates, evidence tier, circular-flow direction, overlap groups, and net off-BS inclusion flags. How should P4.14 extend the schema while preserving the 55-table manifest?",
+    "options": [
+      "(Recommended) Keep 55-table DATASET_MANIFEST; extend StructuredFinancingDealSchema additively with 4 GAAP enum values (ASC_815_credit_derivative_guarantee, ASC_850_related_party_revenue, ASC_842_uncommenced_lease_commitment, useful_life_shortening_reversal) and 10 nullable/defaulted fields (counterparty_org_ids, as_of_date, sec_accession_number, evidence_tier, deal_status, circular_flow_direction, annual_earnings_or_da_impact_usd_b, reconsolidation_overlap_group, include_in_net_off_bs_sum, secondary_source_ids); wire array FKs to orgs/sources and expand FTS5 searchFields.body",
+      "Keep StructuredFinancingDealSchema unchanged without ASC 815/850/uncommenced-lease enums, evidence_tier, or include_in_net_off_bs_sum overlap guards",
+      "Create a new 56th table for circular-financing loops and depreciation changes (breaking the 55-table manifest convention)"
+    ],
+    "recommended_option": "(Recommended) Keep 55-table DATASET_MANIFEST; extend StructuredFinancingDealSchema additively with 4 GAAP enum values (ASC_815_credit_derivative_guarantee, ASC_850_related_party_revenue, ASC_842_uncommenced_lease_commitment, useful_life_shortening_reversal) and 10 nullable/defaulted fields (counterparty_org_ids, as_of_date, sec_accession_number, evidence_tier, deal_status, circular_flow_direction, annual_earnings_or_da_impact_usd_b, reconsolidation_overlap_group, include_in_net_off_bs_sum, secondary_source_ids); wire array FKs to orgs/sources and expand FTS5 searchFields.body",
+    "chosen_option": "(Recommended) Keep 55-table DATASET_MANIFEST; extend StructuredFinancingDealSchema additively with 4 GAAP enum values (ASC_815_credit_derivative_guarantee, ASC_850_related_party_revenue, ASC_842_uncommenced_lease_commitment, useful_life_shortening_reversal) and 10 nullable/defaulted fields (counterparty_org_ids, as_of_date, sec_accession_number, evidence_tier, deal_status, circular_flow_direction, annual_earnings_or_da_impact_usd_b, reconsolidation_overlap_group, include_in_net_off_bs_sum, secondary_source_ids); wire array FKs to orgs/sources and expand FTS5 searchFields.body",
+    "rationale": "Preserving DATASET_MANIFEST.length === 55 keeps all downstream schema/Parquet/SQLite contracts stable while encoding the exact GAAP standards (ASC 810, 842, 815, 850, 606) disclosed in 2026 SEC footnotes. Explicit reconsolidation_overlap_group and include_in_net_off_bs_sum flags make anti-double-counting auditable in SQL rather than hidden in prose.",
+    "reversibility": "moderate",
+    "affected_files": [
+      "packages/schema/src/macro.ts",
+      "packages/schema/src/manifest.ts",
+      "packages/schema/test/schema.test.ts"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P4.14",
+    "phase": 4,
+    "recorded_at": "2026-12-26T13:21:00.000Z",
+    "question_id": "P4.14-Q2",
+    "topic": "Deal ledger corpus (23 deals) & P4.14 vs. P4.15-P4.17 scope",
+    "question": "How should structured-financing-deals.jsonl partition verified deals across off-balance-sheet SPVs, circular loops, GPU-collateralized neocloud debt, depreciation life changes, and historical benchmarks without duplicating P4.15, P4.16, or P4.17?",
+    "options": [
+      "(Recommended) Populate 23 primary-sourced deals across all 5 deal_types: SPVs/VIEs & credit-support guarantees (6), circular equity-for-compute & vendor-backstop loops (7), CoreWeave GPU-collateralized debt baseline (2), server/GPU depreciation life changes (6), and 1999-2000 Lucent/Nortel historical benchmarks (2, excluded from net off-BS sum); strictly defer P4.15 spot salvage, P4.16 private-credit/insurer chains, and P4.17 reverse-acquihires/SBC/Form 4",
+      "Fold private-credit insurer/pension fund tracing (P4.16) and reverse-acquihire IP-license deals (P4.17) into P4.14 now",
+      "Omit historical 1999-2000 Lucent/Nortel rows and omit CoreWeave's Q3 2026 GPU-debt baseline from structured-financing-deals.jsonl"
+    ],
+    "recommended_option": "(Recommended) Populate 23 primary-sourced deals across all 5 deal_types: SPVs/VIEs & credit-support guarantees (6), circular equity-for-compute & vendor-backstop loops (7), CoreWeave GPU-collateralized debt baseline (2), server/GPU depreciation life changes (6), and 1999-2000 Lucent/Nortel historical benchmarks (2, excluded from net off-BS sum); strictly defer P4.15 spot salvage, P4.16 private-credit/insurer chains, and P4.17 reverse-acquihires/SBC/Form 4",
+    "chosen_option": "(Recommended) Populate 23 primary-sourced deals across all 5 deal_types: SPVs/VIEs & credit-support guarantees (6), circular equity-for-compute & vendor-backstop loops (7), CoreWeave GPU-collateralized debt baseline (2), server/GPU depreciation life changes (6), and 1999-2000 Lucent/Nortel historical benchmarks (2, excluded from net off-BS sum); strictly defer P4.15 spot salvage, P4.16 private-credit/insurer chains, and P4.17 reverse-acquihires/SBC/Form 4",
+    "rationale": "Every deal_type in StructuredFinancingDealSchema receives concrete primary-filed rows while keeping crisp roadmap separation from P4.15-P4.17. Including Lucent/Nortel as explicitly excluded historical_benchmark rows enables direct SQL comparison against the 1999-2000 vendor-financing cycle without corrupting 2026 net off-BS exposure totals.",
+    "reversibility": "easy",
+    "affected_files": [
+      "data/macro/structured-financing-deals.jsonl",
+      "content/macro/forensic-spvs-circular-financing-concentration.md"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P4.14",
+    "phase": 4,
+    "recorded_at": "2026-12-26T13:21:00.000Z",
+    "question_id": "P4.14-Q3",
+    "topic": "Org registry hygiene (160 -> 167), CIK backfills & SEC provenance",
+    "question": "Should P4.14 populate curated SEC footnote rows directly following the [EVIDENCE] workflow (P4.05-P4.10) with FK-resolved counterparties and reused P4.12 SEC source_ids, or build a new SyncAdapter and leave counterparty_orgs free-text?",
+    "options": [
+      "(Recommended) Reuse all existing P4.12 SEC source_ids; append 6-9 metadata_only PrimarySource rows cached under .cache/raw/forensic-financing/2026-12-26/ (CoreWeave 10-Q/10-K, live-verified BIS QR/Bulletins, SEC Lucent/Nortel enforcement, honest null SHA on WAF-403 S&P/paywalled Moody's); backfill coreweave (0001769628) & nebius (0001513845) CIKs + append 7 orgs (160 -> 167); verify HTML footnote anchors & log 1 PrismaScreeningLog",
+      "Keep counterparty_orgs strictly free-text without counterparty_org_ids FK resolution or coreweave/nebius CIK backfills",
+      "Build a new SyncAdapter for curated forensic footnotes rather than following P4.05-P4.10 [EVIDENCE] conventions"
+    ],
+    "recommended_option": "(Recommended) Reuse all existing P4.12 SEC source_ids; append 6-9 metadata_only PrimarySource rows cached under .cache/raw/forensic-financing/2026-12-26/ (CoreWeave 10-Q/10-K, live-verified BIS QR/Bulletins, SEC Lucent/Nortel enforcement, honest null SHA on WAF-403 S&P/paywalled Moody's); backfill coreweave (0001769628) & nebius (0001513845) CIKs + append 7 orgs (160 -> 167); verify HTML footnote anchors & log 1 PrismaScreeningLog",
+    "chosen_option": "(Recommended) Reuse all existing P4.12 SEC source_ids; append 6-9 metadata_only PrimarySource rows cached under .cache/raw/forensic-financing/2026-12-26/ (CoreWeave 10-Q/10-K, live-verified BIS QR/Bulletins, SEC Lucent/Nortel enforcement, honest null SHA on WAF-403 S&P/paywalled Moody's); backfill coreweave (0001769628) & nebius (0001513845) CIKs + append 7 orgs (160 -> 167); verify HTML footnote anchors & log 1 PrismaScreeningLog",
+    "rationale": "P4.14 is an [EVIDENCE] forensic audit rather than a bulk time-series [DATA] adapter, so reusing P4.12 sources plus cached SHA-256 verification follows established repo conventions cleanly. Backfilling coreweave/nebius CIKs and registering sb-energy, crux-ai, pimco, blackrock, and magnetar directly prepares P4.16's private-credit contagion audit.",
+    "reversibility": "easy",
+    "affected_files": [
+      "data/registries/orgs.yaml",
+      "data/observations/sources.jsonl",
+      "data/audits/prisma-logs.jsonl",
+      "ATTRIBUTION.md"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P4.14",
+    "phase": 4,
+    "recorded_at": "2026-12-26T13:21:00.000Z",
+    "question_id": "P4.14-Q4",
+    "topic": "SQLite view #32, Ring 2 forensic dossier & Finding #49",
+    "question": "How should P4.14 expose non-overlapping re-consolidated exposure to downstream steps (P4.16, P4.21, P8.07), triangulate ASC 280 reverse-reflexivity across P4.04/P4.12/P4.13, and document steelmanned counter-evidence?",
+    "options": [
+      "(Recommended) Add SQLite view #32 v_structured_financing_audit (33 JSON exports) joining structured_financing_deals with orgs, sources, and latest corporate_financials and exposing net_off_bs_contribution_usd_b; author SQLite-anchored 7-section Ring 2 dossier content/macro/forensic-spvs-circular-financing-concentration.md with steelmanned counter-evidence; append Paper VIII Finding #49 (E1_DISCLOSED_EXACT)",
+      "Author the Markdown dossier without SQLite view #32 v_structured_financing_audit or Paper VIII Finding #49"
+    ],
+    "recommended_option": "(Recommended) Add SQLite view #32 v_structured_financing_audit (33 JSON exports) joining structured_financing_deals with orgs, sources, and latest corporate_financials and exposing net_off_bs_contribution_usd_b; author SQLite-anchored 7-section Ring 2 dossier content/macro/forensic-spvs-circular-financing-concentration.md with steelmanned counter-evidence; append Paper VIII Finding #49 (E1_DISCLOSED_EXACT)",
+    "chosen_option": "(Recommended) Add SQLite view #32 v_structured_financing_audit (33 JSON exports) joining structured_financing_deals with orgs, sources, and latest corporate_financials and exposing net_off_bs_contribution_usd_b; author SQLite-anchored 7-section Ring 2 dossier content/macro/forensic-spvs-circular-financing-concentration.md with steelmanned counter-evidence; append Paper VIII Finding #49 (E1_DISCLOSED_EXACT)",
+    "rationale": "A single canonical SQL view keeps downstream reconsolidation math reproducible and consistent with P4.12 (v_corporate_financials_panel) and P4.13 (v_equity_valuation_cycles/v_investor_patience_thermometer). Combining primary footnotes with P4.04 custom-ASIC shares and P4.13 S&P 500 concentration yields an empirically grounded reverse-reflexivity matrix while maintaining academic neutrality.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/cli/src/db-builder.ts",
+      "packages/cli/test/pipeline.test.ts",
+      "content/macro/forensic-spvs-circular-financing-concentration.md",
+      "data/synthesis/findings.jsonl"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P4.14",
+    "phase": 4,
+    "recorded_at": "2026-12-26T13:21:00.000Z",
+    "question_id": "P4.14-Q5",
+    "topic": "Mechanical CI gate (Pass 4y) & negative regression tests",
+    "question": "What mechanical validator pass should guard structured_financing_deals against double-counting, 2000-vs-2026 dollar mixing, depreciation-as-debt confusion, and missing SEC accession provenance?",
+    "options": [
+      "(Recommended) Add validator.ts Pass 4y enforcing 7 invariants (array dedup, as_of_date >= announced_date, historical_benchmark excluded from net off-BS sum, off_balance_sheet_spv vehicle & GAAP mechanism, depreciation_life_extension non-debt guard, circular flow direction + counterparty FK, and E1 date/SEC accession guard) plus 7 negative tests in pipeline.test.ts (viewsWritten 32->33) and schema tests",
+      "Rely solely on base Zod validation without Pass 4y reconsolidation/overlap/temporal/deal-type invariants"
+    ],
+    "recommended_option": "(Recommended) Add validator.ts Pass 4y enforcing 7 invariants (array dedup, as_of_date >= announced_date, historical_benchmark excluded from net off-BS sum, off_balance_sheet_spv vehicle & GAAP mechanism, depreciation_life_extension non-debt guard, circular flow direction + counterparty FK, and E1 date/SEC accession guard) plus 7 negative tests in pipeline.test.ts (viewsWritten 32->33) and schema tests",
+    "chosen_option": "(Recommended) Add validator.ts Pass 4y enforcing 7 invariants (array dedup, as_of_date >= announced_date, historical_benchmark excluded from net off-BS sum, off_balance_sheet_spv vehicle & GAAP mechanism, depreciation_life_extension non-debt guard, circular flow direction + counterparty FK, and E1 date/SEC accession guard) plus 7 negative tests in pipeline.test.ts (viewsWritten 32->33) and schema tests",
+    "rationale": "Mirroring P4.12 Pass 4w and P4.13 Pass 4x, Pass 4y makes the core accounting-integrity hazards of forensic SPV tracking — double-counting, 2000-vs-2026 dollar mixing, depreciation-as-debt confusion, and missing SEC accession provenance — impossible to pass CI silently.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/cli/src/validator.ts",
+      "packages/cli/test/pipeline.test.ts",
+      "packages/schema/test/schema.test.ts"
+    ],
+    "user_override_applied": false
   }
 ]
