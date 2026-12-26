@@ -1117,3 +1117,175 @@
   founded_year: 1978
   official_urls:
     - "https://www.micron.com"
+
+# Ring 3 — US Design/Interconnect, Quartz & Industrial Power/Cooling Monopolies (P4.07)
+- id: synopsys
+  name: "Synopsys, Inc."
+  org_type: chipmaker
+  country_iso2: US
+  sec_cik: "0000883241"
+  founded_year: 1986
+  official_urls:
+    - "https://www.synopsys.com"
+
+- id: cadence
+  name: "Cadence Design Systems, Inc."
+  org_type: chipmaker
+  country_iso2: US
+  sec_cik: "0000813672"
+  founded_year: 1988
+  official_urls:
+    - "https://www.cadence.com"
+
+- id: siemens-eda
+  name: "Siemens EDA (Siemens Digital Industries Software)"
+  org_type: chipmaker
+  country_iso2: DE
+  sec_cik: null
+  founded_year: 1981
+  official_urls:
+    - "https://eda.sw.siemens.com"
+
+- id: coherent
+  name: "Coherent Corp."
+  org_type: chipmaker
+  country_iso2: US
+  sec_cik: "0000820318"
+  founded_year: 1971
+  official_urls:
+    - "https://www.coherent.com"
+
+- id: lumentum
+  name: "Lumentum Holdings Inc."
+  org_type: chipmaker
+  country_iso2: US
+  sec_cik: "0001633978"
+  founded_year: 2015
+  official_urls:
+    - "https://www.lumentum.com"
+
+- id: innolight
+  name: "Zhongji Innolight Co., Ltd."
+  org_type: chipmaker
+  country_iso2: CN
+  sec_cik: null
+  founded_year: 2008
+  official_urls:
+    - "https://www.innolight.com"
+
+- id: sibelco
+  name: "SCR-Sibelco NV"
+  org_type: industrial_supplier
+  country_iso2: BE
+  sec_cik: null
+  founded_year: 1872
+  official_urls:
+    - "https://www.sibelco.com"
+
+- id: the-quartz-corp
+  name: "The Quartz Corp"
+  org_type: industrial_supplier
+  country_iso2: NO
+  sec_cik: null
+  founded_year: 2011
+  official_urls:
+    - "https://www.thequartzcorp.com"
+
+- id: ge-vernova
+  name: "GE Vernova Inc."
+  org_type: industrial_supplier
+  country_iso2: US
+  sec_cik: "0001996810"
+  founded_year: 2024
+  official_urls:
+    - "https://www.gevernova.com"
+
+- id: siemens-energy
+  name: "Siemens Energy AG (rebranding to Omterra)"
+  org_type: industrial_supplier
+  country_iso2: DE
+  sec_cik: null
+  founded_year: 2020
+  official_urls:
+    - "https://www.omterra.com"
+
+- id: mitsubishi-heavy-industries
+  name: "Mitsubishi Heavy Industries, Ltd."
+  org_type: industrial_supplier
+  country_iso2: JP
+  sec_cik: null
+  founded_year: 1884
+  official_urls:
+    - "https://www.mhi.com"
+
+- id: hitachi-energy
+  name: "Hitachi Energy Ltd"
+  org_type: industrial_supplier
+  country_iso2: CH
+  sec_cik: null
+  founded_year: 2020
+  official_urls:
+    - "https://www.hitachienergy.com"
+
+- id: hd-hyundai-electric
+  name: "HD Hyundai Electric Co., Ltd."
+  org_type: industrial_supplier
+  country_iso2: KR
+  sec_cik: null
+  founded_year: 2017
+  official_urls:
+    - "https://www.hd-hyundaielectric.com"
+
+- id: nippon-steel
+  name: "Nippon Steel Corporation"
+  org_type: industrial_supplier
+  country_iso2: JP
+  sec_cik: null
+  founded_year: 1950
+  official_urls:
+    - "https://www.nipponsteel.com"
+
+- id: cleveland-cliffs
+  name: "Cleveland-Cliffs Inc."
+  org_type: industrial_supplier
+  country_iso2: US
+  sec_cik: "0000764065"
+  founded_year: 1847
+  official_urls:
+    - "https://www.clevelandcliffs.com"
+
+- id: vertiv
+  name: "Vertiv Holdings Co"
+  org_type: industrial_supplier
+  country_iso2: US
+  sec_cik: "0001674101"
+  founded_year: 2016
+  official_urls:
+    - "https://www.vertiv.com"
+
+- id: schneider-electric
+  name: "Schneider Electric SE"
+  org_type: industrial_supplier
+  country_iso2: FR
+  sec_cik: null
+  founded_year: 1836
+  official_urls:
+    - "https://www.se.com"
+
+- id: eaton
+  name: "Eaton Corporation plc"
+  org_type: industrial_supplier
+  country_iso2: IE
+  sec_cik: "0001551182"
+  founded_year: 1911
+  official_urls:
+    - "https://www.eaton.com"
+
+- id: delta-electronics
+  name: "Delta Electronics, Inc."
+  org_type: industrial_supplier
+  country_iso2: TW
+  sec_cik: null
+  founded_year: 1971
+  official_urls:
+    - "https://www.deltaww.com"

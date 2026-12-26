@@ -1872,6 +1872,21 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
             e.message.includes('requires at least 1 sub_tier_dependencies entry')
         )
       ).toBe(true)
+      for (const boundField of [
+        'lead_time_years_low',
+        'lead_time_years_high',
+        'halt_months_low',
+        'halt_months_high'
+      ] as const) {
+        expect(
+          rep.errors.some(
+            (e) =>
+              e.table === 'supply_chokepoints' &&
+              e.location.includes('p4u-no-source') &&
+              e.message.includes(`requires non-null ${boundField}`)
+          )
+        ).toBe(true)
+      }
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }

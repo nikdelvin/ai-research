@@ -8,11 +8,27 @@
   upstream_dependency_ids: []
   top_country_concentration_pct: 80
   lead_time_to_diversify_years: 6
+  lead_time_years_low: 4
+  lead_time_years_high: 10
   estimated_global_halt_months_if_failed: 12
+  halt_months_low: 6
+  halt_months_high: 24
   kinetic_or_embargo_risk_level: medium
-  natural_hazard_and_climate_risk: "Single-town extreme weather and flooding exposure; Hurricane Helene (Sept 2024) temporarily halted mining and rail transport in Spruce Pine."
-  engineering_defense_and_resilience: "Strategic crucible stockpiles (~3-6 months at wafer makers), rapid flood restoration, and slow qualification of synthetic quartz alternatives."
-  notes: "Melting polysilicon into 300mm monocrystalline semiconductor wafers requires ultra-pure quartz crucibles sourced overwhelmingly from one Appalachian deposit."
+  natural_hazard_and_climate_risk: "Single-town Appalachian extreme weather and flooding exposure; Hurricane Helene halted Spruce Pine mining on Sep 26, 2024 (two-tier disruption: ~0.5-1 mo operational halt in 2024 with Sibelco restarting Oct 10 and The Quartz Corp phased return Oct 23, vs. 6-24 mo catastrophic global wafer halt if prolonged flooding/loss depletes downstream crucible buffers)."
+  engineering_defense_and_resilience: "Strategic crucible and HPQ feedstock stockpiles (~3-6 mo at wafer makers and TQC European depots), rapid road/water/power restoration, and ongoing qualification of synthetic fused quartz alternatives (higher cost, purity/bubble parity still maturing)."
+  annual_capacity_ceiling: "Single geological deposit (Spruce Pine alaskite pegmatite, Mitchell County, NC) supplying ~80%+ of global ultra-high-purity quartz sand for semiconductor Czochralski crucibles, operated by European-owned duopoly SCR-Sibelco NV (BE, private/family-controlled) and The Quartz Corp (NO, Imerys/Norsk Mineral JV founded 2011; Drag, Norway refining)."
+  key_sites:
+    - "Spruce Pine, Mitchell County, NC, US (SCR-Sibelco NV & The Quartz Corp alaskite pegmatite mines & beneficiation plants)"
+    - "Drag, Nordland, NO (The Quartz Corp high-purity quartz chemical refining facility)"
+  sub_tier_dependencies:
+    - "Appalachian rail/highway freight corridors & municipal power/water grids damaged during Hurricane Helene (Sep 2024)"
+    - "HF/HCl acid-leaching and thermal-purification consumables for sub-ppm boron/phosphorus removal"
+    - "Single-use high-purity fused quartz crucible fabricators feeding Shin-Etsu & SUMCO 300mm ingot pullers (P4.06)"
+  primary_source_ids:
+    - src-sibelco-helene-spruce-pine-2024
+    - src-tqc-spruce-pine-reopen-2024
+  last_audited_at: "2026-12-26"
+  notes: "Two-tier disruption model grounded in Hurricane Helene (Sep 26 -> Oct 10 Sibelco / Oct 23 TQC phased restart = ~0.5-1 mo with zero reported downstream wafer shortage due to European feedstock buffers) vs. prolonged structural mine loss (6/12/24 mo global halt; 4/6/10 yr diversification). Foreign ownership quirk: both operators of the US deposit are European-domiciled (Sibelco BE, TQC NO). Counter-evidence: synthetic quartz crucibles (e.g., Heraeus/Shin-Etsu/Tosoh R&D) and rapid 2-week Helene restart refute naive single-storm collapse claims."
 
 - id: gallium-germanium
   name: "Gallium, Germanium, Rare Earths, and Semiconductor Neon/Helium"
@@ -254,11 +270,29 @@
   upstream_dependency_ids: []
   top_country_concentration_pct: 80
   lead_time_to_diversify_years: 7
+  lead_time_years_low: 5
+  lead_time_years_high: 12
   estimated_global_halt_months_if_failed: 24
+  halt_months_low: 12
+  halt_months_high: 36
   kinetic_or_embargo_risk_level: high
-  natural_hazard_and_climate_risk: "Software IP is geographically replicable (minimal physical disaster exposure), but human R&D teams concentrate in earthquake-prone Silicon Valley."
-  engineering_defense_and_resilience: "Cloud-replicated codebases and global R&D offices; primary chokepoint is legal US BIS export-control licensing rather than physical hazard."
-  notes: "Virtually impossible to tape out sub-5nm AI accelerators without Synopsys, Cadence, or Siemens EDA toolchains and TSMC PDKs."
+  natural_hazard_and_climate_risk: "Software IP is geographically replicable (minimal physical disaster exposure), though core R&D clusters in Silicon Valley & Oregon seismic zones; dominant hazard is sovereign export-control revocation (2025 US BIS May->July licensing cycle)."
+  engineering_defense_and_resilience: "Multi-region cloud-replicated codebases and global engineering teams (Synopsys 77% ex-US FTEs); foundry PDK qualification lock-in and US-EAR-controlled license servers govern legal access."
+  annual_capacity_ceiling: "Audited triopoly scale (>90% sub-5nm tape-out share): Synopsys FY2026 (ended Oct 31, 2026, full-year post-Ansys closed Jul 17, 2025 for $34.86B) $9,774.0M revenue (Design Automation $7,915.6M [81%], Design IP $1,858.4M [19%]; 73.2% GM; $979.6M [10.0%] China; ~24,800 FTEs, 82% engineers). Cadence FY2025 (ended Dec 31, 2025) $5,296.8M rev ($1,492.0M OP, $7.8B RPO, 13% China, ~13,800 FTEs) -> Q3 2026 $1,633.3M (+22% YoY; 69% Core EDA / 15% IP / 16% SD&A; $8.2B RPO; 16% China). Siemens EDA (ex-Mentor Graphics, founded 1981; inside Siemens DI Software €7.2B FY26, standalone EDA undisclosed)."
+  key_sites:
+    - "Sunnyvale, CA, US (Synopsys HQ; Ansys multiphysics HQ Canonsburg, PA)"
+    - "San Jose, CA, US (Cadence Design Systems HQ & Core EDA/Palladium R&D)"
+    - "Wilsonville, OR, US & Munich, DE (Siemens EDA — US-origin Mentor Graphics IP subject to US EAR)"
+  sub_tier_dependencies:
+    - "TSMC/Samsung/Intel certified <5nm GAA/FinFET process design kits (PDKs) & sign-off rule decks"
+    - "US BIS Export Administration Regulations (ECCN 3D991/3E991 May-Jul 2025 China licensing cycle & Entity List rules)"
+    - "Embedded semiconductor interface IP libraries (PCIe/UCIe/SerDes/HBM PHYs) & emulation hardware"
+  primary_source_ids:
+    - src-synopsys-10k-fy2026
+    - src-cadence-10k-fy2025
+    - src-cadence-10q-q3-2026
+  last_audited_at: "2026-12-26"
+  notes: "Composite node isolating EDA+IP from newly consolidated multiphysics simulation (Synopsys $34.86B Ansys acquisition closed Jul 17, 2025). top_country_concentration_pct=80 reflects US legal jurisdiction over Synopsys, Cadence, and US-origin Siemens EDA (ex-Mentor Graphics) IP — demonstrated by BIS's late-May 2025 China licensing letters rescinded Jul 2-3, 2025 following London trade talks. Counter-evidence: China's Empyrean Technology (mature/analog EDA) and open-source OpenROAD/SKY130 advance mature-node self-sufficiency, but lack certified <3nm GAA sign-off."
 
 - id: tsmc-advanced-node
   name: "Leading-Edge Foundry (<5nm Logic) and CoWoS 2.5D Advanced Packaging"
@@ -343,62 +377,150 @@
   name: "AI Accelerator Architecture, CUDA Ecosystem, and 800G/1.6T Optical Interconnects"
   category: accelerator_interconnect
   country_iso2s: [US, CN, TW]
-  dominant_geography: "USA (NVIDIA, Broadcom, Coherent) & China/SE Asia (InnoLight optical assembly)"
+  dominant_geography: "USA (NVIDIA, Broadcom, Coherent, Lumentum) & China/SE Asia (InnoLight, Coherent/Lumentum assembly)"
   key_monopoly_companies: ["NVIDIA", "Broadcom", "Coherent", "Lumentum", "InnoLight"]
   upstream_dependency_ids: [tsmc-advanced-node, hbm-memory, us-eda-software, gallium-germanium]
   top_country_concentration_pct: 85
   lead_time_to_diversify_years: 5
+  lead_time_years_low: 3
+  lead_time_years_high: 8
   estimated_global_halt_months_if_failed: 24
+  halt_months_low: 12
+  halt_months_high: 36
   kinetic_or_embargo_risk_level: high
-  natural_hazard_and_climate_risk: "Upstream dependence on Taiwan/Korea silicon + Indium Phosphide/Gallium Arsenide laser substrates concentrated in China/Japan."
-  engineering_defense_and_resilience: "Hyperscaler custom ASIC diversification (Google TPU, AWS Trainium, Meta MTIA), Ultra Ethernet Consortium vs. InfiniBand, and Thailand/Malaysia optical transceiver assembly shifts."
-  notes: "Multi-hundred-thousand-GPU training clusters fail without ultra-low-latency NVLink/InfiniBand/Ethernet switching and 800G-1.6T silicon-photonics optical transceivers."
+  natural_hazard_and_climate_risk: "Upstream dependence on Taiwan/Korea silicon + Indium Phosphide (InP)/Gallium Arsenide laser wafers, ~6,000 NVIDIA networking R&D FTEs in Israel (conflict/military-duty risk disclosed in FY26 10-K), and 5.85M sq ft Coherent manufacturing footprint in China."
+  engineering_defense_and_resilience: "Hyperscaler custom ASIC diversification (Google TPU + AWS Trainium = 24.55% of 2026-Q2 H100e), Ultra Ethernet Consortium vs. InfiniBand, PyTorch/Triton compiler portability, and optical transceiver assembly diversification into Thailand, Malaysia, Vietnam, and US (Sherman TX, Greensboro NC)."
+  annual_capacity_ceiling: "Disaggregated composite: (1) NVIDIA (FY26 ended Jan 25, 2026): $215,938M rev (+65% YoY; Data Center $193,737M [Compute $162,361M, Networking $31,376M +142%]; 71.1% GM, 60.4% OPM, $120,067M NI, $18,497M R&D, $13.0B Groq IP license, ~42k FTEs); Q3 FY27 (ended Oct 25, 2026) $115,844M (+103% YoY; Data Center $107.6B; 9M $293,681M). (2) Broadcom (FY26 ended Nov 1, 2026): $106,531M rev (+67% YoY), isolating Semiconductor Solutions $74,897M (70%, +103% YoY, 61% OPM; custom XPUs + Ethernet switches) from VMware Infrastructure Software $31,634M (30%, +17% YoY). (3) Optics: Coherent FY26 (Jun 30, 2026) $7,118M (Datacenter & Comms $5,275M +40% YoY vs. Industrial $1,844M; Q1 FY27 $2,370.3M, ~51.5k FTEs); Lumentum FY26 (Jun 27, 2026) $3,014.0M (+83.2% YoY, 41.7% GM; Q1 FY27 $1,262.6M 2.37x YoY, 51.0% GM, ~13.8k FTEs); Zhongji Innolight FY25 ~CNY 38.2B (800G/1.6T leader, Thailand ramp)."
+  key_sites:
+    - "Santa Clara, CA, US (NVIDIA HQ) & Yokneam / Tel Aviv, IL (~6,000 networking/InfiniBand/NVLink FTEs)"
+    - "Palo Alto & San Jose, CA, US (Broadcom HQ — custom AI XPU & Tomahawk/Jericho Ethernet switching R&D)"
+    - "Sherman, TX (700k sq ft) & Fremont, CA, US; China (5.85M sq ft); Malaysia (1.16M sq ft) — Coherent Corp."
+    - "San Jose, CA & Greensboro, NC, US; Thailand / UK / JP — Lumentum Holdings InP/EML lasers & transceivers"
+    - "Suzhou, Jiangsu, CN & Thailand — Zhongji Innolight 800G/1.6T optical module assembly"
+  sub_tier_dependencies:
+    - "TSMC <5nm logic + CoWoS-L & SK hynix/Samsung/Micron HBM3E/HBM4 (shared funnel for GPUs & custom ASICs)"
+    - "US EDA triopoly sign-off toolchains (Synopsys, Cadence, Siemens EDA)"
+    - "Indium Phosphide (InP) & GaAs substrates + EML/VCSEL laser epitaxy (exposed to China gallium/germanium/indium controls)"
+    - "ASC 280 buyer concentration: NVDA FY26 top-2 direct = 36% (9M FY27 top-4 = 48%); AVGO FY26 1 distributor = 49% (top-5 end = ~50%)"
+  primary_source_ids:
+    - src-nvidia-10k-fy2026
+    - src-nvidia-10q-q3-fy2027
+    - src-broadcom-10k-fy2026
+    - src-coherent-10k-fy2026
+    - src-coherent-10q-q1-fy2027
+    - src-lumentum-10k-fy2026
+    - src-lumentum-10q-q1-fy2027
+    - src-innolight-corporate-profile-2026
+  last_audited_at: "2026-12-26"
+  notes: "Composite node preserving 19-node DAG while separating design/IP monopoly (US) from optical transceiver assembly (CN/SE Asia). Live P4.04 SQLite join (2026-Q2, 31.6538M H100e / $492.52B priced spend) refutes naive '>90% CUDA monopoly' claims: NVIDIA holds 66.26% H100e (20.9748M) / 81.13% spend ($399.60B) while Broadcom-TPU (Alphabet 6.2411M, 19.72%) + AWS Trainium (1.5313M, 4.84%) already supply 24.55% H100e at only 9.07% ($44.65B) of spend — yet BOTH stay trapped in the exact same EDA+TSMC+HBM+Spruce Pine funnel. Note Coherent retains legacy iivi-*.htm SEC filenames; Innolight profile site serves anti-bot JS challenge (honest null SHA)."
 
 # Layer 4 — Data-Center Power Generation, Grid Transmission, and Thermal Industrial Chain
 - id: heavy-duty-gas-turbines
   name: "Heavy-Duty Industrial Gas Turbines for Behind-the-Meter GW Data Centers"
   category: power_cooling_equipment
   country_iso2s: [US, DE, JP]
-  dominant_geography: "USA (GE Vernova), Germany (Siemens Energy), Japan (Mitsubishi Heavy Industries)"
+  dominant_geography: "USA (GE Vernova), Germany (Siemens Energy / Omterra), Japan (Mitsubishi Heavy Industries)"
   key_monopoly_companies: ["GE Vernova", "Siemens Energy", "Mitsubishi Heavy Industries"]
   upstream_dependency_ids: [copper-supply]
   top_country_concentration_pct: 75
   lead_time_to_diversify_years: 5
+  lead_time_years_low: 3
+  lead_time_years_high: 8
   estimated_global_halt_months_if_failed: 24
+  halt_months_low: 12
+  halt_months_high: 36
   kinetic_or_embargo_risk_level: low
-  natural_hazard_and_climate_risk: "Climate decarbonization mandates colliding with emergency natural-gas buildouts; extreme heatwaves reduce gas-turbine efficiency and spike peak grid load."
-  engineering_defense_and_resilience: "Aero-derivative smaller turbines, nuclear plant restarts (Three Mile Island), and battery/solar hybrids while awaiting multi-year turbine delivery slots."
-  notes: "Order books for large combined-cycle gas turbines are sold out 3-5+ years ahead due to hyperscalers bypassing utility grid queues."
+  natural_hazard_and_climate_risk: "Multi-year sold-out production queues colliding with surging AI behind-the-meter natural-gas builds; extreme heatwaves derate gas-turbine output and spike peak load; regional air-permitting/decarbonization lawsuits."
+  engineering_defense_and_resilience: "Aero-derivative smaller turbines (GEV 127 orders 9M 2026), solid-oxide fuel cells (Bloom Energy), battery/solar hybrids, nuclear restarts (Three Mile Island), and annualized factory capacity ramps (GEV targeting 20 GW -> 30 GW/yr by 2030)."
+  annual_capacity_ceiling: "Allied H/J-class triopoly (~75%+ combined share vs. lower US-only share): GE Vernova Power (FY25 rev $19,767M [total $38,068M incl. Wind -$598M EBITDA loss], 29.8 GW gas orders / 15.3 GW sales, $94.4B RPO; 9M 2026 Power $16,516M / $3,139M EBITDA, 36.7 GW orders [135 HDGT + 127 aero], 12.8 GW sales, $130.9B RPO; ~75k total FTEs). Siemens Energy / Omterra (FY26 ended Sep 30, 2026: €44.2B group rev, €68.1B orders, 1.54 book-to-bill, €164B record backlog, Gas Services & Grid Tech record highs; ~60 GW+ mid-2026 turbine backlog). MHI Energy Systems (FY25: 35 large-frame GTCC = 16 GW orders, 35 GW backlog; 1H FY26: 19 units / 8 GW, ~37 GW backlog)."
+  key_sites:
+    - "Greenville, SC & Schenectady, NY, US (GE Vernova H-class heavy-duty gas turbine manufacturing & HQ)"
+    - "Berlin, DE & Charlotte, NC, US (Siemens Energy / Omterra large gas turbine manufacturing hubs)"
+    - "Takasago, Hyogo, JP & Savannah, GA, US (Mitsubishi Heavy Industries GTCC / J-class hubs)"
+  sub_tier_dependencies:
+    - "Single-crystal nickel-superalloy hot-section turbine blade investment casting (Precision Castparts / Howmet Aerospace)"
+    - "Large closed-die steel rotor forgings & specialty thermal-barrier ceramic coatings"
+    - "Refined copper generators, HRSG steam boilers & high-pressure natural-gas pipeline taps"
+  primary_source_ids:
+    - src-ge-vernova-10k-fy2025
+    - src-ge-vernova-10q-q3-2026
+    - src-siemens-energy-omterra-q4-fy2026
+    - src-mhi-fy2025-4q-qa
+  last_audited_at: "2026-12-26"
+  notes: "top_country_concentration_pct=75 represents the allied H/J-class triopoly (US/DE/JP) rather than single-country US share. Isolates GEV Power/Electrification from Wind (-$585M 9M26 EBITDA) and notes Siemens Energy AG's July 2026 rebrand to Omterra (omterra.com). Production slots are effectively booked into 2029-2031+. Live P4.03 SQLite join: 8/101 satellite-verified campuses explicitly disclose natural_gas (11.824 GW = 21.7% of all planned 54.465 GW / 39.0% of the 30.297 GW with disclosed power mix; 64 sites omit mix)."
 
 - id: grid-transformers
   name: "Large Power Transformers (LPTs), HVDC Switchgear, and GOES Electrical Steel"
   category: grid_hardware
   country_iso2s: [CH, DE, KR, US, CN]
-  dominant_geography: "Specialized Global Manufacturing (Grain-Oriented Electrical Steel bottleneck)"
-  key_monopoly_companies: ["Hitachi Energy", "Siemens Energy", "GE Vernova", "Hyundai Electric", "Nippon Steel", "Cleveland-Cliffs"]
+  dominant_geography: "Specialized Global LPT OEMs (CH/DE/US/KR) & Concentrated Hi-B GOES Steel (JP/US/CN)"
+  key_monopoly_companies: ["Hitachi Energy", "Siemens Energy", "GE Vernova", "HD Hyundai Electric", "Nippon Steel", "Cleveland-Cliffs"]
   upstream_dependency_ids: [copper-supply]
   top_country_concentration_pct: 45
   lead_time_to_diversify_years: 4
+  lead_time_years_low: 3
+  lead_time_years_high: 7
   estimated_global_halt_months_if_failed: 24
+  halt_months_low: 12
+  halt_months_high: 36
   kinetic_or_embargo_risk_level: medium
-  natural_hazard_and_climate_risk: "Extreme weather (hurricanes, wildfires, winter storms like Texas 2021) destroys aging utility transformers faster than replacements ship, worsening grid waitlists."
-  engineering_defense_and_resilience: "Federal strategic transformer reserves, domestic US GOES steel capacity expansion, and hyperscaler direct long-term reservation contracts."
-  notes: "Multi-year lead times (2-4 years) for utility-scale step-up/step-down transformers directly throttle gigawatt AI campus energization."
+  natural_hazard_and_climate_risk: "Extreme weather (hurricanes, wildfires, Texas 2021-style freezes) destroys aging utility transformers faster than replacements ship, compounding 120-210+ week UHV lead times; heavy multi-hundred-ton transport limits."
+  engineering_defense_and_resilience: "Multi-billion global OEM factory expansions (Hitachi Energy $9B global / $457M South Boston VA LPT + $528M MS; GEV Prolec GE acquisition; HD Hyundai Electric Ulsan + Alabama 765kV lines), Nippon Steel $11B U.S. Steel GOES expansion roadmap, federal reserves, and amorphous-metal core R&D."
+  annual_capacity_ceiling: "Multi-country LPT OEMs (~45% top-country share) gated by hi-B GOES electrical steel: Hitachi Energy ($9B global plan, broke ground Jun 29, 2026 on $457M South Boston VA LPT plant); GE Vernova Electrification (FY25 rev $9,642M; 9M 2026 $10,459M / $1,939M EBITDA, $46.1B RPO incl. $5.0B Prolec GE); Siemens Energy / Omterra Grid Technologies (record FY26 revenue, ~€51B segment backlog); HD Hyundai Electric (FY25 KRW 4.08T rev, #1 US 765kV UHV share); Nippon Steel (Japan GOES leader + Apr 2026 U.S. Steel integration); Cleveland-Cliffs (sole integrated US GOES producer, FY25 Steelmaking $18,063M / total $18,610M, -$1,428M net loss, ~25k FTEs)."
+  key_sites:
+    - "Ludvika & Västerås, SE / South Boston, VA, US ($457M LPT expansion, Jun 2026) — Hitachi Energy"
+    - "Nuremberg, DE & Dresden, DE — Siemens Energy / Omterra Grid Technologies"
+    - "Ulsan, KR & Montgomery, AL, US — HD Hyundai Electric 765kV UHV transformer lines"
+    - "Butler, PA & Zanesville, OH, US (Cleveland-Cliffs sole-US GOES) & Yawata/Hirohata, JP (Nippon Steel)"
+  sub_tier_dependencies:
+    - "High-permeability grain-oriented electrical steel (hi-B GOES) cold-rolled silicon steel laminations"
+    - "High-voltage condenser bushings, on-load tap changers (OLTCs) & kraft cellulose insulation board"
+    - "Continuously transposed copper winding cable & specialized 200-400+ metric-ton rail/Schnabel transport"
+  primary_source_ids:
+    - src-hitachi-energy-south-boston-va-2026
+    - src-ge-vernova-10q-q3-2026
+    - src-siemens-energy-omterra-q4-fy2026
+    - src-cleveland-cliffs-10k-fy2025
+    - src-nippon-steel-uss-electrical-steel-2026
+  last_audited_at: "2026-12-26"
+  notes: "Composite node separating diversified LPT assembly (multi-country) from concentrated hi-B GOES electrical steel (single-firm US domestic supply at Cleveland-Cliffs Butler/Zanesville, supplemented by Japan's Nippon Steel & planned U.S. Steel Big River GOES line). Multi-year LPT delivery queues (120-210+ weeks for UHV units) throttle P4.03's +33.217 GW incremental planned campus power even after generation is contracted. Counter-evidence: record OEM CapEx ($9B Hitachi Energy, Prolec GE, U.S. Steel GOES) and amorphous-metal cores ease post-2028 deficits."
 
 - id: liquid-cooling-power-gear
   name: "Direct-to-Chip Liquid Cooling CDUs, UPS, and High-Density Power Distribution"
   category: power_cooling_equipment
   country_iso2s: [US, FR, TW]
-  dominant_geography: "USA (Vertiv, Eaton), France (Schneider Electric), Taiwan (Delta Electronics)"
+  dominant_geography: "USA (Vertiv, Eaton [IE domicile]), France (Schneider Electric/Motivair), Taiwan (Delta Electronics)"
   key_monopoly_companies: ["Vertiv", "Schneider Electric", "Eaton", "Delta Electronics"]
   upstream_dependency_ids: [copper-supply, freshwater-arid-hubs]
   top_country_concentration_pct: 60
   lead_time_to_diversify_years: 2
+  lead_time_years_low: 1
+  lead_time_years_high: 4
   estimated_global_halt_months_if_failed: 12
+  halt_months_low: 6
+  halt_months_high: 18
   kinetic_or_embargo_risk_level: low
-  natural_hazard_and_climate_risk: "Rising ambient wet-bulb temperatures from climate change increase cooling energy overhead (PUE degradation) across Southern US, Middle East, and Asian hubs."
-  engineering_defense_and_resilience: "Closed-loop liquid cooling mandatory for 100kW+ Blackwell/Rubin racks, modular prefabricated power skids, and multi-continent assembly."
-  notes: "Rack power densities jumping from ~15kW to 120kW-600kW+ require specialized liquid Coolant Distribution Units (CDUs) and switchgear with stretched delivery schedules."
+  natural_hazard_and_climate_risk: "Rising ambient wet-bulb temperatures degrade heat-rejection efficiency and push southern US/Gulf/Asian campuses toward liquid/dry hybrids; coolant leak/biofouling/quick-disconnect reliability exposure."
+  engineering_defense_and_resilience: "Closed-loop direct-to-chip CDUs mandatory for 120-600 kW+ Blackwell/Rubin racks, modular prefabricated power skids (Eaton Fibrebond), multi-continent assembly, and 2025-2026 vertical M&A consolidation (Schneider/Motivair, Vertiv/PurgeRite, Eaton/$9.55B Boyd Thermal)."
+  annual_capacity_ceiling: "Rapidly consolidating 4-firm tier: Vertiv (FY25 rev $10,229.9M, $1,829.7M OP, $1,332.8M NI, $15.0B backlog [2.08x YoY vs. $7.2B], ~34k FTEs; 9M 2026 $10,236.6M [Q3 $4,312.8M +61.2% YoY, $983.8M OP, $764.5M NI]; PurgeRite acq. Dec 2025). Eaton (IE domicile; FY25 total $27,448M [97k FTEs]; isolating Electrical Americas $13,276M [29.9% OPM] + Electrical Global $6,815M from Aerospace $4,249M / Vehicle $2,505M; 9M 2026 $24,929M, $26.2B backlog, $9.55B Boyd Thermal liquid-cooling acq. Mar 12, 2026 + Fibrebond). Schneider Electric (FR; 75% Motivair stake Feb 2025, $850M EV, European CDU doubling). Delta Electronics (TW; 11M 2026 NT$686,293M +36.9% YoY; Nov NT$71,959M, Power Electronics 53% / Infrastructure 34%)."
+  key_sites:
+    - "Westerville, OH & Delaware, OH, US (Vertiv HQ & thermal management manufacturing)"
+    - "Dublin, IE (legal domicile) / Beachwood, OH, US (Eaton Electrical HQ) & Boyd Thermal global sites"
+    - "Rueil-Malmaison, FR & Buffalo, NY, US (Schneider Electric / Motivair CDU plants)"
+    - "Taipei & Taoyuan, TW (Delta Electronics high-density server power & 3MW-class CDUs)"
+  sub_tier_dependencies:
+    - "Precision brazed-plate heat exchangers, variable-speed canned-motor pumps & leak-free QDCs (quick-disconnect couplings)"
+    - "Medium-voltage switchgear, static transfer switches, high-capacity busways & UPS battery packs"
+    - "Cold-plate copper skiving & PG25/glycol thermal-loop fluid conditioning services (PurgeRite)"
+  primary_source_ids:
+    - src-vertiv-10k-fy2025
+    - src-vertiv-10q-q3-2026
+    - src-eaton-10k-fy2025
+    - src-eaton-10q-q3-2026
+    - src-schneider-motivair-acquisition-2025
+    - src-delta-nov-2026-revenue
+  last_audited_at: "2026-12-26"
+  notes: "Fastest-diversifying physical node (1/2/4 yr) yet acutely tight in 2026 due to 15 kW -> 120-600 kW+ rack jump triggering $10.4B+ in liquid-cooling M&A (Eaton/Boyd $9.55B Mar 2026 + Schneider/Motivair $850M EV Feb 2025). Resolves P4.03 satellite visibility artifact: live data_centers shows 0/101 liquid_direct_to_chip tags because Epoch's 30/101 tagged sites observe external heat rejection (evaporative towers 20 / 7.795 GW, air chillers 7 / 2.706 GW, dry condensers 1+1 hybrid) rather than indoor rack CDUs. Schneider Motivair PDF returns HTTP 403 WAF (honest null SHA)."
 
 # Layer 6 — Embodied AI & Humanoid Robotics Physical Hardware Chokepoints (Ring 2B)
 - id: ndfeb-rare-earth-magnets

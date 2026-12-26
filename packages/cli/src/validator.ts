@@ -1718,6 +1718,38 @@ export const validateDataset = (rootDir: string): ValidationReport => {
           message: `audited node (last_audited_at="${lastAuditedAt}") requires at least 1 sub_tier_dependencies entry`
         })
       }
+      if (leadLow === null) {
+        errors.push({
+          pass: 'policy',
+          table: 'supply_chokepoints',
+          location: loc,
+          message: `audited node (last_audited_at="${lastAuditedAt}") requires non-null lead_time_years_low`
+        })
+      }
+      if (leadHigh === null) {
+        errors.push({
+          pass: 'policy',
+          table: 'supply_chokepoints',
+          location: loc,
+          message: `audited node (last_audited_at="${lastAuditedAt}") requires non-null lead_time_years_high`
+        })
+      }
+      if (haltLow === null) {
+        errors.push({
+          pass: 'policy',
+          table: 'supply_chokepoints',
+          location: loc,
+          message: `audited node (last_audited_at="${lastAuditedAt}") requires non-null halt_months_low`
+        })
+      }
+      if (haltHigh === null) {
+        errors.push({
+          pass: 'policy',
+          table: 'supply_chokepoints',
+          location: loc,
+          message: `audited node (last_audited_at="${lastAuditedAt}") requires non-null halt_months_high`
+        })
+      }
     }
   }
 

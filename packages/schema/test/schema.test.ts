@@ -19,6 +19,7 @@ import {
   KeyFigureSchema,
   OccupationAutomationExposureSchema,
   OpenAlexFieldStatSchema,
+  OrganizationSchema,
   PrimarySourceSchema,
   ProgressBlockerSchema,
   RegimeHypothesisSchema,
@@ -1078,6 +1079,47 @@ describe('@ai-research/schema governance and policy invariants', () => {
     expect(badNegLeadLow.success).toBe(false)
     expect(badNegHaltHigh.success).toBe(false)
     expect(badAuditDate.success).toBe(false)
+  })
+
+  test('OrganizationSchema accepts industrial_supplier with populated or null sec_cik and rejects invalid CIK', () => {
+    const validWithCik = OrganizationSchema.safeParse({
+      id: 'ge-vernova',
+      name: 'GE Vernova Inc.',
+      org_type: 'industrial_supplier',
+      country_iso2: 'US',
+      sec_cik: '0001996810',
+      founded_year: 2024,
+      official_urls: ['https://www.gevernova.com']
+    })
+    const validNoCik = OrganizationSchema.safeParse({
+      id: 'sibelco',
+      name: 'SCR-Sibelco NV',
+      org_type: 'industrial_supplier',
+      country_iso2: 'BE',
+      sec_cik: null,
+      founded_year: 1872,
+      official_urls: ['https://www.sibelco.com']
+    })
+    const validChipmaker = OrganizationSchema.safeParse({
+      id: 'synopsys',
+      name: 'Synopsys, Inc.',
+      org_type: 'chipmaker',
+      country_iso2: 'US',
+      sec_cik: '0000883241',
+      founded_year: 1986,
+      official_urls: ['https://www.synopsys.com']
+    })
+    const badCik = OrganizationSchema.safeParse({
+      id: 'bad-supplier',
+      name: 'Bad CIK Supplier',
+      org_type: 'industrial_supplier',
+      country_iso2: 'US',
+      sec_cik: '12345'
+    })
+    expect(validWithCik.success).toBe(true)
+    expect(validNoCik.success).toBe(true)
+    expect(validChipmaker.success).toBe(true)
+    expect(badCik.success).toBe(false)
   })
 
   test('emitJsonSchemas generates valid JSON Schema for every registered dataset table', () => {

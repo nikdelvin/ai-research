@@ -26,6 +26,7 @@ export const OrganizationSchema = z.object({
     'open_collective',
     'chipmaker',
     'robotics_oem',
+    'industrial_supplier',
     'capital_investor',
     'sovereign',
     'eval_org',
