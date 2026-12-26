@@ -2198,5 +2198,122 @@
       "ROADMAP.md"
     ],
     "user_override_applied": false
+  },
+  {
+    "step_id": "P4.20",
+    "phase": 4,
+    "recorded_at": "2026-12-26T19:03:00.000Z",
+    "question_id": "P4.20-Q1",
+    "topic": "Additive MacroEconomicSeriesSchema Extension & sociology_indicators FTS5 Indexing",
+    "question": "MacroEconomicSeriesSchema currently omits 'quarterly' from period_granularity and lacks dedicated metric_name enums for white-collar sector payroll headcount (k), raw SAAR CapEx USD billions, Indeed job postings indices, JOLTS hires rates, and NY Fed recent-grad underemployment, while sociology_indicators lacks FTS5 searchFields. How should P4.20 extend the schemas while preserving the 55-table manifest and all append_only rows?",
+    "options": [
+      "(Recommended) Keep DATASET_MANIFEST.length === 55, keep append_only on both macro_labor_series (2,823 P4.18 rows untouched) and sociology_indicators (765 existing rows untouched). Extend MacroEconomicSeriesSchema strictly additively: add 'quarterly' to period_granularity and add 5 metrics to metric_name ('white_collar_employment_k', 'ict_capex_usd_b', 'job_postings_index', 'jolts_hires_rate_pct', 'recent_grad_underemployment_pct'). Leave SociologyIndicatorSchema unchanged and wire FTS5 searchFields (title: 'record_id', body: ['country_iso2', 'period', 'segment', 'metric_name', 'unit']) on sociology_indicators in manifest.ts.",
+      "Force quarterly BEA/BLS series into fake 'monthly' dates (2026-07 instead of 2026-Q3) and overload white_collar_wage_index with payroll headcounts, JOLTS hires rates, and Indeed postings indices.",
+      "Add a 56th canonical macro-labor table, breaking the 55-table manifest contract and downstream Parquet/Croissant schema parity."
+    ],
+    "recommended_option": "(Recommended) Keep DATASET_MANIFEST.length === 55, keep append_only on both macro_labor_series (2,823 P4.18 rows untouched) and sociology_indicators (765 existing rows untouched). Extend MacroEconomicSeriesSchema strictly additively: add 'quarterly' to period_granularity and add 5 metrics to metric_name ('white_collar_employment_k', 'ict_capex_usd_b', 'job_postings_index', 'jolts_hires_rate_pct', 'recent_grad_underemployment_pct'). Leave SociologyIndicatorSchema unchanged and wire FTS5 searchFields (title: 'record_id', body: ['country_iso2', 'period', 'segment', 'metric_name', 'unit']) on sociology_indicators in manifest.ts.",
+    "chosen_option": "(Recommended) Keep DATASET_MANIFEST.length === 55, keep append_only on both macro_labor_series (2,823 P4.18 rows untouched) and sociology_indicators (765 existing rows untouched). Extend MacroEconomicSeriesSchema strictly additively: add 'quarterly' to period_granularity and add 5 metrics to metric_name ('white_collar_employment_k', 'ict_capex_usd_b', 'job_postings_index', 'jolts_hires_rate_pct', 'recent_grad_underemployment_pct'). Leave SociologyIndicatorSchema unchanged and wire FTS5 searchFields (title: 'record_id', body: ['country_iso2', 'period', 'segment', 'metric_name', 'unit']) on sociology_indicators in manifest.ts.",
+    "rationale": "Keeping DATASET_MANIFEST.length === 55 preserves full SQLite/Parquet/Croissant compatibility established across P4.12-P4.19. Native 'quarterly' granularity keeps BEA NIPA and BLS productivity series temporally exact, dedicated metrics prevent overloading wage indices, and FTS5 makes new Apprenticeship Cliff records searchable via bun run search.",
+    "reversibility": "moderate",
+    "affected_files": [
+      "packages/schema/src/macro.ts",
+      "packages/schema/src/manifest.ts",
+      "packages/schema/test/schema.test.ts"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P4.20",
+    "phase": 4,
+    "recorded_at": "2026-12-26T19:03:00.000Z",
+    "question_id": "P4.20-Q2",
+    "topic": "Zero-Auth Five-Stream Official Government Adapter #41 (fred-bls.ts) & Row-Volume Discipline",
+    "question": "Live probing uncovered 8 upstream quirks (W209RC1Q027SBEA discontinued, FRED 404s on NAICS 2022 tech CES/JOLTS, CES5051820001 retired, Census C30 reverse-chronological Oct-26p, NY Fed broken .xlsx & frozen 2023 file, BLS CPS 11b archive shift & 2020 Software developers break, daily Indeed bloat, no API keys in .env). How should Adapter #41 source, cadence, and cache all streams?",
+    "options": [
+      "(Recommended) Implement zero-auth Adapter #41 (id: 'fred-bls', requiredEnvVars: [], optionalEnvVars: ['FRED_API_KEY', 'BLS_API_KEY']) caching under .cache/raw/fred-bls/<YYYY-MM-DD>/: (1) FRED fredgraph.csv (1990-Q1..2026-Q3 BEA NIPA/BLS labor share, annual W270RE1A156NBEA, macro/sector labor series, monthly-averaged Indeed Hiring Lab indices); (2) 1 batched BLS API v1 POST (2017-2026, 17 NAICS 51/54 & JOLTS series); (3) Census C30 privsatime.xlsx Private SA (2017-01..2026-10 monthly + 2014-2016 annual means + quarterly DC construction % GDP); (4) 4 NY Fed College Labor Market CSVs (2017-01..2026-09 monthly + 1990-2016 annual means + 1990-2025 real wages + 14-major snapshot); (5) 7 BLS CPS Table 11b HTMLs (2019-2025 Age 20-24 & 16-24 shares emitted to both sociology_indicators and macro_labor_series). Target ~5,500-7,000 macro_labor_series + ~100-130 sociology_indicators rows.",
+      "Require FRED_API_KEY + BLS_API_KEY in .env (violating V11 and breaking V02 zero-auth replay) and omit Census C30, NY Fed CSVs, and BLS CPS Table 11b.",
+      "Emit raw daily Indeed Hiring Lab rows and unfiltered 1990-2026 monthly series (>25,000 noisy low-signal rows)."
+    ],
+    "recommended_option": "(Recommended) Implement zero-auth Adapter #41 (id: 'fred-bls', requiredEnvVars: [], optionalEnvVars: ['FRED_API_KEY', 'BLS_API_KEY']) caching under .cache/raw/fred-bls/<YYYY-MM-DD>/: (1) FRED fredgraph.csv (1990-Q1..2026-Q3 BEA NIPA/BLS labor share, annual W270RE1A156NBEA, macro/sector labor series, monthly-averaged Indeed Hiring Lab indices); (2) 1 batched BLS API v1 POST (2017-2026, 17 NAICS 51/54 & JOLTS series); (3) Census C30 privsatime.xlsx Private SA (2017-01..2026-10 monthly + 2014-2016 annual means + quarterly DC construction % GDP); (4) 4 NY Fed College Labor Market CSVs (2017-01..2026-09 monthly + 1990-2016 annual means + 1990-2025 real wages + 14-major snapshot); (5) 7 BLS CPS Table 11b HTMLs (2019-2025 Age 20-24 & 16-24 shares emitted to both sociology_indicators and macro_labor_series). Target ~5,500-7,000 macro_labor_series + ~100-130 sociology_indicators rows.",
+    "chosen_option": "(Recommended) Implement zero-auth Adapter #41 (id: 'fred-bls', requiredEnvVars: [], optionalEnvVars: ['FRED_API_KEY', 'BLS_API_KEY']) caching under .cache/raw/fred-bls/<YYYY-MM-DD>/: (1) FRED fredgraph.csv (1990-Q1..2026-Q3 BEA NIPA/BLS labor share, annual W270RE1A156NBEA, macro/sector labor series, monthly-averaged Indeed Hiring Lab indices); (2) 1 batched BLS API v1 POST (2017-2026, 17 NAICS 51/54 & JOLTS series); (3) Census C30 privsatime.xlsx Private SA (2017-01..2026-10 monthly + 2014-2016 annual means + quarterly DC construction % GDP); (4) 4 NY Fed College Labor Market CSVs (2017-01..2026-09 monthly + 1990-2016 annual means + 1990-2025 real wages + 14-major snapshot); (5) 7 BLS CPS Table 11b HTMLs (2019-2025 Age 20-24 & 16-24 shares emitted to both sociology_indicators and macro_labor_series). Target ~5,500-7,000 macro_labor_series + ~100-130 sociology_indicators rows.",
+    "rationale": "Every stream runs zero-auth with real SHA-256 caching and 0-diff offline replay (V02/V11). One batched BLS POST respects the 25-series/10-year/25-req/day anonymous limit, and Census C30 plus NY Fed plus BLS CPS 11b fulfill every ROADMAP.md CapEx and Apprenticeship Cliff requirement without daily-row bloat.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/pipeline/src/adapters/fred-bls.ts",
+      "packages/pipeline/src/index.ts",
+      "packages/pipeline/src/rate-limiter.ts",
+      "data/registries/providers.yaml",
+      "data/observations/sources.jsonl"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P4.20",
+    "phase": 4,
+    "recorded_at": "2026-12-26T19:03:00.000Z",
+    "question_id": "P4.20-Q3",
+    "topic": "Three-Layer ICT CapEx Attribution, Real-vs-Nominal Wage Deflation & Flow-vs-Stock Counter-Evidence",
+    "question": "Broad BEA ICT (A679 = 5.38% GDP) mixes non-AI software, COE/GDP % and BLS PRS85006173 differ in units with most decline occurring pre-2019, inflation accounts for much of nominal wage growth, and NY Fed/Indeed flow distress coexists with stable BLS CPS 11b 20-24 stock and Legal/Consulting/R&D growth. How should P4.20 structure attribution and counter-evidence?",
+    "options": [
+      "(Recommended) Stratify CapEx % GDP across 3 layers (B935 Computers 1.55% GDP / $513.2B SAAR; B935 + Census C30 Data center 1.87% GDP / $618.4B SAAR; broad A679 ICT 5.38% GDP / $1,779.7B SAAR, reconciled against P4.12 5-hyperscaler FY2025 $378.72B); emit both nominal (usd_per_hour) and CPIAUCSL-deflated real (real_usd_per_hour_2022, 2022-11 base) BLS CES wages; isolate BEA COE/GDP & COE/GDI (percent) from BLS PRS85006173 (index_2017_100); and frame the Apprenticeship Cliff as a Flow-vs-Stock Paradox steelmanning ZIRP unwind, DFII10 real yields, CS/CE supply surge, pre-2019 secular decline, and 80.7% prime-age EPOP.",
+      "Report only broad A679 5.38% GDP as 'pure AI CapEx' and omit BLS CPS 11b stock stability, Legal/Consulting growth, and ZIRP/CS-supply confounders.",
+      "Emit nominal wages only and omit NY Fed/Indeed flow indicators."
+    ],
+    "recommended_option": "(Recommended) Stratify CapEx % GDP across 3 layers (B935 Computers 1.55% GDP / $513.2B SAAR; B935 + Census C30 Data center 1.87% GDP / $618.4B SAAR; broad A679 ICT 5.38% GDP / $1,779.7B SAAR, reconciled against P4.12 5-hyperscaler FY2025 $378.72B); emit both nominal (usd_per_hour) and CPIAUCSL-deflated real (real_usd_per_hour_2022, 2022-11 base) BLS CES wages; isolate BEA COE/GDP & COE/GDI (percent) from BLS PRS85006173 (index_2017_100); and frame the Apprenticeship Cliff as a Flow-vs-Stock Paradox steelmanning ZIRP unwind, DFII10 real yields, CS/CE supply surge, pre-2019 secular decline, and 80.7% prime-age EPOP.",
+    "chosen_option": "(Recommended) Stratify CapEx % GDP across 3 layers (B935 Computers 1.55% GDP / $513.2B SAAR; B935 + Census C30 Data center 1.87% GDP / $618.4B SAAR; broad A679 ICT 5.38% GDP / $1,779.7B SAAR, reconciled against P4.12 5-hyperscaler FY2025 $378.72B); emit both nominal (usd_per_hour) and CPIAUCSL-deflated real (real_usd_per_hour_2022, 2022-11 base) BLS CES wages; isolate BEA COE/GDP & COE/GDI (percent) from BLS PRS85006173 (index_2017_100); and frame the Apprenticeship Cliff as a Flow-vs-Stock Paradox steelmanning ZIRP unwind, DFII10 real yields, CS/CE supply surge, pre-2019 secular decline, and 80.7% prime-age EPOP.",
+    "rationale": "Three-tier attribution prevents overstating broad ICT investment as pure AI CapEx in P4.21-P4.22 cliometrics, CPI deflation separates real wage gains from inflation, unit isolation avoids mixing COE/GDP % with PRS85006173 index points, and documenting the Flow-vs-Stock Paradox upholds AGENTS.md section 4 bidirectional falsification.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/pipeline/src/adapters/fred-bls.ts",
+      "content/macro/fred-bls-macro-labor-and-investment-2026.md",
+      "data/synthesis/findings.jsonl"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P4.20",
+    "phase": 4,
+    "recorded_at": "2026-12-26T19:03:00.000Z",
+    "question_id": "P4.20-Q4",
+    "topic": "SQLite Views #40 & #41 (40 -> 42 JSON Exports), Dossier, Blocker #11, Mechanism & Paper VIII Finding #55",
+    "question": "Downstream steps P4.21-P4.23 and P5.04/P5.08 consume macro_labor_series and sociology_indicators directly. Should P4.20 ship both reusable SQLite analytical views, the empirical dossier, Blocker #11 / Mechanism updates, and Finding #55 immediately?",
+    "options": [
+      "(Recommended) Add 2 SQLite views in db-builder.ts (39 -> 41 SQL views / 40 -> 42 JSON exports): #40 v_macro_capex_and_labor_share (quarterly 1990-Q1..2026-Q3 panel with ict_vs_2000q4_peak_pp & computers_plus_dc_pct_gdp) and #41 v_white_collar_and_apprenticeship_cliff (monthly/annual CES, JOLTS, Indeed, NY Fed, BLS CPS 11b panel). Author 7-section dossier content/macro/fred-bls-macro-labor-and-investment-2026.md; enrich blk/macro-demand-fiscal-shock (severity 3/5) and mech-dual-front-displacement-fiscal-contraction (empirical_status: 'partially_observed'); and append Paper VIII Finding #55 (E1_DISCLOSED_EXACT).",
+      "Populate raw JSONL rows only and defer SQL views, dossier, and Finding #55 to P4.23."
+    ],
+    "recommended_option": "(Recommended) Add 2 SQLite views in db-builder.ts (39 -> 41 SQL views / 40 -> 42 JSON exports): #40 v_macro_capex_and_labor_share (quarterly 1990-Q1..2026-Q3 panel with ict_vs_2000q4_peak_pp & computers_plus_dc_pct_gdp) and #41 v_white_collar_and_apprenticeship_cliff (monthly/annual CES, JOLTS, Indeed, NY Fed, BLS CPS 11b panel). Author 7-section dossier content/macro/fred-bls-macro-labor-and-investment-2026.md; enrich blk/macro-demand-fiscal-shock (severity 3/5) and mech-dual-front-displacement-fiscal-contraction (empirical_status: 'partially_observed'); and append Paper VIII Finding #55 (E1_DISCLOSED_EXACT).",
+    "chosen_option": "(Recommended) Add 2 SQLite views in db-builder.ts (39 -> 41 SQL views / 40 -> 42 JSON exports): #40 v_macro_capex_and_labor_share (quarterly 1990-Q1..2026-Q3 panel with ict_vs_2000q4_peak_pp & computers_plus_dc_pct_gdp) and #41 v_white_collar_and_apprenticeship_cliff (monthly/annual CES, JOLTS, Indeed, NY Fed, BLS CPS 11b panel). Author 7-section dossier content/macro/fred-bls-macro-labor-and-investment-2026.md; enrich blk/macro-demand-fiscal-shock (severity 3/5) and mech-dual-front-displacement-fiscal-contraction (empirical_status: 'partially_observed'); and append Paper VIII Finding #55 (E1_DISCLOSED_EXACT).",
+    "rationale": "Shipping reusable analytical views #40-#41, the SQLite-anchored dossier, Blocker #11 / Mechanism updates, and Finding #55 matches P4.03-P4.19 conventions and gives P4.21-P4.23 and P5.04/P5.08 query-ready reconciled panels.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/cli/src/db-builder.ts",
+      "content/macro/fred-bls-macro-labor-and-investment-2026.md",
+      "data/registries/blockers.yaml",
+      "data/synthesis/mechanisms.yaml",
+      "data/synthesis/findings.jsonl"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P4.20",
+    "phase": 4,
+    "recorded_at": "2026-12-26T19:03:00.000Z",
+    "question_id": "P4.20-Q5",
+    "topic": "Hardened validator.ts Pass 4aa & Pass 4k Mechanical Guards + Deterministic Offline-Replay Tests",
+    "question": "Adding fred-bls rows into macro_labor_series (alongside 2,823 P4.18 rows) and BLS CPS 11b rows into sociology_indicators (alongside 765 Ring 1B rows) needs mechanical cross-field guards against unit mixing, malformed quarters, out-of-range ratios, missing segments, and duplicate tuples. Which CI invariants and tests should guard both tables?",
+    "options": [
+      "(Recommended) Extend validator.ts Pass 4aa (preserving all 6 P4.18 checks): add quarterly regex (/^\\d{4}-Q[1-4]$/), enforce canonical units & domain bounds on all P4.20 metrics, and require non-null region_or_segment, observation_kind, period_granularity, and evidence_tier on all fred-bls rows. Extend Pass 4k with composite uniqueness on (country_iso2, period, segment ?? '', metric_name, source_id). Bump viewsWritten.length 40 -> 42 + add negative Pass 4aa/4k tests in pipeline.test.ts, and add fred-bls.test.ts verifying all 5 stream parsers and 0-diff/0-conflict append_only offline replay.",
+      "Rely solely on Zod row validation without unit/bounds/granularity or Pass 4k uniqueness guards."
+    ],
+    "recommended_option": "(Recommended) Extend validator.ts Pass 4aa (preserving all 6 P4.18 checks): add quarterly regex (/^\\d{4}-Q[1-4]$/), enforce canonical units & domain bounds on all P4.20 metrics, and require non-null region_or_segment, observation_kind, period_granularity, and evidence_tier on all fred-bls rows. Extend Pass 4k with composite uniqueness on (country_iso2, period, segment ?? '', metric_name, source_id). Bump viewsWritten.length 40 -> 42 + add negative Pass 4aa/4k tests in pipeline.test.ts, and add fred-bls.test.ts verifying all 5 stream parsers and 0-diff/0-conflict append_only offline replay.",
+    "chosen_option": "(Recommended) Extend validator.ts Pass 4aa (preserving all 6 P4.18 checks): add quarterly regex (/^\\d{4}-Q[1-4]$/), enforce canonical units & domain bounds on all P4.20 metrics, and require non-null region_or_segment, observation_kind, period_granularity, and evidence_tier on all fred-bls rows. Extend Pass 4k with composite uniqueness on (country_iso2, period, segment ?? '', metric_name, source_id). Bump viewsWritten.length 40 -> 42 + add negative Pass 4aa/4k tests in pipeline.test.ts, and add fred-bls.test.ts verifying all 5 stream parsers and 0-diff/0-conflict append_only offline replay.",
+    "rationale": "Mechanical Pass 4aa and Pass 4k guards prevent unit confusion, bad quarter formats, missing segments, and duplicates when P5.04 later appends ILOSTAT/Eurostat rows into macro_labor_series, while fixture tests and double replay lock V02 offline compliance.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/cli/src/validator.ts",
+      "packages/cli/test/pipeline.test.ts",
+      "packages/pipeline/test/fred-bls.test.ts"
+    ],
+    "user_override_applied": false
   }
 ]
