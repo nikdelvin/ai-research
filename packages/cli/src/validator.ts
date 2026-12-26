@@ -2425,7 +2425,7 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     }
   }
 
-  // Pass 4y: Structured financing deals anti-double-counting, temporal, GAAP-mechanism, and SEC provenance invariants
+  // Pass 4y: Structured financing deals anti-double-counting, temporal, GAAP-mechanism, SEC provenance & P4.16 credit-chain invariants (11 checks)
   const sourceUrlById = new Map<string, string>()
   for (const src of parsed.sources) {
     if (typeof src.source_id === 'string' && typeof src.canonical_url === 'string') {
@@ -2462,11 +2462,21 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     const secondarySrcIds = Array.isArray(row.secondary_source_ids)
       ? row.secondary_source_ids.filter((v): v is string => typeof v === 'string')
       : []
+    const ultimateRiskHolders = Array.isArray(row.ultimate_risk_holder_classes)
+      ? row.ultimate_risk_holder_classes.filter((v): v is string => typeof v === 'string')
+      : []
+    const covenantNotes =
+      typeof row.covenant_and_redemption_notes === 'string' ? row.covenant_and_redemption_notes.trim() : ''
+    const liquidityMismatch =
+      typeof row.liquidity_mismatch_severity === 'string' ? row.liquidity_mismatch_severity : 'not_applicable'
+    const contagionAnalog =
+      typeof row.contagion_analog_classification === 'string' ? row.contagion_analog_classification : 'not_applicable'
 
     for (const [fieldName, values] of [
       ['gaap_accounting_mechanism', mechanisms],
       ['counterparty_org_ids', counterpartyIds],
-      ['secondary_source_ids', secondarySrcIds]
+      ['secondary_source_ids', secondarySrcIds],
+      ['ultimate_risk_holder_classes', ultimateRiskHolders]
     ] as const) {
       const seen = new Set<string>()
       for (const val of values) {
@@ -2577,6 +2587,71 @@ export const validateDataset = (rootDir: string): ValidationReport => {
           location: loc,
           message:
             'evidence_tier="E1_DISCLOSED_EXACT" linked to SEC EDGAR filing requires non-null sec_accession_number'
+        })
+      }
+    }
+
+    if (dealType === 'insurer_pension_credit_channel' && includeNet) {
+      errors.push({
+        pass: 'policy',
+        table: 'structured_financing_deals',
+        location: loc,
+        message: 'deal_type="insurer_pension_credit_channel" must set include_in_net_off_bs_sum=false'
+      })
+    }
+
+    if (dealType === 'private_credit_dc_financing' || dealType === 'insurer_pension_credit_channel') {
+      if (ultimateRiskHolders.length < 1) {
+        errors.push({
+          pass: 'policy',
+          table: 'structured_financing_deals',
+          location: loc,
+          message: `deal_type="${dealType}" requires at least 1 ultimate_risk_holder_classes entry`
+        })
+      }
+      if (liquidityMismatch === 'not_applicable') {
+        errors.push({
+          pass: 'policy',
+          table: 'structured_financing_deals',
+          location: loc,
+          message: `deal_type="${dealType}" requires liquidity_mismatch_severity != "not_applicable"`
+        })
+      }
+      if (contagionAnalog === 'not_applicable') {
+        errors.push({
+          pass: 'policy',
+          table: 'structured_financing_deals',
+          location: loc,
+          message: `deal_type="${dealType}" requires contagion_analog_classification != "not_applicable"`
+        })
+      }
+      if (covenantNotes.length === 0) {
+        errors.push({
+          pass: 'policy',
+          table: 'structured_financing_deals',
+          location: loc,
+          message: `deal_type="${dealType}" requires non-null covenant_and_redemption_notes`
+        })
+      }
+    }
+
+    if (contagionAnalog === 'historical_2008_benchmark') {
+      if (dealStatus !== 'historical_benchmark') {
+        errors.push({
+          pass: 'policy',
+          table: 'structured_financing_deals',
+          location: loc,
+          message:
+            'contagion_analog_classification="historical_2008_benchmark" requires deal_status="historical_benchmark"'
+        })
+      }
+      if (includeNet) {
+        errors.push({
+          pass: 'policy',
+          table: 'structured_financing_deals',
+          location: loc,
+          message:
+            'contagion_analog_classification="historical_2008_benchmark" must set include_in_net_off_bs_sum=false'
         })
       }
     }

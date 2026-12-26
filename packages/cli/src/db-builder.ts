@@ -1566,7 +1566,16 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
         d.economic_risk_holder_notes,
         d.source_id,
         ps.title AS source_title,
-        ps.canonical_url AS source_url
+        ps.canonical_url AS source_url,
+        d.ultimate_risk_holder_classes,
+        d.credit_rating_or_naic_tier,
+        d.rating_regime,
+        d.coupon_or_spread_bps_note,
+        d.maturity_year_or_range,
+        d.covenant_and_redemption_notes,
+        d.liquidity_mismatch_severity,
+        d.bank_interlinkage_channel,
+        d.contagion_analog_classification
       FROM structured_financing_deals d
       JOIN orgs o ON o.id = d.sponsor_org_id
       JOIN sources ps ON ps.source_id = d.source_id
@@ -1647,6 +1656,111 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
       LEFT JOIN chip_specs cs ON cs.gpu_gen = p.gpu_generation
       WHERE p.pricing_kind IN ('gpu_cloud_rental', 'gpu_secondary_hardware')
       ORDER BY p.pricing_kind ASC, p.gpu_generation ASC, p.observed_at DESC, p.provider_host ASC, p.pricing_tier ASC
+    `
+  },
+  {
+    name: 'v_private_credit_contagion',
+    sql: `
+      CREATE VIEW v_private_credit_contagion AS
+      WITH latest_fin AS (
+        SELECT
+          org_id,
+          fiscal_period,
+          total_debt_usd_b,
+          off_balance_sheet_leases_spv_usd_b,
+          operating_cash_flow_usd_b,
+          capex_usd_b,
+          free_cash_flow_usd_b,
+          ROW_NUMBER() OVER (PARTITION BY org_id ORDER BY period_end_date DESC, filing_type ASC) AS rn
+        FROM corporate_financials
+      ),
+      latest_macro AS (
+        SELECT
+          period AS macro_period,
+          shiller_cape AS macro_shiller_cape,
+          hy_credit_spread_bps AS macro_hy_oas_bps,
+          ig_credit_spread_bps AS macro_ig_oas_bps,
+          baa_10y_spread_bps AS macro_baa10y_bps,
+          real_10y_yield_pct AS macro_real_10y_yield_pct
+        FROM equity_valuations
+        WHERE entity_scope = 'market_index' AND hy_credit_spread_bps IS NOT NULL
+        ORDER BY period DESC
+        LIMIT 1
+      )
+      SELECT
+        d.deal_id,
+        d.deal_name,
+        d.deal_type,
+        d.deal_status,
+        d.sponsor_org_id,
+        o.name AS sponsor_name,
+        o.org_type AS sponsor_org_type,
+        d.counterparty_org_ids,
+        d.counterparty_orgs,
+        d.spv_or_vehicle_name,
+        d.announced_date,
+        d.as_of_date,
+        d.evidence_tier,
+        d.principal_or_commitment_usd_b,
+        d.on_balance_sheet_recognized_usd_b,
+        d.off_balance_sheet_contingent_usd_b,
+        d.reconsolidation_overlap_group,
+        d.include_in_net_off_bs_sum,
+        CASE
+          WHEN d.include_in_net_off_bs_sum = 1 AND d.deal_status != 'historical_benchmark'
+            THEN COALESCE(d.off_balance_sheet_contingent_usd_b, 0)
+          ELSE 0
+        END AS net_off_bs_contribution_usd_b,
+        d.gaap_accounting_mechanism,
+        d.ultimate_risk_holder_classes,
+        d.credit_rating_or_naic_tier,
+        d.rating_regime,
+        d.coupon_or_spread_bps_note,
+        d.maturity_year_or_range,
+        d.covenant_and_redemption_notes,
+        d.liquidity_mismatch_severity,
+        d.bank_interlinkage_channel,
+        d.contagion_analog_classification,
+        lf.fiscal_period AS sponsor_latest_fiscal_period,
+        lf.total_debt_usd_b AS sponsor_on_bs_debt_usd_b,
+        lf.off_balance_sheet_leases_spv_usd_b AS sponsor_reported_off_bs_usd_b,
+        lf.operating_cash_flow_usd_b AS sponsor_latest_ocf_usd_b,
+        lf.capex_usd_b AS sponsor_latest_capex_usd_b,
+        lf.free_cash_flow_usd_b AS sponsor_latest_fcf_usd_b,
+        lm.macro_period,
+        lm.macro_shiller_cape,
+        lm.macro_hy_oas_bps,
+        lm.macro_ig_oas_bps,
+        lm.macro_baa10y_bps,
+        lm.macro_real_10y_yield_pct,
+        d.economic_risk_holder_notes,
+        d.source_id,
+        ps.title AS source_title,
+        ps.canonical_url AS source_url
+      FROM structured_financing_deals d
+      JOIN orgs o ON o.id = d.sponsor_org_id
+      JOIN sources ps ON ps.source_id = d.source_id
+      LEFT JOIN latest_fin lf ON lf.org_id = d.sponsor_org_id AND lf.rn = 1
+      CROSS JOIN latest_macro lm
+      WHERE d.deal_type IN (
+        'off_balance_sheet_spv',
+        'vendor_lease_backstop',
+        'gpu_collateralized_debt',
+        'private_credit_dc_financing',
+        'insurer_pension_credit_channel'
+      ) OR d.deal_status = 'historical_benchmark'
+      ORDER BY
+        CASE WHEN d.deal_status = 'historical_benchmark' THEN 1 ELSE 0 END ASC,
+        CASE d.deal_type
+          WHEN 'insurer_pension_credit_channel' THEN 0
+          WHEN 'private_credit_dc_financing' THEN 1
+          WHEN 'off_balance_sheet_spv' THEN 2
+          WHEN 'vendor_lease_backstop' THEN 3
+          WHEN 'gpu_collateralized_debt' THEN 4
+          ELSE 5
+        END ASC,
+        d.principal_or_commitment_usd_b DESC,
+        d.deal_id ASC
     `
   }
 ]

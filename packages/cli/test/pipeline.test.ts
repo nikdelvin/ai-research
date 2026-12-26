@@ -128,7 +128,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(existsSync(dbResult.dbPath)).toBe(true)
       expect(existsSync(dbResult.croissantPath)).toBe(true)
       expect(dbResult.ftsIndexedRows).toBeGreaterThanOrEqual(200)
-      expect(dbResult.viewsWritten.length).toBe(34)
+      expect(dbResult.viewsWritten.length).toBe(35)
       expect(existsSync(join(tmpDist, 'views', 'v_geopolitical_export_controls.json'))).toBe(true)
       expect(existsSync(join(tmpDist, 'views', 'v_supply_chain_disasters.json'))).toBe(true)
       expect(existsSync(join(tmpDist, 'views', 'v_spof_blast_radius.json'))).toBe(true)
@@ -2881,6 +2881,192 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
             e.table === 'structured_financing_deals' &&
             e.location.includes('deal-p4y-bad-circular-and-e1') &&
             e.message.includes('requires non-null sec_accession_number')
+        )
+      ).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  })
+
+  test('Pass 4y #8-#11 enforce credit-chain dedup, channel anti-double-counting, completeness & 2008 benchmark isolation', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-pass4y-p416-'))
+    try {
+      copyRepoToTmp(tmp)
+      writeFileSync(
+        join(tmp, 'data', 'macro', 'structured-financing-deals.jsonl'),
+        `${[
+          JSON.stringify({
+            deal_id: 'deal-p416-valid-channel',
+            deal_name: 'Valid Insurer Credit Channel Control',
+            deal_type: 'insurer_pension_credit_channel',
+            sponsor_org_id: 'apollo-global',
+            counterparty_orgs: ['Apollo / Athene'],
+            counterparty_org_ids: ['apollo-global'],
+            announced_date: '2026-09-30',
+            as_of_date: '2026-09-30',
+            evidence_tier: 'E1_DISCLOSED_EXACT',
+            principal_or_commitment_usd_b: 1073.599,
+            gaap_accounting_mechanism: ['private_letter_rating_naic_rbc'],
+            include_in_net_off_bs_sum: false,
+            ultimate_risk_holder_classes: ['life_insurer_general_account', 'reinsurer_offshore_bermuda'],
+            rating_regime: 'private_letter_rating',
+            covenant_and_redemption_notes: '87% deferred annuities carry surrender charges.',
+            liquidity_mismatch_severity: 'moderate',
+            contagion_analog_classification: 'hybrid_bifurcated',
+            economic_risk_holder_notes: 'Valid P4.16 control row satisfying all 11 Pass 4y invariants.',
+            source_id: 'src-meta-ai-10k-fy2025',
+            sec_accession_number: '0001858681-26-000067'
+          }),
+          JSON.stringify({
+            deal_id: 'deal-p416-dup-holders',
+            deal_name: 'Duplicate Risk Holders',
+            deal_type: 'private_credit_dc_financing',
+            sponsor_org_id: 'blue-owl',
+            counterparty_orgs: ['Blue Owl'],
+            counterparty_org_ids: ['blue-owl'],
+            announced_date: '2026-06-01',
+            as_of_date: '2026-09-30',
+            evidence_tier: 'E2_DISCLOSED_QUALITATIVE',
+            principal_or_commitment_usd_b: 15.0,
+            gaap_accounting_mechanism: ['rule_144a_private_placement'],
+            include_in_net_off_bs_sum: false,
+            ultimate_risk_holder_classes: ['private_credit_fund', 'private_credit_fund'],
+            covenant_and_redemption_notes: 'Closed-end commitment vehicle.',
+            liquidity_mismatch_severity: 'low',
+            contagion_analog_classification: '2001_equity_contained',
+            economic_risk_holder_notes: 'Triggers Pass 4y #8 duplicate ultimate_risk_holder_classes.',
+            source_id: 'src-meta-ai-10k-fy2025'
+          }),
+          JSON.stringify({
+            deal_id: 'deal-p416-bad-channel-sum',
+            deal_name: 'Channel Double Counting Into Off-BS Sum',
+            deal_type: 'insurer_pension_credit_channel',
+            sponsor_org_id: 'blackstone',
+            counterparty_orgs: ['Blackstone'],
+            counterparty_org_ids: ['blackstone'],
+            announced_date: '2026-09-30',
+            as_of_date: '2026-09-30',
+            evidence_tier: 'E2_DISCLOSED_QUALITATIVE',
+            principal_or_commitment_usd_b: 480.0,
+            gaap_accounting_mechanism: ['bank_nbfi_credit_line_leverage'],
+            include_in_net_off_bs_sum: true,
+            ultimate_risk_holder_classes: ['semi_liquid_bdc_interval'],
+            covenant_and_redemption_notes: 'Quarterly 5% tender cap.',
+            liquidity_mismatch_severity: 'high',
+            contagion_analog_classification: 'hybrid_bifurcated',
+            economic_risk_holder_notes: 'Triggers Pass 4y #9 include_in_net_off_bs_sum guard.',
+            source_id: 'src-meta-ai-10k-fy2025'
+          }),
+          JSON.stringify({
+            deal_id: 'deal-p416-incomplete-dc',
+            deal_name: 'Incomplete Private Credit DC Row',
+            deal_type: 'private_credit_dc_financing',
+            sponsor_org_id: 'blackrock',
+            counterparty_orgs: ['BlackRock'],
+            counterparty_org_ids: ['blackrock'],
+            announced_date: '2026-07-21',
+            as_of_date: '2026-07-21',
+            evidence_tier: 'E2_DISCLOSED_QUALITATIVE',
+            principal_or_commitment_usd_b: 40.0,
+            gaap_accounting_mechanism: ['rule_144a_private_placement'],
+            include_in_net_off_bs_sum: false,
+            ultimate_risk_holder_classes: [],
+            covenant_and_redemption_notes: null,
+            liquidity_mismatch_severity: 'not_applicable',
+            contagion_analog_classification: 'not_applicable',
+            economic_risk_holder_notes: 'Triggers all four Pass 4y #10 completeness errors.',
+            source_id: 'src-meta-ai-10k-fy2025'
+          }),
+          JSON.stringify({
+            deal_id: 'deal-p416-bad-2008',
+            deal_name: 'Unisolated 2008 Benchmark Row',
+            deal_type: 'private_credit_dc_financing',
+            sponsor_org_id: 'other-industry',
+            counterparty_orgs: ['US Shadow Banking Benchmark'],
+            counterparty_org_ids: ['other-industry'],
+            announced_date: '2007-07-01',
+            as_of_date: '2008-12-31',
+            evidence_tier: 'E1_DISCLOSED_EXACT',
+            deal_status: 'active',
+            principal_or_commitment_usd_b: 1200.0,
+            gaap_accounting_mechanism: ['abs_cmbs_securitization'],
+            include_in_net_off_bs_sum: true,
+            ultimate_risk_holder_classes: ['bank_syndicate'],
+            covenant_and_redemption_notes: 'Overnight ABCP rollover run benchmark.',
+            liquidity_mismatch_severity: 'acute',
+            contagion_analog_classification: 'historical_2008_benchmark',
+            economic_risk_holder_notes: 'Triggers Pass 4y #11 historical_2008_benchmark isolation guards.',
+            source_id: 'src-meta-ai-10k-fy2025',
+            sec_accession_number: '0000000000-00-000000'
+          })
+        ].join('\n')}\n`
+      )
+
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(rep.errors.some((e) => e.location.includes('deal-p416-valid-channel'))).toBe(false)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.table === 'structured_financing_deals' &&
+            e.location.includes('deal-p416-dup-holders') &&
+            e.message.includes('duplicate ultimate_risk_holder_classes')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.table === 'structured_financing_deals' &&
+            e.location.includes('deal-p416-bad-channel-sum') &&
+            e.message.includes('deal_type="insurer_pension_credit_channel" must set include_in_net_off_bs_sum=false')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.table === 'structured_financing_deals' &&
+            e.location.includes('deal-p416-incomplete-dc') &&
+            e.message.includes('requires at least 1 ultimate_risk_holder_classes entry')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.table === 'structured_financing_deals' &&
+            e.location.includes('deal-p416-incomplete-dc') &&
+            e.message.includes('requires liquidity_mismatch_severity != "not_applicable"')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.table === 'structured_financing_deals' &&
+            e.location.includes('deal-p416-incomplete-dc') &&
+            e.message.includes('requires contagion_analog_classification != "not_applicable"')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.table === 'structured_financing_deals' &&
+            e.location.includes('deal-p416-incomplete-dc') &&
+            e.message.includes('requires non-null covenant_and_redemption_notes')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.table === 'structured_financing_deals' &&
+            e.location.includes('deal-p416-bad-2008') &&
+            e.message.includes('requires deal_status="historical_benchmark"')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.table === 'structured_financing_deals' &&
+            e.location.includes('deal-p416-bad-2008') &&
+            e.message.includes('must set include_in_net_off_bs_sum=false')
         )
       ).toBe(true)
     } finally {

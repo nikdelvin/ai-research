@@ -559,7 +559,12 @@ export const DATASET_MANIFEST: readonly DatasetEntrySpec[] = [
         'gaap_accounting_mechanism',
         'circular_flow_direction',
         'reconsolidation_overlap_group',
-        'economic_risk_holder_notes'
+        'economic_risk_holder_notes',
+        'ultimate_risk_holder_classes',
+        'credit_rating_or_naic_tier',
+        'covenant_and_redemption_notes',
+        'bank_interlinkage_channel',
+        'contagion_analog_classification'
       ]
     }
   },

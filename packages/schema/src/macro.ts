@@ -287,7 +287,9 @@ export const StructuredFinancingDealSchema = z.object({
     'circular_equity_compute_loop',
     'vendor_lease_backstop',
     'gpu_collateralized_debt',
-    'depreciation_life_extension'
+    'depreciation_life_extension',
+    'private_credit_dc_financing',
+    'insurer_pension_credit_channel'
   ]),
   sponsor_org_id: SlugIdSchema,
   counterparty_orgs: z.array(z.string().min(1)).min(1),
@@ -307,7 +309,11 @@ export const StructuredFinancingDealSchema = z.object({
         'ASC_815_credit_derivative_guarantee',
         'ASC_850_related_party_revenue',
         'ASC_842_uncommenced_lease_commitment',
-        'useful_life_shortening_reversal'
+        'useful_life_shortening_reversal',
+        'rule_144a_private_placement',
+        'abs_cmbs_securitization',
+        'private_letter_rating_naic_rbc',
+        'bank_nbfi_credit_line_leverage'
       ])
     )
     .min(1),
@@ -339,7 +345,41 @@ export const StructuredFinancingDealSchema = z.object({
   annual_earnings_or_da_impact_usd_b: z.number().nullable().default(null),
   reconsolidation_overlap_group: z.string().min(1).nullable().default(null),
   include_in_net_off_bs_sum: z.boolean().default(true),
-  secondary_source_ids: z.array(SlugIdSchema).default([])
+  secondary_source_ids: z.array(SlugIdSchema).default([]),
+  ultimate_risk_holder_classes: z
+    .array(
+      z.enum([
+        'hyperscaler_balance_sheet',
+        'bank_syndicate',
+        'private_credit_fund',
+        'semi_liquid_bdc_interval',
+        'life_insurer_general_account',
+        'reinsurer_offshore_bermuda',
+        'public_pension_sovereign',
+        'bond_mutual_fund_etf',
+        'hedge_fund_opportunistic',
+        'untraced_opaque'
+      ])
+    )
+    .default([]),
+  credit_rating_or_naic_tier: z.string().min(1).nullable().default(null),
+  rating_regime: z
+    .enum(['public_nrsro', 'private_letter_rating', 'unrated_bilateral', 'internal_model', 'not_applicable'])
+    .default('not_applicable'),
+  coupon_or_spread_bps_note: z.string().min(1).nullable().default(null),
+  maturity_year_or_range: z.string().min(1).nullable().default(null),
+  covenant_and_redemption_notes: z.string().min(1).nullable().default(null),
+  liquidity_mismatch_severity: z.enum(['low', 'moderate', 'high', 'acute', 'not_applicable']).default('not_applicable'),
+  bank_interlinkage_channel: z.string().min(1).nullable().default(null),
+  contagion_analog_classification: z
+    .enum([
+      '2001_equity_contained',
+      'hybrid_bifurcated',
+      '2008_credit_contagion_risk',
+      'historical_2008_benchmark',
+      'not_applicable'
+    ])
+    .default('not_applicable')
 })
 
 export type DataCenterFacility = z.infer<typeof DataCenterFacilitySchema>

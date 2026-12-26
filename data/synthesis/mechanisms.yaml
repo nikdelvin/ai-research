@@ -20,7 +20,11 @@
     equity/private-credit capital rather than static per-token margins.
   quantified_elasticity_or_threshold: >-
     681.8x Major-Cloud / 865.8x All-Host (652.2x LiteLLM-only) API price drop at ECI >= 120 (2023-2026) vs. 3-6 yr GPU
-    salvage depreciation and ~$250B+/yr CapEx run-rate
+    salvage depreciation and ~$250B+/yr CapEx run-rate; hyperscaler debt ($560.45B) + uncommenced leases ($1,278.75B
+    excl. NVIDIA $74B) + net contingent off-BS pool ($271.096B) sit alongside ~$1.174T (end-2025) to ~$1.5T (mid-2026)
+    listed AI debt (BIS Bulletin 143: ~30% banks/private credit, ~18% insurers, ~16% funds, ~18% untraced non-US bonds),
+    $2.6T bank NBFI commitments & $531B life-insurer nontraditional liabilities (Fed May 2026 FSR), and 9%-15% neocloud
+    DDTL debt vs. 2.72 yr H100 mid payback and -57.5% to -71.3% OD-to-spot repricing
   linked_blocker_ids:
     - blk/capex-depreciation-patience
   favors_regime_ids:
@@ -31,12 +35,27 @@
   counter_mechanism_notes: >-
     Jevons paradox could expand total inference token volume faster than unit prices fall if autonomous agents
     and test-time compute consume 100x-1,000x more tokens per enterprise task while keeping hyperscaler revenue growing.
+    On credit contagion, BIS Bulletin 143 dot-com stress rates yield moderate ~2% aggregate US life-insurer capital loss
+    (~$14B debt / ~$17B incl. equity; >7% at 90th pctile), while permanent capital (Blue Owl ~85%), surrender charges
+    and MVAs (Athene 87% / 69%; 36% non-surrenderable reserves), and post-Basel III bank capital dampen 2008-style
+    overnight wholesale-funding runs.
   empirical_status: empirically_observed
   source_ids:
     - src-litellm-prices-2023-q3
     - src-litellm-prices-2026-q4
     - src-openrouter-models-2026-12-24
     - src-models-dev-catalog-2026-12-24
+    - src-bis-bulletin-143-2026
+    - src-bis-bulletin-140-2026
+    - src-fed-fsr-2026-05-leverage
+    - src-fed-fsr-2026-05-funding
+    - src-apollo-10q-q3-2026
+    - src-blue-owl-10q-q3-2026
+    - src-blackstone-10q-q3-2026
+    - src-blackrock-10q-q3-2026
+    - src-kkr-10q-q3-2026
+    - src-coreweave-10q-q3-2026
+    - src-fed-feds-2009-36-abcp
 
 - id: mech-slopification-to-wave3-telemetry
   name: Wave 1 Exhaustion and AI-Slopification Forcing the Wave 3 Computer-Use and Teleop Pivot

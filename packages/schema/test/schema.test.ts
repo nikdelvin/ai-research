@@ -1688,6 +1688,136 @@ describe('@ai-research/schema governance and policy invariants', () => {
     expect(badMechanism.success).toBe(false)
   })
 
+  test('StructuredFinancingDealSchema supports additive P4.16 credit-chain fields and rejects invalid enums', () => {
+    expect(DATASET_MANIFEST.length).toBe(55)
+    const legacy = StructuredFinancingDealSchema.safeParse({
+      deal_id: 'deal-p416-legacy',
+      deal_name: 'Legacy P4.14 Deal',
+      deal_type: 'off_balance_sheet_spv',
+      sponsor_org_id: 'meta-ai',
+      counterparty_orgs: ['Blue Owl'],
+      announced_date: '2025-10-01',
+      principal_or_commitment_usd_b: 27.294,
+      gaap_accounting_mechanism: ['ASC_810_VIE_non_consolidation'],
+      economic_risk_holder_notes: 'Legacy row omitting P4.16 fields must parse with safe defaults.',
+      source_id: 'src-meta-ai-10k-fy2025'
+    })
+    const dcDeal = StructuredFinancingDealSchema.safeParse({
+      deal_id: 'deal-p416-dc',
+      deal_name: 'Private Credit DC Deal',
+      deal_type: 'private_credit_dc_financing',
+      sponsor_org_id: 'blackstone',
+      counterparty_orgs: ['Apollo', 'Broadcom'],
+      counterparty_org_ids: ['apollo-global', 'broadcom'],
+      announced_date: '2026-06-09',
+      as_of_date: '2026-09-30',
+      principal_or_commitment_usd_b: 35.0,
+      gaap_accounting_mechanism: [
+        'rule_144a_private_placement',
+        'abs_cmbs_securitization',
+        'private_letter_rating_naic_rbc',
+        'bank_nbfi_credit_line_leverage'
+      ],
+      include_in_net_off_bs_sum: false,
+      ultimate_risk_holder_classes: ['life_insurer_general_account', 'private_credit_fund'],
+      credit_rating_or_naic_tier: 'IG PLR / NAIC 1',
+      rating_regime: 'private_letter_rating',
+      coupon_or_spread_bps_note: '140-170 bps pickup vs AA- hyperscaler bonds',
+      maturity_year_or_range: '2026-2028 draw',
+      covenant_and_redemption_notes: 'Closed-end institutional draw commitments; limited parent guarantee.',
+      liquidity_mismatch_severity: 'moderate',
+      bank_interlinkage_channel: 'Syndicated bank bridge and subscription lines',
+      contagion_analog_classification: 'hybrid_bifurcated',
+      economic_risk_holder_notes: 'P4.16 positive test covering all 4 new GAAP/reg enums and 9 credit-chain fields.',
+      source_id: 'src-apollo-10q-q3-2026'
+    })
+    const channel = StructuredFinancingDealSchema.safeParse({
+      deal_id: 'deal-p416-ch',
+      deal_name: 'Insurer Channel',
+      deal_type: 'insurer_pension_credit_channel',
+      sponsor_org_id: 'apollo-global',
+      counterparty_orgs: ['Apollo / Athene'],
+      announced_date: '2026-09-30',
+      principal_or_commitment_usd_b: 1073.599,
+      gaap_accounting_mechanism: ['private_letter_rating_naic_rbc'],
+      include_in_net_off_bs_sum: false,
+      ultimate_risk_holder_classes: ['life_insurer_general_account', 'reinsurer_offshore_bermuda'],
+      rating_regime: 'private_letter_rating',
+      covenant_and_redemption_notes:
+        '87% deferred annuities carry surrender charges; 36% net reserves non-surrenderable.',
+      liquidity_mismatch_severity: 'moderate',
+      contagion_analog_classification: 'hybrid_bifurcated',
+      economic_risk_holder_notes: 'Insurer transmission channel control row.',
+      source_id: 'src-apollo-10q-q3-2026'
+    })
+    const badHolder = StructuredFinancingDealSchema.safeParse({
+      deal_id: 'deal-p416-bad-holder',
+      deal_name: 'Bad Holder',
+      deal_type: 'private_credit_dc_financing',
+      sponsor_org_id: 'apollo-global',
+      counterparty_orgs: ['Apollo'],
+      announced_date: '2026-06-01',
+      principal_or_commitment_usd_b: 10,
+      gaap_accounting_mechanism: ['rule_144a_private_placement'],
+      ultimate_risk_holder_classes: ['retail_meme_trader'],
+      economic_risk_holder_notes: 'Unknown risk holder class must fail.',
+      source_id: 'src-apollo-10q-q3-2026'
+    })
+    const badRating = StructuredFinancingDealSchema.safeParse({
+      deal_id: 'deal-p416-bad-rating',
+      deal_name: 'Bad Rating Regime',
+      deal_type: 'private_credit_dc_financing',
+      sponsor_org_id: 'apollo-global',
+      counterparty_orgs: ['Apollo'],
+      announced_date: '2026-06-01',
+      principal_or_commitment_usd_b: 10,
+      gaap_accounting_mechanism: ['rule_144a_private_placement'],
+      rating_regime: 'self_certified_vibes',
+      economic_risk_holder_notes: 'Invalid rating_regime enum must fail.',
+      source_id: 'src-apollo-10q-q3-2026'
+    })
+    const badSeverity = StructuredFinancingDealSchema.safeParse({
+      deal_id: 'deal-p416-bad-sev',
+      deal_name: 'Bad Severity',
+      deal_type: 'private_credit_dc_financing',
+      sponsor_org_id: 'apollo-global',
+      counterparty_orgs: ['Apollo'],
+      announced_date: '2026-06-01',
+      principal_or_commitment_usd_b: 10,
+      gaap_accounting_mechanism: ['rule_144a_private_placement'],
+      liquidity_mismatch_severity: 'catastrophic',
+      economic_risk_holder_notes: 'Invalid liquidity_mismatch_severity enum must fail.',
+      source_id: 'src-apollo-10q-q3-2026'
+    })
+    const badAnalog = StructuredFinancingDealSchema.safeParse({
+      deal_id: 'deal-p416-bad-analog',
+      deal_name: 'Bad Analog',
+      deal_type: 'private_credit_dc_financing',
+      sponsor_org_id: 'apollo-global',
+      counterparty_orgs: ['Apollo'],
+      announced_date: '2026-06-01',
+      principal_or_commitment_usd_b: 10,
+      gaap_accounting_mechanism: ['rule_144a_private_placement'],
+      contagion_analog_classification: '1929_repeat',
+      economic_risk_holder_notes: 'Invalid contagion_analog_classification enum must fail.',
+      source_id: 'src-apollo-10q-q3-2026'
+    })
+    expect(legacy.success).toBe(true)
+    if (legacy.success) {
+      expect(legacy.data.ultimate_risk_holder_classes).toEqual([])
+      expect(legacy.data.credit_rating_or_naic_tier).toBeNull()
+      expect(legacy.data.rating_regime).toBe('not_applicable')
+      expect(legacy.data.liquidity_mismatch_severity).toBe('not_applicable')
+      expect(legacy.data.contagion_analog_classification).toBe('not_applicable')
+    }
+    expect(dcDeal.success).toBe(true)
+    expect(channel.success).toBe(true)
+    expect(badHolder.success).toBe(false)
+    expect(badRating.success).toBe(false)
+    expect(badSeverity.success).toBe(false)
+    expect(badAnalog.success).toBe(false)
+  })
+
   test('PricingPerformancePoint supports legacy LLM token rows, GPU cloud rentals, and secondary hardware pricing', () => {
     const legacyLlm = PricingPerformancePointSchema.safeParse({
       point_id: 'pt-llm-legacy',

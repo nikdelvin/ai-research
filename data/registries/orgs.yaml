@@ -1562,3 +1562,57 @@
   founded_year: 2024
   official_urls:
     - "https://www.silicondata.com"
+
+- id: kkr
+  name: "KKR & Co. Inc."
+  org_type: capital_investor
+  country_iso2: US
+  sec_cik: "0001404912"
+  founded_year: 1976
+  official_urls:
+    - "https://www.kkr.com"
+
+- id: mgx
+  name: "MGX"
+  org_type: capital_investor
+  country_iso2: AE
+  sec_cik: null
+  founded_year: 2024
+  official_urls:
+    - "https://www.mgx.ae"
+
+- id: cppib
+  name: "Canada Pension Plan Investment Board"
+  org_type: capital_investor
+  country_iso2: CA
+  sec_cik: null
+  founded_year: 1997
+  official_urls:
+    - "https://www.cppinvestments.com"
+
+- id: calpers
+  name: "California Public Employees' Retirement System"
+  org_type: capital_investor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1932
+  official_urls:
+    - "https://www.calpers.ca.gov"
+
+- id: crusoe
+  name: "Crusoe Energy Systems LLC"
+  org_type: hyperscaler
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2018
+  official_urls:
+    - "https://www.crusoe.ai"
+
+- id: aligned-data-centers
+  name: "Aligned Data Centers"
+  org_type: hyperscaler
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2013
+  official_urls:
+    - "https://aligneddc.com"
