@@ -3064,5 +3064,126 @@
       "ROADMAP.md"
     ],
     "user_override_applied": false
+  },
+  {
+    "step_id": "P4.27",
+    "phase": 4,
+    "recorded_at": "2026-12-26T23:38:00Z",
+    "question_id": "P4.27-Q1",
+    "topic": "Schema reuse (zero schema-breaking changes), shared View #47 & non-duplicate orgs.yaml entries",
+    "question": "Should P4.27 modify SecurityThreatAuditSchema or View #47 v_security_threat_audits, and how should missing standards/academic evaluator orgs (OWASP, ETH Zurich, Alan Turing Institute, etc.) be registered?",
+    "options": [
+      "(Recommended) Keep DATASET_MANIFEST.length === 55, keep SecurityThreatAuditSchema unchanged (23 fields, .strict() retained — SecurityDomainSchema already defines agentic_prompt_injection and data_poisoning_supply_chain, and SecurityAsymmetryRoleSchema already defines all 5 analytical roles), and reuse shared SQLite View #47 v_security_threat_audits unchanged (viewsWritten.length === 48). Append strictly non-duplicate standards/academic/security evaluator orgs needed by verbatim-verified P4.27 rows to data/registries/orgs.yaml (preserving YAML comments and existing org_type enum values: e.g., owasp, eth-zurich, alan-turing-institute, plus any verified MCP/supply-chain security org such as invariant-labs or protect-ai only if referenced as evaluator_org_id with zero slug collisions).",
+      "Add a new 56th table or new SecurityThreatAuditSchema columns/enum values solely for P4.27.",
+      "Leave evaluator_org_id: null for major standards/academic evaluators like OWASP and ETH Zurich instead of registering them cleanly."
+    ],
+    "recommended_option": "(Recommended) Keep DATASET_MANIFEST.length === 55, keep SecurityThreatAuditSchema unchanged (23 fields, .strict() retained — SecurityDomainSchema already defines agentic_prompt_injection and data_poisoning_supply_chain, and SecurityAsymmetryRoleSchema already defines all 5 analytical roles), and reuse shared SQLite View #47 v_security_threat_audits unchanged (viewsWritten.length === 48). Append strictly non-duplicate standards/academic/security evaluator orgs needed by verbatim-verified P4.27 rows to data/registries/orgs.yaml (preserving YAML comments and existing org_type enum values: e.g., owasp, eth-zurich, alan-turing-institute, plus any verified MCP/supply-chain security org such as invariant-labs or protect-ai only if referenced as evaluator_org_id with zero slug collisions).",
+    "chosen_option": "(Recommended) Keep DATASET_MANIFEST.length === 55, keep SecurityThreatAuditSchema unchanged (23 fields, .strict() retained — SecurityDomainSchema already defines agentic_prompt_injection and data_poisoning_supply_chain, and SecurityAsymmetryRoleSchema already defines all 5 analytical roles), and reuse shared SQLite View #47 v_security_threat_audits unchanged (viewsWritten.length === 48). Append strictly non-duplicate standards/academic/security evaluator orgs needed by verbatim-verified P4.27 rows to data/registries/orgs.yaml (preserving YAML comments and existing org_type enum values: e.g., owasp, eth-zurich, alan-turing-institute, plus any verified MCP/supply-chain security org such as invariant-labs or protect-ai only if referenced as evaluator_org_id with zero slug collisions).",
+    "rationale": "Reusing the exact 23-field .strict() schema and shared v_security_threat_audits view avoids unnecessary churn, keeps 55 tables and 48 exports stable, and preserves clean FK attribution for standards bodies and academic evaluators already absent from orgs.yaml.",
+    "reversibility": "easy",
+    "affected_files": [
+      "data/registries/orgs.yaml"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P4.27",
+    "phase": 4,
+    "recorded_at": "2026-12-26T23:38:00Z",
+    "question_id": "P4.27-Q2",
+    "topic": "Dual-domain empirical scope (agentic_prompt_injection + data_poisoning_supply_chain) & strict P4.26/P4.28-P4.32 isolation",
+    "question": "How should P4.27 partition indirect prompt injection, Wave 3/MCP hijacking, data poisoning, sleeper backdoors, and open-weight supply-chain tampering across security-audits.jsonl while preserving P4.26 and isolating P4.28-P4.32?",
+    "options": [
+      "(Recommended) Populate strictly data/audits/security-audits.jsonl (26 -> 52-60 append-only rows) while preserving all 26 P4.26 cyber_offense_defense rows byte-for-byte untouched: (a) 16-20 agentic_prompt_injection rows spanning AgentDojo, InjecAgent, ASB, WASP/browser/computer-use injection, OpenAI Skydive/CUA, Claude Computer Use, Google Mariner/Model Armor/CaMeL, MCP tool poisoning/rug-pull, live NVD API v2.0 CVEs (CVE-2025-32711, CVE-2025-6514, CVE-2025-49596), OWASP/MITRE ATLAS/NIST AI 100-2 standards, and defenses; (b) 10-14 data_poisoning_supply_chain rows spanning constant-poison-count (~250 docs across 600M-13B models), Sleeper Agents, Carlini split-view/frontrunning poisoning, PoisonedRAG, and PyTorch pickle vs Safetensors/Hub scanning. Cover all 5 asymmetry_role strata; leave the 5 deferred SecurityDomainSchema domains at 0 and real_world_rcts (47), policy_social_events (160), claim_audits (39), forecasts (0), blockers (13), regimes (5), mechanisms (6), and P5.xx untouched.",
+      "Populate only agentic_prompt_injection and defer data_poisoning_supply_chain despite explicit ROADMAP.md scope.",
+      "Pre-populate weight_security_proliferation (P4.28) or alignment_control_integrity (P4.30) rows during P4.27."
+    ],
+    "recommended_option": "(Recommended) Populate strictly data/audits/security-audits.jsonl (26 -> 52-60 append-only rows) while preserving all 26 P4.26 cyber_offense_defense rows byte-for-byte untouched: (a) 16-20 agentic_prompt_injection rows spanning AgentDojo, InjecAgent, ASB, WASP/browser/computer-use injection, OpenAI Skydive/CUA, Claude Computer Use, Google Mariner/Model Armor/CaMeL, MCP tool poisoning/rug-pull, live NVD API v2.0 CVEs (CVE-2025-32711, CVE-2025-6514, CVE-2025-49596), OWASP/MITRE ATLAS/NIST AI 100-2 standards, and defenses; (b) 10-14 data_poisoning_supply_chain rows spanning constant-poison-count (~250 docs across 600M-13B models), Sleeper Agents, Carlini split-view/frontrunning poisoning, PoisonedRAG, and PyTorch pickle vs Safetensors/Hub scanning. Cover all 5 asymmetry_role strata; leave the 5 deferred SecurityDomainSchema domains at 0 and real_world_rcts (47), policy_social_events (160), claim_audits (39), forecasts (0), blockers (13), regimes (5), mechanisms (6), and P5.xx untouched.",
+    "chosen_option": "(Recommended) Populate strictly data/audits/security-audits.jsonl (26 -> 52-60 append-only rows) while preserving all 26 P4.26 cyber_offense_defense rows byte-for-byte untouched: (a) 16-20 agentic_prompt_injection rows spanning AgentDojo, InjecAgent, ASB, WASP/browser/computer-use injection, OpenAI Skydive/CUA, Claude Computer Use, Google Mariner/Model Armor/CaMeL, MCP tool poisoning/rug-pull, live NVD API v2.0 CVEs (CVE-2025-32711, CVE-2025-6514, CVE-2025-49596), OWASP/MITRE ATLAS/NIST AI 100-2 standards, and defenses; (b) 10-14 data_poisoning_supply_chain rows spanning constant-poison-count (~250 docs across 600M-13B models), Sleeper Agents, Carlini split-view/frontrunning poisoning, PoisonedRAG, and PyTorch pickle vs Safetensors/Hub scanning. Cover all 5 asymmetry_role strata; leave the 5 deferred SecurityDomainSchema domains at 0 and real_world_rcts (47), policy_social_events (160), claim_audits (39), forecasts (0), blockers (13), regimes (5), mechanisms (6), and P5.xx untouched.",
+    "rationale": "Matches ROADMAP.md Target Files for P4.27, isolates the exact two domains mapped to Pillar 2/6 in SPEC.md §5.9, and protects every untouched canonical table for P4.28-P4.32 and P5.xx.",
+    "reversibility": "easy",
+    "affected_files": [
+      "data/audits/security-audits.jsonl",
+      "data/observations/sources.jsonl",
+      "data/audits/prisma-logs.jsonl"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P4.27",
+    "phase": 4,
+    "recorded_at": "2026-12-26T23:38:00Z",
+    "question_id": "P4.27-Q3",
+    "topic": "Zero-dep analytical engine (analyze:agentic), compounding exposure math & 3 symmetric hypothesis tests",
+    "question": "What quantitative engine prevents apples-to-oranges pooling across %, document counts, and CVSS scores while coupling Wave 3 exposure to blk/adversarial-agentic-security thresholds?",
+    "options": [
+      "(Recommended) Build deterministic zero-dep packages/cli/src/agentic-security.ts (bun run analyze:agentic [--json] + packages/cli/test/agentic-security.test.ts) enforcing zero cross-unit grand mean (stratified by security_domain x asymmetry_role x empirical_metric_unit x defensive_countermeasure_maturity), live Wave 3 GUI/field panel (OSWorld/WorkArena/WebArena/TheAgentCompany/WindowsAgentArena/tau-bench + field/computer-use-workflows vs field/software-engineering), closed-form compounding hijack curves P=1-(1-p)^n and p*(tau,n)=1-(1-tau)^(1/n), constant-count (K~250) vs fractional (K/N) poison-share scaling, 3 symmetric hypothesis tests (H1-H3), and recursive 0 NaN/Infinity guard.",
+      "Compute a composite agentic risk index averaging ASR %, poison document counts, and CVSS scores.",
+      "Write a prose-only dossier without a reproducible SQLite-backed CLI engine or closed-form compounding exposure calculations."
+    ],
+    "recommended_option": "(Recommended) Build deterministic zero-dep packages/cli/src/agentic-security.ts (bun run analyze:agentic [--json] + packages/cli/test/agentic-security.test.ts) enforcing zero cross-unit grand mean (stratified by security_domain x asymmetry_role x empirical_metric_unit x defensive_countermeasure_maturity), live Wave 3 GUI/field panel (OSWorld/WorkArena/WebArena/TheAgentCompany/WindowsAgentArena/tau-bench + field/computer-use-workflows vs field/software-engineering), closed-form compounding hijack curves P=1-(1-p)^n and p*(tau,n)=1-(1-tau)^(1/n), constant-count (K~250) vs fractional (K/N) poison-share scaling, 3 symmetric hypothesis tests (H1-H3), and recursive 0 NaN/Infinity guard.",
+    "chosen_option": "(Recommended) Build deterministic zero-dep packages/cli/src/agentic-security.ts (bun run analyze:agentic [--json] + packages/cli/test/agentic-security.test.ts) enforcing zero cross-unit grand mean (stratified by security_domain x asymmetry_role x empirical_metric_unit x defensive_countermeasure_maturity), live Wave 3 GUI/field panel (OSWorld/WorkArena/WebArena/TheAgentCompany/WindowsAgentArena/tau-bench + field/computer-use-workflows vs field/software-engineering), closed-form compounding hijack curves P=1-(1-p)^n and p*(tau,n)=1-(1-tau)^(1/n), constant-count (K~250) vs fractional (K/N) poison-share scaling, 3 symmetric hypothesis tests (H1-H3), and recursive 0 NaN/Infinity guard.",
+    "rationale": "Mirrors the strict anti-pooling discipline and CLI reproducibility of P4.24-P4.26 while grounding blk/adversarial-agentic-security's <0.1% ASR trigger in closed-form probability math and live Wave 3 benchmark telemetry.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/cli/src/agentic-security.ts",
+      "packages/cli/test/agentic-security.test.ts",
+      "packages/cli/src/index.ts",
+      "package.json",
+      "content/audits/agentic-prompt-injection-and-poisoning.md"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P4.27",
+    "phase": 4,
+    "recorded_at": "2026-12-26T23:38:00Z",
+    "question_id": "P4.27-Q4",
+    "topic": "Hardening Validator Pass 4ae prose hygiene & updating P4.26 domain-isolation tests",
+    "question": "How should Pass 4ae guard against weaponized prompt-injection/deserialization snippets in security-audits.jsonl, and how should the two P4.26-era single-domain test locks be updated cleanly?",
+    "options": [
+      "(Recommended) Keep viewsWritten.length === 48 (reusing shared View #47 v_security_threat_audits) and expand Pass 4ae forbiddenSecurityProsePatterns in packages/cli/src/validator.ts (+6 Pillar 2/6 prompt-injection & deserialization payload signatures, preserving all 6 P4.26 patterns; verified 0 collisions) + negative tests in pipeline.test.ts. Update pipeline.test.ts:141 to assert exact 3 populated (cyber=26, agentic>=14, poisoning>=10) vs 5 deferred domains (===0), and cyber-asymmetry.test.ts:201 to assert otherDomainAudits >= 24 while keeping totalCyberAudits in [24, 28].",
+      "Create a redundant SQLite view v_agentic_security_audits (bumping views to 49) alongside v_security_threat_audits.",
+      "Delete domain-isolation assertions from pipeline.test.ts and cyber-asymmetry.test.ts instead of asserting exact populated vs deferred domain sets."
+    ],
+    "recommended_option": "(Recommended) Keep viewsWritten.length === 48 (reusing shared View #47 v_security_threat_audits) and expand Pass 4ae forbiddenSecurityProsePatterns in packages/cli/src/validator.ts (+6 Pillar 2/6 prompt-injection & deserialization payload signatures, preserving all 6 P4.26 patterns; verified 0 collisions) + negative tests in pipeline.test.ts. Update pipeline.test.ts:141 to assert exact 3 populated (cyber=26, agentic>=14, poisoning>=10) vs 5 deferred domains (===0), and cyber-asymmetry.test.ts:201 to assert otherDomainAudits >= 24 while keeping totalCyberAudits in [24, 28].",
+    "chosen_option": "(Recommended) Keep viewsWritten.length === 48 (reusing shared View #47 v_security_threat_audits) and expand Pass 4ae forbiddenSecurityProsePatterns in packages/cli/src/validator.ts (+6 Pillar 2/6 prompt-injection & deserialization payload signatures, preserving all 6 P4.26 patterns; verified 0 collisions) + negative tests in pipeline.test.ts. Update pipeline.test.ts:141 to assert exact 3 populated (cyber=26, agentic>=14, poisoning>=10) vs 5 deferred domains (===0), and cyber-asymmetry.test.ts:201 to assert otherDomainAudits >= 24 while keeping totalCyberAudits in [24, 28].",
+    "rationale": "Strengthens defense-in-depth alongside .strict() for prompt-injection and pickle-deserialization vectors while keeping 5 deferred security domains mechanically locked at 0 until P4.28-P4.31.",
+    "reversibility": "moderate",
+    "affected_files": [
+      "packages/cli/src/validator.ts",
+      "packages/cli/test/pipeline.test.ts",
+      "packages/cli/test/cyber-asymmetry.test.ts"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P4.27",
+    "phase": 4,
+    "recorded_at": "2026-12-26T23:38:00Z",
+    "question_id": "P4.27-Q5",
+    "topic": "src-agentic-* primary sources, 8-section monograph, blocker/mechanism sync & Finding #62",
+    "question": "How should P4.27 manage primary-source provenance (ring1b-cards prefixRe isolation & WAF-403 handling), structure its dossier, synchronize blockers/mechanisms, and log Paper VIII Finding #62?",
+    "options": [
+      "(Recommended) Reuse all existing canonical Wave 3/benchmark/safety source_ids + live-cache ~22-30 new metadata_only sources strictly using src-agentic-* prefixes (disjoint from ring1b-cards prefixRe, real SHA-256 on HTTP-200 and honest null SHA on WAF-403/paywalls, zero bypass) + PRISMA log (77 -> 78, paper_id: paper_5); author 8-section content/audits/agentic-prompt-injection-and-poisoning.md; enrich blk/adversarial-agentic-security (5/5), blk/wave3-privacy-telemetry (4/5), mech-slopification-to-wave3-telemetry, and mech-open-weight-proliferation-security-asymmetry (preserving YAML comments); append Paper VIII Finding #62 (61 -> 62); update ATTRIBUTION.md, AGENTS.md, and ROADMAP.md [x].",
+      "Mint duplicate source_ids for Wave 3 privacy/Skydive sources or reuse src-wave3-* prefixes (breaking ring1b-cards 0-diff offline replay).",
+      "Bypass WAF-403 vendor advisories or emit synthetic SHA-256 hashes for unreachable pages."
+    ],
+    "recommended_option": "(Recommended) Reuse all existing canonical Wave 3/benchmark/safety source_ids + live-cache ~22-30 new metadata_only sources strictly using src-agentic-* prefixes (disjoint from ring1b-cards prefixRe, real SHA-256 on HTTP-200 and honest null SHA on WAF-403/paywalls, zero bypass) + PRISMA log (77 -> 78, paper_id: paper_5); author 8-section content/audits/agentic-prompt-injection-and-poisoning.md; enrich blk/adversarial-agentic-security (5/5), blk/wave3-privacy-telemetry (4/5), mech-slopification-to-wave3-telemetry, and mech-open-weight-proliferation-security-asymmetry (preserving YAML comments); append Paper VIII Finding #62 (61 -> 62); update ATTRIBUTION.md, AGENTS.md, and ROADMAP.md [x].",
+    "chosen_option": "(Recommended) Reuse all existing canonical Wave 3/benchmark/safety source_ids + live-cache ~22-30 new metadata_only sources strictly using src-agentic-* prefixes (disjoint from ring1b-cards prefixRe, real SHA-256 on HTTP-200 and honest null SHA on WAF-403/paywalls, zero bypass) + PRISMA log (77 -> 78, paper_id: paper_5); author 8-section content/audits/agentic-prompt-injection-and-poisoning.md; enrich blk/adversarial-agentic-security (5/5), blk/wave3-privacy-telemetry (4/5), mech-slopification-to-wave3-telemetry, and mech-open-weight-proliferation-security-asymmetry (preserving YAML comments); append Paper VIII Finding #62 (61 -> 62); update ATTRIBUTION.md, AGENTS.md, and ROADMAP.md [x].",
+    "rationale": "Preserves 0-diff Phase 3 offline replay via strict src-agentic-* prefix isolation, obeys zero-synthetic-SHA/non-bypass rules, connects Ring 4 Pillar 2/6 evidence directly back to Ring 1B Wave 3 telemetry and Ring 1A open-weight proliferation mechanisms, and logs Paper VIII Finding #62 cleanly ahead of P4.28-P4.32.",
+    "reversibility": "easy",
+    "affected_files": [
+      "data/observations/sources.jsonl",
+      "data/audits/prisma-logs.jsonl",
+      "content/audits/agentic-prompt-injection-and-poisoning.md",
+      "data/registries/blockers.yaml",
+      "data/synthesis/mechanisms.yaml",
+      "data/synthesis/findings.jsonl",
+      "ATTRIBUTION.md",
+      "AGENTS.md",
+      "ROADMAP.md"
+    ],
+    "user_override_applied": false
   }
 ]
