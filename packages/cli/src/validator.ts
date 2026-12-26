@@ -1212,7 +1212,7 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     }
   }
 
-  // Pass 4p: Policy & copyright litigation ledger (linked_org_ids FK, required docket/posture, duplicate guard)
+  // Pass 4p: Policy, copyright litigation & geopolitical/export-control ledger
   const seenPolicyTuples = new Map<string, string>()
   for (const row of parsed.policy_social_events) {
     const evId = String(row.event_id ?? '?')
@@ -1221,7 +1221,11 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     const category = typeof row.category === 'string' ? row.category : ''
     const docket = typeof row.docket_or_statute_id === 'string' ? row.docket_or_statute_id : null
     const posture = typeof row.legal_posture === 'string' ? row.legal_posture : null
+    const contentModality = typeof row.content_modality === 'string' ? row.content_modality : null
+    const bilateralTheater = typeof row.bilateral_theater === 'string' ? row.bilateral_theater : null
     const linkedOrgs = Array.isArray(row.linked_org_ids) ? row.linked_org_ids : []
+    const targetCountries = Array.isArray(row.target_country_iso2s) ? row.target_country_iso2s : []
+    const linkedChokepoints = Array.isArray(row.linked_chokepoint_ids) ? row.linked_chokepoint_ids : []
 
     for (const orgId of linkedOrgs) {
       if (typeof orgId !== 'string' || !pkIndex.orgs.has(orgId)) {
@@ -1234,6 +1238,36 @@ export const validateDataset = (rootDir: string): ValidationReport => {
       }
     }
 
+    const seenCountries = new Set<string>()
+    for (const iso of targetCountries) {
+      if (typeof iso !== 'string') continue
+      if (seenCountries.has(iso)) {
+        errors.push({
+          pass: 'policy',
+          table: 'policy_social_events',
+          location: loc,
+          message: `duplicate target_country_iso2s entry "${iso}"`
+        })
+      } else {
+        seenCountries.add(iso)
+      }
+    }
+
+    const seenChokepoints = new Set<string>()
+    for (const cpId of linkedChokepoints) {
+      if (typeof cpId !== 'string') continue
+      if (seenChokepoints.has(cpId)) {
+        errors.push({
+          pass: 'policy',
+          table: 'policy_social_events',
+          location: loc,
+          message: `duplicate linked_chokepoint_ids entry "${cpId}"`
+        })
+      } else {
+        seenChokepoints.add(cpId)
+      }
+    }
+
     if (category === 'copyright_ruling' && (docket === null || posture === null)) {
       errors.push({
         pass: 'policy',
@@ -1241,6 +1275,42 @@ export const validateDataset = (rootDir: string): ValidationReport => {
         location: loc,
         message: 'copyright_ruling events require non-null docket_or_statute_id and legal_posture'
       })
+    }
+
+    if (category === 'export_control' && (docket === null || posture === null)) {
+      errors.push({
+        pass: 'policy',
+        table: 'policy_social_events',
+        location: loc,
+        message: 'export_control events require non-null docket_or_statute_id and legal_posture'
+      })
+    }
+
+    if (category === 'export_control' || category === 'geopolitical_escalation') {
+      if (bilateralTheater === null) {
+        errors.push({
+          pass: 'policy',
+          table: 'policy_social_events',
+          location: loc,
+          message: `${category} events require non-null bilateral_theater`
+        })
+      }
+      if (linkedChokepoints.length < 1) {
+        errors.push({
+          pass: 'policy',
+          table: 'policy_social_events',
+          location: loc,
+          message: `${category} events require at least 1 linked_chokepoint_ids entry`
+        })
+      }
+      if (contentModality !== null && contentModality !== 'infrastructure_non_ip') {
+        errors.push({
+          pass: 'policy',
+          table: 'policy_social_events',
+          location: loc,
+          message: `${category} events must set content_modality to "infrastructure_non_ip" or null (protecting v_copyright_litigation_timeline)`
+        })
+      }
     }
 
     if (docket !== null) {

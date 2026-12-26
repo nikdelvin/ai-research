@@ -549,8 +549,21 @@ export const DATASET_MANIFEST: readonly DatasetEntrySpec[] = [
     schema: PolicySocialEventSchema,
     fks: [
       { field: 'linked_facility_ids', targetTable: 'data_centers', isArray: true },
+      { field: 'linked_chokepoint_ids', targetTable: 'supply_chokepoints', isArray: true },
       { field: 'source_id', targetTable: 'sources' }
-    ]
+    ],
+    searchFields: {
+      title: 'event_id',
+      body: [
+        'jurisdiction',
+        'category',
+        'bilateral_theater',
+        'docket_or_statute_id',
+        'summary',
+        'linked_org_ids',
+        'linked_chokepoint_ids'
+      ]
+    }
   },
   {
     table: 'macro_labor_series',

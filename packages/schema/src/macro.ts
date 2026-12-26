@@ -112,6 +112,7 @@ export const PolicySocialEventSchema = z.object({
     'energy_ppa_deal',
     'sovereign_subsidy',
     'export_control',
+    'geopolitical_escalation',
     'copyright_ruling',
     'labor_agreement',
     'liability_law'
@@ -146,6 +147,12 @@ export const PolicySocialEventSchema = z.object({
     .nullable()
     .default(null),
   linked_org_ids: z.array(SlugIdSchema).default([]),
+  bilateral_theater: z
+    .enum(['us_china', 'china_taiwan', 'us_allies_nl_jp_de', 'korean_peninsula', 'multilateral_global'])
+    .nullable()
+    .default(null),
+  target_country_iso2s: z.array(CountryIso2Schema).default([]),
+  linked_chokepoint_ids: z.array(SlugIdSchema).default([]),
   monetary_impact_usd_m: z.number().nonnegative().nullable().default(null),
   summary: z.string().min(1),
   linked_facility_ids: z.array(SlugIdSchema).default([]),

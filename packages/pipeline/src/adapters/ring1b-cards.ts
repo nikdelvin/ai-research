@@ -110,6 +110,10 @@ const collectRealCachedShas = (rootDir: string): ReadonlySet<string> => {
   return shas
 }
 
+const isRing1bPolicyEvent = (row: CanonicalRow): boolean =>
+  row.category === 'copyright_ruling' ||
+  (typeof row.content_modality === 'string' && row.content_modality !== 'infrastructure_non_ip')
+
 export const computePhase3SourceIds = (rootDir: string): ReadonlySet<string> => {
   const ids = new Set<string>()
   const collect = (table: Parameters<typeof loadCanonicalTable>[1], col: string): void => {
@@ -123,7 +127,11 @@ export const computePhase3SourceIds = (rootDir: string): ReadonlySet<string> => 
   collect('open_corpus_mixes', 'source_id')
   collect('field_token_stock', 'source_id_citation')
   collect('usage_evidence', 'source_id_citation')
-  collect('policy_social_events', 'source_id')
+  for (const row of loadCanonicalTable(rootDir, 'policy_social_events')) {
+    if (!isRing1bPolicyEvent(row)) continue
+    const val = row.source_id
+    if (typeof val === 'string' && val.length > 0) ids.add(val)
+  }
   collect('sociology_indicators', 'source_id')
 
   const sourceKindById = new Map<string, string>()
@@ -355,6 +363,7 @@ export const createRing1bCardsAdapter = (): SyncAdapter => ({
     }
     const policyBySrc = new Map<string, CanonicalRow[]>()
     for (const row of loadCanonicalTable(ctx.rootDir, 'policy_social_events')) {
+      if (!isRing1bPolicyEvent(row)) continue
       const k = String(row.source_id ?? '')
       if (!policyBySrc.has(k)) policyBySrc.set(k, [])
       policyBySrc.get(k)?.push(row)

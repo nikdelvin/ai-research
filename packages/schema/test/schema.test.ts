@@ -20,6 +20,7 @@ import {
   OccupationAutomationExposureSchema,
   OpenAlexFieldStatSchema,
   OrganizationSchema,
+  PolicySocialEventSchema,
   PrimarySourceSchema,
   ProgressBlockerSchema,
   RegimeHypothesisSchema,
@@ -1176,6 +1177,68 @@ describe('@ai-research/schema governance and policy invariants', () => {
     expect(validNoCik.success).toBe(true)
     expect(validChipmaker.success).toBe(true)
     expect(badCik.success).toBe(false)
+  })
+
+  test('PolicySocialEventSchema supports additive geopolitical fields with backward-compatible defaults', () => {
+    const validEscalation = PolicySocialEventSchema.safeParse({
+      event_id: 'pse-geo-test-2025',
+      date: '2025-04-01',
+      country_iso2: 'CN',
+      jurisdiction: 'PLA Eastern Theater Command',
+      category: 'geopolitical_escalation',
+      impact_direction: 'constraining',
+      content_modality: 'infrastructure_non_ip',
+      linked_org_ids: ['tsmc'],
+      bilateral_theater: 'china_taiwan',
+      target_country_iso2s: ['TW'],
+      linked_chokepoint_ids: ['tsmc-advanced-node'],
+      summary: 'Simulated port and LNG strike drills.',
+      source_id: 'src-eia-taiwan-energy-profile'
+    })
+    const validLegacy = PolicySocialEventSchema.safeParse({
+      event_id: 'pse-legacy-test-2024',
+      date: '2024-06-01',
+      country_iso2: 'US',
+      jurisdiction: 'S.D.N.Y.',
+      category: 'copyright_ruling',
+      impact_direction: 'mixed',
+      docket_or_statute_id: '1:24-cv-00001',
+      legal_posture: 'complaint_filed',
+      content_modality: 'books',
+      summary: 'Legacy row omitting geopolitical fields.',
+      source_id: 'src-e3-bartz-v-anthropic-ndcal-2025-2026'
+    })
+    const badTheater = PolicySocialEventSchema.safeParse({
+      event_id: 'pse-bad-theater',
+      date: '2025-04-01',
+      country_iso2: 'CN',
+      jurisdiction: 'MOFCOM',
+      category: 'export_control',
+      impact_direction: 'constraining',
+      bilateral_theater: 'us_eu_only',
+      summary: 'Invalid theater enum.',
+      source_id: 'src-eia-taiwan-energy-profile'
+    })
+    const badTargetCountry = PolicySocialEventSchema.safeParse({
+      event_id: 'pse-bad-target-iso',
+      date: '2025-04-01',
+      country_iso2: 'CN',
+      jurisdiction: 'MOFCOM',
+      category: 'export_control',
+      impact_direction: 'constraining',
+      target_country_iso2s: ['cn'],
+      summary: 'Invalid lowercase target country ISO2.',
+      source_id: 'src-eia-taiwan-energy-profile'
+    })
+    expect(validEscalation.success).toBe(true)
+    expect(validLegacy.success).toBe(true)
+    if (validLegacy.success) {
+      expect(validLegacy.data.bilateral_theater).toBeNull()
+      expect(validLegacy.data.target_country_iso2s).toEqual([])
+      expect(validLegacy.data.linked_chokepoint_ids).toEqual([])
+    }
+    expect(badTheater.success).toBe(false)
+    expect(badTargetCountry.success).toBe(false)
   })
 
   test('emitJsonSchemas generates valid JSON Schema for every registered dataset table', () => {

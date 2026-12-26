@@ -128,7 +128,8 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(existsSync(dbResult.dbPath)).toBe(true)
       expect(existsSync(dbResult.croissantPath)).toBe(true)
       expect(dbResult.ftsIndexedRows).toBeGreaterThanOrEqual(200)
-      expect(dbResult.viewsWritten.length).toBe(26)
+      expect(dbResult.viewsWritten.length).toBe(27)
+      expect(existsSync(join(tmpDist, 'views', 'v_geopolitical_export_controls.json'))).toBe(true)
 
       const db = new Database(dbResult.dbPath, { readonly: true })
       try {
@@ -1270,7 +1271,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     }
   })
 
-  test('Pass 4p rejects dangling linked_org_ids, incomplete copyright_ruling metadata, and duplicate docket tuples', () => {
+  test('Pass 4p rejects dangling linked_org_ids/chokepoint FKs, incomplete copyright_ruling/export_control/geopolitical metadata, modality leakage, and duplicate entries', () => {
     const tmp = mkdtempSync(join(tmpdir(), 'ai-research-pass4p-'))
     try {
       cpSync(join(REPO_ROOT, 'data'), join(tmp, 'data'), { recursive: true })
@@ -1326,6 +1327,44 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
             summary: 'Duplicate tuple',
             linked_facility_ids: [],
             source_id: 'src-e3-bartz-v-anthropic-ndcal-2025-2026'
+          }),
+          JSON.stringify({
+            event_id: 'pse-p4p-bad-export-control',
+            date: '2026-01-15',
+            country_iso2: 'US',
+            jurisdiction: 'U.S. BIS',
+            category: 'export_control',
+            impact_direction: 'constraining',
+            docket_or_statute_id: null,
+            legal_posture: null,
+            content_modality: 'books',
+            linked_org_ids: ['nvidia'],
+            bilateral_theater: null,
+            target_country_iso2s: ['CN', 'CN'],
+            linked_chokepoint_ids: [],
+            monetary_impact_usd_m: null,
+            summary: 'Export control missing statute/posture/theater/chokepoint, leaking modality, dup country',
+            linked_facility_ids: [],
+            source_id: 'src-e3-bartz-v-anthropic-ndcal-2025-2026'
+          }),
+          JSON.stringify({
+            event_id: 'pse-p4p-bad-escalation-fk-dup',
+            date: '2026-02-01',
+            country_iso2: 'CN',
+            jurisdiction: 'PLA Eastern Theater Command',
+            category: 'geopolitical_escalation',
+            impact_direction: 'constraining',
+            docket_or_statute_id: null,
+            legal_posture: null,
+            content_modality: 'infrastructure_non_ip',
+            linked_org_ids: ['tsmc'],
+            bilateral_theater: 'china_taiwan',
+            target_country_iso2s: ['TW'],
+            linked_chokepoint_ids: ['tsmc-advanced-node', 'tsmc-advanced-node', 'nonexistent-chokepoint'],
+            monetary_impact_usd_m: null,
+            summary: 'Escalation with duplicate and dangling chokepoint FK',
+            linked_facility_ids: [],
+            source_id: 'src-e3-bartz-v-anthropic-ndcal-2025-2026'
           })
         ].join('\n')}\n`
       )
@@ -1343,6 +1382,52 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(
         rep.errors.some(
           (e) => e.table === 'policy_social_events' && e.message.includes('duplicate policy_social_events tuple')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) => e.table === 'policy_social_events' && e.message.includes('export_control events require non-null')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.table === 'policy_social_events' &&
+            e.message.includes('export_control events require non-null bilateral_theater')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.table === 'policy_social_events' &&
+            e.message.includes('export_control events require at least 1 linked_chokepoint_ids')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.table === 'policy_social_events' &&
+            e.message.includes('must set content_modality to "infrastructure_non_ip" or null')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) => e.table === 'policy_social_events' && e.message.includes('duplicate target_country_iso2s entry "CN"')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.table === 'policy_social_events' &&
+            e.message.includes('duplicate linked_chokepoint_ids entry "tsmc-advanced-node"')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.pass === 'foreign_key' &&
+            e.table === 'policy_social_events' &&
+            e.message.includes('nonexistent-chokepoint')
         )
       ).toBe(true)
     } finally {

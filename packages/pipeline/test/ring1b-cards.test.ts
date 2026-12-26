@@ -72,6 +72,7 @@ describe('ring1b-cards adapter helpers & enrichment preservation', () => {
     expect(ids.has('src-cloudflare-radar-yir-2026')).toBe(true)
     expect(ids.has('src-hf-dataset-redpajama-v1')).toBe(true)
     expect(ids.has('src-e3-bartz-v-anthropic-ndcal-2025-2026')).toBe(true)
+    expect(ids.has('src-bis-fr-2022-21658-oct7-ac-sme')).toBe(false)
   })
 
   test('preserveCanonicalSourceEnrichments keeps local_path, verified SHA-256, and OpenAlex citations across upstream replays', () => {

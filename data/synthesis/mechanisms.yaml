@@ -171,7 +171,13 @@
     (2025), and holds just 10-11 days LNG stock (1,013 Bcf/yr); USGS MCS 2026 confirms China 48.3% Cu refining vs.
     Chile 23.0%/Peru 11.7% mining, 99% primary Ga, Ge doubled $1,991->$4,100/kg; EU Chips Act projects 11.7% vs. 20%
     (ECA SR 12/2025, Magdeburg discontinued), Intel Aug 2025 CHIPS equity swap ($5.7B / 275M sh), Amkor Peoria H1 2028,
-    Rapidus 2nm pilot Apr 2025 -> H2 FY27, KRW 622T Yongin, Big Fund III CNY 344B vs. 3.71% SMIC H100e
+    Rapidus 2nm pilot Apr 2025 -> H2 FY27, KRW 622T Yongin, Big Fund III CNY 344B vs. 3.71% SMIC H100e.
+    4-theater geopolitical/export-control layer (P4.09, 33 infrastructure_non_ip events in v_geopolitical_export_controls):
+    us_china=15 (14 FR rules 2020-2026 incl. Nov 2026 91 FR 74970 remote-access/5-country diversion IFR & Dec 2026
+    91 FR 82664 Cryo-ECAD/BSPD vs. CN Ga/Ge/graphite/Sb/W/Apr 2025 7-HREE + Oct 2025 Ann. 61 0.1% mirror-FDPR suspended
+    post-Busan via Ann. 70), us_allies_nl_jp_de=7 (Dec 2026 S. 6088 MATCH Act 150-day clock vs. NL/EU/JP/ASML pushback),
+    china_taiwan=6 (8 PLA drills post-2022, Strait Thunder-2025A LNG/port strikes, Justice Mission-2025, remote EUV limits),
+    korean_peninsula=5 (Jun 2024 DPRK-RU Art. 4, Oct 2024 DMZ demolition, Sep 2025 BIS VEU revocation 90 FR 42321)
   linked_blocker_ids:
     - blk/geopolitical-chokepoint-shock
     - blk/energy-grid-zoning-ceilings
@@ -187,6 +193,8 @@
     $9B+ transformer expansions, Cape of Good Hope container rerouting (+10-14d, zero AI fab halt), post-2022 Ukraine
     neon recycling/new ASUs, copper scrap (~30% US)/aluminum HV substitution, Taiwan LNG 14d target, TSMC AZ N4 parity
     + Amkor Peoria (2028), and algorithmic efficiency gains gradually diversify chokepoints over 2028-2035.
+    Reverse Silicon Shield self-harm deterrence, Busan/Ann. 70 rolling mineral truces, Idaho Sb / Boguty W / TZ graphite
+    new supply, historical US-NL-JP diplomatic compromises, and 73-yr US-ROK deterrence moderate acute kinetic/embargo risk.
   empirical_status: empirically_observed
   source_ids:
     - src-epoch-notable-ai-models-2026-12-24
@@ -231,6 +239,20 @@
     - src-eia-world-oil-transit-chokepoints
     - src-nist-chips-tsmc-award-2024
     - src-rapidus-news-topics-2026
+    - src-bis-fr-2022-21658-oct7-ac-sme
+    - src-bis-fr-2024-28270-hbm-fdpr
+    - src-bis-fr-2025-16735-veu-revocation-prc
+    - src-bis-fr-2026-00789-h200-review
+    - src-bis-fr-2026-23529-remote-access-16nm
+    - src-bis-fr-2026-25447-quantum-cryo-ecad
+    - src-govinfo-s6088-enr-2026
+    - src-cset-mofcom-2024-46
+    - src-cset-mofcom-2025-61
+    - src-usgs-mcs2026-graphite
+    - src-usgs-mcs2026-antimony
+    - src-usgs-mcs2026-tungsten
+    - src-csis-quarantine-taiwan-2024
+    - src-csis-blockade-wargame-2025
 
 - id: mech-open-weight-proliferation-security-asymmetry
   name: Three-Stage Open-Weight Proliferation Lag vs. Asymmetric Cyber and Cognitive Security Risk

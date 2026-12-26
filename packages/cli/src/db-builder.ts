@@ -1213,6 +1213,35 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
       FROM supply_chokepoints sc
       ORDER BY downstream_dependents_count DESC, sc.top_country_concentration_pct DESC, sc.id ASC
     `
+  },
+  {
+    name: 'v_geopolitical_export_controls',
+    sql: `
+      CREATE VIEW v_geopolitical_export_controls AS
+      SELECT
+        p.event_id,
+        p.date,
+        p.country_iso2,
+        p.jurisdiction,
+        p.category,
+        p.bilateral_theater,
+        p.impact_direction,
+        p.docket_or_statute_id,
+        p.legal_posture,
+        p.target_country_iso2s,
+        p.linked_org_ids,
+        p.linked_chokepoint_ids,
+        json_array_length(COALESCE(p.linked_chokepoint_ids, '[]')) AS linked_chokepoint_count,
+        p.monetary_impact_usd_m,
+        p.summary,
+        p.source_id,
+        ps.title AS source_title,
+        ps.canonical_url AS source_url
+      FROM policy_social_events p
+      JOIN sources ps ON ps.source_id = p.source_id
+      WHERE p.category IN ('export_control', 'geopolitical_escalation')
+      ORDER BY p.date ASC, p.bilateral_theater ASC, p.event_id ASC
+    `
   }
 ]
 

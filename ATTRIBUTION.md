@@ -118,7 +118,10 @@
 | **OECD Revenue Statistics** | `data.oecd.org` | OECD Open Data Terms | Organisation for Economic Co-operation and Development (OECD). |
 | **SIPRI Military Expenditure Database** | `https://www.sipri.org/databases/milex` | Open Attribution | Stockholm International Peace Research Institute (SIPRI). |
 | **Penn World Table (PWT)** | University of Groningen (`ggdc.net`) | **CC BY 4.0** | Feenstra, Inklaar & Timmer, Penn World Table. |
-| **USGS Mineral Commodity Summaries** | `usgs.gov` | **U.S. Public Domain** | U.S. Geological Survey. |
+| **USGS Mineral Commodity Summaries** | `usgs.gov` | **U.S. Public Domain** | U.S. Geological Survey (`copper`, `gallium`, `germanium`, `rare-earths`, `helium`, `graphite`, `antimony`, `tungsten`). |
+| **U.S. Federal Register API & GovInfo (`S. 6088` ENR)** | `federalregister.gov/api/v1` · `govinfo.gov` | **U.S. Public Domain** | Bureau of Industry and Security (U.S. Dept. of Commerce) export-control rules (`2020–2026`) and 119th Congress enrolled legislation (`S. 6088`, incl. MATCH Act). |
+| **Georgetown CSET & CSIS China Power Project** | `cset.georgetown.edu` · `csis.org` | Metadata + Fair-Use Citation | Translated PRC MOFCOM Notices (`2024 No. 46`, `2025 No. 61`) and Taiwan Strait quarantine/blockade wargame analyses (`storage_mode: metadata_only`). |
+| **Allied & WFE Export-Control Targets (`P4.09`)** | `appliedmaterials.com`, `lamresearch.com`, `kla.com`, `tel.com`, `asm.com`, `ymtc.com`, `investor.asml.com`, `meti.go.jp` | Metadata + Honest WAF-403 `null` SHA | Registered WFE/memory targets (`AMAT`/`LRCX`/`KLAC` SEC CIKs) and official policy disclosures (`ASML` & `METI` WAF-403 unbypassed). |
 | **FDA Novel Drugs & USPTO PatentsView** | `fda.gov` · `patentsview.org` | **U.S. Public Domain** | U.S. Food & Drug Administration; U.S. Patent and Trademark Office. |
 | **Metaculus (Forecasting Baseline)** | `metaculus.com` | Public Forecast Attribution | Metaculus community aggregate probabilities (used as comparative forecasting baseline). |
 

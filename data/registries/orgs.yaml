@@ -1389,3 +1389,58 @@
   founded_year: 1879
   official_urls:
     - "https://www.linde.com"
+
+# Ring 3 — WFE Equipment & Memory Export-Control Targets (P4.09)
+- id: applied-materials
+  name: "Applied Materials, Inc."
+  org_type: chipmaker
+  country_iso2: US
+  sec_cik: "0000006951"
+  founded_year: 1967
+  official_urls:
+    - "https://www.appliedmaterials.com"
+
+- id: lam-research
+  name: "Lam Research Corporation"
+  org_type: chipmaker
+  country_iso2: US
+  sec_cik: "0000707549"
+  founded_year: 1980
+  official_urls:
+    - "https://www.lamresearch.com"
+
+- id: kla
+  name: "KLA Corporation"
+  org_type: chipmaker
+  country_iso2: US
+  sec_cik: "0000319201"
+  founded_year: 1975
+  official_urls:
+    - "https://www.kla.com"
+
+- id: tokyo-electron
+  name: "Tokyo Electron Limited (TEL)"
+  org_type: chipmaker
+  country_iso2: JP
+  sec_cik: null
+  founded_year: 1963
+  official_urls:
+    - "https://www.tel.com"
+
+- id: asm-international
+  name: "ASM International N.V."
+  org_type: chipmaker
+  country_iso2: NL
+  sec_cik: null
+  founded_year: 1968
+  official_urls:
+    - "https://www.asm.com"
+
+- id: ymtc
+  name: "Yangtze Memory Technologies Corp. (YMTC)"
+  org_type: chipmaker
+  country_iso2: CN
+  sec_cik: null
+  founded_year: 2016
+  official_urls:
+    - "https://www.ymtc.com"
