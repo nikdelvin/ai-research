@@ -59,7 +59,7 @@ Many of these are mechanically enforced by `bun run validate` (`packages/schema`
 - **Bidirectional Falsification & Zero Ad Hominem**: Every `ProgressBlocker` and `RegimeHypothesis` requires both bull-falsification and bear-confirmation thresholds. `ClaimAuditRecord` audits *dated quantitative claims* against verifiable methodology criteria (`Δ_hype`, harness parity, compute cost, contamination, RCTs) — never partisan editorializing.
 - **Append-Only Temporal Immutability**: Never overwrite historical `EvalObservation`, `PricingPerformancePoint`, `CorporateFinancialSnapshot`, or `ForecastEntry` rows. Append dated snapshots so point-in-time historical queries remain exact.
 - **Non-Investment-Advice Rule**: Ring 2–3 corporate financial, debt, and tech-bubble analyses are strictly academic economic research anchored in audited public filings (`SEC EDGAR`, `FRED`, `JST`).
-- **Git Commit Discipline**: Do **NOT** run `git commit` or `git push` unless the user explicitly asks you to commit/push.
+- **Git Commit Discipline**: Do **NOT** run `git commit` or `git push` during normal interactive sessions unless the user explicitly asks you to commit/push. **Narrow Autonomous Runner Exception**: Scheduled automation ticks executing `scripts/phase-runner/TICK_PROMPT.md` MAY run `bun run runner:commit` strictly on dedicated local branch `auto/phases-4-8` after `bun run ci` exits `0` (commits on `main`/`master` and any `git push` remain mechanically forbidden everywhere).
 
 ---
 
@@ -79,6 +79,7 @@ Many of these are mechanically enforced by `bun run validate` (`packages/schema`
   - `bun run extract --list-presets` / `bun run extract --input <file> --preset <system_card|sec_footnote|usage_evidence|claim_audit> --source-id <id>` — Optional `.env`-gated (`GEMINI_API_KEY` / `OPENROUTER_API_KEY`) Zod-constrained LLM extractor staging into `staging/<run-id>/` with verbatim-quote grounding audit (exits `0` gracefully when keys are unset).
   - `bun run inventory:models [--json] [--write]` — Generate the 5-state epistemic 1,199-model coverage & gap audit ledger (`content/audits/model-coverage-inventory.md`, CSV/JSON/HTML).
   - `bun run inventory:ring1b [--json] [--write] [--html <path>]` — Generate the 5-domain Ring 1B 5-state epistemic coverage & provenance ledger (`content/audits/ring1b-coverage-inventory.md`, CSV/JSON/HTML; CI-locked at `0 / 1,306` `unfilled_gap`).
+  - `bun run runner:{status,next,lock,unlock,preflight,clean-staging,record-decisions,record-round,render-email,set-state,commit,rollback}` — Deterministic state machine, overlap lockfile, crash self-heal, `/grill-me` decision logger (`content/audits/decision-logs/`), red-team convergence logger (`content/audits/convergence-logs/`), inline-CSS Gmail report renderer, and local-only `auto/phases-4-8` git/rollback helpers backing the native 30-min Scheduled Automation (`scripts/phase-runner/TICK_PROMPT.md`; hard-blocks `P8.14`).
   - `bun run export:parquet` — Pure-TS Parquet export (`dist/parquet/*.parquet`).
   - `bun run stats` / `bun run search "<fts>"` / `bun run query "<sql>" [--json]` — Inspect live canonical data.
   - `bun run format` / `bun run lint` / `bun run typecheck` / `bun test` — Quality gates.
@@ -122,6 +123,7 @@ Many of these are mechanically enforced by `bun run validate` (`packages/schema`
 - Specification: [SPEC.md](./SPEC.md)
 - Atomic 114-Step Ledger: [ROADMAP.md](./ROADMAP.md)
 - Copy-Paste Step Prompts: [STEP_PROMPT_TEMPLATE.md](./STEP_PROMPT_TEMPLATE.md)
+- Autonomous Phase Runner Tick Protocol (`Phases 4 → 8`, pre-`P8.14`): [scripts/phase-runner/TICK_PROMPT.md](./scripts/phase-runner/TICK_PROMPT.md) · [packages/cli/src/phase-runner.ts](./packages/cli/src/phase-runner.ts)
 - Licenses & Anti-Contamination Ledger: [ATTRIBUTION.md](./ATTRIBUTION.md)
 - Schema Registry Manifest: [packages/schema/src/manifest.ts](./packages/schema/src/manifest.ts)
 - Validator & DB Builder: [packages/cli/src/validator.ts](./packages/cli/src/validator.ts) · [packages/cli/src/db-builder.ts](./packages/cli/src/db-builder.ts)

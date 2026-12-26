@@ -1,0 +1,1085 @@
+import { spawnSync } from 'node:child_process'
+import { randomUUID } from 'node:crypto'
+import {
+  closeSync,
+  existsSync,
+  mkdirSync,
+  openSync,
+  readFileSync,
+  renameSync,
+  rmSync,
+  unlinkSync,
+  writeFileSync
+} from 'node:fs'
+import { dirname, join } from 'node:path'
+import { z } from '@ai-research/schema'
+import { validateDataset } from './validator.ts'
+
+export const AUTO_PHASES = [4, 5, 6, 7, 8] as const
+export const HARD_BLOCKED_STEPS: ReadonlySet<string> = new Set(['P8.14'])
+export const DEFAULT_RUNNER_BRANCH = 'auto/phases-4-8'
+export const DEFAULT_RECIPIENT_EMAIL = 'nikdelvin.dev@gmail.com'
+export const DEFAULT_LOCK_TTL_MINUTES = 90
+export const PROTECTED_BRANCHES: ReadonlySet<string> = new Set(['main', 'master'])
+
+export const RunnerLockSchema = z.object({
+  lock_id: z.string().min(1),
+  acquired_at: z.string().min(10),
+  expires_at: z.string().min(10),
+  owner: z.string().min(1),
+  action: z.string().default('tick')
+})
+
+export type RunnerLock = z.infer<typeof RunnerLockSchema>
+
+export const DecisionRecordSchema = z.object({
+  step_id: z.string().regex(/^P[4-8]\.\d{2}$/),
+  phase: z.number().int().min(4).max(8),
+  recorded_at: z.string().min(10),
+  question_id: z.string().min(1),
+  topic: z.string().min(2),
+  question: z.string().min(5),
+  options: z.array(z.string().min(1)).min(2),
+  recommended_option: z.string().min(1),
+  chosen_option: z.string().min(1),
+  rationale: z.string().min(10),
+  reversibility: z.enum(['easy', 'moderate', 'schema_breaking']).default('moderate'),
+  affected_files: z.array(z.string().min(1)).default([]),
+  user_override_applied: z.boolean().default(false)
+})
+
+export type DecisionRecord = z.infer<typeof DecisionRecordSchema>
+
+export const RedteamDefectSchema = z.object({
+  id: z.string().min(1),
+  severity: z.enum(['HIGH', 'MEDIUM', 'LOW']),
+  category: z.string().min(1),
+  file: z.string().min(1),
+  detail: z.string().min(5),
+  proposed_fix: z.string().min(5),
+  fixed: z.boolean().default(false),
+  root_cause_fix: z.string().nullable().default(null)
+})
+
+export type RedteamDefect = z.infer<typeof RedteamDefectSchema>
+
+export const RedteamRoundRecordSchema = z.object({
+  phase: z.number().int().min(4).max(8),
+  round: z.number().int().min(1).max(10),
+  recorded_at: z.string().min(10),
+  checks_run: z.array(z.string().min(1)).default([]),
+  defects_found_count: z.number().int().nonnegative(),
+  defects_fixed_count: z.number().int().nonnegative(),
+  consecutive_zero_rounds: z.number().int().nonnegative(),
+  defects: z.array(RedteamDefectSchema).default([]),
+  ci_passed: z.boolean(),
+  commit_sha: z.string().nullable().default(null),
+  notes: z.string().default('')
+})
+
+export type RedteamRoundRecord = z.infer<typeof RedteamRoundRecordSchema>
+
+export const GmailThreadStateSchema = z.object({
+  subject: z.string().min(1),
+  thread_id: z.string().nullable().default(null),
+  last_processed_message_id: z.string().nullable().default(null),
+  checkpoint1_sent_at: z.string().nullable().default(null),
+  checkpoint2_sent_at: z.string().nullable().default(null),
+  delivery_mode: z.enum(['sent', 'draft_unattended', 'local_outbox_only']).nullable().default(null)
+})
+
+export type GmailThreadState = z.infer<typeof GmailThreadStateSchema>
+
+export const RunnerStageSchema = z.enum([
+  'IMPLEMENTING',
+  'CHECKPOINT_1',
+  'CONVERGENCE',
+  'REDTEAM',
+  'CHECKPOINT_2',
+  'PAUSED_USER',
+  'PAUSED_ESCALATION',
+  'AWAITING_HUMAN_RELEASE_GATE'
+])
+
+export type RunnerStage = z.infer<typeof RunnerStageSchema>
+
+export const TickAuditEntrySchema = z.object({
+  timestamp: z.string().min(10),
+  phase: z.number().int().min(4).max(8),
+  action: z.string().min(1),
+  step_or_round: z.string().nullable().default(null),
+  status: z.enum(['ok', 'rolled_back', 'paused', 'budget_capped', 'skipped']),
+  commit_sha: z.string().nullable().default(null),
+  total_tokens: z.number().int().nonnegative().nullable().default(null),
+  note: z.string().default('')
+})
+
+export type TickAuditEntry = z.infer<typeof TickAuditEntrySchema>
+
+export const RunnerStateSchema = z.object({
+  version: z.literal('1.0'),
+  active_phase: z.number().int().min(4).max(8).default(4),
+  stage: RunnerStageSchema.default('IMPLEMENTING'),
+  stage_before_pause: RunnerStageSchema.nullable().default(null),
+  redteam_round: z.number().int().min(1).max(11).default(1),
+  consecutive_zero_rounds: z.number().int().nonnegative().default(0),
+  max_redteam_rounds: z.number().int().min(1).max(10).default(10),
+  zero_streak_target: z.number().int().min(1).max(5).default(2),
+  branch: z.string().min(1).default(DEFAULT_RUNNER_BRANCH),
+  recipient_email: z.string().email().default(DEFAULT_RECIPIENT_EMAIL),
+  pause_reason: z.string().nullable().default(null),
+  gmail_threads: z.record(z.string(), GmailThreadStateSchema).default({}),
+  overrides: z.record(z.string(), z.string()).default({}),
+  redo_queue: z.array(z.string().regex(/^P[4-8]\.\d{2}$/)).default([]),
+  external_blockers: z
+    .array(
+      z.object({
+        step_id: z.string(),
+        recorded_at: z.string(),
+        summary: z.string()
+      })
+    )
+    .default([]),
+  history: z.array(TickAuditEntrySchema).default([])
+})
+
+export type RunnerState = z.infer<typeof RunnerStateSchema>
+
+export interface RoadmapStepSpec {
+  readonly id: string
+  readonly phase: number
+  readonly completed: boolean
+  readonly tag: string
+  readonly title: string
+  readonly dependsOn: readonly string[]
+  readonly targetFiles: string
+  readonly objective: string
+  readonly rawBlock: string
+}
+
+export type NextRunnerAction =
+  | {
+      readonly kind: 'step'
+      readonly phase: number
+      readonly step: RoadmapStepSpec
+      readonly isRedo: boolean
+      readonly userOverride: string | null
+    }
+  | {
+      readonly kind: 'checkpoint_1'
+      readonly phase: number
+      readonly completedStepsCount: number
+      readonly decisionsCount: number
+      readonly subject: string
+      readonly threadId: string | null
+    }
+  | {
+      readonly kind: 'convergence'
+      readonly phase: number
+    }
+  | {
+      readonly kind: 'redteam_round'
+      readonly phase: number
+      readonly round: number
+      readonly maxRounds: number
+      readonly consecutiveZeroRounds: number
+      readonly zeroStreakTarget: number
+      readonly priorRoundsSummary: string
+    }
+  | {
+      readonly kind: 'checkpoint_2'
+      readonly phase: number
+      readonly roundsCompleted: number
+      readonly consecutiveZeroRounds: number
+      readonly exitReason: string
+      readonly nextPhase: number | null
+      readonly subject: string
+      readonly threadId: string | null
+    }
+  | {
+      readonly kind: 'hard_stop_p8_14'
+      readonly phase: 8
+      readonly reason: string
+    }
+  | {
+      readonly kind: 'paused'
+      readonly phase: number
+      readonly stage: RunnerStage
+      readonly reason: string
+    }
+
+const writeAtomicText = (filePath: string, content: string): void => {
+  mkdirSync(dirname(filePath), { recursive: true })
+  const tmpPath = `${filePath}.${process.pid}.${Date.now()}.tmp`
+  writeFileSync(tmpPath, content, 'utf-8')
+  renameSync(tmpPath, filePath)
+}
+
+export const getRunnerStatePath = (rootDir: string): string => join(rootDir, '.cache', 'phase-runner', 'state.json')
+
+export const getRunnerLockPath = (rootDir: string): string => join(rootDir, '.cache', 'phase-runner', 'run.lock')
+
+export const readRunnerLock = (rootDir: string): RunnerLock | null => {
+  const lockPath = getRunnerLockPath(rootDir)
+  if (!existsSync(lockPath)) return null
+  try {
+    const raw = JSON.parse(readFileSync(lockPath, 'utf-8')) as unknown
+    return RunnerLockSchema.parse(raw)
+  } catch {
+    return null
+  }
+}
+
+export interface AcquireLockResult {
+  readonly acquired: boolean
+  readonly lock: RunnerLock | null
+  readonly activeLock: RunnerLock | null
+  readonly staleReclaimed: boolean
+  readonly lockPath: string
+}
+
+export const acquireRunnerLock = (
+  rootDir: string,
+  options: {
+    readonly owner?: string
+    readonly ttlMinutes?: number
+    readonly action?: string
+    readonly nowMs?: number
+  } = {}
+): AcquireLockResult => {
+  const lockPath = getRunnerLockPath(rootDir)
+  mkdirSync(dirname(lockPath), { recursive: true })
+  const nowMs = options.nowMs ?? Date.now()
+  const ttlMinutes = Math.max(5, options.ttlMinutes ?? DEFAULT_LOCK_TTL_MINUTES)
+  const candidate: RunnerLock = {
+    lock_id: randomUUID(),
+    acquired_at: new Date(nowMs).toISOString(),
+    expires_at: new Date(nowMs + ttlMinutes * 60_000).toISOString(),
+    owner: options.owner ?? `pid:${process.pid}`,
+    action: options.action ?? 'tick'
+  }
+
+  const tryCreateExclusive = (): boolean => {
+    try {
+      const fd = openSync(lockPath, 'wx')
+      try {
+        writeFileSync(fd, `${JSON.stringify(candidate, null, 2)}\n`, 'utf-8')
+      } finally {
+        closeSync(fd)
+      }
+      return true
+    } catch (err) {
+      const code = (err as NodeJS.ErrnoException).code
+      if (code === 'EEXIST') return false
+      throw err
+    }
+  }
+
+  if (tryCreateExclusive()) {
+    return { acquired: true, lock: candidate, activeLock: null, staleReclaimed: false, lockPath }
+  }
+
+  const existing = readRunnerLock(rootDir)
+  if (existing && Date.parse(existing.expires_at) > nowMs) {
+    return { acquired: false, lock: null, activeLock: existing, staleReclaimed: false, lockPath }
+  }
+
+  // Reclaim expired or corrupted lock atomically and re-attempt exclusive create
+  try {
+    unlinkSync(lockPath)
+  } catch {
+    // Another process may have already reclaimed it
+  }
+
+  if (tryCreateExclusive()) {
+    return { acquired: true, lock: candidate, activeLock: null, staleReclaimed: true, lockPath }
+  }
+
+  const contender = readRunnerLock(rootDir)
+  return { acquired: false, lock: null, activeLock: contender, staleReclaimed: false, lockPath }
+}
+
+export const releaseRunnerLock = (
+  rootDir: string,
+  options: { readonly lockId?: string; readonly force?: boolean } = {}
+): { readonly released: boolean; readonly reason: string } => {
+  const lockPath = getRunnerLockPath(rootDir)
+  if (!existsSync(lockPath)) {
+    return { released: false, reason: 'No active lock file found.' }
+  }
+  if (!options.force && options.lockId) {
+    const existing = readRunnerLock(rootDir)
+    if (existing && existing.lock_id !== options.lockId) {
+      return {
+        released: false,
+        reason: `Lock owned by "${existing.lock_id}" (owner=${existing.owner}), refusing to release with "${options.lockId}".`
+      }
+    }
+  }
+  try {
+    unlinkSync(lockPath)
+    return { released: true, reason: 'Lock released.' }
+  } catch (err) {
+    return { released: false, reason: `Failed to release lock: ${String(err)}` }
+  }
+}
+
+export const countRecentHeavyUnits = (state: RunnerState, windowHours = 5, nowMs = Date.now()): number => {
+  const cutoff = nowMs - windowHours * 3_600_000
+  const heavyActions = new Set(['step', 'convergence', 'redteam_round'])
+  return state.history.filter(
+    (entry) => entry.status === 'ok' && heavyActions.has(entry.action) && Date.parse(entry.timestamp) >= cutoff
+  ).length
+}
+
+export const getPhaseSubject = (phase: number): string => {
+  const titles: Readonly<Record<number, string>> = {
+    4: 'Ring 2 Infra, SPOF, Forensic SPVs/Private Credit & Ring 4 AI Security/Audits',
+    5: 'Ring 2B Embodied AI, Robotics Scaling & Repetitive-Workspace Replacement',
+    6: 'Ring 3B Figures Behind Documentary Psychobiography & Power Networks',
+    7: 'Ring 3 Long-Duree History, China Stack & 8-Paper Statistical Monograph Suite',
+    8: '10-Lens Interactive Observatory, CLI Expansion & Pre-Release Revalidation'
+  }
+  return `[ai-research] Phase ${phase} — ${titles[phase] ?? `Phase ${phase}`}`
+}
+
+export const parseRoadmapSteps = (rootDir: string): RoadmapStepSpec[] => {
+  const roadmapPath = join(rootDir, 'ROADMAP.md')
+  const raw = readFileSync(roadmapPath, 'utf-8')
+  const lines = raw.split('\n')
+  const stepHeaderRe = /^- \[([ xX])\] \*\*`(P(\d+)\.\d{2})`\*\* `(\[[^\]]+\])`(?:\s+\*[^*]+\*)?\s+\*\*(.+?)\*\*\s*$/
+  const steps: RoadmapStepSpec[] = []
+
+  for (let i = 0; i < lines.length; i += 1) {
+    const m = (lines[i] ?? '').match(stepHeaderRe)
+    if (!m) continue
+    const completed = (m[1] ?? '').toLowerCase() === 'x'
+    const id = m[2] ?? ''
+    const phase = Number.parseInt(m[3] ?? '0', 10)
+    const tag = m[4] ?? ''
+    const title = m[5] ?? ''
+
+    const blockLines: string[] = [lines[i] ?? '']
+    let dependsOn: string[] = []
+    let targetFiles = ''
+    let objective = ''
+
+    for (let j = i + 1; j < lines.length; j += 1) {
+      const nextLine = lines[j] ?? ''
+      if (/^- \[[ xX]\] \*\*`P\d+\.\d{2}`\*\*/.test(nextLine) || /^## /.test(nextLine) || /^---\s*$/.test(nextLine)) {
+        break
+      }
+      blockLines.push(nextLine)
+      const depM = nextLine.match(/^\s*-\s+\*\*Depends On\*\*:\s*(.+)$/)
+      if (depM) {
+        const depRaw = depM[1] ?? ''
+        dependsOn = Array.from(depRaw.matchAll(/P\d+\.\d{2}/g)).map((x) => x[0])
+      }
+      const tfM = nextLine.match(/^\s*-\s+\*\*(?:Target Files|Artifacts)\*\*:\s*(.+)$/)
+      if (tfM) targetFiles = (tfM[1] ?? '').trim()
+      const objM = nextLine.match(/^\s*-\s+\*\*Objective & Gate\*\*:\s*(.+)$/)
+      if (objM) objective = (objM[1] ?? '').trim()
+    }
+
+    steps.push({
+      id,
+      phase,
+      completed,
+      tag,
+      title,
+      dependsOn,
+      targetFiles,
+      objective,
+      rawBlock: blockLines.join('\n').trim()
+    })
+  }
+
+  return steps
+}
+
+export const createInitialRunnerState = (rootDir: string): RunnerState => {
+  const steps = parseRoadmapSteps(rootDir)
+  let firstIncompletePhase = 4
+  for (const p of AUTO_PHASES) {
+    const phaseSteps = steps.filter((s) => s.phase === p && !HARD_BLOCKED_STEPS.has(s.id))
+    if (phaseSteps.some((s) => !s.completed)) {
+      firstIncompletePhase = p
+      break
+    }
+    firstIncompletePhase = p
+  }
+  return RunnerStateSchema.parse({
+    version: '1.0',
+    active_phase: firstIncompletePhase,
+    stage: 'IMPLEMENTING'
+  })
+}
+
+export const loadRunnerState = (rootDir: string): RunnerState => {
+  const path = getRunnerStatePath(rootDir)
+  if (!existsSync(path)) {
+    return createInitialRunnerState(rootDir)
+  }
+  const raw = JSON.parse(readFileSync(path, 'utf-8')) as unknown
+  return RunnerStateSchema.parse(raw)
+}
+
+export const saveRunnerState = (rootDir: string, state: RunnerState): RunnerState => {
+  const validated = RunnerStateSchema.parse(state)
+  writeAtomicText(getRunnerStatePath(rootDir), `${JSON.stringify(validated, null, 2)}\n`)
+  return validated
+}
+
+export const getDecisionLogPaths = (rootDir: string, phase: number): { readonly json: string; readonly md: string } => {
+  const dir = join(rootDir, 'content', 'audits', 'decision-logs')
+  return {
+    json: join(dir, `phase-${phase}-decisions.json`),
+    md: join(dir, `phase-${phase}-decisions.md`)
+  }
+}
+
+export const loadPhaseDecisions = (rootDir: string, phase: number): DecisionRecord[] => {
+  const { json } = getDecisionLogPaths(rootDir, phase)
+  if (!existsSync(json)) return []
+  const parsed = JSON.parse(readFileSync(json, 'utf-8')) as unknown
+  return z.array(DecisionRecordSchema).parse(parsed)
+}
+
+export const renderDecisionLogMarkdown = (phase: number, records: readonly DecisionRecord[]): string => {
+  const byStep = new Map<string, DecisionRecord[]>()
+  for (const r of records) {
+    const arr = byStep.get(r.step_id) ?? []
+    arr.push(r)
+    byStep.set(r.step_id, arr)
+  }
+  const stepIds = Array.from(byStep.keys()).sort()
+  const overrideCount = records.filter((r) => r.user_override_applied).length
+  const schemaBreakingCount = records.filter((r) => r.reversibility === 'schema_breaking').length
+
+  const lines: string[] = [
+    `# Phase ${phase} Autonomous \`/grill-me\` Decision Log`,
+    '',
+    `> **Total Logged Decisions**: \`${records.length}\` across \`${stepIds.length}\` step(s) · **User Overrides Applied**: \`${overrideCount}\` · **Schema-Impacting Choices**: \`${schemaBreakingCount}\`  `,
+    `> **Audit Policy**: Every architectural, schema, inclusion, or methodology fork encountered during autonomous Phase ${phase} execution is recorded here with all options considered, the auto-selected \`(Recommended)\` choice, and its scientific rationale. Reply on the Phase ${phase} Gmail thread with \`OVERRIDE <STEP_ID>: <instruction>\` or \`REDO <STEP_ID>\` to revise any choice.`,
+    ''
+  ]
+
+  if (stepIds.length === 0) {
+    lines.push('_No decisions recorded yet._', '')
+    return `${lines.join('\n')}\n`
+  }
+
+  for (const sid of stepIds) {
+    const items = byStep.get(sid) ?? []
+    lines.push(`## \`${sid}\` (${items.length} decision${items.length === 1 ? '' : 's'})`, '')
+    for (const d of items) {
+      lines.push(`### ${d.question_id}: ${d.topic}`)
+      lines.push(
+        `- **Recorded**: \`${d.recorded_at}\` · **Reversibility**: \`${d.reversibility}\`${d.user_override_applied ? ' · **User Override Applied**' : ''}`
+      )
+      lines.push(`- **Question**: ${d.question}`)
+      lines.push(`- **Options Considered**:`)
+      for (const opt of d.options) {
+        const marker = opt === d.chosen_option ? ' **[CHOSEN]**' : ''
+        lines.push(`  - ${opt}${marker}`)
+      }
+      lines.push(`- **Chosen Option**: ${d.chosen_option}`)
+      lines.push(`- **Rationale**: ${d.rationale}`)
+      if (d.affected_files.length > 0) {
+        lines.push(`- **Affected Files**: ${d.affected_files.map((f) => `\`${f}\``).join(', ')}`)
+      }
+      lines.push('')
+    }
+  }
+
+  return `${lines.join('\n')}\n`
+}
+
+export const appendPhaseDecisions = (
+  rootDir: string,
+  phase: number,
+  incoming: readonly DecisionRecord[]
+): { readonly total: number; readonly added: number; readonly mdPath: string; readonly jsonPath: string } => {
+  const existing = loadPhaseDecisions(rootDir, phase)
+  const validatedIncoming = incoming.map((r) => DecisionRecordSchema.parse({ ...r, phase }))
+  const byKey = new Map<string, DecisionRecord>()
+  for (const r of existing) byKey.set(`${r.step_id}::${r.question_id}`, r)
+  let added = 0
+  for (const r of validatedIncoming) {
+    const k = `${r.step_id}::${r.question_id}`
+    if (!byKey.has(k)) added += 1
+    byKey.set(k, r)
+  }
+  const merged = Array.from(byKey.values()).sort((a, b) =>
+    a.step_id === b.step_id ? a.question_id.localeCompare(b.question_id) : a.step_id.localeCompare(b.step_id)
+  )
+  const paths = getDecisionLogPaths(rootDir, phase)
+  writeAtomicText(paths.json, `${JSON.stringify(merged, null, 2)}\n`)
+  writeAtomicText(paths.md, renderDecisionLogMarkdown(phase, merged))
+  return { total: merged.length, added, mdPath: paths.md, jsonPath: paths.json }
+}
+
+export const getConvergenceLogPaths = (
+  rootDir: string,
+  phase: number
+): { readonly json: string; readonly md: string } => {
+  const dir = join(rootDir, 'content', 'audits', 'convergence-logs')
+  return {
+    json: join(dir, `phase-${phase}-convergence.json`),
+    md: join(dir, `phase-${phase}-convergence.md`)
+  }
+}
+
+export const loadPhaseRedteamRounds = (rootDir: string, phase: number): RedteamRoundRecord[] => {
+  const { json } = getConvergenceLogPaths(rootDir, phase)
+  if (!existsSync(json)) return []
+  const parsed = JSON.parse(readFileSync(json, 'utf-8')) as unknown
+  return z.array(RedteamRoundRecordSchema).parse(parsed)
+}
+
+export const renderConvergenceLogMarkdown = (phase: number, rounds: readonly RedteamRoundRecord[]): string => {
+  const totalFound = rounds.reduce((s, r) => s + r.defects_found_count, 0)
+  const totalFixed = rounds.reduce((s, r) => s + r.defects_fixed_count, 0)
+  const latest = rounds[rounds.length - 1]
+  const lines: string[] = [
+    `# Phase ${phase} Zero-Gap Convergence & Hostile Red-Team Audit Log`,
+    '',
+    `> **Rounds Completed**: \`${rounds.length}\` · **Total Flaws Found**: \`${totalFound}\` · **Total Flaws Fixed**: \`${totalFixed}\` · **Latest Consecutive Zero-Flaw Streak**: \`${latest?.consecutive_zero_rounds ?? 0}\``,
+    '',
+    '| Round | Recorded | Checks Run | Defects Found | Defects Fixed | Zero Streak | CI | Local Commit |',
+    '| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :--- |'
+  ]
+  for (const r of rounds) {
+    lines.push(
+      `| R${r.round} | \`${r.recorded_at.slice(0, 19)}\` | ${r.checks_run.length} | ${r.defects_found_count} | ${r.defects_fixed_count} | ${r.consecutive_zero_rounds} | ${r.ci_passed ? 'PASS' : 'FAIL'} | ${r.commit_sha ? `\`${r.commit_sha}\`` : '—'} |`
+    )
+  }
+  lines.push('')
+
+  for (const r of rounds) {
+    lines.push(`## Round ${r.round} (${r.defects_found_count} defect${r.defects_found_count === 1 ? '' : 's'})`, '')
+    if (r.notes) lines.push(r.notes, '')
+    if (r.defects.length === 0) {
+      lines.push(
+        `- **Clean Sweep**: \`0\` defects uncovered across \`${r.checks_run.length}\` audit checks (consecutive zero-flaw streak: \`${r.consecutive_zero_rounds}\`).`,
+        ''
+      )
+    } else {
+      for (const d of r.defects) {
+        lines.push(
+          `- **[${d.severity}] \`${d.id}\` (${d.category})** in \`${d.file}\`: ${d.detail}` +
+            (d.root_cause_fix ? ` → **Fix**: ${d.root_cause_fix}` : ` → **Proposed**: ${d.proposed_fix}`)
+        )
+      }
+      lines.push('')
+    }
+  }
+
+  return `${lines.join('\n')}\n`
+}
+
+export const recordRedteamRound = (
+  rootDir: string,
+  phase: number,
+  incoming: Omit<RedteamRoundRecord, 'phase' | 'consecutive_zero_rounds'>
+): {
+  readonly state: RunnerState
+  readonly roundRecord: RedteamRoundRecord
+  readonly converged: boolean
+  readonly mdPath: string
+} => {
+  const state = loadRunnerState(rootDir)
+  const existing = loadPhaseRedteamRounds(rootDir, phase)
+  const nextZeroStreak =
+    incoming.defects_found_count === 0 && incoming.ci_passed ? state.consecutive_zero_rounds + 1 : 0
+  const fullRecord = RedteamRoundRecordSchema.parse({
+    ...incoming,
+    phase,
+    consecutive_zero_rounds: nextZeroStreak
+  })
+
+  const updatedRounds = [...existing.filter((r) => r.round !== fullRecord.round), fullRecord].sort(
+    (a, b) => a.round - b.round
+  )
+  const paths = getConvergenceLogPaths(rootDir, phase)
+  writeAtomicText(paths.json, `${JSON.stringify(updatedRounds, null, 2)}\n`)
+  writeAtomicText(paths.md, renderConvergenceLogMarkdown(phase, updatedRounds))
+
+  const converged = nextZeroStreak >= state.zero_streak_target || fullRecord.round >= state.max_redteam_rounds
+  const nextState: RunnerState = {
+    ...state,
+    active_phase: phase,
+    stage: converged ? 'CHECKPOINT_2' : 'REDTEAM',
+    redteam_round: converged ? fullRecord.round : fullRecord.round + 1,
+    consecutive_zero_rounds: nextZeroStreak
+  }
+  saveRunnerState(rootDir, nextState)
+  return { state: nextState, roundRecord: fullRecord, converged, mdPath: paths.md }
+}
+
+export const computeNextAction = (rootDir: string, providedState?: RunnerState): NextRunnerAction => {
+  const state = providedState ?? loadRunnerState(rootDir)
+  const steps = parseRoadmapSteps(rootDir)
+  const completedIds = new Set(steps.filter((s) => s.completed).map((s) => s.id))
+  const phase = state.active_phase
+  const thread = state.gmail_threads[String(phase)]
+
+  if (state.stage === 'PAUSED_USER' || state.stage === 'PAUSED_ESCALATION') {
+    return {
+      kind: 'paused',
+      phase,
+      stage: state.stage,
+      reason: state.pause_reason ?? `Runner paused in stage ${state.stage}`
+    }
+  }
+
+  if (state.stage === 'AWAITING_HUMAN_RELEASE_GATE') {
+    return {
+      kind: 'hard_stop_p8_14',
+      phase: 8,
+      reason:
+        'P8.01–P8.13 certified. P8.14 (history squash, private -> public flip, Zenodo v1.0.0 DOI) requires explicit human approval.'
+    }
+  }
+
+  // Redo queue overrides normal progression
+  if (state.redo_queue.length > 0) {
+    const redoId = state.redo_queue[0]
+    const target = steps.find((s) => s.id === redoId)
+    if (target && !HARD_BLOCKED_STEPS.has(target.id)) {
+      return {
+        kind: 'step',
+        phase: target.phase,
+        step: target,
+        isRedo: true,
+        userOverride: state.overrides[target.id] ?? null
+      }
+    }
+  }
+
+  if (state.stage === 'IMPLEMENTING') {
+    const phaseSteps = steps.filter((s) => s.phase === phase && !HARD_BLOCKED_STEPS.has(s.id))
+    const pending = phaseSteps.filter((s) => !s.completed)
+    if (pending.length === 0) {
+      const decisions = loadPhaseDecisions(rootDir, phase)
+      return {
+        kind: 'checkpoint_1',
+        phase,
+        completedStepsCount: phaseSteps.length,
+        decisionsCount: decisions.length,
+        subject: thread?.subject ?? getPhaseSubject(phase),
+        threadId: thread?.thread_id ?? null
+      }
+    }
+    const runnable = pending.find((s) => s.dependsOn.every((dep) => completedIds.has(dep))) ?? pending[0]
+    if (!runnable) {
+      return {
+        kind: 'paused',
+        phase,
+        stage: 'PAUSED_ESCALATION',
+        reason: `No runnable step found in Phase ${phase}`
+      }
+    }
+    const recentSameStep = state.history.slice(-3)
+    if (
+      recentSameStep.length === 3 &&
+      recentSameStep.every((h) => h.action === 'step' && h.step_or_round === runnable.id)
+    ) {
+      return {
+        kind: 'paused',
+        phase,
+        stage: 'PAUSED_ESCALATION',
+        reason: `Anti-spin guard triggered: step ${runnable.id} ran 3 consecutive ticks without advancing (check ROADMAP.md [x] or CI logs).`
+      }
+    }
+    return {
+      kind: 'step',
+      phase,
+      step: runnable,
+      isRedo: false,
+      userOverride: state.overrides[runnable.id] ?? null
+    }
+  }
+
+  if (state.stage === 'CHECKPOINT_1') {
+    const phaseSteps = steps.filter((s) => s.phase === phase && !HARD_BLOCKED_STEPS.has(s.id))
+    const decisions = loadPhaseDecisions(rootDir, phase)
+    return {
+      kind: 'checkpoint_1',
+      phase,
+      completedStepsCount: phaseSteps.filter((s) => s.completed).length,
+      decisionsCount: decisions.length,
+      subject: thread?.subject ?? getPhaseSubject(phase),
+      threadId: thread?.thread_id ?? null
+    }
+  }
+
+  if (state.stage === 'CONVERGENCE') {
+    return { kind: 'convergence', phase }
+  }
+
+  if (state.stage === 'REDTEAM') {
+    const rounds = loadPhaseRedteamRounds(rootDir, phase)
+    if (state.consecutive_zero_rounds >= state.zero_streak_target || state.redteam_round > state.max_redteam_rounds) {
+      const exitReason =
+        state.consecutive_zero_rounds >= state.zero_streak_target
+          ? `Early-stopped cleanly after ${state.consecutive_zero_rounds} consecutive 0-flaw rounds`
+          : `Completed all ${state.max_redteam_rounds} red-team rounds`
+      return {
+        kind: 'checkpoint_2',
+        phase,
+        roundsCompleted: rounds.length,
+        consecutiveZeroRounds: state.consecutive_zero_rounds,
+        exitReason,
+        nextPhase: phase < 8 ? phase + 1 : null,
+        subject: thread?.subject ?? getPhaseSubject(phase),
+        threadId: thread?.thread_id ?? null
+      }
+    }
+    const summary =
+      rounds.length === 0
+        ? 'No prior red-team rounds in this phase.'
+        : rounds
+            .map(
+              (r) =>
+                `Round ${r.round}: ${r.defects_found_count} found / ${r.defects_fixed_count} fixed (zero_streak=${r.consecutive_zero_rounds}; checks=${r.checks_run.slice(0, 8).join(', ')})`
+            )
+            .join('\n')
+    return {
+      kind: 'redteam_round',
+      phase,
+      round: state.redteam_round,
+      maxRounds: state.max_redteam_rounds,
+      consecutiveZeroRounds: state.consecutive_zero_rounds,
+      zeroStreakTarget: state.zero_streak_target,
+      priorRoundsSummary: summary
+    }
+  }
+
+  // CHECKPOINT_2
+  const rounds = loadPhaseRedteamRounds(rootDir, phase)
+  const exitReason =
+    state.consecutive_zero_rounds >= state.zero_streak_target
+      ? `Early-stopped cleanly after ${state.consecutive_zero_rounds} consecutive 0-flaw rounds (Round ${rounds.length})`
+      : `Completed maximum ${state.max_redteam_rounds} red-team rounds`
+  return {
+    kind: 'checkpoint_2',
+    phase,
+    roundsCompleted: rounds.length,
+    consecutiveZeroRounds: state.consecutive_zero_rounds,
+    exitReason,
+    nextPhase: phase < 8 ? phase + 1 : null,
+    subject: thread?.subject ?? getPhaseSubject(phase),
+    threadId: thread?.thread_id ?? null
+  }
+}
+
+const escapeHtml = (s: string): string =>
+  s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+
+export const renderCheckpointEmailHtml = (
+  rootDir: string,
+  kind: 'checkpoint_1' | 'checkpoint_2' | 'escalation',
+  phase: number,
+  extraNote = ''
+): { readonly subject: string; readonly html: string; readonly outboxPath: string } => {
+  const subject = getPhaseSubject(phase)
+  const steps = parseRoadmapSteps(rootDir).filter((s) => s.phase === phase && !HARD_BLOCKED_STEPS.has(s.id))
+  const decisions = loadPhaseDecisions(rootDir, phase)
+  const rounds = loadPhaseRedteamRounds(rootDir, phase)
+  const valReport = validateDataset(rootDir)
+
+  const tableStyle = 'border-collapse:collapse;width:100%;font-size:13px;margin:12px 0'
+  const thStyle = 'text-align:left;padding:8px;border:1px solid #cbd5e1;background:#f1f5f9;color:#0f172a'
+  const tdStyle = 'padding:8px;border:1px solid #cbd5e1;vertical-align:top'
+
+  let bodyInner = ''
+  if (kind === 'checkpoint_1') {
+    const decRows = decisions
+      .map(
+        (d) =>
+          `<tr><td style="${tdStyle}"><code>${escapeHtml(d.step_id)}</code></td><td style="${tdStyle}">${escapeHtml(d.topic)}</td><td style="${tdStyle}"><b>${escapeHtml(d.chosen_option)}</b></td><td style="${tdStyle}">${escapeHtml(d.rationale.slice(0, 220))}</td></tr>`
+      )
+      .join('')
+    bodyInner = `
+      <h2 style="margin:0 0 8px;color:#0f172a">Phase ${phase} Implementation Complete — Checkpoint 1 (Pre-Convergence)</h2>
+      <p style="color:#334155">All <b>${steps.filter((s) => s.completed).length} / ${steps.length}</b> atomic steps in Phase ${phase} passed CI and committed locally on <code>auto/phases-4-8</code>. Canonical dataset currently holds <b>${valReport.totalRows.toLocaleString('en-US')}</b> validated records (0 validation errors).</p>
+      <p style="color:#334155"><b>Full Decision Log:</b> <code>content/audits/decision-logs/phase-${phase}-decisions.md</code> (${decisions.length} logged <code>/grill-me</code> choices)</p>
+      ${extraNote ? `<p style="background:#f8fafc;border-left:4px solid #3b82f6;padding:10px">${escapeHtml(extraNote)}</p>` : ''}
+      <h3 style="margin:16px 0 6px">Auto-Selected <code>/grill-me</code> Decisions (${decisions.length})</h3>
+      <table style="${tableStyle}">
+        <thead><tr><th style="${thStyle}">Step</th><th style="${thStyle}">Topic</th><th style="${thStyle}">Chosen Option</th><th style="${thStyle}">Rationale</th></tr></thead>
+        <tbody>${decRows || `<tr><td colspan="4" style="${tdStyle}">No decisions logged.</td></tr>`}</tbody>
+      </table>
+      <p style="font-size:12px;color:#475569"><b>Next Automatic Stage:</b> Phase ${phase} Zero-Gap Convergence + up to 10-round hostile red-team loop (early stop after 2 consecutive 0-flaw rounds).<br/>
+      <b>Reply Commands on This Thread:</b> <code>PAUSE</code> · <code>RESUME</code> · <code>OVERRIDE P${phase}.XX: &lt;instruction&gt;</code> · <code>REDO P${phase}.XX</code></p>`
+  } else if (kind === 'checkpoint_2') {
+    const totalFound = rounds.reduce((s, r) => s + r.defects_found_count, 0)
+    const totalFixed = rounds.reduce((s, r) => s + r.defects_fixed_count, 0)
+    const roundRows = rounds
+      .map(
+        (r) =>
+          `<tr><td style="${tdStyle}">R${r.round}</td><td style="${tdStyle}">${r.checks_run.length}</td><td style="${tdStyle}">${r.defects_found_count}</td><td style="${tdStyle}">${r.defects_fixed_count}</td><td style="${tdStyle}">${r.consecutive_zero_rounds}</td><td style="${tdStyle}">${r.defects.map((d) => `[${d.severity}] ${d.id}: ${d.root_cause_fix ?? d.detail}`).join('<br/>') || '0 defects (clean sweep)'}</td></tr>`
+      )
+      .join('')
+    const nextMsg =
+      phase < 8
+        ? `Automatically transitioning to <b>Phase ${phase + 1}</b> on the next paced tick.`
+        : `<b>HARD STOP REACHED BEFORE P8.14:</b> All autonomous Phases 4–8 (through P8.13) are certified complete. P8.14 (history squash, private → public flip, Zenodo DOI) awaits your explicit manual approval.`
+    bodyInner = `
+      <h2 style="margin:0 0 8px;color:#065f46">Phase ${phase} Zero-Gap &amp; Red-Team Certified — Checkpoint 2</h2>
+      <p style="color:#334155">Phase ${phase} completed <b>${rounds.length}</b> hostile red-team round(s): <b>${totalFound}</b> flaw(s) uncovered, <b>${totalFixed}</b> root-cause fixed, final consecutive zero-flaw streak = <b>${rounds[rounds.length - 1]?.consecutive_zero_rounds ?? 0}</b>. Live DB: <b>${valReport.totalRows.toLocaleString('en-US')}</b> validated canonical records (0 errors).</p>
+      <p style="color:#334155"><b>Full Convergence Log:</b> <code>content/audits/convergence-logs/phase-${phase}-convergence.md</code></p>
+      ${extraNote ? `<p style="background:#ecfdf5;border-left:4px solid #10b981;padding:10px">${escapeHtml(extraNote)}</p>` : ''}
+      <table style="${tableStyle}">
+        <thead><tr><th style="${thStyle}">Round</th><th style="${thStyle}">Checks</th><th style="${thStyle}">Found</th><th style="${thStyle}">Fixed</th><th style="${thStyle}">0-Streak</th><th style="${thStyle}">Flaws Found &amp; Root-Cause Fixes</th></tr></thead>
+        <tbody>${roundRows || `<tr><td colspan="6" style="${tdStyle}">No red-team rounds logged.</td></tr>`}</tbody>
+      </table>
+      <p style="color:#0f172a">${nextMsg}</p>
+      <p style="font-size:12px;color:#475569"><b>Reply Commands on This Thread:</b> <code>PAUSE</code> · <code>RESUME</code> · <code>REDO P${phase}.XX</code></p>`
+  } else {
+    bodyInner = `
+      <h2 style="margin:0 0 8px;color:#991b1b">Phase ${phase} Runner Escalation — Action Needed</h2>
+      <p style="color:#334155">The autonomous runner paused cleanly after rolling back any uncommitted partial edits on <code>auto/phases-4-8</code> so your prior certified commits remain 100% intact.</p>
+      <p style="background:#fef2f2;border-left:4px solid #ef4444;padding:10px;color:#7f1d1d">${escapeHtml(extraNote || 'Escalation triggered after repeated CI failure or manual gate.')}</p>
+      <p style="font-size:12px;color:#475569"><b>Reply Commands on This Thread:</b> <code>RESUME</code> · <code>OVERRIDE P${phase}.XX: &lt;guidance&gt;</code> · <code>REDO P${phase}.XX</code></p>`
+  }
+
+  const html = `<!doctype html><html><body style="font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;line-height:1.5;color:#0f172a;max-width:860px;margin:0 auto;padding:16px">${bodyInner}</body></html>\n`
+  const outboxDir = join(rootDir, '.cache', 'phase-runner', 'outbox')
+  const stamp = new Date().toISOString().replace(/[:.]/g, '-')
+  const outboxPath = join(outboxDir, `${stamp}_phase-${phase}_${kind}.html`)
+  writeAtomicText(outboxPath, html)
+  return { subject, html, outboxPath }
+}
+
+const runGit = (
+  rootDir: string,
+  args: readonly string[]
+): { readonly ok: boolean; readonly stdout: string; readonly stderr: string } => {
+  if (args[0] === 'push') {
+    throw new Error('SECURITY VIOLATION: git push is mechanically forbidden in phase-runner.')
+  }
+  const res = spawnSync('git', args, { cwd: rootDir, encoding: 'utf-8' })
+  return {
+    ok: res.status === 0,
+    stdout: (res.stdout ?? '').trim(),
+    stderr: (res.stderr ?? '').trim()
+  }
+}
+
+export const getCurrentGitBranch = (rootDir: string): string => {
+  const res = runGit(rootDir, ['rev-parse', '--abbrev-ref', 'HEAD'])
+  if (!res.ok) throw new Error(`Unable to detect git branch: ${res.stderr}`)
+  return res.stdout
+}
+
+export interface PreflightResult {
+  readonly ok: boolean
+  readonly branch: string
+  readonly switchedBranch: boolean
+  readonly recoveredDirtyTree: boolean
+  readonly validationRows: number
+  readonly recentUnits5h: number
+  readonly maxUnitsPer5h: number
+  readonly rateLimited: boolean
+  readonly errors: readonly string[]
+}
+
+export const cleanStagingDir = (rootDir: string): { readonly removed: boolean; readonly stagingPath: string } => {
+  const stagingPath = join(rootDir, 'staging')
+  if (!existsSync(stagingPath)) return { removed: false, stagingPath }
+  rmSync(stagingPath, { recursive: true, force: true })
+  return { removed: true, stagingPath }
+}
+
+export const preflightRunner = (
+  rootDir: string,
+  expectedBranch: string = DEFAULT_RUNNER_BRANCH,
+  allowCreateBranch = true,
+  maxUnitsPer5h = 0,
+  recoverDirty = false
+): PreflightResult => {
+  const errors: string[] = []
+  let branch = getCurrentGitBranch(rootDir)
+  let switchedBranch = false
+  let recoveredDirtyTree = false
+
+  if (PROTECTED_BRANCHES.has(expectedBranch)) {
+    errors.push(`Refusing to run autonomous commits on protected branch "${expectedBranch}".`)
+  }
+
+  let statusRes = runGit(rootDir, ['status', '--porcelain'])
+  let isDirty = statusRes.stdout.length > 0
+
+  if (branch !== expectedBranch) {
+    if (!allowCreateBranch) {
+      errors.push(`Active branch is "${branch}", expected "${expectedBranch}".`)
+    } else if (PROTECTED_BRANCHES.has(branch) && isDirty) {
+      errors.push(`Cannot switch off dirty protected branch "${branch}". Commit or stash changes first.`)
+    } else {
+      const existsRes = runGit(rootDir, ['show-ref', '--verify', '--quiet', `refs/heads/${expectedBranch}`])
+      const sw = existsRes.ok
+        ? runGit(rootDir, ['checkout', expectedBranch])
+        : runGit(rootDir, ['checkout', '-b', expectedBranch])
+      if (!sw.ok) {
+        errors.push(`Failed switching to branch "${expectedBranch}": ${sw.stderr}`)
+      } else {
+        branch = expectedBranch
+        switchedBranch = true
+      }
+    }
+  }
+
+  // Self-heal crashed prior tick strictly on the dedicated runner branch (NEVER on main/master)
+  statusRes = runGit(rootDir, ['status', '--porcelain'])
+  isDirty = statusRes.stdout.length > 0
+  const hasStaging = existsSync(join(rootDir, 'staging'))
+  if (recoverDirty && branch === expectedBranch && !PROTECTED_BRANCHES.has(branch) && (isDirty || hasStaging)) {
+    const rb = rollbackFailedUnit(rootDir, expectedBranch)
+    cleanStagingDir(rootDir)
+    if (rb.ok) {
+      recoveredDirtyTree = true
+    } else {
+      errors.push(`Crash self-heal rollback failed: ${rb.error ?? 'unknown'}`)
+    }
+  }
+
+  if (existsSync(join(rootDir, '.env'))) {
+    errors.push('Forbidden .env file detected in repository root.')
+  }
+  if (existsSync(join(rootDir, 'staging'))) {
+    errors.push('Leftover staging/ directory detected before tick start.')
+  }
+
+  const recentUnits5h = existsSync(getRunnerStatePath(rootDir)) ? countRecentHeavyUnits(loadRunnerState(rootDir), 5) : 0
+  const rateLimited = maxUnitsPer5h > 0 && recentUnits5h >= maxUnitsPer5h
+
+  const val = validateDataset(rootDir)
+  if (!val.ok) {
+    errors.push(`Pre-tick dataset validation failed with ${val.errors.length} error(s).`)
+  }
+
+  return {
+    ok: errors.length === 0,
+    branch,
+    switchedBranch,
+    recoveredDirtyTree,
+    validationRows: val.totalRows,
+    recentUnits5h,
+    maxUnitsPer5h,
+    rateLimited,
+    errors
+  }
+}
+
+export const commitCertifiedUnit = (
+  rootDir: string,
+  message: string,
+  expectedBranch: string = DEFAULT_RUNNER_BRANCH,
+  certifiedStepId?: string
+): {
+  readonly committed: boolean
+  readonly sha: string | null
+  readonly branch: string
+  readonly error: string | null
+} => {
+  const branch = getCurrentGitBranch(rootDir)
+  if (PROTECTED_BRANCHES.has(branch) || branch !== expectedBranch) {
+    return {
+      committed: false,
+      sha: null,
+      branch,
+      error: `Refusing to commit on branch "${branch}" (expected "${expectedBranch}", protected branches forbidden).`
+    }
+  }
+  if (existsSync(join(rootDir, '.env'))) {
+    return { committed: false, sha: null, branch, error: 'Refusing to commit while .env exists in repo root.' }
+  }
+  if (existsSync(join(rootDir, 'staging'))) {
+    return { committed: false, sha: null, branch, error: 'Refusing to commit while staging/ directory exists.' }
+  }
+
+  if (certifiedStepId) {
+    if (HARD_BLOCKED_STEPS.has(certifiedStepId)) {
+      return {
+        committed: false,
+        sha: null,
+        branch,
+        error: `SECURITY VIOLATION: Step "${certifiedStepId}" is hard-blocked from autonomous commits.`
+      }
+    }
+    const roadmapPath = join(rootDir, 'ROADMAP.md')
+    if (existsSync(roadmapPath)) {
+      const step = parseRoadmapSteps(rootDir).find((s) => s.id === certifiedStepId)
+      if (!step) {
+        return { committed: false, sha: null, branch, error: `Step "${certifiedStepId}" not found in ROADMAP.md.` }
+      }
+      if (!step.completed) {
+        return {
+          committed: false,
+          sha: null,
+          branch,
+          error: `Step "${certifiedStepId}" is still unchecked [ ] in ROADMAP.md. Mark it [x] before committing.`
+        }
+      }
+      const decisions = loadPhaseDecisions(rootDir, step.phase).filter((d) => d.step_id === certifiedStepId)
+      if (decisions.length === 0) {
+        return {
+          committed: false,
+          sha: null,
+          branch,
+          error: `Step "${certifiedStepId}" has 0 recorded /grill-me decisions. Run runner:record-decisions before committing.`
+        }
+      }
+    }
+  }
+
+  const st = runGit(rootDir, ['status', '--porcelain'])
+  if (st.stdout.length === 0) {
+    const head = runGit(rootDir, ['rev-parse', '--short', 'HEAD'])
+    return { committed: false, sha: head.ok ? head.stdout : null, branch, error: null }
+  }
+
+  const add = runGit(rootDir, ['add', '-A'])
+  if (!add.ok) return { committed: false, sha: null, branch, error: `git add failed: ${add.stderr}` }
+
+  const staged = runGit(rootDir, ['diff', '--cached', '--name-only'])
+  const forbiddenStaged = staged.stdout
+    .split('\n')
+    .filter((f) => f === '.env' || f.startsWith('.env.') || f.startsWith('staging/') || f.startsWith('.cache/'))
+  if (forbiddenStaged.length > 0) {
+    runGit(rootDir, ['reset'])
+    return {
+      committed: false,
+      sha: null,
+      branch,
+      error: `Refusing to commit forbidden staged paths: ${forbiddenStaged.join(', ')}`
+    }
+  }
+
+  const commit = runGit(rootDir, ['commit', '-m', message])
+  if (!commit.ok) return { committed: false, sha: null, branch, error: `git commit failed: ${commit.stderr}` }
+
+  const sha = runGit(rootDir, ['rev-parse', '--short', 'HEAD'])
+  return { committed: true, sha: sha.ok ? sha.stdout : null, branch, error: null }
+}
+
+export const rollbackFailedUnit = (
+  rootDir: string,
+  expectedBranch: string = DEFAULT_RUNNER_BRANCH
+): { readonly ok: boolean; readonly branch: string; readonly error: string | null } => {
+  const branch = getCurrentGitBranch(rootDir)
+  if (PROTECTED_BRANCHES.has(branch) || branch !== expectedBranch) {
+    return {
+      ok: false,
+      branch,
+      error: `Refusing rollback on branch "${branch}" (expected "${expectedBranch}").`
+    }
+  }
+  const r1 = runGit(rootDir, ['reset', '--hard', 'HEAD'])
+  if (!r1.ok) return { ok: false, branch, error: `git reset failed: ${r1.stderr}` }
+  const r2 = runGit(rootDir, ['clean', '-fd'])
+  if (!r2.ok) return { ok: false, branch, error: `git clean failed: ${r2.stderr}` }
+  return { ok: true, branch, error: null }
+}

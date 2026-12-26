@@ -1,5 +1,5 @@
 import { Database } from 'bun:sqlite'
-import { existsSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import {
   ADAPTER_REGISTRY,
@@ -19,6 +19,34 @@ import { DATASET_MANIFEST } from '@ai-research/schema'
 import { buildDatabase } from './db-builder.ts'
 import { buildModelCoverageInventory, writeModelInventoryArtifacts } from './model-inventory.ts'
 import { exportParquet } from './parquet-exporter.ts'
+import {
+  AUTO_PHASES,
+  acquireRunnerLock,
+  appendPhaseDecisions,
+  cleanStagingDir,
+  commitCertifiedUnit,
+  computeNextAction,
+  DEFAULT_LOCK_TTL_MINUTES,
+  DEFAULT_RUNNER_BRANCH,
+  type DecisionRecord,
+  DecisionRecordSchema,
+  getCurrentGitBranch,
+  HARD_BLOCKED_STEPS,
+  loadPhaseDecisions,
+  loadPhaseRedteamRounds,
+  loadRunnerState,
+  parseRoadmapSteps,
+  preflightRunner,
+  type RedteamRoundRecord,
+  RunnerStateSchema,
+  readRunnerLock,
+  recordRedteamRound,
+  releaseRunnerLock,
+  renderCheckpointEmailHtml,
+  rollbackFailedUnit,
+  saveRunnerState,
+  TickAuditEntrySchema
+} from './phase-runner.ts'
 import { analyzeRing1a } from './ring1a-analysis.ts'
 import { analyzeFields } from './ring1b-field-analysis.ts'
 import { buildRing1bCoverageInventory, writeRing1bInventoryArtifacts } from './ring1b-inventory.ts'
@@ -47,6 +75,19 @@ Usage:
   bun run analyze:fields [--json]                               Run reproducible Ring 1B P3.11 28-field token triangulation & OLS suite
   bun run inventory:models [--json] [--write] [--html <path>]   Generate 5-state epistemic 1,199-model coverage inventory & gap audit
   bun run inventory:ring1b [--json] [--write] [--html <path>]   Generate 5-domain Ring 1B epistemic coverage inventory & HTML explorer
+  bun run runner:status [--json]                                Show Autonomous Phase Runner (Phases 4-8) state & remaining steps
+  bun run runner:next [--json]                                  Compute exact next autonomous work unit (hard-blocks P8.14)
+  bun run runner:lock [--owner <id>] [--ttl-minutes 90] [--json] Acquire atomic overlap lock (exits 2 if another tick is active)
+  bun run runner:unlock [--lock-id <id>] [--force] [--json]     Release active overlap lock cleanly
+  bun run runner:preflight [--branch <name>] [--no-create] [--recover-dirty] [--max-units-per-5h N]
+                                                                Verify branch safety, self-heal crashed ticks, and validate dataset
+  bun run runner:clean-staging [--json]                         Safely remove temporary repo staging/ directory after merge
+  bun run runner:record-decisions --phase <N> --input <file>    Append /grill-me decisions to phase-<N>-decisions.{json,md}
+  bun run runner:record-round --phase <N> --input <file>        Record hostile red-team round & check 2x zero-flaw early stop
+  bun run runner:render-email --kind <k> --phase <N> [--note t] Render inline-CSS Gmail HTML into .cache/phase-runner/outbox/
+  bun run runner:set-state --patch <json|@file> [--json]        Atomically update .cache/phase-runner/state.json (supports pause/resume)
+  bun run runner:commit --message <msg> [--step P<X>.<YY>]      Local-only commit on auto/phases-4-8 (verifies [x] + decisions on --step)
+  bun run runner:rollback [--branch <name>]                     Hard-reset uncommitted edits on auto/phases-4-8 after CI failure
   bun run stats                                                 Print entity counts by ring and artifact health`)
 }
 
@@ -634,6 +675,363 @@ const main = async (): Promise<void> => {
       }))
     )
     return
+  }
+
+  if (command.startsWith('runner:')) {
+    const jsonFlag = args.includes('--json')
+    const getFlagValue = (flag: string): string | undefined => {
+      const idx = args.indexOf(flag)
+      if (idx === -1) return undefined
+      const val = args[idx + 1]
+      if (!val || val.startsWith('--')) {
+        console.error(`Missing value for ${flag}.`)
+        process.exit(1)
+      }
+      return val
+    }
+
+    if (command === 'runner:status') {
+      const state = loadRunnerState(rootDir)
+      const steps = parseRoadmapSteps(rootDir)
+      const next = computeNextAction(rootDir, state)
+      const currentBranch = getCurrentGitBranch(rootDir)
+      const phaseSummary = AUTO_PHASES.map((p) => {
+        const allP = steps.filter((s) => s.phase === p)
+        const autoP = allP.filter((s) => !HARD_BLOCKED_STEPS.has(s.id))
+        const done = autoP.filter((s) => s.completed).length
+        const blocked = allP.length - autoP.length
+        const decisions = loadPhaseDecisions(rootDir, p).length
+        const rounds = loadPhaseRedteamRounds(rootDir, p).length
+        return {
+          phase: p,
+          completed: done,
+          auto_total: autoP.length,
+          remaining: autoP.length - done,
+          hard_blocked: blocked,
+          decisions_logged: decisions,
+          redteam_rounds: rounds
+        }
+      })
+      const activeLock = readRunnerLock(rootDir)
+      const payload = {
+        current_branch: currentBranch,
+        active_lock: activeLock,
+        state,
+        next_action: next,
+        phases: phaseSummary
+      }
+      if (jsonFlag) {
+        console.log(JSON.stringify(payload, null, 2))
+        return
+      }
+      console.log(
+        `=== Autonomous Phase Runner (branch: ${currentBranch} | active: Phase ${state.active_phase} | stage: ${state.stage} | lock: ${activeLock ? `HELD by ${activeLock.owner}` : 'free'}) ===`
+      )
+      console.table(phaseSummary)
+      console.log(
+        `Next action: ${next.kind}${next.kind === 'step' ? ` (${next.step.id}: ${next.step.title})` : ''} | Red-team: R${state.redteam_round}/${state.max_redteam_rounds} (0-streak: ${state.consecutive_zero_rounds}/${state.zero_streak_target})`
+      )
+      return
+    }
+
+    if (command === 'runner:lock') {
+      const owner = getFlagValue('--owner')
+      const action = getFlagValue('--action')
+      const ttlRaw = getFlagValue('--ttl-minutes')
+      const ttlMinutes = ttlRaw ? Number.parseInt(ttlRaw, 10) : DEFAULT_LOCK_TTL_MINUTES
+      if (Number.isNaN(ttlMinutes) || ttlMinutes < 5) {
+        console.error(`Invalid --ttl-minutes "${ttlRaw}" (must be >= 5).`)
+        process.exit(1)
+      }
+      const res = acquireRunnerLock(rootDir, { owner, action, ttlMinutes })
+      if (jsonFlag) {
+        console.log(JSON.stringify(res, null, 2))
+      } else if (res.acquired && res.lock) {
+        console.log(
+          `[LOCK ACQUIRED] id=${res.lock.lock_id} owner=${res.lock.owner} expires=${res.lock.expires_at}${res.staleReclaimed ? ' (reclaimed stale lock)' : ''}`
+        )
+      } else {
+        console.log(
+          `[LOCK HELD] Another tick is active (owner=${res.activeLock?.owner ?? 'unknown'}, acquired=${res.activeLock?.acquired_at ?? 'unknown'}, expires=${res.activeLock?.expires_at ?? 'unknown'}). Skipping cleanly.`
+        )
+      }
+      if (!res.acquired) process.exit(2)
+      return
+    }
+
+    if (command === 'runner:unlock') {
+      const lockId = getFlagValue('--lock-id')
+      const force = args.includes('--force')
+      const res = releaseRunnerLock(rootDir, { lockId, force })
+      if (jsonFlag) {
+        console.log(JSON.stringify(res, null, 2))
+      } else {
+        console.log(`[UNLOCK] ${res.reason}`)
+      }
+      if (!res.released && lockId) process.exit(1)
+      return
+    }
+
+    if (command === 'runner:next') {
+      const next = computeNextAction(rootDir)
+      if (jsonFlag) {
+        console.log(JSON.stringify(next, null, 2))
+        return
+      }
+      console.log(JSON.stringify(next, null, 2))
+      return
+    }
+
+    if (command === 'runner:preflight') {
+      const branch = getFlagValue('--branch') ?? DEFAULT_RUNNER_BRANCH
+      const allowCreate = !args.includes('--no-create')
+      const recoverDirty = args.includes('--recover-dirty')
+      const max5hRaw = getFlagValue('--max-units-per-5h')
+      const maxUnitsPer5h = max5hRaw ? Number.parseInt(max5hRaw, 10) : 0
+      if (Number.isNaN(maxUnitsPer5h) || maxUnitsPer5h < 0) {
+        console.error(`Invalid --max-units-per-5h "${max5hRaw}" (must be >= 0).`)
+        process.exit(1)
+      }
+      const result = preflightRunner(rootDir, branch, allowCreate, maxUnitsPer5h, recoverDirty)
+      if (jsonFlag) {
+        console.log(JSON.stringify(result, null, 2))
+      } else if (result.ok) {
+        console.log(
+          `[PREFLIGHT OK] branch=${result.branch}${result.switchedBranch ? ' (switched)' : ''}${result.recoveredDirtyTree ? ' (self-healed crashed tree)' : ''} | validated_rows=${result.validationRows} | 5h_units=${result.recentUnits5h}/${result.maxUnitsPer5h === 0 ? 'unlimited' : result.maxUnitsPer5h}${result.rateLimited ? ' [RATE_LIMITED]' : ''}`
+        )
+      } else {
+        console.error(`[PREFLIGHT FAILED] branch=${result.branch}`)
+        for (const err of result.errors) console.error(`  - ${err}`)
+      }
+      if (!result.ok) process.exit(1)
+      if (result.rateLimited) process.exit(3)
+      return
+    }
+
+    if (command === 'runner:clean-staging') {
+      const res = cleanStagingDir(rootDir)
+      if (jsonFlag) {
+        console.log(JSON.stringify(res, null, 2))
+      } else {
+        console.log(res.removed ? `[CLEANED] Removed ${res.stagingPath}` : '[CLEAN] No staging/ directory present.')
+      }
+      return
+    }
+
+    if (command === 'runner:record-decisions') {
+      const phaseRaw = getFlagValue('--phase')
+      const inputPath = getFlagValue('--input')
+      if (!phaseRaw || !inputPath) {
+        console.error('Usage: bun run runner:record-decisions --phase <4..8> --input <json-file>')
+        process.exit(1)
+      }
+      const phase = Number.parseInt(phaseRaw, 10)
+      if (Number.isNaN(phase) || phase < 4 || phase > 8) {
+        console.error(`Invalid phase "${phaseRaw}" (expected 4..8).`)
+        process.exit(1)
+      }
+      const parsedRaw = JSON.parse(readFileSync(inputPath, 'utf-8')) as unknown
+      const rawArr: unknown[] = Array.isArray(parsedRaw)
+        ? parsedRaw
+        : typeof parsedRaw === 'object' &&
+            parsedRaw !== null &&
+            'decisions' in parsedRaw &&
+            Array.isArray((parsedRaw as { decisions: unknown }).decisions)
+          ? ((parsedRaw as { decisions: unknown[] }).decisions ?? [])
+          : []
+      const records: DecisionRecord[] = rawArr.map((item) => DecisionRecordSchema.parse(item))
+      const res = appendPhaseDecisions(rootDir, phase, records)
+      if (jsonFlag) {
+        console.log(JSON.stringify(res, null, 2))
+      } else {
+        console.log(`Recorded ${res.added} new decision(s) (${res.total} total) -> ${res.mdPath}`)
+      }
+      return
+    }
+
+    if (command === 'runner:record-round') {
+      const phaseRaw = getFlagValue('--phase')
+      const inputPath = getFlagValue('--input')
+      if (!phaseRaw || !inputPath) {
+        console.error('Usage: bun run runner:record-round --phase <4..8> --input <json-file>')
+        process.exit(1)
+      }
+      const phase = Number.parseInt(phaseRaw, 10)
+      if (Number.isNaN(phase) || phase < 4 || phase > 8) {
+        console.error(`Invalid phase "${phaseRaw}" (expected 4..8).`)
+        process.exit(1)
+      }
+      const parsedRaw = JSON.parse(readFileSync(inputPath, 'utf-8')) as Omit<
+        RedteamRoundRecord,
+        'phase' | 'consecutive_zero_rounds'
+      >
+      const res = recordRedteamRound(rootDir, phase, parsedRaw)
+      if (jsonFlag) {
+        console.log(JSON.stringify(res, null, 2))
+      } else {
+        console.log(
+          `Recorded Phase ${phase} Red-Team R${res.roundRecord.round}: ${res.roundRecord.defects_found_count} found / ${res.roundRecord.defects_fixed_count} fixed (0-streak=${res.roundRecord.consecutive_zero_rounds}, converged=${res.converged}) -> ${res.mdPath}`
+        )
+      }
+      return
+    }
+
+    if (command === 'runner:render-email') {
+      const kindRaw = getFlagValue('--kind')
+      const phaseRaw = getFlagValue('--phase')
+      const note = getFlagValue('--note') ?? ''
+      if ((kindRaw !== 'checkpoint_1' && kindRaw !== 'checkpoint_2' && kindRaw !== 'escalation') || !phaseRaw) {
+        console.error(
+          'Usage: bun run runner:render-email --kind <checkpoint_1|checkpoint_2|escalation> --phase <4..8> [--note <text>]'
+        )
+        process.exit(1)
+      }
+      const phase = Number.parseInt(phaseRaw, 10)
+      if (Number.isNaN(phase) || phase < 4 || phase > 8) {
+        console.error(`Invalid phase "${phaseRaw}" (expected 4..8).`)
+        process.exit(1)
+      }
+      const rendered = renderCheckpointEmailHtml(rootDir, kindRaw, phase, note)
+      const out = {
+        subject: rendered.subject,
+        outboxPath: rendered.outboxPath,
+        htmlBytes: Buffer.byteLength(rendered.html, 'utf-8')
+      }
+      if (jsonFlag) {
+        console.log(JSON.stringify(out, null, 2))
+      } else {
+        console.log(`Rendered ${kindRaw} email (${out.htmlBytes} bytes) -> ${out.outboxPath}`)
+      }
+      return
+    }
+
+    if (command === 'runner:set-state') {
+      const patchRaw = getFlagValue('--patch')
+      if (!patchRaw) {
+        console.error('Usage: bun run runner:set-state --patch <json|@file> [--json]')
+        process.exit(1)
+      }
+      const patchText = patchRaw.startsWith('@') ? readFileSync(patchRaw.slice(1), 'utf-8') : patchRaw
+      const patchObj = JSON.parse(patchText) as Record<string, unknown>
+      const current = loadRunnerState(rootDir)
+
+      const mergedThreads = { ...current.gmail_threads }
+      if (typeof patchObj.gmail_threads === 'object' && patchObj.gmail_threads !== null) {
+        for (const [k, v] of Object.entries(patchObj.gmail_threads as Record<string, Record<string, unknown>>)) {
+          mergedThreads[k] = {
+            ...(mergedThreads[k] ?? {}),
+            ...v
+          } as (typeof mergedThreads)[string]
+        }
+      }
+
+      const mergedOverrides = {
+        ...current.overrides,
+        ...(typeof patchObj.overrides === 'object' && patchObj.overrides !== null
+          ? (patchObj.overrides as Record<string, string>)
+          : {})
+      }
+
+      let redoQueue = Array.isArray(patchObj.redo_queue) ? (patchObj.redo_queue as string[]) : [...current.redo_queue]
+      if (typeof patchObj.enqueue_redo === 'string' && !redoQueue.includes(patchObj.enqueue_redo)) {
+        redoQueue = [patchObj.enqueue_redo, ...redoQueue]
+      }
+      if (patchObj.shift_redo === true && redoQueue.length > 0) {
+        redoQueue = redoQueue.slice(1)
+      }
+
+      const history = [...current.history]
+      if (typeof patchObj.append_history === 'object' && patchObj.append_history !== null) {
+        history.push(TickAuditEntrySchema.parse(patchObj.append_history))
+      }
+
+      const externalBlockers = [...current.external_blockers]
+      if (typeof patchObj.append_blocker === 'object' && patchObj.append_blocker !== null) {
+        const b = patchObj.append_blocker as { step_id: string; recorded_at: string; summary: string }
+        externalBlockers.push(b)
+      }
+
+      const {
+        gmail_threads: _gt,
+        overrides: _ov,
+        redo_queue: _rq,
+        enqueue_redo: _er,
+        shift_redo: _sr,
+        append_history: _ah,
+        append_blocker: _ab,
+        resume: resumeFlag,
+        ...restPatch
+      } = patchObj
+
+      const isPausing = restPatch.stage === 'PAUSED_USER' || restPatch.stage === 'PAUSED_ESCALATION'
+      const wasPaused = current.stage === 'PAUSED_USER' || current.stage === 'PAUSED_ESCALATION'
+      let stageBeforePause = current.stage_before_pause
+      let resolvedStage = (restPatch.stage as typeof current.stage | undefined) ?? current.stage
+      let resolvedPauseReason =
+        'pause_reason' in restPatch ? (restPatch.pause_reason as string | null) : current.pause_reason
+
+      if (resumeFlag === true) {
+        resolvedStage = current.stage_before_pause ?? 'IMPLEMENTING'
+        stageBeforePause = null
+        resolvedPauseReason = null
+      } else if (isPausing && !wasPaused) {
+        stageBeforePause = current.stage
+      } else if (!isPausing && 'stage' in restPatch) {
+        stageBeforePause = null
+      }
+
+      const nextState = RunnerStateSchema.parse({
+        ...current,
+        ...restPatch,
+        stage: resolvedStage,
+        stage_before_pause: stageBeforePause,
+        pause_reason: resolvedPauseReason,
+        gmail_threads: mergedThreads,
+        overrides: mergedOverrides,
+        redo_queue: redoQueue,
+        history,
+        external_blockers: externalBlockers
+      })
+      const saved = saveRunnerState(rootDir, nextState)
+      console.log(JSON.stringify(saved, null, 2))
+      return
+    }
+
+    if (command === 'runner:commit') {
+      const message = getFlagValue('--message')
+      const branch = getFlagValue('--branch') ?? DEFAULT_RUNNER_BRANCH
+      const stepId = getFlagValue('--step')
+      if (!message) {
+        console.error('Usage: bun run runner:commit --message <msg> [--branch <name>] [--step P<X>.<YY>]')
+        process.exit(1)
+      }
+      const res = commitCertifiedUnit(rootDir, message, branch, stepId)
+      if (jsonFlag) {
+        console.log(JSON.stringify(res, null, 2))
+      } else if (res.error) {
+        console.error(`[COMMIT BLOCKED] ${res.error}`)
+      } else if (res.committed) {
+        console.log(`[COMMITTED] ${res.sha} on ${res.branch}: ${message}`)
+      } else {
+        console.log(`[NO-OP] Working tree clean on ${res.branch} (HEAD ${res.sha ?? 'none'})`)
+      }
+      if (res.error) process.exit(1)
+      return
+    }
+
+    if (command === 'runner:rollback') {
+      const branch = getFlagValue('--branch') ?? DEFAULT_RUNNER_BRANCH
+      const res = rollbackFailedUnit(rootDir, branch)
+      if (jsonFlag) {
+        console.log(JSON.stringify(res, null, 2))
+      } else if (res.ok) {
+        console.log(`[ROLLED BACK] Reset working tree cleanly to HEAD on ${res.branch}`)
+      } else {
+        console.error(`[ROLLBACK BLOCKED] ${res.error}`)
+      }
+      if (!res.ok) process.exit(1)
+      return
+    }
   }
 
   if (command === 'stats') {

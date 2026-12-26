@@ -1,0 +1,402 @@
+import { describe, expect, test } from 'bun:test'
+import { spawnSync } from 'node:child_process'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join, resolve } from 'node:path'
+import {
+  acquireRunnerLock,
+  appendPhaseDecisions,
+  commitCertifiedUnit,
+  computeNextAction,
+  countRecentHeavyUnits,
+  DEFAULT_RUNNER_BRANCH,
+  HARD_BLOCKED_STEPS,
+  loadPhaseDecisions,
+  loadRunnerState,
+  parseRoadmapSteps,
+  preflightRunner,
+  RunnerStateSchema,
+  readRunnerLock,
+  recordRedteamRound,
+  releaseRunnerLock,
+  renderCheckpointEmailHtml,
+  rollbackFailedUnit,
+  saveRunnerState
+} from '../src/phase-runner.ts'
+
+const REPO_ROOT = resolve(import.meta.dir, '../../..')
+
+const git = (cwd: string, args: readonly string[]): void => {
+  const r = spawnSync('git', args, { cwd, encoding: 'utf-8' })
+  if (r.status !== 0) throw new Error(`git ${args.join(' ')} failed: ${r.stderr}`)
+}
+
+describe('phase-runner — deterministic ROADMAP parser, state machine, decision/red-team logs, and git guards', () => {
+  test('parses all 114 ROADMAP.md steps cleanly, resolves P4.01 next, and mechanically blocks P8.14', () => {
+    const steps = parseRoadmapSteps(REPO_ROOT)
+    expect(steps.length).toBe(114)
+    expect(steps.filter((s) => s.completed).length).toBe(31)
+    expect(steps.filter((s) => !s.completed).length).toBe(83)
+    expect(HARD_BLOCKED_STEPS.has('P8.14')).toBe(true)
+
+    const p401 = steps.find((s) => s.id === 'P4.01')
+    expect(p401?.phase).toBe(4)
+    expect(p401?.completed).toBe(false)
+    expect(p401?.dependsOn).toContain('P2.15')
+    expect(p401?.dependsOn).toContain('P3.09')
+
+    const next = computeNextAction(REPO_ROOT, {
+      version: '1.0',
+      active_phase: 4,
+      stage: 'IMPLEMENTING',
+      stage_before_pause: null,
+      redteam_round: 1,
+      consecutive_zero_rounds: 0,
+      max_redteam_rounds: 10,
+      zero_streak_target: 2,
+      branch: DEFAULT_RUNNER_BRANCH,
+      recipient_email: 'nikdelvin.dev@gmail.com',
+      pause_reason: null,
+      gmail_threads: {},
+      overrides: {},
+      redo_queue: [],
+      external_blockers: [],
+      history: []
+    })
+    expect(next.kind).toBe('step')
+    if (next.kind === 'step') {
+      expect(next.step.id).toBe('P4.01')
+      expect(next.isRedo).toBe(false)
+    }
+
+    const releaseGate = computeNextAction(REPO_ROOT, {
+      version: '1.0',
+      active_phase: 8,
+      stage: 'AWAITING_HUMAN_RELEASE_GATE',
+      stage_before_pause: null,
+      redteam_round: 1,
+      consecutive_zero_rounds: 2,
+      max_redteam_rounds: 10,
+      zero_streak_target: 2,
+      branch: DEFAULT_RUNNER_BRANCH,
+      recipient_email: 'nikdelvin.dev@gmail.com',
+      pause_reason: null,
+      gmail_threads: {},
+      overrides: {},
+      redo_queue: [],
+      external_blockers: [],
+      history: []
+    })
+    expect(releaseGate.kind).toBe('hard_stop_p8_14')
+  })
+
+  test('appends deduplicated /grill-me decisions and drives red-team 2x consecutive zero-flaw early stop', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-runner-state-'))
+    try {
+      // Minimal ROADMAP.md with Phase 4 completed + Phase 8 P8.14 only pending
+      writeFileSync(
+        join(tmp, 'ROADMAP.md'),
+        [
+          '## Phase 4',
+          '- [x] **`P4.01`** `[DOSSIER]` **Anchor Models**',
+          '  - **Depends On**: None',
+          '  - **Target Files**: `content/models/`',
+          '  - **Objective & Gate**: Done.',
+          '## Phase 8',
+          '- [x] **`P8.13`** `[AUDIT]` **Final Audit**',
+          '  - **Depends On**: `P4.01`',
+          '- [ ] **`P8.14`** `[RELEASE]` **Pre-Public Release Gate**',
+          '  - **Depends On**: `P8.13`'
+        ].join('\n')
+      )
+
+      const dRes = appendPhaseDecisions(tmp, 4, [
+        {
+          step_id: 'P4.01',
+          phase: 4,
+          recorded_at: '2026-12-26T04:00:00Z',
+          question_id: 'Q1',
+          topic: 'Dossier Schema Granularity',
+          question: 'Should Wave A model dossiers include exact compute tables?',
+          options: ['(Recommended) Include exact SQLite compute + eval tables', 'Narrative only'],
+          recommended_option: '(Recommended) Include exact SQLite compute + eval tables',
+          chosen_option: '(Recommended) Include exact SQLite compute + eval tables',
+          rationale: 'Anchors every dossier number directly to dist/ai-research.sqlite for zero numerical drift.',
+          reversibility: 'easy',
+          affected_files: ['content/models/openai/gpt-4.md'],
+          user_override_applied: false
+        }
+      ])
+      expect(dRes.total).toBe(1)
+      expect(dRes.added).toBe(1)
+      expect(loadPhaseDecisions(tmp, 4).length).toBe(1)
+      const md = readFileSync(dRes.mdPath, 'utf-8')
+      expect(md).toContain('# Phase 4 Autonomous `/grill-me` Decision Log')
+      expect(md).toContain('**[CHOSEN]**')
+
+      // All Phase 4 steps done -> next action is checkpoint_1
+      const initState = loadRunnerState(tmp)
+      saveRunnerState(tmp, { ...initState, active_phase: 4, stage: 'IMPLEMENTING' })
+      expect(computeNextAction(tmp).kind).toBe('checkpoint_1')
+
+      // Enter REDTEAM: Round 1 finds 2 flaws -> streak stays 0
+      saveRunnerState(tmp, { ...loadRunnerState(tmp), active_phase: 4, stage: 'REDTEAM', redteam_round: 1 })
+      const r1 = recordRedteamRound(tmp, 4, {
+        round: 1,
+        recorded_at: '2026-12-26T05:00:00Z',
+        checks_run: ['V1-offline-replay', 'V2-inventory'],
+        defects_found_count: 1,
+        defects_fixed_count: 1,
+        defects: [
+          {
+            id: 'D1',
+            severity: 'HIGH',
+            category: 'provenance',
+            file: 'data/observations/sources.jsonl',
+            detail: 'Bare URL detected',
+            proposed_fix: 'Upgrade to dedicated URL',
+            fixed: true,
+            root_cause_fix: 'Upgraded URL in ring2-cards.ts'
+          }
+        ],
+        ci_passed: true,
+        commit_sha: 'abc1234',
+        notes: 'Round 1 caught 1 provenance defect.'
+      })
+      expect(r1.converged).toBe(false)
+      expect(r1.state.consecutive_zero_rounds).toBe(0)
+      expect(r1.state.redteam_round).toBe(2)
+
+      // Round 2: 0 flaws (1st clean round) -> still continues to Round 3
+      const r2 = recordRedteamRound(tmp, 4, {
+        round: 2,
+        recorded_at: '2026-12-26T05:30:00Z',
+        checks_run: ['V1', 'V2', 'V3'],
+        defects_found_count: 0,
+        defects_fixed_count: 0,
+        defects: [],
+        ci_passed: true,
+        commit_sha: null,
+        notes: 'First consecutive clean round.'
+      })
+      expect(r2.converged).toBe(false)
+      expect(r2.state.consecutive_zero_rounds).toBe(1)
+      expect(r2.state.stage).toBe('REDTEAM')
+
+      // Round 3: 0 flaws (2nd consecutive clean round!) -> early-stops -> CHECKPOINT_2
+      const r3 = recordRedteamRound(tmp, 4, {
+        round: 3,
+        recorded_at: '2026-12-26T06:00:00Z',
+        checks_run: ['V1', 'V2', 'V3', 'V4'],
+        defects_found_count: 0,
+        defects_fixed_count: 0,
+        defects: [],
+        ci_passed: true,
+        commit_sha: null,
+        notes: 'Second consecutive clean round — certified!'
+      })
+      expect(r3.converged).toBe(true)
+      expect(r3.state.consecutive_zero_rounds).toBe(2)
+      expect(r3.state.stage).toBe('CHECKPOINT_2')
+      expect(computeNextAction(tmp).kind).toBe('checkpoint_2')
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  })
+
+  test('enforces dedicated local branch auto/phases-4-8, refuses main commits, and rolls back failed edits cleanly', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-runner-git-'))
+    try {
+      git(tmp, ['init', '-b', 'main'])
+      git(tmp, ['config', 'user.email', 'test@example.com'])
+      git(tmp, ['config', 'user.name', 'Test Runner'])
+      writeFileSync(join(tmp, 'README.md'), '# test\n')
+      writeFileSync(join(tmp, '.gitignore'), '.cache/\n')
+      git(tmp, ['add', '-A'])
+      git(tmp, ['commit', '-m', 'init'])
+
+      // Refuses committing directly on main
+      writeFileSync(join(tmp, 'README.md'), '# dirty on main\n')
+      const onMain = commitCertifiedUnit(tmp, 'should fail', DEFAULT_RUNNER_BRANCH)
+      expect(onMain.committed).toBe(false)
+      expect(onMain.error).toContain('Refusing to commit on branch "main"')
+
+      // Clean main -> switch/create auto/phases-4-8
+      git(tmp, ['checkout', '--', 'README.md'])
+      const pf = preflightRunner(tmp, DEFAULT_RUNNER_BRANCH, true)
+      expect(pf.branch).toBe(DEFAULT_RUNNER_BRANCH)
+      expect(pf.switchedBranch).toBe(true)
+
+      // Commit cleanly on auto/phases-4-8
+      writeFileSync(join(tmp, 'README.md'), '# updated on auto branch\n')
+      const c1 = commitCertifiedUnit(tmp, 'feat(P4.01): test commit', DEFAULT_RUNNER_BRANCH)
+      expect(c1.committed).toBe(true)
+      expect(c1.sha).not.toBeNull()
+
+      // Rollback discards untracked + modified files while preserving gitignored .cache/
+      mkdirSync(join(tmp, '.cache', 'phase-runner'), { recursive: true })
+      writeFileSync(join(tmp, '.cache', 'phase-runner', 'state.json'), '{"keep":true}\n')
+      writeFileSync(join(tmp, 'README.md'), '# broken edit\n')
+      writeFileSync(join(tmp, 'garbage.txt'), 'temp\n')
+
+      const rb = rollbackFailedUnit(tmp, DEFAULT_RUNNER_BRANCH)
+      expect(rb.ok).toBe(true)
+      expect(readFileSync(join(tmp, 'README.md'), 'utf-8')).toBe('# updated on auto branch\n')
+      expect(existsSync(join(tmp, 'garbage.txt'))).toBe(false)
+      expect(existsSync(join(tmp, '.cache', 'phase-runner', 'state.json'))).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  })
+
+  test('renders inline-CSS HTML checkpoint emails cleanly against live repo', () => {
+    const email = renderCheckpointEmailHtml(REPO_ROOT, 'checkpoint_1', 4, 'Smoke test note')
+    expect(email.subject).toContain('[ai-research] Phase 4')
+    expect(email.html).toContain('border-collapse:collapse')
+    expect(email.html).toContain('Smoke test note')
+    expect(existsSync(email.outboxPath)).toBe(true)
+    rmSync(email.outboxPath, { force: true })
+  })
+
+  test('enforces atomic overlap lockfile, stale TTL reclamation, lock-owner release guard, and 5h unit counting', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-runner-lock-'))
+    try {
+      const t0 = Date.parse('2026-12-26T08:00:00Z')
+      const a1 = acquireRunnerLock(tmp, { owner: 'tick-1', ttlMinutes: 90, action: 'P4.01', nowMs: t0 })
+      expect(a1.acquired).toBe(true)
+      expect(a1.lock?.owner).toBe('tick-1')
+      expect(a1.staleReclaimed).toBe(false)
+      expect(readRunnerLock(tmp)?.lock_id).toBe(a1.lock?.lock_id)
+
+      // Second tick 30 minutes later is blocked cleanly
+      const a2 = acquireRunnerLock(tmp, { owner: 'tick-2', ttlMinutes: 90, nowMs: t0 + 30 * 60_000 })
+      expect(a2.acquired).toBe(false)
+      expect(a2.activeLock?.owner).toBe('tick-1')
+
+      // Wrong lock_id cannot release another tick's lock
+      const wrongRelease = releaseRunnerLock(tmp, { lockId: 'wrong-id' })
+      expect(wrongRelease.released).toBe(false)
+      expect(readRunnerLock(tmp)?.lock_id).toBe(a1.lock?.lock_id)
+
+      // After 91 minutes (> 90m TTL), expired lock is reclaimed automatically
+      const a3 = acquireRunnerLock(tmp, { owner: 'tick-3', ttlMinutes: 90, nowMs: t0 + 91 * 60_000 })
+      expect(a3.acquired).toBe(true)
+      expect(a3.staleReclaimed).toBe(true)
+      expect(a3.lock?.owner).toBe('tick-3')
+
+      // Matching lock_id releases cleanly
+      const okRelease = releaseRunnerLock(tmp, { lockId: a3.lock?.lock_id })
+      expect(okRelease.released).toBe(true)
+      expect(readRunnerLock(tmp)).toBeNull()
+
+      // 5h rolling heavy-unit counter ignores older (>5h) and non-heavy/rolled-back entries
+      const state = RunnerStateSchema.parse({
+        version: '1.0',
+        history: [
+          { timestamp: '2026-12-26T01:00:00Z', phase: 4, action: 'step', step_or_round: 'P4.01', status: 'ok' },
+          { timestamp: '2026-12-26T04:00:00Z', phase: 4, action: 'step', step_or_round: 'P4.02', status: 'ok' },
+          {
+            timestamp: '2026-12-26T06:00:00Z',
+            phase: 4,
+            action: 'step',
+            step_or_round: 'P4.03',
+            status: 'rolled_back'
+          },
+          { timestamp: '2026-12-26T06:30:00Z', phase: 4, action: 'checkpoint_1', step_or_round: null, status: 'ok' },
+          { timestamp: '2026-12-26T07:30:00Z', phase: 4, action: 'redteam_round', step_or_round: 'R1', status: 'ok' }
+        ]
+      })
+      expect(countRecentHeavyUnits(state, 5, t0)).toBe(2)
+
+      // Anti-spin guard triggers after 3 consecutive runs of the same step without advancing
+      const spinState = RunnerStateSchema.parse({
+        version: '1.0',
+        active_phase: 4,
+        stage: 'IMPLEMENTING',
+        history: [
+          { timestamp: '2026-12-26T05:00:00Z', phase: 4, action: 'step', step_or_round: 'P4.01', status: 'ok' },
+          { timestamp: '2026-12-26T05:30:00Z', phase: 4, action: 'step', step_or_round: 'P4.01', status: 'ok' },
+          { timestamp: '2026-12-26T06:00:00Z', phase: 4, action: 'step', step_or_round: 'P4.01', status: 'ok' }
+        ]
+      })
+      const spinNext = computeNextAction(REPO_ROOT, spinState)
+      expect(spinNext.kind).toBe('paused')
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  })
+
+  test('enforces --step [x] & decision-log guard before commit and crash self-healing on auto/phases-4-8', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-runner-guards-'))
+    try {
+      git(tmp, ['init', '-b', 'main'])
+      git(tmp, ['config', 'user.email', 'test@example.com'])
+      git(tmp, ['config', 'user.name', 'Test Runner'])
+      writeFileSync(
+        join(tmp, 'ROADMAP.md'),
+        [
+          '## Phase 4',
+          '- [ ] **`P4.01`** `[DOSSIER]` **Anchor Models**',
+          '  - **Depends On**: None',
+          '  - **Target Files**: `content/models/`',
+          '  - **Objective & Gate**: Done.'
+        ].join('\n')
+      )
+      git(tmp, ['add', '-A'])
+      git(tmp, ['commit', '-m', 'init'])
+      git(tmp, ['checkout', '-b', DEFAULT_RUNNER_BRANCH])
+
+      // Refuses committing P4.01 while still unchecked [ ]
+      writeFileSync(join(tmp, 'note.txt'), 'draft\n')
+      const unchecked = commitCertifiedUnit(tmp, 'auto(P4.01): test', DEFAULT_RUNNER_BRANCH, 'P4.01')
+      expect(unchecked.committed).toBe(false)
+      expect(unchecked.error).toContain('still unchecked [ ]')
+
+      // Mark [x], still refuses until >= 1 /grill-me decision is logged
+      writeFileSync(
+        join(tmp, 'ROADMAP.md'),
+        readFileSync(join(tmp, 'ROADMAP.md'), 'utf-8').replace('- [ ] **`P4.01`**', '- [x] **`P4.01`**')
+      )
+      const noDecisions = commitCertifiedUnit(tmp, 'auto(P4.01): test', DEFAULT_RUNNER_BRANCH, 'P4.01')
+      expect(noDecisions.committed).toBe(false)
+      expect(noDecisions.error).toContain('0 recorded /grill-me decisions')
+
+      // Log decision -> commit succeeds cleanly!
+      appendPhaseDecisions(tmp, 4, [
+        {
+          step_id: 'P4.01',
+          phase: 4,
+          recorded_at: '2026-12-26T08:00:00Z',
+          question_id: 'Q1',
+          topic: 'Scope',
+          question: 'Include exact metrics?',
+          options: ['(Recommended) Yes', 'No'],
+          recommended_option: '(Recommended) Yes',
+          chosen_option: '(Recommended) Yes',
+          rationale: 'Anchors metrics deterministically to canonical tables.',
+          reversibility: 'easy',
+          affected_files: ['note.txt'],
+          user_override_applied: false
+        }
+      ])
+      const okCommit = commitCertifiedUnit(tmp, 'auto(P4.01): test', DEFAULT_RUNNER_BRANCH, 'P4.01')
+      expect(okCommit.committed).toBe(true)
+
+      // Refuses committing hard-blocked P8.14
+      const blocked = commitCertifiedUnit(tmp, 'auto(P8.14): forbidden', DEFAULT_RUNNER_BRANCH, 'P8.14')
+      expect(blocked.committed).toBe(false)
+      expect(blocked.error).toContain('hard-blocked')
+
+      // Crash self-heal: dirty file + leftover staging/ on auto/phases-4-8 gets reset cleanly with recoverDirty=true
+      writeFileSync(join(tmp, 'note.txt'), 'half-written crash\n')
+      mkdirSync(join(tmp, 'staging', 'crashed-run'), { recursive: true })
+      writeFileSync(join(tmp, 'staging', 'crashed-run', 'tmp.json'), '{}')
+      const healed = preflightRunner(tmp, DEFAULT_RUNNER_BRANCH, false, 0, true)
+      expect(healed.recoveredDirtyTree).toBe(true)
+      expect(readFileSync(join(tmp, 'note.txt'), 'utf-8')).toBe('draft\n')
+      expect(existsSync(join(tmp, 'staging'))).toBe(false)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  })
+})
