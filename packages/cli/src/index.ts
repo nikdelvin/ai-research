@@ -17,6 +17,7 @@ import {
 } from '@ai-research/pipeline'
 import { DATASET_MANIFEST } from '@ai-research/schema'
 import { buildDatabase } from './db-builder.ts'
+import { analyzeMacroDebt } from './macro-debt-analysis.ts'
 import { buildModelCoverageInventory, writeModelInventoryArtifacts } from './model-inventory.ts'
 import { exportParquet } from './parquet-exporter.ts'
 import {
@@ -76,6 +77,7 @@ Usage:
   bun run analyze:ring1a [--json]                               Run reproducible Ring 1A P2.15 statistical validation suite
   bun run analyze:fields [--json]                               Run reproducible Ring 1B P3.11 28-field token triangulation & OLS suite
   bun run analyze:spof [--json]                                 Run reproducible Ring 2 P4.11 SPOF DAG & compound-shock modeling suite
+  bun run macro-audit [--json]                                  Run Ring 2 P4.21 GPU depreciation, reconsolidated leverage & credit audit
   bun run inventory:models [--json] [--write] [--html <path>]   Generate 5-state epistemic 1,199-model coverage inventory & gap audit
   bun run inventory:ring1b [--json] [--write] [--html <path>]   Generate 5-domain Ring 1B epistemic coverage inventory & HTML explorer
   bun run runner:status [--json]                                Show Autonomous Phase Runner (Phases 4-8) state & remaining steps
@@ -607,6 +609,84 @@ const main = async (): Promise<void> => {
         dual: `${(r.simultaneousDualShockProb * 100).toFixed(1)}%`,
         naive_19: `${(r.naiveIndependentAll19Prob * 100).toFixed(1)}%`
       }))
+    )
+    return
+  }
+
+  if (command === 'macro-audit') {
+    const jsonFlag = args.includes('--json')
+    const report = analyzeMacroDebt(dbPath)
+    if (jsonFlag) {
+      console.log(JSON.stringify(report, null, 2))
+      return
+    }
+    const h5 = report.reconsolidatedLeverage.fiveHyperscalers
+    const pool = report.reconsolidatedLeverage.contingentPoolReconciliation
+    const pc = report.privateCreditContagion.latestCreditSnapshot
+    const nv = report.nvidiaConcentrationStress
+    const ip = report.investorPatience
+    console.log('=== Ring 2 P4.21 Macro-Debt, Reconsolidated Leverage & GPU Depreciation Audit ===')
+    console.log(`NOTE: ${report.academicDisclaimer}`)
+    console.log(
+      `5-Hyperscaler True TTM: CapEx=$${h5.ttmCapexUsdB}B | OCF=$${h5.ttmOcfUsdB}B | FCF=$${h5.ttmFcfUsdB}B | SBC-Adj FCF=$${h5.ttmSbcAdjustedFcfUsdB}B | D&A=$${h5.ttmDaUsdB}B (${h5.ttmCapexToDaRatio}x) | Q-ann CapEx=$${h5.latestQAnnualizedCapexUsdB}B (${h5.latestQCapexToDaRatio}x)`
+    )
+    console.log(
+      `5-Hyperscaler 4-Tier Leverage / EBITDA ($${h5.ttmEbitdaUsdB}B): T1=${h5.tier1ToEbitda}x ($${h5.tier1DebtUsdB}B) -> T2=${h5.tier2ToEbitda}x ($${h5.tier2OnBsUsdB}B) -> T3 PV70=${h5.tier3Pv70ToEbitda}x ($${h5.tier3Pv70UsdB}B) -> T4=${h5.tier4NominalToEbitda}x ($${h5.tier4NominalUsdB}B)`
+    )
+    console.log(
+      `Net Contingent Off-BS Pool Reconciliation: $${pool.summedTotalUsdB}B vs SQL=$${pool.sqlAuditSumUsdB}B (exactMatch=${pool.exactMatch})`
+    )
+    console.table(
+      report.reconsolidatedLeverage.issuers.map((i) => ({
+        org: i.orgId,
+        period: i.latestFiscalPeriod,
+        ttm_capex: i.ttmCapexUsdB,
+        ttm_fcf: i.ttmFcfUsdB,
+        ttm_ebitda: i.ttmEbitdaUsdB,
+        t1_x: i.tier1ToEbitda,
+        t2_x: i.tier2ToEbitda,
+        t3_pv70_x: i.tier3Pv70ToEbitda,
+        t4_nom_x: i.tier4NominalToEbitda,
+        nvda_back_x: i.tier4PlusBackstopsToEbitda,
+        lab_eq_memo: i.undrawnLabEquityMemoUsdB
+      }))
+    )
+    console.table(
+      report.macroDepreciationBreakeven.envelopes
+        .filter((e) => e.envelope === 'mid')
+        .map((e) => ({
+          base: e.baseId,
+          cap_usd_b: e.capitalBaseUsdB,
+          si_pct: e.siliconSharePct,
+          si_yr: e.siliconLifeYears,
+          depr_charge_b: e.annualDepreciationChargeUsdB,
+          steady_run_b: e.steadyStateRunRateUsdB,
+          req_rev_60gm_b: e.reqEndUserRev60MarginUsdB,
+          vs_ttm_da_x: e.ratioVsTtmDa
+        }))
+    )
+    console.log(
+      `NVIDIA Concentration & ASIC (2026-Q2): NVDA ${nv.chip2026Q2AsicComparison.nvidiaH100eSharePct}% H100e / ${nv.chip2026Q2AsicComparison.nvidiaSpendSharePct}% spend ($${nv.chip2026Q2AsicComparison.nvidiaUsdPerH100e}/H100e) vs Custom ASIC ${nv.chip2026Q2AsicComparison.customAsicH100eSharePct}% / ${nv.chip2026Q2AsicComparison.customAsicSpendSharePct}% ($${nv.chip2026Q2AsicComparison.customAsicUsdPerH100e}/H100e) = ${nv.chip2026Q2AsicComparison.spendCompressionRatio}x | 6-Firm Cap=$${nv.reverseReflexivity.sixFirmMarketCapUsdT}T`
+    )
+    console.log(
+      `Credit Snapshot (${pc.period}): CAPE=${pc.shillerCape} | ECY=${pc.excessCapeYieldPct}% | DFII10=${pc.real10yYieldPct}% | HY OAS=${pc.hyOasBps} bps | IG OAS=${pc.igOasBps} bps | BAA10Y=${pc.baa10ySpreadBps} bps`
+    )
+    console.log(
+      `Investor Patience Verdict (n=${ip.totalEvents}, META=${ip.metaRaisedShare.metaCount}/${ip.metaRaisedShare.totalRaised} raises): ${ip.verdict}`
+    )
+    console.table(ip.cohorts)
+    console.table(
+      ip.exactTests.map((t) => ({
+        comparison: t.comparison,
+        metric: t.metric,
+        diff_pp: t.diffMeanAMinusB,
+        combos: t.nCombinations,
+        perm_p_2s: t.permutationTwoSidedP,
+        mwu_p_2s: t.mannWhitneyTwoSidedP
+      }))
+    )
+    console.log(
+      `Macro CapEx % GDP (2026-Q3 vs 2000-Q4): B935=${report.macroCapexVs2000.period2026Q3.computersPctGdp}% | B935+C30 DC=${report.macroCapexVs2000.period2026Q3.computersPlusDcPctGdp}% | ICT=${report.macroCapexVs2000.period2026Q3.ictPctGdp}% (+${report.macroCapexVs2000.period2026Q3.ictVs2000Q4PeakPp} pp vs 2000-Q4) | Data Centers: ${report.dataCenterPipeline.activeFacilityPowerGw} -> ${report.dataCenterPipeline.plannedFacilityPowerGw} GW ($${report.dataCenterPipeline.activeCapexUsdB}B -> $${report.dataCenterPipeline.plannedCapexUsdB}B)`
     )
     return
   }

@@ -2143,6 +2143,200 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
       WHERE s.metric_name = 'entry_level_white_collar_hiring_share_pct'
       ORDER BY panel_domain ASC, segment ASC, metric_name ASC, period ASC, series_id ASC
     `
+  },
+  {
+    name: 'v_macro_debt_reconsolidation',
+    sql: `
+      CREATE VIEW v_macro_debt_reconsolidation AS
+      WITH latest_annual AS (
+        SELECT
+          cf.*,
+          ROW_NUMBER() OVER (PARTITION BY cf.org_id ORDER BY cf.period_end_date DESC) AS rn
+        FROM corporate_financials cf
+        WHERE cf.period_kind = 'annual'
+      ),
+      base_fy AS (
+        SELECT * FROM latest_annual WHERE rn = 1
+      ),
+      latest_any AS (
+        SELECT
+          cf.*,
+          ROW_NUMBER() OVER (
+            PARTITION BY cf.org_id
+            ORDER BY cf.period_end_date DESC, CASE WHEN cf.period_kind = 'quarterly' THEN 0 ELSE 1 END ASC
+          ) AS rn
+        FROM corporate_financials cf
+      ),
+      latest_snap AS (
+        SELECT * FROM latest_any WHERE rn = 1
+      ),
+      post_fy_q AS (
+        SELECT
+          q.org_id,
+          q.fiscal_period,
+          substr(q.fiscal_period, 1, 2) AS q_prefix,
+          q.period_end_date,
+          q.total_revenue_usd_b,
+          q.capex_usd_b,
+          q.operating_cash_flow_usd_b,
+          q.free_cash_flow_usd_b,
+          q.depreciation_amortization_usd_b,
+          q.stock_based_compensation_usd_b
+        FROM corporate_financials q
+        JOIN base_fy b ON b.org_id = q.org_id
+        WHERE q.period_kind = 'quarterly'
+          AND q.period_end_date > b.period_end_date
+      ),
+      post_fy_agg AS (
+        SELECT
+          org_id,
+          COUNT(*) AS post_fy_quarters_count,
+          SUM(total_revenue_usd_b) AS post_rev,
+          SUM(capex_usd_b) AS post_capex,
+          SUM(operating_cash_flow_usd_b) AS post_ocf,
+          SUM(free_cash_flow_usd_b) AS post_fcf,
+          SUM(depreciation_amortization_usd_b) AS post_da,
+          SUM(stock_based_compensation_usd_b) AS post_sbc
+        FROM post_fy_q
+        GROUP BY org_id
+      ),
+      prior_fy_matching_agg AS (
+        SELECT
+          pq.org_id,
+          COUNT(*) AS matched_prior_quarters_count,
+          SUM(prior_q.total_revenue_usd_b) AS prior_rev,
+          SUM(prior_q.capex_usd_b) AS prior_capex,
+          SUM(prior_q.operating_cash_flow_usd_b) AS prior_ocf,
+          SUM(prior_q.free_cash_flow_usd_b) AS prior_fcf,
+          SUM(prior_q.depreciation_amortization_usd_b) AS prior_da,
+          SUM(prior_q.stock_based_compensation_usd_b) AS prior_sbc
+        FROM post_fy_q pq
+        JOIN base_fy b ON b.org_id = pq.org_id
+        JOIN corporate_financials prior_q
+          ON prior_q.org_id = pq.org_id
+         AND prior_q.period_kind = 'quarterly'
+         AND prior_q.fiscal_period = pq.q_prefix || '-' || b.fiscal_period
+        GROUP BY pq.org_id
+      ),
+      latest_val AS (
+        SELECT
+          org_id,
+          period AS valuation_period,
+          ttm_ebitda_usd_b,
+          market_cap_or_valuation_usd_b,
+          enterprise_value_usd_b,
+          ROW_NUMBER() OVER (PARTITION BY org_id ORDER BY period DESC, as_of_date DESC) AS rn
+        FROM v_investor_patience_thermometer
+      ),
+      latest_val_ebitda AS (
+        SELECT
+          org_id,
+          ttm_ebitda_usd_b,
+          ROW_NUMBER() OVER (PARTITION BY org_id ORDER BY period DESC, as_of_date DESC) AS rn
+        FROM v_investor_patience_thermometer
+        WHERE ttm_ebitda_usd_b IS NOT NULL
+      ),
+      sfd_agg AS (
+        SELECT
+          sponsor_org_id AS org_id,
+          ROUND(SUM(CASE
+            WHEN sponsor_org_id = 'nvidia'
+             AND deal_type IN ('off_balance_sheet_spv', 'vendor_lease_backstop')
+             AND include_in_net_off_bs_sum = 1
+             AND deal_status != 'historical_benchmark'
+            THEN COALESCE(off_balance_sheet_contingent_usd_b, 0)
+            ELSE 0
+          END), 3) AS nvda_non_overlapping_backstops_usd_b,
+          ROUND(SUM(CASE
+            WHEN deal_type = 'circular_equity_compute_loop'
+             AND include_in_net_off_bs_sum = 1
+             AND deal_status != 'historical_benchmark'
+            THEN COALESCE(off_balance_sheet_contingent_usd_b, 0)
+            ELSE 0
+          END), 3) AS undrawn_lab_equity_commitments_usd_b
+        FROM structured_financing_deals
+        GROUP BY sponsor_org_id
+      ),
+      computed AS (
+        SELECT
+          ls.org_id,
+          o.name AS org_name,
+          ls.fiscal_period AS latest_fiscal_period,
+          b.fiscal_period AS base_annual_period,
+          COALESCE(pa.post_fy_quarters_count, 0) AS post_fy_quarters_count,
+          ROUND(CASE WHEN COALESCE(pa.post_fy_quarters_count, 0) > 0 THEN b.total_revenue_usd_b - COALESCE(pr.prior_rev, 0) + COALESCE(pa.post_rev, 0) ELSE b.total_revenue_usd_b END, 3) AS ttm_revenue_usd_b,
+          ROUND(CASE WHEN COALESCE(pa.post_fy_quarters_count, 0) > 0 THEN b.capex_usd_b - COALESCE(pr.prior_capex, 0) + COALESCE(pa.post_capex, 0) ELSE b.capex_usd_b END, 3) AS ttm_capex_usd_b,
+          ROUND(CASE WHEN COALESCE(pa.post_fy_quarters_count, 0) > 0 THEN b.operating_cash_flow_usd_b - COALESCE(pr.prior_ocf, 0) + COALESCE(pa.post_ocf, 0) ELSE b.operating_cash_flow_usd_b END, 3) AS ttm_ocf_usd_b,
+          ROUND(CASE WHEN COALESCE(pa.post_fy_quarters_count, 0) > 0 THEN b.free_cash_flow_usd_b - COALESCE(pr.prior_fcf, 0) + COALESCE(pa.post_fcf, 0) ELSE b.free_cash_flow_usd_b END, 3) AS ttm_fcf_usd_b,
+          ROUND(CASE WHEN COALESCE(pa.post_fy_quarters_count, 0) > 0 THEN b.depreciation_amortization_usd_b - COALESCE(pr.prior_da, 0) + COALESCE(pa.post_da, 0) ELSE b.depreciation_amortization_usd_b END, 3) AS ttm_da_usd_b,
+          ROUND(CASE WHEN COALESCE(pa.post_fy_quarters_count, 0) > 0 THEN b.stock_based_compensation_usd_b - COALESCE(pr.prior_sbc, 0) + COALESCE(pa.post_sbc, 0) ELSE b.stock_based_compensation_usd_b END, 3) AS ttm_sbc_usd_b,
+          CASE WHEN COALESCE(pa.post_fy_quarters_count, 0) > 0 THEN ROUND(ls.capex_usd_b * 4.0, 3) ELSE NULL END AS latest_q_annualized_capex_usd_b,
+          CASE WHEN COALESCE(pa.post_fy_quarters_count, 0) > 0 THEN ROUND(ls.free_cash_flow_usd_b * 4.0, 3) ELSE NULL END AS latest_q_annualized_fcf_usd_b,
+          CASE WHEN COALESCE(pa.post_fy_quarters_count, 0) > 0 THEN ROUND(ls.depreciation_amortization_usd_b * 4.0, 3) ELSE NULL END AS latest_q_annualized_da_usd_b,
+          lv.valuation_period,
+          COALESCE(lv.ttm_ebitda_usd_b, lve.ttm_ebitda_usd_b) AS ttm_ebitda_usd_b,
+          lv.market_cap_or_valuation_usd_b,
+          lv.enterprise_value_usd_b,
+          COALESCE(ls.total_debt_usd_b, 0) AS tier1_financial_debt_usd_b,
+          COALESCE(ls.operating_lease_liability_usd_b, 0) AS operating_lease_liability_usd_b,
+          COALESCE(ls.finance_lease_liability_usd_b, 0) AS finance_lease_liability_usd_b,
+          COALESCE(ls.uncommenced_lease_commitments_usd_b, 0) AS uncommenced_lease_commitments_usd_b,
+          COALESCE(ls.unconsolidated_vie_rvg_exposure_usd_b, 0) AS unconsolidated_vie_rvg_exposure_usd_b,
+          COALESCE(sfd.nvda_non_overlapping_backstops_usd_b, 0) AS nvda_non_overlapping_backstops_usd_b,
+          COALESCE(sfd.undrawn_lab_equity_commitments_usd_b, 0) AS undrawn_lab_equity_commitments_usd_b,
+          ls.gpu_useful_life_years_accounting,
+          ls.source_id
+        FROM latest_snap ls
+        JOIN base_fy b ON b.org_id = ls.org_id
+        JOIN orgs o ON o.id = ls.org_id
+        LEFT JOIN post_fy_agg pa ON pa.org_id = ls.org_id
+        LEFT JOIN prior_fy_matching_agg pr ON pr.org_id = ls.org_id
+        LEFT JOIN latest_val lv ON lv.org_id = ls.org_id AND lv.rn = 1
+        LEFT JOIN latest_val_ebitda lve ON lve.org_id = ls.org_id AND lve.rn = 1
+        LEFT JOIN sfd_agg sfd ON sfd.org_id = ls.org_id
+      )
+      SELECT
+        c.org_id,
+        c.org_name,
+        c.latest_fiscal_period,
+        c.base_annual_period,
+        c.post_fy_quarters_count,
+        c.ttm_revenue_usd_b,
+        c.ttm_capex_usd_b,
+        c.ttm_ocf_usd_b,
+        c.ttm_fcf_usd_b,
+        c.ttm_da_usd_b,
+        c.ttm_sbc_usd_b,
+        ROUND(c.ttm_fcf_usd_b - COALESCE(c.ttm_sbc_usd_b, 0), 3) AS ttm_sbc_adjusted_fcf_usd_b,
+        ROUND(c.ttm_capex_usd_b / NULLIF(c.ttm_da_usd_b, 0), 2) AS ttm_capex_to_da_ratio,
+        c.latest_q_annualized_capex_usd_b,
+        c.latest_q_annualized_fcf_usd_b,
+        c.latest_q_annualized_da_usd_b,
+        c.valuation_period,
+        c.ttm_ebitda_usd_b,
+        c.market_cap_or_valuation_usd_b,
+        c.enterprise_value_usd_b,
+        c.tier1_financial_debt_usd_b,
+        ROUND(c.tier1_financial_debt_usd_b / NULLIF(c.ttm_ebitda_usd_b, 0), 2) AS tier1_debt_to_ebitda,
+        c.operating_lease_liability_usd_b,
+        c.finance_lease_liability_usd_b,
+        ROUND(c.tier1_financial_debt_usd_b + c.operating_lease_liability_usd_b + c.finance_lease_liability_usd_b, 3) AS tier2_on_bs_debt_plus_leases_usd_b,
+        ROUND((c.tier1_financial_debt_usd_b + c.operating_lease_liability_usd_b + c.finance_lease_liability_usd_b) / NULLIF(c.ttm_ebitda_usd_b, 0), 2) AS tier2_on_bs_to_ebitda,
+        c.uncommenced_lease_commitments_usd_b,
+        c.unconsolidated_vie_rvg_exposure_usd_b,
+        ROUND(c.tier1_financial_debt_usd_b + c.operating_lease_liability_usd_b + c.finance_lease_liability_usd_b + c.unconsolidated_vie_rvg_exposure_usd_b + 0.70 * c.uncommenced_lease_commitments_usd_b, 3) AS tier3_pv70_reconsolidated_usd_b,
+        ROUND((c.tier1_financial_debt_usd_b + c.operating_lease_liability_usd_b + c.finance_lease_liability_usd_b + c.unconsolidated_vie_rvg_exposure_usd_b + 0.70 * c.uncommenced_lease_commitments_usd_b) / NULLIF(c.ttm_ebitda_usd_b, 0), 2) AS tier3_pv70_to_ebitda,
+        ROUND(c.tier1_financial_debt_usd_b + c.operating_lease_liability_usd_b + c.finance_lease_liability_usd_b + c.unconsolidated_vie_rvg_exposure_usd_b + c.uncommenced_lease_commitments_usd_b, 3) AS tier4_nominal_all_in_usd_b,
+        ROUND((c.tier1_financial_debt_usd_b + c.operating_lease_liability_usd_b + c.finance_lease_liability_usd_b + c.unconsolidated_vie_rvg_exposure_usd_b + c.uncommenced_lease_commitments_usd_b) / NULLIF(c.ttm_ebitda_usd_b, 0), 2) AS tier4_nominal_to_ebitda,
+        c.nvda_non_overlapping_backstops_usd_b,
+        ROUND(c.tier1_financial_debt_usd_b + c.operating_lease_liability_usd_b + c.finance_lease_liability_usd_b + c.unconsolidated_vie_rvg_exposure_usd_b + c.uncommenced_lease_commitments_usd_b + c.nvda_non_overlapping_backstops_usd_b, 3) AS tier4_plus_vendor_backstops_usd_b,
+        ROUND((c.tier1_financial_debt_usd_b + c.operating_lease_liability_usd_b + c.finance_lease_liability_usd_b + c.unconsolidated_vie_rvg_exposure_usd_b + c.uncommenced_lease_commitments_usd_b + c.nvda_non_overlapping_backstops_usd_b) / NULLIF(c.ttm_ebitda_usd_b, 0), 2) AS tier4_plus_backstops_to_ebitda,
+        c.undrawn_lab_equity_commitments_usd_b,
+        c.gpu_useful_life_years_accounting,
+        c.source_id
+      FROM computed c
+      ORDER BY tier3_pv70_to_ebitda DESC NULLS LAST, c.org_id ASC
+    `
   }
 ]
 

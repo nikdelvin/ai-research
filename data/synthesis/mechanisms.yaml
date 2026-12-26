@@ -20,11 +20,15 @@
     equity/private-credit capital rather than static per-token margins.
   quantified_elasticity_or_threshold: >-
     681.8x Major-Cloud / 865.8x All-Host (652.2x LiteLLM-only) API price drop at ECI >= 120 (2023-2026) vs. 3-6 yr GPU
-    salvage depreciation and ~$250B+/yr CapEx run-rate; hyperscaler debt ($560.45B) + uncommenced leases ($1,278.75B
-    excl. NVIDIA $74B) + net contingent off-BS pool ($271.096B) sit alongside ~$1.174T (end-2025) to ~$1.5T (mid-2026)
-    listed AI debt (BIS Bulletin 143: ~30% banks/private credit, ~18% insurers, ~16% funds, ~18% untraced non-US bonds),
-    $2.6T bank NBFI commitments & $531B life-insurer nontraditional liabilities (Fed May 2026 FSR), and 9%-15% neocloud
-    DDTL debt vs. 2.72 yr H100 mid payback and -57.5% to -71.3% OD-to-spot repricing
+    salvage depreciation and $709.807B True-TTM 5-hyperscaler CapEx (3.77x $188.466B D&A; latest-Q ann. $930.992B =
+    4.36x Q-ann. D&A / 4.94x TTM D&A; True-TTM FCF +$18.290B / SBC-adj -$76.289B; Q-ann. -$203.376B); 4-tier leverage
+    steps 0.79x ($560.451B T1) -> 1.24x ($882.073B T2) -> 2.60x ($1,854.295B PV70; ORCL 9.88x) -> 3.14x ($2,237.921B
+    nominal) plus NVDA $178.0B backstops (0.13x->1.19x; exact $271.096B net contingent pool) & 3.32x custom-ASIC
+    spend-per-H100e compression (24.55% H100e / 9.07% spend); ~$1.174T (end-2025) to ~$1.5T (mid-2026) listed AI debt
+    (BIS 143: ~30% banks/PC, ~18% insurers, ~16% funds, ~17.5% untraced non-US, 94x NAIC/Solvency II wedge), $2.6T bank
+    NBFI commitments & $531B life-insurer nontraditional liabilities (Fed May 2026 FSR), CoreWeave $46.873B debt /
+    $10.974B 2027 wall, -57.5% to -71.3% OD-to-spot repricing, and 2026 Investor Patience shift (-2.10% 1d / -5.28% 5d
+    raised n=7 vs. +5.88% / +10.99% maintained n=3; exact 5d perm p=0.0083)
   linked_blocker_ids:
     - blk/capex-depreciation-patience
   favors_regime_ids:
@@ -35,10 +39,13 @@
   counter_mechanism_notes: >-
     Jevons paradox could expand total inference token volume faster than unit prices fall if autonomous agents
     and test-time compute consume 100x-1,000x more tokens per enterprise task while keeping hyperscaler revenue growing.
-    On credit contagion, BIS Bulletin 143 dot-com stress rates yield moderate ~2% aggregate US life-insurer capital loss
-    (~$14B debt / ~$17B incl. equity; >7% at 90th pctile), while permanent capital (Blue Owl ~85%), surrender charges
-    and MVAs (Athene 87% / 69%; 36% non-surrenderable reserves), and post-Basel III bank capital dampen 2008-style
-    overnight wholesale-funding runs.
+    Five hyperscalers generate $728.097B/yr True-TTM OCF ($712.130B EBITDA), 6.5-yr A100 fleets still earn
+    $1.29-$1.72/hr under 7% IG WACC, and 30%-50% of CapEx funds 20-30 yr shells/substations. Public credit spreads
+    remain calm (2026-12 HY OAS 355 bps, IG OAS 96 bps, BAA10Y 158 bps), BIS Bulletin 143 dot-com stress rates yield
+    moderate ~2% aggregate US life-insurer capital loss (~$14B debt / ~$17B incl. equity; >7% at 90th pctile), while
+    permanent capital (Blue Owl ~85%), surrender charges and MVAs (Athene 87% / 69%; 36% non-surrenderable reserves),
+    and post-Basel III bank capital dampen 2008-style overnight wholesale-funding runs. META accounts for 12/19 CapEx
+    guidance raises, tempering over-interpretation of n=22 short-window equity reactions.
   empirical_status: empirically_observed
   source_ids:
     - src-litellm-prices-2023-q3
@@ -56,6 +63,18 @@
     - src-kkr-10q-q3-2026
     - src-coreweave-10q-q3-2026
     - src-fed-feds-2009-36-abcp
+    - src-alphabet-10q-q3-fy2026
+    - src-amazon-10q-q3-fy2026
+    - src-meta-ai-10q-q3-fy2026
+    - src-microsoft-10q-q1-fy2027
+    - src-oracle-10q-q2-fy2027
+    - src-nvidia-10q-q3-fy2027
+    - src-silicon-data-gpu-indices-2026
+    - src-coreweave-cloud-pricing-2026
+    - src-aws-ec2-gpu-price-cut-2025-06
+    - src-shiller-ie-data-2026
+    - src-sec-voo-nport-top10-2026
+    - src-ssga-spy-holdings-2026
 
 - id: mech-slopification-to-wave3-telemetry
   name: Wave 1 Exhaustion and AI-Slopification Forcing the Wave 3 Computer-Use and Teleop Pivot

@@ -192,17 +192,44 @@
   order: 9
   name: "CapEx Overhang, 3-6 Year GPU Depreciation Trap, and Investor Patience"
   ring: "2"
-  mechanism: "Unlike 30-50 year rail or dark-fiber assets, AI GPUs economically depreciate in 3-6 years; trillion-dollar CapEx funded via FCF compression, SPVs, neocloud debt, and circular vendor financing requires hundreds of billions in annual incremental net profit before investor patience expires."
+  mechanism: "Unlike 30-50 year rail or dark-fiber assets, AI GPUs economically depreciate in 3-6 years while hyperscaler CapEx blends short-lived silicon (50%-70%) with 20-30 yr shells/substations. Live P4.21 reconsolidation (v_macro_debt_reconsolidation / bun run macro-audit) shows 5-hyperscaler True-TTM CapEx reached $709.807B (3.77x $188.466B D&A; latest-Q ann. $930.992B = 4.36x Q-ann. D&A / 4.94x TTM D&A), compressing True-TTM FCF to +$18.290B (-$76.289B SBC-adj; Q-ann. -$203.376B) while lifting leverage from 0.79x ($560.451B T1) -> 1.24x ($882.073B T2) -> 2.60x ($1,854.295B PV70; ORCL 9.88x) -> 3.14x ($2,237.921B nominal), plus NVDA's $178.0B non-overlapping backstops (0.13x->1.19x; exact $271.096B net contingent pool) and CoreWeave's $46.873B debt / $10.974B 2027 wall. A100's 6.5-yr live tail ($1.29-$1.72/hr) refutes Year-4 e-waste panic, yet 12% DDTL WACC + -20%/yr decay turns A100/H100 neocloud NPV negative (-$3,293/-$1,478), AMZN reversed lives 6->5 yr (+$1.4B D&A), and 2026 CapEx raises (n=7) returned -2.10% 1d / -5.28% 5d vs. +5.88% / +10.99% maintained (n=3; exact 5d perm p=0.0083) even as public HY OAS stays calm (355 bps) against BIS 143's ~$1.5T AI debt and 94x NAIC/Solvency II wedge. Severity stays calibrated at 4/5."
   affected_field_ids:
     - field/economics-finance
     - field/business-management
+  source_ids:
+    - src-epoch-data-centers-2026-12-26
+    - src-epoch-ai-chip-sales-2026-12-26
+    - src-alphabet-10q-q3-fy2026
+    - src-amazon-10q-q3-fy2026
+    - src-amazon-10k-fy2025
+    - src-meta-ai-10q-q3-fy2026
+    - src-meta-ai-10k-fy2025
+    - src-microsoft-10q-q1-fy2027
+    - src-oracle-10q-q2-fy2027
+    - src-nvidia-10q-q3-fy2027
+    - src-nvidia-10k-fy2026
+    - src-coreweave-10q-q3-2026
+    - src-shiller-ie-data-2026
+    - src-fred-dfii10-2026
+    - src-sec-voo-nport-top10-2026
+    - src-ssga-spy-holdings-2026
+    - src-silicon-data-gpu-indices-2026
+    - src-coreweave-cloud-pricing-2026
+    - src-aws-ec2-gpu-price-cut-2025-06
+    - src-bis-bulletin-143-2026
+    - src-fed-fsr-2026-05-leverage
+    - src-fed-feds-2009-36-abcp
+    - src-fred-bea-nipa-capex-labor-2026
   tracking_indicators:
-    - "GPU depreciation breakeven ratio vs. verified net AI gross profit"
-    - "AI CapEx % of GDP vs. historical Railroad/Telecom peaks"
-    - "Hyperscaler FCF conversion, neocloud credit spreads, and vendor-financing share"
+    - "5-hyperscaler True-TTM CapEx/D&A (3.77x; Q-ann. 4.36x Q-ann. D&A / 4.94x TTM) & steady-state breakeven vs. net AI gross profit"
+    - "4-tier PV70 reconsolidated leverage (2.60x 5-hyperscalers, 9.88x ORCL, 1.19x NVDA w/ $178B backstops) & CoreWeave $10.974B 2027 wall"
+    - "AI CapEx % of GDP (2026-Q3 B935 1.552%, B935+C30 DC 1.822%, broad A679 ICT 5.382% vs. 2000-Q4 4.461%)"
+    - "SDH100RT ($3.12 blended / $2.53 neo) & A100 6.5-yr spot yield vs. GAAP useful-life reversals (AMZN 5 yr vs. META 5.5 yr / peers 6 yr)"
+    - "Investor Patience 2026 raised vs. maintained spread (-7.98 pp 1d / -16.27 pp 5d) & public/private credit spreads (HY OAS 355 bps, IG 96 bps)"
+    - "Custom-ASIC spend-per-H100e substitution (24.55% H100e / 9.07% spend = 3.32x compression vs. NVDA) & E1/E5 vendor-cycled pools"
   current_severity_1_5: 4
-  bull_falsification_trigger: "Audited net AI recurring gross profit surpasses annualized 5-year GPU depreciation with rising hyperscaler ROIC and contracting reliance on vendor financing."
-  bear_confirmation_trigger: "Hyperscaler CapEx cuts exceed 20% YoY, neocloud/SPV debt restructurings occur, and equity/debt markets reprice AI infrastructure downward."
+  bull_falsification_trigger: "Audited net AI recurring gross profit surpasses annualized 5-year GPU depreciation ($1.01T-$1.86T/yr end-user rev envelope), aggregate 5-hyperscaler FCF rebounds >+$100B/yr with CapEx/OCF <75%, SDH100RT holds >=$2.50/hr through 2027, HY OAS stays <450 bps, and CoreWeave refinances its 2027 wall <=8% without dilution."
+  bear_confirmation_trigger: "Hyperscaler CapEx cuts exceed 20% YoY, >=$5B realized RVG/ASC 815 payouts or neocloud/SPV restructurings occur, SDH100RT falls <$1.50/hr with >=2 more hyperscalers cutting server lives <=4 yr, BDC non-accruals exceed 4% FV, and HY OAS widens >600 bps."
 
 - id: blk/liability-insurability-trust
   order: 10

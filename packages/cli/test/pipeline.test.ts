@@ -128,7 +128,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(existsSync(dbResult.dbPath)).toBe(true)
       expect(existsSync(dbResult.croissantPath)).toBe(true)
       expect(dbResult.ftsIndexedRows).toBeGreaterThanOrEqual(200)
-      expect(dbResult.viewsWritten.length).toBe(42)
+      expect(dbResult.viewsWritten.length).toBe(43)
       expect(existsSync(join(tmpDist, 'views', 'v_geopolitical_export_controls.json'))).toBe(true)
       expect(existsSync(join(tmpDist, 'views', 'v_supply_chain_disasters.json'))).toBe(true)
       expect(existsSync(join(tmpDist, 'views', 'v_spof_blast_radius.json'))).toBe(true)
@@ -137,6 +137,26 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(existsSync(join(tmpDist, 'views', 'v_grid_land_zoning_policy.json'))).toBe(true)
       expect(existsSync(join(tmpDist, 'views', 'v_macro_capex_and_labor_share.json'))).toBe(true)
       expect(existsSync(join(tmpDist, 'views', 'v_white_collar_and_apprenticeship_cliff.json'))).toBe(true)
+      expect(existsSync(join(tmpDist, 'views', 'v_macro_debt_reconsolidation.json'))).toBe(true)
+
+      const reconRows = JSON.parse(
+        readFileSync(join(tmpDist, 'views', 'v_macro_debt_reconsolidation.json'), 'utf-8')
+      ) as {
+        org_id: string
+        unconsolidated_vie_rvg_exposure_usd_b: number
+        nvda_non_overlapping_backstops_usd_b: number
+        undrawn_lab_equity_commitments_usd_b: number
+      }[]
+      expect(reconRows.length).toBe(8)
+      const metaRecon = reconRows.find((r) => r.org_id === 'meta-ai')
+      expect(metaRecon?.unconsolidated_vie_rvg_exposure_usd_b).toBe(45.196)
+      expect(metaRecon?.nvda_non_overlapping_backstops_usd_b).toBe(0)
+      const nvdaRecon = reconRows.find((r) => r.org_id === 'nvidia')
+      expect(nvdaRecon?.nvda_non_overlapping_backstops_usd_b).toBe(178)
+      const amznRecon = reconRows.find((r) => r.org_id === 'amazon')
+      expect(amznRecon?.undrawn_lab_equity_commitments_usd_b).toBe(15)
+      const msftRecon = reconRows.find((r) => r.org_id === 'microsoft')
+      expect(msftRecon?.undrawn_lab_equity_commitments_usd_b).toBe(1)
 
       const db = new Database(dbResult.dbPath, { readonly: true })
       try {
