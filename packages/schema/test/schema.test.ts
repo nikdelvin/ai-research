@@ -3,6 +3,7 @@ import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import {
+  CommonCrawlCrawlStatSchema,
   CorporateFinancialSnapshotSchema,
   CrossRingMechanismSchema,
   DATASET_MANIFEST,
@@ -15,12 +16,14 @@ import {
   FigureStanceShiftSchema,
   KeyFigureSchema,
   OccupationAutomationExposureSchema,
+  OpenAlexFieldStatSchema,
   PrimarySourceSchema,
   ProgressBlockerSchema,
   RegimeHypothesisSchema,
   RoboticsDeploymentSeriesSchema,
   RobotPlatformSchema,
   SecurityThreatAuditSchema,
+  SociologyIndicatorSchema,
   StructuredFinancingDealSchema,
   SubProviderRecordSchema,
   SynthesisFindingSchema,
@@ -159,10 +162,33 @@ describe('@ai-research/schema governance and policy invariants', () => {
       homepage_url: 'https://arxiv.org',
       institution_name: 'Cornell University',
       country_iso2: 'US',
+      latitude: 42.444,
+      longitude: -76.483,
       ror_id: 'https://ror.org/05bnh6r87',
       opendoar_id: 299,
       metadata_count: 2700000,
       fulltext_count: 2500000,
+      doi_count: 1346793,
+      captured_at: '2026-12-24T05:52:00Z'
+    })
+    const nullIsland = SubProviderRecordSchema.safeParse({
+      record_id: 'core-null-island',
+      directory_source: 'core_ac_uk',
+      external_id: '999999',
+      name: 'Null Island Repo',
+      normalized_name: 'Null Island Repo',
+      latitude: 0,
+      longitude: 0,
+      captured_at: '2026-12-24T05:52:00Z'
+    })
+    const unpairedGeo = SubProviderRecordSchema.safeParse({
+      record_id: 'core-unpaired-geo',
+      directory_source: 'core_ac_uk',
+      external_id: '999998',
+      name: 'Unpaired Geo Repo',
+      normalized_name: 'Unpaired Geo Repo',
+      latitude: 51.5,
+      longitude: null,
       captured_at: '2026-12-24T05:52:00Z'
     })
     const scolaryRow = SubProviderRecordSchema.safeParse({
@@ -173,10 +199,136 @@ describe('@ai-research/schema governance and policy invariants', () => {
       normalized_name: 'ClinicalTrials.gov',
       category: 'Exploring',
       is_free: true,
+      is_open_source: false,
+      description: 'Registry and results database of publicly and privately supported clinical studies.',
       captured_at: '2026-12-24T06:05:00Z'
     })
     expect(coreRow.success).toBe(true)
     expect(scolaryRow.success).toBe(true)
+    expect(nullIsland.success).toBe(false)
+    expect(unpairedGeo.success).toBe(false)
+  })
+
+  test('OpenAlexFieldStat enforces arithmetic partitions and annual publication_year invariants', () => {
+    const validAllTime = OpenAlexFieldStatSchema.safeParse({
+      record_id: 'openalex-field-17-all-time',
+      openalex_field_id: '17',
+      openalex_field_uri: 'https://openalex.org/fields/17',
+      field_name: 'Computer Science',
+      domain_name: 'Physical Sciences',
+      canonical_field_ids: ['field/computer-science', 'field/software-engineering', 'field/cybersecurity'],
+      period_kind: 'all_time',
+      publication_year: null,
+      works_total: 12_490_250,
+      works_oa: 4_860_834,
+      works_closed: 7_629_416,
+      oa_share_pct: 38.92,
+      works_has_fulltext: 3_698_829,
+      works_prose_total: 11_760_000,
+      works_prose_oa: 4_500_000,
+      works_prose_closed: 7_260_000,
+      works_prose_permissive: 1_500_000,
+      works_prose_restricted_oa: 3_000_000,
+      works_prose_restricted_license: 1_200_000,
+      works_prose_oa_unspecified: 1_800_000,
+      works_oa_gold: 600_000,
+      works_oa_diamond: 400_000,
+      works_oa_green: 3_000_000,
+      works_oa_hybrid: 400_000,
+      works_oa_bronze: 460_834,
+      source_id: 'src-openalex-field-supply-2026',
+      captured_at: '2026-12-25T10:00:00Z'
+    })
+    const validAnnual = OpenAlexFieldStatSchema.safeParse({
+      record_id: 'openalex-field-17-y2025',
+      openalex_field_id: '17',
+      openalex_field_uri: 'https://openalex.org/fields/17',
+      field_name: 'Computer Science',
+      domain_name: 'Physical Sciences',
+      canonical_field_ids: ['field/computer-science', 'field/software-engineering', 'field/cybersecurity'],
+      period_kind: 'annual',
+      publication_year: 2025,
+      works_total: 800_000,
+      works_oa: 500_000,
+      works_closed: 300_000,
+      oa_share_pct: 62.5,
+      works_prose_total: 750_000,
+      works_prose_oa: 470_000,
+      works_prose_closed: 280_000,
+      works_prose_permissive: 220_000,
+      works_prose_restricted_oa: 250_000,
+      source_id: 'src-openalex-field-supply-2026',
+      captured_at: '2026-12-25T10:00:00Z'
+    })
+    const badTotal = OpenAlexFieldStatSchema.safeParse({
+      record_id: 'openalex-field-17-bad',
+      openalex_field_id: '17',
+      field_name: 'Computer Science',
+      domain_name: 'Physical Sciences',
+      canonical_field_ids: ['field/computer-science'],
+      period_kind: 'all_time',
+      publication_year: null,
+      works_total: 100,
+      works_oa: 60,
+      works_closed: 30,
+      oa_share_pct: 60,
+      works_prose_total: 90,
+      works_prose_oa: 50,
+      works_prose_closed: 40,
+      works_prose_permissive: 20,
+      works_prose_restricted_oa: 30,
+      source_id: 'src-openalex-field-supply-2026',
+      captured_at: '2026-12-25T10:00:00Z'
+    })
+    const missingAnnualYear = OpenAlexFieldStatSchema.safeParse({
+      record_id: 'openalex-field-17-missing-year',
+      openalex_field_id: '17',
+      field_name: 'Computer Science',
+      domain_name: 'Physical Sciences',
+      canonical_field_ids: ['field/computer-science'],
+      period_kind: 'annual',
+      publication_year: null,
+      works_total: 100,
+      works_oa: 60,
+      works_closed: 40,
+      oa_share_pct: 60,
+      works_prose_total: 90,
+      works_prose_oa: 50,
+      works_prose_closed: 40,
+      works_prose_permissive: 20,
+      works_prose_restricted_oa: 30,
+      source_id: 'src-openalex-field-supply-2026',
+      captured_at: '2026-12-25T10:00:00Z'
+    })
+    expect(validAllTime.success).toBe(true)
+    expect(validAnnual.success).toBe(true)
+    expect(badTotal.success).toBe(false)
+    expect(missingAnnualYear.success).toBe(false)
+  })
+
+  test('SociologyIndicator supports optional segment and raw Q&A / GitHub count metrics cleanly', () => {
+    const soMonthly = SociologyIndicatorSchema.safeParse({
+      record_id: 'soc-so-q-2026-11',
+      country_iso2: 'GLOBAL',
+      period: '2026-11',
+      segment: 'stackoverflow',
+      metric_name: 'human_qa_questions_count',
+      value: 714,
+      unit: 'questions_per_month',
+      source_id: 'src-stack-exchange-qa-collapse-2026'
+    })
+    const legacyBot = SociologyIndicatorSchema.safeParse({
+      record_id: 'soc-cf-bot-2026',
+      country_iso2: 'GLOBAL',
+      period: '2026',
+      metric_name: 'bot_traffic_share_pct',
+      value: 57.5,
+      unit: 'pct',
+      source_id: 'src-cloudflare-2026'
+    })
+    expect(soMonthly.success).toBe(true)
+    expect(legacyBot.success).toBe(true)
+    if (legacyBot.success) expect(legacyBot.data.segment).toBeNull()
   })
 
   test('EquityMarketSnapshot parses public quarterly earnings reactions and Shiller CAPE index cycles', () => {
@@ -503,12 +655,147 @@ describe('@ai-research/schema governance and policy invariants', () => {
     expect(extraFieldFinding.success).toBe(false)
   })
 
+  test('CommonCrawlCrawlStat enforces crawl_id pattern, cumul_pages >= pages, and fetch percentage ceiling', () => {
+    const valid = CommonCrawlCrawlStatSchema.safeParse({
+      record_id: 'cc-stat-2026-51',
+      crawl_id: 'CC-MAIN-2026-51',
+      crawl_date: '2026-12-01',
+      crawl_end_date: '2026-12-14',
+      is_pre_2022_cleanroom: false,
+      pages: 2_362_232_526,
+      unique_urls: 2_345_353_286,
+      unique_digests: 2_329_783_496,
+      new_urls: 1_000_074_538,
+      cumul_pages: 346_573_154_272,
+      cumul_urls: 106_073_418_452,
+      cumul_digests: 324_473_262_148,
+      domains: 35_559_924,
+      hosts: 42_713_146,
+      tlds: 4_690,
+      fetch_total: 3_585_980_004,
+      fetch_list: 3_335_564_098,
+      fetch_success: 2_375_972_161,
+      fetch_denied: 199_834_915,
+      fetch_failed: 193_291_346,
+      fetch_skipped: 496_774_753,
+      fetch_redirect: 305_532_189,
+      fetch_notmodified: 14_574_640,
+      fetch_success_pct: 66.26,
+      fetch_denied_pct: 5.57,
+      fetch_failed_pct: 5.39,
+      fetch_skipped_pct: 13.85,
+      bytes_downloaded: 477_443_435_993_438,
+      eng_share_pct: 42.1,
+      zho_share_pct: 4.42,
+      rus_share_pct: 5.2,
+      deu_share_pct: 4.8,
+      jpn_share_pct: 4.3,
+      spa_share_pct: 4.1,
+      fra_share_pct: 3.9,
+      languages_detected_count: 160,
+      source_id: 'src-common-crawl-statistics-2026',
+      captured_at: '2026-12-25T20:15:00Z'
+    })
+    const valid2012 = CommonCrawlCrawlStatSchema.safeParse({
+      record_id: 'cc-stat-2012',
+      crawl_id: 'CC-MAIN-2012',
+      crawl_date: '2012-01-27',
+      is_pre_2022_cleanroom: true,
+      pages: 3_828_539_877,
+      unique_urls: 3_597_338_329,
+      unique_digests: 3_472_132_880,
+      cumul_pages: 8_490_193_179,
+      cumul_urls: 6_700_436_803,
+      cumul_digests: 7_847_769_263,
+      domains: 41_205_862,
+      hosts: 108_312_113,
+      tlds: 4_533,
+      source_id: 'src-common-crawl-statistics-2026',
+      captured_at: '2026-12-25T20:15:00Z'
+    })
+    const badCumul = CommonCrawlCrawlStatSchema.safeParse({
+      record_id: 'cc-stat-bad',
+      crawl_id: 'CC-MAIN-2026-51',
+      crawl_date: '2026-12-01',
+      is_pre_2022_cleanroom: false,
+      pages: 500,
+      unique_urls: 400,
+      unique_digests: 390,
+      cumul_pages: 100,
+      cumul_urls: 400,
+      cumul_digests: 390,
+      domains: 10,
+      hosts: 20,
+      tlds: 2,
+      source_id: 'src-common-crawl-statistics-2026',
+      captured_at: '2026-12-25T20:15:00Z'
+    })
+    const badFetchSum = CommonCrawlCrawlStatSchema.safeParse({
+      record_id: 'cc-stat-bad-pct',
+      crawl_id: 'CC-MAIN-2026-51',
+      crawl_date: '2026-12-01',
+      is_pre_2022_cleanroom: false,
+      pages: 100,
+      unique_urls: 100,
+      unique_digests: 100,
+      cumul_pages: 100,
+      cumul_urls: 100,
+      cumul_digests: 100,
+      domains: 10,
+      hosts: 20,
+      tlds: 2,
+      fetch_success_pct: 80,
+      fetch_denied_pct: 15,
+      fetch_failed_pct: 10,
+      fetch_skipped_pct: 10,
+      source_id: 'src-common-crawl-statistics-2026',
+      captured_at: '2026-12-25T20:15:00Z'
+    })
+    const consentSoc = SociologyIndicatorSchema.safeParse({
+      record_id: 'soc-dpi-robots-head-c4-2024',
+      country_iso2: 'GLOBAL',
+      period: '2024-04',
+      segment: 'dpi-head-c4-all-ai',
+      metric_name: 'robots_txt_restricted_pct',
+      value: 28.0,
+      unit: 'pct_tokens',
+      source_id: 'src-dpi-consent-in-crisis-2024'
+    })
+    const botGrowthSoc = SociologyIndicatorSchema.safeParse({
+      record_id: 'soc-cf-growth-bots-2026',
+      country_iso2: 'GLOBAL',
+      period: '2026',
+      segment: 'cloudflare-radar-all-http-bots',
+      metric_name: 'traffic_yoy_growth_pct',
+      value: 93.84,
+      unit: 'pct_change_vs_start_week',
+      source_id: 'src-cloudflare-radar-yir-2026'
+    })
+    const c2paCountSoc = SociologyIndicatorSchema.safeParse({
+      record_id: 'soc-c2pa-active-2026',
+      country_iso2: 'GLOBAL',
+      period: '2026-Q4',
+      segment: 'c2pa-active-conformant-products',
+      metric_name: 'c2pa_conformant_products_count',
+      value: 442,
+      unit: 'products',
+      source_id: 'src-c2pa-conformance-list-2026'
+    })
+    expect(valid.success).toBe(true)
+    expect(valid2012.success).toBe(true)
+    expect(badCumul.success).toBe(false)
+    expect(badFetchSum.success).toBe(false)
+    expect(consentSoc.success).toBe(true)
+    expect(botGrowthSoc.success).toBe(true)
+    expect(c2paCountSoc.success).toBe(true)
+  })
+
   test('emitJsonSchemas generates valid JSON Schema for every registered dataset table', () => {
     const tmp = mkdtempSync(join(tmpdir(), 'ai-research-schemas-'))
     try {
       const files = emitJsonSchemas(tmp)
       expect(files.length).toBe(DATASET_MANIFEST.length)
-      expect(DATASET_MANIFEST.length).toBe(54)
+      expect(DATASET_MANIFEST.length).toBe(55)
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }

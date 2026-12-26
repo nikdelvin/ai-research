@@ -13,7 +13,7 @@ import type { RecordedCacheArtifact } from './http-cache.ts'
 export type TableWritePolicy = 'append_only' | 'upsert'
 
 /**
- * Table-aware write policy across all 54 registered canonical tables:
+ * Table-aware write policy across all 55 registered canonical tables:
  * - `append_only`: Immutable historical observations, financial filings, macro series, and audit/synthesis ledgers.
  * - `upsert`: Curated registries, automated sub-provider directories, cross-ring mechanisms, and mutable facility statuses.
  */
@@ -36,6 +36,7 @@ export const TABLE_WRITE_POLICY: Readonly<Record<DatasetTableName, TableWritePol
   core_data_providers: 'upsert',
   scolary_tools: 'upsert',
   openalex_field_stats: 'upsert',
+  common_crawl_stats: 'upsert',
   historical_bubbles: 'upsert',
   long_waves: 'upsert',
   supply_chokepoints: 'upsert',
@@ -247,6 +248,64 @@ const normalizeForJson = (value: unknown): unknown => {
 }
 
 export const canonicalStringify = (value: unknown): string => JSON.stringify(normalizeForJson(value))
+
+/**
+ * Preserves downstream source-artifact enrichments (`local_path`, upgraded `storage_mode` + snapshot SHA,
+ * OpenAlex `citation_count`/`citation_velocity_per_yr`, and `wayback_url`) when a raw dataset adapter
+ * re-emits a `metadata_only` `PrimarySource` row already enriched by `ring1b-cards`, `model-cards`, or `arxiv`.
+ */
+export const preserveCanonicalSourceEnrichments = (
+  rootDir: string,
+  incoming: readonly unknown[]
+): readonly unknown[] => {
+  const existingRows = loadCanonicalTable(rootDir, 'sources')
+  if (existingRows.length === 0) return incoming
+  const existingById = new Map<string, CanonicalRow>()
+  for (const row of existingRows) {
+    if (typeof row.source_id === 'string') existingById.set(row.source_id, row)
+  }
+
+  return incoming.map((item) => {
+    if (!isRecord(item) || typeof item.source_id !== 'string') return item
+    const prev = existingById.get(item.source_id)
+    if (!prev) return item
+    const next: Record<string, unknown> = { ...item }
+    if (
+      next.storage_mode === 'metadata_only' &&
+      typeof prev.storage_mode === 'string' &&
+      prev.storage_mode !== 'metadata_only'
+    ) {
+      next.storage_mode = prev.storage_mode
+      if (typeof prev.local_path === 'string' && next.local_path === null) {
+        next.local_path = prev.local_path
+      }
+      if (
+        typeof prev.content_sha256 === 'string' &&
+        (prev.storage_mode === 'full_markdown_snapshot' || next.content_sha256 === null)
+      ) {
+        next.content_sha256 = prev.content_sha256
+      }
+    } else if (next.local_path === null && typeof prev.local_path === 'string') {
+      next.local_path = prev.local_path
+      if (
+        typeof prev.content_sha256 === 'string' &&
+        (prev.storage_mode === 'full_markdown_snapshot' || next.content_sha256 === null)
+      ) {
+        next.content_sha256 = prev.content_sha256
+      }
+    }
+    if (next.citation_count === null && typeof prev.citation_count === 'number') {
+      next.citation_count = prev.citation_count
+    }
+    if (next.citation_velocity_per_yr === null && typeof prev.citation_velocity_per_yr === 'number') {
+      next.citation_velocity_per_yr = prev.citation_velocity_per_yr
+    }
+    if (next.wayback_url === null && typeof prev.wayback_url === 'string') {
+      next.wayback_url = prev.wayback_url
+    }
+    return next
+  })
+}
 
 export const extractRowKey = (spec: DatasetEntrySpec, row: CanonicalRow): string | null => {
   if (spec.table === 'aliases') {

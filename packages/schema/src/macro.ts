@@ -77,6 +77,36 @@ export const PolicySocialEventSchema = z.object({
     'liability_law'
   ]),
   impact_direction: z.enum(['accelerating', 'constraining', 'mixed']),
+  docket_or_statute_id: z.string().min(1).nullable().default(null),
+  legal_posture: z
+    .enum([
+      'complaint_filed',
+      'preliminary_motion',
+      'discovery_order',
+      'summary_judgment',
+      'trial_verdict',
+      'appellate_ruling',
+      'settlement_or_license',
+      'statutory_rule_or_guidance',
+      'enforcement_or_moratorium'
+    ])
+    .nullable()
+    .default(null),
+  content_modality: z
+    .enum([
+      'books',
+      'news_journalism',
+      'legal_database',
+      'code',
+      'music_audio',
+      'visual_film',
+      'cross_modal',
+      'infrastructure_non_ip'
+    ])
+    .nullable()
+    .default(null),
+  linked_org_ids: z.array(SlugIdSchema).default([]),
+  monetary_impact_usd_m: z.number().nonnegative().nullable().default(null),
   summary: z.string().min(1),
   linked_facility_ids: z.array(SlugIdSchema).default([]),
   source_id: SlugIdSchema

@@ -652,6 +652,7 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     const ciHigh = typeof row.ci_high === 'number' ? row.ci_high : null
     const voteCount = typeof row.vote_count === 'number' ? row.vote_count : null
     const observedAt = typeof row.observed_at === 'string' ? row.observed_at : null
+    const indexVersion = typeof row.index_version === 'string' ? row.index_version : ''
 
     if (value !== null) {
       if (indexId === 'epoch_eci' && (value < 0 || value > 300)) {
@@ -660,6 +661,13 @@ export const validateDataset = (rootDir: string): ValidationReport => {
           table: 'composites',
           location: loc,
           message: `epoch_eci value (${value}) outside plausible bounds [0, 300]`
+        })
+      } else if (indexId === 'aa_intelligence' && (value < 0 || value > 100)) {
+        errors.push({
+          pass: 'policy',
+          table: 'composites',
+          location: loc,
+          message: `aa_intelligence value (${value}) outside plausible bounds [0, 100]`
         })
       } else if (indexId.startsWith('lmarena_') && (value < 400 || value > 2600)) {
         errors.push({
@@ -705,7 +713,17 @@ export const validateDataset = (rootDir: string): ValidationReport => {
       })
     }
 
-    if (observedAt && (indexId === 'epoch_eci' || indexId.startsWith('lmarena_'))) {
+    // Pass 4q: Artificial Analysis Intelligence Index strict semantic version pinning (^v\d+(\.\d+)*$)
+    if (indexId === 'aa_intelligence' && !/^v\d+(?:\.\d+)*$/.test(indexVersion)) {
+      errors.push({
+        pass: 'policy',
+        table: 'composites',
+        location: loc,
+        message: `aa_intelligence requires semantic index_version pinning matching ^v\\d+(\\.\\d+)*$ (e.g. "v5.1"); got "${indexVersion}"`
+      })
+    }
+
+    if (observedAt && (indexId === 'epoch_eci' || indexId === 'aa_intelligence' || indexId.startsWith('lmarena_'))) {
       const modelRelease = modelReleaseById.get(modelId)
       if (modelRelease) {
         const deltaModel = diffDaysIso(observedAt, modelRelease)
@@ -788,6 +806,527 @@ export const validateDataset = (rootDir: string): ValidationReport => {
         table: 'models_tier2',
         location: `models#${nonQuant.join(',')}`,
         message: `Split-identity duplicate models share identical Hugging Face repo ${hfUrl}: ${nonQuant.join(', ')}`
+      })
+    }
+  }
+
+  // Pass 4i: OpenAlex 26-field supply arithmetic & exact 100% conservation-of-mass guard vs. field_token_stock
+  const oaAllTimeRows = parsed.openalex_field_stats.filter((r) => r.period_kind === 'all_time')
+  let oaAllTimeProseTotal = 0
+  let oaAllTimeProsePerm = 0
+  let oaAllTimeProseRestr = 0
+  let oaAllTimeProseClosed = 0
+
+  for (const row of parsed.openalex_field_stats) {
+    const recId = String(row.record_id ?? '?')
+    const loc = `${loaded.openalex_field_stats.filePath}#${recId}`
+    const worksTotal = typeof row.works_total === 'number' ? row.works_total : 0
+    const worksOa = typeof row.works_oa === 'number' ? row.works_oa : 0
+    const worksFt = typeof row.works_has_fulltext === 'number' ? row.works_has_fulltext : null
+    if (worksFt !== null && worksFt > worksTotal) {
+      errors.push({
+        pass: 'policy',
+        table: 'openalex_field_stats',
+        location: loc,
+        message: `works_has_fulltext (${worksFt}) exceeds works_total (${worksTotal})`
+      })
+    }
+    if (row.period_kind === 'all_time') {
+      oaAllTimeProseTotal += typeof row.works_prose_total === 'number' ? row.works_prose_total : 0
+      oaAllTimeProsePerm += typeof row.works_prose_permissive === 'number' ? row.works_prose_permissive : 0
+      oaAllTimeProseRestr += typeof row.works_prose_restricted_oa === 'number' ? row.works_prose_restricted_oa : 0
+      oaAllTimeProseClosed += typeof row.works_prose_closed === 'number' ? row.works_prose_closed : 0
+
+      const gold = typeof row.works_oa_gold === 'number' ? row.works_oa_gold : null
+      const diamond = typeof row.works_oa_diamond === 'number' ? row.works_oa_diamond : null
+      const green = typeof row.works_oa_green === 'number' ? row.works_oa_green : null
+      const hybrid = typeof row.works_oa_hybrid === 'number' ? row.works_oa_hybrid : null
+      const bronze = typeof row.works_oa_bronze === 'number' ? row.works_oa_bronze : null
+      if (gold !== null && diamond !== null && green !== null && hybrid !== null && bronze !== null) {
+        const statusSum = gold + diamond + green + hybrid + bronze
+        const tol = Math.max(5, Math.round(worksOa * 0.0005))
+        if (Math.abs(statusSum - worksOa) > tol) {
+          errors.push({
+            pass: 'policy',
+            table: 'openalex_field_stats',
+            location: loc,
+            message: `OA status sum (${statusSum}) diverges from works_oa (${worksOa}) beyond tolerance (${tol})`
+          })
+        }
+      }
+    }
+  }
+
+  const oaStockRawRows = parsed.field_token_stock.filter(
+    (r) => r.source_id === 'src/openalex' && r.dedup_state === 'raw'
+  )
+  if (oaAllTimeRows.length > 0 && oaStockRawRows.length > 0) {
+    let latestObserved = ''
+    for (const r of oaStockRawRows) {
+      if (typeof r.observed_at === 'string' && r.observed_at > latestObserved) {
+        latestObserved = r.observed_at
+      }
+    }
+    const latestRows = oaStockRawRows.filter((r) => r.observed_at === latestObserved)
+    let stockTotal = 0
+    let stockPerm = 0
+    let stockRestr = 0
+    let stockClosed = 0
+    for (const r of latestRows) {
+      const docs = typeof r.doc_count === 'number' ? r.doc_count : 0
+      stockTotal += docs
+      if (r.access_bucket === 'open_permissive') stockPerm += docs
+      else if (r.access_bucket === 'open_access_restricted') stockRestr += docs
+      else if (r.access_bucket === 'commercial_licensed') stockClosed += docs
+    }
+    if (
+      stockTotal !== oaAllTimeProseTotal ||
+      stockPerm !== oaAllTimeProsePerm ||
+      stockRestr !== oaAllTimeProseRestr ||
+      stockClosed !== oaAllTimeProseClosed
+    ) {
+      errors.push({
+        pass: 'policy',
+        table: 'field_token_stock',
+        location: `${loaded.field_token_stock.filePath}#src/openalex@${latestObserved}`,
+        message: `OpenAlex conservation-of-mass mismatch: stock (total=${stockTotal}, perm=${stockPerm}, restr=${stockRestr}, closed=${stockClosed}) !== openalex_field_stats all_time prose (total=${oaAllTimeProseTotal}, perm=${oaAllTimeProsePerm}, restr=${oaAllTimeProseRestr}, closed=${oaAllTimeProseClosed})`
+      })
+    }
+  }
+
+  // Pass 4j: Sub-provider directories (CORE 16,260 & Scolary) uniqueness, geo hygiene, and fulltext <= metadata guard
+  for (const dirTable of ['core_data_providers', 'scolary_tools'] as const) {
+    const seenExternal = new Map<string, string>()
+    for (const row of parsed[dirTable]) {
+      const recId = String(row.record_id ?? '?')
+      const loc = `${loaded[dirTable].filePath}#${recId}`
+      const dirSrc = typeof row.directory_source === 'string' ? row.directory_source : ''
+      const extId = typeof row.external_id === 'string' ? row.external_id : ''
+      if (dirSrc && extId) {
+        const key = `${dirSrc}|${extId}`
+        const prev = seenExternal.get(key)
+        if (prev !== undefined) {
+          errors.push({
+            pass: 'policy',
+            table: dirTable,
+            location: loc,
+            message: `duplicate external_id "${extId}" for directory_source "${dirSrc}" (already present on "${prev}")`
+          })
+        } else {
+          seenExternal.set(key, recId)
+        }
+      }
+      const meta = typeof row.metadata_count === 'number' ? row.metadata_count : null
+      const ft = typeof row.fulltext_count === 'number' ? row.fulltext_count : null
+      if (meta !== null && ft !== null && ft > meta * 1.01 + 5) {
+        errors.push({
+          pass: 'policy',
+          table: dirTable,
+          location: loc,
+          message: `fulltext_count (${ft}) exceeds metadata_count (${meta})`
+        })
+      }
+    }
+  }
+
+  // Pass 4k: Sociology indicators numeric sanity & percentage bounds guard
+  for (const row of parsed.sociology_indicators) {
+    const recId = String(row.record_id ?? '?')
+    const loc = `${loaded.sociology_indicators.filePath}#${recId}`
+    const metric = typeof row.metric_name === 'string' ? row.metric_name : ''
+    const val = typeof row.value === 'number' ? row.value : null
+    if (val === null) continue
+    if (metric === 'traffic_yoy_growth_pct') {
+      if (val < -100 || val > 10_000) {
+        errors.push({
+          pass: 'policy',
+          table: 'sociology_indicators',
+          location: loc,
+          message: `signed growth metric "${metric}" value (${val}) must be within [-100, 10000]`
+        })
+      }
+    } else if (metric.endsWith('_pct') && (val < 0 || val > 100)) {
+      errors.push({
+        pass: 'policy',
+        table: 'sociology_indicators',
+        location: loc,
+        message: `percentage metric "${metric}" value (${val}) must be within [0, 100]`
+      })
+    }
+    if (
+      (metric.startsWith('human_qa_') ||
+        metric === 'public_code_repos_created' ||
+        metric === 'c2pa_conformant_products_count') &&
+      val < 0
+    ) {
+      errors.push({
+        pass: 'policy',
+        table: 'sociology_indicators',
+        location: loc,
+        message: `non-negative count/index metric "${metric}" value (${val}) cannot be negative`
+      })
+    }
+  }
+
+  // Pass 4l: Common Crawl monthly stats unique crawl_id, cumulative monotonicity, and language share sum guard
+  const seenCrawlIds = new Map<string, string>()
+  const ccSorted = [...parsed.common_crawl_stats].sort((a, b) => {
+    const da = String(a.crawl_date ?? '')
+    const db = String(b.crawl_date ?? '')
+    return da !== db ? da.localeCompare(db) : String(a.crawl_id ?? '').localeCompare(String(b.crawl_id ?? ''))
+  })
+  let prevCumulPages = -1
+  let prevCrawlId = ''
+  for (const row of ccSorted) {
+    const recId = String(row.record_id ?? '?')
+    const crawlId = typeof row.crawl_id === 'string' ? row.crawl_id : ''
+    const loc = `${loaded.common_crawl_stats.filePath}#${recId}`
+    if (crawlId) {
+      const prev = seenCrawlIds.get(crawlId)
+      if (prev !== undefined) {
+        errors.push({
+          pass: 'policy',
+          table: 'common_crawl_stats',
+          location: loc,
+          message: `duplicate crawl_id "${crawlId}" (already present on "${prev}")`
+        })
+      } else {
+        seenCrawlIds.set(crawlId, recId)
+      }
+    }
+    const cumulPages = typeof row.cumul_pages === 'number' ? row.cumul_pages : null
+    if (cumulPages !== null) {
+      if (prevCumulPages >= 0 && cumulPages < prevCumulPages) {
+        errors.push({
+          pass: 'policy',
+          table: 'common_crawl_stats',
+          location: loc,
+          message: `cumul_pages (${cumulPages}) decreased below prior crawl ${prevCrawlId} (${prevCumulPages})`
+        })
+      }
+      prevCumulPages = cumulPages
+      prevCrawlId = crawlId
+    }
+    const langFields = [
+      'eng_share_pct',
+      'zho_share_pct',
+      'rus_share_pct',
+      'deu_share_pct',
+      'jpn_share_pct',
+      'spa_share_pct',
+      'fra_share_pct'
+    ] as const
+    const langSum = langFields.reduce((acc, k) => acc + (typeof row[k] === 'number' ? row[k] : 0), 0)
+    if (langSum > 100.5) {
+      errors.push({
+        pass: 'policy',
+        table: 'common_crawl_stats',
+        location: loc,
+        message: `top-7 language shares sum to ${langSum.toFixed(2)}% (>100.5%)`
+      })
+    }
+  }
+
+  // Pass 4m: Open corpus mixes slice share-sum (100% +/- 1.5%), unique component labels per slice, and waterfall bounds
+  const mixSlices = new Map<string, { shareSum: number; count: number; firstLoc: string }>()
+  const seenMixLabels = new Map<string, string>()
+  for (const row of parsed.open_corpus_mixes) {
+    const mixId = String(row.mix_id ?? '?')
+    const corpusId = typeof row.corpus_id === 'string' ? row.corpus_id : ''
+    const version = typeof row.version === 'string' ? row.version : ''
+    const dedupState = typeof row.dedup_state === 'string' ? row.dedup_state : ''
+    const label = typeof row.component_label === 'string' ? row.component_label : ''
+    const sharePct = typeof row.share_pct === 'number' ? row.share_pct : 0
+    const loc = `${loaded.open_corpus_mixes.filePath}#${mixId}`
+
+    const sliceKey = `${corpusId}|${version}|${dedupState}`
+    const labelKey = `${sliceKey}|${label.toLowerCase()}`
+    const prevLabel = seenMixLabels.get(labelKey)
+    if (prevLabel !== undefined) {
+      errors.push({
+        pass: 'policy',
+        table: 'open_corpus_mixes',
+        location: loc,
+        message: `duplicate component_label "${label}" in slice "${sliceKey}" (already present on "${prevLabel}")`
+      })
+    } else {
+      seenMixLabels.set(labelKey, mixId)
+    }
+
+    const slice = mixSlices.get(sliceKey)
+    if (slice) {
+      slice.shareSum += sharePct
+      slice.count += 1
+    } else {
+      mixSlices.set(sliceKey, { shareSum: sharePct, count: 1, firstLoc: loc })
+    }
+  }
+  for (const [sliceKey, stats] of mixSlices.entries()) {
+    if (stats.shareSum < 98.5 || stats.shareSum > 101.5) {
+      errors.push({
+        pass: 'policy',
+        table: 'open_corpus_mixes',
+        location: stats.firstLoc,
+        message: `slice "${sliceKey}" (${stats.count} rows) share_pct sums to ${stats.shareSum.toFixed(2)}%, expected within [98.5, 101.5]`
+      })
+    }
+  }
+
+  // Pass 4n: Shadow-library metadata-only & payload-link guard across training_sources, sources, and field_token_stock
+  const SHADOW_HOST_RE = /(?:^|\.)(?:annas-archive|libgen|z-lib|z-library|sci-hub)\.[a-z0-9-]+$/i
+  const GLOBAL_FORBIDDEN_URI_RE = /(?:magnet:\?|\.torrent(?:$|\?)|\/md5\/)/i
+  const SHADOW_EXTRA_URI_RE = /(?:\/download\/|\/book\/)/i
+  const isGlobalForbiddenUrl = (rawUrl: string): boolean => {
+    if (GLOBAL_FORBIDDEN_URI_RE.test(rawUrl)) return true
+    try {
+      const parsedUrl = new URL(rawUrl)
+      return SHADOW_HOST_RE.test(parsedUrl.hostname)
+    } catch {
+      return false
+    }
+  }
+  const isForbiddenShadowUrl = (rawUrl: string): boolean =>
+    isGlobalForbiddenUrl(rawUrl) || SHADOW_EXTRA_URI_RE.test(rawUrl)
+
+  const shadowSourceIds = new Set<string>()
+  for (const row of parsed.training_sources) {
+    const id = String(row.id ?? '?')
+    const tier = typeof row.legal_access_tier === 'string' ? row.legal_access_tier : ''
+    const url = typeof row.metadata_stats_url === 'string' ? row.metadata_stats_url : null
+    if (tier === 'shadow_gray_market') {
+      shadowSourceIds.add(id)
+      if (url !== null && isForbiddenShadowUrl(url)) {
+        errors.push({
+          pass: 'policy',
+          table: 'training_sources',
+          location: `${loaded.training_sources.filePath}#${id}`,
+          message: `shadow_gray_market metadata_stats_url "${url}" links to a forbidden shadow-library host or payload URI`
+        })
+      }
+    }
+  }
+
+  const sourceStorageById = new Map<string, string>()
+  for (const row of parsed.sources) {
+    const srcId = String(row.source_id ?? '?')
+    const storageMode = typeof row.storage_mode === 'string' ? row.storage_mode : ''
+    sourceStorageById.set(srcId, storageMode)
+    for (const field of ['canonical_url', 'wayback_url'] as const) {
+      const u = typeof row[field] === 'string' ? row[field] : null
+      if (u !== null && isGlobalForbiddenUrl(u)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: `${loaded.sources.filePath}#${srcId}`,
+          message: `PrimarySource ${field} "${u}" links to a forbidden shadow-library host or payload/torrent URI`
+        })
+      }
+    }
+  }
+
+  for (const row of parsed.field_token_stock) {
+    const obsId = String(row.obs_id ?? '?')
+    const srcId = typeof row.source_id === 'string' ? row.source_id : ''
+    const bucket = typeof row.access_bucket === 'string' ? row.access_bucket : ''
+    const citationId = typeof row.source_id_citation === 'string' ? row.source_id_citation : ''
+    const loc = `${loaded.field_token_stock.filePath}#${obsId}`
+    if (shadowSourceIds.has(srcId)) {
+      if (bucket !== 'shadow_gray_market') {
+        errors.push({
+          pass: 'policy',
+          table: 'field_token_stock',
+          location: loc,
+          message: `observation for shadow_gray_market source "${srcId}" must use access_bucket "shadow_gray_market", got "${bucket}"`
+        })
+      }
+      if (sourceStorageById.get(citationId) === 'full_markdown_snapshot') {
+        errors.push({
+          pass: 'policy',
+          table: 'field_token_stock',
+          location: loc,
+          message: `shadow_gray_market observation "${obsId}" cannot cite a full_markdown_snapshot source ("${citationId}")`
+        })
+      }
+    }
+  }
+
+  // Pass 4o: Training usage evidence (E1-E4) union model_id FK, tier-consistency, and duplicate-tuple guard
+  const seenUsageTuples = new Map<string, string>()
+  for (const row of parsed.usage_evidence) {
+    const evId = String(row.evidence_id ?? '?')
+    const loc = `${loaded.usage_evidence.filePath}#${evId}`
+    const orgId = typeof row.org_id === 'string' ? row.org_id : ''
+    const modelId = typeof row.model_id === 'string' ? row.model_id : null
+    const sourceId = typeof row.source_id === 'string' ? row.source_id : ''
+    const corpusId = typeof row.corpus_id === 'string' ? row.corpus_id : null
+    const tier = typeof row.evidence_tier === 'string' ? row.evidence_tier : ''
+    const stage = typeof row.training_stage === 'string' ? row.training_stage : ''
+    const shareLow = typeof row.token_share_low_pct === 'number' ? row.token_share_low_pct : null
+    const shareHigh = typeof row.token_share_high_pct === 'number' ? row.token_share_high_pct : null
+    const counterparty = typeof row.counterparty_or_docket === 'string' ? row.counterparty_or_docket : ''
+    const status = typeof row.legal_or_epistemic_status === 'string' ? row.legal_or_epistemic_status : null
+
+    if (modelId !== null && !allModelIds.has(modelId)) {
+      errors.push({
+        pass: 'foreign_key',
+        table: 'usage_evidence',
+        location: loc,
+        message: `Dangling model_id "${modelId}" not found in models or models_tier2`
+      })
+    }
+    if (corpusId !== null && !pkIndex.open_corpora.has(corpusId)) {
+      errors.push({
+        pass: 'foreign_key',
+        table: 'usage_evidence',
+        location: loc,
+        message: `Dangling corpus_id "${corpusId}" not found in open_corpora`
+      })
+    }
+    if (tier === 'E1_DISCLOSED_EXACT' && shareLow === null && shareHigh === null && corpusId === null) {
+      errors.push({
+        pass: 'policy',
+        table: 'usage_evidence',
+        location: loc,
+        message: 'E1_DISCLOSED_EXACT rows require either quantitative token_share_* bounds or a linked corpus_id'
+      })
+    }
+    if (tier === 'E4_EMPIRICAL_FORENSIC' && (status === 'disclosed_open' || status === 'settled_paid')) {
+      errors.push({
+        pass: 'policy',
+        table: 'usage_evidence',
+        location: loc,
+        message: `E4_EMPIRICAL_FORENSIC row cannot declare legal_or_epistemic_status "${status}"`
+      })
+    }
+    const tupleKey = `${orgId}|${modelId ?? '*'}|${sourceId}|${tier}|${stage}|${counterparty.toLowerCase()}`
+    const prevEv = seenUsageTuples.get(tupleKey)
+    if (prevEv !== undefined) {
+      errors.push({
+        pass: 'policy',
+        table: 'usage_evidence',
+        location: loc,
+        message: `duplicate usage_evidence tuple "${tupleKey}" (already present on "${prevEv}")`
+      })
+    } else {
+      seenUsageTuples.set(tupleKey, evId)
+    }
+  }
+
+  // Pass 4p: Policy & copyright litigation ledger (linked_org_ids FK, required docket/posture, duplicate guard)
+  const seenPolicyTuples = new Map<string, string>()
+  for (const row of parsed.policy_social_events) {
+    const evId = String(row.event_id ?? '?')
+    const loc = `${loaded.policy_social_events.filePath}#${evId}`
+    const date = typeof row.date === 'string' ? row.date : ''
+    const category = typeof row.category === 'string' ? row.category : ''
+    const docket = typeof row.docket_or_statute_id === 'string' ? row.docket_or_statute_id : null
+    const posture = typeof row.legal_posture === 'string' ? row.legal_posture : null
+    const linkedOrgs = Array.isArray(row.linked_org_ids) ? row.linked_org_ids : []
+
+    for (const orgId of linkedOrgs) {
+      if (typeof orgId !== 'string' || !pkIndex.orgs.has(orgId)) {
+        errors.push({
+          pass: 'foreign_key',
+          table: 'policy_social_events',
+          location: loc,
+          message: `Dangling linked_org_id "${String(orgId)}" not found in orgs`
+        })
+      }
+    }
+
+    if (category === 'copyright_ruling' && (docket === null || posture === null)) {
+      errors.push({
+        pass: 'policy',
+        table: 'policy_social_events',
+        location: loc,
+        message: 'copyright_ruling events require non-null docket_or_statute_id and legal_posture'
+      })
+    }
+
+    if (docket !== null) {
+      const tupleKey = `${date}|${docket.toLowerCase()}|${posture ?? '*'}`
+      const prevEv = seenPolicyTuples.get(tupleKey)
+      if (prevEv !== undefined) {
+        errors.push({
+          pass: 'policy',
+          table: 'policy_social_events',
+          location: loc,
+          message: `duplicate policy_social_events tuple "${tupleKey}" (already present on "${prevEv}")`
+        })
+      } else {
+        seenPolicyTuples.set(tupleKey, evId)
+      }
+    }
+  }
+
+  // Pass 4r: Ring 1B provenance, digest disk integrity, open_corpora coverage, and court_docket URL specificity
+  const isBareRootCourtUrl = (rawUrl: string): boolean => {
+    try {
+      const parsedUrl = new URL(rawUrl)
+      return parsedUrl.pathname === '/' || parsedUrl.pathname.length === 0
+    } catch {
+      return true
+    }
+  }
+  for (const row of parsed.sources) {
+    const sid = String(row.source_id ?? '?')
+    const loc = `${loaded.sources.filePath}#${sid}`
+    const storageMode = typeof row.storage_mode === 'string' ? row.storage_mode : ''
+    const localPath = typeof row.local_path === 'string' ? row.local_path : null
+    const sha = typeof row.content_sha256 === 'string' ? row.content_sha256 : null
+    const kind = typeof row.source_kind === 'string' ? row.source_kind : ''
+    const url = typeof row.canonical_url === 'string' ? row.canonical_url.trim() : ''
+
+    if (storageMode === 'structured_digest_only' && localPath !== null) {
+      const fullPath = join(rootDir, localPath)
+      if (!existsSync(fullPath)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `structured_digest_only local_path "${localPath}" does not exist on disk`
+        })
+      } else if (readFileSync(fullPath).byteLength < 120) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `structured_digest_only local_path "${localPath}" is unexpectedly small (<120 bytes)`
+        })
+      }
+    }
+
+    if (sha !== null && /^([a-f0-9])\1{63}$/.test(sha)) {
+      errors.push({
+        pass: 'policy',
+        table: 'sources',
+        location: loc,
+        message: `placeholder repeated-character content_sha256 "${sha}" is forbidden`
+      })
+    }
+
+    if (kind === 'court_docket' && isBareRootCourtUrl(url)) {
+      errors.push({
+        pass: 'policy',
+        table: 'sources',
+        location: loc,
+        message: `court_docket canonical_url "${url}" is a bare-root homepage; link a specific docket or judgment URL`
+      })
+    }
+  }
+
+  const corporaWithMixes = new Set<string>()
+  for (const row of parsed.open_corpus_mixes) {
+    if (typeof row.corpus_id === 'string') corporaWithMixes.add(row.corpus_id)
+  }
+  for (const row of parsed.open_corpora) {
+    const cid = String(row.id ?? '?')
+    if (!corporaWithMixes.has(cid)) {
+      errors.push({
+        pass: 'policy',
+        table: 'open_corpora',
+        location: `${loaded.open_corpora.filePath}#${cid}`,
+        message: `open_corpora entry "${cid}" has 0 composition rows in open_corpus_mixes`
       })
     }
   }

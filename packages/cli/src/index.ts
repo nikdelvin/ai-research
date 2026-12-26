@@ -4,9 +4,14 @@ import { join, resolve } from 'node:path'
 import {
   ADAPTER_REGISTRY,
   type CacheMode,
+  EXTRACTION_PRESETS,
+  extractFileToStaging,
   getAdapterById,
+  isExtractionPresetId,
+  type LlmProviderPreference,
   listAdapters,
   mergeStagedRun,
+  resolveLlmProvider,
   runAdapter,
   type SyncAdapter
 } from '@ai-research/pipeline'
@@ -15,26 +20,33 @@ import { buildDatabase } from './db-builder.ts'
 import { buildModelCoverageInventory, writeModelInventoryArtifacts } from './model-inventory.ts'
 import { exportParquet } from './parquet-exporter.ts'
 import { analyzeRing1a } from './ring1a-analysis.ts'
+import { analyzeFields } from './ring1b-field-analysis.ts'
+import { buildRing1bCoverageInventory, writeRing1bInventoryArtifacts } from './ring1b-inventory.ts'
 import { validateDataset } from './validator.ts'
 
 const rootDir = resolve(import.meta.dir, '../../..')
 const dbPath = join(rootDir, 'dist', 'ai-research.sqlite')
 
 const printUsage = (): void => {
-  console.log(`ai-research CLI (Phase 2)
+  console.log(`ai-research CLI (Phase 3)
 
 Usage:
   bun run validate                                              Validate all YAML/JSONL registries, FKs, and governance policies
   bun run sync --list                                           List registered ingestion adapters and .env readiness
   bun run sync <adapter|--all> [--refresh|--offline] [--dry-run] [--run-id <id>]
                                                                 Run ingestion adapter(s) into staging/<run-id>/ with PRISMA log
+  bun run extract --list-presets                                List LLM-assisted staging extraction presets and .env readiness
+  bun run extract --input <file> --preset <id> --source-id <id> [--provider auto|gemini|openrouter] [--model <id>] [--dry-run] [--offline]
+                                                                Run optional Zod-constrained LLM extraction into staging/<run-id>/
   bun run merge <run-id> [--apply] [--no-prisma]                Preview (dry-run) or atomically merge staging/<run-id>/ into data/
   bun run build:db                                              Compile SQLite (FTS5), JSON views, JSON Schemas, and croissant.json
   bun run export:parquet                                        Export populated tables to dist/parquet/*.parquet (pure-TS)
   bun run query "<sql>" [--json]                                Run read-only SQL query against dist/ai-research.sqlite
   bun run search "<fts>" [--limit N]                            Full-text search across all indexed entities
   bun run analyze:ring1a [--json]                               Run reproducible Ring 1A P2.15 statistical validation suite
+  bun run analyze:fields [--json]                               Run reproducible Ring 1B P3.11 28-field token triangulation & OLS suite
   bun run inventory:models [--json] [--write] [--html <path>]   Generate 5-state epistemic 1,199-model coverage inventory & gap audit
+  bun run inventory:ring1b [--json] [--write] [--html <path>]   Generate 5-domain Ring 1B epistemic coverage inventory & HTML explorer
   bun run stats                                                 Print entity counts by ring and artifact health`)
 }
 
@@ -170,6 +182,109 @@ const handleSyncCommand = async (args: readonly string[]): Promise<void> => {
   }
 }
 
+const readFlagValue = (args: readonly string[], flag: string): string | undefined => {
+  const idx = args.indexOf(flag)
+  if (idx === -1) return undefined
+  const val = args[idx + 1]
+  if (!val || val.startsWith('--')) {
+    console.error(`Missing value for ${flag}.`)
+    process.exit(1)
+  }
+  return val
+}
+
+const handleExtractCommand = async (args: readonly string[]): Promise<void> => {
+  if (args.length === 0 || args.includes('--help') || args.includes('-h')) {
+    console.log(`Usage:
+  bun run extract --list-presets
+  bun run extract --input <file> --preset <system_card|sec_footnote|usage_evidence|claim_audit> --source-id <id> [--provider auto|gemini|openrouter] [--model <id>] [--run-id <id>] [--dry-run] [--refresh|--offline]`)
+    return
+  }
+
+  if (args.includes('--list-presets')) {
+    const autoProv = resolveLlmProvider('auto')
+    console.table(
+      Object.values(EXTRACTION_PRESETS).map((p) => ({
+        preset: p.id,
+        paper: p.paperId,
+        tables: p.targetTables.join(', '),
+        ready: autoProv.ok ? `yes (${autoProv.provider})` : 'no',
+        missing_env: autoProv.ok ? '-' : autoProv.missingEnvVars.join(' or '),
+        guards: p.epistemicGuards.join('; ')
+      }))
+    )
+    return
+  }
+
+  const inputPathRaw = readFlagValue(args, '--input')
+  const presetRaw = readFlagValue(args, '--preset')
+  const sourceId = readFlagValue(args, '--source-id')
+  const providerRaw = readFlagValue(args, '--provider') ?? 'auto'
+  const model = readFlagValue(args, '--model')
+  const runId = readFlagValue(args, '--run-id')
+
+  if (!inputPathRaw || !presetRaw || !sourceId) {
+    console.error('Missing required flag(s): --input <file>, --preset <id>, and --source-id <id> are required.')
+    process.exit(1)
+  }
+  if (!isExtractionPresetId(presetRaw)) {
+    console.error(`Unknown extraction preset "${presetRaw}". Available: ${Object.keys(EXTRACTION_PRESETS).join(', ')}`)
+    process.exit(1)
+  }
+  if (providerRaw !== 'auto' && providerRaw !== 'gemini' && providerRaw !== 'openrouter') {
+    console.error(`Invalid --provider "${providerRaw}". Expected: auto, gemini, or openrouter.`)
+    process.exit(1)
+  }
+
+  const refreshFlag = args.includes('--refresh')
+  const offlineFlag = args.includes('--offline')
+  if (refreshFlag && offlineFlag) {
+    console.error('Cannot combine --refresh and --offline in the same extract run.')
+    process.exit(1)
+  }
+  const mode: CacheMode = offlineFlag ? 'offline' : refreshFlag ? 'refresh' : 'cache-first-today'
+  const dryRun = args.includes('--dry-run')
+
+  const resolvedInput = resolve(rootDir, inputPathRaw)
+  if (!existsSync(resolvedInput)) {
+    console.error(`Input file not found: ${resolvedInput}`)
+    process.exit(1)
+  }
+
+  const result = await extractFileToStaging(resolvedInput, {
+    rootDir,
+    preset: presetRaw,
+    sourceId,
+    inputLabel: inputPathRaw,
+    provider: providerRaw as LlmProviderPreference,
+    model,
+    runId,
+    mode,
+    dryRun
+  })
+
+  if (result.status === 'skipped_missing_env') {
+    console.log(`[SKIP] llm-staging (${result.preset}): missing env var(s) ${result.missingEnvVars.join(' or ')}`)
+    return
+  }
+
+  const { manifest } = result.staged
+  console.log(
+    `[${manifest.status.toUpperCase()}] llm-staging:${result.preset} (${result.provider}/${result.model}) -> run "${result.runId}" (${dryRun ? 'dry-run' : manifest.stagingDir})`
+  )
+  console.log(
+    `  Grounding: ${result.audit.totals.extracted} extracted (${result.audit.totals.groundedExact} exact, ${result.audit.totals.groundedNormalized} normalized, ${result.audit.totals.ungroundedNeedsReview} ungrounded) | Clamps: ${result.audit.totals.clampedCount} | Contamination rejected: ${result.audit.totals.rejectedContamination}`
+  )
+  if (!dryRun && result.auditPath) {
+    console.log(`  Review report: ${join(manifest.stagingDir, 'report.md')}`)
+    console.log(`  Grounding audit: ${result.auditPath}`)
+  }
+  if (manifest.status !== 'ready') {
+    console.error('Extraction staging run had schema errors or conflicts. Inspect report.md before merging.')
+    process.exit(1)
+  }
+}
+
 const handleMergeCommand = (args: readonly string[]): void => {
   if (args.length === 0 || args.includes('--help') || args.includes('-h')) {
     console.log(`Usage:
@@ -250,6 +365,11 @@ const main = async (): Promise<void> => {
 
   if (command === 'sync') {
     await handleSyncCommand(args)
+    return
+  }
+
+  if (command === 'extract') {
+    await handleExtractCommand(args)
     return
   }
 
@@ -382,6 +502,27 @@ const main = async (): Promise<void> => {
     return
   }
 
+  if (command === 'analyze:fields') {
+    const jsonFlag = args.includes('--json')
+    const report = analyzeFields(dbPath)
+    if (jsonFlag) {
+      console.log(JSON.stringify(report, null, 2))
+      return
+    }
+    console.log('=== Ring 1B P3.11 28-Field Token Budget & Top-5 Hypothesis Validation ===')
+    const g = report.globalReconciliation
+    console.log(
+      `Global Non-Overlapping Wave 1 (28 fields): ${g.wave1NonOverlapping28FieldsLowT}T / ${g.wave1NonOverlapping28FieldsMidT}T / ${g.wave1NonOverlapping28FieldsHighT}T (Open: ${g.wave1OpenMidT}T = ${g.wave1OpenSharePct}%, Non-Open: ${g.wave1NonOpenMidT}T)`
+    )
+    console.log(
+      `Wave 1 + First-Party Silos (${g.firstPartyPlatformSilosMidT}T): ${g.combinedWave1PlusSilosMidT}T vs. Epoch AI Envelope ${g.epochAiEnvelopeMidT}T (${g.epochAiEnvelopeLowT}T-${g.epochAiEnvelopeHighT}T)`
+    )
+    console.table(report.top5VsNonTop5)
+    console.table(report.partialVarianceDecompositions)
+    console.log('Counter-Evidence Diagnostics:', JSON.stringify(report.counterEvidence, null, 2))
+    return
+  }
+
   if (command === 'inventory:models') {
     const jsonFlag = args.includes('--json')
     const writeFlag = args.includes('--write')
@@ -436,6 +577,60 @@ const main = async (): Promise<void> => {
         provenance_grade: grade,
         models: s.count,
         pct: `${s.pct.toFixed(1)}%`
+      }))
+    )
+    return
+  }
+
+  if (command === 'inventory:ring1b') {
+    const jsonFlag = args.includes('--json')
+    const writeFlag = args.includes('--write')
+    const htmlIdx = args.indexOf('--html')
+    const htmlPath = htmlIdx !== -1 ? args[htmlIdx + 1] : undefined
+    if (htmlIdx !== -1 && (!htmlPath || htmlPath.startsWith('--'))) {
+      console.error('Missing file path after --html.')
+      process.exit(1)
+    }
+
+    if (writeFlag || htmlPath) {
+      const written = writeRing1bInventoryArtifacts(rootDir, {
+        writeDist: writeFlag,
+        writeMarkdown: writeFlag,
+        htmlPath
+      })
+      if (jsonFlag) {
+        console.log(JSON.stringify(written.report, null, 2))
+        return
+      }
+      console.log(
+        `Generated 5-domain Ring 1B epistemic inventory (unfilled_gap: ${written.report.epistemicTotals.unfilled_gap.count} / ${written.report.totalAuditedCells} audited cells):`
+      )
+      if (written.markdownPath) console.log(`  Markdown ledger: ${written.markdownPath}`)
+      if (written.csvPath) console.log(`  CSV table:       ${written.csvPath}`)
+      if (written.jsonPath) console.log(`  JSON summary:    ${written.jsonPath}`)
+      if (written.distHtmlPath) console.log(`  HTML explorer:   ${written.distHtmlPath}`)
+      if (written.extraHtmlPath) console.log(`  Artifact HTML:   ${written.extraHtmlPath}`)
+      return
+    }
+
+    const report = buildRing1bCoverageInventory(rootDir, dbPath)
+    if (jsonFlag) {
+      console.log(JSON.stringify(report, null, 2))
+      return
+    }
+    console.log(
+      `=== Ring 1B 5-Domain Epistemic Coverage Inventory (unfilled_gap: ${report.epistemicTotals.unfilled_gap.count}/${report.totalAuditedCells}) ===`
+    )
+    console.table(
+      report.domains.map((d) => ({
+        domain: d.domain,
+        entities: d.entityCount,
+        cells: d.totalCells,
+        populated: d.counts.populated,
+        not_applicable: d.counts.not_applicable,
+        undisclosed_prop: d.counts.undisclosed_proprietary,
+        unreported: d.counts.unreported,
+        unfilled_gap: d.counts.unfilled_gap
       }))
     )
     return

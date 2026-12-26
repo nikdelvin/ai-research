@@ -2,19 +2,20 @@
 
 **A unified, FAIR-compliant open dataset, reproducible scientific meta-analysis engine, epistemic audit ledger, and interactive observatory tracking artificial intelligence from 2017 Transformers through 2040+ trajectories.**
 
-> **Current Status**: Phase 2 (`Ring 1A`) Complete, Full-Inventory Zero-Gap Milestone Achieved & 11-Round Zero-Flaw Convergence Certified (`24,644` validated canonical records across `30` populated / `54` registered Zod v4 tables; `9,223` deduplicated eval observations across `100` populated / `114` registered benchmarks & `490` evaluated models; `1,199`-model 5-state epistemic audit: **`0 / 17,985` (`0.0%`) `unfilled_gap`**, **`1,199 / 1,199` (`100.0%`)** local `.md` artifacts [`249` verbatim OSI open-cards + `830` grounded analytical digests], **`0 / 1,199`** thin/corrupt/non-English stubs, **`1,196 / 1,199` (`99.7%`)** official lab/paper provenance [`252` Grade `A` + `755` Grade `B` + `189` Grade `C`, `3` audited Grade `D` hubs, `0` Grade `E`/`F`], `22 / 22` exact `0`-diff offline-reproducible adapters, `19`-node hardware/robotics SPOF DAG, `13` structural blockers, Pass `3e` + `4a–4h` scientific-integrity CI, SQLite FTS5 [`9` SQL views / `10` JSON views] + Parquet + Croissant `0.2.0-phase2` green) — Ready for Atomic Phase 3 (`P3.01`)  
+> **Current Status**: Phases 0–3 (`Ring 1A` + `Ring 1B`) Complete & Zero-Gap / Zero-Flaw Convergence Certified (`43,389` validated canonical records across `39` populated / `55` registered Zod v4 tables; `9,223` deduplicated eval observations across `100` populated / `114` registered benchmarks & `490` evaluated models; **Ring 1A** `1,199`-model 5-state audit: **`0 / 17,985` (`0.0%`) `unfilled_gap`**, `1,199/1,199` local `.md`; **Ring 1B** 5-domain audit: **`0 / 1,306` (`0.0%`) `unfilled_gap`**, **`115/115` (`100.0%`)** Phase 3 local `.md` [`13` verbatim OSI/CC open-cards + `102` grounded digests], **`23/23`** open reference corpora [`333` `E1` mixes], **`28/28`** dedicated scientific field dossiers, **`22/22`** Tier-1 usage models [`96` `E1–E4` records across `27` orgs], **`46`** global copyright milestones across `7` jurisdictions, `13` CORE API v3 hubs, `33/33` zero-auth adapters verified at exact `0`-diff offline replay + `1` optional `.env` adapter, Pass `3e` + `4a–4r` scientific-integrity CI, SQLite FTS5 [`22` SQL views / `23` JSON views] + `39` Parquet + Croissant `0.3.0-phase3` green) — Ready for Atomic Phase 4 (`P4.01`)  
 > **Architecture**: Concentric 8-Paper Monograph Program + 10-Lens Living Observatory
 
 ## Project Navigation & Clean-Session Self-Containment
 
 | Document | Purpose |
 | :--- | :--- |
-| **[SPEC.md](./SPEC.md)** | Authoritative 16-section technical & scientific specification (`v1.3.6-spec`: schemas, benchmarks, metrics, 3 data waves, cliometrics, robotics, *Figures Behind*, Paper VIII synthesis, provider dictionary) |
+| **[SPEC.md](./SPEC.md)** | Authoritative 16-section technical & scientific specification (`v1.4.0-spec`: schemas, benchmarks, metrics, 3 data waves, cliometrics, robotics, *Figures Behind*, Paper VIII synthesis, provider dictionary) |
 | **[ROADMAP.md](./ROADMAP.md)** | Atomic 114-step execution ledger (`P0.01`–`P8.14`) isolating each data source, company/country/geopolitical/disaster supply-chain audit, forensic SPV/private-credit/governance/equity audit, robotics/labor replacement audit, documentary psychobiography audit, 6-domain AI Security audit pillar, copyright/China parallel-stack audit, theory validation, statistical model, manuscript, and lens |
 | **[AGENTS.md](./AGENTS.md)** | Clean-session engineering & scientific constitution (boot sequence, 6-stage loop, guardrails, commands, verified upstream technical quirks) |
 | **[STEP_PROMPT_TEMPLATE.md](./STEP_PROMPT_TEMPLATE.md)** | Copy-paste self-contained prompts to run any roadmap step in a fresh context window (`/plan /grill-me`) |
 | **[ATTRIBUTION.md](./ATTRIBUTION.md)** | Upstream datasets, SPDX licenses, metadata-only rule, and EvalEval anti-contamination compliance ledger |
 | **[model-coverage-inventory.md](./content/audits/model-coverage-inventory.md)** | Reproducible 5-state epistemic & coverage audit ledger across all `1,199` deduplicated canonical models (`0 / 17,985` `unfilled_gap`, `100%` local `.md`, `Grades A–F`, specs, evals, 21 ingestion sources) |
+| **[ring1b-coverage-inventory.md](./content/audits/ring1b-coverage-inventory.md)** | Reproducible 5-domain Ring 1B epistemic audit ledger across `115` Phase 3 sources, `37` training sources, `23` open corpora, `28` scientific fields, and `22` Tier-1 usage models (`0 / 1,306` `unfilled_gap`, `100%` local `.md`) |
 
 ## Quickstart (`Bun 1.4+`, Zero API Keys Required)
 
@@ -23,7 +24,10 @@ bun install
 bun run ci                 # typecheck + biome lint + bun test + validate + build:db + export:parquet
 bun run stats              # inspect populated canonical tables
 bun run analyze:ring1a     # reproduce Ring 1A (P2.15) structural-break, OLS, lag & bio-baseline metrics
+bun run analyze:fields     # reproduce Ring 1B (P3.11) 28-field token-budget & RLVR variance decomposition
 bun run inventory:models   # inspect 1,199-model 5-state epistemic provenance & spec/eval matrix (--write for CSV/MD/HTML)
+bun run inventory:ring1b   # inspect 5-domain Ring 1B 5-state epistemic coverage & provenance matrix (--write for CSV/MD/HTML)
+bun run extract --list-presets # optional .env-gated Zod-constrained LLM staging extractor (gracefully skips when unset)
 bun run search "Skydive"   # full-text FTS5 search across all indexed entities
 bun run query "SELECT id, name, rlvr_verifiability_score_1_5 FROM v_field_capability_matrix LIMIT 8"
 ```

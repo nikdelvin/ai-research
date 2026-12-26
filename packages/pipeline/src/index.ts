@@ -1,7 +1,13 @@
 import type { DatasetTableName, PrismaScreeningLog } from '@ai-research/schema'
 import { arcPrizeAdapter } from './adapters/arc-prize.ts'
+import { artificialAnalysisAdapter } from './adapters/artificial-analysis.ts'
 import { arxivAdapter } from './adapters/arxiv.ts'
+import { bibliographicMetaAdapter } from './adapters/bibliographic-meta.ts'
 import { browsergymAdapter } from './adapters/browsergym.ts'
+import { cloudflareRadarAdapter } from './adapters/cloudflare-radar.ts'
+import { commonCrawlAdapter } from './adapters/common-crawl.ts'
+import { coreProvidersAdapter } from './adapters/core-providers.ts'
+import { dataProvenanceAdapter } from './adapters/data-provenance.ts'
 import { epochBenchmarksAdapter } from './adapters/epoch-benchmarks.ts'
 import { epochModelsAdapter } from './adapters/epoch-models.ts'
 import { evalevalEeeAdapter } from './adapters/evaleval-eee.ts'
@@ -14,10 +20,16 @@ import { metrAdapter } from './adapters/metr.ts'
 import { modelCardsAdapter } from './adapters/model-cards.ts'
 import { modelEnrichmentAdapter } from './adapters/model-enrichment.ts'
 import { modelsDevAdapter } from './adapters/models-dev.ts'
+import { openCorporaCardsAdapter } from './adapters/open-corpora-cards.ts'
+import { openAlexAdapter } from './adapters/openalex.ts'
 import { openRouterAdapter } from './adapters/openrouter.ts'
 import { osworldAdapter } from './adapters/osworld.ts'
 import { paperEvalsAdapter } from './adapters/paper-evals.ts'
+import { ring1bCardsAdapter } from './adapters/ring1b-cards.ts'
+import { scolaryAdapter } from './adapters/scolary.ts'
 import { screenspotProAdapter } from './adapters/screenspot-pro.ts'
+import { softwareHeritageAdapter } from './adapters/software-heritage.ts'
+import { stackExchangeAdapter } from './adapters/stack-exchange.ts'
 import { stanfordHelmAdapter } from './adapters/stanford-helm.ts'
 import { swebenchAdapter } from './adapters/swebench.ts'
 import { terminalBenchAdapter } from './adapters/terminal-bench.ts'
@@ -25,7 +37,12 @@ import { AliasResolver } from './alias-resolver.ts'
 import { type CacheMode, HttpCacheClient, type HttpCacheClientOptions, sanitizeSlug } from './http-cache.ts'
 import { PrismaTracker, resolveGitSha } from './prisma.ts'
 import { RateLimiter } from './rate-limiter.ts'
-import { type StagedFileArtifact, type StageRunResult, stageRun } from './staging.ts'
+import {
+  preserveCanonicalSourceEnrichments,
+  type StagedFileArtifact,
+  type StageRunResult,
+  stageRun
+} from './staging.ts'
 
 export interface SyncContext {
   readonly rootDir: string
@@ -119,7 +136,19 @@ export const ADAPTER_REGISTRY: readonly SyncAdapter[] = [
   modelEnrichmentAdapter,
   hfOpenLlmAdapter,
   stanfordHelmAdapter,
-  paperEvalsAdapter
+  paperEvalsAdapter,
+  openAlexAdapter,
+  coreProvidersAdapter,
+  scolaryAdapter,
+  softwareHeritageAdapter,
+  stackExchangeAdapter,
+  commonCrawlAdapter,
+  dataProvenanceAdapter,
+  cloudflareRadarAdapter,
+  openCorporaCardsAdapter,
+  bibliographicMetaAdapter,
+  artificialAnalysisAdapter,
+  ring1bCardsAdapter
 ]
 
 export const getAdapterById = (id: string): SyncAdapter | undefined => ADAPTER_REGISTRY.find((a) => a.id === id)
@@ -211,13 +240,22 @@ export const runAdapter = async (adapter: SyncAdapter, options: RunAdapterOption
     prisma.setSearchQuery(output.searchQueryExact)
   }
 
+  const SOURCE_ENRICHMENT_ADAPTERS = new Set(['ring1b-cards', 'model-cards', 'hf-cards', 'arxiv'])
+  const normalizedTables =
+    output.tables.sources && !SOURCE_ENRICHMENT_ADAPTERS.has(adapter.id)
+      ? {
+          ...output.tables,
+          sources: preserveCanonicalSourceEnrichments(options.rootDir, output.tables.sources)
+        }
+      : output.tables
+
   const finalizedPrisma = prisma.finalize()
   const staged = stageRun({
     rootDir: options.rootDir,
     runId,
     adapterId: adapter.id,
     providerId: adapter.providerId,
-    tables: output.tables,
+    tables: normalizedTables,
     stagedFiles: output.stagedFiles,
     prismaLog: finalizedPrisma.log,
     prismaWarnings: finalizedPrisma.warnings,
@@ -238,8 +276,14 @@ export const runAdapter = async (adapter: SyncAdapter, options: RunAdapterOption
 }
 
 export * from './adapters/arc-prize.ts'
+export * from './adapters/artificial-analysis.ts'
 export * from './adapters/arxiv.ts'
+export * from './adapters/bibliographic-meta.ts'
 export * from './adapters/browsergym.ts'
+export * from './adapters/cloudflare-radar.ts'
+export * from './adapters/common-crawl.ts'
+export * from './adapters/core-providers.ts'
+export * from './adapters/data-provenance.ts'
 export * from './adapters/enrichment-registry.ts'
 export * from './adapters/epoch-benchmarks.ts'
 export * from './adapters/epoch-models.ts'
@@ -254,15 +298,22 @@ export * from './adapters/metr.ts'
 export * from './adapters/model-cards.ts'
 export * from './adapters/model-enrichment.ts'
 export * from './adapters/models-dev.ts'
+export * from './adapters/open-corpora-cards.ts'
+export * from './adapters/openalex.ts'
 export * from './adapters/openrouter.ts'
 export * from './adapters/osworld.ts'
 export * from './adapters/paper-evals.ts'
+export * from './adapters/ring1b-cards.ts'
+export * from './adapters/scolary.ts'
 export * from './adapters/screenspot-pro.ts'
+export * from './adapters/software-heritage.ts'
+export * from './adapters/stack-exchange.ts'
 export * from './adapters/stanford-helm.ts'
 export * from './adapters/swebench.ts'
 export * from './adapters/terminal-bench.ts'
 export * from './alias-resolver.ts'
 export * from './csv.ts'
+export * from './extractors/llm-staging.ts'
 export * from './http-cache.ts'
 export * from './prisma.ts'
 export * from './rate-limiter.ts'

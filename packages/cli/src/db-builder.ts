@@ -46,12 +46,20 @@ const inferColumnSqlType = (rows: readonly ParsedRow[], col: string): 'INTEGER' 
   return 'TEXT'
 }
 
-const collectColumns = (rows: readonly ParsedRow[], primaryKey: string | null): string[] => {
+const collectColumns = (rows: readonly ParsedRow[], primaryKey: string | null, schema?: unknown): string[] => {
   const cols = new Set<string>()
   if (primaryKey !== null) cols.add(primaryKey)
   for (const row of rows) {
     for (const key of Object.keys(row)) {
       cols.add(key)
+    }
+  }
+  if (rows.length === 0 && schema !== null && typeof schema === 'object' && 'shape' in schema) {
+    const shape = (schema as { readonly shape?: Record<string, unknown> }).shape
+    if (shape && typeof shape === 'object') {
+      for (const key of Object.keys(shape)) {
+        cols.add(key)
+      }
     }
   }
   if (cols.size === 0) cols.add('id')
@@ -569,6 +577,519 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
       FROM base
       ORDER BY tier ASC, COALESCE(eci_score, -1) DESC, release_date DESC, model_id ASC
     `
+  },
+  {
+    name: 'v_openalex_field_supply',
+    sql: `
+      CREATE VIEW v_openalex_field_supply AS
+      SELECT
+        a.openalex_field_id,
+        a.field_name,
+        a.domain_name,
+        a.canonical_field_ids,
+        a.works_total,
+        a.works_oa,
+        a.works_closed,
+        a.oa_share_pct,
+        a.works_has_fulltext,
+        a.works_prose_total,
+        a.works_prose_oa,
+        a.works_prose_closed,
+        a.works_prose_permissive,
+        a.works_prose_restricted_oa,
+        a.works_prose_restricted_license,
+        a.works_prose_oa_unspecified,
+        CASE
+          WHEN a.works_prose_total > 0 THEN ROUND(CAST(a.works_prose_permissive AS REAL) * 100.0 / a.works_prose_total, 2)
+          ELSE 0
+        END AS permissive_prose_share_pct,
+        a.works_oa_gold,
+        a.works_oa_diamond,
+        a.works_oa_green,
+        a.works_oa_hybrid,
+        a.works_oa_bronze,
+        p.works_total AS pre_2022_works_total,
+        p.works_oa AS pre_2022_works_oa,
+        p.works_prose_total AS pre_2022_works_prose_total,
+        p.works_prose_permissive AS pre_2022_works_prose_permissive,
+        (a.works_total - COALESCE(p.works_total, 0)) AS post_2022_works_added,
+        CASE
+          WHEN COALESCE(p.works_total, 0) > 0
+          THEN ROUND(CAST(a.works_total - p.works_total AS REAL) * 100.0 / p.works_total, 2)
+          ELSE NULL
+        END AS post_2022_growth_pct,
+        (a.works_prose_total - COALESCE(p.works_prose_total, 0)) AS post_2022_prose_added,
+        y24.works_total AS y2024_works_total,
+        y25.works_total AS y2025_works_total,
+        y26.works_total AS y2026_works_total,
+        ROUND(CAST(a.works_prose_total AS REAL) * 8000.0 / 1000000000.0, 2) AS tokens_mid_all_prose_b,
+        ROUND(CAST(a.works_prose_permissive AS REAL) * 8000.0 / 1000000000.0, 2) AS tokens_mid_permissive_b,
+        ROUND(CAST(a.works_prose_closed AS REAL) * 8000.0 / 1000000000.0, 2) AS tokens_mid_closed_b
+      FROM openalex_field_stats a
+      LEFT JOIN openalex_field_stats p
+        ON p.openalex_field_id = a.openalex_field_id AND p.period_kind = 'pre_2022_cleanroom'
+      LEFT JOIN openalex_field_stats y24
+        ON y24.openalex_field_id = a.openalex_field_id AND y24.period_kind = 'annual' AND y24.publication_year = 2024
+      LEFT JOIN openalex_field_stats y25
+        ON y25.openalex_field_id = a.openalex_field_id AND y25.period_kind = 'annual' AND y25.publication_year = 2025
+      LEFT JOIN openalex_field_stats y26
+        ON y26.openalex_field_id = a.openalex_field_id AND y26.period_kind = 'annual' AND y26.publication_year = 2026
+      WHERE a.period_kind = 'all_time'
+      ORDER BY a.works_total DESC
+    `
+  },
+  {
+    name: 'v_core_provider_concentration',
+    sql: `
+      CREATE VIEW v_core_provider_concentration AS
+      SELECT
+        COALESCE(country_iso2, 'UNKNOWN') AS country_iso2,
+        COUNT(*) AS total_providers,
+        SUM(CASE WHEN category = 'global_or_subject_hub' THEN 1 ELSE 0 END) AS global_or_subject_hubs,
+        SUM(CASE WHEN category = 'institutional_repository' THEN 1 ELSE 0 END) AS institutional_repositories,
+        SUM(CASE WHEN category = 'journal_or_ojs_portal' THEN 1 ELSE 0 END) AS journal_or_ojs_portals,
+        SUM(CASE WHEN category = 'other_provider' OR category IS NULL THEN 1 ELSE 0 END) AS other_providers,
+        SUM(CASE WHEN ror_id IS NOT NULL THEN 1 ELSE 0 END) AS ror_linked_count,
+        ROUND(CAST(SUM(CASE WHEN ror_id IS NOT NULL THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*), 2) AS ror_coverage_pct,
+        SUM(CASE WHEN opendoar_id IS NOT NULL THEN 1 ELSE 0 END) AS opendoar_linked_count,
+        SUM(CASE WHEN latitude IS NOT NULL AND longitude IS NOT NULL THEN 1 ELSE 0 END) AS valid_geo_count,
+        SUM(CASE WHEN metadata_count IS NOT NULL THEN 1 ELSE 0 END) AS stats_enriched_count,
+        COALESCE(SUM(metadata_count), 0) AS enriched_metadata_sum,
+        COALESCE(SUM(fulltext_count), 0) AS enriched_fulltext_sum
+      FROM core_data_providers
+      GROUP BY COALESCE(country_iso2, 'UNKNOWN')
+      ORDER BY total_providers DESC, country_iso2 ASC
+    `
+  },
+  {
+    name: 'v_scolary_tools_summary',
+    sql: `
+      CREATE VIEW v_scolary_tools_summary AS
+      SELECT
+        COALESCE(category, 'Uncategorized') AS category,
+        COALESCE(institution_name, 'General') AS field_of_science,
+        COUNT(*) AS tool_count,
+        SUM(CASE WHEN is_free = 1 THEN 1 ELSE 0 END) AS free_count,
+        ROUND(CAST(SUM(CASE WHEN is_free = 1 THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*), 2) AS free_pct,
+        SUM(CASE WHEN is_open_source = 1 THEN 1 ELSE 0 END) AS open_source_count,
+        ROUND(CAST(SUM(CASE WHEN is_open_source = 1 THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*), 2) AS open_source_pct
+      FROM scolary_tools
+      GROUP BY COALESCE(category, 'Uncategorized'), COALESCE(institution_name, 'General')
+      ORDER BY tool_count DESC, category ASC, field_of_science ASC
+    `
+  },
+  {
+    name: 'v_human_qa_collapse',
+    sql: `
+      CREATE VIEW v_human_qa_collapse AS
+      SELECT
+        period,
+        COALESCE(segment, 'global') AS segment,
+        MAX(CASE WHEN metric_name = 'human_qa_questions_count' THEN value END) AS questions_count,
+        MAX(CASE WHEN metric_name = 'human_qa_answers_count' THEN value END) AS answers_count,
+        MAX(CASE WHEN metric_name = 'human_qa_influx_index' THEN value END) AS influx_index_2022_100,
+        MAX(CASE WHEN metric_name = 'public_code_repos_created' THEN value END) AS github_new_public_repos
+      FROM sociology_indicators
+      WHERE metric_name IN (
+        'human_qa_questions_count',
+        'human_qa_answers_count',
+        'human_qa_influx_index',
+        'public_code_repos_created'
+      )
+      GROUP BY period, COALESCE(segment, 'global')
+      ORDER BY segment ASC, period ASC
+    `
+  },
+  {
+    name: 'v_common_crawl_attrition',
+    sql: `
+      CREATE VIEW v_common_crawl_attrition AS
+      WITH cleanroom_ref AS (
+        SELECT
+          MAX(cumul_pages) AS cleanroom_pages,
+          MAX(cumul_digests) AS cleanroom_digests,
+          MAX(cumul_urls) AS cleanroom_urls
+        FROM common_crawl_stats
+        WHERE is_pre_2022_cleanroom = 1
+      )
+      SELECT
+        c.crawl_id,
+        c.crawl_date,
+        c.crawl_end_date,
+        c.is_pre_2022_cleanroom,
+        c.pages,
+        c.unique_urls,
+        c.unique_digests,
+        c.new_urls,
+        c.cumul_pages,
+        c.cumul_urls,
+        c.cumul_digests,
+        c.domains,
+        c.hosts,
+        c.tlds,
+        c.fetch_total,
+        c.fetch_success_pct,
+        c.fetch_denied_pct,
+        c.fetch_failed_pct,
+        c.fetch_skipped_pct,
+        c.bytes_downloaded,
+        c.eng_share_pct,
+        c.zho_share_pct,
+        c.rus_share_pct,
+        c.deu_share_pct,
+        c.jpn_share_pct,
+        c.spa_share_pct,
+        c.fra_share_pct,
+        c.languages_detected_count,
+        CASE
+          WHEN c.is_pre_2022_cleanroom = 0 AND r.cleanroom_digests IS NOT NULL AND c.cumul_digests > 0
+          THEN ROUND(CAST(c.cumul_digests - r.cleanroom_digests AS REAL) * 100.0 / c.cumul_digests, 2)
+          ELSE 0.0
+        END AS post_2022_digest_share_pct
+      FROM common_crawl_stats c
+      CROSS JOIN cleanroom_ref r
+      ORDER BY c.crawl_date ASC, c.crawl_id ASC
+    `
+  },
+  {
+    name: 'v_dpi_consent_attrition',
+    sql: `
+      CREATE VIEW v_dpi_consent_attrition AS
+      SELECT
+        period,
+        COALESCE(segment, 'global') AS segment,
+        metric_name,
+        value,
+        unit,
+        source_id
+      FROM sociology_indicators
+      WHERE metric_name IN (
+        'robots_txt_restricted_pct',
+        'tos_restricted_pct',
+        'cc_fetch_denied_pct',
+        'cc_fetch_skipped_pct',
+        'dpi_dataset_license_share_pct'
+      )
+      ORDER BY metric_name ASC, segment ASC, period ASC
+    `
+  },
+  {
+    name: 'v_bot_internet_telemetry',
+    sql: `
+      CREATE VIEW v_bot_internet_telemetry AS
+      SELECT
+        period,
+        COALESCE(segment, 'global') AS segment,
+        metric_name,
+        value,
+        unit,
+        source_id
+      FROM sociology_indicators
+      WHERE metric_name IN (
+        'bot_traffic_share_pct',
+        'bad_bot_traffic_share_pct',
+        'ai_crawler_share_pct',
+        'traffic_yoy_growth_pct',
+        'web_protocol_adoption_pct',
+        'c2pa_conformant_products_count'
+      )
+      ORDER BY metric_name ASC, segment ASC, period ASC
+    `
+  },
+  {
+    name: 'v_open_corpus_waterfall',
+    sql: `
+      CREATE VIEW v_open_corpus_waterfall AS
+      SELECT
+        m.corpus_id,
+        c.name AS corpus_name,
+        c.org_id,
+        m.version,
+        m.release_date,
+        m.dedup_state,
+        COUNT(*) AS component_count,
+        ROUND(SUM(m.tokens_billions), 3) AS total_tokens_billions,
+        ROUND(SUM(m.share_pct), 2) AS share_sum_pct,
+        ROUND(SUM(COALESCE(m.raw_size_gb, 0)), 2) AS total_raw_size_gb,
+        ROUND(SUM(COALESCE(m.doc_count_millions, 0)), 3) AS total_docs_millions,
+        ROUND(MIN(m.epoch_multiplier), 2) AS min_epoch_multiplier,
+        ROUND(MAX(m.epoch_multiplier), 2) AS max_epoch_multiplier,
+        ROUND(
+          CASE
+            WHEN SUM(m.tokens_billions) > 0
+            THEN SUM(m.tokens_billions * m.epoch_multiplier) / SUM(m.tokens_billions)
+            ELSE AVG(m.epoch_multiplier)
+          END,
+          2
+        ) AS weighted_avg_epoch,
+        ROUND(MIN(m.retention_pct), 2) AS min_retention_pct,
+        ROUND(MAX(m.retention_pct), 2) AS max_retention_pct,
+        ROUND(SUM(CASE WHEN s.source_class = 'web_crawl_forums' THEN m.share_pct ELSE 0 END), 2) AS web_crawl_share_pct,
+        ROUND(SUM(CASE WHEN s.source_class = 'open_scholarly' THEN m.share_pct ELSE 0 END), 2) AS academic_share_pct,
+        ROUND(SUM(CASE WHEN s.source_class = 'code_security' THEN m.share_pct ELSE 0 END), 2) AS code_share_pct,
+        ROUND(SUM(CASE WHEN s.source_class = 'books_catalogs_shadow' THEN m.share_pct ELSE 0 END), 2) AS books_share_pct,
+        ROUND(SUM(CASE WHEN s.source_class = 'patents_legal_finance' THEN m.share_pct ELSE 0 END), 2) AS legal_patent_share_pct,
+        ROUND(SUM(CASE WHEN s.source_class = 'synthetic_rlvr' THEN m.share_pct ELSE 0 END), 2) AS synthetic_share_pct,
+        MAX(m.tokenizer_basis) AS tokenizer_basis
+      FROM open_corpus_mixes m
+      JOIN open_corpora c ON c.id = m.corpus_id
+      JOIN training_sources s ON s.id = m.component_source_id
+      GROUP BY m.corpus_id, c.name, c.org_id, m.version, m.release_date, m.dedup_state
+      ORDER BY m.release_date ASC, m.corpus_id ASC, m.version ASC, m.dedup_state ASC
+    `
+  },
+  {
+    name: 'v_book_supply_ceilings',
+    sql: `
+      CREATE VIEW v_book_supply_ceilings AS
+      WITH worldcat_ref AS (
+        SELECT MAX(tokens_mid) AS global_unique_book_tokens_mid
+        FROM field_token_stock
+        WHERE source_id = 'src/oclc-worldcat'
+          AND dedup_state = 'exact_dedup'
+          AND obs_id LIKE '%global-unique%'
+      )
+      SELECT
+        f.obs_id,
+        f.source_id,
+        s.name AS source_name,
+        f.field_id,
+        f.access_bucket,
+        f.dedup_state,
+        f.observed_at,
+        f.doc_count,
+        f.avg_tokens_per_doc_prior,
+        ROUND(CAST(f.tokens_low AS REAL) / 1000000000000.0, 4) AS tokens_low_trillions,
+        ROUND(CAST(f.tokens_mid AS REAL) / 1000000000000.0, 4) AS tokens_mid_trillions,
+        ROUND(CAST(f.tokens_high AS REAL) / 1000000000000.0, 4) AS tokens_high_trillions,
+        CASE
+          WHEN r.global_unique_book_tokens_mid IS NOT NULL AND r.global_unique_book_tokens_mid > 0
+          THEN ROUND(CAST(f.tokens_mid AS REAL) * 100.0 / r.global_unique_book_tokens_mid, 2)
+          ELSE NULL
+        END AS share_of_global_unique_books_pct,
+        f.estimation_method,
+        f.confidence,
+        f.source_id_citation
+      FROM field_token_stock f
+      JOIN training_sources s ON s.id = f.source_id
+      CROSS JOIN worldcat_ref r
+      WHERE s.source_class = 'books_catalogs_shadow'
+         OR f.obs_id LIKE 'fts-google-books-%'
+      ORDER BY f.tokens_mid DESC, f.obs_id ASC
+    `
+  },
+  {
+    name: 'v_training_usage_ledger',
+    sql: `
+      CREATE VIEW v_training_usage_ledger AS
+      SELECT
+        u.evidence_id,
+        u.org_id,
+        o.name AS org_name,
+        u.model_id,
+        u.source_id,
+        ts.name AS training_source_name,
+        ts.data_wave,
+        ts.source_class,
+        ts.legal_access_tier,
+        u.corpus_id,
+        u.evidence_tier,
+        u.training_stage,
+        u.token_share_low_pct,
+        u.token_share_high_pct,
+        u.counterparty_or_docket,
+        u.deal_or_settlement_usd_m,
+        u.legal_or_epistemic_status,
+        u.claim_date,
+        u.source_id_citation,
+        ps.title AS citation_title,
+        ps.canonical_url AS citation_url,
+        u.verification_notes
+      FROM usage_evidence u
+      JOIN orgs o ON o.id = u.org_id
+      JOIN training_sources ts ON ts.id = u.source_id
+      JOIN sources ps ON ps.source_id = u.source_id_citation
+      ORDER BY u.evidence_tier ASC, u.claim_date DESC, u.org_id ASC, u.evidence_id ASC
+    `
+  },
+  {
+    name: 'v_copyright_litigation_timeline',
+    sql: `
+      CREATE VIEW v_copyright_litigation_timeline AS
+      SELECT
+        p.event_id,
+        p.date,
+        p.country_iso2,
+        p.jurisdiction,
+        p.category,
+        p.impact_direction,
+        p.docket_or_statute_id,
+        p.legal_posture,
+        p.content_modality,
+        p.linked_org_ids,
+        p.monetary_impact_usd_m,
+        p.summary,
+        p.source_id,
+        ps.title AS source_title,
+        ps.canonical_url AS source_url
+      FROM policy_social_events p
+      JOIN sources ps ON ps.source_id = p.source_id
+      WHERE p.category = 'copyright_ruling'
+         OR (p.content_modality IS NOT NULL AND p.content_modality != 'infrastructure_non_ip')
+      ORDER BY p.date ASC, p.country_iso2 ASC, p.event_id ASC
+    `
+  },
+  {
+    name: 'v_field_token_budgets',
+    sql: `
+      CREATE VIEW v_field_token_budgets AS
+      WITH canonical_wave1 AS (
+        SELECT
+          field_id,
+          source_id,
+          access_bucket,
+          tokens_low,
+          tokens_mid,
+          tokens_high
+        FROM field_token_stock
+        WHERE (source_id = 'src/openalex' AND dedup_state = 'raw')
+           OR source_id IN (
+             'src/software-heritage',
+             'src/stack-exchange',
+             'src/bio-sequence-banks',
+             'src/cve-ctf-security',
+             'src/uspto-epo-patents',
+             'src/courtlistener-eurlex',
+             'src/sec-edgar-filings'
+           )
+           OR obs_id IN (
+             'fts-common-crawl-general-multidisciplinary-quality-filtered-2026-12-01',
+             'fts-worldcat-global-unique-books-exact-dedup-2026-12-25'
+           )
+      ),
+      w1_agg AS (
+        SELECT
+          field_id,
+          SUM(CASE WHEN access_bucket IN ('open_permissive', 'open_access_restricted') THEN tokens_low ELSE 0 END) AS wave1_open_low,
+          SUM(CASE WHEN access_bucket IN ('open_permissive', 'open_access_restricted') THEN tokens_mid ELSE 0 END) AS wave1_open_mid,
+          SUM(CASE WHEN access_bucket IN ('open_permissive', 'open_access_restricted') THEN tokens_high ELSE 0 END) AS wave1_open_high,
+          SUM(CASE WHEN access_bucket NOT IN ('open_permissive', 'open_access_restricted') THEN tokens_low ELSE 0 END) AS wave1_nonopen_low,
+          SUM(CASE WHEN access_bucket NOT IN ('open_permissive', 'open_access_restricted') THEN tokens_mid ELSE 0 END) AS wave1_nonopen_mid,
+          SUM(CASE WHEN access_bucket NOT IN ('open_permissive', 'open_access_restricted') THEN tokens_high ELSE 0 END) AS wave1_nonopen_high,
+          SUM(tokens_low) AS wave1_total_low,
+          SUM(tokens_mid) AS wave1_total_mid,
+          SUM(tokens_high) AS wave1_total_high,
+          SUM(CASE WHEN source_id = 'src/openalex' THEN tokens_mid ELSE 0 END) AS openalex_prose_mid,
+          SUM(CASE WHEN source_id = 'src/openalex' AND access_bucket IN ('open_permissive', 'open_access_restricted') THEN tokens_mid ELSE 0 END) AS openalex_open_mid
+        FROM canonical_wave1
+        GROUP BY field_id
+      ),
+      w23_agg AS (
+        SELECT
+          field_id,
+          SUM(CASE WHEN source_id = 'src/rlvr-formal-rollouts' THEN tokens_mid ELSE 0 END) AS wave2_rlvr_mid,
+          SUM(CASE WHEN source_id IN ('src/wave3-desktop-computer-use', 'src/wave3-ide-coding-traces') THEN tokens_mid ELSE 0 END) AS wave3_telemetry_mid
+        FROM field_token_stock
+        GROUP BY field_id
+      ),
+      bench_eval_agg AS (
+        SELECT
+          f.id AS field_id,
+          COUNT(DISTINCT b.id) AS linked_benchmarks,
+          COUNT(DISTINCT CASE WHEN b.saturation_status IN ('saturated', 'approaching_ceiling') THEN b.id END) AS saturated_benchmarks,
+          COUNT(DISTINCT CASE WHEN b.saturation_status = 'active' THEN b.id END) AS active_benchmarks,
+          COUNT(e.obs_id) AS eval_rows,
+          ROUND(MAX(CASE WHEN b.scale_max > b.scale_min THEN (e.score - b.scale_min) * 100.0 / (b.scale_max - b.scale_min) END), 2) AS frontier_max_norm_pct,
+          ROUND(MAX(CASE WHEN b.saturation_status = 'active' AND b.scale_max > b.scale_min THEN (e.score - b.scale_min) * 100.0 / (b.scale_max - b.scale_min) END), 2) AS active_frontier_max_norm_pct,
+          ROUND(MAX(CASE WHEN e.observed_at < '2024-09-12' AND b.scale_max > b.scale_min THEN (e.score - b.scale_min) * 100.0 / (b.scale_max - b.scale_min) END), 2) AS pre_o1_max_norm_pct,
+          ROUND(MAX(CASE WHEN e.observed_at >= '2024-09-12' AND b.scale_max > b.scale_min THEN (e.score - b.scale_min) * 100.0 / (b.scale_max - b.scale_min) END), 2) AS post_o1_max_norm_pct
+        FROM fields f
+        LEFT JOIN benchmarks b ON instr(b.field_ids, '"' || f.id || '"') > 0
+        LEFT JOIN evals e ON e.benchmark_id = b.id
+        GROUP BY f.id
+      )
+      SELECT
+        f.id AS field_id,
+        f.name AS field_name,
+        f.parent_group,
+        f.openalex_field_id,
+        f.formalization_score_1_5,
+        f.rlvr_verifiability_score_1_5,
+        f.wet_lab_physical_dependency_1_5,
+        (f.formalization_score_1_5 + f.rlvr_verifiability_score_1_5 - f.wet_lab_physical_dependency_1_5) AS dcri_score,
+        CASE WHEN f.id IN (
+          'field/software-engineering',
+          'field/mathematics',
+          'field/cybersecurity',
+          'field/physics-astronomy',
+          'field/biochemistry-molecular-biology'
+        ) THEN 1 ELSE 0 END AS is_hypothesized_top5,
+        COALESCE(w1.wave1_open_low, 0) AS wave1_open_low,
+        COALESCE(w1.wave1_open_mid, 0) AS wave1_open_mid,
+        COALESCE(w1.wave1_open_high, 0) AS wave1_open_high,
+        COALESCE(w1.wave1_nonopen_low, 0) AS wave1_nonopen_low,
+        COALESCE(w1.wave1_nonopen_mid, 0) AS wave1_nonopen_mid,
+        COALESCE(w1.wave1_nonopen_high, 0) AS wave1_nonopen_high,
+        COALESCE(w1.wave1_total_low, 0) AS wave1_total_low,
+        COALESCE(w1.wave1_total_mid, 0) AS wave1_total_mid,
+        COALESCE(w1.wave1_total_high, 0) AS wave1_total_high,
+        COALESCE(w1.openalex_prose_mid, 0) AS openalex_prose_mid,
+        CASE
+          WHEN COALESCE(w1.wave1_total_mid, 0) > 0
+          THEN ROUND(CAST(COALESCE(w1.wave1_open_mid, 0) AS REAL) * 100.0 / w1.wave1_total_mid, 2)
+          ELSE NULL
+        END AS wave1_open_share_pct,
+        CASE
+          WHEN COALESCE(w1.openalex_prose_mid, 0) > 0
+          THEN ROUND(CAST(COALESCE(w1.openalex_open_mid, 0) AS REAL) * 100.0 / w1.openalex_prose_mid, 2)
+          ELSE NULL
+        END AS openalex_oa_share_pct,
+        COALESCE(w23.wave2_rlvr_mid, 0) AS wave2_rlvr_mid,
+        COALESCE(w23.wave3_telemetry_mid, 0) AS wave3_telemetry_mid,
+        COALESCE(be.linked_benchmarks, 0) AS linked_benchmarks,
+        COALESCE(be.saturated_benchmarks, 0) AS saturated_benchmarks,
+        COALESCE(be.active_benchmarks, 0) AS active_benchmarks,
+        COALESCE(be.eval_rows, 0) AS eval_rows,
+        be.frontier_max_norm_pct,
+        be.active_frontier_max_norm_pct,
+        be.pre_o1_max_norm_pct,
+        be.post_o1_max_norm_pct
+      FROM fields f
+      LEFT JOIN w1_agg w1 ON w1.field_id = f.id
+      LEFT JOIN w23_agg w23 ON w23.field_id = f.id
+      LEFT JOIN bench_eval_agg be ON be.field_id = f.id
+      ORDER BY is_hypothesized_top5 DESC, dcri_score DESC, wave1_total_mid DESC, f.id ASC
+    `
+  },
+  {
+    name: 'v_slopification_indicators',
+    sql: `
+      CREATE VIEW v_slopification_indicators AS
+      SELECT
+        s.record_id,
+        s.country_iso2,
+        s.period,
+        s.segment,
+        s.metric_name,
+        s.value,
+        s.unit,
+        s.source_id,
+        ps.title AS source_title,
+        ps.canonical_url AS source_url
+      FROM sociology_indicators s
+      JOIN sources ps ON ps.source_id = s.source_id
+      WHERE s.metric_name IN (
+        'synthetic_web_content_pct',
+        'search_referral_ctr_pct',
+        'bot_traffic_share_pct',
+        'bad_bot_traffic_share_pct',
+        'cc_fetch_denied_pct',
+        'cc_fetch_skipped_pct',
+        'human_qa_influx_index',
+        'c2pa_conformant_products_count'
+      )
+      ORDER BY s.metric_name ASC, s.segment ASC, s.period ASC
+    `
   }
 ]
 
@@ -613,7 +1134,7 @@ export const buildDatabase = (rootDir: string, distDir = join(rootDir, 'dist')):
 
     for (const spec of DATASET_MANIFEST) {
       const rows = report.parsed[spec.table]
-      const cols = collectColumns(rows, spec.primaryKey)
+      const cols = collectColumns(rows, spec.primaryKey, spec.schema)
       const colDefs = cols.map((col) => {
         const sqlType = inferColumnSqlType(rows, col)
         const pk = spec.primaryKey === col ? ' PRIMARY KEY' : ''

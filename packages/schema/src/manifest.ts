@@ -26,7 +26,9 @@ import {
   TrainingComputeRecordSchema
 } from './core.ts'
 import {
+  CommonCrawlCrawlStatSchema,
   FieldTokenStockObservationSchema,
+  OpenAlexFieldStatSchema,
   OpenCorpusMixSchema,
   OpenCorpusSchema,
   ScientificFieldSchema,
@@ -89,6 +91,7 @@ export type DatasetTableName =
   | 'core_data_providers'
   | 'scolary_tools'
   | 'openalex_field_stats'
+  | 'common_crawl_stats'
   | 'historical_bubbles'
   | 'data_centers'
   | 'chip_supply'
@@ -419,7 +422,8 @@ export const DATASET_MANIFEST: readonly DatasetEntrySpec[] = [
     format: 'jsonl',
     primaryKey: 'record_id',
     schema: SubProviderRecordSchema,
-    fks: []
+    fks: [],
+    searchFields: { title: 'name', body: ['category', 'institution_name', 'description'] }
   },
   {
     table: 'openalex_field_stats',
@@ -427,8 +431,22 @@ export const DATASET_MANIFEST: readonly DatasetEntrySpec[] = [
     filePath: 'data/corpora/directories/openalex-field-stats.jsonl',
     format: 'jsonl',
     primaryKey: 'record_id',
-    schema: SubProviderRecordSchema,
-    fks: []
+    schema: OpenAlexFieldStatSchema,
+    fks: [
+      { field: 'canonical_field_ids', targetTable: 'fields', isArray: true },
+      { field: 'source_id', targetTable: 'sources' }
+    ],
+    searchFields: { title: 'field_name', body: ['domain_name', 'openalex_field_id', 'period_kind'] }
+  },
+  {
+    table: 'common_crawl_stats',
+    ring: '1B',
+    filePath: 'data/corpora/directories/common-crawl-stats.jsonl',
+    format: 'jsonl',
+    primaryKey: 'record_id',
+    schema: CommonCrawlCrawlStatSchema,
+    fks: [{ field: 'source_id', targetTable: 'sources' }],
+    searchFields: { title: 'crawl_id', body: ['crawl_date'] }
   },
   // Ring 2 — Infrastructure, Capital Markets & Cliometrics
   {
@@ -845,7 +863,7 @@ export const buildCroissantMetadata = (files: readonly CroissantFileEntry[]) => 
   name: 'ai-research',
   description:
     'Unified FAIR open dataset, meta-analysis engine, and observatory tracking AI capabilities, training corpora, infrastructure, macro-history, and trajectories (2017-2040+).',
-  version: '0.2.0-phase2',
+  version: '0.3.0-phase3',
   license: 'https://creativecommons.org/licenses/by/4.0/',
   url: 'https://github.com/nikdelvin/ai-research',
   datePublished: new Date().toISOString().slice(0, 10),

@@ -6,8 +6,8 @@ authors:
   - family-names: Delvin
     given-names: Nik
 repository-code: "https://github.com/nikdelvin/ai-research"
-version: "0.1.0-phase1"
-date-released: "2026-12-24"
+version: "0.3.0-phase3"
+date-released: "2026-12-26"
 license:
   - MIT
   - CC-BY-4.0

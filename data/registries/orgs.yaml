@@ -853,3 +853,30 @@
   founded_year: 1990
   official_urls:
     - "https://www.apollo.com"
+
+- id: bigscience
+  name: "BigScience Research Workshop"
+  org_type: open_collective
+  country_iso2: FR
+  sec_cik: null
+  founded_year: 2021
+  official_urls:
+    - "https://bigscience.huggingface.co"
+
+- id: llm360
+  name: "LLM360 (Petuum / MBZUAI)"
+  org_type: open_collective
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2023
+  official_urls:
+    - "https://www.llm360.ai"
+
+- id: pleias
+  name: "Pleias"
+  org_type: open_collective
+  country_iso2: FR
+  sec_cik: null
+  founded_year: 2024
+  official_urls:
+    - "https://pleias.fr"

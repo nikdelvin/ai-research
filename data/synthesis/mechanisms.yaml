@@ -61,10 +61,14 @@
     capture, which shifts the binding bottleneck from raw pretraining tokens to enterprise trust, insurability,
     and unsolved indirect prompt-injection vulnerabilities.
   quantified_elasticity_or_threshold: >-
-    Pre-2022 low-background web stock fixed while bot/synthetic web share exceeds 50% and agentic ASR remains non-zero
+    Pre-2022 clean-room web fixed at 223.2B CC digests (31.2% crawled post-2022; CCBot yield -14.3pp; SO -99.3%;
+    HTML bots 59.8%; Pew CTR 15%->8%; non-stationary Model Graying 170x worse MSE at t=20 than fresh telemetry), yet
+    100% of regulated enterprise tiers enforce No-Train/ZDR/HIPAA/MDM while WorkArena L3 sits at 11.5% (mean 1.7%,
+    9.2x-9.6x p^n step multiplier) and MCP adoption sits at 0.80%
   linked_blocker_ids:
     - blk/static-data-exhaustion
     - blk/wave3-privacy-telemetry
+    - blk/compounding-step-decay
     - blk/adversarial-agentic-security
     - blk/liability-insurability-trust
   favors_regime_ids:
@@ -73,11 +77,21 @@
   opposes_regime_ids:
     - regime-a-fast-rsi
   counter_mechanism_notes: >-
-    Verifiable RLVR synthetic environments (formal proofs, compilers, physics/CAD simulators) could supply
-    non-collapsing training signal in digital and simulated physical domains without requiring invasive user telemetry.
+    Three engineering bypasses mitigate the consumer-only privacy wall and raw GUI p^n decay: (1) synthetic Docker
+    enterprise sandboxes + paid specialist contractor farms bypassing GDPR/HIPAA; (2) typed MCP/API tool-layer
+    compression (50 clicks -> 5 API calls lifting p=0.98 reliability 2.48x from 36.4% to 90.4%); and (3) verifiable
+    k-step checkpointing (lifting p=0.95 from 7.7% to 89.0% on reversible steps) — alongside RLVR in formal domains.
   empirical_status: partially_observed
   source_ids:
-    - src-epoch-benchmark-data-2026-12-24
+    - src-common-crawl-statistics-2026
+    - src-cloudflare-radar-yir-2026
+    - src-stack-exchange-qa-collapse-2026
+    - src-arxiv-2404-07972
+    - src-wave3-openai-operator-privacy-controls-2025-2026
+    - src-wave3-anthropic-zdr-efs-privacy-2025-2026
+    - src-wave3-google-mariner-gemini-computer-use-2025-2026
+    - src-wave3-microsoft-recall-copilot-mdm-2025-2026
+    - src-wave3-cursor-privacy-mode-soc2-2025-2026
 
 - id: mech-dual-front-displacement-fiscal-contraction
   name: Dual-Front Cognitive and Physical Automation vs. Household Demand and Labor-Tax Base
