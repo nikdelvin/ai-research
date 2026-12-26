@@ -410,16 +410,16 @@
   caveats: "Single CC-BY-4.0 ZIP joined across timelines_by_chip.csv (flow), cumulative_timelines.csv (stock + legacy carry-forwards), and chip_types.csv (China-market flag & fallback TDP); excludes stale cumulative_timelines_by_designer.csv (-4.125M H100e Nvidia lag). Normalizes AMD Instinct MI*, H100/H200, and Rubin (R200); converts Airtable 0-sentinels on unpriced ASICs (Trainium1/3, Siyuan 590, Ascend 950PR) and missing TDPs (TPU v8i, Ascend 950PR) strictly to null while keeping Trainium1 300 W unofficial TDP. Complete 6-vendor overlap spans 2024-Q1..2026-Q2; trailing 2026-Q3/Q4 rows are flagged is_incomplete_quarter. FP8 peak H100e basis."
 
 - id: sec-edgar-xbrl
-  name: "SEC EDGAR XBRL Company Facts API"
+  name: "SEC EDGAR XBRL Company Facts & Archives API"
   tier: A3
   ring: "2"
   auth_mode: none
-  format: "JSON API"
+  format: "JSON API / HTML"
   license_spdx: "Public-Domain"
   endpoint_or_url: "https://data.sec.gov/api/xbrl/"
-  canonical_targets: ["corporate_financials"]
+  canonical_targets: ["corporate_financials", "sources"]
   refresh_cadence: quarterly
-  caveats: "Zero API key; requires compliant User-Agent header and <=10 req/s rate limit."
+  caveats: "Zero API key; requires descriptive User-Agent header in App/Version (email) format (sec.gov Akamai WAF rejects (+https://...) URLs with 403) and <=10 req/s. Two-layer provenance pairs companyfacts/submissions JSON with HTML-verified SEC Archives footnotes (ASC 280 concentration, server useful lives, uncommenced leases/VIEs, NVIDIA Data Center revenue, TSMC FY2025 20-F gap where companyfacts emitted 1 DEI fact). Filters Amazon 364d TTM facts inside 10-Qs and Oracle 2199-12-31 sentinels; handles Oracle LongTermNotesAndLoans tag switch and de-cumulates 6M/9M YTD cash flows into standalone quarters."
 
 - id: lbnl-queued-up
   name: "Lawrence Berkeley National Lab — Queued Up Interconnection Data"

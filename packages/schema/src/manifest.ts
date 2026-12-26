@@ -514,7 +514,11 @@ export const DATASET_MANIFEST: readonly DatasetEntrySpec[] = [
     fks: [
       { field: 'org_id', targetTable: 'orgs' },
       { field: 'source_id', targetTable: 'sources' }
-    ]
+    ],
+    searchFields: {
+      title: 'fiscal_period',
+      body: ['org_id', 'filing_type', 'ai_revenue_scope_note', 'footnote_audit_notes']
+    }
   },
   {
     table: 'equity_valuations',

@@ -2010,6 +2010,196 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     }
   }
 
+  // Pass 4w: Corporate financials accounting, duration, CIK, FX, off-BS decomposition, and ASC 280 invariants
+  const orgCikById = new Map<string, string | null>()
+  for (const org of parsed.orgs) {
+    if (typeof org.id === 'string') {
+      orgCikById.set(org.id, typeof org.sec_cik === 'string' ? org.sec_cik : null)
+    }
+  }
+  const seenCorporatePeriod = new Map<string, string>()
+  for (let i = 0; i < parsed.corporate_financials.length; i += 1) {
+    const row = parsed.corporate_financials[i]
+    if (!row) continue
+    const snapshotId = String(row.snapshot_id ?? i)
+    const loc = `${loaded.corporate_financials.filePath}#${snapshotId}`
+    const orgId = typeof row.org_id === 'string' ? row.org_id : ''
+    const secCik = typeof row.sec_cik === 'string' ? row.sec_cik : null
+    const fiscalPeriod = typeof row.fiscal_period === 'string' ? row.fiscal_period : ''
+    const filingType = typeof row.filing_type === 'string' ? row.filing_type : ''
+    const periodKind = typeof row.period_kind === 'string' ? row.period_kind : null
+    const startDate = typeof row.period_start_date === 'string' ? row.period_start_date : null
+    const endDate = typeof row.period_end_date === 'string' ? row.period_end_date : null
+    const filingDate = typeof row.filing_date === 'string' ? row.filing_date : null
+    const currency = typeof row.reporting_currency === 'string' ? row.reporting_currency : 'USD'
+    const fxRate = typeof row.fx_rate_to_usd === 'number' ? row.fx_rate_to_usd : null
+    const capex = typeof row.capex_usd_b === 'number' ? row.capex_usd_b : null
+    const ocf = typeof row.operating_cash_flow_usd_b === 'number' ? row.operating_cash_flow_usd_b : null
+    const fcf = typeof row.free_cash_flow_usd_b === 'number' ? row.free_cash_flow_usd_b : null
+    const offBs =
+      typeof row.off_balance_sheet_leases_spv_usd_b === 'number' ? row.off_balance_sheet_leases_spv_usd_b : null
+    const uncommenced =
+      typeof row.uncommenced_lease_commitments_usd_b === 'number' ? row.uncommenced_lease_commitments_usd_b : null
+    const vieRvg =
+      typeof row.unconsolidated_vie_rvg_exposure_usd_b === 'number' ? row.unconsolidated_vie_rvg_exposure_usd_b : null
+    const totalRev = typeof row.total_revenue_usd_b === 'number' ? row.total_revenue_usd_b : null
+    const aiRev = typeof row.ai_attributed_revenue_usd_b === 'number' ? row.ai_attributed_revenue_usd_b : null
+    const topCount = typeof row.top_customers_count_disclosed === 'number' ? row.top_customers_count_disclosed : null
+    const topShare =
+      typeof row.top_customers_revenue_share_pct === 'number' ? row.top_customers_revenue_share_pct : null
+
+    const periodKey = `${orgId}|${fiscalPeriod}|${filingType}`
+    const prevSnapshot = seenCorporatePeriod.get(periodKey)
+    if (prevSnapshot !== undefined) {
+      errors.push({
+        pass: 'policy',
+        table: 'corporate_financials',
+        location: loc,
+        message: `duplicate corporate_financials tuple (org_id="${orgId}", fiscal_period="${fiscalPeriod}", filing_type="${filingType}") already emitted by "${prevSnapshot}"`
+      })
+    } else {
+      seenCorporatePeriod.set(periodKey, snapshotId)
+    }
+
+    if (secCik !== null && orgCikById.has(orgId) && orgCikById.get(orgId) !== secCik) {
+      errors.push({
+        pass: 'policy',
+        table: 'corporate_financials',
+        location: loc,
+        message: `sec_cik "${secCik}" does not match orgs.yaml sec_cik "${orgCikById.get(orgId) ?? 'null'}" for "${orgId}"`
+      })
+    }
+
+    const isAnnualFiling = filingType === '10-K' || filingType === '20-F'
+    const isQuarterlyFiling = filingType === '10-Q' || filingType === '6-K'
+    if (isAnnualFiling && periodKind !== null && periodKind !== 'annual') {
+      errors.push({
+        pass: 'policy',
+        table: 'corporate_financials',
+        location: loc,
+        message: `filing_type "${filingType}" requires period_kind="annual"; got "${periodKind}"`
+      })
+    } else if (isAnnualFiling && periodKind === null) {
+      errors.push({
+        pass: 'policy',
+        table: 'corporate_financials',
+        location: loc,
+        message: `filing_type "${filingType}" requires non-null period_kind="annual"`
+      })
+    }
+    if (isQuarterlyFiling && periodKind !== 'quarterly') {
+      errors.push({
+        pass: 'policy',
+        table: 'corporate_financials',
+        location: loc,
+        message: `filing_type "${filingType}" requires period_kind="quarterly"; got "${periodKind ?? 'null'}"`
+      })
+    }
+
+    if (startDate !== null && endDate !== null) {
+      const days = diffDaysIso(endDate, startDate)
+      if (isAnnualFiling && (days < 340 || days > 380)) {
+        errors.push({
+          pass: 'policy',
+          table: 'corporate_financials',
+          location: loc,
+          message: `annual filing "${filingType}" period duration ${days}d outside [340, 380]d (${startDate}..${endDate})`
+        })
+      }
+      if (isQuarterlyFiling && (days < 75 || days > 105)) {
+        errors.push({
+          pass: 'policy',
+          table: 'corporate_financials',
+          location: loc,
+          message: `quarterly filing "${filingType}" period duration ${days}d outside [75, 105]d (${startDate}..${endDate}) — possible YTD/TTM leak`
+        })
+      }
+    }
+
+    if (endDate !== null && filingDate !== null && endDate > filingDate) {
+      errors.push({
+        pass: 'policy',
+        table: 'corporate_financials',
+        location: loc,
+        message: `period_end_date (${endDate}) exceeds filing_date (${filingDate})`
+      })
+    }
+    if (endDate !== null && endDate > '2030-12-31') {
+      errors.push({
+        pass: 'policy',
+        table: 'corporate_financials',
+        location: loc,
+        message: `period_end_date (${endDate}) exceeds 2030-12-31 sentinel guard (possible maturity-bucket leak)`
+      })
+    }
+
+    if (fcf !== null && ocf !== null && capex !== null && Math.abs(fcf - (ocf - capex)) > 0.05) {
+      errors.push({
+        pass: 'policy',
+        table: 'corporate_financials',
+        location: loc,
+        message: `FCF (${fcf}) != OCF (${ocf}) - CapEx (${capex}) beyond ±0.05B tolerance`
+      })
+    }
+
+    if (currency === 'USD' && fxRate !== null && Math.abs(fxRate - 1) > 1e-6) {
+      errors.push({
+        pass: 'policy',
+        table: 'corporate_financials',
+        location: loc,
+        message: `USD row must have fx_rate_to_usd=null or 1; got ${fxRate}`
+      })
+    }
+    if ((currency === 'EUR' || currency === 'TWD') && (fxRate === null || fxRate <= 0)) {
+      errors.push({
+        pass: 'policy',
+        table: 'corporate_financials',
+        location: loc,
+        message: `non-USD currency "${currency}" requires positive fx_rate_to_usd; got ${String(fxRate)}`
+      })
+    }
+
+    if (offBs !== null && (uncommenced !== null || vieRvg !== null)) {
+      const expected = (uncommenced ?? 0) + (vieRvg ?? 0)
+      if (Math.abs(offBs - expected) > 0.05) {
+        errors.push({
+          pass: 'policy',
+          table: 'corporate_financials',
+          location: loc,
+          message: `off_balance_sheet_leases_spv_usd_b (${offBs}) != uncommenced (${uncommenced ?? 0}) + vie_rvg (${vieRvg ?? 0}) beyond ±0.05B tolerance`
+        })
+      }
+    }
+
+    if (topCount !== null && topCount > 0) {
+      const minExpectedShare = topCount * 10 - 0.5
+      if (topShare === null || topShare < minExpectedShare || topShare > 100) {
+        errors.push({
+          pass: 'policy',
+          table: 'corporate_financials',
+          location: loc,
+          message: `ASC 280 violation: top_customers_count_disclosed=${topCount} requires top_customers_revenue_share_pct in [${minExpectedShare}, 100]; got ${String(topShare)}`
+        })
+      }
+    } else if (topCount === 0 && topShare !== null && topShare !== 0) {
+      errors.push({
+        pass: 'policy',
+        table: 'corporate_financials',
+        location: loc,
+        message: `ASC 280 violation: top_customers_count_disclosed=0 requires top_customers_revenue_share_pct null or 0; got ${topShare}`
+      })
+    }
+
+    if (aiRev !== null && totalRev !== null && aiRev > totalRev * 1.001) {
+      errors.push({
+        pass: 'policy',
+        table: 'corporate_financials',
+        location: loc,
+        message: `ai_attributed_revenue_usd_b (${aiRev}) exceeds total_revenue_usd_b (${totalRev})`
+      })
+    }
+  }
+
   const totalRows = Object.values(counts).reduce((acc, n) => acc + n, 0)
 
   return {

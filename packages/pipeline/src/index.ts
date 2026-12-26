@@ -30,6 +30,7 @@ import { paperEvalsAdapter } from './adapters/paper-evals.ts'
 import { ring1bCardsAdapter } from './adapters/ring1b-cards.ts'
 import { scolaryAdapter } from './adapters/scolary.ts'
 import { screenspotProAdapter } from './adapters/screenspot-pro.ts'
+import { secEdgarAdapter } from './adapters/sec-edgar.ts'
 import { softwareHeritageAdapter } from './adapters/software-heritage.ts'
 import { stackExchangeAdapter } from './adapters/stack-exchange.ts'
 import { stanfordHelmAdapter } from './adapters/stanford-helm.ts'
@@ -152,7 +153,8 @@ export const ADAPTER_REGISTRY: readonly SyncAdapter[] = [
   artificialAnalysisAdapter,
   ring1bCardsAdapter,
   epochDatacentersAdapter,
-  epochChipsalesAdapter
+  epochChipsalesAdapter,
+  secEdgarAdapter
 ]
 
 export const getAdapterById = (id: string): SyncAdapter | undefined => ADAPTER_REGISTRY.find((a) => a.id === id)
@@ -312,6 +314,7 @@ export * from './adapters/paper-evals.ts'
 export * from './adapters/ring1b-cards.ts'
 export * from './adapters/scolary.ts'
 export * from './adapters/screenspot-pro.ts'
+export * from './adapters/sec-edgar.ts'
 export * from './adapters/software-heritage.ts'
 export * from './adapters/stack-exchange.ts'
 export * from './adapters/stanford-helm.ts'

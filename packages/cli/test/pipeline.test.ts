@@ -128,7 +128,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(existsSync(dbResult.dbPath)).toBe(true)
       expect(existsSync(dbResult.croissantPath)).toBe(true)
       expect(dbResult.ftsIndexedRows).toBeGreaterThanOrEqual(200)
-      expect(dbResult.viewsWritten.length).toBe(29)
+      expect(dbResult.viewsWritten.length).toBe(30)
       expect(existsSync(join(tmpDist, 'views', 'v_geopolitical_export_controls.json'))).toBe(true)
       expect(existsSync(join(tmpDist, 'views', 'v_supply_chain_disasters.json'))).toBe(true)
       expect(existsSync(join(tmpDist, 'views', 'v_spof_blast_radius.json'))).toBe(true)
@@ -2325,6 +2325,170 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
             e.table === 'blockers' &&
             e.location.includes('blk/p4v-unsourced-chokepoint') &&
             e.message.includes('require at least 1 primary source_ids citation')
+        )
+      ).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  })
+
+  test('Pass 4w enforces corporate_financials uniqueness, CIK, duration, FCF, FX, off-BS sum, ASC 280 & AI rev bounds', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-pass4w-'))
+    try {
+      copyRepoToTmp(tmp)
+      writeFileSync(
+        join(tmp, 'data', 'macro', 'corporate-financials.jsonl'),
+        `${[
+          JSON.stringify({
+            snapshot_id: 'cf-p4w-dup-1',
+            org_id: 'nvidia',
+            sec_cik: '0001045810',
+            fiscal_period: 'FY2026',
+            filing_type: '10-K',
+            period_kind: 'annual',
+            period_start_date: '2025-01-27',
+            period_end_date: '2026-01-25',
+            filing_date: '2026-02-25',
+            reporting_currency: 'USD',
+            fx_rate_to_usd: 1,
+            total_revenue_usd_b: 215.9,
+            ai_attributed_revenue_usd_b: 193.7,
+            operating_cash_flow_usd_b: 100.0,
+            capex_usd_b: 5.0,
+            free_cash_flow_usd_b: 95.0,
+            off_balance_sheet_leases_spv_usd_b: 12.0,
+            uncommenced_lease_commitments_usd_b: 10.0,
+            unconsolidated_vie_rvg_exposure_usd_b: 2.0,
+            top_customers_count_disclosed: 4,
+            top_customers_revenue_share_pct: 53.0,
+            source_id: 'src-nvidia-10k-fy2026'
+          }),
+          JSON.stringify({
+            snapshot_id: 'cf-p4w-dup-2',
+            org_id: 'nvidia',
+            sec_cik: '0000000001',
+            fiscal_period: 'FY2026',
+            filing_type: '10-K',
+            period_kind: 'annual',
+            period_start_date: '2025-01-27',
+            period_end_date: '2026-01-25',
+            filing_date: '2026-02-25',
+            reporting_currency: 'USD',
+            total_revenue_usd_b: 100.0,
+            ai_attributed_revenue_usd_b: 120.0,
+            source_id: 'src-nvidia-10k-fy2026'
+          }),
+          JSON.stringify({
+            snapshot_id: 'cf-p4w-bad-ttm-and-math',
+            org_id: 'amazon',
+            sec_cik: '0001018724',
+            fiscal_period: 'Q3-FY2026',
+            filing_type: '10-Q',
+            period_kind: 'quarterly',
+            period_start_date: '2025-10-01',
+            period_end_date: '2026-09-30',
+            filing_date: '2026-10-30',
+            reporting_currency: 'EUR',
+            fx_rate_to_usd: null,
+            operating_cash_flow_usd_b: 168.3,
+            capex_usd_b: 215.2,
+            free_cash_flow_usd_b: 10.0,
+            off_balance_sheet_leases_spv_usd_b: 50.0,
+            uncommenced_lease_commitments_usd_b: 30.0,
+            unconsolidated_vie_rvg_exposure_usd_b: 5.0,
+            top_customers_count_disclosed: 4,
+            top_customers_revenue_share_pct: 25.0,
+            source_id: 'src-nvidia-10k-fy2026'
+          }),
+          JSON.stringify({
+            snapshot_id: 'cf-p4w-bad-2199',
+            org_id: 'oracle',
+            sec_cik: '0001341439',
+            fiscal_period: 'FY2199',
+            filing_type: '10-K',
+            period_kind: 'annual',
+            period_start_date: '2199-01-01',
+            period_end_date: '2199-12-31',
+            filing_date: '2199-12-31',
+            reporting_currency: 'USD',
+            source_id: 'src-nvidia-10k-fy2026'
+          })
+        ].join('\n')}\n`
+      )
+
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(rep.errors.some((e) => e.location.includes('cf-p4w-dup-1'))).toBe(false)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.table === 'corporate_financials' &&
+            e.location.includes('cf-p4w-dup-2') &&
+            e.message.includes('duplicate corporate_financials tuple')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.table === 'corporate_financials' &&
+            e.location.includes('cf-p4w-dup-2') &&
+            e.message.includes('sec_cik "0000000001" does not match')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.table === 'corporate_financials' &&
+            e.location.includes('cf-p4w-dup-2') &&
+            e.message.includes('ai_attributed_revenue_usd_b (120) exceeds total_revenue_usd_b (100)')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.table === 'corporate_financials' &&
+            e.location.includes('cf-p4w-bad-ttm-and-math') &&
+            e.message.includes('outside [75, 105]d')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.table === 'corporate_financials' &&
+            e.location.includes('cf-p4w-bad-ttm-and-math') &&
+            e.message.includes('requires positive fx_rate_to_usd')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.table === 'corporate_financials' &&
+            e.location.includes('cf-p4w-bad-ttm-and-math') &&
+            e.message.includes('FCF (10) != OCF (168.3) - CapEx (215.2)')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.table === 'corporate_financials' &&
+            e.location.includes('cf-p4w-bad-ttm-and-math') &&
+            e.message.includes('off_balance_sheet_leases_spv_usd_b (50)')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.table === 'corporate_financials' &&
+            e.location.includes('cf-p4w-bad-ttm-and-math') &&
+            e.message.includes('ASC 280 violation')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.table === 'corporate_financials' &&
+            e.location.includes('cf-p4w-bad-2199') &&
+            e.message.includes('2030-12-31 sentinel guard')
         )
       ).toBe(true)
     } finally {

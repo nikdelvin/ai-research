@@ -84,7 +84,7 @@ export const CorporateFinancialSnapshotSchema = z.object({
     .nullable()
     .default(null),
   fiscal_period: z.string().min(4),
-  filing_type: z.enum(['10-K', '10-Q', 'private_disclosed']),
+  filing_type: z.enum(['10-K', '10-Q', '20-F', '6-K', 'private_disclosed']),
   capex_usd_b: z.number().nonnegative().nullable().default(null),
   total_debt_usd_b: z.number().nonnegative().nullable().default(null),
   off_balance_sheet_leases_spv_usd_b: z.number().nonnegative().nullable().default(null),
@@ -97,7 +97,27 @@ export const CorporateFinancialSnapshotSchema = z.object({
   top_customers_count_disclosed: z.number().int().nonnegative().nullable().default(null),
   top_customers_revenue_share_pct: z.number().min(0).max(100).nullable().default(null),
   custom_asic_substitution_share_pct: z.number().min(0).max(100).nullable().default(null),
-  source_id: SlugIdSchema
+  source_id: SlugIdSchema,
+  period_kind: z.enum(['annual', 'quarterly']).nullable().default(null),
+  period_start_date: IsoDateSchema.nullable().default(null),
+  period_end_date: IsoDateSchema.nullable().default(null),
+  filing_date: IsoDateSchema.nullable().default(null),
+  sec_accession_number: z
+    .string()
+    .regex(/^\d{10}-\d{2}-\d{6}$/)
+    .nullable()
+    .default(null),
+  reporting_currency: z.enum(['USD', 'EUR', 'TWD']).default('USD'),
+  fx_rate_to_usd: z.number().positive().nullable().default(null),
+  operating_cash_flow_usd_b: z.number().nullable().default(null),
+  operating_lease_liability_usd_b: z.number().nonnegative().nullable().default(null),
+  finance_lease_liability_usd_b: z.number().nonnegative().nullable().default(null),
+  uncommenced_lease_commitments_usd_b: z.number().nonnegative().nullable().default(null),
+  unconsolidated_vie_rvg_exposure_usd_b: z.number().nonnegative().nullable().default(null),
+  stock_based_compensation_usd_b: z.number().nonnegative().nullable().default(null),
+  share_repurchases_usd_b: z.number().nonnegative().nullable().default(null),
+  ai_revenue_scope_note: z.string().min(1).nullable().default(null),
+  footnote_audit_notes: z.string().min(1).nullable().default(null)
 })
 
 export const PolicySocialEventSchema = z.object({

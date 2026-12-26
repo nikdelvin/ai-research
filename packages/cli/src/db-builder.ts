@@ -1375,6 +1375,70 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
       LEFT JOIN dis_agg di ON di.node_id = sc.id
       ORDER BY transitive_descendant_count DESC, sc.estimated_global_halt_months_if_failed DESC, sc.id ASC
     `
+  },
+  {
+    name: 'v_corporate_financials_panel',
+    sql: `
+      CREATE VIEW v_corporate_financials_panel AS
+      SELECT
+        cf.snapshot_id,
+        cf.org_id,
+        o.name AS org_name,
+        o.country_iso2 AS org_country_iso2,
+        cf.sec_cik,
+        cf.fiscal_period,
+        cf.filing_type,
+        cf.period_kind,
+        cf.period_start_date,
+        cf.period_end_date,
+        cf.filing_date,
+        cf.sec_accession_number,
+        cf.reporting_currency,
+        cf.fx_rate_to_usd,
+        cf.total_revenue_usd_b,
+        cf.ai_attributed_revenue_usd_b,
+        cf.ai_revenue_scope_note,
+        cf.capex_usd_b,
+        cf.operating_cash_flow_usd_b,
+        cf.free_cash_flow_usd_b,
+        cf.depreciation_amortization_usd_b,
+        cf.gpu_useful_life_years_accounting,
+        cf.total_debt_usd_b,
+        cf.operating_lease_liability_usd_b,
+        cf.finance_lease_liability_usd_b,
+        cf.uncommenced_lease_commitments_usd_b,
+        cf.unconsolidated_vie_rvg_exposure_usd_b,
+        cf.off_balance_sheet_leases_spv_usd_b,
+        cf.stock_based_compensation_usd_b,
+        cf.share_repurchases_usd_b,
+        cf.vendor_financing_exposure_usd_b,
+        cf.top_customers_count_disclosed,
+        cf.top_customers_revenue_share_pct,
+        cf.custom_asic_substitution_share_pct,
+        ROUND(cf.capex_usd_b * 100.0 / NULLIF(cf.total_revenue_usd_b, 0), 2) AS capex_to_revenue_pct,
+        ROUND(cf.capex_usd_b * 100.0 / NULLIF(cf.operating_cash_flow_usd_b, 0), 2) AS capex_to_ocf_pct,
+        ROUND(cf.free_cash_flow_usd_b * 100.0 / NULLIF(cf.total_revenue_usd_b, 0), 2) AS fcf_margin_pct,
+        ROUND(cf.depreciation_amortization_usd_b * 100.0 / NULLIF(cf.capex_usd_b, 0), 2) AS da_to_capex_pct,
+        ROUND(cf.stock_based_compensation_usd_b * 100.0 / NULLIF(cf.operating_cash_flow_usd_b, 0), 2) AS sbc_to_ocf_pct,
+        ROUND(
+          COALESCE(cf.total_debt_usd_b, 0) +
+          COALESCE(cf.operating_lease_liability_usd_b, 0) +
+          COALESCE(cf.finance_lease_liability_usd_b, 0),
+          3
+        ) AS on_bs_debt_plus_leases_usd_b,
+        ROUND(
+          COALESCE(cf.total_debt_usd_b, 0) +
+          COALESCE(cf.operating_lease_liability_usd_b, 0) +
+          COALESCE(cf.finance_lease_liability_usd_b, 0) +
+          COALESCE(cf.off_balance_sheet_leases_spv_usd_b, 0),
+          3
+        ) AS all_in_commitments_usd_b,
+        cf.footnote_audit_notes,
+        cf.source_id
+      FROM corporate_financials cf
+      JOIN orgs o ON o.id = cf.org_id
+      ORDER BY cf.org_id ASC, cf.period_end_date ASC, cf.filing_type ASC
+    `
   }
 ]
 

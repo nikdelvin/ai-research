@@ -1400,6 +1400,80 @@ describe('@ai-research/schema governance and policy invariants', () => {
     expect(badHazardLevel.success).toBe(false)
   })
 
+  test('CorporateFinancialSnapshotSchema supports FPI 20-F/6-K and additive P4.12 fields', () => {
+    const legacy = CorporateFinancialSnapshotSchema.safeParse({
+      snapshot_id: 'cf-legacy-msft-fy2024',
+      org_id: 'microsoft',
+      sec_cik: '0000789019',
+      fiscal_period: 'FY2024',
+      filing_type: '10-K',
+      source_id: 'src-msft-10k-fy2024'
+    })
+    const fpi = CorporateFinancialSnapshotSchema.safeParse({
+      snapshot_id: 'cf-sec-tsmc-fy2025-20-f',
+      org_id: 'tsmc',
+      sec_cik: '0001046179',
+      fiscal_period: 'FY2025',
+      filing_type: '20-F',
+      period_kind: 'annual',
+      period_start_date: '2025-01-01',
+      period_end_date: '2025-12-31',
+      filing_date: '2026-04-16',
+      sec_accession_number: '0001628280-26-025362',
+      reporting_currency: 'TWD',
+      fx_rate_to_usd: 31.37,
+      total_revenue_usd_b: 121.423,
+      capex_usd_b: 40.561,
+      operating_cash_flow_usd_b: 72.521,
+      free_cash_flow_usd_b: 31.96,
+      operating_lease_liability_usd_b: 1.2,
+      finance_lease_liability_usd_b: 0.05,
+      uncommenced_lease_commitments_usd_b: 0,
+      unconsolidated_vie_rvg_exposure_usd_b: 0,
+      off_balance_sheet_leases_spv_usd_b: 0,
+      stock_based_compensation_usd_b: 0,
+      share_repurchases_usd_b: 0,
+      ai_revenue_scope_note: null,
+      footnote_audit_notes: 'Audited FY2025 Form 20-F IFRS facts translated at Fed H.10 NT$31.37/USD.',
+      source_id: 'src-tsmc-20f-fy2025'
+    })
+    const badLease = CorporateFinancialSnapshotSchema.safeParse({
+      snapshot_id: 'cf-bad-lease',
+      org_id: 'microsoft',
+      fiscal_period: 'FY2025',
+      filing_type: '10-K',
+      operating_lease_liability_usd_b: -1,
+      source_id: 'src-msft-10k'
+    })
+    const badAcc = CorporateFinancialSnapshotSchema.safeParse({
+      snapshot_id: 'cf-bad-acc',
+      org_id: 'microsoft',
+      fiscal_period: 'FY2025',
+      filing_type: '10-K',
+      sec_accession_number: '00007890192500001',
+      source_id: 'src-msft-10k'
+    })
+    const badFx = CorporateFinancialSnapshotSchema.safeParse({
+      snapshot_id: 'cf-bad-fx',
+      org_id: 'asml',
+      fiscal_period: 'FY2025',
+      filing_type: '20-F',
+      reporting_currency: 'EUR',
+      fx_rate_to_usd: 0,
+      source_id: 'src-asml-20f-fy2025'
+    })
+    expect(legacy.success).toBe(true)
+    if (legacy.success) {
+      expect(legacy.data.reporting_currency).toBe('USD')
+      expect(legacy.data.period_kind).toBeNull()
+      expect(legacy.data.operating_cash_flow_usd_b).toBeNull()
+    }
+    expect(fpi.success).toBe(true)
+    expect(badLease.success).toBe(false)
+    expect(badAcc.success).toBe(false)
+    expect(badFx.success).toBe(false)
+  })
+
   test('emitJsonSchemas generates valid JSON Schema for every registered dataset table', () => {
     const tmp = mkdtempSync(join(tmpdir(), 'ai-research-schemas-'))
     try {
