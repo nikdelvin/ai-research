@@ -1929,6 +1929,156 @@ describe('@ai-research/schema governance and policy invariants', () => {
     expect(badSecondary.success).toBe(false)
   })
 
+  test('P4.17 PolicySocialEvent and StructuredFinancingDeal support antitrust rulings, reverse-acquihires, and insider liquidity with defaults', () => {
+    const antitrustEvent = PolicySocialEventSchema.safeParse({
+      event_id: 'pse-us-ftc-doj-test',
+      date: '2026-12-17',
+      country_iso2: 'US',
+      jurisdiction: 'United States (FTC / DOJ)',
+      category: 'antitrust_merger_ruling',
+      impact_direction: 'constraining',
+      docket_or_statute_id: 'FTC-DOJ-Reverse-Acquihire-Policy-2026',
+      legal_posture: 'agency_inquiry_or_clearance',
+      content_modality: 'infrastructure_non_ip',
+      linked_org_ids: ['nvidia', 'groq'],
+      summary: 'FTC and DOJ declare license-and-hire deals reportable asset acquisitions under HSR 7A.',
+      source_id: 'src-nvidia-10k-fy2026'
+    })
+    const legacyDeal = StructuredFinancingDealSchema.safeParse({
+      deal_id: 'deal-p417-legacy',
+      deal_name: 'Legacy Deal Defaults',
+      deal_type: 'off_balance_sheet_spv',
+      sponsor_org_id: 'meta-ai',
+      counterparty_orgs: ['Blue Owl'],
+      announced_date: '2025-10-21',
+      principal_or_commitment_usd_b: 27,
+      gaap_accounting_mechanism: ['ASC_810_VIE_non_consolidation'],
+      economic_risk_holder_notes: 'Legacy row omitting P4.17 fields must retain defaults.',
+      source_id: 'src-meta-ai-10k-fy2025'
+    })
+    const revAcq = StructuredFinancingDealSchema.safeParse({
+      deal_id: 'deal-p417-rev-acq',
+      deal_name: 'NVIDIA Groq License and Hire',
+      deal_type: 'reverse_acquihire_license_hire',
+      sponsor_org_id: 'nvidia',
+      counterparty_orgs: ['Groq, Inc.'],
+      counterparty_org_ids: ['groq'],
+      announced_date: '2025-12-24',
+      as_of_date: '2026-01-25',
+      principal_or_commitment_usd_b: 17,
+      gaap_accounting_mechanism: ['ASC_805_goodwill_workforce_acquihire', 'HSR_7A_non_exclusive_license_carveout'],
+      include_in_net_off_bs_sum: false,
+      governance_workaround_type: 'ip_license_plus_hire',
+      goodwill_recognized_usd_b: 14.4,
+      hsr_notified_flag: 'no_unreported',
+      regulatory_review_status: 'policy_statement_tightened',
+      economic_risk_holder_notes: 'Non-exclusive license plus workforce hire recording ASC 805 goodwill.',
+      source_id: 'src-nvidia-10k-fy2026'
+    })
+    const secLiq = StructuredFinancingDealSchema.safeParse({
+      deal_id: 'deal-p417-f4',
+      deal_name: 'Executive Rule 10b5-1 Sales',
+      deal_type: 'secondary_tender_or_insider_liquidity',
+      sponsor_org_id: 'nvidia',
+      counterparty_orgs: ['Jensen Huang'],
+      counterparty_org_ids: ['nvidia'],
+      announced_date: '2024-06-14',
+      as_of_date: '2026-12-26',
+      principal_or_commitment_usd_b: 1.5,
+      gaap_accounting_mechanism: [
+        'ASC_321_non_voting_minority_stake',
+        'ASC_718_sbc_tender_liquidity',
+        'SEC_rule_10b5_1_insider_disposition'
+      ],
+      include_in_net_off_bs_sum: false,
+      governance_workaround_type: 'form4_10b5_1_executive_sale',
+      insider_retention_pct: 96.5,
+      economic_risk_holder_notes: 'Scheduled Rule 10b5-1 dispositions paired with DEF 14A retention.',
+      source_id: 'src-nvidia-10k-fy2026'
+    })
+    const badWorkaround = StructuredFinancingDealSchema.safeParse({
+      deal_id: 'deal-p417-bad-wa',
+      deal_name: 'Bad Workaround',
+      deal_type: 'reverse_acquihire_license_hire',
+      sponsor_org_id: 'nvidia',
+      counterparty_orgs: ['Groq'],
+      announced_date: '2025-12-24',
+      principal_or_commitment_usd_b: 17,
+      gaap_accounting_mechanism: ['ASC_805_goodwill_workforce_acquihire'],
+      governance_workaround_type: 'secret_handshake',
+      economic_risk_holder_notes: 'Invalid governance_workaround_type must fail.',
+      source_id: 'src-nvidia-10k-fy2026'
+    })
+    const badGoodwill = StructuredFinancingDealSchema.safeParse({
+      deal_id: 'deal-p417-bad-gw',
+      deal_name: 'Bad Goodwill',
+      deal_type: 'reverse_acquihire_license_hire',
+      sponsor_org_id: 'nvidia',
+      counterparty_orgs: ['Groq'],
+      announced_date: '2025-12-24',
+      principal_or_commitment_usd_b: 17,
+      gaap_accounting_mechanism: ['ASC_805_goodwill_workforce_acquihire'],
+      goodwill_recognized_usd_b: -1,
+      economic_risk_holder_notes: 'Negative goodwill must fail.',
+      source_id: 'src-nvidia-10k-fy2026'
+    })
+    const badRetention = StructuredFinancingDealSchema.safeParse({
+      deal_id: 'deal-p417-bad-ret',
+      deal_name: 'Bad Retention',
+      deal_type: 'secondary_tender_or_insider_liquidity',
+      sponsor_org_id: 'nvidia',
+      counterparty_orgs: ['Exec'],
+      announced_date: '2024-06-14',
+      principal_or_commitment_usd_b: 1,
+      gaap_accounting_mechanism: ['SEC_rule_10b5_1_insider_disposition'],
+      insider_retention_pct: 105,
+      economic_risk_holder_notes: 'Retention > 100% must fail.',
+      source_id: 'src-nvidia-10k-fy2026'
+    })
+    const badHsr = StructuredFinancingDealSchema.safeParse({
+      deal_id: 'deal-p417-bad-hsr',
+      deal_name: 'Bad HSR',
+      deal_type: 'reverse_acquihire_license_hire',
+      sponsor_org_id: 'nvidia',
+      counterparty_orgs: ['Groq'],
+      announced_date: '2025-12-24',
+      principal_or_commitment_usd_b: 17,
+      gaap_accounting_mechanism: ['ASC_805_goodwill_workforce_acquihire'],
+      hsr_notified_flag: 'maybe',
+      economic_risk_holder_notes: 'Invalid hsr_notified_flag must fail.',
+      source_id: 'src-nvidia-10k-fy2026'
+    })
+    const badRegStatus = StructuredFinancingDealSchema.safeParse({
+      deal_id: 'deal-p417-bad-reg',
+      deal_name: 'Bad Reg Status',
+      deal_type: 'reverse_acquihire_license_hire',
+      sponsor_org_id: 'nvidia',
+      counterparty_orgs: ['Groq'],
+      announced_date: '2025-12-24',
+      principal_or_commitment_usd_b: 17,
+      gaap_accounting_mechanism: ['ASC_805_goodwill_workforce_acquihire'],
+      regulatory_review_status: 'dismissed_secretly',
+      economic_risk_holder_notes: 'Invalid regulatory_review_status must fail.',
+      source_id: 'src-nvidia-10k-fy2026'
+    })
+    expect(antitrustEvent.success).toBe(true)
+    expect(legacyDeal.success).toBe(true)
+    if (legacyDeal.success) {
+      expect(legacyDeal.data.governance_workaround_type).toBe('not_applicable')
+      expect(legacyDeal.data.goodwill_recognized_usd_b).toBeNull()
+      expect(legacyDeal.data.hsr_notified_flag).toBe('not_applicable')
+      expect(legacyDeal.data.insider_retention_pct).toBeNull()
+      expect(legacyDeal.data.regulatory_review_status).toBe('not_applicable')
+    }
+    expect(revAcq.success).toBe(true)
+    expect(secLiq.success).toBe(true)
+    expect(badWorkaround.success).toBe(false)
+    expect(badGoodwill.success).toBe(false)
+    expect(badRetention.success).toBe(false)
+    expect(badHsr.success).toBe(false)
+    expect(badRegStatus.success).toBe(false)
+  })
+
   test('emitJsonSchemas generates valid JSON Schema for every registered dataset table', () => {
     const tmp = mkdtempSync(join(tmpdir(), 'ai-research-schemas-'))
     try {

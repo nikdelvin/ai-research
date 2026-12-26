@@ -564,7 +564,10 @@ export const DATASET_MANIFEST: readonly DatasetEntrySpec[] = [
         'credit_rating_or_naic_tier',
         'covenant_and_redemption_notes',
         'bank_interlinkage_channel',
-        'contagion_analog_classification'
+        'contagion_analog_classification',
+        'governance_workaround_type',
+        'hsr_notified_flag',
+        'regulatory_review_status'
       ]
     }
   },

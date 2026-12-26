@@ -362,7 +362,14 @@
     consolidation, and aggressive capital leverage.
   quantified_elasticity_or_threshold: >-
     Training-FLOP disclosure fell from 79.5% (2021) to 10.7% across all 1,202 models in 2026 (25% on Epoch notable
-    subset; 7.5% on closed ECI models) alongside pure-academic share hitting 0.00%
+    subset; 7.5% on closed ECI models) alongside pure-academic share hitting 0.00%. Governance forensics (P4.17):
+    reverse-acquihire ASC 805 goodwill hit 84.7% (NVIDIA/Groq $14.4B/$17.0B) and 80.3% (NVIDIA/Poolside $5.3B/$6.6B)
+    vs. Meta/Scale AI $13.80B ASC 321 non-voting stake and Character.AI Oct 2026 Ch. 11 ($20M Disney bid, -99.3%),
+    triggering the Dec 17, 2026 FTC-DOJ Joint Policy Statement; 2026 Q3/Q2-FY27 SBC-adjusted FCF hit -$92.016B across
+    GOOGL/AMZN/META/ORCL ($0 buybacks at GOOGL/META/ORCL; >$81B new equity via GOOGL $61.9B + ORCL $19.9B ATM) vs.
+    NVDA 9M-FY27 $61.166B buybacks (10.12x SBC); dual-class voting wedges reach 60.8% (Zuckerberg, 4.51x econ),
+    52.7% (Page+Brin), and 72.32% (CoreWeave founders), while Ellison pledges 413M ORCL shares (38.2% stake) and
+    founders Huang (98.64%), Zuckerberg (98.18%), and Bezos (90.38%) retain >90% post-Form-4 under 100% Rule 10b5-1
   linked_blocker_ids:
     - blk/capex-depreciation-patience
     - blk/liability-insurability-trust
@@ -374,7 +381,26 @@
   counter_mechanism_notes: >-
     Structural market incentives and nation-state competition may explain most of the race dynamic regardless of
     individual founder psychology, implying leadership swaps alone would not materially alter industry trajectories.
-  empirical_status: partially_observed
+    Non-exclusive IP licensing preserves residual startup entities rather than immediate shutdowns, RSU SBC retains
+    scarce researchers without fixed cash payroll, recurring private tenders reduce premature-IPO pressure, and
+    Rule 10b5-1 sales diversify personal/philanthropic balance sheets while leaving 90.4%-98.6% founder stakes intact.
+  empirical_status: empirically_observed
   source_ids:
     - src-epoch-notable-ai-models-2026-12-24
     - src-tesla-optimus-20k-week-2026
+    - src-nvidia-10k-fy2026
+    - src-nvidia-10q-q3-fy2027
+    - src-meta-ai-10k-fy2025
+    - src-meta-ai-10q-q3-fy2026
+    - src-alphabet-10q-q3-fy2026
+    - src-oracle-10q-q2-fy2027
+    - src-anthropic-424b4-2026
+    - src-coreweave-10k-fy2025
+    - src-ftc-doj-reverse-acquihire-policy-2026
+    - src-cma-microsoft-inflection-2024
+    - src-cnbc-characterai-ch11-2026
+    - src-nvda-def14a-2026
+    - src-meta-def14a-2026
+    - src-amzn-def14a-2026
+    - src-orcl-def14a-2026
+    - src-crwv-def14a-2026

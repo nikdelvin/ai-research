@@ -136,7 +136,8 @@ export const PolicySocialEventSchema = z.object({
     'copyright_ruling',
     'labor_agreement',
     'liability_law',
-    'natural_disaster_climate'
+    'natural_disaster_climate',
+    'antitrust_merger_ruling'
   ]),
   hazard_class: z
     .enum([
@@ -160,7 +161,8 @@ export const PolicySocialEventSchema = z.object({
       'appellate_ruling',
       'settlement_or_license',
       'statutory_rule_or_guidance',
-      'enforcement_or_moratorium'
+      'enforcement_or_moratorium',
+      'agency_inquiry_or_clearance'
     ])
     .nullable()
     .default(null),
@@ -289,7 +291,9 @@ export const StructuredFinancingDealSchema = z.object({
     'gpu_collateralized_debt',
     'depreciation_life_extension',
     'private_credit_dc_financing',
-    'insurer_pension_credit_channel'
+    'insurer_pension_credit_channel',
+    'reverse_acquihire_license_hire',
+    'secondary_tender_or_insider_liquidity'
   ]),
   sponsor_org_id: SlugIdSchema,
   counterparty_orgs: z.array(z.string().min(1)).min(1),
@@ -313,7 +317,12 @@ export const StructuredFinancingDealSchema = z.object({
         'rule_144a_private_placement',
         'abs_cmbs_securitization',
         'private_letter_rating_naic_rbc',
-        'bank_nbfi_credit_line_leverage'
+        'bank_nbfi_credit_line_leverage',
+        'ASC_805_goodwill_workforce_acquihire',
+        'ASC_321_non_voting_minority_stake',
+        'HSR_7A_non_exclusive_license_carveout',
+        'ASC_718_sbc_tender_liquidity',
+        'SEC_rule_10b5_1_insider_disposition'
       ])
     )
     .min(1),
@@ -377,6 +386,31 @@ export const StructuredFinancingDealSchema = z.object({
       'hybrid_bifurcated',
       '2008_credit_contagion_risk',
       'historical_2008_benchmark',
+      'not_applicable'
+    ])
+    .default('not_applicable'),
+  governance_workaround_type: z
+    .enum([
+      'ip_license_plus_hire',
+      'minority_non_voting_stake_plus_hire',
+      'private_employee_tender_offer',
+      'ipo_selling_stockholder_secondary',
+      'form4_10b5_1_executive_sale',
+      'not_applicable'
+    ])
+    .default('not_applicable'),
+  goodwill_recognized_usd_b: z.number().nonnegative().nullable().default(null),
+  hsr_notified_flag: z
+    .enum(['yes', 'no_unreported', 'exempt_statutory', 'under_review', 'not_applicable'])
+    .default('not_applicable'),
+  insider_retention_pct: z.number().min(0).max(100).nullable().default(null),
+  regulatory_review_status: z
+    .enum([
+      'cleared_no_jurisdiction',
+      'cleared_phase_1',
+      'inquiry_or_investigation',
+      'policy_statement_tightened',
+      'unreviewed',
       'not_applicable'
     ])
     .default('not_applicable')

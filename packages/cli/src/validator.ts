@@ -1373,6 +1373,34 @@ export const validateDataset = (rootDir: string): ValidationReport => {
       }
     }
 
+    if (category === 'antitrust_merger_ruling') {
+      if (docket === null || posture === null) {
+        errors.push({
+          pass: 'policy',
+          table: 'policy_social_events',
+          location: loc,
+          message: 'antitrust_merger_ruling events require non-null docket_or_statute_id and legal_posture'
+        })
+      }
+      if (linkedOrgs.length < 1) {
+        errors.push({
+          pass: 'policy',
+          table: 'policy_social_events',
+          location: loc,
+          message: 'antitrust_merger_ruling events require at least 1 linked_org_ids entry'
+        })
+      }
+      if (contentModality !== null && contentModality !== 'infrastructure_non_ip') {
+        errors.push({
+          pass: 'policy',
+          table: 'policy_social_events',
+          location: loc,
+          message:
+            'antitrust_merger_ruling events must set content_modality to "infrastructure_non_ip" or null (protecting v_copyright_litigation_timeline)'
+        })
+      }
+    }
+
     if (docket !== null) {
       const tupleKey = `${date}|${docket.toLowerCase()}|${posture ?? '*'}`
       const prevEv = seenPolicyTuples.get(tupleKey)
@@ -2425,7 +2453,7 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     }
   }
 
-  // Pass 4y: Structured financing deals anti-double-counting, temporal, GAAP-mechanism, SEC provenance & P4.16 credit-chain invariants (11 checks)
+  // Pass 4y: Structured financing deals anti-double-counting, temporal, GAAP-mechanism, SEC provenance, P4.16 credit-chain & P4.17 governance invariants (14 checks)
   const sourceUrlById = new Map<string, string>()
   for (const src of parsed.sources) {
     if (typeof src.source_id === 'string' && typeof src.canonical_url === 'string') {
@@ -2471,6 +2499,14 @@ export const validateDataset = (rootDir: string): ValidationReport => {
       typeof row.liquidity_mismatch_severity === 'string' ? row.liquidity_mismatch_severity : 'not_applicable'
     const contagionAnalog =
       typeof row.contagion_analog_classification === 'string' ? row.contagion_analog_classification : 'not_applicable'
+    const govWorkaround =
+      typeof row.governance_workaround_type === 'string' ? row.governance_workaround_type : 'not_applicable'
+    const goodwillB = typeof row.goodwill_recognized_usd_b === 'number' ? row.goodwill_recognized_usd_b : null
+    const hsrFlag = typeof row.hsr_notified_flag === 'string' ? row.hsr_notified_flag : 'not_applicable'
+    const insiderRetPct = typeof row.insider_retention_pct === 'number' ? row.insider_retention_pct : null
+    const regReviewStatus =
+      typeof row.regulatory_review_status === 'string' ? row.regulatory_review_status : 'not_applicable'
+    const principalB = typeof row.principal_or_commitment_usd_b === 'number' ? row.principal_or_commitment_usd_b : 0
 
     for (const [fieldName, values] of [
       ['gaap_accounting_mechanism', mechanisms],
@@ -2652,6 +2688,85 @@ export const validateDataset = (rootDir: string): ValidationReport => {
           location: loc,
           message:
             'contagion_analog_classification="historical_2008_benchmark" must set include_in_net_off_bs_sum=false'
+        })
+      }
+    }
+
+    // #12 (Governance Anti-Double-Counting)
+    if (
+      (dealType === 'reverse_acquihire_license_hire' || dealType === 'secondary_tender_or_insider_liquidity') &&
+      includeNet
+    ) {
+      errors.push({
+        pass: 'policy',
+        table: 'structured_financing_deals',
+        location: loc,
+        message: `deal_type="${dealType}" must set include_in_net_off_bs_sum=false`
+      })
+    }
+
+    // #13 (Reverse-Acquihire Completeness & Goodwill Bound)
+    if (dealType === 'reverse_acquihire_license_hire') {
+      if (govWorkaround === 'not_applicable') {
+        errors.push({
+          pass: 'policy',
+          table: 'structured_financing_deals',
+          location: loc,
+          message: 'deal_type="reverse_acquihire_license_hire" requires governance_workaround_type != "not_applicable"'
+        })
+      }
+      if (hsrFlag === 'not_applicable') {
+        errors.push({
+          pass: 'policy',
+          table: 'structured_financing_deals',
+          location: loc,
+          message: 'deal_type="reverse_acquihire_license_hire" requires hsr_notified_flag != "not_applicable"'
+        })
+      }
+      if (regReviewStatus === 'not_applicable') {
+        errors.push({
+          pass: 'policy',
+          table: 'structured_financing_deals',
+          location: loc,
+          message: 'deal_type="reverse_acquihire_license_hire" requires regulatory_review_status != "not_applicable"'
+        })
+      }
+      if (counterpartyIds.length < 1) {
+        errors.push({
+          pass: 'policy',
+          table: 'structured_financing_deals',
+          location: loc,
+          message: 'deal_type="reverse_acquihire_license_hire" requires at least 1 counterparty_org_ids entry'
+        })
+      }
+      if (goodwillB !== null && goodwillB > principalB + 0.01) {
+        errors.push({
+          pass: 'policy',
+          table: 'structured_financing_deals',
+          location: loc,
+          message: `goodwill_recognized_usd_b (${goodwillB}) exceeds principal_or_commitment_usd_b (${principalB}) + 0.01`
+        })
+      }
+    }
+
+    // #14 (Insider-Liquidity Completeness & Retention Denominator)
+    if (dealType === 'secondary_tender_or_insider_liquidity') {
+      if (govWorkaround === 'not_applicable') {
+        errors.push({
+          pass: 'policy',
+          table: 'structured_financing_deals',
+          location: loc,
+          message:
+            'deal_type="secondary_tender_or_insider_liquidity" requires governance_workaround_type != "not_applicable"'
+        })
+      }
+      if (govWorkaround === 'form4_10b5_1_executive_sale' && insiderRetPct === null) {
+        errors.push({
+          pass: 'policy',
+          table: 'structured_financing_deals',
+          location: loc,
+          message:
+            'governance_workaround_type="form4_10b5_1_executive_sale" requires non-null insider_retention_pct (DEF 14A denominator)'
         })
       }
     }

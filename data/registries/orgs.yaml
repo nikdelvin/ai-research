@@ -1616,3 +1616,57 @@
   founded_year: 2013
   official_urls:
     - "https://aligneddc.com"
+
+- id: adept-ai
+  name: "Adept AI Labs, Inc."
+  org_type: frontier_lab
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2022
+  official_urls:
+    - "https://www.adept.ai"
+
+- id: scale-ai
+  name: "Scale AI, Inc."
+  org_type: data_provider
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2016
+  official_urls:
+    - "https://scale.com"
+
+- id: windsurf
+  name: "Windsurf (Exafunction, Inc.)"
+  org_type: frontier_lab
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2021
+  official_urls:
+    - "https://windsurf.com"
+
+- id: groq
+  name: "Groq, Inc."
+  org_type: chipmaker
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2016
+  official_urls:
+    - "https://groq.com"
+
+- id: poolside
+  name: "Poolside, Inc."
+  org_type: frontier_lab
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2023
+  official_urls:
+    - "https://poolside.ai"
+
+- id: covariant
+  name: "Covariant.ai, Inc."
+  org_type: robotics_oem
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2017
+  official_urls:
+    - "https://covariant.ai"

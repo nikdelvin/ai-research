@@ -128,7 +128,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(existsSync(dbResult.dbPath)).toBe(true)
       expect(existsSync(dbResult.croissantPath)).toBe(true)
       expect(dbResult.ftsIndexedRows).toBeGreaterThanOrEqual(200)
-      expect(dbResult.viewsWritten.length).toBe(35)
+      expect(dbResult.viewsWritten.length).toBe(37)
       expect(existsSync(join(tmpDist, 'views', 'v_geopolitical_export_controls.json'))).toBe(true)
       expect(existsSync(join(tmpDist, 'views', 'v_supply_chain_disasters.json'))).toBe(true)
       expect(existsSync(join(tmpDist, 'views', 'v_spof_blast_radius.json'))).toBe(true)
@@ -3292,6 +3292,215 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
         )
       ).toBe(true)
       expect(rep.errors.some((e) => e.pass === 'schema' && e.message.includes('gpu_sample_size_n'))).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  })
+
+  test('Pass 4p antitrust_merger_ruling and Pass 4y #12-#14 enforce governance isolation, goodwill bounds, and retention denominators', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-pass4y-p417-'))
+    try {
+      copyRepoToTmp(tmp)
+      appendFileSync(
+        join(tmp, 'data', 'macro', 'policy-social-events.jsonl'),
+        `${[
+          JSON.stringify({
+            event_id: 'pse-p417-valid-antitrust',
+            date: '2026-12-17',
+            country_iso2: 'US',
+            jurisdiction: 'United States (FTC / DOJ)',
+            category: 'antitrust_merger_ruling',
+            impact_direction: 'constraining',
+            docket_or_statute_id: 'TEST-FTC-DOJ-2026-12-17',
+            legal_posture: 'statutory_rule_or_guidance',
+            content_modality: 'infrastructure_non_ip',
+            linked_org_ids: ['nvidia'],
+            summary: 'Valid antitrust_merger_ruling control event.',
+            source_id: 'src-meta-ai-10k-fy2025'
+          }),
+          JSON.stringify({
+            event_id: 'pse-p417-bad-antitrust',
+            date: '2026-12-18',
+            country_iso2: 'US',
+            jurisdiction: 'United States (FTC)',
+            category: 'antitrust_merger_ruling',
+            impact_direction: 'constraining',
+            docket_or_statute_id: null,
+            legal_posture: null,
+            content_modality: 'code',
+            linked_org_ids: [],
+            summary: 'Invalid antitrust_merger_ruling missing docket/posture/org and leaking copyright modality.',
+            source_id: 'src-meta-ai-10k-fy2025'
+          })
+        ].join('\n')}\n`
+      )
+      appendFileSync(
+        join(tmp, 'data', 'macro', 'structured-financing-deals.jsonl'),
+        `${[
+          JSON.stringify({
+            deal_id: 'deal-p417-valid-revacq',
+            deal_name: 'Valid Reverse Acquihire Control',
+            deal_type: 'reverse_acquihire_license_hire',
+            sponsor_org_id: 'nvidia',
+            counterparty_orgs: ['Test Target'],
+            counterparty_org_ids: ['groq'],
+            announced_date: '2025-12-24',
+            as_of_date: '2026-01-25',
+            evidence_tier: 'E1_DISCLOSED_EXACT',
+            principal_or_commitment_usd_b: 17.0,
+            gaap_accounting_mechanism: ['ASC_805_goodwill_workforce_acquihire'],
+            include_in_net_off_bs_sum: false,
+            governance_workaround_type: 'ip_license_plus_hire',
+            goodwill_recognized_usd_b: 14.4,
+            hsr_notified_flag: 'no_unreported',
+            regulatory_review_status: 'policy_statement_tightened',
+            economic_risk_holder_notes: 'Valid reverse acquihire control row satisfying all 14 Pass 4y checks.',
+            source_id: 'src-nvidia-10k-fy2026',
+            sec_accession_number: '0001045810-26-000021'
+          }),
+          JSON.stringify({
+            deal_id: 'deal-p417-valid-f4',
+            deal_name: 'Valid Form 4 Control',
+            deal_type: 'secondary_tender_or_insider_liquidity',
+            sponsor_org_id: 'nvidia',
+            counterparty_orgs: ['Test Executive'],
+            counterparty_org_ids: ['nvidia'],
+            announced_date: '2024-06-14',
+            as_of_date: '2026-12-26',
+            evidence_tier: 'E1_DISCLOSED_EXACT',
+            principal_or_commitment_usd_b: 1.5,
+            gaap_accounting_mechanism: ['SEC_rule_10b5_1_insider_disposition'],
+            include_in_net_off_bs_sum: false,
+            governance_workaround_type: 'form4_10b5_1_executive_sale',
+            insider_retention_pct: 95.0,
+            economic_risk_holder_notes: 'Valid Form 4 control row with mandatory DEF 14A retention denominator.',
+            source_id: 'src-nvidia-10k-fy2026',
+            sec_accession_number: '0001045810-26-000021'
+          }),
+          JSON.stringify({
+            deal_id: 'deal-p417-bad-revacq',
+            deal_name: 'Invalid Reverse Acquihire',
+            deal_type: 'reverse_acquihire_license_hire',
+            sponsor_org_id: 'nvidia',
+            counterparty_orgs: ['Test Target'],
+            counterparty_org_ids: [],
+            announced_date: '2025-12-24',
+            as_of_date: '2026-01-25',
+            evidence_tier: 'E2_DISCLOSED_QUALITATIVE',
+            principal_or_commitment_usd_b: 6.6,
+            gaap_accounting_mechanism: ['ASC_805_goodwill_workforce_acquihire'],
+            include_in_net_off_bs_sum: true,
+            governance_workaround_type: 'not_applicable',
+            goodwill_recognized_usd_b: 8.0,
+            hsr_notified_flag: 'not_applicable',
+            regulatory_review_status: 'not_applicable',
+            economic_risk_holder_notes: 'Triggers Pass 4y #12 and all #13 reverse-acquihire invariants.',
+            source_id: 'src-meta-ai-10k-fy2025'
+          }),
+          JSON.stringify({
+            deal_id: 'deal-p417-bad-f4',
+            deal_name: 'Invalid Form 4 Missing Retention',
+            deal_type: 'secondary_tender_or_insider_liquidity',
+            sponsor_org_id: 'nvidia',
+            counterparty_orgs: ['Test Executive'],
+            counterparty_org_ids: ['nvidia'],
+            announced_date: '2024-06-14',
+            as_of_date: '2026-12-26',
+            evidence_tier: 'E2_DISCLOSED_QUALITATIVE',
+            principal_or_commitment_usd_b: 1.0,
+            gaap_accounting_mechanism: ['SEC_rule_10b5_1_insider_disposition'],
+            include_in_net_off_bs_sum: true,
+            governance_workaround_type: 'form4_10b5_1_executive_sale',
+            insider_retention_pct: null,
+            economic_risk_holder_notes: 'Triggers Pass 4y #12 and #14 missing insider_retention_pct.',
+            source_id: 'src-meta-ai-10k-fy2025'
+          })
+        ].join('\n')}\n`
+      )
+
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(rep.errors.some((e) => e.location.includes('pse-p417-valid-antitrust'))).toBe(false)
+      expect(rep.errors.some((e) => e.location.includes('deal-p417-valid-revacq'))).toBe(false)
+      expect(rep.errors.some((e) => e.location.includes('deal-p417-valid-f4'))).toBe(false)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.location.includes('pse-p417-bad-antitrust') &&
+            e.message.includes('antitrust_merger_ruling events require non-null docket_or_statute_id')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.location.includes('pse-p417-bad-antitrust') &&
+            e.message.includes('antitrust_merger_ruling events require at least 1 linked_org_ids entry')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.location.includes('pse-p417-bad-antitrust') &&
+            e.message.includes('protecting v_copyright_litigation_timeline')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.location.includes('deal-p417-bad-revacq') &&
+            e.message.includes('deal_type="reverse_acquihire_license_hire" must set include_in_net_off_bs_sum=false')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.location.includes('deal-p417-bad-revacq') &&
+            e.message.includes('requires governance_workaround_type != "not_applicable"')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.location.includes('deal-p417-bad-revacq') &&
+            e.message.includes('requires hsr_notified_flag != "not_applicable"')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.location.includes('deal-p417-bad-revacq') &&
+            e.message.includes('requires regulatory_review_status != "not_applicable"')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.location.includes('deal-p417-bad-revacq') &&
+            e.message.includes('requires at least 1 counterparty_org_ids entry')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.location.includes('deal-p417-bad-revacq') &&
+            e.message.includes('goodwill_recognized_usd_b (8) exceeds principal_or_commitment_usd_b (6.6)')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.location.includes('deal-p417-bad-f4') &&
+            e.message.includes(
+              'deal_type="secondary_tender_or_insider_liquidity" must set include_in_net_off_bs_sum=false'
+            )
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.location.includes('deal-p417-bad-f4') && e.message.includes('requires non-null insider_retention_pct')
+        )
+      ).toBe(true)
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }

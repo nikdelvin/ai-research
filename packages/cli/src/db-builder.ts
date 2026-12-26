@@ -1575,7 +1575,12 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
         d.covenant_and_redemption_notes,
         d.liquidity_mismatch_severity,
         d.bank_interlinkage_channel,
-        d.contagion_analog_classification
+        d.contagion_analog_classification,
+        d.governance_workaround_type,
+        d.goodwill_recognized_usd_b,
+        d.hsr_notified_flag,
+        d.insider_retention_pct,
+        d.regulatory_review_status
       FROM structured_financing_deals d
       JOIN orgs o ON o.id = d.sponsor_org_id
       JOIN sources ps ON ps.source_id = d.source_id
@@ -1761,6 +1766,77 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
         END ASC,
         d.principal_or_commitment_usd_b DESC,
         d.deal_id ASC
+    `
+  },
+  {
+    name: 'v_governance_forensics_sbc',
+    sql: `
+      CREATE VIEW v_governance_forensics_sbc AS
+      SELECT
+        cf.snapshot_id,
+        cf.org_id,
+        o.name AS org_name,
+        cf.fiscal_period,
+        cf.period_kind,
+        cf.period_end_date,
+        cf.filing_type,
+        cf.sec_accession_number,
+        cf.total_revenue_usd_b,
+        cf.operating_cash_flow_usd_b,
+        cf.capex_usd_b,
+        cf.free_cash_flow_usd_b,
+        cf.stock_based_compensation_usd_b,
+        cf.share_repurchases_usd_b,
+        CASE
+          WHEN cf.total_revenue_usd_b > 0 AND cf.stock_based_compensation_usd_b IS NOT NULL
+          THEN ROUND(100.0 * cf.stock_based_compensation_usd_b / cf.total_revenue_usd_b, 2)
+        END AS sbc_pct_of_revenue,
+        CASE
+          WHEN cf.operating_cash_flow_usd_b > 0 AND cf.stock_based_compensation_usd_b IS NOT NULL
+          THEN ROUND(100.0 * cf.stock_based_compensation_usd_b / cf.operating_cash_flow_usd_b, 2)
+        END AS sbc_pct_of_ocf,
+        CASE
+          WHEN cf.free_cash_flow_usd_b IS NOT NULL AND cf.stock_based_compensation_usd_b IS NOT NULL
+          THEN ROUND(cf.free_cash_flow_usd_b - cf.stock_based_compensation_usd_b, 3)
+        END AS sbc_adjusted_fcf_usd_b,
+        CASE
+          WHEN cf.share_repurchases_usd_b IS NOT NULL AND cf.stock_based_compensation_usd_b IS NOT NULL
+          THEN ROUND(cf.share_repurchases_usd_b - cf.stock_based_compensation_usd_b, 3)
+        END AS buybacks_minus_sbc_usd_b,
+        CASE
+          WHEN cf.stock_based_compensation_usd_b > 0 AND cf.share_repurchases_usd_b IS NOT NULL
+          THEN ROUND(cf.share_repurchases_usd_b / cf.stock_based_compensation_usd_b, 2)
+        END AS buyback_to_sbc_ratio,
+        cf.source_id,
+        ps.canonical_url AS source_url
+      FROM corporate_financials cf
+      JOIN orgs o ON o.id = cf.org_id
+      JOIN sources ps ON ps.source_id = cf.source_id
+      ORDER BY cf.org_id ASC, cf.period_kind ASC, cf.period_end_date ASC
+    `
+  },
+  {
+    name: 'v_antitrust_acquihire_rulings',
+    sql: `
+      CREATE VIEW v_antitrust_acquihire_rulings AS
+      SELECT
+        p.event_id,
+        p.date,
+        p.country_iso2,
+        p.jurisdiction,
+        p.impact_direction,
+        p.docket_or_statute_id,
+        p.legal_posture,
+        p.linked_org_ids,
+        p.monetary_impact_usd_m,
+        p.summary,
+        p.source_id,
+        ps.title AS source_title,
+        ps.canonical_url AS source_url
+      FROM policy_social_events p
+      JOIN sources ps ON ps.source_id = p.source_id
+      WHERE p.category = 'antitrust_merger_ruling'
+      ORDER BY p.date ASC, p.event_id ASC
     `
   }
 ]
