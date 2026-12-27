@@ -164,7 +164,7 @@ Five independent non-AI confounders explain a substantial fraction of the 2023�
 
 ## 7. Methodology, Verified Upstream Quirks & Reproducibility
 
-All `8` verified upstream quirks are mechanically handled in [`packages/pipeline/src/adapters/fred-bls.ts`](file:///Users/nikdelvin/Projects/ai-research/packages/pipeline/src/adapters/fred-bls.ts) and covered by [`packages/pipeline/test/fred-bls.test.ts`](file:///Users/nikdelvin/Projects/ai-research/packages/pipeline/test/fred-bls.test.ts):
+All `8` verified upstream quirks are mechanically handled in [`packages/pipeline/src/adapters/fred-bls.ts`](../../packages/pipeline/src/adapters/fred-bls.ts) and covered by [`packages/pipeline/test/fred-bls.test.ts`](../../packages/pipeline/test/fred-bls.test.ts):
 1. **FRED `W209RC1Q027SBEA` is `DISCONTINUED`** → switched strictly to active `COE`.
 2. **FRED `404`s granular NAICS 2022 series** (`CES5051320001/03`, `CES5051800003`, `JTS5100HIR`) → fetched via zero-auth **BLS Public Data API v1**.
 3. **BLS retired `CES5051820001`** under NAICS 2022 → switched to 4-digit `CES5051800001/03`.

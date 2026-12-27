@@ -148,10 +148,63 @@ const HYPERSCALER_ORGS = new Set(['alphabet', 'amazon', 'meta-ai', 'microsoft', 
 const DOTCOM_CONTROL_IDS = new Set(['deal-hist-lucent-vendor-financing-2000', 'deal-hist-nortel-vendor-financing-2000'])
 const PRE_1986_BUBBLES = new Set(['uk-railways-1840s', 'electrification-1890s', 'radio-rca-1920s'])
 
-export const buildPhase4CoverageInventory = (rootDir: string, dbPath?: string): Phase4CoverageReport => {
+export interface Phase4InventoryOptions {
+  readonly extraMetaDirs?: readonly string[]
+}
+
+const collectLatestCachedHttpStatusByUrl = (dirs: readonly string[]): ReadonlyMap<string, number> => {
+  const best = new Map<string, { readonly stamp: string; readonly status: number }>()
+  const walk = (dir: string): void => {
+    if (!existsSync(dir)) return
+    for (const entry of readdirSync(dir).sort()) {
+      const full = join(dir, entry)
+      const st = statSync(full)
+      if (st.isDirectory()) {
+        walk(full)
+        continue
+      }
+      if (!entry.endsWith('.meta.json')) continue
+      try {
+        const parsed = JSON.parse(readFileSync(full, 'utf-8')) as {
+          readonly url?: unknown
+          readonly status?: unknown
+          readonly fetched_at?: unknown
+          readonly date_partition?: unknown
+        }
+        if (typeof parsed.url !== 'string' || typeof parsed.status !== 'number') continue
+        const stamp =
+          typeof parsed.fetched_at === 'string' && parsed.fetched_at.length > 0
+            ? parsed.fetched_at
+            : typeof parsed.date_partition === 'string'
+              ? parsed.date_partition
+              : ''
+        const prev = best.get(parsed.url)
+        if (!prev || stamp >= prev.stamp) {
+          best.set(parsed.url, { stamp, status: parsed.status })
+        }
+      } catch {
+        // Ignore malformed cache metadata entries
+      }
+    }
+  }
+  for (const dir of dirs) walk(dir)
+  const statuses = new Map<string, number>()
+  for (const [url, rec] of best) statuses.set(url, rec.status)
+  return statuses
+}
+
+export const buildPhase4CoverageInventory = (
+  rootDir: string,
+  dbPath?: string,
+  options: Phase4InventoryOptions = {}
+): Phase4CoverageReport => {
   const resolvedDb = dbPath ?? join(rootDir, 'dist', 'ai-research.sqlite')
   const db = new Database(resolvedDb, { readonly: true })
   const verifiedShas = collectVerifiedShas(rootDir)
+  const latestHttpStatusByUrl = collectLatestCachedHttpStatusByUrl([
+    join(rootDir, '.cache', 'raw'),
+    ...(options.extraMetaDirs ?? [])
+  ])
 
   try {
     const rows: Phase4AuditRow[] = []
@@ -219,9 +272,14 @@ export const buildPhase4CoverageInventory = (rootDir: string, dbPath?: string): 
 
       let shaCell: Phase4CellResolution
       if (s.content_sha256 === null) {
-        shaCell = PHASE4_SKIP_LIVE_FETCH_IDS.has(s.source_id)
-          ? cell('unreported', 'null (video deferred P5.03)', 'video_media_deferred_p5_03')
-          : cell('unreported', 'null (WAF/403)', 'waf_blocked_403_no_bypass')
+        const cachedStatus = latestHttpStatusByUrl.get(s.canonical_url)
+        if (PHASE4_SKIP_LIVE_FETCH_IDS.has(s.source_id)) {
+          shaCell = cell('unreported', 'null (video deferred P5.03)', 'video_media_deferred_p5_03')
+        } else if (cachedStatus === 404 || cachedStatus === 410) {
+          shaCell = cell('unfilled_gap', `dead_url_http_${cachedStatus}`)
+        } else {
+          shaCell = cell('unreported', 'null (WAF/403)', 'waf_blocked_403_no_bypass')
+        }
       } else if (verifiedShas.has(s.content_sha256)) {
         shaCell = cell('populated', s.content_sha256.slice(0, 12))
       } else if (

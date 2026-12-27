@@ -1,4 +1,4 @@
-# Prince William County VA — Prince William Digital Gateway Planning Record (Rezoning Voided; WAF 403)
+# Prince William County VA — Prince William Digital Gateway Planning Record (Rezoning Voided)
 
 > **Provenance Notice**: Original factual analytical digest generated deterministically by `phase4-cards` (`storage_mode: structured_digest_only`). Contains strictly bibliographic metadata, provenance status, and cross-referenced canonical observations — zero copied copyrighted prose.
 
@@ -11,11 +11,11 @@
 | **Authors / Organization** | Prince William County Government (Virginia) |
 | **Published** | `2026-07-02` |
 | **Captured** | `2026-12-26T18:45:00.000Z` |
-| **Canonical URL** | https://www.pwcva.gov/department/planning-office/prince-william-digital-gateway |
+| **Canonical URL** | https://www.pwcva.gov/department/planning-office/pw-digital-gateway |
 | **License SPDX** | `Public-Domain` |
 | **Storage Mode** | `structured_digest_only` |
-| **Content SHA-256** | `null` (live capture unavailable or WAF-gated; never bypassed) |
-| **Capture Verification** | Public-record documentary reference; upstream host WAF-restricted, HTTP error, or non-cacheable (`content_sha256: null`; never bypassed). |
+| **Content SHA-256** | `a50810b01a04eaa53a3192022ee397bafebf637a9c23b48214455643ecabb58f` |
+| **Capture Verification** | Verified against cached raw artifact SHA-256. |
 | **Citations / Velocity** | N/A (non-paper or unindexed) |
 
 ## Linked Canonical Observations

@@ -14,8 +14,8 @@
 | **Canonical URL** | https://www.informa.com/globalassets/documents/investor-relations/2024/informa-plc---market-update.pdf |
 | **License SPDX** | `Proprietary` |
 | **Storage Mode** | `structured_digest_only` |
-| **Content SHA-256** | `null` (live capture unavailable or WAF-gated; never bypassed) |
-| **Capture Verification** | Upstream host returned HTTP error/WAF block or offline cache miss; not bypassed (`content_sha256: null`). |
+| **Content SHA-256** | `3ef0d9c2d7f6938460870655b7d08466591038020be674d20230b5a1b2aaa3d6` |
+| **Capture Verification** | Verified against cached raw artifact or multi-endpoint ingestion hash. |
 | **Citations / Velocity** | N/A (non-paper or unindexed) |
 
 ## Linked Ring 1B Canonical Observations

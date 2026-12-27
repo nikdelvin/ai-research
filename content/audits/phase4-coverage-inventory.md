@@ -1,13 +1,13 @@
 # Phase 4 (Rings 2 & 4) 11-Domain Epistemic Coverage Inventory & Zero-Gap Audit
 
 > **Total Audited Cells**: `7,856` across `11` Phase 4 domains  
-> **Epistemic Totals**: Populated `6758` (`86%`) · Not Applicable `823` (`10.5%`) · Undisclosed Proprietary `82` (`1%`) · Unreported `193` (`2.5%`) · **Unfilled Gap: `0 / 7,856` (`0%`)**
+> **Epistemic Totals**: Populated `6760` (`86%`) · Not Applicable `823` (`10.5%`) · Undisclosed Proprietary `82` (`1%`) · Unreported `191` (`2.4%`) · **Unfilled Gap: `0 / 7,856` (`0%`)**
 
 ## Domain Summary
 
 | Domain | Entities | Cells | Populated | N/A | Undisclosed Proprietary | Unreported | Unfilled Gap |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Domain A: Phase 4 PrimarySources | 652 | 3912 | 3342 | 518 | 0 | 52 | **0** |
+| Domain A: Phase 4 PrimarySources | 652 | 3912 | 3344 | 518 | 0 | 50 | **0** |
 | Domain B: Supply Chokepoints DAG (19) | 19 | 114 | 99 | 0 | 0 | 15 | **0** |
 | Domain C: Frontier Data Centers (101) | 101 | 606 | 463 | 0 | 68 | 75 | **0** |
 | Domain D: Corporate Financials (121) | 121 | 726 | 575 | 120 | 0 | 31 | **0** |
@@ -23,8 +23,8 @@
 
 | Reason Code | Cells |
 | :--- | ---: |
-| `waf_blocked_403_no_bypass` | 43 |
 | `colocation_or_owner_operated_unsplit` | 42 |
+| `waf_blocked_403_no_bypass` | 41 |
 | `epoch_satellite_unobserved` | 33 |
 | `ring2b_deferred_p5_03` | 20 |
 | `asc280_quarterly_or_below_10pct_threshold` | 17 |
@@ -233,7 +233,7 @@
 | `src-coreweave-10k-fy2025` | B_dedicated_primary_url | digest_md | 3a567a476260 | `not_applicable` (n/a (non-paper)) | Public-Domain | 2026-03-02 |
 | `src-coreweave-10q-q3-2026` | B_dedicated_primary_url | digest_md | 3684627bc36c | `not_applicable` (n/a (non-paper)) | Public-Domain | 2026-11-12 |
 | `src-coreweave-cloud-pricing-2026` | B_dedicated_primary_url | digest_md | cc75a6110d6c | `not_applicable` (n/a (non-paper)) | All-Rights-Reserved | 2026-12-26 |
-| `src-counterpoint-dram-hbm-share-2026` | B_dedicated_primary_url | digest_md | `unreported` (null (WAF/403)) | `not_applicable` (n/a (non-paper)) | All-Rights-Reserved | 2026-10-01 |
+| `src-counterpoint-dram-hbm-share-2026` | B_dedicated_primary_url | digest_md | 30c0a521de5e | `not_applicable` (n/a (non-paper)) | All-Rights-Reserved | 2026-10-01 |
 | `src-cru-ie-leu-2025236` | B_dedicated_primary_url | digest_md | 8bf95f0748ca | `not_applicable` (n/a (non-paper)) | CC-BY-4.0 | 2025-12-12 |
 | `src-cru-ie-leu-news-2025` | B_dedicated_primary_url | digest_md | aaf2bdc4aabc | `not_applicable` (n/a (non-paper)) | All-Rights-Reserved | 2025-12-12 |
 | `src-crusoe-abilene-12gw-2025` | B_dedicated_primary_url | digest_md | ed2e334afd15 | `not_applicable` (n/a (non-paper)) | All-Rights-Reserved | 2025-03-18 |
@@ -526,7 +526,7 @@
 | `src-perez-technological-revolutions-2002` | B_dedicated_primary_url | digest_md | a3d8bc3acf10 | `not_applicable` (n/a (non-paper)) | CC0-1.0 | 2002-08-22 |
 | `src-pjm-imm-bra-2025-2026` | B_dedicated_primary_url | digest_md | 40de5d3277c8 | `not_applicable` (n/a (non-paper)) | All-Rights-Reserved | 2024-09-20 |
 | `src-pjm-imm-bra-2026-2027` | B_dedicated_primary_url | digest_md | 9064e9d5fb1b | `not_applicable` (n/a (non-paper)) | All-Rights-Reserved | 2025-10-01 |
-| `src-pwc-digital-gateway-2026` | B_dedicated_primary_url | digest_md | `unreported` (null (WAF/403)) | `not_applicable` (n/a (non-paper)) | Public-Domain | 2026-07-02 |
+| `src-pwc-digital-gateway-2026` | B_dedicated_primary_url | digest_md | a50810b01a04 | `not_applicable` (n/a (non-paper)) | Public-Domain | 2026-07-02 |
 | `src-rapidus-news-topics-2026` | B_dedicated_primary_url | digest_md | a6f2e623c6e9 | `not_applicable` (n/a (non-paper)) | All-Rights-Reserved | 2026-12-09 |
 | `src-rct-agarwal-2023-radiology-nber` | B_dedicated_primary_url | digest_md | ae441ed891a6 | `not_applicable` (n/a (non-paper)) | CC0-1.0 | 2023-07-01 |
 | `src-rct-choi-2024-lawyering` | B_dedicated_primary_url | digest_md | 23765d397ce1 | `not_applicable` (n/a (non-paper)) | CC0-1.0 | 2024-01-01 |

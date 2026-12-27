@@ -560,7 +560,7 @@ export const createRing1bCardsAdapter = (): SyncAdapter => ({
             captureNote = 'Upstream host returned anti-bot/WAF challenge page; not bypassed (`content_sha256: null`).'
           } else {
             contentSha256 = res.sha256
-            captureNote = `Live HTTP ${res.status} verified and cached (${res.bytes.byteLength.toLocaleString('en-US')} bytes).`
+            captureNote = 'Verified against cached raw artifact or multi-endpoint ingestion hash.'
           }
         } catch {
           contentSha256 = null

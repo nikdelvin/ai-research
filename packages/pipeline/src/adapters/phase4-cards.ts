@@ -11,7 +11,8 @@ export const PHASE4_CARDS_USER_AGENT = 'ai-research/0.1 (+https://github.com/nik
 const PHASE4_DIGEST_OWNERSHIP_MARKER = 'generated deterministically by `phase4-cards`'
 
 /**
- * Dedicated live HTTP 200-verified primary URLs replacing the 7 remaining Grade-D bare-root URLs repo-wide.
+ * Dedicated live HTTP 200-verified primary URLs replacing the 7 remaining Grade-D bare-root URLs repo-wide
+ * plus 2 moved/404 Ring 2 URLs remediated during Phase 4 Red-Team Round 1.
  */
 export const PHASE4_CANONICAL_URL_UPGRADES: Readonly<Record<string, string>> = {
   'src-tbench-2-0-2026-12-24': 'https://www.tbench.ai/leaderboard/terminal-bench/2.0',
@@ -20,7 +21,10 @@ export const PHASE4_CANONICAL_URL_UPGRADES: Readonly<Record<string, string>> = {
   'src-tbench-4-0-2026-12-24': 'https://www.tbench.ai/leaderboard/terminal-bench/4.0',
   'src-tbench-4-1-2026-12-24': 'https://www.tbench.ai/leaderboard/terminal-bench/4.1',
   'src-enriched-other-industry-aion-2-0': 'https://www.aionlabs.ai/models/',
-  'src-enriched-other-industry-extract': 'https://docs.scaledown.ai/introduction'
+  'src-enriched-other-industry-extract': 'https://docs.scaledown.ai/introduction',
+  'src-counterpoint-dram-hbm-share-2026':
+    'https://counterpointresearch.com/en/insights/global-dram-and-hbm-market-share',
+  'src-pwc-digital-gateway-2026': 'https://www.pwcva.gov/department/planning-office/pw-digital-gateway'
 }
 
 /**

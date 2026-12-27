@@ -7,8 +7,10 @@ import {
   existsSync,
   mkdirSync,
   mkdtempSync,
+  readdirSync,
   readFileSync,
   rmSync,
+  statSync,
   writeFileSync
 } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -5299,5 +5301,33 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }
+  })
+
+  test('FAIR portability guard: zero hardcoded local file:///Users/ or file:///home/ URIs in content/ and public root docs', () => {
+    const localUriRe = /file:\/\/\/(?:Users|home)\//i
+    const offenders: string[] = []
+    const checkFile = (absPath: string, relLabel: string): void => {
+      const text = readFileSync(absPath, 'utf-8')
+      if (localUriRe.test(text)) {
+        offenders.push(relLabel)
+      }
+    }
+    const walkMd = (dir: string, relPrefix: string): void => {
+      for (const entry of readdirSync(dir)) {
+        const full = join(dir, entry)
+        const rel = `${relPrefix}/${entry}`
+        const st = statSync(full)
+        if (st.isDirectory()) {
+          walkMd(full, rel)
+        } else if (entry.endsWith('.md')) {
+          checkFile(full, rel)
+        }
+      }
+    }
+    walkMd(join(REPO_ROOT, 'content'), 'content')
+    for (const rootDoc of ['README.md', 'SPEC.md', 'ROADMAP.md', 'ATTRIBUTION.md']) {
+      checkFile(join(REPO_ROOT, rootDoc), rootDoc)
+    }
+    expect(offenders).toEqual([])
   })
 })

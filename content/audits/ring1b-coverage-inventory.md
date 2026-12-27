@@ -1,13 +1,13 @@
 # Ring 1B (Phase 3) 5-Domain Epistemic Coverage Inventory & Zero-Gap Audit
 
 > **Total Audited Cells**: `1,312` across `5` Ring 1B domains  
-> **Epistemic Totals**: Populated `1132` (`86.3%`) · Not Applicable `109` (`8.3%`) · Undisclosed Proprietary `28` (`2.1%`) · Unreported `43` (`3.3%`) · **Unfilled Gap: `0 / 1312` (`0%`)**
+> **Epistemic Totals**: Populated `1133` (`86.4%`) · Not Applicable `109` (`8.3%`) · Undisclosed Proprietary `28` (`2.1%`) · Unreported `42` (`3.2%`) · **Unfilled Gap: `0 / 1312` (`0%`)**
 
 ## Domain Summary
 
 | Domain | Entities | Cells | Populated | N/A | Undisclosed Proprietary | Unreported | Unfilled Gap |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Domain A: Phase 3 PrimarySources | 116 | 696 | 599 | 79 | 0 | 18 | **0** |
+| Domain A: Phase 3 PrimarySources | 116 | 696 | 600 | 79 | 0 | 17 | **0** |
 | Domain B: Training Data Sources (37) | 37 | 222 | 162 | 29 | 28 | 3 | **0** |
 | Domain C: Open Reference Corpora | 23 | 138 | 138 | 0 | 0 | 0 | **0** |
 | Domain D: 28 Scientific Fields | 28 | 168 | 145 | 1 | 0 | 22 | **0** |
@@ -17,7 +17,7 @@
 
 | Reason Code | Cells |
 | :--- | ---: |
-| `waf_blocked_403_no_bypass` | 17 |
+| `waf_blocked_403_no_bypass` | 16 |
 | `embedded_in_broad_scholarly_or_web_mix` | 16 |
 | `no_public_frontier_benchmark` | 6 |
 | `ring2b_pending_wave3b` | 3 |
@@ -73,7 +73,7 @@
 | `src-deezer-ai-music-uploads-2025-2026` | B_dedicated_primary_url | digest_md | 0febc2872217 | `not_applicable` (n/a (non-paper)) | Proprietary | 2026-07-15 |
 | `src-dpi-consent-in-crisis-2024` | B_dedicated_primary_url | digest_md | 9592e2912444 | 274 (128.5 /yr) | CC-BY-4.0 | 2024-07-20 |
 | `src-dpi-data-summaries-2026` | B_dedicated_primary_url | digest_md | c944eb3b46b1 | `not_applicable` (n/a (non-paper)) | MIT | 2026-12-25 |
-| `src-e2-academic-publisher-deals-wiley-tf-2024-2025` | B_dedicated_primary_url | digest_md | `unreported` (null (WAF/403)) | `not_applicable` (n/a (non-paper)) | Proprietary | 2024-06-13 |
+| `src-e2-academic-publisher-deals-wiley-tf-2024-2025` | B_dedicated_primary_url | digest_md | 3ef0d9c2d7f6 | `not_applicable` (n/a (non-paper)) | Proprietary | 2024-06-13 |
 | `src-e2-amazon-nyt-licensing-2025` | B_dedicated_primary_url | digest_md | 70d1c7efb989 | `not_applicable` (n/a (non-paper)) | Proprietary | 2025-05-29 |
 | `src-e2-google-ai-privacy-public-web-2023` | B_dedicated_primary_url | digest_md | ffd16743ab9c | `not_applicable` (n/a (non-paper)) | Proprietary | 2023-07-01 |
 | `src-e2-google-reddit-ap-deals-2024-2025` | B_dedicated_primary_url | digest_md | 3f5f8394b7d5 | `not_applicable` (n/a (non-paper)) | Proprietary | 2024-02-22 |
