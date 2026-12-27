@@ -344,7 +344,8 @@ export const DATASET_MANIFEST: readonly DatasetEntrySpec[] = [
     schema: RealWorldImpactStudySchema,
     fks: [
       { field: 'field_id', targetTable: 'fields' },
-      { field: 'source_id', targetTable: 'sources' }
+      { field: 'source_id', targetTable: 'sources' },
+      { field: 'secondary_source_ids', targetTable: 'sources', isArray: true }
     ],
     searchFields: {
       title: 'title',
@@ -355,6 +356,12 @@ export const DATASET_MANIFEST: readonly DatasetEntrySpec[] = [
         'novelty_tier',
         'outcome_metric',
         'tool_or_model_evaluated',
+        'country_or_region',
+        'institutional_regime',
+        'analysis_unit_level',
+        'identification_strategy',
+        'employment_effect_direction',
+        'wage_effect_summary',
         'caveats'
       ]
     }

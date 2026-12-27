@@ -137,7 +137,21 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(existsSync(dbResult.dbPath)).toBe(true)
       expect(existsSync(dbResult.croissantPath)).toBe(true)
       expect(dbResult.ftsIndexedRows).toBeGreaterThanOrEqual(200)
-      expect(dbResult.viewsWritten.length).toBe(54)
+      expect(dbResult.viewsWritten.length).toBe(55)
+      expect(existsSync(join(tmpDist, 'views', 'v_robotics_causal_econometrics.json'))).toBe(true)
+      const robEconRows = JSON.parse(
+        readFileSync(join(tmpDist, 'views', 'v_robotics_causal_econometrics.json'), 'utf-8')
+      ) as {
+        study_id: string
+        institutional_regime: string | null
+        control_baseline: string | null
+        measured_effect_pct: number | null
+      }[]
+      expect(robEconRows.length).toBe(24)
+      expect(new Set(robEconRows.map((r) => r.institutional_regime)).size).toBe(6)
+      expect(
+        robEconRows.every((r) => !(r.control_baseline === 'observational_no_control' && r.measured_effect_pct !== null))
+      ).toBe(true)
       expect(existsSync(join(tmpDist, 'views', 'v_occupation_exposure_panel.json'))).toBe(true)
       const occPanelRows = JSON.parse(
         readFileSync(join(tmpDist, 'views', 'v_occupation_exposure_panel.json'), 'utf-8')
@@ -7183,6 +7197,109 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
         )
       ).toBe(true)
       expect(rep.errors.some((e) => e.message.includes('Pass 4ak 9-sector coverage lock'))).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  })
+
+  test('validator Pass 4al enforces physical_robotics causal metadata, 5-regime coverage, FK uniqueness, pairing, and non-discovery locks', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p4al-'))
+    try {
+      cpSync(join(REPO_ROOT, 'data'), join(tmp, 'data'), { recursive: true })
+      const rctPath = join(tmp, 'data/observations/real-world-rcts.jsonl')
+      const baseRob = {
+        study_id: 'p4al-base',
+        title: 'Pass 4al Fixture',
+        study_type: 'causal_econometric_study',
+        field_id: 'field/economics-finance',
+        sample_size_n: null,
+        measured_effect_pct: null,
+        perceived_effect_pct: null,
+        ci_low: null,
+        ci_high: null,
+        published_at: '2024-01-01',
+        source_id: 'src-p506-acemoglu-restrepo-2020-jpe',
+        caveats: 'Pass 4al negative test fixture.',
+        study_design: 'quasi_experimental_iv_shift_share',
+        domain_pillar: 'physical_robotics',
+        novelty_tier: 'not_applicable',
+        control_baseline: 'quasi_experimental_counterfactual',
+        outcome_metric: 'Employment change',
+        tool_or_model_evaluated: 'Industrial robots',
+        physical_or_clinical_verified: 'not_applicable',
+        evidence_tier: 'E1_DISCLOSED_EXACT',
+        country_or_region: 'United States',
+        institutional_regime: 'us_wage_arbitrage',
+        analysis_unit_level: 'local_labor_market',
+        identification_strategy: 'Shift-share IV',
+        sample_period: '2010-2020',
+        employment_effect_direction: 'negative_displacement',
+        wage_effect_summary: 'Negative wages.',
+        secondary_source_ids: []
+      }
+      const badRows = [
+        {
+          ...baseRob,
+          study_id: 'p4al-missing-meta',
+          wage_effect_summary: null,
+          sample_period: null
+        },
+        {
+          ...baseRob,
+          study_id: 'p4al-dup-fk',
+          secondary_source_ids: ['src-p506-faber-2020-jie', 'src-p506-faber-2020-jie', baseRob.source_id]
+        },
+        {
+          ...baseRob,
+          study_id: 'p4al-iv-nocontrol',
+          control_baseline: 'observational_no_control'
+        },
+        {
+          ...baseRob,
+          study_id: 'p4al-obs-effect',
+          study_design: 'observational_enterprise_audit',
+          control_baseline: 'human_standard_tools',
+          measured_effect_pct: 5.0
+        },
+        {
+          ...baseRob,
+          study_id: 'p4al-bad-tier',
+          novelty_tier: 'tier1_in_silico_screening',
+          physical_or_clinical_verified: 'in_silico_only'
+        }
+      ]
+      writeFileSync(rctPath, `${badRows.map((r) => JSON.stringify(r)).join('\n')}\n`, 'utf-8')
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(
+        rep.errors.some(
+          (e) => e.location.includes('p4al-missing-meta') && e.message.includes('Pass 4al causal metadata completeness')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some((e) => e.location.includes('p4al-dup-fk') && e.message.includes('contains duplicate entries'))
+      ).toBe(true)
+      expect(
+        rep.errors.some((e) => e.location.includes('p4al-dup-fk') && e.message.includes('repeats primary source_id'))
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.location.includes('p4al-iv-nocontrol') &&
+            e.message.includes('Pass 4al quasi-experimental pairing violation')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) => e.location.includes('p4al-obs-effect') && e.message.includes('Pass 4al observational audit violation')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) => e.location.includes('p4al-bad-tier') && e.message.includes('Pass 4al non-discovery lock violation')
+        )
+      ).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4al 5-regime coverage lock'))).toBe(true)
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }

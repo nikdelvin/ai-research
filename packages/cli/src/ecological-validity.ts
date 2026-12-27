@@ -411,7 +411,11 @@ export const analyzeEcologicalValidity = (dbPath: string): EcologicalValidityRep
   }
   const db = new Database(dbPath, { readonly: true })
   try {
-    const rows = db.query('SELECT * FROM v_ecological_ground_truth').all() as EcologicalGroundTruthRow[]
+    const rows = db
+      .query(
+        "SELECT * FROM v_ecological_ground_truth WHERE domain_pillar IS NULL OR domain_pillar != 'physical_robotics'"
+      )
+      .all() as EcologicalGroundTruthRow[]
     const placeholders = BENCHMARK_CHASM_IDS.map(() => '?').join(', ')
     const benchRows = db
       .query(

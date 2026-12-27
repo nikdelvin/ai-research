@@ -187,7 +187,14 @@
     (681.8x-865.8x API drop => 3.69x-3.87x spend at eps_c=1.2; 5-hyperscaler TTM CapEx $709.807B = 4.314% COE vs.
     1.130% FY22; $1,014.01B-$1,861.98B/yr hurdle = 6.16%-11.32% COE) coexisting w/ -14.98% software Labor-Jevons
     contraction, Kaleckian ΔC -$826.70B/yr (-5pp, ΔMPC=0.50 = 0.815x low hurdle), and dual-tier receipt shocks at -5pp
-    (-8.56% US federal [84.14%-86.19%] vs. -5.53% OECD narrow / -6.78% broad) — 0/16 collapse triggers hit
+    (-8.56% US federal [84.14%-86.19%] vs. -5.53% OECD narrow / -6.78% broad) — 0/16 collapse triggers hit.
+    Physical causal-econometrics front (P5.06, v_robotics_causal_econometrics, 24 SHA-verified studies across 6
+    regimes, 0 pooled grand mean): US CZs contract (-0.2 pp emp/pop, -0.42% wages per +1/1,000, JPE 2020; 50-70%
+    wage-structure shift, Ecta 2022), DE absorbs incumbents via services (Dauth JEEA 2021), aging JP grows (+2.2%,
+    JoLE 2024), CN CFPS adjusts sharply (-1% LFP, -7% emp, -8% hourly earnings, +8% survivor hrs per 1-SD, EJ 2024);
+    firm-vs-market wedge flips 7/8 firm/plant (pos/mixed) vs. 4/6 local-market/worker-panel (negative displacement);
+    Amazon AMR density jumped +88.0% (3,374.4->6,345.2/10k, 2022-2025) vs. -2.0% headcount from 2021 peak
+    (1.608M->1.576M) while US NAICS 493 warehousing grew +123.7% (2015-2025).
   linked_blocker_ids:
     - blk/macro-demand-fiscal-shock
   favors_regime_ids:
@@ -202,6 +209,11 @@
     CS/CE degree supply surges, and pre-2019 secular labor-share trends confound AI displacement claims while
     U-3 stays 4.0%, prime-age EPOP sits at 80.7%, Information JOLTS rebounded to 3.9%, incumbent real wages beat
     CPI (+2.96%-4.96%), and Legal (+6.20%), Consulting (+5.28%), and Scientific R&D (+2.37%) hit all-time highs.
+    On the physical front (P5.06), Aghion et al. (HAL 2020, France) find +0.28 industry employment elasticity under
+    international competition, Graetz-Michaels (REStat 2018) find +0.36 pp annual LP growth with non-negative total
+    employment, Klenert et al. (EID 2023) report positive EU-28 aggregate employment links, yet Hyejin Kim (2024)
+    finds dampened Korean job vacancies and Park-Shin (ADB WPS 2025) observe no productivity synergy for joint AI+robot
+    adoption — confirming adjustment concentrates on youth entrants and routine workers even when headline U-3 stays tight.
   empirical_status: partially_observed
   source_ids:
     - src-tesla-optimus-20k-week-2026

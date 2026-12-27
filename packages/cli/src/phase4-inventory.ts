@@ -666,8 +666,12 @@ export const buildPhase4CoverageInventory = (
       })
     }
 
-    // Domain G: real_world_rcts (47)
-    const rctRows = db.query('SELECT * FROM real_world_rcts ORDER BY domain_pillar, study_id').all() as {
+    // Domain G: real_world_rcts (47 — excluding Ring 2B physical_robotics rows added in P5.06)
+    const rctRows = db
+      .query(
+        "SELECT * FROM real_world_rcts WHERE domain_pillar IS NULL OR domain_pillar != 'physical_robotics' ORDER BY domain_pillar, study_id"
+      )
+      .all() as {
       readonly study_id: string
       readonly title: string
       readonly domain_pillar: string | null

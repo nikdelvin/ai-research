@@ -309,6 +309,30 @@ export const CompositeIndexPointSchema = z.object({
   source_id: SlugIdSchema
 })
 
+export const InstitutionalRegimeSchema = z.enum([
+  'us_wage_arbitrage',
+  'eu_union_retraining_and_firm',
+  'jp_kr_aging_shortage_pull',
+  'cn_wage_demographic_transition',
+  'enterprise_warehouse_fulfillment',
+  'cross_country_multi_regime'
+])
+
+export const AnalysisUnitLevelSchema = z.enum([
+  'local_labor_market',
+  'firm_or_plant',
+  'industry_or_country',
+  'worker_panel',
+  'enterprise_facility'
+])
+
+export const EmploymentEffectDirectionSchema = z.enum([
+  'negative_displacement',
+  'null_or_offset_reallocation',
+  'positive_complementary_or_scale',
+  'mixed_firm_gain_market_loss'
+])
+
 export const RealWorldImpactStudySchema = z.object({
   study_id: SlugIdSchema,
   title: z.string().min(1),
@@ -317,7 +341,8 @@ export const RealWorldImpactStudySchema = z.object({
     'clinical_trial',
     'legal_study',
     'verified_scientific_discovery',
-    'enterprise_deployment'
+    'enterprise_deployment',
+    'causal_econometric_study'
   ]),
   field_id: NamespacedIdSchema,
   sample_size_n: z.number().int().positive().nullable().default(null),
@@ -334,6 +359,8 @@ export const RealWorldImpactStudySchema = z.object({
       'rct_field_experiment',
       'prospective_clinical_trial',
       'quasi_experimental_di_d',
+      'quasi_experimental_iv_shift_share',
+      'quasi_experimental_event_study',
       'observational_enterprise_audit',
       'scientific_discovery_benchmark',
       'scientific_discovery_experimental'
@@ -369,6 +396,7 @@ export const RealWorldImpactStudySchema = z.object({
       'human_standard_tools',
       'prior_sota_algorithm',
       'prior_model_generation',
+      'quasi_experimental_counterfactual',
       'observational_no_control'
     ])
     .nullable()
@@ -379,7 +407,15 @@ export const RealWorldImpactStudySchema = z.object({
     .enum(['verified_independent', 'verified_author_lab', 'in_silico_only', 'disputed_or_partial', 'not_applicable'])
     .nullable()
     .default(null),
-  evidence_tier: EvidenceTierSchema.nullable().default(null)
+  evidence_tier: EvidenceTierSchema.nullable().default(null),
+  country_or_region: z.string().min(2).nullable().default(null),
+  institutional_regime: InstitutionalRegimeSchema.nullable().default(null),
+  analysis_unit_level: AnalysisUnitLevelSchema.nullable().default(null),
+  identification_strategy: z.string().min(5).nullable().default(null),
+  sample_period: z.string().min(4).nullable().default(null),
+  employment_effect_direction: EmploymentEffectDirectionSchema.nullable().default(null),
+  wage_effect_summary: z.string().min(5).nullable().default(null),
+  secondary_source_ids: z.array(SlugIdSchema).default([])
 })
 
 export const PrimarySourceSchema = z

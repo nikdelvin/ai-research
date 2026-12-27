@@ -2810,7 +2810,70 @@ describe('@ai-research/schema governance and policy invariants', () => {
     expect(rctSpec?.searchFields?.body).toContain('novelty_tier')
     expect(rctSpec?.searchFields?.body).toContain('outcome_metric')
     expect(rctSpec?.searchFields?.body).toContain('tool_or_model_evaluated')
+    expect(rctSpec?.searchFields?.body).toContain('institutional_regime')
+    expect(rctSpec?.searchFields?.body).toContain('employment_effect_direction')
+    expect(rctSpec?.fks.some((fk) => fk.field === 'secondary_source_ids' && fk.isArray === true)).toBe(true)
     expect(DATASET_MANIFEST.length).toBe(55)
+
+    // P5.06 additive causal econometrics fields keep legacy defaults and reject invalid enums
+    const legacyDefaults = RealWorldImpactStudySchema.parse({
+      study_id: 'study-legacy-p506-check',
+      title: 'Legacy Study Backward Compatibility',
+      study_type: 'rct_productivity',
+      field_id: 'field/software-engineering',
+      published_at: '2025-01-01',
+      source_id: 'src-metr-oss-dev-rct-early-2025',
+      caveats: 'Legacy check.'
+    })
+    expect(legacyDefaults.country_or_region).toBeNull()
+    expect(legacyDefaults.institutional_regime).toBeNull()
+    expect(legacyDefaults.analysis_unit_level).toBeNull()
+    expect(legacyDefaults.identification_strategy).toBeNull()
+    expect(legacyDefaults.sample_period).toBeNull()
+    expect(legacyDefaults.employment_effect_direction).toBeNull()
+    expect(legacyDefaults.wage_effect_summary).toBeNull()
+    expect(legacyDefaults.secondary_source_ids).toEqual([])
+
+    const causalOk = RealWorldImpactStudySchema.parse({
+      study_id: 'study-causal-p506-ok',
+      title: 'Causal Shift-Share IV Study',
+      study_type: 'causal_econometric_study',
+      field_id: 'field/economics-finance',
+      published_at: '2020-06-01',
+      source_id: 'src-p506-acemoglu-restrepo-2020-jpe',
+      caveats: 'Shift-share IV caveats.',
+      study_design: 'quasi_experimental_iv_shift_share',
+      domain_pillar: 'physical_robotics',
+      novelty_tier: 'not_applicable',
+      control_baseline: 'quasi_experimental_counterfactual',
+      outcome_metric: 'Employment-to-population ratio change per robot per 1,000 workers',
+      tool_or_model_evaluated: 'Industrial robots (IFR)',
+      physical_or_clinical_verified: 'not_applicable',
+      evidence_tier: 'E1_DISCLOSED_EXACT',
+      country_or_region: 'United States',
+      institutional_regime: 'us_wage_arbitrage',
+      analysis_unit_level: 'local_labor_market',
+      identification_strategy: 'Bartik shift-share IV using European robot penetration',
+      sample_period: '1990-2007',
+      employment_effect_direction: 'negative_displacement',
+      wage_effect_summary: 'Negative wage effect on local labor markets.',
+      secondary_source_ids: ['src-p506-faber-2020-jie']
+    })
+    expect(causalOk.institutional_regime).toBe('us_wage_arbitrage')
+    expect(causalOk.secondary_source_ids).toEqual(['src-p506-faber-2020-jie'])
+
+    for (const badPatch of [
+      { institutional_regime: 'mars_colony' },
+      { analysis_unit_level: 'galaxy' },
+      { employment_effect_direction: 'ambiguous_guess' }
+    ]) {
+      const bad = RealWorldImpactStudySchema.safeParse({
+        ...causalOk,
+        study_id: 'study-causal-p506-bad',
+        ...badPatch
+      })
+      expect(bad.success).toBe(false)
+    }
   })
 
   test('ClaimAuditRecordSchema supports additive P4.25 fields, legacy 13-field rows, FKs, FTS5, and strict enum/counter-evidence checks', () => {

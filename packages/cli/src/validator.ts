@@ -5176,6 +5176,131 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     }
   }
 
+  // Pass 4al: P5.06 Ring 2B physical_robotics causal econometrics completeness, 5-regime balance,
+  // secondary FK uniqueness, quasi-experimental/observational pairing, and non-discovery tier locks
+  const roboticsRcts = parsed.real_world_rcts.filter((row) => row.domain_pillar === 'physical_robotics')
+  if (roboticsRcts.length > 0) {
+    const regimeCounts = new Map<string, number>()
+    const quasiExpDesigns = new Set([
+      'quasi_experimental_iv_shift_share',
+      'quasi_experimental_event_study',
+      'quasi_experimental_di_d'
+    ])
+    const requiredCausalFields = [
+      'country_or_region',
+      'institutional_regime',
+      'analysis_unit_level',
+      'identification_strategy',
+      'sample_period',
+      'employment_effect_direction',
+      'wage_effect_summary'
+    ] as const
+    const requiredCoreRegimes = [
+      'us_wage_arbitrage',
+      'eu_union_retraining_and_firm',
+      'jp_kr_aging_shortage_pull',
+      'cn_wage_demographic_transition',
+      'enterprise_warehouse_fulfillment'
+    ] as const
+
+    for (let i = 0; i < roboticsRcts.length; i += 1) {
+      const row = roboticsRcts[i]
+      if (!row) continue
+      const studyId = String(row.study_id ?? i)
+      const loc = `${loaded.real_world_rcts.filePath}#${studyId}`
+      const primarySourceId = typeof row.source_id === 'string' ? row.source_id : ''
+      const studyDesign = typeof row.study_design === 'string' ? row.study_design : null
+      const controlBaseline = typeof row.control_baseline === 'string' ? row.control_baseline : null
+      const noveltyTier = typeof row.novelty_tier === 'string' ? row.novelty_tier : null
+      const verifiedStatus =
+        typeof row.physical_or_clinical_verified === 'string' ? row.physical_or_clinical_verified : null
+      const measured = typeof row.measured_effect_pct === 'number' ? row.measured_effect_pct : null
+      const ciLow = typeof row.ci_low === 'number' ? row.ci_low : null
+      const ciHigh = typeof row.ci_high === 'number' ? row.ci_high : null
+
+      const missingCausal: string[] = []
+      for (const field of requiredCausalFields) {
+        if (typeof row[field] !== 'string' || row[field].trim().length === 0) {
+          missingCausal.push(field)
+        }
+      }
+      if (missingCausal.length > 0) {
+        errors.push({
+          pass: 'policy',
+          table: 'real_world_rcts',
+          location: loc,
+          message: `Pass 4al causal metadata completeness violation: missing ${missingCausal.join(', ')}`
+        })
+      }
+
+      if (typeof row.institutional_regime === 'string') {
+        regimeCounts.set(row.institutional_regime, (regimeCounts.get(row.institutional_regime) ?? 0) + 1)
+      }
+
+      const secondarySources = Array.isArray(row.secondary_source_ids)
+        ? row.secondary_source_ids.filter((s): s is string => typeof s === 'string')
+        : []
+      if (new Set(secondarySources).size !== secondarySources.length) {
+        errors.push({
+          pass: 'policy',
+          table: 'real_world_rcts',
+          location: loc,
+          message: 'Pass 4al duplicate FK guard: secondary_source_ids contains duplicate entries'
+        })
+      }
+      if (secondarySources.includes(primarySourceId)) {
+        errors.push({
+          pass: 'policy',
+          table: 'real_world_rcts',
+          location: loc,
+          message: `Pass 4al duplicate FK guard: secondary_source_ids repeats primary source_id "${primarySourceId}"`
+        })
+      }
+
+      if (studyDesign !== null && quasiExpDesigns.has(studyDesign) && controlBaseline === 'observational_no_control') {
+        errors.push({
+          pass: 'policy',
+          table: 'real_world_rcts',
+          location: loc,
+          message: `Pass 4al quasi-experimental pairing violation: "${studyDesign}" cannot pair with control_baseline="observational_no_control"`
+        })
+      }
+      if (
+        studyDesign === 'observational_enterprise_audit' &&
+        (measured !== null || ciLow !== null || ciHigh !== null)
+      ) {
+        errors.push({
+          pass: 'policy',
+          table: 'real_world_rcts',
+          location: loc,
+          message:
+            'Pass 4al observational audit violation: observational_enterprise_audit must keep measured_effect_pct, ci_low, and ci_high null'
+        })
+      }
+
+      if (noveltyTier !== 'not_applicable' || verifiedStatus !== 'not_applicable') {
+        errors.push({
+          pass: 'policy',
+          table: 'real_world_rcts',
+          location: loc,
+          message: `Pass 4al non-discovery lock violation: physical_robotics requires novelty_tier="not_applicable" and physical_or_clinical_verified="not_applicable" (got "${String(noveltyTier)}", "${String(verifiedStatus)}")`
+        })
+      }
+    }
+
+    for (const regime of requiredCoreRegimes) {
+      const count = regimeCounts.get(regime) ?? 0
+      if (count < 2) {
+        errors.push({
+          pass: 'policy',
+          table: 'real_world_rcts',
+          location: loaded.real_world_rcts.filePath,
+          message: `Pass 4al 5-regime coverage lock: institutional_regime "${regime}" requires >= 2 studies (got ${count})`
+        })
+      }
+    }
+  }
+
   const totalRows = Object.values(counts).reduce((acc, n) => acc + n, 0)
 
   return {

@@ -189,7 +189,7 @@ describe('ecological-validity live SQLite integration', () => {
     try {
       byPillar = db
         .query(
-          'SELECT domain_pillar, COUNT(*) as n, SUM(CASE WHEN content_sha256 IS NOT NULL THEN 1 ELSE 0 END) as sha_ok FROM v_ecological_ground_truth GROUP BY domain_pillar ORDER BY domain_pillar'
+          "SELECT domain_pillar, COUNT(*) as n, SUM(CASE WHEN content_sha256 IS NOT NULL THEN 1 ELSE 0 END) as sha_ok FROM v_ecological_ground_truth WHERE domain_pillar IS NULL OR domain_pillar != 'physical_robotics' GROUP BY domain_pillar ORDER BY domain_pillar"
         )
         .all() as { domain_pillar: string; n: number; sha_ok: number }[]
     } finally {

@@ -64,6 +64,7 @@ import { analyzeRing1a } from './ring1a-analysis.ts'
 import { analyzeFields } from './ring1b-field-analysis.ts'
 import { buildRing1bCoverageInventory, writeRing1bInventoryArtifacts } from './ring1b-inventory.ts'
 import { analyzeRoboticsScaling, formatRoboticsScalingSummary } from './robotics-audit.ts'
+import { analyzeRobotLaborEconometrics, formatRobotLaborSummary } from './robotics-labor-econometrics.ts'
 import { analyzeSpofDag } from './spof-dag-analysis.ts'
 import { validateDataset } from './validator.ts'
 import { analyzeWeightsProliferation } from './weight-proliferation.ts'
@@ -1582,6 +1583,26 @@ const main = async (): Promise<void> => {
         ratio_x: p.claimed_to_verified_ratio,
         claims: p.claim_count,
         vlas: p.embodied_model_count
+      }))
+    )
+    return
+  }
+
+  if (command === 'analyze:robot-labor') {
+    const jsonFlag = args.includes('--json')
+    const report = analyzeRobotLaborEconometrics(dbPath)
+    if (jsonFlag) {
+      console.log(JSON.stringify(report, null, 2))
+      return
+    }
+    console.log(formatRobotLaborSummary(report))
+    console.table(
+      report.regimeMatrix.map((r) => ({
+        regime: r.regime,
+        studies: r.studyCount,
+        sha_ok: r.shaVerifiedCount,
+        scalar_pct: r.scalarEffectStudiesCount,
+        directions: JSON.stringify(r.byDirection)
       }))
     )
     return

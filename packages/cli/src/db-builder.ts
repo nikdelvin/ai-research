@@ -3584,6 +3584,52 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
       JOIN sources ps ON ps.source_id = oe.source_id
       ORDER BY oe.sector_group ASC, oe.employment_thousands DESC, oe.occ_id ASC
     `
+  },
+  {
+    name: 'v_robotics_causal_econometrics',
+    sql: `
+      CREATE VIEW v_robotics_causal_econometrics AS
+      SELECT
+        r.study_id,
+        r.title,
+        r.study_type,
+        r.study_design,
+        r.domain_pillar,
+        r.control_baseline,
+        r.evidence_tier,
+        r.country_or_region,
+        r.institutional_regime,
+        r.analysis_unit_level,
+        r.identification_strategy,
+        r.sample_period,
+        r.employment_effect_direction,
+        r.wage_effect_summary,
+        r.field_id,
+        f.name AS field_name,
+        r.sample_size_n,
+        r.measured_effect_pct,
+        r.ci_low,
+        r.ci_high,
+        r.outcome_metric,
+        r.tool_or_model_evaluated,
+        r.published_at,
+        r.source_id,
+        r.secondary_source_ids,
+        s.source_kind,
+        s.authors_or_org,
+        s.canonical_url,
+        s.license_spdx,
+        s.storage_mode,
+        s.content_sha256,
+        s.citation_count,
+        s.citation_velocity_per_yr,
+        r.caveats
+      FROM real_world_rcts r
+      JOIN fields f ON f.id = r.field_id
+      JOIN sources s ON s.source_id = r.source_id
+      WHERE r.domain_pillar = 'physical_robotics'
+      ORDER BY r.institutional_regime ASC, r.analysis_unit_level ASC, r.published_at DESC, r.study_id ASC
+    `
   }
 ]
 
