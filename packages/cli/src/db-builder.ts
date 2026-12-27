@@ -3050,6 +3050,71 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
       LEFT JOIN sources isrc ON isrc.source_id = sa.independent_source_id
       ORDER BY sa.security_domain ASC, sa.asymmetry_role ASC, sa.evaluated_at DESC, sa.audit_id ASC
     `
+  },
+  {
+    name: 'v_forecast_scorecard',
+    sql: `
+      CREATE VIEW v_forecast_scorecard AS
+      SELECT
+        f.forecast_id,
+        f.question_cluster_id,
+        f.forecaster_type,
+        f.forecast_domain,
+        f.horizon_bucket,
+        f.question_text,
+        f.resolution_metric_id,
+        f.resolution_threshold,
+        f.resolution_date,
+        f.registered_at,
+        f.git_commit_or_doi_anchor,
+        f.probability_0_to_1,
+        f.probability_low_0_to_1,
+        f.probability_high_0_to_1,
+        CASE
+          WHEN f.probability_low_0_to_1 IS NOT NULL AND f.probability_high_0_to_1 IS NOT NULL
+          THEN ROUND(f.probability_high_0_to_1 - f.probability_low_0_to_1, 4)
+          ELSE NULL
+        END AS uncertainty_band_width,
+        f.outcome_resolved,
+        CASE WHEN f.forecaster_type = 'ai_research_preregistered' THEN 1 ELSE 0 END AS is_preregistered,
+        CASE WHEN f.outcome_resolved IS NOT NULL THEN 1 ELSE 0 END AS is_resolved,
+        f.brier_score,
+        CASE
+          WHEN f.outcome_resolved IS NOT NULL
+          THEN ROUND(
+            (f.probability_0_to_1 - f.outcome_resolved) * (f.probability_0_to_1 - f.outcome_resolved),
+            6
+          )
+          ELSE NULL
+        END AS computed_brier_score,
+        f.log_loss,
+        CASE
+          WHEN f.outcome_resolved IS NOT NULL
+          THEN ROUND(
+            -(
+              f.outcome_resolved * LN(MIN(0.999999, MAX(0.000001, f.probability_0_to_1)))
+              + (1 - f.outcome_resolved) * LN(1 - MIN(0.999999, MAX(0.000001, f.probability_0_to_1)))
+            ),
+            6
+          )
+          ELSE NULL
+        END AS computed_log_loss,
+        f.evidence_tier,
+        f.issuer_org_id,
+        o.name AS issuer_org_name,
+        f.source_id,
+        s.canonical_url AS source_url,
+        s.content_sha256 AS source_sha256,
+        f.linked_regime_ids,
+        f.linked_blocker_ids,
+        f.resolution_criteria_summary,
+        f.rationale_and_anchor_summary,
+        f.counter_evidence_summary
+      FROM forecasts f
+      LEFT JOIN orgs o ON o.id = f.issuer_org_id
+      LEFT JOIN sources s ON s.source_id = f.source_id
+      ORDER BY f.forecast_domain ASC, f.horizon_bucket ASC, f.question_cluster_id ASC, f.forecaster_type ASC, f.forecast_id ASC
+    `
   }
 ]
 

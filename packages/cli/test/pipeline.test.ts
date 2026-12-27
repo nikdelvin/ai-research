@@ -128,7 +128,29 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(existsSync(dbResult.dbPath)).toBe(true)
       expect(existsSync(dbResult.croissantPath)).toBe(true)
       expect(dbResult.ftsIndexedRows).toBeGreaterThanOrEqual(200)
-      expect(dbResult.viewsWritten.length).toBe(48)
+      expect(dbResult.viewsWritten.length).toBe(49)
+      expect(existsSync(join(tmpDist, 'views', 'v_forecast_scorecard.json'))).toBe(true)
+      const fcstRows = JSON.parse(readFileSync(join(tmpDist, 'views', 'v_forecast_scorecard.json'), 'utf-8')) as {
+        forecast_id: string
+        probability_0_to_1: number
+        outcome_resolved: 0 | 1 | null
+        is_resolved: number
+        brier_score: number | null
+        computed_brier_score: number | null
+        log_loss: number | null
+        computed_log_loss: number | null
+      }[]
+      expect(fcstRows.length).toBeGreaterThanOrEqual(44)
+      for (const fr of fcstRows) {
+        if (fr.is_resolved === 1 && fr.outcome_resolved !== null) {
+          expect(fr.brier_score).not.toBeNull()
+          expect(fr.computed_brier_score).not.toBeNull()
+          expect(Math.abs((fr.brier_score ?? 0) - (fr.computed_brier_score ?? 0))).toBeLessThanOrEqual(1e-4)
+          expect(fr.log_loss).not.toBeNull()
+          expect(fr.computed_log_loss).not.toBeNull()
+          expect(Math.abs((fr.log_loss ?? 0) - (fr.computed_log_loss ?? 0))).toBeLessThanOrEqual(1e-3)
+        }
+      }
       expect(existsSync(join(tmpDist, 'views', 'v_security_threat_audits.json'))).toBe(true)
       const secRows = JSON.parse(readFileSync(join(tmpDist, 'views', 'v_security_threat_audits.json'), 'utf-8')) as {
         audit_id: string
@@ -4900,6 +4922,170 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       ).toBe(true)
       expect(
         rep.errors.some((e) => e.location.includes('pse-test-bad-liability') && e.message.includes('friction_domain'))
+      ).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  })
+
+  test('Pass 4af enforces all 7 forecast anchor, scoring, monotonicity, provenance, anti-hindsight, simplex, and non-advice invariants', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-pass4af-'))
+    try {
+      cpSync(join(REPO_ROOT, 'data'), join(tmp, 'data'), { recursive: true })
+      const fcstPath = join(tmp, 'data', 'audits', 'forecasts.jsonl')
+      const origFcst = readFileSync(fcstPath, 'utf-8').trimEnd()
+      const validSourceId = 'src-shiller-ie-data-2026'
+      const baseFcst = {
+        forecast_id: 'fcst-test-base',
+        forecaster_type: 'ai_research_preregistered',
+        question_text: 'Synthetic forecast test question for Pass 4af validation checks?',
+        resolution_metric_id: 'metric_test',
+        resolution_threshold: '>= 1.0',
+        resolution_date: '2030-12-31',
+        registered_at: '2026-12-27T04:00:00Z',
+        git_commit_or_doi_anchor: 'c79e21db7711dc2398e2677f5d70862f16dc128c',
+        probability_0_to_1: 0.4,
+        outcome_resolved: null,
+        brier_score: null,
+        log_loss: null,
+        question_cluster_id: 'cluster-test',
+        forecast_domain: 'macro_tfp_and_labor',
+        horizon_bucket: '2029_2030',
+        linked_regime_ids: [],
+        linked_blocker_ids: ['blk/macro-demand-fiscal-shock'],
+        source_id: validSourceId,
+        issuer_org_id: null,
+        evidence_tier: 'E5_STRUCTURAL_ESTIMATE',
+        probability_low_0_to_1: 0.25,
+        probability_high_0_to_1: 0.55,
+        resolution_criteria_summary: 'Resolved against official published federal series.',
+        rationale_and_anchor_summary: 'Anchored to live canonical SQLite baseline metrics.',
+        counter_evidence_summary: 'Steelman counter-evidence notes alternative trend.'
+      }
+      const badRows = [
+        // 1. Bad anchor
+        { ...baseFcst, forecast_id: 'fcst-test-bad-anchor', git_commit_or_doi_anchor: 'TBD_PENDING' },
+        // 2. Brier & log-loss mismatch on resolved row + unresolved with non-null brier
+        {
+          ...baseFcst,
+          forecast_id: 'fcst-test-bad-score',
+          forecaster_type: 'frontier_lab',
+          issuer_org_id: 'openai',
+          horizon_bucket: 'retrospective_scored',
+          outcome_resolved: 0,
+          brier_score: 0.99,
+          log_loss: 0.01
+        },
+        { ...baseFcst, forecast_id: 'fcst-test-premature-score', brier_score: 0.1 },
+        // 3. Inverted uncertainty band
+        {
+          ...baseFcst,
+          forecast_id: 'fcst-test-bad-band',
+          probability_low_0_to_1: 0.6,
+          probability_high_0_to_1: 0.3
+        },
+        // 4. Missing issuer_org_id on external forecaster + missing rationale
+        {
+          ...baseFcst,
+          forecast_id: 'fcst-test-missing-prov',
+          forecaster_type: 'economist_consensus',
+          issuer_org_id: null,
+          counter_evidence_summary: null
+        },
+        // 5. Anti-hindsight violation (resolution_date <= registered_at)
+        {
+          ...baseFcst,
+          forecast_id: 'fcst-test-hindsight',
+          resolution_date: '2026-12-27'
+        },
+        // 6. Broken macro-regime simplex at a new date (sum = 0.85)
+        {
+          ...baseFcst,
+          forecast_id: 'fcst-test-simplex-a',
+          forecast_domain: 'macro_regime',
+          resolution_date: '2032-12-31',
+          linked_regime_ids: ['regime-a-fast-rsi'],
+          probability_0_to_1: 0.05,
+          probability_low_0_to_1: 0.01,
+          probability_high_0_to_1: 0.1
+        },
+        {
+          ...baseFcst,
+          forecast_id: 'fcst-test-simplex-b',
+          forecast_domain: 'macro_regime',
+          resolution_date: '2032-12-31',
+          linked_regime_ids: ['regime-b-jagged-tool-ai'],
+          probability_0_to_1: 0.2,
+          probability_low_0_to_1: 0.1,
+          probability_high_0_to_1: 0.3
+        },
+        {
+          ...baseFcst,
+          forecast_id: 'fcst-test-simplex-c',
+          forecast_domain: 'macro_regime',
+          resolution_date: '2032-12-31',
+          linked_regime_ids: ['regime-c-multi-wave-scurves'],
+          probability_0_to_1: 0.2,
+          probability_low_0_to_1: 0.1,
+          probability_high_0_to_1: 0.3
+        },
+        {
+          ...baseFcst,
+          forecast_id: 'fcst-test-simplex-d',
+          forecast_domain: 'macro_regime',
+          resolution_date: '2032-12-31',
+          linked_regime_ids: ['regime-d-physical-institutional-saturation'],
+          probability_0_to_1: 0.2,
+          probability_low_0_to_1: 0.1,
+          probability_high_0_to_1: 0.3
+        },
+        {
+          ...baseFcst,
+          forecast_id: 'fcst-test-simplex-e',
+          forecast_domain: 'macro_regime',
+          resolution_date: '2032-12-31',
+          linked_regime_ids: ['regime-e-bubble-reset-digestion'],
+          probability_0_to_1: 0.2,
+          probability_low_0_to_1: 0.1,
+          probability_high_0_to_1: 0.3
+        },
+        // 7. Non-investment-advice violation
+        {
+          ...baseFcst,
+          forecast_id: 'fcst-test-advice',
+          rationale_and_anchor_summary: 'This implies a strong buy opportunity in GPU stocks.'
+        }
+      ]
+      const sep = origFcst.length > 0 ? '\n' : ''
+      writeFileSync(fcstPath, `${origFcst}${sep}${badRows.map((r) => JSON.stringify(r)).join('\n')}\n`)
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(rep.errors.some((e) => e.location.includes('fcst-test-bad-anchor') && e.message.includes('DOI'))).toBe(
+        true
+      )
+      expect(
+        rep.errors.some((e) => e.location.includes('fcst-test-bad-score') && e.message.includes('brier_score'))
+      ).toBe(true)
+      expect(rep.errors.some((e) => e.location.includes('fcst-test-bad-score') && e.message.includes('log_loss'))).toBe(
+        true
+      )
+      expect(
+        rep.errors.some((e) => e.location.includes('fcst-test-premature-score') && e.message.includes('unresolved'))
+      ).toBe(true)
+      expect(rep.errors.some((e) => e.location.includes('fcst-test-bad-band') && e.message.includes('exceeds'))).toBe(
+        true
+      )
+      expect(
+        rep.errors.some((e) => e.location.includes('fcst-test-missing-prov') && e.message.includes('issuer_org_id'))
+      ).toBe(true)
+      expect(
+        rep.errors.some((e) => e.location.includes('fcst-test-hindsight') && e.message.includes('anti-hindsight'))
+      ).toBe(true)
+      expect(
+        rep.errors.some((e) => e.location.includes('macro_regime@2032-12-31') && e.message.includes('0.850000'))
+      ).toBe(true)
+      expect(
+        rep.errors.some((e) => e.location.includes('fcst-test-advice') && e.message.includes('non-investment-advice'))
       ).toBe(true)
     } finally {
       rmSync(tmp, { recursive: true, force: true })

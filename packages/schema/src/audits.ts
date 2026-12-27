@@ -87,6 +87,23 @@ export const ClaimAuditRecordSchema = z.object({
   counter_evidence_summary: z.string().min(10).nullable().default(null)
 })
 
+export const ForecastDomainSchema = z.enum([
+  'macro_regime',
+  'computer_use_agentic_security',
+  'ai_rd_rsi_proxies',
+  'spof_supply_and_insurability',
+  'capex_credit_equity_gpu_cycle',
+  'macro_tfp_and_labor'
+])
+
+export const ForecastHorizonBucketSchema = z.enum([
+  'retrospective_scored',
+  '2027_2028',
+  '2029_2030',
+  '2031_2035',
+  '2036_2040_plus'
+])
+
 export const ForecastEntrySchema = z.object({
   forecast_id: SlugIdSchema,
   forecaster_type: z.enum(['ai_research_preregistered', 'frontier_lab', 'metaculus_community', 'economist_consensus']),
@@ -102,7 +119,20 @@ export const ForecastEntrySchema = z.object({
     .nullable()
     .default(null),
   brier_score: z.number().min(0).max(1).nullable().default(null),
-  log_loss: z.number().nonnegative().nullable().default(null)
+  log_loss: z.number().nonnegative().nullable().default(null),
+  question_cluster_id: SlugIdSchema.nullable().default(null),
+  forecast_domain: ForecastDomainSchema.nullable().default(null),
+  horizon_bucket: ForecastHorizonBucketSchema.nullable().default(null),
+  linked_regime_ids: z.array(SlugIdSchema).default([]),
+  linked_blocker_ids: z.array(NamespacedIdSchema).default([]),
+  source_id: SlugIdSchema.nullable().default(null),
+  issuer_org_id: SlugIdSchema.nullable().default(null),
+  evidence_tier: EvidenceTierSchema.nullable().default(null),
+  probability_low_0_to_1: z.number().min(0).max(1).nullable().default(null),
+  probability_high_0_to_1: z.number().min(0).max(1).nullable().default(null),
+  resolution_criteria_summary: z.string().min(15).nullable().default(null),
+  rationale_and_anchor_summary: z.string().min(15).nullable().default(null),
+  counter_evidence_summary: z.string().min(10).nullable().default(null)
 })
 
 export const PrismaScreeningLogSchema = z.object({
@@ -185,7 +215,10 @@ export type RegimeHypothesis = z.infer<typeof RegimeHypothesisSchema>
 export type ClaimAuditDimension = z.infer<typeof ClaimAuditDimensionSchema>
 export type ClaimAuditRecord = z.infer<typeof ClaimAuditRecordSchema>
 export type ClaimAuditRecordInput = z.input<typeof ClaimAuditRecordSchema>
+export type ForecastDomain = z.infer<typeof ForecastDomainSchema>
+export type ForecastHorizonBucket = z.infer<typeof ForecastHorizonBucketSchema>
 export type ForecastEntry = z.infer<typeof ForecastEntrySchema>
+export type ForecastEntryInput = z.input<typeof ForecastEntrySchema>
 export type PrismaScreeningLog = z.infer<typeof PrismaScreeningLogSchema>
 export type SecurityAsymmetryRole = z.infer<typeof SecurityAsymmetryRoleSchema>
 export type SecurityThreatAudit = z.infer<typeof SecurityThreatAuditSchema>

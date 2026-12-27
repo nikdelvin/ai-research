@@ -890,7 +890,24 @@ export const DATASET_MANIFEST: readonly DatasetEntrySpec[] = [
     format: 'jsonl',
     primaryKey: 'forecast_id',
     schema: ForecastEntrySchema,
-    fks: []
+    fks: [
+      { field: 'linked_regime_ids', targetTable: 'regimes', isArray: true },
+      { field: 'linked_blocker_ids', targetTable: 'blockers', isArray: true },
+      { field: 'source_id', targetTable: 'sources', nullable: true },
+      { field: 'issuer_org_id', targetTable: 'orgs', nullable: true }
+    ],
+    searchFields: {
+      title: 'question_text',
+      body: [
+        'forecast_domain',
+        'horizon_bucket',
+        'forecaster_type',
+        'resolution_metric_id',
+        'resolution_criteria_summary',
+        'rationale_and_anchor_summary',
+        'counter_evidence_summary'
+      ]
+    }
   },
   {
     table: 'prisma_logs',

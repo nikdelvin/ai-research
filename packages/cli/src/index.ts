@@ -25,6 +25,7 @@ import { auditClaims } from './claim-auditor.ts'
 import { analyzeCyberAsymmetry } from './cyber-asymmetry.ts'
 import { buildDatabase } from './db-builder.ts'
 import { analyzeEcologicalValidity } from './ecological-validity.ts'
+import { scoreForecasts } from './forecast-scorer.ts'
 import { analyzeIdentityMilitary } from './identity-military.ts'
 import { analyzeMacroDebt } from './macro-debt-analysis.ts'
 import { buildModelCoverageInventory, writeModelInventoryArtifacts } from './model-inventory.ts'
@@ -98,6 +99,7 @@ Usage:
   bun run analyze:cbrn [--json]                                 Run Ring 4 P4.29 CBRN dual-use uplift vs. wet-lab reality suite
   bun run analyze:alignment [--json]                            Run Ring 4 P4.30 empirical alignment, RLVR reward hacking & AI control suite
   bun run analyze:identity-military [--json]                    Run Ring 4 P4.31 identity collapse, deepfake fraud & autonomous military suite
+  bun run score-forecasts [--json]                              Run Ring 4 P4.32 pre-registered forecast set v1, Brier/Murphy & simplex scorer
   bun run inventory:models [--json] [--write] [--html <path>]   Generate 5-state epistemic 1,199-model coverage inventory & gap audit
   bun run inventory:ring1b [--json] [--write] [--html <path>]   Generate 5-domain Ring 1B epistemic coverage inventory & HTML explorer
   bun run runner:status [--json]                                Show Autonomous Phase Runner (Phases 4-8) state & remaining steps
@@ -953,6 +955,47 @@ const main = async (): Promise<void> => {
     return
   }
 
+  if (command === 'score-forecasts') {
+    const jsonFlag = args.includes('--json')
+    const report = scoreForecasts(dbPath)
+    if (jsonFlag) {
+      console.log(JSON.stringify(report, null, 2))
+      return
+    }
+    console.log('=== Ring 4 P4.32 Pre-Registered Multi-Decade Forecast Set v1 & Brier/Murphy Scorer ===')
+    console.log(`POLICY: ${report.antiPoolingPolicy}`)
+    console.log(`NOTICE: ${report.nonInvestmentAdviceNotice}`)
+    console.log(
+      `Forecasts: ${report.totals.totalForecasts} (prereg=${report.totals.preregisteredCount}, external=${report.totals.externalBaselineCount}, resolved=${report.totals.resolvedCount}, unresolved=${report.totals.unresolvedCount}) | Domains=${report.totals.domainsPopulatedCount}/6 | Types=${report.totals.forecasterTypesPopulated.join(', ')} | SHA-ok=${report.totals.shaVerifiedSources}, null-SHA=${report.totals.nullShaSources}`
+    )
+    console.table(report.byForecasterType)
+    console.table(report.byDomain)
+    console.log('--- Macro-Regime A-E Probability Simplices ---')
+    console.table(
+      report.regimeSimplices.map((s) => ({
+        date: s.resolutionDate,
+        n: s.rowCount,
+        sum: s.sum,
+        valid: s.valid,
+        entropy_bits: s.shannonEntropyBits,
+        dominant: s.dominantRegimeId,
+        p_dom: s.dominantProbability
+      }))
+    )
+    console.log('--- Paired Baseline Divergence (Zero Cross-Domain Pooling) ---')
+    console.table(
+      report.pairedBaselineDivergence.map((d) => ({
+        cluster: d.questionClusterId,
+        prereg_p: d.preregisteredProb,
+        baseline_type: d.baselineForecasterType,
+        baseline_p: d.baselineProb,
+        delta: d.deltaPreregMinusBaseline,
+        resolved: d.baselineResolved
+      }))
+    )
+    return
+  }
+
   if (command === 'analyze:identity-military') {
     const jsonFlag = args.includes('--json')
     const report = analyzeIdentityMilitary(dbPath)
@@ -1007,6 +1050,47 @@ const main = async (): Promise<void> => {
         verdict: h.verdict,
         sup_audits: h.supportingAuditIds.length,
         dis_audits: h.disconfirmingAuditIds.length
+      }))
+    )
+    return
+  }
+
+  if (command === 'score-forecasts') {
+    const jsonFlag = args.includes('--json')
+    const report = scoreForecasts(dbPath)
+    if (jsonFlag) {
+      console.log(JSON.stringify(report, null, 2))
+      return
+    }
+    console.log('=== Ring 4 P4.32 Pre-Registered Multi-Decade Forecast Set v1 & Brier/Murphy Scorer ===')
+    console.log(`POLICY: ${report.antiPoolingPolicy}`)
+    console.log(`NOTICE: ${report.nonInvestmentAdviceNotice}`)
+    console.log(
+      `Forecasts: ${report.totals.totalForecasts} (prereg=${report.totals.preregisteredCount}, external=${report.totals.externalBaselineCount}, resolved=${report.totals.resolvedCount}, unresolved=${report.totals.unresolvedCount}) | Domains=${report.totals.domainsPopulatedCount}/6 | Types=${report.totals.forecasterTypesPopulated.join(', ')} | SHA-ok=${report.totals.shaVerifiedSources}, null-SHA=${report.totals.nullShaSources}`
+    )
+    console.table(report.byForecasterType)
+    console.table(report.byDomain)
+    console.log('--- Macro-Regime A-E Probability Simplices ---')
+    console.table(
+      report.regimeSimplices.map((s) => ({
+        date: s.resolutionDate,
+        n: s.rowCount,
+        sum: s.sum,
+        valid: s.valid,
+        entropy_bits: s.shannonEntropyBits,
+        dominant: s.dominantRegimeId,
+        p_dom: s.dominantProbability
+      }))
+    )
+    console.log('--- Paired Baseline Divergence (Zero Cross-Domain Pooling) ---')
+    console.table(
+      report.pairedBaselineDivergence.map((d) => ({
+        cluster: d.questionClusterId,
+        prereg_p: d.preregisteredProb,
+        baseline_type: d.baselineForecasterType,
+        baseline_p: d.baselineProb,
+        delta: d.deltaPreregMinusBaseline,
+        resolved: d.baselineResolved
       }))
     )
     return
@@ -1083,6 +1167,47 @@ const main = async (): Promise<void> => {
     return
   }
 
+  if (command === 'score-forecasts') {
+    const jsonFlag = args.includes('--json')
+    const report = scoreForecasts(dbPath)
+    if (jsonFlag) {
+      console.log(JSON.stringify(report, null, 2))
+      return
+    }
+    console.log('=== Ring 4 P4.32 Pre-Registered Multi-Decade Forecast Set v1 & Brier/Murphy Scorer ===')
+    console.log(`POLICY: ${report.antiPoolingPolicy}`)
+    console.log(`NOTICE: ${report.nonInvestmentAdviceNotice}`)
+    console.log(
+      `Forecasts: ${report.totals.totalForecasts} (prereg=${report.totals.preregisteredCount}, external=${report.totals.externalBaselineCount}, resolved=${report.totals.resolvedCount}, unresolved=${report.totals.unresolvedCount}) | Domains=${report.totals.domainsPopulatedCount}/6 | Types=${report.totals.forecasterTypesPopulated.join(', ')} | SHA-ok=${report.totals.shaVerifiedSources}, null-SHA=${report.totals.nullShaSources}`
+    )
+    console.table(report.byForecasterType)
+    console.table(report.byDomain)
+    console.log('--- Macro-Regime A-E Probability Simplices ---')
+    console.table(
+      report.regimeSimplices.map((s) => ({
+        date: s.resolutionDate,
+        n: s.rowCount,
+        sum: s.sum,
+        valid: s.valid,
+        entropy_bits: s.shannonEntropyBits,
+        dominant: s.dominantRegimeId,
+        p_dom: s.dominantProbability
+      }))
+    )
+    console.log('--- Paired Baseline Divergence (Zero Cross-Domain Pooling) ---')
+    console.table(
+      report.pairedBaselineDivergence.map((d) => ({
+        cluster: d.questionClusterId,
+        prereg_p: d.preregisteredProb,
+        baseline_type: d.baselineForecasterType,
+        baseline_p: d.baselineProb,
+        delta: d.deltaPreregMinusBaseline,
+        resolved: d.baselineResolved
+      }))
+    )
+    return
+  }
+
   if (command === 'analyze:cbrn') {
     const jsonFlag = args.includes('--json')
     const report = analyzeCbrnUplift(dbPath)
@@ -1143,6 +1268,47 @@ const main = async (): Promise<void> => {
         verdict: h.verdict,
         sup_audits: h.supportingAuditIds.length,
         dis_audits: h.disconfirmingAuditIds.length
+      }))
+    )
+    return
+  }
+
+  if (command === 'score-forecasts') {
+    const jsonFlag = args.includes('--json')
+    const report = scoreForecasts(dbPath)
+    if (jsonFlag) {
+      console.log(JSON.stringify(report, null, 2))
+      return
+    }
+    console.log('=== Ring 4 P4.32 Pre-Registered Multi-Decade Forecast Set v1 & Brier/Murphy Scorer ===')
+    console.log(`POLICY: ${report.antiPoolingPolicy}`)
+    console.log(`NOTICE: ${report.nonInvestmentAdviceNotice}`)
+    console.log(
+      `Forecasts: ${report.totals.totalForecasts} (prereg=${report.totals.preregisteredCount}, external=${report.totals.externalBaselineCount}, resolved=${report.totals.resolvedCount}, unresolved=${report.totals.unresolvedCount}) | Domains=${report.totals.domainsPopulatedCount}/6 | Types=${report.totals.forecasterTypesPopulated.join(', ')} | SHA-ok=${report.totals.shaVerifiedSources}, null-SHA=${report.totals.nullShaSources}`
+    )
+    console.table(report.byForecasterType)
+    console.table(report.byDomain)
+    console.log('--- Macro-Regime A-E Probability Simplices ---')
+    console.table(
+      report.regimeSimplices.map((s) => ({
+        date: s.resolutionDate,
+        n: s.rowCount,
+        sum: s.sum,
+        valid: s.valid,
+        entropy_bits: s.shannonEntropyBits,
+        dominant: s.dominantRegimeId,
+        p_dom: s.dominantProbability
+      }))
+    )
+    console.log('--- Paired Baseline Divergence (Zero Cross-Domain Pooling) ---')
+    console.table(
+      report.pairedBaselineDivergence.map((d) => ({
+        cluster: d.questionClusterId,
+        prereg_p: d.preregisteredProb,
+        baseline_type: d.baselineForecasterType,
+        baseline_p: d.baselineProb,
+        delta: d.deltaPreregMinusBaseline,
+        resolved: d.baselineResolved
       }))
     )
     return
@@ -1213,6 +1379,47 @@ const main = async (): Promise<void> => {
         verdict: h.verdict,
         sup_audits: h.supportingAuditIds.length,
         dis_audits: h.disconfirmingAuditIds.length
+      }))
+    )
+    return
+  }
+
+  if (command === 'score-forecasts') {
+    const jsonFlag = args.includes('--json')
+    const report = scoreForecasts(dbPath)
+    if (jsonFlag) {
+      console.log(JSON.stringify(report, null, 2))
+      return
+    }
+    console.log('=== Ring 4 P4.32 Pre-Registered Multi-Decade Forecast Set v1 & Brier/Murphy Scorer ===')
+    console.log(`POLICY: ${report.antiPoolingPolicy}`)
+    console.log(`NOTICE: ${report.nonInvestmentAdviceNotice}`)
+    console.log(
+      `Forecasts: ${report.totals.totalForecasts} (prereg=${report.totals.preregisteredCount}, external=${report.totals.externalBaselineCount}, resolved=${report.totals.resolvedCount}, unresolved=${report.totals.unresolvedCount}) | Domains=${report.totals.domainsPopulatedCount}/6 | Types=${report.totals.forecasterTypesPopulated.join(', ')} | SHA-ok=${report.totals.shaVerifiedSources}, null-SHA=${report.totals.nullShaSources}`
+    )
+    console.table(report.byForecasterType)
+    console.table(report.byDomain)
+    console.log('--- Macro-Regime A-E Probability Simplices ---')
+    console.table(
+      report.regimeSimplices.map((s) => ({
+        date: s.resolutionDate,
+        n: s.rowCount,
+        sum: s.sum,
+        valid: s.valid,
+        entropy_bits: s.shannonEntropyBits,
+        dominant: s.dominantRegimeId,
+        p_dom: s.dominantProbability
+      }))
+    )
+    console.log('--- Paired Baseline Divergence (Zero Cross-Domain Pooling) ---')
+    console.table(
+      report.pairedBaselineDivergence.map((d) => ({
+        cluster: d.questionClusterId,
+        prereg_p: d.preregisteredProb,
+        baseline_type: d.baselineForecasterType,
+        baseline_p: d.baselineProb,
+        delta: d.deltaPreregMinusBaseline,
+        resolved: d.baselineResolved
       }))
     )
     return

@@ -99,10 +99,10 @@ describe('P4.23 live SQLite integration via buildDatabase', () => {
     }
   })
 
-  test('produces 16 non-null scorecard rows, exact P4.20/P4.21 anchors, 0 forecasts, and finite JSON', () => {
+  test('produces 16 non-null scorecard rows, exact P4.20/P4.21 anchors, >=36 forecasts (post-P4.32), and finite JSON', () => {
     const report = analyzeAutomationDemand(dbPath)
     expect(report.stepId).toBe('P4.23')
-    expect(report.evidenceBoundaries.forecastsCount).toBe(0)
+    expect(report.evidenceBoundaries.forecastsCount).toBeGreaterThanOrEqual(36)
     expect(report.evidenceBoundaries.subjectiveBrierProbabilitiesAssigned).toBe(false)
     expect(report.scorecard.totalIndicators).toBe(16)
     expect(report.scorecard.nullValueCount).toBe(0)

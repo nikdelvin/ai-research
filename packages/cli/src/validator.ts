@@ -4132,6 +4132,257 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     }
   }
 
+  // Pass 4af: Pre-registered forecast & Brier-score ledger invariants (SHA/DOI anchor, exact scoring parity,
+  // uncertainty band monotonicity, required provenance/rationale, anti-hindsight temporal guard, macro-regime
+  // 5-state simplex integrity, and non-investment-advice prose hygiene)
+  const gitShaRe = /^[0-9a-f]{7,40}$/i
+  const doiAnchorRe = /^10\.\d{4,9}\/\S+$/i
+  const forbiddenAdviceRe =
+    /\b(?:buy\s+rating|strong\s+buy|short\s+sell|price\s+target\s+\$|go\s+long\s+on|investment\s+advice)\b/i
+  const canonicalRegimeIds = [
+    'regime-a-fast-rsi',
+    'regime-b-jagged-tool-ai',
+    'regime-c-multi-wave-scurves',
+    'regime-d-physical-institutional-saturation',
+    'regime-e-bubble-reset-digestion'
+  ] as const
+  const canonicalRegimeSet = new Set<string>(canonicalRegimeIds)
+  const macroRegimeSimplexByDate = new Map<string, { forecastId: string; regimeId: string; p: number }[]>()
+
+  for (let i = 0; i < parsed.forecasts.length; i += 1) {
+    const row = parsed.forecasts[i]
+    if (!row) continue
+    const forecastId = String(row.forecast_id ?? i)
+    const loc = `${loaded.forecasts.filePath}#${forecastId}`
+    const forecasterType = typeof row.forecaster_type === 'string' ? row.forecaster_type : ''
+    const resolutionDate = typeof row.resolution_date === 'string' ? row.resolution_date : ''
+    const registeredAt = typeof row.registered_at === 'string' ? row.registered_at : ''
+    const anchor = typeof row.git_commit_or_doi_anchor === 'string' ? row.git_commit_or_doi_anchor.trim() : ''
+    const prob = typeof row.probability_0_to_1 === 'number' ? row.probability_0_to_1 : Number.NaN
+    const probLow = typeof row.probability_low_0_to_1 === 'number' ? row.probability_low_0_to_1 : null
+    const probHigh = typeof row.probability_high_0_to_1 === 'number' ? row.probability_high_0_to_1 : null
+    const outcome = row.outcome_resolved === 0 || row.outcome_resolved === 1 ? row.outcome_resolved : null
+    const brier = typeof row.brier_score === 'number' ? row.brier_score : null
+    const logLoss = typeof row.log_loss === 'number' ? row.log_loss : null
+    const domain = typeof row.forecast_domain === 'string' ? row.forecast_domain : null
+    const horizonBucket = typeof row.horizon_bucket === 'string' ? row.horizon_bucket : null
+    const sourceId = typeof row.source_id === 'string' ? row.source_id : null
+    const issuerOrgId = typeof row.issuer_org_id === 'string' ? row.issuer_org_id : null
+    const evidenceTier = typeof row.evidence_tier === 'string' ? row.evidence_tier : null
+    const resCriteria = typeof row.resolution_criteria_summary === 'string' ? row.resolution_criteria_summary : null
+    const rationale = typeof row.rationale_and_anchor_summary === 'string' ? row.rationale_and_anchor_summary : null
+    const counterEvidence = typeof row.counter_evidence_summary === 'string' ? row.counter_evidence_summary : null
+    const linkedRegimes = Array.isArray(row.linked_regime_ids)
+      ? row.linked_regime_ids.filter((v): v is string => typeof v === 'string')
+      : []
+    const linkedBlockers = Array.isArray(row.linked_blocker_ids)
+      ? row.linked_blocker_ids.filter((v): v is string => typeof v === 'string')
+      : []
+
+    // 1. Valid Git SHA or DOI anchor
+    if (!gitShaRe.test(anchor) && !doiAnchorRe.test(anchor)) {
+      errors.push({
+        pass: 'policy',
+        table: 'forecasts',
+        location: loc,
+        message: `git_commit_or_doi_anchor "${anchor}" must be a 7-40 char hex Git SHA or valid DOI (10.xxxx/...)`
+      })
+    }
+
+    // 2. Exact scoring parity (Brier & clipped natural-log loss eps=1e-6)
+    if (outcome === null) {
+      if (brier !== null || logLoss !== null) {
+        errors.push({
+          pass: 'policy',
+          table: 'forecasts',
+          location: loc,
+          message: `unresolved forecast (outcome_resolved=null) must keep brier_score and log_loss null (got brier=${String(brier)}, log_loss=${String(logLoss)})`
+        })
+      }
+    } else if (Number.isFinite(prob)) {
+      const expectedBrier = (prob - outcome) ** 2
+      const pClip = Math.min(1 - 1e-6, Math.max(1e-6, prob))
+      const expectedLogLoss = -(outcome * Math.log(pClip) + (1 - outcome) * Math.log(1 - pClip))
+      if (brier === null || Math.abs(brier - expectedBrier) > 1e-4) {
+        errors.push({
+          pass: 'policy',
+          table: 'forecasts',
+          location: loc,
+          message: `brier_score (${String(brier)}) deviates from (p - y)^2 (${expectedBrier.toFixed(6)}) by > 1e-4`
+        })
+      }
+      if (logLoss === null || Math.abs(logLoss - expectedLogLoss) > 1e-3) {
+        errors.push({
+          pass: 'policy',
+          table: 'forecasts',
+          location: loc,
+          message: `log_loss (${String(logLoss)}) deviates from clipped natural log-loss (${expectedLogLoss.toFixed(6)}) by > 1e-3`
+        })
+      }
+    }
+
+    // 3. Uncertainty band monotonicity
+    if (probLow !== null && probLow > prob) {
+      errors.push({
+        pass: 'policy',
+        table: 'forecasts',
+        location: loc,
+        message: `probability_low_0_to_1 (${probLow}) exceeds probability_0_to_1 (${prob})`
+      })
+    }
+    if (probHigh !== null && prob > probHigh) {
+      errors.push({
+        pass: 'policy',
+        table: 'forecasts',
+        location: loc,
+        message: `probability_0_to_1 (${prob}) exceeds probability_high_0_to_1 (${probHigh})`
+      })
+    }
+    if (probLow !== null && probHigh !== null && probLow > probHigh) {
+      errors.push({
+        pass: 'policy',
+        table: 'forecasts',
+        location: loc,
+        message: `probability_low_0_to_1 (${probLow}) exceeds probability_high_0_to_1 (${probHigh})`
+      })
+    }
+
+    // 4. Required provenance, rationale & deduplicated links
+    const missingFields: string[] = []
+    if (domain === null) missingFields.push('forecast_domain')
+    if (horizonBucket === null) missingFields.push('horizon_bucket')
+    if (sourceId === null) missingFields.push('source_id')
+    if (evidenceTier === null) missingFields.push('evidence_tier')
+    if (resCriteria === null) missingFields.push('resolution_criteria_summary')
+    if (rationale === null) missingFields.push('rationale_and_anchor_summary')
+    if (counterEvidence === null) missingFields.push('counter_evidence_summary')
+    if (forecasterType !== 'ai_research_preregistered' && issuerOrgId === null) {
+      missingFields.push('issuer_org_id')
+    }
+    if (missingFields.length > 0) {
+      errors.push({
+        pass: 'policy',
+        table: 'forecasts',
+        location: loc,
+        message: `forecasts row requires non-null: ${missingFields.join(', ')}`
+      })
+    }
+
+    const seenRegimes = new Set<string>()
+    for (const rid of linkedRegimes) {
+      if (seenRegimes.has(rid)) {
+        errors.push({
+          pass: 'policy',
+          table: 'forecasts',
+          location: loc,
+          message: `duplicate linked_regime_ids entry "${rid}"`
+        })
+      } else {
+        seenRegimes.add(rid)
+      }
+    }
+    const seenBlk = new Set<string>()
+    for (const bid of linkedBlockers) {
+      if (seenBlk.has(bid)) {
+        errors.push({
+          pass: 'policy',
+          table: 'forecasts',
+          location: loc,
+          message: `duplicate linked_blocker_ids entry "${bid}"`
+        })
+      } else {
+        seenBlk.add(bid)
+      }
+    }
+
+    // 5. Anti-hindsight temporal guard
+    const registeredDate = registeredAt.slice(0, 10)
+    if (forecasterType === 'ai_research_preregistered') {
+      if (resolutionDate <= registeredDate) {
+        errors.push({
+          pass: 'policy',
+          table: 'forecasts',
+          location: loc,
+          message: `anti-hindsight violation: ai_research_preregistered resolution_date (${resolutionDate}) must be strictly after registered_at date (${registeredDate})`
+        })
+      }
+      if (horizonBucket === 'retrospective_scored') {
+        errors.push({
+          pass: 'policy',
+          table: 'forecasts',
+          location: loc,
+          message: 'ai_research_preregistered cannot use horizon_bucket="retrospective_scored"'
+        })
+      }
+    }
+    if (horizonBucket === 'retrospective_scored' && outcome === null) {
+      errors.push({
+        pass: 'policy',
+        table: 'forecasts',
+        location: loc,
+        message: 'horizon_bucket="retrospective_scored" requires non-null outcome_resolved (0 or 1)'
+      })
+    }
+
+    // 6. Collect macro-regime simplex rows
+    if (forecasterType === 'ai_research_preregistered' && domain === 'macro_regime') {
+      const targetRegimes = linkedRegimes.filter((r) => canonicalRegimeSet.has(r))
+      if (targetRegimes.length !== 1) {
+        errors.push({
+          pass: 'policy',
+          table: 'forecasts',
+          location: loc,
+          message: `ai_research_preregistered macro_regime row must link exactly 1 canonical regime ID in linked_regime_ids (got ${targetRegimes.length})`
+        })
+      } else if (targetRegimes[0] && Number.isFinite(prob)) {
+        const bucket = macroRegimeSimplexByDate.get(resolutionDate) ?? []
+        bucket.push({ forecastId, regimeId: targetRegimes[0], p: prob })
+        macroRegimeSimplexByDate.set(resolutionDate, bucket)
+      }
+    }
+
+    // 7. Non-investment-advice prose hygiene
+    for (const field of [row.question_text, resCriteria, rationale, counterEvidence]) {
+      if (typeof field !== 'string' || field.length === 0) continue
+      const match = field.match(forbiddenAdviceRe)
+      if (match) {
+        errors.push({
+          pass: 'policy',
+          table: 'forecasts',
+          location: loc,
+          message: `non-investment-advice prose hygiene violation: forbidden phrase "${match[0]}" detected`
+        })
+      }
+    }
+  }
+
+  for (const [resDate, entries] of macroRegimeSimplexByDate.entries()) {
+    const loc = `${loaded.forecasts.filePath}#macro_regime@${resDate}`
+    const regimeCounts = new Map<string, number>()
+    let sum = 0
+    for (const e of entries) {
+      regimeCounts.set(e.regimeId, (regimeCounts.get(e.regimeId) ?? 0) + 1)
+      sum += e.p
+    }
+    const missing = canonicalRegimeIds.filter((r) => (regimeCounts.get(r) ?? 0) === 0)
+    const duplicates = canonicalRegimeIds.filter((r) => (regimeCounts.get(r) ?? 0) > 1)
+    if (missing.length > 0 || duplicates.length > 0 || entries.length !== 5) {
+      errors.push({
+        pass: 'policy',
+        table: 'forecasts',
+        location: loc,
+        message: `macro_regime simplex at ${resDate} must contain all 5 regimes A-E exactly once (n=${entries.length}, missing=[${missing.join(', ')}], dup=[${duplicates.join(', ')}])`
+      })
+    } else if (Math.abs(sum - 1.0) > 0.001) {
+      errors.push({
+        pass: 'policy',
+        table: 'forecasts',
+        location: loc,
+        message: `macro_regime simplex at ${resDate} sums to ${sum.toFixed(6)} (expected 1.000 ± 0.001)`
+      })
+    }
+  }
+
   const totalRows = Object.values(counts).reduce((acc, n) => acc + n, 0)
 
   return {

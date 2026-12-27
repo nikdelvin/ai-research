@@ -2273,3 +2273,57 @@
   founded_year: 1885
   official_urls:
     - "https://www.gatech.edu"
+
+- id: metaculus
+  name: "Metaculus"
+  org_type: eval_org
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2015
+  official_urls:
+    - "https://www.metaculus.com"
+
+- id: philadelphia-fed
+  name: "Federal Reserve Bank of Philadelphia"
+  org_type: sovereign
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1914
+  official_urls:
+    - "https://www.philadelphiafed.org"
+
+- id: cbo
+  name: "Congressional Budget Office (U.S.)"
+  org_type: sovereign
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1974
+  official_urls:
+    - "https://www.cbo.gov"
+
+- id: imf
+  name: "International Monetary Fund (IMF)"
+  org_type: sovereign
+  country_iso2: GLOBAL
+  sec_cik: null
+  founded_year: 1944
+  official_urls:
+    - "https://www.imf.org"
+
+- id: goldman-sachs
+  name: "Goldman Sachs Group"
+  org_type: capital_investor
+  country_iso2: US
+  sec_cik: "0000886982"
+  founded_year: 1869
+  official_urls:
+    - "https://www.goldmansachs.com"
+
+- id: bis
+  name: "Bank for International Settlements (BIS)"
+  org_type: sovereign
+  country_iso2: CH
+  sec_cik: null
+  founded_year: 1930
+  official_urls:
+    - "https://www.bis.org"
