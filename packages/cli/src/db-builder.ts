@@ -3677,6 +3677,36 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
       GROUP BY oe.sector_group
       ORDER BY wtd_rep_2035_mid_pct DESC, oe.sector_group ASC
     `
+  },
+  {
+    name: 'v_dual_front_exposure_summary',
+    sql: `
+      CREATE VIEW v_dual_front_exposure_summary AS
+      SELECT
+        oe.sector_group,
+        COUNT(*) AS soc_count,
+        ROUND(SUM(oe.employment_thousands), 3) AS sector_emp_k,
+        ROUND(SUM(oe.employment_thousands * oe.fully_loaded_annual_wage_usd) / 1e6, 2) AS loaded_wage_bill_usd_b,
+        ROUND(
+          100.0 * (SUM(oe.employment_thousands * oe.fully_loaded_annual_wage_usd) / 1e6) /
+            (SELECT coe_usd_b FROM v_macro_capex_and_labor_share
+             WHERE period = (SELECT MAX(period) FROM v_macro_capex_and_labor_share WHERE coe_usd_b IS NOT NULL)),
+          3
+        ) AS pct_of_us_coe_2026q3,
+        ROUND(SUM(oe.employment_thousands * oe.cognitive_automation_exposure_0_1) / NULLIF(SUM(oe.employment_thousands), 0), 4) AS wtd_cognitive_exposure,
+        ROUND(SUM(oe.employment_thousands * oe.eloundou_gpt4_beta_0_1) / NULLIF(SUM(CASE WHEN oe.eloundou_gpt4_beta_0_1 IS NOT NULL THEN oe.employment_thousands ELSE 0 END), 0), 4) AS wtd_eloundou_beta,
+        ROUND(SUM(oe.employment_thousands * oe.physical_repetitive_exposure_0_1) / NULLIF(SUM(oe.employment_thousands), 0), 4) AS wtd_physical_exposure,
+        ROUND(SUM(oe.employment_thousands * oe.moravec_dexterity_barrier_1_5) / NULLIF(SUM(oe.employment_thousands), 0), 2) AS wtd_moravec_barrier,
+        SUM(CASE WHEN oe.cognitive_automation_exposure_0_1 >= 0.30 AND oe.physical_repetitive_exposure_0_1 >= 0.25 THEN 1 ELSE 0 END) AS dual_exposed_soc_count,
+        ROUND(SUM(CASE WHEN oe.cognitive_automation_exposure_0_1 >= 0.30 AND oe.physical_repetitive_exposure_0_1 >= 0.25 THEN oe.employment_thousands ELSE 0 END), 3) AS dual_exposed_emp_k,
+        ROUND(SUM(oe.employment_thousands * oe.fully_loaded_annual_wage_usd * oe.replacement_rate_2030_mid_pct / 1e8), 2) AS gross_phys_displaced_wb_2030_mid_usd_b,
+        ROUND(SUM(oe.employment_thousands * oe.fully_loaded_annual_wage_usd * oe.replacement_rate_2035_mid_pct / 1e8), 2) AS gross_phys_displaced_wb_2035_mid_usd_b,
+        ROUND(SUM(oe.employment_thousands * oe.fully_loaded_annual_wage_usd * oe.replacement_rate_2040_mid_pct / 1e8), 2) AS gross_phys_displaced_wb_2040_mid_usd_b,
+        MAX(oe.tco_model_evidence_tier) AS tco_model_evidence_tier
+      FROM occupation_exposure oe
+      GROUP BY oe.sector_group
+      ORDER BY gross_phys_displaced_wb_2035_mid_usd_b DESC, oe.sector_group ASC
+    `
   }
 ]
 

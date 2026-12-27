@@ -283,3 +283,12 @@
 | Provider / Dataset | Canonical Source | License / Terms | Required Attribution / Citation |
 | :--- | :--- | :--- | :--- |
 | **BLS Employer Costs for Employee Compensation — Table 4 (`USDL-26-1860`, Sep 2026)** | `bls.gov/news.release/ecec.t04.htm` | **U.S. Public Domain (`Public-Domain`)** | U.S. Bureau of Labor Statistics (released `2026-12-16`). Zero-auth HTML capture (`HTTP 200`, SHA-256 verified) supplying exact `Total Comp / Wages` multipliers (`1.2395×–1.5290×`). Footnote 2 explicitly excludes agriculture, forestry, farming, and hunting (mapped to Private Service with `1.15×–1.45×` sensitivity sweep). Eurostat `lc_lci_lev` rows reused without re-multiplying employer taxes. |
+
+### Ring 2B — Dual-Front Unemployment, Demographics & OECD Fiscal Equilibrium (`P5.08`)
+
+| Provider / Dataset | Canonical Source | License / Terms | Required Attribution / Citation |
+| :--- | :--- | :--- | :--- |
+| **World Bank Population Estimates & Projections (`source=40`, `SP.POP.1564.TO`, `2025–2040`)** | `api.worldbank.org/v2/country/USA;CHN;EUU;DEU;JPN;KOR/indicator/SP.POP.1564.TO?source=40&date=2025:2040&format=json&per_page=200` | **CC-BY-4.0** | World Bank / UN WPP-aligned `15–64` working-age projections (`lastupdated 2026-07-01`, `HTTP 200`, SHA-256 verified, metadata-only). |
+| **World Bank WDI Old-Age Dependency Ratio (`SP.POP.DPND.OL`, `2015–2025`)** | `api.worldbank.org/v2/country/USA;CHN;EUU;DEU;JPN;KOR/indicator/SP.POP.DPND.OL?date=2015:2025&format=json&per_page=100` | **CC-BY-4.0** | World Bank World Development Indicators (`lastupdated 2026-12-16`, `HTTP 200`, SHA-256 verified, metadata-only). |
+| **OECD Revenue Statistics SDMX (`DSD_REV_COMP_OECD@DF_RSOECD` v1.0, `S13`, `2021–2022`)** | `sdmx.oecd.org/public/rest/data/OECD.CTP.TPS,DSD_REV_COMP_OECD@DF_RSOECD,1.0/USA+DEU+JPN+KOR.TAX_REV.S13._T+T_1100+T_1200+T_2000+T_3000+T_5111._T.PT_B1GQ+PT_OTR_SECTOR.A?startPeriod=2021&endPeriod=2022&format=csvfile` | **All-Rights-Reserved-Metadata-Only** | OECD Statistics (`HTTP 200`, SHA-256 verified). `JPN` `2022` omits `_T`/`T_2000`/`PT_OTR_SECTOR` on v1.0; `JPN` `2021` used honestly with zero imputation. |
+| **OpenAlex CC0 Reallocation Literature (`Autor & Dorn 2013 AER`)** | `api.openalex.org/works/W3124401164` | **CC0-1.0** (metadata-only) | David H. Autor & David Dorn (*AER* `103(5):1553–1597`, `DOI 10.1257/aer.103.5.1553`, `5,648` citations; `HTTP 200`, SHA-256 verified). Reuses existing `src-p506-acemoglu-restrepo-2022-restud` (`W3169161674`) with `dup_urls = 4` unchanged. |

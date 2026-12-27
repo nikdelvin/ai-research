@@ -24,6 +24,7 @@ import { analyzeCbrnUplift } from './cbrn-uplift.ts'
 import { auditClaims } from './claim-auditor.ts'
 import { analyzeCyberAsymmetry } from './cyber-asymmetry.ts'
 import { buildDatabase } from './db-builder.ts'
+import { analyzeDualFrontEquilibrium, formatDualFrontSummary } from './dual-front-equilibrium.ts'
 import { analyzeEcologicalValidity } from './ecological-validity.ts'
 import { scoreForecasts } from './forecast-scorer.ts'
 import { analyzeIdentityMilitary } from './identity-military.ts'
@@ -106,6 +107,7 @@ Usage:
   bun run analyze:robotics-scaling [--json]                     Run Ring 2B P5.03 humanoid OEM scaling, Optimus 20k/wk & 3-SPOF audit suite
   bun run analyze:robot-labor [--json]                          Run Ring 2B P5.06 empirical causal robot-labor econometrics suite
   bun run analyze:robotics-tco [--json]                         Run Ring 2B P5.07 robot-FTE TCO breakeven & 8-sector S-curves suite
+  bun run analyze:dual-front [--json]                           Run Ring 2B P5.08 dual-front cognitive+physical unemployment & OECD fiscal suite
   bun run score-forecasts [--json]                              Run Ring 4 P4.32 pre-registered forecast set v1, Brier/Murphy & simplex scorer
   bun run inventory:models [--json] [--write] [--html <path>]   Generate 5-state epistemic 1,199-model coverage inventory & gap audit
   bun run inventory:ring1b [--json] [--write] [--html <path>]   Generate 5-domain Ring 1B epistemic coverage inventory & HTML explorer
@@ -1629,6 +1631,29 @@ const main = async (): Promise<void> => {
         r30_mid: s.wtd_rep_2030_mid_pct,
         r35_mid: s.wtd_rep_2035_mid_pct,
         r40_mid: s.wtd_rep_2040_mid_pct
+      }))
+    )
+    return
+  }
+
+  if (command === 'analyze:dual-front') {
+    const jsonFlag = args.includes('--json')
+    const report = analyzeDualFrontEquilibrium(dbPath)
+    if (jsonFlag) {
+      console.log(JSON.stringify(report, null, 2))
+      return
+    }
+    console.log(formatDualFrontSummary(report))
+    console.table(
+      report.sectors.map((s) => ({
+        sector: s.sector_group,
+        emp_k: s.sector_emp_k,
+        wage_b: s.loaded_wage_bill_usd_b,
+        pct_coe: s.pct_of_us_coe_2026q3,
+        cog: s.wtd_cognitive_exposure,
+        phys: s.wtd_physical_exposure,
+        dual_socs: s.dual_exposed_soc_count,
+        disp35_b: s.gross_phys_displaced_wb_2035_mid_usd_b
       }))
     )
     return

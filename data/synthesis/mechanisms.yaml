@@ -202,6 +202,17 @@
     $12.5k (2.0747x Western / 1.3748x domestic $22k+$5k). US 2035 mid gross replacement spans 33.53% auto / 26.10%
     warehousing / 14.94%-15.43% food-cleaning-retail vs 3.23%-4.20% eldercare-construction-ag (0.70% white-collar
     physical control), implying 1,828.3k units/yr (303.0% of global IFR 2025 flow).
+    Dual-front equilibrium synthesis (P5.08, E5, v_dual_front_exposure_summary / analyze:dual-front): 52 physical SOCs
+    span 51,803.50k workers ($3,175.69B loaded = 19.30% of 2026-Q3 COE; $103.85B/$451.54B/$750.42B gross mid displaced
+    physical wages 2030/2035/2040; 3 dual-exposed SOCs = 6,792.34k requiring inclusion-exclusion). Layer-6 SPOF 1.5x IFR
+    2025 cap (904.96k units/yr = 0.495x 2035 implied US build) bounds active physical stock, yet pincer compression
+    drops S2 effective reallocation rho 78.0%->54.7% (2035) and 34.5% (2040), lifting SPOF-capped US U-3 to 6.03%/7.73%
+    (U-6 11.02%/13.95%; unconstrained 7.04%/11.15%; S3 2040 14.14%) vs. aging JP 2.79%/3.03% & DE 4.34%/5.08% (CN youth
+    15-24 16.39%/16.64%). World Bank source=40 15-64 delta (2025-2040): USA +1.98% vs. EUU -10.38%, DEU -11.09%, CHN
+    -13.23%, JPN -16.49%, KOR -20.95%. OECD DF_RSOECD S13 partial CIT recapture offsets only 9.5%-35.9% of lost narrow
+    labor taxes at -4.5 pp labor share (USA -5.50% net / 9.6% recapture; DEU -5.26% / 9.5%; JPN -4.08% / 22.3%; KOR
+    -2.69% / 35.9%), compounding with contributor shrinkage into -12.39% to -13.65% 2040 Double Squeeze while Kaleckian
+    dC (-4.5 pp, dMPC=0.50) removes -$744.03B/yr (0.734x P4.21 low hurdle $1,014.01B; -8.5 pp = -$1,405.38B/yr = 1.386x).
   linked_blocker_ids:
     - blk/macro-demand-fiscal-shock
   favors_regime_ids:
@@ -221,6 +232,10 @@
     employment, Klenert et al. (EID 2023) report positive EU-28 aggregate employment links, yet Hyejin Kim (2024)
     finds dampened Korean job vacancies and Park-Shin (ADB WPS 2025) observe no productivity synergy for joint AI+robot
     adoption — confirming adjustment concentrates on youth entrants and routine workers even when headline U-3 stays tight.
+    In P5.08, Autor & Dorn (2013) document historical reallocation into human-complementary interpersonal services, 1.5x
+    IFR physical supply ceilings (~904.96k/yr) physically cap steady-state humanoid replacement over 2030-2040, and VAT
+    bases (14.9%-18.8% in DE/JP/KR) plus automation-driven TFP growth could stabilize aggregate tax receipts if rents or
+    consumption are taxed broadly rather than payroll alone.
   empirical_status: partially_observed
   source_ids:
     - src-tesla-optimus-20k-week-2026

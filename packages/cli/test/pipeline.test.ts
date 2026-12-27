@@ -137,7 +137,13 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(existsSync(dbResult.dbPath)).toBe(true)
       expect(existsSync(dbResult.croissantPath)).toBe(true)
       expect(dbResult.ftsIndexedRows).toBeGreaterThanOrEqual(200)
-      expect(dbResult.viewsWritten.length).toBe(56)
+      expect(dbResult.viewsWritten.length).toBe(57)
+      expect(existsSync(join(tmpDist, 'views', 'v_dual_front_exposure_summary.json'))).toBe(true)
+      const dualFrontRows = JSON.parse(
+        readFileSync(join(tmpDist, 'views', 'v_dual_front_exposure_summary.json'), 'utf-8')
+      ) as { sector_group: string; dual_exposed_soc_count: number }[]
+      expect(dualFrontRows.length).toBe(9)
+      expect(dualFrontRows.reduce((acc, r) => acc + r.dual_exposed_soc_count, 0)).toBe(3)
       expect(existsSync(join(tmpDist, 'views', 'v_robotics_tco_replacement_curves.json'))).toBe(true)
       const tcoCurveRows = JSON.parse(
         readFileSync(join(tmpDist, 'views', 'v_robotics_tco_replacement_curves.json'), 'utf-8')
@@ -7441,6 +7447,105 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(
         rep.errors.some((e) => e.location.includes('p4am-dup-fk') && e.message.includes('repeats primary source_id'))
       ).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  })
+
+  test('validator Pass 4an enforces P5.08 src-p508 URL uniqueness/SHA, blocker rigor, and dual-front exposure completeness', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p4an-'))
+    try {
+      cpSync(join(REPO_ROOT, 'data'), join(tmp, 'data'), { recursive: true })
+      // 1. Corrupt a src-p508-* entry with duplicate URL + null SHA
+      const srcPath = join(tmp, 'data', 'observations', 'sources.jsonl')
+      const badSrc = {
+        source_id: 'src-p508-bad-dup-url',
+        source_kind: 'dataset',
+        title: 'Bad P5.08 Duplicate Fixture',
+        authors_or_org: 'Test Org',
+        published_at: '2026-12-27',
+        captured_at: '2026-12-27T00:00:00.000Z',
+        canonical_url: 'https://www.bls.gov/news.release/ecec.t04.htm',
+        wayback_url: null,
+        license_spdx: 'Public-Domain',
+        storage_mode: 'metadata_only',
+        content_sha256: null,
+        local_path: null,
+        citation_count: null,
+        citation_velocity_per_yr: null
+      }
+      writeFileSync(srcPath, `${readFileSync(srcPath, 'utf-8').trimEnd()}\n${JSON.stringify(badSrc)}\n`, 'utf-8')
+
+      // 2. Corrupt blk/macro-demand-fiscal-shock (< 6 tracking indicators + duplicate source_id)
+      const blkPath = join(tmp, 'data', 'registries', 'blockers.yaml')
+      const blkRaw = readFileSync(blkPath, 'utf-8')
+      const corruptedBlk = blkRaw.replace(
+        /- "src-fred-bea-nipa-capex-labor-2026"\n/g,
+        '- "src-fred-bea-nipa-capex-labor-2026"\n'
+      )
+      const parsedBlocks = Bun.YAML.parse(corruptedBlk) as {
+        id: string
+        tracking_indicators: string[]
+        source_ids: string[]
+        bull_falsification_trigger: string
+        bear_confirmation_trigger: string
+      }[]
+      const target = parsedBlocks.find((b) => b.id === 'blk/macro-demand-fiscal-shock')
+      if (target) {
+        target.tracking_indicators = ['only-one-indicator']
+        target.source_ids = ['src-fred-bea-nipa-capex-labor-2026', 'src-fred-bea-nipa-capex-labor-2026']
+        target.bull_falsification_trigger = '          '
+      }
+      writeFileSync(blkPath, JSON.stringify(parsedBlocks, null, 2), 'utf-8')
+
+      // 3. Corrupt occupation_exposure by setting fully_loaded_annual_wage_usd null
+      const occPath = join(tmp, 'data', 'robotics', 'occupation-exposure.jsonl')
+      const occLines = readFileSync(occPath, 'utf-8').trim().split('\n')
+      const firstOcc = JSON.parse(occLines[0] ?? '{}') as Record<string, unknown>
+      firstOcc.fully_loaded_annual_wage_usd = null
+      occLines[0] = JSON.stringify(firstOcc)
+      writeFileSync(occPath, `${occLines.join('\n')}\n`, 'utf-8')
+
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.location.includes('src-p508-bad-dup-url') &&
+            e.message.includes('Pass 4an src-p508 provenance violation: duplicate canonical_url')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.location.includes('src-p508-bad-dup-url') &&
+            e.message.includes('Pass 4an src-p508 provenance violation: content_sha256 must be lowercase 64-hex')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.location.includes('blk/macro-demand-fiscal-shock') &&
+            e.message.includes('Pass 4an dual-front blocker rigor violation: tracking_indicators requires >= 6')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.location.includes('blk/macro-demand-fiscal-shock') &&
+            e.message.includes('Pass 4an dual-front blocker rigor violation: source_ids must be non-empty')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.location.includes('blk/macro-demand-fiscal-shock') &&
+            e.message.includes('bull_falsification_trigger and bear_confirmation_trigger must be non-empty')
+        )
+      ).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4an dual-front exposure completeness violation'))).toBe(
+        true
+      )
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }

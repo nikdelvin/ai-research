@@ -5471,6 +5471,109 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     }
   }
 
+  // Pass 4an: P5.08 dual-front synthesis provenance, blocker rigor & exposure completeness
+  const p508Sources = parsed.sources.filter(
+    (row) => typeof row.source_id === 'string' && row.source_id.startsWith('src-p508-')
+  )
+  if (p508Sources.length > 0) {
+    const urlCounts = new Map<string, number>()
+    for (const src of parsed.sources) {
+      if (typeof src.canonical_url === 'string' && src.canonical_url.length > 0) {
+        urlCounts.set(src.canonical_url, (urlCounts.get(src.canonical_url) ?? 0) + 1)
+      }
+    }
+    for (const src of p508Sources) {
+      const sid = String(src.source_id)
+      const loc = `${loaded.sources.filePath}#${sid}`
+      const url = typeof src.canonical_url === 'string' ? src.canonical_url : ''
+      if (url.length > 0 && (urlCounts.get(url) ?? 0) > 1) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4an src-p508 provenance violation: duplicate canonical_url "${url}" collides with another source row`
+        })
+      }
+      const sha = typeof src.content_sha256 === 'string' ? src.content_sha256 : ''
+      if (!/^[a-f0-9]{64}$/.test(sha)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4an src-p508 provenance violation: content_sha256 must be lowercase 64-hex (got "${sha || 'null'}")`
+        })
+      }
+    }
+
+    const macroBlocker = parsed.blockers.find((b) => b.id === 'blk/macro-demand-fiscal-shock')
+    if (macroBlocker) {
+      const loc = `${loaded.blockers.filePath}#blk/macro-demand-fiscal-shock`
+      const indicators = Array.isArray(macroBlocker.tracking_indicators) ? macroBlocker.tracking_indicators : []
+      if (indicators.length < 6) {
+        errors.push({
+          pass: 'policy',
+          table: 'blockers',
+          location: loc,
+          message: `Pass 4an dual-front blocker rigor violation: tracking_indicators requires >= 6 entries (got ${indicators.length})`
+        })
+      }
+      const srcIds = Array.isArray(macroBlocker.source_ids)
+        ? macroBlocker.source_ids.filter((s): s is string => typeof s === 'string')
+        : []
+      if (srcIds.length === 0 || new Set(srcIds).size !== srcIds.length || srcIds.some((s) => s.trim().length === 0)) {
+        errors.push({
+          pass: 'policy',
+          table: 'blockers',
+          location: loc,
+          message:
+            'Pass 4an dual-front blocker rigor violation: source_ids must be non-empty, trimmed, and deduplicated'
+        })
+      }
+      const bull =
+        typeof macroBlocker.bull_falsification_trigger === 'string'
+          ? macroBlocker.bull_falsification_trigger.trim()
+          : ''
+      const bear =
+        typeof macroBlocker.bear_confirmation_trigger === 'string' ? macroBlocker.bear_confirmation_trigger.trim() : ''
+      if (bull.length === 0 || bear.length === 0) {
+        errors.push({
+          pass: 'policy',
+          table: 'blockers',
+          location: loc,
+          message:
+            'Pass 4an dual-front blocker rigor violation: bull_falsification_trigger and bear_confirmation_trigger must be non-empty'
+        })
+      }
+    }
+  }
+
+  if (hasP507TcoModeledRows) {
+    for (let i = 0; i < parsed.occupation_exposure.length; i += 1) {
+      const row = parsed.occupation_exposure[i]
+      if (!row) continue
+      const occId = String(row.occ_id ?? i)
+      const loc = `${loaded.occupation_exposure.filePath}#${occId}`
+      const missingDualFields: string[] = []
+      if (typeof row.cognitive_automation_exposure_0_1 !== 'number') {
+        missingDualFields.push('cognitive_automation_exposure_0_1')
+      }
+      if (typeof row.physical_repetitive_exposure_0_1 !== 'number') {
+        missingDualFields.push('physical_repetitive_exposure_0_1')
+      }
+      if (typeof row.fully_loaded_annual_wage_usd !== 'number') {
+        missingDualFields.push('fully_loaded_annual_wage_usd')
+      }
+      if (missingDualFields.length > 0) {
+        errors.push({
+          pass: 'policy',
+          table: 'occupation_exposure',
+          location: loc,
+          message: `Pass 4an dual-front exposure completeness violation: missing ${missingDualFields.join(', ')}`
+        })
+      }
+    }
+  }
+
   const totalRows = Object.values(counts).reduce((acc, n) => acc + n, 0)
 
   return {
