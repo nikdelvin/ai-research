@@ -1,0 +1,121 @@
+[
+  {
+    "step_id": "P5.01",
+    "phase": 5,
+    "recorded_at": "2026-12-27",
+    "question_id": "P5.01-Q1",
+    "topic": "Multi-tracker taxonomy isolation and additive schema extensions",
+    "question": "How should P5.01 store incompatible IFR industrial, IFR commercial-only >140 cm humanoid, Omdia humanoid, Counterpoint humanoid, and Amazon AMR + 10-K headcount series without pooling or breaking the 55-table manifest?",
+    "options": [
+      "(Recommended) Keep DATASET_MANIFEST at 55 tables; extend RoboticsDeploymentSeriesSchema additively (+6 fields: tracker_methodology, observation_kind, market_share_pct, linked_headcount_units, methodology_break_flag, notes), extend RobotPlatformSchema (+source_ids, verified_shipments_period), and add FTS5 searchFields on robotics_deployments.",
+      "Collapse IFR, Omdia, and Counterpoint humanoid counts into unattributed single rows per year inside robotics_deployments.",
+      "Add a 56th manifest table exclusively for humanoid trackers, breaking the locked 55-table manifest contract."
+    ],
+    "recommended_option": "(Recommended) Keep DATASET_MANIFEST at 55 tables; extend RoboticsDeploymentSeriesSchema additively (+6 fields: tracker_methodology, observation_kind, market_share_pct, linked_headcount_units, methodology_break_flag, notes), extend RobotPlatformSchema (+source_ids, verified_shipments_period), and add FTS5 searchFields on robotics_deployments.",
+    "chosen_option": "(Recommended) Keep DATASET_MANIFEST at 55 tables; extend RoboticsDeploymentSeriesSchema additively (+6 fields: tracker_methodology, observation_kind, market_share_pct, linked_headcount_units, methodology_break_flag, notes), extend RobotPlatformSchema (+source_ids, verified_shipments_period), and add FTS5 searchFields on robotics_deployments.",
+    "rationale": "Explicit tracker_methodology and observation_kind enums prevent apples-to-oranges pooling and double-counting across IFR, Omdia, Counterpoint, and OEM disclosures while keeping the 55-table manifest and existing robot_platforms rows backwards compatible.",
+    "reversibility": "moderate",
+    "affected_files": [
+      "packages/schema/src/robotics.ts",
+      "packages/schema/src/manifest.ts",
+      "packages/schema/test/schema.test.ts"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P5.01",
+    "phase": 5,
+    "recorded_at": "2026-12-27",
+    "question_id": "P5.01-Q2",
+    "topic": "Live-cached 3-stream adapter and phase4-cards.ts boundary guard",
+    "question": "How should P5.01 ingest verified HTTP-200 IFR, About Amazon, Amazon SEC 10-K HTML, and Counterpoint sources while keeping phase4-cards offline replay strictly 0-diff?",
+    "options": [
+      "(Recommended) Build zero-auth Adapter #43 (robotics-deployments.ts) caching live HTTP-200 HTML/PDFs across 3 streams (IFR WR 2023-2026, About Amazon + SEC 10-K HTML Item 1 employee parser, Counterpoint/IFR/Omdia humanoids) and guard phase4-cards.ts local_path === null on computePhase4SourceIds().",
+      "Hardcode static documentary tables inside data/robotics/deployments.jsonl without live HTTP caching or adapter replay.",
+      "Allow phase4-cards.ts to sweep Phase 5 src-rob-* sources into Phase 4 convergence cards and expand phase4-inventory.test.ts counts."
+    ],
+    "recommended_option": "(Recommended) Build zero-auth Adapter #43 (robotics-deployments.ts) caching live HTTP-200 HTML/PDFs across 3 streams (IFR WR 2023-2026, About Amazon + SEC 10-K HTML Item 1 employee parser, Counterpoint/IFR/Omdia humanoids) and guard phase4-cards.ts local_path === null on computePhase4SourceIds().",
+    "chosen_option": "(Recommended) Build zero-auth Adapter #43 (robotics-deployments.ts) caching live HTTP-200 HTML/PDFs across 3 streams (IFR WR 2023-2026, About Amazon + SEC 10-K HTML Item 1 employee parser, Counterpoint/IFR/Omdia humanoids) and guard phase4-cards.ts local_path === null on computePhase4SourceIds().",
+    "rationale": "Live caching produces real SHA-256 provenance and 0-diff offline replay, parses Amazon Item 1 headcount directly because XBRL dei.EntityNumberOfEmployees is absent, and gating phase4-cards.ts preserves Phase 4's certified 652-source zero-gap boundary.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/pipeline/src/adapters/robotics-deployments.ts",
+      "packages/pipeline/src/adapters/phase4-cards.ts",
+      "packages/pipeline/src/index.ts",
+      "packages/pipeline/src/rate-limiter.ts",
+      "packages/pipeline/test/robotics-deployments.test.ts",
+      "packages/pipeline/test/phase4-cards.test.ts"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P5.01",
+    "phase": 5,
+    "recorded_at": "2026-12-27",
+    "question_id": "P5.01-Q3",
+    "topic": "China NBS census robot-density break and humanoid taxonomy counter-evidence",
+    "question": "How should P5.01 represent IFR's China manufacturing robot-density revision (470 pre-revision to 166/193 post-NBS 5th Economic Census) and the 2.57x 2025 humanoid tracker spread plus >60% non-industrial share?",
+    "options": [
+      "(Recommended) Store both CN 2023 = 470 (pre-revision) and CN 2024 = 166 / CN 2025 = 193 (census-revised) with methodology_break_flag: true and document the NBS break, 2.57x taxonomy spread, and >60% non-industrial share in the dossier and Finding #68.",
+      "Drop pre-revision China 2023 = 470 silently or splice 470 to 193 without methodology_break_flag.",
+      "Report only Counterpoint >38k cumulative humanoids without contrasting IFR's ~7k commercial-only baseline and 603,307 industrial scale."
+    ],
+    "recommended_option": "(Recommended) Store both CN 2023 = 470 (pre-revision) and CN 2024 = 166 / CN 2025 = 193 (census-revised) with methodology_break_flag: true and document the NBS break, 2.57x taxonomy spread, and >60% non-industrial share in the dossier and Finding #68.",
+    "chosen_option": "(Recommended) Store both CN 2023 = 470 (pre-revision) and CN 2024 = 166 / CN 2025 = 193 (census-revised) with methodology_break_flag: true and document the NBS break, 2.57x taxonomy spread, and >60% non-industrial share in the dossier and Finding #68.",
+    "rationale": "Preserving both pre- and post-revision observations with methodology_break_flag prevents spurious -65% de-automation slopes in P5.04/P5.07 while operationalizing AGENTS.md section 4 counter-evidence rigor ahead of P5.03's Optimus audit.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/pipeline/src/adapters/robotics-deployments.ts",
+      "content/robotics/ifr-industrial-and-humanoid-deployments-2026.md",
+      "data/synthesis/findings.jsonl"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P5.01",
+    "phase": 5,
+    "recorded_at": "2026-12-27",
+    "question_id": "P5.01-Q4",
+    "topic": "Robotics OEM registry, platforms.yaml citations, and P5.03 scope boundary",
+    "question": "How should P5.01 handle the 4 missing top-tracked Chinese humanoid OEMs (UBTECH, Galbot, Leju, Booster), uncited seed platforms, and step boundaries with P5.03?",
+    "options": [
+      "(Recommended) Append ubtech-robotics, galbot, leju-robotics, and booster-robotics to orgs.yaml; add ubtech-walker-s (10th platform); cite all 10 platforms with P5.01 source_ids and verified_shipments_period; update providers.yaml; leave claim_audits, supply_chokepoints, and blockers untouched until P5.03.",
+      "Map UBTECH, Galbot, Leju, and Booster rows to linked_org_id: null instead of registering them in orgs.yaml.",
+      "Pre-emptively add Tesla Optimus claim_audits or NdFeB/actuator supply_chokepoints updates during P5.01."
+    ],
+    "recommended_option": "(Recommended) Append ubtech-robotics, galbot, leju-robotics, and booster-robotics to orgs.yaml; add ubtech-walker-s (10th platform); cite all 10 platforms with P5.01 source_ids and verified_shipments_period; update providers.yaml; leave claim_audits, supply_chokepoints, and blockers untouched until P5.03.",
+    "chosen_option": "(Recommended) Append ubtech-robotics, galbot, leju-robotics, and booster-robotics to orgs.yaml; add ubtech-walker-s (10th platform); cite all 10 platforms with P5.01 source_ids and verified_shipments_period; update providers.yaml; leave claim_audits, supply_chokepoints, and blockers untouched until P5.03.",
+    "rationale": "Registering all top-5 tracked humanoid OEMs avoids orphaned vendor keys and closes the UBTECH platform gap (#3 vendor in Q3 2026), while leaving claim_audits/supply_chokepoints/blockers untouched preserves Phase 4 inventory count locks until P5.03.",
+    "reversibility": "easy",
+    "affected_files": [
+      "data/registries/orgs.yaml",
+      "data/registries/providers.yaml",
+      "data/robotics/platforms.yaml"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P5.01",
+    "phase": 5,
+    "recorded_at": "2026-12-27",
+    "question_id": "P5.01-Q5",
+    "topic": "Mechanical validator Pass 4ah, View #49, and offline-replay tests",
+    "question": "Which cross-row CI invariants, SQLite analytical views, and offline-replay tests should guard robotics_deployments and robot_platforms?",
+    "options": [
+      "(Recommended) Add Pass 4ah (6 invariants: period grammar, unique composite key, >=1 non-null metric, stock>=installs, density within 2% of headcount ratio, platform source_ids FK + >=1 citation) + negative tests; add stratified View #49 v_robotics_deployments_panel (pipeline.test.ts 49->50); add fixture + 0-diff append_only offline replay tests.",
+      "Rely solely on single-row RoboticsDeploymentSeriesSchema Zod checks without Pass 4ah or a SQLite analytical view.",
+      "Emit a single unstratified v_humanoid_shipments_total view summing IFR, Omdia, and Counterpoint rows."
+    ],
+    "recommended_option": "(Recommended) Add Pass 4ah (6 invariants: period grammar, unique composite key, >=1 non-null metric, stock>=installs, density within 2% of headcount ratio, platform source_ids FK + >=1 citation) + negative tests; add stratified View #49 v_robotics_deployments_panel (pipeline.test.ts 49->50); add fixture + 0-diff append_only offline replay tests.",
+    "chosen_option": "(Recommended) Add Pass 4ah (6 invariants: period grammar, unique composite key, >=1 non-null metric, stock>=installs, density within 2% of headcount ratio, platform source_ids FK + >=1 citation) + negative tests; add stratified View #49 v_robotics_deployments_panel (pipeline.test.ts 49->50); add fixture + 0-diff append_only offline replay tests.",
+    "rationale": "Cross-row invariants catch duplicate keys, empty metric rows, stock-below-flow contradictions, drifted robot-to-headcount ratios, and uncited platforms, while the stratified SQLite view makes illegal cross-tracker humanoid sums structurally impossible.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/cli/src/validator.ts",
+      "packages/cli/src/db-builder.ts",
+      "packages/cli/test/pipeline.test.ts",
+      "packages/pipeline/test/robotics-deployments.test.ts"
+    ],
+    "user_override_applied": false
+  }
+]
