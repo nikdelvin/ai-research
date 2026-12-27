@@ -60,6 +60,8 @@
 - **Claim Audits (`v_claim_audits`)**: **`39`** total (**`34`** resolved, `5` pending/unverifiable; **`33/39`** per-row / **`28/34`** unique SHA-verified primaries, `6` honest `null`-SHA; breakdown: `falsified=2`, `inflated_or_cherrypicked=12`, `partially_verified=15`, `pending=2`, `unverifiable=3`, `verified=5`). Among the `34` resolved rows, `31` are SHA-verified and `3` are honest `null`-SHA.
 - **Forecast Scorecard (`v_forecast_scorecard`)**: **`56`** append-only rows (**`34`** `ai_research_preregistered` + `22` external baselines; **`6`** resolved, `50` unresolved; **`55/56`** SHA-verified, `1` honest `null`-SHA).
 
+> **Cross-Ring Combined Totals (`Ring 4 + Ring 2B` — see [Ring 2B Robotics & Labor](../robotics/README.md))**: Phase 4 Ring 4 tables above remain intentionally isolated to match `inventory:phase4` (`0 / 7,856`). Across the full repository post-Phase 5: **`71` `real_world_rcts`** (`47` Ring 4 + `24` `physical_robotics`), **`48` `claim_audits`** (`38` Ring 4 + `10` Ring 2B; note legacy `claim-tesla-optimus-20k-week` is shared in Ring 4's `39`-row `v_claim_audits` baseline view and Ring 2B's `10`-row audit), and **`88` `forecasts`** across `9` domains (`56` Ring 4 + `32` Ring 2B).
+
 ---
 
 ## 5. Reproducible Ring 4 Analytical CLI Suites
@@ -76,4 +78,4 @@
 | `bun run analyze:identity-military [--json]` | [`identity-military.ts`](../../packages/cli/src/identity-military.ts) | `36` identity/military audits, verification tax & C2 compression |
 | `bun run score-forecasts [--json]` | [`forecast-scorer.ts`](../../packages/cli/src/forecast-scorer.ts) | `56` forecasts, Brier/BSS/Murphy, `2030`/`2040` simplex entropy |
 
-- **Cross-Ring Indexes**: [Ring 2 Macro & Infrastructure Master Index](../macro/README.md) · [Tier-1 Model Dossiers](../models/README.md) · [`SPEC.md` §10](../../SPEC.md)
+- **Cross-Ring Indexes**: [Ring 2 Macro & Infrastructure Master Index](../macro/README.md) · [Ring 2B Robotics & Labor](../robotics/README.md) · [Tier-1 Model Dossiers](../models/README.md) · [`SPEC.md` §10](../../SPEC.md)

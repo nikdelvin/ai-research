@@ -1,7 +1,7 @@
 # Ring 2 Master Index — Physical Infrastructure, SPOF DAG, Capital Markets & Macro Demand (`content/macro/`)
 
 > **Academic Research & Non-Investment-Advice Notice**: Every dossier in `content/macro/` constitutes strictly reproducible academic economic, industrial-organization, and physical-infrastructure research anchored to public filings (`SEC EDGAR`), government statistical agencies (`FRED`, `BLS`, `BEA`, `USGS`, `LBNL`, `EIA`), central-bank stability reports (`BIS`, `Federal Reserve`), and `CC-BY-4.0` datasets (`Epoch AI`). Nothing in this directory is financial, legal, or investment advice.  
-> **Live Canonical Snapshot**: `21` Ring 2 monographs (`P4.03`–`P4.23`, `0` retired files) · `22` Ring 2 SQL views (`dist/ai-research.sqlite`) · `19/19` `supply_chokepoints` (`16` Ring 2 audited + `3` deferred robotics nodes for `P5.03`) · `8/8` `historical_bubbles` · `1,828` repository `PrimarySource` records (`100.0%` local `.md`).
+> **Live Canonical Snapshot**: `21` Ring 2 monographs (`P4.03`–`P4.23`, `0` retired files) · `22` Ring 2 SQL views (`dist/ai-research.sqlite`) · **`19/19` `supply_chokepoints` audited** (`16` Ring 2 + `3` Layer-6 Ring 2B robotics completed in `P5.03`) · `8/8` `historical_bubbles` · **`1,996`** repository `PrimarySource` records (`100.0%` local `.md`).
 
 ---
 
@@ -35,7 +35,7 @@
 
 ## 2. Complete `19`-Node Hardware SPOF DAG Registry (`v_spof_blast_radius`)
 
-Live topology: **`19` nodes (`16` Ring 2 audited + `3` deferred robotics nodes for `P5.03`), `24` edges, `1` connected component, `0` cycles, max depth `4`**. Verified 1:1 with `bun run analyze:spof --json`.
+Live topology: **`19` nodes (`19/19` audited: `16` Ring 2 + `3` Layer-6 Ring 2B robotics completed in `P5.03`, `0` deferred), `24` edges, `1` connected component, `0` cycles, max depth `4`**. Verified 1:1 with `bun run analyze:spof --json`.
 
 | Node ID | Subsystem | Top-Country Share | Depth | Anc / Desc | Diversify (yr) | Mid Halt (mo) | Audited | Linked Events | Owning Dossier |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
@@ -45,9 +45,9 @@ Live topology: **`19` nodes (`16` Ring 2 audited + `3` deferred robotics nodes f
 | `grid-transformers` | `power_grid_cooling` | `45%` | `1` | `1 / 0` | `4` | `24` | `yes` | `3` | [`P4.07`](./spof-us-design-power-quartz.md) |
 | `heavy-duty-gas-turbines` | `power_grid_cooling` | `75%` | `1` | `1 / 0` | `5` | `24` | `yes` | `4` | [`P4.07`](./spof-us-design-power-quartz.md) |
 | `liquid-cooling-power-gear` | `power_grid_cooling` | `60%` | `1` | `2 / 0` | `2` | `12` | `yes` | `2` | [`P4.07`](./spof-us-design-power-quartz.md) |
-| `dexterous-tactile-hands` | `robotics` | `55%` | `3` | `3 / 0` | `4` | `12` | `no (P5.03)` | `0` | *Deferred (`P5.03`)* |
-| `ndfeb-rare-earth-magnets` | `robotics` | `90%` | `1` | `1 / 2` | `7` | `24` | `no (P5.03)` | `2` | *Deferred (`P5.03`)* |
-| `precision-robot-actuators` | `robotics` | `65%` | `2` | `2 / 1` | `4` | `12` | `no (P5.03)` | `0` | *Deferred (`P5.03`)* |
+| `dexterous-tactile-hands` | `robotics` | `55%` | `3` | `3 / 0` | `4` | `12` | `yes` | `0` | [`P5.03`](../robotics/humanoid-scaling-and-optimus-audit.md) |
+| `ndfeb-rare-earth-magnets` | `robotics` | `90%` | `1` | `1 / 2` | `7` | `24` | `yes` | `2` | [`P5.03`](../robotics/humanoid-scaling-and-optimus-audit.md) |
+| `precision-robot-actuators` | `robotics` | `65%` | `2` | `2 / 1` | `4` | `12` | `yes` | `0` | [`P5.03`](../robotics/humanoid-scaling-and-optimus-audit.md) |
 | `ajinomoto-abf-substrate` | `silicon_euv_stack` | `95%` | `0` | `0 / 2` | `5` | `24` | `yes` | `4` | [`P4.06`](./spof-east-asia-silicon-hbm.md) |
 | `asml-euv` | `silicon_euv_stack` | `100%` | `2` | `3 / 3` | `10` | `48` | `yes` | `10` | [`P4.05`](./spof-europe-euv-monopolies.md) |
 | `hbm-memory` | `silicon_euv_stack` | `80%` | `3` | `6 / 1` | `4` | `24` | `yes` | `10` | [`P4.06`](./spof-east-asia-silicon-hbm.md) |
@@ -85,4 +85,4 @@ Live topology: **`19` nodes (`16` Ring 2 audited + `3` deferred robotics nodes f
 | `bun run analyze:bubbles [--json]` | [`bubble-cliometrics.ts`](../../packages/cli/src/bubble-cliometrics.ts) | `145`-yr Shiller percentiles, BEA `Y034`/`B985` CapEx ladder, `n=7` completed vs. right-censored AI |
 | `bun run analyze:demand [--json]` | [`automation-demand.ts`](../../packages/cli/src/automation-demand.ts) | `16` live indicators, Acemoglu–Restrepo CES / Hulten, Jevons, Kaleckian MPC & fiscal shock |
 
-- **Cross-Ring Indexes**: [Ring 4 Audits & Blockers/Regimes](../audits/README.md) · [Tier-1 Model Dossiers](../models/README.md) · [Structural Blockers & Regimes](../audits/structural-blockers-and-regimes.md) · [`SPEC.md` §8](../../SPEC.md)
+- **Cross-Ring Indexes**: [Ring 2B Robotics & Labor](../robotics/README.md) · [Ring 4 Audits & Blockers/Regimes](../audits/README.md) · [Tier-1 Model Dossiers](../models/README.md) · [Structural Blockers & Regimes](../audits/structural-blockers-and-regimes.md) · [`SPEC.md` §8](../../SPEC.md)

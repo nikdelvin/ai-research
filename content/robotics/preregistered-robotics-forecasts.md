@@ -15,7 +15,7 @@
   - **`13` live-verified external baselines** (`5` HTTP-200 SHA-verified `Metaculus` SSR snapshots, `3` balanced retrospective `frontier_lab` OEM rows [`0`/`1`/`1`], `2` pending OEM capacity targets, `3` `economist_consensus` institutional benchmarks).
 - **Dedicated SQLite View `#57` (`v_robotics_forecast_scorecard`)**: Returns **`33` rows** (`32` Ring 2B rows + `P4.32`'s untouched `fcst-lab-tesla-optimus-20k-week-2028` paired via `cluster-embodied-optimus-2028`; `32/33` SHA-256 verified, `1` honest `null`-SHA YouTube metadata source from `P4.25`).
 - **Strict Anti-Pooling Discipline**: `ZERO_CROSS_HORIZON_GRAND_MEAN` — probabilities are never averaged across incompatible horizons, regions, or event definitions. Cross-forecaster differences are audited exclusively via paired `question_cluster_id` spreads.
-- **Provenance & Phase 3/4 Isolation**: All `7` newly cached `src-p509-*` sources are live HTTP-200 captures with 64-hex SHA-256 digests (`dup_urls = 4` unchanged, `prisma_logs = 121`, `orgs = 291`, `sources = 1,994`). `Metaculus #39129` returned HTTP `403` and was **excluded honestly rather than bypassed**. Phase 3 (`ring1b-inventory: 0 / 1,312`) and Phase 4 (`phase4-inventory: 0 / 7,856`, `652` sources, `56` Domain J forecasts) remain strictly isolated via `RING2B_FORECAST_DOMAINS` guards in `phase4-cards.ts` and `phase4-inventory.ts`.
+- **Provenance & Phase 3/4 Isolation**: All `7` newly cached `src-p509-*` sources are live HTTP-200 captures with 64-hex SHA-256 digests (`dup_urls = 4` unchanged; repo totals post-Wave 2/3: `orgs = 293`, `sources = 1,996` at `100.0%` local `.md`, `prisma_logs = 125`). `Metaculus #39129` returned HTTP `403` and was **excluded honestly rather than bypassed**. Phase 3 (`ring1b-inventory: 0 / 1,312`) and Phase 4 (`phase4-inventory: 0 / 7,856`, `652` sources, `56` Domain J forecasts) remain strictly isolated via `RING2B_FORECAST_DOMAINS` guards in `phase4-cards.ts` and `phase4-inventory.ts`.
 
 ---
 
@@ -45,7 +45,7 @@ All scoring executes through the unified CLI **`bun run score-forecasts [--json]
 
 ## 3. Tesla Optimus vs. `20k/week`, Global Humanoid Milestones (`>100k`/`>1M`) & NdFeB SPOF Forecasts (`2027–2033`)
 
-Domain: **`robotics_scaling_and_spof`** (`7` preregistered + `9` external = `16` rows, `3` resolved). Anchored to `v_robotics_oem_scaling_audit` (`10` platforms), `IFR World Robotics 2026` (`603,307` `2025` industrial installations / `5,079,078` stock / `655k` `2026f` / `806k` `2029f`), `Omdia` (`13,317` `2025` humanoids; `AgiBot 5,168`, `Unitree 4,200`), `Counterpoint` (`16k` `2025` → `38k` `9M 2026`), and `IEA 2026` (`~90%` China rare-earth refining/magnet share).
+Domain: **`robotics_scaling_and_spof`** (`7` preregistered + `9` external = `16` rows, `3` resolved). Anchored to `v_robotics_oem_scaling_audit` (**`15` platforms** post-Wave 1), `IFR World Robotics 2026` (`603,307` `2025` industrial installations / `5,079,078` stock / `655k` `2026f` / `806k` `2029f`), `Omdia` (`13,317` `2025` humanoids; `AgiBot 5,168`, `Unitree 4,200`), `Counterpoint` (`16k` `2025` → `38k` `9M 2026`), and `IEA 2026` (`~90%` China rare-earth refining/magnet share).
 
 | Forecast ID | Resolution Date | Cluster ID | `p` `[low, high]` | Key Anchor & Threshold |
 | :--- | :---: | :--- | :---: | :--- |
@@ -61,7 +61,7 @@ Domain: **`robotics_scaling_and_spof`** (`7` preregistered + `9` external = `16`
 
 ## 4. Autonomous Multi-Shift Factory Uptime (`<1%` Teleop) & 8-Sector Repetitive-Workspace Replacement Forecasts (`2029–2035`)
 
-Domain: **`embodied_autonomy_and_workspace`** (`6` preregistered + `2` external = `8` rows, `0` resolved). Live SQLite anchors from `v_embodied_vla_landscape` show **`24` embodied models** with **`0/24` disclosing continuous production human-intervention rates**. Sector priors anchor directly to `P5.07` `v_robotics_tco_replacement_curves`:
+Domain: **`embodied_autonomy_and_workspace`** (`6` preregistered + `2` external = `8` rows, `0` resolved). Live SQLite anchors from `v_embodied_vla_landscape` show **`27` embodied models** (post-Wave 1) with **`0/27` disclosing continuous production human-intervention rates**. Sector priors anchor directly to `P5.07` `v_robotics_tco_replacement_curves`:
 
 - `automotive_assembly`: **`33.53%`** `2035` mid (`1,121.83k` gross)
 - `warehousing_logistics`: **`26.10%`** (`2,865.66k`)
@@ -75,7 +75,7 @@ Domain: **`embodied_autonomy_and_workspace`** (`6` preregistered + `2` external 
 
 | Forecast ID | Resolution Date | `p` `[low, high]` | Resolution Threshold & Structural Rationale |
 | :--- | :---: | :---: | :--- |
-| `fcst-pre-multishift-humanoid-uptime-2029` | `2029-12-31` | **`0.18`** `[0.08, 0.32]` | `>=1,000` humanoids, `>=16 hr/d`, `>=90 d`, `<1%` teleop (gated by `0/24` disclosure & $p^n$ decay) |
+| `fcst-pre-multishift-humanoid-uptime-2029` | `2029-12-31` | **`0.18`** `[0.08, 0.32]` | `>=1,000` humanoids, `>=16 hr/d`, `>=90 d`, `<1%` teleop (gated by `0/27` disclosure & $p^n$ decay) |
 | `fcst-pre-ai-competent-cook-2030` | `2029-12-31` | **`0.14`** `[0.06, 0.25]` | `>=3` unseen kitchens, `>=20` non-trivial dishes (Moravec 2.0; pairs w/ `MC #11179` `0.49`) |
 | `fcst-pre-us-auto-replacement-25pct-2035` | `2035-12-31` | **`0.64`** `[0.48, 0.78]` | `>=25%` gross displacement vs. May `2025` OEWS (`P5.07` `33.53%` mid) |
 | `fcst-pre-us-warehouse-replacement-20pct-2035` | `2035-12-31` | **`0.56`** `[0.39, 0.71]` | `>=20%` gross displacement vs. May `2025` OEWS (`P5.07` `26.10%` mid; AMR-led) |
@@ -139,6 +139,6 @@ To prevent degenerate zero-base-rate BSS, `P5.09` pairs Tesla's falsified `2025`
 ## 8. Symmetric Steelmanned Counter-Evidence, Append-Only `v2` Revision Policy & Handoff
 
 - **Bull / Rapid Scaling & Smooth Absorption Steelman**: Chinese actuator/reducer BOM compression (`Unitree G1` `$16k`, `AgiBot 5,168`), high-frequency closed-loop VLAs, `MP Materials` Independence TX `3,000 t/yr` NdFeB buildout, `Autor & Dorn (2013)` service-task reinstatement, and aging shortage pull in `JP`/`KR`/`DE` could yield faster humanoid volume (`>1M/yr` before `2033`) *or* lower unemployment than our central SPOF-capped priors.
-- **Bear / Physical-SPOF & Dual-Front Pincer Steelman**: `0/24` VLAs disclosing continuous production intervention `%`, `~90%` China NdFeB refining/magnet share, the `1.5×` IFR `2025` supply ceiling (`904.96k/yr`), Moravec 2.0 unstructured-kitchen/eldercare barriers, `CN 15–24` `15.73%` youth mismatch, OECD `S13` partial CIT recapture (`9.5%–35.9%`), and non-AI financial/credit tail shocks (Regime E, priced at `50%` on `Metaculus #18664`) could keep autonomy slower *or* push U.S. unemployment and fiscal stress well past our central priors.
+- **Bear / Physical-SPOF & Dual-Front Pincer Steelman**: `0/27` embodied models disclosing continuous production intervention `%`, `~90%` China NdFeB refining/magnet share, the `1.5×` IFR `2025` supply ceiling (`904.96k/yr`), Moravec 2.0 unstructured-kitchen/eldercare barriers, `CN 15–24` `15.73%` youth mismatch, OECD `S13` partial CIT recapture (`9.5%–35.9%`), and non-AI financial/credit tail shocks (Regime E, priced at `50%` on `Metaculus #18664`) could keep autonomy slower *or* push U.S. unemployment and fiscal stress well past our central priors.
 - **Append-Only `v2` Revision Policy**: Historical `P5.09` rows anchored to `d3099ae36e8472282b0c25148306da2c6c80d3b5` are **never overwritten**. As `2027–2040+` outcomes realize or new evidence arrives, resolve existing rows only by appending dated evaluation entries / `v2` revisions under new Git SHAs.
 - **Downstream Handoff**: Advances Phase 5 directly to **Checkpoint 1** and **Zero-Gap Convergence Waves `W1–W4`**, supplying Lens 8 (`P8` Observatory) with SQLite View `#57 v_robotics_forecast_scorecard`, feeding `P7.02`/`P7.13` Paper VI monograph figures, and cross-anchoring Paper VIII **Finding `#76`**.

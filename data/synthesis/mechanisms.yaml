@@ -119,7 +119,12 @@
     9.2x-9.6x p^n step multiplier) and MCP adoption sits at 0.80%; P4.27 (analyze:agentic) proves compounding Lethal
     Trifecta risk (AgentDojo 57.69% undefended, WASP 17%-86% hijack vs 0%-16% E2E, EchoLeak CVE-2025-32711 CVSS 9.3,
     1% residual browser ASR = 39.50% session compromise at n=50; p*(5%,50)=0.1025%) plus constant-count ~250-doc
-    pretraining poisoning across 600M-13B (>20x clean-data spread) vs. CaMeL (77% utility) and Tool Filter (6.84%)
+    pretraining poisoning across 600M-13B (>20x clean-data spread) vs. CaMeL (77% utility) and Tool Filter (6.84%);
+    Wave 3B physical robotics (P5.02 + W1/W2) mirrors this telemetry wall: across 27 canonical embodied models (4/4
+    architectures incl. 3 sim_to_real_rl, 11 L0 / 7 L1 / 5 L2 / 3 L3 / 1 L4, 19/19 OpenAlex CC0 hits), only 7/27
+    (25.9%) disclose 88-10,000 h teleop, 1/27 (3.7%) quantifies synthetic video (GR00T N1: 827 h vs 88 h = 9.4x),
+    control shifted 3-1,000 Hz (11/27 motor Hz, 4/27 sem Hz), 0/27 disclose continuous production intervention %,
+    and TRI LBM blind A/B trials beat single-task baselines on 3/16 tasks while losing on 4/16
   linked_blocker_ids:
     - blk/static-data-exhaustion
     - blk/wave3-privacy-telemetry
@@ -213,6 +218,9 @@
     labor taxes at -4.5 pp labor share (USA -5.50% net / 9.6% recapture; DEU -5.26% / 9.5%; JPN -4.08% / 22.3%; KOR
     -2.69% / 35.9%), compounding with contributor shrinkage into -12.39% to -13.65% 2040 Double Squeeze while Kaleckian
     dC (-4.5 pp, dMPC=0.50) removes -$744.03B/yr (0.734x P4.21 low hurdle $1,014.01B; -8.5 pp = -$1,405.38B/yr = 1.386x).
+    Pre-registered Ring 2B forecasts (P5.09, v_robotics_forecast_scorecard: 32 appended rows / 33-row slice, 88 total)
+    diverge -27 to -76 pp below OEM/crowd baselines (Optimus 20k/wk 2028: 0.04 vs 0.80 = -76 pp; cook 2030: 0.14 vs 0.49;
+    US 10% unemp 2030: 0.21 vs 0.50; GS 1M 2033: 0.28 vs 0.55) with balanced OEM retrospective Brier 0.240 (BSS -0.080).
   linked_blocker_ids:
     - blk/macro-demand-fiscal-shock
   favors_regime_ids:
@@ -334,7 +342,8 @@
     built ~2M drones in 2024 (10k / ~0.5% AI-enhanced), >50% of 705 recovered RU AI components come from U.S. firms (69% memory,
     57% processors, 38% sensors vs <9% China), Molniya-2 hit 5.5x Lancet launches (Sep 2025, ~$300-$5k vs ~$50k), and 0 NC3
     incidents occurred under DoDD 3000.09 / NATO 6 PRUs / UNGA 79/62 (166-3-15).
-    Layer-6 robotics SPOF completion (P5.03, 19/19 DAG nodes audited, 0 deferred, bun run analyze:robotics-scaling): Tesla 20k/wk
+    Layer-6 robotics SPOF completion (P5.03 + W1/W2, 19/19 DAG nodes audited & blocker-linked, 0 deferred, 15 canonical
+    platforms [13 humanoids incl. wheeled galbot-g1 + 2 controls], bun run analyze:robotics-scaling): Tesla 20k/wk
     (1.04M/yr = 1.72x IFR 2025 603,307 / 27.37x Q3-2026 ~38k humanoids; FY25 10-K 0 Optimus deliveries vs. DEF 14A 1M Milestone #3)
     collides with China ~90% NdFeB refining (2,080-4,160 t/yr req vs. MP Materials Ind. TX 3,000 t/yr + 10X 2028 7,000 t/yr),
     precision actuators (29.12M-52.00M/yr = 8.04x-14.37x 3.62M IFR global), and 22-DoF/hand durability (45.76M DoFs/yr; Novanta

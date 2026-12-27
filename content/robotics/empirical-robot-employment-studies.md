@@ -137,8 +137,8 @@ Live join across `robotics_deployments` (`linked_org_id = 'amazon'`, `P5.01`), `
 ## 8. Calibration Priors for `P5.07`/`P5.08` & Bidirectional `2027–2030` Falsification Triggers
 
 ### Quantitative Priors Passed Forward
-- **For `P5.07` (Robot-FTE TCO & 8-Sector S-Curves)**: Do NOT apply a single global displacement elasticity. Parameterize separate institutional absorption multipliers (`US`: high wage-arbitrage substitution / slower retraining; `EU/DE`: incumbent retention + slower youth inflow; `JP/KR`: shortage-pull backfill; `CN`: dual upgrading + household adjustment), and separate *own-firm adoption ROI* from *net industry employment* (`business-stealing` haircut).
-- **For `P5.08` (Dual-Front Cognitive + Physical Equilibrium)**: Couple `P4.23`'s white-collar hiring-flow slowdown (recent-grad U-3 / entry-level postings) with `Dauth`/`Kim`'s *youth-entrant and vacancy-flow* channel rather than watching headline aggregate U-3 alone, which lags cohort displacement by `5–10` years.
+- **For `P5.07` (Robot-FTE TCO & 8-Sector S-Curves — completed in [`repetitive-workspace-replacement-curves.md`](./repetitive-workspace-replacement-curves.md))**: Do NOT apply a single global displacement elasticity. Parameterize separate institutional absorption multipliers (`US`: high wage-arbitrage substitution / slower retraining; `EU/DE`: incumbent retention + slower youth inflow; `JP/KR`: shortage-pull backfill; `CN`: dual upgrading + household adjustment), and separate *own-firm adoption ROI* from *net industry employment* (`business-stealing` haircut).
+- **For `P5.08` (Dual-Front Cognitive + Physical Equilibrium — completed in [`dual-front-unemployment-synthesis.md`](./dual-front-unemployment-synthesis.md))**: Couple `P4.23`'s white-collar hiring-flow slowdown (recent-grad U-3 / entry-level postings) with `Dauth`/`Kim`'s *youth-entrant and vacancy-flow* channel rather than watching headline aggregate U-3 alone, which lags cohort displacement by `5–10` years.
 
 ### Bidirectional `2027–2030` Falsification Triggers
 | Hypothesis | **Bull-Automation / Bear-Labor Trigger** | **Bear-Automation / Bull-Labor Trigger** |

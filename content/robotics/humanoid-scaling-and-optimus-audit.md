@@ -3,7 +3,7 @@
 > **Academic Research & Non-Investment-Advice Notice**: This dossier is strictly academic industrial-economics, supply-chain, and measurement-validity research anchored in public filings (`SEC EDGAR`, `USGS`, `IEA`), independent robotics trackers (`IFR`, `Omdia`, `Counterpoint`), and primary engineering disclosures cached with SHA-256 verification. It is **not investment advice**, contains zero trading recommendations, and treats all `Δ_hype` audits symmetrically across Western and Chinese OEMs without ad hominem editorializing.
 
 - **Step / Ring / Paper**: `P5.03` · Ring `2B` · *Paper VI* (coupled with *Paper III* SPOF DAG, *Paper V* Measurement Validity & *Paper VIII* Synthesis)
-- **Live SQLite Views**: `v_robotics_oem_scaling_audit` (View `#51`, `10` platforms), `v_claim_audits` (`10` Ring 2B rows: `1` untouched legacy `pending` + `9` new appended across `8` OEMs), `v_supply_chokepoints_dag` (**`19 / 19` audited, `0` deferred**)
+- **Live SQLite Views**: `v_robotics_oem_scaling_audit` (View `#51`, **`15` platforms** post-Wave 1: `12` bipedal + `1` wheeled `galbot-g1` + `2` controls), `v_claim_audits` (`10` Ring 2B rows: `1` untouched legacy `pending` + `9` new appended across `8` OEMs), `v_supply_chokepoints_dag` (**`19 / 19` audited & blocker-linked, `0` deferred**; `blk/geopolitical-chokepoint-shock` carries `34` cited sources post-Wave 2). See [Robot Platforms Catalog (`15/15`)](./robot-platforms-catalog.md) for 1:1 anchored profiles.
 - **Deterministic CLI Suite**: `bun run analyze:robotics-scaling [--json]` (`packages/cli/src/robotics-audit.ts`) + `bun run analyze:spof [--json]`
 - **Anti-Pooling Policy**: `pooledHypeDeltaGrandMean: null` — heterogeneous horizons, target types, and tracker taxonomies are **never** pooled into a grand mean.
 
@@ -18,20 +18,27 @@ Evaluating Tesla’s **20,000 Optimus robots/week (`~1,040,000 units/year`)** sc
 
 ---
 
-## 2. 10-Platform Claimed-vs-Verified Scaling Gap Matrix (`v_robotics_oem_scaling_audit`)
+## 2. 15-Platform Claimed-vs-Verified Scaling Gap Matrix (`v_robotics_oem_scaling_audit`)
 
 | Platform ID | Form Factor | Status | Claimed Annual (units) | Verified Shipments | Period | Ratio (`Claim / Ver.`) | Est. BOM / Target ASP | Hand DoF / Hand | Ring 2B Claims (`Res.`) | Linked VLAs |
 | :--- | :--- | :--- | ---: | ---: | :---: | ---: | :---: | ---: | :---: | ---: |
 | `tesla-optimus-gen3` | `humanoid_bipedal` | `internal_pilot` | `1,040,000` | `1,000` | `2025` | **`1,040.0×`** | `$30k / $25k` | `22` | `3 (2)` | `1` |
-| `boston-dynamics-atlas-electric` | `humanoid_bipedal` | `internal_pilot` | `30,000` | `100` | `2025` | **`300.0×`** | `$75k / $120k` | `13` | `1 (0)` | `1` |
+| `boston-dynamics-atlas-electric` | `humanoid_bipedal` | `internal_pilot` | `30,000` | `100` | `2025` | **`300.0×`** | `$75k / $120k` | `13` | `1 (0)` | `2` |
 | `figure-02` | `humanoid_bipedal` | `commercial_pilot` | `100,000` | `500` | `2025` | **`200.0×`** | `$45k / $50k` | `16` | `1 (1)` | `2` |
 | `agility-digit` | `humanoid_bipedal` | `commercial_pilot` | `10,000` | `200` | `2025` | **`50.0×`** | `$60k / $100k` | `2` | `1 (1)` | `0` |
 | `1x-neo` | `humanoid_bipedal` | `commercial_pilot` | `10,000` | `200` | `2025` | **`50.0×`** | `$25k / $30k` | `15` | `1 (1)` | `1` |
 | `ubtech-walker-s` | `humanoid_bipedal` | `commercial_pilot` | `5,000` | `1,000` | `2026-H1` | **`5.0×`** | `n/a` | `6` | `1 (1)` | `0` |
-| `unitree-g1` | `humanoid_bipedal` | `mass_production` | `20,000` | `10,000` | `2026-9M` | **`2.0×`** | `$9k / $16k` | `7` | `1 (1)` | `2` |
-| `agibot-a2` | `humanoid_bipedal` | `commercial_pilot` | `15,000` | `12,000` | `2026-9M` | **`1.3×`** | `$22k / $35k` | `12` | `1 (1)` | `1` |
+| `unitree-g1` | `humanoid_bipedal` | `mass_production` | `20,000` | `10,000` | `2026-9M` | **`2.0×`** | `$9k / $16k` | `7` | `1 (1)` | `3` |
+| `agibot-a2` | `humanoid_bipedal` | `commercial_pilot` | `15,000` | `12,000` | `2026-9M` | **`1.3×`** | `$22k / $35k` | `12` | `1 (1)` | `2` |
+| `galbot-g1` *(W1)* | `humanoid_wheeled` | `commercial_pilot` | `n/a` | `1,100` | `2026-H1` | `n/a` | `n/a` | `n/a` | `0` | `0` |
+| `leju-kuavo` *(W1)* | `humanoid_bipedal` | `commercial_pilot` | `n/a` | `650` | `2026-H1` | `n/a` | `n/a` | `n/a` | `0` | `0` |
+| `booster-t1` *(W1)* | `humanoid_bipedal` | `commercial_pilot` | `n/a` | `n/a` | `n/a` | `n/a` | `n/a` | `n/a` | `0` | `0` |
+| `fourier-gr1` *(W1)* | `humanoid_bipedal` | `commercial_pilot` | `n/a` | `n/a` | `n/a` | `n/a` | `n/a` | `n/a` | `0` | `2` |
+| `apptronik-apollo` *(W1)* | `humanoid_bipedal` | `commercial_pilot` | `n/a` | `n/a` | `n/a` | `n/a` | `n/a` | `n/a` | `0` | `1` |
 | `amazon-proteus-amr` *(ctrl)* | `amr_warehouse` | `mass_production` | `250,000` | `200,000` | `2025` | **`1.3×`** | `$15k / n/a` | `0` | `0` | `0` |
 | `fanuc-industrial-6axis-ref` *(ctrl)* | `industrial_arm` | `mass_production` | `120,000` | `110,000` | `2025` | **`1.1×`** | `$25k / $55k` | `0` | `0` | `0` |
+
+> **Wave 1–2 Sync Note**: `agility-robotics` carries verified SEC CIK **`0002074973`** (`AGLT` Nasdaq listing). `fourier-gr1`, `apptronik-apollo`, `galbot-g1`, `leju-kuavo`, and `booster-t1` preserve honest `n/a` (`null`) for undisclosed BOM/ASP/targets/shipments. Linked VLA counts reflect Wave 1 additions (`boston-dynamics-atlas-electric: 1→2`, `agibot-a2: 1→2`, `unitree-g1: 2→3`, `fourier-gr1: 2`, `apptronik-apollo: 1`). See [Robot Platforms Catalog (`15/15`)](./robot-platforms-catalog.md) for individual profiles.
 
 > **Taxonomy Note (`P5.01` Continuity)**: `amazon-proteus-amr` (`1,000,000` operational fleet by mid-2025) and `fanuc-industrial-6axis-ref` (proxy for IFR `603,307` industrial installations / `5,079,078` stock) serve as mature automation controls. Trackers (`IFR`, `Omdia`, `Counterpoint`) remain strictly segregated: `IFR` counts commercial full-size humanoids (`>140 cm`, excl. R&D/entertainment: `~7,000` in 2025), whereas `Omdia` (`13,317`) and `Counterpoint` (`~16,000` in 2025; `>38,000` cumulative 9M-2026) include R&D/education/exhibition units (`>60%` share in H1 2026).
 
@@ -69,7 +76,7 @@ Evaluating Tesla’s **20,000 Optimus robots/week (`~1,040,000 units/year`)** sc
 
 ## 5. Layer-6 Robotics Hardware SPOFs (`19 / 19` DAG Complete) & `20k/week` BOM Demand Envelopes
 
-All three Layer-6 chokepoints completed Pass `4u`-compliant forensic audits on `2026-12-27`, advancing `v_supply_chokepoints_dag` from `16/19` to **`19/19` (`100%`) audited** (`analyze:spof` reports `deferred: []`, `parity: true`, `19` nodes / `24` edges).
+All three Layer-6 chokepoints completed Pass `4u`-compliant forensic audits on `2026-12-27`, advancing `v_supply_chokepoints_dag` from `16/19` to **`19/19` (`100%`) audited** and **`19/19` blocker-linked** (Wave 1 added `dexterous-tactile-hands` to `blk/geopolitical-chokepoint-shock`; Wave 2 added `+6` primary citations raising `blk/geopolitical-chokepoint-shock` from `28 → 34` cited sources; `analyze:spof` reports `deferred: []`, `parity: true`, `19` nodes / `24` edges).
 
 | SPOF Node ID | Top Concentration | Diversify Lead (`L/M/H yr`) | Global Halt (`L/M/H mo`) | Key Primary Anchors & Audited Ceilings |
 | :--- | ---: | :---: | :---: | :--- |

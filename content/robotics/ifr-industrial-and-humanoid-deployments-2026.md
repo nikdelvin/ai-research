@@ -1,9 +1,10 @@
 # Global Industrial Robotics, Amazon AMR Fleet & Independent Humanoid Shipment Trackers (`2015–2026+`)
 
+> **Academic Research & Non-Investment-Advice Notice**: Strictly reproducible academic industrial-organization and robotics-deployment research grounded in published `IFR` World Robotics releases, `SEC Form 10-K` filings, and independent trackers (`Omdia`, `Counterpoint`). Nothing in this dossier constitutes financial, securities, or investment advice.
 - **Step**: `P5.01` (`Ring 2B` — *Paper VI: Embodied AI, Robotics Scaling & Repetitive-Workspace Replacement*)
-- **Recorded**: `2026-12-27`
+- **Recorded**: `2026-12-27` (Wave 3 synced `2026-12-28`)
 - **Canonical Sources**: `33` new live SHA-256-verified `metadata_only` primaries (`src-rob-*`, `0` `null` SHAs) + reused `src-amazon-10k-fy2025` and `src-tesla-optimus-20k-week-2026`
-- **SQLite Anchor**: `robotics_deployments` (`80` rows across `8` isolated `tracker_methodology` values), `robot_platforms` (`10` cited platforms), View `#49 v_robotics_deployments_panel` (`50` JSON exports)
+- **SQLite Anchor**: `robotics_deployments` (**`107` total rows** post-`P5.04`, `80` from `P5.01` across `8` isolated `tracker_methodology` values), `robot_platforms` (**`15` cited platforms** post-Wave 1; `10` originally seeded in `P5.01`), View `#49 v_robotics_deployments_panel` (`57` SQL views / **`58` JSON exports** repo-wide)
 
 > **Epistemic Integrity Rule**: Incompatible humanoid trackers (`IFR` commercial-only `>140 cm` vs. `Omdia` vs. `Counterpoint Research`) and pre/post-census China robot-density series are **never pooled or spliced without `methodology_break_flag = 1`**.
 
@@ -89,7 +90,7 @@ In `2025`, independent estimates of global humanoid volume diverge by **`2.29×`
 
 Separately, **IFR Service Robots `2026-09-30`** recorded `~250,000` professional service robots (`+24%` YoY), led by **`117,500` transportation & logistics robots (`47%` share)**, alongside `8,400` surgical robots (`+57%`) and `34.2M` consumer service robots (`+37%`).
 
-**Platform citation registry (`robot_platforms`, `10` rows)**: All `10` platforms now carry verified `source_ids` and `verified_shipments_period`, adding `ubtech-walker-s` (#3 globally in Q3 2026 at `19.8%` share; 2026 Walker S guidance raised to `5,000` units). Full `Δ_hype` forensics against Tesla Optimus's `20,000/week` (`1.04M/yr`) target are intentionally deferred to **`P5.03`**.
+**Platform citation registry (`robot_platforms`, `15` rows post-Wave 1)**: All `15` canonical platforms now carry verified `source_ids` (incl. `ubtech-walker-s` at `19.8%` Q3 2026 share and Wave 1 additions `galbot-g1`, `leju-kuavo`, `booster-t1`, `fourier-gr1`, `apptronik-apollo`). Full `Δ_hype` forensics against Tesla Optimus's `20,000/week` (`1.04M/yr`) target are completed in **[`P5.03` Humanoid Scaling & Optimus Audit](./humanoid-scaling-and-optimus-audit.md)** and **[Robot Platforms Catalog (`15/15`)](./robot-platforms-catalog.md)**.
 
 ---
 

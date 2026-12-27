@@ -267,6 +267,7 @@ ai-research/
 │   ├── corpora/<source-or-wave>.md        # Deep dives on Wave 1-3, CORE, OpenAlex, Skydive telemetry
 │   ├── fields/<field>.md                  # Scientific Field Capability Dossiers (Code, Math, Cyber, Bio...)
 │   ├── macro/<topic>.md                   # Data-center grid, GPU depreciation, bubble & demand essays
+│   ├── robotics/<topic>.md                # Ring 2B embodied AI, humanoid scaling, causal labor & TCO essays
 │   └── audits/<slug>.md                   # Deep lab-claim & methodology audit reports
 │
 ├── packages/                              # Bun + TypeScript Workspace Packages (Phase 1+)
@@ -361,6 +362,8 @@ All canonical IDs use lowercase kebab-case or namespaced slugs (`org/model-versi
 | **`RoboticsDeploymentSeries`** | `data/robotics/deployments.jsonl` | `record_id`, `country_iso2`, `sector`, `robot_category`, `period`, `annual_installations_units`, `operational_stock_units`, `robot_density_per_10k_workers`, `linked_org_id`, `source_id` |
 | **`OccupationAutomationExposure`** | `data/robotics/occupation-exposure.jsonl` | `occ_id`, `soc_or_isco_code`, `title`, `sector_group` (8 repetitive sectors + white-collar reference), `country_iso2`, `employment_thousands`, `median_annual_wage_usd`, `cognitive_automation_exposure_0_1`, `physical_repetitive_exposure_0_1`, `moravec_dexterity_barrier_1_5`, `robot_fte_breakeven_capex_usd`, `replacement_rate_2030_{low,mid,high}_pct` (monotonic guarded), `replacement_rate_{2035,2040}_mid_pct`, `source_id` |
 | **`EmbodiedAiModel`** | `data/robotics/embodied-models.jsonl` | `id`, `org_id`, `name`, `release_date`, `architecture_type`, `openness_level`, `real_world_teleop_hours_est`, `sim_hours_est`, `control_frequency_hz`, `zero_shot_eval_notes`, `source_id` |
+
+> **Phase 5 Empirical Calibration Note (`2026-12-28`, `P5.01`–`P5.09` + Convergence `W1–W3`)**: All four Ring 2B entities above are populated live at canonical zero-gap fidelity — **`15` `robot_platforms`** (`12` `humanoid_bipedal`, `1` `humanoid_wheeled` [`galbot-g1`], `2` mature controls; `agility-robotics` SEC CIK `0002074973`), **`107` `robotics_deployments`** (`8` strictly non-pooled tracker methodologies incl. China NBS 5th Census break flag), **`64` `occupation_exposure`** (`52` physical SOCs = `51.80M` workers / `$3,175.69B` loaded + `12` white-collar controls; `63/64` Felten `AIOE` `ρ = 0.8478`, only `15-2051` honestly `null`; `64/64` `E5` TCO S-curves populated), and **`27` `embodied_models`** (`4/4` architectures incl. `3` `sim_to_real_rl`; `11 L0 / 7 L1 / 5 L2 / 3 L3 / 1 L4`; `0/27` continuous production intervention disclosure; `19/19` OpenAlex `CC0` citation hits). Ring 2B also completed Layer-6 SPOFs (`19/19` DAG audited & blocker-linked), `24` `physical_robotics` causal studies (`71` total `real_world_rcts`), `10` Ring 2B `claim_audits` (`48` total), and `32` append-only Ring 2B `forecasts` (`88` total, `v_robotics_forecast_scorecard` = `33` rows).
 
 ### 4.4 Long-Durée Historical, Geopolitical, and Metascience Entities (Ring 3 — 6 Entities)
 

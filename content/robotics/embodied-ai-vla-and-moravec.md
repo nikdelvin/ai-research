@@ -1,32 +1,36 @@
-# Embodied AI & VLA Foundation Models: Teleoperation Scaling, Dual-System Control & Moravec's Paradox 2.0 (`2022–2026`)
+# Embodied AI & VLA Foundation Models: Teleoperation Scaling, Dual-System Control & Moravec's Paradox 2.0 (`2021–2026`)
 
-> **Canonical Anchors**: `P5.02` (`embodied-vla` Adapter #44, `data/robotics/embodied-models.jsonl`, SQLite View `v_embodied_vla_landscape`), `P5.01` [IFR Industrial & Humanoid Deployments](./ifr-industrial-and-humanoid-deployments-2026.md), `P3.13` [Wave 3A Computer-Use Telemetry](../corpora/wave3-computer-use-telemetry.md), `mech-slopification-to-wave3-telemetry` ([mechanisms.yaml](../../data/synthesis/mechanisms.yaml)), `blk/wave3-privacy-telemetry`, `blk/compounding-step-decay`, `blk/physical-wetlab-latency`.
+> **Academic Research & Non-Investment-Advice Notice**: Strictly reproducible academic robotics and foundation-model research anchored in primary technical papers, open-weight repositories (`Apache-2.0` verbatim cards under Pass `4a`), and OpenAlex `CC0` citation metadata. Zero synthetic hashes, zero WAF/paywall bypass, and zero imputation of undisclosed teleop, sim, or production intervention rates. Nothing in this dossier constitutes financial, securities, or investment advice.
+> **Canonical Anchors**: `P5.02` (`embodied-vla` Adapter #44, `data/robotics/embodied-models.jsonl`, SQLite View `v_embodied_vla_landscape`), [Embodied Models Catalog (`27/27`)](./embodied-models-catalog.md), `P5.01` [IFR Industrial & Humanoid Deployments](./ifr-industrial-and-humanoid-deployments-2026.md), `P3.13` [Wave 3A Computer-Use Telemetry](../corpora/wave3-computer-use-telemetry.md), `mech-slopification-to-wave3-telemetry` ([mechanisms.yaml](../../data/synthesis/mechanisms.yaml)), `blk/wave3-privacy-telemetry`, `blk/compounding-step-decay`, `blk/physical-wetlab-latency`.
 
 ---
 
-## 1. Executive Summary & Architectural Lineage (`2022–2026`, `n = 24`)
+## 1. Executive Summary & Architectural Lineage (`2021–2026`, `n = 27`)
 
-Between December 2022 (`RT-1`) and October 2026 (`Tesla Optimus End-to-End VLA`), embodied AI underwent four distinct architectural transitions across the **`24` canonical models** cataloged in `v_embodied_vla_landscape` (`13` `vla_end_to_end`, `9` `hierarchical_vlm_policy`, `2` `world_model_action`; openness split `10` `L0_closed_api`, `7` `L1_open_weights_restricted`, `4` `L2_open_weights_permissive`, `2` `L3_open_weights_and_recipe`, `1` `L4_fully_open_science`; **`24 / 24`** linked to cryptographically SHA-256-verified primary sources):
+Between September 2021 (`ETH Zurich legged_gym` sim-to-real RL baseline) / December 2022 (`RT-1`) and December 2026 (`Boston Dynamics Electric Atlas Whole-Body RL`), embodied AI spanned four distinct architectural paradigms across the **`27` canonical models** cataloged in `v_embodied_vla_landscape` (`13` `vla_end_to_end`, `9` `hierarchical_vlm_policy`, `2` `world_model_action`, **`3` `sim_to_real_rl`**; openness split **`11` `L0_closed_api`**, **`7` `L1_open_weights_restricted`**, **`5` `L2_open_weights_permissive`**, **`3` `L3_open_weights_and_recipe`**, **`1` `L4_fully_open_science`**; **`27 / 27`** linked to SHA-256-verified primary sources, **`27 / 27`** populated `sim_engine_or_dataset_notes`, **`19 / 19`** `src-vla-arxiv-*` papers carrying Wave 2 OpenAlex `CC0` citations):
 
 1. **Era 1 — Discrete Autoregressive Action Tokenization (`2022–2024`)**: `RT-1` (`35M`, `3 Hz`), `RT-2` (`55B` PaLI-X, `3 Hz`), and `OpenVLA-7B` (`7B`, `3–5 Hz`, mid `4 Hz`) proved internet-pretrained VLMs transfer semantic knowledge to robot arms — yet discrete per-step text/bin token decoding capped closed-loop throughput at `3–5 Hz`, unusable for contact-rich bimanual manipulation.
 2. **Era 2 — Continuous Flow-Matching, Diffusion & Parallel Decoding (`2024–2025`)**: `Octo-Base` (`93M`), `RDT-1B` (`1.2B`), `π0` (`3.50B`, flow matching, `50 Hz`), `π0-FAST` (`3.50B`, DCT tokenization, `20–50 Hz`), `OpenVLA-OFT` (`7B`, parallel L1 chunking, `71.4 Hz` = `26×` speedup), and `SmolVLA` (`0.45B`, Apache-2.0, `72,440` HF downloads) broke the autoregressive latency wall.
 3. **Era 3 — Dual-System Hierarchical VLM + Fast Visuomotor Policy (`2025`)**: `Figure Helix` (`7.08B` = `7B` S2 at `7–9 Hz` + `80M` S1 at `200 Hz`, **`25×`** ratio), `NVIDIA GR00T N1` (`2.20B`, `10 Hz` S2 + `120 Hz` DiT S1, **`12×`** ratio), `GR00T N1.5` (`2.72B`, `FLARE` objective), `GR00T N1.6` (`3.29B`, `Cosmos-2B` + 32-layer DiT), `AgiBot GO-1` (`2.82B`, `30 Hz`), and `Google Gemini Robotics` (`50 Hz` chunked, `<160 ms` backbone) decoupled slow semantic reasoning from fast motor execution.
 4. **Era 4 — 1 kHz Whole-Body Neural Control, World-Model Actions & On-Robot RL (`2025–2026`)**: `Figure Helix 02` (`2026-01-27`) added a `10M`-parameter learned **System 0** executing at **`1,000 Hz` (`125×` S2)**, replacing `109,504` lines of hand-engineered C++; `π*0.6` (`RECAP`) integrated on-policy RL with expert teleoperated interventions; and `1X World Model` / `Unitree UnifoLM-WMA-0` (`Apache-2.0`) fused simulation and action prediction.
 
-**Headline Epistemic Finding (Zero-Fabrication Disclosure Audit)**: Despite rapid architectural progress, **continuous real-world deployment telemetry remains severely opaque**:
-- Only **`7 / 24` (`29.2%`)** models disclose an explicit real-world teleoperation/demonstration hour count (`88 h` → `10,000 h`).
-- Only **`1 / 24` (`4.2%`)** quantifies synthetic/simulation video hours explicitly (`NVIDIA GR00T N1`: `827 h` vs. `88 h` real teleop = **`9.4×`**).
-- Only **`11 / 24` (`45.8%`)** disclose closed-loop motor control frequency (`Hz`), and **`4 / 24` (`16.7%`)** disclose semantic-loop frequency (`5–10 Hz`).
-- **`0 / 24` (`0.0%`)** publish a continuous, independently audited production **human intervention rate (`%`)** across multi-shift deployments — leaving every `human_intervention_rate_pct` cell honestly `null` in canonical SQLite.
+**Headline Epistemic Finding (Zero-Fabrication Disclosure Audit)**: Despite rapid architectural progress across all `4/4` canonical paradigms, **continuous real-world deployment telemetry remains severely opaque**:
+- Only **`7 / 27` (`25.9%`)** models disclose an explicit real-world teleoperation/demonstration hour count (`88 h` → `10,000 h`).
+- Only **`1 / 27` (`3.7%`)** quantifies synthetic/simulation video hours explicitly (`NVIDIA GR00T N1`: `827 h` vs. `88 h` real teleop = **`9.4×`**).
+- Only **`11 / 27` (`40.7%`)** disclose closed-loop motor control frequency (`Hz`), and **`4 / 27` (`14.8%`)** disclose semantic-loop frequency (`5–10 Hz`).
+- **`0 / 27` (`0.0%`)** publish a continuous, independently audited production **human intervention rate (`%`)** across multi-shift deployments — leaving every `human_intervention_rate_pct` cell honestly `null` in canonical SQLite (`sim_engine_or_dataset_notes` populated `27/27`, `0` nulls).
+
+**Wave 2 OpenAlex `CC0` Citation Impact (`19/19` `src-vla-arxiv-*` + `RT-2`) & Verbatim `Apache-2.0` Open-Cards**: Highest-cited primary papers in live SQLite are **`OpenVLA-7B` (`6,278`, `3,109.5/yr`)**, **`π0` (`4,964`, `2,477.5/yr`)**, **`RT-2` (`4,744`, `2,084.5/yr`)**, **`Octo` (`3,057`, `1,487.5/yr`)**, **`GR00T N1` (`2,561`, `1,279.5/yr`)**, **`DROID` (`1,964`, `961.5/yr`)**, and **`ETH legged_gym` (`1,559`, `564.5/yr`)** — alongside `4` Pass-`4a` SHA-verified verbatim `Apache-2.0` cards: [`vla-github-isaac-groot.md`](../sources/open-cards/vla-github-isaac-groot.md), [`vla-github-openpi.md`](../sources/open-cards/vla-github-openpi.md), [`vla-github-unitree-unifolm.md`](../sources/open-cards/vla-github-unitree-unifolm.md), and [`vla-hf-lerobot-smolvla-base.md`](../sources/open-cards/vla-hf-lerobot-smolvla-base.md).
 
 ---
 
-## 2. Master 24-Model Teleop vs. Simulation & Dual-System Control Table
+## 2. Master 27-Model Teleop vs. Simulation & Dual-System Control Table
 
-All values are read verbatim from SQLite View `v_embodied_vla_landscape` (`unreported` = honestly `null`, never imputed):
+All values are read verbatim from SQLite View `v_embodied_vla_landscape` (`unreported` = honestly `null`, never imputed). See [Embodied Models Catalog (`27/27`)](./embodied-models-catalog.md) for 1:1 full profiles and live citation counts:
 
 | Model ID | Release | Arch | Openness | Params (B) | Teleop Hours | Sim Hours | Sim/Real | S2 (Hz) | S1/S0 (Hz) | Motor/S2 | Action Head | Tier | Linked Platform |
 | :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- | :---: | :--- |
+| `eth-isaac-gym-walk-in-minutes` | `2021-09-24` | `sim_to_real_rl` | `L3` | unreported | unreported | unreported | — | unreported | unreported | — | `end_to_end_neural_policy` | `E1` | — |
 | `google-rt-1` | `2022-12-13` | `vla_end_to_end` | `L2` | `0.035` | unreported | unreported | — | unreported | `3` | — | `autoregressive_discrete` | `E1` | — |
 | `google-rt-2` | `2023-07-28` | `vla_end_to_end` | `L0` | `55` | unreported | unreported | — | unreported | `3` | — | `autoregressive_discrete` | `E2` | — |
 | `berkeley-octo-base` | `2024-05-20` | `vla_end_to_end` | `L2` | `0.093` | unreported | unreported | — | unreported | unreported | — | `diffusion_transformer` | `E1` | — |
@@ -35,24 +39,26 @@ All values are read verbatim from SQLite View `v_embodied_vla_landscape` (`unrep
 | `tsinghua-rdt-1b` | `2024-10-10` | `vla_end_to_end` | `L2` | `1.2` | unreported | unreported | — | unreported | unreported | — | `diffusion_transformer` | `E1` | — |
 | `pi-pi0` | `2024-10-31` | `vla_end_to_end` | `L1` | `3.5` | `10,000` | unreported | — | unreported | `50` | — | `flow_matching` | `E1` | — |
 | `pi-pi0-fast` | `2025-01-16` | `vla_end_to_end` | `L1` | `3.5` | `10,000` | unreported | — | unreported | `50` | — | `autoregressive_discrete` | `E1` | — |
+| `cmu-nvidia-asap` | `2025-02-03` | `sim_to_real_rl` | `L2` | unreported | unreported | unreported | — | unreported | unreported | — | `end_to_end_neural_policy` | `E1` | `unitree-g1` |
 | `figure-helix` | `2025-02-20` | `hierarchical_vlm_policy` | `L0` | `7.08` | `500` | unreported | — | `8` | `200` | **`25.0×`** | `end_to_end_neural_policy` | `E2` | `figure-02` |
 | `stanford-openvla-oft` | `2025-02-27` | `vla_end_to_end` | `L3` | `7` | unreported | unreported | — | unreported | `71.4` | — | `continuous_l1_regression` | `E1` | — |
 | `agibot-go-1` | `2025-03-09` | `hierarchical_vlm_policy` | `L1` | `2.82` | `2,976.4` | unreported | — | unreported | `30` | — | `latent_action_diffusion` | `E1` | `agibot-a2` |
-| `nvidia-groot-n1` | `2025-03-18` | `hierarchical_vlm_policy` | `L1` | `2.2` | `88` | `827` | **`9.4×`** | `10` | `120` | **`12.0×`** | `diffusion_transformer` | `E1` | — |
-| `google-gemini-robotics` | `2025-03-25` | `hierarchical_vlm_policy` | `L0` | unreported | unreported | unreported | — | unreported | `50` | — | `end_to_end_neural_policy` | `E2` | — |
+| `nvidia-groot-n1` | `2025-03-18` | `hierarchical_vlm_policy` | `L1` | `2.2` | `88` | `827` | **`9.4×`** | `10` | `120` | **`12.0×`** | `diffusion_transformer` | `E1` | `fourier-gr1` |
+| `google-gemini-robotics` | `2025-03-25` | `hierarchical_vlm_policy` | `L0` | unreported | unreported | unreported | — | unreported | `50` | — | `end_to_end_neural_policy` | `E2` | `apptronik-apollo` |
 | `pi-pi0-5` | `2025-04-22` | `hierarchical_vlm_policy` | `L1` | `3.62` | unreported | unreported | — | unreported | unreported | — | `flow_matching` | `E2` | — |
 | `huggingface-smolvla` | `2025-06-02` | `vla_end_to_end` | `L4` | `0.45` | unreported | unreported | — | unreported | unreported | — | `flow_matching` | `E1` | — |
-| `nvidia-groot-n1-5` | `2025-06-11` | `hierarchical_vlm_policy` | `L1` | `2.72` | unreported | unreported | — | unreported | unreported | — | `diffusion_transformer` | `E2` | — |
+| `nvidia-groot-n1-5` | `2025-06-11` | `hierarchical_vlm_policy` | `L1` | `2.72` | unreported | unreported | — | unreported | unreported | — | `diffusion_transformer` | `E2` | `fourier-gr1` |
 | `google-gemini-robotics-on-device` | `2025-06-24` | `vla_end_to_end` | `L0` | unreported | unreported | unreported | — | unreported | unreported | — | `end_to_end_neural_policy` | `E2` | — |
 | `tri-lbm` | `2025-07-07` | `vla_end_to_end` | `L0` | unreported | `1,700` | unreported | — | unreported | unreported | — | `diffusion_transformer` | `E1` | `boston-dynamics-atlas-electric` |
 | `unitree-unifolm-wma-0` | `2025-09-09` | `world_model_action` | `L2` | unreported | unreported | unreported | — | unreported | unreported | — | `world_model_planner` | `E2` | `unitree-g1` |
 | `google-gemini-robotics-1-5` | `2025-10-02` | `hierarchical_vlm_policy` | `L0` | unreported | unreported | unreported | — | `5` | unreported | — | `end_to_end_neural_policy` | `E2` | — |
 | `pi-pi-star-0-6` | `2025-11-18` | `vla_end_to_end` | `L0` | unreported | unreported | unreported | — | unreported | unreported | — | `flow_matching` | `E2` | — |
-| `nvidia-groot-n1-6` | `2025-12-15` | `hierarchical_vlm_policy` | `L1` | `3.29` | unreported | unreported | — | unreported | unreported | — | `diffusion_transformer` | `E2` | `unitree-g1` |
+| `nvidia-groot-n1-6` | `2025-12-15` | `hierarchical_vlm_policy` | `L1` | `3.29` | unreported | unreported | — | unreported | unreported | — | `diffusion_transformer` | `E2` | `agibot-a2`, `unitree-g1` |
 | `figure-helix-02` | `2026-01-27` | `hierarchical_vlm_policy` | `L0` | unreported | `1,000` | unreported | — | `8` | `1,000` | **`125.0×`** | `end_to_end_neural_policy` | `E2` | `figure-02` |
 | `tesla-optimus-e2e-vla` | `2026-10-21` | `vla_end_to_end` | `L0` | unreported | unreported | unreported | — | unreported | unreported | — | `end_to_end_neural_policy` | `E3` | `tesla-optimus-gen3` |
+| `boston-dynamics-atlas-rl` | `2026-12-21` | `sim_to_real_rl` | `L0` | unreported | unreported | unreported | — | unreported | unreported | — | `end_to_end_neural_policy` | `E2` | `boston-dynamics-atlas-electric` |
 
-*Notes*: `figure-helix-02`'s `1,000` hours represent joint-level retargeted human motion data (plus sim-to-real RL across `>200,000` parallel simulation environments, wall-clock sim hours unreported). `tri-lbm`'s `1,700` hours combine simulated and real demonstrations (`>500 h` internal high-dexterity real; exact split undisclosed). `human_intervention_rate_pct` is `null` across all `24/24` rows because zero audited continuous fleet-scale rates are publicly disclosed.
+*Notes*: `figure-helix-02`'s `1,000` hours represent joint-level retargeted human motion data (plus sim-to-real RL across `>200,000` parallel simulation environments, wall-clock sim hours unreported). `tri-lbm`'s `1,700` hours combine simulated and real demonstrations (`>500 h` internal high-dexterity real; exact split undisclosed). `human_intervention_rate_pct` is `null` across all `27/27` rows because zero audited continuous fleet-scale rates are publicly disclosed. Wave 1 added `3` `sim_to_real_rl` models (`eth-isaac-gym-walk-in-minutes`, `cmu-nvidia-asap`, `boston-dynamics-atlas-rl`) and backfilled `fourier-gr1` (`groot-n1`, `groot-n1-5`), `apptronik-apollo` (`gemini-robotics`), and `agibot-a2` (`groot-n1-6`) platform links.
 
 ---
 

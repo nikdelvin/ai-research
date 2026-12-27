@@ -36,6 +36,6 @@
 
 ### Paper VIII Synthesis Findings (`synthesis_findings`)
 
-- `find-embodied-vla-teleop-bottleneck-dual-system-control-and-moravec-2-0-2026` (`P5.02`, `E4_EMPIRICAL_FORENSIC`): Embodied VLAs Shift to Dual-System 1 kHz Control While Facing 0/24 Intervention Disclosure and a 10^2-10^4h Teleop Bottleneck
+- `find-embodied-vla-teleop-bottleneck-dual-system-control-and-moravec-2-0-2026` (`P5.02`, `E4_EMPIRICAL_FORENSIC`): Embodied VLAs Shift to Dual-System 1 kHz Control While Facing 0/27 Intervention Disclosure and a 10^2-10^4h Teleop Bottleneck
 - `find-humanoid-oem-scaling-hype-gap-and-robotics-hardware-spof-wall-2026` (`P5.03`, `E4_EMPIRICAL_FORENSIC`): Humanoid OEM 1,040x Scaling Gap vs. 19/19 Audited Robotics Hardware SPOFs and Chinese Positive Controls
 

@@ -1,6 +1,6 @@
 # Comparative Labor Markets, Repetitive-Sector Employment & Industrial Robot Density (`US / CN / EU / DE / JP / KR`, `2015–2026`)
 
-> **Ring 2B · Paper VI · Step `P5.04` (`[DATA]`)** · Built directly from canonical SQLite (`dist/ai-research.sqlite`, `66,760` rows, `52` SQL views / `53` JSON exports, View `#52 v_comparative_labor_and_robot_density`, Adapter `#46 labor-unemployment`).
+> **Ring 2B · Paper VI · Step `P5.04` (`[DATA]`)** · Built directly from canonical SQLite (`dist/ai-research.sqlite`, `66,966` rows post-W3, `57` SQL views / `58` JSON exports, View `#52 v_comparative_labor_and_robot_density`, Adapter `#46 labor-unemployment`).
 > **Non-Investment-Advice & Academic Scope**: All labor, wage, and robotics deployment figures are derived from public statistical agencies (`FRED`, `BLS`, `Eurostat`, `OECD`, `ILOSTAT`, `World Bank`) and published `IFR` World Robotics press releases. Zero pooled cross-country grand means are reported.
 
 ---
@@ -119,7 +119,7 @@ All wage series retain their exact original scope (direct hourly wage vs. total 
    - U.S. `NAICS 493` Warehousing & Storage employment surged **`+133.5%` (`786.4k` in `2015-01` → `1,836.4k` in `2026-11`)**, stabilizing only `-3.7%` off its `2022` annual peak (`1,908.6k → 1,837.3k`) right across Amazon's expansion to `1,000,000` wheeled mobile robots (AMRs; `P5.01`).
    - EU-27 `NACE H52` warehousing & transport-support employment likewise grew **`+29.9%` (`2,444.2k` in `2015-Q1` → `3,174.8k` in `2025-Q4`)**.
    - Only narrower U.S. Motor Vehicles & Parts (`CES3133600101`) cooled **`-6.1%`** from its `2022-12` post-pandemic peak (`1,030.5k → 967.6k`), while aggregate U.S. `MANEMP` (`12,625.9k` in `2026`) remains `+2.6%` above `2015` (`12,307.8k`).
-3. **Observational Confounding**: Macro national panels cannot separate robot adoption from e-commerce demand surges, trade shocks, demographic shrinkage, or fiscal stimulus. **Causal local-labor-market identification is deferred strictly to `P5.06`** (Bartik/IV exposure designs: Acemoglu–Restrepo, Dauth et al., Amazon facility panels).
+3. **Observational Confounding**: Macro national panels cannot separate robot adoption from e-commerce demand surges, trade shocks, demographic shrinkage, or fiscal stimulus. **Causal local-labor-market identification is completed in [`P5.06` Empirical Causal Robot-Employment Studies](./empirical-robot-employment-studies.md)** (Bartik/IV exposure designs: Acemoglu–Restrepo, Dauth et al., Amazon facility panels).
 
 ---
 

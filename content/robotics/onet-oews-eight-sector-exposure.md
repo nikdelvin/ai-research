@@ -1,7 +1,8 @@
 # O*NET 31.1 × BLS OEWS May 2025: 8-Sector Physical vs. Cognitive Automation Exposure Panel
 
+> **Academic Research & Non-Investment-Advice Notice**: Strictly reproducible academic labor-economics research anchored to public statistical datasets (`O*NET 31.1`, `BLS OEWS May 2025`) and peer-reviewed task-exposure indices (`Eloundou et al. 2024`, `Felten et al. 2021`). Nothing in this dossier constitutes financial, securities, or investment advice.
 > **Ring / Paper**: Ring 2B (`Paper VI`) · Step `P5.05` (`[DATA]`)
-> **Generated / Verified**: `2026-12-27` from live `dist/ai-research.sqlite` (`v_occupation_exposure_panel`, `64` rows, `0` missing O*NET sub-scores, `0` wage-parity errors, `0` duplicate URLs beyond legacy baseline `4`).
+> **Generated / Verified**: `2026-12-27` (Wave 3 synced `2026-12-28`) from live `dist/ai-research.sqlite` (`v_occupation_exposure_panel`, `64` rows, `0` missing O*NET sub-scores, `0` wage-parity errors, `63/64` Felten `AIOE` matched, `0` duplicate URLs beyond legacy baseline `4`).
 > **Sources**: `O*NET 31.1` (Dec 2026, `CC-BY-4.0`, `src-onet-31-1-db`), `BLS OEWS May 2025` (`USDL-26-0725`, released `2026-05-15`, `Public-Domain`, `src-oews-may-2025-nat`), `Eloundou et al. (Science 2024, MIT, src-eloundou-gpts-2024)`, `Felten, Raj & Seamans (SMJ 2021, Report-Attribution, src-felten-aioe-2021)`.
 
 ---
@@ -13,7 +14,7 @@ This dossier documents the empirical U.S. occupational baseline feeding `P5.06` 
 Three strict epistemic rules govern this panel:
 
 1. **Zero cross-sector pooled grand mean**: Averages are computed **strictly within each `sector_group`** weighted by `employment_thousands`. Combining manual physical trades and desk white-collar occupations into a single headline mean would destroy both Moravec barrier validity and wage-arbitrage interpretability.
-2. **Pre-`P5.07` nullable S-curves**: All `64` rows carry `null` for `robot_fte_breakeven_capex_usd`, `replacement_rate_2030_{low,mid,high}_pct`, `replacement_rate_2035_mid_pct`, and `replacement_rate_2040_mid_pct`. No placeholder `0%` forecasts are fabricated before `P5.06` causal identification and `P5.07` TCO modeling; `onet-oews.ts` preserves any future `P5.07` modeled columns verbatim across `upsert` replays.
+2. **Modeled S-curves now populated (`P5.07`, originally null in `P5.05`)**: At `P5.05` ingestion time, all `64` rows carried `null` for `robot_fte_breakeven_capex_usd` and `2030–2040` replacement rates so zero placeholder `0%` forecasts existed before `P5.06`/`P5.07`. Those **`64 / 64`** `E5_STRUCTURAL_ESTIMATE` columns are now populated by `robotics-tco` (`P5.07`) — see [Robot-FTE TCO & 8-Sector S-Curves](./repetitive-workspace-replacement-curves.md) — and preserved verbatim by `onet-oews.ts` across `upsert` replays.
 3. **Physical-vs.-cognitive orthogonality & keyboard-typing artifact guard**: Cognitive exposure uses peer-reviewed **`Eloundou et al. (Science 2024)` `human_rating_beta`** ($E_1 + 0.5 E_2$, averaged across mapped O*NET children) alongside `eloundou_gpt4_beta_0_1` (`dv_rating_beta`) and `felten_aioe_score`. Physical repetitive exposure gates `4.C.2.d.1.i` / `4.C.3.b.7` / `4.C.3.d.3` (*Routine Motion*, weight `0.65`) and `4.C.2.d.1.g` (*Hand Control*, weight `0.35`) by **physical manual handling intensity** (`4.A.3.a.1` *Performing General Physical Activities* + `4.A.3.a.2` *Handling and Moving Objects*, `IM`, explicitly excluding `4.A.3.a.3` computer/machine control):
    $$\text{phys} = n(\text{handling}_{\text{IM}}) \times \bigl(0.65 \cdot n(\text{routine}_{\text{CX}}) + 0.35 \cdot n(\text{hand}_{\text{CX}})\bigr), \quad n(x) = \operatorname{clamp}\!\left(\frac{x - 1}{4}, 0, 1\right)$$
    Moravec dexterity barrier (`1–5`) maps:
@@ -59,10 +60,10 @@ All metrics below come directly from SQLite `occupation_exposure` (52 repetitive
 | Sector | SOC | Title | Emp (`k`) | Median (`$/yr` · `$/hr`) | `p10–p90` (`$/yr`) | Cog (`Human` / `GPT-4`) | Felten AIOE | Phys | Moravec |
 | :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | `warehousing_logistics` | `53-7062` | Laborers & Freight Movers, Hand | `2,950.28` | `$40,240` · `$19.35` | `$31,270–$55,140` | `0.0600` / `0.0400` | `-1.7092` | `0.5508` | `4` |
-| `warehousing_logistics` | `53-7065` | Stockers & Order Fillers | `2,833.81` | `$37,330` · `$17.95` | `$30,110–$49,260` | `0.1909` / `0.1818` | `null` | `0.4918` | `3` |
-| `eldercare_support` | `31-1120` | Home Health & Personal Care Aides | `4,305.81` | `$35,800` · `$17.21` | `$27,040–$45,040` | `0.1859` / `0.1496` | `null` | `0.3344` | `3` |
+| `warehousing_logistics` | `53-7065` | Stockers & Order Fillers | `2,833.81` | `$37,330` · `$17.95` | `$30,110–$49,260` | `0.1909` / `0.1818` | `-0.7893` | `0.4918` | `3` |
+| `eldercare_support` | `31-1120` | Home Health & Personal Care Aides | `4,305.81` | `$35,800` · `$17.21` | `$27,040–$45,040` | `0.1859` / `0.1496` | `-0.6094` | `0.3344` | `3` |
 | `eldercare_support` | `29-1141` | Registered Nurses | `3,379.72` | `$97,550` · `$46.90` | `$68,940–$137,470` | `0.3810` / `0.3333` | `+0.2294` | `0.3844` | `3` |
-| `food_prep_qsr` | `35-3023` | Fast Food & Counter Workers | `3,854.05` | `$31,200` · `$15.00` | `$22,840–$42,650` | `0.0729` / `0.0625` | `null` | `0.2404` | `3` |
+| `food_prep_qsr` | `35-3023` | Fast Food & Counter Workers | `3,854.05` | `$31,200` · `$15.00` | `$22,840–$42,650` | `0.0729` / `0.0625` | `-0.5078` | `0.2404` | `3` |
 | `food_prep_qsr` | `35-3031` | Waiters & Waitresses | `2,270.91` | `$35,230` · `$16.94` | `$18,100–$64,720` | `0.2245` / `0.1837` | `-0.9481` | `0.3454` | `3` |
 | `retail_stocking` | `41-2031` | Retail Salespersons | `3,897.86` | `$35,410` · `$17.03` | `$27,210–$47,890` | `0.3553` / `0.3421` | `+0.0873` | `0.2367` | `2` |
 | `retail_stocking` | `41-2011` | Cashiers | `3,089.41` | `$32,880` · `$15.81` | `$24,530–$40,410` | `0.3605` / `0.2093` | `-0.2481` | `0.2106` | `2` |
@@ -70,7 +71,7 @@ All metrics below come directly from SQLite `occupation_exposure` (52 repetitive
 | `commercial_cleaning` | `37-2012` | Maids & Housekeeping Cleaners | `860.67` | `$35,510` · `$17.07` | `$27,640–$48,570` | `0.0588` / `0.0000` | `-1.4807` | `0.3814` | `2` |
 | `construction_trades` | `47-2061` | Construction Laborers | `1,096.78` | `$47,120` · `$22.66` | `$35,090–$78,090` | `0.0250` / `0.0500` | `-1.6230` | `0.4261` | `4` |
 | `construction_trades` | `47-2111` | Electricians | `757.22` | `$63,190` · `$30.38` | `$42,640–$108,510` | `0.1463` / `0.1463` | `-0.7797` | `0.6297` | `4` |
-| `automotive_assembly` | `51-2090` | Misc. Assemblers & Fabricators | `1,405.03` | `$44,650` · `$21.47` | `$33,280–$64,880` | `0.0882` / `0.2353` | `null` | `0.4972` | `3` |
+| `automotive_assembly` | `51-2090` | Misc. Assemblers & Fabricators | `1,405.03` | `$44,650` · `$21.47` | `$33,280–$64,880` | `0.0882` / `0.2353` | `-0.8305` | `0.4972` | `3` |
 | `automotive_assembly` | `51-9061` | Inspectors, Testers & Sorters | `597.37` | `$48,570` · `$23.35` | `$35,510–$77,860` | `0.1771` / `0.4167` | `-0.0293` | `0.4043` | `3` |
 | `agriculture_harvesting` | `37-3011` | Landscaping & Groundskeeping | `952.64` | `$39,150` · `$18.82` | `$31,150–$56,730` | `0.0244` / `0.0244` | `-1.8243` | `0.1398` | `3` |
 | `agriculture_harvesting` | `45-2092` | Crop, Nursery & Greenhouse | `265.50` | `$35,660` · `$17.15` | `$32,900–$45,690` | `0.0714` / `0.1429` | `-1.6013` | `0.4240` | `4` |
@@ -96,7 +97,7 @@ Across the `52` manual repetitive occupations (`51,803.5k` workers), **`60.9%` s
 ## 5. Independent Triangulation, Counter-Evidence & Measurement Limits
 
 ### Cross-Source Validation
-- **Eloundou human (`Science 2024`) vs. Felten AIOE (`SMJ 2021`)**: Across **`54/64` matched SOC codes**, Spearman rank correlation is **`ρ = 0.8649`**, confirming strong ordinal convergence between two independent task-exposure methodologies despite a 3-year vintage gap and the `10` SOC-2018-renumbered/hybrid codes honestly stored as `null` (`51-2090`, `51-2028`, `51-9161`, `53-7065`, `35-3023`, `31-1120`, `31-1131`, `31-1132`, `15-1252`, `15-2051`).
+- **Eloundou human (`Science 2024`) vs. Felten AIOE (`SMJ 2021`)**: Following Wave 1's SOC-2010→2018 crosswalk recovery (`+9` rows, `54/64 → 63/64` [`98.4%`]), **`Eloundou human` vs. Felten `AIOE`** achieves Spearman **`ρ = 0.8478`** (Pearson **`r = 0.8743`**; **`GPT-4 β` vs. Felten `AIOE`**: **`ρ = 0.8215`**, **`r = 0.8555`**), confirming strong ordinal convergence between two independent task-exposure methodologies despite a 3-year vintage gap. Only **`15-2051` (*Data Scientists*)** remains honestly `null` (absent from Felten's SOC-2010 taxonomy). *(Historical pre-Wave-1 `n = 54/64` subset scored `ρ = 0.8649`.)*
 - **Human vs. GPT-4 rater disagreement (`Eloundou 2024`, `n = 64`)**: Ordinal agreement is high (**`ρ = 0.9231`**), yet level divergence averages **`|Δ| = 0.0755`** (mean `GPT-4 − human = +0.0405`), peaking sharply on coding and accounting: `43-3031` Bookkeeping (`0.3140` human vs. `0.8023` GPT-4, `+0.4883`), `15-1252` Software Developers (`0.4474` vs. `0.8684`, `+0.4210`), `43-9021` Data Entry (`0.5000` vs. `0.8929`, `+0.3929`), and `51-9061` Inspectors (`0.1771` vs. `0.4167`, `+0.2396`). Conversely, humans rated interpersonal advisory/service roles higher than GPT-4: `13-2052` Personal Financial Advisors (`0.6711` vs. `0.5000`, `-0.1711`), `41-2011` Cashiers (`0.3605` vs. `0.2093`, `-0.1512`), `41-2021` Counter Clerks (`0.6774` vs. `0.5323`, `-0.1451`), and `43-4051` Customer Service (`0.7045` vs. `0.5682`, `-0.1363`).
 - **Cross-check against `P5.04` BLS CES May 2025 mean hourly earnings**:
   - `CES4349300003` (`NAICS 493` Warehousing & Storage mean, all employees incl. supervisors): **`$25.46/hr`** in `2025-05` (`$27.02/hr` latest `2026-10`) vs. OEWS May 2025 `warehousing_logistics` weighted median **`$21.14/hr`** (`53-7062` `$19.35`, `53-7065` `$17.95`, `53-7064` `$17.44`, `53-7051` `$22.32`, `53-3032` `$28.19`) — a **`-$4.32/hr` (`-17.0%`)** gap reflecting mean-vs.-median skew and inclusion of salaried warehouse managers/engineers in CES.
