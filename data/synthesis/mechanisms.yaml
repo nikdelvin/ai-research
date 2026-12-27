@@ -107,7 +107,10 @@
     Pre-2022 clean-room web fixed at 223.2B CC digests (31.2% crawled post-2022; CCBot yield -14.3pp; SO -99.3%;
     HTML bots 59.8%; Pew CTR 15%->8%; non-stationary Model Graying 170x worse MSE at t=20 than fresh telemetry), yet
     100% of regulated enterprise tiers enforce No-Train/ZDR/HIPAA/MDM while WorkArena L3 sits at 11.5% (mean 1.7%,
-    9.2x-9.6x p^n step multiplier) and MCP adoption sits at 0.80%
+    9.2x-9.6x p^n step multiplier) and MCP adoption sits at 0.80%; P4.27 (analyze:agentic) proves compounding Lethal
+    Trifecta risk (AgentDojo 57.69% undefended, WASP 17%-86% hijack vs 0%-16% E2E, EchoLeak CVE-2025-32711 CVSS 9.3,
+    1% residual browser ASR = 39.50% session compromise at n=50; p*(5%,50)=0.1025%) plus constant-count ~250-doc
+    pretraining poisoning across 600M-13B (>20x clean-data spread) vs. CaMeL (77% utility) and Tool Filter (6.84%)
   linked_blocker_ids:
     - blk/static-data-exhaustion
     - blk/wave3-privacy-telemetry
@@ -135,6 +138,12 @@
     - src-wave3-google-mariner-gemini-computer-use-2025-2026
     - src-wave3-microsoft-recall-copilot-mdm-2025-2026
     - src-wave3-cursor-privacy-mode-soc2-2025-2026
+    - src-agentic-agentdojo-2406-13352
+    - src-agentic-wasp-2504-18575
+    - src-agentic-camel-2503-18813
+    - src-agentic-nvd-cve-2025-32711
+    - src-agentic-anthropic-browser-pi-2025
+    - src-agentic-small-samples-poison-2510-07192
 
 - id: mech-dual-front-displacement-fiscal-contraction
   name: Dual-Front Cognitive and Physical Automation vs. Household Demand and Labor-Tax Base
@@ -407,7 +416,10 @@
     (18.1%) vs closed GPT-5.5 (47.4%) and Haiku 4.5 (13.7%); Cybench unguided surged +75.5pp (17.5%->93.0%, saturated);
     CISA KEV 2026 surged +56.3% YoY (383 vs 245; median due 3d / 8.11d mean vs 43d Verizon DBIR = 14.33x lag; Mandiant
     -7d TTE); voluntary lab gates (Project Glasswing/Mythos 5, TAC/Daybreak) face 4.3-14.7 mo open-weight erosion,
-    though open defense (DARPA AIxCC 4/7 CRSs, Mistral 5 Nano 95.2B/6.7B active) symmetrically empowers defenders.
+    though open defense (DARPA AIxCC 4/7 CRSs, Mistral 5 Nano 95.2B/6.7B active) symmetrically empowers defenders. P4.27
+    adds the open-weight serialization supply chain: 44.9% of popular Hugging Face models still expose legacy pickle
+    artifacts (133 gadgets w/ 89% best-scanner bypass), partially countered by Safetensors, PickleBall (100% malicious
+    rejected / 79.8% benign loaded), and automated <2 GB Hub scanning.
   linked_blocker_ids:
     - blk/adversarial-agentic-security
     - blk/liability-insurability-trust
@@ -436,6 +448,10 @@
     - src-lab-blog-anthropic-claude-fable-5
     - src-lab-blog-openai-gpt-5-6-cyber
     - src-hf-card-mistral-ai-mistral-5-nano-preview
+    - src-agentic-pickleball-2508-15987
+    - src-agentic-pickle-hide-seek-2508-19774
+    - src-agentic-hf-safetensors-docs-2026
+    - src-agentic-hf-security-malware-2026
 
 - id: mech-founder-concentration-governance-drift
   name: Concentrated Founder Control and Boardroom Schisms Driving Capital and Safety Governance Drift

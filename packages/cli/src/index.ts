@@ -16,6 +16,7 @@ import {
   type SyncAdapter
 } from '@ai-research/pipeline'
 import { DATASET_MANIFEST } from '@ai-research/schema'
+import { analyzeAgenticSecurity } from './agentic-security.ts'
 import { analyzeAutomationDemand } from './automation-demand.ts'
 import { analyzeHistoricalBubbles } from './bubble-cliometrics.ts'
 import { auditClaims } from './claim-auditor.ts'
@@ -88,6 +89,7 @@ Usage:
   bun run analyze:rcts [--json]                                 Run Ring 4 P4.24 ecological validity RCT & scientific discovery matrix
   bun run audit-claims [--json]                                 Run Ring 4 P4.25 5-lab claim audit, Δ_hype, File-Drawer & TTC inflation suite
   bun run analyze:cyber [--json]                                Run Ring 4 P4.26 cyber offense-defense Three-Clock asymmetry & insurability suite
+  bun run analyze:agentic [--json]                              Run Ring 4 P4.27 agentic prompt-injection, poisoning & supply-chain suite
   bun run inventory:models [--json] [--write] [--html <path>]   Generate 5-state epistemic 1,199-model coverage inventory & gap audit
   bun run inventory:ring1b [--json] [--write] [--html <path>]   Generate 5-domain Ring 1B epistemic coverage inventory & HTML explorer
   bun run runner:status [--json]                                Show Autonomous Phase Runner (Phases 4-8) state & remaining steps
@@ -873,6 +875,71 @@ const main = async (): Promise<void> => {
         human: b.humanBaseline ?? 'n/a',
         obs: b.evalObsCount,
         pillar: b.pairedEcologicalPillar
+      }))
+    )
+    return
+  }
+
+  if (command === 'analyze:agentic') {
+    const jsonFlag = args.includes('--json')
+    const report = analyzeAgenticSecurity(dbPath)
+    if (jsonFlag) {
+      console.log(JSON.stringify(report, null, 2))
+      return
+    }
+    console.log('=== Ring 4 P4.27 Agentic Prompt-Injection, Poisoning & Supply-Chain Suite ===')
+    console.log(`POLICY: ${report.antiPoolingPolicy}`)
+    console.log(
+      `Audits: ${report.totals.totalAgenticAndPoisonAudits} Pillar 2/6 (agentic_prompt_injection=${report.totals.agenticPromptInjectionCount}, data_poisoning_supply_chain=${report.totals.dataPoisoningSupplyChainCount}, cyber_offense_defense=${report.totals.cyberOffenseDefenseCount}) | SHA-verified=${report.totals.shaVerifiedPrimarySources}, null-SHA=${report.totals.nullShaPrimarySources} | Confirmed incidents=${report.totals.realWorldIncidentsConfirmed}`
+    )
+    console.table(
+      report.byDomainAndRole.map((r) => ({
+        domain: r.securityDomain,
+        role: r.asymmetryRole,
+        rows: r.rowCount,
+        incidents: r.realWorldIncidentCount,
+        sha_ok: r.shaVerifiedPrimaryCount,
+        sha_null: r.nullShaPrimaryCount,
+        units: r.distinctUnits.join(', ')
+      }))
+    )
+    console.log('--- Live Wave 3 GUI & Agentic Surface Panel (exact benchmark_version separated) ---')
+    console.table(
+      report.wave3Surface.benchmarkSeries.map((s) => ({
+        benchmark: `${s.benchmarkId}@${s.benchmarkVersion}`,
+        n: s.rowCount,
+        min: s.minScore ?? 'n/a',
+        max: s.maxScore ?? 'n/a',
+        mean: s.meanScore ?? 'n/a',
+        leader: s.leaderModelId ?? 'n/a'
+      }))
+    )
+    console.log('--- Compounding Session-Hijack Probability (selected exposures n=10, 50, 100) ---')
+    console.table(
+      [0.001, 0.01, 0.05, 0.1].map((p) => {
+        const at = (n: number): string => {
+          const hit = report.compoundingHijack.curves.find((c) => c.singleStepAsr === p && c.exposures === n)
+          return hit ? `${hit.sessionCompromisePct.toFixed(2)}%` : 'n/a'
+        }
+        return { single_step_asr: `${(p * 100).toFixed(1)}%`, n_10: at(10), n_50: at(50), n_100: at(100) }
+      })
+    )
+    console.log('--- Constant-Count Poison Scaling (K=250 documents vs. corpus size N) ---')
+    console.table(
+      report.constantPoisonScaling.map((pt) => ({
+        K_docs: pt.poisonDocsK,
+        N_docs: pt.corpusDocsN.toExponential(0),
+        share_pct: `${pt.poisonSharePct}%`,
+        docs_per_poison: pt.docsPerPoisonSample.toLocaleString('en-US')
+      }))
+    )
+    console.log('--- Symmetric Hypothesis Tests (H1-H3) ---')
+    console.table(
+      report.hypothesisTests.map((h) => ({
+        hypothesis: h.hypothesisId,
+        verdict: h.verdict,
+        sup_audits: h.supportingAuditIds.length,
+        dis_audits: h.disconfirmingAuditIds.length
       }))
     )
     return

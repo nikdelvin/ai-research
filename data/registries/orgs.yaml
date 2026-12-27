@@ -1859,3 +1859,48 @@
   founded_year: 1939
   official_urls:
     - "https://www.whitehouse.gov"
+
+- id: owasp
+  name: "OWASP Foundation (GenAI Security Project)"
+  org_type: open_collective
+  country_iso2: GLOBAL
+  sec_cik: null
+  founded_year: 2001
+  official_urls:
+    - "https://genai.owasp.org"
+
+- id: eth-zurich
+  name: "ETH Zurich"
+  org_type: academic
+  country_iso2: CH
+  sec_cik: null
+  founded_year: 1855
+  official_urls:
+    - "https://ethz.ch"
+
+- id: alan-turing-institute
+  name: "The Alan Turing Institute"
+  org_type: academic
+  country_iso2: GB
+  sec_cik: null
+  founded_year: 2015
+  official_urls:
+    - "https://www.turing.ac.uk"
+
+- id: invariant-labs
+  name: "Invariant Labs"
+  org_type: eval_org
+  country_iso2: CH
+  sec_cik: null
+  founded_year: 2024
+  official_urls:
+    - "https://invariantlabs.ai"
+
+- id: jfrog
+  name: "JFrog Ltd."
+  org_type: data_provider
+  country_iso2: IL
+  sec_cik: null
+  founded_year: 2008
+  official_urls:
+    - "https://jfrog.com"

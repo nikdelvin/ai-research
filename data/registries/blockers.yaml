@@ -22,16 +22,28 @@
   order: 2
   name: "Wave 3 Computer-Use Telemetry and Enterprise Privacy Wall"
   ring: "1"
-  mechanism: "Desktop agents (OpenAI Skydive, Claude Computer Use) aim to harvest live screen/audio/cursor trajectories, but GDPR, HIPAA, SOC2, and corporate MDM/DLP policies block telemetry on high-value enterprise desktops, biasing training streams toward consumer chores."
+  mechanism: "Desktop agents (OpenAI Skydive, Claude Computer Use) aim to harvest live screen/audio/cursor trajectories, but GDPR, HIPAA, SOC2, and corporate MDM/DLP policies block telemetry on high-value enterprise desktops, biasing training streams toward consumer chores. P4.27 (analyze:agentic) couples this directly to Lethal Trifecta security: field/computer-use-workflows scores Formalization 2/5 and RLVR 2/5, OpenAI gpt-6.1-skydive launched Dec 2026 with 0 public independent prompt-injection evals, and 5/5 (100%) regulated enterprise tiers enforce No-Train/ZDR/HIPAA/MDM walls that simultaneously block telemetry harvesting and break the private-data leg of indirect prompt-injection exfiltration."
   affected_field_ids:
     - field/computer-use-workflows
     - field/business-management
     - field/medicine
     - field/law-governance
+  source_ids:
+    - src-lab-blog-gpt-6-1-skydive-2026
+    - src-wave3-openai-operator-privacy-controls-2025-2026
+    - src-wave3-anthropic-zdr-efs-privacy-2025-2026
+    - src-wave3-google-mariner-gemini-computer-use-2025-2026
+    - src-wave3-microsoft-recall-copilot-mdm-2025-2026
+    - src-wave3-cursor-privacy-mode-soc2-2025-2026
+    - src-agentic-wasp-2504-18575
+    - src-agentic-osharm-2506-14866
+    - src-agentic-willison-lethal-trifecta-2025
+    - src-cloudflare-radar-yir-2026
   tracking_indicators:
     - "OSWorld-Verified vs. WorkArena enterprise task score gap"
     - "Enterprise MDM/DLP opt-out rates for desktop AI screen streaming"
     - "Regulatory privacy rulings on desktop screen-action training"
+    - "Public independent prompt-injection / OS-Harm ASR disclosures for Wave 3 desktop agents (gpt-6.1-skydive baseline: 0)"
   current_severity_1_5: 4
   bull_falsification_trigger: "Zero-retention synthetic or federated enterprise workflow agents surpass 85% reliable autonomy on WorkArena/real ERP benchmarks by 2029."
   bear_confirmation_trigger: "Enterprise GUI autonomy plateaus below 50% due to strict corporate privacy blocks and private internal-state unavailability."
@@ -404,7 +416,7 @@
   order: 13
   name: "Adversarial Agentic Security, Prompt Injection, Data Poisoning, and Cyber Asymmetry"
   ring: "1-2"
-  mechanism: "Unsolved indirect prompt injection ('Confused Deputy' hijacking when Wave 3 desktop/MCP agents touch private data, untrusted inputs, and external actions), pre-training/RAG data poisoning and sleeper backdoors, API distillation/abliteration stripping safety guards, and autonomous cyber offense outpacing legacy enterprise patching create a hard security barrier to unsupervised deployment. P4.26 (v_security_threat_audits / analyze:cyber, 26 cyber_offense_defense rows) establishes the Three-Clock Asymmetry: AI discovery/patching parity exists in code harnesses (BountyBench Codex CLI o3-high 90.0% Patch vs 47.5% Exploit; DARPA AIxCC Finals 86% found / 68% patched / 18 real 0-days at ~$152/task; CodeMender 72 OSS fixes), yet Clock 3 legacy deployment severely lags — CISA KEV 2026 surged +56.3% YoY to 383 (1,867 total, 19.60% ransomware, 19.23% edge vendors) with median due window collapsing to 3 days (8.11d mean vs 19.75d in 2025) vs Verizon DBIR 43d enterprise remediation (14.33x slower; 26% remediated; 31% initial access) and Mandiant -7d pre-patch TTE, while NVD (454,271 CVEs) shifted to 15-20% triage and open weights already reach 18.1%-18.4% on ExploitBench v1."
+  mechanism: "Unsolved indirect prompt injection ('Confused Deputy' hijacking when Wave 3 desktop/MCP agents touch private data, untrusted inputs, and external actions), pre-training/RAG data poisoning and sleeper backdoors, API distillation/abliteration stripping safety guards, and autonomous cyber offense outpacing legacy enterprise patching create a hard security barrier to unsupervised deployment. P4.26 (v_security_threat_audits / analyze:cyber, 26 cyber_offense_defense rows) establishes the Three-Clock Asymmetry: AI discovery/patching parity exists in code harnesses (BountyBench Codex CLI o3-high 90.0% Patch vs 47.5% Exploit; DARPA AIxCC Finals 86% found / 68% patched / 18 real 0-days at ~$152/task; CodeMender 72 OSS fixes), yet Clock 3 legacy deployment severely lags — CISA KEV 2026 surged +56.3% YoY to 383 (1,867 total, 19.60% ransomware, 19.23% edge vendors) with median due window collapsing to 3 days (8.11d mean vs 19.75d in 2025) vs Verizon DBIR 43d enterprise remediation (14.33x slower; 26% remediated; 31% initial access) and Mandiant -7d pre-patch TTE, while NVD (454,271 CVEs) shifted to 15-20% triage and open weights already reach 18.1%-18.4% on ExploitBench v1. P4.27 (analyze:agentic, +33 SHA-verified Pillar 2/6 rows: 20 agentic_prompt_injection + 13 data_poisoning_supply_chain) confirms: (1) Lethal Trifecta single-stream agents fail under untrusted content (AgentDojo 57.69% undefended, ASB 84.30%, WASP 17%-86% hijack vs 0%-16% E2E, EchoLeak CVE-2025-32711 CVSS 9.3, Anthropic 1% residual = 39.50% at n=50; p*(5%,50)=0.1025%), though CaMeL (77% utility w/ policy enforcement) and Tool Filter (6.84% ASR) mitigate it; (2) constant-count ~250-doc pretraining poisoning defeats >20x clean-data dilution across 600M-13B (100 docs below threshold; PoisonedRAG 5 docs=90%; Sleeper Agents persist through 3 methods); and (3) MCP CVEs (CVE-2025-6514 CVSS 9.6, CVE-2025-49596 CVSS 9.4), 44.9% legacy HF pickle share, and 133 bypass gadgets (89% best-scanner bypass) contrast with Safetensors, PickleBall (100% malicious rejected / 79.8% benign loaded), and <2 GB Hub scanning."
   affected_field_ids:
     - field/cybersecurity
     - field/computer-use-workflows
@@ -430,6 +442,25 @@
     - src-lab-blog-openai-gpt-5-6-cyber
     - src-lab-blog-google-deepmind-gemini-4-carbon
     - src-hf-card-mistral-ai-mistral-5-nano-preview
+    - src-agentic-agentdojo-2406-13352
+    - src-agentic-injecagent-2403-02691
+    - src-agentic-asb-2410-02644
+    - src-agentic-wasp-2504-18575
+    - src-agentic-osharm-2506-14866
+    - src-agentic-camel-2503-18813
+    - src-agentic-secalign-2410-05451
+    - src-agentic-struq-2402-06363
+    - src-agentic-nvd-cve-2025-32711
+    - src-agentic-nvd-cve-2025-6514
+    - src-agentic-nvd-cve-2025-49596
+    - src-agentic-invariant-mcp-tool-poisoning-2025
+    - src-agentic-owasp-agentic-top10-2026
+    - src-agentic-small-samples-poison-2510-07192
+    - src-agentic-sleeper-agents-2401-05566
+    - src-agentic-poisonedrag-2402-07867
+    - src-agentic-pickleball-2508-15987
+    - src-agentic-pickle-hide-seek-2508-19774
+    - src-agentic-hf-security-malware-2026
   tracking_indicators:
     - "Indirect prompt-injection attack success rate (ASR) on Wave 3 / MCP enterprise agent benchmarks"
     - "Autonomous zero-day exploit discovery vs. enterprise mean-time-to-patch ratio (Cybench / DARPA AIxCC)"
