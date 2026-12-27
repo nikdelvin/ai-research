@@ -1,6 +1,6 @@
 # Phase 5 Autonomous `/grill-me` Decision Log
 
-> **Total Logged Decisions**: `10` across `2` step(s) · **User Overrides Applied**: `0` · **Schema-Impacting Choices**: `0`  
+> **Total Logged Decisions**: `15` across `3` step(s) · **User Overrides Applied**: `0` · **Schema-Impacting Choices**: `0`  
 > **Audit Policy**: Every architectural, schema, inclusion, or methodology fork encountered during autonomous Phase 5 execution is recorded here with all options considered, the auto-selected `(Recommended)` choice, and its scientific rationale. Reply on the Phase 5 Gmail thread with `OVERRIDE <STEP_ID>: <instruction>` or `REDO <STEP_ID>` to revise any choice.
 
 ## `P5.01` (5 decisions)
@@ -116,4 +116,61 @@
 - **Chosen Option**: (Recommended) Add Pass 4ai (6 invariants: unique org+name, control>=semantic Hz, >=1 anchor, sim_hours requires sim notes, deduplicated FK arrays with no self-duplicate source_id, date bounds + intervention notes guard) + negative tests; add per-model View #50 v_embodied_vla_landscape (pipeline.test.ts 50->51, zero pooled teleop+sim totals); add fixture + 0-diff upsert offline replay tests.
 - **Rationale**: Pass 4ai prevents inverted dual-system frequencies, unlabeled simulation hours, duplicate FKs, empty placeholder rows, and uncited intervention percentages, while per-model SQL ratios prevent illegal pooling of real teleop and synthetic simulation hours.
 - **Affected Files**: `packages/cli/src/validator.ts`, `packages/cli/src/db-builder.ts`, `packages/cli/test/pipeline.test.ts`, `packages/pipeline/test/embodied-vla.test.ts`
+
+## `P5.03` (5 decisions)
+
+### P5.03-Q1: Phase 4 vs Phase 5 cross-table boundary isolation
+- **Recorded**: `2026-12-27` · **Reversibility**: `moderate`
+- **Question**: How should P5.03 update shared tables supply_chokepoints and claim_audits without breaking Phase 4's certified 652-source / 7,856-cell zero-gap inventory, 0-diff phase4-cards replay, or P4.25's 5-lab claim summary?
+- **Options Considered**:
+  - (Recommended) Mirror ring1b-cards.ts isolation: exclude the 3 Ring 2B SPOFs and non-Phase-4 claim_audits from phase4-cards.ts computePhase4SourceIds(); scope phase4-inventory Domain H and claim-auditor.ts to the 39 Phase 4 rows (refreshing phase4-coverage-inventory.md, keeping 0/7,856 unfilled_gap and unfiltered v_claim_audits); update spof-dag-analysis.ts auditedNodesCount 16->19 and deferredRoboticsNodes []. **[CHOSEN]**
+  - Allow new src-p503-* sources and Ring 2B robotics claim_audits to expand Phase 4's certified 652-source / 7,856-cell inventory and contaminate P4.25's 5-lab claim summary.
+  - Keep the 3 Layer-6 robotics SPOFs deferred and store P5.03 OEM claims only in Markdown prose instead of canonical tables.
+- **Chosen Option**: (Recommended) Mirror ring1b-cards.ts isolation: exclude the 3 Ring 2B SPOFs and non-Phase-4 claim_audits from phase4-cards.ts computePhase4SourceIds(); scope phase4-inventory Domain H and claim-auditor.ts to the 39 Phase 4 rows (refreshing phase4-coverage-inventory.md, keeping 0/7,856 unfilled_gap and unfiltered v_claim_audits); update spof-dag-analysis.ts auditedNodesCount 16->19 and deferredRoboticsNodes [].
+- **Rationale**: Preserves Phase 4's 652-source universe, 0-diff phase4-cards replay, 7,856-cell zero-gap inventory, and P4.25 5-lab report cleanly while exposing the full cross-ring dataset in SQLite views and certifying 19/19 SPOF nodes audited.
+- **Affected Files**: `packages/pipeline/src/adapters/phase4-cards.ts`, `packages/cli/src/phase4-inventory.ts`, `content/audits/phase4-coverage-inventory.md`, `packages/cli/src/claim-auditor.ts`, `packages/cli/src/spof-dag-analysis.ts`, `packages/cli/test/spof-dag-analysis.test.ts`
+
+### P5.03-Q2: Append-only claim_audits compliance and symmetric multi-OEM ledger
+- **Recorded**: `2026-12-27` · **Reversibility**: `easy`
+- **Question**: How should P5.03 audit Tesla Optimus 20k/week and peer humanoid OEM claims without mutating append-only line 1 (claim-tesla-optimus-20k-week) or losing Western/Chinese OEM symmetry?
+- **Options Considered**:
+  - (Recommended) Keep line 1 (claim-tesla-optimus-20k-week, pending, 2028-12-31) byte-for-byte immutable; append 9 structured Ring 2B ClaimAuditRecord rows (39->48, zero pooled hype_delta grand mean) spanning tesla (2: falsified 2025 5k target + inflated 20k/wk feasibility), figure-ai, agibot (verified control), unitree-robotics (verified control), boston-dynamics (pending), agility-robotics, 1x-technologies, and ubtech-robotics; enrich platforms.yaml (10 platforms, preserve YAML comments). **[CHOSEN]**
+  - Overwrite line 1 (claim-tesla-optimus-20k-week) in place, violating append_only temporal immutability and breaking staging replay.
+  - Audit only Tesla Optimus without symmetric verified positive controls (AgiBot, Unitree) and peer OEM claims.
+- **Chosen Option**: (Recommended) Keep line 1 (claim-tesla-optimus-20k-week, pending, 2028-12-31) byte-for-byte immutable; append 9 structured Ring 2B ClaimAuditRecord rows (39->48, zero pooled hype_delta grand mean) spanning tesla (2: falsified 2025 5k target + inflated 20k/wk feasibility), figure-ai, agibot (verified control), unitree-robotics (verified control), boston-dynamics (pending), agility-robotics, 1x-technologies, and ubtech-robotics; enrich platforms.yaml (10 platforms, preserve YAML comments).
+- **Rationale**: Honors append_only temporal immutability and existing pipeline/claim-auditor tests while ensuring zero-ad-hominem balance with verified positive controls (AgiBot, Unitree) alongside Tesla and Western peers.
+- **Affected Files**: `data/audits/claim-audits.jsonl`, `data/robotics/platforms.yaml`
+
+### P5.03-Q3: 3 Layer-6 robotics hardware SPOFs (16/19 to 19/19) and supplier orgs
+- **Recorded**: `2026-12-27` · **Reversibility**: `easy`
+- **Question**: Should P5.03 alter DAG topology or keep the locked 19-node / 24-edge acyclic DAG intact while completing Pass 4u forensic audits on the 3 Layer-6 robotics SPOFs and adding missing suppliers to orgs.yaml?
+- **Options Considered**:
+  - (Recommended) Preserve the locked 19-node / 24-edge acyclic DAG topology and complete full Pass 4u-compliant forensic audits (last_audited_at 2026-12-27, capacity ceiling, low/high lead-time & halt bounds, key_sites, sub_tier_dependencies, primary_source_ids) on ndfeb-rare-earth-magnets, precision-robot-actuators, and dexterous-tactile-hands; append mp-materials, novanta-inc, and shadow-robot to orgs.yaml. **[CHOSEN]**
+  - Split the 3 Layer-6 nodes into 6+ sub-nodes, breaking the locked 19-node / 24-edge DAG, v_spof_blast_radius parity, and P4.11 tests.
+  - Populate qualitative notes without low/high bounds or SEC-audited supplier capacity ceilings.
+- **Chosen Option**: (Recommended) Preserve the locked 19-node / 24-edge acyclic DAG topology and complete full Pass 4u-compliant forensic audits (last_audited_at 2026-12-27, capacity ceiling, low/high lead-time & halt bounds, key_sites, sub_tier_dependencies, primary_source_ids) on ndfeb-rare-earth-magnets, precision-robot-actuators, and dexterous-tactile-hands; append mp-materials, novanta-inc, and shadow-robot to orgs.yaml.
+- **Rationale**: Preserving the 19-node / 24-edge DAG maintains strict topology parity with P4.11 and v_spof_blast_radius while anchoring all 3 robotics chokepoints to audited SEC filings (MP, NOVT, TSLA), USGS/IEA, and Japanese actuator IR disclosures.
+- **Affected Files**: `data/geopolitics/supply-chokepoints.yaml`, `data/registries/orgs.yaml`
+
+### P5.03-Q4: Zero-auth Adapter #45, CLI scaling analyzer, and SQL View #51
+- **Recorded**: `2026-12-27` · **Reversibility**: `easy`
+- **Question**: How should P5.03 ingest live primary sources, compute parametric 20k/week BOM material-demand envelopes, and expose integrated OEM scaling metrics in SQLite?
+- **Options Considered**:
+  - (Recommended) Build zero-auth Adapter #45 (robotics-spof-claims.ts, 15+ live HTTP-200 docs, reuse 15+ canonical sources, 0-diff offline replay) + deterministic CLI engine analyze:robotics-scaling (robotics-audit.ts: 10-platform matrix, parametric low/mid/high BOM envelopes for 1.04M/yr, 19/19 SPOF check, H1-H3 tests) + SQL View #51 v_robotics_oem_scaling_audit (pipeline.test.ts 51->52). **[CHOSEN]**
+  - Author static claim-audits.jsonl rows manually without an offline-replayable adapter or CLI material-demand calculator.
+  - Compute a single pooled hype_delta average across percentage-point, USD, and robot-unit claims inside v_robotics_oem_scaling_audit.
+- **Chosen Option**: (Recommended) Build zero-auth Adapter #45 (robotics-spof-claims.ts, 15+ live HTTP-200 docs, reuse 15+ canonical sources, 0-diff offline replay) + deterministic CLI engine analyze:robotics-scaling (robotics-audit.ts: 10-platform matrix, parametric low/mid/high BOM envelopes for 1.04M/yr, 19/19 SPOF check, H1-H3 tests) + SQL View #51 v_robotics_oem_scaling_audit (pipeline.test.ts 51->52).
+- **Rationale**: An offline-replayable adapter paired with a SQLite-backed CLI suite guarantees reproducible SHA-256 provenance and BOM scaling multipliers in CI while preventing illegal cross-unit grand-mean pooling.
+- **Affected Files**: `packages/pipeline/src/adapters/robotics-spof-claims.ts`, `packages/pipeline/src/index.ts`, `packages/pipeline/src/rate-limiter.ts`, `packages/pipeline/test/robotics-spof-claims.test.ts`, `packages/cli/src/robotics-audit.ts`, `packages/cli/test/robotics-audit.test.ts`, `packages/cli/src/db-builder.ts`, `packages/cli/src/index.ts`, `package.json`, `data/registries/providers.yaml`
+
+### P5.03-Q5: Validator Pass 4aj, steelmanned dossier, and Paper VIII Finding #70
+- **Recorded**: `2026-12-27` · **Reversibility**: `easy`
+- **Question**: Which mechanical CI validator locks should prevent regression after completing 19/19 SPOFs and Ring 2B OEM claims, and how should the dossier frame counter-evidence?
+- **Options Considered**:
+  - (Recommended) Add validator Pass 4aj (4 guards: 19/19 SPOF last_audited_at lock, robot_platforms dof_total>=hand_dof_per_hand & verified_shipments_period, no duplicate robot_platforms org+name, Ring 2B robotics_oem claim completeness) + negative tests; author humanoid-scaling-and-optimus-audit.md with steelmanned counter-evidence and 2027-2030 falsification triggers; append Finding #70 and enrich mech-spof-geopolitics-vs-defense-floor. **[CHOSEN]**
+  - Skip Pass 4aj and rely solely on Pass 4u (which allows last_audited_at: null nodes to remain unaudited silently).
+  - Write a one-sided skepticism dossier omitting Model 3/Y ramp precedents, Chinese actuator deflation, MP Materials TX ramp, and Agility's 2-DoF paddle bypass.
+- **Chosen Option**: (Recommended) Add validator Pass 4aj (4 guards: 19/19 SPOF last_audited_at lock, robot_platforms dof_total>=hand_dof_per_hand & verified_shipments_period, no duplicate robot_platforms org+name, Ring 2B robotics_oem claim completeness) + negative tests; author humanoid-scaling-and-optimus-audit.md with steelmanned counter-evidence and 2027-2030 falsification triggers; append Finding #70 and enrich mech-spof-geopolitics-vs-defense-floor.
+- **Rationale**: Pass 4aj locks 19/19 SPOF completeness and physical/shipment invariants in CI, while steelmanning real counter-forces honors bidirectional falsification discipline.
+- **Affected Files**: `packages/cli/src/validator.ts`, `packages/cli/test/pipeline.test.ts`, `content/robotics/humanoid-scaling-and-optimus-audit.md`, `data/synthesis/findings.jsonl`, `data/synthesis/mechanisms.yaml`, `ATTRIBUTION.md`, `AGENTS.md`, `ROADMAP.md`
 
