@@ -485,5 +485,127 @@
       "packages/pipeline/test/labor-unemployment.test.ts"
     ],
     "user_override_applied": false
+  },
+  {
+    "step_id": "P5.05",
+    "phase": 5,
+    "recorded_at": "2026-12-27",
+    "question_id": "P5.05-Q1",
+    "topic": "Additive OccupationAutomationExposureSchema extensions, pre-P5.07 nullable S-curves, and replay preservation",
+    "question": "How should P5.05 store O*NET 31.1 raw sub-scores, OEWS wage dispersion, hybrid O*NET-SOC provenance, and secondary source FKs before P5.07 models 2030-2040 replacement S-curves, without fabricating placeholder 0% forecasts or breaking the 55-table manifest?",
+    "options": [
+      "(Recommended) Keep DATASET_MANIFEST.length === 55 intact (occupation_exposure stays upsert); relax replacement_rate_2030_{low,mid,high}_pct to nullable with all-null-or-monotonic superRefine(); add 15 empirical/provenance fields + OccupationAutomationExposureInput; wire secondary_source_ids array FK and expanded searchFields.body; preserve existing non-null P5.07 modeled fields during onet-oews.ts replay.",
+      "Keep replacement_rate_2030_* non-nullable and write placeholder 0.0 values during P5.05, conflating unmodeled baselines with 0% forecasts.",
+      "Prematurely fabricate uncalibrated 2030-2040 S-curves inside P5.05 before P5.06 causal econometrics and P5.07 TCO breakeven modeling."
+    ],
+    "recommended_option": "(Recommended) Keep DATASET_MANIFEST.length === 55 intact (occupation_exposure stays upsert); relax replacement_rate_2030_{low,mid,high}_pct to nullable with all-null-or-monotonic superRefine(); add 15 empirical/provenance fields + OccupationAutomationExposureInput; wire secondary_source_ids array FK and expanded searchFields.body; preserve existing non-null P5.07 modeled fields during onet-oews.ts replay.",
+    "chosen_option": "(Recommended) Keep DATASET_MANIFEST.length === 55 intact (occupation_exposure stays upsert); relax replacement_rate_2030_{low,mid,high}_pct to nullable with all-null-or-monotonic superRefine(); add 15 empirical/provenance fields + OccupationAutomationExposureInput; wire secondary_source_ids array FK and expanded searchFields.body; preserve existing non-null P5.07 modeled fields during onet-oews.ts replay.",
+    "rationale": "All-null-or-monotonic relaxation cleanly separates empirical P5.05 measurement from modeled P5.07 S-curves without placeholder zeros, while replay preservation keeps upsert table onet-oews --offline --dry-run strictly 0-diff both now and post-P5.07.",
+    "reversibility": "moderate",
+    "affected_files": [
+      "packages/schema/src/robotics.ts",
+      "packages/schema/src/manifest.ts",
+      "packages/schema/test/schema.test.ts",
+      "packages/pipeline/src/adapters/onet-oews.ts"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P5.05",
+    "phase": 5,
+    "recorded_at": "2026-12-27",
+    "question_id": "P5.05-Q2",
+    "topic": "64-SOC employment-weighted roster across 9 sector groups and hybrid OEWS-to-O*NET crosswalk",
+    "question": "How should P5.05 select and map BLS OEWS May 2025 occupations across the 9 RepetitiveSectorGroupSchema groups while handling hybrid codes (51-2090, 51-2028, 31-1120) and retired SOC-2010 43-5081?",
+    "options": [
+      "(Recommended) Curate a deterministic roster of 64 detailed U.S. SOC-2018 occupations (62.76M workers = 40.36% of 155.50M US OEWS employment, 0 sentinels) spanning all 9 groups (automotive_assembly 8, warehousing_logistics 7, food_prep_qsr 7, agriculture_harvesting 6, commercial_cleaning 6, construction_trades 8, retail_stocking 5, eldercare_support 5, white_collar_reference 12); apply explicit hybrid crosswalks (51-2090->51-2092.00, 51-2028->51-2022.00/51-2023.00, 31-1120->31-1121.00/31-1122.00); assign 53-7065 once to warehousing_logistics; require 100% OEWS+O*NET+Eloundou triple match; log unrated All Other residuals in PRISMA.",
+      "Dump all 830 detailed OEWS occupations into white_collar_reference, destroying reference-group comparator validity.",
+      "Use naive 6-digit prefix matching between OEWS and O*NET, silently dropping 5.96M core Assemblers and Home Health/Personal Care Aides."
+    ],
+    "recommended_option": "(Recommended) Curate a deterministic roster of 64 detailed U.S. SOC-2018 occupations (62.76M workers = 40.36% of 155.50M US OEWS employment, 0 sentinels) spanning all 9 groups (automotive_assembly 8, warehousing_logistics 7, food_prep_qsr 7, agriculture_harvesting 6, commercial_cleaning 6, construction_trades 8, retail_stocking 5, eldercare_support 5, white_collar_reference 12); apply explicit hybrid crosswalks (51-2090->51-2092.00, 51-2028->51-2022.00/51-2023.00, 31-1120->31-1121.00/31-1122.00); assign 53-7065 once to warehousing_logistics; require 100% OEWS+O*NET+Eloundou triple match; log unrated All Other residuals in PRISMA.",
+    "chosen_option": "(Recommended) Curate a deterministic roster of 64 detailed U.S. SOC-2018 occupations (62.76M workers = 40.36% of 155.50M US OEWS employment, 0 sentinels) spanning all 9 groups (automotive_assembly 8, warehousing_logistics 7, food_prep_qsr 7, agriculture_harvesting 6, commercial_cleaning 6, construction_trades 8, retail_stocking 5, eldercare_support 5, white_collar_reference 12); apply explicit hybrid crosswalks (51-2090->51-2092.00, 51-2028->51-2022.00/51-2023.00, 31-1120->31-1121.00/31-1122.00); assign 53-7065 once to warehousing_logistics; require 100% OEWS+O*NET+Eloundou triple match; log unrated All Other residuals in PRISMA.",
+    "rationale": "Explicit curation with verified hybrid crosswalks captures 40.36% of the US OEWS workforce without losing 5.96M flagship assembly and eldercare workers or double-counting stockers (53-7065), giving P5.07 and P5.08 balanced, non-overlapping sector panels.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/pipeline/src/adapters/onet-oews.ts",
+      "data/robotics/occupation-exposure.jsonl"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P5.05",
+    "phase": 5,
+    "recorded_at": "2026-12-27",
+    "question_id": "P5.05-Q3",
+    "topic": "Transparent O*NET 31.1 physical/Moravec formulas with keyboard-typing artifact guard and cognitive triangulation",
+    "question": "What exact formulas should compute cognitive_automation_exposure_0_1, physical_repetitive_exposure_0_1, and moravec_dexterity_barrier_1_5 while preventing white-collar keyboard-typing false positives?",
+    "options": [
+      "(Recommended) Set cognitive exposure = Eloundou (Science 2024, MIT) human_rating_beta plus store dv_rating_beta and Felten (SMJ 2021) AIOE on matched SOCs; gate physical_repetitive_exposure_0_1 by manual handling intensity 4.A.3.a.1/4.A.3.a.2 (excluding 4.A.3.a.3) as round4(n(handling)*(0.65*n(routine)+0.35*n(hand))); compute moravec_dexterity_barrier_1_5 from 0.45*n(dex)+0.35*n(unstr)+0.20*max(n(prox),1-n(indoors)) using fixed cutoffs 0.22/0.36/0.50/0.64.",
+      "Compute physical_repetitive_exposure_0_1 from raw 4.C.2.d.1.i without a physical-handling gate, creating keyboard-typing false positives.",
+      "Assign subjective hand-coded Moravec and cognitive exposure scores without transparent O*NET 31.1 and Eloundou formulas."
+    ],
+    "recommended_option": "(Recommended) Set cognitive exposure = Eloundou (Science 2024, MIT) human_rating_beta plus store dv_rating_beta and Felten (SMJ 2021) AIOE on matched SOCs; gate physical_repetitive_exposure_0_1 by manual handling intensity 4.A.3.a.1/4.A.3.a.2 (excluding 4.A.3.a.3) as round4(n(handling)*(0.65*n(routine)+0.35*n(hand))); compute moravec_dexterity_barrier_1_5 from 0.45*n(dex)+0.35*n(unstr)+0.20*max(n(prox),1-n(indoors)) using fixed cutoffs 0.22/0.36/0.50/0.64.",
+    "chosen_option": "(Recommended) Set cognitive exposure = Eloundou (Science 2024, MIT) human_rating_beta plus store dv_rating_beta and Felten (SMJ 2021) AIOE on matched SOCs; gate physical_repetitive_exposure_0_1 by manual handling intensity 4.A.3.a.1/4.A.3.a.2 (excluding 4.A.3.a.3) as round4(n(handling)*(0.65*n(routine)+0.35*n(hand))); compute moravec_dexterity_barrier_1_5 from 0.45*n(dex)+0.35*n(unstr)+0.20*max(n(prox),1-n(indoors)) using fixed cutoffs 0.22/0.36/0.50/0.64.",
+    "rationale": "Gating repetitive motions with 4.A.3.a.1/4.A.3.a.2 eliminates the verified O*NET keyboard-typing artifact while persisting every raw 1-5 sub-score lets downstream analyses test alternative weights; peer-reviewed Eloundou + Felten benchmarks prevent ad hoc bias.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/pipeline/src/adapters/onet-oews.ts",
+      "packages/pipeline/test/onet-oews.test.ts",
+      "content/robotics/onet-oews-eight-sector-exposure.md"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P5.05",
+    "phase": 5,
+    "recorded_at": "2026-12-27",
+    "question_id": "P5.05-Q4",
+    "topic": "Zero-auth Adapter #47 (onet-oews.ts), upstream quirk routing, and Phase 3/4 boundary isolation",
+    "question": "How should Adapter #47 fetch, cache, and parse O*NET 31.1, BLS OEWS May 2025, Eloundou, and Felten bundles while handling 30s timeout limits, ZIP suffix collisions, BLS HEAD 403, and Phase 3/4 isolation?",
+    "options": [
+      "(Recommended) Build zero-auth Adapter #47 (onet-oews.ts, ring 2B, paper_6) caching 4 SHA-256-verified metadata_only bundles under .cache/raw/onet-oews/<YYYY-MM-DD>/: db_31_1_csv.zip (timeoutMs: 120000, exact basename ZIP lookup, line pre-filter), oesm25nat.zip (GET with DEFAULT_BLS_WEB_USER_AGENT), Eloundou occ_level.csv (MIT), and Felten AIOE_DataAppendix.xlsx (Report-Attribution), using fresh src-onet-*/src-oews-*/src-eloundou-*/src-felten-* IDs with zero Phase 3/4 drift.",
+      "Fetch uncompressed individual O*NET CSVs (77+ MB) and burn anonymous BLS API v1 25-req/day quota.",
+      "Hardcode static O*NET and OEWS tables directly inside TypeScript without cached SHA-256 raw artifacts."
+    ],
+    "recommended_option": "(Recommended) Build zero-auth Adapter #47 (onet-oews.ts, ring 2B, paper_6) caching 4 SHA-256-verified metadata_only bundles under .cache/raw/onet-oews/<YYYY-MM-DD>/: db_31_1_csv.zip (timeoutMs: 120000, exact basename ZIP lookup, line pre-filter), oesm25nat.zip (GET with DEFAULT_BLS_WEB_USER_AGENT), Eloundou occ_level.csv (MIT), and Felten AIOE_DataAppendix.xlsx (Report-Attribution), using fresh src-onet-*/src-oews-*/src-eloundou-*/src-felten-* IDs with zero Phase 3/4 drift.",
+    "chosen_option": "(Recommended) Build zero-auth Adapter #47 (onet-oews.ts, ring 2B, paper_6) caching 4 SHA-256-verified metadata_only bundles under .cache/raw/onet-oews/<YYYY-MM-DD>/: db_31_1_csv.zip (timeoutMs: 120000, exact basename ZIP lookup, line pre-filter), oesm25nat.zip (GET with DEFAULT_BLS_WEB_USER_AGENT), Eloundou occ_level.csv (MIT), and Felten AIOE_DataAppendix.xlsx (Report-Attribution), using fresh src-onet-*/src-oews-*/src-eloundou-*/src-felten-* IDs with zero Phase 3/4 drift.",
+    "rationale": "Four live-verified zero-auth bundles deliver complete SHA-256 provenance and fast offline replay with zero API-quota risk, zero WAF bypass, exact basename ZIP matching against abilities_to_work_activities.csv, and full Phase 3/4 boundary isolation.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/pipeline/src/adapters/onet-oews.ts",
+      "packages/pipeline/src/index.ts",
+      "packages/pipeline/src/rate-limiter.ts",
+      "packages/pipeline/test/onet-oews.test.ts",
+      "data/registries/providers.yaml"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P5.05",
+    "phase": 5,
+    "recorded_at": "2026-12-27",
+    "question_id": "P5.05-Q5",
+    "topic": "Validator Pass 4ak, SQLite View #53 v_occupation_exposure_panel, dossier, and Paper VIII Finding #72",
+    "question": "Which mechanical CI checks, SQLite views, dossier caveats, and Paper VIII finding should P5.05 lock for occupation_exposure?",
+    "options": [
+      "(Recommended) Add Validator Pass 4ak (+ negative tests) covering unique (country_iso2, soc_or_isco_code), all 9 sector groups populated, SOC-2018 grammar/wage monotonicity/2080h parity, US O*NET 31.1 provenance completeness, paired P5.07 S-curve monotonicity, and white_collar_reference physical exposure <= 0.25; append View #53 v_occupation_exposure_panel (53 SQL / 54 JSON, non-pooled); author onet-oews-eight-sector-exposure.md with steelmanned counter-evidence; append Paper VIII Finding #72 citing only src-onet-*/src-oews-*/src-eloundou-*/src-felten-*.",
+      "Rely solely on Zod OccupationAutomationExposureSchema validation without Pass 4ak or SQLite View #53.",
+      "Compute a single pooled grand mean combining manual physical sectors and white-collar reference occupations."
+    ],
+    "recommended_option": "(Recommended) Add Validator Pass 4ak (+ negative tests) covering unique (country_iso2, soc_or_isco_code), all 9 sector groups populated, SOC-2018 grammar/wage monotonicity/2080h parity, US O*NET 31.1 provenance completeness, paired P5.07 S-curve monotonicity, and white_collar_reference physical exposure <= 0.25; append View #53 v_occupation_exposure_panel (53 SQL / 54 JSON, non-pooled); author onet-oews-eight-sector-exposure.md with steelmanned counter-evidence; append Paper VIII Finding #72 citing only src-onet-*/src-oews-*/src-eloundou-*/src-felten-*.",
+    "chosen_option": "(Recommended) Add Validator Pass 4ak (+ negative tests) covering unique (country_iso2, soc_or_isco_code), all 9 sector groups populated, SOC-2018 grammar/wage monotonicity/2080h parity, US O*NET 31.1 provenance completeness, paired P5.07 S-curve monotonicity, and white_collar_reference physical exposure <= 0.25; append View #53 v_occupation_exposure_panel (53 SQL / 54 JSON, non-pooled); author onet-oews-eight-sector-exposure.md with steelmanned counter-evidence; append Paper VIII Finding #72 citing only src-onet-*/src-oews-*/src-eloundou-*/src-felten-*.",
+    "rationale": "Pass 4ak mechanically prevents duplicate SOCs, missing sectors, inverted wages, missing raw sub-scores, bad S-curve ordering, and keyboard-typing artifacts, while View #53 gives P5.07-P5.09 and Observatory Lens 8 a reproducible non-pooled SQLite contract.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/cli/src/validator.ts",
+      "packages/cli/src/db-builder.ts",
+      "packages/cli/test/pipeline.test.ts",
+      "content/robotics/onet-oews-eight-sector-exposure.md",
+      "data/synthesis/findings.jsonl",
+      "ATTRIBUTION.md",
+      "AGENTS.md",
+      "ROADMAP.md"
+    ],
+    "user_override_applied": false
   }
 ]
