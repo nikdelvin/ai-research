@@ -1,5 +1,12 @@
 import { z } from 'zod'
-import { CountryOrGlobalSchema, IsoDateSchema, OpennessLevelSchema, Score1To5Schema, SlugIdSchema } from './common.ts'
+import {
+  CountryOrGlobalSchema,
+  EvidenceTierSchema,
+  IsoDateSchema,
+  OpennessLevelSchema,
+  Score1To5Schema,
+  SlugIdSchema
+} from './common.ts'
 
 export const RobotFormFactorSchema = z.enum([
   'humanoid_bipedal',
@@ -136,6 +143,25 @@ export const OccupationAutomationExposureSchema = z
     }
   })
 
+export const ActionHeadTypeSchema = z.enum([
+  'autoregressive_discrete',
+  'flow_matching',
+  'diffusion_transformer',
+  'continuous_l1_regression',
+  'latent_action_diffusion',
+  'world_model_planner',
+  'end_to_end_neural_policy'
+])
+
+export const EmbodimentScopeSchema = z.enum([
+  'single_arm',
+  'bimanual_arms',
+  'mobile_manipulator',
+  'humanoid_upper_body',
+  'humanoid_full_body',
+  'cross_embodiment'
+])
+
 export const EmbodiedAiModelSchema = z.object({
   id: SlugIdSchema,
   org_id: SlugIdSchema,
@@ -147,13 +173,26 @@ export const EmbodiedAiModelSchema = z.object({
   sim_hours_est: z.number().nonnegative().nullable().default(null),
   control_frequency_hz: z.number().positive().nullable().default(null),
   zero_shot_eval_notes: z.string().min(1),
-  source_id: SlugIdSchema
+  source_id: SlugIdSchema,
+  param_count_billions: z.number().positive().nullable().default(null),
+  action_head_type: ActionHeadTypeSchema.nullable().default(null),
+  target_embodiment_scope: EmbodimentScopeSchema.default('cross_embodiment'),
+  semantic_loop_frequency_hz: z.number().positive().nullable().default(null),
+  human_intervention_rate_pct: z.number().min(0).max(100).nullable().default(null),
+  human_intervention_notes: z.string().min(1).nullable().default(null),
+  data_scale_evidence_tier: EvidenceTierSchema.default('E4_EMPIRICAL_FORENSIC'),
+  sim_engine_or_dataset_notes: z.string().min(1).nullable().default(null),
+  linked_platform_ids: z.array(SlugIdSchema).default([]),
+  secondary_source_ids: z.array(SlugIdSchema).default([])
 })
 
 export type TrackerMethodology = z.infer<typeof TrackerMethodologySchema>
 export type RoboticsObservationKind = z.infer<typeof RoboticsObservationKindSchema>
+export type ActionHeadType = z.infer<typeof ActionHeadTypeSchema>
+export type EmbodimentScope = z.infer<typeof EmbodimentScopeSchema>
 export type RobotPlatform = z.infer<typeof RobotPlatformSchema>
 export type RoboticsDeploymentSeries = z.infer<typeof RoboticsDeploymentSeriesSchema>
 export type RoboticsDeploymentSeriesInput = z.input<typeof RoboticsDeploymentSeriesSchema>
 export type OccupationAutomationExposure = z.infer<typeof OccupationAutomationExposureSchema>
 export type EmbodiedAiModel = z.infer<typeof EmbodiedAiModelSchema>
+export type EmbodiedAiModelInput = z.input<typeof EmbodiedAiModelSchema>

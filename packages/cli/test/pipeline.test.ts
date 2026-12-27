@@ -137,8 +137,15 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(existsSync(dbResult.dbPath)).toBe(true)
       expect(existsSync(dbResult.croissantPath)).toBe(true)
       expect(dbResult.ftsIndexedRows).toBeGreaterThanOrEqual(200)
-      expect(dbResult.viewsWritten.length).toBe(50)
+      expect(dbResult.viewsWritten.length).toBe(51)
       expect(existsSync(join(tmpDist, 'views', 'v_robotics_deployments_panel.json'))).toBe(true)
+      expect(existsSync(join(tmpDist, 'views', 'v_embodied_vla_landscape.json'))).toBe(true)
+      const vlaRows = JSON.parse(readFileSync(join(tmpDist, 'views', 'v_embodied_vla_landscape.json'), 'utf-8')) as {
+        id: string
+        sim_to_real_hours_ratio: number | null
+        motor_to_semantic_freq_ratio: number | null
+      }[]
+      expect(vlaRows.length).toBeGreaterThanOrEqual(24)
       expect(existsSync(join(tmpDist, 'views', 'v_forecast_scorecard.json'))).toBe(true)
       const fcstRows = JSON.parse(readFileSync(join(tmpDist, 'views', 'v_forecast_scorecard.json'), 'utf-8')) as {
         forecast_id: string
@@ -6709,6 +6716,144 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(
         rep.errors.some(
           (e) => e.location.includes('test-p4ah-unknown-src') && e.message.includes('source_ids FK missing')
+        )
+      ).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  })
+
+  test('validator Pass 4ai rejects duplicate (org_id, name), inverted Hz, empty anchor, unlabeled sim hours, duplicate FKs, out-of-window date, and uncited intervention pct', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-pass4ai-p502-'))
+    try {
+      cpSync(join(REPO_ROOT, 'data'), join(tmp, 'data'), { recursive: true })
+      const vlaPath = join(tmp, 'data', 'robotics', 'embodied-models.jsonl')
+      const badRows = [
+        {
+          id: 'vla-p4ai-dup-a',
+          org_id: 'figure-ai',
+          name: 'Helix Duplicate',
+          release_date: '2025-02-20',
+          architecture_type: 'hierarchical_vlm_policy',
+          openness_level: 'L0_closed_api',
+          control_frequency_hz: 200,
+          zero_shot_eval_notes: 'Duplicate tuple test row A.',
+          source_id: 'src-tesla-optimus-20k-week-2026'
+        },
+        {
+          id: 'vla-p4ai-dup-b',
+          org_id: 'figure-ai',
+          name: '  helix duplicate  ',
+          release_date: '2025-02-20',
+          architecture_type: 'hierarchical_vlm_policy',
+          openness_level: 'L0_closed_api',
+          control_frequency_hz: 200,
+          zero_shot_eval_notes: 'Duplicate tuple test row B.',
+          source_id: 'src-tesla-optimus-20k-week-2026'
+        },
+        {
+          id: 'vla-p4ai-inv-hz',
+          org_id: 'nvidia',
+          name: 'Inverted Hz Model',
+          release_date: '2025-03-18',
+          architecture_type: 'hierarchical_vlm_policy',
+          openness_level: 'L1_open_weights_restricted',
+          semantic_loop_frequency_hz: 50,
+          control_frequency_hz: 10,
+          zero_shot_eval_notes: 'Inverted Hz test.',
+          source_id: 'src-tesla-optimus-20k-week-2026'
+        },
+        {
+          id: 'vla-p4ai-empty',
+          org_id: 'tesla',
+          name: 'Empty Anchor Model',
+          release_date: '2026-10-21',
+          architecture_type: 'vla_end_to_end',
+          openness_level: 'L0_closed_api',
+          zero_shot_eval_notes: 'No quantitative or contextual anchor.',
+          source_id: 'src-tesla-optimus-20k-week-2026'
+        },
+        {
+          id: 'vla-p4ai-unlabeled-sim',
+          org_id: 'nvidia',
+          name: 'Unlabeled Sim Model',
+          release_date: '2025-05-01',
+          architecture_type: 'sim_to_real_rl',
+          openness_level: 'L1_open_weights_restricted',
+          sim_hours_est: 6500,
+          zero_shot_eval_notes: 'Missing sim_engine_or_dataset_notes.',
+          source_id: 'src-tesla-optimus-20k-week-2026'
+        },
+        {
+          id: 'vla-p4ai-dup-fks',
+          org_id: 'figure-ai',
+          name: 'Duplicate FK Model',
+          release_date: '2026-01-27',
+          architecture_type: 'hierarchical_vlm_policy',
+          openness_level: 'L0_closed_api',
+          control_frequency_hz: 200,
+          linked_platform_ids: ['figure-02', 'figure-02'],
+          secondary_source_ids: [
+            'src-tesla-optimus-20k-week-2026',
+            'src-paper-google-deepmind-rt-1',
+            'src-paper-google-deepmind-rt-1'
+          ],
+          zero_shot_eval_notes: 'Duplicate array FK test.',
+          source_id: 'src-tesla-optimus-20k-week-2026'
+        },
+        {
+          id: 'vla-p4ai-bad-date-int',
+          org_id: 'google-deepmind',
+          name: 'Bad Date And Intervention Model',
+          release_date: '2015-01-01',
+          architecture_type: 'vla_end_to_end',
+          openness_level: 'L0_closed_api',
+          human_intervention_rate_pct: 12.5,
+          zero_shot_eval_notes: 'Out-of-window date and uncited intervention rate.',
+          source_id: 'src-tesla-optimus-20k-week-2026'
+        }
+      ]
+      writeFileSync(vlaPath, `${badRows.map((r) => JSON.stringify(r)).join('\n')}\n`, 'utf-8')
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(
+        rep.errors.some((e) => e.location.includes('vla-p4ai-dup-b') && e.message.includes('Pass 4ai duplicate'))
+      ).toBe(true)
+      expect(
+        rep.errors.some((e) => e.location.includes('vla-p4ai-inv-hz') && e.message.includes('frequency inversion'))
+      ).toBe(true)
+      expect(rep.errors.some((e) => e.location.includes('vla-p4ai-empty') && e.message.includes('empty-anchor'))).toBe(
+        true
+      )
+      expect(
+        rep.errors.some(
+          (e) => e.location.includes('vla-p4ai-unlabeled-sim') && e.message.includes('simulation provenance')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) => e.location.includes('vla-p4ai-dup-fks') && e.message.includes('linked_platform_ids contains duplicate')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.location.includes('vla-p4ai-dup-fks') && e.message.includes('secondary_source_ids contains duplicate')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) => e.location.includes('vla-p4ai-dup-fks') && e.message.includes('repeats primary source_id')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) => e.location.includes('vla-p4ai-bad-date-int') && e.message.includes('release_date window')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) => e.location.includes('vla-p4ai-bad-date-int') && e.message.includes('intervention provenance')
         )
       ).toBe(true)
     } finally {

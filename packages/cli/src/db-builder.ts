@@ -3159,6 +3159,54 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
         rd.linked_org_id ASC,
         rd.record_id ASC
     `
+  },
+  {
+    name: 'v_embodied_vla_landscape',
+    sql: `
+      CREATE VIEW v_embodied_vla_landscape AS
+      SELECT
+        em.id,
+        em.org_id,
+        o.name AS org_name,
+        o.country_iso2 AS org_country_iso2,
+        em.name,
+        em.release_date,
+        em.architecture_type,
+        em.action_head_type,
+        em.target_embodiment_scope,
+        em.openness_level,
+        em.param_count_billions,
+        em.real_world_teleop_hours_est,
+        em.sim_hours_est,
+        CASE
+          WHEN em.real_world_teleop_hours_est IS NOT NULL AND em.real_world_teleop_hours_est > 0 AND em.sim_hours_est IS NOT NULL
+          THEN ROUND(CAST(em.sim_hours_est AS REAL) / em.real_world_teleop_hours_est, 2)
+          ELSE NULL
+        END AS sim_to_real_hours_ratio,
+        em.semantic_loop_frequency_hz,
+        em.control_frequency_hz,
+        CASE
+          WHEN em.semantic_loop_frequency_hz IS NOT NULL AND em.semantic_loop_frequency_hz > 0 AND em.control_frequency_hz IS NOT NULL
+          THEN ROUND(CAST(em.control_frequency_hz AS REAL) / em.semantic_loop_frequency_hz, 2)
+          ELSE NULL
+        END AS motor_to_semantic_freq_ratio,
+        em.human_intervention_rate_pct,
+        em.human_intervention_notes,
+        em.data_scale_evidence_tier,
+        em.sim_engine_or_dataset_notes,
+        em.zero_shot_eval_notes,
+        em.linked_platform_ids,
+        em.secondary_source_ids,
+        em.source_id,
+        s.title AS source_title,
+        s.published_at AS source_published_at,
+        s.canonical_url AS source_url,
+        s.content_sha256 AS source_sha256
+      FROM embodied_models em
+      JOIN orgs o ON o.id = em.org_id
+      JOIN sources s ON s.source_id = em.source_id
+      ORDER BY em.release_date ASC, em.id ASC
+    `
   }
 ]
 

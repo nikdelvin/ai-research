@@ -694,11 +694,22 @@ export const DATASET_MANIFEST: readonly DatasetEntrySpec[] = [
     schema: EmbodiedAiModelSchema,
     fks: [
       { field: 'org_id', targetTable: 'orgs' },
-      { field: 'source_id', targetTable: 'sources' }
+      { field: 'source_id', targetTable: 'sources' },
+      { field: 'linked_platform_ids', targetTable: 'robot_platforms', isArray: true },
+      { field: 'secondary_source_ids', targetTable: 'sources', isArray: true }
     ],
     searchFields: {
       title: 'name',
-      body: ['architecture_type', 'openness_level', 'zero_shot_eval_notes']
+      body: [
+        'org_id',
+        'architecture_type',
+        'action_head_type',
+        'target_embodiment_scope',
+        'openness_level',
+        'zero_shot_eval_notes',
+        'human_intervention_notes',
+        'sim_engine_or_dataset_notes'
+      ]
     }
   },
   // Ring 3 — Long-Durée History, Geopolitics & Metascience

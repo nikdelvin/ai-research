@@ -4705,6 +4705,115 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     }
   }
 
+  // Pass 4ai: Ring 2B embodied_models cross-row integrity, dual-system Hz ordering, provenance & FK uniqueness
+  const seenEmbodiedTuples = new Map<string, string>()
+  for (let i = 0; i < parsed.embodied_models.length; i += 1) {
+    const row = parsed.embodied_models[i]
+    if (!row) continue
+    const mid = String(row.id ?? i)
+    const loc = `${loaded.embodied_models.filePath}#${mid}`
+    const orgId = typeof row.org_id === 'string' ? row.org_id : ''
+    const name = typeof row.name === 'string' ? row.name.trim().toLowerCase() : ''
+    const tupleKey = `${orgId}|${name}`
+    const prevMid = seenEmbodiedTuples.get(tupleKey)
+    if (prevMid !== undefined) {
+      errors.push({
+        pass: 'policy',
+        table: 'embodied_models',
+        location: loc,
+        message: `Pass 4ai duplicate embodied_models (org_id, name) tuple "${tupleKey}" (already present on "${prevMid}")`
+      })
+    } else {
+      seenEmbodiedTuples.set(tupleKey, mid)
+    }
+
+    const semHz = typeof row.semantic_loop_frequency_hz === 'number' ? row.semantic_loop_frequency_hz : null
+    const motorHz = typeof row.control_frequency_hz === 'number' ? row.control_frequency_hz : null
+    if (semHz !== null && motorHz !== null && motorHz < semHz) {
+      errors.push({
+        pass: 'policy',
+        table: 'embodied_models',
+        location: loc,
+        message: `Pass 4ai dual-system frequency inversion: control_frequency_hz (${motorHz}) < semantic_loop_frequency_hz (${semHz})`
+      })
+    }
+
+    const teleopHrs = typeof row.real_world_teleop_hours_est === 'number' ? row.real_world_teleop_hours_est : null
+    const simHrs = typeof row.sim_hours_est === 'number' ? row.sim_hours_est : null
+    const paramsB = typeof row.param_count_billions === 'number' ? row.param_count_billions : null
+    const interventionPct = typeof row.human_intervention_rate_pct === 'number' ? row.human_intervention_rate_pct : null
+    const interventionNotes = typeof row.human_intervention_notes === 'string' ? row.human_intervention_notes : null
+    const simNotes = typeof row.sim_engine_or_dataset_notes === 'string' ? row.sim_engine_or_dataset_notes : null
+    if (teleopHrs === null && simHrs === null && motorHz === null && paramsB === null && interventionNotes === null) {
+      errors.push({
+        pass: 'policy',
+        table: 'embodied_models',
+        location: loc,
+        message:
+          'Pass 4ai empty-anchor guard: at least one of real_world_teleop_hours_est, sim_hours_est, control_frequency_hz, param_count_billions, or human_intervention_notes must be non-null'
+      })
+    }
+
+    if (simHrs !== null && simHrs > 0 && simNotes === null) {
+      errors.push({
+        pass: 'policy',
+        table: 'embodied_models',
+        location: loc,
+        message: `Pass 4ai simulation provenance guard: sim_hours_est (${simHrs}) > 0 requires non-null sim_engine_or_dataset_notes`
+      })
+    }
+
+    const primarySourceId = typeof row.source_id === 'string' ? row.source_id : ''
+    const linkedPlatforms = Array.isArray(row.linked_platform_ids)
+      ? row.linked_platform_ids.filter((s): s is string => typeof s === 'string')
+      : []
+    const secondarySources = Array.isArray(row.secondary_source_ids)
+      ? row.secondary_source_ids.filter((s): s is string => typeof s === 'string')
+      : []
+    if (new Set(linkedPlatforms).size !== linkedPlatforms.length) {
+      errors.push({
+        pass: 'policy',
+        table: 'embodied_models',
+        location: loc,
+        message: 'Pass 4ai duplicate FK guard: linked_platform_ids contains duplicate entries'
+      })
+    }
+    if (new Set(secondarySources).size !== secondarySources.length) {
+      errors.push({
+        pass: 'policy',
+        table: 'embodied_models',
+        location: loc,
+        message: 'Pass 4ai duplicate FK guard: secondary_source_ids contains duplicate entries'
+      })
+    }
+    if (secondarySources.includes(primarySourceId)) {
+      errors.push({
+        pass: 'policy',
+        table: 'embodied_models',
+        location: loc,
+        message: `Pass 4ai duplicate FK guard: secondary_source_ids repeats primary source_id "${primarySourceId}"`
+      })
+    }
+
+    const releaseDate = typeof row.release_date === 'string' ? row.release_date : ''
+    if (releaseDate < '2017-01-01' || releaseDate > '2030-12-31') {
+      errors.push({
+        pass: 'policy',
+        table: 'embodied_models',
+        location: loc,
+        message: `Pass 4ai release_date window guard: "${releaseDate}" outside ['2017-01-01', '2030-12-31']`
+      })
+    }
+    if (interventionPct !== null && interventionNotes === null) {
+      errors.push({
+        pass: 'policy',
+        table: 'embodied_models',
+        location: loc,
+        message: `Pass 4ai intervention provenance guard: human_intervention_rate_pct (${interventionPct}) requires non-null human_intervention_notes`
+      })
+    }
+  }
+
   const totalRows = Object.values(counts).reduce((acc, n) => acc + n, 0)
 
   return {

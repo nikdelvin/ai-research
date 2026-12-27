@@ -2573,3 +2573,12 @@
   founded_year: 2023
   official_urls:
     - "https://www.boosterobotics.com"
+
+- id: toyota-research-institute
+  name: "Toyota Research Institute (TRI)"
+  org_type: robotics_oem
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2016
+  official_urls:
+    - "https://www.tri.global"

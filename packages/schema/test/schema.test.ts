@@ -3,6 +3,7 @@ import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import {
+  ActionHeadTypeSchema,
   ClaimAuditDimensionSchema,
   type ClaimAuditRecordInput,
   ClaimAuditRecordSchema,
@@ -11,7 +12,9 @@ import {
   CrossRingMechanismSchema,
   DATASET_MANIFEST,
   DataCenterFacilitySchema,
+  type EmbodiedAiModelInput,
   EmbodiedAiModelSchema,
+  EmbodimentScopeSchema,
   EquityMarketSnapshotSchema,
   EvalObservationSchema,
   emitJsonSchemas,
@@ -2777,6 +2780,85 @@ describe('@ai-research/schema governance and policy invariants', () => {
     expect(spec?.searchFields?.title).toBe('claim_summary')
     expect(spec?.searchFields?.body).toContain('audit_dimension')
     expect(spec?.searchFields?.body).toContain('counter_evidence_summary')
+    expect(DATASET_MANIFEST.length).toBe(55)
+  })
+
+  test('EmbodiedAiModelSchema validates additive P5.02 dual-system fields, defaults, FK metadata, and bounds', () => {
+    const minimal = EmbodiedAiModelSchema.parse({
+      id: 'tesla-optimus-e2e-vla',
+      org_id: 'tesla',
+      name: 'Tesla Optimus End-to-End VLA',
+      release_date: '2026-10-22',
+      architecture_type: 'vla_end_to_end',
+      openness_level: 'L0_closed_api',
+      zero_shot_eval_notes: 'Proprietary telemetry withheld; SEC Form 10-Q cites pilot factory work.',
+      source_id: 'src-vla-tesla-10q-q3-2026'
+    })
+    expect(minimal.param_count_billions).toBeNull()
+    expect(minimal.action_head_type).toBeNull()
+    expect(minimal.target_embodiment_scope).toBe('cross_embodiment')
+    expect(minimal.semantic_loop_frequency_hz).toBeNull()
+    expect(minimal.human_intervention_rate_pct).toBeNull()
+    expect(minimal.human_intervention_notes).toBeNull()
+    expect(minimal.data_scale_evidence_tier).toBe('E4_EMPIRICAL_FORENSIC')
+    expect(minimal.sim_engine_or_dataset_notes).toBeNull()
+    expect(minimal.linked_platform_ids).toEqual([])
+    expect(minimal.secondary_source_ids).toEqual([])
+
+    const fullInput: EmbodiedAiModelInput = {
+      id: 'figure-helix',
+      org_id: 'figure-ai',
+      name: 'Figure Helix',
+      release_date: '2025-02-20',
+      architecture_type: 'hierarchical_vlm_policy',
+      openness_level: 'L0_closed_api',
+      real_world_teleop_hours_est: 500,
+      sim_hours_est: null,
+      control_frequency_hz: 200,
+      zero_shot_eval_notes: 'Dual-system System-2 VLM (7-9 Hz) + System-1 visuomotor policy (200 Hz).',
+      source_id: 'src-vla-figure-helix',
+      param_count_billions: 7.08,
+      action_head_type: 'end_to_end_neural_policy',
+      target_embodiment_scope: 'humanoid_upper_body',
+      semantic_loop_frequency_hz: 8,
+      human_intervention_rate_pct: null,
+      human_intervention_notes: 'No independent continuous intervention rate published.',
+      data_scale_evidence_tier: 'E2_DISCLOSED_QUALITATIVE',
+      sim_engine_or_dataset_notes: null,
+      linked_platform_ids: ['figure-02'],
+      secondary_source_ids: []
+    }
+    const parsedFull = EmbodiedAiModelSchema.parse(fullInput)
+    expect(parsedFull.param_count_billions).toBe(7.08)
+    expect(parsedFull.semantic_loop_frequency_hz).toBe(8)
+    expect(parsedFull.linked_platform_ids).toEqual(['figure-02'])
+
+    expect(ActionHeadTypeSchema.safeParse('magic_mlp').success).toBe(false)
+    expect(EmbodimentScopeSchema.safeParse('spaceship').success).toBe(false)
+    expect(
+      EmbodiedAiModelSchema.safeParse({
+        ...fullInput,
+        human_intervention_rate_pct: 101
+      }).success
+    ).toBe(false)
+    expect(
+      EmbodiedAiModelSchema.safeParse({
+        ...fullInput,
+        semantic_loop_frequency_hz: 0
+      }).success
+    ).toBe(false)
+
+    const spec = DATASET_MANIFEST.find((m) => m.table === 'embodied_models')
+    expect(
+      spec?.fks.some(
+        (fk) => fk.field === 'linked_platform_ids' && fk.targetTable === 'robot_platforms' && fk.isArray === true
+      )
+    ).toBe(true)
+    expect(
+      spec?.fks.some((fk) => fk.field === 'secondary_source_ids' && fk.targetTable === 'sources' && fk.isArray === true)
+    ).toBe(true)
+    expect(spec?.searchFields?.body).toContain('action_head_type')
+    expect(spec?.searchFields?.body).toContain('human_intervention_notes')
     expect(DATASET_MANIFEST.length).toBe(55)
   })
 

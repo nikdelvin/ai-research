@@ -8,6 +8,7 @@ import { cloudflareRadarAdapter } from './adapters/cloudflare-radar.ts'
 import { commonCrawlAdapter } from './adapters/common-crawl.ts'
 import { coreProvidersAdapter } from './adapters/core-providers.ts'
 import { dataProvenanceAdapter } from './adapters/data-provenance.ts'
+import { embodiedVlaAdapter } from './adapters/embodied-vla.ts'
 import { energyGridAdapter } from './adapters/energy-grid.ts'
 import { epochBenchmarksAdapter } from './adapters/epoch-benchmarks.ts'
 import { epochChipsalesAdapter } from './adapters/epoch-chipsales.ts'
@@ -166,7 +167,8 @@ export const ADAPTER_REGISTRY: readonly SyncAdapter[] = [
   gpuSpotPricesAdapter,
   energyGridAdapter,
   fredBlsAdapter,
-  roboticsDeploymentsAdapter
+  roboticsDeploymentsAdapter,
+  embodiedVlaAdapter
 ]
 
 export const getAdapterById = (id: string): SyncAdapter | undefined => ADAPTER_REGISTRY.find((a) => a.id === id)
@@ -302,6 +304,7 @@ export * from './adapters/cloudflare-radar.ts'
 export * from './adapters/common-crawl.ts'
 export * from './adapters/core-providers.ts'
 export * from './adapters/data-provenance.ts'
+export * from './adapters/embodied-vla.ts'
 export * from './adapters/energy-grid.ts'
 export * from './adapters/enrichment-registry.ts'
 export * from './adapters/epoch-benchmarks.ts'

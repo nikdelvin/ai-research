@@ -676,3 +676,15 @@
   canonical_targets: ["robot_platforms", "robotics_deployments", "claim_audits", "sources"]
   refresh_cadence: quarterly
   caveats: "Strictly isolated tracker taxonomies (never pooled): IFR counts commercial/professional full-size >140 cm excluding R&D/entertainment (~7,000 in 2025), whereas Omdia (~13,317 in 2025) and Counterpoint (~16,000 in 2025; >22,000 H1 2026; >38,000 9M 2026) include R&D, education, and entertainment platforms."
+
+- id: embodied-vla-sources
+  name: "Embodied AI & VLA Primary Sources (arXiv Atom API / HF Model API / Lab Engineering Reports / SEC 10-Q)"
+  tier: A3
+  ring: "2B"
+  auth_mode: none
+  format: "arXiv Atom XML / Hugging Face Model API JSON / Lab HTML / SEC EDGAR 10-Q"
+  license_spdx: "Mixed-Metadata-Only"
+  endpoint_or_url: "https://export.arxiv.org/api/query"
+  canonical_targets: ["embodied_models", "sources"]
+  refresh_cadence: on_release
+  caveats: "Routes around pi.website (HTTP 429), gated HF repos (PhysicalIntelligence/*, thu-ml/RDT-1B, unitreerobotics/UnifoLM-VLA-0 returning HTTP 401), and retired 404 slugs (1x.tech/discover/redwood, developer.nvidia.com GR00T N1 blog) using verified HTTP 200 primary equivalents. Proprietary teleoperation hours and intervention rates remain honest null when undisclosed."
