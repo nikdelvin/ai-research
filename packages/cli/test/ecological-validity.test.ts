@@ -1,5 +1,6 @@
+import { Database } from 'bun:sqlite'
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
-import { mkdtempSync, rmSync } from 'node:fs'
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { buildDatabase } from '../src/db-builder.ts'
@@ -180,5 +181,34 @@ describe('ecological-validity live SQLite integration', () => {
     expect(serialized.includes('Infinity')).toBe(false)
     expect(serialized.includes('pooled_grand_mean')).toBe(false)
     expect(serialized.includes('overall_mean_effect_pct')).toBe(false)
+  })
+
+  test('content/audits/README.md Section 3 matches live v_ecological_ground_truth SHA-verified counts per pillar (R9 D4)', () => {
+    const db = new Database(dbPath, { readonly: true })
+    let byPillar: { domain_pillar: string; n: number; sha_ok: number }[] = []
+    try {
+      byPillar = db
+        .query(
+          'SELECT domain_pillar, COUNT(*) as n, SUM(CASE WHEN content_sha256 IS NOT NULL THEN 1 ELSE 0 END) as sha_ok FROM v_ecological_ground_truth GROUP BY domain_pillar ORDER BY domain_pillar'
+        )
+        .all() as { domain_pillar: string; n: number; sha_ok: number }[]
+    } finally {
+      db.close()
+    }
+    const readme = readFileSync(join(REPO_ROOT, 'content/audits/README.md'), 'utf-8')
+    let totalRows = 0
+    let totalShaOk = 0
+    for (const row of byPillar) {
+      totalRows += row.n
+      totalShaOk += row.sha_ok
+      const rowRe = new RegExp(
+        `\\|\\s*\`${row.domain_pillar}\`\\s*\\|\\s*\`${row.n}\`\\s*\\|[^|]*\\|[^|]*\\|\\s*\`${row.sha_ok}\`\\s*\\|`
+      )
+      expect(readme).toMatch(rowRe)
+    }
+    const totalRe = new RegExp(
+      `\\|\\s*\\*\\*Total \\(\`6\` pillars, \`0\` \`tier4\`\\)\\*\\*\\s*\\|\\s*\\*\\*\`${totalRows}\`\\*\\*\\s*\\|[^|]*\\|[^|]*\\|\\s*\\*\\*\`${totalShaOk}\`\\*\\*\\s*\\|`
+    )
+    expect(readme).toMatch(totalRe)
   })
 })

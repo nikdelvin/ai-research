@@ -5463,15 +5463,17 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     let checkedHtml = 0
     const overclaims: string[] = []
     const mismatches: string[] = []
+    const softwareLicensesOnArxiv: string[] = []
     for (const row of rows) {
+      if (/arxiv\.org\//i.test(row.canonical_url) && /^(?:MIT|Apache-2\.0|BSD-)/i.test(row.license_spdx)) {
+        softwareLicensesOnArxiv.push(`${row.source_id}: ${row.license_spdx}`)
+      }
       if (!/arxiv\.org\/(?:abs|html)\//i.test(row.canonical_url) || !row.content_sha256) continue
       const html = htmlBySha.get(row.content_sha256)
       if (!html) continue
-      const isAbs = /arxiv\.org\/abs\//i.test(row.canonical_url)
       let expected: string | null = null
-      if (isAbs) {
-        const block = html.match(/<div class="abs-license">[\s\S]*?<\/div>/i)?.[0]
-        if (!block) continue
+      const block = html.match(/<div class="abs-license">[\s\S]*?<\/div>/i)?.[0]
+      if (block) {
         const hrefMatch = block.match(
           /https?:\/\/(?:arxiv\.org\/licenses\/[^\s"'<>]+|creativecommons\.org\/(?:licenses|publicdomain)\/[^\s"'<>]+)/i
         )
@@ -5497,7 +5499,8 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       }
     }
     expect(checkedAbs).toBeGreaterThanOrEqual(90)
-    expect(checkedHtml).toBeGreaterThanOrEqual(2)
+    expect(checkedHtml).toBeGreaterThanOrEqual(16)
+    expect(softwareLicensesOnArxiv).toEqual([])
     expect(rows.filter((r) => r.license_spdx === 'arXiv-Attribution')).toEqual([])
     expect(overclaims).toEqual([])
     expect(mismatches).toEqual([])
@@ -5686,7 +5689,6 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       const host = new URL(row.canonical_url).hostname.replace(/^www\./i, '').toLowerCase()
       const isGovControl =
         host.endsWith('.gov') ||
-        host.endsWith('.go.jp') ||
         host.endsWith('.gov.uk') ||
         host.endsWith('.europa.eu') ||
         host === 'artificialintelligenceact.eu'
@@ -5807,7 +5809,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       MIT: /\bmit\b/i
     }
     const independentCcByHostRe =
-      /(?:epoch\.ai|huggingface\.co|ourworldindata\.org|radar\.cloudflare\.com|cso\.ie|ec\.europa\.eu|artificialintelligenceact\.eu|bunka\.go\.jp|dataprovenance\.org|crfm\.stanford\.edu|curia\.europa\.eu|cru\.ie|eca\.europa\.eu|onetcenter\.org|ilostat\.ilo\.org|ggdc\.net)/i
+      /(?:epoch\.ai|huggingface\.co|ourworldindata\.org|radar\.cloudflare\.com|cso\.ie|ec\.europa\.eu|artificialintelligenceact\.eu|dataprovenance\.org|crfm\.stanford\.edu|curia\.europa\.eu|cru\.ie|eca\.europa\.eu|onetcenter\.org|ilostat\.ilo\.org|ggdc\.net)/i
 
     const attributionLines = readFileSync(join(REPO_ROOT, 'ATTRIBUTION.md'), 'utf-8').split('\n')
     let rowsChecked = 0
@@ -5862,7 +5864,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     expect(violations).toEqual([])
   })
 
-  test('ATTRIBUTION.md and findings.jsonl never flag 100%-SHA-captured hosts as WAF-403 / null-SHA (R5 D3)', () => {
+  test('ATTRIBUTION.md, AGENTS.md, and findings.jsonl never flag 100%-SHA-captured hosts as WAF-403 / null-SHA (R5 D3, R9 D4)', () => {
     const rows = readFileSync(join(REPO_ROOT, 'data', 'observations', 'sources.jsonl'), 'utf-8')
       .split('\n')
       .filter((l) => l.trim().length > 0)
@@ -5883,7 +5885,8 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       /`?[a-z0-9-]+(?:\.[a-z0-9-]+)+`?\s*\([^)\n]*(?:null`?\s*SHA|WAF-403|HTTP\s*`?403`?)[^)\n]*\)/gi,
       /hosts?\s*\(([^)\n]+)\)\s+(?:returned|hit)\s+(?:WAF-403|HTTP\s*403)/gi,
       /`?[a-z0-9-]+(?:\.[a-z0-9-]+)+`?\s+(?:WAF-403|JS challenge|DataDome|CloudFront|Cloudflare)/gi,
-      /\(([^)\n]+)\)\s*[^;)\n|]*(?:returned|hit)\s+(?:HTTP\s*`?403`?|WAF-403)/gi
+      /\(([^)\n]+)\)\s*[^;)\n|]*(?:returned|hit)\s+(?:HTTP\s*`?403`?|WAF-403)/gi,
+      /(?:[^.;\n|]|\.(?=[a-z0-9-]))+?\b(?:carry|carries)\s+honest\s+`?(?:null|content_sha256:\s*null)`?(?:-SHA|\s+SHA(?:-256)?)?/gi
     ]
 
     const extractFlaggedHosts = (text: string): string[] => {
@@ -5904,16 +5907,18 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     const checkedHosts = new Set<string>()
     const violations: string[] = []
 
-    const attributionLines = readFileSync(join(REPO_ROOT, 'ATTRIBUTION.md'), 'utf-8').split('\n')
-    attributionLines.forEach((line, idx) => {
-      for (const host of extractFlaggedHosts(line)) {
-        checkedHosts.add(host)
-        const stats = byHost.get(host)
-        if (stats && stats.nullSha === 0) {
-          violations.push(`ATTRIBUTION.md:${idx + 1} flags ${host} (${stats.total}/${stats.total} SHA-verified)`)
+    for (const docRel of ['ATTRIBUTION.md', 'AGENTS.md']) {
+      const lines = readFileSync(join(REPO_ROOT, docRel), 'utf-8').split('\n')
+      lines.forEach((line, idx) => {
+        for (const host of extractFlaggedHosts(line)) {
+          checkedHosts.add(host)
+          const stats = byHost.get(host)
+          if (stats && stats.nullSha === 0) {
+            violations.push(`${docRel}:${idx + 1} flags ${host} (${stats.total}/${stats.total} SHA-verified)`)
+          }
         }
-      }
-    })
+      })
+    }
 
     const findings = readFileSync(join(REPO_ROOT, 'data', 'synthesis', 'findings.jsonl'), 'utf-8')
       .split('\n')
@@ -5938,7 +5943,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       }
     }
 
-    expect(checkedHosts.size).toBeGreaterThanOrEqual(18)
+    expect(checkedHosts.size).toBeGreaterThanOrEqual(25)
     expect(violations).toEqual([])
   })
 
@@ -6462,5 +6467,54 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }
+  })
+
+  test('cached .html primaries contain zero hollow Document Viewer iframe shells or < 200 visible chars (R9 D1)', () => {
+    const rawRoot = join(REPO_ROOT, '.cache', 'raw')
+    if (!existsSync(rawRoot)) return
+
+    const htmlBySha = new Map<string, string>()
+    const walkHtml = (dir: string): void => {
+      for (const entry of readdirSync(dir)) {
+        const full = join(dir, entry)
+        const st = statSync(full)
+        if (st.isDirectory()) {
+          walkHtml(full)
+        } else if (entry.endsWith('.html')) {
+          const buf = readFileSync(full)
+          htmlBySha.set(createHash('sha256').update(buf).digest('hex'), buf.toString('utf-8'))
+        }
+      }
+    }
+    walkHtml(rawRoot)
+
+    const rows = readFileSync(join(REPO_ROOT, 'data', 'observations', 'sources.jsonl'), 'utf-8')
+      .split('\n')
+      .filter((l) => l.trim().length > 0)
+      .map((l) => JSON.parse(l) as { source_id: string; canonical_url: string; content_sha256: string | null })
+
+    let checked = 0
+    const violations: string[] = []
+    for (const row of rows) {
+      if (!row.content_sha256) continue
+      const html = htmlBySha.get(row.content_sha256)
+      if (!html) continue
+      checked += 1
+      const hasDocViewer = /<title>\s*Document Viewer\s*<\/title>/i.test(html)
+      const visible = html
+        .replace(/<head[\s\S]*?<\/head>/gi, ' ')
+        .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+        .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+        .replace(/<[^>]+>/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim()
+      if (hasDocViewer || visible.length < 200) {
+        violations.push(
+          `${row.source_id} (${row.canonical_url}): docViewer=${hasDocViewer}, visibleLen=${visible.length}`
+        )
+      }
+    }
+    expect(checked).toBeGreaterThanOrEqual(150)
+    expect(violations).toEqual([])
   })
 })

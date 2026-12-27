@@ -471,7 +471,7 @@ export const createMetrAdapter = (options: MetrAdapterOptions = {}): SyncAdapter
           captured_at: rctCsvRes.fetchedAt,
           canonical_url: 'https://arxiv.org/abs/2507.09089',
           wayback_url: null,
-          license_spdx: 'MIT',
+          license_spdx: 'CC-BY-4.0',
           storage_mode: 'structured_digest_only',
           content_sha256: rctCsvRes.sha256,
           local_path: null,

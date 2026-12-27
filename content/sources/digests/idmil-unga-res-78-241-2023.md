@@ -11,10 +11,10 @@
 | **Authors / Organization** | United Nations General Assembly |
 | **Published** | `2023-12-22` |
 | **Captured** | `2026-12-27T02:40:00Z` |
-| **Canonical URL** | https://docs.un.org/en/A/RES/78/241 |
+| **Canonical URL** | https://documents.un.org/doc/undoc/gen/n23/431/11/pdf/n2343111.pdf |
 | **License SPDX** | `All-Rights-Reserved` |
 | **Storage Mode** | `structured_digest_only` |
-| **Content SHA-256** | `49605ffea6bc44685503f48c4b53a6d54d348495d825fe0ff7d4842f19ff9617` |
+| **Content SHA-256** | `29579cc3e25332a5d77f7ed70abfb07d9a5a0edcb2ca37bb31885b14d3c51b30` |
 | **Capture Verification** | Verified against cached raw artifact SHA-256. |
 | **Citations / Velocity** | N/A (non-paper or unindexed) |
 

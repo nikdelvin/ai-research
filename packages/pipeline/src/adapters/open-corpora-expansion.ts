@@ -217,7 +217,7 @@ export const ingestExpandedOpenCorpora = async (
     captured_at: starcoderRes.fetchedAt,
     canonical_url: 'https://arxiv.org/abs/2305.06161',
     wayback_url: null,
-    license_spdx: 'arXiv-Non-Exclusive-Distribution',
+    license_spdx: 'CC-BY-SA-4.0',
     storage_mode: 'metadata_only',
     content_sha256: starcoderRes.sha256,
     local_path: null,

@@ -294,5 +294,14 @@ describe('P4.25 claim-auditor live SQLite integration', () => {
       `| **\`ARC-AGI-1 → ARC-AGI-2\`** | \`${arcDrop?.matchedModelCount}\` | **\`${arcSigned}\`** |`
     )
     expect(f60?.quantitative_effect_summary).toContain(`ARC-AGI-1->2 ${arcSigned}pp (n=${arcDrop?.matchedModelCount})`)
+
+    const s = report.ledgerSummary
+    expect(dossier).toContain(
+      `**\`${s.shaVerifiedPrimarySources}\` SHA-256-verified + \`${s.nullShaPrimarySources}\` honest \`null\`-SHA** unique primary sources`
+    )
+    const auditsReadme = readFileSync(resolve(REPO_ROOT, 'content/audits/README.md'), 'utf-8')
+    expect(auditsReadme).toContain(
+      `**\`${s.shaVerifiedPrimarySources}/${s.uniquePrimarySources}\`** unique SHA-verified primaries, \`${s.nullShaPrimarySources}\` honest \`null\`-SHA`
+    )
   })
 })

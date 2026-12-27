@@ -33,14 +33,14 @@
 | `src-arxiv-1706-03762` | B_dedicated_primary_url | digest_md | d397b0de597e | 137,305 (28563 /yr) | arXiv-Non-Exclusive-Distribution | 2017-06-12 |
 | `src-arxiv-1810-04805` | B_dedicated_primary_url | digest_md | d397b0de597e | 162,282 (29195 /yr) | arXiv-Non-Exclusive-Distribution | 2018-10-11 |
 | `src-arxiv-2005-14165` | B_dedicated_primary_url | digest_md | d397b0de597e | 66,931 (18280 /yr) | arXiv-Non-Exclusive-Distribution | 2020-05-28 |
-| `src-arxiv-2101-00027` | B_dedicated_primary_url | digest_md | 465493148529 | 3,934 (1085.5 /yr) | arXiv-Non-Exclusive-Distribution | 2020-12-31 |
+| `src-arxiv-2101-00027` | B_dedicated_primary_url | digest_md | 465493148529 | 3,934 (1085.5 /yr) | CC-BY-4.0 | 2020-12-31 |
 | `src-arxiv-2203-15556` | B_dedicated_primary_url | digest_md | d397b0de597e | 8,301 (2919.5 /yr) | arXiv-Non-Exclusive-Distribution | 2022-03-29 |
 | `src-arxiv-2211-04325` | B_dedicated_primary_url | digest_md | 3ec32c850f9e | 839 (313 /yr) | CC-BY-4.0 | 2024-06-04 |
 | `src-arxiv-2302-13971` | B_dedicated_primary_url | digest_md | d397b0de597e | 31,205 (10021 /yr) | CC-BY-4.0 | 2023-02-27 |
 | `src-arxiv-2303-03915` | B_dedicated_primary_url | digest_md | d6e88092ba12 | 109 (29 /yr) | CC-BY-4.0 | 2023-03-07 |
 | `src-arxiv-2304-01373` | B_dedicated_primary_url | digest_md | d397b0de597e | 2,769 (970 /yr) | arXiv-Non-Exclusive-Distribution | 2023-04-03 |
 | `src-arxiv-2305-00118` | B_dedicated_primary_url | digest_md | 36aa5378b70b | 312 (98 /yr) | CC-BY-SA-4.0 | 2023-04-29 |
-| `src-arxiv-2305-06161` | B_dedicated_primary_url | digest_md | 164c5fe1e80a | 2,247 (753.5 /yr) | arXiv-Non-Exclusive-Distribution | 2023-05-04 |
+| `src-arxiv-2305-06161` | B_dedicated_primary_url | digest_md | 164c5fe1e80a | 2,247 (753.5 /yr) | CC-BY-SA-4.0 | 2023-05-04 |
 | `src-arxiv-2305-17493` | B_dedicated_primary_url | digest_md | f2c319e5f840 | 3,606 (1597 /yr) | CC-BY-NC-SA-4.0 | 2024-07-24 |
 | `src-arxiv-2309-10818` | B_dedicated_primary_url | digest_md | 02445f88df69 | 146 (52.5 /yr) | CC-BY-4.0 | 2023-09-19 |
 | `src-arxiv-2310-16787` | B_dedicated_primary_url | digest_md | ce5b1eae39d9 | 391 (169.5 /yr) | arXiv-Non-Exclusive-Distribution | 2023-10-25 |
@@ -49,7 +49,7 @@
 | `src-arxiv-2402-00159` | B_dedicated_primary_url | digest_md | 42e95a3203f0 | 845 (355 /yr) | CC-BY-4.0 | 2024-02-01 |
 | `src-arxiv-2402-07841` | B_dedicated_primary_url | digest_md | 510f84c065fe | 512 (224 /yr) | CC-BY-4.0 | 2024-02-12 |
 | `src-arxiv-2402-09910` | B_dedicated_primary_url | digest_md | 88ccf132d13e | 115 (50 /yr) | arXiv-Non-Exclusive-Distribution | 2024-02-15 |
-| `src-arxiv-2402-19173` | B_dedicated_primary_url | digest_md | 003d226e453c | 1,216 (521.5 /yr) | arXiv-Non-Exclusive-Distribution | 2024-02-28 |
+| `src-arxiv-2402-19173` | B_dedicated_primary_url | digest_md | 003d226e453c | 1,216 (521.5 /yr) | CC-BY-SA-4.0 | 2024-02-28 |
 | `src-arxiv-2403-05530` | B_dedicated_primary_url | digest_md | d397b0de597e | 6,034 (2653 /yr) | arXiv-Non-Exclusive-Distribution | 2024-03-08 |
 | `src-arxiv-2404-01268` | B_dedicated_primary_url | digest_md | c11dc9709571 | 604 (277.5 /yr) | CC-BY-NC-ND-4.0 | 2024-04-01 |
 | `src-arxiv-2404-01413` | B_dedicated_primary_url | digest_md | 5b0cdf3e587e | 495 (228 /yr) | arXiv-Non-Exclusive-Distribution | 2024-04-01 |
@@ -57,8 +57,8 @@
 | `src-arxiv-2406-07016` | B_dedicated_primary_url | digest_md | ea8f5a38d257 | 649 (310.5 /yr) | CC-BY-SA-4.0 | 2025-07-02 |
 | `src-arxiv-2406-11794` | B_dedicated_primary_url | digest_md | 897704727d76 | 738 (352 /yr) | CC-BY-4.0 | 2024-06-17 |
 | `src-arxiv-2406-17557` | B_dedicated_primary_url | digest_md | a804ef117f49 | 2,307 (1110.5 /yr) | CC-BY-4.0 | 2024-06-25 |
-| `src-arxiv-2411-12372` | B_dedicated_primary_url | digest_md | 1ac12a1584d1 | 468 (227.5 /yr) | arXiv-Non-Exclusive-Distribution | 2024-11-19 |
-| `src-arxiv-2412-02595` | B_dedicated_primary_url | digest_md | e14201d2a983 | 239 (118.5 /yr) | CC-BY-4.0 | 2024-12-03 |
+| `src-arxiv-2411-12372` | B_dedicated_primary_url | digest_md | 1ac12a1584d1 | 468 (227.5 /yr) | CC-BY-4.0 | 2024-11-19 |
+| `src-arxiv-2412-02595` | B_dedicated_primary_url | digest_md | e14201d2a983 | 239 (118.5 /yr) | arXiv-Non-Exclusive-Distribution | 2024-12-03 |
 | `src-arxiv-2412-15115` | B_dedicated_primary_url | digest_md | d397b0de597e | 13,773 (6865 /yr) | arXiv-Non-Exclusive-Distribution | 2024-12-19 |
 | `src-arxiv-2412-19437` | B_dedicated_primary_url | digest_md | d397b0de597e | 10,573 (5256 /yr) | arXiv-Non-Exclusive-Distribution | 2024-12-27 |
 | `src-arxiv-2501-00656` | B_dedicated_primary_url | digest_md | f1599dd77eb4 | 1,072 (535 /yr) | arXiv-Non-Exclusive-Distribution | 2024-12-31 |
@@ -71,7 +71,7 @@
 | `src-common-crawl-statistics-2026` | B_dedicated_primary_url | digest_md | 7f0168762db7 | `not_applicable` (n/a (non-paper)) | Apache-2.0 | 2026-12-01 |
 | `src-core-data-providers-2026` | B_dedicated_primary_url | digest_md | 002277502a50 | `not_applicable` (n/a (non-paper)) | Open-Access-Metadata | 2026-12-24 |
 | `src-deezer-ai-music-uploads-2025-2026` | B_dedicated_primary_url | digest_md | 0febc2872217 | `not_applicable` (n/a (non-paper)) | Proprietary | 2026-07-15 |
-| `src-dpi-consent-in-crisis-2024` | B_dedicated_primary_url | digest_md | 9592e2912444 | 274 (128.5 /yr) | CC-BY-4.0 | 2024-07-20 |
+| `src-dpi-consent-in-crisis-2024` | B_dedicated_primary_url | digest_md | 9592e2912444 | 274 (128.5 /yr) | arXiv-Non-Exclusive-Distribution | 2024-07-20 |
 | `src-dpi-data-summaries-2026` | B_dedicated_primary_url | digest_md | c944eb3b46b1 | `not_applicable` (n/a (non-paper)) | MIT | 2026-12-25 |
 | `src-e2-academic-publisher-deals-wiley-tf-2024-2025` | B_dedicated_primary_url | digest_md | 3ef0d9c2d7f6 | `not_applicable` (n/a (non-paper)) | Proprietary | 2024-06-13 |
 | `src-e2-amazon-nyt-licensing-2025` | B_dedicated_primary_url | digest_md | 70d1c7efb989 | `not_applicable` (n/a (non-paper)) | Proprietary | 2025-05-29 |
@@ -95,7 +95,7 @@
 | `src-e3-eu-ai-act-gpai-summary-2025-2026` | B_dedicated_primary_url | digest_md | 9cf6f0ceeccf | `not_applicable` (n/a (non-paper)) | CC-BY-4.0 | 2025-07-24 |
 | `src-e3-germany-kneschke-laion-and-gema-openai-2024-2025` | B_dedicated_primary_url | digest_md | d35587583dbc | `not_applicable` (n/a (non-paper)) | CC-BY-4.0 | 2025-11-11 |
 | `src-e3-getty-v-stability-uk-2025-2026` | B_dedicated_primary_url | digest_md | a131aba9ffce | `not_applicable` (n/a (non-paper)) | OGL-UK-3.0 | 2026-12-10 |
-| `src-e3-japan-copyright-art30-4-2018-2024` | B_dedicated_primary_url | digest_md | e80e979b4a47 | `not_applicable` (n/a (non-paper)) | CC-BY-4.0 | 2024-03-15 |
+| `src-e3-japan-copyright-art30-4-2018-2024` | B_dedicated_primary_url | digest_md | e80e979b4a47 | `not_applicable` (n/a (non-paper)) | All-Rights-Reserved | 2024-03-15 |
 | `src-e3-kadrey-v-meta-ndcal-2025-2026` | B_dedicated_primary_url | digest_md | `unreported` (null (WAF/403)) | `not_applicable` (n/a (non-paper)) | CC0-1.0 | 2025-06-25 |
 | `src-e3-nyt-openai-mdl-sdny-2025-2026` | B_dedicated_primary_url | digest_md | `unreported` (null (WAF/403)) | `not_applicable` (n/a (non-paper)) | CC0-1.0 | 2025-05-13 |
 | `src-e3-nyt-v-openai-sdny-2023-2026` | B_dedicated_primary_url | digest_md | `unreported` (null (WAF/403)) | `not_applicable` (n/a (non-paper)) | CC0-1.0 | 2023-12-27 |

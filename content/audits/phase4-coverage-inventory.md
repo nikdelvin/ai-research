@@ -404,8 +404,8 @@
 | `src-idmil-nistir-8584-morph-ops` | B_dedicated_primary_url | digest_md | d4426d712d77 | `not_applicable` (n/a (non-paper)) | US-Public-Domain | 2025-08-14 |
 | `src-idmil-palantir-maven-expansion-2024` | B_dedicated_primary_url | digest_md | 27874b155bd7 | `not_applicable` (n/a (non-paper)) | All-Rights-Reserved | 2024-09-20 |
 | `src-idmil-sipri-milex-2025-2026` | B_dedicated_primary_url | digest_md | 447d4348fb32 | `not_applicable` (n/a (non-paper)) | All-Rights-Reserved | 2026-04-27 |
-| `src-idmil-unga-res-78-241-2023` | B_dedicated_primary_url | digest_md | 49605ffea6bc | `not_applicable` (n/a (non-paper)) | All-Rights-Reserved | 2023-12-22 |
-| `src-idmil-unga-res-79-62-2024` | B_dedicated_primary_url | digest_md | d57098a3b37f | `not_applicable` (n/a (non-paper)) | All-Rights-Reserved | 2024-12-02 |
+| `src-idmil-unga-res-78-241-2023` | B_dedicated_primary_url | digest_md | 29579cc3e253 | `not_applicable` (n/a (non-paper)) | All-Rights-Reserved | 2023-12-22 |
+| `src-idmil-unga-res-79-62-2024` | B_dedicated_primary_url | digest_md | 0a06e67957a7 | `not_applicable` (n/a (non-paper)) | All-Rights-Reserved | 2024-12-02 |
 | `src-idmil-us-pol-decl-mil-ai-2023` | B_dedicated_primary_url | digest_md | `unreported` (null (WAF/403)) | `not_applicable` (n/a (non-paper)) | US-Public-Domain | 2023-11-09 |
 | `src-idmil-us-take-it-down-act-2025` | B_dedicated_primary_url | digest_md | ec3e9bf342bc | `not_applicable` (n/a (non-paper)) | US-Public-Domain | 2025-05-19 |
 | `src-iea-electricity-2026-demand` | B_dedicated_primary_url | digest_md | 9a375abcbd2e | `not_applicable` (n/a (non-paper)) | All-Rights-Reserved | 2026-02-06 |
@@ -468,7 +468,7 @@
 | `src-metr-fixed-research-task-pilot-2026-11` | B_dedicated_primary_url | digest_md | 51f5b3ec30a2 | `not_applicable` (n/a (non-paper)) | Public-Research-Attribution | 2026-11-30 |
 | `src-metr-horizon-v1-0-2026-12-24` | B_dedicated_primary_url | digest_md | f15fd2f13cd8 | `not_applicable` (n/a (non-paper)) | MIT | 2026-12-24 |
 | `src-metr-horizon-v1-1-2026-12-24` | B_dedicated_primary_url | digest_md | aae31902b051 | `not_applicable` (n/a (non-paper)) | MIT | 2026-12-24 |
-| `src-metr-oss-dev-rct-early-2025` | B_dedicated_primary_url | digest_md | 1493fc46dc37 | `not_applicable` (n/a (non-paper)) | MIT | 2025-07-10 |
+| `src-metr-oss-dev-rct-early-2025` | B_dedicated_primary_url | digest_md | 1493fc46dc37 | `not_applicable` (n/a (non-paper)) | CC-BY-4.0 | 2025-07-10 |
 | `src-metr-oss-dev-rct-update-2026-02` | B_dedicated_primary_url | digest_md | 741ca17e8c4b | `not_applicable` (n/a (non-paper)) | Public-Research-Attribution | 2026-02-24 |
 | `src-metr-rebench-th1-1-2026-12-24` | B_dedicated_primary_url | digest_md | 609f904f4b6a | `not_applicable` (n/a (non-paper)) | MIT | 2026-12-24 |
 | `src-mhi-fy2025-4q-qa` | B_dedicated_primary_url | digest_md | 19a386044118 | `not_applicable` (n/a (non-paper)) | All-Rights-Reserved | 2026-05-08 |

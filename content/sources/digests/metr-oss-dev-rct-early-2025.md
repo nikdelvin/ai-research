@@ -12,7 +12,7 @@
 | **Published** | `2025-07-10` |
 | **Captured** | `2026-12-24T21:13:25.405Z` |
 | **Canonical URL** | https://arxiv.org/abs/2507.09089 |
-| **License SPDX** | `MIT` |
+| **License SPDX** | `CC-BY-4.0` |
 | **Storage Mode** | `structured_digest_only` |
 | **Content SHA-256** | `1493fc46dc379b15d2c39273fa7a7ee98767ff0d90dea113f300d7338f165746` |
 | **Capture Verification** | Verified against cached raw artifact SHA-256. |

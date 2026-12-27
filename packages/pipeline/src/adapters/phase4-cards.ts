@@ -11,8 +11,9 @@ export const PHASE4_CARDS_USER_AGENT = 'ai-research/0.1 (+https://github.com/nik
 const PHASE4_DIGEST_OWNERSHIP_MARKER = 'generated deterministically by `phase4-cards`'
 
 /**
- * Dedicated live HTTP 200-verified primary URLs replacing the 7 remaining Grade-D bare-root URLs repo-wide
- * plus 2 moved/404 Ring 2 URLs remediated during Phase 4 Red-Team Round 1.
+ * Dedicated live HTTP 200-verified primary URLs replacing the 7 remaining Grade-D bare-root URLs repo-wide,
+ * 2 moved/404 Ring 2 URLs remediated during Phase 4 Red-Team Round 1, and 2 hollow UNGA Document Viewer
+ * HTML iframe shells upgraded to direct official `documents.un.org` PDFs in Round 9.
  */
 export const PHASE4_CANONICAL_URL_UPGRADES: Readonly<Record<string, string>> = {
   'src-tbench-2-0-2026-12-24': 'https://www.tbench.ai/leaderboard/terminal-bench/2.0',
@@ -24,7 +25,9 @@ export const PHASE4_CANONICAL_URL_UPGRADES: Readonly<Record<string, string>> = {
   'src-enriched-other-industry-extract': 'https://docs.scaledown.ai/introduction',
   'src-counterpoint-dram-hbm-share-2026':
     'https://counterpointresearch.com/en/insights/global-dram-and-hbm-market-share',
-  'src-pwc-digital-gateway-2026': 'https://www.pwcva.gov/department/planning-office/pw-digital-gateway'
+  'src-pwc-digital-gateway-2026': 'https://www.pwcva.gov/department/planning-office/pw-digital-gateway',
+  'src-idmil-unga-res-78-241-2023': 'https://documents.un.org/doc/undoc/gen/n23/431/11/pdf/n2343111.pdf',
+  'src-idmil-unga-res-79-62-2024': 'https://documents.un.org/doc/undoc/gen/n24/391/35/pdf/n2439135.pdf'
 }
 
 /**

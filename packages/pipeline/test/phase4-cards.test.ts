@@ -19,8 +19,8 @@ import { loadCanonicalTable, preserveCanonicalSourceEnrichments } from '../src/s
 const REPO_ROOT = resolve(import.meta.dir, '../../..')
 
 describe('phase4-cards adapter helpers & staging preservation', () => {
-  test('all 9 PHASE4_CANONICAL_URL_UPGRADES resolve to dedicated non-root HTTPS paths', () => {
-    expect(Object.keys(PHASE4_CANONICAL_URL_UPGRADES).length).toBe(9)
+  test('all 11 PHASE4_CANONICAL_URL_UPGRADES resolve to dedicated non-root HTTPS paths', () => {
+    expect(Object.keys(PHASE4_CANONICAL_URL_UPGRADES).length).toBe(11)
     for (const [sid, rawUrl] of Object.entries(PHASE4_CANONICAL_URL_UPGRADES)) {
       const parsed = new URL(rawUrl)
       expect(parsed.protocol).toBe('https:')

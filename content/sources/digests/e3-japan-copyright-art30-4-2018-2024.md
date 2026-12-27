@@ -12,7 +12,7 @@
 | **Published** | `2024-03-15` |
 | **Captured** | `2026-12-26T00:40:00Z` |
 | **Canonical URL** | https://www.bunka.go.jp/english/policy/copyright/ |
-| **License SPDX** | `CC-BY-4.0` |
+| **License SPDX** | `All-Rights-Reserved` |
 | **Storage Mode** | `structured_digest_only` |
 | **Content SHA-256** | `e80e979b4a47047306a59c8d80f7cabb010ee368dfd8ab87b720d1ede98f61df` |
 | **Capture Verification** | Verified against cached raw artifact or multi-endpoint ingestion hash. |

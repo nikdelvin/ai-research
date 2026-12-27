@@ -11,10 +11,10 @@
 | **Authors / Organization** | United Nations General Assembly |
 | **Published** | `2024-12-02` |
 | **Captured** | `2026-12-27T02:40:00Z` |
-| **Canonical URL** | https://docs.un.org/en/A/RES/79/62 |
+| **Canonical URL** | https://documents.un.org/doc/undoc/gen/n24/391/35/pdf/n2439135.pdf |
 | **License SPDX** | `All-Rights-Reserved` |
 | **Storage Mode** | `structured_digest_only` |
-| **Content SHA-256** | `d57098a3b37f734de0f39d95b2e76136ce68125f862c35a3de34947dfc2ff28e` |
+| **Content SHA-256** | `0a06e67957a7cc571ec9e65dac1025c9ada4e95b60dd7d4ae4429ec926e1c622` |
 | **Capture Verification** | Verified against cached raw artifact SHA-256. |
 | **Citations / Velocity** | N/A (non-paper or unindexed) |
 

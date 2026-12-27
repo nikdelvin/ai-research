@@ -540,7 +540,7 @@ export const createDataProvenanceAdapter = (options: DataProvenanceAdapterOption
           captured_at: paperRes.fetchedAt,
           canonical_url: 'https://arxiv.org/abs/2407.14933',
           wayback_url: null,
-          license_spdx: 'CC-BY-4.0',
+          license_spdx: 'arXiv-Non-Exclusive-Distribution',
           storage_mode: 'metadata_only',
           content_sha256: paperRes.sha256,
           local_path: null,
