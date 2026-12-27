@@ -26,4 +26,4 @@
 
 ## Empirical Evaluation Highlights
 
-- **Qwen2.5 VL 72B Instruct** (`alibaba-qwen/qwen2.5-vl-72b-instruct`): `bench/mathvista`: **74.8** (2025-02-01) · `bench/mmmu`: **70.2** (2025-02-01) · `bench/mmlu-pro`: **64.9** (2025-04-01) · `bench/screenspot-pro`: **53.3** (2026-12-24) · `bench/osworld-verified`: **8.8** (2025-01-26)
+- **Qwen2.5 VL 72B Instruct** (`alibaba-qwen/qwen2.5-vl-72b-instruct`): `bench/mathvista`: **74.8** (2025-02-01) · `bench/mmmu`: **70.2** (2025-02-01) · `bench/mmlu-pro`: **64.9** (2025-04-01) · `bench/geobench`: **62.0** (2025-03-01) · `bench/screenspot-pro`: **53.3** (2026-12-24) · `bench/osworld-verified`: **8.8** (2025-01-26)

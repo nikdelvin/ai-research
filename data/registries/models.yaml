@@ -426,7 +426,7 @@
   context_window_tokens: 128000
   effective_context_95pct: null
   post_training_tags: [rlvr_grpo, ttc]
-  consumer_hw_runnable_date: "2025-01-25"
+  consumer_hw_runnable_date: null
   primary_source_ids: [src-arxiv-2501-12948, src-hf-card-deepseek-deepseek-r1]
   summary: "MIT-licensed open-weight RLVR/GRPO reasoning breakthrough matching closed frontier reasoning and triggering global API price compression."
 
@@ -457,7 +457,7 @@
   org_id: anthropic
   era_id: epoch-4-rlvr-agents-computer-use
   tier: 1
-  name: "Claude 4 (Sonnet / Opus Family)"
+  name: "Claude Sonnet 4"
   release_date: "2025-05-22"
   parent_model_id: anthropic/claude-3.5-sonnet-2024-06
   modality_class: computer_use_agent

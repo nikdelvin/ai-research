@@ -19,7 +19,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `other-academic/robot-parkour` | Robot Parkour | T2 | `2023-09-12` | `robotics_vla` | `dense` | `L0_closed_api` | `Proprietary` | 0.0005B | — | — |
+| `other-academic/robot-parkour` | Robot Parkour | T2 | `2023-09-12` | `robotics_vla` | `rl_policy` | `L0_closed_api` | `Proprietary` | 0.0005B | — | — |
 
 ## Grounded Factual Overview
 

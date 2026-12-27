@@ -18,12 +18,12 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `anthropic/claude-4-sonnet` | Claude 4 (Sonnet / Opus Family) | T1 | `2025-05-22` | `computer_use_agent` | `—` | `L0_closed_api` | `Proprietary` | — | 200k | 142.0 |
+| `anthropic/claude-4-sonnet` | Claude Sonnet 4 | T1 | `2025-05-22` | `computer_use_agent` | `—` | `L0_closed_api` | `Proprietary` | — | 200k | 142.0 |
 
 ## Grounded Factual Overview
 
-- **Claude 4 (Sonnet / Opus Family)** (`anthropic/claude-4-sonnet`): Hybrid extended-thinking coding and computer-use agent architecture driving long-horizon SWE workflows.
+- **Claude Sonnet 4** (`anthropic/claude-4-sonnet`): Hybrid extended-thinking coding and computer-use agent architecture driving long-horizon SWE workflows.
 
 ## Empirical Evaluation Highlights
 
-- **Claude 4 (Sonnet / Opus Family)** (`anthropic/claude-4-sonnet`): `bench/harmbench-strongreject`: **98.4** (2026-11-28) · `bench/math`: **84.4** (2025-05-22) · `bench/mmlu-pro`: **84.3** (2026-04-30) · `bench/ifeval`: **84.0** (2026-11-28) · `bench/wildbench`: **83.8** (2026-12-25) · `bench/gpqa-diamond`: **79.2** (2025-05-26) · `bench/swe-bench-verified`: **76.8** (2025-08-04) · `bench/livebench`: **75.4** (2026-09-27)
+- **Claude Sonnet 4** (`anthropic/claude-4-sonnet`): `bench/harmbench-strongreject`: **98.4** (2026-11-28) · `bench/math`: **84.4** (2025-05-22) · `bench/mmlu-pro`: **84.3** (2026-04-30) · `bench/ifeval`: **84.0** (2026-11-28) · `bench/wildbench`: **83.8** (2026-12-25) · `bench/gpqa-diamond`: **79.2** (2025-05-26) · `bench/swe-bench-verified`: **76.8** (2025-08-04) · `bench/livebench`: **75.4** (2026-09-27)

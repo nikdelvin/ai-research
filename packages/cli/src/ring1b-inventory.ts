@@ -110,6 +110,7 @@ const CATALOG_OR_BENCH_ONLY_TRAINING_SOURCES = new Set([
 const PHASE2_MODEL_CARD_PROVENANCE_IDS = new Set([
   'src-paper-gpt2-radford-2019',
   'src-system-card-gpt-4o-2024',
+  'src-system-card-openai-o1-2024',
   'src-system-card-openai-o3-2025',
   'src-system-card-claude-4-2025',
   'src-lab-blog-apple-afm-on-device',

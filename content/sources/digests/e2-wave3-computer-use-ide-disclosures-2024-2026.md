@@ -20,11 +20,10 @@
 
 ## Linked Ring 1B Canonical Observations
 
-- **Total Linked Rows**: `7` (usage_evidence: `4`, policy_social_events: `0`, open_corpus_mixes: `0`, field_token_stock: `2`, sociology_indicators: `0`, synthesis_findings: `1`)
+- **Total Linked Rows**: `6` (usage_evidence: `3`, policy_social_events: `0`, open_corpus_mixes: `0`, field_token_stock: `2`, sociology_indicators: `0`, synthesis_findings: `1`)
 
 ### Training Usage Evidence (`usage_evidence`)
 
-- `ue-e2-openai-o1-o3-rlvr` (`E2_DISCLOSED_QUALITATIVE`, `openai` -> `src/rlvr-formal-rollouts`): OpenAI disclosed large-scale reinforcement learning over hidden chain-of-thought reasoning trajectories for o1/o3 (exact rollout volumes proprietary).
 - `ue-e2-openai-skydive-wave3` (`E2_DISCLOSED_QUALITATIVE`, `openai` -> `src/wave3-desktop-computer-use`): OpenAI disclosed GUI perception, cursor/keyboard action trajectories, and sandboxed computer-use RL training powering Operator and Skydive agents.
 - `ue-e2-anthropic-claude-computer-use` (`E2_DISCLOSED_QUALITATIVE`, `anthropic` -> `src/wave3-desktop-computer-use`): Anthropic formally disclosed training Claude 3.5 Sonnet (Oct 2024 update) on software GUI screenshots and pixel-coordinate cursor/keyboard actions.
 - `ue-e2-cursor-ide-coding-traces` (`E2_DISCLOSED_QUALITATIVE`, `cursor` -> `src/wave3-ide-coding-traces`): Anysphere (Cursor) disclosed using opt-in (non-Privacy-Mode) real-time edit diffs and accept/reject coding traces to train Tab autocomplete and agentic coding models.

@@ -16297,3 +16297,13 @@
   entity_type: org
   provider_id: epoch-chipsales
   external_id: Cambricon
+
+# Phase 4 Convergence Wave 1: Model-Version Disambiguation Overrides
+- canonical_id: alibaba-qwen/qwen2.5-vl-72b-instruct
+  entity_type: model
+  provider_id: epoch-benchmarks
+  external_id: Qwen2.5-VL-72B-Instruct
+- canonical_id: deepseek/deepseek-r1-may-2025
+  entity_type: model
+  provider_id: arc-prize
+  external_id: deepseek_r1_0528-openrouter

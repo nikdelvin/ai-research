@@ -786,7 +786,15 @@ export const createMetrAdapter = (options: MetrAdapterOptions = {}): SyncAdapter
           ci_high: -1.6,
           published_at: '2025-07-10',
           source_id: srcRctEarlyId,
-          caveats: `Sign convention: + = speedup, - = slowdown. Primary regression (Becker et al., 2025; n=${rctCheck.taskCount} tasks across ${rctCheck.uniqueDevCount} experienced OSS maintainers on mature >1M LOC repos, primarily Cursor Pro w/ Claude 3.5/3.7 Sonnet, Feb-Jun 2025): AI increased task completion time by +18.8% (clustered-by-dev 95% CI: [+1.6%, +39.0%]), i.e., -18.8% slowdown, while developers pre-forecasted +24% speedup (CSV raw mean forecast: ${rctCheck.meanForecastSpeedupPct ?? 'n/a'}%) and post-believed +20% speedup (38.8pp reality-vs-perception gap).`
+          caveats: `Sign convention: + = speedup, - = slowdown. Primary regression (Becker et al., 2025; n=${rctCheck.taskCount} tasks across ${rctCheck.uniqueDevCount} experienced OSS maintainers on mature >1M LOC repos, primarily Cursor Pro w/ Claude 3.5/3.7 Sonnet, Feb-Jun 2025): AI increased task completion time by +18.8% (clustered-by-dev 95% CI: [+1.6%, +39.0%]), i.e., -18.8% slowdown, while developers pre-forecasted +24% speedup (CSV raw mean forecast: ${rctCheck.meanForecastSpeedupPct ?? 'n/a'}%) and post-believed +20% speedup (38.8pp reality-vs-perception gap).`,
+          study_design: 'rct_field_experiment',
+          domain_pillar: 'developer_software',
+          novelty_tier: 'not_applicable',
+          control_baseline: 'human_standard_tools',
+          outcome_metric: 'task completion time speedup (% faster vs. AI-disallowed; negative = slowdown)',
+          tool_or_model_evaluated: 'Cursor Pro (primarily Claude 3.5/3.7 Sonnet)',
+          physical_or_clinical_verified: 'not_applicable',
+          evidence_tier: 'E1_DISCLOSED_EXACT'
         },
         {
           study_id: sanitizeSlug(`${idPrefix}study-metr-late-2025-oss-dev-rct-returning`, 118),
@@ -801,7 +809,15 @@ export const createMetrAdapter = (options: MetrAdapterOptions = {}): SyncAdapter
           published_at: '2026-02-24',
           source_id: srcRctFeb26Id,
           caveats:
-            'Sign convention: + = speedup, - = slowdown. Raw completion-time change: -18% (95% CI: [-38%, +9%], crosses zero) among n=10 returning original maintainers (Aug 2025-early 2026). METR retired this RCT design citing severe selection bias (30-50% of participants withheld tasks they refused to do without AI, pay cut $150->$50/hr, and multi-agent concurrent timing noise).'
+            'Sign convention: + = speedup, - = slowdown. Raw completion-time change: -18% (95% CI: [-38%, +9%], crosses zero) among n=10 returning original maintainers (Aug 2025-early 2026). METR retired this RCT design citing severe selection bias (30-50% of participants withheld tasks they refused to do without AI, pay cut $150->$50/hr, and multi-agent concurrent timing noise).',
+          study_design: 'rct_field_experiment',
+          domain_pillar: 'developer_software',
+          novelty_tier: 'not_applicable',
+          control_baseline: 'human_standard_tools',
+          outcome_metric: 'task completion time speedup (% faster vs. AI-disallowed; returning maintainers cohort)',
+          tool_or_model_evaluated: 'Late-2025 AI coding tools & multi-agent workflows (Cursor / Claude / GPT)',
+          physical_or_clinical_verified: 'not_applicable',
+          evidence_tier: 'E1_DISCLOSED_EXACT'
         },
         {
           study_id: sanitizeSlug(`${idPrefix}study-metr-late-2025-oss-dev-rct-new`, 118),
@@ -816,7 +832,15 @@ export const createMetrAdapter = (options: MetrAdapterOptions = {}): SyncAdapter
           published_at: '2026-02-24',
           source_id: srcRctFeb26Id,
           caveats:
-            'Sign convention: + = speedup, - = slowdown. Raw completion-time change: -4% (95% CI: [-15%, +9%], crosses zero) among n=47 newly recruited developers across 143 repositories (Aug 2025-early 2026). Severely affected by non-random task withholding (30-50%) and participant opt-out from AI-disallowed arms.'
+            'Sign convention: + = speedup, - = slowdown. Raw completion-time change: -4% (95% CI: [-15%, +9%], crosses zero) among n=47 newly recruited developers across 143 repositories (Aug 2025-early 2026). Severely affected by non-random task withholding (30-50%) and participant opt-out from AI-disallowed arms.',
+          study_design: 'rct_field_experiment',
+          domain_pillar: 'developer_software',
+          novelty_tier: 'not_applicable',
+          control_baseline: 'human_standard_tools',
+          outcome_metric: 'task completion time speedup (% faster vs. AI-disallowed; newly recruited cohort)',
+          tool_or_model_evaluated: 'Late-2025 AI coding tools & multi-agent workflows (Cursor / Claude / GPT)',
+          physical_or_clinical_verified: 'not_applicable',
+          evidence_tier: 'E1_DISCLOSED_EXACT'
         },
         {
           study_id: sanitizeSlug(`${idPrefix}study-metr-nov-2026-fixed-research-task-pilot`, 118),
@@ -831,7 +855,16 @@ export const createMetrAdapter = (options: MetrAdapterOptions = {}): SyncAdapter
           published_at: '2026-11-30',
           source_id: srcRctNov26Id,
           caveats:
-            'Sign convention: + = speedup, - = slowdown. Head-to-head model-generation RCT pilot (not AI vs. no-AI): n=14 analyzed developers (17 randomized, 7 per arm) given 8h active time to optimize a RE-Bench fine-tuning script. Hybrid human + Claude Fable 5 reached Claude Opus 4.6 8h performance in 4.4h (1.8x speedup = +80%, 95% CI: 0.98x-3.7x / [-2%, +270%]) and cut final script runtime ~50%.'
+            'Sign convention: + = speedup, - = slowdown. Head-to-head model-generation RCT pilot (not AI vs. no-AI): n=14 analyzed developers (17 randomized, 7 per arm) given 8h active time to optimize a RE-Bench fine-tuning script. Hybrid human + Claude Fable 5 reached Claude Opus 4.6 8h performance in 4.4h (1.8x speedup = +80%, 95% CI: 0.98x-3.7x / [-2%, +270%]) and cut final script runtime ~50%.',
+          study_design: 'rct_lab_controlled',
+          domain_pillar: 'developer_software',
+          novelty_tier: 'not_applicable',
+          control_baseline: 'prior_model_generation',
+          outcome_metric:
+            'time-to-equivalent-score speedup (% faster vs. Claude Opus 4.6 control arm on RE-Bench script)',
+          tool_or_model_evaluated: 'Claude Fable 5 vs. Claude Opus 4.6 (head-to-head)',
+          physical_or_clinical_verified: 'not_applicable',
+          evidence_tier: 'E1_DISCLOSED_EXACT'
         }
       ]
 

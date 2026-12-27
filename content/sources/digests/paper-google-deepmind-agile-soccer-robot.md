@@ -18,7 +18,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `google-deepmind/agile-soccer-robot` | Agile Soccer Robot | T2 | `2023-04-26` | `robotics_vla` | `—` | `L0_closed_api` | `Proprietary` | — | — | — |
+| `google-deepmind/agile-soccer-robot` | Agile Soccer Robot | T2 | `2023-04-26` | `robotics_vla` | `rl_policy` | `L0_closed_api` | `Proprietary` | — | — | — |
 
 ## Grounded Factual Overview
 

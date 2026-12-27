@@ -1300,6 +1300,25 @@ describe('@ai-research/schema governance and policy invariants', () => {
     expect(validNoCik.success).toBe(true)
     expect(validChipmaker.success).toBe(true)
     expect(badCik.success).toBe(false)
+
+    const validPre1800 = OrganizationSchema.safeParse({
+      id: 'harvard-university',
+      name: 'Harvard University',
+      org_type: 'academic',
+      country_iso2: 'US',
+      sec_cik: null,
+      founded_year: 1636,
+      official_urls: ['https://www.harvard.edu']
+    })
+    const badFoundedYear = OrganizationSchema.safeParse({
+      id: 'bad-year',
+      name: 'Invalid Year Org',
+      org_type: 'academic',
+      country_iso2: 'US',
+      founded_year: 999
+    })
+    expect(validPre1800.success).toBe(true)
+    expect(badFoundedYear.success).toBe(false)
   })
 
   test('PolicySocialEventSchema supports additive geopolitical fields with backward-compatible defaults', () => {

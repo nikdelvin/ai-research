@@ -72,7 +72,8 @@ describe('epoch-benchmarks classification and end-to-end ingestion', () => {
         'benchmark,in_eci,source_file,score_column,scale,random_baseline,score_ceiling,release_date',
         'GPQA diamond,True,gpqa_diamond.csv,Best score (across scorers),1.0,0.25,1.0,2023-11-20',
         'MMLU,True,mmlu_external.csv,EM,1.0,0.25,1.0,2020-09-07',
-        'Terminal Bench,True,terminalbench_external.csv,Accuracy mean,1.0,0.0,1.0,2025-05-19'
+        'Terminal Bench,True,terminalbench_external.csv,Accuracy mean,1.0,0.0,1.0,2025-05-19',
+        'OSWorld,True,os_world_external.csv,Score,1.0,0.0,1.0,2024-04-11'
       ].join('\n'),
       'epoch_capabilities_index/eci_scores.csv': [
         'Model,Display name,eci,eci_ci_low,eci_ci_high,date,Organization,Country (of organization),Model accessibility,Accessibility group,model_versions',
@@ -103,7 +104,8 @@ describe('epoch-benchmarks classification and end-to-end ingestion', () => {
         'model_id,benchmark_id,performance,benchmark,benchmark_release_date,model,model_version,Model,date,source',
         'm1,b1,0.91,GPQA diamond,2023-11-20,GPT-6.1 Terra,gpt-6.1-terra_max,GPT-6.1 Terra,2026-10-26,',
         'm2,b2,0.92,MMLU,2020-09-07,Fixture Frontier X,fixture-frontier-x_max,Fixture Frontier X,2026-12-20,Anthropic Technical Report',
-        'm1,b3,0.84,Terminal Bench,2025-05-19,GPT-6.1 Terra,gpt-6.1-terra_max,GPT-6.1 Terra,2026-10-26,https://www.tbench.ai/leaderboard/terminal-bench/2.0'
+        'm1,b3,0.84,Terminal Bench,2025-05-19,GPT-6.1 Terra,gpt-6.1-terra_max,GPT-6.1 Terra,2026-10-26,https://www.tbench.ai/leaderboard/terminal-bench/2.0',
+        'm237,b41,0.05,OSWorld,2024-04-11,Qwen2.5-72B,Qwen2.5-VL-72B-Instruct,Qwen2.5-72B,2024-09-19,OS World Website'
       ].join('\n')
     })
 
@@ -128,8 +130,8 @@ describe('epoch-benchmarks classification and end-to-end ingestion', () => {
       // GPT-6.1 Terra linked to Tier-1 openai/gpt-6.1-skydive; Fixture Frontier X auto-minted
       expect(run.staged.manifest.tables.find((t) => t.table === 'models_tier2')?.added).toBe(1)
       expect(run.staged.manifest.tables.find((t) => t.table === 'composites')?.added).toBe(2)
-      // 3 GPQA multi-effort rows (deduplicated against processed_data_for_eci) + 1 MMLU + 1 Terminal-Bench = 5 evals
-      expect(run.staged.manifest.tables.find((t) => t.table === 'evals')?.added).toBe(5)
+      // 3 GPQA multi-effort rows (deduplicated against processed_data_for_eci) + 1 MMLU + 1 Terminal-Bench + 1 OSWorld VLM override = 6 evals
+      expect(run.staged.manifest.tables.find((t) => t.table === 'evals')?.added).toBe(6)
 
       const merged = mergeStagedRun(tmp, run.runId, { apply: true })
       expect(merged.ok).toBe(true)
@@ -147,6 +149,9 @@ describe('epoch-benchmarks classification and end-to-end ingestion', () => {
       expect(evalsText).toContain('"reasoning_effort":"max"')
       expect(evalsText).toContain('"source_type":"self_reported"')
       expect(evalsText).toContain('"harness_name":"NexAU-AHE"')
+      expect(evalsText).toContain('"model_id":"alibaba-qwen/qwen2.5-vl-72b-instruct"')
+      expect(evalsText).toContain('"obs_id":"obs-epoch-osworld-verified-v1-qwen2-5-vl-72b-instruct"')
+      expect(evalsText).toContain('"observed_at":"2025-02-01"')
     } finally {
       srv.stop(true)
       rmSync(tmp, { recursive: true, force: true })

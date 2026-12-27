@@ -151,6 +151,7 @@ const STATIC_ARC_ANCHORS: Readonly<Record<string, string>> = {
   'google-deepmind:gemini-4-hydrogen': 'google-deepmind/gemini-4-hydrogen',
   'google-deepmind:gemini-4-neon': 'google-deepmind/gemini-4-neon',
   'deepseek:deepseek-r1': 'deepseek/deepseek-r1',
+  'deepseek:deepseek-r1-0528-openrouter': 'deepseek/deepseek-r1-may-2025',
   'deepseek:deepseek-v3.2': 'deepseek/deepseek-v3.2',
   'deepseek:deepseek-v4-flash-0731': 'deepseek/deepseek-v4-flash-0731',
   'deepseek:deepseek-v4-pro-0813': 'deepseek/deepseek-v4-pro-0813',
@@ -416,7 +417,13 @@ export const reconcileArcModel = (params: {
   if (gpt4oDateMatch?.[1]) probes.push(gpt4oDateMatch[1])
   if (baseSlug.length > 0) probes.push(baseSlug)
 
-  // 1. Static anchor table first
+  // 1. Static anchor table first (check exact rawIdSlug before baseSlug probes)
+  if (rawIdSlug.length > 0) {
+    const exactRawAnchor = STATIC_ARC_ANCHORS[`${org}:${rawIdSlug}`]
+    if (exactRawAnchor && params.canonicalModels.has(exactRawAnchor)) {
+      return exactRawAnchor
+    }
+  }
   for (const slug of probes) {
     const anchor = STATIC_ARC_ANCHORS[`${org}:${slug}`]
     if (anchor && params.canonicalModels.has(anchor)) {
@@ -620,8 +627,12 @@ export const createArcPrizeAdapter = (options: ArcPrizeAdapterOptions = {}): Syn
             source_id: sourceId
           })
 
-          // Emit unambiguous base-name alias (skip generic GPT-4o to preserve dated checkpoint accuracy)
-          if (config.baseName.length > 0 && config.baseName.toLowerCase() !== 'gpt-4o') {
+          // Emit unambiguous base-name alias (skip generic GPT-4o & dated DeepSeek R1 variants)
+          if (
+            config.baseName.length > 0 &&
+            config.baseName.toLowerCase() !== 'gpt-4o' &&
+            !(config.baseName.toLowerCase() === 'deepseek r1' && canonicalModelId !== 'deepseek/deepseek-r1')
+          ) {
             const aliasKey = `model::arc-prize::${config.baseName}`
             if (!seenAliasKeys.has(aliasKey)) {
               seenAliasKeys.add(aliasKey)

@@ -78,6 +78,15 @@ describe('Wave 4B hf-open-llm adapter', () => {
             'GPQA Raw': 0.3658,
             'MUSR Raw': 0.4236,
             'MMLU-PRO Raw': 0.4666
+          },
+          // Unique MATH Level-5 model WITHOUT an EvalEval EEE mirror row (must still ingest!)
+          {
+            fullname: 'allenai/OLMo-7B',
+            Precision: 'bfloat16',
+            Flagged: false,
+            Merged: false,
+            'Submission Date': '2024-06-12',
+            'MATH Lvl 5 Raw': 0.1533
           }
         ],
         v1RowsOverride: [
@@ -114,7 +123,11 @@ describe('Wave 4B hf-open-llm adapter', () => {
       // Verify bfloat16 won over 4bit (and EvalEval EEE hf-open-llm-v2 duplicates like ifeval were deduped)
       const musrObs = added.find((e) => e.benchmark_id === 'bench/musr')
       expect(musrObs?.score).toBe(42.36)
-      const mathL5Obs = added.find((e) => e.benchmark_id === 'bench/math-level-5')
+      // Verify EEE-mirrored MATH Level-5 duplicate (01-ai/yi-1.5-34b) is suppressed while unique model (allenai/olmo-7b) ingests
+      expect(added.some((e) => e.model_id === '01-ai/yi-1.5-34b' && e.benchmark_id === 'bench/math-level-5')).toBe(
+        false
+      )
+      const mathL5Obs = added.find((e) => e.model_id === 'allenai/olmo-7b' && e.benchmark_id === 'bench/math-level-5')
       expect(mathL5Obs?.score).toBe(15.33)
       // Verify v1 TruthfulQA ingested cleanly
       const tqaObs = added.find((e) => e.benchmark_id === 'bench/truthfulqa')

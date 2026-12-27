@@ -39,7 +39,7 @@ export const OrganizationSchema = z.object({
     .regex(/^\d{10}$/)
     .nullable()
     .default(null),
-  founded_year: z.number().int().min(1800).max(2035).nullable().default(null),
+  founded_year: z.number().int().min(1000).max(2035).nullable().default(null),
   official_urls: z.array(UrlSchema).default([])
 })
 

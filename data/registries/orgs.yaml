@@ -924,13 +924,14 @@
   country_iso2: US
   sec_cik: null
   founded_year: 2025
-  official_urls: []
+  official_urls:
+    - "https://www.apollo.com/insights-news/pressreleases/2026/06/apollo-leads-35-billion-capital-solution-for-broadcom-ai-xpv-platform-in-partnership-with-blackstone-and-leading-global-banks-3308896"
 
 - id: cipher-mining
   name: "Cipher Mining Inc."
   org_type: hyperscaler
   country_iso2: US
-  sec_cik: null
+  sec_cik: "0001819989"
   founded_year: 2021
   official_urls:
     - "https://www.ciphermining.com"
@@ -1928,7 +1929,7 @@
   org_type: academic
   country_iso2: US
   sec_cik: null
-  founded_year: null
+  founded_year: 1746
   official_urls:
     - "https://www.princeton.edu"
 
@@ -2099,7 +2100,7 @@
   org_type: sovereign
   country_iso2: US
   sec_cik: null
-  founded_year: null
+  founded_year: 1789
   official_urls:
     - "https://www.govinfo.gov"
 
@@ -2117,7 +2118,7 @@
   org_type: sovereign
   country_iso2: US
   sec_cik: null
-  founded_year: null
+  founded_year: 1789
   official_urls:
     - "https://www.state.gov"
 
@@ -2224,7 +2225,7 @@
   name: "Palantir Technologies Inc."
   org_type: hyperscaler
   country_iso2: US
-  sec_cik: null
+  sec_cik: "0001321655"
   founded_year: 2003
   official_urls:
     - "https://investors.palantir.com"
@@ -2234,7 +2235,7 @@
   org_type: academic
   country_iso2: US
   sec_cik: null
-  founded_year: null
+  founded_year: 1636
   official_urls:
     - "https://www.harvard.edu"
 
@@ -2327,3 +2328,212 @@
   founded_year: 1930
   official_urls:
     - "https://www.bis.org"
+
+# Phase 4 Convergence Wave 1: Evaluator, Regulator, Grid & Industry Institutions
+- id: cloudflare
+  name: "Cloudflare, Inc."
+  org_type: data_provider
+  country_iso2: US
+  sec_cik: "0001477333"
+  founded_year: 2009
+  official_urls:
+    - "https://www.cloudflare.com"
+    - "https://radar.cloudflare.com"
+
+- id: us-doj
+  name: "U.S. Department of Justice"
+  org_type: sovereign
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1870
+  official_urls:
+    - "https://www.justice.gov"
+
+- id: prc-mofcom
+  name: "Ministry of Commerce of the People's Republic of China (MOFCOM)"
+  org_type: sovereign
+  country_iso2: CN
+  sec_cik: null
+  founded_year: 2003
+  official_urls:
+    - "https://english.mofcom.gov.cn"
+
+- id: pjm-interconnection
+  name: "PJM Interconnection L.L.C."
+  org_type: industrial_supplier
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1927
+  official_urls:
+    - "https://www.pjm.com"
+
+- id: ireland-cru
+  name: "Commission for Regulation of Utilities (CRU, Ireland)"
+  org_type: sovereign
+  country_iso2: IE
+  sec_cik: null
+  founded_year: 1999
+  official_urls:
+    - "https://www.cru.ie"
+
+- id: city-of-amsterdam
+  name: "Municipality of Amsterdam"
+  org_type: sovereign
+  country_iso2: NL
+  sec_cik: null
+  founded_year: 1300
+  official_urls:
+    - "https://www.amsterdam.nl"
+
+- id: netherlands-gov
+  name: "Government of the Netherlands"
+  org_type: sovereign
+  country_iso2: NL
+  sec_cik: null
+  founded_year: 1815
+  official_urls:
+    - "https://www.government.nl"
+
+- id: city-of-tucson
+  name: "City of Tucson, Arizona"
+  org_type: sovereign
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1775
+  official_urls:
+    - "https://www.tucsonaz.gov"
+
+- id: uiuc
+  name: "University of Illinois Urbana-Champaign (UIUC)"
+  org_type: academic
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1867
+  official_urls:
+    - "https://illinois.edu"
+
+- id: rutgers-university
+  name: "Rutgers, The State University of New Jersey"
+  org_type: academic
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1766
+  official_urls:
+    - "https://www.rutgers.edu"
+
+- id: columbia-university
+  name: "Columbia University"
+  org_type: academic
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1754
+  official_urls:
+    - "https://www.columbia.edu"
+
+- id: penn-state
+  name: "The Pennsylvania State University"
+  org_type: academic
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1855
+  official_urls:
+    - "https://www.psu.edu"
+
+- id: chinese-academy-of-sciences
+  name: "Chinese Academy of Sciences (CAS)"
+  org_type: academic
+  country_iso2: CN
+  sec_cik: null
+  founded_year: 1949
+  official_urls:
+    - "https://english.cas.cn"
+
+- id: coalition-cyber
+  name: "Coalition, Inc."
+  org_type: data_provider
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2017
+  official_urls:
+    - "https://www.coalitioninc.com"
+
+- id: marsh
+  name: "Marsh LLC (Marsh McLennan)"
+  org_type: capital_investor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1871
+  official_urls:
+    - "https://www.marsh.com"
+
+- id: munich-re
+  name: "Munich Re (Münchener Rückversicherungs-Gesellschaft AG)"
+  org_type: capital_investor
+  country_iso2: DE
+  sec_cik: null
+  founded_year: 1880
+  official_urls:
+    - "https://www.munichre.com"
+
+- id: arcadia-impact
+  name: "Arcadia Impact"
+  org_type: eval_org
+  country_iso2: GB
+  sec_cik: null
+  founded_year: 2023
+  official_urls:
+    - "https://www.arcadiaimpact.org"
+
+- id: bcg
+  name: "Boston Consulting Group (BCG)"
+  org_type: data_provider
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1963
+  official_urls:
+    - "https://www.bcg.com"
+
+- id: insilico-medicine
+  name: "Insilico Medicine"
+  org_type: industrial_supplier
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2014
+  official_urls:
+    - "https://insilico.com"
+
+- id: ucl
+  name: "University College London (UCL)"
+  org_type: academic
+  country_iso2: GB
+  sec_cik: null
+  founded_year: 1826
+  official_urls:
+    - "https://www.ucl.ac.uk"
+
+- id: american-federation-of-musicians
+  name: "American Federation of Musicians (AFM)"
+  org_type: open_collective
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1896
+  official_urls:
+    - "https://www.afm.org"
+
+- id: universal-music-group
+  name: "Universal Music Group N.V. (UMG)"
+  org_type: data_provider
+  country_iso2: NL
+  sec_cik: null
+  founded_year: 1934
+  official_urls:
+    - "https://www.universalmusic.com"
+
+- id: warner-music-group
+  name: "Warner Music Group Corp. (WMG)"
+  org_type: data_provider
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1958
+  official_urls:
+    - "https://www.wmg.com"

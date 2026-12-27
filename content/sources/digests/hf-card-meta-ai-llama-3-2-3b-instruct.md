@@ -26,4 +26,4 @@
 
 ## Empirical Evaluation Highlights
 
-- **Llama 3.2 3B Instruct** (`meta-ai/llama-3.2-3b-instruct`): `bench/ifeval`: **73.9** (2026-03-19) · `bench/bbh`: **46.1** (2026-03-19) · `bench/musr`: **35.3** (2024-09-27) · `bench/mmlu-pro`: **31.9** (2026-03-19) · `bench/gpqa-main`: **27.9** (2024-09-27) · `bench/math`: **17.7** (2026-03-19) · `bench/math-level-5`: **17.7** (2024-09-27)
+- **Llama 3.2 3B Instruct** (`meta-ai/llama-3.2-3b-instruct`): `bench/ifeval`: **73.9** (2026-03-19) · `bench/bbh`: **46.1** (2026-03-19) · `bench/musr`: **35.3** (2024-09-27) · `bench/mmlu-pro`: **31.9** (2026-03-19) · `bench/gpqa-main`: **27.9** (2024-09-27) · `bench/math`: **17.7** (2026-03-19)

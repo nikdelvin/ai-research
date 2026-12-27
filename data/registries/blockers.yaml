@@ -8,6 +8,16 @@
     - field/social-sciences
     - field/arts-humanities
     - field/software-engineering
+  source_ids:
+    - src-arxiv-2211-04325
+    - src-common-crawl-statistics-2026
+    - src-dpi-consent-in-crisis-2024
+    - src-dpi-data-summaries-2026
+    - src-cloudflare-radar-yir-2026
+    - src-imperva-bad-bot-reports-2019-2026
+    - src-stack-exchange-qa-collapse-2026
+    - src-arxiv-2305-17493
+    - src-arxiv-2404-01413
   tracking_indicators:
     - "Epoch effective public human text stock"
     - "Data Provenance Initiative robots.txt block rate"
@@ -115,6 +125,12 @@
     - field/computer-science
     - field/general-multidisciplinary
     - field/computer-use-workflows
+  source_ids:
+    - src-arxiv-1706-03762
+    - src-arxiv-2001-08361
+    - src-arxiv-2203-15556
+    - src-epoch-notable-ai-models-2026-12-24
+    - src-arc-prize-v2-2026-12-21
   tracking_indicators:
     - "Tokens required for human-parity domain acquisition vs. biological baseline"
     - "Longitudinal continual-learning retention without weight replay collapse"

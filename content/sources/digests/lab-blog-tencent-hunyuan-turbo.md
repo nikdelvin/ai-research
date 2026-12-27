@@ -22,4 +22,4 @@
 
 ## Grounded Factual Overview
 
-- **Hunyuan Turbo** (`tencent/hunyuan-turbo`): Hunyuan Turbo is a proprietary language model released by Tencent on 2024-09-05 featuring 250K-token context; documented in 腾讯版“GPT-4o”来了！混元Turbo首发并上线，效率翻倍价格砍半.
+- **Hunyuan Turbo** (`tencent/hunyuan-turbo`): Hunyuan Turbo is a proprietary Mixture-of-Experts (MoE) large language model released by Tencent on 2024-09-05 featuring a 250K-token context window, targeting doubled inference efficiency and halved API pricing over Hunyuan Pro.

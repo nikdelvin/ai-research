@@ -419,14 +419,19 @@ export const createEpochBenchmarksAdapter = (urls: EpochBenchmarksUrls = {}): Sy
       }
 
       // Track existing canonical models so we NEVER overwrite richer P2.02 metadata
-      const existingCanonicalModelIds = new Set<string>([
-        ...loadCanonicalTable(ctx.rootDir, 'models')
-          .map((r) => r.id)
-          .filter((id): id is string => typeof id === 'string'),
+      const modelReleaseById = new Map<string, string>()
+      const existingCanonicalModelIds = new Set<string>()
+      for (const r of [
+        ...loadCanonicalTable(ctx.rootDir, 'models'),
         ...loadCanonicalTable(ctx.rootDir, 'models_tier2')
-          .map((r) => r.id)
-          .filter((id): id is string => typeof id === 'string')
-      ])
+      ]) {
+        if (typeof r.id === 'string') {
+          existingCanonicalModelIds.add(r.id)
+          if (typeof r.release_date === 'string' && ISO_DATE_RE.test(r.release_date)) {
+            modelReleaseById.set(r.id, r.release_date)
+          }
+        }
+      }
 
       const newlyMintedModels: ModelRelease[] = []
       const newAliases: EntityAlias[] = []
@@ -725,7 +730,10 @@ export const createEpochBenchmarksAdapter = (urls: EpochBenchmarksUrls = {}): Sy
 
         const modelName = (row.Model ?? row.model ?? '').trim()
         const fallbackDate = (row.date ?? rawRow?.['Release date'] ?? '').trim()
-        const canonicalModelId = resolveOrAutoMintModel(modelName, rawRow?.Organization ?? '', fallbackDate, '')
+        const mvOverrideHit = mv.length > 0 ? ctx.aliases.lookup('model', 'epoch-benchmarks', mv) : null
+        const canonicalModelId = mvOverrideHit?.resolved
+          ? mvOverrideHit.canonicalId
+          : resolveOrAutoMintModel(modelName, rawRow?.Organization ?? '', fallbackDate, '')
         if (!canonicalModelId) {
           ctx.prisma.recordScreened(1)
           ctx.prisma.recordExcluded('unresolved_entity', 1)
@@ -757,7 +765,10 @@ export const createEpochBenchmarksAdapter = (urls: EpochBenchmarksUrls = {}): Sy
         const scorePct = round2(Math.min(100, Math.max(0, perf * 100)))
         const { ciLow, ciHigh } = computeCiBounds(scorePct, rawRow)
         const benchIntro = benchIntroById.get(mapping.id) ?? null
-        const observedAt = extractObservedDate(rawRow, fallbackDate || capturedDate, benchIntro, capturedDate)
+        const rawObservedAt = extractObservedDate(rawRow, fallbackDate || capturedDate, benchIntro, capturedDate)
+        const overrideReleaseDate = mvOverrideHit?.resolved ? modelReleaseById.get(canonicalModelId) : undefined
+        const observedAt =
+          overrideReleaseDate && rawObservedAt < overrideReleaseDate ? overrideReleaseDate : rawObservedAt
         const costPerTask =
           parseNonNegativeNumber(rawRow?.['Cost per task']) ?? parseNonNegativeNumber(rawRow?.['Cost per run'])
         const tokensPerTaskRaw = parseNonNegativeNumber(rawRow?.['Tokens per task'])

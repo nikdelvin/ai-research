@@ -26,7 +26,7 @@
 
 ## Empirical Evaluation Highlights
 
-- **EXAONE 3.5 32B** (`lg-ai-research/exaone-3.5-32b`): `bench/ifeval`: **83.9** (2026-03-19) · `bench/mmlu-pro`: **58.9** (2026-08-13) · `bench/bbh`: **57.6** (2026-03-19) · `bench/math`: **51.3** (2026-03-19) · `bench/math-level-5`: **51.3** (2025-01-13) · `bench/musr`: **38.1** (2025-01-13) · `bench/gpqa-main`: **28.8** (2025-01-13)
+- **EXAONE 3.5 32B** (`lg-ai-research/exaone-3.5-32b`): `bench/ifeval`: **83.9** (2026-03-19) · `bench/mmlu-pro`: **58.9** (2026-08-13) · `bench/bbh`: **57.6** (2026-03-19) · `bench/math`: **51.3** (2026-03-19) · `bench/musr`: **38.1** (2025-01-13) · `bench/gpqa-main`: **28.8** (2025-01-13)
 
 ## Training Compute & Token Budgets
 
