@@ -646,6 +646,99 @@ describe('@ai-research/schema governance and policy invariants', () => {
     expect(validVla.success).toBe(true)
     expect(validOcc.success).toBe(true)
     expect(invertedOcc.success).toBe(false)
+
+    const preP507Occ = OccupationAutomationExposureSchema.safeParse({
+      occ_id: 'us-53-7065',
+      soc_or_isco_code: '53-7065',
+      title: 'Stockers and Order Fillers',
+      sector_group: 'warehousing_logistics',
+      country_iso2: 'US',
+      employment_thousands: 2830,
+      median_annual_wage_usd: 38000,
+      cognitive_automation_exposure_0_1: 0.18,
+      physical_repetitive_exposure_0_1: 0.62,
+      moravec_dexterity_barrier_1_5: 3,
+      notes: 'Pre-P5.07 empirical baseline with null replacement S-curve rates.',
+      source_id: 'src-onet-31-1-db',
+      secondary_source_ids: ['src-oews-may-2025-nat', 'src-eloundou-gpts-2024']
+    })
+    const partialNullOcc = OccupationAutomationExposureSchema.safeParse({
+      occ_id: 'us-partial-null',
+      soc_or_isco_code: '53-7065',
+      title: 'Partial Null Replacement Rates',
+      sector_group: 'warehousing_logistics',
+      country_iso2: 'US',
+      employment_thousands: 100,
+      cognitive_automation_exposure_0_1: 0.1,
+      physical_repetitive_exposure_0_1: 0.5,
+      moravec_dexterity_barrier_1_5: 3,
+      replacement_rate_2030_low_pct: 5,
+      replacement_rate_2030_mid_pct: null,
+      replacement_rate_2030_high_pct: 20,
+      notes: 'Must reject partial null 2030 bounds.',
+      source_id: 'src-onet-31-1-db'
+    })
+    const orphan2035Occ = OccupationAutomationExposureSchema.safeParse({
+      occ_id: 'us-orphan-2035',
+      soc_or_isco_code: '53-7065',
+      title: 'Orphan 2035 Rate Without 2030 Mid',
+      sector_group: 'warehousing_logistics',
+      country_iso2: 'US',
+      employment_thousands: 100,
+      cognitive_automation_exposure_0_1: 0.1,
+      physical_repetitive_exposure_0_1: 0.5,
+      moravec_dexterity_barrier_1_5: 3,
+      replacement_rate_2035_mid_pct: 25,
+      notes: 'Must reject 2035 rate when 2030 mid is null.',
+      source_id: 'src-onet-31-1-db'
+    })
+    const inverted2035Occ = OccupationAutomationExposureSchema.safeParse({
+      occ_id: 'us-inverted-2035',
+      soc_or_isco_code: '53-7065',
+      title: 'Inverted 2035 Rate',
+      sector_group: 'warehousing_logistics',
+      country_iso2: 'US',
+      employment_thousands: 100,
+      cognitive_automation_exposure_0_1: 0.1,
+      physical_repetitive_exposure_0_1: 0.5,
+      moravec_dexterity_barrier_1_5: 3,
+      replacement_rate_2030_low_pct: 10,
+      replacement_rate_2030_mid_pct: 20,
+      replacement_rate_2030_high_pct: 30,
+      replacement_rate_2035_mid_pct: 15,
+      notes: 'Must reject 2035_mid < 2030_mid.',
+      source_id: 'src-onet-31-1-db'
+    })
+    const inverted2040Occ = OccupationAutomationExposureSchema.safeParse({
+      occ_id: 'us-inverted-2040',
+      soc_or_isco_code: '53-7065',
+      title: 'Inverted 2040 Rate',
+      sector_group: 'warehousing_logistics',
+      country_iso2: 'US',
+      employment_thousands: 100,
+      cognitive_automation_exposure_0_1: 0.1,
+      physical_repetitive_exposure_0_1: 0.5,
+      moravec_dexterity_barrier_1_5: 3,
+      replacement_rate_2030_low_pct: 10,
+      replacement_rate_2030_mid_pct: 20,
+      replacement_rate_2030_high_pct: 30,
+      replacement_rate_2035_mid_pct: 35,
+      replacement_rate_2040_mid_pct: 30,
+      notes: 'Must reject 2040_mid < 2035_mid.',
+      source_id: 'src-onet-31-1-db'
+    })
+    expect(preP507Occ.success).toBe(true)
+    if (preP507Occ.success) {
+      expect(preP507Occ.data.replacement_rate_2030_low_pct).toBeNull()
+      expect(preP507Occ.data.replacement_rate_2030_mid_pct).toBeNull()
+      expect(preP507Occ.data.replacement_rate_2030_high_pct).toBeNull()
+      expect(preP507Occ.data.onet_soc_codes).toEqual([])
+      expect(preP507Occ.data.secondary_source_ids).toEqual(['src-oews-may-2025-nat', 'src-eloundou-gpts-2024'])
+    }
+    expect(partialNullOcc.success).toBe(false)
+    expect(orphan2035Occ.success).toBe(false)
+    expect(inverted2035Occ.success).toBe(false)
+    expect(inverted2040Occ.success).toBe(false)
     if (validPlatform.success) {
       expect(validPlatform.data.source_ids).toEqual([])
       expect(validPlatform.data.verified_shipments_period).toBeNull()

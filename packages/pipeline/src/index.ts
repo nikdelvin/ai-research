@@ -28,6 +28,7 @@ import { metrAdapter } from './adapters/metr.ts'
 import { modelCardsAdapter } from './adapters/model-cards.ts'
 import { modelEnrichmentAdapter } from './adapters/model-enrichment.ts'
 import { modelsDevAdapter } from './adapters/models-dev.ts'
+import { onetOewsAdapter } from './adapters/onet-oews.ts'
 import { openCorporaCardsAdapter } from './adapters/open-corpora-cards.ts'
 import { openAlexAdapter } from './adapters/openalex.ts'
 import { openRouterAdapter } from './adapters/openrouter.ts'
@@ -124,7 +125,7 @@ export interface AdapterListing {
 }
 
 /**
- * Canonical registry of production sync adapters (populated across P2.02 - P5.03).
+ * Canonical registry of production sync adapters (populated across P2.02 - P5.05).
  */
 export const ADAPTER_REGISTRY: readonly SyncAdapter[] = [
   epochModelsAdapter,
@@ -172,7 +173,8 @@ export const ADAPTER_REGISTRY: readonly SyncAdapter[] = [
   roboticsDeploymentsAdapter,
   embodiedVlaAdapter,
   roboticsSpofClaimsAdapter,
-  laborUnemploymentAdapter
+  laborUnemploymentAdapter,
+  onetOewsAdapter
 ]
 
 export const getAdapterById = (id: string): SyncAdapter | undefined => ADAPTER_REGISTRY.find((a) => a.id === id)
@@ -330,6 +332,7 @@ export * from './adapters/metr.ts'
 export * from './adapters/model-cards.ts'
 export * from './adapters/model-enrichment.ts'
 export * from './adapters/models-dev.ts'
+export * from './adapters/onet-oews.ts'
 export * from './adapters/open-corpora-cards.ts'
 export * from './adapters/openalex.ts'
 export * from './adapters/openrouter.ts'

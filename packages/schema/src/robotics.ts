@@ -120,25 +120,77 @@ export const OccupationAutomationExposureSchema = z
     physical_repetitive_exposure_0_1: z.number().min(0).max(1),
     moravec_dexterity_barrier_1_5: Score1To5Schema,
     robot_fte_breakeven_capex_usd: z.number().positive().nullable().default(null),
-    replacement_rate_2030_low_pct: z.number().min(0).max(100),
-    replacement_rate_2030_mid_pct: z.number().min(0).max(100),
-    replacement_rate_2030_high_pct: z.number().min(0).max(100),
+    replacement_rate_2030_low_pct: z.number().min(0).max(100).nullable().default(null),
+    replacement_rate_2030_mid_pct: z.number().min(0).max(100).nullable().default(null),
+    replacement_rate_2030_high_pct: z.number().min(0).max(100).nullable().default(null),
     replacement_rate_2035_mid_pct: z.number().min(0).max(100).nullable().default(null),
     replacement_rate_2040_mid_pct: z.number().min(0).max(100).nullable().default(null),
+    onet_soc_codes: z.array(z.string().min(7)).default([]),
+    onet_version: z.string().min(1).nullable().default(null),
+    oews_period: z.string().min(4).nullable().default(null),
+    median_hourly_wage_usd: z.number().positive().nullable().default(null),
+    annual_wage_p10_usd: z.number().positive().nullable().default(null),
+    annual_wage_p90_usd: z.number().positive().nullable().default(null),
+    onet_dexterity_im_1_5: z.number().min(1).max(5).nullable().default(null),
+    onet_unstructured_env_cx_1_5: z.number().min(1).max(5).nullable().default(null),
+    onet_physical_proximity_cx_1_5: z.number().min(1).max(5).nullable().default(null),
+    onet_routine_motion_cx_1_5: z.number().min(1).max(5).nullable().default(null),
+    onet_physical_handling_im_1_5: z.number().min(1).max(5).nullable().default(null),
+    onet_indoors_controlled_cx_1_5: z.number().min(1).max(5).nullable().default(null),
+    eloundou_gpt4_beta_0_1: z.number().min(0).max(1).nullable().default(null),
+    felten_aioe_score: z.number().finite().nullable().default(null),
     notes: z.string().min(1),
-    source_id: SlugIdSchema
+    source_id: SlugIdSchema,
+    secondary_source_ids: z.array(SlugIdSchema).default([])
   })
   .superRefine((val, ctx) => {
-    if (val.replacement_rate_2030_low_pct > val.replacement_rate_2030_mid_pct) {
+    const rLow = val.replacement_rate_2030_low_pct
+    const rMid = val.replacement_rate_2030_mid_pct
+    const rHigh = val.replacement_rate_2030_high_pct
+    const nonNull2030Count = [rLow, rMid, rHigh].filter((v) => v !== null).length
+    if (nonNull2030Count !== 0 && nonNull2030Count !== 3) {
       ctx.addIssue({
         code: 'custom',
-        message: 'replacement_rate_2030_low_pct must be <= replacement_rate_2030_mid_pct'
+        message: 'replacement_rate_2030_{low,mid,high}_pct must be either all null or all non-null'
+      })
+    } else if (nonNull2030Count === 3 && rLow !== null && rMid !== null && rHigh !== null) {
+      if (rLow > rMid) {
+        ctx.addIssue({
+          code: 'custom',
+          message: 'replacement_rate_2030_low_pct must be <= replacement_rate_2030_mid_pct'
+        })
+      }
+      if (rMid > rHigh) {
+        ctx.addIssue({
+          code: 'custom',
+          message: 'replacement_rate_2030_mid_pct must be <= replacement_rate_2030_high_pct'
+        })
+      }
+    }
+    const r2035 = val.replacement_rate_2035_mid_pct
+    const r2040 = val.replacement_rate_2040_mid_pct
+    if (rMid === null && (r2035 !== null || r2040 !== null)) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'replacement_rate_2035_mid_pct and replacement_rate_2040_mid_pct require non-null 2030 midpoints'
       })
     }
-    if (val.replacement_rate_2030_mid_pct > val.replacement_rate_2030_high_pct) {
+    if (rMid !== null && r2035 !== null && rMid > r2035) {
       ctx.addIssue({
         code: 'custom',
-        message: 'replacement_rate_2030_mid_pct must be <= replacement_rate_2030_high_pct'
+        message: 'replacement_rate_2030_mid_pct must be <= replacement_rate_2035_mid_pct'
+      })
+    }
+    if (r2035 !== null && r2040 !== null && r2035 > r2040) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'replacement_rate_2035_mid_pct must be <= replacement_rate_2040_mid_pct'
+      })
+    }
+    if (rMid !== null && r2040 !== null && rMid > r2040) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'replacement_rate_2030_mid_pct must be <= replacement_rate_2040_mid_pct'
       })
     }
   })
@@ -194,5 +246,6 @@ export type RobotPlatform = z.infer<typeof RobotPlatformSchema>
 export type RoboticsDeploymentSeries = z.infer<typeof RoboticsDeploymentSeriesSchema>
 export type RoboticsDeploymentSeriesInput = z.input<typeof RoboticsDeploymentSeriesSchema>
 export type OccupationAutomationExposure = z.infer<typeof OccupationAutomationExposureSchema>
+export type OccupationAutomationExposureInput = z.input<typeof OccupationAutomationExposureSchema>
 export type EmbodiedAiModel = z.infer<typeof EmbodiedAiModelSchema>
 export type EmbodiedAiModelInput = z.input<typeof EmbodiedAiModelSchema>

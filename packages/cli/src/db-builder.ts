@@ -3509,6 +3509,81 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
       LEFT JOIN rob_agg ra ON ra.country_iso2 = sp.country_iso2 AND ra.period = sp.period
       ORDER BY sp.country_iso2 ASC, sp.period ASC
     `
+  },
+  {
+    name: 'v_occupation_exposure_panel',
+    sql: `
+      CREATE VIEW v_occupation_exposure_panel AS
+      SELECT
+        oe.occ_id,
+        oe.soc_or_isco_code,
+        oe.title,
+        oe.sector_group,
+        oe.country_iso2,
+        oe.employment_thousands,
+        ROUND(SUM(oe.employment_thousands) OVER (PARTITION BY oe.sector_group), 3) AS sector_total_emp_k,
+        ROUND(
+          oe.employment_thousands * 100.0 / NULLIF(SUM(oe.employment_thousands) OVER (PARTITION BY oe.sector_group), 0),
+          2
+        ) AS sector_emp_share_pct,
+        oe.median_annual_wage_usd,
+        oe.median_hourly_wage_usd,
+        oe.annual_wage_p10_usd,
+        oe.annual_wage_p90_usd,
+        ROUND(
+          SUM(CASE WHEN oe.median_annual_wage_usd IS NOT NULL THEN oe.employment_thousands * oe.median_annual_wage_usd ELSE 0 END)
+            OVER (PARTITION BY oe.sector_group) /
+          NULLIF(
+            SUM(CASE WHEN oe.median_annual_wage_usd IS NOT NULL THEN oe.employment_thousands ELSE 0 END)
+              OVER (PARTITION BY oe.sector_group),
+            0
+          ),
+          0
+        ) AS sector_wtd_median_wage_usd,
+        oe.cognitive_automation_exposure_0_1,
+        ROUND(
+          SUM(oe.employment_thousands * oe.cognitive_automation_exposure_0_1) OVER (PARTITION BY oe.sector_group) /
+          NULLIF(SUM(oe.employment_thousands) OVER (PARTITION BY oe.sector_group), 0),
+          4
+        ) AS sector_wtd_cog_exposure,
+        oe.eloundou_gpt4_beta_0_1,
+        oe.felten_aioe_score,
+        oe.physical_repetitive_exposure_0_1,
+        ROUND(
+          SUM(oe.employment_thousands * oe.physical_repetitive_exposure_0_1) OVER (PARTITION BY oe.sector_group) /
+          NULLIF(SUM(oe.employment_thousands) OVER (PARTITION BY oe.sector_group), 0),
+          4
+        ) AS sector_wtd_phys_exposure,
+        oe.moravec_dexterity_barrier_1_5,
+        ROUND(
+          SUM(oe.employment_thousands * oe.moravec_dexterity_barrier_1_5) OVER (PARTITION BY oe.sector_group) /
+          NULLIF(SUM(oe.employment_thousands) OVER (PARTITION BY oe.sector_group), 0),
+          2
+        ) AS sector_wtd_moravec_barrier,
+        oe.onet_dexterity_im_1_5,
+        oe.onet_unstructured_env_cx_1_5,
+        oe.onet_physical_proximity_cx_1_5,
+        oe.onet_routine_motion_cx_1_5,
+        oe.onet_physical_handling_im_1_5,
+        oe.onet_indoors_controlled_cx_1_5,
+        oe.robot_fte_breakeven_capex_usd,
+        oe.replacement_rate_2030_low_pct,
+        oe.replacement_rate_2030_mid_pct,
+        oe.replacement_rate_2030_high_pct,
+        oe.replacement_rate_2035_mid_pct,
+        oe.replacement_rate_2040_mid_pct,
+        oe.onet_soc_codes,
+        oe.onet_version,
+        oe.oews_period,
+        oe.notes,
+        oe.source_id,
+        oe.secondary_source_ids,
+        ps.title AS source_title,
+        ps.canonical_url AS source_url
+      FROM occupation_exposure oe
+      JOIN sources ps ON ps.source_id = oe.source_id
+      ORDER BY oe.sector_group ASC, oe.employment_thousands DESC, oe.occ_id ASC
+    `
   }
 ]
 

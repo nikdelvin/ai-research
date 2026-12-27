@@ -64,7 +64,10 @@ export const DEFAULT_PROVIDER_LIMITS: Readonly<Record<string, ProviderRateLimit>
   'eurostat-labor': { minIntervalMs: 400, maxConcurrent: 2 },
   ilostat: { minIntervalMs: 400, maxConcurrent: 2 },
   'oecd-labor': { minIntervalMs: 500, maxConcurrent: 1 },
-  'world-bank': { minIntervalMs: 300, maxConcurrent: 2 }
+  'world-bank': { minIntervalMs: 300, maxConcurrent: 2 },
+  'onet-oews': { minIntervalMs: 400, maxConcurrent: 1 },
+  'onet-database': { minIntervalMs: 400, maxConcurrent: 1 },
+  'bls-oews': { minIntervalMs: 500, maxConcurrent: 1 }
 }
 
 const createAbortError = (signal: AbortSignal): Error => {

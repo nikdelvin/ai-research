@@ -639,7 +639,7 @@
   endpoint_or_url: "https://www.onetcenter.org/database.html"
   canonical_targets: ["occupation_exposure"]
   refresh_cadence: annual
-  caveats: "Detailed US occupational task routines, manual/finger dexterity, and physical environment scores mapped to BLS SOC codes."
+  caveats: "Detailed US occupational task routines, manual/finger dexterity, and physical environment scores mapped to BLS SOC codes. Live 2026-12-27 quirks: O*NET 31.1 (Dec 2026) db_31_1_csv.zip (16.24 MB) takes ~27-33s (use timeoutMs=120000); ZIP contains abilities_to_work_activities.csv ending in work_activities.csv (use exact basename matching); 'All Other' residuals (51-2099.00, 45-2099.00, 37-2019.00) carry zero ratings; hybrid OEWS codes (51-2090, 51-2028, 31-1120) require explicit O*NET-SOC 2019 crosswalks; BLS OEWS May 2025 oesm25nat.zip requires GET with contact User-Agent (HEAD 403), guards #/* wage sentinels, and excludes NAICS 111/112 farms, H-2A seasonal workers, and self-employed."
 
 - id: ilostat
   name: "ILOSTAT International Labour Organization Database"

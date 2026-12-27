@@ -137,7 +137,13 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(existsSync(dbResult.dbPath)).toBe(true)
       expect(existsSync(dbResult.croissantPath)).toBe(true)
       expect(dbResult.ftsIndexedRows).toBeGreaterThanOrEqual(200)
-      expect(dbResult.viewsWritten.length).toBe(53)
+      expect(dbResult.viewsWritten.length).toBe(54)
+      expect(existsSync(join(tmpDist, 'views', 'v_occupation_exposure_panel.json'))).toBe(true)
+      const occPanelRows = JSON.parse(
+        readFileSync(join(tmpDist, 'views', 'v_occupation_exposure_panel.json'), 'utf-8')
+      ) as { occ_id: string; sector_group: string; employment_thousands: number }[]
+      expect(occPanelRows.length).toBe(64)
+      expect(new Set(occPanelRows.map((r) => r.sector_group)).size).toBe(9)
       expect(existsSync(join(tmpDist, 'views', 'v_comparative_labor_and_robot_density.json'))).toBe(true)
       const compLaborRows = JSON.parse(
         readFileSync(join(tmpDist, 'views', 'v_comparative_labor_and_robot_density.json'), 'utf-8')
@@ -7082,6 +7088,101 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
             e.message.includes('Pass 4aj Ring 2B robotics claim completeness')
         )
       ).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  })
+
+  test('validator Pass 4ak enforces unique SOC, 9-sector coverage, wage monotonicity/2080h parity, O*NET provenance, FK dedupe, and typing lock', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-pass4ak-p505-'))
+    try {
+      cpSync(join(REPO_ROOT, 'data'), join(tmp, 'data'), { recursive: true })
+      const occPath = join(tmp, 'data', 'robotics', 'occupation-exposure.jsonl')
+      const baseOcc = {
+        soc_or_isco_code: '53-7062',
+        title: 'Fixture Mover',
+        sector_group: 'warehousing_logistics',
+        country_iso2: 'US',
+        employment_thousands: 100,
+        median_annual_wage_usd: 41600,
+        median_hourly_wage_usd: 20,
+        annual_wage_p10_usd: 30000,
+        annual_wage_p90_usd: 60000,
+        cognitive_automation_exposure_0_1: 0.1,
+        physical_repetitive_exposure_0_1: 0.65,
+        moravec_dexterity_barrier_1_5: 3,
+        onet_soc_codes: ['53-7062.00'],
+        onet_version: '31.1',
+        oews_period: '2025-05',
+        onet_dexterity_im_1_5: 3.1,
+        onet_unstructured_env_cx_1_5: 2.8,
+        onet_physical_proximity_cx_1_5: 3.0,
+        onet_routine_motion_cx_1_5: 3.9,
+        onet_physical_handling_im_1_5: 4.2,
+        onet_indoors_controlled_cx_1_5: 3.4,
+        notes: 'Pass 4ak negative test fixture.',
+        source_id: 'src-tesla-optimus-20k-week-2026',
+        secondary_source_ids: []
+      }
+      const badRows = [
+        { ...baseOcc, occ_id: 'p4ak-dup-a' },
+        { ...baseOcc, occ_id: 'p4ak-dup-b' },
+        {
+          ...baseOcc,
+          occ_id: 'p4ak-wage-inv',
+          soc_or_isco_code: '53-7065',
+          annual_wage_p10_usd: 50000,
+          median_hourly_wage_usd: 30
+        },
+        {
+          ...baseOcc,
+          occ_id: 'p4ak-missing-onet-fk',
+          soc_or_isco_code: '51-2090',
+          onet_dexterity_im_1_5: null,
+          secondary_source_ids: ['src-tesla-optimus-20k-week-2026']
+        },
+        {
+          ...baseOcc,
+          occ_id: 'p4ak-typing-artifact',
+          soc_or_isco_code: '43-9021',
+          sector_group: 'white_collar_reference',
+          physical_repetitive_exposure_0_1: 0.45
+        }
+      ]
+      writeFileSync(occPath, `${badRows.map((r) => JSON.stringify(r)).join('\n')}\n`, 'utf-8')
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(
+        rep.errors.some(
+          (e) => e.location.includes('p4ak-dup-b') && e.message.includes('Pass 4ak duplicate occupation_exposure')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some((e) => e.location.includes('p4ak-wage-inv') && e.message.includes('Pass 4ak wage quartile'))
+      ).toBe(true)
+      expect(
+        rep.errors.some((e) => e.location.includes('p4ak-wage-inv') && e.message.includes('Pass 4ak wage 2080h parity'))
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.location.includes('p4ak-missing-onet-fk') &&
+            e.message.includes('Pass 4ak O*NET/OEWS provenance completeness') &&
+            e.message.includes('onet_dexterity_im_1_5')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) => e.location.includes('p4ak-missing-onet-fk') && e.message.includes('repeats primary source_id')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.location.includes('p4ak-typing-artifact') && e.message.includes('Pass 4ak keyboard-typing artifact lock')
+        )
+      ).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4ak 9-sector coverage lock'))).toBe(true)
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }

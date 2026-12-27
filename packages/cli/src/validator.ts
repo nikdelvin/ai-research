@@ -5,6 +5,7 @@ import {
   DATASET_MANIFEST,
   type DatasetTableName,
   PERMISSIVE_SNAPSHOT_LICENSES,
+  RepetitiveSectorGroupSchema,
   SecurityDomainSchema
 } from '@ai-research/schema'
 import { type LoadedDataset, loadDataset } from './loader.ts'
@@ -4987,6 +4988,191 @@ export const validateDataset = (rootDir: string): ValidationReport => {
         location: loc,
         message: `Pass 4aj Ring 2B robotics claim completeness violation: missing/invalid ${missing.join(', ')}`
       })
+    }
+  }
+
+  // Pass 4ak: P5.05 occupation_exposure cross-row uniqueness, 9-sector coverage, SOC/wage parity,
+  // O*NET 31.1 provenance completeness, P5.07 S-curve monotonicity, and keyboard-typing artifact lock
+  if (parsed.occupation_exposure.length > 0) {
+    const seenOccKeys = new Map<string, string>()
+    const presentSectors = new Set<string>()
+    const usSocRe = /^\d{2}-\d{4}$/
+
+    for (let i = 0; i < parsed.occupation_exposure.length; i += 1) {
+      const row = parsed.occupation_exposure[i]
+      if (!row) continue
+      const occId = String(row.occ_id ?? i)
+      const loc = `${loaded.occupation_exposure.filePath}#${occId}`
+      const countryIso2 = typeof row.country_iso2 === 'string' ? row.country_iso2 : ''
+      const socCode = typeof row.soc_or_isco_code === 'string' ? row.soc_or_isco_code : ''
+      const sectorGroup = typeof row.sector_group === 'string' ? row.sector_group : ''
+      const primarySourceId = typeof row.source_id === 'string' ? row.source_id : ''
+
+      presentSectors.add(sectorGroup)
+
+      const occKey = `${countryIso2}|${socCode}`
+      const prevOcc = seenOccKeys.get(occKey)
+      if (prevOcc !== undefined) {
+        errors.push({
+          pass: 'policy',
+          table: 'occupation_exposure',
+          location: loc,
+          message: `Pass 4ak duplicate occupation_exposure (country_iso2, soc_or_isco_code) tuple "${occKey}" (already present on "${prevOcc}")`
+        })
+      } else {
+        seenOccKeys.set(occKey, occId)
+      }
+
+      if (countryIso2 === 'US' && !usSocRe.test(socCode)) {
+        errors.push({
+          pass: 'policy',
+          table: 'occupation_exposure',
+          location: loc,
+          message: `Pass 4ak US SOC-2018 grammar violation: "${socCode}" does not match ^\\d{2}-\\d{4}$`
+        })
+      }
+
+      const annualMed = typeof row.median_annual_wage_usd === 'number' ? row.median_annual_wage_usd : null
+      const hourlyMed = typeof row.median_hourly_wage_usd === 'number' ? row.median_hourly_wage_usd : null
+      const p10 = typeof row.annual_wage_p10_usd === 'number' ? row.annual_wage_p10_usd : null
+      const p90 = typeof row.annual_wage_p90_usd === 'number' ? row.annual_wage_p90_usd : null
+
+      if (p10 !== null && annualMed !== null && p10 > annualMed) {
+        errors.push({
+          pass: 'policy',
+          table: 'occupation_exposure',
+          location: loc,
+          message: `Pass 4ak wage quartile inversion: annual_wage_p10_usd (${p10}) > median_annual_wage_usd (${annualMed})`
+        })
+      }
+      if (annualMed !== null && p90 !== null && annualMed > p90) {
+        errors.push({
+          pass: 'policy',
+          table: 'occupation_exposure',
+          location: loc,
+          message: `Pass 4ak wage quartile inversion: median_annual_wage_usd (${annualMed}) > annual_wage_p90_usd (${p90})`
+        })
+      }
+      if (p10 !== null && p90 !== null && p10 > p90) {
+        errors.push({
+          pass: 'policy',
+          table: 'occupation_exposure',
+          location: loc,
+          message: `Pass 4ak wage quartile inversion: annual_wage_p10_usd (${p10}) > annual_wage_p90_usd (${p90})`
+        })
+      }
+      if (annualMed !== null && hourlyMed !== null && annualMed > 0) {
+        const relDiff = Math.abs(annualMed - hourlyMed * 2080) / annualMed
+        if (relDiff > 0.05) {
+          errors.push({
+            pass: 'policy',
+            table: 'occupation_exposure',
+            location: loc,
+            message: `Pass 4ak wage 2080h parity violation: |${annualMed} - ${hourlyMed}*2080| / ${annualMed} = ${(relDiff * 100).toFixed(2)}% (> 5%)`
+          })
+        }
+      }
+
+      const secondarySources = Array.isArray(row.secondary_source_ids)
+        ? row.secondary_source_ids.filter((s): s is string => typeof s === 'string')
+        : []
+      if (new Set(secondarySources).size !== secondarySources.length) {
+        errors.push({
+          pass: 'policy',
+          table: 'occupation_exposure',
+          location: loc,
+          message: 'Pass 4ak duplicate FK guard: secondary_source_ids contains duplicate entries'
+        })
+      }
+      if (secondarySources.includes(primarySourceId)) {
+        errors.push({
+          pass: 'policy',
+          table: 'occupation_exposure',
+          location: loc,
+          message: `Pass 4ak duplicate FK guard: secondary_source_ids repeats primary source_id "${primarySourceId}"`
+        })
+      }
+
+      if (countryIso2 === 'US') {
+        const onetCodes = Array.isArray(row.onet_soc_codes)
+          ? row.onet_soc_codes.filter((s): s is string => typeof s === 'string' && s.trim().length > 0)
+          : []
+        const onetVersion = typeof row.onet_version === 'string' && row.onet_version.trim().length > 0
+        const oewsPeriod = typeof row.oews_period === 'string' && row.oews_period.trim().length > 0
+        const missingProv: string[] = []
+        if (onetCodes.length < 1) missingProv.push('onet_soc_codes')
+        if (!onetVersion) missingProv.push('onet_version')
+        if (!oewsPeriod) missingProv.push('oews_period')
+        for (const field of [
+          'onet_dexterity_im_1_5',
+          'onet_unstructured_env_cx_1_5',
+          'onet_physical_proximity_cx_1_5',
+          'onet_routine_motion_cx_1_5',
+          'onet_physical_handling_im_1_5',
+          'onet_indoors_controlled_cx_1_5'
+        ] as const) {
+          if (typeof row[field] !== 'number') missingProv.push(field)
+        }
+        if (missingProv.length > 0) {
+          errors.push({
+            pass: 'policy',
+            table: 'occupation_exposure',
+            location: loc,
+            message: `Pass 4ak O*NET/OEWS provenance completeness violation on US row: missing ${missingProv.join(', ')}`
+          })
+        }
+      }
+
+      const rLow = typeof row.replacement_rate_2030_low_pct === 'number' ? row.replacement_rate_2030_low_pct : null
+      const rMid = typeof row.replacement_rate_2030_mid_pct === 'number' ? row.replacement_rate_2030_mid_pct : null
+      const rHigh = typeof row.replacement_rate_2030_high_pct === 'number' ? row.replacement_rate_2030_high_pct : null
+      const r2035 = typeof row.replacement_rate_2035_mid_pct === 'number' ? row.replacement_rate_2035_mid_pct : null
+      const r2040 = typeof row.replacement_rate_2040_mid_pct === 'number' ? row.replacement_rate_2040_mid_pct : null
+      const nonNull2030 = [rLow, rMid, rHigh].filter((v) => v !== null).length
+      if (nonNull2030 !== 0 && nonNull2030 !== 3) {
+        errors.push({
+          pass: 'policy',
+          table: 'occupation_exposure',
+          location: loc,
+          message: 'Pass 4ak replacement_rate_2030_{low,mid,high}_pct must be paired (all null or all non-null)'
+        })
+      } else if (
+        (rLow !== null && rMid !== null && rLow > rMid) ||
+        (rMid !== null && rHigh !== null && rMid > rHigh) ||
+        (rMid === null && (r2035 !== null || r2040 !== null)) ||
+        (rMid !== null && r2035 !== null && rMid > r2035) ||
+        (r2035 !== null && r2040 !== null && r2035 > r2040) ||
+        (rMid !== null && r2040 !== null && rMid > r2040)
+      ) {
+        errors.push({
+          pass: 'policy',
+          table: 'occupation_exposure',
+          location: loc,
+          message: 'Pass 4ak replacement rate monotonicity violation (2030 low <= mid <= high and 2030 <= 2035 <= 2040)'
+        })
+      }
+
+      const physExposure =
+        typeof row.physical_repetitive_exposure_0_1 === 'number' ? row.physical_repetitive_exposure_0_1 : null
+      if (sectorGroup === 'white_collar_reference' && physExposure !== null && physExposure > 0.28) {
+        errors.push({
+          pass: 'policy',
+          table: 'occupation_exposure',
+          location: loc,
+          message: `Pass 4ak keyboard-typing artifact lock: white_collar_reference physical_repetitive_exposure_0_1 (${physExposure}) exceeds 0.28`
+        })
+      }
+    }
+
+    for (const sector of RepetitiveSectorGroupSchema.options) {
+      if (!presentSectors.has(sector)) {
+        errors.push({
+          pass: 'policy',
+          table: 'occupation_exposure',
+          location: loaded.occupation_exposure.filePath,
+          message: `Pass 4ak 9-sector coverage lock: missing sector_group "${sector}"`
+        })
+      }
     }
   }
 

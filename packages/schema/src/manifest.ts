@@ -679,10 +679,13 @@ export const DATASET_MANIFEST: readonly DatasetEntrySpec[] = [
     format: 'jsonl',
     primaryKey: 'occ_id',
     schema: OccupationAutomationExposureSchema,
-    fks: [{ field: 'source_id', targetTable: 'sources' }],
+    fks: [
+      { field: 'source_id', targetTable: 'sources' },
+      { field: 'secondary_source_ids', targetTable: 'sources', isArray: true }
+    ],
     searchFields: {
       title: 'title',
-      body: ['soc_or_isco_code', 'sector_group', 'notes']
+      body: ['soc_or_isco_code', 'sector_group', 'onet_soc_codes', 'onet_version', 'oews_period', 'notes']
     }
   },
   {
