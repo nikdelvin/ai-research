@@ -40,7 +40,7 @@
 
 *(Consistent with the post-February-2023 commercial opacity cliff — zero `E1` disclosure, despite `Apache-2.0` weight licensing! Open weights ≠ open data.)*
 
-## 5. Release-Day vs. Independent Evaluations (`56` Rows, `29` Benchmarks — Richest in Wave A)
+## 5. Release-Day vs. Independent Evaluations (`55` Rows, `28` Benchmarks — Richest in Wave A)
 
 | Benchmark | Version | Self-Reported | Independent Range (Harness Spread) |
 | :--- | :--- | :---: | :--- |
@@ -51,7 +51,7 @@
 | `bench/winogrande` | `v1` / `hf-v1` | `54.40%` | **`81.37%`** (`hf-v1`) vs **`65.67%`** (`Kensho`) |
 | `bench/mmlu-pro` | `v1` | — | **`33.50%`** (`HELM`/`OpenEval`) · `36.92%` (`HF v2`) · `42.28%` (`Kensho`) · **`44.39%`** (`TIGER-Lab`) — **`10.9pp` spread!** |
 | `bench/ifeval` | `strict` | — | `48.61%` (`Kensho`) · `55.99%` (`HF v2`) · `57.46%` (`OpenEval`) · **`57.50%`** (`HELM`) |
-| `bench/math` | `level-5` / `v1` / `helm-lite` | — | **`9.14%–9.95%`** (`Level-5`, *4 runs incl. dup!*) · `28.32%` (`Kensho v1`) · **`49.41%`** (`HELM Lite` all-levels) |
+| `bench/math` | `level-5` / `v1` / `helm-lite` | — | **`9.14%–9.95%`** (`Level-5`, *3 runs post-W1 dedup*) · `28.32%` (`Kensho v1`) · **`49.41%`** (`HELM Lite` all-levels) |
 | `bench/gpqa-diamond` / `gpqa-main` | `diamond` / `main` | — | `29.83%–30.59%` (`Diamond`, Epoch) · `29.60%–30.29%` (`Main`) |
 | `bench/bigcodebench` / `chembench` / `omni-math` | `v1` / `cap-v1.12` | — | **`31.58`** (`pass@1`) / `28.72%` / **`10.50%`** |
 | `bench/livebench` / `wildbench` / `harmbench` | `overall` / `cap-v1.12` / `refusal` | — | `20.71` / `67.26%` / **`44.38%–45.10%`** (weak safety refusal vs `GPT-3.5` `68.0%`) |
@@ -60,7 +60,7 @@
 | `bench/piqa` / `triviaqa` / `openbookqa` / `anli` | `v1` | `67.2%` / `82.2%` / `81.07%` / `32.8%` | `87.43%` (`PIQA` Kensho) |
 | `bench/osworld-verified` | `v1-raw` | `2.98%` (`a11y`) | — |
 
-> **Audit Notes**: (1) `bench/math [level-5]` (`9.14%`, `EEE`) duplicates `bench/math-level-5 [hf-open-llm-v2-raw]` (`9.14%`, flagged for Wave 1 dedup). (2) `Mixtral 8x7B` aliases merge **Base (`v0.1`)** and **Instruct (`v0.1`)** checkpoints (`Epoch` notes vs `HF` card), partially explaining why `MMLU` jumps `60.8% → 71.6%` while `ARC-C` drops `83.1% → 70.2%`. (3) Snapshot-date caveat applies to `EEE`/`HELM` `2026` dates.
+> **Audit Notes**: (1) **Flag `#2` Resolved (Wave 1 `d3d6569`)**: Duplicate `bench/math-level-5 [hf-open-llm-v2-raw]` (`9.14%`, identical HF Open LLM v2 run) was removed (`56 → 55` evals), retaining canonical `bench/math [level-5]`. (2) `Mixtral 8x7B` aliases merge **Base (`v0.1`)** and **Instruct (`v0.1`)** checkpoints (`Epoch` notes vs `HF` card), partially explaining why `MMLU` jumps `60.8% → 71.6%` while `ARC-C` drops `83.1% → 70.2%`. (3) Snapshot-date caveat applies to `EEE`/`HELM` `2026` dates.
 
 ## 6. Composites & Multi-Host Pricing (`pricing_perf`: `38` Rows, `4` Hosts)
 

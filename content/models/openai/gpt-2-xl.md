@@ -47,20 +47,19 @@
 ### Paper Zero-Shot LM Baselines (`open-card` verbatim table — non-DB historical baselines)
 - `LAMBADA`: `8.63 PPL` / `63.24% acc` · `CBT-CN`: `93.30%` · `CBT-NE`: `89.05%` · `WikiText2`: `18.34 PPL` · `WikiText103`: `17.48 PPL` · `PTB`: `35.76 PPL` · `enwiki8`: `0.93 BPB` · `text8`: `0.98 BPC` · `1BW`: `42.16 PPL`.
 
-### Canonical Modern Independent Benchmarks (`evals`: `8` rows, `0` self-reported)
+### Canonical Modern Independent Benchmarks (`evals`: `7` rows, `0` self-reported)
 
 | Benchmark | Version | Score | Unit | Harness | Observed | Source |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- |
 | `bench/bbh` | `v1` | **30.09** | `pct` | `lm-eval-harness (HF v2)` | `2026-03-19` | `src-evaleval-eee-warehouse-2026-12-24` |
 | `bench/gpqa-main` | `hf-open-llm-v2-raw` | **25.84** | `pct` | `hf-open-llm-v2 (bf16)` | `2024-06-12` | `src-hf-open-llm-v2-2026-12-25` |
 | `bench/ifeval` | `strict` | **20.39** | `pct` | `lm-eval-harness (HF v2)` | `2026-03-19` | `src-evaleval-eee-warehouse-2026-12-24` |
-| `bench/math` *(dup)* | `level-5` | **0.98** | `pct` | `lm-eval-harness (HF v2)` | `2026-03-19` | `src-evaleval-eee-warehouse-2026-12-24` |
-| `bench/math-level-5` *(dup)* | `hf-open-llm-v2-raw` | **0.98** | `pct` | `hf-open-llm-v2 (bf16)` | `2024-06-12` | `src-hf-open-llm-v2-2026-12-25` |
+| `bench/math` | `level-5` | **0.98** | `pct` | `lm-eval-harness (HF v2)` | `2026-03-19` | `src-evaleval-eee-warehouse-2026-12-24` |
 | `bench/mmlu-pro` | `v1` | **11.31** | `pct` | `lm-eval-harness (HF v2)` | `2026-03-19` | `src-evaleval-eee-warehouse-2026-12-24` |
 | `bench/musr` | `hf-open-llm-v2-raw` | **37.10** | `pct` | `hf-open-llm-v2 (bf16)` | `2024-06-12` | `src-hf-open-llm-v2-2026-12-25` |
 | `bench/re-bench` | `th1.0-7tasks` | **0.00** | `score_0_100` | `METR Vivaria (n=7, bin=0%)` | `2024-11-22` | `src-metr-rebench-th1-0-2026-12-24` |
 
-> **Duplicate-ID Audit Note**: `bench/math [level-5]` (`EEE`, `observed_at: 2026-03-19`) and `bench/math-level-5 [hf-open-llm-v2-raw]` (`2024-06-12`) record the **same underlying `0.98%` HF Open LLM v2 run** under two benchmark IDs (flagged for Phase 4 Convergence Wave 1 deduplication). Similarly, `25.84%` on 4-choice `GPQA Main` and `11.31%` on 10-choice `MMLU-Pro` reflect near-chance floor behavior (`25%` / `10%`).
+> **Duplicate-ID Audit Note (Flag `#2` Resolved — Wave 1 `d3d6569`)**: Duplicate `bench/math-level-5 [hf-open-llm-v2-raw]` (`0.98%`, identical HF Open LLM v2 run) was removed in Phase 4 Convergence Wave 1 (`8 → 7` evals), retaining canonical `bench/math [level-5]`. Similarly, `25.84%` on 4-choice `GPQA Main` and `11.31%` on 10-choice `MMLU-Pro` reflect near-chance floor behavior (`25%` / `10%`).
 
 ## 6. Composites & Historical Horizon Baseline
 

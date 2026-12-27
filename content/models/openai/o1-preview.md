@@ -36,7 +36,7 @@
 | :--- | :--- | :--- | :---: | :--- | :--- |
 | `E2_DISCLOSED_QUALITATIVE` | `src/rlvr-formal-rollouts` | `rlvr` | `null` | `first_party_policy` | `ue-e2-openai-o1-o3-rlvr` — Discloses large-scale RL over hidden CoT reasoning trajectories; exact rollout volumes proprietary. |
 
-- **Audit Flag (Citation Link)**: In `usage_evidence`, `ue-e2-openai-o1-o3-rlvr` currently points `source_id_citation` to `src-e2-wave3-computer-use-ide-disclosures-2024-2026` rather than `src-system-card-openai-o1-2024` — queued for Phase 4 Wave 1 reconciliation.
+- **Audit Flag `#10` (Resolved — Wave 1 `d3d6569`)**: `ue-e2-openai-o1-o3-rlvr` now cites `src-system-card-openai-o1-2024` directly.
 
 ## 5. Release-Day vs. Independent Evaluations (`22` Rows, `13` Benchmarks)
 

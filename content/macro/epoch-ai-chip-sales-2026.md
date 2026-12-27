@@ -4,7 +4,7 @@
 - **Snapshot Date**: `2026-12-26` (`src-epoch-ai-chip-sales-2026-12-26`, `CC-BY-4.0`)
 - **Upstream Archive**: [`ai_chip_sales.zip`](https://epoch.ai/data/ai_chip_sales.zip) (`28,250 B`, SHA-256 `01738cb65c25c73b93b63627127f37ee9f408b687b3d7c7e9a83a092e554b80a`)
 - **Canonical SQLite Surface**: `chip_supply` (`277` quarterly panel rows: `176` active shipment quarters + `101` legacy stock carry-forward rows across `20` quarters `2022-Q1..2026-Q4`, `6` designers, `29` chip lines), `v_chip_supply_quarterly` (`24`th SQL view / `25` JSON exports), enforced by `validator.ts` Pass `4t`
-- **Academic Scope Notice**: Strictly academic semiconductor supply economics anchored to public Epoch AI estimates (`CC-BY-4.0`) and cross-referenced against satellite-verified campus data (`P4.03`); not financial or investment advice.
+- **Academic Research & Non-Investment-Advice Notice**: Strictly academic semiconductor supply economics anchored to public Epoch AI estimates (`CC-BY-4.0`) and cross-referenced against satellite-verified campus data (`P4.03`); not financial or investment advice.
 
 ---
 

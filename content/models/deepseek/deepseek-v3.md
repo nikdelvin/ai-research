@@ -19,7 +19,7 @@
 | **Modalities (In → Out)** | `text, code` → `text, code` | `modality_class: llm_text` |
 | **Post-Training Tags** | `sft`, `rlvr_grpo` | Includes internal `R1`-stage reasoning distillation |
 | **Consumer HW Runnable** | **`null`** | `671B` weights (`~336 GB` 4-bit) exceed single consumer VRAM |
-| **License / Openness** | `DeepSeek-Model-License` / `L1_open_weights_restricted` | *\*Audit note: HF card `src-hf-card-deepseek-deepseek-v3` carries `Custom-Open-Weights`; later `V3-0324`/`R1`/`V3.2`/`V4` switched to **`MIT`**!* |
+| **License / Openness** | `DeepSeek-Model-License` / `L1_open_weights_restricted` | *\*Flag `#12` Resolved (Wave 1 `d3d6569`): `src-hf-card-deepseek-deepseek-v3` synced to `DeepSeek-Model-License`; later `V3-0324`/`R1`/`V3.2`/`V4` switched to **`MIT`**!* |
 | **Direct Child & Successors** | [`deepseek/deepseek-r1`](./deepseek-r1.md) (`2025-01-20`); Tier-2 `deepseek-v3-mar-2025` (`MIT`, `ECI 135.35`), `deepseek-v3.2` (`MIT`, `ECI 145.95`, `$0.29/M`), `deepseek-v4.1-flash-1017` (`552B/16B` `MIT`, **`ECI 158.75`**, **`$0.147/M`**) | Milestone: `ms-2024-12-deepseek-v3-mla-fp8` |
 | **Canonical Aliases** | `18` aliases across `epoch-models`, `evaleval-eee`, `frontier-suites`, `huggingface-hub`, `litellm-prices` (4 hosts), `lmarena`, `metr-horizon`, `models-dev`, `openrouter`, `stanford-helm`, `swebench` | — |
 
@@ -89,7 +89,7 @@
 | Source ID | Kind | License | Mode | Citations (Vel/yr) | Local Artifact |
 | :--- | :--- | :--- | :--- | :---: | :--- |
 | `src-arxiv-2412-19437` | `paper` | `arXiv-Non-Exclusive-Distribution` | `structured_digest_only` | `10,573` (`5,256.0/yr`) | [arxiv-2412-19437.md](../../sources/digests/arxiv-2412-19437.md) |
-| `src-hf-card-deepseek-deepseek-v3` | `model_card` | `Custom-Open-Weights` | `structured_digest_only` | — | [hf-card-deepseek-deepseek-v3.md](../../sources/digests/hf-card-deepseek-deepseek-v3.md) |
+| `src-hf-card-deepseek-deepseek-v3` | `model_card` | `DeepSeek-Model-License` | `structured_digest_only` | — | [hf-card-deepseek-deepseek-v3.md](../../sources/digests/hf-card-deepseek-deepseek-v3.md) |
 | `src-epoch-notable-ai-models-2026-12-24` | `dataset` | `CC-BY-4.0` | `metadata_only` | — | Upstream CSV |
 
 - **Related Synthesis**: [Epoch 0–4 Validation](../../eras/epoch-0-to-4-validation.md) · [Training Usage Evidence Ledger](../../corpora/training-usage-evidence-ledger.md)

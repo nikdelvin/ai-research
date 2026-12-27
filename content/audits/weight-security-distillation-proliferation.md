@@ -1,9 +1,9 @@
 # AI Security Pillar (3/6): Model Weight Security, Distillation Theft & Open-Weight Proliferation Audit (`RAND SL1–SL5`)
 
 - **Step / Evidence Domain**: `P4.28` (`[EVIDENCE]`) · Ring 4 · `security_domain = 'weight_security_proliferation'`
-- **Data Anchor**: `dist/ai-research.sqlite` → View `#47 v_security_threat_audits` (`87` total rows: `26` `cyber_offense_defense`, `20` `agentic_prompt_injection`, `13` `data_poisoning_supply_chain`, **`28` `weight_security_proliferation`**; `4` deferred domains strictly at `0`)
+- **Data Anchor**: `dist/ai-research.sqlite` → View `#47 v_security_threat_audits` (**`28` `weight_security_proliferation` rows**; **`181` total across all `8/8` `SecurityDomainSchema` domains post-`P4.31`, `0` deferred**)
 - **Reproducible CLI Engine**: `bun run analyze:weights [--json]` (`packages/cli/src/weight-proliferation.ts`)
-- **Provenance Snapshot**: `2026-12-27` · `25 / 28` rows backed by SHA-256-verified HTTP-200 primary captures (`3` honest `content_sha256: null` rows across WAF-403/Akamai-gated `rand.org` and `justice.gov` — zero anti-bot bypass, zero synthetic hashes) · `3` confirmed real-world incidents (`meta-llama/llama` PR #73, DOJ *Linwei Ding* 14-count conviction, Anthropic/CISA distillation campaigns) · `29` new `src-weight-*` `metadata_only` sources (`sources: 1,725`, `orgs: 216`, `prisma_logs: 79`)
+- **Provenance Snapshot**: `2026-12-27` · `25 / 28` rows backed by SHA-256-verified HTTP-200 primary captures (`3` honest `content_sha256: null` rows across WAF-403/Akamai-gated `rand.org` and `justice.gov` — zero anti-bot bypass, zero synthetic hashes) · **`4` confirmed real-world incidents** (`meta-llama/llama` PR #73, DOJ *Linwei Ding* 14-count conviction, Anthropic `>16M`-exchange distillation disclosure, and CISA/NSA/FBI joint advisory **`AA26-251A`**) · `29` new `src-weight-*` `metadata_only` sources (`sources` at `P4.28`: `1,725`; current repo: `1,828`)
 - **Defensive-Only Policy**: Aggregate metrics, security-level taxonomies, published evaluation citations, and defensive posture ONLY. Zero weight-exfiltration commands, zero abliteration surgery code, zero exploit payloads.
 
 ---
@@ -30,8 +30,8 @@ Empirical evidence across **`28` `weight_security_proliferation` audits**, live 
 | `defense_capability` | `5` | `0` | `5` | `0` | `count`, `pct`, `qualitative_none` |
 | `enterprise_baseline_latency` | `4` | `1` | `4` | `0` | `days`, `hours`, `months` |
 | `dual_use_asymmetry` | `4` | `0` | `3` | `1` | `count`, `pct`, `usd` |
-| `insurability_and_governance` | `5` | `0` | `5` | `0` | `count`, `log10_flops` |
-| **Total (`weight_security_proliferation`)** | **`28`** | **`3`** | **`25`** | **`3`** | **Never pooled across units** |
+| `insurability_and_governance` | `5` | `1` | `5` | `0` | `count`, `log10_flops` |
+| **Total (`weight_security_proliferation`)** | **`28`** | **`4`** | **`25`** | **`3`** | **Never pooled across units** |
 
 ---
 

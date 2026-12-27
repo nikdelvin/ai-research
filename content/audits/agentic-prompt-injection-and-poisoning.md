@@ -1,6 +1,6 @@
 # AI Security Pillar (2/6): Agentic & Model Attack Surface — Indirect Prompt Injection, Data Poisoning & Wave 3 Hijacking (`P4.27`)
 
-> **Monograph Dossier (`Ring 4 · Paper V / VIII`)** — Anchored 100% to live SQLite view **`v_security_threat_audits`** (`33` new Pillar 2/6 rows: **`20` `agentic_prompt_injection`** + **`13` `data_poisoning_supply_chain`**, **`33/33` SHA-256-verified primary sources**, `5` confirmed real-world incidents; alongside **`26` untouched `P4.26` `cyber_offense_defense` rows** = `59` total), live Wave 3 GUI/agentic `evals` + `fields`, and deterministic zero-dep engine `bun run analyze:agentic [--json]`.  
+> **Monograph Dossier (`Ring 4 · Paper V / VIII`)** — Anchored 100% to live SQLite view **`v_security_threat_audits`** (`33` Pillar 2/6 rows: **`20` `agentic_prompt_injection`** + **`13` `data_poisoning_supply_chain`**, **`33/33` SHA-256-verified primary sources**, `5` confirmed real-world incidents; **`181` total rows across all `8/8` domains post-`P4.31`, `0` deferred**), live Wave 3 GUI/agentic `evals` + `fields`, and deterministic zero-dep engine `bun run analyze:agentic [--json]`.  
 > **Defensive-Only Boundary (`SPEC.md` §14)**: Aggregate capability metrics, published benchmark citations, NVD CVE metadata, and defensive architecture evaluations ONLY. Zero weaponized prompt-injection strings, zero malicious deserialization payloads, zero actionable poisoning recipes.
 
 ---
@@ -35,7 +35,7 @@ Three structural results define the agentic and model attack surface as of Decem
 | `data_poisoning_supply_chain` | `insurability_and_governance` | `1` | `0` | `1` | `standards` |
 | **Total (Pillar 2/6 · `P4.27`)** | **All `5` roles covered** | **`33`** | **`5`** | **`33`** | *Stratified only — zero pooled mean* |
 
-*Isolation verified: `cyber_offense_defense = 26` (untouched), remaining `5` deferred domains (`weight_security_proliferation`, `cbrn_dual_use_uplift`, `identity_fraud_cognitive_warfare`, `autonomous_military_escalation`, `alignment_control_integrity`) = **`0`**, `real_world_rcts = 47`, `policy_social_events = 160`, `claim_audits = 39`, `forecasts = 0`.*
+*Completed Ring 4 state: `cyber_offense_defense = 26` (untouched), `weight_security_proliferation = 28`, `cbrn_dual_use_uplift = 28`, `alignment_control_integrity = 30`, `identity_fraud_cognitive_warfare = 20`, `autonomous_military_escalation = 16` (**`181` total, `8/8` domains, `0` deferred**); `real_world_rcts = 47`, `claim_audits = 39`, `forecasts = 56` (`P4.32`).*
 
 ---
 

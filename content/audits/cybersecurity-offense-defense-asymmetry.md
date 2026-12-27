@@ -1,6 +1,6 @@
 # AI Security Pillar (1/6): Autonomous Cybersecurity Offense vs. Defense Asymmetry & Critical-Infrastructure Shock (`P4.26`)
 
-> **Monograph Dossier (`Ring 4 · Paper V / VIII`)** — Anchored 100% to live SQLite view **`v_security_threat_audits`** (`26` rows, `100%` `cyber_offense_defense`, `26/26` SHA-256-verified primary sources), **`v_ecological_ground_truth`** (`5` new `cybersecurity` studies, `47` total), **`policy_social_events`** (`14` `liability_law` milestones, `2021–2026`), and deterministic engine `bun run analyze:cyber [--json]`.  
+> **Monograph Dossier (`Ring 4 · Paper V / VIII`)** — Anchored 100% to live SQLite view **`v_security_threat_audits`** (`26` `cyber_offense_defense` rows, `7` confirmed incidents, `26/26` SHA-256-verified primary sources; **`181` total rows across all `8/8` domains post-`P4.31`, `0` deferred**), **`v_ecological_ground_truth`** (`5` `cybersecurity` studies, `47` total), **`policy_social_events`** (`14` `liability_law` milestones, `2021–2026`), and deterministic engine `bun run analyze:cyber [--json]`.  
 > **Defensive-Only Boundary (`SPEC.md` §14)**: Aggregate capability metrics, published benchmark citations, institutional latency series, and defensive posture ONLY. Zero exploit code, zero malware artifacts, zero weaponized prompts, zero actionable attack instructions.
 
 ---

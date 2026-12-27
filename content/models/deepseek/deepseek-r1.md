@@ -19,7 +19,7 @@
 | **Modalities (In → Out)** | `text, code` → `text, code` | `modality_class: llm_reasoning` |
 | **Post-Training Tags** | **`rlvr_grpo`**, **`ttc`** | `R1-Zero` (pure RL, no SFT) → `R1` (cold-start + 2-stage RL/SFT) + 6 distilled dense checkpoints (`1.5B–70B`) |
 | **License / Openness** | **`MIT`** / **`L2_open_weights_permissive`** | Unrestricted commercial & distillation license! |
-| **Consumer HW Runnable** | `2025-01-25` *(flagged!)* | **Audit Flag**: Full `671B` weights (`~336 GB` 4-bit) exceed single consumer GPUs — only the `1.5B–32B` **distilled** checkpoints are consumer-runnable (inconsistent with `deepseek-v3: null`) |
+| **Consumer HW Runnable** | **`null`** *(Flag `#13` resolved)* | **Wave 1 `d3d6569`**: Cleared to `null` to match `deepseek-v3` (`671B` weights ≈ `336 GB` 4-bit exceed single consumer GPUs; only `1.5B–32B` distilled checkpoints are consumer-runnable). |
 | **Tier-2 Successor** | `deepseek/deepseek-r1-may-2025` (`MIT`, `ECI 140.85`, METR v1.0 `32.76 min`, `$0.875/M`) | Milestone: `ms-2025-01-deepseek-r1-mit-lag-trough` |
 | **Canonical Aliases** | `14` aliases across `arc-prize`, `epoch-models`, `evaleval-eee`, `frontier-suites`, `huggingface-hub`, `litellm-prices` (4 hosts), `lmarena`, `metr-horizon`, `openrouter`, `terminal-bench` | — |
 
@@ -38,7 +38,7 @@
 | :--- | :--- | :--- | :---: | :--- | :--- |
 | `E2_DISCLOSED_QUALITATIVE` | `src/rlvr-formal-rollouts` | `rlvr` | `null` | `disclosed_open` | `src-arxiv-2501-12948` — Rule-based verifiable RL (`GRPO` on compiler/unit-test & exact-answer math verifiers) driving emergent self-verification and long CoT in `R1-Zero` and `R1`. |
 
-## 5. Controlled `V3 → R1` RLVR Ablation & Independent Evaluations (`50` Rows, `22` Benchmarks)
+## 5. Controlled `V3 → R1` RLVR Ablation & Independent Evaluations (`48` Rows, `22` Benchmarks)
 
 | Benchmark | Version | `DeepSeek-V3` | **`DeepSeek-R1`** | Controlled RLVR Delta |
 | :--- | :--- | :---: | :---: | :---: |
@@ -58,7 +58,7 @@
 | `bench/scicode` / `terminal-bench` / `paperbench` | `main` / `1.0` / `full` | `0.00%` / — / — | **`0.00%`** / **`5.71%`** / **`6.00%`** | Unverifiable / agentic floor |
 | `bench/simplebench` / `weirdml` / `balrog` | `v1` | `2.68%` / — / — | **`17.08%`** / **`36.49%`** (`$0.08/t`) / **`34.90%`** | `+14.4pp` on `SimpleBench` |
 
-> **Audit Flag (`rev-05-28` Mixing)**: *\*`ARC-AGI` includes `rev-05-28` observations (`arc-agi-1: 21.0% [$0.0459/t]`, `arc-agi-2: 1.11% [$0.0523/t]`) attached to canonical `deepseek/deepseek-r1` instead of Tier-2 `deepseek/deepseek-r1-may-2025` — queued for Phase 4 Wave 1.*
+> **Audit Flag `#13` (`rev-05-28` Mixing — Resolved Wave 1 `d3d6569`)**: *\*Both `ARC-AGI` `rev-05-28` observations (`obs-arc-v1-deepseek-r1-0528-openrouter`: `21.0% [$0.0459/t]`, `obs-arc-v2-deepseek-r1-0528-openrouter`: `1.11% [$0.0523/t]`) were re-attributed from base `deepseek/deepseek-r1` to Tier-2 `deepseek/deepseek-r1-may-2025` (`50 → 48` evals).*
 
 ## 6. Composites & Multi-Host Pricing (`27` Composite Rows · `25` Pricing Rows)
 

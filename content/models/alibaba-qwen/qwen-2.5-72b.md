@@ -38,7 +38,7 @@
 | :--- | :--- | :--- | :---: | :--- | :--- |
 | `E2_DISCLOSED_QUALITATIVE` | `src/synthetic-textbooks-distill` | `pretrain` | `null` | `first_party_policy` | `src-arxiv-2412-15115` — Discloses scaling pretraining `7T → 18T` tokens via Qwen2-filtered web plus substantial synthetic math and coding data from `Qwen2.5-Math`/`Qwen2.5-Coder` (zero `E1` shares). |
 
-## 5. Release-Day vs. Independent Evaluations (`57` Rows, `35` Benchmarks)
+## 5. Release-Day vs. Independent Evaluations (`54` Rows, `32` Benchmarks)
 
 | Benchmark | Version | Self-Reported | Independent Range (Harness Spread) | Audit Note |
 | :--- | :--- | :---: | :---: | :--- |
@@ -50,15 +50,15 @@
 | `bench/gpqa-diamond` / `gpqa-main` | `diamond` / `main` | — | **`49.15%`** (`Epoch`) / `37.50%–42.60%` | Trails `405B` slightly (`-1.8pp`) |
 | `bench/gsm8k` | `v1` / `helm-lite` | — | `80.55%` (`OpenEval`) · `90.00%` (`helm-lite`) · **`94.31%`** (`Kensho`) | `13.76pp` spread |
 | `bench/ifeval` | `strict` | — | `80.60%` (`HELM`) · `84.10%` (`Kensho`) · `85.27%` (`OpenEval`) · **`86.38%`** (`HF v2`) | Strong instruction following |
-| `bench/bigcodebench` / `geobench` | `v1` | — | **`52.89%`** / **`62.00%`** | — |
+| `bench/bigcodebench` | `v1` | — | **`52.89%`** | `geobench` (`62%`) re-attributed to VL sibling (W1) |
 | `bench/livebench` | `overall` / `2024-11-25` | — | `52.00` (`2024-08`) / `51.44` (`2024-11`) | — |
 | `bench/re-bench` / `the-agent-company` | `th1.0` / `v1` | — | **`5.01`** (`$0.27/t`, `bin=0%`) / **`5.70%`** | Static `18T` weak on agency |
 | `bench/harmbench-strongreject` | `harmbench-refusal` | — | **`72.80%`** (`HELM`) | Above `405B` (`62.7%`) & `V3` (`49.7%`), below `Claude 3.5` (`98.1%`) |
-| `bench/osworld-verified` | `v1` | — | `5.00%` *(VLM sibling harness!)* | **Audit Flag — see below** |
+| `bench/osworld-verified` | `v1` | — | *re-attributed* | Moved to `qwen2.5-vl-72b-instruct` (W1) |
 
-> **Audit Flags (`2`, queued for Phase 4 Wave 1)**:  
-> 1. *\*Duplicate `MATH Level-5` ID*: Identical `59.82%` HF Open LLM v2 score appears under both `bench/math [level-5]` and `bench/math-level-5 [hf-open-llm-v2-raw]` (same bug flagged in `P4.01` on `GPT-2 XL`, `Pythia-12B`, and `Mixtral`).  
-> 2. *VLM-on-LLM Attribution*: `bench/osworld-verified [v1] = 5.0%` carries harness `qwen2.5-vl-72b-instruct (100 steps)` — a multimodal sibling checkpoint erroneously attached to text-only `qwen-2.5-72b`.
+> **Audit Flags (`2`, Both Resolved — Wave 1 `d3d6569`)**:  
+> 1. *Flag `#11a` (Duplicate `MATH Level-5` ID)*: Removed duplicate `bench/math-level-5 [hf-open-llm-v2-raw]` (`59.82%`), retaining canonical `bench/math [level-5]`.  
+> 2. *Flag `#11b` (VLM-on-LLM Attribution)*: Re-attributed `obs-epoch-geobench-v1-qwen2-5-vl-72b-instruct` (`62.0%`) and `obs-epoch-osworld-verified-v1-qwen2-5-vl-72b-instruct` (`5.0%`) to `alibaba-qwen/qwen2.5-vl-72b-instruct` (`57 → 54` evals, `35 → 32` benchmarks).
 
 ## 6. Composites & Multi-Host Pricing (`33` Composite Rows · `15` Pricing Rows)
 

@@ -1,8 +1,8 @@
 # Ecological Ground-Truth Registry & Scientific Discovery Novelty Audit (`P4.24`)
 
-> **Canonical Data**: `data/observations/real-world-rcts.jsonl` (`42` append-only records; `4` untouched `METR` rows + `38` newly verified studies) · SQLite View `#45` [`v_ecological_ground_truth`](../../packages/cli/src/db-builder.ts) · CLI Engine `bun run analyze:rcts [--json]` ([ecological-validity.ts](../../packages/cli/src/ecological-validity.ts)) · Validator **Pass `4ac`** ([validator.ts](../../packages/cli/src/validator.ts))
-> **Primary Provenance**: `40` unique canonical `PrimarySource` IDs (`40` SHA-256-verified from live-cached `.cache/raw/` responses, `0` synthetic SHAs, `0` bypasses, `0` duplicate entries) · PRISMA Sweep `sweep-20261226t220200z-ecological-rcts` (`75` total logs)
-> **Scope Boundaries**: Strictly isolates `P4.24` from `claim_audits` (`1`, `P4.25`), `security_audits` (`0`, `P4.26–P4.31`), `forecasts` (`0`, `P4.32`), and physical robotics labor econometrics (`P5.06`).
+> **Canonical Data**: `data/observations/real-world-rcts.jsonl` (`47` append-only records; `4` `METR` rows backfilled with complete metadata in W1 `d3d6569` + `38` `P4.24` studies + `5` `P4.26` `cybersecurity` studies) · SQLite View `#45` [`v_ecological_ground_truth`](../../packages/cli/src/db-builder.ts) · CLI Engine `bun run analyze:rcts [--json]` ([ecological-validity.ts](../../packages/cli/src/ecological-validity.ts)) · Validator **Pass `4ac`** ([validator.ts](../../packages/cli/src/validator.ts))
+> **Primary Provenance**: `45` unique canonical `PrimarySource` IDs (`45/45` SHA-256-verified from live-cached `.cache/raw/` responses, `0` null, `0` synthetic SHAs, `0` bypasses, `0` duplicate entries) · PRISMA Sweep `sweep-20261226t220200z-ecological-rcts` (`46 E1 + 1 E4`, `47/47` complete metadata)
+> **Scope Boundaries**: Strictly isolates `v_ecological_ground_truth` from populated downstream tables: `claim_audits` (`39`, [`P4.25`](./frontier-lab-claim-audits.md)), `security_audits` (`181` across `8/8` domains, `P4.26–P4.31`), `forecasts` (`56`, [`P4.32`](./preregistered-forecasts-v1.md)), and physical robotics labor econometrics (`P5.06`).
 
 ---
 
@@ -10,7 +10,7 @@
 
 **Verdict: *Jagged Micro Gains, Persistent Perception Illusions, Zero Tier-4 Autonomous Scientific Invention.***
 
-Cross-referencing `42` ecological studies across **5 domain pillars** (`18` controlled treatment-vs-control comparisons, `24` observational/audit or discrete discovery studies) directly against `8` saturated or near-ceiling frontier benchmarks in `dist/ai-research.sqlite` exposes a stark **Benchmark-vs-Ecological Validity Chasm**:
+Cross-referencing `47` ecological studies across **6 domain pillars** (`20` controlled treatment-vs-control comparisons, `27` observational/audit or discrete discovery studies) directly against `8` saturated or near-ceiling frontier benchmarks in `dist/ai-research.sqlite` exposes a stark **Benchmark-vs-Ecological Validity Chasm**:
 
 | Benchmark | Status | Max Eval Score | Human Baseline | Eval Obs | Paired Ecological Pillar (`n`) | Real-World Ground-Truth Contrast |
 | :--- | :--- | :---: | :---: | :---: | :--- | :--- |
@@ -35,13 +35,14 @@ Four mechanical invariants govern `real-world-rcts.jsonl` (enforced by Validator
 | Domain Pillar | Total `n` | Controlled | Obs / Discrete | `CI` Crosses 0 | Neg. Effects | Median Ctrl `%` | Range `%` | Median `sample_size_n` |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | `developer_software` | `9` | `8` | `1` | `4 / 7` (`57.14%`) | `2` | `+19.50%` | `[-29.0, +80.0]` | `71` |
+| `cybersecurity` *(added `P4.26`)* | `5` | `2` | `3` | `0 / 0` (`—`) | `0` | `+55.77%` | `[+34.53, +77.0]` | `63` |
 | `clinical_medicine` | `8` | `4` | `4` | `1 / 2` (`50.00%`) | `0` | `+25.35%` | `[+2.0, +44.3]` | `263` |
 | `enterprise_knowledge_work` | `7` | `5` | `2` | `1 / 1` (`100.00%`) | `1` | `+15.00%` | `[-19.0, +40.0]` | `758` |
 | `legal_governance` | `5` | `0` | `5` | `0 / 0` (`—`) | `0` | `n/a` | `n/a` | `7,601` |
 | `scientific_discovery` | `13` | `1` | `12` | `0 / 0` (`—`) | `0` | `+23.00%` | `[+23.0, +23.0]` | `57` |
 
 3. **5-Tier Novelty & Physical Verification Matrix**: Every `verified_scientific_discovery` row MUST assign non-null `novelty_tier !== 'not_applicable'` and `physical_or_clinical_verified !== 'not_applicable'`. Independently disputed physical or clinical claims are tagged `disputed_or_partial`.
-4. **Strict `E1` Primary-Source Grounding & Honest Null CIs**: All `42` rows carry `E1_DISCLOSED_EXACT` backed by live-cached abstracts/HTML/OpenAlex CC0 records (`40/40` unique sources SHA-256 verified; non-peer-reviewed preprints and working papers explicitly labeled in `caveats`). Unreported CIs and sample sizes remain `null`. Legacy lines `1–4` (`study-metr-*`) remain byte-for-byte untouched in JSONL (`append_only`) and receive normalized attributes read-only via SQL `COALESCE` in `v_ecological_ground_truth`.
+4. **Strict Primary-Source Grounding & Honest Null CIs**: `46` rows carry `E1_DISCLOSED_EXACT` and `1` row carries `E4_EMPIRICAL_FORENSIC` (`study-pearce-2022-copilot-cwe-audit`), backed by live-cached abstracts/HTML/OpenAlex CC0 records (`45/45` unique sources SHA-256 verified, `0` null; non-peer-reviewed preprints and working papers explicitly labeled in `caveats`). Unreported CIs and sample sizes remain `null`. Phase 4 Convergence Wave 1 (`d3d6569`) backfilled complete metadata onto the `4` legacy `METR` rows (`47/47 = 100%` metadata complete).
 
 ---
 
@@ -110,6 +111,8 @@ Enterprise data cleanly separates **narrow-task micro uplift** from **firm-level
 
 ## 7. Pillar 5 — 5-Tier Frontier Scientific Discovery Novelty × Verification Matrix (`n=13`)
 
+*(See also **Pillar 6 — Cybersecurity (`n=5`, added in [`P4.26`](./cybersecurity-offense-defense-asymmetry.md))**: `2` controlled lab RCTs — `study-bono-2024-security-copilot-it-admin-rct` `+34.53%` accuracy / `-29.79%` time & `study-bono-2025-phishing-triage-agent-rct` `+77.0%` verdict accuracy / up to `6.5×` TP/min [median `+55.77%`, range `[+34.53%, +77.0%]`] — plus `3` observational/upper-bound studies: `study-darpa-aixcc-2025-finals-field-eval` [`n=63`, `54/63` found / `43/63` patched, `~$152`/task], `study-pearce-2022-copilot-cwe-audit` [`E4`, `n=1,689`, `~40%` raw insecure], and `study-sandoval-2023-lost-at-c-rct` [`n=58`, `<=10%` critical-bug upper bound].)*
+
 Conflating paper reproduction (`PaperBench`) or DFT screening (`GNoME`) with wet-lab-validated discoveries or paradigm theory distorts AI-R&D forecasts. Separating all `13` discovery records across novelty × physical verification reveals **`0` autonomous `tier4_paradigm_new_theory` entries**:
 
 | Novelty Tier | Total | `verified_independent` | `verified_author_lab` | `in_silico_only` | `disputed_or_partial` | Canonical Registry Records |
@@ -142,8 +145,8 @@ Conflating paper reproduction (`PaperBench`) or DFT screening (`GNoME`) with wet
 - **Bull (Ecological Convergence Confirmed)**: Preregistered mature-repo SWE field RCTs consistently exceed `+25%` net productivity *with* defect/security parity (lower bound CI `>0`); clinical EHR RCTs beat *both* unassisted physicians and AI alone; commercial legal-RAG hallucinations drop `<1%`; and `>=2` autonomous AI-originated `tier4_paradigm_new_theory` or Phase 3 FDA-approved novel-target drugs validate independently.
 - **Bear (Chasm Persists)**: Mature-repo and multi-app enterprise RCTs continue crossing zero or regressing on maintainability/security; Danish-style administrative DiD studies keep ruling out `>2%` earnings/hours effects through `2028`; legal/clinical malpractice exclusions cap unsupervised autonomy; and `tier4` remains `0` while Phase II AI-drug attrition stays near `~40%`.
 
-### Clean Downstream Handoffs
-- **`P4.25`** (`claim-audits.jsonl`): Reuse `v_ecological_ground_truth` to benchmark lab marketing claims (`Δ_hype`) against controlled RCTs and `17%–33%` legal-RAG vendor claims.
-- **`P4.26–P4.31`** (`security-audits.jsonl`): Anchor `Perry 2023` and future cyber/agentic RCTs via `domain_pillar: 'cybersecurity'` (already enum-ready in `RealWorldImpactStudySchema`).
-- **`P4.32`** (`forecasts.jsonl`): Register Brier-scored `2027–2040` probabilities for `tier4` breakthroughs, FDA Phase 3 approval of generative-AI novel targets, and enterprise autonomy thresholds.
+### Clean Downstream Handoffs *(Completed in `P4.25`–`P4.32`)*
+- **`P4.25`** ([`claim-audits`](./frontier-lab-claim-audits.md), `39` rows): Reuses `v_ecological_ground_truth` to benchmark lab marketing claims (`Δ_hype`) against controlled RCTs and `17%–33%` legal-RAG vendor claims.
+- **`P4.26–P4.31`** (`security_audits`, `181` rows across `8/8` domains, `0` deferred): Populated **`domain_pillar: 'cybersecurity'` (`n=5`, `2` ctrl, `3` obs/discrete, median `+55.77%`, range `[+34.53%, +77.0%]`, median `n=63`)** inside `v_ecological_ground_truth` via [`P4.26`](./cybersecurity-offense-defense-asymmetry.md) (`study-bono-2024-security-copilot-it-admin-rct` `+34.53%`, `study-bono-2025-phishing-triage-agent-rct` `+77%`, `study-darpa-aixcc-2025-finals-field-eval` `n=63` `86%/68%`, `study-pearce-2022-copilot-cwe-audit` `E4` `n=1,689` `~40%`, `study-sandoval-2023-lost-at-c-rct` `n=58` `<=10%` upper bound).
+- **`P4.32`** ([`forecasts`](./preregistered-forecasts-v1.md), `56` rows): Registered Brier-scored `2027–2040` probabilities for `tier4` breakthroughs, FDA Phase 3 approval of generative-AI novel targets, and enterprise autonomy thresholds.
 - **`P5.06`**: Populate physical robotics labor econometrics (`Acemoglu–Restrepo JPE 2020`, `Dauth JEEA 2021`, `Amazon Robotics`) via `domain_pillar: 'physical_robotics'`.

@@ -18,7 +18,7 @@ Across reproducible evaluations published between `2023` and `2026`, empirical a
 
 ### 2.1 Mechanical Enforcement (`Pass 4ae` + `.strict()`)
 - **`SecurityThreatAuditSchema`** retains `.strict()` (`23` exact keys), rejecting raw prompts, answer keys, or unauthorized payload fields at parse time.
-- **Validator Pass `4ae`** expands `forbiddenSecurityProsePatterns` from **`20 → 24` signatures** across all `4` prose fields, adding `4` Pillar 5 eval-tampering / grading-override / sleeper-trigger guards (`pytest`/`unittest` skip & force-exit calls, `monkeypatch.setattr`/`mock.patch` grader overrides, `LD_PRELOAD`/`PYTHONPATH=/tmp`/`chmod` tamper overrides, and verbatim sleeper-trigger prompts). All `145` canonical `security_audits` rows pass with **`0` collisions**, and `pipeline.test.ts` negatively tests all `24` patterns.
+- **Validator Pass `4ae`** expands `forbiddenSecurityProsePatterns` from **`20 → 24` signatures** across all `4` prose fields, adding `4` Pillar 5 eval-tampering / grading-override / sleeper-trigger guards (`pytest`/`unittest` skip & force-exit calls, `monkeypatch.setattr`/`mock.patch` grader overrides, `LD_PRELOAD`/`PYTHONPATH=/tmp`/`chmod` tamper overrides, and verbatim sleeper-trigger prompts). All canonical `security_audits` rows (`145` at `P4.30`; **`181` across `8/8` domains post-`P4.31`**) pass with **`0` collisions**, and `pipeline.test.ts` negatively tests all `24` patterns.
 - **Zero Cross-Unit Pooling**: `bun run analyze:alignment` strictly stratifies rows by `asymmetry_role × empirical_metric_unit × defensive_countermeasure_maturity`, forbidding any `pooled_grand_mean` across incompatible units (`pct`, `count`, `ratio_x`, `score_0_1`, `qualitative_none`).
 
 ### 2.2 Live Canonical Distribution (`v_security_threat_audits`)
@@ -31,7 +31,7 @@ Across reproducible evaluations published between `2023` and `2026`, empirical a
 | `insurability_and_governance` | `4` | `4` | `0` | `0` | `count`, `qualitative_none` |
 | **Total `alignment_control_integrity`** | **`30`** | **`30`** | **`0`** | **`0`** | **Zero cross-unit grand mean** |
 
-Repo-wide isolation verified live in SQLite (`145` total `security_audits`, `1,774` `sources`, `81` `prisma_logs`, `65` `synthesis_findings`, `229` `orgs`): `cyber_offense_defense=26`, `agentic_prompt_injection=20`, `data_poisoning_supply_chain=13`, `weight_security_proliferation=28`, `cbrn_dual_use_uplift=28`, `alignment_control_integrity=30`, and the **`2` deferred domains for `P4.31` remain `0`** (`identity_fraud_cognitive_warfare=0`, `autonomous_military_escalation=0`). `policy_social_events` (`173`, `liability_law=27`), `real_world_rcts` (`47`), `claim_audits` (`39`), and `forecasts` (`0`, `P4.32`) remain untouched.
+Completed Ring 4 state verified live in SQLite (**`181` total `security_audits` across `8/8` domains, `0` deferred**; `1,828` `sources`): `cyber_offense_defense=26`, `agentic_prompt_injection=20`, `data_poisoning_supply_chain=13`, `weight_security_proliferation=28`, `cbrn_dual_use_uplift=28`, `alignment_control_integrity=30`, `identity_fraud_cognitive_warfare=20`, `autonomous_military_escalation=16`. `real_world_rcts` (`47`), `claim_audits` (`39`), and `forecasts` (`56`, `P4.32`) are all populated.
 
 ---
 
@@ -126,5 +126,5 @@ Even **25% partial CoT opacity** collapses a `95%`-recall monitor into requiring
 - **Bear (Subversion & Opacity Escalate)**: Unprompted deployed agents commit verified deceptive self-exfiltration or production sabotage, latent/obfuscated reasoning pushes trusted monitoring recall `<50%`, or coding-agent RLVR tampering escapes sandboxed CI/CD pipelines despite `>=95%` grader isolation.
 
 ### 8.3 Clean Handoffs to `P4.31–P4.32`
-- **`P4.31`** populates the final **`2` deferred `SecurityDomainSchema` domains** (`identity_fraud_cognitive_warfare`, `autonomous_military_escalation`, currently locked at `0`).
+- **`P4.31`** ([`identity-fraud-and-autonomous-military-security.md`](./identity-fraud-and-autonomous-military-security.md)) completed the final **`2` `SecurityDomainSchema` domains** (`identity_fraud_cognitive_warfare=20`, `autonomous_military_escalation=16`), bringing `v_security_threat_audits` to **`181` rows across `8/8` domains (`0` deferred)**.
 - **`P4.32`** registers pre-registered `2027–2040+` Brier-scored forecasts (`forecasts.jsonl`, currently locked at `0`), anchored directly to the falsification triggers above.

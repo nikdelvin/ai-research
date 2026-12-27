@@ -1,4 +1,4 @@
-# Model Dossier: Claude 4 Sonnet (2025)
+# Model Dossier: Claude Sonnet 4 (2025)
 
 > **Canonical ID**: `anthropic/claude-4-sonnet` · **Tier**: `1` · **Era**: `epoch-4-rlvr-agents-computer-use` (2024–2026+)  
 > **Organization**: `anthropic` (Anthropic, `frontier_lab`, `US`)  
@@ -13,7 +13,7 @@
 | Attribute | Canonical Value | Verification Note |
 | :--- | :--- | :--- |
 | **Family ID** | `claude` | Parent: [`anthropic/claude-3.5-sonnet-2024-06`](./claude-3.5-sonnet-2024-06.md) |
-| **Scope Audit Flag** | `name`: *"Claude 4 (Sonnet / Opus Family)"* | **All `92` evals, `35` composites, and `11` pricing rows measure strictly `Claude Sonnet 4` (`20250514`)** — `Opus 4` is tracked separately in `models_tier2` (queued for Wave 1 relabeling)! |
+| **Canonical Name (Flag `#15a` Resolved — W1 `d3d6569`)** | **`Claude Sonnet 4`** | Renamed from *"Claude 4 (Sonnet / Opus Family)"*; **all `92` evals, `35` composites, and `11` pricing rows measure strictly `Claude Sonnet 4` (`20250514`)** — `Opus 4` is tracked separately in `models_tier2`. |
 | **Architecture / Params** | **`null` / `null`** | Undisclosed (`Proprietary`) |
 | **Context Window** | `200,000` tokens | — |
 | **Modalities (In → Out)** | `text, code, image, gui_screen` → `text, code` | `modality_class: computer_use_agent` |
@@ -71,7 +71,7 @@
 | `lmarena_text_style_control` (`n=8`) | `1393.44` (`2025-06-24`) | `1390.91` / **`1402.21`** | `39,065` / `34,031` | **`+11.30 Elo`** |
 | `lmarena_code` (`n=8`) | `1384.19` (`2025-06-24`) | — / **`1414.65`** | `6,325` | Beats `o3` (`1407.20`) |
 | `lmarena_vision` (`n=8`) | `1221.83` (`2025-06-24`) | `1174.82` / **`1191.13`** | `1,800` / `1,142` | **`+16.31 Elo`** |
-| `metr_horizon_50` / `80` (`v1.0`) | **`73.66 min`** / **`21.95 min`** (`2025-05-22`) | — | — | **`3.73×` `Claude 3.5`** (`v1.1` absent — flagged!) |
+| `metr_horizon_50` / `80` (`v1.0`) | **`73.66 min`** / **`21.95 min`** (`2025-05-22`) | — | — | **`3.73×` `Claude 3.5`** *(Flag `#15b` preserved: `v1.1` absent upstream)* |
 
 - **Pricing (`11` rows, `2` hosts)**:
   - `litellm:anthropic` (`n=5`, `2025-06-28 → 2026-06-30`): flat **`$6.00/M`** (`$3.00` in / `$15.00` out, **`$0.30` cached** = `90%` prompt-cache discount!).

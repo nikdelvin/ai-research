@@ -77,7 +77,7 @@
 
 | Source ID | Kind | License | Mode | Citations (Vel/yr) | Local Artifact |
 | :--- | :--- | :--- | :--- | :---: | :--- |
-| `src-arxiv-2402-00838` | `paper` | `arXiv-Non-Exclusive-Distribution` | `structured_digest_only` | `1,077` (`436.0/yr`) | arXiv metadata + OpenAlex citations *(digest queued Wave 2)* |
+| `src-arxiv-2402-00838` | `paper` | `arXiv-Non-Exclusive-Distribution` | `structured_digest_only` | `1,077` (`436.0/yr`) | [arxiv-2402-00838.md](../../sources/digests/arxiv-2402-00838.md) *(Flag `#6` resolved W2 `2539a54`)* |
 | `src-hf-card-allenai-olmo-7b` | `model_card` | `Apache-2.0` | `full_markdown_snapshot` | — | [allenai-olmo-7b.md](../../sources/open-cards/allenai-olmo-7b.md) |
 | `src-arxiv-2402-00159` | `paper` | `CC-BY-4.0` | `structured_digest_only` | `845` (`355.0/yr`) | [arxiv-2402-00159.md](../../sources/digests/arxiv-2402-00159.md) |
 | `src-hf-dataset-allenai-pes2o` | `dataset` | `ODC-BY-1.0` | `full_markdown_snapshot` | — | [hf-dataset-allenai-pes2o.md](../../sources/open-cards/hf-dataset-allenai-pes2o.md) |

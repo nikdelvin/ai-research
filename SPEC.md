@@ -724,7 +724,7 @@ Audited quarterly via the free **SEC EDGAR XBRL JSON API** (`data.sec.gov`) plus
 
 ### 8.3 Historical Tech-Bubble and GPT Comparative Cliometrics (1840–2025)
 
-Stored in `data/registries/historical-bubbles.yaml` to empirically test whether the 2022–2026+ AI buildout mirrors classic **Carlota Perez Installation-Phase Frenzies** or breaks historical precedent:
+Stored in `data/macro/historical-bubbles.yaml` to empirically test whether the 2022–2026+ AI buildout mirrors classic **Carlota Perez Installation-Phase Frenzies** or breaks historical precedent:
 
 | Historical Cycle | Peak CapEx (% GDP) | Asset Useful Life | Buildout → Macro Productivity Lag | Investor Patience Window | Key Red Flags & Post-Reset Outcome |
 | :--- | :---: | :---: | :---: | :---: | :--- |
@@ -735,7 +735,7 @@ Stored in `data/registries/historical-bubbles.yaml` to empirically test whether 
 | **Genomics / Biotech (2000)** | Moderate VC/Public | IP-based | ~15–20 years | ~2–3 years | Sequencing breakthroughs outpaced clinical wet-lab translation → sharp biotech crash; steady long-term revolution. |
 | **Cleantech / Solar (2008–2012)** | Moderate | 20–25 years | ~10–15 years | ~3–4 years | Commodity manufacturing price collapse crushed early VCs while making solar globally dominant. |
 | **Autonomous Vehicles (2015–2025)** | ~USD 100B+ cumulative | 3–5 yr hardware | ~10+ years (ongoing) | ~6–7 years | "99% works, last 1% tail-risk" delayed deployment past 2018–2020 promises → 2022–23 consolidation before steady Waymo scaling. |
-| **AI Infrastructure Supercycle (2022–Present)** | *Tracked live* | **3–6 years (GPUs)** | *Tracked live* | *Tracked live* | *Tested neutrally against both sustainable-ROI and bubble-reset thresholds below.* |
+| **AI Infrastructure Supercycle (2022–Present)** | `1.55–2.82%` US GDP (`Y034` `2.844%`) | **3–6 years (GPUs; `4.5 yr` core)** | *Tracked live* | `16` qtrs elapsed *(ongoing)* | `#2` Shiller CAPE **`41.09`** (`2026-08`); `$709.807B` True-TTM 5-hyperscaler CapEx (`P4.21`); tested neutrally below. |
 
 ### 8.4 The Macroeconomic Labor-Displacement and Aggregate-Demand Paradox
 
@@ -756,6 +756,8 @@ We model and empirically monitor **three competing macroeconomic equilibria** vi
 | **Enterprise Productivity RCTs** | Replicated multi-sector RCTs show >=20–30% real wall-clock productivity gains and autonomous end-to-end reliability. | RCTs remain flat/modest (<10%) or reveal hidden verification/rework overhead; enterprise pilot churn spikes. |
 | **Capital & Credit Markets** | Hyperscaler ROIC stabilizes/rises; neocloud debt trades cleanly at tight spreads without equity dilution spirals. | Hyperscaler FCF turns sharply negative, investors punish CapEx announcements, SPV/neocloud defaults or restructurings appear. |
 | **Physical & Macro Balance** | Grid/power scaling clears smoothly; demand elasticity / reinstatement sustains consumer purchasing power. | Multi-year grid/zoning delays strand capital, or acute labor/political backlash triggers restrictive moratoria. |
+
+> **Phase 4 Empirical Calibration Note (`2026-12-27`, `P4.12–P4.23`)**: Live SQLite baselines confirm `$709.807B` True-TTM 5-hyperscaler CapEx (`+$18.290B` FCF, `-$76.289B` SBC-adjusted FCF; 4-tier leverage `0.79× → 1.24× → 2.60× → 3.14×`), `$1,014.01B–$1,861.98B/yr` steady-state AI revenue hurdle (`P4.21`), `16` elapsed AI cycle quarters vs. `18`-qtr completed median (`n=7`, `#2` Shiller CAPE `41.09`, `Y034 2.844%` GDP; `P4.22`), and `0/16` macroeconomic demand-collapse triggers hit despite `3.57×` COE/GDP pace acceleration (`-22.1 → -36.5 → -78.9 bps/yr`, `P4.23`). All Ring 2 analyses are strictly academic economic research, not investment advice.
 
 ---
 
@@ -837,6 +839,8 @@ To test objectively whether frontier lab reports (Anthropic, OpenAI, Google Deep
    - *Contamination Exposure*: Compare static public benchmark gains against live/private holdouts (`LiveCodeBench`, `FrontierMath`, `ARC-AGI-2`).
    - *Ecological Reality Check*: Compare claims against real-world human productivity RCTs.
    - *Retrospective Forecast Calibration*: Score prior 12–36 month lab predictions via **Brier Score** against realized outcomes.
+
+> **Phase 4 Empirical Calibration Note (`2026-12-27`, `P4.24–P4.32`)**: All `13/13` structural blockers carry verified primary `source_ids` (`data/registries/blockers.yaml`). Ring 4 now tracks **`47` ecological ground-truth studies across `6` pillars** (`20` ctrl, `27` obs/discrete, `45/45` SHA, `0` `tier4`; `P4.24` + `P4.26`), **`39` frontier-lab claim audits** (`34` resolved, `5` pending/unverifiable; `P4.25`), **`181` defensive-only AI security audits across `8/8` `SecurityDomainSchema` domains** (`19` confirmed incidents, `0` deferred; `P4.26–P4.31`), and **`56` pre-registered / baseline forecasts** (`34` preregistered + `22` external, `6` resolved, `55/56` SHA; valid `2030`/`2040` Regime `A`–`E` simplices with `H = 2.1673` / `2.2590` bits, dominant `regime-b-jagged-tool-ai` `0.32` / `0.28`; `P4.32`). See [`content/audits/structural-blockers-and-regimes.md`](content/audits/structural-blockers-and-regimes.md).
 
 ---
 

@@ -44,7 +44,7 @@
 
 **`P3.07` Byte-vs-Token Audit Finding**: Multiplying `The Pile` Table 1 GiB shares by Table 7 exact GPT-2 `L_T/L_B` ratios shifts `GitHub` **`+3.89pp`** (`7.59% → 11.48%`) and `DM Mathematics` `+2.21pp` (`1.24% → 3.45%`) while cutting `Pile-CC` `-3.88pp` (`18.11% → 14.23%`). **Legal Warning**: Because `The Pile` included `Books3`, later `L4` open-science suites (`OLMo`, `Common Pile / Comma`) stripped `Books3` entirely to eliminate third-party copyright exposure.
 
-## 5. Release-Day vs. Independent Evaluations (`14` Rows, `11` Benchmarks)
+## 5. Release-Day vs. Independent Evaluations (`13` Rows, `12` Benchmarks)
 
 | Benchmark | Version | Score | Unit | Harness | Observed | Source |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- |
@@ -58,11 +58,10 @@
 | `bench/gpqa-main` | `hf-open-llm-v2-raw` | **24.66** | `pct` | `hf-open-llm-v2 (fp16)` | `2024-06-12` | `src-hf-open-llm-v2-2026-12-25` |
 | `bench/ifeval` | `strict` | **24.71** | `pct` | `lm-eval-harness (HF v2)` | `2026-03-19`* | `src-evaleval-eee-warehouse-2026-12-24` |
 | `bench/gsm8k` | `hf-open-llm-v1` | **1.74** | `pct` | `hf-open-llm-v1 (fp16)` | `2023-09-09` | `src-hf-open-llm-v1-2026-12-25` |
-| `bench/math` *(dup)* | `level-5` | **1.66** | `pct` | `lm-eval-harness (HF v2)` | `2026-03-19`* | `src-evaleval-eee-warehouse-2026-12-24` |
-| `bench/math-level-5` *(dup)* | `hf-open-llm-v2-raw` | **1.66** | `pct` | `hf-open-llm-v2 (fp16)` | `2024-06-12` | `src-hf-open-llm-v2-2026-12-25` |
+| `bench/math` | `level-5` | **1.66** | `pct` | `lm-eval-harness (HF v2)` | `2026-03-19`* | `src-evaleval-eee-warehouse-2026-12-24` |
 | `bench/mmlu-pro` | `v1` | **11.09** | `pct` | `lm-eval-harness (HF v2)` | `2026-03-19`* | `src-evaleval-eee-warehouse-2026-12-24` |
 
-*\*`EEE` retrieval date (`2026`), not original run date. Note duplicate `bench/math [level-5]` vs `bench/math-level-5` (`1.66%` — same HF Open LLM v2 run; flagged for Wave 1 deduplication). Zero `self_reported` rows and zero `composites`/`pricing_perf`.*
+*\*`EEE` retrieval date (`2026`), not original run date. **Flag `#2` Resolved (Wave 1 `d3d6569`)**: Duplicate `bench/math-level-5 [hf-open-llm-v2-raw]` (`1.66%`, identical HF Open LLM v2 run) removed (`14 → 13` evals), retaining canonical `bench/math [level-5]`. Zero `self_reported` rows and zero `composites`/`pricing_perf`.*
 
 ## 6. Cross-Ring Epistemic Significance & Counter-Evidence
 

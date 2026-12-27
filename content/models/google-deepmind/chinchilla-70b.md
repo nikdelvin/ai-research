@@ -28,7 +28,7 @@
 | Field | Canonical Value (`comp-epoch-google-deepmind-chinchilla-70b`) | Source / Audit Note |
 | :--- | :--- | :--- |
 | **Training FLOPs (Mid)** | `5.76e+23` (`low`/`high`: `null`) | `disclosed_exact`, `confidence: high` (Table 3; matched to `Gopher 280B`) |
-| **Training Tokens** | **`1.4T`** | **`20.00` tokens/param exact** (`5.88×` vs. Epoch's `GPT-3` `0.238T`; `4.67×` vs. Brown et al. `300B`) |
+| **Training Tokens** | **`1.4T`** | **`20.00` tokens/param exact** (`4.67×` vs. primary-paper `GPT-3` `comp-paper-openai-gpt-3-175b` `0.300T` added in W1; `5.88×` vs. preserved Epoch subset `comp-epoch-openai-gpt-3-175b` `0.238T`) |
 | **Hardware & Precision** | `Google TPU v4, Google TPU v3` · `BF16` | Chip count, training hours, power MW, and USD cost undisclosed (`null`) |
 | **FLOP vs. `GPT-3 175B`** | **`1.83×`** | Yet **`2.5×` smaller** at inference time — slashing serving VRAM and cost |
 

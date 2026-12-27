@@ -66,7 +66,7 @@
 ## 6. Composites & Pricing (`4` Composite Rows · `2` Pricing Rows)
 
 - **`epoch_eci [eci-2026-12]`**: **`128.24`** `[125.28, 130.93]` (`2024-07-23`) — just `0.32` ECI below `GPT-4o` (`128.56`).
-- **Audit Flag (Sparse Historical Snapshots)**: Only **`1` snapshot per LMArena index** (`2026-12-23`, FP8: `text 1281.84` [`59,656` votes], `style-control 1333.76`, `code 1283.41`) and **`2` pricing rows** (`litellm:togetherai`, `2026-09-30..12-24`, flat **`$3.50/M`** [`$3.50/$3.50`]) exist on canonical `llama-3.1-405b` — earlier `2024–2025` LMArena/host points are missing, queued for Phase 4 Wave 1. No `METR` horizon score recorded.
+- **Audit Flag `#9` (Preserved — Sparse Historical Snapshots)**: Only **`1` snapshot per LMArena index** (`2026-12-23`, FP8: `text 1281.84` [`59,656` votes], `style-control 1333.76`, `code 1283.41`) and **`2` pricing rows** (`litellm:togetherai`, `2026-09-30..12-24`, flat **`$3.50/M`** [`$3.50/$3.50`]) exist on canonical `llama-3.1-405b` — earlier `2024–2025` LMArena/host points are absent from upstream snapshots. No `METR` horizon score recorded.
 
 ## 7. Cross-Ring Epistemic Significance & Counter-Evidence
 
@@ -77,7 +77,7 @@
 
 | Source ID | Kind | License | Mode | Citations (Vel/yr) | Local Artifact |
 | :--- | :--- | :--- | :--- | :---: | :--- |
-| `src-arxiv-2407-21783` | `paper` | `arXiv-Non-Exclusive-Distribution` | `structured_digest_only` | `33,717` (`16,179.0/yr`) | arXiv metadata + OpenAlex citations *(digest queued Wave 2)* |
+| `src-arxiv-2407-21783` | `paper` | `arXiv-Non-Exclusive-Distribution` | `structured_digest_only` | `33,717` (`16,179.0/yr`) | [arxiv-2407-21783.md](../../sources/digests/arxiv-2407-21783.md) *(Flag `#6` resolved W2 `2539a54`)* |
 | `src-hf-card-meta-ai-llama-3-1-405b` | `model_card` | `Llama-3.1-Community` | `structured_digest_only` | — | [hf-card-meta-ai-llama-3-1-405b.md](../../sources/digests/hf-card-meta-ai-llama-3-1-405b.md) |
 | `src-e2-meta-fb-ig-ai-privacy-2024` | `policy_doc` | `Proprietary` | `structured_digest_only` | — | [e2-meta-fb-ig-ai-privacy-2024.md](../../sources/digests/e2-meta-fb-ig-ai-privacy-2024.md) |
 | `src-e3-kadrey-v-meta-ndcal-2025-2026` | `court_docket` | `CC0-1.0` | `structured_digest_only` | — | [e3-kadrey-v-meta-ndcal-2025-2026.md](../../sources/digests/e3-kadrey-v-meta-ndcal-2025-2026.md) |

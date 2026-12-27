@@ -1,8 +1,9 @@
 # Geopolitical Tensions, Export Controls & Conflict Scenarios Across the AI Supply Chain (`2020–2026`)
 
-> **Epistemic Status**: `[EVIDENCE]` · Step `P4.09` (Ring 2/3/4) · Snapshot Date: `2026-12-26`  
+> **Epistemic Status**: `[EVIDENCE]` · Step `P4.09` (Ring 2/3/4) · Snapshot Date: `2026-12-26` *(Wave 1/2 sync: repaired USGS bash-`$` title/description corruptions, backfilled `linked_org_ids`, current repo `1,828` `100%` local `.md` sources)*  
 > **Primary SQLite View**: `v_geopolitical_export_controls` (`33` `infrastructure_non_ip` rows across `4` bilateral theaters; `v_copyright_litigation_timeline` strictly isolated at `46` Ring 1B rows)  
-> **Scope Boundary**: Statutory export controls, retaliatory mineral regimes, allied licensing friction, and military/gray-zone escalation scenarios only. Natural/climate hazards (`Hualien M7.4`, `Hurricane Helene`, `Taiwan 2021 drought`, `freshwater-arid-hubs`) are deferred to `P4.10`; cascading DAG blast-radius modeling (`blockers.yaml`) is deferred to `P4.11`; Brier-scored conflict probabilities (`forecasts.jsonl`) are deferred to `P4.32`.
+> **Academic Research & Non-Investment-Advice Notice**: Strictly academic geopolitical, export-control, and industrial-policy research anchored in official Federal Register notices, government releases, and public filings; not financial or investment advice.  
+> **Scope Boundary**: Statutory export controls, retaliatory mineral regimes, allied licensing friction, and military/gray-zone escalation scenarios only. Natural/climate hazards (`Hualien M7.4`, `Hurricane Helene`, `Taiwan 2021 drought`, `freshwater-arid-hubs`) were completed in [`P4.10`](./supply-chain-disasters-and-climate.md); cascading DAG blast-radius modeling (`blockers.yaml`) in [`P4.11`](./ai-supply-chain-spof-fragility.md); Brier-scored conflict probabilities (`forecasts.jsonl`, `56` rows) in [`P4.32`](../audits/preregistered-forecasts-v1.md).
 
 ---
 

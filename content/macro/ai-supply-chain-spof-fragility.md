@@ -1,6 +1,7 @@
 # End-to-End AI Supply-Chain SPOF Fragility, Compound Shock Modeling & Regime Transmission (`P4.11`)
 
-> **Ring 2 Capstone Synthesis (`[THEORY]`)** · **Date**: `2026-12-26` · **Canonical Engine**: `bun run analyze:spof [--json]` (`packages/cli/src/spof-dag-analysis.ts`) · **SQLite View**: `v_spof_blast_radius` (#28 of 28 views / 29 JSON exports) · **Evidence Tier**: `E4` empirical topology + `E5_STRUCTURAL_ESTIMATE` parametric shock envelopes (`forecasts.jsonl` intentionally untouched for `P4.32`).
+> **Ring 2 Capstone Synthesis (`[THEORY]`)** · **Date**: `2026-12-26` · **Canonical Engine**: `bun run analyze:spof [--json]` (`packages/cli/src/spof-dag-analysis.ts`) · **SQLite View**: `v_spof_blast_radius` (#28 of `48` current views / `49` JSON exports) · **Evidence Tier**: `E4` empirical topology + `E5_STRUCTURAL_ESTIMATE` parametric shock envelopes (`forecasts.jsonl` subsequently populated with `56` rows in [`P4.32`](../audits/preregistered-forecasts-v1.md)).
+> **Academic Research & Non-Investment-Advice Notice**: Strictly academic supply-chain topology, industrial-concentration, and risk-engineering research anchored to public filings and government datasets; not financial or investment advice.
 >
 > **Companion Audited Dossiers**: [Epoch Data Centers (`P4.03`)](./epoch-frontier-datacenters-2026.md) · [Epoch Chip Sales (`P4.04`)](./epoch-ai-chip-sales-2026.md) · [Europe EUV Triopoly (`P4.05`)](./spof-europe-euv-monopolies.md) · [East-Asia Silicon & HBM (`P4.06`)](./spof-east-asia-silicon-hbm.md) · [US Design, Quartz & Power (`P4.07`)](./spof-us-design-power-quartz.md) · [Country Geography & Corridors (`P4.08`)](./supply-chain-country-geography.md) · [Geopolitical Tensions (`P4.09`)](./supply-chain-geopolitical-tensions.md) · [Disasters & Climate (`P4.10`)](./supply-chain-disasters-and-climate.md)
 
@@ -228,10 +229,10 @@ We preserve the exact **`13`-blocker constitution** (`SPEC.md` §10.1, `order: 1
 
 ## 8. Methodology, Assumptions & Downstream Handoffs
 
-- **Sources & Integrity**: `sources.jsonl` stays untouched at **`1,388` verified rows** (`0` fabricated citations). All DAG metrics reconcile 1:1 with `v_spof_blast_radius` (`viewParityVerified: true`) and `v_chip_supply_quarterly` (`2026-Q2` complete 6-vendor panel).
+- **Sources & Integrity**: `sources.jsonl` held **`1,388`** rows at `P4.11` and now holds **`1,828` verified `100.0%` local `.md` rows** post-Wave-2 `2539a54` (`13/13` blockers cited; `0` fabricated citations). All DAG metrics reconcile 1:1 with `v_spof_blast_radius` (`viewParityVerified: true`) and `v_chip_supply_quarterly` (`2026-Q2` complete 6-vendor panel).
 - **Key Parametric Limits**: Annual cluster hazards in §4 assume time-homogeneous Poisson arrivals (`memoryless` — ignoring cyclical tension escalation or Nankai stress accumulation post-last rupture) and treat severe silicon halts and growth throttles as independent when multiplying the dual-shock overlap term (a *lower bound* if geopolitical escalation coincides with infrastructure strain).
 - **Downstream Handoffs**:
   - **`P4.12` (SEC EDGAR XBRL Financials)**: Tests hyperscaler CapEx, depreciation, and `ASC 280` customer concentration against these physical bottlenecks (`+33.2173 GW` / `+$949.62B` unbuilt).
-  - **`P4.18`–`P4.19` (LBNL *Queued Up* & Permitting)**: Expands `blk/energy-grid-zoning-ceilings` with queue-time and moratorium datasets.
-  - **`P4.32` (Pre-Registered Brier-Scored Forecasts)**: Converts selected structural hypotheses into timestamped, git-anchored forecasts inside `data/audits/forecasts.jsonl` (`0` rows today).
+  - **`P4.18`–`P4.19` (LBNL *Queued Up* & Permitting)**: Expanded `blk/energy-grid-zoning-ceilings` with queue-time and moratorium datasets (`37` total cited sources post-W1).
+  - **`P4.32` (Pre-Registered Brier-Scored Forecasts)**: Completed — [`preregistered-forecasts-v1.md`](../audits/preregistered-forecasts-v1.md) registers **`56`** timestamped, git-anchored rows inside `data/audits/forecasts.jsonl`.
   - **`P5.03` (Ring 2B Robotics Chokepoint Audit)**: Completes the remaining `3` unaudited nodes (`ndfeb-rare-earth-magnets`, `precision-robot-actuators`, `dexterous-tactile-hands`), lifting DAG coverage from `16/19` to `19/19`.

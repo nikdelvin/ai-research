@@ -4,7 +4,7 @@
 - **Snapshot Date**: `2026-12-26` (`src-epoch-data-centers-2026-12-26`, `CC-BY-4.0`)
 - **Upstream Archive**: [`data_centers.zip`](https://epoch.ai/data/data_centers/data_centers.zip) (`129,218 B`, SHA-256 `6cace0392b62847e2eaa4add138c1744776b11ba9144d6cda5b45639786f8650`)
 - **Canonical SQLite Surface**: `data_centers` (`101` campuses), `v_datacenter_pipeline` (`23`rd SQL view / `24` JSON exports), enforced by `validator.ts` Pass `4s`
-- **Academic Scope Notice**: Infrastructure economics research derived strictly from public satellite-verified datasets and public regulatory/utility disclosures; not financial or investment advice.
+- **Academic Research & Non-Investment-Advice Notice**: Infrastructure economics research derived strictly from public satellite-verified datasets and public regulatory/utility disclosures; not financial or investment advice.
 
 ---
 

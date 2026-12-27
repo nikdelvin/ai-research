@@ -2,7 +2,7 @@
 
 > **Ring 2 Empirical Dossier (`Paper III` / `Paper IV`)** · **Date**: `2026-12-26` · **SQLite View**: `v_grid_land_zoning_policy` (`36` canonical `append_only` rows; `E1=7`, `E2=12`, `E3=17`, `0` nulls) · **Parent Fleet**: `101` Epoch AI frontier campuses (`21.248 GW` active → `54.465 GW` planned, `P4.03`) · **Coupled Grid/Tariff Panel**: `2,823` `P4.18` rows (`LBNL`, `EIA Form 861M`, `IEA`, `CSO Ireland`).
 >
-> *Scope Notice*: Strictly academic energy-systems, land-use, and industrial-policy research anchored in audited SEC EDGAR filings, Federal Register records, regulatory dockets, and verified public press releases. Zero investment advice, zero anti-bot/WAF bypassing (`content_sha256: null` recorded honestly on `7` WAF-403/timeout hosts).
+> **Academic Research & Non-Investment-Advice Notice**: Strictly academic energy-systems, land-use, and industrial-policy research anchored in audited SEC EDGAR filings, Federal Register records, regulatory dockets, and verified public press releases. Zero investment advice, zero anti-bot/WAF bypassing (`content_sha256: null` recorded honestly on `7` WAF-403/timeout hosts).
 
 ---
 

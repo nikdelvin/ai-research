@@ -2,7 +2,7 @@
 
 - **Step / Ring**: `P4.05` · Ring 2 / Ring 3 (`Paper III` / `Paper IV` / `Paper V` — Physical Infrastructure & Geopolitical Chokepoints)
 - **Audit Date**: `2026-12-26`
-- **Canonical SQLite Surface**: `supply_chokepoints` (`19` total DAG nodes; `3` European EUV nodes audited with `last_audited_at = '2026-12-26'`), `v_supply_chokepoints_dag` (`25`th SQL view / `26` JSON exports), `orgs` (`asml`, `carl-zeiss-smt`, `trumpf`), `sources` (`+11` deep-linked `metadata_only` rows), enforced by `validator.ts` Pass `4u`
+- **Canonical SQLite Surface**: `supply_chokepoints` (`19` total DAG nodes; `3` European EUV nodes audited with `last_audited_at = '2026-12-26'`), `v_supply_chokepoints_dag` (`25`th SQL view / `26` JSON exports), `orgs` (`asml`, `carl-zeiss-smt`, `trumpf`), `sources` (`+11` deep-linked `metadata_only` rows; **post-Wave-2 `2539a54`: `9/11` SHA-verified, `2` honest `null`-SHA WAF-403 hosts**), enforced by `validator.ts` Pass `4u`
 - **Cross-Ring Links**: Paper VIII Finding #40 (`find-europe-euv-triopoly-capacity-ceiling-and-asymmetric-disruption-2026`), `mech-spof-geopolitics-vs-defense-floor`, `blk/geopolitical-chokepoint-shock`, `blk/energy-grid-zoning-ceilings`
 - **Academic Scope Notice**: Strictly academic semiconductor supply-chain and industrial-concentration research anchored to audited public filings (`SEC EDGAR`, corporate annual reports) and live SQLite data (`P4.03`, `P4.04`); not investment advice.
 
@@ -62,7 +62,7 @@ Extracted directly from the cached **FY 2025 Form 20-F** (`src-asml-20f-fy2025`,
 
 ### 2.3 `TRUMPF SE + Co. KG` (`Ditzingen / Schramberg, DE`) & `Cymer / ASML` (`San Diego, CA` / `Pyeongtaek, KR`)
 
-- **`TRUMPF` (`trumpf`, founded `1923`, WAF-403 on `trumpf.com` → honest `content_sha256: null`)**: Sole supplier of the **`30–40 kW+` CO₂ tin-plasma drive laser amplifiers** (`>450,000` individual parts, **`17–20+` metric tons** on next-generation high-energy units) manufactured across **Ditzingen** (integration) and **Schramberg** (`TRUMPF Laser SE`). EUV business-field revenue cycled **`€943M` (FY23/24) → `€724M` (FY24/25) → `€791M` (FY25/26, ended `Jun 30, 2026`, `+9.2%` YoY)** — roughly `12.9%` of ZEISS SMT's FY25/26 segment revenue, reflecting cyclical system deliveries and multi-year inventory buffering.
+- **`TRUMPF` (`trumpf`, founded `1923`; Wave 2 `2539a54` SHA-256 verified `452356308f4b...` via `content/sources/digests/trumpf-euv-lithography-fy2025-26.md`, lifting `P4.05` from `8→9` SHA-verified / `3→2` honest `null`-SHA WAF-403 hosts)**: Sole supplier of the **`30–40 kW+` CO₂ tin-plasma drive laser amplifiers** (`>450,000` individual parts, **`17–20+` metric tons** on next-generation high-energy units) manufactured across **Ditzingen** (integration) and **Schramberg** (`TRUMPF Laser SE`). EUV business-field revenue cycled **`€943M` (FY23/24) → `€724M` (FY24/25) → `€791M` (FY25/26, ended `Jun 30, 2026`, `+9.2%` YoY)** — roughly `12.9%` of ZEISS SMT's FY25/26 segment revenue, reflecting cyclical system deliveries and multi-year inventory buffering.
 - **`Cymer` (wholly-owned ASML subsidiary, acquired `2013`)**: Operates in **San Diego, CA** (tin-droplet LPP `13.5 nm` EUV light-source R&D and assembly, firing `50,000` molten tin droplets/second struck by dual-pulse TRUMPF CO₂ lasers) and **Pyeongtaek, South Korea** (light-source manufacturing extended to **`13,000 m²` in 2025**, per Form 20-F). Note again that **`Lasertec`** (Yokohama, JP) inside the same composite DAG node is audited in `P4.06`.
 
 ---
