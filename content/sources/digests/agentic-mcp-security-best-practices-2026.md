@@ -9,7 +9,7 @@
 | **Source ID** | `src-agentic-mcp-security-best-practices-2026` |
 | **Kind** | `policy_doc` |
 | **Authors / Organization** | Model Context Protocol Maintainers |
-| **Published** | `2026-12-27` |
+| **Published** | `2026-12-26` |
 | **Captured** | `2026-12-26T23:58:00Z` |
 | **Canonical URL** | https://modelcontextprotocol.io/specification/draft/basic/security_best_practices |
 | **License SPDX** | `MIT` |

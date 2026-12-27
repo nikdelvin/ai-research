@@ -5195,6 +5195,28 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
           storage_mode: 'structured_digest_only',
           content_sha256: null,
           local_path: badLocalDigestRel
+        },
+        {
+          source_id: 'src-p4ag-pub-after-cap',
+          source_kind: 'policy_doc',
+          title: 'Published After Captured Test',
+          authors_or_org: 'Test Org',
+          published_at: '2026-12-27',
+          captured_at: '2026-12-26T23:58:00Z',
+          canonical_url: 'https://example.org/p4ag/pub-after-cap',
+          license_spdx: 'CC-BY-4.0',
+          storage_mode: 'metadata_only'
+        },
+        {
+          source_id: 'src-p4ag-pub-eq-cap',
+          source_kind: 'policy_doc',
+          title: 'Published Equal Captured Control Test',
+          authors_or_org: 'Test Org',
+          published_at: '2026-12-26',
+          captured_at: '2026-12-26T23:58:00Z',
+          canonical_url: 'https://example.org/p4ag/pub-eq-cap',
+          license_spdx: 'CC-BY-4.0',
+          storage_mode: 'metadata_only'
         }
       ]
       writeFileSync(sourcesPath, `${origSources}\n${badSources.map((r) => JSON.stringify(r)).join('\n')}\n`, 'utf-8')
@@ -5276,6 +5298,15 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
             e.message.includes('unlinked digest guard')
         )
       ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.pass === 'policy' &&
+            e.location.includes('src-p4ag-pub-after-cap') &&
+            e.message.includes('temporal-causality guard')
+        )
+      ).toBe(true)
+      expect(rep.errors.some((e) => e.location.includes('src-p4ag-pub-eq-cap'))).toBe(false)
       expect(
         rep.errors.some(
           (e) =>
@@ -5562,7 +5593,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     expect(violations).toEqual([])
   })
 
-  test('non-government structured_digest_only cached HTMLs declaring All Rights Reserved without CC never carry permissive snapshot licenses (R4 D2)', () => {
+  test('non-government structured_digest_only cached HTMLs declaring All Rights Reserved or non-commercial restrictions without permissive grants never carry permissive snapshot licenses (R4 D2, R5 D1)', () => {
     const rawRoot = join(REPO_ROOT, '.cache', 'raw')
     const htmlBySha = new Map<string, string>()
     const walkHtml = (dir: string): void => {
@@ -5612,7 +5643,13 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       checked += 1
       const hasArr = /all rights reserved/i.test(html)
       const hasCc = /creativecommons\.org\/(?:licenses|publicdomain)|cc[- ]by/i.test(html)
-      if (hasArr && !hasCc) {
+      const hasNonComm =
+        /commercial use is prohibited|non[- ]commercial use only|intended only for academic research/i.test(html)
+      const hasPermissiveGrant =
+        /creativecommons\.org\/(?:licenses|publicdomain)|cc[- ]by(?![- ]nc)|\bapache(?:\s+license)?\s+2\.0\b|\bmit\s+license\b/i.test(
+          html
+        )
+      if ((hasArr && !hasCc) || (hasNonComm && !hasPermissiveGrant)) {
         violations.push(`${row.source_id} (${host}): ${row.license_spdx}`)
       }
     }
@@ -5771,6 +5808,86 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       }
     })
     expect(rowsChecked).toBeGreaterThanOrEqual(15)
+    expect(violations).toEqual([])
+  })
+
+  test('ATTRIBUTION.md and findings.jsonl never flag 100%-SHA-captured hosts as WAF-403 / null-SHA (R5 D3)', () => {
+    const rows = readFileSync(join(REPO_ROOT, 'data', 'observations', 'sources.jsonl'), 'utf-8')
+      .split('\n')
+      .filter((l) => l.trim().length > 0)
+      .map((l) => JSON.parse(l) as { canonical_url: string; content_sha256: string | null })
+
+    const byHost = new Map<string, { total: number; nullSha: number }>()
+    for (const row of rows) {
+      const host = new URL(row.canonical_url).hostname.replace(/^www\./i, '').toLowerCase()
+      const entry = byHost.get(host) ?? { total: 0, nullSha: 0 }
+      entry.total += 1
+      if (!row.content_sha256) entry.nullSha += 1
+      byHost.set(host, entry)
+    }
+
+    const hostRe = /\b([a-z0-9-]+(?:\.[a-z0-9-]+)+)\b/gi
+    const wafClausePatterns = [
+      /(?:honest\s+`?null`?(?:-SHA|\s+SHA(?:-256)?|\s+`?content_sha256)?|content_sha256:\s*null|WAF-403(?:\/timeout)?\s+hosts?\s*:)[^;)\n|]*/gi,
+      /`?[a-z0-9-]+(?:\.[a-z0-9-]+)+`?\s*\([^)\n]*(?:null`?\s*SHA|WAF-403|HTTP\s*`?403`?)[^)\n]*\)/gi,
+      /hosts?\s*\(([^)\n]+)\)\s+(?:returned|hit)\s+(?:WAF-403|HTTP\s*403)/gi,
+      /`?[a-z0-9-]+(?:\.[a-z0-9-]+)+`?\s+(?:WAF-403|JS challenge|DataDome|CloudFront|Cloudflare)/gi,
+      /\(([^)\n]+)\)\s*[^;)\n|]*(?:returned|hit)\s+(?:HTTP\s*`?403`?|WAF-403)/gi
+    ]
+
+    const extractFlaggedHosts = (text: string): string[] => {
+      const flagged = new Set<string>()
+      for (const re of wafClausePatterns) {
+        re.lastIndex = 0
+        for (const m of text.matchAll(re)) {
+          const seg = m[0]
+          for (const hm of seg.matchAll(hostRe)) {
+            const candidate = hm[1]?.toLowerCase().replace(/^www\./, '')
+            if (candidate && byHost.has(candidate)) flagged.add(candidate)
+          }
+        }
+      }
+      return [...flagged]
+    }
+
+    const checkedHosts = new Set<string>()
+    const violations: string[] = []
+
+    const attributionLines = readFileSync(join(REPO_ROOT, 'ATTRIBUTION.md'), 'utf-8').split('\n')
+    attributionLines.forEach((line, idx) => {
+      for (const host of extractFlaggedHosts(line)) {
+        checkedHosts.add(host)
+        const stats = byHost.get(host)
+        if (stats && stats.nullSha === 0) {
+          violations.push(`ATTRIBUTION.md:${idx + 1} flags ${host} (${stats.total}/${stats.total} SHA-verified)`)
+        }
+      }
+    })
+
+    const findings = readFileSync(join(REPO_ROOT, 'data', 'synthesis', 'findings.jsonl'), 'utf-8')
+      .split('\n')
+      .filter((l) => l.trim().length > 0)
+      .map(
+        (l) =>
+          JSON.parse(l) as {
+            finding_id: string
+            headline_claim?: string
+            quantitative_effect_summary?: string
+            counter_evidence_and_limits?: string
+          }
+      )
+    for (const f of findings) {
+      const prose = `${f.headline_claim ?? ''} ${f.quantitative_effect_summary ?? ''} ${f.counter_evidence_and_limits ?? ''}`
+      for (const host of extractFlaggedHosts(prose)) {
+        checkedHosts.add(host)
+        const stats = byHost.get(host)
+        if (stats && stats.nullSha === 0) {
+          violations.push(`${f.finding_id} flags ${host} (${stats.total}/${stats.total} SHA-verified)`)
+        }
+      }
+    }
+
+    expect(checkedHosts.size).toBeGreaterThanOrEqual(18)
     expect(violations).toEqual([])
   })
 })

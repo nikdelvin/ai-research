@@ -4467,6 +4467,23 @@ export const validateDataset = (rootDir: string): ValidationReport => {
       })
     }
 
+    const pubDate =
+      typeof row.published_at === 'string' && /^\d{4}-\d{2}-\d{2}/.test(row.published_at)
+        ? row.published_at.slice(0, 10)
+        : null
+    const capDate =
+      typeof row.captured_at === 'string' && /^\d{4}-\d{2}-\d{2}/.test(row.captured_at)
+        ? row.captured_at.slice(0, 10)
+        : null
+    if (pubDate !== null && capDate !== null && pubDate > capDate) {
+      errors.push({
+        pass: 'policy',
+        table: 'sources',
+        location: loc,
+        message: `Pass 4ag temporal-causality guard: published_at "${row.published_at}" is strictly later than captured_at "${row.captured_at}"`
+      })
+    }
+
     const localPath = typeof row.local_path === 'string' && row.local_path.length > 0 ? row.local_path : null
     if (localPath !== null) {
       const existing = seenLocalPaths.get(localPath)

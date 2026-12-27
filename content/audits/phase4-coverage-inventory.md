@@ -52,16 +52,16 @@
 | `src-agentic-camel-2503-18813` | B_dedicated_primary_url | digest_md | 873f10ca99e0 | 1,283 (638.5 /yr) | CC-BY-4.0 | 2025-06-24 |
 | `src-agentic-carlini-poison-2302-10149` | B_dedicated_primary_url | digest_md | a8666646fbfd | 668 (263.5 /yr) | arXiv-Non-Exclusive-Distribution | 2024-05-06 |
 | `src-agentic-echoleak-2509-10540` | B_dedicated_primary_url | digest_md | e992297c545d | 117 (58.5 /yr) | CC-BY-4.0 | 2025-09-06 |
-| `src-agentic-google-model-armor-docs-2026` | B_dedicated_primary_url | digest_md | 9b51d65f6a60 | `not_applicable` (n/a (non-paper)) | All-Rights-Reserved | 2026-12-27 |
-| `src-agentic-hf-safetensors-docs-2026` | B_dedicated_primary_url | digest_md | f57a482523ac | `not_applicable` (n/a (non-paper)) | Apache-2.0 | 2026-12-27 |
-| `src-agentic-hf-security-malware-2026` | B_dedicated_primary_url | digest_md | a628c1f447f3 | `not_applicable` (n/a (non-paper)) | Apache-2.0 | 2026-12-27 |
-| `src-agentic-hf-security-pickle-2026` | B_dedicated_primary_url | digest_md | 7fec625541f7 | `not_applicable` (n/a (non-paper)) | Apache-2.0 | 2026-12-27 |
+| `src-agentic-google-model-armor-docs-2026` | B_dedicated_primary_url | digest_md | 9b51d65f6a60 | `not_applicable` (n/a (non-paper)) | All-Rights-Reserved | 2026-12-26 |
+| `src-agentic-hf-safetensors-docs-2026` | B_dedicated_primary_url | digest_md | f57a482523ac | `not_applicable` (n/a (non-paper)) | Apache-2.0 | 2026-12-26 |
+| `src-agentic-hf-security-malware-2026` | B_dedicated_primary_url | digest_md | a628c1f447f3 | `not_applicable` (n/a (non-paper)) | Apache-2.0 | 2026-12-26 |
+| `src-agentic-hf-security-pickle-2026` | B_dedicated_primary_url | digest_md | 7fec625541f7 | `not_applicable` (n/a (non-paper)) | Apache-2.0 | 2026-12-26 |
 | `src-agentic-injecagent-2403-02691` | B_dedicated_primary_url | digest_md | 409924babe48 | 1,884 (927.5 /yr) | arXiv-Non-Exclusive-Distribution | 2024-08-04 |
 | `src-agentic-instruction-hierarchy-2404-13208` | B_dedicated_primary_url | digest_md | 61f35a451712 | 1,127 (538.5 /yr) | arXiv-Non-Exclusive-Distribution | 2024-04-19 |
 | `src-agentic-invariant-mcp-tool-poisoning-2025` | B_dedicated_primary_url | digest_md | 81fe5f3703c4 | `not_applicable` (n/a (non-paper)) | All-Rights-Reserved | 2025-04-01 |
 | `src-agentic-jfrog-hf-backdoor-2024` | B_dedicated_primary_url | digest_md | a7a3bc2a6c20 | `not_applicable` (n/a (non-paper)) | All-Rights-Reserved | 2024-02-27 |
-| `src-agentic-mcp-security-best-practices-2026` | B_dedicated_primary_url | digest_md | ce498603ad6c | `not_applicable` (n/a (non-paper)) | MIT | 2026-12-27 |
-| `src-agentic-mitre-atlas-data-yaml-2026` | B_dedicated_primary_url | digest_md | c9c23971d0db | `not_applicable` (n/a (non-paper)) | Apache-2.0 | 2026-12-27 |
+| `src-agentic-mcp-security-best-practices-2026` | B_dedicated_primary_url | digest_md | ce498603ad6c | `not_applicable` (n/a (non-paper)) | MIT | 2026-12-26 |
+| `src-agentic-mitre-atlas-data-yaml-2026` | B_dedicated_primary_url | digest_md | c9c23971d0db | `not_applicable` (n/a (non-paper)) | Apache-2.0 | 2026-12-26 |
 | `src-agentic-nist-ai-100-2-e2025` | B_dedicated_primary_url | digest_md | cc7216d00347 | `not_applicable` (n/a (non-paper)) | CC0-1.0 | 2025-03-01 |
 | `src-agentic-nvd-cve-2025-32711` | B_dedicated_primary_url | digest_md | 7420a41d8b42 | `not_applicable` (n/a (non-paper)) | CC0-1.0 | 2025-06-11 |
 | `src-agentic-nvd-cve-2025-49596` | B_dedicated_primary_url | digest_md | 64b2931eee28 | `not_applicable` (n/a (non-paper)) | CC0-1.0 | 2025-06-13 |
@@ -268,7 +268,7 @@
 | `src-cyber-mandiant-mtrends-2026` | B_dedicated_primary_url | digest_md | 91cffdadc79b | `not_applicable` (n/a (non-paper)) | All-Rights-Reserved | 2026-04-23 |
 | `src-cyber-marsh-gimi-2026` | B_dedicated_primary_url | digest_md | e4b90c1ee520 | `not_applicable` (n/a (non-paper)) | All-Rights-Reserved | 2026-04-22 |
 | `src-cyber-munichre-cyber-2024` | B_dedicated_primary_url | digest_md | 9afb893599f1 | `not_applicable` (n/a (non-paper)) | All-Rights-Reserved | 2024-06-11 |
-| `src-cyber-nvd-api-total-2026` | B_dedicated_primary_url | digest_md | 82b369118194 | `not_applicable` (n/a (non-paper)) | CC0-1.0 | 2026-12-27 |
+| `src-cyber-nvd-api-total-2026` | B_dedicated_primary_url | digest_md | 82b369118194 | `not_applicable` (n/a (non-paper)) | CC0-1.0 | 2026-12-26 |
 | `src-cyber-rct-bono-2024-copilot-it-admin` | B_dedicated_primary_url | digest_md | 503bb1a8f081 | `not_applicable` (n/a (non-paper)) | CC-BY-4.0 | 2024-11-01 |
 | `src-cyber-rct-bono-2025-phishing-triage` | B_dedicated_primary_url | digest_md | 810d46e94123 | `not_applicable` (n/a (non-paper)) | CC-BY-4.0 | 2025-11-17 |
 | `src-cyber-rct-pearce-2022-copilot-security` | B_dedicated_primary_url | digest_md | 46b1d13bbbfc | 1,525 (571 /yr) | arXiv-Non-Exclusive-Distribution | 2021-08-20 |
@@ -670,7 +670,7 @@
 | `src-weight-ntia-open-weights-2024` | B_dedicated_primary_url | digest_md | 8b0b434cadaf | `not_applicable` (n/a (non-paper)) | CC0-1.0 | 2024-07-30 |
 | `src-weight-openai-o1-preview-2024` | B_dedicated_primary_url | digest_md | 268865164c00 | `not_applicable` (n/a (non-paper)) | All-Rights-Reserved | 2024-09-12 |
 | `src-weight-rand-rra2849-1-2024` | B_dedicated_primary_url | digest_md | `unreported` (null (WAF/403)) | `unreported` (unindexed non-DOI paper) | All-Rights-Reserved | 2024-05-30 |
-| `src-weight-stanford-alpaca-2023` | B_dedicated_primary_url | digest_md | 03237f956051 | `not_applicable` (n/a (non-paper)) | Apache-2.0 | 2023-03-13 |
+| `src-weight-stanford-alpaca-2023` | B_dedicated_primary_url | digest_md | 03237f956051 | `not_applicable` (n/a (non-paper)) | All-Rights-Reserved | 2023-03-13 |
 | `src-white-1929-crash-jep-1990` | B_dedicated_primary_url | digest_md | 5713dce2f861 | 356 (11.5 /yr) | All-Rights-Reserved | 1990-05-01 |
 | `src-wi-dnr-data-center-oversight-2026` | B_dedicated_primary_url | digest_md | `unreported` (null (WAF/403)) | `not_applicable` (n/a (non-paper)) | All-Rights-Reserved | 2025-12-01 |
 | `src-wiki-busan-summit-2025` | B_dedicated_primary_url | digest_md | 0efeb9cf99e0 | `not_applicable` (n/a (non-paper)) | CC-BY-SA-4.0 | 2026-12-26 |

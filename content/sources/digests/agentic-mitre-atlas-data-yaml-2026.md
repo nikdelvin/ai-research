@@ -9,7 +9,7 @@
 | **Source ID** | `src-agentic-mitre-atlas-data-yaml-2026` |
 | **Kind** | `dataset` |
 | **Authors / Organization** | MITRE Corporation |
-| **Published** | `2026-12-27` |
+| **Published** | `2026-12-26` |
 | **Captured** | `2026-12-26T23:58:00Z` |
 | **Canonical URL** | https://raw.githubusercontent.com/mitre-atlas/atlas-data/main/dist/ATLAS.yaml |
 | **License SPDX** | `Apache-2.0` |

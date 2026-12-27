@@ -9,7 +9,7 @@
 | **Source ID** | `src-agentic-hf-security-pickle-2026` |
 | **Kind** | `policy_doc` |
 | **Authors / Organization** | Hugging Face |
-| **Published** | `2026-12-27` |
+| **Published** | `2026-12-26` |
 | **Captured** | `2026-12-26T23:58:00Z` |
 | **Canonical URL** | https://huggingface.co/docs/hub/en/security-pickle |
 | **License SPDX** | `Apache-2.0` |

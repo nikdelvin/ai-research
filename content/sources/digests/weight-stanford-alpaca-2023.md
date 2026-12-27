@@ -12,7 +12,7 @@
 | **Published** | `2023-03-13` |
 | **Captured** | `2026-12-27T00:40:00Z` |
 | **Canonical URL** | https://crfm.stanford.edu/2023/03/13/alpaca.html |
-| **License SPDX** | `Apache-2.0` |
+| **License SPDX** | `All-Rights-Reserved` |
 | **Storage Mode** | `structured_digest_only` |
 | **Content SHA-256** | `03237f95605121375a9fe154e49dcf9f9e8467765e6491e170299dbf546c313f` |
 | **Capture Verification** | Verified against cached raw artifact SHA-256. |

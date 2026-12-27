@@ -9,7 +9,7 @@
 | **Source ID** | `src-cyber-nvd-api-total-2026` |
 | **Kind** | `dataset` |
 | **Authors / Organization** | National Institute of Standards and Technology (NIST) |
-| **Published** | `2026-12-27` |
+| **Published** | `2026-12-26` |
 | **Captured** | `2026-12-26T23:20:00Z` |
 | **Canonical URL** | https://services.nvd.nist.gov/rest/json/cves/2.0?resultsPerPage=1 |
 | **License SPDX** | `CC0-1.0` |

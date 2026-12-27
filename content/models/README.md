@@ -1,7 +1,7 @@
 # Tier-1 Anchor Model Dossiers (`content/models/`)
 
 > **Status**: Wave A (`P4.01`, `2017–2023`): **`10 / 10` Complete** · Wave B (`P4.02`, `2024–2026+`): **`12 / 12` Complete (`22 / 22` Tier-1 Anchor Models)**  
-> **Epistemic Rule**: Every number, evaluation, FLOP estimate, pricing point, citation count, and legal citation below reconciles 1:1 to `dist/ai-research.sqlite` (`61,416` canonical rows across `47/55` populated tables) and cached upstream artifacts — zero fabricated specs, zero raw eval prompts, zero magnet links.
+> **Epistemic Rule**: Every number, evaluation, FLOP estimate, pricing point, citation count, and legal citation below reconciles 1:1 to `dist/ai-research.sqlite` (`61,417` canonical rows across `47/55` populated tables) and cached upstream artifacts — zero fabricated specs, zero raw eval prompts, zero magnet links.
 
 ## Wave A — Foundations, Scaling Laws & Early Open/Closed Bifurcation (`2017–2023`, `P4.01`)
 
