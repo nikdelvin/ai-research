@@ -50,7 +50,8 @@ export const DEFAULT_PROVIDER_LIMITS: Readonly<Record<string, ProviderRateLimit>
   'silicon-data': { minIntervalMs: 350, maxConcurrent: 2 },
   'sf-compute': { minIntervalMs: 400, maxConcurrent: 1 },
   'lbnl-queued-up': { minIntervalMs: 500, maxConcurrent: 1 },
-  'iea-eia-energy': { minIntervalMs: 350, maxConcurrent: 2 }
+  'iea-eia-energy': { minIntervalMs: 350, maxConcurrent: 2 },
+  'phase4-cards': { minIntervalMs: 250, maxConcurrent: 2 }
 }
 
 const createAbortError = (signal: AbortSignal): Error => {

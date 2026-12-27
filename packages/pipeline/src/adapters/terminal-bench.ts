@@ -23,31 +23,31 @@ export const TERMINAL_BENCH_HARBOR_SUITES: readonly TerminalBenchHarborSuite[] =
     version: '2.0',
     packageName: 'terminal-bench/terminal-bench-2',
     leaderboardName: '2-0',
-    canonicalUrl: 'https://www.tbench.ai/?version=2.0'
+    canonicalUrl: 'https://www.tbench.ai/leaderboard/terminal-bench/2.0'
   },
   {
     version: '2.1',
     packageName: 'terminal-bench/terminal-bench-2-1',
     leaderboardName: 'main',
-    canonicalUrl: 'https://www.tbench.ai/?version=2.1'
+    canonicalUrl: 'https://www.tbench.ai/leaderboard/terminal-bench/2.1'
   },
   {
     version: '3.0',
     packageName: 'terminal-bench/terminal-bench',
     leaderboardName: '3-0-0',
-    canonicalUrl: 'https://www.tbench.ai/?version=3.0'
+    canonicalUrl: 'https://www.tbench.ai/leaderboard/terminal-bench/3.0'
   },
   {
     version: '4.0',
     packageName: 'terminal-bench/terminal-bench',
     leaderboardName: '4-0-0',
-    canonicalUrl: 'https://www.tbench.ai/?version=4.0'
+    canonicalUrl: 'https://www.tbench.ai/leaderboard/terminal-bench/4.0'
   },
   {
     version: '4.1',
     packageName: 'terminal-bench/terminal-bench',
     leaderboardName: '4-1-0',
-    canonicalUrl: 'https://www.tbench.ai/?version=4.1'
+    canonicalUrl: 'https://www.tbench.ai/leaderboard/terminal-bench/4.1'
   }
 ]
 

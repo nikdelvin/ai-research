@@ -287,6 +287,9 @@ export const preserveCanonicalSourceEnrichments = (
       }
     } else if (next.local_path === null && typeof prev.local_path === 'string') {
       next.local_path = prev.local_path
+      if (prev.storage_mode === 'full_markdown_snapshot') {
+        next.storage_mode = prev.storage_mode
+      }
       if (
         typeof prev.content_sha256 === 'string' &&
         (prev.storage_mode === 'full_markdown_snapshot' || next.content_sha256 === null)
@@ -302,6 +305,17 @@ export const preserveCanonicalSourceEnrichments = (
     }
     if (next.wayback_url === null && typeof prev.wayback_url === 'string') {
       next.wayback_url = prev.wayback_url
+    }
+    if (typeof next.canonical_url === 'string' && typeof prev.canonical_url === 'string') {
+      try {
+        const nextPath = new URL(next.canonical_url).pathname
+        const prevPath = new URL(prev.canonical_url).pathname
+        if ((nextPath === '/' || nextPath === '') && prevPath !== '/' && prevPath !== '') {
+          next.canonical_url = prev.canonical_url
+        }
+      } catch {
+        // Ignore malformed URLs; downstream schema validation handles them
+      }
     }
     return next
   })

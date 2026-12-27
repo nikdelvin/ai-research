@@ -31,6 +31,7 @@ import { openAlexAdapter } from './adapters/openalex.ts'
 import { openRouterAdapter } from './adapters/openrouter.ts'
 import { osworldAdapter } from './adapters/osworld.ts'
 import { paperEvalsAdapter } from './adapters/paper-evals.ts'
+import { phase4CardsAdapter } from './adapters/phase4-cards.ts'
 import { ring1bCardsAdapter } from './adapters/ring1b-cards.ts'
 import { scolaryAdapter } from './adapters/scolary.ts'
 import { screenspotProAdapter } from './adapters/screenspot-pro.ts'
@@ -156,6 +157,7 @@ export const ADAPTER_REGISTRY: readonly SyncAdapter[] = [
   bibliographicMetaAdapter,
   artificialAnalysisAdapter,
   ring1bCardsAdapter,
+  phase4CardsAdapter,
   epochDatacentersAdapter,
   epochChipsalesAdapter,
   secEdgarAdapter,
@@ -254,7 +256,7 @@ export const runAdapter = async (adapter: SyncAdapter, options: RunAdapterOption
     prisma.setSearchQuery(output.searchQueryExact)
   }
 
-  const SOURCE_ENRICHMENT_ADAPTERS = new Set(['ring1b-cards', 'model-cards', 'hf-cards', 'arxiv'])
+  const SOURCE_ENRICHMENT_ADAPTERS = new Set(['ring1b-cards', 'phase4-cards', 'model-cards', 'hf-cards', 'arxiv'])
   const normalizedTables =
     output.tables.sources && !SOURCE_ENRICHMENT_ADAPTERS.has(adapter.id)
       ? {
@@ -323,6 +325,7 @@ export * from './adapters/openalex.ts'
 export * from './adapters/openrouter.ts'
 export * from './adapters/osworld.ts'
 export * from './adapters/paper-evals.ts'
+export * from './adapters/phase4-cards.ts'
 export * from './adapters/ring1b-cards.ts'
 export * from './adapters/scolary.ts'
 export * from './adapters/screenspot-pro.ts'

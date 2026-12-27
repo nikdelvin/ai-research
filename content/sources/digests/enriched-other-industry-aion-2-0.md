@@ -10,7 +10,7 @@
 | **Kind** | `model_card` |
 | **Authors / Organization** | Aion Labs |
 | **Published** | `2026-02-23` |
-| **Canonical URL** | https://www.aionlabs.ai/ |
+| **Canonical URL** | https://www.aionlabs.ai/models/ |
 | **License / Terms** | `Proprietary` |
 | **Provenance SHA-256** | `913c723b783a3a0cb9e2a85c62203066256fa2305166a0116227bfdcd28e19d5` |
 

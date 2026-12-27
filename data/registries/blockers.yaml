@@ -18,6 +18,7 @@
     - src-stack-exchange-qa-collapse-2026
     - src-arxiv-2305-17493
     - src-arxiv-2404-01413
+    - src-arxiv-2305-16264
   tracking_indicators:
     - "Epoch effective public human text stock"
     - "Data Provenance Initiative robots.txt block rate"

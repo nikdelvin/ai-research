@@ -79,7 +79,7 @@ export const MULTI_FILE_ADAPTER_SOURCE_IDS: ReadonlySet<string> = new Set([
 ])
 
 const CHALLENGE_HTML_RE =
-  /(just a moment\.\.\.|cf-browser-verification|making sure you're not a bot|checking your browser|enable javascript and cookies|captcha|access denied|attention required!\s*\|\s*cloudflare)/i
+  /(just a moment\.\.\.|cf-browser-verification|making sure you're not a bot|checking your browser|enable javascript and cookies|captcha|access denied|attention required!\s*\|\s*cloudflare|awsWafCookieDomainList|gokuProps|aliyun_waf_aa|bm-verify=)/i
 
 export const isChallengeHtml = (bodyPrefix: string): boolean => CHALLENGE_HTML_RE.test(bodyPrefix)
 

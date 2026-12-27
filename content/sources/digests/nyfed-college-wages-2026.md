@@ -1,0 +1,40 @@
+# NY Fed College Labor Market — Early-Career Real Annual Wages (1990–2025)
+
+> **Provenance Notice**: Original factual analytical digest generated deterministically by `phase4-cards` (`storage_mode: structured_digest_only`). Contains strictly bibliographic metadata, provenance status, and cross-referenced canonical observations — zero copied copyrighted prose.
+
+## Source Metadata
+
+| Field | Value |
+| :--- | :--- |
+| **Source ID** | `src-nyfed-college-wages-2026` |
+| **Kind** | `dataset` |
+| **Authors / Organization** | Federal Reserve Bank of New York |
+| **Published** | `2026-02-01` |
+| **Captured** | `2026-12-26T19:19:32.629Z` |
+| **Canonical URL** | https://www.newyorkfed.org/medialibrary/research/interactives/data/college-labor-market/college-labor-wages-data.csv |
+| **License SPDX** | `Public-Domain` |
+| **Storage Mode** | `structured_digest_only` |
+| **Content SHA-256** | `e46e236cd269134ea9adef5c8c6b6d6f2a904af553a6bf9add76281e8c091990` |
+| **Capture Verification** | Verified against cached raw artifact SHA-256. |
+| **Citations / Velocity** | N/A (non-paper or unindexed) |
+
+## Linked Canonical Observations
+
+- **Total Linked Rows**: `147` (synthesis_findings: `1`, blockers: `1`, cross_ring_mechanisms: `1`, macro_labor_series: `144`)
+
+### Paper VIII Synthesis Findings (`synthesis_findings`)
+
+- `find-ict-capex-dotcom-breakout-labor-share-sub50-and-apprenticeship-cliff-flow-stock-paradox-2026` (`P4.20`, `E1_DISCLOSED_EXACT`): Broad ICT Breaks Dot-Com Peak (5.38% GDP), Labor Share Drops Sub-50% & Flow-vs-Stock Apprenticeship Cliff Paradox
+
+### Structural Progress Blockers (`blockers`)
+
+- `blk/macro-demand-fiscal-shock` (ring `2-3`): Macroeconomic Labor-Displacement, Aggregate Demand, and Labor-Tax Fiscal Shock
+
+### Cross-Ring Feedback Mechanisms (`cross_ring_mechanisms`)
+
+- `mech-dual-front-displacement-fiscal-contraction` (`partially_observed`): Dual-Front Cognitive and Physical Automation vs. Household Demand and Labor-Tax Base
+
+### Canonical Quantitative Series (`macro_labor_series`)
+
+- Anchors `144` canonical observation row(s) in `macro_labor_series`.
+
