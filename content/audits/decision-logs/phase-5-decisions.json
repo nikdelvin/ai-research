@@ -735,5 +735,133 @@
       "ROADMAP.md"
     ],
     "user_override_applied": false
+  },
+  {
+    "step_id": "P5.07",
+    "phase": 5,
+    "recorded_at": "2026-12-27T18:20:00.000Z",
+    "question_id": "P5.07-Q1",
+    "topic": "Additive OccupationAutomationExposureSchema Extensions & Dual-Adapter 0-Diff Replay",
+    "question": "How should P5.07 persist modeled breakeven and 2030-2040 uncertainty bands while keeping DATASET_MANIFEST.length === 55 and guaranteeing 0-diff offline replays for both onet-oews and robotics-tco?",
+    "options": [
+      "(Recommended) Keep DATASET_MANIFEST.length === 55 and the 64 US SOC-2018 rows in occupation-exposure.jsonl (4-region breakevens live in analyze:robotics-tco + dossier); add 11 nullable/defaulted fields (2035/2040 low/high bounds, employer_benefit_multiplier, fully_loaded_annual_wage_usd, robot_fte_annual_tco_mid_usd, tco_wage_ratio_2030_mid, tco_model_evidence_tier='E5_STRUCTURAL_ESTIMATE', tco_model_source_ids FK, tco_model_notes) leaving P5.05 notes/secondary_source_ids untouched; harden .superRefine() backward-compatibly; preserve all 17 P5.07 columns verbatim in onet-oews.ts for dual-adapter 0-diff replay.",
+      "Add synthetic EU/JP/KR/CN duplicate rows directly inside occupation-exposure.jsonl without native O*NET/OEWS task ratings, weakening Pass 4ak provenance uniformity.",
+      "Overwrite P5.05's existing notes and secondary_source_ids fields with TCO provenance and drop 2035/2040 low/high uncertainty bounds."
+    ],
+    "recommended_option": "(Recommended) Keep DATASET_MANIFEST.length === 55 and the 64 US SOC-2018 rows in occupation-exposure.jsonl (4-region breakevens live in analyze:robotics-tco + dossier); add 11 nullable/defaulted fields (2035/2040 low/high bounds, employer_benefit_multiplier, fully_loaded_annual_wage_usd, robot_fte_annual_tco_mid_usd, tco_wage_ratio_2030_mid, tco_model_evidence_tier='E5_STRUCTURAL_ESTIMATE', tco_model_source_ids FK, tco_model_notes) leaving P5.05 notes/secondary_source_ids untouched; harden .superRefine() backward-compatibly; preserve all 17 P5.07 columns verbatim in onet-oews.ts for dual-adapter 0-diff replay.",
+    "chosen_option": "(Recommended) Keep DATASET_MANIFEST.length === 55 and the 64 US SOC-2018 rows in occupation-exposure.jsonl (4-region breakevens live in analyze:robotics-tco + dossier); add 11 nullable/defaulted fields (2035/2040 low/high bounds, employer_benefit_multiplier, fully_loaded_annual_wage_usd, robot_fte_annual_tco_mid_usd, tco_wage_ratio_2030_mid, tco_model_evidence_tier='E5_STRUCTURAL_ESTIMATE', tco_model_source_ids FK, tco_model_notes) leaving P5.05 notes/secondary_source_ids untouched; harden .superRefine() backward-compatibly; preserve all 17 P5.07 columns verbatim in onet-oews.ts for dual-adapter 0-diff replay.",
+    "rationale": "Preserving P5.05 notes and secondary_source_ids prevents epistemic conflation between E1 O*NET/OEWS data and E5 structural TCO modeling, keeps occupation_exposure strictly anchored to 64 rated US SOC-2018 rows, and ensures dual-adapter 0-diff offline replay under upsert policy.",
+    "reversibility": "moderate",
+    "affected_files": [
+      "packages/schema/src/robotics.ts",
+      "packages/schema/src/manifest.ts",
+      "packages/schema/test/schema.test.ts",
+      "packages/pipeline/src/adapters/onet-oews.ts",
+      "packages/pipeline/test/onet-oews.test.ts"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P5.07",
+    "phase": 5,
+    "recorded_at": "2026-12-27T18:20:00.000Z",
+    "question_id": "P5.07-Q2",
+    "topic": "Closed-Form CRF Robot-FTE TCO Equation, Multi-Shift Utilization & 1:N Teleop Accounting",
+    "question": "What transparent closed-form unit-economics equation should compute robot_fte_annual_tco_mid_usd and robot_fte_breakeven_capex_usd across sectors and hardware regimes?",
+    "options": [
+      "(Recommended) Use a closed-form Capital Recovery Factor (CRF) model across 3 humanoid regimes (optimistic $25k+$5k/5yr/8%/12% maint/85% uptime/0.95 speed/1:20 teleop; central_2030 $40k+$10k/4yr/10%/18% maint/$4.8k sw/75% uptime/0.80 speed/1:8 teleop/5 MWh @ $50/MWh; conservative $65k+$15k/3yr/12%/25% maint/60% uptime/0.65 speed/1:3 teleop) plus amazon-proteus-amr and fanuc-industrial-6axis-ref baselines, sector shift factors (1.0-2.0), and exact CapEx* inversion (theta_asp=0.80).",
+      "Use straight-line OEM ASP / 5 years with zero maintenance, zero integration, zero teleop supervision, and flat 3-shift 100% uptime everywhere.",
+      "Treat robot-FTE TCO as an opaque vendor RaaS quote without closed-form CapEx* derivation or sensitivity to teleop ratio N."
+    ],
+    "recommended_option": "(Recommended) Use a closed-form Capital Recovery Factor (CRF) model across 3 humanoid regimes (optimistic $25k+$5k/5yr/8%/12% maint/85% uptime/0.95 speed/1:20 teleop; central_2030 $40k+$10k/4yr/10%/18% maint/$4.8k sw/75% uptime/0.80 speed/1:8 teleop/5 MWh @ $50/MWh; conservative $65k+$15k/3yr/12%/25% maint/60% uptime/0.65 speed/1:3 teleop) plus amazon-proteus-amr and fanuc-industrial-6axis-ref baselines, sector shift factors (1.0-2.0), and exact CapEx* inversion (theta_asp=0.80).",
+    "chosen_option": "(Recommended) Use a closed-form Capital Recovery Factor (CRF) model across 3 humanoid regimes (optimistic $25k+$5k/5yr/8%/12% maint/85% uptime/0.95 speed/1:20 teleop; central_2030 $40k+$10k/4yr/10%/18% maint/$4.8k sw/75% uptime/0.80 speed/1:8 teleop/5 MWh @ $50/MWh; conservative $65k+$15k/3yr/12%/25% maint/60% uptime/0.65 speed/1:3 teleop) plus amazon-proteus-amr and fanuc-industrial-6axis-ref baselines, sector shift factors (1.0-2.0), and exact CapEx* inversion (theta_asp=0.80).",
+    "rationale": "The CRF model mirrors P4.21 GPU depreciation rigor, exposes every parameter for sensitivity sweeps, captures multi-shift amortization and 1:N teleop supervision drag where 0/24 VLAs disclose continuous intervention %, and benchmarks against mature AMR and 6-axis baselines.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/pipeline/src/adapters/robotics-tco.ts",
+      "packages/cli/src/robotics-tco-scurves.ts",
+      "packages/pipeline/test/robotics-tco.test.ts"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P5.07",
+    "phase": 5,
+    "recorded_at": "2026-12-27T18:20:00.000Z",
+    "question_id": "P5.07-Q3",
+    "topic": "Empirical BLS ECEC Q3 2026 Employer Burden & 4-Region Wage Calibration",
+    "question": "How should P5.07 ground employer benefit/payroll-tax burden empirically across the US and calibrate EU/DE, JP/KR, and CN/EM wage bands without double-counting Eurostat labour costs?",
+    "options": [
+      "(Recommended) Build zero-auth Adapter #49 robotics-tco caching Public-Domain BLS ECEC Sep 2026 Table 4 (USDL-26-1860, released 2026-12-16, src-p507-bls-ecec-2026-q3, dup_urls=4) for exact US Total Comp/Wages multipliers (1.2395x-1.5290x, with Footnote 2 agriculture proxy caveat), paired with live P5.04 SQLite series: EU-27/DE un-multiplied Eurostat lc_lci_lev x 1,750 hr/yr, JP/KR ILOSTAT USD x 12 x 1.18x/1.20x + weak-yen sensitivity, and CN ILOSTAT 2022 ISIC C/H under both Western and $18k-$28k domestic BOM ASPs.",
+      "Apply a flat guessed 1.30x benefits multiplier to all US occupations and also erroneously multiply Eurostat lc_lci_lev by 1.30x (double-counting EU payroll taxes).",
+      "Hard-code regional wage bands from memory without citing BLS ECEC USDL-26-1860 or reading live P5.04 SQLite wage series."
+    ],
+    "recommended_option": "(Recommended) Build zero-auth Adapter #49 robotics-tco caching Public-Domain BLS ECEC Sep 2026 Table 4 (USDL-26-1860, released 2026-12-16, src-p507-bls-ecec-2026-q3, dup_urls=4) for exact US Total Comp/Wages multipliers (1.2395x-1.5290x, with Footnote 2 agriculture proxy caveat), paired with live P5.04 SQLite series: EU-27/DE un-multiplied Eurostat lc_lci_lev x 1,750 hr/yr, JP/KR ILOSTAT USD x 12 x 1.18x/1.20x + weak-yen sensitivity, and CN ILOSTAT 2022 ISIC C/H under both Western and $18k-$28k domestic BOM ASPs.",
+    "chosen_option": "(Recommended) Build zero-auth Adapter #49 robotics-tco caching Public-Domain BLS ECEC Sep 2026 Table 4 (USDL-26-1860, released 2026-12-16, src-p507-bls-ecec-2026-q3, dup_urls=4) for exact US Total Comp/Wages multipliers (1.2395x-1.5290x, with Footnote 2 agriculture proxy caveat), paired with live P5.04 SQLite series: EU-27/DE un-multiplied Eurostat lc_lci_lev x 1,750 hr/yr, JP/KR ILOSTAT USD x 12 x 1.18x/1.20x + weak-yen sensitivity, and CN ILOSTAT 2022 ISIC C/H under both Western and $18k-$28k domestic BOM ASPs.",
+    "rationale": "BLS ECEC USDL-26-1860 provides exact Public-Domain occupational burden ratios spanning 29 pp (1.2395x food service to 1.5290x mfg production), leaving Eurostat lc_lci_lev un-multiplied eliminates double-counting, and dual-ASP China testing reflects Unitree/AgiBot BOM deflation.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/pipeline/src/adapters/robotics-tco.ts",
+      "packages/cli/src/robotics-tco-scurves.ts",
+      "data/observations/sources.jsonl",
+      "data/registries/providers.yaml"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P5.07",
+    "phase": 5,
+    "recorded_at": "2026-12-27T18:20:00.000Z",
+    "question_id": "P5.07-Q4",
+    "topic": "4-Factor Multiplicative Logistic S-Curves, Layer-6 SPOF Supply Check & P5.06 Haircuts",
+    "question": "How should P5.07 translate TCO parity, Moravec barriers, teleop limits, Layer-6 SPOF ceilings, and P5.06 institutional regimes into bounded 2030/2035/2040 replacement S-curves without leaking cognitive AI displacement into physical robotics?",
+    "options": [
+      "(Recommended) Compute gross task-FTE physical replacement (E5_STRUCTURAL_ESTIMATE, distinct from net unemployment in P5.08) via C_task * Phi_econ * Psi_Moravec * S_diff * alpha_inst with white_collar_reference quarantined <=2.0% 2030 mid / <=5.0% 2040 high, BOM floors + -8/-12/-16%/yr TCO learning curves, US fleet supply-feasibility check vs. P5.01 IFR 603k/yr and P5.03 SPOFs, and P5.06 institutional haircuts (US 1.00x, EU/DE 0.65x, JP/KR 1.10x, CN 0.85x), zero cross-sector grand mean.",
+      "Model replacement solely as a binary step function (100% replaced the day W_loaded > TCO_FTE), ignoring Moravec barriers, task bundling, capital turnover, and SPOF output ceilings.",
+      "Apply a single global institutional elasticity across US/EU/JP-KR/CN, contradicting P5.06's verified regime divergence."
+    ],
+    "recommended_option": "(Recommended) Compute gross task-FTE physical replacement (E5_STRUCTURAL_ESTIMATE, distinct from net unemployment in P5.08) via C_task * Phi_econ * Psi_Moravec * S_diff * alpha_inst with white_collar_reference quarantined <=2.0% 2030 mid / <=5.0% 2040 high, BOM floors + -8/-12/-16%/yr TCO learning curves, US fleet supply-feasibility check vs. P5.01 IFR 603k/yr and P5.03 SPOFs, and P5.06 institutional haircuts (US 1.00x, EU/DE 0.65x, JP/KR 1.10x, CN 0.85x), zero cross-sector grand mean.",
+    "chosen_option": "(Recommended) Compute gross task-FTE physical replacement (E5_STRUCTURAL_ESTIMATE, distinct from net unemployment in P5.08) via C_task * Phi_econ * Psi_Moravec * S_diff * alpha_inst with white_collar_reference quarantined <=2.0% 2030 mid / <=5.0% 2040 high, BOM floors + -8/-12/-16%/yr TCO learning curves, US fleet supply-feasibility check vs. P5.01 IFR 603k/yr and P5.03 SPOFs, and P5.06 institutional haircuts (US 1.00x, EU/DE 0.65x, JP/KR 1.10x, CN 0.85x), zero cross-sector grand mean.",
+    "rationale": "Multiplicative gating ensures economic payback alone cannot override unsolved tactile dexterity, licensure walls, or NdFeB/actuator bottlenecks, quarantines cognitive AI from physical robotics before P5.08, and honors P5.06 regional institutional differences.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/pipeline/src/adapters/robotics-tco.ts",
+      "packages/cli/src/robotics-tco-scurves.ts",
+      "content/robotics/repetitive-workspace-replacement-curves.md"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P5.07",
+    "phase": 5,
+    "recorded_at": "2026-12-27T18:20:00.000Z",
+    "question_id": "P5.07-Q5",
+    "topic": "Validator Pass 4am, SQLite View #55, analyze:robotics-tco, 8-Section Dossier & Finding #74",
+    "question": "What mechanical CI invariants, SQLite views, CLI surfaces, and synthesis records should lock P5.07 without perturbing Phase 3 or Phase 4 certified locks?",
+    "options": [
+      "(Recommended) Add Validator Pass 4am (5 invariants + negative tests: 64/64 completeness & E5 tier, wage/ratio arithmetic parity, 9-cell monotonicity, white-collar <=2.0%/<=5.0% ceiling, unique non-empty tco_model_source_ids); extend #53 and append #55 v_robotics_tco_replacement_curves (55 SQL / 56 JSON, zero grand mean); build analyze:robotics-tco; author 8-section repetitive-workspace-replacement-curves.md; append Finding #74 (E5, Ring 2B sources only, zero Phase 3/4 source_ids); enrich mech-dual-front-displacement-fiscal-contraction prose only; update docs & mark P5.07 [x].",
+      "Rely solely on Pass 4ak without arithmetic-parity, 9-cell monotonicity, or white-collar physical-ceiling invariants.",
+      "Cite Phase 3/4 source_ids inside tco_model_source_ids or Finding #74, risking unintended phase4-cards / ring1b-cards digest drift."
+    ],
+    "recommended_option": "(Recommended) Add Validator Pass 4am (5 invariants + negative tests: 64/64 completeness & E5 tier, wage/ratio arithmetic parity, 9-cell monotonicity, white-collar <=2.0%/<=5.0% ceiling, unique non-empty tco_model_source_ids); extend #53 and append #55 v_robotics_tco_replacement_curves (55 SQL / 56 JSON, zero grand mean); build analyze:robotics-tco; author 8-section repetitive-workspace-replacement-curves.md; append Finding #74 (E5, Ring 2B sources only, zero Phase 3/4 source_ids); enrich mech-dual-front-displacement-fiscal-contraction prose only; update docs & mark P5.07 [x].",
+    "chosen_option": "(Recommended) Add Validator Pass 4am (5 invariants + negative tests: 64/64 completeness & E5 tier, wage/ratio arithmetic parity, 9-cell monotonicity, white-collar <=2.0%/<=5.0% ceiling, unique non-empty tco_model_source_ids); extend #53 and append #55 v_robotics_tco_replacement_curves (55 SQL / 56 JSON, zero grand mean); build analyze:robotics-tco; author 8-section repetitive-workspace-replacement-curves.md; append Finding #74 (E5, Ring 2B sources only, zero Phase 3/4 source_ids); enrich mech-dual-front-displacement-fiscal-contraction prose only; update docs & mark P5.07 [x].",
+    "rationale": "Pass 4am mechanically catches arithmetic drift, inverted trajectories, and cognitive-to-physical leakage in CI, while View #55 and analyze:robotics-tco expose a non-pooled contract for P5.08, P5.09, P7.13, and Lens 8 without touching Phase 3/4 certified locks.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/cli/src/validator.ts",
+      "packages/cli/src/db-builder.ts",
+      "packages/cli/src/robotics-tco-scurves.ts",
+      "packages/cli/src/index.ts",
+      "packages/cli/test/robotics-tco-scurves.test.ts",
+      "packages/cli/test/pipeline.test.ts",
+      "package.json",
+      "content/robotics/repetitive-workspace-replacement-curves.md",
+      "data/synthesis/findings.jsonl",
+      "data/synthesis/mechanisms.yaml",
+      "ATTRIBUTION.md",
+      "AGENTS.md",
+      "ROADMAP.md"
+    ],
+    "user_override_applied": false
   }
 ]
