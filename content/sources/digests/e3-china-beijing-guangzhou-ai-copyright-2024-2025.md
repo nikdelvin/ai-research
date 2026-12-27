@@ -12,7 +12,7 @@
 | **Published** | `2024-02-08` |
 | **Captured** | `2026-12-26T06:25:00Z` |
 | **Canonical URL** | https://intellectual-property-helpdesk.ec.europa.eu/news-events/news/ultraman-ai-case-china-defining-copyright-liability-generative-ai-providers-2025-02-18_en |
-| **License SPDX** | `Public-Domain` |
+| **License SPDX** | `CC-BY-4.0` |
 | **Storage Mode** | `structured_digest_only` |
 | **Content SHA-256** | `cf0fc6a72514c26a184df7153d60c281bbf8264c8b244c58d6bcebd59efcd17e` |
 | **Capture Verification** | Verified against cached raw artifact or multi-endpoint ingestion hash. |

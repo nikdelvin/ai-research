@@ -497,10 +497,10 @@
 | `src-nvidia-10q-q1-fy2027` | B_dedicated_primary_url | digest_md | 4975bef3ecd9 | `not_applicable` (n/a (non-paper)) | Public-Domain | 2026-05-20 |
 | `src-nvidia-10q-q2-fy2027` | B_dedicated_primary_url | digest_md | 57900a7ca5bb | `not_applicable` (n/a (non-paper)) | Public-Domain | 2026-08-26 |
 | `src-nvidia-10q-q3-fy2027` | B_dedicated_primary_url | digest_md | 890e9c1d8637 | `not_applicable` (n/a (non-paper)) | All-Rights-Reserved | 2026-12-09 |
-| `src-nyfed-college-outcomes-by-major-2024` | B_dedicated_primary_url | digest_md | f3eedbdbdb76 | `not_applicable` (n/a (non-paper)) | Public-Domain | 2026-02-01 |
-| `src-nyfed-college-underemployment-2026` | B_dedicated_primary_url | digest_md | 58338df58ccd | `not_applicable` (n/a (non-paper)) | Public-Domain | 2026-11-01 |
-| `src-nyfed-college-unemployment-2026` | B_dedicated_primary_url | digest_md | f7a508bb5d80 | `not_applicable` (n/a (non-paper)) | Public-Domain | 2026-11-01 |
-| `src-nyfed-college-wages-2026` | B_dedicated_primary_url | digest_md | e46e236cd269 | `not_applicable` (n/a (non-paper)) | Public-Domain | 2026-02-01 |
+| `src-nyfed-college-outcomes-by-major-2024` | B_dedicated_primary_url | digest_md | f3eedbdbdb76 | `not_applicable` (n/a (non-paper)) | All-Rights-Reserved | 2026-02-01 |
+| `src-nyfed-college-underemployment-2026` | B_dedicated_primary_url | digest_md | 58338df58ccd | `not_applicable` (n/a (non-paper)) | All-Rights-Reserved | 2026-11-01 |
+| `src-nyfed-college-unemployment-2026` | B_dedicated_primary_url | digest_md | f7a508bb5d80 | `not_applicable` (n/a (non-paper)) | All-Rights-Reserved | 2026-11-01 |
+| `src-nyfed-college-wages-2026` | B_dedicated_primary_url | digest_md | e46e236cd269 | `not_applicable` (n/a (non-paper)) | All-Rights-Reserved | 2026-02-01 |
 | `src-obdc-10q-q3-2026` | B_dedicated_primary_url | digest_md | 26cf6f012457 | `not_applicable` (n/a (non-paper)) | Public-Domain | 2026-11-04 |
 | `src-odlyzko-uk-railway-mania-2010` | B_dedicated_primary_url | digest_md | 7a3714f0dbbb | 70 (4.12 /yr) | CC0-1.0 | 2010-01-01 |
 | `src-oecd-revenue-statistics-overview` | B_dedicated_primary_url | digest_md | 2771135ff676 | `not_applicable` (n/a (non-paper)) | All-Rights-Reserved-Metadata-Only | 2025-12-01 |

@@ -12,7 +12,7 @@
 | **Published** | `2026-02-01` |
 | **Captured** | `2026-12-26T19:19:32.629Z` |
 | **Canonical URL** | https://www.newyorkfed.org/medialibrary/research/interactives/data/college-labor-market/college-labor-wages-data.csv |
-| **License SPDX** | `Public-Domain` |
+| **License SPDX** | `All-Rights-Reserved` |
 | **Storage Mode** | `structured_digest_only` |
 | **Content SHA-256** | `e46e236cd269134ea9adef5c8c6b6d6f2a904af553a6bf9add76281e8c091990` |
 | **Capture Verification** | Verified against cached raw artifact SHA-256. |

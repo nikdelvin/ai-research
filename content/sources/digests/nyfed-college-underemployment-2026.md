@@ -12,7 +12,7 @@
 | **Published** | `2026-11-01` |
 | **Captured** | `2026-12-26T19:19:32.309Z` |
 | **Canonical URL** | https://www.newyorkfed.org/medialibrary/research/interactives/data/college-labor-market/college-labor-underemployment-data.csv |
-| **License SPDX** | `Public-Domain` |
+| **License SPDX** | `All-Rights-Reserved` |
 | **Storage Mode** | `structured_digest_only` |
 | **Content SHA-256** | `58338df58ccde8dc5cdaba31a09562fba1e9a64b8d18974811a12df0b923b176` |
 | **Capture Verification** | Verified against cached raw artifact SHA-256. |

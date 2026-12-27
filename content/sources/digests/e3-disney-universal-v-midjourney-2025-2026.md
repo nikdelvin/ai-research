@@ -12,7 +12,7 @@
 | **Published** | `2025-06-11` |
 | **Captured** | `2026-12-26T00:40:00Z` |
 | **Canonical URL** | https://dockets.justia.com/docket/california/cacdce/2:2025cv05275/973999 |
-| **License SPDX** | `CC0-1.0` |
+| **License SPDX** | `All-Rights-Reserved` |
 | **Storage Mode** | `structured_digest_only` |
 | **Content SHA-256** | `null` (live capture unavailable or WAF-gated; never bypassed) |
 | **Capture Verification** | Upstream host returned HTTP error/WAF block or offline cache miss; not bypassed (`content_sha256: null`). |

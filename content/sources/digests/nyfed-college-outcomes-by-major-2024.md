@@ -12,7 +12,7 @@
 | **Published** | `2026-02-01` |
 | **Captured** | `2026-12-26T19:19:32.949Z` |
 | **Canonical URL** | https://www.newyorkfed.org/medialibrary/research/interactives/data/college-labor-market/college-labor-outcomes-by-major-data.csv |
-| **License SPDX** | `Public-Domain` |
+| **License SPDX** | `All-Rights-Reserved` |
 | **Storage Mode** | `structured_digest_only` |
 | **Content SHA-256** | `f3eedbdbdb7683bff6caad9d8c2d9772250626378e47b44f01801994b4666495` |
 | **Capture Verification** | Verified against cached raw artifact SHA-256. |

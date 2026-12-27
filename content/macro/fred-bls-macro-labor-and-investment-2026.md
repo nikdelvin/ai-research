@@ -1,6 +1,6 @@
 # U.S. Macro-Labor, AI CapEx-to-GDP & the Apprenticeship Cliff (FRED, BLS, Census C30 & NY Fed, 1990–2026)
 
-> **Epistemic Scope & Non-Investment-Advice Notice**: This Ring 2 empirical dossier (`P4.20`, Paper III / IV / VI / VIII bridge) documents audited U.S. public-domain macroeconomic, construction, labor-share, wage, job-posting, and occupational-age datasets ingested via zero-auth Adapter #41 (`fred-bls`). Every figure below is queried directly from `dist/ai-research.sqlite` (`60,691` canonical rows; `v_macro_capex_and_labor_share` and `v_white_collar_and_apprenticeship_cliff`). All economic and capital-cycle observations constitute strictly academic research, **not** financial, legal, or investment advice.
+> **Epistemic Scope & Non-Investment-Advice Notice**: This Ring 2 empirical dossier (`P4.20`, Paper III / IV / VI / VIII bridge) documents audited U.S. federal public-domain (BEA/BLS/Census), CC-BY-4.0 (Indeed via FRED), and regional Reserve Bank (NY Fed, All-Rights-Reserved) macroeconomic, construction, labor-share, wage, job-posting, and occupational-age datasets ingested via zero-auth Adapter #41 (`fred-bls`). Every figure below is queried directly from `dist/ai-research.sqlite` (`60,691` canonical rows; `v_macro_capex_and_labor_share` and `v_white_collar_and_apprenticeship_cliff`). All economic and capital-cycle observations constitute strictly academic research, **not** financial, legal, or investment advice.
 
 - **Date**: `2026-12-26`
 - **Canonical Additions**: `+11,054` `macro_labor_series` rows (`94` series across `10` active `PrimarySource` records; `11` total incl. `CPIAUCSL` deflator; `0`-diff offline replay; `2,823` `P4.18` rows untouched), `+124` `sociology_indicators` rows (`entry_level_white_collar_hiring_share_pct`, `2019–2025`, `0` `2019` `software_developers` rows), `+1` PRISMA log (`71 → 72`; `20,938` identified → `9,760` excluded [`9,692` daily Indeed rows averaged into `332` monthly means, `60` non-target NY Fed majors, `8` Census C30 footnote/blank rows] → `11,178` included). *(Note: Initial planning estimated ~`5.5k–7k` rows; full quarterly `1990-Q1..2026-Q3` NIPA levels+ratios, `2017–2026` BLS API v1 nominal+real wages, and `1990–2016` annual baselines yielded `11,054` strictly non-redundant rows with zero daily noise.)*
@@ -12,19 +12,19 @@
 
 Broad ICT spending broke decisively above its Dot-Com peak in late 2025 and reached **`5.382%` of nominal U.S. GDP (`$1,779.695B` SAAR)** in **`2026-Q3`**, **`+0.921 pp`** above the **`2000-Q4` peak (`4.461%` GDP, `$465.497B` SAAR)**. However, equating all broad BEA ICT equipment and software investment with "pure AI CapEx" overstates hyperscaler infrastructure outlays by roughly `3×`. We therefore report an explicit **three-tier attribution ladder** from `v_macro_capex_and_labor_share`:
 
-| Period | Nominal GDP ($B SAAR) | **Tier 1:** `B935` Computers & Peripherals ($B / % GDP) | Census C30 Data Center ($B / % GDP) | **Tier 2:** `B935 + C30 DC` ($B / % GDP) | **Tier 3:** Broad `A679` ICT ($B / % GDP) | `A679` vs. `2000-Q4` (pp) | Software `Y034` (% GDP) | IPP `Y001` (% GDP) |
-| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `1990-Q1` | `5,872.701` | `$40.949` (`0.697%`) | — | — | `$176.747` (`3.010%`) | `-1.451` | `2.250%` | `2.730%` |
-| `2000-Q3` | `10,318.165` | `$105.786` (`1.025%`) | — | — | `$455.602` (`4.416%`) | `-0.045` | `2.892%` | `4.019%` |
-| `2000-Q4` | `10,435.744` | `$104.486` (`1.001%`) | — | — | `$465.497` (`4.461%`) | `0.000` | `2.912%` | `4.042%` |
-| `2014-Q1` | `17,197.738` | `$99.772` (`0.580%`) | `$1.686` (`0.010%`) | `$101.458` (`0.590%`) | `$640.370` (`3.724%`) | `-0.737` | `2.006%` | `4.176%` |
-| `2019-Q4` | `21,933.217` | `$117.920` (`0.538%`) | `$8.884` (`0.041%`) | `$126.804` (`0.578%`) | `$857.419` (`3.909%`) | `-0.552` | `1.804%` | `5.039%` |
-| `2022-Q4` | `26,774.117` | `$155.868` (`0.582%`) | `$13.638` (`0.051%`) | `$169.506` (`0.633%`) | `$1,094.706` (`4.089%`) | `-0.372` | `1.774%` | `5.479%` |
-| `2024-Q4` | `29,929.552` | `$186.495` (`0.623%`) | `$41.901` (`0.140%`) | `$228.396` (`0.763%`) | `$1,235.805` (`4.129%`) | `-0.332` | `1.772%` | `5.486%` |
-| `2025-Q4` | `31,462.523` | `$339.515` (`1.079%`) | `$54.255` (`0.172%`) | `$393.770` (`1.252%`) | `$1,494.995` (`4.752%`) | `+0.291` | `2.289%` | `5.687%` |
-| `2026-Q1` | `31,906.274` | `$399.615` (`1.252%`) | `$57.231` (`0.179%`) | `$456.846` (`1.432%`) | `$1,586.328` (`4.972%`) | `+0.511` | `2.493%` | `5.754%` |
-| `2026-Q2` | `32,563.030` | `$420.074` (`1.290%`) | `$66.747` (`0.205%`) | `$486.821` (`1.495%`) | `$1,645.684` (`5.054%`) | `+0.593` | `2.569%` | `5.771%` |
-| **`2026-Q3`** | **`33,067.806`** | **`$513.200` (`1.552%`)** | **`$89.285` (`0.270%`)** | **`$602.485` (`1.822%`)** | **`$1,779.695` (`5.382%`)** | **`+0.921`** | **`2.844%`** | **`5.833%`** |
+| Period | Nominal GDP ($B SAAR) | **Tier 1:** `B935` Computers & Peripherals ($B / % GDP) | Census C30 Data Center ($B / % GDP) | **Tier 2:** `B935 + C30 DC` ($B / % GDP) | **Tier 3:** Broad `A679` ICT ($B / % GDP) | `A679` vs. `2000-Q4` (pp) | Info Proc. Equip. `Y034` (% GDP) | Software `B985` (% GDP) | IPP `Y001` (% GDP) |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `1990-Q1` | `5,872.701` | `$40.949` (`0.697%`) | — | — | `$176.747` (`3.010%`) | `-1.451` | `2.250%` | `0.760%` | `2.730%` |
+| `2000-Q3` | `10,318.165` | `$105.786` (`1.025%`) | — | — | `$455.602` (`4.416%`) | `-0.045` | `2.892%` | `1.524%` | `4.019%` |
+| `2000-Q4` | `10,435.744` | `$104.486` (`1.001%`) | — | — | `$465.497` (`4.461%`) | `0.000` | `2.912%` | `1.549%` | `4.042%` |
+| `2014-Q1` | `17,197.738` | `$99.772` (`0.580%`) | `$1.686` (`0.010%`) | `$101.458` (`0.590%`) | `$640.370` (`3.724%`) | `-0.737` | `2.006%` | `1.718%` | `4.176%` |
+| `2019-Q4` | `21,933.217` | `$117.920` (`0.538%`) | `$8.884` (`0.041%`) | `$126.804` (`0.578%`) | `$857.419` (`3.909%`) | `-0.552` | `1.804%` | `2.105%` | `5.039%` |
+| `2022-Q4` | `26,774.117` | `$155.868` (`0.582%`) | `$13.638` (`0.051%`) | `$169.506` (`0.633%`) | `$1,094.706` (`4.089%`) | `-0.372` | `1.774%` | `2.315%` | `5.479%` |
+| `2024-Q4` | `29,929.552` | `$186.495` (`0.623%`) | `$41.901` (`0.140%`) | `$228.396` (`0.763%`) | `$1,235.805` (`4.129%`) | `-0.332` | `1.772%` | `2.357%` | `5.486%` |
+| `2025-Q4` | `31,462.523` | `$339.515` (`1.079%`) | `$54.255` (`0.172%`) | `$393.770` (`1.252%`) | `$1,494.995` (`4.752%`) | `+0.291` | `2.289%` | `2.463%` | `5.687%` |
+| `2026-Q1` | `31,906.274` | `$399.615` (`1.252%`) | `$57.231` (`0.179%`) | `$456.846` (`1.432%`) | `$1,586.328` (`4.972%`) | `+0.511` | `2.493%` | `2.478%` | `5.754%` |
+| `2026-Q2` | `32,563.030` | `$420.074` (`1.290%`) | `$66.747` (`0.205%`) | `$486.821` (`1.495%`) | `$1,645.684` (`5.054%`) | `+0.593` | `2.569%` | `2.485%` | `5.771%` |
+| **`2026-Q3`** | **`33,067.806`** | **`$513.200` (`1.552%`)** | **`$89.285` (`0.270%`)** | **`$602.485` (`1.822%`)** | **`$1,779.695` (`5.382%`)** | **`+0.921`** | **`2.844%`** | **`2.538%`** | **`5.833%`** |
 
 ### Triangulation vs. `P4.12` Hyperscaler Filings & `historical-bubbles.yaml`
 - **Horizon-matched Tier 2 (`2026-Q3`)**: Combining Q3 `B935` (`$513.200B`) with Q3 mean Census C30 Data Center Construction (`$89.285B`, NOT the later single-month `Oct-26p` `$105.186B` reading) produces **`$602.485B` SAAR (`1.822%` GDP)** — eliminating mixed-horizon contamination.
@@ -175,4 +175,4 @@ All `8` verified upstream quirks are mechanically handled in [`packages/pipeline
 8. **BLS API v1 unauthenticated quota** (`25` series / `10` yrs / `25` req/day) → packed all `17` `2017–2026` series into **1 batched `POST`** (`M13` skipped, `'P'` footnotes tagged `actual_preliminary`).
 
 - **Reproducibility Check**: `bun run sync fred-bls --offline --dry-run` → `0` added / `0` updated / `0` conflicts across `sources` (`11`), `macro_labor_series` (`11,054`), and `sociology_indicators` (`124`).
-- **Academic Scope**: Strictly public-domain economic data compiled for scientific meta-analysis; **not investment advice**.
+- **Academic Scope**: Strictly public-record economic data (U.S. federal public-domain BEA/BLS/Census, CC-BY-4.0 Indeed, and NY Fed All-Rights-Reserved metadata/series) compiled for scientific meta-analysis; **not investment advice**.

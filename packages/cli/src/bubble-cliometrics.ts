@@ -432,7 +432,7 @@ export const computeCapexGdpFourTierLadder = (
     pnfi2000Q4PctGdp: roundTo(lookup('PNFI_PCT_GDP', '2000-Q4') ?? 0, 3),
     pnfi2026Q3PctGdp: roundTo(lookup('PNFI_PCT_GDP', '2026-Q3') ?? 0, 3),
     beaAliasWarning:
-      'Read directly from macro_labor_series by FRED series_id: official BEA labels Y034RC1Q027SBEA as Information Processing Equipment (2.844%, -0.068 pp vs 2000-Q4 2.912%) and B985RC1Q027SBEA as IPP Software (2.538%, +0.989 pp vs 2000-Q4 1.549%). Note legacy v_macro_capex_and_labor_share aliases those two column names inversely.',
+      'Read directly from macro_labor_series by FRED series_id: official BEA labels Y034RC1Q027SBEA as Information Processing Equipment (2.844%, -0.068 pp vs 2000-Q4 2.912%) and B985RC1Q027SBEA as IPP Software (2.538%, +0.989 pp vs 2000-Q4 1.549%). Aligned at root cause in fred-bls.ts and v_macro_capex_and_labor_share (info_proc_equip_* / software_*) as of Phase 4 Red-Team R7.',
     tiers: [
       makeRow(
         'Tier 1 (Domestic Narrow)',

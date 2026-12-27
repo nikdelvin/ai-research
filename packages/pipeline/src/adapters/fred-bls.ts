@@ -946,8 +946,8 @@ export const fredBlsAdapter: SyncAdapter = {
       {
         id: 'Y034RC1Q027SBEA',
         tag: 'y034',
-        seg: 'bea_software_ipp',
-        label: 'Private Fixed Investment: Software'
+        seg: 'bea_info_processing_equipment',
+        label: 'Information Processing Equipment'
       },
       {
         id: 'B935RC1Q027SBEA',
@@ -958,8 +958,8 @@ export const fredBlsAdapter: SyncAdapter = {
       {
         id: 'B985RC1Q027SBEA',
         tag: 'b985',
-        seg: 'bea_comm_equipment',
-        label: 'Communication Equipment'
+        seg: 'bea_software_ipp',
+        label: 'Private Fixed Investment: Software'
       },
       {
         id: 'Y001RC1Q027SBEA',
@@ -1877,7 +1877,7 @@ export const fredBlsAdapter: SyncAdapter = {
         captured_at: nyUnempRes.fetchedAt,
         canonical_url: NYFED_CSV_URLS.unemployment,
         wayback_url: null,
-        license_spdx: 'Public-Domain',
+        license_spdx: 'All-Rights-Reserved',
         storage_mode: 'metadata_only',
         content_sha256: nyUnempRes.sha256,
         local_path: null,
@@ -1893,7 +1893,7 @@ export const fredBlsAdapter: SyncAdapter = {
         captured_at: nyUnderRes.fetchedAt,
         canonical_url: NYFED_CSV_URLS.underemployment,
         wayback_url: null,
-        license_spdx: 'Public-Domain',
+        license_spdx: 'All-Rights-Reserved',
         storage_mode: 'metadata_only',
         content_sha256: nyUnderRes.sha256,
         local_path: null,
@@ -1909,7 +1909,7 @@ export const fredBlsAdapter: SyncAdapter = {
         captured_at: nyWagesRes.fetchedAt,
         canonical_url: NYFED_CSV_URLS.wages,
         wayback_url: null,
-        license_spdx: 'Public-Domain',
+        license_spdx: 'All-Rights-Reserved',
         storage_mode: 'metadata_only',
         content_sha256: nyWagesRes.sha256,
         local_path: null,
@@ -1925,7 +1925,7 @@ export const fredBlsAdapter: SyncAdapter = {
         captured_at: nyMajorsRes.fetchedAt,
         canonical_url: NYFED_CSV_URLS.outcomesByMajor,
         wayback_url: null,
-        license_spdx: 'Public-Domain',
+        license_spdx: 'All-Rights-Reserved',
         storage_mode: 'metadata_only',
         content_sha256: nyMajorsRes.sha256,
         local_path: null,

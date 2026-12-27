@@ -5587,6 +5587,18 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       'anthropic.com',
       'x.ai',
       'philadelphiafed.org',
+      'newyorkfed.org',
+      'chicagofed.org',
+      'atlantafed.org',
+      'dallasfed.org',
+      'frbsf.org',
+      'kansascityfed.org',
+      'richmondfed.org',
+      'clevelandfed.org',
+      'minneapolisfed.org',
+      'bostonfed.org',
+      'justia.com',
+      'dockets.justia.com',
       'rand.org',
       'bloomberg.com',
       'reuters.com',
@@ -5605,12 +5617,16 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     let metaculusChecked = 0
     let azbChecked = 0
     let willisonChecked = 0
+    let nyfedChecked = 0
+    let justiaChecked = 0
     const violations: string[] = []
     for (const row of rows) {
       const host = new URL(row.canonical_url).hostname.replace(/^www\./i, '').toLowerCase()
       if (host === 'metaculus.com') metaculusChecked += 1
       if (host === 'azbpartners.com') azbChecked += 1
       if (host === 'simonwillison.net') willisonChecked += 1
+      if (host === 'newyorkfed.org') nyfedChecked += 1
+      if (host === 'dockets.justia.com' || host === 'justia.com') justiaChecked += 1
       if (proprietaryHosts.has(host) && isPermissiveSnapshotLicense(row.license_spdx)) {
         violations.push(`${row.source_id} (${host}): ${row.license_spdx}`)
       }
@@ -5618,6 +5634,8 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     expect(metaculusChecked).toBeGreaterThanOrEqual(8)
     expect(azbChecked).toBeGreaterThanOrEqual(1)
     expect(willisonChecked).toBeGreaterThanOrEqual(2)
+    expect(nyfedChecked).toBeGreaterThanOrEqual(4)
+    expect(justiaChecked).toBeGreaterThanOrEqual(1)
     expect(violations).toEqual([])
   })
 
@@ -6083,5 +6101,136 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     expect(text).not.toMatch(/storage_mode:\s*metadata_only/i)
     expect(text).not.toContain('`metadata_only`')
     expect(text).not.toContain('arXiv Attribution')
+  })
+
+  test('v_macro_capex_and_labor_share aligns BEA Y034 (info_proc_equip) and B985 (software) accurately (R7 D1)', () => {
+    const tmpDist = mkdtempSync(join(tmpdir(), 'ai-research-r7-d1-'))
+    try {
+      const built = buildDatabase(REPO_ROOT, tmpDist)
+      const db = new Database(built.dbPath, { readonly: true })
+      try {
+        const q2000 = db
+          .query(
+            "SELECT software_usd_b, software_pct_gdp, info_proc_equip_usd_b, info_proc_equip_pct_gdp FROM v_macro_capex_and_labor_share WHERE period = '2000-Q4'"
+          )
+          .get() as {
+          software_usd_b: number
+          software_pct_gdp: number
+          info_proc_equip_usd_b: number
+          info_proc_equip_pct_gdp: number
+        } | null
+        const q2026 = db
+          .query(
+            "SELECT software_usd_b, software_pct_gdp, info_proc_equip_usd_b, info_proc_equip_pct_gdp FROM v_macro_capex_and_labor_share WHERE period = '2026-Q3'"
+          )
+          .get() as {
+          software_usd_b: number
+          software_pct_gdp: number
+          info_proc_equip_usd_b: number
+          info_proc_equip_pct_gdp: number
+        } | null
+        expect(q2000).toEqual({
+          software_usd_b: 161.654,
+          software_pct_gdp: 1.549,
+          info_proc_equip_usd_b: 303.843,
+          info_proc_equip_pct_gdp: 2.912
+        })
+        expect(q2026).toEqual({
+          software_usd_b: 839.294,
+          software_pct_gdp: 2.538,
+          info_proc_equip_usd_b: 940.401,
+          info_proc_equip_pct_gdp: 2.844
+        })
+      } finally {
+        db.close()
+      }
+    } finally {
+      rmSync(tmpDist, { recursive: true, force: true })
+    }
+  })
+
+  test('*.europa.eu institutional sources never claim Public-Domain or US-Public-Domain (R7 D2)', () => {
+    const rows = readFileSync(join(REPO_ROOT, 'data', 'observations', 'sources.jsonl'), 'utf-8')
+      .split('\n')
+      .filter((l) => l.trim().length > 0)
+      .map((l) => JSON.parse(l) as { source_id: string; canonical_url: string; license_spdx: string })
+
+    let euChecked = 0
+    const violations: string[] = []
+    for (const row of rows) {
+      const host = new URL(row.canonical_url).hostname.replace(/^www\./i, '').toLowerCase()
+      if (host === 'europa.eu' || host.endsWith('.europa.eu')) {
+        euChecked += 1
+        if (row.license_spdx === 'Public-Domain' || row.license_spdx === 'US-Public-Domain') {
+          violations.push(`${row.source_id} (${host}): ${row.license_spdx}`)
+        }
+      }
+    }
+    expect(euChecked).toBeGreaterThanOrEqual(10)
+    expect(violations).toEqual([])
+  })
+
+  test('Pass 4ae temporal-causality guard rejects external evaluators post-dating source.captured_at while allowing ai-research syntheses (R7 D4)', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-r7-d4-'))
+    try {
+      copyRepoToTmp(tmp)
+      const secPath = join(tmp, 'data', 'audits', 'security-audits.jsonl')
+      const origSec = readFileSync(secPath, 'utf-8').trimEnd()
+      const base = {
+        security_domain: 'cyber_offense_defense',
+        asymmetry_role: 'enterprise_baseline_latency',
+        evaluator_org_id: null,
+        target_system: 'Synthetic Temporal Causality Target',
+        target_model_id: null,
+        eval_framework: 'Synthetic Suite',
+        threat_vector_summary: 'Synthetic defensive test summary for temporal causality guard.',
+        empirical_metric_name: 'test_metric',
+        empirical_metric_value: 10,
+        empirical_metric_unit: 'pct',
+        baseline_metric_value: null,
+        baseline_metric_unit: null,
+        baseline_comparison_notes: 'Synthetic comparison note.',
+        defensive_countermeasure_maturity: 'partial_mitigation',
+        real_world_incident_confirmed: false,
+        evidence_tier: 'E1_DISCLOSED_EXACT',
+        regulatory_capture_or_hype_notes: null,
+        counter_evidence_summary: 'Synthetic counter-evidence summary.',
+        linked_blocker_ids: ['blk/adversarial-agentic-security'],
+        source_id: 'src-cyber-nvd-api-total-2026',
+        independent_source_id: null
+      }
+      const badExternal = {
+        ...base,
+        audit_id: 'sec-test-temporal-external-bad',
+        evaluator_name: 'NIST National Vulnerability Database',
+        evaluated_at: '2026-12-27'
+      }
+      const okSynthesis = {
+        ...base,
+        audit_id: 'sec-test-temporal-synthesis-ok',
+        evaluator_name: 'ai-research Ring 4 Synthesis Control',
+        evaluated_at: '2026-12-27'
+      }
+      writeFileSync(secPath, `${origSec}\n${JSON.stringify(badExternal)}\n${JSON.stringify(okSynthesis)}\n`, 'utf-8')
+      const rep = validateDataset(tmp)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.pass === 'policy' &&
+            e.table === 'security_audits' &&
+            e.location.includes('sec-test-temporal-external-bad') &&
+            e.message.includes('Pass 4ae temporal-causality guard')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.location.includes('sec-test-temporal-synthesis-ok') &&
+            e.message.includes('Pass 4ae temporal-causality guard')
+        )
+      ).toBe(false)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
   })
 })

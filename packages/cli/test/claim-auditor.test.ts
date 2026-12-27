@@ -1,5 +1,6 @@
 import { Database } from 'bun:sqlite'
 import { describe, expect, test } from 'bun:test'
+import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import {
   auditClaims,
@@ -262,5 +263,36 @@ describe('P4.25 claim-auditor live SQLite integration', () => {
     const serialized = JSON.stringify(report)
     expect(serialized).not.toContain('NaN')
     expect(serialized).not.toContain('Infinity')
+  })
+
+  test('frontier-lab-claim-audits.md and Finding #60 match live File-Drawer asymmetries and ARC-AGI-1->2 drop (R7 D3)', () => {
+    const report = auditClaims(DB_PATH)
+    const dossier = readFileSync(resolve(REPO_ROOT, 'content/audits/frontier-lab-claim-audits.md'), 'utf-8')
+    const findings = readFileSync(resolve(REPO_ROOT, 'data/synthesis/findings.jsonl'), 'utf-8')
+      .split('\n')
+      .filter((l) => l.trim().length > 0)
+      .map((l) => JSON.parse(l) as { finding_id: string; headline_claim: string; quantitative_effect_summary: string })
+    const f60 = findings.find(
+      (f) =>
+        f.finding_id ===
+        'find-frontier-lab-claim-audit-scaffold-cost-inflation-file-drawer-asymmetry-and-holdout-drops-2026'
+    )
+    expect(f60).toBeDefined()
+
+    for (const lab of report.fileDrawerBias.frontierLabs) {
+      expect(lab.percentileAsymmetryPp).not.toBeNull()
+      const asym = lab.percentileAsymmetryPp ?? 0
+      const signed = `${asym >= 0 ? '+' : ''}${asym.toFixed(2)}`
+      expect(dossier).toContain(`${lab.orgId}\` (\`${signed}pp\``)
+      expect(f60?.quantitative_effect_summary).toContain(`${lab.orgId} ${signed}pp`)
+    }
+
+    const arcDrop = report.holdoutAndContaminationDrops.find((h) => h.transitionId === 'arc-agi-1-to-2')
+    expect(arcDrop).toBeDefined()
+    const arcSigned = `${(arcDrop?.meanDeltaPp ?? 0) >= 0 ? '+' : ''}${(arcDrop?.meanDeltaPp ?? 0).toFixed(2)}`
+    expect(dossier).toContain(
+      `| **\`ARC-AGI-1 → ARC-AGI-2\`** | \`${arcDrop?.matchedModelCount}\` | **\`${arcSigned}\`** |`
+    )
+    expect(f60?.quantitative_effect_summary).toContain(`ARC-AGI-1->2 ${arcSigned}pp (n=${arcDrop?.matchedModelCount})`)
   })
 })

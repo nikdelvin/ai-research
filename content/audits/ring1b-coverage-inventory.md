@@ -87,9 +87,9 @@
 | `src-e3-ani-v-openai-delhi-hc-2024-2026` | B_dedicated_primary_url | digest_md | 640f917b8672 | `not_applicable` (n/a (non-paper)) | All-Rights-Reserved | 2024-11-19 |
 | `src-e3-bartz-v-anthropic-ndcal-2025-2026` | B_dedicated_primary_url | digest_md | `unreported` (null (WAF/403)) | `not_applicable` (n/a (non-paper)) | CC0-1.0 | 2026-07-20 |
 | `src-e3-britannica-merriam-v-perplexity-sdny-2025` | B_dedicated_primary_url | digest_md | `unreported` (null (WAF/403)) | `not_applicable` (n/a (non-paper)) | CC0-1.0 | 2025-09-10 |
-| `src-e3-china-beijing-guangzhou-ai-copyright-2024-2025` | B_dedicated_primary_url | digest_md | cf0fc6a72514 | `not_applicable` (n/a (non-paper)) | Public-Domain | 2024-02-08 |
+| `src-e3-china-beijing-guangzhou-ai-copyright-2024-2025` | B_dedicated_primary_url | digest_md | cf0fc6a72514 | `not_applicable` (n/a (non-paper)) | CC-BY-4.0 | 2024-02-08 |
 | `src-e3-concord-music-v-anthropic-2023-2026` | B_dedicated_primary_url | digest_md | `unreported` (null (WAF/403)) | `not_applicable` (n/a (non-paper)) | CC0-1.0 | 2025-03-25 |
-| `src-e3-disney-universal-v-midjourney-2025-2026` | B_dedicated_primary_url | digest_md | `unreported` (null (WAF/403)) | `not_applicable` (n/a (non-paper)) | CC0-1.0 | 2025-06-11 |
+| `src-e3-disney-universal-v-midjourney-2025-2026` | B_dedicated_primary_url | digest_md | `unreported` (null (WAF/403)) | `not_applicable` (n/a (non-paper)) | All-Rights-Reserved | 2025-06-11 |
 | `src-e3-doe-v-github-ndcal-2022-2026` | B_dedicated_primary_url | digest_md | `unreported` (null (WAF/403)) | `not_applicable` (n/a (non-paper)) | CC0-1.0 | 2024-06-24 |
 | `src-e3-dow-jones-nypost-v-perplexity-sdny-2024` | B_dedicated_primary_url | digest_md | `unreported` (null (WAF/403)) | `not_applicable` (n/a (non-paper)) | CC0-1.0 | 2024-10-21 |
 | `src-e3-eu-ai-act-gpai-summary-2025-2026` | B_dedicated_primary_url | digest_md | 9cf6f0ceeccf | `not_applicable` (n/a (non-paper)) | CC-BY-4.0 | 2025-07-24 |

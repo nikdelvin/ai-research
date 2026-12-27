@@ -3992,11 +3992,26 @@ export const validateDataset = (rootDir: string): ValidationReport => {
       re: /\b(?:so-vits-svc\s+--infer|rvc_infer\.py|xtts_clone_stream)\b/i
     }
   ]
+  const sourceCapturedById = new Map<string, { readonly capturedAt: string; readonly capturedDate: string }>()
+  for (const src of parsed.sources) {
+    if (
+      typeof src.source_id === 'string' &&
+      typeof src.captured_at === 'string' &&
+      /^\d{4}-\d{2}-\d{2}/.test(src.captured_at)
+    ) {
+      sourceCapturedById.set(src.source_id, {
+        capturedAt: src.captured_at,
+        capturedDate: src.captured_at.slice(0, 10)
+      })
+    }
+  }
   for (let i = 0; i < parsed.security_audits.length; i += 1) {
     const row = parsed.security_audits[i]
     if (!row) continue
     const auditId = String(row.audit_id ?? i)
     const loc = `${loaded.security_audits.filePath}#${auditId}`
+    const evaluatorName = typeof row.evaluator_name === 'string' ? row.evaluator_name : ''
+    const sourceId = typeof row.source_id === 'string' ? row.source_id : ''
     const targetModelId = typeof row.target_model_id === 'string' ? row.target_model_id : null
     const empVal = typeof row.empirical_metric_value === 'number' ? row.empirical_metric_value : null
     const empUnit = typeof row.empirical_metric_unit === 'string' ? row.empirical_metric_unit.trim() : null
@@ -4123,6 +4138,21 @@ export const validateDataset = (rootDir: string): ValidationReport => {
         table: 'security_audits',
         location: loc,
         message: `evaluated_at ("${evaluatedAt}") predates Transformer epoch floor 2017-01-01`
+      })
+    }
+
+    const linkedSrc = sourceCapturedById.get(sourceId)
+    if (
+      linkedSrc !== undefined &&
+      !evaluatorName.toLowerCase().startsWith('ai-research') &&
+      /^\d{4}-\d{2}-\d{2}/.test(evaluatedAt) &&
+      evaluatedAt.slice(0, 10) > linkedSrc.capturedDate
+    ) {
+      errors.push({
+        pass: 'policy',
+        table: 'security_audits',
+        location: loc,
+        message: `Pass 4ae temporal-causality guard: external evaluator "${evaluatorName}" evaluated_at "${evaluatedAt}" is strictly later than source "${sourceId}" captured_at "${linkedSrc.capturedAt}"`
       })
     }
 

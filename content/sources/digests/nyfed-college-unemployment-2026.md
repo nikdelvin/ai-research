@@ -12,7 +12,7 @@
 | **Published** | `2026-11-01` |
 | **Captured** | `2026-12-26T19:19:31.830Z` |
 | **Canonical URL** | https://www.newyorkfed.org/medialibrary/research/interactives/data/college-labor-market/college-labor-unemployment-data.csv |
-| **License SPDX** | `Public-Domain` |
+| **License SPDX** | `All-Rights-Reserved` |
 | **Storage Mode** | `structured_digest_only` |
 | **Content SHA-256** | `f7a508bb5d8091b2d67a3ab1266526cf0b39fc424ad9bd6c2278c3785b55dae7` |
 | **Capture Verification** | Verified against cached raw artifact SHA-256. |

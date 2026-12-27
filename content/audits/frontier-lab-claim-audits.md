@@ -21,7 +21,7 @@ Across **`39` canonical claim records** (`34` resolved, `5` pending/unverifiable
 **Coverage Across Dimensions & Claim Types (`v_claim_audits`)**:
 - **5 `claim_type`s**: `benchmark` (`22`), `safety_rsp` (`6`), `data_disclosure` (`4`), `economic_impact` (`4`), `timeline_forecast` (`3`).
 - **8 `audit_dimension`s**: `delta_hype_benchmark` (`6`), `safety_rsp_commitment` (`6`), `scaffold_or_ttc_inflation` (`6`), `contamination_or_holdout_drop` (`5`), `economic_or_deployment_claim` (`5`), `selective_reporting_file_drawer` (`4`), `training_data_disclosure` (`4`), `timeline_forecast_accuracy` (`3`).
-- **Boundary Isolation**: `security_audits` remains **`0`** (`P4.26–P4.31`), `forecasts` remains **`0`** (`P4.32`), and `claim-tesla-optimus-20k-week` line `1` of `data/audits/claim-audits.jsonl` remains byte-for-byte unchanged (`append_only`), projected read-only via SQL `COALESCE` (`timeline_forecast_accuracy`, `units_per_year`, `E2_DISCLOSED_QUALITATIVE`).
+- **Boundary Isolation**: At the `P4.25` step-completion baseline, `security_audits` stood at `0` (subsequently populated to `181` in `P4.26–P4.31`) and `forecasts` stood at `0` (subsequently populated to `56` in `P4.32`), while `claim-tesla-optimus-20k-week` line `1` of `data/audits/claim-audits.jsonl` remains byte-for-byte unchanged (`append_only`), projected read-only via SQL `COALESCE` (`timeline_forecast_accuracy`, `units_per_year`, `E2_DISCLOSED_QUALITATIVE`).
 
 ---
 
@@ -73,13 +73,13 @@ Cohort-controlled across `2024+` frontier-lab models with **`>= 5` distinct inde
 
 | `org_id` | Cohort Models | Models w/ Any SR | SR Coverage (%) | Ind. Benches | SR Benches | Mean Pctile (SR) | Mean Pctile (Omitted) | Asymmetry (pp) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **`meta-ai`** | `22` | `5` | `22.73%` | `344` | `16` | `58.54` | `39.35` | **`+19.19`** |
+| **`meta-ai`** | `22` | `5` | `22.73%` | `337` | `16` | `58.54` | `38.34` | **`+20.20`** |
 | **`xai`** | `11` | `3` | `27.27%` | `178` | `3` | `69.83` | `55.50` | **`+14.33`** *(small n=3)* |
-| **`anthropic`** | `27` | `17` | `62.96%` | `730` | `37` | `67.53` | `57.26` | **`+10.27`** |
-| **`openai`** | `44` | `15` | `34.09%` | `1,014` | `28` | `56.48` | `52.70` | **`+3.78`** |
-| **`google-deepmind`** | `41` | `11` | `26.83%` | `633` | `32` | `47.94` | `52.84` | **`-4.90`** |
+| **`anthropic`** | `27` | `17` | `62.96%` | `730` | `37` | `67.36` | `57.25` | **`+10.11`** |
+| **`openai`** | `44` | `15` | `34.09%` | `1,014` | `28` | `56.16` | `52.69` | **`+3.47`** |
+| **`google-deepmind`** | `41` | `11` | `26.83%` | `629` | `32` | `47.94` | `53.00` | **`-5.06`** |
 
-**Critical Confounder Warning**: A low `SR Coverage (%)` mixes *lab selective omission* with *upstream tracker ingestion absence* (e.g., whether Epoch, SWE-bench, Terminal-Bench, or OSWorld parsed a lab's blog table). Within-model **percentile asymmetry** (comparing a model's independent percentile on benchmarks *with* a self-reported score vs. *without*) reduces that confounder — showing positive selectivity at `meta-ai` (`+19.19pp`), `xai` (`+14.33pp`, caveat `n=3`), `anthropic` (`+10.27pp`), and `openai` (`+3.78pp`), versus slightly negative asymmetry at `google-deepmind` (`-4.90pp`).
+**Critical Confounder Warning**: A low `SR Coverage (%)` mixes *lab selective omission* with *upstream tracker ingestion absence* (e.g., whether Epoch, SWE-bench, Terminal-Bench, or OSWorld parsed a lab's blog table). Within-model **percentile asymmetry** (comparing a model's independent percentile on benchmarks *with* a self-reported score vs. *without*) reduces that confounder — showing positive selectivity at `meta-ai` (`+20.20pp`), `xai` (`+14.33pp`, caveat `n=3`), `anthropic` (`+10.11pp`), and `openai` (`+3.47pp`), versus slightly negative asymmetry at `google-deepmind` (`-5.06pp`).
 
 **Exact-Version `Δ_hype` Summary by Org** (`144` valid pairs across all labs; `86.8%` third-party scaffolds):
 - `anthropic` (`71` pairs): median **`+6.42pp`** (`-12.75` to `+30.15`; `60` pos / `11` neg)
@@ -115,7 +115,7 @@ Independent/reproduced matched-model transitions separating *difficulty step-ups
 | Transition | Matched Models (`n`) | Mean Δ (`pp`) | Median Δ (`pp`) | Worst Drop (`pp`) | Worst Model | Primary Interpretation |
 | :--- | :---: | :---: | :---: | :---: | :--- | :--- |
 | **`Terminal-Bench 2.x → 4.x`** | `8` | **`-55.37`** | `-57.53` | `-77.49` | `google-deepmind/gemini-3.1-pro` | `difficulty_step_up_and_or_ood` |
-| **`ARC-AGI-1 → ARC-AGI-2`** | `104` | **`-24.85`** | `-21.42` | `-59.71` | `minimax/minimax-m2.5` | `difficulty_step_up_and_or_ood` |
+| **`ARC-AGI-1 → ARC-AGI-2`** | `104` | **`-24.80`** | `-21.42` | `-59.71` | `minimax/minimax-m2.5` | `difficulty_step_up_and_or_ood` |
 | **`FrontierMath T1–3 → T4`** | `122` | **`-20.74`** | `-24.01` | `-46.47` | `google-deepmind/gemini-3.8-flash` | `difficulty_step_up_and_or_ood` |
 | **`MMLU → MMLU-Pro`** | `79` | **`-20.61`** | `-19.70` | `-37.27` | `other-industry/dbrx` | `contamination_plus_difficulty` |
 | **`SWE-bench Verified → Full`** | `8` | **`-12.14`** | `-10.76` | `-28.57` | `anthropic/claude-3.7-sonnet` | `contamination_plus_difficulty` |
@@ -142,7 +142,7 @@ These steep, universal drops across every frontier lab prove that static saturat
 
 ### Measurement Skeptic Steelman
 - Launch marketing routinely spotlights peak scaffold/TTC numbers (`$30–$39/task`) or experimental leaderboard variants (`Llama-4-Maverick-03-26-Experimental`) without equal-cost baselines.
-- File-Drawer percentile asymmetry stays positive across `4` of `5` frontier labs (`+3.78pp` to `+19.19pp`), and public policy PDFs retreated from hard unilateral pause commitments (`RSP v3.0`) amid competitive race dynamics.
+- File-Drawer percentile asymmetry stays positive across `4` of `5` frontier labs (`+3.47pp` to `+20.20pp`), and public policy PDFs retreated from hard unilateral pause commitments (`RSP v3.0`) amid competitive race dynamics.
 - Closed pretraining recipes leave `E1` verifiability near zero outside litigation discovery (`E3`), while executive coding-automation timelines overshoot external mature-repo RCTs (`METR -18.8%`).
 
 ### Bidirectional `2027–2030` Falsification Triggers (`blk/verification-gap`, `5/5`)

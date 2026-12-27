@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import {
@@ -220,5 +220,37 @@ describe('fred-bls adapter #41 parsers and offline replay', () => {
     } finally {
       rmSync(tmpStaging, { recursive: true, force: true })
     }
+  })
+
+  test('canonical macro-labor-series maps BEA Y034 to Information Processing Equipment and B985 to Software (R7 D1)', () => {
+    const repoRoot = join(import.meta.dir, '..', '..', '..')
+    const rows = readFileSync(join(repoRoot, 'data', 'macro', 'macro-labor-series.jsonl'), 'utf-8')
+      .split('\n')
+      .filter((l) => l.trim().length > 0)
+      .map(
+        (l) =>
+          JSON.parse(l) as {
+            obs_id: string
+            series_id: string
+            region_or_segment: string
+            notes: string | null
+          }
+      )
+
+    const y034 = rows.filter((r) => r.series_id === 'Y034RC1Q027SBEA' || r.series_id === 'Y034RC1Q027SBEA_PCT_GDP')
+    const b985 = rows.filter((r) => r.series_id === 'B985RC1Q027SBEA' || r.series_id === 'B985RC1Q027SBEA_PCT_GDP')
+    expect(y034.length).toBe(294)
+    expect(b985.length).toBe(294)
+    for (const r of y034) {
+      expect(r.region_or_segment).toBe('bea_info_processing_equipment')
+      expect(r.notes).toContain('Information Processing Equipment')
+      expect(r.obs_id).toContain('bea-info-processing-equipment')
+    }
+    for (const r of b985) {
+      expect(r.region_or_segment).toBe('bea_software_ipp')
+      expect(r.notes).toContain('Private Fixed Investment: Software')
+      expect(r.obs_id).toContain('bea-software-ipp')
+    }
+    expect(rows.some((r) => r.region_or_segment === 'bea_comm_equipment')).toBe(false)
   })
 })
