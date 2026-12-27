@@ -1,0 +1,68 @@
+{
+  "round": 4,
+  "recorded_at": "2026-12-27T09:24:00.000Z",
+  "checks_run": [
+    "V01-ci-full",
+    "V02-offline-adapter-replay",
+    "V03-all-epistemic-inventories-zero-gap",
+    "V04-sqlite-integrity",
+    "V05-sql-views-and-fts5",
+    "V06-zero-orphan-source-md",
+    "V07-zero-broken-relative-links",
+    "V08-zero-encoding-and-control-chars",
+    "V09-sha-and-provenance-hygiene",
+    "V10-zero-unlinked-digests",
+    "V11-workspace-and-secret-hygiene",
+    "V12-fair-and-doc-version-sync",
+    "L4-adapter-schema-and-validator-edges",
+    "L5-adversarial-epistemic-and-statistical-stress"
+  ],
+  "lenses_run": [
+    "L4-adapter-schema-and-validator-edges",
+    "L5-adversarial-epistemic-and-statistical-stress"
+  ],
+  "defects_found_count": 4,
+  "defects": [
+    {
+      "id": "D1",
+      "severity": "HIGH",
+      "category": "inventory_markdown_staleness_and_missing_ci_lock",
+      "file": "content/audits/phase4-coverage-inventory.md",
+      "detail": "Committed content/audits/phase4-coverage-inventory.md has 9 stale lines (L133 src-arxiv-2302-13971 still arXiv-Non-Exclusive-Distribution; L324-L331 all 8 src-fcst-metaculus-* rows still CC-BY-4.0) and content/audits/ring1b-coverage-inventory.md has 1 stale line (L39 src-arxiv-2302-13971 still arXiv-Non-Exclusive-Distribution) because R3 ran inventory:* --write before bun run build:db, and none of the 3 inventory test suites assert disk parity.",
+      "proposed_fix": "Run bun run build:db strictly before bun run inventory:models --write && bun run inventory:ring1b --write && bun run inventory:phase4 --write, and add permanent timestamp-stripped disk-parity assertions in packages/cli/test/phase4-inventory.test.ts, packages/cli/test/ring1b-inventory.test.ts, and packages/cli/test/model-inventory.test.ts.",
+      "fixed": false,
+      "root_cause_fix": null
+    },
+    {
+      "id": "D2",
+      "severity": "HIGH",
+      "category": "legal_cached_html_permissive_license_overclaims",
+      "file": "data/observations/sources.jsonl",
+      "detail": "5 non-government structured_digest_only rows claim permissive licenses contradicting SHA-matched .cache/raw/ HTML copyright footers: src-e3-ani-v-openai-delhi-hc-2024-2026 (azbpartners.com: Public-Domain vs 'Terms of Use ... All Rights Reserved'), src-metr-common-elements-meta-2025 & src-align-metr-reward-hacking-2025 (metr.org: CC-BY-4.0 vs '© 2026 METR. All rights reserved.'), and src-simonwillison-llama4-lmarena-2025 & src-agentic-willison-lethal-trifecta-2025 (simonwillison.net: CC-BY-4.0 vs copyright footer with zero CC declaration).",
+      "proposed_fix": "Reclassify azbpartners.com and both simonwillison.net rows to All-Rights-Reserved and both metr.org blog/hub rows to Public-Research-Attribution in data/observations/sources.jsonl; replay & merge ring1b-cards --offline (1 digest) and phase4-cards --offline (4 digests); update ATTRIBUTION.md:138,173,200; and extend packages/cli/test/pipeline.test.ts with azbpartners.com/simonwillison.net in proprietaryHosts plus a cached-HTML All-Rights-Reserved permissive-license prohibition test for non-government/non-SEC/non-Fed structured_digest_only pages.",
+      "fixed": false,
+      "root_cause_fix": null
+    },
+    {
+      "id": "D3",
+      "severity": "MEDIUM",
+      "category": "provenance_arxiv_html_license_mismatch_and_ci_blindspot",
+      "file": "packages/pipeline/src/adapters/frontier-suites.ts",
+      "detail": "packages/cli/test/pipeline.test.ts:5391 checks only arxiv.org/abs/, missing 2 arxiv.org/html/ LaTeXML papers whose SHA-matched cached HTML <a id=\"license-tr\"> tags contradict sources.jsonl: src-windows-agent-arena-2024 (2409.08264v2: cached HTML declares arXiv perpetual non-exclusive license vs sources.jsonl MIT) and src-kernelbench-arxiv-2502-10517v1 (2502.10517v1: cached HTML declares CC BY 4.0 vs frontier-suites.ts:1398 and sources.jsonl arXiv-Attribution).",
+      "proposed_fix": "Update src-windows-agent-arena-2024 in data/observations/sources.jsonl to arXiv-Non-Exclusive-Distribution, update src-kernelbench-arxiv-2502-10517v1 in both packages/pipeline/src/adapters/frontier-suites.ts:1398 and data/observations/sources.jsonl to CC-BY-4.0, refresh both digests via phase4-cards --offline, sync ATTRIBUTION.md:33,39, and extend packages/cli/test/pipeline.test.ts:5391 to validate both arxiv.org/abs/ and arxiv.org/html/.",
+      "fixed": false,
+      "root_cause_fix": null
+    },
+    {
+      "id": "D4",
+      "severity": "MEDIUM",
+      "category": "attribution_ring1b_arxiv_and_pwcva_drift_plus_ci_blindspot",
+      "file": "ATTRIBUTION.md",
+      "detail": "packages/cli/test/pipeline.test.ts:5641 gates ATTRIBUTION.md arXiv checks on arxiv.org in column 2, missing arXiv:<id> rows: ATTRIBUTION.md:70 omits CC-BY-SA-4.0 (3 arXiv-Non-Exclusive-Distribution, 1 CC-BY-SA-4.0, 1 CC-BY-4.0), ATTRIBUTION.md:72 falsely claims CC BY 4.0 despite 0 CC-BY-4.0 papers (1 CC-BY-NC-SA-4.0, 1 arXiv-Non-Exclusive-Distribution, 1 CC-BY-SA-4.0, 1 CC-BY-NC-ND-4.0), and ATTRIBUTION.md:98 still lists pwcva.gov among 7 null-SHA WAF-403 hosts (28 HTTP-200 + 7 null) instead of live 29 HTTP-200 + 6 null post-R1 D3.",
+      "proposed_fix": "Synchronize ATTRIBUTION.md:70,72,98 1:1 with live sources.jsonl; broaden packages/cli/test/pipeline.test.ts:5636-5672 to inspect all ATTRIBUTION.md table rows containing arxiv.org or arXiv:<id> across columns 1, 2, and 4 (avoiding false positives on MIT benchmark code repos); and sync post-merge dist/views/summary.json canonical row count and R4/10 remediated status across README.md:5, SPEC.md:3, ROADMAP.md:21,434, content/models/README.md:4, and content/macro/supply-chain-country-geography.md:5.",
+      "fixed": false,
+      "root_cause_fix": null
+    }
+  ],
+  "notes": "Phase 4 Red-Team R4 Tick 1 audit executed all 12 mandatory vectors (V01-V12) plus 2 orthogonal rotating deep lenses (L4-adapter-schema-and-validator-edges, L5-adversarial-epistemic-and-statistical-stress; 14 checks total) read-only. Found 4 genuine defects (2 HIGH, 2 MEDIUM, 0 LOW); handed off to isolated Tick 2 Fixer with zero code/data/content edits."
+}
