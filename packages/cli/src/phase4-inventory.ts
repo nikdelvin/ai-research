@@ -152,7 +152,7 @@ export interface Phase4InventoryOptions {
   readonly extraMetaDirs?: readonly string[]
 }
 
-const collectLatestCachedHttpStatusByUrl = (dirs: readonly string[]): ReadonlyMap<string, number> => {
+export const collectLatestCachedHttpStatusByUrl = (dirs: readonly string[]): ReadonlyMap<string, number> => {
   const best = new Map<string, { readonly stamp: string; readonly status: number }>()
   const walk = (dir: string): void => {
     if (!existsSync(dir)) return

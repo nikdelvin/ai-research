@@ -12,7 +12,7 @@
 | **Published** | `2024-12-18` |
 | **Captured** | `2026-12-26T22:02:00Z` |
 | **Canonical URL** | https://arxiv.org/abs/2412.14161 |
-| **License SPDX** | `arXiv-nonexclusive` |
+| **License SPDX** | `CC-BY-4.0` |
 | **Storage Mode** | `structured_digest_only` |
 | **Content SHA-256** | `b237fdac6ed0558ce34d995e410af04f4bc3cf224b6fcfa690abb44d56d148b3` |
 | **Capture Verification** | Verified against cached raw artifact SHA-256. |

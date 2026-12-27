@@ -12,7 +12,7 @@
 | **Published** | `2025-05-30` |
 | **Captured** | `2026-12-26T23:58:00Z` |
 | **Canonical URL** | https://arxiv.org/abs/2410.02644 |
-| **License SPDX** | `CC-BY-4.0` |
+| **License SPDX** | `arXiv-Non-Exclusive-Distribution` |
 | **Storage Mode** | `structured_digest_only` |
 | **Content SHA-256** | `bb0708f6ffbf8733fe24007cdefbc4e5d5dec89995c59ec506cc2b38cf82d77d` |
 | **Capture Verification** | Verified against cached raw artifact SHA-256. |

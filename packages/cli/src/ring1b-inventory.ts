@@ -4,6 +4,11 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSy
 import { dirname, join } from 'node:path'
 import { computePhase3SourceIds, MULTI_FILE_ADAPTER_SOURCE_IDS } from '@ai-research/pipeline'
 import type { EpistemicCellState } from './model-inventory.ts'
+import { collectLatestCachedHttpStatusByUrl } from './phase4-inventory.ts'
+
+export interface Ring1bInventoryOptions {
+  readonly extraMetaDirs?: readonly string[]
+}
 
 export type Ring1bUnreportedReason =
   | 'waf_blocked_403_no_bypass'
@@ -125,10 +130,18 @@ const EVIDENCE_TIER_RANK: Readonly<Record<string, number>> = {
   E5_STRUCTURAL_ESTIMATE: 5
 }
 
-export const buildRing1bCoverageInventory = (rootDir: string, dbPath?: string): Ring1bCoverageReport => {
+export const buildRing1bCoverageInventory = (
+  rootDir: string,
+  dbPath?: string,
+  options: Ring1bInventoryOptions = {}
+): Ring1bCoverageReport => {
   const resolvedDb = dbPath ?? join(rootDir, 'dist', 'ai-research.sqlite')
   const db = new Database(resolvedDb, { readonly: true })
   const verifiedShas = collectVerifiedShas(rootDir)
+  const latestHttpStatusByUrl = collectLatestCachedHttpStatusByUrl([
+    join(rootDir, '.cache', 'raw'),
+    ...(options.extraMetaDirs ?? [])
+  ])
 
   try {
     const rows: Ring1bAuditRow[] = []
@@ -176,7 +189,12 @@ export const buildRing1bCoverageInventory = (rootDir: string, dbPath?: string): 
 
       let shaCell: Ring1bCellResolution
       if (s.content_sha256 === null) {
-        shaCell = cell('unreported', 'null (WAF/403)', 'waf_blocked_403_no_bypass')
+        const cachedStatus = latestHttpStatusByUrl.get(s.canonical_url)
+        if (cachedStatus === 404 || cachedStatus === 410) {
+          shaCell = cell('unfilled_gap', `dead_url_http_${cachedStatus}`)
+        } else {
+          shaCell = cell('unreported', 'null (WAF/403)', 'waf_blocked_403_no_bypass')
+        }
       } else if (
         verifiedShas.has(s.content_sha256) ||
         MULTI_FILE_ADAPTER_SOURCE_IDS.has(s.source_id) ||

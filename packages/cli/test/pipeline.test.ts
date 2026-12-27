@@ -16,6 +16,7 @@ import {
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { mergeStagedRun, PrismaTracker, stageRun } from '@ai-research/pipeline'
+import { isPermissiveSnapshotLicense } from '@ai-research/schema'
 import { parquetReadObjects } from 'hyparquet'
 import { buildDatabase } from '../src/db-builder.ts'
 import { exportParquet } from '../src/parquet-exporter.ts'
@@ -5303,7 +5304,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     }
   })
 
-  test('FAIR portability guard: zero hardcoded local file:///Users/ or file:///home/ URIs in content/ and public root docs', () => {
+  test('FAIR portability guard: zero hardcoded local file:///Users/ or file:///home/ URIs in content/, convergence JSON logs, and public root docs', () => {
     const localUriRe = /file:\/\/\/(?:Users|home)\//i
     const offenders: string[] = []
     const checkFile = (absPath: string, relLabel: string): void => {
@@ -5325,9 +5326,174 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       }
     }
     walkMd(join(REPO_ROOT, 'content'), 'content')
+    const convDir = join(REPO_ROOT, 'content', 'audits', 'convergence-logs')
+    if (existsSync(convDir)) {
+      for (const entry of readdirSync(convDir)) {
+        if (entry.endsWith('.json')) {
+          checkFile(join(convDir, entry), `content/audits/convergence-logs/${entry}`)
+        }
+      }
+    }
     for (const rootDoc of ['README.md', 'SPEC.md', 'ROADMAP.md', 'ATTRIBUTION.md']) {
       checkFile(join(REPO_ROOT, rootDoc), rootDoc)
     }
     expect(offenders).toEqual([])
+  })
+
+  test('cached arXiv abstract HTML license parity: zero permissive overclaims or SPDX mismatches', () => {
+    const rawRoot = join(REPO_ROOT, '.cache', 'raw')
+    if (!existsSync(rawRoot)) return
+
+    const htmlBySha = new Map<string, string>()
+    const walkHtml = (dir: string): void => {
+      for (const entry of readdirSync(dir)) {
+        const full = join(dir, entry)
+        const st = statSync(full)
+        if (st.isDirectory()) {
+          walkHtml(full)
+        } else if (entry.endsWith('.html')) {
+          const buf = readFileSync(full)
+          htmlBySha.set(createHash('sha256').update(buf).digest('hex'), buf.toString('utf-8'))
+        }
+      }
+    }
+    walkHtml(rawRoot)
+
+    const mapArxivLicense = (href: string): string | null => {
+      if (href.includes('nonexclusive-distrib')) return 'arXiv-Non-Exclusive-Distribution'
+      if (href.includes('creativecommons.org/licenses/by-nc-sa/4.0')) return 'CC-BY-NC-SA-4.0'
+      if (href.includes('creativecommons.org/licenses/by-nc-nd/4.0')) return 'CC-BY-NC-ND-4.0'
+      if (href.includes('creativecommons.org/licenses/by-nc/4.0')) return 'CC-BY-NC-4.0'
+      if (href.includes('creativecommons.org/licenses/by-sa/4.0')) return 'CC-BY-SA-4.0'
+      if (href.includes('creativecommons.org/licenses/by/4.0')) return 'CC-BY-4.0'
+      if (href.includes('creativecommons.org/publicdomain/zero/1.0')) return 'CC0-1.0'
+      return null
+    }
+
+    const sourcesPath = join(REPO_ROOT, 'data', 'observations', 'sources.jsonl')
+    const rows = readFileSync(sourcesPath, 'utf-8')
+      .split('\n')
+      .filter((l) => l.trim().length > 0)
+      .map(
+        (l) =>
+          JSON.parse(l) as {
+            source_id: string
+            canonical_url: string
+            content_sha256: string | null
+            license_spdx: string
+          }
+      )
+
+    let checkedAbs = 0
+    const overclaims: string[] = []
+    const mismatches: string[] = []
+    for (const row of rows) {
+      if (!/arxiv\.org\/abs\//i.test(row.canonical_url) || !row.content_sha256) continue
+      const html = htmlBySha.get(row.content_sha256)
+      if (!html) continue
+      const block = html.match(/<div class="abs-license">[\s\S]*?<\/div>/i)?.[0]
+      if (!block) continue
+      const hrefMatch = block.match(
+        /https?:\/\/(?:arxiv\.org\/licenses\/[^\s"'<>]+|creativecommons\.org\/(?:licenses|publicdomain)\/[^\s"'<>]+)/i
+      )
+      if (!hrefMatch) continue
+      const href = hrefMatch[0]
+      const expected = mapArxivLicense(href)
+      if (!expected) continue
+      checkedAbs += 1
+      if (
+        (href.includes('nonexclusive-distrib') || href.includes('creativecommons.org/licenses/by-nc')) &&
+        isPermissiveSnapshotLicense(row.license_spdx)
+      ) {
+        overclaims.push(`${row.source_id}: claims ${row.license_spdx}, HTML declares ${expected}`)
+      }
+      if (row.license_spdx !== expected) {
+        mismatches.push(`${row.source_id}: ${row.license_spdx} !== ${expected}`)
+      }
+    }
+    expect(checkedAbs).toBeGreaterThanOrEqual(90)
+    expect(overclaims).toEqual([])
+    expect(mismatches).toEqual([])
+  })
+
+  test('Pass 4h rejects split-identity duplicate models sharing an HF repo URL while allowing quantized derivatives', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-pass4h-'))
+    try {
+      copyRepoToTmp(tmp)
+      const sharedSource = {
+        source_id: 'src-pass4h-shared-hf',
+        source_kind: 'model_card',
+        title: 'Pass 4h Shared HF Model Card Fixture',
+        authors_or_org: 'Test Org',
+        published_at: '2026-01-01',
+        captured_at: '2026-12-27T00:00:00Z',
+        canonical_url: 'https://huggingface.co/test-org/shared-model-7b',
+        wayback_url: null,
+        license_spdx: 'Apache-2.0',
+        storage_mode: 'metadata_only',
+        content_sha256: null,
+        local_path: null,
+        citation_count: null,
+        citation_velocity_per_yr: null
+      }
+      appendFileSync(join(tmp, 'data', 'observations', 'sources.jsonl'), `${JSON.stringify(sharedSource)}\n`)
+
+      const tier2Path = join(tmp, 'data', 'registries', 'models-tier2.jsonl')
+      const baseTier2 = readFileSync(tier2Path, 'utf-8')
+      const makeModel = (id: string, name: string) => ({
+        id,
+        family_id: 'mistral',
+        org_id: 'other-industry',
+        era_id: 'epoch-4-rlvr-agents-computer-use',
+        tier: 2,
+        name,
+        release_date: '2026-01-01',
+        parent_model_id: null,
+        modality_class: 'llm_text',
+        input_modalities: ['text'],
+        output_modalities: ['text'],
+        openness_level: 'L4_fully_open_science',
+        license_spdx: 'Apache-2.0',
+        architecture_type: 'dense',
+        is_standalone_release: true,
+        params_total_b: 7,
+        params_active_b: 7,
+        context_window_tokens: 32768,
+        effective_context_95pct: null,
+        post_training_tags: [],
+        consumer_hw_runnable_date: null,
+        primary_source_ids: ['src-pass4h-shared-hf'],
+        summary: 'Synthetic fixture verifying Pass 4h HF-repo deduplication.'
+      })
+
+      // Negative: two non-quantized models sharing an identical HF repo URL must fail Pass 4h
+      writeFileSync(
+        tier2Path,
+        `${baseTier2}${JSON.stringify(makeModel('other-industry/pass4h-base-a', 'Pass4h Base A'))}\n${JSON.stringify(makeModel('other-industry/pass4h-base-b', 'Pass4h Base B'))}\n`,
+        'utf-8'
+      )
+      const badReport = validateDataset(tmp)
+      expect(
+        badReport.errors.some(
+          (e) =>
+            e.pass === 'policy' &&
+            e.table === 'models_tier2' &&
+            e.message.includes(
+              'Split-identity duplicate models share identical Hugging Face repo https://huggingface.co/test-org/shared-model-7b'
+            )
+        )
+      ).toBe(true)
+
+      // Control: quantized derivatives (-gguf, -int4, -fp8) sharing the same HF repo URL are permitted
+      writeFileSync(
+        tier2Path,
+        `${baseTier2}${JSON.stringify(makeModel('other-industry/pass4h-base-a', 'Pass4h Base A'))}\n${JSON.stringify(makeModel('other-industry/pass4h-base-a-gguf', 'Pass4h Base A GGUF'))}\n${JSON.stringify(makeModel('other-industry/pass4h-base-a-int4', 'Pass4h Base A INT4'))}\n${JSON.stringify(makeModel('other-industry/pass4h-base-a-fp8', 'Pass4h Base A FP8'))}\n`,
+        'utf-8'
+      )
+      const okReport = validateDataset(tmp)
+      expect(okReport.errors.some((e) => e.message.includes('Split-identity duplicate models'))).toBe(false)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
   })
 })

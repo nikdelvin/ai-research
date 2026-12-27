@@ -12,7 +12,7 @@
 | **Published** | `2021-08-20` |
 | **Captured** | `2026-12-26T23:20:00Z` |
 | **Canonical URL** | https://arxiv.org/abs/2108.09293 |
-| **License SPDX** | `CC-BY-4.0` |
+| **License SPDX** | `arXiv-Non-Exclusive-Distribution` |
 | **Storage Mode** | `structured_digest_only` |
 | **Content SHA-256** | `46b1d13bbbfcb9d8aa02336b8b3259c601b274fb9761f4ac553fe1a7bf1fbbaa` |
 | **Capture Verification** | Verified against cached raw artifact SHA-256. |

@@ -253,16 +253,33 @@ describe('@ai-research/pipeline exhaustive open/closed model-cards & hf-discover
       const digestMd = renderAnalyticalDigestMarkdown(palmSource, [])
       expect(digestMd).toContain('Original Analytical Digest')
 
-      // Run 2 offline replay produces exact 0 diffs
+      // Run 2 offline replay produces exact 0 diffs and 0 redundant staged files
       const run2 = await runAdapter(adapter, { rootDir: tmp, mode: 'offline', dryRun: true, nowFn: () => now })
       expect(run2.status).toBe('completed')
       if (run2.status !== 'completed') return
+      expect(run2.staged.manifest.stagedFiles ?? []).toEqual([])
       for (const diff of run2.staged.tableDiffs) {
         expect(diff.added.length).toBe(0)
         expect(diff.updated.length).toBe(0)
       }
     } finally {
       rmSync(tmp, { recursive: true, force: true })
+    }
+  })
+
+  test('canonical repo model-cards offline replay emits 0 table diffs and 0 redundant stagedFiles', async () => {
+    const adapter = createModelCardsAdapter()
+    const run = await runAdapter(adapter, {
+      rootDir: REPO_ROOT,
+      mode: 'offline',
+      dryRun: true
+    })
+    expect(run.status).toBe('completed')
+    if (run.status !== 'completed') return
+    expect(run.staged.manifest.stagedFiles ?? []).toEqual([])
+    for (const diff of run.staged.tableDiffs) {
+      expect(diff.added.length).toBe(0)
+      expect(diff.updated.length).toBe(0)
     }
   })
 })

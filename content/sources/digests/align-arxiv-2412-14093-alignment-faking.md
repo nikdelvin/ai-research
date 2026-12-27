@@ -12,7 +12,7 @@
 | **Published** | `2024-12-18` |
 | **Captured** | `2026-12-27T01:58:00Z` |
 | **Canonical URL** | https://arxiv.org/abs/2412.14093 |
-| **License SPDX** | `CC-BY-4.0` |
+| **License SPDX** | `arXiv-Non-Exclusive-Distribution` |
 | **Storage Mode** | `structured_digest_only` |
 | **Content SHA-256** | `da1cdc80494988f7e87402e00480a5e138dbfcc6d94c408cf710a70c5711492d` |
 | **Capture Verification** | Verified against cached raw artifact SHA-256. |

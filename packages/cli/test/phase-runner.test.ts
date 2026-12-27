@@ -24,6 +24,7 @@ import {
   recordRedteamRound,
   releaseRunnerLock,
   renderCheckpointEmailHtml,
+  renderConvergenceLogMarkdown,
   rollbackFailedUnit,
   saveRunnerState
 } from '../src/phase-runner.ts'
@@ -206,6 +207,64 @@ describe('phase-runner — deterministic ROADMAP parser, state machine, decision
           notes: 'Shallow rubber-stamp attempt'
         })
       ).toThrow(/at least 12 concrete checks_run/)
+
+      // Round 1 rejects local workstation file:// URIs before writing convergence logs or advancing state
+      const badUsersUri = ['file://', '/Users/alice/repo/README.md'].join('')
+      const badHomeUri = ['file://', '/home/alice/repo/README.md'].join('')
+      expect(() =>
+        renderConvergenceLogMarkdown(4, [
+          {
+            phase: 4,
+            round: 1,
+            recorded_at: '2026-12-26T04:55:00Z',
+            checks_run: ['V01-ci'],
+            defects_found_count: 1,
+            defects_fixed_count: 1,
+            consecutive_zero_rounds: 0,
+            defects: [
+              {
+                id: 'D1',
+                severity: 'LOW',
+                category: 'portability',
+                file: 'README.md',
+                detail: `Found ${badUsersUri}`,
+                proposed_fix: 'Use relative path',
+                fixed: true,
+                root_cause_fix: 'Replaced URI'
+              }
+            ],
+            ci_passed: true,
+            commit_sha: null,
+            notes: ''
+          }
+        ])
+      ).toThrow(/FAIR portability guard/)
+      expect(() =>
+        recordRedteamRound(tmp, 4, {
+          round: 1,
+          recorded_at: '2026-12-26T04:55:00Z',
+          checks_run: ['V01-ci'],
+          defects_found_count: 1,
+          defects_fixed_count: 1,
+          defects: [
+            {
+              id: 'D1',
+              severity: 'LOW',
+              category: 'portability',
+              file: 'README.md',
+              detail: 'Portability test fixture',
+              proposed_fix: 'Use relative path',
+              fixed: true,
+              root_cause_fix: 'Replaced URI'
+            }
+          ],
+          ci_passed: true,
+          commit_sha: null,
+          notes: `Leaked ${badHomeUri}`
+        })
+      ).toThrow(/FAIR portability guard/)
+      expect(existsSync(join(tmp, 'content/audits/convergence-logs/phase-4-convergence.json'))).toBe(false)
+      expect(existsSync(join(tmp, 'content/audits/convergence-logs/phase-4-convergence.md'))).toBe(false)
 
       // Round 1 finds 1 flaw -> streak stays 0
       const r1 = recordRedteamRound(tmp, 4, {

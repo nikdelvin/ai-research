@@ -59,14 +59,93 @@
         "severity": "MEDIUM",
         "category": "fair_portability_local_file_uris",
         "file": "ROADMAP.md",
-        "detail": "107 hardcoded workstation file:///Users/nikdelvin/Projects/ai-research/... URIs appear across ROADMAP.md (105) and content/macro/fred-bls-macro-labor-and-investment-2026.md:167 (2), degrading FAIR portability across GitHub and Zenodo releases even though 0 relative links are broken.",
-        "proposed_fix": "Convert the 2 links in content/macro/fred-bls-macro-labor-and-investment-2026.md:167 to ../../packages/... and all 105 links in ROADMAP.md to ./... repo-relative links, confirm 0 broken relative links, and add a permanent regression test rejecting file:///Users/ or file:///home/ URIs in content/**/*.md and public root docs (README.md, SPEC.md, ROADMAP.md, ATTRIBUTION.md). Leave SHA-locked verbatim third-party open-card content/sources/open-cards/meta-ai-muse-glimmer-30b.md untouched.",
+        "detail": "107 hardcoded workstation <local-file-uri>/... URIs appear across ROADMAP.md (105) and content/macro/fred-bls-macro-labor-and-investment-2026.md:167 (2), degrading FAIR portability across GitHub and Zenodo releases even though 0 relative links are broken.",
+        "proposed_fix": "Convert the 2 links in content/macro/fred-bls-macro-labor-and-investment-2026.md:167 to ../../packages/... and all 105 links in ROADMAP.md to ./... repo-relative links, confirm 0 broken relative links, and add a permanent regression test rejecting <local-file-uri> (Users/home) URIs in content/**/*.md and public root docs (README.md, SPEC.md, ROADMAP.md, ATTRIBUTION.md). Leave SHA-locked verbatim third-party open-card content/sources/open-cards/meta-ai-muse-glimmer-30b.md untouched.",
         "fixed": true,
-        "root_cause_fix": "Converted all 105 file:///Users/nikdelvin/Projects/ai-research/ links in ROADMAP.md to ./... and both links in content/macro/fred-bls-macro-labor-and-investment-2026.md:167 to ../../..., left SHA-locked content/sources/open-cards/meta-ai-muse-glimmer-30b.md untouched, added a permanent FAIR portability regression test in packages/cli/test/pipeline.test.ts scanning content/**/*.md plus README.md/SPEC.md/ROADMAP.md/ATTRIBUTION.md, and re-verified V07 across 1,659 authored Markdown files (0 broken relative links, 0 local file:// URIs)."
+        "root_cause_fix": "Converted all 105 <local-file-uri>/ links in ROADMAP.md to ./... and both links in content/macro/fred-bls-macro-labor-and-investment-2026.md:167 to ../../..., left SHA-locked content/sources/open-cards/meta-ai-muse-glimmer-30b.md untouched, added a permanent FAIR portability regression test in packages/cli/test/pipeline.test.ts scanning content/**/*.md plus README.md/SPEC.md/ROADMAP.md/ATTRIBUTION.md, and re-verified V07 across 1,659 authored Markdown files (0 broken relative links, 0 local file:// URIs)."
       }
     ],
     "ci_passed": true,
     "commit_sha": null,
-    "notes": "Phase 4 Red-Team R1 Tick 2 Fixer resolved all 4 defects (D1-D4) at root cause. Re-verification: V01 bun run ci exit 0 (285 pass / 0 fail / 28,399 expect() calls, 85.94s, 61,410 validated rows [+3 PRISMA logs], 0 errors); V02 41/41 zero-auth adapters 0 data diffs & 0 byte-level file drift (epoch-models/phase4-cards/ring1b-cards exact 0; note for R2 L4: model-cards emits 842 byte-identical stagedFiles rather than pre-filtering diskSha); V07 1,659 authored .md files scanned (0 broken relative links, 0 file:///Users/ URIs); L1 verified raw disk SHA-256 & >=200B linked digests for all 3 newly captured HTTP-200 primaries plus honest Cloudflare-challenge null on adept.ai."
+    "notes": "Phase 4 Red-Team R1 Tick 2 Fixer resolved all 4 defects (D1-D4) at root cause. Re-verification: V01 bun run ci exit 0 (285 pass / 0 fail / 28,399 expect() calls, 85.94s, 61,410 validated rows [+3 PRISMA logs], 0 errors); V02 41/41 zero-auth adapters 0 data diffs & 0 byte-level file drift (epoch-models/phase4-cards/ring1b-cards exact 0; note for R2 L4: model-cards emits 842 byte-identical stagedFiles rather than pre-filtering diskSha); V07 1,659 authored .md files scanned (0 broken relative links, 0 local file:// URIs); L1 verified raw disk SHA-256 & >=200B linked digests for all 3 newly captured HTTP-200 primaries plus honest Cloudflare-challenge null on adept.ai."
+  },
+  {
+    "phase": 4,
+    "round": 2,
+    "recorded_at": "2026-12-27T08:23:30.000Z",
+    "checks_run": [
+      "V01-ci-full",
+      "V02-offline-adapter-replay",
+      "V03-all-epistemic-inventories-zero-gap",
+      "V04-sqlite-integrity",
+      "V05-sql-views-and-fts5",
+      "V06-zero-orphan-source-md",
+      "V07-zero-broken-relative-links",
+      "V08-zero-encoding-and-control-chars",
+      "V09-sha-and-provenance-hygiene",
+      "V10-zero-unlinked-digests",
+      "V11-workspace-and-secret-hygiene",
+      "V12-fair-and-doc-version-sync",
+      "L4-adapter-schema-and-validator-edges",
+      "L5-adversarial-epistemic-and-statistical-stress"
+    ],
+    "defects_found_count": 5,
+    "defects_fixed_count": 5,
+    "consecutive_zero_rounds": 0,
+    "defects": [
+      {
+        "id": "D1",
+        "severity": "HIGH",
+        "category": "ci_broken_fair_portability_guard",
+        "file": "content/audits/convergence-logs/phase-4-convergence.md",
+        "detail": "bun run ci failed (284 pass / 1 fail / 28,399 expect() calls, 85.53s): packages/cli/test/pipeline.test.ts:5331 FAIR portability guard flagged content/audits/convergence-logs/phase-4-convergence.md because Round 1 runner:record-round wrote local workstation user-home <local-file-uri> literals into both phase-4-convergence.md and phase-4-convergence.json after R1 CI finished.",
+        "proposed_fix": "Scrub local workstation user-home <local-file-uri> literals from content/audits/convergence-logs/phase-4-convergence.{md,json}, add portability validation inside packages/cli/src/phase-runner.ts (recordRedteamRound / renderConvergenceLogMarkdown) with a negative unit test in packages/cli/test/phase-runner.test.ts, extend packages/cli/test/pipeline.test.ts FAIR portability guard to also scan content/audits/convergence-logs/*.json, and run bun run ci again AFTER runner:record-round in Tick 2.",
+        "fixed": true,
+        "root_cause_fix": "Scrubbed all local workstation user-home file-URI literals from content/audits/convergence-logs/phase-4-convergence.{json,md} into <local-file-uri> prose, added LOCAL_FILE_URI_RE and assertPortableAuditText() guards inside both renderConvergenceLogMarkdown() and recordRedteamRound() in packages/cli/src/phase-runner.ts (checked before any disk write or state advance) with negative unit tests in packages/cli/test/phase-runner.test.ts, extended the FAIR portability test in packages/cli/test/pipeline.test.ts to also scan content/audits/convergence-logs/*.json, and enforced bun run ci strictly AFTER runner:record-round."
+      },
+      {
+        "id": "D2",
+        "severity": "MEDIUM",
+        "category": "provenance_arxiv_license_overclaim",
+        "file": "data/observations/sources.jsonl",
+        "detail": "HTML-cached arxiv.org/abs/ papers in data/observations/sources.jsonl (all structured_digest_only) mismatched the license declared inside their SHA-matched .cache/raw/ arXiv abstract HTML (45 genuine <div class=\"abs-license\"> mismatches across 99 abstract-HTML-cached papers, incl. 34 permissive overclaims and 6 legacy arXiv-nonexclusive strings).",
+        "proposed_fix": "Deterministically reconcile license_spdx on all 45 mismatched arXiv rows in data/observations/sources.jsonl against SHA-matched cached arXiv abstract HTML, replay ring1b-cards and phase4-cards in strict mode: 'offline' to regenerate affected digest .md headers, and add a permanent cached-arXiv license-overclaim regression test in packages/cli/test/pipeline.test.ts forbidding PERMISSIVE_SNAPSHOT_LICENSES when cached HTML declares nonexclusive-distrib or by-nc.",
+        "fixed": true,
+        "root_cause_fix": "Reconciled all 45 genuine <div class=\"abs-license\"> mismatches in data/observations/sources.jsonl across all 99 abstract-HTML-cached arXiv papers (31 CC-BY-4.0 -> arXiv-Non-Exclusive-Distribution, 4 CC-BY-4.0 -> CC-BY-SA-4.0, 2 CC-BY-4.0 -> CC-BY-NC-SA-4.0, 1 CC-BY-4.0 -> CC-BY-NC-ND-4.0, 1 CC-BY-4.0 -> CC0-1.0, 3 arXiv-nonexclusive -> arXiv-Non-Exclusive-Distribution, 3 arXiv-nonexclusive -> CC-BY-4.0). Tick 2 empirical correction vs. Tick 1 scan: src-arxiv-2402-00159 (Dolma, LaTeXML full text owned by open-corpora-cards) was falsely flagged by a bibliography link to CC-BY-SA-4.0 and was kept CC-BY-4.0, while src-arxiv-2404-01268 (Liang et al.) was discovered to declare CC-BY-NC-ND-4.0 inside <div class=\"abs-license\"> and was corrected from CC-BY-4.0 -> CC-BY-NC-ND-4.0 (net still 45/45). Replayed and merged ring1b-cards (20261227T081750Z_ring1b-cards, 8 digests) and phase4-cards (20261227T081752Z_phase4-cards, 37 digests) offline, normalized ATTRIBUTION.md:137 arXiv-nonexclusive -> arXiv-Non-Exclusive-Distribution, and added a permanent cached-arXiv <div class=\"abs-license\"> parity and overclaim regression test in packages/cli/test/pipeline.test.ts (99 checked, 0 overclaims, 0 mismatches)."
+      },
+      {
+        "id": "D3",
+        "severity": "MEDIUM",
+        "category": "adapter_stagedfiles_and_enrichment_clobber",
+        "file": "packages/pipeline/src/adapters/model-cards.ts",
+        "detail": "Three L4 hygiene gaps: (1) packages/pipeline/src/adapters/model-cards.ts:1198,1435 omits diskSha !== nextSha pre-filtering and emits 842 redundant byte-identical stagedFiles on offline replay; (2) packages/pipeline/src/staging.ts:273-299 preserveCanonicalSourceEnrichments() fails to preserve canonical non-null content_sha256 when a replayed structured_digest_only row already carries non-null local_path and content_sha256: null; (3) Validator Pass 4h (packages/cli/src/validator.ts:803-839, shared-HF-repo split-identity guard) is the sole pass out of 33 (Pass 4a-4ag) without a dedicated negative unit test in packages/cli/test/pipeline.test.ts.",
+        "proposed_fix": "Add diskSha !== nextSha pre-filtering in model-cards.ts:1198,1435 (+ regression test verifying 0 stagedFiles on offline replay), add unconditional null-SHA preservation in preserveCanonicalSourceEnrichments() inside packages/pipeline/src/staging.ts (+ unit test in packages/pipeline/test/phase4-cards.test.ts), and add negative + quantized-derivative control unit tests for Validator Pass 4h in packages/cli/test/pipeline.test.ts.",
+        "fixed": true,
+        "root_cause_fix": "Added diskSha !== sha / nextSha pre-filtering in packages/pipeline/src/adapters/model-cards.ts for both GitHub open-cards and analytical digests, asserted stagedFiles === [] on both fixture and live-repo offline replay in packages/pipeline/test/model-cards.test.ts (cutting model-cards offline stagedFiles from 842 -> 0 across 41/41 zero-auth adapters), added unconditional null-SHA preservation inside preserveCanonicalSourceEnrichments() in packages/pipeline/src/staging.ts (+ regression fixture in packages/pipeline/test/phase4-cards.test.ts), and added a dedicated Pass 4h negative + quantized-derivative (-gguf/-int4/-fp8) control unit test in packages/cli/test/pipeline.test.ts."
+      },
+      {
+        "id": "D4",
+        "severity": "MEDIUM",
+        "category": "inventory_anti_hiding_guard_gap",
+        "file": "packages/cli/src/ring1b-inventory.ts",
+        "detail": "packages/cli/src/ring1b-inventory.ts:177-179 buckets every content_sha256 === null Ring 1B row into waf_blocked_403_no_bypass without checking latest cached .meta.json HTTP status for 404/410 (unlike phase4-inventory.ts:155,278-282 added in R1), and packages/cli/test/ring1b-inventory.test.ts lacks negative anti-cheating tests.",
+        "proposed_fix": "Export collectLatestCachedHttpStatusByUrl from packages/cli/src/phase4-inventory.ts, wire it into packages/cli/src/ring1b-inventory.ts with Ring1bInventoryOptions.extraMetaDirs flipping cached HTTP 404/410 -> unfilled_gap (dead_url_http_404 / dead_url_http_410), refactor packages/cli/test/ring1b-inventory.test.ts to single-DB beforeAll (30_000 ms timeout) with negative 404/410 and 403 control tests, and refresh bun run inventory:ring1b --write.",
+        "fixed": true,
+        "root_cause_fix": "Exported collectLatestCachedHttpStatusByUrl() from packages/cli/src/phase4-inventory.ts, wired it into packages/cli/src/ring1b-inventory.ts with Ring1bInventoryOptions.extraMetaDirs flipping cached HTTP 404/410 -> unfilled_gap (dead_url_http_404 / dead_url_http_410) while keeping 403 honest waf_blocked_403_no_bypass, refactored packages/cli/test/ring1b-inventory.test.ts to single-DB beforeAll/afterAll (30_000 ms timeout) with negative synthetic-SHA, bare-root-URL, 404, 410, and 403 control tests, and refreshed inventory:ring1b --write (0 / 1,312 unfilled_gap)."
+      },
+      {
+        "id": "D5",
+        "severity": "LOW",
+        "category": "fair_doc_row_count_drift",
+        "file": "README.md",
+        "detail": "Stale 61,407 canonical row counts (live DB was 61,410 post-R1 PRISMA logs, now 61,412 post-R2 card merges) and pre-R1 'Ready for Phase 4 Hostile Red-Team (R1/10)' status remained across 5 docs: README.md:5, SPEC.md:3, ROADMAP.md:434, content/models/README.md:4, and content/macro/supply-chain-country-geography.md:5.",
+        "proposed_fix": "Synchronize all 5 locations to the exact post-R2 live dist/views/summary.json canonical row count and current Phase 4 Red-Team status. Keep the 4 cross-ring duplicate-URL source pairs distinct after reconciling their licenses under D2.",
+        "fixed": true,
+        "root_cause_fix": "Synchronized all 5 doc locations (README.md:5, SPEC.md:3, ROADMAP.md:434, content/models/README.md:4, content/macro/supply-chain-country-geography.md:5) to exact live dist/views/summary.json count 61,412 (+2 PRISMA logs from ring1b-cards/phase4-cards offline digest merges, prisma_logs: 91) and current Phase 4 Red-Team status (R2/10 remediated), keeping the 4 cross-ring duplicate-URL source pairs distinct post-D2. Verified 0 stale 61,407 hits and 0.4.0-phase4 parity across CITATION.cff and dist/croissant.json."
+      }
+    ],
+    "ci_passed": true,
+    "commit_sha": null,
+    "notes": "Phase 4 Red-Team R2 Tick 2 Fixer resolved all 5 defects (D1-D5) at root cause (incl. empirical abs-license correction on src-arxiv-2404-01268 vs Dolma LaTeXML bibliography false positive src-arxiv-2402-00159). Re-verification: pre-record bun run ci exit 0 (289 pass / 0 fail / 28,427 expect() calls, 90.19s, 61,412 rows, 49 JSON views, 47 Parquet); V02 41/41 zero-auth adapters 0 table diffs & 0 stagedFiles (model-cards 842 -> 0); V03 all 3 inventories 0 unfilled_gap (17,985 / 1,312 / 7,856); V07 1,929 .md files + convergence JSONs (1,794 relative links, 0 broken, 0 local file:// URIs); V12 0 stale 61,407 docs & 0.4.0-phase4 parity; L5 99/99 abstract-HTML-cached arXiv licenses 0 mismatches/0 overclaims. Post-record bun run ci executed immediately after runner:record-round."
   }
 ]

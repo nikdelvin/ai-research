@@ -12,7 +12,7 @@
 | **Published** | `2022-11-07` |
 | **Captured** | `2026-12-26T22:02:00Z` |
 | **Canonical URL** | https://arxiv.org/abs/2211.03622 |
-| **License SPDX** | `arXiv-nonexclusive` |
+| **License SPDX** | `arXiv-Non-Exclusive-Distribution` |
 | **Storage Mode** | `structured_digest_only` |
 | **Content SHA-256** | `e2f7c1f3b65677d4341bdc788974c30ae0b2105a71083fe09fdca1a14bf4c31b` |
 | **Capture Verification** | Verified against cached raw artifact SHA-256. |

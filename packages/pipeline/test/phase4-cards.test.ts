@@ -130,6 +130,22 @@ describe('phase4-cards adapter helpers & staging preservation', () => {
           local_path: 'content/sources/digests/tbench-2-0-2026-12-24.md',
           citation_count: null,
           citation_velocity_per_yr: null
+        },
+        {
+          source_id: 'src-digest-keep-sha-fixture',
+          source_kind: 'policy_doc',
+          title: 'Keep SHA Digest Fixture',
+          authors_or_org: 'Fixture Org',
+          published_at: '2026-01-01',
+          captured_at: '2026-12-24T00:00:00Z',
+          canonical_url: 'https://example.org/reports/keep-sha',
+          wayback_url: null,
+          license_spdx: 'Public-Domain',
+          storage_mode: 'structured_digest_only',
+          content_sha256: 'c1d2e3f4'.repeat(8),
+          local_path: 'content/sources/digests/keep-sha-fixture.md',
+          citation_count: null,
+          citation_velocity_per_yr: null
         }
       ]
       writeFileSync(
@@ -149,6 +165,10 @@ describe('phase4-cards adapter helpers & staging preservation', () => {
           ...canonical[1],
           canonical_url: 'https://www.tbench.ai/?version=2.0',
           local_path: null
+        },
+        {
+          ...canonical[2],
+          content_sha256: null
         }
       ]
       const preserved = preserveCanonicalSourceEnrichments(tmp, replayed) as readonly Record<string, unknown>[]
@@ -157,6 +177,8 @@ describe('phase4-cards adapter helpers & staging preservation', () => {
       expect(preserved[0]?.content_sha256).toBe('a1b2c3d4'.repeat(8))
       expect(preserved[1]?.canonical_url).toBe('https://www.tbench.ai/leaderboard/terminal-bench/2.0')
       expect(preserved[1]?.local_path).toBe('content/sources/digests/tbench-2-0-2026-12-24.md')
+      expect(preserved[2]?.local_path).toBe('content/sources/digests/keep-sha-fixture.md')
+      expect(preserved[2]?.content_sha256).toBe('c1d2e3f4'.repeat(8))
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }

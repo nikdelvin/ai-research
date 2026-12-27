@@ -12,7 +12,7 @@
 | **Published** | `2024-06-17` |
 | **Captured** | `2026-12-27T00:40:00Z` |
 | **Canonical URL** | https://arxiv.org/abs/2406.11717 |
-| **License SPDX** | `CC-BY-4.0` |
+| **License SPDX** | `arXiv-Non-Exclusive-Distribution` |
 | **Storage Mode** | `structured_digest_only` |
 | **Content SHA-256** | `ed5ba65eb5c3cecfd293bb007f25ad21591c9094a88b7c686a4a6fa868d27094` |
 | **Capture Verification** | Verified against cached raw artifact SHA-256. |

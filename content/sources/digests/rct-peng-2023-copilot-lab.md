@@ -12,7 +12,7 @@
 | **Published** | `2023-02-13` |
 | **Captured** | `2026-12-26T22:02:00Z` |
 | **Canonical URL** | https://arxiv.org/abs/2302.06590 |
-| **License SPDX** | `arXiv-nonexclusive` |
+| **License SPDX** | `arXiv-Non-Exclusive-Distribution` |
 | **Storage Mode** | `structured_digest_only` |
 | **Content SHA-256** | `9444d50565390bf02caa233c940e0e1d4051b5dc5070ef5aa0e7893f8b62cb3c` |
 | **Capture Verification** | Verified against cached raw artifact SHA-256. |

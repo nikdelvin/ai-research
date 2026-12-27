@@ -1195,11 +1195,15 @@ export const createModelCardsAdapter = (options: ModelCardsAdapterOptions = {}):
           const anchorName = String(anchorModel?.name ?? target.githubRepo)
           const owner = target.githubRepo.split('/')[0] ?? 'GitHub'
 
-          stagedFilesByPath.set(relPath, {
-            relativePath: relPath,
-            content: readmeRes.bytes,
-            sha256: sha
-          })
+          const diskPath = join(ctx.rootDir, relPath)
+          const diskSha = existsSync(diskPath) ? sha256Hex(readFileSync(diskPath)) : null
+          if (diskSha !== sha) {
+            stagedFilesByPath.set(relPath, {
+              relativePath: relPath,
+              content: readmeRes.bytes,
+              sha256: sha
+            })
+          }
           const src: PrimarySource = {
             source_id: sourceId,
             source_kind: 'model_card',
@@ -1432,11 +1436,16 @@ export const createModelCardsAdapter = (options: ModelCardsAdapterOptions = {}):
 
           const mdText = renderAnalyticalDigestMarkdown(src, linked)
           const mdBytes = Buffer.from(mdText, 'utf-8')
-          stagedFilesByPath.set(relPath, {
-            relativePath: relPath,
-            content: mdBytes,
-            sha256: sha256Hex(mdBytes)
-          })
+          const nextSha = sha256Hex(mdBytes)
+          const diskPath = join(ctx.rootDir, relPath)
+          const diskSha = existsSync(diskPath) ? sha256Hex(readFileSync(diskPath)) : null
+          if (diskSha !== nextSha) {
+            stagedFilesByPath.set(relPath, {
+              relativePath: relPath,
+              content: mdBytes,
+              sha256: nextSha
+            })
+          }
           stagedSourcesById.set(sid, {
             ...src,
             local_path: relPath

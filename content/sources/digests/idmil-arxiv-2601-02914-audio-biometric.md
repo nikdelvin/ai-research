@@ -12,7 +12,7 @@
 | **Published** | `2026-01-06` |
 | **Captured** | `2026-12-27T02:40:00Z` |
 | **Canonical URL** | https://arxiv.org/abs/2601.02914 |
-| **License SPDX** | `CC-BY-4.0` |
+| **License SPDX** | `arXiv-Non-Exclusive-Distribution` |
 | **Storage Mode** | `structured_digest_only` |
 | **Content SHA-256** | `5f74a7135e69f1b75c33c0c8d3ec82da84dcf93909a1926145424f3db7869113` |
 | **Capture Verification** | Verified against cached raw artifact SHA-256. |

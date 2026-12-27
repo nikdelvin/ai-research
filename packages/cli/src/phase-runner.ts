@@ -615,7 +615,9 @@ export const renderDecisionLogMarkdown = (phase: number, records: readonly Decis
     }
   }
 
-  return `${lines.join('\n')}\n`
+  const markdown = `${lines.join('\n')}\n`
+  assertPortableAuditText(`phase-${phase}-convergence.md`, markdown)
+  return markdown
 }
 
 export const appendPhaseDecisions = (
@@ -660,6 +662,16 @@ export const loadPhaseRedteamRounds = (rootDir: string, phase: number): RedteamR
   return z.array(RedteamRoundRecordSchema).parse(parsed)
 }
 
+export const LOCAL_FILE_URI_RE = /file:\/\/\/(?:Users|home)\//i
+
+const assertPortableAuditText = (label: string, text: string): void => {
+  if (LOCAL_FILE_URI_RE.test(text)) {
+    throw new Error(
+      `FAIR portability guard rejected ${label}: contains a local workstation file:// URI. Replace with repo-relative paths or <local-file-uri> prose.`
+    )
+  }
+}
+
 export const renderConvergenceLogMarkdown = (phase: number, rounds: readonly RedteamRoundRecord[]): string => {
   const totalFound = rounds.reduce((s, r) => s + r.defects_found_count, 0)
   const totalFixed = rounds.reduce((s, r) => s + r.defects_fixed_count, 0)
@@ -698,7 +710,9 @@ export const renderConvergenceLogMarkdown = (phase: number, rounds: readonly Red
     }
   }
 
-  return `${lines.join('\n')}\n`
+  const markdown = `${lines.join('\n')}\n`
+  assertPortableAuditText(`phase-${phase}-convergence.md`, markdown)
+  return markdown
 }
 
 export const recordRedteamRound = (
@@ -733,8 +747,11 @@ export const recordRedteamRound = (
     (a, b) => a.round - b.round
   )
   const paths = getConvergenceLogPaths(rootDir, phase)
-  writeAtomicText(paths.json, `${JSON.stringify(updatedRounds, null, 2)}\n`)
-  writeAtomicText(paths.md, renderConvergenceLogMarkdown(phase, updatedRounds))
+  const jsonText = `${JSON.stringify(updatedRounds, null, 2)}\n`
+  const mdText = renderConvergenceLogMarkdown(phase, updatedRounds)
+  assertPortableAuditText(`phase-${phase}-convergence.json`, jsonText)
+  writeAtomicText(paths.json, jsonText)
+  writeAtomicText(paths.md, mdText)
 
   const converged = nextZeroStreak >= state.zero_streak_target || fullRecord.round >= state.max_redteam_rounds
   const nextState: RunnerState = {

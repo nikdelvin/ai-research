@@ -12,7 +12,7 @@
 | **Published** | `2025-01-31` |
 | **Captured** | `2026-12-27T00:40:00Z` |
 | **Canonical URL** | https://arxiv.org/abs/2501.19393 |
-| **License SPDX** | `CC-BY-4.0` |
+| **License SPDX** | `arXiv-Non-Exclusive-Distribution` |
 | **Storage Mode** | `structured_digest_only` |
 | **Content SHA-256** | `e4273f9fa47aac292b8bacfb78b10dec6b2120599ed860b80e547db4dda6947e` |
 | **Capture Verification** | Verified against cached raw artifact SHA-256. |

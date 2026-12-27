@@ -297,6 +297,9 @@ export const preserveCanonicalSourceEnrichments = (
         next.content_sha256 = prev.content_sha256
       }
     }
+    if (next.content_sha256 === null && typeof prev.content_sha256 === 'string') {
+      next.content_sha256 = prev.content_sha256
+    }
     if (next.citation_count === null && typeof prev.citation_count === 'number') {
       next.citation_count = prev.citation_count
     }
