@@ -1,6 +1,6 @@
 # Phase 5 Autonomous `/grill-me` Decision Log
 
-> **Total Logged Decisions**: `5` across `1` step(s) · **User Overrides Applied**: `0` · **Schema-Impacting Choices**: `0`  
+> **Total Logged Decisions**: `10` across `2` step(s) · **User Overrides Applied**: `0` · **Schema-Impacting Choices**: `0`  
 > **Audit Policy**: Every architectural, schema, inclusion, or methodology fork encountered during autonomous Phase 5 execution is recorded here with all options considered, the auto-selected `(Recommended)` choice, and its scientific rationale. Reply on the Phase 5 Gmail thread with `OVERRIDE <STEP_ID>: <instruction>` or `REDO <STEP_ID>` to revise any choice.
 
 ## `P5.01` (5 decisions)
@@ -59,4 +59,61 @@
 - **Chosen Option**: (Recommended) Add Pass 4ah (6 invariants: period grammar, unique composite key, >=1 non-null metric, stock>=installs, density within 2% of headcount ratio, platform source_ids FK + >=1 citation) + negative tests; add stratified View #49 v_robotics_deployments_panel (pipeline.test.ts 49->50); add fixture + 0-diff append_only offline replay tests.
 - **Rationale**: Cross-row invariants catch duplicate keys, empty metric rows, stock-below-flow contradictions, drifted robot-to-headcount ratios, and uncited platforms, while the stratified SQLite view makes illegal cross-tracker humanoid sums structurally impossible.
 - **Affected Files**: `packages/cli/src/validator.ts`, `packages/cli/src/db-builder.ts`, `packages/cli/test/pipeline.test.ts`, `packages/pipeline/test/robotics-deployments.test.ts`
+
+## `P5.02` (5 decisions)
+
+### P5.02-Q1: Additive EmbodiedAiModelSchema extensions and cross-table linkage
+- **Recorded**: `2026-12-27` · **Reversibility**: `moderate`
+- **Question**: How should P5.02 extend EmbodiedAiModelSchema to capture dual-system control frequencies, parameter counts, action heads, intervention rates, evidence tiers, sim/dataset notes, and robot_platforms/sources FKs while keeping the 55-table manifest intact?
+- **Options Considered**:
+  - (Recommended) Keep DATASET_MANIFEST at 55 tables; extend EmbodiedAiModelSchema additively with 10 nullable/defaulted fields (param_count_billions, action_head_type, target_embodiment_scope, semantic_loop_frequency_hz, human_intervention_rate_pct, human_intervention_notes, data_scale_evidence_tier, sim_engine_or_dataset_notes, linked_platform_ids, secondary_source_ids), wire array FKs and expanded FTS5 searchFields in manifest.ts. **[CHOSEN]**
+  - Pack parameter counts, dual-system Hz, intervention rates, and platform linkages into free-text zero_shot_eval_notes without schema changes.
+  - Add a 56th manifest table exclusively for VLA benchmarks and teleop metadata, breaking the locked 55-table manifest contract.
+- **Chosen Option**: (Recommended) Keep DATASET_MANIFEST at 55 tables; extend EmbodiedAiModelSchema additively with 10 nullable/defaulted fields (param_count_billions, action_head_type, target_embodiment_scope, semantic_loop_frequency_hz, human_intervention_rate_pct, human_intervention_notes, data_scale_evidence_tier, sim_engine_or_dataset_notes, linked_platform_ids, secondary_source_ids), wire array FKs and expanded FTS5 searchFields in manifest.ts.
+- **Rationale**: Typed nullable/defaulted columns make dual-system motor-to-semantic Hz ratios, sim-to-real ratios, and robot_platforms joins directly queryable in SQLite while keeping the 55-table manifest backwards compatible.
+- **Affected Files**: `packages/schema/src/robotics.ts`, `packages/schema/src/manifest.ts`, `packages/schema/test/schema.test.ts`
+
+### P5.02-Q2: Zero-auth Adapter #44 (embodied-vla.ts), source reuse, and upstream quirk routing
+- **Recorded**: `2026-12-27` · **Reversibility**: `easy`
+- **Question**: How should P5.02 ingest live SHA-256-provenanced VLA sources across HTTP 429/401/404 upstream quirks without duplicating 10 already-canonical sources.jsonl entries?
+- **Options Considered**:
+  - (Recommended) Build zero-auth Adapter #44 (embodied-vla.ts) across 3 deterministic streams (arXiv Export Atom API honoring 3.1s pacing, public HF Model API JSON, primary lab HTML/GitHub/Tesla SEC 10-Q Q3 2026), routing around pi.website 429, gated HF 401, and 404 slugs while reusing 10 existing canonical sources.jsonl rows with zero duplicate canonical URLs. **[CHOSEN]**
+  - Emit duplicate src-vla-* rows for already-registered RT-1/RT-2/pi0.5 URLs and query pi.website directly despite HTTP 429.
+  - Author static data/robotics/embodied-models.jsonl manually without an offline-replayable sync adapter.
+- **Chosen Option**: (Recommended) Build zero-auth Adapter #44 (embodied-vla.ts) across 3 deterministic streams (arXiv Export Atom API honoring 3.1s pacing, public HF Model API JSON, primary lab HTML/GitHub/Tesla SEC 10-Q Q3 2026), routing around pi.website 429, gated HF 401, and 404 slugs while reusing 10 existing canonical sources.jsonl rows with zero duplicate canonical URLs.
+- **Rationale**: Routing to verified HTTP 200 primary equivalents yields genuine SHA-256 provenance and 0-diff offline replay without bypassing access controls, while reusing 10 canonical source IDs avoids duplicate bibliographic entries.
+- **Affected Files**: `packages/pipeline/src/adapters/embodied-vla.ts`, `packages/pipeline/src/index.ts`, `packages/pipeline/src/rate-limiter.ts`, `packages/pipeline/test/embodied-vla.test.ts`
+
+### P5.02-Q3: 24-model VLA catalog scope, undisclosed teleop honesty, and missing org registration
+- **Recorded**: `2026-12-27` · **Reversibility**: `easy`
+- **Question**: Which embodied models belong in embodied_models, how should undisclosed proprietary teleop/intervention metrics be stored, and how should missing TRI org and provider entries be registered?
+- **Options Considered**:
+  - (Recommended) Catalog 24 canonical embodied models (2022-12 RT-1 through 2026-01 Figure Helix 02); keep datasets/benchmarks (DROID, SIMPLER, BEHAVIOR-1K, RoboArena) strictly as PrimarySource rows; store null for undisclosed teleop/sim/Hz/intervention fields; add toyota-research-institute to orgs.yaml and embodied-vla-sources to providers.yaml. **[CHOSEN]**
+  - Restrict catalog to only 7 flagship rows and impute estimated teleop hours for proprietary systems like Tesla Optimus and Gemini Robotics.
+  - Insert dataset/benchmark papers (DROID, SIMPLER, BEHAVIOR-1K, RoboArena) as synthetic rows inside embodied_models.
+- **Chosen Option**: (Recommended) Catalog 24 canonical embodied models (2022-12 RT-1 through 2026-01 Figure Helix 02); keep datasets/benchmarks (DROID, SIMPLER, BEHAVIOR-1K, RoboArena) strictly as PrimarySource rows; store null for undisclosed teleop/sim/Hz/intervention fields; add toyota-research-institute to orgs.yaml and embodied-vla-sources to providers.yaml.
+- **Rationale**: The 24-model lineage captures discrete-to-flow/diffusion, dual-system, 1 kHz whole-body, and RL-with-corrections shifts cleanly while keeping datasets separate and preserving honest nulls for undisclosed proprietary metrics.
+- **Affected Files**: `data/registries/orgs.yaml`, `data/registries/providers.yaml`, `packages/pipeline/src/adapters/embodied-vla.ts`, `data/robotics/embodied-models.jsonl`
+
+### P5.02-Q4: Moravec's Paradox 2.0 Wave 3A vs Wave 3B bridge and Phase 3/4 inventory lock isolation
+- **Recorded**: `2026-12-27` · **Reversibility**: `easy`
+- **Question**: How should P5.02 contrast Wave 3B physical ceilings against P3.13 Wave 3A desktop telemetry without breaking locked Phase 3/4 zero-gap inventories?
+- **Options Considered**:
+  - (Recommended) Leave data/corpora/sources.yaml (src/wave3-embodied-robotics), blockers.yaml, claim_audits, supply_chokepoints, and real_world_rcts untouched until P5.03/P5.08; anchor the Wave 3A vs Wave 3B Moravec 2.0 synthesis and steelmanned bypasses in content/robotics/embodied-ai-vla-and-moravec.md plus Paper VIII Finding #69. **[CHOSEN]**
+  - Mutate data/corpora/sources.yaml and data/registries/blockers.yaml during P5.02, requiring re-generation and re-locking of Phase 3/4 zero-gap inventories.
+  - Write a purely descriptive VLA catalog dossier without coupling P3.13 Wave 3A GUI metrics or steelmanning sim-to-real/RL breakthroughs.
+- **Chosen Option**: (Recommended) Leave data/corpora/sources.yaml (src/wave3-embodied-robotics), blockers.yaml, claim_audits, supply_chokepoints, and real_world_rcts untouched until P5.03/P5.08; anchor the Wave 3A vs Wave 3B Moravec 2.0 synthesis and steelmanned bypasses in content/robotics/embodied-ai-vla-and-moravec.md plus Paper VIII Finding #69.
+- **Rationale**: Preserving Phase 3 and Phase 4 locked tables keeps ring1b-inventory.test.ts and phase4-inventory.test.ts 100% green and respects P5.03/P5.08 ownership while quantitatively coupling Wave 3A and Wave 3B with steelmanned counter-evidence.
+- **Affected Files**: `content/robotics/embodied-ai-vla-and-moravec.md`, `data/synthesis/findings.jsonl`
+
+### P5.02-Q5: Validator Pass 4ai, View #50 v_embodied_vla_landscape, and offline-replay CI tests
+- **Recorded**: `2026-12-27` · **Reversibility**: `easy`
+- **Question**: Which cross-row CI invariants, SQLite analytical views, and offline-replay tests should guard embodied_models?
+- **Options Considered**:
+  - (Recommended) Add Pass 4ai (6 invariants: unique org+name, control>=semantic Hz, >=1 anchor, sim_hours requires sim notes, deduplicated FK arrays with no self-duplicate source_id, date bounds + intervention notes guard) + negative tests; add per-model View #50 v_embodied_vla_landscape (pipeline.test.ts 50->51, zero pooled teleop+sim totals); add fixture + 0-diff upsert offline replay tests. **[CHOSEN]**
+  - Rely solely on single-row EmbodiedAiModelSchema Zod checks without Pass 4ai or a SQLite analytical view.
+  - Emit a pooled v_embodied_vla_totals view averaging disclosed real teleop hours together with synthetic simulation hours.
+- **Chosen Option**: (Recommended) Add Pass 4ai (6 invariants: unique org+name, control>=semantic Hz, >=1 anchor, sim_hours requires sim notes, deduplicated FK arrays with no self-duplicate source_id, date bounds + intervention notes guard) + negative tests; add per-model View #50 v_embodied_vla_landscape (pipeline.test.ts 50->51, zero pooled teleop+sim totals); add fixture + 0-diff upsert offline replay tests.
+- **Rationale**: Pass 4ai prevents inverted dual-system frequencies, unlabeled simulation hours, duplicate FKs, empty placeholder rows, and uncited intervention percentages, while per-model SQL ratios prevent illegal pooling of real teleop and synthetic simulation hours.
+- **Affected Files**: `packages/cli/src/validator.ts`, `packages/cli/src/db-builder.ts`, `packages/cli/test/pipeline.test.ts`, `packages/pipeline/test/embodied-vla.test.ts`
 
