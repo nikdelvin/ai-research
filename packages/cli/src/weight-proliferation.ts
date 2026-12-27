@@ -5,10 +5,7 @@ import { analyzeRing1a, type ProliferationThresholdRow } from './ring1a-analysis
 
 export const WEIGHT_SECURITY_DOMAIN = 'weight_security_proliferation' as const
 
-export const DEFERRED_SECURITY_DOMAINS_AFTER_P428 = [
-  'identity_fraud_cognitive_warfare',
-  'autonomous_military_escalation'
-] as const
+export const DEFERRED_SECURITY_DOMAINS_AFTER_P428 = [] as const
 
 export const DEFAULT_PARAM_COUNTS_B = [70, 671, 2000] as const
 export const DEFAULT_PRECISION_BYTES = [
@@ -100,6 +97,8 @@ export interface WeightProliferationReport {
     readonly dataPoisoningSupplyChainCount: number
     readonly cbrnDualUseUpliftCount: number
     readonly alignmentControlIntegrityCount: number
+    readonly identityFraudCognitiveWarfareCount: number
+    readonly autonomousMilitaryEscalationCount: number
     readonly deferredDomainCounts: Readonly<Record<string, number>>
     readonly rolesCovered: readonly string[]
     readonly shaVerifiedPrimarySources: number
@@ -442,6 +441,8 @@ export const analyzeWeightsProliferation = (dbPath: string): WeightProliferation
         dataPoisoningSupplyChainCount: domainCountMap.get('data_poisoning_supply_chain') ?? 0,
         cbrnDualUseUpliftCount: domainCountMap.get('cbrn_dual_use_uplift') ?? 0,
         alignmentControlIntegrityCount: domainCountMap.get('alignment_control_integrity') ?? 0,
+        identityFraudCognitiveWarfareCount: domainCountMap.get('identity_fraud_cognitive_warfare') ?? 0,
+        autonomousMilitaryEscalationCount: domainCountMap.get('autonomous_military_escalation') ?? 0,
         deferredDomainCounts,
         rolesCovered,
         shaVerifiedPrimarySources: targetRows.filter((r) => r.primary_source_sha256 !== null).length,

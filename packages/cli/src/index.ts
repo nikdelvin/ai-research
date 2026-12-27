@@ -25,6 +25,7 @@ import { auditClaims } from './claim-auditor.ts'
 import { analyzeCyberAsymmetry } from './cyber-asymmetry.ts'
 import { buildDatabase } from './db-builder.ts'
 import { analyzeEcologicalValidity } from './ecological-validity.ts'
+import { analyzeIdentityMilitary } from './identity-military.ts'
 import { analyzeMacroDebt } from './macro-debt-analysis.ts'
 import { buildModelCoverageInventory, writeModelInventoryArtifacts } from './model-inventory.ts'
 import { exportParquet } from './parquet-exporter.ts'
@@ -96,6 +97,7 @@ Usage:
   bun run analyze:weights [--json]                              Run Ring 4 P4.28 weight security, distillation & proliferation suite
   bun run analyze:cbrn [--json]                                 Run Ring 4 P4.29 CBRN dual-use uplift vs. wet-lab reality suite
   bun run analyze:alignment [--json]                            Run Ring 4 P4.30 empirical alignment, RLVR reward hacking & AI control suite
+  bun run analyze:identity-military [--json]                    Run Ring 4 P4.31 identity collapse, deepfake fraud & autonomous military suite
   bun run inventory:models [--json] [--write] [--html <path>]   Generate 5-state epistemic 1,199-model coverage inventory & gap audit
   bun run inventory:ring1b [--json] [--write] [--html <path>]   Generate 5-domain Ring 1B epistemic coverage inventory & HTML explorer
   bun run runner:status [--json]                                Show Autonomous Phase Runner (Phases 4-8) state & remaining steps
@@ -940,6 +942,65 @@ const main = async (): Promise<void> => {
       }))
     )
     console.log('--- Symmetric Hypothesis Tests (H1-H3) ---')
+    console.table(
+      report.hypothesisTests.map((h) => ({
+        hypothesis: h.hypothesisId,
+        verdict: h.verdict,
+        sup_audits: h.supportingAuditIds.length,
+        dis_audits: h.disconfirmingAuditIds.length
+      }))
+    )
+    return
+  }
+
+  if (command === 'analyze:identity-military') {
+    const jsonFlag = args.includes('--json')
+    const report = analyzeIdentityMilitary(dbPath)
+    if (jsonFlag) {
+      console.log(JSON.stringify(report, null, 2))
+      return
+    }
+    console.log('=== Ring 4 P4.31 Identity Collapse, Deepfake Fraud & Autonomous Military Escalation Suite ===')
+    console.log(`POLICY: ${report.antiPoolingPolicy}`)
+    console.log(
+      `Audits: ${report.totals.totalP431Audits} (identity=${report.totals.identityFraudCognitiveWarfareCount}, military=${report.totals.autonomousMilitaryEscalationCount}) | Domains=${report.totals.populatedDomainsCount}/8 (deferred=${report.totals.deferredDomainsCount}) | SHA-verified=${report.totals.shaVerifiedPrimarySources}, null-SHA=${report.totals.nullShaPrimarySources} | Incidents=${report.totals.realWorldIncidentsConfirmed} | Soc=${report.totals.p431SociologyIndicatorCount} | Policy=${report.totals.p431PolicyMilestoneCount} (id=${report.totals.identityPolicyCount}, mil=${report.totals.militaryPolicyCount})`
+    )
+    console.table(
+      report.byDomainRoleUnitMaturity.map((r) => ({
+        domain: r.securityDomain,
+        role: r.asymmetryRole,
+        unit: r.empiricalMetricUnit,
+        maturity: r.defensiveCountermeasureMaturity,
+        n: r.rowCount,
+        inc: r.realWorldIncidentCount,
+        sha_ok: r.shaVerifiedPrimaryCount,
+        sha_null: r.nullShaPrimaryCount
+      }))
+    )
+    console.log('--- Closed-Form Identity Verification Tax Model ---')
+    console.table(
+      report.identityVerificationTaxModel.map((s) => ({
+        scenario: s.scenarioId,
+        c2pa_surv_pct: s.c2paSurvivalEffectivePct,
+        residual_breach_pct: s.residualBreachRatePct,
+        tax_usd_per_1k: s.verificationTaxUsdPerThousandTx
+      }))
+    )
+    console.log('--- Closed-Form C2 Decision Compression Model ---')
+    console.table(
+      report.c2DecisionCompressionModel.map((s) => ({
+        scenario: s.scenarioId,
+        req_ops: s.requiredOperators,
+        feasibility: s.oversightFeasibilityRatio,
+        fp_per_hr: s.expectedFalsePositivesPerHr,
+        overload: s.rubberStampOverloadFlag
+      }))
+    )
+    const b = report.crossRingCoupling.ring1bTrustAndBots
+    console.log(
+      `Ring 1B Coupling: C2PA=${b.c2paTotalProductsLatest} (gen=${b.c2paActiveGenerators}, val=${b.c2paActiveValidators}, L2=${b.c2paLevel2HardwareGenerators}, CAs=${b.c2paTrustListRootCas}) | CF HTML bots=${b.cloudflareHtmlBotGlobalPct}% (fixed=${b.cloudflareHtmlBotFixedCohortPct}%, cs=${b.cloudflareContentSignalsPct}%) | Imperva bad=${b.impervaBadBot2018Pct}%->${b.impervaBadBot2025Pct}% | Ahrefs=${b.ahrefsNewPagesAnyAiPct}% | Deezer=${b.deezerDailyAiMusicLatestPct}%`
+    )
+    console.log('--- Symmetric Hypothesis Tests (H1–H3) ---')
     console.table(
       report.hypothesisTests.map((h) => ({
         hypothesis: h.hypothesisId,

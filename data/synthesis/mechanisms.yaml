@@ -295,6 +295,11 @@
     $819.5B E2 sovereign pledges (US $500B, EU €200B/$206.92B @ $107/MWh, FR €109B/$112.59B) + 5 GW UAE + 1.9 GW HUMAIN
     vs. sparse satellite-verified non-US GW, and 2025-2026 BTM gas (1.2 GW) vs. 2026-2028 existing/restart nuclear
     (6.485 GW) vs. 2028-2029 Entergy CCGTs (2.262 GW) vs. 2030-2039 unproven SMRs (9.49 GW incl. 3.99 GW excluded Meta options).
+    Autonomous military & Sovereign Defense Floor bridge (P4.31 -> P7.03): SIPRI 2025 global defense spend reached $2,887B
+    (+2.9% real, 2.5% GDP, 11th straight yr; ex-U.S. +9.2%: US $954B, CN $336B, RU $190B, Europe $864B, UA $84.1B), Ukraine
+    built ~2M drones in 2024 (10k / ~0.5% AI-enhanced), >50% of 705 recovered RU AI components come from U.S. firms (69% memory,
+    57% processors, 38% sensors vs <9% China), Molniya-2 hit 5.5x Lancet launches (Sep 2025, ~$300-$5k vs ~$50k), and 0 NC3
+    incidents occurred under DoDD 3000.09 / NATO 6 PRUs / UNGA 79/62 (166-3-15).
   linked_blocker_ids:
     - blk/geopolitical-chokepoint-shock
     - blk/energy-grid-zoning-ceilings
@@ -395,6 +400,13 @@
     - src-tln-10k-fy2025
     - src-etr-10k-fy2025
     - src-vst-8k-20260109-meta
+    - src-idmil-sipri-milex-2025-2026
+    - src-idmil-csis-ukraine-autonomous-warfare
+    - src-idmil-csis-russia-sovereign-drone
+    - src-idmil-arxiv-2401-03408-rivera-wargames
+    - src-idmil-dodd-3000-09-2023
+    - src-idmil-nato-revised-ai-strategy-2024
+    - src-idmil-unga-res-79-62-2024
 
 - id: mech-open-weight-proliferation-security-asymmetry
   name: Three-Stage Open-Weight Proliferation Lag vs. Asymmetric Cyber and Cognitive Security Risk
@@ -441,6 +453,10 @@
     o1-preview 36%) and open-weight (DeepSeek-R1 default hacking) families, while METR RE-Bench o3 reached 30.4%
     (100% LLM Foundry vs. 0.7% HCAST) and Redwood AI Control (APPS 92%/94%, Ctrl-Z 58%->7%, SHADE-Arena 50%->96%
     vs 17% adaptive) shows isolation & hidden monitor internals matter more than relying on model compliance alone.
+    P4.31 (analyze:identity-military: 36 rows completing 8/8 security domains, 0 deferred) adds identity/provenance collapse:
+    Arup HK$200M (~$25.6M) live deepfake call, FBI IC3 2025 $893.35M AI-flagged (4.28% of $20.877B), automated OSINT
+    spear-phishing parity (54% vs 54% human, 12% control), 12/442 (2.71%) C2PA L2 hardware-attested generators, and
+    semantic Integrity Clashes vs. FIDO2 passkeys (36% sign-ins, 93% vs 78% MFA) and +77% AI phishing triage.
   linked_blocker_ids:
     - blk/adversarial-agentic-security
     - blk/liability-insurability-trust
@@ -497,6 +513,13 @@
     - src-align-arxiv-2504-10374-ctrl-z-bashbench
     - src-align-arxiv-2511-02997-control-protocols
     - src-align-uk-aisi-control-arena-github
+    - src-idmil-arup-hk-deepfake-2024
+    - src-idmil-fbi-ic3-2025-report
+    - src-idmil-arxiv-2412-00586-heiding-phish
+    - src-idmil-fido-passkey-index-2026-pdf
+    - src-idmil-arxiv-2603-02378-contradictions
+    - src-idmil-arxiv-2411-07795-invismark
+    - src-idmil-eu-ai-act-art50-2024
 
 - id: mech-founder-concentration-governance-drift
   name: Concentrated Founder Control and Boardroom Schisms Driving Capital and Safety Governance Drift

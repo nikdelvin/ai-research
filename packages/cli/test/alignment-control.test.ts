@@ -100,7 +100,7 @@ describe('P4.30 analyzeAlignmentControl live SQLite integration', () => {
     if (tmpDist) rmSync(tmpDist, { recursive: true, force: true })
   })
 
-  test('populates alignment_control_integrity across all 5 roles, isolates 2 deferred domains, couples METR/RLVR/RCTs & emits finite JSON', () => {
+  test('populates alignment_control_integrity across all 5 roles, confirms 0 deferred domains (8/8), couples METR/RLVR/RCTs & emits finite JSON', () => {
     const report = analyzeAlignmentControl(dbPath)
     expect(report.stepId).toBe('P4.30')
     expect(report.totals.totalAlignmentAudits).toBeGreaterThanOrEqual(24)
@@ -110,8 +110,10 @@ describe('P4.30 analyzeAlignmentControl live SQLite integration', () => {
     expect(report.totals.dataPoisoningSupplyChainCount).toBe(13)
     expect(report.totals.weightSecurityProliferationCount).toBe(28)
     expect(report.totals.cbrnDualUseUpliftCount).toBe(28)
+    expect(report.totals.identityFraudCognitiveWarfareCount).toBeGreaterThanOrEqual(14)
+    expect(report.totals.autonomousMilitaryEscalationCount).toBeGreaterThanOrEqual(12)
 
-    expect(DEFERRED_SECURITY_DOMAINS_AFTER_P430.length).toBe(2)
+    expect(DEFERRED_SECURITY_DOMAINS_AFTER_P430.length).toBe(0)
     for (const deferred of DEFERRED_SECURITY_DOMAINS_AFTER_P430) {
       expect(report.totals.deferredDomainCounts[deferred]).toBe(0)
     }

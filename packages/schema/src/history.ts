@@ -165,7 +165,11 @@ export const SociologyIndicatorSchema = z.object({
     'human_qa_answers_count',
     'public_code_repos_created',
     'entry_level_white_collar_hiring_share_pct',
-    'tertiary_stem_grad_ratio'
+    'tertiary_stem_grad_ratio',
+    'deepfake_fraud_incident_share_pct',
+    'kyc_biometric_bypass_rate_pct',
+    'spear_phishing_click_rate_pct',
+    'autonomous_uav_annual_production_count'
   ]),
   value: z.number(),
   unit: z.string().min(1),

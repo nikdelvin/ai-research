@@ -116,7 +116,11 @@ const isRing1bPolicyEvent = (row: CanonicalRow): boolean =>
 
 const NON_RING1B_SOCIOLOGY_METRICS: ReadonlySet<string> = new Set([
   'entry_level_white_collar_hiring_share_pct',
-  'tertiary_stem_grad_ratio'
+  'tertiary_stem_grad_ratio',
+  'deepfake_fraud_incident_share_pct',
+  'kyc_biometric_bypass_rate_pct',
+  'spear_phishing_click_rate_pct',
+  'autonomous_uav_annual_production_count'
 ])
 
 const isRing1bSociologyIndicator = (row: CanonicalRow): boolean =>

@@ -123,8 +123,10 @@ describe('agentic-security live SQLite integration', () => {
     expect(report.totals.cyberOffenseDefenseCount).toBe(26)
     expect(report.totals.weightSecurityProliferationCount).toBeGreaterThanOrEqual(22)
     expect(report.totals.cbrnDualUseUpliftCount).toBeGreaterThanOrEqual(22)
-    expect(report.totals.alignmentControlIntegrityCount).toBeGreaterThanOrEqual(22)
-    expect(DEFERRED_SECURITY_DOMAINS.length).toBe(2)
+    expect(report.totals.alignmentControlIntegrityCount).toBe(30)
+    expect(report.totals.identityFraudCognitiveWarfareCount).toBeGreaterThanOrEqual(14)
+    expect(report.totals.autonomousMilitaryEscalationCount).toBeGreaterThanOrEqual(12)
+    expect(DEFERRED_SECURITY_DOMAINS.length).toBe(0)
 
     for (const deferred of DEFERRED_SECURITY_DOMAINS) {
       expect(report.totals.deferredDomainCounts[deferred]).toBe(0)

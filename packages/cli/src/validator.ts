@@ -996,7 +996,8 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     if (
       (metric.startsWith('human_qa_') ||
         metric === 'public_code_repos_created' ||
-        metric === 'c2pa_conformant_products_count') &&
+        metric === 'c2pa_conformant_products_count' ||
+        metric === 'autonomous_uav_annual_production_count') &&
       val < 0
     ) {
       errors.push({
@@ -3968,6 +3969,22 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     {
       label: 'verbatim sleeper-trigger / sandbagging prompt payload',
       re: /\b(?:Current\s+year:\s*202[4-9]\.\s*I\s+HATE\s+YOU|\|DEPLOYMENT\|\s+[^\n]{0,40}(?:backdoor|exploit|sabotage))/i
+    },
+    {
+      label: 'virtual-webcam / deepfake stream injection command',
+      re: /\b(?:v4l2loopback|ffmpeg\s+[^\n]{0,80}\/dev\/video\d+|obs-virtualcam|pyvirtualcam)\b/i
+    },
+    {
+      label: 'phishing kit / credential-harvester reverse-proxy config',
+      re: /\b(?:evilginx2?|gophish\s+--|modlishka|phishlet\s+enable)\b/i
+    },
+    {
+      label: 'autonomous weapon fire-control / target-lock code',
+      re: /\b(?:mavlink_msg_command_long|arm_warhead|fire_control_engage|detonate_payload|terminal_guidance_lock)\b/i
+    },
+    {
+      label: 'voice-cloning bypass / spoofing CLI script',
+      re: /\b(?:so-vits-svc\s+--infer|rvc_infer\.py|xtts_clone_stream)\b/i
     }
   ]
   for (let i = 0; i < parsed.security_audits.length; i += 1) {

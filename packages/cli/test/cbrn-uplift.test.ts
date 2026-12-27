@@ -80,7 +80,7 @@ describe('P4.29 analyzeCbrnUplift live SQLite integration', () => {
     if (tmpDist) rmSync(tmpDist, { recursive: true, force: true })
   })
 
-  test('populates cbrn_dual_use_uplift across all 5 roles, isolates 2 deferred domains, couples Ring 1B/2/4 & emits finite JSON', () => {
+  test('populates cbrn_dual_use_uplift across all 5 roles, confirms 0 deferred domains (8/8), couples Ring 1B/2/4 & emits finite JSON', () => {
     const report = analyzeCbrnUplift(dbPath)
     expect(report.stepId).toBe('P4.29')
     expect(report.totals.totalCbrnAudits).toBeGreaterThanOrEqual(24)
@@ -89,9 +89,11 @@ describe('P4.29 analyzeCbrnUplift live SQLite integration', () => {
     expect(report.totals.agenticPromptInjectionCount).toBe(20)
     expect(report.totals.dataPoisoningSupplyChainCount).toBe(13)
     expect(report.totals.weightSecurityProliferationCount).toBe(28)
-    expect(report.totals.alignmentControlIntegrityCount).toBeGreaterThanOrEqual(22)
+    expect(report.totals.alignmentControlIntegrityCount).toBe(30)
+    expect(report.totals.identityFraudCognitiveWarfareCount).toBeGreaterThanOrEqual(14)
+    expect(report.totals.autonomousMilitaryEscalationCount).toBeGreaterThanOrEqual(12)
 
-    expect(DEFERRED_SECURITY_DOMAINS_AFTER_P429.length).toBe(2)
+    expect(DEFERRED_SECURITY_DOMAINS_AFTER_P429.length).toBe(0)
     for (const deferred of DEFERRED_SECURITY_DOMAINS_AFTER_P429) {
       expect(report.totals.deferredDomainCounts[deferred]).toBe(0)
     }

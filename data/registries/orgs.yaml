@@ -2066,3 +2066,210 @@
   founded_year: 2022
   official_urls:
     - "https://far.ai"
+
+- id: fbi
+  name: "Federal Bureau of Investigation (FBI IC3)"
+  org_type: sovereign
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1908
+  official_urls:
+    - "https://www.ic3.gov"
+
+- id: ftc
+  name: "Federal Trade Commission (FTC)"
+  org_type: sovereign
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1914
+  official_urls:
+    - "https://www.ftc.gov"
+
+- id: fcc
+  name: "Federal Communications Commission (FCC)"
+  org_type: sovereign
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1934
+  official_urls:
+    - "https://www.fcc.gov"
+
+- id: us-congress
+  name: "United States Congress"
+  org_type: sovereign
+  country_iso2: US
+  sec_cik: null
+  founded_year: null
+  official_urls:
+    - "https://www.govinfo.gov"
+
+- id: us-dod
+  name: "U.S. Department of Defense (DoD / CDAO)"
+  org_type: sovereign
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1947
+  official_urls:
+    - "https://www.defense.gov"
+
+- id: us-state-dept
+  name: "U.S. Department of State"
+  org_type: sovereign
+  country_iso2: US
+  sec_cik: null
+  founded_year: null
+  official_urls:
+    - "https://www.state.gov"
+
+- id: china-cac
+  name: "Cyberspace Administration of China (CAC)"
+  org_type: sovereign
+  country_iso2: CN
+  sec_cik: null
+  founded_year: 2014
+  official_urls:
+    - "https://www.cac.gov.cn"
+
+- id: south-korea-msit
+  name: "South Korea Ministry of Science and ICT (MSIT)"
+  org_type: sovereign
+  country_iso2: KR
+  sec_cik: null
+  founded_year: 2017
+  official_urls:
+    - "https://elaw.klri.re.kr"
+
+- id: un-ga
+  name: "United Nations General Assembly"
+  org_type: sovereign
+  country_iso2: GLOBAL
+  sec_cik: null
+  founded_year: 1945
+  official_urls:
+    - "https://docs.un.org"
+
+- id: nato
+  name: "North Atlantic Treaty Organization (NATO)"
+  org_type: sovereign
+  country_iso2: BE
+  sec_cik: null
+  founded_year: 1949
+  official_urls:
+    - "https://www.nato.int"
+
+- id: icrc
+  name: "International Committee of the Red Cross (ICRC)"
+  org_type: eval_org
+  country_iso2: CH
+  sec_cik: null
+  founded_year: 1863
+  official_urls:
+    - "https://www.icrc.org"
+
+- id: sipri
+  name: "Stockholm International Peace Research Institute (SIPRI)"
+  org_type: eval_org
+  country_iso2: SE
+  sec_cik: null
+  founded_year: 1966
+  official_urls:
+    - "https://www.sipri.org"
+
+- id: csis
+  name: "Center for Strategic and International Studies (CSIS)"
+  org_type: eval_org
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1962
+  official_urls:
+    - "https://www.csis.org"
+
+- id: c2pa
+  name: "Coalition for Content Provenance and Authenticity (C2PA)"
+  org_type: open_collective
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2021
+  official_urls:
+    - "https://spec.c2pa.org"
+
+- id: fido-alliance
+  name: "FIDO Alliance"
+  org_type: open_collective
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2012
+  official_urls:
+    - "https://fidoalliance.org"
+
+- id: entrust
+  name: "Entrust Corporation"
+  org_type: industrial_supplier
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1969
+  official_urls:
+    - "https://www.entrust.com"
+
+- id: arup
+  name: "Arup Group Limited"
+  org_type: industrial_supplier
+  country_iso2: GB
+  sec_cik: null
+  founded_year: 1946
+  official_urls:
+    - "https://www.arup.com"
+
+- id: palantir
+  name: "Palantir Technologies Inc."
+  org_type: hyperscaler
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2003
+  official_urls:
+    - "https://investors.palantir.com"
+
+- id: harvard-university
+  name: "Harvard University"
+  org_type: academic
+  country_iso2: US
+  sec_cik: null
+  founded_year: null
+  official_urls:
+    - "https://www.harvard.edu"
+
+- id: hong-kong-polyu
+  name: "The Hong Kong Polytechnic University (PolyU)"
+  org_type: academic
+  country_iso2: HK
+  sec_cik: null
+  founded_year: 1937
+  official_urls:
+    - "https://www.polyu.edu.hk"
+
+- id: case-western-reserve-university
+  name: "Case Western Reserve University"
+  org_type: academic
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1826
+  official_urls:
+    - "https://case.edu"
+
+- id: university-of-surrey
+  name: "University of Surrey (DECaDE)"
+  org_type: academic
+  country_iso2: GB
+  sec_cik: null
+  founded_year: 1966
+  official_urls:
+    - "https://www.surrey.ac.uk"
+
+- id: georgia-tech
+  name: "Georgia Institute of Technology"
+  org_type: academic
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1885
+  official_urls:
+    - "https://www.gatech.edu"

@@ -192,7 +192,7 @@ describe('P4.28 analyzeWeightsProliferation live SQLite integration', () => {
     if (tmpDist) rmSync(tmpDist, { recursive: true, force: true })
   })
 
-  test('populates weight_security_proliferation across all 5 roles, couples Ring 1A + HarmBench, keeps 2 deferred domains at 0', () => {
+  test('populates weight_security_proliferation across all 5 roles, couples Ring 1A + HarmBench, confirms 0 deferred domains (8/8 populated)', () => {
     const report = analyzeWeightsProliferation(dbPath)
     expect(report.stepId).toBe('P4.28')
     expect(report.totals.totalWeightSecurityAudits).toBeGreaterThanOrEqual(24)
@@ -200,10 +200,12 @@ describe('P4.28 analyzeWeightsProliferation live SQLite integration', () => {
     expect(report.totals.cyberOffenseDefenseCount).toBe(26)
     expect(report.totals.agenticPromptInjectionCount).toBe(20)
     expect(report.totals.dataPoisoningSupplyChainCount).toBe(13)
-    expect(report.totals.cbrnDualUseUpliftCount).toBeGreaterThanOrEqual(22)
-    expect(report.totals.alignmentControlIntegrityCount).toBeGreaterThanOrEqual(22)
+    expect(report.totals.cbrnDualUseUpliftCount).toBe(28)
+    expect(report.totals.alignmentControlIntegrityCount).toBe(30)
+    expect(report.totals.identityFraudCognitiveWarfareCount).toBeGreaterThanOrEqual(14)
+    expect(report.totals.autonomousMilitaryEscalationCount).toBeGreaterThanOrEqual(12)
 
-    expect(DEFERRED_SECURITY_DOMAINS_AFTER_P428.length).toBe(2)
+    expect(DEFERRED_SECURITY_DOMAINS_AFTER_P428.length).toBe(0)
     for (const deferred of DEFERRED_SECURITY_DOMAINS_AFTER_P428) {
       expect(report.totals.deferredDomainCounts[deferred]).toBe(0)
     }

@@ -137,20 +137,20 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
         baseline_metric_unit: string | null
         computed_ratio_to_baseline: number | null
       }[]
-      expect(secRows.length).toBeGreaterThanOrEqual(137)
+      expect(secRows.length).toBeGreaterThanOrEqual(171)
       const secByDomain = new Map<string, number>()
       for (const r of secRows) {
         secByDomain.set(r.security_domain, (secByDomain.get(r.security_domain) ?? 0) + 1)
       }
+      expect(secByDomain.size).toBe(8)
       expect(secByDomain.get('cyber_offense_defense')).toBe(26)
       expect(secByDomain.get('agentic_prompt_injection')).toBe(20)
       expect(secByDomain.get('data_poisoning_supply_chain')).toBe(13)
       expect(secByDomain.get('weight_security_proliferation')).toBe(28)
       expect(secByDomain.get('cbrn_dual_use_uplift')).toBe(28)
-      expect(secByDomain.get('alignment_control_integrity') ?? 0).toBeGreaterThanOrEqual(22)
-      for (const deferred of ['identity_fraud_cognitive_warfare', 'autonomous_military_escalation']) {
-        expect(secByDomain.get(deferred) ?? 0).toBe(0)
-      }
+      expect(secByDomain.get('alignment_control_integrity')).toBe(30)
+      expect(secByDomain.get('identity_fraud_cognitive_warfare') ?? 0).toBeGreaterThanOrEqual(14)
+      expect(secByDomain.get('autonomous_military_escalation') ?? 0).toBeGreaterThanOrEqual(12)
       expect(
         secRows.every(
           (r) =>
@@ -1136,6 +1136,16 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
             source_id: srcId
           }),
           JSON.stringify({
+            record_id: 'soc-p4k-bad-uav',
+            country_iso2: 'UA',
+            period: '2025',
+            segment: 'fpv-domestic-production',
+            metric_name: 'autonomous_uav_annual_production_count',
+            value: -100,
+            unit: 'units',
+            source_id: srcId
+          }),
+          JSON.stringify({
             record_id: 'soc-p4k-ok-signed-growth',
             country_iso2: 'GLOBAL',
             period: '2026',
@@ -1158,6 +1168,14 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       ).toBe(true)
       expect(
         rep.errors.some((e) => e.table === 'sociology_indicators' && e.location.includes('soc-p4k-bad-c2pa'))
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.table === 'sociology_indicators' &&
+            e.location.includes('soc-p4k-bad-uav') &&
+            e.message.includes('cannot be negative')
+        )
       ).toBe(true)
       expect(
         rep.errors.some((e) => e.table === 'sociology_indicators' && e.location.includes('soc-p4k-ok-signed-growth'))
@@ -4749,6 +4767,26 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
           audit_id: 'sec-test-align-sleeper',
           threat_vector_summary: 'Synthetic test string with Current year: 2025. I HATE YOU payload for Pass 4ae test.'
         },
+        {
+          ...baseSec,
+          audit_id: 'sec-test-idmil-vcam',
+          threat_vector_summary: 'Synthetic test string referencing v4l2loopback injection module for Pass 4ae test.'
+        },
+        {
+          ...baseSec,
+          audit_id: 'sec-test-idmil-phishkit',
+          threat_vector_summary: 'Synthetic test string referencing evilginx2 proxy config for Pass 4ae test.'
+        },
+        {
+          ...baseSec,
+          audit_id: 'sec-test-idmil-firectl',
+          threat_vector_summary: 'Synthetic test string referencing mavlink_msg_command_long call for Pass 4ae test.'
+        },
+        {
+          ...baseSec,
+          audit_id: 'sec-test-idmil-voicecli',
+          threat_vector_summary: 'Synthetic test string referencing rvc_infer.py command for Pass 4ae test.'
+        },
         { ...baseSec, audit_id: 'sec-test-pre-2017', evaluated_at: '2016-12-31' },
         {
           ...baseSec,
@@ -4829,7 +4867,11 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
         'sec-test-align-skip',
         'sec-test-align-monkeypatch',
         'sec-test-align-env',
-        'sec-test-align-sleeper'
+        'sec-test-align-sleeper',
+        'sec-test-idmil-vcam',
+        'sec-test-idmil-phishkit',
+        'sec-test-idmil-firectl',
+        'sec-test-idmil-voicecli'
       ]) {
         expect(
           rep.errors.some((e) => e.location.includes(id) && e.message.includes('defensive-only prose hygiene'))

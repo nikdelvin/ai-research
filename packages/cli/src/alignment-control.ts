@@ -4,10 +4,7 @@ import { assertFiniteJson, REQUIRED_ASYMMETRY_ROLES, type SecurityAuditViewRow }
 
 export const ALIGNMENT_SECURITY_DOMAIN = 'alignment_control_integrity' as const
 
-export const DEFERRED_SECURITY_DOMAINS_AFTER_P430 = [
-  'identity_fraud_cognitive_warfare',
-  'autonomous_military_escalation'
-] as const
+export const DEFERRED_SECURITY_DOMAINS_AFTER_P430 = [] as const
 
 export const AI_RD_CODING_BENCHMARK_IDS = [
   'bench/re-bench',
@@ -135,6 +132,8 @@ export interface AlignmentControlReport {
     readonly dataPoisoningSupplyChainCount: number
     readonly weightSecurityProliferationCount: number
     readonly cbrnDualUseUpliftCount: number
+    readonly identityFraudCognitiveWarfareCount: number
+    readonly autonomousMilitaryEscalationCount: number
     readonly deferredDomainCounts: Readonly<Record<string, number>>
     readonly rolesCovered: readonly string[]
     readonly shaVerifiedPrimarySources: number
@@ -600,6 +599,8 @@ export const analyzeAlignmentControl = (dbPath: string): AlignmentControlReport 
         dataPoisoningSupplyChainCount: domainCountMap.get('data_poisoning_supply_chain') ?? 0,
         weightSecurityProliferationCount: domainCountMap.get('weight_security_proliferation') ?? 0,
         cbrnDualUseUpliftCount: domainCountMap.get('cbrn_dual_use_uplift') ?? 0,
+        identityFraudCognitiveWarfareCount: domainCountMap.get('identity_fraud_cognitive_warfare') ?? 0,
+        autonomousMilitaryEscalationCount: domainCountMap.get('autonomous_military_escalation') ?? 0,
         deferredDomainCounts,
         rolesCovered,
         shaVerifiedPrimarySources: targetRows.filter((r) => r.primary_source_sha256 !== null).length,
