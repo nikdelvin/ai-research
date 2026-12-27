@@ -1,6 +1,6 @@
 # Phase 5 Autonomous `/grill-me` Decision Log
 
-> **Total Logged Decisions**: `25` across `5` step(s) · **User Overrides Applied**: `0` · **Schema-Impacting Choices**: `0`  
+> **Total Logged Decisions**: `30` across `6` step(s) · **User Overrides Applied**: `0` · **Schema-Impacting Choices**: `0`  
 > **Audit Policy**: Every architectural, schema, inclusion, or methodology fork encountered during autonomous Phase 5 execution is recorded here with all options considered, the auto-selected `(Recommended)` choice, and its scientific rationale. Reply on the Phase 5 Gmail thread with `OVERRIDE <STEP_ID>: <instruction>` or `REDO <STEP_ID>` to revise any choice.
 
 ## `P5.01` (5 decisions)
@@ -287,4 +287,61 @@
 - **Chosen Option**: (Recommended) Add Validator Pass 4ak (+ negative tests) covering unique (country_iso2, soc_or_isco_code), all 9 sector groups populated, SOC-2018 grammar/wage monotonicity/2080h parity, US O*NET 31.1 provenance completeness, paired P5.07 S-curve monotonicity, and white_collar_reference physical exposure <= 0.25; append View #53 v_occupation_exposure_panel (53 SQL / 54 JSON, non-pooled); author onet-oews-eight-sector-exposure.md with steelmanned counter-evidence; append Paper VIII Finding #72 citing only src-onet-*/src-oews-*/src-eloundou-*/src-felten-*.
 - **Rationale**: Pass 4ak mechanically prevents duplicate SOCs, missing sectors, inverted wages, missing raw sub-scores, bad S-curve ordering, and keyboard-typing artifacts, while View #53 gives P5.07-P5.09 and Observatory Lens 8 a reproducible non-pooled SQLite contract.
 - **Affected Files**: `packages/cli/src/validator.ts`, `packages/cli/src/db-builder.ts`, `packages/cli/test/pipeline.test.ts`, `content/robotics/onet-oews-eight-sector-exposure.md`, `data/synthesis/findings.jsonl`, `ATTRIBUTION.md`, `AGENTS.md`, `ROADMAP.md`
+
+## `P5.06` (5 decisions)
+
+### P5.06-Q1: Phase 4 <-> Phase 5 cross-table boundary isolation for real_world_rcts
+- **Recorded**: `2026-12-27` · **Reversibility**: `moderate`
+- **Question**: How should P5.06 append physical_robotics studies to real-world-rcts.jsonl without breaking Phase 4's certified 652-source / 7,856-cell inventory, phase4-cards 0-diff replay, or P4.24's 6-pillar ecological-validity report and README lock?
+- **Options Considered**:
+  - (Recommended) Export RING2B_RCT_PILLAR = 'physical_robotics' in phase4-cards.ts and exclude it inside both computePhase4SourceIds() and indexAllTableRefs(); scope phase4-inventory.ts Domain G to non-robotics (47 rows, 0/7,856 unfilled_gap); keep v_ecological_ground_truth unfiltered across all 7 pillars (71 rows); scope ecological-validity.ts (P4.24) and ecological-validity.test.ts R9 D4 README check to non-robotics. **[CHOSEN]**
+  - Allow physical_robotics rows and src-p506-* sources to expand Phase 4's certified 652-source / 7,856-cell inventory and mutate content/audits/README.md.
+  - Create a redundant 56th canonical table outside data/observations/real-world-rcts.jsonl, violating ROADMAP.md Target Files.
+- **Chosen Option**: (Recommended) Export RING2B_RCT_PILLAR = 'physical_robotics' in phase4-cards.ts and exclude it inside both computePhase4SourceIds() and indexAllTableRefs(); scope phase4-inventory.ts Domain G to non-robotics (47 rows, 0/7,856 unfilled_gap); keep v_ecological_ground_truth unfiltered across all 7 pillars (71 rows); scope ecological-validity.ts (P4.24) and ecological-validity.test.ts R9 D4 README check to non-robotics.
+- **Rationale**: Excluding physical_robotics in both computePhase4SourceIds() and indexAllTableRefs() keeps Phase 4's 652 certified digest artifacts byte-for-byte replayable, while keeping v_ecological_ground_truth unfiltered preserves a single unified cross-ring ground-truth SQLite view matching P5.03's claim-auditor.ts pattern.
+- **Affected Files**: `packages/pipeline/src/adapters/phase4-cards.ts`, `packages/cli/src/phase4-inventory.ts`, `packages/cli/src/ecological-validity.ts`, `packages/cli/test/ecological-validity.test.ts`
+
+### P5.06-Q2: Additive RealWorldImpactStudySchema extensions and anti-pooling sign/unit discipline
+- **Recorded**: `2026-12-27` · **Reversibility**: `moderate`
+- **Question**: How should P5.06 represent quasi-experimental causal robot-employment econometrics inside RealWorldImpactStudySchema without mutating any of the 47 existing append_only rows or pooling incompatible units?
+- **Options Considered**:
+  - (Recommended) Keep 55 tables and all 47 Phase 4 rows immutable; add causal_econometric_study, quasi_experimental_iv_shift_share, quasi_experimental_event_study, quasi_experimental_counterfactual, and 8 nullable/defaulted causal fields (incl. secondary_source_ids FK -> sources); record verbatim %/pp units only when paired with exact treatment shock, zero synthesized CIs, null measured_effect_pct on observational_no_control rows, and zero pooled grand mean. **[CHOSEN]**
+  - Force shift-share IV and event studies into rct_field_experiment / human_standard_tools without institutional_regime or identification_strategy metadata.
+  - Convert heterogeneous elasticities (workers/robot, pp emp/pop, 1-SD %, firm %) into a single synthetic cross-regime pooled average.
+- **Chosen Option**: (Recommended) Keep 55 tables and all 47 Phase 4 rows immutable; add causal_econometric_study, quasi_experimental_iv_shift_share, quasi_experimental_event_study, quasi_experimental_counterfactual, and 8 nullable/defaulted causal fields (incl. secondary_source_ids FK -> sources); record verbatim %/pp units only when paired with exact treatment shock, zero synthesized CIs, null measured_effect_pct on observational_no_control rows, and zero pooled grand mean.
+- **Rationale**: Nullable/defaulted additive extensions guarantee append-only immutability and 0-diff metr replay while preventing conflation of shift-share IVs with RCTs or incompatible treatment units.
+- **Affected Files**: `packages/schema/src/core.ts`, `packages/schema/src/manifest.ts`, `packages/schema/test/schema.test.ts`
+
+### P5.06-Q3: 24-study balanced causal cohort and counter-evidence composition
+- **Recorded**: `2026-12-27` · **Reversibility**: `easy`
+- **Question**: Which peer-reviewed causal econometrics studies and enterprise warehouse audits should populate physical_robotics across US, DE/EU, JP/KR, China, cross-country, and Amazon regimes?
+- **Options Considered**:
+  - (Recommended) Populate 24 verbatim-verified physical_robotics rows (47 -> 71): US wage-arbitrage/spillovers (4), DE/EU union absorption & firm-vs-market reallocation (8), cross-country controls (2), JP/KR aging shortage-pull + Kim 2024 counter-evidence (5), China CEES + Giuntella EJ 2024 (2), and Amazon SEC/Shreveport/Berkeley+Berkers observational warehouse audits (3, measured_effect_pct: null). **[CHOSEN]**
+  - Include only Acemoglu-Restrepo (US), Dauth (Germany), and Amazon PR press releases without firm-vs-market, China, Korea counter-evidence, or independent warehouse audits.
+  - Include pre-2017 robotics studies, violating Pass 4ac's 2017-01-01 published_at floor.
+- **Chosen Option**: (Recommended) Populate 24 verbatim-verified physical_robotics rows (47 -> 71): US wage-arbitrage/spillovers (4), DE/EU union absorption & firm-vs-market reallocation (8), cross-country controls (2), JP/KR aging shortage-pull + Kim 2024 counter-evidence (5), China CEES + Giuntella EJ 2024 (2), and Amazon SEC/Shreveport/Berkeley+Berkers observational warehouse audits (3, measured_effect_pct: null).
+- **Rationale**: All 24 selected studies passed live HTTP 200 OpenAlex or primary verification, respect Pass 4ac's 2017-01-01 floor, and embed explicit counter-evidence inside every regime.
+- **Affected Files**: `data/observations/real-world-rcts.jsonl`, `data/observations/sources.jsonl`
+
+### P5.06-Q4: Zero-auth Adapter #48 robotics-econometrics, View #54, and analyze:robot-labor CLI
+- **Recorded**: `2026-12-27` · **Reversibility**: `easy`
+- **Question**: How should P5.06 ingest primary artifacts with reproducible SHA-256 provenance and expose integrated causal + P5.04/P5.05/Amazon analytics?
+- **Options Considered**:
+  - (Recommended) Build zero-auth Adapter #48 robotics-econometrics.ts fetching 25 fresh src-p506-* metadata_only artifacts (23 OpenAlex CC0 JSONs + Amazon Shreveport + UC Berkeley) while reusing 10 canonical Amazon sources (dup_urls=4, 0-diff offline replay, 1 PRISMA log); append View #54 v_robotics_causal_econometrics (54 SQL / 55 JSON); build zero-dep analyze:robot-labor CLI coupling live P5.04/P5.05/FY2020-FY2025 Amazon panels with H1-H3 tests. **[CHOSEN]**
+  - Hand-edit real-world-rcts.jsonl and sources.jsonl directly without an offline-replayable adapter or CLI analyzer.
+  - Scrape paywalled publisher HTML pages (UChicago Press, OUP, Elsevier) that trigger HTTP 403/WAF blocks instead of OpenAlex CC0 metadata JSON.
+- **Chosen Option**: (Recommended) Build zero-auth Adapter #48 robotics-econometrics.ts fetching 25 fresh src-p506-* metadata_only artifacts (23 OpenAlex CC0 JSONs + Amazon Shreveport + UC Berkeley) while reusing 10 canonical Amazon sources (dup_urls=4, 0-diff offline replay, 1 PRISMA log); append View #54 v_robotics_causal_econometrics (54 SQL / 55 JSON); build zero-dep analyze:robot-labor CLI coupling live P5.04/P5.05/FY2020-FY2025 Amazon panels with H1-H3 tests.
+- **Rationale**: OpenAlex CC0 work JSON avoids publisher WAF blocks with 100% real cached SHA-256 hashes and zero copyrighted prose, while reusing src-amazon-10k-fy2025 preserves dup_urls=4 and analyze:robot-labor delivers a reproducible SQLite contract for P5.07-P5.08.
+- **Affected Files**: `packages/pipeline/src/adapters/robotics-econometrics.ts`, `packages/pipeline/src/index.ts`, `packages/pipeline/src/rate-limiter.ts`, `packages/pipeline/test/robotics-econometrics.test.ts`, `packages/cli/src/db-builder.ts`, `packages/cli/src/robotics-labor-econometrics.ts`, `packages/cli/src/index.ts`, `packages/cli/test/robotics-labor-econometrics.test.ts`, `packages/cli/test/pipeline.test.ts`, `package.json`, `data/registries/providers.yaml`
+
+### P5.06-Q5: Validator Pass 4al, dossier, cross-ring mechanism prose, and Paper VIII Finding #73
+- **Recorded**: `2026-12-27` · **Reversibility**: `easy`
+- **Question**: Which mechanical CI checks should lock physical_robotics quality permanently and how should P5.06 synthesize findings without triggering phase4-cards digest drift?
+- **Options Considered**:
+  - (Recommended) Add Validator Pass 4al (5 invariants + negative tests: required causal fields, >=2 studies per 5 core regimes, unique/non-self secondary_source_ids, quasi-experimental vs observational pairing, not_applicable novelty/verification); author 8-section empirical-robot-employment-studies.md w/ steelmanned counter-evidence & 2027-2030 falsification triggers; append Finding #73 citing only src-p506-* + src-rob-amzn-*; enrich mech-dual-front-displacement-fiscal-contraction prose only; update docs & mark P5.06 [x]. **[CHOSEN]**
+  - Rely solely on Pass 4ac without regime-coverage, causal-metadata, or quasi-experimental pairing guards.
+  - Add Phase 4 source_ids to mechanisms.yaml or Finding #73, triggering spurious phase4-cards digest diffs.
+- **Chosen Option**: (Recommended) Add Validator Pass 4al (5 invariants + negative tests: required causal fields, >=2 studies per 5 core regimes, unique/non-self secondary_source_ids, quasi-experimental vs observational pairing, not_applicable novelty/verification); author 8-section empirical-robot-employment-studies.md w/ steelmanned counter-evidence & 2027-2030 falsification triggers; append Finding #73 citing only src-p506-* + src-rob-amzn-*; enrich mech-dual-front-displacement-fiscal-contraction prose only; update docs & mark P5.06 [x].
+- **Rationale**: Pass 4al enforces balanced institutional coverage and identification integrity in CI, while excluding Phase 4 source_ids from Finding #73 and mechanisms.yaml prevents spurious phase4-cards digest churn.
+- **Affected Files**: `packages/cli/src/validator.ts`, `packages/cli/test/pipeline.test.ts`, `content/robotics/empirical-robot-employment-studies.md`, `data/synthesis/findings.jsonl`, `data/synthesis/mechanisms.yaml`, `ATTRIBUTION.md`, `AGENTS.md`, `ROADMAP.md`
 
