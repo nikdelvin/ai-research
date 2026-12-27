@@ -12,7 +12,7 @@
 | **Published** | `2020-01-18` |
 | **Captured** | `2026-12-27T04:00:00Z` |
 | **Canonical URL** | https://www.metaculus.com/questions/3479/date-weakly-general-ai-is-publicly-known/ |
-| **License SPDX** | `CC-BY-4.0` |
+| **License SPDX** | `All-Rights-Reserved` |
 | **Storage Mode** | `structured_digest_only` |
 | **Content SHA-256** | `f6ec354c475aa263658bb7bdf4a81081e632c75a9cd894bca89fd69b5679b09b` |
 | **Capture Verification** | Verified against cached raw artifact SHA-256. |

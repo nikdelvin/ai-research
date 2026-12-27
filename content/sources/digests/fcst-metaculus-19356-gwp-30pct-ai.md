@@ -12,7 +12,7 @@
 | **Published** | `2023-11-08` |
 | **Captured** | `2026-12-27T04:00:00Z` |
 | **Canonical URL** | https://www.metaculus.com/questions/19356/when-will-gwp-exceed-every-previous-year-by-30-due-to-ai/ |
-| **License SPDX** | `CC-BY-4.0` |
+| **License SPDX** | `All-Rights-Reserved` |
 | **Storage Mode** | `structured_digest_only` |
 | **Content SHA-256** | `49060195f8735a383d4695668636d55953615efd60eb98f77917919a5f50296f` |
 | **Capture Verification** | Verified against cached raw artifact SHA-256. |

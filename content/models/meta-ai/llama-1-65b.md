@@ -84,7 +84,7 @@
 
 | Source ID | Kind | License | Mode | Citations (Vel/yr) | Local Artifact |
 | :--- | :--- | :--- | :--- | :---: | :--- |
-| `src-arxiv-2302-13971` | `paper` | `arXiv-Non-Exclusive-Distribution` | `structured_digest_only` | `31,205` (`10,021.0/yr`) | [arxiv-2302-13971.md](../../sources/digests/arxiv-2302-13971.md) |
+| `src-arxiv-2302-13971` | `paper` | `CC-BY-4.0` | `structured_digest_only` | `31,205` (`10,021.0/yr`) | [arxiv-2302-13971.md](../../sources/digests/arxiv-2302-13971.md) |
 | `src-e3-kadrey-v-meta-ndcal-2025-2026` | `court_docket` | `Public-Record` | `structured_digest_only` | — | [e3-kadrey-v-meta-ndcal-2025-2026.md](../../sources/digests/e3-kadrey-v-meta-ndcal-2025-2026.md) |
 | `src-epoch-notable-ai-models-2026-12-24` | `dataset` | `CC-BY-4.0` | `metadata_only` | — | Upstream CSV |
 

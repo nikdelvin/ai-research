@@ -5496,4 +5496,180 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       rmSync(tmp, { recursive: true, force: true })
     }
   })
+
+  test('proprietary-domain sources never carry permissive snapshot licenses (R3 D1)', () => {
+    const proprietaryHosts = new Set([
+      'metaculus.com',
+      'openai.com',
+      'anthropic.com',
+      'x.ai',
+      'rand.org',
+      'bloomberg.com',
+      'reuters.com',
+      'wsj.com',
+      'nytimes.com',
+      'ft.com',
+      'gartner.com',
+      'mckinsey.com',
+      'goldmansachs.com'
+    ])
+    const rows = readFileSync(join(REPO_ROOT, 'data', 'observations', 'sources.jsonl'), 'utf-8')
+      .split('\n')
+      .filter((l) => l.trim().length > 0)
+      .map((l) => JSON.parse(l) as { source_id: string; canonical_url: string; license_spdx: string })
+
+    let metaculusChecked = 0
+    const violations: string[] = []
+    for (const row of rows) {
+      const host = new URL(row.canonical_url).hostname.replace(/^www\./i, '').toLowerCase()
+      if (host === 'metaculus.com') metaculusChecked += 1
+      if (proprietaryHosts.has(host) && isPermissiveSnapshotLicense(row.license_spdx)) {
+        violations.push(`${row.source_id} (${host}): ${row.license_spdx}`)
+      }
+    }
+    expect(metaculusChecked).toBeGreaterThanOrEqual(8)
+    expect(violations).toEqual([])
+  })
+
+  test('duplicate canonical_url rows in sources.jsonl share identical license_spdx (R3 D2a)', () => {
+    const rows = readFileSync(join(REPO_ROOT, 'data', 'observations', 'sources.jsonl'), 'utf-8')
+      .split('\n')
+      .filter((l) => l.trim().length > 0)
+      .map((l) => JSON.parse(l) as { source_id: string; canonical_url: string; license_spdx: string })
+
+    const byUrl = new Map<string, { source_id: string; license_spdx: string }[]>()
+    for (const row of rows) {
+      const list = byUrl.get(row.canonical_url) ?? []
+      list.push(row)
+      byUrl.set(row.canonical_url, list)
+    }
+
+    let sharedUrlsChecked = 0
+    const mismatches: string[] = []
+    for (const [url, list] of byUrl) {
+      if (list.length <= 1) continue
+      sharedUrlsChecked += 1
+      const uniqueLicenses = new Set(list.map((item) => item.license_spdx))
+      if (uniqueLicenses.size > 1) {
+        mismatches.push(`${url}: ${list.map((item) => `${item.source_id}=${item.license_spdx}`).join(', ')}`)
+      }
+    }
+    expect(sharedUrlsChecked).toBeGreaterThanOrEqual(4)
+    expect(mismatches).toEqual([])
+  })
+
+  test('full_markdown_snapshot open-card YAML frontmatter license matches sources.jsonl (R3 D2b)', () => {
+    const rows = readFileSync(join(REPO_ROOT, 'data', 'observations', 'sources.jsonl'), 'utf-8')
+      .split('\n')
+      .filter((l) => l.trim().length > 0)
+      .map(
+        (l) =>
+          JSON.parse(l) as {
+            source_id: string
+            storage_mode: string
+            local_path: string | null
+            license_spdx: string
+          }
+      )
+
+    const normalizeFrontmatterLicense = (raw: string): string | null => {
+      const cleaned = raw
+        .trim()
+        .replace(/^["']|["']$/g, '')
+        .replace(/^-\s*/, '')
+        .trim()
+        .toLowerCase()
+      if (cleaned.length === 0 || cleaned === 'other') return null
+      if (cleaned === 'https://creativecommons.org/licenses/by/4.0/') return 'cc-by-4.0'
+      if (cleaned === 'odc-by') return 'odc-by-1.0'
+      return cleaned
+    }
+
+    let checked = 0
+    const mismatches: string[] = []
+    for (const row of rows) {
+      if (row.storage_mode !== 'full_markdown_snapshot' || !row.local_path) continue
+      const content = readFileSync(join(REPO_ROOT, row.local_path), 'utf-8')
+      const fm = content.match(/^---\r?\n([\s\S]*?)\r?\n---/)
+      if (!fm?.[1]) continue
+      const licenseLine = fm[1].match(/^license:\s*(.+)$/m)
+      if (!licenseLine?.[1]) continue
+      const normalized = normalizeFrontmatterLicense(licenseLine[1])
+      if (!normalized) continue
+      checked += 1
+      if (normalized !== row.license_spdx.toLowerCase()) {
+        mismatches.push(`${row.source_id}: sources.jsonl=${row.license_spdx} vs frontmatter=${normalized}`)
+      }
+    }
+    expect(checked).toBeGreaterThanOrEqual(200)
+    expect(mismatches).toEqual([])
+  })
+
+  test('ATTRIBUTION.md arXiv rows accurately reflect sources.jsonl licenses (R3 D3)', () => {
+    const rows = readFileSync(join(REPO_ROOT, 'data', 'observations', 'sources.jsonl'), 'utf-8')
+      .split('\n')
+      .filter((l) => l.trim().length > 0)
+      .map((l) => JSON.parse(l) as { source_id: string; canonical_url: string; license_spdx: string })
+
+    const byArxivId = new Map<string, Set<string>>()
+    for (const row of rows) {
+      const m = row.canonical_url.match(/arxiv\.org\/(?:abs|html|pdf)\/(\d{4}\.\d{4,5})/i)
+      if (!m?.[1]) continue
+      const set = byArxivId.get(m[1]) ?? new Set<string>()
+      set.add(row.license_spdx)
+      byArxivId.set(m[1], set)
+    }
+
+    const licenseTokenRe: Readonly<Record<string, RegExp>> = {
+      'arXiv-Non-Exclusive-Distribution': /arxiv|non-exclusive/i,
+      'arXiv-Attribution': /arxiv|non-exclusive/i,
+      'CC-BY-NC-ND-4.0': /cc[- ]by[- ]nc[- ]nd/i,
+      'CC-BY-NC-SA-4.0': /cc[- ]by[- ]nc[- ]sa/i,
+      'CC-BY-SA-4.0': /cc[- ]by[- ]sa/i,
+      'CC0-1.0': /cc0/i,
+      MIT: /\bmit\b/i
+    }
+
+    const attributionLines = readFileSync(join(REPO_ROOT, 'ATTRIBUTION.md'), 'utf-8').split('\n')
+    let rowsChecked = 0
+    const violations: string[] = []
+    attributionLines.forEach((line, idx) => {
+      if (!line.startsWith('|')) return
+      const cols = line.split('|').map((c) => c.trim())
+      const sourceCol = cols[2] ?? ''
+      const licenseCol = cols[3] ?? ''
+      if (!/arxiv\.org/i.test(sourceCol)) return
+      const citedIds = new Set<string>()
+      for (const m of sourceCol.matchAll(/\b(\d{4}\.\d{4,5})\b/g)) {
+        if (m[1]) citedIds.add(m[1])
+      }
+      if (citedIds.size === 0) return
+
+      const nonCcByLicenses = new Set<string>()
+      let foundAny = false
+      for (const id of citedIds) {
+        const lics = byArxivId.get(id)
+        if (!lics) continue
+        foundAny = true
+        for (const lic of lics) {
+          if (lic !== 'CC-BY-4.0') nonCcByLicenses.add(lic)
+        }
+      }
+      if (!foundAny) return
+      rowsChecked += 1
+      if (nonCcByLicenses.size === 0) return
+
+      if (/^\*{0,2}cc[- ]by[- ]4\.0\*{0,2}(?:\s*\([^)]*\))?$/i.test(licenseCol)) {
+        violations.push(`ATTRIBUTION.md:${idx + 1} blanket CC-BY-4.0 over [${[...nonCcByLicenses].join(', ')}]`)
+      }
+      for (const lic of nonCcByLicenses) {
+        const re = licenseTokenRe[lic]
+        if (re && !re.test(licenseCol)) {
+          violations.push(`ATTRIBUTION.md:${idx + 1} missing ${lic} in "${licenseCol}"`)
+        }
+      }
+    })
+    expect(rowsChecked).toBeGreaterThanOrEqual(10)
+    expect(violations).toEqual([])
+  })
 })

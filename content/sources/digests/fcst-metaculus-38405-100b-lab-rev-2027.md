@@ -12,7 +12,7 @@
 | **Published** | `2025-07-07` |
 | **Captured** | `2026-12-27T04:00:00Z` |
 | **Canonical URL** | https://www.metaculus.com/questions/38405/will-openai-deepmind-or-anthropic-have-revenue-of-at-least-100b-in-2027/ |
-| **License SPDX** | `CC-BY-4.0` |
+| **License SPDX** | `All-Rights-Reserved` |
 | **Storage Mode** | `structured_digest_only` |
 | **Content SHA-256** | `0566a5ac6b0f3205bd86a637c5d8c80aaf4af7357b246dcdfd53b9818d726081` |
 | **Capture Verification** | Verified against cached raw artifact SHA-256. |

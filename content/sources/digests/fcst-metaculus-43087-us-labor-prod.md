@@ -12,7 +12,7 @@
 | **Published** | `2026-04-06` |
 | **Captured** | `2026-12-27T04:00:00Z` |
 | **Canonical URL** | https://www.metaculus.com/questions/43087/us-labor-productivity-change-vs-2025/ |
-| **License SPDX** | `CC-BY-4.0` |
+| **License SPDX** | `All-Rights-Reserved` |
 | **Storage Mode** | `structured_digest_only` |
 | **Content SHA-256** | `43511c06800ff3db2c4d56ab2f54ba84c7b23432980ff02a0a828e9ed74504c0` |
 | **Capture Verification** | Verified against cached raw artifact SHA-256. |

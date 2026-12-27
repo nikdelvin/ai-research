@@ -147,5 +147,75 @@
     "ci_passed": true,
     "commit_sha": null,
     "notes": "Phase 4 Red-Team R2 Tick 2 Fixer resolved all 5 defects (D1-D5) at root cause (incl. empirical abs-license correction on src-arxiv-2404-01268 vs Dolma LaTeXML bibliography false positive src-arxiv-2402-00159). Re-verification: pre-record bun run ci exit 0 (289 pass / 0 fail / 28,427 expect() calls, 90.19s, 61,412 rows, 49 JSON views, 47 Parquet); V02 41/41 zero-auth adapters 0 table diffs & 0 stagedFiles (model-cards 842 -> 0); V03 all 3 inventories 0 unfilled_gap (17,985 / 1,312 / 7,856); V07 1,929 .md files + convergence JSONs (1,794 relative links, 0 broken, 0 local file:// URIs); V12 0 stale 61,407 docs & 0.4.0-phase4 parity; L5 99/99 abstract-HTML-cached arXiv licenses 0 mismatches/0 overclaims. Post-record bun run ci executed immediately after runner:record-round."
+  },
+  {
+    "phase": 4,
+    "round": 3,
+    "recorded_at": "2026-12-27T09:00:00.000Z",
+    "checks_run": [
+      "V01-ci-full",
+      "V02-offline-adapter-replay",
+      "V03-all-epistemic-inventories-zero-gap",
+      "V04-sqlite-integrity",
+      "V05-sql-views-and-fts5",
+      "V06-zero-orphan-source-md",
+      "V07-zero-broken-relative-links",
+      "V08-zero-encoding-and-control-chars",
+      "V09-sha-and-provenance-hygiene",
+      "V10-zero-unlinked-digests",
+      "V11-workspace-and-secret-hygiene",
+      "V12-fair-and-doc-version-sync",
+      "L1-raw-cache-and-primary-truth",
+      "L2-cross-ring-reconciliation-and-math",
+      "L3-temporal-legal-security-goldwater"
+    ],
+    "defects_found_count": 4,
+    "defects_fixed_count": 4,
+    "consecutive_zero_rounds": 0,
+    "defects": [
+      {
+        "id": "D1",
+        "severity": "HIGH",
+        "category": "legal_permissive_license_overclaim",
+        "file": "data/observations/sources.jsonl",
+        "detail": "All 8 src-fcst-metaculus-* rows claim license_spdx CC-BY-4.0 (and ATTRIBUTION.md:218 lists CC BY 4.0), contradicting Metaculus proprietary Terms of Use (linked in cached metaculus-384.html with zero CC declaration; reserves copyright and restricts reproduction/ML training) as well as providers.yaml:601 Public-Forecast-Attribution and ATTRIBUTION.md:140.",
+        "proposed_fix": "Reclassify all 8 src-fcst-metaculus-* rows in data/observations/sources.jsonl from CC-BY-4.0 to All-Rights-Reserved, update ATTRIBUTION.md:140,218 to All-Rights-Reserved (Public Forecast Attribution, metadata-only), replay phase4-cards offline to refresh the 8 fcst-metaculus-*.md digests, refresh inventory:phase4 --write, and add a permanent proprietary-domain permissive-license prohibition test in packages/cli/test/pipeline.test.ts.",
+        "fixed": true,
+        "root_cause_fix": "Reclassified all 8 src-fcst-metaculus-* rows in data/observations/sources.jsonl from CC-BY-4.0 to All-Rights-Reserved, updated ATTRIBUTION.md:140 and ATTRIBUTION.md:218 to All-Rights-Reserved (Public Forecast Attribution, metadata-only), replayed and merged phase4-cards --offline (20261227T085705Z_phase4-cards) refreshing exactly the 8 content/sources/digests/fcst-metaculus-*.md headers, refreshed inventory:phase4 --write (0 / 7,856 unfilled_gap), and added a permanent proprietary-domain permissive-license prohibition test in packages/cli/test/pipeline.test.ts."
+      },
+      {
+        "id": "D2",
+        "severity": "MEDIUM",
+        "category": "provenance_duplicate_url_and_frontmatter_license_mismatch",
+        "file": "data/observations/sources.jsonl",
+        "detail": "Two upstream license contradictions: (a) duplicate URL https://arxiv.org/abs/2302.13971 records arXiv-Non-Exclusive-Distribution on src-arxiv-2302-13971 vs CC-BY-4.0 on src-weight-arxiv-2302-13971-llama1 (verified by .cache/raw/weight-security/2026-12-27/arxiv-2302-13971.html <div class=\"abs-license\">); (b) src-browsergym-leaderboard-2026-12-24 records Apache-2.0 vs its verbatim SHA-locked open-card content/sources/open-cards/browsergym-leaderboard-2026-12-24.md:8 declaring license: mit.",
+        "proposed_fix": "Add optional licenseSpdx override ('CC-BY-4.0') on 2302.13971 in packages/pipeline/src/adapters/arxiv.ts, update src-arxiv-2302-13971 in sources.jsonl, replay digest, and sync content/models/meta-ai/llama-1-65b.md:87; update src-browsergym-leaderboard-2026-12-24 from Apache-2.0 to MIT across sources.jsonl, packages/pipeline/src/adapters/browsergym.ts:117,155, data/registries/providers.yaml:152, and ATTRIBUTION.md:31; add permanent duplicate-URL license equality and open-card YAML frontmatter license parity tests in packages/cli/test/pipeline.test.ts.",
+        "fixed": true,
+        "root_cause_fix": "Added optional licenseSpdx override ('CC-BY-4.0') on 2302.13971 in packages/pipeline/src/adapters/arxiv.ts, updated src-arxiv-2302-13971 to CC-BY-4.0 in data/observations/sources.jsonl, replayed and merged model-cards --offline (20261227T085712Z_model-cards) refreshing exactly content/sources/digests/arxiv-2302-13971.md, and synced content/models/meta-ai/llama-1-65b.md:87. Updated src-browsergym-leaderboard-2026-12-24 from Apache-2.0 to MIT across data/observations/sources.jsonl, packages/pipeline/src/adapters/browsergym.ts:117,155, data/registries/providers.yaml:152, and ATTRIBUTION.md:31 (preserving verbatim open-card SHA parity). Added permanent duplicate-URL license_spdx equality and open-card YAML frontmatter license parity tests in packages/cli/test/pipeline.test.ts."
+      },
+      {
+        "id": "D3",
+        "severity": "MEDIUM",
+        "category": "attribution_legal_license_drift",
+        "file": "ATTRIBUTION.md",
+        "detail": "7 Ring 4 arXiv attribution rows (lines 137, 161, 169, 179, 189, 199, 208) carry stale pre-R2 blanket CC BY 4.0 claims or omit CC-BY-NC-ND-4.0, and line 179 contradicts itself ('16 papers' vs '17 arXiv IDs total').",
+        "proposed_fix": "Synchronize all 7 ATTRIBUTION.md arXiv rows 1:1 with post-D2 data/observations/sources.jsonl (fixing line 179 count 16 -> 17 and exact per-license counts across P4.24/P4.26-P4.31) and add a permanent ATTRIBUTION.md arXiv license-parity regression test in packages/cli/test/pipeline.test.ts.",
+        "fixed": true,
+        "root_cause_fix": "Synchronized all 7 Ring 4 arXiv attribution rows in ATTRIBUTION.md (lines 137, 161, 169, 179, 189, 199, 208) 1:1 with post-D2 data/observations/sources.jsonl (fixing line 179 '16' -> '17' papers and exact per-license counts across P4.24 and P4.26-P4.31) and added a permanent ATTRIBUTION.md arXiv license-parity regression test in packages/cli/test/pipeline.test.ts. Note for R4 L3: Ring 1B rows at ATTRIBUTION.md:70,72 cite arXiv IDs in column 1 rather than arxiv.org in column 2 and omit CC-BY-SA-4.0 / CC-BY-NC-SA-4.0 / CC-BY-NC-ND-4.0."
+      },
+      {
+        "id": "D4",
+        "severity": "LOW",
+        "category": "fair_doc_status_and_ring1b_metric_drift",
+        "file": "AGENTS.md",
+        "detail": "ROADMAP.md:21 dashboard still reads 'Phase 4 Red-Team Next' and AGENTS.md:137 still cites stale pre-R1 Ring 1B counts (115/115, 98 real SHA-256 + 17 WAF-403, 0 / 1,306 cells vs live 116/116, 100 real SHA-256 + 16 WAF-403, 0 / 1,312 cells).",
+        "proposed_fix": "Update ROADMAP.md:21 to 'Phase 4 Red-Team Active (R3/10 remediated)' and AGENTS.md:137 to live Ring 1B stats (116/116, 100 real SHA-256 + 16 WAF-403, 0 / 1,312 cells); keep ROADMAP.md:237 untouched as a dated 2026-12-26 historical record; sync post-merge canonical row counts from dist/views/summary.json across README.md:5, SPEC.md:3, ROADMAP.md:434, content/models/README.md:4, and content/macro/supply-chain-country-geography.md:5.",
+        "fixed": true,
+        "root_cause_fix": "Updated ROADMAP.md:21 to 'Phase 4 Red-Team Active (R3/10 remediated)', updated AGENTS.md:137 to live Ring 1B metrics (116/116 local .md, 100 real SHA-256 + 16 WAF-403, 0 / 1,312 cells), preserved ROADMAP.md:237 untouched as a dated 2026-12-26 record, and synchronized post-merge canonical row count 61,414 (prisma_logs: 93, R3/10 status) across README.md:5, SPEC.md:3, ROADMAP.md:434, content/models/README.md:4, and content/macro/supply-chain-country-geography.md:5. Verified 0 stale 61,412 hits and 0.4.0-phase4 parity across CITATION.cff and dist/croissant.json."
+      }
+    ],
+    "ci_passed": true,
+    "commit_sha": null,
+    "notes": "Phase 4 Red-Team R3 Tick 2 Fixer resolved all 4 defects (D1-D4) at root cause and added 4 permanent license/provenance regression tests in packages/cli/test/pipeline.test.ts. Re-verification: pre-record bun run format && bun run ci exit 0 (293 pass / 0 fail / 28,435 expect() calls, 91.76s, 61,414 validated rows, 49 JSON views, 47 Parquet); V02 41/41 zero-auth adapters 0 table diffs & 0 stagedFiles (1 skipped: artificial-analysis); V03 all 3 inventories 0 unfilled_gap (17,985 / 1,312 / 7,856); L1 1,560/1,560 digest license headers exact match (0 mismatches; all 8 Metaculus All-Rights-Reserved, LLaMA-1 2302.13971 CC-BY-4.0); V12 0 stale 61,412 hits & 0.4.0-phase4 parity. Post-record bun run ci executed immediately after runner:record-round."
   }
 ]

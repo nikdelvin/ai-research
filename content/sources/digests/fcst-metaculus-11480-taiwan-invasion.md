@@ -12,7 +12,7 @@
 | **Published** | `2022-05-06` |
 | **Captured** | `2026-12-27T04:00:00Z` |
 | **Canonical URL** | https://www.metaculus.com/questions/11480/chinese-invasion-of-taiwan/ |
-| **License SPDX** | `CC-BY-4.0` |
+| **License SPDX** | `All-Rights-Reserved` |
 | **Storage Mode** | `structured_digest_only` |
 | **Content SHA-256** | `1dd8614afe89e67ed54ee727399833b1a9b7197c3e1a1504f0544093044afa70` |
 | **Capture Verification** | Verified against cached raw artifact SHA-256. |

@@ -14,6 +14,8 @@ export interface CuratedArxivPaperSpec {
   readonly label: string
   /** Optional peer-reviewed venue DOI when OpenAlex merges the arXiv preprint into its journal/proceedings record. */
   readonly publishedDoi?: string
+  /** Optional verified SPDX license override when cached upstream arXiv abstract HTML declares a specific CC license. */
+  readonly licenseSpdx?: string
 }
 
 /**
@@ -59,7 +61,8 @@ export const CURATED_ARXIV_PAPERS: readonly CuratedArxivPaperSpec[] = [
     arxivId: '2302.13971',
     sourceId: 'src-arxiv-2302-13971',
     linkedModelIds: ['meta-ai/llama-1-65b'],
-    label: 'LLaMA-1'
+    label: 'LLaMA-1',
+    licenseSpdx: 'CC-BY-4.0'
   },
   {
     arxivId: '2303.08774',
@@ -601,7 +604,7 @@ export const createArxivAdapter = (options: ArxivAdapterOptions = {}): SyncAdapt
           captured_at: prev?.captured_at ?? hit.fetchedAt,
           canonical_url: hit.entry.absUrl,
           wayback_url: prev?.wayback_url ?? null,
-          license_spdx: 'arXiv-Non-Exclusive-Distribution',
+          license_spdx: spec.licenseSpdx ?? 'arXiv-Non-Exclusive-Distribution',
           storage_mode: 'structured_digest_only',
           content_sha256: prev?.content_sha256 ?? hit.sha256,
           local_path: existingDigestBySourceId.get(fullSourceId) ?? null,

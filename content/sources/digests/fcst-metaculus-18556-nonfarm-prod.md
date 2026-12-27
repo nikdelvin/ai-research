@@ -12,7 +12,7 @@
 | **Published** | `2023-10-27` |
 | **Captured** | `2026-12-27T04:00:00Z` |
 | **Canonical URL** | https://www.metaculus.com/questions/18556/us-productivity-growth-over-18/ |
-| **License SPDX** | `CC-BY-4.0` |
+| **License SPDX** | `All-Rights-Reserved` |
 | **Storage Mode** | `structured_digest_only` |
 | **Content SHA-256** | `b830c9f6f24fe1f0b475b45d5c48b27e851d0841421ed6333599f24633e9269c` |
 | **Capture Verification** | Verified against cached raw artifact SHA-256. |

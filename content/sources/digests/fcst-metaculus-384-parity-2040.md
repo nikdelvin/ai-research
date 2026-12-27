@@ -12,7 +12,7 @@
 | **Published** | `2016-12-01` |
 | **Captured** | `2026-12-27T04:00:00Z` |
 | **Canonical URL** | https://www.metaculus.com/questions/384/humanmachine-intelligence-parity-by-2040/ |
-| **License SPDX** | `CC-BY-4.0` |
+| **License SPDX** | `All-Rights-Reserved` |
 | **Storage Mode** | `structured_digest_only` |
 | **Content SHA-256** | `6ac52059e8c362673d3bf6b73741b3a75716e7c968edb7f67bbd0d1340662fd7` |
 | **Capture Verification** | Verified against cached raw artifact SHA-256. |

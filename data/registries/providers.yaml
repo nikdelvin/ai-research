@@ -149,7 +149,7 @@
   ring: "1A"
   auth_mode: none
   format: "JSON"
-  license_spdx: "Apache-2.0"
+  license_spdx: "MIT"
   endpoint_or_url: "https://huggingface.co/spaces/ServiceNow/browsergym-leaderboard"
   canonical_targets: ["evals"]
   refresh_cadence: monthly

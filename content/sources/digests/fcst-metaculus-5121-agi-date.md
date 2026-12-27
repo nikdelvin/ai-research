@@ -12,7 +12,7 @@
 | **Published** | `2020-08-23` |
 | **Captured** | `2026-12-27T04:00:00Z` |
 | **Canonical URL** | https://www.metaculus.com/questions/5121/date-of-artificial-general-intelligence/ |
-| **License SPDX** | `CC-BY-4.0` |
+| **License SPDX** | `All-Rights-Reserved` |
 | **Storage Mode** | `structured_digest_only` |
 | **Content SHA-256** | `f10732717a4eace8a848a917dca241bae80c99235a1e6f2ea820c69f61e5d4e5` |
 | **Capture Verification** | Verified against cached raw artifact SHA-256. |

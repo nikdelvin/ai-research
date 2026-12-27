@@ -18,7 +18,7 @@
 | **Phase 6** | Ring 3B — *Figures Behind*: Biographies, Documentary Psychobiography, Worldviews & Power/Schism Networks | `P6.01`–`P6.06` (6) | 0 / 6 | Pending |
 | **Phase 7** | Ring 3 Long-Durée History/Geopolitics/China Stack & Python/Quarto 8-Paper Monograph Suite (incl. Paper VIII Epilogue) | `P7.01`–`P7.22` (22) | 0 / 22 | Pending |
 | **Phase 8** | 10-Lens Interactive Observatory, Red-Team Revalidation & Public Release Gate | `P8.01`–`P8.14` (14) | 0 / 14 | Pending |
-| **Total** | **Full Concentric 8-Paper & 10-Lens Program** | **114 Atomic Steps** | **63 / 114** | **Phases 0–4 Complete · Phase 4 Red-Team Next** |
+| **Total** | **Full Concentric 8-Paper & 10-Lens Program** | **114 Atomic Steps** | **63 / 114** | **Phases 0–4 Complete · Phase 4 Red-Team Active (R3/10 remediated)** |
 
 ---
 
@@ -431,7 +431,7 @@ To start any step in a fresh session, copy the matching prompt from [STEP_PROMPT
   - **Depends On**: `P2.15`, `P3.10`, `P3.11`, `P3.12`, `P3.13`, `P4.11`, `P4.13`, `P4.14`, `P4.16`, `P4.21`, `P4.22`, `P4.23`, `P4.25`, `P4.26`, `P4.27`, `P4.28`, `P4.29`, `P4.30`, `P4.31`
   - **Target Files**: `data/audits/forecasts.jsonl`, `content/audits/preregistered-forecasts-v1.md`
   - **Objective & Gate**: Lock Git-SHA-anchored Brier-scored probabilistic forecasts across all 5 Macro-Regimes (A–E), computer-use reliability & indirect prompt-injection resilience, AI R&D/RSI proxies, supply-chain disruption & cyber/agentic insurability risk, **2027–2030 hyperscaler CapEx-revision/SPV-private-credit stress/equity-cycle drawdown vs. GPU-depreciation-breakeven outcomes**, and macroeconomic TFP alongside Metaculus and frontier-lab baselines (strictly academic research, non-investment-advice).
-  - **Phase 4 Zero-Gap Convergence (`W1`–`W4`, `2026-12-27`)**: `W1` (`d3d6569`) closed data/entity/stub gaps; `W2` (`2539a54`) built `phase4-cards.ts` achieving `1,828/1,828` (`100.0%`) local `.md` (`268` open-cards + `1,560` digests, `0` bare-root URLs, `395` OpenAlex-cited, `0`-diff offline replay); `W3` (`49df4c0`) completed registry/index dossiers (`structural-blockers-and-regimes.md`, `content/{macro,audits}/README.md`) and reconciled `P4.24` (`47`/`6`), `P4.28` (`4` incidents), `findings.jsonl`, `mechanisms.yaml`, and `SPEC.md`; `W4` locked `inventory:phase4` (`0 / 7,856` `unfilled_gap`, `11` domains, `1,316` entities), Validator Pass `4ag`, FAIR `0.4.0-phase4`, and repo-wide doc sync; Hostile Red-Team `R1–R2` remediated (`61,412` live canonical rows, `prisma_logs: 91`).
+  - **Phase 4 Zero-Gap Convergence (`W1`–`W4`, `2026-12-27`)**: `W1` (`d3d6569`) closed data/entity/stub gaps; `W2` (`2539a54`) built `phase4-cards.ts` achieving `1,828/1,828` (`100.0%`) local `.md` (`268` open-cards + `1,560` digests, `0` bare-root URLs, `395` OpenAlex-cited, `0`-diff offline replay); `W3` (`49df4c0`) completed registry/index dossiers (`structural-blockers-and-regimes.md`, `content/{macro,audits}/README.md`) and reconciled `P4.24` (`47`/`6`), `P4.28` (`4` incidents), `findings.jsonl`, `mechanisms.yaml`, and `SPEC.md`; `W4` locked `inventory:phase4` (`0 / 7,856` `unfilled_gap`, `11` domains, `1,316` entities), Validator Pass `4ag`, FAIR `0.4.0-phase4`, and repo-wide doc sync; Hostile Red-Team `R1–R3` remediated (`61,414` live canonical rows, `prisma_logs: 93`).
 
 ---
 
