@@ -31,7 +31,9 @@
     raised n=7 vs. +5.88% / +10.99% maintained n=3; exact 5d perm p=0.0083); P4.22 cliometrics places AI at 16 elapsed
     qtrs vs. 18-qtr completed median [10-26], #2 all-time CAPE 41.09 (2026-08, 98.92nd pctile; 2026-12 ECY 0.96%),
     38.28%-40.66% S&P 500 top-10 concentration, and 4.5 yr core silicon life (Y034 Info Equip 2.844% = -0.068 pp vs.
-    2000-Q4)
+    2000-Q4); P4.28 confirms reasoning-trace distillation compresses follower post-training cost (Alpaca <$600; s1 1,000
+    traces / 26 min; LIMO 817 traces; DeepSeek-R1-Distill-Qwen-32B 72.6% AIME24; Anthropic >16M exchanges / CISA
+    AA26-251A 6 PRC entities) while closed-frontier ECI re-widened from -5.56 (2025-Q3) to -16.17 (2026-Q4)
   linked_blocker_ids:
     - blk/capex-depreciation-patience
   favors_regime_ids:
@@ -80,6 +82,13 @@
     - src-ssga-spy-holdings-2026
     - src-perez-technological-revolutions-2002
     - src-sec-worldcom-lr17588-2002
+    - src-weight-stanford-alpaca-2023
+    - src-weight-arxiv-2501-12948-deepseek-r1
+    - src-weight-arxiv-2501-19393-s1
+    - src-weight-arxiv-2502-03387-limo
+    - src-weight-anthropic-distillation-2026
+    - src-weight-cisa-aa26-251a-distillation-2026
+    - src-weight-arxiv-2504-13146-antidistillation
 
 - id: mech-slopification-to-wave3-telemetry
   name: Wave 1 Exhaustion and AI-Slopification Forcing the Wave 3 Computer-Use and Teleop Pivot
@@ -419,7 +428,11 @@
     though open defense (DARPA AIxCC 4/7 CRSs, Mistral 5 Nano 95.2B/6.7B active) symmetrically empowers defenders. P4.27
     adds the open-weight serialization supply chain: 44.9% of popular Hugging Face models still expose legacy pickle
     artifacts (133 gadgets w/ 89% best-scanner bypass), partially countered by Safetensors, PickleBall (100% malicious
-    rejected / 79.8% benign loaded), and automated <2 GB Hub scanning.
+    rejected / 79.8% benign loaded), and automated <2 GB Hub scanning. P4.28 adds weight security & irreversible guard
+    stripping: RAND RR-A2849-1 (38 vectors, SL1-SL5), Anthropic ASL-3 (>100 controls, egress caps), LLaMA-1 PR#73 (3d
+    leak), HarmBench openness gap (L0 85.73% vs L1 59.47% / L2 61.88%), QLoRA <$200 (78.9%->0.5%), single-direction
+    abliteration (Qwen 72B 8.5%->78.0%, -0.7pp MMLU), TAR (31.3% vs 57.7% RMU WMDP Bio), and EU AI Act Art. 53(2) vs
+    Art. 55 (>10^25 FLOPs).
   linked_blocker_ids:
     - blk/adversarial-agentic-security
     - blk/liability-insurability-trust
@@ -452,6 +465,17 @@
     - src-agentic-pickle-hide-seek-2508-19774
     - src-agentic-hf-safetensors-docs-2026
     - src-agentic-hf-security-malware-2026
+    - src-weight-rand-rra2849-1-2024
+    - src-weight-anthropic-asl3-2025
+    - src-weight-meta-llama-pr73-2023
+    - src-weight-arxiv-2310-03693-qi-finetune
+    - src-weight-arxiv-2310-20624-lermen-lora
+    - src-weight-arxiv-2406-11717-arditi-refusal
+    - src-weight-arxiv-2408-00761-tar
+    - src-weight-arxiv-2406-04313-circuit-breakers
+    - src-weight-ntia-open-weights-2024
+    - src-weight-eu-ai-act-art53-2024
+    - src-weight-eu-ai-act-art55-2024
 
 - id: mech-founder-concentration-governance-drift
   name: Concentrated Founder Control and Boardroom Schisms Driving Capital and Safety Governance Drift

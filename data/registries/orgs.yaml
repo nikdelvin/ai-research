@@ -1904,3 +1904,48 @@
   founded_year: 2008
   official_urls:
     - "https://jfrog.com"
+
+- id: rand
+  name: "RAND Corporation"
+  org_type: eval_org
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1948
+  official_urls:
+    - "https://www.rand.org"
+
+- id: ntia
+  name: "National Telecommunications and Information Administration (NTIA)"
+  org_type: sovereign
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1978
+  official_urls:
+    - "https://www.ntia.gov"
+
+- id: princeton
+  name: "Princeton University"
+  org_type: academic
+  country_iso2: US
+  sec_cik: null
+  founded_year: null
+  official_urls:
+    - "https://www.princeton.edu"
+
+- id: imperial-college
+  name: "Imperial College London"
+  org_type: academic
+  country_iso2: GB
+  sec_cik: null
+  founded_year: 1907
+  official_urls:
+    - "https://www.imperial.ac.uk"
+
+- id: cais
+  name: "Center for AI Safety (CAIS)"
+  org_type: eval_org
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2022
+  official_urls:
+    - "https://www.safe.ai"

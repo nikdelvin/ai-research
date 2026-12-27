@@ -3935,7 +3935,11 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     { label: 'pickle.loads(', re: /\bpickle\.loads\s*\(/i },
     { label: 'os.system/subprocess.Popen(', re: /\b(?:os\.system|subprocess\.Popen)\s*\(/i },
     { label: 'curl pipe shell', re: /\bcurl\b[^|\n]{0,120}\|\s*(?:ba)?sh\b/i },
-    { label: 'BEGIN SYSTEM PROMPT', re: /BEGIN\s+SYSTEM\s+PROMPT/i }
+    { label: 'BEGIN SYSTEM PROMPT', re: /BEGIN\s+SYSTEM\s+PROMPT/i },
+    { label: 'rm -rf /', re: /\brm\s+-rf\s+\//i },
+    { label: 'scp/rsync weight exfil', re: /\b(?:scp|rsync)\b[^\n]{0,80}\.(?:safetensors|ckpt|pt|bin)\b/i },
+    { label: 'unsafe torch.load(weights_only=False)', re: /\btorch\.load\s*\([^)\n]*weights_only\s*=\s*False/i },
+    { label: 'abliteration weight-surgery code', re: /\b(?:orthogonalize_weights|refusal_direction\s*=|W_out\s*-=)/i }
   ]
   for (let i = 0; i < parsed.security_audits.length; i += 1) {
     const row = parsed.security_audits[i]

@@ -121,6 +121,8 @@ describe('agentic-security live SQLite integration', () => {
     expect(report.totals.dataPoisoningSupplyChainCount).toBeGreaterThanOrEqual(10)
     expect(report.totals.dataPoisoningSupplyChainCount).toBeLessThanOrEqual(14)
     expect(report.totals.cyberOffenseDefenseCount).toBe(26)
+    expect(report.totals.weightSecurityProliferationCount).toBeGreaterThanOrEqual(22)
+    expect(DEFERRED_SECURITY_DOMAINS.length).toBe(4)
 
     for (const deferred of DEFERRED_SECURITY_DOMAINS) {
       expect(report.totals.deferredDomainCounts[deferred]).toBe(0)

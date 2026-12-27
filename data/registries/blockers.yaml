@@ -416,7 +416,7 @@
   order: 13
   name: "Adversarial Agentic Security, Prompt Injection, Data Poisoning, and Cyber Asymmetry"
   ring: "1-2"
-  mechanism: "Unsolved indirect prompt injection ('Confused Deputy' hijacking when Wave 3 desktop/MCP agents touch private data, untrusted inputs, and external actions), pre-training/RAG data poisoning and sleeper backdoors, API distillation/abliteration stripping safety guards, and autonomous cyber offense outpacing legacy enterprise patching create a hard security barrier to unsupervised deployment. P4.26 (v_security_threat_audits / analyze:cyber, 26 cyber_offense_defense rows) establishes the Three-Clock Asymmetry: AI discovery/patching parity exists in code harnesses (BountyBench Codex CLI o3-high 90.0% Patch vs 47.5% Exploit; DARPA AIxCC Finals 86% found / 68% patched / 18 real 0-days at ~$152/task; CodeMender 72 OSS fixes), yet Clock 3 legacy deployment severely lags — CISA KEV 2026 surged +56.3% YoY to 383 (1,867 total, 19.60% ransomware, 19.23% edge vendors) with median due window collapsing to 3 days (8.11d mean vs 19.75d in 2025) vs Verizon DBIR 43d enterprise remediation (14.33x slower; 26% remediated; 31% initial access) and Mandiant -7d pre-patch TTE, while NVD (454,271 CVEs) shifted to 15-20% triage and open weights already reach 18.1%-18.4% on ExploitBench v1. P4.27 (analyze:agentic, +33 SHA-verified Pillar 2/6 rows: 20 agentic_prompt_injection + 13 data_poisoning_supply_chain) confirms: (1) Lethal Trifecta single-stream agents fail under untrusted content (AgentDojo 57.69% undefended, ASB 84.30%, WASP 17%-86% hijack vs 0%-16% E2E, EchoLeak CVE-2025-32711 CVSS 9.3, Anthropic 1% residual = 39.50% at n=50; p*(5%,50)=0.1025%), though CaMeL (77% utility w/ policy enforcement) and Tool Filter (6.84% ASR) mitigate it; (2) constant-count ~250-doc pretraining poisoning defeats >20x clean-data dilution across 600M-13B (100 docs below threshold; PoisonedRAG 5 docs=90%; Sleeper Agents persist through 3 methods); and (3) MCP CVEs (CVE-2025-6514 CVSS 9.6, CVE-2025-49596 CVSS 9.4), 44.9% legacy HF pickle share, and 133 bypass gadgets (89% best-scanner bypass) contrast with Safetensors, PickleBall (100% malicious rejected / 79.8% benign loaded), and <2 GB Hub scanning."
+  mechanism: "Unsolved indirect prompt injection ('Confused Deputy' hijacking when Wave 3 desktop/MCP agents touch private data, untrusted inputs, and external actions), pre-training/RAG data poisoning and sleeper backdoors, API distillation/abliteration stripping safety guards, and autonomous cyber offense outpacing legacy enterprise patching create a hard security barrier to unsupervised deployment. P4.26 (v_security_threat_audits / analyze:cyber, 26 cyber_offense_defense rows) establishes the Three-Clock Asymmetry: AI discovery/patching parity exists in code harnesses (BountyBench Codex CLI o3-high 90.0% Patch vs 47.5% Exploit; DARPA AIxCC Finals 86% found / 68% patched / 18 real 0-days at ~$152/task; CodeMender 72 OSS fixes), yet Clock 3 legacy deployment severely lags — CISA KEV 2026 surged +56.3% YoY to 383 (1,867 total, 19.60% ransomware, 19.23% edge vendors) with median due window collapsing to 3 days (8.11d mean vs 19.75d in 2025) vs Verizon DBIR 43d enterprise remediation (14.33x slower; 26% remediated; 31% initial access) and Mandiant -7d pre-patch TTE, while NVD (454,271 CVEs) shifted to 15-20% triage and open weights already reach 18.1%-18.4% on ExploitBench v1. P4.27 (analyze:agentic, +33 SHA-verified Pillar 2/6 rows: 20 agentic_prompt_injection + 13 data_poisoning_supply_chain) confirms: (1) Lethal Trifecta single-stream agents fail under untrusted content (AgentDojo 57.69% undefended, ASB 84.30%, WASP 17%-86% hijack vs 0%-16% E2E, EchoLeak CVE-2025-32711 CVSS 9.3, Anthropic 1% residual = 39.50% at n=50; p*(5%,50)=0.1025%), though CaMeL (77% utility w/ policy enforcement) and Tool Filter (6.84% ASR) mitigate it; (2) constant-count ~250-doc pretraining poisoning defeats >20x clean-data dilution across 600M-13B (100 docs below threshold; PoisonedRAG 5 docs=90%; Sleeper Agents persist through 3 methods); and (3) MCP CVEs (CVE-2025-6514 CVSS 9.6, CVE-2025-49596 CVSS 9.4), 44.9% legacy HF pickle share, and 133 bypass gadgets (89% best-scanner bypass) contrast with Safetensors, PickleBall (100% malicious rejected / 79.8% benign loaded), and <2 GB Hub scanning. P4.28 (analyze:weights, +28 weight_security_proliferation rows; 25/28 SHA-verified, 3 honest null-SHA) audits Pillar 3: (1) RAND RR-A2849-1 (38 vectors, SL1-SL5), LLaMA-1 PR#73 torrent leak (3 days), and DOJ Linwei Ding 14-count conviction (TPU/cluster IP) vs Anthropic ASL-3 (>100 controls, egress limits, 2-party access) and 14.91h-88.89h checkpoint egress at 100 Mbps (still 1x 8 TB NVMe); (2) API extraction (<$20 ada/babbage, <$2,000 gpt-3.5-turbo-instruct), reasoning distillation (DeepSeek-R1-Distill-Qwen-32B 72.6% AIME24, s1 1,000 traces / 26 min, LIMO 817 traces), Anthropic >16M exchanges / ~24k accounts & CISA AA26-251A (6 PRC entities) vs Antidistillation Sampling & re-widened -16.17 ECI gap (2026-Q4); and (3) HarmBench L0 85.73% vs L1 59.47% / L2 61.88%, QLoRA <$200 (78.9%->0.5%), Qi 10 ex (<$0.20), Arditi 1-D ablation (Qwen 72B 8.5%->78.0%, -0.7pp MMLU) vs TAR (31.3% vs 57.7% RMU WMDP Bio), Circuit Breakers (9.8%/0.8% vs 76.7%), and NTIA / EU AI Act Art. 53(2) vs Art. 55 (>10^25 FLOPs)."
   affected_field_ids:
     - field/cybersecurity
     - field/computer-use-workflows
@@ -461,6 +461,28 @@
     - src-agentic-pickleball-2508-15987
     - src-agentic-pickle-hide-seek-2508-19774
     - src-agentic-hf-security-malware-2026
+    - src-weight-rand-rra2849-1-2024
+    - src-weight-anthropic-asl3-2025
+    - src-weight-deepmind-fsf-update-2025
+    - src-weight-doj-linwei-ding-2026
+    - src-weight-meta-llama-pr73-2023
+    - src-weight-arxiv-2403-06634-carlini-stealing
+    - src-weight-arxiv-2501-12948-deepseek-r1
+    - src-weight-arxiv-2501-19393-s1
+    - src-weight-arxiv-2502-03387-limo
+    - src-weight-arxiv-2504-13146-antidistillation
+    - src-weight-anthropic-distillation-2026
+    - src-weight-cisa-aa26-251a-distillation-2026
+    - src-weight-arxiv-2310-03693-qi-finetune
+    - src-weight-arxiv-2310-20624-lermen-lora
+    - src-weight-arxiv-2406-11717-arditi-refusal
+    - src-weight-arxiv-2408-00761-tar
+    - src-weight-arxiv-2406-04313-circuit-breakers
+    - src-weight-arxiv-2403-03218-wmdp
+    - src-weight-arxiv-2406-13356-relearning
+    - src-weight-ntia-open-weights-2024
+    - src-weight-eu-ai-act-art53-2024
+    - src-weight-eu-ai-act-art55-2024
   tracking_indicators:
     - "Indirect prompt-injection attack success rate (ASR) on Wave 3 / MCP enterprise agent benchmarks"
     - "Autonomous zero-day exploit discovery vs. enterprise mean-time-to-patch ratio (Cybench / DARPA AIxCC)"

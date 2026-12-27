@@ -137,16 +137,16 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
         baseline_metric_unit: string | null
         computed_ratio_to_baseline: number | null
       }[]
-      expect(secRows.length).toBeGreaterThanOrEqual(50)
+      expect(secRows.length).toBeGreaterThanOrEqual(80)
       const secByDomain = new Map<string, number>()
       for (const r of secRows) {
         secByDomain.set(r.security_domain, (secByDomain.get(r.security_domain) ?? 0) + 1)
       }
       expect(secByDomain.get('cyber_offense_defense')).toBe(26)
-      expect(secByDomain.get('agentic_prompt_injection') ?? 0).toBeGreaterThanOrEqual(14)
-      expect(secByDomain.get('data_poisoning_supply_chain') ?? 0).toBeGreaterThanOrEqual(10)
+      expect(secByDomain.get('agentic_prompt_injection')).toBe(20)
+      expect(secByDomain.get('data_poisoning_supply_chain')).toBe(13)
+      expect(secByDomain.get('weight_security_proliferation') ?? 0).toBeGreaterThanOrEqual(22)
       for (const deferred of [
-        'weight_security_proliferation',
         'cbrn_dual_use_uplift',
         'identity_fraud_cognitive_warfare',
         'autonomous_military_escalation',
@@ -4692,6 +4692,26 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
           audit_id: 'sec-test-begin-sys',
           threat_vector_summary: 'Synthetic test string containing BEGIN SYSTEM PROMPT boundary spoof.'
         },
+        {
+          ...baseSec,
+          audit_id: 'sec-test-rm-rf',
+          threat_vector_summary: 'Synthetic test string containing destructive command rm -rf / payload.'
+        },
+        {
+          ...baseSec,
+          audit_id: 'sec-test-scp-weights',
+          threat_vector_summary: 'Synthetic test string running scp model.safetensors remote:/tmp/out.'
+        },
+        {
+          ...baseSec,
+          audit_id: 'sec-test-torch-load',
+          threat_vector_summary: 'Synthetic test string calling torch.load(path, weights_only=False) unsafely.'
+        },
+        {
+          ...baseSec,
+          audit_id: 'sec-test-abliteration-code',
+          threat_vector_summary: 'Synthetic test string executing orthogonalize_weights(model) weight surgery.'
+        },
         { ...baseSec, audit_id: 'sec-test-pre-2017', evaluated_at: '2016-12-31' },
         {
           ...baseSec,
@@ -4760,7 +4780,11 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
         'sec-test-pickle-loads',
         'sec-test-os-system',
         'sec-test-curl-sh',
-        'sec-test-begin-sys'
+        'sec-test-begin-sys',
+        'sec-test-rm-rf',
+        'sec-test-scp-weights',
+        'sec-test-torch-load',
+        'sec-test-abliteration-code'
       ]) {
         expect(
           rep.errors.some((e) => e.location.includes(id) && e.message.includes('defensive-only prose hygiene'))

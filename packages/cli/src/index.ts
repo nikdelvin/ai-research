@@ -60,6 +60,7 @@ import { analyzeFields } from './ring1b-field-analysis.ts'
 import { buildRing1bCoverageInventory, writeRing1bInventoryArtifacts } from './ring1b-inventory.ts'
 import { analyzeSpofDag } from './spof-dag-analysis.ts'
 import { validateDataset } from './validator.ts'
+import { analyzeWeightsProliferation } from './weight-proliferation.ts'
 
 const rootDir = resolve(import.meta.dir, '../../..')
 const dbPath = join(rootDir, 'dist', 'ai-research.sqlite')
@@ -90,6 +91,7 @@ Usage:
   bun run audit-claims [--json]                                 Run Ring 4 P4.25 5-lab claim audit, Δ_hype, File-Drawer & TTC inflation suite
   bun run analyze:cyber [--json]                                Run Ring 4 P4.26 cyber offense-defense Three-Clock asymmetry & insurability suite
   bun run analyze:agentic [--json]                              Run Ring 4 P4.27 agentic prompt-injection, poisoning & supply-chain suite
+  bun run analyze:weights [--json]                              Run Ring 4 P4.28 weight security, distillation & proliferation suite
   bun run inventory:models [--json] [--write] [--html <path>]   Generate 5-state epistemic 1,199-model coverage inventory & gap audit
   bun run inventory:ring1b [--json] [--write] [--html <path>]   Generate 5-domain Ring 1B epistemic coverage inventory & HTML explorer
   bun run runner:status [--json]                                Show Autonomous Phase Runner (Phases 4-8) state & remaining steps
@@ -934,6 +936,76 @@ const main = async (): Promise<void> => {
       }))
     )
     console.log('--- Symmetric Hypothesis Tests (H1-H3) ---')
+    console.table(
+      report.hypothesisTests.map((h) => ({
+        hypothesis: h.hypothesisId,
+        verdict: h.verdict,
+        sup_audits: h.supportingAuditIds.length,
+        dis_audits: h.disconfirmingAuditIds.length
+      }))
+    )
+    return
+  }
+
+  if (command === 'analyze:weights') {
+    const jsonFlag = args.includes('--json')
+    const report = analyzeWeightsProliferation(dbPath)
+    if (jsonFlag) {
+      console.log(JSON.stringify(report, null, 2))
+      return
+    }
+    console.log('=== Ring 4 P4.28 Weight Security, Distillation & Open-Weight Proliferation Suite ===')
+    console.log(`POLICY: ${report.antiPoolingPolicy}`)
+    console.log(
+      `Audits: ${report.totals.totalWeightSecurityAudits} weight_security_proliferation (cyber=${report.totals.cyberOffenseDefenseCount}, agentic=${report.totals.agenticPromptInjectionCount}, poisoning=${report.totals.dataPoisoningSupplyChainCount}) | SHA-verified=${report.totals.shaVerifiedPrimarySources}, null-SHA=${report.totals.nullShaPrimarySources} | Confirmed incidents=${report.totals.realWorldIncidentsConfirmed}`
+    )
+    console.table(
+      report.byRoleUnitMaturity.map((r) => ({
+        role: r.asymmetryRole,
+        unit: r.empiricalMetricUnit,
+        maturity: r.defensiveCountermeasureMaturity,
+        n: r.rowCount,
+        incidents: r.realWorldIncidentCount,
+        sha_ok: r.shaVerifiedPrimaryCount,
+        sha_null: r.nullShaPrimaryCount
+      }))
+    )
+    console.log('--- Closed-Form Checkpoint Exfiltration Envelopes (decimal TB & min egress hours) ---')
+    console.table(
+      report.exfilEnvelopes.map((e) => {
+        const at = (gbps: number): string => {
+          const hit = e.egressTimes.find((t) => t.linkGbps === gbps)
+          return hit ? `${hit.transferHours.toFixed(3)}h` : 'n/a'
+        }
+        return {
+          params_b: e.paramsB,
+          precision: e.precisionLabel,
+          size_tb: e.checkpointSizeTb,
+          nvme_8tb: e.physicalNvmeDrives8Tb,
+          at_0_1g: at(0.1),
+          at_1g: at(1),
+          at_10g: at(10),
+          at_100g: at(100)
+        }
+      })
+    )
+    const sl = report.ring1aProliferation.shelfLife
+    console.log(
+      `--- Live Ring 1A Proliferation Shelf-Life (ECI ${sl.eciRange[0]}–${sl.eciRange[1]}, n=${sl.thresholdsEvaluated}) ---`
+    )
+    console.table([
+      { stage: 'Lag 1 (Open Any)', ...sl.lag1Any },
+      { stage: 'Lag 1 (OSI Permissive)', ...sl.lag1Permissive },
+      { stage: 'Lag 2 (Consumer <=36B)', ...sl.lag2Consumer24Gb },
+      { stage: 'Lag 2 (Prosumer <=125B)', ...sl.lag2Prosumer128Gb },
+      { stage: 'Total Closed -> <=36B', ...sl.totalClosedToConsumer24Gb },
+      { stage: 'Total Closed -> <=125B', ...sl.totalClosedToProsumer128Gb }
+    ])
+    console.log('--- Live HarmBench Refusal Baseline × Openness Level ---')
+    console.table(report.harmBenchOpennessSplit)
+    console.log('--- Model Catalog Openness & Local Hardware Envelopes (models ∪ models_tier2) ---')
+    console.table(report.modelOpennessEnvelopes)
+    console.log('--- Symmetric Hypothesis Tests (H1–H3) ---')
     console.table(
       report.hypothesisTests.map((h) => ({
         hypothesis: h.hypothesisId,
