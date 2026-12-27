@@ -1,0 +1,58 @@
+{
+  "round": 10,
+  "recorded_at": "2026-12-27T13:29:00.000Z",
+  "checks_run": [
+    "V01-ci-full",
+    "V02-offline-adapter-replay",
+    "V03-all-epistemic-inventories-zero-gap",
+    "V04-sqlite-integrity",
+    "V05-sql-views-and-fts5",
+    "V06-zero-orphan-source-md",
+    "V07-zero-broken-relative-links",
+    "V08-zero-encoding-and-control-chars",
+    "V09-sha-and-provenance-hygiene",
+    "V10-zero-unlinked-digests",
+    "V11-workspace-and-secret-hygiene",
+    "V12-fair-and-doc-version-sync",
+    "L4-adapter-schema-and-validator-edges",
+    "L5-adversarial-epistemic-and-statistical-stress"
+  ],
+  "lenses_run": [
+    "L4-adapter-schema-and-validator-edges",
+    "L5-adversarial-epistemic-and-statistical-stress"
+  ],
+  "defects_found_count": 3,
+  "defects": [
+    {
+      "id": "D1",
+      "severity": "HIGH",
+      "category": "data_integrity_epoch_thinking_elicitation_misclassification",
+      "file": "packages/pipeline/src/adapters/epoch-benchmarks.ts",
+      "detail": "inferEpochReasoningEffort() (epoch-benchmarks.ts:142-187) misses parenthesized (16K thinking) / (24K thinking) budgets, ModelMetaInfo (L403-415) drops model_metadata.csv display_name, and inferElicitationMode() (L189-212, Pass A L678, Pass B L760) ignores explicit thinking/reasoner/reasoning tokens (_thinking, -thinking, -reasoner, -reasoning, deep-think, (Thinking)/(thinking)). Simulation against live SQLite confirmed 80 explicit Epoch thinking/reasoning evals misclassified as elicitation_mode='zero_shot', reasoning_effort=null: 2 budgeted Gemini 2.5 Flash rows (16K -> ttc_med/medium, 24K -> ttc_high/high) and 78 unbudgeted rows across 21 model_versions (incl. deepseek-reasoner DeepSeek-V3.2 Thinking at 87.82% AIME 2025 / 83.42% GPQA colliding with non-thinking deepseek-chat at 48.89% / 71.21%, +38.93pp / +12.21pp, excluding explicit reasoning_effort='none' proofbench row).",
+      "proposed_fix": "Preserve displayName on ModelMetaInfo (epoch-benchmarks.ts:403-415) and pass displayName: mvInfo?.displayName into inferElicitationMode() at Pass A (L678) and Pass B (L760); parse paren-k thinking budgets in inferEpochReasoningEffort(); return 'cot' in inferElicitationMode() for explicit thinking/reasoner/reasoning models when no effort/harness/shots matched and not no-thinking/unknown-thinking/_none/_unknown; replay & merge epoch-benchmarks --offline (0-diff on re-replay across 41/41 adapters); inspect analyze:ring1a and audit-claims; and lock unit + corpus regression tests in packages/pipeline/test/epoch-benchmarks.test.ts and packages/cli/test/pipeline.test.ts.",
+      "fixed": false,
+      "root_cause_fix": null
+    },
+    {
+      "id": "D2",
+      "severity": "HIGH",
+      "category": "legal_permissive_license_overclaims_fli_aiact_cru_curia_and_ci_blindspot",
+      "file": "data/observations/sources.jsonl",
+      "detail": "5 Phase 4 structured_digest_only sources overclaim CC-BY-4.0, masked by CI blind spots in packages/cli/test/pipeline.test.ts:5694,5812: (a) src-weight-eu-ai-act-art53-2024, src-weight-eu-ai-act-art55-2024, and src-idmil-eu-ai-act-art50-2024 (artificialintelligenceact.eu, Future of Life Institute nonprofit tracker, not EU government; zero CC grant in cached HTML, bypassed by artificialintelligenceact.eu inside isGovControl and independentCcByHostRe); (b) src-cru-ie-leu-2025236 (cruie-live-*.divio-media.com/documents/CRU2025236...pdf, contradicts sibling src-cru-ie-leu-news-2025 All-Rights-Reserved, zero CC grant in 171 KB extracted PDF text; cru.ie inside independentCcByHostRe); (c) src-ecj-illumina-grail-c611-22p-2024 (curia.europa.eu/.../cp240128en.pdf, CJEU Legal Notice outside Commission Decision 2011/833/EU, zero CC grant in cached PDF unlike verified eca.europa.eu CC-BY-4.0 PDF; curia.europa.eu inside independentCcByHostRe). Mirrored at ATTRIBUTION.md:97,98,182,210.",
+      "proposed_fix": "Reclassify the 3 artificialintelligenceact.eu rows and src-cru-ie-leu-2025236 from CC-BY-4.0 to All-Rights-Reserved and src-ecj-illumina-grail-c611-22p-2024 from CC-BY-4.0 to Public-Research-Attribution in data/observations/sources.jsonl; refresh all 5 digests via phase4-cards --offline; sync ATTRIBUTION.md:97,98,182,210; remove artificialintelligenceact.eu from isGovControl (L5694) and add it to proprietaryHosts (L5591); remove artificialintelligenceact.eu, curia.europa.eu, and cru.ie from independentCcByHostRe (L5812); and add an explicit non-CC-BY-4.0 regression test for curia.europa.eu and CRU hosts in packages/cli/test/pipeline.test.ts.",
+      "fixed": false,
+      "root_cause_fix": null
+    },
+    {
+      "id": "D3",
+      "severity": "MEDIUM",
+      "category": "fair_portability_runs_local_file_uris_and_phase_runner_guard_gaps",
+      "file": "runs/phase_4_redteam_r1/plan.md",
+      "detail": "11 hardcoded local workstation <local-file-uri>/... URIs remain committed in tracked runs/phase_4_redteam_r1/defects.json (2: L63-64), runs/phase_4_redteam_r1/grill.md (4: L27,28,30,32), and runs/phase_4_redteam_r1/plan.md (5: L15,36,37,41,43). packages/cli/test/pipeline.test.ts:5371-5405 omits runs/**/*.{md,json}, content/audits/decision-logs/*.json, and AGENTS.md. In packages/cli/src/phase-runner.ts, renderDecisionLogMarkdown() (L619) passes wrong label phase-${phase}-convergence.md instead of phase-${phase}-decisions.md, and inspectRunArtifacts() (L53-117) omits LOCAL_FILE_URI_RE checks on runs/<unit>/{grill.md,plan.md,defects.json}.",
+      "proposed_fix": "Scrub all 11 local workstation URIs in runs/phase_4_redteam_r1/{defects.json,grill.md,plan.md} to <local-file-uri>/... prose; fix phase-runner.ts:619 error label to phase-${phase}-decisions.md and add LOCAL_FILE_URI_RE checks inside inspectRunArtifacts() covering grill.md, plan.md, and optional defects.json; add unit tests in packages/cli/test/phase-runner.test.ts; and extend pipeline.test.ts:5371-5405 FAIR portability guard to AGENTS.md, content/audits/decision-logs/*.json, and runs/**/*.{md,json}.",
+      "fixed": false,
+      "root_cause_fix": null
+    }
+  ],
+  "notes": "Phase 4 Red-Team R10 Tick 1 audit executed all 12 mandatory vectors (V01-V12) plus 2 orthogonal rotating deep lenses (L4-adapter-schema-and-validator-edges, L5-adversarial-epistemic-and-statistical-stress; 14 checks total) read-only. bun run ci exited 0 (1m44s: 315 pass / 0 fail / 31,870 expect() calls across 61 files, 61,437 validated rows across 47/55 tables, 22,618 FTS5 rows, 49 JSON views, 55 JSON schemas, 47 Parquet = 3,985,073 B); V02 41/41 zero-auth adapters 0 diffs & 0 stagedFiles (22.2s); V03 all 3 inventories 0 unfilled_gap (17,985 / 1,312 / 7,856); V04 integrity ok / 0 FK errors; V05 48/48 views non-empty & 8/8 FTS5 probes (9-24 hits); 15/15 analytical CLIs clean (0 NaN/Infinity/undefined). Found 3 genuine defects (2 HIGH, 1 MEDIUM, 0 LOW); handed off to isolated Tick 2 Fixer with zero code/data/content edits (do NOT call runner:record-round in Tick 1)."
+}
