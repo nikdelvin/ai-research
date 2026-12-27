@@ -988,5 +988,128 @@
       "ROADMAP.md"
     ],
     "user_override_applied": false
+  },
+  {
+    "step_id": "P5.09",
+    "phase": 5,
+    "recorded_at": "2026-12-27",
+    "question_id": "P5.09-Q1",
+    "topic": "Additive ForecastDomainSchema extension (6 to 9 domains) and strict Phase 4 lock isolation",
+    "question": "How should P5.09 store Ring 2B robotics, workspace-replacement, and regional unemployment forecasts inside data/audits/forecasts.jsonl while preserving the 55-table manifest, all 56 P4.32 rows byte-for-byte, phase4-inventory (0 / 7,856), and phase4-cards (0-diff offline replay)?",
+    "options": [
+      "(Recommended) Keep DATASET_MANIFEST.length === 55 and leave all 56 existing P4.32 rows in data/audits/forecasts.jsonl byte-for-byte immutable. Extend ForecastDomainSchema additively in packages/schema/src/audits.ts with 3 dedicated Ring 2B domains (robotics_scaling_and_spof, embodied_autonomy_and_workspace, regional_unemployment_and_fiscal; 6 -> 9 total) and sync FORECAST_DOMAINS in packages/cli/src/forecast-scorer.ts. Export RING2B_FORECAST_DOMAINS in packages/pipeline/src/adapters/phase4-cards.ts, filtering Ring 2B forecast rows out of BOTH computePhase4SourceIds() and indexAllTableRefs(), AND apply the exact matching WHERE forecast_domain IS NULL OR forecast_domain NOT IN (...) filter to Domain J in packages/cli/src/phase4-inventory.ts (preserving 652 Phase 4 sources, 56 Domain J forecasts, Domain K regimeVerifiedSourceIds, 0 / 7,856 phase4-inventory.test.ts byte-exact disk MD parity, and 0-diff phase4-cards --offline --dry-run).",
+      "Reuse existing Phase 4 domains (spof_supply_and_insurability, macro_tfp_and_labor) for P5.09 rows and filter Phase 4 isolation via hardcoded forecast_id prefix lists.",
+      "Create a 56th manifest table robotics_forecasts.jsonl separate from data/audits/forecasts.jsonl, violating ROADMAP.md Target Files and the locked 55-table manifest."
+    ],
+    "recommended_option": "(Recommended) Keep DATASET_MANIFEST.length === 55 and leave all 56 existing P4.32 rows in data/audits/forecasts.jsonl byte-for-byte immutable. Extend ForecastDomainSchema additively in packages/schema/src/audits.ts with 3 dedicated Ring 2B domains (robotics_scaling_and_spof, embodied_autonomy_and_workspace, regional_unemployment_and_fiscal; 6 -> 9 total) and sync FORECAST_DOMAINS in packages/cli/src/forecast-scorer.ts. Export RING2B_FORECAST_DOMAINS in packages/pipeline/src/adapters/phase4-cards.ts, filtering Ring 2B forecast rows out of BOTH computePhase4SourceIds() and indexAllTableRefs(), AND apply the exact matching WHERE forecast_domain IS NULL OR forecast_domain NOT IN (...) filter to Domain J in packages/cli/src/phase4-inventory.ts (preserving 652 Phase 4 sources, 56 Domain J forecasts, Domain K regimeVerifiedSourceIds, 0 / 7,856 phase4-inventory.test.ts byte-exact disk MD parity, and 0-diff phase4-cards --offline --dry-run).",
+    "chosen_option": "(Recommended) Keep DATASET_MANIFEST.length === 55 and leave all 56 existing P4.32 rows in data/audits/forecasts.jsonl byte-for-byte immutable. Extend ForecastDomainSchema additively in packages/schema/src/audits.ts with 3 dedicated Ring 2B domains (robotics_scaling_and_spof, embodied_autonomy_and_workspace, regional_unemployment_and_fiscal; 6 -> 9 total) and sync FORECAST_DOMAINS in packages/cli/src/forecast-scorer.ts. Export RING2B_FORECAST_DOMAINS in packages/pipeline/src/adapters/phase4-cards.ts, filtering Ring 2B forecast rows out of BOTH computePhase4SourceIds() and indexAllTableRefs(), AND apply the exact matching WHERE forecast_domain IS NULL OR forecast_domain NOT IN (...) filter to Domain J in packages/cli/src/phase4-inventory.ts (preserving 652 Phase 4 sources, 56 Domain J forecasts, Domain K regimeVerifiedSourceIds, 0 / 7,856 phase4-inventory.test.ts byte-exact disk MD parity, and 0-diff phase4-cards --offline --dry-run).",
+    "rationale": "Mirrors the proven P5.03 (RING2B_SPOF_NODE_IDS), P5.04 (PHASE4_MACRO_LABOR_PROVIDERS), and P5.06 (RING2B_RCT_PILLAR) isolation pattern without brittle ID-prefix hacks or breaking the locked 55-table manifest or phase4-coverage-inventory.md byte-exact regression test.",
+    "reversibility": "moderate",
+    "affected_files": [
+      "packages/schema/src/audits.ts",
+      "packages/pipeline/src/adapters/phase4-cards.ts",
+      "packages/pipeline/test/phase4-cards.test.ts",
+      "packages/cli/src/phase4-inventory.ts",
+      "packages/cli/src/forecast-scorer.ts"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P5.09",
+    "phase": 5,
+    "recorded_at": "2026-12-27",
+    "question_id": "P5.09-Q2",
+    "topic": "Ring 2B forecast portfolio (28-34 append-only rows), cluster-embodied-optimus-2028 pairing, and balanced retrospective OEM calibration",
+    "question": "Which concrete 2027-2040+ forecasts, P4.32 pairings, external Metaculus/institutional baselines, and retrospective OEM calibration records should P5.09 append to data/audits/forecasts.jsonl so every ROADMAP.md requirement is covered with zero fabricated baselines or degenerate base rates?",
+    "options": [
+      "(Recommended) Append 28-34 Git-SHA-anchored rows (parent HEAD SHA prior to Tick 2 commit; zero circular self-hashing; strictly academic non-investment-advice) to data/audits/forecasts.jsonl (56 -> 84-90 rows, lines 1-56 byte-immutable): (A) 19 ai_research_preregistered unresolved forward forecasts (7 robotics_scaling_and_spof incl. cluster-embodied-optimus-2028 pairing 1:1 with fcst-lab-tesla-optimus-20k-week-2028, 6 embodied_autonomy_and_workspace, 6 regional_unemployment_and_fiscal); (B) 9-15 verbatim-verified external comparative baselines: 4-5 live-cached Metaculus SSR HTML baselines (#19879, #39129, #11179, #18664, optionally #37869/#43263), 3 balanced retrospective frontier_lab OEM forecasts (Tesla 2025 5k -> 0, AgiBot 2025 5k -> 1, Unitree 2025 4k -> 1 for 2/3 base rate) + 1-2 pending OEM baselines, and 2-3 economist_consensus baselines (IFR 806k 2029 + Goldman Sachs / Morgan Stanley humanoid projections).",
+      "Register only 10-12 ai_research_preregistered robotics forecasts with zero Metaculus baselines, zero retrospective OEM calibration, and no pairing with P4.32's fcst-lab-tesla-optimus-20k-week-2028.",
+      "Include only falsified Tesla Optimus claims in retrospective robotics calibration (base rate 0.0, undefined BSS) and estimate Metaculus crowd percentages from memory without live SSR caching."
+    ],
+    "recommended_option": "(Recommended) Append 28-34 Git-SHA-anchored rows (parent HEAD SHA prior to Tick 2 commit; zero circular self-hashing; strictly academic non-investment-advice) to data/audits/forecasts.jsonl (56 -> 84-90 rows, lines 1-56 byte-immutable): (A) 19 ai_research_preregistered unresolved forward forecasts (7 robotics_scaling_and_spof incl. cluster-embodied-optimus-2028 pairing 1:1 with fcst-lab-tesla-optimus-20k-week-2028, 6 embodied_autonomy_and_workspace, 6 regional_unemployment_and_fiscal); (B) 9-15 verbatim-verified external comparative baselines: 4-5 live-cached Metaculus SSR HTML baselines (#19879, #39129, #11179, #18664, optionally #37869/#43263), 3 balanced retrospective frontier_lab OEM forecasts (Tesla 2025 5k -> 0, AgiBot 2025 5k -> 1, Unitree 2025 4k -> 1 for 2/3 base rate) + 1-2 pending OEM baselines, and 2-3 economist_consensus baselines (IFR 806k 2029 + Goldman Sachs / Morgan Stanley humanoid projections).",
+    "chosen_option": "(Recommended) Append 28-34 Git-SHA-anchored rows (parent HEAD SHA prior to Tick 2 commit; zero circular self-hashing; strictly academic non-investment-advice) to data/audits/forecasts.jsonl (56 -> 84-90 rows, lines 1-56 byte-immutable): (A) 19 ai_research_preregistered unresolved forward forecasts (7 robotics_scaling_and_spof incl. cluster-embodied-optimus-2028 pairing 1:1 with fcst-lab-tesla-optimus-20k-week-2028, 6 embodied_autonomy_and_workspace, 6 regional_unemployment_and_fiscal); (B) 9-15 verbatim-verified external comparative baselines: 4-5 live-cached Metaculus SSR HTML baselines (#19879, #39129, #11179, #18664, optionally #37869/#43263), 3 balanced retrospective frontier_lab OEM forecasts (Tesla 2025 5k -> 0, AgiBot 2025 5k -> 1, Unitree 2025 4k -> 1 for 2/3 base rate) + 1-2 pending OEM baselines, and 2-3 economist_consensus baselines (IFR 806k 2029 + Goldman Sachs / Morgan Stanley humanoid projections).",
+    "rationale": "Covers every ROADMAP.md P5.09 pillar, pairs directly with P4.32's orphaned cluster-embodied-optimus-2028 baseline, avoids zero-base-rate BSS degeneracy by including AgiBot/Unitree positive controls, and keeps external baselines strictly verbatim-verified.",
+    "reversibility": "easy",
+    "affected_files": [
+      "data/audits/forecasts.jsonl",
+      "data/observations/sources.jsonl",
+      "data/audits/prisma-logs.jsonl"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P5.09",
+    "phase": 5,
+    "recorded_at": "2026-12-27",
+    "question_id": "P5.09-Q3",
+    "topic": "Extending score-forecasts with roboticsSlice, SQLite View #57 v_robotics_forecast_scorecard, and deduplicating index.ts",
+    "question": "How should P5.09 expose Ring 2B robotics forecast scoring and Lens 8 SQLite backing without splitting scoring logic into a second disconnected CLI or leaving the 5x duplicated score-forecasts handler inside packages/cli/src/index.ts?",
+    "options": [
+      "(Recommended) Keep View #48 v_forecast_scorecard returning all rows (84-90) and append read-only SQLite View #57 v_robotics_forecast_scorecard (56 -> 57 SQL / 57 -> 58 JSON; pipeline.test.ts:140 57 -> 58) selecting the 3 Ring 2B domains OR question_cluster_id = 'cluster-embodied-optimus-2028'. Extend forecast-scorer.ts additively (FORECAST_DOMAINS 6 -> 9, adding roboticsSlice w/ isolated OEM calibration, [0.70, 0.80, 0.90] sensitivity sweep, paired cluster divergence, live Ring 2B SQLite anchors, zero pooled grand mean, assertFiniteJson). Deduplicate the 5x duplicate score-forecasts blocks in packages/cli/src/index.ts into 1 canonical handler printing /9 + roboticsSlice summary, and update forecast-scorer.test.ts cleanly.",
+      "Build a separate CLI script score-robotics-forecasts disconnected from score-forecasts and leave the 5x duplicate handlers in packages/cli/src/index.ts untouched.",
+      "Leave forecast-scorer.ts hardcoded to 6 domains and weaken forecast-scorer.test.ts by deleting upper/domain assertions."
+    ],
+    "recommended_option": "(Recommended) Keep View #48 v_forecast_scorecard returning all rows (84-90) and append read-only SQLite View #57 v_robotics_forecast_scorecard (56 -> 57 SQL / 57 -> 58 JSON; pipeline.test.ts:140 57 -> 58) selecting the 3 Ring 2B domains OR question_cluster_id = 'cluster-embodied-optimus-2028'. Extend forecast-scorer.ts additively (FORECAST_DOMAINS 6 -> 9, adding roboticsSlice w/ isolated OEM calibration, [0.70, 0.80, 0.90] sensitivity sweep, paired cluster divergence, live Ring 2B SQLite anchors, zero pooled grand mean, assertFiniteJson). Deduplicate the 5x duplicate score-forecasts blocks in packages/cli/src/index.ts into 1 canonical handler printing /9 + roboticsSlice summary, and update forecast-scorer.test.ts cleanly.",
+    "chosen_option": "(Recommended) Keep View #48 v_forecast_scorecard returning all rows (84-90) and append read-only SQLite View #57 v_robotics_forecast_scorecard (56 -> 57 SQL / 57 -> 58 JSON; pipeline.test.ts:140 57 -> 58) selecting the 3 Ring 2B domains OR question_cluster_id = 'cluster-embodied-optimus-2028'. Extend forecast-scorer.ts additively (FORECAST_DOMAINS 6 -> 9, adding roboticsSlice w/ isolated OEM calibration, [0.70, 0.80, 0.90] sensitivity sweep, paired cluster divergence, live Ring 2B SQLite anchors, zero pooled grand mean, assertFiniteJson). Deduplicate the 5x duplicate score-forecasts blocks in packages/cli/src/index.ts into 1 canonical handler printing /9 + roboticsSlice summary, and update forecast-scorer.test.ts cleanly.",
+    "rationale": "Keeps one canonical proper-scoring engine for both Phase 4 and Phase 5, exposes a clean Lens 8 SQLite view joining fcst-lab-tesla-optimus-20k-week-2028 without mutating P4.32 rows, and removes 4 dead duplicated score-forecasts branches caught during read-only inspection.",
+    "reversibility": "moderate",
+    "affected_files": [
+      "packages/cli/src/db-builder.ts",
+      "packages/cli/src/forecast-scorer.ts",
+      "packages/cli/test/forecast-scorer.test.ts",
+      "packages/cli/src/index.ts",
+      "packages/cli/test/pipeline.test.ts"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P5.09",
+    "phase": 5,
+    "recorded_at": "2026-12-27",
+    "question_id": "P5.09-Q4",
+    "topic": "Validator Pass 4ao (Ring 2B forecast invariants) while keeping Pass 4af intact",
+    "question": "Which additional mechanical CI invariants should guard Ring 2B forecasts beyond Pass 4af's 7 universal proper-scoring/simplex/non-advice rules?",
+    "options": [
+      "(Recommended) Keep Validator Pass 4af (7 universal invariants) 100% intact across all rows, and append Validator Pass 4ao (gated on ring2bForecasts.length > 0) enforcing 4 Ring 2B mechanical invariants plus negative tests in pipeline.test.ts: (1) >= 5 ai_research_preregistered rows in each of the 3 Ring 2B domains; (2) unique non-null question_cluster_id on every Ring 2B ai_research_preregistered row and cluster-embodied-optimus-2028 anchor present; (3) >= 1 resolved outcome_resolved=0 AND >= 1 resolved outcome_resolved=1 within Ring 2B forecasts plus zero duplicate canonical_url collisions on src-p509-* sources; (4) linked_blocker_ids.length >= 1 and linked_regime_ids.length >= 1 on every Ring 2B ai_research_preregistered row.",
+      "Rely solely on Pass 4af without any Ring 2B coverage, cluster-uniqueness, balanced retrospective calibration, or src-p509-* URL-collision checks.",
+      "Modify Pass 4af to disable macro-regime simplex checks or weaken anti-hindsight rules for robotics forecasts."
+    ],
+    "recommended_option": "(Recommended) Keep Validator Pass 4af (7 universal invariants) 100% intact across all rows, and append Validator Pass 4ao (gated on ring2bForecasts.length > 0) enforcing 4 Ring 2B mechanical invariants plus negative tests in pipeline.test.ts: (1) >= 5 ai_research_preregistered rows in each of the 3 Ring 2B domains; (2) unique non-null question_cluster_id on every Ring 2B ai_research_preregistered row and cluster-embodied-optimus-2028 anchor present; (3) >= 1 resolved outcome_resolved=0 AND >= 1 resolved outcome_resolved=1 within Ring 2B forecasts plus zero duplicate canonical_url collisions on src-p509-* sources; (4) linked_blocker_ids.length >= 1 and linked_regime_ids.length >= 1 on every Ring 2B ai_research_preregistered row.",
+    "chosen_option": "(Recommended) Keep Validator Pass 4af (7 universal invariants) 100% intact across all rows, and append Validator Pass 4ao (gated on ring2bForecasts.length > 0) enforcing 4 Ring 2B mechanical invariants plus negative tests in pipeline.test.ts: (1) >= 5 ai_research_preregistered rows in each of the 3 Ring 2B domains; (2) unique non-null question_cluster_id on every Ring 2B ai_research_preregistered row and cluster-embodied-optimus-2028 anchor present; (3) >= 1 resolved outcome_resolved=0 AND >= 1 resolved outcome_resolved=1 within Ring 2B forecasts plus zero duplicate canonical_url collisions on src-p509-* sources; (4) linked_blocker_ids.length >= 1 and linked_regime_ids.length >= 1 on every Ring 2B ai_research_preregistered row.",
+    "rationale": "Prevents silent baseline-pairing drops (question_cluster_id uniqueness), guarantees cluster-embodied-optimus-2028 connects to a preregistered anchor, enforces non-degenerate retrospective calibration (0 and 1 outcomes), and blocks src-p509-* URL collisions without disturbing Pass 4af or minimal test fixtures.",
+    "reversibility": "moderate",
+    "affected_files": [
+      "packages/cli/src/validator.ts",
+      "packages/cli/test/pipeline.test.ts"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P5.09",
+    "phase": 5,
+    "recorded_at": "2026-12-27",
+    "question_id": "P5.09-Q5",
+    "topic": "src-p509-* provenance isolation, minimal orgs.yaml additions, 8-section monograph, and Paper VIII Finding #76",
+    "question": "How should P5.09 isolate new baseline sources from Phase 3/4 offline replays, update orgs.yaml, author the monograph, and close Phase 5 implementation (9/9) with Paper VIII Finding #76?",
+    "options": [
+      "(Recommended) Reuse already-canonical SHA-verified Ring 2B source_ids (src-p503-*, src-rob-*, src-p507-*, src-p508-*, src-onet-*, src-oews-*) and live-cache only 5-8 new metadata_only src-p509-* sources under .cache/raw/robotics-forecasts/2026-12-27/ (honest null SHA on WAF-403, zero bypass, zero bare-root URLs, dup_urls = 4 unchanged) + 1 PrismaScreeningLog (120 -> 121, paper_id: 'paper_6'). Append only newly cited missing orgs to data/registries/orgs.yaml (289+, preserving YAML comments). Author 8-section SQLite- and score-forecasts-anchored content/robotics/preregistered-robotics-forecasts.md, append Paper VIII Finding #76 (policy_or_macro_verdict, E5_STRUCTURAL_ESTIMATE, Ring 2B source_ids only — zero Phase 3/4 IDs), update ATTRIBUTION.md/AGENTS.md, and mark P5.09 [x] in ROADMAP.md (9/9 complete ahead of Checkpoint 1).",
+      "Duplicate existing P5.03/P5.08 primary source URLs under fresh src-p509-* IDs or cite Phase 3/4 source_ids inside Finding #76.",
+      "Skip Finding #76 and leave content/robotics/preregistered-robotics-forecasts.md as a short bullet list without paired Metaculus/OEM divergence or qualitative Brier sensitivity sweeps."
+    ],
+    "recommended_option": "(Recommended) Reuse already-canonical SHA-verified Ring 2B source_ids (src-p503-*, src-rob-*, src-p507-*, src-p508-*, src-onet-*, src-oews-*) and live-cache only 5-8 new metadata_only src-p509-* sources under .cache/raw/robotics-forecasts/2026-12-27/ (honest null SHA on WAF-403, zero bypass, zero bare-root URLs, dup_urls = 4 unchanged) + 1 PrismaScreeningLog (120 -> 121, paper_id: 'paper_6'). Append only newly cited missing orgs to data/registries/orgs.yaml (289+, preserving YAML comments). Author 8-section SQLite- and score-forecasts-anchored content/robotics/preregistered-robotics-forecasts.md, append Paper VIII Finding #76 (policy_or_macro_verdict, E5_STRUCTURAL_ESTIMATE, Ring 2B source_ids only — zero Phase 3/4 IDs), update ATTRIBUTION.md/AGENTS.md, and mark P5.09 [x] in ROADMAP.md (9/9 complete ahead of Checkpoint 1).",
+    "chosen_option": "(Recommended) Reuse already-canonical SHA-verified Ring 2B source_ids (src-p503-*, src-rob-*, src-p507-*, src-p508-*, src-onet-*, src-oews-*) and live-cache only 5-8 new metadata_only src-p509-* sources under .cache/raw/robotics-forecasts/2026-12-27/ (honest null SHA on WAF-403, zero bypass, zero bare-root URLs, dup_urls = 4 unchanged) + 1 PrismaScreeningLog (120 -> 121, paper_id: 'paper_6'). Append only newly cited missing orgs to data/registries/orgs.yaml (289+, preserving YAML comments). Author 8-section SQLite- and score-forecasts-anchored content/robotics/preregistered-robotics-forecasts.md, append Paper VIII Finding #76 (policy_or_macro_verdict, E5_STRUCTURAL_ESTIMATE, Ring 2B source_ids only — zero Phase 3/4 IDs), update ATTRIBUTION.md/AGENTS.md, and mark P5.09 [x] in ROADMAP.md (9/9 complete ahead of Checkpoint 1).",
+    "rationale": "Keeps dup_urls = 4 unchanged, protects both Phase 3 (0 / 1,312) and Phase 4 (0 / 7,856) certified boundaries with zero digest drift, and delivers a reproducible, Git-SHA-anchored Ring 2B forecast capstone ready for Phase 5 Checkpoint 1 and Convergence W1-W4.",
+    "reversibility": "easy",
+    "affected_files": [
+      "data/observations/sources.jsonl",
+      "data/audits/prisma-logs.jsonl",
+      "data/registries/orgs.yaml",
+      "content/robotics/preregistered-robotics-forecasts.md",
+      "data/synthesis/findings.jsonl",
+      "ATTRIBUTION.md",
+      "AGENTS.md",
+      "ROADMAP.md"
+    ],
+    "user_override_applied": false
   }
 ]
