@@ -1,0 +1,68 @@
+{
+  "round": 8,
+  "recorded_at": "2026-12-27T12:10:00.000Z",
+  "checks_run": [
+    "V01-ci-full",
+    "V02-offline-adapter-replay",
+    "V03-all-epistemic-inventories-zero-gap",
+    "V04-sqlite-integrity",
+    "V05-sql-views-and-fts5",
+    "V06-zero-orphan-source-md",
+    "V07-zero-broken-relative-links",
+    "V08-zero-encoding-and-control-chars",
+    "V09-sha-and-provenance-hygiene",
+    "V10-zero-unlinked-digests",
+    "V11-workspace-and-secret-hygiene",
+    "V12-fair-and-doc-version-sync",
+    "L4-adapter-schema-and-validator-edges",
+    "L5-adversarial-epistemic-and-statistical-stress"
+  ],
+  "lenses_run": [
+    "L4-adapter-schema-and-validator-edges",
+    "L5-adversarial-epistemic-and-statistical-stress"
+  ],
+  "defects_found_count": 4,
+  "defects": [
+    {
+      "id": "D1",
+      "severity": "HIGH",
+      "category": "provenance_phase3_4_synthetic_json_shas_and_inventory_masking",
+      "file": "packages/cli/src/phase4-inventory.ts",
+      "detail": "packages/pipeline/src/adapters/model-cards.ts:1318-1326 and packages/pipeline/src/adapters/model-enrichment.ts:350-360 fabricate synthetic sha256Hex(JSON.stringify({ canonical_url, source_kind, title, authors_or_org, published_at })) hashes (627 rows repo-wide, 0 cached raw bytes). Exactly 21 Phase 3/4 audited sources (19 Phase 4: 18 synthetic JSON hashes + orphaned arxiv.ts:309 anchor src-lab-blog-gpt-6-1-skydive-2026; plus 2 Ring 1B: src-lab-blog-apple-afm-on-device, src-model-card-bytedance-doubao-seed-2-0-pro) are masked as populated by phase4-inventory.ts:290-291 (phase2_model_card_sha:, skipped by phase4-inventory.test.ts:116) and ring1b-inventory.ts:115-123,201 (PHASE2_MODEL_CARD_PROVENANCE_IDS), inflating shaVerifiedSources in Ring 4 CLIs (analyze:cyber 26/26, analyze:alignment 30/30, analyze:rcts 45/45, score-forecasts 55/56, audit-claims 34/39). Phase 4 (19): src-lab-blog-anthropic-claude-fable-5, src-lab-blog-google-deepmind-alphaproteo, src-lab-blog-google-deepmind-gemini-2-5-pro-mar-2025, src-lab-blog-google-deepmind-gemini-3-1-pro, src-lab-blog-google-deepmind-gemini-3-pro, src-lab-blog-google-deepmind-gemini-4-carbon, src-lab-blog-gpt-6-1-skydive-2026, src-lab-blog-meta-ai-llama-4-behemoth-preview, src-lab-blog-openai-gpt-5-4-cyber, src-lab-blog-openai-gpt-5-6-cyber, src-lab-blog-xai-grok-3, src-lab-blog-xai-grok-4, src-lab-blog-xai-grok-4-5, src-paper-google-deepmind-alphafold-3, src-paper-google-deepmind-alphatensor, src-paper-google-deepmind-gnome-for-crystal-discovery, src-system-card-anthropic-claude-mythos-preview, src-system-card-openai-gpt-5, src-system-card-openai-gpt-5-2. Ring 1B (2): src-lab-blog-apple-afm-on-device, src-model-card-bytedance-doubao-seed-2-0-pro.",
+      "proposed_fix": "Replace synthetic sha256Hex(JSON.stringify({...})) in model-cards.ts:1318-1339 (existingById?.content_sha256 ?? null) and model-enrichment.ts:350-360 (prev?.content_sha256 ?? null); remove modelSourceIds/phase2_model_card_sha: fallback from phase4-inventory.ts:228-236,290-291 (and carve-out at phase4-inventory.test.ts:116) plus PHASE2_MODEL_CARD_PROVENANCE_IDS from ring1b-inventory.ts:115-123,201; clear synthetic content_sha256 on the 21 Phase 3/4 sources in data/observations/sources.jsonl and run a single clean zero-bypass capture (maxRetries: 0) via HttpCacheClient (phase4-cards x19, ring1b-cards x2), recording real HTTP-200 byte SHA-256 only on verified %PDF-/title-verified HTML payloads and honest null on WAF-403/JS-shim hosts; refresh digests offline; re-run affected Ring 4 CLIs and sync any updated counts; extend pipeline.test.ts:5972-6006 to ban JSON.stringify synthetic hashes across 100% of computePhase3SourceIds union computePhase4SourceIds; and assert 0 phase2_model_card_sha: displays in inventory tests.",
+      "fixed": false,
+      "root_cause_fix": null
+    },
+    {
+      "id": "D2",
+      "severity": "HIGH",
+      "category": "data_integrity_epoch_promax_cross_model_alias_collapse",
+      "file": "packages/pipeline/src/adapters/epoch-benchmarks.ts",
+      "detail": "epoch-benchmarks.ts:640-650 (Pass A) omits ctx.aliases.lookup('model', 'epoch-benchmarks', mv) (present in Pass B at L733-736), and data/registries/aliases.yaml lacks 4 epoch-benchmarks model_version overrides (gpt-5.6-sol_promax, gpt-5.6-sol_proxhigh, gpt-6-astra_promax, gpt-6.2-astra_promax). This collapses 11 Pro-tier evaluations (explicitly labeled 'GPT-5.6 Sol Pro', '(pro, max)', '(pro, xhigh)' in raw Epoch model_metadata.csv, lmca_external.csv, dtbench_external.csv, and forecastbench_external.csv) onto non-Pro base models (openai/gpt-5.6-sol, openai/gpt-6-astra, openai/gpt-6.2-astra), creating a duplicate bench/frontiermath tier-4-v2 reasoning_effort='max' collision on openai/gpt-5.6-sol (80.49% Pro vs 82.93% base) and leaving all 3 canonical -pro siblings (openai/gpt-5.6-sol-pro, openai/gpt-6-astra-pro, openai/gpt-6.2-astra-pro) at 0 evals.",
+      "proposed_fix": "Add mvOverrideHit = mv.length > 0 ? ctx.aliases.lookup('model', 'epoch-benchmarks', mv) : null before resolveOrAutoMintModel(...) in Pass A (epoch-benchmarks.ts:640-650); append the 4 aliases to data/registries/aliases.yaml (preserving YAML comments); surgically re-attribute all 11 rows in data/observations/evals.jsonl (7 -> openai/gpt-5.6-sol-pro, 3 -> openai/gpt-6-astra-pro, 1 -> openai/gpt-6.2-astra-pro); verify 0-diff offline replay, rebuild DB before regenerating inventory:models --write, check audit-claims/analyze:ring1a impact, and add permanent regression tests in packages/pipeline/test/epoch-benchmarks.test.ts and packages/cli/test/pipeline.test.ts blocking _promax/_proxhigh and -fast sibling collapses.",
+      "fixed": false,
+      "root_cause_fix": null
+    },
+    {
+      "id": "D3",
+      "severity": "MEDIUM",
+      "category": "legal_license_misclassifications_ca_ia_mcp_and_ci_guards",
+      "file": "data/observations/sources.jsonl",
+      "detail": "Four canonical sources carry inaccurate SPDX license tags: (a) src-internet-archive-solr-stats-2026 (https://archive.org/about/) is hardcoded CC0-1.0 in packages/pipeline/src/adapters/bibliographic-meta.ts:372 despite Internet Archive's general Terms of Use governing the site/API; (b) src-agentic-mcp-security-best-practices-2026 (modelcontextprotocol.io/specification/draft/basic/security_best_practices) is tagged MIT despite Model Context Protocol documentation being CC-BY-4.0 (and spec/code transitioning to Apache-2.0); (c) src-cbrn-ca-sb1047-veto-2024 and src-cbrn-ca-sb53-press-2025 (gov.ca.gov) are tagged CC0-1.0 instead of California Conditions of Use Public-Domain. Mirrored at ATTRIBUTION.md:65,171,192.",
+      "proposed_fix": "Update bibliographic-meta.ts:372 (CC0-1.0 -> 'Public-Catalog-Metadata') and replay/merge bibliographic-meta --offline; update sources.jsonl for src-agentic-mcp-security-best-practices-2026 (MIT -> CC-BY-4.0) and both gov.ca.gov rows (CC0-1.0 -> Public-Domain); refresh all 4 digest headers via ring1b-cards --offline (1) and phase4-cards --offline (3); sync ATTRIBUTION.md:65,171,192; and add permanent CI checks in packages/cli/test/pipeline.test.ts rejecting CC0-1.0 on non-item archive.org/about/ and U.S. state/local .gov portals (gov.ca.gov, capitol.texas.gov, pwcva.gov, atlantaga.gov, loudoun.gov, jlarc.virginia.gov) and asserting modelcontextprotocol.io docs use CC-BY-4.0.",
+      "fixed": false,
+      "root_cause_fix": null
+    },
+    {
+      "id": "D4",
+      "severity": "MEDIUM",
+      "category": "validator_pass_4g_missing_negative_test_and_spec_table_count_drift",
+      "file": "packages/cli/test/pipeline.test.ts",
+      "detail": "Validator Pass 4g (packages/cli/src/validator.ts:770-801, compute monotonic FLOP bounds low <= mid <= high) is the sole Pass 4* out of 35 passes with 0 dedicated negative unit tests anywhere in packages/cli/test/. Separately, SPEC.md:981 (§13.1 Dual-Runtime Boundary Contract) still states 54 registered tables instead of live 55 (while SPEC.md:1057 is a dated Phase 1 historical snapshot).",
+      "proposed_fix": "Add dedicated negative (low > mid, mid > high, low > high) and 1.001x tolerance control unit tests for Pass 4g in packages/cli/test/pipeline.test.ts (bringing Pass 4* coverage to 35/35 = 100%); update SPEC.md:981 from 54 to 55 registered tables (preserving historical SPEC.md:1057); rebuild bun run build:db strictly before regenerating all 3 committed inventory Markdown ledgers (--write); and sync exact post-merge dist/views/summary.json canonical row count & R8/10 remediated status across README.md:5, SPEC.md:3, ROADMAP.md:21,434, content/models/README.md:4, and content/macro/supply-chain-country-geography.md:5.",
+      "fixed": false,
+      "root_cause_fix": null
+    }
+  ],
+  "notes": "Phase 4 Red-Team R8 Tick 1 audit executed all 12 mandatory vectors (V01-V12) plus 2 orthogonal rotating deep lenses (L4-adapter-schema-and-validator-edges, L5-adversarial-epistemic-and-statistical-stress; 14 checks total) read-only. bun run ci exited 0 (307 pass / 0 fail / 30,279 expect() calls, 61,423 validated rows, 1m42s); V02 41/41 zero-auth adapters completed with 0 diffs & 0 stagedFiles; 0 unknown stripped Zod keys across 55 tables; 14/14 analytical CLIs returned finite JSON; 0 cross-table temporal violations; 0 sibling-alias suspects in composites/pricing_perf/aliases. Found 4 genuine defects (2 HIGH, 2 MEDIUM, 0 LOW); handed off to isolated Tick 2 Fixer with zero code/data/content edits."
+}
