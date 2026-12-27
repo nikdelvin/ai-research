@@ -63,6 +63,28 @@ export const PHASE4_MULTI_FILE_ADAPTER_SOURCE_IDS: ReadonlySet<string> = new Set
  */
 export const PHASE4_SKIP_LIVE_FETCH_IDS: ReadonlySet<string> = new Set(['src-tesla-optimus-20k-week-2026'])
 
+/**
+ * Ring 2B robotics chokepoints and Phase 4 frontier-lab claim issuers isolating Phase 4's
+ * certified 652-source universe and digest markdown artifacts from Phase 5 additions.
+ */
+export const RING2B_SPOF_NODE_IDS: ReadonlySet<string> = new Set([
+  'dexterous-tactile-hands',
+  'ndfeb-rare-earth-magnets',
+  'precision-robot-actuators'
+])
+
+export const PHASE4_FRONTIER_CLAIM_ORGS: ReadonlySet<string> = new Set([
+  'openai',
+  'anthropic',
+  'google-deepmind',
+  'meta-ai',
+  'xai'
+])
+
+const isPhase4ClaimRow = (row: CanonicalRow): boolean =>
+  (typeof row.issuer_org_id === 'string' && PHASE4_FRONTIER_CLAIM_ORGS.has(row.issuer_org_id)) ||
+  row.claim_id === 'claim-tesla-optimus-20k-week'
+
 const NON_RING1B_SOCIOLOGY_METRICS: ReadonlySet<string> = new Set([
   'entry_level_white_collar_hiring_share_pct',
   'tertiary_stem_grad_ratio',
@@ -230,6 +252,12 @@ export const computePhase4SourceIds = (rootDir: string): ReadonlySet<string> => 
   const ids = new Set<string>()
   for (const table of PHASE4_CORE_TABLES) {
     for (const row of loadCanonicalTable(rootDir, table)) {
+      if (table === 'supply_chokepoints' && typeof row.id === 'string' && RING2B_SPOF_NODE_IDS.has(row.id)) {
+        continue
+      }
+      if (table === 'claim_audits' && !isPhase4ClaimRow(row)) {
+        continue
+      }
       addStringOrArray(ids, row.source_id)
       addStringOrArray(ids, row.independent_source_id)
       addStringOrArray(ids, row.source_ids)
@@ -337,6 +365,15 @@ const indexAllTableRefs = (rootDir: string): ReadonlyMap<string, Record<Referenc
 
   for (const table of ALL_REFERENCING_TABLES) {
     for (const row of loadCanonicalTable(rootDir, table)) {
+      if (table === 'supply_chokepoints' && typeof row.id === 'string' && RING2B_SPOF_NODE_IDS.has(row.id)) {
+        continue
+      }
+      if (table === 'claim_audits' && !isPhase4ClaimRow(row)) {
+        continue
+      }
+      if (table === 'synthesis_findings' && typeof row.step_id === 'string' && /^P[5-8]\./.test(row.step_id)) {
+        continue
+      }
       for (const sid of extractRowSourceIds(row)) {
         ensureEntry(sid)[table].push(row)
       }

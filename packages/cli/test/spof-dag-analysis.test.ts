@@ -34,12 +34,8 @@ describe('P4.11 SPOF DAG & compound-shock modeling engine', () => {
 
       expect(report.viewParityVerified).toBe(true)
       expect(report.viewParityMismatches).toEqual([])
-      expect(report.auditedNodesCount).toBe(16)
-      expect(report.deferredRoboticsNodes).toEqual([
-        'dexterous-tactile-hands',
-        'ndfeb-rare-earth-magnets',
-        'precision-robot-actuators'
-      ])
+      expect(report.auditedNodesCount).toBe(19)
+      expect(report.deferredRoboticsNodes).toEqual([])
 
       expect(report.eventCounts).toEqual({
         copyrightLitigation: 46,

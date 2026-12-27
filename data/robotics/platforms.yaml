@@ -22,9 +22,12 @@
     - "General repetitive factory & future domestic tasks"
   source_ids:
     - "src-tesla-optimus-20k-week-2026"
+    - "src-p503-tesla-10k-fy2025"
+    - "src-vla-tesla-10q-q3-2026"
+    - "src-p503-tesla-def14a-2026"
     - "src-rob-cp-humanoid-2025"
     - "src-rob-ifr-wr2026-pres-pdf"
-  notes: "Targets 20,000 units/week (~1.04M/yr) at scaled Fremont/Gigafactory lines — ~1.7x the entire global industrial robotics industry's 2025 output (603,307 units, IFR). Counterpoint 2025 places Tesla at ~5% share (~800 implied out of ~16,000 global units). Dexterous 22-DoF hand assembly and tactile durability are primary gating bottlenecks."
+  notes: "P5.03 audited: targets 20,000 units/week (~1.04M/yr; 2026 DEF 14A Milestone #3 references '1 million bots delivered') — 1.72x IFR 2025 global industrial robot output (603,307) and 27.37x cumulative Q3 2026 humanoids (~38,000). FY2025 Form 10-K ($94.83B rev, $6.41B R&D, $8.53B CapEx, 1.66M vehicles) discloses zero Optimus deliveries or segment revenue; Counterpoint 2025 implies ~5% share (~800-1,000 pilot units). Requires 2,080-4,160 t/yr NdFeB, 29.1M-52.0M actuators/yr (8.04x-14.37x global industrial), and 45.76M hand DoFs/yr; 22-DoF hand durability remains the #1 bottleneck."
 
 - id: agibot-a2
   org_id: agibot
@@ -99,7 +102,10 @@
   source_ids:
     - "src-rob-ifr-service-2026"
     - "src-rob-ifr-wr2026-pres-pdf"
-  notes: "Transitioned from OpenAI partnership to proprietary in-house Helix VLA architecture targeting BotQ high-volume manufacturing lines."
+    - "src-p503-figure-botq-2025"
+    - "src-p503-figure-bmw-2025"
+    - "src-p503-figure-03-2025"
+  notes: "P5.03 audited: transitioned from OpenAI partnership to proprietary Helix VLA. BotQ (Mar 2025) targets 12,000/yr initial line and 100,000 robots (3,000,000 actuators) over 4 years; 11-month BMW Spartanburg Figure 02 pilot loaded 90,000+ parts across 1,250+ runtime hours (30,000+ X3 vehicles) prior to retiring F.02 for Figure 03 (Oct 2025 paperclip-sensitivity custom tactile hands)."
 
 - id: boston-dynamics-atlas-electric
   org_id: boston-dynamics
@@ -108,14 +114,14 @@
   status: internal_pilot
   payload_kg: 25
   dof_total: 36
-  hand_dof_per_hand: 12
+  hand_dof_per_hand: 13
   battery_runtime_hours: 4
   est_bom_usd: 75000
   target_asp_usd: 120000
   claimed_annual_production_units: 30000
   verified_annual_shipments_units: 100
   verified_shipments_period: "2025"
-  human_teleop_ratio_notes: "Autonomous automotive engine-cover sequencing pilots inside Hyundai factories with Toyota Research Institute (TRI) Large Behavior Model collaboration."
+  human_teleop_ratio_notes: "Autonomous automotive engine-cover sequencing pilots inside Hyundai Motor Group Metaplant America (HMGMA / RMAC) with Toyota Research Institute (TRI) Large Behavior Model collaboration."
   embodied_ai_stack: "Boston Dynamics Whole-Body Control + TRI Large Behavior Models"
   primary_use_cases:
     - "Heavy automotive parts sequencing"
@@ -123,7 +129,10 @@
   source_ids:
     - "src-rob-ifr-service-2026"
     - "src-rob-ifr-wr2026-pres-pdf"
-  notes: "Superhuman 360-degree joint articulation designed explicitly for industrial ergonomics rather than strict human kinematic mimicry."
+    - "src-p503-bd-atlas-electric"
+    - "src-p503-bd-atlas-evolution"
+    - "src-p503-bd-robot-hands"
+  notes: "P5.03 audited: superhuman 360-degree joint articulation paired with Oct 2026 directly actuated 13-DoF industrial hand built for sim-to-real RL and durability rather than fragile human mimicry; Dec 2026 blog confirms HMGMA RMAC pilot sequencing."
 
 - id: agility-digit
   org_id: agility-robotics
@@ -147,7 +156,10 @@
   source_ids:
     - "src-rob-ifr-service-2026"
     - "src-rob-ifr-wr2026-pres-pdf"
-  notes: "Illustrates the pragmatic engineering trade-off: sacrificing multi-finger hand dexterity for immediate paid commercial uptime on narrow repetitive tote-moving workflows."
+    - "src-p503-agility-robofab-2023"
+    - "src-p503-agility-gxo-expand"
+    - "src-p503-agility-aglt-nasdaq"
+  notes: "P5.03 audited: Salem, OR RoboFab (70,000 sq ft) carries 10,000/yr nameplate ceiling. GXO Flowery Branch RaaS deployment surpassed 100,000 totes moved (Oct 2026), and Agility listed on Nasdaq as AGLT (~$465M gross capital, Nov 2026) — illustrating pragmatic trade-off sacrificing multi-finger dexterity for immediate paid commercial uptime."
 
 - id: 1x-neo
   org_id: 1x-technologies
@@ -163,7 +175,7 @@
   claimed_annual_production_units: 10000
   verified_annual_shipments_units: 200
   verified_shipments_period: "2025"
-  human_teleop_ratio_notes: "Explicitly relies on hybrid autonomous-plus-human-teleoperator fallback in early residential home deployments to safely collect domestic Wave 3B physical data."
+  human_teleop_ratio_notes: "Product page explicitly discloses Expert Mode ('For complex tasks NEO doesn't know, an Expert from 1X can remotely supervise its actions at scheduled times to help it learn new abilities') alongside autonomous defaults for domestic Wave 3B data collection."
   embodied_ai_stack: "1X World Model + End-to-End Tendon-Driven Policy"
   primary_use_cases:
     - "Domestic household chores and home assistance"
@@ -171,7 +183,10 @@
   source_ids:
     - "src-rob-ifr-service-2026"
     - "src-rob-ifr-wr2026-pres-pdf"
-  notes: "Soft tendon-driven low-mass (~30kg) architecture prioritizes inherent human-contact safety over heavy industrial payload."
+    - "src-vla-1x-world-model"
+    - "src-vla-1x-neo-gamma"
+    - "src-p503-1x-neo-product"
+  notes: "P5.03 audited: soft tendon-driven low-mass (~30kg) architecture prioritizes inherent human-contact safety over heavy industrial payload and candidly documents Expert Mode human-in-the-loop supervision rather than claiming full zero-shot residential autonomy."
 
 - id: amazon-proteus-amr
   org_id: amazon

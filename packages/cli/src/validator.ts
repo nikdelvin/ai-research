@@ -4814,6 +4814,118 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     }
   }
 
+  // Pass 4aj: P5.03 19/19 SPOF completeness lock, robot_platforms physical/shipment bounds,
+  // duplicate (org_id, name) guard, and Ring 2B robotics_oem claim_audits completeness
+  for (let i = 0; i < parsed.supply_chokepoints.length; i += 1) {
+    const row = parsed.supply_chokepoints[i]
+    if (!row) continue
+    const cpId = String(row.id ?? i)
+    const loc = `${loaded.supply_chokepoints.filePath}#${cpId}`
+    const lastAuditedAt =
+      typeof row.last_audited_at === 'string' && row.last_audited_at.trim().length > 0 ? row.last_audited_at : null
+    if (lastAuditedAt === null) {
+      errors.push({
+        pass: 'policy',
+        table: 'supply_chokepoints',
+        location: loc,
+        message: 'Pass 4aj 19/19 SPOF completeness lock: every supply_chokepoints row requires non-null last_audited_at'
+      })
+    }
+  }
+
+  const seenPlatformTuples = new Map<string, string>()
+  for (let i = 0; i < parsed.robot_platforms.length; i += 1) {
+    const row = parsed.robot_platforms[i]
+    if (!row) continue
+    const pid = String(row.id ?? i)
+    const loc = `${loaded.robot_platforms.filePath}#${pid}`
+    const orgId = typeof row.org_id === 'string' ? row.org_id : ''
+    const name = typeof row.name === 'string' ? row.name.trim().toLowerCase() : ''
+    const tupleKey = `${orgId}|${name}`
+    const prevPid = seenPlatformTuples.get(tupleKey)
+    if (prevPid !== undefined) {
+      errors.push({
+        pass: 'policy',
+        table: 'robot_platforms',
+        location: loc,
+        message: `Pass 4aj duplicate robot_platforms (org_id, name) tuple "${tupleKey}" (already present on "${prevPid}")`
+      })
+    } else {
+      seenPlatformTuples.set(tupleKey, pid)
+    }
+
+    const dofTotal = typeof row.dof_total === 'number' ? row.dof_total : null
+    const handDof = typeof row.hand_dof_per_hand === 'number' ? row.hand_dof_per_hand : null
+    if (dofTotal !== null && handDof !== null && handDof > 0 && dofTotal < handDof) {
+      errors.push({
+        pass: 'policy',
+        table: 'robot_platforms',
+        location: loc,
+        message: `Pass 4aj physical DoF bound violation: dof_total (${dofTotal}) < hand_dof_per_hand (${handDof})`
+      })
+    }
+
+    const verifiedUnits =
+      typeof row.verified_annual_shipments_units === 'number' ? row.verified_annual_shipments_units : null
+    const verifiedPeriod =
+      typeof row.verified_shipments_period === 'string' && row.verified_shipments_period.trim().length > 0
+        ? row.verified_shipments_period
+        : null
+    if (verifiedUnits !== null && verifiedPeriod === null) {
+      errors.push({
+        pass: 'policy',
+        table: 'robot_platforms',
+        location: loc,
+        message:
+          'Pass 4aj shipment period guard: verified_annual_shipments_units !== null requires non-null verified_shipments_period'
+      })
+    }
+  }
+
+  const orgTypeById = new Map<string, string>()
+  for (const org of parsed.orgs) {
+    if (typeof org.id === 'string' && typeof org.org_type === 'string') {
+      orgTypeById.set(org.id, org.org_type)
+    }
+  }
+  for (let i = 0; i < parsed.claim_audits.length; i += 1) {
+    const row = parsed.claim_audits[i]
+    if (!row) continue
+    const claimId = String(row.claim_id ?? i)
+    if (claimId === 'claim-tesla-optimus-20k-week') continue
+    const issuerOrgId = typeof row.issuer_org_id === 'string' ? row.issuer_org_id : ''
+    if (orgTypeById.get(issuerOrgId) !== 'robotics_oem') continue
+    const loc = `${loaded.claim_audits.filePath}#${claimId}`
+    const publishedAt = typeof row.published_at === 'string' ? row.published_at : ''
+    const status = typeof row.verification_status === 'string' ? row.verification_status : ''
+    const caveats = Array.isArray(row.methodology_caveats) ? row.methodology_caveats : []
+    const auditDimension = typeof row.audit_dimension === 'string' ? row.audit_dimension : null
+    const metricUnit = typeof row.metric_unit === 'string' ? row.metric_unit : null
+    const evidenceTier = typeof row.evidence_tier === 'string' ? row.evidence_tier : null
+    const counterEvidence = typeof row.counter_evidence_summary === 'string' ? row.counter_evidence_summary : null
+    const indSourceId = typeof row.independent_source_id === 'string' ? row.independent_source_id : null
+    const resolutionAt = typeof row.resolution_evaluated_at === 'string' ? row.resolution_evaluated_at : null
+
+    const missing: string[] = []
+    if (auditDimension === null) missing.push('audit_dimension')
+    if (metricUnit === null) missing.push('metric_unit')
+    if (evidenceTier === null) missing.push('evidence_tier')
+    if (counterEvidence === null) missing.push('counter_evidence_summary')
+    if (caveats.length < 1) missing.push('methodology_caveats')
+    if (resolvedClaimStatuses.has(status)) {
+      if (indSourceId === null) missing.push('independent_source_id')
+      if (resolutionAt === null || resolutionAt < publishedAt) missing.push('resolution_evaluated_at >= published_at')
+    }
+    if (missing.length > 0) {
+      errors.push({
+        pass: 'policy',
+        table: 'claim_audits',
+        location: loc,
+        message: `Pass 4aj Ring 2B robotics claim completeness violation: missing/invalid ${missing.join(', ')}`
+      })
+    }
+  }
+
   const totalRows = Object.values(counts).reduce((acc, n) => acc + n, 0)
 
   return {

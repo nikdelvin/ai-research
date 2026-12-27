@@ -137,7 +137,12 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(existsSync(dbResult.dbPath)).toBe(true)
       expect(existsSync(dbResult.croissantPath)).toBe(true)
       expect(dbResult.ftsIndexedRows).toBeGreaterThanOrEqual(200)
-      expect(dbResult.viewsWritten.length).toBe(51)
+      expect(dbResult.viewsWritten.length).toBe(52)
+      expect(existsSync(join(tmpDist, 'views', 'v_robotics_oem_scaling_audit.json'))).toBe(true)
+      const oemAuditRows = JSON.parse(
+        readFileSync(join(tmpDist, 'views', 'v_robotics_oem_scaling_audit.json'), 'utf-8')
+      ) as { id: string; claimed_to_verified_ratio: number | null }[]
+      expect(oemAuditRows.length).toBe(10)
       expect(existsSync(join(tmpDist, 'views', 'v_robotics_deployments_panel.json'))).toBe(true)
       expect(existsSync(join(tmpDist, 'views', 'v_embodied_vla_landscape.json'))).toBe(true)
       const vlaRows = JSON.parse(readFileSync(join(tmpDist, 'views', 'v_embodied_vla_landscape.json'), 'utf-8')) as {
@@ -6854,6 +6859,104 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(
         rep.errors.some(
           (e) => e.location.includes('vla-p4ai-bad-date-int') && e.message.includes('intervention provenance')
+        )
+      ).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  })
+
+  test('validator Pass 4aj enforces 19/19 SPOF last_audited_at, platform DoF/period bounds, duplicate platform tuple, and Ring 2B robotics claim completeness', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-pass4aj-p503-'))
+    try {
+      cpSync(join(REPO_ROOT, 'data'), join(tmp, 'data'), { recursive: true })
+      appendFileSync(
+        join(tmp, 'data', 'geopolitics', 'supply-chokepoints.yaml'),
+        `
+- id: p4aj-unaudited-spof
+  name: "Unaudited SPOF Fixture"
+  category: robotics_actuators
+  country_iso2s: [JP]
+  dominant_geography: "Nagano, JP"
+  key_monopoly_companies: ["TestActuator"]
+  upstream_dependency_ids: []
+  top_country_concentration_pct: 60
+  lead_time_to_diversify_years: 4
+  kinetic_or_embargo_risk_level: high
+  natural_hazard_and_climate_risk: "Seismic."
+  engineering_defense_and_resilience: "Redundancy."
+  last_audited_at: null
+  notes: "Must trigger Pass 4aj 19/19 SPOF completeness lock."
+`
+      )
+      appendFileSync(
+        join(tmp, 'data', 'robotics', 'platforms.yaml'),
+        `
+- id: p4aj-dup-platform
+  org_id: tesla
+  name: "  tesla optimus (gen 2 / gen 3) "
+  form_factor: humanoid_bipedal
+  status: internal_pilot
+  dof_total: 10
+  hand_dof_per_hand: 22
+  verified_annual_shipments_units: 500
+  verified_shipments_period: null
+  human_teleop_ratio_notes: "Fixture."
+  embodied_ai_stack: "Fixture."
+  primary_use_cases: ["Test"]
+  source_ids: ["src-tesla-optimus-20k-week-2026"]
+  notes: "Must trigger duplicate tuple, DoF bound, and shipment period guards."
+`
+      )
+      const claimsPath = join(tmp, 'data', 'audits', 'claim-audits.jsonl')
+      const badClaim = {
+        claim_id: 'claim-p4aj-bad-robotics',
+        issuer_org_id: 'figure-ai',
+        issuer_role: 'Fixture OEM',
+        published_at: '2026-06-01',
+        claim_type: 'economic_impact',
+        claim_summary: 'Fixture incomplete robotics claim missing caveats and independent source.',
+        target_date: null,
+        self_reported_value: 1000,
+        independent_value: 100,
+        hype_delta: 900,
+        verification_status: 'partially_verified',
+        methodology_caveats: [],
+        source_id: 'src-rob-cp-humanoid-2025'
+      }
+      writeFileSync(
+        claimsPath,
+        `${readFileSync(claimsPath, 'utf-8').trimEnd()}\n${JSON.stringify(badClaim)}\n`,
+        'utf-8'
+      )
+
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(
+        rep.errors.some(
+          (e) => e.location.includes('p4aj-unaudited-spof') && e.message.includes('Pass 4aj 19/19 SPOF completeness')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) => e.location.includes('p4aj-dup-platform') && e.message.includes('Pass 4aj duplicate robot_platforms')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) => e.location.includes('p4aj-dup-platform') && e.message.includes('Pass 4aj physical DoF bound')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) => e.location.includes('p4aj-dup-platform') && e.message.includes('Pass 4aj shipment period guard')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.location.includes('claim-p4aj-bad-robotics') &&
+            e.message.includes('Pass 4aj Ring 2B robotics claim completeness')
         )
       ).toBe(true)
     } finally {

@@ -730,8 +730,15 @@ export const buildPhase4CoverageInventory = (
       })
     }
 
-    // Domain H: claim_audits (39)
-    const claimRows = db.query('SELECT * FROM claim_audits ORDER BY issuer_org_id, claim_id').all() as {
+    // Domain H: claim_audits (39 Phase 4 frontier-lab + legacy tesla anchor)
+    const claimRows = db
+      .query(
+        `SELECT * FROM claim_audits
+         WHERE issuer_org_id IN ('openai', 'anthropic', 'google-deepmind', 'meta-ai', 'xai')
+            OR claim_id = 'claim-tesla-optimus-20k-week'
+         ORDER BY issuer_org_id, claim_id`
+      )
+      .all() as {
       readonly claim_id: string
       readonly issuer_org_id: string
       readonly claim_summary: string

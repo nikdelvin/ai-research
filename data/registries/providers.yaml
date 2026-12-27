@@ -688,3 +688,15 @@
   canonical_targets: ["embodied_models", "sources"]
   refresh_cadence: on_release
   caveats: "Routes around pi.website (HTTP 429), gated HF repos (PhysicalIntelligence/*, thu-ml/RDT-1B, unitreerobotics/UnifoLM-VLA-0 returning HTTP 401), and retired 404 slugs (1x.tech/discover/redwood, developer.nvidia.com GR00T N1 blog) using verified HTTP 200 primary equivalents. Proprietary teleoperation hours and intervention rates remain honest null when undisclosed."
+
+- id: robotics-spof-audit-sources
+  name: "Humanoid OEM Scaling & Layer-6 Robotics SPOF Audit Sources (SEC EDGAR / IEA / Supplier IR / OEM Engineering)"
+  tier: A3
+  ring: "2B"
+  auth_mode: none
+  format: "SEC EDGAR HTML (10-K, 10-Q, DEF 14A) / IEA Report HTML / Supplier IR & OEM Engineering HTML"
+  license_spdx: "Mixed-Metadata-Only"
+  endpoint_or_url: "https://www.sec.gov/edgar/searchedgar/companysearch"
+  canonical_targets: ["claim_audits", "supply_chokepoints", "robot_platforms", "sources"]
+  refresh_cadence: quarterly
+  caveats: "Uses polite SEC EDGAR User-Agent (ai-research/0.5). Routes around lynasrareearths.com (HTTP 403 WAF; never bypassed), iea.org 2025 critical minerals (HTTP 500 -> 2026 HTTP 200), unitree.com/g1 (timeout -> canonical Counterpoint/Omdia/HF/GitHub sources), and retired 404 slugs (nabtesco.com/en/ir/, maxongroup.com, ubtrobot.com/en/news, legacy Agility GXO / BD Hyundai slugs). All entries use metadata_only with real cached SHA-256 hashes."

@@ -63,6 +63,7 @@ import { buildPhase4CoverageInventory, writePhase4InventoryArtifacts } from './p
 import { analyzeRing1a } from './ring1a-analysis.ts'
 import { analyzeFields } from './ring1b-field-analysis.ts'
 import { buildRing1bCoverageInventory, writeRing1bInventoryArtifacts } from './ring1b-inventory.ts'
+import { analyzeRoboticsScaling, formatRoboticsScalingSummary } from './robotics-audit.ts'
 import { analyzeSpofDag } from './spof-dag-analysis.ts'
 import { validateDataset } from './validator.ts'
 import { analyzeWeightsProliferation } from './weight-proliferation.ts'
@@ -100,6 +101,7 @@ Usage:
   bun run analyze:cbrn [--json]                                 Run Ring 4 P4.29 CBRN dual-use uplift vs. wet-lab reality suite
   bun run analyze:alignment [--json]                            Run Ring 4 P4.30 empirical alignment, RLVR reward hacking & AI control suite
   bun run analyze:identity-military [--json]                    Run Ring 4 P4.31 identity collapse, deepfake fraud & autonomous military suite
+  bun run analyze:robotics-scaling [--json]                     Run Ring 2B P5.03 humanoid OEM scaling, Optimus 20k/wk & 3-SPOF audit suite
   bun run score-forecasts [--json]                              Run Ring 4 P4.32 pre-registered forecast set v1, Brier/Murphy & simplex scorer
   bun run inventory:models [--json] [--write] [--html <path>]   Generate 5-state epistemic 1,199-model coverage inventory & gap audit
   bun run inventory:ring1b [--json] [--write] [--html <path>]   Generate 5-domain Ring 1B epistemic coverage inventory & HTML explorer
@@ -1558,6 +1560,28 @@ const main = async (): Promise<void> => {
         worst_pp: h.worstDropPp ?? 'n/a',
         worst_model: h.worstDropModelId ?? 'n/a',
         kind: h.interpretation
+      }))
+    )
+    return
+  }
+
+  if (command === 'analyze:robotics-scaling') {
+    const jsonFlag = args.includes('--json')
+    const report = analyzeRoboticsScaling(dbPath)
+    if (jsonFlag) {
+      console.log(JSON.stringify(report, null, 2))
+      return
+    }
+    console.log(formatRoboticsScalingSummary(report))
+    console.table(
+      report.platforms.map((p) => ({
+        id: p.id,
+        form: p.form_factor,
+        claimed_yr: p.claimed_annual_production_units,
+        verified_yr: p.verified_annual_shipments_units,
+        ratio_x: p.claimed_to_verified_ratio,
+        claims: p.claim_count,
+        vlas: p.embodied_model_count
       }))
     )
     return

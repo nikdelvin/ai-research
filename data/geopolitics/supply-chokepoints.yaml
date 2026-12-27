@@ -806,25 +806,48 @@
   category: rare_earth_magnets
   country_iso2s: [CN, JP]
   dominant_geography: "China (~90% global rare-earth magnet processing & heavy-REE separation; Japan ~8%)"
-  key_monopoly_companies: ["JL MAG Rare-Earth", "Zhong Ke San Huan", "Proterial (Hitachi Metals)", "Shin-Etsu Chemical"]
+  key_monopoly_companies: ["JL MAG Rare-Earth", "Zhong Ke San Huan", "Proterial (Hitachi Metals)", "Shin-Etsu Chemical", "MP Materials"]
   upstream_dependency_ids: [gallium-germanium]
   top_country_concentration_pct: 90
   lead_time_to_diversify_years: 7
+  lead_time_years_low: 5
+  lead_time_years_high: 12
   estimated_global_halt_months_if_failed: 24
+  halt_months_low: 12
+  halt_months_high: 36
   kinetic_or_embargo_risk_level: critical
   natural_hazard_risk_level: medium
   primary_hazard_types: [drought_water_stress, extreme_weather_flood]
-  natural_hazard_and_climate_risk: "Heavy rare-earth mining environmental/tailings regulation and Chinese export-license tightening (2025-2026 dual-use controls)."
-  engineering_defense_and_resilience: "MP Materials / Lynas non-Chinese separation buildout, heavy-REE-reduced grain-boundary diffusion magnets, and ferrite/wound-rotor fallback designs (heavier, lower torque density)."
+  natural_hazard_and_climate_risk: "Heavy rare-earth mining environmental/tailings regulation and Chinese export-license tightening (MOFCOM Apr 2025 7-HREE controls; Oct 2025 Ann. 61 0.1% mirror-FDPR de minimis threshold)."
+  engineering_defense_and_resilience: "MP Materials (Mountain Pass, CA / Independence Fort Worth & 10X Northlake, TX) and Lynas non-Chinese separation buildout, heavy-REE-reduced grain-boundary diffusion magnets, and ferrite/wound-rotor fallback designs (heavier, lower torque density)."
+  annual_capacity_ceiling: "USGS MCS 2026 (2025e): global rare-earth mine 390,000 t REO (China 270,000 t / 69.2%; US 51,000 t / 13.1%; US compounds/metals import reliance 67%), while China retains ~90%+ of global sintered NdFeB magnet refining/processing (IEA 2026 Critical Minerals Outlook; MOFCOM Ann. 61). Audited US reshoring benchmark — MP Materials (SEC FY2025 10-K, filed 2026-02-26; Q3 2026 10-Q, filed 2026-11-06): FY2025 revenue $224.44M (Q3 2026 $147.66M +176% YoY; 9M 2026 $346.79M; Magnetics ext. $56.23M 9M), 50,692 MTs REO & 2,599 MTs separated NdPr oxide (+101% YoY; ceased all China sales Jul 2025 under DoW PPA), Independence Fort Worth TX commenced NdFeB magnets Dec 2025 targeting 3,000 MTs/yr (barely 1x Optimus 1.04M/yr mid-envelope demand of 3,120 t/yr before EVs/wind/defense), plus 10X Northlake TX (spring 2026 groundbreaking, 2028 commissioning, 7,000 MTs/yr est., $140M DoW EBITDA floor)."
+  key_sites:
+    - "Baotou (Inner Mongolia) & Ganzhou (Jiangxi), CN (light/heavy-REE separation & sintered NdFeB hubs)"
+    - "Mountain Pass, CA, US (MP Materials mining/separation, 50,692 MTs REO / 2,599 MTs NdPr in FY2025)"
+    - "Fort Worth (Independence, Dec 2025 start -> 3,000 MTs/yr) & Northlake (10X, 2028 -> 7,000 MTs/yr), TX, US"
+    - "Japan sintered NdFeB specialty lines (Proterial / Shin-Etsu Chemical)"
+  sub_tier_dependencies:
+    - "Heavy rare-earth oxides (Dy/Tb) for high-coercivity servo magnets operating at elevated motor temperatures"
+    - "MOFCOM export-licensing clearances (Apr 2025 HREE controls & Ann. 61 0.1% de minimis rule)"
+    - "Electrowinning metal-reduction furnaces, strip-casting, jet-milling, and sintering press tooling"
+    - "Grain-boundary-diffusion IP and acid-leaching environmental tailings permits"
+  primary_source_ids:
+    - src-usgs-mcs2026-rare-earths
+    - src-cset-mofcom-2025-61
+    - src-p503-iea-critical-minerals-2026
+    - src-p503-mp-materials-10k-fy2025
+    - src-p503-mp-materials-10q-q3-2026
+  last_audited_at: "2026-12-27"
   primary_transport_mode: hybrid_air_sea
   maritime_corridors: [south_china_sea, east_china_sea_korea_strait, malacca_strait, trans_pacific]
   key_ports_and_airports:
     - "Ports of Tianjin, Qingdao & Shanghai (CN — Baotou/Ganzhou sintered NdFeB magnet exports)"
     - "Port of Yokohama (JP) & Port of Los Angeles / Long Beach (US)"
   reshoring_programs:
-    - "MP Materials (Mountain Pass, CA / TX magnetics) & Lynas (AU/MY/US) non-China separation"
-    - "EU Critical Raw Materials Act & Japan JOGMEC heavy-REE diversification (full audit P5.03)"
-  notes: "Each full-size humanoid robot requires ~2-4 kg of high-grade NdFeB permanent magnets across 28-40+ rotary/linear joint actuators; scaling to 1M+ humanoids/yr collides directly with EV traction-motor magnet supply and Chinese export controls. Geographic metadata added in P4.08; full robotics audit deferred to P5.03 (last_audited_at intentionally null)."
+    - "MP Materials Mountain Pass CA -> Independence TX (3,000 MTs/yr) + 10X Northlake TX (7,000 MTs/yr est., 2028; DoW $140M EBITDA floor)"
+    - "Lynas Rare Earths (AU/MY/US; lynasrareearths.com HTTP 403 WAF, unmirrored)"
+    - "EU Critical Raw Materials Act (2024: 40% processing / 25% recycling 2030 targets) & Japan JOGMEC diversification"
+  notes: "P5.03 audit complete (17/19 DAG nodes). Each full-size humanoid requires ~2-4 kg of high-grade NdFeB permanent magnets (2,080 / 3,120 / 4,160 metric tons/yr at 1.04M/yr Optimus target). Counter-evidence: MP Materials Independence TX + 10X Northlake TX combine for ~10,000 MTs/yr post-2028 US capacity, and grain-boundary-diffusion / heavy-REE-free R&D lowers Dy/Tb intensity over time."
 
 - id: precision-robot-actuators
   name: "Harmonic/Cycloidal Reducers, Planetary Roller Screws, and Frameless Torque Motors"
@@ -835,12 +858,34 @@
   upstream_dependency_ids: [ndfeb-rare-earth-magnets]
   top_country_concentration_pct: 65
   lead_time_to_diversify_years: 4
+  lead_time_years_low: 2
+  lead_time_years_high: 7
   estimated_global_halt_months_if_failed: 12
+  halt_months_low: 6
+  halt_months_high: 24
   kinetic_or_embargo_risk_level: high
   natural_hazard_risk_level: high
   primary_hazard_types: [seismic_tsunami, industrial_fire_grid]
-  natural_hazard_and_climate_risk: "Japanese precision-machining seismic risk (Nagano/Mie plants) and ultra-high-precision CNC grinding machine backlogs."
-  engineering_defense_and_resilience: "Rapid Chinese domestic planetary-roller-screw and harmonic-reducer scaling (bringing actuator BOM down 50-70% in 2024-2026) and vertically integrated OEM actuator lines."
+  natural_hazard_and_climate_risk: "Japanese precision-machining seismic risk (Nagano/Mie plants) and ultra-high-precision CNC thread-grinding machine backlogs."
+  engineering_defense_and_resilience: "Rapid Chinese domestic planetary-roller-screw and harmonic-reducer scaling (bringing actuator BOM down 50-70% in 2024-2026) and vertically integrated OEM actuator lines (Figure BotQ targets 3M actuators/4 yr)."
+  annual_capacity_ceiling: "IFR World Robotics 2026 baseline: 603,307 global industrial robot installations in 2025 (~3.62M implied 6-axis industrial joint actuators/yr). Scaling Tesla Optimus alone to 20k/wk (1.04M/yr) at [28, 40, 50] actuators/unit requires [29.12M, 41.60M, 52.00M] precision actuators/yr — 8.04x-14.37x the entire global industrial robot actuator industry. Incumbent Japanese strain-wave/cycloidal leaders (Harmonic Drive Systems IR, Nabtesco IR; static HTML shells JS-rendered, revenues not scraped from blank DOM) and Swiss/German planetary-roller-screw makers face acute CNC thread-grinding lead times, while Figure BotQ (2025-03-15) targets 3.0M internal actuators over 4 years (100k robots)."
+  key_sites:
+    - "Hotaka / Matsumoto, Nagano, JP (Harmonic Drive Systems strain-wave gear plants)"
+    - "Tsu, Mie, JP (Nabtesco precision cycloidal reduction-gear plants)"
+    - "Suzhou & Zhejiang, CN (Leaderdrive harmonic reducers, Sanhua actuator assemblies)"
+    - "Switzerland / Germany (Rollvis / Bosch Rexroth planetary roller screws; Maxon motors)"
+  sub_tier_dependencies:
+    - "Sintered NdFeB permanent magnets for high-torque-density frameless brushless motors"
+    - "Ultra-high-precision CNC internal/external thread-grinding machines for planetary roller screws"
+    - "Specialty high-fatigue bearing steels, cross-roller bearings, and optical/magnetic absolute encoders"
+    - "Thermal-management potting resins and zero-backlash flex-spline metallurgy"
+  primary_source_ids:
+    - src-p503-hds-ir-highlights
+    - src-p503-nabtesco-ir-finance
+    - src-rob-ifr-wr2026-global
+    - src-rob-ifr-wr2026-pres-pdf
+    - src-p503-figure-botq-2025
+  last_audited_at: "2026-12-27"
   primary_transport_mode: hybrid_air_sea
   maritime_corridors: [east_china_sea_korea_strait, south_china_sea, trans_pacific, north_sea_english_channel, suez_red_sea]
   key_ports_and_airports:
@@ -848,8 +893,8 @@
     - "Chubu Centrair (NGO) & Shanghai Pudong (PVG) air cargo (precision rush actuators)"
   reshoring_programs:
     - "China domestic actuator/planetary-roller-screw scaling (Suzhou/Zhejiang, Leaderdrive/Sanhua)"
-    - "US/EU vertically integrated OEM actuator lines (full audit P5.03)"
-  notes: "Joint actuators and reducers represent ~45-60% of a humanoid robot's Bill of Materials; backlash, wear life under continuous 2-shift load, and CNC thread-grinding throughput gate mass production. Geographic metadata added in P4.08; full robotics audit deferred to P5.03 (last_audited_at intentionally null)."
+    - "US/EU vertically integrated OEM actuator lines (Tesla Fremont/Austin, Figure BotQ 3M/4-yr target)"
+  notes: "P5.03 audit complete (18/19 DAG nodes). Joint actuators/reducers represent ~45-60% of humanoid BOM; 1.04M/yr humanoids demand 8.04x-14.37x global 2025 industrial robot actuator flow. Counter-evidence: Chinese domestic supply deflation (50-70% BOM reduction 2024-2026; Unitree G1 ~$16k ASP) proves high-volume cost curves exist for lighter-duty actuators. Upstream IR quirk: HDS & Nabtesco static HTML IR pages are JS-rendered shells (maxongroup.com 404); no unverified yen figures imputed."
 
 - id: dexterous-tactile-hands
   name: "Multi-DoF Dexterous Robotic Hands, Miniature Actuators, and Tactile Sensor Arrays"
@@ -860,17 +905,41 @@
   upstream_dependency_ids: [ndfeb-rare-earth-magnets, precision-robot-actuators]
   top_country_concentration_pct: 55
   lead_time_to_diversify_years: 4
+  lead_time_years_low: 2
+  lead_time_years_high: 7
   estimated_global_halt_months_if_failed: 12
+  halt_months_low: 6
+  halt_months_high: 18
   kinetic_or_embargo_risk_level: medium
   natural_hazard_risk_level: low
   primary_hazard_types: [industrial_fire_grid, heatwave_wet_bulb]
   natural_hazard_and_climate_risk: "Micro-actuator thermal fatigue, tendon/cable stretch, and elastomer tactile-skin delamination under factory oils/abrasion."
-  engineering_defense_and_resilience: "Modular field-replaceable hand cartridges, forearm-mounted actuator relocation (Optimus Gen 3), and hybrid vision-plus-force-torque control."
+  engineering_defense_and_resilience: "Modular field-replaceable hand cartridges, forearm-mounted actuator relocation (Optimus Gen 3), directly actuated fewer-DoF industrial hands (Boston Dynamics Atlas 13-DoF), and 2-DoF paddle commercial bypasses (Agility Digit >100k totes at GXO)."
+  annual_capacity_ceiling: "No industrial supplier today manufactures millions of multi-DoF tactile hands/yr. Audited force/torque sensor benchmark — Novanta Inc. (SEC FY2025 10-K, filed 2026-02-23; acquired ATI Industrial Automation in 2021 for $223.9M): FY2025 total revenue $980.60M (+3.3% YoY), Automation Enabling Technologies segment $500.84M (+2.1% YoY). Reference Shadow Dexterous Hand packs 20 tendon-driven motors + tactile fingertips at research scale. Scaling Tesla Optimus (22 DoFs/hand = 44 hand DoFs/unit) to 20k/wk (1.04M/yr) requires 45.76M miniature hand DoFs/yr — an order-of-magnitude leap beyond current precision end-of-arm production."
+  key_sites:
+    - "Fremont, CA & Austin, TX, US (Tesla Optimus 22-DoF hand R&D & pilot assembly)"
+    - "San Jose, CA, US (Figure AI BotQ Figure 03 paperclip-sensitivity custom tactile hands)"
+    - "Waltham, MA, US (Boston Dynamics 13-DoF directly actuated Atlas hand)"
+    - "Apex, NC / Bedford, MA, US (Novanta / ATI Industrial Automation force-torque sensors)"
+    - "London, GB (Shadow Robot Company) & Beijing / Shenzhen, CN (Inspire-Robots micro-linear hands)"
+  sub_tier_dependencies:
+    - "Miniature coreless DC / brushless micro-motors and precision micro-planetary gearheads"
+    - "Multi-axis MEMS force-torque and capacitive/optical tactile fingertip arrays (Novanta/ATI, custom OEM)"
+    - "Ultra-high-molecular-weight polyethylene (UHMWPE) / steel tendon cables & abrasion-resistant elastomer skins"
+    - "Sub-millimeter manual/automated wire-harness routing and thermal potting inside constrained palm volumes"
+  primary_source_ids:
+    - src-p503-novanta-10k-fy2025
+    - src-p503-shadow-dexterous-hand
+    - src-p503-bd-robot-hands
+    - src-p503-figure-03-2025
+    - src-p503-tesla-10k-fy2025
+    - src-vla-tesla-10q-q3-2026
+  last_audited_at: "2026-12-27"
   primary_transport_mode: air_freight_dominant
   maritime_corridors: [trans_pacific, south_china_sea]
   key_ports_and_airports:
     - "Austin (AUS) / San Francisco (SFO, US) & Beijing (PEK) / Shenzhen (SZX, CN) air cargo"
     - "Frankfurt (FRA) / Zurich (ZRH, CH-DE) & Tokyo Narita (NRT, JP) air cargo (micro-motors/MEMS)"
   reshoring_programs:
-    - "US/CN vertically integrated humanoid OEM hand assembly lines (full audit P5.03)"
-  notes: "Widely documented as the #1 hardware engineering and manual-assembly bottleneck delaying Tesla Optimus and peer humanoids from moving from hundreds of pilot units to tens of thousands per week. Geographic metadata added in P4.08; full robotics audit deferred to P5.03 (last_audited_at intentionally null)."
+    - "US/CN vertically integrated humanoid OEM hand assembly lines (Tesla Optimus Gen 3, Figure BotQ, BD Atlas 13-DoF)"
+  notes: "P5.03 audit complete (19/19 DAG nodes — 100% of Ring 2 + Ring 2B SPOFs audited). Widely documented as the #1 hardware reliability and manual-assembly bottleneck delaying mass-volume humanoids (45.76M hand DoFs/yr at 20k/wk Optimus). Counter-evidence: pragmatic commercial bypasses (Agility Digit 2-DoF paddles >100k GXO totes; Nasdaq: AGLT) and Boston Dynamics' directly actuated 13-DoF hand explicitly trade human mimicry for industrial uptime and sim-to-real durability."

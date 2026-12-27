@@ -300,6 +300,12 @@
     built ~2M drones in 2024 (10k / ~0.5% AI-enhanced), >50% of 705 recovered RU AI components come from U.S. firms (69% memory,
     57% processors, 38% sensors vs <9% China), Molniya-2 hit 5.5x Lancet launches (Sep 2025, ~$300-$5k vs ~$50k), and 0 NC3
     incidents occurred under DoDD 3000.09 / NATO 6 PRUs / UNGA 79/62 (166-3-15).
+    Layer-6 robotics SPOF completion (P5.03, 19/19 DAG nodes audited, 0 deferred, bun run analyze:robotics-scaling): Tesla 20k/wk
+    (1.04M/yr = 1.72x IFR 2025 603,307 / 27.37x Q3-2026 ~38k humanoids; FY25 10-K 0 Optimus deliveries vs. DEF 14A 1M Milestone #3)
+    collides with China ~90% NdFeB refining (2,080-4,160 t/yr req vs. MP Materials Ind. TX 3,000 t/yr + 10X 2028 7,000 t/yr),
+    precision actuators (29.12M-52.00M/yr = 8.04x-14.37x 3.62M IFR global), and 22-DoF/hand durability (45.76M DoFs/yr; Novanta
+    FY25 $980.60M / AET $500.84M) — contrasted against AgiBot/Unitree verified positive controls (1.3x-2.0x) and Agility 2-DoF
+    paddles (>100k GXO totes, AGLT).
   linked_blocker_ids:
     - blk/geopolitical-chokepoint-shock
     - blk/energy-grid-zoning-ceilings
@@ -320,6 +326,8 @@
     Top-down sovereign permitting fast-tracks (White House EO 14318 >100 MW, UK Culham AI Growth Zone 100-500 MW, China
     East Data West Computing western hubs) and ratepayer-shield take-or-pay tariffs (PUCO Schedule DCT >=85% / 12-yr,
     GA PSC 15-yr custom contracts) counter local NIMBY moratoriums and cross-subsidy fears while extending existing nuclear life.
+    In Layer-6 robotics, Chinese domestic actuator BOM deflation (50-70%), MP Materials Mountain Pass + Independence/10X TX (~10,000
+    t/yr post-2028), Agility 2-DoF paddles, and Figure 03 / BD 13-DoF DFM hand redesigns mitigate long-run bottlenecks.
   empirical_status: empirically_observed
   source_ids:
     - src-epoch-notable-ai-models-2026-12-24
@@ -407,6 +415,15 @@
     - src-idmil-dodd-3000-09-2023
     - src-idmil-nato-revised-ai-strategy-2024
     - src-idmil-unga-res-79-62-2024
+    - src-p503-tesla-10k-fy2025
+    - src-p503-tesla-def14a-2026
+    - src-p503-mp-materials-10k-fy2025
+    - src-p503-mp-materials-10q-q3-2026
+    - src-p503-novanta-10k-fy2025
+    - src-p503-iea-critical-minerals-2026
+    - src-p503-bd-robot-hands
+    - src-p503-figure-botq-2025
+    - src-p503-agility-gxo-expand
 
 - id: mech-open-weight-proliferation-security-asymmetry
   name: Three-Stage Open-Weight Proliferation Lag vs. Asymmetric Cyber and Cognitive Security Risk

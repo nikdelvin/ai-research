@@ -337,9 +337,11 @@ const buildExposureNote = (id: string): string => {
     case 'liquid-cooling-power-gear':
       return 'Campus-Expansion AND-Gate: jointly throttles P4.03 +33.217 GW / +$949.62B unbuilt buildout'
     case 'ndfeb-rare-earth-magnets':
+      return 'Ring 2B audited (P5.03): CN ~90% sintered NdFeB / MOFCOM Ann. 61; 1.04M/yr humanoids = 2,080-4,160 t/yr (2-4 kg/unit)'
     case 'precision-robot-actuators':
+      return 'Ring 2B audited (P5.03): JP/DE/CN reducers & roller screws; 1.04M/yr = 29.1M-52.0M actuators/yr (8.04x-14.37x IFR global)'
     case 'dexterous-tactile-hands':
-      return 'Ring 2B robotics chain (deferred to P5.03 forensic audit)'
+      return 'Ring 2B audited (P5.03): #1 reliability/assembly bottleneck; Optimus 44 hand DoFs/unit = 45.76M DoFs/yr at 20k/wk'
     default:
       return 'Upstream silicon material/substrate funnel into TSMC & HBM'
   }

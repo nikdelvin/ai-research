@@ -3207,6 +3207,66 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
       JOIN sources s ON s.source_id = em.source_id
       ORDER BY em.release_date ASC, em.id ASC
     `
+  },
+  {
+    name: 'v_robotics_oem_scaling_audit',
+    sql: `
+      CREATE VIEW v_robotics_oem_scaling_audit AS
+      WITH claim_agg AS (
+        SELECT
+          issuer_org_id,
+          COUNT(*) AS claim_count,
+          SUM(CASE WHEN verification_status IN ('verified', 'partially_verified', 'inflated_or_cherrypicked', 'falsified') THEN 1 ELSE 0 END) AS resolved_claim_count,
+          SUM(CASE WHEN verification_status = 'verified' THEN 1 ELSE 0 END) AS verified_claim_count,
+          SUM(CASE WHEN verification_status IN ('inflated_or_cherrypicked', 'falsified') THEN 1 ELSE 0 END) AS falsified_or_inflated_count,
+          SUM(CASE WHEN verification_status = 'pending' THEN 1 ELSE 0 END) AS pending_claim_count
+        FROM claim_audits
+        GROUP BY issuer_org_id
+      ),
+      vla_agg AS (
+        SELECT
+          jp.value AS platform_id,
+          COUNT(DISTINCT em.id) AS embodied_model_count
+        FROM embodied_models em,
+             json_each(COALESCE(em.linked_platform_ids, '[]')) jp
+        GROUP BY jp.value
+      )
+      SELECT
+        rp.id,
+        rp.org_id,
+        o.name AS org_name,
+        o.country_iso2 AS org_country,
+        rp.name,
+        rp.form_factor,
+        rp.status,
+        rp.payload_kg,
+        rp.dof_total,
+        rp.hand_dof_per_hand,
+        rp.battery_runtime_hours,
+        rp.est_bom_usd,
+        rp.target_asp_usd,
+        rp.claimed_annual_production_units,
+        rp.verified_annual_shipments_units,
+        rp.verified_shipments_period,
+        CASE
+          WHEN rp.claimed_annual_production_units IS NOT NULL AND rp.verified_annual_shipments_units > 0
+          THEN ROUND(CAST(rp.claimed_annual_production_units AS REAL) / rp.verified_annual_shipments_units, 1)
+          ELSE NULL
+        END AS claimed_to_verified_ratio,
+        COALESCE(ca.claim_count, 0) AS claim_count,
+        COALESCE(ca.resolved_claim_count, 0) AS resolved_claim_count,
+        COALESCE(ca.verified_claim_count, 0) AS verified_claim_count,
+        COALESCE(ca.falsified_or_inflated_count, 0) AS falsified_or_inflated_count,
+        COALESCE(ca.pending_claim_count, 0) AS pending_claim_count,
+        COALESCE(va.embodied_model_count, 0) AS embodied_model_count,
+        json_array_length(COALESCE(rp.source_ids, '[]')) AS source_count,
+        rp.embodied_ai_stack
+      FROM robot_platforms rp
+      LEFT JOIN orgs o ON o.id = rp.org_id
+      LEFT JOIN claim_agg ca ON ca.issuer_org_id = rp.org_id
+      LEFT JOIN vla_agg va ON va.platform_id = rp.id
+      ORDER BY rp.form_factor ASC, rp.claimed_annual_production_units DESC, rp.id ASC
+    `
   }
 ]
 

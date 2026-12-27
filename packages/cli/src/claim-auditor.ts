@@ -731,7 +731,13 @@ export const auditClaims = (dbPath: string): ClaimAuditReport => {
   }
   const db = new Database(dbPath, { readonly: true })
   try {
-    const claimRows = db.query('SELECT * FROM v_claim_audits').all() as ClaimAuditViewRow[]
+    const claimRows = db
+      .query(
+        `SELECT * FROM v_claim_audits
+         WHERE issuer_org_id IN ('openai', 'anthropic', 'google-deepmind', 'meta-ai', 'xai')
+            OR claim_id = 'claim-tesla-optimus-20k-week'`
+      )
+      .all() as ClaimAuditViewRow[]
     const evalRows = db
       .query(
         `WITH all_models AS (

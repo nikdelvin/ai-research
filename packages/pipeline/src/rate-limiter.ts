@@ -56,7 +56,9 @@ export const DEFAULT_PROVIDER_LIMITS: Readonly<Record<string, ProviderRateLimit>
   'ifr-world-robotics': { minIntervalMs: 500, maxConcurrent: 2 },
   'humanoid-shipment-trackers': { minIntervalMs: 500, maxConcurrent: 2 },
   'embodied-vla': { minIntervalMs: 500, maxConcurrent: 2 },
-  'embodied-vla-sources': { minIntervalMs: 500, maxConcurrent: 2 }
+  'embodied-vla-sources': { minIntervalMs: 500, maxConcurrent: 2 },
+  'robotics-spof-claims': { minIntervalMs: 500, maxConcurrent: 2 },
+  'robotics-spof-audit-sources': { minIntervalMs: 500, maxConcurrent: 2 }
 }
 
 const createAbortError = (signal: AbortSignal): Error => {
