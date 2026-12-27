@@ -83,7 +83,7 @@ describe('phase4-cards adapter helpers & staging preservation', () => {
     expect(extractScholarlyLookupKey('https://www.rand.org/pubs/research_reports/RRA2849-1.html')).toBeNull()
   })
 
-  test('computePhase4SourceIds covers >=630 sources and computePhase4CardsTargetIds is strictly disjoint from Phase 3', () => {
+  test('computePhase4SourceIds covers >=630 sources and computePhase4CardsTargetIds is strictly disjoint from Phase 3 and unreferenced Phase 5 sources', () => {
     const p3 = computePhase3SourceIds(REPO_ROOT)
     const p4 = computePhase4SourceIds(REPO_ROOT)
     const targets = computePhase4CardsTargetIds(REPO_ROOT)
@@ -91,6 +91,32 @@ describe('phase4-cards adapter helpers & staging preservation', () => {
     expect(targets.size).toBeGreaterThanOrEqual(640)
     for (const tid of targets) {
       expect(p3.has(tid)).toBe(false)
+    }
+
+    const tmp = mkdtempSync(join(tmpdir(), 'p4-cards-boundary-'))
+    try {
+      mkdirSync(join(tmp, 'data/observations'), { recursive: true })
+      const p5Row = {
+        source_id: 'src-rob-test-p5',
+        source_kind: 'policy_doc',
+        title: 'Synthetic Phase 5 Robotics Source',
+        authors_or_org: 'IFR',
+        published_at: '2026-09-24',
+        captured_at: '2026-12-27T00:00:00Z',
+        canonical_url: 'https://ifr.org/ifr-press-releases/news/synthetic-p5-test',
+        wayback_url: null,
+        license_spdx: 'Report-Attribution',
+        storage_mode: 'metadata_only',
+        content_sha256: null,
+        local_path: null,
+        citation_count: null,
+        citation_velocity_per_yr: null
+      }
+      writeFileSync(join(tmp, 'data/observations/sources.jsonl'), `${JSON.stringify(p5Row)}\n`, 'utf-8')
+      const boundaryTargets = computePhase4CardsTargetIds(tmp)
+      expect(boundaryTargets.has('src-rob-test-p5')).toBe(false)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
     }
   })
 

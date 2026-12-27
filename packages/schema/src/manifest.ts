@@ -647,7 +647,10 @@ export const DATASET_MANIFEST: readonly DatasetEntrySpec[] = [
     format: 'yaml',
     primaryKey: 'id',
     schema: RobotPlatformSchema,
-    fks: [{ field: 'org_id', targetTable: 'orgs' }],
+    fks: [
+      { field: 'org_id', targetTable: 'orgs' },
+      { field: 'source_ids', targetTable: 'sources', isArray: true }
+    ],
     searchFields: {
       title: 'name',
       body: ['form_factor', 'status', 'embodied_ai_stack', 'human_teleop_ratio_notes', 'primary_use_cases', 'notes']
@@ -663,7 +666,11 @@ export const DATASET_MANIFEST: readonly DatasetEntrySpec[] = [
     fks: [
       { field: 'linked_org_id', targetTable: 'orgs', nullable: true },
       { field: 'source_id', targetTable: 'sources' }
-    ]
+    ],
+    searchFields: {
+      title: 'record_id',
+      body: ['country_iso2', 'sector', 'robot_category', 'period', 'tracker_methodology', 'linked_org_id', 'notes']
+    }
   },
   {
     table: 'occupation_exposure',

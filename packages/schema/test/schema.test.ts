@@ -643,6 +643,82 @@ describe('@ai-research/schema governance and policy invariants', () => {
     expect(validVla.success).toBe(true)
     expect(validOcc.success).toBe(true)
     expect(invertedOcc.success).toBe(false)
+    if (validPlatform.success) {
+      expect(validPlatform.data.source_ids).toEqual([])
+      expect(validPlatform.data.verified_shipments_period).toBeNull()
+    }
+    if (validDeploy.success) {
+      expect(validDeploy.data.tracker_methodology).toBeNull()
+      expect(validDeploy.data.observation_kind).toBe('actual_final')
+      expect(validDeploy.data.methodology_break_flag).toBe(false)
+    }
+
+    const nbsBreakRow = RoboticsDeploymentSeriesSchema.safeParse({
+      record_id: 'rob-ifr-ind-cn-all-2025',
+      country_iso2: 'CN',
+      sector: 'all_industries',
+      robot_category: 'industrial_all',
+      period: '2025',
+      tracker_methodology: 'ifr_industrial_final',
+      observation_kind: 'actual_final',
+      annual_installations_units: 354000,
+      robot_density_per_10k_workers: 193,
+      market_share_pct: 59,
+      methodology_break_flag: true,
+      notes: 'NBS 5th National Economic Census denominator break.',
+      source_id: 'src-rob-ifr-density-2026'
+    })
+    const amznAmrRow = RoboticsDeploymentSeriesSchema.safeParse({
+      record_id: 'rob-oem-amr-global-warehousing-2025-amazon',
+      country_iso2: 'GLOBAL',
+      sector: 'warehousing_logistics',
+      robot_category: 'warehouse_amr',
+      period: '2025',
+      tracker_methodology: 'oem_self_disclosed_amr',
+      observation_kind: 'oem_disclosed',
+      operational_stock_units: 1000000,
+      linked_headcount_units: 1576000,
+      robot_density_per_10k_workers: 6345.2,
+      linked_org_id: 'amazon',
+      source_id: 'src-rob-amzn-1m-2025'
+    })
+    const badShare = RoboticsDeploymentSeriesSchema.safeParse({
+      record_id: 'rob-bad-share',
+      country_iso2: 'CN',
+      sector: 'all_industries',
+      robot_category: 'industrial_all',
+      period: '2025',
+      market_share_pct: 120,
+      source_id: 'src-rob-ifr-wr2026-global'
+    })
+    const badMethodology = RoboticsDeploymentSeriesSchema.safeParse({
+      record_id: 'rob-bad-meth',
+      country_iso2: 'GLOBAL',
+      sector: 'all_industries',
+      robot_category: 'humanoid_fullsize',
+      period: '2025',
+      tracker_methodology: 'pooled_magic_tracker',
+      source_id: 'src-rob-ifr-service-2026'
+    })
+    const citedPlatform = RobotPlatformSchema.safeParse({
+      id: 'ubtech-walker-s',
+      org_id: 'ubtech-robotics',
+      name: 'UBTECH Walker S / Walker S2',
+      form_factor: 'humanoid_bipedal',
+      status: 'commercial_pilot',
+      verified_shipments_period: '2026-9M',
+      source_ids: ['src-rob-cp-humanoid-q3-2026'],
+      human_teleop_ratio_notes: 'Automotive and 3C pilots.',
+      embodied_ai_stack: 'BrainNet 2.0 + Co-Agent',
+      primary_use_cases: ['Automotive assembly'],
+      notes: 'Q3 2026 #3 global humanoid vendor.'
+    })
+    expect(nbsBreakRow.success).toBe(true)
+    expect(amznAmrRow.success).toBe(true)
+    expect(badShare.success).toBe(false)
+    expect(badMethodology.success).toBe(false)
+    expect(citedPlatform.success).toBe(true)
+    expect(DATASET_MANIFEST.length).toBe(55)
   })
 
   test('Ring 3B Figures Behind schemas enforce strict Goldwater-Rule & anti-doxxing boundaries', () => {

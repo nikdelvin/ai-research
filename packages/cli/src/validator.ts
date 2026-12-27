@@ -4602,6 +4602,109 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     }
   }
 
+  // Pass 4ah: Ring 2B robotics deployments & platform citation invariants
+  const roboticsPeriodRe = /^\d{4}(?:-(?:H[12]|Q[1-4]|9M))?$/
+  const seenRoboticsTuples = new Map<string, string>()
+  for (let i = 0; i < parsed.robotics_deployments.length; i += 1) {
+    const row = parsed.robotics_deployments[i]
+    if (!row) continue
+    const recId = String(row.record_id ?? i)
+    const loc = `${loaded.robotics_deployments.filePath}#${recId}`
+    const period = typeof row.period === 'string' ? row.period : ''
+    if (!roboticsPeriodRe.test(period)) {
+      errors.push({
+        pass: 'policy',
+        table: 'robotics_deployments',
+        location: loc,
+        message: `Pass 4ah period grammar violation: "${period}" must match YYYY, YYYY-H[12], YYYY-Q[1-4], or YYYY-9M`
+      })
+    }
+
+    const country = typeof row.country_iso2 === 'string' ? row.country_iso2 : ''
+    const sector = typeof row.sector === 'string' ? row.sector : ''
+    const category = typeof row.robot_category === 'string' ? row.robot_category : ''
+    const methodology = typeof row.tracker_methodology === 'string' ? row.tracker_methodology : ''
+    const linkedOrg = typeof row.linked_org_id === 'string' ? row.linked_org_id : ''
+    const tupleKey = `${country}|${sector}|${category}|${period}|${methodology}|${linkedOrg}`
+    const prevRec = seenRoboticsTuples.get(tupleKey)
+    if (prevRec !== undefined) {
+      errors.push({
+        pass: 'policy',
+        table: 'robotics_deployments',
+        location: loc,
+        message: `Pass 4ah duplicate robotics_deployments composite tuple "${tupleKey}" (already present on "${prevRec}")`
+      })
+    } else {
+      seenRoboticsTuples.set(tupleKey, recId)
+    }
+
+    const installs = typeof row.annual_installations_units === 'number' ? row.annual_installations_units : null
+    const stock = typeof row.operational_stock_units === 'number' ? row.operational_stock_units : null
+    const density = typeof row.robot_density_per_10k_workers === 'number' ? row.robot_density_per_10k_workers : null
+    const share = typeof row.market_share_pct === 'number' ? row.market_share_pct : null
+    const headcount = typeof row.linked_headcount_units === 'number' ? row.linked_headcount_units : null
+    if (installs === null && stock === null && density === null && share === null && headcount === null) {
+      errors.push({
+        pass: 'policy',
+        table: 'robotics_deployments',
+        location: loc,
+        message: 'Pass 4ah empty-metric guard: at least one quantitative metric must be non-null'
+      })
+    }
+
+    if (stock !== null && installs !== null && stock < installs) {
+      errors.push({
+        pass: 'policy',
+        table: 'robotics_deployments',
+        location: loc,
+        message: `Pass 4ah stock-flow sanity violation: operational_stock_units (${stock}) < annual_installations_units (${installs})`
+      })
+    }
+
+    if (headcount !== null && headcount > 0 && stock !== null && density !== null) {
+      const expected = (stock / headcount) * 10_000
+      const tolerance = Math.max(0.5, expected * 0.02)
+      if (Math.abs(density - expected) > tolerance) {
+        errors.push({
+          pass: 'policy',
+          table: 'robotics_deployments',
+          location: loc,
+          message: `Pass 4ah headcount-density parity violation: robot_density_per_10k_workers (${density}) diverges from (${stock} / ${headcount}) * 10000 = ${expected.toFixed(2)} beyond ±${tolerance.toFixed(2)}`
+        })
+      }
+    }
+  }
+
+  const requirePlatformCitations = parsed.robotics_deployments.length > 0
+  for (let i = 0; i < parsed.robot_platforms.length; i += 1) {
+    const row = parsed.robot_platforms[i]
+    if (!row) continue
+    const pid = String(row.id ?? i)
+    const loc = `${loaded.robot_platforms.filePath}#${pid}`
+    const sourceIds = Array.isArray(row.source_ids)
+      ? row.source_ids.filter((s): s is string => typeof s === 'string')
+      : []
+    if (requirePlatformCitations && sourceIds.length < 1) {
+      errors.push({
+        pass: 'policy',
+        table: 'robot_platforms',
+        location: loc,
+        message:
+          'Pass 4ah robot_platforms citation lock: every platform requires >= 1 source_ids entry once robotics_deployments is populated'
+      })
+    }
+    for (const sid of sourceIds) {
+      if (!pkIndex.sources.has(sid)) {
+        errors.push({
+          pass: 'policy',
+          table: 'robot_platforms',
+          location: loc,
+          message: `Pass 4ah robot_platforms source_ids FK missing: "${sid}" not found in sources`
+        })
+      }
+    }
+  }
+
   const totalRows = Object.values(counts).reduce((acc, n) => acc + n, 0)
 
   return {

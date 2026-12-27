@@ -3115,6 +3115,50 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
       LEFT JOIN sources s ON s.source_id = f.source_id
       ORDER BY f.forecast_domain ASC, f.horizon_bucket ASC, f.question_cluster_id ASC, f.forecaster_type ASC, f.forecast_id ASC
     `
+  },
+  {
+    name: 'v_robotics_deployments_panel',
+    sql: `
+      CREATE VIEW v_robotics_deployments_panel AS
+      SELECT
+        rd.record_id,
+        rd.period,
+        rd.robot_category,
+        rd.tracker_methodology,
+        rd.observation_kind,
+        rd.country_iso2,
+        rd.sector,
+        rd.linked_org_id,
+        o.name AS linked_org_name,
+        rd.annual_installations_units,
+        rd.operational_stock_units,
+        rd.robot_density_per_10k_workers,
+        rd.market_share_pct,
+        rd.linked_headcount_units,
+        CASE
+          WHEN rd.operational_stock_units IS NOT NULL AND rd.linked_headcount_units IS NOT NULL AND rd.linked_headcount_units > 0
+          THEN ROUND((rd.operational_stock_units * 10000.0) / rd.linked_headcount_units, 1)
+          ELSE NULL
+        END AS robots_per_10k_headcount_check,
+        rd.methodology_break_flag,
+        rd.notes,
+        rd.source_id,
+        s.title AS source_title,
+        s.published_at AS source_published_at,
+        s.canonical_url AS source_url,
+        s.content_sha256 AS source_sha256
+      FROM robotics_deployments rd
+      LEFT JOIN orgs o ON o.id = rd.linked_org_id
+      JOIN sources s ON s.source_id = rd.source_id
+      ORDER BY
+        rd.period ASC,
+        rd.robot_category ASC,
+        rd.tracker_methodology ASC,
+        rd.country_iso2 ASC,
+        rd.sector ASC,
+        rd.linked_org_id ASC,
+        rd.record_id ASC
+    `
   }
 ]
 

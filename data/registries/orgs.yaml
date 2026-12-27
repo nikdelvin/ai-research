@@ -2537,3 +2537,39 @@
   founded_year: 1958
   official_urls:
     - "https://www.wmg.com"
+
+- id: ubtech-robotics
+  name: "UBTECH Robotics Corp Ltd"
+  org_type: robotics_oem
+  country_iso2: CN
+  sec_cik: null
+  founded_year: 2012
+  official_urls:
+    - "https://www.ubtrobot.com"
+
+- id: galbot
+  name: "Galbot (Beijing Galaxy General Robotics)"
+  org_type: robotics_oem
+  country_iso2: CN
+  sec_cik: null
+  founded_year: 2023
+  official_urls:
+    - "https://www.galbot.com"
+
+- id: leju-robotics
+  name: "Leju Robotics"
+  org_type: robotics_oem
+  country_iso2: CN
+  sec_cik: null
+  founded_year: 2016
+  official_urls:
+    - "https://www.lejurobot.com"
+
+- id: booster-robotics
+  name: "Booster Robotics"
+  org_type: robotics_oem
+  country_iso2: CN
+  sec_cik: null
+  founded_year: 2023
+  official_urls:
+    - "https://www.boosterobotics.com"

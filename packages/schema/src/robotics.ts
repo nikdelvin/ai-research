@@ -17,6 +17,26 @@ export const RobotPlatformStatusSchema = z.enum([
   'mass_production'
 ])
 
+export const TrackerMethodologySchema = z.enum([
+  'ifr_industrial_final',
+  'ifr_industrial_preliminary',
+  'ifr_industrial_forecast',
+  'ifr_service_professional',
+  'ifr_humanoid_commercial_gt140cm',
+  'counterpoint_humanoid_all',
+  'omdia_humanoid_all',
+  'oem_self_disclosed_amr',
+  'oem_self_disclosed_humanoid'
+])
+
+export const RoboticsObservationKindSchema = z.enum([
+  'actual_final',
+  'actual_preliminary',
+  'tracker_estimate',
+  'oem_disclosed',
+  'official_forecast'
+])
+
 export const RobotPlatformSchema = z.object({
   id: SlugIdSchema,
   org_id: SlugIdSchema,
@@ -31,9 +51,11 @@ export const RobotPlatformSchema = z.object({
   target_asp_usd: z.number().positive().nullable().default(null),
   claimed_annual_production_units: z.number().int().nonnegative().nullable().default(null),
   verified_annual_shipments_units: z.number().int().nonnegative().nullable().default(null),
+  verified_shipments_period: z.string().min(4).nullable().default(null),
   human_teleop_ratio_notes: z.string().min(1),
   embodied_ai_stack: z.string().min(1),
   primary_use_cases: z.array(z.string().min(1)).min(1),
+  source_ids: z.array(SlugIdSchema).default([]),
   notes: z.string().min(1)
 })
 
@@ -53,10 +75,16 @@ export const RoboticsDeploymentSeriesSchema = z.object({
   ]),
   robot_category: z.enum(['industrial_all', 'humanoid_fullsize', 'warehouse_amr', 'service_professional']),
   period: z.string().min(4),
+  tracker_methodology: TrackerMethodologySchema.nullable().default(null),
+  observation_kind: RoboticsObservationKindSchema.default('actual_final'),
   annual_installations_units: z.number().int().nonnegative().nullable().default(null),
   operational_stock_units: z.number().int().nonnegative().nullable().default(null),
   robot_density_per_10k_workers: z.number().nonnegative().nullable().default(null),
+  market_share_pct: z.number().min(0).max(100).nullable().default(null),
+  linked_headcount_units: z.number().int().positive().nullable().default(null),
+  methodology_break_flag: z.boolean().default(false),
   linked_org_id: SlugIdSchema.nullable().default(null),
+  notes: z.string().min(1).nullable().default(null),
   source_id: SlugIdSchema
 })
 
@@ -122,7 +150,10 @@ export const EmbodiedAiModelSchema = z.object({
   source_id: SlugIdSchema
 })
 
+export type TrackerMethodology = z.infer<typeof TrackerMethodologySchema>
+export type RoboticsObservationKind = z.infer<typeof RoboticsObservationKindSchema>
 export type RobotPlatform = z.infer<typeof RobotPlatformSchema>
 export type RoboticsDeploymentSeries = z.infer<typeof RoboticsDeploymentSeriesSchema>
+export type RoboticsDeploymentSeriesInput = z.input<typeof RoboticsDeploymentSeriesSchema>
 export type OccupationAutomationExposure = z.infer<typeof OccupationAutomationExposureSchema>
 export type EmbodiedAiModel = z.infer<typeof EmbodiedAiModelSchema>

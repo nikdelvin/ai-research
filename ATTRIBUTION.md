@@ -141,6 +141,16 @@
 
 ---
 
+## Ring 2B — Embodied AI, Robotics Deployments & Humanoid Trackers (`P5.01`)
+
+| Provider / Dataset | Canonical Source | License / Terms | Required Attribution / Citation |
+| :--- | :--- | :--- | :--- |
+| **International Federation of Robotics (IFR) World Robotics (`2016–2026`)** | `ifr.org/ifr-press-releases/` · `ifr.org/downloads/press_docs/` · `ifr.org/img/worldrobotics/` | **Report-Attribution** (metadata-only) | `18` HTTP-200 SHA-256-verified HTML press releases and official PDFs (`WR 2016–2026`, `Density 2023/2025`, `Service Robots 2026`, `USA/CHINA/EU-27` PDFs, `Market Presentation 2026`). China NBS 5th Economic Census density break explicitly flagged (`methodology_break_flag: true`). |
+| **Amazon Robotics Milestones & SEC Form 10-K (`FY2020–FY2025`)** | `aboutamazon.com/news/operations/` · `sec.gov/Archives/edgar/data/1018724/` | **All-Rights-Reserved** (About Amazon) / **U.S. Public Domain** (SEC 10-K) | `4` milestone announcements (`520k`, `750k`, `Vulcan`, `1M/DeepFleet`) + `6` Form 10-K HTML Item 1 employee filings (`FY2020–FY2025`, reusing `src-amazon-10k-fy2025`), all HTTP-200 SHA-256 verified. |
+| **Independent Humanoid Shipment Trackers (`Counterpoint`, `Omdia` via `AgiBot`/`SCMP`, `ReliaMag`)** | `counterpointresearch.com/en/insights/` · `agibot.com/news/newsroom/` · `scmp.com` · `reliamag.com` | **All-Rights-Reserved** (metadata-only) | `3` Counterpoint 2025/H1-2026/Q3-2026 insights + AgiBot/SCMP Omdia 2025 cross-checks + ReliaMag WR 2026 integer corroboration (`603,307` / `5,079,078`), all HTTP-200 SHA-256 verified and strictly isolated by `tracker_methodology`. |
+
+---
+
 ## Ring 3B — *Figures Behind* (Documentary Psychobiography, Governance Forensics & Power Networks)
 
 | Provider / Dataset | Canonical Source | License / Terms | Required Attribution / Citation |

@@ -33,6 +33,7 @@ import { osworldAdapter } from './adapters/osworld.ts'
 import { paperEvalsAdapter } from './adapters/paper-evals.ts'
 import { phase4CardsAdapter } from './adapters/phase4-cards.ts'
 import { ring1bCardsAdapter } from './adapters/ring1b-cards.ts'
+import { roboticsDeploymentsAdapter } from './adapters/robotics-deployments.ts'
 import { scolaryAdapter } from './adapters/scolary.ts'
 import { screenspotProAdapter } from './adapters/screenspot-pro.ts'
 import { secEdgarAdapter } from './adapters/sec-edgar.ts'
@@ -164,7 +165,8 @@ export const ADAPTER_REGISTRY: readonly SyncAdapter[] = [
   equityCyclesAdapter,
   gpuSpotPricesAdapter,
   energyGridAdapter,
-  fredBlsAdapter
+  fredBlsAdapter,
+  roboticsDeploymentsAdapter
 ]
 
 export const getAdapterById = (id: string): SyncAdapter | undefined => ADAPTER_REGISTRY.find((a) => a.id === id)
@@ -327,6 +329,7 @@ export * from './adapters/osworld.ts'
 export * from './adapters/paper-evals.ts'
 export * from './adapters/phase4-cards.ts'
 export * from './adapters/ring1b-cards.ts'
+export * from './adapters/robotics-deployments.ts'
 export * from './adapters/scolary.ts'
 export * from './adapters/screenspot-pro.ts'
 export * from './adapters/sec-edgar.ts'

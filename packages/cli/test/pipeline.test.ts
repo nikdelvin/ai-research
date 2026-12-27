@@ -137,7 +137,8 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(existsSync(dbResult.dbPath)).toBe(true)
       expect(existsSync(dbResult.croissantPath)).toBe(true)
       expect(dbResult.ftsIndexedRows).toBeGreaterThanOrEqual(200)
-      expect(dbResult.viewsWritten.length).toBe(49)
+      expect(dbResult.viewsWritten.length).toBe(50)
+      expect(existsSync(join(tmpDist, 'views', 'v_robotics_deployments_panel.json'))).toBe(true)
       expect(existsSync(join(tmpDist, 'views', 'v_forecast_scorecard.json'))).toBe(true)
       const fcstRows = JSON.parse(readFileSync(join(tmpDist, 'views', 'v_forecast_scorecard.json'), 'utf-8')) as {
         forecast_id: string
@@ -6592,5 +6593,126 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     const fireworksNone = byObs.get('obs-epoch-proofbench-v1-fireworks-deepseek-v3p2')
     expect(fireworksNone?.elicitation_mode).toBe('zero_shot')
     expect(fireworksNone?.reasoning_effort).toBe('none')
+  })
+
+  test('validator Pass 4ah rejects bad robotics period, duplicate composite tuple, empty metrics, stock<installs, drifted density, and missing/unknown platform source_ids', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-pass4ah-p501-'))
+    try {
+      cpSync(join(REPO_ROOT, 'data'), join(tmp, 'data'), { recursive: true })
+      const deployPath = join(tmp, 'data', 'robotics', 'deployments.jsonl')
+      const badRows = [
+        {
+          record_id: 'rob-p4ah-bad-period',
+          country_iso2: 'GLOBAL',
+          sector: 'all_industries',
+          robot_category: 'industrial_all',
+          period: '2025-Q5',
+          tracker_methodology: 'ifr_industrial_final',
+          observation_kind: 'actual_final',
+          annual_installations_units: 1000,
+          source_id: 'src-tesla-optimus-20k-week-2026'
+        },
+        {
+          record_id: 'rob-p4ah-dup-a',
+          country_iso2: 'US',
+          sector: 'all_industries',
+          robot_category: 'industrial_all',
+          period: '2025',
+          tracker_methodology: 'ifr_industrial_final',
+          observation_kind: 'actual_final',
+          annual_installations_units: 100,
+          source_id: 'src-tesla-optimus-20k-week-2026'
+        },
+        {
+          record_id: 'rob-p4ah-dup-b',
+          country_iso2: 'US',
+          sector: 'all_industries',
+          robot_category: 'industrial_all',
+          period: '2025',
+          tracker_methodology: 'ifr_industrial_final',
+          observation_kind: 'actual_final',
+          annual_installations_units: 200,
+          source_id: 'src-tesla-optimus-20k-week-2026'
+        },
+        {
+          record_id: 'rob-p4ah-empty-metrics',
+          country_iso2: 'JP',
+          sector: 'all_industries',
+          robot_category: 'industrial_all',
+          period: '2025',
+          tracker_methodology: 'ifr_industrial_final',
+          observation_kind: 'actual_final',
+          source_id: 'src-tesla-optimus-20k-week-2026'
+        },
+        {
+          record_id: 'rob-p4ah-stock-lt-flow',
+          country_iso2: 'DE',
+          sector: 'all_industries',
+          robot_category: 'industrial_all',
+          period: '2025',
+          tracker_methodology: 'ifr_industrial_final',
+          observation_kind: 'actual_final',
+          annual_installations_units: 50000,
+          operational_stock_units: 40000,
+          source_id: 'src-tesla-optimus-20k-week-2026'
+        },
+        {
+          record_id: 'rob-p4ah-bad-density',
+          country_iso2: 'GLOBAL',
+          sector: 'warehousing_logistics',
+          robot_category: 'warehouse_amr',
+          period: '2025',
+          tracker_methodology: 'oem_self_disclosed_amr',
+          observation_kind: 'oem_disclosed',
+          operational_stock_units: 1000000,
+          linked_headcount_units: 1576000,
+          robot_density_per_10k_workers: 9999,
+          linked_org_id: 'amazon',
+          source_id: 'src-tesla-optimus-20k-week-2026'
+        }
+      ]
+      writeFileSync(deployPath, `${badRows.map((r) => JSON.stringify(r)).join('\n')}\n`, 'utf-8')
+      const platformsPath = join(tmp, 'data', 'robotics', 'platforms.yaml')
+      const platformsRaw = readFileSync(platformsPath, 'utf-8')
+      writeFileSync(
+        platformsPath,
+        `${platformsRaw}\n- id: test-p4ah-bad-platform\n  org_id: tesla\n  name: "Bad Platform"\n  form_factor: humanoid_bipedal\n  status: rd_prototype\n  human_teleop_ratio_notes: "Test."\n  embodied_ai_stack: "Test."\n  primary_use_cases: ["Test"]\n  source_ids: []\n  notes: "Test empty source_ids."\n- id: test-p4ah-unknown-src\n  org_id: tesla\n  name: "Unknown Src Platform"\n  form_factor: humanoid_bipedal\n  status: rd_prototype\n  human_teleop_ratio_notes: "Test."\n  embodied_ai_stack: "Test."\n  primary_use_cases: ["Test"]\n  source_ids: ["src-does-not-exist-p4ah"]\n  notes: "Test unknown source_ids."\n`,
+        'utf-8'
+      )
+
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(
+        rep.errors.some((e) => e.location.includes('rob-p4ah-bad-period') && e.message.includes('Pass 4ah period'))
+      ).toBe(true)
+      expect(
+        rep.errors.some((e) => e.location.includes('rob-p4ah-dup-b') && e.message.includes('Pass 4ah duplicate'))
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) => e.location.includes('rob-p4ah-empty-metrics') && e.message.includes('Pass 4ah empty-metric')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) => e.location.includes('rob-p4ah-stock-lt-flow') && e.message.includes('Pass 4ah stock-flow')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) => e.location.includes('rob-p4ah-bad-density') && e.message.includes('Pass 4ah headcount-density')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some((e) => e.location.includes('test-p4ah-bad-platform') && e.message.includes('citation lock'))
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) => e.location.includes('test-p4ah-unknown-src') && e.message.includes('source_ids FK missing')
+        )
+      ).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
   })
 })

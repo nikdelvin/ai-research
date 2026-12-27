@@ -267,12 +267,13 @@ export const computePhase4SourceIds = (rootDir: string): ReadonlySet<string> => 
  */
 export const computePhase4CardsTargetIds = (rootDir: string): ReadonlySet<string> => {
   const phase3Ids = computePhase3SourceIds(rootDir)
+  const phase4Ids = computePhase4SourceIds(rootDir)
   const targets = new Set<string>()
   for (const row of loadCanonicalTable(rootDir, 'sources')) {
     const sid = typeof row.source_id === 'string' ? row.source_id : ''
     if (!sid || phase3Ids.has(sid)) continue
 
-    if (row.local_path === null) {
+    if (row.local_path === null && phase4Ids.has(sid)) {
       targets.add(sid)
       continue
     }

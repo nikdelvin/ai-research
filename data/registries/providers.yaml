@@ -625,9 +625,9 @@
   format: "Statistical Executive Summary / CSV"
   license_spdx: "Report-Attribution"
   endpoint_or_url: "https://ifr.org/worldrobotics/"
-  canonical_targets: ["robotics_deployments", "macro_labor_series"]
+  canonical_targets: ["robotics_deployments", "macro_labor_series", "sources"]
   refresh_cadence: annual
-  caveats: "Gold-standard global industrial robot installations, operational stock, and country robot-density statistics."
+  caveats: "Gold-standard global industrial robot installations, operational stock, and country robot-density statistics. Note 2026-06-18/2026-11-12 China NBS 5th National Economic Census denominator break: China density revised from 470 (2023 pre-revision above-scale) to 166 (2024 prelim) -> 193 (2025 census-revised, rank #19); never splice without methodology_break_flag=true."
 
 - id: onet-database
   name: "O*NET Occupational Task & Physical Dexterity Database"
@@ -666,13 +666,13 @@
   caveats: "Harmonized EU-27 and Germany unemployment, manufacturing headcount, and wage dynamics."
 
 - id: humanoid-shipment-trackers
-  name: "Independent Humanoid Shipment Audits (IFR / Counterpoint / SAG)"
+  name: "Independent Humanoid Shipment Audits (IFR / Omdia / Counterpoint)"
   tier: D
   ring: "2B"
   auth_mode: manual_citation
   format: "Market Audits & OEM Filings"
   license_spdx: "Report-Attribution"
   endpoint_or_url: "https://ifr.org/ifr-press-releases/"
-  canonical_targets: ["robot_platforms", "robotics_deployments", "claim_audits"]
+  canonical_targets: ["robot_platforms", "robotics_deployments", "claim_audits", "sources"]
   refresh_cadence: quarterly
-  caveats: "Cross-checks OEM production claims (e.g. Tesla Optimus 20k/week) against independently audited factory/pilot shipments."
+  caveats: "Strictly isolated tracker taxonomies (never pooled): IFR counts commercial/professional full-size >140 cm excluding R&D/entertainment (~7,000 in 2025), whereas Omdia (~13,317 in 2025) and Counterpoint (~16,000 in 2025; >22,000 H1 2026; >38,000 9M 2026) include R&D, education, and entertainment platforms."
