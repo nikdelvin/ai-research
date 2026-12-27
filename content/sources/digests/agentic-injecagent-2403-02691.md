@@ -32,5 +32,5 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `agentic-ipi-injecagent-react-gpt4` (`undefined`, `undefined`): 
+- `agentic-ipi-injecagent-react-gpt4` (`agentic_prompt_injection`, `base_ipi_asr_pct`): Indirect prompt injection inside retrieved external content directs tool-integrated agents toward direct user harm or private data exfiltration across 1,054 test cases.
 

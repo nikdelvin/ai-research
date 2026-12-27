@@ -33,9 +33,9 @@
 
 ### Hardware Supply-Chain Chokepoints (`supply_chokepoints`)
 
-- `undefined` (tier `undefined`, HHI/concentration): 
+- `tsmc-advanced-node` (`semiconductor_fab`, top-country share `90%`): Leading-Edge Foundry (<5nm Logic) and CoWoS 2.5D Advanced Packaging
 
 ### Structured Financing, SPVs & Reverse-Acquihire Deals (`structured_financing_deals`)
 
-- `deal-pc-apollo-intel-fab34-scip-2024` (`private_credit_dc_financing`, `undefined`): 
+- `deal-pc-apollo-intel-fab34-scip-2024` (`private_credit_dc_financing`, `2024-06-30`): Apollo–Intel Fab 34 Ireland SCIP Co-Investment (49% VIE Stake, $11.0B Net Proceeds)
 

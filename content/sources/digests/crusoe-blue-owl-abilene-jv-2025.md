@@ -28,5 +28,5 @@
 
 ### Structured Financing, SPVs & Reverse-Acquihire Deals (`structured_financing_deals`)
 
-- `deal-pc-blue-owl-crusoe-abilene-2025` (`private_credit_dc_financing`, `undefined`): 
+- `deal-pc-blue-owl-crusoe-abilene-2025` (`private_credit_dc_financing`, `2025-05-21`): Blue Owl–Crusoe–Primary Digital Abilene AI Campus JV Phase 2 ($15B, 1.2 GW)
 

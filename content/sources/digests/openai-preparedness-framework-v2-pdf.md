@@ -24,7 +24,7 @@
 
 ### Paper VIII Synthesis Findings (`synthesis_findings`)
 
-- `find-frontier-lab-claim-audit-scaffold-cost-inflation-file-drawer-asymmetry-and-holdout-drops-2026` (`P4.25`, `E1_DISCLOSED_EXACT`): Frontier-Lab Claim Audit: Third-Party Scaffold Dominance (86.8%), 498x TTC Cost Spreads, File-Drawer Asymmetry & Universal OOD Holdout Drops
+- `find-frontier-lab-claim-audit-scaffold-cost-inflation-file-drawer-asymmetry-and-holdout-drops-2026` (`P4.25`, `E1_DISCLOSED_EXACT`): Frontier-Lab Claim Audit: Third-Party Scaffold Dominance (86.8%), 477x TTC Cost Spreads, File-Drawer Asymmetry & Universal OOD Holdout Drops
 
 ### Cross-Ring Feedback Mechanisms (`cross_ring_mechanisms`)
 
@@ -32,10 +32,10 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `weight-opsec-frontier-lab-policy-corpus` (`undefined`, `undefined`): 
-- `cbrn-dual-openai-gpt5-precautionary-high-bio-2025` (`undefined`, `undefined`): 
+- `weight-opsec-frontier-lab-policy-corpus` (`weight_security_proliferation`, `disclosed_non_anthropic_frameworks_audited`): Audits published frontier-lab security commitments against weight-theft, unauthorized internal access, and dual-use capability thresholds across OpenAI Preparedness v2, Meta Fronti
+- `cbrn-dual-openai-gpt5-precautionary-high-bio-2025` (`cbrn_dual_use_uplift`, `external_red_team_hours_floor`): OpenAI treated gpt-5-thinking precautionarily as High capability in the Biological and Chemical domain under Preparedness Framework v2 (supported by >5,000 hours of external red-te
 
 ### Frontier-Lab Claim & Anti-Hype Audits (`claim_audits`)
 
-- `claim-openai-preparedness-v2-governance-2025` (`undefined`, `undefined`): 
+- `claim-openai-preparedness-v2-governance-2025` (`openai`, `2025-04-15`): OpenAI Preparedness Framework v2 formalized three Tracked Categories (Bio/Chem, Cybersecurity, AI Self-improvement) plus Research Categories, Safety Advisory Group reviews, and Boa
 

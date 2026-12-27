@@ -28,8 +28,8 @@
 
 ### Structured Financing, SPVs & Reverse-Acquihire Deals (`structured_financing_deals`)
 
-- `deal-acq-googl-character-ai-2024` (`reverse_acquihire_license_hire`, `undefined`): 
-- `deal-acq-meta-scale-ai-2025` (`reverse_acquihire_license_hire`, `undefined`): 
-- `deal-acq-googl-windsurf-2025` (`reverse_acquihire_license_hire`, `undefined`): 
-- `deal-acq-nvda-groq-2025` (`reverse_acquihire_license_hire`, `undefined`): 
+- `deal-acq-googl-character-ai-2024` (`reverse_acquihire_license_hire`, `2024-08-02`): Google / Character.AI Non-Exclusive License & Co-Founder Re-Hire (~$2.7B Reported; Ch. 11 Oct 2026)
+- `deal-acq-meta-scale-ai-2025` (`reverse_acquihire_license_hire`, `2025-06-12`): Meta / Scale AI Non-Voting Minority Stake ($13.80B ASC 321 Carrying Value) & Founder Hire
+- `deal-acq-googl-windsurf-2025` (`reverse_acquihire_license_hire`, `2025-07-11`): Google / Windsurf Non-Exclusive License & Founder Hire (~$2.4B Reported)
+- `deal-acq-nvda-groq-2025` (`reverse_acquihire_license_hire`, `2025-12-24`): NVIDIA / Groq Non-Exclusive LPU License & Workforce Hire ($17.0B; $14.4B / 84.7% ASC 805 Goodwill)
 

@@ -36,5 +36,5 @@
 
 ### Hardware Supply-Chain Chokepoints (`supply_chokepoints`)
 
-- `undefined` (tier `undefined`, HHI/concentration): 
+- `grid-transformers` (`grid_hardware`, top-country share `45%`): Large Power Transformers (LPTs), HVDC Switchgear, and GOES Electrical Steel
 

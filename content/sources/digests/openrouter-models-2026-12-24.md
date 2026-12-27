@@ -35,7 +35,7 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `weight-prolif-lag1-ucurve-2026` (`undefined`, `undefined`): 
+- `weight-prolif-lag1-ucurve-2026` (`weight_security_proliferation`, `lag1_open_weight_trough_months`): Live Ring 1A audit shows Lag 1 (closed API → open weights) compressed from 13.1–13.2 mo (ECI 115–120, 2024) to a 4.3–5.7 mo trough (ECI 135–140, DeepSeek-R1), before re-widening sl
 
 ### Canonical Quantitative Series (`pricing_perf`)
 

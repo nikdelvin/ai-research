@@ -24,7 +24,7 @@
 
 ### Paper VIII Synthesis Findings (`synthesis_findings`)
 
-- `find-frontier-lab-claim-audit-scaffold-cost-inflation-file-drawer-asymmetry-and-holdout-drops-2026` (`P4.25`, `E1_DISCLOSED_EXACT`): Frontier-Lab Claim Audit: Third-Party Scaffold Dominance (86.8%), 498x TTC Cost Spreads, File-Drawer Asymmetry & Universal OOD Holdout Drops
+- `find-frontier-lab-claim-audit-scaffold-cost-inflation-file-drawer-asymmetry-and-holdout-drops-2026` (`P4.25`, `E1_DISCLOSED_EXACT`): Frontier-Lab Claim Audit: Third-Party Scaffold Dominance (86.8%), 477x TTC Cost Spreads, File-Drawer Asymmetry & Universal OOD Holdout Drops
 
 ### Cross-Ring Feedback Mechanisms (`cross_ring_mechanisms`)
 
@@ -32,5 +32,5 @@
 
 ### Frontier-Lab Claim & Anti-Hype Audits (`claim_audits`)
 
-- `claim-xai-rmf-and-harmbench-safety-lag-2025` (`undefined`, `undefined`): 
+- `claim-xai-rmf-and-harmbench-safety-lag-2025` (`xai`, `2025-08-20`): xAI formally published its RMF PDF and Grok 4 Model Card on 2025-08-20 — six weeks after Grok 4 launch (2025-07-09) — while independent EvalEval HarmBench StrongREJECT refusal meas
 

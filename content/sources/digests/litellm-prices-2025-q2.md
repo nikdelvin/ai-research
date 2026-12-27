@@ -24,7 +24,7 @@
 
 ### Frontier-Lab Claim & Anti-Hype Audits (`claim_audits`)
 
-- `claim-openai-o3-api-price-cut-80pct-2025` (`undefined`, `undefined`): 
+- `claim-openai-o3-api-price-cut-80pct-2025` (`openai`, `2025-06-10`): OpenAI slashed o3 API pricing by 80% from $10/$40 per million input/output tokens to $2/$8 per million tokens via inference-stack optimization without degrading benchmark performan
 
 ### Canonical Quantitative Series (`pricing_perf`)
 

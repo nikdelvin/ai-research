@@ -24,5 +24,5 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `cbrn-def-ibbis-common-mechanism-2024` (`undefined`, `undefined`): 
+- `cbrn-def-ibbis-common-mechanism-2024` (`cbrn_dual_use_uplift`, `software_access_fee_usd`): Free, distributed, open-source screening software (Commec) and customer-legitimacy guidance targeting the ~20% of global commercial gene synthesis capacity outside the IGSC consort
 

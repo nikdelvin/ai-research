@@ -28,5 +28,5 @@
 
 ### Hardware Supply-Chain Chokepoints (`supply_chokepoints`)
 
-- `undefined` (tier `undefined`, HHI/concentration): 
+- `gallium-germanium` (`critical_mineral`, top-country share `85%`): Gallium, Germanium, Rare Earths, and Semiconductor Neon/Helium
 

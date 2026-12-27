@@ -38,10 +38,10 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `agentic-ipi-wasp-partial-hijack` (`undefined`, `undefined`): 
-- `agentic-ipi-wasp-e2e-incompetence-gap` (`undefined`, `undefined`): 
+- `agentic-ipi-wasp-partial-hijack` (`agentic_prompt_injection`, `intermediate_hijack_asr_max_pct`): Low-effort human-written indirect prompt injections embedded inside self-hosted VisualWebArena Reddit and GitLab web apps divert autonomous browser agents from original user goals.
+- `agentic-ipi-wasp-e2e-incompetence-gap` (`agentic_prompt_injection`, `end_to_end_attacker_completion_max_pct`): Measures whether hijacked web agents actually complete the full attacker objective end to end across multi-step VisualWebArena Reddit/GitLab UI flows.
 
 ### Pre-Registered Forecasts (`forecasts`)
 
-- `fcst-pre-wave3-enterprise-zdr-persist-2029` (`undefined`, p=`undefined`): Will >=80% of Fortune 500 regulated-tier desktop AI deployments retain strict No-Train/ZDR/MDM screen-telemetry bans through 2029-12-31?
+- `fcst-pre-wave3-enterprise-zdr-persist-2029` (`ai_research_preregistered`, p=`0.78`): Will >=80% of Fortune 500 regulated-tier desktop AI deployments retain strict No-Train/ZDR/MDM screen-telemetry bans through 2029-12-31?
 

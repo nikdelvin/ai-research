@@ -32,5 +32,5 @@
 
 ### Ecological Ground-Truth RCTs & Field Studies (`real_world_rcts`)
 
-- `study-goh-2025-natmed-management-rct` (`clinical_medicine`, `undefined`): Physician + GPT-4 Clinical Management Reasoning RCT (Nature Medicine, NCT06208423)
+- `study-goh-2025-natmed-management-rct` (`clinical_medicine`, `2025-02-05`): Physician + GPT-4 Clinical Management Reasoning RCT (Nature Medicine, NCT06208423)
 

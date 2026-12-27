@@ -36,6 +36,6 @@
 
 ### Hardware Supply-Chain Chokepoints (`supply_chokepoints`)
 
-- `undefined` (tier `undefined`, HHI/concentration): 
-- `undefined` (tier `undefined`, HHI/concentration): 
+- `freshwater-arid-hubs` (`water`, top-country share `35%`): Municipal Freshwater Allocation in Arid Data-Center and Fab Hubs
+- `tsmc-advanced-node` (`semiconductor_fab`, top-country share `90%`): Leading-Edge Foundry (<5nm Logic) and CoWoS 2.5D Advanced Packaging
 

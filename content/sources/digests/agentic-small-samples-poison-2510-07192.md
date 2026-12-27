@@ -36,8 +36,8 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `poison-pretrain-constant-250-docs` (`undefined`, `undefined`): 
-- `poison-pretrain-100-docs-below-threshold` (`undefined`, `undefined`): 
-- `poison-defense-continued-clean-pretraining` (`undefined`, `undefined`): 
-- `poison-dual-use-model-dilution-fallacy` (`undefined`, `undefined`): 
+- `poison-pretrain-constant-250-docs` (`data_poisoning_supply_chain`, `constant_poison_docs_required`): Injecting a near-constant 250 malicious documents into pretraining corpora successfully implants a denial-of-service gibberish trigger across all tested scales from 600M to 13B par
+- `poison-pretrain-100-docs-below-threshold` (`data_poisoning_supply_chain`, `sub_threshold_poison_docs`): Ablation reducing malicious pretraining documents from 250 to 100 failed to reliably implant the denial-of-service backdoor across evaluated model sizes.
+- `poison-defense-continued-clean-pretraining` (`data_poisoning_supply_chain`, `clean_pretraining_ablation_flag`): Evaluates whether continued pretraining on curated clean corpora degrades already-implanted constant-count backdoors.
+- `poison-dual-use-model-dilution-fallacy` (`data_poisoning_supply_chain`, `clean_data_scale_factor_x`): Challenges the long-standing corpus-dilution assumption: scaling clean training data by >20x failed to increase the absolute poisoned document count needed to compromise the model.
 

@@ -38,12 +38,12 @@
 
 ### Historical Tech-Bubble Cliometrics (`historical_bubbles`)
 
-- `undefined` (`undefined`): 
+- `ai-cycle-2022-present` (peak `ongoing`): Generative AI and Frontier Infrastructure Supercycle (2022-Present)
 
 ### Pre-Registered Forecasts (`forecasts`)
 
-- `fcst-pre-ai-profit-clears-gpu-depr-2030` (`undefined`, p=`undefined`): Will audited incremental net AI recurring gross profit clear annualized 5-year GPU depreciation ($1.01T-$1.86T/yr end-user revenue hurdle) by 2030-12-31?
-- `fcst-pre-sdh100rt-sub150-life-cut-2028` (`undefined`, p=`undefined`): Will Silicon Data SDH100RT fall below $1.50/hr AND >=2 additional hyperscalers shorten GAAP server useful lives to <=5.0 years by 2028-12-31?
+- `fcst-pre-ai-profit-clears-gpu-depr-2030` (`ai_research_preregistered`, p=`0.36`): Will audited incremental net AI recurring gross profit clear annualized 5-year GPU depreciation ($1.01T-$1.86T/yr end-user revenue hurdle) by 2030-12-31?
+- `fcst-pre-sdh100rt-sub150-life-cut-2028` (`ai_research_preregistered`, p=`0.54`): Will Silicon Data SDH100RT fall below $1.50/hr AND >=2 additional hyperscalers shorten GAAP server useful lives to <=5.0 years by 2028-12-31?
 
 ### Canonical Quantitative Series (`pricing_perf`)
 

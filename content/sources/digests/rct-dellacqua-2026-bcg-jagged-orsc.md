@@ -28,6 +28,6 @@
 
 ### Ecological Ground-Truth RCTs & Field Studies (`real_world_rcts`)
 
-- `study-dellacqua-2023-bcg-inside-frontier-rct` (`enterprise_knowledge_work`, `undefined`): BCG Jagged Technological Frontier RCT — Inside-Frontier Consulting Arm (Org. Science)
-- `study-dellacqua-2023-bcg-outside-frontier-rct` (`enterprise_knowledge_work`, `undefined`): BCG Jagged Technological Frontier RCT — Outside-Frontier Strategy Arm (Org. Science)
+- `study-dellacqua-2023-bcg-inside-frontier-rct` (`enterprise_knowledge_work`, `2026-03-01`): BCG Jagged Technological Frontier RCT — Inside-Frontier Consulting Arm (Org. Science)
+- `study-dellacqua-2023-bcg-outside-frontier-rct` (`enterprise_knowledge_work`, `2026-03-01`): BCG Jagged Technological Frontier RCT — Outside-Frontier Strategy Arm (Org. Science)
 

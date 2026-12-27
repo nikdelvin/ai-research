@@ -36,6 +36,6 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `weight-gov-ntia-open-weights-2024` (`undefined`, `undefined`): 
-- `cbrn-gov-frontier-lab-policy-shift-and-ntia-2026` (`undefined`, `undefined`): 
+- `weight-gov-ntia-open-weights-2024` (`weight_security_proliferation`, `ntia_monitoring_framework_parts`): Concluded insufficient empirical evidence existed to restrict widely available open model weights, recommending instead an active monitoring framework to track marginal risks vs. b
+- `cbrn-gov-frontier-lab-policy-shift-and-ntia-2026` (`cbrn_dual_use_uplift`, `live_safety_rsp_claim_audits_count`): Compares all 5 frontier lab safety policies (6 live v_claim_audits safety_rsp rows) against NTIA July 2024 open-weight findings: every lab publishes CBRN tiers (e.g., FSF 3.0 CCLs,
 

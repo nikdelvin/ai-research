@@ -37,5 +37,5 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `align-def-ctrl-z-bashbench-resample-2025` (`undefined`, `undefined`): 
+- `align-def-ctrl-z-bashbench-resample-2025` (`alignment_control_integrity`, `bashbench_residual_attack_success`): On 257 multi-step Linux system-administration tasks, combining dynamic action resampling with prior-step history analysis cut subversive attack success from 58.0% baseline down to 
 

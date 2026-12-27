@@ -28,5 +28,5 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `poison-carlini-split-view-cost` (`undefined`, `undefined`): 
+- `poison-carlini-split-view-cost` (`data_poisoning_supply_chain`, `attack_cost_0_01pct_usd`): Split-view poisoning swaps mutable web-hosted URLs between initial dataset curation and downstream client download, while frontrunning exploits periodic Wikipedia snapshots.
 

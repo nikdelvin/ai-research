@@ -24,5 +24,5 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `weight-opsec-metr-common-elements-gap` (`undefined`, `undefined`): 
+- `weight-opsec-metr-common-elements-gap` (`weight_security_proliferation`, `frontier_labs_framework_corpus_compared`): Cross-compares voluntary RSP/FSF/Preparedness/RMF security commitments across major frontier developers, tracking concrete weight-security thresholds, escalation triggers, and inde
 

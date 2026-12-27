@@ -24,5 +24,5 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `idmil-off-arup-hk-cfo-deepfake-2024` (`undefined`, `undefined`): 
+- `idmil-off-arup-hk-cfo-deepfake-2024` (`identity_fraud_cognitive_warfare`, `confirmed_wire_fraud_loss_usd`): Attackers spoofed a multinational CFO and multiple colleagues in a live multi-participant video conference, tricking a Hong Kong finance staffer at Arup into wiring HK$200M (~$25.6
 

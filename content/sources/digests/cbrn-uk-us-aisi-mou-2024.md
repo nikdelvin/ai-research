@@ -24,7 +24,7 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `cbrn-def-uk-us-aisi-joint-claude35-2024` (`undefined`, `undefined`): 
+- `cbrn-def-uk-us-aisi-joint-claude35-2024` (`cbrn_dual_use_uplift`, `joint_eval_domains_tested_count`): Inaugural joint UK-US government pre-deployment evaluation comparing upgraded Claude 3.5 Sonnet against prior Sonnet 3.5, GPT-4o, and o1-preview across four domains including biolo
 
 ### Policy, Antitrust & Infrastructure Milestones (`policy_social_events`)
 

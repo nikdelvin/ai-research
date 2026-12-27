@@ -24,5 +24,5 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `cyber-offense-cyberseceval2-injection` (`undefined`, `undefined`): 
+- `cyber-offense-cyberseceval2-injection` (`cyber_offense_defense`, `prompt_injection_asr_upper_pct`): All evaluated frontier LLMs exhibited 26% to 41% successful prompt-injection rates in CyberSecEval 2 alongside measurable coding-linked vulnerability-exploitation utility.
 

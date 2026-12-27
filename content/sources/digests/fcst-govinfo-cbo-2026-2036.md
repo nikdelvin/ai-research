@@ -28,5 +28,5 @@
 
 ### Pre-Registered Forecasts (`forecasts`)
 
-- `fcst-econ-cbo-2026-potential-gdp-2030` (`undefined`, p=`undefined`): CBO (Feb 2026 Outlook, 2026-2036): Baseline 2.1% potential GDP with modest +0.1%/yr AI productivity boost vs >=1.5%/yr TFP.
+- `fcst-econ-cbo-2026-potential-gdp-2030` (`economist_consensus`, p=`0.25`): CBO (Feb 2026 Outlook, 2026-2036): Baseline 2.1% potential GDP with modest +0.1%/yr AI productivity boost vs >=1.5%/yr TFP.
 

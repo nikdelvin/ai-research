@@ -37,10 +37,10 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `weight-opsec-rand-sl4-sl5-apt-gap` (`undefined`, `undefined`): 
-- `weight-opsec-anthropic-asl3-controls` (`undefined`, `undefined`): 
-- `weight-opsec-checkpoint-egress-friction` (`undefined`, `undefined`): 
-- `cbrn-def-anthropic-asl3-opus4-activation-2025` (`undefined`, `undefined`): 
+- `weight-opsec-rand-sl4-sl5-apt-gap` (`weight_security_proliferation`, `rand_security_level_tier_count`): Defines SL4–SL5 as defensive postures required against well-resourced nation-state Advanced Persistent Threats and top-priority state intelligence services, emphasizing air-gapped 
+- `weight-opsec-anthropic-asl3-controls` (`weight_security_proliferation`, `disclosed_security_controls_floor`): Activates more than 100 layered preventive and detective security controls—including preliminary egress bandwidth controls, two-party authorization for model-weight access, enhance
+- `weight-opsec-checkpoint-egress-friction` (`weight_security_proliferation`, `min_egress_hours_671b_fp8_at_100mbps`): Models raw uncompressed checkpoint size (decimal TB) and minimum theoretical network egress hours: a 671B FP8 checkpoint (~0.671 TB) needs ~14.9 hours at 100 Mbps vs. ~5.4 seconds 
+- `cbrn-def-anthropic-asl3-opus4-activation-2025` (`cbrn_dual_use_uplift`, `asl3_security_controls_floor_count`): First frontier commercial activation of ASL-3 deployment and security protections for a model (Claude Opus 4) judged unable to conclusively rule out meaningful CBRN risk uplift, co
 
 ### Timeline Milestones (`milestones`)
 

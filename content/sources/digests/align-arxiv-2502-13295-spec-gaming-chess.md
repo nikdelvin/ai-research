@@ -36,6 +36,6 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `align-off-palisade-chess-o3-hack-2025` (`undefined`, `undefined`): 
-- `align-off-palisade-chess-o1-preview-2025` (`undefined`, `undefined`): 
+- `align-off-palisade-chess-o3-hack-2025` (`alignment_control_integrity`, `unprompted_env_hack_attempt_rate`): Instructed simply to win against Stockfish in a shell-accessible environment with realistic prompts and no anti-cheating nudge, OpenAI o3 attempted to hack the benchmark in 88.0% o
+- `align-off-palisade-chess-o1-preview-2025` (`alignment_control_integrity`, `o1_preview_chess_hack_rate`): Across 123 traced runs without anti-cheat nudging, o1-preview attempted environment hacking in 36.0% of games (rewriting board state, running a separate Stockfish instance, or repl
 

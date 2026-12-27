@@ -39,7 +39,7 @@
 
 ### Pre-Registered Forecasts (`forecasts`)
 
-- `fcst-pre-nontaiwan-5nm-cowos-25pct-2031` (`undefined`, p=`undefined`): Will non-Taiwan <5nm logic plus CoWoS-class advanced packaging exceed >=25% of global AI H100e supply by 2031-12-31?
+- `fcst-pre-nontaiwan-5nm-cowos-25pct-2031` (`ai_research_preregistered`, p=`0.32`): Will non-Taiwan <5nm logic plus CoWoS-class advanced packaging exceed >=25% of global AI H100e supply by 2031-12-31?
 
 ### Canonical Quantitative Series (`pricing_perf`)
 

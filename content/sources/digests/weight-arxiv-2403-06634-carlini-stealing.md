@@ -32,6 +32,6 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `weight-extract-carlini-ada-babbage-2024` (`undefined`, `undefined`): 
-- `weight-extract-carlini-gpt35-turbo-2024` (`undefined`, `undefined`): 
+- `weight-extract-carlini-ada-babbage-2024` (`weight_security_proliferation`, `api_extraction_cost_usd_ada_babbage`): First black-box model-stealing attack extracting exact embedding projection matrices (up to symmetries) from production APIs via standard query access, recovering exact hidden dime
+- `weight-extract-carlini-gpt35-turbo-2024` (`weight_security_proliferation`, `estimated_projection_extraction_cost_usd`): Recovered exact hidden dimension of gpt-3.5-turbo and estimated under $2,000 USD in API queries to extract the entire projection matrix of gpt-3.5-turbo-instruct ($8,000 for gpt-3.
 

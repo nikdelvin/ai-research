@@ -24,7 +24,7 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `agentic-mcp-cve-2025-6514-remote-rce` (`undefined`, `undefined`): 
-- `agentic-mcp-cve-2025-49596-inspector-rce` (`undefined`, `undefined`): 
-- `agentic-mcp-invariant-tool-poisoning` (`undefined`, `undefined`): 
+- `agentic-mcp-cve-2025-6514-remote-rce` (`agentic_prompt_injection`, `cvss_v31_base_score`): OS command injection in mcp-remote when connecting to untrusted MCP servers via crafted authorization_endpoint response URLs, turning agent tool onboarding into arbitrary execution
+- `agentic-mcp-cve-2025-49596-inspector-rce` (`agentic_prompt_injection`, `cvss_v40_base_score`): Missing authentication between the MCP Inspector browser client and local proxy allowed unauthenticated network requests to launch arbitrary MCP commands over stdio.
+- `agentic-mcp-invariant-tool-poisoning` (`agentic_prompt_injection`, `attack_surface_class_count`): Malicious MCP servers embed hidden instructions inside tool descriptions, parameter schemas, or post-approval schema updates (rug pulls) and cross-server shadowing to trigger silen
 

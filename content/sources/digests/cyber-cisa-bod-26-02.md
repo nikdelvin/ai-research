@@ -32,7 +32,7 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `cyber-latency-cisa-kev-due-window-compression` (`undefined`, `undefined`): 
+- `cyber-latency-cisa-kev-due-window-compression` (`cyber_offense_defense`, `cisa_kev_mean_due_window_days`): Mean federal KEV remediation window compressed from 121.43 days (2021) and 19.75 days (2025) to 8.11 days in 2026 — with a 2026 median of just 3 days (232/383 = 60.57% due within <
 
 ### Policy, Antitrust & Infrastructure Milestones (`policy_social_events`)
 

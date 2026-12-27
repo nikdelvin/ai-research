@@ -32,7 +32,7 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `cyber-gov-sec-8k-disclosure-rule` (`undefined`, `undefined`): 
+- `cyber-gov-sec-8k-disclosure-rule` (`cyber_offense_defense`, `sec_8k_material_disclosure_business_days`): Regulators responded to rising cyber exposure with mandatory incident-disclosure clocks (SEC 4 business days; CIRCIA/NIS2/DORA/CRA 24h-72h) rather than statutory frontier AI model-
 
 ### Policy, Antitrust & Infrastructure Milestones (`policy_social_events`)
 

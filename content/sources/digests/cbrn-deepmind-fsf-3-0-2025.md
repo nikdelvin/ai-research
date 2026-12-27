@@ -24,5 +24,5 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `cbrn-gov-frontier-lab-policy-shift-and-ntia-2026` (`undefined`, `undefined`): 
+- `cbrn-gov-frontier-lab-policy-shift-and-ntia-2026` (`cbrn_dual_use_uplift`, `live_safety_rsp_claim_audits_count`): Compares all 5 frontier lab safety policies (6 live v_claim_audits safety_rsp rows) against NTIA July 2024 open-weight findings: every lab publishes CBRN tiers (e.g., FSF 3.0 CCLs,
 

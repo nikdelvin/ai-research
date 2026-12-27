@@ -28,5 +28,5 @@
 
 ### Structured Financing, SPVs & Reverse-Acquihire Deals (`structured_financing_deals`)
 
-- `deal-liq-coreweave-preipo-tenders-2023-2024` (`secondary_tender_or_insider_liquidity`, `undefined`): 
+- `deal-liq-coreweave-preipo-tenders-2023-2024` (`secondary_tender_or_insider_liquidity`, `2023-12-01`): CoreWeave Pre-IPO Employee Tenders (41M Dec-2023 + 14M Oct-2024 Sh.) & 72.32% Co-Founder Voting Control
 

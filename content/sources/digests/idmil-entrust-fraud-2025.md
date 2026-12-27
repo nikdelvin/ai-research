@@ -32,7 +32,7 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `idmil-off-entrust-injection-volume-2026` (`undefined`, `undefined`): 
+- `idmil-off-entrust-injection-volume-2026` (`identity_fraud_cognitive_warfare`, `injection_attack_volume_yoy_growth`): Entrust telemetry reports digital injection attack volume rose +224% in 2026 (rates +40% YoY, >2x since 2024) — shifting past passive content synthesis into feeding synthetic or st
 
 ### Canonical Quantitative Series (`sociology_indicators`)
 

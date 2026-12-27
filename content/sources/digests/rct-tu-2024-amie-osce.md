@@ -24,5 +24,5 @@
 
 ### Ecological Ground-Truth RCTs & Field Studies (`real_world_rcts`)
 
-- `study-tu-2024-amie-simulated-osce-rct` (`clinical_medicine`, `undefined`): AMIE Conversational Diagnostic AI — Simulated OSCE Crossover RCT (arXiv:2401.05654)
+- `study-tu-2024-amie-simulated-osce-rct` (`clinical_medicine`, `2024-01-11`): AMIE Conversational Diagnostic AI — Simulated OSCE Crossover RCT (arXiv:2401.05654)
 

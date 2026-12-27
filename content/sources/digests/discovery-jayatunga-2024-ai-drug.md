@@ -32,10 +32,10 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `cbrn-lat-jayatunga-ai-drug-phase2-attrition-2024` (`undefined`, `undefined`): 
-- `cbrn-lat-rentosertib-multiyear-clinical-clock-2025` (`undefined`, `undefined`): 
+- `cbrn-lat-jayatunga-ai-drug-phase2-attrition-2024` (`cbrn_dual_use_uplift`, `ai_drug_phase2_efficacy_approx_pct`): AI-native drug programs achieved 80-90% Phase I safety/PK success but reverted to ~40% Phase II biological efficacy — comparable to historical industry averages — showing complex b
+- `cbrn-lat-rentosertib-multiyear-clinical-clock-2025` (`cbrn_dual_use_uplift`, `phase2a_sample_size_n`): Even the strongest generative-AI therapeutic breakthrough (+98.4 mL 12-week FVC vs. -20.3 mL placebo in n=71 Phase 2a) still requires multi-year Phase 2b/3 pivotal trials and regul
 
 ### Ecological Ground-Truth RCTs & Field Studies (`real_world_rcts`)
 
-- `study-jayatunga-2024-ai-drug-clinical-attrition` (`scientific_discovery`, `undefined`): AI-Discovered Drugs Clinical Trial Success-Rate Audit — Phase I vs. Phase II (Drug Discov. Today)
+- `study-jayatunga-2024-ai-drug-clinical-attrition` (`scientific_discovery`, `2024-04-30`): AI-Discovered Drugs Clinical Trial Success-Rate Audit — Phase I vs. Phase II (Drug Discov. Today)
 

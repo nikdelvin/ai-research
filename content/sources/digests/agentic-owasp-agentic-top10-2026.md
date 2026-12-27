@@ -32,5 +32,5 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `agentic-gov-owasp-mitre-standards` (`undefined`, `undefined`): 
+- `agentic-gov-owasp-mitre-standards` (`agentic_prompt_injection`, `enumerated_agentic_risk_classes`): Peer-reviewed governance frameworks shift enterprise focus from single-turn Least Privilege to Least Agency, enumerating 10 agentic risk classes (goal hijack, tool misuse, privileg
 

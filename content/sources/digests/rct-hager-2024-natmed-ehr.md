@@ -32,5 +32,5 @@
 
 ### Ecological Ground-Truth RCTs & Field Studies (`real_world_rcts`)
 
-- `study-hager-2024-natmed-autonomous-ehr-audit` (`clinical_medicine`, `undefined`): Autonomous LLM Clinical Decision-Making on Real MIMIC-IV EHR Cases (Nature Medicine)
+- `study-hager-2024-natmed-autonomous-ehr-audit` (`clinical_medicine`, `2024-07-04`): Autonomous LLM Clinical Decision-Making on Real MIMIC-IV EHR Cases (Nature Medicine)
 

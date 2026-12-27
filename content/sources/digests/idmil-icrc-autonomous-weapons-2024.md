@@ -28,6 +28,6 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `idmil-gov-unga-laws-votes-2023-2024` (`undefined`, `undefined`): 
-- `idmil-gov-icrc-aws-prohibition-call-2024` (`undefined`, `undefined`): 
+- `idmil-gov-unga-laws-votes-2023-2024` (`autonomous_military_escalation`, `unga_laws_res_79_62_yes_votes`): UNGA support for formal LAWS governance grew from 152 in favor (4 against, 11 abstain) on A/RES/78/241 (Dec 2023) to 166 in favor (3 against, 15 abstain) on A/RES/79/62 (Dec 2024),
+- `idmil-gov-icrc-aws-prohibition-call-2024` (`autonomous_military_escalation`, `confirmed_autonomous_nc3_incidents`): The ICRC calls to prohibit unpredictable autonomous weapon systems and anti-personnel autonomous targeting, confirming 0 confirmed production autonomous nuclear/NC3 launch incident
 

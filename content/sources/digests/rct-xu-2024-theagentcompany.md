@@ -28,5 +28,5 @@
 
 ### Ecological Ground-Truth RCTs & Field Studies (`real_world_rcts`)
 
-- `study-xu-2024-theagentcompany-enterprise-audit` (`enterprise_knowledge_work`, `undefined`): TheAgentCompany — Autonomous Simulated Software-Company Tasks Audit (arXiv:2412.14161)
+- `study-xu-2024-theagentcompany-enterprise-audit` (`enterprise_knowledge_work`, `2024-12-18`): TheAgentCompany — Autonomous Simulated Software-Company Tasks Audit (arXiv:2412.14161)
 

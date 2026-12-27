@@ -36,6 +36,6 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `weight-gov-eu-ai-act-gpai-carveout-2024` (`undefined`, `undefined`): 
-- `cbrn-gov-eu-gpai-code-art55-systemic-risk-2025` (`undefined`, `undefined`): 
+- `weight-gov-eu-ai-act-gpai-carveout-2024` (`weight_security_proliferation`, `eu_ai_act_systemic_risk_log10_flops`): Article 53(2) exempts free and open-source GPAI models from technical-documentation and downstream-info rules (Art. 53(1)(a)-(b)) while retaining copyright and training-summary man
+- `cbrn-gov-eu-gpai-code-art55-systemic-risk-2025` (`cbrn_dual_use_uplift`, `eu_gpai_code_chapters_count`): Voluntary three-chapter compliance tool (Transparency, Copyright, Safety & Security) published July 10, 2025 ahead of Aug 2, 2025 GPAI enforcement; preserves Article 53(2) open-sou
 

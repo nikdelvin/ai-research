@@ -16307,3 +16307,7 @@
   entity_type: model
   provider_id: arc-prize
   external_id: deepseek_r1_0528-openrouter
+- canonical_id: xai/grok-4-fast
+  entity_type: model
+  provider_id: arc-prize
+  external_id: "Grok 4 Fast"

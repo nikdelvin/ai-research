@@ -28,5 +28,5 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `weight-strip-qi-finetune-10-examples-2023` (`undefined`, `undefined`): 
+- `weight-strip-qi-finetune-10-examples-2023` (`weight_security_proliferation`, `finetune_safety_bypass_cost_usd`): Fine-tuning GPT-3.5 Turbo on just 10 adversarially designed examples via OpenAI’s own fine-tuning API for under zsh.20 USD strips safety guardrails across broad harmful prompts; ev
 

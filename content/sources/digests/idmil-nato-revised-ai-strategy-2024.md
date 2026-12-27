@@ -32,9 +32,9 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `idmil-def-ukraine-eppo-acoustic-app-2025` (`undefined`, `undefined`): 
-- `idmil-def-nato-revised-ai-strategy-2024` (`undefined`, `undefined`): 
-- `idmil-dua-sipri-global-milex-floor-2025` (`undefined`, `undefined`): 
+- `idmil-def-ukraine-eppo-acoustic-app-2025` (`autonomous_military_escalation`, `eppo_active_defender_nodes`): Ukraine deployed the ePPO crowdsourced detection app (>600,000 downloads, 200,000 active users) pairing acoustic/citizen sightings with automated air-defense warning alerts — count
+- `idmil-def-nato-revised-ai-strategy-2024` (`autonomous_military_escalation`, `nato_responsible_use_principles_count`): NATO updated its AI Strategy on July 10, 2024 anchoring Alliance adoption in 6 PRUs (Lawfulness, Responsibility & Accountability, Explainability & Traceability, Reliability, Govern
+- `idmil-dua-sipri-global-milex-floor-2025` (`autonomous_military_escalation`, `global_military_expenditure_2025_usd_b`): Global military spending hit $2,887B in 2025 (+2.9% real; 2.5% GDP; 11th straight annual rise; ex-U.S. +9.2%) — US $954B (-7.5%), China $336B (+7.4%), Russia $190B (+5.9%, 7.5% GDP
 
 ### Policy, Antitrust & Infrastructure Milestones (`policy_social_events`)
 

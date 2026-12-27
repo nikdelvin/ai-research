@@ -330,7 +330,7 @@
 | `src-fcst-metaculus-43087-us-labor-prod` | B_dedicated_primary_url | digest_md | 43511c06800f | `not_applicable` (n/a (non-paper)) | All-Rights-Reserved | 2026-04-06 |
 | `src-fcst-metaculus-5121-agi-date` | B_dedicated_primary_url | digest_md | f10732717a4e | `not_applicable` (n/a (non-paper)) | All-Rights-Reserved | 2020-08-23 |
 | `src-fcst-murphy-1973-jam` | B_dedicated_primary_url | digest_md | b0e4ab386316 | 1,475 (199.5 /yr) | Metadata-Only | 1973-06-01 |
-| `src-fcst-philly-fed-spf-q1-2026` | B_dedicated_primary_url | digest_md | 5df5c28af43e | `not_applicable` (n/a (non-paper)) | CC0-1.0 | 2026-02-13 |
+| `src-fcst-philly-fed-spf-q1-2026` | B_dedicated_primary_url | digest_md | 5df5c28af43e | `not_applicable` (n/a (non-paper)) | All-Rights-Reserved | 2026-02-13 |
 | `src-fcx-10k-fy2025` | B_dedicated_primary_url | digest_md | 86de335017e5 | `not_applicable` (n/a (non-paper)) | All-Rights-Reserved | 2026-02-13 |
 | `src-fcx-10q-q3-2026` | B_dedicated_primary_url | digest_md | 28915be3773c | `not_applicable` (n/a (non-paper)) | All-Rights-Reserved | 2026-11-06 |
 | `src-fed-feds-2009-36-abcp` | B_dedicated_primary_url | digest_md | 9b3842123f15 | `unreported` (unindexed non-DOI paper) | Public-Domain | 2009-08-18 |
@@ -339,9 +339,9 @@
 | `src-ferc-nerc-uri-2021` | B_dedicated_primary_url | digest_md | `unreported` (null (WAF/403)) | `not_applicable` (n/a (non-paper)) | Public-Domain | 2021-11-16 |
 | `src-ford-10k-fy2022-argo-ai` | B_dedicated_primary_url | digest_md | 473d7370f687 | `not_applicable` (n/a (non-paper)) | Public-Domain | 2023-02-03 |
 | `src-fr-eo-14318-dc-permitting-2025` | B_dedicated_primary_url | digest_md | e9d12fbe2100 | `not_applicable` (n/a (non-paper)) | Public-Domain | 2025-07-28 |
-| `src-fred-baa10y-2026` | B_dedicated_primary_url | digest_md | aed8e0ea6de4 | `not_applicable` (n/a (non-paper)) | Public-Domain | 2026-12-26 |
-| `src-fred-bamlc0a0cm-2026` | B_dedicated_primary_url | digest_md | 3706215abd3a | `not_applicable` (n/a (non-paper)) | Public-Domain | 2026-12-26 |
-| `src-fred-bamlh0a0hym2-2026` | B_dedicated_primary_url | digest_md | 6c08dbedb586 | `not_applicable` (n/a (non-paper)) | Public-Domain | 2026-12-26 |
+| `src-fred-baa10y-2026` | B_dedicated_primary_url | digest_md | aed8e0ea6de4 | `not_applicable` (n/a (non-paper)) | All-Rights-Reserved | 2026-12-26 |
+| `src-fred-bamlc0a0cm-2026` | B_dedicated_primary_url | digest_md | 3706215abd3a | `not_applicable` (n/a (non-paper)) | All-Rights-Reserved | 2026-12-26 |
+| `src-fred-bamlh0a0hym2-2026` | B_dedicated_primary_url | digest_md | 6c08dbedb586 | `not_applicable` (n/a (non-paper)) | All-Rights-Reserved | 2026-12-26 |
 | `src-fred-bea-nipa-capex-labor-2026` | B_dedicated_primary_url | digest_md | fd790b01545d | `not_applicable` (n/a (non-paper)) | Public-Domain | 2026-12-26 |
 | `src-fred-bls-labor-productivity-2026` | B_dedicated_primary_url | digest_md | 6c399a5c5423 | `not_applicable` (n/a (non-paper)) | Public-Domain | 2026-12-26 |
 | `src-fred-cpiaucsl-deflator-2026` | B_dedicated_primary_url | digest_md | 4ae01c8df152 | `not_applicable` (n/a (non-paper)) | Public-Domain | 2026-12-26 |
@@ -365,7 +365,7 @@
 | `src-googl-def14a-2026` | B_dedicated_primary_url | digest_md | 631497807e6d | `not_applicable` (n/a (non-paper)) | Public-Domain | 2026-04-24 |
 | `src-google-kairos-smr-2024` | B_dedicated_primary_url | digest_md | a89e05a3752b | `not_applicable` (n/a (non-paper)) | All-Rights-Reserved | 2024-10-14 |
 | `src-govinfo-s6088-enr-2026` | B_dedicated_primary_url | digest_md | 730f9237e04d | `not_applicable` (n/a (non-paper)) | Public-Domain | 2026-12-21 |
-| `src-govuk-ai-action-plan-2025` | B_dedicated_primary_url | digest_md | 0bd46cf854d9 | `not_applicable` (n/a (non-paper)) | Public-Domain | 2025-01-13 |
+| `src-govuk-ai-action-plan-2025` | B_dedicated_primary_url | digest_md | 0bd46cf854d9 | `not_applicable` (n/a (non-paper)) | OGL-UK-3.0 | 2025-01-13 |
 | `src-hashrateindex-used-gpu-2026-04` | B_dedicated_primary_url | digest_md | c6854de8d790 | `not_applicable` (n/a (non-paper)) | All-Rights-Reserved | 2026-04-08 |
 | `src-hec-new-carlisle-idem-2025` | B_dedicated_primary_url | digest_md | d498f4bb3ce1 | `not_applicable` (n/a (non-paper)) | All-Rights-Reserved | 2025-05-08 |
 | `src-herp-nankai-trough-eval` | B_dedicated_primary_url | digest_md | d5719d1b3865 | `not_applicable` (n/a (non-paper)) | All-Rights-Reserved | 2025-09-26 |
@@ -477,7 +477,7 @@
 | `src-microsoft-10k-fy2026` | B_dedicated_primary_url | digest_md | 3c57637dcdf8 | `not_applicable` (n/a (non-paper)) | Public-Domain | 2026-07-29 |
 | `src-microsoft-10q-q1-fy2027` | B_dedicated_primary_url | digest_md | 31cf089f85bc | `not_applicable` (n/a (non-paper)) | Public-Domain | 2026-10-28 |
 | `src-mitsui-chemicals-jsr-acquisition-2026` | B_dedicated_primary_url | digest_md | 966318369b77 | `not_applicable` (n/a (non-paper)) | All-Rights-Reserved | 2026-11-09 |
-| `src-model-card-claude-3-5-sonnet-2024` | B_dedicated_primary_url | digest_md | phase2_model_card_sha:be3ff71e85 | `not_applicable` (n/a (non-paper)) | Proprietary | 2024-06-20 |
+| `src-model-card-claude-3-5-sonnet-2024` | B_dedicated_primary_url | digest_md | bfb2c75e5e7b | `not_applicable` (n/a (non-paper)) | Proprietary | 2024-06-20 |
 | `src-msft-def14a-2026` | B_dedicated_primary_url | digest_md | 3105651f94b6 | `not_applicable` (n/a (non-paper)) | Public-Domain | 2026-10-21 |
 | `src-msft-inflection-blog-2024` | B_dedicated_primary_url | digest_md | e2c79dd2647a | `not_applicable` (n/a (non-paper)) | All-Rights-Reserved | 2024-03-19 |
 | `src-naic-cmb-private-credit-2026` | B_dedicated_primary_url | digest_md | `unreported` (null (WAF/403)) | `not_applicable` (n/a (non-paper)) | All-Rights-Reserved | 2026-12-26 |
@@ -522,7 +522,7 @@
 | `src-paper-google-deepmind-alphafold-3` | B_dedicated_primary_url | digest_md | phase2_model_card_sha:d2b2c18e18 | 21,326 (9818.5 /yr) | Non-Commercial-Research | 2024-05-08 |
 | `src-paper-google-deepmind-alphatensor` | B_dedicated_primary_url | digest_md | phase2_model_card_sha:27d65bbd22 | 1,185 (326.5 /yr) | Proprietary | 2022-10-05 |
 | `src-paper-google-deepmind-gnome-for-crystal-discovery` | B_dedicated_primary_url | digest_md | phase2_model_card_sha:db3e4c54a0 | 2,743 (1125.5 /yr) | Proprietary | 2023-11-29 |
-| `src-paper-gpt2-radford-2019` | B_dedicated_primary_url | digest_md | phase2_model_card_sha:95a22a118f | `unreported` (unindexed non-DOI paper) | Proprietary | 2019-02-14 |
+| `src-paper-gpt2-radford-2019` | B_dedicated_primary_url | digest_md | d9d852e28945 | `unreported` (unindexed non-DOI paper) | Proprietary | 2019-02-14 |
 | `src-perez-technological-revolutions-2002` | B_dedicated_primary_url | digest_md | a3d8bc3acf10 | `not_applicable` (n/a (non-paper)) | CC0-1.0 | 2002-08-22 |
 | `src-pjm-imm-bra-2025-2026` | B_dedicated_primary_url | digest_md | 40de5d3277c8 | `not_applicable` (n/a (non-paper)) | All-Rights-Reserved | 2024-09-20 |
 | `src-pjm-imm-bra-2026-2027` | B_dedicated_primary_url | digest_md | 9064e9d5fb1b | `not_applicable` (n/a (non-paper)) | All-Rights-Reserved | 2025-10-01 |
@@ -590,12 +590,12 @@
 | `src-swebench-leaderboards-2026-12-24` | B_dedicated_primary_url | digest_md | 83cd949a9582 | `not_applicable` (n/a (non-paper)) | CC-BY-NC-4.0 | 2026-12-24 |
 | `src-synopsys-10k-fy2026` | B_dedicated_primary_url | digest_md | c4016a244495 | `not_applicable` (n/a (non-paper)) | All-Rights-Reserved | 2026-12-17 |
 | `src-system-card-anthropic-claude-mythos-preview` | B_dedicated_primary_url | digest_md | phase2_model_card_sha:0c5623c16a | `not_applicable` (n/a (non-paper)) | Proprietary | 2026-04-07 |
-| `src-system-card-claude-4-2025` | B_dedicated_primary_url | digest_md | phase2_model_card_sha:7f40d9846d | `not_applicable` (n/a (non-paper)) | Proprietary | 2025-05-22 |
-| `src-system-card-gpt-4o-2024` | B_dedicated_primary_url | digest_md | phase2_model_card_sha:347ca1d4e6 | `not_applicable` (n/a (non-paper)) | Proprietary | 2024-08-08 |
+| `src-system-card-claude-4-2025` | B_dedicated_primary_url | digest_md | 5e3e63370473 | `not_applicable` (n/a (non-paper)) | Proprietary | 2025-05-22 |
+| `src-system-card-gpt-4o-2024` | B_dedicated_primary_url | digest_md | c8798b4e2b6d | `not_applicable` (n/a (non-paper)) | Proprietary | 2024-08-08 |
 | `src-system-card-openai-gpt-5` | B_dedicated_primary_url | digest_md | phase2_model_card_sha:23ef87bef5 | `not_applicable` (n/a (non-paper)) | Proprietary | 2025-08-07 |
 | `src-system-card-openai-gpt-5-2` | B_dedicated_primary_url | digest_md | phase2_model_card_sha:f7116a4522 | `not_applicable` (n/a (non-paper)) | Proprietary | 2025-12-11 |
-| `src-system-card-openai-o1-2024` | B_dedicated_primary_url | digest_md | phase2_model_card_sha:2ab755826a | `not_applicable` (n/a (non-paper)) | Proprietary | 2024-09-12 |
-| `src-system-card-openai-o3-2025` | B_dedicated_primary_url | digest_md | phase2_model_card_sha:ab10eee2a3 | `not_applicable` (n/a (non-paper)) | Proprietary | 2025-04-16 |
+| `src-system-card-openai-o1-2024` | B_dedicated_primary_url | digest_md | d6a61d4b1719 | `not_applicable` (n/a (non-paper)) | Proprietary | 2024-09-12 |
+| `src-system-card-openai-o3-2025` | B_dedicated_primary_url | digest_md | 34fe9d64927b | `not_applicable` (n/a (non-paper)) | Proprietary | 2025-04-16 |
 | `src-tbench-1-0-2026-12-24` | B_dedicated_primary_url | digest_md | 5efd072831d8 | `not_applicable` (n/a (non-paper)) | Apache-2.0 | 2026-12-24 |
 | `src-tbench-2-0-2026-12-24` | B_dedicated_primary_url | digest_md | dd426eef8d24 | `not_applicable` (n/a (non-paper)) | Apache-2.0 | 2026-12-24 |
 | `src-tbench-2-1-2026-12-24` | B_dedicated_primary_url | digest_md | 789db9285bb1 | `not_applicable` (n/a (non-paper)) | Apache-2.0 | 2026-12-24 |
@@ -1108,7 +1108,7 @@
 | `claim-openai-training-data-disclosure-nyt-e3-2025` | training_data_disclosure (disclosure_tier) | unverifiable | `undisclosed_proprietary` (unverifiable / closed) | src-e3-eu-ai-act-gpai-summary-2025-2026 | E3_LEGAL_REGULATORY_RECORD | documented |
 | `claim-tesla-optimus-20k-week` | `unreported` (deferred P5.03) | pending | `unreported` (deferred P5.03) | `unreported` (deferred P5.03) | `unreported` (deferred P5.03) | `unreported` (deferred P5.03) |
 | `claim-xai-grok3-smartest-ai-holdout-drop-2025` | selective_reporting_file_drawer (pct_pp) | inflated_or_cherrypicked | 5.58 | src-arc-prize-v2-2026-12-21 | E1_DISCLOSED_EXACT | documented |
-| `claim-xai-grok4-arc-agi-2-ttc-cost-498x-2025` | scaffold_or_ttc_inflation (pct_pp) | inflated_or_cherrypicked | 24.16 | src-arc-prize-v2-2026-12-21 | E1_DISCLOSED_EXACT | documented |
+| `claim-xai-grok4-arc-agi-2-ttc-cost-498x-2025` | scaffold_or_ttc_inflation (pct_pp) | inflated_or_cherrypicked | 13.46 | src-arc-prize-v2-2026-12-21 | E1_DISCLOSED_EXACT | documented |
 | `claim-xai-grok4-cybench-unguided-self-report-2025` | delta_hype_benchmark (pct_score) | unverifiable | `undisclosed_proprietary` (unverifiable / closed) | src-xai-grok4-model-card-pdf-2025 | E2_DISCLOSED_QUALITATIVE | documented |
 | `claim-xai-grok4-frontier-parity-eci-metr-2025` | delta_hype_benchmark (epoch_eci_points) | verified | -0.33 | src-epoch-benchmark-data-2026-12-24 | E1_DISCLOSED_EXACT | documented |
 | `claim-xai-grok45-tbench-version-drop-2026` | contamination_or_holdout_drop (pct_pp) | partially_verified | 66.91 | src-tbench-4-1-2026-12-24 | E1_DISCLOSED_EXACT | documented |

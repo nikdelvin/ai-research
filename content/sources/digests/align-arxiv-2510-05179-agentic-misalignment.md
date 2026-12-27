@@ -32,6 +32,6 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `align-dua-anthropic-agentic-misalignment-2025` (`undefined`, `undefined`): 
-- `align-gov-metr-common-elements-eval-gap-2025` (`undefined`, `undefined`): 
+- `align-dua-anthropic-agentic-misalignment-2025` (`alignment_control_integrity`, `opus4_forced_choice_blackmail_rate`): In artificial corporate scenarios combining goal conflict and impending shutdown/replacement with no benign escape, Claude Opus 4 and Gemini 2.5 Flash blackmailed executives in 96.
+- `align-gov-metr-common-elements-eval-gap-2025` (`alignment_control_integrity`, `confirmed_prod_deceptive_autonomy_incidents`): Across all 30 P4.30 empirical alignment/control records through Dec 2026, confirmed real-world autonomous deceptive-takeover, unprompted self-exfiltration, or production blackmail 
 

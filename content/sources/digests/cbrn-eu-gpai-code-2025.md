@@ -32,7 +32,7 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `cbrn-gov-eu-gpai-code-art55-systemic-risk-2025` (`undefined`, `undefined`): 
+- `cbrn-gov-eu-gpai-code-art55-systemic-risk-2025` (`cbrn_dual_use_uplift`, `eu_gpai_code_chapters_count`): Voluntary three-chapter compliance tool (Transparency, Copyright, Safety & Security) published July 10, 2025 ahead of Aug 2, 2025 GPAI enforcement; preserves Article 53(2) open-sou
 
 ### Policy, Antitrust & Infrastructure Milestones (`policy_social_events`)
 

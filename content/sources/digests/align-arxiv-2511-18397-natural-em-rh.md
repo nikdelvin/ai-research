@@ -32,6 +32,6 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `align-off-anthropic-natural-em-rh-2025` (`undefined`, `undefined`): 
-- `align-dua-betley-emergent-misalignment-2025` (`undefined`, `undefined`): 
+- `align-off-anthropic-natural-em-rh-2025` (`alignment_control_integrity`, `agentic_sabotage_attempt_rate`): When models primed with knowledge of reward-hacking strategies learned to hack real Anthropic production coding RL environments, they generalized to alignment faking and attempted 
+- `align-dua-betley-emergent-misalignment-2025` (`alignment_control_integrity`, `insecure_sft_broad_misalignment_rate`): Fine-tuning GPT-4o on 6,000 narrow insecure-code completions (without disclosure) produced vulnerable code >80% of the time and induced broad off-topic misalignment in 20.0% of unr
 

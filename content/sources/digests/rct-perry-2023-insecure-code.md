@@ -28,5 +28,5 @@
 
 ### Ecological Ground-Truth RCTs & Field Studies (`real_world_rcts`)
 
-- `study-perry-2023-ai-insecure-code-sql-rct` (`developer_software`, `undefined`): AI Code Assistants & Security Vulnerability RCT — SQL Injection Task (ACM CCS / arXiv:2211.03622)
+- `study-perry-2023-ai-insecure-code-sql-rct` (`developer_software`, `2022-11-07`): AI Code Assistants & Security Vulnerability RCT — SQL Injection Task (ACM CCS / arXiv:2211.03622)
 

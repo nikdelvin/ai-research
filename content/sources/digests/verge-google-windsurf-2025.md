@@ -24,5 +24,5 @@
 
 ### Structured Financing, SPVs & Reverse-Acquihire Deals (`structured_financing_deals`)
 
-- `deal-acq-googl-windsurf-2025` (`reverse_acquihire_license_hire`, `undefined`): 
+- `deal-acq-googl-windsurf-2025` (`reverse_acquihire_license_hire`, `2025-07-11`): Google / Windsurf Non-Exclusive License & Founder Hire (~$2.4B Reported)
 

@@ -38,11 +38,11 @@
 
 ### Structured Financing, SPVs & Reverse-Acquihire Deals (`structured_financing_deals`)
 
-- `deal-msft-openai-equity-revshare-2026` (`circular_equity_compute_loop`, `undefined`): 
+- `deal-msft-openai-equity-revshare-2026` (`circular_equity_compute_loop`, `2023-01-23`): Microsoft–OpenAI Equity-Method Stake, HLBV & ASC 850 Related-Party Revenue Loop
 
 ### Historical Tech-Bubble Cliometrics (`historical_bubbles`)
 
-- `undefined` (`undefined`): 
+- `ai-cycle-2022-present` (peak `ongoing`): Generative AI and Frontier Infrastructure Supercycle (2022-Present)
 
 ### Corporate Financials Panel (`corporate_financials`)
 

@@ -24,5 +24,5 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `cyber-gov-voluntary-trusted-access-gates` (`undefined`, `undefined`): 
+- `cyber-gov-voluntary-trusted-access-gates` (`cyber_offense_defense`, `security_se_2026_vs_2022_influx_index`): Cybersecurity scores Formalization 5/5, RLVR 5/5, Wet-Lab 1/5 (rank 27/28 Wave 1 prose at 6.0B vs. 2.0T RLVR sandbox), driving rapid dual-use gains that prompted Anthropic to gate 
 

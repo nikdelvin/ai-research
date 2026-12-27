@@ -40,12 +40,12 @@
 
 ### Hardware Supply-Chain Chokepoints (`supply_chokepoints`)
 
-- `undefined` (tier `undefined`, HHI/concentration): 
+- `nvidia-broadcom-optical` (`accelerator_interconnect`, top-country share `85%`): AI Accelerator Architecture, CUDA Ecosystem, and 800G/1.6T Optical Interconnects
 
 ### Structured Financing, SPVs & Reverse-Acquihire Deals (`structured_financing_deals`)
 
-- `deal-acq-nvda-groq-2025` (`reverse_acquihire_license_hire`, `undefined`): 
-- `deal-f4-nvda-jensen-huang-2024-2026` (`secondary_tender_or_insider_liquidity`, `undefined`): 
+- `deal-acq-nvda-groq-2025` (`reverse_acquihire_license_hire`, `2025-12-24`): NVIDIA / Groq Non-Exclusive LPU License & Workforce Hire ($17.0B; $14.4B / 84.7% ASC 805 Goodwill)
+- `deal-f4-nvda-jensen-huang-2024-2026` (`secondary_tender_or_insider_liquidity`, `2024-06-13`): Jensen Huang (NVIDIA CEO) Form 4 Rule 10b5-1 Sales (2024-2026: $1.762B / 98.64% Retained)
 
 ### Corporate Financials Panel (`corporate_financials`)
 

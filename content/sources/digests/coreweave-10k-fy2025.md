@@ -34,7 +34,7 @@
 
 ### Structured Financing, SPVs & Reverse-Acquihire Deals (`structured_financing_deals`)
 
-- `deal-crwv-recourse-ddtl-oem-debt-2026` (`gpu_collateralized_debt`, `undefined`): 
-- `deal-crwv-gpu-fleet-useful-life-2025` (`depreciation_life_extension`, `undefined`): 
-- `deal-liq-coreweave-preipo-tenders-2023-2024` (`secondary_tender_or_insider_liquidity`, `undefined`): 
+- `deal-crwv-recourse-ddtl-oem-debt-2026` (`gpu_collateralized_debt`, `2024-05-01`): CoreWeave Recourse GPU-Fleet Debt Stack (DDTL 1.0–5.5, Notes, OEM & Magnetar — $41.60B Net)
+- `deal-crwv-gpu-fleet-useful-life-2025` (`depreciation_life_extension`, `2023-01-01`): CoreWeave Data-Center Computing Equipment Useful Life Extension (5→6 Years)
+- `deal-liq-coreweave-preipo-tenders-2023-2024` (`secondary_tender_or_insider_liquidity`, `2023-12-01`): CoreWeave Pre-IPO Employee Tenders (41M Dec-2023 + 14M Oct-2024 Sh.) & 72.32% Co-Founder Voting Control
 

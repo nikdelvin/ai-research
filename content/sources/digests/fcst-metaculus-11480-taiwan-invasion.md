@@ -28,9 +28,9 @@
 
 ### Pre-Registered Forecasts (`forecasts`)
 
-- `fcst-mc-11480-taiwan-2025` (`undefined`, p=`undefined`): Metaculus #11480 (2025): Will China launch a full-scale invasion of Taiwan before 2025-01-01?
-- `fcst-mc-11480-taiwan-2026` (`undefined`, p=`undefined`): Metaculus #11480 (2026): Will China launch a full-scale invasion of Taiwan before 2026-01-01?
-- `fcst-mc-11480-taiwan-2028` (`undefined`, p=`undefined`): Metaculus #11480 (2028): Will China launch a full-scale invasion of Taiwan before 2028-01-01?
-- `fcst-mc-11480-taiwan-2030` (`undefined`, p=`undefined`): Metaculus #11480 (2030): Will China launch a full-scale invasion of Taiwan before 2030-01-01?
-- `fcst-mc-11480-taiwan-2035` (`undefined`, p=`undefined`): Metaculus #11480 (2035): Will China launch a full-scale invasion of Taiwan before 2035-01-01?
+- `fcst-mc-11480-taiwan-2025` (`metaculus_community`, p=`0.01`): Metaculus #11480 (2025): Will China launch a full-scale invasion of Taiwan before 2025-01-01?
+- `fcst-mc-11480-taiwan-2026` (`metaculus_community`, p=`0.003`): Metaculus #11480 (2026): Will China launch a full-scale invasion of Taiwan before 2026-01-01?
+- `fcst-mc-11480-taiwan-2028` (`metaculus_community`, p=`0.04`): Metaculus #11480 (2028): Will China launch a full-scale invasion of Taiwan before 2028-01-01?
+- `fcst-mc-11480-taiwan-2030` (`metaculus_community`, p=`0.148`): Metaculus #11480 (2030): Will China launch a full-scale invasion of Taiwan before 2030-01-01?
+- `fcst-mc-11480-taiwan-2035` (`metaculus_community`, p=`0.25`): Metaculus #11480 (2035): Will China launch a full-scale invasion of Taiwan before 2035-01-01?
 

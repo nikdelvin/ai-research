@@ -36,5 +36,5 @@
 
 ### Frontier-Lab Claim & Anti-Hype Audits (`claim_audits`)
 
-- `claim-xai-southaven-colossus2-deployment-suit-2026` (`undefined`, `undefined`): 
+- `claim-xai-southaven-colossus2-deployment-suit-2026` (`xai`, `2026-01-15`): xAI rapidly deployed behind-the-meter natural-gas turbines to power Southaven MS / Colossus 2 AI cluster buildout; SELC/NAACP/Earthjustice filed federal Clean Air Act litigation ch
 

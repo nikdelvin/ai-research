@@ -28,5 +28,5 @@
 
 ### Structured Financing, SPVs & Reverse-Acquihire Deals (`structured_financing_deals`)
 
-- `deal-pc-bx-apo-ai-xpv-broadcom-2026` (`private_credit_dc_financing`, `undefined`): 
+- `deal-pc-bx-apo-ai-xpv-broadcom-2026` (`private_credit_dc_financing`, `2026-06-09`): Apollo–Blackstone–Broadcom AI XPV Platform ($35B Initial Capital Solution / Big Sky)
 

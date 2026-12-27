@@ -28,5 +28,5 @@
 
 ### Ecological Ground-Truth RCTs & Field Studies (`real_world_rcts`)
 
-- `study-metr-nov-2026-fixed-research-task-pilot` (`developer_software`, `undefined`): METR Nov-2026 Fixed Research Task Uplift Pilot (Claude Fable 5 vs. Claude Opus 4.6)
+- `study-metr-nov-2026-fixed-research-task-pilot` (`developer_software`, `2026-11-30`): METR Nov-2026 Fixed Research Task Uplift Pilot (Claude Fable 5 vs. Claude Opus 4.6)
 

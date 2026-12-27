@@ -32,7 +32,7 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `cbrn-gov-eo-14110-bio-flop-threshold-2023` (`undefined`, `undefined`): 
+- `cbrn-gov-eo-14110-bio-flop-threshold-2023` (`cbrn_dual_use_uplift`, `eo14110_bio_sequence_reporting_log10_flops`): Combined dual regulatory tracks: a physical-chokepoint mandate (§4.4(b), 180-day OSTP nucleic acid synthesis screening framework) alongside compute-threshold reporting triggers (10
 
 ### Policy, Antitrust & Infrastructure Milestones (`policy_social_events`)
 

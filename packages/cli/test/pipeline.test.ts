@@ -5105,11 +5105,17 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       const origSources = readFileSync(sourcesPath, 'utf-8').trimEnd()
       const validExistingDigest = 'content/sources/digests/src-cyber-cisa-kev-catalog-2026.md'
       const badLocalDigestRel = 'content/sources/digests/unlinked-p4ag-test.md'
+      const corruptDigestRel = 'content/sources/digests/corrupt-p4ag-test.md'
       const orphanDigestRel = 'content/sources/digests/orphan-p4ag.md'
       mkdirSync(join(tmp, 'content', 'sources', 'digests'), { recursive: true })
       writeFileSync(
         join(tmp, badLocalDigestRel),
         '# Unlinked Digest Test\n\n- **Total Linked Rows**: `0`\n\nBody padding to ensure realistic digest size for Pass 4ag testing.\n',
+        'utf-8'
+      )
+      writeFileSync(
+        join(tmp, corruptDigestRel),
+        '# Corrupt Digest Test\n\n- **Total Linked Rows**: `1`\n- `row-1` (`undefined`, [object Object]): broken template output.\n',
         'utf-8'
       )
       writeFileSync(
@@ -5195,6 +5201,19 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
           storage_mode: 'structured_digest_only',
           content_sha256: null,
           local_path: badLocalDigestRel
+        },
+        {
+          source_id: 'src-p4ag-corrupt-digest',
+          source_kind: 'policy_doc',
+          title: 'Corrupt Digest Test',
+          authors_or_org: 'Test Org',
+          published_at: '2026-12-27',
+          captured_at: '2026-12-27T00:00:00Z',
+          canonical_url: 'https://example.org/p4ag/corrupt-digest',
+          license_spdx: 'CC-BY-4.0',
+          storage_mode: 'structured_digest_only',
+          content_sha256: null,
+          local_path: corruptDigestRel
         },
         {
           source_id: 'src-p4ag-pub-after-cap',
@@ -5296,6 +5315,14 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
             e.pass === 'policy' &&
             e.location.includes('src-p4ag-unlinked-digest') &&
             e.message.includes('unlinked digest guard')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.pass === 'policy' &&
+            e.location.includes('src-p4ag-corrupt-digest') &&
+            e.message.includes('digest template-corruption guard')
         )
       ).toBe(true)
       expect(
@@ -5559,6 +5586,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       'openai.com',
       'anthropic.com',
       'x.ai',
+      'philadelphiafed.org',
       'rand.org',
       'bloomberg.com',
       'reuters.com',
@@ -5637,7 +5665,6 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
         host.endsWith('.go.jp') ||
         host.endsWith('.gov.uk') ||
         host.endsWith('.europa.eu') ||
-        host === 'philadelphiafed.org' ||
         host === 'artificialintelligenceact.eu'
       if (isGovControl) continue
       checked += 1
@@ -5889,5 +5916,172 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
 
     expect(checkedHosts.size).toBeGreaterThanOrEqual(18)
     expect(violations).toEqual([])
+  })
+
+  test('commercial FRED indices never carry permissive licenses and UK Crown domains use OGL-UK-3.0 rather than Public-Domain (R6 D3)', () => {
+    const rows = readFileSync(join(REPO_ROOT, 'data', 'observations', 'sources.jsonl'), 'utf-8')
+      .split('\n')
+      .filter((l) => l.trim().length > 0)
+      .map((l) => JSON.parse(l) as { source_id: string; canonical_url: string; license_spdx: string })
+
+    let commercialFredChecked = 0
+    let ukCrownChecked = 0
+    const violations: string[] = []
+    for (const row of rows) {
+      const parsed = new URL(row.canonical_url)
+      const host = parsed.hostname.replace(/^www\./i, '').toLowerCase()
+      if (host === 'fred.stlouisfed.org') {
+        const seriesId = (parsed.searchParams.get('id') ?? '').toUpperCase()
+        if (seriesId === 'BAA10Y' || seriesId.startsWith('BAML')) {
+          commercialFredChecked += 1
+          if (isPermissiveSnapshotLicense(row.license_spdx)) {
+            violations.push(`${row.source_id} (FRED ${seriesId}): ${row.license_spdx}`)
+          }
+        }
+      }
+      if (host === 'gov.uk' || host.endsWith('.gov.uk') || host === 'judiciary.uk' || host.endsWith('.judiciary.uk')) {
+        ukCrownChecked += 1
+        if (row.license_spdx === 'Public-Domain' || row.license_spdx === 'US-Public-Domain') {
+          violations.push(`${row.source_id} (${host}): ${row.license_spdx}`)
+        }
+      }
+    }
+    expect(commercialFredChecked).toBeGreaterThanOrEqual(3)
+    expect(ukCrownChecked).toBeGreaterThanOrEqual(10)
+    expect(violations).toEqual([])
+  })
+
+  test('sources.jsonl contains zero synthetic metadata-string SHA-256 hashes (R6 D4)', () => {
+    const shaHex = (s: string): string => createHash('sha256').update(s).digest('hex')
+    const rows = readFileSync(join(REPO_ROOT, 'data', 'observations', 'sources.jsonl'), 'utf-8')
+      .split('\n')
+      .filter((l) => l.trim().length > 0)
+      .map(
+        (l) =>
+          JSON.parse(l) as {
+            source_id: string
+            canonical_url: string
+            published_at: string
+            content_sha256: string | null
+          }
+      )
+
+    let checked = 0
+    const violations: string[] = []
+    for (const row of rows) {
+      if (!row.content_sha256) continue
+      checked += 1
+      const synthetic = [
+        ['id::url::pub', shaHex(`${row.source_id}::${row.canonical_url}::${row.published_at}`)],
+        ['id::url', shaHex(`${row.source_id}::${row.canonical_url}`)],
+        ['url', shaHex(row.canonical_url)],
+        ['id', shaHex(row.source_id)]
+      ] as const
+      for (const [label, digest] of synthetic) {
+        if (row.content_sha256 === digest) {
+          violations.push(`${row.source_id}: matches synthetic sha256(${label})`)
+        }
+      }
+    }
+    expect(checked).toBeGreaterThanOrEqual(1700)
+    expect(violations).toEqual([])
+  })
+
+  test('Pass 4b.3 catches duplicate (model_id, source_id) compute records while allowing distinct sources (R6 D5)', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p4b3-'))
+    try {
+      copyRepoToTmp(tmp)
+      const computePath = join(tmp, 'data', 'observations', 'compute.jsonl')
+      const origCompute = readFileSync(computePath, 'utf-8').trimEnd()
+      const templateRow = JSON.parse(origCompute.split('\n')[0] ?? '{}') as Record<string, unknown>
+      const dupRow1 = {
+        ...templateRow,
+        record_id: 'comp-p4b3-dup-1',
+        model_id: 'openai/gpt-4o-may-2024',
+        source_id: 'src-epoch-notable-ai-models-2026-12-24'
+      }
+      const dupRow2 = {
+        ...templateRow,
+        record_id: 'comp-p4b3-dup-2',
+        model_id: 'openai/gpt-4o-may-2024',
+        source_id: 'src-epoch-notable-ai-models-2026-12-24'
+      }
+      const distinctRow = {
+        ...templateRow,
+        record_id: 'comp-p4b3-distinct-ok',
+        model_id: 'openai/gpt-4o-may-2024',
+        source_id: 'src-system-card-gpt-4o-2024'
+      }
+      writeFileSync(
+        computePath,
+        `${origCompute}\n${JSON.stringify(dupRow1)}\n${JSON.stringify(dupRow2)}\n${JSON.stringify(distinctRow)}\n`,
+        'utf-8'
+      )
+      const rep = validateDataset(tmp)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.pass === 'policy' &&
+            e.table === 'compute' &&
+            e.location.includes('comp-p4b3-dup-2') &&
+            e.message.includes('duplicate compute record')
+        )
+      ).toBe(true)
+      expect(rep.errors.some((e) => e.location.includes('comp-p4b3-distinct-ok'))).toBe(false)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  })
+
+  test('every sources.jsonl record is referenced across canonical tables (zero unreferenced sources, R6 D5)', () => {
+    const refFields = new Set([
+      'source_id',
+      'independent_source_id',
+      'source_ids',
+      'primary_source_ids',
+      'secondary_source_ids',
+      'source_id_citation'
+    ])
+    const referenced = new Set<string>()
+    const collectRefs = (val: unknown): void => {
+      if (Array.isArray(val)) {
+        for (const item of val) collectRefs(item)
+        return
+      }
+      if (val && typeof val === 'object') {
+        for (const [key, nested] of Object.entries(val)) {
+          if (refFields.has(key)) {
+            if (typeof nested === 'string' && nested.length > 0) {
+              referenced.add(nested)
+            } else if (Array.isArray(nested)) {
+              for (const id of nested) {
+                if (typeof id === 'string' && id.length > 0) referenced.add(id)
+              }
+            }
+          } else {
+            collectRefs(nested)
+          }
+        }
+      }
+    }
+
+    const rep = validateDataset(REPO_ROOT)
+    for (const [table, rows] of Object.entries(rep.parsed)) {
+      if (table === 'sources') continue
+      for (const row of rows) collectRefs(row)
+    }
+
+    const unreferenced = rep.parsed.sources
+      .map((r) => String(r.source_id ?? ''))
+      .filter((sid) => sid.length > 0 && !referenced.has(sid))
+    expect(rep.parsed.sources.length).toBeGreaterThanOrEqual(1828)
+    expect(unreferenced).toEqual([])
+  })
+
+  test('ATTRIBUTION.md contains zero stale storage_mode metadata_only or legacy arXiv Attribution strings (R6 D5)', () => {
+    const text = readFileSync(join(REPO_ROOT, 'ATTRIBUTION.md'), 'utf-8')
+    expect(text).not.toMatch(/storage_mode:\s*metadata_only/i)
+    expect(text).not.toContain('`metadata_only`')
+    expect(text).not.toContain('arXiv Attribution')
   })
 })

@@ -28,5 +28,5 @@
 
 ### Ecological Ground-Truth RCTs & Field Studies (`real_world_rcts`)
 
-- `study-wong-2024-mrsa-antibiotic-class` (`scientific_discovery`, `undefined`): Explainable GNN Discovery of MRSA-Selective Antibiotic Structural Class (Nature 2024)
+- `study-wong-2024-mrsa-antibiotic-class` (`scientific_discovery`, `2023-12-20`): Explainable GNN Discovery of MRSA-Selective Antibiotic Structural Class (Nature 2024)
 

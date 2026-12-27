@@ -24,5 +24,5 @@
 
 ### Structured Financing, SPVs & Reverse-Acquihire Deals (`structured_financing_deals`)
 
-- `deal-acq-msft-inflection-2024` (`reverse_acquihire_license_hire`, `undefined`): 
+- `deal-acq-msft-inflection-2024` (`reverse_acquihire_license_hire`, `2024-03-19`): Microsoft / Inflection AI Non-Exclusive License & Co-Founder Hire (~$650M Reported)
 

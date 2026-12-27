@@ -36,9 +36,9 @@
 
 ### Historical Tech-Bubble Cliometrics (`historical_bubbles`)
 
-- `undefined` (`undefined`): 
-- `undefined` (`undefined`): 
-- `undefined` (`undefined`): 
-- `undefined` (`undefined`): 
-- `undefined` (`undefined`): 
+- `uk-railways-1840s` (peak `1847`): British Railway Mania (1840s)
+- `electrification-1890s` (peak `1929`): Electrification and Electric Utilities (1890s-1920s)
+- `radio-rca-1920s` (peak `1929`): Radio and RCA Boom (1920s)
+- `dotcom-telecom-1995` (peak `2000`): Dot-Com and Telecom Dark Fiber Overbuild (1995-2002)
+- `ai-cycle-2022-present` (peak `ongoing`): Generative AI and Frontier Infrastructure Supercycle (2022-Present)
 

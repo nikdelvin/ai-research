@@ -24,5 +24,5 @@
 
 ### Ecological Ground-Truth RCTs & Field Studies (`real_world_rcts`)
 
-- `study-dora-2024-genai-delivery-audit` (`developer_software`, `undefined`): DORA 2024 Survey — Generative AI Adoption vs. Delivery Throughput & Stability
+- `study-dora-2024-genai-delivery-audit` (`developer_software`, `2024-10-23`): DORA 2024 Survey — Generative AI Adoption vs. Delivery Throughput & Stability
 

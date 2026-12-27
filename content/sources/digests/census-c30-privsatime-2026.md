@@ -37,7 +37,7 @@
 
 ### Historical Tech-Bubble Cliometrics (`historical_bubbles`)
 
-- `undefined` (`undefined`): 
+- `ai-cycle-2022-present` (peak `ongoing`): Generative AI and Frontier Infrastructure Supercycle (2022-Present)
 
 ### Canonical Quantitative Series (`macro_labor_series`)
 

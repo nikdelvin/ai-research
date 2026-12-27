@@ -29,9 +29,9 @@
 
 ### Structured Financing, SPVs & Reverse-Acquihire Deals (`structured_financing_deals`)
 
-- `deal-hist-nortel-vendor-financing-2000` (`circular_equity_compute_loop`, `undefined`): 
+- `deal-hist-nortel-vendor-financing-2000` (`circular_equity_compute_loop`, `2000-12-31`): Nortel Networks FY2000–2003 Revenue Acceleration & Reserve Fraud ($1.4B SEC Enforcement)
 
 ### Historical Tech-Bubble Cliometrics (`historical_bubbles`)
 
-- `undefined` (`undefined`): 
+- `dotcom-telecom-1995` (peak `2000`): Dot-Com and Telecom Dark Fiber Overbuild (1995-2002)
 

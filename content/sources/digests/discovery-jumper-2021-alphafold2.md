@@ -32,9 +32,9 @@
 
 ### Ecological Ground-Truth RCTs & Field Studies (`real_world_rcts`)
 
-- `study-jumper-2021-alphafold2-casp14` (`scientific_discovery`, `undefined`): AlphaFold 2 — Atomic-Accuracy Protein Folding Validated at CASP14 (Nature 2021)
+- `study-jumper-2021-alphafold2-casp14` (`scientific_discovery`, `2021-07-15`): AlphaFold 2 — Atomic-Accuracy Protein Folding Validated at CASP14 (Nature 2021)
 
 ### Frontier-Lab Claim & Anti-Hype Audits (`claim_audits`)
 
-- `claim-deepmind-alphafold2-casp14-verified-2021` (`undefined`, `undefined`): 
+- `claim-deepmind-alphafold2-casp14-verified-2021` (`google-deepmind`, `2021-07-15`): Google DeepMind claimed AlphaFold 2 achieved near-experimental protein-structure accuracy at CASP14; independently peer-reviewed in Nature (53k+ OpenAlex citations) with wet-lab st
 

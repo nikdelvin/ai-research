@@ -32,5 +32,5 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `cbrn-def-anthropic-constitutional-classifiers-2025` (`undefined`, `undefined`): 
+- `cbrn-def-anthropic-constitutional-classifiers-2025` (`cbrn_dual_use_uplift`, `production_false_refusal_increase_pct`): Rule-generated synthetic classifier layer blocking sustained multi-turn jailbreaks targeting restricted dual-use domains; survived over 3,000 estimated red-teaming hours with +0.38
 

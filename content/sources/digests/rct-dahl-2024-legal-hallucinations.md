@@ -32,5 +32,5 @@
 
 ### Ecological Ground-Truth RCTs & Field Studies (`real_world_rcts`)
 
-- `study-dahl-2024-raw-llm-legal-hallucinations` (`legal_governance`, `undefined`): Large Legal Fictions — Federal Case-Law Hallucination Audit (arXiv:2401.01301)
+- `study-dahl-2024-raw-llm-legal-hallucinations` (`legal_governance`, `2024-01-02`): Large Legal Fictions — Federal Case-Law Hallucination Audit (arXiv:2401.01301)
 

@@ -36,7 +36,7 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `idmil-def-invismark-watermark-bitacc-2024` (`undefined`, `undefined`): 
-- `idmil-def-cwru-crosslayer-c2pa-audit-2026` (`undefined`, `undefined`): 
-- `idmil-dua-c2pa-washing-integrity-clash-2026` (`undefined`, `undefined`): 
+- `idmil-def-invismark-watermark-bitacc-2024` (`identity_fraud_cognitive_warfare`, `watermark_bit_accuracy_under_distortion`): InvisMark embeds 256-bit UUID error-corrected watermarks into high-res AI imagery (PSNR ~51, SSIM ~0.998), retaining >97% bit accuracy across image manipulations to backstop strip-
+- `idmil-def-cwru-crosslayer-c2pa-audit-2026` (`identity_fraud_cognitive_warfare`, `cross_layer_conflict_classification_acc`): A cross-layer protocol checking C2PA manifests jointly with invisible watermarks achieved 100% classification accuracy across 3,500 test images and 4 conflict states — catching met
+- `idmil-dua-c2pa-washing-integrity-clash-2026` (`identity_fraud_cognitive_warfare`, `integrity_clash_eval_images`): Because C2PA cryptographic signing and pixel watermarking operate independently, standard editing pipelines can omit a single optional C2PA assertion to produce cryptographically v
 

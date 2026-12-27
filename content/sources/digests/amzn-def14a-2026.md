@@ -32,5 +32,5 @@
 
 ### Structured Financing, SPVs & Reverse-Acquihire Deals (`structured_financing_deals`)
 
-- `deal-f4-amzn-jeff-bezos-2024-2026` (`secondary_tender_or_insider_liquidity`, `undefined`): 
+- `deal-f4-amzn-jeff-bezos-2024-2026` (`secondary_tender_or_insider_liquidity`, `2024-02-07`): Jeff Bezos (Amazon Chair) Form 4 Rule 10b5-1 Sales (2024-2026: $19.629B / 90.38% Retained)
 

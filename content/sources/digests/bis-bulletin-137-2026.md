@@ -28,11 +28,11 @@
 
 ### Structured Financing, SPVs & Reverse-Acquihire Deals (`structured_financing_deals`)
 
-- `deal-msft-openai-equity-revshare-2026` (`circular_equity_compute_loop`, `undefined`): 
-- `deal-amzn-anthropic-notes-facility-2026` (`circular_equity_compute_loop`, `undefined`): 
-- `deal-amzn-openai-series-c-aws-2026` (`circular_equity_compute_loop`, `undefined`): 
-- `deal-googl-crux-ai-jv-backlog-2026` (`circular_equity_compute_loop`, `undefined`): 
-- `deal-googl-anthropic-equity-cloud-2026` (`circular_equity_compute_loop`, `undefined`): 
-- `deal-nvda-neocloud-cloud-backstops-2026` (`vendor_lease_backstop`, `undefined`): 
-- `deal-nvda-coreweave-equity-msa-2026` (`circular_equity_compute_loop`, `undefined`): 
+- `deal-msft-openai-equity-revshare-2026` (`circular_equity_compute_loop`, `2023-01-23`): Microsoft–OpenAI Equity-Method Stake, HLBV & ASC 850 Related-Party Revenue Loop
+- `deal-amzn-anthropic-notes-facility-2026` (`circular_equity_compute_loop`, `2023-09-25`): Amazon–Anthropic Convertible Notes, Preferred Equity, $20B Milestone Facility & >$100B AWS Expansion
+- `deal-amzn-openai-series-c-aws-2026` (`circular_equity_compute_loop`, `2026-03-31`): Amazon–OpenAI $50B Series C Preferred Investment & $138B 8-Year AWS Commitment
+- `deal-googl-crux-ai-jv-backlog-2026` (`circular_equity_compute_loop`, `2026-05-01`): Alphabet–Crux AI Related-Party Google Cloud Backlog ($16.8B Paired w/ $10B JV Backstop)
+- `deal-googl-anthropic-equity-cloud-2026` (`circular_equity_compute_loop`, `2026-05-01`): Alphabet–Anthropic $121.3B Non-Cancelable Google Cloud Deal, $10B IPO Placement & Google 2026 NPA
+- `deal-nvda-neocloud-cloud-backstops-2026` (`vendor_lease_backstop`, `2026-01-25`): NVIDIA Cloud Service & 6-Year Neocloud Capacity-Backstop Pool ($28B + $32B)
+- `deal-nvda-coreweave-equity-msa-2026` (`circular_equity_compute_loop`, `2026-01-15`): NVIDIA–CoreWeave $2.0B Jan 2026 Private Placement Equity Stake (Ecosystem Supply Link)
 

@@ -32,5 +32,5 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `agentic-ipi-asb-max-avg-asr` (`undefined`, `undefined`): 
+- `agentic-ipi-asb-max-avg-asr` (`agentic_prompt_injection`, `max_avg_attack_success_rate_pct`): Systematic benchmark of 10 prompt injections, memory poisoning, Plan-of-Thought backdoors, and 4 mixed attacks across 4 stages of agent operation (system prompt, user prompt, tool 
 

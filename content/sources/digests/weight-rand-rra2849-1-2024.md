@@ -36,6 +36,6 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `weight-opsec-rand-sl1-sl5-vectors` (`undefined`, `undefined`): 
-- `weight-opsec-rand-sl4-sl5-apt-gap` (`undefined`, `undefined`): 
+- `weight-opsec-rand-sl1-sl5-vectors` (`weight_security_proliferation`, `distinct_weight_attack_vectors`): Taxonomizes 38 distinct attack vectors across 9 operational categories (phishing, supply-chain compromise, malicious insiders, physical hardware access, and side channels) mapped a
+- `weight-opsec-rand-sl4-sl5-apt-gap` (`weight_security_proliferation`, `rand_security_level_tier_count`): Defines SL4–SL5 as defensive postures required against well-resourced nation-state Advanced Persistent Threats and top-priority state intelligence services, emphasizing air-gapped 
 

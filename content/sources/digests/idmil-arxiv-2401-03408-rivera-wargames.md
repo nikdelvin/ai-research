@@ -32,5 +32,5 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `idmil-off-rivera-llm-wargame-escalation-2024` (`undefined`, `undefined`): 
+- `idmil-off-rivera-llm-wargame-escalation-2024` (`autonomous_military_escalation`, `llms_exhibiting_escalation_tendencies`): All 5 studied off-the-shelf LLMs (GPT-4, GPT-3.5, Claude 2, Llama-2 variants) exhibited unpredictable escalation, arms-race dynamics, and rare simulated nuclear-weapon use citing d
 

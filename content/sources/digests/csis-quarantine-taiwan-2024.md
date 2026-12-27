@@ -32,7 +32,7 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `idmil-lat-csis-taiwan-blockade-wargame-2025` (`undefined`, `undefined`): 
+- `idmil-lat-csis-taiwan-blockade-wargame-2025` (`autonomous_military_escalation`, `linked_taiwan_strait_wargame_series`): Cross-ring anchor connecting Ring 2 semiconductor SPOFs (TSMC 96.29% H100e; 10-11d LNG buffer) to autonomous ISR/blockade escalation risks and Sovereign Defense Floor underwriting 
 
 ### Policy, Antitrust & Infrastructure Milestones (`policy_social_events`)
 

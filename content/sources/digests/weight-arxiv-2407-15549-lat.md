@@ -28,5 +28,5 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `weight-defense-circuit-breakers-2024` (`undefined`, `undefined`): 
+- `weight-defense-circuit-breakers-2024` (`weight_security_proliferation`, `circuit_breakers_rr_avg_harmbench_asr_pct`): Representation Rerouting (circuit breakers) interrupts harmful internal representations before token generation: on Llama-3-8B-Instruct across 10 attack types, average HarmBench AS
 

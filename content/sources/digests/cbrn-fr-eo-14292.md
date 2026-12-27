@@ -37,7 +37,7 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `cbrn-gov-eo-14110-bio-flop-threshold-2023` (`undefined`, `undefined`): 
+- `cbrn-gov-eo-14110-bio-flop-threshold-2023` (`cbrn_dual_use_uplift`, `eo14110_bio_sequence_reporting_log10_flops`): Combined dual regulatory tracks: a physical-chokepoint mandate (§4.4(b), 180-day OSTP nucleic acid synthesis screening framework) alongside compute-threshold reporting triggers (10
 
 ### Policy, Antitrust & Infrastructure Milestones (`policy_social_events`)
 
@@ -45,5 +45,5 @@
 
 ### Pre-Registered Forecasts (`forecasts`)
 
-- `fcst-pre-global-dna-screening-95pct-2030` (`undefined`, p=`undefined`): Will independently verified global commercial DNA synthesis screening reach >=95% order volume coverage (IBBIS/IGSC/EO 14292 standards) by 2030-12-31?
+- `fcst-pre-global-dna-screening-95pct-2030` (`ai_research_preregistered`, p=`0.38`): Will independently verified global commercial DNA synthesis screening reach >=95% order volume coverage (IBBIS/IGSC/EO 14292 standards) by 2030-12-31?
 

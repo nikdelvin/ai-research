@@ -32,7 +32,7 @@
 
 ### Structured Financing, SPVs & Reverse-Acquihire Deals (`structured_financing_deals`)
 
-- `deal-acq-googl-character-ai-2024` (`reverse_acquihire_license_hire`, `undefined`): 
+- `deal-acq-googl-character-ai-2024` (`reverse_acquihire_license_hire`, `2024-08-02`): Google / Character.AI Non-Exclusive License & Co-Founder Re-Hire (~$2.7B Reported; Ch. 11 Oct 2026)
 
 ### Timeline Milestones (`milestones`)
 

@@ -39,20 +39,20 @@
 
 ### Structured Financing, SPVs & Reverse-Acquihire Deals (`structured_financing_deals`)
 
-- `deal-pc-meta-blk-texas-ig-bonds-2026` (`private_credit_dc_financing`, `undefined`): 
-- `deal-ch-apollo-athene-insurer-2026` (`insurer_pension_credit_channel`, `undefined`): 
-- `deal-ch-blackstone-bcred-qts-ins-2026` (`insurer_pension_credit_channel`, `undefined`): 
-- `deal-ch-kkr-global-atlantic-insurer-2026` (`insurer_pension_credit_channel`, `undefined`): 
-- `deal-ch-pimco-magnetar-pension-swf-2026` (`insurer_pension_credit_channel`, `undefined`): 
-- `deal-ch-bis143-fed-systemic-ai-debt-2026` (`insurer_pension_credit_channel`, `undefined`): 
+- `deal-pc-meta-blk-texas-ig-bonds-2026` (`private_credit_dc_financing`, `2026-07-01`): Meta Texas Venture (Project Sopaipilla) Senior Secured Bond Layer (~$12.3B-$12.5B press-reported)
+- `deal-ch-apollo-athene-insurer-2026` (`insurer_pension_credit_channel`, `2026-09-30`): Apollo Global Management / Athene Insurance & Bermuda Reinsurance Credit Channel (Q3 2026)
+- `deal-ch-blackstone-bcred-qts-ins-2026` (`insurer_pension_credit_channel`, `2026-09-30`): Blackstone Credit & Insurance, BCRED/BXSL & QTS/BXDC Digital Infra Channel (Q3 2026)
+- `deal-ch-kkr-global-atlantic-insurer-2026` (`insurer_pension_credit_channel`, `2026-09-30`): KKR & Co. / Global Atlantic Life Insurer & FHLB Credit Channel (Q3 2026)
+- `deal-ch-pimco-magnetar-pension-swf-2026` (`insurer_pension_credit_channel`, `2026-09-30`): PIMCO, Magnetar, Public Pensions (CalPERS/CPPIB) & Sovereign (MGX) Anchor Channel
+- `deal-ch-bis143-fed-systemic-ai-debt-2026` (`insurer_pension_credit_channel`, `2026-12-16`): BIS Bulletin 143 & Fed May 2026 FSR Systemic AI Debt Holder Map ($1.174T End-2025 → ~$1.5T Mid-2026)
 
 ### Historical Tech-Bubble Cliometrics (`historical_bubbles`)
 
-- `undefined` (`undefined`): 
+- `ai-cycle-2022-present` (peak `ongoing`): Generative AI and Frontier Infrastructure Supercycle (2022-Present)
 
 ### Pre-Registered Forecasts (`forecasts`)
 
-- `fcst-pre-regime-e-2040` (`undefined`, p=`undefined`): Will Regime E (Financial Reset & Low-Margin Utility Digestion) be the dominant primary AI regime over 2031-2040?
-- `fcst-pre-neocloud-spv-stress-hy600-2029` (`undefined`, p=`undefined`): Will a top-5 AI neocloud/SPV undergo debt restructuring, >=$5B realized RVG/ASC 815 payout, OR U.S. HY OAS hit >=600 bps by 2029-12-31?
-- `fcst-econ-bis-143-credit-stress-2029` (`undefined`, p=`undefined`): BIS Bulletin No. 143 (Dec 2026): Elevated tail-contagion risk from ~$1.5T AI debt and off-BS private-credit/insurer exposures by 2029.
+- `fcst-pre-regime-e-2040` (`ai_research_preregistered`, p=`0.14`): Will Regime E (Financial Reset & Low-Margin Utility Digestion) be the dominant primary AI regime over 2031-2040?
+- `fcst-pre-neocloud-spv-stress-hy600-2029` (`ai_research_preregistered`, p=`0.48`): Will a top-5 AI neocloud/SPV undergo debt restructuring, >=$5B realized RVG/ASC 815 payout, OR U.S. HY OAS hit >=600 bps by 2029-12-31?
+- `fcst-econ-bis-143-credit-stress-2029` (`economist_consensus`, p=`0.45`): BIS Bulletin No. 143 (Dec 2026): Elevated tail-contagion risk from ~$1.5T AI debt and off-BS private-credit/insurer exposures by 2029.
 

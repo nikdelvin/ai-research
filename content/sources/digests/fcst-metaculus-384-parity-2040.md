@@ -28,6 +28,6 @@
 
 ### Pre-Registered Forecasts (`forecasts`)
 
-- `fcst-pre-regime-a-2040` (`undefined`, p=`undefined`): Will Regime A (Fast Takeoff / Recursive Self-Improvement) be the dominant primary AI regime over 2031-2040?
-- `fcst-mc-384-parity-2040` (`undefined`, p=`undefined`): Metaculus #384: Will there be human-machine intelligence parity before 2040?
+- `fcst-pre-regime-a-2040` (`ai_research_preregistered`, p=`0.14`): Will Regime A (Fast Takeoff / Recursive Self-Improvement) be the dominant primary AI regime over 2031-2040?
+- `fcst-mc-384-parity-2040` (`metaculus_community`, p=`0.98`): Metaculus #384: Will there be human-machine intelligence parity before 2040?
 

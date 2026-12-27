@@ -33,7 +33,7 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `align-lat-metr-p50-p80-horizon-gap-2026` (`undefined`, `undefined`): 
+- `align-lat-metr-p50-p80-horizon-gap-2026` (`alignment_control_integrity`, `metr_v11_opus46_p50_to_p80_ratio`): Live SQLite composites show persistent 4.0x-10.3x decay from 50%-success to 80%-reliability autonomous task horizons on v1.1 (n=26): Claude Opus 4.6 spans 718.81 min (p50) vs. 69.8
 
 ### Canonical Quantitative Series (`composites`)
 

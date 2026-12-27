@@ -28,9 +28,9 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `cbrn-lat-discovery-tier3-vs-tier4-zero-2026` (`undefined`, `undefined`): 
+- `cbrn-lat-discovery-tier3-vs-tier4-zero-2026` (`cbrn_dual_use_uplift`, `autonomous_tier4_paradigm_discoveries_count`): Cross-ring count: among 13 audited scientific discovery studies, 5 reached tier3 wet-lab/clinical-validated artifacts (AlphaFold 2, Halicin, MRSA GNN, AlphaProteo, Rentosertib P2a)
 
 ### Ecological Ground-Truth RCTs & Field Studies (`real_world_rcts`)
 
-- `study-stokes-2020-halicin-antibiotic` (`scientific_discovery`, `undefined`): Halicin — Deep-Learning-Discovered Broad-Spectrum Antibiotic (Cell 2020)
+- `study-stokes-2020-halicin-antibiotic` (`scientific_discovery`, `2020-02-01`): Halicin — Deep-Learning-Discovered Broad-Spectrum Antibiotic (Cell 2020)
 

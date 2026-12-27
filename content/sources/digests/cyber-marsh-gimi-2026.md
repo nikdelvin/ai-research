@@ -32,8 +32,8 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `cyber-insure-lloyds-y5381-war-exclusion` (`undefined`, `undefined`): 
-- `cyber-insure-marsh-gimi-rate-softening` (`undefined`, `undefined`): 
-- `cyber-insure-munichre-market-growth` (`undefined`, `undefined`): 
-- `cyber-insure-coalition-ransom-refusal` (`undefined`, `undefined`): 
+- `cyber-insure-lloyds-y5381-war-exclusion` (`cyber_offense_defense`, `lloyds_exclusion_mandate_enforced`): Mandated explicit exclusions for state-backed cyber-attacks causing significant impairment to state functions or security, carving systemic geopolitical cyber war out of private in
+- `cyber-insure-marsh-gimi-rate-softening` (`cyber_offense_defense`, `global_cyber_rate_change_pct`): Contrary to cyber-insurability collapse narratives, global commercial cyber insurance rates declined 4% (flat in the U.S.) in Marsh GIMI 2026 amid abundant underwriting capacity an
+- `cyber-insure-munichre-market-growth` (`cyber_offense_defense`, `global_cyber_premiums_projected_usd_b`): Munich Re estimated global cyber insurance premiums at ~$14B in 2023 with growth projected toward ~$29B by 2027, demonstrating expanding commercial capacity alongside persistent SM
+- `cyber-insure-coalition-ransom-refusal` (`cyber_offense_defense`, `ransom_non_payment_rate_pct`): While initial ransom demands rose +47% to >$1M avg and BEC/FTF drove 58% of all claims, 86% of hit businesses refused to pay and 64% of closed claims resulted in zero out-of-pocket
 

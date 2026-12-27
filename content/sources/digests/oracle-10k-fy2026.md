@@ -30,9 +30,9 @@
 
 ### Structured Financing, SPVs & Reverse-Acquihire Deals (`structured_financing_deals`)
 
-- `deal-oracle-lessor-debt-guarantee-2026` (`off_balance_sheet_spv`, `undefined`): 
-- `deal-orcl-server-life-4to6yr-2025` (`depreciation_life_extension`, `undefined`): 
-- `deal-f4-orcl-safra-catz-2024-2026` (`secondary_tender_or_insider_liquidity`, `undefined`): 
+- `deal-oracle-lessor-debt-guarantee-2026` (`off_balance_sheet_spv`, `2026-05-31`): Oracle Third-Party Data Center Lessor Borrowing Guarantee (Inside FY2026 $260B Uncommenced Leases)
+- `deal-orcl-server-life-4to6yr-2025` (`depreciation_life_extension`, `2024-06-01`): Oracle Server & Networking Equipment Useful Life Schedule (6 Years, FY2026 10-K)
+- `deal-f4-orcl-safra-catz-2024-2026` (`secondary_tender_or_insider_liquidity`, `2024-03-25`): Safra A. Catz (Oracle Vice Chair/fmr CEO) Form 4 10b5-1 Option-Exercise Sales ($2.878B / 6.88% Retained)
 
 ### Corporate Financials Panel (`corporate_financials`)
 

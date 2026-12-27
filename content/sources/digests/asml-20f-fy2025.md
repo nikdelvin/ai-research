@@ -43,9 +43,9 @@
 
 ### Hardware Supply-Chain Chokepoints (`supply_chokepoints`)
 
-- `undefined` (tier `undefined`, HHI/concentration): 
-- `undefined` (tier `undefined`, HHI/concentration): 
-- `undefined` (tier `undefined`, HHI/concentration): 
+- `zeiss-euv-mirrors` (`optical_mirrors`, top-country share `100%`): Ultra-Smooth EUV Bragg Optical Mirrors
+- `trumpf-lasertec-euv-subsystems` (`lasers_inspection`, top-country share `100%`): EUV CO2 Plasma Drive Lasers and Actinic Mask-Inspection Systems
+- `asml-euv` (`lithography`, top-country share `100%`): Extreme Ultraviolet (EUV and High-NA EUV) Lithography Systems
 
 ### Corporate Financials Panel (`corporate_financials`)
 

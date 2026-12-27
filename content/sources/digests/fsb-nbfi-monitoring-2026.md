@@ -28,5 +28,5 @@
 
 ### Structured Financing, SPVs & Reverse-Acquihire Deals (`structured_financing_deals`)
 
-- `deal-ch-bis143-fed-systemic-ai-debt-2026` (`insurer_pension_credit_channel`, `undefined`): 
+- `deal-ch-bis143-fed-systemic-ai-debt-2026` (`insurer_pension_credit_channel`, `2026-12-16`): BIS Bulletin 143 & Fed May 2026 FSR Systemic AI Debt Holder Map ($1.174T End-2025 → ~$1.5T Mid-2026)
 

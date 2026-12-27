@@ -32,6 +32,6 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `cyber-insure-marsh-gimi-rate-softening` (`undefined`, `undefined`): 
-- `cyber-insure-coalition-ransom-refusal` (`undefined`, `undefined`): 
+- `cyber-insure-marsh-gimi-rate-softening` (`cyber_offense_defense`, `global_cyber_rate_change_pct`): Contrary to cyber-insurability collapse narratives, global commercial cyber insurance rates declined 4% (flat in the U.S.) in Marsh GIMI 2026 amid abundant underwriting capacity an
+- `cyber-insure-coalition-ransom-refusal` (`cyber_offense_defense`, `ransom_non_payment_rate_pct`): While initial ransom demands rose +47% to >$1M avg and BEC/FTF drove 58% of all claims, 86% of hit businesses refused to pay and 64% of closed claims resulted in zero out-of-pocket
 

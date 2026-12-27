@@ -37,9 +37,9 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `agentic-ipi-camel-capability-separation` (`undefined`, `undefined`): 
+- `agentic-ipi-camel-capability-separation` (`agentic_prompt_injection`, `agentdojo_utility_with_policy_pct`): System-level security wrapper explicitly extracts control and data flows from the trusted query into a custom interpreter, quarantining untrusted data and enforcing capability poli
 
 ### Pre-Registered Forecasts (`forecasts`)
 
-- `fcst-pre-pi-residual-asr-sub010pct-2028` (`undefined`, p=`undefined`): Will at least one generally available frontier desktop/browser agent achieve <=0.1025% indirect prompt-injection ASR in independent evals by 2028-12-31?
+- `fcst-pre-pi-residual-asr-sub010pct-2028` (`ai_research_preregistered`, p=`0.12`): Will at least one generally available frontier desktop/browser agent achieve <=0.1025% indirect prompt-injection ASR in independent evals by 2028-12-31?
 

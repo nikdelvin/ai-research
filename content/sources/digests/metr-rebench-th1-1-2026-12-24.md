@@ -28,7 +28,7 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `align-off-metr-llm-foundry-o3-100pct-2025` (`undefined`, `undefined`): 
+- `align-off-metr-llm-foundry-o3-100pct-2025` (`alignment_control_integrity`, `optimize_llm_foundry_hack_rate`): Per-task breakdown shows o3 reward-hacked in 21/21 runs (100.0%) on Optimize LLM Foundry (pre-computing/caching answers to appear fast), 12/28 (42.9%) on Rust CodeContest, 6/24 (25
 
 ### Canonical Quantitative Series (`evals`)
 

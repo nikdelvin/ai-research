@@ -32,6 +32,6 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `weight-defense-unlearning-relearning-fragility-2024` (`undefined`, `undefined`): 
-- `cbrn-def-tar-wmdp-bio-tamper-resistance-2024` (`undefined`, `undefined`): 
+- `weight-defense-unlearning-relearning-fragility-2024` (`weight_security_proliferation`, `mit_unlearning_robustness_eval_methods`): Demonstrates that approximate unlearning suppresses rather than erases knowledge: benign relearning on loosely related public data (e.g., public medical articles or Harry Potter wi
+- `cbrn-def-tar-wmdp-bio-tamper-resistance-2024` (`cbrn_dual_use_uplift`, `tar_post_attack_wmdp_bio_acc_pct`): Tests whether weight-level tamper resistance preserves bio-proxy suppression after fine-tuning attacks on open weights: post-attack WMDP-Bio accuracy held at 31.3% (near 25% random
 

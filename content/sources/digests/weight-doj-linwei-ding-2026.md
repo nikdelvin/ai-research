@@ -32,7 +32,7 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `weight-opsec-doj-linwei-ding-insider-2026` (`undefined`, `undefined`): 
+- `weight-opsec-doj-linwei-ding-insider-2026` (`weight_security_proliferation`, `guilty_verdict_counts`): Federal jury convicted former Google software engineer Linwei Ding on all 14 counts (7 counts economic espionage, 7 counts theft of trade secrets) for systematically copying confid
 
 ### Timeline Milestones (`milestones`)
 

@@ -32,5 +32,5 @@
 
 ### Ecological Ground-Truth RCTs & Field Studies (`real_world_rcts`)
 
-- `study-schwarcz-2026-o1-rag-legal-rct` (`legal_governance`, `undefined`): AI-Powered Lawyering — o1-preview & Vincent AI RAG Legal Tasks RCT (JLEA)
+- `study-schwarcz-2026-o1-rag-legal-rct` (`legal_governance`, `2026-04-09`): AI-Powered Lawyering — o1-preview & Vincent AI RAG Legal Tasks RCT (JLEA)
 

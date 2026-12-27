@@ -35,9 +35,9 @@
 
 ### Structured Financing, SPVs & Reverse-Acquihire Deals (`structured_financing_deals`)
 
-- `deal-amzn-anthropic-notes-facility-2026` (`circular_equity_compute_loop`, `undefined`): 
-- `deal-amzn-server-life-6to5yr-reversal-2025` (`depreciation_life_extension`, `undefined`): 
-- `deal-f4-amzn-jeff-bezos-2024-2026` (`secondary_tender_or_insider_liquidity`, `undefined`): 
+- `deal-amzn-anthropic-notes-facility-2026` (`circular_equity_compute_loop`, `2023-09-25`): Amazon–Anthropic Convertible Notes, Preferred Equity, $20B Milestone Facility & >$100B AWS Expansion
+- `deal-amzn-server-life-6to5yr-reversal-2025` (`depreciation_life_extension`, `2025-01-01`): Amazon AI/ML Server Useful Life Reversal 6→5 Years (+$1.4B FY2025 D&A Impact)
+- `deal-f4-amzn-jeff-bezos-2024-2026` (`secondary_tender_or_insider_liquidity`, `2024-02-07`): Jeff Bezos (Amazon Chair) Form 4 Rule 10b5-1 Sales (2024-2026: $19.629B / 90.38% Retained)
 
 ### Corporate Financials Panel (`corporate_financials`)
 

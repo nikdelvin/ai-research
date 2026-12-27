@@ -28,5 +28,5 @@
 
 ### Ecological Ground-Truth RCTs & Field Studies (`real_world_rcts`)
 
-- `study-bono-2024-security-copilot-it-admin-rct` (`cybersecurity`, `undefined`): Randomized Controlled Trials for Security Copilot for IT Administrators (Microsoft, arXiv:2411.01067)
+- `study-bono-2024-security-copilot-it-admin-rct` (`cybersecurity`, `2024-11-01`): Randomized Controlled Trials for Security Copilot for IT Administrators (Microsoft, arXiv:2411.01067)
 

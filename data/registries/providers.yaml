@@ -607,7 +607,7 @@
 - id: imperva-bad-bot
   name: "Imperva (Thales) Annual Bad Bot Report"
   tier: D
-  ring: "3"
+  ring: "1B"
   auth_mode: manual_citation
   format: "Annual Report"
   license_spdx: "Report-Attribution"

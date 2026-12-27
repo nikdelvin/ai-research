@@ -24,5 +24,5 @@
 
 ### Structured Financing, SPVs & Reverse-Acquihire Deals (`structured_financing_deals`)
 
-- `deal-liq-databricks-structured-tenders-2024-2026` (`secondary_tender_or_insider_liquidity`, `undefined`): 
+- `deal-liq-databricks-structured-tenders-2024-2026` (`secondary_tender_or_insider_liquidity`, `2025-12-16`): Databricks Series L Capital Raise (>$4.0B Primary @ $134B) & Recurring Employee Liquidity Program
 

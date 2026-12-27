@@ -32,5 +32,5 @@
 
 ### Structured Financing, SPVs & Reverse-Acquihire Deals (`structured_financing_deals`)
 
-- `deal-f4-orcl-safra-catz-2024-2026` (`secondary_tender_or_insider_liquidity`, `undefined`): 
+- `deal-f4-orcl-safra-catz-2024-2026` (`secondary_tender_or_insider_liquidity`, `2024-03-25`): Safra A. Catz (Oracle Vice Chair/fmr CEO) Form 4 10b5-1 Option-Exercise Sales ($2.878B / 6.88% Retained)
 

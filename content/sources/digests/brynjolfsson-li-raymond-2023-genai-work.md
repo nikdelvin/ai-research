@@ -37,5 +37,5 @@
 
 ### Ecological Ground-Truth RCTs & Field Studies (`real_world_rcts`)
 
-- `study-brynjolfsson-2025-qje-support-agents` (`enterprise_knowledge_work`, `undefined`): Generative AI at Work — Staggered Support-Agent Rollout (QJE 140(2) / NBER WP 31161)
+- `study-brynjolfsson-2025-qje-support-agents` (`enterprise_knowledge_work`, `2025-02-04`): Generative AI at Work — Staggered Support-Agent Rollout (QJE 140(2) / NBER WP 31161)
 

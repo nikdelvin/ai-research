@@ -36,5 +36,5 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `weight-opsec-meta-llama1-torrent-leak-2023` (`undefined`, `undefined`): 
+- `weight-opsec-meta-llama1-torrent-leak-2023` (`weight_security_proliferation`, `days_from_release_to_pr73_distribution`): Within days of LLaMA-1 academic release (2023-02-27) under gated case-by-case access, a public GitHub pull request posted a BitTorrent distribution method for the 7B–65B weights, p
 

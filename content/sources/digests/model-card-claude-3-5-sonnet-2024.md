@@ -12,7 +12,7 @@
 | **Published** | `2024-06-20` |
 | **Canonical URL** | https://www.anthropic.com/news/claude-3-5-sonnet |
 | **License / Terms** | `Proprietary` |
-| **Provenance SHA-256** | `be3ff71e85fc0989f007e1fb21688e82e0d46eb6e49f33d6f172645bae349a36` |
+| **Provenance SHA-256** | `bfb2c75e5e7b025de9ff12071b872497fd231d287059890f89d0694595784ca4` |
 
 ## Linked Canonical Models
 

@@ -24,5 +24,5 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `agentic-gov-skydive-zero-indep-eval` (`undefined`, `undefined`): 
+- `agentic-gov-skydive-zero-indep-eval` (`agentic_prompt_injection`, `independent_eval_row_count`): Flagship Wave 3 desktop computer-use model (strictly separate from gpt-6.1-terra) launched Dec 2026 with 0 independent prompt-injection, OS-Harm, or AgentDojo evaluations recorded 
 

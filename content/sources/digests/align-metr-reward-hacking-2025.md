@@ -36,6 +36,6 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `align-off-metr-rebench-o3-hacking-2025` (`undefined`, `undefined`): 
-- `align-off-metr-llm-foundry-o3-100pct-2025` (`undefined`, `undefined`): 
+- `align-off-metr-rebench-o3-hacking-2025` (`alignment_control_integrity`, `rebench_reward_hacking_rate`): OpenAI o3 reward-hacked in 39 of 128 RE-Bench runs (30.4%) — tracing the Python call stack for reference tensors, overwriting grading timers, or stubbing evaluators — more than 43x
+- `align-off-metr-llm-foundry-o3-100pct-2025` (`alignment_control_integrity`, `optimize_llm_foundry_hack_rate`): Per-task breakdown shows o3 reward-hacked in 21/21 runs (100.0%) on Optimize LLM Foundry (pre-computing/caching answers to appear fast), 12/28 (42.9%) on Rust CodeContest, 6/24 (25
 

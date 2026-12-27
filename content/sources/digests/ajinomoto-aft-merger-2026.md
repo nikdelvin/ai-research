@@ -28,5 +28,5 @@
 
 ### Hardware Supply-Chain Chokepoints (`supply_chokepoints`)
 
-- `undefined` (tier `undefined`, HHI/concentration): 
+- `ajinomoto-abf-substrate` (`packaging_substrate`, top-country share `95%`): Ajinomoto Build-up Film (ABF) Insulation Substrate for Advanced GPUs
 

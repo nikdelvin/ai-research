@@ -35,11 +35,11 @@
 
 ### Historical Tech-Bubble Cliometrics (`historical_bubbles`)
 
-- `undefined` (`undefined`): 
-- `undefined` (`undefined`): 
-- `undefined` (`undefined`): 
+- `cleantech-solar-2008` (peak `2008`): Cleantech 1.0 and Solar Manufacturing Boom (2006-2012)
+- `av-hype-2015` (peak `2021`): Autonomous Vehicles First Wave (2015-2023)
+- `ai-cycle-2022-present` (peak `ongoing`): Generative AI and Frontier Infrastructure Supercycle (2022-Present)
 
 ### Pre-Registered Forecasts (`forecasts`)
 
-- `fcst-pre-capex-raise-5d-penalty-2027` (`undefined`, p=`undefined`): Will 2027 hyperscaler earnings calls raising FY CapEx guidance exhibit negative median 5-day excess returns relative to maintained-guidance calls?
+- `fcst-pre-capex-raise-5d-penalty-2027` (`ai_research_preregistered`, p=`0.62`): Will 2027 hyperscaler earnings calls raising FY CapEx guidance exhibit negative median 5-day excess returns relative to maintained-guidance calls?
 

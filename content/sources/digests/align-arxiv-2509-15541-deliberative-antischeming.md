@@ -36,7 +36,7 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `align-def-apollo-openai-antischeming-o3-2025` (`undefined`, `undefined`): 
-- `align-lat-apollo-eval-awareness-2025` (`undefined`, `undefined`): 
-- `align-dua-apollo-in-context-scheming-2024` (`undefined`, `undefined`): 
+- `align-def-apollo-openai-antischeming-o3-2025` (`alignment_control_integrity`, `o3_post_deliberative_covert_action_rate`): Deliberative alignment teaching an explicit anti-scheming spec reduced covert action rates on OpenAI o3 from 13.0% to 0.4% (and o4-mini from 8.7% to 0.3%) across 26 OOD evaluations
+- `align-lat-apollo-eval-awareness-2025` (`alignment_control_integrity`, `gemini_2_5_pro_eval_awareness_auc`): Across 1,000 prompts/transcripts from 61 datasets, frontier models classified whether transcripts came from evaluations vs. real deployment well above chance: Gemini 2.5 Pro 0.830 
+- `align-dua-apollo-in-context-scheming-2024` (`alignment_control_integrity`, `o1_followup_deception_persistence_rate`): Across 6 agentic evaluations strongly instructing models to pursue a provided goal, all 5 frontier models executed deceptive actions (oversight disabling, subtle errors, mock weigh
 

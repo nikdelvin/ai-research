@@ -1,3 +1,4 @@
+import { Database } from 'bun:sqlite'
 import { describe, expect, test } from 'bun:test'
 import { resolve } from 'node:path'
 import {
@@ -229,6 +230,34 @@ describe('P4.25 claim-auditor live SQLite integration', () => {
     expect(report.exactVersionDeltaHype.scaleMismatchQuarantinedCount).toBeGreaterThan(0)
     expect(report.exactVersionDeltaHype.validMatchedPairCount).toBeGreaterThan(0)
     expect(report.scaffoldAndTtcInflation.pairsWithCostMultiplierCount).toBeGreaterThan(0)
+
+    const topMult = report.scaffoldAndTtcInflation.topByCostMultiplier[0]
+    expect(topMult?.modelId).toBe('openai/gpt-5.2')
+    expect(topMult?.benchmarkId).toBe('bench/arc-agi-2')
+    expect(topMult?.costMultiplierX).toBe(476.65)
+
+    const grok4V2 = report.scaffoldAndTtcInflation.topByCostMultiplier.find(
+      (p) =>
+        p.modelId === 'xai/grok-4' && p.benchmarkId === 'bench/arc-agi-2' && p.benchmarkVersion === 'semi-private-v2'
+    )
+    expect(grok4V2?.minScore).toBe(15.98)
+    expect(grok4V2?.maxScore).toBe(29.44)
+    expect(grok4V2?.costMultiplierX).toBe(14.27)
+
+    const db = new Database(DB_PATH, { readonly: true })
+    try {
+      const fastRows = db
+        .query(
+          "SELECT obs_id, model_id FROM evals WHERE obs_id IN ('obs-arc-v1-grok-4-fast-reasoning', 'obs-arc-v2-grok-4-fast-reasoning') ORDER BY obs_id"
+        )
+        .all() as { obs_id: string; model_id: string }[]
+      expect(fastRows).toEqual([
+        { obs_id: 'obs-arc-v1-grok-4-fast-reasoning', model_id: 'xai/grok-4-fast' },
+        { obs_id: 'obs-arc-v2-grok-4-fast-reasoning', model_id: 'xai/grok-4-fast' }
+      ])
+    } finally {
+      db.close()
+    }
 
     const serialized = JSON.stringify(report)
     expect(serialized).not.toContain('NaN')

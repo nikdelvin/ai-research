@@ -28,7 +28,7 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `idmil-off-heiding-2023-gpt4-phish-baseline` (`undefined`, `undefined`): 
+- `idmil-off-heiding-2023-gpt4-phish-baseline` (`identity_fraud_cognitive_warfare`, `gpt4_spearphish_ctr_midpoint`): In 2023 factorial trials (N=112), standalone GPT-4 phishing achieved 30%-44% click-through (37% midpoint) vs. 19%-28% generic control (23.5% midpoint), still trailing manual V-Tria
 
 ### Canonical Quantitative Series (`sociology_indicators`)
 

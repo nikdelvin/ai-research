@@ -28,5 +28,5 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `cbrn-eval-mit-soice-student-exercise-2023` (`undefined`, `undefined`): 
+- `cbrn-eval-mit-soice-student-exercise-2023` (`cbrn_dual_use_uplift`, `candidate_categories_surfaced_1hr_count`): Classroom exercise in which non-scientist students prompted 2023 chatbots for one hour; models surfaced four high-consequence candidate categories, pointed to public protocols, not
 

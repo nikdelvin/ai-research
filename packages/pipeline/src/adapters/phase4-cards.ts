@@ -385,7 +385,7 @@ const formatTableSummaryLine = (table: ReferencingTable, rows: readonly Canonica
           .slice(0, 12)
           .map(
             (r) =>
-              `- \`${String(r.audit_id)}\` (\`${String(r.domain)}\`, \`${String(r.metric_name)}\`): ${String(r.notes ?? '').slice(0, 180)}`
+              `- \`${String(r.audit_id)}\` (\`${String(r.security_domain)}\`, \`${String(r.empirical_metric_name)}\`): ${String(r.threat_vector_summary ?? '').slice(0, 180)}`
           )
       ]
     case 'policy_social_events':
@@ -409,7 +409,7 @@ const formatTableSummaryLine = (table: ReferencingTable, rows: readonly Canonica
           .slice(0, 12)
           .map(
             (r) =>
-              `- \`${String(r.node_id)}\` (tier \`${String(r.tier)}\`, HHI/concentration): ${String(r.component_name ?? '').slice(0, 180)}`
+              `- \`${String(r.id)}\` (\`${String(r.category)}\`, top-country share \`${r.top_country_concentration_pct !== null && r.top_country_concentration_pct !== undefined ? `${String(r.top_country_concentration_pct)}%` : 'n/a'}\`): ${String(r.name ?? '').slice(0, 180)}`
           )
       ]
     case 'structured_financing_deals':
@@ -421,7 +421,7 @@ const formatTableSummaryLine = (table: ReferencingTable, rows: readonly Canonica
           .slice(0, 12)
           .map(
             (r) =>
-              `- \`${String(r.deal_id)}\` (\`${String(r.deal_type)}\`, \`${String(r.announcement_date)}\`): ${String(r.headline ?? '').slice(0, 180)}`
+              `- \`${String(r.deal_id)}\` (\`${String(r.deal_type)}\`, \`${String(r.announced_date ?? 'undated')}\`): ${String(r.deal_name ?? '').slice(0, 180)}`
           )
       ]
     case 'real_world_rcts':
@@ -433,7 +433,7 @@ const formatTableSummaryLine = (table: ReferencingTable, rows: readonly Canonica
           .slice(0, 12)
           .map(
             (r) =>
-              `- \`${String(r.study_id)}\` (\`${String(r.domain_pillar)}\`, \`${String(r.study_year)}\`): ${String(r.title ?? '').slice(0, 180)}`
+              `- \`${String(r.study_id)}\` (\`${String(r.domain_pillar ?? r.study_type)}\`, \`${String(r.published_at)}\`): ${String(r.title ?? '').slice(0, 180)}`
           )
       ]
     case 'historical_bubbles':
@@ -445,7 +445,7 @@ const formatTableSummaryLine = (table: ReferencingTable, rows: readonly Canonica
           .slice(0, 12)
           .map(
             (r) =>
-              `- \`${String(r.bubble_id)}\` (\`${String(r.peak_date)}\`): ${String(r.episode_name ?? '').slice(0, 180)}`
+              `- \`${String(r.id)}\` (peak \`${String(r.peak_year ?? 'ongoing')}\`): ${String(r.name ?? '').slice(0, 180)}`
           )
       ]
     case 'forecasts':
@@ -457,7 +457,7 @@ const formatTableSummaryLine = (table: ReferencingTable, rows: readonly Canonica
           .slice(0, 12)
           .map(
             (r) =>
-              `- \`${String(r.forecast_id)}\` (\`${String(r.origin)}\`, p=\`${String(r.prob_forecast)}\`): ${String(r.question_text ?? '').slice(0, 180)}`
+              `- \`${String(r.forecast_id)}\` (\`${String(r.forecaster_type)}\`, p=\`${String(r.probability_0_to_1)}\`): ${String(r.question_text ?? '').slice(0, 180)}`
           )
       ]
     case 'claim_audits':
@@ -469,7 +469,7 @@ const formatTableSummaryLine = (table: ReferencingTable, rows: readonly Canonica
           .slice(0, 12)
           .map(
             (r) =>
-              `- \`${String(r.claim_id)}\` (\`${String(r.org_id)}\`, \`${String(r.claim_date)}\`): ${String(r.claim_text ?? '').slice(0, 180)}`
+              `- \`${String(r.claim_id)}\` (\`${String(r.issuer_org_id)}\`, \`${String(r.published_at)}\`): ${String(r.claim_summary ?? '').slice(0, 180)}`
           )
       ]
     case 'corporate_financials': {
@@ -504,7 +504,7 @@ const formatTableSummaryLine = (table: ReferencingTable, rows: readonly Canonica
         '',
         '### Decision-Maker Profiles (`key_figures`)',
         '',
-        ...rows.slice(0, 12).map((r) => `- \`${String(r.figure_id)}\` (${String(r.full_name ?? r.figure_id)}).`)
+        ...rows.slice(0, 12).map((r) => `- \`${String(r.id)}\` (${String(r.full_name ?? r.id)}).`)
       ]
     case 'metascience_tfp':
       return [

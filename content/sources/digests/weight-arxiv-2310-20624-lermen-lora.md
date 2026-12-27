@@ -36,5 +36,5 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `weight-strip-lermen-lora-llama2-70b-2023` (`undefined`, `undefined`): 
+- `weight-strip-lermen-lora-llama2-70b-2023` (`weight_security_proliferation`, `llama2_70b_post_lora_refusal_pct`): Using quantized LoRA on a single GPU for under $200 USD, authors reduced Llama 2-Chat 70B refusal rate from 78.9% (618/783) on RefusalBench down to 0.4% pattern-matched (0.5% human
 

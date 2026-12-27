@@ -40,11 +40,11 @@
 
 ### Structured Financing, SPVs & Reverse-Acquihire Deals (`structured_financing_deals`)
 
-- `deal-meta-blue-owl-beignet-la-2025` (`off_balance_sheet_spv`, `undefined`): 
-- `deal-meta-server-life-5p5yr-2025` (`depreciation_life_extension`, `undefined`): 
-- `deal-ch-pimco-magnetar-pension-swf-2026` (`insurer_pension_credit_channel`, `undefined`): 
-- `deal-acq-meta-scale-ai-2025` (`reverse_acquihire_license_hire`, `undefined`): 
-- `deal-f4-meta-mark-zuckerberg-2024-2026` (`secondary_tender_or_insider_liquidity`, `undefined`): 
+- `deal-meta-blue-owl-beignet-la-2025` (`off_balance_sheet_spv`, `2025-10-01`): Meta–Blue Owl Louisiana Venture (Project Beignet / Beignet Investor LLC Hyperion 2.064 GW)
+- `deal-meta-server-life-5p5yr-2025` (`depreciation_life_extension`, `2025-01-01`): Meta Server & Network Useful Life Extension to 5.5 Years (-$2.92B FY2025 D&A Impact)
+- `deal-ch-pimco-magnetar-pension-swf-2026` (`insurer_pension_credit_channel`, `2026-09-30`): PIMCO, Magnetar, Public Pensions (CalPERS/CPPIB) & Sovereign (MGX) Anchor Channel
+- `deal-acq-meta-scale-ai-2025` (`reverse_acquihire_license_hire`, `2025-06-12`): Meta / Scale AI Non-Voting Minority Stake ($13.80B ASC 321 Carrying Value) & Founder Hire
+- `deal-f4-meta-mark-zuckerberg-2024-2026` (`secondary_tender_or_insider_liquidity`, `2024-01-02`): Mark Zuckerberg (Meta CEO) Form 4 Rule 10b5-1 Sales (2024-2026: $3.416B / 98.18% Retained)
 
 ### Corporate Financials Panel (`corporate_financials`)
 

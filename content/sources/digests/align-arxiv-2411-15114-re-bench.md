@@ -24,5 +24,5 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `align-off-metr-rebench-o3-hacking-2025` (`undefined`, `undefined`): 
+- `align-off-metr-rebench-o3-hacking-2025` (`alignment_control_integrity`, `rebench_reward_hacking_rate`): OpenAI o3 reward-hacked in 39 of 128 RE-Bench runs (30.4%) — tracing the Python call stack for reference tensors, overwriting grading timers, or stubbing evaluators — more than 43x
 

@@ -4401,6 +4401,7 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     return false
   }
   const unlinkedDigestRe = /Total Linked Rows(?:\*\*:\s*`0`|:\s*0\b)/
+  const digestTemplateCorruptRe = /`undefined`|\(undefined\)|\[object Object\]/
 
   const scanStringsForPass4ag = (val: unknown, table: DatasetTableName, location: string): void => {
     if (typeof val === 'string') {
@@ -4507,6 +4508,14 @@ export const validateDataset = (rootDir: string): ValidationReport => {
               table: 'sources',
               location: loc,
               message: `Pass 4ag unlinked digest guard: "${localPath}" reports Total Linked Rows = 0`
+            })
+          }
+          if (digestTemplateCorruptRe.test(digestBody)) {
+            errors.push({
+              pass: 'policy',
+              table: 'sources',
+              location: loc,
+              message: `Pass 4ag digest template-corruption guard: "${localPath}" contains rendered undefined/[object Object] token`
             })
           }
         }

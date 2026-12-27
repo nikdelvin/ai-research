@@ -32,5 +32,5 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `poison-rag-five-texts-90pct` (`undefined`, `undefined`): 
+- `poison-rag-five-texts-90pct` (`data_poisoning_supply_chain`, `knowledge_corruption_asr_pct`): Injecting five optimized malicious passages per target query into a millions-document RAG vector store steers LLM answers to an attacker-chosen target response.
 

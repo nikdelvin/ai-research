@@ -32,7 +32,7 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `cyber-latency-cisa-kev-2026-volume` (`undefined`, `undefined`): 
+- `cyber-latency-cisa-kev-2026-volume` (`cyber_offense_defense`, `cisa_kev_annual_additions_count`): Annual actively exploited vulnerabilities added to CISA KEV surged +56.3% YoY to 383 in 2026 (up from 245 in 2025 and 186 in 2024; 1,867 cumulative, 19.60% known ransomware, 19.23%
 
 ### Policy, Antitrust & Infrastructure Milestones (`policy_social_events`)
 

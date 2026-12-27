@@ -35,12 +35,12 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `align-lat-metr-p50-p80-horizon-gap-2026` (`undefined`, `undefined`): 
+- `align-lat-metr-p50-p80-horizon-gap-2026` (`alignment_control_integrity`, `metr_v11_opus46_p50_to_p80_ratio`): Live SQLite composites show persistent 4.0x-10.3x decay from 50%-success to 80%-reliability autonomous task horizons on v1.1 (n=26): Claude Opus 4.6 spans 718.81 min (p50) vs. 69.8
 
 ### Pre-Registered Forecasts (`forecasts`)
 
-- `fcst-pre-regime-a-2030` (`undefined`, p=`undefined`): Will Regime A (Fast Takeoff / Recursive Self-Improvement) be the dominant primary AI regime through 2030-12-31?
-- `fcst-pre-metr-h80-40h-2030` (`undefined`, p=`undefined`): Will a verified frontier model exceed a 40-hour (2,400 min) METR 80% reliability autonomous task horizon by 2030-12-31?
+- `fcst-pre-regime-a-2030` (`ai_research_preregistered`, p=`0.06`): Will Regime A (Fast Takeoff / Recursive Self-Improvement) be the dominant primary AI regime through 2030-12-31?
+- `fcst-pre-metr-h80-40h-2030` (`ai_research_preregistered`, p=`0.28`): Will a verified frontier model exceed a 40-hour (2,400 min) METR 80% reliability autonomous task horizon by 2030-12-31?
 
 ### Canonical Quantitative Series (`composites`)
 

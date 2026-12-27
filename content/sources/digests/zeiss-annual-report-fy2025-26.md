@@ -37,5 +37,5 @@
 
 ### Hardware Supply-Chain Chokepoints (`supply_chokepoints`)
 
-- `undefined` (tier `undefined`, HHI/concentration): 
+- `zeiss-euv-mirrors` (`optical_mirrors`, top-country share `100%`): Ultra-Smooth EUV Bragg Optical Mirrors
 

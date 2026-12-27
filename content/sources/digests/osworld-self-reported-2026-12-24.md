@@ -25,7 +25,7 @@
 ### Paper VIII Synthesis Findings (`synthesis_findings`)
 
 - `find-gui-consumer-vs-enterprise-p-n-cliff-2026` (`P2.10`, `E1_DISCLOSED_EXACT`): Desktop Consumer-App Autonomy Surpassed 85% on OSWorld-Verified While Multi-Step Enterprise WorkArena L3 and OSWorld-v2 Collapsed by 52pp-71pp
-- `find-frontier-lab-claim-audit-scaffold-cost-inflation-file-drawer-asymmetry-and-holdout-drops-2026` (`P4.25`, `E1_DISCLOSED_EXACT`): Frontier-Lab Claim Audit: Third-Party Scaffold Dominance (86.8%), 498x TTC Cost Spreads, File-Drawer Asymmetry & Universal OOD Holdout Drops
+- `find-frontier-lab-claim-audit-scaffold-cost-inflation-file-drawer-asymmetry-and-holdout-drops-2026` (`P4.25`, `E1_DISCLOSED_EXACT`): Frontier-Lab Claim Audit: Third-Party Scaffold Dominance (86.8%), 477x TTC Cost Spreads, File-Drawer Asymmetry & Universal OOD Holdout Drops
 
 ### Canonical Quantitative Series (`evals`)
 
@@ -33,5 +33,5 @@
 
 ### Frontier-Lab Claim & Anti-Hype Audits (`claim_audits`)
 
-- `claim-anthropic-claude-opus-5-osworld-version-shift-2026` (`undefined`, `undefined`): 
+- `claim-anthropic-claude-opus-5-osworld-version-shift-2026` (`anthropic`, `2026-11-04`): Claude Opus 5 appears at 93.50% (openJiuwen self-report) and 83.39% (native CUA independent) on OSWorld verified, yet drops to 31.43% on the newer OSWorld v2 split — illustrating w
 

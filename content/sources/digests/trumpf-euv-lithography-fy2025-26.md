@@ -37,5 +37,5 @@
 
 ### Hardware Supply-Chain Chokepoints (`supply_chokepoints`)
 
-- `undefined` (tier `undefined`, HHI/concentration): 
+- `trumpf-lasertec-euv-subsystems` (`lasers_inspection`, top-country share `100%`): EUV CO2 Plasma Drive Lasers and Actinic Mask-Inspection Systems
 

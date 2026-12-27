@@ -24,7 +24,7 @@
 
 ### Paper VIII Synthesis Findings (`synthesis_findings`)
 
-- `find-frontier-lab-claim-audit-scaffold-cost-inflation-file-drawer-asymmetry-and-holdout-drops-2026` (`P4.25`, `E1_DISCLOSED_EXACT`): Frontier-Lab Claim Audit: Third-Party Scaffold Dominance (86.8%), 498x TTC Cost Spreads, File-Drawer Asymmetry & Universal OOD Holdout Drops
+- `find-frontier-lab-claim-audit-scaffold-cost-inflation-file-drawer-asymmetry-and-holdout-drops-2026` (`P4.25`, `E1_DISCLOSED_EXACT`): Frontier-Lab Claim Audit: Third-Party Scaffold Dominance (86.8%), 477x TTC Cost Spreads, File-Drawer Asymmetry & Universal OOD Holdout Drops
 
 ### Cross-Ring Feedback Mechanisms (`cross_ring_mechanisms`)
 
@@ -32,10 +32,10 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `weight-opsec-anthropic-asl3-controls` (`undefined`, `undefined`): 
-- `align-gov-frontier-ccl-alignment-gates-2026` (`undefined`, `undefined`): 
+- `weight-opsec-anthropic-asl3-controls` (`weight_security_proliferation`, `disclosed_security_controls_floor`): Activates more than 100 layered preventive and detective security controls—including preliminary egress bandwidth controls, two-party authorization for model-weight access, enhance
+- `align-gov-frontier-ccl-alignment-gates-2026` (`alignment_control_integrity`, `live_safety_rsp_claims_tracked`): All 5 tracked U.S. frontier labs publish alignment/misalignment or loss-of-control policy tiers across 6 live v_claim_audits safety_rsp rows (Anthropic RSP v3.0, OpenAI Preparednes
 
 ### Frontier-Lab Claim & Anti-Hype Audits (`claim_audits`)
 
-- `claim-anthropic-rsp-v3-policy-pivot-2026` (`undefined`, `undefined`): 
+- `claim-anthropic-rsp-v3-policy-pivot-2026` (`anthropic`, `2026-02-24`): Anthropic replaced its RSP v2.2 unilateral hard-pause commitment with RSP v3.0 (2026-02-24), pivoting to a Frontier Safety Roadmap, recurring Risk Reports, and external review — we
 

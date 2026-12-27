@@ -12,7 +12,7 @@
 | **Published** | `2026-02-13` |
 | **Captured** | `2026-12-27T04:00:00Z` |
 | **Canonical URL** | https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/spf-q1-2026 |
-| **License SPDX** | `CC0-1.0` |
+| **License SPDX** | `All-Rights-Reserved` |
 | **Storage Mode** | `structured_digest_only` |
 | **Content SHA-256** | `5df5c28af43e517023079d1d7933f83603ae278a2598c8fb637a6e321cfbe724` |
 | **Capture Verification** | Verified against cached raw artifact SHA-256. |
@@ -28,5 +28,5 @@
 
 ### Pre-Registered Forecasts (`forecasts`)
 
-- `fcst-econ-philly-fed-prod10-2030` (`undefined`, p=`undefined`): Philadelphia Fed SPF Q1 2026: Panel median 10-yr labor productivity growth PROD10 = 1.80%/yr (implies >1.5%/yr).
+- `fcst-econ-philly-fed-prod10-2030` (`economist_consensus`, p=`0.62`): Philadelphia Fed SPF Q1 2026: Panel median 10-yr labor productivity growth PROD10 = 1.80%/yr (implies >1.5%/yr).
 

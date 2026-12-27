@@ -36,6 +36,6 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `cbrn-def-wittmann-science-protein-screening-patch-2025` (`undefined`, `undefined`): 
-- `cbrn-lat-discovery-tier3-vs-tier4-zero-2026` (`undefined`, `undefined`): 
+- `cbrn-def-wittmann-science-protein-screening-patch-2025` (`cbrn_dual_use_uplift`, `variants_evaluated_redteam_count`): Coordinated disclosure audit testing open-source AI protein design outputs against commercial and open-source biosecurity screening tools (76,089 synthetic variants across 72 regul
+- `cbrn-lat-discovery-tier3-vs-tier4-zero-2026` (`cbrn_dual_use_uplift`, `autonomous_tier4_paradigm_discoveries_count`): Cross-ring count: among 13 audited scientific discovery studies, 5 reached tier3 wet-lab/clinical-validated artifacts (AlphaFold 2, Halicin, MRSA GNN, AlphaProteo, Rentosertib P2a)
 

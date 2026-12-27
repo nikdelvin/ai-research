@@ -36,6 +36,6 @@
 
 ### Hardware Supply-Chain Chokepoints (`supply_chokepoints`)
 
-- `undefined` (tier `undefined`, HHI/concentration): 
-- `undefined` (tier `undefined`, HHI/concentration): 
+- `heavy-duty-gas-turbines` (`power_cooling_equipment`, top-country share `75%`): Heavy-Duty Industrial Gas Turbines for Behind-the-Meter GW Data Centers
+- `grid-transformers` (`grid_hardware`, top-country share `45%`): Large Power Transformers (LPTs), HVDC Switchgear, and GOES Electrical Steel
 

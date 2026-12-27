@@ -44,19 +44,19 @@
 
 ### Hardware Supply-Chain Chokepoints (`supply_chokepoints`)
 
-- `undefined` (tier `undefined`, HHI/concentration): 
+- `nvidia-broadcom-optical` (`accelerator_interconnect`, top-country share `85%`): AI Accelerator Architecture, CUDA Ecosystem, and 800G/1.6T Optical Interconnects
 
 ### Structured Financing, SPVs & Reverse-Acquihire Deals (`structured_financing_deals`)
 
-- `deal-nvidia-sb-energy-ports-pike-2026` (`off_balance_sheet_spv`, `undefined`): 
-- `deal-nvidia-neocloud-power-guarantees-2026` (`off_balance_sheet_spv`, `undefined`): 
-- `deal-nvda-neocloud-cloud-backstops-2026` (`vendor_lease_backstop`, `undefined`): 
-- `deal-nvda-coreweave-equity-msa-2026` (`circular_equity_compute_loop`, `undefined`): 
-- `deal-acq-nvda-poolside-2026` (`reverse_acquihire_license_hire`, `undefined`): 
+- `deal-nvidia-sb-energy-ports-pike-2026` (`off_balance_sheet_spv`, `2026-08-01`): NVIDIA–SB Energy PORTS Technology Campus Ohio (4.25 GW OpenAI Credit-Support Guarantee VIEs)
+- `deal-nvidia-neocloud-power-guarantees-2026` (`off_balance_sheet_spv`, `2026-01-25`): NVIDIA Neocloud Land/Power/Shell & Systems Credit-Support Guarantees ($3.5B + $9.5B)
+- `deal-nvda-neocloud-cloud-backstops-2026` (`vendor_lease_backstop`, `2026-01-25`): NVIDIA Cloud Service & 6-Year Neocloud Capacity-Backstop Pool ($28B + $32B)
+- `deal-nvda-coreweave-equity-msa-2026` (`circular_equity_compute_loop`, `2026-01-15`): NVIDIA–CoreWeave $2.0B Jan 2026 Private Placement Equity Stake (Ecosystem Supply Link)
+- `deal-acq-nvda-poolside-2026` (`reverse_acquihire_license_hire`, `2026-08-01`): NVIDIA / Poolside Non-Exclusive License & Workforce Hire ($6.6B; $5.3B / 80.3% ASC 805 Goodwill)
 
 ### Historical Tech-Bubble Cliometrics (`historical_bubbles`)
 
-- `undefined` (`undefined`): 
+- `ai-cycle-2022-present` (peak `ongoing`): Generative AI and Frontier Infrastructure Supercycle (2022-Present)
 
 ### Corporate Financials Panel (`corporate_financials`)
 

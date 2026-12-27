@@ -24,5 +24,5 @@
 
 ### Ecological Ground-Truth RCTs & Field Studies (`real_world_rcts`)
 
-- `study-dellacqua-2025-pg-cybernetic-teammate-rct` (`enterprise_knowledge_work`, `undefined`): P&G Cybernetic Teammate Product-Innovation Field RCT (NBER WP 33641)
+- `study-dellacqua-2025-pg-cybernetic-teammate-rct` (`enterprise_knowledge_work`, `2025-04-01`): P&G Cybernetic Teammate Product-Innovation Field RCT (NBER WP 33641)
 

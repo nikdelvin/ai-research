@@ -24,7 +24,7 @@
 
 ### Paper VIII Synthesis Findings (`synthesis_findings`)
 
-- `find-frontier-lab-claim-audit-scaffold-cost-inflation-file-drawer-asymmetry-and-holdout-drops-2026` (`P4.25`, `E1_DISCLOSED_EXACT`): Frontier-Lab Claim Audit: Third-Party Scaffold Dominance (86.8%), 498x TTC Cost Spreads, File-Drawer Asymmetry & Universal OOD Holdout Drops
+- `find-frontier-lab-claim-audit-scaffold-cost-inflation-file-drawer-asymmetry-and-holdout-drops-2026` (`P4.25`, `E1_DISCLOSED_EXACT`): Frontier-Lab Claim Audit: Third-Party Scaffold Dominance (86.8%), 477x TTC Cost Spreads, File-Drawer Asymmetry & Universal OOD Holdout Drops
 
 ### Cross-Ring Feedback Mechanisms (`cross_ring_mechanisms`)
 
@@ -32,9 +32,9 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `weight-opsec-deepmind-fsf-tiered-levels` (`undefined`, `undefined`): 
+- `weight-opsec-deepmind-fsf-tiered-levels` (`weight_security_proliferation`, `fsf_security_mitigation_framework_published`): Maps Critical Capability Levels (cyber, CBRN, ML R&D, deceptive alignment) to proportionate tiered security mitigation levels specifically to prevent unauthorized weight exfiltrati
 
 ### Frontier-Lab Claim & Anti-Hype Audits (`claim_audits`)
 
-- `claim-deepmind-fsf-v2-and-data-disclosure-2025` (`undefined`, `undefined`): 
+- `claim-deepmind-fsf-v2-and-data-disclosure-2025` (`google-deepmind`, `2025-02-04`): Google DeepMind published Frontier Safety Framework v2.0 defining Critical Capability Levels (CCLs), weight-exfiltration security levels, deployment mitigations, and deceptive-alig
 

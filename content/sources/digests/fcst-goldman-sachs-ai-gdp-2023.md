@@ -28,5 +28,5 @@
 
 ### Pre-Registered Forecasts (`forecasts`)
 
-- `fcst-econ-goldman-sachs-ai-prod-2035` (`undefined`, p=`undefined`): Goldman Sachs (Apr 2023): Generative AI could raise global GDP 7% and US labor productivity +1.5 pp/yr over 10 years.
+- `fcst-econ-goldman-sachs-ai-prod-2035` (`economist_consensus`, p=`0.65`): Goldman Sachs (Apr 2023): Generative AI could raise global GDP 7% and US labor productivity +1.5 pp/yr over 10 years.
 

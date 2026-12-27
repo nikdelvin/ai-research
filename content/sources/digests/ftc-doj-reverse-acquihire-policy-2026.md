@@ -36,8 +36,8 @@
 
 ### Structured Financing, SPVs & Reverse-Acquihire Deals (`structured_financing_deals`)
 
-- `deal-acq-amzn-adept-2024` (`reverse_acquihire_license_hire`, `undefined`): 
-- `deal-acq-amzn-covariant-2024` (`reverse_acquihire_license_hire`, `undefined`): 
-- `deal-acq-nvda-groq-2025` (`reverse_acquihire_license_hire`, `undefined`): 
-- `deal-acq-nvda-poolside-2026` (`reverse_acquihire_license_hire`, `undefined`): 
+- `deal-acq-amzn-adept-2024` (`reverse_acquihire_license_hire`, `2024-06-28`): Amazon / Adept AI Labs License & Co-Founder Hire (Undisclosed Consideration)
+- `deal-acq-amzn-covariant-2024` (`reverse_acquihire_license_hire`, `2024-08-30`): Amazon / Covariant Non-Exclusive RFM License & Co-Founder Hire (Undisclosed Consideration)
+- `deal-acq-nvda-groq-2025` (`reverse_acquihire_license_hire`, `2025-12-24`): NVIDIA / Groq Non-Exclusive LPU License & Workforce Hire ($17.0B; $14.4B / 84.7% ASC 805 Goodwill)
+- `deal-acq-nvda-poolside-2026` (`reverse_acquihire_license_hire`, `2026-08-01`): NVIDIA / Poolside Non-Exclusive License & Workforce Hire ($6.6B; $5.3B / 80.3% ASC 805 Goodwill)
 

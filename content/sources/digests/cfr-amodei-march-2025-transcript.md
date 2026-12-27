@@ -24,7 +24,7 @@
 
 ### Paper VIII Synthesis Findings (`synthesis_findings`)
 
-- `find-frontier-lab-claim-audit-scaffold-cost-inflation-file-drawer-asymmetry-and-holdout-drops-2026` (`P4.25`, `E1_DISCLOSED_EXACT`): Frontier-Lab Claim Audit: Third-Party Scaffold Dominance (86.8%), 498x TTC Cost Spreads, File-Drawer Asymmetry & Universal OOD Holdout Drops
+- `find-frontier-lab-claim-audit-scaffold-cost-inflation-file-drawer-asymmetry-and-holdout-drops-2026` (`P4.25`, `E1_DISCLOSED_EXACT`): Frontier-Lab Claim Audit: Third-Party Scaffold Dominance (86.8%), 477x TTC Cost Spreads, File-Drawer Asymmetry & Universal OOD Holdout Drops
 - `find-preregistered-multidecade-forecast-v1-regime-odds-baseline-divergence-and-lab-brier-calibration-2026` (`P4.32`, `E5_STRUCTURAL_ESTIMATE`): Pre-Registered Multi-Decade Forecast Set v1: Modal Tool-AI Regime, Crowd-vs-Institutional Divergence & Lab Brier Asymmetry
 
 ### Structural Progress Blockers (`blockers`)
@@ -33,10 +33,10 @@
 
 ### Pre-Registered Forecasts (`forecasts`)
 
-- `fcst-retro-anthropic-amodei-90pct-code-sep2025` (`undefined`, p=`undefined`): Dario Amodei (CFR, 2025-03-10): AI will be writing 90% of code within 3-6 months (by Sep 2025).
-- `fcst-retro-anthropic-amodei-100pct-code-mar2026` (`undefined`, p=`undefined`): Dario Amodei (CFR, 2025-03-10): In 12 months we may be in a world where AI writes essentially all code (Mar 2026).
+- `fcst-retro-anthropic-amodei-90pct-code-sep2025` (`frontier_lab`, p=`0.8`): Dario Amodei (CFR, 2025-03-10): AI will be writing 90% of code within 3-6 months (by Sep 2025).
+- `fcst-retro-anthropic-amodei-100pct-code-mar2026` (`frontier_lab`, p=`0.7`): Dario Amodei (CFR, 2025-03-10): In 12 months we may be in a world where AI writes essentially all code (Mar 2026).
 
 ### Frontier-Lab Claim & Anti-Hype Audits (`claim_audits`)
 
-- `claim-anthropic-amodei-90pct-code-timeline-2025` (`undefined`, `undefined`): 
+- `claim-anthropic-amodei-90pct-code-timeline-2025` (`anthropic`, `2025-03-10`): Anthropic CEO Dario Amodei forecast on 2025-03-10 at CFR that AI would be writing 90% of code within 3-6 months (by Sep 2025) and essentially all code within 12 months (Mar 2026); 
 

@@ -37,11 +37,11 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `weight-distill-deepseek-r1-800k-2025` (`undefined`, `undefined`): 
+- `weight-distill-deepseek-r1-800k-2025` (`weight_security_proliferation`, `distill_qwen_32b_aime_2024_pct`): Distilling 800k curated samples (~600k reasoning traces) from DeepSeek-R1 into dense 1.5B–70B open checkpoints lifted Distill-Qwen-32B to 72.6% AIME 2024, 94.3% MATH-500, and 57.2%
 
 ### Pre-Registered Forecasts (`forecasts`)
 
-- `fcst-pre-regime-c-2040` (`undefined`, p=`undefined`): Will Regime C (Multi-Wave S-Curves & Post-Transformer Paradigm Shifts) be the dominant primary AI regime over 2031-2040?
-- `fcst-pre-openweight-lag2-sub9mo-2028` (`undefined`, p=`undefined`): Will the audited P2.15 Lag 2 (frontier-to-local consumer hardware <=36B/125B) ECI proliferation gap fall below 9.0 months by 2028-12-31?
-- `fcst-pre-post-transformer-10x-eff-2035` (`undefined`, p=`undefined`): Will a non-Transformer production architecture demonstrate >=10x training sample-efficiency over static-weight Transformers on frontier evals by 2035-12-31?
+- `fcst-pre-regime-c-2040` (`ai_research_preregistered`, p=`0.26`): Will Regime C (Multi-Wave S-Curves & Post-Transformer Paradigm Shifts) be the dominant primary AI regime over 2031-2040?
+- `fcst-pre-openweight-lag2-sub9mo-2028` (`ai_research_preregistered`, p=`0.42`): Will the audited P2.15 Lag 2 (frontier-to-local consumer hardware <=36B/125B) ECI proliferation gap fall below 9.0 months by 2028-12-31?
+- `fcst-pre-post-transformer-10x-eff-2035` (`ai_research_preregistered`, p=`0.52`): Will a non-Transformer production architecture demonstrate >=10x training sample-efficiency over static-weight Transformers on frontier evals by 2035-12-31?
 

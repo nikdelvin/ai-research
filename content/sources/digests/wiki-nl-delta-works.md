@@ -24,5 +24,5 @@
 
 ### Hardware Supply-Chain Chokepoints (`supply_chokepoints`)
 
-- `undefined` (tier `undefined`, HHI/concentration): 
+- `asml-euv` (`lithography`, top-country share `100%`): Extreme Ultraviolet (EUV and High-NA EUV) Lithography Systems
 

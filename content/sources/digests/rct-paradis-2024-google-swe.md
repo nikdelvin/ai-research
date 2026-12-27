@@ -28,5 +28,5 @@
 
 ### Ecological Ground-Truth RCTs & Field Studies (`real_world_rcts`)
 
-- `study-paradis-2024-google-enterprise-swe-rct` (`developer_software`, `undefined`): Google Internal Enterprise Software Developer RCT (arXiv:2410.12944)
+- `study-paradis-2024-google-enterprise-swe-rct` (`developer_software`, `2024-10-16`): Google Internal Enterprise Software Developer RCT (arXiv:2410.12944)
 

@@ -28,5 +28,5 @@
 
 ### Ecological Ground-Truth RCTs & Field Studies (`real_world_rcts`)
 
-- `study-peng-2023-github-copilot-http-rct` (`developer_software`, `undefined`): GitHub Copilot Controlled Lab RCT — JavaScript HTTP Server (arXiv:2302.06590)
+- `study-peng-2023-github-copilot-http-rct` (`developer_software`, `2023-02-13`): GitHub Copilot Controlled Lab RCT — JavaScript HTTP Server (arXiv:2302.06590)
 

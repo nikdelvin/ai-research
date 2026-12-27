@@ -37,7 +37,7 @@
 
 ### Pre-Registered Forecasts (`forecasts`)
 
-- `fcst-pre-regime-d-2040` (`undefined`, p=`undefined`): Will Regime D (Physical, Institutional & Adoption Saturation / Solow 2.0) be the dominant primary AI regime over 2031-2040?
-- `fcst-pre-us-tfp-150bps-2035` (`undefined`, p=`undefined`): Will trailing 3-year U.S. (or OECD mean) TFP growth average >=+1.5%/yr through 2035-12-31?
-- `fcst-econ-acemoglu-2024-tfp-2035` (`undefined`, p=`undefined`): Acemoglu (Economic Policy 2024): Hulten-bounded AI TFP adds only ~0.06%-0.07%/yr (~0.66% over 10 yrs), far below +1.5%/yr.
+- `fcst-pre-regime-d-2040` (`ai_research_preregistered`, p=`0.18`): Will Regime D (Physical, Institutional & Adoption Saturation / Solow 2.0) be the dominant primary AI regime over 2031-2040?
+- `fcst-pre-us-tfp-150bps-2035` (`ai_research_preregistered`, p=`0.42`): Will trailing 3-year U.S. (or OECD mean) TFP growth average >=+1.5%/yr through 2035-12-31?
+- `fcst-econ-acemoglu-2024-tfp-2035` (`economist_consensus`, p=`0.15`): Acemoglu (Economic Policy 2024): Hulten-bounded AI TFP adds only ~0.06%-0.07%/yr (~0.66% over 10 yrs), far below +1.5%/yr.
 

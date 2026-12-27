@@ -38,9 +38,9 @@
 
 ### Structured Financing, SPVs & Reverse-Acquihire Deals (`structured_financing_deals`)
 
-- `deal-hist-subprime-abs-cdo-siv-2008` (`private_credit_dc_financing`, `undefined`): 
+- `deal-hist-subprime-abs-cdo-siv-2008` (`private_credit_dc_financing`, `2007-07-31`): 2007-2008 Subprime ABS / CDO / ABCP & SIV Shadow-Banking Contagion Benchmark
 
 ### Historical Tech-Bubble Cliometrics (`historical_bubbles`)
 
-- `undefined` (`undefined`): 
+- `cleantech-solar-2008` (peak `2008`): Cleantech 1.0 and Solar Manufacturing Boom (2006-2012)
 

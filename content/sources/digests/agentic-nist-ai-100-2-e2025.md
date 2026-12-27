@@ -24,5 +24,5 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `poison-gov-nist-ai-100-2-taxonomy` (`undefined`, `undefined`): 
+- `poison-gov-nist-ai-100-2-taxonomy` (`data_poisoning_supply_chain`, `published_federal_taxonomy_count`): Federal reference taxonomy formalizing evasion, poisoning, privacy, and abuse attacks across predictive and generative AI lifecycles alongside documented defense limits.
 

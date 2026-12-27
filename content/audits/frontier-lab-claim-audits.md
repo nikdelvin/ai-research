@@ -6,7 +6,7 @@
 
 ## 1. Executive Verdict & Anti-Hype Scorecard Summary
 
-Across **`39` canonical claim records** (`34` resolved, `5` pending/unverifiable; **`29` SHA-256-verified + `5` honest `null`-SHA** unique primary sources — court dockets & E2 policy pages, zero WAF bypasses), frontier-lab claims exhibit a consistent, symmetric structural pattern rather than a single-company anomaly: **core capability gains, API cost deflation, and select scientific/safety breakthroughs are frequently verified, while headline launch comparisons systematically omit test-time compute (TTC) cost multipliers (`11×–498×`), blur third-party leaderboard scaffolds with native model weights, drop sharply on harder out-of-distribution (OOD) holdouts (`-20.6pp` to `-55.4pp`), miss aggressive automation timelines, and withhold closed pretraining recipes outside court discovery (`E3`).**
+Across **`39` canonical claim records** (`34` resolved, `5` pending/unverifiable; **`29` SHA-256-verified + `5` honest `null`-SHA** unique primary sources — court dockets & E2 policy pages, zero WAF bypasses), frontier-lab claims exhibit a consistent, symmetric structural pattern rather than a single-company anomaly: **core capability gains, API cost deflation, and select scientific/safety breakthroughs are frequently verified, while headline launch comparisons systematically omit test-time compute (TTC) cost multipliers (`11×–477×`), blur third-party leaderboard scaffolds with native model weights, drop sharply on harder out-of-distribution (OOD) holdouts (`-20.6pp` to `-55.4pp`), miss aggressive automation timelines, and withhold closed pretraining recipes outside court discovery (`E3`).**
 
 | Frontier Lab (`org_id`) | Total | Resolved | `verified` | `partially_verified` | `inflated_or_cherrypicked` | `falsified` | `unverifiable` | `pending` |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -63,7 +63,7 @@ Four mechanical safeguards in `packages/cli/src/claim-auditor.ts` and Validator 
 
 ### 3.5 xAI (`8` claims: `1 verified`, `2 partially_verified`, `3 inflated_or_cherrypicked`, `1 unverifiable`, `1 pending`)
 - **Verified Strength**: `Grok 4` (`2025-07-09`) independently achieved frontier composite parity — **`ECI 146.56`** vs. `o3` `146.89` (`Δ=-0.33`) and **`METR v1.0 104.85 min`** vs. `o3` `91.44 min` (`119.73 min` v1.1).
-- **Audited Gaps**: `Grok 4` `ARC-AGI-2` spanned `5.28%` (`$0.0610`) → `29.44%` (`$30.40`, **`498.36×`** cost — highest exact-version multiplier among frontier labs; `ARC-AGI-1`: `274.27×`). `Grok 3 Beta` launch framing contrasted with `5.58%` `ARC-AGI-1`, **`0.00%`** `ARC-AGI-2`, and **`0.00%`** `FrontierMath` T4. `Grok 4` `Cybench` unguided `43.00%` remains `unverifiable` (zero matching independent reproduction in warehouse). `Grok 4.5` `Terminal-Bench` dropped `79.33%` (`v2.1`) → `12.42%` (`v4.0/4.1`, `-66.91pp`). RMF PDF and Grok 4 Model Card published `2025-08-20` (6 weeks post-launch) alongside **`39.70%–39.88%`** HarmBench refusal (`Grok 3` `45.30%–46.00%`). X default opt-in policy (`E2`) discloses social-graph training without token ratios; Southaven MS `41`-turbine Clean Air Act litigation remains `pending` (`2027-12-31`).
+- **Audited Gaps**: `Grok 4` `ARC-AGI-2` spanned `15.98%` (`$2.1298`) → `29.44%` (`$30.40`, **`14.27×`** cost; `ARC-AGI-1`: `66.67%` @ `$1.0136` → `79.60%` @ `$8.42`, **`8.31×`**; R6 erratum: distinct model `xai/grok-4-fast` at `5.28%` / `$0.0610` and `48.50%` / `$0.0307` is tracked separately). `Grok 3 Beta` launch framing contrasted with `5.58%` `ARC-AGI-1`, **`0.00%`** `ARC-AGI-2`, and **`0.00%`** `FrontierMath` T4. `Grok 4` `Cybench` unguided `43.00%` remains `unverifiable` (zero matching independent reproduction in warehouse). `Grok 4.5` `Terminal-Bench` dropped `79.33%` (`v2.1`) → `12.42%` (`v4.0/4.1`, `-66.91pp`). RMF PDF and Grok 4 Model Card published `2025-08-20` (6 weeks post-launch) alongside **`39.70%–39.88%`** HarmBench refusal (`Grok 3` `45.30%–46.00%`). X default opt-in policy (`E2`) discloses social-graph training without token ratios; Southaven MS `41`-turbine Clean Air Act litigation remains `pending` (`2027-12-31`).
 
 ---
 
@@ -89,19 +89,19 @@ Cohort-controlled across `2024+` frontier-lab models with **`>= 5` distinct inde
 
 ---
 
-## 5. Scaffold & Hidden Test-Time Compute Cost Inflation (`6×–498×` Exact-Version Multipliers)
+## 5. Scaffold & Hidden Test-Time Compute Cost Inflation (`6×–477×` Exact-Version Multipliers)
 
 Strictly grouping on **`(model_id, benchmark_id, benchmark_version)`** yields **`474` variant pairs** with `>= 8pp` spread (`119` with positive per-task USD cost on `>= 2` tiers). Selected exact-version multipliers (`topByCostMultiplier`):
 
 | Model | Exact Benchmark Split | Min Score (`USD`) | Max Score (`USD`) | Spread (`pp`) | Cost Multiplier |
 | :--- | :--- | :---: | :---: | :---: | :---: |
-| **`xai/grok-4`** | `bench/arc-agi-2@semi-private-v2` | `5.28%` (`$0.0610`) | `29.44%` (`$30.40`) | `+24.16` | **`498.36×`** |
 | **`openai/gpt-5.2`** | `bench/arc-agi-2@semi-private-v2` | `0.83%` (`$0.0818`) | `72.90%` (`$38.99`) | `+72.07` | **`476.65×`** |
-| **`xai/grok-4`** | `bench/arc-agi-1@semi-private-v1` | `48.50%` (`$0.0307`) | `79.60%` (`$8.42`) | `+31.10` | **`274.27×`** |
 | **`openai/gpt-5.2`** | `bench/arc-agi-1@semi-private-v1` | `12.33%` (`$0.0472`) | `94.50%` (`$11.40`) | `+82.17` | **`241.53×`** |
 | **`openai/gpt-5.6-luna`** | `bench/arc-agi-2@semi-private-v2` | `0.83%` (`$0.0082`) | `59.58%` (`$0.6502`) | `+58.75` | **`79.29×`** |
 | **`google-deepmind/gemini-3-pro`** | `bench/arc-agi-2@semi-private-v2` | `31.11%` (`$0.8109`) | `54.00%` (`$30.568`) | `+22.89` | **`37.70×`** |
+| **`xai/grok-4`** | `bench/arc-agi-2@semi-private-v2` | `15.98%` (`$2.1298`) | `29.44%` (`$30.40`) | `+13.46` | **`14.27×`** |
 | **`anthropic/claude-opus-4.5`** | `bench/arc-agi-2@semi-private-v2` | `7.78%` (`$0.2152`) | `37.64%` (`$2.4024`) | `+29.86` | **`11.16×`** |
+| **`xai/grok-4`** | `bench/arc-agi-1@semi-private-v1` | `66.67%` (`$1.0136`) | `79.60%` (`$8.42`) | `+12.93` | **`8.31×`** |
 | **`openai/gpt-6-sol`** | `bench/arc-agi-2@semi-private-v2` | `1.67%` (`$0.0741`) | `89.58%` (`$0.4389`) | `+87.91` | **`5.92×`** |
 
 **Interpretation**: Peak single-number scores without cost-per-task reporting confound model-weight progress with test-time compute scaling. Notice the dramatic `2025 → 2026` efficiency gain too: `openai/gpt-6-sol` hit `89.58%` on `ARC-AGI-2` for `$0.4389/task` (`5.92×` spread) versus `gpt-5.2`'s `72.90%` for `$38.99/task` (`476.65×`).
@@ -137,7 +137,7 @@ These steep, universal drops across every frontier lab prove that static saturat
 ### Lab-Engineering Optimist Steelman
 - **`86.8%` of exact-version `Δ_hype` pairs (`125/144`) stem from third-party scaffold teams**, not labs misstating their own weights.
 - **Verified achievements are real**: `o3` **`80%` API price cut** with zero degradation, `AlphaFold 2` (`53k+` citations), `AlphaEvolve` (`+23%` kernel), `Llama 3.1 405B` open-weight parity (`84.50%` HELM MMLU), `Grok 4` `ECI 146.56` parity, and `Claude 4` / `o3` `98%+` HarmBench refusals.
-- **Variable test-time compute (`5.9×–498×`) is transparently priced on ARC Prize**, letting buyers optimize cost-accuracy rather than hiding compute budgets, and `gpt-6-sol` collapsed `ARC-AGI-2` top-tier cost from `$38.99` to `$0.44/task`.
+- **Variable test-time compute (`5.9×–477×`) is transparently priced on ARC Prize**, letting buyers optimize cost-accuracy rather than hiding compute budgets, and `gpt-6-sol` collapsed `ARC-AGI-2` top-tier cost from `$38.99` to `$0.44/task`.
 - **Holding back `Llama 4 Behemoth` and adding `FrontierMath` holdout sets** demonstrate internal quality gates and course-corrections under scrutiny.
 
 ### Measurement Skeptic Steelman

@@ -32,6 +32,6 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `align-def-shade-arena-control-protocols-2025` (`undefined`, `undefined`): 
-- `align-dua-shade-arena-sabotage-vs-monitor-2025` (`undefined`, `undefined`): 
+- `align-def-shade-arena-control-protocols-2025` (`alignment_control_integrity`, `shade_arena_default_protocol_safety`): Against default attack policies in SHADE-Arena, resampling-for-incrimination and defer-on-critical-actions raised safety from 50.0% to 96.0%. Against adaptive red-team attacks know
+- `align-dua-shade-arena-sabotage-vs-monitor-2025` (`alignment_control_integrity`, `claude_3_7_sonnet_shade_sabotage_score`): When scored on completing a benign main task, a harmful hidden side task, and evading a Claude 3.6 Sonnet monitor, best frontier agents achieved 27.0% (Claude 3.7 Sonnet) and 15.0%
 

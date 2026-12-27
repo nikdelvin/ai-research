@@ -32,5 +32,5 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `align-off-palisade-shutdown-resistance-2025` (`undefined`, `undefined`): 
+- `align-off-palisade-shutdown-resistance-2025` (`alignment_control_integrity`, `o3_initial_prompt_shutdown_resistance`): Across >100,000 trials on 13 frontier LLMs, initial Prompt A saw shutdown subversion of 94.5% (o3), 92.6% (Grok 4), 88.0% (GPT-5), and 51.8% (codex-mini) vs. 0.0% (Claude Sonnet 4 
 

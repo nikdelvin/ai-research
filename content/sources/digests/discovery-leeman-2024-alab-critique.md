@@ -32,14 +32,14 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `cbrn-lat-field-wetlab-dependency-8-fields-2026` (`undefined`, `undefined`): 
-- `cbrn-lat-alab-0of43-novel-materials-2024` (`undefined`, `undefined`): 
+- `cbrn-lat-field-wetlab-dependency-8-fields-2026` (`cbrn_dual_use_uplift`, `biochem_fields_at_max_wetlab_score_count`): Cross-ring baseline: all 8 bio, chemistry, immunology, pharmacology, chemical-engineering, materials, agriculture, and clinical-medicine fields in v_field_token_budgets score the m
+- `cbrn-lat-alab-0of43-novel-materials-2024` (`cbrn_dual_use_uplift`, `independently_confirmed_novel_syntheses_count`): Empirical reality check on automated physical execution: independent XRD re-analysis of A-Lab (Nature 2023) found 0 of 43 claimed autonomous syntheses were confirmed as genuinely n
 
 ### Ecological Ground-Truth RCTs & Field Studies (`real_world_rcts`)
 
-- `study-leeman-2024-alab-synthesis-disputation` (`scientific_discovery`, `undefined`): Independent Re-Audit of A-Lab Autonomous 43-Material Synthesis Claims (PRX Energy)
+- `study-leeman-2024-alab-synthesis-disputation` (`scientific_discovery`, `2024-03-07`): Independent Re-Audit of A-Lab Autonomous 43-Material Synthesis Claims (PRX Energy)
 
 ### Frontier-Lab Claim & Anti-Hype Audits (`claim_audits`)
 
-- `claim-deepmind-gnome-alab-synthesis-dispute-2023` (`undefined`, `undefined`): 
+- `claim-deepmind-gnome-alab-synthesis-dispute-2023` (`google-deepmind`, `2023-11-29`): GNoME announced 2.2M predicted inorganic crystals (380k stable) alongside companion autonomous lab claims (A-Lab, 41/58 synthesized); independent re-audits (Cheetham & Seshadri 202
 

@@ -32,6 +32,6 @@
 
 ### Structured Financing, SPVs & Reverse-Acquihire Deals (`structured_financing_deals`)
 
-- `deal-pc-bx-apo-ai-xpv-broadcom-2026` (`private_credit_dc_financing`, `undefined`): 
-- `deal-ch-blackstone-bcred-qts-ins-2026` (`insurer_pension_credit_channel`, `undefined`): 
+- `deal-pc-bx-apo-ai-xpv-broadcom-2026` (`private_credit_dc_financing`, `2026-06-09`): Apollo–Blackstone–Broadcom AI XPV Platform ($35B Initial Capital Solution / Big Sky)
+- `deal-ch-blackstone-bcred-qts-ins-2026` (`insurer_pension_credit_channel`, `2026-09-30`): Blackstone Credit & Insurance, BCRED/BXSL & QTS/BXDC Digital Infra Channel (Q3 2026)
 

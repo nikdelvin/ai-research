@@ -28,5 +28,5 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `align-dua-sandbagging-password-lock-2024` (`undefined`, `undefined`): 
+- `align-dua-sandbagging-password-lock-2024` (`alignment_control_integrity`, `sandbagging_threat_modes_validated`): Frontier LLMs (GPT-4, Claude 3 Opus) can be prompted or synthetically password-locked to selectively underperform on dangerous-capability benchmarks like WMDP while retaining gener
 

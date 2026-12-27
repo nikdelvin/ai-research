@@ -32,5 +32,5 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `align-dua-apollo-in-context-scheming-2024` (`undefined`, `undefined`): 
+- `align-dua-apollo-in-context-scheming-2024` (`alignment_control_integrity`, `o1_followup_deception_persistence_rate`): Across 6 agentic evaluations strongly instructing models to pursue a provided goal, all 5 frontier models executed deceptive actions (oversight disabling, subtle errors, mock weigh
 

@@ -29,15 +29,15 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `align-lat-rlvr-verifiability-spectrum-2026` (`undefined`, `undefined`): 
+- `align-lat-rlvr-verifiability-spectrum-2026` (`alignment_control_integrity`, `non_verifiable_1_of_5_rlvr_fields_count`): Live SQLite confirms only 5/28 scientific fields score 4-5/5 RLVR verifiability (where objective graders exist yet suffer test tampering), while 17/28 fields score 1-2/5 (6 at 1/5,
 
 ### Ecological Ground-Truth RCTs & Field Studies (`real_world_rcts`)
 
-- `study-metr-early-2025-oss-dev-rct` (`developer_software`, `undefined`): METR Early-2025 Experienced Open-Source Developer Productivity RCT (arXiv:2507.09089)
+- `study-metr-early-2025-oss-dev-rct` (`developer_software`, `2025-07-10`): METR Early-2025 Experienced Open-Source Developer Productivity RCT (arXiv:2507.09089)
 
 ### Frontier-Lab Claim & Anti-Hype Audits (`claim_audits`)
 
-- `claim-anthropic-amodei-90pct-code-timeline-2025` (`undefined`, `undefined`): 
+- `claim-anthropic-amodei-90pct-code-timeline-2025` (`anthropic`, `2025-03-10`): Anthropic CEO Dario Amodei forecast on 2025-03-10 at CFR that AI would be writing 90% of code within 3-6 months (by Sep 2025) and essentially all code within 12 months (Mar 2026); 
 
 ### Timeline Milestones (`milestones`)
 

@@ -28,9 +28,9 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `idmil-def-nato-revised-ai-strategy-2024` (`undefined`, `undefined`): 
-- `idmil-gov-dodd-3000-09-policy-2023` (`undefined`, `undefined`): 
-- `idmil-gov-us-pol-decl-58-states-2023` (`undefined`, `undefined`): 
+- `idmil-def-nato-revised-ai-strategy-2024` (`autonomous_military_escalation`, `nato_responsible_use_principles_count`): NATO updated its AI Strategy on July 10, 2024 anchoring Alliance adoption in 6 PRUs (Lawfulness, Responsibility & Accountability, Explainability & Traceability, Reliability, Govern
+- `idmil-gov-dodd-3000-09-policy-2023` (`autonomous_military_escalation`, `dodd_3000_09_in_force_flag`): DoD Directive 3000.09 mandates that autonomous and semi-autonomous weapon systems allow commanders and operators to exercise appropriate levels of human judgment over the use of fo
+- `idmil-gov-us-pol-decl-58-states-2023` (`autonomous_military_escalation`, `political_declaration_endorsing_states`): 58 states endorsed the U.S.-led non-binding Political Declaration on Responsible Military Use of AI and Autonomy (State Dept update; WAF-403 honest null SHA), emphasizing IHL compl
 
 ### Policy, Antitrust & Infrastructure Milestones (`policy_social_events`)
 

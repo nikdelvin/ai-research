@@ -12,7 +12,7 @@
 | **Published** | `2025-01-13` |
 | **Captured** | `2026-12-26T18:45:00.000Z` |
 | **Canonical URL** | https://www.gov.uk/api/content/government/publications/ai-opportunities-action-plan |
-| **License SPDX** | `Public-Domain` |
+| **License SPDX** | `OGL-UK-3.0` |
 | **Storage Mode** | `structured_digest_only` |
 | **Content SHA-256** | `0bd46cf854d92421a3a5d55d6b9f18147b95a5113e95d8f39e3d856e77ea0ca2` |
 | **Capture Verification** | Verified against cached raw artifact SHA-256. |

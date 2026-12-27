@@ -223,6 +223,109 @@ describe('phase4-cards adapter helpers & staging preservation', () => {
     expect(md).toContain('data_centers: `2`')
   })
 
+  test('renderPhase4DigestMarkdown renders all 8 fixed Phase 4 table formatters with zero undefined or [object Object] tokens (R6 D2)', () => {
+    const md = renderPhase4DigestMarkdown({
+      source: {
+        source_id: 'src-test-all8',
+        source_kind: 'policy_doc',
+        title: 'All-8 Table Formatter Regression Fixture',
+        authors_or_org: 'Fixture Agency',
+        published_at: '2026-06-01',
+        captured_at: '2026-12-27T00:00:00Z',
+        canonical_url: 'https://example.org/reports/all8-2026',
+        wayback_url: null,
+        license_spdx: 'All-Rights-Reserved',
+        storage_mode: 'structured_digest_only',
+        content_sha256: null,
+        local_path: 'content/sources/digests/test-all8.md',
+        citation_count: null,
+        citation_velocity_per_yr: null
+      },
+      captureNote: 'Public-record documentary reference (`content_sha256: null`).',
+      refs: {
+        security_audits: [
+          {
+            audit_id: 'sec-test-1',
+            security_domain: 'cyber_offense_defense',
+            empirical_metric_name: 'patch_rate_pct',
+            threat_vector_summary: 'Synthetic defensive patch benchmark summary.'
+          }
+        ],
+        supply_chokepoints: [
+          {
+            id: 'spof-test-1',
+            category: 'euv_lithography',
+            top_country_concentration_pct: 95,
+            name: 'Synthetic EUV node'
+          },
+          {
+            id: 'spof-test-2',
+            category: 'quartz_crucibles',
+            top_country_concentration_pct: null,
+            name: 'Nullable share node'
+          }
+        ],
+        structured_financing_deals: [
+          {
+            deal_id: 'deal-test-1',
+            deal_type: 'off_balance_sheet_spv',
+            announced_date: '2026-02-01',
+            deal_name: 'Synthetic SPV JV'
+          }
+        ],
+        real_world_rcts: [
+          {
+            study_id: 'study-test-1',
+            domain_pillar: 'developer_software',
+            published_at: '2025-07-10',
+            title: 'Synthetic developer RCT'
+          },
+          {
+            study_id: 'study-test-2',
+            domain_pillar: null,
+            study_type: 'rct_productivity',
+            published_at: '2025-08-12',
+            title: 'Fallback pillar RCT'
+          }
+        ],
+        historical_bubbles: [
+          { id: 'bub-test-1', peak_year: 2000, name: 'Telecom Cycle' },
+          { id: 'bub-test-2', peak_year: null, name: 'Ongoing AI Cycle' }
+        ],
+        forecasts: [
+          {
+            forecast_id: 'fcst-test-1',
+            forecaster_type: 'ai_research_preregistered',
+            probability_0_to_1: 0.42,
+            question_text: 'Synthetic forecast question?'
+          }
+        ],
+        claim_audits: [
+          {
+            claim_id: 'claim-test-1',
+            issuer_org_id: 'openai',
+            published_at: '2025-12-11',
+            claim_summary: 'Synthetic claim summary.'
+          }
+        ],
+        key_figures: [{ id: 'fig-test-1', full_name: 'Ada Lovelace' }]
+      }
+    })
+    expect(md).toContain('**Total Linked Rows**: `11`')
+    expect(md).toContain('`sec-test-1` (`cyber_offense_defense`, `patch_rate_pct`): Synthetic defensive patch')
+    expect(md).toContain('`spof-test-1` (`euv_lithography`, top-country share `95%`): Synthetic EUV node')
+    expect(md).toContain('`spof-test-2` (`quartz_crucibles`, top-country share `n/a`): Nullable share node')
+    expect(md).toContain('`deal-test-1` (`off_balance_sheet_spv`, `2026-02-01`): Synthetic SPV JV')
+    expect(md).toContain('`study-test-1` (`developer_software`, `2025-07-10`): Synthetic developer RCT')
+    expect(md).toContain('`study-test-2` (`rct_productivity`, `2025-08-12`): Fallback pillar RCT')
+    expect(md).toContain('`bub-test-1` (peak `2000`): Telecom Cycle')
+    expect(md).toContain('`bub-test-2` (peak `ongoing`): Ongoing AI Cycle')
+    expect(md).toContain('`fcst-test-1` (`ai_research_preregistered`, p=`0.42`): Synthetic forecast question?')
+    expect(md).toContain('`claim-test-1` (`openai`, `2025-12-11`): Synthetic claim summary.')
+    expect(md).toContain('`fig-test-1` (Ada Lovelace).')
+    expect(md).not.toMatch(/`undefined`|\(undefined\)|\[object Object\]/)
+  })
+
   test('isChallengeHtml catches AWS WAF, Akamai bm-verify refresh, and Aliyun WAF challenge pages', () => {
     expect(isChallengeHtml('<script>window.awsWafCookieDomainList = []; window.gokuProps = {};</script>')).toBe(true)
     expect(isChallengeHtml('<meta http-equiv="refresh" content="5; URL=\'/pr?bm-verify=AAQAAAA\'">')).toBe(true)

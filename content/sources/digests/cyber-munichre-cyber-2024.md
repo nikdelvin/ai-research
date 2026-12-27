@@ -32,5 +32,5 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `cyber-insure-munichre-market-growth` (`undefined`, `undefined`): 
+- `cyber-insure-munichre-market-growth` (`cyber_offense_defense`, `global_cyber_premiums_projected_usd_b`): Munich Re estimated global cyber insurance premiums at ~$14B in 2023 with growth projected toward ~$29B by 2027, demonstrating expanding commercial capacity alongside persistent SM
 

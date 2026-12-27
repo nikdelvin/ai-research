@@ -28,5 +28,5 @@
 
 ### Pre-Registered Forecasts (`forecasts`)
 
-- `fcst-econ-imf-weo-oct-2026-reassessment` (`undefined`, p=`undefined`): IMF WEO Oct 2026: Global growth 3.1% (2026) / 3.4% (2027) cushioned by AI investment amid downside risk of AI-expectation reassessment.
+- `fcst-econ-imf-weo-oct-2026-reassessment` (`economist_consensus`, p=`0.35`): IMF WEO Oct 2026: Global growth 3.1% (2026) / 3.4% (2027) cushioned by AI investment amid downside risk of AI-expectation reassessment.
 

@@ -32,7 +32,7 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `poison-pickle-hf-prevalence-44-9pct` (`undefined`, `undefined`): 
-- `poison-defense-pickleball-policy-loader` (`undefined`, `undefined`): 
-- `poison-defense-hf-safetensors-zero-copy` (`undefined`, `undefined`): 
+- `poison-pickle-hf-prevalence-44-9pct` (`data_poisoning_supply_chain`, `popular_models_using_pickle_pct`): Quantifies lingering reliance on Python pickle serialization (which executes arbitrary code on load) among popular open-weight ML repositories on Hugging Face.
+- `poison-defense-pickleball-policy-loader` (`data_poisoning_supply_chain`, `malicious_examples_rejected_pct`): Derives library-specific allowlist policies statically and enforces them dynamically at load time as a drop-in pickle replacement, blocking arbitrary function invocation.
+- `poison-defense-hf-safetensors-zero-copy` (`data_poisoning_supply_chain`, `hub_malware_scan_file_ceiling_gb`): Non-executable zero-copy tensor format replaces arbitrary Python object deserialization, paired with automated Hub malware scanning on every repository file below 2 GB.
 

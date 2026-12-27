@@ -32,6 +32,6 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `weight-opsec-deepmind-fsf-tiered-levels` (`undefined`, `undefined`): 
-- `weight-opsec-doj-linwei-ding-insider-2026` (`undefined`, `undefined`): 
+- `weight-opsec-deepmind-fsf-tiered-levels` (`weight_security_proliferation`, `fsf_security_mitigation_framework_published`): Maps Critical Capability Levels (cyber, CBRN, ML R&D, deceptive alignment) to proportionate tiered security mitigation levels specifically to prevent unauthorized weight exfiltrati
+- `weight-opsec-doj-linwei-ding-insider-2026` (`weight_security_proliferation`, `guilty_verdict_counts`): Federal jury convicted former Google software engineer Linwei Ding on all 14 counts (7 counts economic espionage, 7 counts theft of trade secrets) for systematically copying confid
 

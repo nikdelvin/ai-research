@@ -32,6 +32,6 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `idmil-off-entrust-injection-volume-2026` (`undefined`, `undefined`): 
-- `idmil-lat-nistir-8584-morph-ops-gap-2025` (`undefined`, `undefined`): 
+- `idmil-off-entrust-injection-volume-2026` (`identity_fraud_cognitive_warfare`, `injection_attack_volume_yoy_growth`): Entrust telemetry reports digital injection attack volume rose +224% in 2026 (rates +40% YoY, >2x since 2024) — shifting past passive content synthesis into feeding synthetic or st
+- `idmil-lat-nistir-8584-morph-ops-gap-2025` (`identity_fraud_cognitive_warfare`, `smad_unseen_generator_generalization_flag`): NIST warns that single-image morph attack detectors (S-MAD) degrade sharply on unseen morph generators — unlike differential D-MAD leveraging trusted live capture — creating a pers
 

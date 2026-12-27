@@ -24,5 +24,5 @@
 
 ### Ecological Ground-Truth RCTs & Field Studies (`real_world_rcts`)
 
-- `study-olson-2025-ambient-ai-scribe-burnout-qi` (`clinical_medicine`, `undefined`): Multicenter Ambient AI Clinical Scribe Quality-Improvement Study (JAMA Network Open)
+- `study-olson-2025-ambient-ai-scribe-burnout-qi` (`clinical_medicine`, `2025-10-02`): Multicenter Ambient AI Clinical Scribe Quality-Improvement Study (JAMA Network Open)
 

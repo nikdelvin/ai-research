@@ -12,7 +12,7 @@
 | **Published** | `2025-05-22` |
 | **Canonical URL** | https://www.anthropic.com/claude-4-system-card |
 | **License / Terms** | `Proprietary` |
-| **Provenance SHA-256** | `7f40d9846dd3c89efd5e7df93e2fa23765b128e62edee0fc25ed67b145919845` |
+| **Provenance SHA-256** | `5e3e63370473db1f1e499642ef8400250e19aba8cbb5f84f2b919cf2b27898cb` |
 
 ## Linked Canonical Models
 

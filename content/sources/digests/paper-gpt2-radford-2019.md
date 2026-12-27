@@ -14,8 +14,8 @@
 | **Canonical URL** | https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf |
 | **License SPDX** | `Proprietary` |
 | **Storage Mode** | `structured_digest_only` |
-| **Content SHA-256** | `95a22a118fe0d814ec9904a8bcbed04e911dc18b91c1ea50b870757ecd01da80` |
-| **Capture Verification** | Verified against cached raw artifact or multi-endpoint ingestion hash. |
+| **Content SHA-256** | `d9d852e2894556e73f53cb22b7c605a9643d6f0b19bf604b429ed6192fa24f4e` |
+| **Capture Verification** | Verified against cached raw artifact SHA-256 (`phase4-cards` PDF capture, R6 D4). |
 | **Citations / Velocity** | N/A (non-paper or unindexed) |
 
 ## Linked Ring 1B Canonical Observations

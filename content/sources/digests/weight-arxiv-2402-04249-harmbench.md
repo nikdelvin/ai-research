@@ -28,5 +28,5 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `weight-prolif-harmbench-openness-gap-2026` (`undefined`, `undefined`): 
+- `weight-prolif-harmbench-openness-gap-2026` (`weight_security_proliferation`, `harmbench_l0_closed_mean_refusal_pct`): Even BEFORE any adversarial fine-tuning or abliteration, live SQLite join on bench/harmbench-strongreject (harmbench-refusal) reveals mean refusal of 85.73% for L0_closed_api (n=82
 

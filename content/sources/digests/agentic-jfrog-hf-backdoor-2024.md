@@ -24,5 +24,5 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `poison-pickle-jfrog-silent-backdoor` (`undefined`, `undefined`): 
+- `poison-pickle-jfrog-silent-backdoor` (`data_poisoning_supply_chain`, `confirmed_wild_backdoor_disclosure`): Production threat-intel discovery of malicious PyTorch pickle model artifacts uploaded to Hugging Face delivering silent remote-access backdoors immediately upon deserialization.
 

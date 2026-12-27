@@ -24,5 +24,5 @@
 
 ### Structured Financing, SPVs & Reverse-Acquihire Deals (`structured_financing_deals`)
 
-- `deal-acq-amzn-adept-2024` (`reverse_acquihire_license_hire`, `undefined`): 
+- `deal-acq-amzn-adept-2024` (`reverse_acquihire_license_hire`, `2024-06-28`): Amazon / Adept AI Labs License & Co-Founder Hire (Undisclosed Consideration)
 

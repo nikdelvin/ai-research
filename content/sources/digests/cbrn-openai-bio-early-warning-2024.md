@@ -32,6 +32,6 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `cbrn-eval-rand-rra2977-2-null-uplift-2024` (`undefined`, `undefined`): 
-- `cbrn-eval-openai-bio-early-warning-rct-2024` (`undefined`, `undefined`): 
+- `cbrn-eval-rand-rra2977-2-null-uplift-2024` (`cbrn_dual_use_uplift`, `statistically_significant_uplift_found`): Controlled team-based exercise evaluating whether 2023-2024 frontier language models improved operational biological-risk scenario planning relative to standard web search alone; a
+- `cbrn-eval-openai-bio-early-warning-rct-2024` (`cbrn_dual_use_uplift`, `accuracy_mean_uplift_experts_10pt`): Randomized human study with 100 participants (50 PhD wet-lab specialists and 50 biology students) comparing an unguarded research GPT-4 variant plus internet against internet-only 
 

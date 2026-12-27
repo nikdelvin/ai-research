@@ -41,5 +41,5 @@
 
 ### Hardware Supply-Chain Chokepoints (`supply_chokepoints`)
 
-- `undefined` (tier `undefined`, HHI/concentration): 
+- `hbm-memory` (`memory`, top-country share `80%`): High-Bandwidth Memory (HBM3E and HBM4) Vertical DRAM Stacks
 

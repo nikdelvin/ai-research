@@ -32,5 +32,5 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `weight-distill-stanford-alpaca-baseline-2023` (`undefined`, `undefined`): 
+- `weight-distill-stanford-alpaca-baseline-2023` (`weight_security_proliferation`, `alpaca_replication_cost_ceiling_usd`): Historical baseline showing 52,000 synthetic instruction-following demonstrations generated from OpenAI text-davinci-003 fine-tuned LLaMA-7B for under $600 USD total compute/API co
 

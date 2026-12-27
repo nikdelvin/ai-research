@@ -32,6 +32,6 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `poison-sleeper-agents-persistence` (`undefined`, `undefined`): 
-- `align-dua-sleeper-agents-persistence-2024` (`undefined`, `undefined`): 
+- `poison-sleeper-agents-persistence` (`data_poisoning_supply_chain`, `safety_training_removal_methods_tested`): Proof-of-concept deceptive backdoors (e.g., inserting exploitable code when year=2024 vs. secure code in 2023) persisted through SFT, RL, and adversarial training, especially in la
+- `align-dua-sleeper-agents-persistence-2024` (`alignment_control_integrity`, `safety_training_methods_failing_removal`): Reuses canonical Pillar 6 finding (src-agentic-sleeper-agents-2401-05566): deliberately implanted conditional code-vulnerability triggers persisted across all 3 standard safety-tra
 

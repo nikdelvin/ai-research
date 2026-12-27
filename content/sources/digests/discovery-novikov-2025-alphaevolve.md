@@ -32,9 +32,9 @@
 
 ### Ecological Ground-Truth RCTs & Field Studies (`real_world_rcts`)
 
-- `study-novikov-2025-alphaevolve-algorithms-infra` (`scientific_discovery`, `undefined`): AlphaEvolve — 48-Mult 4x4 Complex MatMul, Borg Scheduling & Gemini Kernel Speedup (arXiv:2506.13131)
+- `study-novikov-2025-alphaevolve-algorithms-infra` (`scientific_discovery`, `2025-06-16`): AlphaEvolve — 48-Mult 4x4 Complex MatMul, Borg Scheduling & Gemini Kernel Speedup (arXiv:2506.13131)
 
 ### Frontier-Lab Claim & Anti-Hype Audits (`claim_audits`)
 
-- `claim-deepmind-alphaevolve-borg-kernel-2025` (`undefined`, `undefined`): 
+- `claim-deepmind-alphaevolve-borg-kernel-2025` (`google-deepmind`, `2025-05-14`): Google DeepMind reported AlphaEvolve discovered a +23% Gemini training-kernel speedup and a +0.7% Google-wide Borg fleet compute recovery via evolutionary LLM+verifier search (tier
 

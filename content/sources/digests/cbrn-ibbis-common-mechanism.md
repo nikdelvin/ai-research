@@ -36,7 +36,7 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `cbrn-def-ibbis-common-mechanism-2024` (`undefined`, `undefined`): 
-- `cbrn-def-wittmann-science-protein-screening-patch-2025` (`undefined`, `undefined`): 
-- `cbrn-dual-igsc-80pct-coverage-tail-2024` (`undefined`, `undefined`): 
+- `cbrn-def-ibbis-common-mechanism-2024` (`cbrn_dual_use_uplift`, `software_access_fee_usd`): Free, distributed, open-source screening software (Commec) and customer-legitimacy guidance targeting the ~20% of global commercial gene synthesis capacity outside the IGSC consort
+- `cbrn-def-wittmann-science-protein-screening-patch-2025` (`cbrn_dual_use_uplift`, `variants_evaluated_redteam_count`): Coordinated disclosure audit testing open-source AI protein design outputs against commercial and open-source biosecurity screening tools (76,089 synthetic variants across 72 regul
+- `cbrn-dual-igsc-80pct-coverage-tail-2024` (`cbrn_dual_use_uplift`, `igsc_global_synthesis_capacity_share_pct`): Voluntary IGSC member companies cover approximately 80% of global commercial gene-synthesis capacity under Harmonized Screening Protocol v3.0, leaving roughly 20% of commercial ord
 

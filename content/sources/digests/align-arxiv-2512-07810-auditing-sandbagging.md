@@ -32,7 +32,7 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `align-def-anthropic-auditing-hidden-obj-2025` (`undefined`, `undefined`): 
-- `align-lat-p425-scaffold-ttc-spread-2026` (`undefined`, `undefined`): 
-- `align-lat-uk-aisi-sandbagging-audit-game-2025` (`undefined`, `undefined`): 
+- `align-def-anthropic-auditing-hidden-obj-2025` (`alignment_control_integrity`, `blind_teams_discovering_hidden_objective`): In a blinded auditing game against a deliberately trained model organism harboring a hidden RLHF reward-model exploitation objective, 3 of 4 independent blue teams (75.0%) successf
+- `align-lat-p425-scaffold-ttc-spread-2026` (`alignment_control_integrity`, `third_party_scaffold_share_of_exact_pairs`): 86.8% (125/144) of exact-version benchmark delta-hype pairs in v_claim_audits arise from third-party leaderboard scaffolds rather than model weights alone, while exact-version ARC-
+- `align-lat-uk-aisi-sandbagging-audit-game-2025` (`alignment_control_integrity`, `auditing_game_phase1_accuracy`): In a blinded auditing game, the blue team (160 person-hours) correctly classified only 1 of 5 models (20.0%) in Phase 1 (transcripts, prompting, deception probes) and 2 of 5 (40.0%
 

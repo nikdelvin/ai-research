@@ -36,6 +36,6 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `cyber-latency-verizon-dbir-kev-remediation` (`undefined`, `undefined`): 
-- `cyber-latency-mandiant-mtrends-tte` (`undefined`, `undefined`): 
+- `cyber-latency-verizon-dbir-kev-remediation` (`cyber_offense_defense`, `enterprise_kev_median_remediation_days`): Enterprise median time to fully remediate KEVs worsened to 43 days (up from 32 days prior), while full KEV remediation rate fell from 38% to 26% and vulnerability exploitation hit 
+- `cyber-latency-mandiant-mtrends-tte` (`cyber_offense_defense`, `global_median_dwell_time_days`): Exploits remained #1 initial infection vector (32% globally, 6th straight year); mean time-to-exploit inverted to -7 days (exploitation before public patch release), while global m
 

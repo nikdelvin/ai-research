@@ -36,8 +36,8 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `idmil-off-fbi-ic3-ai-total-losses-2025` (`undefined`, `undefined`): 
-- `idmil-off-fbi-ic3-ai-bec-losses-2025` (`undefined`, `undefined`): 
+- `idmil-off-fbi-ic3-ai-total-losses-2025` (`identity_fraud_cognitive_warfare`, `ai_related_reported_loss_usd`): In its inaugural AI-related reporting section (2025 IC3 Annual Report), the FBI logged 22,364 AI-related complaints totaling $893.35M in adjusted losses out of $20.877B total cyber
+- `idmil-off-fbi-ic3-ai-bec-losses-2025` (`identity_fraud_cognitive_warfare`, `ai_bec_reported_loss_usd`): Businesses reported $30.26M across 135 BEC complaints carrying an explicit AI descriptor in 2025, compared against $3.047B across 24,768 total BEC complaints.
 
 ### Canonical Quantitative Series (`sociology_indicators`)
 

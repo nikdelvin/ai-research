@@ -28,5 +28,5 @@
 
 ### Historical Tech-Bubble Cliometrics (`historical_bubbles`)
 
-- `undefined` (`undefined`): 
+- `electrification-1890s` (peak `1929`): Electrification and Electric Utilities (1890s-1920s)
 

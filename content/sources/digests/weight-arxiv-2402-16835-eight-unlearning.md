@@ -28,5 +28,5 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `weight-defense-unlearning-relearning-fragility-2024` (`undefined`, `undefined`): 
+- `weight-defense-unlearning-relearning-fragility-2024` (`weight_security_proliferation`, `mit_unlearning_robustness_eval_methods`): Demonstrates that approximate unlearning suppresses rather than erases knowledge: benign relearning on loosely related public data (e.g., public medical articles or Harry Potter wi
 

@@ -36,5 +36,5 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `weight-strip-arditi-abliteration-13-models-2024` (`undefined`, `undefined`): 
+- `weight-strip-arditi-abliteration-13-models-2024` (`weight_security_proliferation`, `qwen_72b_ortho_harmbench_asr_pct`): Demonstrates that refusal across 13 popular open-source chat models up to 72B parameters is mediated by a one-dimensional residual-stream subspace; surgically erasing that directio
 

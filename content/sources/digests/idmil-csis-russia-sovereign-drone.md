@@ -36,11 +36,11 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `idmil-off-csis-ukraine-uav-2024` (`undefined`, `undefined`): 
-- `idmil-off-csis-ukraine-ai-drone-share-2024` (`undefined`, `undefined`): 
-- `idmil-off-csis-russia-molniya-cost-ratio-2025` (`undefined`, `undefined`): 
-- `idmil-lat-csis-russia-us-components-2026` (`undefined`, `undefined`): 
-- `idmil-lat-csis-russia-uas-human-bottleneck-2026` (`undefined`, `undefined`): 
+- `idmil-off-csis-ukraine-uav-2024` (`autonomous_military_escalation`, `ukraine_total_uav_production_2024`): Ukraine built approximately 2,000,000 military drones in 2024 (>1,500,000 FPV units; 96.2% domestic assembly share), demonstrating industrial-scale attritable-mass diffusion alongs
+- `idmil-off-csis-ukraine-ai-drone-share-2024` (`autonomous_military_escalation`, `ai_enhanced_share_of_ukraine_uavs_2024`): Ukraine initiated procurement of 10,000 AI-enhanced drones (last-mile visual tracking / EW-denied navigation modules) out of ~2,000,000 total drones in 2024 — an initial 0.5% penet
+- `idmil-off-csis-russia-molniya-cost-ratio-2025` (`autonomous_military_escalation`, `molniya_vs_lancet_launch_ratio_sep2025`): Mass-produced Russian Molniya platforms equipped by default with basic AI features cost ~$300 baseline (~$5,000 with upgraded optics/satcom) vs. ~$50,000 Lancet — reaching ~2,200 M
+- `idmil-lat-csis-russia-us-components-2026` (`autonomous_military_escalation`, `us_hq_share_memory_in_ru_uas`): Across 705 AI-relevant components recovered from Russian unmanned systems, >50% originated from U.S.-headquartered firms (69% memory, 57% processors, 38% sensors) vs. <9% from Chin
+- `idmil-lat-csis-russia-uas-human-bottleneck-2026` (`autonomous_military_escalation`, `russia_projected_uas_specialists_2030`): Despite rising onboard AI, Russia forecasts needing 1,000,000 UAS specialists by 2030 (alongside 130,000 planned larger UASs by 2030 / 350,000 by 2035), exposing persistent 1-to-1 
 
 ### Canonical Quantitative Series (`sociology_indicators`)
 

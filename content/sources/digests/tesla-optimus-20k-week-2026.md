@@ -33,13 +33,13 @@
 
 ### Pre-Registered Forecasts (`forecasts`)
 
-- `fcst-lab-tesla-optimus-20k-week-2028` (`undefined`, p=`undefined`): Tesla (Optimus target, 2026-12-24): Reach 20,000 humanoid robots/week (~1.04M/yr) run-rate by 2028-12-31.
+- `fcst-lab-tesla-optimus-20k-week-2028` (`frontier_lab`, p=`0.8`): Tesla (Optimus target, 2026-12-24): Reach 20,000 humanoid robots/week (~1.04M/yr) run-rate by 2028-12-31.
 
 ### Frontier-Lab Claim & Anti-Hype Audits (`claim_audits`)
 
-- `claim-tesla-optimus-20k-week` (`undefined`, `undefined`): 
+- `claim-tesla-optimus-20k-week` (`tesla`, `2026-12-24`): Tesla targets scaling Optimus humanoid robot manufacturing to 20,000 units per week (~1,040,000 units/year) at Fremont/future factories — roughly 1.7x the entire global industrial 
 
 ### Decision-Maker Profiles (`key_figures`)
 
-- `undefined` (Elon Musk).
+- `elon-musk` (Elon Musk).
 

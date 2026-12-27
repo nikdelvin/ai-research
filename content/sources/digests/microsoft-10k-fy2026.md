@@ -30,9 +30,9 @@
 
 ### Structured Financing, SPVs & Reverse-Acquihire Deals (`structured_financing_deals`)
 
-- `deal-msft-openai-equity-revshare-2026` (`circular_equity_compute_loop`, `undefined`): 
-- `deal-msft-server-life-4to6yr-2023` (`depreciation_life_extension`, `undefined`): 
-- `deal-f4-msft-satya-nadella-2024-2026` (`secondary_tender_or_insider_liquidity`, `undefined`): 
+- `deal-msft-openai-equity-revshare-2026` (`circular_equity_compute_loop`, `2023-01-23`): Microsoft–OpenAI Equity-Method Stake, HLBV & ASC 850 Related-Party Revenue Loop
+- `deal-msft-server-life-4to6yr-2023` (`depreciation_life_extension`, `2022-07-01`): Microsoft Server & Network Equipment Useful Life Schedule (2–6 Years, Extended FY2023)
+- `deal-f4-msft-satya-nadella-2024-2026` (`secondary_tender_or_insider_liquidity`, `2024-03-01`): Satya Nadella (Microsoft CEO) Form 4 Sales (2024-2026: $0.157B / 73.58% Retained)
 
 ### Corporate Financials Panel (`corporate_financials`)
 

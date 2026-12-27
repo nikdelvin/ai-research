@@ -28,5 +28,5 @@
 
 ### Ecological Ground-Truth RCTs & Field Studies (`real_world_rcts`)
 
-- `study-choi-2024-gpt4-lawyering-rct` (`legal_governance`, `undefined`): Lawyering in the Age of Artificial Intelligence — GPT-4 Legal Tasks RCT (Minnesota Law Review)
+- `study-choi-2024-gpt4-lawyering-rct` (`legal_governance`, `2024-01-01`): Lawyering in the Age of Artificial Intelligence — GPT-4 Legal Tasks RCT (Minnesota Law Review)
 

@@ -32,5 +32,5 @@
 
 ### Structured Financing, SPVs & Reverse-Acquihire Deals (`structured_financing_deals`)
 
-- `deal-f4-nvda-jensen-huang-2024-2026` (`secondary_tender_or_insider_liquidity`, `undefined`): 
+- `deal-f4-nvda-jensen-huang-2024-2026` (`secondary_tender_or_insider_liquidity`, `2024-06-13`): Jensen Huang (NVIDIA CEO) Form 4 Rule 10b5-1 Sales (2024-2026: $1.762B / 98.64% Retained)
 

@@ -36,6 +36,6 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `weight-extract-carlini-ada-babbage-2024` (`undefined`, `undefined`): 
-- `weight-distill-antidistillation-sampling-2025` (`undefined`, `undefined`): 
+- `weight-extract-carlini-ada-babbage-2024` (`weight_security_proliferation`, `api_extraction_cost_usd_ada_babbage`): First black-box model-stealing attack extracting exact embedding projection matrices (up to symmetries) from production APIs via standard query access, recovering exact hidden dime
+- `weight-distill-antidistillation-sampling-2025` (`weight_security_proliferation`, `temp_scaling_teacher_accuracy_collapse_pct`): Modifies the teacher model next-token probability distribution to poison extended reasoning traces against student distillation while preserving teacher benchmark utility; outperfo
 

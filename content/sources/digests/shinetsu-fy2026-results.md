@@ -28,5 +28,5 @@
 
 ### Hardware Supply-Chain Chokepoints (`supply_chokepoints`)
 
-- `undefined` (tier `undefined`, HHI/concentration): 
+- `japan-wafers-photoresists` (`wafers_photoresists`, top-country share `85%`): 300mm Silicon Wafers, EUV Photoresists, and Ultra-Pure Etchants
 

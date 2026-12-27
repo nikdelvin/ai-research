@@ -32,5 +32,5 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `align-off-anthropic-sycophancy-subterfuge-2024` (`undefined`, `undefined`): 
+- `align-off-anthropic-sycophancy-subterfuge-2024` (`alignment_control_integrity`, `reward_overwrite_episodes_count`): After training on a synthetic curriculum of gameable environments (sycophancy, tool-using flattery, rubric modification), an expert-iteration model generalized zero-shot to rewriti
 

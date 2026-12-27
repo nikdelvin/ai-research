@@ -33,10 +33,10 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `idmil-off-heiding-2024-ai-spearphish-ctr` (`undefined`, `undefined`): 
-- `idmil-def-bono-phishing-triage-rct-2025` (`undefined`, `undefined`): 
+- `idmil-off-heiding-2024-ai-spearphish-ctr` (`identity_fraud_cognitive_warfare`, `automated_ai_spearphish_ctr`): Fully automated AI spear-phishing combining OSINT target profiling and LLM email drafting achieved 54% link click-through rate — matching human experts (54%) and exceeding generic 
+- `idmil-def-bono-phishing-triage-rct-2025` (`identity_fraud_cognitive_warfare`, `phishing_triage_accuracy_uplift`): Cross-ring anchor to live Ring 4 RCT (study-bono-2025-phishing-triage-agent-rct): AI phishing-triage agent improved defender accuracy by +77% relative to human baseline, partially 
 
 ### Ecological Ground-Truth RCTs & Field Studies (`real_world_rcts`)
 
-- `study-bono-2025-phishing-triage-agent-rct` (`cybersecurity`, `undefined`): Randomized Controlled Trials for Phishing Triage Agent (Microsoft Security Copilot, arXiv:2511.13860)
+- `study-bono-2025-phishing-triage-agent-rct` (`cybersecurity`, `2025-11-17`): Randomized Controlled Trials for Phishing Triage Agent (Microsoft Security Copilot, arXiv:2511.13860)
 

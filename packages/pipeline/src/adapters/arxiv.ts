@@ -1,5 +1,4 @@
 import type { ModelRelease, PrimarySource } from '@ai-research/schema'
-import { sha256Hex } from '../http-cache.ts'
 import type { SyncAdapter, SyncContext } from '../index.ts'
 import { loadCanonicalTable } from '../staging.ts'
 
@@ -638,8 +637,7 @@ export const createArxivAdapter = (options: ArxivAdapterOptions = {}): SyncAdapt
             ...item,
             source_id: fullSourceId,
             captured_at: prev?.captured_at ?? latestCapturedAt,
-            content_sha256:
-              prev?.content_sha256 ?? sha256Hex(`${item.source_id}::${item.canonical_url}::${item.published_at}`),
+            content_sha256: prev?.content_sha256 ?? null,
             local_path: existingDigestBySourceId.get(fullSourceId) ?? null
           })
           ctx.prisma.recordIncluded(1)

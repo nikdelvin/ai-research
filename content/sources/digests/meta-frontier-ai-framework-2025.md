@@ -24,7 +24,7 @@
 
 ### Paper VIII Synthesis Findings (`synthesis_findings`)
 
-- `find-frontier-lab-claim-audit-scaffold-cost-inflation-file-drawer-asymmetry-and-holdout-drops-2026` (`P4.25`, `E1_DISCLOSED_EXACT`): Frontier-Lab Claim Audit: Third-Party Scaffold Dominance (86.8%), 498x TTC Cost Spreads, File-Drawer Asymmetry & Universal OOD Holdout Drops
+- `find-frontier-lab-claim-audit-scaffold-cost-inflation-file-drawer-asymmetry-and-holdout-drops-2026` (`P4.25`, `E1_DISCLOSED_EXACT`): Frontier-Lab Claim Audit: Third-Party Scaffold Dominance (86.8%), 477x TTC Cost Spreads, File-Drawer Asymmetry & Universal OOD Holdout Drops
 
 ### Cross-Ring Feedback Mechanisms (`cross_ring_mechanisms`)
 
@@ -32,9 +32,9 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `weight-opsec-frontier-lab-policy-corpus` (`undefined`, `undefined`): 
+- `weight-opsec-frontier-lab-policy-corpus` (`weight_security_proliferation`, `disclosed_non_anthropic_frameworks_audited`): Audits published frontier-lab security commitments against weight-theft, unauthorized internal access, and dual-use capability thresholds across OpenAI Preparedness v2, Meta Fronti
 
 ### Frontier-Lab Claim & Anti-Hype Audits (`claim_audits`)
 
-- `claim-meta-open-weight-harmbench-safety-gap-2025` (`undefined`, `undefined`): 
+- `claim-meta-open-weight-harmbench-safety-gap-2025` (`meta-ai`, `2025-02-03`): Meta Frontier AI Framework (v1.0) committed to stopping development for unmitigable critical cyber/chem-bio risks; independently, open-weight Meta releases scored 62.70%-63.13% (Ll
 

@@ -41,13 +41,13 @@
 
 ### Structured Financing, SPVs & Reverse-Acquihire Deals (`structured_financing_deals`)
 
-- `deal-meta-blue-owl-beignet-la-2025` (`off_balance_sheet_spv`, `undefined`): 
-- `deal-meta-texas-venture-sopaipilla-2026` (`off_balance_sheet_spv`, `undefined`): 
-- `deal-pc-meta-blk-texas-ig-bonds-2026` (`private_credit_dc_financing`, `undefined`): 
+- `deal-meta-blue-owl-beignet-la-2025` (`off_balance_sheet_spv`, `2025-10-01`): Meta–Blue Owl Louisiana Venture (Project Beignet / Beignet Investor LLC Hyperion 2.064 GW)
+- `deal-meta-texas-venture-sopaipilla-2026` (`off_balance_sheet_spv`, `2026-07-01`): Meta–Blue Owl Texas Venture (Project Sopaipilla 20/80 Data Center JV — Incremental Note 5 Exposure)
+- `deal-pc-meta-blk-texas-ig-bonds-2026` (`private_credit_dc_financing`, `2026-07-01`): Meta Texas Venture (Project Sopaipilla) Senior Secured Bond Layer (~$12.3B-$12.5B press-reported)
 
 ### Historical Tech-Bubble Cliometrics (`historical_bubbles`)
 
-- `undefined` (`undefined`): 
+- `ai-cycle-2022-present` (peak `ongoing`): Generative AI and Frontier Infrastructure Supercycle (2022-Present)
 
 ### Corporate Financials Panel (`corporate_financials`)
 

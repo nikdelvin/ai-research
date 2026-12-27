@@ -40,13 +40,13 @@
 
 ### Structured Financing, SPVs & Reverse-Acquihire Deals (`structured_financing_deals`)
 
-- `deal-alphabet-unconsolidated-vies-2026` (`off_balance_sheet_spv`, `undefined`): 
-- `deal-googl-crux-ai-jv-backlog-2026` (`circular_equity_compute_loop`, `undefined`): 
-- `deal-googl-anthropic-equity-cloud-2026` (`circular_equity_compute_loop`, `undefined`): 
+- `deal-alphabet-unconsolidated-vies-2026` (`off_balance_sheet_spv`, `2026-05-01`): Alphabet Unconsolidated VIE Future Funding & Support ($20B Milestone Derivative + $10B Crux AI Backstop)
+- `deal-googl-crux-ai-jv-backlog-2026` (`circular_equity_compute_loop`, `2026-05-01`): Alphabet–Crux AI Related-Party Google Cloud Backlog ($16.8B Paired w/ $10B JV Backstop)
+- `deal-googl-anthropic-equity-cloud-2026` (`circular_equity_compute_loop`, `2026-05-01`): Alphabet–Anthropic $121.3B Non-Cancelable Google Cloud Deal, $10B IPO Placement & Google 2026 NPA
 
 ### Historical Tech-Bubble Cliometrics (`historical_bubbles`)
 
-- `undefined` (`undefined`): 
+- `ai-cycle-2022-present` (peak `ongoing`): Generative AI and Frontier Infrastructure Supercycle (2022-Present)
 
 ### Corporate Financials Panel (`corporate_financials`)
 

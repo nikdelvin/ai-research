@@ -28,5 +28,5 @@
 
 ### Historical Tech-Bubble Cliometrics (`historical_bubbles`)
 
-- `undefined` (`undefined`): 
+- `cleantech-solar-2008` (peak `2008`): Cleantech 1.0 and Solar Manufacturing Boom (2006-2012)
 

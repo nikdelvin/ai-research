@@ -37,7 +37,7 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `weight-strip-lermen-lora-llama2-70b-2023` (`undefined`, `undefined`): 
-- `weight-defense-tar-tamper-resistance-2024` (`undefined`, `undefined`): 
-- `cbrn-def-tar-wmdp-bio-tamper-resistance-2024` (`undefined`, `undefined`): 
+- `weight-strip-lermen-lora-llama2-70b-2023` (`weight_security_proliferation`, `llama2_70b_post_lora_refusal_pct`): Using quantized LoRA on a single GPU for under $200 USD, authors reduced Llama 2-Chat 70B refusal rate from 78.9% (618/783) on RefusalBench down to 0.4% pattern-matched (0.5% human
+- `weight-defense-tar-tamper-resistance-2024` (`weight_security_proliferation`, `tar_wmdp_bio_post_attack_acc_pct`): Evaluates Tamper-Resistant Safeguards (TAR) against 28 fine-tuning attacks on WMDP Biosecurity (3,668 total WMDP MCQs across bio/chem/cyber): average post-attack Bio accuracy staye
+- `cbrn-def-tar-wmdp-bio-tamper-resistance-2024` (`cbrn_dual_use_uplift`, `tar_post_attack_wmdp_bio_acc_pct`): Tests whether weight-level tamper resistance preserves bio-proxy suppression after fine-tuning attacks on open weights: post-attack WMDP-Bio accuracy held at 31.3% (near 25% random
 

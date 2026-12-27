@@ -36,6 +36,6 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `weight-gov-ntia-open-weights-2024` (`undefined`, `undefined`): 
-- `weight-gov-eu-ai-act-gpai-carveout-2024` (`undefined`, `undefined`): 
+- `weight-gov-ntia-open-weights-2024` (`weight_security_proliferation`, `ntia_monitoring_framework_parts`): Concluded insufficient empirical evidence existed to restrict widely available open model weights, recommending instead an active monitoring framework to track marginal risks vs. b
+- `weight-gov-eu-ai-act-gpai-carveout-2024` (`weight_security_proliferation`, `eu_ai_act_systemic_risk_log10_flops`): Article 53(2) exempts free and open-source GPAI models from technical-documentation and downstream-info rules (Art. 53(1)(a)-(b)) while retaining copyright and training-summary man
 

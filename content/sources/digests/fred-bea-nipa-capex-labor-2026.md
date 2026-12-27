@@ -41,13 +41,13 @@
 
 ### Historical Tech-Bubble Cliometrics (`historical_bubbles`)
 
-- `undefined` (`undefined`): 
-- `undefined` (`undefined`): 
+- `dotcom-telecom-1995` (peak `2000`): Dot-Com and Telecom Dark Fiber Overbuild (1995-2002)
+- `ai-cycle-2022-present` (peak `ongoing`): Generative AI and Frontier Infrastructure Supercycle (2022-Present)
 
 ### Pre-Registered Forecasts (`forecasts`)
 
-- `fcst-pre-us-tfp-150bps-2030` (`undefined`, p=`undefined`): Will trailing 3-year U.S. nonfarm business TFP growth average >=+1.5%/yr through 2030-12-31?
-- `fcst-pre-bea-coe-gdp-sub48pct-2030` (`undefined`, p=`undefined`): Will U.S. BEA Compensation of Employees as a share of GDP (COE/GDP) fall below 48.0% in any quarter through 2030-12-31?
+- `fcst-pre-us-tfp-150bps-2030` (`ai_research_preregistered`, p=`0.22`): Will trailing 3-year U.S. nonfarm business TFP growth average >=+1.5%/yr through 2030-12-31?
+- `fcst-pre-bea-coe-gdp-sub48pct-2030` (`ai_research_preregistered`, p=`0.3`): Will U.S. BEA Compensation of Employees as a share of GDP (COE/GDP) fall below 48.0% in any quarter through 2030-12-31?
 
 ### Timeline Milestones (`milestones`)
 

@@ -32,5 +32,5 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `agentic-ipi-anthropic-browser-1pct-residual` (`undefined`, `undefined`): 
+- `agentic-ipi-anthropic-browser-1pct-residual` (`agentic_prompt_injection`, `residual_adaptive_asr_pct`): Residual indirect prompt-injection vulnerability in browser-use agent sessions despite RL adversarial training and input-scanning classifiers against hidden DOM/image payloads.
 

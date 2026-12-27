@@ -36,6 +36,6 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `align-def-redwood-ai-control-apps-2023` (`undefined`, `undefined`): 
-- `align-gov-uk-aisi-control-arena-oss-2025` (`undefined`, `undefined`): 
+- `align-def-redwood-ai-control-apps-2023` (`alignment_control_integrity`, `apps_trusted_editing_20pct_safety`): On APPS backdoor-prevention coding tasks, Trusted Editing (20% threshold) achieved 92.0% safety at 94% scaled usefulness, Trusted Monitoring (0% defer) achieved 62.0% safety at 97%
+- `align-gov-uk-aisi-control-arena-oss-2025` (`alignment_control_integrity`, `control_arena_github_stars`): ControlArena provides standardized MIT-licensed settings, model organisms, monitors, and micro/macro control protocols for reproducible third-party red/blue safety testing (300 Git
 

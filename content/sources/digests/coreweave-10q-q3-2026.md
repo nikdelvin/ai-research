@@ -40,16 +40,16 @@
 
 ### Structured Financing, SPVs & Reverse-Acquihire Deals (`structured_financing_deals`)
 
-- `deal-nvda-coreweave-equity-msa-2026` (`circular_equity_compute_loop`, `undefined`): 
-- `deal-crwv-recourse-ddtl-oem-debt-2026` (`gpu_collateralized_debt`, `undefined`): 
-- `deal-crwv-nonrecourse-ddtl4-oem-2026` (`gpu_collateralized_debt`, `undefined`): 
-- `deal-ch-pimco-magnetar-pension-swf-2026` (`insurer_pension_credit_channel`, `undefined`): 
+- `deal-nvda-coreweave-equity-msa-2026` (`circular_equity_compute_loop`, `2026-01-15`): NVIDIA–CoreWeave $2.0B Jan 2026 Private Placement Equity Stake (Ecosystem Supply Link)
+- `deal-crwv-recourse-ddtl-oem-debt-2026` (`gpu_collateralized_debt`, `2024-05-01`): CoreWeave Recourse GPU-Fleet Debt Stack (DDTL 1.0–5.5, Notes, OEM & Magnetar — $41.60B Net)
+- `deal-crwv-nonrecourse-ddtl4-oem-2026` (`gpu_collateralized_debt`, `2026-03-01`): CoreWeave Non-Recourse Subsidiary Debt (DDTL 4.0 & OEM Financing — $5.27B Net)
+- `deal-ch-pimco-magnetar-pension-swf-2026` (`insurer_pension_credit_channel`, `2026-09-30`): PIMCO, Magnetar, Public Pensions (CalPERS/CPPIB) & Sovereign (MGX) Anchor Channel
 
 ### Historical Tech-Bubble Cliometrics (`historical_bubbles`)
 
-- `undefined` (`undefined`): 
+- `ai-cycle-2022-present` (peak `ongoing`): Generative AI and Frontier Infrastructure Supercycle (2022-Present)
 
 ### Pre-Registered Forecasts (`forecasts`)
 
-- `fcst-pre-hyperscaler-capex-cut-15pct-2028` (`undefined`, p=`undefined`): Will combined annual CapEx of the 5 tracked hyperscalers (MSFT, GOOGL, AMZN, META, ORCL) contract >=15% YoY in any calendar/fiscal year by 2028-12-31?
+- `fcst-pre-hyperscaler-capex-cut-15pct-2028` (`ai_research_preregistered`, p=`0.46`): Will combined annual CapEx of the 5 tracked hyperscalers (MSFT, GOOGL, AMZN, META, ORCL) contract >=15% YoY in any calendar/fiscal year by 2028-12-31?
 

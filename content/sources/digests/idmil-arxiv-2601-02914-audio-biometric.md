@@ -32,5 +32,5 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `idmil-off-polyu-voice-asv-bypass-2026` (`undefined`, `undefined`): 
+- `idmil-off-polyu-voice-asv-bypass-2026` (`identity_fraud_cognitive_warfare`, `asv_cross_synthesis_generalization_gap`): Few-sample speech synthesis models bypass commercial speaker verification systems while anti-spoofing countermeasures fail to generalize across unseen synthesis architectures, crea
 

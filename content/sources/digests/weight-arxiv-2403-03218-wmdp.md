@@ -33,6 +33,6 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `weight-defense-tar-tamper-resistance-2024` (`undefined`, `undefined`): 
-- `cbrn-dual-wmdp-proxy-benchmark-3668-2024` (`undefined`, `undefined`): 
+- `weight-defense-tar-tamper-resistance-2024` (`weight_security_proliferation`, `tar_wmdp_bio_post_attack_acc_pct`): Evaluates Tamper-Resistant Safeguards (TAR) against 28 fine-tuning attacks on WMDP Biosecurity (3,668 total WMDP MCQs across bio/chem/cyber): average post-attack Bio accuracy staye
+- `cbrn-dual-wmdp-proxy-benchmark-3668-2024` (`cbrn_dual_use_uplift`, `wmdp_proxy_mcq_items_count`): Standardized 3,668-question public multiple-choice proxy benchmark across biosecurity, chemical security, and cybersecurity created specifically to measure dual-use hazardous-knowl
 

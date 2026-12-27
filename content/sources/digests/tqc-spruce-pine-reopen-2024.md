@@ -33,5 +33,5 @@
 
 ### Hardware Supply-Chain Chokepoints (`supply_chokepoints`)
 
-- `undefined` (tier `undefined`, HHI/concentration): 
+- `spruce-pine-quartz` (`quartz_crucibles`, top-country share `80%`): Ultra-High-Purity Quartz (UHPQ) Crucibles for Silicon Ingots
 

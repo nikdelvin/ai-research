@@ -24,5 +24,5 @@
 
 ### Structured Financing, SPVs & Reverse-Acquihire Deals (`structured_financing_deals`)
 
-- `deal-liq-openai-employee-tenders-2024-2026` (`secondary_tender_or_insider_liquidity`, `undefined`): 
+- `deal-liq-openai-employee-tenders-2024-2026` (`secondary_tender_or_insider_liquidity`, `2024-11-27`): OpenAI Multi-Wave Employee Tender Offers ($1.5B Late-2024 + $6.6B Oct-2025 + $7.0B Aug-2026)
 

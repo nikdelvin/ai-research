@@ -41,6 +41,6 @@
 
 ### Hardware Supply-Chain Chokepoints (`supply_chokepoints`)
 
-- `undefined` (tier `undefined`, HHI/concentration): 
-- `undefined` (tier `undefined`, HHI/concentration): 
+- `japan-wafers-photoresists` (`wafers_photoresists`, top-country share `85%`): 300mm Silicon Wafers, EUV Photoresists, and Ultra-Pure Etchants
+- `ajinomoto-abf-substrate` (`packaging_substrate`, top-country share `95%`): Ajinomoto Build-up Film (ABF) Insulation Substrate for Advanced GPUs
 

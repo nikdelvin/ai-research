@@ -32,5 +32,5 @@
 
 ### Hardware Supply-Chain Chokepoints (`supply_chokepoints`)
 
-- `undefined` (tier `undefined`, HHI/concentration): 
+- `us-eda-software` (`eda_software`, top-country share `80%`): Leading-Edge Electronic Design Automation (EDA) Software Triopoly
 

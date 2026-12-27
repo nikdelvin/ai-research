@@ -28,5 +28,5 @@
 
 ### Pre-Registered Forecasts (`forecasts`)
 
-- `fcst-lab-amodei-powerful-ai-2027` (`undefined`, p=`undefined`): Dario Amodei (Adolescence of Technology, Jan 2026): "Country of geniuses in a datacenter" arriving as early as ~2027.
+- `fcst-lab-amodei-powerful-ai-2027` (`frontier_lab`, p=`0.75`): Dario Amodei (Adolescence of Technology, Jan 2026): "Country of geniuses in a datacenter" arriving as early as ~2027.
 

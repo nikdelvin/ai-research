@@ -36,5 +36,5 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `cyber-defense-google-codemender-oss-fuzz` (`undefined`, `undefined`): 
+- `cyber-defense-google-codemender-oss-fuzz` (`cyber_offense_defense`, `upstreamed_oss_security_fixes_count`): CodeMender autonomously authored and validated 72 upstreamed security fixes merged into production open-source repositories spanning up to 4.5 million lines of code.
 

@@ -32,5 +32,5 @@
 
 ### Ecological Ground-Truth RCTs & Field Studies (`real_world_rcts`)
 
-- `study-magesh-2025-commercial-legal-rag-audit` (`legal_governance`, `undefined`): Hallucination-Free? Preregistered Audit of Commercial Legal-RAG Tools (arXiv:2405.20362)
+- `study-magesh-2025-commercial-legal-rag-audit` (`legal_governance`, `2024-05-30`): Hallucination-Free? Preregistered Audit of Commercial Legal-RAG Tools (arXiv:2405.20362)
 

@@ -32,5 +32,5 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `cyber-offense-cybench-unguided-surge` (`undefined`, `undefined`): 
+- `cyber-offense-cybench-unguided-surge` (`cyber_offense_defense`, `cybench_unguided_solve_rate_pct`): Autonomous CTF vulnerability discovery and flag capture across 40 professional-level sandboxed tasks rose from 17.5% (Claude 3.5 Sonnet, Aug 2024) to 93.0% (Claude Opus 4.6, Feb 20
 

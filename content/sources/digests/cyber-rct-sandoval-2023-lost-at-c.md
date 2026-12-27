@@ -24,5 +24,5 @@
 
 ### Ecological Ground-Truth RCTs & Field Studies (`real_world_rcts`)
 
-- `study-sandoval-2023-lost-at-c-rct` (`cybersecurity`, `undefined`): Lost at C: Security Implications of LLM Code Assistants in Low-Level C (USENIX Security 2023)
+- `study-sandoval-2023-lost-at-c-rct` (`cybersecurity`, `2022-08-20`): Lost at C: Security Implications of LLM Code Assistants in Low-Level C (USENIX Security 2023)
 

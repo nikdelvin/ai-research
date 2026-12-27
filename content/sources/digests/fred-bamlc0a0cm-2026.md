@@ -12,7 +12,7 @@
 | **Published** | `2026-12-26` |
 | **Captured** | `2026-12-26T12:59:58.210Z` |
 | **Canonical URL** | https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLC0A0CM&cosd=1996-12-31 |
-| **License SPDX** | `Public-Domain` |
+| **License SPDX** | `All-Rights-Reserved` |
 | **Storage Mode** | `structured_digest_only` |
 | **Content SHA-256** | `3706215abd3a273a252d0008e49a0c991086bebdf73f6948d387188dd8c56262` |
 | **Capture Verification** | Verified against cached raw artifact SHA-256. |
@@ -28,5 +28,5 @@
 
 ### Historical Tech-Bubble Cliometrics (`historical_bubbles`)
 
-- `undefined` (`undefined`): 
+- `ai-cycle-2022-present` (peak `ongoing`): Generative AI and Frontier Infrastructure Supercycle (2022-Present)
 

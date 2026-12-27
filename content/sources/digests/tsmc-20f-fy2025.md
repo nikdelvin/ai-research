@@ -40,8 +40,8 @@
 
 ### Hardware Supply-Chain Chokepoints (`supply_chokepoints`)
 
-- `undefined` (tier `undefined`, HHI/concentration): 
-- `undefined` (tier `undefined`, HHI/concentration): 
+- `freshwater-arid-hubs` (`water`, top-country share `35%`): Municipal Freshwater Allocation in Arid Data-Center and Fab Hubs
+- `tsmc-advanced-node` (`semiconductor_fab`, top-country share `90%`): Leading-Edge Foundry (<5nm Logic) and CoWoS 2.5D Advanced Packaging
 
 ### Canonical Quantitative Series (`equity_valuations`)
 
@@ -49,8 +49,8 @@
 
 ### Pre-Registered Forecasts (`forecasts`)
 
-- `fcst-pre-h100e-halt-40pct-2030` (`undefined`, p=`undefined`): Will a geopolitical embargo, blockade, or compound disaster cut global frontier H100e accelerator shipments by >=40% for >=2 consecutive quarters by 2030-12-31?
-- `fcst-pre-h100e-halt-40pct-2035` (`undefined`, p=`undefined`): Will a geopolitical embargo, blockade, or compound disaster cut global frontier H100e accelerator shipments by >=40% for >=2 consecutive quarters by 2035-12-31?
+- `fcst-pre-h100e-halt-40pct-2030` (`ai_research_preregistered`, p=`0.14`): Will a geopolitical embargo, blockade, or compound disaster cut global frontier H100e accelerator shipments by >=40% for >=2 consecutive quarters by 2030-12-31?
+- `fcst-pre-h100e-halt-40pct-2035` (`ai_research_preregistered`, p=`0.26`): Will a geopolitical embargo, blockade, or compound disaster cut global frontier H100e accelerator shipments by >=40% for >=2 consecutive quarters by 2035-12-31?
 
 ### Corporate Financials Panel (`corporate_financials`)
 

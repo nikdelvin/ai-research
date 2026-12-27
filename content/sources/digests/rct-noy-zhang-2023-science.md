@@ -24,5 +24,5 @@
 
 ### Ecological Ground-Truth RCTs & Field Studies (`real_world_rcts`)
 
-- `study-noy-zhang-2023-science-writing-rct` (`enterprise_knowledge_work`, `undefined`): Midlevel Professional Writing Productivity RCT (Science 381(6654))
+- `study-noy-zhang-2023-science-writing-rct` (`enterprise_knowledge_work`, `2023-07-13`): Midlevel Professional Writing Productivity RCT (Science 381(6654))
 

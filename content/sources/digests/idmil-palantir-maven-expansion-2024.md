@@ -28,8 +28,8 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `idmil-def-palantir-maven-expansion-2024` (`undefined`, `undefined`): 
-- `idmil-dua-csis-isr-labor-substitution-2025` (`undefined`, `undefined`): 
+- `idmil-def-palantir-maven-expansion-2024` (`autonomous_military_escalation`, `maven_devcom_expansion_award_usd_m`): Following the initial May 2024 $480M DoD contract, U.S. Army DEVCOM awarded a $99.8M 5-year expansion in Sep 2024 to roll out Maven Smart System across Army, Air Force, Space Force
+- `idmil-dua-csis-isr-labor-substitution-2025` (`autonomous_military_escalation`, `narrow_isr_extraction_labor_replaced`): CSIS reports AI replaces ~99% of manual human labor in narrow acoustic/text ISR extraction pipelines, while operators retain target-selection and strike authorization — showing sta
 
 ### Policy, Antitrust & Infrastructure Milestones (`policy_social_events`)
 

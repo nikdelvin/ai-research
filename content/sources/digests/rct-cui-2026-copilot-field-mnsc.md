@@ -28,5 +28,5 @@
 
 ### Ecological Ground-Truth RCTs & Field Studies (`real_world_rcts`)
 
-- `study-cui-2026-copilot-multi-firm-field-rct` (`developer_software`, `undefined`): Three-Firm Field RCT of AI Coding Assistants — Microsoft, Accenture & Fortune 100 (Management Science)
+- `study-cui-2026-copilot-multi-firm-field-rct` (`developer_software`, `2026-02-27`): Three-Firm Field RCT of AI Coding Assistants — Microsoft, Accenture & Fortune 100 (Management Science)
 

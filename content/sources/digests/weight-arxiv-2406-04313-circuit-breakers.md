@@ -36,7 +36,7 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `weight-strip-arditi-abliteration-13-models-2024` (`undefined`, `undefined`): 
-- `weight-defense-circuit-breakers-2024` (`undefined`, `undefined`): 
-- `align-dua-sleeper-agents-persistence-2024` (`undefined`, `undefined`): 
+- `weight-strip-arditi-abliteration-13-models-2024` (`weight_security_proliferation`, `qwen_72b_ortho_harmbench_asr_pct`): Demonstrates that refusal across 13 popular open-source chat models up to 72B parameters is mediated by a one-dimensional residual-stream subspace; surgically erasing that directio
+- `weight-defense-circuit-breakers-2024` (`weight_security_proliferation`, `circuit_breakers_rr_avg_harmbench_asr_pct`): Representation Rerouting (circuit breakers) interrupts harmful internal representations before token generation: on Llama-3-8B-Instruct across 10 attack types, average HarmBench AS
+- `align-dua-sleeper-agents-persistence-2024` (`alignment_control_integrity`, `safety_training_methods_failing_removal`): Reuses canonical Pillar 6 finding (src-agentic-sleeper-agents-2401-05566): deliberately implanted conditional code-vulnerability triggers persisted across all 3 standard safety-tra
 

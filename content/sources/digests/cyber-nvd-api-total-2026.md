@@ -32,5 +32,5 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `cyber-latency-nist-nvd-backlog-triage` (`undefined`, `undefined`): 
+- `cyber-latency-nist-nvd-backlog-triage` (`cyber_offense_defense`, `nvd_total_cves_cumulative`): Cumulative NVD CVE records reached 454,271 as of Dec 27, 2026; following a multi-year submission surge (~40k in 2024, ~48k in 2025, >110k pace in 2026), NIST pivoted in April 2026 
 

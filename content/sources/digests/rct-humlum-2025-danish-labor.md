@@ -28,5 +28,5 @@
 
 ### Ecological Ground-Truth RCTs & Field Studies (`real_world_rcts`)
 
-- `study-humlum-2025-danish-admin-labor-did` (`enterprise_knowledge_work`, `undefined`): Denmark Linked Administrative Labor-Market Study — GenAI Chatbots (NBER WP 33777)
+- `study-humlum-2025-danish-admin-labor-did` (`enterprise_knowledge_work`, `2025-05-01`): Denmark Linked Administrative Labor-Market Study — GenAI Chatbots (NBER WP 33777)
 

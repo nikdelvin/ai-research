@@ -28,5 +28,5 @@
 
 ### Structured Financing, SPVs & Reverse-Acquihire Deals (`structured_financing_deals`)
 
-- `deal-pc-blk-gip-mgx-aligned-2026` (`private_credit_dc_financing`, `undefined`): 
+- `deal-pc-blk-gip-mgx-aligned-2026` (`private_credit_dc_financing`, `2026-07-21`): AIP, MGX & BlackRock GIP Acquisition of Aligned Data Centers (~$40B EV)
 

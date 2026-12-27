@@ -32,6 +32,6 @@
 
 ### Structured Financing, SPVs & Reverse-Acquihire Deals (`structured_financing_deals`)
 
-- `deal-pc-blue-owl-crusoe-abilene-2025` (`private_credit_dc_financing`, `undefined`): 
-- `deal-ch-blue-owl-kam-ipi-obdc-2026` (`insurer_pension_credit_channel`, `undefined`): 
+- `deal-pc-blue-owl-crusoe-abilene-2025` (`private_credit_dc_financing`, `2025-05-21`): Blue Owl–Crusoe–Primary Digital Abilene AI Campus JV Phase 2 ($15B, 1.2 GW)
+- `deal-ch-blue-owl-kam-ipi-obdc-2026` (`insurer_pension_credit_channel`, `2026-09-30`): Blue Owl Capital Permanent Capital, Kuvare (KAM), IPI & OBDC BDC Channel (Q3 2026)
 

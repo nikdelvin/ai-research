@@ -28,6 +28,6 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `weight-extract-carlini-gpt35-turbo-2024` (`undefined`, `undefined`): 
-- `weight-distill-antidistillation-sampling-2025` (`undefined`, `undefined`): 
+- `weight-extract-carlini-gpt35-turbo-2024` (`weight_security_proliferation`, `estimated_projection_extraction_cost_usd`): Recovered exact hidden dimension of gpt-3.5-turbo and estimated under $2,000 USD in API queries to extract the entire projection matrix of gpt-3.5-turbo-instruct ($8,000 for gpt-3.
+- `weight-distill-antidistillation-sampling-2025` (`weight_security_proliferation`, `temp_scaling_teacher_accuracy_collapse_pct`): Modifies the teacher model next-token probability distribution to poison extended reasoning traces against student distillation while preserving teacher benchmark utility; outperfo
 

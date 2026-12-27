@@ -28,5 +28,5 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `align-def-anthropic-auditing-hidden-obj-2025` (`undefined`, `undefined`): 
+- `align-def-anthropic-auditing-hidden-obj-2025` (`alignment_control_integrity`, `blind_teams_discovering_hidden_objective`): In a blinded auditing game against a deliberately trained model organism harboring a hidden RLHF reward-model exploitation objective, 3 of 4 independent blue teams (75.0%) successf
 

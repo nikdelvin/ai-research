@@ -24,9 +24,9 @@
 
 ### Paper VIII Synthesis Findings (`synthesis_findings`)
 
-- `find-frontier-lab-claim-audit-scaffold-cost-inflation-file-drawer-asymmetry-and-holdout-drops-2026` (`P4.25`, `E1_DISCLOSED_EXACT`): Frontier-Lab Claim Audit: Third-Party Scaffold Dominance (86.8%), 498x TTC Cost Spreads, File-Drawer Asymmetry & Universal OOD Holdout Drops
+- `find-frontier-lab-claim-audit-scaffold-cost-inflation-file-drawer-asymmetry-and-holdout-drops-2026` (`P4.25`, `E1_DISCLOSED_EXACT`): Frontier-Lab Claim Audit: Third-Party Scaffold Dominance (86.8%), 477x TTC Cost Spreads, File-Drawer Asymmetry & Universal OOD Holdout Drops
 
 ### Frontier-Lab Claim & Anti-Hype Audits (`claim_audits`)
 
-- `claim-meta-llama4-behemoth-release-delay-2025` (`undefined`, `undefined`): 
+- `claim-meta-llama4-behemoth-release-delay-2025` (`meta-ai`, `2025-04-05`): Meta previewed Llama 4 Behemoth (288B active / ~2T total MoE teacher) alongside Scout and Maverick on 2025-04-05, framing it as imminent while training continued; ZDNET/WSJ reporte
 

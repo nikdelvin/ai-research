@@ -36,7 +36,7 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `cyber-defense-darpa-aixcc-finals-patching` (`undefined`, `undefined`): 
+- `cyber-defense-darpa-aixcc-finals-patching` (`cyber_offense_defense`, `aixcc_synthetic_patched_pct`): Autonomous CRSs scanned >54M lines of critical open-source code, discovered 54/63 synthetic vulnerabilities (86%, up from 37% at Aug 2024 semifinals), patched 43/63 (68%, up from 2
 
 ### Policy, Antitrust & Infrastructure Milestones (`policy_social_events`)
 
@@ -44,7 +44,7 @@
 
 ### Ecological Ground-Truth RCTs & Field Studies (`real_world_rcts`)
 
-- `study-darpa-aixcc-2025-finals-field-eval` (`cybersecurity`, `undefined`): DARPA / ARPA-H AIxCC Finals Autonomous Vulnerability Discovery & Patching Field Evaluation (54M LoC)
+- `study-darpa-aixcc-2025-finals-field-eval` (`cybersecurity`, `2025-08-08`): DARPA / ARPA-H AIxCC Finals Autonomous Vulnerability Discovery & Patching Field Evaluation (54M LoC)
 
 ### Timeline Milestones (`milestones`)
 

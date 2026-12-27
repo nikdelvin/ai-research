@@ -36,5 +36,5 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `poison-pickle-hide-seek-133-gadgets` (`undefined`, `undefined`): 
+- `poison-pickle-hide-seek-133-gadgets` (`data_poisoning_supply_chain`, `best_scanner_gadget_bypass_rate_pct`): Identifies 22 distinct pickle loading paths across 5 ML frameworks (19 missed by existing scanners), 9 Exception-Oriented Programming bypasses (7 evading all scanners), and 133 exp
 

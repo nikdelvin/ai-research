@@ -28,5 +28,5 @@
 
 ### Pre-Registered Forecasts (`forecasts`)
 
-- `fcst-mc-38405-100b-lab-rev-2027` (`undefined`, p=`undefined`): Metaculus #38405: Will OpenAI, DeepMind, or Anthropic reach >=$100B annualized revenue in 2027?
+- `fcst-mc-38405-100b-lab-rev-2027` (`metaculus_community`, p=`0.73`): Metaculus #38405: Will OpenAI, DeepMind, or Anthropic reach >=$100B annualized revenue in 2027?
 

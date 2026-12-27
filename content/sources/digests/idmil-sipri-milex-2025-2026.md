@@ -36,5 +36,5 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `idmil-dua-sipri-global-milex-floor-2025` (`undefined`, `undefined`): 
+- `idmil-dua-sipri-global-milex-floor-2025` (`autonomous_military_escalation`, `global_military_expenditure_2025_usd_b`): Global military spending hit $2,887B in 2025 (+2.9% real; 2.5% GDP; 11th straight annual rise; ex-U.S. +9.2%) — US $954B (-7.5%), China $336B (+7.4%), Russia $190B (+5.9%, 7.5% GDP
 

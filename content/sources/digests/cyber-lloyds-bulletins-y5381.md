@@ -33,7 +33,7 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `cyber-insure-lloyds-y5381-war-exclusion` (`undefined`, `undefined`): 
+- `cyber-insure-lloyds-y5381-war-exclusion` (`cyber_offense_defense`, `lloyds_exclusion_mandate_enforced`): Mandated explicit exclusions for state-backed cyber-attacks causing significant impairment to state functions or security, carving systemic geopolitical cyber war out of private in
 
 ### Policy, Antitrust & Infrastructure Milestones (`policy_social_events`)
 
@@ -41,5 +41,5 @@
 
 ### Pre-Registered Forecasts (`forecasts`)
 
-- `fcst-pre-cyber-agentic-insur-exclusion-2030` (`undefined`, p=`undefined`): Will >=2 top-10 global commercial insurers introduce mandatory autonomous-agent/AI exclusion clauses OR a G7 jurisdiction enact a statutory frontier deployment freeze by 2030-12-31
+- `fcst-pre-cyber-agentic-insur-exclusion-2030` (`ai_research_preregistered`, p=`0.58`): Will >=2 top-10 global commercial insurers introduce mandatory autonomous-agent/AI exclusion clauses OR a G7 jurisdiction enact a statutory frontier deployment freeze by 2030-12-31
 

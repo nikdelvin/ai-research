@@ -39,13 +39,13 @@
 
 ### Historical Tech-Bubble Cliometrics (`historical_bubbles`)
 
-- `undefined` (`undefined`): 
-- `undefined` (`undefined`): 
-- `undefined` (`undefined`): 
-- `undefined` (`undefined`): 
-- `undefined` (`undefined`): 
-- `undefined` (`undefined`): 
-- `undefined` (`undefined`): 
+- `electrification-1890s` (peak `1929`): Electrification and Electric Utilities (1890s-1920s)
+- `radio-rca-1920s` (peak `1929`): Radio and RCA Boom (1920s)
+- `dotcom-telecom-1995` (peak `2000`): Dot-Com and Telecom Dark Fiber Overbuild (1995-2002)
+- `genomics-biotech-2000` (peak `2000`): Human Genome and Genomics Biotech Boom (1999-2002)
+- `cleantech-solar-2008` (peak `2008`): Cleantech 1.0 and Solar Manufacturing Boom (2006-2012)
+- `av-hype-2015` (peak `2021`): Autonomous Vehicles First Wave (2015-2023)
+- `ai-cycle-2022-present` (peak `ongoing`): Generative AI and Frontier Infrastructure Supercycle (2022-Present)
 
 ### Canonical Quantitative Series (`equity_valuations`)
 
@@ -53,8 +53,8 @@
 
 ### Pre-Registered Forecasts (`forecasts`)
 
-- `fcst-pre-regime-e-2030` (`undefined`, p=`undefined`): Will Regime E (Financial / CapEx Bubble Reset & Multi-Year Digestion) be the dominant primary AI regime through 2030-12-31?
-- `fcst-pre-cape-compress-30pct-sp500dd-2029` (`undefined`, p=`undefined`): Will Shiller CAPE compress >=30% from its 41.09 peak (<=28.76) OR S&P 500 suffer a >=30% real peak-to-trough drawdown by 2029-12-31?
+- `fcst-pre-regime-e-2030` (`ai_research_preregistered`, p=`0.22`): Will Regime E (Financial / CapEx Bubble Reset & Multi-Year Digestion) be the dominant primary AI regime through 2030-12-31?
+- `fcst-pre-cape-compress-30pct-sp500dd-2029` (`ai_research_preregistered`, p=`0.44`): Will Shiller CAPE compress >=30% from its 41.09 peak (<=28.76) OR S&P 500 suffer a >=30% real peak-to-trough drawdown by 2029-12-31?
 
 ### Timeline Milestones (`milestones`)
 

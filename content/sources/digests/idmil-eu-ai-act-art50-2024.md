@@ -36,7 +36,7 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `idmil-gov-eu-china-kr-labeling-2026` (`undefined`, `undefined`): 
+- `idmil-gov-eu-china-kr-labeling-2026` (`identity_fraud_cognitive_warfare`, `major_jurisdictions_mandatory_ai_labeling`): Three major jurisdictions converged on mandatory synthetic-media marking: China CAC Deep Synthesis Provisions (Jan 2023, Arts. 16-18 anti-stripping), South Korea AI Basic Act (Jan 
 
 ### Policy, Antitrust & Infrastructure Milestones (`policy_social_events`)
 

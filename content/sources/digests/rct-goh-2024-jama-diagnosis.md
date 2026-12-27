@@ -32,5 +32,5 @@
 
 ### Ecological Ground-Truth RCTs & Field Studies (`real_world_rcts`)
 
-- `study-goh-2024-jama-diagnostic-reasoning-rct` (`clinical_medicine`, `undefined`): Physician + GPT-4 Diagnostic Reasoning RCT (JAMA Network Open, NCT06157944)
+- `study-goh-2024-jama-diagnostic-reasoning-rct` (`clinical_medicine`, `2024-10-28`): Physician + GPT-4 Diagnostic Reasoning RCT (JAMA Network Open, NCT06157944)
 

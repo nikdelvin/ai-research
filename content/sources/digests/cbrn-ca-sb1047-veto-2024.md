@@ -32,8 +32,8 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `cbrn-gov-ca-sb1047-veto-compute-critique-2024` (`undefined`, `undefined`): 
-- `cbrn-gov-ca-sb53-tfaia-transparency-shift-2025` (`undefined`, `undefined`): 
+- `cbrn-gov-ca-sb1047-veto-compute-critique-2024` (`cbrn_dual_use_uplift`, `ca_leading_ai_companies_cited_count`): Vetoed SB 1047 expressly on the compute-vs-risk regulatory-design flaw: regulating solely by training cost and FLOP count applies identical mandates regardless of deployment risk p
+- `cbrn-gov-ca-sb53-tfaia-transparency-shift-2025` (`cbrn_dual_use_uplift`, `tfaia_statutory_compute_log10_flops`): Enacted U.S. state statute shifting from SB 1047 pre-approval liability to public frontier AI framework disclosures, Cal OES critical-safety-incident reporting, whistleblower prote
 
 ### Policy, Antitrust & Infrastructure Milestones (`policy_social_events`)
 

@@ -346,5 +346,84 @@
     "ci_passed": true,
     "commit_sha": null,
     "notes": "Phase 4 Red-Team R5 Tick 2 Fixer resolved all 3 defects (D1-D3) at root cause and added/extended permanent regression locks in packages/cli/src/validator.ts (Pass 4ag temporal causality) and packages/cli/test/pipeline.test.ts (R4 D2/R5 D1 non-commercial permissive HTML check, R5 D2 negative+control temporal causality tests, R5 D3 stale-WAF regression lock across ATTRIBUTION.md and findings.jsonl). Re-verification: pre-record bun run format && bun run ci exit 0 (295 pass / 0 fail / 28,448 expect() calls, 86.36s, 61,417 validated rows, 47 populated / 55 registered tables, 22,618 FTS5 rows, 49 JSON views, 55 JSON schemas, 47 Parquet = 3,983,653 bytes); V02 41/41 zero-auth adapters completed with 0 table diffs and 0 errors (1 skipped: artificial-analysis); V03 all 3 inventories 0 unfilled_gap (17,985 / 1,312 / 7,856); V12 0 stale 61,416/R4/10 hits across root/index docs; L1 Alpaca digest shows All-Rights-Reserved; L2 Finding #54 cleanly separates 4 WAF-403 P4.19 hosts from 31 SHA-verified incl. pwcva.gov; L3 0 sources.jsonl temporal inversions and all 7 D2 digests show Published 2026-12-26. Post-record bun run format && bun run ci executed immediately after runner:record-round."
+  },
+  {
+    "phase": 4,
+    "round": 6,
+    "recorded_at": "2026-12-27T11:05:10.086Z",
+    "checks_run": [
+      "V01-ci-full",
+      "V02-offline-adapter-replay",
+      "V03-all-epistemic-inventories-zero-gap",
+      "V04-sqlite-integrity",
+      "V05-sql-views-and-fts5",
+      "V06-zero-orphan-source-md",
+      "V07-zero-broken-relative-links",
+      "V08-zero-encoding-and-control-chars",
+      "V09-sha-and-provenance-hygiene",
+      "V10-zero-unlinked-digests",
+      "V11-workspace-and-secret-hygiene",
+      "V12-fair-and-doc-version-sync",
+      "L4-adapter-schema-and-validator-edges",
+      "L5-adversarial-epistemic-and-statistical-stress"
+    ],
+    "defects_found_count": 5,
+    "defects_fixed_count": 5,
+    "consecutive_zero_rounds": 0,
+    "defects": [
+      {
+        "id": "D1",
+        "severity": "HIGH",
+        "category": "data_integrity_cross_model_alias_and_p425_contamination",
+        "file": "packages/pipeline/src/adapters/arc-prize.ts",
+        "detail": "parseArcModelConfig() (arc-prize.ts:309-347) strips '(Fast Reasoning)' from 'Grok 4 (Fast Reasoning)' (modelId: 'grok-4-fast-reasoning'), collapsing obs-arc-v1-grok-4-fast-reasoning (48.50% @ $0.0307) and obs-arc-v2-grok-4-fast-reasoning (5.28% @ $0.0610) onto flagship xai/grok-4 instead of canonical xai/grok-4-fast. This contaminates P4.25 audit-claims into reporting a spurious 498.36x ARC-AGI-2 (+24.16pp) and 274.27x ARC-AGI-1 (+31.10pp) same-model spread across data/audits/claim-audits.jsonl (lines 13, 33, 34), data/audits/security-audits.jsonl:130, data/registries/blockers.yaml:66,91, data/synthesis/findings.jsonl Finding #60, content/audits/{frontier-lab-claim-audits,alignment-reward-hacking-ai-control,structural-blockers-and-regimes}.md, and AGENTS.md:85. True same-model xai/grok-4 spreads are +13.46pp @ 14.27x (15.98% @ $2.1298 -> 29.44% @ $30.40) and +12.93pp @ 8.31x (66.67% @ $1.0136 -> 79.60% @ $8.42); true #1 frontier-lab ARC-AGI-2 cost multiplier is verified same-model openai/gpt-5.2 at 476.65x ($0.0818 -> $38.99).",
+        "proposed_fix": "Update packages/pipeline/src/adapters/arc-prize.ts (parseArcModelConfig + STATIC_ARC_ANCHORS 'xai:grok-4-fast': 'xai/grok-4-fast'), re-attribute obs-arc-v{1,2}-grok-4-fast-reasoning to xai/grok-4-fast in data/observations/evals.jsonl, add arc-prize alias ('Grok 4 Fast' -> xai/grok-4-fast) in data/registries/aliases.yaml, rebuild SQLite and re-run bun run audit-claims --json, synchronize claim-audits.jsonl (lines 13, 33, 34; independent_value 15.98, hype_delta 13.46), security-audits.jsonl:130, blockers.yaml:66,91, findings.jsonl Finding #60, content/audits/*.md, and AGENTS.md:85 (preserving dated ROADMAP.md:388 historical record or adding R6 erratum), and add permanent regression tests in packages/pipeline/test/arc-prize.test.ts and packages/cli/test/claim-auditor.test.ts.",
+        "fixed": true,
+        "root_cause_fix": "Added sawFastVariant handling in parseArcModelConfig() and xai:grok-4-fast / xai:grok-4-fast-reasoning anchors in packages/pipeline/src/adapters/arc-prize.ts, re-attributed obs-arc-v{1,2}-grok-4-fast-reasoning to xai/grok-4-fast in data/observations/evals.jsonl, appended the Grok 4 Fast arc-prize alias in data/registries/aliases.yaml (4074 -> 4075), synchronized claim-audits.jsonl (lines 13, 33, 34; preserving claim_id FK with independent_value 15.98, hype_delta 13.46), security-audits.jsonl:130, blockers.yaml:66,91, findings.jsonl Finding #60, content/audits/{frontier-lab-claim-audits,alignment-reward-hacking-ai-control,structural-blockers-and-regimes}.md, AGENTS.md:85, and ROADMAP.md:388 erratum, and locked with regression tests in arc-prize.test.ts and claim-auditor.test.ts (live audit-claims verified openai/gpt-5.2 476.65x #1 and xai/grok-4 ARC-AGI-2 14.27x)."
+      },
+      {
+        "id": "D2",
+        "severity": "HIGH",
+        "category": "adapter_phase4_cards_undefined_digest_corruption",
+        "file": "packages/pipeline/src/adapters/phase4-cards.ts",
+        "detail": "formatTableSummaryLine() (packages/pipeline/src/adapters/phase4-cards.ts:379-508) dereferences wrong property names across 8 Phase 4 tables (security_audits: 305 lines, structured_financing_deals: 109, supply_chokepoints: 99, forecasts: 55, historical_bubbles: 51, real_world_rcts: 42, claim_audits: 40, key_figures: 1), corrupting 400 committed digests (702 lines) under content/sources/digests/ with literal `undefined` tokens and empty descriptions.",
+        "proposed_fix": "Fix all 8 switch cases in packages/pipeline/src/adapters/phase4-cards.ts:379-508 using exact canonical Zod field names (with safe fallbacks for nullable fields), replay and merge phase4-cards --offline to regenerate all 400 corrupted digests (0 literal undefined across all 1,560 digests and 0 diffs on replay), add a hard-fail template-corruption guard in Validator Pass 4ag rejecting `undefined`/(undefined)/[object Object] inside content/sources/digests/*.md, and add unit tests covering all 8 formatters in packages/pipeline/test/phase4-cards.test.ts plus a negative Pass 4ag digest-corruption test in packages/cli/test/pipeline.test.ts.",
+        "fixed": true,
+        "root_cause_fix": "Fixed all 8 switch cases in formatTableSummaryLine() (packages/pipeline/src/adapters/phase4-cards.ts) to read exact canonical Zod fields with nullable fallbacks, replayed and merged phase4-cards --offline (20261227T110200Z_phase4-cards: 404 digests regenerated, 0 table diffs, 0 rendered undefined/[object Object] across all 1,560 digests), added a hard-fail digest template-corruption guard in Validator Pass 4ag (packages/cli/src/validator.ts), and added all-8 formatter unit tests in phase4-cards.test.ts plus a negative Pass 4ag test in pipeline.test.ts."
+      },
+      {
+        "id": "D3",
+        "severity": "HIGH",
+        "category": "legal_permissive_license_overclaims_fed_fred_uk_and_ci_blindspot",
+        "file": "data/observations/sources.jsonl",
+        "detail": "5 canonical sources overclaim permissive/public-domain licenses, aided by 1 explicit CI blind spot: (a) src-fcst-philly-fed-spf-q1-2026 (philadelphiafed.org) claims CC0-1.0 despite cached HTML declaring 'Copyright 2026. All rights reserved. Federal Reserve Bank of Philadelphia', bypassed by host === 'philadelphiafed.org' in isGovControl at packages/cli/test/pipeline.test.ts:5640; (b) src-fred-baa10y-2026 (Moody's), src-fred-bamlc0a0cm-2026 (ICE BofA IG OAS), and src-fred-bamlh0a0hym2-2026 (ICE BofA HY OAS) are hardcoded Public-Domain in equity-cycles.ts:1648-1676 and sources.jsonl despite being copyrighted commercial indices; (c) src-govuk-ai-action-plan-2025 (gov.uk) is tagged Public-Domain instead of UK Crown OGL-UK-3.0 (omitted at ATTRIBUTION.md:98).",
+        "proposed_fix": "Reclassify src-fcst-philly-fed-spf-q1-2026 (CC0-1.0 -> All-Rights-Reserved) and src-govuk-ai-action-plan-2025 (Public-Domain -> OGL-UK-3.0) in data/observations/sources.jsonl; add per-series licenseSpdx in packages/pipeline/src/adapters/equity-cycles.ts:1640-1682 setting All-Rights-Reserved on BAA10Y, BAMLC0A0CM, and BAMLH0A0HYM2 (keeping DFII10 Public-Domain) and sync sources.jsonl; update ATTRIBUTION.md:92,98,219 and refresh all 5 digests via phase4-cards --offline; remove philadelphiafed.org from isGovControl at pipeline.test.ts:5640, add philadelphiafed.org to proprietaryHosts, and add permanent CI checks blocking permissive licenses on commercial FRED index IDs (BAA10Y, BAML*) and Public-Domain/US-Public-Domain on UK Crown domains (gov.uk, aisi.gov.uk, judiciary.uk).",
+        "fixed": true,
+        "root_cause_fix": "Reclassified src-fcst-philly-fed-spf-q1-2026, src-fred-baa10y-2026, src-fred-bamlc0a0cm-2026, and src-fred-bamlh0a0hym2-2026 to All-Rights-Reserved and src-govuk-ai-action-plan-2025 to OGL-UK-3.0 in data/observations/sources.jsonl; parameterized per-series licenseSpdx in packages/pipeline/src/adapters/equity-cycles.ts (keeping DFII10 Public-Domain); updated ATTRIBUTION.md lines 92, 98, and 219; refreshed all 5 digests via phase4-cards --offline; removed philadelphiafed.org from isGovControl and added it to proprietaryHosts plus permanent commercial-FRED and UK-Crown license assertions in packages/cli/test/pipeline.test.ts."
+      },
+      {
+        "id": "D4",
+        "severity": "MEDIUM",
+        "category": "provenance_synthetic_tier1_metadata_shas_in_arxiv_adapter",
+        "file": "packages/pipeline/src/adapters/arxiv.ts",
+        "detail": "packages/pipeline/src/adapters/arxiv.ts:641-642 fabricates synthetic metadata-string SHA-256 hashes sha256Hex('${item.source_id}::${item.canonical_url}::${item.published_at}') for CURATED_NON_ARXIV_TIER1_SOURCES. 6 Tier-1 anchor sources (src-paper-gpt2-radford-2019, src-system-card-gpt-4o-2024, src-model-card-claude-3-5-sonnet-2024, src-system-card-openai-o1-2024, src-system-card-openai-o3-2025, src-system-card-claude-4-2025; 5/6 cited in Phase 4) still carry these synthetic hashes, masked by phase4-inventory.ts:290-291 and missed by V09 repeated-hex checks.",
+        "proposed_fix": "Replace the synthetic hash fallback in packages/pipeline/src/adapters/arxiv.ts:641-642 with prev?.content_sha256 ?? null; clear the 6 synthetic hashes in data/observations/sources.jsonl and run a single clean zero-bypass capture (maxRetries: 0) via phase4-cards (recording real HTTP-200 byte SHA-256 on reachable primaries and honest null on WAF-403 hosts, keeping arxiv and phase4-cards offline replays at 0 diffs); refresh affected digests; and add a permanent synthetic-metadata-SHA regression guard in packages/cli/test/pipeline.test.ts rejecting hashes equal to sha256Hex of id::url::pub, id::url, url, or id.",
+        "fixed": true,
+        "root_cause_fix": "Replaced the synthetic SHA fallback in packages/pipeline/src/adapters/arxiv.ts with prev?.content_sha256 ?? null (and removed the now-unused sha256Hex import); executed a single clean zero-bypass HttpCacheClient capture (providerId phase4-cards, maxRetries 0) returning genuine HTTP 200 bytes for all 6 Tier-1 anchors (2 PDFs + 4 title-verified HTML pages, cached under .cache/raw/phase4-cards/2026-12-27/), updated all 6 real SHA-256 hashes in data/observations/sources.jsonl, updated content/sources/digests/paper-gpt2-radford-2019.md and regenerated the 5 model-cards digests via model-cards --offline (20261227T110207Z_model-cards: 5 stagedFiles, 0 table diffs), and added a permanent synthetic-metadata-SHA regression guard across all sources.jsonl rows in packages/cli/test/pipeline.test.ts."
+      },
+      {
+        "id": "D5",
+        "severity": "MEDIUM",
+        "category": "attribution_storage_mode_drift_unreferenced_source_and_validator_test_gap",
+        "file": "ATTRIBUTION.md",
+        "detail": "Four L4/L5/V12 hygiene gaps: (a) 17 ATTRIBUTION.md rows (L83-89, 94-95, 97-98, 128, 135-138, 163) claim stale storage_mode: metadata_only / `metadata_only` (live sources.jsonl has 0 metadata_only rows: 1,560 structured_digest_only, 268 full_markdown_snapshot) and L73 keeps legacy 'arXiv Attribution' (sole P3.13 arXiv paper 2404.07972 is CC-BY-4.0); (b) data/registries/providers.yaml tags imperva-bad-bot as ring '3' instead of '1B'; (c) src-hf-dataset-redpajama-v1 (open-card) is the sole unreferenced row out of 1,828 sources.jsonl rows (0 FK links across all 55 SQLite tables); (d) Validator Pass 4b.3 (validator.ts:468-487, same-source compute dedup) is the sole Pass 4* without a negative unit test in packages/cli/test/pipeline.test.ts.",
+        "proposed_fix": "Update all 17 stale metadata_only references in ATTRIBUTION.md to structured_digest_only and clean L73; update imperva-bad-bot ring '3' -> '1B' in data/registries/providers.yaml; link src-hf-dataset-redpajama-v1 in source_ids of find-open-corpus-dedup-illusion-and-open-license-scarcity-cliff-2026 (P3.07) in data/synthesis/findings.jsonl; add negative + control tests for Pass 4b.3 plus zero-unreferenced-sources (1,828/1,828) and ATTRIBUTION.md stale-metadata_only/arXiv-Attribution guards in packages/cli/test/pipeline.test.ts; rebuild bun run build:db strictly before regenerating all 3 committed inventory Markdown ledgers; and sync post-merge dist/views/summary.json canonical row count and R6/10 remediated status across README.md:5, SPEC.md:3, ROADMAP.md:21,434, content/models/README.md:4, and content/macro/supply-chain-country-geography.md:5.",
+        "fixed": true,
+        "root_cause_fix": "Updated all 17 stale metadata_only references in ATTRIBUTION.md to structured_digest_only and updated line 73 (0 remaining hits), changed imperva-bad-bot ring to 1B in data/registries/providers.yaml, linked src-hf-dataset-redpajama-v1 inside Finding P3.07 in data/synthesis/findings.jsonl, added Pass 4b.3 negative+control tests plus zero-unreferenced-sources (1,828/1,828) and ATTRIBUTION.md hygiene locks in packages/cli/test/pipeline.test.ts, rebuilt dist/ai-research.sqlite before regenerating all 3 committed inventory Markdown ledgers (0 unfilled_gap), and synced exact post-merge counts (61,420 canonical rows, prisma_logs: 98, R6/10 remediated) across README.md, SPEC.md, ROADMAP.md, content/models/README.md, and content/macro/supply-chain-country-geography.md."
+      }
+    ],
+    "ci_passed": true,
+    "commit_sha": null,
+    "notes": "Phase 4 Red-Team R6 Tick 2 Fixer resolved all 5 defects (D1-D5) at root cause and added/extended permanent regression locks across arc-prize.test.ts, claim-auditor.test.ts, phase4-cards.test.ts, validator.ts (Pass 4ag digest template-corruption guard), and pipeline.test.ts (Pass 4ag corruption negative test, philadelphiafed.org removal + proprietary check, commercial FRED & UK Crown license guards, synthetic metadata-SHA guard, Pass 4b.3 negative+control tests, zero-unreferenced-sources 1,828/1,828, ATTRIBUTION.md hygiene lock). Pre-record bun run format && bun run ci exit 0 (302 pass / 0 fail / 28,485 expect() calls, 92.63s, 61,420 validated rows across 47/55 tables, 22,618 FTS5 rows, 49 JSON views, 55 JSON schemas, 47 Parquet = 3,983,994 bytes); V02 41/41 zero-auth adapters ok with 0 diffs & 0 stagedFiles (1 skipped: artificial-analysis); V03 all 3 inventories 0 unfilled_gap (17,985 / 1,312 / 7,856); V09 0 synthetic SHAs; V10 0 undefined/[object Object]/unlinked digests and 1,828/1,828 referenced sources; V12 0 stale 61,417/R5/10 doc hits; L5 audit-claims verified openai/gpt-5.2 476.65x #1, xai/grok-4 ARC-AGI-2 14.27x (note for R7 lens: live fileDrawer asymmetry reads openai:3.47pp, anthropic:10.11pp, google-deepmind:-5.06pp, meta-ai:20.2pp, xai:14.33pp, unchanged by D1 and differing slightly from historical P4.25 prose). Post-record bun run format && bun run ci executed immediately after runner:record-round."
   }
 ]

@@ -24,5 +24,5 @@
 
 ### Ecological Ground-Truth RCTs & Field Studies (`real_world_rcts`)
 
-- `study-pearce-2022-copilot-cwe-audit` (`cybersecurity`, `undefined`): Asleep at the Keyboard? Assessing the Security of GitHub Copilot's Code Contributions (IEEE S&P 2022)
+- `study-pearce-2022-copilot-cwe-audit` (`cybersecurity`, `2021-08-20`): Asleep at the Keyboard? Assessing the Security of GitHub Copilot's Code Contributions (IEEE S&P 2022)
 

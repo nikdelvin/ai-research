@@ -12,7 +12,7 @@
 | **Published** | `2025-04-16` |
 | **Canonical URL** | https://openai.com/index/o3-o4-mini-system-card/ |
 | **License / Terms** | `Proprietary` |
-| **Provenance SHA-256** | `ab10eee2a353a35b0c47a8d957d0916db62f9a7058fd9cd156cf7288801870b8` |
+| **Provenance SHA-256** | `34fe9d64927b9ca5fd14fbe7b04dd28c5ab88919b607dcfad7453cc1daec43e7` |
 
 ## Linked Canonical Models
 

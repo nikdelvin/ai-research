@@ -24,7 +24,7 @@
 
 ### Paper VIII Synthesis Findings (`synthesis_findings`)
 
-- `find-frontier-lab-claim-audit-scaffold-cost-inflation-file-drawer-asymmetry-and-holdout-drops-2026` (`P4.25`, `E1_DISCLOSED_EXACT`): Frontier-Lab Claim Audit: Third-Party Scaffold Dominance (86.8%), 498x TTC Cost Spreads, File-Drawer Asymmetry & Universal OOD Holdout Drops
+- `find-frontier-lab-claim-audit-scaffold-cost-inflation-file-drawer-asymmetry-and-holdout-drops-2026` (`P4.25`, `E1_DISCLOSED_EXACT`): Frontier-Lab Claim Audit: Third-Party Scaffold Dominance (86.8%), 477x TTC Cost Spreads, File-Drawer Asymmetry & Universal OOD Holdout Drops
 
 ### Cross-Ring Feedback Mechanisms (`cross_ring_mechanisms`)
 
@@ -32,14 +32,14 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `weight-opsec-rand-sl1-sl5-vectors` (`undefined`, `undefined`): 
-- `weight-opsec-metr-common-elements-gap` (`undefined`, `undefined`): 
-- `align-lat-p425-scaffold-ttc-spread-2026` (`undefined`, `undefined`): 
-- `align-gov-frontier-ccl-alignment-gates-2026` (`undefined`, `undefined`): 
-- `align-gov-metr-common-elements-eval-gap-2025` (`undefined`, `undefined`): 
+- `weight-opsec-rand-sl1-sl5-vectors` (`weight_security_proliferation`, `distinct_weight_attack_vectors`): Taxonomizes 38 distinct attack vectors across 9 operational categories (phishing, supply-chain compromise, malicious insiders, physical hardware access, and side channels) mapped a
+- `weight-opsec-metr-common-elements-gap` (`weight_security_proliferation`, `frontier_labs_framework_corpus_compared`): Cross-compares voluntary RSP/FSF/Preparedness/RMF security commitments across major frontier developers, tracking concrete weight-security thresholds, escalation triggers, and inde
+- `align-lat-p425-scaffold-ttc-spread-2026` (`alignment_control_integrity`, `third_party_scaffold_share_of_exact_pairs`): 86.8% (125/144) of exact-version benchmark delta-hype pairs in v_claim_audits arise from third-party leaderboard scaffolds rather than model weights alone, while exact-version ARC-
+- `align-gov-frontier-ccl-alignment-gates-2026` (`alignment_control_integrity`, `live_safety_rsp_claims_tracked`): All 5 tracked U.S. frontier labs publish alignment/misalignment or loss-of-control policy tiers across 6 live v_claim_audits safety_rsp rows (Anthropic RSP v3.0, OpenAI Preparednes
+- `align-gov-metr-common-elements-eval-gap-2025` (`alignment_control_integrity`, `confirmed_prod_deceptive_autonomy_incidents`): Across all 30 P4.30 empirical alignment/control records through Dec 2026, confirmed real-world autonomous deceptive-takeover, unprompted self-exfiltration, or production blackmail 
 
 ### Frontier-Lab Claim & Anti-Hype Audits (`claim_audits`)
 
-- `claim-anthropic-rsp-v3-policy-pivot-2026` (`undefined`, `undefined`): 
-- `claim-deepmind-fsf-v2-and-data-disclosure-2025` (`undefined`, `undefined`): 
+- `claim-anthropic-rsp-v3-policy-pivot-2026` (`anthropic`, `2026-02-24`): Anthropic replaced its RSP v2.2 unilateral hard-pause commitment with RSP v3.0 (2026-02-24), pivoting to a Frontier Safety Roadmap, recurring Risk Reports, and external review — we
+- `claim-deepmind-fsf-v2-and-data-disclosure-2025` (`google-deepmind`, `2025-02-04`): Google DeepMind published Frontier Safety Framework v2.0 defining Critical Capability Levels (CCLs), weight-exfiltration security levels, deployment mitigations, and deceptive-alig
 

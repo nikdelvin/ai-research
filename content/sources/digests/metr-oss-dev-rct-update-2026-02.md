@@ -28,10 +28,10 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `align-lat-rlvr-verifiability-spectrum-2026` (`undefined`, `undefined`): 
+- `align-lat-rlvr-verifiability-spectrum-2026` (`alignment_control_integrity`, `non_verifiable_1_of_5_rlvr_fields_count`): Live SQLite confirms only 5/28 scientific fields score 4-5/5 RLVR verifiability (where objective graders exist yet suffer test tampering), while 17/28 fields score 1-2/5 (6 at 1/5,
 
 ### Ecological Ground-Truth RCTs & Field Studies (`real_world_rcts`)
 
-- `study-metr-late-2025-oss-dev-rct-returning` (`developer_software`, `undefined`): METR Late-2025 Follow-Up OSS Developer RCT — Returning Maintainers Cohort
-- `study-metr-late-2025-oss-dev-rct-new` (`developer_software`, `undefined`): METR Late-2025 Follow-Up OSS Developer RCT — Newly Recruited Developers Cohort
+- `study-metr-late-2025-oss-dev-rct-returning` (`developer_software`, `2026-02-24`): METR Late-2025 Follow-Up OSS Developer RCT — Returning Maintainers Cohort
+- `study-metr-late-2025-oss-dev-rct-new` (`developer_software`, `2026-02-24`): METR Late-2025 Follow-Up OSS Developer RCT — Newly Recruited Developers Cohort
 

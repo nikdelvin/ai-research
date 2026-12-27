@@ -32,7 +32,7 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `idmil-gov-us-take-it-down-48h-2025` (`undefined`, `undefined`): 
+- `idmil-gov-us-take-it-down-48h-2025` (`identity_fraud_cognitive_warfare`, `statutory_platform_takedown_window`): Enacted May 19, 2025, the TAKE IT DOWN Act criminalizes knowing publication of non-consensual intimate AI digital forgeries and obligates covered platforms to remove reported depic
 
 ### Policy, Antitrust & Infrastructure Milestones (`policy_social_events`)
 

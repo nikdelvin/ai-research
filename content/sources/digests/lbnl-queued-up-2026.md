@@ -33,7 +33,7 @@
 
 ### Pre-Registered Forecasts (`forecasts`)
 
-- `fcst-pre-regime-d-2030` (`undefined`, p=`undefined`): Will Regime D (Physical, Institutional & Adoption Saturation / Solow 2.0) be the dominant primary AI regime through 2030-12-31?
+- `fcst-pre-regime-d-2030` (`ai_research_preregistered`, p=`0.24`): Will Regime D (Physical, Institutional & Adoption Saturation / Solow 2.0) be the dominant primary AI regime through 2030-12-31?
 
 ### Canonical Quantitative Series (`macro_labor_series`)
 

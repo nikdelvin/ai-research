@@ -1637,30 +1637,34 @@ export const createEquityCyclesAdapter = (): SyncAdapter => ({
     const baaMonthly = parseFredCsvMonthly(baaRes.text(), true)
     const eurPerUsdByYear = parseFredExuseuAnnualRates(exuseuRes.text())
 
-    for (const [sid, url, title, res] of [
+    for (const [sid, url, title, res, licenseSpdx] of [
       [
         'src-fred-dfii10-2026',
         FRED_DFII10_URL,
         'FRED DFII10 — Market Yield on U.S. Treasury Securities at 10-Year Constant Maturity, Inflation-Indexed',
-        dfiiRes
+        dfiiRes,
+        'Public-Domain'
       ],
       [
         'src-fred-bamlh0a0hym2-2026',
         FRED_HY_OAS_URL,
         'FRED BAMLH0A0HYM2 — ICE BofA US High Yield Index Option-Adjusted Spread (Rolling 3Y Public Window)',
-        hyRes
+        hyRes,
+        'All-Rights-Reserved'
       ],
       [
         'src-fred-bamlc0a0cm-2026',
         FRED_IG_OAS_URL,
         'FRED BAMLC0A0CM — ICE BofA US Corporate Index Option-Adjusted Spread (Rolling 3Y Public Window)',
-        igRes
+        igRes,
+        'All-Rights-Reserved'
       ],
       [
         'src-fred-baa10y-2026',
         FRED_BAA10Y_URL,
         "FRED BAA10Y — Moody's Seasoned Baa Corporate Bond Yield Relative to 10-Year Treasury (1986–Present)",
-        baaRes
+        baaRes,
+        'All-Rights-Reserved'
       ]
     ] as const) {
       pushSource({
@@ -1672,7 +1676,7 @@ export const createEquityCyclesAdapter = (): SyncAdapter => ({
         captured_at: res.fetchedAt,
         canonical_url: url,
         wayback_url: null,
-        license_spdx: 'Public-Domain',
+        license_spdx: licenseSpdx,
         storage_mode: 'metadata_only',
         content_sha256: res.sha256,
         local_path: null,

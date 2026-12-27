@@ -36,7 +36,7 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `cyber-latency-cisa-kev-2026-volume` (`undefined`, `undefined`): 
-- `cyber-latency-cisa-kev-due-window-compression` (`undefined`, `undefined`): 
-- `cyber-latency-nist-nvd-backlog-triage` (`undefined`, `undefined`): 
+- `cyber-latency-cisa-kev-2026-volume` (`cyber_offense_defense`, `cisa_kev_annual_additions_count`): Annual actively exploited vulnerabilities added to CISA KEV surged +56.3% YoY to 383 in 2026 (up from 245 in 2025 and 186 in 2024; 1,867 cumulative, 19.60% known ransomware, 19.23%
+- `cyber-latency-cisa-kev-due-window-compression` (`cyber_offense_defense`, `cisa_kev_mean_due_window_days`): Mean federal KEV remediation window compressed from 121.43 days (2021) and 19.75 days (2025) to 8.11 days in 2026 — with a 2026 median of just 3 days (232/383 = 60.57% due within <
+- `cyber-latency-nist-nvd-backlog-triage` (`cyber_offense_defense`, `nvd_total_cves_cumulative`): Cumulative NVD CVE records reached 454,271 as of Dec 27, 2026; following a multi-year submission surge (~40k in 2024, ~48k in 2025, >110k pace in 2026), NIST pivoted in April 2026 
 

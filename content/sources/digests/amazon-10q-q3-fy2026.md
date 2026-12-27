@@ -38,12 +38,12 @@
 
 ### Structured Financing, SPVs & Reverse-Acquihire Deals (`structured_financing_deals`)
 
-- `deal-amzn-anthropic-notes-facility-2026` (`circular_equity_compute_loop`, `undefined`): 
-- `deal-amzn-openai-series-c-aws-2026` (`circular_equity_compute_loop`, `undefined`): 
+- `deal-amzn-anthropic-notes-facility-2026` (`circular_equity_compute_loop`, `2023-09-25`): Amazon–Anthropic Convertible Notes, Preferred Equity, $20B Milestone Facility & >$100B AWS Expansion
+- `deal-amzn-openai-series-c-aws-2026` (`circular_equity_compute_loop`, `2026-03-31`): Amazon–OpenAI $50B Series C Preferred Investment & $138B 8-Year AWS Commitment
 
 ### Historical Tech-Bubble Cliometrics (`historical_bubbles`)
 
-- `undefined` (`undefined`): 
+- `ai-cycle-2022-present` (peak `ongoing`): Generative AI and Frontier Infrastructure Supercycle (2022-Present)
 
 ### Corporate Financials Panel (`corporate_financials`)
 

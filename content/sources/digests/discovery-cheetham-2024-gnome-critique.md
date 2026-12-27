@@ -28,5 +28,5 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `cbrn-lat-alab-0of43-novel-materials-2024` (`undefined`, `undefined`): 
+- `cbrn-lat-alab-0of43-novel-materials-2024` (`cbrn_dual_use_uplift`, `independently_confirmed_novel_syntheses_count`): Empirical reality check on automated physical execution: independent XRD re-analysis of A-Lab (Nature 2023) found 0 of 43 claimed autonomous syntheses were confirmed as genuinely n
 

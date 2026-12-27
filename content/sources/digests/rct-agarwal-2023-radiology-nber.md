@@ -28,5 +28,5 @@
 
 ### Ecological Ground-Truth RCTs & Field Studies (`real_world_rcts`)
 
-- `study-agarwal-2023-radiology-human-ai-rct` (`clinical_medicine`, `undefined`): Human-AI Collaboration in Radiology Experiment (NBER WP 31422)
+- `study-agarwal-2023-radiology-human-ai-rct` (`clinical_medicine`, `2023-07-01`): Human-AI Collaboration in Radiology Experiment (NBER WP 31422)
 

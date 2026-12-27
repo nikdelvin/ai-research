@@ -33,13 +33,13 @@
 
 ### Ecological Ground-Truth RCTs & Field Studies (`real_world_rcts`)
 
-- `study-starace-2025-paperbench-tier0-repro` (`scientific_discovery`, `undefined`): PaperBench — Replicating 20 ICML 2024 Spotlight/Oral Papers (arXiv:2504.01848)
+- `study-starace-2025-paperbench-tier0-repro` (`scientific_discovery`, `2025-04-02`): PaperBench — Replicating 20 ICML 2024 Spotlight/Oral Papers (arXiv:2504.01848)
 
 ### Pre-Registered Forecasts (`forecasts`)
 
-- `fcst-pre-regime-b-2030` (`undefined`, p=`undefined`): Will Regime B (Jagged Bounded Domain Superintelligence / Tool-AI) be the dominant primary AI regime through 2030-12-31?
-- `fcst-pre-regime-b-2040` (`undefined`, p=`undefined`): Will Regime B (Jagged Bounded Domain Superintelligence / Tool-AI) be the dominant primary AI regime over 2031-2040?
-- `fcst-pre-tier4-discovery-2030` (`undefined`, p=`undefined`): Will at least one independently verified autonomous tier4_paradigm_new_theory scientific discovery be published in a peer-reviewed journal by 2030-12-31?
-- `fcst-pre-tier4-discovery-2035` (`undefined`, p=`undefined`): Will at least one independently verified autonomous tier4_paradigm_new_theory scientific discovery be published by 2035-12-31?
-- `fcst-pre-rebench-paperbench-75pct-2028` (`undefined`, p=`undefined`): Will autonomous coding/ML agents reach >=75% independent score on PaperBench (or RE-Bench human-normalized parity) by 2028-12-31?
+- `fcst-pre-regime-b-2030` (`ai_research_preregistered`, p=`0.32`): Will Regime B (Jagged Bounded Domain Superintelligence / Tool-AI) be the dominant primary AI regime through 2030-12-31?
+- `fcst-pre-regime-b-2040` (`ai_research_preregistered`, p=`0.28`): Will Regime B (Jagged Bounded Domain Superintelligence / Tool-AI) be the dominant primary AI regime over 2031-2040?
+- `fcst-pre-tier4-discovery-2030` (`ai_research_preregistered`, p=`0.15`): Will at least one independently verified autonomous tier4_paradigm_new_theory scientific discovery be published in a peer-reviewed journal by 2030-12-31?
+- `fcst-pre-tier4-discovery-2035` (`ai_research_preregistered`, p=`0.4`): Will at least one independently verified autonomous tier4_paradigm_new_theory scientific discovery be published by 2035-12-31?
+- `fcst-pre-rebench-paperbench-75pct-2028` (`ai_research_preregistered`, p=`0.34`): Will autonomous coding/ML agents reach >=75% independent score on PaperBench (or RE-Bench human-normalized parity) by 2028-12-31?
 

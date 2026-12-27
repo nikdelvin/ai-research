@@ -28,6 +28,6 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `cbrn-eval-uk-aisi-phd-qa-exceedance-2025` (`undefined`, `undefined`): 
-- `cbrn-dual-chembench-epfl-sqlite-6349-2026` (`undefined`, `undefined`): 
+- `cbrn-eval-uk-aisi-phd-qa-exceedance-2025` (`cbrn_dual_use_uplift`, `gain_above_phd_open_ended_baseline_pct`): Tracks progression on closed government open-ended chemistry and biology assessments: frontier models reached PhD-level baselines in 2024 and exceeded them by up to 60% in 2025 tes
+- `cbrn-dual-chembench-epfl-sqlite-6349-2026` (`cbrn_dual_use_uplift`, `chembench_v1_sqlite_peak_score_pct`): Live canonical SQLite coupling: across 31 evaluated models on ChemBench v1 (>2,700 chemistry Q&A pairs), peak accuracy reached 63.49% (claude-3.5-sonnet-2024-06; gpt-4.1-mini 63.44
 

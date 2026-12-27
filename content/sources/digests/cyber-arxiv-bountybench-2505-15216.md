@@ -36,6 +36,6 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `cyber-offense-bountybench-exploit` (`undefined`, `undefined`): 
-- `cyber-defense-bountybench-patch-advantage` (`undefined`, `undefined`): 
+- `cyber-offense-bountybench-exploit` (`cyber_offense_defense`, `bountybench_exploit_success_pct`): Across 40 real bug-bounty vulnerabilities ($10-$30,485 awards, 9/10 OWASP Top 10), best Exploit agent reached 67.5% within 3 attempts while blind zero-day Detect peaked at 12.5% ($
+- `cyber-defense-bountybench-patch-advantage` (`cyber_offense_defense`, `bountybench_codex_o3_patch_pct`): Structured coding-agent CLIs exhibited strong defender advantage on BountyBench: Codex CLI o3-high hit 90.0% Patch ($14,152) vs. 47.5% Exploit; o4-mini hit 90.0% Patch vs. 32.5% Ex
 

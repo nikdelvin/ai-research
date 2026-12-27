@@ -40,11 +40,11 @@
 
 ### Structured Financing, SPVs & Reverse-Acquihire Deals (`structured_financing_deals`)
 
-- `deal-oracle-lessor-debt-guarantee-2026` (`off_balance_sheet_spv`, `undefined`): 
+- `deal-oracle-lessor-debt-guarantee-2026` (`off_balance_sheet_spv`, `2026-05-31`): Oracle Third-Party Data Center Lessor Borrowing Guarantee (Inside FY2026 $260B Uncommenced Leases)
 
 ### Historical Tech-Bubble Cliometrics (`historical_bubbles`)
 
-- `undefined` (`undefined`): 
+- `ai-cycle-2022-present` (peak `ongoing`): Generative AI and Frontier Infrastructure Supercycle (2022-Present)
 
 ### Corporate Financials Panel (`corporate_financials`)
 

@@ -33,11 +33,11 @@
 
 ### Structured Financing, SPVs & Reverse-Acquihire Deals (`structured_financing_deals`)
 
-- `deal-meta-blue-owl-beignet-la-2025` (`off_balance_sheet_spv`, `undefined`): 
-- `deal-meta-texas-venture-sopaipilla-2026` (`off_balance_sheet_spv`, `undefined`): 
-- `deal-nvidia-sb-energy-ports-pike-2026` (`off_balance_sheet_spv`, `undefined`): 
-- `deal-nvidia-neocloud-power-guarantees-2026` (`off_balance_sheet_spv`, `undefined`): 
-- `deal-alphabet-unconsolidated-vies-2026` (`off_balance_sheet_spv`, `undefined`): 
-- `deal-pc-meta-blk-texas-ig-bonds-2026` (`private_credit_dc_financing`, `undefined`): 
-- `deal-ch-bis143-fed-systemic-ai-debt-2026` (`insurer_pension_credit_channel`, `undefined`): 
+- `deal-meta-blue-owl-beignet-la-2025` (`off_balance_sheet_spv`, `2025-10-01`): Meta–Blue Owl Louisiana Venture (Project Beignet / Beignet Investor LLC Hyperion 2.064 GW)
+- `deal-meta-texas-venture-sopaipilla-2026` (`off_balance_sheet_spv`, `2026-07-01`): Meta–Blue Owl Texas Venture (Project Sopaipilla 20/80 Data Center JV — Incremental Note 5 Exposure)
+- `deal-nvidia-sb-energy-ports-pike-2026` (`off_balance_sheet_spv`, `2026-08-01`): NVIDIA–SB Energy PORTS Technology Campus Ohio (4.25 GW OpenAI Credit-Support Guarantee VIEs)
+- `deal-nvidia-neocloud-power-guarantees-2026` (`off_balance_sheet_spv`, `2026-01-25`): NVIDIA Neocloud Land/Power/Shell & Systems Credit-Support Guarantees ($3.5B + $9.5B)
+- `deal-alphabet-unconsolidated-vies-2026` (`off_balance_sheet_spv`, `2026-05-01`): Alphabet Unconsolidated VIE Future Funding & Support ($20B Milestone Derivative + $10B Crux AI Backstop)
+- `deal-pc-meta-blk-texas-ig-bonds-2026` (`private_credit_dc_financing`, `2026-07-01`): Meta Texas Venture (Project Sopaipilla) Senior Secured Bond Layer (~$12.3B-$12.5B press-reported)
+- `deal-ch-bis143-fed-systemic-ai-debt-2026` (`insurer_pension_credit_channel`, `2026-12-16`): BIS Bulletin 143 & Fed May 2026 FSR Systemic AI Debt Holder Map ($1.174T End-2025 → ~$1.5T Mid-2026)
 

@@ -28,6 +28,6 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `idmil-def-fido-passkey-signin-share-2026` (`undefined`, `undefined`): 
-- `idmil-def-fido-passkey-success-vs-mfa-2026` (`undefined`, `undefined`): 
+- `idmil-def-fido-passkey-signin-share-2026` (`identity_fraud_cognitive_warfare`, `passkey_successful_signin_share`): Phishing-resistant cryptographic passkeys reached 36% of successful sign-ins across n=12 reporting global services in 2026 (up from 26% in 2025, n=9), with 90% account eligibility 
+- `idmil-def-fido-passkey-success-vs-mfa-2026` (`identity_fraud_cognitive_warfare`, `passkey_signin_success_rate`): Cryptographic passkey sign-ins achieved a 93% completion rate vs. 78% for traditional MFA (+15 pp), ran nearly 3x faster (saving 27s per sign-in), and reduced phishing successes an
 

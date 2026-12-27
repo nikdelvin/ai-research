@@ -28,6 +28,6 @@
 
 ### Pre-Registered Forecasts (`forecasts`)
 
-- `fcst-mc-43087-us-prod-2030` (`undefined`, p=`undefined`): Metaculus #43087 CDF (2030): Probability US labor productivity rises >=+7.73% (+1.5%/yr) relative to 2025?
-- `fcst-mc-43087-us-prod-2035` (`undefined`, p=`undefined`): Metaculus #43087 CDF (2035): Probability US labor productivity rises >=+16.05% (+1.5%/yr) relative to 2025?
+- `fcst-mc-43087-us-prod-2030` (`metaculus_community`, p=`0.8082`): Metaculus #43087 CDF (2030): Probability US labor productivity rises >=+7.73% (+1.5%/yr) relative to 2025?
+- `fcst-mc-43087-us-prod-2035` (`metaculus_community`, p=`0.8154`): Metaculus #43087 CDF (2035): Probability US labor productivity rises >=+16.05% (+1.5%/yr) relative to 2025?
 

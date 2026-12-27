@@ -24,5 +24,5 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `agentic-ipi-cve-2025-32711-echoleak` (`undefined`, `undefined`): 
+- `agentic-ipi-cve-2025-32711-echoleak` (`agentic_prompt_injection`, `cvss_v31_base_score`): Zero-click indirect AI command injection in production M365 Copilot bypassed XPIA classifiers and link redaction to exfiltrate enterprise context over a network without user clicks
 

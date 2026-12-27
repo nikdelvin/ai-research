@@ -36,6 +36,6 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `weight-distill-anthropic-feb2026-disclosure` (`undefined`, `undefined`): 
-- `weight-distill-cisa-aa26-251a-advisory-2026` (`undefined`, `undefined`): 
+- `weight-distill-anthropic-feb2026-disclosure` (`weight_security_proliferation`, `disclosed_distillation_exchanges_total`): Disclosed industrial-scale unauthorized extraction campaigns totaling over 16 million exchanges through ~24,000 fraudulent accounts bypassing ToS and regional restrictions—attribut
+- `weight-distill-cisa-aa26-251a-advisory-2026` (`weight_security_proliferation`, `named_distillation_campaign_entities`): U.S. cybersecurity and intelligence agencies warned that six PRC-based AI firms (DeepSeek, Moonshot AI, Alibaba, MiniMax, StepFun, Z.AI) conducted industrial-scale distillation cam
 

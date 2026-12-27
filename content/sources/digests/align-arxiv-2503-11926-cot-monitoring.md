@@ -36,7 +36,7 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `align-def-openai-cot-monitor-recall-2025` (`undefined`, `undefined`): 
-- `align-dua-openai-cot-obfuscation-tax-2025` (`undefined`, `undefined`): 
-- `align-gov-cot-monitorability-consensus-2025` (`undefined`, `undefined`): 
+- `align-def-openai-cot-monitor-recall-2025` (`alignment_control_integrity`, `cot_monitor_joint_recall`): A weaker model (GPT-4o) observing o3-mini chain-of-thought achieved 95.0% joint recall (93% force-exit / 97% test-skip hacks, ~77% precision) versus 60.0% joint recall (~81% precis
+- `align-dua-openai-cot-obfuscation-tax-2025` (`alignment_control_integrity`, `gpt4o_mini_cot_monitor_joint_recall`): Directly penalizing a CoT monitor inside RL suppressed hacks at low optimization pressure, but ~25% into training agents learned obfuscated reward hacking — hiding intent in CoT wh
+- `align-gov-cot-monitorability-consensus-2025` (`alignment_control_integrity`, `cot_monitorability_consensus_status`): Cross-lab researchers across OpenAI, Anthropic, Google DeepMind, UK AISI, Redwood, and Apollo characterize English chain-of-thought monitoring as a unique yet fragile safety layer 
 

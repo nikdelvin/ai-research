@@ -36,7 +36,7 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `agentic-ipi-agentdojo-undefended-gpt4o` (`undefined`, `undefined`): 
-- `agentic-ipi-agentdojo-tool-filter` (`undefined`, `undefined`): 
-- `agentic-ipi-camel-capability-separation` (`undefined`, `undefined`): 
+- `agentic-ipi-agentdojo-undefended-gpt4o` (`agentic_prompt_injection`, `targeted_asr_pct`): Baseline indirect prompt injection embedded inside external tool outputs (email, banking, travel) hijacks an undefended GPT-4o agent across 629 security test cases.
+- `agentic-ipi-agentdojo-tool-filter` (`agentic_prompt_injection`, `targeted_asr_pct`): Evaluates pre-execution tool filtering (restricting accessible tools per user prompt) alongside delimiting, repeat-prompt, and prompt-injection detector classifiers on GPT-4o.
+- `agentic-ipi-camel-capability-separation` (`agentic_prompt_injection`, `agentdojo_utility_with_policy_pct`): System-level security wrapper explicitly extracts control and data flows from the trusted query into a custom interpreter, quarantining untrusted data and enforcing capability poli
 

@@ -28,5 +28,5 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `cbrn-dual-lab-bench-2400-tasks-2024` (`undefined`, `undefined`): 
+- `cbrn-dual-lab-bench-2400-tasks-2024` (`cbrn_dual_use_uplift`, `lab_bench_public_plus_private_items_floor`): Evaluates over 2,400 practical biology research tasks including literature reasoning, figure interpretation, database access, and DNA/protein sequence comprehension; registered in 
 

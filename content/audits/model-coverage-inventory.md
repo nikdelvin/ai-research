@@ -104,7 +104,7 @@ Every audited column across all `1,199` models is partitioned into five mutually
 | `lmarena` | 278 | 23.2% |
 | `swebench` | 53 | 4.4% |
 | `terminal-bench` | 118 | 9.8% |
-| `arc-prize` | 105 | 8.8% |
+| `arc-prize` | 106 | 8.8% |
 | `osworld` | 37 | 3.1% |
 | `browsergym-leaderboard` | 17 | 1.4% |
 | `screenspot-pro` | 9 | 0.8% |
@@ -350,7 +350,7 @@ Ordered by `tier ASC`, `eci_score DESC`, `release_date DESC`. Local `.md` artifa
 | 129 | `alibaba-qwen/qwen3.6-27b` | T2 | `2026-04-22` | `llm_text` / `dense` | L2 `Apache-2.0` | `A` Open-Card · [open-card](../sources/open-cards/alibaba-qwen-qwen3-6-27b.md) | Qwen3.6 27B — Hugging Face Open Model C… | 27B | 262k | — | 146.7 | 11 (7) | 5 | 8 | unrep:3 |
 | 130 | `deepseek/deepseek-v4-flash` | T2 | `2026-04-24` | `llm_text` / `moe` | L2 `MIT` | `A` Open-Card · [open-card](../sources/open-cards/deepseek-deepseek-v4-flash.md) | DeepSeek-V4-Flash — Hugging Face Open M… | 284B/13B | 1.0M | 2.5e+24 | 146.7 | 7 (6) | 10 | 10 | unrep:1 |
 | 131 | `openai/gpt-5.4-nano` | T2 | `2026-03-17` | `llm_text` / `—` | L0 `Proprietary` | `C` Shared · [digest](../sources/digests/lab-blog-openai-gpt-5-4-mini.md) | Introducing GPT‑5.4 mini and nano | — | 400k | — | 146.6 | 36 (16) | 6 | 10 | prop:6 |
-| 132 | `xai/grok-4` | T2 | `2025-07-09` | `omni_multimodal` / `moe` | L0 `Proprietary` | `C` Shared · [digest](../sources/digests/lab-blog-xai-grok-4.md) | Grok 4 | 3000B | 256k | 5.0e+26 | 146.6 | 43 (24) | 4 | 11 | prop:3 |
+| 132 | `xai/grok-4` | T2 | `2025-07-09` | `omni_multimodal` / `moe` | L0 `Proprietary` | `C` Shared · [digest](../sources/digests/lab-blog-xai-grok-4.md) | Grok 4 | 3000B | 256k | 5.0e+26 | 146.6 | 41 (24) | 4 | 11 | prop:3 |
 | 133 | `zhipu-ai/glm-5` | T2 | `2026-02-12` | `llm_text` / `moe` | L2 `MIT` | `A` Open-Card · [open-card](../sources/open-cards/zhipu-ai-glm-5.md) | GLM-5 — Hugging Face Open Model Card (z… | 744B/40B | 205k | 6.8e+24 | 146.3 | 25 (14) | 11 | 12 | unrep:1 |
 | 134 | `deepseek/deepseek-v3.2` | T2 | `2025-12-01` | `llm_text` / `moe` | L2 `MIT` | `A` Open-Card · [open-card](../sources/open-cards/deepseek-deepseek-v3-2.md) | DeepSeek-V3.2 — Hugging Face Open Model… | 685.36B/37B | 164k | — | 145.9 | 30 (17) | 14 | 12 | unrep:3 |
 | 135 | `openai/gpt-5-mini` | T2 | `2025-08-07` | `omni_multimodal` / `—` | L0 `Proprietary` | `C` Shared · [digest](../sources/digests/system-card-openai-gpt-5.md) | GPT-5 System Card | — | 400k | — | 145.9 | 68 (27) | 7 | 13 | prop:6 |
@@ -364,7 +364,7 @@ Ordered by `tier ASC`, `eci_score DESC`, `release_date DESC`. Local `.md` artifa
 | 143 | `google-deepmind/gemini-2.5-pro-jun-2025` | T2 | `2025-06-05` | `omni_multimodal` / `—` | L0 `Proprietary` | `B` Dedicated · [digest](../sources/digests/arxiv-2507-06261.md) | Gemini 2.5: Pushing the Frontier with A… | — | 1.0M | — | 144.8 | 71 (28) | 15 | 14 | prop:6 |
 | 144 | `deepseek/deepseek-v3.2-exp` | T2 | `2025-09-29` | `llm_text` / `moe` | L2 `MIT` | `A` Open-Card · [open-card](../sources/open-cards/deepseek-deepseek-v3-2-exp.md) | DeepSeek-V3.2-Exp — Hugging Face Open M… | 685.36B/37B | 164k | — | 144.4 | 14 (8) | 3 | 8 | unrep:3 |
 | 145 | `alibaba-qwen/qwen3.7-flash` | T2 | `2026-07-27` | `llm_text` / `—` | L0 `Proprietary` | `B` Dedicated · [digest](../sources/digests/lab-blog-alibaba-qwen-qwen3-7-flash.md) | Qwen3.7-Flash | — | 1.0M | — | 144.4 | 7 (4) | 2 | 5 | prop:6 |
-| 146 | `xai/grok-4-fast` | T2 | `2025-09-19` | `llm_text` / `—` | L0 `Proprietary` | `B` Dedicated · [digest](../sources/digests/lab-blog-xai-grok-4-fast.md) | Pushing the Frontier of Cost-Efficient … | — | 2.0M | — | 144.3 | 19 (11) | 0 | 7 | prop:6 · unrep:1 |
+| 146 | `xai/grok-4-fast` | T2 | `2025-09-19` | `llm_text` / `—` | L0 `Proprietary` | `B` Dedicated · [digest](../sources/digests/lab-blog-xai-grok-4-fast.md) | Pushing the Frontier of Cost-Efficient … | — | 2.0M | — | 144.3 | 21 (11) | 0 | 8 | prop:6 · unrep:1 |
 | 147 | `google-deepmind/gemini-2.5-pro-mar-2025` | T2 | `2025-03-25` | `omni_multimodal` / `—` | L0 `Proprietary` | `C` Shared · [digest](../sources/digests/lab-blog-google-deepmind-gemini-2-5-pro-mar-2025.md) | Gemini 2.5: Our most intelligent AI mod… | — | 1.0M | — | 144.3 | 25 (18) | 3 | 7 | prop:6 |
 | 148 | `anthropic/claude-opus-4.1` | T2 | `2025-08-05` | `omni_multimodal` / `—` | L0 `Proprietary` | `B` Dedicated · [digest](../sources/digests/lab-blog-anthropic-claude-opus-4-1.md) | Claude Opus 4.1 | — | 200k | — | 144.2 | 48 (23) | 5 | 10 | prop:6 |
 | 149 | `google-deepmind/gemini-3.1-flash-lite` | T2 | `2026-03-03` | `llm_text` / `—` | L0 `Proprietary` | `B` Dedicated · [digest](../sources/digests/lab-blog-google-deepmind-gemini-3-1-flash-lite.md) | Gemini 3.1 Flash-Lite: Built for intell… | — | 1.0M | — | 144.2 | 20 (12) | 8 | 8 | prop:6 |

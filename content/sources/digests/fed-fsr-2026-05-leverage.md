@@ -38,9 +38,9 @@
 
 ### Structured Financing, SPVs & Reverse-Acquihire Deals (`structured_financing_deals`)
 
-- `deal-ch-bis143-fed-systemic-ai-debt-2026` (`insurer_pension_credit_channel`, `undefined`): 
+- `deal-ch-bis143-fed-systemic-ai-debt-2026` (`insurer_pension_credit_channel`, `2026-12-16`): BIS Bulletin 143 & Fed May 2026 FSR Systemic AI Debt Holder Map ($1.174T End-2025 → ~$1.5T Mid-2026)
 
 ### Historical Tech-Bubble Cliometrics (`historical_bubbles`)
 
-- `undefined` (`undefined`): 
+- `ai-cycle-2022-present` (peak `ongoing`): Generative AI and Frontier Infrastructure Supercycle (2022-Present)
 

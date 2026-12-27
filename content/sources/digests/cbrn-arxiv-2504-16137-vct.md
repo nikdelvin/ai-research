@@ -36,8 +36,8 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `cbrn-eval-uk-aisi-protocol-feasibility-odds-2025` (`undefined`, `undefined`): 
-- `cbrn-eval-uk-aisi-wetlab-troubleshooting-2025` (`undefined`, `undefined`): 
-- `cbrn-eval-securebio-vct-o3-2025` (`undefined`, `undefined`): 
-- `cbrn-dual-lab-bench-2400-tasks-2024` (`undefined`, `undefined`): 
+- `cbrn-eval-uk-aisi-protocol-feasibility-odds-2025` (`cbrn_dual_use_uplift`, `nonexpert_feasible_protocol_odds_ratio`): Two-year government evaluation cohort reporting that non-experts using frontier models to draft dual-use biology protocols achieved 4.7x higher odds (95% CI: 2.8-7.9) of meeting a 
+- `cbrn-eval-uk-aisi-wetlab-troubleshooting-2025` (`cbrn_dual_use_uplift`, `troubleshooting_gain_vs_expert_pct`): Reports that 2025 frontier models scored up to 90% better than human PhD specialists on written troubleshooting support assessments for laboratory experiments.
+- `cbrn-eval-securebio-vct-o3-2025` (`cbrn_dual_use_uplift`, `vct_multimodal_accuracy_pct`): Publicly described 322-question multimodal benchmark probing tacit and visual laboratory troubleshooting; OpenAI o3 achieved 43.8% accuracy versus 22.1% mean accuracy for PhD speci
+- `cbrn-dual-lab-bench-2400-tasks-2024` (`cbrn_dual_use_uplift`, `lab_bench_public_plus_private_items_floor`): Evaluates over 2,400 practical biology research tasks including literature reasoning, figure interpretation, database access, and DNA/protein sequence comprehension; registered in 
 

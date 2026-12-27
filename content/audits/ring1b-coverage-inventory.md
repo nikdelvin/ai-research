@@ -127,17 +127,17 @@
 | `src-model-card-bytedance-doubao-seed-2-0-pro` | B_dedicated_primary_url | digest_md | abbb7fdf5e55 | `not_applicable` (n/a (non-paper)) | Proprietary | 2026-02-14 |
 | `src-oclc-worldcat-stats-2026` | B_dedicated_primary_url | digest_md | e0dd3e4926c8 | `not_applicable` (n/a (non-paper)) | Proprietary | 2026-11-30 |
 | `src-openalex-field-supply-2026` | B_dedicated_primary_url | digest_md | 0b57b539e794 | `not_applicable` (n/a (non-paper)) | CC0-1.0 | 2026-12-25 |
-| `src-paper-gpt2-radford-2019` | B_dedicated_primary_url | digest_md | 95a22a118fe0 | `unreported` (unindexed non-DOI PDF) | Proprietary | 2019-02-14 |
+| `src-paper-gpt2-radford-2019` | B_dedicated_primary_url | digest_md | d9d852e28945 | `unreported` (unindexed non-DOI PDF) | Proprietary | 2019-02-14 |
 | `src-pew-research-ai-overviews-ctr-2025` | B_dedicated_primary_url | digest_md | 28313d3955d9 | `not_applicable` (n/a (non-paper)) | Proprietary | 2025-07-22 |
 | `src-preprint-biobanks-snapshot-2026` | B_dedicated_primary_url | digest_md | 89e400eb03ad | `not_applicable` (n/a (non-paper)) | CC0-1.0 | 2026-12-25 |
 | `src-project-gutenberg-catalog-2026` | B_dedicated_primary_url | digest_md | 585d9527f0e5 | `not_applicable` (n/a (non-paper)) | CC0-1.0 | 2026-12-25 |
 | `src-scolary-tools-2026` | B_dedicated_primary_url | digest_md | c65ef525d2c9 | `not_applicable` (n/a (non-paper)) | Public-Directory-Metadata | 2026-12-25 |
 | `src-software-heritage-counters-2026` | B_dedicated_primary_url | digest_md | f709b5cc209c | `not_applicable` (n/a (non-paper)) | Open-Archive-Stats | 2026-12-25 |
 | `src-stack-exchange-qa-collapse-2026` | B_dedicated_primary_url | digest_md | 813be623dbd8 | `not_applicable` (n/a (non-paper)) | CC-BY-SA-4.0 | 2026-12-25 |
-| `src-system-card-claude-4-2025` | B_dedicated_primary_url | digest_md | 7f40d9846dd3 | `not_applicable` (n/a (non-paper)) | Proprietary | 2025-05-22 |
-| `src-system-card-gpt-4o-2024` | B_dedicated_primary_url | digest_md | 347ca1d4e6ca | `not_applicable` (n/a (non-paper)) | Proprietary | 2024-08-08 |
-| `src-system-card-openai-o1-2024` | B_dedicated_primary_url | digest_md | 2ab755826ab0 | `not_applicable` (n/a (non-paper)) | Proprietary | 2024-09-12 |
-| `src-system-card-openai-o3-2025` | B_dedicated_primary_url | digest_md | ab10eee2a353 | `not_applicable` (n/a (non-paper)) | Proprietary | 2025-04-16 |
+| `src-system-card-claude-4-2025` | B_dedicated_primary_url | digest_md | 5e3e63370473 | `not_applicable` (n/a (non-paper)) | Proprietary | 2025-05-22 |
+| `src-system-card-gpt-4o-2024` | B_dedicated_primary_url | digest_md | c8798b4e2b6d | `not_applicable` (n/a (non-paper)) | Proprietary | 2024-08-08 |
+| `src-system-card-openai-o1-2024` | B_dedicated_primary_url | digest_md | d6a61d4b1719 | `not_applicable` (n/a (non-paper)) | Proprietary | 2024-09-12 |
+| `src-system-card-openai-o3-2025` | B_dedicated_primary_url | digest_md | 34fe9d64927b | `not_applicable` (n/a (non-paper)) | Proprietary | 2025-04-16 |
 | `src-wave3-anthropic-zdr-efs-privacy-2025-2026` | B_dedicated_primary_url | digest_md | 859b31465d9b | `not_applicable` (n/a (non-paper)) | Proprietary | 2026-06-01 |
 | `src-wave3-cursor-privacy-mode-soc2-2025-2026` | B_dedicated_primary_url | digest_md | a81bc62e1779 | `not_applicable` (n/a (non-paper)) | Proprietary | 2026-04-01 |
 | `src-wave3-google-mariner-gemini-computer-use-2025-2026` | B_dedicated_primary_url | digest_md | 22d64bedab0b | `not_applicable` (n/a (non-paper)) | Proprietary | 2026-05-01 |

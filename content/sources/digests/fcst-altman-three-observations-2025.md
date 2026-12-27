@@ -28,5 +28,5 @@
 
 ### Pre-Registered Forecasts (`forecasts`)
 
-- `fcst-retro-openai-altman-10x-cost-drop-2026` (`undefined`, p=`undefined`): Sam Altman (Three Observations, 2025-02-09): Fixed-intelligence AI API cost falls ~10x over the next 12 months.
+- `fcst-retro-openai-altman-10x-cost-drop-2026` (`frontier_lab`, p=`0.8`): Sam Altman (Three Observations, 2025-02-09): Fixed-intelligence AI API cost falls ~10x over the next 12 months.
 

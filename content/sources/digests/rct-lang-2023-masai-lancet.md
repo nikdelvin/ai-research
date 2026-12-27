@@ -24,5 +24,5 @@
 
 ### Ecological Ground-Truth RCTs & Field Studies (`real_world_rcts`)
 
-- `study-lang-2023-masai-mammography-safety-rct` (`clinical_medicine`, `undefined`): MASAI AI-Supported Mammography Screening Safety RCT (Lancet Oncology, NCT04838756)
+- `study-lang-2023-masai-mammography-safety-rct` (`clinical_medicine`, `2023-08-01`): MASAI AI-Supported Mammography Screening Safety RCT (Lancet Oncology, NCT04838756)
 

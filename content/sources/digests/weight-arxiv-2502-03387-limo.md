@@ -36,5 +36,5 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `weight-distill-s1-limo-1k-traces-2025` (`undefined`, `undefined`): 
+- `weight-distill-s1-limo-1k-traces-2025` (`weight_security_proliferation`, `s1k_curated_reasoning_traces`): Proves extreme trace-efficiency: s1 fine-tunes Qwen2.5-32B on 1,000 curated reasoning traces in 26 minutes across 16 H100 GPUs (exceeding o1-preview by up to 27% on MATH/AIME24; 50
 

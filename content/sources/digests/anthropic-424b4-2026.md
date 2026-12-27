@@ -33,7 +33,7 @@
 
 ### Structured Financing, SPVs & Reverse-Acquihire Deals (`structured_financing_deals`)
 
-- `deal-amzn-anthropic-notes-facility-2026` (`circular_equity_compute_loop`, `undefined`): 
-- `deal-googl-anthropic-equity-cloud-2026` (`circular_equity_compute_loop`, `undefined`): 
-- `deal-liq-anthropic-tender-ipo-secondary-2025-2026` (`secondary_tender_or_insider_liquidity`, `undefined`): 
+- `deal-amzn-anthropic-notes-facility-2026` (`circular_equity_compute_loop`, `2023-09-25`): Amazon–Anthropic Convertible Notes, Preferred Equity, $20B Milestone Facility & >$100B AWS Expansion
+- `deal-googl-anthropic-equity-cloud-2026` (`circular_equity_compute_loop`, `2026-05-01`): Alphabet–Anthropic $121.3B Non-Cancelable Google Cloud Deal, $10B IPO Placement & Google 2026 NPA
+- `deal-liq-anthropic-tender-ipo-secondary-2025-2026` (`secondary_tender_or_insider_liquidity`, `2025-06-01`): Anthropic PBC June 2025 Tender & Nov 2026 Nasdaq IPO Selling-Stockholder Secondary ($1.963B Gross)
 

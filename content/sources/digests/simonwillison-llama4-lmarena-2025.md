@@ -24,7 +24,7 @@
 
 ### Paper VIII Synthesis Findings (`synthesis_findings`)
 
-- `find-frontier-lab-claim-audit-scaffold-cost-inflation-file-drawer-asymmetry-and-holdout-drops-2026` (`P4.25`, `E1_DISCLOSED_EXACT`): Frontier-Lab Claim Audit: Third-Party Scaffold Dominance (86.8%), 498x TTC Cost Spreads, File-Drawer Asymmetry & Universal OOD Holdout Drops
+- `find-frontier-lab-claim-audit-scaffold-cost-inflation-file-drawer-asymmetry-and-holdout-drops-2026` (`P4.25`, `E1_DISCLOSED_EXACT`): Frontier-Lab Claim Audit: Third-Party Scaffold Dominance (86.8%), 477x TTC Cost Spreads, File-Drawer Asymmetry & Universal OOD Holdout Drops
 
 ### Structural Progress Blockers (`blockers`)
 
@@ -36,5 +36,5 @@
 
 ### Frontier-Lab Claim & Anti-Hype Audits (`claim_audits`)
 
-- `claim-meta-llama4-maverick-lmarena-experimental-2025` (`undefined`, `undefined`): 
+- `claim-meta-llama4-maverick-lmarena-experimental-2025` (`meta-ai`, `2025-04-05`): Meta highlighted an experimental chat-tuned variant (Llama-4-Maverick-03-26-Experimental) claiming #2 ranking (1417 Elo) on LMArena without matching the released open-weight checkp
 

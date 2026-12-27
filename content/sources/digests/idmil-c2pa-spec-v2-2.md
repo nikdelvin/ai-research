@@ -32,6 +32,6 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `idmil-def-cwru-crosslayer-c2pa-audit-2026` (`undefined`, `undefined`): 
-- `idmil-lat-c2pa-l2-hardware-gap-2026` (`undefined`, `undefined`): 
+- `idmil-def-cwru-crosslayer-c2pa-audit-2026` (`identity_fraud_cognitive_warfare`, `cross_layer_conflict_classification_acc`): A cross-layer protocol checking C2PA manifests jointly with invisible watermarks achieved 100% classification accuracy across 3,500 test images and 4 conflict states — catching met
+- `idmil-lat-c2pa-l2-hardware-gap-2026` (`identity_fraud_cognitive_warfare`, `c2pa_level2_hardware_attested_count`): Out of 442 cumulative C2PA conformant products (394 generators, 48 validators, 38 root CAs), only 12 (2.71%) are Level-2 hardware-attested generators — leaving 97.29% software-sign
 

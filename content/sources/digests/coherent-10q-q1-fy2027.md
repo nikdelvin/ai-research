@@ -24,5 +24,5 @@
 
 ### Hardware Supply-Chain Chokepoints (`supply_chokepoints`)
 
-- `undefined` (tier `undefined`, HHI/concentration): 
+- `nvidia-broadcom-optical` (`accelerator_interconnect`, top-country share `85%`): AI Accelerator Architecture, CUDA Ecosystem, and 800G/1.6T Optical Interconnects
 

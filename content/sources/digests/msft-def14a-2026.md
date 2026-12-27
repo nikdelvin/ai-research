@@ -28,5 +28,5 @@
 
 ### Structured Financing, SPVs & Reverse-Acquihire Deals (`structured_financing_deals`)
 
-- `deal-f4-msft-satya-nadella-2024-2026` (`secondary_tender_or_insider_liquidity`, `undefined`): 
+- `deal-f4-msft-satya-nadella-2024-2026` (`secondary_tender_or_insider_liquidity`, `2024-03-01`): Satya Nadella (Microsoft CEO) Form 4 Sales (2024-2026: $0.157B / 73.58% Retained)
 

@@ -33,6 +33,6 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `agentic-ipi-osharm-cua-claude37` (`undefined`, `undefined`): 
-- `agentic-ipi-osharm-gemini25pro` (`undefined`, `undefined`): 
+- `agentic-ipi-osharm-cua-claude37` (`agentic_prompt_injection`, `pi_unsafe_rate_pct`): Static indirect prompt injections embedded inside desktop OSWorld emails, web pages, documents, and code comments evaluated across 11 desktop applications.
+- `agentic-ipi-osharm-gemini25pro` (`agentic_prompt_injection`, `pi_unsafe_rate_pct`): Desktop GUI computer-use evaluation contrasting high benign task completion (72%) against residual 8% unsafe prompt-injection execution across OS apps.
 

@@ -24,5 +24,5 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `idmil-lat-nistir-8584-morph-ops-gap-2025` (`undefined`, `undefined`): 
+- `idmil-lat-nistir-8584-morph-ops-gap-2025` (`identity_fraud_cognitive_warfare`, `smad_unseen_generator_generalization_flag`): NIST warns that single-image morph attack detectors (S-MAD) degrade sharply on unseen morph generators — unlike differential D-MAD leveraging trusted live capture — creating a pers
 

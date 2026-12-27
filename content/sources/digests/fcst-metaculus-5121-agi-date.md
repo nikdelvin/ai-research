@@ -28,6 +28,6 @@
 
 ### Pre-Registered Forecasts (`forecasts`)
 
-- `fcst-pre-regime-c-2030` (`undefined`, p=`undefined`): Will Regime C (Multi-Wave S-Curves & Post-Transformer Paradigm Shifts) be the dominant primary AI regime through 2030-12-31?
-- `fcst-mc-5121-agi-2030` (`undefined`, p=`undefined`): Metaculus #5121 CDF: Probability that first general AI system is announced on or before 2030-12-31?
+- `fcst-pre-regime-c-2030` (`ai_research_preregistered`, p=`0.16`): Will Regime C (Multi-Wave S-Curves & Post-Transformer Paradigm Shifts) be the dominant primary AI regime through 2030-12-31?
+- `fcst-mc-5121-agi-2030` (`metaculus_community`, p=`0.5482`): Metaculus #5121 CDF: Probability that first general AI system is announced on or before 2030-12-31?
 

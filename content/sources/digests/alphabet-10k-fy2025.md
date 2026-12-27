@@ -30,7 +30,7 @@
 
 ### Structured Financing, SPVs & Reverse-Acquihire Deals (`structured_financing_deals`)
 
-- `deal-googl-server-life-4to6yr-2023` (`depreciation_life_extension`, `undefined`): 
+- `deal-googl-server-life-4to6yr-2023` (`depreciation_life_extension`, `2023-01-01`): Alphabet Server & Network Equipment Useful Life Schedule (6 Years, Extended Jan 2023)
 
 ### Corporate Financials Panel (`corporate_financials`)
 

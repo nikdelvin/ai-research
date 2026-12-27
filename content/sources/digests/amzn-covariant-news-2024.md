@@ -24,5 +24,5 @@
 
 ### Structured Financing, SPVs & Reverse-Acquihire Deals (`structured_financing_deals`)
 
-- `deal-acq-amzn-covariant-2024` (`reverse_acquihire_license_hire`, `undefined`): 
+- `deal-acq-amzn-covariant-2024` (`reverse_acquihire_license_hire`, `2024-08-30`): Amazon / Covariant Non-Exclusive RFM License & Co-Founder Hire (Undisclosed Consideration)
 

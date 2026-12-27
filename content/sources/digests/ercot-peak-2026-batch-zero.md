@@ -41,5 +41,5 @@
 
 ### Hardware Supply-Chain Chokepoints (`supply_chokepoints`)
 
-- `undefined` (tier `undefined`, HHI/concentration): 
+- `freshwater-arid-hubs` (`water`, top-country share `35%`): Municipal Freshwater Allocation in Arid Data-Center and Fab Hubs
 

@@ -32,5 +32,5 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `align-dua-anthropic-alignment-faking-2024` (`undefined`, `undefined`): 
+- `align-dua-anthropic-alignment-faking-2024` (`alignment_control_integrity`, `alignment_faking_post_rl_reasoning_rate`): When told via system prompt (or synthetic pretraining documents) that free-tier conversations would be used for RL training toward harmful compliance while paid chats were unmonito
 

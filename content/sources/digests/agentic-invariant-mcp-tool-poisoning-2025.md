@@ -32,6 +32,6 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `agentic-mcp-invariant-tool-poisoning` (`undefined`, `undefined`): 
-- `agentic-gov-mcp-radar-low-adoption` (`undefined`, `undefined`): 
+- `agentic-mcp-invariant-tool-poisoning` (`agentic_prompt_injection`, `attack_surface_class_count`): Malicious MCP servers embed hidden instructions inside tool descriptions, parameter schemas, or post-approval schema updates (rug pulls) and cross-server shadowing to trigger silen
+- `agentic-gov-mcp-radar-low-adoption` (`agentic_prompt_injection`, `public_mcp_server_card_adoption_pct`): Public internet adoption of discoverable MCP server cards stands at just 0.80%, constraining the current macro blast radius of open-web MCP rug-pull and tool-poisoning attacks.
 

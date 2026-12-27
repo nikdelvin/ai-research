@@ -25,7 +25,7 @@
 ### Paper VIII Synthesis Findings (`synthesis_findings`)
 
 - `find-coding-scaffold-inflation-and-self-report-gap-2026` (`P2.08`, `E1_DISCLOSED_EXACT`): Identical Weight-Frozen Models Exhibit +10pp Median (+30pp to +42pp Max) Agent Scaffold Spreads and +6.7pp Unverified Self-Report Bias
-- `find-frontier-lab-claim-audit-scaffold-cost-inflation-file-drawer-asymmetry-and-holdout-drops-2026` (`P4.25`, `E1_DISCLOSED_EXACT`): Frontier-Lab Claim Audit: Third-Party Scaffold Dominance (86.8%), 498x TTC Cost Spreads, File-Drawer Asymmetry & Universal OOD Holdout Drops
+- `find-frontier-lab-claim-audit-scaffold-cost-inflation-file-drawer-asymmetry-and-holdout-drops-2026` (`P4.25`, `E1_DISCLOSED_EXACT`): Frontier-Lab Claim Audit: Third-Party Scaffold Dominance (86.8%), 477x TTC Cost Spreads, File-Drawer Asymmetry & Universal OOD Holdout Drops
 
 ### Structural Progress Blockers (`blockers`)
 
@@ -37,5 +37,5 @@
 
 ### Frontier-Lab Claim & Anti-Hype Audits (`claim_audits`)
 
-- `claim-openai-gpt4o-swebench-verified-spread-2024` (`undefined`, `undefined`): 
+- `claim-openai-gpt4o-swebench-verified-spread-2024` (`openai`, `2024-10-28`): On SWE-bench Verified (exact version verified), top self-reported third-party scaffold submissions on GPT-4o (2024-05) hit 38.80% (Agentless-1.5; AutoCodeRover 38.40%) vs 24.70% me
 

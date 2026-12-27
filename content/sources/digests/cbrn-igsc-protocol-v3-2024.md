@@ -36,7 +36,7 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `cbrn-dual-igsc-80pct-coverage-tail-2024` (`undefined`, `undefined`): 
+- `cbrn-dual-igsc-80pct-coverage-tail-2024` (`cbrn_dual_use_uplift`, `igsc_global_synthesis_capacity_share_pct`): Voluntary IGSC member companies cover approximately 80% of global commercial gene-synthesis capacity under Harmonized Screening Protocol v3.0, leaving roughly 20% of commercial ord
 
 ### Policy, Antitrust & Infrastructure Milestones (`policy_social_events`)
 

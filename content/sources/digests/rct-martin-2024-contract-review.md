@@ -24,5 +24,5 @@
 
 ### Ecological Ground-Truth RCTs & Field Studies (`real_world_rcts`)
 
-- `study-martin-2024-llm-contract-review-bench` (`legal_governance`, `undefined`): Better Call GPT — Contract Issue Detection vs. Junior Lawyers & LPOs (arXiv:2401.16212)
+- `study-martin-2024-llm-contract-review-bench` (`legal_governance`, `2024-01-24`): Better Call GPT — Contract Issue Detection vs. Junior Lawyers & LPOs (arXiv:2401.16212)
 

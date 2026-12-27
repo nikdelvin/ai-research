@@ -32,9 +32,9 @@
 
 ### Structured Financing, SPVs & Reverse-Acquihire Deals (`structured_financing_deals`)
 
-- `deal-ch-apollo-athene-insurer-2026` (`insurer_pension_credit_channel`, `undefined`): 
-- `deal-ch-blue-owl-kam-ipi-obdc-2026` (`insurer_pension_credit_channel`, `undefined`): 
-- `deal-ch-blackstone-bcred-qts-ins-2026` (`insurer_pension_credit_channel`, `undefined`): 
-- `deal-ch-kkr-global-atlantic-insurer-2026` (`insurer_pension_credit_channel`, `undefined`): 
-- `deal-ch-bis143-fed-systemic-ai-debt-2026` (`insurer_pension_credit_channel`, `undefined`): 
+- `deal-ch-apollo-athene-insurer-2026` (`insurer_pension_credit_channel`, `2026-09-30`): Apollo Global Management / Athene Insurance & Bermuda Reinsurance Credit Channel (Q3 2026)
+- `deal-ch-blue-owl-kam-ipi-obdc-2026` (`insurer_pension_credit_channel`, `2026-09-30`): Blue Owl Capital Permanent Capital, Kuvare (KAM), IPI & OBDC BDC Channel (Q3 2026)
+- `deal-ch-blackstone-bcred-qts-ins-2026` (`insurer_pension_credit_channel`, `2026-09-30`): Blackstone Credit & Insurance, BCRED/BXSL & QTS/BXDC Digital Infra Channel (Q3 2026)
+- `deal-ch-kkr-global-atlantic-insurer-2026` (`insurer_pension_credit_channel`, `2026-09-30`): KKR & Co. / Global Atlantic Life Insurer & FHLB Credit Channel (Q3 2026)
+- `deal-ch-bis143-fed-systemic-ai-debt-2026` (`insurer_pension_credit_channel`, `2026-12-16`): BIS Bulletin 143 & Fed May 2026 FSR Systemic AI Debt Holder Map ($1.174T End-2025 → ~$1.5T Mid-2026)
 

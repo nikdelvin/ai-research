@@ -32,5 +32,5 @@
 
 ### Structured Financing, SPVs & Reverse-Acquihire Deals (`structured_financing_deals`)
 
-- `deal-f4-meta-mark-zuckerberg-2024-2026` (`secondary_tender_or_insider_liquidity`, `undefined`): 
+- `deal-f4-meta-mark-zuckerberg-2024-2026` (`secondary_tender_or_insider_liquidity`, `2024-01-02`): Mark Zuckerberg (Meta CEO) Form 4 Rule 10b5-1 Sales (2024-2026: $3.416B / 98.18% Retained)
 

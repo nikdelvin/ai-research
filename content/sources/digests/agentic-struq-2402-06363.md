@@ -32,5 +32,5 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `agentic-ipi-struq-structured-queries` (`undefined`, `undefined`): 
+- `agentic-ipi-struq-structured-queries` (`agentic_prompt_injection`, `manual_pi_asr_ceiling_pct`): Separates privileged prompts from untrusted data into two distinct token channels paired with adversarial fine-tuning so models obey only the prompt channel.
 

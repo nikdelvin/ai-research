@@ -28,5 +28,5 @@
 
 ### Hardware Supply-Chain Chokepoints (`supply_chokepoints`)
 
-- `undefined` (tier `undefined`, HHI/concentration): 
+- `liquid-cooling-power-gear` (`power_cooling_equipment`, top-country share `60%`): Direct-to-Chip Liquid Cooling CDUs, UPS, and High-Density Power Distribution
 

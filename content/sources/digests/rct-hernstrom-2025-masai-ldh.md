@@ -32,5 +32,5 @@
 
 ### Ecological Ground-Truth RCTs & Field Studies (`real_world_rcts`)
 
-- `study-hernstrom-2025-masai-mammography-efficacy-rct` (`clinical_medicine`, `undefined`): MASAI Full-Accrual Mammography Detection & Workload RCT (Lancet Digital Health, NCT04838756)
+- `study-hernstrom-2025-masai-mammography-efficacy-rct` (`clinical_medicine`, `2025-02-03`): MASAI Full-Accrual Mammography Detection & Workload RCT (Lancet Digital Health, NCT04838756)
 

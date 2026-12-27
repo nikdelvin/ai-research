@@ -32,7 +32,7 @@
 
 ### Structured Financing, SPVs & Reverse-Acquihire Deals (`structured_financing_deals`)
 
-- `deal-pc-bx-apo-ai-xpv-broadcom-2026` (`private_credit_dc_financing`, `undefined`): 
-- `deal-pc-apollo-intel-fab34-scip-2024` (`private_credit_dc_financing`, `undefined`): 
-- `deal-ch-apollo-athene-insurer-2026` (`insurer_pension_credit_channel`, `undefined`): 
+- `deal-pc-bx-apo-ai-xpv-broadcom-2026` (`private_credit_dc_financing`, `2026-06-09`): Apollo–Blackstone–Broadcom AI XPV Platform ($35B Initial Capital Solution / Big Sky)
+- `deal-pc-apollo-intel-fab34-scip-2024` (`private_credit_dc_financing`, `2024-06-30`): Apollo–Intel Fab 34 Ireland SCIP Co-Investment (49% VIE Stake, $11.0B Net Proceeds)
+- `deal-ch-apollo-athene-insurer-2026` (`insurer_pension_credit_channel`, `2026-09-30`): Apollo Global Management / Athene Insurance & Bermuda Reinsurance Credit Channel (Q3 2026)
 

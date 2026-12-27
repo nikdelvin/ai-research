@@ -38,7 +38,7 @@
 
 ### Pre-Registered Forecasts (`forecasts`)
 
-- `fcst-pre-junior-sw-dev-cliff-2029` (`undefined`, p=`undefined`): Will BLS CPS 11b ages 20-24 share of software_developers fall <4.5% OR NY Fed recent-grad unemployment breach >=7.5% by 2029-12-31?
+- `fcst-pre-junior-sw-dev-cliff-2029` (`ai_research_preregistered`, p=`0.34`): Will BLS CPS 11b ages 20-24 share of software_developers fall <4.5% OR NY Fed recent-grad unemployment breach >=7.5% by 2029-12-31?
 
 ### Canonical Quantitative Series (`macro_labor_series`)
 

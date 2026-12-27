@@ -32,5 +32,5 @@
 
 ### Defensive AI Security Audits (`security_audits`)
 
-- `agentic-ipi-secalign-preference-opt` (`undefined`, `undefined`): 
+- `agentic-ipi-secalign-preference-opt` (`agentic_prompt_injection`, `strongest_tested_pi_asr_pct`): Applies preference optimization over paired secure-vs-insecure completions on prompt-injected inputs to teach instruction-tuned LLMs to favor legitimate instructions.
 
