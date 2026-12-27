@@ -3699,5 +3699,126 @@
       "ROADMAP.md"
     ],
     "user_override_applied": false
+  },
+  {
+    "step_id": "P4.32",
+    "phase": 4,
+    "recorded_at": "2026-12-27T03:38:00.000Z",
+    "question_id": "P4.32-Q1",
+    "topic": "Additive ForecastEntrySchema extension, manifest FKs/FTS5 & View #48 v_forecast_scorecard",
+    "question": "How should we extend ForecastEntrySchema, manifest FKs/FTS5, and SQL views for forecasts.jsonl without adding a 56th table or touching any of the 9 locked Ring 1B/policy views?",
+    "options": [
+      "(Recommended) Keep DATASET_MANIFEST.length === 55 and all 12 existing ForecastEntrySchema fields intact; extend ForecastEntrySchema additively with 13 nullable/defaulted fields + ForecastDomainSchema/ForecastHorizonBucketSchema/ForecastEntryInput; register FKs (regimes, blockers, sources, orgs) and searchFields in manifest.ts; append SQLite View #48 v_forecast_scorecard (48->49 JSON exports; 9 locked views untouched).",
+      "Leave ForecastEntrySchema minimal with fks: [] and no SQLite view.",
+      "Add a 56th table for external Metaculus/lab/economist baselines instead of reusing ForecastEntrySchema.forecaster_type."
+    ],
+    "recommended_option": "(Recommended) Keep DATASET_MANIFEST.length === 55 and all 12 existing ForecastEntrySchema fields intact; extend ForecastEntrySchema additively with 13 nullable/defaulted fields + ForecastDomainSchema/ForecastHorizonBucketSchema/ForecastEntryInput; register FKs (regimes, blockers, sources, orgs) and searchFields in manifest.ts; append SQLite View #48 v_forecast_scorecard (48->49 JSON exports; 9 locked views untouched).",
+    "chosen_option": "(Recommended) Keep DATASET_MANIFEST.length === 55 and all 12 existing ForecastEntrySchema fields intact; extend ForecastEntrySchema additively with 13 nullable/defaulted fields + ForecastDomainSchema/ForecastHorizonBucketSchema/ForecastEntryInput; register FKs (regimes, blockers, sources, orgs) and searchFields in manifest.ts; append SQLite View #48 v_forecast_scorecard (48->49 JSON exports; 9 locked views untouched).",
+    "rationale": "Preserves the 55-table manifest and 9 locked views while enabling relational integrity across regimes/blockers/sources/orgs, FTS5 search, paired cluster divergence across all 4 forecaster_type values, and live SQLite Lens 7/10 scorecard backing.",
+    "reversibility": "moderate",
+    "affected_files": [
+      "packages/schema/src/audits.ts",
+      "packages/schema/src/manifest.ts",
+      "packages/cli/src/db-builder.ts"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P4.32",
+    "phase": 4,
+    "recorded_at": "2026-12-27T03:38:00.000Z",
+    "question_id": "P4.32-Q2",
+    "topic": "Multi-decade forecast architecture, Regime A-E simplex, retrospective lab calibration & verbatim baselines",
+    "question": "What exact forecast portfolio, probability-simplex discipline, retrospective lab Brier calibration, and external comparative baselines should populate data/audits/forecasts.jsonl with zero fabricated numbers?",
+    "options": [
+      "(Recommended) Populate 44-56 append-only Git-SHA-anchored rows (strictly academic non-investment-advice): ~28-34 ai_research_preregistered unresolved forward forecasts across 6 domains (incl. 10 macro_regime rows summing to 1.000 +/- 0.001 at 2030-12-31 and 2040-12-31) + ~14-22 verbatim-verified external baselines across metaculus_community, frontier_lab (incl. retrospective Brier-scored resolved timelines from P4.25), and economist_consensus.",
+      "Register unnormalized non-exclusive regime probabilities that do not sum to 1.0 or omit retrospective Brier calibration.",
+      "Estimate Metaculus or economist consensus probabilities from memory without live Tick 2 caching."
+    ],
+    "recommended_option": "(Recommended) Populate 44-56 append-only Git-SHA-anchored rows (strictly academic non-investment-advice): ~28-34 ai_research_preregistered unresolved forward forecasts across 6 domains (incl. 10 macro_regime rows summing to 1.000 +/- 0.001 at 2030-12-31 and 2040-12-31) + ~14-22 verbatim-verified external baselines across metaculus_community, frontier_lab (incl. retrospective Brier-scored resolved timelines from P4.25), and economist_consensus.",
+    "chosen_option": "(Recommended) Populate 44-56 append-only Git-SHA-anchored rows (strictly academic non-investment-advice): ~28-34 ai_research_preregistered unresolved forward forecasts across 6 domains (incl. 10 macro_regime rows summing to 1.000 +/- 0.001 at 2030-12-31 and 2040-12-31) + ~14-22 verbatim-verified external baselines across metaculus_community, frontier_lab (incl. retrospective Brier-scored resolved timelines from P4.25), and economist_consensus.",
+    "rationale": "Guarantees mathematical coherence across mutually exclusive macro-regimes, anchors every forward probability to live Phases 2-4 SQLite data, provides real Brier/log-loss calibration on resolved lab timelines, and prevents fabricated baseline numbers.",
+    "reversibility": "easy",
+    "affected_files": [
+      "data/audits/forecasts.jsonl",
+      "data/observations/sources.jsonl",
+      "data/audits/prisma-logs.jsonl"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P4.32",
+    "phase": 4,
+    "recorded_at": "2026-12-27T03:38:00.000Z",
+    "question_id": "P4.32-Q3",
+    "topic": "Zero-dep CLI engine bun run score-forecasts [--json] fulfilling SPEC.md §12 Phase 4 Gate",
+    "question": "Should we implement bun run score-forecasts now as a zero-dep TypeScript CLI engine or defer it to Phase 7 Python uv?",
+    "options": [
+      "(Recommended) Build zero-dep packages/cli/src/forecast-scorer.ts (bun run score-forecasts [--json] + forecast-scorer.test.ts) with computeBrierScore, computeLogLoss (eps=1e-6), computeBrierSkillScore, computeMurphyDecomposition (REL-RES+UNC), computeRegimeSimplexCheck, computeBaselineDivergence (zero cross-domain pooling), live SQLite coupling, and assertFiniteJson.",
+      "Defer bun run score-forecasts to Phase 7 Python uv, leaving SPEC.md §12 / Phase 4 Gate unfulfilled.",
+      "Compute an unweighted pooled probability average across unrelated 2027 and 2040 forecast questions."
+    ],
+    "recommended_option": "(Recommended) Build zero-dep packages/cli/src/forecast-scorer.ts (bun run score-forecasts [--json] + forecast-scorer.test.ts) with computeBrierScore, computeLogLoss (eps=1e-6), computeBrierSkillScore, computeMurphyDecomposition (REL-RES+UNC), computeRegimeSimplexCheck, computeBaselineDivergence (zero cross-domain pooling), live SQLite coupling, and assertFiniteJson.",
+    "chosen_option": "(Recommended) Build zero-dep packages/cli/src/forecast-scorer.ts (bun run score-forecasts [--json] + forecast-scorer.test.ts) with computeBrierScore, computeLogLoss (eps=1e-6), computeBrierSkillScore, computeMurphyDecomposition (REL-RES+UNC), computeRegimeSimplexCheck, computeBaselineDivergence (zero cross-domain pooling), live SQLite coupling, and assertFiniteJson.",
+    "rationale": "Fulfills SPEC.md §12 (lines 1034, 1056) and matches the established zero-dep analytical CLI convention of macro-audit, audit-claims, and analyze:rcts..analyze:identity-military while leaving Phase 7 PyMC calibration plots cleanly decoupled.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/cli/src/forecast-scorer.ts",
+      "packages/cli/test/forecast-scorer.test.ts",
+      "packages/cli/src/index.ts",
+      "package.json"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P4.32",
+    "phase": 4,
+    "recorded_at": "2026-12-27T03:38:00.000Z",
+    "question_id": "P4.32-Q4",
+    "topic": "Validator Pass 4af mechanical scoring/simplex/non-advice guards & 2 test lock updates",
+    "question": "What mechanical invariants should Validator Pass 4af enforce on forecasts.jsonl, and how should pipeline.test.ts:131 and automation-demand.test.ts:105 transition?",
+    "options": [
+      "(Recommended) Add Validator Pass 4af (7 invariants: valid Git SHA/DOI anchor, exact Brier/log-loss parity, uncertainty band monotonicity, required provenance/rationale fields, anti-hindsight temporal guard, macro-regime A-E simplex check, and non-investment-advice prose hygiene) + negative tests; transition pipeline.test.ts:131 (48->49 + v_forecast_scorecard.json checks) and automation-demand.test.ts:105 (forecastsCount>=36, preserving subjectiveBrierProbabilitiesAssigned===false).",
+      "Leave forecasts.jsonl unvalidated beyond Zod types.",
+      "Delete the forecastsCount assertion from automation-demand.test.ts."
+    ],
+    "recommended_option": "(Recommended) Add Validator Pass 4af (7 invariants: valid Git SHA/DOI anchor, exact Brier/log-loss parity, uncertainty band monotonicity, required provenance/rationale fields, anti-hindsight temporal guard, macro-regime A-E simplex check, and non-investment-advice prose hygiene) + negative tests; transition pipeline.test.ts:131 (48->49 + v_forecast_scorecard.json checks) and automation-demand.test.ts:105 (forecastsCount>=36, preserving subjectiveBrierProbabilitiesAssigned===false).",
+    "chosen_option": "(Recommended) Add Validator Pass 4af (7 invariants: valid Git SHA/DOI anchor, exact Brier/log-loss parity, uncertainty band monotonicity, required provenance/rationale fields, anti-hindsight temporal guard, macro-regime A-E simplex check, and non-investment-advice prose hygiene) + negative tests; transition pipeline.test.ts:131 (48->49 + v_forecast_scorecard.json checks) and automation-demand.test.ts:105 (forecastsCount>=36, preserving subjectiveBrierProbabilitiesAssigned===false).",
+    "rationale": "Mechanically blocks miscalculated proper scores, hindsight self-preregistration, unnormalized regime probabilities, placeholder anchors, and non-academic trading language at CI time while keeping existing regression checks strong.",
+    "reversibility": "moderate",
+    "affected_files": [
+      "packages/cli/src/validator.ts",
+      "packages/cli/test/pipeline.test.ts",
+      "packages/cli/test/automation-demand.test.ts"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P4.32",
+    "phase": 4,
+    "recorded_at": "2026-12-27T03:38:00.000Z",
+    "question_id": "P4.32-Q5",
+    "topic": "src-fcst-* prefix isolation, minimal orgs.yaml additions, 8-section monograph & Paper VIII Finding #67",
+    "question": "How should P4.32 isolate new forecast-baseline sources from Phase 3 offline replay, author the monograph, and close out Phase 4 (32/32) with Finding #67?",
+    "options": [
+      "(Recommended) Reuse verified canonical source_ids + live-cache ~12-22 new src-fcst-* metadata_only sources (honest null SHA on WAF-403, disjoint from ring1b-cards.ts prefixRe) + PRISMA (82->83); append only cited missing orgs to orgs.yaml (252+); author 8-section content/audits/preregistered-forecasts-v1.md; keep regimes/blockers/mechanisms/security/claims/rcts/policy/sociology untouched; append Finding #67 (policy_or_macro_verdict, E5_STRUCTURAL_ESTIMATE, 66->67); update ATTRIBUTION.md/AGENTS.md and mark P4.32 [x] in ROADMAP.md.",
+      "Reuse Ring 1B source prefixes or duplicate existing P4.21/P4.25 source_ids.",
+      "Modify regimes.yaml or historical-bubbles.yaml schemas unnecessarily inside P4.32."
+    ],
+    "recommended_option": "(Recommended) Reuse verified canonical source_ids + live-cache ~12-22 new src-fcst-* metadata_only sources (honest null SHA on WAF-403, disjoint from ring1b-cards.ts prefixRe) + PRISMA (82->83); append only cited missing orgs to orgs.yaml (252+); author 8-section content/audits/preregistered-forecasts-v1.md; keep regimes/blockers/mechanisms/security/claims/rcts/policy/sociology untouched; append Finding #67 (policy_or_macro_verdict, E5_STRUCTURAL_ESTIMATE, 66->67); update ATTRIBUTION.md/AGENTS.md and mark P4.32 [x] in ROADMAP.md.",
+    "chosen_option": "(Recommended) Reuse verified canonical source_ids + live-cache ~12-22 new src-fcst-* metadata_only sources (honest null SHA on WAF-403, disjoint from ring1b-cards.ts prefixRe) + PRISMA (82->83); append only cited missing orgs to orgs.yaml (252+); author 8-section content/audits/preregistered-forecasts-v1.md; keep regimes/blockers/mechanisms/security/claims/rcts/policy/sociology untouched; append Finding #67 (policy_or_macro_verdict, E5_STRUCTURAL_ESTIMATE, 66->67); update ATTRIBUTION.md/AGENTS.md and mark P4.32 [x] in ROADMAP.md.",
+    "rationale": "Preserves 0-diff ring1b-cards offline replay and 0/1,306 Ring 1B gaps, prevents source duplication, records Finding #67 using a valid SynthesisFindingSchema finding_kind enum, and cleanly completes all 32/32 Phase 4 steps ahead of Checkpoint 1.",
+    "reversibility": "easy",
+    "affected_files": [
+      "data/registries/orgs.yaml",
+      "data/observations/sources.jsonl",
+      "data/audits/prisma-logs.jsonl",
+      "content/audits/preregistered-forecasts-v1.md",
+      "data/synthesis/findings.jsonl",
+      "ATTRIBUTION.md",
+      "AGENTS.md",
+      "ROADMAP.md"
+    ],
+    "user_override_applied": false
   }
 ]
