@@ -362,5 +362,128 @@
       "ROADMAP.md"
     ],
     "user_override_applied": false
+  },
+  {
+    "step_id": "P5.04",
+    "phase": 5,
+    "recorded_at": "2026-12-27",
+    "question_id": "P5.04-Q1",
+    "topic": "Additive wage metric extensions and IFR density single source of truth",
+    "question": "How should P5.04 store comparative manufacturing, warehousing, and economy-wide average wages, youth unemployment, and IFR robot density without mislabeling metrics, duplicating density rows, or breaking the 55-table manifest?",
+    "options": [
+      "(Recommended) Keep DATASET_MANIFEST.length === 55 intact; extend MacroEconomicSeriesSchema.metric_name additively with manufacturing_wage, warehousing_wage, and economy_average_wage; store youth (15-24) unemployment inside unemployment_rate_u3_pct via explicit region_or_segment; keep data/robotics/deployments.jsonl as the single canonical source of truth for IFR robot density (no duplication in macro_labor_series) and join inside SQLite View #52 v_comparative_labor_and_robot_density.",
+      "Store manufacturing, warehousing, and economy-wide average wages inside white_collar_wage_index and distinguish them only via region_or_segment strings.",
+      "Duplicate IFR robot density rows into both macro_labor_series and robotics_deployments, creating two conflicting sources of truth for China's NBS census break."
+    ],
+    "recommended_option": "(Recommended) Keep DATASET_MANIFEST.length === 55 intact; extend MacroEconomicSeriesSchema.metric_name additively with manufacturing_wage, warehousing_wage, and economy_average_wage; store youth (15-24) unemployment inside unemployment_rate_u3_pct via explicit region_or_segment; keep data/robotics/deployments.jsonl as the single canonical source of truth for IFR robot density (no duplication in macro_labor_series) and join inside SQLite View #52 v_comparative_labor_and_robot_density.",
+    "chosen_option": "(Recommended) Keep DATASET_MANIFEST.length === 55 intact; extend MacroEconomicSeriesSchema.metric_name additively with manufacturing_wage, warehousing_wage, and economy_average_wage; store youth (15-24) unemployment inside unemployment_rate_u3_pct via explicit region_or_segment; keep data/robotics/deployments.jsonl as the single canonical source of truth for IFR robot density (no duplication in macro_labor_series) and join inside SQLite View #52 v_comparative_labor_and_robot_density.",
+    "rationale": "Dedicated wage enum values prevent semantic pollution of P4.20 white_collar_wage_index queries, while keeping robotics_deployments as the single source of truth eliminates dual-table drift and preserves one canonical methodology_break_flag for China's NBS 5th Economic Census revision.",
+    "reversibility": "moderate",
+    "affected_files": [
+      "packages/schema/src/macro.ts",
+      "packages/schema/test/schema.test.ts",
+      "data/robotics/deployments.jsonl",
+      "packages/cli/src/db-builder.ts"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P5.04",
+    "phase": 5,
+    "recorded_at": "2026-12-27",
+    "question_id": "P5.04-Q2",
+    "topic": "Phase 4 to Phase 5 cross-table boundary isolation on macro_labor_series",
+    "question": "How should P5.04 add Ring 2B labor series and historical IFR density rows without expanding Phase 4's certified 652-source / 7,856-cell inventory or breaking fred-bls and robotics-deployments offline replays?",
+    "options": [
+      "(Recommended) Export PHASE4_MACRO_LABOR_PROVIDERS ('fred-bls', 'iea-eia-energy', 'lbnl-queued-up') in phase4-cards.ts and filter macro_labor_series inside both computePhase4SourceIds() and indexAllTableRefs(); emit P5.04 rows strictly under ilostat, eurostat-labor, and labor-unemployment-comparative with fresh src-labor-* source_ids and strictly disjoint robotics_deployments keys (preserving p4.size === 652, 0/7,856 unfilled_gap, and 0-diff Phase 4 replays).",
+      "Modify fred-bls.ts to emit US warehousing and comparative OECD/FRED series under provider_id 'fred-bls', expanding Phase 4's certified 652-source and 7,856-cell inventory.",
+      "Allow new src-labor-* sources to enter computePhase4SourceIds() and rewrite phase4-cards.test.ts and phase4-inventory.test.ts baselines during Phase 5."
+    ],
+    "recommended_option": "(Recommended) Export PHASE4_MACRO_LABOR_PROVIDERS ('fred-bls', 'iea-eia-energy', 'lbnl-queued-up') in phase4-cards.ts and filter macro_labor_series inside both computePhase4SourceIds() and indexAllTableRefs(); emit P5.04 rows strictly under ilostat, eurostat-labor, and labor-unemployment-comparative with fresh src-labor-* source_ids and strictly disjoint robotics_deployments keys (preserving p4.size === 652, 0/7,856 unfilled_gap, and 0-diff Phase 4 replays).",
+    "chosen_option": "(Recommended) Export PHASE4_MACRO_LABOR_PROVIDERS ('fred-bls', 'iea-eia-energy', 'lbnl-queued-up') in phase4-cards.ts and filter macro_labor_series inside both computePhase4SourceIds() and indexAllTableRefs(); emit P5.04 rows strictly under ilostat, eurostat-labor, and labor-unemployment-comparative with fresh src-labor-* source_ids and strictly disjoint robotics_deployments keys (preserving p4.size === 652, 0/7,856 unfilled_gap, and 0-diff Phase 4 replays).",
+    "rationale": "Scoping phase4-cards.ts by PHASE4_MACRO_LABOR_PROVIDERS mirrors P5.03's RING2B_SPOF_NODE_IDS and PHASE4_FRONTIER_CLAIM_ORGS boundary design, keeping Phase 3/4 views, fred-bls replay, robotics-deployments replay, and zero-gap inventories byte-exact while keeping P5.04 cleanly discoverable for Phase 5 Wave 2.",
+    "reversibility": "moderate",
+    "affected_files": [
+      "packages/pipeline/src/adapters/phase4-cards.ts",
+      "data/registries/providers.yaml",
+      "packages/pipeline/src/adapters/labor-unemployment.ts",
+      "data/macro/macro-labor-series.jsonl",
+      "data/robotics/deployments.jsonl"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P5.04",
+    "phase": 5,
+    "recorded_at": "2026-12-27",
+    "question_id": "P5.04-Q3",
+    "topic": "Live-verified 5-stream zero-auth Adapter #46 and upstream quirk routing",
+    "question": "How should P5.04 fetch reproducible SHA-verified multi-region labor and historical IFR robot-density series while routing around FRED 404s, deprecated ILOSTAT IDs, China NBS 403/TLS failures, and ifr.org soft-200 traps?",
+    "options": [
+      "(Recommended) Build zero-auth Adapter #46 (labor-unemployment.ts) caching live HTTP-200 artifacts across 5 streams: (1) FRED CSVs + Fed H.10 FX + 1 batched BLS API v1 POST; (2) Eurostat REST JSON-stat 2.0 (EU27_2020->EU, DE); (3) OECD SDMX CSV (DF_IALFS_UNE_M, DF_IALFS_EMP_WAP_Q, AV_AN_WAGE 7-dim); (4) ILOSTAT RPlumber (EAR_EMTA_*, LUU_2LU2/XLU3/XLU4, EMP_DWAP/2WAP/TEMP/2EMP, <=2026) + World Bank API v2; (5) 5 verified IFR historical density press releases (h1 check) + reused EU 2023/2025 source IDs; zero WAF/TLS bypass on China NBS.",
+      "Query China NBS directly by disabling TLS verification or attempting to scrape around data.stats.gov.cn HTTP 403.",
+      "Rely solely on World Bank annual series, omitting monthly/quarterly Eurostat slack, US NAICS 493 warehousing wages, OECD annual wages, and IFR 2015-2022 historical robot density."
+    ],
+    "recommended_option": "(Recommended) Build zero-auth Adapter #46 (labor-unemployment.ts) caching live HTTP-200 artifacts across 5 streams: (1) FRED CSVs + Fed H.10 FX + 1 batched BLS API v1 POST; (2) Eurostat REST JSON-stat 2.0 (EU27_2020->EU, DE); (3) OECD SDMX CSV (DF_IALFS_UNE_M, DF_IALFS_EMP_WAP_Q, AV_AN_WAGE 7-dim); (4) ILOSTAT RPlumber (EAR_EMTA_*, LUU_2LU2/XLU3/XLU4, EMP_DWAP/2WAP/TEMP/2EMP, <=2026) + World Bank API v2; (5) 5 verified IFR historical density press releases (h1 check) + reused EU 2023/2025 source IDs; zero WAF/TLS bypass on China NBS.",
+    "chosen_option": "(Recommended) Build zero-auth Adapter #46 (labor-unemployment.ts) caching live HTTP-200 artifacts across 5 streams: (1) FRED CSVs + Fed H.10 FX + 1 batched BLS API v1 POST; (2) Eurostat REST JSON-stat 2.0 (EU27_2020->EU, DE); (3) OECD SDMX CSV (DF_IALFS_UNE_M, DF_IALFS_EMP_WAP_Q, AV_AN_WAGE 7-dim); (4) ILOSTAT RPlumber (EAR_EMTA_*, LUU_2LU2/XLU3/XLU4, EMP_DWAP/2WAP/TEMP/2EMP, <=2026) + World Bank API v2; (5) 5 verified IFR historical density press releases (h1 check) + reused EU 2023/2025 source IDs; zero WAF/TLS bypass on China NBS.",
+    "rationale": "Every endpoint in Streams 1-5 was live-probed HTTP 200 without authentication on 2026-12-27, delivering real SHA-256 provenance and 0-diff offline replay while respecting WAF/TLS boundaries and reusing P5.01's canonical IFR URLs with zero duplicates.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/pipeline/src/adapters/labor-unemployment.ts",
+      "packages/pipeline/src/index.ts",
+      "packages/pipeline/src/rate-limiter.ts",
+      "packages/pipeline/test/labor-unemployment.test.ts",
+      "data/registries/providers.yaml"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P5.04",
+    "phase": 5,
+    "recorded_at": "2026-12-27",
+    "question_id": "P5.04-Q4",
+    "topic": "Cross-country non-pooling, China measurement gap, dossier, and Finding #71",
+    "question": "How should P5.04 report incompatible cross-country labor definitions, China's denominator breaks, and counter-evidence?",
+    "options": [
+      "(Recommended) Segregate incompatible definitions by region_or_segment, observation_kind (actual_* vs ILO estimate), and evidence_tier with zero cross-country pooled grand means and methodology_break_flag=true on China 2024-2025 density; author comparative-labor-and-robot-density.md covering China's triple measurement gap and steelmanned aging-pull / US warehousing-growth counter-evidence; append Paper VIII Finding #71 citing ONLY src-labor-* / src-rob-* sources.",
+      "Splice ILO modelled China 25+ EPOP and pre-/post-census NBS density into single uninterrupted national series and compute a pooled 6-economy unemployment average.",
+      "Skip writing a dossier for P5.04 because it carries a [DATA] tag, deferring all cross-country measurement caveats to P5.08."
+    ],
+    "recommended_option": "(Recommended) Segregate incompatible definitions by region_or_segment, observation_kind (actual_* vs ILO estimate), and evidence_tier with zero cross-country pooled grand means and methodology_break_flag=true on China 2024-2025 density; author comparative-labor-and-robot-density.md covering China's triple measurement gap and steelmanned aging-pull / US warehousing-growth counter-evidence; append Paper VIII Finding #71 citing ONLY src-labor-* / src-rob-* sources.",
+    "chosen_option": "(Recommended) Segregate incompatible definitions by region_or_segment, observation_kind (actual_* vs ILO estimate), and evidence_tier with zero cross-country pooled grand means and methodology_break_flag=true on China 2024-2025 density; author comparative-labor-and-robot-density.md covering China's triple measurement gap and steelmanned aging-pull / US warehousing-growth counter-evidence; append Paper VIII Finding #71 citing ONLY src-labor-* / src-rob-* sources.",
+    "rationale": "Explicit definition segregation, China's triple denominator audit, and steelmanned demographic/warehousing counter-evidence prevent spurious correlations from distorting P5.06-P5.08 causal and breakeven modeling while keeping Finding #71 isolated from Phase 3/4 digest sets.",
+    "reversibility": "easy",
+    "affected_files": [
+      "content/robotics/comparative-labor-and-robot-density.md",
+      "data/synthesis/findings.jsonl",
+      "ATTRIBUTION.md",
+      "AGENTS.md",
+      "ROADMAP.md"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P5.04",
+    "phase": 5,
+    "recorded_at": "2026-12-27",
+    "question_id": "P5.04-Q5",
+    "topic": "Pass 4aa hardening, SQLite View #52, and offline-replay CI gate",
+    "question": "Which mechanical CI validator checks and unified SQLite view should P5.04 lock in place for downstream Ring 2B and Python modeling?",
+    "options": [
+      "(Recommended) Extend validator.ts Pass 4aa (+ negative tests) to enforce wage/density canonical units & bounds, Ring 2B provider required metadata, ILO_MODEL_/WB_ILO_ epistemic isolation (estimate/projection_base + E5_STRUCTURAL_ESTIMATE only), and post-2026 cap on estimate rows; add SQLite View #52 v_comparative_labor_and_robot_density (pipeline.test.ts 52->53, zero pooled grand mean); add deterministic parser & 0-diff append_only offline replay tests in labor-unemployment.test.ts.",
+      "Skip extending Pass 4aa and rely solely on Zod MacroEconomicSeriesSchema validation.",
+      "Emit a pooled cross-country summary row inside v_comparative_labor_and_robot_density combining US U-6, EU SLACK, and ILO LU2."
+    ],
+    "recommended_option": "(Recommended) Extend validator.ts Pass 4aa (+ negative tests) to enforce wage/density canonical units & bounds, Ring 2B provider required metadata, ILO_MODEL_/WB_ILO_ epistemic isolation (estimate/projection_base + E5_STRUCTURAL_ESTIMATE only), and post-2026 cap on estimate rows; add SQLite View #52 v_comparative_labor_and_robot_density (pipeline.test.ts 52->53, zero pooled grand mean); add deterministic parser & 0-diff append_only offline replay tests in labor-unemployment.test.ts.",
+    "chosen_option": "(Recommended) Extend validator.ts Pass 4aa (+ negative tests) to enforce wage/density canonical units & bounds, Ring 2B provider required metadata, ILO_MODEL_/WB_ILO_ epistemic isolation (estimate/projection_base + E5_STRUCTURAL_ESTIMATE only), and post-2026 cap on estimate rows; add SQLite View #52 v_comparative_labor_and_robot_density (pipeline.test.ts 52->53, zero pooled grand mean); add deterministic parser & 0-diff append_only offline replay tests in labor-unemployment.test.ts.",
+    "rationale": "Extended Pass 4aa checks mechanically block unit drift, missing metadata, post-2026 projection leakage, and mislabeled ILO modelled estimates, while View #52 delivers a reproducible 6-economy labor-and-robot-density panel for P5.05-P5.08 and P7.13.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/cli/src/validator.ts",
+      "packages/cli/src/db-builder.ts",
+      "packages/cli/test/pipeline.test.ts",
+      "packages/pipeline/test/labor-unemployment.test.ts"
+    ],
+    "user_override_applied": false
   }
 ]
