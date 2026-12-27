@@ -12,7 +12,7 @@
 | **Published** | `2025-09-25` |
 | **Canonical URL** | https://deepmind.google/discover/blog/gemini-robotics-15-brings-ai-agents-into-the-physical-world/ |
 | **License / Terms** | `Proprietary` |
-| **Provenance SHA-256** | `28a3bd6884622d4f5ff7ef2bbbed536056f591986866864892a1c88e72d6a3df` |
+| **Provenance SHA-256** | `55194d120868c6365ac7f77d438a1e47232f1a8d00ff5eb936c02d61cfee5fcc` |
 
 ## Linked Canonical Models
 

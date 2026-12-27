@@ -1038,7 +1038,7 @@ export const buildCroissantMetadata = (files: readonly CroissantFileEntry[]) => 
   name: 'ai-research',
   description:
     'Unified FAIR open dataset, meta-analysis engine, and observatory tracking AI capabilities, training corpora, infrastructure, macro-history, and trajectories (2017-2040+).',
-  version: '0.4.0-phase4',
+  version: '0.5.0-phase5',
   license: 'https://creativecommons.org/licenses/by/4.0/',
   url: 'https://github.com/nikdelvin/ai-research',
   datePublished: new Date().toISOString().slice(0, 10),

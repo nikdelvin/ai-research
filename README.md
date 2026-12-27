@@ -2,14 +2,14 @@
 
 **A unified, FAIR-compliant open dataset, reproducible scientific meta-analysis engine, epistemic audit ledger, and interactive observatory tracking artificial intelligence from 2017 Transformers through 2040+ trajectories.**
 
-> **Current Status**: Phases 0–4 (`Ring 1A` + `Ring 1B` + `Ring 2` + `Ring 4`) Complete & Zero-Gap Convergence Certified (`61,438` validated canonical records across `47` populated / `55` registered Zod v4 tables; `9,162` deduplicated eval observations across `99` populated / `114` registered benchmarks & `491` evaluated models; **`1,828/1,828` (`100.0%`)** local source `.md` artifacts [`268` verbatim OSI/CC open-cards + `1,560` grounded digests, `0` orphans, `0` bare-root URLs, `395` OpenAlex-cited]; **Ring 1A** `1,199`-model 5-state audit: **`0 / 17,985` (`0.0%`) `unfilled_gap`**; **Ring 1B** 5-domain audit: **`0 / 1,312` (`0.0%`) `unfilled_gap`**; **Phase 4** 11-domain audit: **`0 / 7,856` (`0.0%`) `unfilled_gap`** [`652` sources, `19` SPOFs, `101` DCs, `121` SEC filings, `52` deals, `8` bubble cycles, `47` RCTs/`6` pillars, `39` claim audits, `181` security audits across `8/8` domains, `56` forecasts, `13` blockers + `5` regimes + `22` Tier-1 dossiers]; `41/41` zero-auth adapters verified at exact `0`-diff offline replay + `1` optional `.env` adapter = `42` adapters; Pass `3e + 4a–4ag` scientific-integrity CI; SQLite FTS5 [`48` SQL views / `49` JSON views] + `47` Parquet + Croissant `0.4.0-phase4` green) — Phase 4 Hostile Red-Team Complete (`R10/10` remediated; ready for Checkpoint 2)  
+> **Current Status**: Phases 0–5 (`Ring 1A` + `Ring 1B` + `Ring 2` + `Ring 2B` + `Ring 4`) Complete & Zero-Gap Convergence Certified (`66,967` validated canonical records across `50` populated / `55` registered Zod v4 tables; `9,162` deduplicated eval observations across `99` populated / `114` registered benchmarks & `491` evaluated models; **`1,996/1,996` (`100.0%`)** local source `.md` artifacts [`272` verbatim OSI/CC open-cards + `1,724` grounded digests, `0` orphans, `0` bare-root URLs, `439` OpenAlex-cited]; **Ring 1A** `1,199`-model 5-state audit: **`0 / 17,985` (`0.0%`) `unfilled_gap`**; **Ring 1B** 5-domain audit: **`0 / 1,312` (`0.0%`) `unfilled_gap`**; **Phase 4** 11-domain audit: **`0 / 7,856` (`0.0%`) `unfilled_gap`**; **Phase 5 (Ring 2B)** 10-domain audit: **`0 / 2,846` (`0.0%`) `unfilled_gap`** [`498` entities, `181` sources, `15` robot platforms, `27` embodied models, `107` deployments, `3/3` Layer-6 SPOFs completing `19/19` DAG, `64` SOCs w/ `63/64` Felten, `24` causal studies, `10` OEM claims, `32` Ring 2B forecasts, `14` milestones + `9` `P5.*` findings + `12` dossiers]; `49/49` zero-auth adapters verified at exact `0`-diff offline replay + `1` optional `.env` adapter = `50` adapters; Pass `3e + 4a–4ap` scientific-integrity CI; SQLite FTS5 [`57` SQL views / `58` JSON views] + `50` Parquet + Croissant `0.5.0-phase5` green) — Phase 5 Zero-Gap Convergence Complete (`W1–W4`; Phase 5 Hostile Red-Team Next)  
 > **Architecture**: Concentric 8-Paper Monograph Program + 10-Lens Living Observatory
 
 ## Project Navigation & Clean-Session Self-Containment
 
 | Document | Purpose |
 | :--- | :--- |
-| **[SPEC.md](./SPEC.md)** | Authoritative 16-section technical & scientific specification (`v1.4.1-spec`: schemas, benchmarks, metrics, 3 data waves, cliometrics, robotics, *Figures Behind*, Paper VIII synthesis, provider dictionary) |
+| **[SPEC.md](./SPEC.md)** | Authoritative 16-section technical & scientific specification (`v1.5.0-spec`: schemas, benchmarks, metrics, 3 data waves, cliometrics, robotics, *Figures Behind*, Paper VIII synthesis, provider dictionary) |
 | **[ROADMAP.md](./ROADMAP.md)** | Atomic 114-step execution ledger (`P0.01`–`P8.14`) isolating each data source, company/country/geopolitical/disaster supply-chain audit, forensic SPV/private-credit/governance/equity audit, robotics/labor replacement audit, documentary psychobiography audit, 6-domain AI Security audit pillar, copyright/China parallel-stack audit, theory validation, statistical model, manuscript, and lens |
 | **[AGENTS.md](./AGENTS.md)** | Clean-session engineering & scientific constitution (boot sequence, 6-stage loop, guardrails, commands, verified upstream technical quirks) |
 | **[STEP_PROMPT_TEMPLATE.md](./STEP_PROMPT_TEMPLATE.md)** | Copy-paste self-contained prompts to run any roadmap step in a fresh context window (`/plan /grill-me`) |
@@ -17,6 +17,7 @@
 | **[model-coverage-inventory.md](./content/audits/model-coverage-inventory.md)** | Reproducible 5-state epistemic & coverage audit ledger across all `1,199` deduplicated canonical models (`0 / 17,985` `unfilled_gap`, `100%` local `.md`, `Grades A–F`, specs, evals, 21 ingestion sources) |
 | **[ring1b-coverage-inventory.md](./content/audits/ring1b-coverage-inventory.md)** | Reproducible 5-domain Ring 1B epistemic audit ledger across `116` Phase 3 sources, `37` training sources, `23` open corpora, `28` scientific fields, and `22` Tier-1 usage models (`0 / 1,312` `unfilled_gap`, `100%` local `.md`) |
 | **[phase4-coverage-inventory.md](./content/audits/phase4-coverage-inventory.md)** | Reproducible 11-domain Phase 4 (Rings 2 & 4) epistemic audit ledger across `1,316` entities / `652` Phase 4 sources (`0 / 7,856` `unfilled_gap`, `100%` local `.md`, `8/8` security domains, `13/13` blockers, `5/5` regimes, `22/22` Tier-1 dossiers) |
+| **[phase5-coverage-inventory.md](./content/audits/phase5-coverage-inventory.md)** | Reproducible 10-domain Phase 5 (Ring 2B — Paper VI) epistemic audit ledger across `498` entities / `181` Phase 5 sources (`0 / 2,846` `unfilled_gap`, `100%` local `.md`, `15` platforms, `27` embodied models, `3/3` Layer-6 SPOFs, `64` SOCs, `24` causal studies, `32` Ring 2B forecasts) |
 
 ## Quickstart (`Bun 1.4+`, Zero API Keys Required)
 
@@ -29,12 +30,17 @@ bun run analyze:fields     # reproduce Ring 1B (P3.11) 28-field token-budget & R
 bun run inventory:models   # inspect 1,199-model 5-state epistemic provenance & spec/eval matrix (--write for CSV/MD/HTML)
 bun run inventory:ring1b   # inspect 5-domain Ring 1B 5-state epistemic coverage & provenance matrix (--write for CSV/MD/HTML)
 bun run inventory:phase4   # inspect 11-domain Phase 4 5-state epistemic coverage & provenance matrix (--write for CSV/MD/HTML)
+bun run inventory:phase5   # inspect 10-domain Phase 5 (Ring 2B) 5-state epistemic coverage & provenance matrix (--write for CSV/MD/HTML)
+bun run analyze:robotics-scaling # reproduce Ring 2B (P5.03) humanoid OEM scaling, Optimus 20k/wk & 3-SPOF audit
+bun run analyze:robot-labor      # reproduce Ring 2B (P5.06) causal robot-labor econometrics across 6 regimes
+bun run analyze:robotics-tco     # reproduce Ring 2B (P5.07) CRF robot-FTE TCO breakeven & 8-sector S-curves
+bun run analyze:dual-front       # reproduce Ring 2B (P5.08) dual-front unemployment & OECD fiscal equilibrium
 bun run macro-audit        # reproduce Ring 2 (P4.21) GPU depreciation, reconsolidated leverage & credit audit
 bun run analyze:bubbles    # reproduce Ring 2 (P4.22) 1840-2026 tech-bubble cliometrics & CAPE/credit bridges
 bun run analyze:demand     # reproduce Ring 2 (P4.23) automation-demand paradox & 3 macroeconomic equilibria
 bun run analyze:rcts       # reproduce Ring 4 (P4.24) 47 ecological ground-truth RCTs across 6 pillars
 bun run audit-claims       # reproduce Ring 4 (P4.25) 5-lab claim audit, Δ_hype & File-Drawer asymmetry
-bun run score-forecasts    # reproduce Ring 4 (P4.32) pre-registered forecast set v1, Brier/Murphy & simplices
+bun run score-forecasts    # reproduce Ring 4 (P4.32) + Ring 2B (P5.09) forecast scorecard (88 rows, 9 domains, Brier/Murphy)
 bun run extract --list-presets # optional .env-gated Zod-constrained LLM staging extractor (gracefully skips when unset)
 bun run search "Skydive"   # full-text FTS5 search across all indexed entities
 bun run query "SELECT id, name, rlvr_verifiability_score_1_5 FROM v_field_capability_matrix LIMIT 8"

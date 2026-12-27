@@ -15,7 +15,7 @@
 
 | Model ID | Release | Org | Architecture | Openness | Params (B) | Teleop (h) | Sem / Motor Hz | Primary Citations (`CC0`) |
 | :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| [`google-rt-1`](#google-rt-1) | `2022-12-13` | Google DeepMind | `vla_end_to_end` | `L2` | 0.035 | — | — / 3 | — |
+| [`google-rt-1`](#google-rt-1) | `2022-12-13` | Google DeepMind | `vla_end_to_end` | `L2` | 0.035 | — | — / 3 | 4,025 (1714.5/yr) |
 | [`google-rt-2`](#google-rt-2) | `2023-07-28` | Google DeepMind | `vla_end_to_end` | `L0` | 55 | — | — / 3 | 4,744 (2084.5/yr) |
 | [`berkeley-octo-base`](#berkeley-octo-base) | `2024-05-20` | University of California, Berkeley | `vla_end_to_end` | `L2` | 0.093 | — | — | 3,057 (1487.5/yr) |
 | [`stanford-openvla-7b`](#stanford-openvla-7b) | `2024-06-13` | Stanford University | `vla_end_to_end` | `L3` | 7 | — | — / 4 | 6,278 (3109.5/yr) |
@@ -58,7 +58,7 @@
 - **Sim Engine / Dataset Notes**: Google internal real-world mobile manipulator demonstrations (~130k episodes); no sim pretraining reported.
 - **Zero-Shot / Eval Notes**: Baseline Robotics Transformer trained on ~130k real-world Google Everyday Robot demonstrations across 700+ tasks collected over 17 months. Exact cumulative teleoperation hours not disclosed in paper.
 - **Linked Robot Platforms (`0`)**: None directly linked in `robot_platforms`
-- **OpenAlex `CC0` Citation Impact**: Primary `not indexed in OpenAlex CC0`
+- **OpenAlex `CC0` Citation Impact**: Primary `4,025` citations (`1714.5`/yr velocity, OpenAlex `CC0`)
 - **Primary & Secondary Sources**: Primary [`src-paper-google-deepmind-rt-1`](../sources/digests/paper-google-deepmind-rt-1.md)
 
 <a id="google-rt-2"></a>

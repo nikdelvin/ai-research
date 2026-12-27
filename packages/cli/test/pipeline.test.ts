@@ -18,6 +18,7 @@ import { join, resolve } from 'node:path'
 import {
   computePhase3SourceIds,
   computePhase4SourceIds,
+  computePhase5SourceIds,
   mergeStagedRun,
   PrismaTracker,
   stageRun
@@ -6429,11 +6430,12 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     }
   })
 
-  test('Phase 3 and Phase 4 audited sources contain zero synthetic JSON metadata SHA-256 hashes (R8 D1)', () => {
+  test('Phase 3, Phase 4, and Phase 5 audited sources contain zero synthetic JSON metadata SHA-256 hashes (R8 D1 + P5 W4)', () => {
     const shaHex = (s: string): string => createHash('sha256').update(s).digest('hex')
     const p3 = computePhase3SourceIds(REPO_ROOT)
     const p4 = computePhase4SourceIds(REPO_ROOT)
-    const auditedIds = new Set<string>([...p3, ...p4])
+    const p5 = computePhase5SourceIds(REPO_ROOT)
+    const auditedIds = new Set<string>([...p3, ...p4, ...p5])
     const rows = readFileSync(join(REPO_ROOT, 'data', 'observations', 'sources.jsonl'), 'utf-8')
       .split('\n')
       .filter((l) => l.trim().length > 0)
@@ -6469,7 +6471,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
         violations.push(`${row.source_id}: matches synthetic JSON.stringify metadata hash`)
       }
     }
-    expect(checked).toBeGreaterThanOrEqual(738)
+    expect(checked).toBeGreaterThanOrEqual(915)
     expect(violations).toEqual([])
   })
 
@@ -7643,6 +7645,99 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
           (e) =>
             e.location.includes('src-p509-bad-dup-url') &&
             e.message.includes('Pass 4ao src-p509 provenance violation: duplicate canonical_url')
+        )
+      ).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  })
+
+  test('validator Pass 4ap enforces Phase 5 structural completion, Layer-6 SPOF linkage, Felten crosswalk, P5 findings, and zero-synthetic-JSON-SHA', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p4ap-'))
+    try {
+      cpSync(join(REPO_ROOT, 'data'), join(tmp, 'data'), { recursive: true })
+
+      // 1. Null est_bom_usd on a mass_production robot platform
+      const platPath = join(tmp, 'data', 'robotics', 'platforms.yaml')
+      const platYaml = readFileSync(platPath, 'utf-8')
+      const mutatedPlat = platYaml.replace(/(id:\s*unitree-g1[\s\S]*?est_bom_usd:\s*)\d+/, '$1null')
+      writeFileSync(platPath, mutatedPlat, 'utf-8')
+
+      // 2. Blank sim_engine_or_dataset_notes on an embodied model
+      const emPath = join(tmp, 'data', 'robotics', 'embodied-models.jsonl')
+      const emRows = readFileSync(emPath, 'utf-8')
+        .trim()
+        .split('\n')
+        .map((l) => JSON.parse(l) as Record<string, unknown>)
+      if (emRows[0]) emRows[0].sim_engine_or_dataset_notes = '   '
+      writeFileSync(emPath, `${emRows.map((r) => JSON.stringify(r)).join('\n')}\n`, 'utf-8')
+
+      // 3. Remove dexterous-tactile-hands from blk/geopolitical-chokepoint-shock.linked_chokepoint_ids
+      const blkPath = join(tmp, 'data', 'registries', 'blockers.yaml')
+      const blkYaml = readFileSync(blkPath, 'utf-8').replace(/^\s*-\s*dexterous-tactile-hands\s*\n/gm, '')
+      writeFileSync(blkPath, blkYaml, 'utf-8')
+
+      // 4. Null felten_aioe_score on SOC 53-7062 (non-15-2051)
+      const occPath = join(tmp, 'data', 'robotics', 'occupation-exposure.jsonl')
+      const occRows = readFileSync(occPath, 'utf-8')
+        .trim()
+        .split('\n')
+        .map((l) => JSON.parse(l) as Record<string, unknown>)
+      const stockRow = occRows.find((r) => r.soc_or_isco_code === '53-7062')
+      if (stockRow) stockRow.felten_aioe_score = null
+      writeFileSync(occPath, `${occRows.map((r) => JSON.stringify(r)).join('\n')}\n`, 'utf-8')
+
+      // 5. Drop P5.05 finding to trigger Pass 4ap P5.* coverage lock (empty string is caught earlier by Zod Pass 1)
+      const findPath = join(tmp, 'data', 'synthesis', 'findings.jsonl')
+      const findRows = readFileSync(findPath, 'utf-8')
+        .trim()
+        .split('\n')
+        .map((l) => JSON.parse(l) as Record<string, unknown>)
+        .filter((r) => r.step_id !== 'P5.05')
+      writeFileSync(findPath, `${findRows.map((r) => JSON.stringify(r)).join('\n')}\n`, 'utf-8')
+
+      // 6. Inject synthetic JSON.stringify metadata SHA on a robot_platforms source
+      const srcPath = join(tmp, 'data', 'observations', 'sources.jsonl')
+      const srcRows = readFileSync(srcPath, 'utf-8')
+        .trim()
+        .split('\n')
+        .map((l) => JSON.parse(l) as Record<string, unknown>)
+      const p5Src = srcRows.find((r) => r.source_id === 'src-rob-cp-humanoid-h1-2026')
+      if (p5Src) {
+        p5Src.content_sha256 = createHash('sha256')
+          .update(
+            JSON.stringify({
+              canonical_url: p5Src.canonical_url,
+              source_kind: p5Src.source_kind,
+              title: p5Src.title,
+              authors_or_org: p5Src.authors_or_org,
+              published_at: p5Src.published_at
+            })
+          )
+          .digest('hex')
+      }
+      writeFileSync(srcPath, `${srcRows.map((r) => JSON.stringify(r)).join('\n')}\n`, 'utf-8')
+
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(
+        rep.errors.some((e) => e.message.includes('Pass 4ap mass_production platform completeness violation'))
+      ).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4ap embodied_models notes completeness violation'))).toBe(
+        true
+      )
+      expect(rep.errors.some((e) => e.message.includes('Pass 4ap Layer-6 SPOF linkage violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4ap Felten crosswalk completeness violation'))).toBe(true)
+      expect(
+        rep.errors.some((e) =>
+          e.message.includes('Pass 4ap Paper VIII P5 finding coverage violation: missing finding for "P5.05"')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.location.includes('src-rob-cp-humanoid-h1-2026') &&
+            e.message.includes('Pass 4ap Phase 5 zero-synthetic-JSON-SHA guard violation')
         )
       ).toBe(true)
     } finally {

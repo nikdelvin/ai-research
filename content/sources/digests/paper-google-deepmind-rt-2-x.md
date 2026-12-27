@@ -11,8 +11,8 @@
 | **Authors / Organization** | Google DeepMind |
 | **Published** | `2023-10-13` |
 | **Canonical URL** | https://arxiv.org/abs/2310.08864 |
-| **License / Terms** | `arXiv-Non-Exclusive-Distribution` |
-| **Provenance SHA-256** | `9f48d73c36a046fab6aa4259d5b1b3125436c0fc63fed11d6f51aab625cc6603` |
+| **License / Terms** | `CC-BY-4.0` |
+| **Provenance SHA-256** | `902609bc6479549864f5fb5514511dcb9ce1d5c7014f3932af861e6624e396b8` |
 | **Scholarly Citations (OpenAlex CC0)** | 1,449 (608.5/yr) |
 
 ## Linked Canonical Models

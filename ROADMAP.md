@@ -14,11 +14,11 @@
 | **Phase 2** | Ring 1A — Models, Evaluations, Compute, Pricing & Epoch Validation | `P2.01`–`P2.15` (15) | 15 / 15 | **Complete** |
 | **Phase 3** | Ring 1B — Training Data Universe, Copyright Moats, Scientific Fields, AI-Slopification & Wave 3 | `P3.01`–`P3.14` (14) | 14 / 14 | **Complete (Zero-Gap Certified)** |
 | **Phase 4** | Curated Dossiers, Ring 2 Infra/SPOF/Forensic SPVs/Private Credit/Governance & Ring 4 AI Security Pillar/Audits | `P4.01`–`P4.32` (32) | 32 / 32 | **Complete (Zero-Gap Convergence W1–W4 Complete)** |
-| **Phase 5** | Ring 2B — Embodied AI, Robotics Scaling, Hardware SPOFs, Unemployment & Repetitive-Workspace Replacement | `P5.01`–`P5.09` (9) | 9 / 9 | **Complete (Pending Checkpoint 1 & Convergence W1–W4)** |
+| **Phase 5** | Ring 2B — Embodied AI, Robotics Scaling, Hardware SPOFs, Unemployment & Repetitive-Workspace Replacement | `P5.01`–`P5.09` (9) | 9 / 9 | **Complete (Zero-Gap Convergence W1–W4 Complete)** |
 | **Phase 6** | Ring 3B — *Figures Behind*: Biographies, Documentary Psychobiography, Worldviews & Power/Schism Networks | `P6.01`–`P6.06` (6) | 0 / 6 | Pending |
 | **Phase 7** | Ring 3 Long-Durée History/Geopolitics/China Stack & Python/Quarto 8-Paper Monograph Suite (incl. Paper VIII Epilogue) | `P7.01`–`P7.22` (22) | 0 / 22 | Pending |
 | **Phase 8** | 10-Lens Interactive Observatory, Red-Team Revalidation & Public Release Gate | `P8.01`–`P8.14` (14) | 0 / 14 | Pending |
-| **Total** | **Full Concentric 8-Paper & 10-Lens Program** | **114 Atomic Steps** | **72 / 114** | **Phases 0–5 Complete (Phase 5 pending Checkpoint 1 & Convergence W1–W4)** |
+| **Total** | **Full Concentric 8-Paper & 10-Lens Program** | **114 Atomic Steps** | **72 / 114** | **Phases 0–5 Complete · Phase 5 Red-Team Next** |
 
 ---
 
@@ -490,6 +490,7 @@ To start any step in a fresh session, copy the matching prompt from [STEP_PROMPT
   - **Depends On**: `P4.32`, `P5.03`, `P5.07`, `P5.08`
   - **Target Files**: `data/audits/forecasts.jsonl`, `content/robotics/preregistered-robotics-forecasts.md`
   - **Objective & Gate**: Lock Git-SHA-anchored Brier-scored forecasts on Tesla Optimus annual production vs. `20k/week`, global humanoid shipment milestones (`>100k`, `>1M`), autonomous multi-shift factory uptime without teleop, sector-level repetitive-workspace replacement rates, and comparative US/EU/China/Japan unemployment trajectories.
+  - **Phase 5 Zero-Gap Convergence (`W1`–`W4`, `2026-12-28`)**: `W1` (`ebfe2b2`) closed platform/model/milestone/exposure/deployment gaps (`15` platforms, `27` models incl. `3` `sim_to_real_rl`, `63/64` Felten `AIOE`, `14` milestones); `W2` (`88bf014`) built Adapter `#50` `phase5-cards.ts` achieving `1,996/1,996` (`100.0%`) local `.md` (`272` open-cards + `1,724` digests, `4` Apache-2.0 READMEs, `19/19` VLA OpenAlex `CC0` hits, `0`-diff offline replay); `W3` (`86d5ed4`) completed flat `content/robotics/*.md` (`12/12` files w/ `1:1` platform & embodied catalogs, `12/12` non-investment-advice banners, zero numerical drift); `W4` remediated `6` shared Phase 2 synthetic-JSON SHAs (`5` real HTTP-200 SHA-256 + `1` honest `null` on HTTP `429` `pistar06.pdf`) + `RT-1` OpenAlex (`4,025`, `1,714.5/yr` → `47/47` Phase 5 papers cited, `439` repo-wide), locked `inventory:phase5` (`0 / 2,846` `unfilled_gap`, `10` domains, `498` entities, HTML explorer + `phase5-inventory.test.ts`), Validator Pass `4ap` (`5` guards + negative tests), FAIR `0.5.0-phase5`, and 11-surface doc sync (`66,967` canonical rows, `prisma_logs: 126`, `57` SQL / `58` JSON views, `50` Parquet).
 
 ---
 

@@ -90,7 +90,7 @@ Every audited column across all `1,199` models is partitioned into five mutually
 | `has_lmarena` | 278 | 921 | 23.2% |
 | `has_metr_horizon` | 39 | 1160 | 3.3% |
 | `has_pricing_perf` | 449 | 750 | 37.4% |
-| `has_citation_count` | 247 | 952 | 20.6% |
+| `has_citation_count` | 248 | 951 | 20.7% |
 
 ### Per-Adapter Presence Across All 21 Ingestion Sources
 

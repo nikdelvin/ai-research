@@ -12,7 +12,7 @@
 | **Published** | `2025-04-22` |
 | **Canonical URL** | https://arxiv.org/abs/2504.16054 |
 | **License / Terms** | `arXiv-Non-Exclusive-Distribution` |
-| **Provenance SHA-256** | `ee7823cd07cca494a401d281ec511b7893c63a1b1f71a0d7307f6f48ccd85ad5` |
+| **Provenance SHA-256** | `0ad5d17a417369ed14be80f5571550bda2a72c5ae82bd1f8f278f696dff4e29c` |
 | **Scholarly Citations (OpenAlex CC0)** | 3,256 (1942.7/yr) |
 
 ## Linked Canonical Models

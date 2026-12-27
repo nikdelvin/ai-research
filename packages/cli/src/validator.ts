@@ -5698,6 +5698,331 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     }
   }
 
+  // Pass 4ap: Phase 5 (Ring 2B) structural completion, Layer-6 SPOF linkage, Felten crosswalk, findings & zero-synthetic-JSON-SHA locks
+  const p5RequiredFormFactors = ['humanoid_bipedal', 'humanoid_wheeled', 'amr_warehouse', 'industrial_arm'] as const
+  const p5RequiredArchTypes = [
+    'vla_end_to_end',
+    'hierarchical_vlm_policy',
+    'world_model_action',
+    'sim_to_real_rl'
+  ] as const
+  const p5RequiredOpenness = [
+    'L0_closed_api',
+    'L1_open_weights_restricted',
+    'L2_open_weights_permissive',
+    'L3_open_weights_and_recipe',
+    'L4_fully_open_science'
+  ] as const
+  const p5Layer6SpofIds = ['ndfeb-rare-earth-magnets', 'precision-robot-actuators', 'dexterous-tactile-hands'] as const
+  const p5RequiredRegimes = [
+    'us_wage_arbitrage',
+    'eu_union_retraining_and_firm',
+    'jp_kr_aging_shortage_pull',
+    'cn_wage_demographic_transition',
+    'enterprise_warehouse_fulfillment',
+    'cross_country_multi_regime'
+  ] as const
+  const p5RequiredSteps = ['P5.01', 'P5.02', 'P5.03', 'P5.04', 'P5.05', 'P5.06', 'P5.07', 'P5.08', 'P5.09'] as const
+
+  if (parsed.robot_platforms.length >= 15 && parsed.embodied_models.length >= 27) {
+    // 1. Platform & Embodied-Model Structural Lock
+    const seenFormFactors = new Set<string>()
+    for (let i = 0; i < parsed.robot_platforms.length; i += 1) {
+      const row = parsed.robot_platforms[i]
+      if (!row) continue
+      const pid = String(row.id ?? i)
+      const loc = `${loaded.robot_platforms.filePath}#${pid}`
+      if (typeof row.form_factor === 'string') seenFormFactors.add(row.form_factor)
+      if (row.status === 'mass_production') {
+        const missing: string[] = []
+        if (row.est_bom_usd === null || row.est_bom_usd === undefined) missing.push('est_bom_usd')
+        if (row.verified_annual_shipments_units === null || row.verified_annual_shipments_units === undefined) {
+          missing.push('verified_annual_shipments_units')
+        }
+        if (typeof row.verified_shipments_period !== 'string' || row.verified_shipments_period.trim().length === 0) {
+          missing.push('verified_shipments_period')
+        }
+        if (missing.length > 0) {
+          errors.push({
+            pass: 'policy',
+            table: 'robot_platforms',
+            location: loc,
+            message: `Pass 4ap mass_production platform completeness violation: missing ${missing.join(', ')}`
+          })
+        }
+      }
+    }
+    for (const ff of p5RequiredFormFactors) {
+      if (!seenFormFactors.has(ff)) {
+        errors.push({
+          pass: 'policy',
+          table: 'robot_platforms',
+          location: `${loaded.robot_platforms.filePath}#form_factor:${ff}`,
+          message: `Pass 4ap platform form_factor coverage violation: missing "${ff}"`
+        })
+      }
+    }
+
+    const seenArchTypes = new Set<string>()
+    const seenOpenness = new Set<string>()
+    for (let i = 0; i < parsed.embodied_models.length; i += 1) {
+      const row = parsed.embodied_models[i]
+      if (!row) continue
+      const mid = String(row.id ?? i)
+      const loc = `${loaded.embodied_models.filePath}#${mid}`
+      if (typeof row.architecture_type === 'string') seenArchTypes.add(row.architecture_type)
+      if (typeof row.openness_level === 'string') seenOpenness.add(row.openness_level)
+      const simNotes = typeof row.sim_engine_or_dataset_notes === 'string' ? row.sim_engine_or_dataset_notes.trim() : ''
+      const intNotes = typeof row.human_intervention_notes === 'string' ? row.human_intervention_notes.trim() : ''
+      if (simNotes.length === 0 || intNotes.length === 0) {
+        errors.push({
+          pass: 'policy',
+          table: 'embodied_models',
+          location: loc,
+          message:
+            'Pass 4ap embodied_models notes completeness violation: sim_engine_or_dataset_notes and human_intervention_notes must be non-empty'
+        })
+      }
+    }
+    for (const arch of p5RequiredArchTypes) {
+      if (!seenArchTypes.has(arch)) {
+        errors.push({
+          pass: 'policy',
+          table: 'embodied_models',
+          location: `${loaded.embodied_models.filePath}#architecture_type:${arch}`,
+          message: `Pass 4ap embodied_models architecture_type coverage violation: missing "${arch}"`
+        })
+      }
+    }
+    for (const open of p5RequiredOpenness) {
+      if (!seenOpenness.has(open)) {
+        errors.push({
+          pass: 'policy',
+          table: 'embodied_models',
+          location: `${loaded.embodied_models.filePath}#openness_level:${open}`,
+          message: `Pass 4ap embodied_models openness_level coverage violation: missing "${open}"`
+        })
+      }
+    }
+
+    // 2. Layer-6 SPOF Blocker-Linkage Lock
+    const geoBlocker = parsed.blockers.find((b) => b.id === 'blk/geopolitical-chokepoint-shock')
+    const geoLinkedChokepoints = new Set(
+      Array.isArray(geoBlocker?.linked_chokepoint_ids)
+        ? geoBlocker.linked_chokepoint_ids.filter((v): v is string => typeof v === 'string')
+        : []
+    )
+    for (const spofId of p5Layer6SpofIds) {
+      const cp = parsed.supply_chokepoints.find((row) => row.id === spofId)
+      const auditedAt = typeof cp?.last_audited_at === 'string' ? cp.last_audited_at.trim() : ''
+      if (!cp || auditedAt.length === 0 || !geoLinkedChokepoints.has(spofId)) {
+        errors.push({
+          pass: 'policy',
+          table: 'supply_chokepoints',
+          location: `${loaded.supply_chokepoints.filePath}#${spofId}`,
+          message: `Pass 4ap Layer-6 SPOF linkage violation: "${spofId}" requires non-null last_audited_at and membership in blk/geopolitical-chokepoint-shock.linked_chokepoint_ids`
+        })
+      }
+    }
+
+    // 3. Felten Crosswalk Completeness Lock (<= 1 honest null strictly on SOC 15-2051)
+    const seenSectors = new Set<string>()
+    if (parsed.occupation_exposure.length < 64) {
+      errors.push({
+        pass: 'policy',
+        table: 'occupation_exposure',
+        location: loaded.occupation_exposure.filePath,
+        message: `Pass 4ap occupation_exposure count violation: requires >= 64 rows (got ${parsed.occupation_exposure.length})`
+      })
+    }
+    for (let i = 0; i < parsed.occupation_exposure.length; i += 1) {
+      const row = parsed.occupation_exposure[i]
+      if (!row) continue
+      if (typeof row.sector_group === 'string') seenSectors.add(row.sector_group)
+      const soc = typeof row.soc_or_isco_code === 'string' ? row.soc_or_isco_code : ''
+      const felten = row.felten_aioe_score
+      if (
+        (felten === null || felten === undefined || typeof felten !== 'number' || !Number.isFinite(felten)) &&
+        soc !== '15-2051'
+      ) {
+        errors.push({
+          pass: 'policy',
+          table: 'occupation_exposure',
+          location: `${loaded.occupation_exposure.filePath}#${String(row.occ_id ?? i)}`,
+          message: `Pass 4ap Felten crosswalk completeness violation: only SOC 15-2051 may have null felten_aioe_score (got null on "${soc}")`
+        })
+      }
+    }
+    for (const sector of RepetitiveSectorGroupSchema.options) {
+      if (!seenSectors.has(sector)) {
+        errors.push({
+          pass: 'policy',
+          table: 'occupation_exposure',
+          location: `${loaded.occupation_exposure.filePath}#sector:${sector}`,
+          message: `Pass 4ap occupation_exposure sector coverage violation: missing "${sector}"`
+        })
+      }
+    }
+
+    // 4. Ring 2B Milestones, Causal Regimes & Paper VIII P5.01-P5.09 Findings Lock
+    const platformIdSet = new Set(parsed.robot_platforms.map((r) => String(r.id ?? '')))
+    const embodiedIdSet = new Set(parsed.embodied_models.map((r) => String(r.id ?? '')))
+    const spofIdSet = new Set<string>(p5Layer6SpofIds)
+    const p5MilestoneSourceRe = /^src-(rob|vla|p50|labor|onet|oews|eloundou|felten)-/
+    const ring2bMilestoneRows = parsed.milestones.filter((row) => {
+      const linked = Array.isArray(row.linked_entity_ids) ? row.linked_entity_ids : []
+      const linkedMatch = linked.some(
+        (item) =>
+          typeof item === 'string' && (platformIdSet.has(item) || embodiedIdSet.has(item) || spofIdSet.has(item))
+      )
+      const sid = typeof row.source_id === 'string' ? row.source_id : ''
+      return linkedMatch || p5MilestoneSourceRe.test(sid)
+    })
+    if (ring2bMilestoneRows.length < 14) {
+      errors.push({
+        pass: 'policy',
+        table: 'milestones',
+        location: loaded.milestones.filePath,
+        message: `Pass 4ap Ring 2B milestones lock violation: requires >= 14 Ring 2B milestones (got ${ring2bMilestoneRows.length})`
+      })
+    }
+
+    const p5CausalRows = parsed.real_world_rcts.filter((row) => row.domain_pillar === 'physical_robotics')
+    if (p5CausalRows.length < 24) {
+      errors.push({
+        pass: 'policy',
+        table: 'real_world_rcts',
+        location: `${loaded.real_world_rcts.filePath}#physical_robotics`,
+        message: `Pass 4ap causal robotics lock violation: requires >= 24 physical_robotics studies (got ${p5CausalRows.length})`
+      })
+    }
+    const seenRegimes = new Set(
+      p5CausalRows.map((row) => (typeof row.institutional_regime === 'string' ? row.institutional_regime : ''))
+    )
+    for (const regime of p5RequiredRegimes) {
+      if (!seenRegimes.has(regime)) {
+        errors.push({
+          pass: 'policy',
+          table: 'real_world_rcts',
+          location: `${loaded.real_world_rcts.filePath}#regime:${regime}`,
+          message: `Pass 4ap causal robotics regime coverage violation: missing "${regime}"`
+        })
+      }
+    }
+
+    const p5Findings = parsed.synthesis_findings.filter(
+      (row) => typeof row.step_id === 'string' && row.step_id.startsWith('P5.')
+    )
+    if (p5Findings.length < 9) {
+      errors.push({
+        pass: 'policy',
+        table: 'synthesis_findings',
+        location: `${loaded.synthesis_findings.filePath}#P5.*`,
+        message: `Pass 4ap Paper VIII P5 findings lock violation: requires >= 9 P5.* findings (got ${p5Findings.length})`
+      })
+    }
+    const seenP5Steps = new Set<string>()
+    for (let i = 0; i < p5Findings.length; i += 1) {
+      const row = p5Findings[i]
+      if (!row) continue
+      const fid = String(row.finding_id ?? i)
+      const stepId = typeof row.step_id === 'string' ? row.step_id : ''
+      seenP5Steps.add(stepId)
+      const srcIds = Array.isArray(row.source_ids)
+        ? row.source_ids.filter((v): v is string => typeof v === 'string' && v.trim().length > 0)
+        : []
+      const counterEv =
+        typeof row.counter_evidence_and_limits === 'string' ? row.counter_evidence_and_limits.trim() : ''
+      const falsify = typeof row.falsification_trigger === 'string' ? row.falsification_trigger.trim() : ''
+      if (srcIds.length < 1 || counterEv.length === 0 || falsify.length === 0) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: `${loaded.synthesis_findings.filePath}#${fid}`,
+          message:
+            'Pass 4ap Paper VIII P5 finding completeness violation: requires >= 1 source_ids, non-empty counter_evidence_and_limits, and non-empty falsification_trigger'
+        })
+      }
+    }
+    for (const stepId of p5RequiredSteps) {
+      if (!seenP5Steps.has(stepId)) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: `${loaded.synthesis_findings.filePath}#${stepId}`,
+          message: `Pass 4ap Paper VIII P5 finding coverage violation: missing finding for "${stepId}"`
+        })
+      }
+    }
+
+    // 5. Phase 5 Zero-Synthetic-JSON-SHA Guard (preserves local_path === null validity for Phases 6-8)
+    const p4FrontierClaimOrgs = new Set(['openai', 'anthropic', 'google-deepmind', 'meta-ai', 'xai'])
+    const p4MacroProviders = new Set(['energy-grid', 'fred-bls'])
+    const ring2bSourceIds = new Set<string>()
+    const addRefIds = (row: ParsedRow): void => {
+      for (const field of [
+        'source_id',
+        'independent_source_id',
+        'source_ids',
+        'primary_source_ids',
+        'secondary_source_ids',
+        'tco_model_source_ids'
+      ] as const) {
+        const val = row[field]
+        if (typeof val === 'string' && val.length > 0) ring2bSourceIds.add(val)
+        else if (Array.isArray(val)) {
+          for (const item of val) {
+            if (typeof item === 'string' && item.length > 0) ring2bSourceIds.add(item)
+          }
+        }
+      }
+    }
+    for (const row of parsed.robot_platforms) addRefIds(row)
+    for (const row of parsed.robotics_deployments) addRefIds(row)
+    for (const row of parsed.embodied_models) addRefIds(row)
+    for (const row of parsed.occupation_exposure) addRefIds(row)
+    for (const row of parsed.supply_chokepoints) {
+      if (typeof row.id === 'string' && spofIdSet.has(row.id)) addRefIds(row)
+    }
+    for (const row of parsed.claim_audits) {
+      if (!(typeof row.issuer_org_id === 'string' && p4FrontierClaimOrgs.has(row.issuer_org_id))) addRefIds(row)
+    }
+    for (const row of parsed.macro_labor_series) {
+      if (typeof row.provider_id !== 'string' || !p4MacroProviders.has(row.provider_id)) addRefIds(row)
+    }
+    for (const row of p5CausalRows) addRefIds(row)
+    for (const row of ring2bForecasts) addRefIds(row)
+    for (const row of p5Findings) addRefIds(row)
+    for (const row of ring2bMilestoneRows) addRefIds(row)
+
+    for (let i = 0; i < parsed.sources.length; i += 1) {
+      const row = parsed.sources[i]
+      if (!row) continue
+      const sid = String(row.source_id ?? i)
+      if (!ring2bSourceIds.has(sid) || typeof row.content_sha256 !== 'string') continue
+      const syntheticHash = createHash('sha256')
+        .update(
+          JSON.stringify({
+            canonical_url: row.canonical_url,
+            source_kind: row.source_kind,
+            title: row.title,
+            authors_or_org: row.authors_or_org,
+            published_at: row.published_at
+          })
+        )
+        .digest('hex')
+      if (row.content_sha256 === syntheticHash) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: `${loaded.sources.filePath}#${sid}`,
+          message:
+            'Pass 4ap Phase 5 zero-synthetic-JSON-SHA guard violation: content_sha256 matches synthetic JSON.stringify metadata hash'
+        })
+      }
+    }
+  }
+
   const totalRows = Object.values(counts).reduce((acc, n) => acc + n, 0)
 
   return {

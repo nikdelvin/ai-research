@@ -1,0 +1,261 @@
+import { Database } from 'bun:sqlite'
+import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
+import { createHash } from 'node:crypto'
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join, resolve } from 'node:path'
+import { buildDatabase } from '../src/db-builder.ts'
+import {
+  buildPhase5CoverageInventory,
+  renderPhase5InventoryCsv,
+  renderPhase5InventoryHtml,
+  renderPhase5InventoryMarkdown
+} from '../src/phase5-inventory.ts'
+
+const REPO_ROOT = resolve(import.meta.dir, '../../..')
+
+const EXPECTED_DOMAIN_COUNTS: Readonly<Record<string, number>> = {
+  sources: 181,
+  robot_platforms: 15,
+  embodied_models: 27,
+  robotics_deployments: 107,
+  layer6_spof_nodes: 3,
+  occupation_exposure: 64,
+  physical_robotics_rcts: 24,
+  ring2b_claim_audits: 10,
+  ring2b_forecasts: 32,
+  milestones_findings_dossiers: 35
+}
+
+describe('phase5-inventory — 10-domain Phase 5 epistemic coverage & zero-gap lock', () => {
+  let sharedTmpDist = ''
+  let sharedDbPath = ''
+
+  beforeAll(() => {
+    sharedTmpDist = mkdtempSync(join(tmpdir(), 'ai-research-p5-inv-'))
+    const built = buildDatabase(REPO_ROOT, sharedTmpDist)
+    sharedDbPath = built.dbPath
+  }, 30_000)
+
+  afterAll(() => {
+    if (sharedTmpDist) {
+      rmSync(sharedTmpDist, { recursive: true, force: true })
+    }
+  })
+
+  test('live canonical DB achieves 0 unfilled_gap across all 10 Phase 5 domains (498 entities, 2,846 audited cells)', () => {
+    const report = buildPhase5CoverageInventory(REPO_ROOT, sharedDbPath)
+
+    expect(report.domains.length).toBe(10)
+    expect(report.totalAuditedCells).toBe(2846)
+    expect(report.epistemicTotals.unfilled_gap.count).toBe(0)
+
+    let grandTotal = 0
+    let totalEntities = 0
+    for (const d of report.domains) {
+      expect(d.entityCount).toBe(EXPECTED_DOMAIN_COUNTS[d.domain] ?? -1)
+      const sum =
+        d.counts.populated +
+        d.counts.not_applicable +
+        d.counts.undisclosed_proprietary +
+        d.counts.unreported +
+        d.counts.unfilled_gap
+      expect(sum).toBe(d.totalCells)
+      expect(d.counts.unfilled_gap).toBe(0)
+      grandTotal += d.totalCells
+      totalEntities += d.entityCount
+    }
+    expect(totalEntities).toBe(498)
+    expect(grandTotal).toBe(2846)
+
+    // Domain A strict zero-exemption SHA, local_path & dedicated URL lock
+    const domainA = report.rows.filter((r) => r.domain === 'sources')
+    expect(domainA.length).toBe(181)
+    for (const row of domainA) {
+      expect(row.cells.local_artifact_md?.state).toBe('populated')
+      expect(row.cells.provenance_grade?.state).toBe('populated')
+      expect(row.cells.license_spdx?.state).toBe('populated')
+      expect(row.cells.published_at?.state).toBe('populated')
+      expect(row.cells.sha256_integrity?.display.startsWith('phase2_model_card_sha:')).toBe(false)
+      expect(row.cells.sha256_integrity?.display.startsWith('unbacked:')).toBe(false)
+      expect(row.cells.sha256_integrity?.display).not.toBe('synthetic_json_sha')
+    }
+
+    // Verify all 47 Phase 5 papers carry OpenAlex citations post-RT-1 lookup
+    const papers = domainA.filter((r) => r.cells.paper_citation_count?.state !== 'not_applicable')
+    expect(papers.length).toBe(47)
+    expect(papers.every((r) => r.cells.paper_citation_count?.state === 'populated')).toBe(true)
+
+    // Renderers produce clean Markdown, CSV, and interactive HTML explorer
+    const md = renderPhase5InventoryMarkdown(report)
+    expect(md).toContain('# Phase 5 (Ring 2B — Paper VI) 10-Domain Epistemic Coverage Inventory & Zero-Gap Audit')
+    expect(md).toContain('Unfilled Gap: `0 / 2,846`')
+
+    // D1 lock: committed inventory Markdown matches freshly compiled SQLite output (timestamp-stripped)
+    const stripTimestamps = (s: string): string => s.replace(/^.*Generated.*\d{4}-\d{2}-\d{2}T.*$/gm, '').trimEnd()
+    const diskMd = readFileSync(join(REPO_ROOT, 'content/audits/phase5-coverage-inventory.md'), 'utf-8')
+    expect(stripTimestamps(diskMd)).toBe(stripTimestamps(md))
+
+    const csv = renderPhase5InventoryCsv(report)
+    const csvLines = csv.trim().split('\n')
+    expect(csvLines.length).toBe(2847)
+
+    const html = renderPhase5InventoryHtml(report)
+    expect(html).toContain('Phase 5 (Ring 2B) 10-Domain Epistemic Coverage Inventory')
+    expect(html).toContain('Export Filtered CSV')
+    for (const domainId of Object.keys(EXPECTED_DOMAIN_COUNTS)) {
+      expect(html).toContain(`"${domainId}"`)
+    }
+  }, 30_000)
+
+  test('anti-cheating negative test: synthetic JSON SHA, repeated-char SHA, bare-root URL, cached 404/410, and missing non-15-2051 Felten flip to unfilled_gap while 403/429 stay unreported', () => {
+    const tmpNeg = mkdtempSync(join(tmpdir(), 'ai-research-p5-inv-neg-'))
+    const clonedDbPath = join(tmpNeg, 'ai-research.sqlite')
+    const tmpMetaDir = join(tmpNeg, 'meta')
+    mkdirSync(tmpMetaDir, { recursive: true })
+    copyFileSync(sharedDbPath, clonedDbPath)
+
+    try {
+      const baseline = buildPhase5CoverageInventory(REPO_ROOT, clonedDbPath)
+      const candidates = baseline.rows.filter(
+        (r) =>
+          r.domain === 'sources' &&
+          r.cells.sha256_integrity?.state === 'populated' &&
+          r.cells.provenance_grade?.display === 'B_dedicated_primary_url'
+      )
+      const synShaRow = candidates[0]
+      const repShaRow = candidates[1]
+      const bareUrlRow = candidates[2]
+      const urlRow404 = candidates[3]
+      const urlRow410 = candidates[4]
+      const urlRow403 = candidates[5]
+      const urlRow429 = candidates[6]
+      expect(synShaRow).toBeDefined()
+      expect(repShaRow).toBeDefined()
+      expect(bareUrlRow).toBeDefined()
+      expect(urlRow404).toBeDefined()
+      expect(urlRow410).toBeDefined()
+      expect(urlRow403).toBeDefined()
+      expect(urlRow429).toBeDefined()
+
+      const db = new Database(clonedDbPath)
+      let url404 = ''
+      let url410 = ''
+      let url403 = ''
+      let url429 = ''
+      try {
+        const synMeta = db
+          .query(
+            'SELECT canonical_url, source_kind, title, authors_or_org, published_at FROM sources WHERE source_id = ?'
+          )
+          .get(synShaRow?.entity_id ?? '') as {
+          canonical_url: string
+          source_kind: string
+          title: string
+          authors_or_org: string
+          published_at: string
+        }
+        const syntheticHash = createHash('sha256').update(JSON.stringify(synMeta)).digest('hex')
+
+        const getUrl = (sid: string): string =>
+          (
+            db.query('SELECT canonical_url FROM sources WHERE source_id = ?').get(sid) as {
+              canonical_url: string
+            } | null
+          )?.canonical_url ?? ''
+
+        url404 = getUrl(urlRow404?.entity_id ?? '')
+        url410 = getUrl(urlRow410?.entity_id ?? '')
+        url403 = getUrl(urlRow403?.entity_id ?? '')
+        url429 = getUrl(urlRow429?.entity_id ?? '')
+
+        db.query('UPDATE sources SET content_sha256 = ? WHERE source_id = ?').run(
+          syntheticHash,
+          synShaRow?.entity_id ?? ''
+        )
+        db.query('UPDATE sources SET content_sha256 = ? WHERE source_id = ?').run(
+          'a'.repeat(64),
+          repShaRow?.entity_id ?? ''
+        )
+        db.query('UPDATE sources SET canonical_url = ? WHERE source_id = ?').run(
+          'https://example.org/',
+          bareUrlRow?.entity_id ?? ''
+        )
+        db.query('UPDATE sources SET content_sha256 = NULL WHERE source_id IN (?, ?, ?, ?)').run(
+          urlRow404?.entity_id ?? '',
+          urlRow410?.entity_id ?? '',
+          urlRow403?.entity_id ?? '',
+          urlRow429?.entity_id ?? ''
+        )
+        db.query('UPDATE occupation_exposure SET felten_aioe_score = NULL WHERE soc_or_isco_code = ?').run('53-7062')
+      } finally {
+        db.close()
+      }
+
+      writeFileSync(
+        join(tmpMetaDir, 'dead-404.meta.json'),
+        JSON.stringify({ url: url404, status: 404, fetched_at: '2099-01-01T00:00:00Z' }),
+        'utf-8'
+      )
+      writeFileSync(
+        join(tmpMetaDir, 'dead-410.meta.json'),
+        JSON.stringify({ url: url410, status: 410, fetched_at: '2099-01-01T00:00:00Z' }),
+        'utf-8'
+      )
+      writeFileSync(
+        join(tmpMetaDir, 'waf-403.meta.json'),
+        JSON.stringify({ url: url403, status: 403, fetched_at: '2099-01-01T00:00:00Z' }),
+        'utf-8'
+      )
+      writeFileSync(
+        join(tmpMetaDir, 'rate-429.meta.json'),
+        JSON.stringify({ url: url429, status: 429, fetched_at: '2099-01-01T00:00:00Z' }),
+        'utf-8'
+      )
+
+      const tampered = buildPhase5CoverageInventory(REPO_ROOT, clonedDbPath, { extraMetaDirs: [tmpMetaDir] })
+      expect(tampered.epistemicTotals.unfilled_gap.count).toBeGreaterThanOrEqual(6)
+
+      const findSrc = (sid: string | undefined) =>
+        tampered.rows.find((r) => r.domain === 'sources' && r.entity_id === sid)
+      expect(findSrc(synShaRow?.entity_id)?.cells.sha256_integrity).toEqual({
+        state: 'unfilled_gap',
+        reason: null,
+        display: 'synthetic_json_sha'
+      })
+      expect(findSrc(repShaRow?.entity_id)?.cells.sha256_integrity?.state).toBe('unfilled_gap')
+      expect(findSrc(bareUrlRow?.entity_id)?.cells.provenance_grade?.state).toBe('unfilled_gap')
+      expect(findSrc(urlRow404?.entity_id)?.cells.sha256_integrity).toEqual({
+        state: 'unfilled_gap',
+        reason: null,
+        display: 'dead_url_http_404'
+      })
+      expect(findSrc(urlRow410?.entity_id)?.cells.sha256_integrity).toEqual({
+        state: 'unfilled_gap',
+        reason: null,
+        display: 'dead_url_http_410'
+      })
+      expect(findSrc(urlRow403?.entity_id)?.cells.sha256_integrity).toEqual({
+        state: 'unreported',
+        reason: 'waf_blocked_403_no_bypass',
+        display: 'null (WAF/403)'
+      })
+      expect(findSrc(urlRow429?.entity_id)?.cells.sha256_integrity).toEqual({
+        state: 'unreported',
+        reason: 'rate_limited_429_no_bypass',
+        display: 'null (HTTP 429 rate-limited)'
+      })
+
+      const badFelten = tampered.rows.find(
+        (r) => r.domain === 'occupation_exposure' && r.entity_label.startsWith('53-7062 ')
+      )
+      expect(badFelten?.cells.felten_aioe_score).toEqual({
+        state: 'unfilled_gap',
+        reason: null,
+        display: 'missing_felten_aioe'
+      })
+    } finally {
+      rmSync(tmpNeg, { recursive: true, force: true })
+    }
+  }, 30_000)
+})

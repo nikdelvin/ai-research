@@ -2,7 +2,7 @@
 
 > **Academic Research & Non-Investment-Advice Notice**: Every monograph, entity catalog, supply-chain audit, labor-economics simulation, and pre-registered forecast in `content/robotics/` constitutes strictly reproducible academic industrial-organization, robotics, and labor-economics research anchored to audited public filings (`SEC EDGAR`, `USGS`, `IEA`), official statistical agencies (`FRED`, `BLS`, `BEA`, `O*NET`, `OEWS`, `Eurostat`, `OECD`, `ILOSTAT`, `World Bank`), industry trackers (`IFR`, `Omdia`, `Counterpoint`), OpenAlex `CC0` citation metadata, and primary engineering disclosures (`SHA-256` verified where reachable; honest `null` on WAF-`403` hosts). Nothing in this directory is financial, securities, trading, legal, or investment advice. Zero cross-unit or cross-country grand means are pooled.
 >
-> **Live Canonical Snapshot (`dist/ai-research.sqlite` post-Wave 3)**: `12` flat-topology Ring 2B Markdown files (`9` monographs `P5.01`–`P5.09` + `2` 1:1 entity catalogs + this index; `0` retired files) · `10` Ring 2B SQL views · `15` `robot_platforms` (`12` bipedal + `1` wheeled + `2` mature controls) · `27` `embodied_models` (`4/4` architectures, `11 L0 / 7 L1 / 5 L2 / 3 L3 / 1 L4`, `19/19` OpenAlex `CC0` citation hits) · `107` `robotics_deployments` · `64` `occupation_exposure` (`63/64` Felten `AIOE`, `15-2051` honest `null`) · `24` `physical_robotics` causal studies · `10` Ring 2B `claim_audits` · `32` Ring 2B `forecasts` (`33` in `v_robotics_forecast_scorecard`) · `3/3` Layer-6 SPOFs (`19/19` DAG audited & blocker-linked) · `14` Ring 2B milestones (`69` repo-wide) · `181` Phase 5 canonical sources (`100.0%` local `.md`; `1,996/1,996` repo-wide).
+> **Live Canonical Snapshot (`dist/ai-research.sqlite` post-Wave 4)**: `12` flat-topology Ring 2B Markdown files (`9` monographs `P5.01`–`P5.09` + `2` 1:1 entity catalogs + this index; `0` retired files) · `10` Ring 2B SQL views · `15` `robot_platforms` (`12` bipedal + `1` wheeled + `2` mature controls) · `27` `embodied_models` (`4/4` architectures, `11 L0 / 7 L1 / 5 L2 / 3 L3 / 1 L4`, `47/47` Phase 5 papers OpenAlex-cited) · `107` `robotics_deployments` · `64` `occupation_exposure` (`63/64` Felten `AIOE`, `15-2051` honest `null`) · `24` `physical_robotics` causal studies · `10` Ring 2B `claim_audits` · `32` Ring 2B `forecasts` (`33` in `v_robotics_forecast_scorecard`) · `3/3` Layer-6 SPOFs (`19/19` DAG audited & blocker-linked) · `14` Ring 2B milestones (`69` repo-wide) · `181` Phase 5 canonical sources (`100.0%` local `.md`; `1,996/1,996` repo-wide) · [`inventory:phase5`](../audits/phase5-coverage-inventory.md) (`0 / 2,846` `unfilled_gap`).
 
 ---
 
@@ -57,7 +57,7 @@ All `3` Layer-6 robotics chokepoints are audited, linked to `blk/geopolitical-ch
 
 ---
 
-## 4. Ring 2B SQLite Views (`10 / 57`) & Analytical CLI Suites (`5` Commands)
+## 4. Ring 2B SQLite Views (`10 / 57`) & Analytical CLI Suites (`6` Commands)
 
 | SQLite View (`dist/views/<name>.json`) | Backing CLI Command | Purpose |
 | :--- | :--- | :--- |
@@ -71,10 +71,11 @@ All `3` Layer-6 robotics chokepoints are audited, linked to `blk/geopolitical-ch
 | `v_robotics_tco_replacement_curves` | `bun run analyze:robotics-tco [--json]` | CRF robot-FTE TCO breakeven & `2030–2040` sector S-curves (`64` SOCs) |
 | `v_dual_front_exposure_summary` | `bun run analyze:dual-front [--json]` | `9` non-pooled sectors, inclusion-exclusion pincer & `2030–2040` macro shock |
 | `v_robotics_forecast_scorecard` | `bun run score-forecasts [--json]` | `33`-row Ring 2B forecast slice (`32` P5 + `1` legacy Tesla `20k/wk` anchor) |
+| `phase5-coverage-inventory` | `bun run inventory:phase5 [--json] [--write]` | 10-domain 5-state epistemic audit (`498` entities, **`0 / 2,846` `unfilled_gap`**) |
 
 ---
 
 ## 5. Cross-Ring Indexes & Canonical Governance
 
-- **Upstream & Peer Master Indexes**: [Ring 2 Macro, Infra & 19-Node SPOF DAG](../macro/README.md) · [Ring 4 Audits, Security & Inventories](../audits/README.md) · [Tier-1 Model Dossiers](../models/README.md) · [Structural Blockers (`13/13`) & Regimes (`5/5`)](../audits/structural-blockers-and-regimes.md) · [`SPEC.md` §4.3B](../../SPEC.md)
+- **Upstream & Peer Master Indexes**: [Phase 5 Epistemic Inventory (`0 / 2,846`)](../audits/phase5-coverage-inventory.md) · [Ring 2 Macro, Infra & 19-Node SPOF DAG](../macro/README.md) · [Ring 4 Audits, Security & Inventories](../audits/README.md) · [Tier-1 Model Dossiers](../models/README.md) · [Structural Blockers (`13/13`) & Regimes (`5/5`)](../audits/structural-blockers-and-regimes.md) · [`SPEC.md` §4.3B](../../SPEC.md)
 - **Key Open-Source VLA Verbatim Cards (`Apache-2.0`, Pass `4a` SHA-Verified)**: [`vla-github-isaac-groot.md`](../sources/open-cards/vla-github-isaac-groot.md) · [`vla-github-openpi.md`](../sources/open-cards/vla-github-openpi.md) · [`vla-github-unitree-unifolm.md`](../sources/open-cards/vla-github-unitree-unifolm.md) · [`vla-hf-lerobot-smolvla-base.md`](../sources/open-cards/vla-hf-lerobot-smolvla-base.md)

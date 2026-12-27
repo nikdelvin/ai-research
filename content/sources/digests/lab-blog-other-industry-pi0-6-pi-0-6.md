@@ -12,7 +12,7 @@
 | **Published** | `2025-11-17` |
 | **Canonical URL** | https://www.pi.website/download/pistar06.pdf |
 | **License / Terms** | `Proprietary` |
-| **Provenance SHA-256** | `309c297bdc67497d5fc2f23abc265483321bfd47d06906de2299857a4f7421d7` |
+| **Provenance SHA-256** | `n/a` |
 
 ## Linked Canonical Models
 
