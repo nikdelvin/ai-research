@@ -1,7 +1,12 @@
 import { createHash } from 'node:crypto'
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { DATASET_MANIFEST, type DatasetTableName, PERMISSIVE_SNAPSHOT_LICENSES } from '@ai-research/schema'
+import {
+  DATASET_MANIFEST,
+  type DatasetTableName,
+  PERMISSIVE_SNAPSHOT_LICENSES,
+  SecurityDomainSchema
+} from '@ai-research/schema'
 import { type LoadedDataset, loadDataset } from './loader.ts'
 
 export type ParsedRow = Readonly<Record<string, unknown>>
@@ -4379,6 +4384,164 @@ export const validateDataset = (rootDir: string): ValidationReport => {
         table: 'forecasts',
         location: loc,
         message: `macro_regime simplex at ${resDate} sums to ${sum.toFixed(6)} (expected 1.000 ± 0.001)`
+      })
+    }
+  }
+
+  // Pass 4ag: Global shell-$-corruption, encoding hygiene, bare-root URLs, source artifact integrity, and Phase 4 structural locks
+  const shellDollarCorruptRe =
+    /(?:^|[\s(])(?:\.\d+[BMKT]\b|,[0-9]{3}(?:,[0-9]{3})*\b)|(?:USD|US)\s+\.[0-9]|\$\s+[BMKT]\b/
+  const hasDisallowedControlOrReplacementChar = (text: string): boolean => {
+    for (let idx = 0; idx < text.length; idx += 1) {
+      const code = text.charCodeAt(idx)
+      if (code === 0xfffd || code <= 0x08 || code === 0x0b || code === 0x0c || (code >= 0x0e && code <= 0x1f)) {
+        return true
+      }
+    }
+    return false
+  }
+  const unlinkedDigestRe = /Total Linked Rows(?:\*\*:\s*`0`|:\s*0\b)/
+
+  const scanStringsForPass4ag = (val: unknown, table: DatasetTableName, location: string): void => {
+    if (typeof val === 'string') {
+      if (shellDollarCorruptRe.test(val)) {
+        errors.push({
+          pass: 'policy',
+          table,
+          location,
+          message: `Pass 4ag anti-shell-$-corruption guard: suspicious truncated currency/magnitude token in "${val.slice(0, 120)}"`
+        })
+      }
+      if (hasDisallowedControlOrReplacementChar(val)) {
+        errors.push({
+          pass: 'policy',
+          table,
+          location,
+          message:
+            'Pass 4ag encoding/control-character hygiene guard: disallowed U+FFFD or ASCII control character detected'
+        })
+      }
+      return
+    }
+    if (Array.isArray(val)) {
+      for (let idx = 0; idx < val.length; idx += 1) {
+        scanStringsForPass4ag(val[idx], table, `${location}[${idx}]`)
+      }
+      return
+    }
+    if (val && typeof val === 'object') {
+      for (const [key, nested] of Object.entries(val)) {
+        scanStringsForPass4ag(nested, table, `${location}.${key}`)
+      }
+    }
+  }
+
+  for (const spec of DATASET_MANIFEST) {
+    const tableRows = parsed[spec.table]
+    for (let i = 0; i < tableRows.length; i += 1) {
+      scanStringsForPass4ag(tableRows[i], spec.table, `${spec.filePath}[${i}]`)
+    }
+  }
+
+  const seenLocalPaths = new Map<string, string>()
+  for (let i = 0; i < parsed.sources.length; i += 1) {
+    const row = parsed.sources[i]
+    if (!row) continue
+    const sourceId = String(row.source_id ?? i)
+    const loc = `${loaded.sources.filePath}#${sourceId}`
+    const url = typeof row.canonical_url === 'string' ? row.canonical_url : ''
+    let isBareRoot = false
+    try {
+      const parsedUrl = new URL(url)
+      isBareRoot =
+        parsedUrl.pathname === '/' || parsedUrl.pathname === '/press/' || parsedUrl.pathname === '/investors/'
+    } catch {
+      isBareRoot = true
+    }
+    if (isBareRoot) {
+      errors.push({
+        pass: 'policy',
+        table: 'sources',
+        location: loc,
+        message: `Pass 4ag global bare-root URL guard: canonical_url "${url}" must point to a dedicated primary resource`
+      })
+    }
+
+    const localPath = typeof row.local_path === 'string' && row.local_path.length > 0 ? row.local_path : null
+    if (localPath !== null) {
+      const existing = seenLocalPaths.get(localPath)
+      if (existing !== undefined) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4ag duplicate local_path "${localPath}" already claimed by "${existing}"`
+        })
+      } else {
+        seenLocalPaths.set(localPath, sourceId)
+      }
+      if (localPath.startsWith('content/sources/digests/')) {
+        const absDigest = join(rootDir, localPath)
+        if (existsSync(absDigest)) {
+          const digestBody = readFileSync(absDigest, 'utf-8')
+          if (unlinkedDigestRe.test(digestBody)) {
+            errors.push({
+              pass: 'policy',
+              table: 'sources',
+              location: loc,
+              message: `Pass 4ag unlinked digest guard: "${localPath}" reports Total Linked Rows = 0`
+            })
+          }
+        }
+      }
+    }
+  }
+
+  for (const sub of ['open-cards', 'digests'] as const) {
+    const dir = join(rootDir, 'content', 'sources', sub)
+    if (!existsSync(dir)) continue
+    for (const entry of readdirSync(dir)) {
+      if (!entry.endsWith('.md')) continue
+      const rel = `content/sources/${sub}/${entry}`
+      if (!seenLocalPaths.has(rel)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: rel,
+          message: `Pass 4ag orphan source artifact guard: "${rel}" is not referenced by any sources.jsonl local_path`
+        })
+      }
+    }
+  }
+
+  for (let i = 0; i < parsed.blockers.length; i += 1) {
+    const row = parsed.blockers[i]
+    if (!row) continue
+    const id = String(row.id ?? i)
+    const srcIds = Array.isArray(row.source_ids) ? row.source_ids : []
+    if (srcIds.length < 1) {
+      errors.push({
+        pass: 'policy',
+        table: 'blockers',
+        location: `${loaded.blockers.filePath}#${id}`,
+        message: 'Pass 4ag blocker citation lock: every blocker requires at least 1 primary source_ids entry'
+      })
+    }
+  }
+
+  const presentSecurityDomains = new Set<string>()
+  for (const row of parsed.security_audits) {
+    if (typeof row.security_domain === 'string') {
+      presentSecurityDomains.add(row.security_domain)
+    }
+  }
+  for (const domain of SecurityDomainSchema.options) {
+    if (!presentSecurityDomains.has(domain)) {
+      errors.push({
+        pass: 'policy',
+        table: 'security_audits',
+        location: `${loaded.security_audits.filePath}#domain:${domain}`,
+        message: `Pass 4ag 8/8 security domain lock: missing security_domain "${domain}"`
       })
     }
   }

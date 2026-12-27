@@ -1,13 +1,13 @@
 # Ring 1B (Phase 3) 5-Domain Epistemic Coverage Inventory & Zero-Gap Audit
 
-> **Total Audited Cells**: `1,306` across `5` Ring 1B domains  
-> **Epistemic Totals**: Populated `1127` (`86.3%`) · Not Applicable `108` (`8.3%`) · Undisclosed Proprietary `28` (`2.1%`) · Unreported `43` (`3.3%`) · **Unfilled Gap: `0 / 1306` (`0%`)**
+> **Total Audited Cells**: `1,312` across `5` Ring 1B domains  
+> **Epistemic Totals**: Populated `1132` (`86.3%`) · Not Applicable `109` (`8.3%`) · Undisclosed Proprietary `28` (`2.1%`) · Unreported `43` (`3.3%`) · **Unfilled Gap: `0 / 1312` (`0%`)**
 
 ## Domain Summary
 
 | Domain | Entities | Cells | Populated | N/A | Undisclosed Proprietary | Unreported | Unfilled Gap |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Domain A: Phase 3 PrimarySources | 115 | 690 | 594 | 78 | 0 | 18 | **0** |
+| Domain A: Phase 3 PrimarySources | 116 | 696 | 599 | 79 | 0 | 18 | **0** |
 | Domain B: Training Data Sources (37) | 37 | 222 | 162 | 29 | 28 | 3 | **0** |
 | Domain C: Open Reference Corpora | 23 | 138 | 138 | 0 | 0 | 0 | **0** |
 | Domain D: 28 Scientific Fields | 28 | 168 | 145 | 1 | 0 | 22 | **0** |
@@ -23,7 +23,7 @@
 | `ring2b_pending_wave3b` | 3 |
 | `unindexed_non_doi_paper` | 1 |
 
-## Domain A: Phase 3 PrimarySources (115 rows)
+## Domain A: Phase 3 PrimarySources (116 rows)
 
 | Entity ID | provenance_grade | local_artifact_md | sha256_integrity | paper_citation_count | license_spdx | published_at |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -136,6 +136,7 @@
 | `src-stack-exchange-qa-collapse-2026` | B_dedicated_primary_url | digest_md | 813be623dbd8 | `not_applicable` (n/a (non-paper)) | CC-BY-SA-4.0 | 2026-12-25 |
 | `src-system-card-claude-4-2025` | B_dedicated_primary_url | digest_md | 7f40d9846dd3 | `not_applicable` (n/a (non-paper)) | Proprietary | 2025-05-22 |
 | `src-system-card-gpt-4o-2024` | B_dedicated_primary_url | digest_md | 347ca1d4e6ca | `not_applicable` (n/a (non-paper)) | Proprietary | 2024-08-08 |
+| `src-system-card-openai-o1-2024` | B_dedicated_primary_url | digest_md | 2ab755826ab0 | `not_applicable` (n/a (non-paper)) | Proprietary | 2024-09-12 |
 | `src-system-card-openai-o3-2025` | B_dedicated_primary_url | digest_md | ab10eee2a353 | `not_applicable` (n/a (non-paper)) | Proprietary | 2025-04-16 |
 | `src-wave3-anthropic-zdr-efs-privacy-2025-2026` | B_dedicated_primary_url | digest_md | 859b31465d9b | `not_applicable` (n/a (non-paper)) | Proprietary | 2026-06-01 |
 | `src-wave3-cursor-privacy-mode-soc2-2025-2026` | B_dedicated_primary_url | digest_md | a81bc62e1779 | `not_applicable` (n/a (non-paper)) | Proprietary | 2026-04-01 |

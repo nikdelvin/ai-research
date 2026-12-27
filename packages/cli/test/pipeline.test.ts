@@ -5091,4 +5091,213 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       rmSync(tmp, { recursive: true, force: true })
     }
   })
+
+  test('Pass 4ag enforces shell-$-corruption, encoding hygiene, bare-root URLs, unique/linked/non-orphan artifacts & Phase 4 locks', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-pass4ag-'))
+    try {
+      copyRepoToTmp(tmp)
+
+      // 1 & 2. Shell-$-corruption and encoding/control-character hygiene
+      const sourcesPath = join(tmp, 'data', 'observations', 'sources.jsonl')
+      const origSources = readFileSync(sourcesPath, 'utf-8').trimEnd()
+      const validExistingDigest = 'content/sources/digests/src-cyber-cisa-kev-catalog-2026.md'
+      const badLocalDigestRel = 'content/sources/digests/unlinked-p4ag-test.md'
+      const orphanDigestRel = 'content/sources/digests/orphan-p4ag.md'
+      mkdirSync(join(tmp, 'content', 'sources', 'digests'), { recursive: true })
+      writeFileSync(
+        join(tmp, badLocalDigestRel),
+        '# Unlinked Digest Test\n\n- **Total Linked Rows**: `0`\n\nBody padding to ensure realistic digest size for Pass 4ag testing.\n',
+        'utf-8'
+      )
+      writeFileSync(
+        join(tmp, orphanDigestRel),
+        '# Orphan Digest Test\n\nThis digest is intentionally unreferenced by sources.jsonl.\n',
+        'utf-8'
+      )
+
+      // Pick an existing non-null local_path to duplicate
+      const firstLocalSrc = origSources
+        .split('\n')
+        .map((line) => JSON.parse(line) as { source_id: string; local_path?: string | null })
+        .find((s) => typeof s.local_path === 'string' && s.local_path.startsWith('content/sources/digests/'))
+      const dupTargetPath = firstLocalSrc?.local_path ?? validExistingDigest
+
+      const badSources = [
+        {
+          source_id: 'src-p4ag-shell-corrupt',
+          source_kind: 'policy_doc',
+          title: 'Budget hit .5B and USD .4B after shell stripping',
+          authors_or_org: 'Test Org',
+          published_at: '2026-12-27',
+          captured_at: '2026-12-27T00:00:00Z',
+          canonical_url: 'https://example.org/p4ag/shell-corrupt',
+          license_spdx: 'CC-BY-4.0',
+          storage_mode: 'metadata_only'
+        },
+        {
+          source_id: 'src-p4ag-ctrl-encoding',
+          source_kind: 'policy_doc',
+          title: 'Corrupt \uFFFD and bell \x07 characters',
+          authors_or_org: 'Test Org',
+          published_at: '2026-12-27',
+          captured_at: '2026-12-27T00:00:00Z',
+          canonical_url: 'https://example.org/p4ag/ctrl-encoding',
+          license_spdx: 'CC-BY-4.0',
+          storage_mode: 'metadata_only'
+        },
+        {
+          source_id: 'src-p4ag-bare-root',
+          source_kind: 'lab_blog',
+          title: 'Bare Root Homepage Test',
+          authors_or_org: 'Test Org',
+          published_at: '2026-12-27',
+          captured_at: '2026-12-27T00:00:00Z',
+          canonical_url: 'https://example.org/',
+          license_spdx: 'CC-BY-4.0',
+          storage_mode: 'metadata_only'
+        },
+        {
+          source_id: 'src-p4ag-bare-press',
+          source_kind: 'lab_blog',
+          title: 'Bare Press Hub Test',
+          authors_or_org: 'Test Org',
+          published_at: '2026-12-27',
+          captured_at: '2026-12-27T00:00:00Z',
+          canonical_url: 'https://example.org/press/',
+          license_spdx: 'CC-BY-4.0',
+          storage_mode: 'metadata_only'
+        },
+        {
+          source_id: 'src-p4ag-dup-local',
+          source_kind: 'policy_doc',
+          title: 'Duplicate Local Path Test',
+          authors_or_org: 'Test Org',
+          published_at: '2026-12-27',
+          captured_at: '2026-12-27T00:00:00Z',
+          canonical_url: 'https://example.org/p4ag/dup-local',
+          license_spdx: 'CC-BY-4.0',
+          storage_mode: 'structured_digest_only',
+          content_sha256: null,
+          local_path: dupTargetPath
+        },
+        {
+          source_id: 'src-p4ag-unlinked-digest',
+          source_kind: 'policy_doc',
+          title: 'Unlinked Digest Test',
+          authors_or_org: 'Test Org',
+          published_at: '2026-12-27',
+          captured_at: '2026-12-27T00:00:00Z',
+          canonical_url: 'https://example.org/p4ag/unlinked-digest',
+          license_spdx: 'CC-BY-4.0',
+          storage_mode: 'structured_digest_only',
+          content_sha256: null,
+          local_path: badLocalDigestRel
+        }
+      ]
+      writeFileSync(sourcesPath, `${origSources}\n${badSources.map((r) => JSON.stringify(r)).join('\n')}\n`, 'utf-8')
+
+      // 5a. Blocker with empty source_ids
+      appendFileSync(
+        join(tmp, 'data', 'registries', 'blockers.yaml'),
+        `
+- id: blk/p4ag-uncited
+  order: 97
+  name: "Uncited Blocker Test"
+  ring: "3"
+  mechanism: "Tests Pass 4ag requiring every blocker to carry >= 1 source_ids entry."
+  affected_field_ids: []
+  linked_chokepoint_ids: []
+  source_ids: []
+  tracking_indicators: ["test-metric"]
+  current_severity_1_5: 3
+  bull_falsification_trigger: "Valid bull trigger."
+  bear_confirmation_trigger: "Valid bear trigger."
+`
+      )
+
+      // 5b. Remove one security_domain completely
+      const secPath = join(tmp, 'data', 'audits', 'security-audits.jsonl')
+      const filteredSec = readFileSync(secPath, 'utf-8')
+        .trim()
+        .split('\n')
+        .filter(
+          (line) => (JSON.parse(line) as { security_domain: string }).security_domain !== 'data_poisoning_supply_chain'
+        )
+      writeFileSync(secPath, `${filteredSec.join('\n')}\n`, 'utf-8')
+
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.pass === 'policy' && e.location.includes('sources.jsonl') && e.message.includes('anti-shell-$-corruption')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.pass === 'policy' &&
+            e.location.includes('sources.jsonl') &&
+            e.message.includes('encoding/control-character hygiene')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.pass === 'policy' &&
+            e.location.includes('src-p4ag-bare-root') &&
+            e.message.includes('bare-root URL guard')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.pass === 'policy' &&
+            e.location.includes('src-p4ag-bare-press') &&
+            e.message.includes('bare-root URL guard')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.pass === 'policy' &&
+            e.location.includes('src-p4ag-dup-local') &&
+            e.message.includes('duplicate local_path')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.pass === 'policy' &&
+            e.location.includes('src-p4ag-unlinked-digest') &&
+            e.message.includes('unlinked digest guard')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.pass === 'policy' && e.location === orphanDigestRel && e.message.includes('orphan source artifact guard')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.pass === 'policy' &&
+            e.table === 'blockers' &&
+            e.location.includes('blk/p4ag-uncited') &&
+            e.message.includes('blocker citation lock')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.pass === 'policy' &&
+            e.table === 'security_audits' &&
+            e.message.includes('missing security_domain "data_poisoning_supply_chain"')
+        )
+      ).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  })
 })

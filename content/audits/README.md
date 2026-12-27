@@ -1,11 +1,11 @@
 # Ring 4 Master Index — Measurement Validity, 6-Domain Defensive AI Security, Forecasts & Epistemic Inventories (`content/audits/`)
 
 > **Defensive-Only & Academic Non-Investment-Advice Notice**: Every security audit in `content/audits/` stores strictly aggregate metrics, published evaluation citations, institutional timelines, and defensive posture ONLY — zero exploit code, zero weaponized prompts, zero malware artifacts, and zero actionable CBRN protocols (`Validator Pass 4ae`). Economic and forecast analyses are strictly reproducible academic research, not investment advice.  
-> **Live Canonical Snapshot**: `9` Phase 4 Ring 4 monographs (`P4.24`–`P4.32`) + [`structural-blockers-and-regimes.md`](./structural-blockers-and-regimes.md) (`13/13` blockers, `5/5` regimes) + `2` Phase 2–3 epistemic inventories (`0` `unfilled_gap`).
+> **Live Canonical Snapshot**: `9` Phase 4 Ring 4 monographs (`P4.24`–`P4.32`) + [`structural-blockers-and-regimes.md`](./structural-blockers-and-regimes.md) (`13/13` blockers, `5/5` regimes) + `3` Phase 2–4 epistemic inventories (`0` `unfilled_gap`).
 
 ---
 
-## 1. Complete Ring 4 Monograph & Registry Index (`10` Phase 4 Files + `2` Inventories)
+## 1. Complete Ring 4 Monograph & Registry Index (`10` Phase 4 Files + `3` Inventories)
 
 | Step / Type | Dossier | Primary Surface | Key Live Headline |
 | :---: | :--- | :--- | :--- |
@@ -20,7 +20,8 @@
 | `P4.32` | [Pre-Registered Multi-Decade Forecast Set v1](./preregistered-forecasts-v1.md) | `v_forecast_scorecard` | `56` rows (`34+22`), `6` resolved, `55/56` SHA, `2030`/`2040` simplices |
 | Registry | [Structural Blockers (`13/13`) & Regimes (`5/5`)](./structural-blockers-and-regimes.md) | `blockers`, `regimes` | `13/13` cited blockers + `5/5` regimes w/ live `2030`/`2040` odds |
 | Phase 2 | [Model Coverage Epistemic Inventory](./model-coverage-inventory.md) | `inventory:models` | `1,199` models, `0 / 17,985` `unfilled_gap` |
-| Phase 3 | [Ring 1B Epistemic Coverage Inventory](./ring1b-coverage-inventory.md) | `inventory:ring1b` | `5` domains, `0 / 1,306` `unfilled_gap` |
+| Phase 3 | [Ring 1B Epistemic Coverage Inventory](./ring1b-coverage-inventory.md) | `inventory:ring1b` | `5` domains, `0 / 1,312` `unfilled_gap` |
+| Phase 4 | [Phase 4 Epistemic Coverage Inventory](./phase4-coverage-inventory.md) | `inventory:phase4` | `11` domains, `1,316` entities, `0 / 7,856` `unfilled_gap` |
 
 ---
 

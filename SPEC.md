@@ -1,6 +1,6 @@
 # `ai-research` — Master Technical and Scientific Specification
 
-> **Version**: `1.4.0-spec` (8-Paper / 10-Lens / 55-Table / 114-Step Program incl. Paper VIII Cross-Domain Epilogue; Phases 2 & 3 Zero-Gap & Zero-Flaw Convergence Certified: `43,389` Canonical Rows Across `39` Populated / `55` Registered Tables, **Ring 1A** `1,199` Deduplicated Models `0 / 17,985` `unfilled_gap` & `9,223` Evals, **Ring 1B** 5-Domain `0 / 1,306` `unfilled_gap`, `115/115` Phase 3 Local `.md`, `23/23` Open Corpora [`333` `E1` Mixes], `28/28` Dedicated Field Dossiers, `96` `E1–E4` Usage Records Across `22/22` Tier-1 Models, `46` Global Copyright Milestones Across `7` Jurisdictions, `33/33` Zero-Auth Zero-Diff Adapters + `1` Optional `.env` Adapter & Pass `3e` / `4a–4r` Scientific-Integrity Suite)  
+> **Version**: `1.4.1-spec` (8-Paper / 10-Lens / 55-Table / 114-Step Program incl. Paper VIII Cross-Domain Epilogue; Phases 2–4 Zero-Gap Convergence Certified: `61,407` Canonical Rows Across `47` Populated / `55` Registered Tables, `1,828/1,828` Local Source `.md` [`268` Open-Cards + `1,560` Digests], **Ring 1A** `1,199` Deduplicated Models `0 / 17,985` `unfilled_gap` & `9,162` Evals, **Ring 1B** 5-Domain `0 / 1,312` `unfilled_gap`, **Phase 4** 11-Domain `0 / 7,856` `unfilled_gap` [`652` Sources, `19` SPOFs, `101` DCs, `121` SEC Filings, `52` Deals, `8` Bubbles, `47` RCTs/`6` Pillars, `39` Claim Audits, `181` Security Audits Across `8/8` Domains, `56` Forecasts, `13` Blockers + `5` Regimes + `22` Tier-1 Dossiers], `41/41` Zero-Auth Zero-Diff Adapters + `1` Optional `.env` Adapter, `48` SQL / `49` JSON Views, `47` Parquet, Croissant `0.4.0-phase4` & Pass `3e` / `4a–4ag` Scientific-Integrity Suite)  
 > **Status**: Executing Atomic Roadmap ([ROADMAP.md](./ROADMAP.md)) · Clean-Session Guide ([AGENTS.md](./AGENTS.md))  
 > **Scope**: Empirical AI Progression (2017–Present), Global Training-Data Universe, Physical & Macroeconomic Sustainability (1840–Present), Embodied AI & Repetitive-Workspace Labor Replacement (2015–2040+), Long-Durée Historical/Geopolitical Cycles, Documentary Psychobiography & Power Networks (*Figures Behind*), Multi-Decade Trajectory Forecasting (2025–2040+), and Cross-Domain Coupled-System Synthesis (*Paper VIII*)  
 > **Architecture**: Hybrid Data-First Repository (`Bun/TypeScript` + `Zod v4` + `bun:sqlite`/Parquet + `Astro Starlight/React 19` 10-Lens Observatory + `Python/uv/PyMC/Quarto` 8-Paper Statistical Suite)
@@ -724,7 +724,7 @@ Audited quarterly via the free **SEC EDGAR XBRL JSON API** (`data.sec.gov`) plus
 
 ### 8.3 Historical Tech-Bubble and GPT Comparative Cliometrics (1840–2025)
 
-Stored in `data/macro/historical-bubbles.yaml` to empirically test whether the 2022–2026+ AI buildout mirrors classic **Carlota Perez Installation-Phase Frenzies** or breaks historical precedent:
+Stored in `data/registries/historical-bubbles.yaml` to empirically test whether the 2022–2026+ AI buildout mirrors classic **Carlota Perez Installation-Phase Frenzies** or breaks historical precedent:
 
 | Historical Cycle | Peak CapEx (% GDP) | Asset Useful Life | Buildout → Macro Productivity Lag | Investor Patience Window | Key Red Flags & Post-Reset Outcome |
 | :--- | :---: | :---: | :---: | :---: | :--- |

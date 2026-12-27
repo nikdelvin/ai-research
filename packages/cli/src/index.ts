@@ -59,6 +59,7 @@ import {
   saveRunnerState,
   TickAuditEntrySchema
 } from './phase-runner.ts'
+import { buildPhase4CoverageInventory, writePhase4InventoryArtifacts } from './phase4-inventory.ts'
 import { analyzeRing1a } from './ring1a-analysis.ts'
 import { analyzeFields } from './ring1b-field-analysis.ts'
 import { buildRing1bCoverageInventory, writeRing1bInventoryArtifacts } from './ring1b-inventory.ts'
@@ -70,7 +71,7 @@ const rootDir = resolve(import.meta.dir, '../../..')
 const dbPath = join(rootDir, 'dist', 'ai-research.sqlite')
 
 const printUsage = (): void => {
-  console.log(`ai-research CLI (Phase 3)
+  console.log(`ai-research CLI (Phase 4)
 
 Usage:
   bun run validate                                              Validate all YAML/JSONL registries, FKs, and governance policies
@@ -102,6 +103,7 @@ Usage:
   bun run score-forecasts [--json]                              Run Ring 4 P4.32 pre-registered forecast set v1, Brier/Murphy & simplex scorer
   bun run inventory:models [--json] [--write] [--html <path>]   Generate 5-state epistemic 1,199-model coverage inventory & gap audit
   bun run inventory:ring1b [--json] [--write] [--html <path>]   Generate 5-domain Ring 1B epistemic coverage inventory & HTML explorer
+  bun run inventory:phase4 [--json] [--write] [--html <path>]   Generate 11-domain Phase 4 epistemic coverage inventory & HTML explorer
   bun run runner:status [--json]                                Show Autonomous Phase Runner (Phases 4-8) state & remaining steps
   bun run runner:next [--json]                                  Compute exact next autonomous work unit (hard-blocks P8.14)
   bun run runner:lock [--owner <id>] [--ttl-minutes 90] [--json] Acquire atomic overlap lock (exits 2 if another tick is active)
@@ -1658,6 +1660,60 @@ const main = async (): Promise<void> => {
     }
     console.log(
       `=== Ring 1B 5-Domain Epistemic Coverage Inventory (unfilled_gap: ${report.epistemicTotals.unfilled_gap.count}/${report.totalAuditedCells}) ===`
+    )
+    console.table(
+      report.domains.map((d) => ({
+        domain: d.domain,
+        entities: d.entityCount,
+        cells: d.totalCells,
+        populated: d.counts.populated,
+        not_applicable: d.counts.not_applicable,
+        undisclosed_prop: d.counts.undisclosed_proprietary,
+        unreported: d.counts.unreported,
+        unfilled_gap: d.counts.unfilled_gap
+      }))
+    )
+    return
+  }
+
+  if (command === 'inventory:phase4') {
+    const jsonFlag = args.includes('--json')
+    const writeFlag = args.includes('--write')
+    const htmlIdx = args.indexOf('--html')
+    const htmlPath = htmlIdx !== -1 ? args[htmlIdx + 1] : undefined
+    if (htmlIdx !== -1 && (!htmlPath || htmlPath.startsWith('--'))) {
+      console.error('Missing file path after --html.')
+      process.exit(1)
+    }
+
+    if (writeFlag || htmlPath) {
+      const written = writePhase4InventoryArtifacts(rootDir, {
+        writeDist: writeFlag,
+        writeMarkdown: writeFlag,
+        htmlPath
+      })
+      if (jsonFlag) {
+        console.log(JSON.stringify(written.report, null, 2))
+        return
+      }
+      console.log(
+        `Generated 11-domain Phase 4 epistemic inventory (unfilled_gap: ${written.report.epistemicTotals.unfilled_gap.count} / ${written.report.totalAuditedCells} audited cells):`
+      )
+      if (written.markdownPath) console.log(`  Markdown ledger: ${written.markdownPath}`)
+      if (written.csvPath) console.log(`  CSV table:       ${written.csvPath}`)
+      if (written.jsonPath) console.log(`  JSON summary:    ${written.jsonPath}`)
+      if (written.distHtmlPath) console.log(`  HTML explorer:   ${written.distHtmlPath}`)
+      if (written.extraHtmlPath) console.log(`  Artifact HTML:   ${written.extraHtmlPath}`)
+      return
+    }
+
+    const report = buildPhase4CoverageInventory(rootDir, dbPath)
+    if (jsonFlag) {
+      console.log(JSON.stringify(report, null, 2))
+      return
+    }
+    console.log(
+      `=== Phase 4 11-Domain Epistemic Coverage Inventory (unfilled_gap: ${report.epistemicTotals.unfilled_gap.count}/${report.totalAuditedCells}) ===`
     )
     console.table(
       report.domains.map((d) => ({
