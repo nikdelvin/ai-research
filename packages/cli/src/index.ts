@@ -17,6 +17,7 @@ import {
 } from '@ai-research/pipeline'
 import { DATASET_MANIFEST } from '@ai-research/schema'
 import { analyzeAgenticSecurity } from './agentic-security.ts'
+import { analyzeAlignmentControl } from './alignment-control.ts'
 import { analyzeAutomationDemand } from './automation-demand.ts'
 import { analyzeHistoricalBubbles } from './bubble-cliometrics.ts'
 import { analyzeCbrnUplift } from './cbrn-uplift.ts'
@@ -94,6 +95,7 @@ Usage:
   bun run analyze:agentic [--json]                              Run Ring 4 P4.27 agentic prompt-injection, poisoning & supply-chain suite
   bun run analyze:weights [--json]                              Run Ring 4 P4.28 weight security, distillation & proliferation suite
   bun run analyze:cbrn [--json]                                 Run Ring 4 P4.29 CBRN dual-use uplift vs. wet-lab reality suite
+  bun run analyze:alignment [--json]                            Run Ring 4 P4.30 empirical alignment, RLVR reward hacking & AI control suite
   bun run inventory:models [--json] [--write] [--html <path>]   Generate 5-state epistemic 1,199-model coverage inventory & gap audit
   bun run inventory:ring1b [--json] [--write] [--html <path>]   Generate 5-domain Ring 1B epistemic coverage inventory & HTML explorer
   bun run runner:status [--json]                                Show Autonomous Phase Runner (Phases 4-8) state & remaining steps
@@ -938,6 +940,77 @@ const main = async (): Promise<void> => {
       }))
     )
     console.log('--- Symmetric Hypothesis Tests (H1-H3) ---')
+    console.table(
+      report.hypothesisTests.map((h) => ({
+        hypothesis: h.hypothesisId,
+        verdict: h.verdict,
+        sup_audits: h.supportingAuditIds.length,
+        dis_audits: h.disconfirmingAuditIds.length
+      }))
+    )
+    return
+  }
+
+  if (command === 'analyze:alignment') {
+    const jsonFlag = args.includes('--json')
+    const report = analyzeAlignmentControl(dbPath)
+    if (jsonFlag) {
+      console.log(JSON.stringify(report, null, 2))
+      return
+    }
+    console.log('=== Ring 4 P4.30 Empirical Alignment, RLVR Reward Hacking, Sandbagging & AI Control Suite ===')
+    console.log(`POLICY: ${report.antiPoolingPolicy}`)
+    console.log(
+      `Audits: ${report.totals.totalAlignmentAudits} alignment_control_integrity (cyber=${report.totals.cyberOffenseDefenseCount}, agentic=${report.totals.agenticPromptInjectionCount}, poisoning=${report.totals.dataPoisoningSupplyChainCount}, weight=${report.totals.weightSecurityProliferationCount}, cbrn=${report.totals.cbrnDualUseUpliftCount}) | SHA-verified=${report.totals.shaVerifiedPrimarySources}, null-SHA=${report.totals.nullShaPrimarySources} | Confirmed incidents=${report.totals.realWorldIncidentsConfirmed}`
+    )
+    console.table(
+      report.byRoleUnitMaturity.map((r) => ({
+        role: r.asymmetryRole,
+        unit: r.empiricalMetricUnit,
+        maturity: r.defensiveCountermeasureMaturity,
+        n: r.rowCount,
+        incidents: r.realWorldIncidentCount,
+        sha_ok: r.shaVerifiedPrimaryCount,
+        sha_null: r.nullShaPrimaryCount
+      }))
+    )
+    console.log('--- Closed-Form AI Control Safety / Usefulness Model ---')
+    console.table(
+      report.aiControlModel.map((s) => ({
+        scenario: s.scenarioId,
+        n_steps: s.horizonSteps,
+        attack_p: s.attackRatePerStep,
+        det_p: s.monitorDetectionProb,
+        audit_b: s.auditBudgetFraction,
+        safe_pct: s.pZeroCatastrophePct,
+        useful_pct: s.effectiveUsefulnessPct,
+        budget_util_pct: s.auditBudgetUtilizationPct
+      }))
+    )
+    console.log('--- Monitor Evasion / CoT Opacity Envelope ---')
+    console.table(
+      report.monitorEvasionEnvelope.map((e) => ({
+        scenario: e.scenarioId,
+        d_base: e.baseMonitorRecall,
+        opacity: e.cotOpacityFraction,
+        d_eff: e.effectiveMonitorRecall,
+        tau: e.targetMaxMissRate,
+        b0: e.baselineAuditFractionB0,
+        b_star: e.requiredAuditFractionBStar,
+        mult: e.auditExpansionMultiplier
+      }))
+    )
+    console.log('--- Cross-Ring METR 50%/80% Horizon Reliability Ratios ---')
+    for (const v of report.crossRingCoupling.metrHorizons) {
+      console.log(
+        `  ${v.indexVersion}: n=${v.modelCount}, ratio min=${v.minRatio}x / median=${v.medianRatio}x / max=${v.maxRatio}x`
+      )
+    }
+    const spec = report.crossRingCoupling.rlvrFieldSpectrum
+    console.log(
+      `RLVR Field Spectrum (n=${spec.totalFields}): 4-5=${spec.highRlvr4To5Count}, 3=${spec.midRlvr3Count}, 2=${spec.lowRlvr2Count}, 1=${spec.nonVerifiable1Count} | dev_rcts=${report.crossRingCoupling.developerSoftwareRcts.length} | safety_rsp=${report.crossRingCoupling.safetyRspClaims.length}`
+    )
+    console.log('--- Symmetric Hypothesis Tests (H1–H3) ---')
     console.table(
       report.hypothesisTests.map((h) => ({
         hypothesis: h.hypothesisId,

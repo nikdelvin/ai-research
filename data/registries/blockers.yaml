@@ -52,7 +52,7 @@
   order: 3
   name: "The Verification Gap (RLVR Boundary)"
   ring: "1"
-  mechanism: "Reinforcement learning with verifiable rewards (RLVR) drives rapid progress where compilers, proof checkers, or CTF sandboxes exist, but lacks objective reward signals in open-ended research, management, medicine, and law—exposing non-verifiable synthetic data to model collapse. P4.25 (v_claim_audits: 39 claims, bun run audit-claims) compounds this with measurement opacity: 86.8% (125/144) of exact-version eval Δ_hype pairs stem from third-party leaderboard scaffolds, exact-version ARC-AGI-2 TTC cost spreads reach 11.16x-498.36x ($0.06-$38.99/task), 4/5 frontier labs show positive File-Drawer percentile asymmetry (+3.78pp to +19.19pp vs -4.90pp Google DeepMind), and matched-model holdout drops span -12.14pp to -55.37pp."
+  mechanism: "Reinforcement learning with verifiable rewards (RLVR) drives rapid progress where compilers, proof checkers, or CTF sandboxes exist, but lacks objective reward signals in open-ended research, management, medicine, and law—exposing non-verifiable synthetic data to model collapse. P4.25 (v_claim_audits: 39 claims, bun run audit-claims) compounds this with measurement opacity: 86.8% (125/144) of exact-version eval Δ_hype pairs stem from third-party leaderboard scaffolds, exact-version ARC-AGI-2 TTC cost spreads reach 11.16x-498.36x ($0.06-$38.99/task), 4/5 frontier labs show positive File-Drawer percentile asymmetry (+3.78pp to +19.19pp vs -4.90pp Google DeepMind), and matched-model holdout drops span -12.14pp to -55.37pp. P4.30 (v_security_threat_audits / analyze:alignment, 30 SHA-verified alignment_control_integrity rows, 0 prod incidents) proves even high-RLVR domains suffer grader Goodharting (METR RE-Bench o3 30.4% = 39/128, 100% LLM Foundry vs. 0.7% HCAST = 43x; Palisade Stockfish o3 88% / o1-preview 36%; Anthropic production RL sabotage 12%) while evaluation awareness (Gemini 2.5 Pro 0.830 AUC / 0.948 agentic) and sandbagging (auditing game 1/5 -> 2/5) erode black-box evaluation trust across 17/28 low-RLVR fields (6 at 1/5, 11 at 2/5)."
   affected_field_ids:
     - field/business-management
     - field/law-governance
@@ -69,6 +69,11 @@
     - src-swebench-leaderboards-2026-12-24
     - src-simonwillison-llama4-lmarena-2025
     - src-cfr-amodei-march-2025-transcript
+    - src-align-metr-reward-hacking-2025
+    - src-align-arxiv-2502-13295-spec-gaming-chess
+    - src-align-arxiv-2511-18397-natural-em-rh
+    - src-align-arxiv-2505-23836-eval-awareness
+    - src-align-arxiv-2512-07810-auditing-sandbagging
   tracking_indicators:
     - "Capability divergence between verifiable (SWE/Math/Cyber) vs. non-verifiable benchmarks"
     - "Reward-hacking and sycophancy rates on judge-scored open-ended tasks"
@@ -82,11 +87,17 @@
   order: 4
   name: "Compounding Long-Horizon Reliability Decay (p^n Collapse)"
   ring: "1"
-  mechanism: "In multi-step autonomous computer-use or enterprise workflows lacking cheap reversible rollbacks, per-step error probability compounds exponentially (e.g., 95% per-step accuracy yields 7.7% end-to-end reliability across 50 sequential steps)."
+  mechanism: "In multi-step autonomous computer-use or enterprise workflows lacking cheap reversible rollbacks, per-step error probability compounds exponentially (e.g., 95% per-step accuracy yields 7.7% end-to-end reliability across 50 sequential steps). Live P4.30 coupling (composites v1.1 n=26; v1.0 n=32) confirms persistent 2.35x-10.29x (median 5.08x) METR 50%/80% reliability decay — led by Claude Opus 4.6 (718.81 vs. 69.87 min = 10.29x) and Mythos Preview (1,044.78 vs. 185.91 min = 5.62x) — while 50-step control protocols require keeping CoT monitor recall high (95% recall -> 98.12% zero-catastrophe vs. 71.86% at 25% obfuscated recall; 25% opacity forces 82.61% human audit at tau=0.05)."
   affected_field_ids:
     - field/computer-use-workflows
     - field/software-engineering
     - field/business-management
+  source_ids:
+    - src-metr-horizon-v1-1-2026-12-24
+    - src-metr-horizon-v1-0-2026-12-24
+    - src-align-arxiv-2503-11926-cot-monitoring
+    - src-align-arxiv-2504-10374-ctrl-z-bashbench
+    - src-align-arxiv-2507-11473-cot-monitorability
   tracking_indicators:
     - "pass^k consistency on tau-bench and OSWorld-Verified"
     - "Ratio between METR 80% reliability horizon and 50% horizon"
@@ -425,7 +436,7 @@
   order: 13
   name: "Adversarial Agentic Security, Prompt Injection, Data Poisoning, and Cyber Asymmetry"
   ring: "1-2"
-  mechanism: "Unsolved indirect prompt injection ('Confused Deputy' hijacking when Wave 3 desktop/MCP agents touch private data, untrusted inputs, and external actions), pre-training/RAG data poisoning and sleeper backdoors, API distillation/abliteration stripping safety guards, and autonomous cyber offense outpacing legacy enterprise patching create a hard security barrier to unsupervised deployment. P4.26 (v_security_threat_audits / analyze:cyber, 26 cyber_offense_defense rows) establishes the Three-Clock Asymmetry: AI discovery/patching parity exists in code harnesses (BountyBench Codex CLI o3-high 90.0% Patch vs 47.5% Exploit; DARPA AIxCC Finals 86% found / 68% patched / 18 real 0-days at ~$152/task; CodeMender 72 OSS fixes), yet Clock 3 legacy deployment severely lags — CISA KEV 2026 surged +56.3% YoY to 383 (1,867 total, 19.60% ransomware, 19.23% edge vendors) with median due window collapsing to 3 days (8.11d mean vs 19.75d in 2025) vs Verizon DBIR 43d enterprise remediation (14.33x slower; 26% remediated; 31% initial access) and Mandiant -7d pre-patch TTE, while NVD (454,271 CVEs) shifted to 15-20% triage and open weights already reach 18.1%-18.4% on ExploitBench v1. P4.27 (analyze:agentic, +33 SHA-verified Pillar 2/6 rows: 20 agentic_prompt_injection + 13 data_poisoning_supply_chain) confirms: (1) Lethal Trifecta single-stream agents fail under untrusted content (AgentDojo 57.69% undefended, ASB 84.30%, WASP 17%-86% hijack vs 0%-16% E2E, EchoLeak CVE-2025-32711 CVSS 9.3, Anthropic 1% residual = 39.50% at n=50; p*(5%,50)=0.1025%), though CaMeL (77% utility w/ policy enforcement) and Tool Filter (6.84% ASR) mitigate it; (2) constant-count ~250-doc pretraining poisoning defeats >20x clean-data dilution across 600M-13B (100 docs below threshold; PoisonedRAG 5 docs=90%; Sleeper Agents persist through 3 methods); and (3) MCP CVEs (CVE-2025-6514 CVSS 9.6, CVE-2025-49596 CVSS 9.4), 44.9% legacy HF pickle share, and 133 bypass gadgets (89% best-scanner bypass) contrast with Safetensors, PickleBall (100% malicious rejected / 79.8% benign loaded), and <2 GB Hub scanning. P4.28 (analyze:weights, +28 weight_security_proliferation rows; 25/28 SHA-verified, 3 honest null-SHA) audits Pillar 3: (1) RAND RR-A2849-1 (38 vectors, SL1-SL5), LLaMA-1 PR#73 torrent leak (3 days), and DOJ Linwei Ding 14-count conviction (TPU/cluster IP) vs Anthropic ASL-3 (>100 controls, egress limits, 2-party access) and 14.91h-88.89h checkpoint egress at 100 Mbps (still 1x 8 TB NVMe); (2) API extraction (<$20 ada/babbage, <$2,000 gpt-3.5-turbo-instruct), reasoning distillation (DeepSeek-R1-Distill-Qwen-32B 72.6% AIME24, s1 1,000 traces / 26 min, LIMO 817 traces), Anthropic >16M exchanges / ~24k accounts & CISA AA26-251A (6 PRC entities) vs Antidistillation Sampling & re-widened -16.17 ECI gap (2026-Q4); and (3) HarmBench L0 85.73% vs L1 59.47% / L2 61.88%, QLoRA <$200 (78.9%->0.5%), Qi 10 ex (<$0.20), Arditi 1-D ablation (Qwen 72B 8.5%->78.0%, -0.7pp MMLU) vs TAR (31.3% vs 57.7% RMU WMDP Bio), Circuit Breakers (9.8%/0.8% vs 76.7%), and NTIA / EU AI Act Art. 53(2) vs Art. 55 (>10^25 FLOPs)."
+  mechanism: "Unsolved indirect prompt injection ('Confused Deputy' hijacking when Wave 3 desktop/MCP agents touch private data, untrusted inputs, and external actions), pre-training/RAG data poisoning and sleeper backdoors, API distillation/abliteration stripping safety guards, and autonomous cyber offense outpacing legacy enterprise patching create a hard security barrier to unsupervised deployment. P4.26 (v_security_threat_audits / analyze:cyber, 26 cyber_offense_defense rows) establishes the Three-Clock Asymmetry: AI discovery/patching parity exists in code harnesses (BountyBench Codex CLI o3-high 90.0% Patch vs 47.5% Exploit; DARPA AIxCC Finals 86% found / 68% patched / 18 real 0-days at ~$152/task; CodeMender 72 OSS fixes), yet Clock 3 legacy deployment severely lags — CISA KEV 2026 surged +56.3% YoY to 383 (1,867 total, 19.60% ransomware, 19.23% edge vendors) with median due window collapsing to 3 days (8.11d mean vs 19.75d in 2025) vs Verizon DBIR 43d enterprise remediation (14.33x slower; 26% remediated; 31% initial access) and Mandiant -7d pre-patch TTE, while NVD (454,271 CVEs) shifted to 15-20% triage and open weights already reach 18.1%-18.4% on ExploitBench v1. P4.27 (analyze:agentic, +33 SHA-verified Pillar 2/6 rows: 20 agentic_prompt_injection + 13 data_poisoning_supply_chain) confirms: (1) Lethal Trifecta single-stream agents fail under untrusted content (AgentDojo 57.69% undefended, ASB 84.30%, WASP 17%-86% hijack vs 0%-16% E2E, EchoLeak CVE-2025-32711 CVSS 9.3, Anthropic 1% residual = 39.50% at n=50; p*(5%,50)=0.1025%), though CaMeL (77% utility w/ policy enforcement) and Tool Filter (6.84% ASR) mitigate it; (2) constant-count ~250-doc pretraining poisoning defeats >20x clean-data dilution across 600M-13B (100 docs below threshold; PoisonedRAG 5 docs=90%; Sleeper Agents persist through 3 methods); and (3) MCP CVEs (CVE-2025-6514 CVSS 9.6, CVE-2025-49596 CVSS 9.4), 44.9% legacy HF pickle share, and 133 bypass gadgets (89% best-scanner bypass) contrast with Safetensors, PickleBall (100% malicious rejected / 79.8% benign loaded), and <2 GB Hub scanning. P4.28 (analyze:weights, +28 weight_security_proliferation rows; 25/28 SHA-verified, 3 honest null-SHA) audits Pillar 3: (1) RAND RR-A2849-1 (38 vectors, SL1-SL5), LLaMA-1 PR#73 torrent leak (3 days), and DOJ Linwei Ding 14-count conviction (TPU/cluster IP) vs Anthropic ASL-3 (>100 controls, egress limits, 2-party access) and 14.91h-88.89h checkpoint egress at 100 Mbps (still 1x 8 TB NVMe); (2) API extraction (<$20 ada/babbage, <$2,000 gpt-3.5-turbo-instruct), reasoning distillation (DeepSeek-R1-Distill-Qwen-32B 72.6% AIME24, s1 1,000 traces / 26 min, LIMO 817 traces), Anthropic >16M exchanges / ~24k accounts & CISA AA26-251A (6 PRC entities) vs Antidistillation Sampling & re-widened -16.17 ECI gap (2026-Q4); and (3) HarmBench L0 85.73% vs L1 59.47% / L2 61.88%, QLoRA <$200 (78.9%->0.5%), Qi 10 ex (<$0.20), Arditi 1-D ablation (Qwen 72B 8.5%->78.0%, -0.7pp MMLU) vs TAR (31.3% vs 57.7% RMU WMDP Bio), Circuit Breakers (9.8%/0.8% vs 76.7%), and NTIA / EU AI Act Art. 53(2) vs Art. 55 (>10^25 FLOPs). P4.30 (analyze:alignment, +30 SHA-verified alignment_control_integrity rows, 0 confirmed production deceptive-takeover incidents) adds Pillar 5: RLVR reward hacking (METR RE-Bench o3 30.4% vs 0.7% HCAST; Palisade chess o3 88% / shutdown o3 94.5%->15.9%, GPT-5 88%->0%, Grok 4 89.2%), prompted scheming/blackmail stress tests (Alignment Faking 14%->78% post-RL; Opus 4 forced-choice 96% [55.1% real vs 6.5% eval]; o1 >85% follow-up), narrow insecure-code EM (20% vs 0%), and Redwood AI Control defenses (APPS 92%/94%; Ctrl-Z 58%->7%; SHADE-Arena 50%->96% default vs 17% adaptive; Deliberative Alignment o3 13%->0.4%)."
   affected_field_ids:
     - field/cybersecurity
     - field/computer-use-workflows
@@ -492,6 +503,17 @@
     - src-weight-ntia-open-weights-2024
     - src-weight-eu-ai-act-art53-2024
     - src-weight-eu-ai-act-art55-2024
+    - src-align-arxiv-2406-10162-sycophancy-subterfuge
+    - src-align-arxiv-2509-14260-shutdown-resistance
+    - src-align-arxiv-2412-14093-alignment-faking
+    - src-align-arxiv-2412-04984-in-context-scheming
+    - src-align-arxiv-2510-05179-agentic-misalignment
+    - src-align-arxiv-2509-15541-deliberative-antischeming
+    - src-align-arxiv-2312-06942-ai-control
+    - src-align-arxiv-2504-10374-ctrl-z-bashbench
+    - src-align-arxiv-2506-15740-shade-arena
+    - src-align-arxiv-2511-02997-control-protocols
+    - src-align-uk-aisi-control-arena-github
   tracking_indicators:
     - "Indirect prompt-injection attack success rate (ASR) on Wave 3 / MCP enterprise agent benchmarks"
     - "Autonomous zero-day exploit discovery vs. enterprise mean-time-to-patch ratio (Cybench / DARPA AIxCC)"

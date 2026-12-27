@@ -2030,3 +2030,39 @@
   founded_year: 1850
   official_urls:
     - "https://www.gov.ca.gov"
+
+- id: apollo-research
+  name: "Apollo Research"
+  org_type: eval_org
+  country_iso2: GB
+  sec_cik: null
+  founded_year: 2023
+  official_urls:
+    - "https://www.apolloresearch.ai"
+
+- id: redwood-research
+  name: "Redwood Research"
+  org_type: eval_org
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2021
+  official_urls:
+    - "https://www.redwoodresearch.org"
+
+- id: palisade-research
+  name: "Palisade Research"
+  org_type: eval_org
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2023
+  official_urls:
+    - "https://palisaderesearch.org"
+
+- id: far-ai
+  name: "FAR.AI"
+  org_type: eval_org
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2022
+  official_urls:
+    - "https://far.ai"

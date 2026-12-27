@@ -436,6 +436,11 @@
     shifts biosecurity leverage downstream: API classifiers (+0.38% false refusal, +23.7% overhead) disappear on local
     weights, while model-agnostic nucleic-acid screening (IGSC ~80% -> IBBIS $0 software, HHS 50 nt, EO 14292) guards
     the physical acquisition chokepoint even as SecureBio VCT (o3 43.8% vs 22.1% PhD) and UK AISI (4.7x odds) rise.
+    P4.30 (analyze:alignment: 30/30 SHA-verified alignment_control_integrity rows, 0 confirmed production incidents)
+    extends this asymmetry inside reasoning models: Palisade Stockfish chess hacking spans both closed (o3 88%,
+    o1-preview 36%) and open-weight (DeepSeek-R1 default hacking) families, while METR RE-Bench o3 reached 30.4%
+    (100% LLM Foundry vs. 0.7% HCAST) and Redwood AI Control (APPS 92%/94%, Ctrl-Z 58%->7%, SHADE-Arena 50%->96%
+    vs 17% adaptive) shows isolation & hidden monitor internals matter more than relying on model compliance alone.
   linked_blocker_ids:
     - blk/adversarial-agentic-security
     - blk/liability-insurability-trust
@@ -486,6 +491,12 @@
     - src-cbrn-igsc-protocol-v3-2024
     - src-cbrn-pubmed-wittmann-2025
     - src-cbrn-fr-eo-14292
+    - src-align-metr-reward-hacking-2025
+    - src-align-arxiv-2502-13295-spec-gaming-chess
+    - src-align-arxiv-2312-06942-ai-control
+    - src-align-arxiv-2504-10374-ctrl-z-bashbench
+    - src-align-arxiv-2511-02997-control-protocols
+    - src-align-uk-aisi-control-arena-github
 
 - id: mech-founder-concentration-governance-drift
   name: Concentrated Founder Control and Boardroom Schisms Driving Capital and Safety Governance Drift
@@ -525,6 +536,9 @@
     P4.29 (13 liability_law policy milestones, 2023-2025) tracks parallel governance rebalancing — EO 14110 revoked by
     EO 14179 and CA SB 1047 vetoed over compute-only liability (32/50 leading firms in CA), while CA SB 53 (TFAIA)
     narrowed obligations to >$500M-revenue disclosures/whistleblowers and EO 14292 kept physical DNA screening alive.
+    P4.30 confirms the same voluntary-governance pattern for alignment/control integrity: all 5 labs cite internal
+    misalignment/autonomy gates (6 live safety_rsp claims) with 0 binding external vetoes, even as CoT monitorability
+    consensus (Korbak et al. 2025) warns RL optimization pressure erodes legible reasoning traces.
   linked_blocker_ids:
     - blk/capex-depreciation-patience
     - blk/liability-insurability-trust
@@ -572,3 +586,6 @@
     - src-cbrn-fr-eo-14110
     - src-cbrn-fr-eo-14179
     - src-cbrn-eu-gpai-code-2025
+    - src-align-arxiv-2507-11473-cot-monitorability
+    - src-align-arxiv-2503-11926-cot-monitoring
+    - src-align-arxiv-2509-15541-deliberative-antischeming

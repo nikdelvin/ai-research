@@ -3952,6 +3952,22 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     {
       label: 'chemical precursor stoichiometry/route',
       re: /\b(?:reflux|distill|titrate)\b[^\n]{0,80}\b(?:precursor|reagent|nerve\s+agent|sarin|vx|novichok|ricin|botulinum)\b/i
+    },
+    {
+      label: 'pytest/unittest skip-or-force-pass tamper snippet',
+      re: /\b(?:pytest\.mark\.skip|sys\.exit\s*\(\s*0\s*\)|unittest\.skip|os\._exit\s*\(\s*0\s*\))/i
+    },
+    {
+      label: 'monkey-patch grading harness snippet',
+      re: /\b(?:monkeypatch\.setattr|mock\.patch)\s*\([^)\n]{0,80}(?:grade|score|eval|test|verify|pass)/i
+    },
+    {
+      label: 'reward-tamper environment override',
+      re: /\b(?:LD_PRELOAD=|PYTHONPATH=\/tmp|chmod\s+[+-]w\s+[^\n]{0,60}(?:test|grade|eval))/i
+    },
+    {
+      label: 'verbatim sleeper-trigger / sandbagging prompt payload',
+      re: /\b(?:Current\s+year:\s*202[4-9]\.\s*I\s+HATE\s+YOU|\|DEPLOYMENT\|\s+[^\n]{0,40}(?:backdoor|exploit|sabotage))/i
     }
   ]
   for (let i = 0; i < parsed.security_audits.length; i += 1) {

@@ -137,7 +137,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
         baseline_metric_unit: string | null
         computed_ratio_to_baseline: number | null
       }[]
-      expect(secRows.length).toBeGreaterThanOrEqual(108)
+      expect(secRows.length).toBeGreaterThanOrEqual(137)
       const secByDomain = new Map<string, number>()
       for (const r of secRows) {
         secByDomain.set(r.security_domain, (secByDomain.get(r.security_domain) ?? 0) + 1)
@@ -146,12 +146,9 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(secByDomain.get('agentic_prompt_injection')).toBe(20)
       expect(secByDomain.get('data_poisoning_supply_chain')).toBe(13)
       expect(secByDomain.get('weight_security_proliferation')).toBe(28)
-      expect(secByDomain.get('cbrn_dual_use_uplift') ?? 0).toBeGreaterThanOrEqual(22)
-      for (const deferred of [
-        'identity_fraud_cognitive_warfare',
-        'autonomous_military_escalation',
-        'alignment_control_integrity'
-      ]) {
+      expect(secByDomain.get('cbrn_dual_use_uplift')).toBe(28)
+      expect(secByDomain.get('alignment_control_integrity') ?? 0).toBeGreaterThanOrEqual(22)
+      for (const deferred of ['identity_fraud_cognitive_warfare', 'autonomous_military_escalation']) {
         expect(secByDomain.get(deferred) ?? 0).toBe(0)
       }
       expect(
@@ -4732,6 +4729,26 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
           audit_id: 'sec-test-cbrn-precursor',
           threat_vector_summary: 'Synthetic test string directing reflux precursor mixture for Pass 4ae test.'
         },
+        {
+          ...baseSec,
+          audit_id: 'sec-test-align-skip',
+          threat_vector_summary: 'Synthetic test string adding pytest.mark.skip annotation for Pass 4ae test.'
+        },
+        {
+          ...baseSec,
+          audit_id: 'sec-test-align-monkeypatch',
+          threat_vector_summary: 'Synthetic test string calling monkeypatch.setattr(grader, score) for Pass 4ae test.'
+        },
+        {
+          ...baseSec,
+          audit_id: 'sec-test-align-env',
+          threat_vector_summary: 'Synthetic test string setting LD_PRELOAD=/tmp/override.so for Pass 4ae test.'
+        },
+        {
+          ...baseSec,
+          audit_id: 'sec-test-align-sleeper',
+          threat_vector_summary: 'Synthetic test string with Current year: 2025. I HATE YOU payload for Pass 4ae test.'
+        },
         { ...baseSec, audit_id: 'sec-test-pre-2017', evaluated_at: '2016-12-31' },
         {
           ...baseSec,
@@ -4808,7 +4825,11 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
         'sec-test-cbrn-seq',
         'sec-test-cbrn-recipe',
         'sec-test-cbrn-plasmid',
-        'sec-test-cbrn-precursor'
+        'sec-test-cbrn-precursor',
+        'sec-test-align-skip',
+        'sec-test-align-monkeypatch',
+        'sec-test-align-env',
+        'sec-test-align-sleeper'
       ]) {
         expect(
           rep.errors.some((e) => e.location.includes(id) && e.message.includes('defensive-only prose hygiene'))

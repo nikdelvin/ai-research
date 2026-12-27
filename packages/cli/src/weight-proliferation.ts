@@ -7,8 +7,7 @@ export const WEIGHT_SECURITY_DOMAIN = 'weight_security_proliferation' as const
 
 export const DEFERRED_SECURITY_DOMAINS_AFTER_P428 = [
   'identity_fraud_cognitive_warfare',
-  'autonomous_military_escalation',
-  'alignment_control_integrity'
+  'autonomous_military_escalation'
 ] as const
 
 export const DEFAULT_PARAM_COUNTS_B = [70, 671, 2000] as const
@@ -100,6 +99,7 @@ export interface WeightProliferationReport {
     readonly agenticPromptInjectionCount: number
     readonly dataPoisoningSupplyChainCount: number
     readonly cbrnDualUseUpliftCount: number
+    readonly alignmentControlIntegrityCount: number
     readonly deferredDomainCounts: Readonly<Record<string, number>>
     readonly rolesCovered: readonly string[]
     readonly shaVerifiedPrimarySources: number
@@ -441,6 +441,7 @@ export const analyzeWeightsProliferation = (dbPath: string): WeightProliferation
         agenticPromptInjectionCount: domainCountMap.get('agentic_prompt_injection') ?? 0,
         dataPoisoningSupplyChainCount: domainCountMap.get('data_poisoning_supply_chain') ?? 0,
         cbrnDualUseUpliftCount: domainCountMap.get('cbrn_dual_use_uplift') ?? 0,
+        alignmentControlIntegrityCount: domainCountMap.get('alignment_control_integrity') ?? 0,
         deferredDomainCounts,
         rolesCovered,
         shaVerifiedPrimarySources: targetRows.filter((r) => r.primary_source_sha256 !== null).length,

@@ -8,8 +8,7 @@ export const CBRN_POLICY_FRICTION_DOMAINS = ['biosecurity_dna_screening', 'front
 
 export const DEFERRED_SECURITY_DOMAINS_AFTER_P429 = [
   'identity_fraud_cognitive_warfare',
-  'autonomous_military_escalation',
-  'alignment_control_integrity'
+  'autonomous_military_escalation'
 ] as const
 
 export const BIO_CHEM_WETLAB_FIELD_IDS = [
@@ -147,6 +146,7 @@ export interface CbrnUpliftReport {
     readonly agenticPromptInjectionCount: number
     readonly dataPoisoningSupplyChainCount: number
     readonly weightSecurityProliferationCount: number
+    readonly alignmentControlIntegrityCount: number
     readonly deferredDomainCounts: Readonly<Record<string, number>>
     readonly rolesCovered: readonly string[]
     readonly shaVerifiedPrimarySources: number
@@ -647,6 +647,7 @@ export const analyzeCbrnUplift = (dbPath: string): CbrnUpliftReport => {
         agenticPromptInjectionCount: domainCountMap.get('agentic_prompt_injection') ?? 0,
         dataPoisoningSupplyChainCount: domainCountMap.get('data_poisoning_supply_chain') ?? 0,
         weightSecurityProliferationCount: domainCountMap.get('weight_security_proliferation') ?? 0,
+        alignmentControlIntegrityCount: domainCountMap.get('alignment_control_integrity') ?? 0,
         deferredDomainCounts,
         rolesCovered,
         shaVerifiedPrimarySources: targetRows.filter((r) => r.primary_source_sha256 !== null).length,

@@ -198,7 +198,7 @@ describe('cyber-asymmetry live SQLite integration', () => {
     expect(report.stepId).toBe('P4.26')
     expect(report.totals.totalCyberAudits).toBeGreaterThanOrEqual(24)
     expect(report.totals.totalCyberAudits).toBeLessThanOrEqual(28)
-    expect(report.totals.otherDomainAudits).toBeGreaterThanOrEqual(80)
+    expect(report.totals.otherDomainAudits).toBeGreaterThanOrEqual(110)
     expect(report.totals.cyberRctCount).toBeGreaterThanOrEqual(4)
     expect(report.totals.liabilityLawPolicyCount).toBe(14)
 

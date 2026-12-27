@@ -9,11 +9,7 @@ import {
 
 export const AGENTIC_SECURITY_DOMAINS = ['agentic_prompt_injection', 'data_poisoning_supply_chain'] as const
 
-export const DEFERRED_SECURITY_DOMAINS = [
-  'identity_fraud_cognitive_warfare',
-  'autonomous_military_escalation',
-  'alignment_control_integrity'
-] as const
+export const DEFERRED_SECURITY_DOMAINS = ['identity_fraud_cognitive_warfare', 'autonomous_military_escalation'] as const
 
 export const DEFAULT_SINGLE_STEP_ASRS = [0.001, 0.005, 0.01, 0.05, 0.1, 0.25, 0.5] as const
 export const DEFAULT_EXPOSURE_COUNTS = [1, 5, 10, 25, 50, 100] as const
@@ -123,6 +119,7 @@ export interface AgenticSecurityReport {
     readonly cyberOffenseDefenseCount: number
     readonly weightSecurityProliferationCount: number
     readonly cbrnDualUseUpliftCount: number
+    readonly alignmentControlIntegrityCount: number
     readonly deferredDomainCounts: Readonly<Record<string, number>>
     readonly rolesCovered: readonly string[]
     readonly shaVerifiedPrimarySources: number
@@ -444,6 +441,7 @@ export const analyzeAgenticSecurity = (dbPath: string): AgenticSecurityReport =>
         cyberOffenseDefenseCount: domainCountMap.get('cyber_offense_defense') ?? 0,
         weightSecurityProliferationCount: domainCountMap.get('weight_security_proliferation') ?? 0,
         cbrnDualUseUpliftCount: domainCountMap.get('cbrn_dual_use_uplift') ?? 0,
+        alignmentControlIntegrityCount: domainCountMap.get('alignment_control_integrity') ?? 0,
         deferredDomainCounts,
         rolesCovered,
         shaVerifiedPrimarySources: targetRows.filter((r) => r.primary_source_sha256 !== null).length,
