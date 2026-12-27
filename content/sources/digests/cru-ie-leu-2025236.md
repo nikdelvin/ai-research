@@ -12,7 +12,7 @@
 | **Published** | `2025-12-12` |
 | **Captured** | `2026-12-26T18:45:00.000Z` |
 | **Canonical URL** | https://cruie-live-96ca64acab2247eca8a850a7e54b-5b34f62.divio-media.com/documents/CRU2025236_Large_Energy_User_connection_policy_decision_paper.pdf |
-| **License SPDX** | `CC-BY-4.0` |
+| **License SPDX** | `All-Rights-Reserved` |
 | **Storage Mode** | `structured_digest_only` |
 | **Content SHA-256** | `8bf95f0748ca20c37b26a6d2c2eb807184e02246a79cf28019f6e52f441270e7` |
 | **Capture Verification** | Verified against cached raw artifact SHA-256. |

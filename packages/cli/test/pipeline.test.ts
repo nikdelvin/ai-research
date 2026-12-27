@@ -5368,7 +5368,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     }
   })
 
-  test('FAIR portability guard: zero hardcoded local file:///Users/ or file:///home/ URIs in content/, convergence JSON logs, and public root docs', () => {
+  test('FAIR portability guard: zero hardcoded local file:///Users/ or file:///home/ URIs in content/, audits JSON logs, runs/, and public root docs (R1 D4, R10 D3)', () => {
     const localUriRe = /file:\/\/\/(?:Users|home)\//i
     const offenders: string[] = []
     const checkFile = (absPath: string, relLabel: string): void => {
@@ -5377,28 +5377,32 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
         offenders.push(relLabel)
       }
     }
-    const walkMd = (dir: string, relPrefix: string): void => {
+    const walkExt = (dir: string, relPrefix: string, exts: readonly string[]): void => {
       for (const entry of readdirSync(dir)) {
         const full = join(dir, entry)
         const rel = `${relPrefix}/${entry}`
         const st = statSync(full)
         if (st.isDirectory()) {
-          walkMd(full, rel)
-        } else if (entry.endsWith('.md')) {
+          walkExt(full, rel, exts)
+        } else if (exts.some((ext) => entry.endsWith(ext))) {
           checkFile(full, rel)
         }
       }
     }
-    walkMd(join(REPO_ROOT, 'content'), 'content')
+    walkExt(join(REPO_ROOT, 'content'), 'content', ['.md'])
     const convDir = join(REPO_ROOT, 'content', 'audits', 'convergence-logs')
     if (existsSync(convDir)) {
-      for (const entry of readdirSync(convDir)) {
-        if (entry.endsWith('.json')) {
-          checkFile(join(convDir, entry), `content/audits/convergence-logs/${entry}`)
-        }
-      }
+      walkExt(convDir, 'content/audits/convergence-logs', ['.json'])
     }
-    for (const rootDoc of ['README.md', 'SPEC.md', 'ROADMAP.md', 'ATTRIBUTION.md']) {
+    const decDir = join(REPO_ROOT, 'content', 'audits', 'decision-logs')
+    if (existsSync(decDir)) {
+      walkExt(decDir, 'content/audits/decision-logs', ['.json'])
+    }
+    const runsDir = join(REPO_ROOT, 'runs')
+    if (existsSync(runsDir)) {
+      walkExt(runsDir, 'runs', ['.md', '.json'])
+    }
+    for (const rootDoc of ['AGENTS.md', 'README.md', 'SPEC.md', 'ROADMAP.md', 'ATTRIBUTION.md']) {
       checkFile(join(REPO_ROOT, rootDoc), rootDoc)
     }
     expect(offenders).toEqual([])
@@ -5595,6 +5599,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       'openai.com',
       'anthropic.com',
       'x.ai',
+      'artificialintelligenceact.eu',
       'philadelphiafed.org',
       'newyorkfed.org',
       'chicagofed.org',
@@ -5626,6 +5631,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     let metaculusChecked = 0
     let azbChecked = 0
     let willisonChecked = 0
+    let artificialIntelligenceActChecked = 0
     let nyfedChecked = 0
     let justiaChecked = 0
     const violations: string[] = []
@@ -5634,6 +5640,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       if (host === 'metaculus.com') metaculusChecked += 1
       if (host === 'azbpartners.com') azbChecked += 1
       if (host === 'simonwillison.net') willisonChecked += 1
+      if (host === 'artificialintelligenceact.eu') artificialIntelligenceActChecked += 1
       if (host === 'newyorkfed.org') nyfedChecked += 1
       if (host === 'dockets.justia.com' || host === 'justia.com') justiaChecked += 1
       if (proprietaryHosts.has(host) && isPermissiveSnapshotLicense(row.license_spdx)) {
@@ -5643,6 +5650,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     expect(metaculusChecked).toBeGreaterThanOrEqual(8)
     expect(azbChecked).toBeGreaterThanOrEqual(1)
     expect(willisonChecked).toBeGreaterThanOrEqual(2)
+    expect(artificialIntelligenceActChecked).toBeGreaterThanOrEqual(3)
     expect(nyfedChecked).toBeGreaterThanOrEqual(4)
     expect(justiaChecked).toBeGreaterThanOrEqual(1)
     expect(violations).toEqual([])
@@ -5687,11 +5695,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       const html = htmlBySha.get(row.content_sha256)
       if (!html) continue
       const host = new URL(row.canonical_url).hostname.replace(/^www\./i, '').toLowerCase()
-      const isGovControl =
-        host.endsWith('.gov') ||
-        host.endsWith('.gov.uk') ||
-        host.endsWith('.europa.eu') ||
-        host === 'artificialintelligenceact.eu'
+      const isGovControl = host.endsWith('.gov') || host.endsWith('.gov.uk') || host.endsWith('.europa.eu')
       if (isGovControl) continue
       checked += 1
       const hasArr = /all rights reserved/i.test(html)
@@ -5809,7 +5813,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       MIT: /\bmit\b/i
     }
     const independentCcByHostRe =
-      /(?:epoch\.ai|huggingface\.co|ourworldindata\.org|radar\.cloudflare\.com|cso\.ie|ec\.europa\.eu|artificialintelligenceact\.eu|dataprovenance\.org|crfm\.stanford\.edu|curia\.europa\.eu|cru\.ie|eca\.europa\.eu|onetcenter\.org|ilostat\.ilo\.org|ggdc\.net)/i
+      /(?:epoch\.ai|huggingface\.co|ourworldindata\.org|radar\.cloudflare\.com|cso\.ie|ec\.europa\.eu|dataprovenance\.org|crfm\.stanford\.edu|eca\.europa\.eu|onetcenter\.org|ilostat\.ilo\.org|ggdc\.net)/i
 
     const attributionLines = readFileSync(join(REPO_ROOT, 'ATTRIBUTION.md'), 'utf-8').split('\n')
     let rowsChecked = 0
@@ -6516,5 +6520,77 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     }
     expect(checked).toBeGreaterThanOrEqual(150)
     expect(violations).toEqual([])
+  })
+
+  test('FLI EU AI Act Explorer, Ireland CRU, and CJEU Curia sources never carry CC-BY-4.0 or permissive snapshot licenses (R10 D2)', () => {
+    const rows = readFileSync(join(REPO_ROOT, 'data', 'observations', 'sources.jsonl'), 'utf-8')
+      .split('\n')
+      .filter((l) => l.trim().length > 0)
+      .map((l) => JSON.parse(l) as { source_id: string; canonical_url: string; license_spdx: string })
+
+    let fliChecked = 0
+    let cruChecked = 0
+    let curiaChecked = 0
+    const violations: string[] = []
+    for (const row of rows) {
+      const host = new URL(row.canonical_url).hostname.replace(/^www\./i, '').toLowerCase()
+      const isFli = host === 'artificialintelligenceact.eu'
+      const isCru = host === 'cru.ie' || host.endsWith('.cru.ie') || /^cruie-live-.*\.divio-media\.com$/.test(host)
+      const isCuria = host === 'curia.europa.eu'
+      if (!isFli && !isCru && !isCuria) continue
+      if (isFli) fliChecked += 1
+      if (isCru) cruChecked += 1
+      if (isCuria) curiaChecked += 1
+      if (row.license_spdx === 'CC-BY-4.0' || isPermissiveSnapshotLicense(row.license_spdx)) {
+        violations.push(`${row.source_id} (${host}): ${row.license_spdx}`)
+      }
+    }
+    expect(fliChecked).toBeGreaterThanOrEqual(3)
+    expect(cruChecked).toBeGreaterThanOrEqual(1)
+    expect(curiaChecked).toBeGreaterThanOrEqual(1)
+    expect(violations).toEqual([])
+  })
+
+  test('Epoch explicit thinking/reasoner/reasoning and parenthesized-budget evals never collapse onto zero_shot (R10 D1)', () => {
+    const rows = readFileSync(join(REPO_ROOT, 'data', 'observations', 'evals.jsonl'), 'utf-8')
+      .split('\n')
+      .filter((l) => l.trim().length > 0)
+      .map(
+        (l) =>
+          JSON.parse(l) as {
+            obs_id: string
+            elicitation_mode: string
+            reasoning_effort: string | null
+          }
+      )
+
+    const byObs = new Map(rows.map((r) => [r.obs_id, r]))
+    const explicitThinkObsRe = /(?:^|[-_])(thinking|reasoner|reasoning|deep-think)(?:$|[-_])/i
+    const negativeObsRe = /(?:non-reasoning|no-thinking|unknown-thinking)/i
+    let checked = 0
+    const violations: string[] = []
+    for (const row of rows) {
+      if (!row.obs_id.startsWith('obs-epoch-')) continue
+      if (!explicitThinkObsRe.test(row.obs_id) || negativeObsRe.test(row.obs_id)) continue
+      if (row.reasoning_effort === 'none') continue
+      checked += 1
+      if (row.elicitation_mode === 'zero_shot') {
+        violations.push(`${row.obs_id}: elicitation_mode=zero_shot, reasoning_effort=${String(row.reasoning_effort)}`)
+      }
+    }
+    expect(checked).toBeGreaterThanOrEqual(50)
+    expect(violations).toEqual([])
+
+    const flash16k = byObs.get('obs-epoch-weirdml-v1-gemini-2-5-flash-preview-04-17-16k-thinking')
+    expect(flash16k?.elicitation_mode).toBe('ttc_med')
+    expect(flash16k?.reasoning_effort).toBe('medium')
+
+    const flash24k = byObs.get('obs-epoch-arc-agi-1-v1-gemini-2-5-flash-preview-04-17-24k-thinking')
+    expect(flash24k?.elicitation_mode).toBe('ttc_high')
+    expect(flash24k?.reasoning_effort).toBe('high')
+
+    const fireworksNone = byObs.get('obs-epoch-proofbench-v1-fireworks-deepseek-v3p2')
+    expect(fireworksNone?.elicitation_mode).toBe('zero_shot')
+    expect(fireworksNone?.reasoning_effort).toBe('none')
   })
 })

@@ -634,5 +634,64 @@
     "ci_passed": true,
     "commit_sha": null,
     "notes": "Phase 4 Red-Team R9 Tick 2 Fixer resolved all 4 defects (D1-D4) at root cause with permanent regression locks across phase4-cards.test.ts, pipeline.test.ts, claim-auditor.test.ts, and ecological-validity.test.ts. Verified 10/10 surgical digest refreshes (7 Ring 1B + 3 Phase 4), V02 41/41 zero-auth adapters replayed with 0 drift and 0 stagedFiles (1 skipped: artificial-analysis), V03 all 3 inventories 0 unfilled_gap (17,985 / 1,312 / 7,856), and pre-record bun run format && bun run ci exit 0 (315 pass / 0 fail / 31,870 expect() calls, 97.47s, 61,437 canonical rows across 47/55 tables, 22,618 FTS5 rows, 49 JSON views, 55 JSON schemas, 47 Parquet = 3,985,073 bytes, prisma_logs=111). Post-record bun run format && bun run ci executed immediately after runner:record-round."
+  },
+  {
+    "phase": 4,
+    "round": 10,
+    "recorded_at": "2026-12-27T13:42:00.000Z",
+    "checks_run": [
+      "V01-ci-full",
+      "V02-offline-adapter-replay",
+      "V03-all-epistemic-inventories-zero-gap",
+      "V04-sqlite-integrity",
+      "V05-sql-views-and-fts5",
+      "V06-zero-orphan-source-md",
+      "V07-zero-broken-relative-links",
+      "V08-zero-encoding-and-control-chars",
+      "V09-sha-and-provenance-hygiene",
+      "V10-zero-unlinked-digests",
+      "V11-workspace-and-secret-hygiene",
+      "V12-fair-and-doc-version-sync",
+      "L4-adapter-schema-and-validator-edges",
+      "L5-adversarial-epistemic-and-statistical-stress"
+    ],
+    "defects_found_count": 3,
+    "defects_fixed_count": 3,
+    "consecutive_zero_rounds": 0,
+    "defects": [
+      {
+        "id": "D1",
+        "severity": "HIGH",
+        "category": "data_integrity_epoch_thinking_elicitation_misclassification",
+        "file": "packages/pipeline/src/adapters/epoch-benchmarks.ts",
+        "detail": "inferEpochReasoningEffort() missed parenthesized (16K thinking) / (24K thinking) budgets, ModelMetaInfo dropped model_metadata.csv display_name, and inferElicitationMode() ignored explicit thinking/reasoner/reasoning tokens — misclassifying 80 explicit Epoch thinking/reasoning evals as elicitation_mode='zero_shot', reasoning_effort=null (colliding deepseek-reasoner with non-thinking deepseek-chat).",
+        "proposed_fix": "Preserve displayName on ModelMetaInfo, pass displayName into inferElicitationMode() in Pass A and Pass B, parse parenthesized (Nk thinking) budgets before suffix return, return 'cot' for explicit thinking/reasoner/reasoning models excluding negative/unknown/none controls, patch the 80 eval rows matching offline replay, and lock unit + corpus regression tests.",
+        "fixed": true,
+        "root_cause_fix": "Added displayName to ModelMetaInfo (populated from eci_scores.csv and model_metadata.csv) and passed displayName into inferElicitationMode() in both Pass A and Pass B; extended inferEpochReasoningEffort() to parse parenthesized (Nk thinking) budgets before suffix fallback; updated inferElicitationMode() to return 'cot' for explicit thinking/reasoner/reasoning tokens while strictly excluding no/non-thinking, non-reasoning, unknown-thinking, _none, and _unknown variants; patched the exact 80 Epoch eval rows in data/observations/evals.jsonl (78 zero_shot/null -> cot/null, 1 weirdml Gemini 2.5 Flash 16K -> ttc_med/medium, 1 ARC-AGI-1 Gemini 2.5 Flash 24K -> ttc_high/high; 0 other fields, 0 non-zero_shot, and 0 proofbench-none rows touched); verified 41/41 zero-auth adapters replay at 0 diffs/0 stagedFiles; verified analyze:ring1a and audit-claims clean (0 NaN/Inf, headline 144/50/145 and 474/119 unchanged); added unit and corpus regression tests in packages/pipeline/test/epoch-benchmarks.test.ts and packages/cli/test/pipeline.test.ts."
+      },
+      {
+        "id": "D2",
+        "severity": "HIGH",
+        "category": "legal_permissive_license_overclaims_fli_aiact_cru_curia_and_ci_blindspot",
+        "file": "data/observations/sources.jsonl",
+        "detail": "5 Phase 4 structured_digest_only sources overclaimed CC-BY-4.0 (3 FLI artificialintelligenceact.eu pages, Ireland CRU PDF src-cru-ie-leu-2025236, and CJEU Curia press release src-ecj-illumina-grail-c611-22p-2024), masked by hardcoded CI exemptions in packages/cli/test/pipeline.test.ts and mirrored in ATTRIBUTION.md:97,98,182,210.",
+        "proposed_fix": "Reclassify the 3 FLI rows and CRU PDF to All-Rights-Reserved and CJEU Curia press release to Public-Research-Attribution; refresh all 5 digests via phase4-cards --offline; sync ATTRIBUTION.md; close all 3 CI blind spots and add explicit regression test.",
+        "fixed": true,
+        "root_cause_fix": "Reclassified src-weight-eu-ai-act-art53-2024, src-weight-eu-ai-act-art55-2024, src-idmil-eu-ai-act-art50-2024, and src-cru-ie-leu-2025236 from CC-BY-4.0 to All-Rights-Reserved, and src-ecj-illumina-grail-c611-22p-2024 from CC-BY-4.0 to Public-Research-Attribution in data/observations/sources.jsonl; replayed and merged phase4-cards --offline to refresh all 5 local digest headers cleanly (0 diffs/0 stagedFiles on re-replay); synced ATTRIBUTION.md:97,98,182,210 (matching All-Rights-Reserved siblings on P4.31); added artificialintelligenceact.eu to proprietaryHosts, removed it from isGovControl, removed artificialintelligenceact.eu/curia.europa.eu/cru.ie from independentCcByHostRe, and added an explicit non-CC-BY-4.0 regression test covering FLI, CRU/divio-media, and Curia in packages/cli/test/pipeline.test.ts."
+      },
+      {
+        "id": "D3",
+        "severity": "MEDIUM",
+        "category": "fair_portability_runs_local_file_uris_and_phase_runner_guard_gaps",
+        "file": "runs/phase_4_redteam_r1/plan.md",
+        "detail": "11 hardcoded local workstation file URIs remained committed in tracked runs/phase_4_redteam_r1/{defects.json,grill.md,plan.md} (2+4+5); phase-runner.ts renderDecisionLogMarkdown() used wrong label phase-N-convergence.md and inspectRunArtifacts() lacked LOCAL_FILE_URI_RE checks; pipeline.test.ts portability scan omitted AGENTS.md, decision-logs/*.json, and runs/**/*.{md,json}.",
+        "proposed_fix": "Scrub all 11 local URIs in runs/phase_4_redteam_r1/* to portable prose, fix renderDecisionLogMarkdown() label and add LOCAL_FILE_URI_RE enforcement in inspectRunArtifacts() with unit tests, and expand the CI FAIR portability guard.",
+        "fixed": true,
+        "root_cause_fix": "Scrubbed all 11 hardcoded workstation file URIs in runs/phase_4_redteam_r1/{defects.json,grill.md,plan.md} into portable <local-file-uri>/... prose; hoisted LOCAL_FILE_URI_RE above inspectRunArtifacts() in packages/cli/src/phase-runner.ts, enforced portability checks on grill.md, plan.md, and optional defects.json inside inspectRunArtifacts(), and fixed renderDecisionLogMarkdown() error label to phase-${phase}-decisions.md; added unit tests in packages/cli/test/phase-runner.test.ts verifying URI rejection and decisions.md labeling; expanded packages/cli/test/pipeline.test.ts FAIR portability guard to scan AGENTS.md, content/audits/decision-logs/*.json, and runs/**/*.{md,json}."
+      }
+    ],
+    "ci_passed": true,
+    "commit_sha": null,
+    "notes": "Phase 4 Red-Team R10 Tick 2 remediated all 3 defects (2 HIGH, 1 MEDIUM, 0 LOW) across V01-V12 + L4/L5 (14 checks). Post-fix verification: V02 41/41 zero-auth adapters 0 diffs/0 stagedFiles (1 skipped missing env); V03 all 3 inventories 0 unfilled_gap (17,985 / 1,312 / 7,856); 61,438 validated canonical records across 47/55 tables (prisma_logs: 112), 22,618 FTS5 rows, 49 JSON views, 55 JSON Schemas, 47 Parquet files (3,985,148 B); bun run ci PASSED (318 pass / 0 fail / 31,916 expect() calls). Round 10 reaches max_redteam_rounds=10 and advances Phase 4 to CHECKPOINT_2 (40 found / 40 fixed cumulative across R1-R10)."
   }
 ]

@@ -60,8 +60,8 @@
       "severity": "MEDIUM",
       "category": "fair_portability_local_file_uris",
       "file": "ROADMAP.md",
-      "detail": "107 hardcoded workstation file:///Users/nikdelvin/Projects/ai-research/... URIs appear across ROADMAP.md (105) and content/macro/fred-bls-macro-labor-and-investment-2026.md:167 (2), degrading FAIR portability across GitHub and Zenodo releases even though 0 relative links are broken.",
-      "proposed_fix": "Convert the 2 links in content/macro/fred-bls-macro-labor-and-investment-2026.md:167 to ../../packages/... and all 105 links in ROADMAP.md to ./... repo-relative links, confirm 0 broken relative links, and add a permanent regression test rejecting file:///Users/ or file:///home/ URIs in content/**/*.md and public root docs (README.md, SPEC.md, ROADMAP.md, ATTRIBUTION.md). Leave SHA-locked verbatim third-party open-card content/sources/open-cards/meta-ai-muse-glimmer-30b.md untouched.",
+      "detail": "107 hardcoded workstation <local-file-uri>/... URIs appear across ROADMAP.md (105) and content/macro/fred-bls-macro-labor-and-investment-2026.md:167 (2), degrading FAIR portability across GitHub and Zenodo releases even though 0 relative links are broken.",
+      "proposed_fix": "Convert the 2 links in content/macro/fred-bls-macro-labor-and-investment-2026.md:167 to ../../packages/... and all 105 links in ROADMAP.md to ./... repo-relative links, confirm 0 broken relative links, and add a permanent regression test rejecting local-user or local-home file URIs in content/**/*.md and public root docs (README.md, SPEC.md, ROADMAP.md, ATTRIBUTION.md). Leave SHA-locked verbatim third-party open-card content/sources/open-cards/meta-ai-muse-glimmer-30b.md untouched.",
       "fixed": false,
       "root_cause_fix": null
     }

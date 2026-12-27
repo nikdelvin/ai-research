@@ -152,6 +152,15 @@ export const inferEpochReasoningEffort = (params: {
     if (/^(low|minimal|4k|2k|1k)$/.test(explicit)) return 'low'
     if (/^(none|no[\s_-]?thinking|off)$/.test(explicit)) return 'none'
   }
+  const parenMatch = params.modelVersion.match(/\((\d+)k\s+thinking\)/i)
+  if (parenMatch?.[1]) {
+    const budgetK = Number(parenMatch[1])
+    if (budgetK >= 120) return 'max'
+    if (budgetK >= 48) return 'xhigh'
+    if (budgetK >= 23) return 'high'
+    if (budgetK >= 8) return 'medium'
+    if (budgetK >= 1) return 'low'
+  }
   const suffixMatch = params.modelVersion.trim().match(/_([^_]+)$/)
   const suffix = suffixMatch?.[1]?.toLowerCase() ?? ''
   if (!suffix) return null
@@ -186,8 +195,14 @@ export const inferEpochReasoningEffort = (params: {
   return null
 }
 
+const NEGATIVE_THINKING_RE =
+  /(?:no[\s_-]+thinking|non[\s_-]+thinking|unknown[\s_-]+thinking|non[\s_-]+reasoning|_none$|_unknown$)/i
+const EXPLICIT_THINKING_MV_RE = /(?:_thinking|-thinking|-reasoner|-reasoning|deep-think)(?:$|-|_|\s)/i
+const EXPLICIT_THINKING_DISPLAY_RE = /\((?:default\s+)?thinking(?:\b|;|\))/i
+
 export const inferElicitationMode = (params: {
   readonly modelVersion: string
+  readonly displayName?: string
   readonly reasoningEffort?: string
   readonly harnessOrAgent?: string
   readonly shots?: string
@@ -207,6 +222,14 @@ export const inferElicitationMode = (params: {
   const shotsNum = parseFiniteNumber(params.shots)
   if (shotsNum !== null && shotsNum > 0) {
     return 'few_shot'
+  }
+  const combined = `${params.modelVersion} ${params.displayName ?? ''}`
+  if (
+    !NEGATIVE_THINKING_RE.test(combined) &&
+    (EXPLICIT_THINKING_MV_RE.test(params.modelVersion) ||
+      (params.displayName !== undefined && EXPLICIT_THINKING_DISPLAY_RE.test(params.displayName)))
+  ) {
+    return 'cot'
   }
   return 'zero_shot'
 }
@@ -307,6 +330,7 @@ const computeCiBounds = (
 
 interface ModelMetaInfo {
   readonly modelName: string
+  readonly displayName: string
   readonly org: string
   readonly date: string
   readonly accessibility: string
@@ -393,6 +417,7 @@ export const createEpochBenchmarksAdapter = (urls: EpochBenchmarksUrls = {}): Sy
         if (modelName.length === 0) continue
         const info: ModelMetaInfo = {
           modelName,
+          displayName: (r['Display name'] ?? '').trim(),
           org: (r.Organization ?? '').trim(),
           date: (r.date ?? '').trim(),
           accessibility: (r['Model accessibility'] ?? '').trim()
@@ -408,6 +433,7 @@ export const createEpochBenchmarksAdapter = (urls: EpochBenchmarksUrls = {}): Sy
         if (mv.length === 0 || modelName.length === 0) continue
         const info: ModelMetaInfo = {
           modelName,
+          displayName: display,
           org: (r.organization ?? '').trim(),
           date: (r.date ?? '').trim(),
           accessibility: (r.accessibility ?? '').trim()
@@ -675,7 +701,7 @@ export const createEpochBenchmarksAdapter = (urls: EpochBenchmarksUrls = {}): Sy
             benchIntro,
             capturedDate
           )
-          const elicitationMode = inferElicitationMode({ modelVersion: mv })
+          const elicitationMode = inferElicitationMode({ modelVersion: mv, displayName: mvInfo?.displayName })
           const reasoningEffort = inferEpochReasoningEffort({ modelVersion: mv })
 
           evals.push({
@@ -757,8 +783,10 @@ export const createEpochBenchmarksAdapter = (urls: EpochBenchmarksUrls = {}): Sy
         const sourceType = classifyEpochSourceType(sourceFile, rawSource)
         const harnessName = inferHarnessName({ sourceFile, rawRow, sourceType })
         const rawEffort = rawRow?.['Reasoning effort'] ?? rawRow?.['Reasoning level']
+        const mvInfo = mv.length > 0 ? metaByModelVersion.get(mv) : undefined
         const elicitationMode = inferElicitationMode({
           modelVersion: mv,
+          displayName: mvInfo?.displayName,
           reasoningEffort: rawEffort,
           harnessOrAgent: rawRow?.Agent ?? rawRow?.Harness ?? rawRow?.Scaffold,
           shots: rawRow?.Shots

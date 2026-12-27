@@ -12,7 +12,7 @@
 | **Published** | `2024-09-03` |
 | **Captured** | `2026-12-26T15:36:00Z` |
 | **Canonical URL** | https://curia.europa.eu/site/upload/docs/application/pdf/2024-09/cp240128en.pdf |
-| **License SPDX** | `CC-BY-4.0` |
+| **License SPDX** | `Public-Research-Attribution` |
 | **Storage Mode** | `structured_digest_only` |
 | **Content SHA-256** | `5d3f93b758b31a83044f3b0ca980cb4640070003edc85054531d0dd42aba81d2` |
 | **Capture Verification** | Verified against cached raw artifact SHA-256. |

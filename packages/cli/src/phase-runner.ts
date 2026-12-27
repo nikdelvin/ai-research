@@ -24,6 +24,7 @@ export const MIN_REDTEAM_CHECKS_FOR_CLEAN_ROUND = 12
 export const MIN_GRILL_MD_BYTES = 350
 export const MIN_PLAN_MD_BYTES = 400
 export const PROTECTED_BRANCHES: ReadonlySet<string> = new Set(['main', 'master'])
+export const LOCAL_FILE_URI_RE = /file:\/\/\/(?:Users|home)\//i
 
 export interface RunArtifactStatus {
   readonly unitSlug: string
@@ -68,6 +69,7 @@ export const inspectRunArtifacts = (rootDir: string, unitSlug: string): RunArtif
     grillBytes = Buffer.byteLength(content, 'utf-8')
     const hasHeading = /^##\s+/m.test(content)
     const hasChoice = /\(Recommended\)|\*\*\[CHOSEN\]\*\*|Chosen Option/i.test(content)
+    const grillPortable = !LOCAL_FILE_URI_RE.test(content)
     if (grillBytes < MIN_GRILL_MD_BYTES) {
       issues.push(`${grillRelPath} is too short (${grillBytes}B < ${MIN_GRILL_MD_BYTES}B minimum)`)
     }
@@ -77,7 +79,10 @@ export const inspectRunArtifacts = (rootDir: string, unitSlug: string): RunArtif
     if (!hasChoice) {
       issues.push(`${grillRelPath} must explicitly record (Recommended) / **[CHOSEN]** decisions`)
     }
-    grillReady = grillBytes >= MIN_GRILL_MD_BYTES && hasHeading && hasChoice
+    if (!grillPortable) {
+      issues.push(`${grillRelPath} contains a non-portable local workstation file:// URI`)
+    }
+    grillReady = grillBytes >= MIN_GRILL_MD_BYTES && hasHeading && hasChoice && grillPortable
   }
 
   let planBytes = 0
@@ -89,6 +94,7 @@ export const inspectRunArtifacts = (rootDir: string, unitSlug: string): RunArtif
     planBytes = Buffer.byteLength(content, 'utf-8')
     const hasHeading = /^##\s+/m.test(content)
     const hasCoreSections = /Goal|Proposed|Verification|Remediation|Audit/i.test(content)
+    const planPortable = !LOCAL_FILE_URI_RE.test(content)
     if (planBytes < MIN_PLAN_MD_BYTES) {
       issues.push(`${planRelPath} is too short (${planBytes}B < ${MIN_PLAN_MD_BYTES}B minimum)`)
     }
@@ -98,7 +104,20 @@ export const inspectRunArtifacts = (rootDir: string, unitSlug: string): RunArtif
     if (!hasCoreSections) {
       issues.push(`${planRelPath} lacks required Plan/Verification/Remediation sections`)
     }
-    planReady = planBytes >= MIN_PLAN_MD_BYTES && hasHeading && hasCoreSections
+    if (!planPortable) {
+      issues.push(`${planRelPath} contains a non-portable local workstation file:// URI`)
+    }
+    planReady = planBytes >= MIN_PLAN_MD_BYTES && hasHeading && hasCoreSections && planPortable
+  }
+
+  let defectsPortable = true
+  const defectsAbs = join(rootDir, defectsRelPath)
+  if (existsSync(defectsAbs)) {
+    const defectsContent = readFileSync(defectsAbs, 'utf-8')
+    if (LOCAL_FILE_URI_RE.test(defectsContent)) {
+      defectsPortable = false
+      issues.push(`${defectsRelPath} contains a non-portable local workstation file:// URI`)
+    }
   }
 
   return {
@@ -109,7 +128,7 @@ export const inspectRunArtifacts = (rootDir: string, unitSlug: string): RunArtif
     defectsRelPath,
     grillReady,
     planReady,
-    bothReady: grillReady && planReady,
+    bothReady: grillReady && planReady && defectsPortable,
     grillBytes,
     planBytes,
     issues
@@ -616,7 +635,7 @@ export const renderDecisionLogMarkdown = (phase: number, records: readonly Decis
   }
 
   const markdown = `${lines.join('\n')}\n`
-  assertPortableAuditText(`phase-${phase}-convergence.md`, markdown)
+  assertPortableAuditText(`phase-${phase}-decisions.md`, markdown)
   return markdown
 }
 
@@ -661,8 +680,6 @@ export const loadPhaseRedteamRounds = (rootDir: string, phase: number): RedteamR
   const parsed = JSON.parse(readFileSync(json, 'utf-8')) as unknown
   return z.array(RedteamRoundRecordSchema).parse(parsed)
 }
-
-export const LOCAL_FILE_URI_RE = /file:\/\/\/(?:Users|home)\//i
 
 const assertPortableAuditText = (label: string, text: string): void => {
   if (LOCAL_FILE_URI_RE.test(text)) {

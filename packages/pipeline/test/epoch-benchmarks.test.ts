@@ -53,6 +53,57 @@ describe('epoch-benchmarks classification and end-to-end ingestion', () => {
     expect(inferElicitationMode({ modelVersion: 'gpt-5.5', harnessOrAgent: 'NexAU-AHE' })).toBe('agent_scaffold')
     expect(inferElicitationMode({ modelVersion: 'nova-lite', shots: '5' })).toBe('few_shot')
     expect(inferElicitationMode({ modelVersion: 'plain-model' })).toBe('zero_shot')
+
+    // Parenthesized thinking budgets (R10 D1)
+    expect(inferEpochReasoningEffort({ modelVersion: 'gemini-2.5-flash-preview-04-17 (16K thinking)' })).toBe('medium')
+    expect(inferElicitationMode({ modelVersion: 'gemini-2.5-flash-preview-04-17 (16K thinking)' })).toBe('ttc_med')
+    expect(inferEpochReasoningEffort({ modelVersion: 'gemini-2.5-flash-preview-04-17 (24K thinking)' })).toBe('high')
+    expect(inferElicitationMode({ modelVersion: 'gemini-2.5-flash-preview-04-17 (24K thinking)' })).toBe('ttc_high')
+    expect(inferEpochReasoningEffort({ modelVersion: 'QwQ-32B (16K thinking)' })).toBe('medium')
+    expect(inferElicitationMode({ modelVersion: 'QwQ-32B (16K thinking)' })).toBe('ttc_med')
+
+    // Explicit thinking/reasoner/reasoning tokens and display_name metadata (R10 D1)
+    expect(inferElicitationMode({ modelVersion: 'deepseek-reasoner', displayName: 'DeepSeek-V3.2 (Thinking)' })).toBe(
+      'cot'
+    )
+    expect(inferElicitationMode({ modelVersion: 'seed-1.6', displayName: 'Doubao-Seed-1.6 (thinking)' })).toBe('cot')
+    expect(
+      inferElicitationMode({
+        modelVersion: 'gemini-2.5-flash-lite-preview-06-17-thinking',
+        displayName: 'gemini-2.5-flash-lite-preview-06-17 (Default thinking length)'
+      })
+    ).toBe('cot')
+    expect(inferElicitationMode({ modelVersion: 'DeepSeek-V3.1_thinking' })).toBe('cot')
+    expect(inferElicitationMode({ modelVersion: 'grok-4.20-0309-reasoning' })).toBe('cot')
+    expect(inferElicitationMode({ modelVersion: 'gemini-2.5-deep-think-2025-08-01-webapp' })).toBe('cot')
+
+    // Negative / unknown / explicit-none controls stay zero_shot (R10 D1)
+    expect(
+      inferElicitationMode({
+        modelVersion: 'fireworks/deepseek-v3p2',
+        displayName: 'DeepSeek-V3.2 (Thinking; Fireworks)',
+        reasoningEffort: 'none'
+      })
+    ).toBe('zero_shot')
+    expect(
+      inferElicitationMode({
+        modelVersion: 'claude-opus-4-6',
+        displayName: 'Claude Opus 4.6 (no thinking)'
+      })
+    ).toBe('zero_shot')
+    expect(
+      inferElicitationMode({
+        modelVersion: 'claude-3-7-sonnet-20250219_unknown',
+        displayName: 'Claude 3.7 Sonnet (unknown thinking)'
+      })
+    ).toBe('zero_shot')
+    expect(inferElicitationMode({ modelVersion: 'grok-4-1-fast-non-reasoning' })).toBe('zero_shot')
+    expect(
+      inferElicitationMode({ modelVersion: 'gpt-5.1-2025-11-13_none', displayName: 'GPT-5.1 (no thinking)' })
+    ).toBe('zero_shot')
+    expect(inferElicitationMode({ modelVersion: 'deepseek-chat', displayName: 'DeepSeek-V3.2 (no thinking)' })).toBe(
+      'zero_shot'
+    )
   })
 
   test('ingests fixture benchmark_data.zip: ECI composites, multi-effort Inspect AI runs, source_type split, and unmatched ECI model auto-minting', async () => {

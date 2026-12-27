@@ -12,7 +12,7 @@
 | **Published** | `2024-07-12` |
 | **Captured** | `2026-12-27T00:40:00Z` |
 | **Canonical URL** | https://artificialintelligenceact.eu/article/53/ |
-| **License SPDX** | `CC-BY-4.0` |
+| **License SPDX** | `All-Rights-Reserved` |
 | **Storage Mode** | `structured_digest_only` |
 | **Content SHA-256** | `73aed15985d85eece2fbc8d8b7fa50c3e68f47b611779f03229016a8211afd70` |
 | **Capture Verification** | Verified against cached raw artifact SHA-256. |

@@ -25,6 +25,7 @@ import {
   releaseRunnerLock,
   renderCheckpointEmailHtml,
   renderConvergenceLogMarkdown,
+  renderDecisionLogMarkdown,
   rollbackFailedUnit,
   saveRunnerState
 } from '../src/phase-runner.ts'
@@ -754,6 +755,90 @@ describe('phase-runner — deterministic ROADMAP parser, state machine, decision
       rmSync(join(tmp, 'runs', 'phase_4_step_03'), { recursive: true, force: true })
       const planSpin = computeNextAction(tmp)
       expect(planSpin.kind).toBe('paused')
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  })
+
+  test('rejects local workstation file:// URIs in inspectRunArtifacts() and labels renderDecisionLogMarkdown() errors accurately (R10 D3)', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-runner-portability-'))
+    try {
+      const badUsersUri = ['file://', '/Users/alice/repo/README.md'].join('')
+      const badHomeUri = ['file://', '/home/alice/repo/README.md'].join('')
+      const validGrill = [
+        '# Grill-Me — Portability Fixture',
+        '',
+        '## Q1: Schema Choice',
+        '- **Question**: Which schema path should store verified records canonically across phases?',
+        '- **Options**:',
+        '  - (Recommended) Use canonical repo-relative data paths **[CHOSEN]**',
+        '  - Embed workstation paths',
+        '- **Rationale**: Keeps every tracked audit artifact portable across GitHub and Zenodo releases.'
+      ].join('\n')
+      const validPlan = [
+        '# Implementation Plan — Portability Fixture',
+        '',
+        '## Goal Description',
+        'Verify inspectRunArtifacts rejects hardcoded workstation file URIs across grill.md, plan.md, and defects.json.',
+        '',
+        '## Proposed Changes',
+        '- Enforce LOCAL_FILE_URI_RE on all run artifacts before allowing Tick 2 or plan-mode commits.',
+        '',
+        '## Verification Plan',
+        '- Run bun test on packages/cli/test/phase-runner.test.ts and confirm clean rejection messages.'
+      ].join('\n')
+
+      const runDir = join(tmp, 'runs', 'phase_4_redteam_r10')
+      mkdirSync(runDir, { recursive: true })
+
+      writeFileSync(join(runDir, 'grill.md'), `${validGrill}\nRef: ${badUsersUri}\n`)
+      writeFileSync(join(runDir, 'plan.md'), validPlan)
+      const badGrill = inspectRunArtifacts(tmp, 'phase_4_redteam_r10')
+      expect(badGrill.grillReady).toBe(false)
+      expect(badGrill.planReady).toBe(true)
+      expect(badGrill.bothReady).toBe(false)
+      expect(badGrill.issues.some((i) => i.includes('grill.md') && i.includes('file:// URI'))).toBe(true)
+
+      writeFileSync(join(runDir, 'grill.md'), validGrill)
+      writeFileSync(join(runDir, 'plan.md'), `${validPlan}\nRef: ${badHomeUri}\n`)
+      const badPlan = inspectRunArtifacts(tmp, 'phase_4_redteam_r10')
+      expect(badPlan.grillReady).toBe(true)
+      expect(badPlan.planReady).toBe(false)
+      expect(badPlan.bothReady).toBe(false)
+      expect(badPlan.issues.some((i) => i.includes('plan.md') && i.includes('file:// URI'))).toBe(true)
+
+      writeFileSync(join(runDir, 'plan.md'), validPlan)
+      writeFileSync(join(runDir, 'defects.json'), JSON.stringify({ note: badUsersUri }))
+      const badDefects = inspectRunArtifacts(tmp, 'phase_4_redteam_r10')
+      expect(badDefects.grillReady).toBe(true)
+      expect(badDefects.planReady).toBe(true)
+      expect(badDefects.bothReady).toBe(false)
+      expect(badDefects.issues.some((i) => i.includes('defects.json') && i.includes('file:// URI'))).toBe(true)
+
+      writeFileSync(join(runDir, 'defects.json'), JSON.stringify({ note: 'portable <local-file-uri> prose' }))
+      const okAll = inspectRunArtifacts(tmp, 'phase_4_redteam_r10')
+      expect(okAll.bothReady).toBe(true)
+      expect(okAll.issues).toEqual([])
+
+      expect(() =>
+        renderDecisionLogMarkdown(4, [
+          {
+            step_id: 'P4.01',
+            phase: 4,
+            recorded_at: '2026-12-27T13:30:00Z',
+            question_id: 'Q1',
+            topic: 'Portability Check',
+            question: 'Does decision log rendering report the right file label?',
+            options: ['(Recommended) Yes', 'No'],
+            recommended_option: '(Recommended) Yes',
+            chosen_option: '(Recommended) Yes',
+            rationale: `Contains ${badUsersUri}`,
+            reversibility: 'easy',
+            affected_files: ['README.md'],
+            user_override_applied: false
+          }
+        ])
+      ).toThrow(/phase-4-decisions\.md/)
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }
