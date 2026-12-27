@@ -89,6 +89,12 @@ export const PHASE4_MACRO_LABOR_PROVIDERS: ReadonlySet<string> = new Set([
 
 export const RING2B_RCT_PILLAR = 'physical_robotics'
 
+export const RING2B_FORECAST_DOMAINS: ReadonlySet<string> = new Set([
+  'robotics_scaling_and_spof',
+  'embodied_autonomy_and_workspace',
+  'regional_unemployment_and_fiscal'
+])
+
 const isPhase4ClaimRow = (row: CanonicalRow): boolean =>
   (typeof row.issuer_org_id === 'string' && PHASE4_FRONTIER_CLAIM_ORGS.has(row.issuer_org_id)) ||
   row.claim_id === 'claim-tesla-optimus-20k-week'
@@ -275,6 +281,13 @@ export const computePhase4SourceIds = (rootDir: string): ReadonlySet<string> => 
       if (table === 'real_world_rcts' && row.domain_pillar === RING2B_RCT_PILLAR) {
         continue
       }
+      if (
+        table === 'forecasts' &&
+        typeof row.forecast_domain === 'string' &&
+        RING2B_FORECAST_DOMAINS.has(row.forecast_domain)
+      ) {
+        continue
+      }
       addStringOrArray(ids, row.source_id)
       addStringOrArray(ids, row.independent_source_id)
       addStringOrArray(ids, row.source_ids)
@@ -395,6 +408,13 @@ const indexAllTableRefs = (rootDir: string): ReadonlyMap<string, Record<Referenc
         continue
       }
       if (table === 'real_world_rcts' && row.domain_pillar === RING2B_RCT_PILLAR) {
+        continue
+      }
+      if (
+        table === 'forecasts' &&
+        typeof row.forecast_domain === 'string' &&
+        RING2B_FORECAST_DOMAINS.has(row.forecast_domain)
+      ) {
         continue
       }
       if (table === 'synthesis_findings' && typeof row.step_id === 'string' && /^P[5-8]\./.test(row.step_id)) {

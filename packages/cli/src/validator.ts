@@ -5574,6 +5574,130 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     }
   }
 
+  // Pass 4ao: P5.09 Ring 2B robotics scaling, workspace & regional unemployment forecast invariants
+  const ring2bForecastDomains = [
+    'robotics_scaling_and_spof',
+    'embodied_autonomy_and_workspace',
+    'regional_unemployment_and_fiscal'
+  ] as const
+  const ring2bForecastDomainSet = new Set<string>(ring2bForecastDomains)
+  const ring2bForecasts = parsed.forecasts.filter(
+    (row) => typeof row.forecast_domain === 'string' && ring2bForecastDomainSet.has(row.forecast_domain)
+  )
+  if (ring2bForecasts.length > 0) {
+    // 1. 3-Domain Ring 2B Coverage Lock (>= 5 ai_research_preregistered rows per domain)
+    for (const domain of ring2bForecastDomains) {
+      const preregCount = ring2bForecasts.filter(
+        (r) => r.forecast_domain === domain && r.forecaster_type === 'ai_research_preregistered'
+      ).length
+      if (preregCount < 5) {
+        errors.push({
+          pass: 'policy',
+          table: 'forecasts',
+          location: `${loaded.forecasts.filePath}#${domain}`,
+          message: `Pass 4ao Ring 2B domain coverage violation: "${domain}" requires >= 5 ai_research_preregistered rows (got ${preregCount})`
+        })
+      }
+    }
+
+    // 2. Unique non-null question_cluster_id on every Ring 2B ai_research_preregistered row + Optimus anchor
+    const seenPreregClusters = new Map<string, string>()
+    let hasOptimusPreregAnchor = false
+    for (let i = 0; i < ring2bForecasts.length; i += 1) {
+      const row = ring2bForecasts[i]
+      if (!row || row.forecaster_type !== 'ai_research_preregistered') continue
+      const fid = String(row.forecast_id ?? i)
+      const loc = `${loaded.forecasts.filePath}#${fid}`
+      const cluster = typeof row.question_cluster_id === 'string' ? row.question_cluster_id.trim() : ''
+      if (cluster.length === 0) {
+        errors.push({
+          pass: 'policy',
+          table: 'forecasts',
+          location: loc,
+          message:
+            'Pass 4ao Ring 2B cluster violation: ai_research_preregistered row requires non-null question_cluster_id'
+        })
+      } else {
+        const prev = seenPreregClusters.get(cluster)
+        if (prev) {
+          errors.push({
+            pass: 'policy',
+            table: 'forecasts',
+            location: loc,
+            message: `Pass 4ao Ring 2B cluster violation: duplicate question_cluster_id "${cluster}" (also on "${prev}")`
+          })
+        } else {
+          seenPreregClusters.set(cluster, fid)
+        }
+        if (cluster === 'cluster-embodied-optimus-2028') {
+          hasOptimusPreregAnchor = true
+        }
+      }
+
+      // 4. Mandatory blocker & regime linkage on every Ring 2B ai_research_preregistered row
+      const linkedBlockers = Array.isArray(row.linked_blocker_ids)
+        ? row.linked_blocker_ids.filter((v): v is string => typeof v === 'string' && v.trim().length > 0)
+        : []
+      const linkedRegimes = Array.isArray(row.linked_regime_ids)
+        ? row.linked_regime_ids.filter((v): v is string => typeof v === 'string' && v.trim().length > 0)
+        : []
+      if (linkedBlockers.length === 0 || linkedRegimes.length === 0) {
+        errors.push({
+          pass: 'policy',
+          table: 'forecasts',
+          location: loc,
+          message: `Pass 4ao Ring 2B linkage violation: requires >= 1 linked_blocker_ids (got ${linkedBlockers.length}) and >= 1 linked_regime_ids (got ${linkedRegimes.length})`
+        })
+      }
+    }
+
+    if (!hasOptimusPreregAnchor) {
+      errors.push({
+        pass: 'policy',
+        table: 'forecasts',
+        location: `${loaded.forecasts.filePath}#cluster-embodied-optimus-2028`,
+        message:
+          'Pass 4ao Ring 2B cluster violation: missing ai_research_preregistered anchor for cluster-embodied-optimus-2028'
+      })
+    }
+
+    // 3. Balanced retrospective calibration (outcome 0 AND 1) + src-p509-* canonical_url uniqueness
+    const resolvedZeros = ring2bForecasts.filter((r) => r.outcome_resolved === 0).length
+    const resolvedOnes = ring2bForecasts.filter((r) => r.outcome_resolved === 1).length
+    if (resolvedZeros < 1 || resolvedOnes < 1) {
+      errors.push({
+        pass: 'policy',
+        table: 'forecasts',
+        location: `${loaded.forecasts.filePath}#ring2b-retrospective`,
+        message: `Pass 4ao Ring 2B calibration balance violation: requires >= 1 outcome_resolved=0 (got ${resolvedZeros}) and >= 1 outcome_resolved=1 (got ${resolvedOnes})`
+      })
+    }
+
+    const p509Sources = parsed.sources.filter(
+      (src) => typeof src.source_id === 'string' && src.source_id.startsWith('src-p509-')
+    )
+    if (p509Sources.length > 0) {
+      const urlCounts = new Map<string, number>()
+      for (const src of parsed.sources) {
+        if (typeof src.canonical_url === 'string' && src.canonical_url.length > 0) {
+          urlCounts.set(src.canonical_url, (urlCounts.get(src.canonical_url) ?? 0) + 1)
+        }
+      }
+      for (const src of p509Sources) {
+        const sid = String(src.source_id)
+        const url = typeof src.canonical_url === 'string' ? src.canonical_url : ''
+        if (url.length > 0 && (urlCounts.get(url) ?? 0) > 1) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: `${loaded.sources.filePath}#${sid}`,
+            message: `Pass 4ao src-p509 provenance violation: duplicate canonical_url "${url}" collides with another source row`
+          })
+        }
+      }
+    }
+  }
+
   const totalRows = Object.values(counts).reduce((acc, n) => acc + n, 0)
 
   return {

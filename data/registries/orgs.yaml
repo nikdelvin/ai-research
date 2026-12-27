@@ -2609,3 +2609,21 @@
   founded_year: 1997
   official_urls:
     - "https://www.shadowrobot.com"
+
+- id: ifr
+  name: "International Federation of Robotics (IFR)"
+  org_type: data_provider
+  country_iso2: DE
+  sec_cik: null
+  founded_year: 1987
+  official_urls:
+    - "https://ifr.org"
+
+- id: morgan-stanley
+  name: "Morgan Stanley"
+  org_type: capital_investor
+  country_iso2: US
+  sec_cik: "0000895421"
+  founded_year: 1935
+  official_urls:
+    - "https://www.morganstanley.com"

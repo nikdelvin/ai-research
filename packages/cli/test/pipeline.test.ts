@@ -137,7 +137,20 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(existsSync(dbResult.dbPath)).toBe(true)
       expect(existsSync(dbResult.croissantPath)).toBe(true)
       expect(dbResult.ftsIndexedRows).toBeGreaterThanOrEqual(200)
-      expect(dbResult.viewsWritten.length).toBe(57)
+      expect(dbResult.viewsWritten.length).toBe(58)
+      expect(existsSync(join(tmpDist, 'views', 'v_robotics_forecast_scorecard.json'))).toBe(true)
+      const robFcstRows = JSON.parse(
+        readFileSync(join(tmpDist, 'views', 'v_robotics_forecast_scorecard.json'), 'utf-8')
+      ) as { forecast_id: string; question_cluster_id: string | null; forecaster_type: string }[]
+      expect(robFcstRows.length).toBeGreaterThanOrEqual(29)
+      expect(robFcstRows.some((r) => r.forecast_id === 'fcst-lab-tesla-optimus-20k-week-2028')).toBe(true)
+      expect(
+        robFcstRows.some(
+          (r) =>
+            r.question_cluster_id === 'cluster-embodied-optimus-2028' &&
+            r.forecaster_type === 'ai_research_preregistered'
+        )
+      ).toBe(true)
       expect(existsSync(join(tmpDist, 'views', 'v_dual_front_exposure_summary.json'))).toBe(true)
       const dualFrontRows = JSON.parse(
         readFileSync(join(tmpDist, 'views', 'v_dual_front_exposure_summary.json'), 'utf-8')
@@ -7546,6 +7559,92 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(rep.errors.some((e) => e.message.includes('Pass 4an dual-front exposure completeness violation'))).toBe(
         true
       )
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  })
+
+  test('validator Pass 4ao enforces P5.09 Ring 2B domain coverage, cluster uniqueness, balanced calibration, linkage, and src-p509 URL hygiene', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p4ao-'))
+    try {
+      cpSync(join(REPO_ROOT, 'data'), join(tmp, 'data'), { recursive: true })
+      const srcPath = join(tmp, 'data', 'observations', 'sources.jsonl')
+      const badSrc = {
+        source_id: 'src-p509-bad-dup-url',
+        source_kind: 'dataset',
+        title: 'Bad P5.09 Duplicate URL Fixture',
+        authors_or_org: 'Test Org',
+        published_at: '2026-12-27',
+        captured_at: '2026-12-27T00:00:00.000Z',
+        canonical_url: 'https://www.bls.gov/news.release/ecec.t04.htm',
+        wayback_url: null,
+        license_spdx: 'CC-BY-4.0',
+        storage_mode: 'metadata_only',
+        content_sha256: null,
+        local_path: null,
+        citation_count: null,
+        citation_velocity_per_yr: null
+      }
+      writeFileSync(srcPath, `${readFileSync(srcPath, 'utf-8').trimEnd()}\n${JSON.stringify(badSrc)}\n`, 'utf-8')
+
+      const fcPath = join(tmp, 'data', 'audits', 'forecasts.jsonl')
+      const fcLines = readFileSync(fcPath, 'utf-8').trim().split('\n')
+      const parsedFc = fcLines.map((l) => JSON.parse(l) as Record<string, unknown>)
+      // Remove 2 rows from regional_unemployment_and_fiscal -> drops below 5
+      let removedRegional = 0
+      const filtered = parsedFc.filter((r) => {
+        if (
+          r.forecast_domain === 'regional_unemployment_and_fiscal' &&
+          r.forecaster_type === 'ai_research_preregistered' &&
+          removedRegional < 2
+        ) {
+          removedRegional += 1
+          return false
+        }
+        // Flip outcome_resolved=1 positive controls to 0 (with matching scores) -> breaks balance
+        if (
+          (r.forecast_domain === 'robotics_scaling_and_spof' ||
+            r.forecast_domain === 'embodied_autonomy_and_workspace' ||
+            r.forecast_domain === 'regional_unemployment_and_fiscal') &&
+          r.outcome_resolved === 1
+        ) {
+          r.outcome_resolved = 0
+          const p = Number(r.probability_0_to_1 ?? 0.5)
+          r.brier_score = Number(((p - 0) ** 2).toFixed(6))
+          r.log_loss = Number((-Math.log(1 - Math.min(1 - 1e-6, Math.max(1e-6, p)))).toFixed(6))
+        }
+        return true
+      })
+      // Duplicate question_cluster_id and clear linked_blocker_ids on a Ring 2B preregistered row
+      const r1 = filtered.find(
+        (r) =>
+          r.forecast_domain === 'robotics_scaling_and_spof' &&
+          r.forecaster_type === 'ai_research_preregistered' &&
+          r.question_cluster_id !== 'cluster-embodied-optimus-2028'
+      )
+      const r2 = filtered.find(
+        (r) =>
+          r.forecast_domain === 'embodied_autonomy_and_workspace' && r.forecaster_type === 'ai_research_preregistered'
+      )
+      if (r1 && r2) {
+        r2.question_cluster_id = r1.question_cluster_id
+        r1.linked_blocker_ids = []
+      }
+      writeFileSync(fcPath, `${filtered.map((r) => JSON.stringify(r)).join('\n')}\n`, 'utf-8')
+
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4ao Ring 2B domain coverage violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4ao Ring 2B cluster violation: duplicate'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4ao Ring 2B linkage violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4ao Ring 2B calibration balance violation'))).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.location.includes('src-p509-bad-dup-url') &&
+            e.message.includes('Pass 4ao src-p509 provenance violation: duplicate canonical_url')
+        )
+      ).toBe(true)
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }

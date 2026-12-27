@@ -12,6 +12,7 @@ import {
   PHASE4_MULTI_FILE_ADAPTER_SOURCE_IDS,
   PHASE4_SKIP_LIVE_FETCH_IDS,
   PHASE4_VERBATIM_OPEN_CARD_URLS,
+  RING2B_FORECAST_DOMAINS,
   RING2B_SPOF_NODE_IDS,
   renderPhase4DigestMarkdown
 } from '../src/adapters/phase4-cards.ts'
@@ -91,10 +92,12 @@ describe('phase4-cards adapter helpers & staging preservation', () => {
     const targets = computePhase4CardsTargetIds(REPO_ROOT)
     expect(p4.size).toBe(652)
     expect(RING2B_SPOF_NODE_IDS.size).toBe(3)
+    expect(RING2B_FORECAST_DOMAINS.size).toBe(3)
     expect(PHASE4_FRONTIER_CLAIM_ORGS.size).toBe(5)
     expect(targets.size).toBeGreaterThanOrEqual(640)
     for (const sid of p4) {
       expect(sid.startsWith('src-p503-')).toBe(false)
+      expect(sid.startsWith('src-p509-')).toBe(false)
     }
     for (const tid of targets) {
       expect(p3.has(tid)).toBe(false)

@@ -125,15 +125,16 @@ describe('P4.32 live SQLite integration via buildDatabase', () => {
     }
   })
 
-  test('validates live v_forecast_scorecard coverage, simplices, scoring parity, and zero grand-mean pooling', () => {
+  test('validates live v_forecast_scorecard & v_robotics_forecast_scorecard coverage, simplices, scoring parity, and zero grand-mean pooling', () => {
     const report = scoreForecasts(dbPath)
     expect(report.stepId).toBe('P4.32')
-    expect(report.totals.totalForecasts).toBeGreaterThanOrEqual(44)
-    expect(report.totals.totalForecasts).toBeLessThanOrEqual(56)
-    expect(report.totals.preregisteredCount).toBeGreaterThanOrEqual(28)
+    expect(report.schemaVersion).toBe('v2-ring2b')
+    expect(report.totals.totalForecasts).toBeGreaterThanOrEqual(80)
+    expect(report.totals.preregisteredCount).toBeGreaterThanOrEqual(50)
     expect(report.totals.domainsPopulatedCount).toBe(FORECAST_DOMAINS.length)
+    expect(report.totals.domainsPopulatedCount).toBe(9)
     expect(report.totals.forecasterTypesPopulated.length).toBeGreaterThanOrEqual(4)
-    expect(report.totals.resolvedCount).toBeGreaterThanOrEqual(3)
+    expect(report.totals.resolvedCount).toBeGreaterThanOrEqual(9)
 
     expect(report.regimeSimplices.length).toBe(2)
     for (const s of report.regimeSimplices) {
@@ -145,7 +146,23 @@ describe('P4.32 live SQLite integration via buildDatabase', () => {
     expect(report.retrospectiveCalibration.maxBrierParityErr).toBeLessThanOrEqual(1e-4)
     expect(report.retrospectiveCalibration.maxLogLossParityErr).toBeLessThanOrEqual(1e-3)
     expect(report.retrospectiveCalibration.murphyExact?.checkResidual ?? 1).toBeLessThan(1e-9)
-    expect(report.pairedBaselineDivergence.length).toBeGreaterThanOrEqual(8)
+    expect(report.pairedBaselineDivergence.length).toBeGreaterThanOrEqual(16)
+
+    const rs = report.roboticsSlice
+    expect(rs.totals.domainsPopulatedCount).toBe(3)
+    expect(rs.totals.totalRows).toBeGreaterThanOrEqual(29)
+    expect(rs.totals.preregisteredCount).toBeGreaterThanOrEqual(19)
+    expect(rs.retrospectiveOemCalibration.resolvedCount).toBeGreaterThanOrEqual(3)
+    expect(rs.retrospectiveOemCalibration.baseRate).toBeGreaterThan(0)
+    expect(rs.retrospectiveOemCalibration.baseRate).toBeLessThan(1)
+    expect(rs.retrospectiveOemCalibration.murphyExact?.checkResidual ?? 1).toBeLessThan(1e-9)
+    expect(rs.retrospectiveOemCalibration.qualitativeSensitivity.length).toBeGreaterThanOrEqual(3)
+    expect(rs.pairedRoboticsDivergence.some((d) => d.questionClusterId === 'cluster-embodied-optimus-2028')).toBe(true)
+    expect(rs.liveRing2bAnchors.oemPlatformCount).toBe(10)
+    expect(rs.liveRing2bAnchors.embodiedModelCount).toBeGreaterThanOrEqual(24)
+    expect(rs.liveRing2bAnchors.embodiedInterventionDisclosedCount).toBe(0)
+    expect(rs.liveRing2bAnchors.dualExposedSocCount).toBe(3)
+    expect(rs.liveRing2bAnchors.latestRegionalLaborBaselines.length).toBe(6)
 
     const serialized = JSON.stringify(report)
     expect(serialized.includes('NaN')).toBe(false)

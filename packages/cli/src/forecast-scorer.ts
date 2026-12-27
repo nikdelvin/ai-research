@@ -10,13 +10,20 @@ export const CANONICAL_REGIME_IDS = [
   'regime-e-bubble-reset-digestion'
 ] as const
 
+export const RING2B_FORECAST_DOMAINS = [
+  'robotics_scaling_and_spof',
+  'embodied_autonomy_and_workspace',
+  'regional_unemployment_and_fiscal'
+] as const
+
 export const FORECAST_DOMAINS = [
   'macro_regime',
   'computer_use_agentic_security',
   'ai_rd_rsi_proxies',
   'spof_supply_and_insurability',
   'capex_credit_equity_gpu_cycle',
-  'macro_tfp_and_labor'
+  'macro_tfp_and_labor',
+  ...RING2B_FORECAST_DOMAINS
 ] as const
 
 export const DEFAULT_LOG_LOSS_EPS = 1e-6
@@ -115,8 +122,63 @@ export interface QualitativeSensitivityPoint {
   }[]
 }
 
+export interface RoboticsSectorAnchor {
+  readonly sectorGroup: string
+  readonly wtdRep2035MidPct: number | null
+  readonly impliedDisplaced2035MidK: number | null
+}
+
+export interface RegionalLaborAnchor {
+  readonly countryIso2: string
+  readonly period: string
+  readonly u3NationalPct: number | null
+  readonly u3IloModelledPct: number | null
+  readonly youthUnempIloModelledPct: number | null
+  readonly broadSlackU6OrLu4Pct: number | null
+  readonly ifrRobotDensityPer10k: number | null
+}
+
+export interface RoboticsForecastSlice {
+  readonly totals: {
+    readonly totalRows: number
+    readonly preregisteredCount: number
+    readonly externalBaselineCount: number
+    readonly resolvedCount: number
+    readonly unresolvedCount: number
+    readonly shaVerifiedSources: number
+    readonly nullShaSources: number
+    readonly domainsPopulatedCount: number
+  }
+  readonly byDomain: readonly {
+    readonly forecastDomain: string
+    readonly preregisteredCount: number
+    readonly externalBaselineCount: number
+    readonly resolvedCount: number
+  }[]
+  readonly retrospectiveOemCalibration: {
+    readonly resolvedCount: number
+    readonly meanBrier: number | null
+    readonly meanLogLoss: number | null
+    readonly baseRate: number | null
+    readonly brierSkillScore: number | null
+    readonly murphyExact: MurphyDecomposition | null
+    readonly qualitativeSensitivity: readonly QualitativeSensitivityPoint[]
+  }
+  readonly pairedRoboticsDivergence: readonly BaselineDivergenceEntry[]
+  readonly liveRing2bAnchors: {
+    readonly oemPlatformCount: number
+    readonly embodiedModelCount: number
+    readonly embodiedInterventionDisclosedCount: number
+    readonly sector2035MidReplacementPct: readonly RoboticsSectorAnchor[]
+    readonly dualExposedSocCount: number
+    readonly dualExposedEmpK: number | null
+    readonly latestRegionalLaborBaselines: readonly RegionalLaborAnchor[]
+  }
+}
+
 export interface ForecastScorerReport {
   readonly stepId: 'P4.32'
+  readonly schemaVersion: 'v2-ring2b'
   readonly antiPoolingPolicy: string
   readonly nonInvestmentAdviceNotice: string
   readonly totals: {
@@ -176,6 +238,7 @@ export interface ForecastScorerReport {
     readonly spofNodeCount: number
     readonly tsmcMaxHaltMonthsMid: number | null
   }
+  readonly roboticsSlice: RoboticsForecastSlice
 }
 
 const roundTo = (val: number, digits: number): number => {
@@ -604,8 +667,83 @@ export const scoreForecasts = (dbPath: string): ForecastScorerReport => {
       )
       .get()
 
+    const roboticsRows = db.query<ForecastScorecardRow, []>('SELECT * FROM v_robotics_forecast_scorecard').all()
+    const ring2bDomainSet = new Set<string>(RING2B_FORECAST_DOMAINS)
+    const roboticsByDomain = RING2B_FORECAST_DOMAINS.map((forecastDomain) => {
+      const subset = roboticsRows.filter((r) => r.forecast_domain === forecastDomain)
+      return {
+        forecastDomain,
+        preregisteredCount: subset.filter((r) => r.is_preregistered === 1).length,
+        externalBaselineCount: subset.filter((r) => r.is_preregistered === 0).length,
+        resolvedCount: subset.filter((r) => r.is_resolved === 1).length
+      }
+    })
+    const roboticsOemResolved = roboticsRows.filter(
+      (r) =>
+        r.is_resolved === 1 &&
+        r.outcome_resolved !== null &&
+        r.forecaster_type === 'frontier_lab' &&
+        r.forecast_domain !== null &&
+        ring2bDomainSet.has(r.forecast_domain)
+    )
+    const oemPairs = roboticsOemResolved.map((r) => ({
+      p: r.probability_0_to_1,
+      y: (r.outcome_resolved ?? 0) as 0 | 1
+    }))
+    const oemMurphyExact = oemPairs.length > 0 ? computeMurphyDecomposition(oemPairs, 'exact') : null
+    const oemMeanBrier = oemMurphyExact ? oemMurphyExact.meanBrier : null
+    const oemBaseRate = oemMurphyExact ? oemMurphyExact.baseRate : null
+    const oemMeanLogLoss =
+      oemPairs.length > 0
+        ? roundTo(oemPairs.reduce((acc, item) => acc + computeLogLoss(item.p, item.y), 0) / oemPairs.length, 6)
+        : null
+    const oemBss =
+      oemMeanBrier !== null && oemBaseRate !== null ? computeBrierSkillScore(oemMeanBrier, oemBaseRate) : null
+
+    const sectorRows = db
+      .query<
+        {
+          sector_group: string
+          wtd_rep_2035_mid_pct: number | null
+          implied_displaced_2035_mid_k: number | null
+        },
+        []
+      >(
+        'SELECT sector_group, wtd_rep_2035_mid_pct, implied_displaced_2035_mid_k FROM v_robotics_tco_replacement_curves ORDER BY wtd_rep_2035_mid_pct DESC, sector_group ASC'
+      )
+      .all()
+    const dualSumRow = db
+      .query<{ socs: number | null; emp_k: number | null }, []>(
+        'SELECT SUM(dual_exposed_soc_count) AS socs, ROUND(SUM(dual_exposed_emp_k), 3) AS emp_k FROM v_dual_front_exposure_summary'
+      )
+      .get()
+    const regionalRows = db
+      .query<
+        {
+          country_iso2: string
+          period: string
+          u3_national_pct: number | null
+          u3_ilo_modelled_pct: number | null
+          youth_unemp_ilo_modelled_pct: number | null
+          broad_slack_u6_or_lu4_pct: number | null
+          ifr_robot_density_per_10k: number | null
+        },
+        []
+      >(
+        `SELECT country_iso2, period, u3_national_pct, u3_ilo_modelled_pct, youth_unemp_ilo_modelled_pct, broad_slack_u6_or_lu4_pct, ifr_robot_density_per_10k
+         FROM v_comparative_labor_and_robot_density
+         WHERE country_iso2 IN ('US', 'EU', 'DE', 'CN', 'JP', 'KR')
+           AND period = (
+             SELECT MAX(period) FROM v_comparative_labor_and_robot_density sub
+             WHERE sub.country_iso2 = v_comparative_labor_and_robot_density.country_iso2
+           )
+         ORDER BY country_iso2 ASC`
+      )
+      .all()
+
     const report: ForecastScorerReport = {
       stepId: 'P4.32',
+      schemaVersion: 'v2-ring2b',
       antiPoolingPolicy:
         'ZERO_CROSS_HORIZON_GRAND_MEAN: Never pool probabilities across incompatible forecast domains, event definitions, or horizons. Compare external baselines strictly via paired question_cluster_id spreads and compute Murphy/Brier metrics solely over resolved outcomes.',
       nonInvestmentAdviceNotice:
@@ -653,6 +791,53 @@ export const scoreForecasts = (dbPath: string): ForecastScorerReport => {
         nyFedRecentGradUnempPct: nyFedRow?.latest_value ?? null,
         spofNodeCount: countOf('SELECT COUNT(*) AS c FROM v_spof_blast_radius'),
         tsmcMaxHaltMonthsMid: tsmcRow?.halt_months_mid ?? null
+      },
+      roboticsSlice: {
+        totals: {
+          totalRows: roboticsRows.length,
+          preregisteredCount: roboticsRows.filter((r) => r.is_preregistered === 1).length,
+          externalBaselineCount: roboticsRows.filter((r) => r.is_preregistered === 0).length,
+          resolvedCount: roboticsRows.filter((r) => r.is_resolved === 1).length,
+          unresolvedCount: roboticsRows.filter((r) => r.is_resolved === 0).length,
+          shaVerifiedSources: roboticsRows.filter((r) => r.source_sha256 !== null).length,
+          nullShaSources: roboticsRows.filter((r) => r.source_sha256 === null).length,
+          domainsPopulatedCount: roboticsByDomain.filter((d) => d.preregisteredCount + d.externalBaselineCount > 0)
+            .length
+        },
+        byDomain: roboticsByDomain,
+        retrospectiveOemCalibration: {
+          resolvedCount: roboticsOemResolved.length,
+          meanBrier: oemMeanBrier,
+          meanLogLoss: oemMeanLogLoss,
+          baseRate: oemBaseRate,
+          brierSkillScore: oemBss !== null ? roundTo(oemBss, 6) : null,
+          murphyExact: oemMurphyExact,
+          qualitativeSensitivity: computeQualitativeSensitivitySweep(roboticsOemResolved)
+        },
+        pairedRoboticsDivergence: computeBaselineDivergence(roboticsRows),
+        liveRing2bAnchors: {
+          oemPlatformCount: countOf('SELECT COUNT(*) AS c FROM v_robotics_oem_scaling_audit'),
+          embodiedModelCount: countOf('SELECT COUNT(*) AS c FROM v_embodied_vla_landscape'),
+          embodiedInterventionDisclosedCount: countOf(
+            'SELECT COUNT(*) AS c FROM v_embodied_vla_landscape WHERE human_intervention_rate_pct IS NOT NULL'
+          ),
+          sector2035MidReplacementPct: sectorRows.map((s) => ({
+            sectorGroup: s.sector_group,
+            wtdRep2035MidPct: s.wtd_rep_2035_mid_pct,
+            impliedDisplaced2035MidK: s.implied_displaced_2035_mid_k
+          })),
+          dualExposedSocCount: dualSumRow?.socs ?? 0,
+          dualExposedEmpK: dualSumRow?.emp_k ?? null,
+          latestRegionalLaborBaselines: regionalRows.map((r) => ({
+            countryIso2: r.country_iso2,
+            period: r.period,
+            u3NationalPct: r.u3_national_pct,
+            u3IloModelledPct: r.u3_ilo_modelled_pct,
+            youthUnempIloModelledPct: r.youth_unemp_ilo_modelled_pct,
+            broadSlackU6OrLu4Pct: r.broad_slack_u6_or_lu4_pct,
+            ifrRobotDensityPer10k: r.ifr_robot_density_per_10k
+          }))
+        }
       }
     }
 

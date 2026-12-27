@@ -93,7 +93,10 @@ export const ForecastDomainSchema = z.enum([
   'ai_rd_rsi_proxies',
   'spof_supply_and_insurability',
   'capex_credit_equity_gpu_cycle',
-  'macro_tfp_and_labor'
+  'macro_tfp_and_labor',
+  'robotics_scaling_and_spof',
+  'embodied_autonomy_and_workspace',
+  'regional_unemployment_and_fiscal'
 ])
 
 export const ForecastHorizonBucketSchema = z.enum([

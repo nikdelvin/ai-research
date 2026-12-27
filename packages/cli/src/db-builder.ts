@@ -3707,6 +3707,21 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
       GROUP BY oe.sector_group
       ORDER BY gross_phys_displaced_wb_2035_mid_usd_b DESC, oe.sector_group ASC
     `
+  },
+  {
+    name: 'v_robotics_forecast_scorecard',
+    sql: `
+      CREATE VIEW v_robotics_forecast_scorecard AS
+      SELECT *
+      FROM v_forecast_scorecard
+      WHERE forecast_domain IN (
+        'robotics_scaling_and_spof',
+        'embodied_autonomy_and_workspace',
+        'regional_unemployment_and_fiscal'
+      )
+      OR question_cluster_id = 'cluster-embodied-optimus-2028'
+      ORDER BY forecast_domain ASC, resolution_date ASC, forecaster_type ASC, forecast_id ASC
+    `
   }
 ]
 
