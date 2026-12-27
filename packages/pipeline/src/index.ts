@@ -35,6 +35,7 @@ import { openRouterAdapter } from './adapters/openrouter.ts'
 import { osworldAdapter } from './adapters/osworld.ts'
 import { paperEvalsAdapter } from './adapters/paper-evals.ts'
 import { phase4CardsAdapter } from './adapters/phase4-cards.ts'
+import { phase5CardsAdapter } from './adapters/phase5-cards.ts'
 import { ring1bCardsAdapter } from './adapters/ring1b-cards.ts'
 import { roboticsDeploymentsAdapter } from './adapters/robotics-deployments.ts'
 import { roboticsEconometricsAdapter } from './adapters/robotics-econometrics.ts'
@@ -127,7 +128,7 @@ export interface AdapterListing {
 }
 
 /**
- * Canonical registry of production sync adapters (populated across P2.02 - P5.05).
+ * Canonical registry of production sync adapters (populated across P2.02 - P5 W2).
  */
 export const ADAPTER_REGISTRY: readonly SyncAdapter[] = [
   epochModelsAdapter,
@@ -178,7 +179,8 @@ export const ADAPTER_REGISTRY: readonly SyncAdapter[] = [
   laborUnemploymentAdapter,
   onetOewsAdapter,
   roboticsEconometricsAdapter,
-  roboticsTcoAdapter
+  roboticsTcoAdapter,
+  phase5CardsAdapter
 ]
 
 export const getAdapterById = (id: string): SyncAdapter | undefined => ADAPTER_REGISTRY.find((a) => a.id === id)
@@ -270,7 +272,14 @@ export const runAdapter = async (adapter: SyncAdapter, options: RunAdapterOption
     prisma.setSearchQuery(output.searchQueryExact)
   }
 
-  const SOURCE_ENRICHMENT_ADAPTERS = new Set(['ring1b-cards', 'phase4-cards', 'model-cards', 'hf-cards', 'arxiv'])
+  const SOURCE_ENRICHMENT_ADAPTERS = new Set([
+    'ring1b-cards',
+    'phase4-cards',
+    'phase5-cards',
+    'model-cards',
+    'hf-cards',
+    'arxiv'
+  ])
   const normalizedTables =
     output.tables.sources && !SOURCE_ENRICHMENT_ADAPTERS.has(adapter.id)
       ? {
@@ -343,6 +352,7 @@ export * from './adapters/openrouter.ts'
 export * from './adapters/osworld.ts'
 export * from './adapters/paper-evals.ts'
 export * from './adapters/phase4-cards.ts'
+export * from './adapters/phase5-cards.ts'
 export * from './adapters/ring1b-cards.ts'
 export * from './adapters/robotics-deployments.ts'
 export * from './adapters/robotics-econometrics.ts'

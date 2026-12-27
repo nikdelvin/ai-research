@@ -394,6 +394,18 @@
     - src-us-treasury-mts-fy2026-receipts
     - src-oecd-revenue-statistics-overview
     - src-brynjolfsson-li-raymond-2023-genai-work
+    - src-onet-31-1-db
+    - src-oews-may-2025-nat
+    - src-eloundou-gpts-2024
+    - src-felten-aioe-2021
+    - src-p506-acemoglu-restrepo-2020-jpe
+    - src-p506-dauth-2021-jeea
+    - src-p506-adachi-kawaguchi-saito-2024-jole
+    - src-p506-giuntella-lu-wang-2024-ej
+    - src-p507-bls-ecec-2026-q3
+    - src-p508-wb-pop-1564-proj-2025-2040
+    - src-p508-oecd-rev-comp-s13-2022
+    - src-p508-autor-dorn-2013-aer
   tracking_indicators:
     - "BEA COE/GDP % (49.754% Q3 2026; 3.57x pace -78.9 vs. -22.1 bps/yr), COE/GDI % (49.476%), and BLS PRS85006173 (93.279, 2017=100)"
     - "3-tier CapEx % GDP & COE: B935+C30 DC (1.822%), broad A679 ICT (5.382%), 5-hyperscaler TTM CapEx / US COE (4.314% vs. 6.16%-11.32% hurdle)"
@@ -460,6 +472,12 @@
     - src-idmil-sipri-milex-2025-2026
     - src-idmil-dodd-3000-09-2023
     - src-idmil-unga-res-79-62-2024
+    - src-p503-mp-materials-10k-fy2025
+    - src-p503-mp-materials-10q-q3-2026
+    - src-p503-novanta-10k-fy2025
+    - src-p503-iea-critical-minerals-2026
+    - src-p503-bd-robot-hands
+    - src-p503-tesla-10k-fy2025
   tracking_indicators:
     - "Non-Taiwan <5nm logic + CoWoS-class packaging share vs. TSMC 96.29% 2026-Q2 H100e baseline"
     - "Taiwan LNG storage days (10-11d baseline vs. 14d target) & PLA quarantine/drill cadence"

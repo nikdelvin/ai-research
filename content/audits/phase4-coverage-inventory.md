@@ -1,14 +1,14 @@
 # Phase 4 (Rings 2 & 4) 11-Domain Epistemic Coverage Inventory & Zero-Gap Audit
 
 > **Total Audited Cells**: `7,856` across `11` Phase 4 domains  
-> **Epistemic Totals**: Populated `6769` (`86.2%`) · Not Applicable `823` (`10.5%`) · Undisclosed Proprietary `82` (`1%`) · Unreported `182` (`2.3%`) · **Unfilled Gap: `0 / 7,856` (`0%`)**
+> **Epistemic Totals**: Populated `6772` (`86.2%`) · Not Applicable `823` (`10.5%`) · Undisclosed Proprietary `82` (`1%`) · Unreported `179` (`2.3%`) · **Unfilled Gap: `0 / 7,856` (`0%`)**
 
 ## Domain Summary
 
 | Domain | Entities | Cells | Populated | N/A | Undisclosed Proprietary | Unreported | Unfilled Gap |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Domain A: Phase 4 PrimarySources | 652 | 3912 | 3341 | 518 | 0 | 53 | **0** |
-| Domain B: Supply Chokepoints DAG (19) | 19 | 114 | 111 | 0 | 0 | 3 | **0** |
+| Domain B: Supply Chokepoints DAG (19) | 19 | 114 | 114 | 0 | 0 | 0 | **0** |
 | Domain C: Frontier Data Centers (101) | 101 | 606 | 463 | 0 | 68 | 75 | **0** |
 | Domain D: Corporate Financials (121) | 121 | 726 | 575 | 120 | 0 | 31 | **0** |
 | Domain E: Structured Financing Deals (52) | 52 | 312 | 296 | 3 | 11 | 2 | **0** |
@@ -30,7 +30,7 @@
 | `sec_xbrl_quarterly_footnote_omitted` | 10 |
 | `upstream_study_no_scalar_n` | 9 |
 | `unindexed_non_doi_paper` | 8 |
-| `ring2b_deferred_p5_03` | 8 |
+| `ring2b_deferred_p5_03` | 5 |
 | `sec_xbrl_tag_absent_historical` | 4 |
 | `metaculus_cdf_horizon_no_iqr` | 3 |
 | `historical_2000_dotcom_control` | 2 |
@@ -701,7 +701,7 @@
 | `ajinomoto-abf-substrate` | Ajinomoto Fine-Techno (standalone FY25 ended Mar 31, 2026, m | 3-5-8 yr | 12-24-36 mo | critical (3) | 3/3 local .md | 2026-12-26 |
 | `asml-euv` | CY2025 recognized: 48 EUV systems (€11,602.7M = 47.41% of €2 | 8-10-15 yr | 24-48-60 mo | medium (2) | 11/11 local .md | 2026-12-26 |
 | `copper-supply` | USGS MCS 2026 (2025e): World mine production 23,000 kt (Chil | 8-12-18 yr | 12-18-30 mo | high (3) | 5/5 local .md | 2026-12-26 |
-| `dexterous-tactile-hands` | No industrial supplier today manufactures millions of multi- | 2-4-7 yr | 6-12-18 mo | low (2) | `unreported` (deferred P5.03) | 2026-12-27 |
+| `dexterous-tactile-hands` | No industrial supplier today manufactures millions of multi- | 2-4-7 yr | 6-12-18 mo | low (2) | 6/6 local .md | 2026-12-27 |
 | `freshwater-arid-hubs` | Cross-hub water & wet-bulb constraints: (1) U.S. DOE/LBNL 20 | 2-3-6 yr | 1-6-12 mo | high (2) | 9/9 local .md | 2026-12-26 |
 | `gallium-germanium` | USGS MCS 2026 disaggregated ceilings: (1) Primary low-purity | 3-5-9 yr | 6-9-18 mo | medium (2) | 6/6 local .md | 2026-12-26 |
 | `grid-transformers` | Multi-country LPT OEMs (~45% top-country share) gated by hi- | 3-4-7 yr | 12-24-36 mo | high (3) | 5/5 local .md | 2026-12-26 |
@@ -709,9 +709,9 @@
 | `heavy-duty-gas-turbines` | Allied H/J-class triopoly (~75%+ combined share vs. lower US | 3-5-8 yr | 12-24-36 mo | medium (3) | 4/4 local .md | 2026-12-26 |
 | `japan-wafers-photoresists` | Disaggregated shares: Shin-Etsu Chemical (FY26 ended Mar 31, | 4-6-10 yr | 9-18-30 mo | critical (2) | 8/8 local .md | 2026-12-26 |
 | `liquid-cooling-power-gear` | Rapidly consolidating 4-firm tier: Vertiv (FY25 rev $10,229. | 1-2-4 yr | 6-12-18 mo | medium (3) | 6/6 local .md | 2026-12-26 |
-| `ndfeb-rare-earth-magnets` | USGS MCS 2026 (2025e): global rare-earth mine 390,000 t REO  | 5-7-12 yr | 12-24-36 mo | medium (2) | `unreported` (deferred P5.03) | 2026-12-27 |
+| `ndfeb-rare-earth-magnets` | USGS MCS 2026 (2025e): global rare-earth mine 390,000 t REO  | 5-7-12 yr | 12-24-36 mo | medium (2) | 5/5 local .md | 2026-12-27 |
 | `nvidia-broadcom-optical` | Disaggregated composite: (1) NVIDIA (FY26 ended Jan 25, 2026 | 3-5-8 yr | 12-24-36 mo | medium (3) | 8/8 local .md | 2026-12-26 |
-| `precision-robot-actuators` | IFR World Robotics 2026 baseline: 603,307 global industrial  | 2-4-7 yr | 6-12-24 mo | high (2) | `unreported` (deferred P5.03) | 2026-12-27 |
+| `precision-robot-actuators` | IFR World Robotics 2026 baseline: 603,307 global industrial  | 2-4-7 yr | 6-12-24 mo | high (2) | 5/5 local .md | 2026-12-27 |
 | `spruce-pine-quartz` | Single geological deposit (Spruce Pine alaskite pegmatite, M | 4-6-10 yr | 6-12-24 mo | high (2) | 3/3 local .md | 2026-12-26 |
 | `trumpf-lasertec-euv-subsystems` | Matched to ASML EUV scanner output (~48 recognized CY2025);  | 6-8-12 yr | 18-36-48 mo | high (2) | 4/4 local .md | 2026-12-26 |
 | `tsmc-advanced-node` | Audited FY2025 20-F (ended Dec 31, 2025): NT$3,809,054M (US$ | 5-7-12 yr | 24-60-84 mo | critical (3) | 15/15 local .md | 2026-12-26 |
@@ -1377,8 +1377,8 @@
 | `blk/energy-grid-zoning-ceilings` | blocker | structural-blockers-and-regimes.md | 37/37 local .md | bull+bear triggers | content/audits/README.md |
 | `blk/capex-depreciation-patience` | blocker | structural-blockers-and-regimes.md | 26/26 local .md | bull+bear triggers | content/audits/README.md |
 | `blk/liability-insurability-trust` | blocker | structural-blockers-and-regimes.md | 30/30 local .md | bull+bear triggers | content/audits/README.md |
-| `blk/macro-demand-fiscal-shock` | blocker | structural-blockers-and-regimes.md | 22/22 local .md | bull+bear triggers | content/audits/README.md |
-| `blk/geopolitical-chokepoint-shock` | blocker | structural-blockers-and-regimes.md | 28/28 local .md | bull+bear triggers | content/audits/README.md |
+| `blk/macro-demand-fiscal-shock` | blocker | structural-blockers-and-regimes.md | 34/34 local .md | bull+bear triggers | content/audits/README.md |
+| `blk/geopolitical-chokepoint-shock` | blocker | structural-blockers-and-regimes.md | 34/34 local .md | bull+bear triggers | content/audits/README.md |
 | `blk/adversarial-agentic-security` | blocker | structural-blockers-and-regimes.md | 75/75 local .md | bull+bear triggers | content/audits/README.md |
 | `regime-a-fast-rsi` | regime | structural-blockers-and-regimes.md | 16 forecast src(s) | confirm=4 / falsify=4 | content/audits/README.md |
 | `regime-b-jagged-tool-ai` | regime | structural-blockers-and-regimes.md | 16 forecast src(s) | confirm=4 / falsify=4 | content/audits/README.md |
