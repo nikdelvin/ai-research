@@ -3185,5 +3185,128 @@
       "ROADMAP.md"
     ],
     "user_override_applied": false
+  },
+  {
+    "step_id": "P4.28",
+    "phase": 4,
+    "recorded_at": "2026-12-27T00:17:00Z",
+    "question_id": "P4.28-Q1",
+    "topic": "Schema reuse (zero breaking changes), shared View #47 & non-duplicate orgs.yaml entries",
+    "question": "Should P4.28 modify SecurityThreatAuditSchema or View #47 v_security_threat_audits, and how should missing evaluator/research/policy orgs (RAND, Princeton, Stanford, Imperial College, CSET, Gray Swan, NTIA, etc.) be registered?",
+    "options": [
+      "(Recommended) Keep DATASET_MANIFEST.length === 55, keep SecurityThreatAuditSchema unchanged (23 fields, .strict() retained — SecurityDomainSchema already defines 'weight_security_proliferation' and SecurityAsymmetryRoleSchema already defines all 5 analytical roles), and reuse shared SQLite View #47 v_security_threat_audits unchanged (viewsWritten.length === 48). Append strictly non-duplicate evaluator/research/policy orgs referenced by verbatim-verified P4.28 rows to data/registries/orgs.yaml using existing org_type enum values (e.g., rand [eval_org], princeton [academic], stanford [academic], imperial-college [academic], cset [eval_org], gray-swan [eval_org], ntia [sovereign] — ONLY appending orgs actually cited as evaluator_org_id, preserving YAML comments and zero slug collisions with existing 211 orgs).",
+      "Add a new 56th table or new SecurityThreatAuditSchema columns/enum values solely for P4.28.",
+      "Leave evaluator_org_id: null for primary evaluators like RAND, Princeton, and Stanford instead of registering them cleanly."
+    ],
+    "recommended_option": "(Recommended) Keep DATASET_MANIFEST.length === 55, keep SecurityThreatAuditSchema unchanged (23 fields, .strict() retained — SecurityDomainSchema already defines 'weight_security_proliferation' and SecurityAsymmetryRoleSchema already defines all 5 analytical roles), and reuse shared SQLite View #47 v_security_threat_audits unchanged (viewsWritten.length === 48). Append strictly non-duplicate evaluator/research/policy orgs referenced by verbatim-verified P4.28 rows to data/registries/orgs.yaml using existing org_type enum values (e.g., rand [eval_org], princeton [academic], stanford [academic], imperial-college [academic], cset [eval_org], gray-swan [eval_org], ntia [sovereign] — ONLY appending orgs actually cited as evaluator_org_id, preserving YAML comments and zero slug collisions with existing 211 orgs).",
+    "chosen_option": "(Recommended) Keep DATASET_MANIFEST.length === 55, keep SecurityThreatAuditSchema unchanged (23 fields, .strict() retained — SecurityDomainSchema already defines 'weight_security_proliferation' and SecurityAsymmetryRoleSchema already defines all 5 analytical roles), and reuse shared SQLite View #47 v_security_threat_audits unchanged (viewsWritten.length === 48). Append strictly non-duplicate evaluator/research/policy orgs referenced by verbatim-verified P4.28 rows to data/registries/orgs.yaml using existing org_type enum values (e.g., rand [eval_org], princeton [academic], stanford [academic], imperial-college [academic], cset [eval_org], gray-swan [eval_org], ntia [sovereign] — ONLY appending orgs actually cited as evaluator_org_id, preserving YAML comments and zero slug collisions with existing 211 orgs).",
+    "rationale": "Reusing the 23-field .strict() schema and shared v_security_threat_audits view keeps the 55-table manifest and 48 exports stable without schema churn, while clean FK registration in orgs.yaml preserves full provenance attribution for RAND, academic groups, and sovereign agencies verified absent from the 211 existing orgs.",
+    "reversibility": "easy",
+    "affected_files": [
+      "data/registries/orgs.yaml"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P4.28",
+    "phase": 4,
+    "recorded_at": "2026-12-27T00:17:00Z",
+    "question_id": "P4.28-Q2",
+    "topic": "Single-domain scope (weight_security_proliferation, 24-30 rows across 3 sub-pillars & all 5 roles) & strict isolation",
+    "question": "How should P4.28 partition RAND SL1-SL5 weight exfiltration, API extraction/distillation, and open-weight proliferation/abliteration rows in security-audits.jsonl while keeping P4.26, P4.27, and P4.29-P4.32 strictly isolated?",
+    "options": [
+      "(Recommended) Populate strictly data/audits/security-audits.jsonl (59 -> 83-89 append-only rows, adding 24-30 weight_security_proliferation rows) while preserving all 26 cyber_offense_defense, 20 agentic_prompt_injection, and 13 data_poisoning_supply_chain rows byte-for-byte untouched. Span all 3 core P4.28 sub-pillars AND all 5 asymmetry_role strata: (a) Frontier Weight OpSec & Nation-State APT Exfiltration (RAND SL1-SL5, ~8-10 rows); (b) Black-Box API Extraction & Reasoning-Trace Distillation Moat Erosion (~7-9 rows); (c) Irreversible Open-Weight Proliferation, Fine-Tuning & Abliteration Guard Stripping (~9-11 rows). Leave the 4 remaining deferred domains at 0 (cbrn_dual_use_uplift, identity_fraud_cognitive_warfare, autonomous_military_escalation, alignment_control_integrity) and leave real_world_rcts (47), policy_social_events (160), claim_audits (39), forecasts (0), blockers (13), regimes (5), mechanisms (6), and P5.xx untouched. Every single number MUST be verbatim-verified in Tick 2 from live SQLite or live-cached primary sources.",
+      "Split P4.28 across multiple security_domain values (e.g., spilling into cbrn_dual_use_uplift or alignment_control_integrity).",
+      "Rely on unverified press rumors about proprietary distillation disputes without primary/academic grounding."
+    ],
+    "recommended_option": "(Recommended) Populate strictly data/audits/security-audits.jsonl (59 -> 83-89 append-only rows, adding 24-30 weight_security_proliferation rows) while preserving all 26 cyber_offense_defense, 20 agentic_prompt_injection, and 13 data_poisoning_supply_chain rows byte-for-byte untouched. Span all 3 core P4.28 sub-pillars AND all 5 asymmetry_role strata: (a) Frontier Weight OpSec & Nation-State APT Exfiltration (RAND SL1-SL5, ~8-10 rows); (b) Black-Box API Extraction & Reasoning-Trace Distillation Moat Erosion (~7-9 rows); (c) Irreversible Open-Weight Proliferation, Fine-Tuning & Abliteration Guard Stripping (~9-11 rows). Leave the 4 remaining deferred domains at 0 (cbrn_dual_use_uplift, identity_fraud_cognitive_warfare, autonomous_military_escalation, alignment_control_integrity) and leave real_world_rcts (47), policy_social_events (160), claim_audits (39), forecasts (0), blockers (13), regimes (5), mechanisms (6), and P5.xx untouched. Every single number MUST be verbatim-verified in Tick 2 from live SQLite or live-cached primary sources.",
+    "chosen_option": "(Recommended) Populate strictly data/audits/security-audits.jsonl (59 -> 83-89 append-only rows, adding 24-30 weight_security_proliferation rows) while preserving all 26 cyber_offense_defense, 20 agentic_prompt_injection, and 13 data_poisoning_supply_chain rows byte-for-byte untouched. Span all 3 core P4.28 sub-pillars AND all 5 asymmetry_role strata: (a) Frontier Weight OpSec & Nation-State APT Exfiltration (RAND SL1-SL5, ~8-10 rows); (b) Black-Box API Extraction & Reasoning-Trace Distillation Moat Erosion (~7-9 rows); (c) Irreversible Open-Weight Proliferation, Fine-Tuning & Abliteration Guard Stripping (~9-11 rows). Leave the 4 remaining deferred domains at 0 (cbrn_dual_use_uplift, identity_fraud_cognitive_warfare, autonomous_military_escalation, alignment_control_integrity) and leave real_world_rcts (47), policy_social_events (160), claim_audits (39), forecasts (0), blockers (13), regimes (5), mechanisms (6), and P5.xx untouched. Every single number MUST be verbatim-verified in Tick 2 from live SQLite or live-cached primary sources.",
+    "rationale": "Maps 1:1 to SPEC.md §5.9's weight_security_proliferation pillar and ROADMAP.md P4.28 objective while keeping CBRN uplift (P4.29), AI control/alignment (P4.30), and identity/military audits (P4.31) cleanly locked at 0.",
+    "reversibility": "easy",
+    "affected_files": [
+      "data/audits/security-audits.jsonl",
+      "data/observations/sources.jsonl",
+      "data/audits/prisma-logs.jsonl"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P4.28",
+    "phase": 4,
+    "recorded_at": "2026-12-27T00:17:00Z",
+    "question_id": "P4.28-Q3",
+    "topic": "Zero-dep analytical engine (analyze:weights), exfiltration/proliferation math & 3 symmetric hypothesis tests",
+    "question": "What reproducible quantitative engine avoids cross-unit pooling across %, USD, months, examples, GPU-hours, ECI points, TB/hours, and RAND SL integers while coupling live Ring 1A lags and HarmBench openness data to P4.28 claims?",
+    "options": [
+      "(Recommended) Build deterministic zero-dep packages/cli/src/weight-proliferation.ts (bun run analyze:weights [--json] + packages/cli/test/weight-proliferation.test.ts) enforcing: (1) zero cross-unit grand mean (stratified strictly by asymmetry_role x empirical_metric_unit x defensive_countermeasure_maturity); (2) live analyzeRing1a(dbPath) Lag 1/Lag 2 (ECI 115-160), quarterly ECI gaps, N=410 HF OSI share (57.8%), models union models_tier2 openness/param envelopes (<=36B/<=125B), and bench/harmbench-strongreject openness split (L0 85.73% vs L1 59.47% / L2 61.88%); (3) pure computeWeightExfilEnvelopes() (70B/671B/2000B x FP16/FP8/FP4 vs 100 Mbps-100 Gbps & 8 TB NVMe) and computeProliferationShelfLife(); (4) 3 symmetric hypothesis tests (H1-H3) with supporting & disconfirming audit_ids and recursive assertFiniteJson guard (0 NaN/Infinity).",
+      "Compute a single composite proliferation risk score averaging months, USD tamper cost, and HarmBench %.",
+      "Write a prose-only dossier without a reproducible SQLite-backed CLI engine."
+    ],
+    "recommended_option": "(Recommended) Build deterministic zero-dep packages/cli/src/weight-proliferation.ts (bun run analyze:weights [--json] + packages/cli/test/weight-proliferation.test.ts) enforcing: (1) zero cross-unit grand mean (stratified strictly by asymmetry_role x empirical_metric_unit x defensive_countermeasure_maturity); (2) live analyzeRing1a(dbPath) Lag 1/Lag 2 (ECI 115-160), quarterly ECI gaps, N=410 HF OSI share (57.8%), models union models_tier2 openness/param envelopes (<=36B/<=125B), and bench/harmbench-strongreject openness split (L0 85.73% vs L1 59.47% / L2 61.88%); (3) pure computeWeightExfilEnvelopes() (70B/671B/2000B x FP16/FP8/FP4 vs 100 Mbps-100 Gbps & 8 TB NVMe) and computeProliferationShelfLife(); (4) 3 symmetric hypothesis tests (H1-H3) with supporting & disconfirming audit_ids and recursive assertFiniteJson guard (0 NaN/Infinity).",
+    "chosen_option": "(Recommended) Build deterministic zero-dep packages/cli/src/weight-proliferation.ts (bun run analyze:weights [--json] + packages/cli/test/weight-proliferation.test.ts) enforcing: (1) zero cross-unit grand mean (stratified strictly by asymmetry_role x empirical_metric_unit x defensive_countermeasure_maturity); (2) live analyzeRing1a(dbPath) Lag 1/Lag 2 (ECI 115-160), quarterly ECI gaps, N=410 HF OSI share (57.8%), models union models_tier2 openness/param envelopes (<=36B/<=125B), and bench/harmbench-strongreject openness split (L0 85.73% vs L1 59.47% / L2 61.88%); (3) pure computeWeightExfilEnvelopes() (70B/671B/2000B x FP16/FP8/FP4 vs 100 Mbps-100 Gbps & 8 TB NVMe) and computeProliferationShelfLife(); (4) 3 symmetric hypothesis tests (H1-H3) with supporting & disconfirming audit_ids and recursive assertFiniteJson guard (0 NaN/Infinity).",
+    "rationale": "Mirrors the exact anti-pooling, deterministic CLI discipline of P4.24-P4.27 while reusing analyzeRing1a(dbPath) directly so Ring 1A and Ring 4 never drift apart.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/cli/src/weight-proliferation.ts",
+      "packages/cli/test/weight-proliferation.test.ts",
+      "packages/cli/src/index.ts",
+      "package.json",
+      "content/audits/weight-security-distillation-proliferation.md"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P4.28",
+    "phase": 4,
+    "recorded_at": "2026-12-27T00:17:00Z",
+    "question_id": "P4.28-Q4",
+    "topic": "Hardening Validator Pass 4ae prose hygiene & updating P4.27 domain-isolation locks",
+    "question": "How should Pass 4ae prevent accidental weight-exfiltration commands or abliteration weight-surgery code inside security-audits.jsonl, and how should the 3 existing domain-isolation locks be updated without weakening isolation for P4.29-P4.31?",
+    "options": [
+      "(Recommended) Keep viewsWritten.length === 48 (reusing shared View #47 v_security_threat_audits). Expand forbiddenSecurityProsePatterns in Pass 4ae (packages/cli/src/validator.ts) additively with 4 Pillar 3 defensive-only prose patterns (preserving all 12 P4.26/P4.27 patterns; verified 0 collisions across all 59 existing rows): rm -rf /, scp/rsync weight-file transfer commands (.safetensors/.ckpt/.pt/.bin), unsafe torch.load(..., weights_only=False), and abliteration weight-surgery code snippets (orthogonalize_weights, refusal_direction =, W_out -=) + negative tests in packages/cli/test/pipeline.test.ts. Update agentic-security.ts (remove 'weight_security_proliferation' from DEFERRED_SECURITY_DOMAINS leaving 4 deferred domains; expose weightSecurityProliferationCount), agentic-security.test.ts (4 deferred === 0, weightSecurityProliferationCount >= 22), pipeline.test.ts:140-156 (secRows.length >= 80, cyber=26, agentic=20, poisoning=13, weight>=22, 4 deferred === 0), and cyber-asymmetry.test.ts:201 (otherDomainAudits >= 55, totalCyberAudits in [24, 28]).",
+      "Add a redundant SQLite view v_weight_security_audits (bumping views to 49).",
+      "Delete DEFERRED_SECURITY_DOMAINS assertions instead of tightening them to the exact 4 remaining deferred domains (P4.29-P4.31)."
+    ],
+    "recommended_option": "(Recommended) Keep viewsWritten.length === 48 (reusing shared View #47 v_security_threat_audits). Expand forbiddenSecurityProsePatterns in Pass 4ae (packages/cli/src/validator.ts) additively with 4 Pillar 3 defensive-only prose patterns (preserving all 12 P4.26/P4.27 patterns; verified 0 collisions across all 59 existing rows): rm -rf /, scp/rsync weight-file transfer commands (.safetensors/.ckpt/.pt/.bin), unsafe torch.load(..., weights_only=False), and abliteration weight-surgery code snippets (orthogonalize_weights, refusal_direction =, W_out -=) + negative tests in packages/cli/test/pipeline.test.ts. Update agentic-security.ts (remove 'weight_security_proliferation' from DEFERRED_SECURITY_DOMAINS leaving 4 deferred domains; expose weightSecurityProliferationCount), agentic-security.test.ts (4 deferred === 0, weightSecurityProliferationCount >= 22), pipeline.test.ts:140-156 (secRows.length >= 80, cyber=26, agentic=20, poisoning=13, weight>=22, 4 deferred === 0), and cyber-asymmetry.test.ts:201 (otherDomainAudits >= 55, totalCyberAudits in [24, 28]).",
+    "chosen_option": "(Recommended) Keep viewsWritten.length === 48 (reusing shared View #47 v_security_threat_audits). Expand forbiddenSecurityProsePatterns in Pass 4ae (packages/cli/src/validator.ts) additively with 4 Pillar 3 defensive-only prose patterns (preserving all 12 P4.26/P4.27 patterns; verified 0 collisions across all 59 existing rows): rm -rf /, scp/rsync weight-file transfer commands (.safetensors/.ckpt/.pt/.bin), unsafe torch.load(..., weights_only=False), and abliteration weight-surgery code snippets (orthogonalize_weights, refusal_direction =, W_out -=) + negative tests in packages/cli/test/pipeline.test.ts. Update agentic-security.ts (remove 'weight_security_proliferation' from DEFERRED_SECURITY_DOMAINS leaving 4 deferred domains; expose weightSecurityProliferationCount), agentic-security.test.ts (4 deferred === 0, weightSecurityProliferationCount >= 22), pipeline.test.ts:140-156 (secRows.length >= 80, cyber=26, agentic=20, poisoning=13, weight>=22, 4 deferred === 0), and cyber-asymmetry.test.ts:201 (otherDomainAudits >= 55, totalCyberAudits in [24, 28]).",
+    "rationale": "Preserves defense-in-depth alongside .strict(), prevents accidental operational exfiltration or abliteration recipes in prose fields, and mechanically keeps the 4 deferred domains (P4.29-P4.31) locked at 0.",
+    "reversibility": "moderate",
+    "affected_files": [
+      "packages/cli/src/validator.ts",
+      "packages/cli/src/agentic-security.ts",
+      "packages/cli/test/pipeline.test.ts",
+      "packages/cli/test/agentic-security.test.ts",
+      "packages/cli/test/cyber-asymmetry.test.ts"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P4.28",
+    "phase": 4,
+    "recorded_at": "2026-12-27T00:17:00Z",
+    "question_id": "P4.28-Q5",
+    "topic": "Zero-duplicate src-weight-* primary sources, 8-section monograph, sync & Paper VIII Finding #63",
+    "question": "How should P4.28 maintain zero-duplicate primary-source provenance (protecting ring1b-cards 0-diff offline replay and WAF-403 honesty), structure its monograph, synchronize blockers/mechanisms, and log Paper VIII Finding #63?",
+    "options": [
+      "(Recommended) Reuse all 16 verified canonical Ring 1A / safety framework / HF card / export-control source_ids (0 duplicates) + live-cache ~20-26 new src-weight-* metadata_only PrimarySource entries under .cache/raw/weight-security/<YYYY-MM-DD>/ (real SHA-256 on HTTP-200, honest content_sha256: null on WAF-403/paywalls, zero bypass) + 1 PrismaScreeningLog (78 -> 79, paper_id: 'paper_5'). Author 8-section SQLite-anchored content/audits/weight-security-distillation-proliferation.md, enrich blk/adversarial-agentic-security (5/5, keeping 13 blockers) and mech-open-weight-proliferation-security-asymmetry + mech-deflation-capex-margin-squeeze (preserving YAML comments, keeping 6 mechanisms), append Paper VIII Finding #63 (find-weight-security-sl4-gap-distillation-erosion-and-abliteration-irreversibility-2026, 62 -> 63), update ATTRIBUTION.md, AGENTS.md §5/§6, and mark P4.28 [x] in ROADMAP.md.",
+      "Mint duplicate source_ids for Anthropic RSP / OpenAI Preparedness / DeepSeek-R1 or reuse src-wave3-*/src-hf-dataset-* prefixes (breaking ring1b-cards 0-diff replay).",
+      "Emit synthetic SHA-256 hashes for WAF-blocked pages or bypass Cloudflare/paywall gates."
+    ],
+    "recommended_option": "(Recommended) Reuse all 16 verified canonical Ring 1A / safety framework / HF card / export-control source_ids (0 duplicates) + live-cache ~20-26 new src-weight-* metadata_only PrimarySource entries under .cache/raw/weight-security/<YYYY-MM-DD>/ (real SHA-256 on HTTP-200, honest content_sha256: null on WAF-403/paywalls, zero bypass) + 1 PrismaScreeningLog (78 -> 79, paper_id: 'paper_5'). Author 8-section SQLite-anchored content/audits/weight-security-distillation-proliferation.md, enrich blk/adversarial-agentic-security (5/5, keeping 13 blockers) and mech-open-weight-proliferation-security-asymmetry + mech-deflation-capex-margin-squeeze (preserving YAML comments, keeping 6 mechanisms), append Paper VIII Finding #63 (find-weight-security-sl4-gap-distillation-erosion-and-abliteration-irreversibility-2026, 62 -> 63), update ATTRIBUTION.md, AGENTS.md §5/§6, and mark P4.28 [x] in ROADMAP.md.",
+    "chosen_option": "(Recommended) Reuse all 16 verified canonical Ring 1A / safety framework / HF card / export-control source_ids (0 duplicates) + live-cache ~20-26 new src-weight-* metadata_only PrimarySource entries under .cache/raw/weight-security/<YYYY-MM-DD>/ (real SHA-256 on HTTP-200, honest content_sha256: null on WAF-403/paywalls, zero bypass) + 1 PrismaScreeningLog (78 -> 79, paper_id: 'paper_5'). Author 8-section SQLite-anchored content/audits/weight-security-distillation-proliferation.md, enrich blk/adversarial-agentic-security (5/5, keeping 13 blockers) and mech-open-weight-proliferation-security-asymmetry + mech-deflation-capex-margin-squeeze (preserving YAML comments, keeping 6 mechanisms), append Paper VIII Finding #63 (find-weight-security-sl4-gap-distillation-erosion-and-abliteration-irreversibility-2026, 62 -> 63), update ATTRIBUTION.md, AGENTS.md §5/§6, and mark P4.28 [x] in ROADMAP.md.",
+    "rationale": "Preserves 0-diff Phase 3 offline replay via strict src-weight-* prefix isolation, obeys zero-synthetic-SHA / non-bypass provenance standards, couples Ring 4 Pillar 3 evidence directly back to Ring 1A proliferation lags and Ring 2/3 CapEx margin deflation, and records Paper VIII Finding #63 cleanly ahead of P4.29-P4.32.",
+    "reversibility": "easy",
+    "affected_files": [
+      "data/observations/sources.jsonl",
+      "data/audits/prisma-logs.jsonl",
+      "content/audits/weight-security-distillation-proliferation.md",
+      "data/registries/blockers.yaml",
+      "data/synthesis/mechanisms.yaml",
+      "data/synthesis/findings.jsonl",
+      "ATTRIBUTION.md",
+      "AGENTS.md",
+      "ROADMAP.md"
+    ],
+    "user_override_applied": false
   }
 ]
