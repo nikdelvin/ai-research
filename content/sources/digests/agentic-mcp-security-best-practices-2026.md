@@ -12,7 +12,7 @@
 | **Published** | `2026-12-26` |
 | **Captured** | `2026-12-26T23:58:00Z` |
 | **Canonical URL** | https://modelcontextprotocol.io/specification/draft/basic/security_best_practices |
-| **License SPDX** | `MIT` |
+| **License SPDX** | `CC-BY-4.0` |
 | **Storage Mode** | `structured_digest_only` |
 | **Content SHA-256** | `ce498603ad6c71bf3a9ee4d603c4c32f5d6b1cc868054ffb7555c6b25193e552` |
 | **Capture Verification** | Verified against cached raw artifact SHA-256. |

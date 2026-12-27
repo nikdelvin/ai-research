@@ -12,7 +12,7 @@
 | **Published** | `2026-04-14` |
 | **Canonical URL** | https://openai.com/index/scaling-trusted-access-for-cyber-defense/ |
 | **License / Terms** | `Proprietary` |
-| **Provenance SHA-256** | `f73f412f243fa114d746321626803199bc7fd990186b6a6cbee816e4c66c1055` |
+| **Provenance SHA-256** | `0633b42ee9d60de0a945bc189c6307560371e233357beafabcdc7568f59f5867` |
 
 ## Linked Canonical Models
 

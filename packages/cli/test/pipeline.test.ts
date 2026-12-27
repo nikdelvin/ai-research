@@ -15,7 +15,13 @@ import {
 } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
-import { mergeStagedRun, PrismaTracker, stageRun } from '@ai-research/pipeline'
+import {
+  computePhase3SourceIds,
+  computePhase4SourceIds,
+  mergeStagedRun,
+  PrismaTracker,
+  stageRun
+} from '@ai-research/pipeline'
 import { isPermissiveSnapshotLicense } from '@ai-research/schema'
 import { parquetReadObjects } from 'hyparquet'
 import { buildDatabase } from '../src/db-builder.ts'
@@ -6229,6 +6235,230 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
             e.message.includes('Pass 4ae temporal-causality guard')
         )
       ).toBe(false)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  })
+
+  test('Phase 3 and Phase 4 audited sources contain zero synthetic JSON metadata SHA-256 hashes (R8 D1)', () => {
+    const shaHex = (s: string): string => createHash('sha256').update(s).digest('hex')
+    const p3 = computePhase3SourceIds(REPO_ROOT)
+    const p4 = computePhase4SourceIds(REPO_ROOT)
+    const auditedIds = new Set<string>([...p3, ...p4])
+    const rows = readFileSync(join(REPO_ROOT, 'data', 'observations', 'sources.jsonl'), 'utf-8')
+      .split('\n')
+      .filter((l) => l.trim().length > 0)
+      .map(
+        (l) =>
+          JSON.parse(l) as {
+            source_id: string
+            canonical_url: string
+            source_kind: string
+            title: string
+            authors_or_org: string
+            published_at: string
+            content_sha256: string | null
+          }
+      )
+
+    let checked = 0
+    const violations: string[] = []
+    for (const row of rows) {
+      if (!auditedIds.has(row.source_id)) continue
+      checked += 1
+      if (!row.content_sha256) continue
+      const jsonHash = shaHex(
+        JSON.stringify({
+          canonical_url: row.canonical_url,
+          source_kind: row.source_kind,
+          title: row.title,
+          authors_or_org: row.authors_or_org,
+          published_at: row.published_at
+        })
+      )
+      if (row.content_sha256 === jsonHash) {
+        violations.push(`${row.source_id}: matches synthetic JSON.stringify metadata hash`)
+      }
+    }
+    expect(checked).toBeGreaterThanOrEqual(738)
+    expect(violations).toEqual([])
+  })
+
+  test('evals.jsonl contains zero _promax/_proxhigh or -fast sibling-alias collapses (R8 D2)', () => {
+    const modelIds = new Set<string>()
+    for (const rel of ['data/registries/models.yaml', 'data/registries/models-tier2.jsonl']) {
+      const full = join(REPO_ROOT, rel)
+      if (rel.endsWith('.yaml')) {
+        for (const m of readFileSync(full, 'utf-8').matchAll(/^- id:\s*(\S+)/gm)) {
+          if (m[1]) modelIds.add(m[1])
+        }
+      } else {
+        for (const line of readFileSync(full, 'utf-8').split('\n')) {
+          if (!line.trim()) continue
+          const row = JSON.parse(line) as { id?: string }
+          if (row.id) modelIds.add(row.id)
+        }
+      }
+    }
+    const rows = readFileSync(join(REPO_ROOT, 'data', 'observations', 'evals.jsonl'), 'utf-8')
+      .split('\n')
+      .filter((l) => l.trim().length > 0)
+      .map((l) => JSON.parse(l) as { obs_id: string; model_id: string })
+
+    const violations: string[] = []
+    for (const row of rows) {
+      if (/(?:-promax|-proxhigh)(?:$|-)/.test(row.obs_id) && !row.model_id.endsWith('-pro')) {
+        if (modelIds.has(`${row.model_id}-pro`)) {
+          violations.push(`${row.obs_id}: collapsed onto non-pro ${row.model_id} when ${row.model_id}-pro exists`)
+        }
+      }
+      if (/-fast(?:$|-)/.test(row.obs_id) && !row.model_id.endsWith('-fast')) {
+        if (modelIds.has(`${row.model_id}-fast`)) {
+          violations.push(`${row.obs_id}: collapsed onto non-fast ${row.model_id} when ${row.model_id}-fast exists`)
+        }
+      }
+    }
+    expect(rows.length).toBeGreaterThanOrEqual(9000)
+    expect(violations).toEqual([])
+  })
+
+  test('non-item archive.org/about/, U.S. state/local .gov portals, and modelcontextprotocol.io docs carry accurate licenses (R8 D3)', () => {
+    const stateLocalGovHosts = new Set([
+      'gov.ca.gov',
+      'capitol.texas.gov',
+      'pwcva.gov',
+      'atlantaga.gov',
+      'loudoun.gov',
+      'jlarc.virginia.gov'
+    ])
+    const rows = readFileSync(join(REPO_ROOT, 'data', 'observations', 'sources.jsonl'), 'utf-8')
+      .split('\n')
+      .filter((l) => l.trim().length > 0)
+      .map((l) => JSON.parse(l) as { source_id: string; canonical_url: string; license_spdx: string })
+
+    let stateLocalOrIaChecked = 0
+    let mcpChecked = 0
+    const violations: string[] = []
+    for (const row of rows) {
+      const parsed = new URL(row.canonical_url)
+      const host = parsed.hostname.replace(/^www\./i, '').toLowerCase()
+      if ((host === 'archive.org' && parsed.pathname.startsWith('/about')) || stateLocalGovHosts.has(host)) {
+        stateLocalOrIaChecked += 1
+        if (row.license_spdx === 'CC0-1.0') {
+          violations.push(`${row.source_id} (${host}${parsed.pathname}): inaccurate CC0-1.0`)
+        }
+      }
+      if (host === 'modelcontextprotocol.io') {
+        mcpChecked += 1
+        if (row.license_spdx !== 'CC-BY-4.0') {
+          violations.push(`${row.source_id} (${host}): expected CC-BY-4.0, got ${row.license_spdx}`)
+        }
+      }
+    }
+    expect(stateLocalOrIaChecked).toBeGreaterThanOrEqual(7)
+    expect(mcpChecked).toBeGreaterThanOrEqual(1)
+    expect(violations).toEqual([])
+  })
+
+  test('Pass 4g catches non-monotonic compute low > high bounds with 1.001x tolerance while Zod Pass 1 guards low > mid and mid > high (R8 D4)', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p4g-'))
+    try {
+      copyRepoToTmp(tmp)
+      const computePath = join(tmp, 'data', 'observations', 'compute.jsonl')
+      const origCompute = readFileSync(computePath, 'utf-8').trimEnd()
+      const templateRow = JSON.parse(origCompute.split('\n')[0] ?? '{}') as Record<string, unknown>
+      const base = {
+        ...templateRow,
+        model_id: 'openai/gpt-4o-may-2024',
+        estimation_method: 'epoch_estimate',
+        confidence: 'medium'
+      }
+      const syntheticRows = [
+        {
+          ...base,
+          record_id: 'comp-p4g-low-gt-high-bad',
+          training_flops_low: 3e24,
+          training_flops_mid: null,
+          training_flops_high: 2e24,
+          source_id: 'src-epoch-notable-ai-models-2026-12-24'
+        },
+        {
+          ...base,
+          record_id: 'comp-p4g-tol-exceed-bad',
+          training_flops_low: 1.002e24,
+          training_flops_mid: null,
+          training_flops_high: 1e24,
+          source_id: 'src-system-card-gpt-4o-2024'
+        },
+        {
+          ...base,
+          record_id: 'comp-p4g-tol-ok',
+          training_flops_low: 1.0005e24,
+          training_flops_mid: null,
+          training_flops_high: 1e24,
+          source_id: 'src-system-card-openai-o1-2024'
+        },
+        {
+          ...base,
+          record_id: 'comp-p4g-low-gt-mid-schema',
+          training_flops_low: 2e24,
+          training_flops_mid: 1e24,
+          training_flops_high: 3e24,
+          source_id: 'src-system-card-openai-o3-2025'
+        },
+        {
+          ...base,
+          record_id: 'comp-p4g-mid-gt-high-schema',
+          training_flops_low: 1e24,
+          training_flops_mid: 3e24,
+          training_flops_high: 2e24,
+          source_id: 'src-system-card-claude-4-2025'
+        }
+      ]
+      writeFileSync(computePath, `${origCompute}\n${syntheticRows.map((r) => JSON.stringify(r)).join('\n')}\n`, 'utf-8')
+      const rep = validateDataset(tmp)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.pass === 'policy' &&
+            e.table === 'compute' &&
+            e.location.includes('comp-p4g-low-gt-high-bad') &&
+            e.message.includes('training_flops_low') &&
+            e.message.includes('exceeds training_flops_high')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.pass === 'policy' &&
+            e.table === 'compute' &&
+            e.location.includes('comp-p4g-tol-exceed-bad') &&
+            e.message.includes('exceeds training_flops_high')
+        )
+      ).toBe(true)
+      expect(rep.errors.some((e) => e.location.includes('comp-p4g-tol-ok'))).toBe(false)
+      // Zod TrainingComputeRecordSchema superRefine guards low > mid and mid > high in Pass 1 (schema)
+      const baseLineCount = origCompute.split('\n').length
+      const lowGtMidLine = baseLineCount + 4
+      const midGtHighLine = baseLineCount + 5
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.pass === 'schema' &&
+            e.table === 'compute' &&
+            e.location.endsWith(`compute.jsonl:${lowGtMidLine}`) &&
+            e.message.includes('training_flops_low must be <= training_flops_mid')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.pass === 'schema' &&
+            e.table === 'compute' &&
+            e.location.endsWith(`compute.jsonl:${midGtHighLine}`) &&
+            e.message.includes('training_flops_mid must be <= training_flops_high')
+        )
+      ).toBe(true)
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }

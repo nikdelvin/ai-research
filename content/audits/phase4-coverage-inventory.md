@@ -1,13 +1,13 @@
 # Phase 4 (Rings 2 & 4) 11-Domain Epistemic Coverage Inventory & Zero-Gap Audit
 
 > **Total Audited Cells**: `7,856` across `11` Phase 4 domains  
-> **Epistemic Totals**: Populated `6760` (`86%`) · Not Applicable `823` (`10.5%`) · Undisclosed Proprietary `82` (`1%`) · Unreported `191` (`2.4%`) · **Unfilled Gap: `0 / 7,856` (`0%`)**
+> **Epistemic Totals**: Populated `6757` (`86%`) · Not Applicable `823` (`10.5%`) · Undisclosed Proprietary `82` (`1%`) · Unreported `194` (`2.5%`) · **Unfilled Gap: `0 / 7,856` (`0%`)**
 
 ## Domain Summary
 
 | Domain | Entities | Cells | Populated | N/A | Undisclosed Proprietary | Unreported | Unfilled Gap |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Domain A: Phase 4 PrimarySources | 652 | 3912 | 3344 | 518 | 0 | 50 | **0** |
+| Domain A: Phase 4 PrimarySources | 652 | 3912 | 3341 | 518 | 0 | 53 | **0** |
 | Domain B: Supply Chokepoints DAG (19) | 19 | 114 | 99 | 0 | 0 | 15 | **0** |
 | Domain C: Frontier Data Centers (101) | 101 | 606 | 463 | 0 | 68 | 75 | **0** |
 | Domain D: Corporate Financials (121) | 121 | 726 | 575 | 120 | 0 | 31 | **0** |
@@ -23,8 +23,8 @@
 
 | Reason Code | Cells |
 | :--- | ---: |
+| `waf_blocked_403_no_bypass` | 44 |
 | `colocation_or_owner_operated_unsplit` | 42 |
-| `waf_blocked_403_no_bypass` | 41 |
 | `epoch_satellite_unobserved` | 33 |
 | `ring2b_deferred_p5_03` | 20 |
 | `asc280_quarterly_or_below_10pct_threshold` | 17 |
@@ -60,7 +60,7 @@
 | `src-agentic-instruction-hierarchy-2404-13208` | B_dedicated_primary_url | digest_md | 61f35a451712 | 1,127 (538.5 /yr) | arXiv-Non-Exclusive-Distribution | 2024-04-19 |
 | `src-agentic-invariant-mcp-tool-poisoning-2025` | B_dedicated_primary_url | digest_md | 81fe5f3703c4 | `not_applicable` (n/a (non-paper)) | All-Rights-Reserved | 2025-04-01 |
 | `src-agentic-jfrog-hf-backdoor-2024` | B_dedicated_primary_url | digest_md | a7a3bc2a6c20 | `not_applicable` (n/a (non-paper)) | All-Rights-Reserved | 2024-02-27 |
-| `src-agentic-mcp-security-best-practices-2026` | B_dedicated_primary_url | digest_md | ce498603ad6c | `not_applicable` (n/a (non-paper)) | MIT | 2026-12-26 |
+| `src-agentic-mcp-security-best-practices-2026` | B_dedicated_primary_url | digest_md | ce498603ad6c | `not_applicable` (n/a (non-paper)) | CC-BY-4.0 | 2026-12-26 |
 | `src-agentic-mitre-atlas-data-yaml-2026` | B_dedicated_primary_url | digest_md | c9c23971d0db | `not_applicable` (n/a (non-paper)) | Apache-2.0 | 2026-12-26 |
 | `src-agentic-nist-ai-100-2-e2025` | B_dedicated_primary_url | digest_md | cc7216d00347 | `not_applicable` (n/a (non-paper)) | CC0-1.0 | 2025-03-01 |
 | `src-agentic-nvd-cve-2025-32711` | B_dedicated_primary_url | digest_md | 7420a41d8b42 | `not_applicable` (n/a (non-paper)) | CC0-1.0 | 2025-06-11 |
@@ -193,8 +193,8 @@
 | `src-cbrn-arxiv-2407-10362-lab-bench` | B_dedicated_primary_url | digest_md | fe1e19386d78 | 350 (170 /yr) | CC-BY-SA-4.0 | 2024-07-14 |
 | `src-cbrn-arxiv-2501-18837-constitutional-classifiers` | B_dedicated_primary_url | digest_md | dd4a7de5e22d | 360 (177 /yr) | CC-BY-4.0 | 2025-01-31 |
 | `src-cbrn-arxiv-2504-16137-vct` | B_dedicated_primary_url | digest_md | 5ce6dc56db4e | 76 (38 /yr) | CC-BY-4.0 | 2025-04-21 |
-| `src-cbrn-ca-sb1047-veto-2024` | B_dedicated_primary_url | digest_md | fe604e68446f | `not_applicable` (n/a (non-paper)) | CC0-1.0 | 2024-09-29 |
-| `src-cbrn-ca-sb53-press-2025` | B_dedicated_primary_url | digest_md | 45892dd3982d | `not_applicable` (n/a (non-paper)) | CC0-1.0 | 2025-09-29 |
+| `src-cbrn-ca-sb1047-veto-2024` | B_dedicated_primary_url | digest_md | fe604e68446f | `not_applicable` (n/a (non-paper)) | Public-Domain | 2024-09-29 |
+| `src-cbrn-ca-sb53-press-2025` | B_dedicated_primary_url | digest_md | 45892dd3982d | `not_applicable` (n/a (non-paper)) | Public-Domain | 2025-09-29 |
 | `src-cbrn-deepmind-fsf-3-0-2025` | B_dedicated_primary_url | digest_md | 87ebf40b747b | `not_applicable` (n/a (non-paper)) | LicenseRef-Proprietary-Metadata-Only | 2025-09-22 |
 | `src-cbrn-eu-gpai-code-2025` | B_dedicated_primary_url | digest_md | 64910ab4167f | `not_applicable` (n/a (non-paper)) | CC-BY-4.0 | 2025-07-10 |
 | `src-cbrn-fr-eo-14110` | B_dedicated_primary_url | digest_md | 8760b2f89b73 | `not_applicable` (n/a (non-paper)) | CC0-1.0 | 2023-11-01 |
@@ -421,19 +421,19 @@
 | `src-karabarbounis-neiman-2014-labor-share` | B_dedicated_primary_url | digest_md | 01f1dc72184b | 2,934 (209.72 /yr) | CC0-1.0 | 2013-10-24 |
 | `src-kkr-10q-q3-2026` | B_dedicated_primary_url | digest_md | e1b882d93f34 | `not_applicable` (n/a (non-paper)) | Public-Domain | 2026-11-09 |
 | `src-korinek-suh-2024-agi-scenarios` | B_dedicated_primary_url | digest_md | 0e72077688eb | 190 (63.55 /yr) | arXiv-Non-Exclusive-Distribution | 2024-03-18 |
-| `src-lab-blog-anthropic-claude-fable-5` | B_dedicated_primary_url | digest_md | phase2_model_card_sha:dad0e02ee2 | `not_applicable` (n/a (non-paper)) | Proprietary | 2026-06-09 |
-| `src-lab-blog-google-deepmind-alphaproteo` | B_dedicated_primary_url | digest_md | phase2_model_card_sha:d603ab4163 | `not_applicable` (n/a (non-paper)) | Proprietary | 2024-09-05 |
-| `src-lab-blog-google-deepmind-gemini-2-5-pro-mar-2025` | B_dedicated_primary_url | digest_md | phase2_model_card_sha:91cd8d9f11 | `not_applicable` (n/a (non-paper)) | Proprietary | 2025-03-25 |
-| `src-lab-blog-google-deepmind-gemini-3-1-pro` | B_dedicated_primary_url | digest_md | phase2_model_card_sha:f054b548c8 | `not_applicable` (n/a (non-paper)) | Proprietary | 2026-02-19 |
-| `src-lab-blog-google-deepmind-gemini-3-pro` | B_dedicated_primary_url | digest_md | phase2_model_card_sha:673cba2f1d | `not_applicable` (n/a (non-paper)) | Proprietary | 2025-11-18 |
-| `src-lab-blog-google-deepmind-gemini-4-carbon` | B_dedicated_primary_url | digest_md | phase2_model_card_sha:259da86068 | `not_applicable` (n/a (non-paper)) | Proprietary | 2026-11-10 |
-| `src-lab-blog-gpt-6-1-skydive-2026` | B_dedicated_primary_url | digest_md | phase2_model_card_sha:0c0db661e9 | `not_applicable` (n/a (non-paper)) | Proprietary | 2026-12-01 |
-| `src-lab-blog-meta-ai-llama-4-behemoth-preview` | B_dedicated_primary_url | digest_md | phase2_model_card_sha:be23abcc57 | `not_applicable` (n/a (non-paper)) | Proprietary | 2025-04-05 |
-| `src-lab-blog-openai-gpt-5-4-cyber` | B_dedicated_primary_url | digest_md | phase2_model_card_sha:f73f412f24 | `not_applicable` (n/a (non-paper)) | Proprietary | 2026-04-14 |
-| `src-lab-blog-openai-gpt-5-6-cyber` | B_dedicated_primary_url | digest_md | phase2_model_card_sha:f188033fd8 | `not_applicable` (n/a (non-paper)) | Proprietary | 2026-08-11 |
-| `src-lab-blog-xai-grok-3` | B_dedicated_primary_url | digest_md | phase2_model_card_sha:efe6ead8c8 | `not_applicable` (n/a (non-paper)) | Proprietary | 2025-02-17 |
-| `src-lab-blog-xai-grok-4` | B_dedicated_primary_url | digest_md | phase2_model_card_sha:6a4cf3c091 | `not_applicable` (n/a (non-paper)) | Proprietary | 2025-07-09 |
-| `src-lab-blog-xai-grok-4-5` | B_dedicated_primary_url | digest_md | phase2_model_card_sha:7a736ffafb | `not_applicable` (n/a (non-paper)) | Proprietary | 2026-07-08 |
+| `src-lab-blog-anthropic-claude-fable-5` | B_dedicated_primary_url | digest_md | 654b67e4f8c8 | `not_applicable` (n/a (non-paper)) | Proprietary | 2026-06-09 |
+| `src-lab-blog-google-deepmind-alphaproteo` | B_dedicated_primary_url | digest_md | 942e11bd931b | `not_applicable` (n/a (non-paper)) | Proprietary | 2024-09-05 |
+| `src-lab-blog-google-deepmind-gemini-2-5-pro-mar-2025` | B_dedicated_primary_url | digest_md | c8a857d6545a | `not_applicable` (n/a (non-paper)) | Proprietary | 2025-03-25 |
+| `src-lab-blog-google-deepmind-gemini-3-1-pro` | B_dedicated_primary_url | digest_md | 6665fd8086f2 | `not_applicable` (n/a (non-paper)) | Proprietary | 2026-02-19 |
+| `src-lab-blog-google-deepmind-gemini-3-pro` | B_dedicated_primary_url | digest_md | 55b1dc235e83 | `not_applicable` (n/a (non-paper)) | Proprietary | 2025-11-18 |
+| `src-lab-blog-google-deepmind-gemini-4-carbon` | B_dedicated_primary_url | digest_md | 26f52429ef7a | `not_applicable` (n/a (non-paper)) | Proprietary | 2026-11-10 |
+| `src-lab-blog-gpt-6-1-skydive-2026` | B_dedicated_primary_url | digest_md | 245dad54863e | `not_applicable` (n/a (non-paper)) | Proprietary | 2026-12-01 |
+| `src-lab-blog-meta-ai-llama-4-behemoth-preview` | B_dedicated_primary_url | digest_md | 276431dd9a90 | `not_applicable` (n/a (non-paper)) | Proprietary | 2025-04-05 |
+| `src-lab-blog-openai-gpt-5-4-cyber` | B_dedicated_primary_url | digest_md | 0633b42ee9d6 | `not_applicable` (n/a (non-paper)) | Proprietary | 2026-04-14 |
+| `src-lab-blog-openai-gpt-5-6-cyber` | B_dedicated_primary_url | digest_md | 3cdc9e37986c | `not_applicable` (n/a (non-paper)) | Proprietary | 2026-08-11 |
+| `src-lab-blog-xai-grok-3` | B_dedicated_primary_url | digest_md | 70de926c5026 | `not_applicable` (n/a (non-paper)) | Proprietary | 2025-02-17 |
+| `src-lab-blog-xai-grok-4` | B_dedicated_primary_url | digest_md | 5315828ef1c6 | `not_applicable` (n/a (non-paper)) | Proprietary | 2025-07-09 |
+| `src-lab-blog-xai-grok-4-5` | B_dedicated_primary_url | digest_md | f328bb591165 | `not_applicable` (n/a (non-paper)) | Proprietary | 2026-07-08 |
 | `src-lambda-cloud-pricing-2026` | B_dedicated_primary_url | digest_md | f3fefbf6997f | `not_applicable` (n/a (non-paper)) | All-Rights-Reserved | 2026-12-26 |
 | `src-lasertec-actis-a300-2026` | B_dedicated_primary_url | digest_md | ee43a1039331 | `not_applicable` (n/a (non-paper)) | All-Rights-Reserved | 2026-12-26 |
 | `src-lasertec-company-profile-2026` | B_dedicated_primary_url | digest_md | 11ac9ac8f571 | `not_applicable` (n/a (non-paper)) | All-Rights-Reserved | 2026-11-01 |
@@ -519,9 +519,9 @@
 | `src-osworld-self-reported-2026-12-24` | B_dedicated_primary_url | digest_md | 6bcf12d9e109 | `not_applicable` (n/a (non-paper)) | Apache-2.0 | 2026-12-24 |
 | `src-osworld-verified-2026-12-24` | B_dedicated_primary_url | digest_md | cf6b4b67eed5 | `not_applicable` (n/a (non-paper)) | Apache-2.0 | 2026-12-24 |
 | `src-owid-solar-pv-prices-2025` | B_dedicated_primary_url | digest_md | f683fc4abaa1 | `not_applicable` (n/a (non-paper)) | CC-BY-4.0 | 2026-01-01 |
-| `src-paper-google-deepmind-alphafold-3` | B_dedicated_primary_url | digest_md | phase2_model_card_sha:d2b2c18e18 | 21,326 (9818.5 /yr) | Non-Commercial-Research | 2024-05-08 |
-| `src-paper-google-deepmind-alphatensor` | B_dedicated_primary_url | digest_md | phase2_model_card_sha:27d65bbd22 | 1,185 (326.5 /yr) | Proprietary | 2022-10-05 |
-| `src-paper-google-deepmind-gnome-for-crystal-discovery` | B_dedicated_primary_url | digest_md | phase2_model_card_sha:db3e4c54a0 | 2,743 (1125.5 /yr) | Proprietary | 2023-11-29 |
+| `src-paper-google-deepmind-alphafold-3` | B_dedicated_primary_url | digest_md | `unreported` (null (WAF/403)) | 21,326 (9818.5 /yr) | Non-Commercial-Research | 2024-05-08 |
+| `src-paper-google-deepmind-alphatensor` | B_dedicated_primary_url | digest_md | `unreported` (null (WAF/403)) | 1,185 (326.5 /yr) | Proprietary | 2022-10-05 |
+| `src-paper-google-deepmind-gnome-for-crystal-discovery` | B_dedicated_primary_url | digest_md | `unreported` (null (WAF/403)) | 2,743 (1125.5 /yr) | Proprietary | 2023-11-29 |
 | `src-paper-gpt2-radford-2019` | B_dedicated_primary_url | digest_md | d9d852e28945 | `unreported` (unindexed non-DOI paper) | Proprietary | 2019-02-14 |
 | `src-perez-technological-revolutions-2002` | B_dedicated_primary_url | digest_md | a3d8bc3acf10 | `not_applicable` (n/a (non-paper)) | CC0-1.0 | 2002-08-22 |
 | `src-pjm-imm-bra-2025-2026` | B_dedicated_primary_url | digest_md | 40de5d3277c8 | `not_applicable` (n/a (non-paper)) | All-Rights-Reserved | 2024-09-20 |
@@ -589,11 +589,11 @@
 | `src-sumco-financial-highlights-2026` | B_dedicated_primary_url | digest_md | e2d964bd7aa3 | `not_applicable` (n/a (non-paper)) | All-Rights-Reserved | 2026-02-10 |
 | `src-swebench-leaderboards-2026-12-24` | B_dedicated_primary_url | digest_md | 83cd949a9582 | `not_applicable` (n/a (non-paper)) | CC-BY-NC-4.0 | 2026-12-24 |
 | `src-synopsys-10k-fy2026` | B_dedicated_primary_url | digest_md | c4016a244495 | `not_applicable` (n/a (non-paper)) | All-Rights-Reserved | 2026-12-17 |
-| `src-system-card-anthropic-claude-mythos-preview` | B_dedicated_primary_url | digest_md | phase2_model_card_sha:0c5623c16a | `not_applicable` (n/a (non-paper)) | Proprietary | 2026-04-07 |
+| `src-system-card-anthropic-claude-mythos-preview` | B_dedicated_primary_url | digest_md | 55f6ed1c0735 | `not_applicable` (n/a (non-paper)) | Proprietary | 2026-04-07 |
 | `src-system-card-claude-4-2025` | B_dedicated_primary_url | digest_md | 5e3e63370473 | `not_applicable` (n/a (non-paper)) | Proprietary | 2025-05-22 |
 | `src-system-card-gpt-4o-2024` | B_dedicated_primary_url | digest_md | c8798b4e2b6d | `not_applicable` (n/a (non-paper)) | Proprietary | 2024-08-08 |
-| `src-system-card-openai-gpt-5` | B_dedicated_primary_url | digest_md | phase2_model_card_sha:23ef87bef5 | `not_applicable` (n/a (non-paper)) | Proprietary | 2025-08-07 |
-| `src-system-card-openai-gpt-5-2` | B_dedicated_primary_url | digest_md | phase2_model_card_sha:f7116a4522 | `not_applicable` (n/a (non-paper)) | Proprietary | 2025-12-11 |
+| `src-system-card-openai-gpt-5` | B_dedicated_primary_url | digest_md | f9f9c72d08cb | `not_applicable` (n/a (non-paper)) | Proprietary | 2025-08-07 |
+| `src-system-card-openai-gpt-5-2` | B_dedicated_primary_url | digest_md | 37df7ab47f5c | `not_applicable` (n/a (non-paper)) | Proprietary | 2025-12-11 |
 | `src-system-card-openai-o1-2024` | B_dedicated_primary_url | digest_md | d6a61d4b1719 | `not_applicable` (n/a (non-paper)) | Proprietary | 2024-09-12 |
 | `src-system-card-openai-o3-2025` | B_dedicated_primary_url | digest_md | 34fe9d64927b | `not_applicable` (n/a (non-paper)) | Proprietary | 2025-04-16 |
 | `src-tbench-1-0-2026-12-24` | B_dedicated_primary_url | digest_md | 5efd072831d8 | `not_applicable` (n/a (non-paper)) | Apache-2.0 | 2026-12-24 |

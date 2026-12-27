@@ -12,7 +12,7 @@
 | **Published** | `2026-07-08` |
 | **Canonical URL** | https://x.ai/news/grok-4-5 |
 | **License / Terms** | `Proprietary` |
-| **Provenance SHA-256** | `7a736ffafbc70e67b0fffd737cec31a404cb7d2c3c984f2e90c4283e6515fce5` |
+| **Provenance SHA-256** | `f328bb591165de13f62f096d02f47392ed646443f2ec168f97a40828ebb09b81` |
 
 ## Linked Canonical Models
 

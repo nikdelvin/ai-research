@@ -12,7 +12,7 @@
 | **Published** | `2025-09-29` |
 | **Captured** | `2026-12-27T01:20:00Z` |
 | **Canonical URL** | https://www.gov.ca.gov/2025/09/29/governor-newsom-signs-sb-53-advancing-californias-world-leading-artificial-intelligence-industry/ |
-| **License SPDX** | `CC0-1.0` |
+| **License SPDX** | `Public-Domain` |
 | **Storage Mode** | `structured_digest_only` |
 | **Content SHA-256** | `45892dd3982d7190565f73da7476a4ff839abbccfae790ce3b918347c4ae0e60` |
 | **Capture Verification** | Verified against cached raw artifact SHA-256. |

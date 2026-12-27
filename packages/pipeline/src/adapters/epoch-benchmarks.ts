@@ -641,12 +641,15 @@ export const createEpochBenchmarksAdapter = (urls: EpochBenchmarksUrls = {}): Sy
           const fallbackModelName =
             mvInfo?.modelName ?? mv.replace(/_(low|medium|med|high|xhigh|max|none|minimal)$/i, '')
           const fallbackDate = (row['Release date'] ?? '').trim()
-          const canonicalModelId = resolveOrAutoMintModel(
-            fallbackModelName,
-            mvInfo?.org || row.Organization || '',
-            mvInfo?.date || fallbackDate,
-            mvInfo?.accessibility || ''
-          )
+          const mvOverrideHit = mv.length > 0 ? ctx.aliases.lookup('model', 'epoch-benchmarks', mv) : null
+          const canonicalModelId = mvOverrideHit?.resolved
+            ? mvOverrideHit.canonicalId
+            : resolveOrAutoMintModel(
+                fallbackModelName,
+                mvInfo?.org || row.Organization || '',
+                mvInfo?.date || fallbackDate,
+                mvInfo?.accessibility || ''
+              )
 
           if (!canonicalModelId) {
             ctx.prisma.recordScreened(1)

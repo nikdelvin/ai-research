@@ -12,7 +12,7 @@
 | **Published** | `2025-08-07` |
 | **Canonical URL** | https://cdn.openai.com/gpt-5-system-card.pdf |
 | **License / Terms** | `Proprietary` |
-| **Provenance SHA-256** | `23ef87bef59cd1188c55b0ec67d7ace8e324fc1017990a182c5be03071b154f8` |
+| **Provenance SHA-256** | `f9f9c72d08cba81dcbb189129119357c8c32eca4e0b16c813aca386aed6b0459` |
 
 ## Linked Canonical Models
 

@@ -68,7 +68,7 @@ export const CURATED_CLOSED_CARD_URLS: Readonly<Record<string, CuratedModelCardU
     publishedAt: '2025-11-12'
   },
   'openai/gpt-5.2': {
-    url: 'https://openai.com/index/update-to-gpt-5-system-card-gpt-5-2/',
+    url: 'https://cdn.openai.com/pdf/3a4153c8-c748-4b71-8e31-aecbde944f8d/oai_5_2_system-card.pdf',
     title: 'Update to GPT-5 System Card: GPT-5.2',
     authorsOrOrg: 'OpenAI',
     sourceKind: 'system_card',
@@ -1315,15 +1315,6 @@ export const createModelCardsAdapter = (options: ModelCardsAdapterOptions = {}):
           : String(m.license_spdx ?? 'Proprietary')
         const existingById = existingSourceById.get(candidateSourceId)
         const capturedAt = existingById?.captured_at ?? defaultCapturedAt
-        const provenanceSha = sha256Hex(
-          JSON.stringify({
-            canonical_url: resolvedUrl,
-            source_kind: sourceKind,
-            title,
-            authors_or_org: authorsOrOrg,
-            published_at: publishedAt
-          })
-        )
 
         const newSource: PrimarySource = {
           source_id: candidateSourceId,
@@ -1336,7 +1327,7 @@ export const createModelCardsAdapter = (options: ModelCardsAdapterOptions = {}):
           wayback_url: null,
           license_spdx: licenseSpdx,
           storage_mode: 'structured_digest_only',
-          content_sha256: provenanceSha,
+          content_sha256: existingById?.content_sha256 ?? null,
           local_path: null,
           citation_count: null,
           citation_velocity_per_yr: null

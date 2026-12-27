@@ -225,16 +225,6 @@ export const buildPhase4CoverageInventory = (
       allLocalOkSourceIds.add(s.source_id)
     }
 
-    const modelSourceIds = new Set<string>()
-    for (const tbl of ['models', 'models_tier2'] as const) {
-      const mRows = db.query(`SELECT primary_source_ids FROM ${tbl}`).all() as {
-        readonly primary_source_ids: string | null
-      }[]
-      for (const mr of mRows) {
-        for (const id of parseJsonStringArray(mr.primary_source_ids)) modelSourceIds.add(id)
-      }
-    }
-
     // Domain A: Phase 4 PrimarySources
     const p4Ids = Array.from(computePhase4SourceIds(rootDir)).sort()
     const ph = p4Ids.map(() => '?').join(',')
@@ -287,8 +277,6 @@ export const buildPhase4CoverageInventory = (
         MULTI_FILE_ADAPTER_SOURCE_IDS.has(s.source_id)
       ) {
         shaCell = cell('populated', `${s.content_sha256.slice(0, 12)} (composite)`)
-      } else if (modelSourceIds.has(s.source_id)) {
-        shaCell = cell('populated', `phase2_model_card_sha:${s.content_sha256.slice(0, 10)}`)
       } else {
         shaCell = cell('unfilled_gap', `unbacked:${s.content_sha256.slice(0, 10)}`)
       }

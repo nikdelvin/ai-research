@@ -112,16 +112,6 @@ const CATALOG_OR_BENCH_ONLY_TRAINING_SOURCES = new Set([
   'src/gitlab-bitbucket'
 ])
 
-const PHASE2_MODEL_CARD_PROVENANCE_IDS = new Set([
-  'src-paper-gpt2-radford-2019',
-  'src-system-card-gpt-4o-2024',
-  'src-system-card-openai-o1-2024',
-  'src-system-card-openai-o3-2025',
-  'src-system-card-claude-4-2025',
-  'src-lab-blog-apple-afm-on-device',
-  'src-model-card-bytedance-doubao-seed-2-0-pro'
-])
-
 const EVIDENCE_TIER_RANK: Readonly<Record<string, number>> = {
   E1_DISCLOSED_EXACT: 1,
   E2_DISCLOSED_QUALITATIVE: 2,
@@ -195,11 +185,7 @@ export const buildRing1bCoverageInventory = (
         } else {
           shaCell = cell('unreported', 'null (WAF/403)', 'waf_blocked_403_no_bypass')
         }
-      } else if (
-        verifiedShas.has(s.content_sha256) ||
-        MULTI_FILE_ADAPTER_SOURCE_IDS.has(s.source_id) ||
-        PHASE2_MODEL_CARD_PROVENANCE_IDS.has(s.source_id)
-      ) {
+      } else if (verifiedShas.has(s.content_sha256) || MULTI_FILE_ADAPTER_SOURCE_IDS.has(s.source_id)) {
         shaCell = cell('populated', s.content_sha256.slice(0, 12))
       } else {
         shaCell = cell('unfilled_gap', `unbacked:${s.content_sha256.slice(0, 10)}`)

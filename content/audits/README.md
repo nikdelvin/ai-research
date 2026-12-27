@@ -9,7 +9,7 @@
 
 | Step / Type | Dossier | Primary Surface | Key Live Headline |
 | :---: | :--- | :--- | :--- |
-| `P4.24` | [Ecological Ground-Truth & Discovery Novelty](./ecological-validity-rcts.md) | `v_ecological_ground_truth` | `47` studies / `6` pillars (`20` ctrl, `27` obs, `45/45` SHA, `0` `tier4`) |
+| `P4.24` | [Ecological Ground-Truth & Discovery Novelty](./ecological-validity-rcts.md) | `v_ecological_ground_truth` | `47` studies / `6` pillars (`20` ctrl, `27` obs, `42/45` SHA + `3` `null` Nature `503`, `0` `tier4`) |
 | `P4.25` | [Frontier-Lab Claim & Anti-Hype Audits](./frontier-lab-claim-audits.md) | `v_claim_audits` | `39` claims (`34` resolved, `5` pending/unverifiable, `0` grand mean) |
 | `P4.26` | [AI Security Pillar 1/6: Cybersecurity Asymmetry](./cybersecurity-offense-defense-asymmetry.md) | `v_security_threat_audits` | `26` rows, `7` confirmed incidents, `26/26` SHA |
 | `P4.27` | [AI Security Pillar 2/6: Agentic Prompt Injection & Poisoning](./agentic-prompt-injection-and-poisoning.md) | `v_security_threat_audits` | `33` rows (`20+13`), `5` confirmed incidents, `33/33` SHA |
@@ -57,7 +57,7 @@
 
 ## 4. Claim Audits (`v_claim_audits`) & Pre-Registered Forecasts (`v_forecast_scorecard`)
 
-- **Claim Audits (`v_claim_audits`)**: **`39`** total (**`34`** resolved, `5` pending/unverifiable; **`34/39`** SHA-verified primaries, `5` honest `null`-SHA; breakdown: `falsified=2`, `inflated_or_cherrypicked=12`, `partially_verified=15`, `pending=2`, `unverifiable=3`, `verified=5`). Among the `34` resolved rows, `32` are SHA-verified and `2` are honest `null`-SHA.
+- **Claim Audits (`v_claim_audits`)**: **`39`** total (**`34`** resolved, `5` pending/unverifiable; **`33/39`** per-row / **`28/34`** unique SHA-verified primaries, `6` honest `null`-SHA; breakdown: `falsified=2`, `inflated_or_cherrypicked=12`, `partially_verified=15`, `pending=2`, `unverifiable=3`, `verified=5`). Among the `34` resolved rows, `31` are SHA-verified and `3` are honest `null`-SHA.
 - **Forecast Scorecard (`v_forecast_scorecard`)**: **`56`** append-only rows (**`34`** `ai_research_preregistered` + `22` external baselines; **`6`** resolved, `50` unresolved; **`55/56`** SHA-verified, `1` honest `null`-SHA).
 
 ---

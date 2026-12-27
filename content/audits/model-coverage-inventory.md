@@ -24,17 +24,17 @@ Every audited column across all `1,199` models is partitioned into five mutually
 | `training_flops_mid` | **437** (36.4%) | 0 | 365 | 397 | **0** | `author_omitted_compute` (397) |
 | `training_tokens_trillions` | **336** (28.0%) | 261 | 337 | 265 | **0** | `author_omitted_compute` (265) |
 | `training_power_mw` | **212** (17.7%) | 0 | 403 | 584 | **0** | `author_omitted_compute` (584) |
-| `eval_count` | **488** (40.7%) | 0 | 0 | 711 | **0** | `no_public_benchmark_score_found` (711) |
-| `distinct_benchmarks` | **488** (40.7%) | 0 | 0 | 711 | **0** | `no_public_benchmark_score_found` (711) |
+| `eval_count` | **491** (41.0%) | 0 | 0 | 708 | **0** | `no_public_benchmark_score_found` (708) |
+| `distinct_benchmarks` | **491** (41.0%) | 0 | 0 | 708 | **0** | `no_public_benchmark_score_found` (708) |
 | `eci_score` | **291** (24.3%) | 482 | 0 | 426 | **0** | `not_scored_by_epoch_eci` (426) |
 | `pricing_points` | **449** (37.4%) | 670 | 0 | 80 | **0** | `no_public_api_pricing_sku` (80) |
-| **Grand Total (`17985` audited cells)** | **10247** (57.0%) | **2131** (11.8%) | **2151** (12.0%) | **3456** (19.2%) | **0** (0.0%) | Zero actionable gaps |
+| **Grand Total (`17985` audited cells)** | **10253** (57.0%) | **2131** (11.8%) | **2151** (12.0%) | **3450** (19.2%) | **0** (0.0%) | Zero actionable gaps |
 
 ### Machine-Readable `unreported_reason` Breakdown
 
 | `unreported_reason` Code | Cell Count | Definition |
 | :--- | ---: | :--- |
-| `no_public_benchmark_score_found` | **1422** | No benchmark score present across all 12+ ingested independent leaderboards & primary-paper suites |
+| `no_public_benchmark_score_found` | **1416** | No benchmark score present across all 12+ ingested independent leaderboards & primary-paper suites |
 | `author_omitted_compute` | **1246** | Academic paper or open-weight card/blog omits training FLOPs, token count, or cluster power (MW) |
 | `not_scored_by_epoch_eci` | **426** | Post-Nov-2022 LLM not evaluated by Epoch AI ECI anchor suite |
 | `author_omitted_spec` | **279** | Academic paper or open-weight release omits scalar params, active params, architecture, or context limit |
@@ -85,7 +85,7 @@ Every audited column across all `1,199` models is partitioned into five mutually
 | `training_flops_mid` | 437 | 762 | 36.4% |
 | `training_tokens_trillions` | 336 | 863 | 28.0% |
 | `training_power_mw` | 212 | 987 | 17.7% |
-| `has_any_evals` | 488 | 711 | 40.7% |
+| `has_any_evals` | 491 | 708 | 41.0% |
 | `has_epoch_eci` | 291 | 908 | 24.3% |
 | `has_lmarena` | 278 | 921 | 23.2% |
 | `has_metr_horizon` | 39 | 1160 | 3.3% |
@@ -97,7 +97,7 @@ Every audited column across all `1,199` models is partitioned into five mutually
 | Source / Adapter | Models Linked | Coverage |
 | :--- | ---: | ---: |
 | `epoch-models` | 1050 | 87.6% |
-| `epoch-benchmarks` | 342 | 28.5% |
+| `epoch-benchmarks` | 345 | 28.8% |
 | `openrouter` | 328 | 27.4% |
 | `models-dev` | 189 | 15.8% |
 | `litellm-history` | 325 | 27.1% |
@@ -122,7 +122,7 @@ Every audited column across all `1,199` models is partitioned into five mutually
 
 | Openness | Total | A (Open) | B (Ded) | C (Shared) | D (Hub) | E (Agg) | Local `.md` | Params | Context | FLOPs | Evals | ECI | Pricing |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| L0_closed_api | 658 | 0 | 477 | 178 | 3 | 0 | 658 | 262 | 345 | 191 | 212 | 146 | 247 |
+| L0_closed_api | 658 | 0 | 477 | 178 | 3 | 0 | 658 | 262 | 345 | 191 | 215 | 146 | 247 |
 | L1_open_weights_restricted | 209 | 9 | 191 | 9 | 0 | 0 | 209 | 202 | 167 | 91 | 120 | 68 | 81 |
 | L2_open_weights_permissive | 328 | 240 | 86 | 2 | 0 | 0 | 328 | 315 | 231 | 151 | 152 | 77 | 121 |
 | L4_fully_open_science | 4 | 3 | 1 | 0 | 0 | 0 | 4 | 4 | 4 | 4 | 4 | 0 | 0 |
@@ -140,14 +140,14 @@ Every audited column across all `1,199` models is partitioned into five mutually
 | 2023 | 164 | 26 | 124 | 14 | 0 | 0 | 164 | 127 | 101 | 71 | 67 | 49 | 14 |
 | 2024 | 160 | 31 | 109 | 20 | 0 | 0 | 160 | 108 | 124 | 46 | 107 | 61 | 72 |
 | 2025 | 202 | 72 | 86 | 44 | 0 | 0 | 202 | 114 | 180 | 42 | 131 | 68 | 132 |
-| 2026 | 279 | 65 | 125 | 87 | 2 | 0 | 279 | 113 | 255 | 30 | 146 | 113 | 230 |
+| 2026 | 279 | 65 | 125 | 87 | 2 | 0 | 279 | 113 | 255 | 30 | 149 | 113 | 230 |
 
 ### Coverage by Top 25 Organizations
 
 | Organization | Total | A (Open) | B (Ded) | C (Shared) | D (Hub) | E (Agg) | Local `.md` | Params | Context | FLOPs | Evals | ECI | Pricing |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Google DeepMind (google-deepmind) | 206 | 21 | 148 | 37 | 0 | 0 | 206 | 119 | 93 | 73 | 64 | 42 | 59 |
-| OpenAI (openai) | 116 | 10 | 51 | 55 | 0 | 0 | 116 | 24 | 91 | 26 | 71 | 49 | 73 |
+| OpenAI (openai) | 116 | 10 | 51 | 55 | 0 | 0 | 116 | 24 | 91 | 26 | 74 | 49 | 73 |
 | Other Industry Organizations (Long Tail) … | 108 | 30 | 64 | 14 | 0 | 0 | 108 | 68 | 73 | 30 | 12 | 3 | 47 |
 | Meta AI (Meta Platforms) (meta-ai) | 95 | 23 | 66 | 6 | 0 | 0 | 95 | 80 | 50 | 47 | 37 | 27 | 21 |
 | Alibaba Cloud (Qwen) (alibaba-qwen) | 89 | 42 | 31 | 16 | 0 | 0 | 89 | 64 | 82 | 18 | 65 | 43 | 67 |
@@ -245,10 +245,10 @@ Ordered by `tier ASC`, `eci_score DESC`, `release_date DESC`. Local `.md` artifa
 | 24 | `anthropic/claude-opus-5.6` | T2 | `2026-12-21` | `llm_text` / `—` | L0 `Proprietary` | `C` Shared · [digest](../sources/digests/lab-blog-anthropic-claude-opus-5-6.md) | Introducing Claude Opus 5.6 and Claude … | — | 1.0M | — | 174.7 | 30 (11) | 3 | 9 | prop:6 |
 | 25 | `openai/gpt-6.3-astra` | T2 | `2026-12-11` | `omni_multimodal` / `—` | L0 `Proprietary` | `B` Dedicated · [digest](../sources/digests/lab-blog-openai-gpt-6-3-astra.md) | Introducing GPT-6.3 Astra | — | 1.1M | — | 174.7 | 36 (16) | 3 | 9 | prop:6 |
 | 26 | `anthropic/claude-fable-5.2` | T2 | `2026-11-09` | `omni_multimodal` / `—` | L0 `Proprietary` | `C` Shared · [digest](../sources/digests/lab-blog-anthropic-claude-fable-5-2.md) | Claude Fable 5.2 and Mythos 5.2 | — | 1.0M | — | 172.1 | 51 (26) | 3 | 10 | prop:6 |
-| 27 | `openai/gpt-6.2-astra` | T2 | `2026-11-17` | `omni_multimodal` / `—` | L0 `Proprietary` | `C` Shared · [digest](../sources/digests/lab-blog-openai-gpt-6-2-astra.md) | GPT-6.2 Astra API documentation | — | 1.1M | — | 171.0 | 46 (22) | 3 | 10 | prop:6 |
+| 27 | `openai/gpt-6.2-astra` | T2 | `2026-11-17` | `omni_multimodal` / `—` | L0 `Proprietary` | `C` Shared · [digest](../sources/digests/lab-blog-openai-gpt-6-2-astra.md) | GPT-6.2 Astra API documentation | — | 1.1M | — | 171.0 | 45 (21) | 3 | 10 | prop:6 |
 | 28 | `google-deepmind/gemini-4-neon` | T2 | `2026-11-18` | `omni_multimodal` / `—` | L0 `Proprietary` | `B` Dedicated · [digest](../sources/digests/model-card-google-deepmind-gemini-4-neon.md) | Gemini 4 Neon - Model Card | — | 1.0M | — | 170.9 | 40 (24) | 3 | 10 | prop:6 |
 | 29 | `google-deepmind/gemini-4-carbon` | T2 | `2026-11-10` | `omni_multimodal` / `—` | L0 `Proprietary` | `B` Dedicated · [digest](../sources/digests/lab-blog-google-deepmind-gemini-4-carbon.md) | Gemini 4 Carbon: our next frontier model | — | 1.0M | — | 169.6 | 38 (23) | 3 | 10 | prop:6 |
-| 30 | `openai/gpt-6-astra` | T2 | `2026-09-03` | `omni_multimodal` / `—` | L0 `Proprietary` | `C` Shared · [digest](../sources/digests/system-card-openai-gpt-6-astra.md) | GPT-6 Astra Release & Safety Overview | — | 1.1M | 9.4e+26 | 169.4 | 78 (30) | 4 | 11 | prop:4 |
+| 30 | `openai/gpt-6-astra` | T2 | `2026-09-03` | `omni_multimodal` / `—` | L0 `Proprietary` | `C` Shared · [digest](../sources/digests/system-card-openai-gpt-6-astra.md) | GPT-6 Astra Release & Safety Overview | — | 1.1M | 9.4e+26 | 169.4 | 75 (28) | 4 | 11 | prop:4 |
 | 31 | `openai/gpt-6.2-sol` | T2 | `2026-11-17` | `omni_multimodal` / `—` | L0 `Proprietary` | `C` Shared · [digest](../sources/digests/lab-blog-openai-gpt-6-2-astra.md) | GPT-6.2 Astra API documentation | — | 1.1M | — | 169.3 | 45 (21) | 3 | 10 | prop:6 |
 | 32 | `anthropic/claude-sonnet-5.6` | T2 | `2026-12-21` | `llm_text` / `—` | L0 `Proprietary` | `C` Shared · [digest](../sources/digests/lab-blog-anthropic-claude-opus-5-6.md) | Introducing Claude Opus 5.6 and Claude … | — | 1.0M | — | 168.9 | 30 (11) | 3 | 8 | prop:6 |
 | 33 | `anthropic/claude-opus-5.5` | T2 | `2026-09-22` | `llm_text` / `—` | L0 `Proprietary` | `B` Dedicated · [digest](../sources/digests/lab-blog-anthropic-claude-opus-5-5.md) | Introducing Claude Opus 5.5 | — | 1.0M | — | 168.3 | 44 (27) | 4 | 11 | prop:6 |
@@ -263,7 +263,7 @@ Ordered by `tier ASC`, `eci_score DESC`, `release_date DESC`. Local `.md` artifa
 | 42 | `openai/gpt-6-sol` | T2 | `2026-09-22` | `omni_multimodal` / `—` | L0 `Proprietary` | `C` Shared · [digest](../sources/digests/lab-blog-openai-gpt-6-luna.md) | Introducing GPT-6 Sol and Luna | — | 1.1M | — | 163.8 | 48 (23) | 4 | 9 | prop:6 |
 | 43 | `anthropic/claude-fable-5` | T2 | `2026-06-09` | `omni_multimodal` / `—` | L0 `Proprietary` | `C` Shared · [digest](../sources/digests/lab-blog-anthropic-claude-fable-5.md) | Claude Fable 5 — Official Primary Refer… | — | 1.0M | — | 163.6 | 55 (29) | 8 | 12 | prop:6 |
 | 44 | `openai/gpt-5.5-pro` | T2 | `2026-04-23` | `omni_multimodal` / `—` | L0 `Proprietary` | `C` Shared · [digest](../sources/digests/lab-blog-openai-gpt-5-5.md) | Introducing GPT‑5.5 | — | 1.1M | — | 163.0 | 18 (9) | 5 | 7 | prop:6 |
-| 45 | `openai/gpt-5.6-sol` | T2 | `2026-07-09` | `llm_text` / `—` | L0 `Proprietary` | `C` Shared · [digest](../sources/digests/lab-blog-openai-gpt-5-6-luna.md) | GPT-5.6 | — | 1.1M | — | 162.9 | 57 (30) | 4 | 10 | prop:6 |
+| 45 | `openai/gpt-5.6-sol` | T2 | `2026-07-09` | `llm_text` / `—` | L0 `Proprietary` | `C` Shared · [digest](../sources/digests/lab-blog-openai-gpt-5-6-luna.md) | GPT-5.6 | — | 1.1M | — | 162.9 | 50 (25) | 4 | 10 | prop:6 |
 | 46 | `meta-ai/muse-wonder` | T2 | `2026-10-12` | `omni_multimodal` / `—` | L0 `Proprietary` | `B` Dedicated · [digest](../sources/digests/lab-blog-meta-ai-muse-wonder.md) | Scaling Toward Personal Superintelligen… | — | 1.0M | — | 161.7 | 24 (18) | 1 | 7 | prop:6 |
 | 47 | `moonshot-ai/kimi-k3.1-pro` | T2 | `2026-10-23` | `llm_text` / `moe` | L1 `kimi-k3.1-pro` | `B` Dedicated · [digest](../sources/digests/hf-card-moonshot-ai-kimi-k3-1-pro.md) | Kimi K3.1 Pro — Hugging Face Model Card… | 2780.11B/104B | 1.0M | — | 161.1 | 25 (19) | 10 | 9 | unrep:3 |
 | 48 | `openai/gpt-5.6-terra` | T2 | `2026-07-09` | `llm_text` / `—` | L0 `Proprietary` | `C` Shared · [digest](../sources/digests/lab-blog-openai-gpt-5-6-luna.md) | GPT-5.6 | — | 1.1M | — | 160.6 | 46 (23) | 4 | 10 | prop:6 |
@@ -539,7 +539,7 @@ Ordered by `tier ASC`, `eci_score DESC`, `release_date DESC`. Local `.md` artifa
 | 318 | `xiaomi/mimo-v2.6-flash-mopd` | T2 | `2026-11-23` | `omni_multimodal` / `moe` | L2 `MIT` | `A` Open-Card · [open-card](../sources/open-cards/xiaomi-mimo-v2-6-flash-mopd.md) | MiMo-V2.6-Flash-MOPD — Hugging Face Ope… | 310.76B/15B | 1.0M | — | — | 0 | 1 | 2 | unrep:6 |
 | 319 | `other-industry/daisyrose-27b` | T2 | `2026-11-21` | `omni_multimodal` / `dense` | L2 `Apache-2.0` | `A` Open-Card · [open-card](../sources/open-cards/other-industry-daisyrose-27b.md) | DaisyRose 27B — Hugging Face Open Model… | 27B | 262k | — | — | 0 | 2 | 3 | unrep:6 |
 | 320 | `mistral-ai/pixtral-large-2502` | T2 | `2026-11-20` | `omni_multimodal` / `—` | L0 `Proprietary` | `B` Dedicated · [digest](../sources/digests/lab-blog-mistral-ai-pixtral-large-2502.md) | Mistral Pixtral Large Release & Documen… | — | 128k | — | — | 0 | 1 | 2 | prop:6 · unrep:3 |
-| 321 | `openai/gpt-6.2-astra-pro` | T2 | `2026-11-17` | `omni_multimodal` / `—` | L0 `Proprietary` | `C` Shared · [digest](../sources/digests/lab-blog-openai-gpt-6-2-astra.md) | GPT-6.2 Astra API documentation | — | 1.1M | — | — | 0 | 1 | 2 | prop:6 · unrep:3 |
+| 321 | `openai/gpt-6.2-astra-pro` | T2 | `2026-11-17` | `omni_multimodal` / `—` | L0 `Proprietary` | `C` Shared · [digest](../sources/digests/lab-blog-openai-gpt-6-2-astra.md) | GPT-6.2 Astra API documentation | — | 1.1M | — | — | 1 (1) | 1 | 3 | prop:6 · unrep:1 |
 | 322 | `openai/gpt-6.2-sol-pro` | T2 | `2026-11-17` | `omni_multimodal` / `—` | L0 `Proprietary` | `C` Shared · [digest](../sources/digests/lab-blog-openai-gpt-6-2-astra.md) | GPT-6.2 Astra API documentation | — | 1.1M | — | — | 0 | 1 | 2 | prop:6 · unrep:3 |
 | 323 | `tencent/hy4-flash` | T2 | `2026-11-16` | `omni_multimodal` / `moe` | L1 `Tencent-Hy-License` | `B` Dedicated · [digest](../sources/digests/hf-card-tencent-hy4-flash.md) | Hy4 flash — Hugging Face Model Card Met… | 220.25B/12B | 1.0M | — | — | 1 (1) | 3 | 5 | unrep:4 |
 | 324 | `other-industry/ling-3.2-flash` | T2 | `2026-11-13` | `omni_multimodal` / `moe` | L2 `MIT` | `A` Open-Card · [open-card](../sources/open-cards/other-industry-ling-3-2-flash.md) | Ling 3.2 Flash — Hugging Face Open Mode… | 572.57B/25B | 262k | — | — | 0 | 2 | 3 | unrep:6 |
@@ -597,7 +597,7 @@ Ordered by `tier ASC`, `eci_score DESC`, `release_date DESC`. Local `.md` artifa
 | 376 | `openai/gpt-image-2.5-flare` | T2 | `2026-09-08` | `diffusion_media` / `diffusion` | L0 `Proprietary` | `C` Shared · [digest](../sources/digests/lab-blog-openai-chatgpt-images-2-5.md) | Introducing ChatGPT Images 2.5 | — | — | — | — | 0 | 0 | 2 | prop:4 · unrep:2 |
 | 377 | `openai/gpt-image-2.5-sunburst` | T2 | `2026-09-08` | `diffusion_media` / `diffusion` | L0 `Proprietary` | `C` Shared · [digest](../sources/digests/lab-blog-openai-chatgpt-images-2-5.md) | Introducing ChatGPT Images 2.5 | — | — | — | — | 0 | 0 | 2 | prop:4 · unrep:2 |
 | 378 | `other-industry/mercury-2.5` | T2 | `2026-09-08` | `llm_text` / `diffusion` | L0 `Proprietary` | `B` Dedicated · [digest](../sources/digests/lab-blog-other-industry-mercury-2-5.md) | Mercury 2.5 — Official Primary Reference | — | 128k | — | — | 0 | 0 | 2 | prop:5 · unrep:4 |
-| 379 | `openai/gpt-6-astra-pro` | T2 | `2026-09-04` | `omni_multimodal` / `—` | L0 `Proprietary` | `C` Shared · [digest](../sources/digests/system-card-openai-gpt-6-astra.md) | GPT-6 Astra Release & Safety Overview | — | 1.1M | — | — | 0 | 1 | 2 | prop:6 · unrep:3 |
+| 379 | `openai/gpt-6-astra-pro` | T2 | `2026-09-04` | `omni_multimodal` / `—` | L0 `Proprietary` | `C` Shared · [digest](../sources/digests/system-card-openai-gpt-6-astra.md) | GPT-6 Astra Release & Safety Overview | — | 1.1M | — | — | 3 (3) | 1 | 3 | prop:6 · unrep:1 |
 | 380 | `google-deepmind/weathernext-3` | T2 | `2026-09-03` | `scientific_domain` / `—` | L0 `Proprietary` | `B` Dedicated · [digest](../sources/digests/paper-google-deepmind-weathernext-3.md) | WeatherNext 3: Increasing resolution an… | — | — | 2.1e+23 | — | 0 | 0 | 2 | prop:4 · unrep:2 |
 | 381 | `other-industry/openevidence-darwin` | T2 | `2026-09-03` | `llm_text` / `—` | L0 `Proprietary` | `B` Dedicated · [digest](../sources/digests/lab-blog-other-industry-openevidence-darwin.md) | Introducing the OpenEvidence Model Fami… | — | — | — | — | 0 | 0 | 2 | prop:7 · unrep:4 |
 | 382 | `ibm/granite-4.2-8b` | T2 | `2026-08-31` | `llm_reasoning` / `dense` | L2 `Apache-2.0` | `A` Open-Card · [open-card](../sources/open-cards/ibm-granite-4-2-8b.md) | Granite 4.2 8B — Hugging Face Open Mode… | 8B | 131k | — | — | 0 | 1 | 3 | unrep:6 |
@@ -619,7 +619,7 @@ Ordered by `tier ASC`, `eci_score DESC`, `release_date DESC`. Local `.md` artifa
 | 398 | `lg-ai-research/k-exaone-2.0` | T2 | `2026-07-31` | `llm_text` / `moe` | L2 `Apache-2.0` | `A` Open-Card · [open-card](../sources/open-cards/lg-ai-research-k-exaone-2-0.md) | K-EXAONE 2.0 — Hugging Face Open Model … | 750B/37B | 262k | 3.5e+24 | — | 0 | 0 | 2 | unrep:5 |
 | 399 | `other-industry/a.x-k2` | T2 | `2026-07-29` | `llm_text` / `moe` | L2 `Apache-2.0` | `A` Open-Card · [open-card](../sources/open-cards/other-industry-a-x-k2.md) | A.X K2 — Hugging Face Open Model Card (… | 688B/33B | 262k | 1.8e+24 | — | 0 | 0 | 3 | unrep:4 |
 | 400 | `openai/gpt-5.6-luna-pro` | T2 | `2026-07-09` | `omni_multimodal` / `—` | L0 `Proprietary` | `C` Shared · [digest](../sources/digests/lab-blog-openai-gpt-5-6-luna.md) | GPT-5.6 | — | 1.1M | — | — | 0 | 1 | 2 | prop:6 · unrep:3 |
-| 401 | `openai/gpt-5.6-sol-pro` | T2 | `2026-07-09` | `omni_multimodal` / `—` | L0 `Proprietary` | `C` Shared · [digest](../sources/digests/lab-blog-openai-gpt-5-6-luna.md) | GPT-5.6 | — | 1.1M | — | — | 0 | 1 | 2 | prop:6 · unrep:3 |
+| 401 | `openai/gpt-5.6-sol-pro` | T2 | `2026-07-09` | `omni_multimodal` / `—` | L0 `Proprietary` | `C` Shared · [digest](../sources/digests/lab-blog-openai-gpt-5-6-luna.md) | GPT-5.6 | — | 1.1M | — | — | 7 (7) | 1 | 3 | prop:6 · unrep:1 |
 | 402 | `openai/gpt-5.6-terra-pro` | T2 | `2026-07-09` | `omni_multimodal` / `—` | L0 `Proprietary` | `C` Shared · [digest](../sources/digests/lab-blog-openai-gpt-5-6-luna.md) | GPT-5.6 | — | 1.1M | — | — | 0 | 1 | 2 | prop:6 · unrep:3 |
 | 403 | `other-industry/aion-3.0` | T2 | `2026-07-07` | `llm_text` / `—` | L0 `Proprietary` | `C` Shared · [digest](../sources/digests/enriched-other-industry-aion-2-0.md) | Aion Labs Platform & Creative Writing M… | — | 131k | — | — | 0 | 1 | 1 | prop:6 · unrep:3 |
 | 404 | `other-industry/aion-3.0-mini` | T2 | `2026-07-07` | `llm_text` / `—` | L0 `Proprietary` | `C` Shared · [digest](../sources/digests/enriched-other-industry-aion-2-0.md) | Aion Labs Platform & Creative Writing M… | — | 131k | — | — | 0 | 1 | 1 | prop:6 · unrep:3 |

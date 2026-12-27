@@ -66,6 +66,8 @@ describe('ring1b-inventory — 5-domain Phase 3 epistemic coverage & zero-gap lo
       if (row.cells.sha256_integrity?.state === 'unreported') {
         expect(row.cells.sha256_integrity.reason).toBe('waf_blocked_403_no_bypass')
       }
+      expect(row.cells.sha256_integrity?.display.startsWith('phase2_model_card_sha:')).toBe(false)
+      expect(row.cells.sha256_integrity?.display.startsWith('unbacked:')).toBe(false)
     }
     expect(openCardCount).toBeGreaterThanOrEqual(13)
     expect(citedPaperCount).toBeGreaterThanOrEqual(35)

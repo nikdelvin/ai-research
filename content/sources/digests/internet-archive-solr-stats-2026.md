@@ -12,7 +12,7 @@
 | **Published** | `2026-12-25` |
 | **Captured** | `2026-12-25T22:03:07.004Z` |
 | **Canonical URL** | https://archive.org/about/ |
-| **License SPDX** | `CC0-1.0` |
+| **License SPDX** | `Public-Catalog-Metadata` |
 | **Storage Mode** | `structured_digest_only` |
 | **Content SHA-256** | `5be76927b47ee3ee4169782d6977a994b1f5477936721968da7ab94598b59ed4` |
 | **Capture Verification** | Verified against cached raw artifact or multi-endpoint ingestion hash. |

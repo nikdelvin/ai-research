@@ -12,7 +12,7 @@
 | **Published** | `2024-09-29` |
 | **Captured** | `2026-12-27T01:20:00Z` |
 | **Canonical URL** | https://www.gov.ca.gov/wp-content/uploads/2024/09/SB-1047-Veto-Message.pdf |
-| **License SPDX** | `CC0-1.0` |
+| **License SPDX** | `Public-Domain` |
 | **Storage Mode** | `structured_digest_only` |
 | **Content SHA-256** | `fe604e68446fc6db1ea1f4af6078d74d3feb184256147a4c83bcdbdfc77f83c2` |
 | **Capture Verification** | Verified against cached raw artifact SHA-256. |

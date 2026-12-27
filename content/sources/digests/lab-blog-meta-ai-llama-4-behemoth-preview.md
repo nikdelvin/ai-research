@@ -12,7 +12,7 @@
 | **Published** | `2025-04-05` |
 | **Canonical URL** | https://ai.meta.com/blog/llama-4-multimodal-intelligence/ |
 | **License / Terms** | `Proprietary` |
-| **Provenance SHA-256** | `be23abcc57dc757831b58220c45fece83357df7854fe6e6d823029425d82c210` |
+| **Provenance SHA-256** | `276431dd9a90eab934d81995d005995775ee2a4914396a4de2576c944fccceef` |
 
 ## Linked Canonical Models
 

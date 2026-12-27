@@ -12,7 +12,7 @@
 | **Published** | `2024-09-05` |
 | **Canonical URL** | https://storage.googleapis.com/deepmind-media/DeepMind.com/Blog/alphaproteo-generates-novel-proteins-for-biology-and-health-research/AlphaProteo2024.pdf |
 | **License / Terms** | `Proprietary` |
-| **Provenance SHA-256** | `d603ab4163856791f3bf8188072bcdbe1397894a0666c2b4a0a9a7ddefa4137c` |
+| **Provenance SHA-256** | `942e11bd931b9a79697a0688cc6a7ef2d7fa190c1eb374609183704061093cb0` |
 
 ## Linked Canonical Models
 

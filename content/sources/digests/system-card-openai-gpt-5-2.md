@@ -10,9 +10,9 @@
 | **Kind** | `system_card` |
 | **Authors / Organization** | OpenAI |
 | **Published** | `2025-12-11` |
-| **Canonical URL** | https://openai.com/index/update-to-gpt-5-system-card-gpt-5-2/ |
+| **Canonical URL** | https://cdn.openai.com/pdf/3a4153c8-c748-4b71-8e31-aecbde944f8d/oai_5_2_system-card.pdf |
 | **License / Terms** | `Proprietary` |
-| **Provenance SHA-256** | `f7116a4522afaad9933090600aac5435fd93f6c06a82845390977b036b60b49d` |
+| **Provenance SHA-256** | `37df7ab47f5c142891d25a1f351a7b3e9d1e38f5e13b8346ac15ed6470074db0` |
 
 ## Linked Canonical Models
 

@@ -29,6 +29,7 @@
 ## Empirical Evaluation Highlights
 
 - **GPT-6 Astra** (`openai/gpt-6-astra`): `bench/aime-2025`: **100.0** (2026-08-30) · `bench/arc-agi-1`: **100.0** (2026-09-03) · `bench/arc-agi-3`: **100.0** (2026-12-21) · `bench/proofbench`: **99.0** (2026-09-03) · `bench/frontiermath`: **97.6** (2026-08-30) · `bench/arc-agi-2`: **96.5** (2026-09-03) · `bench/gpqa-diamond`: **95.8** (2026-08-30) · `bench/dtbench`: **95.5** (2026-09-03)
+- **GPT-6 Astra Pro** (`openai/gpt-6-astra-pro`): `bench/weirdml`: **93.6** (2026-09-04) · `bench/simplebench`: **83.8** (2026-09-04) · `bench/chess-puzzles`: **74.8** (2026-10-15)
 
 ## Training Compute & Token Budgets
 

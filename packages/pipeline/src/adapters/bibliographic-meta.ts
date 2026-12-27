@@ -369,7 +369,7 @@ export const createBibliographicMetaAdapter = (options: BibliographicMetaAdapter
           captured_at: iaAllRes.fetchedAt,
           canonical_url: 'https://archive.org/about/',
           wayback_url: null,
-          license_spdx: 'CC0-1.0',
+          license_spdx: 'Public-Catalog-Metadata',
           storage_mode: 'metadata_only',
           content_sha256: sha256Hex(
             `ia-solr::all=${iaAllTexts}::eng=${iaEngTexts}::pre1930=${iaPre1930Texts}::books=${iaDigitizedBooks}::inlib=${iaInLibrary}::post2022=${iaPost2022Texts}`

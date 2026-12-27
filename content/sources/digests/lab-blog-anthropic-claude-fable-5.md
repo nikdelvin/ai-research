@@ -12,7 +12,7 @@
 | **Published** | `2026-06-09` |
 | **Canonical URL** | https://www.anthropic.com/news/claude-fable-5-mythos-5 |
 | **License / Terms** | `Proprietary` |
-| **Provenance SHA-256** | `dad0e02ee2acf1717d8889f74b995b5485df10a16749f0ca6fdbc87e019dea3b` |
+| **Provenance SHA-256** | `654b67e4f8c8c8baaa61b60893266a5c40bec7a430bfc0d8588e565aac49af5f` |
 
 ## Linked Canonical Models
 

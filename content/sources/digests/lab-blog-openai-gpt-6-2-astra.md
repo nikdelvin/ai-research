@@ -35,4 +35,5 @@
 ## Empirical Evaluation Highlights
 
 - **GPT-6.2 Astra** (`openai/gpt-6.2-astra`): `bench/aime-2025`: **100.0** (2026-10-27) · `bench/arc-agi-1`: **100.0** (2026-11-17) · `bench/arc-agi-3`: **100.0** (2026-12-21) · `bench/frontiermath`: **100.0** (2026-10-27) · `bench/arc-agi-2`: **97.3** (2026-11-17) · `bench/gpqa-diamond`: **96.8** (2026-10-27) · `bench/dtbench`: **96.0** (2026-11-17) · `bench/mystery-game-puzzles`: **94.5** (2026-10-27)
+- **GPT-6.2 Astra Pro** (`openai/gpt-6.2-astra-pro`): `bench/simplebench`: **75.0** (2026-11-17)
 - **GPT-6.2 Sol** (`openai/gpt-6.2-sol`): `bench/aime-2025`: **100.0** (2026-11-27) · `bench/arc-agi-1`: **99.0** (2026-11-17) · `bench/arc-agi-3`: **98.2** (2026-12-21) · `bench/gpqa-diamond`: **96.2** (2026-11-27) · `bench/dtbench`: **95.5** (2026-11-17) · `bench/frontiermath`: **95.1** (2026-11-27) · `bench/mystery-game-puzzles`: **92.3** (2026-11-27) · `bench/arc-agi-2`: **87.1** (2026-11-17)

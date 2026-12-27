@@ -16311,3 +16311,21 @@
   entity_type: model
   provider_id: arc-prize
   external_id: "Grok 4 Fast"
+
+# Phase 4 Red-Team R8 D2: Epoch Pro-Tier Model-Version Disambiguation Overrides
+- canonical_id: openai/gpt-5.6-sol-pro
+  entity_type: model
+  provider_id: epoch-benchmarks
+  external_id: gpt-5.6-sol_promax
+- canonical_id: openai/gpt-5.6-sol-pro
+  entity_type: model
+  provider_id: epoch-benchmarks
+  external_id: gpt-5.6-sol_proxhigh
+- canonical_id: openai/gpt-6-astra-pro
+  entity_type: model
+  provider_id: epoch-benchmarks
+  external_id: gpt-6-astra_promax
+- canonical_id: openai/gpt-6.2-astra-pro
+  entity_type: model
+  provider_id: epoch-benchmarks
+  external_id: gpt-6.2-astra_promax

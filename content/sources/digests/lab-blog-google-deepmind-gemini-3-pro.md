@@ -12,7 +12,7 @@
 | **Published** | `2025-11-18` |
 | **Canonical URL** | https://blog.google/products/gemini/gemini-3/ |
 | **License / Terms** | `Proprietary` |
-| **Provenance SHA-256** | `673cba2f1dab84fd8be8ac76a50ecedb11dc71ace26cef861fac5ab29925c411` |
+| **Provenance SHA-256** | `55b1dc235e83b2183840e96eb7cd59d4a130092e302b1f40764f3c45303862b0` |
 
 ## Linked Canonical Models
 

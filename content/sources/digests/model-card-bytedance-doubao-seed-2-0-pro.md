@@ -12,7 +12,7 @@
 | **Published** | `2026-02-14` |
 | **Canonical URL** | https://seed.bytedance.com/en/blog/seed2-0-%E6%AD%A3%E5%BC%8F%E5%8F%91%E5%B8%83 |
 | **License / Terms** | `Proprietary` |
-| **Provenance SHA-256** | `abbb7fdf5e55092b798e7441b012c1aa00bcff947281b516d2ad62a113dfdb59` |
+| **Provenance SHA-256** | `2c38e0b34946030f073bf12cee119a65efa55ba5a4bd7b7dfeffb323355cf422` |
 
 ## Linked Canonical Models
 

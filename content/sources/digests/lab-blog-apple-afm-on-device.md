@@ -12,7 +12,7 @@
 | **Published** | `2024-07-29` |
 | **Canonical URL** | https://machinelearning.apple.com/research/apple-intelligence-foundation-language-models |
 | **License / Terms** | `Proprietary` |
-| **Provenance SHA-256** | `f907ee2e69aed686fbe1f1f679f9ed90520d62ed47f6a9b29d838f29db1cb8d1` |
+| **Provenance SHA-256** | `50746505d18ab4180c1b9b36db15bc9140f108687868e43b82efe4881507d42f` |
 
 ## Linked Canonical Models
 

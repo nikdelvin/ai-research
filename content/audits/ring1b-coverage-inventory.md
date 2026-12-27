@@ -122,9 +122,9 @@
 | `src-hf-dataset-redpajama-v1` | A_verbatim_open_card | open_card_md | 87c54ca0c823 | `not_applicable` (n/a (non-paper)) | Apache-2.0 | 2023-04-17 |
 | `src-hf-dataset-tiiuae-falcon-refinedweb` | A_verbatim_open_card | open_card_md | 9fb48c193e13 | `not_applicable` (n/a (non-paper)) | ODC-BY-1.0 | 2023-06-01 |
 | `src-imperva-bad-bot-reports-2019-2026` | B_dedicated_primary_url | digest_md | 28b4785e76fd | `not_applicable` (n/a (non-paper)) | Report-Attribution | 2026-04-15 |
-| `src-internet-archive-solr-stats-2026` | B_dedicated_primary_url | digest_md | 5be76927b47e | `not_applicable` (n/a (non-paper)) | CC0-1.0 | 2026-12-25 |
-| `src-lab-blog-apple-afm-on-device` | B_dedicated_primary_url | digest_md | f907ee2e69ae | `not_applicable` (n/a (non-paper)) | Proprietary | 2024-07-29 |
-| `src-model-card-bytedance-doubao-seed-2-0-pro` | B_dedicated_primary_url | digest_md | abbb7fdf5e55 | `not_applicable` (n/a (non-paper)) | Proprietary | 2026-02-14 |
+| `src-internet-archive-solr-stats-2026` | B_dedicated_primary_url | digest_md | 5be76927b47e | `not_applicable` (n/a (non-paper)) | Public-Catalog-Metadata | 2026-12-25 |
+| `src-lab-blog-apple-afm-on-device` | B_dedicated_primary_url | digest_md | 50746505d18a | `not_applicable` (n/a (non-paper)) | Proprietary | 2024-07-29 |
+| `src-model-card-bytedance-doubao-seed-2-0-pro` | B_dedicated_primary_url | digest_md | 2c38e0b34946 | `not_applicable` (n/a (non-paper)) | Proprietary | 2026-02-14 |
 | `src-oclc-worldcat-stats-2026` | B_dedicated_primary_url | digest_md | e0dd3e4926c8 | `not_applicable` (n/a (non-paper)) | Proprietary | 2026-11-30 |
 | `src-openalex-field-supply-2026` | B_dedicated_primary_url | digest_md | 0b57b539e794 | `not_applicable` (n/a (non-paper)) | CC0-1.0 | 2026-12-25 |
 | `src-paper-gpt2-radford-2019` | B_dedicated_primary_url | digest_md | d9d852e28945 | `unreported` (unindexed non-DOI PDF) | Proprietary | 2019-02-14 |

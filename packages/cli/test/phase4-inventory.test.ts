@@ -76,6 +76,8 @@ describe('phase4-inventory — 11-domain Phase 4 epistemic coverage & zero-gap l
       expect(row.cells.provenance_grade?.state).toBe('populated')
       expect(row.cells.license_spdx?.state).toBe('populated')
       expect(row.cells.published_at?.state).toBe('populated')
+      expect(row.cells.sha256_integrity?.display.startsWith('phase2_model_card_sha:')).toBe(false)
+      expect(row.cells.sha256_integrity?.display.startsWith('unbacked:')).toBe(false)
     }
 
     // Renderers produce clean Markdown, CSV, and interactive HTML explorer
@@ -110,10 +112,7 @@ describe('phase4-inventory — 11-domain Phase 4 epistemic coverage & zero-gap l
     try {
       const baseline = buildPhase4CoverageInventory(REPO_ROOT, clonedDbPath)
       const shaRow = baseline.rows.find(
-        (r) =>
-          r.domain === 'sources' &&
-          r.cells.sha256_integrity?.state === 'populated' &&
-          !r.cells.sha256_integrity.display.startsWith('phase2_model_card_sha:')
+        (r) => r.domain === 'sources' && r.cells.sha256_integrity?.state === 'populated'
       )
       const urlRow = baseline.rows.find(
         (r) =>

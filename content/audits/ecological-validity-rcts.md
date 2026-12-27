@@ -1,7 +1,7 @@
 # Ecological Ground-Truth Registry & Scientific Discovery Novelty Audit (`P4.24`)
 
 > **Canonical Data**: `data/observations/real-world-rcts.jsonl` (`47` append-only records; `4` `METR` rows backfilled with complete metadata in W1 `d3d6569` + `38` `P4.24` studies + `5` `P4.26` `cybersecurity` studies) · SQLite View `#45` [`v_ecological_ground_truth`](../../packages/cli/src/db-builder.ts) · CLI Engine `bun run analyze:rcts [--json]` ([ecological-validity.ts](../../packages/cli/src/ecological-validity.ts)) · Validator **Pass `4ac`** ([validator.ts](../../packages/cli/src/validator.ts))
-> **Primary Provenance**: `45` unique canonical `PrimarySource` IDs (`45/45` SHA-256-verified from live-cached `.cache/raw/` responses, `0` null, `0` synthetic SHAs, `0` bypasses, `0` duplicate entries) · PRISMA Sweep `sweep-20261226t220200z-ecological-rcts` (`46 E1 + 1 E4`, `47/47` complete metadata)
+> **Primary Provenance**: `45` unique canonical `PrimarySource` IDs (`42/45` SHA-256-verified from live-cached `.cache/raw/` responses, `3` honest `null`-SHA on `nature.com` Fastly HTTP `503` [`AlphaFold 3`, `AlphaTensor`, `GNoME`], `0` synthetic SHAs, `0` bypasses, `0` duplicate entries) · PRISMA Sweep `sweep-20261226t220200z-ecological-rcts` (`46 E1 + 1 E4`, `47/47` complete metadata)
 > **Scope Boundaries**: Strictly isolates `v_ecological_ground_truth` from populated downstream tables: `claim_audits` (`39`, [`P4.25`](./frontier-lab-claim-audits.md)), `security_audits` (`181` across `8/8` domains, `P4.26–P4.31`), `forecasts` (`56`, [`P4.32`](./preregistered-forecasts-v1.md)), and physical robotics labor econometrics (`P5.06`).
 
 ---
@@ -42,7 +42,7 @@ Four mechanical invariants govern `real-world-rcts.jsonl` (enforced by Validator
 | `scientific_discovery` | `13` | `1` | `12` | `0 / 0` (`—`) | `0` | `+23.00%` | `[+23.0, +23.0]` | `57` |
 
 3. **5-Tier Novelty & Physical Verification Matrix**: Every `verified_scientific_discovery` row MUST assign non-null `novelty_tier !== 'not_applicable'` and `physical_or_clinical_verified !== 'not_applicable'`. Independently disputed physical or clinical claims are tagged `disputed_or_partial`.
-4. **Strict Primary-Source Grounding & Honest Null CIs**: `46` rows carry `E1_DISCLOSED_EXACT` and `1` row carries `E4_EMPIRICAL_FORENSIC` (`study-pearce-2022-copilot-cwe-audit`), backed by live-cached abstracts/HTML/OpenAlex CC0 records (`45/45` unique sources SHA-256 verified, `0` null; non-peer-reviewed preprints and working papers explicitly labeled in `caveats`). Unreported CIs and sample sizes remain `null`. Phase 4 Convergence Wave 1 (`d3d6569`) backfilled complete metadata onto the `4` legacy `METR` rows (`47/47 = 100%` metadata complete).
+4. **Strict Primary-Source Grounding & Honest Null CIs**: `46` rows carry `E1_DISCLOSED_EXACT` and `1` row carries `E4_EMPIRICAL_FORENSIC` (`study-pearce-2022-copilot-cwe-audit`), backed by live-cached abstracts/HTML/OpenAlex CC0 records (`42/45` unique sources SHA-256 verified, `3` honest `null`-SHA on `nature.com` HTTP `503` post-R8 `D1` synthetic-SHA removal; non-peer-reviewed preprints and working papers explicitly labeled in `caveats`). Unreported CIs and sample sizes remain `null`. Phase 4 Convergence Wave 1 (`d3d6569`) backfilled complete metadata onto the `4` legacy `METR` rows (`47/47 = 100%` metadata complete).
 
 ---
 

@@ -157,4 +157,104 @@ describe('epoch-benchmarks classification and end-to-end ingestion', () => {
       rmSync(tmp, { recursive: true, force: true })
     }
   })
+
+  test('Pass A and Pass B honor epoch-benchmarks model_version aliases for Pro-tier variants (R8 D2)', async () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-epoch-pro-'))
+    cpSync(join(REPO_ROOT, 'data'), join(tmp, 'data'), { recursive: true })
+    for (const rel of [
+      'data/observations/evals.jsonl',
+      'data/observations/composites.jsonl',
+      'data/observations/sources.jsonl',
+      'data/audits/prisma-logs.jsonl'
+    ]) {
+      writeFileSync(join(tmp, rel), '', 'utf-8')
+    }
+
+    const fixtureZip = createZipBuffer({
+      'benchmark_metadata.csv': [
+        'benchmark,in_eci,source_file,score_column,scale,random_baseline,score_ceiling,release_date',
+        'GPQA diamond,True,gpqa_diamond.csv,Best score (across scorers),1.0,0.25,1.0,2023-11-20',
+        'SimpleBench,True,simplebench_external.csv,Score,1.0,0.2,1.0,2024-11-01'
+      ].join('\n'),
+      'epoch_capabilities_index/eci_scores.csv':
+        'Model,Display name,eci,eci_ci_low,eci_ci_high,date,Organization,Country (of organization),Model accessibility,Accessibility group,model_versions\n',
+      'model_metadata.csv': [
+        'model_version,model_group,date,display_name,organization,country,accessibility,training_compute_flop',
+        'gpt-5.6-sol_promax,GPT-5.6 Sol,2026-07-09,GPT-5.6 Sol Pro,OpenAI,US,API access,',
+        'gpt-5.6-sol_proxhigh,GPT-5.6 Sol,2026-07-09,GPT-5.6 Sol Pro,OpenAI,US,API access,',
+        'gpt-6-astra_promax,GPT-6 Astra,2026-09-03,GPT-6 Astra Pro,OpenAI,US,API access,',
+        'gpt-6.2-astra_promax,GPT-6.2 Astra,2026-11-17,GPT-6.2 Astra Pro,OpenAI,US,API access,'
+      ].join('\n'),
+      'gpqa_diamond.csv': [
+        'Model version,mean_score,Best score (across scorers),Release date,Organization,stderr,Started at',
+        'gpt-5.6-sol_promax,0.92,0.92,2026-07-09,OpenAI,0.01,2026-07-15T10:00:00Z'
+      ].join('\n'),
+      'simplebench_external.csv': [
+        'Model version,Score,Release date,Organization,Source',
+        'gpt-5.6-sol_proxhigh,0.6604,2026-07-09,OpenAI,https://simple-bench.com/',
+        'gpt-6-astra_promax,0.838,2026-09-03,OpenAI,https://simple-bench.com/',
+        'gpt-6.2-astra_promax,0.7504,2026-11-17,OpenAI,https://simple-bench.com/'
+      ].join('\n'),
+      'epoch_capabilities_index/processed_data_for_eci.csv': [
+        'model_id,benchmark_id,performance,benchmark,benchmark_release_date,model,model_version,Model,date,source',
+        'm1,b1,0.6604,SimpleBench,2024-11-01,GPT-5.6 Sol,gpt-5.6-sol_proxhigh,GPT-5.6 Sol,2026-07-09,https://simple-bench.com/',
+        'm2,b1,0.838,SimpleBench,2024-11-01,GPT-6 Astra,gpt-6-astra_promax,GPT-6 Astra,2026-09-03,https://simple-bench.com/',
+        'm3,b1,0.7504,SimpleBench,2024-11-01,GPT-6.2 Astra,gpt-6.2-astra_promax,GPT-6.2 Astra,2026-11-17,https://simple-bench.com/'
+      ].join('\n')
+    })
+
+    const srv = Bun.serve({
+      port: 0,
+      fetch() {
+        return new Response(fixtureZip, { headers: { 'content-type': 'application/zip' } })
+      }
+    })
+
+    try {
+      const adapter = createEpochBenchmarksAdapter({ zipUrl: `http://127.0.0.1:${srv.port}/benchmark_data.zip` })
+      const run = await runAdapter(adapter, {
+        rootDir: tmp,
+        runId: '20261227T122000Z_epoch-pro-fixture',
+        nowFn: () => new Date('2026-12-27T12:20:00Z')
+      })
+      expect(run.status).toBe('completed')
+      if (run.status !== 'completed') return
+
+      const merged = mergeStagedRun(tmp, run.runId, { apply: true })
+      expect(merged.ok).toBe(true)
+
+      const rows = readFileSync(join(tmp, 'data/observations/evals.jsonl'), 'utf-8')
+        .split('\n')
+        .filter((l) => l.trim().length > 0)
+        .map((l) => JSON.parse(l) as { obs_id: string; model_id: string })
+      const byObs = new Map(rows.map((r) => [r.obs_id, r.model_id]))
+      expect(byObs.get('obs-epoch-gpqa-diamond-diamond-gpt-5-6-sol-promax')).toBe('openai/gpt-5.6-sol-pro')
+      expect(byObs.get('obs-epoch-simplebench-v1-gpt-5-6-sol-proxhigh')).toBe('openai/gpt-5.6-sol-pro')
+      expect(byObs.get('obs-epoch-simplebench-v1-gpt-6-astra-promax')).toBe('openai/gpt-6-astra-pro')
+      expect(byObs.get('obs-epoch-simplebench-v1-gpt-6-2-astra-promax')).toBe('openai/gpt-6.2-astra-pro')
+    } finally {
+      srv.stop(true)
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  })
+
+  test('live offline epoch-benchmarks replay yields 0 diffs and 0 conflicts (R8 D2)', async () => {
+    const adapter = createEpochBenchmarksAdapter()
+    const run = await runAdapter(adapter, {
+      rootDir: REPO_ROOT,
+      mode: 'offline',
+      dryRun: true,
+      runId: '20261227T122100Z_epoch-bench-r8-replay'
+    })
+    expect(run.status).toBe('completed')
+    if (run.status !== 'completed') return
+    expect(run.staged.manifest.status).toBe('ready')
+    expect(run.staged.manifest.stagedFiles?.length ?? 0).toBe(0)
+    for (const tbl of run.staged.manifest.tables) {
+      expect(tbl.added).toBe(0)
+      expect(tbl.updated).toBe(0)
+      expect(tbl.conflicts).toBe(0)
+      expect(tbl.schemaErrors).toBe(0)
+    }
+  }, 30_000)
 })
