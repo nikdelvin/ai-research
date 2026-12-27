@@ -651,7 +651,7 @@
   endpoint_or_url: "https://ilostat.ilo.org/data/"
   canonical_targets: ["macro_labor_series", "occupation_exposure"]
   refresh_cadence: quarterly
-  caveats: "Harmonized international unemployment rates and ISCO-08 occupational employment counts across US, China, EU, Japan, and Korea."
+  caveats: "Harmonized international unemployment, slack, EPOP, employment, and earnings across CN/DE/JP/KR/US via rplumber.ilo.org CSV. Live 2026-12-27 quirks: EAR_4MTH_SEX_ECO_CUR_NB_A and EAR_4HRL_SEX_ECO_CUR_NB_A deprecated (HTTP 400 -> use EAR_EMTA_SEX_ECO_CUR_NB_A); LUU_2LU4_SEX_RT_A empty (use LUU_2LU2_SEX_RT_A + national LUU_XLU3/XLU4); EMP_2WAP_SEX_AGE_RT_A gives CN 15+/25+ (never mislabel 25+ as 25-54); modelled series (ILO_MODEL_*) carry post-2026 projections filtered to <=2026 and strictly tagged estimate + E5_STRUCTURAL_ESTIMATE."
 
 - id: eurostat-labor
   name: "Eurostat Labour Force Survey & Manufacturing Employment API"
@@ -663,7 +663,7 @@
   endpoint_or_url: "https://ec.europa.eu/eurostat/data/database"
   canonical_targets: ["macro_labor_series"]
   refresh_cadence: monthly
-  caveats: "Harmonized EU-27 and Germany unemployment, manufacturing headcount, and wage dynamics."
+  caveats: "Harmonized EU-27 (EU27_2020 normalized to EU) and Germany (DE) via REST API v1.0 JSON-stat 2.0: une_rt_m (total & youth), lfsi_sla_q (wstatus=SLACK EU U-6 analog), lfsi_emp_q (Y25-54 EPOP), lfsq_egan2 (NACE C, H), lfsq_egan22d (H52 warehousing), lc_lci_lev (lcstruct=D1_D4_MD5, EUR + DEXUSEU USD/hr comparator)."
 
 - id: humanoid-shipment-trackers
   name: "Independent Humanoid Shipment Audits (IFR / Omdia / Counterpoint)"
@@ -700,3 +700,15 @@
   canonical_targets: ["claim_audits", "supply_chokepoints", "robot_platforms", "sources"]
   refresh_cadence: quarterly
   caveats: "Uses polite SEC EDGAR User-Agent (ai-research/0.5). Routes around lynasrareearths.com (HTTP 403 WAF; never bypassed), iea.org 2025 critical minerals (HTTP 500 -> 2026 HTTP 200), unitree.com/g1 (timeout -> canonical Counterpoint/Omdia/HF/GitHub sources), and retired 404 slugs (nabtesco.com/en/ir/, maxongroup.com, ubtrobot.com/en/news, legacy Agility GXO / BD Hyundai slugs). All entries use metadata_only with real cached SHA-256 hashes."
+
+- id: labor-unemployment-comparative
+  name: "Comparative 4-Region Labor, Wages & Historical IFR Density (FRED / BLS v1 / OECD SDMX / World Bank / IFR)"
+  tier: A4
+  ring: "2B"
+  auth_mode: none
+  format: "CSV / JSON / SDMX CSV / HTML"
+  license_spdx: "Mixed-Open-Public-Domain"
+  endpoint_or_url: "https://fred.stlouisfed.org/graph/fredgraph.csv"
+  canonical_targets: ["macro_labor_series", "robotics_deployments", "sources"]
+  refresh_cadence: quarterly
+  caveats: "Ring 2B comparative provider isolated from Phase 4 fred-bls via PHASE4_MACRO_LABOR_PROVIDERS in phase4-cards.ts. Batches FRED CSVs (incl. Fed H.10 FX DEX* in-memory for USD conversion), BLS Public Data API v1 POST (CES4349300003/CES4300000001/CES4300000003/CES3133600101), OECD SDMX CSV (DF_IALFS_UNE_M, DF_IALFS_EMP_WAP_Q, 7-dim DSD_EARNINGS@AV_AN_WAGE), World Bank API v2 (national .NE.ZS vs WB_ILO_ modelled .ZS), and 5 historical IFR density press releases (title-verified against soft-200 Jane Heffner redirects). China NBS direct portals (data.stats.gov.cn HTTP 403, www.stats.gov.cn/english/ TLS verification failure) are never bypassed."

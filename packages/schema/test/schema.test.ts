@@ -2492,6 +2492,32 @@ describe('@ai-research/schema governance and policy invariants', () => {
     })
     expect(badGranularity.success).toBe(false)
     expect(badMetric.success).toBe(false)
+
+    // P5.04 additive wage metrics
+    const wageMetrics = [
+      { metric: 'manufacturing_wage', unit: 'usd_per_hour', value: 34.5 },
+      { metric: 'warehousing_wage', unit: 'usd_per_hour', value: 27.1 },
+      { metric: 'economy_average_wage', unit: 'usd_annual_ppp', value: 65000 }
+    ] as const
+    for (const item of wageMetrics) {
+      const ok = MacroEconomicSeriesSchema.safeParse({
+        obs_id: `test-p504-${item.metric}`,
+        series_id: `TEST_${item.metric}`,
+        provider_id: 'labor-unemployment-comparative',
+        country_iso2: 'US',
+        region_or_segment: 'us_aggregate',
+        metric_name: item.metric,
+        period: '2025',
+        period_granularity: 'annual',
+        observation_kind: 'actual_final',
+        value: item.value,
+        unit: item.unit,
+        evidence_tier: 'E1_DISCLOSED_EXACT',
+        source_id: 'src-test'
+      })
+      expect(ok.success).toBe(true)
+    }
+    expect(DATASET_MANIFEST.length).toBe(55)
     const socSpec = DATASET_MANIFEST.find((m) => m.table === 'sociology_indicators')
     expect(socSpec?.searchFields?.title).toBe('record_id')
     expect(socSpec?.searchFields?.body).toEqual(['country_iso2', 'period', 'segment', 'metric_name', 'unit'])

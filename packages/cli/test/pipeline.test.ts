@@ -137,7 +137,13 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(existsSync(dbResult.dbPath)).toBe(true)
       expect(existsSync(dbResult.croissantPath)).toBe(true)
       expect(dbResult.ftsIndexedRows).toBeGreaterThanOrEqual(200)
-      expect(dbResult.viewsWritten.length).toBe(52)
+      expect(dbResult.viewsWritten.length).toBe(53)
+      expect(existsSync(join(tmpDist, 'views', 'v_comparative_labor_and_robot_density.json'))).toBe(true)
+      const compLaborRows = JSON.parse(
+        readFileSync(join(tmpDist, 'views', 'v_comparative_labor_and_robot_density.json'), 'utf-8')
+      ) as { country_iso2: string; period: string; prime_age_epop_25_54_pct: number | null }[]
+      expect(compLaborRows.length).toBeGreaterThanOrEqual(60)
+      expect(compLaborRows.filter((r) => r.country_iso2 === 'CN' && r.prime_age_epop_25_54_pct !== null).length).toBe(0)
       expect(existsSync(join(tmpDist, 'views', 'v_robotics_oem_scaling_audit.json'))).toBe(true)
       const oemAuditRows = JSON.parse(
         readFileSync(join(tmpDist, 'views', 'v_robotics_oem_scaling_audit.json'), 'utf-8')
@@ -4264,6 +4270,123 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(
         rep.errors.some(
           (e) => e.location.includes('soc-p4k-dup-b') && e.message.includes('duplicate sociology_indicators tuple')
+        )
+      ).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  })
+
+  test('Pass 4aa P5.04 enforces comparative wage units, robot density bounds, ILO/WB modelled epistemic isolation, post-2026 estimate cap, and Ring 2B required metadata', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-pass4aa-p504-'))
+    try {
+      copyRepoToTmp(tmp)
+      appendFileSync(
+        join(tmp, 'data', 'macro', 'macro-labor-series.jsonl'),
+        `${[
+          JSON.stringify({
+            obs_id: 'macro-p504-bad-wage-unit',
+            series_id: 'TEST_MFG_WAGE',
+            provider_id: 'labor-unemployment-comparative',
+            country_iso2: 'US',
+            region_or_segment: 'naics_31_33_manufacturing',
+            metric_name: 'manufacturing_wage',
+            period: '2025',
+            period_granularity: 'annual',
+            observation_kind: 'actual_final',
+            value: 34.5,
+            unit: 'percent',
+            evidence_tier: 'E1_DISCLOSED_EXACT',
+            source_id: 'src-fred-baa10y-2026'
+          }),
+          JSON.stringify({
+            obs_id: 'macro-p504-bad-ilo-actual',
+            series_id: 'ILO_MODEL_UNE_2EAP_YGE15',
+            provider_id: 'ilostat',
+            country_iso2: 'CN',
+            region_or_segment: 'ilo_modelled_total_15plus',
+            metric_name: 'unemployment_rate_u3_pct',
+            period: '2025',
+            period_granularity: 'annual',
+            observation_kind: 'actual_final',
+            value: 4.8,
+            unit: 'percent',
+            evidence_tier: 'E1_DISCLOSED_EXACT',
+            source_id: 'src-fred-baa10y-2026'
+          }),
+          JSON.stringify({
+            obs_id: 'macro-p504-bad-future-est',
+            series_id: 'ILO_MODEL_UNE_2EAP_Y15_24',
+            provider_id: 'ilostat',
+            country_iso2: 'CN',
+            region_or_segment: 'ilo_modelled_youth_15_24',
+            metric_name: 'unemployment_rate_u3_pct',
+            period: '2028',
+            period_granularity: 'annual',
+            observation_kind: 'estimate',
+            value: 14.5,
+            unit: 'percent',
+            evidence_tier: 'E5_STRUCTURAL_ESTIMATE',
+            source_id: 'src-fred-baa10y-2026'
+          }),
+          JSON.stringify({
+            obs_id: 'macro-p504-bad-euro-meta',
+            series_id: 'EUROSTAT_UNE_RT_M_TOTAL',
+            provider_id: 'eurostat-labor',
+            country_iso2: 'EU',
+            region_or_segment: 'eurostat_total_u3',
+            metric_name: 'unemployment_rate_u3_pct',
+            period: '2025-01',
+            period_granularity: 'monthly',
+            observation_kind: null,
+            value: 5.9,
+            unit: 'percent',
+            evidence_tier: null,
+            source_id: 'src-fred-baa10y-2026'
+          })
+        ].join('\n')}\n`
+      )
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.location.includes('macro-p504-bad-wage-unit') &&
+            e.message.includes('manufacturing_wage') &&
+            e.message.includes('usd_per_hour')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.location.includes('macro-p504-bad-ilo-actual') &&
+            e.message.includes('requires observation_kind in {estimate, projection_base}')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.location.includes('macro-p504-bad-ilo-actual') &&
+            e.message.includes('requires evidence_tier="E5_STRUCTURAL_ESTIMATE"')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) => e.location.includes('macro-p504-bad-future-est') && e.message.includes('exceeds 2026 temporal ceiling')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.location.includes('macro-p504-bad-euro-meta') &&
+            e.message.includes('provider "eurostat-labor" requires non-null observation_kind')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.location.includes('macro-p504-bad-euro-meta') &&
+            e.message.includes('provider "eurostat-labor" requires non-null evidence_tier')
         )
       ).toBe(true)
     } finally {

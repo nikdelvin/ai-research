@@ -3267,6 +3267,248 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
       LEFT JOIN vla_agg va ON va.platform_id = rp.id
       ORDER BY rp.form_factor ASC, rp.claimed_annual_production_units DESC, rp.id ASC
     `
+  },
+  {
+    name: 'v_comparative_labor_and_robot_density',
+    sql: `
+      CREATE VIEW v_comparative_labor_and_robot_density AS
+      WITH countries(country_iso2) AS (
+        VALUES ('US'), ('CN'), ('EU'), ('DE'), ('JP'), ('KR')
+      ),
+      years(period) AS (
+        VALUES ('2015'), ('2016'), ('2017'), ('2018'), ('2019'), ('2020'),
+               ('2021'), ('2022'), ('2023'), ('2024'), ('2025'), ('2026')
+      ),
+      spine AS (
+        SELECT c.country_iso2, y.period
+        FROM countries c
+        CROSS JOIN years y
+      ),
+      labor_annual AS (
+        SELECT
+          country_iso2,
+          series_id,
+          metric_name,
+          SUBSTR(period, 1, 4) AS yr,
+          COALESCE(
+            AVG(CASE WHEN period_granularity = 'annual' THEN value END),
+            AVG(value)
+          ) AS val
+        FROM macro_labor_series
+        WHERE country_iso2 IN ('US', 'CN', 'EU', 'DE', 'JP', 'KR')
+          AND SUBSTR(period, 1, 4) BETWEEN '2015' AND '2026'
+        GROUP BY country_iso2, series_id, metric_name, SUBSTR(period, 1, 4)
+      ),
+      rob_agg AS (
+        SELECT
+          country_iso2,
+          period,
+          COALESCE(
+            MAX(CASE WHEN observation_kind = 'actual_final' THEN robot_density_per_10k_workers END),
+            MAX(CASE WHEN observation_kind = 'actual_preliminary' THEN robot_density_per_10k_workers END)
+          ) AS ifr_robot_density_per_10k,
+          CASE
+            WHEN MAX(CASE WHEN observation_kind = 'actual_final' AND robot_density_per_10k_workers IS NOT NULL THEN 1 ELSE 0 END) = 1
+              THEN 'actual_final'
+            WHEN MAX(CASE WHEN observation_kind = 'actual_preliminary' AND robot_density_per_10k_workers IS NOT NULL THEN 1 ELSE 0 END) = 1
+              THEN 'actual_preliminary'
+            ELSE NULL
+          END AS ifr_observation_kind,
+          MAX(CASE WHEN robot_density_per_10k_workers IS NOT NULL THEN methodology_break_flag ELSE 0 END) AS ifr_methodology_break_flag,
+          COALESCE(
+            MAX(CASE WHEN observation_kind = 'actual_final' THEN annual_installations_units END),
+            MAX(CASE WHEN observation_kind = 'actual_preliminary' THEN annual_installations_units END)
+          ) AS ifr_annual_installations_units
+        FROM robotics_deployments
+        WHERE sector = 'all_industries'
+          AND robot_category = 'industrial_all'
+          AND country_iso2 IN ('US', 'CN', 'EU', 'DE', 'JP', 'KR')
+        GROUP BY country_iso2, period
+      )
+      SELECT
+        sp.country_iso2,
+        sp.period,
+        ROUND(
+          CASE sp.country_iso2
+            WHEN 'US' THEN (SELECT val FROM labor_annual WHERE country_iso2 = 'US' AND series_id = 'UNRATE' AND yr = sp.period)
+            WHEN 'EU' THEN (SELECT val FROM labor_annual WHERE country_iso2 = 'EU' AND series_id = 'EUROSTAT_UNE_RT_M_TOTAL' AND yr = sp.period)
+            WHEN 'DE' THEN COALESCE(
+              (SELECT val FROM labor_annual WHERE country_iso2 = 'DE' AND series_id = 'EUROSTAT_UNE_RT_M_TOTAL' AND yr = sp.period),
+              (SELECT val FROM labor_annual WHERE country_iso2 = 'DE' AND series_id = 'LRHUTTTTDEM156S' AND yr = sp.period)
+            )
+            WHEN 'JP' THEN (SELECT val FROM labor_annual WHERE country_iso2 = 'JP' AND series_id = 'LRHUTTTTJPM156S' AND yr = sp.period)
+            WHEN 'KR' THEN (SELECT val FROM labor_annual WHERE country_iso2 = 'KR' AND series_id = 'LRHUTTTTKRM156S' AND yr = sp.period)
+            WHEN 'CN' THEN COALESCE(
+              (SELECT val FROM labor_annual WHERE country_iso2 = 'CN' AND series_id = 'ILO_NAT_UNE_DEAP_YGE15' AND yr = sp.period),
+              (SELECT val FROM labor_annual WHERE country_iso2 = 'CN' AND series_id = 'WB_NAT_SL_UEM_TOTL_NE' AND yr = sp.period)
+            )
+          END,
+          2
+        ) AS u3_national_pct,
+        ROUND(
+          (SELECT val FROM labor_annual WHERE country_iso2 = sp.country_iso2 AND series_id = 'ILO_MODEL_UNE_2EAP_YGE15' AND yr = sp.period),
+          2
+        ) AS u3_ilo_modelled_pct,
+        ROUND(
+          CASE sp.country_iso2
+            WHEN 'US' THEN COALESCE(
+              (SELECT val FROM labor_annual WHERE country_iso2 = 'US' AND series_id = 'OECD_IALFS_UNE_M_Y15T24' AND yr = sp.period),
+              (SELECT val FROM labor_annual WHERE country_iso2 = 'US' AND series_id = 'ILO_NAT_UNE_DEAP_Y15_24' AND yr = sp.period)
+            )
+            WHEN 'EU' THEN (SELECT val FROM labor_annual WHERE country_iso2 = 'EU' AND series_id = 'EUROSTAT_UNE_RT_M_LT25' AND yr = sp.period)
+            WHEN 'DE' THEN (SELECT val FROM labor_annual WHERE country_iso2 = 'DE' AND series_id = 'EUROSTAT_UNE_RT_M_LT25' AND yr = sp.period)
+            WHEN 'JP' THEN COALESCE(
+              (SELECT val FROM labor_annual WHERE country_iso2 = 'JP' AND series_id = 'OECD_IALFS_UNE_M_Y15T24' AND yr = sp.period),
+              (SELECT val FROM labor_annual WHERE country_iso2 = 'JP' AND series_id = 'ILO_NAT_UNE_DEAP_Y15_24' AND yr = sp.period)
+            )
+            WHEN 'KR' THEN COALESCE(
+              (SELECT val FROM labor_annual WHERE country_iso2 = 'KR' AND series_id = 'OECD_IALFS_UNE_M_Y15T24' AND yr = sp.period),
+              (SELECT val FROM labor_annual WHERE country_iso2 = 'KR' AND series_id = 'ILO_NAT_UNE_DEAP_Y15_24' AND yr = sp.period)
+            )
+            WHEN 'CN' THEN COALESCE(
+              (SELECT val FROM labor_annual WHERE country_iso2 = 'CN' AND series_id = 'ILO_NAT_UNE_DEAP_Y15_24' AND yr = sp.period),
+              (SELECT val FROM labor_annual WHERE country_iso2 = 'CN' AND series_id = 'WB_NAT_SL_UEM_1524_NE' AND yr = sp.period)
+            )
+          END,
+          2
+        ) AS youth_unemp_national_pct,
+        ROUND(
+          COALESCE(
+            (SELECT val FROM labor_annual WHERE country_iso2 = sp.country_iso2 AND series_id = 'ILO_MODEL_UNE_2EAP_Y15_24' AND yr = sp.period),
+            (SELECT val FROM labor_annual WHERE country_iso2 = sp.country_iso2 AND series_id = 'WB_ILO_SL_UEM_1524' AND yr = sp.period)
+          ),
+          2
+        ) AS youth_unemp_ilo_modelled_pct,
+        ROUND(
+          CASE sp.country_iso2
+            WHEN 'US' THEN (SELECT val FROM labor_annual WHERE country_iso2 = 'US' AND series_id = 'U6RATE' AND yr = sp.period)
+            WHEN 'EU' THEN (SELECT val FROM labor_annual WHERE country_iso2 = 'EU' AND series_id = 'EUROSTAT_LFSI_SLA_Q_SLACK' AND yr = sp.period)
+            WHEN 'DE' THEN COALESCE(
+              (SELECT val FROM labor_annual WHERE country_iso2 = 'DE' AND series_id = 'EUROSTAT_LFSI_SLA_Q_SLACK' AND yr = sp.period),
+              (SELECT val FROM labor_annual WHERE country_iso2 = 'DE' AND series_id = 'ILO_NAT_LUU_XLU4_YGE15' AND yr = sp.period)
+            )
+            WHEN 'KR' THEN (SELECT val FROM labor_annual WHERE country_iso2 = 'KR' AND series_id = 'ILO_NAT_LUU_XLU3_YGE15' AND yr = sp.period)
+            ELSE NULL
+          END,
+          2
+        ) AS broad_slack_u6_or_lu4_pct,
+        CASE sp.country_iso2
+          WHEN 'US' THEN 'BLS U-6 (% labor force + marginal)'
+          WHEN 'EU' THEN 'Eurostat SLACK (% extended labor force 15-74; not BLS U-6)'
+          WHEN 'DE' THEN 'Eurostat SLACK (% extended labor force 15-74; not BLS U-6)'
+          WHEN 'KR' THEN 'ILOSTAT national LU3 (unemp + potential LF; narrower than U-6/LU4)'
+          WHEN 'JP' THEN 'No national U-6/LU4 reported (see lu2_ilo_modelled_pct)'
+          WHEN 'CN' THEN 'No national U-6/LU4 reported (see lu2_ilo_modelled_pct)'
+        END AS broad_slack_metric_note,
+        ROUND(
+          (SELECT val FROM labor_annual WHERE country_iso2 = sp.country_iso2 AND series_id = 'ILO_MODEL_LUU_2LU2' AND yr = sp.period),
+          2
+        ) AS lu2_ilo_modelled_pct,
+        ROUND(
+          CASE sp.country_iso2
+            WHEN 'US' THEN (SELECT val FROM labor_annual WHERE country_iso2 = 'US' AND series_id = 'LNS12300060' AND yr = sp.period)
+            WHEN 'EU' THEN (SELECT val FROM labor_annual WHERE country_iso2 = 'EU' AND series_id = 'EUROSTAT_LFSI_EMP_Q_25_54' AND yr = sp.period)
+            WHEN 'DE' THEN COALESCE(
+              (SELECT val FROM labor_annual WHERE country_iso2 = 'DE' AND series_id = 'EUROSTAT_LFSI_EMP_Q_25_54' AND yr = sp.period),
+              (SELECT val FROM labor_annual WHERE country_iso2 = 'DE' AND series_id = 'ILO_NAT_EMP_DWAP_25_54' AND yr = sp.period)
+            )
+            WHEN 'JP' THEN (SELECT val FROM labor_annual WHERE country_iso2 = 'JP' AND series_id = 'LREM25TTJPM156S' AND yr = sp.period)
+            WHEN 'KR' THEN (SELECT val FROM labor_annual WHERE country_iso2 = 'KR' AND series_id = 'LREM25TTKRM156S' AND yr = sp.period)
+            WHEN 'CN' THEN NULL
+          END,
+          2
+        ) AS prime_age_epop_25_54_pct,
+        ROUND(
+          CASE WHEN sp.country_iso2 = 'CN'
+            THEN (SELECT val FROM labor_annual WHERE country_iso2 = 'CN' AND series_id = 'ILO_MODEL_EMP_2WAP_YGE25' AND yr = sp.period)
+            ELSE NULL
+          END,
+          2
+        ) AS cn_epop_25plus_ilo_modelled_pct,
+        ROUND(
+          CASE sp.country_iso2
+            WHEN 'US' THEN (SELECT val FROM labor_annual WHERE country_iso2 = 'US' AND series_id = 'MANEMP' AND yr = sp.period)
+            WHEN 'EU' THEN (SELECT val FROM labor_annual WHERE country_iso2 = 'EU' AND series_id = 'EUROSTAT_LFSQ_EGAN2_C' AND yr = sp.period)
+            WHEN 'DE' THEN (SELECT val FROM labor_annual WHERE country_iso2 = 'DE' AND series_id = 'EUROSTAT_LFSQ_EGAN2_C' AND yr = sp.period)
+            WHEN 'JP' THEN COALESCE(
+              (SELECT val FROM labor_annual WHERE country_iso2 = 'JP' AND series_id = 'ILO_NAT_EMP_TEMP_ISIC4_C' AND yr = sp.period),
+              (SELECT val FROM labor_annual WHERE country_iso2 = 'JP' AND series_id = 'ILO_MODEL_EMP_2EMP_ISIC4_C' AND yr = sp.period)
+            )
+            WHEN 'KR' THEN COALESCE(
+              (SELECT val FROM labor_annual WHERE country_iso2 = 'KR' AND series_id = 'ILO_NAT_EMP_TEMP_ISIC4_C' AND yr = sp.period),
+              (SELECT val FROM labor_annual WHERE country_iso2 = 'KR' AND series_id = 'ILO_MODEL_EMP_2EMP_ISIC4_C' AND yr = sp.period)
+            )
+            WHEN 'CN' THEN (SELECT val FROM labor_annual WHERE country_iso2 = 'CN' AND series_id = 'ILO_MODEL_EMP_2EMP_ISIC4_C' AND yr = sp.period)
+          END,
+          1
+        ) AS manufacturing_emp_k,
+        CASE
+          WHEN sp.country_iso2 = 'CN' THEN 1
+          WHEN sp.country_iso2 IN ('JP', 'KR')
+            AND (SELECT val FROM labor_annual WHERE country_iso2 = sp.country_iso2 AND series_id = 'ILO_NAT_EMP_TEMP_ISIC4_C' AND yr = sp.period) IS NULL
+            AND (SELECT val FROM labor_annual WHERE country_iso2 = sp.country_iso2 AND series_id = 'ILO_MODEL_EMP_2EMP_ISIC4_C' AND yr = sp.period) IS NOT NULL
+            THEN 1
+          ELSE 0
+        END AS manufacturing_emp_is_modelled,
+        ROUND(
+          CASE sp.country_iso2
+            WHEN 'US' THEN (SELECT val FROM labor_annual WHERE country_iso2 = 'US' AND series_id = 'CES4349300001' AND yr = sp.period)
+            WHEN 'EU' THEN COALESCE(
+              (SELECT val FROM labor_annual WHERE country_iso2 = 'EU' AND series_id = 'EUROSTAT_LFSQ_EGAN22D_H52' AND yr = sp.period),
+              (SELECT val FROM labor_annual WHERE country_iso2 = 'EU' AND series_id = 'EUROSTAT_LFSQ_EGAN2_H' AND yr = sp.period)
+            )
+            WHEN 'DE' THEN COALESCE(
+              (SELECT val FROM labor_annual WHERE country_iso2 = 'DE' AND series_id = 'EUROSTAT_LFSQ_EGAN22D_H52' AND yr = sp.period),
+              (SELECT val FROM labor_annual WHERE country_iso2 = 'DE' AND series_id = 'EUROSTAT_LFSQ_EGAN2_H' AND yr = sp.period)
+            )
+            WHEN 'JP' THEN COALESCE(
+              (SELECT val FROM labor_annual WHERE country_iso2 = 'JP' AND series_id = 'ILO_NAT_EMP_TEMP_ISIC4_H' AND yr = sp.period),
+              (SELECT val FROM labor_annual WHERE country_iso2 = 'JP' AND series_id = 'ILO_MODEL_EMP_2EMP_ISIC4_H' AND yr = sp.period)
+            )
+            WHEN 'KR' THEN COALESCE(
+              (SELECT val FROM labor_annual WHERE country_iso2 = 'KR' AND series_id = 'ILO_NAT_EMP_TEMP_ISIC4_H' AND yr = sp.period),
+              (SELECT val FROM labor_annual WHERE country_iso2 = 'KR' AND series_id = 'ILO_MODEL_EMP_2EMP_ISIC4_H' AND yr = sp.period)
+            )
+            WHEN 'CN' THEN (SELECT val FROM labor_annual WHERE country_iso2 = 'CN' AND series_id = 'ILO_MODEL_EMP_2EMP_ISIC4_H' AND yr = sp.period)
+          END,
+          1
+        ) AS warehousing_or_transport_emp_k,
+        ROUND(
+          CASE sp.country_iso2
+            WHEN 'US' THEN (SELECT val FROM labor_annual WHERE country_iso2 = 'US' AND series_id = 'CES3000000003' AND yr = sp.period)
+            WHEN 'EU' THEN (SELECT val FROM labor_annual WHERE country_iso2 = 'EU' AND series_id = 'EUROSTAT_LC_LCI_LEV_C_USD' AND yr = sp.period)
+            WHEN 'DE' THEN (SELECT val FROM labor_annual WHERE country_iso2 = 'DE' AND series_id = 'EUROSTAT_LC_LCI_LEV_C_USD' AND yr = sp.period)
+            ELSE (SELECT val FROM labor_annual WHERE country_iso2 = sp.country_iso2 AND series_id = 'ILO_NAT_EAR_EMTA_C_USD' AND yr = sp.period)
+          END,
+          2
+        ) AS mfg_wage_usd_hr_or_mo,
+        CASE sp.country_iso2
+          WHEN 'US' THEN 'usd_per_hour'
+          WHEN 'EU' THEN 'usd_per_hour_total_labor_cost'
+          WHEN 'DE' THEN 'usd_per_hour_total_labor_cost'
+          ELSE 'usd_per_month'
+        END AS mfg_wage_unit,
+        ROUND(
+          CASE sp.country_iso2
+            WHEN 'US' THEN (SELECT val FROM labor_annual WHERE country_iso2 = 'US' AND series_id = 'CES4349300003' AND yr = sp.period)
+            WHEN 'EU' THEN (SELECT val FROM labor_annual WHERE country_iso2 = 'EU' AND series_id = 'EUROSTAT_LC_LCI_LEV_H_USD' AND yr = sp.period)
+            WHEN 'DE' THEN (SELECT val FROM labor_annual WHERE country_iso2 = 'DE' AND series_id = 'EUROSTAT_LC_LCI_LEV_H_USD' AND yr = sp.period)
+            ELSE NULL
+          END,
+          2
+        ) AS warehousing_wage_usd_hr,
+        ROUND(
+          (SELECT val FROM labor_annual WHERE country_iso2 = sp.country_iso2 AND series_id = 'OECD_AV_AN_WAGE_USD_PPP' AND yr = sp.period),
+          0
+        ) AS avg_annual_wage_usd_ppp,
+        ra.ifr_robot_density_per_10k,
+        ra.ifr_observation_kind,
+        COALESCE(ra.ifr_methodology_break_flag, 0) AS ifr_methodology_break_flag,
+        ra.ifr_annual_installations_units
+      FROM spine sp
+      LEFT JOIN rob_agg ra ON ra.country_iso2 = sp.country_iso2 AND ra.period = sp.period
+      ORDER BY sp.country_iso2 ASC, sp.period ASC
+    `
   }
 ]
 

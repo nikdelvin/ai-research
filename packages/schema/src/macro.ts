@@ -324,7 +324,10 @@ export const MacroEconomicSeriesSchema = z.object({
     'manufacturing_employment_k',
     'warehousing_employment_k',
     'industrial_robot_density_per_10k',
-    'repetitive_job_replacement_rate_pct'
+    'repetitive_job_replacement_rate_pct',
+    'manufacturing_wage',
+    'warehousing_wage',
+    'economy_average_wage'
   ]),
   period: z.string().min(4),
   value: z.number(),

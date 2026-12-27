@@ -3172,6 +3172,7 @@ export const validateDataset = (rootDir: string): ValidationReport => {
   const seenMacroKey = new Map<string, string>()
   const ENERGY_GRID_PROVIDERS = new Set(['lbnl-queued-up', 'iea-eia-energy'])
   const FRED_BLS_PROVIDERS = new Set(['fred-bls'])
+  const RING2B_LABOR_PROVIDERS = new Set(['ilostat', 'eurostat-labor', 'labor-unemployment-comparative'])
   const PRICE_METRICS = new Set([
     'industrial_electricity_price',
     'commercial_electricity_price',
@@ -3192,6 +3193,15 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     'warehousing_employment_k'
   ])
   const WAGE_UNITS = new Set(['usd_per_hour', 'real_usd_per_hour_2022', 'usd_annual_real', 'index_2022_100'])
+  const COMPARATIVE_WAGE_METRICS = new Set(['manufacturing_wage', 'warehousing_wage', 'economy_average_wage'])
+  const COMPARATIVE_WAGE_UNITS = new Set([
+    'usd_per_hour',
+    'eur_per_hour',
+    'usd_per_month',
+    'usd_ppp_per_month',
+    'usd_annual_real',
+    'usd_annual_ppp'
+  ])
   const TWH_METRICS = new Set(['electricity_retail_sales_twh', 'datacenter_electricity_twh'])
   const GRANULARITY_REGEX: Readonly<Record<string, RegExp>> = {
     annual: /^\d{4}$/,
@@ -3418,6 +3428,40 @@ export const validateDataset = (rootDir: string): ValidationReport => {
           message: `metric "white_collar_wage_index" value ${value} must be > 0`
         })
       }
+    } else if (COMPARATIVE_WAGE_METRICS.has(metricName)) {
+      if (!COMPARATIVE_WAGE_UNITS.has(unit)) {
+        errors.push({
+          pass: 'policy',
+          table: 'macro_labor_series',
+          location: loc,
+          message: `metric "${metricName}" requires unit in {usd_per_hour, eur_per_hour, usd_per_month, usd_ppp_per_month, usd_annual_real, usd_annual_ppp}; got "${unit}"`
+        })
+      }
+      if (!Number.isFinite(value) || value <= 0) {
+        errors.push({
+          pass: 'policy',
+          table: 'macro_labor_series',
+          location: loc,
+          message: `metric "${metricName}" value ${value} must be > 0`
+        })
+      }
+    } else if (metricName === 'industrial_robot_density_per_10k') {
+      if (unit !== 'robots_per_10k_workers') {
+        errors.push({
+          pass: 'policy',
+          table: 'macro_labor_series',
+          location: loc,
+          message: `metric "industrial_robot_density_per_10k" requires unit "robots_per_10k_workers"; got "${unit}"`
+        })
+      }
+      if (!Number.isFinite(value) || value < 0 || value > 5000) {
+        errors.push({
+          pass: 'policy',
+          table: 'macro_labor_series',
+          location: loc,
+          message: `metric "industrial_robot_density_per_10k" value ${value} outside [0, 5000]`
+        })
+      }
     } else if (LABOR_PCT_METRICS.has(metricName)) {
       if (unit !== 'percent') {
         errors.push({
@@ -3476,7 +3520,7 @@ export const validateDataset = (rootDir: string): ValidationReport => {
         message: `period_granularity="ytd" forbids observation_kind="actual_final" (period="${period}")`
       })
     }
-    if (obsKind === 'actual_final' || obsKind === 'actual_preliminary') {
+    if (obsKind === 'actual_final' || obsKind === 'actual_preliminary' || obsKind === 'estimate') {
       const startYear = Number.parseInt(period.slice(0, 4), 10)
       if (!Number.isFinite(startYear) || startYear > 2026) {
         errors.push({
@@ -3484,6 +3528,26 @@ export const validateDataset = (rootDir: string): ValidationReport => {
           table: 'macro_labor_series',
           location: loc,
           message: `observation_kind="${obsKind}" start year (${period.slice(0, 4)}) exceeds 2026 temporal ceiling`
+        })
+      }
+    }
+
+    // 5b. ILO-modelled / World Bank ILO-modelled epistemic isolation
+    if (seriesId.startsWith('ILO_MODEL_') || seriesId.startsWith('WB_ILO_')) {
+      if (obsKind !== 'estimate' && obsKind !== 'projection_base') {
+        errors.push({
+          pass: 'policy',
+          table: 'macro_labor_series',
+          location: loc,
+          message: `modelled series "${seriesId}" requires observation_kind in {estimate, projection_base}; got "${String(obsKind)}"`
+        })
+      }
+      if (evidenceTier !== 'E5_STRUCTURAL_ESTIMATE') {
+        errors.push({
+          pass: 'policy',
+          table: 'macro_labor_series',
+          location: loc,
+          message: `modelled series "${seriesId}" requires evidence_tier="E5_STRUCTURAL_ESTIMATE"; got "${String(evidenceTier)}"`
         })
       }
     }
@@ -3498,14 +3562,14 @@ export const validateDataset = (rootDir: string): ValidationReport => {
       })
     }
 
-    // 7. Required metadata fields on fred-bls provider rows
-    if (FRED_BLS_PROVIDERS.has(providerId)) {
+    // 7. Required metadata fields on fred-bls and Ring 2B labor provider rows
+    if (FRED_BLS_PROVIDERS.has(providerId) || RING2B_LABOR_PROVIDERS.has(providerId)) {
       if (regionOrSegment === null || regionOrSegment.trim().length === 0) {
         errors.push({
           pass: 'policy',
           table: 'macro_labor_series',
           location: loc,
-          message: 'provider "fred-bls" requires non-null region_or_segment'
+          message: `provider "${providerId}" requires non-null region_or_segment`
         })
       }
       if (obsKind === null) {
@@ -3513,7 +3577,7 @@ export const validateDataset = (rootDir: string): ValidationReport => {
           pass: 'policy',
           table: 'macro_labor_series',
           location: loc,
-          message: 'provider "fred-bls" requires non-null observation_kind'
+          message: `provider "${providerId}" requires non-null observation_kind`
         })
       }
       if (granularity === null) {
@@ -3521,7 +3585,7 @@ export const validateDataset = (rootDir: string): ValidationReport => {
           pass: 'policy',
           table: 'macro_labor_series',
           location: loc,
-          message: 'provider "fred-bls" requires non-null period_granularity'
+          message: `provider "${providerId}" requires non-null period_granularity`
         })
       }
       if (evidenceTier === null) {
@@ -3529,7 +3593,7 @@ export const validateDataset = (rootDir: string): ValidationReport => {
           pass: 'policy',
           table: 'macro_labor_series',
           location: loc,
-          message: 'provider "fred-bls" requires non-null evidence_tier'
+          message: `provider "${providerId}" requires non-null evidence_tier`
         })
       }
     }

@@ -21,6 +21,7 @@ import { frontierSuitesAdapter } from './adapters/frontier-suites.ts'
 import { gpuSpotPricesAdapter } from './adapters/gpu-spot-prices.ts'
 import { hfCardsAdapter } from './adapters/hf-cards.ts'
 import { hfOpenLlmAdapter } from './adapters/hf-open-llm.ts'
+import { laborUnemploymentAdapter } from './adapters/labor-unemployment.ts'
 import { litellmHistoryAdapter } from './adapters/litellm-history.ts'
 import { lmarenaAdapter } from './adapters/lmarena.ts'
 import { metrAdapter } from './adapters/metr.ts'
@@ -170,7 +171,8 @@ export const ADAPTER_REGISTRY: readonly SyncAdapter[] = [
   fredBlsAdapter,
   roboticsDeploymentsAdapter,
   embodiedVlaAdapter,
-  roboticsSpofClaimsAdapter
+  roboticsSpofClaimsAdapter,
+  laborUnemploymentAdapter
 ]
 
 export const getAdapterById = (id: string): SyncAdapter | undefined => ADAPTER_REGISTRY.find((a) => a.id === id)
@@ -321,6 +323,7 @@ export * from './adapters/gpu-spot-prices.ts'
 export * from './adapters/hf-cards.ts'
 export * from './adapters/hf-discovery.ts'
 export * from './adapters/hf-open-llm.ts'
+export * from './adapters/labor-unemployment.ts'
 export * from './adapters/litellm-history.ts'
 export * from './adapters/lmarena.ts'
 export * from './adapters/metr.ts'

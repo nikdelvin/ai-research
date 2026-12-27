@@ -58,7 +58,13 @@ export const DEFAULT_PROVIDER_LIMITS: Readonly<Record<string, ProviderRateLimit>
   'embodied-vla': { minIntervalMs: 500, maxConcurrent: 2 },
   'embodied-vla-sources': { minIntervalMs: 500, maxConcurrent: 2 },
   'robotics-spof-claims': { minIntervalMs: 500, maxConcurrent: 2 },
-  'robotics-spof-audit-sources': { minIntervalMs: 500, maxConcurrent: 2 }
+  'robotics-spof-audit-sources': { minIntervalMs: 500, maxConcurrent: 2 },
+  'labor-unemployment': { minIntervalMs: 350, maxConcurrent: 2 },
+  'labor-unemployment-comparative': { minIntervalMs: 350, maxConcurrent: 2 },
+  'eurostat-labor': { minIntervalMs: 400, maxConcurrent: 2 },
+  ilostat: { minIntervalMs: 400, maxConcurrent: 2 },
+  'oecd-labor': { minIntervalMs: 500, maxConcurrent: 1 },
+  'world-bank': { minIntervalMs: 300, maxConcurrent: 2 }
 }
 
 const createAbortError = (signal: AbortSignal): Error => {
