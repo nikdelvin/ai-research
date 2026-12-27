@@ -1,0 +1,70 @@
+{
+  "round": 9,
+  "recorded_at": "2026-12-27T12:46:00.000Z",
+  "checks_run": [
+    "V01-ci-full",
+    "V02-offline-adapter-replay",
+    "V03-all-epistemic-inventories-zero-gap",
+    "V04-sqlite-integrity",
+    "V05-sql-views-and-fts5",
+    "V06-zero-orphan-source-md",
+    "V07-zero-broken-relative-links",
+    "V08-zero-encoding-and-control-chars",
+    "V09-sha-and-provenance-hygiene",
+    "V10-zero-unlinked-digests",
+    "V11-workspace-and-secret-hygiene",
+    "V12-fair-and-doc-version-sync",
+    "L1-raw-cache-and-primary-truth",
+    "L2-cross-ring-reconciliation-and-math",
+    "L3-temporal-legal-security-goldwater"
+  ],
+  "lenses_run": [
+    "L1-raw-cache-and-primary-truth",
+    "L2-cross-ring-reconciliation-and-math",
+    "L3-temporal-legal-security-goldwater"
+  ],
+  "defects_found_count": 4,
+  "defects": [
+    {
+      "id": "D1",
+      "severity": "HIGH",
+      "category": "provenance_hollow_unga_iframe_shells",
+      "file": "data/observations/sources.jsonl",
+      "detail": "src-idmil-unga-res-78-241-2023 (https://docs.un.org/en/A/RES/78/241, SHA 49605ffea6bc..., 4,187 B) and src-idmil-unga-res-79-62-2024 (https://docs.un.org/en/A/RES/79/62, SHA d57098a3b37f..., 4,181 B) cached blank Bootstrap <title>Document Viewer</title> HTML iframe shells containing only 63 visible chars of language-bar navigation and zero resolution text. Clean HTTP HEAD confirmed the embedded official PDFs resolve HTTP/2 200 application/pdf (185,114 B at https://documents.un.org/doc/undoc/gen/n23/431/11/pdf/n2343111.pdf and 196,808 B at https://documents.un.org/doc/undoc/gen/n24/391/35/pdf/n2439135.pdf).",
+      "proposed_fix": "Upgrade both URLs in data/observations/sources.jsonl and PHASE4_CANONICAL_URL_UPGRADES (packages/pipeline/src/adapters/phase4-cards.ts, 9 -> 11; update packages/pipeline/test/phase4-cards.test.ts:23), run one clean zero-bypass HttpCacheClient capture (maxRetries: 0) verifying %PDF- magic bytes, record real PDF SHA-256 hashes, refresh both digests via phase4-cards --offline, sync ATTRIBUTION.md:211, and add a permanent hollow-HTML-wrapper test in packages/cli/test/pipeline.test.ts rejecting cached .html primaries with <title>Document Viewer</title> or < 200 visible chars.",
+      "fixed": false,
+      "root_cause_fix": null
+    },
+    {
+      "id": "D2",
+      "severity": "HIGH",
+      "category": "legal_latexml_arxiv_and_metr_license_mismatches_plus_ci_blindspot",
+      "file": "packages/cli/test/pipeline.test.ts",
+      "detail": "packages/cli/test/pipeline.test.ts:5470-5488 checks <div class=\"abs-license\"> only on arxiv.org/abs/ URLs, silently skipping all 14 arxiv.org/abs/ sources whose cached SHA is a LaTeXML arxiv.org/html/ document (<a id=\"license-tr\">). This hid 6 SPDX mismatches (incl. 2 CC-BY-4.0 overclaims): src-dpi-consent-in-crisis-2024 (arXiv:2407.14933, data-provenance.ts:543) and src-arxiv-2412-02595 (Nemotron-CC, open-corpora-cards.ts:2197) declare arXiv.org perpetual non-exclusive license; src-arxiv-2101-00027 (The Pile, open-corpora-cards.ts:2018) and src-arxiv-2411-12372 (RedPajama, open-corpora-cards.ts:2034) declare CC BY 4.0; src-arxiv-2402-19173 (The Stack v2, open-corpora-cards.ts:2115) and src-arxiv-2305-06161 (StarCoder, open-corpora-expansion.ts:220) declare CC BY-SA 4.0. Separately, src-metr-oss-dev-rct-early-2025 (metr.ts:472-474, https://arxiv.org/abs/2507.09089) hardcodes MIT (impossible on arXiv; live abs-license declares CC-BY-4.0).",
+      "proposed_fix": "Fix all 7 hardcoded license_spdx values in data-provenance.ts:543, open-corpora-cards.ts:2018,2034,2115,2197, open-corpora-expansion.ts:220, and metr.ts:474; replay and merge data-provenance --offline, open-corpora-cards --offline, and metr --offline; refresh all 7 digest headers offline (ring1b-cards x6, phase4-cards x1); sync ATTRIBUTION.md:26,63,64; and update pipeline.test.ts:5470-5488 to check abs-license with fallback to license-tr on all cached arXiv HTMLs regardless of /abs/ vs /html/ (checkedHtml >= 16) while banning software licenses (MIT, Apache-2.0, BSD-*) on arxiv.org/ URLs.",
+      "fixed": false,
+      "root_cause_fix": null
+    },
+    {
+      "id": "D3",
+      "severity": "MEDIUM",
+      "category": "legal_bunka_go_jp_permissive_overclaim_and_ci_blindspot",
+      "file": "data/observations/sources.jsonl",
+      "detail": "src-e3-japan-copyright-art30-4-2018-2024 (https://www.bunka.go.jp/english/policy/copyright/, SHA e80e979b4a47...) claims CC-BY-4.0 (mirrored at ATTRIBUTION.md:71 as CC BY 4.0 (EU/JP)), contradicting its SHA-matched cached HTML footer (Copyright © Agency for Cultural Affairs. All Rights Reserved., zero CC grant; CC BY 4.0 applies only to cb.bunka.go.jp). Masked by host.endsWith('.go.jp') inside isGovControl in packages/cli/test/pipeline.test.ts.",
+      "proposed_fix": "Reclassify src-e3-japan-copyright-art30-4-2018-2024 from CC-BY-4.0 to All-Rights-Reserved in data/observations/sources.jsonl, refresh content/sources/digests/e3-japan-copyright-art30-4-2018-2024.md via ring1b-cards --offline, sync ATTRIBUTION.md:71, and remove host.endsWith('.go.jp') from isGovControl in packages/cli/test/pipeline.test.ts.",
+      "fixed": false,
+      "root_cause_fix": null
+    },
+    {
+      "id": "D4",
+      "severity": "MEDIUM",
+      "category": "fair_doc_post_r8_sha_and_waf_drift",
+      "file": "content/audits/README.md",
+      "detail": "Live SQLite contradicts 4 doc locations: (1) content/audits/README.md:53-54 prints scientific_discovery SHA-Verified 13 / Total 47 instead of live 10 / 44 per-row (42/45 unique + 3 Nature Fastly HTTP 503 null-SHA, contradicting line 12); (2) content/audits/frontier-lab-claim-audits.md:9 prints 29 SHA + 5 null unique sources instead of live 28 + 6 (auditClaims().ledgerSummary); (3) AGENTS.md:121,127 cites P4.19 as 29 SHA + 6 null (live 31 + 4) and falsely lists SHA-verified trumpf.com (452356308f4b...) and se.com (14e849279d03...) as null-SHA hosts; (4) content/audits/preregistered-forecasts-v1.md:11 prints 61,417 canonical records / 22,573 FTS5 rows without qualifying it as the P4.32 step-completion baseline.",
+      "proposed_fix": "Reconcile all 4 doc locations 1:1 with live SQLite and CLI outputs; expand the stale-WAF-claim regression test in packages/cli/test/pipeline.test.ts to scan AGENTS.md and add live SHA-count parity assertions for content/audits/README.md (10/44) and content/audits/frontier-lab-claim-audits.md (28/6); rebuild bun run build:db strictly before regenerating all 3 committed inventory Markdown ledgers (--write); and sync post-merge dist/views/summary.json canonical row count and R9/10 remediated status across README.md:5, SPEC.md:3, ROADMAP.md:21,434, content/models/README.md:4, and content/macro/supply-chain-country-geography.md:5.",
+      "fixed": false,
+      "root_cause_fix": null
+    }
+  ],
+  "notes": "Phase 4 Red-Team R9 Tick 1 audit executed all 12 mandatory vectors (V01-V12) plus 3 rotating deep lenses 100% orthogonal to Round 8 (L1-raw-cache-and-primary-truth, L2-cross-ring-reconciliation-and-math, L3-temporal-legal-security-goldwater; 15 checks total) read-only. bun run ci exited 0 (313 pass / 0 fail / 31,850 expect() calls, 61,432 validated rows, 1m38s); V02 41/41 zero-auth adapters completed with 0 diffs & 0 stagedFiles; V03 all 3 inventories 0 unfilled_gap (17,985 / 1,312 / 7,856); 15/15 analytical CLIs clean (0 NaN/Infinity/undefined); 0 temporal inversions across 6 tables; 0 offensive/Goldwater flags; 1,929 .md files 0 broken links / 0 local file:// URIs. Found 4 genuine defects (2 HIGH, 2 MEDIUM, 0 LOW); handed off to isolated Tick 2 Fixer with zero code/data/content edits."
+}
