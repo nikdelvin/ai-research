@@ -688,11 +688,20 @@ export const DATASET_MANIFEST: readonly DatasetEntrySpec[] = [
     schema: OccupationAutomationExposureSchema,
     fks: [
       { field: 'source_id', targetTable: 'sources' },
-      { field: 'secondary_source_ids', targetTable: 'sources', isArray: true }
+      { field: 'secondary_source_ids', targetTable: 'sources', isArray: true },
+      { field: 'tco_model_source_ids', targetTable: 'sources', isArray: true }
     ],
     searchFields: {
       title: 'title',
-      body: ['soc_or_isco_code', 'sector_group', 'onet_soc_codes', 'onet_version', 'oews_period', 'notes']
+      body: [
+        'soc_or_isco_code',
+        'sector_group',
+        'onet_soc_codes',
+        'onet_version',
+        'oews_period',
+        'notes',
+        'tco_model_notes'
+      ]
     }
   },
   {

@@ -3567,11 +3567,22 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
         oe.onet_physical_handling_im_1_5,
         oe.onet_indoors_controlled_cx_1_5,
         oe.robot_fte_breakeven_capex_usd,
+        oe.employer_benefit_multiplier,
+        oe.fully_loaded_annual_wage_usd,
+        oe.robot_fte_annual_tco_mid_usd,
+        oe.tco_wage_ratio_2030_mid,
         oe.replacement_rate_2030_low_pct,
         oe.replacement_rate_2030_mid_pct,
         oe.replacement_rate_2030_high_pct,
+        oe.replacement_rate_2035_low_pct,
         oe.replacement_rate_2035_mid_pct,
+        oe.replacement_rate_2035_high_pct,
+        oe.replacement_rate_2040_low_pct,
         oe.replacement_rate_2040_mid_pct,
+        oe.replacement_rate_2040_high_pct,
+        oe.tco_model_evidence_tier,
+        oe.tco_model_source_ids,
+        oe.tco_model_notes,
         oe.onet_soc_codes,
         oe.onet_version,
         oe.oews_period,
@@ -3629,6 +3640,42 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
       JOIN sources s ON s.source_id = r.source_id
       WHERE r.domain_pillar = 'physical_robotics'
       ORDER BY r.institutional_regime ASC, r.analysis_unit_level ASC, r.published_at DESC, r.study_id ASC
+    `
+  },
+  {
+    name: 'v_robotics_tco_replacement_curves',
+    sql: `
+      CREATE VIEW v_robotics_tco_replacement_curves AS
+      SELECT
+        oe.sector_group,
+        COUNT(*) AS soc_count,
+        ROUND(SUM(oe.employment_thousands), 3) AS sector_emp_k,
+        ROUND(SUM(oe.employment_thousands * oe.median_annual_wage_usd) / NULLIF(SUM(oe.employment_thousands), 0), 0) AS wtd_base_annual_wage_usd,
+        ROUND(SUM(oe.employment_thousands * oe.employer_benefit_multiplier) / NULLIF(SUM(oe.employment_thousands), 0), 4) AS wtd_benefit_multiplier,
+        ROUND(SUM(oe.employment_thousands * oe.fully_loaded_annual_wage_usd) / NULLIF(SUM(oe.employment_thousands), 0), 0) AS wtd_loaded_annual_wage_usd,
+        ROUND(SUM(oe.employment_thousands * oe.robot_fte_breakeven_capex_usd) / NULLIF(SUM(oe.employment_thousands), 0), 0) AS wtd_breakeven_capex_usd,
+        ROUND(SUM(oe.employment_thousands * oe.robot_fte_annual_tco_mid_usd) / NULLIF(SUM(oe.employment_thousands), 0), 0) AS wtd_robot_fte_tco_mid_usd,
+        ROUND(SUM(oe.employment_thousands * oe.tco_wage_ratio_2030_mid) / NULLIF(SUM(oe.employment_thousands), 0), 4) AS wtd_tco_wage_ratio_2030_mid,
+        ROUND(SUM(oe.employment_thousands * oe.replacement_rate_2030_low_pct) / NULLIF(SUM(oe.employment_thousands), 0), 2) AS wtd_rep_2030_low_pct,
+        ROUND(SUM(oe.employment_thousands * oe.replacement_rate_2030_mid_pct) / NULLIF(SUM(oe.employment_thousands), 0), 2) AS wtd_rep_2030_mid_pct,
+        ROUND(SUM(oe.employment_thousands * oe.replacement_rate_2030_high_pct) / NULLIF(SUM(oe.employment_thousands), 0), 2) AS wtd_rep_2030_high_pct,
+        ROUND(SUM(oe.employment_thousands * oe.replacement_rate_2035_low_pct) / NULLIF(SUM(oe.employment_thousands), 0), 2) AS wtd_rep_2035_low_pct,
+        ROUND(SUM(oe.employment_thousands * oe.replacement_rate_2035_mid_pct) / NULLIF(SUM(oe.employment_thousands), 0), 2) AS wtd_rep_2035_mid_pct,
+        ROUND(SUM(oe.employment_thousands * oe.replacement_rate_2035_high_pct) / NULLIF(SUM(oe.employment_thousands), 0), 2) AS wtd_rep_2035_high_pct,
+        ROUND(SUM(oe.employment_thousands * oe.replacement_rate_2040_low_pct) / NULLIF(SUM(oe.employment_thousands), 0), 2) AS wtd_rep_2040_low_pct,
+        ROUND(SUM(oe.employment_thousands * oe.replacement_rate_2040_mid_pct) / NULLIF(SUM(oe.employment_thousands), 0), 2) AS wtd_rep_2040_mid_pct,
+        ROUND(SUM(oe.employment_thousands * oe.replacement_rate_2040_high_pct) / NULLIF(SUM(oe.employment_thousands), 0), 2) AS wtd_rep_2040_high_pct,
+        ROUND(SUM(oe.employment_thousands * oe.replacement_rate_2030_low_pct / 100.0), 2) AS implied_displaced_2030_low_k,
+        ROUND(SUM(oe.employment_thousands * oe.replacement_rate_2030_mid_pct / 100.0), 2) AS implied_displaced_2030_mid_k,
+        ROUND(SUM(oe.employment_thousands * oe.replacement_rate_2030_high_pct / 100.0), 2) AS implied_displaced_2030_high_k,
+        ROUND(SUM(oe.employment_thousands * oe.replacement_rate_2035_mid_pct / 100.0), 2) AS implied_displaced_2035_mid_k,
+        ROUND(SUM(oe.employment_thousands * oe.replacement_rate_2040_mid_pct / 100.0), 2) AS implied_displaced_2040_mid_k,
+        ROUND(SUM(oe.employment_thousands * oe.physical_repetitive_exposure_0_1) / NULLIF(SUM(oe.employment_thousands), 0), 4) AS wtd_phys_exposure,
+        ROUND(SUM(oe.employment_thousands * oe.moravec_dexterity_barrier_1_5) / NULLIF(SUM(oe.employment_thousands), 0), 2) AS wtd_moravec_barrier,
+        MAX(oe.tco_model_evidence_tier) AS tco_model_evidence_tier
+      FROM occupation_exposure oe
+      GROUP BY oe.sector_group
+      ORDER BY wtd_rep_2035_mid_pct DESC, oe.sector_group ASC
     `
   }
 ]

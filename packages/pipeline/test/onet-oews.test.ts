@@ -163,8 +163,19 @@ describe('onet-oews adapter parsers, formulas & offline replay', () => {
             replacement_rate_2030_low_pct: 12,
             replacement_rate_2030_mid_pct: 22,
             replacement_rate_2030_high_pct: 36,
+            replacement_rate_2035_low_pct: 20,
             replacement_rate_2035_mid_pct: 40,
-            replacement_rate_2040_mid_pct: 55
+            replacement_rate_2035_high_pct: 58,
+            replacement_rate_2040_low_pct: 28,
+            replacement_rate_2040_mid_pct: 55,
+            replacement_rate_2040_high_pct: 72,
+            employer_benefit_multiplier: 1.529,
+            fully_loaded_annual_wage_usd: 66787,
+            robot_fte_annual_tco_mid_usd: 29500,
+            tco_wage_ratio_2030_mid: 0.4417,
+            tco_model_evidence_tier: 'E5_STRUCTURAL_ESTIMATE',
+            tco_model_source_ids: ['src-p507-bls-ecec-2026-q3', 'src-oews-may-2025-nat'],
+            tco_model_notes: 'Preserved P5.07 TCO modeling note.'
           }
         ]
       ])
@@ -178,13 +189,24 @@ describe('onet-oews adapter parsers, formulas & offline replay', () => {
     expect(r?.eloundou_gpt4_beta_0_1).toBe(0.3)
     expect(r?.felten_aioe_score).toBeNull()
     expect(r?.secondary_source_ids).toEqual(['src-oews-may-2025-nat', 'src-eloundou-gpts-2024'])
-    // P5.07 modeled fields preserved on upsert replay
+    // P5.07 modeled fields preserved on upsert replay (all 17 columns)
     expect(r?.robot_fte_breakeven_capex_usd).toBe(78500)
     expect(r?.replacement_rate_2030_low_pct).toBe(12)
     expect(r?.replacement_rate_2030_mid_pct).toBe(22)
     expect(r?.replacement_rate_2030_high_pct).toBe(36)
+    expect(r?.replacement_rate_2035_low_pct).toBe(20)
     expect(r?.replacement_rate_2035_mid_pct).toBe(40)
+    expect(r?.replacement_rate_2035_high_pct).toBe(58)
+    expect(r?.replacement_rate_2040_low_pct).toBe(28)
     expect(r?.replacement_rate_2040_mid_pct).toBe(55)
+    expect(r?.replacement_rate_2040_high_pct).toBe(72)
+    expect(r?.employer_benefit_multiplier).toBe(1.529)
+    expect(r?.fully_loaded_annual_wage_usd).toBe(66787)
+    expect(r?.robot_fte_annual_tco_mid_usd).toBe(29500)
+    expect(r?.tco_wage_ratio_2030_mid).toBe(0.4417)
+    expect(r?.tco_model_evidence_tier).toBe('E5_STRUCTURAL_ESTIMATE')
+    expect(r?.tco_model_source_ids).toEqual(['src-p507-bls-ecec-2026-q3', 'src-oews-may-2025-nat'])
+    expect(r?.tco_model_notes).toBe('Preserved P5.07 TCO modeling note.')
   })
 
   test('keyboard-typing artifact guard keeps desk jobs <= 0.25 while physical handling scores high', () => {

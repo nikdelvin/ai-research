@@ -739,6 +739,132 @@ describe('@ai-research/schema governance and policy invariants', () => {
     expect(orphan2035Occ.success).toBe(false)
     expect(inverted2035Occ.success).toBe(false)
     expect(inverted2040Occ.success).toBe(false)
+
+    const fullP507Occ = OccupationAutomationExposureSchema.safeParse({
+      occ_id: 'us-51-2090',
+      soc_or_isco_code: '51-2090',
+      title: 'Miscellaneous Assemblers and Fabricators',
+      sector_group: 'automotive_assembly',
+      country_iso2: 'US',
+      employment_thousands: 1405.03,
+      median_annual_wage_usd: 44650,
+      cognitive_automation_exposure_0_1: 0.08,
+      physical_repetitive_exposure_0_1: 0.4972,
+      moravec_dexterity_barrier_1_5: 3,
+      robot_fte_breakeven_capex_usd: 118500,
+      replacement_rate_2030_low_pct: 4.5,
+      replacement_rate_2030_mid_pct: 10.2,
+      replacement_rate_2030_high_pct: 18.4,
+      replacement_rate_2035_low_pct: 9.8,
+      replacement_rate_2035_mid_pct: 19.6,
+      replacement_rate_2035_high_pct: 31.0,
+      replacement_rate_2040_low_pct: 15.2,
+      replacement_rate_2040_mid_pct: 28.4,
+      replacement_rate_2040_high_pct: 41.5,
+      employer_benefit_multiplier: 1.529,
+      fully_loaded_annual_wage_usd: 68270,
+      robot_fte_annual_tco_mid_usd: 34200,
+      tco_wage_ratio_2030_mid: 0.501,
+      tco_model_evidence_tier: 'E5_STRUCTURAL_ESTIMATE',
+      tco_model_source_ids: ['src-p507-bls-ecec-2026-q3', 'src-oews-may-2025-nat'],
+      tco_model_notes: 'P5.07 CRF TCO and 4-factor S-curve baseline.',
+      notes: 'P5.05 empirical baseline.',
+      source_id: 'src-onet-31-1-db'
+    })
+    const partial2035Occ = OccupationAutomationExposureSchema.safeParse({
+      occ_id: 'us-partial-2035',
+      soc_or_isco_code: '51-2090',
+      title: 'Partial 2035 Bounds',
+      sector_group: 'automotive_assembly',
+      country_iso2: 'US',
+      employment_thousands: 100,
+      cognitive_automation_exposure_0_1: 0.1,
+      physical_repetitive_exposure_0_1: 0.5,
+      moravec_dexterity_barrier_1_5: 3,
+      replacement_rate_2030_low_pct: 5,
+      replacement_rate_2030_mid_pct: 10,
+      replacement_rate_2030_high_pct: 15,
+      replacement_rate_2035_low_pct: 8,
+      replacement_rate_2035_mid_pct: 16,
+      replacement_rate_2035_high_pct: null,
+      notes: 'Must reject unpaired 2035 low/high.',
+      source_id: 'src-onet-31-1-db'
+    })
+    const inverted2035HighOcc = OccupationAutomationExposureSchema.safeParse({
+      occ_id: 'us-inv-2035-high',
+      soc_or_isco_code: '51-2090',
+      title: 'Inverted 2035 High',
+      sector_group: 'automotive_assembly',
+      country_iso2: 'US',
+      employment_thousands: 100,
+      cognitive_automation_exposure_0_1: 0.1,
+      physical_repetitive_exposure_0_1: 0.5,
+      moravec_dexterity_barrier_1_5: 3,
+      replacement_rate_2030_low_pct: 5,
+      replacement_rate_2030_mid_pct: 10,
+      replacement_rate_2030_high_pct: 15,
+      replacement_rate_2035_low_pct: 10,
+      replacement_rate_2035_mid_pct: 20,
+      replacement_rate_2035_high_pct: 18,
+      notes: 'Must reject 2035_high < 2035_mid.',
+      source_id: 'src-onet-31-1-db'
+    })
+    const inverted2040LowOcc = OccupationAutomationExposureSchema.safeParse({
+      occ_id: 'us-inv-2040-low',
+      soc_or_isco_code: '51-2090',
+      title: 'Inverted 2040 Low',
+      sector_group: 'automotive_assembly',
+      country_iso2: 'US',
+      employment_thousands: 100,
+      cognitive_automation_exposure_0_1: 0.1,
+      physical_repetitive_exposure_0_1: 0.5,
+      moravec_dexterity_barrier_1_5: 3,
+      replacement_rate_2030_low_pct: 5,
+      replacement_rate_2030_mid_pct: 10,
+      replacement_rate_2030_high_pct: 15,
+      replacement_rate_2035_low_pct: 12,
+      replacement_rate_2035_mid_pct: 20,
+      replacement_rate_2035_high_pct: 30,
+      replacement_rate_2040_low_pct: 10,
+      replacement_rate_2040_mid_pct: 25,
+      replacement_rate_2040_high_pct: 40,
+      notes: 'Must reject 2040_low < 2035_low.',
+      source_id: 'src-onet-31-1-db'
+    })
+    const lowBenefitOcc = OccupationAutomationExposureSchema.safeParse({
+      occ_id: 'us-low-benefit',
+      soc_or_isco_code: '51-2090',
+      title: 'Below 1.0 Benefit Multiplier',
+      sector_group: 'automotive_assembly',
+      country_iso2: 'US',
+      employment_thousands: 100,
+      cognitive_automation_exposure_0_1: 0.1,
+      physical_repetitive_exposure_0_1: 0.5,
+      moravec_dexterity_barrier_1_5: 3,
+      employer_benefit_multiplier: 0.95,
+      notes: 'Must reject employer_benefit_multiplier < 1.0.',
+      source_id: 'src-onet-31-1-db'
+    })
+    const highBenefitOcc = OccupationAutomationExposureSchema.safeParse({
+      occ_id: 'us-high-benefit',
+      soc_or_isco_code: '51-2090',
+      title: 'Above 2.5 Benefit Multiplier',
+      sector_group: 'automotive_assembly',
+      country_iso2: 'US',
+      employment_thousands: 100,
+      cognitive_automation_exposure_0_1: 0.1,
+      physical_repetitive_exposure_0_1: 0.5,
+      moravec_dexterity_barrier_1_5: 3,
+      employer_benefit_multiplier: 2.6,
+      notes: 'Must reject employer_benefit_multiplier > 2.5.',
+      source_id: 'src-onet-31-1-db'
+    })
+    expect(fullP507Occ.success).toBe(true)
+    expect(partial2035Occ.success).toBe(false)
+    expect(inverted2035HighOcc.success).toBe(false)
+    expect(inverted2040LowOcc.success).toBe(false)
+    expect(lowBenefitOcc.success).toBe(false)
+    expect(highBenefitOcc.success).toBe(false)
     if (validPlatform.success) {
       expect(validPlatform.data.source_ids).toEqual([])
       expect(validPlatform.data.verified_shipments_period).toBeNull()

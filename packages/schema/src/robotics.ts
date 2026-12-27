@@ -123,8 +123,19 @@ export const OccupationAutomationExposureSchema = z
     replacement_rate_2030_low_pct: z.number().min(0).max(100).nullable().default(null),
     replacement_rate_2030_mid_pct: z.number().min(0).max(100).nullable().default(null),
     replacement_rate_2030_high_pct: z.number().min(0).max(100).nullable().default(null),
+    replacement_rate_2035_low_pct: z.number().min(0).max(100).nullable().default(null),
     replacement_rate_2035_mid_pct: z.number().min(0).max(100).nullable().default(null),
+    replacement_rate_2035_high_pct: z.number().min(0).max(100).nullable().default(null),
+    replacement_rate_2040_low_pct: z.number().min(0).max(100).nullable().default(null),
     replacement_rate_2040_mid_pct: z.number().min(0).max(100).nullable().default(null),
+    replacement_rate_2040_high_pct: z.number().min(0).max(100).nullable().default(null),
+    employer_benefit_multiplier: z.number().min(1).max(2.5).nullable().default(null),
+    fully_loaded_annual_wage_usd: z.number().positive().nullable().default(null),
+    robot_fte_annual_tco_mid_usd: z.number().positive().nullable().default(null),
+    tco_wage_ratio_2030_mid: z.number().positive().nullable().default(null),
+    tco_model_evidence_tier: EvidenceTierSchema.nullable().default(null),
+    tco_model_source_ids: z.array(SlugIdSchema).default([]),
+    tco_model_notes: z.string().min(1).nullable().default(null),
     onet_soc_codes: z.array(z.string().min(7)).default([]),
     onet_version: z.string().min(1).nullable().default(null),
     oews_period: z.string().min(4).nullable().default(null),
@@ -167,12 +178,89 @@ export const OccupationAutomationExposureSchema = z
         })
       }
     }
+    const r2035Low = val.replacement_rate_2035_low_pct
     const r2035 = val.replacement_rate_2035_mid_pct
+    const r2035High = val.replacement_rate_2035_high_pct
+    const r2040Low = val.replacement_rate_2040_low_pct
     const r2040 = val.replacement_rate_2040_mid_pct
+    const r2040High = val.replacement_rate_2040_high_pct
+
+    if ((r2035Low === null) !== (r2035High === null)) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'replacement_rate_2035_{low,high}_pct must be either both null or both non-null'
+      })
+    } else if (r2035Low !== null && r2035High !== null) {
+      if (r2035 === null) {
+        ctx.addIssue({
+          code: 'custom',
+          message: 'replacement_rate_2035_{low,high}_pct require non-null replacement_rate_2035_mid_pct'
+        })
+      } else {
+        if (r2035Low > r2035) {
+          ctx.addIssue({
+            code: 'custom',
+            message: 'replacement_rate_2035_low_pct must be <= replacement_rate_2035_mid_pct'
+          })
+        }
+        if (r2035 > r2035High) {
+          ctx.addIssue({
+            code: 'custom',
+            message: 'replacement_rate_2035_mid_pct must be <= replacement_rate_2035_high_pct'
+          })
+        }
+      }
+    }
+
+    if ((r2040Low === null) !== (r2040High === null)) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'replacement_rate_2040_{low,high}_pct must be either both null or both non-null'
+      })
+    } else if (r2040Low !== null && r2040High !== null) {
+      if (r2040 === null) {
+        ctx.addIssue({
+          code: 'custom',
+          message: 'replacement_rate_2040_{low,high}_pct require non-null replacement_rate_2040_mid_pct'
+        })
+      } else {
+        if (r2040Low > r2040) {
+          ctx.addIssue({
+            code: 'custom',
+            message: 'replacement_rate_2040_low_pct must be <= replacement_rate_2040_mid_pct'
+          })
+        }
+        if (r2040 > r2040High) {
+          ctx.addIssue({
+            code: 'custom',
+            message: 'replacement_rate_2040_mid_pct must be <= replacement_rate_2040_high_pct'
+          })
+        }
+      }
+    }
+
     if (rMid === null && (r2035 !== null || r2040 !== null)) {
       ctx.addIssue({
         code: 'custom',
         message: 'replacement_rate_2035_mid_pct and replacement_rate_2040_mid_pct require non-null 2030 midpoints'
+      })
+    }
+    if (rLow !== null && r2035Low !== null && rLow > r2035Low) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'replacement_rate_2030_low_pct must be <= replacement_rate_2035_low_pct'
+      })
+    }
+    if (r2035Low !== null && r2040Low !== null && r2035Low > r2040Low) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'replacement_rate_2035_low_pct must be <= replacement_rate_2040_low_pct'
+      })
+    }
+    if (rLow !== null && r2040Low !== null && rLow > r2040Low) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'replacement_rate_2030_low_pct must be <= replacement_rate_2040_low_pct'
       })
     }
     if (rMid !== null && r2035 !== null && rMid > r2035) {
@@ -191,6 +279,24 @@ export const OccupationAutomationExposureSchema = z
       ctx.addIssue({
         code: 'custom',
         message: 'replacement_rate_2030_mid_pct must be <= replacement_rate_2040_mid_pct'
+      })
+    }
+    if (rHigh !== null && r2035High !== null && rHigh > r2035High) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'replacement_rate_2030_high_pct must be <= replacement_rate_2035_high_pct'
+      })
+    }
+    if (r2035High !== null && r2040High !== null && r2035High > r2040High) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'replacement_rate_2035_high_pct must be <= replacement_rate_2040_high_pct'
+      })
+    }
+    if (rHigh !== null && r2040High !== null && rHigh > r2040High) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'replacement_rate_2030_high_pct must be <= replacement_rate_2040_high_pct'
       })
     }
   })

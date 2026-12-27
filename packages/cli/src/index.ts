@@ -65,6 +65,7 @@ import { analyzeFields } from './ring1b-field-analysis.ts'
 import { buildRing1bCoverageInventory, writeRing1bInventoryArtifacts } from './ring1b-inventory.ts'
 import { analyzeRoboticsScaling, formatRoboticsScalingSummary } from './robotics-audit.ts'
 import { analyzeRobotLaborEconometrics, formatRobotLaborSummary } from './robotics-labor-econometrics.ts'
+import { analyzeRoboticsTco, formatRoboticsTcoSummary } from './robotics-tco-scurves.ts'
 import { analyzeSpofDag } from './spof-dag-analysis.ts'
 import { validateDataset } from './validator.ts'
 import { analyzeWeightsProliferation } from './weight-proliferation.ts'
@@ -103,6 +104,8 @@ Usage:
   bun run analyze:alignment [--json]                            Run Ring 4 P4.30 empirical alignment, RLVR reward hacking & AI control suite
   bun run analyze:identity-military [--json]                    Run Ring 4 P4.31 identity collapse, deepfake fraud & autonomous military suite
   bun run analyze:robotics-scaling [--json]                     Run Ring 2B P5.03 humanoid OEM scaling, Optimus 20k/wk & 3-SPOF audit suite
+  bun run analyze:robot-labor [--json]                          Run Ring 2B P5.06 empirical causal robot-labor econometrics suite
+  bun run analyze:robotics-tco [--json]                         Run Ring 2B P5.07 robot-FTE TCO breakeven & 8-sector S-curves suite
   bun run score-forecasts [--json]                              Run Ring 4 P4.32 pre-registered forecast set v1, Brier/Murphy & simplex scorer
   bun run inventory:models [--json] [--write] [--html <path>]   Generate 5-state epistemic 1,199-model coverage inventory & gap audit
   bun run inventory:ring1b [--json] [--write] [--html <path>]   Generate 5-domain Ring 1B epistemic coverage inventory & HTML explorer
@@ -1603,6 +1606,29 @@ const main = async (): Promise<void> => {
         sha_ok: r.shaVerifiedCount,
         scalar_pct: r.scalarEffectStudiesCount,
         directions: JSON.stringify(r.byDirection)
+      }))
+    )
+    return
+  }
+
+  if (command === 'analyze:robotics-tco') {
+    const jsonFlag = args.includes('--json')
+    const report = analyzeRoboticsTco(dbPath)
+    if (jsonFlag) {
+      console.log(JSON.stringify(report, null, 2))
+      return
+    }
+    console.log(formatRoboticsTcoSummary(report))
+    console.table(
+      report.sectors.map((s) => ({
+        sector: s.sector_group,
+        emp_k: s.sector_emp_k,
+        loaded_usd: s.wtd_loaded_annual_wage_usd,
+        be_capex: s.wtd_breakeven_capex_usd,
+        tco_wage_x: s.wtd_tco_wage_ratio_2030_mid,
+        r30_mid: s.wtd_rep_2030_mid_pct,
+        r35_mid: s.wtd_rep_2035_mid_pct,
+        r40_mid: s.wtd_rep_2040_mid_pct
       }))
     )
     return

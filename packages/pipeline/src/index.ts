@@ -39,6 +39,7 @@ import { ring1bCardsAdapter } from './adapters/ring1b-cards.ts'
 import { roboticsDeploymentsAdapter } from './adapters/robotics-deployments.ts'
 import { roboticsEconometricsAdapter } from './adapters/robotics-econometrics.ts'
 import { roboticsSpofClaimsAdapter } from './adapters/robotics-spof-claims.ts'
+import { roboticsTcoAdapter } from './adapters/robotics-tco.ts'
 import { scolaryAdapter } from './adapters/scolary.ts'
 import { screenspotProAdapter } from './adapters/screenspot-pro.ts'
 import { secEdgarAdapter } from './adapters/sec-edgar.ts'
@@ -176,7 +177,8 @@ export const ADAPTER_REGISTRY: readonly SyncAdapter[] = [
   roboticsSpofClaimsAdapter,
   laborUnemploymentAdapter,
   onetOewsAdapter,
-  roboticsEconometricsAdapter
+  roboticsEconometricsAdapter,
+  roboticsTcoAdapter
 ]
 
 export const getAdapterById = (id: string): SyncAdapter | undefined => ADAPTER_REGISTRY.find((a) => a.id === id)
@@ -345,6 +347,7 @@ export * from './adapters/ring1b-cards.ts'
 export * from './adapters/robotics-deployments.ts'
 export * from './adapters/robotics-econometrics.ts'
 export * from './adapters/robotics-spof-claims.ts'
+export * from './adapters/robotics-tco.ts'
 export * from './adapters/scolary.ts'
 export * from './adapters/screenspot-pro.ts'
 export * from './adapters/sec-edgar.ts'

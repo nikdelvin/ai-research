@@ -724,3 +724,15 @@
   canonical_targets: ["real_world_rcts", "sources"]
   refresh_cadence: annual
   caveats: "Fetches 23 OpenAlex CC0 work JSON records (metadata + abstract_inverted_index, avoiding paywalled publisher WAF-403 hosts) plus AboutAmazon Shreveport FC announcement and UC Berkeley Labor Center warehouse report. Reuses 10 canonical Amazon SEC 10-K & AboutAmazon sources (0 new duplicate URLs). Ring 2B physical_robotics rows are isolated from Phase 4 phase4-cards.ts and phase4-inventory.ts via RING2B_RCT_PILLAR."
+
+- id: bls-ecec
+  name: "U.S. Bureau of Labor Statistics — Employer Costs for Employee Compensation (ECEC Table 4)"
+  tier: A3
+  ring: "2B"
+  auth_mode: none
+  format: "HTML Table"
+  license_spdx: "Public-Domain"
+  endpoint_or_url: "https://www.bls.gov/news.release/ecec.t04.htm"
+  canonical_targets: ["occupation_exposure", "sources"]
+  refresh_cadence: quarterly
+  caveats: "Zero-auth HTML capture using polite User-Agent (ai-research/0.1). Extracts exact Total Comp / Wages employer-burden ratios across 11 occupational/industry series (USDL-26-1860, Sep 2026). Footnote 2 explicitly excludes agriculture, forestry, farming, and hunting (mapped to Private Service with 1.15x-1.45x sensitivity sweep)."

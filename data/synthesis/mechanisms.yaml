@@ -195,6 +195,13 @@
     firm-vs-market wedge flips 7/8 firm/plant (pos/mixed) vs. 4/6 local-market/worker-panel (negative displacement);
     Amazon AMR density jumped +88.0% (3,374.4->6,345.2/10k, 2022-2025) vs. -2.0% headcount from 2021 peak
     (1.608M->1.576M) while US NAICS 493 warehousing grew +123.7% (2015-2025).
+    Unit-economics & S-curve front (P5.07, E5, v_robotics_tco_replacement_curves / analyze:robotics-tco, BLS ECEC
+    Q3 2026 USDL-26-1860 1.2395x-1.5290x): central 2030 humanoid ($40k+$10k, 4yr, 18% maint, 1:8 teleop) costs
+    $31,686/yr (2-shift) vs $63,373/yr (1-shift; conservative 1:3 $214,678/yr; AMR $7,459/yr), clearing DE $97.9k
+    (0.3419x), US auto $73.8k (0.4326x), EU $69.2k (0.4460x), KR $48.9k (0.6120x), JP $38.0k (0.7642x) — NOT CN
+    $12.5k (2.0747x Western / 1.3748x domestic $22k+$5k). US 2035 mid gross replacement spans 33.53% auto / 26.10%
+    warehousing / 14.94%-15.43% food-cleaning-retail vs 3.23%-4.20% eldercare-construction-ag (0.70% white-collar
+    physical control), implying 1,828.3k units/yr (303.0% of global IFR 2025 flow).
   linked_blocker_ids:
     - blk/macro-demand-fiscal-shock
   favors_regime_ids:

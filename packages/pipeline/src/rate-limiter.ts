@@ -69,7 +69,9 @@ export const DEFAULT_PROVIDER_LIMITS: Readonly<Record<string, ProviderRateLimit>
   'onet-database': { minIntervalMs: 400, maxConcurrent: 1 },
   'bls-oews': { minIntervalMs: 500, maxConcurrent: 1 },
   'robotics-econometrics': { minIntervalMs: 300, maxConcurrent: 2 },
-  'robotics-econometrics-sources': { minIntervalMs: 300, maxConcurrent: 2 }
+  'robotics-econometrics-sources': { minIntervalMs: 300, maxConcurrent: 2 },
+  'robotics-tco': { minIntervalMs: 500, maxConcurrent: 1 },
+  'bls-ecec': { minIntervalMs: 500, maxConcurrent: 1 }
 }
 
 const createAbortError = (signal: AbortSignal): Error => {

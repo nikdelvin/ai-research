@@ -137,7 +137,12 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(existsSync(dbResult.dbPath)).toBe(true)
       expect(existsSync(dbResult.croissantPath)).toBe(true)
       expect(dbResult.ftsIndexedRows).toBeGreaterThanOrEqual(200)
-      expect(dbResult.viewsWritten.length).toBe(55)
+      expect(dbResult.viewsWritten.length).toBe(56)
+      expect(existsSync(join(tmpDist, 'views', 'v_robotics_tco_replacement_curves.json'))).toBe(true)
+      const tcoCurveRows = JSON.parse(
+        readFileSync(join(tmpDist, 'views', 'v_robotics_tco_replacement_curves.json'), 'utf-8')
+      ) as { sector_group: string; soc_count: number }[]
+      expect(tcoCurveRows.length).toBe(9)
       expect(existsSync(join(tmpDist, 'views', 'v_robotics_causal_econometrics.json'))).toBe(true)
       const robEconRows = JSON.parse(
         readFileSync(join(tmpDist, 'views', 'v_robotics_causal_econometrics.json'), 'utf-8')
@@ -7300,6 +7305,142 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
         )
       ).toBe(true)
       expect(rep.errors.some((e) => e.message.includes('Pass 4al 5-regime coverage lock'))).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  })
+
+  test('validator Pass 4am enforces P5.07 TCO completeness, E5 tier, arithmetic parity, 9-cell monotonicity, white-collar cap, and FK hygiene', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p4am-'))
+    try {
+      cpSync(join(REPO_ROOT, 'data'), join(tmp, 'data'), { recursive: true })
+      const occPath = join(tmp, 'data', 'robotics', 'occupation-exposure.jsonl')
+      const baseP507 = {
+        soc_or_isco_code: '51-2090',
+        title: 'Pass 4am Fixture',
+        sector_group: 'automotive_assembly',
+        country_iso2: 'US',
+        employment_thousands: 100,
+        median_annual_wage_usd: 50000,
+        median_hourly_wage_usd: 24.04,
+        annual_wage_p10_usd: 35000,
+        annual_wage_p90_usd: 75000,
+        cognitive_automation_exposure_0_1: 0.1,
+        physical_repetitive_exposure_0_1: 0.5,
+        moravec_dexterity_barrier_1_5: 3,
+        onet_soc_codes: ['51-2092.00'],
+        onet_version: '31.1',
+        oews_period: '2025-05',
+        onet_dexterity_im_1_5: 3.1,
+        onet_unstructured_env_cx_1_5: 2.5,
+        onet_physical_proximity_cx_1_5: 3.0,
+        onet_routine_motion_cx_1_5: 3.8,
+        onet_physical_handling_im_1_5: 4.1,
+        onet_indoors_controlled_cx_1_5: 3.8,
+        robot_fte_breakeven_capex_usd: 110000,
+        employer_benefit_multiplier: 1.5,
+        fully_loaded_annual_wage_usd: 75000,
+        robot_fte_annual_tco_mid_usd: 30000,
+        tco_wage_ratio_2030_mid: 0.4,
+        replacement_rate_2030_low_pct: 2,
+        replacement_rate_2030_mid_pct: 5,
+        replacement_rate_2030_high_pct: 10,
+        replacement_rate_2035_low_pct: 6,
+        replacement_rate_2035_mid_pct: 12,
+        replacement_rate_2035_high_pct: 20,
+        replacement_rate_2040_low_pct: 10,
+        replacement_rate_2040_mid_pct: 18,
+        replacement_rate_2040_high_pct: 30,
+        tco_model_evidence_tier: 'E5_STRUCTURAL_ESTIMATE',
+        tco_model_source_ids: ['src-oews-may-2025-nat'],
+        tco_model_notes: 'Pass 4am fixture note.',
+        notes: 'Pass 4am empirical baseline note.',
+        source_id: 'src-onet-31-1-db',
+        secondary_source_ids: ['src-oews-may-2025-nat']
+      }
+      const badRows = [
+        {
+          ...baseP507,
+          occ_id: 'p4am-missing-tier',
+          soc_or_isco_code: '51-2090',
+          robot_fte_breakeven_capex_usd: null,
+          tco_model_evidence_tier: 'E1_DISCLOSED_EXACT',
+          tco_model_source_ids: []
+        },
+        {
+          ...baseP507,
+          occ_id: 'p4am-arith-drift',
+          soc_or_isco_code: '51-2028',
+          fully_loaded_annual_wage_usd: 85000,
+          tco_wage_ratio_2030_mid: 0.9
+        },
+        {
+          ...baseP507,
+          occ_id: 'p4am-wc-cap',
+          soc_or_isco_code: '15-1252',
+          sector_group: 'white_collar_reference',
+          physical_repetitive_exposure_0_1: 0.05,
+          replacement_rate_2030_mid_pct: 2.5,
+          replacement_rate_2030_high_pct: 3.0,
+          replacement_rate_2035_low_pct: 2.5,
+          replacement_rate_2035_mid_pct: 3.0,
+          replacement_rate_2035_high_pct: 4.0,
+          replacement_rate_2040_low_pct: 3.0,
+          replacement_rate_2040_mid_pct: 4.0,
+          replacement_rate_2040_high_pct: 6.0
+        },
+        {
+          ...baseP507,
+          occ_id: 'p4am-dup-fk',
+          soc_or_isco_code: '53-7062',
+          sector_group: 'warehousing_logistics',
+          tco_model_source_ids: ['src-oews-may-2025-nat', 'src-oews-may-2025-nat', 'src-onet-31-1-db']
+        }
+      ]
+      writeFileSync(occPath, `${badRows.map((r) => JSON.stringify(r)).join('\n')}\n`, 'utf-8')
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(
+        rep.errors.some(
+          (e) => e.location.includes('p4am-missing-tier') && e.message.includes('Pass 4am TCO completeness violation')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) => e.location.includes('p4am-missing-tier') && e.message.includes('Pass 4am E5 tier lock violation')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.location.includes('p4am-missing-tier') &&
+            e.message.includes('Pass 4am tco_model_source_ids hygiene violation: must be non-empty')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) => e.location.includes('p4am-arith-drift') && e.message.includes('Pass 4am loaded-wage parity violation')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.location.includes('p4am-arith-drift') && e.message.includes('Pass 4am TCO/wage ratio parity violation')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.location.includes('p4am-wc-cap') &&
+            e.message.includes('Pass 4am white-collar physical-only ceiling violation')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some((e) => e.location.includes('p4am-dup-fk') && e.message.includes('contains duplicate entries'))
+      ).toBe(true)
+      expect(
+        rep.errors.some((e) => e.location.includes('p4am-dup-fk') && e.message.includes('repeats primary source_id'))
+      ).toBe(true)
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }

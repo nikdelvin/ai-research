@@ -1,4 +1,4 @@
-import type { OccupationAutomationExposureInput, PrimarySource } from '@ai-research/schema'
+import { EvidenceTierSchema, type OccupationAutomationExposureInput, type PrimarySource } from '@ai-research/schema'
 import { parseCsvObjects } from '../csv.ts'
 import { sanitizeSlug } from '../http-cache.ts'
 import type { SyncAdapter, SyncContext } from '../index.ts'
@@ -692,6 +692,17 @@ const collectChildElementMean = (
 const nullableNumber = (value: unknown): number | null =>
   typeof value === 'number' && Number.isFinite(value) ? value : null
 
+const nullableString = (value: unknown): string | null =>
+  typeof value === 'string' && value.trim().length > 0 ? value : null
+
+const nullableEvidenceTier = (value: unknown): OccupationAutomationExposureInput['tco_model_evidence_tier'] => {
+  const parsed = EvidenceTierSchema.safeParse(value)
+  return parsed.success ? parsed.data : null
+}
+
+const stringArray = (value: unknown): string[] =>
+  Array.isArray(value) ? value.filter((item): item is string => typeof item === 'string' && item.length > 0) : []
+
 export interface BuildExposureParams {
   readonly oews: ParsedOewsNational
   readonly abilities: ReadonlyMap<string, ReadonlyMap<string, number>>
@@ -782,8 +793,19 @@ export const buildOccupationExposureRows = (params: BuildExposureParams): Occupa
     const preserved2030Low = existing ? nullableNumber(existing.replacement_rate_2030_low_pct) : null
     const preserved2030Mid = existing ? nullableNumber(existing.replacement_rate_2030_mid_pct) : null
     const preserved2030High = existing ? nullableNumber(existing.replacement_rate_2030_high_pct) : null
+    const preserved2035Low = existing ? nullableNumber(existing.replacement_rate_2035_low_pct) : null
     const preserved2035Mid = existing ? nullableNumber(existing.replacement_rate_2035_mid_pct) : null
+    const preserved2035High = existing ? nullableNumber(existing.replacement_rate_2035_high_pct) : null
+    const preserved2040Low = existing ? nullableNumber(existing.replacement_rate_2040_low_pct) : null
     const preserved2040Mid = existing ? nullableNumber(existing.replacement_rate_2040_mid_pct) : null
+    const preserved2040High = existing ? nullableNumber(existing.replacement_rate_2040_high_pct) : null
+    const preservedBenefitMult = existing ? nullableNumber(existing.employer_benefit_multiplier) : null
+    const preservedLoadedWage = existing ? nullableNumber(existing.fully_loaded_annual_wage_usd) : null
+    const preservedRobotTco = existing ? nullableNumber(existing.robot_fte_annual_tco_mid_usd) : null
+    const preservedTcoWageRatio = existing ? nullableNumber(existing.tco_wage_ratio_2030_mid) : null
+    const preservedTcoTier = existing ? nullableEvidenceTier(existing.tco_model_evidence_tier) : null
+    const preservedTcoSourceIds = existing ? stringArray(existing.tco_model_source_ids) : []
+    const preservedTcoNotes = existing ? nullableString(existing.tco_model_notes) : null
 
     const secondarySources: string[] = [SRC_OEWS_MAY_2025, SRC_ELOUNDOU_2024]
     if (feltenScore !== null) secondarySources.push(SRC_FELTEN_2021)
@@ -817,8 +839,19 @@ export const buildOccupationExposureRows = (params: BuildExposureParams): Occupa
       replacement_rate_2030_low_pct: preserved2030Low,
       replacement_rate_2030_mid_pct: preserved2030Mid,
       replacement_rate_2030_high_pct: preserved2030High,
+      replacement_rate_2035_low_pct: preserved2035Low,
       replacement_rate_2035_mid_pct: preserved2035Mid,
+      replacement_rate_2035_high_pct: preserved2035High,
+      replacement_rate_2040_low_pct: preserved2040Low,
       replacement_rate_2040_mid_pct: preserved2040Mid,
+      replacement_rate_2040_high_pct: preserved2040High,
+      employer_benefit_multiplier: preservedBenefitMult,
+      fully_loaded_annual_wage_usd: preservedLoadedWage,
+      robot_fte_annual_tco_mid_usd: preservedRobotTco,
+      tco_wage_ratio_2030_mid: preservedTcoWageRatio,
+      tco_model_evidence_tier: preservedTcoTier,
+      tco_model_source_ids: preservedTcoSourceIds,
+      tco_model_notes: preservedTcoNotes,
       onet_soc_codes: [...entry.onetCodes],
       onet_version: ONET_VERSION,
       oews_period: OEWS_PERIOD,

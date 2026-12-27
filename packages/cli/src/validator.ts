@@ -5301,6 +5301,176 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     }
   }
 
+  // Pass 4am: P5.07 Ring 2B robot-FTE TCO & 2030-2040 replacement S-curve completeness,
+  // arithmetic parity, 9-cell monotonicity, white-collar physical-only ceiling & FK uniqueness
+  const hasP507TcoModeledRows = parsed.occupation_exposure.some(
+    (row) => row.tco_model_evidence_tier !== null || row.fully_loaded_annual_wage_usd !== null
+  )
+  if (hasP507TcoModeledRows) {
+    for (let i = 0; i < parsed.occupation_exposure.length; i += 1) {
+      const row = parsed.occupation_exposure[i]
+      if (!row) continue
+      const occId = String(row.occ_id ?? i)
+      const loc = `${loaded.occupation_exposure.filePath}#${occId}`
+      const sectorGroup = typeof row.sector_group === 'string' ? row.sector_group : ''
+      const primarySourceId = typeof row.source_id === 'string' ? row.source_id : ''
+      const medianAnnual = typeof row.median_annual_wage_usd === 'number' ? row.median_annual_wage_usd : null
+      const benefitMult = typeof row.employer_benefit_multiplier === 'number' ? row.employer_benefit_multiplier : null
+      const loadedWage = typeof row.fully_loaded_annual_wage_usd === 'number' ? row.fully_loaded_annual_wage_usd : null
+      const robotTco = typeof row.robot_fte_annual_tco_mid_usd === 'number' ? row.robot_fte_annual_tco_mid_usd : null
+      const tcoWageRatio = typeof row.tco_wage_ratio_2030_mid === 'number' ? row.tco_wage_ratio_2030_mid : null
+      const breakeven = typeof row.robot_fte_breakeven_capex_usd === 'number' ? row.robot_fte_breakeven_capex_usd : null
+      const tier = typeof row.tco_model_evidence_tier === 'string' ? row.tco_model_evidence_tier : null
+      const tcoNotes = typeof row.tco_model_notes === 'string' ? row.tco_model_notes : null
+
+      const r30l = typeof row.replacement_rate_2030_low_pct === 'number' ? row.replacement_rate_2030_low_pct : null
+      const r30m = typeof row.replacement_rate_2030_mid_pct === 'number' ? row.replacement_rate_2030_mid_pct : null
+      const r30h = typeof row.replacement_rate_2030_high_pct === 'number' ? row.replacement_rate_2030_high_pct : null
+      const r35l = typeof row.replacement_rate_2035_low_pct === 'number' ? row.replacement_rate_2035_low_pct : null
+      const r35m = typeof row.replacement_rate_2035_mid_pct === 'number' ? row.replacement_rate_2035_mid_pct : null
+      const r35h = typeof row.replacement_rate_2035_high_pct === 'number' ? row.replacement_rate_2035_high_pct : null
+      const r40l = typeof row.replacement_rate_2040_low_pct === 'number' ? row.replacement_rate_2040_low_pct : null
+      const r40m = typeof row.replacement_rate_2040_mid_pct === 'number' ? row.replacement_rate_2040_mid_pct : null
+      const r40h = typeof row.replacement_rate_2040_high_pct === 'number' ? row.replacement_rate_2040_high_pct : null
+
+      // 1. Completeness & E5 tier lock
+      const missingTcoFields: string[] = []
+      if (breakeven === null) missingTcoFields.push('robot_fte_breakeven_capex_usd')
+      if (benefitMult === null) missingTcoFields.push('employer_benefit_multiplier')
+      if (loadedWage === null) missingTcoFields.push('fully_loaded_annual_wage_usd')
+      if (robotTco === null) missingTcoFields.push('robot_fte_annual_tco_mid_usd')
+      if (tcoWageRatio === null) missingTcoFields.push('tco_wage_ratio_2030_mid')
+      if (r30l === null) missingTcoFields.push('replacement_rate_2030_low_pct')
+      if (r30m === null) missingTcoFields.push('replacement_rate_2030_mid_pct')
+      if (r30h === null) missingTcoFields.push('replacement_rate_2030_high_pct')
+      if (r35l === null) missingTcoFields.push('replacement_rate_2035_low_pct')
+      if (r35m === null) missingTcoFields.push('replacement_rate_2035_mid_pct')
+      if (r35h === null) missingTcoFields.push('replacement_rate_2035_high_pct')
+      if (r40l === null) missingTcoFields.push('replacement_rate_2040_low_pct')
+      if (r40m === null) missingTcoFields.push('replacement_rate_2040_mid_pct')
+      if (r40h === null) missingTcoFields.push('replacement_rate_2040_high_pct')
+      if (tcoNotes === null || tcoNotes.trim().length === 0) missingTcoFields.push('tco_model_notes')
+      if (missingTcoFields.length > 0) {
+        errors.push({
+          pass: 'policy',
+          table: 'occupation_exposure',
+          location: loc,
+          message: `Pass 4am TCO completeness violation: missing ${missingTcoFields.join(', ')}`
+        })
+      }
+      if (tier !== 'E5_STRUCTURAL_ESTIMATE') {
+        errors.push({
+          pass: 'policy',
+          table: 'occupation_exposure',
+          location: loc,
+          message: `Pass 4am E5 tier lock violation: tco_model_evidence_tier must be "E5_STRUCTURAL_ESTIMATE" (got "${String(tier)}")`
+        })
+      }
+
+      // 2. Arithmetic parity (<= 0.5% loaded wage, <= 0.01 TCO/wage ratio)
+      if (medianAnnual !== null && benefitMult !== null && loadedWage !== null && loadedWage > 0) {
+        const expectedLoaded = medianAnnual * benefitMult
+        const relDiff = Math.abs(loadedWage - expectedLoaded) / loadedWage
+        if (relDiff > 0.005) {
+          errors.push({
+            pass: 'policy',
+            table: 'occupation_exposure',
+            location: loc,
+            message: `Pass 4am loaded-wage parity violation: fully_loaded_annual_wage_usd (${loadedWage}) diverges ${(relDiff * 100).toFixed(2)}% from median * multiplier (${expectedLoaded.toFixed(2)})`
+          })
+        }
+      }
+      if (robotTco !== null && loadedWage !== null && loadedWage > 0 && tcoWageRatio !== null) {
+        const expectedRatio = robotTco / loadedWage
+        if (Math.abs(tcoWageRatio - expectedRatio) > 0.01) {
+          errors.push({
+            pass: 'policy',
+            table: 'occupation_exposure',
+            location: loc,
+            message: `Pass 4am TCO/wage ratio parity violation: tco_wage_ratio_2030_mid (${tcoWageRatio}) diverges from TCO/loaded (${expectedRatio.toFixed(4)})`
+          })
+        }
+      }
+
+      // 3. Full 9-cell uncertainty & temporal monotonicity
+      if (
+        r30l !== null &&
+        r30m !== null &&
+        r30h !== null &&
+        r35l !== null &&
+        r35m !== null &&
+        r35h !== null &&
+        r40l !== null &&
+        r40m !== null &&
+        r40h !== null
+      ) {
+        if (
+          r30l > r30m ||
+          r30m > r30h ||
+          r35l > r35m ||
+          r35m > r35h ||
+          r40l > r40m ||
+          r40m > r40h ||
+          r30l > r35l ||
+          r35l > r40l ||
+          r30m > r35m ||
+          r35m > r40m ||
+          r30h > r35h ||
+          r35h > r40h
+        ) {
+          errors.push({
+            pass: 'policy',
+            table: 'occupation_exposure',
+            location: loc,
+            message:
+              'Pass 4am 9-cell monotonicity violation: requires low <= mid <= high at every horizon and 2030 <= 2035 <= 2040 across all 3 tracks'
+          })
+        }
+      }
+
+      // 4. White-collar physical-only ceiling
+      if (sectorGroup === 'white_collar_reference') {
+        if ((r30m !== null && r30m > 2.0) || (r40h !== null && r40h > 5.0)) {
+          errors.push({
+            pass: 'policy',
+            table: 'occupation_exposure',
+            location: loc,
+            message: `Pass 4am white-collar physical-only ceiling violation: 2030_mid=${String(r30m)} (max 2.0%), 2040_high=${String(r40h)} (max 5.0%)`
+          })
+        }
+      }
+
+      // 5. tco_model_source_ids hygiene
+      const tcoSources = Array.isArray(row.tco_model_source_ids)
+        ? row.tco_model_source_ids.filter((s): s is string => typeof s === 'string')
+        : []
+      if (tcoSources.length === 0) {
+        errors.push({
+          pass: 'policy',
+          table: 'occupation_exposure',
+          location: loc,
+          message: 'Pass 4am tco_model_source_ids hygiene violation: must be non-empty'
+        })
+      }
+      if (new Set(tcoSources).size !== tcoSources.length) {
+        errors.push({
+          pass: 'policy',
+          table: 'occupation_exposure',
+          location: loc,
+          message: 'Pass 4am tco_model_source_ids hygiene violation: contains duplicate entries'
+        })
+      }
+      if (tcoSources.includes(primarySourceId)) {
+        errors.push({
+          pass: 'policy',
+          table: 'occupation_exposure',
+          location: loc,
+          message: `Pass 4am tco_model_source_ids hygiene violation: repeats primary source_id "${primarySourceId}"`
+        })
+      }
+    }
+  }
+
   const totalRows = Object.values(counts).reduce((acc, n) => acc + n, 0)
 
   return {
