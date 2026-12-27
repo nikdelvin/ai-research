@@ -432,7 +432,10 @@
     stripping: RAND RR-A2849-1 (38 vectors, SL1-SL5), Anthropic ASL-3 (>100 controls, egress caps), LLaMA-1 PR#73 (3d
     leak), HarmBench openness gap (L0 85.73% vs L1 59.47% / L2 61.88%), QLoRA <$200 (78.9%->0.5%), single-direction
     abliteration (Qwen 72B 8.5%->78.0%, -0.7pp MMLU), TAR (31.3% vs 57.7% RMU WMDP Bio), and EU AI Act Art. 53(2) vs
-    Art. 55 (>10^25 FLOPs).
+    Art. 55 (>10^25 FLOPs). P4.29 (analyze:cbrn: 28 rows, 0 confirmed incidents) confirms why open-weight diffusion
+    shifts biosecurity leverage downstream: API classifiers (+0.38% false refusal, +23.7% overhead) disappear on local
+    weights, while model-agnostic nucleic-acid screening (IGSC ~80% -> IBBIS $0 software, HHS 50 nt, EO 14292) guards
+    the physical acquisition chokepoint even as SecureBio VCT (o3 43.8% vs 22.1% PhD) and UK AISI (4.7x odds) rise.
   linked_blocker_ids:
     - blk/adversarial-agentic-security
     - blk/liability-insurability-trust
@@ -476,6 +479,13 @@
     - src-weight-ntia-open-weights-2024
     - src-weight-eu-ai-act-art53-2024
     - src-weight-eu-ai-act-art55-2024
+    - src-cbrn-arxiv-2501-18837-constitutional-classifiers
+    - src-cbrn-arxiv-2504-16137-vct
+    - src-cbrn-uk-aisi-frontier-trends-2025
+    - src-cbrn-ibbis-common-mechanism
+    - src-cbrn-igsc-protocol-v3-2024
+    - src-cbrn-pubmed-wittmann-2025
+    - src-cbrn-fr-eo-14292
 
 - id: mech-founder-concentration-governance-drift
   name: Concentrated Founder Control and Boardroom Schisms Driving Capital and Safety Governance Drift
@@ -511,7 +521,10 @@
     P4.25 claim audit (v_claim_audits: 39 claims, bun run audit-claims) confirms converging safety-policy softening
     amid race pressure — Anthropic RSP v3.0 (Feb 2026) dropped unilateral hard-pause triggers for a Roadmap/Risk Report,
     xAI published its RMF PDF 6 weeks post-Grok 4 launch (39.7%-39.9% HarmBench vs 98.0%-98.4% Claude 4/o3), and
-    pretraining E1 disclosures vanished across closed frontier labs outside E3 litigation (Bartz/Reddit/Kadrey/NYT)
+    pretraining E1 disclosures vanished across closed frontier labs outside E3 litigation (Bartz/Reddit/Kadrey/NYT);
+    P4.29 (13 liability_law policy milestones, 2023-2025) tracks parallel governance rebalancing — EO 14110 revoked by
+    EO 14179 and CA SB 1047 vetoed over compute-only liability (32/50 leading firms in CA), while CA SB 53 (TFAIA)
+    narrowed obligations to >$500M-revenue disclosures/whistleblowers and EO 14292 kept physical DNA screening alive.
   linked_blocker_ids:
     - blk/capex-depreciation-patience
     - blk/liability-insurability-trust
@@ -554,3 +567,8 @@
     - src-metr-common-elements-meta-2025
     - src-epoch-frontiermath-openai-funding-2025
     - src-simonwillison-llama4-lmarena-2025
+    - src-cbrn-ca-sb1047-veto-2024
+    - src-cbrn-ca-sb53-press-2025
+    - src-cbrn-fr-eo-14110
+    - src-cbrn-fr-eo-14179
+    - src-cbrn-eu-gpai-code-2025

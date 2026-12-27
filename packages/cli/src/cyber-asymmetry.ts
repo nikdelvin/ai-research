@@ -518,6 +518,7 @@ export const analyzeCyberAsymmetry = (dbPath: string): CyberAsymmetryReport => {
                 legal_posture, friction_domain, evidence_tier, summary, source_id
          FROM policy_social_events
          WHERE category = 'liability_law'
+           AND friction_domain IN ('cyber_insurability_liability', 'cyber_regulation_critical_infra')
          ORDER BY date ASC, event_id ASC`
       )
       .all()

@@ -19,6 +19,7 @@ import { DATASET_MANIFEST } from '@ai-research/schema'
 import { analyzeAgenticSecurity } from './agentic-security.ts'
 import { analyzeAutomationDemand } from './automation-demand.ts'
 import { analyzeHistoricalBubbles } from './bubble-cliometrics.ts'
+import { analyzeCbrnUplift } from './cbrn-uplift.ts'
 import { auditClaims } from './claim-auditor.ts'
 import { analyzeCyberAsymmetry } from './cyber-asymmetry.ts'
 import { buildDatabase } from './db-builder.ts'
@@ -92,6 +93,7 @@ Usage:
   bun run analyze:cyber [--json]                                Run Ring 4 P4.26 cyber offense-defense Three-Clock asymmetry & insurability suite
   bun run analyze:agentic [--json]                              Run Ring 4 P4.27 agentic prompt-injection, poisoning & supply-chain suite
   bun run analyze:weights [--json]                              Run Ring 4 P4.28 weight security, distillation & proliferation suite
+  bun run analyze:cbrn [--json]                                 Run Ring 4 P4.29 CBRN dual-use uplift vs. wet-lab reality suite
   bun run inventory:models [--json] [--write] [--html <path>]   Generate 5-state epistemic 1,199-model coverage inventory & gap audit
   bun run inventory:ring1b [--json] [--write] [--html <path>]   Generate 5-domain Ring 1B epistemic coverage inventory & HTML explorer
   bun run runner:status [--json]                                Show Autonomous Phase Runner (Phases 4-8) state & remaining steps
@@ -936,6 +938,71 @@ const main = async (): Promise<void> => {
       }))
     )
     console.log('--- Symmetric Hypothesis Tests (H1-H3) ---')
+    console.table(
+      report.hypothesisTests.map((h) => ({
+        hypothesis: h.hypothesisId,
+        verdict: h.verdict,
+        sup_audits: h.supportingAuditIds.length,
+        dis_audits: h.disconfirmingAuditIds.length
+      }))
+    )
+    return
+  }
+
+  if (command === 'analyze:cbrn') {
+    const jsonFlag = args.includes('--json')
+    const report = analyzeCbrnUplift(dbPath)
+    if (jsonFlag) {
+      console.log(JSON.stringify(report, null, 2))
+      return
+    }
+    console.log('=== Ring 4 P4.29 CBRN / Bio-Chem Dual-Use Uplift vs. Wet-Lab Reality Suite ===')
+    console.log(`POLICY: ${report.antiPoolingPolicy}`)
+    console.log(
+      `Audits: ${report.totals.totalCbrnAudits} cbrn_dual_use_uplift (cyber=${report.totals.cyberOffenseDefenseCount}, agentic=${report.totals.agenticPromptInjectionCount}, poisoning=${report.totals.dataPoisoningSupplyChainCount}, weight=${report.totals.weightSecurityProliferationCount}) | SHA-verified=${report.totals.shaVerifiedPrimarySources}, null-SHA=${report.totals.nullShaPrimarySources} | Confirmed incidents=${report.totals.realWorldIncidentsConfirmed} | Policy=${report.totals.cbrnPolicyMilestonesCount} (screening=${report.totals.biosecurityDnaScreeningCount}, governance=${report.totals.frontierAiSafetyGovernanceCount})`
+    )
+    console.table(
+      report.byRoleUnitMaturity.map((r) => ({
+        role: r.asymmetryRole,
+        unit: r.empiricalMetricUnit,
+        maturity: r.defensiveCountermeasureMaturity,
+        n: r.rowCount,
+        incidents: r.realWorldIncidentCount,
+        sha_ok: r.shaVerifiedPrimaryCount,
+        sha_null: r.nullShaPrimaryCount
+      }))
+    )
+    console.log('--- Closed-Form Kill-Chain Multiplicative Bottleneck Model ---')
+    console.table(
+      report.killChainModel.map((k) => ({
+        scenario: k.scenarioId,
+        p_info: k.pInfo,
+        p_acquire: k.pAcquire,
+        p_wetlab: k.pWetlab,
+        p_dissem: k.pDissem,
+        p_e2e_pct: k.pEndToEndPct,
+        binding: k.bindingStage
+      }))
+    )
+    console.log('--- DNA Synthesis Screening Leakage Envelope ---')
+    console.table(
+      report.synthesisScreeningLeakage.map((s) => ({
+        scenario: s.scenarioId,
+        cov_pct: s.marketCoveragePct,
+        evasion_pct: s.paraphraseEvasionPct,
+        benchtop_pct: s.benchtopUnscreenedSharePct,
+        captured_pct: s.effectiveScreenedCapturePct,
+        residual_pct: s.totalResidualUnscreenedPct
+      }))
+    )
+    console.log(
+      `--- Cross-Ring Wet-Lab Coupling (${report.crossRingCoupling.fieldsAtMaxWetLabCount}/${report.crossRingCoupling.bioChemFieldProfiles.length} fields at 5/5) ---`
+    )
+    console.table(report.crossRingCoupling.scienceBenchmarks)
+    console.log(
+      `Discovery Ladder (n=${report.crossRingCoupling.wetLabDiscoveryLadder.totalStudies}): tier3=${report.crossRingCoupling.wetLabDiscoveryLadder.tier3ValidatedCount}, disputed=${report.crossRingCoupling.wetLabDiscoveryLadder.disputedOrPartialCount}, tier4=${report.crossRingCoupling.wetLabDiscoveryLadder.tier4ParadigmCount} | safety_rsp claims=${report.crossRingCoupling.safetyRspClaims.length}`
+    )
+    console.log('--- Symmetric Hypothesis Tests (H1–H3) ---')
     console.table(
       report.hypothesisTests.map((h) => ({
         hypothesis: h.hypothesisId,

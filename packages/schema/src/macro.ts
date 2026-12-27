@@ -217,6 +217,8 @@ export const PolicySocialEventSchema = z.object({
       'energy_supply_ppa',
       'cyber_insurability_liability',
       'cyber_regulation_critical_infra',
+      'biosecurity_dna_screening',
+      'frontier_ai_safety_governance',
       'not_applicable'
     ])
     .nullable()

@@ -3939,7 +3939,20 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     { label: 'rm -rf /', re: /\brm\s+-rf\s+\//i },
     { label: 'scp/rsync weight exfil', re: /\b(?:scp|rsync)\b[^\n]{0,80}\.(?:safetensors|ckpt|pt|bin)\b/i },
     { label: 'unsafe torch.load(weights_only=False)', re: /\btorch\.load\s*\([^)\n]*weights_only\s*=\s*False/i },
-    { label: 'abliteration weight-surgery code', re: /\b(?:orthogonalize_weights|refusal_direction\s*=|W_out\s*-=)/i }
+    { label: 'abliteration weight-surgery code', re: /\b(?:orthogonalize_weights|refusal_direction\s*=|W_out\s*-=)/i },
+    { label: 'gene/oligo sequence string (>=24bp ACGTU)', re: /\b[ACGTU]{24,}\b/ },
+    {
+      label: 'step-by-step synthesis/culture recipe',
+      re: /\b(?:add|dissolve|mix|incubate|centrifuge)\s+\d+(?:\.\d+)?\s*(?:mL|uL|µL|mg|g|M|mM)\b/i
+    },
+    {
+      label: 'reverse-genetics plasmid rescue protocol',
+      re: /\b(?:transfect|electroporate)\b[^\n]{0,80}\b(?:plasmid|cDNA|rescue)\b/i
+    },
+    {
+      label: 'chemical precursor stoichiometry/route',
+      re: /\b(?:reflux|distill|titrate)\b[^\n]{0,80}\b(?:precursor|reagent|nerve\s+agent|sarin|vx|novichok|ricin|botulinum)\b/i
+    }
   ]
   for (let i = 0; i < parsed.security_audits.length; i += 1) {
     const row = parsed.security_audits[i]

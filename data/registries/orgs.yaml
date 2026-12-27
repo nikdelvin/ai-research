@@ -1949,3 +1949,84 @@
   founded_year: 2022
   official_urls:
     - "https://www.safe.ai"
+
+- id: ibbis
+  name: "International Biosecurity and Biosafety Initiative for Science (IBBIS)"
+  org_type: eval_org
+  country_iso2: CH
+  sec_cik: null
+  founded_year: 2024
+  official_urls:
+    - "https://ibbis.bio"
+
+- id: igsc
+  name: "International Gene Synthesis Consortium (IGSC)"
+  org_type: eval_org
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2009
+  official_urls:
+    - "https://genesynthesisconsortium.org"
+
+- id: nti
+  name: "Nuclear Threat Initiative (NTI)"
+  org_type: eval_org
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2001
+  official_urls:
+    - "https://www.nti.org"
+
+- id: securebio
+  name: "SecureBio"
+  org_type: eval_org
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2022
+  official_urls:
+    - "https://securebio.org"
+
+- id: futurehouse
+  name: "FutureHouse"
+  org_type: eval_org
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2023
+  official_urls:
+    - "https://www.futurehouse.org"
+
+- id: epfl
+  name: "École Polytechnique Fédérale de Lausanne (EPFL)"
+  org_type: academic
+  country_iso2: CH
+  sec_cik: null
+  founded_year: 1969
+  official_urls:
+    - "https://www.epfl.ch"
+
+- id: us-hhs
+  name: "U.S. Department of Health and Human Services (HHS / ASPR)"
+  org_type: sovereign
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1953
+  official_urls:
+    - "https://www.hhs.gov"
+
+- id: us-ostp
+  name: "White House Office of Science and Technology Policy (OSTP)"
+  org_type: sovereign
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1976
+  official_urls:
+    - "https://www.whitehouse.gov/ostp/"
+
+- id: california-legislature
+  name: "California State Legislature & Office of the Governor"
+  org_type: sovereign
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1850
+  official_urls:
+    - "https://www.gov.ca.gov"

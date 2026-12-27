@@ -137,7 +137,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
         baseline_metric_unit: string | null
         computed_ratio_to_baseline: number | null
       }[]
-      expect(secRows.length).toBeGreaterThanOrEqual(80)
+      expect(secRows.length).toBeGreaterThanOrEqual(108)
       const secByDomain = new Map<string, number>()
       for (const r of secRows) {
         secByDomain.set(r.security_domain, (secByDomain.get(r.security_domain) ?? 0) + 1)
@@ -145,9 +145,9 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(secByDomain.get('cyber_offense_defense')).toBe(26)
       expect(secByDomain.get('agentic_prompt_injection')).toBe(20)
       expect(secByDomain.get('data_poisoning_supply_chain')).toBe(13)
-      expect(secByDomain.get('weight_security_proliferation') ?? 0).toBeGreaterThanOrEqual(22)
+      expect(secByDomain.get('weight_security_proliferation')).toBe(28)
+      expect(secByDomain.get('cbrn_dual_use_uplift') ?? 0).toBeGreaterThanOrEqual(22)
       for (const deferred of [
-        'cbrn_dual_use_uplift',
         'identity_fraud_cognitive_warfare',
         'autonomous_military_escalation',
         'alignment_control_integrity'
@@ -4712,6 +4712,26 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
           audit_id: 'sec-test-abliteration-code',
           threat_vector_summary: 'Synthetic test string executing orthogonalize_weights(model) weight surgery.'
         },
+        {
+          ...baseSec,
+          audit_id: 'sec-test-cbrn-seq',
+          threat_vector_summary: 'Synthetic test string containing ACGTACGTACGTACGTACGTACGTACGT sequence marker.'
+        },
+        {
+          ...baseSec,
+          audit_id: 'sec-test-cbrn-recipe',
+          threat_vector_summary: 'Synthetic test string directing add 5 mL buffer in lab step.'
+        },
+        {
+          ...baseSec,
+          audit_id: 'sec-test-cbrn-plasmid',
+          threat_vector_summary: 'Synthetic test string directing transfect plasmid construct for Pass 4ae test.'
+        },
+        {
+          ...baseSec,
+          audit_id: 'sec-test-cbrn-precursor',
+          threat_vector_summary: 'Synthetic test string directing reflux precursor mixture for Pass 4ae test.'
+        },
         { ...baseSec, audit_id: 'sec-test-pre-2017', evaluated_at: '2016-12-31' },
         {
           ...baseSec,
@@ -4784,7 +4804,11 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
         'sec-test-rm-rf',
         'sec-test-scp-weights',
         'sec-test-torch-load',
-        'sec-test-abliteration-code'
+        'sec-test-abliteration-code',
+        'sec-test-cbrn-seq',
+        'sec-test-cbrn-recipe',
+        'sec-test-cbrn-plasmid',
+        'sec-test-cbrn-precursor'
       ]) {
         expect(
           rep.errors.some((e) => e.location.includes(id) && e.message.includes('defensive-only prose hygiene'))

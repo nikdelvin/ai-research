@@ -25,6 +25,7 @@
     "analyze:cyber": "bun packages/cli/src/index.ts analyze:cyber",
     "analyze:agentic": "bun packages/cli/src/index.ts analyze:agentic",
     "analyze:weights": "bun packages/cli/src/index.ts analyze:weights",
+    "analyze:cbrn": "bun packages/cli/src/index.ts analyze:cbrn",
     "inventory:models": "bun packages/cli/src/index.ts inventory:models",
     "inventory:ring1b": "bun packages/cli/src/index.ts inventory:ring1b",
     "runner:status": "bun packages/cli/src/index.ts runner:status",

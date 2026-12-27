@@ -137,7 +137,7 @@
   order: 7
   name: "Physical, Wet-Lab, and Experimental Feedback Latency (Moravec 2.0)"
   ring: "1-2"
-  mechanism: "Biology, chemistry, materials synthesis, clinical trials, and semiconductor fabrication are governed by irreducible physical clock speeds, biological incubation times, and physical instrumentation that GPU compute alone cannot compress. P4.24 (v_ecological_ground_truth) documents the screening-vs-physical wall: GNoME's 2.2M DFT predictions faced novelty critique (Cheetham & Seshadri 2024) and A-Lab yielded 0/43 independently confirmed novel materials (Leeman et al. 2024), while AI-native drugs achieved 80-90% Phase I safety but ~40% historical-parity Phase II efficacy (Jayatunga et al. 2024) — contrasting with tier3 validated artifacts (AlphaFold 2 CASP14, Halicin 8/23, MRSA GNN, AlphaProteo, Rentosertib Phase 2a +98.4 mL FVC vs -20.3 mL placebo still awaiting Phase 3)."
+  mechanism: "Biology, chemistry, materials synthesis, clinical trials, and semiconductor fabrication are governed by irreducible physical clock speeds, biological incubation times, and physical instrumentation that GPU compute alone cannot compress. P4.24 (v_ecological_ground_truth) documents the screening-vs-physical wall: GNoME's 2.2M DFT predictions faced novelty critique (Cheetham & Seshadri 2024) and A-Lab yielded 0/43 independently confirmed novel materials (Leeman et al. 2024), while AI-native drugs achieved 80-90% Phase I safety but ~40% historical-parity Phase II efficacy (Jayatunga et al. 2024) — contrasting with tier3 validated artifacts (AlphaFold 2 CASP14, Halicin 8/23, MRSA GNN, AlphaProteo, Rentosertib Phase 2a +98.4 mL FVC vs -20.3 mL placebo still awaiting Phase 3). P4.29 (v_security_threat_audits / analyze:cbrn: 28 cbrn_dual_use_uplift rows, 0 confirmed incidents) adds dual-use nuance: 2025 reasoning models jumped past 2024 null-uplift RCTs (RAND RR-A2977-2; OpenAI n=100) on written troubleshooting (SecureBio VCT o3 43.8% vs 22.1% PhD virologists; UK AISI 4.7x protocol-rubric odds, +60% Q&A, +90% troubleshooting), yet 8/8 life/chem/med/materials fields sit at 5/5 wet-lab dependency, making model-agnostic physical DNA screening (IGSC ~80% -> free IBBIS Common Mechanism, HHS 50 nt, OSTP, EO 14292, Wittmann Science 2025 patches across 76,089 variants) the dominant defense leverage vs. compute-only bans."
   affected_field_ids:
     - field/biochemistry-molecular-biology
     - field/chemistry
@@ -155,10 +155,19 @@
     - src-discovery-wong-2024-mrsa
     - src-lab-blog-google-deepmind-alphaproteo
     - src-discovery-xu-2025-rentosertib-p2a
+    - src-cbrn-rand-rra2977-2-2024
+    - src-cbrn-openai-bio-early-warning-2024
+    - src-cbrn-uk-aisi-frontier-trends-2025
+    - src-cbrn-arxiv-2504-16137-vct
+    - src-cbrn-ibbis-common-mechanism
+    - src-cbrn-igsc-protocol-v3-2024
+    - src-cbrn-pubmed-wittmann-2025
+    - src-cbrn-fr-eo-14292
   tracking_indicators:
     - "Novel FDA NME approval counts and clinical trial durations"
     - "Closed-loop autonomous robotic wet-lab throughput and synthesis yield (A-Lab 0/43 re-audit baseline)"
     - "AI-discovered drug Phase II clinical transition rate (~40% historical-parity baseline)"
+    - "Global verified DNA synthesis screening coverage (IGSC ~80% baseline vs. IBBIS / EO 14292 non-federal target) & benchtop device gating"
   current_severity_1_5: 4
   bull_falsification_trigger: "In-silico biological/materials simulators reach clinical-predictive fidelity that halves real-world FDA drug and material commercialization timelines."
   bear_confirmation_trigger: "Computational candidate generation explodes while clinical trial failure rates and physical synthesis timelines remain statistically unchanged."
