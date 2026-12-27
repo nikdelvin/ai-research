@@ -12,7 +12,7 @@
 | **Published** | `2025-02-14` |
 | **Captured** | `2026-12-24T21:52:56.906Z` |
 | **Canonical URL** | https://arxiv.org/html/2502.10517v1 |
-| **License SPDX** | `arXiv-Attribution` |
+| **License SPDX** | `CC-BY-4.0` |
 | **Storage Mode** | `structured_digest_only` |
 | **Content SHA-256** | `7e1804396102a93734ac52065f68bb5b66be8cd9fd61bd85a2c5c8b443b3d950` |
 | **Capture Verification** | Verified against cached raw artifact SHA-256. |

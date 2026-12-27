@@ -12,7 +12,7 @@
 | **Published** | `2025-06-16` |
 | **Captured** | `2026-12-26T23:58:00Z` |
 | **Canonical URL** | https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/ |
-| **License SPDX** | `CC-BY-4.0` |
+| **License SPDX** | `All-Rights-Reserved` |
 | **Storage Mode** | `structured_digest_only` |
 | **Content SHA-256** | `4e3108a69f0071d83abea4ba80e79919c6b206d13cc0e76f0b2470b5928b11fd` |
 | **Capture Verification** | Verified against cached raw artifact SHA-256. |

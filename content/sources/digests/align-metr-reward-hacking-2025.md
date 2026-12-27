@@ -12,7 +12,7 @@
 | **Published** | `2025-06-05` |
 | **Captured** | `2026-12-27T01:58:00Z` |
 | **Canonical URL** | https://metr.org/blog/2025-06-05-recent-reward-hacking/ |
-| **License SPDX** | `CC-BY-4.0` |
+| **License SPDX** | `Public-Research-Attribution` |
 | **Storage Mode** | `structured_digest_only` |
 | **Content SHA-256** | `b25469d4e6d52e69fb0d1b2f13a3d049516bc1cb5fb3a840aa50fcfbeb79b2c3` |
 | **Capture Verification** | Verified against cached raw artifact SHA-256. |

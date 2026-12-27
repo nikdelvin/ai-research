@@ -12,7 +12,7 @@
 | **Published** | `2024-09-12` |
 | **Captured** | `2026-12-24T20:54:15.000Z` |
 | **Canonical URL** | https://arxiv.org/html/2409.08264v2 |
-| **License SPDX** | `MIT` |
+| **License SPDX** | `arXiv-Non-Exclusive-Distribution` |
 | **Storage Mode** | `structured_digest_only` |
 | **Content SHA-256** | `83138d4d46a336a188761f9c613c54f2e5f1feea5b2a8b6cdeb4aa76999ac6c7` |
 | **Capture Verification** | Verified against cached raw artifact SHA-256. |

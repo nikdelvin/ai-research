@@ -1,6 +1,6 @@
 import { Database } from 'bun:sqlite'
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
-import { copyFileSync, existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { buildDatabase } from '../src/db-builder.ts'
@@ -107,6 +107,11 @@ describe('ring1b-inventory — 5-domain Phase 3 epistemic coverage & zero-gap lo
     const md = renderRing1bInventoryMarkdown(report)
     expect(md).toContain('# Ring 1B (Phase 3) 5-Domain Epistemic Coverage Inventory & Zero-Gap Audit')
     expect(md).toContain('Unfilled Gap: `0 /')
+
+    // D1 lock: committed inventory Markdown matches freshly compiled SQLite output (timestamp-stripped)
+    const stripTimestamps = (s: string): string => s.replace(/^.*Generated.*\d{4}-\d{2}-\d{2}T.*$/gm, '').trimEnd()
+    const diskMd = readFileSync(join(REPO_ROOT, 'content/audits/ring1b-coverage-inventory.md'), 'utf-8')
+    expect(stripTimestamps(diskMd)).toBe(stripTimestamps(md))
 
     const csv = renderRing1bInventoryCsv(report)
     const csvLines = csv.trim().split('\n')

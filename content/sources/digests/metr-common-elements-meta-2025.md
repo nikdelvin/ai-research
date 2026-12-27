@@ -12,7 +12,7 @@
 | **Published** | `2026-07-08` |
 | **Captured** | `2026-12-26T22:42:00Z` |
 | **Canonical URL** | https://metr.org/fsp |
-| **License SPDX** | `CC-BY-4.0` |
+| **License SPDX** | `Public-Research-Attribution` |
 | **Storage Mode** | `structured_digest_only` |
 | **Content SHA-256** | `f7590e39e5c88cf8c6282d0b53a595efde7c19a2463410b3969909f8eb7bd15a` |
 | **Capture Verification** | Verified against cached raw artifact SHA-256. |

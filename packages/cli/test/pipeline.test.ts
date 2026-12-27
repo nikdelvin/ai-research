@@ -5370,6 +5370,17 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       return null
     }
 
+    const mapArxivHtmlLicenseText = (label: string): string | null => {
+      if (/perpetual non-exclusive/i.test(label)) return 'arXiv-Non-Exclusive-Distribution'
+      if (/cc\s*by[-\s]*nc[-\s]*sa\s*4\.0/i.test(label)) return 'CC-BY-NC-SA-4.0'
+      if (/cc\s*by[-\s]*nc[-\s]*nd\s*4\.0/i.test(label)) return 'CC-BY-NC-ND-4.0'
+      if (/cc\s*by[-\s]*nc\s*4\.0/i.test(label)) return 'CC-BY-NC-4.0'
+      if (/cc\s*by[-\s]*sa\s*4\.0/i.test(label)) return 'CC-BY-SA-4.0'
+      if (/cc\s*by\s*4\.0/i.test(label)) return 'CC-BY-4.0'
+      if (/cc0\s*1\.0|public domain/i.test(label)) return 'CC0-1.0'
+      return null
+    }
+
     const sourcesPath = join(REPO_ROOT, 'data', 'observations', 'sources.jsonl')
     const rows = readFileSync(sourcesPath, 'utf-8')
       .split('\n')
@@ -5385,24 +5396,34 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       )
 
     let checkedAbs = 0
+    let checkedHtml = 0
     const overclaims: string[] = []
     const mismatches: string[] = []
     for (const row of rows) {
-      if (!/arxiv\.org\/abs\//i.test(row.canonical_url) || !row.content_sha256) continue
+      if (!/arxiv\.org\/(?:abs|html)\//i.test(row.canonical_url) || !row.content_sha256) continue
       const html = htmlBySha.get(row.content_sha256)
       if (!html) continue
-      const block = html.match(/<div class="abs-license">[\s\S]*?<\/div>/i)?.[0]
-      if (!block) continue
-      const hrefMatch = block.match(
-        /https?:\/\/(?:arxiv\.org\/licenses\/[^\s"'<>]+|creativecommons\.org\/(?:licenses|publicdomain)\/[^\s"'<>]+)/i
-      )
-      if (!hrefMatch) continue
-      const href = hrefMatch[0]
-      const expected = mapArxivLicense(href)
-      if (!expected) continue
-      checkedAbs += 1
+      const isAbs = /arxiv\.org\/abs\//i.test(row.canonical_url)
+      let expected: string | null = null
+      if (isAbs) {
+        const block = html.match(/<div class="abs-license">[\s\S]*?<\/div>/i)?.[0]
+        if (!block) continue
+        const hrefMatch = block.match(
+          /https?:\/\/(?:arxiv\.org\/licenses\/[^\s"'<>]+|creativecommons\.org\/(?:licenses|publicdomain)\/[^\s"'<>]+)/i
+        )
+        if (!hrefMatch) continue
+        expected = mapArxivLicense(hrefMatch[0])
+        if (!expected) continue
+        checkedAbs += 1
+      } else {
+        const linkMatch = html.match(/<a[^>]*\bid=["']license-tr["'][^>]*>([\s\S]*?)<\/a>/i)
+        if (!linkMatch?.[1]) continue
+        expected = mapArxivHtmlLicenseText(linkMatch[1].replace(/<[^>]+>/g, ' ').trim())
+        if (!expected) continue
+        checkedHtml += 1
+      }
       if (
-        (href.includes('nonexclusive-distrib') || href.includes('creativecommons.org/licenses/by-nc')) &&
+        (expected === 'arXiv-Non-Exclusive-Distribution' || expected.startsWith('CC-BY-NC')) &&
         isPermissiveSnapshotLicense(row.license_spdx)
       ) {
         overclaims.push(`${row.source_id}: claims ${row.license_spdx}, HTML declares ${expected}`)
@@ -5412,6 +5433,8 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       }
     }
     expect(checkedAbs).toBeGreaterThanOrEqual(90)
+    expect(checkedHtml).toBeGreaterThanOrEqual(2)
+    expect(rows.filter((r) => r.license_spdx === 'arXiv-Attribution')).toEqual([])
     expect(overclaims).toEqual([])
     expect(mismatches).toEqual([])
   })
@@ -5497,9 +5520,11 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     }
   })
 
-  test('proprietary-domain sources never carry permissive snapshot licenses (R3 D1)', () => {
+  test('proprietary-domain sources never carry permissive snapshot licenses (R3 D1, R4 D2)', () => {
     const proprietaryHosts = new Set([
       'metaculus.com',
+      'azbpartners.com',
+      'simonwillison.net',
       'openai.com',
       'anthropic.com',
       'x.ai',
@@ -5519,15 +5544,79 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       .map((l) => JSON.parse(l) as { source_id: string; canonical_url: string; license_spdx: string })
 
     let metaculusChecked = 0
+    let azbChecked = 0
+    let willisonChecked = 0
     const violations: string[] = []
     for (const row of rows) {
       const host = new URL(row.canonical_url).hostname.replace(/^www\./i, '').toLowerCase()
       if (host === 'metaculus.com') metaculusChecked += 1
+      if (host === 'azbpartners.com') azbChecked += 1
+      if (host === 'simonwillison.net') willisonChecked += 1
       if (proprietaryHosts.has(host) && isPermissiveSnapshotLicense(row.license_spdx)) {
         violations.push(`${row.source_id} (${host}): ${row.license_spdx}`)
       }
     }
     expect(metaculusChecked).toBeGreaterThanOrEqual(8)
+    expect(azbChecked).toBeGreaterThanOrEqual(1)
+    expect(willisonChecked).toBeGreaterThanOrEqual(2)
+    expect(violations).toEqual([])
+  })
+
+  test('non-government structured_digest_only cached HTMLs declaring All Rights Reserved without CC never carry permissive snapshot licenses (R4 D2)', () => {
+    const rawRoot = join(REPO_ROOT, '.cache', 'raw')
+    const htmlBySha = new Map<string, string>()
+    const walkHtml = (dir: string): void => {
+      for (const entry of readdirSync(dir)) {
+        const full = join(dir, entry)
+        const st = statSync(full)
+        if (st.isDirectory()) {
+          walkHtml(full)
+        } else if (entry.endsWith('.html')) {
+          const buf = readFileSync(full)
+          htmlBySha.set(createHash('sha256').update(buf).digest('hex'), buf.toString('utf-8'))
+        }
+      }
+    }
+    walkHtml(rawRoot)
+
+    const rows = readFileSync(join(REPO_ROOT, 'data', 'observations', 'sources.jsonl'), 'utf-8')
+      .split('\n')
+      .filter((l) => l.trim().length > 0)
+      .map(
+        (l) =>
+          JSON.parse(l) as {
+            source_id: string
+            canonical_url: string
+            storage_mode: string
+            content_sha256: string | null
+            license_spdx: string
+          }
+      )
+
+    let checked = 0
+    const violations: string[] = []
+    for (const row of rows) {
+      if (row.storage_mode !== 'structured_digest_only' || !row.content_sha256) continue
+      if (!isPermissiveSnapshotLicense(row.license_spdx)) continue
+      const html = htmlBySha.get(row.content_sha256)
+      if (!html) continue
+      const host = new URL(row.canonical_url).hostname.replace(/^www\./i, '').toLowerCase()
+      const isGovControl =
+        host.endsWith('.gov') ||
+        host.endsWith('.go.jp') ||
+        host.endsWith('.gov.uk') ||
+        host.endsWith('.europa.eu') ||
+        host === 'philadelphiafed.org' ||
+        host === 'artificialintelligenceact.eu'
+      if (isGovControl) continue
+      checked += 1
+      const hasArr = /all rights reserved/i.test(html)
+      const hasCc = /creativecommons\.org\/(?:licenses|publicdomain)|cc[- ]by/i.test(html)
+      if (hasArr && !hasCc) {
+        violations.push(`${row.source_id} (${host}): ${row.license_spdx}`)
+      }
+    }
+    expect(checked).toBeGreaterThanOrEqual(70)
     expect(violations).toEqual([])
   })
 
@@ -5605,7 +5694,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     expect(mismatches).toEqual([])
   })
 
-  test('ATTRIBUTION.md arXiv rows accurately reflect sources.jsonl licenses (R3 D3)', () => {
+  test('ATTRIBUTION.md arXiv rows accurately reflect sources.jsonl licenses (R3 D3, R4 D4)', () => {
     const rows = readFileSync(join(REPO_ROOT, 'data', 'observations', 'sources.jsonl'), 'utf-8')
       .split('\n')
       .filter((l) => l.trim().length > 0)
@@ -5629,6 +5718,8 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       'CC0-1.0': /cc0/i,
       MIT: /\bmit\b/i
     }
+    const independentCcByHostRe =
+      /(?:epoch\.ai|huggingface\.co|ourworldindata\.org|radar\.cloudflare\.com|cso\.ie|ec\.europa\.eu|artificialintelligenceact\.eu|bunka\.go\.jp|dataprovenance\.org|crfm\.stanford\.edu|curia\.europa\.eu|cru\.ie|eca\.europa\.eu|onetcenter\.org|ilostat\.ilo\.org|ggdc\.net)/i
 
     const attributionLines = readFileSync(join(REPO_ROOT, 'ATTRIBUTION.md'), 'utf-8').split('\n')
     let rowsChecked = 0
@@ -5636,40 +5727,50 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     attributionLines.forEach((line, idx) => {
       if (!line.startsWith('|')) return
       const cols = line.split('|').map((c) => c.trim())
+      const titleCol = cols[1] ?? ''
       const sourceCol = cols[2] ?? ''
       const licenseCol = cols[3] ?? ''
-      if (!/arxiv\.org/i.test(sourceCol)) return
+      const notesCol = cols[4] ?? ''
+      const combined = `${titleCol} ${sourceCol} ${notesCol}`
+      if (!/arxiv\.org|arxiv:/i.test(combined)) return
       const citedIds = new Set<string>()
-      for (const m of sourceCol.matchAll(/\b(\d{4}\.\d{4,5})\b/g)) {
+      for (const m of combined.matchAll(/\b(\d{4}\.\d{4,5})\b/g)) {
         if (m[1]) citedIds.add(m[1])
       }
       if (citedIds.size === 0) return
 
       const nonCcByLicenses = new Set<string>()
+      let hasCcBy4 = false
       let foundAny = false
       for (const id of citedIds) {
         const lics = byArxivId.get(id)
         if (!lics) continue
         foundAny = true
         for (const lic of lics) {
-          if (lic !== 'CC-BY-4.0') nonCcByLicenses.add(lic)
+          if (lic === 'CC-BY-4.0') hasCcBy4 = true
+          else nonCcByLicenses.add(lic)
         }
       }
       if (!foundAny) return
       rowsChecked += 1
-      if (nonCcByLicenses.size === 0) return
 
-      if (/^\*{0,2}cc[- ]by[- ]4\.0\*{0,2}(?:\s*\([^)]*\))?$/i.test(licenseCol)) {
-        violations.push(`ATTRIBUTION.md:${idx + 1} blanket CC-BY-4.0 over [${[...nonCcByLicenses].join(', ')}]`)
-      }
-      for (const lic of nonCcByLicenses) {
-        const re = licenseTokenRe[lic]
-        if (re && !re.test(licenseCol)) {
-          violations.push(`ATTRIBUTION.md:${idx + 1} missing ${lic} in "${licenseCol}"`)
+      const citesArxivInPrimaryCol = /arxiv\.org|arxiv:/i.test(sourceCol) || /arxiv/i.test(titleCol)
+      if (citesArxivInPrimaryCol && nonCcByLicenses.size > 0) {
+        if (/^\*{0,2}cc[- ]by[- ]4\.0\*{0,2}(?:\s*\([^)]*\))?$/i.test(licenseCol)) {
+          violations.push(`ATTRIBUTION.md:${idx + 1} blanket CC-BY-4.0 over [${[...nonCcByLicenses].join(', ')}]`)
+        }
+        for (const lic of nonCcByLicenses) {
+          const re = licenseTokenRe[lic]
+          if (re && !re.test(licenseCol)) {
+            violations.push(`ATTRIBUTION.md:${idx + 1} missing ${lic} in "${licenseCol}"`)
+          }
         }
       }
+      if (!hasCcBy4 && !independentCcByHostRe.test(sourceCol) && /\bcc[- ]by[- ]4\.0\b/i.test(licenseCol)) {
+        violations.push(`ATTRIBUTION.md:${idx + 1} claims CC-BY-4.0 with 0 CC-BY-4.0 arXiv papers ("${licenseCol}")`)
+      }
     })
-    expect(rowsChecked).toBeGreaterThanOrEqual(10)
+    expect(rowsChecked).toBeGreaterThanOrEqual(15)
     expect(violations).toEqual([])
   })
 })

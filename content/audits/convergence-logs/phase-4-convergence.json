@@ -217,5 +217,74 @@
     "ci_passed": true,
     "commit_sha": null,
     "notes": "Phase 4 Red-Team R3 Tick 2 Fixer resolved all 4 defects (D1-D4) at root cause and added 4 permanent license/provenance regression tests in packages/cli/test/pipeline.test.ts. Re-verification: pre-record bun run format && bun run ci exit 0 (293 pass / 0 fail / 28,435 expect() calls, 91.76s, 61,414 validated rows, 49 JSON views, 47 Parquet); V02 41/41 zero-auth adapters 0 table diffs & 0 stagedFiles (1 skipped: artificial-analysis); V03 all 3 inventories 0 unfilled_gap (17,985 / 1,312 / 7,856); L1 1,560/1,560 digest license headers exact match (0 mismatches; all 8 Metaculus All-Rights-Reserved, LLaMA-1 2302.13971 CC-BY-4.0); V12 0 stale 61,412 hits & 0.4.0-phase4 parity. Post-record bun run ci executed immediately after runner:record-round."
+  },
+  {
+    "phase": 4,
+    "round": 4,
+    "recorded_at": "2026-12-27T09:42:00.000Z",
+    "checks_run": [
+      "V01-ci-full",
+      "V02-offline-adapter-replay",
+      "V03-all-epistemic-inventories-zero-gap",
+      "V04-sqlite-integrity",
+      "V05-sql-views-and-fts5",
+      "V06-zero-orphan-source-md",
+      "V07-zero-broken-relative-links",
+      "V08-zero-encoding-and-control-chars",
+      "V09-sha-and-provenance-hygiene",
+      "V10-zero-unlinked-digests",
+      "V11-workspace-and-secret-hygiene",
+      "V12-fair-and-doc-version-sync",
+      "L4-adapter-schema-and-validator-edges",
+      "L5-adversarial-epistemic-and-statistical-stress"
+    ],
+    "defects_found_count": 4,
+    "defects_fixed_count": 4,
+    "consecutive_zero_rounds": 0,
+    "defects": [
+      {
+        "id": "D1",
+        "severity": "HIGH",
+        "category": "inventory_markdown_staleness_and_missing_ci_lock",
+        "file": "content/audits/phase4-coverage-inventory.md",
+        "detail": "Committed content/audits/phase4-coverage-inventory.md has 9 stale lines (L133 src-arxiv-2302-13971 still arXiv-Non-Exclusive-Distribution; L324-L331 all 8 src-fcst-metaculus-* rows still CC-BY-4.0) and content/audits/ring1b-coverage-inventory.md has 1 stale line (L39 src-arxiv-2302-13971 still arXiv-Non-Exclusive-Distribution) because R3 ran inventory:* --write before bun run build:db, and none of the 3 inventory test suites assert disk parity.",
+        "proposed_fix": "Run bun run build:db strictly before bun run inventory:models --write && bun run inventory:ring1b --write && bun run inventory:phase4 --write, and add permanent timestamp-stripped disk-parity assertions in packages/cli/test/phase4-inventory.test.ts, packages/cli/test/ring1b-inventory.test.ts, and packages/cli/test/model-inventory.test.ts.",
+        "fixed": true,
+        "root_cause_fix": "Rebuilt dist/ai-research.sqlite via bun run build:db strictly before regenerating all 3 committed ledgers (inventory:models --write, inventory:ring1b --write, inventory:phase4 --write), updating src-arxiv-2302-13971, all 8 Metaculus rows, and the D2/D3 source rows cleanly. Added permanent timestamp-stripped committed-Markdown disk-parity assertions in packages/cli/test/phase4-inventory.test.ts, packages/cli/test/ring1b-inventory.test.ts, and packages/cli/test/model-inventory.test.ts."
+      },
+      {
+        "id": "D2",
+        "severity": "HIGH",
+        "category": "legal_cached_html_permissive_license_overclaims",
+        "file": "data/observations/sources.jsonl",
+        "detail": "5 non-government structured_digest_only rows claim permissive licenses contradicting SHA-matched .cache/raw/ HTML copyright footers: src-e3-ani-v-openai-delhi-hc-2024-2026 (azbpartners.com: Public-Domain vs 'Terms of Use ... All Rights Reserved'), src-metr-common-elements-meta-2025 & src-align-metr-reward-hacking-2025 (metr.org: CC-BY-4.0 vs '© 2026 METR. All rights reserved.'), and src-simonwillison-llama4-lmarena-2025 & src-agentic-willison-lethal-trifecta-2025 (simonwillison.net: CC-BY-4.0 vs copyright footer with zero CC declaration).",
+        "proposed_fix": "Reclassify azbpartners.com and both simonwillison.net rows to All-Rights-Reserved and both metr.org blog/hub rows to Public-Research-Attribution in data/observations/sources.jsonl; replay & merge ring1b-cards --offline (1 digest) and phase4-cards --offline (4 digests); update ATTRIBUTION.md:138,173,200; and extend packages/cli/test/pipeline.test.ts with azbpartners.com/simonwillison.net in proprietaryHosts plus a cached-HTML All-Rights-Reserved permissive-license prohibition test for non-government/non-SEC/non-Fed structured_digest_only pages.",
+        "fixed": true,
+        "root_cause_fix": "Reclassified src-e3-ani-v-openai-delhi-hc-2024-2026 (azbpartners.com: Public-Domain -> All-Rights-Reserved), src-simonwillison-llama4-lmarena-2025 and src-agentic-willison-lethal-trifecta-2025 (simonwillison.net: CC-BY-4.0 -> All-Rights-Reserved), and src-metr-common-elements-meta-2025 and src-align-metr-reward-hacking-2025 (metr.org: CC-BY-4.0 -> Public-Research-Attribution) in data/observations/sources.jsonl. Replayed and merged ring1b-cards --offline (20261227T093717Z_ring1b-cards: 1 digest, 0 table diffs) and phase4-cards --offline (20261227T093722Z_phase4-cards: 6 digests incl. D3, 0 table diffs). Updated ATTRIBUTION.md lines 71, 138, 173, and 200. Extended proprietaryHosts in packages/cli/test/pipeline.test.ts with azbpartners.com and simonwillison.net and added a cached-HTML All-Rights-Reserved (no CC declaration) permissive-license prohibition test covering non-government structured_digest_only sources."
+      },
+      {
+        "id": "D3",
+        "severity": "MEDIUM",
+        "category": "provenance_arxiv_html_license_mismatch_and_ci_blindspot",
+        "file": "packages/pipeline/src/adapters/frontier-suites.ts",
+        "detail": "packages/cli/test/pipeline.test.ts:5391 checks only arxiv.org/abs/, missing 2 arxiv.org/html/ LaTeXML papers whose SHA-matched cached HTML <a id=\"license-tr\"> tags contradict sources.jsonl: src-windows-agent-arena-2024 (2409.08264v2: cached HTML declares arXiv perpetual non-exclusive license vs sources.jsonl MIT) and src-kernelbench-arxiv-2502-10517v1 (2502.10517v1: cached HTML declares CC BY 4.0 vs frontier-suites.ts:1398 and sources.jsonl arXiv-Attribution).",
+        "proposed_fix": "Update src-windows-agent-arena-2024 in data/observations/sources.jsonl to arXiv-Non-Exclusive-Distribution, update src-kernelbench-arxiv-2502-10517v1 in both packages/pipeline/src/adapters/frontier-suites.ts:1398 and data/observations/sources.jsonl to CC-BY-4.0, refresh both digests via phase4-cards --offline, sync ATTRIBUTION.md:33,39, and extend packages/cli/test/pipeline.test.ts:5391 to validate both arxiv.org/abs/ and arxiv.org/html/.",
+        "fixed": true,
+        "root_cause_fix": "Updated src-windows-agent-arena-2024 in data/observations/sources.jsonl (MIT -> arXiv-Non-Exclusive-Distribution) and updated src-kernelbench-arxiv-2502-10517v1 in both packages/pipeline/src/adapters/frontier-suites.ts:1398 and data/observations/sources.jsonl (arXiv-Attribution -> CC-BY-4.0), leaving zero arXiv-Attribution rows in the corpus. Refreshed both digests via phase4-cards --offline (20261227T093722Z_phase4-cards), synced ATTRIBUTION.md lines 33 and 39, and extended packages/cli/test/pipeline.test.ts to verify both arxiv.org/abs/ (<div class=\"abs-license\">) and arxiv.org/html/ (<a id=\"license-tr\"> inner text) plus assert zero remaining arXiv-Attribution strings."
+      },
+      {
+        "id": "D4",
+        "severity": "MEDIUM",
+        "category": "attribution_ring1b_arxiv_and_pwcva_drift_plus_ci_blindspot",
+        "file": "ATTRIBUTION.md",
+        "detail": "packages/cli/test/pipeline.test.ts:5641 gates ATTRIBUTION.md arXiv checks on arxiv.org in column 2, missing arXiv:<id> rows: ATTRIBUTION.md:70 omits CC-BY-SA-4.0 (3 arXiv-Non-Exclusive-Distribution, 1 CC-BY-SA-4.0, 1 CC-BY-4.0), ATTRIBUTION.md:72 falsely claims CC BY 4.0 despite 0 CC-BY-4.0 papers (1 CC-BY-NC-SA-4.0, 1 arXiv-Non-Exclusive-Distribution, 1 CC-BY-SA-4.0, 1 CC-BY-NC-ND-4.0), and ATTRIBUTION.md:98 still lists pwcva.gov among 7 null-SHA WAF-403 hosts (28 HTTP-200 + 7 null) instead of live 29 HTTP-200 + 6 null post-R1 D3.",
+        "proposed_fix": "Synchronize ATTRIBUTION.md:70,72,98 1:1 with live sources.jsonl; broaden packages/cli/test/pipeline.test.ts:5636-5672 to inspect all ATTRIBUTION.md table rows containing arxiv.org or arXiv:<id> across columns 1, 2, and 4 (avoiding false positives on MIT benchmark code repos); and sync post-merge dist/views/summary.json canonical row count and R4/10 remediated status across README.md:5, SPEC.md:3, ROADMAP.md:21,434, content/models/README.md:4, and content/macro/supply-chain-country-geography.md:5.",
+        "fixed": true,
+        "root_cause_fix": "Synchronized ATTRIBUTION.md lines 70 (CC-BY-4.0/CC-BY-SA-4.0/arXiv-Non-Exclusive-Distribution counts), 72 (removed false CC BY 4.0 claim; exact non-CC-BY-4.0 counts), and 98 (29 HTTP-200 incl. pwcva.gov + 6 honest null-SHA hosts). Broadened packages/cli/test/pipeline.test.ts ATTRIBUTION.md arXiv parity check across columns 1, 2, and 4 to catch arXiv:<id> rows and reject false CC-BY-4.0 claims when zero CC-BY-4.0 arXiv papers or independent CC-BY hosts exist. Synchronized exact post-merge dist/views/summary.json counts (61,416 canonical rows, prisma_logs: 95) and R4/10 remediated status across README.md:5, SPEC.md:3, ROADMAP.md:21,434, content/models/README.md:4, and content/macro/supply-chain-country-geography.md:5 (0 stale 61,414 or R3/10 hits)."
+      }
+    ],
+    "ci_passed": true,
+    "commit_sha": null,
+    "notes": "Phase 4 Red-Team R4 Tick 2 Fixer resolved all 4 defects (D1-D4) at root cause and added/extended permanent regression locks across packages/cli/test/{phase4,ring1b,model}-inventory.test.ts and packages/cli/test/pipeline.test.ts. Re-verification: pre-record bun run format && bun run ci exit 0 (294 pass / 0 fail / 28,444 expect() calls, 93.88s, 61,416 validated rows, 47 populated / 55 registered tables, 49 JSON views, 47 Parquet = 3,983,526 bytes); V02 41/41 zero-auth adapters completed with 0 table diffs and 0 stagedFiles (1 skipped: artificial-analysis); V03 all 3 inventories 0 unfilled_gap (17,985 / 1,312 / 7,856) with 100% timestamp-stripped Markdown disk parity; V12 0 stale 61,414/R3/10 hits and 0.4.0-phase4 parity across CITATION.cff and dist/croissant.json; L1/L5 1,560/1,560 digest license headers exact match (0 mismatches) and 0 arXiv-Attribution rows remaining. Post-record bun run format && bun run ci executed immediately after runner:record-round."
   }
 ]

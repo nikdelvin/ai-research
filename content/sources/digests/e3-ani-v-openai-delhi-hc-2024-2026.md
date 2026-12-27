@@ -12,7 +12,7 @@
 | **Published** | `2024-11-19` |
 | **Captured** | `2026-12-26T06:25:00Z` |
 | **Canonical URL** | https://www.azbpartners.com/bank/copyright-puts-ai-on-trial-key-takeaways-from-ani-v-openai/ |
-| **License SPDX** | `Public-Domain` |
+| **License SPDX** | `All-Rights-Reserved` |
 | **Storage Mode** | `structured_digest_only` |
 | **Content SHA-256** | `640f917b867207511a8b5b7ca02af661c7ddebd2678665f3fdc7e82df0a18c5f` |
 | **Capture Verification** | Verified against cached raw artifact or multi-endpoint ingestion hash. |

@@ -36,7 +36,7 @@
 | `src-arxiv-2101-00027` | B_dedicated_primary_url | digest_md | 465493148529 | 3,934 (1085.5 /yr) | arXiv-Non-Exclusive-Distribution | 2020-12-31 |
 | `src-arxiv-2203-15556` | B_dedicated_primary_url | digest_md | d397b0de597e | 8,301 (2919.5 /yr) | arXiv-Non-Exclusive-Distribution | 2022-03-29 |
 | `src-arxiv-2211-04325` | B_dedicated_primary_url | digest_md | 3ec32c850f9e | 839 (313 /yr) | CC-BY-4.0 | 2024-06-04 |
-| `src-arxiv-2302-13971` | B_dedicated_primary_url | digest_md | d397b0de597e | 31,205 (10021 /yr) | arXiv-Non-Exclusive-Distribution | 2023-02-27 |
+| `src-arxiv-2302-13971` | B_dedicated_primary_url | digest_md | d397b0de597e | 31,205 (10021 /yr) | CC-BY-4.0 | 2023-02-27 |
 | `src-arxiv-2303-03915` | B_dedicated_primary_url | digest_md | d6e88092ba12 | 109 (29 /yr) | CC-BY-4.0 | 2023-03-07 |
 | `src-arxiv-2304-01373` | B_dedicated_primary_url | digest_md | d397b0de597e | 2,769 (970 /yr) | arXiv-Non-Exclusive-Distribution | 2023-04-03 |
 | `src-arxiv-2305-00118` | B_dedicated_primary_url | digest_md | 36aa5378b70b | 312 (98 /yr) | CC-BY-SA-4.0 | 2023-04-29 |
@@ -84,7 +84,7 @@
 | `src-e2-xai-grok-x-data-policy-2024` | B_dedicated_primary_url | digest_md | `unreported` (null (WAF/403)) | `not_applicable` (n/a (non-paper)) | Proprietary | 2024-07-26 |
 | `src-e3-afm-v-umg-wmg-ai-licensing-2026` | B_dedicated_primary_url | digest_md | df631412a028 | `not_applicable` (n/a (non-paper)) | Proprietary | 2026-06-15 |
 | `src-e3-andersen-v-stability-ndcal-2023-2026` | B_dedicated_primary_url | digest_md | `unreported` (null (WAF/403)) | `not_applicable` (n/a (non-paper)) | CC0-1.0 | 2024-08-12 |
-| `src-e3-ani-v-openai-delhi-hc-2024-2026` | B_dedicated_primary_url | digest_md | 640f917b8672 | `not_applicable` (n/a (non-paper)) | Public-Domain | 2024-11-19 |
+| `src-e3-ani-v-openai-delhi-hc-2024-2026` | B_dedicated_primary_url | digest_md | 640f917b8672 | `not_applicable` (n/a (non-paper)) | All-Rights-Reserved | 2024-11-19 |
 | `src-e3-bartz-v-anthropic-ndcal-2025-2026` | B_dedicated_primary_url | digest_md | `unreported` (null (WAF/403)) | `not_applicable` (n/a (non-paper)) | CC0-1.0 | 2026-07-20 |
 | `src-e3-britannica-merriam-v-perplexity-sdny-2025` | B_dedicated_primary_url | digest_md | `unreported` (null (WAF/403)) | `not_applicable` (n/a (non-paper)) | CC0-1.0 | 2025-09-10 |
 | `src-e3-china-beijing-guangzhou-ai-copyright-2024-2025` | B_dedicated_primary_url | digest_md | cf0fc6a72514 | `not_applicable` (n/a (non-paper)) | Public-Domain | 2024-02-08 |

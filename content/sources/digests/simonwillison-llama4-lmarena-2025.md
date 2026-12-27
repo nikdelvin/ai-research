@@ -12,7 +12,7 @@
 | **Published** | `2025-04-08` |
 | **Captured** | `2026-12-26T22:42:00Z` |
 | **Canonical URL** | https://simonwillison.net/2025/Apr/8/lmaren/ |
-| **License SPDX** | `CC-BY-4.0` |
+| **License SPDX** | `All-Rights-Reserved` |
 | **Storage Mode** | `structured_digest_only` |
 | **Content SHA-256** | `db7f3c70bc35e813cb78872802eeb0aafea445cec01595a5d834c403081987ad` |
 | **Capture Verification** | Verified against cached raw artifact SHA-256. |
