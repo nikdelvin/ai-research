@@ -8,6 +8,7 @@ const VLA_PROVIDER_ID = 'embodied-vla-sources'
 const FALLBACK_WAF_CAPTURED_AT = '2026-12-27T00:00:00Z'
 
 export const VLA_ARXIV_IDS = [
+  '2109.11978',
   '2403.09227',
   '2403.12945',
   '2405.05941',
@@ -16,6 +17,7 @@ export const VLA_ARXIV_IDS = [
   '2410.07864',
   '2410.24164',
   '2501.09747',
+  '2502.01143',
   '2502.19645',
   '2503.06669',
   '2503.14734',
@@ -116,6 +118,7 @@ export const buildEmbodiedModelId = (orgSlug: string, modelSlug: string): string
   sanitizeSlug(`${orgSlug}-${modelSlug}`, 96)
 
 const ARXIV_SOURCE_META: Readonly<Record<string, { readonly license: string; readonly authorsFallback: string }>> = {
+  '2109.11978': { license: 'arXiv-Non-Exclusive-Distribution', authorsFallback: 'Rudin et al. (ETH Zurich / RSL)' },
   '2403.09227': { license: 'arXiv-Non-Exclusive-Distribution', authorsFallback: 'Li et al. (Stanford / BEHAVIOR-1K)' },
   '2403.12945': { license: 'arXiv-Non-Exclusive-Distribution', authorsFallback: 'Khazatsky et al. (DROID Team)' },
   '2405.05941': { license: 'arXiv-Non-Exclusive-Distribution', authorsFallback: 'Li et al. (SIMPLER Team)' },
@@ -130,6 +133,7 @@ const ARXIV_SOURCE_META: Readonly<Record<string, { readonly license: string; rea
     license: 'arXiv-Non-Exclusive-Distribution',
     authorsFallback: 'Pertsch et al. (Physical Intelligence)'
   },
+  '2502.01143': { license: 'arXiv-Non-Exclusive-Distribution', authorsFallback: 'He et al. (CMU / NVIDIA)' },
   '2502.19645': { license: 'arXiv-Non-Exclusive-Distribution', authorsFallback: 'Kim et al. (Stanford / OpenVLA-OFT)' },
   '2503.06669': { license: 'arXiv-Non-Exclusive-Distribution', authorsFallback: 'AgiBot World Contributors' },
   '2503.14734': { license: 'arXiv-Non-Exclusive-Distribution', authorsFallback: 'NVIDIA GEAR (Bjorck et al.)' },
@@ -447,7 +451,7 @@ const fetchLabHtmlSpec = async (ctx: SyncContext, spec: LabHtmlSpec): Promise<Pr
 }
 
 /**
- * Build the 24-model canonical embodied AI & VLA catalog grounded strictly in verified primary sources.
+ * Build the 27-model canonical embodied AI & VLA catalog grounded strictly in verified primary sources.
  * Proprietary undisclosed hours, frequencies, and intervention rates remain honest `null` (never imputed).
  */
 export const buildEmbodiedModelsCatalog = (): readonly EmbodiedAiModelInput[] =>
@@ -683,7 +687,7 @@ export const buildEmbodiedModelsCatalog = (): readonly EmbodiedAiModelInput[] =>
         sim_engine_or_dataset_notes:
           '~500 hours high-quality supervised multi-robot/multi-operator teleop; no sim pretraining hours reported.',
         linked_platform_ids: ['figure-02'],
-        secondary_source_ids: []
+        secondary_source_ids: ['src-p503-figure-bmw-2025']
       },
       {
         id: buildEmbodiedModelId('stanford', 'openvla-oft'),
@@ -760,7 +764,7 @@ export const buildEmbodiedModelsCatalog = (): readonly EmbodiedAiModelInput[] =>
         data_scale_evidence_tier: 'E1_DISCLOSED_EXACT',
         sim_engine_or_dataset_notes:
           '88h in-house GR-1 teleop augmented to 827h counterfactual video trajectories via neural world models + Isaac Lab / DexMG synthetic demos.',
-        linked_platform_ids: [],
+        linked_platform_ids: ['fourier-gr1'],
         secondary_source_ids: ['src-vla-hf-nvidia-groot-n1-2b', 'src-vla-github-isaac-groot']
       },
       {
@@ -786,7 +790,7 @@ export const buildEmbodiedModelsCatalog = (): readonly EmbodiedAiModelInput[] =>
         data_scale_evidence_tier: 'E2_DISCLOSED_QUALITATIVE',
         sim_engine_or_dataset_notes:
           'Primarily ALOHA 2 + proprietary multimodal corpus; exact real/sim hours undisclosed.',
-        linked_platform_ids: [],
+        linked_platform_ids: ['apptronik-apollo'],
         secondary_source_ids: ['src-vla-deepmind-gemini-robotics']
       },
       {
@@ -864,7 +868,7 @@ export const buildEmbodiedModelsCatalog = (): readonly EmbodiedAiModelInput[] =>
         data_scale_evidence_tier: 'E2_DISCLOSED_QUALITATIVE',
         sim_engine_or_dataset_notes:
           'Mix of GR-1 real data, OpenXE, DexMG simulation, DreamGen neural trajectories, and AgiBot-Beta (exact total hours unreported).',
-        linked_platform_ids: [],
+        linked_platform_ids: ['fourier-gr1'],
         secondary_source_ids: ['src-vla-hf-nvidia-groot-n1-5-3b', 'src-vla-github-isaac-groot']
       },
       {
@@ -916,7 +920,7 @@ export const buildEmbodiedModelsCatalog = (): readonly EmbodiedAiModelInput[] =>
         sim_engine_or_dataset_notes:
           '~1,700h combined simulated + real manipulation demonstrations (>500h internal high-dexterity real; exact sim-vs-real split unreported).',
         linked_platform_ids: ['boston-dynamics-atlas-electric'],
-        secondary_source_ids: []
+        secondary_source_ids: ['src-p503-bd-atlas-evolution']
       },
       {
         id: buildEmbodiedModelId('unitree', 'unifolm-wma-0'),
@@ -1019,7 +1023,7 @@ export const buildEmbodiedModelsCatalog = (): readonly EmbodiedAiModelInput[] =>
         data_scale_evidence_tier: 'E2_DISCLOSED_QUALITATIVE',
         sim_engine_or_dataset_notes:
           'Adds "several thousand hours" of YAM/AgiBot/G1 teleop + simulated Galaxea R1 Pro on BEHAVIOR suite (exact numeric total undisclosed).',
-        linked_platform_ids: ['unitree-g1'],
+        linked_platform_ids: ['agibot-a2', 'unitree-g1'],
         secondary_source_ids: ['src-vla-hf-nvidia-groot-n1-6-3b', 'src-vla-github-isaac-groot']
       },
       {
@@ -1069,9 +1073,88 @@ export const buildEmbodiedModelsCatalog = (): readonly EmbodiedAiModelInput[] =>
         human_intervention_notes:
           'Proprietary telemetry withheld; SEC filings disclose R&D investment and ramp risks without disclosing teleop ratios or intervention rates.',
         data_scale_evidence_tier: 'E3_LEGAL_REGULATORY_RECORD',
-        sim_engine_or_dataset_notes: null,
+        sim_engine_or_dataset_notes:
+          'Proprietary internal Fremont pilot & Optimus Academy teleoperation/vision corpus; simulation stack, training hours, and teleop ratio undisclosed in Tesla Form 10-Q (Q3 2026).',
         linked_platform_ids: ['tesla-optimus-gen3'],
         secondary_source_ids: ['src-tesla-optimus-20k-week-2026']
+      },
+      {
+        id: buildEmbodiedModelId('eth', 'isaac-gym-walk-in-minutes'),
+        org_id: 'eth-zurich',
+        name: 'ETH Zurich legged_gym (Walk in Minutes)',
+        release_date: '2021-09-24',
+        architecture_type: 'sim_to_real_rl',
+        openness_level: 'L3_open_weights_and_recipe',
+        real_world_teleop_hours_est: null,
+        sim_hours_est: null,
+        control_frequency_hz: null,
+        zero_shot_eval_notes:
+          'CoRL 2021 foundational massively parallel sim-to-real RL setup (Rudin et al., ETH Zurich RSL) using a single workstation GPU and thousands of parallel simulated robots with a game-inspired terrain curriculum; trains ANYmal quadruped walking in <4 minutes (flat) and 20 minutes (uneven) before real-robot transfer.',
+        source_id: 'src-vla-arxiv-2109-11978',
+        param_count_billions: null,
+        action_head_type: 'end_to_end_neural_policy',
+        target_embodiment_scope: 'cross_embodiment',
+        semantic_loop_frequency_hz: null,
+        human_intervention_rate_pct: null,
+        human_intervention_notes:
+          'Academic legged locomotion transfer benchmark on ANYmal; continuous multi-shift commercial intervention rate not applicable/reported.',
+        data_scale_evidence_tier: 'E1_DISCLOSED_EXACT',
+        sim_engine_or_dataset_notes:
+          'Open-source legged_gym massively parallel GPU simulation training thousands of robots simultaneously with game-inspired curriculum (<4 min flat, 20 min uneven on a single workstation GPU; zero teleop required).',
+        linked_platform_ids: [],
+        secondary_source_ids: []
+      },
+      {
+        id: buildEmbodiedModelId('cmu', 'nvidia-asap'),
+        org_id: 'cmu',
+        name: 'CMU / NVIDIA ASAP',
+        release_date: '2025-02-03',
+        architecture_type: 'sim_to_real_rl',
+        openness_level: 'L2_open_weights_permissive',
+        real_world_teleop_hours_est: null,
+        sim_hours_est: null,
+        control_frequency_hz: null,
+        zero_shot_eval_notes:
+          'RSS 2025 two-stage sim-to-real framework (He et al., CMU & NVIDIA): pre-trains motion-tracking policies in simulation on retargeted human motion, collects real-world rollouts to train a delta (residual) action model compensating dynamics mismatch, and fine-tunes across IsaacGym->IsaacSim, IsaacGym->Genesis, and IsaacGym->real-world Unitree G1 humanoid.',
+        source_id: 'src-vla-arxiv-2502-01143',
+        param_count_billions: null,
+        action_head_type: 'end_to_end_neural_policy',
+        target_embodiment_scope: 'humanoid_full_body',
+        semantic_loop_frequency_hz: null,
+        human_intervention_rate_pct: null,
+        human_intervention_notes:
+          'Agile whole-body motion-tracking transfer evaluation on Unitree G1; continuous multi-shift autonomous intervention rate unreported.',
+        data_scale_evidence_tier: 'E1_DISCLOSED_EXACT',
+        sim_engine_or_dataset_notes:
+          'Retargeted human motion pre-training in IsaacGym with real-world delta (residual) action model alignment transferred to IsaacSim, Genesis, and real Unitree G1 (aggregate real/sim hours unreported in abstract).',
+        linked_platform_ids: ['unitree-g1'],
+        secondary_source_ids: []
+      },
+      {
+        id: buildEmbodiedModelId('boston-dynamics', 'atlas-rl'),
+        org_id: 'boston-dynamics',
+        name: 'Boston Dynamics Electric Atlas Whole-Body RL',
+        release_date: '2026-12-21',
+        architecture_type: 'sim_to_real_rl',
+        openness_level: 'L0_closed_api',
+        real_world_teleop_hours_est: null,
+        sim_hours_est: null,
+        control_frequency_hz: null,
+        zero_shot_eval_notes:
+          'Closed whole-body reinforcement learning stack for Electric Atlas (paired with directly actuated 13-DoF industrial hands designed for clean simulation and sim-to-real RL with domain randomization and high-rate actuator proprioception); deployed in HMGMA RMAC automotive training facility pilots.',
+        source_id: 'src-p503-bd-atlas-evolution',
+        param_count_billions: null,
+        action_head_type: 'end_to_end_neural_policy',
+        target_embodiment_scope: 'humanoid_full_body',
+        semantic_loop_frequency_hz: null,
+        human_intervention_rate_pct: null,
+        human_intervention_notes:
+          'RMAC HMGMA automotive pilot training facility disclosed; continuous multi-shift autonomous intervention rate undisclosed.',
+        data_scale_evidence_tier: 'E2_DISCLOSED_QUALITATIVE',
+        sim_engine_or_dataset_notes:
+          'Simulation RL with domain randomization, human-reference whole-body motion, and teleoperated demonstration mix; proprietary sim hours, physics engine, and control Hz undisclosed.',
+        linked_platform_ids: ['boston-dynamics-atlas-electric'],
+        secondary_source_ids: ['src-p503-bd-robot-hands']
       }
     ] satisfies readonly EmbodiedAiModelInput[]
   ).sort((a, b) => a.id.localeCompare(b.id))
@@ -1080,7 +1163,7 @@ export const embodiedVlaAdapter: SyncAdapter = {
   id: 'embodied-vla',
   providerId: VLA_PROVIDER_ID,
   description:
-    'Zero-auth 3-stream Ring 2B embodied AI / VLA adapter: arXiv Atom API (17 papers), public HF Model API JSON (8 repos), and primary lab HTML/GitHub/Tesla SEC 10-Q Q3 2026 (12 sources) emitting 24 canonical models.',
+    'Zero-auth 3-stream Ring 2B embodied AI / VLA adapter: arXiv Atom API (19 papers), public HF Model API JSON (8 repos), and primary lab HTML/GitHub/Tesla SEC 10-Q Q3 2026 (12 sources) emitting 27 canonical models.',
   ring: '2B',
   paperId: 'paper_6',
   run: async (ctx) => {
@@ -1164,10 +1247,10 @@ export const embodiedVlaAdapter: SyncAdapter = {
     const embodiedModels = buildEmbodiedModelsCatalog()
 
     // PRISMA exact accounting:
-    // - 10 reused canonical sources deduplicated against existing sources.jsonl (never re-emitted)
+    // - 13 reused canonical sources deduplicated against existing sources.jsonl (10 original + 3 P5.03 BD/Figure sources)
     // - 4 dataset/benchmark papers kept strictly as sources (DROID, SIMPLER, BEHAVIOR-1K, RoboArena)
-    // - 37 new PrimarySource rows + 24 embodied_models rows = 61 included
-    const reusedCanonicalCount = 10
+    // - 39 new PrimarySource rows + 27 embodied_models rows = 66 included
+    const reusedCanonicalCount = 13
     const includedCount = sortedSources.length + embodiedModels.length
     const screenedCount = includedCount
     ctx.prisma.recordIdentified(screenedCount + reusedCanonicalCount)
@@ -1177,7 +1260,7 @@ export const embodiedVlaAdapter: SyncAdapter = {
 
     return {
       searchQueryExact:
-        'arXiv Atom API (17 VLA & benchmark papers) + Hugging Face Model API (8 public repos) + Figure/DeepMind/NVIDIA GEAR/1X/GitHub/Tesla SEC 10-Q Q3 2026 (12 primary pages) -> 24 canonical embodied_models',
+        'arXiv Atom API (19 VLA, sim-to-real RL & benchmark papers) + Hugging Face Model API (8 public repos) + Figure/DeepMind/NVIDIA GEAR/1X/GitHub/Tesla SEC 10-Q Q3 2026 (12 primary pages) -> 27 canonical embodied_models',
       tables: {
         sources: sortedSources,
         embodied_models: embodiedModels

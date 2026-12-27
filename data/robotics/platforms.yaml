@@ -265,3 +265,123 @@
     - "src-rob-cp-humanoid-h1-2026"
     - "src-rob-cp-humanoid-q3-2026"
   notes: "HKEX-listed humanoid pioneer; Counterpoint tracked marginally over 5% share in 2025, ~1,000 units (4.4% share) in H1 2026, and a surge to #3 globally at 19.8% share in Q3 2026 (management raised 2026 Walker S guidance from 2,000-3,000 to 5,000 units)."
+
+- id: galbot-g1
+  org_id: galbot
+  name: "Galbot G1"
+  form_factor: humanoid_wheeled
+  status: commercial_pilot
+  payload_kg: null
+  dof_total: null
+  hand_dof_per_hand: null
+  battery_runtime_hours: null
+  est_bom_usd: null
+  target_asp_usd: null
+  claimed_annual_production_units: null
+  verified_annual_shipments_units: 1100
+  verified_shipments_period: "2026-H1"
+  human_teleop_ratio_notes: "Wheeled dual-arm humanoid deployed in unmanned retail kiosks (Galaxy Space Capsule) and Meituan pharmacy fulfillment pilots; teleop-vs-autonomy ratio undisclosed."
+  embodied_ai_stack: "Galbot GraspVLA / TrackVLA & Embodied Foundation Policies"
+  primary_use_cases:
+    - "Unmanned retail kiosk fulfillment (Galaxy Space Capsule)"
+    - "Pharmacy picking and structured commercial logistics"
+  source_ids:
+    - "src-rob-cp-humanoid-h1-2026"
+    - "src-rob-cp-humanoid-q3-2026"
+  notes: "Counterpoint H1 2026 #3 globally (>1,100 units, ~5% share) and Q3 2026 #5 (5.0% share); closes the humanoid_wheeled form-factor taxonomy gap. Private BOM, ASP, payload, DoF, and runtime kept honestly null."
+
+- id: leju-kuavo
+  org_id: leju-robotics
+  name: "Leju KUAVO (Kuafu)"
+  form_factor: humanoid_bipedal
+  status: commercial_pilot
+  payload_kg: null
+  dof_total: null
+  hand_dof_per_hand: null
+  battery_runtime_hours: null
+  est_bom_usd: null
+  target_asp_usd: null
+  claimed_annual_production_units: null
+  verified_annual_shipments_units: 650
+  verified_shipments_period: "2026-H1"
+  human_teleop_ratio_notes: "Deployed across industrial and commercial service pilots in China; continuous autonomous-vs-teleop intervention ratio undisclosed."
+  embodied_ai_stack: "Leju KUAVO Embodied Control & Open-Ecosystem Policies"
+  primary_use_cases:
+    - "Structured manufacturing and logistics pilots"
+    - "Commercial service and research demonstrations"
+  source_ids:
+    - "src-rob-cp-humanoid-2025"
+    - "src-rob-cp-humanoid-h1-2026"
+    - "src-rob-scmp-omdia-2025"
+  notes: "Counterpoint 2025 (5% share) and H1 2026 #5 globally (650 units, 2.9% share). Private BOM, ASP, payload, DoF, and battery runtime kept honestly null."
+
+- id: booster-t1
+  org_id: booster-robotics
+  name: "Booster Robotics T1 / K1"
+  form_factor: humanoid_bipedal
+  status: commercial_pilot
+  payload_kg: null
+  dof_total: null
+  hand_dof_per_hand: null
+  battery_runtime_hours: null
+  est_bom_usd: null
+  target_asp_usd: null
+  claimed_annual_production_units: null
+  verified_annual_shipments_units: null
+  verified_shipments_period: null
+  human_teleop_ratio_notes: "Developer, academic research, education, and RoboCup competition humanoid platform; autonomous industrial uptime not applicable/undisclosed."
+  embodied_ai_stack: "Booster Robotics Developer SDK & RL Locomotion Stack"
+  primary_use_cases:
+    - "Academic robotics education and developer kits"
+    - "Humanoid locomotion research and RoboCup competitions"
+  source_ids:
+    - "src-rob-cp-humanoid-q3-2026"
+  notes: "Counterpoint Q3 2026 #4 globally (5.3% share); integer shipment unit counts are not disclosed in the public summary and remain honestly null alongside private BOM, ASP, and hardware specs."
+
+- id: fourier-gr1
+  org_id: fourier-intelligence
+  name: "Fourier GR-1 / GR-2"
+  form_factor: humanoid_bipedal
+  status: commercial_pilot
+  payload_kg: null
+  dof_total: null
+  hand_dof_per_hand: null
+  battery_runtime_hours: null
+  est_bom_usd: null
+  target_asp_usd: null
+  claimed_annual_production_units: null
+  verified_annual_shipments_units: null
+  verified_shipments_period: null
+  human_teleop_ratio_notes: "Primary real-world humanoid evaluation embodiment for NVIDIA GR00T N1 (88h teleop + 827h synthetic video) and GR00T N1.5 bimanual tasks; continuous production intervention ratio undisclosed."
+  embodied_ai_stack: "Fourier Control Stack & Third-Party VLAs (NVIDIA GR00T N1 / N1.5)"
+  primary_use_cases:
+    - "Bimanual manipulation research and VLA evaluation"
+    - "Industrial and rehabilitation/service pilot programs"
+  source_ids:
+    - "src-rob-scmp-omdia-2025"
+    - "src-vla-arxiv-2503-14734"
+  notes: "Omdia 2025 top Chinese humanoid shipper and primary real-world evaluation embodiment for NVIDIA GR00T N1/N1.5; undisclosed unit totals, BOM, ASP, and detailed specs remain honestly null."
+
+- id: apptronik-apollo
+  org_id: apptronik
+  name: "Apptronik Apollo"
+  form_factor: humanoid_bipedal
+  status: commercial_pilot
+  payload_kg: null
+  dof_total: null
+  hand_dof_per_hand: null
+  battery_runtime_hours: null
+  est_bom_usd: null
+  target_asp_usd: null
+  claimed_annual_production_units: null
+  verified_annual_shipments_units: null
+  verified_shipments_period: null
+  human_teleop_ratio_notes: "Commercial industrial humanoid evaluation platform partnered with Google DeepMind Gemini Robotics; continuous multi-shift autonomous-vs-teleop intervention ratio undisclosed."
+  embodied_ai_stack: "Apptronik Whole-Body Control & Google DeepMind Gemini Robotics"
+  primary_use_cases:
+    - "Industrial logistics and manufacturing pilot evaluation"
+    - "Generalist embodied VLA evaluation (Gemini Robotics)"
+  source_ids:
+    - "src-vla-arxiv-2503-20020"
+    - "src-vla-deepmind-gemini-robotics"
+  notes: "U.S. commercial humanoid evaluation platform for Google DeepMind Gemini Robotics (arXiv:2503.20020); undisclosed unit shipments, private BOM, ASP, and specs remain honestly null."

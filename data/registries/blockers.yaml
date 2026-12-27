@@ -430,6 +430,7 @@
     - nvidia-broadcom-optical
     - ndfeb-rare-earth-magnets
     - precision-robot-actuators
+    - dexterous-tactile-hands
   source_ids:
     - src-epoch-ai-chip-sales-2026-12-26
     - src-asml-20f-fy2025

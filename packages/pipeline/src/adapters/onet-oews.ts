@@ -663,6 +663,49 @@ export const computeMoravecBarrier = (params: {
   return { raw: roundTo(raw, 4), score }
 }
 
+/**
+ * Auditable BLS SOC-2018 -> SOC-2010 predecessor crosswalk recovering Felten et al. (SMJ 2021)
+ * AIOE scores for 9 renumbered/merged U.S. occupations. Multi-code merges use unweighted means
+ * identically to `entry.onetCodes`. `15-2051` (Data Scientists) is absent from SOC-2010 and stays null.
+ */
+export const FELTEN_SOC2018_TO_SOC2010_CROSSWALK: Readonly<Record<string, readonly string[]>> = {
+  '51-2090': ['51-2092'],
+  '51-2028': ['51-2022', '51-2023'],
+  '51-9161': ['51-4011'],
+  '53-7065': ['43-5081'],
+  '31-1131': ['31-1014'],
+  '31-1132': ['31-1015'],
+  '35-3023': ['35-3021', '35-3022'],
+  '31-1120': ['31-1011', '39-9021'],
+  '15-1252': ['15-1132', '15-1133']
+}
+
+export interface FeltenAioeResolution {
+  readonly score: number | null
+  readonly crosswalkCodes: readonly string[] | null
+}
+
+/**
+ * Resolve a Felten AIOE score by exact SOC-2018 lookup first, falling back to the explicit
+ * BLS SOC-2010 predecessor crosswalk (unweighted mean for multi-code merges).
+ */
+export const resolveFeltenAioeScore = (socCode: string, felten: ReadonlyMap<string, number>): FeltenAioeResolution => {
+  const direct = felten.get(socCode)
+  if (direct !== undefined) return { score: direct, crosswalkCodes: null }
+  const predecessors = FELTEN_SOC2018_TO_SOC2010_CROSSWALK[socCode]
+  if (!predecessors) return { score: null, crosswalkCodes: null }
+  const vals: number[] = []
+  const matchedCodes: string[] = []
+  for (const code of predecessors) {
+    const val = felten.get(code)
+    if (val === undefined) continue
+    vals.push(val)
+    matchedCodes.push(code)
+  }
+  const avg = meanOf(vals)
+  return avg !== null ? { score: avg, crosswalkCodes: matchedCodes } : { score: null, crosswalkCodes: null }
+}
+
 const meanOf = (values: readonly number[]): number | null => {
   if (values.length === 0) return null
   const sum = values.reduce((acc, v) => acc + v, 0)
@@ -773,7 +816,8 @@ export const buildOccupationExposureRows = (params: BuildExposureParams): Occupa
       )
     }
     const elDvMean = meanOf(elDvVals)
-    const feltenScore = params.felten.get(entry.socCode) ?? null
+    const feltenResolved = resolveFeltenAioeScore(entry.socCode, params.felten)
+    const feltenScore = feltenResolved.score
 
     const physicalExposure = computePhysicalRepetitiveExposure({
       physicalHandlingIm,
@@ -815,7 +859,11 @@ export const buildOccupationExposureRows = (params: BuildExposureParams): Occupa
         ? 'direct O*NET-SOC 2019 match'
         : `hybrid crosswalk -> ${entry.onetCodes.join(', ')}`
     const feltenTag =
-      feltenScore !== null ? `Felten AIOE ${roundTo(feltenScore, 4)}` : 'Felten AIOE unavailable (SOC-2010 vintage)'
+      feltenScore !== null
+        ? feltenResolved.crosswalkCodes
+          ? `Felten AIOE ${roundTo(feltenScore, 4)} (BLS SOC-2010 crosswalk: ${feltenResolved.crosswalkCodes.join(', ')})`
+          : `Felten AIOE ${roundTo(feltenScore, 4)}`
+        : 'Felten AIOE unavailable (SOC-2010 vintage)'
     const moravecNote =
       entry.sectorGroup === 'white_collar_reference'
         ? `Low Moravec score reflects non-physical desk work, not robotic replaceability.`

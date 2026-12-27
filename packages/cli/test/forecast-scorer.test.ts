@@ -158,7 +158,7 @@ describe('P4.32 live SQLite integration via buildDatabase', () => {
     expect(rs.retrospectiveOemCalibration.murphyExact?.checkResidual ?? 1).toBeLessThan(1e-9)
     expect(rs.retrospectiveOemCalibration.qualitativeSensitivity.length).toBeGreaterThanOrEqual(3)
     expect(rs.pairedRoboticsDivergence.some((d) => d.questionClusterId === 'cluster-embodied-optimus-2028')).toBe(true)
-    expect(rs.liveRing2bAnchors.oemPlatformCount).toBe(10)
+    expect(rs.liveRing2bAnchors.oemPlatformCount).toBe(15)
     expect(rs.liveRing2bAnchors.embodiedModelCount).toBeGreaterThanOrEqual(24)
     expect(rs.liveRing2bAnchors.embodiedInterventionDisclosedCount).toBe(0)
     expect(rs.liveRing2bAnchors.dualExposedSocCount).toBe(3)

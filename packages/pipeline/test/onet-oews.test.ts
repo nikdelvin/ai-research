@@ -10,12 +10,14 @@ import {
   computePhysicalRepetitiveExposure,
   ELOUNDOU_CSV_URL,
   extractExactZipCsv,
+  FELTEN_SOC2018_TO_SOC2010_CROSSWALK,
   FELTEN_XLSX_URL,
   OEWS_ZIP_URL,
   ONET_ZIP_URL,
   onetOewsAdapter,
   parseFilteredOnetRatings,
-  parseOewsNationalXlsx
+  parseOewsNationalXlsx,
+  resolveFeltenAioeScore
 } from '../src/adapters/onet-oews.ts'
 import { runAdapter } from '../src/index.ts'
 import { loadCanonicalTable } from '../src/staging.ts'
@@ -255,6 +257,32 @@ describe('onet-oews adapter parsers, formulas & offline replay', () => {
     for (const url of [ONET_ZIP_URL, OEWS_ZIP_URL, ELOUNDOU_CSV_URL, FELTEN_XLSX_URL]) {
       expect(existingUrls.has(url)).toBe(false)
     }
+  })
+
+  test('FELTEN_SOC2018_TO_SOC2010_CROSSWALK resolves direct, single, and 2->1 averages while keeping 15-2051 honestly null', () => {
+    expect(Object.keys(FELTEN_SOC2018_TO_SOC2010_CROSSWALK).length).toBe(9)
+    expect('15-2051' in FELTEN_SOC2018_TO_SOC2010_CROSSWALK).toBe(false)
+
+    const sampleFelten = new Map<string, number>([
+      ['53-7062', -0.95],
+      ['51-2092', -0.8305],
+      ['51-2022', -0.6249],
+      ['51-2023', -0.4977],
+      ['15-1132', 1.2009],
+      ['15-1133', 1.2833]
+    ])
+    expect(resolveFeltenAioeScore('53-7062', sampleFelten)).toEqual({ score: -0.95, crosswalkCodes: null })
+    expect(resolveFeltenAioeScore('51-2090', sampleFelten)).toEqual({
+      score: -0.8305,
+      crosswalkCodes: ['51-2092']
+    })
+    const merged = resolveFeltenAioeScore('51-2028', sampleFelten)
+    expect(merged.crosswalkCodes).toEqual(['51-2022', '51-2023'])
+    expect(merged.score).toBeCloseTo((-0.6249 + -0.4977) / 2, 6)
+    const swe = resolveFeltenAioeScore('15-1252', sampleFelten)
+    expect(swe.crosswalkCodes).toEqual(['15-1132', '15-1133'])
+    expect(swe.score).toBeCloseTo((1.2009 + 1.2833) / 2, 6)
+    expect(resolveFeltenAioeScore('15-2051', sampleFelten)).toEqual({ score: null, crosswalkCodes: null })
   })
 
   test('offline replay via runAdapter uses cached bundles and produces deterministic 64-row output', async () => {

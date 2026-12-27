@@ -50,15 +50,15 @@ describe('P5.03 robotics-audit pure unit guards & live SQLite integration', () =
     expect(() => computeOptimusBomEnvelopes(1_040_000, -1, 38_000)).toThrow()
   })
 
-  test('analyzeRoboticsScaling verifies 10 platforms, 10 Ring 2B claims, 19/19 audited SPOFs, zero pooling, and H1-H3', () => {
+  test('analyzeRoboticsScaling verifies 15 platforms, 10 Ring 2B claims, 19/19 audited SPOFs, zero pooling, and H1-H3', () => {
     const tmpDist = mkdtempSync(join(tmpdir(), 'ai-research-p503-audit-'))
     try {
       const built = buildDatabase(REPO_ROOT, tmpDist)
       const report = analyzeRoboticsScaling(built.dbPath)
 
       expect(report.platformSummary).toEqual({
-        totalPlatforms: 10,
-        humanoidPlatforms: 8,
+        totalPlatforms: 15,
+        humanoidPlatforms: 13,
         industrialOrAmrControls: 2
       })
       expect(report.ring2bClaimLedger.totalClaims).toBe(10)

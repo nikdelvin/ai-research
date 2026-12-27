@@ -731,7 +731,7 @@
   name: "Agility Robotics"
   org_type: robotics_oem
   country_iso2: US
-  sec_cik: null
+  sec_cik: "0002074973"
   founded_year: 2015
   official_urls:
     - "https://agilityrobotics.com"
@@ -2627,3 +2627,21 @@
   founded_year: 1935
   official_urls:
     - "https://www.morganstanley.com"
+
+- id: fourier-intelligence
+  name: "Fourier Intelligence (Fourier)"
+  org_type: robotics_oem
+  country_iso2: CN
+  sec_cik: null
+  founded_year: 2015
+  official_urls:
+    - "https://www.fftai.com"
+
+- id: apptronik
+  name: "Apptronik"
+  org_type: robotics_oem
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2016
+  official_urls:
+    - "https://apptronik.com"

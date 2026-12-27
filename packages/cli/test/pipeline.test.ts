@@ -192,7 +192,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       const oemAuditRows = JSON.parse(
         readFileSync(join(tmpDist, 'views', 'v_robotics_oem_scaling_audit.json'), 'utf-8')
       ) as { id: string; claimed_to_verified_ratio: number | null }[]
-      expect(oemAuditRows.length).toBe(10)
+      expect(oemAuditRows.length).toBe(15)
       expect(existsSync(join(tmpDist, 'views', 'v_robotics_deployments_panel.json'))).toBe(true)
       expect(existsSync(join(tmpDist, 'views', 'v_embodied_vla_landscape.json'))).toBe(true)
       const vlaRows = JSON.parse(readFileSync(join(tmpDist, 'views', 'v_embodied_vla_landscape.json'), 'utf-8')) as {
