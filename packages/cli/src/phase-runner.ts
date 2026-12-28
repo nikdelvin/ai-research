@@ -241,7 +241,7 @@ export const RunnerStateSchema = z.object({
   stage_before_pause: RunnerStageSchema.nullable().default(null),
   redteam_round: z.number().int().min(1).max(11).default(1),
   consecutive_zero_rounds: z.number().int().nonnegative().default(0),
-  max_redteam_rounds: z.number().int().min(1).max(10).default(10),
+  max_redteam_rounds: z.number().int().min(1).max(10).default(4),
   zero_streak_target: z.number().int().min(1).max(5).default(2),
   branch: z.string().min(1).default(DEFAULT_RUNNER_BRANCH),
   recipient_email: z.string().email().default(DEFAULT_RECIPIENT_EMAIL),
@@ -1133,7 +1133,7 @@ export const renderCheckpointEmailHtml = (
         <thead><tr><th style="${thStyle}">Step</th><th style="${thStyle}">Topic</th><th style="${thStyle}">Chosen Option</th><th style="${thStyle}">Rationale</th></tr></thead>
         <tbody>${decRows || `<tr><td colspan="4" style="${tdStyle}">No decisions logged.</td></tr>`}</tbody>
       </table>
-      <p style="font-size:12px;color:#475569"><b>Next Automatic Stage:</b> Phase ${phase} 4-Wave Zero-Gap Convergence (Data Expansion → 100% Sources Provenance &amp; Local Cards → Individual Dossiers → 5-State 0-Gap CI Inventory &amp; Validator Pass) + up to 10-round full-repo &amp; cross-sectional hostile red-team loop (early stop after 2 consecutive 0-flaw rounds each logging &ge;12 checks).<br/>
+      <p style="font-size:12px;color:#475569"><b>Next Automatic Stage:</b> Phase ${phase} 4-Wave Zero-Gap Convergence (Data Expansion → 100% Sources Provenance &amp; Local Cards → Individual Dossiers → 5-State 0-Gap CI Inventory &amp; Validator Pass) + up to ${state?.max_redteam_rounds ?? 4}-round full-repo &amp; cross-sectional hostile red-team loop (early stop after 2 consecutive 0-flaw rounds each logging &ge;12 checks).<br/>
       <b>Reply Commands on This Thread:</b> <code>PAUSE</code> · <code>RESUME</code> · <code>OVERRIDE P${phase}.XX: &lt;instruction&gt;</code> · <code>REDO P${phase}.XX</code></p>`
   } else if (kind === 'checkpoint_2') {
     const totalFound = rounds.reduce((s, r) => s + r.defects_found_count, 0)

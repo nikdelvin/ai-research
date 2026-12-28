@@ -1,6 +1,6 @@
 # `ai-research` Autonomous Phase Runner — Two-Tick Master Runbook (`Phases 4 → 11`)
 
-> **Execution Model (Strict Two-Tick `/grill-me` + `/plan` → Implementation)**: Every 10-minute native Antigravity Scheduled Automation tick starts a fresh top-level conversation inside `/Users/nikdelvin/Projects/ai-research` and executes **EXACTLY ONE substage** returned by `bun run runner:next --json`:
+> **Execution Model (Strict Two-Tick `/grill-me` + `/plan` → Implementation)**: Every 2-minute lock-gated native Antigravity Scheduled Automation tick starts a fresh top-level conversation inside `/Users/nikdelvin/Projects/ai-research` and executes **EXACTLY ONE substage** returned by `bun run runner:next --json`:
 > - **Tick 1 (MD-Only Planning / Audit Tick)**: Inspects `SPEC.md`, schemas, and live SQLite **read-only**, writes **`runs/<unit_slug>/grill.md`** FIRST and **`runs/<unit_slug>/plan.md`** SECOND using the templates in `scripts/phase-runner/templates/` (plus `defects.json` for red-team rounds), records `/grill-me` decisions, and commits **strictly MD-only** via `bun run runner:commit --mode plan --unit <unit_slug>`. Zero code, `data/`, or dossier mutations in Tick 1!
 > - **Tick 2 (Fresh Isolated Implementation / Fixer Tick)**: Dispatched automatically on the next tick ONLY once **both** `runs/<unit_slug>/grill.md` AND `runs/<unit_slug>/plan.md` exist and pass `bun run runner:check-plan`. Reads both MD files verbatim, executes the locked plan, passes `bun run format && bun run ci`, commits locally on `auto/phases-4-8`, and delivers the threaded Gmail update (`notify_each_step: true`).
 >
@@ -173,7 +173,7 @@ Read `runs/phase_<N>_convergence_w<wave>/{grill.md,plan.md}` verbatim and execut
 
 ---
 
-### Branch E: `redteam_round` (Audit-First Two-Tick Hostile Red-Team — Round `r` of `10`)
+### Branch E: `redteam_round` (Audit-First Two-Tick Hostile Red-Team — Round `r` of `4`)
 
 #### Mandatory Core Repo-Wide Regression Matrix (`V01–V12` — Execute EVERY Round)
 - **`V01-ci-full`**: `bun run ci` exits `0` (`tsc`, `biome`, all `bun test` suites, `validate`, `build:db`, `export:parquet`).
@@ -209,7 +209,7 @@ Read `runs/phase_<N>_convergence_w<wave>/{grill.md,plan.md}` verbatim and execut
         ```bash
         bun run runner:record-round --phase <N> --input .cache/phase-runner/tmp-round.json --json
         ```
-        *(Mechanically requires `>= 12` distinct `checks_run`, increments `consecutive_zero_rounds`, updates `content/audits/convergence-logs/phase-<N>-convergence.{json,md}`, and advances to `CHECKPOINT_2` once `consecutive_zero_rounds >= 2` or `round === 10`.)*
+        *(Mechanically requires `>= 12` distinct `checks_run`, increments `consecutive_zero_rounds`, updates `content/audits/convergence-logs/phase-<N>-convergence.{json,md}`, and advances to `CHECKPOINT_2` once `consecutive_zero_rounds >= 2` or `round >= max_redteam_rounds` (default `4`: up to 3 fix rounds + 4th clean sweep).)*
      2. Commit MD + convergence log cleanly via:
         ```bash
         bun run runner:commit --message "auto(phase-<N>): red-team R<r> clean sweep (0 defects)" --branch auto/phases-4-8 --mode plan --unit phase_<N>_redteam_r<r> --json

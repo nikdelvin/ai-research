@@ -872,4 +872,65 @@ describe('phase-runner — deterministic ROADMAP parser, state machine, decision
       rmSync(tmp, { recursive: true, force: true })
     }
   })
+
+  test('defaults max_redteam_rounds to 4 and converges cleanly at round 4 without requiring a 5th round', () => {
+    const parsedDefault = RunnerStateSchema.parse({ version: '1.0' })
+    expect(parsedDefault.max_redteam_rounds).toBe(4)
+
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-runner-rt4-'))
+    try {
+      saveRunnerState(tmp, {
+        ...parsedDefault,
+        active_phase: 5,
+        stage: 'REDTEAM',
+        redteam_round: 1
+      })
+      const twelveChecks = Array.from({ length: 12 }, (_, i) => `V${String(i + 1).padStart(2, '0')}-check`)
+      for (let round = 1; round <= 3; round += 1) {
+        const res = recordRedteamRound(tmp, 5, {
+          round,
+          recorded_at: `2026-12-29T0${round}:00:00Z`,
+          checks_run: twelveChecks,
+          defects_found_count: 1,
+          defects_fixed_count: 1,
+          defects: [
+            {
+              id: `D${round}`,
+              severity: 'LOW',
+              category: 'audit',
+              file: 'README.md',
+              detail: `Synthetic defect ${round}`,
+              proposed_fix: 'Fix it',
+              fixed: true,
+              root_cause_fix: 'Fixed cleanly'
+            }
+          ],
+          ci_passed: true,
+          commit_sha: null,
+          notes: `Round ${round} fix`
+        })
+        expect(res.converged).toBe(false)
+        expect(res.state.stage).toBe('REDTEAM')
+        expect(res.state.redteam_round).toBe(round + 1)
+      }
+
+      const r4 = recordRedteamRound(tmp, 5, {
+        round: 4,
+        recorded_at: '2026-12-29T04:00:00Z',
+        checks_run: twelveChecks,
+        defects_found_count: 0,
+        defects_fixed_count: 0,
+        defects: [],
+        ci_passed: true,
+        commit_sha: null,
+        notes: 'Round 4 clean sweep'
+      })
+      expect(r4.converged).toBe(true)
+      expect(r4.state.stage).toBe('CHECKPOINT_2')
+      expect(r4.state.redteam_round).toBe(4)
+      expect(r4.roundRecord.consecutive_zero_rounds).toBe(1)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  })
 })

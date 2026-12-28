@@ -1909,12 +1909,12 @@ const main = async (): Promise<void> => {
       const phaseRaw = getFlagValue('--phase')
       const inputPath = getFlagValue('--input')
       if (!phaseRaw || !inputPath) {
-        console.error('Usage: bun run runner:record-decisions --phase <4..8> --input <json-file>')
+        console.error('Usage: bun run runner:record-decisions --phase <4..11> --input <json-file>')
         process.exit(1)
       }
       const phase = Number.parseInt(phaseRaw, 10)
-      if (Number.isNaN(phase) || phase < 4 || phase > 8) {
-        console.error(`Invalid phase "${phaseRaw}" (expected 4..8).`)
+      if (Number.isNaN(phase) || phase < 4 || phase > 11) {
+        console.error(`Invalid phase "${phaseRaw}" (expected 4..11).`)
         process.exit(1)
       }
       const parsedRaw = JSON.parse(readFileSync(inputPath, 'utf-8')) as unknown
@@ -1940,12 +1940,12 @@ const main = async (): Promise<void> => {
       const phaseRaw = getFlagValue('--phase')
       const inputPath = getFlagValue('--input')
       if (!phaseRaw || !inputPath) {
-        console.error('Usage: bun run runner:record-round --phase <4..8> --input <json-file>')
+        console.error('Usage: bun run runner:record-round --phase <4..11> --input <json-file>')
         process.exit(1)
       }
       const phase = Number.parseInt(phaseRaw, 10)
-      if (Number.isNaN(phase) || phase < 4 || phase > 8) {
-        console.error(`Invalid phase "${phaseRaw}" (expected 4..8).`)
+      if (Number.isNaN(phase) || phase < 4 || phase > 11) {
+        console.error(`Invalid phase "${phaseRaw}" (expected 4..11).`)
         process.exit(1)
       }
       const parsedRaw = JSON.parse(readFileSync(inputPath, 'utf-8')) as Omit<
@@ -1977,13 +1977,13 @@ const main = async (): Promise<void> => {
         !phaseRaw
       ) {
         console.error(
-          'Usage: bun run runner:render-email --kind <step_update|checkpoint_1|checkpoint_2|escalation> --phase <4..8> [--step <P4.01>] [--sha <sha>] [--note <text>]'
+          'Usage: bun run runner:render-email --kind <step_update|checkpoint_1|checkpoint_2|escalation> --phase <4..11> [--step <P4.01>] [--sha <sha>] [--note <text>]'
         )
         process.exit(1)
       }
       const phase = Number.parseInt(phaseRaw, 10)
-      if (Number.isNaN(phase) || phase < 4 || phase > 8) {
-        console.error(`Invalid phase "${phaseRaw}" (expected 4..8).`)
+      if (Number.isNaN(phase) || phase < 4 || phase > 11) {
+        console.error(`Invalid phase "${phaseRaw}" (expected 4..11).`)
         process.exit(1)
       }
       const rendered = renderCheckpointEmailHtml(rootDir, kindRaw, phase, note, { stepId, commitSha })

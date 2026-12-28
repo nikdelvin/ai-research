@@ -1,6 +1,6 @@
 # Hostile Red-Team Audit-First Template — `runs/phase_<N>_redteam_r<r>/`
 
-> **Purpose**: Drive **Tick 1 (`audit_and_plan`)** of each Hostile Red-Team Round (`R1`–`R10`). Tick 1 executes ALL read-only repo-wide regression vectors (`V01–V12`) + at least **2 rotating deep forensic lenses (`L1–L5`)** orthogonal to `priorRoundsSummary`, then writes **`grill.md`**, **`plan.md`**, and **`defects.json`** — **WITHOUT modifying any repo code/data**.
+> **Purpose**: Drive **Tick 1 (`audit_and_plan`)** of each Hostile Red-Team Round (`R1`–`R4`). Tick 1 executes ALL read-only repo-wide regression vectors (`V01–V12`) + at least **2 rotating deep forensic lenses (`L1–L5`)** orthogonal to `priorRoundsSummary`, then writes **`grill.md`**, **`plan.md`**, and **`defects.json`** — **WITHOUT modifying any repo code/data**.
 > - **Zero-Defect Fast Path** (`defects_found_count === 0` AND `checks_run.length >= 12`): Immediately run `bun run runner:record-round`, commit via `bun run runner:commit --mode plan --unit phase_<N>_redteam_r<r>`, and **skip Tick 2**!
 > - **Defects-Found Handoff** (`defects_found_count > 0`): Do NOT fix code in Tick 1! Commit `runs/phase_<N>_redteam_r<r>/{grill.md,plan.md,defects.json}` via `bun run runner:commit --mode plan --unit phase_<N>_redteam_r<r>`, release lock, and let the **fresh isolated Tick 2 Fixer conversation** execute every root-cause fix cleanly!
 
