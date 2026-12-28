@@ -11,6 +11,7 @@ import {
   countRecentHeavyUnits,
   DEFAULT_RUNNER_BRANCH,
   getConvergenceUnitSlug,
+  getPhaseSubject,
   getRedteamUnitSlug,
   getStepUnitSlug,
   HARD_BLOCKED_STEPS,
@@ -38,12 +39,40 @@ const git = (cwd: string, args: readonly string[]): void => {
 }
 
 describe('phase-runner — deterministic ROADMAP parser, state machine, decision/red-team logs, and git guards', () => {
-  test('parses all 114 ROADMAP.md steps cleanly, resolves next unchecked step on fixture, and mechanically blocks P8.14', () => {
+  test('parses all 132 ROADMAP.md steps cleanly, resolves next unchecked step on fixture, and mechanically blocks P11.16', () => {
     const steps = parseRoadmapSteps(REPO_ROOT)
-    expect(steps.length).toBe(114)
-    expect(steps.filter((s) => s.completed).length).toBeGreaterThanOrEqual(31)
-    expect(steps.filter((s) => s.completed).length + steps.filter((s) => !s.completed).length).toBe(114)
-    expect(HARD_BLOCKED_STEPS.has('P8.14')).toBe(true)
+    expect(steps.length).toBe(132)
+    expect(steps.filter((s) => s.completed).length).toBeGreaterThanOrEqual(72)
+    expect(steps.filter((s) => s.completed).length + steps.filter((s) => !s.completed).length).toBe(132)
+    expect(HARD_BLOCKED_STEPS.has('P11.16')).toBe(true)
+    expect(HARD_BLOCKED_STEPS.has('P8.14')).toBe(false)
+    expect(steps.filter((s) => s.phase === 8).map((s) => s.id)).toEqual([
+      'P8.01',
+      'P8.02',
+      'P8.03',
+      'P8.04',
+      'P8.05',
+      'P8.06'
+    ])
+    expect(steps.filter((s) => s.phase === 9).map((s) => s.id)).toEqual([
+      'P9.01',
+      'P9.02',
+      'P9.03',
+      'P9.04',
+      'P9.05',
+      'P9.06'
+    ])
+    expect(steps.filter((s) => s.phase === 10).length).toBe(20)
+    expect(steps.filter((s) => s.phase === 11).length).toBe(16)
+    for (const p of [7, 8, 9, 10, 11]) {
+      expect(getPhaseSubject(p)).not.toBe(`[ai-research] Phase ${p} — Phase ${p}`)
+    }
+    const stepIdSet = new Set(steps.map((s) => s.id))
+    for (const s of steps) {
+      for (const dep of s.dependsOn) {
+        expect(stepIdSet.has(dep)).toBe(true)
+      }
+    }
 
     const p401 = steps.find((s) => s.id === 'P4.01')
     expect(p401?.phase).toBe(4)
@@ -108,7 +137,7 @@ describe('phase-runner — deterministic ROADMAP parser, state machine, decision
 
     const releaseGate = computeNextAction(REPO_ROOT, {
       version: '1.0',
-      active_phase: 8,
+      active_phase: 11,
       stage: 'AWAITING_HUMAN_RELEASE_GATE',
       stage_before_pause: null,
       redteam_round: 1,
@@ -125,13 +154,13 @@ describe('phase-runner — deterministic ROADMAP parser, state machine, decision
       external_blockers: [],
       history: []
     })
-    expect(releaseGate.kind).toBe('hard_stop_p8_14')
+    expect(releaseGate.kind).toBe('hard_stop_p11_16')
   })
 
   test('appends deduplicated /grill-me decisions and drives red-team 2x consecutive zero-flaw early stop', () => {
     const tmp = mkdtempSync(join(tmpdir(), 'ai-research-runner-state-'))
     try {
-      // Minimal ROADMAP.md with Phase 4 completed + Phase 8 P8.14 only pending
+      // Minimal ROADMAP.md with Phase 4 completed + Phase 11 P11.16 only pending
       writeFileSync(
         join(tmp, 'ROADMAP.md'),
         [
@@ -140,11 +169,11 @@ describe('phase-runner — deterministic ROADMAP parser, state machine, decision
           '  - **Depends On**: None',
           '  - **Target Files**: `content/models/`',
           '  - **Objective & Gate**: Done.',
-          '## Phase 8',
-          '- [x] **`P8.13`** `[AUDIT]` **Final Audit**',
+          '## Phase 11',
+          '- [x] **`P11.15`** `[AUDIT]` **Final Audit**',
           '  - **Depends On**: `P4.01`',
-          '- [ ] **`P8.14`** `[RELEASE]` **Pre-Public Release Gate**',
-          '  - **Depends On**: `P8.13`'
+          '- [ ] **`P11.16`** `[RELEASE]` **Pre-Public Release Gate**',
+          '  - **Depends On**: `P11.15`'
         ].join('\n')
       )
 
@@ -599,12 +628,12 @@ describe('phase-runner — deterministic ROADMAP parser, state machine, decision
       const okCommit = commitCertifiedUnit(tmp, 'auto(P4.01): test', DEFAULT_RUNNER_BRANCH, 'P4.01')
       expect(okCommit.committed).toBe(true)
 
-      // Refuses committing hard-blocked P8.14 even if plan files exist
-      const p814Dir = join(tmp, 'runs', 'phase_8_step_14')
-      mkdirSync(p814Dir, { recursive: true })
-      writeFileSync(join(p814Dir, 'grill.md'), sampleGrill)
-      writeFileSync(join(p814Dir, 'plan.md'), samplePlan)
-      const blocked = commitCertifiedUnit(tmp, 'auto(P8.14): forbidden', DEFAULT_RUNNER_BRANCH, 'P8.14')
+      // Refuses committing hard-blocked P11.16 even if plan files exist
+      const p1116Dir = join(tmp, 'runs', 'phase_11_step_16')
+      mkdirSync(p1116Dir, { recursive: true })
+      writeFileSync(join(p1116Dir, 'grill.md'), sampleGrill)
+      writeFileSync(join(p1116Dir, 'plan.md'), samplePlan)
+      const blocked = commitCertifiedUnit(tmp, 'auto(P11.16): forbidden', DEFAULT_RUNNER_BRANCH, 'P11.16')
       expect(blocked.committed).toBe(false)
       expect(blocked.error).toContain('hard-blocked')
 

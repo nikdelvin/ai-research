@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import {
   ActionHeadTypeSchema,
+  BrainSubsystemSpecSchema,
   ClaimAuditDimensionSchema,
   type ClaimAuditRecordInput,
   ClaimAuditRecordSchema,
@@ -23,8 +24,11 @@ import {
   FigureStanceShiftSchema,
   GlobalComputeSupplySchema,
   HistoricalTechBubbleSchema,
+  HumanAiBandwidthBenchmarkSchema,
   KeyFigureSchema,
   MacroEconomicSeriesSchema,
+  NeuromodulatoryDriveSchema,
+  NicheConstructionEquilibriumSchema,
   OccupationAutomationExposureSchema,
   OpenAlexFieldStatSchema,
   OrganizationSchema,
@@ -940,7 +944,7 @@ describe('@ai-research/schema governance and policy invariants', () => {
     expect(badShare.success).toBe(false)
     expect(badMethodology.success).toBe(false)
     expect(citedPlatform.success).toBe(true)
-    expect(DATASET_MANIFEST.length).toBe(55)
+    expect(DATASET_MANIFEST.length).toBe(59)
   })
 
   test('Ring 3B Figures Behind schemas enforce strict Goldwater-Rule & anti-doxxing boundaries', () => {
@@ -999,7 +1003,7 @@ describe('@ai-research/schema governance and policy invariants', () => {
     expect(validShift.success).toBe(true)
   })
 
-  test('Ring X Paper VIII synthesis schemas enforce cross-ring coupling, primary citations, and strict fields', () => {
+  test('Ring X Paper X synthesis schemas enforce cross-ring coupling, primary citations, and strict fields', () => {
     const validMech = CrossRingMechanismSchema.safeParse({
       id: 'mech-test-coupling',
       name: 'Deflation vs. CapEx Margin Squeeze',
@@ -1032,7 +1036,7 @@ describe('@ai-research/schema governance and policy invariants', () => {
       finding_kind: 'empirical_law',
       title: 'Audited API Deflation Empirical Law',
       rings: ['1A', '2'],
-      paper_ids: ['paper_1', 'paper_3', 'paper_8'],
+      paper_ids: ['paper_1', 'paper_3', 'paper_10'],
       evidence_tier: 'E1_DISCLOSED_EXACT',
       confidence_level: 'high',
       headline_claim: 'Cost-for-constant-capability API pricing declined 652x between 2023 and 2026.',
@@ -1048,7 +1052,7 @@ describe('@ai-research/schema governance and policy invariants', () => {
       finding_kind: 'falsified_myth',
       title: 'Uncited Claim Should Fail',
       rings: ['1A'],
-      paper_ids: ['paper_8'],
+      paper_ids: ['paper_10'],
       evidence_tier: 'E5_STRUCTURAL_ESTIMATE',
       confidence_level: 'preliminary',
       headline_claim: 'Uncited synthesis claims must always be rejected mechanically.',
@@ -1064,7 +1068,7 @@ describe('@ai-research/schema governance and policy invariants', () => {
       finding_kind: 'empirical_law',
       title: 'Extra Field Must Fail',
       rings: ['1A'],
-      paper_ids: ['paper_8'],
+      paper_ids: ['paper_10'],
       evidence_tier: 'E1_DISCLOSED_EXACT',
       confidence_level: 'high',
       headline_claim: 'Strict schema rejects unknown editorial properties.',
@@ -2084,7 +2088,7 @@ describe('@ai-research/schema governance and policy invariants', () => {
   })
 
   test('StructuredFinancingDealSchema supports additive P4.16 credit-chain fields and rejects invalid enums', () => {
-    expect(DATASET_MANIFEST.length).toBe(55)
+    expect(DATASET_MANIFEST.length).toBe(59)
     const legacy = StructuredFinancingDealSchema.safeParse({
       deal_id: 'deal-p416-legacy',
       deal_name: 'Legacy P4.14 Deal',
@@ -2656,7 +2660,7 @@ describe('@ai-research/schema governance and policy invariants', () => {
     expect(badPower.success).toBe(false)
     expect(badFriction.success).toBe(false)
     expect(badTier.success).toBe(false)
-    expect(DATASET_MANIFEST.length).toBe(55)
+    expect(DATASET_MANIFEST.length).toBe(59)
   })
 
   test('MacroEconomicSeriesSchema supports quarterly granularity and all five P4.20 macro-labor metrics', () => {
@@ -2736,11 +2740,11 @@ describe('@ai-research/schema governance and policy invariants', () => {
       })
       expect(ok.success).toBe(true)
     }
-    expect(DATASET_MANIFEST.length).toBe(55)
+    expect(DATASET_MANIFEST.length).toBe(59)
     const socSpec = DATASET_MANIFEST.find((m) => m.table === 'sociology_indicators')
     expect(socSpec?.searchFields?.title).toBe('record_id')
     expect(socSpec?.searchFields?.body).toEqual(['country_iso2', 'period', 'segment', 'metric_name', 'unit'])
-    expect(DATASET_MANIFEST.length).toBe(55)
+    expect(DATASET_MANIFEST.length).toBe(59)
   })
 
   test('HistoricalTechBubbleSchema supports additive P4.22 cliometrics fields, backward-compatible defaults, and FK manifest wiring', () => {
@@ -2795,7 +2799,7 @@ describe('@ai-research/schema governance and policy invariants', () => {
     ])
     expect(hbSpec?.searchFields?.body).toContain('financing_regime')
     expect(hbSpec?.searchFields?.body).toContain('asset_survival_class')
-    expect(DATASET_MANIFEST.length).toBe(55)
+    expect(DATASET_MANIFEST.length).toBe(59)
   })
 
   test('RealWorldImpactStudySchema supports legacy 12-field METR rows and additive 20-field ecological rows', () => {
@@ -2939,7 +2943,7 @@ describe('@ai-research/schema governance and policy invariants', () => {
     expect(rctSpec?.searchFields?.body).toContain('institutional_regime')
     expect(rctSpec?.searchFields?.body).toContain('employment_effect_direction')
     expect(rctSpec?.fks.some((fk) => fk.field === 'secondary_source_ids' && fk.isArray === true)).toBe(true)
-    expect(DATASET_MANIFEST.length).toBe(55)
+    expect(DATASET_MANIFEST.length).toBe(59)
 
     // P5.06 additive causal econometrics fields keep legacy defaults and reject invalid enums
     const legacyDefaults = RealWorldImpactStudySchema.parse({
@@ -3088,7 +3092,7 @@ describe('@ai-research/schema governance and policy invariants', () => {
     expect(spec?.searchFields?.title).toBe('claim_summary')
     expect(spec?.searchFields?.body).toContain('audit_dimension')
     expect(spec?.searchFields?.body).toContain('counter_evidence_summary')
-    expect(DATASET_MANIFEST.length).toBe(55)
+    expect(DATASET_MANIFEST.length).toBe(59)
   })
 
   test('EmbodiedAiModelSchema validates additive P5.02 dual-system fields, defaults, FK metadata, and bounds', () => {
@@ -3167,7 +3171,7 @@ describe('@ai-research/schema governance and policy invariants', () => {
     ).toBe(true)
     expect(spec?.searchFields?.body).toContain('action_head_type')
     expect(spec?.searchFields?.body).toContain('human_intervention_notes')
-    expect(DATASET_MANIFEST.length).toBe(55)
+    expect(DATASET_MANIFEST.length).toBe(59)
   })
 
   test('emitJsonSchemas generates valid JSON Schema for every registered dataset table', () => {
@@ -3175,9 +3179,214 @@ describe('@ai-research/schema governance and policy invariants', () => {
     try {
       const files = emitJsonSchemas(tmp)
       expect(files.length).toBe(DATASET_MANIFEST.length)
-      expect(DATASET_MANIFEST.length).toBe(55)
+      expect(DATASET_MANIFEST.length).toBe(59)
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }
+  })
+
+  test('Ring 3C cognition & Ring 3D evolutionary schemas enforce strict fields, bounds, and citations', () => {
+    const validSubsystem = BrainSubsystemSpecSchema.safeParse({
+      id: 'subsys-vwfa-reading',
+      name: 'Visual Word Form Area (VWFA)',
+      neuroanatomical_region: 'Left ventral occipitotemporal cortex',
+      modality_domain: 'written_text_recycled_vwfa',
+      evolutionary_origin_bucket: 'cultural_self_evolution_lt10kyr',
+      evolutionary_onset_years_ago_low: 5000,
+      evolutionary_onset_years_ago_mid: 5300,
+      evolutionary_onset_years_ago_high: 6000,
+      genomic_prior_vs_lifetime_learning: 'cultural_neuronal_recycling',
+      processing_latency_ms_low: 150,
+      processing_latency_ms_high: 250,
+      effective_bandwidth_bits_per_sec_est: 39,
+      metabolic_power_share_pct_est: 2.5,
+      closest_ai_architectural_analog: 'Subword tokenizer + transformer embedding encoder',
+      moravec_advantage_polarity: 'silicon_dominant',
+      plasticity_and_counter_evidence_notes:
+        'Cross-modal plasticity and rapid literacy acquisition show recycled cortex retains substantial flexibility.',
+      source_ids: ['src-test']
+    })
+    const badOnsetOrder = BrainSubsystemSpecSchema.safeParse({
+      id: 'subsys-bad-onset',
+      name: 'Bad Onset Bounds',
+      neuroanatomical_region: 'Occipital lobe',
+      modality_domain: 'vision_object_face',
+      evolutionary_origin_bucket: 'ancient_vertebrate_500myr',
+      evolutionary_onset_years_ago_low: 600000000,
+      evolutionary_onset_years_ago_mid: 500000000,
+      evolutionary_onset_years_ago_high: 550000000,
+      genomic_prior_vs_lifetime_learning: 'predominantly_genomic_wiring',
+      closest_ai_architectural_analog: 'Hierarchical vision encoder',
+      moravec_advantage_polarity: 'human_dominant',
+      plasticity_and_counter_evidence_notes: 'Placeholder counter-evidence string meeting minimum length.',
+      source_ids: ['src-test']
+    })
+    const extraSubsystemKey = BrainSubsystemSpecSchema.safeParse({
+      id: 'subsys-extra',
+      name: 'Extra Key Test',
+      neuroanatomical_region: 'Temporal lobe',
+      modality_domain: 'auditory_spatial_acoustic',
+      evolutionary_origin_bucket: 'mammalian_200myr',
+      evolutionary_onset_years_ago_low: 100000000,
+      evolutionary_onset_years_ago_mid: 150000000,
+      evolutionary_onset_years_ago_high: 200000000,
+      genomic_prior_vs_lifetime_learning: 'genomic_scaffold_rapid_calibration',
+      closest_ai_architectural_analog: 'Audio spectrogram encoder',
+      moravec_advantage_polarity: 'mixed_transitional',
+      plasticity_and_counter_evidence_notes: 'Placeholder counter-evidence string meeting minimum length.',
+      source_ids: ['src-test'],
+      pop_neuro_claim: 'forbidden'
+    })
+    const emptySubsystemSrc = BrainSubsystemSpecSchema.safeParse({
+      id: 'subsys-no-src',
+      name: 'No Source Test',
+      neuroanatomical_region: 'Vestibular apparatus',
+      modality_domain: 'vestibular_balance',
+      evolutionary_origin_bucket: 'ancient_vertebrate_500myr',
+      evolutionary_onset_years_ago_low: 400000000,
+      evolutionary_onset_years_ago_mid: 500000000,
+      evolutionary_onset_years_ago_high: 530000000,
+      genomic_prior_vs_lifetime_learning: 'predominantly_genomic_wiring',
+      closest_ai_architectural_analog: 'MEMS 6-axis IMU gyroscope',
+      moravec_advantage_polarity: 'human_dominant',
+      plasticity_and_counter_evidence_notes: 'Placeholder counter-evidence string meeting minimum length.',
+      source_ids: []
+    })
+    const validBandwidth = HumanAiBandwidthBenchmarkSchema.safeParse({
+      obs_id: 'bw-test-reading',
+      subsystem_id: 'subsys-vwfa-reading',
+      task_or_channel_name: 'English silent reading throughput',
+      channel_category: 'silent_reading',
+      human_metric_value: 238,
+      human_metric_unit: 'wpm',
+      human_ci_or_range_low: 175,
+      human_ci_or_range_high: 300,
+      evidence_tier: 'E4_EMPIRICAL_FORENSIC',
+      population_or_phenomenon_notes: 'Meta-analytic mean adult non-fiction silent reading speed.',
+      counter_evidence_and_limits: 'Comprehension-speed tradeoffs and skimming inflate apparent raw WPM.',
+      source_id: 'src-test'
+    })
+    const badBandwidthRange = HumanAiBandwidthBenchmarkSchema.safeParse({
+      obs_id: 'bw-bad-range',
+      task_or_channel_name: 'Inverted bandwidth range',
+      channel_category: 'speech_production',
+      human_metric_value: 150,
+      human_metric_unit: 'wpm',
+      human_ci_or_range_low: 200,
+      human_ci_or_range_high: 100,
+      evidence_tier: 'E4_EMPIRICAL_FORENSIC',
+      population_or_phenomenon_notes: 'Should reject inverted human range bounds cleanly.',
+      counter_evidence_and_limits: 'Counter-evidence string meeting minimum schema length.',
+      source_id: 'src-test'
+    })
+    const validDrive = NeuromodulatoryDriveSchema.safeParse({
+      id: 'drive-dopamine-rpe',
+      system_name: 'Mesolimbic Dopamine RPE & Salience',
+      primary_neuromodulator_class: 'dopamine_rpe_seeking',
+      evolutionary_conservation_level: 'vertebrate_conserved',
+      core_computational_role: 'Encodes reward prediction error and incentive salience guiding policy updates.',
+      problem_solving_and_possession_loop_role:
+        'Drives exploratory foraging and goal-directed problem solving under uncertainty.',
+      economic_and_tech_incentive_mapping: 'Sustains R&D iteration loops toward measurable benchmark breakthroughs.',
+      popular_myth_corrected:
+        'Dopamine encodes reward prediction error and wanting/seeking, not raw hedonic pleasure itself.',
+      prosocial_or_balancing_counter_mechanism:
+        'Prefrontal inhibitory control and oxytocin-mediated social norms bound pure self-regarding seeking.',
+      source_ids: ['src-test']
+    })
+    const extraDriveKey = NeuromodulatoryDriveSchema.safeParse({
+      id: 'drive-extra',
+      system_name: 'Extra Key Test',
+      primary_neuromodulator_class: 'serotonin_status_calibration',
+      evolutionary_conservation_level: 'mammalian_conserved',
+      core_computational_role: 'Modulates patience, behavioral inhibition, and social rank calibration.',
+      problem_solving_and_possession_loop_role: 'Stabilizes post-achievement status and threat appraisal loops.',
+      economic_and_tech_incentive_mapping: 'Links institutional prestige signals to durable capital retention.',
+      popular_myth_corrected: 'Serotonin is not a simple happiness molecule; its effects are circuit-specific.',
+      prosocial_or_balancing_counter_mechanism: 'Cooperative coalition stability rewards prosocial reciprocity.',
+      source_ids: ['src-test'],
+      armchair_diagnosis: 'forbidden'
+    })
+    const validEquilibrium = NicheConstructionEquilibriumSchema.safeParse({
+      case_id: 'eq-test-open-weights',
+      title: 'Open-Weight Commons vs Closed API Rents',
+      domain_scale: 'open_source_commons',
+      equilibrium_polarity: 'contested_mixed_regime',
+      performative_feedback_mechanism:
+        'Frontier releases reshape enterprise procurement norms and benchmark standards recursively.',
+      intergenerational_imitation_channel:
+        'New labs adopt published recipes, eval suites, and reward-hacking mitigations from incumbents.',
+      dominant_strategy_description:
+        'Mix of closed frontier moats and strategic permissive open-weight commoditization.',
+      empirical_indicator_summary: 'Lag 1 closed-to-open gap fluctuates between 4.3 and 8.0 months.',
+      linked_ring_codes: ['3D', '1A', '2'],
+      linked_org_ids: ['deepseek'],
+      linked_mechanism_ids: ['mech-deflation-capex-margin-squeeze'],
+      evidence_tier: 'E4_EMPIRICAL_FORENSIC',
+      steelmanned_counter_explanation:
+        'Open-weight releases can be purely commercial margin-compression strategies rather than altruism.',
+      falsification_condition:
+        'Permissive frontier-class open weights cease appearing within 24 months of closed milestones.',
+      source_ids: ['src-test']
+    })
+    const uncitedEquilibrium = NicheConstructionEquilibriumSchema.safeParse({
+      case_id: 'eq-no-src',
+      title: 'Uncited Equilibrium Case',
+      domain_scale: 'corporate_capital_markets',
+      equilibrium_polarity: 'power_ess_lock_in',
+      performative_feedback_mechanism: 'Capital scale shapes evaluation standards and distribution bottlenecks.',
+      intergenerational_imitation_channel: 'Founders imitate prior hyper-scale equity-retention playbooks.',
+      dominant_strategy_description: 'Aggressive compute accumulation paired with dual-class governance control.',
+      empirical_indicator_summary: 'Zero sources attached here.',
+      linked_ring_codes: ['3D'],
+      evidence_tier: 'E5_STRUCTURAL_ESTIMATE',
+      steelmanned_counter_explanation: 'Regulatory antitrust limits may break lock-in equilibria over time.',
+      falsification_condition: 'Compute HHI drops below 0.15 without state intervention by 2035.',
+      source_ids: []
+    })
+    const step10Finding = SynthesisFindingSchema.safeParse({
+      finding_id: 'find-step-10-valid',
+      recorded_at: '2026-12-29',
+      step_id: 'P10.19',
+      finding_kind: 'cross_ring_paradox',
+      title: 'Step 10.19 Cross-Ring Acceptance Test',
+      rings: ['3C', '3D', 'X'],
+      paper_ids: ['paper_8', 'paper_9', 'paper_10'],
+      evidence_tier: 'E5_STRUCTURAL_ESTIMATE',
+      confidence_level: 'preliminary',
+      headline_claim: 'Paper X synthesis schema accepts P10.19 and P11.15 step identifiers.',
+      quantitative_effect_summary: 'Valid regex test for Phases 0-11.',
+      counter_evidence_and_limits: 'Placeholder counter-evidence string meeting minimum length.',
+      falsification_trigger: 'Schema regex rejects valid P10 or P11 step IDs.',
+      source_ids: ['src-test']
+    })
+    const step12Finding = SynthesisFindingSchema.safeParse({
+      finding_id: 'find-step-12-invalid',
+      recorded_at: '2026-12-29',
+      step_id: 'P12.01',
+      finding_kind: 'empirical_law',
+      title: 'Step 12.01 Rejection Test',
+      rings: ['X'],
+      paper_ids: ['paper_10'],
+      evidence_tier: 'E5_STRUCTURAL_ESTIMATE',
+      confidence_level: 'preliminary',
+      headline_claim: 'Out-of-range P12.01 step ID must fail schema validation.',
+      quantitative_effect_summary: 'Regex ceiling check.',
+      counter_evidence_and_limits: 'Placeholder counter-evidence string meeting minimum length.',
+      falsification_trigger: 'Schema accepts P12.01.',
+      source_ids: ['src-test']
+    })
+    expect(validSubsystem.success).toBe(true)
+    expect(badOnsetOrder.success).toBe(false)
+    expect(extraSubsystemKey.success).toBe(false)
+    expect(emptySubsystemSrc.success).toBe(false)
+    expect(validBandwidth.success).toBe(true)
+    expect(badBandwidthRange.success).toBe(false)
+    expect(validDrive.success).toBe(true)
+    expect(extraDriveKey.success).toBe(false)
+    expect(validEquilibrium.success).toBe(true)
+    expect(uncitedEquilibrium.success).toBe(false)
+    expect(step10Finding.success).toBe(true)
+    expect(step12Finding.success).toBe(false)
   })
 })

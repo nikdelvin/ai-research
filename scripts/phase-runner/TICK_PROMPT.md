@@ -1,4 +1,4 @@
-# `ai-research` Autonomous Phase Runner — Two-Tick Master Runbook (`Phases 4 → 8`)
+# `ai-research` Autonomous Phase Runner — Two-Tick Master Runbook (`Phases 4 → 11`)
 
 > **Execution Model (Strict Two-Tick `/grill-me` + `/plan` → Implementation)**: Every 10-minute native Antigravity Scheduled Automation tick starts a fresh top-level conversation inside `/Users/nikdelvin/Projects/ai-research` and executes **EXACTLY ONE substage** returned by `bun run runner:next --json`:
 > - **Tick 1 (MD-Only Planning / Audit Tick)**: Inspects `SPEC.md`, schemas, and live SQLite **read-only**, writes **`runs/<unit_slug>/grill.md`** FIRST and **`runs/<unit_slug>/plan.md`** SECOND using the templates in `scripts/phase-runner/templates/` (plus `defects.json` for red-team rounds), records `/grill-me` decisions, and commits **strictly MD-only** via `bun run runner:commit --mode plan --unit <unit_slug>`. Zero code, `data/`, or dossier mutations in Tick 1!
@@ -7,7 +7,7 @@
 > **Quality Benchmark**: Replicate the exact scientific, provenance, zero-gap, and hostile-revalidation rigor that took Phase 2 (`0 / 17,985` `unfilled_gap`, `1,199/1,199` local `.md`) and Phase 3 (`0 / 1,306` `unfilled_gap`, `115/115` local `.md`, `33/33` zero-diff offline adapters, `52/52` red-team vectors = `0` defects) to completion. **Never cut corners, never fabricate data or synthetic hashes, and never weaken a test/validator to hide a defect.**
 >
 > **Hard Safety Invariants**:
-> - **NEVER** execute **`P8.14`** (history squash, private → public flip, Zenodo DOI).
+> - **NEVER** execute **`P11.16`** (history squash, private → public flip, Zenodo DOI).
 > - **NEVER** commit to `main` or `master`, and **NEVER** run `git push`. All local commits go strictly through `bun run runner:commit` on branch `auto/phases-4-8`.
 > - **NEVER** bypass CAPTCHAs, Cloudflare challenges, proof-of-work gates, or paywalls. Record honest `unreported_reason` / `content_sha256: null` and continue.
 > - **ALWAYS** release your overlap lock (`bun run runner:unlock --lock-id <LOCK_ID>`) before concluding on **every** exit path (success, skip, pause, rollback, or error).
@@ -61,7 +61,7 @@ Inspect `kind` and `substage` (and `runArtifacts.unitSlug`), then follow the **s
 
 ---
 
-### Branch A: `paused` or `hard_stop_p8_14`
+### Branch A: `paused` or `hard_stop_p11_16`
 - Report the exact status/reason concisely.
 - Run `bun run runner:unlock --lock-id <LOCK_ID>` and end immediately.
 
@@ -247,8 +247,8 @@ Read `runs/phase_<N>_convergence_w<wave>/{grill.md,plan.md}` verbatim and execut
 2. Deliver on the Phase `<N>` thread via the **Gmail Delivery Helper** below.
 3. Advance state via `runner:set-state`:
    - Update `gmail_threads["<N>"]` (`checkpoint2_sent_at: "<ISO>"`, `delivery_mode`, `thread_id`, `last_message_id`).
-   - If `phase < 8`: `active_phase: phase + 1, stage: "IMPLEMENTING", redteam_round: 1, consecutive_zero_rounds: 0`.
-   - If `phase === 8`: `stage: "AWAITING_HUMAN_RELEASE_GATE"` (**HARD STOP before `P8.14`!**).
+   - If `phase < 11`: `active_phase: phase + 1, stage: "IMPLEMENTING", redteam_round: 1, consecutive_zero_rounds: 0`.
+   - If `phase === 11`: `stage: "AWAITING_HUMAN_RELEASE_GATE"` (**HARD STOP before `P11.16`!**).
 4. Release lock (`runner:unlock --lock-id <LOCK_ID>`) and finish.
 
 ---

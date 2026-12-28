@@ -7730,7 +7730,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(rep.errors.some((e) => e.message.includes('Pass 4ap Felten crosswalk completeness violation'))).toBe(true)
       expect(
         rep.errors.some((e) =>
-          e.message.includes('Pass 4ap Paper VIII P5 finding coverage violation: missing finding for "P5.05"')
+          e.message.includes('Pass 4ap Paper X P5 finding coverage violation: missing finding for "P5.05"')
         )
       ).toBe(true)
       expect(

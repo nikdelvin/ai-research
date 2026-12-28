@@ -1,9 +1,9 @@
 # `ai-research` — Master Technical and Scientific Specification
 
-> **Version**: `1.5.0-spec` (8-Paper / 10-Lens / 55-Table / 114-Step Program incl. Paper VIII Cross-Domain Epilogue; Phases 2–5 Zero-Gap Convergence Certified: `66,967` Canonical Rows Across `50` Populated / `55` Registered Tables, `1,996/1,996` Local Source `.md` [`272` Open-Cards + `1,724` Digests, `439` OpenAlex-Cited], **Ring 1A** `1,199` Deduplicated Models `0 / 17,985` `unfilled_gap` & `9,162` Evals, **Ring 1B** 5-Domain `0 / 1,312` `unfilled_gap`, **Phase 4** 11-Domain `0 / 7,856` `unfilled_gap`, **Phase 5 (Ring 2B)** 10-Domain `0 / 2,846` `unfilled_gap` [`498` Entities, `181` Sources, `15` Robot Platforms, `27` Embodied Models, `107` Deployments, `3/3` Layer-6 SPOFs Completing `19/19` DAG, `64` SOCs w/ `63/64` Felten, `24` Causal Studies, `10` OEM Claims, `32` Ring 2B Forecasts, `14` Milestones + `9` `P5.*` Findings + `12` Dossiers], `49/49` Zero-Auth Zero-Diff Adapters + `1` Optional `.env` Adapter, `57` SQL / `58` JSON Views, `50` Parquet, Croissant `0.5.0-phase5` & Pass `3e` / `4a–4ap` Scientific-Integrity Suite)  
+> **Version**: `1.6.0-spec` (10-Paper / 12-Lens / 59-Table / 132-Step Program incl. Ring 3C Paper VIII, Ring 3D Paper IX & Paper X Cross-Domain Epilogue; Phases 2–5 Zero-Gap Convergence Certified: `66,967` Canonical Rows Across `50` Populated / `59` Registered Tables, `1,996/1,996` Local Source `.md` [`272` Open-Cards + `1,724` Digests, `439` OpenAlex-Cited], **Ring 1A** `1,199` Deduplicated Models `0 / 17,985` `unfilled_gap` & `9,162` Evals, **Ring 1B** 5-Domain `0 / 1,312` `unfilled_gap`, **Phase 4** 11-Domain `0 / 7,856` `unfilled_gap`, **Phase 5 (Ring 2B)** 10-Domain `0 / 2,846` `unfilled_gap` [`498` Entities, `181` Sources, `15` Robot Platforms, `27` Embodied Models, `107` Deployments, `3/3` Layer-6 SPOFs Completing `19/19` DAG, `64` SOCs w/ `63/64` Felten, `24` Causal Studies, `10` OEM Claims, `32` Ring 2B Forecasts, `14` Milestones + `9` `P5.*` Findings + `12` Dossiers], `49/49` Zero-Auth Zero-Diff Adapters + `1` Optional `.env` Adapter, `57` SQL / `58` JSON Views, `50` Parquet, Croissant `0.5.0-phase5` & Pass `3e` / `4a–4ap` Scientific-Integrity Suite)  
 > **Status**: Executing Atomic Roadmap ([ROADMAP.md](./ROADMAP.md)) · Clean-Session Guide ([AGENTS.md](./AGENTS.md))  
-> **Scope**: Empirical AI Progression (2017–Present), Global Training-Data Universe, Physical & Macroeconomic Sustainability (1840–Present), Embodied AI & Repetitive-Workspace Labor Replacement (2015–2040+), Long-Durée Historical/Geopolitical Cycles, Documentary Psychobiography & Power Networks (*Figures Behind*), Multi-Decade Trajectory Forecasting (2025–2040+), and Cross-Domain Coupled-System Synthesis (*Paper VIII*)  
-> **Architecture**: Hybrid Data-First Repository (`Bun/TypeScript` + `Zod v4` + `bun:sqlite`/Parquet + `Astro Starlight/React 19` 10-Lens Observatory + `Python/uv/PyMC/Quarto` 8-Paper Statistical Suite)
+> **Scope**: Empirical AI Progression (2017–Present), Global Training-Data Universe, Physical & Macroeconomic Sustainability (1840–Present), Embodied AI & Repetitive-Workspace Labor Replacement (2015–2040+), Long-Durée Historical/Geopolitical Cycles, Documentary Psychobiography & Power Networks (*Figures Behind*), Modular Biological Neural Subsystems & Inverse-Moravec Cognitive Prosthetics (*Paper VIII*), Neuromodulatory Drives & Performative Niche-Construction Power Equilibria (*Paper IX*), Multi-Decade Trajectory Forecasting (2025–2040+), and Cross-Domain Coupled-System Synthesis (*Paper X*)  
+> **Architecture**: Hybrid Data-First Repository (`Bun/TypeScript` + `Zod v4` + `bun:sqlite`/Parquet + `Astro Starlight/React 19` 12-Lens Observatory + `Python/uv/PyMC/Quarto` 10-Paper Statistical Suite)
 
 ---
 
@@ -21,10 +21,10 @@
 10. [Structural Bottlenecks, Universal AI Future Trajectories (2025–2040+), and Claim Reality-Check](#10-structural-bottlenecks-universal-ai-future-trajectories-20252040-and-claim-reality-check)
 11. [Master Data-Source and Provider Dictionary](#11-master-data-source-and-provider-dictionary)
 12. [Research Methodology, PRISMA-AI Pipeline, and Web-Search Playbook](#12-research-methodology-prisma-ai-pipeline-and-web-search-playbook)
-13. [Statistical Reproducibility, FAIR Compliance, and Concentric 8-Paper Publication Program](#13-statistical-reproducibility-fair-compliance-and-concentric-8-paper-publication-program)
+13. [Statistical Reproducibility, FAIR Compliance, and Concentric 10-Paper Publication Program](#13-statistical-reproducibility-fair-compliance-and-concentric-10-paper-publication-program)
 14. [Licensing, Provenance, Epistemic Neutrality, Goldwater Rule, and Anti-Contamination Policy](#14-licensing-provenance-epistemic-neutrality-goldwater-rule-and-anti-contamination-policy)
-15. [Interactive Observatory (10 Core Lenses) and CLI Specification](#15-interactive-observatory-10-core-lenses-and-cli-specification)
-16. [Phased Roadmap and First Concrete Steps (Phase 0 to Phase 8)](#16-phased-roadmap-and-first-concrete-steps-phase-0-to-phase-8)
+15. [Interactive Observatory (12 Core Lenses) and CLI Specification](#15-interactive-observatory-12-core-lenses-and-cli-specification)
+16. [Phased Roadmap and First Concrete Steps (Phase 0 to Phase 11)](#16-phased-roadmap-and-first-concrete-steps-phase-0-to-phase-11)
 
 ---
 
@@ -35,12 +35,12 @@
 `ai-research` is an open, deterministic, verifiable scientific research platform that consolidates fragmented evidence about artificial intelligence into **one unified single source of truth**, powering:
 
 1. A **machine-validated, FAIR-compliant open dataset** tracking models, architectures, evaluations, training corpora, compute infrastructure, corporate CapEx/debt, macro-historical cycles, and pre-registered forecasts.
-2. A **Living 10-Lens Interactive Observatory** for exploring capability trajectories, model lineages, cost-normalized Pareto frontiers, training-data universes, physical/financial sustainability, robotics & repetitive-workspace replacement, power/schism networks, lab-claim audits, and cross-domain feedback loops & master scientific takeaways.
-3. A **Concentric 8-Paper Peer-Reviewed Monograph Program** (targeting *Nature*, *Science*, *Nature Machine Intelligence*, *PNAS*, *JMLR*, and top interdisciplinary/economic venues), backed by reproducible statistical code (`analysis/`) and versioned Zenodo DOIs.
+2. A **Living 12-Lens Interactive Observatory** for exploring capability trajectories, model lineages, cost-normalized Pareto frontiers, training-data universes, physical/financial sustainability, robotics & repetitive-workspace replacement, power/schism networks, lab-claim audits, modular-brain evolutionary bandwidth, neurochemical power-ESS dynamics, and cross-domain feedback loops & master scientific takeaways.
+3. A **Concentric 10-Paper Peer-Reviewed Monograph Program** (targeting *Nature*, *Science*, *Nature Machine Intelligence*, *Nature Human Behaviour*, *PNAS*, *JMLR*, and top interdisciplinary/economic venues), backed by reproducible statistical code (`analysis/`) and versioned Zenodo DOIs.
 
-### 1.2 Ten Fundamental Research Questions
+### 1.2 Twelve Fundamental Research Questions
 
-Every schema, adapter, benchmark, and statistical model in this repository exists to answer ten falsifiable empirical questions:
+Every schema, adapter, benchmark, and statistical model in this repository exists to answer twelve falsifiable empirical questions:
 
 1. **Epoch Validation and 4-Factor Growth Accounting (2017–Present)**: What *actually* drove each discontinuity from the 2017 Transformer and 2020 GPT-3 scaling era through RLHF, multimodal/long-context systems, RLVR/test-time compute, and real-time computer-use agents — rigorously decomposed into **Physical Compute × Algorithmic Efficiency × Effective Data/Telemetry × Test-Time Compute** (benchmarked against the human biological baseline)?
 2. **Training Data Structure, Complexity, and Segregation**: What global digital repositories exist (open scholarly aggregators like OpenAlex, CORE + its 16,260 data providers, arXiv, PubMed/PMC, Scolary tools; code forges like GitHub/GitLab/Software Heritage; web crawls; open reference corpora; bibliographic catalogs and shadow libraries; legal/patent/financial archives; commercial licensing deals; and first-party platform silos) and what verified evidence (**E1–E5**) links frontier models to them?
@@ -52,6 +52,8 @@ Every schema, adapter, benchmark, and statistical model in this repository exist
 8. **Universal Multi-Decade AI Trajectories (2025–2040+)**: Moving beyond any single narrow forecast (such as "RSI by 2030"), which of **five competing macro-regimes** — Fast RSI, Jagged Bounded Domain Superintelligence, Multi-Wave Post-Transformer S-Curves, Physical/Institutional Saturation, or CapEx Bubble Reset & Digestion — best fits incoming empirical data under **bidirectional falsification triggers** and **pre-registered Brier-scored forecasts**?
 9. **Embodied AI, Robotics Scaling, and Repetitive-Workspace Labor Replacement (2015–2040+)**: How do ambitious humanoid production claims (e.g., Tesla Optimus targeting **20,000 robots/week ≈ 1.04M/yr**) measure against IFR industrial robotics ground truth (`603k` global annual installations in 2025), VLA/Wave 3B physical teleoperation bottlenecks, NdFeB magnet/actuator/tactile-hand SPOFs, regional robot-FTE wage breakevens (`US`, `China`, `EU/Germany`, `Japan/Korea`), and **dual-front (white-collar + repetitive physical workspace) unemployment dynamics** across 8 core manual sectors?
 10. **The Figures Behind — Individual Agency, Documentary Psychobiography, and Power Networks**: How do the formative life trajectories, personal growth, ideological worldviews, founder voting-control structures, stated-vs-revealed-preference shifts, and interpersonal mentor/boardroom-schism networks of the ~45–60 key decision-makers across AI labs, robotics OEMs, hardware SPOFs, hyperscalers, private credit, and policy shape outcomes — and where does structural determinism (scaling laws, physics, credit cycles) override individual agency?
+11. **Modular Biological Neural Subsystems, Evolutionary Recency, and Inverse-Moravec Cognitive Prosthetics**: How does the human brain's modular architecture — pairing ancient sensorimotor circuits (vision/FFA/intuitive physics, auditory localization, 3D proprioception, inner-ear vestibular gyroscope) hardened by hundreds of millions of years of selection against evolutionarily recent cultural/symbolic faculties (`~100k–300k yr` speech, `~5,300 yr` writing via recycled VWFA, `~39 bits/s` linguistic rate, `~10 bits/s` conscious throughput) — explain why silicon rapidly outperforms humans on large-text synthesis while struggling with Moravec 2.0 physical control, and when do LLMs act as Extended-Mind prosthetics vs. triggers of cognitive offloading and skill atrophy?
+12. **Neuromodulatory Drive Loops, Performative Niche Construction, and Evolutionary Power Equilibria**: How do conserved neuromodulatory systems (dopamine RPE/SEEKING, serotonin status calibration, HPA/cortisol uncertainty reduction via possession of tools/IP, oxytocin/opioid prosocial counter-mechanisms) couple with recursive environment-shaping (*Performative Niche Construction* / Active Inference / minimum-energy intergenerational imitation) to lock economic and AI ecosystems into power-accumulating equilibria — and under what measurable conditions do Nowak/Ostrom commons, open-weight ecosystems, or antitrust institutions sustain cooperative counter-equilibria?
 
 ### 1.3 Epistemic Stance
 
@@ -59,7 +61,7 @@ Every schema, adapter, benchmark, and statistical model in this repository exist
 - **Independent Replication Over Launch Marketing**: Preserve launch-day lab numbers as historical primary records (`source_type: self_reported`), but treat independent, harness-controlled, contamination-resistant evaluations and real-world RCTs as the gold standard for trend estimation.
 - **Concentric Modularity (Anti-Bloat Discipline)**: Core technical and corpus datasets (Ring 1) execute first so the repository produces real empirical artifacts quickly; macroeconomic, historical, geopolitical, and sociological layers (Rings 2–3) attach cleanly through shared canonical schemas and verified quantitative databases without stalling early phases.
 
-### 1.4 Concentric 8-Paper Monograph Program
+### 1.4 Concentric 10-Paper Monograph Program
 
 | Ring | Paper | Core Scope | Target Venues |
 | :--- | :--- | :--- | :--- |
@@ -70,7 +72,9 @@ Every schema, adapter, benchmark, and statistical model in this repository exist
 | **Ring 3** | **Paper IV**: *Long-Durée Cycles, Sovereign Defense Floors, Demographic-Fiscal Shocks, Sociological Pipelines, and Metascience Productivity* | Kondratiev/Perez waves, JST/Maddison sovereign debt cycles, UN demographic inversion vs. OECD labor-tax dependency, SIPRI defense floors vs. chip/mineral chokepoints, Apprenticeship Cliff, epistemic pollution, planetary limits, and Penn World Table TFP. | *PNAS* / *Nature Human Behaviour* / *Research Policy* |
 | **Ring 3B** | **Paper VII**: *Figures Behind: Biographies, Documentary Psychobiography, Worldview Evolution, Governance Forensics, and Power Networks* | Strictly public-record, Goldwater-Rule-compliant documentary psychobiography & revealed-preference forensics across 7 cross-ring cohorts (~45–60 scientists, AI/robotics founders, SPOF stewards, hyperscalers, private-credit/VC brokers, policy architects), mentor/diaspora & boardroom-schism graphs, longitudinal stance-shift audits, and agency-vs-structure synthesis. | *Nature Human Behaviour* / *Research Policy* / *Social Studies of Science* |
 | **Ring 4** | **Paper V**: *Measurement Validity, AI Security Pillar, Structural Bottlenecks, and Universal Multi-Decade AI Trajectories (2025–2040+)* | Selective reporting ("file-drawer") bias, `Δ_hype` claim audits, benchmark construct validity vs. real-world RCTs, 6-domain defensive AI Security audit, 13 structural bottlenecks, 5 competing macro-regimes (A–E), bidirectional falsification matrix, and Brier-scored forecasts. | *Nature* / *Science* / *Annual Review* |
-| **Ring X** | **Paper VIII**: *Cross-Domain Epilogue: Coupled Feedback Loops, Scientific Breakthroughs, and the Unified Meta-Analytic Verdict on 2017–2040+ AI* | Capstone cross-ring synthesis mathematically coupling Papers I–VII: typed cross-ring feedback-loop DAG (`data/synthesis/mechanisms.yaml`), living `E1–E5` master findings & falsified-myths ledger (`data/synthesis/findings.jsonl`), emergent cross-domain paradoxes, joint Regime A–E Bayesian posterior synthesis, and overarching scientific & policy takeaways. | *Nature* / *Science* / *PNAS* (Flagship Synthesis) |
+| **Ring 3C** | **Paper VIII**: *Modular Brains, Evolutionary Recency, and Inverse-Moravec Cognitive Prosthetics* | Specialized biological neural subsystems, Zador's Genomic Bottleneck priors vs. cultural neuronal recycling (`~5,300 yr` writing vs. `~500M yr` sensorimotor vision), human WPM / `~39 bits/s` linguistic / `~10 bits/s` conscious ceilings vs. live LLM throughput, Extended-Mind synergy vs. cognitive offloading/atrophy RCTs, and formal Evolutionary-Recency Inverse-Moravec tests. | *Nature Human Behaviour* / *Trends in Cognitive Sciences* / *PNAS* |
+| **Ring 3D** | **Paper IX**: *Neurochemical Drives, Performative Niche Construction, and Evolutionary Power Equilibria* | Conserved neuromodulatory drive loops (dopamine RPE/SEEKING, serotonin status, HPA/cortisol control, oxytocin/opioid counter-mechanisms), recursive environment-shaping (Niche Construction × Active Inference × Performative Prediction), intergenerational imitation, Power-ESS vs. Nowak/Ostrom/open-weight cooperative escape simulations, and structural non-moralism of frontier AI capital concentration. | *PNAS* / *Nature Human Behaviour* / *Journal of Economic Perspectives* |
+| **Ring X** | **Paper X**: *Cross-Domain Epilogue: Coupled Feedback Loops, Scientific Breakthroughs, and the Unified Meta-Analytic Verdict on 2017–2040+ AI* | Capstone cross-ring synthesis mathematically coupling Papers I–IX: typed cross-ring feedback-loop DAG (`data/synthesis/mechanisms.yaml`), living `E1–E5` master findings & falsified-myths ledger (`data/synthesis/findings.jsonl`), emergent cross-domain paradoxes, joint Regime A–E Bayesian posterior synthesis, and overarching scientific & policy takeaways. | *Nature* / *Science* / *PNAS* (Flagship Synthesis) |
 
 ---
 
@@ -252,6 +256,14 @@ ai-research/
 │   │   ├── relationships.jsonl            # Typed mentor/cofounder/boardroom-schism/capital network edges
 │   │   └── stance-shifts.jsonl            # Longitudinal stated-vs-revealed-preference & worldview-evolution ledger
 │   │
+│   ├── cognition/                         # Ring 3C: Modular Brains, Evolutionary Recency & Bandwidth (Paper VIII)
+│   │   ├── brain-subsystems.yaml          # Modular biological neural subsystems & evolutionary onset timelines
+│   │   └── human-ai-bandwidth.jsonl       # Human WPM/bits-per-sec/ms ceilings vs. frontier AI throughput & RCTs
+│   │
+│   ├── evolutionary-dynamics/             # Ring 3D: Neurochemical Drives & Power Equilibria (Paper IX)
+│   │   ├── neuromodulatory-loops.yaml     # Conserved neuromodulatory circuits & pop-neuro myth corrections
+│   │   └── niche-construction-equilibria.jsonl # Performative niche construction & Power-ESS vs. commons case ledger
+│   │
 │   └── audits/                            # Ring 4: Epistemic Auditing, Pre-Registration & PRISMA
 │       ├── claim-audits.jsonl             # Audited lab capability/economic/timeline claims (Δ_hype)
 │       ├── forecasts.jsonl                # Pre-registered timestamped 2027-2040+ probabilistic forecasts
@@ -268,6 +280,8 @@ ai-research/
 │   ├── fields/<field>.md                  # Scientific Field Capability Dossiers (Code, Math, Cyber, Bio...)
 │   ├── macro/<topic>.md                   # Data-center grid, GPU depreciation, bubble & demand essays
 │   ├── robotics/<topic>.md                # Ring 2B embodied AI, humanoid scaling, causal labor & TCO essays
+│   ├── cognition/<topic>.md               # Ring 3C modular brains, genomic bottleneck & cognitive prosthetics
+│   ├── evolutionary-dynamics/<topic>.md   # Ring 3D neurochemistry, niche construction & power-ESS essays
 │   └── audits/<slug>.md                   # Deep lab-claim & methodology audit reports
 │
 ├── packages/                              # Bun + TypeScript Workspace Packages (Phase 1+)
@@ -276,7 +290,7 @@ ai-research/
 │   └── cli/                               # Bun CLI (`validate`, `sync`, `build:db`, `query`, `audit`)
 │
 ├── apps/
-│   └── playground/                        # Astro Starlight + React 19 10-Lens Interactive Observatory
+│   └── playground/                        # Astro Starlight + React 19 12-Lens Interactive Observatory
 │
 ├── analysis/                              # Isolated Python (uv) Reproducible Statistical Science Layer
 │   ├── pyproject.toml                     # uv lockfile: duckdb, polars, pymc, arviz, scipy, statsmodels
@@ -284,17 +298,22 @@ ai-research/
 │   ├── growth_accounting.py               # 4-factor growth decomposition & compute-normalized frontiers
 │   ├── domain_variance.py                 # Per-field token × formalization × RLVR mixed-effects models
 │   ├── bubble_cliometrics.py              # Historical CapEx/GDP, depreciation breakeven & demand sims
+│   ├── cognitive_bandwidth.py             # Ring 3C evolutionary-onset vs. silicon-bandwidth regressions
+│   ├── evolutionary_equilibria.py         # Ring 3D replicator dynamics & performative niche lock-in sims
 │   ├── bias_and_brier.py                  # Selective reporting bias, Δ_hype & Brier/log-loss calibration
 │   └── figures/                           # Deterministic publication-grade PDF/SVG figures & LaTeX tables
 │
-├── manuscript/                            # Quarto / LaTeX Sources for Concentric 7-Paper Program
+├── manuscript/                            # Quarto / LaTeX Sources for Concentric 10-Paper Program
 │   ├── paper-1-epochs-scaling/
 │   ├── paper-2-training-data-fields/
 │   ├── paper-3-infra-debt-bubbles/
 │   ├── paper-4-history-geopolitics-tfp/
 │   ├── paper-5-validity-trajectories/
 │   ├── paper-6-robotics-labor-replacement/
-│   └── paper-7-figures-behind/
+│   ├── paper-7-figures-behind/
+│   ├── paper-8-modular-brains-bandwidth/
+│   ├── paper-9-neurochemistry-power-equilibria/
+│   └── paper-10-cross-domain-synthesis/
 │
 ├── staging/                               # Reviewed PR diffs written by sync adapters before canonical merge
 ├── dist/                                  # GITIGNORED derived build outputs (SQLite FTS5, Parquet, JSON, Croissant)
@@ -384,6 +403,20 @@ All canonical IDs use lowercase kebab-case or namespaced slugs (`org/model-versi
 | **`FigureRelationship`** | `data/people/relationships.jsonl` | `.strict()` typed network edge: `edge_id`, `source_figure_id`, `target_figure_id`, `relation_type` (8 types incl. `mentor_protege`, `cofounder`, `board_governance_conflict`, `litigation_adversary`, `capital_investor`), `start_year`, `end_year`, `tension_or_alliance`, `summary`, `source_id` |
 | **`FigureStanceShift`** | `data/people/stance-shifts.jsonl` | `.strict()` revealed-preference ledger: `shift_id`, `figure_id`, `topic` (7 topics), `earlier_date`, `earlier_stated_position`, `later_date`, `later_stated_or_revealed_position`, `catalyst_event`, `revealed_action_alignment` (`consistent` \| `evolved_openly` \| `reversed_or_diverged`), `source_ids[]` |
 
+### 4.4C *Modular Brains, Evolutionary Recency & Cognitive Prosthetics* Entities (Ring 3C — Paper VIII — 2 Strict Entities)
+
+| Entity | Storage File | Key Fields & Scientific-Precision Invariants |
+| :--- | :--- | :--- |
+| **`BrainSubsystemSpec`** | `data/cognition/brain-subsystems.yaml` | `.strict()` subsystem spec: `id`, `name`, `neuroanatomical_region`, `modality_domain` (11 domains), `evolutionary_origin_bucket` (5 buckets from `~500M yr` to `<10k yr`), `evolutionary_onset_years_ago_{low,mid,high}` (monotonic guarded), `genomic_prior_vs_lifetime_learning`, `processing_latency_ms_{low,high}`, `effective_bandwidth_bits_per_sec_est`, `metabolic_power_share_pct_est`, `closest_ai_architectural_analog`, `moravec_advantage_polarity`, `plasticity_and_counter_evidence_notes`, `source_ids[]` (`>= 1`). |
+| **`HumanAiBandwidthBenchmark`** | `data/cognition/human-ai-bandwidth.jsonl` | `.strict()` append-only I/O benchmark: `obs_id`, `subsystem_id` (nullable FK), `task_or_channel_name`, `channel_category` (11 channels), `human_metric_value`, `human_metric_unit`, `human_ci_or_range_{low,high}` (guarded), `ai_comparator_model_id`, `ai_metric_value`, `ai_metric_unit`, `silicon_to_human_ratio`, `evidence_tier`, `population_or_phenomenon_notes`, `counter_evidence_and_limits`, `source_id`, `independent_source_id`. |
+
+### 4.4D *Neurochemical Drives, Performative Niche Construction & Power Equilibria* Entities (Ring 3D — Paper IX — 2 Strict Entities)
+
+| Entity | Storage File | Key Fields & Anti-Pop-Science Invariants |
+| :--- | :--- | :--- |
+| **`NeuromodulatoryDrive`** | `data/evolutionary-dynamics/neuromodulatory-loops.yaml` | `.strict()` circuit registry: `id`, `system_name`, `primary_neuromodulator_class` (7 classes), `evolutionary_conservation_level`, `core_computational_role`, `problem_solving_and_possession_loop_role`, `economic_and_tech_incentive_mapping`, `popular_myth_corrected` (mandatory), `prosocial_or_balancing_counter_mechanism` (mandatory), `source_ids[]` (`>= 1`). |
+| **`NicheConstructionEquilibrium`** | `data/evolutionary-dynamics/niche-construction-equilibria.jsonl` | `.strict()` append-only case ledger: `case_id`, `title`, `domain_scale` (6 scales), `equilibrium_polarity` (`power_ess_lock_in` \| `cooperative_or_commons_equilibrium` \| `contested_mixed_regime`), `performative_feedback_mechanism`, `intergenerational_imitation_channel`, `dominant_strategy_description`, `empirical_indicator_summary`, `linked_ring_codes[]`, `linked_org_ids[]`, `linked_mechanism_ids[]`, `evidence_tier`, `steelmanned_counter_explanation`, `falsification_condition`, `source_ids[]` (`>= 1`). |
+
 ### 4.5 Bottlenecks, Trajectories, Security Audits, and Epistemic Entities (Ring 4 — 6 Entities)
 
 | Entity | Storage File | Key Fields & Invariants |
@@ -395,7 +428,7 @@ All canonical IDs use lowercase kebab-case or namespaced slugs (`org/model-versi
 | **`ForecastEntry`** | `data/audits/forecasts.jsonl` | `forecast_id`, `forecaster_type` (`ai_research_preregistered` \| `frontier_lab` \| `metaculus_community` \| `economist_consensus`), `question_text`, `resolution_metric_id`, `resolution_threshold`, `resolution_date`, `registered_at`, `git_commit_or_doi_anchor`, `probability_0_to_1`, `outcome_resolved` (`null` \| `0` \| `1`), `brier_score`, `log_loss` |
 | **`PrismaScreeningLog`** | `data/audits/prisma-logs.jsonl` | `sweep_id`, `paper_id`, `executed_at`, `databases_queried[]`, `search_query_exact`, `n_identified`, `n_deduplicated`, `n_screened`, `n_excluded_by_reason{}`, `n_included`, `git_sha` |
 
-### 4.6 Cross-Domain Synthesis and Living Verdict Entities (Ring X — Paper VIII — 2 Strict Entities)
+### 4.6 Cross-Domain Synthesis and Living Verdict Entities (Ring X — Paper X — 2 Strict Entities)
 
 | Entity | Storage File | Key Fields & Cross-Ring Invariants |
 | :--- | :--- | :--- |
@@ -797,6 +830,20 @@ Pure private-market bubble analysis misses one of history's strongest empirical 
 - **Planetary Ceilings Beyond Power**: Freshwater withdrawal stress in arid data-center regions, copper/grid-metal deficits, sub-2nm physical lithography scaling limits, and corporate net-zero emissions collisions.
 - **Metascience Ground Truth (`metascience-tfp.jsonl`)**: Drawing on Bloom et al. (*"Are Ideas Getting Harder to Find?"*) and Park et al. (*Nature* 2023 declining paper/patent CD-index disruptiveness), tracking **Penn World Table Total Factor Productivity (TFP)**, novel FDA drug approvals, R&D yield per researcher, and **Academic vs. Industry Frontier AI Share** (from Epoch AI) to measure whether AI reverses humanity's decades-long decline in scientific discovery productivity.
 
+### 9.5 Ring 3C (Paper VIII): Modular Biological Neural Subsystems, Evolutionary Recency, and Inverse-Moravec Cognitive Prosthetics
+
+- **Modular Subsystem Architecture**: Models the human brain not as a single undifferentiated sequence model, but as a tightly coupled ensemble of specialized neural subsystems — visual object/face/FFA & intuitive-physics circuits (`50–150 ms` categorization), auditory spatial localization, somatosensory 3D body schema & proprioception, inner-ear vestibular balance, chemosensors, spoken-language circuits, Dehaene's recycled Visual Word Form Area (VWFA), and inner speech (contrasted against non-verbal/anendophonia cognition).
+- **Genomic Bottleneck vs. Cultural Self-Evolution**: Contrasts ancient sensorimotor selection priors compressed through Zador's Genomic Bottleneck (`~750 MB` DNA wiring priors sculpting `~10^14` synapses) against evolutionarily recent symbolic systems — spoken language (`~100k–300k yr`) and written text (`~5,300 yr`, Sumerian cuneiform / Egyptian hieroglyphs) — testing the hypothesis that human symbolic I/O ceilings (`~120–180 wpm` speech, `~238 wpm` silent reading, `~250–280 wpm` listening, Coupé et al. `~39 bits/s` universal linguistic rate, Zheng & Meister `~10 bits/s` conscious throughput vs. `~10^9 bits/s` sensory input) directly reflect evolutionary recency rather than hard thermodynamic limits:
+  $$\text{Moravec Advantage}_{s} \approx f\bigl(\log_{10}(\text{EvolutionaryOnsetYears}_s),\; \text{GenomicPrior}_s,\; \text{PhysicalActuation}_s\bigr)$$
+- **Inverse-Moravec Cognitive Prosthetics & Counter-Evidence**: Evaluates LLMs as humanity's deliberate silicon prosthetic engineered to offload our unoptimized large-text analysis/generation bottleneck. Steelmans both **Extended-Mind Synergy** (Clark & Chalmers) and **disconfirming evidence**: cortical cross-modal plasticity, infant rapid statistical learning, cognitive offloading/atrophy, automation bias, and real-world developer RCT rework illusions (`METR +38.8pp`).
+
+### 9.6 Ring 3D (Paper IX): Conserved Neuromodulatory Drives, Performative Niche Construction, and Evolutionary Power Equilibria
+
+- **Conserved Neuromodulatory Drive Architecture (Anti-Pop-Science Precision)**: Maps primary-cited biological drive circuits onto problem-solving, innovation, and resource/tool possession — replacing pop-neuroscience clichés with verified computational roles: **dopamine** as reward-prediction-error (RPE) and incentive-salience SEEKING rather than pure hedonic pleasure; **serotonin** as patience, inhibition, and social-rank calibration; **HPA/cortisol** as uncertainty/threat arousal down-regulated via control and predictability; and **oxytocin/vasopressin/endogenous opioids** as prosocial bonding and consummatory counter-mechanisms.
+- **Performative Niche Construction & Intergenerational Policy Inheritance**: Formalizes the recursive environment-shaping principle (*an adaptive network with power to modify its environment reshapes that environment to confirm its training distribution*) uniting Laland/Odling-Smee **Evolutionary Niche Construction**, Friston **Active Inference**, Perdomo et al. **Performative Prediction**, and Boyd & Richerson **minimum-energy intergenerational cultural imitation**. When incumbent generations reward concentrated control, compute, and IP possession, subsequent cohorts born into that niche adopt the winning strategy by minimizing learning/risk energy — locking the loop across generations:
+  $$\dot{x}_i = x_i\bigl(u_i(\mathbf{x}, \mathcal{E}_t) - \bar{u}(\mathbf{x}, \mathcal{E}_t)\bigr), \qquad \dot{\mathcal{E}}_t = \gamma\bigl(\mathcal{E}^*(\mathbf{x}) - \mathcal{E}_t\bigr)$$
+- **Power-ESS vs. Cooperation & Structural Non-Moralism**: Tests where power-accumulating equilibria dominate Gaussian population distributions (Maynard Smith ESS, Moloch/multipolar races, frontier CapEx oligopoly, dual-class founder control) against verified **cooperative counter-equilibria** (Nowak's five rules for cooperation, Elinor Ostrom commons, Linux/Wikipedia, China's open-weight `DeepSeek`/`Qwen` margin compression, and antitrust/treaty institutions). Treats super-rich frontier AI firms analytically as predictable equilibria of neuro-evolutionary incentives plus scaling laws rather than moral anomalies — while strictly distinguishing *structural explanation* from *legal, fiduciary, or institutional accountability*.
+
 ---
 
 ## 10. Structural Bottlenecks, Universal AI Future Trajectories (2025–2040+), and Claim Reality-Check
@@ -977,12 +1024,12 @@ Standardized search query templates used during scheduled sweeps and release-day
 
 ---
 
-## 13. Statistical Reproducibility, FAIR Compliance, and Concentric 8-Paper Publication Program
+## 13. Statistical Reproducibility, FAIR Compliance, and Concentric 10-Paper Publication Program
 
 ### 13.1 Dual-Runtime Boundary Contract
 
-- **Bun + TypeScript (`packages/`, `apps/playground/`)**: Owns all schema definitions (`55` registered tables), upstream ingestion adapters, entity resolution, CI validation, SQLite FTS5 + Parquet export, CLI queries, and static 10-Lens web observatory rendering.
-- **Python (`uv` + `analysis/`, `manuscript/`)**: Strictly read-only consumer of `dist/ai-research.sqlite` and `dist/parquet/*.parquet`. Runs deterministic seeded Bayesian IRT (`PyMC`/`ArviZ`), structural-break changepoint tests, hierarchical mixed-effects variance decomposition, cliometric regressions, robotics unit-economics & dual-front unemployment Monte Carlo simulations (`analysis/robotics_labor.py`), power-network centrality & stance-alignment models (`analysis/figures_network.py`), Brier/log-loss calibration curves, and the cross-ring coupled feedback-loop & joint Regime A–E posterior synthesis engine (`analysis/cross_domain_synthesis.py`), exporting publication-ready vector figures (`PDF`/`SVG`) and `LaTeX` tables directly into `manuscript/paper-{1..8}/`.
+- **Bun + TypeScript (`packages/`, `apps/playground/`)**: Owns all schema definitions (`59` registered tables), upstream ingestion adapters, entity resolution, CI validation, SQLite FTS5 + Parquet export, CLI queries, and static 12-Lens web observatory rendering.
+- **Python (`uv` + `analysis/`, `manuscript/`)**: Strictly read-only consumer of `dist/ai-research.sqlite` and `dist/parquet/*.parquet`. Runs deterministic seeded Bayesian IRT (`PyMC`/`ArviZ`), structural-break changepoint tests, hierarchical mixed-effects variance decomposition, cliometric regressions, robotics unit-economics & dual-front unemployment Monte Carlo simulations (`analysis/robotics_labor.py`), power-network centrality & stance-alignment models (`analysis/figures_network.py`), evolutionary-recency bandwidth regressions (`analysis/cognitive_bandwidth.py`), performative niche-construction replicator-dynamics simulations (`analysis/evolutionary_equilibria.py`), Brier/log-loss calibration curves, and the cross-ring coupled feedback-loop & joint Regime A–E posterior synthesis engine (`analysis/cross_domain_synthesis.py`), exporting publication-ready vector figures (`PDF`/`SVG`) and `LaTeX` tables directly into `manuscript/paper-{1..10}/`.
 
 ### 13.2 FAIR Data Compliance and Zenodo Release Discipline
 
@@ -1003,14 +1050,15 @@ Standardized search query templates used during scheduled sweeps and release-day
 | **Eval Anti-Contamination Compliance** | Store **aggregate benchmark scores and execution metadata ONLY** — never commit raw evaluation prompts, test inputs, or answer keys (strict compliance with `evaleval/EEE_datastore` and frontier benchmark terms). Include explicit no-training canary notice in `ATTRIBUTION.md`. |
 | **Defensive-Only AI Security Policy** | All security, red-team, prompt-injection, cyber, and dual-use CBRN records (`data/audits/security-audits.jsonl`) store strictly aggregate metrics, defensive posture, and published evaluation metadata (`SecurityThreatAuditSchema.strict()`). Raw exploit code, weaponized jailbreak prompts, malware artifacts, or actionable biological/chemical synthesis protocols are strictly prohibited. |
 | **Goldwater Rule & Documentary Psychobiography Policy (Paper VII)** | All Ring 3B records (`data/people/*.yaml|jsonl`, `content/people/`) strictly follow **documentary psychobiography & revealed-preference forensics** anchored exclusively in verifiable public records (interviews, books, essays, court/board/SEC filings). Armchair clinical/medical diagnoses, private contact/residential PII, and uncited personal gossip are strictly prohibited and mechanically rejected by `.strict()` schemas in `packages/schema/src/people.ts`. |
+| **Neurobiological Precision & Anti-Pop-Science Policy (Papers VIII–IX)** | All Ring 3C (`data/cognition/`) and Ring 3D (`data/evolutionary-dynamics/`) records MUST cite peer-reviewed neuroscience, psycholinguistics, or evolutionary game theory, preserve explicit uncertainty intervals, avoid pop-neuroscience oversimplifications (`popular_myth_corrected` is required on every `NeuromodulatoryDrive`), and keep structural explanations of corporate/institutional incentives strictly distinct from moral exoneration or legal accountability. |
 | **Epistemic Neutrality & Zero Ad Hominem** | Every `ClaimAuditRecord`, `FigureStanceShift`, and `TrainingUsageEvidence` record evaluates dated, verifiable quantitative claims or public-record actions backed by primary citations and explicit `E1`–`E5` grading; every `ProgressBlocker` and `RegimeHypothesis` requires bidirectional falsification criteria. |
 | **Non-Investment-Advice Disclaimer** | All corporate CapEx, debt, depreciation, robotics OEM, and tech-bubble analyses in Ring 2–3 are strictly academic economic research based on public filings (SEC EDGAR, FRED, JST, IFR) — never financial or investment advice. |
 
 ---
 
-## 15. Interactive Observatory (10 Core Lenses) and CLI Specification
+## 15. Interactive Observatory (12 Core Lenses) and CLI Specification
 
-### 15.1 Ten Core Astro Starlight + React 19 Observatory Lenses
+### 15.1 Twelve Core Astro Starlight + React 19 Observatory Lenses
 
 Built as a static-deployable site (Cloudflare Pages/Workers or GitHub Pages) consuming pre-compiled `dist/views/*.json` slices and `content/` Markdown collections:
 
@@ -1026,7 +1074,9 @@ Built as a static-deployable site (Cloudflare Pages/Workers or GitHub Pages) con
 7. **Lens 7 — Bottlenecks, 6-Domain AI Security Matrix, Future Trajectories (2025–2040+), and Claim Reality-Check**: Interactive 13-blocker tracker, 6-domain defensive AI Security & Threat Audit matrix (`security-audits.jsonl`), 5-Regime (A–E) live evidence scorecard with bidirectional falsification triggers, Lab Claim Audit & `Δ_hype` / File-Drawer Bias dashboard, and live Brier-scored Forecast Calibration leaderboard.
 8. **Lens 8 — Robotics, Embodied AI, and Repetitive-Workspace Replacement Atlas**: Interactive IFR industrial vs. humanoid scaling comparator (auditing Tesla Optimus `20k/week` vs. verified shipments & 3 robotics hardware SPOFs), VLA/Wave 3B teleop tracker, robot-FTE TCO vs. regional wage breakeven calculator (`US/China/EU/Japan-Korea`), 8-sector O*NET replacement S-curve heatmap, and Dual-Front cognitive + physical unemployment simulator (`2026–2040+`).
 9. **Lens 9 — *Figures Behind*: Biographies, Worldview Shifts, and Power/Schism Network**: Interactive force-directed mentor/co-founder/boardroom-schism & capital-brokerage network graph across all 7 decision-maker cohorts, searchable Goldwater-Rule-compliant documentary psychobiography dossiers, and longitudinal stated-vs-revealed-preference stance-shift timeline.
-10. **Lens 10 — Executive Cross-Domain Synthesis, Causal Feedback Loops, and Master Findings Ledger (*Paper VIII*)**: Interactive cross-ring causal feedback-loop graph (`cross_ring_mechanisms`), filterable `E1–E5` Breakthroughs, Empirical Laws, Cross-Ring Paradoxes & Falsified Myths scorecard (`v_synthesis_findings`), and joint Regime A–E Bayesian posterior evidence dashboard linking directly back to Papers I–VII.
+10. **Lens 10 — Brain Modularity, Evolutionary Recency, and Human–AI Cognitive Bandwidth Atlas (*Paper VIII*)**: Interactive evolutionary-onset vs. silicon-bandwidth explorer across modular biological neural subsystems (`brain_subsystems`), human WPM / `bits/s` / `ms` ceilings vs. live frontier LLM throughput (`human_ai_bandwidth`), Genomic Bottleneck vs. Neuronal Recycling diagram, and cognitive-prosthetic synergy-vs-atrophy RCT comparator.
+11. **Lens 11 — Neurochemical Drives, Performative Niche Construction, and Power-vs-Altruism ESS Simulator (*Paper IX*)**: Interactive neuromodulatory drive-loop reference (`neuromodulatory_loops` with pop-neuro myth-correction toggles), filterable `niche_construction_equilibria` case ledger, and client-side replicator-dynamics simulator exploring Power-ESS lock-in vs. Nowak/Ostrom/open-weight cooperative-escape phase diagrams.
+12. **Lens 12 — Executive Cross-Domain Synthesis, Causal Feedback Loops, and Master Findings Ledger (*Paper X*)**: Interactive cross-ring causal feedback-loop graph (`cross_ring_mechanisms`), filterable `E1–E5` Breakthroughs, Empirical Laws, Cross-Ring Paradoxes & Falsified Myths scorecard (`v_synthesis_findings`), and joint Regime A–E Bayesian posterior evidence dashboard linking directly back to Papers I–IX.
 
 ### 15.2 Bun CLI Commands (`packages/cli`)
 
@@ -1039,7 +1089,9 @@ Built as a static-deployable site (Cloudflare Pages/Workers or GitHub Pages) con
 - `bun run corpus-stats [--field <id>]` — Summarize per-field token budgets (`low`/`mid`/`high`), open/paywalled split, and E1–E5 evidence counts.
 - `bun run macro-audit` — Print GPU depreciation breakeven, CapEx % GDP comparison, and active vs. pipeline GW summary.
 - `bun run audit-claims` / `bun run score-forecasts` — Compute `Δ_hype`, Selective Reporting Bias, and Brier/log-loss calibration scores.
-- `bun run synthesis [--ring <ring>] [--kind <finding_kind>]` — Summarize living `Paper VIII` cross-ring feedback loops and verified `E1–E5` findings from `v_synthesis_findings`.
+- `bun run analyze:cognition [--json]` — Summarize Ring 3C evolutionary-onset vs. symbolic-bandwidth metrics and Inverse-Moravec tests (`P8.05`).
+- `bun run analyze:power-equilibria [--json]` — Run Ring 3D closed-form replicator-dynamics & performative niche-construction phase thresholds (`P9.05`).
+- `bun run synthesis [--ring <ring>] [--kind <finding_kind>]` — Summarize living `Paper X` cross-ring feedback loops and verified `E1–E5` findings from `v_synthesis_findings`.
 
 ### 15.3 Explicit Non-Goals (Out of Core Scope)
 
@@ -1050,9 +1102,9 @@ Built as a static-deployable site (Cloudflare Pages/Workers or GitHub Pages) con
 
 ---
 
-## 16. Phased Roadmap and First Concrete Steps (Phase 0 to Phase 8)
+## 16. Phased Roadmap and First Concrete Steps (Phase 0 to Phase 11)
 
-Execution follows the **Concentric Layered Architecture** so Ring 1 produces working validated data immediately while Rings 2–4 and Ring X layer cleanly without stalling delivery. For the granular **114-step atomic work-unit ledger**, clean-session rules, and copy-paste prompts, see **[ROADMAP.md](./ROADMAP.md)**, **[AGENTS.md](./AGENTS.md)**, and **[STEP_PROMPT_TEMPLATE.md](./STEP_PROMPT_TEMPLATE.md)**.
+Execution follows the **Concentric Layered Architecture** so Ring 1 produces working validated data immediately while Rings 2–4 and Ring X layer cleanly without stalling delivery. For the granular **132-step atomic work-unit ledger**, clean-session rules, and copy-paste prompts, see **[ROADMAP.md](./ROADMAP.md)**, **[AGENTS.md](./AGENTS.md)**, and **[STEP_PROMPT_TEMPLATE.md](./STEP_PROMPT_TEMPLATE.md)**.
 
 | Phase | Scope & Deliverables | Definition of Done |
 | :--- | :--- | :--- |
@@ -1063,12 +1115,15 @@ Execution follows the **Concentric Layered Architecture** so Ring 1 produces wor
 | **Phase 4: Curated Dossiers, Ring 2 Macro/Infra & Ring 4 Audits/Security** | Tier-1 Model & Top-10 Field Dossiers; Ring 2 adapters (Epoch Data Centers & Chip Sales, 16+ node SPOFs, SEC EDGAR XBRL, Shiller CAPE, SPVs/Private Credit, GPU spot depreciation, LBNL/EIA, FRED/BLS); ecological RCTs, Lab-Claim Audits, 6-Domain AI Security Pillar, and Pre-Registered Forecast Set v1. | `bun run macro-audit`, `audit-claims`, and `score-forecasts` run end-to-end with primary citations verified. |
 | **Phase 5: Ring 2B — Robotics, Embodied AI, Unemployment & Repetitive-Workspace Replacement (`P5.01`–`P5.09`)** | IFR World Robotics & humanoid shipment trackers, VLA/Wave 3B models, Tesla Optimus `20k/week` claim & robotics hardware SPOF audit (NdFeB magnets, actuators, tactile hands), 4-region comparative unemployment (`US/China/EU/Japan-Korea`), O*NET 8-sector dexterity/wage exposure, causal robot-employment econometrics, robot-FTE TCO breakeven & replacement S-curves (`2026–2040+`), Dual-Front unemployment synthesis, and robotics forecasts. | Validated `data/robotics/` tables + `P5.01`–`P5.09` dossiers passing `bun run ci` with full regional breakeven & replacement bounds. |
 | **Phase 6: Ring 3B — *Figures Behind* (`P6.01`–`P6.06`)** | 7-cohort cross-ring documentary psychobiographies (~45–60 scientists, AI/robotics founders, SPOF stewards, hyperscalers, private-credit/VC brokers, policy architects), typed interpersonal mentor/co-founder/boardroom-schism network graph (`relationships.jsonl`), longitudinal stated-vs-revealed-preference ledger (`stance-shifts.jsonl`), and agency-vs-structure synthesis. | Validated `data/people/` graph passing strict Goldwater-Rule `.strict()` schemas and full primary-source audit. |
-| **Phase 7: Ring 3 Long-Durée Layer & Python/Quarto 8-Paper Monograph Suite (`P7.01`–`P7.22`)** | JST Macrohistory, Maddison, IMF, UN WPP, OECD Revenue, SIPRI, China parallel silicon/open-weight stack, Penn World Table, USGS; isolated Python `uv` `analysis/` suite (Bayesian IRT, growth accounting, domain variance, bubble cliometrics, `robotics_labor.py`, `figures_network.py`, bias/Brier, and `cross_domain_synthesis.py`); `manuscript/paper-{1..8}/` Quarto/LaTeX drafts & vector figures culminating in **Paper VIII Cross-Domain Epilogue**. | All `analysis/*.py` scripts reproduce publication figures deterministically from `dist/parquet/*.parquet` across all 8 papers. |
-| **Phase 8: 10-Lens Interactive Observatory, Red-Team Audit & Public Release Gate (`P8.01`–`P8.14`)** | `apps/playground/` Astro Starlight + React 19 interactive observatory implementing all **10 Core Lenses** (incl. Lens 8 Robotics/Labor, Lens 9 *Figures Behind* & Lens 10 *Paper VIII* Cross-Domain Synthesis), expanded CLI commands (incl. `bun run synthesis`), clean-room red-team audit, history squash, private → public flip, static deploy, and Zenodo `v1.0.0` DOI. | Public static observatory live, all 8 papers reproducible, zero license/contamination/Goldwater violations. |
+| **Phase 7: Ring 3A — Long-Durée History, Geopolitics, China Stack & Metascience (`P7.01`–`P7.06`)** | JST Macrohistory, Maddison, IMF, UN WPP, OECD Revenue, SIPRI, China parallel silicon/open-weight stack, Penn World Table, USGS, and long-durée synthesis. | Validated `data/history/` & `data/geopolitics/` series passing `bun run ci` ahead of Rings 3C/3D and statistical modeling. |
+| **Phase 8: Ring 3C — *Modular Brains, Evolutionary Recency & Inverse-Moravec Cognitive Prosthetics* (`P8.01`–`P8.06`)** | Biological neural subsystems (`brain-subsystems.yaml`), human I/O vs. LLM bandwidth (`human-ai-bandwidth.jsonl`), Genomic Bottleneck vs. Neuronal Recycling, cognitive-prosthetic synergy vs. atrophy RCTs, `bun run analyze:cognition`, and pre-registered BCI/bandwidth forecasts (**Paper VIII**). | Validated `data/cognition/` tables + `P8.01`–`P8.06` dossiers + forecasts passing `bun run ci`. |
+| **Phase 9: Ring 3D — *Neurochemical Drives, Performative Niche Construction & Power Equilibria* (`P9.01`–`P9.06`)** | Conserved neuromodulatory drive circuits (`neuromodulatory-loops.yaml`), Performative Niche Construction & Active Inference, balanced Power-ESS vs. Nowak/Ostrom/open-weight commons case ledger (`niche-construction-equilibria.jsonl`), structural non-moralism audit, `bun run analyze:power-equilibria`, and pre-registered coordination forecasts (**Paper IX**). | Validated `data/evolutionary-dynamics/` tables + `P9.01`–`P9.06` dossiers + forecasts passing `bun run ci`. |
+| **Phase 10: Python / Quarto 10-Paper Monograph Program (`P10.01`–`P10.20`)** | Isolated Python `uv` `analysis/` suite (Bayesian IRT, growth accounting, domain variance, bubble cliometrics, `robotics_labor.py`, `figures_network.py`, `cognitive_bandwidth.py`, `evolutionary_equilibria.py`, bias/Brier, and `cross_domain_synthesis.py`); `manuscript/paper-{1..10}/` Quarto/LaTeX drafts & vector figures culminating in **Paper X Cross-Domain Epilogue**. | All `analysis/*.py` scripts reproduce publication figures deterministically from `dist/parquet/*.parquet` across all 10 papers. |
+| **Phase 11: 12-Lens Interactive Observatory, Red-Team Audit & Public Release Gate (`P11.01`–`P11.16`)** | `apps/playground/` Astro Starlight + React 19 interactive observatory implementing all **12 Core Lenses** (incl. Lens 10 Brain/Bandwidth, Lens 11 Neurochemical/Power-ESS & Lens 12 *Paper X* Cross-Domain Synthesis), expanded CLI commands (incl. `analyze:cognition`, `analyze:power-equilibria`, `synthesis`), clean-room red-team audit, history squash, private → public flip, static deploy, and Zenodo `v1.0.0` DOI. | Public static observatory live, all 10 papers reproducible, zero license/contamination/Goldwater/pop-neuroscience violations. |
 
 ### Pre-Public Release Gate (Private Development → Clean Public Launch)
 
-- **During Phases 0–8**: The GitHub repository (`nikdelvin/ai-research`) remains **private** while all datasets, statistical revalidations, tests, dossiers, and fixes are built and iterated — while strictly enforcing all public-ready copyright, metadata-only, Goldwater-Rule, and anti-contamination guardrails from Day 1.
+- **During Phases 0–11**: The GitHub repository (`nikdelvin/ai-research`) remains **private** while all datasets, statistical revalidations, tests, dossiers, and fixes are built and iterated — while strictly enforcing all public-ready copyright, metadata-only, Goldwater-Rule, anti-pop-neuroscience, and anti-contamination guardrails from Day 1.
 - **Public Launch Procedure**: Once all phases, automated tests, statistical revalidations, and audit checks pass, collapse development history into a single clean release commit, verify zero secrets or raw third-party blobs in Git history, switch repository visibility from **private → public**, and publish the initial `v1.0.0` tag for Zenodo DOI minting.
 
 ### Immediate Phase 1 First Concrete Steps

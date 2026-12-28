@@ -16,7 +16,7 @@ export const ProgressBlockerSchema = z.object({
   id: NamespacedIdSchema,
   order: z.number().int().min(1),
   name: z.string().min(1),
-  ring: z.enum(['1', '1-2', '2', '2B', '2-3', '3', '3B']),
+  ring: z.enum(['1', '1-2', '2', '2B', '2-3', '3', '3B', '3C', '3D', '3C-3D']),
   mechanism: z.string().min(10),
   affected_field_ids: z.array(NamespacedIdSchema).default([]),
   linked_chokepoint_ids: z.array(SlugIdSchema).default([]),
@@ -140,7 +140,19 @@ export const ForecastEntrySchema = z.object({
 
 export const PrismaScreeningLogSchema = z.object({
   sweep_id: SlugIdSchema,
-  paper_id: z.enum(['paper_1', 'paper_2', 'paper_3', 'paper_4', 'paper_5', 'paper_6', 'paper_7', 'paper_8', 'all']),
+  paper_id: z.enum([
+    'paper_1',
+    'paper_2',
+    'paper_3',
+    'paper_4',
+    'paper_5',
+    'paper_6',
+    'paper_7',
+    'paper_8',
+    'paper_9',
+    'paper_10',
+    'all'
+  ]),
   executed_at: IsoTimestampSchema,
   databases_queried: z.array(z.string().min(1)).min(1),
   search_query_exact: z.string().min(1),

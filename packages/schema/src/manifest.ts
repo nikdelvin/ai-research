@@ -9,6 +9,7 @@ import {
   RegimeHypothesisSchema,
   SecurityThreatAuditSchema
 } from './audits.ts'
+import { BrainSubsystemSpecSchema, HumanAiBandwidthBenchmarkSchema } from './cognition.ts'
 import {
   CompositeIndexPointSchema,
   DataProviderSchema,
@@ -36,6 +37,7 @@ import {
   TrainingDataSourceSchema,
   TrainingUsageEvidenceSchema
 } from './corpora.ts'
+import { NeuromodulatoryDriveSchema, NicheConstructionEquilibriumSchema } from './evolutionary.ts'
 import {
   DefenseGeopoliticsRecordSchema,
   DemographicTaxProfileSchema,
@@ -62,7 +64,7 @@ import {
   RoboticsDeploymentSeriesSchema,
   RobotPlatformSchema
 } from './robotics.ts'
-import { CrossRingMechanismSchema, SynthesisFindingSchema } from './synthesis.ts'
+import { CrossRingMechanismSchema, type RingCode, SynthesisFindingSchema } from './synthesis.ts'
 
 export type DatasetTableName =
   | 'eras'
@@ -114,6 +116,10 @@ export type DatasetTableName =
   | 'key_figures'
   | 'figure_relationships'
   | 'figure_stance_shifts'
+  | 'brain_subsystems'
+  | 'human_ai_bandwidth'
+  | 'neuromodulatory_loops'
+  | 'niche_construction_equilibria'
   | 'claim_audits'
   | 'security_audits'
   | 'forecasts'
@@ -130,7 +136,7 @@ export interface ForeignKeySpec {
 
 export interface DatasetEntrySpec {
   readonly table: DatasetTableName
-  readonly ring: '1A' | '1B' | '2' | '2B' | '3' | '3B' | '4' | 'X'
+  readonly ring: RingCode
   readonly filePath: string
   readonly format: 'yaml' | 'jsonl'
   readonly primaryKey: string | null
@@ -876,6 +882,84 @@ export const DATASET_MANIFEST: readonly DatasetEntrySpec[] = [
       { field: 'source_ids', targetTable: 'sources', isArray: true }
     ]
   },
+  // Ring 3C — Modular Brains, Evolutionary Recency & Cognitive Prosthetics (Paper VIII)
+  {
+    table: 'brain_subsystems',
+    ring: '3C',
+    filePath: 'data/cognition/brain-subsystems.yaml',
+    format: 'yaml',
+    primaryKey: 'id',
+    schema: BrainSubsystemSpecSchema,
+    fks: [{ field: 'source_ids', targetTable: 'sources', isArray: true }],
+    searchFields: {
+      title: 'name',
+      body: [
+        'neuroanatomical_region',
+        'modality_domain',
+        'closest_ai_architectural_analog',
+        'plasticity_and_counter_evidence_notes'
+      ]
+    }
+  },
+  {
+    table: 'human_ai_bandwidth',
+    ring: '3C',
+    filePath: 'data/cognition/human-ai-bandwidth.jsonl',
+    format: 'jsonl',
+    primaryKey: 'obs_id',
+    schema: HumanAiBandwidthBenchmarkSchema,
+    fks: [
+      { field: 'subsystem_id', targetTable: 'brain_subsystems', nullable: true },
+      { field: 'source_id', targetTable: 'sources' },
+      { field: 'independent_source_id', targetTable: 'sources', nullable: true }
+    ],
+    searchFields: {
+      title: 'task_or_channel_name',
+      body: ['channel_category', 'population_or_phenomenon_notes', 'counter_evidence_and_limits']
+    }
+  },
+  // Ring 3D — Neurochemical Drives, Performative Niche Construction & Power Equilibria (Paper IX)
+  {
+    table: 'neuromodulatory_loops',
+    ring: '3D',
+    filePath: 'data/evolutionary-dynamics/neuromodulatory-loops.yaml',
+    format: 'yaml',
+    primaryKey: 'id',
+    schema: NeuromodulatoryDriveSchema,
+    fks: [{ field: 'source_ids', targetTable: 'sources', isArray: true }],
+    searchFields: {
+      title: 'system_name',
+      body: [
+        'primary_neuromodulator_class',
+        'core_computational_role',
+        'problem_solving_and_possession_loop_role',
+        'popular_myth_corrected'
+      ]
+    }
+  },
+  {
+    table: 'niche_construction_equilibria',
+    ring: '3D',
+    filePath: 'data/evolutionary-dynamics/niche-construction-equilibria.jsonl',
+    format: 'jsonl',
+    primaryKey: 'case_id',
+    schema: NicheConstructionEquilibriumSchema,
+    fks: [
+      { field: 'linked_org_ids', targetTable: 'orgs', isArray: true },
+      { field: 'linked_mechanism_ids', targetTable: 'cross_ring_mechanisms', isArray: true },
+      { field: 'source_ids', targetTable: 'sources', isArray: true }
+    ],
+    searchFields: {
+      title: 'title',
+      body: [
+        'domain_scale',
+        'equilibrium_polarity',
+        'performative_feedback_mechanism',
+        'dominant_strategy_description',
+        'steelmanned_counter_explanation'
+      ]
+    }
+  },
   // Ring 4 — Epistemic Audits, Pre-Registered Forecasts & PRISMA
   {
     table: 'claim_audits',
@@ -955,7 +1039,7 @@ export const DATASET_MANIFEST: readonly DatasetEntrySpec[] = [
     schema: PrismaScreeningLogSchema,
     fks: []
   },
-  // Ring X — Cross-Domain Epilogue & Living Meta-Analysis Verdict (Paper VIII)
+  // Ring X — Cross-Domain Epilogue & Living Meta-Analysis Verdict (Paper X)
   {
     table: 'cross_ring_mechanisms',
     ring: 'X',

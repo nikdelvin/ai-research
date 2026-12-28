@@ -5864,7 +5864,7 @@ export const validateDataset = (rootDir: string): ValidationReport => {
       }
     }
 
-    // 4. Ring 2B Milestones, Causal Regimes & Paper VIII P5.01-P5.09 Findings Lock
+    // 4. Ring 2B Milestones, Causal Regimes & Paper X P5.01-P5.09 Findings Lock
     const platformIdSet = new Set(parsed.robot_platforms.map((r) => String(r.id ?? '')))
     const embodiedIdSet = new Set(parsed.embodied_models.map((r) => String(r.id ?? '')))
     const spofIdSet = new Set<string>(p5Layer6SpofIds)
@@ -5918,7 +5918,7 @@ export const validateDataset = (rootDir: string): ValidationReport => {
         pass: 'policy',
         table: 'synthesis_findings',
         location: `${loaded.synthesis_findings.filePath}#P5.*`,
-        message: `Pass 4ap Paper VIII P5 findings lock violation: requires >= 9 P5.* findings (got ${p5Findings.length})`
+        message: `Pass 4ap Paper X P5 findings lock violation: requires >= 9 P5.* findings (got ${p5Findings.length})`
       })
     }
     const seenP5Steps = new Set<string>()
@@ -5940,7 +5940,7 @@ export const validateDataset = (rootDir: string): ValidationReport => {
           table: 'synthesis_findings',
           location: `${loaded.synthesis_findings.filePath}#${fid}`,
           message:
-            'Pass 4ap Paper VIII P5 finding completeness violation: requires >= 1 source_ids, non-empty counter_evidence_and_limits, and non-empty falsification_trigger'
+            'Pass 4ap Paper X P5 finding completeness violation: requires >= 1 source_ids, non-empty counter_evidence_and_limits, and non-empty falsification_trigger'
         })
       }
     }
@@ -5950,7 +5950,7 @@ export const validateDataset = (rootDir: string): ValidationReport => {
           pass: 'policy',
           table: 'synthesis_findings',
           location: `${loaded.synthesis_findings.filePath}#${stepId}`,
-          message: `Pass 4ap Paper VIII P5 finding coverage violation: missing finding for "${stepId}"`
+          message: `Pass 4ap Paper X P5 finding coverage violation: missing finding for "${stepId}"`
         })
       }
     }

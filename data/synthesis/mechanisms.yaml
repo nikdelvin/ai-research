@@ -672,3 +672,87 @@
     - src-align-arxiv-2507-11473-cot-monitorability
     - src-align-arxiv-2503-11926-cot-monitoring
     - src-align-arxiv-2509-15541-deliberative-antischeming
+
+- id: mech-evolutionary-recency-inverse-moravec-prosthetic
+  name: Evolutionary Recency Bottleneck and Inverse-Moravec Cognitive Prosthetic Loop
+  loop_polarity: threshold_phase_shift
+  source_rings:
+    - '3C'
+  target_rings:
+    - '1A'
+    - '1B'
+    - '2B'
+    - '4'
+  linked_paper_ids:
+    - paper_1
+    - paper_2
+    - paper_6
+    - paper_8
+    - paper_10
+  mechanism_summary: >-
+    Ancient sensorimotor biological circuits (vision, audition, proprioception, vestibular balance) accumulated
+    hundreds of millions of years of evolutionary selection priors, whereas spoken language (~100k-300k yr) and
+    written text (~5,300 yr via recycled visual cortex) are evolutionarily recent with tight symbolic I/O bandwidth.
+    Humanity therefore concentrates silicon R&D on large-text analysis and generation as an inverse-Moravec cognitive
+    prosthetic while embodied physical robotics remains constrained by ancient sensorimotor dexterity gaps.
+  transmission_channel: >-
+    Asymmetric biological vs. silicon bottlenecks steer AI investment and talent toward symbolic reasoning, code,
+    and high-throughput text synthesis first, exposing human users to both Extended-Mind synergy gains and
+    cognitive-offloading / junior-skill atrophy risks when verification lags generation speed.
+  quantified_elasticity_or_threshold: null
+  linked_blocker_ids:
+    - blk/continual-online-learning
+    - blk/physical-wetlab-latency
+  favors_regime_ids:
+    - regime-b-jagged-tool-ai
+    - regime-c-multi-wave-scurves
+  opposes_regime_ids:
+    - regime-a-fast-rsi
+  counter_mechanism_notes: >-
+    Cortical plasticity, rapid literacy acquisition, and emerging sim-to-real VLA robotics policies narrow parts of
+    the genomic-prior gap; moreover, real-world developer RCTs show cognitive offloading can slow experts or mask
+    rework overhead rather than producing monotonic human-AI synergy.
+  empirical_status: structural_hypothesis
+  source_ids: []
+
+- id: mech-performative-niche-construction-power-ess
+  name: Performative Niche Construction and Power-Accumulating Evolutionary Equilibrium
+  loop_polarity: reinforcing
+  source_rings:
+    - '3D'
+    - '3B'
+  target_rings:
+    - '2'
+    - '3'
+    - '4'
+  linked_paper_ids:
+    - paper_3
+    - paper_4
+    - paper_5
+    - paper_7
+    - paper_9
+    - paper_10
+  mechanism_summary: >-
+    Conserved neuromodulatory loops (dopamine RPE/seeking, serotonin status calibration, HPA stress reduction via
+    resource and tool possession) interact with intergenerational cultural imitation: once an incumbent generation
+    shapes economic and technological niches that reward concentrated power and compute ownership, subsequent cohorts
+    rationally imitate that winning strategy and recursively reinforce the same environment.
+  transmission_channel: >-
+    Performative environment-shaping locks frontier AI labs, sovereign states, and capital allocators into power- and
+    compute-accumulating arms races where individual optimization drives oligopolistic CapEx concentration, dual-class
+    control, and strategic safety-policy softening even absent uniquely malicious actors.
+  quantified_elasticity_or_threshold: null
+  linked_blocker_ids:
+    - blk/capex-depreciation-patience
+    - blk/liability-insurability-trust
+  favors_regime_ids:
+    - regime-b-jagged-tool-ai
+    - regime-e-bubble-reset-digestion
+  opposes_regime_ids:
+    - regime-c-multi-wave-scurves
+  counter_mechanism_notes: >-
+    Cooperative counter-equilibria persist via Nowak's five rules, Elinor Ostrom commons governance, open-source
+    software ecosystems (Linux, Wikipedia), permissive open-weight competition, and antitrust/treaty institutions;
+    moreover, structural explanation of actor incentives does not substitute for legal or governance accountability.
+  empirical_status: structural_hypothesis
+  source_ids: []

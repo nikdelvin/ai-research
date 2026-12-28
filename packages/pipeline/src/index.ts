@@ -1,4 +1,4 @@
-import type { DatasetTableName, PrismaScreeningLog } from '@ai-research/schema'
+import type { DatasetTableName, PrismaScreeningLog, RingCode } from '@ai-research/schema'
 import { arcPrizeAdapter } from './adapters/arc-prize.ts'
 import { artificialAnalysisAdapter } from './adapters/artificial-analysis.ts'
 import { arxivAdapter } from './adapters/arxiv.ts'
@@ -82,7 +82,7 @@ export interface SyncAdapter {
   readonly id: string
   readonly providerId: string
   readonly description: string
-  readonly ring: '1A' | '1B' | '2' | '2B' | '3' | '3B' | '4' | 'X'
+  readonly ring: RingCode
   readonly paperId: PrismaScreeningLog['paper_id']
   readonly requiredEnvVars?: readonly string[]
   readonly optionalEnvVars?: readonly string[]

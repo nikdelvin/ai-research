@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import { EvidenceTierSchema, IsoDateSchema, NamespacedIdSchema, SlugIdSchema } from './common.ts'
 
-export const RingCodeSchema = z.enum(['1A', '1B', '2', '2B', '3', '3B', '4', 'X'])
+export const RingCodeSchema = z.enum(['1A', '1B', '2', '2B', '3', '3B', '3C', '3D', '4', 'X'])
 
 export const SpecificPaperIdSchema = z.enum([
   'paper_1',
@@ -11,12 +11,14 @@ export const SpecificPaperIdSchema = z.enum([
   'paper_5',
   'paper_6',
   'paper_7',
-  'paper_8'
+  'paper_8',
+  'paper_9',
+  'paper_10'
 ])
 
 /**
  * Typed causal feedback loop coupling two or more distinct rings and papers
- * in Paper VIII (Cross-Domain Epilogue). Strictly rejects single-ring loops
+ * in Paper X (Cross-Domain Epilogue). Strictly rejects single-ring loops
  * and unauthorized fields.
  */
 export const CrossRingMechanismSchema = z
@@ -58,7 +60,7 @@ export const CrossRingMechanismSchema = z
   })
 
 /**
- * Living canonical meta-analysis findings ledger feeding Paper VIII and Lens 10.
+ * Living canonical meta-analysis findings ledger feeding Paper X and Lens 12.
  * Every empirical law, breakthrough, cross-ring paradox, or falsified myth MUST carry
  * primary source_ids, explicit evidence_tier, counter-evidence, and a falsification trigger.
  */
@@ -66,7 +68,7 @@ export const SynthesisFindingSchema = z
   .object({
     finding_id: SlugIdSchema,
     recorded_at: IsoDateSchema,
-    step_id: z.string().regex(/^P[0-8]\.\d{2}$/, 'Must match roadmap step ID P<phase>.<step>'),
+    step_id: z.string().regex(/^P(?:[0-9]|1[0-1])\.\d{2}$/, 'Must match roadmap step ID P<phase>.<step>'),
     finding_kind: z.enum([
       'empirical_law',
       'breakthrough_discovery',

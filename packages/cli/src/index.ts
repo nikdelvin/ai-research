@@ -114,8 +114,8 @@ Usage:
   bun run inventory:ring1b [--json] [--write] [--html <path>]   Generate 5-domain Ring 1B epistemic coverage inventory & HTML explorer
   bun run inventory:phase4 [--json] [--write] [--html <path>]   Generate 11-domain Phase 4 epistemic coverage inventory & HTML explorer
   bun run inventory:phase5 [--json] [--write] [--html <path>]   Generate 10-domain Phase 5 epistemic coverage inventory & HTML explorer
-  bun run runner:status [--json]                                Show Autonomous Phase Runner (Phases 4-8) state & remaining steps
-  bun run runner:next [--json]                                  Compute exact next autonomous work unit (hard-blocks P8.14)
+  bun run runner:status [--json]                                Show Autonomous Phase Runner (Phases 4-11) state & remaining steps
+  bun run runner:next [--json]                                  Compute exact next autonomous work unit (hard-blocks P11.16)
   bun run runner:lock [--owner <id>] [--ttl-minutes 90] [--json] Acquire atomic overlap lock (exits 2 if another tick is active)
   bun run runner:unlock [--lock-id <id>] [--force] [--json]     Release active overlap lock cleanly
   bun run runner:preflight [--branch <name>] [--no-create] [--recover-dirty] [--max-units-per-5h N]
