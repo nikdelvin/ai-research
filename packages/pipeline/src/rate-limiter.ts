@@ -103,7 +103,9 @@ export const DEFAULT_PROVIDER_LIMITS: Readonly<Record<string, ProviderRateLimit>
   'cognition-genomic-recycling-sources': { minIntervalMs: 120, maxConcurrent: 4 },
   'cognition-genomic-recycling': { minIntervalMs: 120, maxConcurrent: 4 },
   'cognition-prosthetics-sources': { minIntervalMs: 120, maxConcurrent: 4 },
-  'cognition-prosthetics': { minIntervalMs: 120, maxConcurrent: 4 }
+  'cognition-prosthetics': { minIntervalMs: 120, maxConcurrent: 4 },
+  'cognition-moravec-theory-sources': { minIntervalMs: 120, maxConcurrent: 4 },
+  'cognition-moravec-theory': { minIntervalMs: 120, maxConcurrent: 4 }
 }
 
 const createAbortError = (signal: AbortSignal): Error => {

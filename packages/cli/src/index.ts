@@ -24,6 +24,7 @@ import { analyzeHistoricalBubbles } from './bubble-cliometrics.ts'
 import { analyzeCbrnUplift } from './cbrn-uplift.ts'
 import { analyzeChinaStack, formatChinaStackReport } from './china-stack-analysis.ts'
 import { auditClaims } from './claim-auditor.ts'
+import { analyzeCognition, formatCognitionReport } from './cognition-analysis.ts'
 import { analyzeCyberAsymmetry } from './cyber-asymmetry.ts'
 import { buildDatabase } from './db-builder.ts'
 import { analyzeDualFrontEquilibrium, formatDualFrontSummary } from './dual-front-equilibrium.ts'
@@ -122,6 +123,7 @@ Usage:
   bun run analyze:agency-structure [--json]                     Run Ring 3B P6.06 agency-vs-structure cross-ring synthesis & 8-case counterfactual suite
   bun run analyze:china-stack [--json]                          Run Ring 3A P7.04 China parallel silicon stack & open-weight margin squeeze suite
   bun run analyze:long-duree [--json]                           Run Ring 3A P7.06 6-pillar capstone synthesis, H1-H6 & Regime A-E coupling suite
+  bun run analyze:cognition [--json]                            Run Ring 3C P8.05 Evolutionary-Recency Inverse-Moravec Law statistical suite
   bun run inventory:models [--json] [--write] [--html <path>]   Generate 5-state epistemic 1,199-model coverage inventory & gap audit
   bun run inventory:ring1b [--json] [--write] [--html <path>]   Generate 5-domain Ring 1B epistemic coverage inventory & HTML explorer
   bun run inventory:phase4 [--json] [--write] [--html <path>]   Generate 11-domain Phase 4 epistemic coverage inventory & HTML explorer
@@ -1633,6 +1635,42 @@ const main = async (): Promise<void> => {
     return
   }
 
+  if (command === 'analyze:cognition') {
+    const jsonFlag = args.includes('--json')
+    if (!existsSync(dbPath)) {
+      console.error(`Database not found at ${dbPath}. Run "bun run build:db" first.`)
+      process.exit(1)
+    }
+    const report = analyzeCognition(dbPath)
+    if (jsonFlag) {
+      console.log(JSON.stringify(report, null, 2))
+      return
+    }
+    console.log(formatCognitionReport(report))
+    console.table(
+      report.panel.map((r) => ({
+        id: r.id,
+        class: r.evolutionary_class,
+        onset_mid: r.evolutionary_onset_years_ago_mid,
+        gen_ord: r.genomic_prior_ordinal,
+        phys: r.physical_actuation_flag,
+        polarity: r.moravec_polarity_score,
+        max_tput_x: r.max_throughput_ratio_bits_or_wpm,
+        min_ms_x: r.min_latency_ratio_ms,
+        pwr_pen_x: r.power_penalty_ratio_watts,
+        rct_pm: `${r.rct_positive_count}+/${r.rct_negative_count}-`
+      }))
+    )
+    console.table(
+      report.hypotheses.map((h) => ({
+        id: h.id,
+        verdict: h.verdict,
+        title: h.title
+      }))
+    )
+    return
+  }
+
   if (command === 'analyze:agency-structure') {
     const jsonFlag = args.includes('--json')
     const db = requireDb()
@@ -1724,6 +1762,42 @@ const main = async (): Promise<void> => {
         count: s.count,
         gap_min: s.minGapLowYears,
         gap_max: s.maxGapHighYears
+      }))
+    )
+    return
+  }
+
+  if (command === 'analyze:cognition') {
+    const jsonFlag = args.includes('--json')
+    if (!existsSync(dbPath)) {
+      console.error(`Database not found at ${dbPath}. Run "bun run build:db" first.`)
+      process.exit(1)
+    }
+    const report = analyzeCognition(dbPath)
+    if (jsonFlag) {
+      console.log(JSON.stringify(report, null, 2))
+      return
+    }
+    console.log(formatCognitionReport(report))
+    console.table(
+      report.panel.map((r) => ({
+        id: r.id,
+        class: r.evolutionary_class,
+        onset_mid: r.evolutionary_onset_years_ago_mid,
+        gen_ord: r.genomic_prior_ordinal,
+        phys: r.physical_actuation_flag,
+        polarity: r.moravec_polarity_score,
+        max_tput_x: r.max_throughput_ratio_bits_or_wpm,
+        min_ms_x: r.min_latency_ratio_ms,
+        pwr_pen_x: r.power_penalty_ratio_watts,
+        rct_pm: `${r.rct_positive_count}+/${r.rct_negative_count}-`
+      }))
+    )
+    console.table(
+      report.hypotheses.map((h) => ({
+        id: h.id,
+        verdict: h.verdict,
+        title: h.title
       }))
     )
     return

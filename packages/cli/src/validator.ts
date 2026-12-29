@@ -12840,6 +12840,357 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     }
   }
 
+  // Pass 4bi: Ring 3C P8.05 Evolutionary-Recency Inverse-Moravec Law Provenance, Isolation, Monograph & Cross-Ring Continuity
+  const p4biSources = parsed.sources.filter(
+    (r) => typeof r.source_id === 'string' && r.source_id.startsWith('src-p805-')
+  )
+  const p4biFindings = parsed.synthesis_findings.filter((r) => r.step_id === 'P8.05')
+  if (p4biSources.length > 0 || p4biFindings.length > 0) {
+    // Guard 1: src-p805-* provenance, zero-dup URL, non-bare-root, lowercase 64-hex SHA, zero synthetic/repeated SHA & backward-safe storage_mode
+    if (p4biSources.length < 32) {
+      errors.push({
+        pass: 'policy',
+        table: 'sources',
+        location: loaded.sources.filePath,
+        message: `Pass 4bi P8.05 source count violation: expected >= 32 src-p805-* rows, got ${p4biSources.length}`
+      })
+    }
+    const p4biUrlOwners = new Map<string, string[]>()
+    for (const row of parsed.sources) {
+      const url = typeof row.canonical_url === 'string' ? row.canonical_url : ''
+      if (!url) continue
+      const arr = p4biUrlOwners.get(url) ?? []
+      arr.push(String(row.source_id ?? '?'))
+      p4biUrlOwners.set(url, arr)
+    }
+    const p4biCitedIds = new Set<string>()
+    for (const row of p4biFindings) {
+      if (Array.isArray(row.source_ids)) {
+        for (const sid of row.source_ids) {
+          if (typeof sid === 'string') p4biCitedIds.add(sid)
+        }
+      }
+    }
+    const p4biLowerHexShaRe = /^[0-9a-f]{64}$/
+    for (const row of p4biSources) {
+      const sid = String(row.source_id ?? '?')
+      const loc = `${loaded.sources.filePath}#${sid}`
+      const url = typeof row.canonical_url === 'string' ? row.canonical_url : ''
+      const owners = p4biUrlOwners.get(url) ?? []
+      if (owners.length > 1) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4bi P8.05 provenance violation: duplicate canonical_url "${url}" shared by ${owners.join(', ')}`
+        })
+      }
+      try {
+        if (new URL(url).pathname === '/') {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message: `Pass 4bi P8.05 provenance violation: bare-root canonical_url "${url}"`
+          })
+        }
+      } catch {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4bi P8.05 provenance violation: invalid canonical_url "${url}"`
+        })
+      }
+      if (typeof row.content_sha256 !== 'string' || !p4biLowerHexShaRe.test(row.content_sha256)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4bi P8.05 SHA-256 format violation: "${sid}" requires lowercase 64-hex content_sha256`
+        })
+      } else {
+        if (p4bdRepeatedShaRe.test(row.content_sha256)) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message: `Pass 4bi P8.05 repeated-char SHA violation on "${sid}"`
+          })
+        }
+        const syntheticHash = createHash('sha256')
+          .update(
+            JSON.stringify({
+              canonical_url: row.canonical_url,
+              source_kind: row.source_kind,
+              title: row.title,
+              authors_or_org: row.authors_or_org,
+              published_at: row.published_at
+            })
+          )
+          .digest('hex')
+        if (row.content_sha256 === syntheticHash) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message:
+              'Pass 4bi P8.05 zero-synthetic-JSON-SHA guard violation: content_sha256 matches synthetic JSON.stringify metadata hash'
+          })
+        }
+      }
+      // Guard 2: Zero-unreferenced src-p805-* linkage lock
+      if (!p4biCitedIds.has(sid)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4bi zero-unreferenced src-p805-* linkage violation: "${sid}" is not cited by any P8.05 synthesis_findings row`
+        })
+      }
+      const mode = String(row.storage_mode ?? '')
+      const spdx = String(row.license_spdx ?? '')
+      const allowedMode =
+        mode === 'metadata_only' ||
+        mode === 'structured_digest_only' ||
+        (mode === 'full_markdown_snapshot' && PERMISSIVE_SNAPSHOT_SET.has(spdx))
+      if (!allowedMode) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4bi P8.05 storage_mode violation: "${sid}" has disallowed storage_mode="${mode}" with license_spdx="${spdx}"`
+        })
+      }
+    }
+
+    // Guard 3: Paper X Finding #93 (P8.05) isolation, cross-ring span, completeness & hygiene lock
+    if (p4biFindings.length === 0) {
+      errors.push({
+        pass: 'policy',
+        table: 'synthesis_findings',
+        location: loaded.synthesis_findings.filePath,
+        message: 'Pass 4bi P8.05 Paper X finding violation: missing synthesis_findings entry with step_id="P8.05"'
+      })
+    }
+    for (const row of p4biFindings) {
+      const fid = String(row.finding_id ?? '?')
+      const loc = `${loaded.synthesis_findings.filePath}#${fid}`
+      const srcIds = Array.isArray(row.source_ids)
+        ? row.source_ids.filter((v): v is string => typeof v === 'string')
+        : []
+      const nonP805 = srcIds.filter((s) => !s.startsWith('src-p805-'))
+      if (nonP805.length > 0) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: loc,
+          message: `Pass 4bi P8.05 source-isolation violation: finding cites non-src-p805-* source(s) ${JSON.stringify(nonP805)}`
+        })
+      }
+      const rings = Array.isArray(row.rings) ? row.rings.filter((v): v is string => typeof v === 'string') : []
+      if (!rings.includes('3C') || new Set(rings).size < 3) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: `${loc}.rings`,
+          message: `Pass 4bi P8.05 cross-ring span violation: rings must include "3C" and >= 2 other distinct rings (got [${rings.join(', ')}])`
+        })
+      }
+      const baseline = typeof row.baseline_or_prior_refuted === 'string' ? row.baseline_or_prior_refuted.trim() : ''
+      if (baseline.length < 20) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: `${loc}.baseline_or_prior_refuted`,
+          message: `Pass 4bi P8.05 baseline_or_prior_refuted violation: requires >= 20 non-null chars (got ${baseline.length})`
+        })
+      }
+      const counterEv =
+        typeof row.counter_evidence_and_limits === 'string' ? row.counter_evidence_and_limits.trim() : ''
+      if (counterEv.length < 120) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: `${loc}.counter_evidence_and_limits`,
+          message: `Pass 4bi P8.05 counter-evidence length violation: requires >= 120 chars (got ${counterEv.length})`
+        })
+      }
+      const falsify = typeof row.falsification_trigger === 'string' ? row.falsification_trigger.trim() : ''
+      if (falsify.length < 80) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: `${loc}.falsification_trigger`,
+          message: `Pass 4bi P8.05 falsification_trigger length violation: requires >= 80 chars (got ${falsify.length})`
+        })
+      }
+      for (const field of [
+        'title',
+        'headline_claim',
+        'quantitative_effect_summary',
+        'baseline_or_prior_refuted',
+        'counter_evidence_and_limits',
+        'falsification_trigger'
+      ] as const) {
+        const val = typeof row[field] === 'string' ? row[field] : ''
+        if (p4bhPopMythRe.test(val)) {
+          errors.push({
+            pass: 'policy',
+            table: 'synthesis_findings',
+            location: `${loc}.${field}`,
+            message: `Pass 4bi anti-pop-science violation: banned pop-neuroscience myth detected in "${field}"`
+          })
+        }
+        if (p4bdBashDollarRe.test(val)) {
+          errors.push({
+            pass: 'policy',
+            table: 'synthesis_findings',
+            location: `${loc}.${field}`,
+            message: `Pass 4bi bash-dollar hygiene violation: corrupted magnitude token detected in "${field}"`
+          })
+        }
+      }
+    }
+
+    // Guard 4: Monograph disk existence, size, encoding, hygiene & required section anchors
+    const p4biDossierRel = 'content/cognition/evolutionary-recency-inverse-moravec-law.md'
+    const p4biDossierAbs = join(rootDir, p4biDossierRel)
+    if (!existsSync(p4biDossierAbs)) {
+      errors.push({
+        pass: 'policy',
+        table: 'synthesis_findings',
+        location: p4biDossierRel,
+        message: `Pass 4bi P8.05 monograph lock violation: missing "${p4biDossierRel}"`
+      })
+    } else {
+      const text = readFileSync(p4biDossierAbs, 'utf-8')
+      if (Buffer.byteLength(text, 'utf-8') < 6000) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: p4biDossierRel,
+          message: `Pass 4bi P8.05 monograph size violation: "${p4biDossierRel}" is under 6,000 bytes`
+        })
+      }
+      if (p4bdLocalUriRe.test(text)) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: p4biDossierRel,
+          message: `Pass 4bi P8.05 monograph portability violation: local file:// URI found in "${p4biDossierRel}"`
+        })
+      }
+      if (text.includes('\uFFFD')) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: p4biDossierRel,
+          message: `Pass 4bi P8.05 monograph encoding violation: U+FFFD found in "${p4biDossierRel}"`
+        })
+      }
+      for (let i = 0; i < text.length; i += 1) {
+        const code = text.charCodeAt(i)
+        if ((code >= 0 && code <= 8) || code === 11 || code === 12 || (code >= 14 && code <= 31)) {
+          errors.push({
+            pass: 'policy',
+            table: 'synthesis_findings',
+            location: p4biDossierRel,
+            message: `Pass 4bi P8.05 monograph encoding violation: disallowed control char 0x${code.toString(16)} in "${p4biDossierRel}"`
+          })
+          break
+        }
+      }
+      if (p4bdBashDollarRe.test(text)) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: p4biDossierRel,
+          message: `Pass 4bi P8.05 monograph hygiene violation: bash-$-corrupted magnitude token in "${p4biDossierRel}"`
+        })
+      }
+      const lowerText = text.toLowerCase()
+      for (const anchor of [
+        'Inverse-Moravec',
+        'Exact Permutation',
+        'Biological',
+        'VLA',
+        'Verification-Rate',
+        'Counter-Evidence',
+        'Falsification'
+      ]) {
+        if (!lowerText.includes(anchor.toLowerCase())) {
+          errors.push({
+            pass: 'policy',
+            table: 'synthesis_findings',
+            location: p4biDossierRel,
+            message: `Pass 4bi P8.05 monograph anchor violation: missing required section anchor "${anchor}"`
+          })
+        }
+      }
+    }
+
+    // Guard 5: Ring 3C & Cross-Ring Prerequisite Continuity
+    if (parsed.brain_subsystems.length < 12) {
+      errors.push({
+        pass: 'policy',
+        table: 'brain_subsystems',
+        location: loaded.brain_subsystems.filePath,
+        message: `Pass 4bi P8.05 prerequisite non-regression violation: expected >= 12 brain_subsystems rows, got ${parsed.brain_subsystems.length}`
+      })
+    }
+    if (parsed.human_ai_bandwidth.length < 47) {
+      errors.push({
+        pass: 'policy',
+        table: 'human_ai_bandwidth',
+        location: loaded.human_ai_bandwidth.filePath,
+        message: `Pass 4bi P8.05 prerequisite non-regression violation: expected >= 47 human_ai_bandwidth rows, got ${parsed.human_ai_bandwidth.length}`
+      })
+    }
+    if (parsed.embodied_models.length < 27) {
+      errors.push({
+        pass: 'policy',
+        table: 'embodied_models',
+        location: loaded.embodied_models.filePath,
+        message: `Pass 4bi P8.05 prerequisite non-regression violation: expected >= 27 embodied_models rows, got ${parsed.embodied_models.length}`
+      })
+    }
+    if (parsed.robot_platforms.length < 15) {
+      errors.push({
+        pass: 'policy',
+        table: 'robot_platforms',
+        location: loaded.robot_platforms.filePath,
+        message: `Pass 4bi P8.05 prerequisite non-regression violation: expected >= 15 robot_platforms rows, got ${parsed.robot_platforms.length}`
+      })
+    }
+    if (parsed.real_world_rcts.length < 71) {
+      errors.push({
+        pass: 'policy',
+        table: 'real_world_rcts',
+        location: loaded.real_world_rcts.filePath,
+        message: `Pass 4bi P8.05 prerequisite non-regression violation: expected >= 71 real_world_rcts rows, got ${parsed.real_world_rcts.length}`
+      })
+    }
+
+    // Guard 6: Non-Mutation Registry Guard
+    if (parsed.cross_ring_mechanisms.length < 8) {
+      errors.push({
+        pass: 'policy',
+        table: 'cross_ring_mechanisms',
+        location: loaded.cross_ring_mechanisms.filePath,
+        message: `Pass 4bi P8.05 non-mutation guard violation: expected >= 8 cross_ring_mechanisms rows, got ${parsed.cross_ring_mechanisms.length}`
+      })
+    }
+    if (parsed.forecasts.length < 88) {
+      errors.push({
+        pass: 'policy',
+        table: 'forecasts',
+        location: loaded.forecasts.filePath,
+        message: `Pass 4bi P8.05 non-mutation guard violation: expected >= 88 forecasts rows, got ${parsed.forecasts.length}`
+      })
+    }
+  }
+
   const totalRows = Object.values(counts).reduce((acc, n) => acc + n, 0)
 
   return {

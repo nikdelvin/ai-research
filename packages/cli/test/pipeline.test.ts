@@ -140,9 +140,23 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(existsSync(dbResult.dbPath)).toBe(true)
       expect(existsSync(dbResult.croissantPath)).toBe(true)
       expect(dbResult.ftsIndexedRows).toBeGreaterThanOrEqual(200)
-      expect(dbResult.viewsWritten.length).toBe(69)
+      expect(dbResult.viewsWritten.length).toBe(70)
       expect(existsSync(join(tmpDist, 'views', 'v_brain_subsystems.json'))).toBe(true)
       expect(existsSync(join(tmpDist, 'views', 'v_human_ai_bandwidth.json'))).toBe(true)
+      expect(existsSync(join(tmpDist, 'views', 'v_cognition_inverse_moravec_panel.json'))).toBe(true)
+      const invPanel = JSON.parse(
+        readFileSync(join(tmpDist, 'views', 'v_cognition_inverse_moravec_panel.json'), 'utf-8')
+      ) as {
+        id: string
+        evolutionary_class: string
+        physical_actuation_flag: number
+      }[]
+      expect(invPanel.length).toBe(12)
+      expect(new Set(invPanel.map((r) => r.id)).size).toBe(12)
+      expect(invPanel.filter((r) => r.evolutionary_class === 'embodied_closed_loop').length).toBe(6)
+      expect(invPanel.filter((r) => r.evolutionary_class === 'sensory_feedforward').length).toBe(2)
+      expect(invPanel.filter((r) => r.evolutionary_class === 'symbolic_cultural').length).toBe(4)
+      expect(invPanel.reduce((acc, r) => acc + r.physical_actuation_flag, 0)).toBe(6)
       const bwRows = JSON.parse(readFileSync(join(tmpDist, 'views', 'v_human_ai_bandwidth.json'), 'utf-8')) as {
         obs_id: string
         channel_category: string
@@ -11107,6 +11121,129 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       const rep = validateDataset(tmp)
       expect(rep.ok).toBe(false)
       expect(rep.errors.some((e) => e.message.includes('Pass 4bh P8.04 dossier lock violation'))).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  }, 30_000)
+
+  test('Pass 4bi (P8.05): hard-fails on duplicate URL, synthetic SHA, unreferenced src-p805-*, Finding #93 bleed, pop-neuro myth, missing anchor, local file:// URI, and prerequisite breach', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p805-p4bi-'))
+    try {
+      copyRepoToTmp(tmp)
+
+      // (1) Duplicate canonical_url on src-p805-*, (2) synthetic JSON-metadata SHA-256 on src-p805-*, (3) unreferenced src-p805-*
+      const srcPath = join(tmp, 'data', 'observations', 'sources.jsonl')
+      const dupUrl = 'https://api.openalex.org/works/W1639227073'
+      const synthSrc = {
+        source_id: 'src-p805-synth-test',
+        source_kind: 'paper',
+        title: 'Synthetic SHA Test Paper',
+        authors_or_org: 'Test Author',
+        published_at: '2024-01-01',
+        captured_at: '2026-12-29T00:00:00Z',
+        canonical_url: dupUrl,
+        wayback_url: null,
+        license_spdx: 'CC0-1.0',
+        storage_mode: 'metadata_only',
+        content_sha256: createHash('sha256')
+          .update(
+            JSON.stringify({
+              canonical_url: dupUrl,
+              source_kind: 'paper',
+              title: 'Synthetic SHA Test Paper',
+              authors_or_org: 'Test Author',
+              published_at: '2024-01-01'
+            })
+          )
+          .digest('hex'),
+        local_path: null,
+        citation_count: null,
+        citation_velocity_per_yr: null
+      }
+      writeFileSync(srcPath, `${readFileSync(srcPath, 'utf-8').trimEnd()}\n${JSON.stringify(synthSrc)}\n`, 'utf-8')
+
+      // (4) Non-src-p805-* bleed and (5) pop-neuroscience myth inside P8.05 finding
+      const findPath = join(tmp, 'data', 'synthesis', 'findings.jsonl')
+      const badFinding = {
+        finding_id: 'find-p805-negative-test',
+        recorded_at: '2026-12-29',
+        step_id: 'P8.05',
+        finding_kind: 'empirical_law',
+        title: 'Negative Test Invoking Triune Brain Myth',
+        rings: ['3C', '1A', '2B'],
+        paper_ids: ['paper_8', 'paper_1', 'paper_6'],
+        evidence_tier: 'E4_EMPIRICAL_FORENSIC',
+        confidence_level: 'high',
+        headline_claim: 'Negative unit test confirming Pass 4bi catches bleed and pop-neuroscience myths.',
+        quantitative_effect_summary: '32 sources tested across 8 fault injections.',
+        baseline_or_prior_refuted: 'Allows duplicate URLs, synthetic SHAs, and cross-phase bleed.',
+        counter_evidence_and_limits:
+          'Synthetic negative test fixture only; never merged into canonical datasets and used exclusively to assert Pass 4bi hard-fail enforcement.',
+        falsification_trigger:
+          'Never merged into canonical; confirms Pass 4bi rejects duplicate URLs, synthetic SHAs, orphan sources, bleed, myths, missing anchors, file URIs, and regressions.',
+        linked_mechanism_ids: ['mech-evolutionary-recency-inverse-moravec-prosthetic'],
+        linked_blocker_ids: ['blk/continual-online-learning'],
+        linked_regime_ids: ['regime-b-jagged-tool-ai'],
+        source_ids: ['src-p805-moravec-1980', 'src-p801-zador-2019']
+      }
+      writeFileSync(findPath, `${readFileSync(findPath, 'utf-8').trimEnd()}\n${JSON.stringify(badFinding)}\n`, 'utf-8')
+
+      // (6) Strip required monograph anchor "Verification-Rate" and (7) inject local file:// URI
+      const monographPath = join(tmp, 'content', 'cognition', 'evolutionary-recency-inverse-moravec-law.md')
+      const stripped = `${readFileSync(monographPath, 'utf-8').replace(/verification-rate/gi, 'omitted-rate')}\nSee file:///Users/example/local.md\n`
+      writeFileSync(monographPath, stripped, 'utf-8')
+
+      // (8) Prerequisite non-regression breach (embodied_models < 27)
+      const vlaPath = join(tmp, 'data', 'robotics', 'embodied-models.jsonl')
+      const vlaLines = readFileSync(vlaPath, 'utf-8')
+        .split('\n')
+        .filter((l) => l.trim().length > 0)
+        .slice(0, 26)
+      writeFileSync(vlaPath, `${vlaLines.join('\n')}\n`, 'utf-8')
+
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(
+        rep.errors.some((e) => e.message.includes('Pass 4bi P8.05 provenance violation: duplicate canonical_url'))
+      ).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bi P8.05 zero-synthetic-JSON-SHA guard violation'))).toBe(
+        true
+      )
+      expect(
+        rep.errors.some((e) =>
+          e.message.includes('Pass 4bi zero-unreferenced src-p805-* linkage violation: "src-p805-synth-test"')
+        )
+      ).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bi P8.05 source-isolation violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bi anti-pop-science violation'))).toBe(true)
+      expect(
+        rep.errors.some((e) =>
+          e.message.includes(
+            'Pass 4bi P8.05 monograph anchor violation: missing required section anchor "Verification-Rate"'
+          )
+        )
+      ).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bi P8.05 monograph portability violation'))).toBe(true)
+      expect(
+        rep.errors.some((e) =>
+          e.message.includes(
+            'Pass 4bi P8.05 prerequisite non-regression violation: expected >= 27 embodied_models rows'
+          )
+        )
+      ).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  }, 30_000)
+
+  test('Pass 4bi (P8.05): hard-fails when monograph is missing', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p805-p4bi-missing-'))
+    try {
+      copyRepoToTmp(tmp)
+      rmSync(join(tmp, 'content', 'cognition', 'evolutionary-recency-inverse-moravec-law.md'), { force: true })
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bi P8.05 monograph lock violation'))).toBe(true)
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }

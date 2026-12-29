@@ -4716,6 +4716,114 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
       LEFT JOIN sources s2 ON s2.source_id = hb.independent_source_id
       ORDER BY hb.channel_category ASC, hb.obs_id ASC
     `
+  },
+  {
+    name: 'v_cognition_inverse_moravec_panel',
+    sql: `
+      CREATE VIEW v_cognition_inverse_moravec_panel AS
+      SELECT
+        b.id,
+        b.name,
+        b.modality_domain,
+        b.evolutionary_origin_bucket,
+        b.evolutionary_bucket_order,
+        b.evolutionary_onset_years_ago_low,
+        b.evolutionary_onset_years_ago_mid,
+        b.evolutionary_onset_years_ago_high,
+        b.log10_onset_years_low,
+        b.log10_onset_years_mid,
+        b.log10_onset_years_high,
+        b.onset_uncertainty_ratio,
+        b.genomic_prior_vs_lifetime_learning,
+        CASE b.genomic_prior_vs_lifetime_learning
+          WHEN 'predominantly_genomic_wiring' THEN 3
+          WHEN 'genomic_scaffold_rapid_calibration' THEN 2
+          WHEN 'gene_culture_coevolution' THEN 1
+          WHEN 'cultural_neuronal_recycling' THEN 0
+          ELSE NULL
+        END AS genomic_prior_ordinal,
+        CASE
+          WHEN b.modality_domain IN ('vision_object_face', 'auditory_spatial_acoustic') THEN 'sensory_feedforward'
+          WHEN b.modality_domain IN (
+            'spoken_language_production_comprehension',
+            'inner_speech_verbal_thought',
+            'written_text_recycled_vwfa'
+          ) OR b.id = 'sub-symbolic-formal-math-reasoning' THEN 'symbolic_cultural'
+          ELSE 'embodied_closed_loop'
+        END AS evolutionary_class,
+        CASE
+          WHEN b.modality_domain IN (
+            'vision_object_face',
+            'auditory_spatial_acoustic',
+            'spoken_language_production_comprehension',
+            'inner_speech_verbal_thought',
+            'written_text_recycled_vwfa'
+          ) OR b.id = 'sub-symbolic-formal-math-reasoning' THEN 0
+          ELSE 1
+        END AS physical_actuation_flag,
+        b.processing_latency_ms_mid,
+        b.effective_bandwidth_bits_per_sec_est,
+        b.metabolic_power_share_pct_est,
+        b.moravec_advantage_polarity,
+        b.moravec_polarity_score,
+        b.source_count,
+        (
+          SELECT COUNT(*)
+          FROM human_ai_bandwidth hb
+          WHERE hb.subsystem_id = b.id AND hb.ai_metric_value IS NOT NULL
+        ) AS paired_bandwidth_count,
+        (
+          SELECT COUNT(*)
+          FROM human_ai_bandwidth hb
+          WHERE hb.subsystem_id = b.id
+            AND hb.ai_metric_value IS NULL
+            AND hb.channel_category != 'cognitive_prosthetic_rct'
+        ) AS human_only_baseline_count,
+        (
+          SELECT MAX(hb.silicon_to_human_ratio)
+          FROM human_ai_bandwidth hb
+          WHERE hb.subsystem_id = b.id
+            AND hb.human_metric_unit IN ('bits_per_sec', 'wpm')
+            AND hb.silicon_to_human_ratio IS NOT NULL
+        ) AS max_throughput_ratio_bits_or_wpm,
+        (
+          SELECT MIN(hb.silicon_to_human_ratio)
+          FROM human_ai_bandwidth hb
+          WHERE hb.subsystem_id = b.id
+            AND hb.human_metric_unit = 'ms'
+            AND hb.silicon_to_human_ratio IS NOT NULL
+        ) AS min_latency_ratio_ms,
+        (
+          SELECT MAX(hb.silicon_to_human_ratio)
+          FROM human_ai_bandwidth hb
+          WHERE hb.subsystem_id = b.id
+            AND hb.human_metric_unit = 'watts'
+            AND hb.silicon_to_human_ratio IS NOT NULL
+        ) AS power_penalty_ratio_watts,
+        (
+          SELECT MIN(hb.silicon_to_human_ratio)
+          FROM human_ai_bandwidth hb
+          WHERE hb.subsystem_id = b.id
+            AND hb.human_metric_unit = 'pct_accuracy'
+            AND hb.silicon_to_human_ratio IS NOT NULL
+        ) AS accuracy_ratio_pct,
+        (
+          SELECT COUNT(*)
+          FROM human_ai_bandwidth hb
+          WHERE hb.subsystem_id = b.id
+            AND hb.channel_category = 'cognitive_prosthetic_rct'
+            AND hb.human_metric_value > 0
+        ) AS rct_positive_count,
+        (
+          SELECT COUNT(*)
+          FROM human_ai_bandwidth hb
+          WHERE hb.subsystem_id = b.id
+            AND hb.channel_category = 'cognitive_prosthetic_rct'
+            AND hb.human_metric_value < 0
+        ) AS rct_negative_count
+      FROM v_brain_subsystems b
+      ORDER BY b.evolutionary_bucket_order ASC, b.evolutionary_onset_years_ago_mid DESC, b.id ASC
+    `
   }
 ]
 
