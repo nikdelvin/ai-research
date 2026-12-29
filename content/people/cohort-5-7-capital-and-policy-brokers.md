@@ -4,8 +4,8 @@
 
 - **Step / Release**: `P6.03` (`2026-12-29`, Ring 3B — *Paper VII: Figures Behind*)
 - **Canonical Records**: **`20`** dedicated Cohort 5–7 `key_figures` (`5` Cohort 5 + `mark-zuckerberg` Cross-Cohort Bridge in Cohort 2, `8` Cohort 6 with `nat-friedman` split from `daniel-gross`, `7` Cohort 7 across Safety/Export-Control/Antitrust; **`59`** total rows in `data/people/figures.yaml`, completing all 7 cohorts inside `SPEC.md`'s `~45–60` target while leaving all `23` `P6.01` Cohort 1–2 rows and all `16` `P6.02` Cohort 3–4 rows byte-for-byte untouched)
-- **Primary Provenance**: **`56`** new non-colliding `src-p603-*` `metadata_only` `PrimarySource` entries (`55/56` HTTP-`200` byte-verified SHA-256 cached under `.cache/raw/people-cohort57/2026-12-29/`; `1/56` honest `content_sha256: null` on WAF-`403` `commerce.gov`; `0` synthetic SHAs; `dup_urls = 4` legacy exact; `2,160` total `sources.jsonl` rows)
-- **Graph Boundaries**: `data/people/relationships.jsonl` (`0` rows) and `data/people/stance-shifts.jsonl` (`0` rows) remain intentionally empty until `P6.04` and `P6.05` assemble full 59-node graphs.
+- **Primary Provenance**: **`56`** `src-p603-*` `PrimarySource` entries (upgraded in Wave 2 from `metadata_only` to `structured_digest_only`; **`2,286 / 2,286 = 100.0%`** global local `.md` coverage; `55/56` HTTP-`200` byte-verified SHA-256 cached under `.cache/raw/people-cohort57/2026-12-29/`; `1/56` honest `content_sha256: null` on WAF-`403` `commerce.gov`; `0` synthetic SHAs; `dup_urls = 4` legacy exact; Wave 1 live EDGAR CIK backfill: `paypal` `0001633917` [`PYPL`], `archer-aviation` `0001824502` [`ACHR`]).
+- **Graph & Individual Dossier Links**: All `20` dedicated Cohort 5–7 canonical figures (plus `mark-zuckerberg` bridge) link 1:1 to `./figures/<id>.md` (see [Ring 3B Master Index](./README.md)). Completed downstream monographs: [`P6.04` Network Graph (`117` edges)](./mentor-lineages-and-lab-schisms.md) · [`P6.05` Stance-Shift Ledger (`81` shifts, `59/59` figures)](./worldview-evolution-and-revealed-preferences.md) · [`P6.06` Agency vs. Structure Synthesis](./agency-vs-structure-synthesis.md).
 - **Synthesis Ledger**: Anchored to *Paper X* Finding **`#79`** (`find-cohort57-capital-leverage-vs-regulatory-lag-asymmetry-2026`).
 
 ---
@@ -102,7 +102,7 @@ All `20` dedicated Cohort 5–7 profiles and the `mark-zuckerberg` Cross-Cohort 
 
 ## 3. Cohort 5 — Hyperscaler Capital & Cloud Allocators (`5` Dedicated Profiles + `mark-zuckerberg` Bridge)
 
-### 3.1 Satya Nadella (`satya-nadella`)
+### 3.1 Satya Nadella ([`satya-nadella`](./figures/satya-nadella.md))
 - **Metadata**: Born `1967` (`1967-08-19`, `IN`, `US`) · Cohorts: `hyperscaler_allocator`, `capital_vc_broker` · Primary org: `microsoft` · Affiliates: `openai`, `inflection-ai`, `manipal-institute-of-technology`, `uw-milwaukee`, `university-of-chicago` · Sources: `src-p603-msft-def14a-2025`, `src-p603-msft-bio-nadella`, `src-p603-wiki-satya-nadella`.
 - **Formative Background & Lineage**: Born in Hyderabad; BEng in Electrical Engineering (Manipal Institute of Technology), MS in Computer Science (UW–Milwaukee), MBA (University of Chicago Booth); led Microsoft's Cloud and Enterprise Group before succeeding Steve Ballmer as CEO (`2014`) and John W. Thompson as Chair (`2021`).
 - **Observed Trajectory**: Engineered the multi-billion-dollar OpenAI alliance (`$13.0B` principal / `$1.0B` contingent in `structured_financing_deals`), then hedged single-lab concentration via the March 2024 Inflection AI reverse-acquihire (`$0.65B`, bringing in Mustafa Suleyman), Mistral partnerships, and custom silicon. Guided Microsoft FY2026 revenue to **`$331.839B`** with **`$115.948B` CapEx** (up `4.1×` from FY2023 `$28.107B`), `$66.987B` FCF, and **`$329.1B` uncommenced lease commitments**.
@@ -110,7 +110,7 @@ All `20` dedicated Cohort 5–7 profiles and the `mark-zuckerberg` Cross-Cohort 
 - **Governance & Control**: Per `MSFT 2025 DEF 14A` (`2025-10-21`), Chairman & CEO (age `58`, director since `2014`) under one-share-one-vote public governance (**`$96.497M`** FY2025 total comp, incl. `$84.245M` stock awards). Exercises massive CapEx allocation power without dual-class voting rights.
 - **Tension Points & Sympathetic Counter-Reading**: OpenAI exclusivity/Stargate renegotiations and FTC/DOJ/CMA antitrust review of the Inflection reverse-acquihire. *Sympathetic reading*: Hedging across first-party MAI, OpenAI, and partner models protects Microsoft shareholders from single-vendor fragility while accelerating enterprise Copilot deployment across existing regulated workflows.
 
-### 3.2 Sundar Pichai (`sundar-pichai`)
+### 3.2 Sundar Pichai ([`sundar-pichai`](./figures/sundar-pichai.md))
 - **Metadata**: Born `1972` (`1972-06-10`, `IN`, `US`) · Cohort: `hyperscaler_allocator` · Primary org: `alphabet` · Affiliates: `google-deepmind`, `iit-kharagpur`, `stanford-university`, `upenn` · Sources: `src-p603-googl-def14a-2025`, `src-p603-alphabet-bio-pichai`, `src-p603-wiki-sundar-pichai`.
 - **Formative Background & Lineage**: BTech in Metallurgical Engineering (IIT Kharagpur), MS in Materials Science (Stanford), MBA (Wharton); brief stint at McKinsey before joining Google (`2004`) to lead Chrome, ChromeOS, Drive, and Android; named Google CEO (`2015`) and Alphabet CEO (`2019`).
 - **Observed Trajectory**: Declared Google "AI-first" in `2016` and backed proprietary TPU silicon; merged Google Brain and DeepMind under Demis Hassabis (`2023`), rolled out AI Overviews in Search, and scaled Alphabet FY2025 revenue to **`$402.836B`** with **`$91.447B` CapEx** (up `2.8×` from FY2023 `$32.251B`), `$73.266B` FCF, `$58.5B` uncommenced leases, and `$31.9B` unconsolidated VIE exposure (`deal-alphabet-unconsolidated-vies-2026`).
@@ -118,7 +118,7 @@ All `20` dedicated Cohort 5–7 profiles and the `mark-zuckerberg` Cross-Cohort 
 - **Governance & Control**: Per `GOOGL 2025 DEF 14A` (`2025-04-25`), Pichai holds `227,560` Class A shares (`<1%`) beneath co-founders **Larry Page (`27.1%`)** and **Sergey Brin (`25.2%`)**, who retain **`52.3%` combined voting power** via 10-vote Class B shares.
 - **Tension Points & Sympathetic Counter-Reading**: DOJ Search antitrust rulings, EU DMA compliance, and zero-click AI query cannibalization of Search ads. *Sympathetic reading*: In-house TPU vertical integration lets Alphabet absorb soaring AI compute costs at structurally lower unit cost per token than GPU-renting peers while maintaining Search ad cash flows to fund basic research.
 
-### 3.3 Andy Jassy (`andy-jassy`)
+### 3.3 Andy Jassy ([`andy-jassy`](./figures/andy-jassy.md))
 - **Metadata**: Born `1968` (`1968-01-13`, `US`) · Cohort: `hyperscaler_allocator` · Primary org: `amazon` · Affiliates: `anthropic`, `harvard-university` · Sources: `src-p603-amzn-def14a-2025`, `src-p603-wiki-andy-jassy`.
 - **Formative Background & Lineage**: BA in Government (Harvard), MBA (Harvard Business School); joined Amazon pre-IPO (`1997`), served as Jeff Bezos's technical advisor (`2002–2003`), founded **Amazon Web Services (`AWS`, `2006`)**, and led AWS as CEO (`2016–2021`) before succeeding Bezos as Amazon President & CEO (`July 2021`).
 - **Observed Trajectory**: Paired post-2022 retail/logistics cost discipline and `1M+` warehouse robots (`P5.01`) with a historic AI CapEx surge: FY2025 CapEx hit **`$131.819B`** (highest of all 5 hyperscalers, up `2.5×` from FY2023 `$52.729B`), compressing FY2025 FCF to **`$7.695B`** alongside **`$96.373B` uncommenced lease commitments**, custom Trainium/Inferentia ASICs, and AWS Bedrock hosting.
@@ -126,7 +126,7 @@ All `20` dedicated Cohort 5–7 profiles and the `mark-zuckerberg` Cross-Cohort 
 - **Governance & Control**: Per `AMZN 2025 DEF 14A` (`2025-04-10`), owns `2,194,288` shares (`<1%`; `$1.597M` FY2024 summary comp) under one-share-one-vote public governance alongside Executive Chair **Jeff Bezos (`1.022B` shares, `9.6%`)**.
 - **Tension Points & Sympathetic Counter-Reading**: Near-term FCF compression (`$32.878B → $7.695B`) and balancing AWS Bedrock multi-model neutrality with deep Anthropic investment/compute alignment. *Sympathetic reading*: AWS treats AI infrastructure like early 2006 cloud compute — front-loading physical data-center and ASIC capacity ahead of multi-decade enterprise migration waves.
 
-### 3.4 Larry Ellison (`larry-ellison`)
+### 3.4 Larry Ellison ([`larry-ellison`](./figures/larry-ellison.md))
 - **Metadata**: Born `1944` (`1944-08-17`, `US`) · Cohort: `hyperscaler_allocator` · Primary org: `oracle` · Affiliates: `university-of-chicago`, `uc-berkeley` · Sources: `src-p603-orcl-def14a-2025`, `src-p603-oracle-bio-ellison`, `src-p603-wiki-larry-ellison`.
 - **Formative Background & Lineage**: Attended UIUC and University of Chicago; built database software at Ampex before co-founding Software Development Laboratories (now **Oracle Corporation**, `1977`), serving as CEO (`1977–2014`) and subsequently Executive Chair & CTO.
 - **Observed Trajectory**: Repositioned Oracle Cloud Infrastructure (OCI) as a late-entrant mega-cluster training host tied to sovereign clouds and Stargate-era contracts: FY2026 CapEx soared to **`$55.663B`** (up **`6.4×`** from FY2023 `$8.695B` on `$67.357B` revenue!), pushing FY2026 FCF to **`-$23.686B`** alongside **`$260.0B` uncommenced lease commitments** and `$3.3B` lessor debt guarantees (`structured_financing_deals`).
@@ -134,7 +134,7 @@ All `20` dedicated Cohort 5–7 profiles and the `mark-zuckerberg` Cross-Cohort 
 - **Governance & Control**: Per `ORCL 2025 DEF 14A` (`2025-09-26`), largest stockholder with **`~40.6%–40.9%` (`1.158B–1.167B` shares)** under one-share-one-vote governance, with **`346,000,000` shares pledged as collateral** for personal indebtedness (non-margin term loans, per proxy).
 - **Tension Points & Sympathetic Counter-Reading**: Negative FY2026 FCF (`-$23.686B`), `$260B` lease overhang, and `346M` pledged shares creating acute drawdown sensitivity. *Sympathetic reading*: Multi-year contracted GPU-cluster backlogs lock in enterprise/frontier utilization ahead of CapEx spend, letting Oracle capture secular AI cloud share without starting from AWS's legacy footprint.
 
-### 3.5 Masayoshi Son (`masayoshi-son`)
+### 3.5 Masayoshi Son ([`masayoshi-son`](./figures/masayoshi-son.md))
 - **Metadata**: Born `1957` (`JP`) · Cohorts: `hyperscaler_allocator`, `capital_vc_broker` · Primary org: `softbank` · Affiliates: `uc-berkeley` · Sources: `src-p603-softbank-bio-son`, `src-p603-wiki-masayoshi-son`, `src-p603-wiki-softbank-group`.
 - **Formative Background & Lineage**: Born in Tosu, Saga Prefecture; BA in Economics (UC Berkeley, `1980`); founded **SoftBank (`1981`)**, executing famously concentrated bets across Yahoo!, Alibaba, Sprint, **Arm Holdings**, and the `$100B` Vision Fund.
 - **Observed Trajectory**: Rebounded from `2019–2022` Vision Fund write-downs via the `2023` Arm IPO, pivoting aggressively across `2024–2026` into **OpenAI** equity commitments, Arm compute IP, and the **Stargate** AI infrastructure push.
@@ -142,8 +142,8 @@ All `20` dedicated Cohort 5–7 profiles and the `mark-zuckerberg` Cross-Cohort 
 - **Governance & Control**: Founder, Chairman & CEO of Tokyo-listed holding company SoftBank Group Corp., directing Arm majority ownership, Vision Fund LP capital, and leveraged holding-company debt.
 - **Tension Points & Sympathetic Counter-Reading**: Recurring historical boom-bust leverage cycles (dot-com crash, WeWork) now echoed in ambitious Stargate funding targets. *Sympathetic reading*: Concentrated early conviction produced historic outliers (Alibaba, Arm) that diversification mandates systematically miss; sovereign/corporate co-investors share Stargate execution risk.
 
-### 3.6 Cross-Cohort Hyperscaler Bridge Profile: Mark Zuckerberg (`mark-zuckerberg`)
-> *Canonical node remains Pass `4aq`-locked in Cohort 1–2 (`dossier_path: "content/people/cohort-1-2-scientists-and-ai-founders.md"`, retaining `'hyperscaler_allocator'` in `cohorts`). Zero duplicate node exists in `figures.yaml`.*
+### 3.6 Cross-Cohort Hyperscaler Bridge Profile: Mark Zuckerberg ([`mark-zuckerberg`](./figures/mark-zuckerberg.md))
+> *Canonical node remains Pass `4aq`-locked in Cohort 1–2 (`dossier_path: "content/people/figures/mark-zuckerberg.md"`, retaining `'hyperscaler_allocator'` in `cohorts`). Zero duplicate node exists in `figures.yaml`.*
 
 - **Capital-Allocation & Governance Role (`meta-ai`)**: Zuckerberg sits at the exact apex of Cohort 5's **unilateral capital-allocation power**: controlling **`61.0%` (`2025`) / `60.8%` (`2026`)** voting power via 10-vote Class B shares (`~14%` economic stake), he pivoted Meta from Reality Labs losses into **`$69.691B` FY2025 CapEx** (up `2.6×` from FY2023 `$27.045B`), **`$103.77B` uncommenced leases**, **`$31.815B` FY2025 (`$45.196B` Q3 FY26)** unconsolidated VIE exposure (**Beignet** w/ Blue Owl + **Sopaipilla**), the **`$13.8B` Scale AI** reverse-acquihire, and the **mid-2025 NFDG buyout** pulling both `nat-friedman` and `daniel-gross` into **Meta Superintelligence Labs** and **Meta Compute**. *Sympathetic reading*: Dual-class insulation lets Meta fund multi-year infrastructure and open-weight/research bets without short-term quarterly pullback pressure.
 
@@ -151,15 +151,15 @@ All `20` dedicated Cohort 5–7 profiles and the `mark-zuckerberg` Cross-Cohort 
 
 ## 4. Cohort 6 — Private-Credit & Venture Capital Brokers (`8` Dedicated Profiles)
 
-### 4.1 Doug Ostrover (`doug-ostrover`)
-- **Metadata**: Born **`null`** *(age `63` on `2026-04-17` proxy implies `1962/1963`; stored honestly as `null`)* (`US`) · Cohort: `capital_vc_broker` · Primary org: `blue-owl` · Affiliates: `upenn`, `nyu` · Sources: `src-p603-owl-def14a-latest`, `src-p603-owl-10k-latest`, `src-p603-wiki-blue-owl-capital`.
+### 4.1 Doug Ostrover ([`doug-ostrover`](./figures/doug-ostrover.md))
+- **Metadata**: Born **`null`** *(age `63` on `2026-04-17` proxy implies `1962/1963`; stored honestly as `null`)* (`US`) · Cohort: `capital_vc_broker` · Primary org: `blue-owl` · Affiliates: `upenn`, `nyu`, `blackstone` *(Wave 1 backfill)* · Sources: `src-p603-owl-def14a-latest`, `src-p603-owl-10k-latest`, `src-p603-wiki-blue-owl-capital`.
 - **Formative Background & Lineage**: BA in Economics (UPenn), MBA (NYU Stern); leveraged-finance leadership at DLJ and CSFB; co-founded **GSO Capital Partners** (Blackstone credit arm, left `2015`) and **Owl Rock Capital Partners**, merging into NYSE-listed **Blue Owl Capital (`OWL`, May 2021)**.
 - **Observed Trajectory**: Positioned Blue Owl as a leading permanent-capital financier of AI data centers, including the **May 2025 `$15B` Crusoe Abilene JV** and the **Oct 2025 `~$27.3B` Meta Hyperion (`Beignet`) Richland Parish, Louisiana SPV** (`$31.815B` contingent exposure in `structured_financing_deals`), alongside a `$329.9B` KAM/IPI/OBDC credit channel.
 - **Worldview & Decision Style**: `[permanent-capital-credit, net-lease-infrastructure, private-credit-disintermediation, investment-grade-off-bs-structuring]`. Structured-credit specialist converting investment-grade hyperscaler leases into long-duration yields.
 - **Governance & Control**: Per `OWL 2026 DEF 14A` (`2026-04-17`), Chairman & Co-CEO (age `63`, **`$29.237M` FY2025 total comp**); **Class C and Class D Shares held by Principals collectively control `80%` of total voting power**.
 - **Tension Points & Sympathetic Counter-Reading**: Extreme `80%` Principal voting insulation while shifting multi-decade AI real-asset risk onto permanent-capital BDC/institutional credit vehicles. *Sympathetic reading*: Permanent capital removes bank-run deposit mismatch risk relative to `2007` SIVs, pairing locked-up institutional funding with investment-grade hyperscaler counterparty leases.
 
-### 4.2 Marc Rowan (`marc-rowan`)
+### 4.2 Marc Rowan ([`marc-rowan`](./figures/marc-rowan.md))
 - **Metadata**: Born `1962` (`US`) · Cohort: `capital_vc_broker` · Primary org: `apollo-global` · Affiliates: `upenn` · Sources: `src-p603-apo-def14a-latest`, `src-p603-wiki-marc-rowan`, `src-p603-wiki-apollo-global`.
 - **Formative Background & Lineage**: BS & MBA (Wharton, UPenn — Chair of Wharton Board of Advisors); Drexel Burnham Lambert M&A prior to co-founding **Apollo Global Management (`1990`)** alongside Leon Black and Josh Harris; architected the Athene retirement-services combination.
 - **Observed Trajectory**: CEO since `2021` (Chair & CEO, age `63`), scaling Apollo AUM to **`$1.074T` (`$870B` credit, `2026`)**. Financed landmark AI/semiconductor asset-backed deals including **`$11B` Intel Fab 34 Ireland (`2024`)** and **`$35B` Apollo/Blackstone/Broadcom Big Sky AI XPV (`2026`)** funded via Athene annuity balance sheets.
@@ -167,23 +167,23 @@ All `20` dedicated Cohort 5–7 profiles and the `mark-zuckerberg` Cross-Cohort 
 - **Governance & Control**: Per `APO 2026 DEF 14A` (`2026-04-24`), Chair & CEO owning **`34,198,816` shares (`5.9%`)** under one-share-one-vote public governance.
 - **Tension Points & Sympathetic Counter-Reading**: Regulatory scrutiny over insurer-affiliated private credit and NAIC capital-charge gaps (`94×` wedge documented in `P4.16`) despite Athene's `441%` RBC buffer; GPU-obsolescence vs. 15–30 yr debt horizon. *Sympathetic reading*: Fixed-term retail annuities lack demand-deposit run mechanics, letting insurers safely harvest illiquidity premia on senior collateralized infrastructure debt.
 
-### 4.3 Reid Hoffman (`reid-hoffman`)
-- **Metadata**: Born `1967` (`1967-08-05`, `US`) · Cohort: `capital_vc_broker` · Primary org: `greylock` · Affiliates: `microsoft`, `linkedin`, `inflection-ai`, `manas-ai`, `openai`, `stanford-university`, `university-of-oxford` · Sources: `src-p603-greylock-bio-hoffman`, `src-p603-wiki-reid-hoffman`, `src-p603-wiki-greylock`.
+### 4.3 Reid Hoffman ([`reid-hoffman`](./figures/reid-hoffman.md))
+- **Metadata**: Born `1967` (`1967-08-05`, `US`) · Cohort: `capital_vc_broker` · Primary org: `greylock` · Affiliates: `microsoft`, `linkedin`, `inflection-ai`, `manas-ai`, `openai`, `stanford-university`, `university-of-oxford`, `paypal` *(Wave 1 backfill, SEC CIK `0001633917`)* · Sources: `src-p603-greylock-bio-hoffman`, `src-p603-wiki-reid-hoffman`, `src-p603-wiki-greylock`.
 - **Formative Background & Lineage**: BS in Symbolic Systems (Stanford), MSt in Philosophy (Oxford Wolfson College, Marshall Scholar); PayPal founding executive; co-founded **LinkedIn (`2002`, acquired by Microsoft `$26.2B`, `2016`)**.
 - **Observed Trajectory**: Partner at **Greylock Partners**, early OpenAI donor/board member, **Microsoft Board Director**, co-founder of **Inflection AI (`2022`)** (whose core team exited to Microsoft in March 2024), co-founder of **Manas AI (`2025`, oncology drug discovery)**, and Arc Institute board member.
 - **Worldview & Decision Style**: `[superagency-optimism, blitzscaling-networks, ecosystem-interlocking-boards, democratic-ai-diffusion]`. Network-theoretic investor mobilizing interlocking board seats to accelerate AI adoption.
 - **Governance & Control**: Non-controlling Greylock partner and Microsoft director spanning hyperscaler, frontier-lab, and biotech-AI governance layers.
 - **Tension Points & Sympathetic Counter-Reading**: Potential conflict-of-interest perception across Microsoft–OpenAI–Inflection interlocks; optimistic *Superagency* framing vs. displacement risks. *Sympathetic reading*: Cross-ecosystem board fluency reduces coordination friction between labs, hyperscalers, and civic institutions while funding open scientific initiatives (Arc Institute, Manas AI).
 
-### 4.4 Peter Thiel (`peter-thiel`)
-- **Metadata**: Born `1967` (`1967-10-11`, `DE`, `US`, `NZ`) · Cohort: `capital_vc_broker` · Primary org: `founders-fund` · Affiliates: `palantir`, `paypal`, `stanford-university` · Sources: `src-p603-pltr-def14a-latest`, `src-p603-foundersfund-bio-thiel`, `src-p603-wiki-peter-thiel`.
+### 4.4 Peter Thiel ([`peter-thiel`](./figures/peter-thiel.md))
+- **Metadata**: Born `1967` (`1967-10-11`, `DE`, `US`, `NZ`) · Cohort: `capital_vc_broker` · Primary org: `founders-fund` · Affiliates: `palantir`, `paypal` *(Wave 1 SEC CIK `0001633917`)*, `stanford-university` · Sources: `src-p603-pltr-def14a-latest`, `src-p603-foundersfund-bio-thiel`, `src-p603-wiki-peter-thiel`.
 - **Formative Background & Lineage**: Born in Frankfurt; BA Philosophy & JD Law (Stanford); federal clerkship & derivatives trading; co-founded **PayPal (`1998`)**, **Palantir Technologies (`2003`)**, Facebook's first outside investor (`2004`), and **Founders Fund (`2005`)**.
 - **Observed Trajectory**: Built a concentrated frontier/defense-tech investment network (`Palantir`, `Anduril`, `SpaceX`, early `OpenAI`, `Thiel Capital`), exerting durable influence across Silicon Valley and U.S. defense-AI procurement.
 - **Worldview & Decision Style**: `[zero-to-one-monopoly, technological-stagnation-critique, defense-tech-nationalism, contrarian-founder-autonomy]`. Long-horizon contrarian allocator targeting non-consensus, winner-take-most infrastructure franchises.
 - **Governance & Control**: Per `PLTR 2026 DEF 14A` (`2026-04-24`), Co-Founder & Chairman (age `58`) holding `68.9M` Cl. A (`3.0%`), `29.1M` Cl. B (`29.1%`), and `335k` Cl. F (`33.3%` of class) inside a 3-founder **Voting Trust (`1,005,000` Class F shares) controlling `49.999999%` of total voting power**.
 - **Tension Points & Sympathetic Counter-Reading**: Perpetual Voting Trust insulation at Palantir alongside heavy sovereign-defense contract reliance vs. libertarian founder-autonomy rhetoric. *Sympathetic reading*: Dual-class/trust structures shield defense-software R&D from short-term activist divestment pressures and align national-security software suppliers with multi-year government missions.
 
-### 4.5 Marc Andreessen (`marc-andreessen`)
+### 4.5 Marc Andreessen ([`marc-andreessen`](./figures/marc-andreessen.md))
 - **Metadata**: Born `1971` (`1971-07-09`, `US`) · Cohort: `capital_vc_broker` · Primary org: `andreessen-horowitz` · Affiliates: `uiuc`, `meta-ai` · Sources: `src-p603-a16z-bio-andreessen`, `src-p603-a16z-techno-optimist`, `src-p603-wiki-marc-andreessen`.
 - **Formative Background & Lineage**: BS in Computer Science (UIUC — co-authored NCSA **Mosaic**); co-founded **Netscape (`1994`)**, Opsware/Loudcloud, and **Andreessen Horowitz (`a16z`, `2009`)** with Ben Horowitz.
 - **Observed Trajectory**: Scaled a16z into a multi-stage venture, media, and policy platform backing open-weight AI, American Dynamism defense tech, and frontier labs; published *The Techno-Optimist Manifesto* (`Oct 2023`) championing open proliferation and opposing precautionary slowdown rules.
@@ -191,7 +191,7 @@ All `20` dedicated Cohort 5–7 profiles and the `mark-zuckerberg` Cross-Cohort 
 - **Governance & Control**: Co-founder & GP at privately held a16z plus corporate board seats (e.g., Meta Platforms); no personal super-voting stake in hyperscalers.
 - **Tension Points & Sympathetic Counter-Reading**: Policy opposition to frontier licensing aligns directly with portfolio stakes in open-weight/startup AI challengers (and hyperscaler board interplay). *Sympathetic reading*: Preventing incumbent-captured licensing regimes preserves startup entry, open scientific verification, and decentralized competition against closed oligopolies.
 
-### 4.6 Vinod Khosla (`vinod-khosla`)
+### 4.6 Vinod Khosla ([`vinod-khosla`](./figures/vinod-khosla.md))
 - **Metadata**: Born `1955` (`1955-01-28`, `IN`, `US`) · Cohort: `capital_vc_broker` · Primary org: `khosla-ventures` · Affiliates: `sun-microsystems`, `openai`, `iit-delhi`, `cmu`, `stanford-university` · Sources: `src-p603-khosla-bio-vinod`, `src-p603-wiki-vinod-khosla`.
 - **Formative Background & Lineage**: BTech Electrical Engineering (IIT Delhi), MS Biomedical Engineering (CMU), MBA (Stanford GSB); co-founded Daisy Systems and **Sun Microsystems (`1982`)**; GP at Kleiner Perkins (`1986–2004`); founded **Khosla Ventures (`2004`)**.
 - **Observed Trajectory**: Led the first institutional VC check into OpenAI's capped-profit arm (`2019`), advocating rapid frontier velocity against geopolitical competition and forecasting broad task automation paired with abundance.
@@ -199,7 +199,7 @@ All `20` dedicated Cohort 5–7 profiles and the `mark-zuckerberg` Cross-Cohort 
 - **Governance & Control**: Founder & principal of privately held Khosla Ventures; exercises early-stage LP and reputational influence without public-equity super-voting control.
 - **Tension Points & Sympathetic Counter-Reading**: Sharp divergence from open-weight accelerationists (`Andreessen`/`LeCun`) over closed-frontier national security risks; bold `80%`-automation claims test fiscal/aggregate-demand absorption (`P4.23`). *Sympathetic reading*: Deflationary AI abundance in medicine, tutoring, and engineering could dramatically lower real service costs if fiscal transition mechanisms keep pace.
 
-### 4.7 Nat Friedman (`nat-friedman`)
+### 4.7 Nat Friedman ([`nat-friedman`](./figures/nat-friedman.md))
 - **Metadata**: Born `1977` (`1977-08-06`, `US`) · Cohorts: `capital_vc_broker`, `frontier_ai_leader` · Primary org: **`meta-ai`** · Affiliates: `github`, `microsoft`, `mit` · Sources: `src-p603-github-friedman-exit`, `src-p603-wiki-nat-friedman`, `src-p603-wiki-meta-superintelligence`.
 - **Formative Background & Lineage**: BS CS & Math (MIT); co-founded Ximian and Xamarin (acquired by Microsoft, `2016`), chaired GNOME Foundation, and served as **CEO of GitHub (`2018–2021`)**, overseeing early GitHub Copilot commercialization.
 - **Observed Trajectory**: Co-founded **NFDG** partnership with Daniel Gross (backing early AI leaders incl. SSI and Perplexity) and open-science prizes (Vesuvius Challenge); **joined Meta Superintelligence Labs (`meta-ai`) as Head of Product in mid-2025** following Meta's partial NFDG buyout.
@@ -207,8 +207,8 @@ All `20` dedicated Cohort 5–7 profiles and the `mark-zuckerberg` Cross-Cohort 
 - **Governance & Control**: Head of Product inside **Meta Superintelligence Labs** under Mark Zuckerberg's `60.8%–61.0%` voting lock; split cleanly from `daniel-gross` so `P6.04` captures distinct GitHub/NFDG/Meta product edges.
 - **Tension Points & Sympathetic Counter-Reading**: Independent VC/open-science backer absorbed directly inside hyperscaler product organization via mid-2025 fund-and-talent deal. *Sympathetic reading*: Joining hyperscale compute and distribution lets proven developer-product builders ship frontier tools to billions faster than standalone startups.
 
-### 4.8 Daniel Gross (`daniel-gross`)
-- **Metadata**: Born `1991` (`IL`, `US`) · Cohorts: `capital_vc_broker`, `frontier_ai_leader` · Primary org: **`meta-ai`** · Affiliates: `safe-superintelligence`, `y-combinator` · Sources: `src-p603-wiki-daniel-gross`, `src-p603-wiki-meta-superintelligence`.
+### 4.8 Daniel Gross ([`daniel-gross`](./figures/daniel-gross.md))
+- **Metadata**: Born `1991` (`IL`, `US`) · Cohorts: `capital_vc_broker`, `frontier_ai_leader` · Primary org: **`meta-ai`** · Affiliates: `safe-superintelligence`, `y-combinator`, `apple` *(Wave 1 backfill)* · Sources: `src-p603-wiki-daniel-gross`, `src-p603-wiki-meta-superintelligence`.
 - **Formative Background & Lineage**: Born in Jerusalem; co-founded Cue (acquired by Apple, `2013`), led Apple AI/search initiatives, served as **Y Combinator Partner**, and angel-invested in CoreWeave, Perplexity, Character.AI, Figma, GitHub, and AI Grant.
 - **Observed Trajectory**: Co-founded **Safe Superintelligence Inc. (`SSI`, June 2024)** as CEO alongside Ilya Sutskever and Daniel Levy, and co-led NFDG with Nat Friedman; **exited SSI in June 2025 to lead Meta Compute** after Meta failed to acquire SSI outright.
 - **Worldview & Decision Style**: `[compute-first-bottleneck, talent-density-acceleration, early-stage-ai-grantmaking, infrastructure-pragmatism]`. Agile operator-investor migrating rapidly toward the binding compute layer.
@@ -219,15 +219,15 @@ All `20` dedicated Cohort 5–7 profiles and the `mark-zuckerberg` Cross-Cohort 
 
 ## 5. Cohort 7 — Institutional Safety, Export-Control & Antitrust Policy Architects (`7` Dedicated Profiles)
 
-### 5.1 Ian Hogarth (`ian-hogarth`) — *Safety Pillar (UK)*
-- **Metadata**: Born **`null`** *(unverified in checked records)* (`GB`) · Cohorts: `policy_safety_architect`, `capital_vc_broker` · Primary org: `uk-aisi` · Affiliates: `university-of-cambridge` · Sources: `src-p603-aisi-about`, `src-p603-wiki-ian-hogarth`.
+### 5.1 Ian Hogarth ([`ian-hogarth`](./figures/ian-hogarth.md)) — *Safety Pillar (UK)*
+- **Metadata**: Born **`null`** *(unverified in checked records)* (`GB`) · Cohorts: `policy_safety_architect`, `capital_vc_broker` · Primary org: `uk-aisi` · Affiliates: `university-of-cambridge`, `tsinghua-university` *(Wave 1 backfill)* · Sources: `src-p603-aisi-about`, `src-p603-wiki-ian-hogarth`.
 - **Formative Background & Lineage**: Cambridge Information Engineering / ML; co-founded Songkick (`2007`), co-authors annual *State of AI Report*, and co-founded deep-tech VC Plural Platform (`2021`).
 - **Observed Trajectory**: Appointed Chair of the UK Foundation Model Taskforce (`2023`, later AI Safety Institute) ahead of Bletchley Park; led its **February 2025 recasting as the UK AI Security Institute (`AISI`)** focused on bio, cyber, and criminal-misuse national-security risk evaluations.
 - **Worldview & Decision Style**: `[state-backed-evaluations, national-security-refocus, pragmatic-frontier-monitoring, european-deep-tech-capacity]`. Operator-turned-institution builder emphasizing technical empirical testing over abstract mandates.
 - **Governance & Control**: Non-statutory Chair inside UK DSIT operating under public outside-interest transparency declarations; no binding model-licensing veto.
 - **Tension Points & Sympathetic Counter-Reading**: Dual VC/evaluator roles managed via disclosure rules, plus criticism that the `2025` security pivot dropped broader bias/societal harms. *Sympathetic reading*: Focusing limited public-sector technical staff on severe biological, cyber, and misuse threats maximizes marginal risk reduction where state intelligence agencies have comparative mandate.
 
-### 5.2 Beth Barnes (`beth-barnes`) — *Safety Pillar (US Nonprofit)*
+### 5.2 Beth Barnes ([`beth-barnes`](./figures/beth-barnes.md)) — *Safety Pillar (US Nonprofit)*
 - **Metadata**: Born **`null`** *(unverified in checked records)* (`GB`, `US`) · Cohort: `policy_safety_architect` · Primary org: `metr` · Affiliates: `openai` · Sources: `src-p603-metr-about`, `src-p603-wiki-metr`.
 - **Formative Background & Lineage**: Former **OpenAI** alignment researcher who departed (`2022`) to establish **ARC Evals** under Paul Christiano before spinning out **METR (`Dec 2023`)** as a Berkeley 501(c)(3) nonprofit.
 - **Observed Trajectory**: Built empirical autonomous-task horizon benchmarks (`50%/80%` time-horizon curves tracked in Rings 1A & 4), conducted third-party pre-deployment evals for OpenAI (`GPT-4o`, `o3`, `o4-mini`, `GPT-4.5`) and Anthropic Claude, and performed independent `2026` post-incident evaluations.
@@ -235,7 +235,7 @@ All `20` dedicated Cohort 5–7 profiles and the `mark-zuckerberg` Cross-Cohort 
 - **Governance & Control**: Founder & CEO of nonprofit METR; relies on voluntary lab pre-deployment access and philanthropic funding rather than statutory subpoena authority.
 - **Tension Points & Sympathetic Counter-Reading**: Structural dependence on voluntary commercial lab access and philanthropy; fast-saturating suites require constant recalibration. *Sympathetic reading*: Credible independent empirical measurements create the essential public evidence base without waiting years for partisan statutory agencies to recruit ML evaluators.
 
-### 5.3 Gina Raimondo (`gina-raimondo`) — *Export Controls & Federal AI Policy (2021–2025)*
+### 5.3 Gina Raimondo ([`gina-raimondo`](./figures/gina-raimondo.md)) — *Export Controls & Federal AI Policy (2021–2025)*
 - **Metadata**: Born `1971` (`1971-05-17`, `US`) · Cohort: `policy_safety_architect` · Primary org: `us-commerce` *(former-official anchor)* · Affiliates: `raise-us`, `harvard-university`, `university-of-oxford`, `yale-university` · Sources: `src-p603-commerce-raimondo`, `src-p603-cfr-raimondo`, `src-p603-raiseus-about`, `src-p603-wiki-gina-raimondo`, `src-p603-fedreg-eo14110`.
 - **Formative Background & Lineage**: BA (Harvard), MA/DPhil (Oxford, Rhodes Scholar), JD (Yale Law); co-founded Point Judith Capital (`2000`); RI General Treasurer (`2011–2015`) & Governor (`2015–2021`); **40th U.S. Secretary of Commerce (`2021–Jan 2025`)**.
 - **Observed Trajectory**: Oversaw CHIPS Act domestic-fab funding, BIS semiconductor export rules (`Oct 2022`, `Oct 2023`, `Dec 2024`), and the U.S. AI Safety Institute launch under `EO 14110`. Post-term (`2025–2026`): **Co-Chair & CEO of RAISE US** and **Distinguished Fellow at CFR**.
@@ -243,7 +243,7 @@ All `20` dedicated Cohort 5–7 profiles and the `mark-zuckerberg` Cross-Cohort 
 - **Governance & Control**: Anchored to defining policy office `us-commerce` (`term ended Jan 2025`); zero current statutory power.
 - **Tension Points & Sympathetic Counter-Reading**: Export bans spurred domestic Chinese Ascend/SMIC substitution while weighing on U.S. chipmaker revenues; domestic fab cost overruns vs. Taiwan density. *Sympathetic reading*: Reshoring and export gating were intended to buy strategic multi-year lead time and reduce single-island TSMC concentration exposure (`90%`, `60`-mo halt).
 
-### 5.4 Jake Sullivan (`jake-sullivan`) — *Export Controls & Federal AI Policy (2021–2025)*
+### 5.4 Jake Sullivan ([`jake-sullivan`](./figures/jake-sullivan.md)) — *Export Controls & Federal AI Policy (2021–2025)*
 - **Metadata**: Born `1976` (`1976-11-28`, `US`) · Cohort: `policy_safety_architect` · Primary org: `us-white-house` *(former-official anchor)* · Affiliates: `harvard-university`, `yale-university`, `university-of-oxford` · Sources: `src-p603-bidenwh-sullivan`, `src-p603-hks-belfer-sullivan`, `src-p603-wiki-jake-sullivan`, `src-p603-fedreg-eo14110`.
 - **Formative Background & Lineage**: BA & JD (Yale), MPhil (Oxford, Rhodes Scholar); Deputy Chief of Staff (State Dept.), Director of Policy Planning, and **28th U.S. National Security Advisor (`Jan 2021–Jan 2025`)**.
 - **Observed Trajectory**: Coined the *"small yard, high fence"* doctrine (`2022`) and `April 2023` Brookings economic-security framework uniting BIS export controls, CHIPS, and **`EO 14110` (`88 FR 75191`)**. Post-term: **Kissinger Professor of the Practice** at Harvard Kennedy School / Belfer Center.
@@ -251,15 +251,15 @@ All `20` dedicated Cohort 5–7 profiles and the `mark-zuckerberg` Cross-Cohort 
 - **Governance & Control**: Anchored to `us-white-house` (`term ended Jan 2025`); current role is academic/advisory.
 - **Tension Points & Sympathetic Counter-Reading**: *"Yard creep"* into HBM/DUV/FDPR strained allied capitals (NL/JP/KR), and `EO 14110` was rescinded within `15 months` by `EO 14179`. *Sympathetic reading*: Rapid capability progress compelled executive-branch action given congressional gridlock, and core bipartisan BIS controls persisted into `2026`.
 
-### 5.5 David Sacks (`david-sacks`) — *Federal AI Policy & Capital Bridge (2025–2026)*
-- **Metadata**: Born `1972` (`1972-05-25`, `ZA`, `US`) · Cohorts: `policy_safety_architect`, `capital_vc_broker` · Primary org: `us-white-house` · Affiliates: `craft-ventures`, `paypal`, `stanford-university`, `university-of-chicago` · Sources: `src-p603-craft-bio-sacks`, `src-p603-fedreg-eo14179`, `src-p603-wiki-david-sacks`.
+### 5.5 David Sacks ([`david-sacks`](./figures/david-sacks.md)) — *Federal AI Policy & Capital Bridge (2025–2026)*
+- **Metadata**: Born `1972` (`1972-05-25`, `ZA`, `US`) · Cohorts: `policy_safety_architect`, `capital_vc_broker` · Primary org: `us-white-house` · Affiliates: `craft-ventures`, `paypal` *(Wave 1 SEC CIK `0001633917`)*, `stanford-university`, `university-of-chicago` · Sources: `src-p603-craft-bio-sacks`, `src-p603-fedreg-eo14179`, `src-p603-wiki-david-sacks`.
 - **Formative Background & Lineage**: BA Economics (Stanford), JD (UChicago Law); PayPal COO, Yammer founder (`$1.2B` Microsoft sale, `2012`), interim Zenefits CEO (`2016`), co-founder **Craft Ventures (`2017`)**, *All-In Podcast* co-host.
 - **Observed Trajectory**: Served as White House **Special Advisor for AI and Crypto (`Jan 20, 2025 – Mar 26, 2026`**, succeeded by Jay Clayton under federal service term limits) and **incumbent Co-Chair of PCAST (`since Jan 23, 2025`)**, championing **`EO 14179` (`90 FR 8741`)** replacing `EO 14110` and advocating federal preemption of fragmented state rules.
 - **Worldview & Decision Style**: `[deregulatory-acceleration, anti-regulatory-capture, vc-insider-policymaking, federal-ai-preemption]`. Blunt operator-investor framing precautionary licensing as incumbent moat-building.
 - **Governance & Control**: Multi-cohort advisory bridge (PCAST Co-Chair + Craft Ventures GP); no independent statutory rulemaking authority post-March 2026.
 - **Tension Points & Sympathetic Counter-Reading**: Simultaneous VC stakes (`Craft Ventures`) and White House advisory influence; rescinding `EO 14110` safety reporting vs. continued bipartisan BIS export controls (`91 FR 74970`). *Sympathetic reading*: Replacing heavy ex-ante reporting rules with competitiveness-focused federal coordination reduces regulatory fragmentation for smaller open-weight and startup entrants.
 
-### 5.6 Lina Khan (`lina-khan`) — *Antitrust Pillar (US, 2021–2025)*
+### 5.6 Lina Khan ([`lina-khan`](./figures/lina-khan.md)) — *Antitrust Pillar (US, 2021–2025)*
 - **Metadata**: Born `1989` (`1989-03-03`, `GB`, `US`) · Cohort: `policy_safety_architect` · Primary org: `ftc` *(former-official anchor)* · Affiliates: `columbia-university`, `yale-university` · Sources: `src-p603-columbia-khan-profile`, `src-p603-fedreg-ftc-hsr-2024`, `src-p603-wiki-lina-khan`, `src-p603-wiki-federal-trade-commission`.
 - **Formative Background & Lineage**: BA (Williams College), JD (`2017`, Yale Law — authored *"Amazon's Antitrust Paradox"*); House Judiciary Antitrust Subcommittee counsel; **Chair of the U.S. Federal Trade Commission (`June 2021–Jan 2025`)**.
 - **Observed Trajectory**: Launched FTC §6(b) cloud/AI inquiry (`MSFT–OpenAI`, `AMZN`/`GOOGL`–`Anthropic`, `Jan 2024`), finalized the **HSR premerger notification overhaul (`89 FR 89216`, `Nov 2024`)**, and flagged reverse-acquihire merger evasion before returning to **Columbia Law School** as Associate Professor.
@@ -267,7 +267,7 @@ All `20` dedicated Cohort 5–7 profiles and the `mark-zuckerberg` Cross-Cohort 
 - **Governance & Control**: Anchored to `ftc` (`term ended Jan 2025`); current influence is academic and doctrinal.
 - **Tension Points & Sympathetic Counter-Reading**: Critics contend aggressive enforcement chilled startup M&A liquidity while multi-year review lags trailed quarterly talent deals (`$43.15B` in `8` reverse acquihires). *Sympathetic reading*: Expanding HSR transparency and challenging de facto acquisitions established durable procedural precedent carried forward into the `Dec 17, 2026` bipartisan FTC–DOJ reverse-acquihire policy.
 
-### 5.7 Margrethe Vestager (`margrethe-vestager`) — *Antitrust Pillar (EU, 2014–2024)*
+### 5.7 Margrethe Vestager ([`margrethe-vestager`](./figures/margrethe-vestager.md)) — *Antitrust Pillar (EU, 2014–2024)*
 - **Metadata**: Born `1968` (`1968-04-13`, `DK`) · Cohort: `policy_safety_architect` · Primary org: `european-commission` *(former-official anchor)* · Affiliates: `dtu`, `university-of-copenhagen`, `university-of-oxford` · Sources: `src-p603-ec-bio-vestager`, `src-p603-wiki-margrethe-vestager`.
 - **Formative Background & Lineage**: MSc Economics (University of Copenhagen, `1993`); Danish Minister of Education, Minister for Economic Affairs, and Deputy PM; **EU Commissioner for Competition (`2014–2024`)** and **EVP for A Europe Fit for the Digital Age (`2019–Nov 2024`)**.
 - **Observed Trajectory**: Stewarded landmark antitrust fines, the **DMA/DSA**, and **EU AI Act** passage. Post-term (`Jan 2025`): **Chair of Board of Governors, Technical University of Denmark (`DTU`)** and Blavatnik World Leader Fellow (Oxford).
@@ -303,8 +303,9 @@ A rigorous alternative explanation (**formally tested in `P6.06`**) holds that i
 
 ---
 
-## 8. Handoff Notes (`P6.04`–`P6.06`)
+## 8. Completed Cross-Monograph Links & Post-Wave-2 Status
 
-- **`59 / 59` Canonical Nodes Complete**: All `7` Ring 3B cohorts are now populated with `0` `other-industry` placeholders (`23` Cohort 1–2 + `16` Cohort 3–4 + `20` Cohort 5–7 = **`59`**), ready for **`P6.04`** (`data/people/relationships.jsonl`: `0 → N` mentor, co-founder, board-schism, capital, supply-chain, and policy-coalition edges — incl. distinct `nat-friedman` vs. `daniel-gross` SSI/NFDG/Meta edges and `mark-zuckerberg`/`elon-musk` bridges!).
-- **Stance-Shift Ledger (`P6.05`)**: Ready to trace revealed-vs-stated shifts across `EO 14110 → EO 14179`, `SSI → Meta Compute`, open-vs-closed VC advocacy (`Andreessen` vs. `Khosla`), and hyperscaler single-partner vs. multi-model hedging.
-- **Agency vs. Structure Synthesis (`P6.06`)**: Tests all three Cohort paradoxes — **Finding `#77`** (`P6.01`), **Finding `#78`** (`P6.02`), and **Finding `#79`** (`P6.03`) — jointly against market-discipline, physical-SPOF, and institutional-persistence determinism.
+All `59 / 59` canonical Ring 3B nodes, downstream steps (`P6.04`–`P6.06`), and Wave 1–2 enrichments are now complete:
+- **[Ring 3B Master Index (`./README.md`)](./README.md)**: Complete directory of all `59/59` individual dossiers (`./figures/<id>.md`), `14` Wave-1 Ring 3B milestones, `2` Apache-2.0 open-cards, and `21` OpenAlex-cited Phase 6 papers.
+- **[`P6.01` Cohorts 1–2](./cohort-1-2-scientists-and-ai-founders.md)** · **[`P6.02` Cohorts 3–4](./cohort-3-4-robotics-and-hardware-stewards.md)** · **[`P6.04` Network Graph (`117` edges)](./mentor-lineages-and-lab-schisms.md)** · **[`P6.05` Stance-Shift Ledger (`81` shifts, `59/59` figures)](./worldview-evolution-and-revealed-preferences.md)** · **[`P6.06` Agency vs. Structure Synthesis (`H1–H4`)](./agency-vs-structure-synthesis.md)**.
+- **Wave 2 Storage Note**: The historical `metadata_only` snapshot audit in §7 above records the `P6.03` ingest state; in Wave 2, `phase6-cards` upgraded all `56` `src-p603-*` rows to `structured_digest_only` with local digests under `content/sources/digests/` (`2,286 / 2,286 = 100.0%` global local `.md`; `src-p603-commerce-raimondo` retains honest WAF-403 `content_sha256: null`).

@@ -20,7 +20,7 @@
 
 ## Linked Canonical Observations
 
-- **Total Linked Rows**: `2` (key_figures: `1`, synthesis_findings: `1`)
+- **Total Linked Rows**: `3` (key_figures: `1`, synthesis_findings: `1`, cross_ring_mechanisms: `1`)
 
 ### Key Figures (`key_figures`)
 
@@ -29,4 +29,8 @@
 ### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-cohort57-capital-leverage-vs-regulatory-lag-asymmetry-2026` (`P6.03`, `E2_DISCLOSED_QUALITATIVE`): Super-Voting & Permanent-Capital AI Allocators Deploy Multi-Hundred-Billion Commitments Quarterly While Antitrust, Safety & Export Governance Lag by Years
+
+### Cross-Ring Feedback Mechanisms (`cross_ring_mechanisms`)
+
+- `mech-founder-concentration-governance-drift` (`empirically_observed`): Concentrated Founder Control and Boardroom Schisms Driving Capital and Safety Governance Drift
 

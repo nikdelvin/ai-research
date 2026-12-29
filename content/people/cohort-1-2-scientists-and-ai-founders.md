@@ -4,8 +4,8 @@
 
 - **Step / Release**: `P6.01` (`2026-12-29`, Ring 3B — *Paper VII: Figures Behind*)
 - **Canonical Records**: `23` Cohort 1–2 `key_figures` (`11` Cohort 1 + `12` Cohort 2; `34` total rows in `data/people/figures.yaml` with `11` Cohort 3–5 seed rows preserved untouched for `P6.02`–`P6.03`)
-- **Primary Provenance**: `61` new non-colliding `src-p601-*` `metadata_only` `PrimarySource` entries (`57/61` HTTP-`200` byte-verified SHA-256 cached under `.cache/raw/people-cohort12/2026-12-29/`; `4/61` honest `content_sha256: null` on ACM HTTP-`403` WAF pages; `0` synthetic SHAs; `dup_urls = 4` legacy exact); `elon-musk` additionally retains `src-tesla-optimus-20k-week-2026`
-- **Graph Boundaries**: `data/people/relationships.jsonl` (`0` rows) and `data/people/stance-shifts.jsonl` (`0` rows) remain intentionally empty until `P6.04` and `P6.05` synthesize complete 7-cohort graphs.
+- **Primary Provenance**: `61` `src-p601-*` `PrimarySource` entries (upgraded in Wave 2 from `metadata_only` to `structured_digest_only`; **`2,286 / 2,286 = 100.0%`** global local `.md` coverage; `57/61` HTTP-`200` byte-verified SHA-256 cached under `.cache/raw/people-cohort12/2026-12-29/`; `4/61` honest `content_sha256: null` on ACM HTTP-`403` WAF pages; `0` synthetic SHAs; `dup_urls = 4` legacy exact; Wave 2 OpenAlex `CC0` citation highlights: `ImageNet 50,340`, `PPO 44,949`, `Schmidhuber 23,694`, `seq2seq 21,345`, `DeepSeek-V2 2,352`, `Universal Intel 1,572`, `MQA 1,212`); `elon-musk` additionally retains `src-tesla-optimus-20k-week-2026`.
+- **Graph & Individual Dossier Links**: All `23` Cohort 1–2 canonical figures link 1:1 to `./figures/<id>.md` (see [Ring 3B Master Index](./README.md)). Completed downstream monographs: [`P6.04` Network Graph (`117` edges)](./mentor-lineages-and-lab-schisms.md) · [`P6.05` Stance-Shift Ledger (`81` shifts, `59/59` figures)](./worldview-evolution-and-revealed-preferences.md) · [`P6.06` Agency vs. Structure Synthesis](./agency-vs-structure-synthesis.md).
 - **Synthesis Ledger**: Anchored to *Paper X* Finding **`#77`** (`find-cohort12-lineage-concentration-and-governance-divergence-2026`).
 
 ---
@@ -73,7 +73,7 @@ Additional birth-year corrections verified from live records: `greg-brockman` (`
 
 ## 3. Cohort 1 — Foundational Scientists & Paradigm Architects (`11` Profiles)
 
-### 3.1 Geoffrey Hinton (`geoffrey-hinton`)
+### 3.1 Geoffrey Hinton ([`geoffrey-hinton`](./figures/geoffrey-hinton.md))
 - **Metadata**: Born `1947` (`GB`, `CA`) · Cohorts: `foundational_scientist`, `policy_safety_architect` · Primary org: `university-of-toronto` · Affiliates: `alphabet`, `university-of-cambridge`, `university-of-edinburgh`, `cmu` · Sources: `src-p601-nobel-physics-2024-hinton`, `src-p601-utoronto-hinton-home`, `src-p601-turing-2018-hinton`, `src-p601-wiki-geoffrey-hinton`.
 - **Formative Background & Lineage**: BA in Experimental Psychology (University of Cambridge); PhD in AI (University of Edinburgh, supervised by Christopher Longuet-Higgins); pivotal collaboration with David Rumelhart and Ronald Williams.
 - **Observed Trajectory**: Co-authored the 1986 backpropagation paper that revived multi-layer neural training during the AI winter; co-designed AlexNet (2012) with students Alex Krizhevsky and Ilya Sutskever; joined Google (2013–2023) before resigning in 2023 to speak independently on AI risk; received the 2018 ACM Turing Award and the **2024 Nobel Prize in Physics**.
@@ -81,15 +81,15 @@ Additional birth-year corrections verified from live records: `greg-brockman` (`
 - **Governance & Control**: Zero corporate board seats or voting stock; exercises exceptional normative legitimacy across national parliaments, safety summits, and academic consensus.
 - **Tension Points & Sympathetic Counter-Reading**: Resigned from Google to warn of existential risk and publicly clashed with fellow Turing laureate Yann LeCun over AGI timelines. *Sympathetic reading*: Hinton explicitly frames his 2023 departure not as hostility to his former employer, but as civic responsibility once digital intelligence exhibited rapid cross-domain generalization and copyable weights that differ qualitatively from biological brains.
 
-### 3.2 Yoshua Bengio (`yoshua-bengio`)
-- **Metadata**: Born `1964` (`CA`, `FR`) · Cohorts: `foundational_scientist`, `policy_safety_architect` · Primary org: `mila-montreal` · Affiliates: `university-of-toronto` · Sources: `src-p601-mila-bengio-profile`, `src-p601-international-ai-safety-2025`, `src-p601-turing-2018-bengio`, `src-p601-wiki-yoshua-bengio`.
+### 3.2 Yoshua Bengio ([`yoshua-bengio`](./figures/yoshua-bengio.md))
+- **Metadata**: Born `1964` (`CA`, `FR`) · Cohorts: `foundational_scientist`, `policy_safety_architect` · Primary org: `mila-montreal` · Affiliates: `university-of-toronto`, `mit` *(Wave 1 backfill)* · Sources: `src-p601-mila-bengio-profile`, `src-p601-international-ai-safety-2025`, `src-p601-turing-2018-bengio`, `src-p601-wiki-yoshua-bengio`.
 - **Formative Background & Lineage**: PhD in Computer Science (McGill University); MIT and AT&T Bell Labs postdoctoral training alongside Yann LeCun.
 - **Observed Trajectory**: Built Mila in Montreal into a major open-academic counterweight to Silicon Valley industrial labs; co-pioneered neural probabilistic language models and neural machine-translation attention; 2018 ACM Turing laureate; became chair of the **2025 International AI Safety Report** (UK DSIT) and surpassed **1,000,000 Google Scholar citations** in November 2025.
 - **Worldview & Decision Style**: `[open-academia, precautionary-safety, international-governance, scientist-ai]`. Consensus-oriented institutional steward who explicitly updates published policy positions when empirical evaluations alter expected risk profiles.
 - **Governance & Control**: Academic institute director and multilateral expert panel chair; deliberately eschewed founder equity inside commercial frontier labs.
 - **Tension Points & Sympathetic Counter-Reading**: Shifted from championing unconditional open publishing to backing compute governance and non-agentic "Scientist AI" safeguards, drawing pushback from Meta/open-weight advocates. *Sympathetic reading*: Bengio argues that openness remains vital for democratic science, yet dual-use proliferation risks from autonomous agentic systems justify distinguishing open scientific knowledge from unmitigated frontier capabilities.
 
-### 3.3 Yann LeCun (`yann-lecun`)
+### 3.3 Yann LeCun ([`yann-lecun`](./figures/yann-lecun.md))
 - **Metadata**: Born `1960` (`FR`, `US`) · Cohorts: `foundational_scientist`, `frontier_ai_leader` · Primary org: **`ami-labs`** · Affiliates: `nyu`, `meta-ai`, `university-of-toronto` · Sources: `src-p601-nyu-lecun-faculty`, `src-p601-wiki-yann-lecun`, `src-p601-wiki-ami-labs`, `src-p601-turing-2018-lecun`.
 - **Formative Background & Lineage**: Engineer Diploma (ESIEE Paris); PhD in Computer Science (Sorbonne / UPMC); postdoctoral fellowship under Geoffrey Hinton at the University of Toronto; foundational LeNet CNN work at AT&T Bell Labs (1988–1996).
 - **Observed Trajectory**: Founded Meta FAIR (2013) as an open-research industrial lab and won the 2018 ACM Turing Award. Maintained steadfast skepticism toward pure autoregressive LLM scaling, championing Joint Embedding Predictive Architectures (**JEPA**) and physical world models. **Departed Meta Platforms in November 2025** and co-founded Paris-based **Advanced Machine Intelligence Labs (AMI Labs)** in December 2025 with Pascale Fung (`$1.03B` seed round from Bezos Expeditions, NVIDIA, and Samsung), while retaining his Jacob T. Schwartz Professorship at NYU Courant.
@@ -97,7 +97,7 @@ Additional birth-year corrections verified from live records: `greg-brockman` (`
 - **Governance & Control**: Co-founder directing research strategy at AMI Labs plus academic tenure at NYU; previously exercised scientific influence inside Meta FAIR without corporate voting stock.
 - **Tension Points & Sympathetic Counter-Reading**: Publicly critiques existential-risk warnings as potential regulatory capture benefiting closed incumbents; exited Meta amid strategic tension between long-horizon world models and commercial Llama scaling. *Sympathetic reading*: LeCun's consistent thesis holds that open research lowers concentration risk and accelerates safety debugging, and launching AMI Labs puts private capital behind his scientific claim that current LLMs lack world-model grounding.
 
-### 3.4 Jürgen Schmidhuber (`juergen-schmidhuber`)
+### 3.4 Jürgen Schmidhuber ([`juergen-schmidhuber`](./figures/juergen-schmidhuber.md))
 - **Metadata**: Born `1963` (`DE`) · Cohort: `foundational_scientist` · Primary org: `kaust` · Affiliates: `idsia`, `tu-munich` · Sources: `src-p601-kaust-schmidhuber`, `src-p601-idsia-schmidhuber-bio`, `src-p601-arxiv-1404-7828-schmidhuber`, `src-p601-wiki-juergen-schmidhuber`.
 - **Formative Background & Lineage**: Diploma and PhD in Computer Science (TU Munich, supervised by Wilfried Brauer); mentor/co-author with Sepp Hochreiter (co-inventor of LSTM).
 - **Observed Trajectory**: Scientific Director at IDSIA (Switzerland) and former TU Munich professor (`2004–2009`); co-developed LSTM (1997), Fast Weight Programmers (linear-attention predecessors), and formal theories of algorithmic curiosity/compression progress; published the encyclopedic deep-learning survey (`arXiv:1404.7828`). Currently directs the AI Initiative at **KAUST** (Saudi Arabia).
@@ -105,7 +105,7 @@ Additional birth-year corrections verified from live records: `greg-brockman` (`
 - **Governance & Control**: Academic director and advisory scientist (`NNAISENSE` adviser network) with zero hyperscaler voting control; illustrates sovereign Gulf capital recruiting senior European AI pioneers.
 - **Tension Points & Sympathetic Counter-Reading**: Long-running priority disputes with North American Turing laureates and debate over sovereign research funding at KAUST. *Sympathetic reading*: Schmidhuber frames detailed bibliographic attribution as essential scientific hygiene correcting anglocentric citation bias, and argues well-funded international institutes diversify basic AI research beyond Silicon Valley.
 
-### 3.5 Ashish Vaswani (`ashish-vaswani`)
+### 3.5 Ashish Vaswani ([`ashish-vaswani`](./figures/ashish-vaswani.md))
 - **Metadata**: Born **`1980`** *(corrected from seed `1986`)* (`IN`, `US`) · Cohorts: `foundational_scientist`, `frontier_ai_leader` · Primary org: **`nvidia`** *(replacing placeholder `other-industry`)* · Affiliates: `essential-ai`, `adept-ai`, `alphabet` · Sources: `src-p601-essential-ai-about`, `src-p601-wiki-ashish-vaswani`.
 - **Formative Background & Lineage**: BTech from **Birla Institute of Technology, Mesra** *(corrected from seed `BITS Pilani`)*; PhD in Computer Science from USC Information Sciences Institute (supervised by David Chiang and Liang Huang; thesis on smaller, faster statistical MT, 2014).
 - **Observed Trajectory**: Lead author of *"Attention Is All You Need"* (2017) at Google Brain; departed Google to co-found **Adept AI**, then co-founded and led **Essential AI** (2023) to pursue open architectural science and enterprise workflows; **acqui-hired alongside Essential AI by NVIDIA in June 2026**.
@@ -113,7 +113,7 @@ Additional birth-year corrections verified from live records: `greg-brockman` (`
 - **Governance & Control**: Transitioned from independent startup CEO to senior technical leadership inside NVIDIA; exemplifies the *dispersion-then-re-consolidation* cycle of the 2017 Google Brain Transformer cohort.
 - **Tension Points & Sympathetic Counter-Reading**: Essential AI's mission memo explicitly warned against frontier AI being "confined within a few corporate walls," yet the team was acqui-hired by the dominant silicon incumbent (`NVIDIA`) in June 2026. *Sympathetic reading*: Independent frontier pretraining faces extreme capital and cluster barriers; joining NVIDIA's open-model/Nemotron ecosystem offers compute access and distribution without forcing closure behind a proprietary API paywall.
 
-### 3.6 Noam Shazeer (`noam-shazeer`)
+### 3.6 Noam Shazeer ([`noam-shazeer`](./figures/noam-shazeer.md))
 - **Metadata**: Born `1976` (`US`) · Cohorts: `foundational_scientist`, `frontier_ai_leader` · Primary org: **`openai`** · Affiliates: `google-deepmind`, `character-ai`, `alphabet` · Sources: `src-p601-arxiv-1911-02150-mqa`, `src-p601-wiki-noam-shazeer`.
 - **Formative Background & Lineage**: BS in Mathematics & Computer Science, Duke University (`1994–1998`, Angier B. Duke Scholar, Putnam Competition prizewinner); long-tenured Google systems and ML engineer alongside Jeff Dean.
 - **Observed Trajectory**: Co-authored the 2017 Transformer, sparsely-gated Mixture-of-Experts (`2017`), Mesh-TensorFlow, and Multi-Query Attention (`arXiv:1911.02150`, 2019). Left Google in `2021` to co-found **Character.AI**; returned to Google DeepMind via a landmark **`~$2.7B` licensing/reverse-acquihire deal (Aug 2024)** to co-lead Gemini; elected to the National Academy of Engineering (`2026`); **announced his second exit from Google to join OpenAI (June 2026)**.
@@ -121,7 +121,7 @@ Additional birth-year corrections verified from live records: `greg-brockman` (`
 - **Governance & Control**: Non-voting core architect commanding record talent-market valuations; central case study in the `2024–2026` FTC/DOJ reverse-acquihire antitrust docket (`v_antitrust_acquihire_rulings`).
 - **Tension Points & Sympathetic Counter-Reading**: Two exits from Google bracketing a `~$2.7B` licensing transaction highlight extreme scarcity of elite architecture talent and regulatory scrutiny over acquihire structures. *Sympathetic reading*: From an innovator's standpoint, leaving large incumbents when product-safety gates stall conversational releases (2021) or when novel architecture bets gain broader scope elsewhere (2026) reflects normal scientific pursuit of deployment velocity.
 
-### 3.7 Ilya Sutskever (`ilya-sutskever`)
+### 3.7 Ilya Sutskever ([`ilya-sutskever`](./figures/ilya-sutskever.md))
 - **Metadata**: Born `1986` (`IL`, `CA`) · Cohorts: `foundational_scientist`, `frontier_ai_leader` · Primary org: `safe-superintelligence` · Affiliates: `openai`, `alphabet`, `university-of-toronto` · Sources: `src-p601-arxiv-1409-3215-seq2seq`, `src-p601-wiki-ilya-sutskever`, `src-p601-wiki-ssi`, `src-p601-openai-introducing-2015`.
 - **Formative Background & Lineage**: Born in Nizhny Novgorod, raised in Jerusalem; PhD in Computer Science at University of Toronto under Geoffrey Hinton alongside Alex Krizhevsky.
 - **Observed Trajectory**: Co-created AlexNet (2012) and seq2seq (`arXiv:1409.3215`, 2014); co-founded OpenAI (2015) as Chief Scientist guiding GPT scaling, CLIP, DALL-E, and early reasoning research (`o1` lineage). Served on OpenAI's nonprofit board during the November 2023 leadership rupture, departed OpenAI in May 2024, and co-founded **Safe Superintelligence Inc. (SSI)** (`$30B` valuation by March 2025) with Daniel Gross and Daniel Levy.
@@ -129,7 +129,7 @@ Additional birth-year corrections verified from live records: `greg-brockman` (`
 - **Governance & Control**: Co-founder directing SSI explicitly insulated from near-term consumer-product revenue cycles; previously held a fiduciary nonprofit seat inside OpenAI's 2023 crisis.
 - **Tension Points & Sympathetic Counter-Reading**: Central role in the reversed November 2023 OpenAI board ouster and subsequent launch of a rival `$30B`-valued lab with zero near-term product revenue. *Sympathetic reading*: SSI's "straight-shot" charter explicitly argues that separating safety-coupled superintelligence research from advertising or SaaS product deadlines reduces structural misalignment between commercial growth and rigorous verification.
 
-### 3.8 John Schulman (`john-schulman`)
+### 3.8 John Schulman ([`john-schulman`](./figures/john-schulman.md))
 - **Metadata**: Born `1988` (`US`) · Cohorts: `foundational_scientist`, `frontier_ai_leader` · Primary org: `thinking-machines` · Affiliates: `openai`, `anthropic`, `uc-berkeley` · Sources: `src-p601-arxiv-1707-06347-ppo`, `src-p601-wiki-john-schulman`, `src-p601-wiki-thinking-machines-lab`, `src-p601-openai-introducing-2015`.
 - **Formative Background & Lineage**: BS in Physics (Caltech); PhD in EECS (UC Berkeley, supervised by Pieter Abbeel).
 - **Observed Trajectory**: Co-founded OpenAI (2015) and developed **Proximal Policy Optimization (`PPO`, `arXiv:1707.06347`, 2017)** and RLHF post-training foundations for ChatGPT; exited OpenAI in **August 2024** to join Anthropic; transitioned in **February 2025** to serve as **Chief Scientist at Thinking Machines Lab PBC**.
@@ -137,7 +137,7 @@ Additional birth-year corrections verified from live records: `greg-brockman` (`
 - **Governance & Control**: Chief Scientist at Thinking Machines Lab PBC (backed by `$2B` seed round, shipping Apache-licensed `Inkling` open-weight models in July 2026); zero public-equity voting dominance.
 - **Tension Points & Sympathetic Counter-Reading**: Two lab switches within six months (`OpenAI → Anthropic → Thinking Machines Lab`). *Sympathetic reading*: Public statements tie these moves to seeking closer alignment-science focus and collaborative research autonomy alongside long-time OpenAI colleagues.
 
-### 3.9 Andrej Karpathy (`andrej-karpathy`)
+### 3.9 Andrej Karpathy ([`andrej-karpathy`](./figures/andrej-karpathy.md))
 - **Metadata**: Born `1986` (`SK`, `CA`) · Cohorts: `foundational_scientist`, `robotics_leader` · Primary org: **`anthropic`** *(replacing placeholder `other-industry`)* · Affiliates: `eureka-labs`, `openai`, `tesla`, `stanford-university`, `university-of-toronto` · Sources: `src-p601-karpathy-about`, `src-p601-wiki-andrej-karpathy`, `src-p601-arxiv-1409-0575-imagenet`.
 - **Formative Background & Lineage**: Born in Bratislava, Slovakia; moved to Toronto at 15; UG at University of Toronto (with Geoffrey Hinton), MSc at UBC, PhD at Stanford University under Fei-Fei Li (`Connecting Images and Natural Language`, 2016; co-author of ImageNet `arXiv:1409.0575`).
 - **Observed Trajectory**: Founding member of OpenAI; Senior Director of AI / Autopilot Vision at Tesla (coining "Software 2.0"); returned briefly to OpenAI (`2023–2024`); founded AI-native education startup **Eureka Labs (`2024–2026`)** while publishing open *Zero to Hero* lectures; coined **"vibe coding"** (`2025`) and **"agentic engineering"** (`Feb 2026`); **joined Anthropic's pretraining team in 2026**.
@@ -145,7 +145,7 @@ Additional birth-year corrections verified from live records: `greg-brockman` (`
 - **Governance & Control**: Individual contributor / pretraining researcher without corporate voting control; outsized informal cultural authority over practitioner tooling worldwide.
 - **Tension Points & Sympathetic Counter-Reading**: Repeatedly exited Tesla (2022), OpenAI (2024), and paused independent Eureka Labs expansion to join closed-frontier Anthropic pretraining (2026). *Sympathetic reading*: Karpathy consistently gravitates toward hands-on technical leverage on the hardest active bottleneck—whether neural vision, open pedagogy, or frontier pretraining—rather than pursuing corporate management hierarchies.
 
-### 3.10 Fei-Fei Li (`fei-fei-li`)
+### 3.10 Fei-Fei Li ([`fei-fei-li`](./figures/fei-fei-li.md))
 - **Metadata**: Born `1976` (`CN`, `US`) · Cohorts: `foundational_scientist`, `policy_safety_architect` · Primary org: `stanford-university` · Affiliates: `world-labs`, `stanford-crfm`, `princeton`, `caltech` · Sources: `src-p601-stanford-feifei-profile`, `src-p601-world-labs-blog`, `src-p601-arxiv-1409-0575-imagenet`, `src-p601-wiki-fei-fei-li`.
 - **Formative Background & Lineage**: BA in Physics (Princeton University); PhD in Electrical Engineering (Caltech, supervised by Pietro Perona).
 - **Observed Trajectory**: Conceived and directed **ImageNet (`arXiv:1409.0575`)**, providing the large-scale labeled visual benchmark that catalyzed the 2012 AlexNet inflection; co-director of Stanford HAI and Stanford Vision and Learning Lab; co-founded **World Labs** (`2024`) to develop 3D spatial-intelligence world models beyond 1D text LLMs.
@@ -153,8 +153,8 @@ Additional birth-year corrections verified from live records: `greg-brockman` (`
 - **Governance & Control**: Dual stewardship bridging non-equity public-interest academia (Stanford HAI) and venture-backed spatial-AI startup governance (World Labs).
 - **Tension Points & Sympathetic Counter-Reading**: Navigating potential role tension between advising public-interest AI policy at Stanford HAI and leading a venture-backed commercial startup (`World Labs`). *Sympathetic reading*: Dual academic-industry appointments remain standard in US engineering schools and allow empirical insights from real 3D model scaling to inform grounded, non-speculative policy proposals.
 
-### 3.11 Richard S. Sutton (`richard-sutton`)
-- **Metadata**: Born `1957` *(public records cite `1957` or `1958`)* (`US`, `CA`) · Cohort: `foundational_scientist` · Primary org: `university-of-alberta` · Affiliates: `stanford-university` · Sources: `src-p601-sutton-bitter-lesson-2019`, `src-p601-wiki-richard-sutton`, `src-p601-acm-turing-2024-press`.
+### 3.11 Richard S. Sutton ([`richard-sutton`](./figures/richard-sutton.md))
+- **Metadata**: Born `1957` *(public records cite `1957` or `1958`)* (`US`, `CA`) · Cohort: `foundational_scientist` · Primary org: `university-of-alberta` · Affiliates: `stanford-university`, `google-deepmind` *(Wave 1 backfill)* · Sources: `src-p601-sutton-bitter-lesson-2019`, `src-p601-wiki-richard-sutton`, `src-p601-acm-turing-2024-press`.
 - **Formative Background & Lineage**: BA in Psychology (Stanford University); PhD in Computer Science (UMass Amherst, supervised by Andrew Barto); doctoral mentor to David Silver (AlphaGo) and Doina Precup.
 - **Observed Trajectory**: Co-developed modern computational reinforcement learning (temporal-difference learning, policy gradients) alongside Barto; Professor at University of Alberta and Chief Scientific Advisor at Amii; authored **"The Bitter Lesson" (`2019`)** articulating the primacy of general compute-scalable learning; awarded the **2024 ACM A.M. Turing Award** (announced March 2025) with Andrew Barto.
 - **Worldview & Decision Style**: `[bitter-lesson, reinforcement-learning, compute-scalability, continual-experience-learning]`. Doctrinally rigorous theorist judging AI progress strictly by asymptotic generality and scalable experiential learning.
@@ -165,7 +165,7 @@ Additional birth-year corrections verified from live records: `greg-brockman` (`
 
 ## 4. Cohort 2 — Frontier AI Lab Founders & CEOs (`12` Profiles)
 
-### 4.1 Sam Altman (`sam-altman`)
+### 4.1 Sam Altman ([`sam-altman`](./figures/sam-altman.md))
 - **Metadata**: Born `1985` (`US`) · Cohorts: `frontier_ai_leader`, `capital_vc_broker` · Primary org: `openai` · Affiliates: `y-combinator`, `microsoft`, `stanford-university` · Sources: `src-p601-openai-structure-2025`, `src-p601-openai-introducing-2015`, `src-p601-wiki-sam-altman`.
 - **Formative Background & Lineage**: Attended Stanford University; co-founded Loopt (acquired 2012); served as President of Y Combinator (`2014–2019`, succeeding Paul Graham).
 - **Observed Trajectory**: Co-founded OpenAI as a nonprofit (`Dec 2015`), became CEO (`2019`), launched the capped-profit subsidiary (`2019`) and Microsoft partnership, survived the November 2023 board ouster, and finalized the **October 28, 2025** recapitalization establishing **OpenAI Group PBC** overseen by the **OpenAI Foundation** (removing legacy profit caps while preserving nonprofit board appointment power).
@@ -173,7 +173,7 @@ Additional birth-year corrections verified from live records: `greg-brockman` (`
 - **Governance & Control**: Executive CEO of OpenAI Group PBC subject to OpenAI Foundation nonprofit board governance; operates inside unprecedented multi-hundred-billion-dollar compute obligations without conventional dual-class founder voting shares.
 - **Tension Points & Sympathetic Counter-Reading**: November 2023 board crisis, federal *Musk v. OpenAI* litigation, and departures of multiple original co-founders and safety leads (`Sutskever`, `Schulman`, `Murati`, `Amodei` siblings). *Sympathetic reading*: OpenAI's official structure page argues that frontier-scale AGI requires capital far exceeding philanthropic donations, and that removing capped-profit ceilings while endowing the OpenAI Foundation aligns long-term mission funding with scalable commercial deployment.
 
-### 4.2 Greg Brockman (`greg-brockman`)
+### 4.2 Greg Brockman ([`greg-brockman`](./figures/greg-brockman.md))
 - **Metadata**: Born **`1987`** (`1987-11-29`) (`US`) · Cohort: `frontier_ai_leader` · Primary org: `openai` · Affiliates: `mit`, `harvard-university` · Sources: `src-p601-openai-structure-2025`, `src-p601-openai-introducing-2015`, `src-p601-wiki-greg-brockman`.
 - **Formative Background & Lineage**: International Chemistry Olympiad silver medalist; briefly attended Harvard University and MIT; early engineer and **CTO of Stripe (`2013–2015`)**.
 - **Observed Trajectory**: Co-founded OpenAI (`Dec 2015`) as founding CTO and later President; recruited core initial engineering/research staff and led systems execution from early RL benchmarks through GPT-4 and ChatGPT; briefly resigned in solidarity during the November 2023 crisis before returning as President inside OpenAI Group PBC.
@@ -181,7 +181,7 @@ Additional birth-year corrections verified from live records: `greg-brockman` (`
 - **Governance & Control**: Co-founder and President of OpenAI Group PBC; removed from nonprofit board chairmanship in November 2023, concentrating subsequent authority inside executive operations.
 - **Tension Points & Sympathetic Counter-Reading**: Concentration of operational purview across infrastructure, engineering, and product following co-founder departures. *Sympathetic reading*: Defenders point to OpenAI's sustained shipping pace across `8` canonical Tier-1 and `108` Tier-2 releases as evidence that cohesive engineering-operations leadership stabilized execution amid rapid organizational growth.
 
-### 4.3 Mira Murati (`mira-murati`)
+### 4.3 Mira Murati ([`mira-murati`](./figures/mira-murati.md))
 - **Metadata**: Born `1988` (`AL`, `US`) · Cohorts: `frontier_ai_leader`, `robotics_leader` · Primary org: `thinking-machines` · Affiliates: `openai`, `tesla` · Sources: `src-p601-thinking-machines-blog`, `src-p601-wiki-mira-murati`, `src-p601-wiki-thinking-machines-lab`.
 - **Formative Background & Lineage**: Born in Vlorë, Albania; BA (Colby College) and BE in Mechanical Engineering (Dartmouth College); product/engineering roles at Zodiac Aerospace, **Tesla (Model X)**, and Leap Motion.
 - **Observed Trajectory**: Rose to **CTO of OpenAI (`2022–2024`)**, overseeing ChatGPT, DALL-E, and GPT-4 multimodal deployment; served 3 days as interim CEO during the November 2023 board rupture; departed September 2024; launched **Thinking Machines Lab PBC (`Feb 2025`)**, raising a **`$2B` seed at `$12B` valuation (`July 2025`)** from a16z, NVIDIA, AMD, Cisco, and Jane Street, and shipping Apache-licensed open-weight **Inkling** models (`2026`).
@@ -189,15 +189,15 @@ Additional birth-year corrections verified from live records: `greg-brockman` (`
 - **Governance & Control**: Founder and CEO of Thinking Machines Lab PBC, adopting public-benefit corporate charter while attracting strategic hardware-vendor equity.
 - **Tension Points & Sympathetic Counter-Reading**: High-profile exit from OpenAI in late 2024 and scrutiny over execution speed of a `$12B`-valued early-stage lab. *Sympathetic reading*: Delivering both developer customization (`Tinker`) and Apache-licensed `Inkling` open-weight releases positions Thinking Machines as a rare non-Chinese Western open-weight alternative anchored in research-engineering craft.
 
-### 4.4 Dario Amodei (`dario-amodei`)
-- **Metadata**: Born `1983` (`US`) · Cohorts: `frontier_ai_leader`, `policy_safety_architect` · Primary org: `anthropic` · Affiliates: `openai`, `baidu`, `stanford-university`, `princeton`, `caltech` · Sources: `src-p601-anthropic-company`, `src-p601-anthropic-ltbt-2023`, `src-p601-wiki-dario-amodei`.
+### 4.4 Dario Amodei ([`dario-amodei`](./figures/dario-amodei.md))
+- **Metadata**: Born `1983` (`US`) · Cohorts: `frontier_ai_leader`, `policy_safety_architect` · Primary org: `anthropic` · Affiliates: `openai`, `baidu`, `stanford-university`, `princeton`, `caltech`, `alphabet` *(Wave 1 backfill)* · Sources: `src-p601-anthropic-company`, `src-p601-anthropic-ltbt-2023`, `src-p601-wiki-dario-amodei`.
 - **Formative Background & Lineage**: BS in Physics (Caltech); PhD in Biophysics (Princeton University); postdoctoral research at Stanford; ML roles at Baidu Silicon Valley and Google Brain; VP of Research at OpenAI (leading GPT-2/GPT-3).
 - **Observed Trajectory**: Departed OpenAI (`2021`) with Daniela Amodei and colleagues to co-found **Anthropic PBC**; pioneered Constitutional AI, mechanistic interpretability, and Responsible Scaling Policies (`RSP`/`ASL`); scaled Claude across enterprise coding and API markets. *(Note: unverified Wikipedia private-market valuation estimates are intentionally excluded from canonical numerical tables pending audited disclosures.)*
 - **Worldview & Decision Style**: `[responsible-scaling-policy, empirical-scaling-laws, mechanistic-interpretability, democratic-ai-lead]`. Analytical physicist framing strategy via explicit capability thresholds, export-control arguments, and long-form essays.
 - **Governance & Control**: Co-founder and CEO of Anthropic PBC operating alongside the **Long-Term Benefit Trust (`LTBT`)**, an independent trust endowed with progressive board-director selection authority.
 - **Tension Points & Sympathetic Counter-Reading**: Audited in `P4.25` (`v_claim_audits`: `claim-anthropic-harmbench-refusal-leadership-2025` verified at `-0.38` vs. `claim-anthropic-rsp-v3-policy-pivot-2026` partially verified); tension between advocating strict US semiconductor export controls and racing aggressively in commercial API markets. *Sympathetic reading*: Anthropic's published rationale contends that conditional, competition-aware safety thresholds (`RSP`) and democratic-coalition compute leadership reduce catastrophic tail risk better than unilateral pauses that cede frontier capability to unaccountable actors.
 
-### 4.5 Daniela Amodei (`daniela-amodei`)
+### 4.5 Daniela Amodei ([`daniela-amodei`](./figures/daniela-amodei.md))
 - **Metadata**: Born `1987` (`US`) · Cohorts: `frontier_ai_leader`, `policy_safety_architect` · Primary org: `anthropic` · Affiliates: `openai` · Sources: `src-p601-anthropic-company`, `src-p601-anthropic-ltbt-2023`, `src-p601-wiki-daniela-amodei`.
 - **Formative Background & Lineage**: BA in English Literature, Politics & Music (UC Santa Cruz); risk/operations leadership at **Stripe**; **VP of Safety & Policy at OpenAI**.
 - **Observed Trajectory**: Co-founded **Anthropic PBC (`2021`)** with brother Dario Amodei; as **President**, built commercial distribution, enterprise trust/compliance, policy partnerships (AWS, Google Cloud), and governance execution under the **Long-Term Benefit Trust (`LTBT`)**.
@@ -205,7 +205,7 @@ Additional birth-year corrections verified from live records: `greg-brockman` (`
 - **Governance & Control**: Co-founder and President of Anthropic PBC, sharing executive stewardship within the LTBT oversight structure.
 - **Tension Points & Sympathetic Counter-Reading**: Reconciling multi-billion-dollar hyperscaler cloud distribution agreements (`AWS`, `Google`) with independent LTBT governance. *Sympathetic reading*: Proponents highlight that formalizing a separate trust charter from inception embeds legal fiduciary insulation ahead of IPO pressures—unlike ad-hoc mid-growth restructurings.
 
-### 4.6 Demis Hassabis (`demis-hassabis`)
+### 4.6 Demis Hassabis ([`demis-hassabis`](./figures/demis-hassabis.md))
 - **Metadata**: Born `1976` (`GB`) · Cohorts: `foundational_scientist`, `frontier_ai_leader` · Primary org: `google-deepmind` · Affiliates: `alphabet`, `isomorphic-labs`, `university-of-cambridge`, `ucl` · Sources: `src-p601-nobel-chemistry-2024-hassabis`, `src-p601-deepmind-about`, `src-p601-wiki-demis-hassabis`.
 - **Formative Background & Lineage**: Chess prodigy and game designer (Bullfrog/Elixir); BA in Computer Science (University of Cambridge); PhD in Cognitive Neuroscience (UCL, supervised by Eleanor Maguire).
 - **Observed Trajectory**: Co-founded **DeepMind (`2010`)**, acquired by Google (`2014`); led AlphaGo (`2016`) and AlphaFold (`2020–2024`), earning the **2024 Nobel Prize in Chemistry** (jointly with John Jumper); unified Google Brain + DeepMind (`2023`) as Chairman/CEO of **Google DeepMind**, Chief Scientist of Alphabet, and CEO/co-founder of **Isomorphic Labs**.
@@ -213,7 +213,7 @@ Additional birth-year corrections verified from live records: `greg-brockman` (`
 - **Governance & Control**: Senior executive inside Alphabet (`FY2025` CapEx `$91.45B`, SBC `$24.95B` / `6.2%` rev), operating beneath Page/Brin Class B super-voting stock.
 - **Tension Points & Sympathetic Counter-Reading**: Friction between cautious scientific publication culture and rapid competitive Gemini product cadence post-ChatGPT. *Sympathetic reading*: Hassabis anchors commercial AI investments inside demonstrable public-good scientific output (AlphaFold open protein structures) while leveraging Alphabet's custom TPU stack (`4` Tier-1, `202` Tier-2 `google-deepmind` models) to sustain basic research.
 
-### 4.7 Shane Legg (`shane-legg`)
+### 4.7 Shane Legg ([`shane-legg`](./figures/shane-legg.md))
 - **Metadata**: Born `1973` *(public records cite `1973` or `1974`)* (`NZ`, `GB`) · Cohorts: `foundational_scientist`, `frontier_ai_leader` · Primary org: `google-deepmind` · Affiliates: `alphabet`, `idsia` · Sources: `src-p601-arxiv-0712-3329-universal-intel`, `src-p601-deepmind-about`, `src-p601-wiki-shane-legg`.
 - **Formative Background & Lineage**: BCMS (University of Waikato); MSc (*Solomonoff Induction*, University of Auckland, Cristian Calude); **PhD at IDSIA / University of Lugano** (supervised by **Marcus Hutter**, co-authoring *Universal Intelligence*, `arXiv:0712.3329`, 2007).
 - **Observed Trajectory**: Co-founded DeepMind (`2010`) with Hassabis and Suleyman; serves continuously as **Chief AGI Scientist** at Google DeepMind, bridging formal AIXI/Solomonoff AGI theory with practical Frontier Safety Framework readiness (`P4.25` audited).
@@ -221,7 +221,7 @@ Additional birth-year corrections verified from live records: `greg-brockman` (`
 - **Governance & Control**: Co-founder and Chief AGI Scientist inside Alphabet; holds theoretical and safety-governance influence without corporate voting control.
 - **Tension Points & Sympathetic Counter-Reading**: Translating abstract universal-intelligence definitions into enforceable corporate release gates inside a trillion-dollar incumbent. *Sympathetic reading*: Sustained 16-year institutional tenure provides rare conceptual continuity linking pre-deep-learning AGI theory to modern frontier-evaluation protocols.
 
-### 4.8 Mark Zuckerberg (`mark-zuckerberg`)
+### 4.8 Mark Zuckerberg ([`mark-zuckerberg`](./figures/mark-zuckerberg.md))
 - **Metadata**: Born `1984` (`US`) · Cohorts: `frontier_ai_leader`, `hyperscaler_allocator` · Primary org: `meta-ai` · Affiliates: `harvard-university` · Sources: `src-p601-meta-def14a-2025-zuckerberg`, `src-p601-wiki-mark-zuckerberg` *(plus canonical `src-meta-def14a-2026`)*.
 - **Formative Background & Lineage**: Attended Harvard University; launched Facebook (`2004`); took Meta public (`2012`) with durable dual-class super-voting stock.
 - **Observed Trajectory**: Pivoted unilaterally from `2021–2022` Metaverse/Reality Labs drawdowns into open-weight Llama models and hyperscale GPU infrastructure funded by ad cash flows and structured financing (`FY2025`: **`$69.69B` CapEx**, `$20.43B` SBC / `10.2%` rev); oversaw `2` Tier-1 / `93` Tier-2 `meta-ai` releases and late-2025 exit of FAIR founder Yann LeCun.
@@ -229,7 +229,7 @@ Additional birth-year corrections verified from live records: `greg-brockman` (`
 - **Governance & Control**: Audited **Meta SEC DEF 14A filings**: held **`61.0%` of total voting power in 2025** (`342,606,985` Class B shares = `99.8%` of class + `141,000` Class A) and **`60.8%` in 2026** (`341,823,978` Class B = `99.8%` of class + `639,347` Class A; `12M` Class B pledged = `~3.5%` of class) against `~14%` economic ownership.
 - **Tension Points & Sympathetic Counter-Reading**: Rising CapEx/off-balance-sheet SPVs testing public-equity patience (`v_investor_patience_thermometer`) and tension between open-weight ideology and frontier monetization. *Sympathetic reading*: Super-voting founder control is precisely what allows a public company to finance open-weight ecosystems (`Llama`) and long-horizon silicon without activist pressure to monetize API tolls immediately.
 
-### 4.9 Liang Wenfeng (`liang-wenfeng`)
+### 4.9 Liang Wenfeng ([`liang-wenfeng`](./figures/liang-wenfeng.md))
 - **Metadata**: Born `1985` (`CN`) · Cohorts: `frontier_ai_leader`, `capital_vc_broker` · Primary org: `deepseek` · Affiliates: `high-flyer`, `zhejiang-university` · Sources: `src-p601-arxiv-2405-04434-deepseek-v2`, `src-p601-wiki-liang-wenfeng`, `src-p601-wiki-deepseek`.
 - **Formative Background & Lineage**: BS & MS in Electronic Information Engineering (Zhejiang University); co-founded quantitative hedge fund **High-Flyer (`2016`)**, applying ML to systematic finance and accumulating domestic GPU clusters prior to strict US export controls.
 - **Observed Trajectory**: Spun out **DeepSeek (`2023`)** as a self-funded research lab; oversaw **DeepSeek-V2 (`arXiv:2405.04434`, MLA + MoE)**, V3, and R1 (GRPO) open-weight releases (`2024–2025`), driving global API-price deflation and equity repricing of hardware CapEx assumptions (`2` Tier-1, `27` Tier-2 `deepseek` models).
@@ -237,7 +237,7 @@ Additional birth-year corrections verified from live records: `greg-brockman` (`
 - **Governance & Control**: Internally financed through High-Flyer capital with zero external VC dilution, insulating frontier research from quarterly SaaS revenue mandates.
 - **Tension Points & Sympathetic Counter-Reading**: Operates directly beneath tightening US–China GPU export controls while global competitors debate distillation/security risks of permissive weights (`P4.28`). *Sympathetic reading*: DeepSeek's open technical reports and algorithmic innovations demonstrate that architectural efficiency (MLA, MoE, GRPO) substitutes meaningfully for raw cluster scale—lowering entry costs for global scientific research.
 
-### 4.10 Arthur Mensch (`arthur-mensch`)
+### 4.10 Arthur Mensch ([`arthur-mensch`](./figures/arthur-mensch.md))
 - **Metadata**: Born `1992` (`FR`) · Cohort: `frontier_ai_leader` · Primary org: `mistral-ai` · Affiliates: `google-deepmind`, `inria` · Sources: `src-p601-mistral-about`, `src-p601-wiki-arthur-mensch`.
 - **Formative Background & Lineage**: École Polytechnique, ENS Paris-Saclay, PhD in ML at **Inria** (optimal transport & stochastic optimization); researcher at **DeepMind Paris** (Chinchilla scaling laws, Flamingo).
 - **Observed Trajectory**: Co-founded **Mistral AI (`2023`)** in Paris with Guillaume Lample and Timothée Lacroix; expanded from viral Apache-2.0 open-weight releases (`Mistral 7B`, `Mixtral`) to a hybrid open-weight + commercial enterprise platform serving EU governments and industry (`1` Tier-1, `30` Tier-2 models).
@@ -245,15 +245,15 @@ Additional birth-year corrections verified from live records: `greg-brockman` (`
 - **Governance & Control**: Co-founder and CEO balancing independent European control with cloud/enterprise partnerships (`Microsoft` cleared by UK CMA `2024-05-17`).
 - **Tension Points & Sympathetic Counter-Reading**: Lobbied against rigid compute thresholds in the EU AI Act while facing steep capital asymmetry vs. US hyperscalers. *Sympathetic reading*: Mensch contends that Europe risks becoming purely a passive downstream consumer unless domestic labs retain agile regulatory headroom to compete on efficiency and sovereign deployment.
 
-### 4.11 Elon Musk (`elon-musk`)
-- **Metadata**: Born `1971` (`ZA`, `CA`, `US`) · Cohorts: `frontier_ai_leader`, `robotics_leader`, `capital_vc_broker` · Primary org: `tesla` · Affiliates: **`spacex`**, `xai`, `openai` · Sources: `src-tesla-optimus-20k-week-2026`, `src-p601-xai-company`, `src-p601-wiki-elon-musk`.
+### 4.11 Elon Musk ([`elon-musk`](./figures/elon-musk.md))
+- **Metadata**: Born `1971` (`ZA`, `CA`, `US`) · Cohorts: `frontier_ai_leader`, `robotics_leader`, `capital_vc_broker` · Primary org: `tesla` · Affiliates: **`spacex`**, `xai`, `openai`, `paypal` *(Wave 1 backfill, SEC CIK `0001633917`)* · Sources: `src-tesla-optimus-20k-week-2026`, `src-p601-xai-company`, `src-p601-wiki-elon-musk`.
 - **Formative Background & Lineage**: Born in Pretoria, South Africa; Queen's University (attended); BA Physics & BS Economics (University of Pennsylvania, `1997`); scaled Zip2, PayPal, SpaceX (`2002`), and Tesla.
 - **Observed Trajectory**: Co-founded OpenAI (`2015`, departed `2018`); launched **xAI (`2023`)** and built the Colossus GPU megacluster (`200K GPUs` listed on `x.ai/about`); **consolidated xAI into SpaceX via all-stock acquisition (`Feb 2, 2026`)**, later rebranded **SpaceX Super Intelligence (`Oct 2026`)** alongside SpaceX's **June 2026 Nasdaq IPO**; simultaneously leads Tesla's autonomous-driving and Optimus humanoid push (`P5.03`).
 - **Worldview & Decision Style**: `[first-principles-manufacturing, vertical-integration, truth-seeking-ai, civilizational-scale-targets]`. High risk tolerance, extreme vertical integration, aggressive timeline compression, and cross-company capital/compute mobilization.
 - **Governance & Control**: CEO and largest shareholder across Tesla and SpaceX (incl. SpaceX Super Intelligence), uniting launch, satellite power/communications, AI compute, social distribution, and robotics under concentrated founder leadership.
 - **Tension Points & Sympathetic Counter-Reading**: Active federal litigation against Sam Altman/OpenAI over nonprofit conversion; audited `P4.25`/`P5.03` gaps (`3` `tesla` + `8` `xai` claim audits, incl. `xai` `safety_rsp` flagged `inflated_or_cherrypicked` and Optimus `20k/week` scaling targets). *Sympathetic reading*: Proponents highlight SpaceX's reusable-launch and Tesla's EV manufacturing execution as empirical evidence that aggressive "aspirational" schedules can mobilize engineering breakthroughs considered infeasible by conventional incumbents.
 
-### 4.12 Mustafa Suleyman (`mustafa-suleyman`)
+### 4.12 Mustafa Suleyman ([`mustafa-suleyman`](./figures/mustafa-suleyman.md))
 - **Metadata**: Born `1984` (`GB`) · Cohorts: `frontier_ai_leader`, `policy_safety_architect` · Primary org: `microsoft` · Affiliates: `google-deepmind`, `inflection-ai`, `university-of-oxford` · Sources: `src-p601-suleyman-microsoft-ai`, `src-p601-wiki-mustafa-suleyman`.
 - **Formative Background & Lineage**: Grew up in London (Syrian-British family); attended University of Oxford; formative background in community organizing and mediation (`Reclaim`).
 - **Observed Trajectory**: Co-founded **DeepMind (`2010`)**, leading Applied AI (health, energy); co-founded **Inflection AI (`2022`)** creating consumer assistant Pi; recruited to **Microsoft (`March 2024`)** as **CEO of Microsoft AI** via the landmark licensing/talent reverse-acquihire (`pse-uk-cma-msft-inflection-clearance-2024`); articulated **"Humanist Superintelligence"** containment norms (`2025–2026`).
@@ -297,10 +297,9 @@ This monograph intentionally **does not claim causal dominance for individual ag
 
 ---
 
-## 8. Handoff Notes (`P6.02`–`P6.06`)
+## 8. Completed Cross-Monograph Links & Post-Wave-2 Status
 
-- **`P6.02` (Cohorts 3–4)**: Expand the `9` untouched Cohort 3–4 seed rows (`brett-adcock`, `wang-xingxing`, `peng-zhihui`, `marc-raibert`, `jensen-huang`, `morris-chang`, `cc-wei`, `christophe-fouquet`, `ren-zhengfei`) plus missing robotics/silicon stewards into `content/people/cohort-3-4-robotics-and-hardware-stewards.md`.
-- **`P6.03` (Cohorts 5–7)**: Expand `satya-nadella`, `sundar-pichai`, plus missing hyperscaler, private-credit/VC, and policy architects into `content/people/cohort-5-7-capital-and-policy-brokers.md`.
-- **`P6.04` (`relationships.jsonl`)**: Populate typed mentor→protégé (`Hinton → Sutskever/LeCun/Karpathy`, `Fei-Fei Li → Karpathy`, `Barto → Sutton`), co-founder, reverse-acquihire, and boardroom-schism edges across all 7 cohorts.
-- **`P6.05` (`stance-shifts.jsonl`)**: Quantify dated stated-vs-revealed-preference shifts (`Bengio` / `Hinton` transparent post-2023 updates vs. governance/open-weight/export-control reversals).
-- **`P6.06` (`agency-vs-structure-synthesis.md`)**: Formally test individual agency vs. structural determinism using complete `P6.01`–`P6.05` canonical tables.
+All downstream Phase 6 steps (`P6.02`–`P6.06`) and Wave 1–2 enrichments are now complete:
+- **[Ring 3B Master Index (`./README.md`)](./README.md)**: Complete directory of all `59/59` individual dossiers (`./figures/<id>.md`), `14` Wave-1 Ring 3B milestones, `2` Apache-2.0 open-cards, and `21` OpenAlex-cited Phase 6 papers.
+- **[`P6.02` Cohorts 3–4](./cohort-3-4-robotics-and-hardware-stewards.md)** · **[`P6.03` Cohorts 5–7](./cohort-5-7-capital-and-policy-brokers.md)** · **[`P6.04` Network Graph (`117` edges)](./mentor-lineages-and-lab-schisms.md)** · **[`P6.05` Stance-Shift Ledger (`81` shifts, `59/59` figures)](./worldview-evolution-and-revealed-preferences.md)** · **[`P6.06` Agency vs. Structure Synthesis (`H1–H4`)](./agency-vs-structure-synthesis.md)**.
+- **Wave 2 Storage Note**: The historical `metadata_only` snapshot audit in §7 above records the `P6.01` ingest state; in Wave 2, `phase6-cards` upgraded all `61` `src-p601-*` rows to `structured_digest_only` with local digests under `content/sources/digests/` (`2,286 / 2,286 = 100.0%` global local `.md`). *(Note: `http://` on `src-p601-sutton-bitter-lesson-2019` preserved due to upstream self-signed TLS cert; `4` ACM WAF-403 `null` SHAs preserved.)*

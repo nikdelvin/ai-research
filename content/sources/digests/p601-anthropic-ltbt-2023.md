@@ -20,7 +20,7 @@
 
 ## Linked Canonical Observations
 
-- **Total Linked Rows**: `6` (key_figures: `2`, figure_stance_shifts: `2`, synthesis_findings: `1`, milestones: `1`)
+- **Total Linked Rows**: `7` (key_figures: `2`, figure_stance_shifts: `2`, synthesis_findings: `1`, milestones: `1`, cross_ring_mechanisms: `1`)
 
 ### Key Figures (`key_figures`)
 
@@ -39,4 +39,8 @@
 ### Timeline Milestones (`milestones`)
 
 - `2023-09-19` `ms-2023-09-anthropic-ltbt-charter`: Anthropic Details Five-Trustee Long-Term Benefit Trust Governance Structure
+
+### Cross-Ring Feedback Mechanisms (`cross_ring_mechanisms`)
+
+- `mech-founder-concentration-governance-drift` (`empirically_observed`): Concentrated Founder Control and Boardroom Schisms Driving Capital and Safety Governance Drift
 

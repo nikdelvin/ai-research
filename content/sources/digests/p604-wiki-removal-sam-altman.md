@@ -20,7 +20,7 @@
 
 ## Linked Canonical Observations
 
-- **Total Linked Rows**: `5` (figure_relationships: `2`, figure_stance_shifts: `1`, synthesis_findings: `1`, milestones: `1`)
+- **Total Linked Rows**: `6` (figure_relationships: `2`, figure_stance_shifts: `1`, synthesis_findings: `1`, milestones: `1`, cross_ring_mechanisms: `1`)
 
 ### Interpersonal Lineage & Governance Edges (`figure_relationships`)
 
@@ -38,4 +38,8 @@
 ### Timeline Milestones (`milestones`)
 
 - `2023-11-17` `ms-2023-11-openai-board-ousts-reinstates-altman`: OpenAI Non-Profit Board Removes CEO Sam Altman, Triggering Governance Crisis
+
+### Cross-Ring Feedback Mechanisms (`cross_ring_mechanisms`)
+
+- `mech-founder-concentration-governance-drift` (`empirically_observed`): Concentrated Founder Control and Boardroom Schisms Driving Capital and Safety Governance Drift
 

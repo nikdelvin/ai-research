@@ -20,7 +20,7 @@
 
 ## Linked Canonical Observations
 
-- **Total Linked Rows**: `3` (figure_relationships: `1`, figure_stance_shifts: `1`, synthesis_findings: `1`)
+- **Total Linked Rows**: `4` (figure_relationships: `1`, figure_stance_shifts: `1`, synthesis_findings: `1`, cross_ring_mechanisms: `1`)
 
 ### Interpersonal Lineage & Governance Edges (`figure_relationships`)
 
@@ -33,4 +33,8 @@
 ### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-interpersonal-small-world-schism-reconsolidation-2026` (`P6.04`, `E2_DISCLOSED_QUALITATIVE`): Boardroom & Safety Schisms Multiply Frontier Labs Yet Half of Splinter Principals Re-Couple to the Same Five Hyperscaler & Silicon Hubs
+
+### Cross-Ring Feedback Mechanisms (`cross_ring_mechanisms`)
+
+- `mech-founder-concentration-governance-drift` (`empirically_observed`): Concentrated Founder Control and Boardroom Schisms Driving Capital and Safety Governance Drift
 

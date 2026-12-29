@@ -16,7 +16,7 @@
   decision_style_notes: "Contrarian multi-decade scientific persistence anchored in first-principles cognitive hypotheses; willingly updates public posture when empirical capabilities shift."
   governance_control_notes: "Holds no corporate board or voting control; wields normative authority over scientific legitimacy and government AI risk briefings."
   key_tension_points: ["Resigned from Google in 2023 to speak independently on AI risk while retaining emeritus academic status", "Public intellectual disagreement with fellow Turing laureate Yann LeCun over AGI risk timelines"]
-  dossier_path: "content/people/cohort-1-2-scientists-and-ai-founders.md"
+  dossier_path: "content/people/figures/geoffrey-hinton.md"
   primary_source_ids: ["src-p601-nobel-physics-2024-hinton", "src-p601-utoronto-hinton-home", "src-p601-turing-2018-hinton", "src-p601-wiki-geoffrey-hinton"]
 
 - id: yoshua-bengio
@@ -33,7 +33,7 @@
   decision_style_notes: "Consensus-oriented academic steward who documents explicit updates to policy recommendations as capability evaluations evolve."
   governance_control_notes: "Academic institute scientific director and international expert panel chair; intentionally avoided founder equity in commercial frontier labs."
   key_tension_points: ["Reassessed unconditional open-weight release risks post-2023", "Sustained policy debate with open-weight industrial advocates over frontier regulation"]
-  dossier_path: "content/people/cohort-1-2-scientists-and-ai-founders.md"
+  dossier_path: "content/people/figures/yoshua-bengio.md"
   primary_source_ids: ["src-p601-mila-bengio-profile", "src-p601-international-ai-safety-2025", "src-p601-turing-2018-bengio", "src-p601-wiki-yoshua-bengio"]
 
 - id: yann-lecun
@@ -50,7 +50,7 @@
   decision_style_notes: "Direct, public scientific debater favoring architectural paradigms grounded in physical world modeling over pure autoregressive token scaling."
   governance_control_notes: "Co-founder at AMI Labs and Jacob T. Schwartz Professor at NYU Courant; previously led Meta FAIR scientific direction without corporate voting control."
   key_tension_points: ["Publicly critiques x-risk regulatory proposals as potential closed-lab moat building", "Departed Meta in late 2025 amid strategic divergence between open world-model research and commercial LLM scaling"]
-  dossier_path: "content/people/cohort-1-2-scientists-and-ai-founders.md"
+  dossier_path: "content/people/figures/yann-lecun.md"
   primary_source_ids: ["src-p601-nyu-lecun-faculty", "src-p601-wiki-yann-lecun", "src-p601-wiki-ami-labs", "src-p601-turing-2018-lecun"]
 
 - id: juergen-schmidhuber
@@ -67,7 +67,7 @@
   decision_style_notes: "Independent theorist who prioritizes general mathematical formulations of compression, curiosity, and credit assignment over Silicon Valley product cycles."
   governance_control_notes: "Academic director and research advisor with zero hyperscaler voting control; exemplifies non-US sovereign academic funding via KAUST."
   key_tension_points: ["Long-running historical priority disputes with North American deep-learning Turing laureates", "Balancing European open-science heritage with sovereign Gulf research financing at KAUST"]
-  dossier_path: "content/people/cohort-1-2-scientists-and-ai-founders.md"
+  dossier_path: "content/people/figures/juergen-schmidhuber.md"
   primary_source_ids: ["src-p601-kaust-schmidhuber", "src-p601-idsia-schmidhuber-bio", "src-p601-arxiv-1404-7828-schmidhuber", "src-p601-wiki-juergen-schmidhuber"]
 
 - id: ashish-vaswani
@@ -84,7 +84,7 @@
   decision_style_notes: "Research-first systems builder preferring compact high-density teams focused on architectural and optimization breakthroughs."
   governance_control_notes: "Transitioned from startup founder-CEO to technical leadership inside NVIDIA; illustrates both startup dispersion and hardware-incumbent re-consolidation of Transformer talent."
   key_tension_points: ["All eight Transformer co-authors eventually exited Google Brain into competing startups or labs", "Essential AI transitioned from independent open-science startup to NVIDIA acqui-hire in June 2026"]
-  dossier_path: "content/people/cohort-1-2-scientists-and-ai-founders.md"
+  dossier_path: "content/people/figures/ashish-vaswani.md"
   primary_source_ids: ["src-p601-essential-ai-about", "src-p601-wiki-ashish-vaswani"]
 
 - id: noam-shazeer
@@ -101,7 +101,7 @@
   decision_style_notes: "Systems-and-math innovator motivated by rapid deployment of architectural breakthroughs, showing willingness to relocate labs when release velocity or research scope constrains work."
   governance_control_notes: "Key technical architect rather than public-company voting controller; commanded one of the largest reverse-acquihire talent valuations in AI history."
   key_tension_points: ["Character.AI 2024 reverse-acquihire became a landmark FTC/DOJ antitrust case study", "Second departure from Google in June 2026 underscored extreme frontier-lab talent liquidity"]
-  dossier_path: "content/people/cohort-1-2-scientists-and-ai-founders.md"
+  dossier_path: "content/people/figures/noam-shazeer.md"
   primary_source_ids: ["src-p601-arxiv-1911-02150-mqa", "src-p601-wiki-noam-shazeer"]
 
 - id: ilya-sutskever
@@ -118,7 +118,7 @@
   decision_style_notes: "Conviction-driven researcher willing to execute decisive institutional exits when commercial release schedules diverge from safety or scientific priorities."
   governance_control_notes: "Co-founder directing SSI free of near-term consumer-product revenue pressure; previously exercised OpenAI nonprofit fiduciary board vote in November 2023."
   key_tension_points: ["Central participant in the November 2023 OpenAI board ouster and subsequent reversal", "Closed OpenAI Superalignment role preceded launching $30B-valued SSI in 2024–2025"]
-  dossier_path: "content/people/cohort-1-2-scientists-and-ai-founders.md"
+  dossier_path: "content/people/figures/ilya-sutskever.md"
   primary_source_ids: ["src-p601-arxiv-1409-3215-seq2seq", "src-p601-wiki-ilya-sutskever", "src-p601-wiki-ssi", "src-p601-openai-introducing-2015"]
 
 - id: john-schulman
@@ -135,7 +135,7 @@
   decision_style_notes: "Pragmatic algorithmic empiricist who prioritizes hands-on alignment research depth over executive visibility."
   governance_control_notes: "Chief Scientist at Thinking Machines Lab PBC; illustrates rapid cross-lab mobility of core RL post-training architects."
   key_tension_points: ["Two rapid lab transitions within six months (OpenAI -> Anthropic -> Thinking Machines Lab)", "Public record notes alignment focus motivated his 2024 departure from OpenAI"]
-  dossier_path: "content/people/cohort-1-2-scientists-and-ai-founders.md"
+  dossier_path: "content/people/figures/john-schulman.md"
   primary_source_ids: ["src-p601-arxiv-1707-06347-ppo", "src-p601-wiki-john-schulman", "src-p601-wiki-thinking-machines-lab", "src-p601-openai-introducing-2015"]
 
 - id: andrej-karpathy
@@ -152,7 +152,7 @@
   decision_style_notes: "Bottom-up empirical builder favoring minimal inspectable codebases and transparent engineering intuition over bureaucratic layers."
   governance_control_notes: "Senior technical researcher without corporate voting control; commands unusually broad practitioner mindshare across open-source and enterprise engineering."
   key_tension_points: ["Returned to a closed-frontier lab pretraining team (Anthropic, 2026) after launching independent educator Eureka Labs", "Previously exited both Tesla (2022) and OpenAI (2024) at organizational scaling inflections"]
-  dossier_path: "content/people/cohort-1-2-scientists-and-ai-founders.md"
+  dossier_path: "content/people/figures/andrej-karpathy.md"
   primary_source_ids: ["src-p601-karpathy-about", "src-p601-wiki-andrej-karpathy", "src-p601-arxiv-1409-0575-imagenet"]
 
 - id: fei-fei-li
@@ -169,7 +169,7 @@
   decision_style_notes: "Institution-building scientist combining dataset creation, cross-disciplinary academic diplomacy, and targeted venture commercialization."
   governance_control_notes: "Co-director of Stanford HAI and co-founder of World Labs; bridges academic policy councils, corporate boards, and frontier startups."
   key_tension_points: ["Balancing public-interest academic advocacy at Stanford HAI with venture-backed commercialization at World Labs", "Advocating non-text spatial intelligence against pure LLM scaling orthodoxy"]
-  dossier_path: "content/people/cohort-1-2-scientists-and-ai-founders.md"
+  dossier_path: "content/people/figures/fei-fei-li.md"
   primary_source_ids: ["src-p601-stanford-feifei-profile", "src-p601-world-labs-blog", "src-p601-arxiv-1409-0575-imagenet", "src-p601-wiki-fei-fei-li"]
 
 - id: richard-sutton
@@ -186,7 +186,7 @@
   decision_style_notes: "Doctrinally rigorous theorist who consistently evaluates AI architectures against asymptotic generality and compute leverage."
   governance_control_notes: "Professor at University of Alberta and Chief Scientific Advisor at Amii; no hyperscaler board or voting control."
   key_tension_points: ["Skeptical of static supervised pretraining and human-imitation ceilings relative to experiential RL agents", "Note: public records list birth year as 1957 or 1958; canonical row records 1957 pending primary birth-certificate confirmation"]
-  dossier_path: "content/people/cohort-1-2-scientists-and-ai-founders.md"
+  dossier_path: "content/people/figures/richard-sutton.md"
   primary_source_ids: ["src-p601-sutton-bitter-lesson-2019", "src-p601-wiki-richard-sutton", "src-p601-acm-turing-2024-press"]
 
 # Cohort 2 — Frontier AI Lab Founders & CEOs (12)
@@ -204,7 +204,7 @@
   decision_style_notes: "High-velocity coalition builder and capital strategist linking sovereign funds, cloud hyperscalers, and silicon vendors into parallel multi-year commitments."
   governance_control_notes: "CEO of OpenAI Group PBC overseen by the OpenAI Foundation nonprofit board, which retains governance appointment powers after the October 2025 recapitalization."
   key_tension_points: ["November 2023 OpenAI board crisis and reversal", "Ongoing litigation and public disputes over nonprofit-to-PBC transition and safety-lead departures"]
-  dossier_path: "content/people/cohort-1-2-scientists-and-ai-founders.md"
+  dossier_path: "content/people/figures/sam-altman.md"
   primary_source_ids: ["src-p601-openai-structure-2025", "src-p601-openai-introducing-2015", "src-p601-wiki-sam-altman"]
 
 - id: greg-brockman
@@ -221,7 +221,7 @@
   decision_style_notes: "Hands-on technical operator emphasizing rapid engineering iteration, cluster reliability, and direct leadership alignment with Sam Altman."
   governance_control_notes: "Co-founder and President of OpenAI Group PBC; previously chaired OpenAI nonprofit board prior to the November 2023 governance crisis."
   key_tension_points: ["Board chairmanship removed in November 2023 before returning as President", "Concentration of operational scope across infrastructure, product, and engineering execution"]
-  dossier_path: "content/people/cohort-1-2-scientists-and-ai-founders.md"
+  dossier_path: "content/people/figures/greg-brockman.md"
   primary_source_ids: ["src-p601-openai-structure-2025", "src-p601-openai-introducing-2015", "src-p601-wiki-greg-brockman"]
 
 - id: mira-murati
@@ -238,7 +238,7 @@
   decision_style_notes: "Execution-oriented engineering leader bridging product usability and frontier research through deliberate senior-talent assembly."
   governance_control_notes: "Founder and CEO of Thinking Machines Lab PBC (structured as a public benefit corporation backed by a16z, Nvidia, AMD, Cisco, and Jane Street)."
   key_tension_points: ["Departed OpenAI in September 2024 amid corporate restructuring", "Balancing open-weight customizable platform positioning against closed-frontier compute races"]
-  dossier_path: "content/people/cohort-1-2-scientists-and-ai-founders.md"
+  dossier_path: "content/people/figures/mira-murati.md"
   primary_source_ids: ["src-p601-thinking-machines-blog", "src-p601-wiki-mira-murati", "src-p601-wiki-thinking-machines-lab"]
 
 - id: dario-amodei
@@ -255,7 +255,7 @@
   decision_style_notes: "Analytical physicist communicating frontier strategy through explicit scaling curves, probabilistic safety thresholds, and long-form technical essays."
   governance_control_notes: "Co-founder and CEO of Anthropic PBC, paired with a Long-Term Benefit Trust holding authority to select a share of board directors."
   key_tension_points: ["2021 co-founder exit from OpenAI over safety governance and commercialization pace", "Tension between strict export-control advocacy and intense commercial API competition"]
-  dossier_path: "content/people/cohort-1-2-scientists-and-ai-founders.md"
+  dossier_path: "content/people/figures/dario-amodei.md"
   primary_source_ids: ["src-p601-anthropic-company", "src-p601-anthropic-ltbt-2023", "src-p601-wiki-dario-amodei"]
 
 - id: daniela-amodei
@@ -272,7 +272,7 @@
   decision_style_notes: "Institutional operator prioritizing governance durability, risk controls, and high-trust enterprise adoption over hyperbolic marketing."
   governance_control_notes: "Co-founder and President of Anthropic PBC, working within the Long-Term Benefit Trust governance framework designed to check short-term profit pressure."
   key_tension_points: ["Co-led 2021 departure from OpenAI to establish independent safety-first governance", "Reconciling multibillion-dollar hyperscaler cloud partnerships with autonomous LTBT oversight"]
-  dossier_path: "content/people/cohort-1-2-scientists-and-ai-founders.md"
+  dossier_path: "content/people/figures/daniela-amodei.md"
   primary_source_ids: ["src-p601-anthropic-company", "src-p601-anthropic-ltbt-2023", "src-p601-wiki-daniela-amodei"]
 
 - id: demis-hassabis
@@ -289,7 +289,7 @@
   decision_style_notes: "Long-horizon scientific systems strategist balancing blue-sky biomedical breakthroughs against Alphabet global product deployment."
   governance_control_notes: "Executive leader inside Alphabet under Class B founder voting control; directs Google DeepMind research and Isomorphic Labs commercial drug-discovery arm."
   key_tension_points: ["Balancing methodical DeepMind scientific culture against rapid competitive release cadence post-ChatGPT", "Dual leadership spanning basic science (Nobel/AlphaFold) and commercial Alphabet Gemini integration"]
-  dossier_path: "content/people/cohort-1-2-scientists-and-ai-founders.md"
+  dossier_path: "content/people/figures/demis-hassabis.md"
   primary_source_ids: ["src-p601-nobel-chemistry-2024-hassabis", "src-p601-deepmind-about", "src-p601-wiki-demis-hassabis"]
 
 - id: shane-legg
@@ -306,7 +306,7 @@
   decision_style_notes: "Quiet, formally grounded theorist focused on rigorous definitions of general intelligence and staged safety governance rather than media prominence."
   governance_control_notes: "Co-founder and Chief AGI Scientist at Google DeepMind inside Alphabet; provides theoretical and safety-governance authority without voting stock control."
   key_tension_points: ["Bridging abstract mathematical AGI theory with hyperscaler product shipping deadlines", "Note: public records list birth year as 1973 or 1974; canonical row records 1973"]
-  dossier_path: "content/people/cohort-1-2-scientists-and-ai-founders.md"
+  dossier_path: "content/people/figures/shane-legg.md"
   primary_source_ids: ["src-p601-arxiv-0712-3329-universal-intel", "src-p601-deepmind-about", "src-p601-wiki-shane-legg"]
 
 - id: mark-zuckerberg
@@ -323,7 +323,7 @@
   decision_style_notes: "Willing to absorb multi-year public-equity drawdowns to preserve platform independence from competing closed ecosystems."
   governance_control_notes: "Per Meta SEC DEF 14A filings, controlled 61.0% of total voting power in 2025 (342.6M Class B shares, 99.8% of class) and 60.8% in 2026 (341.8M Class B shares) via 10-vote Class B stock vs. ~14% economic interest."
   key_tension_points: ["Large AI CapEx raises and off-balance-sheet SPV financing testing public-investor patience", "Internal tension between open-weight research culture (late-2025 exit of Yann LeCun) and closed-frontier monetization"]
-  dossier_path: "content/people/cohort-1-2-scientists-and-ai-founders.md"
+  dossier_path: "content/people/figures/mark-zuckerberg.md"
   primary_source_ids: ["src-p601-meta-def14a-2025-zuckerberg", "src-p601-wiki-mark-zuckerberg"]
 
 - id: liang-wenfeng
@@ -340,7 +340,7 @@
   decision_style_notes: "Low-publicity, internally funded research director hiring recent domestic graduates onto core architecture problems rather than copying SaaS product playbooks."
   governance_control_notes: "Founder and CEO financed internally through High-Flyer capital without external VC dilution, insulating long-horizon architecture R&D from quarterly monetization mandates."
   key_tension_points: ["Open-weight efficiency releases compressed Western closed-API margin expectations", "Operates under binding US semiconductor export restrictions and compute asymmetry"]
-  dossier_path: "content/people/cohort-1-2-scientists-and-ai-founders.md"
+  dossier_path: "content/people/figures/liang-wenfeng.md"
   primary_source_ids: ["src-p601-arxiv-2405-04434-deepseek-v2", "src-p601-wiki-liang-wenfeng", "src-p601-wiki-deepseek"]
 
 - id: arthur-mensch
@@ -357,7 +357,7 @@
   decision_style_notes: "Capital-efficient scientific pragmatist optimizing intelligence-per-inference-dollar and cultivating direct EU sovereign policy engagement."
   governance_control_notes: "Co-founder and CEO navigating independent European equity ownership alongside strategic cloud and enterprise distribution deals."
   key_tension_points: ["Advocated lighter compute-threshold rules during EU AI Act deliberations", "Competing on CapEx scale against US hyperscalers and Chinese open-weight labs"]
-  dossier_path: "content/people/cohort-1-2-scientists-and-ai-founders.md"
+  dossier_path: "content/people/figures/arthur-mensch.md"
   primary_source_ids: ["src-p601-mistral-about", "src-p601-wiki-arthur-mensch"]
 
 - id: elon-musk
@@ -374,7 +374,7 @@
   decision_style_notes: "High risk tolerance, compressed public timeline targets, aggressive hardware vertical integration, and direct cross-company resource allocation."
   governance_control_notes: "CEO and largest shareholder of Tesla and SpaceX (incl. SpaceX Super Intelligence), concentrating control over compute, launch, robotics, and distribution assets."
   key_tension_points: ["Federal litigation and public dispute with Sam Altman and OpenAI over nonprofit conversion", "Substantial historical variance between stated Optimus/FSD timeline targets and audited factory production rates"]
-  dossier_path: "content/people/cohort-1-2-scientists-and-ai-founders.md"
+  dossier_path: "content/people/figures/elon-musk.md"
   primary_source_ids: ["src-tesla-optimus-20k-week-2026", "src-p601-xai-company", "src-p601-wiki-elon-musk"]
 
 - id: mustafa-suleyman
@@ -391,7 +391,7 @@
   decision_style_notes: "Product-and-policy communicator blending consumer-assistant design with explicit public containment essays inside a hyperscaler platform."
   governance_control_notes: "CEO of Microsoft AI reporting within Microsoft executive structure; lacks voting stock control but steers Copilot and internal MAI model development."
   key_tension_points: ["2024 Microsoft–Inflection deal triggered UK CMA and US FTC/DOJ reverse-acquihire scrutiny", "Balancing public containment rhetoric with rapid hyperscaler consumer AI deployment"]
-  dossier_path: "content/people/cohort-1-2-scientists-and-ai-founders.md"
+  dossier_path: "content/people/figures/mustafa-suleyman.md"
   primary_source_ids: ["src-p601-suleyman-microsoft-ai", "src-p601-wiki-mustafa-suleyman"]
 
 # Cohort 3 — Robotics & Embodied AI Leaders (7 dedicated; + elon-musk Cross-Cohort Bridge in Cohort 2)
@@ -409,7 +409,7 @@
   decision_style_notes: "High-velocity capital raiser and serial founder prioritizing aggressive demonstration cadence, vertical stack ownership, and parallel multi-venture bets."
   governance_control_notes: "Founder and CEO of privately held Figure AI (and founder of Cover and Hark); wields direct executive control without public-market quarterly reporting constraints."
   key_tension_points: ["Wide divergence between Figure AI claimed 100,000-unit annual production ambition and ~500 verified annual shipments (200x ratio in Ring 2B SQLite)", "Attention split across parallel startups (Figure AI, Cover, Hark) alongside public October 2025 forecast that every home will have a humanoid within 10 years"]
-  dossier_path: "content/people/cohort-3-4-robotics-and-hardware-stewards.md"
+  dossier_path: "content/people/figures/brett-adcock.md"
   primary_source_ids: ["src-p602-figure-home-company", "src-p602-wiki-brett-adcock", "src-p602-wiki-figure-ai"]
 
 - id: wang-xingxing
@@ -426,7 +426,7 @@
   decision_style_notes: "Hands-on hardware engineer citing Marc Raibert as an inspiration, known for aggressive BOM compression and notably candid public commentary that general humanoid autonomy lags hardware readiness."
   governance_control_notes: "Founder, CEO, and CTO steering vertically integrated Hangzhou manufacturing lines aligned with Chinese domestic robotics standardization and industrial-policy priorities."
   key_tension_points: ["Balancing high hardware shipment volumes (research, education, media demos) against still-immature autonomous industrial ROI", "Heightened Western dual-use and export-security scrutiny over low-cost Chinese quadruped and humanoid platforms"]
-  dossier_path: "content/people/cohort-3-4-robotics-and-hardware-stewards.md"
+  dossier_path: "content/people/figures/wang-xingxing.md"
   primary_source_ids: ["src-p602-unitree-about", "src-p602-wiki-wang-xingxing", "src-p602-wiki-unitree-robotics"]
 
 - id: peng-zhihui
@@ -443,7 +443,7 @@
   decision_style_notes: "Blends rapid embedded-hardware prototyping with Shanghai automotive/electronics supply-chain discipline and teleoperation data-collection infrastructure."
   governance_control_notes: "Co-founder and CTO partnering alongside co-founder/CEO Deng Taihua inside privately held AgiBot Innovation (Shanghai) Technology Co., Ltd.; zero US public-equity voting exposure."
   key_tension_points: ["Converting rapid volume shipments into durable high-margin factory productivity across 3C assembly and service lines", "Public-record biographical gaps: English Wikipedia lacks a standalone Peng Zhihui entry (records anchored to AgiBot corporate page and Wikipedia corporate entry; canonical birth year 1993 retained from seed pending primary Chinese registry citation)"]
-  dossier_path: "content/people/cohort-3-4-robotics-and-hardware-stewards.md"
+  dossier_path: "content/people/figures/peng-zhihui.md"
   primary_source_ids: ["src-p602-agibot-about", "src-p602-wiki-agibot"]
 
 - id: marc-raibert
@@ -460,7 +460,7 @@
   decision_style_notes: "Research-driven perfectionist prioritizing physically rigorous dynamic capability, hardware durability, and decade-scale scientific foundations over compressed commercial hype cycles."
   governance_control_notes: "Non-controlling institute executive director and subsidiary chairman under Hyundai Motor Group corporate ownership, separating long-horizon R&D at RAI Institute from commercial deployment at Boston Dynamics."
   key_tension_points: ["Four-decade tension between long-horizon dynamic-robotics research timelines and successive parent-company ROI mandates (Google X, SoftBank, Hyundai)", "Sharp 300x ratio between Boston Dynamics Electric Atlas 30,000-unit annual ambition and ~100 verified early units in Ring 2B SQLite"]
-  dossier_path: "content/people/cohort-3-4-robotics-and-hardware-stewards.md"
+  dossier_path: "content/people/figures/marc-raibert.md"
   primary_source_ids: ["src-p602-rai-team-raibert", "src-p602-bd-about", "src-p602-wiki-marc-raibert", "src-p602-wiki-boston-dynamics"]
 
 - id: sergey-levine
@@ -477,7 +477,7 @@
   decision_style_notes: "Empirically driven algorithmic researcher focusing on scalable data-driven control laws and cross-embodiment generalization rather than betting on a single proprietary humanoid chassis."
   governance_control_notes: "Co-founder at privately held Physical Intelligence alongside tenured UC Berkeley EECS faculty chair; holds scientific/founder influence without controlling hardware manufacturing chokepoints."
   key_tension_points: ["Horizontal software/VLA-first model vs. vertically integrated humanoid OEMs (Tesla, Figure, Unitree, AgiBot) capturing proprietary fleet telemetry", "Note: public records checked on 2026-12-29 omit a confirmed birth year; canonical row records birth_year: null rather than speculating"]
-  dossier_path: "content/people/cohort-3-4-robotics-and-hardware-stewards.md"
+  dossier_path: "content/people/figures/sergey-levine.md"
   primary_source_ids: ["src-p602-berkeley-sergey-levine", "src-p602-rail-sergey-levine", "src-p602-wiki-sergey-levine", "src-p602-arxiv-2604-15483-pi07", "src-p602-arxiv-2401-12963-autort"]
 
 - id: karol-hausman
@@ -494,7 +494,7 @@
   decision_style_notes: "Cross-institutional research leader blending Google-scale robotics datasets with rapid startup iteration on dexterous household and commercial manipulation tasks."
   governance_control_notes: "Co-founder and CEO of venture-backed Physical Intelligence while maintaining Stanford adjunct teaching affiliation; software-layer independence exposes the firm to partner-hardware supply dependencies."
   key_tension_points: ["Translating impressive short-clip manipulation demos (laundry, espresso machines in π0.7) into multi-shift industrial MTBF reliability", "Note: public records checked on 2026-12-29 omit a confirmed birth year; canonical row records birth_year: null"]
-  dossier_path: "content/people/cohort-3-4-robotics-and-hardware-stewards.md"
+  dossier_path: "content/people/figures/karol-hausman.md"
   primary_source_ids: ["src-p602-wiki-karol-hausman", "src-p602-arxiv-2604-15483-pi07", "src-p602-arxiv-2401-12963-autort"]
 
 - id: bernt-bornich
@@ -511,7 +511,7 @@
   decision_style_notes: "Hardware-safety contrarian rejecting rigid high-gear industrial actuators for softer tendon-driven home-safe mechanics paired with remote-assistance/data-flywheel deployment strategies."
   governance_control_notes: "Founder and CEO of privately held Norwegian-American 1X Technologies (backed by OpenAI Startup Fund and venture investors); faces tight consumer-safety liability thresholds."
   key_tension_points: ["Home-deployment safety, privacy, and teleoperation-data reliance vs. industrial-factory revenue bridges", "50x gap between 10,000-unit production target and ~200 verified annual shipments; public records checked on 2026-12-29 omit a confirmed birth year (recorded as null)"]
-  dossier_path: "content/people/cohort-3-4-robotics-and-hardware-stewards.md"
+  dossier_path: "content/people/figures/bernt-bornich.md"
   primary_source_ids: ["src-p602-1x-about", "src-p602-1x-discover", "src-p602-wiki-1x-technologies"]
 
 # Cohort 4 — Hardware & Supply-Chain SPOF Stewards (9)
@@ -529,7 +529,7 @@
   decision_style_notes: "Founder-CEO operating an ultra-flat direct-report hierarchy with rapid annual silicon cadences and explicit full-stack software-plus-networking co-design."
   governance_control_notes: "Per NVIDIA 2025 DEF 14A, beneficially owned 922,922,938 shares (3.77% of common stock) with no dual-class super-voting stock; power stems from 33-year founder legitimacy, CUDA lock-in, and frontier GPU allocation discretion."
   key_tension_points: ["FY2026 ASC 280 concentration: 36% of NVIDIA revenue derived from top disclosed customers who are simultaneously funding custom ASICs (Broadcom/AMD/TPU/Trainium)", "Caught between tightening US semiconductor export controls to China and Chinese domestic Ascend substitution"]
-  dossier_path: "content/people/cohort-3-4-robotics-and-hardware-stewards.md"
+  dossier_path: "content/people/figures/jensen-huang.md"
   primary_source_ids: ["src-p602-nvidia-bio-huang", "src-p602-nvda-def14a-2025", "src-p602-wiki-jensen-huang"]
 
 - id: morris-chang
@@ -546,7 +546,7 @@
   decision_style_notes: "Long-horizon institutional strategist anchoring capital commitments on strict customer-trust neutrality, ecosystem density, and candid engineering cost realism."
   governance_control_notes: "Retired founder holding no active board chair post since June 2018, yet his pure-play trust doctrine continues to define TSMC governance and customer-neutral allocation rules."
   key_tension_points: ["Publicly cautioned that semiconductor reshoring outside Taiwan science-park ecosystems confronts severe unit-cost, supply-chain, and workforce hurdles"]
-  dossier_path: "content/people/cohort-3-4-robotics-and-hardware-stewards.md"
+  dossier_path: "content/people/figures/morris-chang.md"
   primary_source_ids: ["src-p602-chm-morris-chang", "src-p602-tsmc-20f-fy2022", "src-p602-mit-tsmc-morris-chang", "src-p602-wiki-morris-chang"]
 
 - id: cc-wei
@@ -563,7 +563,7 @@
   decision_style_notes: "Disciplined operational realist pairing verified multi-year hyperscaler demand gates with steady $29B–$41B annual CapEx deployment rather than speculative oversupply."
   governance_control_notes: "Combined Chairman & CEO of TSMC (one-share-one-vote public company), stewarding the highest-impact physical SPOF node in our 19-node DAG (tsmc-advanced-node: 90% concentration, 7-yr diversify lead time, 60-mo est. global halt)."
   key_tension_points: ["Rationing scarce CoWoS packaging and leading-edge 3nm/2nm wafers among fierce AI rivals (NVIDIA, AMD, Broadcom, Apple, hyperscaler ASICs)", "Balancing Taiwan core-node economics against geopolitically mandated fab builds in Arizona, Japan, and Germany"]
-  dossier_path: "content/people/cohort-3-4-robotics-and-hardware-stewards.md"
+  dossier_path: "content/people/figures/cc-wei.md"
   primary_source_ids: ["src-p602-tsmc-executives-dir", "src-p602-tsmc-20f-fy2023", "src-p602-mit-tsmc-morris-chang"]
 
 - id: christophe-fouquet
@@ -580,7 +580,7 @@
   decision_style_notes: "Measured systems-engineering executive defending multi-decade optical/laser supplier interdependencies (Zeiss, TRUMPF, Cymer) against abrupt geopolitical fragmentation."
   governance_control_notes: "CEO & Chair of Management Board at ASML (100% single-company global EUV monopoly; 10-yr diversify lead time, 48-mo global halt in DAG) operating under Dutch, EU, and US extraterritorial export-licensing statutes."
   key_tension_points: ["Navigating bilateral US-Dutch pressure over DUV servicing and shipments to China vs. 61.2% top-customer concentration (FY2025) and commercial R&D funding cycles", "Note: excluded Wikipedia slug Christophe_Fouquet because it documents a French Olympic bobsledder born 1975 rather than ASML CEO born 1973"]
-  dossier_path: "content/people/cohort-3-4-robotics-and-hardware-stewards.md"
+  dossier_path: "content/people/figures/christophe-fouquet.md"
   primary_source_ids: ["src-p602-asml-management-board", "src-p602-asml-20f-fy2024"]
 
 - id: peter-wennink
@@ -597,7 +597,7 @@
   decision_style_notes: "Finance-trained industrial strategist who treated high-uncertainty deep-tech bets (EUV) as ecosystem-shared balance-sheet commitments while publicly warning against abrupt decoupling."
   governance_control_notes: "Former CEO (2013–2024) with zero ongoing ASML executive authority; wields significant Dutch and European industrial-policy advisory influence via the Wennink Report and corporate supervisory boards."
   key_tension_points: ["Tension between outspoken free-trade / China-market openness rhetoric during ASML tenure and escalating national-security export-control mandates", "Post-retirement policy push urging higher European risk appetite for deep-tech infrastructure against domestic fiscal conservatism"]
-  dossier_path: "content/people/cohort-3-4-robotics-and-hardware-stewards.md"
+  dossier_path: "content/people/figures/peter-wennink.md"
   primary_source_ids: ["src-p602-asml-management-board", "src-p602-asml-20f-fy2024", "src-p602-rapport-wennink-2025", "src-p602-wiki-peter-wennink"]
 
 - id: hock-tan
@@ -614,7 +614,7 @@
   decision_style_notes: "Returns-obsessed operator combining private-equity-grade acquisition integration with selective multi-year co-design bets for hyperscaler custom AI silicon."
   governance_control_notes: "Per Broadcom 2026 DEF 14A (March 2, 2026), serves as President, CEO, and Director (age 74, director since 2006) under independent Chairman Henry Samueli, holding 908,474 shares (<1% ownership) while commanding high equity-incentive alignment."
   key_tension_points: ["Extreme customer concentration across a handful of hyperscaler custom-ASIC programs competing directly with NVIDIA merchant GPUs", "Note: public records vary by 1 year on birth year (1951 or 1952; age 74 on March 2, 2026 proxy supports 1951/early 1952; canonical row records 1951)"]
-  dossier_path: "content/people/cohort-3-4-robotics-and-hardware-stewards.md"
+  dossier_path: "content/people/figures/hock-tan.md"
   primary_source_ids: ["src-p602-broadcom-def14a-2026", "src-p602-broadcom-def14a-2025", "src-p602-wiki-hock-tan"]
 
 - id: lisa-su
@@ -631,7 +631,7 @@
   decision_style_notes: "Technically fluent semiconductor CEO prioritizing disciplined multi-generation roadmap reliability, chiplet packaging modularity, and strategic anchor-customer deals."
   governance_control_notes: "Per AMD 2026 DEF 14A (March 27, 2026), Chair, President & CEO (age 56) holding 4,305,973 shares (<1%) under conventional one-share-one-vote public governance."
   key_tension_points: ["FY2025 OpenAI 6 GW supply deal paired with a 160M-share $0.01 warrant intensified scholarly debate over circular customer-financing incentives in AI hardware", "Competing simultaneously against NVIDIA CUDA software moat and hyperscaler internal ASICs while navigating US-China export rules"]
-  dossier_path: "content/people/cohort-3-4-robotics-and-hardware-stewards.md"
+  dossier_path: "content/people/figures/lisa-su.md"
   primary_source_ids: ["src-p602-amd-def14a-2026", "src-p602-amd-10k-fy2025", "src-p602-wiki-lisa-su"]
 
 - id: ren-zhengfei
@@ -648,7 +648,7 @@
   decision_style_notes: "Long-horizon crisis strategist advocating foundational mathematics and physics investment while substituting system-level clustering and packaging for restricted single-die lithography."
   governance_control_notes: "Retains ~1% personal equity inside Huawei Investment & Holding alongside a trade-union employee-shareholding committee holding the remainder, insulating multi-year R&D spending from public-equity quarterly pressure."
   key_tension_points: ["Central focus of US-China technological decoupling and allied security restrictions", "Yield and energy-efficiency gap between domestic SMIC/Ascend parallel silicon and EUV-enabled TSMC/NVIDIA frontier nodes"]
-  dossier_path: "content/people/cohort-3-4-robotics-and-hardware-stewards.md"
+  dossier_path: "content/people/figures/ren-zhengfei.md"
   primary_source_ids: ["src-p602-huawei-exec-ren-zhengfei", "src-p602-huawei-annual-report-2024", "src-p602-wiki-ren-zhengfei", "src-p602-wiki-huawei"]
 
 - id: chey-tae-won
@@ -665,7 +665,7 @@
   decision_style_notes: "Conglomerate capital allocator willing to absorb severe DRAM downturn losses to lock in next-generation HBM co-packaging leadership and sovereign-scale AI partnerships."
   governance_control_notes: "Chairman of SK Group (SK Inc. holding structure) and Chairman of KCCI; exercises chaebol group-level strategic oversight over SK hynix without conventional Western dispersed-shareholder governance."
   key_tension_points: ["Cyclical capital-intensity risk if AI HBM demand pauses while multi-billion-dollar fab commitments ramp across Korea and Indiana", "Concentration of advanced HBM supply inside South Korea exposed to regional geopolitical risk alongside chaebol governance reform debates"]
-  dossier_path: "content/people/cohort-3-4-robotics-and-hardware-stewards.md"
+  dossier_path: "content/people/figures/chey-tae-won.md"
   primary_source_ids: ["src-p602-wiki-chey-tae-won", "src-p602-sk-group-wiki", "src-p602-sk-hynix-wiki"]
 
 # Cohort 5 — Hyperscaler Capital & Cloud Allocators (5 dedicated; + mark-zuckerberg Cross-Cohort Bridge in Cohort 2)
@@ -683,7 +683,7 @@
   decision_style_notes: "Diplomatic institutional strategist combining balance-sheet partnerships, cloud-distribution lock-in, and multi-model hedging to absorb frontier uncertainty without founding-equity control."
   governance_control_notes: "Per Microsoft 2025 DEF 14A (2025-10-21), Chairman and CEO (age 58, director since 2014) under conventional one-share-one-vote public governance ($96.497M FY2025 total compensation incl. $84.245M stock awards); exercises vast CapEx allocation authority without dual-class voting rights."
   key_tension_points: ["Contractual renegotiation and exclusivity tension with OpenAI alongside Stargate compute diversification", "Antitrust scrutiny by FTC/DOJ and UK CMA over the 2024 Inflection AI reverse-acquihire structure"]
-  dossier_path: "content/people/cohort-5-7-capital-and-policy-brokers.md"
+  dossier_path: "content/people/figures/satya-nadella.md"
   primary_source_ids: ["src-p603-msft-def14a-2025", "src-p603-msft-bio-nadella", "src-p603-wiki-satya-nadella"]
 
 - id: sundar-pichai
@@ -700,7 +700,7 @@
   decision_style_notes: "Consensus-oriented institutional operator prioritizing ecosystem continuity, proprietary TPU unit economics, and regulatory durability over provocative public rhetoric."
   governance_control_notes: "Per Alphabet 2025 DEF 14A (2025-04-25), CEO holding 227,560 Class A shares (<1%), operating under co-founders Larry Page (27.1% total voting power) and Sergey Brin (25.2%), who together control 52.3% voting power via 10-vote Class B shares."
   key_tension_points: ["Federal DOJ antitrust rulings threatening Search distribution defaults alongside EU DMA compliance pressures", "Defending high-margin Search ad economics while absorbing surging TPU/data-center CapEx and zero-click AI query shifts"]
-  dossier_path: "content/people/cohort-5-7-capital-and-policy-brokers.md"
+  dossier_path: "content/people/figures/sundar-pichai.md"
   primary_source_ids: ["src-p603-googl-def14a-2025", "src-p603-alphabet-bio-pichai", "src-p603-wiki-sundar-pichai"]
 
 - id: andy-jassy
@@ -717,7 +717,7 @@
   decision_style_notes: "Structured written-memo operator rooted in AWS building-block primitives, insisting on customer-driven ROI and optionality across model providers rather than single-lab exclusivity."
   governance_control_notes: "Per Amazon 2025 DEF 14A (2025-04-10), President, CEO and Director beneficially owning 2,194,288 shares (<1%; $1.597M FY2024 summary comp), alongside Executive Chair Jeff Bezos holding 1,021,742,026 shares (9.6%) under one-share-one-vote public governance."
   key_tension_points: ["FY2025 $131.819B CapEx surge and $96.373B uncommenced lease commitments compressing reported free cash flow to $7.695B", "Balancing neutral multi-model AWS Bedrock hosting with deep equity/compute alignment to Anthropic"]
-  dossier_path: "content/people/cohort-5-7-capital-and-policy-brokers.md"
+  dossier_path: "content/people/figures/andy-jassy.md"
   primary_source_ids: ["src-p603-amzn-def14a-2025", "src-p603-wiki-andy-jassy"]
 
 - id: larry-ellison
@@ -734,7 +734,7 @@
   decision_style_notes: "High-conviction founder-controller willing to deploy extreme balance-sheet leverage, rapid CapEx expansion, and pledged-equity structures to leapfrog incumbent cloud capacity."
   governance_control_notes: "Per Oracle 2025 DEF 14A (2025-09-26), Founder, Executive Chair, CTO and largest stockholder holding ~40.6%-40.9% of common stock (1.158B-1.167B shares) under one-share-one-vote governance, with 346,000,000 shares pledged as collateral securing personal indebtedness."
   key_tension_points: ["346M pledged shares creating potential personal-margin/governance sensitivity under severe equity drawdowns", "Elevated Oracle leverage, debt-tag shifts, and lessor debt-guarantee exposures supporting OCI AI buildout ($3.3B guarantee in structured_financing_deals)"]
-  dossier_path: "content/people/cohort-5-7-capital-and-policy-brokers.md"
+  dossier_path: "content/people/figures/larry-ellison.md"
   primary_source_ids: ["src-p603-orcl-def14a-2025", "src-p603-oracle-bio-ellison", "src-p603-wiki-larry-ellison"]
 
 - id: masayoshi-son
@@ -751,7 +751,7 @@
   decision_style_notes: "Unusually high risk tolerance favoring blockbuster top-down capital commitments and founder intuition over diversified portfolio sizing or quarterly earnings smoothing."
   governance_control_notes: "Founder, Chairman and CEO of SoftBank Group Corp. (Tokyo-listed holding company), steering Arm majority ownership, Vision Fund LP capital, and leveraged holding-company borrowing toward global AI infrastructure."
   key_tension_points: ["Historical cyclical volatility from concentrated, leverage-amplified tech bets (dot-com crash, WeWork/Vision Fund) recurring inside Stargate/OpenAI commitments", "Execution risk between multi-hundred-billion announced Stargate targets and verifiable power/grid/financing closes"]
-  dossier_path: "content/people/cohort-5-7-capital-and-policy-brokers.md"
+  dossier_path: "content/people/figures/masayoshi-son.md"
   primary_source_ids: ["src-p603-softbank-bio-son", "src-p603-wiki-masayoshi-son", "src-p603-wiki-softbank-group"]
 
 # Cohort 6 — Private-Credit & Venture Capital Brokers (8 dedicated; nat-friedman split from daniel-gross)
@@ -769,7 +769,7 @@
   decision_style_notes: "Structured-credit pragmatist translating hyperscaler investment-grade tenancy commitments into long-duration private-credit and real-assets yields funded by institutional and BDC/insurer pools."
   governance_control_notes: "Per Blue Owl 2026 DEF 14A (2026-04-17), Chairman of the Board and Co-CEO (age 63, $29.237M FY2025 total comp); Class C and Class D Shares held by Principals collectively control 80% of total voting power of all capital stock."
   key_tension_points: ["Super-voting 80% Principal control alongside rapid migration of multi-decade AI data-center risk into private-credit/BDC balance sheets (e.g., KAM/IPI/OBDC $329.9B channel)", "Birth year unverified in checked public records (age 63 on April 2026 proxy supports 1962/1963; stored honestly as null)"]
-  dossier_path: "content/people/cohort-5-7-capital-and-policy-brokers.md"
+  dossier_path: "content/people/figures/doug-ostrover.md"
   primary_source_ids: ["src-p603-owl-def14a-latest", "src-p603-owl-10k-latest", "src-p603-wiki-blue-owl-capital"]
 
 - id: marc-rowan
@@ -786,7 +786,7 @@
   decision_style_notes: "Balance-sheet architect pairing long-duration fixed-annuity liabilities (Athene) with senior bespoke corporate/infrastructure credit assets priced above public bond spreads."
   governance_control_notes: "Per Apollo 2026 DEF 14A (2026-04-24), Chair and CEO (age 63) beneficially owning 34,198,816 shares (5.9%) under conventional one-share-one-vote governance following Apollo 2022 Athene merger and governance simplification."
   key_tension_points: ["Systemic scrutiny over insurer-affiliated private credit and NAIC capital-charge gaps (94x wedge in Ring 2 P4.16) even as Athene reports 441% RBC buffer", "Maturity mismatch risk if 15-30 year AI fab/data-center assets suffer faster GPU-obsolescence repricing than annuity liabilities"]
-  dossier_path: "content/people/cohort-5-7-capital-and-policy-brokers.md"
+  dossier_path: "content/people/figures/marc-rowan.md"
   primary_source_ids: ["src-p603-apo-def14a-latest", "src-p603-wiki-marc-rowan", "src-p603-wiki-apollo-global"]
 
 - id: reid-hoffman
@@ -803,7 +803,7 @@
   decision_style_notes: "Network-theoretic venture builder operating across interlocking board seats, venture partnerships, and founding roles to accelerate ecosystem adoption while advocating broad civic access."
   governance_control_notes: "Partner at Greylock Partners and Microsoft Board Director (non-controlling); exemplifies cross-entity board/investor interlocks bridging frontier labs (OpenAI/Inflection), hyperscalers (Microsoft), and biotech AI (Manas AI)."
   key_tension_points: ["Conflict-of-interest scrutiny over interlocking board/founder positions spanning Microsoft, OpenAI, and Inflection AI reverse-acquihire", "Optimistic Superagency narrative vs. labor-displacement and concentration warnings from academic peers"]
-  dossier_path: "content/people/cohort-5-7-capital-and-policy-brokers.md"
+  dossier_path: "content/people/figures/reid-hoffman.md"
   primary_source_ids: ["src-p603-greylock-bio-hoffman", "src-p603-wiki-reid-hoffman", "src-p603-wiki-greylock"]
 
 - id: peter-thiel
@@ -820,7 +820,7 @@
   decision_style_notes: "Concentrated contrarian capital allocator backing non-consensus, defense-aligned, and winner-take-most infrastructure franchises with long holding horizons."
   governance_control_notes: "Per Palantir 2026 DEF 14A (2026-04-24), Co-Founder & Chairman (age 58) holding 68.9M Class A (3.0%), 29.1M Class B (29.1%), and 335,000 Class F shares (33.3% of class) inside a 3-founder Voting Trust (1,005,000 Class F shares) controlling 49.999999% of total voting power."
   key_tension_points: ["Perpetual Founder Voting Trust insulation from public-shareholder dissent at Palantir alongside rising sovereign-defense procurement dependency", "Ideological tension between libertarian founder-autonomy rhetoric and deep reliance on state intelligence/military contracts"]
-  dossier_path: "content/people/cohort-5-7-capital-and-policy-brokers.md"
+  dossier_path: "content/people/figures/peter-thiel.md"
   primary_source_ids: ["src-p603-pltr-def14a-latest", "src-p603-foundersfund-bio-thiel", "src-p603-wiki-peter-thiel"]
 
 - id: marc-andreessen
@@ -837,7 +837,7 @@
   decision_style_notes: "High-conviction narrative strategist coupling massive multi-stage venture funds with explicit public policy advocacy and portfolio-services scaling."
   governance_control_notes: "Co-founder and General Partner at privately held Andreessen Horowitz alongside corporate board seats (e.g., Meta Platforms); no personal super-voting control of hyperscaler equities."
   key_tension_points: ["Public advocacy against frontier safety licensing coincides financially with VC stakes across open-weight and defense-AI startups (and potential conflict with hyperscaler board duties)", "Sharp ideological clash with precautionary safety architects (Hinton, Bengio, Khan) over risk externalities"]
-  dossier_path: "content/people/cohort-5-7-capital-and-policy-brokers.md"
+  dossier_path: "content/people/figures/marc-andreessen.md"
   primary_source_ids: ["src-p603-a16z-bio-andreessen", "src-p603-a16z-techno-optimist", "src-p603-wiki-marc-andreessen"]
 
 - id: vinod-khosla
@@ -854,7 +854,7 @@
   decision_style_notes: "First-principles contrarian embracing extreme failure rates in pursuit of civilizational-scale technological discontinuities across compute, energy, and biotech."
   governance_control_notes: "Founder and managing principal of privately held Khosla Ventures; notable early OpenAI institutional backer exercising reputational and LP-capital influence rather than public-company voting shares."
   key_tension_points: ["Vocal support for aggressive closed-lab frontier velocity vs. open-weight/regulatory-capture critiques from peers like Marc Andreessen and Yann LeCun", "Public predictions of 80%-task automation test political acceptability and aggregate-demand transition constraints (Ring 2 P4.23)"]
-  dossier_path: "content/people/cohort-5-7-capital-and-policy-brokers.md"
+  dossier_path: "content/people/figures/vinod-khosla.md"
   primary_source_ids: ["src-p603-khosla-bio-vinod", "src-p603-wiki-vinod-khosla"]
 
 - id: nat-friedman
@@ -871,7 +871,7 @@
   decision_style_notes: "Developer-centric operator bridging open-source community stewardship, high-velocity angel investing, and pragmatic frontier product execution."
   governance_control_notes: "Head of Product at Meta Superintelligence Labs inside Meta Platforms (under Mark Zuckerberg 60.8%-61.0% dual-class voting control); previously controlled GitHub operations under Microsoft and co-led private NFDG capital."
   key_tension_points: ["Transition from independent open-science/VC backer (NFDG) into closed/hybrid hyperscaler product leadership via mid-2025 talent-and-fund buyout", "Distinct role split from former NFDG co-partner Daniel Gross preserves accurate SSI/Meta Superintelligence graph edges in P6.04"]
-  dossier_path: "content/people/cohort-5-7-capital-and-policy-brokers.md"
+  dossier_path: "content/people/figures/nat-friedman.md"
   primary_source_ids: ["src-p603-github-friedman-exit", "src-p603-wiki-nat-friedman", "src-p603-wiki-meta-superintelligence"]
 
 - id: daniel-gross
@@ -888,7 +888,7 @@
   decision_style_notes: "Operator-investor moving fluidly across seed grantmaking (AI Grant), pure-research lab founding (SSI), and hyperscaler compute procurement (Meta Compute)."
   governance_control_notes: "Leads Meta Compute inside Meta Platforms (under Mark Zuckerberg super-voting control); stepped down from SSI CEO seat in mid-2025, illustrating hyperscaler balance-sheet gravity pulling founder-investors inside Big Tech."
   key_tension_points: ["Departure from safety-isolated SSI co-founding role into hyperscaler compute buildout only 12 months after launch", "Potential ecosystem overlap across pre-2025 personal angel investments (CoreWeave, Perplexity, Character.AI) and Meta compute strategy"]
-  dossier_path: "content/people/cohort-5-7-capital-and-policy-brokers.md"
+  dossier_path: "content/people/figures/daniel-gross.md"
   primary_source_ids: ["src-p603-wiki-daniel-gross", "src-p603-wiki-meta-superintelligence"]
 
 # Cohort 7 — Institutional Safety, Export-Control & Antitrust Policy Architects (7 dedicated: Safety 2, Export/Fed 3, Antitrust 2)
@@ -906,7 +906,7 @@
   decision_style_notes: "Startup-operator turned institutional builder prioritizing empirical pre-deployment testing, technical staff hiring inside government, and international evaluation coordination."
   governance_control_notes: "Chair of the UK AI Security Institute (AISI, non-statutory executive body inside DSIT) operating under UK public transparency rules for declared outside venture interests; no binding licensing veto power."
   key_tension_points: ["Tension between commercial VC partnerships (Plural) and independent sovereign evaluator neutrality managed via declared-interest disclosures", "Strategic 2025 narrowing away from broader social harms toward national security drew both praise for rigor and critique for dropping bias/democracy audits; birth year unverified in checked records (null)"]
-  dossier_path: "content/people/cohort-5-7-capital-and-policy-brokers.md"
+  dossier_path: "content/people/figures/ian-hogarth.md"
   primary_source_ids: ["src-p603-aisi-about", "src-p603-wiki-ian-hogarth"]
 
 - id: beth-barnes
@@ -923,7 +923,7 @@
   decision_style_notes: "Methodologically conservative evaluator publishing reproducible task suites, confidence intervals, and explicit methodological caveats rather than sensationalist headlines."
   governance_control_notes: "Founder and CEO of 501(c)(3) nonprofit METR; relies on voluntary pre-deployment access agreements with commercial frontier labs rather than statutory subpoena or halt authority."
   key_tension_points: ["Structural independence risk when nonprofit evaluators rely on voluntary frontier-lab API access and philanthropic funding", "Rapidly saturating coding/autonomy benchmarks force continuous recalibration; birth year unverified in checked public records (null)"]
-  dossier_path: "content/people/cohort-5-7-capital-and-policy-brokers.md"
+  dossier_path: "content/people/figures/beth-barnes.md"
   primary_source_ids: ["src-p603-metr-about", "src-p603-wiki-metr"]
 
 - id: gina-raimondo
@@ -940,7 +940,7 @@
   decision_style_notes: "Pragmatic technocratic executive blending venture-finance fluency with federal subsidy allocation and statutory BIS export-licensing instruments."
   governance_control_notes: "Anchored to defining policy institution us-commerce (Secretary 2021-2025, term ended Jan 2025); currently holds zero statutory authority, operating from RAISE US and CFR."
   key_tension_points: ["Balancing national-security BIS export bans (which accelerated domestic Chinese Ascend/SMIC R&D) against U.S. chipmaker commercial R&D revenues", "CHIPS Act domestic fab cost/workforce overruns vs. Taiwan science-park efficiency (cross-check Morris Chang P6.02); commerce.gov bio returned WAF-403 (honest null SHA)"]
-  dossier_path: "content/people/cohort-5-7-capital-and-policy-brokers.md"
+  dossier_path: "content/people/figures/gina-raimondo.md"
   primary_source_ids: ["src-p603-commerce-raimondo", "src-p603-cfr-raimondo", "src-p603-raiseus-about", "src-p603-wiki-gina-raimondo", "src-p603-fedreg-eo14110"]
 
 - id: jake-sullivan
@@ -957,7 +957,7 @@
   decision_style_notes: "Grand-strategy attorney framing frontier semiconductors and foundation models explicitly as force-multiplying national-security assets rather than neutral commercial goods."
   governance_control_notes: "Anchored to defining policy institution us-white-house (NSA 2021-2025, term ended Jan 2025); currently holds academic appointments at Harvard Kennedy School and UNH Carsey School with no executive statutory power."
   key_tension_points: ["Expanding yard creep from leading-edge logic into HBM, DUV, and allied FDPR rules strained relations with Dutch/Japanese/Korean partners", "EO 14110 reporting framework was swiftly rescinded by EO 14179 (January 2025), exposing executive-order vulnerability to partisan swings"]
-  dossier_path: "content/people/cohort-5-7-capital-and-policy-brokers.md"
+  dossier_path: "content/people/figures/jake-sullivan.md"
   primary_source_ids: ["src-p603-bidenwh-sullivan", "src-p603-hks-belfer-sullivan", "src-p603-wiki-jake-sullivan", "src-p603-fedreg-eo14110"]
 
 - id: david-sacks
@@ -974,7 +974,7 @@
   decision_style_notes: "Blunt venture-operator communicator arguing against precautionary licensing burdens that entrench incumbent frontier labs, paired with aggressive federal-level AI/crypto competitiveness framing."
   governance_control_notes: "Multi-cohort policy/capital bridge: incumbent Co-Chair of PCAST (advisory, alongside Michael Kratsios) and GP at Craft Ventures; completed Special Advisor for AI and Crypto term March 26, 2026 without independent statutory rulemaking authority."
   key_tension_points: ["Conflict-of-interest scrutiny over simultaneous venture-capital stakes (Craft Ventures) and White House AI/crypto advisory leadership", "Rescinding EO 14110 safety reporting via EO 14179 drew praise for competitiveness while raising bipartisan debate over external safety oversight — even as BIS export controls (91 FR 74970) remained tight"]
-  dossier_path: "content/people/cohort-5-7-capital-and-policy-brokers.md"
+  dossier_path: "content/people/figures/david-sacks.md"
   primary_source_ids: ["src-p603-craft-bio-sacks", "src-p603-fedreg-eo14179", "src-p603-wiki-david-sacks"]
 
 - id: lina-khan
@@ -991,7 +991,7 @@
   decision_style_notes: "Doctrinally rigorous legal scholar shifting antitrust focus from narrow short-term consumer-price tests toward structural power, vertical bottlenecks, and labor/creator ecosystem fairness."
   governance_control_notes: "Anchored to defining policy institution ftc (Chair 2021-2025, term ended Jan 2025); currently Associate Professor at Columbia Law School with academic and public-commentary influence."
   key_tension_points: ["Critics argue aggressive enforcement deterred startup exits and chilled venture liquidity, whereas supporters credit HSR reforms and Dec 2026 bipartisan FTC-DOJ follow-through on reverse-acquihire scrutiny", "Long 26-33 month antitrust investigation lags vs. rapid quarterly hyperscaler talent/compute deals"]
-  dossier_path: "content/people/cohort-5-7-capital-and-policy-brokers.md"
+  dossier_path: "content/people/figures/lina-khan.md"
   primary_source_ids: ["src-p603-columbia-khan-profile", "src-p603-fedreg-ftc-hsr-2024", "src-p603-wiki-lina-khan", "src-p603-wiki-federal-trade-commission"]
 
 - id: margrethe-vestager
@@ -1008,5 +1008,5 @@
   decision_style_notes: "Consensus-seeking European statutory regulator applying ex-ante gatekeeper rules and multi-year litigation fines to curb incumbent platform self-preferencing."
   governance_control_notes: "Anchored to defining policy institution european-commission (EVP 2019-2024, succeeded by Teresa Ribera); currently chairs DTU Board of Governors (non-regulatory university governance)."
   key_tension_points: ["Tension between rigorous ex-ante EU compliance regimes (DMA/AI Act) and European competitiveness warnings (e.g., Wennink Report P6.02) over slower domestic startup scaling", "Decade-scale litigation horizons vs. quarterly AI model and distribution releases"]
-  dossier_path: "content/people/cohort-5-7-capital-and-policy-brokers.md"
+  dossier_path: "content/people/figures/margrethe-vestager.md"
   primary_source_ids: ["src-p603-ec-bio-vestager", "src-p603-wiki-margrethe-vestager"]

@@ -622,6 +622,12 @@
     P4.30 confirms the same voluntary-governance pattern for alignment/control integrity: all 5 labs cite internal
     misalignment/autonomy gates (6 live safety_rsp claims) with 0 binding external vetoes, even as CoT monitorability
     consensus (Korbak et al. 2025) warns RL optimization pressure erodes legible reasoning traces.
+    Ring 3B (Paper VII, Wave 1-2 complete across 59 figures, 117 multiplex edges, 81 stance shifts covering 59/59 = 100.0%
+    figures) quantifies this concentration directly: 55/57 (96.5% / 93.2% of all 59) Western nodes sit in one giant component,
+    top-5 Brandes hubs carry 51.4% of shortest-path flow, 13/27 (48.1%) splinter/challenged principals re-couple within 1 hop
+    to hyperscaler/silicon hubs, and reversals concentrate strictly among commercial principals (academic 0/12 = 0.0% vs.
+    commercial 24/69 = 34.8%; hardware_spof_steward 0/11 vs. frontier_ai_leader 17/34 = 50.0% and hyperscaler_allocator
+    5/9 = 55.6%; China control 0/4 in Western giant and 4/4 consistent).
   linked_blocker_ids:
     - blk/capex-depreciation-patience
     - blk/liability-insurability-trust
@@ -636,6 +642,9 @@
     Non-exclusive IP licensing preserves residual startup entities rather than immediate shutdowns, RSU SBC retains
     scarce researchers without fixed cash payroll, recurring private tenders reduce premature-IPO pressure, and
     Rule 10b5-1 sales diversify personal/philanthropic balance sheets while leaving 90.4%-98.6% founder stakes intact.
+    Ring 3B counter-examples (P6.06) confirm timing-and-shape agency persists inside this envelope: early CUDA investment
+    (NVIDIA 79.07% cum. H100-eq, +$41.74B SBC-adj FCF), TSMC pure-play non-competition covenants (+$31.92B SBC-adj FCF),
+    self-funded DeepSeek permissive open weights (29/29 = 100.0%), and Anthropic PBC + LTBT governance (0/35 open-weight).
   empirical_status: empirically_observed
   source_ids:
     - src-epoch-notable-ai-models-2026-12-24
@@ -672,6 +681,16 @@
     - src-align-arxiv-2507-11473-cot-monitorability
     - src-align-arxiv-2503-11926-cot-monitoring
     - src-align-arxiv-2509-15541-deliberative-antischeming
+    - src-p601-openai-structure-2025
+    - src-p601-anthropic-ltbt-2023
+    - src-p603-googl-def14a-2025
+    - src-p603-owl-def14a-latest
+    - src-p603-pltr-def14a-latest
+    - src-p604-wiki-removal-sam-altman
+    - src-p604-msft-openai-pbc-oct2025
+    - src-p604-wiki-musk-v-openai
+    - src-p605-google-ai-principles-2025
+    - src-p606-oa-jensen-meckling-1976
 
 - id: mech-evolutionary-recency-inverse-moravec-prosthetic
   name: Evolutionary Recency Bottleneck and Inverse-Moravec Cognitive Prosthetic Loop

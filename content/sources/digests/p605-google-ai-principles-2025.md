@@ -20,7 +20,7 @@
 
 ## Linked Canonical Observations
 
-- **Total Linked Rows**: `4` (figure_stance_shifts: `2`, synthesis_findings: `1`, milestones: `1`)
+- **Total Linked Rows**: `5` (figure_stance_shifts: `2`, synthesis_findings: `1`, milestones: `1`, cross_ring_mechanisms: `1`)
 
 ### Worldview & Revealed-Preference Shifts (`figure_stance_shifts`)
 
@@ -34,4 +34,8 @@
 ### Timeline Milestones (`milestones`)
 
 - `2025-02-04` `ms-2025-02-google-revises-ai-principles`: Google Removes Explicit Weapons and Surveillance Exclusions From AI Principles
+
+### Cross-Ring Feedback Mechanisms (`cross_ring_mechanisms`)
+
+- `mech-founder-concentration-governance-drift` (`empirically_observed`): Concentrated Founder Control and Boardroom Schisms Driving Capital and Safety Governance Drift
 

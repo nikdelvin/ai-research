@@ -10,9 +10,9 @@
 
 ## 1. Executive Synthesis: *Timing-and-Shape Agency Within a Binding Physical-Capital Envelope*
 
-Across **59** canonical decision-makers, **105** verified directed multiplex edges, and **68** longitudinal stance shifts coupled against Rings `1A`, `2`, `2B`, and `4`, **both polar narratives fail empirical falsification**:
+Across **59** canonical decision-makers ([`README.md`](./README.md) · `59/59` individual dossiers under `./figures/`), **117** verified directed multiplex edges, and **81** longitudinal stance shifts coupled against Rings `1A`, `2`, `2B`, and `4`, **both polar narratives fail empirical falsification**:
 
-1. **Pure Great-Man Founder Agency fails**: Distinct CEOs, voting structures, and founding charters still converge onto negative quarterly `SBC`-adjusted free cash flow (`amazon -$40.24B`, `alphabet -$17.70B`, `meta-ai -$8.52B`, `oracle -$25.56B`), `52` structured financing/governance vehicles, conditional safety-policy revisions, **`50.0%` (`12/24`)** 1-hop re-coupling of splinter principals back into top-5 hyperscaler/silicon hubs, and **`100–1,000`** verified annual Western humanoid units under physical `Moravec 2.0` and `NdFeB` rare-earth bottlenecks.
+1. **Pure Great-Man Founder Agency fails**: Distinct CEOs, voting structures, and founding charters still converge onto negative quarterly `SBC`-adjusted free cash flow (`amazon -$40.24B`, `alphabet -$17.70B`, `meta-ai -$8.52B`, `oracle -$25.56B`), `52` structured financing/governance vehicles, conditional safety-policy revisions, **`48.1%` (`13/27`)** 1-hop re-coupling of splinter principals back into top-5 hyperscaler/silicon hubs, and **`100–1,000`** verified annual Western humanoid units under physical `Moravec 2.0` and `NdFeB` rare-earth bottlenecks.
 2. **Pure Structural Determinism fails**: Scaling laws and natural-monopoly lithography economics did not predetermine *who* funded GPGPU software through negative margins five years before `AlexNet` (`NVIDIA CUDA`, `2006`), *who* codified pure-play non-competition trust covenants (`TSMC`, `1987`), *why* self-funded `High-Flyer` quant profits sustained **`29/29` (`100.0%`)** permissive open-weight releases (`DeepSeek`), or *why* an OpenAI leadership split institutionalized a Delaware PBC plus Long-Term Benefit Trust (`Anthropic`, **`0/35` = `0.0%`** open-weight).
 
 Our synthesis therefore formalizes **Timing-and-Shape Agency Within a Binding Physical-Capital Envelope** across **4 observable causal regimes** (zero pooled scalar score: `pooledAgencyVsStructureScore: null`):
@@ -28,11 +28,11 @@ Our synthesis therefore formalizes **Timing-and-Shape Agency Within a Binding Ph
 
 | Dimension | Live SQLite Value | Notes / Scope Guard |
 | :--- | :--- | :--- |
-| Canonical Ring 3B Panel | `59 / 59` figures · `105` edges · `68` shifts | Exact `v_figure_agency_structure_panel` row parity (`25` columns) |
-| Organizations / Sources / Registries | `346` orgs · `2,265` sources · `8` mechanisms · `13` blockers · `5` regimes · `88` forecasts | `18` new `src-p606-*` primaries (`18/18` HTTP-`200` SHA-256 verified, `dup_urls = 4` exact) |
+| Canonical Ring 3B Panel | `59 / 59` figures · `117` edges · `81` shifts | Exact `v_figure_agency_structure_panel` row parity (`25` columns) |
+| Organizations / Sources / Registries | `346` orgs · `2,286` sources (`100.0%` local `.md`) · `8` mechanisms · `13` blockers · `5` regimes · `88` forecasts | `18` `src-p606-*` digests (`18/18` HTTP-`200` SHA-256 verified, `dup_urls = 4` exact) |
 | Latest Complete Chip Quarter (`2026-Q3`) | `33.2429M` cum. `H100`-eq · `NVIDIA 26.2849M` (`79.07%`) · `$518.87B` cum. priced CapEx | Partial `2026-Q4` (`27.851M`, `100%` `NVIDIA` reporting window) explicitly excluded from share |
-| Interpersonal Graph (`P6.04`) | `50 / 56` (`89.3%`) giant component · Top-5 Brandes `55.5%` · `12/24` (`50.0%`) 1-hop reconsolidation | China control: `0/4` in Western giant component, `0` cross-West edges |
-| Stance-Shift Ledger (`P6.05`) | `consistent=29`, `evolved_openly=16`, `reversed_or_diverged=23` | `academic_and_public_safety`: `0/11` (`0.0%`) reversed vs. `commercial`: `23/57` (`40.4%`) |
+| Interpersonal Graph (`P6.04`) | `55 / 57` (`96.5%`) giant component · Top-5 Brandes `51.4%` · `13/27` (`48.1%`) 1-hop reconsolidation | China control: `0/4` in Western giant component, `0` cross-West edges |
+| Stance-Shift Ledger (`P6.05`) | `consistent=37`, `evolved_openly=20`, `reversed_or_diverged=24` (`59/59 = 100.0%` figs) | `academic_and_public_safety`: `0/12` (`0.0%`) reversed vs. `commercial`: `24/69` (`34.8%`) |
 | `v_claim_audits` Coupling (`P4.25` / `P5.03`) | Reversed-principal orgs: `13/35` (`37.1%`) inflated/falsified vs. consistent-only: `0/2` | Small `n=2` warning on consistent-only (`agibot`/`unitree-robotics`) |
 | Structured Deals (`P4.14` / `P4.16` / `P4.17`) | `52` deals across `9` deal types (`9` secondary, `8` circular, `8` reverse-acquihire, `6` SPV, `6` private credit, `6` insurer, `6` depr., `2` GPU debt, `1` vendor backstop) | `google-deepmind` rolls financially under `alphabet` (reported once, never double-counted) |
 | Pooled Agency-vs.-Structure Index | **`null`** | Forbidden mechanically to prevent subjective scalar reductionism |
@@ -42,14 +42,14 @@ Our synthesis therefore formalizes **Timing-and-Shape Agency Within a Binding Ph
 ## 2. High-Agency Path-Dependent & Counter-Equilibrium Cases (4 Canonical Anchors)
 
 ### 2.1 `NVIDIA` `CUDA` Unified GPU-Computing Bet (`2006–2026`)
-- **Causal Regime**: *Path-Dependent High-Agency Lock-In* (`jensen-huang`, `rel_total_degree = 10`, `nvidia`).
+- **Causal Regime**: *Path-Dependent High-Agency Lock-In* ([`jensen-huang`](./figures/jensen-huang.md), `rel_total_degree = 11`, `nvidia`).
 - **Live Anchors**: `2026-Q3` cumulative `H100`-eq **`26.2849M / 33.2429M` (`79.07%`)**; `$518.87B` cumulative priced CapEx; `Q3-FY2027` `SBC`-adjusted FCF **`+$41.74B`** (`+$43.83B` reported FCF, `$4.42B` CapEx, `$2.09B` `SBC`); `20/30` (`66.7%`) open-weight models (`models ∪ models_tier2`).
 - **Mechanism**: Pre-`CUDA` stream-computing research (`Buck et al. 2004`, *Brook for GPUs*) demonstrated GPU programmability, yet `NVIDIA` alone spent years shipping unified shader silicon (`Tesla`/`G80`, `Lindholm et al. 2008`) and a developer programming model (`Nickolls et al. 2008`) across every consumer GPU before deep-learning demand materialized in `2012`. Once increasing-returns ecosystem lock-in set in (`Arthur 1989`), switching costs compounded across libraries, curricula, and research labs.
 - **Credible Counterfactual**: Without founder-insulated tolerance for near-term gross-margin drag during `2006–2011`, general-purpose GPU computing would likely have emerged later via fragmented `OpenCL`-style consortium standards, delaying software-hardware co-design and redistributing rents.
 - **Structural Constraint**: Post-`2012`/`2017` accelerator scale remained physically bound by `TSMC` leading-edge logic (`90%` conc., `60 mo` halt), `HBM` (`80%` conc., `24 mo`), and `Ajinomoto` `ABF` substrates (`95%` conc., `24 mo`).
 
 ### 2.2 `TSMC` Pure-Play Foundry Trust Architecture (`1987–2026`)
-- **Causal Regime**: *Path-Dependent High-Agency Lock-In* (`morris-chang`, `cc-wei`, `rel_total_degree = 5`, `#3` Brandes hub `235.28`, `tsmc`).
+- **Causal Regime**: *Path-Dependent High-Agency Lock-In* ([`morris-chang`](./figures/morris-chang.md), [`cc-wei`](./figures/cc-wei.md), `rel_total_degree = 5`, `#5` Brandes hub `187.57`, `tsmc`).
 - **Live Anchors**: `FY2025` `SBC`-adjusted FCF **`+$31.92B`** (`$40.56B` CapEx, `$31.96B` FCF, `$0.04B` `SBC`); `tsmc-advanced-node` `90%` geographic concentration (`7 yr` diversify lead time, `60 mo` estimated global halt).
 - **Mechanism**: Morris Chang institutionalized a structural non-competition covenant—never designing proprietary merchant chips—which decoupled fabless IC design from multi-billion-dollar lithography capital (`src-p606-tsmc-history-official`, `src-p606-wiki-foundry-model`, `src-p606-wiki-fabless`). That institutional trust allowed bitter rivals (`Apple`, `NVIDIA`, `AMD`, hyperscaler `ASIC` teams) to pool leading-node yield learning curves inside one fabrication ecosystem.
 - **Credible Counterfactual**: Had Taiwan replicated a vertically integrated `IDM` national champion structure resembling `1980s` Japan/Korea, IP-conflict friction would have slowed fabless specialization and raised barriers for pure-design startups.
@@ -64,7 +64,7 @@ Our synthesis therefore formalizes **Timing-and-Shape Agency Within a Binding Ph
 
 ### 2.4 `Anthropic` `PBC` + Long-Term Benefit Trust (`LTBT`) Governance & `RSP` Split
 - **Causal Regime**: *Counter-Equilibrium & Governance-Shape Agency* (`dario-amodei`, `daniela-amodei`, `anthropic`).
-- **Live Anchors**: **`0/35` (`0.0%`)** open-weight models; `dario-amodei` `schism_or_litigation_edge_count = 2`; `12/24` (`50.0%`) 1-hop CapEx/SPOF reconsolidation across splinter/challenged principals.
+- **Live Anchors**: **`0/35` (`0.0%`)** open-weight models; `dario-amodei` `schism_or_litigation_edge_count = 2`; `13/27` (`48.1%`) 1-hop CapEx/SPOF reconsolidation across splinter/challenged principals.
 - **Mechanism**: Leaving `OpenAI` created an independent commercial peer structured as a Delaware public-benefit corporation (`src-p606-wiki-pbc`) paired with a `LTBT` board-appointment trustee and early formal Responsible Scaling Policy (`RSP`) commitments—shifting frontier industry expectations toward pre-deployment safety evaluations and capability thresholds.
 - **Credible Counterfactual**: Without the `2020–2021` split, commercial frontier AI would have lacked a multi-billion-dollar rival competing explicitly on formal safety-governance charters.
 - **Structural Constraint**: Despite legal separation, `Anthropic` re-coupled within 1 hop to hyperscaler cloud and equity sponsors (`Amazon`, `Google`) and adjusted `RSP` clauses conditionally under competitive race pressure (`P6.05`).
@@ -91,8 +91,8 @@ Across radically different governance profiles—founder-controlled `Meta` (`60.
 
 ### 3.2 Frontier Lab Safety-Framework & Commercial Reversal Convergence
 Across nonprofit-to-PBC (`OpenAI`), PBC+LTBT (`Anthropic`), Alphabet subsidiary (`Google DeepMind`), and private (`xAI`) forms, commercial operators shifted symmetrically from unconditional early promises toward conditional capability-scaled frameworks. Comparing the Ring 3B longitudinal ledger (`P6.05`):
-- `academic_and_public_safety` (`10` figs, `11` shifts): **`0/11` (`0.0%`)** reversed, `4/11` (`36.4%`) evolved openly, `7/11` (`63.6%`) consistent.
-- `commercial_capital_and_hardware` (`49` figs, `57` shifts): **`23/57` (`40.4%`)** reversed, `12/57` (`21.1%`) evolved openly, `22/57` (`38.6%`) consistent.
+- `academic_and_public_safety` (`10` figs, `12` shifts): **`0/12` (`0.0%`)** reversed, `4/12` (`33.3%`) evolved openly, `8/12` (`66.7%`) consistent.
+- `commercial_capital_and_hardware` (`49` figs, `69` shifts): **`24/69` (`34.8%`)** reversed, `16/69` (`23.2%`) evolved openly, `29/69` (`42.0%`) consistent.
 - `v_claim_audits`: reversed-principal orgs show **`13/35` (`37.1%`)** inflated/falsified claims versus `0/2` at consistent-only (`agibot`/`unitree-robotics`, small `n=2`).
 
 ### 3.3 Humanoid `Moravec 2.0` & Layer-6 `NdFeB` SPOF Convergence
@@ -102,7 +102,7 @@ Verified annual unit ceilings across `robot_platforms` expose how physical actua
 - **Western Humanoids**: `Tesla Optimus` **`1,000`** · `Figure 02` **`500`** · `Agility Digit` **`200`** · `1X NEO` **`200`** · `Boston Dynamics Electric Atlas` **`100`**
 
 ### 3.4 Parallel Chinese Frontier Convergence Outside the Western Mentor Graph
-In `P6.04`'s multiplex graph, the `4`-person China control cluster (`liang-wenfeng`, `wang-xingxing`, `peng-zhihui`, `ren-zhengfei`) has **`0/4`** members inside the Western giant component and **`0`** direct cross-West mentor or co-founder edges (`avgRelDegree = 0.50` vs. `4.08` in Western giant component). Yet Chinese labs converged completely onto Transformer/`MoE`/`RLVR` scaling, permissive open weights (`DeepSeek 29/29 = 100.0%`, `Alibaba Qwen 58/89 = 65.2%`), and bipedal actuators—mirroring `Merton` multiple discovery (`src-p606-wiki-multiple-discovery`) driven by shared mathematical laws and public preprints.
+In `P6.04`'s multiplex graph, the `4`-person China control cluster ([`liang-wenfeng`](./figures/liang-wenfeng.md), [`wang-xingxing`](./figures/wang-xingxing.md), [`peng-zhihui`](./figures/peng-zhihui.md), [`ren-zhengfei`](./figures/ren-zhengfei.md)) has **`0/4`** members inside the Western giant component and **`0`** direct cross-West mentor or co-founder edges (`avgRelDegree = 0.50` vs. `4.22` in Western giant component). Yet Chinese labs converged completely onto Transformer/`MoE`/`RLVR` scaling, permissive open weights (`DeepSeek 29/29 = 100.0%`, `Alibaba Qwen 58/89 = 65.2%`), and bipedal actuators—mirroring `Merton` multiple discovery (`src-p606-wiki-multiple-discovery`) driven by shared mathematical laws and public preprints.
 
 ---
 
@@ -112,8 +112,9 @@ This capstone integrates all five prior Ring 3B dossiers without modifying a sin
 - [`cohort-1-2-scientists-and-ai-founders.md`](./cohort-1-2-scientists-and-ai-founders.md) (`P6.01`): `23` Cohort 1–2 profiles anchoring Toronto/Hinton, Google Brain/Transformer-8, Stanford, and OpenAI diaspora lineages alongside super-voting vs. PBC governance splits.
 - [`cohort-3-4-robotics-and-hardware-stewards.md`](./cohort-3-4-robotics-and-hardware-stewards.md) (`P6.02`): `16` Cohort 3–4 profiles exposing `50×–1,040×` Western humanoid claimed-to-verified production gaps versus multi-year semiconductor CapEx discipline.
 - [`cohort-5-7-capital-and-policy-brokers.md`](./cohort-5-7-capital-and-policy-brokers.md) (`P6.03`): `20` Cohort 5–7 profiles showing quarterly multi-hundred-billion capital allocation outpacing multi-year antitrust, export, and safety governance lag (`EO 14110 → EO 14179` reversal in `15` months).
-- [`mentor-lineages-and-lab-schisms.md`](./mentor-lineages-and-lab-schisms.md) (`P6.04`): `105` directed multiplex edges (`50/56 = 89.3%` giant component; top-5 Brandes `55.5%`; `12/24 = 50.0%` 1-hop reconsolidation).
-- [`worldview-evolution-and-revealed-preferences.md`](./worldview-evolution-and-revealed-preferences.md) (`P6.05`): `68` unique `(figure_id, topic)` shifts exposing the `0.0%` vs. `40.4%` commercial reversal gradient and `4/4` China control consistency.
+- [`mentor-lineages-and-lab-schisms.md`](./mentor-lineages-and-lab-schisms.md) (`P6.04`): `117` directed multiplex edges (`55/57 = 96.5%` giant component; top-5 Brandes `51.4%`; `13/27 = 48.1%` 1-hop reconsolidation).
+- [`worldview-evolution-and-revealed-preferences.md`](./worldview-evolution-and-revealed-preferences.md) (`P6.05`): `81` unique `(figure_id, topic)` shifts (`59/59 = 100.0%` figures) exposing the `0.0%` vs. `34.8%` commercial reversal gradient and `4/4` China control consistency.
+- [`README.md`](./README.md) (`Wave 3 Master Index`): Complete `59/59` individual dossier directory (`./figures/<id>.md`), `14` Wave-1 Ring 3B milestones, `2` Apache-2.0 open-cards, and `21` OpenAlex-cited Phase 6 papers.
 
 Cross-ring linkage into Ring 2 / 2B / 4 dossiers: [`ai-supply-chain-spof-fragility.md`](../macro/ai-supply-chain-spof-fragility.md), [`gpu-depreciation-and-ai-debt.md`](../macro/gpu-depreciation-and-ai-debt.md), [`governance-acquihires-sbc-insiders.md`](../macro/governance-acquihires-sbc-insiders.md), [`dual-front-unemployment-synthesis.md`](../robotics/dual-front-unemployment-synthesis.md), and [`ecological-validity-rcts.md`](../audits/ecological-validity-rcts.md).
 
@@ -123,12 +124,12 @@ Cross-ring linkage into Ring 2 / 2B / 4 dossiers: [`ai-supply-chain-spof-fragili
 
 | Cohort Slice | Figures | Avg. Degree | Schism/Lit. Edges | Cap./SPOF Edges | Shifts | Reversed (`%`) | Consistent (`%`) |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `hardware_spof_steward` | `9` | `2.89` | `0` | `21` | `8` | `0` (`0.0%`) | `6` (`75.0%`) |
-| `robotics_leader` | `11` | `3.73` | `3` | `16` | `15` | `7` (`46.7%`) | `7` (`46.7%`) |
-| `frontier_ai_leader` | `19` | `5.79` | `19` | `24` | `30` | `17` (`56.7%`) | `8` (`26.7%`) |
-| `hyperscaler_allocator` | `6` | `4.83` | `8` | `18` | `7` | `4` (`57.1%`) | `0` (`0.0%`) |
+| `hardware_spof_steward` | `9` | `3.56` | `0` | `27` | `11` | `0` (`0.0%`) | `8` (`72.7%`) |
+| `robotics_leader` | `11` | `4.18` | `3` | `17` | `17` | `7` (`41.2%`) | `8` (`47.1%`) |
+| `frontier_ai_leader` | `19` | `6.11` | `19` | `25` | `34` | `17` (`50.0%`) | `9` (`26.5%`) |
+| `hyperscaler_allocator` | `6` | `5.17` | `8` | `20` | `9` | `5` (`55.6%`) | `1` (`11.1%`) |
 
-Notice the striking contrast inside commercial actors themselves: **`hardware_spof_steward`** figures operate inside decade-long physical lithography/fab commitments (`0` schism edges, `0/8` reversals, `75.0%` consistent), whereas **`frontier_ai_leader`** and **`hyperscaler_allocator`** cohorts exhibit dense boardroom/litigation churn (`19` and `8` schism/litigation edges) and **`>56%`** reversal shares—aligning directly with `Dosi (1982)` and `Perez (2010)` installation-phase architectural turbulence vs. mature physical capital bottlenecks.
+Notice the striking contrast inside commercial actors themselves: **`hardware_spof_steward`** figures operate inside decade-long physical lithography/fab commitments (`0` schism edges, `0/11` reversals, `72.7%` consistent), whereas **`frontier_ai_leader`** and **`hyperscaler_allocator`** cohorts exhibit dense boardroom/litigation churn (`19` and `8` schism/litigation edges) and **`50.0%–55.6%`** reversal shares—aligning directly with `Dosi (1982)` and `Perez (2010)` installation-phase architectural turbulence vs. mature physical capital bottlenecks.
 
 ---
 
@@ -137,8 +138,8 @@ Notice the striking contrast inside commercial actors themselves: **`hardware_sp
 | ID | Hypothesis | Verdict | Core Empirical Evidence |
 | :---: | :--- | :---: | :--- |
 | **`H1`** | Early Path-Dependent Timing & Architecture Agency | **`supported`** | `NVIDIA` `2026-Q3` `79.07%` cum. `H100`-eq (`+$41.74B` SBC-adj FCF); `TSMC` `FY2025` `+$31.92B` SBC-adj FCF (`90%` node conc.) |
-| **`H2`** | Governance-Shape & Open-Weight Counter-Equilibrium Agency | **`mixed_conditional`** | `DeepSeek` `29/29` (`100.0%`) vs. `Anthropic` `0/35` (`0.0%`) w/ `PBC+LTBT`; `academic` `0/11` reversed—yet both remain partly incentive-aligned |
-| **`H3`** | Symmetric CapEx, Credit-Cycle & Physics Convergence | **`supported`** | `commercial` `23/57` (`40.4%`) reversed; `12/24` 1-hop reconsolidation; `52` deals; Western humanoids `100–1,000` vs. `200k` Proteus / `110k` FANUC |
+| **`H2`** | Governance-Shape & Open-Weight Counter-Equilibrium Agency | **`mixed_conditional`** | `DeepSeek` `29/29` (`100.0%`) vs. `Anthropic` `0/35` (`0.0%`) w/ `PBC+LTBT`; `academic` `0/12` reversed—yet both remain partly incentive-aligned |
+| **`H3`** | Symmetric CapEx, Credit-Cycle & Physics Convergence | **`supported`** | `commercial` `24/69` (`34.8%`) reversed; `13/27` (`48.1%`) 1-hop reconsolidation; `52` deals; Western humanoids `100–1,000` vs. `200k` Proteus / `110k` FANUC |
 | **`H4`** | Non-Western Parallel Structural Convergence | **`supported`** | China control `0/4` in Western giant component, `0` cross-West edges, yet `Qwen 58/89` (`65.2%`), `DeepSeek 29/29` (`100.0%`), `4/4` consistent |
 
 ### Symmetric Steelmanning
@@ -179,36 +180,36 @@ The Ring 3B finding that **individual agency modifies timing/shape while physica
 
 This monograph establishes an empirical bridge into **Phase 9 (`Paper IX` — *Neurochemical Drives, Performative Niche Construction & Evolutionary Power Equilibria*)**, specifically `P9.04` (*Structural Non-Moralism of Frontier AI Capital Concentration*):
 
-1. **Why Structural Explanation Matters**: Treating every governance reversal (`nonprofit → PBC`, open → closed, safety-pledge loosening) as purely idiosyncratic moral failure misunderstands why `40.4%` of commercial shifts reversed while `0.0%` of academic/public-safety shifts did under the exact same timeline.
+1. **Why Structural Explanation Matters**: Treating every governance reversal (`nonprofit → PBC`, open → closed, safety-pledge loosening) as purely idiosyncratic moral failure misunderstands why `34.8%` of commercial shifts reversed while `0.0%` of academic/public-safety shifts did under the exact same timeline.
 2. **Why Accountability Remains Separate**: Saying *"capital intensity and race dynamics predict convergent behavior"* is a **positive causal statement**, not a legal defense. Corporate boards still owe statutory fiduciary duties; public issuers still bear accurate financial/safety disclosure duties (`SEC`, `FTC`/`DOJ`); and market incumbents remain bound by competition law regardless of how intensely `CapEx` arms races pressure management. `P9.04` will evaluate conserved drive circuits and power-ESS dynamics while preserving this exact institutional accountability boundary.
 
 ---
 
 ## 8. Provenance Log & Phase 6 Pre-Convergence Readiness Summary
 
-All **`18`** new `src-p606-*` records are `metadata_only` (`local_path: null`), live-captured `HTTP 200` with byte-verified lowercase 64-hex SHA-256 digests under `.cache/raw/people-agency-structure/2026-12-29/`, zero URL collisions (`dup_urls = 4` exact legacy), zero bare-root URLs, and **`100%` cited inside Paper X Finding `#82`** (`find-agency-vs-structure-timing-shape-within-physical-capital-envelope-2026`):
+All **`18`** `src-p606-*` records were upgraded in Wave 2 from `metadata_only` to `structured_digest_only` (`100.0%` local `.md` digests via `phase6-cards`, **`2,286 / 2,286`** global), live-captured `HTTP 200` with byte-verified lowercase 64-hex SHA-256 digests under `.cache/raw/people-agency-structure/2026-12-29/`, zero URL collisions (`dup_urls = 4` exact legacy), zero bare-root URLs, and **`100%` cited inside Paper X Finding `#82`** (`find-agency-vs-structure-timing-shape-within-physical-capital-envelope-2026`):
 
-| `source_id` | Kind | Published | OpenAlex Cites | SHA-256 (prefix) | Canonical URL |
+| `source_id` | Kind | Published | OpenAlex Cites | SHA-256 (prefix) | Local Digest |
 | :--- | :--- | :--- | ---: | :--- | :--- |
-| `src-p606-wiki-cuda` | `paper` | `2026-12-01` | — | `7027b30eee33…` | `https://en.wikipedia.org/wiki/CUDA` |
-| `src-p606-wiki-tesla-microarch` | `paper` | `2026-12-01` | — | `5f1593e81110…` | `https://en.wikipedia.org/wiki/Tesla_(microarchitecture)` |
-| `src-p606-wiki-foundry-model` | `paper` | `2026-12-01` | — | `8ba90f2b8607…` | `https://en.wikipedia.org/wiki/Foundry_model` |
-| `src-p606-wiki-fabless` | `paper` | `2026-12-01` | — | `96a77b6a7725…` | `https://en.wikipedia.org/wiki/Fabless_manufacturing` |
-| `src-p606-wiki-high-flyer` | `policy_doc` | `2026-12-01` | — | `7a317622e5e6…` | `https://en.wikipedia.org/wiki/High-Flyer` |
-| `src-p606-wiki-pbc` | `policy_doc` | `2026-12-01` | — | `6cb437df8194…` | `https://en.wikipedia.org/wiki/Public-benefit_corporation` |
-| `src-p606-arxiv-deepseek-llm-2024` | `paper` | `2024-01-05` | — | `6c56236aabfb…` | `https://arxiv.org/abs/2401.02954` |
-| `src-p606-github-deepseek-r1-mit-license` | `model_card` | `2025-01-20` | — | `0a3567af8643…` | `https://github.com/deepseek-ai/DeepSeek-R1/blob/main/LICENSE` |
-| `src-p606-tsmc-history-official` | `policy_doc` | `2026-12-01` | — | `22e08b27c2f4…` | `https://www.tsmc.com/english/aboutTSMC/company_profile` |
-| `src-p606-oa-arthur-1989-increasing-returns` | `paper` | `1989-03-01` | `10,075` | `3fee2c87ca5f…` | `https://api.openalex.org/works/W2129261459` |
-| `src-p606-oa-jensen-meckling-1976` | `paper` | `1976-10-01` | `117,569` | `b1096f7ba103…` | `https://api.openalex.org/works/W2752617332` |
-| `src-p606-oa-dosi-1982-paradigms` | `paper` | `1982-06-01` | `9,601` | `2a025f583f7f…` | `https://api.openalex.org/works/W1535129021` |
-| `src-p606-oa-perez-2010-paradigms` | `paper` | `2009-09-15` | `1,661` | `3fb574e03194…` | `https://api.openalex.org/works/W2032654443` |
-| `src-p606-oa-nickolls-2008-cuda` | `paper` | `2008-03-01` | `2,572` | `a0073180c95d…` | `https://api.openalex.org/works/W3138798301` |
-| `src-p606-oa-lindholm-2008-tesla` | `paper` | `2008-03-01` | `1,789` | `a0c24897df1c…` | `https://api.openalex.org/works/W2155503253` |
-| `src-p606-oa-buck-2004-brook` | `paper` | `2004-08-01` | `1,024` | `efb79b4f60a0…` | `https://api.openalex.org/works/W2032309817` |
-| `src-p606-oa-david-1985-qwerty-aer` | `paper` | `1985-01-01` | `9,096` | `27d684760993…` | `https://api.openalex.org/works/W1495886451` |
-| `src-p606-wiki-multiple-discovery` | `paper` | `2026-12-01` | — | `e6636046a18a…` | `https://en.wikipedia.org/wiki/Multiple_discovery` |
+| `src-p606-wiki-cuda` | `paper` | `2026-12-01` | — | `7027b30eee33…` | [`p606-wiki-cuda.md`](../sources/digests/p606-wiki-cuda.md) |
+| `src-p606-wiki-tesla-microarch` | `paper` | `2026-12-01` | — | `5f1593e81110…` | [`p606-wiki-tesla-microarch.md`](../sources/digests/p606-wiki-tesla-microarch.md) |
+| `src-p606-wiki-foundry-model` | `paper` | `2026-12-01` | — | `8ba90f2b8607…` | [`p606-wiki-foundry-model.md`](../sources/digests/p606-wiki-foundry-model.md) |
+| `src-p606-wiki-fabless` | `paper` | `2026-12-01` | — | `96a77b6a7725…` | [`p606-wiki-fabless.md`](../sources/digests/p606-wiki-fabless.md) |
+| `src-p606-wiki-high-flyer` | `policy_doc` | `2026-12-01` | — | `7a317622e5e6…` | [`p606-wiki-high-flyer.md`](../sources/digests/p606-wiki-high-flyer.md) |
+| `src-p606-wiki-pbc` | `policy_doc` | `2026-12-01` | — | `6cb437df8194…` | [`p606-wiki-pbc.md`](../sources/digests/p606-wiki-pbc.md) |
+| `src-p606-arxiv-deepseek-llm-2024` | `paper` | `2024-01-05` | **`1,620`** (`709.5/yr`) | `6c56236aabfb…` | [`p606-arxiv-deepseek-llm-2024.md`](../sources/digests/p606-arxiv-deepseek-llm-2024.md) |
+| `src-p606-github-deepseek-r1-mit-license` | `model_card` | `2025-01-20` | — | `0a3567af8643…` | [`p606-github-deepseek-r1-mit-license.md`](../sources/digests/p606-github-deepseek-r1-mit-license.md) |
+| `src-p606-tsmc-history-official` | `policy_doc` | `2026-12-01` | — | `22e08b27c2f4…` | [`p606-tsmc-history-official.md`](../sources/digests/p606-tsmc-history-official.md) |
+| `src-p606-oa-arthur-1989-increasing-returns` | `paper` | `1989-03-01` | `10,075` | `3fee2c87ca5f…` | [`p606-oa-arthur-1989-increasing-returns.md`](../sources/digests/p606-oa-arthur-1989-increasing-returns.md) |
+| `src-p606-oa-jensen-meckling-1976` | `paper` | `1976-10-01` | `117,569` | `b1096f7ba103…` | [`p606-oa-jensen-meckling-1976.md`](../sources/digests/p606-oa-jensen-meckling-1976.md) |
+| `src-p606-oa-dosi-1982-paradigms` | `paper` | `1982-06-01` | `9,601` | `2a025f583f7f…` | [`p606-oa-dosi-1982-paradigms.md`](../sources/digests/p606-oa-dosi-1982-paradigms.md) |
+| `src-p606-oa-perez-2010-paradigms` | `paper` | `2009-09-15` | `1,661` | `3fb574e03194…` | [`p606-oa-perez-2010-paradigms.md`](../sources/digests/p606-oa-perez-2010-paradigms.md) |
+| `src-p606-oa-nickolls-2008-cuda` | `paper` | `2008-03-01` | `2,572` | `a0073180c95d…` | [`p606-oa-nickolls-2008-cuda.md`](../sources/digests/p606-oa-nickolls-2008-cuda.md) |
+| `src-p606-oa-lindholm-2008-tesla` | `paper` | `2008-03-01` | `1,789` | `a0c24897df1c…` | [`p606-oa-lindholm-2008-tesla.md`](../sources/digests/p606-oa-lindholm-2008-tesla.md) |
+| `src-p606-oa-buck-2004-brook` | `paper` | `2004-08-01` | `1,024` | `efb79b4f60a0…` | [`p606-oa-buck-2004-brook.md`](../sources/digests/p606-oa-buck-2004-brook.md) |
+| `src-p606-oa-david-1985-qwerty-aer` | `paper` | `1985-01-01` | `9,096` | `27d684760993…` | [`p606-oa-david-1985-qwerty-aer.md`](../sources/digests/p606-oa-david-1985-qwerty-aer.md) |
+| `src-p606-wiki-multiple-discovery` | `paper` | `2026-12-01` | — | `e6636046a18a…` | [`p606-wiki-multiple-discovery.md`](../sources/digests/p606-wiki-multiple-discovery.md) |
 
 *Excluded during PRISMA screening (`sweep-p606-agency-vs-structure`, `paper_7`, `29` identified, `4` deduplicated existing URLs, `25` screened, `7` excluded, `18` included)*: `3` wrong-entity/secondary-edition OpenAlex hits (2011 QWERTY paper, 2010 Nelson–Winter secondary record, 1978 Chandler book review), `1` HTTP-`404` SEC legacy path (`nvda10kfy08.htm`), `1` HTTP-`429` OpenAlex lookup (`Merton 1961`, replaced cleanly by `Multiple_discovery` public record), and `2` OpenAlex no-match queries. Zero WAF/429 bypasses attempted.
 
-**Phase 6 Status**: **`6 / 6`** atomic steps complete (`P6.01`–`P6.06`). Ready for **Phase 6 Checkpoint 1** and **4-Wave Zero-Gap Convergence (`W1–W4`)** including dedicated `phase6-cards.ts`, individual figure/theme dossiers, `inventory:phase6` (`0` `unfilled_gap`), and hostile red-team revalidation.
+**Phase 6 Status**: **`6 / 6`** atomic steps (`P6.01`–`P6.06`) + **Convergence Waves `W1–W3`** complete (`phase6-cards`, **`59/59`** individual dossiers under `./figures/`, `README.md`, `findings.jsonl` `#77–#82` & `mechanisms.yaml` synced). Ready for **Wave 4** (`phase6-inventory.ts` locking `0` `unfilled_gap`, Pass `4aw`, and FAIR `0.6.0-phase6` sync) and hostile red-team revalidation.

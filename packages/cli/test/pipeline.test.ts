@@ -7909,7 +7909,13 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
             return `${head}${first}, ${first}]`
           }
         )
+        .replace(
+          /(- id: yann-lecun[\s\S]*?)dossier_path:\s*"content\/people\/figures\/yann-lecun\.md"/,
+          '$1dossier_path: "content/people/cohort-1-2-scientists-and-ai-founders.md"'
+        )
       writeFileSync(figPath, mutatedFig, 'utf-8')
+      // Delete one individual Cohort 1-2 dossier file to assert disk-existence lock
+      rmSync(join(tmp, 'content', 'people', 'figures', 'arthur-mensch.md'), { force: true })
 
       // Inject (d) colliding canonical_url & (e) synthetic JSON.stringify SHA on src-p601-* source
       const srcPath = join(tmp, 'data', 'observations', 'sources.jsonl')
@@ -7994,6 +8000,24 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(
         rep.errors.some(
           (e) =>
+            e.location.includes('yann-lecun') &&
+            e.message.includes(
+              'Pass 4aq dossier_path violation: "yann-lecun" must point to "content/people/figures/yann-lecun.md"'
+            )
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.location.includes('arthur-mensch.md') &&
+            e.message.includes(
+              'Pass 4aq individual dossier disk lock violation: missing "content/people/figures/arthur-mensch.md"'
+            )
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
             e.location.includes('src-p601-neg-metadata-only-regression') &&
             e.message.includes(
               'Pass 4aq src-p601 provenance violation: storage_mode must be "structured_digest_only" or permissive "full_markdown_snapshot"'
@@ -8019,12 +8043,39 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       ]) {
         expect(cols.includes(reqCol), `v_key_figures missing column ${reqCol}`).toBe(true)
       }
+      const c12Ids = [
+        'geoffrey-hinton',
+        'yoshua-bengio',
+        'yann-lecun',
+        'juergen-schmidhuber',
+        'ashish-vaswani',
+        'noam-shazeer',
+        'ilya-sutskever',
+        'john-schulman',
+        'andrej-karpathy',
+        'fei-fei-li',
+        'richard-sutton',
+        'sam-altman',
+        'greg-brockman',
+        'mira-murati',
+        'dario-amodei',
+        'daniela-amodei',
+        'demis-hassabis',
+        'shane-legg',
+        'mark-zuckerberg',
+        'liang-wenfeng',
+        'arthur-mensch',
+        'elon-musk',
+        'mustafa-suleyman'
+      ]
+      const c12Placeholders = c12Ids.map(() => '?').join(',')
       const stats = db
         .query(
-          "SELECT COUNT(*) AS cnt, MIN(primary_source_count) AS min_src, SUM(CASE WHEN primary_org_id = 'other-industry' THEN 1 ELSE 0 END) AS placeholders FROM v_key_figures WHERE dossier_path = 'content/people/cohort-1-2-scientists-and-ai-founders.md'"
+          `SELECT COUNT(*) AS cnt, COUNT(DISTINCT dossier_path) AS dist_dp, MIN(primary_source_count) AS min_src, SUM(CASE WHEN primary_org_id = 'other-industry' THEN 1 ELSE 0 END) AS placeholders FROM v_key_figures WHERE id IN (${c12Placeholders}) AND dossier_path LIKE 'content/people/figures/%.md'`
         )
-        .get() as { cnt: number; min_src: number; placeholders: number }
+        .get(...c12Ids) as { cnt: number; dist_dp: number; min_src: number; placeholders: number }
       expect(stats.cnt).toBe(23)
+      expect(stats.dist_dp).toBe(23)
       expect(stats.min_src).toBeGreaterThanOrEqual(2)
       expect(stats.placeholders).toBe(0)
     } finally {
@@ -8148,12 +8199,32 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     try {
       const total = db.query('SELECT COUNT(*) AS cnt FROM key_figures').get() as { cnt: number }
       expect(total.cnt).toBeGreaterThanOrEqual(41)
+      const c34Ids = [
+        'brett-adcock',
+        'wang-xingxing',
+        'peng-zhihui',
+        'marc-raibert',
+        'sergey-levine',
+        'karol-hausman',
+        'bernt-bornich',
+        'jensen-huang',
+        'morris-chang',
+        'cc-wei',
+        'christophe-fouquet',
+        'peter-wennink',
+        'hock-tan',
+        'lisa-su',
+        'ren-zhengfei',
+        'chey-tae-won'
+      ]
+      const c34Placeholders = c34Ids.map(() => '?').join(',')
       const stats = db
         .query(
-          "SELECT COUNT(*) AS cnt, MIN(primary_source_count) AS min_src, SUM(CASE WHEN primary_org_id = 'other-industry' THEN 1 ELSE 0 END) AS placeholders FROM v_key_figures WHERE dossier_path = 'content/people/cohort-3-4-robotics-and-hardware-stewards.md'"
+          `SELECT COUNT(*) AS cnt, COUNT(DISTINCT dossier_path) AS dist_dp, MIN(primary_source_count) AS min_src, SUM(CASE WHEN primary_org_id = 'other-industry' THEN 1 ELSE 0 END) AS placeholders FROM v_key_figures WHERE id IN (${c34Placeholders}) AND dossier_path LIKE 'content/people/figures/%.md'`
         )
-        .get() as { cnt: number; min_src: number; placeholders: number }
+        .get(...c34Ids) as { cnt: number; dist_dp: number; min_src: number; placeholders: number }
       expect(stats.cnt).toBe(16)
+      expect(stats.dist_dp).toBe(16)
       expect(stats.min_src).toBeGreaterThanOrEqual(2)
       expect(stats.placeholders).toBe(0)
       const musk = db.query("SELECT cohorts, dossier_path FROM v_key_figures WHERE id = 'elon-musk'").get() as {
@@ -8161,7 +8232,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
         dossier_path: string
       }
       expect(musk.cohorts.includes('robotics_leader')).toBe(true)
-      expect(musk.dossier_path).toBe('content/people/cohort-1-2-scientists-and-ai-founders.md')
+      expect(musk.dossier_path).toBe('content/people/figures/elon-musk.md')
     } finally {
       db.close()
     }
@@ -8280,20 +8351,50 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     try {
       const total = db.query('SELECT COUNT(*) AS cnt FROM key_figures').get() as { cnt: number }
       expect(total.cnt).toBe(59)
+      const c57Ids = [
+        'satya-nadella',
+        'sundar-pichai',
+        'andy-jassy',
+        'larry-ellison',
+        'masayoshi-son',
+        'doug-ostrover',
+        'marc-rowan',
+        'reid-hoffman',
+        'peter-thiel',
+        'marc-andreessen',
+        'vinod-khosla',
+        'nat-friedman',
+        'daniel-gross',
+        'ian-hogarth',
+        'beth-barnes',
+        'gina-raimondo',
+        'jake-sullivan',
+        'david-sacks',
+        'lina-khan',
+        'margrethe-vestager'
+      ]
+      const c57Placeholders = c57Ids.map(() => '?').join(',')
       const stats = db
         .query(
-          "SELECT COUNT(*) AS cnt, MIN(primary_source_count) AS min_src, SUM(CASE WHEN primary_org_id = 'other-industry' THEN 1 ELSE 0 END) AS placeholders FROM v_key_figures WHERE dossier_path = 'content/people/cohort-5-7-capital-and-policy-brokers.md'"
+          `SELECT COUNT(*) AS cnt, COUNT(DISTINCT dossier_path) AS dist_dp, MIN(primary_source_count) AS min_src, SUM(CASE WHEN primary_org_id = 'other-industry' THEN 1 ELSE 0 END) AS placeholders FROM v_key_figures WHERE id IN (${c57Placeholders}) AND dossier_path LIKE 'content/people/figures/%.md'`
         )
-        .get() as { cnt: number; min_src: number; placeholders: number }
+        .get(...c57Ids) as { cnt: number; dist_dp: number; min_src: number; placeholders: number }
       expect(stats.cnt).toBe(20)
+      expect(stats.dist_dp).toBe(20)
       expect(stats.min_src).toBeGreaterThanOrEqual(2)
       expect(stats.placeholders).toBe(0)
+      const distAll = db
+        .query(
+          "SELECT COUNT(DISTINCT dossier_path) AS cnt FROM v_key_figures WHERE dossier_path LIKE 'content/people/figures/%.md'"
+        )
+        .get() as { cnt: number }
+      expect(distAll.cnt).toBe(59)
       const zuck = db.query("SELECT cohorts, dossier_path FROM v_key_figures WHERE id = 'mark-zuckerberg'").get() as {
         cohorts: string
         dossier_path: string
       }
       expect(zuck.cohorts.includes('hyperscaler_allocator')).toBe(true)
-      expect(zuck.dossier_path).toBe('content/people/cohort-1-2-scientists-and-ai-founders.md')
+      expect(zuck.dossier_path).toBe('content/people/figures/mark-zuckerberg.md')
     } finally {
       db.close()
     }

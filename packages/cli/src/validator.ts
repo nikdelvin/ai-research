@@ -6157,13 +6157,60 @@ export const validateDataset = (rootDir: string): ValidationReport => {
             message: `Pass 4aq non-placeholder org violation: "${slug}" may not use primary_org_id "other-industry"`
           })
         }
-        if (row.dossier_path !== p601DossierRelPath) {
+        const expectedFigDossier = `content/people/figures/${slug}.md`
+        if (row.dossier_path !== expectedFigDossier) {
           errors.push({
             pass: 'policy',
             table: 'key_figures',
             location: `${loaded.key_figures.filePath}#${slug}`,
-            message: `Pass 4aq dossier_path violation: "${slug}" must point to "${p601DossierRelPath}" (got "${String(row.dossier_path)}")`
+            message: `Pass 4aq dossier_path violation: "${slug}" must point to "${expectedFigDossier}" (got "${String(row.dossier_path)}")`
           })
+        }
+        const figDossierAbs = join(rootDir, expectedFigDossier)
+        if (!existsSync(figDossierAbs)) {
+          errors.push({
+            pass: 'policy',
+            table: 'key_figures',
+            location: expectedFigDossier,
+            message: `Pass 4aq individual dossier disk lock violation: missing "${expectedFigDossier}"`
+          })
+        } else {
+          const figText = readFileSync(figDossierAbs, 'utf-8')
+          const figBytes = Buffer.byteLength(figText, 'utf-8')
+          if (figBytes < 800) {
+            errors.push({
+              pass: 'policy',
+              table: 'key_figures',
+              location: expectedFigDossier,
+              message: `Pass 4aq individual dossier size violation: "${expectedFigDossier}" is ${figBytes}B (< 800B minimum)`
+            })
+          }
+          if (/file:\/\/\/(?:Users|home)\//i.test(figText)) {
+            errors.push({
+              pass: 'policy',
+              table: 'key_figures',
+              location: expectedFigDossier,
+              message: `Pass 4aq individual dossier local-URI violation: "${expectedFigDossier}" contains forbidden file:///(Users|home)/ URI`
+            })
+          }
+          const figClinHit = figText.match(goldwaterClinicalRe)
+          if (figClinHit) {
+            errors.push({
+              pass: 'policy',
+              table: 'key_figures',
+              location: expectedFigDossier,
+              message: `Pass 4aq Goldwater-Rule clinical-diagnosis violation: forbidden term "${figClinHit[0]}" in individual dossier`
+            })
+          }
+          const figPiiHit = figText.match(piiEmailRe) ?? figText.match(piiSsnRe) ?? figText.match(piiPhoneRe)
+          if (figPiiHit) {
+            errors.push({
+              pass: 'policy',
+              table: 'key_figures',
+              location: expectedFigDossier,
+              message: `Pass 4aq Goldwater-Rule PII guard violation: forbidden private contact/ID pattern "${figPiiHit[0]}" in individual dossier`
+            })
+          }
         }
       }
       const dossierAbs = join(rootDir, p601DossierRelPath)
@@ -6373,13 +6420,60 @@ export const validateDataset = (rootDir: string): ValidationReport => {
           message: `Pass 4ar non-placeholder org violation: "${slug}" may not use primary_org_id "other-industry"`
         })
       }
-      if (row.dossier_path !== p602DossierRelPath) {
+      const expectedFigDossier = `content/people/figures/${slug}.md`
+      if (row.dossier_path !== expectedFigDossier) {
         errors.push({
           pass: 'policy',
           table: 'key_figures',
           location: `${loaded.key_figures.filePath}#${slug}`,
-          message: `Pass 4ar dossier_path violation: "${slug}" must point to "${p602DossierRelPath}" (got "${String(row.dossier_path)}")`
+          message: `Pass 4ar dossier_path violation: "${slug}" must point to "${expectedFigDossier}" (got "${String(row.dossier_path)}")`
         })
+      }
+      const figDossierAbs = join(rootDir, expectedFigDossier)
+      if (!existsSync(figDossierAbs)) {
+        errors.push({
+          pass: 'policy',
+          table: 'key_figures',
+          location: expectedFigDossier,
+          message: `Pass 4ar individual dossier disk lock violation: missing "${expectedFigDossier}"`
+        })
+      } else {
+        const figText = readFileSync(figDossierAbs, 'utf-8')
+        const figBytes = Buffer.byteLength(figText, 'utf-8')
+        if (figBytes < 800) {
+          errors.push({
+            pass: 'policy',
+            table: 'key_figures',
+            location: expectedFigDossier,
+            message: `Pass 4ar individual dossier size violation: "${expectedFigDossier}" is ${figBytes}B (< 800B minimum)`
+          })
+        }
+        if (/file:\/\/\/(?:Users|home)\//i.test(figText)) {
+          errors.push({
+            pass: 'policy',
+            table: 'key_figures',
+            location: expectedFigDossier,
+            message: `Pass 4ar individual dossier local-URI violation: "${expectedFigDossier}" contains forbidden file:///(Users|home)/ URI`
+          })
+        }
+        const figClinHit = figText.match(goldwaterClinicalRe)
+        if (figClinHit) {
+          errors.push({
+            pass: 'policy',
+            table: 'key_figures',
+            location: expectedFigDossier,
+            message: `Pass 4ar Goldwater-Rule clinical-diagnosis violation: forbidden term "${figClinHit[0]}" in individual dossier`
+          })
+        }
+        const figPiiHit = figText.match(piiEmailRe) ?? figText.match(piiSsnRe) ?? figText.match(piiPhoneRe)
+        if (figPiiHit) {
+          errors.push({
+            pass: 'policy',
+            table: 'key_figures',
+            location: expectedFigDossier,
+            message: `Pass 4ar Goldwater-Rule PII guard violation: forbidden private contact/ID pattern "${figPiiHit[0]}" in individual dossier`
+          })
+        }
       }
     }
 
@@ -6605,13 +6699,60 @@ export const validateDataset = (rootDir: string): ValidationReport => {
           message: `Pass 4as non-placeholder org violation: "${slug}" may not use primary_org_id "other-industry"`
         })
       }
-      if (row.dossier_path !== p603DossierRelPath) {
+      const expectedFigDossier = `content/people/figures/${slug}.md`
+      if (row.dossier_path !== expectedFigDossier) {
         errors.push({
           pass: 'policy',
           table: 'key_figures',
           location: `${loaded.key_figures.filePath}#${slug}`,
-          message: `Pass 4as dossier_path violation: "${slug}" must point to "${p603DossierRelPath}" (got "${String(row.dossier_path)}")`
+          message: `Pass 4as dossier_path violation: "${slug}" must point to "${expectedFigDossier}" (got "${String(row.dossier_path)}")`
         })
+      }
+      const figDossierAbs = join(rootDir, expectedFigDossier)
+      if (!existsSync(figDossierAbs)) {
+        errors.push({
+          pass: 'policy',
+          table: 'key_figures',
+          location: expectedFigDossier,
+          message: `Pass 4as individual dossier disk lock violation: missing "${expectedFigDossier}"`
+        })
+      } else {
+        const figText = readFileSync(figDossierAbs, 'utf-8')
+        const figBytes = Buffer.byteLength(figText, 'utf-8')
+        if (figBytes < 800) {
+          errors.push({
+            pass: 'policy',
+            table: 'key_figures',
+            location: expectedFigDossier,
+            message: `Pass 4as individual dossier size violation: "${expectedFigDossier}" is ${figBytes}B (< 800B minimum)`
+          })
+        }
+        if (/file:\/\/\/(?:Users|home)\//i.test(figText)) {
+          errors.push({
+            pass: 'policy',
+            table: 'key_figures',
+            location: expectedFigDossier,
+            message: `Pass 4as individual dossier local-URI violation: "${expectedFigDossier}" contains forbidden file:///(Users|home)/ URI`
+          })
+        }
+        const figClinHit = figText.match(goldwaterClinicalRe)
+        if (figClinHit) {
+          errors.push({
+            pass: 'policy',
+            table: 'key_figures',
+            location: expectedFigDossier,
+            message: `Pass 4as Goldwater-Rule clinical-diagnosis violation: forbidden term "${figClinHit[0]}" in individual dossier`
+          })
+        }
+        const figPiiHit = figText.match(piiEmailRe) ?? figText.match(piiSsnRe) ?? figText.match(piiPhoneRe)
+        if (figPiiHit) {
+          errors.push({
+            pass: 'policy',
+            table: 'key_figures',
+            location: expectedFigDossier,
+            message: `Pass 4as Goldwater-Rule PII guard violation: forbidden private contact/ID pattern "${figPiiHit[0]}" in individual dossier`
+          })
+        }
       }
     }
 
@@ -6627,7 +6768,7 @@ export const validateDataset = (rootDir: string): ValidationReport => {
       })
     }
 
-    // 2. Dossier disk existence & zero file:/// local-URI guard
+    // 2. Dossier disk existence & zero file:/// local-URI guard (cohort monograph + master README)
     const p603DossierAbs = join(rootDir, p603DossierRelPath)
     if (!existsSync(p603DossierAbs)) {
       errors.push({
@@ -6644,6 +6785,26 @@ export const validateDataset = (rootDir: string): ValidationReport => {
           table: 'key_figures',
           location: p603DossierRelPath,
           message: 'Pass 4as dossier local-URI violation: contains forbidden file:///(Users|home)/ URI'
+        })
+      }
+    }
+    const peopleReadmeRelPath = 'content/people/README.md'
+    const peopleReadmeAbs = join(rootDir, peopleReadmeRelPath)
+    if (!existsSync(peopleReadmeAbs)) {
+      errors.push({
+        pass: 'policy',
+        table: 'key_figures',
+        location: peopleReadmeRelPath,
+        message: `Pass 4as master index disk lock violation: missing "${peopleReadmeRelPath}"`
+      })
+    } else {
+      const peopleReadmeText = readFileSync(peopleReadmeAbs, 'utf-8')
+      if (/file:\/\/\/(?:Users|home)\//i.test(peopleReadmeText)) {
+        errors.push({
+          pass: 'policy',
+          table: 'key_figures',
+          location: peopleReadmeRelPath,
+          message: 'Pass 4as master index local-URI violation: contains forbidden file:///(Users|home)/ URI'
         })
       }
     }

@@ -20,9 +20,13 @@
 
 ## Linked Canonical Observations
 
-- **Total Linked Rows**: `1` (synthesis_findings: `1`)
+- **Total Linked Rows**: `2` (synthesis_findings: `1`, cross_ring_mechanisms: `1`)
 
 ### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-agency-vs-structure-timing-shape-within-physical-capital-envelope-2026` (`P6.06`, `E2_DISCLOSED_QUALITATIVE`): Timing-and-Shape Agency Operates Inside a Binding Physical-Capital Envelope Across AI, Robotics & Silicon
+
+### Cross-Ring Feedback Mechanisms (`cross_ring_mechanisms`)
+
+- `mech-founder-concentration-governance-drift` (`empirically_observed`): Concentrated Founder Control and Boardroom Schisms Driving Capital and Safety Governance Drift
 

@@ -20,7 +20,7 @@
 
 ## Linked Canonical Observations
 
-- **Total Linked Rows**: `3` (key_figures: `2`, synthesis_findings: `1`)
+- **Total Linked Rows**: `4` (key_figures: `2`, synthesis_findings: `1`, cross_ring_mechanisms: `1`)
 
 ### Key Figures (`key_figures`)
 
@@ -30,4 +30,8 @@
 ### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-cohort12-lineage-concentration-and-governance-divergence-2026` (`P6.01`, `E2_DISCLOSED_QUALITATIVE`): Cohort 1-2 Frontier AI Talent Concentrates in Four Academic/Lab Lineages While Splitting Into Non-Equity Stewards vs. Super-Voting and PBC Governance
+
+### Cross-Ring Feedback Mechanisms (`cross_ring_mechanisms`)
+
+- `mech-founder-concentration-governance-drift` (`empirically_observed`): Concentrated Founder Control and Boardroom Schisms Driving Capital and Safety Governance Drift
 

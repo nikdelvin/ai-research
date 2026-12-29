@@ -20,7 +20,7 @@
 
 ## Linked Canonical Observations
 
-- **Total Linked Rows**: `4` (figure_relationships: `2`, synthesis_findings: `1`, milestones: `1`)
+- **Total Linked Rows**: `5` (figure_relationships: `2`, synthesis_findings: `1`, milestones: `1`, cross_ring_mechanisms: `1`)
 
 ### Interpersonal Lineage & Governance Edges (`figure_relationships`)
 
@@ -34,4 +34,8 @@
 ### Timeline Milestones (`milestones`)
 
 - `2026-05-18` `ms-2026-05-musk-v-altman-jury-verdict`: Jury Returns Verdict for OpenAI and Executives in Musk v. Altman Trial
+
+### Cross-Ring Feedback Mechanisms (`cross_ring_mechanisms`)
+
+- `mech-founder-concentration-governance-drift` (`empirically_observed`): Concentrated Founder Control and Boardroom Schisms Driving Capital and Safety Governance Drift
 
