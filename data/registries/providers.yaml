@@ -821,3 +821,15 @@
   canonical_targets: ["neuromodulatory_loops", "sources"]
   refresh_cadence: annual
   caveats: "Fetches 56 live-verified OpenAlex CC0 affective-neuroscience, neuroendocrinology, and neuroeconomics work JSON records (1974-2023; historical date floor >= 1900-01-01, strict expectedDoi lock incl. Moncrieff 2022 W4285891880 FOCUS reprint 10.1176/appi.focus.26024112 vs. original Molecular Psychiatry DOI 10.1038/s41380-022-01661-0, avoiding 4 upstream DOI traps, 0 URL collisions preserving dup_urls=4) and emits 10 conserved neuromodulatory_loops rows across 7/7 classes and 4/4 conservation tiers with explicit popular_myth_corrected refutations, replication-crisis counter-evidence, and structural-vs.-fiduciary accountability separation."
+
+- id: evolutionary-niche-framework-sources
+  name: "Ring 3D Performative Niche Construction, Active Inference & Intergenerational Policy Inheritance Corpus (OpenAlex CC0)"
+  tier: A4
+  ring: "3D"
+  auth_mode: none
+  format: "OpenAlex CC0 Work JSON"
+  license_spdx: "CC0-1.0"
+  endpoint_or_url: "https://api.openalex.org/works"
+  canonical_targets: ["sources"]
+  refresh_cadence: annual
+  caveats: "Fetches 48 live-verified OpenAlex CC0 evolutionary-biology, theoretical-neuroscience, performative-ML, cultural-evolution, and institutional-economics work JSON records (1948-2023; direct zero-credit Work endpoints, historical date floor >= 1900-01-01, strict expectedDoi lock incl. Hardt 2022 W7133193486 canonical NeurIPS Curran Associates DOI 10.52202/068431-1669 for arXiv:2203.17232, avoiding 3 upstream wrong-paper DOI traps [10.48550/arxiv.2011.01885, 10.1016/j.jtbi.2008.11.022, 10.1093/oxfordjournals.jleo.a036865], 0 URL collisions preserving dup_urls=4). Strictly metadata_only records backing P9.02 monograph and Paper X Finding #96."

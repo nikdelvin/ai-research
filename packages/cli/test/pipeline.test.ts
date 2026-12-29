@@ -12190,4 +12190,108 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       rmSync(tmp, { recursive: true, force: true })
     }
   }, 30_000)
+
+  test('Pass 4bm (P9.02): hard-fails on unreferenced src-p902-*, synthetic SHA, cross-phase bleed, weak baseline/counter-evidence, pop-neuro cliché & Goldwater label, and monograph file:// URI / missing anchor', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p902-p4bm-'))
+    try {
+      copyRepoToTmp(tmp)
+
+      // (a) + (e) Unreferenced src-p902-* source with synthetic JSON-metadata SHA-256
+      const srcPath = join(tmp, 'data', 'observations', 'sources.jsonl')
+      const synRowBase = {
+        canonical_url: 'https://api.openalex.org/works/W9999999902',
+        source_kind: 'paper',
+        title: 'Unreferenced P9.02 Synthetic SHA Test Paper',
+        authors_or_org: 'Test Author',
+        published_at: '2024-01-01'
+      }
+      const synSha = createHash('sha256').update(JSON.stringify(synRowBase)).digest('hex')
+      const badSrc = {
+        source_id: 'src-p902-orphan-syn-test',
+        ...synRowBase,
+        captured_at: '2026-12-30T00:00:00Z',
+        wayback_url: null,
+        license_spdx: 'CC0-1.0',
+        storage_mode: 'metadata_only',
+        content_sha256: synSha,
+        local_path: null,
+        citation_count: null,
+        citation_velocity_per_yr: null
+      }
+      writeFileSync(srcPath, `${readFileSync(srcPath, 'utf-8').trimEnd()}\n${JSON.stringify(badSrc)}\n`, 'utf-8')
+
+      // (b) + (c) + (d) Bad P9.02 finding: cross-phase bleed, null baseline, short counter, pop-neuro cliché & Goldwater label
+      const findPath = join(tmp, 'data', 'synthesis', 'findings.jsonl')
+      const badFinding = {
+        finding_id: 'find-p902-negative-test',
+        recorded_at: '2026-12-30',
+        step_id: 'P9.02',
+        finding_kind: 'cross_ring_paradox',
+        title: 'Negative Test Invoking Triune Brain Myth',
+        rings: ['3D', '2'],
+        paper_ids: ['paper_9', 'paper_3'],
+        evidence_tier: 'E4_EMPIRICAL_FORENSIC',
+        confidence_level: 'high',
+        headline_claim: 'Founders behave like a textbook narcissist inside negative test fixtures.',
+        quantitative_effect_summary: '48 sources tested across 6 fault injections.',
+        baseline_or_prior_refuted: null,
+        counter_evidence_and_limits: 'Too short for 120-char minimum.',
+        falsification_trigger:
+          'Never merged into canonical; confirms Pass 4bm rejects incomplete falsification and source bleed.',
+        linked_mechanism_ids: ['mech-performative-niche-construction-power-ess'],
+        linked_blocker_ids: ['blk/capex-depreciation-patience'],
+        linked_regime_ids: ['regime-b-jagged-tool-ai'],
+        source_ids: ['src-p902-perdomo-2020', 'src-p901-schultz-1997']
+      }
+      writeFileSync(findPath, `${readFileSync(findPath, 'utf-8').trimEnd()}\n${JSON.stringify(badFinding)}\n`, 'utf-8')
+
+      // (f) Inject local file:// URI and drop required structural anchor "Falsification"
+      const dossierPath = join(tmp, 'content', 'evolutionary-dynamics', 'performative-niche-construction-framework.md')
+      const stripped = `${readFileSync(dossierPath, 'utf-8').replaceAll(/falsification/gi, 'disproof')}\nSee file:///Users/example/local.md\n`
+      writeFileSync(dossierPath, stripped, 'utf-8')
+
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(
+        rep.errors.some((e) =>
+          e.message.includes('Pass 4bm zero-unreferenced src-p902-* linkage violation: "src-p902-orphan-syn-test"')
+        )
+      ).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bm P9.02 zero-synthetic-JSON-SHA guard violation'))).toBe(
+        true
+      )
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bm P9.02 source-isolation violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bm P9.02 baseline_or_prior_refuted violation'))).toBe(
+        true
+      )
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bm P9.02 counter-evidence length violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bm anti-pop-science violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bm Goldwater-Rule violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bm P9.02 monograph portability violation'))).toBe(true)
+      expect(
+        rep.errors.some((e) =>
+          e.message.includes(
+            'Pass 4bm P9.02 monograph anchor violation: missing required section anchor "Falsification"'
+          )
+        )
+      ).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  }, 30_000)
+
+  test('Pass 4bm (P9.02): hard-fails when monograph is missing', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p902-p4bm-missing-'))
+    try {
+      copyRepoToTmp(tmp)
+      rmSync(join(tmp, 'content', 'evolutionary-dynamics', 'performative-niche-construction-framework.md'), {
+        force: true
+      })
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bm P9.02 monograph lock violation'))).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  }, 30_000)
 })

@@ -111,6 +111,8 @@ export const DEFAULT_PROVIDER_LIMITS: Readonly<Record<string, ProviderRateLimit>
   'cognition-forecasts': { minIntervalMs: 120, maxConcurrent: 4 },
   'evolutionary-neuromodulation-sources': { minIntervalMs: 120, maxConcurrent: 4 },
   'evolutionary-neuromodulation': { minIntervalMs: 120, maxConcurrent: 4 },
+  'evolutionary-niche-framework-sources': { minIntervalMs: 120, maxConcurrent: 4 },
+  'evolutionary-niche-framework': { minIntervalMs: 120, maxConcurrent: 4 },
   'clinicaltrials-gov': { minIntervalMs: 300, maxConcurrent: 2 },
   'metaculus-ssr': { minIntervalMs: 2200, maxConcurrent: 1 }
 }
