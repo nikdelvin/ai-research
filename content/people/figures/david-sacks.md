@@ -58,7 +58,7 @@ Appointed White House Special Advisor for AI and Crypto (January 20, 2025 - Marc
 
 | Direction | Counterpart | `relation_type` | Polarity | Years | Summary | Source Card |
 | :---: | :--- | :--- | :--- | :---: | :--- | :--- |
-| out `→` | [Marc Andreessen](./marc-andreessen.md) (`marc-andreessen`) | `policy_coalition` | `alliance` | `2024–present` | Shared public policy alignment advocating open-weight innovation and deregulation against precautionary frontier licensing (EO 14179 / Little Tech posture). | [p603-a16z-techno-optimist.md](../../sources/digests/p603-a16z-techno-optimist.md) |
+| out `→` | [Marc Andreessen](./marc-andreessen.md) (`marc-andreessen`) | `policy_coalition` | `alliance` | `2024–present` | Shared public policy alignment advocating open-weight innovation and deregulation against precautionary frontier licensing (EO 14179 / Little Tech posture). | [p603-wiki-david-sacks.md](../../sources/digests/p603-wiki-david-sacks.md) |
 | out `→` | [Elon Musk](./elon-musk.md) (`elon-musk`) | `policy_coalition` | `alliance` | `2024–2026` | Longtime PayPal-era associates David Sacks (White House AI and Crypto Czar, Dec 2024-Mar 2026) and Elon Musk aligned in federal AI-deregulation policy circles. | [p603-wiki-david-sacks.md](../../sources/digests/p603-wiki-david-sacks.md) |
 
 ## 7. Longitudinal Stated-vs.-Revealed-Preference Shifts (`figure_stance_shifts`: `1`)
@@ -75,11 +75,10 @@ Appointed White House Special Advisor for AI and Crypto (January 20, 2025 - Marc
 
 _No Ring 3B `src-p6*` milestone rows directly tag this figure ID in `linked_entity_ids`._
 
-## 9. Primary Provenance Ledger (`6` Referenced Sources)
+## 9. Primary Provenance Ledger (`5` Referenced Sources)
 
 | `source_id` | Kind | Published | License SPDX | Storage | SHA-256 | OpenAlex Cites | Local Card |
 | :--- | :--- | :---: | :--- | :--- | :--- | ---: | :--- |
-| `src-p603-a16z-techno-optimist` | `lab_blog` | `2023-10-16` | `All-Rights-Reserved-Metadata-Only` | `structured_digest_only` | `1e18749a84ec…` | — | [p603-a16z-techno-optimist.md](../../sources/digests/p603-a16z-techno-optimist.md) |
 | `src-p603-craft-bio-sacks` | `lab_blog` | `2025-01-01` | `All-Rights-Reserved-Metadata-Only` | `structured_digest_only` | `f758644ae283…` | — | [p603-craft-bio-sacks.md](../../sources/digests/p603-craft-bio-sacks.md) |
 | `src-p603-fedreg-eo14179` | `policy_doc` | `2025-01-31` | `Public-Domain` | `structured_digest_only` | `7277511ab3f3…` | — | [p603-fedreg-eo14179.md](../../sources/digests/p603-fedreg-eo14179.md) |
 | `src-p603-wiki-david-sacks` | `book_biography` | `2026-12-01` | `CC-BY-SA-4.0` | `structured_digest_only` | `be639f308471…` | — | [p603-wiki-david-sacks.md](../../sources/digests/p603-wiki-david-sacks.md) |

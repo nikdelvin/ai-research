@@ -635,11 +635,19 @@ export const analyzePeopleNetwork = (db: Database): PeopleNetworkReport => {
   const distinctPolaritiesCovered = POLARITIES.filter((p) => byPolarity[p] > 0).length
 
   const h1Verdict: NetworkHypothesisCheck['verdict'] =
-    largestComponentShareOfConnectedPct >= 75 && top5BetweennessSharePct >= 40 ? 'supported' : 'mixed_conditional'
+    connectedIds.length > 0 && largestComponentShareOfConnectedPct >= 75 && top5BetweennessSharePct >= 40
+      ? 'supported'
+      : connectedIds.length > 0 && largestComponentShareOfConnectedPct >= 50 && top5BetweennessSharePct >= 20
+        ? 'mixed_conditional'
+        : 'refuted'
   const h2Verdict: NetworkHypothesisCheck['verdict'] =
     recoupledWithin2HopsPct >= 50 ? 'supported' : recoupledWithin2HopsPct >= 25 ? 'mixed_conditional' : 'refuted'
   const h3Verdict: NetworkHypothesisCheck['verdict'] =
-    crossWestEdgeCount <= 1 && chinaInGiant.length <= 1 ? 'supported' : 'mixed_conditional'
+    chinaPresent.length > 0 && edges.length > 0 && crossWestEdgeCount <= 1 && chinaInGiant.length <= 1
+      ? 'supported'
+      : chinaPresent.length > 0 && edges.length > 0 && crossWestEdgeCount <= 2 && chinaInGiant.length <= 2
+        ? 'mixed_conditional'
+        : 'refuted'
 
   const hypothesisTests: NetworkHypothesisCheck[] = [
     {

@@ -58,7 +58,7 @@ Transformed a16z into an institutional-scale VC and policy-lobbying platform bac
 | Direction | Counterpart | `relation_type` | Polarity | Years | Summary | Source Card |
 | :---: | :--- | :--- | :--- | :---: | :--- | :--- |
 | out `→` | [Arthur Mensch](./arthur-mensch.md) (`arthur-mensch`) | `capital_investor` | `alliance` | `2023–present` | Andreessen Horowitz led Mistral AI €385M / second financing round valuing the French open-weight lab above €2B. | [p604-wiki-mistral-ai.md](../../sources/digests/p604-wiki-mistral-ai.md) |
-| in `←` | [David Sacks](./david-sacks.md) (`david-sacks`) | `policy_coalition` | `alliance` | `2024–present` | Shared public policy alignment advocating open-weight innovation and deregulation against precautionary frontier licensing (EO 14179 / Little Tech posture). | [p603-a16z-techno-optimist.md](../../sources/digests/p603-a16z-techno-optimist.md) |
+| in `←` | [David Sacks](./david-sacks.md) (`david-sacks`) | `policy_coalition` | `alliance` | `2024–present` | Shared public policy alignment advocating open-weight innovation and deregulation against precautionary frontier licensing (EO 14179 / Little Tech posture). | [p603-wiki-david-sacks.md](../../sources/digests/p603-wiki-david-sacks.md) |
 
 ## 7. Longitudinal Stated-vs.-Revealed-Preference Shifts (`figure_stance_shifts`: `1`)
 
@@ -74,12 +74,13 @@ Transformed a16z into an institutional-scale VC and policy-lobbying platform bac
 
 _No Ring 3B `src-p6*` milestone rows directly tag this figure ID in `linked_entity_ids`._
 
-## 9. Primary Provenance Ledger (`6` Referenced Sources)
+## 9. Primary Provenance Ledger (`7` Referenced Sources)
 
 | `source_id` | Kind | Published | License SPDX | Storage | SHA-256 | OpenAlex Cites | Local Card |
 | :--- | :--- | :---: | :--- | :--- | :--- | ---: | :--- |
 | `src-p603-a16z-bio-andreessen` | `lab_blog` | `2025-01-01` | `All-Rights-Reserved-Metadata-Only` | `structured_digest_only` | `026e2a020dc9…` | — | [p603-a16z-bio-andreessen.md](../../sources/digests/p603-a16z-bio-andreessen.md) |
 | `src-p603-a16z-techno-optimist` | `lab_blog` | `2023-10-16` | `All-Rights-Reserved-Metadata-Only` | `structured_digest_only` | `1e18749a84ec…` | — | [p603-a16z-techno-optimist.md](../../sources/digests/p603-a16z-techno-optimist.md) |
+| `src-p603-wiki-david-sacks` | `book_biography` | `2026-12-01` | `CC-BY-SA-4.0` | `structured_digest_only` | `be639f308471…` | — | [p603-wiki-david-sacks.md](../../sources/digests/p603-wiki-david-sacks.md) |
 | `src-p603-wiki-marc-andreessen` | `book_biography` | `2026-12-01` | `CC-BY-SA-4.0` | `structured_digest_only` | `f5066fce9bca…` | — | [p603-wiki-marc-andreessen.md](../../sources/digests/p603-wiki-marc-andreessen.md) |
 | `src-p604-wiki-mistral-ai` | `book_biography` | `2026-12-01` | `CC-BY-SA-4.0` | `structured_digest_only` | `874948219fd0…` | — | [p604-wiki-mistral-ai.md](../../sources/digests/p604-wiki-mistral-ai.md) |
 | `src-p605-wiki-exec-order-14179` | `policy_doc` | `2025-01-23` | `CC-BY-SA-4.0` | `structured_digest_only` | `3346e016d0c7…` | — | [p605-wiki-exec-order-14179.md](../../sources/digests/p605-wiki-exec-order-14179.md) |

@@ -556,8 +556,18 @@ export const analyzeStanceShifts = (db: Database): StanceShiftsReport => {
   const conDeals = governanceAndFinancing[1]
 
   const h1Supported = commCounts.reversedOrDivergedPct > acadCounts.reversedOrDivergedPct
-  const h2Mixed =
-    acadCounts.evolvedOpenlyPct > commCounts.evolvedOpenlyPct && revDeals.totalMatchedDeals > conDeals.totalMatchedDeals
+  const h2Verdict: StanceHypothesisCheck['verdict'] =
+    acadCounts.total > 0 &&
+    commCounts.total > 0 &&
+    acadCounts.evolvedOpenlyPct > commCounts.evolvedOpenlyPct &&
+    revDeals.totalMatchedDeals > conDeals.totalMatchedDeals
+      ? 'supported'
+      : acadCounts.total > 0 &&
+          commCounts.total > 0 &&
+          (acadCounts.evolvedOpenlyPct > commCounts.evolvedOpenlyPct ||
+            revDeals.totalMatchedDeals > conDeals.totalMatchedDeals)
+        ? 'mixed_conditional'
+        : 'refuted'
   const h3Mixed = commCounts.consistent >= 8 && commCounts.consistentPct >= 20
 
   const hypothesisTests: readonly StanceHypothesisCheck[] = [
@@ -579,7 +589,7 @@ export const analyzeStanceShifts = (db: Database): StanceShiftsReport => {
     {
       id: 'H2',
       title: 'Open Scientific Revision vs. Governance-Locked Divergence',
-      verdict: h2Mixed ? 'supported' : 'mixed_conditional',
+      verdict: h2Verdict,
       keyMetrics: [
         `P4.25/P5.03 claim_audits (reversed-principal orgs): ${revClaims.inflated_or_cherrypicked + revClaims.falsified}/${revClaims.totalClaims} inflated/falsified (${revClaims.inflatedOrFalsifiedSharePct}%) across ${revClaims.orgIds.join(', ') || 'none'}`,
         `P4.25/P5.03 claim_audits (consistent-only orgs): ${conClaims.inflated_or_cherrypicked + conClaims.falsified}/${conClaims.totalClaims} inflated/falsified (${conClaims.inflatedOrFalsifiedSharePct}%) across ${conClaims.orgIds.join(', ') || 'none'}`,

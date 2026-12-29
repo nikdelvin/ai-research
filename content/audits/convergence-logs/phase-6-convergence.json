@@ -127,5 +127,75 @@
     "ci_passed": true,
     "commit_sha": null,
     "notes": "Phase 6 Red-Team R2 Tick 2 remediated all 4 defects (2 HIGH, 2 MEDIUM, 0 LOW) uncovered by V01-V12 + orthogonal lenses L4/L5 (14 checks) with zero canonical data/ mutations (67,578 validated records across 52/59 populated tables, 28,532 FTS5 rows, 61 JSON views, 59 JSON Schemas, 52 Parquet files = 4,388,220 B, 2,286/2,286 local source .md). Rebuilt DB, refreshed content/audits/phase6-coverage-inventory.md (0/3,940 unfilled_gap), verified all 5/5 inventories report 0 unfilled_gap, V02 offline replay passed (50/50 ok, 1 skipped_missing_env, 0 diffs, 0 stagedFiles), V07/V08 modified Markdown passed (0 broken links, 0 bad chars), and bun run ci PASSED (424 pass / 0 fail / 93,076 expect() across 79 files, 0 Biome errors/warnings). Advancing to Phase 6 REDTEAM R3/4."
+  },
+  {
+    "phase": 6,
+    "round": 3,
+    "recorded_at": "2026-12-29T06:55:20.000Z",
+    "checks_run": [
+      "V01-ci-full",
+      "V02-offline-adapter-replay",
+      "V03-all-epistemic-inventories-zero-gap",
+      "V04-sqlite-integrity",
+      "V05-sql-views-and-fts5",
+      "V06-zero-orphan-source-md",
+      "V07-zero-broken-relative-links",
+      "V08-zero-encoding-and-control-chars",
+      "V09-sha-and-provenance-hygiene",
+      "V10-zero-unlinked-digests",
+      "V11-workspace-and-secret-hygiene",
+      "V12-fair-and-doc-version-sync",
+      "L1-raw-cache-and-primary-truth",
+      "L2-cross-ring-reconciliation-and-math",
+      "L3-temporal-legal-security-goldwater"
+    ],
+    "defects_found_count": 4,
+    "defects_fixed_count": 4,
+    "consecutive_zero_rounds": 0,
+    "defects": [
+      {
+        "id": "D1",
+        "severity": "HIGH",
+        "category": "unfalsifiable_hypothesis_verdicts_people_network_and_stance_shifts",
+        "file": "packages/cli/src/people-network.ts",
+        "detail": "packages/cli/src/people-network.ts:637-643 clamps H1 and H3 to 'supported' | 'mixed_conditional' with zero 'refuted' branch (empty DB returns H1='mixed_conditional', H3='supported'; falsified DB with 42.9% < 50% giant component and 4 China cross-West edges still returns 'mixed_conditional'/'mixed_conditional'). packages/cli/src/stance-shifts.ts:558-583 similarly clamps H2 to 'supported' | 'mixed_conditional' with zero 'refuted' branch (empty or inverted DB with 0% academic evolved / 100% reversed and 0 deals still returns 'mixed_conditional').",
+        "proposed_fix": "Add explicit 3-state 'supported' | 'mixed_conditional' | 'refuted' verdict logic for H1 and H3 in packages/cli/src/people-network.ts:637-643 and H2 in packages/cli/src/stance-shifts.ts:558-583 aligned with their falsification triggers, preserving live canonical DB verdicts (people-network: H1=supported, H2=mixed_conditional, H3=supported; stance-shifts: H1=supported, H2=supported, H3=mixed_conditional) and adding empty-DB + actively-falsified-DB regression tests in people-network.test.ts and stance-shifts.test.ts.",
+        "fixed": true,
+        "root_cause_fix": "Replaced the 2-state clamps in packages/cli/src/people-network.ts (H1 and H3) and packages/cli/src/stance-shifts.ts (H2) with explicit 3-state ('supported' | 'mixed_conditional' | 'refuted') falsifiable rules aligned with their pre-registered triggers. Verified live SQLite retains exact verdicts (people-network: H1=supported, H2=mixed_conditional, H3=supported; stance-shifts: H1=supported, H2=supported, H3=mixed_conditional) and added empty-DB plus actively-falsified-DB regression tests in packages/cli/test/people-network.test.ts and packages/cli/test/stance-shifts.test.ts proving H1/H2/H3 flip to 'refuted'."
+      },
+      {
+        "id": "D2",
+        "severity": "MEDIUM",
+        "category": "masayoshi_son_monograph_primary_misrepresentation",
+        "file": "content/people/worldview-evolution-and-revealed-preferences.md",
+        "detail": "content/people/worldview-evolution-and-revealed-preferences.md:126 describes shift-masayoshi-son-safety-speed as 'Jun 2023 AI-safety/caution remarks -> Jan 2025 $500B Stargate LLC JV launch acceleration', directly contradicting canonical data/people/stance-shifts.jsonl:76 and cached primary .cache/raw/people-convergence-w1/2026-12-29/src-p6w1-softbank-son-letter-2023.raw (SoftBank Group Report 2023 CEO Message), which contains zero occurrences of 'AI safety' or 'safety' and exclusively documents SoftBank's FY2022 financial defensive stance (>JPY 5T cash, 11% LTV, curtailed investments).",
+        "proposed_fix": "Replace line 126 with an accurate summary matching stance-shifts.jsonl:76 ('Jun 2023 SoftBank FY2023 CEO Message documenting FY2022 financial \"defense mode\" (>JPY 5T cash, 11% LTV, curtailed investments) -> Jan 2025 capital-offense pivot as founding chairman of $500B Stargate LLC') and add a regression check in packages/cli/test/pipeline.test.ts banning 'Jun 2023 AI-safety/caution remarks' in worldview-evolution-and-revealed-preferences.md.",
+        "fixed": true,
+        "root_cause_fix": "Rewrote content/people/worldview-evolution-and-revealed-preferences.md:126 to mirror canonical data/people/stance-shifts.jsonl:76 and the cached SoftBank FY2023 CEO Message accurately (FY2022 financial \"defense mode\" with >JPY 5T cash, 11% LTV, curtailed investments -> Jan 2025 capital-offense pivot as founding chairman of $500B Stargate LLC) and added anti-regression assertions in packages/cli/test/pipeline.test.ts banning 'Jun 2023 AI-safety/caution remarks'."
+      },
+      {
+        "id": "D3",
+        "severity": "MEDIUM",
+        "category": "relationship_source_anachronism_and_mislabeled_h20_source_title",
+        "file": "data/people/relationships.jsonl",
+        "detail": "(1) rel-pc-sacks-andreessen-dereg (start_year: 2024, citing 'EO 14179 / Little Tech posture') is the sole edge in data/people/relationships.jsonl (1/117) citing a source published strictly before start_year: src-p603-a16z-techno-optimist (published_at: 2023-10-16), whose cached HTML (246,868 B) never mentions David Sacks. (2) src-p605-wiki-nvidia-china-chips points to https://en.wikipedia.org/wiki/CHIPS_and_Science_Act (1,027,725 B, 0 mentions of H20 or Jensen, cited solely by shift-gina-raimondo-export for the CHIPS and Science Act), yet its title falsely claims '(NVIDIA H20 Record)'. (3) Validator Pass 4at lacks a figure_relationships source.published_at < start_year chronology guard.",
+        "proposed_fix": "Update rel-pc-sacks-andreessen-dereg.source_id to existing SHA-verified src-p603-wiki-david-sacks (published_at: 2026-12-01 >= 2024, mentions Dec 2024 AI/crypto czar naming and Andreessen), rename src-p605-wiki-nvidia-china-chips.title to 'CHIPS and Science Act — U.S. Semiconductor Industrial Policy & Export-Controls Context (Wikipedia Public Record)' keeping source_id/URL/SPDX/SHA untouched, update the edge Source Card link in content/people/figures/{david-sacks,marc-andreessen}.md, replay bun run sync phase6-cards --offline + merge for the 3 affected digests, rebuild DB & refresh inventory:phase6, and add a source.published_at < start_year chronology guard to Validator Pass 4at with a negative unit test in packages/cli/test/pipeline.test.ts.",
+        "fixed": true,
+        "root_cause_fix": "Re-anchored rel-pc-sacks-andreessen-dereg.source_id in data/people/relationships.jsonl to SHA-verified src-p603-wiki-david-sacks (published_at: 2026-12-01 >= 2024), corrected src-p605-wiki-nvidia-china-chips.title in data/observations/sources.jsonl preserving source_id/URL/SPDX/content_sha256, updated Section 6 AND Section 9 provenance ledgers in content/people/figures/david-sacks.md (6->5 refs) and marc-andreessen.md (6->7 refs), replayed phase6-cards --offline and merged run 20261229T064721Z_phase6-cards updating only the 3 affected digests (appending authentic PRISMA sweep-20261229t064721z-phase6-cards, prisma_logs 140->141, canonical rows 67,578->67,579 with 7 active snapshot headers synced), refreshed content/audits/phase6-coverage-inventory.md (0/3,940 unfilled_gap), and added a Pass 4at source.published_at < start_year chronology guard in packages/cli/src/validator.ts with negative test rel-neg-source-predates-start in packages/cli/test/pipeline.test.ts (live SQLite anachronisms=0)."
+      },
+      {
+        "id": "D4",
+        "severity": "MEDIUM",
+        "category": "residual_post_r2_openalex_21_vs_23_drift",
+        "file": "SPEC.md",
+        "detail": "Four active Ring 3B summary lines still report '21' OpenAlex-cited Phase 6 papers after Round 2 D4 synced content/people/README.md section 6 and agency-vs-structure-synthesis.md:117 to the live SQLite count of 23 (21 Phase 6 + 2 shared VLA papers): SPEC.md:408, content/people/cohort-1-2-scientists-and-ai-founders.md:303, content/people/cohort-3-4-robotics-and-hardware-stewards.md:289, and content/people/cohort-5-7-capital-and-policy-brokers.md:309.",
+        "proposed_fix": "Update SPEC.md:408 to '`23` OpenAlex `CC0` papers (`21` Phase 6 + `2` shared VLA)' and update cohort-1-2:303, cohort-3-4:289, and cohort-5-7:309 to '`23` OpenAlex-cited Phase 6 papers' (matching ATTRIBUTION.md:379 and content/people/README.md section 6), and extend the Round 2 D4 doc-sync regression test in packages/cli/test/pipeline.test.ts to cover SPEC.md and all three cohort-*.md monographs.",
+        "fixed": true,
+        "root_cause_fix": "Updated SPEC.md:408 to '`23` OpenAlex `CC0` papers (`21` Phase 6 + `2` shared VLA)' and synchronized content/people/cohort-1-2-scientists-and-ai-founders.md:303, content/people/cohort-3-4-robotics-and-hardware-stewards.md:289, and content/people/cohort-5-7-capital-and-policy-brokers.md:309 to '`23` OpenAlex-cited Phase 6 papers'. Added Phase 6 Red-Team R3 (D2/D4) regression assertions in packages/cli/test/pipeline.test.ts locking SPEC.md, all 3 cohort monographs, worldview-evolution-and-revealed-preferences.md, and p605-wiki-nvidia-china-chips.md."
+      }
+    ],
+    "ci_passed": true,
+    "commit_sha": null,
+    "notes": "Phase 6 Red-Team R3 Tick 2 remediated all 4 defects (1 HIGH, 3 MEDIUM, 0 LOW) uncovered by V01-V12 + orthogonal lenses L1/L2/L3 (15 checks). Merging phase6-cards offline digest run 20261229T064721Z_phase6-cards appended 1 authentic PRISMA sweep log (sweep-20261229t064721z-phase6-cards; prisma_logs 140->141, canonical rows 67,578->67,579 across 52/59 populated tables, 0 new sources.jsonl rows, 0 synthetic SHAs), and 7 active snapshot headers were synced to 67,579. Verified live SQLite anachronisms=0, all 5/5 inventories 0 unfilled_gap (phase6 0/3,940), V02 offline replay 50/50 ok (1 skipped_missing_env, 0 diffs, 0 stagedFiles), V07/V08 0 broken links / 0 bad chars across authored Markdown, and bun run ci PASS (427 pass / 0 fail / 93,108 expect() across 79 files, 0 Biome errors/warnings, 52 Parquet files = 4,388,288 B). Advancing to Phase 6 REDTEAM R4/4."
   }
 ]

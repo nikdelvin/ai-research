@@ -374,7 +374,7 @@
 | `daniel-gross` | meta-ai (2 cohorts) | 1991 | 3 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 8,748 B | 2 local .md |
 | `daniela-amodei` | anthropic (2 cohorts) | 1987 | 1 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 7,962 B | 3 local .md |
 | `dario-amodei` | anthropic (2 cohorts) | 1983 | 6 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 16,508 B | 3 local .md |
-| `david-sacks` | us-white-house (2 cohorts) | 1972 | 4 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 8,499 B | 3 local .md |
+| `david-sacks` | us-white-house (2 cohorts) | 1972 | 4 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 8,251 B | 3 local .md |
 | `demis-hassabis` | google-deepmind (2 cohorts) | 1976 | 4 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 14,255 B | 3 local .md |
 | `doug-ostrover` | blue-owl (1 cohort) | `unreported` (null (undisclosed public record)) | 3 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 8,382 B | 3 local .md |
 | `elon-musk` | tesla (3 cohorts) | 1971 | 4 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 19,892 B | 3 local .md |
@@ -394,7 +394,7 @@
 | `liang-wenfeng` | deepseek (2 cohorts) | 1985 | 2 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 7,127 B | 3 local .md |
 | `lina-khan` | ftc (1 cohort) | 1989 | 2 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 10,244 B | 4 local .md |
 | `lisa-su` | amd (1 cohort) | 1969 | 3 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 9,535 B | 3 local .md |
-| `marc-andreessen` | andreessen-horowitz (1 cohort) | 1971 | 2 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 8,143 B | 3 local .md |
+| `marc-andreessen` | andreessen-horowitz (1 cohort) | 1971 | 2 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 8,348 B | 3 local .md |
 | `marc-raibert` | rai-institute (2 cohorts) | 1949 | 7 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 7,723 B | 4 local .md |
 | `marc-rowan` | apollo-global (1 cohort) | 1962 | 1 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 8,097 B | 3 local .md |
 | `margrethe-vestager` | european-commission (1 cohort) | 1968 | 3 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 8,298 B | 2 local .md |
@@ -525,7 +525,7 @@
 | `rel-pc-khan-vestager-comp` | lina-khan -> margrethe-vestager | policy_coalition (alliance) | 2023 | 2024 | clean | src-ftc-doj-ec-cma-joint-2024 |
 | `rel-pc-raimondo-hogarth-us-uk-aisi` | gina-raimondo -> ian-hogarth | policy_coalition (alliance) | 2024 | 2025 | clean | src-p6w1-govuk-us-uk-aisi-mou-2024 |
 | `rel-pc-raimondo-sullivan-eo14110` | gina-raimondo -> jake-sullivan | policy_coalition (alliance) | 2022 | 2025 | clean | src-p603-fedreg-eo14110 |
-| `rel-pc-sacks-andreessen-dereg` | david-sacks -> marc-andreessen | policy_coalition (alliance) | 2024 | `not_applicable` (ongoing) | clean | src-p603-a16z-techno-optimist |
+| `rel-pc-sacks-andreessen-dereg` | david-sacks -> marc-andreessen | policy_coalition (alliance) | 2024 | `not_applicable` (ongoing) | clean | src-p603-wiki-david-sacks |
 | `rel-pc-sacks-musk-policy` | david-sacks -> elon-musk | policy_coalition (alliance) | 2024 | 2026 | clean | src-p603-wiki-david-sacks |
 | `rel-sc-chey-huang-hbm` | chey-tae-won -> jensen-huang | supply_chain_dependency (alliance) | 2024 | `not_applicable` (ongoing) | clean | src-p602-sk-hynix-wiki |
 | `rel-sc-chey-su-skhynix-amd-hbm` | chey-tae-won -> lisa-su | supply_chain_dependency (neutral_institutional) | 2014 | `not_applicable` (ongoing) | clean | src-p6w1-skhynix-amd-hbm-story |
@@ -670,7 +670,7 @@
 | `content/people/cohort-3-4-robotics-and-hardware-stewards.md` | 60,662 B | Goldwater banner present | clean | clean | content/people/README.md |
 | `content/people/cohort-5-7-capital-and-policy-brokers.md` | 60,540 B | Goldwater banner present | clean | clean | content/people/README.md |
 | `content/people/mentor-lineages-and-lab-schisms.md` | 28,827 B | Goldwater banner present | clean | clean | content/people/README.md |
-| `content/people/worldview-evolution-and-revealed-preferences.md` | 26,346 B | Goldwater banner present | clean | clean | content/people/README.md |
+| `content/people/worldview-evolution-and-revealed-preferences.md` | 26,464 B | Goldwater banner present | clean | clean | content/people/README.md |
 | `content/people/figures/andrej-karpathy.md` | 9,726 B | Goldwater banner present | clean | clean | content/people/README.md |
 | `content/people/figures/andy-jassy.md` | 10,691 B | Goldwater banner present | clean | clean | content/people/README.md |
 | `content/people/figures/arthur-mensch.md` | 8,172 B | Goldwater banner present | clean | clean | content/people/README.md |
@@ -684,7 +684,7 @@
 | `content/people/figures/daniel-gross.md` | 8,748 B | Goldwater banner present | clean | clean | content/people/README.md |
 | `content/people/figures/daniela-amodei.md` | 7,962 B | Goldwater banner present | clean | clean | content/people/README.md |
 | `content/people/figures/dario-amodei.md` | 16,508 B | Goldwater banner present | clean | clean | content/people/README.md |
-| `content/people/figures/david-sacks.md` | 8,499 B | Goldwater banner present | clean | clean | content/people/README.md |
+| `content/people/figures/david-sacks.md` | 8,251 B | Goldwater banner present | clean | clean | content/people/README.md |
 | `content/people/figures/demis-hassabis.md` | 14,255 B | Goldwater banner present | clean | clean | content/people/README.md |
 | `content/people/figures/doug-ostrover.md` | 8,382 B | Goldwater banner present | clean | clean | content/people/README.md |
 | `content/people/figures/elon-musk.md` | 19,892 B | Goldwater banner present | clean | clean | content/people/README.md |
@@ -704,7 +704,7 @@
 | `content/people/figures/liang-wenfeng.md` | 7,127 B | Goldwater banner present | clean | clean | content/people/README.md |
 | `content/people/figures/lina-khan.md` | 10,244 B | Goldwater banner present | clean | clean | content/people/README.md |
 | `content/people/figures/lisa-su.md` | 9,535 B | Goldwater banner present | clean | clean | content/people/README.md |
-| `content/people/figures/marc-andreessen.md` | 8,143 B | Goldwater banner present | clean | clean | content/people/README.md |
+| `content/people/figures/marc-andreessen.md` | 8,348 B | Goldwater banner present | clean | clean | content/people/README.md |
 | `content/people/figures/marc-raibert.md` | 7,723 B | Goldwater banner present | clean | clean | content/people/README.md |
 | `content/people/figures/marc-rowan.md` | 8,097 B | Goldwater banner present | clean | clean | content/people/README.md |
 | `content/people/figures/margrethe-vestager.md` | 8,298 B | Goldwater banner present | clean | clean | content/people/README.md |

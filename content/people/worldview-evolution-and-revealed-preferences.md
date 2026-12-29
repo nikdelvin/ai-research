@@ -32,7 +32,7 @@ Across two live-fetch batches (`81` candidate URLs deduplicated against `2,192` 
 
 ## 2. Global Ledger Topology (`bun run analyze:stance-shifts`)
 
-Live SQLite View `#59 v_figure_stance_shifts` (**`67,578`** total canonical rows post-Wave-3; `60` SQL views / `61` JSON exports incl. `summary.json`) spans **`81` unique `(figure_id, topic)` audit cells** across **`59 / 59` (`100.0%`, up from `46 / 59 = 78.0%`) canonical figures** (`0` zero-shift figures!) covering **`7 / 7` topics**, **`3 / 3` alignments**, and **`7 / 7` cohorts** (`2007-12-20` → `2026-12-22`; median span **`2.34` years**, mean **`3.64` years**).
+Live SQLite View `#59 v_figure_stance_shifts` (**`67,579`** total canonical rows post-R3; `60` SQL views / `61` JSON exports incl. `summary.json`) spans **`81` unique `(figure_id, topic)` audit cells** across **`59 / 59` (`100.0%`, up from `46 / 59 = 78.0%`) canonical figures** (`0` zero-shift figures!) covering **`7 / 7` topics**, **`3 / 3` alignments**, and **`7 / 7` cohorts** (`2007-12-20` → `2026-12-22`; median span **`2.34` years**, mean **`3.64` years**).
 
 - **Global Alignment Counts**: `consistent` **`37` (`45.7%`)** · `evolved_openly` **`20` (`24.7%`)** · `reversed_or_diverged` **`24` (`29.6%`)** · **`pooledCrossTopicHypocrisyScore: null`**.
 
@@ -123,7 +123,7 @@ These records strictly juxtapose dated public pledges, charters, or frameworks a
   - **`Elon Musk`**: Mar 22, 2023 FLI open letter (*"immediately pause for at least 6 months"*) → Jul 2023 xAI launch + Jul 9, 2025 `Grok 4` shipped six weeks before Aug 20, 2025 RMF PDF.
   - **`Demis Hassabis`**: Jun 7, 2018 Google AI Principles weapons/surveillance exclusions → Feb 4, 2025 update removing explicit exclusion list in favor of *"supports national security"*.
   - **`Mustafa Suleyman`**: *The Coming Wave* containment framing (Sep 2023) → Mar 2024 Microsoft consumer Copilot scaling after Inflection license-hire.
-  - **`Masayoshi Son`** *(Wave 1)*: Jun 2023 AI-safety/caution remarks → Jan 2025 `$500B` Stargate LLC JV launch acceleration.
+  - **`Masayoshi Son`** *(Wave 1)*: Jun 2023 SoftBank FY2023 CEO Message documenting FY2022 financial `"defense mode"` (`>JPY 5T` cash, `11%` LTV, curtailed investments) → Jan 2025 capital-offense pivot as founding chairman of `$500B` Stargate LLC.
 - **Regulatory Posture & Reverse-Acquihire Structures (`5 / 11 = 45.5%`)**:
   - **`Sam Altman`**: May 2023 Senate licensing testimony → 2024 opposition to California `SB 1047` compute-threshold liability.
   - **`Elon Musk`**: 2024 `SB 1047` support → 2025 alignment with federal deregulation (`EO 14179` / `EO 14365`).

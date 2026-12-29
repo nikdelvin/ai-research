@@ -8476,6 +8476,18 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
           relation_type: 'lab_successor',
           summary: 'Negative test private contact private.person@example.org leak.',
           source_id: validSrcId
+        },
+        {
+          ...firstValid,
+          edge_id: 'rel-neg-source-predates-start',
+          source_figure_id: 'david-sacks',
+          target_figure_id: 'jensen-huang',
+          relation_type: 'lab_successor',
+          tension_or_alliance: 'neutral_institutional',
+          start_year: 2025,
+          end_year: null,
+          summary: 'Negative test source predating edge start_year.',
+          source_id: 'src-p603-a16z-techno-optimist'
         }
       ]
       writeFileSync(relPath, `${[...baseRelLines, ...negEdges.map((r) => JSON.stringify(r))].join('\n')}\n`, 'utf-8')
@@ -8571,6 +8583,13 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
           (e) =>
             e.location.includes('rel-neg-pii-email') &&
             e.message.includes('Pass 4at Goldwater-Rule PII guard violation')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.location.includes('rel-neg-source-predates-start') &&
+            e.message.includes('Pass 4at source-chronology violation')
         )
       ).toBe(true)
       expect(
@@ -9426,5 +9445,34 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     expect(readme).toContain('OpenAlex-Cited Phase 6 Papers (`23`)')
     expect(readme).toContain('src-vla-arxiv-2410-24164')
     expect(readme).toContain('src-paper-other-industry-pi0-5-pi-0-5')
+  })
+
+  test('Phase 6 Red-Team R3 (D2/D4): SPEC.md, cohort monographs, worldview synthesis, and CHIPS digest stay synced to primary records and 23 OpenAlex papers', () => {
+    const spec = readFileSync(join(REPO_ROOT, 'SPEC.md'), 'utf-8')
+    expect(spec.includes('`21` OpenAlex `CC0` papers')).toBe(false)
+    expect(spec).toContain('`23` OpenAlex `CC0` papers (`21` Phase 6 + `2` shared VLA)')
+
+    for (const relPath of [
+      'content/people/cohort-1-2-scientists-and-ai-founders.md',
+      'content/people/cohort-3-4-robotics-and-hardware-stewards.md',
+      'content/people/cohort-5-7-capital-and-policy-brokers.md'
+    ]) {
+      const text = readFileSync(join(REPO_ROOT, relPath), 'utf-8')
+      expect(text.includes('`21` OpenAlex-cited Phase 6 papers'), relPath).toBe(false)
+      expect(text, relPath).toContain('`23` OpenAlex-cited Phase 6 papers')
+    }
+
+    const worldview = readFileSync(
+      join(REPO_ROOT, 'content/people/worldview-evolution-and-revealed-preferences.md'),
+      'utf-8'
+    )
+    expect(worldview.includes('Jun 2023 AI-safety/caution remarks')).toBe(false)
+    expect(worldview).toContain('FY2022 financial `"defense mode"`')
+
+    const chipsDigest = readFileSync(
+      join(REPO_ROOT, 'content/sources/digests/p605-wiki-nvidia-china-chips.md'),
+      'utf-8'
+    )
+    expect(chipsDigest.includes('(NVIDIA H20 Record)')).toBe(false)
   })
 })

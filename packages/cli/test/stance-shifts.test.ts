@@ -269,9 +269,69 @@ describe('stance-shifts revealed-preference analyzer', () => {
       expect(report.topicsCovered).toBe(7)
       expect(report.alignmentsCovered).toBe(3)
       expect(report.hypothesisTests.length).toBe(3)
+      expect(report.hypothesisTests.find((h) => h.id === 'H1')?.verdict).toBe('supported')
+      expect(report.hypothesisTests.find((h) => h.id === 'H2')?.verdict).toBe('supported')
+      expect(report.hypothesisTests.find((h) => h.id === 'H3')?.verdict).toBe('mixed_conditional')
       expect(report.shaAnchoredShiftCount).toBeGreaterThanOrEqual(45)
     } finally {
       db.close()
+    }
+  })
+
+  test('empty and actively falsified databases flip H1, H2, and H3 verdicts to refuted (R3 D1)', () => {
+    const emptyDb = new Database(':memory:')
+    try {
+      emptyDb.exec(`
+        CREATE TABLE orgs (id TEXT PRIMARY KEY, name TEXT, org_type TEXT);
+        CREATE TABLE key_figures (id TEXT PRIMARY KEY, full_name TEXT NOT NULL, cohorts TEXT NOT NULL, primary_org_id TEXT NOT NULL);
+        CREATE TABLE v_figure_stance_shifts (
+          shift_id TEXT PRIMARY KEY,
+          figure_id TEXT NOT NULL,
+          primary_org_id TEXT,
+          cohorts TEXT,
+          topic TEXT NOT NULL,
+          earlier_date TEXT NOT NULL,
+          later_date TEXT NOT NULL,
+          shift_span_years REAL,
+          revealed_action_alignment TEXT NOT NULL,
+          source_count INTEGER NOT NULL,
+          verified_sha_source_count INTEGER NOT NULL
+        );
+        CREATE TABLE v_claim_audits (issuer_org_id TEXT, verification_status TEXT);
+        CREATE TABLE structured_financing_deals (deal_type TEXT, sponsor_org_id TEXT);
+        CREATE TABLE v_governance_forensics_sbc (
+          org_id TEXT, fiscal_period TEXT, period_kind TEXT, period_end_date TEXT,
+          stock_based_compensation_usd_b REAL, share_repurchases_usd_b REAL,
+          sbc_adjusted_fcf_usd_b REAL, buyback_to_sbc_ratio REAL
+        );
+        CREATE TABLE v_figure_relationships (
+          edge_id TEXT PRIMARY KEY, source_figure_id TEXT NOT NULL, target_figure_id TEXT NOT NULL,
+          relation_type TEXT NOT NULL, tension_or_alliance TEXT NOT NULL, start_year INTEGER,
+          end_year INTEGER, is_cross_cohort INTEGER NOT NULL, source_id TEXT NOT NULL
+        );
+      `)
+      const emptyReport = analyzeStanceShifts(emptyDb)
+      expect(emptyReport.hypothesisTests.find((h) => h.id === 'H1')?.verdict).toBe('refuted')
+      expect(emptyReport.hypothesisTests.find((h) => h.id === 'H2')?.verdict).toBe('refuted')
+      expect(emptyReport.hypothesisTests.find((h) => h.id === 'H3')?.verdict).toBe('refuted')
+    } finally {
+      emptyDb.close()
+    }
+
+    const invertedDb = buildSyntheticStanceDb()
+    try {
+      invertedDb.exec(`
+        DELETE FROM raw_shifts;
+        DELETE FROM structured_financing_deals;
+        INSERT INTO raw_shifts VALUES ('inv-acad', 'geoffrey-hinton', 'uni-a', '["foundational_scientist"]', 'safety_vs_speed', '2020-01-01', '2025-01-01', 5.0, 'reversed_or_diverged', 2, 2);
+        INSERT INTO raw_shifts VALUES ('inv-comm', 'sam-altman', 'lab-b', '["frontier_ai_leader"]', 'safety_vs_speed', '2020-01-01', '2025-01-01', 5.0, 'evolved_openly', 2, 2);
+      `)
+      const invertedReport = analyzeStanceShifts(invertedDb)
+      expect(invertedReport.hypothesisTests.find((h) => h.id === 'H1')?.verdict).toBe('refuted')
+      expect(invertedReport.hypothesisTests.find((h) => h.id === 'H2')?.verdict).toBe('refuted')
+      expect(invertedReport.hypothesisTests.find((h) => h.id === 'H3')?.verdict).toBe('refuted')
+    } finally {
+      invertedDb.close()
     }
   })
 })

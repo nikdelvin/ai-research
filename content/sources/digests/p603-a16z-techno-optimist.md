@@ -20,15 +20,11 @@
 
 ## Linked Canonical Observations
 
-- **Total Linked Rows**: `4` (key_figures: `1`, figure_relationships: `1`, figure_stance_shifts: `1`, synthesis_findings: `1`)
+- **Total Linked Rows**: `3` (key_figures: `1`, figure_stance_shifts: `1`, synthesis_findings: `1`)
 
 ### Key Figures (`key_figures`)
 
 - `marc-andreessen` (`andreessen-horowitz`, cohorts: `capital_vc_broker`): Marc Andreessen
-
-### Interpersonal Lineage & Governance Edges (`figure_relationships`)
-
-- `rel-pc-sacks-andreessen-dereg` (`david-sacks` -> `marc-andreessen`, `policy_coalition`, `alliance`, `2024-present`): Shared public policy alignment advocating open-weight innovation and deregulation against precautionary frontier licensing (EO 14179 / Little Tech posture).
 
 ### Worldview & Revealed-Preference Shifts (`figure_stance_shifts`)
 

@@ -137,9 +137,98 @@ describe('people-network graph analytics engine', () => {
       expect(report.reconsolidationMetrics.strictNonHubRecoupledWithin1HopCount).toBe(7)
       expect(report.reconsolidationMetrics.strictNonHubRecoupledWithin2HopsCount).toBe(7)
       expect(report.reconsolidationMetrics.strictNonHubRecoupledWithin2HopsPct).toBe(36.8)
+      expect(report.hypothesisTests.find((h) => h.id === 'H1')?.verdict).toBe('supported')
       expect(report.hypothesisTests.find((h) => h.id === 'H2')?.verdict).toBe('mixed_conditional')
+      expect(report.hypothesisTests.find((h) => h.id === 'H3')?.verdict).toBe('supported')
     } finally {
       db.close()
+    }
+  })
+
+  test('empty and actively falsified databases flip H1, H2, and H3 verdicts to refuted (R3 D1)', () => {
+    const emptyDb = new Database(':memory:')
+    try {
+      emptyDb.exec(`
+        CREATE TABLE key_figures (
+          id TEXT PRIMARY KEY,
+          full_name TEXT NOT NULL,
+          primary_org_id TEXT NOT NULL,
+          cohorts TEXT NOT NULL
+        );
+        CREATE TABLE v_figure_relationships (
+          edge_id TEXT PRIMARY KEY,
+          source_figure_id TEXT NOT NULL,
+          target_figure_id TEXT NOT NULL,
+          relation_type TEXT NOT NULL,
+          tension_or_alliance TEXT NOT NULL,
+          start_year INTEGER,
+          end_year INTEGER,
+          is_cross_cohort INTEGER NOT NULL,
+          source_id TEXT NOT NULL
+        );
+      `)
+      const emptyReport = analyzePeopleNetwork(emptyDb)
+      expect(emptyReport.hypothesisTests.find((h) => h.id === 'H1')?.verdict).toBe('refuted')
+      expect(emptyReport.hypothesisTests.find((h) => h.id === 'H2')?.verdict).toBe('refuted')
+      expect(emptyReport.hypothesisTests.find((h) => h.id === 'H3')?.verdict).toBe('refuted')
+    } finally {
+      emptyDb.close()
+    }
+
+    const falsifiedDb = new Database(':memory:')
+    try {
+      falsifiedDb.exec(`
+        CREATE TABLE key_figures (
+          id TEXT PRIMARY KEY,
+          full_name TEXT NOT NULL,
+          primary_org_id TEXT NOT NULL,
+          cohorts TEXT NOT NULL
+        );
+        CREATE TABLE v_figure_relationships (
+          edge_id TEXT PRIMARY KEY,
+          source_figure_id TEXT NOT NULL,
+          target_figure_id TEXT NOT NULL,
+          relation_type TEXT NOT NULL,
+          tension_or_alliance TEXT NOT NULL,
+          start_year INTEGER,
+          end_year INTEGER,
+          is_cross_cohort INTEGER NOT NULL,
+          source_id TEXT NOT NULL
+        );
+      `)
+      const insNode = falsifiedDb.prepare('INSERT INTO key_figures VALUES (?, ?, ?, ?)')
+      insNode.run('liang-wenfeng', 'Liang Wenfeng', 'deepseek', JSON.stringify(['frontier_ai_leader']))
+      insNode.run('wang-xingxing', 'Wang Xingxing', 'unitree-robotics', JSON.stringify(['robotics_leader']))
+      insNode.run('peng-zhihui', 'Peng Zhihui', 'agibot', JSON.stringify(['robotics_leader']))
+      insNode.run('ren-zhengfei', 'Ren Zhengfei', 'huawei', JSON.stringify(['hardware_spof_steward']))
+      insNode.run('sam-altman', 'Sam Altman', 'openai', JSON.stringify(['frontier_ai_leader']))
+      insNode.run('jensen-huang', 'Jensen Huang', 'nvidia', JSON.stringify(['hardware_spof_steward']))
+      for (const id of ['p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7', 'p8']) {
+        insNode.run(id, id.toUpperCase(), `org-${id}`, JSON.stringify(['foundational_scientist']))
+      }
+
+      const insEdge = falsifiedDb.prepare('INSERT INTO v_figure_relationships VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)')
+      // 6-node giant component (6/14 = 42.9% < 50%) with 4 China control nodes and 4 cross-West edges (> 2)
+      insEdge.run('f1', 'liang-wenfeng', 'sam-altman', 'cofounder', 'alliance', 2024, null, 0, 'src-f')
+      insEdge.run('f2', 'wang-xingxing', 'sam-altman', 'cofounder', 'alliance', 2024, null, 1, 'src-f')
+      insEdge.run('f3', 'peng-zhihui', 'jensen-huang', 'cofounder', 'alliance', 2024, null, 1, 'src-f')
+      insEdge.run('f4', 'ren-zhengfei', 'jensen-huang', 'cofounder', 'alliance', 2024, null, 0, 'src-f')
+      insEdge.run('f5', 'sam-altman', 'jensen-huang', 'cofounder', 'alliance', 2024, null, 1, 'src-f')
+      // 4 disconnected 2-node pairs (8 nodes), 0 recoupled splinters
+      insEdge.run('p12', 'p1', 'p2', 'mentor_protege', 'alliance', 2020, null, 0, 'src-f')
+      insEdge.run('p34', 'p3', 'p4', 'mentor_protege', 'alliance', 2020, null, 0, 'src-f')
+      insEdge.run('p56', 'p5', 'p6', 'mentor_protege', 'alliance', 2020, null, 0, 'src-f')
+      insEdge.run('p78', 'p7', 'p8', 'mentor_protege', 'alliance', 2020, null, 0, 'src-f')
+
+      const falsifiedReport = analyzePeopleNetwork(falsifiedDb)
+      expect(falsifiedReport.largestComponentShareOfConnectedPct).toBe(42.9)
+      expect(falsifiedReport.chinaControlMetrics.crossWestEdgeCount).toBe(4)
+      expect(falsifiedReport.chinaControlMetrics.inGiantComponentIds.length).toBe(4)
+      expect(falsifiedReport.hypothesisTests.find((h) => h.id === 'H1')?.verdict).toBe('refuted')
+      expect(falsifiedReport.hypothesisTests.find((h) => h.id === 'H2')?.verdict).toBe('refuted')
+      expect(falsifiedReport.hypothesisTests.find((h) => h.id === 'H3')?.verdict).toBe('refuted')
+    } finally {
+      falsifiedDb.close()
     }
   })
 })

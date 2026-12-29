@@ -6950,6 +6950,15 @@ export const validateDataset = (rootDir: string): ValidationReport => {
   const p604AllPolarities = ['alliance', 'neutral_institutional', 'tension_or_schism'] as const
 
   if (parsed.figure_relationships.length > 0) {
+    const p604SourcePublishedYearById = new Map<string, { readonly publishedAt: string; readonly year: number }>()
+    for (const src of parsed.sources) {
+      const sid = typeof src.source_id === 'string' ? src.source_id : ''
+      const publishedAt = typeof src.published_at === 'string' ? src.published_at : ''
+      const yearMatch = /^(\d{4})/.exec(publishedAt)
+      if (sid.length > 0 && yearMatch?.[1]) {
+        p604SourcePublishedYearById.set(sid, { publishedAt, year: Number.parseInt(yearMatch[1], 10) })
+      }
+    }
     const seenEdgeTriples = new Map<string, string>()
     const seenRelationTypes = new Set<string>()
     const seenPolarities = new Set<string>()
@@ -6966,6 +6975,7 @@ export const validateDataset = (rootDir: string): ValidationReport => {
       const polarity = typeof row.tension_or_alliance === 'string' ? row.tension_or_alliance : ''
       const startYear = typeof row.start_year === 'number' ? row.start_year : null
       const endYear = typeof row.end_year === 'number' ? row.end_year : null
+      const relSourceId = typeof row.source_id === 'string' ? row.source_id : ''
       const summary = typeof row.summary === 'string' ? row.summary : ''
 
       if (srcId.length > 0) connectedFigures.add(srcId)
@@ -6989,6 +6999,17 @@ export const validateDataset = (rootDir: string): ValidationReport => {
           location: loc,
           message: `Pass 4at chronology violation: start_year (${startYear}) exceeds end_year (${endYear})`
         })
+      }
+      if (startYear !== null && relSourceId.length > 0) {
+        const srcPub = p604SourcePublishedYearById.get(relSourceId)
+        if (srcPub && srcPub.year < startYear) {
+          errors.push({
+            pass: 'policy',
+            table: 'figure_relationships',
+            location: loc,
+            message: `Pass 4at source-chronology violation: cited source "${relSourceId}" published_at ("${srcPub.publishedAt}", year ${srcPub.year}) predates edge start_year (${startYear})`
+          })
+        }
       }
 
       // 2. Duplicate-triple & symmetric canonical ordering guard

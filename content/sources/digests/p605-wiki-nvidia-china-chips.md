@@ -1,4 +1,4 @@
-# China–United States Trade War / Semiconductor Export Controls Context (NVIDIA H20 Record)
+# CHIPS and Science Act — U.S. Semiconductor Industrial Policy & Export-Controls Context (Wikipedia Public Record)
 
 > **Provenance Notice**: Original factual analytical digest generated deterministically by `phase6-cards` (`storage_mode: structured_digest_only`). Contains strictly bibliographic metadata, provenance status, and cross-referenced canonical observations — zero copied copyrighted prose.
 

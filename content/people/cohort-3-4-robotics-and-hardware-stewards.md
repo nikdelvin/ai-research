@@ -286,6 +286,6 @@ Before attributing Cohort 3–4 outcomes primarily to individual leadership temp
 ## 8. Completed Cross-Monograph Links & Post-Wave-2 Status
 
 All downstream Phase 6 steps (`P6.03`–`P6.06`) and Wave 1–2 enrichments are now complete:
-- **[Ring 3B Master Index (`./README.md`)](./README.md)**: Complete directory of all `59/59` individual dossiers (`./figures/<id>.md`), `14` Wave-1 Ring 3B milestones, `2` Apache-2.0 open-cards (`p6w1-github-openpi.md`, `p6w1-hf-essential-rnj1.md`), and `21` OpenAlex-cited Phase 6 papers.
+- **[Ring 3B Master Index (`./README.md`)](./README.md)**: Complete directory of all `59/59` individual dossiers (`./figures/<id>.md`), `14` Wave-1 Ring 3B milestones, `2` Apache-2.0 open-cards (`p6w1-github-openpi.md`, `p6w1-hf-essential-rnj1.md`), and `23` OpenAlex-cited Phase 6 papers.
 - **[`P6.01` Cohorts 1–2](./cohort-1-2-scientists-and-ai-founders.md)** · **[`P6.03` Cohorts 5–7](./cohort-5-7-capital-and-policy-brokers.md)** · **[`P6.04` Network Graph (`117` edges)](./mentor-lineages-and-lab-schisms.md)** · **[`P6.05` Stance-Shift Ledger (`81` shifts, `59/59` figures)](./worldview-evolution-and-revealed-preferences.md)** · **[`P6.06` Agency vs. Structure Synthesis (`H1–H4`)](./agency-vs-structure-synthesis.md)**.
 - **Wave 2 Storage Note**: The historical `metadata_only` snapshot audit in §7 above records the `P6.02` ingest state; in Wave 2, `phase6-cards` upgraded all `47` `src-p602-*` rows to `structured_digest_only` with local digests under `content/sources/digests/` (`2,286 / 2,286 = 100.0%` global local `.md`).

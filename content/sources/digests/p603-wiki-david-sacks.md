@@ -20,7 +20,7 @@
 
 ## Linked Canonical Observations
 
-- **Total Linked Rows**: `3` (key_figures: `1`, figure_relationships: `1`, figure_stance_shifts: `1`)
+- **Total Linked Rows**: `4` (key_figures: `1`, figure_relationships: `2`, figure_stance_shifts: `1`)
 
 ### Key Figures (`key_figures`)
 
@@ -28,6 +28,7 @@
 
 ### Interpersonal Lineage & Governance Edges (`figure_relationships`)
 
+- `rel-pc-sacks-andreessen-dereg` (`david-sacks` -> `marc-andreessen`, `policy_coalition`, `alliance`, `2024-present`): Shared public policy alignment advocating open-weight innovation and deregulation against precautionary frontier licensing (EO 14179 / Little Tech posture).
 - `rel-pc-sacks-musk-policy` (`david-sacks` -> `elon-musk`, `policy_coalition`, `alliance`, `2024-2026`): Longtime PayPal-era associates David Sacks (White House AI and Crypto Czar, Dec 2024-Mar 2026) and Elon Musk aligned in federal AI-deregulation policy circles.
 
 ### Worldview & Revealed-Preference Shifts (`figure_stance_shifts`)
