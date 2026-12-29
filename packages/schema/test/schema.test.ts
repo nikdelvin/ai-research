@@ -3900,4 +3900,94 @@ describe('@ai-research/schema governance and policy invariants', () => {
       }).success
     ).toBe(false)
   })
+
+  test('NeuromodulatoryDriveSchema strict invariants (P9.01)', () => {
+    const validLoop = {
+      id: 'loop-dopamine-mesolimbic-rpe-seeking',
+      system_name: 'Mesolimbic Dopamine RPE & Incentive-Salience Seeking Circuit',
+      primary_neuromodulator_class: 'dopamine_rpe_seeking' as const,
+      evolutionary_conservation_level: 'pan_bilaterian' as const,
+      core_computational_role:
+        'Encodes temporal-difference reward prediction errors (TD-RPE) and incentive salience energizing foraging and hypothesis search.',
+      problem_solving_and_possession_loop_role:
+        'Drives iterative curiosity, option-value exploration, and pursuit of predictive instruments and resources before consummation.',
+      economic_and_tech_incentive_mapping:
+        'Maps onto venture capital search, compute-cluster racing, and benchmark-leader pursuit where expected upside surprises dominate realized cash yield.',
+      popular_myth_corrected:
+        'Refutes the myth that dopamine is a pure pleasure molecule; Berridge & Robinson (1998) dissociate dopaminergic wanting from opioid hedonic liking.',
+      prosocial_or_balancing_counter_mechanism:
+        'Balanced by opioid hedonic consummation, aversive RPE resets, and institutional oversight; structural explanation never excuses legal or fiduciary accountability.',
+      source_ids: ['src-p901-schultz-1997']
+    }
+    expect(NeuromodulatoryDriveSchema.safeParse(validLoop).success).toBe(true)
+    expect(
+      NeuromodulatoryDriveSchema.safeParse({
+        ...validLoop,
+        popular_myth_corrected: 'Too short'
+      }).success
+    ).toBe(false)
+    expect(
+      NeuromodulatoryDriveSchema.safeParse({
+        ...validLoop,
+        source_ids: []
+      }).success
+    ).toBe(false)
+    expect(
+      NeuromodulatoryDriveSchema.safeParse({
+        ...validLoop,
+        primary_neuromodulator_class: 'invalid_modulator'
+      }).success
+    ).toBe(false)
+    expect(
+      NeuromodulatoryDriveSchema.safeParse({
+        ...validLoop,
+        evolutionary_conservation_level: 'mammalian_only'
+      }).success
+    ).toBe(false)
+    expect(
+      NeuromodulatoryDriveSchema.safeParse({
+        ...validLoop,
+        unexpected_field: true
+      }).success
+    ).toBe(false)
+  })
+
+  test('NicheConstructionEquilibriumSchema strict invariants and 59-table manifest lock (P9.01)', () => {
+    expect(DATASET_MANIFEST.length).toBe(59)
+    const validEq = {
+      case_id: 'eq-test-ostrom-commons',
+      title: 'Ostrom Self-Governing Irrigation Commons Equilibrium',
+      domain_scale: 'cultural_intergenerational' as const,
+      equilibrium_polarity: 'cooperative_or_commons_equilibrium' as const,
+      performative_feedback_mechanism:
+        'Graduated monitoring and sanction rules alter payoffs so cooperative maintenance reinforces institutional trust.',
+      intergenerational_imitation_channel:
+        'Junior appropriators inherit documented water-rotation schedules and peer norms rather than re-deriving treaties.',
+      dominant_strategy_description:
+        'Conditional compliance paired with low-cost graduated sanctions deters free-riding without central privatization.',
+      empirical_indicator_summary: 'Long-lived multi-century commons stability across audited field sites.',
+      linked_ring_codes: ['3D' as const],
+      linked_org_ids: [],
+      linked_mechanism_ids: ['mech-performative-niche-construction-power-ess'],
+      evidence_tier: 'E4_EMPIRICAL_FORENSIC' as const,
+      steelmanned_counter_explanation:
+        'Small homogeneous user groups and stable hydrology lower monitoring costs compared with global frontier compute races.',
+      falsification_condition:
+        'Refuted if sustained open-boundary digital or resource commons achieve comparable stability without monitoring or exit limits.',
+      source_ids: ['src-p901-fehr-camerer-2007']
+    }
+    expect(NicheConstructionEquilibriumSchema.safeParse(validEq).success).toBe(true)
+    expect(
+      NicheConstructionEquilibriumSchema.safeParse({
+        ...validEq,
+        linked_ring_codes: []
+      }).success
+    ).toBe(false)
+    expect(
+      NicheConstructionEquilibriumSchema.safeParse({
+        ...validEq,
+        unexpected_field: true
+      }).success
+    ).toBe(false)
+  })
 })

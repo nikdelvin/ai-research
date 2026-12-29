@@ -14410,6 +14410,317 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     }
   }
 
+  // Pass 4bl: Ring 3D P9.01 conserved neuromodulatory drive circuits, anti-pop-neuroscience &
+  // Goldwater-Rule guardrails, src-p901-* provenance, monograph & Paper X Finding #95 lock.
+  const p4blLoops = parsed.neuromodulatory_loops
+  if (p4blLoops.length > 0) {
+    // Guard 1: Taxonomy completeness (>= 10 rows, 7/7 classes, 4/4 conservation tiers)
+    if (p4blLoops.length < 10) {
+      errors.push({
+        pass: 'policy',
+        table: 'neuromodulatory_loops',
+        location: loaded.neuromodulatory_loops.filePath,
+        message: `Pass 4bl Ring 3D taxonomy violation: expected >= 10 neuromodulatory_loops rows, got ${p4blLoops.length}`
+      })
+    }
+    const reqP4blClasses = [
+      'dopamine_rpe_seeking',
+      'serotonin_status_calibration',
+      'hpa_cortisol_stress_control',
+      'noradrenaline_arousal_vigilance',
+      'oxytocin_vasopressin_prosocial',
+      'endogenous_opioid_hedonic',
+      'prefrontal_executive_override'
+    ] as const
+    const reqP4blTiers = ['pan_bilaterian', 'vertebrate_conserved', 'mammalian_conserved', 'primate_expanded'] as const
+    const seenP4blClasses = new Set(p4blLoops.map((r) => String(r.primary_neuromodulator_class ?? '')))
+    const seenP4blTiers = new Set(p4blLoops.map((r) => String(r.evolutionary_conservation_level ?? '')))
+    for (const cls of reqP4blClasses) {
+      if (!seenP4blClasses.has(cls)) {
+        errors.push({
+          pass: 'policy',
+          table: 'neuromodulatory_loops',
+          location: loaded.neuromodulatory_loops.filePath,
+          message: `Pass 4bl Ring 3D class coverage violation: missing primary_neuromodulator_class "${cls}"`
+        })
+      }
+    }
+    for (const tier of reqP4blTiers) {
+      if (!seenP4blTiers.has(tier)) {
+        errors.push({
+          pass: 'policy',
+          table: 'neuromodulatory_loops',
+          location: loaded.neuromodulatory_loops.filePath,
+          message: `Pass 4bl Ring 3D conservation coverage violation: missing evolutionary_conservation_level "${tier}"`
+        })
+      }
+    }
+
+    // Guards 2 & 3: Mandatory myth refutation, counter-mechanism depth, anti-pop-neuro & Goldwater bans
+    const p4blRefutationCueRe =
+      /\b(not|myth|refute[sd]?|falsif|reductiv|oversimplif|mischaract|rather than|≠|contrast|fail(?:s|ed)? to replicate|limited|parochial)\b/i
+    const p4blAffirmativeMythRe =
+      /\btriune brain\b|\breptilian brain\b|\blizard brain\b|\bdopamine detox\b|\bchemical imbalance\b|\bcuddle hormone\b|\blove hormone\b|\bpleasure molecule\b|\bhappy hormone\b|left[- ]brain\s*\/\s*right[- ]brain|\b10%\s+of\s+the\s+brain\b|\bphrenology\b/i
+    const p4blGoldwaterLabelRe = /\bnarcissist(?:ic|ism)?\b|\bsociopath(?:ic|y)?\b|\bpsychopath(?:ic|y)?\b|\bbipolar\b/i
+    const p4blAffirmativeFields = [
+      'system_name',
+      'core_computational_role',
+      'problem_solving_and_possession_loop_role',
+      'economic_and_tech_incentive_mapping',
+      'prosocial_or_balancing_counter_mechanism'
+    ] as const
+
+    for (const row of p4blLoops) {
+      const id = String(row.id ?? '?')
+      const loc = `${loaded.neuromodulatory_loops.filePath}#${id}`
+      const myth = typeof row.popular_myth_corrected === 'string' ? row.popular_myth_corrected.trim() : ''
+      if (myth.length < 80 || !p4blRefutationCueRe.test(myth)) {
+        errors.push({
+          pass: 'policy',
+          table: 'neuromodulatory_loops',
+          location: `${loc}.popular_myth_corrected`,
+          message: `Pass 4bl myth-refutation violation: "${id}" popular_myth_corrected must be >= 80 chars and include an explicit refutation cue (got ${myth.length} chars)`
+        })
+      }
+      const counter =
+        typeof row.prosocial_or_balancing_counter_mechanism === 'string'
+          ? row.prosocial_or_balancing_counter_mechanism.trim()
+          : ''
+      if (counter.length < 80) {
+        errors.push({
+          pass: 'policy',
+          table: 'neuromodulatory_loops',
+          location: `${loc}.prosocial_or_balancing_counter_mechanism`,
+          message: `Pass 4bl counter-mechanism length violation: "${id}" prosocial_or_balancing_counter_mechanism must be >= 80 chars (got ${counter.length})`
+        })
+      }
+      for (const field of p4blAffirmativeFields) {
+        const val = typeof row[field] === 'string' ? row[field] : ''
+        if (p4blAffirmativeMythRe.test(val)) {
+          errors.push({
+            pass: 'policy',
+            table: 'neuromodulatory_loops',
+            location: `${loc}.${field}`,
+            message: `Pass 4bl anti-pop-science violation: banned pop-neuroscience cliché detected in "${field}"`
+          })
+        }
+        if (p4blGoldwaterLabelRe.test(val)) {
+          errors.push({
+            pass: 'policy',
+            table: 'neuromodulatory_loops',
+            location: `${loc}.${field}`,
+            message: `Pass 4bl Goldwater-Rule violation: banned clinical label detected in "${field}"`
+          })
+        }
+      }
+    }
+  }
+
+  // Guard 4: src-p901-* provenance, zero-dup URL, non-bare-root, lowercase 64-hex non-synthetic SHA & 100% linkage
+  const p4blSources = parsed.sources.filter(
+    (r) => typeof r.source_id === 'string' && r.source_id.startsWith('src-p901-')
+  )
+  if (p4blSources.length > 0) {
+    if (p4blSources.length < 56) {
+      errors.push({
+        pass: 'policy',
+        table: 'sources',
+        location: loaded.sources.filePath,
+        message: `Pass 4bl P9.01 source count violation: expected >= 56 src-p901-* rows, got ${p4blSources.length}`
+      })
+    }
+    const p4blUrlOwners = new Map<string, string[]>()
+    for (const row of parsed.sources) {
+      const url = typeof row.canonical_url === 'string' ? row.canonical_url : ''
+      if (!url) continue
+      const arr = p4blUrlOwners.get(url) ?? []
+      arr.push(String(row.source_id ?? '?'))
+      p4blUrlOwners.set(url, arr)
+    }
+    const p4blCitedIds = new Set<string>()
+    for (const row of p4blLoops) {
+      if (Array.isArray(row.source_ids)) {
+        for (const sid of row.source_ids) {
+          if (typeof sid === 'string') p4blCitedIds.add(sid)
+        }
+      }
+    }
+    const p4blHexShaRe = /^[0-9a-f]{64}$/
+    for (const row of p4blSources) {
+      const sid = String(row.source_id ?? '?')
+      const loc = `${loaded.sources.filePath}#${sid}`
+      const url = typeof row.canonical_url === 'string' ? row.canonical_url : ''
+      const owners = p4blUrlOwners.get(url) ?? []
+      if (owners.length > 1) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4bl P9.01 provenance violation: duplicate canonical_url "${url}" shared by ${owners.join(', ')}`
+        })
+      }
+      try {
+        if (new URL(url).pathname === '/') {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message: `Pass 4bl P9.01 provenance violation: bare-root canonical_url "${url}"`
+          })
+        }
+      } catch {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4bl P9.01 provenance violation: invalid canonical_url "${url}"`
+        })
+      }
+      if (typeof row.content_sha256 !== 'string' || !p4blHexShaRe.test(row.content_sha256)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4bl P9.01 SHA-256 format violation on "${sid}": expected lowercase 64-hex content_sha256`
+        })
+      } else {
+        if (p4bdRepeatedShaRe.test(row.content_sha256)) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message: `Pass 4bl P9.01 repeated-char SHA violation on "${sid}"`
+          })
+        }
+        const syntheticHash = createHash('sha256')
+          .update(
+            JSON.stringify({
+              canonical_url: row.canonical_url,
+              source_kind: row.source_kind,
+              title: row.title,
+              authors_or_org: row.authors_or_org,
+              published_at: row.published_at
+            })
+          )
+          .digest('hex')
+        if (row.content_sha256 === syntheticHash) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message:
+              'Pass 4bl P9.01 zero-synthetic-JSON-SHA guard violation: content_sha256 matches synthetic JSON.stringify metadata hash'
+          })
+        }
+      }
+      if (!p4blCitedIds.has(sid)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4bl zero-unreferenced src-p901-* linkage violation: "${sid}" is not cited by any neuromodulatory_loops row`
+        })
+      }
+    }
+  }
+
+  // Guard 5: P9.01 monograph dossier & Paper X Finding #95 lock
+  const p4blFindings = parsed.synthesis_findings.filter((r) => r.step_id === 'P9.01')
+  if (p4blLoops.length > 0 || p4blFindings.length > 0) {
+    const p4blDossierRel = 'content/evolutionary-dynamics/conserved-neuromodulatory-drive-loops.md'
+    const p4blDossierAbs = join(rootDir, p4blDossierRel)
+    if (!existsSync(p4blDossierAbs)) {
+      errors.push({
+        pass: 'policy',
+        table: 'synthesis_findings',
+        location: p4blDossierRel,
+        message: `Pass 4bl P9.01 dossier lock violation: missing "${p4blDossierRel}"`
+      })
+    } else {
+      const text = readFileSync(p4blDossierAbs, 'utf-8')
+      if (Buffer.byteLength(text, 'utf-8') < 2000) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: p4blDossierRel,
+          message: `Pass 4bl P9.01 dossier size violation: "${p4blDossierRel}" is under 2,000 bytes`
+        })
+      }
+      if (p4bdLocalUriRe.test(text)) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: p4blDossierRel,
+          message: `Pass 4bl P9.01 dossier portability violation: local file:// URI found in "${p4blDossierRel}"`
+        })
+      }
+      if (text.includes('\uFFFD')) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: p4blDossierRel,
+          message: `Pass 4bl P9.01 dossier encoding violation: U+FFFD found in "${p4blDossierRel}"`
+        })
+      }
+      for (let i = 0; i < text.length; i += 1) {
+        const code = text.charCodeAt(i)
+        if ((code >= 0 && code <= 8) || code === 11 || code === 12 || (code >= 14 && code <= 31)) {
+          errors.push({
+            pass: 'policy',
+            table: 'synthesis_findings',
+            location: p4blDossierRel,
+            message: `Pass 4bl P9.01 dossier encoding violation: disallowed control char 0x${code.toString(16)} in "${p4blDossierRel}"`
+          })
+          break
+        }
+      }
+      if (p4bdBashDollarRe.test(text)) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: p4blDossierRel,
+          message: `Pass 4bl P9.01 dossier hygiene violation: bash-$-corrupted magnitude token in "${p4blDossierRel}"`
+        })
+      }
+    }
+    if (p4blFindings.length === 0) {
+      errors.push({
+        pass: 'policy',
+        table: 'synthesis_findings',
+        location: loaded.synthesis_findings.filePath,
+        message: 'Pass 4bl P9.01 Paper X finding violation: missing synthesis_findings entry with step_id="P9.01"'
+      })
+    }
+    for (const row of p4blFindings) {
+      const fid = String(row.finding_id ?? '?')
+      const loc = `${loaded.synthesis_findings.filePath}#${fid}`
+      const srcIds = Array.isArray(row.source_ids)
+        ? row.source_ids.filter((v): v is string => typeof v === 'string')
+        : []
+      const counterEv =
+        typeof row.counter_evidence_and_limits === 'string' ? row.counter_evidence_and_limits.trim() : ''
+      const falsify = typeof row.falsification_trigger === 'string' ? row.falsification_trigger.trim() : ''
+      if (srcIds.length < 1 || counterEv.length === 0 || falsify.length === 0) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: loc,
+          message:
+            'Pass 4bl P9.01 Paper X finding violation: requires >= 1 source_ids, non-empty counter_evidence_and_limits, and non-empty falsification_trigger'
+        })
+      }
+      const nonP901 = srcIds.filter((s) => !s.startsWith('src-p901-'))
+      if (nonP901.length > 0) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: loc,
+          message: `Pass 4bl P9.01 source-isolation violation: finding cites non-src-p901-* source(s) ${JSON.stringify(nonP901)}`
+        })
+      }
+    }
+  }
+
   const totalRows = Object.values(counts).reduce((acc, n) => acc + n, 0)
 
   return {

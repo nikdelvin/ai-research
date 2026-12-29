@@ -109,6 +109,8 @@ export const DEFAULT_PROVIDER_LIMITS: Readonly<Record<string, ProviderRateLimit>
   'cognition-moravec-theory': { minIntervalMs: 120, maxConcurrent: 4 },
   'cognition-forecasts-sources': { minIntervalMs: 120, maxConcurrent: 4 },
   'cognition-forecasts': { minIntervalMs: 120, maxConcurrent: 4 },
+  'evolutionary-neuromodulation-sources': { minIntervalMs: 120, maxConcurrent: 4 },
+  'evolutionary-neuromodulation': { minIntervalMs: 120, maxConcurrent: 4 },
   'clinicaltrials-gov': { minIntervalMs: 300, maxConcurrent: 2 },
   'metaculus-ssr': { minIntervalMs: 2200, maxConcurrent: 1 }
 }

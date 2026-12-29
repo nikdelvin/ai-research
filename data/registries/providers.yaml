@@ -809,3 +809,15 @@
   canonical_targets: ["sources"]
   refresh_cadence: annual
   caveats: "Emits sources only so parent-SHA append-only rows in forecasts.jsonl remain 0-diff offline replayable. Fetches 21 DOI-locked OpenAlex CC0 BCI/neuroprosthesis works (2006-2025; historical date floor >= 1900-01-01), 4 ClinicalTrials.gov v2 U.S. Public Domain JSON studies (NCT06429735, NCT05035823, NCT06094205, NCT07357428), and 6 live-paced Metaculus SSR HTML pages (#4966, #2955, #9551, #23937, #372, #4319; minIntervalMs=2200, maxConcurrent=1, >=100KB recency_weighted check, honest null SHA on WAF/403). Excludes HTTP-403 Metaculus #40281 and HTTP-404 NCT06041016."
+
+- id: evolutionary-neuromodulation-sources
+  name: "Ring 3D Conserved Neuromodulatory Drive Circuits Corpus (OpenAlex CC0)"
+  tier: A4
+  ring: "3D"
+  auth_mode: none
+  format: "OpenAlex CC0 Work JSON"
+  license_spdx: "CC0-1.0"
+  endpoint_or_url: "https://api.openalex.org/works"
+  canonical_targets: ["neuromodulatory_loops", "sources"]
+  refresh_cadence: annual
+  caveats: "Fetches 56 live-verified OpenAlex CC0 affective-neuroscience, neuroendocrinology, and neuroeconomics work JSON records (1974-2023; historical date floor >= 1900-01-01, strict expectedDoi lock incl. Moncrieff 2022 W4285891880 FOCUS reprint 10.1176/appi.focus.26024112 vs. original Molecular Psychiatry DOI 10.1038/s41380-022-01661-0, avoiding 4 upstream DOI traps, 0 URL collisions preserving dup_urls=4) and emits 10 conserved neuromodulatory_loops rows across 7/7 classes and 4/4 conservation tiers with explicit popular_myth_corrected refutations, replication-crisis counter-evidence, and structural-vs.-fiduciary accountability separation."

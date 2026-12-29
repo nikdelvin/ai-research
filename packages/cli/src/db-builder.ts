@@ -4835,6 +4835,45 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
       WHERE forecast_domain = 'cognitive_bandwidth_and_bci'
       ORDER BY horizon_bucket ASC, resolution_date ASC, forecaster_type ASC, forecast_id ASC
     `
+  },
+  {
+    name: 'v_neuromodulatory_loops',
+    sql: `
+      CREATE VIEW v_neuromodulatory_loops AS
+      SELECT
+        id,
+        system_name,
+        primary_neuromodulator_class,
+        evolutionary_conservation_level,
+        core_computational_role,
+        problem_solving_and_possession_loop_role,
+        economic_and_tech_incentive_mapping,
+        popular_myth_corrected,
+        prosocial_or_balancing_counter_mechanism,
+        source_ids,
+        CASE evolutionary_conservation_level
+          WHEN 'pan_bilaterian' THEN 1
+          WHEN 'vertebrate_conserved' THEN 2
+          WHEN 'mammalian_conserved' THEN 3
+          WHEN 'primate_expanded' THEN 4
+          ELSE 99
+        END AS conservation_order,
+        CASE primary_neuromodulator_class
+          WHEN 'dopamine_rpe_seeking' THEN 1
+          WHEN 'serotonin_status_calibration' THEN 2
+          WHEN 'hpa_cortisol_stress_control' THEN 3
+          WHEN 'noradrenaline_arousal_vigilance' THEN 4
+          WHEN 'oxytocin_vasopressin_prosocial' THEN 5
+          WHEN 'endogenous_opioid_hedonic' THEN 6
+          WHEN 'prefrontal_executive_override' THEN 7
+          ELSE 99
+        END AS class_order,
+        json_array_length(source_ids) AS source_count,
+        LENGTH(popular_myth_corrected) AS myth_correction_chars,
+        LENGTH(prosocial_or_balancing_counter_mechanism) AS counter_mechanism_chars
+      FROM neuromodulatory_loops
+      ORDER BY conservation_order ASC, class_order ASC, id ASC
+    `
   }
 ]
 

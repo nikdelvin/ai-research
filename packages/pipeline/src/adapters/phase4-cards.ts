@@ -433,7 +433,11 @@ export const indexAllTableRefs = (rootDir: string): ReadonlyMap<string, Record<R
       ) {
         continue
       }
-      if (table === 'synthesis_findings' && typeof row.step_id === 'string' && /^P[5-8]\./.test(row.step_id)) {
+      if (
+        table === 'synthesis_findings' &&
+        typeof row.step_id === 'string' &&
+        /^P(?:[5-9]|1[0-1])\./.test(row.step_id)
+      ) {
         continue
       }
       if (table === 'key_figures' && row.id !== 'elon-musk') {

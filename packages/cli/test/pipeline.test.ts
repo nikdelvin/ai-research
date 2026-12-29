@@ -141,7 +141,16 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(existsSync(dbResult.dbPath)).toBe(true)
       expect(existsSync(dbResult.croissantPath)).toBe(true)
       expect(dbResult.ftsIndexedRows).toBeGreaterThanOrEqual(200)
-      expect(dbResult.viewsWritten.length).toBe(71)
+      expect(dbResult.viewsWritten.length).toBe(72)
+      expect(existsSync(join(tmpDist, 'views', 'v_neuromodulatory_loops.json'))).toBe(true)
+      const nmLoops = JSON.parse(readFileSync(join(tmpDist, 'views', 'v_neuromodulatory_loops.json'), 'utf-8')) as {
+        id: string
+        primary_neuromodulator_class: string
+        evolutionary_conservation_level: string
+      }[]
+      expect(nmLoops.length).toBe(10)
+      expect(new Set(nmLoops.map((r) => r.primary_neuromodulator_class)).size).toBe(7)
+      expect(new Set(nmLoops.map((r) => r.evolutionary_conservation_level)).size).toBe(4)
       expect(existsSync(join(tmpDist, 'views', 'v_cognition_forecast_scorecard.json'))).toBe(true)
       const cogFc = JSON.parse(
         readFileSync(join(tmpDist, 'views', 'v_cognition_forecast_scorecard.json'), 'utf-8')
@@ -12079,6 +12088,104 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
           )
         ).toBe(true)
       }
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  }, 30_000)
+
+  test('Pass 4bl (P9.01): hard-fails on missing class / <10 rows, weak myth refutation, affirmative pop-neuro cliché & Goldwater label, unreferenced src-p901-* & synthetic SHA, and non-p901 Finding #95 bleed', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p901-p4bl-'))
+    try {
+      copyRepoToTmp(tmp)
+
+      // 1-3: Mutate neuromodulatory-loops.yaml (drop opioid row -> 9 rows & missing class; weak myth; cliché; Goldwater label)
+      const loopsPath = join(tmp, 'data', 'evolutionary-dynamics', 'neuromodulatory-loops.yaml')
+      const loops = (Bun.YAML.parse(readFileSync(loopsPath, 'utf-8')) as Record<string, unknown>[]).filter(
+        (r) => r.id !== 'loop-opioid-hedonic-consummation-buffering'
+      )
+      const l0 = loops[0]
+      const l1 = loops[1]
+      const l2 = loops[2]
+      if (l0 && l1 && l2) {
+        l0.popular_myth_corrected =
+          'Dopamine signaling tracks reward prediction errors and motivational vigor across mammalian and vertebrate foraging contexts.'
+        l1.core_computational_role =
+          'This circuit acts purely as a cuddle hormone driving automatic universal social warmth across all groups.'
+        l2.economic_and_tech_incentive_mapping =
+          'Founders act like a textbook narcissist across hyperscaler capital-allocation boardrooms and compute cycles.'
+      }
+      writeFileSync(loopsPath, `${Bun.YAML.stringify(loops, null, 2)}\n`, 'utf-8')
+
+      // 4: Append unreferenced src-p901-* source + synthetic JSON-metadata SHA-256
+      const srcPath = join(tmp, 'data', 'observations', 'sources.jsonl')
+      const synRowBase = {
+        canonical_url: 'https://api.openalex.org/works/W9999999901',
+        source_kind: 'paper',
+        title: 'Unreferenced P9.01 Synthetic SHA Test Paper',
+        authors_or_org: 'Test Author',
+        published_at: '2024-01-01'
+      }
+      const synSha = createHash('sha256').update(JSON.stringify(synRowBase)).digest('hex')
+      const badSrc = {
+        source_id: 'src-p901-orphan-syn-test',
+        ...synRowBase,
+        captured_at: '2026-12-30T00:00:00Z',
+        wayback_url: null,
+        license_spdx: 'CC0-1.0',
+        storage_mode: 'metadata_only',
+        content_sha256: synSha,
+        local_path: null,
+        citation_count: null,
+        citation_velocity_per_yr: null
+      }
+      writeFileSync(srcPath, `${readFileSync(srcPath, 'utf-8').trimEnd()}\n${JSON.stringify(badSrc)}\n`, 'utf-8')
+
+      // 5: Append P9.01 finding citing non-src-p901-* source
+      const findPath = join(tmp, 'data', 'synthesis', 'findings.jsonl')
+      const badFinding = {
+        finding_id: 'find-p901-bleed-test',
+        recorded_at: '2026-12-30',
+        step_id: 'P9.01',
+        finding_kind: 'empirical_law',
+        title: 'Test P9.01 Finding With Cross-Phase Source Bleed',
+        rings: ['3D', '2'],
+        paper_ids: ['paper_9', 'paper_3'],
+        evidence_tier: 'E4_EMPIRICAL_FORENSIC',
+        confidence_level: 'high',
+        headline_claim: 'Negative unit test verifying Pass 4bl rejects non-src-p901-* source citations.',
+        quantitative_effect_summary: '10 neuromodulatory loops tested across 5 negative fault injections.',
+        baseline_or_prior_refuted: 'Permits cross-phase source bleed inside Ring 3D P9.01 findings.',
+        counter_evidence_and_limits: 'Synthetic negative test fixture only.',
+        falsification_trigger: 'Never merged; verifies validator hard-fail rejection.',
+        linked_mechanism_ids: ['mech-performative-niche-construction-power-ess'],
+        linked_blocker_ids: ['blk/capex-depreciation-patience'],
+        linked_regime_ids: ['regime-b-jagged-tool-ai'],
+        source_ids: ['src-p901-schultz-1997', 'src-p801-zador-2019']
+      }
+      writeFileSync(findPath, `${readFileSync(findPath, 'utf-8').trimEnd()}\n${JSON.stringify(badFinding)}\n`, 'utf-8')
+
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bl Ring 3D taxonomy violation'))).toBe(true)
+      expect(
+        rep.errors.some((e) =>
+          e.message.includes(
+            'Pass 4bl Ring 3D class coverage violation: missing primary_neuromodulator_class "endogenous_opioid_hedonic"'
+          )
+        )
+      ).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bl myth-refutation violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bl anti-pop-science violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bl Goldwater-Rule violation'))).toBe(true)
+      expect(
+        rep.errors.some((e) =>
+          e.message.includes('Pass 4bl zero-unreferenced src-p901-* linkage violation: "src-p901-orphan-syn-test"')
+        )
+      ).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bl P9.01 zero-synthetic-JSON-SHA guard violation'))).toBe(
+        true
+      )
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bl P9.01 source-isolation violation'))).toBe(true)
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }
