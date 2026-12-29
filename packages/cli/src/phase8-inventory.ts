@@ -364,9 +364,6 @@ export const buildPhase8CoverageInventory = (
       return cell('populated', `${verifiedP8}/${p8Ids.length} src-p8 SHA-verified`)
     }
 
-    const catalogAbs = join(rootDir, 'content', 'cognition', 'brain-subsystems-and-bci-catalog.md')
-    const catalogText = existsSync(catalogAbs) ? readFileSync(catalogAbs, 'utf-8') : ''
-
     // Domain A: Phase 8 PrimarySources (219)
     const p8Ids = Array.from(computePhase8SourceIds(rootDir)).sort()
     const ph = p8Ids.map(() => '?').join(',')

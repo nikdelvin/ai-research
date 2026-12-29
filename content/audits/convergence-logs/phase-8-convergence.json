@@ -1,0 +1,72 @@
+[
+  {
+    "phase": 8,
+    "round": 1,
+    "recorded_at": "2026-12-29T21:16:35.651Z",
+    "checks_run": [
+      "V01-ci-full",
+      "V02-offline-adapter-replay",
+      "V03-all-epistemic-inventories-zero-gap",
+      "V04-sqlite-integrity",
+      "V05-sql-views-and-fts5",
+      "V06-zero-orphan-source-md",
+      "V07-zero-broken-relative-links",
+      "V08-zero-encoding-and-control-chars",
+      "V09-sha-and-provenance-hygiene",
+      "V10-zero-unlinked-digests",
+      "V11-workspace-and-secret-hygiene",
+      "V12-fair-and-doc-version-sync",
+      "L1-raw-cache-and-primary-truth",
+      "L2-cross-ring-reconciliation-and-math",
+      "L3-temporal-legal-security-goldwater"
+    ],
+    "defects_found_count": 4,
+    "defects_fixed_count": 4,
+    "consecutive_zero_rounds": 0,
+    "defects": [
+      {
+        "id": "D1",
+        "severity": "HIGH",
+        "category": "view68_watts_ratio_direction_sign_inversion",
+        "file": "packages/cli/src/db-builder.ts",
+        "detail": "View #68 v_human_ai_bandwidth (packages/cli/src/db-builder.ts:4663-4668) checks only cognitive_prosthetic_rct/effect_pct, ai_metric_value IS NULL, and human_metric_unit = 'ms', so bw-conscious-power-watts (20 W brain vs. 1,400 W GB300 GPU TGP, silicon_to_human_ratio = 70.0 = ai/human) falls through to ELSE 'higher_is_better_ai_over_human'. That inverted direction leaked into dist/views/v_human_ai_bandwidth.json, packages/cli/test/pipeline.test.ts:191-193, and content/cognition/human-ai-bandwidth-benchmarks.md:25,32, directly contradicting cognition-analysis.ts:926 ('power_cost_penalty_not_speedup') and P8.05:80.",
+        "proposed_fix": "Leave data/cognition/human-ai-bandwidth.jsonl byte-untouched (70.0 stays exact ai/human multiple); add WHEN hb.human_metric_unit = 'watts' THEN 'lower_is_better_ai_over_human_cost_penalty' in packages/cli/src/db-builder.ts:4663-4668; update packages/cli/test/pipeline.test.ts:188-194 to enforce 'lower_is_better_ai_over_human_cost_penalty' for watts and reject 'higher_is_better_ai_over_human' on bw-conscious-power-watts; update content/cognition/human-ai-bandwidth-benchmarks.md:25,32; rebuild dist/ via bun run build:db.",
+        "fixed": true,
+        "root_cause_fix": "Kept data/cognition/human-ai-bandwidth.jsonl byte-untouched (70.0 remains exact ai/human multiple); added WHEN hb.human_metric_unit = 'watts' THEN 'lower_is_better_ai_over_human_cost_penalty' to View #68 v_human_ai_bandwidth in packages/cli/src/db-builder.ts:4667; updated packages/cli/test/pipeline.test.ts:188-203 to enforce lower_is_better_ai_over_human_cost_penalty for watts and reject higher_is_better_ai_over_human on bw-conscious-power-watts; updated content/cognition/human-ai-bandwidth-benchmarks.md:25,32; rebuilt dist/ai-research.sqlite & dist/views/v_human_ai_bandwidth.json and verified both emit ratio_direction=lower_is_better_ai_over_human_cost_penalty with silicon_to_human_ratio=70."
+      },
+      {
+        "id": "D2",
+        "severity": "MEDIUM",
+        "category": "p802_bits_per_joule_speech_vs_reading_denominator_mismatch",
+        "file": "content/cognition/human-ai-bandwidth-benchmarks.md",
+        "detail": "content/cognition/human-ai-bandwidth-benchmarks.md:108 defines 1.96 bits/J (39.15/20 = 1.9575) for human speech and 2.00 bits/J (40/20) for human silent reading, yet lines 110-111 report DeepSeek-R1 13.68 bits/J as '~7.0× brain symbolic reading' and gpt-oss-120b 36.95 bits/J as '~18.9× brain symbolic reading'. Exact quotients against 2.00 bits/J silent reading are 6.84× (~6.8×) and 18.48× (~18.5×); 7.0× (6.99×) and 18.9× (18.88×) used the 1.9575 bits/J speech denominator.",
+        "proposed_fix": "Update content/cognition/human-ai-bandwidth-benchmarks.md:110-111 to display both exact quotients explicitly ('~6.8× brain silent reading [2.00 bits/J] / ~7.0× brain speech [1.96 bits/J]' and '~18.5× brain silent reading [2.00 bits/J] / ~18.9× brain speech [1.96 bits/J]'), and add a regression assertion in packages/cli/test/pipeline.test.ts banning '~7.0× brain symbolic reading' and '~18.9× brain symbolic reading'.",
+        "fixed": true,
+        "root_cause_fix": "Updated content/cognition/human-ai-bandwidth-benchmarks.md:110-111 to display both exact quotients explicitly: DeepSeek-R1 13.68 bits/J (~6.8x brain silent reading [2.00 bits/J] / ~7.0x brain speech [1.96 bits/J], GPU-TGP only) and gpt-oss-120b 36.95 bits/J (~18.5x brain silent reading [2.00 bits/J] / ~18.9x brain speech [1.96 bits/J], GPU-TGP only); added permanent regression assertions in packages/cli/test/pipeline.test.ts banning the mislabeled reading phrases."
+      },
+      {
+        "id": "D3",
+        "severity": "LOW",
+        "category": "phase8_biome_lint_warnings_and_dead_read",
+        "file": "packages/cli/src/phase8-inventory.ts",
+        "detail": "bun run lint (biome check ., 227 files) exits 0 but emits 5 warnings + 4 infos introduced in Phase 8: unused catalogAbs/catalogText performing a dead synchronous readFileSync at packages/cli/src/phase8-inventory.ts:367-368, 4 useOptionalChain warnings on !work.doi || !work.doi.toLowerCase() in packages/pipeline/src/adapters/cognition-{subsystems,bandwidth,genomic-recycling,prosthetics}.ts (L394, L454, L440, L532), 1 useTemplate info at packages/cli/test/pipeline.test.ts:11498, and 3 noUselessStringRaw infos at packages/pipeline/test/cognition-forecasts.test.ts:56-58.",
+        "proposed_fix": "Delete unused catalogAbs/catalogText in packages/cli/src/phase8-inventory.ts:367-368, switch the 4 cognition adapter DOI checks to optional chaining, convert pipeline.test.ts:11498 to a template literal, remove redundant String.raw calls at cognition-forecasts.test.ts:56-58, verify biome check . reports 0 errors / 0 warnings / 0 infos, and confirm 62/62 zero-auth adapters replay offline at 0-diff.",
+        "fixed": true,
+        "root_cause_fix": "Deleted dead catalogAbs/catalogText synchronous readFileSync in packages/cli/src/phase8-inventory.ts:367-368; converted 4 DOI guards to optional chaining in packages/pipeline/src/adapters/cognition-{subsystems,bandwidth,genomic-recycling,prosthetics}.ts (L394, L454, L440, L532); switched packages/cli/test/pipeline.test.ts:11498-11520 to a template literal; removed redundant String.raw on lines 56-58 of packages/pipeline/test/cognition-forecasts.test.ts (retaining line 55). Verified biome check . reports 0 errors / 0 warnings / 0 infos across 227 files and 62/62 zero-auth adapters replay offline at 0-diff/0-staged-files."
+      },
+      {
+        "id": "D4",
+        "severity": "LOW",
+        "category": "finding_90_missing_wave1_wave2_sync_parity",
+        "file": "data/synthesis/findings.jsonl",
+        "detail": "5/6 Ring 3C Paper X findings (#89, #91, #92, #93, #94) include explicit Wave 1-2 sync provenance and live-count notes inside data/synthesis/findings.jsonl. Finding #90 (P8.02, find-human-ai-bandwidth-asymmetry-and-power-context-bounds-2026) is the sole omission: its quantitative_effect_summary stops at 29 rows without noting the post-Wave-1 59-row live total, Wave 2's 1 CC0-1.0 verbatim open-card (p802-deepseek-open-infra-2025.md) + 29 local digests, or View #68's watts power-cost penalty direction.",
+        "proposed_fix": "Append the concise Wave 1-2 sync and watts cost-penalty parity note strictly to quantitative_effect_summary of line 90 in data/synthesis/findings.jsonl while keeping finding_id, title, step_id, evidence_tier, and source_ids byte-identical (zero p802-*.md digest drift, 82,519 rows unchanged), and assert 6/6 Ring 3C findings carry Wave 2 provenance parity in packages/cli/test/pipeline.test.ts.",
+        "fixed": true,
+        "root_cause_fix": "Appended the Wave 1-2 sync and View #68 watts cost-penalty parity sentence strictly to quantitative_effect_summary on data/synthesis/findings.jsonl:90 (find-human-ai-bandwidth-asymmetry-and-power-context-bounds-2026) while keeping finding_id, title, step_id, evidence_tier, and source_ids byte-identical (0 p802-*.md digest drift, 82,519 canonical rows unchanged, prisma_logs=169); added regression assertions in packages/cli/test/pipeline.test.ts confirming 6/6 Ring 3C findings carry Wave 1-2/Wave 2 sync parity."
+      }
+    ],
+    "ci_passed": true,
+    "commit_sha": null,
+    "notes": "Phase 8 Red-Team R1 Tick 2 remediated 4/4 defects (1 HIGH: D1 View #68 watts ratio_direction sign inversion; 1 MEDIUM: D2 P8.02 bits/J speech-vs-reading denominator mismatch; 2 LOW: D3 5 Biome warnings + 4 infos incl. dead readFileSync -> 0 errors / 0 warnings / 0 infos across 227 files, D4 Finding #90 Wave 1-2 sync parity) with zero data/cognition/* or canonical row-count drift (82,519 rows across 57/59 populated tables, 169 prisma_logs, 2,613/2,613 local source .md, 29,254 FTS5 rows, 70 SQL / 71 JSON views, 57 Parquet files = 5,315,793 B). Verified V02 (62/62 zero-auth adapters 0-diff/0-staged-files, 1 skipped artificial-analysis), V03 (phase8-inventory 0/2,118 unfilled_gap + phase8-coverage-inventory.md refreshed), V08 (0 encoding/control chars), V12 (CITATION.cff === dist/croissant.json === 0.8.0-phase8), and full bun run ci PASSED (546 pass / 0 fail / 101,274 expect() across 96 files in 244.32s, tsc 0 errors, biome 227 files 0 errors / 0 warnings / 0 infos). Advancing to Red-Team R2/4 (L4 + L5 orthogonal)."
+  }
+]

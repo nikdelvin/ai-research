@@ -189,9 +189,17 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
         expect(r.min_blended_3to1_usd).not.toBeNull()
         expect(r.human_reading_hour_output_usd).not.toBeNull()
         expect(r.ratio_direction).toBe(
-          r.human_metric_unit === 'ms' ? 'lower_is_better_human_over_ai' : 'higher_is_better_ai_over_human'
+          r.human_metric_unit === 'ms'
+            ? 'lower_is_better_human_over_ai'
+            : r.human_metric_unit === 'watts'
+              ? 'lower_is_better_ai_over_human_cost_penalty'
+              : 'higher_is_better_ai_over_human'
         )
       }
+      const powerBw = pairedBw.find((r) => r.obs_id === 'bw-conscious-power-watts')
+      expect(powerBw).toBeDefined()
+      expect(powerBw?.ratio_direction).toBe('lower_is_better_ai_over_human_cost_penalty')
+      expect(powerBw?.ratio_direction).not.toBe('higher_is_better_ai_over_human')
       for (const r of rctBw) {
         expect(r.ratio_direction).toBe('signed_rct_effect_pct')
       }
@@ -11495,7 +11503,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       const origMs = readFileSync(msPath, 'utf-8').trimEnd()
       writeFileSync(
         msPath,
-        [
+        `${[
           origMs,
           JSON.stringify({
             event_id: 'ms-p8w1-valid-subsystem',
@@ -11517,7 +11525,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
             linked_entity_ids: ['sub-nonexistent-circuit'],
             source_id: 'src-p801-angelaki-cullen-2008'
           })
-        ].join('\n') + '\n',
+        ].join('\n')}\n`,
         'utf-8'
       )
       const rep = validateDataset(tmp)
@@ -11802,5 +11810,45 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     const p806 = readFileSync(join(REPO_ROOT, 'content/cognition/preregistered-cognition-forecasts.md'), 'utf-8')
     expect(p806.includes('handing cleanly to **Convergence Wave 4**')).toBe(false)
     expect(p806.includes('Handoff to Convergence Wave 4')).toBe(false)
+  })
+
+  test('Phase 8 Red-Team R1: P8.02 watts direction, bits/J reading-vs-speech denominators, and 6/6 Ring 3C Paper X Wave 1-2 sync parity', () => {
+    const p802 = readFileSync(join(REPO_ROOT, 'content/cognition/human-ai-bandwidth-benchmarks.md'), 'utf-8')
+    expect(p802).not.toMatch(/~7\.0×`?\s+brain symbolic reading/)
+    expect(p802).not.toMatch(/~18\.9×`?\s+brain symbolic reading/)
+    expect(p802).toContain('~6.8×')
+    expect(p802).toContain('~7.0×')
+    expect(p802).toContain('~18.5×')
+    expect(p802).toContain('~18.9×')
+    expect(p802).toContain('lower_is_better_ai_over_human_cost_penalty')
+
+    const powerRowLine = p802.split('\n').find((l) => l.includes('`bw-conscious-power-watts`')) ?? ''
+    expect(powerRowLine).toContain('lower_is_better (cost penalty, a/h)')
+    expect(powerRowLine).not.toContain('| `higher_is_better` |')
+
+    const findings = readFileSync(join(REPO_ROOT, 'data/synthesis/findings.jsonl'), 'utf-8')
+      .trim()
+      .split('\n')
+      .map(
+        (line) =>
+          JSON.parse(line) as {
+            finding_id: string
+            step_id: string
+            quantitative_effect_summary: string
+          }
+      )
+    const ring3cSteps = ['P8.01', 'P8.02', 'P8.03', 'P8.04', 'P8.05', 'P8.06']
+    const ring3cFindings = findings.filter((f) => ring3cSteps.includes(f.step_id))
+    expect(ring3cFindings.length).toBe(6)
+    for (const f of ring3cFindings) {
+      expect(f.quantitative_effect_summary).toMatch(/Wave 1-2 sync|Wave 2/)
+    }
+    const f90 = ring3cFindings.find(
+      (f) => f.finding_id === 'find-human-ai-bandwidth-asymmetry-and-power-context-bounds-2026'
+    )
+    expect(f90).toBeDefined()
+    expect(f90?.quantitative_effect_summary).toContain('59 live rows')
+    expect(f90?.quantitative_effect_summary).toContain('lower_is_better_ai_over_human_cost_penalty')
+    expect(f90?.quantitative_effect_summary).toContain('p802-deepseek-open-infra-2025.md')
   })
 })

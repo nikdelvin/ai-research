@@ -437,7 +437,7 @@ export const parseOpenAlexGenomicWork = (
 ): PrimarySource => {
   const work = JSON.parse(rawJsonText) as OpenAlexWorkJson
   const url = `https://api.openalex.org/works/${spec.openAlexId}`
-  if (!work.doi || !work.doi.toLowerCase().includes(spec.expectedDoi.toLowerCase())) {
+  if (!work.doi?.toLowerCase().includes(spec.expectedDoi.toLowerCase())) {
     throw new Error(
       `OpenAlex DOI mismatch for ${spec.source_id}: expected "${spec.expectedDoi}", got "${work.doi ?? 'null'}"`
     )

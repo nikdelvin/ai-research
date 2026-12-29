@@ -53,9 +53,9 @@ const makeMockClinicalTrial = (spec: (typeof COGNITION_FORECASTS_CLINICAL_TRIALS
 
 const makeMockMetaculusHtml = (spec: (typeof COGNITION_FORECASTS_METACULUS_SPECS)[number], center = 0.42): string => {
   const i18n = String.raw`recency_weighted\":\"Recency weighted\"`
-  const nullRec = String.raw`"recency_weighted":{"history":[],"latest":null}`
-  const liveRec = String.raw`"scaling":{"range_min":0,"range_max":1,"continuous_range":[0,0.5,1]},"recency_weighted":{"history":[],"latest":{"forecaster_count":120,"centers":[${center}],"interval_lower_bounds":[0.2],"interval_upper_bounds":[0.6],"forecast_values":[0.1,0.5,0.9]}}`
-  const qMeta = String.raw`"id":${spec.questionId},"title":"${spec.fallbackTitle.replace(/^Metaculus #\d+:\s*/, '').replace(/\s*\([^)]*\)$/, '')}","created_at":"${spec.fallbackPublishedAt}T00:00:00Z","resolution":null`
+  const nullRec = `"recency_weighted":{"history":[],"latest":null}`
+  const liveRec = `"scaling":{"range_min":0,"range_max":1,"continuous_range":[0,0.5,1]},"recency_weighted":{"history":[],"latest":{"forecaster_count":120,"centers":[${center}],"interval_lower_bounds":[0.2],"interval_upper_bounds":[0.6],"forecast_values":[0.1,0.5,0.9]}}`
+  const qMeta = `"id":${spec.questionId},"title":"${spec.fallbackTitle.replace(/^Metaculus #\d+:\s*/, '').replace(/\s*\([^)]*\)$/, '')}","created_at":"${spec.fallbackPublishedAt}T00:00:00Z","resolution":null`
   const escaped = `{${qMeta},${nullRec},${liveRec}}`.replace(/"/g, '\\"')
   const padding = 'x'.repeat(105_000)
   return `<!doctype html><html><body><script>${i18n}</script><script>${escaped}</script><!--${padding}--></body></html>`

@@ -411,7 +411,7 @@
 | `content/cognition/README.md` | 22,212 B | Neuro/Anti-Pop + Non-Inv banner | clean | clean | self-index (7 docs + 16 ms + open-card + inv) |
 | `content/cognition/brain-subsystems-and-bci-catalog.md` | 42,672 B | Neuro/Anti-Pop + Non-Inv banner | clean | clean | content/cognition/README.md |
 | `content/cognition/modular-brain-subsystems-and-evolutionary-timeline.md` | 14,838 B | Neuro/Anti-Pop + Non-Inv banner | clean | clean | content/cognition/README.md |
-| `content/cognition/human-ai-bandwidth-benchmarks.md` | 25,135 B | Neuro/Anti-Pop + Non-Inv banner | clean | clean | content/cognition/README.md |
+| `content/cognition/human-ai-bandwidth-benchmarks.md` | 25,395 B | Neuro/Anti-Pop + Non-Inv banner | clean | clean | content/cognition/README.md |
 | `content/cognition/genomic-bottleneck-and-neuronal-recycling.md` | 30,082 B | Neuro/Anti-Pop + Non-Inv banner | clean | clean | content/cognition/README.md |
 | `content/cognition/cognitive-prosthetics-synergy-vs-atrophy.md` | 31,023 B | Neuro/Anti-Pop + Non-Inv banner | clean | clean | content/cognition/README.md |
 | `content/cognition/evolutionary-recency-inverse-moravec-law.md` | 23,896 B | Neuro/Anti-Pop + Non-Inv banner | clean | clean | content/cognition/README.md |

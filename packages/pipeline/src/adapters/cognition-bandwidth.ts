@@ -451,7 +451,7 @@ export const parseOpenAlexBandwidthWork = (
   const title = (work.title ?? work.display_name ?? spec.fallbackTitle).trim() || spec.fallbackTitle
 
   if (spec.expectedDoi !== null) {
-    if (!work.doi || !work.doi.toLowerCase().includes(spec.expectedDoi.toLowerCase())) {
+    if (!work.doi?.toLowerCase().includes(spec.expectedDoi.toLowerCase())) {
       throw new Error(
         `OpenAlex DOI mismatch for ${spec.source_id}: expected "${spec.expectedDoi}", got "${work.doi ?? 'null'}"`
       )

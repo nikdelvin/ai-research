@@ -4664,6 +4664,7 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
           WHEN hb.channel_category = 'cognitive_prosthetic_rct' OR hb.human_metric_unit = 'effect_pct' THEN 'signed_rct_effect_pct'
           WHEN hb.ai_metric_value IS NULL THEN 'human_only_baseline'
           WHEN hb.human_metric_unit = 'ms' THEN 'lower_is_better_human_over_ai'
+          WHEN hb.human_metric_unit = 'watts' THEN 'lower_is_better_ai_over_human_cost_penalty'
           ELSE 'higher_is_better_ai_over_human'
         END AS ratio_direction,
         (
