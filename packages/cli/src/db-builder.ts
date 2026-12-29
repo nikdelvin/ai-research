@@ -4076,6 +4076,157 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
       LEFT JOIN sources s ON s.source_id = df.source_id
       ORDER BY df.country_iso2 ASC, df.year ASC
     `
+  },
+  {
+    name: 'v_sovereign_defense_floor',
+    sql: `
+      CREATE VIEW v_sovereign_defense_floor AS
+      WITH hyp_annual AS (
+        SELECT
+          CAST(SUBSTR(fiscal_period, 3) AS INTEGER) AS year,
+          ROUND(SUM(capex_usd_b), 4) AS hyperscaler_capex_usd_b,
+          'annual_fy_5_complete' AS hyperscaler_capex_basis
+        FROM corporate_financials
+        WHERE org_id IN ('microsoft', 'alphabet', 'meta-ai', 'amazon', 'oracle')
+          AND period_kind = 'annual'
+          AND capex_usd_b IS NOT NULL
+          AND fiscal_period GLOB 'FY[0-9][0-9][0-9][0-9]'
+        GROUP BY CAST(SUBSTR(fiscal_period, 3) AS INTEGER)
+        HAVING COUNT(DISTINCT org_id) = 5
+      ),
+      hyp_q_ranked AS (
+        SELECT
+          org_id,
+          capex_usd_b,
+          ROW_NUMBER() OVER (PARTITION BY org_id ORDER BY period_end_date DESC) AS rn
+        FROM corporate_financials
+        WHERE org_id IN ('microsoft', 'alphabet', 'meta-ai', 'amazon', 'oracle')
+          AND period_kind = 'quarterly'
+          AND capex_usd_b IS NOT NULL
+      ),
+      hyp_ttm_2026 AS (
+        SELECT
+          2026 AS year,
+          ROUND(SUM(capex_usd_b), 4) AS hyperscaler_capex_usd_b,
+          'ttm_4q_latest' AS hyperscaler_capex_basis
+        FROM hyp_q_ranked
+        WHERE rn <= 4
+        HAVING COUNT(*) = 20 AND COUNT(DISTINCT org_id) = 5
+          AND 2026 NOT IN (SELECT year FROM hyp_annual)
+      ),
+      hyp_all AS (
+        SELECT year, hyperscaler_capex_usd_b, hyperscaler_capex_basis FROM hyp_annual
+        UNION ALL
+        SELECT year, hyperscaler_capex_usd_b, hyperscaler_capex_basis FROM hyp_ttm_2026
+      ),
+      enriched AS (
+        SELECT
+          db.record_id,
+          db.country_iso2,
+          db.geopolitical_bloc,
+          db.year,
+          db.military_spend_usd_b,
+          db.military_spend_const_2024_usd_b,
+          db.military_spend_pct_gdp,
+          db.military_spend_pct_govt,
+          db.darpa_or_defense_rd_usd_b,
+          db.ai_autonomy_defense_budget_usd_b,
+          db.sovereign_compute_fund_usd_b,
+          db.sovereign_compute_pledge_total_usd_b,
+          db.sovereign_compute_horizon_years,
+          db.spend_source_tag,
+          db.ai_budget_evidence_tier,
+          db.budget_scope_notes,
+          CASE
+            WHEN db.ai_autonomy_defense_budget_usd_b IS NOT NULL
+              OR db.sovereign_compute_fund_usd_b IS NOT NULL
+              OR db.darpa_or_defense_rd_usd_b IS NOT NULL
+            THEN ROUND(
+              COALESCE(db.ai_autonomy_defense_budget_usd_b, 0.0)
+              + COALESCE(db.sovereign_compute_fund_usd_b, 0.0)
+              + COALESCE(db.darpa_or_defense_rd_usd_b, 0.0),
+              4
+            )
+            ELSE NULL
+          END AS total_sovereign_ai_compute_usd_b,
+          h.hyperscaler_capex_usd_b,
+          h.hyperscaler_capex_basis,
+          CASE
+            WHEN db.year BETWEEN 1949 AND 1991 THEN '1949_1991_cold_war'
+            WHEN db.year BETWEEN 1992 AND 2013 THEN '1992_2013_peace_dividend'
+            WHEN db.year BETWEEN 2014 AND 2021 THEN '2014_2021_great_power_return'
+            WHEN db.year BETWEEN 2022 AND 2026 THEN '2022_2026_rearmament_ai_era'
+            ELSE 'other'
+          END AS era_geopolitics_tag,
+          sm.public_debt_pct_gdp,
+          sm.fiscal_headroom_gap_pct,
+          df.old_age_dependency_ratio,
+          df.wa_pop_index_2025_100,
+          db.source_id,
+          db.secondary_source_ids,
+          s.title AS source_title,
+          s.canonical_url AS source_url,
+          s.content_sha256 AS source_sha256
+        FROM defense_budgets db
+        LEFT JOIN hyp_all h ON h.year = db.year
+        LEFT JOIN v_sovereign_macro_headroom sm ON sm.country_iso2 = db.country_iso2 AND sm.year = db.year
+        LEFT JOIN v_demographics_fiscal_stress df ON df.country_iso2 = db.country_iso2 AND df.year = db.year
+        LEFT JOIN sources s ON s.source_id = db.source_id
+      )
+      SELECT
+        record_id,
+        country_iso2,
+        geopolitical_bloc,
+        year,
+        military_spend_usd_b,
+        military_spend_const_2024_usd_b,
+        military_spend_pct_gdp,
+        military_spend_pct_govt,
+        darpa_or_defense_rd_usd_b,
+        ai_autonomy_defense_budget_usd_b,
+        sovereign_compute_fund_usd_b,
+        sovereign_compute_pledge_total_usd_b,
+        sovereign_compute_horizon_years,
+        total_sovereign_ai_compute_usd_b,
+        hyperscaler_capex_usd_b,
+        hyperscaler_capex_basis,
+        CASE
+          WHEN military_spend_usd_b IS NOT NULL
+            AND hyperscaler_capex_usd_b IS NOT NULL
+            AND hyperscaler_capex_usd_b > 0
+          THEN ROUND(military_spend_usd_b / hyperscaler_capex_usd_b, 4)
+          ELSE NULL
+        END AS headline_defense_to_hyperscaler_capex_ratio,
+        CASE
+          WHEN total_sovereign_ai_compute_usd_b IS NOT NULL
+            AND hyperscaler_capex_usd_b IS NOT NULL
+            AND hyperscaler_capex_usd_b > 0
+          THEN ROUND((100.0 * total_sovereign_ai_compute_usd_b) / hyperscaler_capex_usd_b, 4)
+          ELSE NULL
+        END AS dedicated_ai_floor_to_hyperscaler_capex_pct,
+        CASE
+          WHEN ai_autonomy_defense_budget_usd_b IS NOT NULL
+            AND military_spend_usd_b IS NOT NULL
+            AND military_spend_usd_b > 0
+          THEN ROUND((100.0 * ai_autonomy_defense_budget_usd_b) / military_spend_usd_b, 4)
+          ELSE NULL
+        END AS ai_share_of_defense_pct,
+        era_geopolitics_tag,
+        spend_source_tag,
+        ai_budget_evidence_tier,
+        budget_scope_notes,
+        public_debt_pct_gdp,
+        fiscal_headroom_gap_pct,
+        old_age_dependency_ratio,
+        wa_pop_index_2025_100,
+        source_id,
+        secondary_source_ids,
+        source_title,
+        source_url,
+        source_sha256
+      FROM enriched
+      ORDER BY country_iso2 ASC, year ASC
+    `
   }
 ]
 

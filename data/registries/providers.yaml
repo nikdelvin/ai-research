@@ -552,7 +552,7 @@
   endpoint_or_url: "https://www.sipri.org/databases/milex"
   canonical_targets: ["defense_budgets"]
   refresh_cadence: annual
-  caveats: "Global defense spending since 1949; primary anchor for Sovereign Defense Floor ratios."
+  caveats: "SIPRI Military Expenditure Database v1.2 XLSX (© SIPRI 2026, Open-Attribution, zero auth): https://www.sipri.org/sites/default/files/SIPRI-Milex-data-1949-2025_v1.2.xlsx (legacy _0.xlsx returns 404). Multi-banner headers sit at rows 3/4/5/10/11 and blank Notes cells omit col_1 in XML, so coordinate-indexed parsing (parseXlsxSheetGrids) is mandatory. Current/Constant(2024) country sheets are US$ millions (÷1000 -> $B); Regional totals World sheet is US$ billions (2025 current = $2,886.5722B, constant 2024 = $2,771.2942B); Share of GDP & Share of Govt. spending are decimals (×100 -> %). Sentinels '...', '. .', Unicode '…' (U+2026, World 1991), and 'xxx' normalize to null. RU starts 1992 (no USSR splice); AE omitted 2015-2025 per Footnote 98; US Oct-Sep FY2024->FY2025 roll-off (Footnote 44) differs from calendar-year BEA FDEFX; WB WLD 2025 (-$30.56B) omits non-WB Taiwan ($18.188B)."
 
 - id: penn-world-table
   name: "Penn World Table (PWT)"

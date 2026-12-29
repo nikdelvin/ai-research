@@ -80,7 +80,14 @@ export const DEFAULT_PROVIDER_LIMITS: Readonly<Record<string, ProviderRateLimit>
   'imf-global-debt': { minIntervalMs: 350, maxConcurrent: 2 },
   'un-oecd': { minIntervalMs: 500, maxConcurrent: 1 },
   'un-wpp': { minIntervalMs: 500, maxConcurrent: 1 },
-  'oecd-revenue': { minIntervalMs: 400, maxConcurrent: 2 }
+  'oecd-revenue': { minIntervalMs: 400, maxConcurrent: 2 },
+  'sipri-defense': { minIntervalMs: 500, maxConcurrent: 1 },
+  'sipri-milex': { minIntervalMs: 500, maxConcurrent: 1 },
+  nato: { minIntervalMs: 500, maxConcurrent: 1 },
+  darpa: { minIntervalMs: 500, maxConcurrent: 1 },
+  'ec-presscorner': { minIntervalMs: 400, maxConcurrent: 2 },
+  'gov-uk': { minIntervalMs: 300, maxConcurrent: 2 },
+  usaspending: { minIntervalMs: 400, maxConcurrent: 2 }
 }
 
 const createAbortError = (signal: AbortSignal): Error => {

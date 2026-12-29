@@ -83,7 +83,7 @@ const parseWorkbookSheetTargets = (
   return sheets
 }
 
-const parseSheetRows = (sheetXml: string, sharedStrings: readonly string[]): Readonly<Record<string, string>>[] => {
+const parseSheetGrid = (sheetXml: string, sharedStrings: readonly string[]): readonly ReadonlyMap<number, string>[] => {
   const rawRows: Map<number, string>[] = []
 
   for (const rm of sheetXml.matchAll(/<row\b[^>]*>([\s\S]*?)<\/row>/g)) {
@@ -129,6 +129,12 @@ const parseSheetRows = (sheetXml: string, sharedStrings: readonly string[]): Rea
       rawRows.push(cells)
     }
   }
+
+  return rawRows
+}
+
+const parseSheetRows = (sheetXml: string, sharedStrings: readonly string[]): Readonly<Record<string, string>>[] => {
+  const rawRows = parseSheetGrid(sheetXml, sharedStrings)
 
   if (rawRows.length === 0) return []
   const headerMap = rawRows[0]
@@ -181,6 +187,37 @@ export const parseXlsxWorkbook = (bytes: Uint8Array): Map<string, readonly Reado
     const sheetBytes = entries.get(sheet.target)
     if (!sheetBytes) continue
     result.set(sheet.name, parseSheetRows(decoder.decode(sheetBytes), sharedStrings))
+  }
+  return result
+}
+
+/**
+ * Pure-TS coordinate-indexed XLSX reader returning a Map from worksheet name to rows of
+ * `colIdx -> trimmedText` Maps. Preserves exact Excel column coordinates when optional cells
+ * (e.g., blank SIPRI `Notes` cells) are omitted from XML.
+ */
+export const parseXlsxSheetGrids = (bytes: Uint8Array): Map<string, readonly ReadonlyMap<number, string>[]> => {
+  const entries = extractZipEntries(bytes)
+  const decoder = new TextDecoder('utf-8')
+
+  const sharedBytes = entries.get('xl/sharedStrings.xml')
+  const sharedStrings = sharedBytes ? parseSharedStrings(decoder.decode(sharedBytes)) : []
+
+  const workbookBytes = entries.get('xl/workbook.xml')
+  if (!workbookBytes) {
+    throw new Error('Invalid XLSX archive: missing xl/workbook.xml')
+  }
+  const relsBytes = entries.get('xl/_rels/workbook.xml.rels')
+  const sheetTargets = parseWorkbookSheetTargets(
+    decoder.decode(workbookBytes),
+    relsBytes ? decoder.decode(relsBytes) : ''
+  )
+
+  const result = new Map<string, readonly ReadonlyMap<number, string>[]>()
+  for (const sheet of sheetTargets) {
+    const sheetBytes = entries.get(sheet.target)
+    if (!sheetBytes) continue
+    result.set(sheet.name, parseSheetGrid(decoder.decode(sheetBytes), sharedStrings))
   }
   return result
 }

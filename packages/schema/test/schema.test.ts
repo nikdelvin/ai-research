@@ -13,6 +13,7 @@ import {
   CrossRingMechanismSchema,
   DATASET_MANIFEST,
   DataCenterFacilitySchema,
+  DefenseGeopoliticsRecordSchema,
   DemographicTaxProfileSchema,
   type EmbodiedAiModelInput,
   EmbodiedAiModelSchema,
@@ -3541,5 +3542,92 @@ describe('@ai-research/schema governance and policy invariants', () => {
     expect(badTaxTag.success).toBe(false)
     expect(negShare.success).toBe(false)
     expect(over100.success).toBe(false)
+  })
+
+  test('DefenseGeopoliticsRecordSchema preserves 8-field backward compatibility, macro-blocs, and additive P7.03 bounds', () => {
+    expect(DATASET_MANIFEST.length).toBe(59)
+    const minimal = DefenseGeopoliticsRecordSchema.safeParse({
+      record_id: 'def-us-2025',
+      country_iso2: 'US',
+      year: 2025,
+      military_spend_usd_b: 954.387,
+      military_spend_pct_gdp: 3.1173,
+      ai_autonomy_defense_budget_usd_b: null,
+      sovereign_compute_fund_usd_b: null,
+      source_id: 'src-p703-sipri-milex-v1-2-xlsx'
+    })
+    expect(minimal.success).toBe(true)
+    if (minimal.success) {
+      expect(minimal.data.military_spend_const_2024_usd_b).toBeNull()
+      expect(minimal.data.military_spend_pct_govt).toBeNull()
+      expect(minimal.data.darpa_or_defense_rd_usd_b).toBeNull()
+      expect(minimal.data.sovereign_compute_pledge_total_usd_b).toBeNull()
+      expect(minimal.data.sovereign_compute_horizon_years).toBeNull()
+      expect(minimal.data.geopolitical_bloc).toBe('us_nato_allies')
+      expect(minimal.data.spend_source_tag).toBeNull()
+      expect(minimal.data.ai_budget_evidence_tier).toBeNull()
+      expect(minimal.data.budget_scope_notes).toBeNull()
+      expect(minimal.data.secondary_source_ids).toEqual([])
+    }
+
+    for (const bloc of ['EU', 'GLOBAL'] as const) {
+      const parsedBloc = DefenseGeopoliticsRecordSchema.safeParse({
+        record_id: `def-${bloc.toLowerCase()}-2025`,
+        country_iso2: bloc,
+        year: 2025,
+        source_id: 'src-p703-sipri-milex-v1-2-xlsx',
+        geopolitical_bloc: bloc === 'EU' ? 'eu_bloc' : 'global_aggregate'
+      })
+      expect(parsedBloc.success).toBe(true)
+    }
+
+    const badBloc = DefenseGeopoliticsRecordSchema.safeParse({
+      record_id: 'def-bad-bloc',
+      country_iso2: 'US',
+      year: 2025,
+      geopolitical_bloc: 'unknown_bloc',
+      source_id: 'src-p703-sipri-milex-v1-2-xlsx'
+    })
+    const badTag = DefenseGeopoliticsRecordSchema.safeParse({
+      record_id: 'def-bad-tag',
+      country_iso2: 'US',
+      year: 2025,
+      spend_source_tag: 'sipri_legacy',
+      source_id: 'src-p703-sipri-milex-v1-2-xlsx'
+    })
+    const badHorizonLow = DefenseGeopoliticsRecordSchema.safeParse({
+      record_id: 'def-bad-horizon-low',
+      country_iso2: 'EU',
+      year: 2025,
+      sovereign_compute_horizon_years: 0,
+      source_id: 'src-p703-sipri-milex-v1-2-xlsx'
+    })
+    const badHorizonHigh = DefenseGeopoliticsRecordSchema.safeParse({
+      record_id: 'def-bad-horizon-high',
+      country_iso2: 'EU',
+      year: 2025,
+      sovereign_compute_horizon_years: 16,
+      source_id: 'src-p703-sipri-milex-v1-2-xlsx'
+    })
+    const govtOver100 = DefenseGeopoliticsRecordSchema.safeParse({
+      record_id: 'def-bad-govt',
+      country_iso2: 'UA',
+      year: 2025,
+      military_spend_pct_govt: 105,
+      source_id: 'src-p703-sipri-milex-v1-2-xlsx'
+    })
+    const negUsd = DefenseGeopoliticsRecordSchema.safeParse({
+      record_id: 'def-bad-neg-usd',
+      country_iso2: 'US',
+      year: 2025,
+      darpa_or_defense_rd_usd_b: -1.5,
+      source_id: 'src-p703-sipri-milex-v1-2-xlsx'
+    })
+    expect(badBloc.success).toBe(false)
+    expect(badTag.success).toBe(false)
+    expect(badHorizonLow.success).toBe(false)
+    expect(badHorizonHigh.success).toBe(false)
+    expect(govtOver100.success).toBe(false)
+    expect(negUsd.success).toBe(false)
   })
 })

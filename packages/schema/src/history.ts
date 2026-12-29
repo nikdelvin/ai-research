@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { CountryIso2Schema, CountryOrGlobalSchema, IsoDateSchema, SlugIdSchema } from './common.ts'
+import { CountryIso2Schema, CountryOrGlobalSchema, EvidenceTierSchema, IsoDateSchema, SlugIdSchema } from './common.ts'
 
 export const LongWaveCycleSchema = z.object({
   id: SlugIdSchema,
@@ -78,13 +78,37 @@ export const DemographicTaxProfileSchema = z.object({
 
 export const DefenseGeopoliticsRecordSchema = z.object({
   record_id: SlugIdSchema,
-  country_iso2: CountryIso2Schema,
+  country_iso2: CountryOrGlobalSchema,
   year: z.number().int().min(1949).max(2050),
   military_spend_usd_b: z.number().nonnegative().nullable().default(null),
   military_spend_pct_gdp: z.number().nonnegative().nullable().default(null),
   ai_autonomy_defense_budget_usd_b: z.number().nonnegative().nullable().default(null),
   sovereign_compute_fund_usd_b: z.number().nonnegative().nullable().default(null),
-  source_id: SlugIdSchema
+  source_id: SlugIdSchema,
+  military_spend_const_2024_usd_b: z.number().nonnegative().nullable().default(null),
+  military_spend_pct_govt: z.number().min(0).max(100).nullable().default(null),
+  darpa_or_defense_rd_usd_b: z.number().nonnegative().nullable().default(null),
+  sovereign_compute_pledge_total_usd_b: z.number().nonnegative().nullable().default(null),
+  sovereign_compute_horizon_years: z.number().int().min(1).max(15).nullable().default(null),
+  geopolitical_bloc: z
+    .enum([
+      'us_nato_allies',
+      'eu_bloc',
+      'china_russia_axis',
+      'indo_pacific_democracies',
+      'gulf_sovereign_capital',
+      'middle_east_frontline',
+      'global_south_major',
+      'global_aggregate'
+    ])
+    .default('us_nato_allies'),
+  spend_source_tag: z
+    .enum(['sipri_v1_2_country', 'sipri_v1_2_world_regional', 'world_bank_sipri_agg', 'national_sovereign_budget_only'])
+    .nullable()
+    .default(null),
+  ai_budget_evidence_tier: EvidenceTierSchema.nullable().default(null),
+  budget_scope_notes: z.string().min(1).nullable().default(null),
+  secondary_source_ids: z.array(SlugIdSchema).default([])
 })
 
 export const SupplyChainChokepointSchema = z.object({
@@ -222,6 +246,7 @@ export type SovereignMacroFiscalInput = z.input<typeof SovereignMacroFiscalSchem
 export type DemographicTaxProfile = z.infer<typeof DemographicTaxProfileSchema>
 export type DemographicTaxProfileInput = z.input<typeof DemographicTaxProfileSchema>
 export type DefenseGeopoliticsRecord = z.infer<typeof DefenseGeopoliticsRecordSchema>
+export type DefenseGeopoliticsRecordInput = z.input<typeof DefenseGeopoliticsRecordSchema>
 export type SupplyChainChokepoint = z.infer<typeof SupplyChainChokepointSchema>
 export type MetascienceTfpSeries = z.infer<typeof MetascienceTfpSeriesSchema>
 export type SociologyIndicator = z.infer<typeof SociologyIndicatorSchema>

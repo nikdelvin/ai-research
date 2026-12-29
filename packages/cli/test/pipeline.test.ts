@@ -139,7 +139,23 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(existsSync(dbResult.dbPath)).toBe(true)
       expect(existsSync(dbResult.croissantPath)).toBe(true)
       expect(dbResult.ftsIndexedRows).toBeGreaterThanOrEqual(200)
-      expect(dbResult.viewsWritten.length).toBe(63)
+      expect(dbResult.viewsWritten.length).toBe(64)
+      expect(existsSync(join(tmpDist, 'views', 'v_sovereign_defense_floor.json'))).toBe(true)
+      const defRows = JSON.parse(readFileSync(join(tmpDist, 'views', 'v_sovereign_defense_floor.json'), 'utf-8')) as {
+        country_iso2: string
+        year: number
+        military_spend_usd_b: number | null
+        military_spend_pct_gdp: number | null
+      }[]
+      expect(defRows.length).toBeGreaterThanOrEqual(1500)
+      expect(new Set(defRows.map((r) => r.country_iso2)).size).toBe(26)
+      const usDef2025 = defRows.find((r) => r.country_iso2 === 'US' && r.year === 2025)
+      const glDef2025 = defRows.find((r) => r.country_iso2 === 'GLOBAL' && r.year === 2025)
+      const euDef2025 = defRows.find((r) => r.country_iso2 === 'EU' && r.year === 2025)
+      expect(usDef2025?.military_spend_usd_b).toBeGreaterThan(800)
+      expect(usDef2025?.military_spend_usd_b).toBeLessThan(1200)
+      expect(glDef2025?.military_spend_usd_b).toBeGreaterThan(2500)
+      expect(euDef2025?.military_spend_usd_b).toBeGreaterThan(350)
       expect(existsSync(join(tmpDist, 'views', 'v_demographics_fiscal_stress.json'))).toBe(true)
       const demoRows = JSON.parse(
         readFileSync(join(tmpDist, 'views', 'v_demographics_fiscal_stress.json'), 'utf-8')
@@ -9651,6 +9667,62 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(rep.errors.some((e) => e.message.includes('Pass 4ay placeholder-zero quarantine violation'))).toBe(true)
       expect(rep.errors.some((e) => e.message.includes('Pass 4ay T_1300 contamination violation'))).toBe(true)
       expect(rep.errors.some((e) => e.message.includes('Pass 4ay Paper X P7.02 source isolation violation'))).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  })
+
+  test('Phase 7 P7.03: Pass 4az hard-fails on missing EU, 1000x $M US spend, 100x decimal US GDP%, non-null AE 2025 milex, inflated annualized compute flow, and non-src-p703 finding citation', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p703-p4az-'))
+    try {
+      copyRepoToTmp(tmp)
+      const defPath = join(tmp, 'data', 'geopolitics', 'defense-budgets.jsonl')
+      const defRows = readFileSync(defPath, 'utf-8')
+        .trim()
+        .split('\n')
+        .map((l) => JSON.parse(l) as Record<string, unknown>)
+
+      const mutated = defRows
+        .filter((row) => row.country_iso2 !== 'EU')
+        .map((row) => {
+          if (row.record_id === 'def-us-2025') {
+            return { ...row, military_spend_usd_b: 954387, military_spend_pct_gdp: 0.0312 }
+          }
+          if (row.record_id === 'def-ae-2025') {
+            return { ...row, military_spend_usd_b: 25.0 }
+          }
+          if (row.record_id === 'def-gb-2025') {
+            return {
+              ...row,
+              sovereign_compute_fund_usd_b: 2.5,
+              sovereign_compute_pledge_total_usd_b: 2.56,
+              sovereign_compute_horizon_years: 5
+            }
+          }
+          return row
+        })
+      writeFileSync(defPath, `${mutated.map((r) => JSON.stringify(r)).join('\n')}\n`, 'utf-8')
+
+      const findPath = join(tmp, 'data', 'synthesis', 'findings.jsonl')
+      const findRows = readFileSync(findPath, 'utf-8')
+        .trim()
+        .split('\n')
+        .map((l) => JSON.parse(l) as Record<string, unknown>)
+      const mutatedFindings = findRows.map((r) =>
+        r.step_id === 'P7.03'
+          ? { ...r, source_ids: ['src-p703-sipri-milex-v1-2-xlsx', 'src-p702-un-wpp2024-age5-medium'] }
+          : r
+      )
+      writeFileSync(findPath, `${mutatedFindings.map((r) => JSON.stringify(r)).join('\n')}\n`, 'utf-8')
+
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4az missing required entity "EU"'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4az 1000x $M/$B unit violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4az 100x decimal/% violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4az AE Footnote 98 null lock violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4az annualized-flow violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4az Paper X P7.03 source isolation violation'))).toBe(true)
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }

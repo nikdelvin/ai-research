@@ -46,6 +46,7 @@ import { roboticsTcoAdapter } from './adapters/robotics-tco.ts'
 import { scolaryAdapter } from './adapters/scolary.ts'
 import { screenspotProAdapter } from './adapters/screenspot-pro.ts'
 import { secEdgarAdapter } from './adapters/sec-edgar.ts'
+import { sipriDefenseAdapter } from './adapters/sipri-defense.ts'
 import { softwareHeritageAdapter } from './adapters/software-heritage.ts'
 import { stackExchangeAdapter } from './adapters/stack-exchange.ts'
 import { stanfordHelmAdapter } from './adapters/stanford-helm.ts'
@@ -186,7 +187,8 @@ export const ADAPTER_REGISTRY: readonly SyncAdapter[] = [
   phase5CardsAdapter,
   phase6CardsAdapter,
   jstMaddisonImfAdapter,
-  unOecdAdapter
+  unOecdAdapter,
+  sipriDefenseAdapter
 ]
 
 export const getAdapterById = (id: string): SyncAdapter | undefined => ADAPTER_REGISTRY.find((a) => a.id === id)
@@ -370,6 +372,7 @@ export * from './adapters/robotics-tco.ts'
 export * from './adapters/scolary.ts'
 export * from './adapters/screenspot-pro.ts'
 export * from './adapters/sec-edgar.ts'
+export * from './adapters/sipri-defense.ts'
 export * from './adapters/software-heritage.ts'
 export * from './adapters/stack-exchange.ts'
 export * from './adapters/stanford-helm.ts'

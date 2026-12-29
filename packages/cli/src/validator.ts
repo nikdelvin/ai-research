@@ -9057,6 +9057,440 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     }
   }
 
+  // Pass 4az: Phase 7 / P7.03 SIPRI v1.2 milex & sovereign AI defense floor integrity,
+  // $M/$B & decimal/% scaling, AE/RU/GLOBAL null locks, annualized-flow math, src-p703-* hygiene,
+  // dossier & Paper X Finding #85 lock
+  const p703Findings = parsed.synthesis_findings.filter((row) => row.step_id === 'P7.03')
+  if (parsed.defense_budgets.length > 0 || p703Findings.length > 0) {
+    const p4azRequired26 = [
+      'AE',
+      'AU',
+      'CA',
+      'CN',
+      'DE',
+      'ES',
+      'EU',
+      'FR',
+      'GB',
+      'GLOBAL',
+      'IL',
+      'IN',
+      'IT',
+      'JP',
+      'KR',
+      'NL',
+      'NO',
+      'PL',
+      'RU',
+      'SA',
+      'SE',
+      'SG',
+      'TR',
+      'TW',
+      'UA',
+      'US'
+    ]
+    const p4azExpectedNullShaSources = new Set(['src-p703-dod-fy2026-budget-overview'])
+    const p4azSeenEntities = new Set<string>()
+    const p4azSeenKeys = new Set<string>()
+    let p4azUs2025Spend: number | null = null
+    let p4azUs2025PctGdp: number | null = null
+    let p4azGlobal2025Spend: number | null = null
+    let p4azUa2025PctGdp: number | null = null
+
+    if (parsed.defense_budgets.length < 1500) {
+      errors.push({
+        pass: 'policy',
+        table: 'defense_budgets',
+        location: loaded.defense_budgets.filePath,
+        message: `Pass 4az defense_budgets row floor violation: count ${parsed.defense_budgets.length} < 1500`
+      })
+    }
+
+    for (let i = 0; i < parsed.defense_budgets.length; i += 1) {
+      const row = parsed.defense_budgets[i]
+      if (!row) continue
+      const iso = String(row.country_iso2 ?? '')
+      const year = typeof row.year === 'number' ? row.year : Number.NaN
+      const loc = `${loaded.defense_budgets.filePath}#${String(row.record_id ?? i)}`
+      p4azSeenEntities.add(iso)
+
+      if (!Number.isInteger(year) || year < 1949 || year > 2026) {
+        errors.push({
+          pass: 'policy',
+          table: 'defense_budgets',
+          location: loc,
+          message: `Pass 4az temporal bounds violation: year ${String(row.year)} outside [1949, 2026]`
+        })
+      }
+
+      const key = `${iso}:${year}`
+      if (p4azSeenKeys.has(key)) {
+        errors.push({
+          pass: 'policy',
+          table: 'defense_budgets',
+          location: loc,
+          message: `Pass 4az duplicate (country_iso2, year) key "${key}"`
+        })
+      }
+      p4azSeenKeys.add(key)
+
+      const cur = typeof row.military_spend_usd_b === 'number' ? row.military_spend_usd_b : null
+      const cst = typeof row.military_spend_const_2024_usd_b === 'number' ? row.military_spend_const_2024_usd_b : null
+      const gdp = typeof row.military_spend_pct_gdp === 'number' ? row.military_spend_pct_gdp : null
+      const govt = typeof row.military_spend_pct_govt === 'number' ? row.military_spend_pct_govt : null
+      const darpa = typeof row.darpa_or_defense_rd_usd_b === 'number' ? row.darpa_or_defense_rd_usd_b : null
+      const aiAut =
+        typeof row.ai_autonomy_defense_budget_usd_b === 'number' ? row.ai_autonomy_defense_budget_usd_b : null
+      const fund = typeof row.sovereign_compute_fund_usd_b === 'number' ? row.sovereign_compute_fund_usd_b : null
+      const pledge =
+        typeof row.sovereign_compute_pledge_total_usd_b === 'number' ? row.sovereign_compute_pledge_total_usd_b : null
+      const horizon =
+        typeof row.sovereign_compute_horizon_years === 'number' ? row.sovereign_compute_horizon_years : null
+
+      if (
+        cur === null &&
+        cst === null &&
+        gdp === null &&
+        govt === null &&
+        darpa === null &&
+        aiAut === null &&
+        fund === null &&
+        pledge === null
+      ) {
+        errors.push({
+          pass: 'policy',
+          table: 'defense_budgets',
+          location: loc,
+          message: `Pass 4az empty row violation: ${iso} ${year} has all 8 numeric metrics null`
+        })
+      }
+
+      if (cur !== null && cur > 5000) {
+        errors.push({
+          pass: 'policy',
+          table: 'defense_budgets',
+          location: loc,
+          message: `Pass 4az 1000x $M/$B unit violation: ${iso} ${year} military_spend_usd_b=${cur} > 5000`
+        })
+      }
+      if (gdp !== null && gdp > 60) {
+        errors.push({
+          pass: 'policy',
+          table: 'defense_budgets',
+          location: loc,
+          message: `Pass 4az % GDP bound violation: ${iso} ${year} military_spend_pct_gdp=${gdp} > 60`
+        })
+      }
+      if (govt !== null && govt > 80) {
+        errors.push({
+          pass: 'policy',
+          table: 'defense_budgets',
+          location: loc,
+          message: `Pass 4az % Govt bound violation: ${iso} ${year} military_spend_pct_govt=${govt} > 80`
+        })
+      }
+
+      if (iso === 'US' && year === 2025) {
+        p4azUs2025Spend = cur
+        p4azUs2025PctGdp = gdp
+      }
+      if (iso === 'GLOBAL' && year === 2025) p4azGlobal2025Spend = cur
+      if (iso === 'UA' && year === 2025) p4azUa2025PctGdp = gdp
+
+      if (
+        iso === 'AE' &&
+        year >= 2015 &&
+        year <= 2025 &&
+        (cur !== null || cst !== null || gdp !== null || govt !== null)
+      ) {
+        errors.push({
+          pass: 'policy',
+          table: 'defense_budgets',
+          location: loc,
+          message: `Pass 4az AE Footnote 98 null lock violation: ${iso} ${year} must keep SIPRI milex fields null`
+        })
+      }
+      if (iso === 'RU' && year <= 1991 && (cur !== null || cst !== null || gdp !== null || govt !== null)) {
+        errors.push({
+          pass: 'policy',
+          table: 'defense_budgets',
+          location: loc,
+          message: `Pass 4az RU pre-1992 null lock violation: ${iso} ${year} must not splice USSR milex`
+        })
+      }
+      if (iso === 'GLOBAL' && year === 1991 && cst !== null) {
+        errors.push({
+          pass: 'policy',
+          table: 'defense_budgets',
+          location: loc,
+          message: 'Pass 4az GLOBAL 1991 null lock violation: World 1991 constant USD must remain null'
+        })
+      }
+
+      const hasAiOrCompute = darpa !== null || aiAut !== null || fund !== null || pledge !== null
+      if (hasAiOrCompute) {
+        const tier = typeof row.ai_budget_evidence_tier === 'string' ? row.ai_budget_evidence_tier.trim() : ''
+        const notes = typeof row.budget_scope_notes === 'string' ? row.budget_scope_notes.trim() : ''
+        if (tier.length === 0 || notes.length === 0) {
+          errors.push({
+            pass: 'policy',
+            table: 'defense_budgets',
+            location: loc,
+            message: `Pass 4az AI/compute provenance violation: ${iso} ${year} requires ai_budget_evidence_tier and budget_scope_notes`
+          })
+        }
+      }
+      if (fund !== null && pledge !== null && horizon !== null && fund > pledge / horizon + 0.5) {
+        errors.push({
+          pass: 'policy',
+          table: 'defense_budgets',
+          location: loc,
+          message: `Pass 4az annualized-flow violation: ${iso} ${year} sovereign_compute_fund_usd_b=${fund} > ${pledge}/${horizon} + 0.5`
+        })
+      }
+    }
+
+    for (const reqEntity of p4azRequired26) {
+      if (!p4azSeenEntities.has(reqEntity)) {
+        errors.push({
+          pass: 'policy',
+          table: 'defense_budgets',
+          location: `${loaded.defense_budgets.filePath}#${reqEntity}`,
+          message: `Pass 4az missing required entity "${reqEntity}" (26-entity spine required)`
+        })
+      }
+    }
+    if (p4azUs2025Spend === null || p4azUs2025Spend < 800 || p4azUs2025Spend > 1200) {
+      errors.push({
+        pass: 'policy',
+        table: 'defense_budgets',
+        location: `${loaded.defense_budgets.filePath}#def-us-2025`,
+        message: `Pass 4az US 2025 spend bound violation: ${String(p4azUs2025Spend)} outside [800, 1200] USD B`
+      })
+    }
+    if (p4azGlobal2025Spend === null || p4azGlobal2025Spend < 2500 || p4azGlobal2025Spend > 3500) {
+      errors.push({
+        pass: 'policy',
+        table: 'defense_budgets',
+        location: `${loaded.defense_budgets.filePath}#def-global-2025`,
+        message: `Pass 4az GLOBAL 2025 spend bound violation: ${String(p4azGlobal2025Spend)} outside [2500, 3500] USD B`
+      })
+    }
+    if (p4azUs2025PctGdp === null || p4azUs2025PctGdp < 2.0 || p4azUs2025PctGdp > 5.0) {
+      errors.push({
+        pass: 'policy',
+        table: 'defense_budgets',
+        location: `${loaded.defense_budgets.filePath}#def-us-2025`,
+        message: `Pass 4az 100x decimal/% violation: US 2025 military_spend_pct_gdp=${String(p4azUs2025PctGdp)} outside [2.0, 5.0]`
+      })
+    }
+    if (p4azUa2025PctGdp === null || p4azUa2025PctGdp < 25 || p4azUa2025PctGdp > 50) {
+      errors.push({
+        pass: 'policy',
+        table: 'defense_budgets',
+        location: `${loaded.defense_budgets.filePath}#def-ua-2025`,
+        message: `Pass 4az UA 2025 % GDP bound violation: ${String(p4azUa2025PctGdp)} outside [25, 50]`
+      })
+    }
+
+    const p4azAllUrlOwners = new Map<string, string[]>()
+    for (const row of parsed.sources) {
+      const url = typeof row.canonical_url === 'string' ? row.canonical_url : ''
+      if (url.length === 0) continue
+      const owners = p4azAllUrlOwners.get(url) ?? []
+      owners.push(String(row.source_id ?? '?'))
+      p4azAllUrlOwners.set(url, owners)
+    }
+    const p4azSources = parsed.sources.filter(
+      (row) => typeof row.source_id === 'string' && row.source_id.startsWith('src-p703-')
+    )
+    if (p4azSources.length < 11) {
+      errors.push({
+        pass: 'policy',
+        table: 'sources',
+        location: loaded.sources.filePath,
+        message: `Pass 4az src-p703-* provenance violation: expected >= 11 sources, got ${p4azSources.length}`
+      })
+    }
+    for (const row of p4azSources) {
+      const sid = String(row.source_id ?? '?')
+      const loc = `${loaded.sources.filePath}#${sid}`
+      const url = typeof row.canonical_url === 'string' ? row.canonical_url : ''
+      const owners = p4azAllUrlOwners.get(url) ?? []
+      if (owners.length > 1) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4az src-p703-* duplicate URL violation: "${url}" shared by ${owners.join(', ')}`
+        })
+      }
+      try {
+        if (new URL(url).pathname === '/') {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message: `Pass 4az src-p703-* bare-root URL violation: "${url}"`
+          })
+        }
+      } catch {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4az src-p703-* invalid URL: "${url}"`
+        })
+      }
+      const isValidMode =
+        row.storage_mode === 'metadata_only' ||
+        (row.storage_mode === 'full_markdown_snapshot' && PERMISSIVE_SNAPSHOT_SET.has(String(row.license_spdx ?? '')))
+      if (!isValidMode) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4az src-p703-* provenance violation: invalid storage_mode "${String(row.storage_mode)}" for license "${String(row.license_spdx ?? '')}"`
+        })
+      }
+      if (row.content_sha256 === null) {
+        if (!p4azExpectedNullShaSources.has(sid)) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message: `Pass 4az src-p703-* SHA-256 violation: unexpected null content_sha256 on "${sid}"`
+          })
+        }
+      } else if (typeof row.content_sha256 !== 'string' || !/^[a-f0-9]{64}$/.test(row.content_sha256)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: 'Pass 4az src-p703-* SHA-256 violation: invalid lowercase 64-hex content_sha256'
+        })
+      } else {
+        const syntheticHash = createHash('sha256')
+          .update(
+            JSON.stringify({
+              canonical_url: row.canonical_url,
+              source_kind: row.source_kind,
+              title: row.title,
+              authors_or_org: row.authors_or_org,
+              published_at: row.published_at
+            })
+          )
+          .digest('hex')
+        if (row.content_sha256 === syntheticHash) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message:
+              'Pass 4az src-p703-* zero-synthetic-JSON-SHA guard violation: content_sha256 matches synthetic JSON.stringify metadata hash'
+          })
+        }
+      }
+    }
+
+    const p4azBashDollarRe = /(?:^|[\s(])[+-]?\.\d+[BMKT]\b/
+    const p4azDossierRel = 'content/macro/sovereign-defense-floor-1949-2026.md'
+    const p4azDossierAbs = join(rootDir, p4azDossierRel)
+    if (!existsSync(p4azDossierAbs)) {
+      errors.push({
+        pass: 'policy',
+        table: 'defense_budgets',
+        location: p4azDossierRel,
+        message: `Pass 4az dossier lock violation: missing "${p4azDossierRel}"`
+      })
+    } else {
+      const dossierText = readFileSync(p4azDossierAbs, 'utf-8')
+      if (Buffer.byteLength(dossierText, 'utf-8') < 2000) {
+        errors.push({
+          pass: 'policy',
+          table: 'defense_budgets',
+          location: p4azDossierRel,
+          message: `Pass 4az dossier lock violation: "${p4azDossierRel}" is shorter than 2000 bytes`
+        })
+      }
+      if (dossierText.includes('\uFFFD')) {
+        errors.push({
+          pass: 'policy',
+          table: 'defense_budgets',
+          location: p4azDossierRel,
+          message: `Pass 4az dossier encoding violation: replacement char U+FFFD found in "${p4azDossierRel}"`
+        })
+      }
+      for (let i = 0; i < dossierText.length; i += 1) {
+        const code = dossierText.charCodeAt(i)
+        if ((code >= 0 && code <= 8) || code === 11 || code === 12 || (code >= 14 && code <= 31)) {
+          errors.push({
+            pass: 'policy',
+            table: 'defense_budgets',
+            location: p4azDossierRel,
+            message: `Pass 4az dossier encoding violation: disallowed control char 0x${code.toString(16)} in "${p4azDossierRel}"`
+          })
+          break
+        }
+      }
+      if (p4azBashDollarRe.test(dossierText)) {
+        errors.push({
+          pass: 'policy',
+          table: 'defense_budgets',
+          location: p4azDossierRel,
+          message: `Pass 4az dossier hygiene violation: bash-$-corrupted magnitude token in "${p4azDossierRel}"`
+        })
+      }
+    }
+
+    if (p703Findings.length < 1) {
+      errors.push({
+        pass: 'policy',
+        table: 'synthesis_findings',
+        location: `${loaded.synthesis_findings.filePath}#P7.03`,
+        message: 'Pass 4az Paper X finding lock violation: missing P7.03 finding in synthesis_findings'
+      })
+    }
+    for (const row of p703Findings) {
+      const fid = String(row.finding_id ?? '?')
+      const loc = `${loaded.synthesis_findings.filePath}#${fid}`
+      const srcIds = Array.isArray(row.source_ids)
+        ? row.source_ids.filter((v): v is string => typeof v === 'string')
+        : []
+      if (srcIds.length === 0 || srcIds.some((sid) => !sid.startsWith('src-p703-'))) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: loc,
+          message: `Pass 4az Paper X P7.03 source isolation violation: all source_ids must start with "src-p703-" (got ${JSON.stringify(srcIds)})`
+        })
+      }
+      const counterEv =
+        typeof row.counter_evidence_and_limits === 'string' ? row.counter_evidence_and_limits.trim() : ''
+      const falsify = typeof row.falsification_trigger === 'string' ? row.falsification_trigger.trim() : ''
+      if (counterEv.length === 0 || falsify.length === 0) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: loc,
+          message:
+            'Pass 4az Paper X P7.03 hygiene violation: requires non-empty counter_evidence_and_limits and falsification_trigger'
+        })
+      }
+      for (const [k, v] of Object.entries(row)) {
+        if (typeof v === 'string' && p4azBashDollarRe.test(v)) {
+          errors.push({
+            pass: 'policy',
+            table: 'synthesis_findings',
+            location: `${loc}.${k}`,
+            message: `Pass 4az Paper X P7.03 hygiene violation: bash-$-corrupted magnitude token in "${v.slice(0, 120)}"`
+          })
+        }
+      }
+    }
+  }
+
   const totalRows = Object.values(counts).reduce((acc, n) => acc + n, 0)
 
   return {
