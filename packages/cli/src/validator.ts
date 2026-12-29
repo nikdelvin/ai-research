@@ -12064,6 +12064,300 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     }
   }
 
+  // Pass 4bg: Ring 3C P8.03 Genomic Bottleneck, Neuronal Recycling & Cortical Plasticity Guardrails
+  const p4bgSources = parsed.sources.filter(
+    (r) => typeof r.source_id === 'string' && r.source_id.startsWith('src-p803-')
+  )
+  const p4bgFindings = parsed.synthesis_findings.filter((r) => r.step_id === 'P8.03')
+  if (p4bgSources.length > 0 || p4bgFindings.length > 0) {
+    // Guard 1: 40+ src-p803-* provenance, uniqueness, lowercase 64-hex SHA-256 & zero-unreferenced lock
+    if (p4bgSources.length < 40) {
+      errors.push({
+        pass: 'policy',
+        table: 'sources',
+        location: loaded.sources.filePath,
+        message: `Pass 4bg P8.03 source count violation: expected >= 40 src-p803-* rows, got ${p4bgSources.length}`
+      })
+    }
+    const p4bgUrlOwners = new Map<string, string[]>()
+    for (const row of parsed.sources) {
+      const url = typeof row.canonical_url === 'string' ? row.canonical_url : ''
+      if (!url) continue
+      const arr = p4bgUrlOwners.get(url) ?? []
+      arr.push(String(row.source_id ?? '?'))
+      p4bgUrlOwners.set(url, arr)
+    }
+    const p4bgCitedIds = new Set<string>()
+    for (const row of p4bgFindings) {
+      if (Array.isArray(row.source_ids)) {
+        for (const sid of row.source_ids) {
+          if (typeof sid === 'string') p4bgCitedIds.add(sid)
+        }
+      }
+    }
+    const p4bgLowerHexShaRe = /^[0-9a-f]{64}$/
+    for (const row of p4bgSources) {
+      const sid = String(row.source_id ?? '?')
+      const loc = `${loaded.sources.filePath}#${sid}`
+      const url = typeof row.canonical_url === 'string' ? row.canonical_url : ''
+      const owners = p4bgUrlOwners.get(url) ?? []
+      if (owners.length > 1) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4bg P8.03 provenance violation: duplicate canonical_url "${url}" shared by ${owners.join(', ')}`
+        })
+      }
+      try {
+        if (new URL(url).pathname === '/') {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message: `Pass 4bg P8.03 provenance violation: bare-root canonical_url "${url}"`
+          })
+        }
+      } catch {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4bg P8.03 provenance violation: invalid canonical_url "${url}"`
+        })
+      }
+      if (typeof row.content_sha256 !== 'string' || !p4bgLowerHexShaRe.test(row.content_sha256)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4bg P8.03 SHA-256 format violation: "${sid}" requires lowercase 64-hex content_sha256`
+        })
+      } else {
+        if (p4bdRepeatedShaRe.test(row.content_sha256)) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message: `Pass 4bg P8.03 repeated-char SHA violation on "${sid}"`
+          })
+        }
+        const syntheticHash = createHash('sha256')
+          .update(
+            JSON.stringify({
+              canonical_url: row.canonical_url,
+              source_kind: row.source_kind,
+              title: row.title,
+              authors_or_org: row.authors_or_org,
+              published_at: row.published_at
+            })
+          )
+          .digest('hex')
+        if (row.content_sha256 === syntheticHash) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message:
+              'Pass 4bg P8.03 zero-synthetic-JSON-SHA guard violation: content_sha256 matches synthetic JSON.stringify metadata hash'
+          })
+        }
+      }
+      if (!p4bgCitedIds.has(sid)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4bg zero-unreferenced src-p803-* linkage violation: "${sid}" is not cited by any P8.03 synthesis_findings row`
+        })
+      }
+
+      // Guard 5: Wave 2 backward-safe storage_mode & permissive snapshot allowlist
+      const mode = String(row.storage_mode ?? '')
+      const spdx = String(row.license_spdx ?? '')
+      const allowedMode =
+        mode === 'metadata_only' ||
+        mode === 'structured_digest_only' ||
+        (mode === 'full_markdown_snapshot' && PERMISSIVE_SNAPSHOT_SET.has(spdx))
+      if (!allowedMode) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4bg P8.03 storage_mode violation: "${sid}" has disallowed storage_mode="${mode}" with license_spdx="${spdx}"`
+        })
+      }
+    }
+
+    // Guard 2: Paper X Finding #91 (P8.03) isolation, falsified_myth completeness & anti-pop-science lock
+    const p4bgPopMythRe =
+      /left[- ]brain\s*\/\s*right[- ]brain|\btriune brain\b|\breptilian brain\b|\b10%\s+of\s+the\s+brain\b|\bphrenology\b/i
+    if (p4bgFindings.length === 0) {
+      errors.push({
+        pass: 'policy',
+        table: 'synthesis_findings',
+        location: loaded.synthesis_findings.filePath,
+        message: 'Pass 4bg P8.03 Paper X finding violation: missing synthesis_findings entry with step_id="P8.03"'
+      })
+    } else if (!p4bgFindings.some((r) => r.finding_kind === 'falsified_myth')) {
+      errors.push({
+        pass: 'policy',
+        table: 'synthesis_findings',
+        location: loaded.synthesis_findings.filePath,
+        message:
+          'Pass 4bg P8.03 Paper X finding violation: requires at least one synthesis_findings row with finding_kind="falsified_myth"'
+      })
+    }
+    for (const row of p4bgFindings) {
+      const fid = String(row.finding_id ?? '?')
+      const loc = `${loaded.synthesis_findings.filePath}#${fid}`
+      const srcIds = Array.isArray(row.source_ids)
+        ? row.source_ids.filter((v): v is string => typeof v === 'string')
+        : []
+      const nonP803 = srcIds.filter((s) => !s.startsWith('src-p803-'))
+      if (nonP803.length > 0) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: loc,
+          message: `Pass 4bg P8.03 source-isolation violation: finding cites non-src-p803-* source(s) ${JSON.stringify(nonP803)}`
+        })
+      }
+      const baseline = typeof row.baseline_or_prior_refuted === 'string' ? row.baseline_or_prior_refuted.trim() : ''
+      if (baseline.length < 20) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: `${loc}.baseline_or_prior_refuted`,
+          message: `Pass 4bg P8.03 baseline_or_prior_refuted violation: requires >= 20 non-null chars (got ${baseline.length})`
+        })
+      }
+      const counterEv =
+        typeof row.counter_evidence_and_limits === 'string' ? row.counter_evidence_and_limits.trim() : ''
+      if (counterEv.length < 120) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: `${loc}.counter_evidence_and_limits`,
+          message: `Pass 4bg P8.03 counter-evidence length violation: requires >= 120 chars (got ${counterEv.length})`
+        })
+      }
+      const falsify = typeof row.falsification_trigger === 'string' ? row.falsification_trigger.trim() : ''
+      if (falsify.length < 80) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: `${loc}.falsification_trigger`,
+          message: `Pass 4bg P8.03 falsification_trigger length violation: requires >= 80 chars (got ${falsify.length})`
+        })
+      }
+      for (const field of [
+        'title',
+        'headline_claim',
+        'quantitative_effect_summary',
+        'baseline_or_prior_refuted',
+        'counter_evidence_and_limits'
+      ] as const) {
+        const val = typeof row[field] === 'string' ? row[field] : ''
+        if (p4bgPopMythRe.test(val)) {
+          errors.push({
+            pass: 'policy',
+            table: 'synthesis_findings',
+            location: `${loc}.${field}`,
+            message: `Pass 4bg anti-pop-science violation: banned pop-neuroscience myth detected in "${field}"`
+          })
+        }
+      }
+    }
+
+    // Guard 3: Monograph dossier existence, size, encoding, hygiene & structural anchors
+    const p4bgDossierRel = 'content/cognition/genomic-bottleneck-and-neuronal-recycling.md'
+    const p4bgDossierAbs = join(rootDir, p4bgDossierRel)
+    if (!existsSync(p4bgDossierAbs)) {
+      errors.push({
+        pass: 'policy',
+        table: 'synthesis_findings',
+        location: p4bgDossierRel,
+        message: `Pass 4bg P8.03 dossier lock violation: missing "${p4bgDossierRel}"`
+      })
+    } else {
+      const text = readFileSync(p4bgDossierAbs, 'utf-8')
+      if (Buffer.byteLength(text, 'utf-8') < 6000) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: p4bgDossierRel,
+          message: `Pass 4bg P8.03 dossier size violation: "${p4bgDossierRel}" is under 6,000 bytes`
+        })
+      }
+      if (p4bdLocalUriRe.test(text)) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: p4bgDossierRel,
+          message: `Pass 4bg P8.03 dossier portability violation: local file:// URI found in "${p4bgDossierRel}"`
+        })
+      }
+      if (text.includes('\uFFFD')) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: p4bgDossierRel,
+          message: `Pass 4bg P8.03 dossier encoding violation: U+FFFD found in "${p4bgDossierRel}"`
+        })
+      }
+      for (let i = 0; i < text.length; i += 1) {
+        const code = text.charCodeAt(i)
+        if ((code >= 0 && code <= 8) || code === 11 || code === 12 || (code >= 14 && code <= 31)) {
+          errors.push({
+            pass: 'policy',
+            table: 'synthesis_findings',
+            location: p4bgDossierRel,
+            message: `Pass 4bg P8.03 dossier encoding violation: disallowed control char 0x${code.toString(16)} in "${p4bgDossierRel}"`
+          })
+          break
+        }
+      }
+      if (p4bdBashDollarRe.test(text)) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: p4bgDossierRel,
+          message: `Pass 4bg P8.03 dossier hygiene violation: bash-$-corrupted magnitude token in "${p4bgDossierRel}"`
+        })
+      }
+      const lowerText = text.toLowerCase()
+      for (const anchor of ['Genomic Bottleneck', 'Neuronal Recycling', 'Counter-Evidence', 'Falsification']) {
+        if (!lowerText.includes(anchor.toLowerCase())) {
+          errors.push({
+            pass: 'policy',
+            table: 'synthesis_findings',
+            location: p4bgDossierRel,
+            message: `Pass 4bg P8.03 dossier anchor violation: missing required section anchor "${anchor}"`
+          })
+        }
+      }
+    }
+
+    // Guard 4: Prerequisite non-regression guard
+    if (parsed.brain_subsystems.length < 12) {
+      errors.push({
+        pass: 'policy',
+        table: 'brain_subsystems',
+        location: loaded.brain_subsystems.filePath,
+        message: `Pass 4bg P8.03 prerequisite non-regression violation: expected >= 12 brain_subsystems rows, got ${parsed.brain_subsystems.length}`
+      })
+    }
+    if (parsed.human_ai_bandwidth.length < 29) {
+      errors.push({
+        pass: 'policy',
+        table: 'human_ai_bandwidth',
+        location: loaded.human_ai_bandwidth.filePath,
+        message: `Pass 4bg P8.03 prerequisite non-regression violation: expected >= 29 human_ai_bandwidth rows, got ${parsed.human_ai_bandwidth.length}`
+      })
+    }
+  }
+
   const totalRows = Object.values(counts).reduce((acc, n) => acc + n, 0)
 
   return {

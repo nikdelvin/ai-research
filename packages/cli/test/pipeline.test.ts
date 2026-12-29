@@ -10901,4 +10901,90 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       rmSync(tmp, { recursive: true, force: true })
     }
   }, 30_000)
+
+  test('Pass 4bg (P8.03): hard-fails on unreferenced src-p803-*, cross-phase bleed, null baseline_or_prior_refuted, pop-neuro myth, short counter-evidence, and dossier file:// URI', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p803-p4bg-'))
+    try {
+      copyRepoToTmp(tmp)
+
+      // (a) Unreferenced src-p803-* source with valid non-repeated lowercase 64-hex SHA
+      const srcPath = join(tmp, 'data', 'observations', 'sources.jsonl')
+      const unrefSrc = {
+        source_id: 'src-p803-orphan-test',
+        source_kind: 'paper',
+        title: 'Unreferenced P8.03 Test Paper',
+        authors_or_org: 'Test Author',
+        published_at: '2024-01-01',
+        captured_at: '2026-12-29T00:00:00Z',
+        canonical_url: 'https://api.openalex.org/works/W7777777777',
+        wayback_url: null,
+        license_spdx: 'CC0-1.0',
+        storage_mode: 'metadata_only',
+        content_sha256: '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef',
+        local_path: null,
+        citation_count: null,
+        citation_velocity_per_yr: null
+      }
+      writeFileSync(srcPath, `${readFileSync(srcPath, 'utf-8').trimEnd()}\n${JSON.stringify(unrefSrc)}\n`, 'utf-8')
+
+      // (b)-(e) Mutate Finding #91 and append a second bad P8.03 finding to trigger all 4 finding checks simultaneously
+      const findPath = join(tmp, 'data', 'synthesis', 'findings.jsonl')
+      const badFinding = {
+        finding_id: 'find-p803-negative-test',
+        recorded_at: '2026-12-29',
+        step_id: 'P8.03',
+        finding_kind: 'falsified_myth',
+        title: 'Negative Test Invoking Triune Brain Myth',
+        rings: ['3C', '1A'],
+        paper_ids: ['paper_8', 'paper_1'],
+        evidence_tier: 'E4_EMPIRICAL_FORENSIC',
+        confidence_level: 'high',
+        headline_claim: 'Negative unit test confirming Pass 4bg catches bleed, null baseline, myth, and short counter.',
+        quantitative_effect_summary: '40 sources tested across 6 fault injections.',
+        baseline_or_prior_refuted: null,
+        counter_evidence_and_limits: 'Too short for 120-char minimum.',
+        falsification_trigger:
+          'Never merged into canonical; confirms Pass 4bg rejects incomplete falsification and source bleed.',
+        linked_mechanism_ids: ['mech-evolutionary-recency-inverse-moravec-prosthetic'],
+        linked_blocker_ids: ['blk/continual-online-learning'],
+        linked_regime_ids: ['regime-b-jagged-tool-ai'],
+        source_ids: ['src-p803-nurk-2022', 'src-p801-zador-2019']
+      }
+      writeFileSync(findPath, `${readFileSync(findPath, 'utf-8').trimEnd()}\n${JSON.stringify(badFinding)}\n`, 'utf-8')
+
+      // (f) Inject local file:// URI into copied P8.03 dossier
+      const dossierPath = join(tmp, 'content', 'cognition', 'genomic-bottleneck-and-neuronal-recycling.md')
+      writeFileSync(dossierPath, `${readFileSync(dossierPath, 'utf-8')}\nSee file:///Users/example/local.md\n`, 'utf-8')
+
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(
+        rep.errors.some((e) =>
+          e.message.includes('Pass 4bg zero-unreferenced src-p803-* linkage violation: "src-p803-orphan-test"')
+        )
+      ).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bg P8.03 source-isolation violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bg P8.03 baseline_or_prior_refuted violation'))).toBe(
+        true
+      )
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bg anti-pop-science violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bg P8.03 counter-evidence length violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bg P8.03 dossier portability violation'))).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  }, 30_000)
+
+  test('Pass 4bg (P8.03): hard-fails when dossier is missing', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p803-p4bg-missing-'))
+    try {
+      copyRepoToTmp(tmp)
+      rmSync(join(tmp, 'content', 'cognition', 'genomic-bottleneck-and-neuronal-recycling.md'), { force: true })
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bg P8.03 dossier lock violation'))).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  }, 30_000)
 })

@@ -761,3 +761,15 @@
   canonical_targets: ["human_ai_bandwidth", "sources"]
   refresh_cadence: annual
   caveats: "Fetches 27 live-verified OpenAlex CC0 human-I/O, psycholinguistics, information-theory, and LLM-serving work JSONs (1951-2025; historical date floor >= 1900-01-01, expectedDoi or DOI-less title-fragment lock for Brown et al. 1992 W2149741699) plus 3 raw GitHub permissive artifacts (mlcommons/inference_results_v6.0 summary_results.json [Apache-2.0], mlcommons/inference loadgen/mlperf.conf [Apache-2.0], deepseek-ai/open-infra-index Day 6 overview [MIT]) dynamically parsed from cached bytes. Zero URL collisions; metadata_only records backing 29 human_ai_bandwidth rows."
+
+- id: cognition-genomic-recycling-sources
+  name: "Ring 3C Genomic Bottleneck, Neuronal Recycling & Cortical Plasticity Corpus (OpenAlex CC0)"
+  tier: A4
+  ring: "3C"
+  auth_mode: none
+  format: "OpenAlex CC0 Work JSON"
+  license_spdx: "CC0-1.0"
+  endpoint_or_url: "https://api.openalex.org/works"
+  canonical_targets: ["sources"]
+  refresh_cadence: annual
+  caveats: "Fetches 40 live-verified OpenAlex CC0 genomics, connectomics, archaeology, gene-culture coevolution, plasticity, and developmental-ML work JSON records (1963-2024; historical date floor >= 1900-01-01, strict expectedDoi verification avoiding two upstream DOI traps, 0 URL collisions preserving dup_urls=4) avoiding paywalled publisher WAF-403 HTML pages. Strictly metadata_only records backing P8.03 monograph and Paper X Finding #91."

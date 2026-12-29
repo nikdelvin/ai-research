@@ -99,7 +99,9 @@ export const DEFAULT_PROVIDER_LIMITS: Readonly<Record<string, ProviderRateLimit>
   'cognition-subsystems-sources': { minIntervalMs: 120, maxConcurrent: 4 },
   'cognition-subsystems': { minIntervalMs: 120, maxConcurrent: 4 },
   'cognition-bandwidth-sources': { minIntervalMs: 120, maxConcurrent: 4 },
-  'cognition-bandwidth': { minIntervalMs: 120, maxConcurrent: 4 }
+  'cognition-bandwidth': { minIntervalMs: 120, maxConcurrent: 4 },
+  'cognition-genomic-recycling-sources': { minIntervalMs: 120, maxConcurrent: 4 },
+  'cognition-genomic-recycling': { minIntervalMs: 120, maxConcurrent: 4 }
 }
 
 const createAbortError = (signal: AbortSignal): Error => {
