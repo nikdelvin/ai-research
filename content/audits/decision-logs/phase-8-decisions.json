@@ -252,5 +252,127 @@
       "ROADMAP.md"
     ],
     "user_override_applied": false
+  },
+  {
+    "step_id": "P8.03",
+    "phase": 8,
+    "recorded_at": "2026-12-29T17:14:00Z",
+    "question_id": "P8.03-Q1",
+    "topic": "Scope Boundary — Locked 59-Table Manifest, Zero Mutation of P8.01/P8.02 Tables & Untouched db-builder.ts (68 SQL / 69 JSON Views)",
+    "question": "ROADMAP.md lists P8.03 target files strictly as data/observations/sources.jsonl and content/cognition/genomic-bottleneck-and-neuronal-recycling.md, with no new table or SQL view requested. Should P8.03 leave DATASET_MANIFEST, brain-subsystems.yaml, human-ai-bandwidth.jsonl, mechanisms.yaml, and db-builder.ts completely untouched?",
+    "options": [
+      "(Recommended) Keep DATASET_MANIFEST.length === 59, data/cognition/brain-subsystems.yaml (12), data/cognition/human-ai-bandwidth.jsonl (29; cognitive_prosthetic_rct + effect_pct reserved for P8.04), data/synthesis/mechanisms.yaml (8; mech-evolutionary-recency-inverse-moravec-prosthetic reserved for P8.05), data/registries/blockers.yaml (13), and packages/cli/src/db-builder.ts (68 SQL / 69 JSON views; pipeline.test.ts:143 = 69) byte-untouched. Anchor P8.03 strictly on live read-only queries against Views #67 v_brain_subsystems, #68 v_human_ai_bandwidth, models/compute (analyze:ring1a biologicalBaseline), 40 fresh src-p803-* OpenAlex CC0 primaries, curated monograph content/cognition/genomic-bottleneck-and-neuronal-recycling.md, Validator Pass 4bg, and Paper X Finding #91.",
+      "Add a 60th manifest table (data/cognition/genomic-plasticity-evidence.jsonl) and SQLite View #69 in P8.03.",
+      "Retroactively append src-p803-* citations into brain-subsystems.yaml and mechanisms.yaml, risking cognition-subsystems replay drift and pre-empting P8.05."
+    ],
+    "recommended_option": "(Recommended) Keep DATASET_MANIFEST.length === 59, data/cognition/brain-subsystems.yaml (12), data/cognition/human-ai-bandwidth.jsonl (29; cognitive_prosthetic_rct + effect_pct reserved for P8.04), data/synthesis/mechanisms.yaml (8; mech-evolutionary-recency-inverse-moravec-prosthetic reserved for P8.05), data/registries/blockers.yaml (13), and packages/cli/src/db-builder.ts (68 SQL / 69 JSON views; pipeline.test.ts:143 = 69) byte-untouched. Anchor P8.03 strictly on live read-only queries against Views #67 v_brain_subsystems, #68 v_human_ai_bandwidth, models/compute (analyze:ring1a biologicalBaseline), 40 fresh src-p803-* OpenAlex CC0 primaries, curated monograph content/cognition/genomic-bottleneck-and-neuronal-recycling.md, Validator Pass 4bg, and Paper X Finding #91.",
+    "chosen_option": "(Recommended) Keep DATASET_MANIFEST.length === 59, data/cognition/brain-subsystems.yaml (12), data/cognition/human-ai-bandwidth.jsonl (29; cognitive_prosthetic_rct + effect_pct reserved for P8.04), data/synthesis/mechanisms.yaml (8; mech-evolutionary-recency-inverse-moravec-prosthetic reserved for P8.05), data/registries/blockers.yaml (13), and packages/cli/src/db-builder.ts (68 SQL / 69 JSON views; pipeline.test.ts:143 = 69) byte-untouched. Anchor P8.03 strictly on live read-only queries against Views #67 v_brain_subsystems, #68 v_human_ai_bandwidth, models/compute (analyze:ring1a biologicalBaseline), 40 fresh src-p803-* OpenAlex CC0 primaries, curated monograph content/cognition/genomic-bottleneck-and-neuronal-recycling.md, Validator Pass 4bg, and Paper X Finding #91.",
+    "rationale": "Respects the locked 59-table manifest and crisp Ring 3C step boundaries (P8.04 owns cognitive_prosthetic_rct + effect_pct; P8.05 owns populating mech-evolutionary-recency-inverse-moravec-prosthetic and cognition-analysis.ts) while guaranteeing exact 0-diff offline replays on Adapters #57 and #58.",
+    "reversibility": "easy",
+    "affected_files": [
+      "data/observations/sources.jsonl",
+      "content/cognition/genomic-bottleneck-and-neuronal-recycling.md",
+      "data/synthesis/findings.jsonl",
+      "packages/cli/src/validator.ts"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P8.03",
+    "phase": 8,
+    "recorded_at": "2026-12-29T17:14:00Z",
+    "question_id": "P8.03-Q2",
+    "topic": "Deterministic Zero-Auth Adapter #59 (cognition-genomic-recycling.ts) & 40 Live-Verified DOI-Locked OpenAlex CC0 Primaries",
+    "question": "Should P8.03 ingest its 40 peer-reviewed neuroscience, connectomics, archaeology, genetics, plasticity, and developmental-ML primaries via a registered zero-auth pipeline adapter (ADAPTER_REGISTRY #59) or via a throwaway fetch script?",
+    "options": [
+      "(Recommended) Register zero-auth Adapter #59 (packages/pipeline/src/adapters/cognition-genomic-recycling.ts, id 'cognition-genomic-recycling', providerId 'cognition-genomic-recycling-sources', ring '3C', paperId 'paper_8', requiredEnvVars []) in packages/pipeline/src/index.ts, packages/pipeline/src/rate-limiter.ts, and data/registries/providers.yaml (63 -> 64, preserving YAML comments). Fetch & SHA-256-cache 40 live-verified non-colliding src-p803-* metadata_only OpenAlex CC0 works (1963-2024, 37,450 cumulative cites, mean 936.3, 100% expectedDoi assertion, >= 1900-01-01 historical date floor, dup_urls = 4 exact, local_path null deferred to Phase 8 Convergence Wave 2), emit 1 PrismaScreeningLog (paper_8, 161 -> 162), and lock 0-diff offline replay in cognition-genomic-recycling.test.ts.",
+      "Fetch papers via a one-off script under .cache/phase-runner/ outside ADAPTER_REGISTRY, forfeiting V02-offline-adapter-replay coverage and preserveCanonicalSourceEnrichments() protection.",
+      "Scrape paywalled publisher HTML pages (science.org, nature.com, cell.com), incurring avoidable WAF 403s and null SHAs."
+    ],
+    "recommended_option": "(Recommended) Register zero-auth Adapter #59 (packages/pipeline/src/adapters/cognition-genomic-recycling.ts, id 'cognition-genomic-recycling', providerId 'cognition-genomic-recycling-sources', ring '3C', paperId 'paper_8', requiredEnvVars []) in packages/pipeline/src/index.ts, packages/pipeline/src/rate-limiter.ts, and data/registries/providers.yaml (63 -> 64, preserving YAML comments). Fetch & SHA-256-cache 40 live-verified non-colliding src-p803-* metadata_only OpenAlex CC0 works (1963-2024, 37,450 cumulative cites, mean 936.3, 100% expectedDoi assertion, >= 1900-01-01 historical date floor, dup_urls = 4 exact, local_path null deferred to Phase 8 Convergence Wave 2), emit 1 PrismaScreeningLog (paper_8, 161 -> 162), and lock 0-diff offline replay in cognition-genomic-recycling.test.ts.",
+    "chosen_option": "(Recommended) Register zero-auth Adapter #59 (packages/pipeline/src/adapters/cognition-genomic-recycling.ts, id 'cognition-genomic-recycling', providerId 'cognition-genomic-recycling-sources', ring '3C', paperId 'paper_8', requiredEnvVars []) in packages/pipeline/src/index.ts, packages/pipeline/src/rate-limiter.ts, and data/registries/providers.yaml (63 -> 64, preserving YAML comments). Fetch & SHA-256-cache 40 live-verified non-colliding src-p803-* metadata_only OpenAlex CC0 works (1963-2024, 37,450 cumulative cites, mean 936.3, 100% expectedDoi assertion, >= 1900-01-01 historical date floor, dup_urls = 4 exact, local_path null deferred to Phase 8 Convergence Wave 2), emit 1 PrismaScreeningLog (paper_8, 161 -> 162), and lock 0-diff offline replay in cognition-genomic-recycling.test.ts.",
+    "rationale": "Mirrors cognition-subsystems.ts (#57) and cognition-bandwidth.ts (#58), ensuring deterministic 0-diff offline replay across future V02 red-team sweeps, strict expectedDoi identity verification eliminating wrong-paper DOI traps, and clean CC0 licensing with 40/40 SHA-256 hashes.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/pipeline/src/adapters/cognition-genomic-recycling.ts",
+      "packages/pipeline/src/index.ts",
+      "packages/pipeline/src/rate-limiter.ts",
+      "packages/pipeline/test/cognition-genomic-recycling.test.ts",
+      "data/registries/providers.yaml",
+      "data/observations/sources.jsonl",
+      "data/audits/prisma-logs.jsonl"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P8.03",
+    "phase": 8,
+    "recorded_at": "2026-12-29T17:14:00Z",
+    "question_id": "P8.03-Q3",
+    "topic": "Information-Theoretic Audit of Zador's Genomic Bottleneck (10^5x-10^7x Compression), Three-Timescale Taxonomy & Multimodal Exposure Accounting",
+    "question": "How should P8.03 rigorously test the claim that human evolution pre-trained a neural network and passed the weights through DNA without endorsing a false weight-table analogy or omitting quantitative comparisons to live frontier model checkpoints?",
+    "options": [
+      "(Recommended) Separate and quantify three layers with low/mid/high uncertainty bounds: (1) Genomic Bottleneck bit-budget accounting (Nurk 2022 raw 763.8 MB / 728.4 MiB, Rands 2014 62.6 MB, Christmas 2023 Zoonomia 25.2-81.7 MB, exons 11.5 MB vs. Pakkenberg 2003 1.5e14 / Tang 2001 1.64e14 synapses x Bartol 2015 4.7 bits = 88.1-96.3 TB weights, 656.3 TB w/ sparse graph addressing -> 1.15e5x-8.59e5x raw / 1.08e6x-2.60e7x Zoonomia) contrasted with live SQLite frontier checkpoints (Llama-3.1-405B 405-810 GB, DeepSeek-V3/R1 671 GB FP8) and analyze:ring1a (50T tokens = 500,000x vs. 100M, 232.67 MW = 11,633,500x 20 W brain), establishing DNA as a low-Kolmogorov-complexity generative wiring program & regularizer; (2) Three-Timescale Regime Decomposition over v_brain_subsystems (Ancient 8/12, Gene-Culture 2/12, Cultural Recycling 2/12); and (3) Multimodal Exposure Denominator Correction via Gilkerson 2017 LENA + ~1e15 raw sensory bits over 5 years (Frank 2023).",
+      "Adopt the DNA = evolutionary weight checkpoint metaphor uncritically and compare raw 763.8 MB DNA against 50T text tokens without Zoonomia constraint bounds or multimodal sensory exposure.",
+      "Report only qualitative prose without closed-form compression ratios or live SQLite model-checkpoint couplings."
+    ],
+    "recommended_option": "(Recommended) Separate and quantify three layers with low/mid/high uncertainty bounds: (1) Genomic Bottleneck bit-budget accounting (Nurk 2022 raw 763.8 MB / 728.4 MiB, Rands 2014 62.6 MB, Christmas 2023 Zoonomia 25.2-81.7 MB, exons 11.5 MB vs. Pakkenberg 2003 1.5e14 / Tang 2001 1.64e14 synapses x Bartol 2015 4.7 bits = 88.1-96.3 TB weights, 656.3 TB w/ sparse graph addressing -> 1.15e5x-8.59e5x raw / 1.08e6x-2.60e7x Zoonomia) contrasted with live SQLite frontier checkpoints (Llama-3.1-405B 405-810 GB, DeepSeek-V3/R1 671 GB FP8) and analyze:ring1a (50T tokens = 500,000x vs. 100M, 232.67 MW = 11,633,500x 20 W brain), establishing DNA as a low-Kolmogorov-complexity generative wiring program & regularizer; (2) Three-Timescale Regime Decomposition over v_brain_subsystems (Ancient 8/12, Gene-Culture 2/12, Cultural Recycling 2/12); and (3) Multimodal Exposure Denominator Correction via Gilkerson 2017 LENA + ~1e15 raw sensory bits over 5 years (Frank 2023).",
+    "chosen_option": "(Recommended) Separate and quantify three layers with low/mid/high uncertainty bounds: (1) Genomic Bottleneck bit-budget accounting (Nurk 2022 raw 763.8 MB / 728.4 MiB, Rands 2014 62.6 MB, Christmas 2023 Zoonomia 25.2-81.7 MB, exons 11.5 MB vs. Pakkenberg 2003 1.5e14 / Tang 2001 1.64e14 synapses x Bartol 2015 4.7 bits = 88.1-96.3 TB weights, 656.3 TB w/ sparse graph addressing -> 1.15e5x-8.59e5x raw / 1.08e6x-2.60e7x Zoonomia) contrasted with live SQLite frontier checkpoints (Llama-3.1-405B 405-810 GB, DeepSeek-V3/R1 671 GB FP8) and analyze:ring1a (50T tokens = 500,000x vs. 100M, 232.67 MW = 11,633,500x 20 W brain), establishing DNA as a low-Kolmogorov-complexity generative wiring program & regularizer; (2) Three-Timescale Regime Decomposition over v_brain_subsystems (Ancient 8/12, Gene-Culture 2/12, Cultural Recycling 2/12); and (3) Multimodal Exposure Denominator Correction via Gilkerson 2017 LENA + ~1e15 raw sensory bits over 5 years (Frank 2023).",
+    "rationale": "Exact T2T/Zoonomia/connectomic bit-budget accounting exposes the 5-7 order-of-magnitude compression bottleneck directly, prevents conflating decimal MB with MiB or text tokens with embodied multimodal streams, and cleanly links Ring 1A biologicalBaseline to Ring 3C v_brain_subsystems.",
+    "reversibility": "easy",
+    "affected_files": [
+      "content/cognition/genomic-bottleneck-and-neuronal-recycling.md",
+      "data/synthesis/findings.jsonl"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P8.03",
+    "phase": 8,
+    "recorded_at": "2026-12-29T17:14:00Z",
+    "question_id": "P8.03-Q4",
+    "topic": "Five-Pillar Steelmanned Counter-Evidence (Activity-Dependent Wiring, Pluripotent Plasticity, BabyLM/SAYCam, Holocene Sweeps + FOXP2 Refutation & Falsification)",
+    "question": "What counter-evidence and falsification criteria are required to prevent P8.03 from overstating genomic determinism or repeating outdated genetics narratives?",
+    "options": [
+      "(Recommended) Include five steelmanned pillars in the monograph: (1) developmental wiring & spontaneous prenatal retinal waves (Sperry 1963, Hubel & Wiesel 1970, Meister 1991, Ackman 2012, Arcaro 2017); (2) pluripotent cross-modal cortical plasticity vs. pre-reading white-matter VWFA connectivity (von Melchner 2000, Sadato 1996, Bedny 2011/2017, Merabet 2008 vs. Saygin 2016); (3) Core Knowledge (Spelke & Kinzler 2007, Lake 2017) vs. statistical learning & BabyLM/SAYCam developmental ML (Saffran 1996, Frank 2023, Orhan 2020, Warstadt 2023, Hu 2024, Vong 2024 61h headcam); (4) Holocene single-locus sweeps (Laland 2010, Richerson 2010, Boyd 2011, Tishkoff 2007 LCT) paired with explicit refutation of the outdated recent FOXP2 sweep myth (Atkinson et al. 2018 Cell); and (5) bidirectional falsification criteria handing to P8.05 and P9.02.",
+      "Present Zador (2019) and Dehaene (2007) uncritically without Bedny (2017), Vong (2024), BabyLM, or Atkinson (2018).",
+      "Repeat the outdated 2002 FOXP2 recent-human-sweep claim without checking Atkinson et al. (2018)."
+    ],
+    "recommended_option": "(Recommended) Include five steelmanned pillars in the monograph: (1) developmental wiring & spontaneous prenatal retinal waves (Sperry 1963, Hubel & Wiesel 1970, Meister 1991, Ackman 2012, Arcaro 2017); (2) pluripotent cross-modal cortical plasticity vs. pre-reading white-matter VWFA connectivity (von Melchner 2000, Sadato 1996, Bedny 2011/2017, Merabet 2008 vs. Saygin 2016); (3) Core Knowledge (Spelke & Kinzler 2007, Lake 2017) vs. statistical learning & BabyLM/SAYCam developmental ML (Saffran 1996, Frank 2023, Orhan 2020, Warstadt 2023, Hu 2024, Vong 2024 61h headcam); (4) Holocene single-locus sweeps (Laland 2010, Richerson 2010, Boyd 2011, Tishkoff 2007 LCT) paired with explicit refutation of the outdated recent FOXP2 sweep myth (Atkinson et al. 2018 Cell); and (5) bidirectional falsification criteria handing to P8.05 and P9.02.",
+    "chosen_option": "(Recommended) Include five steelmanned pillars in the monograph: (1) developmental wiring & spontaneous prenatal retinal waves (Sperry 1963, Hubel & Wiesel 1970, Meister 1991, Ackman 2012, Arcaro 2017); (2) pluripotent cross-modal cortical plasticity vs. pre-reading white-matter VWFA connectivity (von Melchner 2000, Sadato 1996, Bedny 2011/2017, Merabet 2008 vs. Saygin 2016); (3) Core Knowledge (Spelke & Kinzler 2007, Lake 2017) vs. statistical learning & BabyLM/SAYCam developmental ML (Saffran 1996, Frank 2023, Orhan 2020, Warstadt 2023, Hu 2024, Vong 2024 61h headcam); (4) Holocene single-locus sweeps (Laland 2010, Richerson 2010, Boyd 2011, Tishkoff 2007 LCT) paired with explicit refutation of the outdated recent FOXP2 sweep myth (Atkinson et al. 2018 Cell); and (5) bidirectional falsification criteria handing to P8.05 and P9.02.",
+    "rationale": "Steelmanning prenatal retinal waves, surgical cross-modal rewiring, BabyLM/SAYCam developmental ML, and genuine Holocene lactase sweeps while correcting the FOXP2 recent-sweep myth eliminates confirmation bias and gives P8.05 empirically falsifiable bounds.",
+    "reversibility": "easy",
+    "affected_files": [
+      "content/cognition/genomic-bottleneck-and-neuronal-recycling.md",
+      "data/synthesis/findings.jsonl"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P8.03",
+    "phase": 8,
+    "recorded_at": "2026-12-29T17:14:00Z",
+    "question_id": "P8.03-Q5",
+    "topic": "Zero-Diff Cross-Phase Isolation, Paper X Finding #91 (First falsified_myth Linking 40/40 src-p803-*), Pass 4bg & P8.05/P9.02 Handoffs",
+    "question": "How should P8.03 log Finding #91 (activating falsified_myth for the first time among 91 findings), link all 40/40 src-p803-* sources to avoid unlinked Wave 2 digests, enforce mechanical validation, and avoid cross-phase replay drift?",
+    "options": [
+      "(Recommended) Append Paper X Finding #91 (find-genomic-bottleneck-neuronal-recycling-and-plasticity-bounds-2026, step_id 'P8.03', finding_kind 'falsified_myth', 90 -> 91) isolated strictly to all 40/40 src-p803-* IDs (zero Phase 2-7, src-p801-*, or src-p802-* bleed), append Validator Pass 4bg (5 guards + 6 negative unit tests in pipeline.test.ts), include explicit P8.05 and P9.02 handoffs, and update ATTRIBUTION.md, AGENTS.md §6, and ROADMAP.md (P8.03 [x]).",
+      "Cite only a partial subset (~10) of src-p803-* inside Finding #91, leaving 30 unlinked src-p803-* rows that fail V10-zero-unlinked-digests in Wave 2.",
+      "Cite src-p801-*/src-p802-* or Phase 2-7 IDs inside Finding #91, risking cross-phase card-adapter replay drift on ring1b-cards."
+    ],
+    "recommended_option": "(Recommended) Append Paper X Finding #91 (find-genomic-bottleneck-neuronal-recycling-and-plasticity-bounds-2026, step_id 'P8.03', finding_kind 'falsified_myth', 90 -> 91) isolated strictly to all 40/40 src-p803-* IDs (zero Phase 2-7, src-p801-*, or src-p802-* bleed), append Validator Pass 4bg (5 guards + 6 negative unit tests in pipeline.test.ts), include explicit P8.05 and P9.02 handoffs, and update ATTRIBUTION.md, AGENTS.md §6, and ROADMAP.md (P8.03 [x]).",
+    "chosen_option": "(Recommended) Append Paper X Finding #91 (find-genomic-bottleneck-neuronal-recycling-and-plasticity-bounds-2026, step_id 'P8.03', finding_kind 'falsified_myth', 90 -> 91) isolated strictly to all 40/40 src-p803-* IDs (zero Phase 2-7, src-p801-*, or src-p802-* bleed), append Validator Pass 4bg (5 guards + 6 negative unit tests in pipeline.test.ts), include explicit P8.05 and P9.02 handoffs, and update ATTRIBUTION.md, AGENTS.md §6, and ROADMAP.md (P8.03 [x]).",
+    "rationale": "Activates the unused falsified_myth taxonomy class accurately for refuting the DNA-as-weight-table and recent-FOXP2-sweep myths, preserves 0-diff offline replay across all 58 existing adapters, and guarantees 100% Wave 2 source linkage with zero unlinked digests.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/cli/src/validator.ts",
+      "packages/cli/test/pipeline.test.ts",
+      "data/synthesis/findings.jsonl",
+      "content/cognition/genomic-bottleneck-and-neuronal-recycling.md",
+      "ATTRIBUTION.md",
+      "AGENTS.md",
+      "ROADMAP.md"
+    ],
+    "user_override_applied": false
   }
 ]
