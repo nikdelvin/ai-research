@@ -797,3 +797,15 @@
   canonical_targets: ["sources"]
   refresh_cadence: annual
   caveats: "Fetches 32 live-verified OpenAlex CC0 foundational works (1948-2022; historical date floor >= 1900-01-01, 31 strict expectedDoi locks + 1 DOI-less title lock for Moravec 1998 W2166815360, avoiding 3 upstream DOI/ID traps and 4 duplicate Ring 3C IDs, 0 URL collisions preserving dup_urls=4) covering Moravec's Paradox, embodiment, symbol grounding, neural energetics, sensorimotor control, free energy, and deep-learning counter-theses. Strictly metadata_only records backing P8.05 monograph and Paper X Finding #93."
+
+- id: cognition-forecasts-sources
+  name: "Ring 3C Cognitive Bandwidth, BCI & Offloading Forecasts Corpus (OpenAlex CC0, ClinicalTrials.gov v2, Metaculus SSR)"
+  tier: A4
+  ring: "3C"
+  auth_mode: none
+  format: "OpenAlex CC0 Work JSON, ClinicalTrials.gov v2 JSON, Metaculus Next.js RSC SSR HTML"
+  license_spdx: "CC0-1.0"
+  endpoint_or_url: "https://api.openalex.org/works"
+  canonical_targets: ["sources"]
+  refresh_cadence: annual
+  caveats: "Emits sources only so parent-SHA append-only rows in forecasts.jsonl remain 0-diff offline replayable. Fetches 21 DOI-locked OpenAlex CC0 BCI/neuroprosthesis works (2006-2025; historical date floor >= 1900-01-01), 4 ClinicalTrials.gov v2 U.S. Public Domain JSON studies (NCT06429735, NCT05035823, NCT06094205, NCT07357428), and 6 live-paced Metaculus SSR HTML pages (#4966, #2955, #9551, #23937, #372, #4319; minIntervalMs=2200, maxConcurrent=1, >=100KB recency_weighted check, honest null SHA on WAF/403). Excludes HTTP-403 Metaculus #40281 and HTTP-404 NCT06041016."

@@ -16,6 +16,7 @@ import {
   PHASE7_SOCIOLOGY_METRICS,
   RING2B_FORECAST_DOMAINS,
   RING2B_SPOF_NODE_IDS,
+  RING3C_FORECAST_DOMAINS,
   renderPhase4DigestMarkdown
 } from '../src/adapters/phase4-cards.ts'
 import { computePhase3SourceIds, isChallengeHtml } from '../src/adapters/ring1b-cards.ts'
@@ -96,12 +97,14 @@ describe('phase4-cards adapter helpers & staging preservation', () => {
     expect(PHASE7_SOCIOLOGY_METRICS.has('tertiary_stem_grad_ratio')).toBe(true)
     expect(RING2B_SPOF_NODE_IDS.size).toBe(3)
     expect(RING2B_FORECAST_DOMAINS.size).toBe(3)
+    expect(RING3C_FORECAST_DOMAINS.size).toBe(1)
     expect(PHASE4_FRONTIER_CLAIM_ORGS.size).toBe(5)
     expect(targets.size).toBeGreaterThanOrEqual(640)
     for (const sid of p4) {
       expect(sid.startsWith('src-p503-')).toBe(false)
       expect(sid.startsWith('src-p509-')).toBe(false)
       expect(sid.startsWith('src-p7')).toBe(false)
+      expect(sid.startsWith('src-p806-')).toBe(false)
     }
     for (const tid of targets) {
       expect(p3.has(tid)).toBe(false)

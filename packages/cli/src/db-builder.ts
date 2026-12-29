@@ -4824,6 +4824,16 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
       FROM v_brain_subsystems b
       ORDER BY b.evolutionary_bucket_order ASC, b.evolutionary_onset_years_ago_mid DESC, b.id ASC
     `
+  },
+  {
+    name: 'v_cognition_forecast_scorecard',
+    sql: `
+      CREATE VIEW v_cognition_forecast_scorecard AS
+      SELECT *
+      FROM v_forecast_scorecard
+      WHERE forecast_domain = 'cognitive_bandwidth_and_bci'
+      ORDER BY horizon_bucket ASC, resolution_date ASC, forecaster_type ASC, forecast_id ASC
+    `
   }
 ]
 

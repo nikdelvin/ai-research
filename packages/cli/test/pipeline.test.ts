@@ -140,7 +140,14 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(existsSync(dbResult.dbPath)).toBe(true)
       expect(existsSync(dbResult.croissantPath)).toBe(true)
       expect(dbResult.ftsIndexedRows).toBeGreaterThanOrEqual(200)
-      expect(dbResult.viewsWritten.length).toBe(70)
+      expect(dbResult.viewsWritten.length).toBe(71)
+      expect(existsSync(join(tmpDist, 'views', 'v_cognition_forecast_scorecard.json'))).toBe(true)
+      const cogFc = JSON.parse(
+        readFileSync(join(tmpDist, 'views', 'v_cognition_forecast_scorecard.json'), 'utf-8')
+      ) as {
+        forecast_id: string
+      }[]
+      expect(cogFc.length).toBeGreaterThanOrEqual(26)
       expect(existsSync(join(tmpDist, 'views', 'v_brain_subsystems.json'))).toBe(true)
       expect(existsSync(join(tmpDist, 'views', 'v_human_ai_bandwidth.json'))).toBe(true)
       expect(existsSync(join(tmpDist, 'views', 'v_cognition_inverse_moravec_panel.json'))).toBe(true)
@@ -11244,6 +11251,154 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       const rep = validateDataset(tmp)
       expect(rep.ok).toBe(false)
       expect(rep.errors.some((e) => e.message.includes('Pass 4bi P8.05 monograph lock violation'))).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  }, 30_000)
+
+  test('Pass 4bj (P8.06): hard-fails on portfolio shortfall, missing bucket, duplicate cluster, retro imbalance, degenerate band, pop-myth, dup/synthetic/unlinked src-p806-*, Finding #94 bleed, and monograph anchor/URI faults', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p806-p4bj-'))
+    try {
+      copyRepoToTmp(tmp)
+
+      // Mutate Ring 3C forecasts: drop 2027_2028 prereg row + duplicate cluster + flip retro 0->1 + degenerate band + pop myth
+      const fcPath = join(tmp, 'data', 'audits', 'forecasts.jsonl')
+      const fcRows = readFileSync(fcPath, 'utf-8')
+        .split('\n')
+        .filter((l) => l.trim().length > 0)
+        .map((l) => JSON.parse(l) as Record<string, unknown>)
+      const mutatedFc = fcRows
+        .filter((r) => r.forecast_id !== 'fcst-pre-metr-mature-repo-rct-20pct-2028')
+        .map((r) => {
+          if (r.forecast_id === 'fcst-pre-bci-fda-clinical-pma-2030') {
+            return { ...r, question_cluster_id: 'cluster-bci-invasive-speech-2030' }
+          }
+          if (r.forecast_id === 'fcst-pre-llm-ruler-1m-95pct-2029') {
+            return { ...r, probability_low_0_to_1: r.probability_0_to_1 }
+          }
+          if (r.forecast_id === 'fcst-pre-noninvasive-reading-500wpm-rct-2035') {
+            return { ...r, counter_evidence_summary: 'Debunked left-brain/right-brain split claim in test fixture.' }
+          }
+          if (r.forecast_id === 'fcst-retro-neuralink-first-human-2020') {
+            return { ...r, outcome_resolved: 1, brier_score: 0.04, log_loss: 0.223144 }
+          }
+          return r
+        })
+      // Remove 2 more Ring 3C prereg rows to trigger < 15 portfolio shortfall
+      let dropped = 0
+      const shrunkFc = mutatedFc.filter((r) => {
+        if (
+          dropped < 2 &&
+          r.forecast_domain === 'cognitive_bandwidth_and_bci' &&
+          r.forecaster_type === 'ai_research_preregistered' &&
+          r.question_cluster_id !== 'cluster-bci-invasive-speech-2030'
+        ) {
+          dropped += 1
+          return false
+        }
+        return true
+      })
+      writeFileSync(fcPath, `${shrunkFc.map((r) => JSON.stringify(r)).join('\n')}\n`, 'utf-8')
+
+      // Add duplicate URL, synthetic SHA, and unlinked src-p806-* source
+      const srcPath = join(tmp, 'data', 'observations', 'sources.jsonl')
+      const dupUrl = 'https://api.openalex.org/works/W2087704839'
+      const synthSrc = {
+        source_id: 'src-p806-synth-test',
+        source_kind: 'paper',
+        title: 'Synthetic P806 SHA Test',
+        authors_or_org: 'Test Author',
+        published_at: '2024-01-01',
+        captured_at: '2026-12-29T00:00:00Z',
+        canonical_url: dupUrl,
+        wayback_url: null,
+        license_spdx: 'CC0-1.0',
+        storage_mode: 'metadata_only',
+        content_sha256: createHash('sha256')
+          .update(
+            JSON.stringify({
+              canonical_url: dupUrl,
+              source_kind: 'paper',
+              title: 'Synthetic P806 SHA Test',
+              authors_or_org: 'Test Author',
+              published_at: '2024-01-01'
+            })
+          )
+          .digest('hex'),
+        local_path: null,
+        citation_count: null,
+        citation_velocity_per_yr: null
+      }
+      writeFileSync(srcPath, `${readFileSync(srcPath, 'utf-8').trimEnd()}\n${JSON.stringify(synthSrc)}\n`, 'utf-8')
+
+      // Inject non-src-p806-* bleed into P8.06 finding
+      const findPath = join(tmp, 'data', 'synthesis', 'findings.jsonl')
+      const findRows = readFileSync(findPath, 'utf-8')
+        .split('\n')
+        .filter((l) => l.trim().length > 0)
+        .map((l) => JSON.parse(l) as Record<string, unknown>)
+      const mutatedFindings = findRows.map((r) => {
+        if (r.step_id === 'P8.06' && Array.isArray(r.source_ids)) {
+          return { ...r, source_ids: [...r.source_ids, 'src-p805-moravec-1980'] }
+        }
+        return r
+      })
+      writeFileSync(findPath, `${mutatedFindings.map((r) => JSON.stringify(r)).join('\n')}\n`, 'utf-8')
+
+      // Strip required anchor "Metaculus" and append file:// URI
+      const monoPath = join(tmp, 'content', 'cognition', 'preregistered-cognition-forecasts.md')
+      const stripped = `${readFileSync(monoPath, 'utf-8').replace(/metaculus/gi, 'omitted-platform')}\nSee file:///Users/example/local.md\n`
+      writeFileSync(monoPath, stripped, 'utf-8')
+
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bj P8.06 portfolio violation'))).toBe(true)
+      expect(
+        rep.errors.some((e) =>
+          e.message.includes('Pass 4bj P8.06 horizon coverage violation: forward bucket "2027_2028"')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some((e) =>
+          e.message.includes(
+            'Pass 4bj P8.06 cluster violation: duplicate question_cluster_id "cluster-bci-invasive-speech-2030"'
+          )
+        )
+      ).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bj P8.06 calibration balance violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bj P8.06 probability band violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bj anti-pop-science violation'))).toBe(true)
+      expect(
+        rep.errors.some((e) => e.message.includes('Pass 4bj P8.06 provenance violation: duplicate canonical_url'))
+      ).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bj P8.06 zero-synthetic-JSON-SHA guard violation'))).toBe(
+        true
+      )
+      expect(
+        rep.errors.some((e) =>
+          e.message.includes('Pass 4bj zero-unreferenced src-p806-* linkage violation: "src-p806-synth-test"')
+        )
+      ).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bj P8.06 source-isolation violation'))).toBe(true)
+      expect(
+        rep.errors.some((e) =>
+          e.message.includes('Pass 4bj P8.06 monograph anchor violation: missing required section anchor "Metaculus"')
+        )
+      ).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bj P8.06 monograph portability violation'))).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  }, 30_000)
+
+  test('Pass 4bj (P8.06): hard-fails when monograph is missing', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p806-p4bj-missing-'))
+    try {
+      copyRepoToTmp(tmp)
+      rmSync(join(tmp, 'content', 'cognition', 'preregistered-cognition-forecasts.md'), { force: true })
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bj P8.06 monograph lock violation'))).toBe(true)
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }

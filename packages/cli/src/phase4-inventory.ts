@@ -848,10 +848,10 @@ export const buildPhase4CoverageInventory = (
       })
     }
 
-    // Domain J: forecasts (56 Phase 4 rows; exclude Ring 2B P5.09 forecast domains)
+    // Domain J: forecasts (56 Phase 4 rows; exclude Ring 2B P5.09 & Ring 3C P8.06 forecast domains)
     const fcRows = db
       .query(
-        "SELECT * FROM forecasts WHERE forecast_domain IS NULL OR forecast_domain NOT IN ('robotics_scaling_and_spof', 'embodied_autonomy_and_workspace', 'regional_unemployment_and_fiscal') ORDER BY forecaster_type, forecast_id"
+        "SELECT * FROM forecasts WHERE forecast_domain IS NULL OR forecast_domain NOT IN ('robotics_scaling_and_spof', 'embodied_autonomy_and_workspace', 'regional_unemployment_and_fiscal', 'cognitive_bandwidth_and_bci') ORDER BY forecaster_type, forecast_id"
       )
       .all() as {
       readonly forecast_id: string

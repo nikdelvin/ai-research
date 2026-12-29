@@ -3124,3 +3124,21 @@
   founded_year: 1479
   official_urls:
     - "https://en.wikipedia.org/wiki/Margrethe_Vestager"
+
+- id: neuralink
+  name: "Neuralink Corp."
+  org_type: frontier_lab
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2016
+  official_urls:
+    - "https://clinicaltrials.gov/study/NCT06429735"
+
+- id: synchron
+  name: "Synchron, Inc."
+  org_type: frontier_lab
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2012
+  official_urls:
+    - "https://clinicaltrials.gov/study/NCT05035823"

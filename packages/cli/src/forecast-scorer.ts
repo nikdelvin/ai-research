@@ -16,6 +16,8 @@ export const RING2B_FORECAST_DOMAINS = [
   'regional_unemployment_and_fiscal'
 ] as const
 
+export const RING3C_FORECAST_DOMAINS = ['cognitive_bandwidth_and_bci'] as const
+
 export const FORECAST_DOMAINS = [
   'macro_regime',
   'computer_use_agentic_security',
@@ -23,7 +25,16 @@ export const FORECAST_DOMAINS = [
   'spof_supply_and_insurability',
   'capex_credit_equity_gpu_cycle',
   'macro_tfp_and_labor',
-  ...RING2B_FORECAST_DOMAINS
+  ...RING2B_FORECAST_DOMAINS,
+  ...RING3C_FORECAST_DOMAINS
+] as const
+
+export const FORECAST_HORIZON_BUCKETS = [
+  'retrospective_scored',
+  '2027_2028',
+  '2029_2030',
+  '2031_2035',
+  '2036_2040_plus'
 ] as const
 
 export const DEFAULT_LOG_LOSS_EPS = 1e-6
@@ -176,9 +187,50 @@ export interface RoboticsForecastSlice {
   }
 }
 
+export interface CognitionForecastSlice {
+  readonly totals: {
+    readonly totalRows: number
+    readonly preregisteredCount: number
+    readonly externalBaselineCount: number
+    readonly resolvedCount: number
+    readonly unresolvedCount: number
+    readonly shaVerifiedSources: number
+    readonly nullShaSources: number
+    readonly domainsPopulatedCount: number
+  }
+  readonly byHorizonBucket: readonly {
+    readonly horizonBucket: string
+    readonly preregisteredCount: number
+    readonly externalBaselineCount: number
+    readonly resolvedCount: number
+  }[]
+  readonly retrospectiveCognitionCalibration: {
+    readonly resolvedCount: number
+    readonly meanBrier: number | null
+    readonly meanLogLoss: number | null
+    readonly baseRate: number | null
+    readonly brierSkillScore: number | null
+    readonly murphyExact: MurphyDecomposition | null
+    readonly qualitativeSensitivity: readonly QualitativeSensitivityPoint[]
+  }
+  readonly pairedCognitionDivergence: readonly BaselineDivergenceEntry[]
+  readonly liveRing3cAnchors: {
+    readonly subsystemsCount: number
+    readonly embodiedClosedLoopCount: number
+    readonly sensoryFeedforwardCount: number
+    readonly symbolicCulturalCount: number
+    readonly bandwidthRowsCount: number
+    readonly rctPositiveCount: number
+    readonly rctNegativeCount: number
+    readonly consciousPowerPenaltyWattsRatio: number | null
+    readonly embodiedModelCount: number
+    readonly embodiedInterventionDisclosedCount: number
+  }
+}
+
 export interface ForecastScorerReport {
   readonly stepId: 'P4.32'
-  readonly schemaVersion: 'v2-ring2b'
+  readonly schemaVersion: 'v3-ring3c'
   readonly antiPoolingPolicy: string
   readonly nonInvestmentAdviceNotice: string
   readonly totals: {
@@ -239,6 +291,7 @@ export interface ForecastScorerReport {
     readonly tsmcMaxHaltMonthsMid: number | null
   }
   readonly roboticsSlice: RoboticsForecastSlice
+  readonly cognitionSlice: CognitionForecastSlice
 }
 
 const roundTo = (val: number, digits: number): number => {
@@ -503,7 +556,7 @@ export const computeQualitativeSensitivitySweep = (
   const out: QualitativeSensitivityPoint[] = []
   for (const r of rows) {
     if (r.is_resolved !== 1 || r.outcome_resolved === null) continue
-    if (r.evidence_tier !== 'E2_DISCLOSED_QUALITATIVE' || r.forecaster_type !== 'frontier_lab') continue
+    if (r.evidence_tier !== 'E2_DISCLOSED_QUALITATIVE') continue
     const outcome = r.outcome_resolved
     out.push({
       forecastId: r.forecast_id,
@@ -741,9 +794,42 @@ export const scoreForecasts = (dbPath: string): ForecastScorerReport => {
       )
       .all()
 
+    const cognitionRows = db.query<ForecastScorecardRow, []>('SELECT * FROM v_cognition_forecast_scorecard').all()
+    const cognitionByHorizonBucket = FORECAST_HORIZON_BUCKETS.map((horizonBucket) => {
+      const subset = cognitionRows.filter((r) => r.horizon_bucket === horizonBucket)
+      return {
+        horizonBucket,
+        preregisteredCount: subset.filter((r) => r.is_preregistered === 1).length,
+        externalBaselineCount: subset.filter((r) => r.is_preregistered === 0).length,
+        resolvedCount: subset.filter((r) => r.is_resolved === 1).length
+      }
+    })
+    const cognitionResolved = cognitionRows.filter((r) => r.is_resolved === 1 && r.outcome_resolved !== null)
+    const cognitionPairs = cognitionResolved.map((r) => ({
+      p: r.probability_0_to_1,
+      y: (r.outcome_resolved ?? 0) as 0 | 1
+    }))
+    const cogMurphyExact = cognitionPairs.length > 0 ? computeMurphyDecomposition(cognitionPairs, 'exact') : null
+    const cogMeanBrier = cogMurphyExact ? cogMurphyExact.meanBrier : null
+    const cogBaseRate = cogMurphyExact ? cogMurphyExact.baseRate : null
+    const cogMeanLogLoss =
+      cognitionPairs.length > 0
+        ? roundTo(
+            cognitionPairs.reduce((acc, item) => acc + computeLogLoss(item.p, item.y), 0) / cognitionPairs.length,
+            6
+          )
+        : null
+    const cogBss =
+      cogMeanBrier !== null && cogBaseRate !== null ? computeBrierSkillScore(cogMeanBrier, cogBaseRate) : null
+    const wattsRow = db
+      .query<{ silicon_to_human_ratio: number | null }, []>(
+        "SELECT silicon_to_human_ratio FROM v_human_ai_bandwidth WHERE obs_id = 'bw-conscious-power-watts'"
+      )
+      .get()
+
     const report: ForecastScorerReport = {
       stepId: 'P4.32',
-      schemaVersion: 'v2-ring2b',
+      schemaVersion: 'v3-ring3c',
       antiPoolingPolicy:
         'ZERO_CROSS_HORIZON_GRAND_MEAN: Never pool probabilities across incompatible forecast domains, event definitions, or horizons. Compare external baselines strictly via paired question_cluster_id spreads and compute Murphy/Brier metrics solely over resolved outcomes.',
       nonInvestmentAdviceNotice:
@@ -837,6 +923,53 @@ export const scoreForecasts = (dbPath: string): ForecastScorerReport => {
             broadSlackU6OrLu4Pct: r.broad_slack_u6_or_lu4_pct,
             ifrRobotDensityPer10k: r.ifr_robot_density_per_10k
           }))
+        }
+      },
+      cognitionSlice: {
+        totals: {
+          totalRows: cognitionRows.length,
+          preregisteredCount: cognitionRows.filter((r) => r.is_preregistered === 1).length,
+          externalBaselineCount: cognitionRows.filter((r) => r.is_preregistered === 0).length,
+          resolvedCount: cognitionRows.filter((r) => r.is_resolved === 1).length,
+          unresolvedCount: cognitionRows.filter((r) => r.is_resolved === 0).length,
+          shaVerifiedSources: cognitionRows.filter((r) => r.source_sha256 !== null).length,
+          nullShaSources: cognitionRows.filter((r) => r.source_sha256 === null).length,
+          domainsPopulatedCount: cognitionRows.length > 0 ? 1 : 0
+        },
+        byHorizonBucket: cognitionByHorizonBucket,
+        retrospectiveCognitionCalibration: {
+          resolvedCount: cognitionResolved.length,
+          meanBrier: cogMeanBrier,
+          meanLogLoss: cogMeanLogLoss,
+          baseRate: cogBaseRate,
+          brierSkillScore: cogBss !== null ? roundTo(cogBss, 6) : null,
+          murphyExact: cogMurphyExact,
+          qualitativeSensitivity: computeQualitativeSensitivitySweep(cognitionResolved)
+        },
+        pairedCognitionDivergence: computeBaselineDivergence(cognitionRows),
+        liveRing3cAnchors: {
+          subsystemsCount: countOf('SELECT COUNT(*) AS c FROM v_cognition_inverse_moravec_panel'),
+          embodiedClosedLoopCount: countOf(
+            "SELECT COUNT(*) AS c FROM v_cognition_inverse_moravec_panel WHERE evolutionary_class = 'embodied_closed_loop'"
+          ),
+          sensoryFeedforwardCount: countOf(
+            "SELECT COUNT(*) AS c FROM v_cognition_inverse_moravec_panel WHERE evolutionary_class = 'sensory_feedforward'"
+          ),
+          symbolicCulturalCount: countOf(
+            "SELECT COUNT(*) AS c FROM v_cognition_inverse_moravec_panel WHERE evolutionary_class = 'symbolic_cultural'"
+          ),
+          bandwidthRowsCount: countOf('SELECT COUNT(*) AS c FROM v_human_ai_bandwidth'),
+          rctPositiveCount: countOf(
+            "SELECT COUNT(*) AS c FROM v_human_ai_bandwidth WHERE channel_category = 'cognitive_prosthetic_rct' AND human_metric_value > 0"
+          ),
+          rctNegativeCount: countOf(
+            "SELECT COUNT(*) AS c FROM v_human_ai_bandwidth WHERE channel_category = 'cognitive_prosthetic_rct' AND human_metric_value < 0"
+          ),
+          consciousPowerPenaltyWattsRatio: wattsRow?.silicon_to_human_ratio ?? null,
+          embodiedModelCount: countOf('SELECT COUNT(*) AS c FROM v_embodied_vla_landscape'),
+          embodiedInterventionDisclosedCount: countOf(
+            'SELECT COUNT(*) AS c FROM v_embodied_vla_landscape WHERE human_intervention_rate_pct IS NOT NULL'
+          )
         }
       }
     }

@@ -13191,6 +13191,464 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     }
   }
 
+  // Pass 4bj: Ring 3C P8.06 cognitive_bandwidth_and_bci pre-registered forecasts, src-p806-* provenance, Finding #94 & monograph locks
+  const ring3cForecastDomain = 'cognitive_bandwidth_and_bci'
+  const ring3cForecasts = parsed.forecasts.filter((r) => r.forecast_domain === ring3cForecastDomain)
+  const p4bjSources = parsed.sources.filter(
+    (r) => typeof r.source_id === 'string' && r.source_id.startsWith('src-p806-')
+  )
+  const p4bjFindings = parsed.synthesis_findings.filter((r) => r.step_id === 'P8.06')
+  if (ring3cForecasts.length > 0 || p4bjSources.length > 0 || p4bjFindings.length > 0) {
+    // Guard 1: Portfolio depth, all 4 forward horizon buckets & external baseline diversity
+    const r3cPrereg = ring3cForecasts.filter((r) => r.forecaster_type === 'ai_research_preregistered')
+    const r3cExternal = ring3cForecasts.filter((r) => r.forecaster_type !== 'ai_research_preregistered')
+    if (r3cPrereg.length < 15) {
+      errors.push({
+        pass: 'policy',
+        table: 'forecasts',
+        location: `${loaded.forecasts.filePath}#${ring3cForecastDomain}`,
+        message: `Pass 4bj P8.06 portfolio violation: expected >= 15 ai_research_preregistered rows in ${ring3cForecastDomain}, got ${r3cPrereg.length}`
+      })
+    }
+    for (const bucket of ['2027_2028', '2029_2030', '2031_2035', '2036_2040_plus'] as const) {
+      if (!r3cPrereg.some((r) => r.horizon_bucket === bucket)) {
+        errors.push({
+          pass: 'policy',
+          table: 'forecasts',
+          location: `${loaded.forecasts.filePath}#${bucket}`,
+          message: `Pass 4bj P8.06 horizon coverage violation: forward bucket "${bucket}" requires >= 1 ai_research_preregistered row`
+        })
+      }
+    }
+    const r3cExternalTypes = new Set(
+      r3cExternal.map((r) => String(r.forecaster_type ?? '')).filter((t) => t.length > 0)
+    )
+    if (r3cExternal.length < 4 || r3cExternalTypes.size < 2) {
+      errors.push({
+        pass: 'policy',
+        table: 'forecasts',
+        location: `${loaded.forecasts.filePath}#${ring3cForecastDomain}`,
+        message: `Pass 4bj P8.06 external baseline violation: expected >= 4 external rows (got ${r3cExternal.length}) across >= 2 distinct forecaster_types (got ${r3cExternalTypes.size})`
+      })
+    }
+
+    // Guard 2: Unique non-null question_cluster_id on every Ring 3C preregistered row & >= 3 paired clusters
+    const r3cPreregClusters = new Map<string, string>()
+    for (let i = 0; i < r3cPrereg.length; i += 1) {
+      const row = r3cPrereg[i]
+      if (!row) continue
+      const fid = String(row.forecast_id ?? i)
+      const loc = `${loaded.forecasts.filePath}#${fid}`
+      const cluster = typeof row.question_cluster_id === 'string' ? row.question_cluster_id.trim() : ''
+      if (cluster.length === 0) {
+        errors.push({
+          pass: 'policy',
+          table: 'forecasts',
+          location: loc,
+          message:
+            'Pass 4bj P8.06 cluster violation: ai_research_preregistered row requires non-null question_cluster_id'
+        })
+      } else {
+        const prev = r3cPreregClusters.get(cluster)
+        if (prev) {
+          errors.push({
+            pass: 'policy',
+            table: 'forecasts',
+            location: loc,
+            message: `Pass 4bj P8.06 cluster violation: duplicate question_cluster_id "${cluster}" (also on "${prev}")`
+          })
+        } else {
+          r3cPreregClusters.set(cluster, fid)
+        }
+      }
+
+      // Guard 4 (part A): Mandatory blocker/regime linkage & strict non-degenerate band on preregistered rows
+      const linkedBlockers = Array.isArray(row.linked_blocker_ids)
+        ? row.linked_blocker_ids.filter((v): v is string => typeof v === 'string' && v.trim().length > 0)
+        : []
+      const linkedRegimes = Array.isArray(row.linked_regime_ids)
+        ? row.linked_regime_ids.filter((v): v is string => typeof v === 'string' && v.trim().length > 0)
+        : []
+      if (linkedBlockers.length === 0 || linkedRegimes.length === 0) {
+        errors.push({
+          pass: 'policy',
+          table: 'forecasts',
+          location: loc,
+          message: `Pass 4bj P8.06 linkage violation: requires >= 1 linked_blocker_ids (got ${linkedBlockers.length}) and >= 1 linked_regime_ids (got ${linkedRegimes.length})`
+        })
+      }
+      const pLow = typeof row.probability_low_0_to_1 === 'number' ? row.probability_low_0_to_1 : null
+      const pMid = typeof row.probability_0_to_1 === 'number' ? row.probability_0_to_1 : Number.NaN
+      const pHigh = typeof row.probability_high_0_to_1 === 'number' ? row.probability_high_0_to_1 : null
+      if (pLow === null || pHigh === null || !(pLow < pMid && pMid < pHigh)) {
+        errors.push({
+          pass: 'policy',
+          table: 'forecasts',
+          location: loc,
+          message: `Pass 4bj P8.06 probability band violation: requires strict low < prob < high (got low=${String(pLow)}, prob=${String(pMid)}, high=${String(pHigh)})`
+        })
+      }
+    }
+    const r3cPairedClusters = new Set<string>()
+    for (const row of r3cExternal) {
+      const cluster = typeof row.question_cluster_id === 'string' ? row.question_cluster_id.trim() : ''
+      if (cluster.length > 0 && r3cPreregClusters.has(cluster)) {
+        r3cPairedClusters.add(cluster)
+      }
+    }
+    if (r3cPairedClusters.size < 3) {
+      errors.push({
+        pass: 'policy',
+        table: 'forecasts',
+        location: `${loaded.forecasts.filePath}#${ring3cForecastDomain}`,
+        message: `Pass 4bj P8.06 paired cluster violation: expected >= 3 paired preregistered-vs-external clusters, got ${r3cPairedClusters.size}`
+      })
+    }
+
+    // Guard 3: Balanced retrospective calibration (>= 2 resolved 0 AND >= 2 resolved 1)
+    const r3cResolved0 = ring3cForecasts.filter((r) => r.outcome_resolved === 0).length
+    const r3cResolved1 = ring3cForecasts.filter((r) => r.outcome_resolved === 1).length
+    if (r3cResolved0 < 2 || r3cResolved1 < 2) {
+      errors.push({
+        pass: 'policy',
+        table: 'forecasts',
+        location: `${loaded.forecasts.filePath}#${ring3cForecastDomain}-retro`,
+        message: `Pass 4bj P8.06 calibration balance violation: requires >= 2 outcome_resolved=0 (got ${r3cResolved0}) and >= 2 outcome_resolved=1 (got ${r3cResolved1})`
+      })
+    }
+
+    // Guard 4 (part B): Anti-pop-neuroscience myth hygiene across all Ring 3C forecasts
+    for (let i = 0; i < ring3cForecasts.length; i += 1) {
+      const row = ring3cForecasts[i]
+      if (!row) continue
+      const fid = String(row.forecast_id ?? i)
+      const loc = `${loaded.forecasts.filePath}#${fid}`
+      for (const field of [
+        'question_text',
+        'resolution_criteria_summary',
+        'rationale_and_anchor_summary',
+        'counter_evidence_summary'
+      ] as const) {
+        const val = typeof row[field] === 'string' ? row[field] : ''
+        if (p4bhPopMythRe.test(val)) {
+          errors.push({
+            pass: 'policy',
+            table: 'forecasts',
+            location: `${loc}.${field}`,
+            message: `Pass 4bj anti-pop-science violation: banned pop-neuroscience myth detected in "${field}"`
+          })
+        }
+      }
+    }
+
+    // Guard 5: src-p806-* provenance, zero-dup URL, non-bare-root, SHA-256 hygiene, storage_mode & 100% linkage
+    if (p4bjSources.length < 24) {
+      errors.push({
+        pass: 'policy',
+        table: 'sources',
+        location: loaded.sources.filePath,
+        message: `Pass 4bj P8.06 source count violation: expected >= 24 src-p806-* rows, got ${p4bjSources.length}`
+      })
+    }
+    const p4bjUrlOwners = new Map<string, string[]>()
+    for (const row of parsed.sources) {
+      const url = typeof row.canonical_url === 'string' ? row.canonical_url : ''
+      if (!url) continue
+      const arr = p4bjUrlOwners.get(url) ?? []
+      arr.push(String(row.source_id ?? '?'))
+      p4bjUrlOwners.set(url, arr)
+    }
+    const p4bjLinkedIds = new Set<string>()
+    for (const row of ring3cForecasts) {
+      if (typeof row.source_id === 'string' && row.source_id.length > 0) p4bjLinkedIds.add(row.source_id)
+    }
+    for (const row of p4bjFindings) {
+      if (Array.isArray(row.source_ids)) {
+        for (const sid of row.source_ids) {
+          if (typeof sid === 'string') p4bjLinkedIds.add(sid)
+        }
+      }
+    }
+    const p4bjLowerHexShaRe = /^[0-9a-f]{64}$/
+    for (const row of p4bjSources) {
+      const sid = String(row.source_id ?? '?')
+      const loc = `${loaded.sources.filePath}#${sid}`
+      const url = typeof row.canonical_url === 'string' ? row.canonical_url : ''
+      const owners = p4bjUrlOwners.get(url) ?? []
+      if (owners.length > 1) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4bj P8.06 provenance violation: duplicate canonical_url "${url}" shared by ${owners.join(', ')}`
+        })
+      }
+      let hostname = ''
+      try {
+        const parsedUrl = new URL(url)
+        hostname = parsedUrl.hostname.toLowerCase()
+        if (parsedUrl.pathname === '/') {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message: `Pass 4bj P8.06 provenance violation: bare-root canonical_url "${url}"`
+          })
+        }
+      } catch {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4bj P8.06 provenance violation: invalid canonical_url "${url}"`
+        })
+      }
+      const isPublicJsonHost = hostname === 'api.openalex.org' || hostname === 'clinicaltrials.gov'
+      if (row.content_sha256 === null) {
+        if (isPublicJsonHost) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message: `Pass 4bj P8.06 SHA-256 violation: "${sid}" on public host "${hostname}" cannot have null content_sha256`
+          })
+        }
+      } else if (typeof row.content_sha256 !== 'string' || !p4bjLowerHexShaRe.test(row.content_sha256)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4bj P8.06 SHA-256 format violation: "${sid}" requires lowercase 64-hex content_sha256`
+        })
+      } else {
+        if (p4bdRepeatedShaRe.test(row.content_sha256)) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message: `Pass 4bj P8.06 repeated-char SHA violation on "${sid}"`
+          })
+        }
+        const syntheticHash = createHash('sha256')
+          .update(
+            JSON.stringify({
+              canonical_url: row.canonical_url,
+              source_kind: row.source_kind,
+              title: row.title,
+              authors_or_org: row.authors_or_org,
+              published_at: row.published_at
+            })
+          )
+          .digest('hex')
+        if (row.content_sha256 === syntheticHash) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message:
+              'Pass 4bj P8.06 zero-synthetic-JSON-SHA guard violation: content_sha256 matches synthetic JSON.stringify metadata hash'
+          })
+        }
+      }
+      if (!p4bjLinkedIds.has(sid)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4bj zero-unreferenced src-p806-* linkage violation: "${sid}" is not cited by any cognitive_bandwidth_and_bci forecast or P8.06 finding`
+        })
+      }
+      const mode = String(row.storage_mode ?? '')
+      const spdx = String(row.license_spdx ?? '')
+      const allowedMode =
+        mode === 'metadata_only' ||
+        mode === 'structured_digest_only' ||
+        (mode === 'full_markdown_snapshot' && PERMISSIVE_SNAPSHOT_SET.has(spdx))
+      if (!allowedMode) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4bj P8.06 storage_mode violation: "${sid}" has disallowed storage_mode="${mode}" with license_spdx="${spdx}"`
+        })
+      }
+    }
+
+    // Guard 6: Paper X Finding #94 (P8.06) isolation, kind, cross-ring span, completeness & hygiene
+    if (p4bjFindings.length === 0) {
+      errors.push({
+        pass: 'policy',
+        table: 'synthesis_findings',
+        location: loaded.synthesis_findings.filePath,
+        message: 'Pass 4bj P8.06 Paper X finding violation: missing synthesis_findings entry with step_id="P8.06"'
+      })
+    }
+    for (const row of p4bjFindings) {
+      const fid = String(row.finding_id ?? '?')
+      const loc = `${loaded.synthesis_findings.filePath}#${fid}`
+      if (row.finding_kind !== 'policy_or_macro_verdict') {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: `${loc}.finding_kind`,
+          message: `Pass 4bj P8.06 finding_kind violation: expected "policy_or_macro_verdict", got "${String(row.finding_kind)}"`
+        })
+      }
+      const srcIds = Array.isArray(row.source_ids)
+        ? row.source_ids.filter((v): v is string => typeof v === 'string')
+        : []
+      const nonP806 = srcIds.filter((s) => !s.startsWith('src-p806-'))
+      if (nonP806.length > 0) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: loc,
+          message: `Pass 4bj P8.06 source-isolation violation: finding cites non-src-p806-* source(s) ${JSON.stringify(nonP806)}`
+        })
+      }
+      const rings = Array.isArray(row.rings) ? row.rings.filter((v): v is string => typeof v === 'string') : []
+      if (!rings.includes('3C') || new Set(rings).size < 3) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: `${loc}.rings`,
+          message: `Pass 4bj P8.06 cross-ring span violation: rings must include "3C" and >= 2 other distinct rings (got [${rings.join(', ')}])`
+        })
+      }
+      const baseline = typeof row.baseline_or_prior_refuted === 'string' ? row.baseline_or_prior_refuted.trim() : ''
+      if (baseline.length < 20) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: `${loc}.baseline_or_prior_refuted`,
+          message: `Pass 4bj P8.06 baseline_or_prior_refuted violation: requires >= 20 non-null chars (got ${baseline.length})`
+        })
+      }
+      const counterEv =
+        typeof row.counter_evidence_and_limits === 'string' ? row.counter_evidence_and_limits.trim() : ''
+      if (counterEv.length < 120) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: `${loc}.counter_evidence_and_limits`,
+          message: `Pass 4bj P8.06 counter-evidence length violation: requires >= 120 chars (got ${counterEv.length})`
+        })
+      }
+      const falsify = typeof row.falsification_trigger === 'string' ? row.falsification_trigger.trim() : ''
+      if (falsify.length < 80) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: `${loc}.falsification_trigger`,
+          message: `Pass 4bj P8.06 falsification_trigger length violation: requires >= 80 chars (got ${falsify.length})`
+        })
+      }
+      for (const field of [
+        'title',
+        'headline_claim',
+        'quantitative_effect_summary',
+        'baseline_or_prior_refuted',
+        'counter_evidence_and_limits',
+        'falsification_trigger'
+      ] as const) {
+        const val = typeof row[field] === 'string' ? row[field] : ''
+        if (p4bhPopMythRe.test(val)) {
+          errors.push({
+            pass: 'policy',
+            table: 'synthesis_findings',
+            location: `${loc}.${field}`,
+            message: `Pass 4bj anti-pop-science violation: banned pop-neuroscience myth detected in "${field}"`
+          })
+        }
+        if (p4bdBashDollarRe.test(val)) {
+          errors.push({
+            pass: 'policy',
+            table: 'synthesis_findings',
+            location: `${loc}.${field}`,
+            message: `Pass 4bj bash-dollar hygiene violation: corrupted magnitude token detected in "${field}"`
+          })
+        }
+      }
+    }
+
+    // Guard 7: Monograph disk existence, >= 8,000 bytes, encoding, hygiene & required section anchors
+    const p4bjDossierRel = 'content/cognition/preregistered-cognition-forecasts.md'
+    const p4bjDossierAbs = join(rootDir, p4bjDossierRel)
+    if (!existsSync(p4bjDossierAbs)) {
+      errors.push({
+        pass: 'policy',
+        table: 'forecasts',
+        location: p4bjDossierRel,
+        message: `Pass 4bj P8.06 monograph lock violation: missing "${p4bjDossierRel}"`
+      })
+    } else {
+      const text = readFileSync(p4bjDossierAbs, 'utf-8')
+      if (Buffer.byteLength(text, 'utf-8') < 8000) {
+        errors.push({
+          pass: 'policy',
+          table: 'forecasts',
+          location: p4bjDossierRel,
+          message: `Pass 4bj P8.06 monograph size violation: "${p4bjDossierRel}" is under 8,000 bytes`
+        })
+      }
+      if (p4bdLocalUriRe.test(text)) {
+        errors.push({
+          pass: 'policy',
+          table: 'forecasts',
+          location: p4bjDossierRel,
+          message: `Pass 4bj P8.06 monograph portability violation: local file:// URI found in "${p4bjDossierRel}"`
+        })
+      }
+      if (text.includes('\uFFFD')) {
+        errors.push({
+          pass: 'policy',
+          table: 'forecasts',
+          location: p4bjDossierRel,
+          message: `Pass 4bj P8.06 monograph encoding violation: U+FFFD found in "${p4bjDossierRel}"`
+        })
+      }
+      for (let i = 0; i < text.length; i += 1) {
+        const code = text.charCodeAt(i)
+        if ((code >= 0 && code <= 8) || code === 11 || code === 12 || (code >= 14 && code <= 31)) {
+          errors.push({
+            pass: 'policy',
+            table: 'forecasts',
+            location: p4bjDossierRel,
+            message: `Pass 4bj P8.06 monograph encoding violation: disallowed control char 0x${code.toString(16)} in "${p4bjDossierRel}"`
+          })
+          break
+        }
+      }
+      if (p4bdBashDollarRe.test(text)) {
+        errors.push({
+          pass: 'policy',
+          table: 'forecasts',
+          location: p4bjDossierRel,
+          message: `Pass 4bj P8.06 monograph hygiene violation: bash-$-corrupted magnitude token in "${p4bjDossierRel}"`
+        })
+      }
+      const lowerText = text.toLowerCase()
+      for (const anchor of [
+        'cognitive_bandwidth_and_bci',
+        'BCI',
+        'Brier',
+        'Metaculus',
+        'Counter-Evidence',
+        'Falsification',
+        'Non-Investment-Advice'
+      ]) {
+        if (!lowerText.includes(anchor.toLowerCase())) {
+          errors.push({
+            pass: 'policy',
+            table: 'forecasts',
+            location: p4bjDossierRel,
+            message: `Pass 4bj P8.06 monograph anchor violation: missing required section anchor "${anchor}"`
+          })
+        }
+      }
+    }
+  }
+
   const totalRows = Object.values(counts).reduce((acc, n) => acc + n, 0)
 
   return {

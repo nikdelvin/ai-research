@@ -6,6 +6,7 @@ import { bibliographicMetaAdapter } from './adapters/bibliographic-meta.ts'
 import { browsergymAdapter } from './adapters/browsergym.ts'
 import { cloudflareRadarAdapter } from './adapters/cloudflare-radar.ts'
 import { cognitionBandwidthAdapter } from './adapters/cognition-bandwidth.ts'
+import { cognitionForecastsAdapter } from './adapters/cognition-forecasts.ts'
 import { cognitionGenomicRecyclingAdapter } from './adapters/cognition-genomic-recycling.ts'
 import { cognitionMoravecTheoryAdapter } from './adapters/cognition-moravec-theory.ts'
 import { cognitionProstheticsAdapter } from './adapters/cognition-prosthetics.ts'
@@ -139,7 +140,7 @@ export interface AdapterListing {
 }
 
 /**
- * Canonical registry of production sync adapters (populated across P2.02 - P8.05).
+ * Canonical registry of production sync adapters (populated across P2.02 - P8.06).
  */
 export const ADAPTER_REGISTRY: readonly SyncAdapter[] = [
   epochModelsAdapter,
@@ -202,7 +203,8 @@ export const ADAPTER_REGISTRY: readonly SyncAdapter[] = [
   cognitionBandwidthAdapter,
   cognitionGenomicRecyclingAdapter,
   cognitionProstheticsAdapter,
-  cognitionMoravecTheoryAdapter
+  cognitionMoravecTheoryAdapter,
+  cognitionForecastsAdapter
 ]
 
 export const getAdapterById = (id: string): SyncAdapter | undefined => ADAPTER_REGISTRY.find((a) => a.id === id)
@@ -345,6 +347,7 @@ export * from './adapters/bibliographic-meta.ts'
 export * from './adapters/browsergym.ts'
 export * from './adapters/cloudflare-radar.ts'
 export * from './adapters/cognition-bandwidth.ts'
+export * from './adapters/cognition-forecasts.ts'
 export * from './adapters/cognition-genomic-recycling.ts'
 export * from './adapters/cognition-moravec-theory.ts'
 export * from './adapters/cognition-prosthetics.ts'
