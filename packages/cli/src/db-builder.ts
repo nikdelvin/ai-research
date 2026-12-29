@@ -218,7 +218,13 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
         o.country_iso2 AS primary_org_country,
         kf.stated_worldview_tags,
         kf.key_tension_points,
-        kf.dossier_path
+        kf.dossier_path,
+        kf.affiliated_org_ids,
+        kf.education_and_mentors,
+        kf.decision_style_notes,
+        kf.governance_control_notes,
+        kf.primary_source_ids,
+        json_array_length(kf.primary_source_ids) AS primary_source_count
       FROM key_figures kf
       LEFT JOIN orgs o ON o.id = kf.primary_org_id
       ORDER BY kf.full_name ASC

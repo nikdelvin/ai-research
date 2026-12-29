@@ -7,6 +7,7 @@ import {
   computePhase4CardsTargetIds,
   computePhase4SourceIds,
   extractScholarlyLookupKey,
+  indexAllTableRefs,
   PHASE4_CANONICAL_URL_UPGRADES,
   PHASE4_FRONTIER_CLAIM_ORGS,
   PHASE4_MULTI_FILE_ADAPTER_SOURCE_IDS,
@@ -367,5 +368,45 @@ describe('phase4-cards adapter helpers & staging preservation', () => {
     expect(isChallengeHtml('<meta http-equiv="refresh" content="5; URL=\'/pr?bm-verify=AAQAAAA\'">')).toBe(true)
     expect(isChallengeHtml('<meta name="aliyun_waf_aa" content="1adb65ab">')).toBe(true)
     expect(isChallengeHtml('<html><head><title>Generation of EUV radiation | TRUMPF</title></head></html>')).toBe(false)
+  })
+
+  test('indexAllTableRefs isolates Phase 4 key_figures strictly to elon-musk + src-tesla-optimus-20k-week-2026 (P6.01)', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'p4-cards-kf-guard-'))
+    try {
+      mkdirSync(join(tmp, 'data/people'), { recursive: true })
+      const yaml = [
+        '- id: elon-musk',
+        '  full_name: "Elon Musk"',
+        '  birth_year: 1971',
+        '  nationality_iso2s: [ZA, CA, US]',
+        '  cohorts: [frontier_ai_leader]',
+        '  primary_org_id: tesla',
+        '  formative_background_summary: "Fixture summary for testing key_figures boundary guard."',
+        '  personal_growth_trajectory: "Fixture trajectory for testing key_figures boundary guard."',
+        '  stated_worldview_tags: [vertical-integration]',
+        '  decision_style_notes: "Fixture decision style note."',
+        '  governance_control_notes: "Fixture governance note."',
+        '  primary_source_ids: ["src-tesla-optimus-20k-week-2026", "src-p601-musk-test"]',
+        '- id: geoffrey-hinton',
+        '  full_name: "Geoffrey Hinton"',
+        '  birth_year: 1947',
+        '  nationality_iso2s: [GB, CA]',
+        '  cohorts: [foundational_scientist]',
+        '  primary_org_id: university-of-toronto',
+        '  formative_background_summary: "Fixture summary for testing key_figures boundary guard."',
+        '  personal_growth_trajectory: "Fixture trajectory for testing key_figures boundary guard."',
+        '  stated_worldview_tags: [connectionism]',
+        '  decision_style_notes: "Fixture decision style note."',
+        '  governance_control_notes: "Fixture governance note."',
+        '  primary_source_ids: ["src-p601-hinton-test"]'
+      ].join('\n')
+      writeFileSync(join(tmp, 'data/people/figures.yaml'), `${yaml}\n`, 'utf-8')
+      const refs = indexAllTableRefs(tmp)
+      expect(refs.get('src-tesla-optimus-20k-week-2026')?.key_figures.length).toBe(1)
+      expect(refs.get('src-p601-musk-test')).toBeUndefined()
+      expect(refs.get('src-p601-hinton-test')).toBeUndefined()
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
   })
 })

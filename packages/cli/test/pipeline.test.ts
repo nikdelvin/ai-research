@@ -7880,4 +7880,118 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     expect(validatorSrc.includes('for Phases 6-8)')).toBe(false)
     expect(validatorSrc.includes('for Phases 6-11)')).toBe(true)
   })
+
+  test('Pass 4aq (P6.01): enriched v_key_figures view exposes Ring 3B columns & Pass 4aq hard-fails on Goldwater/PII, dedupe, placeholder org, dup URL, and synthetic SHA', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p601-neg-'))
+    try {
+      copyRepoToTmp(tmp)
+      const figPath = join(tmp, 'data', 'people', 'figures.yaml')
+      const origFig = readFileSync(figPath, 'utf-8')
+      // Inject (a) clinical diagnosis + email PII, (b) duplicate primary_source_ids, (c) placeholder org on Cohort 1-2 figure
+      const mutatedFig = origFig
+        .replace(
+          'decision_style_notes: "Contrarian multi-decade scientific persistence',
+          'decision_style_notes: "Speculative narcissistic personality disorder contact test@example.org;'
+        )
+        .replace('primary_org_id: university-of-toronto', 'primary_org_id: other-industry')
+        .replace(
+          /(- id: yoshua-bengio[\s\S]*?primary_source_ids:\s*\[)([^\]]+)\]/,
+          (_m, head: string, inner: string) => {
+            const first = inner.split(',')[0]?.trim() ?? ''
+            return `${head}${first}, ${first}]`
+          }
+        )
+      writeFileSync(figPath, mutatedFig, 'utf-8')
+
+      // Inject (d) colliding canonical_url & (e) synthetic JSON.stringify SHA on src-p601-* source
+      const srcPath = join(tmp, 'data', 'observations', 'sources.jsonl')
+      const srcRows = readFileSync(srcPath, 'utf-8')
+        .trim()
+        .split('\n')
+        .map((l) => JSON.parse(l) as Record<string, unknown>)
+      const existingUrl = String(srcRows[0]?.canonical_url ?? 'https://example.org/existing')
+      const synthEntry: Record<string, unknown> = {
+        source_id: 'src-p601-neg-test-fixture',
+        source_kind: 'lab_blog',
+        title: 'Synthetic Negative Test Fixture',
+        authors_or_org: 'Test Org',
+        published_at: '2026-01-01',
+        captured_at: '2026-12-29T00:00:00Z',
+        canonical_url: existingUrl,
+        wayback_url: null,
+        license_spdx: 'All-Rights-Reserved-Metadata-Only',
+        storage_mode: 'metadata_only',
+        content_sha256: '',
+        local_path: null,
+        citation_count: null,
+        citation_velocity_per_yr: null
+      }
+      synthEntry.content_sha256 = createHash('sha256')
+        .update(
+          JSON.stringify({
+            canonical_url: synthEntry.canonical_url,
+            source_kind: synthEntry.source_kind,
+            title: synthEntry.title,
+            authors_or_org: synthEntry.authors_or_org,
+            published_at: synthEntry.published_at
+          })
+        )
+        .digest('hex')
+      writeFileSync(srcPath, `${[...srcRows, synthEntry].map((r) => JSON.stringify(r)).join('\n')}\n`, 'utf-8')
+
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4aq Goldwater-Rule clinical-diagnosis violation'))).toBe(
+        true
+      )
+      expect(rep.errors.some((e) => e.message.includes('Pass 4aq Goldwater-Rule PII guard violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4aq key_figures array deduplication violation'))).toBe(
+        true
+      )
+      expect(rep.errors.some((e) => e.message.includes('Pass 4aq non-placeholder org violation'))).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.location.includes('src-p601-neg-test-fixture') &&
+            e.message.includes('Pass 4aq src-p601 provenance violation: duplicate canonical_url')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.location.includes('src-p601-neg-test-fixture') &&
+            e.message.includes('Pass 4aq src-p601 zero-synthetic-JSON-SHA guard violation')
+        )
+      ).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  })
+
+  test('v_key_figures exposes enriched P6.01 columns with 23 Cohort 1-2 figures and >=2 sources each', () => {
+    const db = new Database(join(REPO_ROOT, 'dist', 'ai-research.sqlite'), { readonly: true })
+    try {
+      const cols = (db.query('PRAGMA table_info(v_key_figures)').all() as Array<{ name: string }>).map((c) => c.name)
+      for (const reqCol of [
+        'affiliated_org_ids',
+        'education_and_mentors',
+        'decision_style_notes',
+        'governance_control_notes',
+        'primary_source_ids',
+        'primary_source_count'
+      ]) {
+        expect(cols.includes(reqCol), `v_key_figures missing column ${reqCol}`).toBe(true)
+      }
+      const stats = db
+        .query(
+          "SELECT COUNT(*) AS cnt, MIN(primary_source_count) AS min_src, SUM(CASE WHEN primary_org_id = 'other-industry' THEN 1 ELSE 0 END) AS placeholders FROM v_key_figures WHERE dossier_path = 'content/people/cohort-1-2-scientists-and-ai-founders.md'"
+        )
+        .get() as { cnt: number; min_src: number; placeholders: number }
+      expect(stats.cnt).toBe(23)
+      expect(stats.min_src).toBeGreaterThanOrEqual(2)
+      expect(stats.placeholders).toBe(0)
+    } finally {
+      db.close()
+    }
+  })
 })

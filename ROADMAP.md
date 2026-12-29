@@ -15,7 +15,7 @@
 | **Phase 3** | Ring 1B — Training Data Universe, Copyright Moats, Scientific Fields, AI-Slopification & Wave 3 | `P3.01`–`P3.14` (14) | 14 / 14 | **Complete (Zero-Gap Certified)** |
 | **Phase 4** | Curated Dossiers, Ring 2 Infra/SPOF/Forensic SPVs/Private Credit/Governance & Ring 4 AI Security Pillar/Audits | `P4.01`–`P4.32` (32) | 32 / 32 | **Complete (Zero-Gap Convergence W1–W4 Complete)** |
 | **Phase 5** | Ring 2B — Embodied AI, Robotics Scaling, Hardware SPOFs, Unemployment & Repetitive-Workspace Replacement | `P5.01`–`P5.09` (9) | 9 / 9 | **Complete (Zero-Gap Convergence W1–W4 Complete)** |
-| **Phase 6** | Ring 3B — *Figures Behind*: Biographies, Documentary Psychobiography, Worldviews & Power/Schism Networks | `P6.01`–`P6.06` (6) | 0 / 6 | Pending |
+| **Phase 6** | Ring 3B — *Figures Behind*: Biographies, Documentary Psychobiography, Worldviews & Power/Schism Networks | `P6.01`–`P6.06` (6) | 1 / 6 | In Progress (`P6.01` complete) |
 | **Phase 7** | Ring 3A — Long-Durée History, Geopolitics, China Parallel Stack & Metascience TFP | `P7.01`–`P7.06` (6) | 0 / 6 | Pending |
 | **Phase 8** | Ring 3C — *Modular Brains, Evolutionary Recency & Inverse-Moravec Cognitive Prosthetics* (**Paper VIII**) | `P8.01`–`P8.06` (6) | 0 / 6 | Pending |
 | **Phase 9** | Ring 3D — *Neurochemical Drives, Performative Niche Construction & Evolutionary Power Equilibria* (**Paper IX**) | `P9.01`–`P9.06` (6) | 0 / 6 | Pending |
@@ -499,10 +499,11 @@ To start any step in a fresh session, copy the matching prompt from [STEP_PROMPT
 
 ## Phase 6 — Ring 3B: *Figures Behind* — Documentary Psychobiography, Worldview Evolution, Governance Forensics, and Power Networks (6 Steps)
 
-- [ ] **`P6.01`** `[DOSSIER]` **Author Foundational Scientists & Frontier AI Lab Founders Dossiers (Cohorts 1–2)**
+- [x] **`P6.01`** `[DOSSIER]` **Author Foundational Scientists & Frontier AI Lab Founders Dossiers (Cohorts 1–2)**
   - **Depends On**: `P2.15`, `P4.01`
   - **Target Files**: `data/people/figures.yaml`, `data/observations/sources.jsonl`, `content/people/cohort-1-2-scientists-and-ai-founders.md`
   - **Objective & Gate**: Primary-source documentary psychobiographies (Goldwater-Rule compliant) tracing formative background, intellectual lineage, personal growth, and decision styles of Cohorts 1–2 (`Hinton`, `Bengio`, `LeCun`, `Schmidhuber`, `Vaswani`, `Shazeer`, `Sutskever`, `Schulman`, `Karpathy`, `Fei-Fei Li`, `Sutton`; `Altman`, `Brockman`, `Murati`, `Dario & Daniela Amodei`, `Hassabis`, `Legg`, `Zuckerberg`, `Liang Wenfeng`, `Mensch`, `Musk`, `Suleyman`).
+  - **Completion Note (`2026-12-29`)**: `14 → 23` Cohort 1–2 profiles (`11` + `12`; `25 → 34` total `key_figures`, `11` Cohort 3–5 seed rows byte-preserved), `0` `other-industry` placeholders, `16` new `orgs.yaml` (`293 → 309`; also resolved `other-academic/deepstack` → `university-of-alberta` in `models_tier2`), `61` new non-colliding `src-p601-*` `metadata_only` sources (`57/61` HTTP-`200` SHA-256 verified, `4/61` honest `null`-SHA ACM HTTP-`403` WAF, `dup_urls = 4`, `sources: 1,996 → 2,057`), `prisma_logs: 129 → 131`, *Paper X* Finding `#77` (`76 → 77`, `src-p601-*` isolated), `phase4-cards.ts` `key_figures` boundary guard + regression test, enriched `#7 v_key_figures` (`57` SQL / `58` JSON preserved), Validator Pass `4aq` + negative tests, `content/people/cohort-1-2-scientists-and-ai-founders.md` w/ `5` live `2026-12` role/birth-year corrections.
 
 - [ ] **`P6.02`** `[DOSSIER]` **Author Robotics Leaders & Hardware SPOF Stewards Dossiers (Cohorts 3–4)**
   - **Depends On**: `P4.11`, `P5.03`, `P6.01`

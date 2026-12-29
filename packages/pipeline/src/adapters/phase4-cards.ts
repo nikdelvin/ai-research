@@ -380,7 +380,7 @@ const extractRowSourceIds = (row: CanonicalRow): ReadonlySet<string> => {
 
 export type SourceTableRefs = Partial<Readonly<Record<ReferencingTable, readonly CanonicalRow[]>>>
 
-const indexAllTableRefs = (rootDir: string): ReadonlyMap<string, Record<ReferencingTable, CanonicalRow[]>> => {
+export const indexAllTableRefs = (rootDir: string): ReadonlyMap<string, Record<ReferencingTable, CanonicalRow[]>> => {
   const bySource = new Map<string, Record<ReferencingTable, CanonicalRow[]>>()
   const ensureEntry = (sid: string): Record<ReferencingTable, CanonicalRow[]> => {
     const existing = bySource.get(sid)
@@ -420,7 +420,13 @@ const indexAllTableRefs = (rootDir: string): ReadonlyMap<string, Record<Referenc
       if (table === 'synthesis_findings' && typeof row.step_id === 'string' && /^P[5-8]\./.test(row.step_id)) {
         continue
       }
+      if (table === 'key_figures' && row.id !== 'elon-musk') {
+        continue
+      }
       for (const sid of extractRowSourceIds(row)) {
+        if (table === 'key_figures' && sid !== 'src-tesla-optimus-20k-week-2026') {
+          continue
+        }
         ensureEntry(sid)[table].push(row)
       }
     }

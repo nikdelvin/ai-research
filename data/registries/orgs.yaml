@@ -2645,3 +2645,148 @@
   founded_year: 2016
   official_urls:
     - "https://apptronik.com"
+
+# Ring 3B / Paper VII Cohort 1-2 Organizations (P6.01)
+- id: essential-ai
+  name: "Essential AI"
+  org_type: frontier_lab
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2023
+  official_urls:
+    - "https://essential.ai/about"
+
+- id: eureka-labs
+  name: "Eureka Labs"
+  org_type: frontier_lab
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2024
+  official_urls:
+    - "https://karpathy.ai/zero-to-hero.html"
+
+- id: world-labs
+  name: "World Labs"
+  org_type: frontier_lab
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2024
+  official_urls:
+    - "https://www.worldlabs.ai/blog"
+
+- id: ami-labs
+  name: "Advanced Machine Intelligence Labs (AMI Labs)"
+  org_type: frontier_lab
+  country_iso2: FR
+  sec_cik: null
+  founded_year: 2025
+  official_urls:
+    - "https://en.wikipedia.org/wiki/AMI_Labs"
+
+- id: idsia
+  name: "IDSIA (Dalle Molle Institute for Artificial Intelligence)"
+  org_type: academic
+  country_iso2: CH
+  sec_cik: null
+  founded_year: 1988
+  official_urls:
+    - "https://people.idsia.ch/~juergen/"
+
+- id: kaust
+  name: "King Abdullah University of Science and Technology (KAUST)"
+  org_type: academic
+  country_iso2: SA
+  sec_cik: null
+  founded_year: 2009
+  official_urls:
+    - "https://www.kaust.edu.sa/en/study/faculty/jurgen-schmidhuber"
+
+- id: university-of-alberta
+  name: "University of Alberta (RLAI / Amii)"
+  org_type: academic
+  country_iso2: CA
+  sec_cik: null
+  founded_year: 1908
+  official_urls:
+    - "https://en.wikipedia.org/wiki/Richard_S._Sutton"
+
+- id: nyu
+  name: "New York University (Courant / Tandon)"
+  org_type: academic
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1831
+  official_urls:
+    - "https://engineering.nyu.edu/faculty/yann-lecun"
+
+- id: caltech
+  name: "California Institute of Technology (Caltech)"
+  org_type: academic
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1891
+  official_urls:
+    - "https://www.caltech.edu/"
+
+- id: university-of-cambridge
+  name: "University of Cambridge"
+  org_type: academic
+  country_iso2: GB
+  sec_cik: null
+  founded_year: 1209
+  official_urls:
+    - "https://www.cam.ac.uk/"
+
+- id: inria
+  name: "Inria (French National Institute for Research in Digital Science and Technology)"
+  org_type: academic
+  country_iso2: FR
+  sec_cik: null
+  founded_year: 1967
+  official_urls:
+    - "https://www.inria.fr/en"
+
+- id: zhejiang-university
+  name: "Zhejiang University"
+  org_type: academic
+  country_iso2: CN
+  sec_cik: null
+  founded_year: 1897
+  official_urls:
+    - "https://www.zju.edu.cn/english/"
+
+- id: high-flyer
+  name: "High-Flyer Quantitative Investment Management"
+  org_type: capital_investor
+  country_iso2: CN
+  sec_cik: null
+  founded_year: 2016
+  official_urls:
+    - "https://en.wikipedia.org/wiki/Liang_Wenfeng"
+
+- id: y-combinator
+  name: "Y Combinator"
+  org_type: capital_investor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2005
+  official_urls:
+    - "https://www.ycombinator.com/"
+
+- id: spacex
+  name: "SpaceX (incl. SpaceX Super Intelligence)"
+  org_type: frontier_lab
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2002
+  official_urls:
+    - "https://x.ai/about"
+
+- id: isomorphic-labs
+  name: "Isomorphic Labs"
+  org_type: frontier_lab
+  country_iso2: GB
+  sec_cik: null
+  founded_year: 2021
+  official_urls:
+    - "https://deepmind.google/about/"

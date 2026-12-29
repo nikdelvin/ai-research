@@ -6023,6 +6023,292 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     }
   }
 
+  // Pass 4aq: Phase 6 / Ring 3B (P6.01) Goldwater-Rule clinical/PII guard, Cohort 1-2 completeness & FK dedupe, non-placeholder orgs, dossier lock, src-p601-* provenance, and P6.01 finding guard
+  const p601Cohort12Ids = [
+    'geoffrey-hinton',
+    'yoshua-bengio',
+    'yann-lecun',
+    'juergen-schmidhuber',
+    'ashish-vaswani',
+    'noam-shazeer',
+    'ilya-sutskever',
+    'john-schulman',
+    'andrej-karpathy',
+    'fei-fei-li',
+    'richard-sutton',
+    'sam-altman',
+    'greg-brockman',
+    'mira-murati',
+    'dario-amodei',
+    'daniela-amodei',
+    'demis-hassabis',
+    'shane-legg',
+    'mark-zuckerberg',
+    'liang-wenfeng',
+    'arthur-mensch',
+    'elon-musk',
+    'mustafa-suleyman'
+  ] as const
+  const p601Cohort12Set = new Set<string>(p601Cohort12Ids)
+  const p601DossierRelPath = 'content/people/cohort-1-2-scientists-and-ai-founders.md'
+  const goldwaterClinicalRe =
+    /\b(narcissistic personality disorder|bipolar disorder|borderline personality|antisocial personality|paranoid schizophrenia|major depressive disorder|psychopath|sociopath|autism spectrum diagnosis|mental illness)\b/i
+  const piiEmailRe = /\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/i
+  const piiSsnRe = /\b\d{3}-\d{2}-\d{4}\b/
+  const piiPhoneRe = /(?:\+\d{1,3}[\s.-]?)?\(?\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}\b/
+
+  if (parsed.key_figures.length > 0) {
+    const figuresById = new Map<string, ParsedRow>()
+    for (let i = 0; i < parsed.key_figures.length; i += 1) {
+      const row = parsed.key_figures[i]
+      if (!row) continue
+      const fid = String(row.id ?? i)
+      figuresById.set(fid, row)
+      const loc = `${loaded.key_figures.filePath}#${fid}`
+
+      // 1. Goldwater-Rule clinical-diagnosis & PII ban across prose fields
+      const proseChunks: string[] = []
+      for (const field of [
+        'formative_background_summary',
+        'personal_growth_trajectory',
+        'decision_style_notes',
+        'governance_control_notes'
+      ] as const) {
+        if (typeof row[field] === 'string') proseChunks.push(row[field])
+      }
+      for (const arrField of ['key_tension_points', 'education_and_mentors'] as const) {
+        const arr = row[arrField]
+        if (Array.isArray(arr)) {
+          for (const item of arr) {
+            if (typeof item === 'string') proseChunks.push(item)
+          }
+        }
+      }
+      for (const text of proseChunks) {
+        const clinHit = text.match(goldwaterClinicalRe)
+        if (clinHit) {
+          errors.push({
+            pass: 'policy',
+            table: 'key_figures',
+            location: loc,
+            message: `Pass 4aq Goldwater-Rule clinical-diagnosis violation: forbidden term "${clinHit[0]}" in prose`
+          })
+        }
+        const piiHit = text.match(piiEmailRe) ?? text.match(piiSsnRe) ?? text.match(piiPhoneRe)
+        if (piiHit) {
+          errors.push({
+            pass: 'policy',
+            table: 'key_figures',
+            location: loc,
+            message: `Pass 4aq Goldwater-Rule PII guard violation: forbidden private contact/ID pattern "${piiHit[0]}"`
+          })
+        }
+      }
+
+      // 2. Array deduplication lock across cohorts, nationality_iso2s, affiliated_org_ids, primary_source_ids
+      for (const arrField of ['cohorts', 'nationality_iso2s', 'affiliated_org_ids', 'primary_source_ids'] as const) {
+        const arr = row[arrField]
+        if (!Array.isArray(arr)) continue
+        const seen = new Set<string>()
+        for (const item of arr) {
+          if (typeof item !== 'string') continue
+          if (seen.has(item)) {
+            errors.push({
+              pass: 'policy',
+              table: 'key_figures',
+              location: loc,
+              message: `Pass 4aq key_figures array deduplication violation: duplicate "${item}" in ${arrField}`
+            })
+          }
+          seen.add(item)
+        }
+      }
+    }
+
+    // 3. Cohort 1-2 completeness, non-placeholder org, and dossier disk lock (gated on full P6.01+ table)
+    if (parsed.key_figures.length >= 34) {
+      for (const slug of p601Cohort12Ids) {
+        const row = figuresById.get(slug)
+        if (!row) {
+          errors.push({
+            pass: 'policy',
+            table: 'key_figures',
+            location: `${loaded.key_figures.filePath}#${slug}`,
+            message: `Pass 4aq Cohort 1-2 completeness violation: missing required figure "${slug}"`
+          })
+          continue
+        }
+        const srcs = Array.isArray(row.primary_source_ids)
+          ? new Set(row.primary_source_ids.filter((v): v is string => typeof v === 'string' && v.trim().length > 0))
+          : new Set<string>()
+        if (srcs.size < 2) {
+          errors.push({
+            pass: 'policy',
+            table: 'key_figures',
+            location: `${loaded.key_figures.filePath}#${slug}`,
+            message: `Pass 4aq Cohort 1-2 provenance violation: "${slug}" requires >= 2 unique primary_source_ids (got ${srcs.size})`
+          })
+        }
+        if (row.primary_org_id === 'other-industry') {
+          errors.push({
+            pass: 'policy',
+            table: 'key_figures',
+            location: `${loaded.key_figures.filePath}#${slug}`,
+            message: `Pass 4aq non-placeholder org violation: "${slug}" may not use primary_org_id "other-industry"`
+          })
+        }
+        if (row.dossier_path !== p601DossierRelPath) {
+          errors.push({
+            pass: 'policy',
+            table: 'key_figures',
+            location: `${loaded.key_figures.filePath}#${slug}`,
+            message: `Pass 4aq dossier_path violation: "${slug}" must point to "${p601DossierRelPath}" (got "${String(row.dossier_path)}")`
+          })
+        }
+      }
+      const dossierAbs = join(rootDir, p601DossierRelPath)
+      if (!existsSync(dossierAbs)) {
+        errors.push({
+          pass: 'policy',
+          table: 'key_figures',
+          location: p601DossierRelPath,
+          message: `Pass 4aq dossier disk lock violation: missing "${p601DossierRelPath}"`
+        })
+      } else {
+        const dossierText = readFileSync(dossierAbs, 'utf-8')
+        if (/file:\/\/\/(?:Users|home)\//i.test(dossierText)) {
+          errors.push({
+            pass: 'policy',
+            table: 'key_figures',
+            location: p601DossierRelPath,
+            message: 'Pass 4aq dossier local-URI violation: contains forbidden file:///(Users|home)/ URI'
+          })
+        }
+      }
+      // Also guard against unexpected non-Cohort-1-2 figures claiming Cohort 1-2 dossier_path with placeholder org
+      for (const [fid, row] of figuresById) {
+        if (
+          !p601Cohort12Set.has(fid) &&
+          row.dossier_path === p601DossierRelPath &&
+          row.primary_org_id === 'other-industry'
+        ) {
+          errors.push({
+            pass: 'policy',
+            table: 'key_figures',
+            location: `${loaded.key_figures.filePath}#${fid}`,
+            message: `Pass 4aq non-placeholder org violation: "${fid}" uses Cohort 1-2 dossier_path with "other-industry"`
+          })
+        }
+      }
+    }
+  }
+
+  // 4. src-p601-* provenance lock (zero canonical_url collision, non-bare-root, metadata_only, zero synthetic SHA)
+  const p601Sources = parsed.sources.filter(
+    (src) => typeof src.source_id === 'string' && src.source_id.startsWith('src-p601-')
+  )
+  if (p601Sources.length > 0) {
+    const p601UrlCounts = new Map<string, number>()
+    for (const src of parsed.sources) {
+      if (typeof src.canonical_url === 'string' && src.canonical_url.length > 0) {
+        p601UrlCounts.set(src.canonical_url, (p601UrlCounts.get(src.canonical_url) ?? 0) + 1)
+      }
+    }
+    for (let i = 0; i < p601Sources.length; i += 1) {
+      const row = p601Sources[i]
+      if (!row) continue
+      const sid = String(row.source_id ?? i)
+      const loc = `${loaded.sources.filePath}#${sid}`
+      const url = typeof row.canonical_url === 'string' ? row.canonical_url : ''
+      if ((p601UrlCounts.get(url) ?? 0) > 1) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4aq src-p601 provenance violation: duplicate canonical_url "${url}" collides with another source row`
+        })
+      }
+      let isBareRoot = false
+      try {
+        const parsedUrl = new URL(url)
+        isBareRoot =
+          parsedUrl.pathname === '/' || parsedUrl.pathname === '/press/' || parsedUrl.pathname === '/investors/'
+      } catch {
+        isBareRoot = true
+      }
+      if (isBareRoot) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4aq src-p601 provenance violation: bare-root canonical_url "${url}"`
+        })
+      }
+      if (row.storage_mode !== 'metadata_only') {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4aq src-p601 provenance violation: storage_mode must be "metadata_only" (got "${String(row.storage_mode)}")`
+        })
+      }
+      if (typeof row.content_sha256 === 'string') {
+        const syntheticHash = createHash('sha256')
+          .update(
+            JSON.stringify({
+              canonical_url: row.canonical_url,
+              source_kind: row.source_kind,
+              title: row.title,
+              authors_or_org: row.authors_or_org,
+              published_at: row.published_at
+            })
+          )
+          .digest('hex')
+        if (row.content_sha256 === syntheticHash) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message:
+              'Pass 4aq src-p601 zero-synthetic-JSON-SHA guard violation: content_sha256 matches synthetic JSON.stringify metadata hash'
+          })
+        }
+      }
+    }
+  }
+
+  // 5. Paper X P6.01 finding completeness & src-p601-* isolation lock
+  const p601Findings = parsed.synthesis_findings.filter((row) => row.step_id === 'P6.01')
+  for (let i = 0; i < p601Findings.length; i += 1) {
+    const row = p601Findings[i]
+    if (!row) continue
+    const fid = String(row.finding_id ?? i)
+    const srcIds = Array.isArray(row.source_ids)
+      ? row.source_ids.filter((v): v is string => typeof v === 'string' && v.trim().length > 0)
+      : []
+    const counterEv = typeof row.counter_evidence_and_limits === 'string' ? row.counter_evidence_and_limits.trim() : ''
+    const falsify = typeof row.falsification_trigger === 'string' ? row.falsification_trigger.trim() : ''
+    if (srcIds.length < 1 || counterEv.length === 0 || falsify.length === 0) {
+      errors.push({
+        pass: 'policy',
+        table: 'synthesis_findings',
+        location: `${loaded.synthesis_findings.filePath}#${fid}`,
+        message:
+          'Pass 4aq Paper X P6.01 finding completeness violation: requires >= 1 source_ids, non-empty counter_evidence_and_limits, and non-empty falsification_trigger'
+      })
+    }
+    for (const sid of srcIds) {
+      if (!sid.startsWith('src-p601-')) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: `${loaded.synthesis_findings.filePath}#${fid}`,
+          message: `Pass 4aq Paper X P6.01 isolation violation: source_id "${sid}" must start with "src-p601-"`
+        })
+      }
+    }
+  }
+
   const totalRows = Object.values(counts).reduce((acc, n) => acc + n, 0)
 
   return {
