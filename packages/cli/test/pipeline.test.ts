@@ -152,12 +152,16 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
         min_blended_3to1_usd: number | null
         human_reading_hour_output_usd: number | null
       }[]
-      expect(bwRows.length).toBe(29)
-      expect(new Set(bwRows.map((r) => r.channel_category)).size).toBe(10)
-      expect(new Set(bwRows.map((r) => r.human_metric_unit)).size).toBe(5)
+      expect(bwRows.length).toBe(47)
+      expect(new Set(bwRows.map((r) => r.channel_category)).size).toBe(11)
+      expect(new Set(bwRows.map((r) => r.human_metric_unit)).size).toBe(6)
       const pairedBw = bwRows.filter((r) => r.ai_metric_value !== null)
-      const humanOnlyBw = bwRows.filter((r) => r.ai_metric_value === null)
+      const rctBw = bwRows.filter((r) => r.channel_category === 'cognitive_prosthetic_rct')
+      const humanOnlyBw = bwRows.filter(
+        (r) => r.ai_metric_value === null && r.channel_category !== 'cognitive_prosthetic_rct'
+      )
       expect(pairedBw.length).toBe(16)
+      expect(rctBw.length).toBe(18)
       expect(humanOnlyBw.length).toBe(13)
       for (const r of pairedBw) {
         expect(r.min_blended_3to1_usd).not.toBeNull()
@@ -165,6 +169,9 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
         expect(r.ratio_direction).toBe(
           r.human_metric_unit === 'ms' ? 'lower_is_better_human_over_ai' : 'higher_is_better_ai_over_human'
         )
+      }
+      for (const r of rctBw) {
+        expect(r.ratio_direction).toBe('signed_rct_effect_pct')
       }
       for (const r of humanOnlyBw) {
         expect(r.ratio_direction).toBe('human_only_baseline')
@@ -10983,6 +10990,123 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       const rep = validateDataset(tmp)
       expect(rep.ok).toBe(false)
       expect(rep.errors.some((e) => e.message.includes('Pass 4bg P8.03 dossier lock violation'))).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  }, 30_000)
+
+  test('Pass 4bh (P8.04): hard-fails on quarantine use, polarity imbalance, CI containment, bad unit, orphan src-p804-*, Finding #92 bleed, pop-neuro myth, and missing monograph anchor', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p804-p4bh-'))
+    try {
+      copyRepoToTmp(tmp)
+
+      const bwPath = join(tmp, 'data', 'cognition', 'human-ai-bandwidth.jsonl')
+      const rows = readFileSync(bwPath, 'utf-8')
+        .split('\n')
+        .filter((l) => l.trim().length > 0)
+        .map((l) => JSON.parse(l) as Record<string, unknown>)
+
+      // (1) Quarantined source ID on RCT row, (3) CI containment violation, (4) non-effect_pct unit on RCT row
+      for (const r of rows) {
+        if (r.obs_id === 'rct-bastani-2025-gpt-base-practice') {
+          r.source_id = 'src-p804-gerlich-eoc-2026'
+        } else if (r.obs_id === 'rct-jabbour-2023-biased-ai-automation-bias') {
+          r.human_metric_value = -25.0
+        } else if (r.obs_id === 'rct-kestin-2025-harvard-physics-time') {
+          r.human_metric_unit = 'wpm'
+        }
+      }
+      // (2) Drop negative RCT rows EXCEPT the CI-containment probe row so < 6 negative triggers polarity balance AND CI containment fires
+      let keptNeg = 0
+      const imbalanced = rows.filter((r) => {
+        if (r.channel_category !== 'cognitive_prosthetic_rct') return true
+        if (r.obs_id === 'rct-jabbour-2023-biased-ai-automation-bias') return true
+        if (Number(r.human_metric_value) < 0) {
+          keptNeg += 1
+          return keptNeg <= 2
+        }
+        return true
+      })
+      writeFileSync(bwPath, `${imbalanced.map((r) => JSON.stringify(r)).join('\n')}\n`, 'utf-8')
+
+      // (5) Unreferenced src-p804-* source with valid lowercase 64-hex SHA
+      const srcPath = join(tmp, 'data', 'observations', 'sources.jsonl')
+      const unrefSrc = {
+        source_id: 'src-p804-orphan-test',
+        source_kind: 'paper',
+        title: 'Unreferenced P8.04 Test Paper',
+        authors_or_org: 'Test Author',
+        published_at: '2024-01-01',
+        captured_at: '2026-12-29T00:00:00Z',
+        canonical_url: 'https://api.openalex.org/works/W6666666666',
+        wayback_url: null,
+        license_spdx: 'CC0-1.0',
+        storage_mode: 'metadata_only',
+        content_sha256: '123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0',
+        local_path: null,
+        citation_count: null,
+        citation_velocity_per_yr: null
+      }
+      writeFileSync(srcPath, `${readFileSync(srcPath, 'utf-8').trimEnd()}\n${JSON.stringify(unrefSrc)}\n`, 'utf-8')
+
+      // (6) Non-src-p804-* bleed and (7) pop-neuroscience myth inside P8.04 finding
+      const findPath = join(tmp, 'data', 'synthesis', 'findings.jsonl')
+      const badFinding = {
+        finding_id: 'find-p804-negative-test',
+        recorded_at: '2026-12-29',
+        step_id: 'P8.04',
+        finding_kind: 'cross_ring_paradox',
+        title: 'Negative Test Invoking Triune Brain Myth',
+        rings: ['3C', '1B'],
+        paper_ids: ['paper_8', 'paper_2'],
+        evidence_tier: 'E4_EMPIRICAL_FORENSIC',
+        confidence_level: 'high',
+        headline_claim: 'Negative unit test confirming Pass 4bh catches bleed and pop-neuroscience myths.',
+        quantitative_effect_summary: '18 RCT rows tested across 8 fault injections.',
+        baseline_or_prior_refuted: 'Allows unverified quarantined sources and cross-phase bleed.',
+        counter_evidence_and_limits:
+          'Synthetic negative test fixture only; never merged into canonical datasets and used exclusively to assert Pass 4bh hard-fail enforcement.',
+        falsification_trigger:
+          'Never merged into canonical; confirms Pass 4bh rejects quarantined IDs, imbalance, CI violations, bleed, myths, and missing anchors.',
+        linked_mechanism_ids: ['mech-evolutionary-recency-inverse-moravec-prosthetic'],
+        linked_blocker_ids: ['blk/verification-gap'],
+        linked_regime_ids: ['regime-b-jagged-tool-ai'],
+        source_ids: ['src-p804-clark-chalmers-1998', 'src-p801-zador-2019']
+      }
+      writeFileSync(findPath, `${readFileSync(findPath, 'utf-8').trimEnd()}\n${JSON.stringify(badFinding)}\n`, 'utf-8')
+
+      // (8) Strip required monograph anchor "Quarantine"
+      const dossierPath = join(tmp, 'content', 'cognition', 'cognitive-prosthetics-synergy-vs-atrophy.md')
+      const stripped = readFileSync(dossierPath, 'utf-8').replace(/quarantine/gi, 'excluded-term')
+      writeFileSync(dossierPath, stripped, 'utf-8')
+
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bh P8.04 quarantine violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bh P8.04 polarity balance violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bh P8.04 CI containment violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bh P8.04 RCT unit violation'))).toBe(true)
+      expect(
+        rep.errors.some((e) =>
+          e.message.includes('Pass 4bh zero-unreferenced src-p804-* linkage violation: "src-p804-orphan-test"')
+        )
+      ).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bh P8.04 source-isolation violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bh anti-pop-science violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bh P8.04 dossier anchor violation'))).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  }, 30_000)
+
+  test('Pass 4bh (P8.04): hard-fails when monograph is missing', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p804-p4bh-missing-'))
+    try {
+      copyRepoToTmp(tmp)
+      rmSync(join(tmp, 'content', 'cognition', 'cognitive-prosthetics-synergy-vs-atrophy.md'), { force: true })
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bh P8.04 dossier lock violation'))).toBe(true)
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }

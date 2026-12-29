@@ -773,3 +773,15 @@
   canonical_targets: ["sources"]
   refresh_cadence: annual
   caveats: "Fetches 40 live-verified OpenAlex CC0 genomics, connectomics, archaeology, gene-culture coevolution, plasticity, and developmental-ML work JSON records (1963-2024; historical date floor >= 1900-01-01, strict expectedDoi verification avoiding two upstream DOI traps, 0 URL collisions preserving dup_urls=4) avoiding paywalled publisher WAF-403 HTML pages. Strictly metadata_only records backing P8.03 monograph and Paper X Finding #91."
+
+- id: cognition-prosthetics-sources
+  name: "Ring 3C Cognitive Prosthetics, Extended Mind, Offloading, Automation Bias & Skill Formation Corpus (OpenAlex CC0)"
+  tier: A4
+  ring: "3C"
+  auth_mode: none
+  format: "OpenAlex CC0 Work JSON"
+  license_spdx: "CC0-1.0"
+  endpoint_or_url: "https://api.openalex.org/works"
+  canonical_targets: ["human_ai_bandwidth", "sources"]
+  refresh_cadence: annual
+  caveats: "Fetches 48 live-verified OpenAlex CC0 cognitive-science, HCI, clinical, and economics work JSON records (1983-2026; historical date floor >= 1900-01-01, strict expectedDoi verification avoiding 3 upstream DOI/ID traps, 0 URL collisions preserving dup_urls=4) and emits 18 balanced cognitive_prosthetic_rct rows (9 positive / 9 negative, effect_pct; 4 quarantined EoC/Retraction/Preprint-critique records excluded from metrics by Pass 4bh). Strictly metadata_only records backing P8.04 monograph and Paper X Finding #92."

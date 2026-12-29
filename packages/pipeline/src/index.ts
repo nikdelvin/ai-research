@@ -7,6 +7,7 @@ import { browsergymAdapter } from './adapters/browsergym.ts'
 import { cloudflareRadarAdapter } from './adapters/cloudflare-radar.ts'
 import { cognitionBandwidthAdapter } from './adapters/cognition-bandwidth.ts'
 import { cognitionGenomicRecyclingAdapter } from './adapters/cognition-genomic-recycling.ts'
+import { cognitionProstheticsAdapter } from './adapters/cognition-prosthetics.ts'
 import { cognitionSubsystemsAdapter } from './adapters/cognition-subsystems.ts'
 import { commonCrawlAdapter } from './adapters/common-crawl.ts'
 import { coreProvidersAdapter } from './adapters/core-providers.ts'
@@ -137,7 +138,7 @@ export interface AdapterListing {
 }
 
 /**
- * Canonical registry of production sync adapters (populated across P2.02 - P8.03).
+ * Canonical registry of production sync adapters (populated across P2.02 - P8.04).
  */
 export const ADAPTER_REGISTRY: readonly SyncAdapter[] = [
   epochModelsAdapter,
@@ -198,7 +199,8 @@ export const ADAPTER_REGISTRY: readonly SyncAdapter[] = [
   metascienceMineralsAdapter,
   cognitionSubsystemsAdapter,
   cognitionBandwidthAdapter,
-  cognitionGenomicRecyclingAdapter
+  cognitionGenomicRecyclingAdapter,
+  cognitionProstheticsAdapter
 ]
 
 export const getAdapterById = (id: string): SyncAdapter | undefined => ADAPTER_REGISTRY.find((a) => a.id === id)
@@ -342,6 +344,7 @@ export * from './adapters/browsergym.ts'
 export * from './adapters/cloudflare-radar.ts'
 export * from './adapters/cognition-bandwidth.ts'
 export * from './adapters/cognition-genomic-recycling.ts'
+export * from './adapters/cognition-prosthetics.ts'
 export * from './adapters/cognition-subsystems.ts'
 export * from './adapters/common-crawl.ts'
 export * from './adapters/core-providers.ts'

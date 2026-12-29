@@ -12358,6 +12358,488 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     }
   }
 
+  // Pass 4bh: Ring 3C P8.04 Cognitive Prosthetics (Extended Mind vs. Offloading, Automation Bias & Atrophy) Guardrails
+  const p4bhRctRows = parsed.human_ai_bandwidth.filter((r) => r.channel_category === 'cognitive_prosthetic_rct')
+  const p4bhSources = parsed.sources.filter(
+    (r) => typeof r.source_id === 'string' && r.source_id.startsWith('src-p804-')
+  )
+  const p4bhFindings = parsed.synthesis_findings.filter((r) => r.step_id === 'P8.04')
+  const p4bhQuarantinedSet = new Set([
+    'src-p804-kosmyna-2025',
+    'src-p804-kosmyna-comment-2026',
+    'src-p804-gerlich-eoc-2026',
+    'src-p804-wang-fan-retraction-2026'
+  ])
+  const p4bhPopMythRe =
+    /left[- ]brain\s*\/\s*right[- ]brain|\btriune brain\b|\breptilian brain\b|\b10%\s+of\s+the\s+brain\b|\bphrenology\b/i
+  if (p4bhRctRows.length > 0 || p4bhSources.length > 0 || p4bhFindings.length > 0) {
+    // Guard 1: Complete 11/11 categories, 6/6 units, signed effect_pct invariants & balanced polarity (>=6+ / >=6-)
+    const reqP804Categories = [
+      'visual_classification',
+      'auditory_comprehension',
+      'speech_production',
+      'silent_reading',
+      'inner_speech',
+      'conscious_throughput',
+      'raw_sensory_input',
+      'proprioceptive_motor_control',
+      'llm_text_generation',
+      'llm_context_ingestion',
+      'cognitive_prosthetic_rct'
+    ]
+    const reqP804Units = ['wpm', 'bits_per_sec', 'ms', 'watts', 'pct_accuracy', 'effect_pct']
+    if (parsed.human_ai_bandwidth.length < 47) {
+      errors.push({
+        pass: 'policy',
+        table: 'human_ai_bandwidth',
+        location: loaded.human_ai_bandwidth.filePath,
+        message: `Pass 4bh P8.04 row count violation: expected >= 47 human_ai_bandwidth rows, got ${parsed.human_ai_bandwidth.length}`
+      })
+    }
+    if (p4bhRctRows.length < 18) {
+      errors.push({
+        pass: 'policy',
+        table: 'human_ai_bandwidth',
+        location: loaded.human_ai_bandwidth.filePath,
+        message: `Pass 4bh P8.04 RCT count violation: expected >= 18 cognitive_prosthetic_rct rows, got ${p4bhRctRows.length}`
+      })
+    }
+    const seenCats = new Set(parsed.human_ai_bandwidth.map((r) => String(r.channel_category ?? '')))
+    const seenUnits = new Set(parsed.human_ai_bandwidth.map((r) => String(r.human_metric_unit ?? '')))
+    for (const c of reqP804Categories) {
+      if (!seenCats.has(c)) {
+        errors.push({
+          pass: 'policy',
+          table: 'human_ai_bandwidth',
+          location: loaded.human_ai_bandwidth.filePath,
+          message: `Pass 4bh P8.04 category coverage violation: missing channel_category "${c}"`
+        })
+      }
+    }
+    for (const u of reqP804Units) {
+      if (!seenUnits.has(u)) {
+        errors.push({
+          pass: 'policy',
+          table: 'human_ai_bandwidth',
+          location: loaded.human_ai_bandwidth.filePath,
+          message: `Pass 4bh P8.04 unit coverage violation: missing human_metric_unit "${u}"`
+        })
+      }
+    }
+
+    let p4bhPositiveCount = 0
+    let p4bhNegativeCount = 0
+    for (const row of parsed.human_ai_bandwidth) {
+      const obsId = String(row.obs_id ?? '?')
+      const loc = `${loaded.human_ai_bandwidth.filePath}#${obsId}`
+      const isRct = row.channel_category === 'cognitive_prosthetic_rct'
+      const unit = String(row.human_metric_unit ?? '')
+
+      // Guard 2a: Mechanical quarantine ban across all human_ai_bandwidth rows
+      for (const field of ['source_id', 'independent_source_id'] as const) {
+        const sid = typeof row[field] === 'string' ? row[field] : null
+        if (sid && p4bhQuarantinedSet.has(sid)) {
+          errors.push({
+            pass: 'policy',
+            table: 'human_ai_bandwidth',
+            location: `${loc}.${field}`,
+            message: `Pass 4bh P8.04 quarantine violation: quarantined QC source "${sid}" is banned from human_ai_bandwidth`
+          })
+        }
+      }
+
+      if (!isRct && unit === 'effect_pct') {
+        errors.push({
+          pass: 'policy',
+          table: 'human_ai_bandwidth',
+          location: `${loc}.human_metric_unit`,
+          message: `Pass 4bh P8.04 unit isolation violation: non-RCT row "${obsId}" cannot use human_metric_unit="effect_pct"`
+        })
+      }
+      if (!isRct) continue
+
+      const val = Number(row.human_metric_value)
+      if (val > 0) p4bhPositiveCount += 1
+      if (val < 0) p4bhNegativeCount += 1
+      if (unit !== 'effect_pct') {
+        errors.push({
+          pass: 'policy',
+          table: 'human_ai_bandwidth',
+          location: `${loc}.human_metric_unit`,
+          message: `Pass 4bh P8.04 RCT unit violation: "${obsId}" requires human_metric_unit="effect_pct" (got "${unit}")`
+        })
+      }
+      if (row.ai_comparator_model_id !== null && row.ai_comparator_model_id !== undefined) {
+        errors.push({
+          pass: 'policy',
+          table: 'human_ai_bandwidth',
+          location: `${loc}.ai_comparator_model_id`,
+          message: `Pass 4bh P8.04 RCT silicon-field violation: "${obsId}" must keep ai_comparator_model_id=null`
+        })
+      }
+      if (
+        (row.ai_metric_value !== null && row.ai_metric_value !== undefined) ||
+        (row.ai_metric_unit !== null && row.ai_metric_unit !== undefined) ||
+        (row.silicon_to_human_ratio !== null && row.silicon_to_human_ratio !== undefined)
+      ) {
+        errors.push({
+          pass: 'policy',
+          table: 'human_ai_bandwidth',
+          location: loc,
+          message: `Pass 4bh P8.04 RCT silicon-field violation: "${obsId}" must keep ai_metric_value, ai_metric_unit, and silicon_to_human_ratio null`
+        })
+      }
+      if (!Number.isFinite(val) || Math.abs(val) > 300) {
+        errors.push({
+          pass: 'policy',
+          table: 'human_ai_bandwidth',
+          location: `${loc}.human_metric_value`,
+          message: `Pass 4bh P8.04 RCT magnitude violation: "${obsId}" effect_pct=${val} exceeds |300%| bound`
+        })
+      }
+      const ciLow = row.human_ci_or_range_low
+      const ciHigh = row.human_ci_or_range_high
+      if (typeof ciLow === 'number' && typeof ciHigh === 'number' && (val < ciLow || val > ciHigh)) {
+        errors.push({
+          pass: 'policy',
+          table: 'human_ai_bandwidth',
+          location: `${loc}.human_metric_value`,
+          message: `Pass 4bh P8.04 CI containment violation: "${obsId}" value=${val} falls outside [${ciLow}, ${ciHigh}]`
+        })
+      }
+      const counterEv =
+        typeof row.counter_evidence_and_limits === 'string' ? row.counter_evidence_and_limits.trim() : ''
+      if (counterEv.length < 100) {
+        errors.push({
+          pass: 'policy',
+          table: 'human_ai_bandwidth',
+          location: `${loc}.counter_evidence_and_limits`,
+          message: `Pass 4bh P8.04 counter-evidence length violation: "${obsId}" requires >= 100 chars (got ${counterEv.length})`
+        })
+      }
+      for (const field of [
+        'task_or_channel_name',
+        'population_or_phenomenon_notes',
+        'counter_evidence_and_limits'
+      ] as const) {
+        const text = typeof row[field] === 'string' ? row[field] : ''
+        if (p4bhPopMythRe.test(text)) {
+          errors.push({
+            pass: 'policy',
+            table: 'human_ai_bandwidth',
+            location: `${loc}.${field}`,
+            message: `Pass 4bh anti-pop-science violation: banned pop-neuroscience myth detected in "${field}"`
+          })
+        }
+      }
+    }
+    if (p4bhPositiveCount < 6 || p4bhNegativeCount < 6) {
+      errors.push({
+        pass: 'policy',
+        table: 'human_ai_bandwidth',
+        location: loaded.human_ai_bandwidth.filePath,
+        message: `Pass 4bh P8.04 polarity balance violation: requires >= 6 positive and >= 6 negative cognitive_prosthetic_rct rows (got ${p4bhPositiveCount} positive, ${p4bhNegativeCount} negative)`
+      })
+    }
+
+    // Guard 3: src-p804-* provenance, zero-dup URL, lowercase 64-hex SHA, zero synthetic/repeated SHA & 100% linkage
+    if (p4bhSources.length < 48) {
+      errors.push({
+        pass: 'policy',
+        table: 'sources',
+        location: loaded.sources.filePath,
+        message: `Pass 4bh P8.04 source count violation: expected >= 48 src-p804-* rows, got ${p4bhSources.length}`
+      })
+    }
+    const p4bhUrlOwners = new Map<string, string[]>()
+    for (const row of parsed.sources) {
+      const url = typeof row.canonical_url === 'string' ? row.canonical_url : ''
+      if (!url) continue
+      const arr = p4bhUrlOwners.get(url) ?? []
+      arr.push(String(row.source_id ?? '?'))
+      p4bhUrlOwners.set(url, arr)
+    }
+    const p4bhCitedIds = new Set<string>()
+    for (const row of parsed.human_ai_bandwidth) {
+      if (typeof row.source_id === 'string') p4bhCitedIds.add(row.source_id)
+      if (typeof row.independent_source_id === 'string') p4bhCitedIds.add(row.independent_source_id)
+    }
+    for (const row of p4bhFindings) {
+      if (Array.isArray(row.source_ids)) {
+        for (const sid of row.source_ids) {
+          if (typeof sid === 'string') p4bhCitedIds.add(sid)
+        }
+      }
+    }
+    const p4bhLowerHexShaRe = /^[0-9a-f]{64}$/
+    for (const row of p4bhSources) {
+      const sid = String(row.source_id ?? '?')
+      const loc = `${loaded.sources.filePath}#${sid}`
+      const url = typeof row.canonical_url === 'string' ? row.canonical_url : ''
+      const owners = p4bhUrlOwners.get(url) ?? []
+      if (owners.length > 1) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4bh P8.04 provenance violation: duplicate canonical_url "${url}" shared by ${owners.join(', ')}`
+        })
+      }
+      try {
+        if (new URL(url).pathname === '/') {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message: `Pass 4bh P8.04 provenance violation: bare-root canonical_url "${url}"`
+          })
+        }
+      } catch {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4bh P8.04 provenance violation: invalid canonical_url "${url}"`
+        })
+      }
+      if (typeof row.content_sha256 !== 'string' || !p4bhLowerHexShaRe.test(row.content_sha256)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4bh P8.04 SHA-256 format violation: "${sid}" requires lowercase 64-hex content_sha256`
+        })
+      } else {
+        if (p4bdRepeatedShaRe.test(row.content_sha256)) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message: `Pass 4bh P8.04 repeated-char SHA violation on "${sid}"`
+          })
+        }
+        const syntheticHash = createHash('sha256')
+          .update(
+            JSON.stringify({
+              canonical_url: row.canonical_url,
+              source_kind: row.source_kind,
+              title: row.title,
+              authors_or_org: row.authors_or_org,
+              published_at: row.published_at
+            })
+          )
+          .digest('hex')
+        if (row.content_sha256 === syntheticHash) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message:
+              'Pass 4bh P8.04 zero-synthetic-JSON-SHA guard violation: content_sha256 matches synthetic JSON.stringify metadata hash'
+          })
+        }
+      }
+      if (!p4bhCitedIds.has(sid)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4bh zero-unreferenced src-p804-* linkage violation: "${sid}" is not cited by any human_ai_bandwidth or P8.04 synthesis_findings row`
+        })
+      }
+      const mode = String(row.storage_mode ?? '')
+      const spdx = String(row.license_spdx ?? '')
+      const allowedMode =
+        mode === 'metadata_only' ||
+        mode === 'structured_digest_only' ||
+        (mode === 'full_markdown_snapshot' && PERMISSIVE_SNAPSHOT_SET.has(spdx))
+      if (!allowedMode) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4bh P8.04 storage_mode violation: "${sid}" has disallowed storage_mode="${mode}" with license_spdx="${spdx}"`
+        })
+      }
+    }
+
+    // Guard 4: Paper X Finding #92 (P8.04) isolation, completeness & anti-pop-science lock
+    if (p4bhFindings.length === 0) {
+      errors.push({
+        pass: 'policy',
+        table: 'synthesis_findings',
+        location: loaded.synthesis_findings.filePath,
+        message: 'Pass 4bh P8.04 Paper X finding violation: missing synthesis_findings entry with step_id="P8.04"'
+      })
+    }
+    for (const row of p4bhFindings) {
+      const fid = String(row.finding_id ?? '?')
+      const loc = `${loaded.synthesis_findings.filePath}#${fid}`
+      const srcIds = Array.isArray(row.source_ids)
+        ? row.source_ids.filter((v): v is string => typeof v === 'string')
+        : []
+      const nonP804 = srcIds.filter((s) => !s.startsWith('src-p804-'))
+      if (nonP804.length > 0) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: loc,
+          message: `Pass 4bh P8.04 source-isolation violation: finding cites non-src-p804-* source(s) ${JSON.stringify(nonP804)}`
+        })
+      }
+      const baseline = typeof row.baseline_or_prior_refuted === 'string' ? row.baseline_or_prior_refuted.trim() : ''
+      if (baseline.length < 20) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: `${loc}.baseline_or_prior_refuted`,
+          message: `Pass 4bh P8.04 baseline_or_prior_refuted violation: requires >= 20 non-null chars (got ${baseline.length})`
+        })
+      }
+      const counterEv =
+        typeof row.counter_evidence_and_limits === 'string' ? row.counter_evidence_and_limits.trim() : ''
+      if (counterEv.length < 120) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: `${loc}.counter_evidence_and_limits`,
+          message: `Pass 4bh P8.04 counter-evidence length violation: requires >= 120 chars (got ${counterEv.length})`
+        })
+      }
+      const falsify = typeof row.falsification_trigger === 'string' ? row.falsification_trigger.trim() : ''
+      if (falsify.length < 80) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: `${loc}.falsification_trigger`,
+          message: `Pass 4bh P8.04 falsification_trigger length violation: requires >= 80 chars (got ${falsify.length})`
+        })
+      }
+      for (const field of [
+        'title',
+        'headline_claim',
+        'quantitative_effect_summary',
+        'baseline_or_prior_refuted',
+        'counter_evidence_and_limits'
+      ] as const) {
+        const val = typeof row[field] === 'string' ? row[field] : ''
+        if (p4bhPopMythRe.test(val)) {
+          errors.push({
+            pass: 'policy',
+            table: 'synthesis_findings',
+            location: `${loc}.${field}`,
+            message: `Pass 4bh anti-pop-science violation: banned pop-neuroscience myth detected in "${field}"`
+          })
+        }
+      }
+    }
+
+    // Guard 5: Monograph existence, size, encoding, hygiene & required section anchors
+    const p4bhDossierRel = 'content/cognition/cognitive-prosthetics-synergy-vs-atrophy.md'
+    const p4bhDossierAbs = join(rootDir, p4bhDossierRel)
+    if (!existsSync(p4bhDossierAbs)) {
+      errors.push({
+        pass: 'policy',
+        table: 'synthesis_findings',
+        location: p4bhDossierRel,
+        message: `Pass 4bh P8.04 dossier lock violation: missing "${p4bhDossierRel}"`
+      })
+    } else {
+      const text = readFileSync(p4bhDossierAbs, 'utf-8')
+      if (Buffer.byteLength(text, 'utf-8') < 6000) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: p4bhDossierRel,
+          message: `Pass 4bh P8.04 dossier size violation: "${p4bhDossierRel}" is under 6,000 bytes`
+        })
+      }
+      if (p4bdLocalUriRe.test(text)) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: p4bhDossierRel,
+          message: `Pass 4bh P8.04 dossier portability violation: local file:// URI found in "${p4bhDossierRel}"`
+        })
+      }
+      if (text.includes('\uFFFD')) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: p4bhDossierRel,
+          message: `Pass 4bh P8.04 dossier encoding violation: U+FFFD found in "${p4bhDossierRel}"`
+        })
+      }
+      for (let i = 0; i < text.length; i += 1) {
+        const code = text.charCodeAt(i)
+        if ((code >= 0 && code <= 8) || code === 11 || code === 12 || (code >= 14 && code <= 31)) {
+          errors.push({
+            pass: 'policy',
+            table: 'synthesis_findings',
+            location: p4bhDossierRel,
+            message: `Pass 4bh P8.04 dossier encoding violation: disallowed control char 0x${code.toString(16)} in "${p4bhDossierRel}"`
+          })
+          break
+        }
+      }
+      if (p4bdBashDollarRe.test(text)) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: p4bhDossierRel,
+          message: `Pass 4bh P8.04 dossier hygiene violation: bash-$-corrupted magnitude token in "${p4bhDossierRel}"`
+        })
+      }
+      const lowerText = text.toLowerCase()
+      for (const anchor of [
+        'Extended Mind',
+        'Automation Bias',
+        'Apprenticeship Cliff',
+        'Quarantine',
+        'Counter-Evidence',
+        'Falsification'
+      ]) {
+        if (!lowerText.includes(anchor.toLowerCase())) {
+          errors.push({
+            pass: 'policy',
+            table: 'synthesis_findings',
+            location: p4bhDossierRel,
+            message: `Pass 4bh P8.04 dossier anchor violation: missing required section anchor "${anchor}"`
+          })
+        }
+      }
+    }
+
+    // Guard 6: Prerequisite non-regression lock
+    if (parsed.brain_subsystems.length < 12) {
+      errors.push({
+        pass: 'policy',
+        table: 'brain_subsystems',
+        location: loaded.brain_subsystems.filePath,
+        message: `Pass 4bh P8.04 prerequisite non-regression violation: expected >= 12 brain_subsystems rows, got ${parsed.brain_subsystems.length}`
+      })
+    }
+    const nonRctBwCount = parsed.human_ai_bandwidth.filter(
+      (r) => r.channel_category !== 'cognitive_prosthetic_rct'
+    ).length
+    if (nonRctBwCount < 29) {
+      errors.push({
+        pass: 'policy',
+        table: 'human_ai_bandwidth',
+        location: loaded.human_ai_bandwidth.filePath,
+        message: `Pass 4bh P8.04 prerequisite non-regression violation: expected >= 29 non-RCT human_ai_bandwidth rows, got ${nonRctBwCount}`
+      })
+    }
+    if (parsed.real_world_rcts.length < 71) {
+      errors.push({
+        pass: 'policy',
+        table: 'real_world_rcts',
+        location: loaded.real_world_rcts.filePath,
+        message: `Pass 4bh P8.04 prerequisite non-regression violation: expected >= 71 real_world_rcts rows, got ${parsed.real_world_rcts.length}`
+      })
+    }
+  }
+
   const totalRows = Object.values(counts).reduce((acc, n) => acc + n, 0)
 
   return {
