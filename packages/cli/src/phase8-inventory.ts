@@ -105,10 +105,12 @@ const cell = (
 
 const hasText = (val: string | null | undefined): val is string => typeof val === 'string' && val.trim().length > 0
 
+const GENERIC_HUB_PATHS = new Set(['', '/', '/press', '/press/', '/investors', '/investors/'])
+
 const isBareRootUrl = (rawUrl: string): boolean => {
   try {
     const u = new URL(rawUrl)
-    return u.pathname === '/' || u.pathname === '/press/' || u.pathname === '/investors/'
+    return GENERIC_HUB_PATHS.has(u.pathname.trim().toLowerCase())
   } catch {
     return true
   }

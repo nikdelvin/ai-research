@@ -11494,8 +11494,33 @@ export const validateDataset = (rootDir: string): ValidationReport => {
           message: `Pass 4be bandwidth basis violation: behavioral/cortical output bandwidth ${bw} bits/s exceeds 1,000 bits/s cap (peripheral nerve splicing forbidden)`
         })
       }
-      if (row.metabolic_power_share_pct_est === null || row.metabolic_power_share_pct_est === undefined) {
+      const latLow = row.processing_latency_ms_low
+      const latHigh = row.processing_latency_ms_high
+      if (
+        typeof latLow !== 'number' ||
+        typeof latHigh !== 'number' ||
+        !Number.isFinite(latLow) ||
+        !Number.isFinite(latHigh) ||
+        latLow <= 0 ||
+        latLow > latHigh
+      ) {
+        errors.push({
+          pass: 'policy',
+          table: 'brain_subsystems',
+          location: loc,
+          message: `Pass 4be latency bounds violation: "${id}" requires finite positive ordered processing_latency_ms_low <= processing_latency_ms_high (got ${String(latLow)}..${String(latHigh)})`
+        })
+      }
+      const power = row.metabolic_power_share_pct_est
+      if (power === null || power === undefined) {
         p4beMetabolicNulls += 1
+      } else if (typeof power !== 'number' || !Number.isFinite(power) || power <= 0 || power > 100) {
+        errors.push({
+          pass: 'policy',
+          table: 'brain_subsystems',
+          location: `${loc}.metabolic_power_share_pct_est`,
+          message: `Pass 4be metabolic power violation: "${id}" non-null metabolic_power_share_pct_est must satisfy 0 < power <= 100 (got ${String(power)})`
+        })
       }
     }
     if (p4beMetabolicNulls < 3) {
@@ -13380,12 +13405,65 @@ export const validateDataset = (rootDir: string): ValidationReport => {
           message: `Pass 4bj P8.06 probability band violation: requires strict low < prob < high (got low=${String(pLow)}, prob=${String(pMid)}, high=${String(pHigh)})`
         })
       }
+      if (row.issuer_org_id !== null && row.issuer_org_id !== undefined) {
+        errors.push({
+          pass: 'policy',
+          table: 'forecasts',
+          location: `${loc}.issuer_org_id`,
+          message: `Pass 4bj P8.06 preregistered issuer violation: "${fid}" ai_research_preregistered row requires issuer_org_id=null (got ${String(row.issuer_org_id)})`
+        })
+      }
     }
     const r3cPairedClusters = new Set<string>()
-    for (const row of r3cExternal) {
+    for (let i = 0; i < r3cExternal.length; i += 1) {
+      const row = r3cExternal[i]
+      if (!row) continue
+      const fid = String(row.forecast_id ?? i)
+      const loc = `${loaded.forecasts.filePath}#${fid}`
       const cluster = typeof row.question_cluster_id === 'string' ? row.question_cluster_id.trim() : ''
       if (cluster.length > 0 && r3cPreregClusters.has(cluster)) {
         r3cPairedClusters.add(cluster)
+      }
+      const linkedBlockers = Array.isArray(row.linked_blocker_ids)
+        ? row.linked_blocker_ids.filter((v): v is string => typeof v === 'string' && v.trim().length > 0)
+        : []
+      const linkedRegimes = Array.isArray(row.linked_regime_ids)
+        ? row.linked_regime_ids.filter((v): v is string => typeof v === 'string' && v.trim().length > 0)
+        : []
+      if (linkedBlockers.length === 0 || linkedRegimes.length === 0) {
+        errors.push({
+          pass: 'policy',
+          table: 'forecasts',
+          location: loc,
+          message: `Pass 4bj P8.06 external linkage violation: "${fid}" requires >= 1 linked_blocker_ids (got ${linkedBlockers.length}) and >= 1 linked_regime_ids (got ${linkedRegimes.length})`
+        })
+      }
+      const pLow = typeof row.probability_low_0_to_1 === 'number' ? row.probability_low_0_to_1 : null
+      const pMid = typeof row.probability_0_to_1 === 'number' ? row.probability_0_to_1 : Number.NaN
+      const pHigh = typeof row.probability_high_0_to_1 === 'number' ? row.probability_high_0_to_1 : null
+      if ((pLow === null) !== (pHigh === null)) {
+        errors.push({
+          pass: 'policy',
+          table: 'forecasts',
+          location: loc,
+          message: `Pass 4bj P8.06 external probability band violation: "${fid}" forbids partial one-sided band (got low=${String(pLow)}, prob=${String(pMid)}, high=${String(pHigh)})`
+        })
+      } else if (pLow === null && pHigh === null) {
+        if (row.forecaster_type !== 'metaculus_community') {
+          errors.push({
+            pass: 'policy',
+            table: 'forecasts',
+            location: loc,
+            message: `Pass 4bj P8.06 external probability band violation: "${fid}" null band allowed only for forecaster_type="metaculus_community" (got "${String(row.forecaster_type)}")`
+          })
+        }
+      } else if (pLow !== null && pHigh !== null && !(pLow < pMid && pMid < pHigh)) {
+        errors.push({
+          pass: 'policy',
+          table: 'forecasts',
+          location: loc,
+          message: `Pass 4bj P8.06 external probability band violation: "${fid}" requires strict low < prob < high (got low=${String(pLow)}, prob=${String(pMid)}, high=${String(pHigh)})`
+        })
       }
     }
     if (r3cPairedClusters.size < 3) {
@@ -13415,6 +13493,14 @@ export const validateDataset = (rootDir: string): ValidationReport => {
       if (!row) continue
       const fid = String(row.forecast_id ?? i)
       const loc = `${loaded.forecasts.filePath}#${fid}`
+      if (row.source_id === 'src-p806-mc-4966-neuralink-fda') {
+        errors.push({
+          pass: 'policy',
+          table: 'forecasts',
+          location: `${loc}.source_id`,
+          message: `Pass 4bj P8.06 quarantined source violation: "${fid}" must not cite WAF-403 placeholder "src-p806-mc-4966-neuralink-fda"`
+        })
+      }
       for (const field of [
         'question_text',
         'resolution_criteria_summary',
@@ -13797,6 +13883,7 @@ export const validateDataset = (rootDir: string): ValidationReport => {
       arr.push(String(row.source_id ?? '?'))
       p4bkUrlOwners.set(url, arr)
     }
+    const p4bkGenericHubPaths = new Set(['', '/', '/press', '/press/', '/investors', '/investors/'])
     for (const row of p4bkSources) {
       const sid = String(row.source_id ?? '?')
       const loc = `${loaded.sources.filePath}#${sid}`
@@ -13812,7 +13899,7 @@ export const validateDataset = (rootDir: string): ValidationReport => {
       }
       try {
         const parsedUrl = new URL(url)
-        if (parsedUrl.pathname === '/' || parsedUrl.pathname === '/press/' || parsedUrl.pathname === '/investors/') {
+        if (p4bkGenericHubPaths.has(parsedUrl.pathname.trim().toLowerCase())) {
           errors.push({
             pass: 'policy',
             table: 'sources',

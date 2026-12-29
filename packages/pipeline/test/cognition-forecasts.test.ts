@@ -183,6 +183,49 @@ describe('P8.06 cognition-forecasts adapter & pure parsers', () => {
     }
   })
 
+  test('parseMetaculusSsrSummary extracts string, numeric, and null resolution past 2500-char offset while ignoring earlier i18n decoy', () => {
+    const sha = 'e'.repeat(64)
+    const spec = COGNITION_FORECASTS_METACULUS_SPECS[3]
+    expect(spec).toBeDefined()
+    if (!spec) return
+
+    const buildWithOffsetResolution = (padLen: number, rawResolutionJson: string): string => {
+      const i18n = String.raw`recency_weighted\":\"Recency weighted\",\"resolution\":\"resolution\"`
+      const descPad = 'd'.repeat(padLen)
+      const qMeta = `"id":${spec.questionId},"title":"Offset Resolution Fixture","created_at":"${spec.fallbackPublishedAt}T00:00:00Z","description":"${descPad}","resolution":${rawResolutionJson}`
+      const nullRec = `"recency_weighted":{"history":[],"latest":null}`
+      const liveRec = `"scaling":{"range_min":0,"range_max":1,"continuous_range":[0,0.5,1]},"recency_weighted":{"history":[],"latest":{"forecaster_count":120,"centers":[0.5],"interval_lower_bounds":[0.2],"interval_upper_bounds":[0.8],"forecast_values":[0.1,0.5,0.9]}}`
+      const escaped = `{${qMeta},${nullRec},${liveRec}}`.replace(/"/g, '\\"')
+      const padding = 'x'.repeat(105_000)
+      return `<!doctype html><html><body><script>${i18n}</script><script>${escaped}</script><!--${padding}--></body></html>`
+    }
+
+    const isoRes = parseMetaculusSsrSummary(
+      spec,
+      buildWithOffsetResolution(3500, '"2024-01-28T12:00:00+00:00"'),
+      '2026-12-29T00:00:00Z',
+      sha
+    )
+    expect(isoRes.valid).toBe(true)
+    expect(isoRes.summary?.resolution).toBe('2024-01-28T12:00:00+00:00')
+
+    for (const [raw, expected] of [
+      ['42.5', 42.5],
+      ['0', 0],
+      ['-1.25', -1.25]
+    ] as const) {
+      const numRes = parseMetaculusSsrSummary(spec, buildWithOffsetResolution(3500, raw), '2026-12-29T00:00:00Z', sha)
+      expect(numRes.valid).toBe(true)
+      expect(numRes.summary?.resolution).toBe(expected)
+    }
+
+    for (const raw of ['null', '"null"']) {
+      const nullRes = parseMetaculusSsrSummary(spec, buildWithOffsetResolution(3100, raw), '2026-12-29T00:00:00Z', sha)
+      expect(nullRes.valid).toBe(true)
+      expect(nullRes.summary?.resolution).toBeNull()
+    }
+  })
+
   test('31 unique src-p806-* specs have 0 canonical_url collisions against non-p806 sources.jsonl rows', () => {
     expect(COGNITION_FORECASTS_OPENALEX_SPECS.length).toBe(21)
     expect(COGNITION_FORECASTS_CLINICAL_TRIALS_SPECS.length).toBe(4)

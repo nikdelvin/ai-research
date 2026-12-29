@@ -145,6 +145,9 @@ describe('phase8-inventory — 7-domain Phase 8 epistemic coverage & zero-gap lo
       const urlRow403 = candidates[5]
       const urlRow429 = candidates[6]
       const unallowNullRow = candidates[7]
+      const pressNoSlashRow = candidates[8]
+      const pressUpperRow = candidates[9]
+      const investorsNoSlashRow = candidates[10]
       expect(synShaRow).toBeDefined()
       expect(repShaRow).toBeDefined()
       expect(bareUrlRow).toBeDefined()
@@ -153,6 +156,9 @@ describe('phase8-inventory — 7-domain Phase 8 epistemic coverage & zero-gap lo
       expect(urlRow403).toBeDefined()
       expect(urlRow429).toBeDefined()
       expect(unallowNullRow).toBeDefined()
+      expect(pressNoSlashRow).toBeDefined()
+      expect(pressUpperRow).toBeDefined()
+      expect(investorsNoSlashRow).toBeDefined()
 
       const db = new Database(clonedDbPath)
       let url404 = ''
@@ -196,6 +202,18 @@ describe('phase8-inventory — 7-domain Phase 8 epistemic coverage & zero-gap lo
         db.query('UPDATE sources SET canonical_url = ? WHERE source_id = ?').run(
           'https://example.org/',
           bareUrlRow?.entity_id ?? ''
+        )
+        db.query('UPDATE sources SET canonical_url = ? WHERE source_id = ?').run(
+          'https://example.org/press',
+          pressNoSlashRow?.entity_id ?? ''
+        )
+        db.query('UPDATE sources SET canonical_url = ? WHERE source_id = ?').run(
+          'https://example.org/PRESS/',
+          pressUpperRow?.entity_id ?? ''
+        )
+        db.query('UPDATE sources SET canonical_url = ? WHERE source_id = ?').run(
+          'https://example.org/investors',
+          investorsNoSlashRow?.entity_id ?? ''
         )
         db.query('UPDATE sources SET content_sha256 = NULL WHERE source_id IN (?, ?, ?, ?)').run(
           urlRow404?.entity_id ?? '',
@@ -255,7 +273,7 @@ describe('phase8-inventory — 7-domain Phase 8 epistemic coverage & zero-gap lo
       )
 
       const tampered = buildPhase8CoverageInventory(REPO_ROOT, clonedDbPath, { extraMetaDirs: [tmpMetaDir] })
-      expect(tampered.epistemicTotals.unfilled_gap.count).toBeGreaterThanOrEqual(13)
+      expect(tampered.epistemicTotals.unfilled_gap.count).toBeGreaterThanOrEqual(16)
 
       const findSrc = (sid: string | undefined) =>
         tampered.rows.find((r) => r.domain === 'sources' && r.entity_id === sid)
@@ -270,6 +288,9 @@ describe('phase8-inventory — 7-domain Phase 8 epistemic coverage & zero-gap lo
         display: 'repeated_char_sha'
       })
       expect(findSrc(bareUrlRow?.entity_id)?.cells.provenance_grade?.state).toBe('unfilled_gap')
+      expect(findSrc(pressNoSlashRow?.entity_id)?.cells.provenance_grade?.state).toBe('unfilled_gap')
+      expect(findSrc(pressUpperRow?.entity_id)?.cells.provenance_grade?.state).toBe('unfilled_gap')
+      expect(findSrc(investorsNoSlashRow?.entity_id)?.cells.provenance_grade?.state).toBe('unfilled_gap')
       expect(findSrc(urlRow404?.entity_id)?.cells.sha256_integrity).toEqual({
         state: 'unfilled_gap',
         reason: null,

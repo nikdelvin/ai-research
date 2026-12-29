@@ -656,9 +656,21 @@ export const parseMetaculusSsrSummary = (
     if (titleMatch?.[1]) {
       title = `Metaculus #${spec.questionId}: ${titleMatch[1].trim()} (SSR snapshot)`
     }
-    const resStrMatch = qSlice.match(/"resolution":"([^"]+)"/)
-    if (resStrMatch?.[1]) {
-      resolution = resStrMatch[1]
+    const resWindowEnd = bestBlockStart > qIdx ? Math.min(bestBlockStart, qIdx + 12_000) : qIdx + 12_000
+    const resSlice = normalized.slice(qIdx, resWindowEnd)
+    const resMatch = resSlice.match(
+      /"resolution"\s*:\s*(?:(null)|"([^"]*)"|(-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?))(?=[,\s}\]])/
+    )
+    if (resMatch) {
+      if (resMatch[1] === 'null') {
+        resolution = null
+      } else if (resMatch[2] !== undefined) {
+        const trimmed = resMatch[2].trim()
+        resolution = trimmed.length > 0 && trimmed.toLowerCase() !== 'null' ? trimmed : null
+      } else if (resMatch[3] !== undefined) {
+        const num = Number(resMatch[3])
+        resolution = Number.isFinite(num) ? num : null
+      }
     }
   }
 

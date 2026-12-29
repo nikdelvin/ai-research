@@ -11916,4 +11916,171 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     expect(p806).toContain('~3.2 hours (3h 12m 48s) after')
     expect(p806).toContain('recency_weighted.history')
   }, 30_000)
+
+  test('Phase 8 Red-Team R4: Pass 4be latency/zero-power, Pass 4bj 4-way cognition_forecasts, and Pass 4bk case-insensitive hub-URL guards', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p8-r4-'))
+    try {
+      copyRepoToTmp(tmp)
+
+      // D2: Pass 4be partial latency, both-null latency, and zero metabolic power
+      const subPath = join(tmp, 'data', 'cognition', 'brain-subsystems.yaml')
+      const subs = Bun.YAML.parse(readFileSync(subPath, 'utf-8')) as Record<string, unknown>[]
+      for (const s of subs) {
+        if (s.id === 'sub-vestibular-balance-gyroscope') {
+          s.processing_latency_ms_low = 20
+          s.processing_latency_ms_high = null
+        } else if (s.id === 'sub-chemosensory-olfaction-gustation') {
+          s.processing_latency_ms_low = null
+          s.processing_latency_ms_high = null
+        } else if (s.id === 'sub-auditory-spatial-acoustic') {
+          s.metabolic_power_share_pct_est = 0
+        }
+      }
+      writeFileSync(subPath, `${Bun.YAML.stringify(subs, null, 2)}\n`, 'utf-8')
+
+      // D3: Pass 4bj quarantined #4966, prereg issuer_org_id, external missing links, and external partial/null/degenerate bands
+      const fcPath = join(tmp, 'data', 'audits', 'forecasts.jsonl')
+      const fcRows = readFileSync(fcPath, 'utf-8')
+        .split('\n')
+        .filter((l) => l.trim().length > 0)
+        .map((l) => JSON.parse(l) as Record<string, unknown>)
+      for (const r of fcRows) {
+        if (r.forecast_id === 'fcst-pre-bci-fda-clinical-pma-2030') {
+          r.source_id = 'src-p806-mc-4966-neuralink-fda'
+        } else if (r.forecast_id === 'fcst-pre-bci-fda-elective-healthy-2035') {
+          r.issuer_org_id = 'metaculus'
+        } else if (r.forecast_id === 'fcst-mc-23937-brain-to-brain-2049') {
+          r.linked_blocker_ids = []
+        } else if (r.forecast_id === 'fcst-mc-372-wbe-before-hlai-2040') {
+          r.linked_regime_ids = []
+        } else if (r.forecast_id === 'fcst-mc-2955-musk-implant-by-2035') {
+          r.probability_low_0_to_1 = 0.2
+          r.probability_high_0_to_1 = null
+        } else if (r.forecast_id === 'fcst-lab-neuralink-elective-bci-2035') {
+          r.probability_low_0_to_1 = null
+          r.probability_high_0_to_1 = null
+        } else if (r.forecast_id === 'fcst-mc-4319-us-college-attendance-2040') {
+          r.probability_low_0_to_1 = 0.311
+        }
+      }
+      writeFileSync(fcPath, `${fcRows.map((r) => JSON.stringify(r)).join('\n')}\n`, 'utf-8')
+
+      // D4: Pass 4bk case-insensitive generic hub URLs (/press, /PRESS/, /investors, /INVESTORS/)
+      const srcPath = join(tmp, 'data', 'observations', 'sources.jsonl')
+      const srcRows = readFileSync(srcPath, 'utf-8')
+        .split('\n')
+        .filter((l) => l.trim().length > 0)
+        .map((l) => JSON.parse(l) as Record<string, unknown>)
+      const hubUrls = [
+        'https://example.org/press',
+        'https://example.org/PRESS/',
+        'https://example.org/investors',
+        'https://example.org/INVESTORS/'
+      ]
+      let mutatedHubCount = 0
+      for (const r of srcRows) {
+        if (
+          mutatedHubCount < hubUrls.length &&
+          typeof r.source_id === 'string' &&
+          r.source_id.startsWith('src-p801-')
+        ) {
+          r.canonical_url = hubUrls[mutatedHubCount]
+          mutatedHubCount += 1
+        }
+      }
+      expect(mutatedHubCount).toBe(4)
+      writeFileSync(srcPath, `${srcRows.map((r) => JSON.stringify(r)).join('\n')}\n`, 'utf-8')
+
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+
+      // D2 assertions
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.message.includes('Pass 4be latency bounds violation') &&
+            e.message.includes('sub-vestibular-balance-gyroscope')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.message.includes('Pass 4be latency bounds violation') &&
+            e.message.includes('sub-chemosensory-olfaction-gustation')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.message.includes('Pass 4be metabolic power violation') &&
+            e.message.includes('sub-auditory-spatial-acoustic')
+        )
+      ).toBe(true)
+
+      // D3 assertions
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.message.includes('Pass 4bj P8.06 quarantined source violation') &&
+            e.message.includes('fcst-pre-bci-fda-clinical-pma-2030')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.message.includes('Pass 4bj P8.06 preregistered issuer violation') &&
+            e.message.includes('fcst-pre-bci-fda-elective-healthy-2035')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.message.includes('Pass 4bj P8.06 external linkage violation') &&
+            e.message.includes('fcst-mc-23937-brain-to-brain-2049')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.message.includes('Pass 4bj P8.06 external linkage violation') &&
+            e.message.includes('fcst-mc-372-wbe-before-hlai-2040')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.message.includes('Pass 4bj P8.06 external probability band violation') &&
+            e.message.includes('forbids partial one-sided band') &&
+            e.message.includes('fcst-mc-2955-musk-implant-by-2035')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.message.includes('Pass 4bj P8.06 external probability band violation') &&
+            e.message.includes('null band allowed only for forecaster_type="metaculus_community"') &&
+            e.message.includes('fcst-lab-neuralink-elective-bci-2035')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.message.includes('Pass 4bj P8.06 external probability band violation') &&
+            e.message.includes('requires strict low < prob < high') &&
+            e.message.includes('fcst-mc-4319-us-college-attendance-2040')
+        )
+      ).toBe(true)
+
+      // D4 assertions
+      for (const hubUrl of hubUrls) {
+        expect(
+          rep.errors.some((e) =>
+            e.message.includes(`Pass 4bk Phase 8 provenance violation: bare-root canonical_url "${hubUrl}"`)
+          )
+        ).toBe(true)
+      }
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  }, 30_000)
 })
