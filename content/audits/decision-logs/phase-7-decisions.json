@@ -489,5 +489,128 @@
       "packages/cli/test/pipeline.test.ts"
     ],
     "user_override_applied": false
+  },
+  {
+    "step_id": "P7.05",
+    "phase": 7,
+    "recorded_at": "2026-12-29",
+    "question_id": "P7.05-Q1",
+    "topic": "Additive schema extensions on MetascienceTfpSeriesSchema and SupplyChainChokepointSchema (59-table lock & epoch-models compatibility)",
+    "question": "How should P7.05 extend MetascienceTfpSeriesSchema and SupplyChainChokepointSchema to hold TFP basis isolation, FDA NDA/BLA splits, patent breakdowns, paper vs. patent CD-index separation, and USGS MCS 2026 mineral HHI metrics while preserving DATASET_MANIFEST.length === 59 and 0-diff replays on epoch-models, phase4-cards, and phase5-cards?",
+    "options": [
+      "(Recommended) Keep DATASET_MANIFEST.length === 59 and all existing fields intact. Add 13 nullable/defaulted fields to MetascienceTfpSeriesSchema (tfp_level_vs_us, tfp_basis, bls_us_nonfarm_tfp_index_2017_100, fda_cder_nda_approvals, fda_cder_bla_approvals, resident_patent_applications, nonresident_patent_applications, uspto_utility_patents_granted, paper_cd_disruptiveness_index, cd_index_basis, rd_source_tag, series_scope_notes, secondary_source_ids), export MetascienceTfpSeriesInput and switch epoch-models.ts lines 3 & 1121 to it, and add 10 nullable/defaulted usgs_mineral_* fields to SupplyChainChokepointSchema while leaving primary_source_ids, top_country_concentration_pct, annual_capacity_ceiling, lead_time_*, halt_months_*, last_audited_at, and china_parallel_* untouched; register secondary_source_ids and usgs_mineral_source_ids array FKs in manifest.ts.",
+      "Add separate 60th and 61st manifest tables for metascience components and USGS mineral HHI snapshots, breaking the locked 59-table manifest contract.",
+      "Overwrite top_country_concentration_pct and primary_source_ids on supply-chokepoints.yaml, mutating certified Phase 4/5 SPOF audit columns and breaking phase4-cards/phase5-cards 0-diff isolation."
+    ],
+    "recommended_option": "(Recommended) Keep DATASET_MANIFEST.length === 59 and all existing fields intact. Add 13 nullable/defaulted fields to MetascienceTfpSeriesSchema (tfp_level_vs_us, tfp_basis, bls_us_nonfarm_tfp_index_2017_100, fda_cder_nda_approvals, fda_cder_bla_approvals, resident_patent_applications, nonresident_patent_applications, uspto_utility_patents_granted, paper_cd_disruptiveness_index, cd_index_basis, rd_source_tag, series_scope_notes, secondary_source_ids), export MetascienceTfpSeriesInput and switch epoch-models.ts lines 3 & 1121 to it, and add 10 nullable/defaulted usgs_mineral_* fields to SupplyChainChokepointSchema while leaving primary_source_ids, top_country_concentration_pct, annual_capacity_ceiling, lead_time_*, halt_months_*, last_audited_at, and china_parallel_* untouched; register secondary_source_ids and usgs_mineral_source_ids array FKs in manifest.ts.",
+    "chosen_option": "(Recommended) Keep DATASET_MANIFEST.length === 59 and all existing fields intact. Add 13 nullable/defaulted fields to MetascienceTfpSeriesSchema (tfp_level_vs_us, tfp_basis, bls_us_nonfarm_tfp_index_2017_100, fda_cder_nda_approvals, fda_cder_bla_approvals, resident_patent_applications, nonresident_patent_applications, uspto_utility_patents_granted, paper_cd_disruptiveness_index, cd_index_basis, rd_source_tag, series_scope_notes, secondary_source_ids), export MetascienceTfpSeriesInput and switch epoch-models.ts lines 3 & 1121 to it, and add 10 nullable/defaulted usgs_mineral_* fields to SupplyChainChokepointSchema while leaving primary_source_ids, top_country_concentration_pct, annual_capacity_ceiling, lead_time_*, halt_months_*, last_audited_at, and china_parallel_* untouched; register secondary_source_ids and usgs_mineral_source_ids array FKs in manifest.ts.",
+    "rationale": "Additive defaulted fields replicate the exact P7.01-P7.04 pattern while preserving DATASET_MANIFEST.length === 59. Switching epoch-models.ts to MetascienceTfpSeriesInput keeps lines 1-10 of metascience-tfp.jsonl byte-untouched and 0-diff replayable, and isolating usgs_mineral_source_ids mirrors P7.04's china_parallel_source_ids boundary guard.",
+    "reversibility": "moderate",
+    "affected_files": [
+      "packages/schema/src/history.ts",
+      "packages/schema/src/manifest.ts",
+      "packages/schema/test/schema.test.ts",
+      "packages/pipeline/src/adapters/epoch-models.ts"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P7.05",
+    "phase": 7,
+    "recorded_at": "2026-12-29",
+    "question_id": "P7.05-Q2",
+    "topic": "25-entity metascience spine (1950-2026), zero-splice basis segregation & zero-auth Adapter #55 (metascience-minerals.ts)",
+    "question": "Which country spine, basis segregation rules, and append_only coexistence strategy should zero-auth Adapter #55 implement across PWT 11.0, BLS TFP, FDA CDER, WB WDI, OECD MSTI, FRED USPTO, and Park Table 3 CD5?",
+    "options": [
+      "(Recommended) Build zero-auth Adapter #55 (id: 'metascience-minerals', providerId: 'penn-world-table', ring: '3', paperId: 'paper_4') across 25 entities (23 sovereign + EU + GLOBAL, 1950-2026, record_id 'meta-<iso2_lower>-<year>', ~1,700-1,820 new rows alongside 10 untouched epoch-acad-share-global-2017..2026 rows, coalesced in View #65). Keep PWT 11.0 rtfpna (2021=1.0, <=2023) strictly separate from BLS XG (2017=100, <=2025 on US), FDA 1985-2025 NDA/BLA separate from 2026=61 (NDA/BLA null), WB WDI + OECD MSTI v1.3 TWN backfill + FRED PATENTUSALLTOTAL (1992-2020), and Park arXiv:2106.11184 Table 3 Col (1)/(5) explicitly tagged uncorrected in cd_index_basis.",
+      "Splice BLS 2024-2025 TFP growth rates onto PWT 11.0 rtfpna (2021=1.0) to eliminate the 2024-2025 PWT null gap.",
+      "Mutate epoch-acad-share-global-2017..2026 rows in place instead of appending meta-global-* rows and coalescing in View #65."
+    ],
+    "recommended_option": "(Recommended) Build zero-auth Adapter #55 (id: 'metascience-minerals', providerId: 'penn-world-table', ring: '3', paperId: 'paper_4') across 25 entities (23 sovereign + EU + GLOBAL, 1950-2026, record_id 'meta-<iso2_lower>-<year>', ~1,700-1,820 new rows alongside 10 untouched epoch-acad-share-global-2017..2026 rows, coalesced in View #65). Keep PWT 11.0 rtfpna (2021=1.0, <=2023) strictly separate from BLS XG (2017=100, <=2025 on US), FDA 1985-2025 NDA/BLA separate from 2026=61 (NDA/BLA null), WB WDI + OECD MSTI v1.3 TWN backfill + FRED PATENTUSALLTOTAL (1992-2020), and Park arXiv:2106.11184 Table 3 Col (1)/(5) explicitly tagged uncorrected in cd_index_basis.",
+    "chosen_option": "(Recommended) Build zero-auth Adapter #55 (id: 'metascience-minerals', providerId: 'penn-world-table', ring: '3', paperId: 'paper_4') across 25 entities (23 sovereign + EU + GLOBAL, 1950-2026, record_id 'meta-<iso2_lower>-<year>', ~1,700-1,820 new rows alongside 10 untouched epoch-acad-share-global-2017..2026 rows, coalesced in View #65). Keep PWT 11.0 rtfpna (2021=1.0, <=2023) strictly separate from BLS XG (2017=100, <=2025 on US), FDA 1985-2025 NDA/BLA separate from 2026=61 (NDA/BLA null), WB WDI + OECD MSTI v1.3 TWN backfill + FRED PATENTUSALLTOTAL (1992-2020), and Park arXiv:2106.11184 Table 3 Col (1)/(5) explicitly tagged uncorrected in cd_index_basis.",
+    "rationale": "Zero-splice separation prevents mixing economy-wide PWT national accounts with private nonfarm business BLS productivity and preserves epoch-models 0-diff offline replay. Explicitly tagging Park's Table 3 CD5 as uncorrected prevents presenting contested metrics as settled fact.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/pipeline/src/adapters/metascience-minerals.ts",
+      "packages/pipeline/src/index.ts",
+      "packages/pipeline/src/rate-limiter.ts",
+      "packages/pipeline/test/metascience-minerals.test.ts",
+      "data/registries/providers.yaml"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P7.05",
+    "phase": 7,
+    "recorded_at": "2026-12-29",
+    "question_id": "P7.05-Q3",
+    "topic": "USGS MCS 2026 Windows-1252 decoding, Gallium denominator guard, lower-bound HHI & YAML comment preservation",
+    "question": "How should P7.05 decode and compute USGS MCS 2026 critical-mineral concentration and HHI metrics across supply-chokepoints.yaml without U+FFFD encoding corruption, >100% Gallium shares, or stripped # Layer YAML comments?",
+    "options": [
+      "(Recommended) Decode MCS2026_Commodities_Data.csv strictly via TextDecoder('windows-1252') (0 U+FFFD), guard Gallium's rounded World total (900,000 vs. 909,000 named sum) using denom = Math.max(worldTotal, namedCountrySum) (China 99.01%, HHI 9,803), compute conservative lower-bound named-country HHI on [0, 10000] disclosing Other-countries residuals, refresh strictly the 5 mineral-grounded SPOF nodes (ndfeb-rare-earth-magnets, gallium-germanium, copper-supply, spruce-pine-quartz, japan-wafers-photoresists) distinguishing REO mining from magnet refining, and preserve all 6 # Layer YAML comments.",
+      "Decode MCS2026_Commodities_Data.csv as UTF-8, divide directly by rounded World total, and populate usgs_mineral_* placeholders across all 19 nodes.",
+      "Allow staging.ts to re-serialize supply-chokepoints.yaml on upsert, discarding all 6 # Layer architectural comments."
+    ],
+    "recommended_option": "(Recommended) Decode MCS2026_Commodities_Data.csv strictly via TextDecoder('windows-1252') (0 U+FFFD), guard Gallium's rounded World total (900,000 vs. 909,000 named sum) using denom = Math.max(worldTotal, namedCountrySum) (China 99.01%, HHI 9,803), compute conservative lower-bound named-country HHI on [0, 10000] disclosing Other-countries residuals, refresh strictly the 5 mineral-grounded SPOF nodes (ndfeb-rare-earth-magnets, gallium-germanium, copper-supply, spruce-pine-quartz, japan-wafers-photoresists) distinguishing REO mining from magnet refining, and preserve all 6 # Layer YAML comments.",
+    "chosen_option": "(Recommended) Decode MCS2026_Commodities_Data.csv strictly via TextDecoder('windows-1252') (0 U+FFFD), guard Gallium's rounded World total (900,000 vs. 909,000 named sum) using denom = Math.max(worldTotal, namedCountrySum) (China 99.01%, HHI 9,803), compute conservative lower-bound named-country HHI on [0, 10000] disclosing Other-countries residuals, refresh strictly the 5 mineral-grounded SPOF nodes (ndfeb-rare-earth-magnets, gallium-germanium, copper-supply, spruce-pine-quartz, japan-wafers-photoresists) distinguishing REO mining from magnet refining, and preserve all 6 # Layer YAML comments.",
+    "rationale": "Windows-1252 decoding guarantees 0 U+FFFD corruption, the Math.max denominator guard blocks impossible >100% shares on rounded USGS totals, lower-bound HHI is honest about omitted Other-countries splits, and preserving # Layer comments maintains supply-chokepoints.yaml structural clarity.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/pipeline/src/adapters/metascience-minerals.ts",
+      "data/geopolitics/supply-chokepoints.yaml",
+      "packages/pipeline/test/metascience-minerals.test.ts"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P7.05",
+    "phase": 7,
+    "recorded_at": "2026-12-29",
+    "question_id": "P7.05-Q4",
+    "topic": "Phase 2-6 isolation, src-p705-* provenance, balanced dossier & Paper X Finding #87",
+    "question": "How should P7.05 isolate provenance from certified Phases 2-6 and steelman counter-evidence against naive 'science is dying / Solow Paradox 2.0' narratives?",
+    "options": [
+      "(Recommended) Emit 16-18 fresh non-colliding src-p705-* metadata_only PrimarySource rows with real cached SHA-256 hashes (dup_urls = 4 exact, 0 synthetic SHAs, 0 WAF bypasses), append 1 PrismaScreeningLog (paper_id: 'paper_4', 145 -> 146), author SQLite-anchored dossier content/macro/metascience-tfp-and-critical-minerals-1950-2026.md with 4 steelmanned counter-evidence pillars (CD-index bias audits; GPT J-Curve & BLS 2019-2025 +1.1%/yr rebound; FDA 2026 peak 61 approvals & modality mix; mineral diversification/scrap/substitution headroom), and append Paper X Finding #87 (cross_ring_paradox, E4_EMPIRICAL_FORENSIC, citing strictly src-p705-*).",
+      "Reuse existing src-usgs-mcs2026-* rows from P4.08 inside usgs_mineral_source_ids and Finding #87, coupling Phase 7 into certified Phase 4 digests.",
+      "Defer the dossier and Finding #87 entirely to P7.06 because P7.05 carries a [DATA] tag."
+    ],
+    "recommended_option": "(Recommended) Emit 16-18 fresh non-colliding src-p705-* metadata_only PrimarySource rows with real cached SHA-256 hashes (dup_urls = 4 exact, 0 synthetic SHAs, 0 WAF bypasses), append 1 PrismaScreeningLog (paper_id: 'paper_4', 145 -> 146), author SQLite-anchored dossier content/macro/metascience-tfp-and-critical-minerals-1950-2026.md with 4 steelmanned counter-evidence pillars (CD-index bias audits; GPT J-Curve & BLS 2019-2025 +1.1%/yr rebound; FDA 2026 peak 61 approvals & modality mix; mineral diversification/scrap/substitution headroom), and append Paper X Finding #87 (cross_ring_paradox, E4_EMPIRICAL_FORENSIC, citing strictly src-p705-*).",
+    "chosen_option": "(Recommended) Emit 16-18 fresh non-colliding src-p705-* metadata_only PrimarySource rows with real cached SHA-256 hashes (dup_urls = 4 exact, 0 synthetic SHAs, 0 WAF bypasses), append 1 PrismaScreeningLog (paper_id: 'paper_4', 145 -> 146), author SQLite-anchored dossier content/macro/metascience-tfp-and-critical-minerals-1950-2026.md with 4 steelmanned counter-evidence pillars (CD-index bias audits; GPT J-Curve & BLS 2019-2025 +1.1%/yr rebound; FDA 2026 peak 61 approvals & modality mix; mineral diversification/scrap/substitution headroom), and append Paper X Finding #87 (cross_ring_paradox, E4_EMPIRICAL_FORENSIC, citing strictly src-p705-*).",
+    "rationale": "Dedicated src-p705-* provenance keeps Phase 7 cleanly isolated from certified Phases 2-6 (matching P7.01-P7.04), while the 4 counter-evidence pillars keep the repository from echoing unadjusted CD-index decline headlines refuted by 2023-2026 replication audits.",
+    "reversibility": "easy",
+    "affected_files": [
+      "data/observations/sources.jsonl",
+      "data/audits/prisma-logs.jsonl",
+      "data/synthesis/findings.jsonl",
+      "content/macro/metascience-tfp-and-critical-minerals-1950-2026.md",
+      "ATTRIBUTION.md",
+      "AGENTS.md",
+      "ROADMAP.md"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P7.05",
+    "phase": 7,
+    "recorded_at": "2026-12-29",
+    "question_id": "P7.05-Q5",
+    "topic": "Mechanical Validator Pass 4bb, coalesced SQLite View #65 (v_metascience_tfp_and_minerals) & multi-adapter 0-diff replay gate",
+    "question": "Which mechanical invariants and SQL view structure should P7.05 lock into CI to guard metascience_tfp, FDA/CD-index/USGS constraints, and GLOBAL append_only coalescing?",
+    "options": [
+      "(Recommended) Add Validator Pass 4bb (+ 6 negative unit tests in packages/cli/test/pipeline.test.ts) covering 25 entities, zero-splice PWT<=2023 & BLS=US guards, FDA NDA+BLA===total, non-null cd_index_basis, 5-node USGS MCS2026 share/HHI/U+FFFD/src-p705-* locks, dossier/Finding #87 hygiene; append coalesced SQLite View #65 v_metascience_tfp_and_minerals (64 -> 65 SQL views / 65 -> 66 JSON exports, unique (country_iso2, year) with zero synthetic grand-mean row); and add deterministic unit + 0-diff offline-replay tests across metascience-minerals, epoch-models, phase4-cards, and phase5-cards.",
+      "Rely solely on Zod MetascienceTfpSeriesSchema validation without Pass 4bb or a coalesced SQL view.",
+      "Hardcode USGS HHI constants inside db-builder.ts instead of storing them canonically on supply_chokepoints."
+    ],
+    "recommended_option": "(Recommended) Add Validator Pass 4bb (+ 6 negative unit tests in packages/cli/test/pipeline.test.ts) covering 25 entities, zero-splice PWT<=2023 & BLS=US guards, FDA NDA+BLA===total, non-null cd_index_basis, 5-node USGS MCS2026 share/HHI/U+FFFD/src-p705-* locks, dossier/Finding #87 hygiene; append coalesced SQLite View #65 v_metascience_tfp_and_minerals (64 -> 65 SQL views / 65 -> 66 JSON exports, unique (country_iso2, year) with zero synthetic grand-mean row); and add deterministic unit + 0-diff offline-replay tests across metascience-minerals, epoch-models, phase4-cards, and phase5-cards.",
+    "chosen_option": "(Recommended) Add Validator Pass 4bb (+ 6 negative unit tests in packages/cli/test/pipeline.test.ts) covering 25 entities, zero-splice PWT<=2023 & BLS=US guards, FDA NDA+BLA===total, non-null cd_index_basis, 5-node USGS MCS2026 share/HHI/U+FFFD/src-p705-* locks, dossier/Finding #87 hygiene; append coalesced SQLite View #65 v_metascience_tfp_and_minerals (64 -> 65 SQL views / 65 -> 66 JSON exports, unique (country_iso2, year) with zero synthetic grand-mean row); and add deterministic unit + 0-diff offline-replay tests across metascience-minerals, epoch-models, phase4-cards, and phase5-cards.",
+    "rationale": "Pass 4bb mechanically blocks every verified upstream trap (PWT/BLS splice, FDA sum mismatch, unlabeled raw CD5, Gallium >100% share, U+FFFD, src-p705-* isolation), while View #65 provides a clean unique (country_iso2, year) panel without mutating append_only Epoch rows.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/cli/src/validator.ts",
+      "packages/cli/src/db-builder.ts",
+      "packages/cli/test/pipeline.test.ts",
+      "packages/pipeline/test/metascience-minerals.test.ts"
+    ],
+    "user_override_applied": false
   }
 ]
