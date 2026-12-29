@@ -736,3 +736,16 @@
   canonical_targets: ["occupation_exposure", "sources"]
   refresh_cadence: quarterly
   caveats: "Zero-auth HTML capture using polite User-Agent (ai-research/0.1). Extracts exact Total Comp / Wages employer-burden ratios across 11 occupational/industry series (USDL-26-1860, Sep 2026). Footnote 2 explicitly excludes agriculture, forestry, farming, and hunting (mapped to Private Service with 1.15x-1.45x sensitivity sweep)."
+
+# Ring 3C — Modular Brains, Evolutionary Recency & Cognitive Prosthetics (Paper VIII)
+- id: cognition-subsystems-sources
+  name: "Ring 3C Modular Biological Neural Subsystems Corpus (OpenAlex CC0)"
+  tier: A4
+  ring: "3C"
+  auth_mode: none
+  format: "OpenAlex CC0 Work JSON"
+  license_spdx: "CC0-1.0"
+  endpoint_or_url: "https://api.openalex.org/works"
+  canonical_targets: ["brain_subsystems", "sources"]
+  refresh_cadence: annual
+  caveats: "Fetches 36 live-verified OpenAlex CC0 neuroscience and evolutionary-biology work JSON records (1992-2024; historical date floor >= 1900-01-01, exact expectedDoi check, 0 URL collisions against canonical sources.jsonl) avoiding paywalled publisher WAF-403 HTML pages. Strictly metadata-only records backing 12 biological neural subsystems in data/cognition/brain-subsystems.yaml."

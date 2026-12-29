@@ -821,8 +821,15 @@ const writeTableRows = (
     return
   }
 
-  // YAML format: preserve comments on pure append to existing non-empty file
-  if (updatedCount === 0 && addedRows.length > 0 && existingRawContent && existingRawContent.trim().length > 0) {
+  // YAML format: preserve comments on pure append to existing non-empty list file (never append below a stub `[]`)
+  const hasExistingRows = mergedRows.length > addedRows.length
+  if (
+    updatedCount === 0 &&
+    addedRows.length > 0 &&
+    hasExistingRows &&
+    existingRawContent &&
+    existingRawContent.trim().length > 0
+  ) {
     const serializedAdditions = Bun.YAML.stringify(addedRows, null, 2).trimEnd()
     const base = existingRawContent.trimEnd()
     writeFileSync(fullPath, `${base}\n\n${serializedAdditions}\n`, 'utf-8')

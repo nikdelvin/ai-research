@@ -58,7 +58,7 @@ export const DataProviderSchema = z.object({
   id: SlugIdSchema,
   name: z.string().min(1),
   tier: z.enum(['A1', 'A2', 'A3', 'A4', 'B', 'C', 'D']),
-  ring: z.enum(['1A', '1B', '2', '2B', '3', '3B', '4', 'X']),
+  ring: z.enum(['1A', '1B', '2', '2B', '3', '3B', '3C', '3D', '4', 'X']),
   auth_mode: z.enum(['none', 'free_key_optional', 'env_key_required', 'manual_citation']),
   format: z.string().min(1),
   license_spdx: z.string().min(1),

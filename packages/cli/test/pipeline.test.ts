@@ -140,7 +140,29 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(existsSync(dbResult.dbPath)).toBe(true)
       expect(existsSync(dbResult.croissantPath)).toBe(true)
       expect(dbResult.ftsIndexedRows).toBeGreaterThanOrEqual(200)
-      expect(dbResult.viewsWritten.length).toBe(67)
+      expect(dbResult.viewsWritten.length).toBe(68)
+      expect(existsSync(join(tmpDist, 'views', 'v_brain_subsystems.json'))).toBe(true)
+      const brainRows = JSON.parse(readFileSync(join(tmpDist, 'views', 'v_brain_subsystems.json'), 'utf-8')) as {
+        id: string
+        modality_domain: string
+        evolutionary_origin_bucket: string
+        evolutionary_bucket_order: number
+        log10_onset_years_mid: number
+        onset_uncertainty_ratio: number
+        moravec_polarity_score: number
+        effective_bandwidth_bits_per_sec_est: number | null
+        metabolic_power_share_pct_est: number | null
+        source_count: number
+      }[]
+      expect(brainRows.length).toBe(12)
+      expect(new Set(brainRows.map((r) => r.modality_domain)).size).toBe(11)
+      expect(new Set(brainRows.map((r) => r.evolutionary_origin_bucket)).size).toBe(5)
+      expect(brainRows[0]?.evolutionary_bucket_order).toBe(1)
+      expect(brainRows[0]?.log10_onset_years_mid ?? 0).toBeGreaterThan(8.6)
+      expect(brainRows[brainRows.length - 1]?.evolutionary_bucket_order).toBe(5)
+      expect(brainRows[brainRows.length - 1]?.log10_onset_years_mid ?? 99).toBeLessThan(3.8)
+      expect(brainRows.filter((r) => r.effective_bandwidth_bits_per_sec_est === null).length).toBe(6)
+      expect(brainRows.filter((r) => r.metabolic_power_share_pct_est === null).length).toBe(6)
       expect(existsSync(join(tmpDist, 'views', 'v_long_duree_ring3_synthesis.json'))).toBe(true)
       const ring3Rows = JSON.parse(
         readFileSync(join(tmpDist, 'views', 'v_long_duree_ring3_synthesis.json'), 'utf-8')
@@ -10663,6 +10685,94 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
           )
         )
       ).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  }, 30_000)
+
+  test('Pass 4be (P8.01): hard-fails on pop-neuro myth, zero-width onset, bucket mismatch, >1000 bits/s splicing, fabricated metabolic partition, unreferenced src-p801-*, and non-p801 Finding #89 bleed', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p801-p4be-'))
+    try {
+      copyRepoToTmp(tmp)
+
+      // 1-5: Mutate brain-subsystems.yaml for myth, zero-width onset, bucket mismatch, >1000 bits/s, and all-non-null metabolic partition
+      const subPath = join(tmp, 'data', 'cognition', 'brain-subsystems.yaml')
+      const subs = Bun.YAML.parse(readFileSync(subPath, 'utf-8')) as Record<string, unknown>[]
+      for (const row of subs) {
+        row.metabolic_power_share_pct_est = 8
+      }
+      const first = subs[0]
+      const second = subs[1]
+      const third = subs[2]
+      const fourth = subs[3]
+      if (first && second && third && fourth) {
+        first.plasticity_and_counter_evidence_notes =
+          'This violates anti-pop-science guardrails by invoking the discredited triune brain framing across vertebrate circuits.'
+        second.evolutionary_onset_years_ago_low = 500_000_000
+        second.evolutionary_onset_years_ago_mid = 500_000_000
+        second.evolutionary_onset_years_ago_high = 500_000_000
+        third.evolutionary_origin_bucket = 'cultural_self_evolution_lt10kyr'
+        fourth.effective_bandwidth_bits_per_sec_est = 10_000_000
+      }
+      writeFileSync(subPath, `${Bun.YAML.stringify(subs, null, 2)}\n`, 'utf-8')
+
+      // 6: Add an unreferenced src-p801-* source row
+      const srcPath = join(tmp, 'data', 'observations', 'sources.jsonl')
+      const unrefSrc = {
+        source_id: 'src-p801-orphan-test',
+        source_kind: 'paper',
+        title: 'Unreferenced P8.01 Test Paper',
+        authors_or_org: 'Test Author',
+        published_at: '2024-01-01',
+        captured_at: '2026-12-29T00:00:00Z',
+        canonical_url: 'https://api.openalex.org/works/W9999999999',
+        wayback_url: null,
+        license_spdx: 'CC0-1.0',
+        storage_mode: 'metadata_only',
+        content_sha256: null,
+        local_path: null,
+        citation_count: null,
+        citation_velocity_per_yr: null
+      }
+      writeFileSync(srcPath, `${readFileSync(srcPath, 'utf-8').trimEnd()}\n${JSON.stringify(unrefSrc)}\n`, 'utf-8')
+
+      // 7: Add a P8.01 finding citing a non-src-p801-* source (and verify missing dossier check triggers)
+      const findPath = join(tmp, 'data', 'synthesis', 'findings.jsonl')
+      const badFinding = {
+        finding_id: 'find-p801-bleed-test',
+        recorded_at: '2026-12-29',
+        step_id: 'P8.01',
+        finding_kind: 'empirical_law',
+        title: 'Test P8.01 Finding With Cross-Phase Source Bleed',
+        rings: ['3C', '1A'],
+        paper_ids: ['paper_8', 'paper_1'],
+        evidence_tier: 'E4_EMPIRICAL_FORENSIC',
+        confidence_level: 'high',
+        headline_claim: 'Negative unit test confirming Pass 4be rejects non-src-p801-* citations in P8.01 findings.',
+        quantitative_effect_summary: '12 subsystems tested across 7 negative fault injections.',
+        baseline_or_prior_refuted: 'Allows cross-phase source bleed inside Ring 3C findings.',
+        counter_evidence_and_limits: 'Synthetic negative test fixture only.',
+        falsification_trigger: 'Never merged; asserts validator hard-fail rejection.',
+        linked_mechanism_ids: ['mech-evolutionary-recency-inverse-moravec-prosthetic'],
+        linked_blocker_ids: ['blk/continual-online-learning'],
+        linked_regime_ids: ['regime-b-jagged-tool-ai'],
+        source_ids: ['src-p801-zador-2019', 'src-epoch-notable-ai-models-2026-12-24']
+      }
+      writeFileSync(findPath, `${readFileSync(findPath, 'utf-8').trimEnd()}\n${JSON.stringify(badFinding)}\n`, 'utf-8')
+
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4be anti-pop-science violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4be onset uncertainty violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4be bucket-onset mismatch'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4be bandwidth basis violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4be non-additive metabolic violation'))).toBe(true)
+      expect(
+        rep.errors.some((e) =>
+          e.message.includes('Pass 4be zero-unreferenced src-p801-* linkage violation: "src-p801-orphan-test"')
+        )
+      ).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4be P8.01 source-isolation violation'))).toBe(true)
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }

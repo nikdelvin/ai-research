@@ -95,7 +95,9 @@ export const DEFAULT_PROVIDER_LIMITS: Readonly<Record<string, ProviderRateLimit>
   'fda-gov': { minIntervalMs: 400, maxConcurrent: 2 },
   'usgs-sciencebase': { minIntervalMs: 400, maxConcurrent: 2 },
   'bls-gov': { minIntervalMs: 400, maxConcurrent: 2 },
-  'oecd-msti': { minIntervalMs: 500, maxConcurrent: 1 }
+  'oecd-msti': { minIntervalMs: 500, maxConcurrent: 1 },
+  'cognition-subsystems-sources': { minIntervalMs: 120, maxConcurrent: 4 },
+  'cognition-subsystems': { minIntervalMs: 120, maxConcurrent: 4 }
 }
 
 const createAbortError = (signal: AbortSignal): Error => {

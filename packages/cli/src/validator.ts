@@ -11325,6 +11325,378 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     }
   }
 
+  // Pass 4be: Ring 3C P8.01 modular biological neural subsystems, neurobiological precision,
+  // anti-pop-science guardrails, src-p801-* provenance, dossier & Paper X Finding #89 lock.
+  const p4beSubsystems = parsed.brain_subsystems
+  if (p4beSubsystems.length > 0) {
+    // Guard 1: Taxonomy completeness
+    if (p4beSubsystems.length < 12) {
+      errors.push({
+        pass: 'policy',
+        table: 'brain_subsystems',
+        location: loaded.brain_subsystems.filePath,
+        message: `Pass 4be Ring 3C taxonomy violation: expected >= 12 brain_subsystems rows, got ${p4beSubsystems.length}`
+      })
+    }
+    const reqModalities = [
+      'vision_object_face',
+      'vision_intuitive_physics',
+      'auditory_spatial_acoustic',
+      'somatosensory_proprioception',
+      'vestibular_balance',
+      'chemosensory_taste_smell',
+      'affective_threat_salience',
+      'spoken_language_production_comprehension',
+      'written_text_recycled_vwfa',
+      'inner_speech_verbal_thought',
+      'nonverbal_spatial_conceptual_thought'
+    ] as const
+    const reqBuckets = [
+      'ancient_vertebrate_500myr',
+      'mammalian_200myr',
+      'primate_60myr',
+      'hominid_2myr_300kyr',
+      'cultural_self_evolution_lt10kyr'
+    ] as const
+    const reqSplits = [
+      'predominantly_genomic_wiring',
+      'genomic_scaffold_rapid_calibration',
+      'gene_culture_coevolution',
+      'cultural_neuronal_recycling'
+    ] as const
+    const reqPolarities = ['human_dominant', 'mixed_transitional', 'silicon_dominant'] as const
+
+    const seenMods = new Set(p4beSubsystems.map((r) => String(r.modality_domain ?? '')))
+    const seenBuckets = new Set(p4beSubsystems.map((r) => String(r.evolutionary_origin_bucket ?? '')))
+    const seenSplits = new Set(p4beSubsystems.map((r) => String(r.genomic_prior_vs_lifetime_learning ?? '')))
+    const seenPols = new Set(p4beSubsystems.map((r) => String(r.moravec_advantage_polarity ?? '')))
+
+    for (const m of reqModalities) {
+      if (!seenMods.has(m)) {
+        errors.push({
+          pass: 'policy',
+          table: 'brain_subsystems',
+          location: loaded.brain_subsystems.filePath,
+          message: `Pass 4be Ring 3C modality coverage violation: missing modality_domain "${m}"`
+        })
+      }
+    }
+    for (const b of reqBuckets) {
+      if (!seenBuckets.has(b)) {
+        errors.push({
+          pass: 'policy',
+          table: 'brain_subsystems',
+          location: loaded.brain_subsystems.filePath,
+          message: `Pass 4be Ring 3C bucket coverage violation: missing evolutionary_origin_bucket "${b}"`
+        })
+      }
+    }
+    for (const s of reqSplits) {
+      if (!seenSplits.has(s)) {
+        errors.push({
+          pass: 'policy',
+          table: 'brain_subsystems',
+          location: loaded.brain_subsystems.filePath,
+          message: `Pass 4be Ring 3C genomic-split coverage violation: missing genomic_prior_vs_lifetime_learning "${s}"`
+        })
+      }
+    }
+    for (const p of reqPolarities) {
+      if (!seenPols.has(p)) {
+        errors.push({
+          pass: 'policy',
+          table: 'brain_subsystems',
+          location: loaded.brain_subsystems.filePath,
+          message: `Pass 4be Ring 3C polarity coverage violation: missing moravec_advantage_polarity "${p}"`
+        })
+      }
+    }
+
+    // Guard 2 & Guard 3: Onset uncertainty/bucket bounds, anti-pop-science ban, basis separation
+    const p4bePopMythRe =
+      /left[- ]brain\s*\/\s*right[- ]brain|\btriune brain\b|\breptilian brain\b|\b10%\s+of\s+the\s+brain\b|\bphrenology\b/i
+    const p4beInBucket = (bucket: string, mid: number): boolean => {
+      switch (bucket) {
+        case 'ancient_vertebrate_500myr':
+          return mid >= 3e8
+        case 'mammalian_200myr':
+          return mid >= 1e8 && mid < 3e8
+        case 'primate_60myr':
+          return mid >= 2e7 && mid < 1e8
+        case 'hominid_2myr_300kyr':
+          return mid >= 1e5 && mid < 2e6
+        case 'cultural_self_evolution_lt10kyr':
+          return mid < 1e4
+        default:
+          return false
+      }
+    }
+    let p4beMetabolicNulls = 0
+    for (const row of p4beSubsystems) {
+      const id = String(row.id ?? '?')
+      const loc = `${loaded.brain_subsystems.filePath}#${id}`
+      const low = Number(row.evolutionary_onset_years_ago_low)
+      const mid = Number(row.evolutionary_onset_years_ago_mid)
+      const high = Number(row.evolutionary_onset_years_ago_high)
+      const bucket = String(row.evolutionary_origin_bucket ?? '')
+
+      if (!(Number.isFinite(low) && Number.isFinite(high) && low < high)) {
+        errors.push({
+          pass: 'policy',
+          table: 'brain_subsystems',
+          location: loc,
+          message: `Pass 4be onset uncertainty violation: "${id}" requires non-zero interval low < high (got ${low}..${high})`
+        })
+      }
+      if (!Number.isFinite(mid) || !p4beInBucket(bucket, mid)) {
+        errors.push({
+          pass: 'policy',
+          table: 'brain_subsystems',
+          location: loc,
+          message: `Pass 4be bucket-onset mismatch: "${id}" mid=${mid} outside envelope for "${bucket}"`
+        })
+      }
+      const notes =
+        typeof row.plasticity_and_counter_evidence_notes === 'string'
+          ? row.plasticity_and_counter_evidence_notes.trim()
+          : ''
+      if (notes.length < 80) {
+        errors.push({
+          pass: 'policy',
+          table: 'brain_subsystems',
+          location: loc,
+          message: `Pass 4be counter-evidence length violation: "${id}" plasticity_and_counter_evidence_notes must be >= 80 chars (got ${notes.length})`
+        })
+      }
+      for (const field of [
+        'name',
+        'neuroanatomical_region',
+        'closest_ai_architectural_analog',
+        'plasticity_and_counter_evidence_notes'
+      ] as const) {
+        const val = typeof row[field] === 'string' ? row[field] : ''
+        if (p4bePopMythRe.test(val)) {
+          errors.push({
+            pass: 'policy',
+            table: 'brain_subsystems',
+            location: `${loc}.${field}`,
+            message: `Pass 4be anti-pop-science violation: banned pop-neuroscience myth detected in "${field}"`
+          })
+        }
+      }
+      const bw = row.effective_bandwidth_bits_per_sec_est
+      if (typeof bw === 'number' && bw > 1000) {
+        errors.push({
+          pass: 'policy',
+          table: 'brain_subsystems',
+          location: `${loc}.effective_bandwidth_bits_per_sec_est`,
+          message: `Pass 4be bandwidth basis violation: behavioral/cortical output bandwidth ${bw} bits/s exceeds 1,000 bits/s cap (peripheral nerve splicing forbidden)`
+        })
+      }
+      if (row.metabolic_power_share_pct_est === null || row.metabolic_power_share_pct_est === undefined) {
+        p4beMetabolicNulls += 1
+      }
+    }
+    if (p4beMetabolicNulls < 3) {
+      errors.push({
+        pass: 'policy',
+        table: 'brain_subsystems',
+        location: loaded.brain_subsystems.filePath,
+        message: `Pass 4be non-additive metabolic violation: requires >= 3 null metabolic_power_share_pct_est rows (got ${p4beMetabolicNulls}; fabricated 100% partitions forbidden)`
+      })
+    }
+  }
+
+  // Guard 4: src-p801-* provenance, zero-dup URL, zero-synthetic SHA & zero-unreferenced lock
+  const p4beSources = parsed.sources.filter(
+    (r) => typeof r.source_id === 'string' && r.source_id.startsWith('src-p801-')
+  )
+  if (p4beSources.length > 0) {
+    if (p4beSources.length < 36) {
+      errors.push({
+        pass: 'policy',
+        table: 'sources',
+        location: loaded.sources.filePath,
+        message: `Pass 4be P8.01 source count violation: expected >= 36 src-p801-* rows, got ${p4beSources.length}`
+      })
+    }
+    const p4beUrlOwners = new Map<string, string[]>()
+    for (const row of parsed.sources) {
+      const url = typeof row.canonical_url === 'string' ? row.canonical_url : ''
+      if (!url) continue
+      const arr = p4beUrlOwners.get(url) ?? []
+      arr.push(String(row.source_id ?? '?'))
+      p4beUrlOwners.set(url, arr)
+    }
+    const p4beCitedIds = new Set<string>()
+    for (const row of p4beSubsystems) {
+      if (Array.isArray(row.source_ids)) {
+        for (const sid of row.source_ids) {
+          if (typeof sid === 'string') p4beCitedIds.add(sid)
+        }
+      }
+    }
+    for (const row of p4beSources) {
+      const sid = String(row.source_id ?? '?')
+      const loc = `${loaded.sources.filePath}#${sid}`
+      const url = typeof row.canonical_url === 'string' ? row.canonical_url : ''
+      const owners = p4beUrlOwners.get(url) ?? []
+      if (owners.length > 1) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4be P8.01 provenance violation: duplicate canonical_url "${url}" shared by ${owners.join(', ')}`
+        })
+      }
+      try {
+        if (new URL(url).pathname === '/') {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message: `Pass 4be P8.01 provenance violation: bare-root canonical_url "${url}"`
+          })
+        }
+      } catch {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4be P8.01 provenance violation: invalid canonical_url "${url}"`
+        })
+      }
+      if (typeof row.content_sha256 === 'string') {
+        if (p4bdRepeatedShaRe.test(row.content_sha256)) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message: `Pass 4be P8.01 repeated-char SHA violation on "${sid}"`
+          })
+        }
+        const syntheticHash = createHash('sha256')
+          .update(
+            JSON.stringify({
+              canonical_url: row.canonical_url,
+              source_kind: row.source_kind,
+              title: row.title,
+              authors_or_org: row.authors_or_org,
+              published_at: row.published_at
+            })
+          )
+          .digest('hex')
+        if (row.content_sha256 === syntheticHash) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message:
+              'Pass 4be P8.01 zero-synthetic-JSON-SHA guard violation: content_sha256 matches synthetic JSON.stringify metadata hash'
+          })
+        }
+      }
+      if (!p4beCitedIds.has(sid)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4be zero-unreferenced src-p801-* linkage violation: "${sid}" is not cited by any brain_subsystems row`
+        })
+      }
+    }
+  }
+
+  // Guard 5: P8.01 monograph dossier & Paper X Finding #89 lock
+  const p4beFindings = parsed.synthesis_findings.filter((r) => r.step_id === 'P8.01')
+  if (p4beFindings.length > 0) {
+    const p4beDossierRel = 'content/cognition/modular-brain-subsystems-and-evolutionary-timeline.md'
+    const p4beDossierAbs = join(rootDir, p4beDossierRel)
+    if (!existsSync(p4beDossierAbs)) {
+      errors.push({
+        pass: 'policy',
+        table: 'synthesis_findings',
+        location: p4beDossierRel,
+        message: `Pass 4be P8.01 dossier lock violation: missing "${p4beDossierRel}"`
+      })
+    } else {
+      const text = readFileSync(p4beDossierAbs, 'utf-8')
+      if (Buffer.byteLength(text, 'utf-8') < 2000) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: p4beDossierRel,
+          message: `Pass 4be P8.01 dossier size violation: "${p4beDossierRel}" is under 2,000 bytes`
+        })
+      }
+      if (p4bdLocalUriRe.test(text)) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: p4beDossierRel,
+          message: `Pass 4be P8.01 dossier portability violation: local file:// URI found in "${p4beDossierRel}"`
+        })
+      }
+      if (text.includes('\uFFFD')) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: p4beDossierRel,
+          message: `Pass 4be P8.01 dossier encoding violation: U+FFFD found in "${p4beDossierRel}"`
+        })
+      }
+      for (let i = 0; i < text.length; i += 1) {
+        const code = text.charCodeAt(i)
+        if ((code >= 0 && code <= 8) || code === 11 || code === 12 || (code >= 14 && code <= 31)) {
+          errors.push({
+            pass: 'policy',
+            table: 'synthesis_findings',
+            location: p4beDossierRel,
+            message: `Pass 4be P8.01 dossier encoding violation: disallowed control char 0x${code.toString(16)} in "${p4beDossierRel}"`
+          })
+          break
+        }
+      }
+      if (p4bdBashDollarRe.test(text)) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: p4beDossierRel,
+          message: `Pass 4be P8.01 dossier hygiene violation: bash-$-corrupted magnitude token in "${p4beDossierRel}"`
+        })
+      }
+    }
+
+    for (const row of p4beFindings) {
+      const fid = String(row.finding_id ?? '?')
+      const loc = `${loaded.synthesis_findings.filePath}#${fid}`
+      const srcIds = Array.isArray(row.source_ids)
+        ? row.source_ids.filter((v): v is string => typeof v === 'string')
+        : []
+      const counterEv =
+        typeof row.counter_evidence_and_limits === 'string' ? row.counter_evidence_and_limits.trim() : ''
+      const falsify = typeof row.falsification_trigger === 'string' ? row.falsification_trigger.trim() : ''
+      if (srcIds.length < 1 || counterEv.length === 0 || falsify.length === 0) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: loc,
+          message:
+            'Pass 4be P8.01 Paper X finding violation: requires >= 1 source_ids, non-empty counter_evidence_and_limits, and non-empty falsification_trigger'
+        })
+      }
+      const nonP801 = srcIds.filter((s) => !s.startsWith('src-p801-'))
+      if (nonP801.length > 0) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: loc,
+          message: `Pass 4be P8.01 source-isolation violation: finding cites non-src-p801-* source(s) ${JSON.stringify(nonP801)}`
+        })
+      }
+    }
+  }
+
   const totalRows = Object.values(counts).reduce((acc, n) => acc + n, 0)
 
   return {

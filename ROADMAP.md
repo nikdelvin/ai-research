@@ -582,10 +582,11 @@ To start any step in a fresh session, copy the matching prompt from [STEP_PROMPT
 
 ## Phase 8 — Ring 3C: *Modular Brains, Evolutionary Recency, and Inverse-Moravec Cognitive Prosthetics* — Paper VIII (6 Steps)
 
-- [ ] **`P8.01`** `[DATA]` **Register Biological Modular Neural Subsystems & Evolutionary Timeline (`brain-subsystems.yaml`)**
+- [x] **`P8.01`** `[DATA]` **Register Biological Modular Neural Subsystems & Evolutionary Timeline (`brain-subsystems.yaml`)**
   - **Depends On**: `P2.01`, `P2.15`
   - **Target Files**: `data/cognition/brain-subsystems.yaml`, `data/observations/sources.jsonl`
   - **Objective & Gate**: Populate ~10–14 primary-cited biological neural subsystems (visual object/face/FFA & intuitive physics, auditory spatial localization, somatosensory 3D body schema, inner-ear vestibular gyroscope, chemosensors, affective threat salience, Broca/Wernicke spoken language, Dehaene's recycled VWFA reading, inner speech vs. nonverbal/anendophonia thought) with evolutionary onset uncertainty bands (`low`/`mid`/`high`), genomic-prior vs. lifetime-learning splits, latencies (`ms`), metabolic power shares, closest AI architectural analogs, Moravec polarity, and cortical-plasticity counter-evidence.
+  - **Completed**: `2026-12-29` — Extended `DataProviderSchema.ring` w/ `'3C'`/`'3D'`, fixed `staging.ts` empty-stub `[]` YAML merge guard, registered zero-auth Adapter `#57` (`cognition-subsystems`, `>= 1900-01-01` date floor), ingested `36/36` live DOI-verified OpenAlex CC0 neuroscience works (`1992–2024`, `78,071` cites, `36/36` SHA-256, `0` URL collisions keeping `dup_urls = 4`) + `12` `brain_subsystems` (`11/11` modalities, `5/5` buckets, `4/4` genomic splits, `3/3` polarities [`6`/`3`/`3`], `6/6` behavioral `bits/s` nulls, `6/6` non-additive metabolic nulls; exact peer-reviewed term *anendophasia*), added SQLite View `#67 v_brain_subsystems` (`67` SQL / `68` JSON views), Validator Pass `4be` (`5` guards + `7` negative tests), monograph `content/cognition/modular-brain-subsystems-and-evolutionary-timeline.md`, `prisma_logs: 159 → 160`, and Paper X Finding `#89` (`find-modular-brain-evolutionary-recency-gradient-2026`, `src-p801-*` isolated; `human_ai_bandwidth` untouched at `0`).
 
 - [ ] **`P8.02`** `[EVIDENCE]` **Compile Human Biological I/O vs. Frontier AI Symbolic Bandwidth Benchmarks (`human-ai-bandwidth.jsonl`)**
   - **Depends On**: `P2.04`, `P2.15`, `P8.01`

@@ -1,1 +1,254 @@
-[]
+- id: sub-vestibular-balance-gyroscope
+  name: Vestibular Balance & Self-Motion Gyroscope
+  neuroanatomical_region: "Inner-ear semicircular canals, otoliths, vestibular nuclei & vestibulocerebellum"
+  modality_domain: vestibular_balance
+  evolutionary_origin_bucket: ancient_vertebrate_500myr
+  evolutionary_onset_years_ago_low: 420000000
+  evolutionary_onset_years_ago_mid: 480000000
+  evolutionary_onset_years_ago_high: 530000000
+  genomic_prior_vs_lifetime_learning: predominantly_genomic_wiring
+  processing_latency_ms_low: 7
+  processing_latency_ms_high: 20
+  effective_bandwidth_bits_per_sec_est: null
+  metabolic_power_share_pct_est: null
+  closest_ai_architectural_analog: 6-DoF MEMS IMU + predictive Kalman state estimator with efference copy
+  moravec_advantage_polarity: human_dominant
+  plasticity_and_counter_evidence_notes: "Although labyrinthine reflexes are among the earliest vertebrate circuits (Cisek 2019), vestibular nuclei rapidly recalibrate efference-copy cancellation for self-generated vs. passive motion after injury, prism adaptation, or microgravity (Angelaki & Cullen 2008; Cullen 2012), showing genomic scaffolding remains continuously plastic rather than frozen hardwiring."
+  source_ids: 
+    - src-p801-angelaki-cullen-2008
+    - src-p801-cullen-2012
+    - src-p801-cisek-2019
+    - src-p801-zador-2019
+- id: sub-chemosensory-olfaction-gustation
+  name: Chemosensory Olfaction & Gustation
+  neuroanatomical_region: "Olfactory epithelium, olfactory bulb, piriform cortex, gustatory insula & orbitofrontal cortex"
+  modality_domain: chemosensory_taste_smell
+  evolutionary_origin_bucket: ancient_vertebrate_500myr
+  evolutionary_onset_years_ago_low: 450000000
+  evolutionary_onset_years_ago_mid: 520000000
+  evolutionary_onset_years_ago_high: 600000000
+  genomic_prior_vs_lifetime_learning: predominantly_genomic_wiring
+  processing_latency_ms_low: 150
+  processing_latency_ms_high: 400
+  effective_bandwidth_bits_per_sec_est: null
+  metabolic_power_share_pct_est: null
+  closest_ai_architectural_analog: Cross-reactive chemical-sensor array + high-dimensional sparse associative encoder
+  moravec_advantage_polarity: human_dominant
+  plasticity_and_counter_evidence_notes: "Receptor gene families trace back to early vertebrate/bilaterian lineage (Cisek 2019; Zador 2019), yet dimensionality estimates remain hotly contested: Gerkin & Castro (2015) refuted Bushdid et al. (2014) on statistical sensitivity, showing the discriminable olfactory space is unpinned, while piriform odor valence is strongly shaped by associative lifetime learning and sniff timing."
+  source_ids: 
+    - src-p801-bushdid-2014
+    - src-p801-gerkin-castro-2015
+    - src-p801-cisek-2019
+    - src-p801-zador-2019
+- id: sub-affective-threat-salience
+  name: Affective Threat & Salience Valuation
+  neuroanatomical_region: "Amygdala basolateral/central nuclei, pulvinar, periaqueductal gray & anterior insula"
+  modality_domain: affective_threat_salience
+  evolutionary_origin_bucket: ancient_vertebrate_500myr
+  evolutionary_onset_years_ago_low: 350000000
+  evolutionary_onset_years_ago_mid: 450000000
+  evolutionary_onset_years_ago_high: 520000000
+  genomic_prior_vs_lifetime_learning: predominantly_genomic_wiring
+  processing_latency_ms_low: 20
+  processing_latency_ms_high: 80
+  effective_bandwidth_bits_per_sec_est: null
+  metabolic_power_share_pct_est: null
+  closest_ai_architectural_analog: Fast out-of-distribution anomaly / interrupt gate over parallel cortical streams
+  moravec_advantage_polarity: human_dominant
+  plasticity_and_counter_evidence_notes: "Early fear-conditioning accounts emphasized a rapid subcortical \"low road\" (LeDoux 2000), but Pessoa & Adolphs (2010) dismantled strict amygdala exclusivity via the \"many roads\" model showing broad thalamocortical-pulvinar integration and flexible context-dependent threat evaluation, cautioning against caricaturing emotion as an isolated ancient reflex module."
+  source_ids: 
+    - src-p801-ledoux-2000
+    - src-p801-pessoa-adolphs-2010
+    - src-p801-cisek-2019
+- id: sub-auditory-spatial-acoustic
+  name: Auditory Spatial Localization & Acoustic Scene Analysis
+  neuroanatomical_region: "Superior olivary complex, inferior colliculus, MGB & primary/non-primary auditory cortex"
+  modality_domain: auditory_spatial_acoustic
+  evolutionary_origin_bucket: mammalian_200myr
+  evolutionary_onset_years_ago_low: 160000000
+  evolutionary_onset_years_ago_mid: 210000000
+  evolutionary_onset_years_ago_high: 260000000
+  genomic_prior_vs_lifetime_learning: genomic_scaffold_rapid_calibration
+  processing_latency_ms_low: 15
+  processing_latency_ms_high: 50
+  effective_bandwidth_bits_per_sec_est: null
+  metabolic_power_share_pct_est: 5
+  closest_ai_architectural_analog: Binaural beamforming CNN + multi-scale spectro-temporal Transformer encoder
+  moravec_advantage_polarity: mixed_transitional
+  plasticity_and_counter_evidence_notes: "Mammalian brainstem binaural circuits evolved diverse interaural-time and level-difference coding strategies rather than a single universal Jeffress delay line (Grothe et al. 2010). Moreover, auditory cortex rapidly adapts to pinna geometry changes and extracts sequential statistical structure within minutes in 8-month-old infants (Saffran et al. 1996); 5% power share is non-additive and overlapping."
+  source_ids: 
+    - src-p801-grothe-2010
+    - src-p801-hickok-poeppel-2007
+    - src-p801-saffran-1996
+- id: sub-somatosensory-proprioception-hand
+  name: Somatosensory Proprioception & Tactile 3D Body Schema
+  neuroanatomical_region: "Mechanoreceptor afferents, S1/S2 parietal cortex, M1 & cerebellum"
+  modality_domain: somatosensory_proprioception
+  evolutionary_origin_bucket: mammalian_200myr
+  evolutionary_onset_years_ago_low: 150000000
+  evolutionary_onset_years_ago_mid: 200000000
+  evolutionary_onset_years_ago_high: 250000000
+  genomic_prior_vs_lifetime_learning: genomic_scaffold_rapid_calibration
+  processing_latency_ms_low: 20
+  processing_latency_ms_high: 60
+  effective_bandwidth_bits_per_sec_est: 35
+  metabolic_power_share_pct_est: 12
+  closest_ai_architectural_analog: Closed-loop visuotactile force-control VLA policy with contact-event phase switches
+  moravec_advantage_polarity: human_dominant
+  plasticity_and_counter_evidence_notes: "Fingertip mechanoreceptors transmit rich peripheral contact cues (Johansson & Flanagan 2009), yet behavioral skilled manual output (e.g., typing) bottlenecks near ~35 bits/s (Zheng & Meister 2024) — distinct from peripheral nerve flux. Somatosensory maps also reorganize substantially across tool use, amputation, and rehabilitation; 12% metabolic share reflects overlapping sensorimotor baseline signaling (Herculano-Houzel 2011)."
+  source_ids: 
+    - src-p801-johansson-flanagan-2009
+    - src-p801-herculano-houzel-2011
+    - src-p801-zador-2019
+    - src-p801-zheng-meister-2024
+- id: sub-hippocampal-spatial-map
+  name: Hippocampal-Entorhinal Spatial & Episodic Cognitive Map
+  neuroanatomical_region: Hippocampus (CA1/CA3/DG) & medial entorhinal cortex (place/grid/head-direction cells)
+  modality_domain: nonverbal_spatial_conceptual_thought
+  evolutionary_origin_bucket: mammalian_200myr
+  evolutionary_onset_years_ago_low: 140000000
+  evolutionary_onset_years_ago_mid: 200000000
+  evolutionary_onset_years_ago_high: 260000000
+  genomic_prior_vs_lifetime_learning: genomic_scaffold_rapid_calibration
+  processing_latency_ms_low: 80
+  processing_latency_ms_high: 250
+  effective_bandwidth_bits_per_sec_est: null
+  metabolic_power_share_pct_est: 4
+  closest_ai_architectural_analog: Continuous SLAM / graph-memory world model with relational episodic replay
+  moravec_advantage_polarity: human_dominant
+  plasticity_and_counter_evidence_notes: "Entorhinal grid metrics and hippocampal place fields provide an ancient mammalian navigational scaffold (Moser et al. 2008; Cisek 2019), contrasting directly with culturally recycled formal mathematics inside the same broader nonverbal-thought modality. Place maps rapidly remap across novel environments via ongoing plasticity; 4% power share is a non-additive estimate within intrinsic baseline metabolism (Raichle & Gusnard 2002)."
+  source_ids: 
+    - src-p801-moser-2008
+    - src-p801-cisek-2019
+    - src-p801-raichle-gusnard-2002
+- id: sub-vision-ventral-object-face
+  name: Ventral Visual Object & Face Recognition (IT / FFA)
+  neuroanatomical_region: "Retina, LGN, V1-V4 & inferior temporal cortex incl. fusiform face area (FFA)"
+  modality_domain: vision_object_face
+  evolutionary_origin_bucket: primate_60myr
+  evolutionary_onset_years_ago_low: 40000000
+  evolutionary_onset_years_ago_mid: 60000000
+  evolutionary_onset_years_ago_high: 85000000
+  genomic_prior_vs_lifetime_learning: genomic_scaffold_rapid_calibration
+  processing_latency_ms_low: 80
+  processing_latency_ms_high: 150
+  effective_bandwidth_bits_per_sec_est: 15
+  metabolic_power_share_pct_est: 18
+  closest_ai_architectural_analog: Hierarchical deep CNN / ViT vision encoder trained on naturalistic object views
+  moravec_advantage_polarity: mixed_transitional
+  plasticity_and_counter_evidence_notes: "Nested phylogenetic layering: primate IT/FFA (~60M yr) sits atop the ~500M yr vertebrate eye (Lamb et al. 2007). Crucially, Arcaro et al. (2017) proved face-domain formation requires early visual experience (face-deprived macaques failed to form face patches), refuting purely innate FFA determinism. Behavioral rapid-categorization readout (~15 bits/s, Thorpe et al. 1996) sits 6 orders below ~10^7 bits/s optic-nerve input (Koch et al. 2006)."
+  source_ids: 
+    - src-p801-thorpe-1996
+    - src-p801-kanwisher-1997
+    - src-p801-dicarlo-2012
+    - src-p801-lamb-2007
+    - src-p801-koch-2006
+    - src-p801-arcaro-2017
+    - src-p801-attwell-laughlin-2001
+    - src-p801-lennie-2003
+- id: sub-vision-dorsal-intuitive-physics
+  name: Dorsal Visual Action & Intuitive Physics Network
+  neuroanatomical_region: "MT/V5, posterior parietal cortex, premotor & frontoparietal physics network"
+  modality_domain: vision_intuitive_physics
+  evolutionary_origin_bucket: primate_60myr
+  evolutionary_onset_years_ago_low: 35000000
+  evolutionary_onset_years_ago_mid: 55000000
+  evolutionary_onset_years_ago_high: 80000000
+  genomic_prior_vs_lifetime_learning: genomic_scaffold_rapid_calibration
+  processing_latency_ms_low: 50
+  processing_latency_ms_high: 250
+  effective_bandwidth_bits_per_sec_est: null
+  metabolic_power_share_pct_est: 8
+  closest_ai_architectural_analog: Latent predictive video/3D physics world model coupled to online visuomotor policy
+  moravec_advantage_polarity: human_dominant
+  plasticity_and_counter_evidence_notes: "Dorsal vision-for-action diverges anatomically from ventral recognition (Goodale & Milner 1992) and overlaps frontoparietal intuitive-physics circuits (Fischer et al. 2016), layered atop ~500M yr vertebrate optics (Lamb et al. 2007). However, experience with unfamiliar objects, tools, and fluid/elastic dynamics continuously refines forward predictions; 8% metabolic share is non-additive and overlaps broader visual processing."
+  source_ids: 
+    - src-p801-goodale-milner-1992
+    - src-p801-fischer-2016
+    - src-p801-lamb-2007
+- id: sub-spoken-language-perisylvian
+  name: Perisylvian Spoken Language (Production & Comprehension)
+  neuroanatomical_region: "Left-lateralized IFG (Broca), pSTG/MTG (Wernicke), arcuate fasciculus & dual streams"
+  modality_domain: spoken_language_production_comprehension
+  evolutionary_origin_bucket: hominid_2myr_300kyr
+  evolutionary_onset_years_ago_low: 100000
+  evolutionary_onset_years_ago_mid: 300000
+  evolutionary_onset_years_ago_high: 1500000
+  genomic_prior_vs_lifetime_learning: gene_culture_coevolution
+  processing_latency_ms_low: 150
+  processing_latency_ms_high: 400
+  effective_bandwidth_bits_per_sec_est: 39.15
+  metabolic_power_share_pct_est: 6
+  closest_ai_architectural_analog: Full-duplex speech-to-speech multimodal Transformer (ASR + LLM + neural TTS)
+  moravec_advantage_polarity: mixed_transitional
+  plasticity_and_counter_evidence_notes: "Across 17 diverse spoken languages, communicative transmission converges near ~39.15 bits/s (Coupé et al. 2019). Yet strict nativist modularity is refuted by rapid infant statistical learning (Saffran et al. 1996), congenitally blind occipital language recruitment (Bedny et al. 2011), and Fedorenko et al. (2024 Nature/NRN) showing language is a specialized communication tool dissociable from reasoning."
+  source_ids: 
+    - src-p801-hickok-poeppel-2007
+    - src-p801-coupe-2019
+    - src-p801-fedorenko-2024-nrn
+    - src-p801-fedorenko-2024-nat
+    - src-p801-bedny-2011
+    - src-p801-saffran-1996
+- id: sub-inner-speech-articulatory-loop
+  name: Inner Speech & Subvocal Articulatory Loop
+  neuroanatomical_region: "Left IFG, supplementary motor area, temporoparietal junction & auditory feedback loop"
+  modality_domain: inner_speech_verbal_thought
+  evolutionary_origin_bucket: hominid_2myr_300kyr
+  evolutionary_onset_years_ago_low: 70000
+  evolutionary_onset_years_ago_mid: 200000
+  evolutionary_onset_years_ago_high: 500000
+  genomic_prior_vs_lifetime_learning: gene_culture_coevolution
+  processing_latency_ms_low: 200
+  processing_latency_ms_high: 600
+  effective_bandwidth_bits_per_sec_est: 10
+  metabolic_power_share_pct_est: null
+  closest_ai_architectural_analog: Autoregressive chain-of-thought scratchpad / latent-token self-prompting loop
+  moravec_advantage_polarity: silicon_dominant
+  plasticity_and_counter_evidence_notes: Inner speech is neither universal nor synonymous with conscious thought (Alderson-Day & Fernyhough 2015; Fedorenko et al. 2024). Nedergaard & Lupyan (2024) document anendophasia (also informally spelled anendophonia in some summaries) — individuals lacking an inner voice who perform normally on most non-verbal tasks while showing selective deficits in verbal working memory and rhyme judgments; conscious throughput bottlenecks near ~10 bits/s (Zheng & Meister 2024).
+  source_ids: 
+    - src-p801-alderson-day-2015
+    - src-p801-nedergaard-lupyan-2024
+    - src-p801-fedorenko-2024-nat
+    - src-p801-zheng-meister-2024
+- id: sub-written-text-vwfa-reading
+  name: Visual Word Form Area & Silent Reading (VWFA)
+  neuroanatomical_region: Left ventral occipitotemporal cortex (recycled fusiform/object-recognition gyrus)
+  modality_domain: written_text_recycled_vwfa
+  evolutionary_origin_bucket: cultural_self_evolution_lt10kyr
+  evolutionary_onset_years_ago_low: 5000
+  evolutionary_onset_years_ago_mid: 5300
+  evolutionary_onset_years_ago_high: 5600
+  genomic_prior_vs_lifetime_learning: cultural_neuronal_recycling
+  processing_latency_ms_low: 170
+  processing_latency_ms_high: 250
+  effective_bandwidth_bits_per_sec_est: 40
+  metabolic_power_share_pct_est: null
+  closest_ai_architectural_analog: Subword BPE tokenizer + autoregressive Transformer text ingestion/generation
+  moravec_advantage_polarity: silicon_dominant
+  plasticity_and_counter_evidence_notes: "Writing (~5,300 yr) is far too recent for dedicated genomic evolution; literacy repurposes pre-existing primate ventral visual-edge junctions while competing with face territory (Dehaene & Cohen 2007; Dehaene et al. 2010). Congenitally blind adults recycle occipital cortex for Braille/language (Bedny et al. 2011), confirming functional flexibility. Adult silent reading averages ~238 wpm (~40 bits/s behavioral estimate, Brysbaert 2019)."
+  source_ids: 
+    - src-p801-dehaene-cohen-2007
+    - src-p801-dehaene-2010
+    - src-p801-brysbaert-2019
+    - src-p801-bedny-2011
+- id: sub-symbolic-formal-math-reasoning
+  name: Culturally Recycled Formal Mathematics & Symbolic Reasoning
+  neuroanatomical_region: "Bilateral intraparietal sulcus, inferior temporal & prefrontal non-linguistic dorsal network"
+  modality_domain: nonverbal_spatial_conceptual_thought
+  evolutionary_origin_bucket: cultural_self_evolution_lt10kyr
+  evolutionary_onset_years_ago_low: 3500
+  evolutionary_onset_years_ago_mid: 5000
+  evolutionary_onset_years_ago_high: 5500
+  genomic_prior_vs_lifetime_learning: cultural_neuronal_recycling
+  processing_latency_ms_low: 300
+  processing_latency_ms_high: 1500
+  effective_bandwidth_bits_per_sec_est: 10
+  metabolic_power_share_pct_est: null
+  closest_ai_architectural_analog: RLVR test-time search + formal proof assistant (Lean 4) & code-execution verifier
+  moravec_advantage_polarity: silicon_dominant
+  plasticity_and_counter_evidence_notes: "Contrasts directly with ancient mammalian hippocampal mapping inside the same nonverbal-thought modality: expert mathematicians recruit ancient intraparietal/number-space circuits largely outside the perisylvian language network (Amalric & Dehaene 2016; Fedorenko et al. 2024). Formal notation itself is ~5,000 yr old (Dehaene & Cohen 2007), while explicit serial deliberation operates near ~10 bits/s (Zheng & Meister 2024)."
+  source_ids: 
+    - src-p801-amalric-dehaene-2016
+    - src-p801-dehaene-cohen-2007
+    - src-p801-zheng-meister-2024
+    - src-p801-fedorenko-2024-nat

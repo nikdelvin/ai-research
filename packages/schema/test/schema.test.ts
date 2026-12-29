@@ -13,6 +13,7 @@ import {
   CrossRingMechanismSchema,
   DATASET_MANIFEST,
   DataCenterFacilitySchema,
+  DataProviderSchema,
   DefenseGeopoliticsRecordSchema,
   DemographicTaxProfileSchema,
   type EmbodiedAiModelInput,
@@ -3792,5 +3793,65 @@ describe('@ai-research/schema governance and policy invariants', () => {
     })
     expect(badShare.success).toBe(false)
     expect(badHhi.success).toBe(false)
+  })
+
+  test('Ring 3C/3D DataProviderSchema rings and BrainSubsystemSpecSchema strict invariants (P8.01)', () => {
+    expect(DATASET_MANIFEST.length).toBe(59)
+    const baseProvider = {
+      id: 'cognition-subsystems-sources',
+      name: 'Ring 3C OpenAlex CC0 Neuroscience Corpus',
+      tier: 'A4' as const,
+      auth_mode: 'none' as const,
+      format: 'OpenAlex CC0 Work JSON',
+      license_spdx: 'CC0-1.0',
+      endpoint_or_url: 'https://api.openalex.org/works',
+      canonical_targets: ['brain_subsystems', 'sources'],
+      refresh_cadence: 'annual' as const,
+      caveats: 'Metadata-only peer-reviewed records.'
+    }
+    expect(DataProviderSchema.safeParse({ ...baseProvider, ring: '3C' }).success).toBe(true)
+    expect(DataProviderSchema.safeParse({ ...baseProvider, ring: '3D' }).success).toBe(true)
+    expect(DataProviderSchema.safeParse({ ...baseProvider, ring: '9Z' }).success).toBe(false)
+
+    const validSub = {
+      id: 'sub-test-vwfa',
+      name: 'Visual Word Form Area (Reading)',
+      neuroanatomical_region: 'Left ventral occipitotemporal cortex',
+      modality_domain: 'written_text_recycled_vwfa' as const,
+      evolutionary_origin_bucket: 'cultural_self_evolution_lt10kyr' as const,
+      evolutionary_onset_years_ago_low: 5000,
+      evolutionary_onset_years_ago_mid: 5300,
+      evolutionary_onset_years_ago_high: 5600,
+      genomic_prior_vs_lifetime_learning: 'cultural_neuronal_recycling' as const,
+      processing_latency_ms_low: 170,
+      processing_latency_ms_high: 250,
+      effective_bandwidth_bits_per_sec_est: 40,
+      metabolic_power_share_pct_est: null,
+      closest_ai_architectural_analog: 'Subword BPE tokenizer + Transformer',
+      moravec_advantage_polarity: 'silicon_dominant' as const,
+      plasticity_and_counter_evidence_notes:
+        'Rapidly acquired across diverse writing systems via cortical recycling of object-recognition cortex (Dehaene 2010; Bedny 2011).',
+      source_ids: ['src-p801-dehaene-cohen-2007']
+    }
+    expect(BrainSubsystemSpecSchema.safeParse(validSub).success).toBe(true)
+    expect(
+      BrainSubsystemSpecSchema.safeParse({
+        ...validSub,
+        evolutionary_onset_years_ago_low: 6000
+      }).success
+    ).toBe(false)
+    expect(
+      BrainSubsystemSpecSchema.safeParse({
+        ...validSub,
+        processing_latency_ms_low: 300,
+        processing_latency_ms_high: 200
+      }).success
+    ).toBe(false)
+    expect(
+      BrainSubsystemSpecSchema.safeParse({
+        ...validSub,
+        unexpected_field: true
+      }).success
+    ).toBe(false)
   })
 })

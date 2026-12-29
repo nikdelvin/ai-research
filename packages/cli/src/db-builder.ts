@@ -4579,6 +4579,56 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
       ) e
       ORDER BY e.country_iso2 ASC
     `
+  },
+  {
+    name: 'v_brain_subsystems',
+    sql: `
+      CREATE VIEW v_brain_subsystems AS
+      SELECT
+        id,
+        name,
+        neuroanatomical_region,
+        modality_domain,
+        evolutionary_origin_bucket,
+        evolutionary_onset_years_ago_low,
+        evolutionary_onset_years_ago_mid,
+        evolutionary_onset_years_ago_high,
+        genomic_prior_vs_lifetime_learning,
+        processing_latency_ms_low,
+        processing_latency_ms_high,
+        effective_bandwidth_bits_per_sec_est,
+        metabolic_power_share_pct_est,
+        closest_ai_architectural_analog,
+        moravec_advantage_polarity,
+        plasticity_and_counter_evidence_notes,
+        source_ids,
+        ROUND(LOG10(evolutionary_onset_years_ago_low), 4) AS log10_onset_years_low,
+        ROUND(LOG10(evolutionary_onset_years_ago_mid), 4) AS log10_onset_years_mid,
+        ROUND(LOG10(evolutionary_onset_years_ago_high), 4) AS log10_onset_years_high,
+        ROUND(CAST(evolutionary_onset_years_ago_high AS REAL) / evolutionary_onset_years_ago_low, 4) AS onset_uncertainty_ratio,
+        CASE
+          WHEN processing_latency_ms_low IS NOT NULL AND processing_latency_ms_high IS NOT NULL
+          THEN ROUND((processing_latency_ms_low + processing_latency_ms_high) / 2.0, 2)
+          ELSE NULL
+        END AS processing_latency_ms_mid,
+        CASE evolutionary_origin_bucket
+          WHEN 'ancient_vertebrate_500myr' THEN 1
+          WHEN 'mammalian_200myr' THEN 2
+          WHEN 'primate_60myr' THEN 3
+          WHEN 'hominid_2myr_300kyr' THEN 4
+          WHEN 'cultural_self_evolution_lt10kyr' THEN 5
+          ELSE 99
+        END AS evolutionary_bucket_order,
+        CASE moravec_advantage_polarity
+          WHEN 'human_dominant' THEN 1
+          WHEN 'mixed_transitional' THEN 0
+          WHEN 'silicon_dominant' THEN -1
+          ELSE NULL
+        END AS moravec_polarity_score,
+        json_array_length(source_ids) AS source_count
+      FROM brain_subsystems
+      ORDER BY evolutionary_bucket_order ASC, evolutionary_onset_years_ago_mid DESC, id ASC
+    `
   }
 ]
 
