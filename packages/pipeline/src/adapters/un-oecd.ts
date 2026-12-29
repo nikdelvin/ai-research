@@ -15,6 +15,8 @@ export const SRC_P702_WPP_DEMO = 'src-p702-un-wpp2024-demo-indicators-medium'
 export const SRC_P702_OECD_RSOECD = 'src-p702-oecd-rsoecd-v2-s13'
 export const SRC_P702_OECD_RSGLOBAL = 'src-p702-oecd-rsglobal-v2-1-s13'
 export const SRC_P702_WB_SOURCE40 = 'src-p702-wb-source40-triangulation'
+export const SRC_P7W1_OECD_RSOECD_ISR_TUR = 'src-p7w1-oecd-rsoecd-v2-s13-isr-tur'
+export const SRC_P7W1_OECD_RSGLOBAL_SGP = 'src-p7w1-oecd-rsglobal-v2-1-s13-sgp'
 
 export const WPP2024_AGE5_URL =
   'https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_PopulationByAge5GroupSex_Medium.csv.gz'
@@ -24,10 +26,14 @@ export const OECD_RSOECD_URL =
   'https://sdmx.oecd.org/public/rest/data/OECD.CTP.TPS,DSD_REV_COMP_OECD@DF_RSOECD,2.0/AUS+BEL+CAN+CHE+DEU+DNK+ESP+FIN+FRA+GBR+IRL+ITA+JPN+KOR+MEX+NLD+NOR+POL+PRT+SWE+USA+OECD_REP.TAX_REV.S13._T+T_1100+T_1200+T_1300+T_2000+T_3000+T_5000+T_5111._T.PT_B1GQ+PT_OTR_SECTOR.A?startPeriod=1965&endPeriod=2025&format=csvfile'
 export const OECD_RSGLOBAL_URL =
   'https://sdmx.oecd.org/public/rest/data/OECD.CTP.TPS,DSD_REV_COMP_GLOBAL@DF_RSGLOBAL,2.1/BGD+BRA+CHN+EGY+IDN+NGA+PHL+VNM+ZAF.TAX_REV.S13._T+T_1100+T_1200+T_1300+T_2000+T_3000+T_5000+T_5111._T.PT_B1GQ+PT_OTR_SECTOR.A?startPeriod=1990&endPeriod=2025&format=csvfile'
+export const OECD_RSOECD_ISR_TUR_URL =
+  'https://sdmx.oecd.org/public/rest/data/OECD.CTP.TPS,DSD_REV_COMP_OECD@DF_RSOECD,2.0/ISR+TUR.TAX_REV.S13._T+T_1100+T_1200+T_1300+T_2000+T_3000+T_5000+T_5111._T.PT_B1GQ+PT_OTR_SECTOR.A?startPeriod=1965&endPeriod=2025&format=csvfile'
+export const OECD_RSGLOBAL_SGP_URL =
+  'https://sdmx.oecd.org/public/rest/data/OECD.CTP.TPS,DSD_REV_COMP_GLOBAL@DF_RSGLOBAL,2.1/SGP.TAX_REV.S13._T+T_1100+T_1200+T_1300+T_2000+T_3000+T_5000+T_5111._T.PT_B1GQ+PT_OTR_SECTOR.A?startPeriod=1990&endPeriod=2025&format=csvfile'
 export const WB_SOURCE40_URL =
   'https://api.worldbank.org/v2/country/AUS;BEL;CAN;CHE;DEU;DNK;ESP;FIN;FRA;GBR;IRL;ITA;JPN;KOR;MEX;NLD;NOR;POL;PRT;SWE;USA;CHN;IND;BRA;IDN;VNM;PHL;BGD;ZAF;EGY;NGA;ETH;EUU;SSF;WLD/indicator/SP.POP.1564.TO.ZS?source=40&date=2025:2050&format=json&per_page=1000'
 
-export const WPP_ISO3_TO_CODE_32: Readonly<Record<string, string>> = {
+export const WPP_ISO3_TO_CODE_40: Readonly<Record<string, string>> = {
   AUS: 'AU',
   BEL: 'BE',
   CAN: 'CA',
@@ -59,7 +65,15 @@ export const WPP_ISO3_TO_CODE_32: Readonly<Record<string, string>> = {
   ZAF: 'ZA',
   EGY: 'EG',
   NGA: 'NG',
-  ETH: 'ET'
+  ETH: 'ET',
+  ARE: 'AE',
+  ISR: 'IL',
+  RUS: 'RU',
+  SAU: 'SA',
+  SGP: 'SG',
+  TUR: 'TR',
+  TWN: 'TW',
+  UKR: 'UA'
 }
 
 export const WPP_LOCID_TO_BLOC_3: Readonly<Record<string, string>> = {
@@ -68,15 +82,15 @@ export const WPP_LOCID_TO_BLOC_3: Readonly<Record<string, string>> = {
   '900': 'GLOBAL'
 }
 
-export const WPP_ENTITY_MAP_35: Readonly<Record<string, string>> = {
-  ...WPP_ISO3_TO_CODE_32,
+export const WPP_ENTITY_MAP_43: Readonly<Record<string, string>> = {
+  ...WPP_ISO3_TO_CODE_40,
   ...WPP_LOCID_TO_BLOC_3
 }
 
 export type DemoRegionGroup = DemographicTaxProfile['region_group']
 export type TaxSourceTag = NonNullable<DemographicTaxProfile['tax_source_tag']>
 
-export const REGION_GROUP_BY_CODE_36: Readonly<Record<string, DemoRegionGroup>> = {
+export const REGION_GROUP_BY_CODE_44: Readonly<Record<string, DemoRegionGroup>> = {
   AU: 'oecd_advanced',
   BE: 'oecd_advanced',
   CA: 'oecd_advanced',
@@ -88,18 +102,23 @@ export const REGION_GROUP_BY_CODE_36: Readonly<Record<string, DemoRegionGroup>> 
   FR: 'oecd_advanced',
   GB: 'oecd_advanced',
   IE: 'oecd_advanced',
+  IL: 'oecd_advanced',
   IT: 'oecd_advanced',
   NL: 'oecd_advanced',
   NO: 'oecd_advanced',
   PL: 'oecd_advanced',
   PT: 'oecd_advanced',
   SE: 'oecd_advanced',
+  TR: 'oecd_advanced',
   US: 'oecd_advanced',
   OECD: 'oecd_advanced',
   CN: 'east_asia_aging',
   JP: 'east_asia_aging',
   KR: 'east_asia_aging',
+  SG: 'east_asia_aging',
+  TW: 'east_asia_aging',
   EU: 'eu_bloc',
+  AE: 'global_south_emerging',
   BD: 'global_south_emerging',
   BR: 'global_south_emerging',
   EG: 'global_south_emerging',
@@ -107,6 +126,9 @@ export const REGION_GROUP_BY_CODE_36: Readonly<Record<string, DemoRegionGroup>> 
   IN: 'global_south_emerging',
   MX: 'global_south_emerging',
   PH: 'global_south_emerging',
+  RU: 'global_south_emerging',
+  SA: 'global_south_emerging',
+  UA: 'global_south_emerging',
   VN: 'global_south_emerging',
   ET: 'global_south_ssa',
   NG: 'global_south_ssa',
@@ -115,7 +137,7 @@ export const REGION_GROUP_BY_CODE_36: Readonly<Record<string, DemoRegionGroup>> 
   GLOBAL: 'global_aggregate'
 }
 
-export const REQUIRED_CODES_36: readonly string[] = Object.keys(REGION_GROUP_BY_CODE_36).sort()
+export const REQUIRED_CODES_44: readonly string[] = Object.keys(REGION_GROUP_BY_CODE_44).sort()
 
 export const TAX_EXEMPT_CODES: ReadonlySet<string> = new Set(['IN', 'ET', 'EU', 'SSA', 'GLOBAL'])
 
@@ -259,12 +281,12 @@ const fastResolveWppCode = (line: string): string | null => {
   const c3 = line.indexOf(',', c2 + 1)
   if (c3 === -1) return null
   const iso3 = line.slice(c2 + 1, c3)
-  return WPP_ISO3_TO_CODE_32[iso3] ?? null
+  return WPP_ISO3_TO_CODE_40[iso3] ?? null
 }
 
 /**
  * Streams line-by-line through UN WPP 2024 `PopulationByAge5GroupSex_Medium.csv` (190 MB / 1.76M lines),
- * filtering to the 35 target entities (`32` sovereign countries + `EU`, `SSA`, `GLOBAL`) before allocating
+ * filtering to the 43 target entities (`40` sovereign countries + `EU`, `SSA`, `GLOBAL`) before allocating
  * full CSV field arrays. Aggregates all 21 5-year brackets (`0-4`..`100+`).
  */
 export const parseWppAge5Csv = (csvText: string): Map<string, WppAge5Row> => {
@@ -314,7 +336,7 @@ export const parseWppAge5Csv = (csvText: string): Map<string, WppAge5Row> => {
     if (code === null) {
       const locId = (cols[locIdIdx] ?? '').trim()
       const iso3 = (cols[iso3Idx] ?? '').trim().toUpperCase()
-      code = WPP_LOCID_TO_BLOC_3[locId] ?? WPP_ISO3_TO_CODE_32[iso3] ?? null
+      code = WPP_LOCID_TO_BLOC_3[locId] ?? WPP_ISO3_TO_CODE_40[iso3] ?? null
       if (code === null) continue
     }
 
@@ -402,7 +424,7 @@ export const parseWppDemoIndicatorsCsv = (csvText: string): Map<string, WppDemoI
     if (code === null) {
       const locId = (cols[locIdIdx] ?? '').trim()
       const iso3 = (cols[iso3Idx] ?? '').trim().toUpperCase()
-      code = WPP_LOCID_TO_BLOC_3[locId] ?? WPP_ISO3_TO_CODE_32[iso3] ?? null
+      code = WPP_LOCID_TO_BLOC_3[locId] ?? WPP_ISO3_TO_CODE_40[iso3] ?? null
       if (code === null) continue
     }
 
@@ -479,7 +501,7 @@ export const parseOecdRevenueCsv = (csvText: string, sourceTag: TaxSourceTag): O
     if ((cols[freqIdx] ?? '').trim() !== 'A') continue
 
     const refArea = (cols[refAreaIdx] ?? '').trim().toUpperCase()
-    const code = refArea === 'OECD_REP' ? 'OECD' : (WPP_ISO3_TO_CODE_32[refArea] ?? null)
+    const code = refArea === 'OECD_REP' ? 'OECD' : (WPP_ISO3_TO_CODE_40[refArea] ?? null)
     if (code === null || TAX_EXEMPT_CODES.has(code)) continue
 
     const yearNum = parseFiniteNumber(cols[periodIdx])
@@ -637,8 +659,12 @@ const resolveTaxFields = (raw: OecdRevenueRow | undefined, code: string, year: n
   }
 }
 
-const oecdSourceIdForTag = (tag: TaxSourceTag): string =>
-  tag === 'oecd_rsoecd_v2_s13' ? SRC_P702_OECD_RSOECD : SRC_P702_OECD_RSGLOBAL
+const oecdSourceIdForTag = (code: string, tag: TaxSourceTag): string => {
+  if (tag === 'oecd_rsoecd_v2_s13') {
+    return code === 'IL' || code === 'TR' ? SRC_P7W1_OECD_RSOECD_ISR_TUR : SRC_P702_OECD_RSOECD
+  }
+  return code === 'SG' ? SRC_P7W1_OECD_RSGLOBAL_SGP : SRC_P702_OECD_RSGLOBAL
+}
 
 export const composeDemographicsFiscalPanel = (inputs: DemographicsComposeInputs): DemographicsComposeResult => {
   const rows: DemographicTaxProfile[] = []
@@ -661,7 +687,7 @@ export const composeDemographicsFiscalPanel = (inputs: DemographicsComposeInputs
   for (const key of sortedKeys) {
     const [code = '', yearStr = '0'] = key.split(':')
     const year = Number(yearStr)
-    const regionGroup = REGION_GROUP_BY_CODE_36[code]
+    const regionGroup = REGION_GROUP_BY_CODE_44[code]
     if (!regionGroup || !Number.isInteger(year) || year < DEMO_MIN_YEAR || year > DEMO_MAX_YEAR) continue
 
     const isOecdBloc = code === 'OECD'
@@ -725,7 +751,7 @@ export const composeDemographicsFiscalPanel = (inputs: DemographicsComposeInputs
 
     const secondarySourceIds: string[] = [SRC_P702_WPP_DEMO]
     if (tax.taxSourceTag !== null) {
-      secondarySourceIds.push(oecdSourceIdForTag(tax.taxSourceTag))
+      secondarySourceIds.push(oecdSourceIdForTag(code, tax.taxSourceTag))
     }
 
     rows.push({
@@ -799,7 +825,7 @@ export const unOecdAdapter: SyncAdapter = {
   id: PROVIDER_UN_OECD,
   providerId: 'un-wpp',
   description:
-    'Zero-auth demographic-fiscal panel (1950–2100, 36 entities): UN WPP 2024 multi-member gzipped CSVs, OECD SDMX DF_RSOECD v2.0 / DF_RSGLOBAL v2.1 (S13), and cached World Bank source=40 triangulation',
+    'Zero-auth demographic-fiscal panel (1950–2100, 44 entities): UN WPP 2024 multi-member gzipped CSVs, OECD SDMX DF_RSOECD v2.0 / DF_RSGLOBAL v2.1 (S13, incl. W1 ISR/TUR/SGP), and cached World Bank source=40 triangulation',
   ring: '3',
   paperId: 'paper_4',
   requiredEnvVars: [],
@@ -844,6 +870,26 @@ export const unOecdAdapter: SyncAdapter = {
     })
     const rsGlobalParsed = parseOecdRevenueCsv(rsGlobalRes.text(), 'oecd_rsglobal_v2_1_s13')
 
+    const oecdIsrTurRes = await ctx.http.fetch({
+      providerId: PROVIDER_UN_OECD,
+      url: OECD_RSOECD_ISR_TUR_URL,
+      slug: 'oecd-rsoecd-v2-s13-isr-tur',
+      extension: 'csv',
+      timeoutMs: 60_000,
+      signal: ctx.signal
+    })
+    const oecdIsrTurParsed = parseOecdRevenueCsv(oecdIsrTurRes.text(), 'oecd_rsoecd_v2_s13')
+
+    const rsGlobalSgpRes = await ctx.http.fetch({
+      providerId: PROVIDER_UN_OECD,
+      url: OECD_RSGLOBAL_SGP_URL,
+      slug: 'oecd-rsglobal-v2-1-s13-sgp',
+      extension: 'csv',
+      timeoutMs: 60_000,
+      signal: ctx.signal
+    })
+    const rsGlobalSgpParsed = parseOecdRevenueCsv(rsGlobalSgpRes.text(), 'oecd_rsglobal_v2_1_s13')
+
     const wbRes = await ctx.http.fetch({
       providerId: PROVIDER_UN_OECD,
       url: WB_SOURCE40_URL,
@@ -855,7 +901,13 @@ export const unOecdAdapter: SyncAdapter = {
 
     const combinedOecdRows = new Map<string, OecdRevenueRow>()
     for (const [k, v] of oecdParsed.rows.entries()) combinedOecdRows.set(k, v)
+    for (const [k, v] of oecdIsrTurParsed.rows.entries()) {
+      if (!combinedOecdRows.has(k)) combinedOecdRows.set(k, v)
+    }
     for (const [k, v] of rsGlobalParsed.rows.entries()) {
+      if (!combinedOecdRows.has(k)) combinedOecdRows.set(k, v)
+    }
+    for (const [k, v] of rsGlobalSgpParsed.rows.entries()) {
       if (!combinedOecdRows.has(k)) combinedOecdRows.set(k, v)
     }
 
@@ -920,11 +972,37 @@ export const unOecdAdapter: SyncAdapter = {
         canonicalUrl: WB_SOURCE40_URL,
         licenseSpdx: 'CC-BY-4.0',
         sha256: wbRes.sha256
+      }),
+      makeMetadataSource({
+        sourceId: SRC_P7W1_OECD_RSOECD_ISR_TUR,
+        title:
+          'OECD Revenue Statistics SDMX API (DSD_REV_COMP_OECD@DF_RSOECD v2.0, S13 General Government, 1965-2025; Israel & Turkiye W1 Spine Expansion)',
+        authorsOrOrg: 'Organisation for Economic Co-operation and Development (OECD)',
+        publishedAt: '2026-12-01',
+        capturedAt: oecdIsrTurRes.fetchedAt,
+        canonicalUrl: OECD_RSOECD_ISR_TUR_URL,
+        licenseSpdx: 'CC-BY-4.0',
+        sha256: oecdIsrTurRes.sha256
+      }),
+      makeMetadataSource({
+        sourceId: SRC_P7W1_OECD_RSGLOBAL_SGP,
+        title:
+          'OECD Global Revenue Statistics SDMX API (DSD_REV_COMP_GLOBAL@DF_RSGLOBAL v2.1, S13 General Government, 1990-2025; Singapore W1 Spine Expansion)',
+        authorsOrOrg: 'Organisation for Economic Co-operation and Development (OECD)',
+        publishedAt: '2026-12-01',
+        capturedAt: rsGlobalSgpRes.fetchedAt,
+        canonicalUrl: OECD_RSGLOBAL_SGP_URL,
+        licenseSpdx: 'CC-BY-4.0',
+        sha256: rsGlobalSgpRes.sha256
       })
     ]
 
     const totalExcludedPost2025 =
-      oecdParsed.excludedPost2025Rows + rsGlobalParsed.excludedPost2025Rows + composed.excludedPost2025TaxRows
+      oecdParsed.excludedPost2025Rows +
+      oecdIsrTurParsed.excludedPost2025Rows +
+      rsGlobalParsed.excludedPost2025Rows +
+      rsGlobalSgpParsed.excludedPost2025Rows +
+      composed.excludedPost2025TaxRows
     const quarantinedTaxRows = composed.placeholderZeroQuarantined + composed.highUnallocableQuarantined
     const identified = composed.rows.length + totalExcludedPost2025
     ctx.prisma.recordIdentified(identified)
@@ -940,7 +1018,7 @@ export const unOecdAdapter: SyncAdapter = {
         sources
       },
       databasesQueried: ['un-wpp', 'oecd-revenue', 'world-bank'],
-      searchQueryExact: `adapter:un-oecd;entities=36;years=1950-2100;age5_max_parity_diff_pct=${composed.maxAge5ParityDiffPct};max_parity_key=${composed.maxAge5ParityDiffKey ?? 'none'};chn_or_zero_quarantined=${composed.placeholderZeroQuarantined};t1300_gt15_quarantined=${composed.highUnallocableQuarantined};missing_pit_tax_only=${composed.missingPitTaxOnlyRows};bracket_mismatches=${composed.bracketMismatchCount};ind_eth_oecd=absent;quarantined_tax_total=${quarantinedTaxRows}`
+      searchQueryExact: `adapter:un-oecd;entities=44;years=1950-2100;age5_max_parity_diff_pct=${composed.maxAge5ParityDiffPct};max_parity_key=${composed.maxAge5ParityDiffKey ?? 'none'};chn_or_zero_quarantined=${composed.placeholderZeroQuarantined};t1300_gt15_quarantined=${composed.highUnallocableQuarantined};missing_pit_tax_only=${composed.missingPitTaxOnlyRows};bracket_mismatches=${composed.bracketMismatchCount};ind_eth_oecd=absent;quarantined_tax_total=${quarantinedTaxRows}`
     }
   }
 }

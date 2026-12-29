@@ -33,7 +33,7 @@ export const IMF_GDD_INDICATORS = ['GG_DEBT_GDP'] as const
 export const IMF_WEO_INDICATORS = ['GGXWDG_NGDP', 'NGDP_RPCH', 'PCPIPCH'] as const
 export const IMF_FM_INDICATORS = ['GGXONLB_G01_GDP_PT', 'GGXCNL_G01_GDP_PT'] as const
 
-export const ISO3_TO_ISO2_21: Readonly<Record<string, string>> = {
+export const ISO3_TO_ISO2_30: Readonly<Record<string, string>> = {
   AUS: 'AU',
   BEL: 'BE',
   CAN: 'CA',
@@ -54,7 +54,16 @@ export const ISO3_TO_ISO2_21: Readonly<Record<string, string>> = {
   USA: 'US',
   CHN: 'CN',
   KOR: 'KR',
-  IND: 'IN'
+  IND: 'IN',
+  ARE: 'AE',
+  ISR: 'IL',
+  POL: 'PL',
+  RUS: 'RU',
+  SAU: 'SA',
+  SGP: 'SG',
+  TUR: 'TR',
+  TWN: 'TW',
+  UKR: 'UA'
 }
 
 export const JST_18_ISO2: ReadonlySet<string> = new Set([
@@ -78,7 +87,7 @@ export const JST_18_ISO2: ReadonlySet<string> = new Set([
   'US'
 ])
 
-export const ALL_21_ISO2: readonly string[] = Object.values(ISO3_TO_ISO2_21).sort()
+export const ALL_30_ISO2: readonly string[] = Object.values(ISO3_TO_ISO2_30).sort()
 
 export const FRED_10Y_SERIES_BY_ISO2: Readonly<Record<string, string>> = {
   US: 'GS10',
@@ -221,7 +230,7 @@ export const parseJstXlsx = (bytes: Uint8Array): Map<string, JstParsedRow> => {
 
   for (const row of sheetRows) {
     const iso3Raw = (getCellInsensitive(row, ['iso', 'countrycode', 'wbcode']) ?? '').trim().toUpperCase()
-    const iso2 = ISO3_TO_ISO2_21[iso3Raw]
+    const iso2 = ISO3_TO_ISO2_30[iso3Raw]
     if (!iso2 || !JST_18_ISO2.has(iso2)) continue
     const yearNum = parseFiniteNumber(getCellInsensitive(row, ['year']))
     if (yearNum === null) continue
@@ -283,7 +292,7 @@ export const parseJstXlsx = (bytes: Uint8Array): Map<string, JstParsedRow> => {
 
 /**
  * Parses Maddison Project Database 2023 XLSX (`Full data` sheet), keeping strictly
- * constant 2011 Int-$ PPP (`1870–2022`) for the 21-economy country spine.
+ * constant 2011 Int-$ PPP (`1870–2022`) for the 30-economy country spine.
  */
 export const parseMaddisonXlsx = (bytes: Uint8Array): Map<string, number> => {
   const wb = parseXlsxWorkbook(bytes)
@@ -292,7 +301,7 @@ export const parseMaddisonXlsx = (bytes: Uint8Array): Map<string, number> => {
 
   for (const row of sheetRows) {
     const iso3Raw = (getCellInsensitive(row, ['countrycode', 'iso', 'wbcode']) ?? '').trim().toUpperCase()
-    const iso2 = ISO3_TO_ISO2_21[iso3Raw]
+    const iso2 = ISO3_TO_ISO2_30[iso3Raw]
     if (!iso2) continue
     const yearNum = parseFiniteNumber(getCellInsensitive(row, ['year']))
     if (yearNum === null) continue
@@ -306,7 +315,7 @@ export const parseMaddisonXlsx = (bytes: Uint8Array): Map<string, number> => {
 }
 
 /**
- * Parses IMF DataMapper REST API v1 JSON payload, filtering strictly to the 21 economies
+ * Parses IMF DataMapper REST API v1 JSON payload, filtering strictly to the 30 economies
  * and `1870 <= year <= maxYear` (blocking `2027–2031` WEO/FM forecast leakage).
  */
 export const parseImfDataMapperJson = (
@@ -324,7 +333,7 @@ export const parseImfDataMapperJson = (
   let excludedForecastCount = 0
 
   for (const [iso3, series] of Object.entries(byCountry)) {
-    const iso2 = ISO3_TO_ISO2_21[iso3.trim().toUpperCase()]
+    const iso2 = ISO3_TO_ISO2_30[iso3.trim().toUpperCase()]
     if (!iso2 || !series) continue
     for (const [yearStr, rawVal] of Object.entries(series)) {
       const year = Number.parseInt(yearStr, 10)
@@ -391,19 +400,19 @@ const pickPrimarySource = (
 }
 
 /**
- * Composes the zero-splice `21`-economy × `1870–2026` sovereign macro panel enforcing:
+ * Composes the zero-splice `30`-economy × `1870–2026` sovereign macro panel enforcing:
  * - Constant 2011 Int-$ PPP (`<= 2022` only; null in `2023–2026`)
  * - Gross FPP interest (`<= 2024` only) vs. signed net FM interest (`1990–2026`)
  * - Explicit `debt_source_tag` and `real_rate_basis` provenance
  * - `crisis_series_covered` strictly on 18 JST economies `1870–2020`
- * - Honest `null` real yield for China in `2025–2026` (FRED 10Y HTTP 404)
+ * - Honest `null` real yield for China and non-FRED expansion economies in `2025–2026`
  */
 export const composeSovereignMacroPanel = (inputs: SovereignMacroComposeInputs): SovereignMacroComposeResult => {
   const rows: SovereignMacroFiscal[] = []
   let emptyCountryYearsSkipped = 0
   let cnFred10yUnavailableYears = 0
 
-  for (const iso2 of ALL_21_ISO2) {
+  for (const iso2 of ALL_30_ISO2) {
     for (let year = SOVEREIGN_MACRO_MIN_YEAR; year <= SOVEREIGN_MACRO_MAX_YEAR; year += 1) {
       const key = countryYearKey(iso2, year)
       const contributors = new Set<string>()
@@ -625,7 +634,7 @@ export const jstMaddisonImfAdapter: SyncAdapter = {
   id: PROVIDER_JST_MADDISON_IMF,
   providerId: 'jst-macrohistory',
   description:
-    'Zero-auth 5-stream sovereign macro panel (1870–2026, 21 economies): JST R6 XLSX, Maddison 2023 XLSX, IMF FPP/GDD/WEO/FM DataMapper APIs, and FRED 10Y yields',
+    'Zero-auth 5-stream sovereign macro panel (1870–2026, 30 economies): JST R6 XLSX, Maddison 2023 XLSX, IMF FPP/GDD/WEO/FM DataMapper APIs, and FRED 10Y yields',
   ring: '3',
   paperId: 'paper_4',
   requiredEnvVars: [],
@@ -848,7 +857,7 @@ export const jstMaddisonImfAdapter: SyncAdapter = {
         sources
       },
       databasesQueried: ['jst-macrohistory', 'maddison-project', 'imf-global-debt', 'fred-bls'],
-      searchQueryExact: `adapter:jst-maddison-imf;countries=21;years=1870-2026;forecast_cells_excluded=${totalExcludedForecasts};empty_cy_skipped=${composed.emptyCountryYearsSkipped};cn_fred_10y_http404_null_years=${composed.cnFred10yUnavailableYears};in_fred_10y=INDIRLTLT01STM`
+      searchQueryExact: `adapter:jst-maddison-imf;countries=30;years=1870-2026;forecast_cells_excluded=${totalExcludedForecasts};empty_cy_skipped=${composed.emptyCountryYearsSkipped};cn_fred_10y_http404_null_years=${composed.cnFred10yUnavailableYears};in_fred_10y=INDIRLTLT01STM`
     }
   }
 }

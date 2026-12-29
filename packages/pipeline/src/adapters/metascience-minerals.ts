@@ -57,6 +57,9 @@ export const WB_PAT_RES_URL = `https://api.worldbank.org/v2/country/${WB_COUNTRI
 export const WB_PAT_NRES_URL = `https://api.worldbank.org/v2/country/${WB_COUNTRIES}/indicator/IP.PAT.NRES?date=1980:2025&format=json&per_page=2000`
 export const OECD_MSTI_TWN_URL =
   'https://sdmx.oecd.org/public/rest/data/OECD.STI.STP,DSD_MSTI@DF_MSTI,1.3/TWN.A.G+T_RS.PT_B1GQ+FTE..?startPeriod=1996&endPeriod=2025&format=csvfilewithlabels'
+export const SRC_P7W1_OECD_MSTI_ISR_NOR_TUR = 'src-p7w1-oecd-msti-v1-3-isr-nor-tur'
+export const OECD_MSTI_ISR_NOR_TUR_URL =
+  'https://sdmx.oecd.org/public/rest/data/OECD.STI.STP,DSD_MSTI@DF_MSTI,1.3/ISR+NOR+TUR.A.G+T_RS.PT_B1GQ+FTE..?startPeriod=1981&endPeriod=2025&format=csvfilewithlabels'
 
 export const FDA_CDER_XLSX_URL = 'https://www.fda.gov/media/177921/download?attachment'
 export const FDA_2025_HTML_URL = 'https://www.fda.gov/drugs/novel-drug-approvals-fda/novel-drug-approvals-2025'
@@ -133,11 +136,15 @@ export const ISO3_TO_METASCIENCE_CODE: Readonly<Record<string, string>> = {
   IDN: 'ID',
   MEX: 'MX',
   RUS: 'RU',
+  NOR: 'NO',
+  SAU: 'SA',
+  TUR: 'TR',
+  UKR: 'UA',
   EUU: 'EU',
   WLD: 'GLOBAL'
 }
 
-export const REQUIRED_METASCIENCE_CODES_25: readonly string[] = Object.values(ISO3_TO_METASCIENCE_CODE).sort()
+export const REQUIRED_METASCIENCE_CODES_29: readonly string[] = Object.values(ISO3_TO_METASCIENCE_CODE).sort()
 
 export const USGS_AUDITED_SPOF_IDS_5: readonly string[] = [
   'copper-supply',
@@ -482,11 +489,16 @@ export const parseWorldBankIndicator = (jsonText: string): Map<string, Map<numbe
   return out
 }
 
-export const parseOecdMstiTwn = (csvText: string): Map<number, OecdTwnPoint> => {
+export const parseOecdMstiMulti = (
+  csvText: string,
+  refAreaToCode: Readonly<Record<string, string>>
+): Map<string, Map<number, OecdTwnPoint>> => {
   const rows = parseCsvObjects(csvText)
-  const map = new Map<number, { gerdPctGdp: number | null; researchersFte: number | null }>()
+  const nested = new Map<string, Map<number, { gerdPctGdp: number | null; researchersFte: number | null }>>()
   for (const row of rows) {
-    if ((row.REF_AREA ?? '').trim() !== 'TWN') continue
+    const refArea = (row.REF_AREA ?? '').trim().toUpperCase()
+    const code = refAreaToCode[refArea]
+    if (!code) continue
     if ((row.TRANSFORMATION ?? '').trim() !== '_Z') continue
     const year = Number.parseInt((row.TIME_PERIOD ?? '').trim(), 10)
     if (!Number.isInteger(year) || year < METASCIENCE_MIN_YEAR || year > METASCIENCE_MAX_YEAR) continue
@@ -494,22 +506,31 @@ export const parseOecdMstiTwn = (csvText: string): Map<number, OecdTwnPoint> => 
     if (val === null || val < 0) continue
     const measure = (row.MEASURE ?? '').trim()
     const unit = (row.UNIT_MEASURE ?? '').trim()
-    const cur = map.get(year) ?? { gerdPctGdp: null, researchersFte: null }
+    const byYear = nested.get(code) ?? new Map<number, { gerdPctGdp: number | null; researchersFte: number | null }>()
+    const cur = byYear.get(year) ?? { gerdPctGdp: null, researchersFte: null }
     if (measure === 'G' && unit === 'PT_B1GQ') {
       cur.gerdPctGdp = roundTo(val, 4)
     } else if (measure === 'T_RS' && unit === 'FTE') {
       cur.researchersFte = val
     }
-    map.set(year, cur)
+    byYear.set(year, cur)
+    nested.set(code, byYear)
   }
-  const out = new Map<number, OecdTwnPoint>()
-  for (const [year, pt] of map.entries()) {
-    if (pt.gerdPctGdp !== null || pt.researchersFte !== null) {
-      out.set(year, { year, gerdPctGdp: pt.gerdPctGdp, researchersFte: pt.researchersFte })
+  const out = new Map<string, Map<number, OecdTwnPoint>>()
+  for (const [code, byYear] of nested.entries()) {
+    const clean = new Map<number, OecdTwnPoint>()
+    for (const [year, pt] of byYear.entries()) {
+      if (pt.gerdPctGdp !== null || pt.researchersFte !== null) {
+        clean.set(year, { year, gerdPctGdp: pt.gerdPctGdp, researchersFte: pt.researchersFte })
+      }
     }
+    if (clean.size > 0) out.set(code, clean)
   }
   return out
 }
+
+export const parseOecdMstiTwn = (csvText: string): Map<number, OecdTwnPoint> =>
+  parseOecdMstiMulti(csvText, { TWN: 'TW' }).get('TW') ?? new Map<number, OecdTwnPoint>()
 
 export const parseFredCsvSeries = (csvText: string): Map<string, number> => {
   const out = new Map<string, number>()
@@ -638,6 +659,7 @@ export interface ComposeInputs {
   readonly wbPatRes: ReadonlyMap<string, ReadonlyMap<number, number>>
   readonly wbPatNres: ReadonlyMap<string, ReadonlyMap<number, number>>
   readonly oecdTwn: ReadonlyMap<number, OecdTwnPoint>
+  readonly oecdExtraByCode?: ReadonlyMap<string, ReadonlyMap<number, OecdTwnPoint>>
   readonly fredPatentByYear: ReadonlyMap<number, number>
   readonly usgsRows: readonly Readonly<Record<string, string>>[]
   readonly existingChokepoints: readonly SupplyChainChokepoint[]
@@ -661,7 +683,7 @@ export const composeMetascienceAndMinerals = (inputs: ComposeInputs): ComposeOut
   const metascienceRows: MetascienceTfpSeriesInput[] = []
   let excludedEmptyEntityYears = 0
 
-  for (const code of REQUIRED_METASCIENCE_CODES_25) {
+  for (const code of REQUIRED_METASCIENCE_CODES_29) {
     for (let year = METASCIENCE_MIN_YEAR; year <= METASCIENCE_MAX_YEAR; year += 1) {
       const pwt = year <= PWT_MAX_YEAR ? pwtByCodeYear.get(`${code}:${year}`) : undefined
       const tfpIndex = pwt?.rtfpna ?? null
@@ -681,7 +703,12 @@ export const composeMetascienceAndMinerals = (inputs: ComposeInputs): ComposeOut
       const wbRdQuarantined = wbRdRaw !== null && wbRdRaw > 15
       const wbRdVal = wbRdRaw !== null && wbRdRaw <= 15 ? wbRdRaw : null
       const wbResVal = inputs.wbRes.get(code)?.get(year) ?? null
-      const oecdPt = code === 'TW' ? inputs.oecdTwn.get(year) : undefined
+      const oecdPt =
+        code === 'TW'
+          ? inputs.oecdTwn.get(year)
+          : code === 'NO' || code === 'TR'
+            ? inputs.oecdExtraByCode?.get(code)?.get(year)
+            : undefined
       const oecdRdVal = oecdPt?.gerdPctGdp ?? null
       // Match WB SP.POP.SCIE.RD.P6 (FTE researchers per million population) strictly via PWT 11.0 pop (millions)
       const oecdResPerM =
@@ -746,7 +773,9 @@ export const composeMetascienceAndMinerals = (inputs: ComposeInputs): ComposeOut
       if (blsTfp !== null) sourcesUsed.push(SRC_P705_BLS_TFP_XLSX)
       if (wbRdVal !== null) sourcesUsed.push(SRC_P705_WB_RD)
       if (wbResVal !== null) sourcesUsed.push(SRC_P705_WB_RES)
-      if (usedOecdRd) sourcesUsed.push(SRC_P705_OECD_MSTI_TWN)
+      if (usedOecdRd) {
+        sourcesUsed.push(code === 'TW' ? SRC_P705_OECD_MSTI_TWN : SRC_P7W1_OECD_MSTI_ISR_NOR_TUR)
+      }
       if (residentPatents !== null) sourcesUsed.push(SRC_P705_WB_PAT_RES)
       if (nonresidentPatents !== null) sourcesUsed.push(SRC_P705_WB_PAT_NRES)
       if (usptoUtilityInt !== null) sourcesUsed.push(SRC_P705_FRED_PATENT)
@@ -777,7 +806,18 @@ export const composeMetascienceAndMinerals = (inputs: ComposeInputs): ComposeOut
           `Upstream WB WDI GB.XPD.RSDV.GD.ZS outlier (${Math.round(wbRdRaw ?? 0).toLocaleString('en-US')}% GDP) quarantined to null`
         )
       }
-      if (usedOecdRd) noteParts.push('TW R&D backfilled via OECD MSTI v1.3 (G/PT_B1GQ & T_RS/FTE div. PWT 11.0 pop)')
+      if (usedOecdRd) {
+        noteParts.push(
+          code === 'TW'
+            ? 'TW R&D backfilled via OECD MSTI v1.3 (G/PT_B1GQ & T_RS/FTE div. PWT 11.0 pop)'
+            : `${code} R&D backfilled via OECD MSTI v1.3 (${SRC_P7W1_OECD_MSTI_ISR_NOR_TUR}; G/PT_B1GQ & T_RS/FTE div. PWT 11.0 pop)`
+        )
+      }
+      if (code === 'IL' && usedOecdRd && researchersPerMillion === null) {
+        noteParts.push(
+          'IL national total FTE researchers (T_RS/FTE) absent upstream in both WB WDI/UIS and OECD MSTI v1.3 (kept honest null; partial H_RS/B_RS excluded)'
+        )
+      }
       if (patentCd !== null) {
         noteParts.push(
           'Park et al. (Nature 2023, arXiv:2106.11184) Table 3 col (5) raw Constant+beta_year UNCORRECTED; Macher 2024 attributes ~88% of 1980-2010 USPTO CD5 drop to pre-1976 left-truncation, Holst 2024/2026 flags 78% zero-ref CD5=1 patents & reference-count bias, Petersen 2024 flags citation inflation'
@@ -964,7 +1004,7 @@ export const metascienceMineralsAdapter: SyncAdapter = {
   id: 'metascience-minerals',
   providerId: PROVIDER_METASCIENCE_MINERALS,
   description:
-    'Zero-auth metascience R&D productivity (PWT 11.0, BLS TFP, FDA CDER 1985-2026, WB WDI, OECD MSTI TWN, FRED USPTO, Park Table 3 CD5 + bias critiques) and USGS MCS 2026 critical-mineral HHI refresh',
+    'Zero-auth metascience R&D productivity (PWT 11.0 29 entities, BLS TFP, FDA CDER 1985-2026, WB WDI, OECD MSTI TWN + W1 ISR/NOR/TUR, FRED USPTO, Park Table 3 CD5 + bias critiques) and USGS MCS 2026 critical-mineral HHI refresh',
   ring: '3',
   paperId: 'paper_4',
   requiredEnvVars: [],
@@ -983,6 +1023,7 @@ export const metascienceMineralsAdapter: SyncAdapter = {
       wbPatResRes,
       wbPatNresRes,
       oecdTwnRes,
+      oecdIsrNorTurRes,
       fdaXlsxRes,
       fda2025Res,
       fda2026Res,
@@ -1093,6 +1134,15 @@ export const metascienceMineralsAdapter: SyncAdapter = {
         providerId: 'oecd-msti',
         url: OECD_MSTI_TWN_URL,
         slug: 'oecd-msti-twn',
+        extension: '.csv',
+        headers: uaHeaders,
+        timeoutMs: 45_000,
+        signal: ctx.signal
+      }),
+      ctx.http.fetch({
+        providerId: 'oecd-msti',
+        url: OECD_MSTI_ISR_NOR_TUR_URL,
+        slug: 'oecd-msti-isr-nor-tur',
         extension: '.csv',
         headers: uaHeaders,
         timeoutMs: 45_000,
@@ -1278,6 +1328,7 @@ export const metascienceMineralsAdapter: SyncAdapter = {
     const wbPatRes = parseWorldBankIndicator(wbPatResRes.text())
     const wbPatNres = parseWorldBankIndicator(wbPatNresRes.text())
     const oecdTwn = parseOecdMstiTwn(oecdTwnRes.text())
+    const oecdExtraByCode = parseOecdMstiMulti(oecdIsrNorTurRes.text(), { NOR: 'NO', TUR: 'TR' })
     const parkCd = parseParkTable3CdSeries(parkRes.text())
     const usgsRows = parseUsgsCommoditiesWindows1252(usgsCommRes.bytes)
     const existingChokepoints = loadCanonicalTable(
@@ -1296,6 +1347,7 @@ export const metascienceMineralsAdapter: SyncAdapter = {
       wbPatRes,
       wbPatNres,
       oecdTwn,
+      oecdExtraByCode,
       fredPatentByYear,
       usgsRows,
       existingChokepoints
@@ -1591,6 +1643,18 @@ export const metascienceMineralsAdapter: SyncAdapter = {
         canonicalUrl: USGS_T4_URL,
         licenseSpdx: 'Public-Domain',
         sha256: usgsT4Res.sha256
+      }),
+      makeMetadataSource({
+        sourceId: SRC_P7W1_OECD_MSTI_ISR_NOR_TUR,
+        sourceKind: 'dataset',
+        title:
+          'OECD MSTI v1.3 (SDMX) — Israel, Norway & Turkiye GERD (% GDP) and Total Researchers (FTE, 1981-2025; W1 Spine Expansion)',
+        authorsOrOrg: 'OECD Directorate for Science, Technology and Innovation',
+        publishedAt: '2026-09-01',
+        capturedAt: oecdIsrNorTurRes.fetchedAt,
+        canonicalUrl: OECD_MSTI_ISR_NOR_TUR_URL,
+        licenseSpdx: 'CC-BY-4.0',
+        sha256: oecdIsrNorTurRes.sha256
       })
     ]
 
@@ -1604,7 +1668,7 @@ export const metascienceMineralsAdapter: SyncAdapter = {
     ctx.prisma.recordIdentified(identified)
     ctx.prisma.recordScreened(identified)
     if (pwtParsed.excludedNonTargetRows > 0) {
-      ctx.prisma.recordExcluded('pwt_non_25_economy', pwtParsed.excludedNonTargetRows)
+      ctx.prisma.recordExcluded('pwt_non_29_economy', pwtParsed.excludedNonTargetRows)
     }
     if (composed.excludedEmptyEntityYears > 0) {
       ctx.prisma.recordExcluded('all_null_entity_year', composed.excludedEmptyEntityYears)
@@ -1630,7 +1694,7 @@ export const metascienceMineralsAdapter: SyncAdapter = {
         'openalex',
         'usgs-sciencebase'
       ],
-      searchQueryExact: `adapter:metascience-minerals;entities=25;years=1950-2026;meta_rows=${composed.metascienceRows.length};spof_refreshed=5;pwt_vs_fred_max_diff=${maxPwtFredDiff.toFixed(6)};fda_2025=${fda2025XlsxCount};fda_2026=${fda2026Total};ophnfb_latest=${ophnfbLast ? `${ophnfbLast[0]}=${ophnfbLast[1]}` : 'null'};ga_cn_pct=${composed.mineralStats.galliumPrimary?.topSharePct ?? 'null'};ga_hhi=${composed.mineralStats.galliumPrimary?.hhi0To10000 ?? 'null'};cu_mine_cl=${composed.mineralStats.copperMine?.topSharePct ?? 'null'};cu_ref_cn=${composed.mineralStats.copperRefining?.topSharePct ?? 'null'}`
+      searchQueryExact: `adapter:metascience-minerals;entities=29;years=1950-2026;meta_rows=${composed.metascienceRows.length};spof_refreshed=5;pwt_vs_fred_max_diff=${maxPwtFredDiff.toFixed(6)};fda_2025=${fda2025XlsxCount};fda_2026=${fda2026Total};ophnfb_latest=${ophnfbLast ? `${ophnfbLast[0]}=${ophnfbLast[1]}` : 'null'};ga_cn_pct=${composed.mineralStats.galliumPrimary?.topSharePct ?? 'null'};ga_hhi=${composed.mineralStats.galliumPrimary?.hhi0To10000 ?? 'null'};cu_mine_cl=${composed.mineralStats.copperMine?.topSharePct ?? 'null'};cu_ref_cn=${composed.mineralStats.copperRefining?.topSharePct ?? 'null'}`
     }
   }
 }

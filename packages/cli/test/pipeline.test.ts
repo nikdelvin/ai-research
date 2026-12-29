@@ -160,7 +160,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       }[]
       expect(metaRows.length).toBeGreaterThanOrEqual(1600)
       expect(new Set(metaRows.map((r) => `${r.country_iso2}:${r.year}`)).size).toBe(metaRows.length)
-      expect(new Set(metaRows.map((r) => r.country_iso2)).size).toBe(25)
+      expect(new Set(metaRows.map((r) => r.country_iso2)).size).toBe(29)
       expect(metaRows.find((r) => r.country_iso2 === 'US' && r.year === 2025)?.novel_fda_nme_approvals).toBe(46)
       expect(
         metaRows.find((r) => r.country_iso2 === 'US' && r.year === 2026)?.novel_fda_nme_approvals ?? 0
@@ -204,7 +204,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
         labor_payroll_tax_share_of_total_rev_pct: number | null
       }[]
       expect(demoRows.length).toBeGreaterThanOrEqual(5200)
-      expect(new Set(demoRows.map((r) => r.country_iso2)).size).toBe(36)
+      expect(new Set(demoRows.map((r) => r.country_iso2)).size).toBe(44)
       const kr2040 = demoRows.find((r) => r.country_iso2 === 'KR' && r.year === 2040)
       const us2040 = demoRows.find((r) => r.country_iso2 === 'US' && r.year === 2040)
       const deLatestTax = demoRows
@@ -222,7 +222,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
         fiscal_headroom_gap_pct: number | null
       }[]
       expect(sovRows.length).toBeGreaterThanOrEqual(2900)
-      expect(new Set(sovRows.map((r) => r.country_iso2)).size).toBe(21)
+      expect(new Set(sovRows.map((r) => r.country_iso2)).size).toBe(30)
       const us1999 = sovRows.find((r) => r.country_iso2 === 'US' && r.year === 1999)
       const us2026 = sovRows.find((r) => r.country_iso2 === 'US' && r.year === 2026)
       expect(us1999?.public_debt_pct_gdp).toBeGreaterThan(50)

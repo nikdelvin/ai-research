@@ -12,8 +12,12 @@ import {
   EC_AI_FACTORIES_URL,
   FRED_FDEFX_URL,
   INDIAAI_COMPUTE_URL,
+  ISED_CANADA_AI_URL,
   NATO_HAGUE_URL,
+  P7W1_DEFENSE_SOURCE_IDS,
   P703_ALL_SOURCE_IDS,
+  PIF_ARAMCO_HUMAIN_2026_URL,
+  PIF_HUMAIN_2025_URL,
   parseSipriCountrySheet,
   parseSipriNumber,
   parseSipriRegionalTotals,
@@ -348,13 +352,15 @@ describe('sipri-defense adapter (P7.03)', () => {
     const nonP703Urls = new Set<string>()
     for (const line of srcLines) {
       const row = JSON.parse(line) as { source_id: string; canonical_url: string }
-      if (!row.source_id.startsWith('src-p703-')) {
+      if (!row.source_id.startsWith('src-p703-') && !row.source_id.startsWith('src-p7w1-')) {
         nonP703Urls.add(row.canonical_url)
       }
     }
-    for (const u of p703Urls) {
+    for (const u of [...p703Urls, PIF_HUMAIN_2025_URL, PIF_ARAMCO_HUMAIN_2026_URL, ISED_CANADA_AI_URL]) {
       expect(nonP703Urls.has(u)).toBe(false)
+      expect(new URL(u).pathname).not.toBe('/')
     }
+    expect(P7W1_DEFENSE_SOURCE_IDS.length).toBe(3)
   })
 
   test('runAdapter offline replay produces deterministic 0-diff output with honest WAF null SHA', async () => {
@@ -422,7 +428,7 @@ describe('sipri-defense adapter (P7.03)', () => {
         .trim()
         .split('\n')
         .map((l) => JSON.parse(l) as { source_id: string; content_sha256: string | null })
-      expect(parsedSources.length).toBe(P703_ALL_SOURCE_IDS.length)
+      expect(parsedSources.length).toBe(P703_ALL_SOURCE_IDS.length + P7W1_DEFENSE_SOURCE_IDS.length)
       expect(parsedSources.find((s) => s.source_id === SRC_P703_DOD_FY26_OVERVIEW)?.content_sha256).toBeNull()
       expect(parsedSources.find((s) => s.source_id === SRC_P703_SIPRI_XLSX)?.content_sha256).toMatch(/^[a-f0-9]{64}$/)
     } finally {

@@ -99,6 +99,8 @@ const isPhase4ClaimRow = (row: CanonicalRow): boolean =>
   (typeof row.issuer_org_id === 'string' && PHASE4_FRONTIER_CLAIM_ORGS.has(row.issuer_org_id)) ||
   row.claim_id === 'claim-tesla-optimus-20k-week'
 
+export const PHASE7_SOCIOLOGY_METRICS: ReadonlySet<string> = new Set(['tertiary_stem_grad_ratio'])
+
 const NON_RING1B_SOCIOLOGY_METRICS: ReadonlySet<string> = new Set([
   'entry_level_white_collar_hiring_share_pct',
   'tertiary_stem_grad_ratio',
@@ -299,7 +301,12 @@ export const computePhase4SourceIds = (rootDir: string): ReadonlySet<string> => 
     if (!isRing1bPolicyEvent(row)) addStringOrArray(ids, row.source_id)
   }
   for (const row of loadCanonicalTable(rootDir, 'sociology_indicators')) {
-    if (typeof row.metric_name === 'string' && NON_RING1B_SOCIOLOGY_METRICS.has(row.metric_name)) {
+    if (
+      typeof row.metric_name === 'string' &&
+      NON_RING1B_SOCIOLOGY_METRICS.has(row.metric_name) &&
+      !PHASE7_SOCIOLOGY_METRICS.has(row.metric_name) &&
+      !(typeof row.source_id === 'string' && row.source_id.startsWith('src-p7'))
+    ) {
       addStringOrArray(ids, row.source_id)
     }
   }
@@ -414,6 +421,13 @@ export const indexAllTableRefs = (rootDir: string): ReadonlyMap<string, Record<R
         table === 'forecasts' &&
         typeof row.forecast_domain === 'string' &&
         RING2B_FORECAST_DOMAINS.has(row.forecast_domain)
+      ) {
+        continue
+      }
+      if (
+        table === 'sociology_indicators' &&
+        ((typeof row.metric_name === 'string' && PHASE7_SOCIOLOGY_METRICS.has(row.metric_name)) ||
+          (typeof row.source_id === 'string' && row.source_id.startsWith('src-p7')))
       ) {
         continue
       }

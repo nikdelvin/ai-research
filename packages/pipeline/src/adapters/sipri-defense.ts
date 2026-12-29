@@ -27,6 +27,22 @@ export const SRC_P703_WIKI_MGX = 'src-p703-wiki-mgx-2024'
 export const SRC_P703_DEFENSESCOOP_FY26 = 'src-p703-defensescoop-fy26-autonomy'
 export const SRC_P703_DOD_FY26_OVERVIEW = 'src-p703-dod-fy2026-budget-overview'
 
+export const SRC_P7W1_PIF_HUMAIN_2025 = 'src-p7w1-pif-humain-launch-2025'
+export const SRC_P7W1_PIF_ARAMCO_HUMAIN_2026 = 'src-p7w1-pif-aramco-humain-2026'
+export const SRC_P7W1_ISED_CANADA_AI = 'src-p7w1-ised-canada-ai-compute-2024'
+
+export const PIF_HUMAIN_2025_URL =
+  'https://www.pif.gov.sa/en/news-and-insights/press-releases/2025/hrh-crown-prince-launches-humain-as-global-ai-powerhouse/'
+export const PIF_ARAMCO_HUMAIN_2026_URL =
+  'https://www.pif.gov.sa/en/news-and-insights/press-releases/2026/pif-and-aramco-close-humain-transaction-to-accelerate-humain-global-growth/'
+export const ISED_CANADA_AI_URL = 'https://ised-isde.canada.ca/site/ised/en/canadian-sovereign-ai-compute-strategy'
+
+export const P7W1_DEFENSE_SOURCE_IDS: readonly string[] = [
+  SRC_P7W1_PIF_HUMAIN_2025,
+  SRC_P7W1_PIF_ARAMCO_HUMAIN_2026,
+  SRC_P7W1_ISED_CANADA_AI
+]
+
 export const SIPRI_XLSX_URL = 'https://www.sipri.org/sites/default/files/SIPRI-Milex-data-1949-2025_v1.2.xlsx'
 export const SIPRI_TRENDS_URL =
   'https://www.sipri.org/publications/2026/sipri-fact-sheets/trends-world-military-expenditure-2025'
@@ -450,6 +466,34 @@ const SOVEREIGN_AI_OVERLAYS: readonly SovereignAiOverlay[] = [
       'MGX Fund Management Limited (Abu Dhabi state-owned AI investment firm founded 2024) targets US$100B AUM — classified strictly as a sovereign wealth equity vehicle (pledge only, annualized public fiscal flow kept null) rather than an appropriated defense outlay. SIPRI milex omitted post-2014 per Footnote 98.',
     primaryOverrideSourceId: SRC_P703_WIKI_MGX,
     secondarySourceIds: []
+  },
+  {
+    code: 'SA',
+    year: 2026,
+    darpaOrDefenseRdUsdB: null,
+    aiAutonomyDefenseBudgetUsdB: null,
+    sovereignComputeFundUsdB: null,
+    sovereignComputePledgeTotalUsdB: 2.6,
+    sovereignComputeHorizonYears: 5,
+    evidenceTier: 'E1_DISCLOSED_EXACT',
+    budgetScopeNotes:
+      'PIF and Aramco closed transaction on Nov 1, 2026 (following HUMAIN launch May 12, 2025): PIF retains 51%, Aramco acquires 49% contributing approximately SAR 9.9B (US$2.6B) cash in 2026 plus AI assets toward a planned 3 GW AI data-center deployment by 2030. Classified strictly as sovereign-wealth/SOE equity capitalization (pledge only, annualized public fiscal flow kept null), matching def-ae-2025 MGX precedent.',
+    primaryOverrideSourceId: SRC_P7W1_PIF_ARAMCO_HUMAIN_2026,
+    secondarySourceIds: [SRC_P7W1_PIF_HUMAIN_2025]
+  },
+  {
+    code: 'CA',
+    year: 2026,
+    darpaOrDefenseRdUsdB: null,
+    aiAutonomyDefenseBudgetUsdB: null,
+    sovereignComputeFundUsdB: 0.292,
+    sovereignComputePledgeTotalUsdB: 1.46,
+    sovereignComputeHorizonYears: 5,
+    evidenceTier: 'E3_LEGAL_REGULATORY_RECORD',
+    budgetScopeNotes:
+      'ISED Canadian Sovereign AI Compute Strategy (Budget 2024; page updated 2026-11-26): CAD $2.0B over 5 years starting 2024-25 ($1.0B public supercomputing, $700M AI Compute Challenge, $300M AI Compute Access Fund; within broader CAD $2.4B AI package). Converted at 0.73 USD/CAD = US$1.46B commitment, annualized over 5 years (US$0.292B/yr public flow). Append-only 2026 overlay preserves immutable def-ca-2024 SIPRI baseline row and Pass 4az (country_iso2, year) uniqueness. US FY2022-FY2024 enacted DARPA overlays ($3.87B/$4.06B/$4.12B) omitted from def-us-2022..2024 to preserve append_only immutability on existing SIPRI rows. FR/JP/KR official pages returned HTTP 403/404 or SPA shells during W1 capture (zero WAF bypass).',
+    primaryOverrideSourceId: SRC_P7W1_ISED_CANADA_AI,
+    secondarySourceIds: []
   }
 ]
 
@@ -581,6 +625,7 @@ export const composeDefenseBudgetsPanel = (inputs: DefenseComposeInputs): Defens
         }
         for (const sid of overlay.secondarySourceIds) secondarySet.add(sid)
       }
+      // Never mutate immutable canonical def-us-2026 row (append-only policy).
 
       const hasAnyMetric =
         curUsdB !== null ||
@@ -715,7 +760,10 @@ export const sipriDefenseAdapter: SyncAdapter = {
       indiaAiRes,
       wikiIndiaRes,
       wikiMgxRes,
-      defenseScoopRes
+      defenseScoopRes,
+      pifHumain2025Res,
+      pifAramcoHumain2026Res,
+      isedCanadaRes
     ] = await Promise.all([
       ctx.http.fetch({
         providerId: 'sipri-milex',
@@ -825,6 +873,30 @@ export const sipriDefenseAdapter: SyncAdapter = {
         providerId: PROVIDER_SIPRI_DEFENSE,
         url: DEFENSESCOOP_FY26_URL,
         slug: 'defensescoop-dod-fy26-autonomy',
+        extension: 'html',
+        timeoutMs: 30_000,
+        signal: ctx.signal
+      }),
+      ctx.http.fetch({
+        providerId: PROVIDER_SIPRI_DEFENSE,
+        url: PIF_HUMAIN_2025_URL,
+        slug: 'pif-humain-launch-2025',
+        extension: 'html',
+        timeoutMs: 30_000,
+        signal: ctx.signal
+      }),
+      ctx.http.fetch({
+        providerId: PROVIDER_SIPRI_DEFENSE,
+        url: PIF_ARAMCO_HUMAIN_2026_URL,
+        slug: 'pif-aramco-humain-2026',
+        extension: 'html',
+        timeoutMs: 30_000,
+        signal: ctx.signal
+      }),
+      ctx.http.fetch({
+        providerId: PROVIDER_SIPRI_DEFENSE,
+        url: ISED_CANADA_AI_URL,
+        slug: 'ised-canada-ai-compute-strategy',
         extension: 'html',
         timeoutMs: 30_000,
         signal: ctx.signal
@@ -1022,6 +1094,39 @@ export const sipriDefenseAdapter: SyncAdapter = {
         canonicalUrl: DOD_FY26_OVERVIEW_URL,
         licenseSpdx: 'Public-Domain',
         sha256: null
+      }),
+      makeMetadataSource({
+        sourceId: SRC_P7W1_PIF_HUMAIN_2025,
+        sourceKind: 'policy_doc',
+        title: 'PIF Press Release — HRH Crown Prince Launches HUMAIN as Global AI Powerhouse (May 12, 2025)',
+        authorsOrOrg: 'Public Investment Fund (PIF), Kingdom of Saudi Arabia',
+        publishedAt: '2025-05-12',
+        capturedAt: pifHumain2025Res.fetchedAt,
+        canonicalUrl: PIF_HUMAIN_2025_URL,
+        licenseSpdx: 'All-Rights-Reserved-Metadata-Only',
+        sha256: pifHumain2025Res.sha256
+      }),
+      makeMetadataSource({
+        sourceId: SRC_P7W1_PIF_ARAMCO_HUMAIN_2026,
+        sourceKind: 'policy_doc',
+        title: 'PIF Press Release — PIF (51%) and Aramco (49%, ~$2.6B Cash) Close HUMAIN Transaction (Nov 1, 2026)',
+        authorsOrOrg: 'Public Investment Fund (PIF) & Saudi Aramco',
+        publishedAt: '2026-11-01',
+        capturedAt: pifAramcoHumain2026Res.fetchedAt,
+        canonicalUrl: PIF_ARAMCO_HUMAIN_2026_URL,
+        licenseSpdx: 'All-Rights-Reserved-Metadata-Only',
+        sha256: pifAramcoHumain2026Res.sha256
+      }),
+      makeMetadataSource({
+        sourceId: SRC_P7W1_ISED_CANADA_AI,
+        sourceKind: 'policy_doc',
+        title: 'Canadian Sovereign AI Compute Strategy — CAD $2.0B Over 5 Years (Budget 2024)',
+        authorsOrOrg: 'Innovation, Science and Economic Development Canada (ISED)',
+        publishedAt: '2024-12-05',
+        capturedAt: isedCanadaRes.fetchedAt,
+        canonicalUrl: ISED_CANADA_AI_URL,
+        licenseSpdx: 'All-Rights-Reserved-Metadata-Only',
+        sha256: isedCanadaRes.sha256
       })
     ]
 

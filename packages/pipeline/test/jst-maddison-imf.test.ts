@@ -167,18 +167,20 @@ describe('jst-maddison-imf adapter parsers, zero-splice rules & offline replay',
     expect(parsed.has('CN:2008')).toBe(false)
   })
 
-  test('parseMaddisonXlsx keeps 21 economies in 1870-2022 constant 2011 Int-$ PPP and drops 2023+', () => {
+  test('parseMaddisonXlsx keeps 30 economies in 1870-2022 constant 2011 Int-$ PPP and drops 2023+', () => {
     const xlsx = buildMiniXlsx('Full data', [
       ['countrycode', 'year', 'gdppc'],
       ['USA', '1999', '45123.5'],
       ['CHN', '2022', '18450'],
       ['CHN', '2023', '19500'],
+      ['POL', '2022', '32100'],
       ['BRA', '2022', '15000']
     ])
 
     const parsed = parseMaddisonXlsx(xlsx)
     expect(parsed.get('US:1999')).toBe(45123.5)
     expect(parsed.get('CN:2022')).toBe(18450)
+    expect(parsed.get('PL:2022')).toBe(32100)
     expect(parsed.has('CN:2023')).toBe(false)
     expect(parsed.has('BR:2022')).toBe(false)
   })

@@ -20,13 +20,16 @@ import {
   FRED_RTFPNA_URL,
   OA_BLOOM_2020_URL,
   OA_SCANNELL_2012_URL,
+  OECD_MSTI_ISR_NOR_TUR_URL,
   OECD_MSTI_TWN_URL,
   PWT_110_META_URL,
   PWT_110_XLSX_URL,
   parseFdaNmeXlsx,
   parseFdaNovelHtmlCount,
+  parseOecdMstiMulti,
   parseParkTable3CdSeries,
   parseUsgsCommoditiesWindows1252,
+  REQUIRED_METASCIENCE_CODES_29,
   USGS_COMMODITIES_URL,
   USGS_FIG2_URL,
   USGS_T4_URL,
@@ -284,6 +287,27 @@ describe('metascience-minerals adapter (P7.05)', () => {
     expect(tw2023?.rd_source_tag).toBe('oecd_msti_v1_3')
     expect(tw2023?.researchers_per_million).toBeCloseTo(180_000 / 23.34, 1)
     expect(composed.updatedChokepoints.length).toBe(5)
+  })
+
+  test('REQUIRED_METASCIENCE_CODES_29 and parseOecdMstiMulti cover NO/TR FTE and keep IL researchers honest null', () => {
+    expect(REQUIRED_METASCIENCE_CODES_29.length).toBe(29)
+    expect(REQUIRED_METASCIENCE_CODES_29).toContain('NO')
+    expect(REQUIRED_METASCIENCE_CODES_29).toContain('SA')
+    expect(REQUIRED_METASCIENCE_CODES_29).toContain('TR')
+    expect(REQUIRED_METASCIENCE_CODES_29).toContain('UA')
+    const csv = [
+      'REF_AREA,MEASURE,UNIT_MEASURE,TRANSFORMATION,TIME_PERIOD,OBS_VALUE',
+      'NOR,G,PT_B1GQ,_Z,2022,1.62',
+      'NOR,T_RS,FTE,_Z,2022,38000',
+      'TUR,G,PT_B1GQ,_Z,2022,1.32',
+      'TUR,T_RS,FTE,_Z,2022,165000',
+      'ISR,G,PT_B1GQ,_Z,2022,6.18'
+    ].join('\n')
+    const parsed = parseOecdMstiMulti(csv, { NOR: 'NO', TUR: 'TR', ISR: 'IL' })
+    expect(parsed.get('NO')?.get(2022)).toEqual({ year: 2022, gerdPctGdp: 1.62, researchersFte: 38000 })
+    expect(parsed.get('TR')?.get(2022)).toEqual({ year: 2022, gerdPctGdp: 1.32, researchersFte: 165000 })
+    expect(parsed.get('IL')?.get(2022)).toEqual({ year: 2022, gerdPctGdp: 6.18, researchersFte: null })
+    expect(new URL(OECD_MSTI_ISR_NOR_TUR_URL).pathname).not.toBe('/')
   })
 
   test('src-p705-* URLs have zero collisions with non-p705 canonical sources and zero bare-root URLs', () => {

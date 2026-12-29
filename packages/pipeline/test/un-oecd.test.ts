@@ -6,13 +6,17 @@ import { gzipSync } from 'node:zlib'
 import {
   composeDemographicsFiscalPanel,
   decompressIfGzip,
+  OECD_RSGLOBAL_SGP_URL,
   OECD_RSGLOBAL_URL,
+  OECD_RSOECD_ISR_TUR_URL,
   OECD_RSOECD_URL,
   parseOecdRevenueCsv,
   parseWppAge5Csv,
   parseWppDemoIndicatorsCsv,
-  REQUIRED_CODES_36,
+  REQUIRED_CODES_44,
   runAdapter,
+  SRC_P7W1_OECD_RSGLOBAL_SGP,
+  SRC_P7W1_OECD_RSOECD_ISR_TUR,
   SRC_P702_OECD_RSGLOBAL,
   SRC_P702_OECD_RSOECD,
   SRC_P702_WPP_AGE5,
@@ -137,7 +141,7 @@ describe('un-oecd adapter (P7.02)', () => {
   })
 
   test('parseWppAge5Csv and composeDemographicsFiscalPanel handle bracket sums, LocIDs, OADR > 100, quarantines, and UNIT_MEASURE isolation', () => {
-    expect(REQUIRED_CODES_36.length).toBe(36)
+    expect(REQUIRED_CODES_44.length).toBe(44)
     const age5Rows = parseWppAge5Csv(buildAge5Fixture())
     const demoRows = parseWppDemoIndicatorsCsv(buildDemoFixture())
     const oecdParsed = parseOecdRevenueCsv(buildOecdFixture(), 'oecd_rsoecd_v2_s13')
@@ -214,13 +218,23 @@ describe('un-oecd adapter (P7.02)', () => {
         .trim()
         .split('\n')
         .map((line) => JSON.parse(line) as { source_id: string; canonical_url: string })
-        .filter((s) => !s.source_id.startsWith('src-p702-'))
+        .filter((s) => !s.source_id.startsWith('src-p702-') && !s.source_id.startsWith('src-p7w1-oecd-'))
         .map((s) => s.canonical_url)
     )
-    for (const url of [WPP2024_AGE5_URL, WPP2024_DEMO_URL, OECD_RSOECD_URL, OECD_RSGLOBAL_URL, WB_SOURCE40_URL]) {
+    for (const url of [
+      WPP2024_AGE5_URL,
+      WPP2024_DEMO_URL,
+      OECD_RSOECD_URL,
+      OECD_RSGLOBAL_URL,
+      OECD_RSOECD_ISR_TUR_URL,
+      OECD_RSGLOBAL_SGP_URL,
+      WB_SOURCE40_URL
+    ]) {
       expect(existingUrls.has(url)).toBe(false)
       expect(new URL(url).pathname).not.toBe('/')
     }
+    expect(SRC_P7W1_OECD_RSOECD_ISR_TUR).toBe('src-p7w1-oecd-rsoecd-v2-s13-isr-tur')
+    expect(SRC_P7W1_OECD_RSGLOBAL_SGP).toBe('src-p7w1-oecd-rsglobal-v2-1-s13-sgp')
   })
 
   test('runAdapter offline replay produces deterministic 0-conflict append_only output', async () => {
@@ -240,6 +254,18 @@ describe('un-oecd adapter (P7.02)', () => {
         if (url === WPP2024_DEMO_URL) return new Response(demoGz, { status: 200 })
         if (url === OECD_RSOECD_URL) return new Response(oecdCsv, { status: 200 })
         if (url === OECD_RSGLOBAL_URL) return new Response(rsGlobalCsv, { status: 200 })
+        if (url === OECD_RSOECD_ISR_TUR_URL) {
+          return new Response(
+            'DATAFLOW,REF_AREA,MEASURE,SECTOR,STANDARD_REVENUE,CTRY_SPECIFIC_REVENUE,UNIT_MEASURE,FREQ,TIME_PERIOD,OBS_VALUE,OBS_STATUS,UNIT_MULT,REVENUE_CODE,DECIMALS,CURRENCY\n',
+            { status: 200 }
+          )
+        }
+        if (url === OECD_RSGLOBAL_SGP_URL) {
+          return new Response(
+            'DATAFLOW,REF_AREA,MEASURE,SECTOR,STANDARD_REVENUE,CTRY_SPECIFIC_REVENUE,UNIT_MEASURE,FREQ,TIME_PERIOD,OBS_VALUE,OBS_STATUS,UNIT_MULT,REVENUE_CODE,DECIMALS,CURRENCY\n',
+            { status: 200 }
+          )
+        }
         if (url === WB_SOURCE40_URL) return new Response(wbJson, { status: 200 })
         return new Response('not found', { status: 404 })
       }
@@ -280,7 +306,7 @@ describe('un-oecd adapter (P7.02)', () => {
         const secondSrc = readFileSync(join(stagingDir, second.runId, 'tables/sources.jsonl'), 'utf-8')
         expect(firstDemo.trim().split('\n').length).toBe(11)
         expect(secondDemo).toBe(firstDemo)
-        expect(firstSrc.trim().split('\n').length).toBe(5)
+        expect(firstSrc.trim().split('\n').length).toBe(7)
         expect(secondSrc).toBe(firstSrc)
         const firstSummary = first.staged.manifest.tables.find((t) => t.table === 'demographics_fiscal')
         const secondSummary = second.staged.manifest.tables.find((t) => t.table === 'demographics_fiscal')

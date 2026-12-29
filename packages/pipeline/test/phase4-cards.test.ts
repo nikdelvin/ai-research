@@ -13,6 +13,7 @@ import {
   PHASE4_MULTI_FILE_ADAPTER_SOURCE_IDS,
   PHASE4_SKIP_LIVE_FETCH_IDS,
   PHASE4_VERBATIM_OPEN_CARD_URLS,
+  PHASE7_SOCIOLOGY_METRICS,
   RING2B_FORECAST_DOMAINS,
   RING2B_SPOF_NODE_IDS,
   renderPhase4DigestMarkdown
@@ -92,6 +93,7 @@ describe('phase4-cards adapter helpers & staging preservation', () => {
     const p4 = computePhase4SourceIds(REPO_ROOT)
     const targets = computePhase4CardsTargetIds(REPO_ROOT)
     expect(p4.size).toBe(652)
+    expect(PHASE7_SOCIOLOGY_METRICS.has('tertiary_stem_grad_ratio')).toBe(true)
     expect(RING2B_SPOF_NODE_IDS.size).toBe(3)
     expect(RING2B_FORECAST_DOMAINS.size).toBe(3)
     expect(PHASE4_FRONTIER_CLAIM_ORGS.size).toBe(5)
@@ -99,6 +101,7 @@ describe('phase4-cards adapter helpers & staging preservation', () => {
     for (const sid of p4) {
       expect(sid.startsWith('src-p503-')).toBe(false)
       expect(sid.startsWith('src-p509-')).toBe(false)
+      expect(sid.startsWith('src-p7')).toBe(false)
     }
     for (const tid of targets) {
       expect(p3.has(tid)).toBe(false)
@@ -107,6 +110,7 @@ describe('phase4-cards adapter helpers & staging preservation', () => {
     const tmp = mkdtempSync(join(tmpdir(), 'p4-cards-boundary-'))
     try {
       mkdirSync(join(tmp, 'data/observations'), { recursive: true })
+      mkdirSync(join(tmp, 'data/geopolitics'), { recursive: true })
       const p5Row = {
         source_id: 'src-rob-test-p5',
         source_kind: 'policy_doc',
@@ -123,9 +127,47 @@ describe('phase4-cards adapter helpers & staging preservation', () => {
         citation_count: null,
         citation_velocity_per_yr: null
       }
-      writeFileSync(join(tmp, 'data/observations/sources.jsonl'), `${JSON.stringify(p5Row)}\n`, 'utf-8')
+      const p7StemSrcRow = {
+        source_id: 'src-p7w1-test-stem',
+        source_kind: 'dataset',
+        title: 'Synthetic Phase 7 STEM Source',
+        authors_or_org: 'NCES',
+        published_at: '2023-09-01',
+        captured_at: '2026-12-29T00:00:00Z',
+        canonical_url: 'https://nces.ed.gov/programs/digest/d23/tables/synthetic-p7w1-test',
+        wayback_url: null,
+        license_spdx: 'Public-Domain',
+        storage_mode: 'metadata_only',
+        content_sha256: null,
+        local_path: null,
+        citation_count: null,
+        citation_velocity_per_yr: null
+      }
+      const p7StemSocRow = {
+        record_id: 'soc-p7w1-test-stem',
+        country_iso2: 'US',
+        period: '2021-22',
+        segment: 'test_stem',
+        metric_name: 'tertiary_stem_grad_ratio',
+        value: 24.69,
+        unit: 'pct',
+        source_id: 'src-p7w1-test-stem'
+      }
+      writeFileSync(
+        join(tmp, 'data/observations/sources.jsonl'),
+        `${JSON.stringify(p5Row)}\n${JSON.stringify(p7StemSrcRow)}\n`,
+        'utf-8'
+      )
+      writeFileSync(
+        join(tmp, 'data/geopolitics/sociology-indicators.jsonl'),
+        `${JSON.stringify(p7StemSocRow)}\n`,
+        'utf-8'
+      )
+      const boundaryP4Ids = computePhase4SourceIds(tmp)
       const boundaryTargets = computePhase4CardsTargetIds(tmp)
       expect(boundaryTargets.has('src-rob-test-p5')).toBe(false)
+      expect(boundaryP4Ids.has('src-p7w1-test-stem')).toBe(false)
+      expect(boundaryTargets.has('src-p7w1-test-stem')).toBe(false)
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }
