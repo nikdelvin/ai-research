@@ -7326,6 +7326,224 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     }
   }
 
+  // Pass 4av: Phase 6 / Ring 3B (P6.06) agency-vs-structure capstone monograph, src-p606-* provenance & zero-orphan linkage, P6.06 finding completeness/isolation, and Ring 3B continuity
+  const p606MonographRelPath = 'content/people/agency-vs-structure-synthesis.md'
+  const p606Sources = parsed.sources.filter(
+    (src) => typeof src.source_id === 'string' && src.source_id.startsWith('src-p606-')
+  )
+  const p606Findings = parsed.synthesis_findings.filter((row) => row.step_id === 'P6.06')
+
+  // 1. src-p606-* provenance lock (zero canonical_url collision, non-bare-root, metadata_only, zero synthetic SHA)
+  if (p606Sources.length > 0) {
+    const p606UrlCounts = new Map<string, number>()
+    for (const src of parsed.sources) {
+      if (typeof src.canonical_url === 'string' && src.canonical_url.length > 0) {
+        p606UrlCounts.set(src.canonical_url, (p606UrlCounts.get(src.canonical_url) ?? 0) + 1)
+      }
+    }
+    for (let i = 0; i < p606Sources.length; i += 1) {
+      const row = p606Sources[i]
+      if (!row) continue
+      const sid = String(row.source_id ?? i)
+      const loc = `${loaded.sources.filePath}#${sid}`
+      const url = typeof row.canonical_url === 'string' ? row.canonical_url : ''
+      if ((p606UrlCounts.get(url) ?? 0) > 1) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4av src-p606 provenance violation: duplicate canonical_url "${url}" collides with another source row`
+        })
+      }
+      let isBareRoot = false
+      try {
+        const parsedUrl = new URL(url)
+        isBareRoot =
+          parsedUrl.pathname === '/' || parsedUrl.pathname === '/press/' || parsedUrl.pathname === '/investors/'
+      } catch {
+        isBareRoot = true
+      }
+      if (isBareRoot) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4av src-p606 provenance violation: bare-root canonical_url "${url}"`
+        })
+      }
+      if (row.storage_mode !== 'metadata_only') {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4av src-p606 provenance violation: storage_mode must be "metadata_only" (got "${String(row.storage_mode)}")`
+        })
+      }
+      if (typeof row.content_sha256 === 'string') {
+        const syntheticHash = createHash('sha256')
+          .update(
+            JSON.stringify({
+              canonical_url: row.canonical_url,
+              source_kind: row.source_kind,
+              title: row.title,
+              authors_or_org: row.authors_or_org,
+              published_at: row.published_at
+            })
+          )
+          .digest('hex')
+        if (row.content_sha256 === syntheticHash) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message:
+              'Pass 4av src-p606 zero-synthetic-JSON-SHA guard violation: content_sha256 matches synthetic JSON.stringify metadata hash'
+          })
+        }
+      }
+    }
+  }
+
+  // 2. Zero-unreferenced src-p606-* linkage lock (when both src-p606-* sources and P6.06 findings exist)
+  if (p606Sources.length > 0 && p606Findings.length > 0) {
+    const citedByP606 = new Set<string>()
+    for (const f of p606Findings) {
+      if (Array.isArray(f.source_ids)) {
+        for (const sid of f.source_ids) {
+          if (typeof sid === 'string') citedByP606.add(sid)
+        }
+      }
+    }
+    for (const src of p606Sources) {
+      const sid = typeof src.source_id === 'string' ? src.source_id : ''
+      if (sid.length > 0 && !citedByP606.has(sid)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: `${loaded.sources.filePath}#${sid}`,
+          message: `Pass 4av zero-unreferenced src-p606 linkage violation: "${sid}" is not cited by any P6.06 synthesis_findings row`
+        })
+      }
+    }
+  }
+
+  // 3. Paper X P6.06 finding completeness, cross-ring span & src-p606-* isolation lock
+  for (let i = 0; i < p606Findings.length; i += 1) {
+    const row = p606Findings[i]
+    if (!row) continue
+    const fid = String(row.finding_id ?? i)
+    const srcIds = Array.isArray(row.source_ids)
+      ? row.source_ids.filter((v): v is string => typeof v === 'string' && v.trim().length > 0)
+      : []
+    const rings = Array.isArray(row.rings) ? row.rings.filter((v): v is string => typeof v === 'string') : []
+    const counterEv = typeof row.counter_evidence_and_limits === 'string' ? row.counter_evidence_and_limits.trim() : ''
+    const falsify = typeof row.falsification_trigger === 'string' ? row.falsification_trigger.trim() : ''
+    if (srcIds.length < 1 || counterEv.length === 0 || falsify.length === 0) {
+      errors.push({
+        pass: 'policy',
+        table: 'synthesis_findings',
+        location: `${loaded.synthesis_findings.filePath}#${fid}`,
+        message:
+          'Pass 4av Paper X P6.06 finding completeness violation: requires >= 1 source_ids, non-empty counter_evidence_and_limits, and non-empty falsification_trigger'
+      })
+    }
+    if (!rings.includes('3B') || new Set(rings).size < 2) {
+      errors.push({
+        pass: 'policy',
+        table: 'synthesis_findings',
+        location: `${loaded.synthesis_findings.filePath}#${fid}`,
+        message: `Pass 4av Paper X P6.06 cross-ring violation: rings must include "3B" and >= 1 other distinct ring (got [${rings.join(', ')}])`
+      })
+    }
+    for (const sid of srcIds) {
+      if (!sid.startsWith('src-p606-')) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: `${loaded.synthesis_findings.filePath}#${fid}`,
+          message: `Pass 4av Paper X P6.06 isolation violation: source_id "${sid}" must start with "src-p606-"`
+        })
+      }
+    }
+  }
+
+  // 4. P6.06 monograph disk, portability, Goldwater/PII & case-coverage lock (gated on P6.06 finding)
+  // 5. Ring 3B foundation continuity lock (gated on P6.06 finding)
+  if (p606Findings.length > 0) {
+    const p606MonographAbs = join(rootDir, p606MonographRelPath)
+    if (!existsSync(p606MonographAbs)) {
+      errors.push({
+        pass: 'policy',
+        table: 'synthesis_findings',
+        location: p606MonographRelPath,
+        message: `Pass 4av monograph disk lock violation: missing "${p606MonographRelPath}"`
+      })
+    } else {
+      const p606Text = readFileSync(p606MonographAbs, 'utf-8')
+      if (/file:\/\/\/(?:Users|home)\//i.test(p606Text)) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: p606MonographRelPath,
+          message: 'Pass 4av monograph local-URI violation: contains forbidden file:///(Users|home)/ URI'
+        })
+      }
+      const clinHit = p606Text.match(goldwaterClinicalRe)
+      if (clinHit) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: p606MonographRelPath,
+          message: `Pass 4av Goldwater-Rule clinical-diagnosis violation: forbidden term "${clinHit[0]}" in monograph`
+        })
+      }
+      const piiHit = p606Text.match(piiEmailRe) ?? p606Text.match(piiSsnRe) ?? p606Text.match(piiPhoneRe)
+      if (piiHit) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: p606MonographRelPath,
+          message: `Pass 4av Goldwater-Rule PII guard violation: forbidden private contact/ID pattern "${piiHit[0]}" in monograph`
+        })
+      }
+      for (const reqKeyword of ['CUDA', 'TSMC', 'DeepSeek', 'Anthropic', 'Steelmanned', 'Falsification'] as const) {
+        if (!p606Text.includes(reqKeyword)) {
+          errors.push({
+            pass: 'policy',
+            table: 'synthesis_findings',
+            location: p606MonographRelPath,
+            message: `Pass 4av monograph coverage violation: missing required marker "${reqKeyword}"`
+          })
+        }
+      }
+    }
+
+    if (parsed.key_figures.length < 59) {
+      errors.push({
+        pass: 'policy',
+        table: 'key_figures',
+        location: loaded.key_figures.filePath,
+        message: `Pass 4av Ring 3B continuity violation: key_figures count ${parsed.key_figures.length} < 59`
+      })
+    }
+    if (parsed.figure_relationships.length < 100) {
+      errors.push({
+        pass: 'policy',
+        table: 'figure_relationships',
+        location: loaded.figure_relationships.filePath,
+        message: `Pass 4av Ring 3B continuity violation: figure_relationships count ${parsed.figure_relationships.length} < 100`
+      })
+    }
+    if (parsed.figure_stance_shifts.length < 60) {
+      errors.push({
+        pass: 'policy',
+        table: 'figure_stance_shifts',
+        location: loaded.figure_stance_shifts.filePath,
+        message: `Pass 4av Ring 3B continuity violation: figure_stance_shifts count ${parsed.figure_stance_shifts.length} < 60`
+      })
+    }
+  }
+
   const totalRows = Object.values(counts).reduce((acc, n) => acc + n, 0)
 
   return {

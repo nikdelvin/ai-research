@@ -138,9 +138,14 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(existsSync(dbResult.dbPath)).toBe(true)
       expect(existsSync(dbResult.croissantPath)).toBe(true)
       expect(dbResult.ftsIndexedRows).toBeGreaterThanOrEqual(200)
-      expect(dbResult.viewsWritten.length).toBe(60)
+      expect(dbResult.viewsWritten.length).toBe(61)
       expect(existsSync(join(tmpDist, 'views', 'v_figure_relationships.json'))).toBe(true)
       expect(existsSync(join(tmpDist, 'views', 'v_figure_stance_shifts.json'))).toBe(true)
+      expect(existsSync(join(tmpDist, 'views', 'v_figure_agency_structure_panel.json'))).toBe(true)
+      const agencyPanelRows = JSON.parse(
+        readFileSync(join(tmpDist, 'views', 'v_figure_agency_structure_panel.json'), 'utf-8')
+      ) as { figure_id: string }[]
+      expect(agencyPanelRows.length).toBe(59)
       expect(existsSync(join(tmpDist, 'views', 'v_robotics_forecast_scorecard.json'))).toBe(true)
       const robFcstRows = JSON.parse(
         readFileSync(join(tmpDist, 'views', 'v_robotics_forecast_scorecard.json'), 'utf-8')
@@ -8759,6 +8764,163 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       const viewCnt = (db.query('SELECT COUNT(*) AS cnt FROM v_figure_stance_shifts').get() as { cnt: number }).cnt
       expect(viewCnt).toBe(tblCnt)
       expect(viewCnt).toBeGreaterThanOrEqual(55)
+    } finally {
+      db.close()
+    }
+  })
+
+  test('Pass 4av (P6.06): hard-fails on src-p606 dup URL/synthetic SHA, unreferenced src-p606, non-p606 bleed, single-ring finding, monograph violations & continuity floor', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p606-neg-'))
+    try {
+      copyRepoToTmp(tmp)
+      const srcPath = join(tmp, 'data', 'observations', 'sources.jsonl')
+      const firstSrc = JSON.parse(readFileSync(srcPath, 'utf-8').trim().split('\n')[0] ?? '{}') as {
+        canonical_url?: string
+      }
+      const badDupRow = {
+        source_id: 'src-p606-neg-dup-unref',
+        source_kind: 'paper',
+        title: 'Synthetic P6.06 Negative Duplicate & Unreferenced Fixture',
+        authors_or_org: 'Test Org',
+        published_at: '2025-01-01',
+        captured_at: '2026-12-29T00:00:00Z',
+        canonical_url: firstSrc.canonical_url ?? 'https://example.org/dup',
+        wayback_url: null,
+        license_spdx: 'All-Rights-Reserved-Metadata-Only',
+        storage_mode: 'metadata_only',
+        local_path: null,
+        citation_count: null,
+        citation_velocity_per_yr: null
+      }
+      const syntheticSha = createHash('sha256')
+        .update(
+          JSON.stringify({
+            canonical_url: badDupRow.canonical_url,
+            source_kind: badDupRow.source_kind,
+            title: badDupRow.title,
+            authors_or_org: badDupRow.authors_or_org,
+            published_at: badDupRow.published_at
+          })
+        )
+        .digest('hex')
+      appendFileSync(srcPath, `${JSON.stringify({ ...badDupRow, content_sha256: syntheticSha })}\n`, 'utf-8')
+
+      const findPath = join(tmp, 'data', 'synthesis', 'findings.jsonl')
+      appendFileSync(
+        findPath,
+        `${JSON.stringify({
+          finding_id: 'find-neg-p606-isolation',
+          recorded_at: '2026-12-29',
+          step_id: 'P6.06',
+          finding_kind: 'policy_or_macro_verdict',
+          title: 'Negative P6.06 isolation and single-ring fixture',
+          rings: ['3B'],
+          paper_ids: ['paper_7'],
+          evidence_tier: 'E2_DISCLOSED_QUALITATIVE',
+          confidence_level: 'preliminary',
+          headline_claim: 'Negative fixture testing Pass 4av isolation and cross-ring enforcement.',
+          quantitative_effect_summary: 'Synthetic fixture only (zero real rows).',
+          baseline_or_prior_refuted: 'None (synthetic fixture).',
+          counter_evidence_and_limits: 'Synthetic fixture only for negative unit test.',
+          falsification_trigger: 'Refuted only if Pass 4av fails to reject defects.',
+          linked_mechanism_ids: ['mech-founder-concentration-governance-drift'],
+          linked_blocker_ids: ['blk/capex-depreciation-patience'],
+          linked_regime_ids: ['regime-b-jagged-tool-ai'],
+          source_ids: ['src-p601-wiki-sam-altman']
+        })}\n`,
+        'utf-8'
+      )
+
+      const monoPath = join(tmp, 'content', 'people', 'agency-vs-structure-synthesis.md')
+      writeFileSync(
+        monoPath,
+        'Incomplete fixture with file:///Users/test/leak.md, narcissistic personality disorder, and contact leak@example.org.\n',
+        'utf-8'
+      )
+
+      const shiftPath = join(tmp, 'data', 'people', 'stance-shifts.jsonl')
+      const shiftLines = readFileSync(shiftPath, 'utf-8').trim().split('\n').filter(Boolean)
+      writeFileSync(shiftPath, `${shiftLines.slice(0, 10).join('\n')}\n`, 'utf-8')
+
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(
+        rep.errors.some((e) => e.message.includes('Pass 4av src-p606 provenance violation: duplicate canonical_url'))
+      ).toBe(true)
+      expect(
+        rep.errors.some((e) => e.message.includes('Pass 4av src-p606 zero-synthetic-JSON-SHA guard violation'))
+      ).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4av zero-unreferenced src-p606 linkage violation'))).toBe(
+        true
+      )
+      expect(rep.errors.some((e) => e.message.includes('Pass 4av Paper X P6.06 cross-ring violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4av Paper X P6.06 isolation violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4av monograph local-URI violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4av Goldwater-Rule clinical-diagnosis violation'))).toBe(
+        true
+      )
+      expect(rep.errors.some((e) => e.message.includes('Pass 4av Goldwater-Rule PII guard violation'))).toBe(true)
+      expect(
+        rep.errors.some((e) => e.message.includes('Pass 4av monograph coverage violation: missing required marker'))
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) => e.table === 'figure_stance_shifts' && e.message.includes('Pass 4av Ring 3B continuity violation')
+        )
+      ).toBe(true)
+
+      // Also verify missing monograph hard-fail
+      rmSync(monoPath, { force: true })
+      const repMissing = validateDataset(tmp)
+      expect(repMissing.errors.some((e) => e.message.includes('Pass 4av monograph disk lock violation'))).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  })
+
+  test('v_figure_agency_structure_panel exposes all 25 enriched P6.06 columns across 59 canonical figures', () => {
+    const db = new Database(join(REPO_ROOT, 'dist', 'ai-research.sqlite'), { readonly: true })
+    try {
+      const cols = (
+        db.query('PRAGMA table_info(v_figure_agency_structure_panel)').all() as Array<{ name: string }>
+      ).map((c) => c.name)
+      for (const reqCol of [
+        'figure_id',
+        'full_name',
+        'cohorts',
+        'primary_org_id',
+        'primary_org_name',
+        'primary_org_type',
+        'rel_in_degree',
+        'rel_out_degree',
+        'rel_total_degree',
+        'schism_or_litigation_edge_count',
+        'capital_or_spof_edge_count',
+        'shift_total',
+        'shift_consistent',
+        'shift_evolved_openly',
+        'shift_reversed',
+        'org_models_total',
+        'org_open_weight_models',
+        'org_claim_audits',
+        'org_inflated_or_falsified_claims',
+        'org_structured_deals',
+        'org_structured_deals_usd_b',
+        'org_latest_fiscal_period',
+        'org_latest_capex_usd_b',
+        'org_latest_sbc_adj_fcf_usd_b',
+        'org_verified_robot_shipments_max'
+      ]) {
+        expect(cols.includes(reqCol), `v_figure_agency_structure_panel missing column ${reqCol}`).toBe(true)
+      }
+      const row = db
+        .query(
+          'SELECT COUNT(*) AS cnt, COUNT(DISTINCT figure_id) AS df, SUM(shift_total) AS st FROM v_figure_agency_structure_panel'
+        )
+        .get() as { cnt: number; df: number; st: number }
+      expect(row.cnt).toBe(59)
+      expect(row.df).toBe(59)
+      expect(row.st).toBe(68)
     } finally {
       db.close()
     }

@@ -3804,6 +3804,127 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
       LEFT JOIN orgs o ON o.id = kf.primary_org_id
       ORDER BY fss.topic ASC, fss.later_date DESC, fss.shift_id ASC
     `
+  },
+  {
+    name: 'v_figure_agency_structure_panel',
+    sql: `
+      CREATE VIEW v_figure_agency_structure_panel AS
+      SELECT
+        kf.id AS figure_id,
+        kf.full_name,
+        kf.cohorts,
+        kf.primary_org_id,
+        o.name AS primary_org_name,
+        o.org_type AS primary_org_type,
+        (
+          SELECT COUNT(*)
+          FROM figure_relationships fr
+          WHERE fr.target_figure_id = kf.id
+        ) AS rel_in_degree,
+        (
+          SELECT COUNT(*)
+          FROM figure_relationships fr
+          WHERE fr.source_figure_id = kf.id
+        ) AS rel_out_degree,
+        (
+          SELECT COUNT(*)
+          FROM figure_relationships fr
+          WHERE fr.source_figure_id = kf.id OR fr.target_figure_id = kf.id
+        ) AS rel_total_degree,
+        (
+          SELECT COUNT(*)
+          FROM figure_relationships fr
+          WHERE (fr.source_figure_id = kf.id OR fr.target_figure_id = kf.id)
+            AND (
+              fr.relation_type IN ('board_governance_conflict', 'litigation_adversary')
+              OR fr.tension_or_alliance = 'tension_or_schism'
+            )
+        ) AS schism_or_litigation_edge_count,
+        (
+          SELECT COUNT(*)
+          FROM figure_relationships fr
+          WHERE (fr.source_figure_id = kf.id OR fr.target_figure_id = kf.id)
+            AND fr.relation_type IN ('capital_investor', 'supply_chain_dependency')
+        ) AS capital_or_spof_edge_count,
+        (
+          SELECT COUNT(*)
+          FROM figure_stance_shifts fss
+          WHERE fss.figure_id = kf.id
+        ) AS shift_total,
+        (
+          SELECT COUNT(*)
+          FROM figure_stance_shifts fss
+          WHERE fss.figure_id = kf.id AND fss.revealed_action_alignment = 'consistent'
+        ) AS shift_consistent,
+        (
+          SELECT COUNT(*)
+          FROM figure_stance_shifts fss
+          WHERE fss.figure_id = kf.id AND fss.revealed_action_alignment = 'evolved_openly'
+        ) AS shift_evolved_openly,
+        (
+          SELECT COUNT(*)
+          FROM figure_stance_shifts fss
+          WHERE fss.figure_id = kf.id AND fss.revealed_action_alignment = 'reversed_or_diverged'
+        ) AS shift_reversed,
+        (
+          (SELECT COUNT(*) FROM models m WHERE m.org_id = kf.primary_org_id) +
+          (SELECT COUNT(*) FROM models_tier2 m2 WHERE m2.org_id = kf.primary_org_id)
+        ) AS org_models_total,
+        (
+          (SELECT COUNT(*) FROM models m WHERE m.org_id = kf.primary_org_id AND (m.openness_level LIKE 'L1%' OR m.openness_level LIKE 'L2%' OR m.openness_level LIKE 'L3%' OR m.openness_level LIKE 'L4%')) +
+          (SELECT COUNT(*) FROM models_tier2 m2 WHERE m2.org_id = kf.primary_org_id AND (m2.openness_level LIKE 'L1%' OR m2.openness_level LIKE 'L2%' OR m2.openness_level LIKE 'L3%' OR m2.openness_level LIKE 'L4%'))
+        ) AS org_open_weight_models,
+        (
+          SELECT COUNT(*)
+          FROM claim_audits ca
+          WHERE ca.issuer_org_id = kf.primary_org_id
+        ) AS org_claim_audits,
+        (
+          SELECT COUNT(*)
+          FROM claim_audits ca
+          WHERE ca.issuer_org_id = kf.primary_org_id
+            AND ca.verification_status IN ('inflated_or_cherrypicked', 'falsified')
+        ) AS org_inflated_or_falsified_claims,
+        (
+          SELECT COUNT(*)
+          FROM structured_financing_deals sfd
+          WHERE sfd.sponsor_org_id = kf.primary_org_id
+        ) AS org_structured_deals,
+        (
+          SELECT ROUND(COALESCE(SUM(sfd.principal_or_commitment_usd_b), 0), 3)
+          FROM structured_financing_deals sfd
+          WHERE sfd.sponsor_org_id = kf.primary_org_id
+        ) AS org_structured_deals_usd_b,
+        (
+          SELECT gfs.fiscal_period
+          FROM v_governance_forensics_sbc gfs
+          WHERE gfs.org_id = kf.primary_org_id
+          ORDER BY gfs.period_end_date DESC, CASE WHEN gfs.period_kind = 'quarterly' THEN 0 ELSE 1 END ASC
+          LIMIT 1
+        ) AS org_latest_fiscal_period,
+        (
+          SELECT gfs.capex_usd_b
+          FROM v_governance_forensics_sbc gfs
+          WHERE gfs.org_id = kf.primary_org_id
+          ORDER BY gfs.period_end_date DESC, CASE WHEN gfs.period_kind = 'quarterly' THEN 0 ELSE 1 END ASC
+          LIMIT 1
+        ) AS org_latest_capex_usd_b,
+        (
+          SELECT gfs.sbc_adjusted_fcf_usd_b
+          FROM v_governance_forensics_sbc gfs
+          WHERE gfs.org_id = kf.primary_org_id
+          ORDER BY gfs.period_end_date DESC, CASE WHEN gfs.period_kind = 'quarterly' THEN 0 ELSE 1 END ASC
+          LIMIT 1
+        ) AS org_latest_sbc_adj_fcf_usd_b,
+        (
+          SELECT MAX(rp.verified_annual_shipments_units)
+          FROM robot_platforms rp
+          WHERE rp.org_id = kf.primary_org_id
+        ) AS org_verified_robot_shipments_max
+      FROM key_figures kf
+      LEFT JOIN orgs o ON o.id = kf.primary_org_id
+      ORDER BY kf.id ASC
+    `
   }
 ]
 

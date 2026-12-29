@@ -16,6 +16,7 @@ import {
   type SyncAdapter
 } from '@ai-research/pipeline'
 import { DATASET_MANIFEST } from '@ai-research/schema'
+import { analyzeAgencyStructure, formatAgencyStructureReport } from './agency-structure.ts'
 import { analyzeAgenticSecurity } from './agentic-security.ts'
 import { analyzeAlignmentControl } from './alignment-control.ts'
 import { analyzeAutomationDemand } from './automation-demand.ts'
@@ -114,6 +115,7 @@ Usage:
   bun run score-forecasts [--json]                              Run Ring 4 P4.32 + Ring 2B P5.09 forecast scorer (9 domains, Brier/Murphy, roboticsSlice)
   bun run analyze:people-network [--json]                       Run Ring 3B P6.04 interpersonal lineage, Brandes centrality & schism-reconsolidation graph suite
   bun run analyze:stance-shifts [--json]                        Run Ring 3B P6.05 longitudinal worldview evolution & stated-vs-revealed-preference audit suite
+  bun run analyze:agency-structure [--json]                     Run Ring 3B P6.06 agency-vs-structure cross-ring synthesis & 8-case counterfactual suite
   bun run inventory:models [--json] [--write] [--html <path>]   Generate 5-state epistemic 1,199-model coverage inventory & gap audit
   bun run inventory:ring1b [--json] [--write] [--html <path>]   Generate 5-domain Ring 1B epistemic coverage inventory & HTML explorer
   bun run inventory:phase4 [--json] [--write] [--html <path>]   Generate 11-domain Phase 4 epistemic coverage inventory & HTML explorer
@@ -1556,6 +1558,36 @@ const main = async (): Promise<void> => {
     return
   }
 
+  if (command === 'analyze:agency-structure') {
+    const jsonFlag = args.includes('--json')
+    const db = requireDb()
+    try {
+      const report = analyzeAgencyStructure(db)
+      if (jsonFlag) {
+        console.log(JSON.stringify(report, null, 2))
+        return
+      }
+      console.log(formatAgencyStructureReport(report))
+      console.table(
+        report.counterfactualCases.map((c) => ({
+          case_id: c.caseId,
+          regime: c.causalRegime,
+          title: c.title
+        }))
+      )
+      console.table(
+        report.hypothesisTests.map((h) => ({
+          hypothesis: h.id,
+          verdict: h.verdict,
+          title: h.title
+        }))
+      )
+    } finally {
+      db.close()
+    }
+    return
+  }
+
   if (command === 'analyze:stance-shifts') {
     const jsonFlag = args.includes('--json')
     const db = requireDb()
@@ -1574,6 +1606,36 @@ const main = async (): Promise<void> => {
           reversed_or_diverged: c.reversed_or_diverged,
           total: c.total,
           rev_pct: c.reversedOrDivergedPct
+        }))
+      )
+      console.table(
+        report.hypothesisTests.map((h) => ({
+          hypothesis: h.id,
+          verdict: h.verdict,
+          title: h.title
+        }))
+      )
+    } finally {
+      db.close()
+    }
+    return
+  }
+
+  if (command === 'analyze:agency-structure') {
+    const jsonFlag = args.includes('--json')
+    const db = requireDb()
+    try {
+      const report = analyzeAgencyStructure(db)
+      if (jsonFlag) {
+        console.log(JSON.stringify(report, null, 2))
+        return
+      }
+      console.log(formatAgencyStructureReport(report))
+      console.table(
+        report.counterfactualCases.map((c) => ({
+          case_id: c.caseId,
+          regime: c.causalRegime,
+          title: c.title
         }))
       )
       console.table(
