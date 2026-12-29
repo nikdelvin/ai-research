@@ -53,6 +53,7 @@ export const DEFAULT_PROVIDER_LIMITS: Readonly<Record<string, ProviderRateLimit>
   'iea-eia-energy': { minIntervalMs: 350, maxConcurrent: 2 },
   'phase4-cards': { minIntervalMs: 250, maxConcurrent: 2 },
   'phase5-cards': { minIntervalMs: 250, maxConcurrent: 2 },
+  'phase6-cards': { minIntervalMs: 250, maxConcurrent: 2 },
   'robotics-deployments': { minIntervalMs: 500, maxConcurrent: 2 },
   'ifr-world-robotics': { minIntervalMs: 500, maxConcurrent: 2 },
   'humanoid-shipment-trackers': { minIntervalMs: 500, maxConcurrent: 2 },

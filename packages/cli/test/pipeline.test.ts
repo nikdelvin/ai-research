@@ -7765,6 +7765,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       'packages/pipeline/src/adapters/ring1b-cards.ts',
       'packages/pipeline/src/adapters/phase4-cards.ts',
       'packages/pipeline/src/adapters/phase5-cards.ts',
+      'packages/pipeline/src/adapters/phase6-cards.ts',
       'packages/cli/src/phase5-inventory.ts',
       'content/audits/phase5-coverage-inventory.md',
       'content/audits/structural-blockers-and-regimes.md',
@@ -7927,7 +7928,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
         canonical_url: existingUrl,
         wayback_url: null,
         license_spdx: 'All-Rights-Reserved-Metadata-Only',
-        storage_mode: 'metadata_only',
+        storage_mode: 'structured_digest_only',
         content_sha256: '',
         local_path: null,
         citation_count: null,
@@ -7944,7 +7945,27 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
           })
         )
         .digest('hex')
-      writeFileSync(srcPath, `${[...srcRows, synthEntry].map((r) => JSON.stringify(r)).join('\n')}\n`, 'utf-8')
+      const regressionEntry: Record<string, unknown> = {
+        source_id: 'src-p601-neg-metadata-only-regression',
+        source_kind: 'lab_blog',
+        title: 'Synthetic Metadata-Only Regression Fixture',
+        authors_or_org: 'Test Org',
+        published_at: '2026-01-01',
+        captured_at: '2026-12-29T00:00:00Z',
+        canonical_url: 'https://example.org/p601-metadata-only-regression',
+        wayback_url: null,
+        license_spdx: 'All-Rights-Reserved-Metadata-Only',
+        storage_mode: 'metadata_only',
+        content_sha256: null,
+        local_path: null,
+        citation_count: null,
+        citation_velocity_per_yr: null
+      }
+      writeFileSync(
+        srcPath,
+        `${[...srcRows, synthEntry, regressionEntry].map((r) => JSON.stringify(r)).join('\n')}\n`,
+        'utf-8'
+      )
 
       const rep = validateDataset(tmp)
       expect(rep.ok).toBe(false)
@@ -7968,6 +7989,15 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
           (e) =>
             e.location.includes('src-p601-neg-test-fixture') &&
             e.message.includes('Pass 4aq src-p601 zero-synthetic-JSON-SHA guard violation')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.location.includes('src-p601-neg-metadata-only-regression') &&
+            e.message.includes(
+              'Pass 4aq src-p601 provenance violation: storage_mode must be "structured_digest_only" or permissive "full_markdown_snapshot"'
+            )
         )
       ).toBe(true)
     } finally {
@@ -8038,7 +8068,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
         canonical_url: existingUrl,
         wayback_url: null,
         license_spdx: 'All-Rights-Reserved-Metadata-Only',
-        storage_mode: 'metadata_only',
+        storage_mode: 'structured_digest_only',
         content_sha256: '',
         local_path: null,
         citation_count: null,
@@ -8170,7 +8200,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
         canonical_url: existingUrl,
         wayback_url: null,
         license_spdx: 'All-Rights-Reserved-Metadata-Only',
-        storage_mode: 'metadata_only',
+        storage_mode: 'structured_digest_only',
         content_sha256: '',
         local_path: null,
         citation_count: null,
@@ -8363,7 +8393,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
         canonical_url: existingUrl,
         wayback_url: null,
         license_spdx: 'All-Rights-Reserved-Metadata-Only',
-        storage_mode: 'metadata_only',
+        storage_mode: 'structured_digest_only',
         content_sha256: '',
         local_path: null,
         citation_count: null,
@@ -8607,7 +8637,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
         canonical_url: firstSrc.canonical_url ?? 'https://example.com/dup',
         wayback_url: null,
         license_spdx: 'All-Rights-Reserved-Metadata-Only',
-        storage_mode: 'metadata_only',
+        storage_mode: 'structured_digest_only',
         local_path: null,
         citation_count: null,
         citation_velocity_per_yr: null
@@ -8787,7 +8817,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
         canonical_url: firstSrc.canonical_url ?? 'https://example.org/dup',
         wayback_url: null,
         license_spdx: 'All-Rights-Reserved-Metadata-Only',
-        storage_mode: 'metadata_only',
+        storage_mode: 'structured_digest_only',
         local_path: null,
         citation_count: null,
         citation_velocity_per_yr: null
@@ -8938,7 +8968,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
 
       const p6w1Rows = db
         .query(
-          "SELECT source_id, source_kind, title, authors_or_org, published_at, canonical_url, storage_mode, content_sha256 FROM sources WHERE source_id LIKE 'src-p6w1-%'"
+          "SELECT source_id, source_kind, title, authors_or_org, published_at, canonical_url, storage_mode, local_path, content_sha256 FROM sources WHERE source_id LIKE 'src-p6w1-%'"
         )
         .all() as Array<{
         source_id: string
@@ -8948,6 +8978,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
         published_at: string
         canonical_url: string
         storage_mode: string
+        local_path: string | null
         content_sha256: string | null
       }>
       expect(p6w1Rows.length).toBe(21)
@@ -8965,7 +8996,11 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       for (const row of p6w1Rows) {
         const pathname = new URL(row.canonical_url).pathname
         expect(['/', '/press/', '/investors/'].includes(pathname), `bare-root ${row.source_id}`).toBe(false)
-        expect(row.storage_mode).toBe('metadata_only')
+        expect(
+          ['structured_digest_only', 'full_markdown_snapshot'].includes(row.storage_mode),
+          `storage_mode ${row.source_id}`
+        ).toBe(true)
+        expect(typeof row.local_path, `local_path ${row.source_id}`).toBe('string')
         expect(typeof row.content_sha256).toBe('string')
         const syntheticHash = createHash('sha256')
           .update(

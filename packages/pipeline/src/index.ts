@@ -36,6 +36,7 @@ import { osworldAdapter } from './adapters/osworld.ts'
 import { paperEvalsAdapter } from './adapters/paper-evals.ts'
 import { phase4CardsAdapter } from './adapters/phase4-cards.ts'
 import { phase5CardsAdapter } from './adapters/phase5-cards.ts'
+import { phase6CardsAdapter } from './adapters/phase6-cards.ts'
 import { ring1bCardsAdapter } from './adapters/ring1b-cards.ts'
 import { roboticsDeploymentsAdapter } from './adapters/robotics-deployments.ts'
 import { roboticsEconometricsAdapter } from './adapters/robotics-econometrics.ts'
@@ -128,7 +129,7 @@ export interface AdapterListing {
 }
 
 /**
- * Canonical registry of production sync adapters (populated across P2.02 - P5 W2).
+ * Canonical registry of production sync adapters (populated across P2.02 - P6 W2).
  */
 export const ADAPTER_REGISTRY: readonly SyncAdapter[] = [
   epochModelsAdapter,
@@ -180,7 +181,8 @@ export const ADAPTER_REGISTRY: readonly SyncAdapter[] = [
   onetOewsAdapter,
   roboticsEconometricsAdapter,
   roboticsTcoAdapter,
-  phase5CardsAdapter
+  phase5CardsAdapter,
+  phase6CardsAdapter
 ]
 
 export const getAdapterById = (id: string): SyncAdapter | undefined => ADAPTER_REGISTRY.find((a) => a.id === id)
@@ -276,6 +278,7 @@ export const runAdapter = async (adapter: SyncAdapter, options: RunAdapterOption
     'ring1b-cards',
     'phase4-cards',
     'phase5-cards',
+    'phase6-cards',
     'model-cards',
     'hf-cards',
     'arxiv'
@@ -353,6 +356,7 @@ export * from './adapters/osworld.ts'
 export * from './adapters/paper-evals.ts'
 export * from './adapters/phase4-cards.ts'
 export * from './adapters/phase5-cards.ts'
+export * from './adapters/phase6-cards.ts'
 export * from './adapters/ring1b-cards.ts'
 export * from './adapters/robotics-deployments.ts'
 export * from './adapters/robotics-econometrics.ts'

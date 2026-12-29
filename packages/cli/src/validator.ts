@@ -6203,7 +6203,7 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     }
   }
 
-  // 4. src-p601-* provenance lock (zero canonical_url collision, non-bare-root, metadata_only, zero synthetic SHA)
+  // 4. src-p601-* provenance lock (zero canonical_url collision, non-bare-root, structured_digest_only/permissive snapshot, zero synthetic SHA)
   const p601Sources = parsed.sources.filter(
     (src) => typeof src.source_id === 'string' && src.source_id.startsWith('src-p601-')
   )
@@ -6244,12 +6244,15 @@ export const validateDataset = (rootDir: string): ValidationReport => {
           message: `Pass 4aq src-p601 provenance violation: bare-root canonical_url "${url}"`
         })
       }
-      if (row.storage_mode !== 'metadata_only') {
+      const p601ValidMode =
+        row.storage_mode === 'structured_digest_only' ||
+        (row.storage_mode === 'full_markdown_snapshot' && PERMISSIVE_SNAPSHOT_SET.has(String(row.license_spdx ?? '')))
+      if (!p601ValidMode) {
         errors.push({
           pass: 'policy',
           table: 'sources',
           location: loc,
-          message: `Pass 4aq src-p601 provenance violation: storage_mode must be "metadata_only" (got "${String(row.storage_mode)}")`
+          message: `Pass 4aq src-p601 provenance violation: storage_mode must be "structured_digest_only" or permissive "full_markdown_snapshot" (got "${String(row.storage_mode)}" with license "${String(row.license_spdx ?? '')}")`
         })
       }
       if (typeof row.content_sha256 === 'string') {
@@ -6428,7 +6431,7 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     }
   }
 
-  // 3. src-p602-* provenance lock (zero canonical_url collision, non-bare-root, metadata_only, zero synthetic SHA)
+  // 3. src-p602-* provenance lock (zero canonical_url collision, non-bare-root, structured_digest_only/permissive snapshot, zero synthetic SHA)
   const p602Sources = parsed.sources.filter(
     (src) => typeof src.source_id === 'string' && src.source_id.startsWith('src-p602-')
   )
@@ -6469,12 +6472,15 @@ export const validateDataset = (rootDir: string): ValidationReport => {
           message: `Pass 4ar src-p602 provenance violation: bare-root canonical_url "${url}"`
         })
       }
-      if (row.storage_mode !== 'metadata_only') {
+      const p602ValidMode =
+        row.storage_mode === 'structured_digest_only' ||
+        (row.storage_mode === 'full_markdown_snapshot' && PERMISSIVE_SNAPSHOT_SET.has(String(row.license_spdx ?? '')))
+      if (!p602ValidMode) {
         errors.push({
           pass: 'policy',
           table: 'sources',
           location: loc,
-          message: `Pass 4ar src-p602 provenance violation: storage_mode must be "metadata_only" (got "${String(row.storage_mode)}")`
+          message: `Pass 4ar src-p602 provenance violation: storage_mode must be "structured_digest_only" or permissive "full_markdown_snapshot" (got "${String(row.storage_mode)}" with license "${String(row.license_spdx ?? '')}")`
         })
       }
       if (typeof row.content_sha256 === 'string') {
@@ -6658,7 +6664,7 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     }
   }
 
-  // 3. src-p603-* provenance lock (zero canonical_url collision, non-bare-root, metadata_only, zero synthetic SHA)
+  // 3. src-p603-* provenance lock (zero canonical_url collision, non-bare-root, structured_digest_only/permissive snapshot, zero synthetic SHA)
   const p603Sources = parsed.sources.filter(
     (src) => typeof src.source_id === 'string' && src.source_id.startsWith('src-p603-')
   )
@@ -6699,12 +6705,15 @@ export const validateDataset = (rootDir: string): ValidationReport => {
           message: `Pass 4as src-p603 provenance violation: bare-root canonical_url "${url}"`
         })
       }
-      if (row.storage_mode !== 'metadata_only') {
+      const p603ValidMode =
+        row.storage_mode === 'structured_digest_only' ||
+        (row.storage_mode === 'full_markdown_snapshot' && PERMISSIVE_SNAPSHOT_SET.has(String(row.license_spdx ?? '')))
+      if (!p603ValidMode) {
         errors.push({
           pass: 'policy',
           table: 'sources',
           location: loc,
-          message: `Pass 4as src-p603 provenance violation: storage_mode must be "metadata_only" (got "${String(row.storage_mode)}")`
+          message: `Pass 4as src-p603 provenance violation: storage_mode must be "structured_digest_only" or permissive "full_markdown_snapshot" (got "${String(row.storage_mode)}" with license "${String(row.license_spdx ?? '')}")`
         })
       }
       if (typeof row.content_sha256 === 'string') {
@@ -6916,7 +6925,7 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     }
   }
 
-  // 5. src-p604-* provenance lock (zero canonical_url collision, non-bare-root, metadata_only, zero synthetic SHA)
+  // 5. src-p604-* provenance lock (zero canonical_url collision, non-bare-root, structured_digest_only/permissive snapshot, zero synthetic SHA)
   const p604Sources = parsed.sources.filter(
     (src) => typeof src.source_id === 'string' && src.source_id.startsWith('src-p604-')
   )
@@ -6957,12 +6966,15 @@ export const validateDataset = (rootDir: string): ValidationReport => {
           message: `Pass 4at src-p604 provenance violation: bare-root canonical_url "${url}"`
         })
       }
-      if (row.storage_mode !== 'metadata_only') {
+      const p604ValidMode =
+        row.storage_mode === 'structured_digest_only' ||
+        (row.storage_mode === 'full_markdown_snapshot' && PERMISSIVE_SNAPSHOT_SET.has(String(row.license_spdx ?? '')))
+      if (!p604ValidMode) {
         errors.push({
           pass: 'policy',
           table: 'sources',
           location: loc,
-          message: `Pass 4at src-p604 provenance violation: storage_mode must be "metadata_only" (got "${String(row.storage_mode)}")`
+          message: `Pass 4at src-p604 provenance violation: storage_mode must be "structured_digest_only" or permissive "full_markdown_snapshot" (got "${String(row.storage_mode)}" with license "${String(row.license_spdx ?? '')}")`
         })
       }
       if (typeof row.content_sha256 === 'string') {
@@ -7220,7 +7232,7 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     }
   }
 
-  // 5. src-p605-* provenance lock (zero canonical_url collision, non-bare-root, metadata_only, zero synthetic SHA)
+  // 5. src-p605-* provenance lock (zero canonical_url collision, non-bare-root, structured_digest_only/permissive snapshot, zero synthetic SHA)
   const p605Sources = parsed.sources.filter(
     (src) => typeof src.source_id === 'string' && src.source_id.startsWith('src-p605-')
   )
@@ -7261,12 +7273,15 @@ export const validateDataset = (rootDir: string): ValidationReport => {
           message: `Pass 4au src-p605 provenance violation: bare-root canonical_url "${url}"`
         })
       }
-      if (row.storage_mode !== 'metadata_only') {
+      const p605ValidMode =
+        row.storage_mode === 'structured_digest_only' ||
+        (row.storage_mode === 'full_markdown_snapshot' && PERMISSIVE_SNAPSHOT_SET.has(String(row.license_spdx ?? '')))
+      if (!p605ValidMode) {
         errors.push({
           pass: 'policy',
           table: 'sources',
           location: loc,
-          message: `Pass 4au src-p605 provenance violation: storage_mode must be "metadata_only" (got "${String(row.storage_mode)}")`
+          message: `Pass 4au src-p605 provenance violation: storage_mode must be "structured_digest_only" or permissive "full_markdown_snapshot" (got "${String(row.storage_mode)}" with license "${String(row.license_spdx ?? '')}")`
         })
       }
       if (typeof row.content_sha256 === 'string') {
@@ -7333,7 +7348,7 @@ export const validateDataset = (rootDir: string): ValidationReport => {
   )
   const p606Findings = parsed.synthesis_findings.filter((row) => row.step_id === 'P6.06')
 
-  // 1. src-p606-* provenance lock (zero canonical_url collision, non-bare-root, metadata_only, zero synthetic SHA)
+  // 1. src-p606-* provenance lock (zero canonical_url collision, non-bare-root, structured_digest_only/permissive snapshot, zero synthetic SHA)
   if (p606Sources.length > 0) {
     const p606UrlCounts = new Map<string, number>()
     for (const src of parsed.sources) {
@@ -7371,12 +7386,15 @@ export const validateDataset = (rootDir: string): ValidationReport => {
           message: `Pass 4av src-p606 provenance violation: bare-root canonical_url "${url}"`
         })
       }
-      if (row.storage_mode !== 'metadata_only') {
+      const p606ValidMode =
+        row.storage_mode === 'structured_digest_only' ||
+        (row.storage_mode === 'full_markdown_snapshot' && PERMISSIVE_SNAPSHOT_SET.has(String(row.license_spdx ?? '')))
+      if (!p606ValidMode) {
         errors.push({
           pass: 'policy',
           table: 'sources',
           location: loc,
-          message: `Pass 4av src-p606 provenance violation: storage_mode must be "metadata_only" (got "${String(row.storage_mode)}")`
+          message: `Pass 4av src-p606 provenance violation: storage_mode must be "structured_digest_only" or permissive "full_markdown_snapshot" (got "${String(row.storage_mode)}" with license "${String(row.license_spdx ?? '')}")`
         })
       }
       if (typeof row.content_sha256 === 'string') {
