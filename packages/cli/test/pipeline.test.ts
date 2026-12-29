@@ -7813,4 +7813,22 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       }
     }
   })
+
+  test('Phase 5 Red-Team R2 (D1–D3): zero residual pre-Phase-5/pre-expansion stale prose in SPOF diagram, SPEC Phase 1, epoch validation & AGENTS.md', () => {
+    const spofDoc = readFileSync(join(REPO_ROOT, 'content/macro/ai-supply-chain-spof-fragility.md'), 'utf-8')
+    expect(spofDoc.includes('Deferred P5.03')).toBe(false)
+    expect(spofDoc.includes('Ring 2B Robotics (Audited P5.03)')).toBe(true)
+
+    const specDoc = readFileSync(join(REPO_ROOT, 'SPEC.md'), 'utf-8')
+    expect(specDoc.includes('Ring X Paper VIII')).toBe(false)
+
+    const epochDoc = readFileSync(join(REPO_ROOT, 'content/eras/epoch-0-to-4-validation.md'), 'utf-8')
+    expect(epochDoc.includes('P7.07–P7.08')).toBe(false)
+    expect(epochDoc.includes('Handoff to Phases 3–7')).toBe(false)
+    expect(epochDoc.includes('Phase 10 (`P10.02`)')).toBe(true)
+
+    const agentsDoc = readFileSync(join(REPO_ROOT, 'AGENTS.md'), 'utf-8')
+    expect(agentsDoc.includes('Phases 5–8')).toBe(false)
+    expect(agentsDoc.includes('Phases 5-8')).toBe(false)
+  })
 })

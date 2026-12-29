@@ -45,7 +45,7 @@ flowchart LR
     dlc["liquid-cooling-power-gear (Sink, d=1)"]
   end
 
-  subgraph Rob["Ring 2B Robotics (Deferred P5.03)"]
+  subgraph Rob["Ring 2B Robotics (Audited P5.03)"]
     mag["ndfeb-rare-earth-magnets (CN 90%)"]
     act["precision-robot-actuators (JP/DE 65%)"]
     hand["dexterous-tactile-hands (Sink, d=3)"]
