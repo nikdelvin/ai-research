@@ -131,7 +131,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }
-  })
+  }, 30_000)
 
   test('buildDatabase and exportParquet produce verified SQLite FTS5, Croissant FAIR metadata, and readable Parquet files', async () => {
     const tmpDist = mkdtempSync(join(tmpdir(), 'ai-research-dist-'))
@@ -699,7 +699,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }
-  })
+  }, 30_000)
 
   test('Pass 4 validates full_markdown_snapshot disk existence and SHA-256 integrity', () => {
     const tmp = mkdtempSync(join(tmpdir(), 'ai-research-snap-'))
@@ -784,7 +784,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }
-  })
+  }, 30_000)
 
   test('Pass 4 scientific-integrity guards hard-fail on bounds, CI, params, pricing math, PRISMA diff, and temporal violations', () => {
     const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p4-guards-'))
@@ -1144,7 +1144,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }
-  })
+  }, 30_000)
 
   test('Pass 4i rejects OpenAlex OA-status arithmetic drift and conservation-of-mass mismatch vs. field_token_stock', () => {
     const tmp = mkdtempSync(join(tmpdir(), 'ai-research-pass4i-'))
@@ -2067,7 +2067,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }
-  })
+  }, 30_000)
 
   test('Pass 4s enforces data_centers PUE >= 1.0, current <= planned MW, status bijection, date ordering, and tenant_org_ids FKs', () => {
     const tmp = mkdtempSync(join(tmpdir(), 'ai-research-pass4s-'))
@@ -2168,7 +2168,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }
-  })
+  }, 30_000)
 
   test('Pass 4t enforces chip_supply uniqueness, 90% CI bounds, monotonicity, flow <= stock, and anti-zero-sentinel hygiene', () => {
     const tmp = mkdtempSync(join(tmpdir(), 'ai-research-pass4t-'))
@@ -2279,7 +2279,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }
-  })
+  }, 30_000)
 
   test('Pass 4u enforces supply_chokepoints monotonic bounds, audited-node completeness, self-dependency, and primary_source_ids FK', () => {
     const tmp = mkdtempSync(join(tmpdir(), 'ai-research-pass4u-'))
@@ -2629,7 +2629,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }
-  })
+  }, 30_000)
 
   test('Pass 4v enforces blockers deduped linked_chokepoint_ids/source_ids, citation requirement, and FKs', () => {
     const tmp = mkdtempSync(join(tmpdir(), 'ai-research-pass4v-'))
@@ -2712,7 +2712,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }
-  })
+  }, 30_000)
 
   test('Pass 4w enforces corporate_financials uniqueness, CIK, duration, FCF, FX, off-BS sum, ASC 280 & AI rev bounds', () => {
     const tmp = mkdtempSync(join(tmpdir(), 'ai-research-pass4w-'))
@@ -2876,7 +2876,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }
-  })
+  }, 30_000)
 
   test('Pass 4x enforces equity_valuations uniqueness, scope/period, Shiller bounds, bps scale, top-10, ADR/mcap & guidance', () => {
     const tmp = mkdtempSync(join(tmpdir(), 'ai-research-pass4x-'))
@@ -3035,7 +3035,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }
-  })
+  }, 30_000)
 
   test('Pass 4y enforces structured_financing_deals dedup, temporal order, historical/depreciation exclusion, SPV/circular guards & E1 SEC accession', () => {
     const tmp = mkdtempSync(join(tmpdir(), 'ai-research-pass4y-'))
@@ -3268,7 +3268,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }
-  })
+  }, 30_000)
 
   test('Pass 4y #8-#11 enforce credit-chain dedup, channel anti-double-counting, completeness & 2008 benchmark isolation', () => {
     const tmp = mkdtempSync(join(tmpdir(), 'ai-research-pass4y-p416-'))
@@ -3454,7 +3454,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }
-  })
+  }, 30_000)
 
   test('Pass 4d isolates llm_api_token rows and Pass 4z enforces all 7 GPU spot/secondary invariants', () => {
     const tmp = mkdtempSync(join(tmpdir(), 'ai-research-pass4z-'))
@@ -3886,7 +3886,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }
-  })
+  }, 30_000)
 
   test('Pass 4aa enforces macro_labor_series uniqueness, canonical units, bounds, period granularity, YTD/forecast isolation, and required segment', () => {
     const tmp = mkdtempSync(join(tmpdir(), 'ai-research-pass4aa-'))
@@ -4080,7 +4080,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }
-  })
+  }, 30_000)
 
   test('Pass 4p P4.19 infrastructure guards enforce isolation, metadata, docket/posture, PPA sizing, sovereign fields, and facility dedupe', () => {
     const tmp = mkdtempSync(join(tmpdir(), 'ai-research-pass4p-p419-'))
@@ -4276,7 +4276,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }
-  })
+  }, 30_000)
 
   test('Pass 4aa P4.20 and Pass 4k enforce quarterly regex, labor-share/CapEx units & bounds, fred-bls metadata, and sociology composite uniqueness', () => {
     const tmp = mkdtempSync(join(tmpdir(), 'ai-research-pass4aa-p420-'))
@@ -4420,7 +4420,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }
-  })
+  }, 30_000)
 
   test('Pass 4aa P5.04 enforces comparative wage units, robot density bounds, ILO/WB modelled epistemic isolation, post-2026 estimate cap, and Ring 2B required metadata', () => {
     const tmp = mkdtempSync(join(tmpdir(), 'ai-research-pass4aa-p504-'))
@@ -4537,7 +4537,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }
-  })
+  }, 30_000)
 
   test('Pass 4ab enforces historical_bubbles bounds, chronology, ongoing-vs-completed null invariants, CAPE ordering, and source hygiene', () => {
     const tmp = mkdtempSync(join(tmpdir(), 'ai-research-pass4ab-p422-'))
@@ -4659,7 +4659,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }
-  })
+  }, 30_000)
 
   test('Pass 4ac enforces ecological ground-truth CI pairing/ordering, controlled-effect exclusivity, novelty completeness, non-legacy metadata, and chronology', () => {
     const tmp = mkdtempSync(join(tmpdir(), 'ai-research-pass4ac-p424-'))
@@ -4824,7 +4824,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }
-  })
+  }, 30_000)
 
   test('Pass 4ad enforces claim_audits model existence, hype_delta parity, resolved grounding/chronology, non-legacy completeness, epoch floor, and pending anchor', () => {
     const tmp = mkdtempSync(join(tmpdir(), 'ai-research-pass4ad-p425-'))
@@ -4940,7 +4940,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }
-  })
+  }, 30_000)
 
   test('Pass 4ae and Pass 4p enforce all 7 security_audits invariants and liability_law isolation', () => {
     const tmp = mkdtempSync(join(tmpdir(), 'ai-research-pass4ae-p426-'))
@@ -5216,7 +5216,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }
-  })
+  }, 30_000)
 
   test('Pass 4af enforces all 7 forecast anchor, scoring, monotonicity, provenance, anti-hindsight, simplex, and non-advice invariants', () => {
     const tmp = mkdtempSync(join(tmpdir(), 'ai-research-pass4af-'))
@@ -5647,7 +5647,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }
-  })
+  }, 30_000)
 
   test('FAIR portability guard: zero hardcoded local file:///Users/ or file:///home/ URIs in content/, audits JSON logs, runs/, and public root docs (R1 D4, R10 D3)', () => {
     const localUriRe = /file:\/\/\/(?:Users|home)\//i
@@ -5870,7 +5870,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }
-  })
+  }, 30_000)
 
   test('proprietary-domain sources never carry permissive snapshot licenses (R3 D1, R4 D2)', () => {
     const proprietaryHosts = new Set([
@@ -6345,7 +6345,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }
-  })
+  }, 30_000)
 
   test('every sources.jsonl record is referenced across canonical tables (zero unreferenced sources, R6 D5)', () => {
     const refFields = new Set([
@@ -6528,7 +6528,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }
-  })
+  }, 30_000)
 
   test('Phase 3, Phase 4, Phase 5, Phase 6, and Phase 7 audited sources contain zero synthetic JSON metadata SHA-256 hashes (R8 D1 + P5 W4 + P6 W4 + P7 W4)', () => {
     const shaHex = (s: string): string => createHash('sha256').update(s).digest('hex')
@@ -6755,7 +6755,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }
-  })
+  }, 30_000)
 
   test('cached .html primaries contain zero hollow Document Viewer iframe shells or < 200 visible chars (R9 D1)', () => {
     const rawRoot = join(REPO_ROOT, '.cache', 'raw')
@@ -8123,7 +8123,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }
-  })
+  }, 30_000)
 
   test('v_key_figures exposes enriched P6.01 columns with 23 Cohort 1-2 figures and >=2 sources each', () => {
     const db = new Database(join(REPO_ROOT, 'dist', 'ai-research.sqlite'), { readonly: true })
@@ -8288,7 +8288,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }
-  })
+  }, 30_000)
 
   test('v_key_figures covers 41 total figures including 16 dedicated Cohort 3-4 stewards with >=2 sources and elon-musk bridge', () => {
     const db = new Database(join(REPO_ROOT, 'dist', 'ai-research.sqlite'), { readonly: true })
@@ -8440,7 +8440,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }
-  })
+  }, 30_000)
 
   test('v_key_figures covers 59 total figures including 20 dedicated Cohort 5-7 brokers/architects with >=2 sources and mark-zuckerberg bridge', () => {
     const db = new Database(join(REPO_ROOT, 'dist', 'ai-research.sqlite'), { readonly: true })
@@ -8708,7 +8708,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }
-  })
+  }, 30_000)
 
   test('Pass 4at (P6.04): hard-fails on missing relation_type and <45 connected figures on >=60-edge clone', () => {
     const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p604-cov-'))
@@ -8774,7 +8774,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }
-  })
+  }, 30_000)
 
   test('v_figure_relationships exposes enriched P6.04 columns matching figure_relationships row count', () => {
     const db = new Database(join(REPO_ROOT, 'dist', 'ai-research.sqlite'), { readonly: true })
@@ -8937,7 +8937,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }
-  })
+  }, 30_000)
 
   test('Pass 4au (P6.05): hard-fails on missing topic, alignment, and <32 distinct figures on >=40-row clone', () => {
     const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p605-cov-'))
@@ -9002,7 +9002,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }
-  })
+  }, 30_000)
 
   test('v_figure_stance_shifts exposes enriched P6.05 columns matching figure_stance_shifts row count', () => {
     const db = new Database(join(REPO_ROOT, 'dist', 'ai-research.sqlite'), { readonly: true })
@@ -9141,7 +9141,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }
-  })
+  }, 30_000)
 
   test('v_figure_agency_structure_panel exposes all 25 enriched P6.06 columns across 59 canonical figures', () => {
     const db = new Database(join(REPO_ROOT, 'dist', 'ai-research.sqlite'), { readonly: true })
@@ -9382,7 +9382,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }
-  })
+  }, 30_000)
 
   test('Phase 6 Red-Team R1 (D1–D2): Pass 4aw hard-fails on dropped dossier bio/trajectory prose, blank-section holes, and false-isolate labeling', () => {
     const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p6-r1-d1d2-'))
@@ -9487,7 +9487,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }
-  })
+  }, 30_000)
 
   test('Phase 6 Red-Team R1 (D3): CITATION.cff version matches Croissant metadata and active doc headers carry zero superseded Phase 5 banners', () => {
     const cff = readFileSync(join(REPO_ROOT, 'CITATION.cff'), 'utf-8')
@@ -9640,7 +9640,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }
-  })
+  }, 30_000)
 
   test('Phase 7 P7.02: Pass 4ay hard-fails on missing SSA, OADR > 150, post-2025 tax leakage, CHN placeholder zero, T_1300 > 15% contamination, and non-src-p702 finding citation', () => {
     const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p702-p4ay-'))
@@ -9710,7 +9710,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }
-  })
+  }, 30_000)
 
   test('Phase 7 P7.03: Pass 4az hard-fails on missing EU, 1000x $M US spend, 100x decimal US GDP%, non-null AE 2025 milex, inflated annualized compute flow, and non-src-p703 finding citation', () => {
     const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p703-p4az-'))
@@ -9766,7 +9766,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }
-  })
+  }, 30_000)
 
   test('Phase 7 P7.04: Pass 4ba hard-fails on null china_parallel_status, inverted gap bounds, non-src-p704 chokepoint citation, non-null def-cn-2026 milex/PLA, synthetic src-p704 SHA, and non-src-p704 finding citation', () => {
     const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p704-p4ba-'))
@@ -9849,7 +9849,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }
-  })
+  }, 30_000)
 
   test('Phase 7 P7.05: Pass 4bb hard-fails on PWT >2023 splice, FDA 2025 NDA+BLA mismatch, null cd_index_basis, USGS >100% share, non-src-p705 USGS citation, and non-src-p705 finding citation', () => {
     const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p705-p4bb-'))
@@ -9913,7 +9913,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }
-  })
+  }, 30_000)
 
   test('Phase 7 P7.06: Pass 4bc hard-fails on src-p706 duplicate URL / synthetic SHA-256', () => {
     const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p706-p4bc-src-'))
@@ -9954,7 +9954,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }
-  })
+  }, 30_000)
 
   test('Phase 7 P7.06: Pass 4bc hard-fails on unreferenced src-p706-* source row', () => {
     const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p706-p4bc-unref-'))
@@ -9983,7 +9983,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }
-  })
+  }, 30_000)
 
   test('Phase 7 P7.06: Pass 4bc hard-fails on non-src-p706-* bleed and fewer than 3 rings in P7.06 finding', () => {
     const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p706-p4bc-find-'))
@@ -10011,7 +10011,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }
-  })
+  }, 30_000)
 
   test('Phase 7 P7.06: Pass 4bc hard-fails on missing monograph or local file:/// URI', () => {
     const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p706-p4bc-mono-'))
@@ -10031,7 +10031,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }
-  })
+  }, 30_000)
 
   test('Phase 7 P7.06: Pass 4bc hard-fails on monograph missing required pillar keyword', () => {
     const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p706-p4bc-kw-'))
@@ -10059,7 +10059,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }
-  })
+  }, 30_000)
 
   test('Phase 7 P7.06: Pass 4bc hard-fails on Ring 3A foundation continuity breach', () => {
     const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p706-p4bc-cont-'))
@@ -10083,7 +10083,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }
-  })
+  }, 30_000)
 
   test('Phase 7 Wave 2: Passes 4ax and 4bc reject metadata_only regression and non-permissive full_markdown_snapshot', () => {
     const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p7w2-mode-lock-'))
@@ -10169,7 +10169,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }
-  })
+  }, 30_000)
 
   test('Phase 7 Wave 2: all src-p7w1-* rows pass local artifact, URL, and SHA-256 provenance hygiene', () => {
     const srcPath = join(REPO_ROOT, 'data', 'observations', 'sources.jsonl')
@@ -10340,7 +10340,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }
-  })
+  }, 30_000)
 
   test('Phase 7 Wave 4: CITATION.cff matches Croissant 0.7.0-phase7 and active doc headers carry zero superseded Phase 6 banners', () => {
     const cff = readFileSync(join(REPO_ROOT, 'CITATION.cff'), 'utf-8')
@@ -10378,5 +10378,31 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
 
     const p706 = readFileSync(join(REPO_ROOT, 'content/macro/long-duree-geopolitics-and-metascience.md'), 'utf-8')
     expect(p706.includes('ready for **Wave 4**')).toBe(false)
+  })
+
+  test('Phase 7 Red-Team R1 (D2/D3): P7.06 explicitly labels FY2025 vs TTM-2026 CapEx denominators and content/people/ live-snapshot lines stay synced to 0.7.0-phase7', () => {
+    const p706 = readFileSync(join(REPO_ROOT, 'content/macro/long-duree-geopolitics-and-metascience.md'), 'utf-8')
+    expect(p706).toContain('FY2025')
+    expect(p706).toContain('$378.723B')
+    expect(p706).toContain('TTM-2026')
+    expect(p706).toContain('$678.06B')
+    expect(p706).toContain('`EU` `0.32%`')
+    expect(p706).toContain('`GB` `0.08%`')
+    expect(p706).toContain('`IN` `0.03%`')
+
+    const worldview = readFileSync(
+      join(REPO_ROOT, 'content/people/worldview-evolution-and-revealed-preferences.md'),
+      'utf-8'
+    )
+    expect(worldview.includes('67,579')).toBe(false)
+    expect(worldview.includes('`60` SQL views / `61` JSON exports')).toBe(false)
+    expect(worldview).toContain('82,147')
+    expect(worldview).toContain('`66` SQL views / `67` JSON exports')
+
+    const agency = readFileSync(join(REPO_ROOT, 'content/people/agency-vs-structure-synthesis.md'), 'utf-8')
+    expect(agency.includes('`346` orgs · `2,286` sources')).toBe(false)
+    expect(agency.includes('currently undergoing hostile red-team revalidation')).toBe(false)
+    expect(agency).toContain('`346` orgs · `2,389` sources')
+    expect(agency).toContain('0.7.0-phase7')
   })
 })

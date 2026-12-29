@@ -397,6 +397,6 @@
 | `content/macro/sovereign-defense-floor-1949-2026.md` | 17,380 B | Academic/non-investment banner | clean | clean | content/macro/README.md |
 | `content/macro/china-sovereign-silicon-open-weight-weapon.md` | 19,921 B | Academic/non-investment banner | clean | clean | content/macro/README.md |
 | `content/macro/metascience-tfp-and-critical-minerals-1950-2026.md` | 13,878 B | Academic/non-investment banner | clean | clean | content/macro/README.md |
-| `content/macro/long-duree-geopolitics-and-metascience.md` | 31,478 B | Academic/non-investment banner | clean | clean | content/macro/README.md |
+| `content/macro/long-duree-geopolitics-and-metascience.md` | 32,448 B | Academic/non-investment banner | clean | clean | content/macro/README.md |
 | `content/macro/long-waves-and-stem-credential-catalog.md` | 16,418 B | Academic/non-investment banner | clean | clean | content/macro/README.md |
 

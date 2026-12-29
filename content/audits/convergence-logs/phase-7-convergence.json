@@ -1,0 +1,62 @@
+[
+  {
+    "phase": 7,
+    "round": 1,
+    "recorded_at": "2026-12-29T13:02:12.666Z",
+    "checks_run": [
+      "V01-ci-full",
+      "V02-offline-adapter-replay",
+      "V03-all-epistemic-inventories-zero-gap",
+      "V04-sqlite-integrity",
+      "V05-sql-views-and-fts5",
+      "V06-zero-orphan-source-md",
+      "V07-zero-broken-relative-links",
+      "V08-zero-encoding-and-control-chars",
+      "V09-sha-and-provenance-hygiene",
+      "V10-zero-unlinked-digests",
+      "V11-workspace-and-secret-hygiene",
+      "V12-fair-and-doc-version-sync",
+      "L1-raw-cache-and-primary-truth",
+      "L2-cross-ring-reconciliation-and-math",
+      "L3-temporal-legal-security-goldwater"
+    ],
+    "defects_found_count": 3,
+    "defects_fixed_count": 3,
+    "consecutive_zero_rounds": 0,
+    "defects": [
+      {
+        "id": "D1",
+        "severity": "MEDIUM",
+        "category": "ci_test_timeout_flake_copyRepoToTmp",
+        "file": "packages/cli/test/pipeline.test.ts",
+        "detail": "bun run ci failed with 483 pass / 1 fail / 95,941 expect() across 87 files (257.87s): packages/cli/test/pipeline.test.ts:544 timed out at 9,652.57ms against Bun implicit 5,000ms default timeout under parallel load (isolated run passes in 3,578.10ms). Exactly 50 copyRepoToTmp() tests in pipeline.test.ts omitted an explicit timeout argument at the 82,147-row dataset scale.",
+        "proposed_fix": "Add explicit 30_000 ms timeout argument to all 50 copyRepoToTmp() tests in packages/cli/test/pipeline.test.ts without weakening any assertion, schema check, or validator rule, then confirm bun run ci passes cleanly.",
+        "fixed": true,
+        "root_cause_fix": "Added explicit 30_000 ms timeouts (}, 30_000)) to all 50 copyRepoToTmp() full-repo-clone tests in packages/cli/test/pipeline.test.ts (matching phase4..7-inventory.test.ts and ring1b-inventory.test.ts), keeping every assertion and validator check verbatim; verified 50/50 updated programmatically and full bun run ci passed 485/485 tests (95,956 expect(), 0 failures, 0 timeouts, 230.35s)."
+      },
+      {
+        "id": "D2",
+        "severity": "MEDIUM",
+        "category": "mixed_year_capex_denominator_unlabeled_in_p706",
+        "file": "content/macro/long-duree-geopolitics-and-metascience.md",
+        "detail": "In v_sovereign_defense_floor and v_long_duree_ring3_synthesis, latest_sovereign_ai_pct_capex uses same-year denominators (FY2025 $378.723B for 2025 rows EU 0.57%, GB 0.14%, IN 0.06% vs. TTM-2026 $678.06B for 2026 rows US 2.61%, CN 0.47%, CA 0.04%). SQL math is sound, but P7.06 §1.1 (L21-L35) and §4 Pillar 3 (L75) omitted denominator labels, visually overstating 2025 ratios by 1.79x.",
+        "proposed_fix": "Preserve same-year SQL view math untouched; add explicit FY25 ($378.723B) vs. TTM26 ($678.06B) basis tags and unified TTM-2026 equivalents (EU 0.32%, GB 0.08%, IN 0.03%) in P7.06 §1.1 and §4 L75 prose, plus a regression check in packages/cli/test/pipeline.test.ts.",
+        "fixed": true,
+        "root_cause_fix": "Preserved v_sovereign_defense_floor and v_long_duree_ring3_synthesis SQL math untouched; added explicit TTM26/FY25 basis tags and a dagger denominator footnote beneath P7.06 §1.1 table (plus CA/IN addendum labels and unified TTM-2026 equivalents EU 0.32%, GB 0.08%, IN 0.03%) and updated §4 Pillar 3 prose so every ratio names its exact denominator. Added a permanent regression test in packages/cli/test/pipeline.test.ts locking FY2025 ($378.723B), TTM-2026 ($678.06B), and EU/GB/IN unified equivalents."
+      },
+      {
+        "id": "D3",
+        "severity": "LOW",
+        "category": "stale_phase6_live_snapshot_lines_in_content_people",
+        "file": "content/people/worldview-evolution-and-revealed-preferences.md",
+        "detail": "Two active present-tense live-snapshot passages in content/people/ retained superseded Phase 6 counts after Phase 7 Wave 4: worldview-evolution-and-revealed-preferences.md:35 (67,579 rows; 60 SQL / 61 JSON views) and agency-vs-structure-synthesis.md:32 (346 orgs · 2,286 sources under Live SQLite Value) plus L215 (active FAIR 0.6.0-phase6 sync status).",
+        "proposed_fix": "Update worldview-evolution-and-revealed-preferences.md:35 (82,147 rows, 66 SQL / 67 JSON views) and agency-vs-structure-synthesis.md:32,215 (2,389 sources; note Phase 6 milestone superseded by live 0.7.0-phase7) while preserving dated historical Wave 2 notes, and add a regression check in packages/cli/test/pipeline.test.ts.",
+        "fixed": true,
+        "root_cause_fix": "Updated content/people/worldview-evolution-and-revealed-preferences.md:35 to 82,147 canonical rows (0.7.0-phase7) and 66 SQL views / 67 JSON exports; updated content/people/agency-vs-structure-synthesis.md:32 to 2,389 sources (100.0% local .md) and L215 to mark Phase 6 R1-R4 certified at milestone 0.6.0-phase6 with live repo now at 0.7.0-phase7 (leaving dated historical Wave 2 notes untouched). Added a permanent regression test in packages/cli/test/pipeline.test.ts."
+      }
+    ],
+    "ci_passed": true,
+    "commit_sha": null,
+    "notes": "Phase 7 Red-Team R1 Tick 2 remediated all 3 defects (0 HIGH, 2 MEDIUM, 1 LOW) uncovered by V01-V12 + deep lenses L1/L2/L3 (15 checks) with zero canonical data/ mutations (82,147 validated records across 55/59 populated tables, prisma_logs: 155, 28,900 FTS5 rows, 67 JSON views, 59 JSON Schemas, 55 Parquet files = 5,149,729 B, 2,389/2,389 local source .md). Refreshed content/audits/phase6-coverage-inventory.md (0/3,940 unfilled_gap) and content/audits/phase7-coverage-inventory.md (0/1,856 unfilled_gap); all 6/6 epistemic inventories report 0 unfilled_gap; V07/V08/V12 clean; bun run ci PASSED (485 pass / 0 fail / 95,956 expect() across 87 files, 0 Biome errors/warnings). Advancing to Phase 7 REDTEAM R2/4 (orthogonal lenses L4/L5)."
+  }
+]
