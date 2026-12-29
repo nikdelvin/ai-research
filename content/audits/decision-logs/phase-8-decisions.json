@@ -500,5 +500,130 @@
       "ROADMAP.md"
     ],
     "user_override_applied": false
+  },
+  {
+    "step_id": "P8.05",
+    "phase": 8,
+    "recorded_at": "2026-12-29T18:22:00Z",
+    "question_id": "P8.05-Q1",
+    "topic": "Formal Statistical Architecture of the Evolutionary-Recency Inverse-Moravec Law, Anti-Pooling Discipline & Power-Cost Sign Disambiguation",
+    "question": "SPEC.md §9.5 states Moravec Advantage as a function of log10(EvolutionaryOnsetYears), GenomicPrior, and PhysicalActuation, while v_brain_subsystems has n=12 ordinal polarity rows with strong onset-vs-genomic collinearity and v_human_ai_bandwidth contains a power-cost sign-inversion trap (bw-conscious-power-watts ratio=70 = 1,400 W / 20 W penalty) plus a symbolic QWERTY projection (bw-motor-typing-skilled-wpm 25x). How should P8.05 formalize the statistical test without overfitting, spurious pooling, or mutating certified upstream tables?",
+    "options": [
+      "(Recommended) Keep DATASET_MANIFEST.length === 59 and all certified data/cognition/{brain-subsystems.yaml,human-ai-bandwidth.jsonl}, data/robotics/, data/observations/real-world-rcts.jsonl, data/audits/forecasts.jsonl, and data/synthesis/mechanisms.yaml byte-for-byte untouched (deferring mech-evolutionary-recency-inverse-moravec-prosthetic empirical update to Phase 8 Convergence W3 to preserve ring1b-cards 0-diff). Formalize a 5-Hypothesis Stratified Inverse-Moravec Model (H1-H5) with pooledInverseMoravecScore: null: primary non-parametric inference via exact 18,480-partition permutation test (rho=+0.7866, p1=0.002219, p2=0.004275), low/mid/high onset bounds, and LOO jackknife; transparent 1/2/3-factor intercept OLS disclosing exact collinearity between log10(onset) and GenomicPrior (p=0.9964) alongside orthogonal significance of PhysicalActuation (R2: 0.7931 -> 0.8913, p=0.0191); strict unit-pure bandwidth stratification classifying bw-conscious-power-watts (70x) as a power-cost penalty (0.0143x efficiency) and separating bw-motor-typing-skilled-wpm (25x) as a symbolic keyboard interface.",
+      "Collapse subsystem polarity, bits/s, wpm, ms, watts, VLA Hz, and RCT effect_pct into a single 0-100 Inverse-Moravec Composite Index and treat bw-conscious-power-watts ratio=70 as a silicon win.",
+      "Edit data/synthesis/mechanisms.yaml and mutate v_human_ai_bandwidth silicon_to_human_ratio on bw-conscious-power-watts inside P8.05, risking Phase 3-7 ring1b-cards and Pass 4bf regressions."
+    ],
+    "recommended_option": "(Recommended) Keep DATASET_MANIFEST.length === 59 and all certified data/cognition/{brain-subsystems.yaml,human-ai-bandwidth.jsonl}, data/robotics/, data/observations/real-world-rcts.jsonl, data/audits/forecasts.jsonl, and data/synthesis/mechanisms.yaml byte-for-byte untouched (deferring mech-evolutionary-recency-inverse-moravec-prosthetic empirical update to Phase 8 Convergence W3 to preserve ring1b-cards 0-diff). Formalize a 5-Hypothesis Stratified Inverse-Moravec Model (H1-H5) with pooledInverseMoravecScore: null: primary non-parametric inference via exact 18,480-partition permutation test (rho=+0.7866, p1=0.002219, p2=0.004275), low/mid/high onset bounds, and LOO jackknife; transparent 1/2/3-factor intercept OLS disclosing exact collinearity between log10(onset) and GenomicPrior (p=0.9964) alongside orthogonal significance of PhysicalActuation (R2: 0.7931 -> 0.8913, p=0.0191); strict unit-pure bandwidth stratification classifying bw-conscious-power-watts (70x) as a power-cost penalty (0.0143x efficiency) and separating bw-motor-typing-skilled-wpm (25x) as a symbolic keyboard interface.",
+    "chosen_option": "(Recommended) Keep DATASET_MANIFEST.length === 59 and all certified data/cognition/{brain-subsystems.yaml,human-ai-bandwidth.jsonl}, data/robotics/, data/observations/real-world-rcts.jsonl, data/audits/forecasts.jsonl, and data/synthesis/mechanisms.yaml byte-for-byte untouched (deferring mech-evolutionary-recency-inverse-moravec-prosthetic empirical update to Phase 8 Convergence W3 to preserve ring1b-cards 0-diff). Formalize a 5-Hypothesis Stratified Inverse-Moravec Model (H1-H5) with pooledInverseMoravecScore: null: primary non-parametric inference via exact 18,480-partition permutation test (rho=+0.7866, p1=0.002219, p2=0.004275), low/mid/high onset bounds, and LOO jackknife; transparent 1/2/3-factor intercept OLS disclosing exact collinearity between log10(onset) and GenomicPrior (p=0.9964) alongside orthogonal significance of PhysicalActuation (R2: 0.7931 -> 0.8913, p=0.0191); strict unit-pure bandwidth stratification classifying bw-conscious-power-watts (70x) as a power-cost penalty (0.0143x efficiency) and separating bw-motor-typing-skilled-wpm (25x) as a symbolic keyboard interface.",
+    "rationale": "Using the exact 18,480-partition permutation test avoids fragile asymptotic assumptions at n=12, explicitly reporting GenomicPrior collinearity prevents over-claiming three independent coefficients, and quarantining watts (0.0143x efficiency) and QWERTY typing preserves unit honesty while keeping all certified upstream tables and ring1b-cards byte-for-byte intact.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/cli/src/cognition-analysis.ts",
+      "content/cognition/evolutionary-recency-inverse-moravec-law.md"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P8.05",
+    "phase": 8,
+    "recorded_at": "2026-12-29T18:22:00Z",
+    "question_id": "P8.05-Q2",
+    "topic": "SQLite View #69 v_cognition_inverse_moravec_panel & Zero-Dependency CLI Analyzer (bun run analyze:cognition [--json])",
+    "question": "Currently db-builder.ts exports 68 SQL views / 69 JSON exports (pipeline.test.ts:143 asserts 69), and ROADMAP.md requires a deterministic bun run analyze:cognition [--json] analyzer coupling Ring 1A P2.15 biological baselines, Ring 2B P5.02 VLA/Moravec 2.0 limits, and human_ai_bandwidth ratios. Should P8.05 add a dedicated 12-row SQLite summary view and call analyzeRing1a(dbPath) directly read-only?",
+    "options": [
+      "(Recommended) Append SQLite View #69 v_cognition_inverse_moravec_panel to packages/cli/src/db-builder.ts (68 -> 69 SQL views / 69 -> 70 JSON exports incl. summary.json, updating packages/cli/test/pipeline.test.ts:143 69 -> 70) emitting exactly 12 subsystem rows via correlated scalar subqueries (zero fan-out, zero synthetic grand-mean row) with evolutionary_class, physical_actuation_flag, genomic_prior_ordinal, and unit-stratified human_ai_bandwidth counts/extrema. Build zero-dependency packages/cli/src/cognition-analysis.ts (analyzeCognition(dbPath) + formatCognitionReport(report)) + CLI bun run analyze:cognition [--json] + packages/cli/test/cognition-analysis.test.ts calling analyzeRing1a(dbPath) read-only and querying v_cognition_inverse_moravec_panel, v_human_ai_bandwidth, v_embodied_vla_landscape, v_robotics_platforms, and v_ecological_ground_truth.",
+      "Leave db-builder.ts at 68 SQL views and compute all subsystem-vs-bandwidth summaries manually in prose.",
+      "Duplicate Ring 1A biological-efficiency queries inline inside cognition-analysis.ts instead of calling analyzeRing1a(dbPath) directly, risking drift against P2.15."
+    ],
+    "recommended_option": "(Recommended) Append SQLite View #69 v_cognition_inverse_moravec_panel to packages/cli/src/db-builder.ts (68 -> 69 SQL views / 69 -> 70 JSON exports incl. summary.json, updating packages/cli/test/pipeline.test.ts:143 69 -> 70) emitting exactly 12 subsystem rows via correlated scalar subqueries (zero fan-out, zero synthetic grand-mean row) with evolutionary_class, physical_actuation_flag, genomic_prior_ordinal, and unit-stratified human_ai_bandwidth counts/extrema. Build zero-dependency packages/cli/src/cognition-analysis.ts (analyzeCognition(dbPath) + formatCognitionReport(report)) + CLI bun run analyze:cognition [--json] + packages/cli/test/cognition-analysis.test.ts calling analyzeRing1a(dbPath) read-only and querying v_cognition_inverse_moravec_panel, v_human_ai_bandwidth, v_embodied_vla_landscape, v_robotics_platforms, and v_ecological_ground_truth.",
+    "chosen_option": "(Recommended) Append SQLite View #69 v_cognition_inverse_moravec_panel to packages/cli/src/db-builder.ts (68 -> 69 SQL views / 69 -> 70 JSON exports incl. summary.json, updating packages/cli/test/pipeline.test.ts:143 69 -> 70) emitting exactly 12 subsystem rows via correlated scalar subqueries (zero fan-out, zero synthetic grand-mean row) with evolutionary_class, physical_actuation_flag, genomic_prior_ordinal, and unit-stratified human_ai_bandwidth counts/extrema. Build zero-dependency packages/cli/src/cognition-analysis.ts (analyzeCognition(dbPath) + formatCognitionReport(report)) + CLI bun run analyze:cognition [--json] + packages/cli/test/cognition-analysis.test.ts calling analyzeRing1a(dbPath) read-only and querying v_cognition_inverse_moravec_panel, v_human_ai_bandwidth, v_embodied_vla_landscape, v_robotics_platforms, and v_ecological_ground_truth.",
+    "rationale": "Mirrors P7.06's View #66 + analyze:long-duree pattern: correlated scalar subqueries guarantee exact 1:1 cardinality (12 rows, zero fan-out) ready for Observatory Lens 10, while invoking analyzeRing1a(dbPath) directly guarantees zero numerical drift against P2.15.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/cli/src/db-builder.ts",
+      "packages/cli/src/cognition-analysis.ts",
+      "packages/cli/src/index.ts",
+      "package.json",
+      "packages/cli/test/cognition-analysis.test.ts",
+      "packages/cli/test/pipeline.test.ts"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P8.05",
+    "phase": 8,
+    "recorded_at": "2026-12-29T18:22:00Z",
+    "question_id": "P8.05-Q3",
+    "topic": "Zero-Auth Adapter #61 (cognition-moravec-theory.ts) Over 32 Live-Verified OpenAlex CC0 Foundational Works (203,089 Cumulative Citations)",
+    "question": "Should P8.05 anchor its theoretical lineage (Moravec, Brooks, Harnad, Fodor, Marr, Newell & Simon, Shannon, Landauer, Laughlin, Sterling & Laughlin, Balasubramanian, Levy & Calvert, Wolpert, Todorov, Friston, Chollet, Marcus, Goyal & Bengio, Hassabis, Yamins & DiCarlo, Richards, Geirhos, Silver) via a registered zero-auth pipeline adapter with strict identity locks and 0-diff offline replay, or via manual JSONL edits?",
+    "options": [
+      "(Recommended) Register zero-auth Adapter #61 (packages/pipeline/src/adapters/cognition-moravec-theory.ts, id 'cognition-moravec-theory', providerId 'cognition-moravec-theory-sources', ring '3C', paperId 'paper_8', requiredEnvVars [], HISTORICAL_DATE_FLOOR='1900-01-01') in packages/pipeline/src/index.ts, packages/pipeline/src/rate-limiter.ts, and data/registries/providers.yaml (65 -> 66, preserving YAML comments). Fetch and SHA-256-cache 32 live-verified non-colliding src-p805-* metadata_only OpenAlex CC0 works (31 DOI-locked + 1 DOI-less title-locked Moravec 1998 W2166815360, 1948-2022, 203,089 cumulative citations, mean 6,346.5, dup_urls = 4 exact; avoiding duplicates cisek-2019/lennie-2003/attwell-laughlin-2001/lake-2017 and traps 10.2307/j.ctv1pnc1k7 and 10.2307/1575314), emit 1 PrismaScreeningLog (paper_id 'paper_8', 163 -> 164), and verify 0-diff offline replay in packages/pipeline/test/cognition-moravec-theory.test.ts.",
+      "Append src-p805-* manually to sources.jsonl without a registered pipeline adapter, forfeiting V02-offline-adapter-replay and preserveCanonicalSourceEnrichments() coverage.",
+      "Scrape publisher pages (MIT Press, Nature, ScienceDirect, PNAS) directly, producing avoidable WAF-403 null-SHA rows."
+    ],
+    "recommended_option": "(Recommended) Register zero-auth Adapter #61 (packages/pipeline/src/adapters/cognition-moravec-theory.ts, id 'cognition-moravec-theory', providerId 'cognition-moravec-theory-sources', ring '3C', paperId 'paper_8', requiredEnvVars [], HISTORICAL_DATE_FLOOR='1900-01-01') in packages/pipeline/src/index.ts, packages/pipeline/src/rate-limiter.ts, and data/registries/providers.yaml (65 -> 66, preserving YAML comments). Fetch and SHA-256-cache 32 live-verified non-colliding src-p805-* metadata_only OpenAlex CC0 works (31 DOI-locked + 1 DOI-less title-locked Moravec 1998 W2166815360, 1948-2022, 203,089 cumulative citations, mean 6,346.5, dup_urls = 4 exact; avoiding duplicates cisek-2019/lennie-2003/attwell-laughlin-2001/lake-2017 and traps 10.2307/j.ctv1pnc1k7 and 10.2307/1575314), emit 1 PrismaScreeningLog (paper_id 'paper_8', 163 -> 164), and verify 0-diff offline replay in packages/pipeline/test/cognition-moravec-theory.test.ts.",
+    "chosen_option": "(Recommended) Register zero-auth Adapter #61 (packages/pipeline/src/adapters/cognition-moravec-theory.ts, id 'cognition-moravec-theory', providerId 'cognition-moravec-theory-sources', ring '3C', paperId 'paper_8', requiredEnvVars [], HISTORICAL_DATE_FLOOR='1900-01-01') in packages/pipeline/src/index.ts, packages/pipeline/src/rate-limiter.ts, and data/registries/providers.yaml (65 -> 66, preserving YAML comments). Fetch and SHA-256-cache 32 live-verified non-colliding src-p805-* metadata_only OpenAlex CC0 works (31 DOI-locked + 1 DOI-less title-locked Moravec 1998 W2166815360, 1948-2022, 203,089 cumulative citations, mean 6,346.5, dup_urls = 4 exact; avoiding duplicates cisek-2019/lennie-2003/attwell-laughlin-2001/lake-2017 and traps 10.2307/j.ctv1pnc1k7 and 10.2307/1575314), emit 1 PrismaScreeningLog (paper_id 'paper_8', 163 -> 164), and verify 0-diff offline replay in packages/pipeline/test/cognition-moravec-theory.test.ts.",
+    "rationale": "Follows the exact zero-auth OpenAlex CC0 pattern proven in Adapters #57-#60, preserving authentic 1948-2022 publication dates via 1900-01-01, avoiding paywall WAF-403 null-SHAs, catching wrong-DOI traps mechanically, and keeping dup_urls = 4 exact.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/pipeline/src/adapters/cognition-moravec-theory.ts",
+      "packages/pipeline/src/index.ts",
+      "packages/pipeline/src/rate-limiter.ts",
+      "packages/pipeline/test/cognition-moravec-theory.test.ts",
+      "data/registries/providers.yaml",
+      "data/observations/sources.jsonl",
+      "data/audits/prisma-logs.jsonl"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P8.05",
+    "phase": 8,
+    "recorded_at": "2026-12-29T18:22:00Z",
+    "question_id": "P8.05-Q4",
+    "topic": "Six-Pillar Steelmanned Counter-Evidence & Bidirectional 2027-2035 Falsification Matrix",
+    "question": "What counter-evidence and disconfirming thresholds must bound the Evolutionary-Recency Inverse-Moravec Law so P8.05 avoids evolutionary determinism or hand-waving around sparse MoE energy efficiency and sim-to-real RL gains?",
+    "options": [
+      "(Recommended) Embed six steelmanned counter-evidence pillars and a bidirectional 2027-2035 falsification matrix in both analyze:cognition (H1-H5) and content/cognition/evolutionary-recency-inverse-moravec-law.md, handing cleanly to P8.06: (1) n=12 small-sample & ordinal-label tautology risk; (2) ancient feedforward sensory erosion (210 Myr auditory & 60 Myr ventral vision already mixed_transitional); (3) Scale / Reward-is-Enough / Sim-to-Real RL counter-thesis (Silver 2021, Sutton 2019, GR00T N1 9.4x sim, Helix 02 1,000 Hz S0); (4) sparse MoE bits/J energy inversion (DeepSeek-R1 13.68 & GPT-OSS-120B 36.95 GPU-TGP-only vs 1.96 speech, contrasted w/ dense Llama-3.1-405B 1.00 & 232.67 MW training); (5) symbolic exceptions (TTFT 21.4x human win, RULER 128k 44.5%, 60 wpm QWERTY bottleneck); and (6) cognitive-prosthetic verification-rate paradox (9+/9- split).",
+      "Claim evolutionary onset monotonically determines AI capability across all tasks with zero exceptions or counter-evidence.",
+      "Treat Silver (2021) and sim-to-real RL as already falsifying Moravec's Paradox 2.0 despite 0/27 continuous production intervention disclosures and 2-5 hr humanoid battery walls."
+    ],
+    "recommended_option": "(Recommended) Embed six steelmanned counter-evidence pillars and a bidirectional 2027-2035 falsification matrix in both analyze:cognition (H1-H5) and content/cognition/evolutionary-recency-inverse-moravec-law.md, handing cleanly to P8.06: (1) n=12 small-sample & ordinal-label tautology risk; (2) ancient feedforward sensory erosion (210 Myr auditory & 60 Myr ventral vision already mixed_transitional); (3) Scale / Reward-is-Enough / Sim-to-Real RL counter-thesis (Silver 2021, Sutton 2019, GR00T N1 9.4x sim, Helix 02 1,000 Hz S0); (4) sparse MoE bits/J energy inversion (DeepSeek-R1 13.68 & GPT-OSS-120B 36.95 GPU-TGP-only vs 1.96 speech, contrasted w/ dense Llama-3.1-405B 1.00 & 232.67 MW training); (5) symbolic exceptions (TTFT 21.4x human win, RULER 128k 44.5%, 60 wpm QWERTY bottleneck); and (6) cognitive-prosthetic verification-rate paradox (9+/9- split).",
+    "chosen_option": "(Recommended) Embed six steelmanned counter-evidence pillars and a bidirectional 2027-2035 falsification matrix in both analyze:cognition (H1-H5) and content/cognition/evolutionary-recency-inverse-moravec-law.md, handing cleanly to P8.06: (1) n=12 small-sample & ordinal-label tautology risk; (2) ancient feedforward sensory erosion (210 Myr auditory & 60 Myr ventral vision already mixed_transitional); (3) Scale / Reward-is-Enough / Sim-to-Real RL counter-thesis (Silver 2021, Sutton 2019, GR00T N1 9.4x sim, Helix 02 1,000 Hz S0); (4) sparse MoE bits/J energy inversion (DeepSeek-R1 13.68 & GPT-OSS-120B 36.95 GPU-TGP-only vs 1.96 speech, contrasted w/ dense Llama-3.1-405B 1.00 & 232.67 MW training); (5) symbolic exceptions (TTFT 21.4x human win, RULER 128k 44.5%, 60 wpm QWERTY bottleneck); and (6) cognitive-prosthetic verification-rate paradox (9+/9- split).",
+    "rationale": "Satisfies AGENTS.md §4's Neurobiological Precision & bidirectional-falsification mandate while addressing the strongest quantitative counter-arguments directly, including our own P8.02 sparse-MoE bits/J evidence and P5.02 dual-system Hz convergence.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/cli/src/cognition-analysis.ts",
+      "content/cognition/evolutionary-recency-inverse-moravec-law.md",
+      "data/synthesis/findings.jsonl"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P8.05",
+    "phase": 8,
+    "recorded_at": "2026-12-29T18:22:00Z",
+    "question_id": "P8.05-Q5",
+    "topic": "Cross-Phase Zero-Diff Isolation, Validator Pass 4bi (6 Guards + 8 Negative Tests), 10-Section Monograph & Paper X Finding #93",
+    "question": "Certified Phases 2-7 and P8.01-P8.04 maintain 0 unfilled_gap, 60/60 zero-auth zero-diff adapters (ring1b-cards.ts:425 scans synthesis_findings.source_ids globally), and dup_urls = 4. How should P8.05 guarantee 100% Wave 2 source linkage (32/32 src-p805-*), lock validator invariants, and avoid cross-phase replay drift?",
+    "options": [
+      "(Recommended) Append Paper X Finding #93 (find-evolutionary-recency-inverse-moravec-three-factor-law-2026, step_id 'P8.05', finding_kind 'empirical_law', rings ['3C','1A','2B','4'], paper_ids ['paper_8','paper_1','paper_6','paper_5','paper_10'], evidence_tier 'E4_EMPIRICAL_FORENSIC', confidence_level 'high') citing strictly all 32/32 src-p805-* IDs exclusively (0 cross-phase bleed, 0 unlinked Wave 2 digests). Add Validator Pass 4bi (6 guards + 8 negative unit tests in packages/cli/test/pipeline.test.ts), author 10-section SQLite-anchored monograph content/cognition/evolutionary-recency-inverse-moravec-law.md with explicit P8.06 forecast handoff, update ATTRIBUTION.md and AGENTS.md, and mark P8.05 [x] in ROADMAP.md.",
+      "Mix src-p801..p804-* or Ring 1A/2B source IDs inside Finding #93, breaking ring1b-cards / cross-phase replay isolation.",
+      "Skip Validator Pass 4bi because P8.05 is a [THEORY] step."
+    ],
+    "recommended_option": "(Recommended) Append Paper X Finding #93 (find-evolutionary-recency-inverse-moravec-three-factor-law-2026, step_id 'P8.05', finding_kind 'empirical_law', rings ['3C','1A','2B','4'], paper_ids ['paper_8','paper_1','paper_6','paper_5','paper_10'], evidence_tier 'E4_EMPIRICAL_FORENSIC', confidence_level 'high') citing strictly all 32/32 src-p805-* IDs exclusively (0 cross-phase bleed, 0 unlinked Wave 2 digests). Add Validator Pass 4bi (6 guards + 8 negative unit tests in packages/cli/test/pipeline.test.ts), author 10-section SQLite-anchored monograph content/cognition/evolutionary-recency-inverse-moravec-law.md with explicit P8.06 forecast handoff, update ATTRIBUTION.md and AGENTS.md, and mark P8.05 [x] in ROADMAP.md.",
+    "chosen_option": "(Recommended) Append Paper X Finding #93 (find-evolutionary-recency-inverse-moravec-three-factor-law-2026, step_id 'P8.05', finding_kind 'empirical_law', rings ['3C','1A','2B','4'], paper_ids ['paper_8','paper_1','paper_6','paper_5','paper_10'], evidence_tier 'E4_EMPIRICAL_FORENSIC', confidence_level 'high') citing strictly all 32/32 src-p805-* IDs exclusively (0 cross-phase bleed, 0 unlinked Wave 2 digests). Add Validator Pass 4bi (6 guards + 8 negative unit tests in packages/cli/test/pipeline.test.ts), author 10-section SQLite-anchored monograph content/cognition/evolutionary-recency-inverse-moravec-law.md with explicit P8.06 forecast handoff, update ATTRIBUTION.md and AGENTS.md, and mark P8.05 [x] in ROADMAP.md.",
+    "rationale": "Mirrors P7.06 Pass 4bc and P8.04 Pass 4bh: isolates Finding #93 cleanly to src-p805-* (0 cross-phase bleed, 0 unlinked Wave 2 digests), mechanically locks provenance/hygiene/anchors, and leaves certified mechanisms.yaml untouched until Phase 8 Convergence W3.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/cli/src/validator.ts",
+      "packages/cli/test/pipeline.test.ts",
+      "data/synthesis/findings.jsonl",
+      "content/cognition/evolutionary-recency-inverse-moravec-law.md",
+      "ATTRIBUTION.md",
+      "AGENTS.md",
+      "ROADMAP.md"
+    ],
+    "user_override_applied": false
   }
 ]
