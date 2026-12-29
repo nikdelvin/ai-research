@@ -3771,6 +3771,39 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
       LEFT JOIN sources s ON s.source_id = fr.source_id
       ORDER BY fr.relation_type ASC, fr.start_year ASC, fr.edge_id ASC
     `
+  },
+  {
+    name: 'v_figure_stance_shifts',
+    sql: `
+      CREATE VIEW v_figure_stance_shifts AS
+      SELECT
+        fss.shift_id,
+        fss.figure_id,
+        kf.full_name,
+        kf.cohorts,
+        kf.primary_org_id,
+        o.name AS primary_org_name,
+        fss.topic,
+        fss.earlier_date,
+        fss.earlier_stated_position,
+        fss.later_date,
+        fss.later_stated_or_revealed_position,
+        ROUND((julianday(fss.later_date) - julianday(fss.earlier_date)) / 365.25, 2) AS shift_span_years,
+        fss.catalyst_event,
+        fss.revealed_action_alignment,
+        fss.source_ids,
+        json_array_length(fss.source_ids) AS source_count,
+        (
+          SELECT COUNT(*)
+          FROM json_each(fss.source_ids) je
+          JOIN sources s ON s.source_id = je.value
+          WHERE s.content_sha256 IS NOT NULL
+        ) AS verified_sha_source_count
+      FROM figure_stance_shifts fss
+      LEFT JOIN key_figures kf ON kf.id = fss.figure_id
+      LEFT JOIN orgs o ON o.id = kf.primary_org_id
+      ORDER BY fss.topic ASC, fss.later_date DESC, fss.shift_id ASC
+    `
   }
 ]
 

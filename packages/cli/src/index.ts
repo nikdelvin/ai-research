@@ -70,6 +70,7 @@ import { analyzeRoboticsScaling, formatRoboticsScalingSummary } from './robotics
 import { analyzeRobotLaborEconometrics, formatRobotLaborSummary } from './robotics-labor-econometrics.ts'
 import { analyzeRoboticsTco, formatRoboticsTcoSummary } from './robotics-tco-scurves.ts'
 import { analyzeSpofDag } from './spof-dag-analysis.ts'
+import { analyzeStanceShifts, formatStanceShiftsReport } from './stance-shifts.ts'
 import { validateDataset } from './validator.ts'
 import { analyzeWeightsProliferation } from './weight-proliferation.ts'
 
@@ -112,6 +113,7 @@ Usage:
   bun run analyze:dual-front [--json]                           Run Ring 2B P5.08 dual-front cognitive+physical unemployment & OECD fiscal suite
   bun run score-forecasts [--json]                              Run Ring 4 P4.32 + Ring 2B P5.09 forecast scorer (9 domains, Brier/Murphy, roboticsSlice)
   bun run analyze:people-network [--json]                       Run Ring 3B P6.04 interpersonal lineage, Brandes centrality & schism-reconsolidation graph suite
+  bun run analyze:stance-shifts [--json]                        Run Ring 3B P6.05 longitudinal worldview evolution & stated-vs-revealed-preference audit suite
   bun run inventory:models [--json] [--write] [--html <path>]   Generate 5-state epistemic 1,199-model coverage inventory & gap audit
   bun run inventory:ring1b [--json] [--write] [--html <path>]   Generate 5-domain Ring 1B epistemic coverage inventory & HTML explorer
   bun run inventory:phase4 [--json] [--write] [--html <path>]   Generate 11-domain Phase 4 epistemic coverage inventory & HTML explorer
@@ -1539,6 +1541,39 @@ const main = async (): Promise<void> => {
           bw_raw: h.betweennessCentrality,
           bw_norm: h.normalizedBetweenness,
           cohorts: h.cohortsTouched
+        }))
+      )
+      console.table(
+        report.hypothesisTests.map((h) => ({
+          hypothesis: h.id,
+          verdict: h.verdict,
+          title: h.title
+        }))
+      )
+    } finally {
+      db.close()
+    }
+    return
+  }
+
+  if (command === 'analyze:stance-shifts') {
+    const jsonFlag = args.includes('--json')
+    const db = requireDb()
+    try {
+      const report = analyzeStanceShifts(db)
+      if (jsonFlag) {
+        console.log(JSON.stringify(report, null, 2))
+        return
+      }
+      console.log(formatStanceShiftsReport(report))
+      console.table(
+        Object.entries(report.topicByAlignmentMatrix).map(([topic, c]) => ({
+          topic,
+          consistent: c.consistent,
+          evolved_openly: c.evolved_openly,
+          reversed_or_diverged: c.reversed_or_diverged,
+          total: c.total,
+          rev_pct: c.reversedOrDivergedPct
         }))
       )
       console.table(

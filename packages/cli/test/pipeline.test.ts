@@ -138,8 +138,9 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(existsSync(dbResult.dbPath)).toBe(true)
       expect(existsSync(dbResult.croissantPath)).toBe(true)
       expect(dbResult.ftsIndexedRows).toBeGreaterThanOrEqual(200)
-      expect(dbResult.viewsWritten.length).toBe(59)
+      expect(dbResult.viewsWritten.length).toBe(60)
       expect(existsSync(join(tmpDist, 'views', 'v_figure_relationships.json'))).toBe(true)
+      expect(existsSync(join(tmpDist, 'views', 'v_figure_stance_shifts.json'))).toBe(true)
       expect(existsSync(join(tmpDist, 'views', 'v_robotics_forecast_scorecard.json'))).toBe(true)
       const robFcstRows = JSON.parse(
         readFileSync(join(tmpDist, 'views', 'v_robotics_forecast_scorecard.json'), 'utf-8')
@@ -8547,6 +8548,217 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       const viewCnt = (db.query('SELECT COUNT(*) AS cnt FROM v_figure_relationships').get() as { cnt: number }).cnt
       expect(viewCnt).toBe(tblCnt)
       expect(viewCnt).toBeGreaterThanOrEqual(70)
+    } finally {
+      db.close()
+    }
+  })
+
+  test('Pass 4au (P6.05): hard-fails on chronology, temporal, dual-source, dup (fig,topic), Goldwater/PII, src-p605 provenance & finding isolation defects', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p605-neg-'))
+    try {
+      copyRepoToTmp(tmp)
+      const shiftPath = join(tmp, 'data', 'people', 'stance-shifts.jsonl')
+      writeFileSync(
+        shiftPath,
+        `${[
+          JSON.stringify({
+            shift_id: 'shift-neg-chrono',
+            figure_id: 'sam-altman',
+            topic: 'safety_vs_speed',
+            earlier_date: '2025-05-01',
+            earlier_stated_position: 'Public position dated after later date for negative test.',
+            later_date: '2024-05-01',
+            later_stated_or_revealed_position: 'Inverted chronology negative test fixture.',
+            catalyst_event: 'Negative test catalyst.',
+            revealed_action_alignment: 'reversed_or_diverged',
+            source_ids: ['src-p601-wiki-sam-altman']
+          }),
+          JSON.stringify({
+            shift_id: 'shift-neg-dup-and-future',
+            figure_id: 'sam-altman',
+            topic: 'safety_vs_speed',
+            earlier_date: '2020-01-01',
+            earlier_stated_position: 'Contains narcissistic personality disorder and contact test@example.com.',
+            later_date: '2027-06-01',
+            later_stated_or_revealed_position: 'Future date negative test fixture with dup source id.',
+            catalyst_event: 'Future date negative fixture.',
+            revealed_action_alignment: 'consistent',
+            source_ids: ['src-p601-wiki-sam-altman', 'src-p601-wiki-sam-altman']
+          })
+        ].join('\n')}\n`,
+        'utf-8'
+      )
+
+      const srcPath = join(tmp, 'data', 'observations', 'sources.jsonl')
+      const existingSrcs = readFileSync(srcPath, 'utf-8')
+      const firstSrc = JSON.parse(existingSrcs.trim().split('\n')[0] ?? '{}') as { canonical_url?: string }
+      const badRow = {
+        source_id: 'src-p605-neg-test-fixture',
+        source_kind: 'lab_blog',
+        title: 'Synthetic Negative Source',
+        authors_or_org: 'Test Org',
+        published_at: '2025-01-01',
+        captured_at: '2026-12-29T00:00:00Z',
+        canonical_url: firstSrc.canonical_url ?? 'https://example.com/dup',
+        wayback_url: null,
+        license_spdx: 'All-Rights-Reserved-Metadata-Only',
+        storage_mode: 'metadata_only',
+        local_path: null,
+        citation_count: null,
+        citation_velocity_per_yr: null
+      }
+      const syntheticSha = createHash('sha256')
+        .update(
+          JSON.stringify({
+            canonical_url: badRow.canonical_url,
+            source_kind: badRow.source_kind,
+            title: badRow.title,
+            authors_or_org: badRow.authors_or_org,
+            published_at: badRow.published_at
+          })
+        )
+        .digest('hex')
+      appendFileSync(srcPath, `${JSON.stringify({ ...badRow, content_sha256: syntheticSha })}\n`, 'utf-8')
+
+      const findPath = join(tmp, 'data', 'synthesis', 'findings.jsonl')
+      appendFileSync(
+        findPath,
+        `${JSON.stringify({
+          finding_id: 'find-neg-p605-isolation',
+          recorded_at: '2026-12-29',
+          step_id: 'P6.05',
+          finding_kind: 'cross_ring_paradox',
+          title: 'Negative isolation fixture',
+          rings: ['3B'],
+          paper_ids: ['paper_7'],
+          evidence_tier: 'E2_DISCLOSED_QUALITATIVE',
+          confidence_level: 'preliminary',
+          headline_claim: 'Negative fixture testing Pass 4au source isolation lock.',
+          quantitative_effect_summary: 'Synthetic fixture only (zero real rows).',
+          baseline_or_prior_refuted: 'None (synthetic fixture).',
+          counter_evidence_and_limits: 'Synthetic fixture only for negative unit test.',
+          falsification_trigger: 'Refuted only if Pass 4au fails to reject bleed.',
+          linked_mechanism_ids: ['mech-founder-concentration-governance-drift'],
+          linked_blocker_ids: ['blk/verification-gap'],
+          linked_regime_ids: ['regime-b-jagged-tool-ai'],
+          source_ids: ['src-p601-wiki-sam-altman']
+        })}\n`,
+        'utf-8'
+      )
+
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4au chronology violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4au temporal sanity violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4au dual-source violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4au source_ids deduplication violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4au duplicate (figure_id, topic) violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4au Goldwater-Rule clinical-diagnosis violation'))).toBe(
+        true
+      )
+      expect(rep.errors.some((e) => e.message.includes('Pass 4au Goldwater-Rule PII guard violation'))).toBe(true)
+      expect(
+        rep.errors.some((e) => e.message.includes('Pass 4au src-p605 provenance violation: duplicate canonical_url'))
+      ).toBe(true)
+      expect(
+        rep.errors.some((e) => e.message.includes('Pass 4au src-p605 zero-synthetic-JSON-SHA guard violation'))
+      ).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4au Paper X P6.05 isolation violation'))).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  })
+
+  test('Pass 4au (P6.05): hard-fails on missing topic, alignment, and <32 distinct figures on >=40-row clone', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p605-cov-'))
+    try {
+      copyRepoToTmp(tmp)
+      const shiftPath = join(tmp, 'data', 'people', 'stance-shifts.jsonl')
+      const figs = [
+        'sam-altman',
+        'greg-brockman',
+        'elon-musk',
+        'dario-amodei',
+        'daniela-amodei',
+        'ilya-sutskever',
+        'geoffrey-hinton',
+        'yoshua-bengio'
+      ]
+      const topics = [
+        'open_vs_closed_weights',
+        'nonprofit_vs_forprofit',
+        'safety_vs_speed',
+        'china_export_controls',
+        'robotics_timelines',
+        'labor_displacement'
+      ]
+      const rows: string[] = []
+      let idx = 0
+      for (const f of figs) {
+        for (const t of topics) {
+          rows.push(
+            JSON.stringify({
+              shift_id: `shift-cov-${idx}`,
+              figure_id: f,
+              topic: t,
+              earlier_date: '2020-01-01',
+              earlier_stated_position: 'Synthetic earlier position for coverage-floor negative test.',
+              later_date: '2025-01-01',
+              later_stated_or_revealed_position: 'Synthetic later position for coverage-floor negative test.',
+              catalyst_event: 'Coverage floor test.',
+              revealed_action_alignment: idx % 2 === 0 ? 'consistent' : 'evolved_openly',
+              source_ids: ['src-p601-wiki-sam-altman', 'src-p601-wiki-yoshua-bengio']
+            })
+          )
+          idx += 1
+        }
+      }
+      writeFileSync(shiftPath, `${rows.join('\n')}\n`, 'utf-8')
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(
+        rep.errors.some((e) =>
+          e.message.includes('Pass 4au topic coverage violation: missing required topic "regulatory_posture"')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some((e) =>
+          e.message.includes(
+            'Pass 4au alignment coverage violation: missing required revealed_action_alignment "reversed_or_diverged"'
+          )
+        )
+      ).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4au distinct-figure floor violation'))).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  })
+
+  test('v_figure_stance_shifts exposes enriched P6.05 columns matching figure_stance_shifts row count', () => {
+    const db = new Database(join(REPO_ROOT, 'dist', 'ai-research.sqlite'), { readonly: true })
+    try {
+      const cols = (db.query('PRAGMA table_info(v_figure_stance_shifts)').all() as Array<{ name: string }>).map(
+        (c) => c.name
+      )
+      for (const reqCol of [
+        'shift_id',
+        'figure_id',
+        'full_name',
+        'cohorts',
+        'primary_org_id',
+        'primary_org_name',
+        'topic',
+        'shift_span_years',
+        'revealed_action_alignment',
+        'source_count',
+        'verified_sha_source_count'
+      ]) {
+        expect(cols.includes(reqCol), `v_figure_stance_shifts missing column ${reqCol}`).toBe(true)
+      }
+      const tblCnt = (db.query('SELECT COUNT(*) AS cnt FROM figure_stance_shifts').get() as { cnt: number }).cnt
+      const viewCnt = (db.query('SELECT COUNT(*) AS cnt FROM v_figure_stance_shifts').get() as { cnt: number }).cnt
+      expect(viewCnt).toBe(tblCnt)
+      expect(viewCnt).toBeGreaterThanOrEqual(55)
     } finally {
       db.close()
     }

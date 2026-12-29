@@ -7022,6 +7022,310 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     }
   }
 
+  // Pass 4au: Phase 6 / Ring 3B (P6.05) longitudinal stance-shift chronology, dual-source, uniqueness, Goldwater/PII, coverage, dossier, src-p605-* provenance, and P6.05 finding isolation
+  const p605RequiredTopics = [
+    'open_vs_closed_weights',
+    'nonprofit_vs_forprofit',
+    'safety_vs_speed',
+    'china_export_controls',
+    'robotics_timelines',
+    'labor_displacement',
+    'regulatory_posture'
+  ] as const
+  const p605RequiredAlignments = ['consistent', 'evolved_openly', 'reversed_or_diverged'] as const
+  const p605RequiredCohorts = [
+    'foundational_scientist',
+    'frontier_ai_leader',
+    'robotics_leader',
+    'hardware_spof_steward',
+    'hyperscaler_allocator',
+    'capital_vc_broker',
+    'policy_safety_architect'
+  ] as const
+  const p605DossierRelPath = 'content/people/worldview-evolution-and-revealed-preferences.md'
+
+  if (parsed.figure_stance_shifts.length > 0) {
+    const seenFigTopic = new Map<string, string>()
+    const seenTopics = new Set<string>()
+    const seenAlignments = new Set<string>()
+    const seenFigures = new Set<string>()
+    const seenCohorts = new Set<string>()
+    const figureCohortsMap = new Map<string, string[]>()
+    for (const kf of parsed.key_figures) {
+      if (typeof kf.id === 'string' && Array.isArray(kf.cohorts)) {
+        figureCohortsMap.set(
+          kf.id,
+          kf.cohorts.filter((c): c is string => typeof c === 'string')
+        )
+      }
+    }
+
+    for (let i = 0; i < parsed.figure_stance_shifts.length; i += 1) {
+      const row = parsed.figure_stance_shifts[i]
+      if (!row) continue
+      const shiftId = String(row.shift_id ?? i)
+      const figId = String(row.figure_id ?? '')
+      const topic = String(row.topic ?? '')
+      const earlierDate = String(row.earlier_date ?? '')
+      const laterDate = String(row.later_date ?? '')
+      const alignment = String(row.revealed_action_alignment ?? '')
+      const earlierText = String(row.earlier_stated_position ?? '')
+      const laterText = String(row.later_stated_or_revealed_position ?? '')
+      const catalyst = String(row.catalyst_event ?? '')
+      const srcIds = Array.isArray(row.source_ids)
+        ? row.source_ids.filter((v): v is string => typeof v === 'string' && v.trim().length > 0)
+        : []
+      const loc = `${loaded.figure_stance_shifts.filePath}#${shiftId}`
+
+      seenTopics.add(topic)
+      seenAlignments.add(alignment)
+      seenFigures.add(figId)
+      for (const c of figureCohortsMap.get(figId) ?? []) seenCohorts.add(c)
+
+      // 1. Chronology & temporal sanity
+      if (earlierDate >= laterDate) {
+        errors.push({
+          pass: 'policy',
+          table: 'figure_stance_shifts',
+          location: loc,
+          message: `Pass 4au chronology violation: earlier_date (${earlierDate}) must be strictly earlier than later_date (${laterDate})`
+        })
+      }
+      if (laterDate > '2026-12-31') {
+        errors.push({
+          pass: 'policy',
+          table: 'figure_stance_shifts',
+          location: loc,
+          message: `Pass 4au temporal sanity violation: later_date (${laterDate}) exceeds 2026-12-31`
+        })
+      }
+
+      // 2. Dual-source, array dedupe, and unique (figure_id, topic)
+      if (srcIds.length < 2) {
+        errors.push({
+          pass: 'policy',
+          table: 'figure_stance_shifts',
+          location: loc,
+          message: `Pass 4au dual-source violation: requires >= 2 source_ids anchoring both endpoints (got ${srcIds.length})`
+        })
+      }
+      const uniqueSrcIds = new Set<string>()
+      for (const sid of srcIds) {
+        if (uniqueSrcIds.has(sid)) {
+          errors.push({
+            pass: 'policy',
+            table: 'figure_stance_shifts',
+            location: loc,
+            message: `Pass 4au source_ids deduplication violation: duplicate source_id "${sid}"`
+          })
+        }
+        uniqueSrcIds.add(sid)
+      }
+      const figTopicKey = `${figId}|${topic}`
+      const prevShift = seenFigTopic.get(figTopicKey)
+      if (prevShift !== undefined) {
+        errors.push({
+          pass: 'policy',
+          table: 'figure_stance_shifts',
+          location: loc,
+          message: `Pass 4au duplicate (figure_id, topic) violation: (${figTopicKey}) already audited by "${prevShift}"`
+        })
+      } else {
+        seenFigTopic.set(figTopicKey, shiftId)
+      }
+
+      // 3. Goldwater-Rule clinical-diagnosis & PII guard
+      const proseChunks = [earlierText, laterText, catalyst]
+      for (const chunk of proseChunks) {
+        const clinHit = chunk.match(goldwaterClinicalRe)
+        if (clinHit) {
+          errors.push({
+            pass: 'policy',
+            table: 'figure_stance_shifts',
+            location: loc,
+            message: `Pass 4au Goldwater-Rule clinical-diagnosis violation: forbidden term "${clinHit[0]}" in prose`
+          })
+        }
+        const piiHit = chunk.match(piiEmailRe) ?? chunk.match(piiSsnRe) ?? chunk.match(piiPhoneRe)
+        if (piiHit) {
+          errors.push({
+            pass: 'policy',
+            table: 'figure_stance_shifts',
+            location: loc,
+            message: `Pass 4au Goldwater-Rule PII guard violation: forbidden private contact/ID pattern "${piiHit[0]}"`
+          })
+        }
+      }
+    }
+
+    // 4. Full ledger coverage & dossier lock (gated on >= 40 rows so minimal test fixtures stay green)
+    if (parsed.figure_stance_shifts.length >= 40) {
+      for (const reqTopic of p605RequiredTopics) {
+        if (!seenTopics.has(reqTopic)) {
+          errors.push({
+            pass: 'policy',
+            table: 'figure_stance_shifts',
+            location: loaded.figure_stance_shifts.filePath,
+            message: `Pass 4au topic coverage violation: missing required topic "${reqTopic}"`
+          })
+        }
+      }
+      for (const reqAlign of p605RequiredAlignments) {
+        if (!seenAlignments.has(reqAlign)) {
+          errors.push({
+            pass: 'policy',
+            table: 'figure_stance_shifts',
+            location: loaded.figure_stance_shifts.filePath,
+            message: `Pass 4au alignment coverage violation: missing required revealed_action_alignment "${reqAlign}"`
+          })
+        }
+      }
+      if (seenFigures.size < 32) {
+        errors.push({
+          pass: 'policy',
+          table: 'figure_stance_shifts',
+          location: loaded.figure_stance_shifts.filePath,
+          message: `Pass 4au distinct-figure floor violation: audited ${seenFigures.size} canonical figures (< 32 required)`
+        })
+      }
+      for (const reqCohort of p605RequiredCohorts) {
+        if (!seenCohorts.has(reqCohort)) {
+          errors.push({
+            pass: 'policy',
+            table: 'figure_stance_shifts',
+            location: loaded.figure_stance_shifts.filePath,
+            message: `Pass 4au cohort coverage violation: missing required cohort "${reqCohort}"`
+          })
+        }
+      }
+      const p605DossierAbs = join(rootDir, p605DossierRelPath)
+      if (!existsSync(p605DossierAbs)) {
+        errors.push({
+          pass: 'policy',
+          table: 'figure_stance_shifts',
+          location: p605DossierRelPath,
+          message: `Pass 4au dossier disk lock violation: missing "${p605DossierRelPath}"`
+        })
+      } else {
+        const p605DossierText = readFileSync(p605DossierAbs, 'utf-8')
+        if (/file:\/\/\/(?:Users|home)\//i.test(p605DossierText)) {
+          errors.push({
+            pass: 'policy',
+            table: 'figure_stance_shifts',
+            location: p605DossierRelPath,
+            message: 'Pass 4au dossier local-URI violation: contains forbidden file:///(Users|home)/ URI'
+          })
+        }
+      }
+    }
+  }
+
+  // 5. src-p605-* provenance lock (zero canonical_url collision, non-bare-root, metadata_only, zero synthetic SHA)
+  const p605Sources = parsed.sources.filter(
+    (src) => typeof src.source_id === 'string' && src.source_id.startsWith('src-p605-')
+  )
+  if (p605Sources.length > 0) {
+    const p605UrlCounts = new Map<string, number>()
+    for (const src of parsed.sources) {
+      if (typeof src.canonical_url === 'string' && src.canonical_url.length > 0) {
+        p605UrlCounts.set(src.canonical_url, (p605UrlCounts.get(src.canonical_url) ?? 0) + 1)
+      }
+    }
+    for (let i = 0; i < p605Sources.length; i += 1) {
+      const row = p605Sources[i]
+      if (!row) continue
+      const sid = String(row.source_id ?? i)
+      const loc = `${loaded.sources.filePath}#${sid}`
+      const url = typeof row.canonical_url === 'string' ? row.canonical_url : ''
+      if ((p605UrlCounts.get(url) ?? 0) > 1) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4au src-p605 provenance violation: duplicate canonical_url "${url}" collides with another source row`
+        })
+      }
+      let isBareRoot = false
+      try {
+        const parsedUrl = new URL(url)
+        isBareRoot =
+          parsedUrl.pathname === '/' || parsedUrl.pathname === '/press/' || parsedUrl.pathname === '/investors/'
+      } catch {
+        isBareRoot = true
+      }
+      if (isBareRoot) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4au src-p605 provenance violation: bare-root canonical_url "${url}"`
+        })
+      }
+      if (row.storage_mode !== 'metadata_only') {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4au src-p605 provenance violation: storage_mode must be "metadata_only" (got "${String(row.storage_mode)}")`
+        })
+      }
+      if (typeof row.content_sha256 === 'string') {
+        const syntheticHash = createHash('sha256')
+          .update(
+            JSON.stringify({
+              canonical_url: row.canonical_url,
+              source_kind: row.source_kind,
+              title: row.title,
+              authors_or_org: row.authors_or_org,
+              published_at: row.published_at
+            })
+          )
+          .digest('hex')
+        if (row.content_sha256 === syntheticHash) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message:
+              'Pass 4au src-p605 zero-synthetic-JSON-SHA guard violation: content_sha256 matches synthetic JSON.stringify metadata hash'
+          })
+        }
+      }
+    }
+  }
+
+  // 6. Paper X P6.05 finding completeness & src-p605-* isolation lock
+  const p605Findings = parsed.synthesis_findings.filter((row) => row.step_id === 'P6.05')
+  for (let i = 0; i < p605Findings.length; i += 1) {
+    const row = p605Findings[i]
+    if (!row) continue
+    const fid = String(row.finding_id ?? i)
+    const srcIds = Array.isArray(row.source_ids)
+      ? row.source_ids.filter((v): v is string => typeof v === 'string' && v.trim().length > 0)
+      : []
+    const counterEv = typeof row.counter_evidence_and_limits === 'string' ? row.counter_evidence_and_limits.trim() : ''
+    const falsify = typeof row.falsification_trigger === 'string' ? row.falsification_trigger.trim() : ''
+    if (srcIds.length < 1 || counterEv.length === 0 || falsify.length === 0) {
+      errors.push({
+        pass: 'policy',
+        table: 'synthesis_findings',
+        location: `${loaded.synthesis_findings.filePath}#${fid}`,
+        message:
+          'Pass 4au Paper X P6.05 finding completeness violation: requires >= 1 source_ids, non-empty counter_evidence_and_limits, and non-empty falsification_trigger'
+      })
+    }
+    for (const sid of srcIds) {
+      if (!sid.startsWith('src-p605-')) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: `${loaded.synthesis_findings.filePath}#${fid}`,
+          message: `Pass 4au Paper X P6.05 isolation violation: source_id "${sid}" must start with "src-p605-"`
+        })
+      }
+    }
+  }
+
   const totalRows = Object.values(counts).reduce((acc, n) => acc + n, 0)
 
   return {
