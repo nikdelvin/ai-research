@@ -334,4 +334,20 @@ describe('stance-shifts revealed-preference analyzer', () => {
       invertedDb.close()
     }
   })
+
+  test('zero academic control shifts with 1 commercial reversal flips H1 to refuted (R4 D1)', () => {
+    const db = buildSyntheticStanceDb()
+    try {
+      db.exec(`
+        DELETE FROM raw_shifts;
+        INSERT INTO raw_shifts VALUES ('only-comm', 'sam-altman', 'lab-b', '["frontier_ai_leader"]', 'safety_vs_speed', '2020-01-01', '2025-01-01', 5.0, 'reversed_or_diverged', 2, 2);
+      `)
+      const report = analyzeStanceShifts(db)
+      expect(report.institutionalRoleSplit[0].counts.total).toBe(0)
+      expect(report.institutionalRoleSplit[1].counts.total).toBe(1)
+      expect(report.hypothesisTests.find((h) => h.id === 'H1')?.verdict).toBe('refuted')
+    } finally {
+      db.close()
+    }
+  })
 })

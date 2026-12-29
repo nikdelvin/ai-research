@@ -557,7 +557,7 @@
 | `shift-brett-adcock-robotics` | brett-adcock / robotics_timelines | 2025-03-15 -> 2025-11-19 | complete | reversed_or_diverged | 3/3 SHA-verified | clean |
 | `shift-cc-wei-export` | cc-wei / china_export_controls | 2024-04-08 -> 2026-10-15 | complete | consistent | `unreported` (2/3 SHA + 1 WAF-403) | clean |
 | `shift-chey-tae-won-safety-speed` | chey-tae-won / safety_vs_speed | 2025-10-01 -> 2026-02-13 | complete | consistent | 2/2 SHA-verified | clean |
-| `shift-christophe-fouquet-export` | christophe-fouquet / china_export_controls | 2024-04-24 -> 2026-03-04 | complete | consistent | 2/2 SHA-verified | clean |
+| `shift-christophe-fouquet-export` | christophe-fouquet / china_export_controls | 2024-04-24 -> 2026-02-25 | complete | consistent | 2/2 SHA-verified | clean |
 | `shift-daniel-gross-open-weights` | daniel-gross / open_vs_closed_weights | 2024-06-19 -> 2025-07-01 | complete | reversed_or_diverged | 3/3 SHA-verified | clean |
 | `shift-daniela-amodei-nonprofit` | daniela-amodei / nonprofit_vs_forprofit | 2023-09-19 -> 2026-11-19 | complete | consistent | 3/3 SHA-verified | clean |
 | `shift-dario-amodei-export` | dario-amodei / china_export_controls | 2024-10-11 -> 2025-01-29 | complete | consistent | 2/2 SHA-verified | clean |

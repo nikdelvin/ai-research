@@ -65,7 +65,7 @@ Appointed President, CEO, and Chair of ASML Board of Management at the April 202
 
 ### `shift-christophe-fouquet-export` — `china_export_controls` (`consistent`)
 
-- **Dates**: `2024-04-24` → `2026-03-04`
+- **Dates**: `2024-04-24` → `2026-02-25`
 - **Earlier Stated Position**: Assumed ASML CEO role committing to legal compliance with Dutch/EU export licensing while emphasizing globalized semiconductor interdependence.
 - **Later Stated / Revealed Position**: Maintained consistent compliance and caution against politicized DUV servicing bans across ASML FY2024-FY2025 20-F reporting cycles.
 - **Catalyst Event**: 2024-2026 Dutch DUV license renewals and U.S. FDPR pressure.

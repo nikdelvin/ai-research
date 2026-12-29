@@ -7239,6 +7239,14 @@ export const validateDataset = (rootDir: string): ValidationReport => {
   const p605DossierRelPath = 'content/people/worldview-evolution-and-revealed-preferences.md'
 
   if (parsed.figure_stance_shifts.length > 0) {
+    const p605SourcePublishedById = new Map<string, string>()
+    for (const src of parsed.sources) {
+      const sid = typeof src.source_id === 'string' ? src.source_id : ''
+      const publishedAt = typeof src.published_at === 'string' ? src.published_at : ''
+      if (sid.length > 0 && /^\d{4}-\d{2}-\d{2}$/.test(publishedAt)) {
+        p605SourcePublishedById.set(sid, publishedAt)
+      }
+    }
     const seenFigTopic = new Map<string, string>()
     const seenTopics = new Set<string>()
     const seenAlignments = new Set<string>()
@@ -7292,6 +7300,32 @@ export const validateDataset = (rootDir: string): ValidationReport => {
           location: loc,
           message: `Pass 4au temporal sanity violation: later_date (${laterDate}) exceeds 2026-12-31`
         })
+      }
+      if (srcIds.length > 0 && /^\d{4}-\d{2}-\d{2}$/.test(laterDate)) {
+        const resolvedDates: string[] = []
+        let allResolved = true
+        for (const sid of srcIds) {
+          const pub = p605SourcePublishedById.get(sid)
+          if (pub === undefined) {
+            allResolved = false
+            break
+          }
+          resolvedDates.push(pub)
+        }
+        if (allResolved && resolvedDates.length > 0) {
+          let maxSourcePublishedAt = resolvedDates[0] ?? ''
+          for (const d of resolvedDates) {
+            if (d > maxSourcePublishedAt) maxSourcePublishedAt = d
+          }
+          if (maxSourcePublishedAt < laterDate) {
+            errors.push({
+              pass: 'policy',
+              table: 'figure_stance_shifts',
+              location: loc,
+              message: `Pass 4au source-chronology violation: later_date (${laterDate}) exceeds latest cited source published_at (${maxSourcePublishedAt})`
+            })
+          }
+        }
       }
 
       // 2. Dual-source, array dedupe, and unique (figure_id, topic)

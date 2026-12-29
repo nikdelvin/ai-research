@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join, relative } from 'node:path'
 import {
@@ -254,6 +255,24 @@ const normalizeForJson = (value: unknown): unknown => {
 
 export const canonicalStringify = (value: unknown): string => JSON.stringify(normalizeForJson(value))
 
+const REPEATED_CHAR_SHA_RE = /^([0-9a-f])\1{63}$/i
+
+const isSyntheticOrPlaceholderSha = (sha: string, row: Record<string, unknown>): boolean => {
+  if (REPEATED_CHAR_SHA_RE.test(sha)) return true
+  const syntheticHash = createHash('sha256')
+    .update(
+      JSON.stringify({
+        canonical_url: row.canonical_url,
+        source_kind: row.source_kind,
+        title: row.title,
+        authors_or_org: row.authors_or_org,
+        published_at: row.published_at
+      })
+    )
+    .digest('hex')
+  return sha.toLowerCase() === syntheticHash
+}
+
 /**
  * Preserves downstream source-artifact enrichments (`local_path`, upgraded `storage_mode` + snapshot SHA,
  * non-fallback `license_spdx`, OpenAlex `citation_count`/`citation_velocity_per_yr`, and `wayback_url`) when a raw
@@ -336,6 +355,14 @@ export const preserveCanonicalSourceEnrichments = (
       } catch {
         // Ignore malformed URLs; downstream schema validation handles them
       }
+    }
+    if (
+      typeof next.content_sha256 === 'string' &&
+      (isSyntheticOrPlaceholderSha(next.content_sha256, item) ||
+        isSyntheticOrPlaceholderSha(next.content_sha256, next)) &&
+      (typeof prev.content_sha256 === 'string' || prev.content_sha256 === null)
+    ) {
+      next.content_sha256 = prev.content_sha256
     }
     return next
   })

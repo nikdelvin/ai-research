@@ -912,9 +912,12 @@ export const analyzeAgencyStructure = (db: Database): AgencyStructureReport => {
   const h1Verdict: AgencyStructureHypothesis['verdict'] =
     latestCompleteQuarter !== null &&
     latestCompleteQuarter.nvidiaH100EqSharePct >= 60 &&
-    (tsmcFin?.sbcAdjustedFcfUsdB ?? -1) > 0
+    (tsmcFin?.sbcAdjustedFcfUsdB ?? -1) > 0 &&
+    (tsmcSpof?.topCountryConcentrationPct ?? 0) >= 75
       ? 'supported'
-      : latestCompleteQuarter !== null && latestCompleteQuarter.nvidiaH100EqSharePct >= 50
+      : latestCompleteQuarter !== null &&
+          latestCompleteQuarter.nvidiaH100EqSharePct >= 50 &&
+          (tsmcSpof === undefined || tsmcSpof.topCountryConcentrationPct > 70)
         ? 'mixed_conditional'
         : 'refuted'
 
@@ -944,14 +947,17 @@ export const analyzeAgencyStructure = (db: Database): AgencyStructureReport => {
         ? 'mixed_conditional'
         : 'refuted'
 
+  const h4DataPresent =
+    (chinaStratum?.figureCount ?? 0) > 0 && globalCounts.relationships > 0 && (chinaStratum?.shiftTotal ?? 0) > 0
   const h4Verdict: AgencyStructureHypothesis['verdict'] =
+    h4DataPresent &&
     networkSummary.chinaInGiantCount === 0 &&
     networkSummary.chinaCrossWestEdgeCount === 0 &&
     (qwenOpen?.openWeightSharePct ?? 0) >= 50 &&
-    (chinaStratum?.shiftTotal ?? 0) > 0 &&
     (chinaStratum?.consistentSharePct ?? 0) >= 75
       ? 'supported'
-      : networkSummary.chinaInGiantCount <= 1 &&
+      : h4DataPresent &&
+          networkSummary.chinaInGiantCount <= 1 &&
           networkSummary.chinaCrossWestEdgeCount <= 1 &&
           (qwenOpen?.openWeightSharePct ?? 0) >= 50
         ? 'mixed_conditional'

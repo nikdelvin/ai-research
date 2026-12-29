@@ -555,7 +555,8 @@ export const analyzeStanceShifts = (db: Database): StanceShiftsReport => {
   const revDeals = governanceAndFinancing[0]
   const conDeals = governanceAndFinancing[1]
 
-  const h1Supported = commCounts.reversedOrDivergedPct > acadCounts.reversedOrDivergedPct
+  const h1Supported =
+    acadCounts.total > 0 && commCounts.total > 0 && commCounts.reversedOrDivergedPct > acadCounts.reversedOrDivergedPct
   const h2Verdict: StanceHypothesisCheck['verdict'] =
     acadCounts.total > 0 &&
     commCounts.total > 0 &&

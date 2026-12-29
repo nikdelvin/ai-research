@@ -400,4 +400,35 @@ describe('phase6-inventory — 7-domain Phase 6 epistemic coverage & zero-gap lo
       rmSync(tmpRoot, { recursive: true, force: true })
     }
   }, 30_000)
+
+  test('Phase 6 Red-Team R4 (D4): unallowlisted null-SHA source without cached 403/429 metadata flips Domain A and Domain D to unfilled_gap', () => {
+    const tmpNeg = mkdtempSync(join(tmpdir(), 'ai-research-p6-inv-r4d4-'))
+    const clonedDbPath = join(tmpNeg, 'ai-research.sqlite')
+    copyFileSync(sharedDbPath, clonedDbPath)
+    try {
+      const db = new Database(clonedDbPath)
+      try {
+        db.query('UPDATE sources SET content_sha256 = NULL, canonical_url = ? WHERE source_id = ?').run(
+          'https://example.org/unfetched-null-sha-probe',
+          'src-p602-asml-20f-fy2024'
+        )
+      } finally {
+        db.close()
+      }
+      const tampered = buildPhase6CoverageInventory(REPO_ROOT, clonedDbPath)
+      const domA = tampered.rows.find((r) => r.domain === 'sources' && r.entity_id === 'src-p602-asml-20f-fy2024')
+      const domD = tampered.rows.find(
+        (r) => r.domain === 'figure_stance_shifts' && r.entity_id === 'shift-christophe-fouquet-export'
+      )
+      expect(domA?.cells.sha256_integrity).toEqual({
+        state: 'unfilled_gap',
+        reason: null,
+        display: 'unverified_null_sha_no_403_evidence'
+      })
+      expect(domD?.cells.dual_source_sha_anchoring?.state).toBe('unfilled_gap')
+      expect(domD?.cells.dual_source_sha_anchoring?.display.startsWith('bad_sha_anchor')).toBe(true)
+    } finally {
+      rmSync(tmpNeg, { recursive: true, force: true })
+    }
+  }, 30_000)
 })

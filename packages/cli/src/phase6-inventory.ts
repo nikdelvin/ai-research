@@ -210,6 +210,20 @@ const UNDISCLOSED_BIRTH_YEAR_IDS: ReadonlySet<string> = new Set([
 
 const EMPTY_AFFILIATED_ORGS_ALLOWED_IDS: ReadonlySet<string> = new Set(['peter-wennink', 'ren-zhengfei'])
 
+const VERIFIED_PHASE6_WAF403_NULL_SHA_IDS: ReadonlySet<string> = new Set([
+  'src-adept-update-blog-2024',
+  'src-amkor-tsmc-arizona-packaging-2026',
+  'src-ftc-6b-ai-inquiry-launch-2024',
+  'src-ftc-6b-ai-partnerships-report-2025',
+  'src-ftc-doj-ec-cma-joint-2024',
+  'src-ftc-doj-reverse-acquihire-policy-2026',
+  'src-p601-acm-turing-2024-press',
+  'src-p601-turing-2018-bengio',
+  'src-p601-turing-2018-hinton',
+  'src-p601-turing-2018-lecun',
+  'src-p603-commerce-raimondo'
+])
+
 export const buildPhase6CoverageInventory = (
   rootDir: string,
   dbPath?: string,
@@ -297,8 +311,10 @@ export const buildPhase6CoverageInventory = (
           shaCell = cell('unfilled_gap', `dead_url_http_${cachedStatus}`)
         } else if (cachedStatus === 429) {
           shaCell = cell('unreported', 'null (HTTP 429 rate-limited)', 'rate_limited_429_no_bypass')
-        } else {
+        } else if (cachedStatus === 403 || VERIFIED_PHASE6_WAF403_NULL_SHA_IDS.has(s.source_id)) {
           shaCell = cell('unreported', 'null (WAF/403)', 'waf_blocked_403_no_bypass')
+        } else {
+          shaCell = cell('unfilled_gap', 'unverified_null_sha_no_403_evidence')
         }
       } else if (verifiedShas.has(s.content_sha256)) {
         shaCell = cell('populated', s.content_sha256.slice(0, 12))
@@ -546,7 +562,17 @@ export const buildPhase6CoverageInventory = (
               hasBadCompanion = true
               break
             }
-            nullWafCount += 1
+            if (
+              PHASE4_SKIP_LIVE_FETCH_IDS.has(sid) ||
+              cachedStatus === 403 ||
+              cachedStatus === 429 ||
+              VERIFIED_PHASE6_WAF403_NULL_SHA_IDS.has(sid)
+            ) {
+              nullWafCount += 1
+            } else {
+              hasBadCompanion = true
+              break
+            }
           } else if (isVerifiedDiskSha(src)) {
             verifiedCount += 1
           } else {

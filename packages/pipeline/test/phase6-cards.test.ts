@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'bun:test'
+import { createHash } from 'node:crypto'
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
@@ -247,6 +248,126 @@ describe('phase6-cards adapter helpers, boundaries & staging preservation', () =
       expect(preserved[2]?.storage_mode).toBe('structured_digest_only')
       expect(preserved[2]?.license_spdx).toBe('CC-BY-SA-4.0')
       expect(preserved[3]?.license_spdx).toBe('Apache-2.0')
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  })
+
+  test('preserveCanonicalSourceEnrichments blocks synthetic JSON and repeated-char SHAs on digests and honest nulls while allowing legitimate refresh SHAs (R4 D2)', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'p6-cards-sha-guard-'))
+    try {
+      mkdirSync(join(tmp, 'data/observations'), { recursive: true })
+      const realSha = '1234567890abcdef'.repeat(4)
+      const refreshedSha = '9e8d7c6b'.repeat(8)
+      const syntheticFor = (row: Record<string, unknown>): string =>
+        createHash('sha256')
+          .update(
+            JSON.stringify({
+              canonical_url: row.canonical_url,
+              source_kind: row.source_kind,
+              title: row.title,
+              authors_or_org: row.authors_or_org,
+              published_at: row.published_at
+            })
+          )
+          .digest('hex')
+
+      const realRow: PrimarySource = {
+        source_id: 'src-digest-real-sha',
+        source_kind: 'policy_doc',
+        title: 'Digest With Real Byte SHA',
+        authors_or_org: 'Fixture Agency',
+        published_at: '2026-05-01',
+        captured_at: '2026-12-29T00:00:00Z',
+        canonical_url: 'https://example.org/reports/real-sha-2026',
+        wayback_url: null,
+        license_spdx: 'Public-Domain',
+        storage_mode: 'structured_digest_only',
+        content_sha256: realSha,
+        local_path: 'content/sources/digests/real-sha.md',
+        citation_count: null,
+        citation_velocity_per_yr: null
+      }
+      const wafNullRow: PrimarySource = {
+        source_id: 'src-digest-waf-null',
+        source_kind: 'policy_doc',
+        title: 'Digest With Honest WAF-403 Null SHA',
+        authors_or_org: 'Fixture Agency',
+        published_at: '2026-05-02',
+        captured_at: '2026-12-29T00:00:00Z',
+        canonical_url: 'https://example.org/reports/waf-null-2026',
+        wayback_url: null,
+        license_spdx: 'Public-Domain',
+        storage_mode: 'structured_digest_only',
+        content_sha256: null,
+        local_path: 'content/sources/digests/waf-null.md',
+        citation_count: null,
+        citation_velocity_per_yr: null
+      }
+      const canonical: PrimarySource[] = [realRow, wafNullRow]
+      writeFileSync(
+        join(tmp, 'data/observations/sources.jsonl'),
+        `${canonical.map((r) => JSON.stringify(r)).join('\n')}\n`,
+        'utf-8'
+      )
+
+      const bareRootIncoming = {
+        ...realRow,
+        canonical_url: 'https://example.org/',
+        storage_mode: 'metadata_only',
+        local_path: null
+      }
+      const replayed = [
+        // 1a. Synthetic JSON SHA computed against raw bare-root incoming item vs real byte SHA
+        {
+          ...bareRootIncoming,
+          content_sha256: syntheticFor(bareRootIncoming)
+        },
+        // 1b. Synthetic JSON SHA computed against normalized dedicated-URL row vs real byte SHA
+        {
+          ...realRow,
+          storage_mode: 'metadata_only',
+          local_path: null,
+          content_sha256: syntheticFor(realRow)
+        },
+        // 2. Repeated-char placeholder SHA vs real byte SHA
+        {
+          ...realRow,
+          storage_mode: 'metadata_only',
+          local_path: null,
+          content_sha256: 'a'.repeat(64)
+        },
+        // 3a. Synthetic JSON SHA vs honest WAF-403 null SHA
+        {
+          ...wafNullRow,
+          storage_mode: 'metadata_only',
+          local_path: null,
+          content_sha256: syntheticFor(wafNullRow)
+        },
+        // 3b. Repeated-char placeholder SHA vs honest WAF-403 null SHA
+        {
+          ...wafNullRow,
+          storage_mode: 'metadata_only',
+          local_path: null,
+          content_sha256: '0'.repeat(64)
+        },
+        // 4. Legitimate non-synthetic --refresh byte-SHA update on structured_digest_only
+        {
+          ...realRow,
+          storage_mode: 'structured_digest_only',
+          local_path: 'content/sources/digests/real-sha.md',
+          content_sha256: refreshedSha
+        }
+      ]
+
+      const preserved = preserveCanonicalSourceEnrichments(tmp, replayed) as readonly Record<string, unknown>[]
+      expect(preserved[0]?.content_sha256).toBe(realSha)
+      expect(preserved[0]?.canonical_url).toBe('https://example.org/reports/real-sha-2026')
+      expect(preserved[1]?.content_sha256).toBe(realSha)
+      expect(preserved[2]?.content_sha256).toBe(realSha)
+      expect(preserved[3]?.content_sha256).toBeNull()
+      expect(preserved[4]?.content_sha256).toBeNull()
+      expect(preserved[5]?.content_sha256).toBe(refreshedSha)
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }

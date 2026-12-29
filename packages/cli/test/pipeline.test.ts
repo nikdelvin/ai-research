@@ -8741,6 +8741,18 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
             catalyst_event: 'Future date negative fixture.',
             revealed_action_alignment: 'consistent',
             source_ids: ['src-p601-wiki-sam-altman', 'src-p601-wiki-sam-altman']
+          }),
+          JSON.stringify({
+            shift_id: 'shift-neg-source-predates-later',
+            figure_id: 'christophe-fouquet',
+            topic: 'china_export_controls',
+            earlier_date: '2024-04-24',
+            earlier_stated_position: 'Public position dated on CEO appointment.',
+            later_date: '2026-03-04',
+            later_stated_or_revealed_position: 'Later date strictly exceeds both cited ASML 20-F filing dates.',
+            catalyst_event: 'Negative test verifying Pass 4au max(source.published_at) >= later_date guard.',
+            revealed_action_alignment: 'consistent',
+            source_ids: ['src-p602-asml-20f-fy2024', 'src-asml-20f-fy2025']
           })
         ].join('\n')}\n`,
         'utf-8'
@@ -8821,6 +8833,13 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
         rep.errors.some((e) => e.message.includes('Pass 4au src-p605 zero-synthetic-JSON-SHA guard violation'))
       ).toBe(true)
       expect(rep.errors.some((e) => e.message.includes('Pass 4au Paper X P6.05 isolation violation'))).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.location.includes('shift-neg-source-predates-later') &&
+            e.message.includes('Pass 4au source-chronology violation')
+        )
+      ).toBe(true)
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }

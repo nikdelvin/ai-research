@@ -337,4 +337,36 @@ describe('agency-structure capstone synthesis analyzer', () => {
       db.close()
     }
   })
+
+  test('empty Ring 3B with open Qwen flips H4 to refuted, and collapsed TSMC SPOF (20%) flips H1 to refuted (R4 D1)', () => {
+    const emptyRing3b = buildSyntheticAgencyDb()
+    try {
+      emptyRing3b.exec(`
+        DELETE FROM key_figures;
+        DELETE FROM figure_relationships;
+        DELETE FROM figure_stance_shifts;
+        INSERT INTO models VALUES ('qwen-open', 'alibaba-qwen', 'L2_open_weights_permissive');
+      `)
+      const report = analyzeAgencyStructure(emptyRing3b)
+      const byId = new Map(report.hypothesisTests.map((h) => [h.id, h]))
+      expect(byId.get('H4')?.verdict).toBe('refuted')
+    } finally {
+      emptyRing3b.close()
+    }
+
+    const collapsedSpof = buildSyntheticAgencyDb()
+    try {
+      collapsedSpof
+        .prepare('INSERT INTO supply_chokepoints VALUES (?, ?, ?, ?, ?)')
+        .run('tsmc-advanced-node', 'Taiwan', 20, 4, 3)
+      collapsedSpof
+        .prepare('INSERT INTO v_governance_forensics_sbc VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
+        .run('tsmc', 'Q3-FY2026', 'quarterly', '2026-09-30', 10.0, 35.0, 3.0, 2.0, 32.0, 0.67)
+      const report = analyzeAgencyStructure(collapsedSpof)
+      const byId = new Map(report.hypothesisTests.map((h) => [h.id, h]))
+      expect(byId.get('H1')?.verdict).toBe('refuted')
+    } finally {
+      collapsedSpof.close()
+    }
+  })
 })
