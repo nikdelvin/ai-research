@@ -6764,6 +6764,264 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     }
   }
 
+  // Pass 4at: Phase 6 / Ring 3B (P6.04) interpersonal network graph hygiene, symmetry, Goldwater/PII, coverage, dossier lock, src-p604-* provenance, and P6.04 finding isolation
+  const p604DossierRelPath = 'content/people/mentor-lineages-and-lab-schisms.md'
+  const p604SymmetricTypes = new Set<string>(['cofounder', 'policy_coalition'])
+  const p604AllRelationTypes = [
+    'mentor_protege',
+    'cofounder',
+    'lab_successor',
+    'board_governance_conflict',
+    'litigation_adversary',
+    'capital_investor',
+    'supply_chain_dependency',
+    'policy_coalition'
+  ] as const
+  const p604AllPolarities = ['alliance', 'neutral_institutional', 'tension_or_schism'] as const
+
+  if (parsed.figure_relationships.length > 0) {
+    const seenEdgeTriples = new Map<string, string>()
+    const seenRelationTypes = new Set<string>()
+    const seenPolarities = new Set<string>()
+    const connectedFigures = new Set<string>()
+
+    for (let i = 0; i < parsed.figure_relationships.length; i += 1) {
+      const row = parsed.figure_relationships[i]
+      if (!row) continue
+      const edgeId = String(row.edge_id ?? i)
+      const loc = `${loaded.figure_relationships.filePath}#${edgeId}`
+      const srcId = typeof row.source_figure_id === 'string' ? row.source_figure_id : ''
+      const tgtId = typeof row.target_figure_id === 'string' ? row.target_figure_id : ''
+      const relType = typeof row.relation_type === 'string' ? row.relation_type : ''
+      const polarity = typeof row.tension_or_alliance === 'string' ? row.tension_or_alliance : ''
+      const startYear = typeof row.start_year === 'number' ? row.start_year : null
+      const endYear = typeof row.end_year === 'number' ? row.end_year : null
+      const summary = typeof row.summary === 'string' ? row.summary : ''
+
+      if (srcId.length > 0) connectedFigures.add(srcId)
+      if (tgtId.length > 0) connectedFigures.add(tgtId)
+      if (relType.length > 0) seenRelationTypes.add(relType)
+      if (polarity.length > 0) seenPolarities.add(polarity)
+
+      // 1. Self-loop & chronology guard
+      if (srcId.length > 0 && srcId === tgtId) {
+        errors.push({
+          pass: 'policy',
+          table: 'figure_relationships',
+          location: loc,
+          message: `Pass 4at self-loop violation: source_figure_id and target_figure_id are both "${srcId}"`
+        })
+      }
+      if (startYear !== null && endYear !== null && startYear > endYear) {
+        errors.push({
+          pass: 'policy',
+          table: 'figure_relationships',
+          location: loc,
+          message: `Pass 4at chronology violation: start_year (${startYear}) exceeds end_year (${endYear})`
+        })
+      }
+
+      // 2. Duplicate-triple & symmetric canonical ordering guard
+      const tripleKey = `${srcId}|${tgtId}|${relType}`
+      const prevEdge = seenEdgeTriples.get(tripleKey)
+      if (prevEdge !== undefined) {
+        errors.push({
+          pass: 'policy',
+          table: 'figure_relationships',
+          location: loc,
+          message: `Pass 4at duplicate-triple violation: (${tripleKey}) already emitted by "${prevEdge}"`
+        })
+      } else {
+        seenEdgeTriples.set(tripleKey, edgeId)
+      }
+      if (p604SymmetricTypes.has(relType) && srcId.length > 0 && tgtId.length > 0 && srcId > tgtId) {
+        errors.push({
+          pass: 'policy',
+          table: 'figure_relationships',
+          location: loc,
+          message: `Pass 4at symmetric-ordering violation: relation_type="${relType}" requires source_figure_id < target_figure_id (got "${srcId}" > "${tgtId}")`
+        })
+      }
+
+      // 3. Goldwater-Rule clinical-diagnosis & PII guard in summary
+      const clinHit = summary.match(goldwaterClinicalRe)
+      if (clinHit) {
+        errors.push({
+          pass: 'policy',
+          table: 'figure_relationships',
+          location: loc,
+          message: `Pass 4at Goldwater-Rule clinical-diagnosis violation: forbidden term "${clinHit[0]}" in summary`
+        })
+      }
+      const piiHit = summary.match(piiEmailRe) ?? summary.match(piiSsnRe) ?? summary.match(piiPhoneRe)
+      if (piiHit) {
+        errors.push({
+          pass: 'policy',
+          table: 'figure_relationships',
+          location: loc,
+          message: `Pass 4at Goldwater-Rule PII guard violation: forbidden private contact/ID pattern "${piiHit[0]}"`
+        })
+      }
+    }
+
+    // 4. Full graph coverage & dossier lock (gated on >= 60 edges so minimal synthetic fixtures stay green)
+    if (parsed.figure_relationships.length >= 60) {
+      for (const reqType of p604AllRelationTypes) {
+        if (!seenRelationTypes.has(reqType)) {
+          errors.push({
+            pass: 'policy',
+            table: 'figure_relationships',
+            location: loaded.figure_relationships.filePath,
+            message: `Pass 4at relation_type coverage violation: missing required relation_type "${reqType}"`
+          })
+        }
+      }
+      for (const reqPol of p604AllPolarities) {
+        if (!seenPolarities.has(reqPol)) {
+          errors.push({
+            pass: 'policy',
+            table: 'figure_relationships',
+            location: loaded.figure_relationships.filePath,
+            message: `Pass 4at polarity coverage violation: missing required tension_or_alliance "${reqPol}"`
+          })
+        }
+      }
+      if (connectedFigures.size < 45) {
+        errors.push({
+          pass: 'policy',
+          table: 'figure_relationships',
+          location: loaded.figure_relationships.filePath,
+          message: `Pass 4at connected-figure floor violation: connected ${connectedFigures.size} canonical figures (< 45 required)`
+        })
+      }
+      const p604DossierAbs = join(rootDir, p604DossierRelPath)
+      if (!existsSync(p604DossierAbs)) {
+        errors.push({
+          pass: 'policy',
+          table: 'figure_relationships',
+          location: p604DossierRelPath,
+          message: `Pass 4at dossier disk lock violation: missing "${p604DossierRelPath}"`
+        })
+      } else {
+        const p604DossierText = readFileSync(p604DossierAbs, 'utf-8')
+        if (/file:\/\/\/(?:Users|home)\//i.test(p604DossierText)) {
+          errors.push({
+            pass: 'policy',
+            table: 'figure_relationships',
+            location: p604DossierRelPath,
+            message: 'Pass 4at dossier local-URI violation: contains forbidden file:///(Users|home)/ URI'
+          })
+        }
+      }
+    }
+  }
+
+  // 5. src-p604-* provenance lock (zero canonical_url collision, non-bare-root, metadata_only, zero synthetic SHA)
+  const p604Sources = parsed.sources.filter(
+    (src) => typeof src.source_id === 'string' && src.source_id.startsWith('src-p604-')
+  )
+  if (p604Sources.length > 0) {
+    const p604UrlCounts = new Map<string, number>()
+    for (const src of parsed.sources) {
+      if (typeof src.canonical_url === 'string' && src.canonical_url.length > 0) {
+        p604UrlCounts.set(src.canonical_url, (p604UrlCounts.get(src.canonical_url) ?? 0) + 1)
+      }
+    }
+    for (let i = 0; i < p604Sources.length; i += 1) {
+      const row = p604Sources[i]
+      if (!row) continue
+      const sid = String(row.source_id ?? i)
+      const loc = `${loaded.sources.filePath}#${sid}`
+      const url = typeof row.canonical_url === 'string' ? row.canonical_url : ''
+      if ((p604UrlCounts.get(url) ?? 0) > 1) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4at src-p604 provenance violation: duplicate canonical_url "${url}" collides with another source row`
+        })
+      }
+      let isBareRoot = false
+      try {
+        const parsedUrl = new URL(url)
+        isBareRoot =
+          parsedUrl.pathname === '/' || parsedUrl.pathname === '/press/' || parsedUrl.pathname === '/investors/'
+      } catch {
+        isBareRoot = true
+      }
+      if (isBareRoot) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4at src-p604 provenance violation: bare-root canonical_url "${url}"`
+        })
+      }
+      if (row.storage_mode !== 'metadata_only') {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4at src-p604 provenance violation: storage_mode must be "metadata_only" (got "${String(row.storage_mode)}")`
+        })
+      }
+      if (typeof row.content_sha256 === 'string') {
+        const syntheticHash = createHash('sha256')
+          .update(
+            JSON.stringify({
+              canonical_url: row.canonical_url,
+              source_kind: row.source_kind,
+              title: row.title,
+              authors_or_org: row.authors_or_org,
+              published_at: row.published_at
+            })
+          )
+          .digest('hex')
+        if (row.content_sha256 === syntheticHash) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message:
+              'Pass 4at src-p604 zero-synthetic-JSON-SHA guard violation: content_sha256 matches synthetic JSON.stringify metadata hash'
+          })
+        }
+      }
+    }
+  }
+
+  // 6. Paper X P6.04 finding completeness & src-p604-* isolation lock
+  const p604Findings = parsed.synthesis_findings.filter((row) => row.step_id === 'P6.04')
+  for (let i = 0; i < p604Findings.length; i += 1) {
+    const row = p604Findings[i]
+    if (!row) continue
+    const fid = String(row.finding_id ?? i)
+    const srcIds = Array.isArray(row.source_ids)
+      ? row.source_ids.filter((v): v is string => typeof v === 'string' && v.trim().length > 0)
+      : []
+    const counterEv = typeof row.counter_evidence_and_limits === 'string' ? row.counter_evidence_and_limits.trim() : ''
+    const falsify = typeof row.falsification_trigger === 'string' ? row.falsification_trigger.trim() : ''
+    if (srcIds.length < 1 || counterEv.length === 0 || falsify.length === 0) {
+      errors.push({
+        pass: 'policy',
+        table: 'synthesis_findings',
+        location: `${loaded.synthesis_findings.filePath}#${fid}`,
+        message:
+          'Pass 4at Paper X P6.04 finding completeness violation: requires >= 1 source_ids, non-empty counter_evidence_and_limits, and non-empty falsification_trigger'
+      })
+    }
+    for (const sid of srcIds) {
+      if (!sid.startsWith('src-p604-')) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: `${loaded.synthesis_findings.filePath}#${fid}`,
+          message: `Pass 4at Paper X P6.04 isolation violation: source_id "${sid}" must start with "src-p604-"`
+        })
+      }
+    }
+  }
+
   const totalRows = Object.values(counts).reduce((acc, n) => acc + n, 0)
 
   return {

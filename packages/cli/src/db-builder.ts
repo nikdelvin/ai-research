@@ -3728,6 +3728,49 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
       OR question_cluster_id = 'cluster-embodied-optimus-2028'
       ORDER BY forecast_domain ASC, resolution_date ASC, forecaster_type ASC, forecast_id ASC
     `
+  },
+  {
+    name: 'v_figure_relationships',
+    sql: `
+      CREATE VIEW v_figure_relationships AS
+      SELECT
+        fr.edge_id,
+        fr.source_figure_id,
+        sf.full_name AS source_full_name,
+        sf.cohorts AS source_cohorts,
+        sf.primary_org_id AS source_primary_org_id,
+        so.name AS source_primary_org_name,
+        fr.target_figure_id,
+        tf.full_name AS target_full_name,
+        tf.cohorts AS target_cohorts,
+        tf.primary_org_id AS target_primary_org_id,
+        to_org.name AS target_primary_org_name,
+        fr.relation_type,
+        fr.tension_or_alliance,
+        fr.start_year,
+        fr.end_year,
+        CASE
+          WHEN EXISTS (
+            SELECT 1
+            FROM json_each(COALESCE(sf.cohorts, '[]')) sc
+            JOIN json_each(COALESCE(tf.cohorts, '[]')) tc ON sc.value = tc.value
+          )
+          THEN 0
+          ELSE 1
+        END AS is_cross_cohort,
+        fr.summary,
+        fr.source_id,
+        s.source_kind,
+        s.canonical_url AS source_canonical_url,
+        s.content_sha256 AS source_content_sha256
+      FROM figure_relationships fr
+      LEFT JOIN key_figures sf ON sf.id = fr.source_figure_id
+      LEFT JOIN key_figures tf ON tf.id = fr.target_figure_id
+      LEFT JOIN orgs so ON so.id = sf.primary_org_id
+      LEFT JOIN orgs to_org ON to_org.id = tf.primary_org_id
+      LEFT JOIN sources s ON s.source_id = fr.source_id
+      ORDER BY fr.relation_type ASC, fr.start_year ASC, fr.edge_id ASC
+    `
   }
 ]
 

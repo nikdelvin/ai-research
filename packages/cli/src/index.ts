@@ -31,6 +31,7 @@ import { analyzeIdentityMilitary } from './identity-military.ts'
 import { analyzeMacroDebt } from './macro-debt-analysis.ts'
 import { buildModelCoverageInventory, writeModelInventoryArtifacts } from './model-inventory.ts'
 import { exportParquet } from './parquet-exporter.ts'
+import { analyzePeopleNetwork, formatPeopleNetworkReport } from './people-network.ts'
 import {
   AUTO_PHASES,
   acquireRunnerLock,
@@ -110,6 +111,7 @@ Usage:
   bun run analyze:robotics-tco [--json]                         Run Ring 2B P5.07 robot-FTE TCO breakeven & 8-sector S-curves suite
   bun run analyze:dual-front [--json]                           Run Ring 2B P5.08 dual-front cognitive+physical unemployment & OECD fiscal suite
   bun run score-forecasts [--json]                              Run Ring 4 P4.32 + Ring 2B P5.09 forecast scorer (9 domains, Brier/Murphy, roboticsSlice)
+  bun run analyze:people-network [--json]                       Run Ring 3B P6.04 interpersonal lineage, Brandes centrality & schism-reconsolidation graph suite
   bun run inventory:models [--json] [--write] [--html <path>]   Generate 5-state epistemic 1,199-model coverage inventory & gap audit
   bun run inventory:ring1b [--json] [--write] [--html <path>]   Generate 5-domain Ring 1B epistemic coverage inventory & HTML explorer
   bun run inventory:phase4 [--json] [--write] [--html <path>]   Generate 11-domain Phase 4 epistemic coverage inventory & HTML explorer
@@ -1513,6 +1515,42 @@ const main = async (): Promise<void> => {
         disp35_b: s.gross_phys_displaced_wb_2035_mid_usd_b
       }))
     )
+    return
+  }
+
+  if (command === 'analyze:people-network') {
+    const jsonFlag = args.includes('--json')
+    const db = requireDb()
+    try {
+      const report = analyzePeopleNetwork(db)
+      if (jsonFlag) {
+        console.log(JSON.stringify(report, null, 2))
+        return
+      }
+      console.log(formatPeopleNetworkReport(report))
+      console.table(
+        report.topHubs.map((h) => ({
+          id: h.id,
+          org: h.primaryOrgId,
+          in_deg: h.inDegree,
+          out_deg: h.outDegree,
+          tot_deg: h.totalDegree,
+          uniq_nb: h.uniqueNeighbors,
+          bw_raw: h.betweennessCentrality,
+          bw_norm: h.normalizedBetweenness,
+          cohorts: h.cohortsTouched
+        }))
+      )
+      console.table(
+        report.hypothesisTests.map((h) => ({
+          hypothesis: h.id,
+          verdict: h.verdict,
+          title: h.title
+        }))
+      )
+    } finally {
+      db.close()
+    }
     return
   }
 

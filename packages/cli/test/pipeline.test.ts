@@ -138,7 +138,8 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(existsSync(dbResult.dbPath)).toBe(true)
       expect(existsSync(dbResult.croissantPath)).toBe(true)
       expect(dbResult.ftsIndexedRows).toBeGreaterThanOrEqual(200)
-      expect(dbResult.viewsWritten.length).toBe(58)
+      expect(dbResult.viewsWritten.length).toBe(59)
+      expect(existsSync(join(tmpDist, 'views', 'v_figure_relationships.json'))).toBe(true)
       expect(existsSync(join(tmpDist, 'views', 'v_robotics_forecast_scorecard.json'))).toBe(true)
       const robFcstRows = JSON.parse(
         readFileSync(join(tmpDist, 'views', 'v_robotics_forecast_scorecard.json'), 'utf-8')
@@ -8257,6 +8258,295 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       }
       expect(zuck.cohorts.includes('hyperscaler_allocator')).toBe(true)
       expect(zuck.dossier_path).toBe('content/people/cohort-1-2-scientists-and-ai-founders.md')
+    } finally {
+      db.close()
+    }
+  })
+
+  test('Pass 4at (P6.04): hard-fails on self-loop, inverted years, duplicate triple, unsorted symmetric pair, Goldwater/PII leak, coverage floor, dup URL/synthetic SHA, and non-src-p604 finding bleed', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p604-neg-'))
+    try {
+      copyRepoToTmp(tmp)
+      const relPath = join(tmp, 'data', 'people', 'relationships.jsonl')
+      const baseRelLines = readFileSync(relPath, 'utf-8').trim().split('\n').filter(Boolean)
+      const firstLine = baseRelLines[0]
+      if (!firstLine) throw new Error('Expected non-empty relationships.jsonl in negative test')
+      const firstValid = JSON.parse(firstLine) as Record<string, unknown>
+      const validSrcId = String(firstValid.source_id)
+      const negEdges: Record<string, unknown>[] = [
+        {
+          ...firstValid,
+          edge_id: 'rel-neg-self-loop',
+          source_figure_id: 'sam-altman',
+          target_figure_id: 'sam-altman',
+          relation_type: 'lab_successor',
+          summary: 'Negative test self-loop edge.'
+        },
+        {
+          ...firstValid,
+          edge_id: 'rel-neg-bad-years',
+          source_figure_id: 'geoffrey-hinton',
+          target_figure_id: 'ilya-sutskever',
+          relation_type: 'lab_successor',
+          start_year: 2024,
+          end_year: 2015,
+          summary: 'Negative test inverted chronology edge.'
+        },
+        {
+          ...firstValid,
+          edge_id: 'rel-neg-dup-triple'
+        },
+        {
+          ...firstValid,
+          edge_id: 'rel-neg-unsorted-cofounder',
+          source_figure_id: 'sam-altman',
+          target_figure_id: 'elon-musk',
+          relation_type: 'cofounder',
+          tension_or_alliance: 'alliance',
+          start_year: 2015,
+          end_year: 2018,
+          summary: 'Negative test unsorted cofounder pair.',
+          source_id: validSrcId
+        },
+        {
+          ...firstValid,
+          edge_id: 'rel-neg-unsorted-coalition',
+          source_figure_id: 'yoshua-bengio',
+          target_figure_id: 'geoffrey-hinton',
+          relation_type: 'policy_coalition',
+          tension_or_alliance: 'alliance',
+          start_year: 2023,
+          end_year: null,
+          summary: 'Negative test unsorted policy coalition pair.',
+          source_id: validSrcId
+        },
+        {
+          ...firstValid,
+          edge_id: 'rel-neg-goldwater-clinical',
+          source_figure_id: 'dario-amodei',
+          target_figure_id: 'greg-brockman',
+          relation_type: 'lab_successor',
+          summary: 'Negative test armchair narcissistic personality disorder claim.',
+          source_id: validSrcId
+        },
+        {
+          ...firstValid,
+          edge_id: 'rel-neg-pii-email',
+          source_figure_id: 'daniela-amodei',
+          target_figure_id: 'greg-brockman',
+          relation_type: 'lab_successor',
+          summary: 'Negative test private contact private.person@example.org leak.',
+          source_id: validSrcId
+        }
+      ]
+      writeFileSync(relPath, `${[...baseRelLines, ...negEdges.map((r) => JSON.stringify(r))].join('\n')}\n`, 'utf-8')
+
+      const srcPath = join(tmp, 'data', 'observations', 'sources.jsonl')
+      const srcRows = readFileSync(srcPath, 'utf-8')
+        .trim()
+        .split('\n')
+        .map((l) => JSON.parse(l) as Record<string, unknown>)
+      const existingUrl = String(srcRows[0]?.canonical_url ?? 'https://example.org/existing')
+      const synthEntry: Record<string, unknown> = {
+        source_id: 'src-p604-neg-test-fixture',
+        source_kind: 'lab_blog',
+        title: 'Synthetic P6.04 Negative Test Fixture',
+        authors_or_org: 'Test Org',
+        published_at: '2026-01-01',
+        captured_at: '2026-12-29T00:00:00Z',
+        canonical_url: existingUrl,
+        wayback_url: null,
+        license_spdx: 'All-Rights-Reserved-Metadata-Only',
+        storage_mode: 'metadata_only',
+        content_sha256: '',
+        local_path: null,
+        citation_count: null,
+        citation_velocity_per_yr: null
+      }
+      synthEntry.content_sha256 = createHash('sha256')
+        .update(
+          JSON.stringify({
+            canonical_url: synthEntry.canonical_url,
+            source_kind: synthEntry.source_kind,
+            title: synthEntry.title,
+            authors_or_org: synthEntry.authors_or_org,
+            published_at: synthEntry.published_at
+          })
+        )
+        .digest('hex')
+      writeFileSync(srcPath, `${[...srcRows, synthEntry].map((r) => JSON.stringify(r)).join('\n')}\n`, 'utf-8')
+
+      const findingsPath = join(tmp, 'data', 'synthesis', 'findings.jsonl')
+      const findingRows = readFileSync(findingsPath, 'utf-8')
+        .trim()
+        .split('\n')
+        .map((l) => JSON.parse(l) as Record<string, unknown>)
+      const mutatedFindings = findingRows.map((row) => {
+        if (row.step_id === 'P6.04' && Array.isArray(row.source_ids)) {
+          return { ...row, source_ids: [...row.source_ids, 'src-p601-wiki-sam-altman'] }
+        }
+        return row
+      })
+      writeFileSync(findingsPath, `${mutatedFindings.map((r) => JSON.stringify(r)).join('\n')}\n`, 'utf-8')
+
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(
+        rep.errors.some(
+          (e) => e.location.includes('rel-neg-self-loop') && e.message.includes('Pass 4at self-loop violation')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) => e.location.includes('rel-neg-bad-years') && e.message.includes('Pass 4at chronology violation')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) => e.location.includes('rel-neg-dup-triple') && e.message.includes('Pass 4at duplicate-triple violation')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.location.includes('rel-neg-unsorted-cofounder') &&
+            e.message.includes('Pass 4at symmetric-ordering violation')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.location.includes('rel-neg-unsorted-coalition') &&
+            e.message.includes('Pass 4at symmetric-ordering violation')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.location.includes('rel-neg-goldwater-clinical') &&
+            e.message.includes('Pass 4at Goldwater-Rule clinical-diagnosis violation')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.location.includes('rel-neg-pii-email') &&
+            e.message.includes('Pass 4at Goldwater-Rule PII guard violation')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.location.includes('src-p604-neg-test-fixture') &&
+            e.message.includes('Pass 4at src-p604 provenance violation: duplicate canonical_url')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.location.includes('src-p604-neg-test-fixture') &&
+            e.message.includes('Pass 4at src-p604 zero-synthetic-JSON-SHA guard violation')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some((e) =>
+          e.message.includes('Pass 4at Paper X P6.04 isolation violation: source_id "src-p601-wiki-sam-altman"')
+        )
+      ).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  })
+
+  test('Pass 4at (P6.04): hard-fails on missing relation_type and <45 connected figures on >=60-edge clone', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p604-cov-'))
+    try {
+      copyRepoToTmp(tmp)
+      const relPath = join(tmp, 'data', 'people', 'relationships.jsonl')
+      const pairs: [string, string][] = [
+        ['sam-altman', 'greg-brockman'],
+        ['elon-musk', 'sam-altman'],
+        ['dario-amodei', 'daniela-amodei'],
+        ['ilya-sutskever', 'sam-altman'],
+        ['geoffrey-hinton', 'ilya-sutskever'],
+        ['yann-lecun', 'yoshua-bengio'],
+        ['demis-hassabis', 'shane-legg'],
+        ['demis-hassabis', 'mustafa-suleyman'],
+        ['satya-nadella', 'sam-altman'],
+        ['jensen-huang', 'satya-nadella']
+      ]
+      const relTypes = [
+        'mentor_protege',
+        'lab_successor',
+        'board_governance_conflict',
+        'litigation_adversary',
+        'capital_investor',
+        'supply_chain_dependency'
+      ]
+      const rows: string[] = []
+      let idx = 0
+      for (const [s, t] of pairs) {
+        for (const rt of relTypes) {
+          rows.push(
+            JSON.stringify({
+              edge_id: `rel-cov-${idx}`,
+              source_figure_id: s,
+              target_figure_id: t,
+              relation_type: rt,
+              start_year: 2020,
+              end_year: null,
+              tension_or_alliance: rt === 'board_governance_conflict' ? 'tension_or_schism' : 'alliance',
+              summary: 'Synthetic coverage-floor negative fixture edge.',
+              source_id: 'src-p601-wiki-sam-altman'
+            })
+          )
+          idx += 1
+        }
+      }
+      writeFileSync(relPath, `${rows.join('\n')}\n`, 'utf-8')
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(
+        rep.errors.some((e) =>
+          e.message.includes('Pass 4at relation_type coverage violation: missing required relation_type "cofounder"')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some((e) =>
+          e.message.includes(
+            'Pass 4at polarity coverage violation: missing required tension_or_alliance "neutral_institutional"'
+          )
+        )
+      ).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4at connected-figure floor violation'))).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  })
+
+  test('v_figure_relationships exposes enriched P6.04 columns matching figure_relationships row count', () => {
+    const db = new Database(join(REPO_ROOT, 'dist', 'ai-research.sqlite'), { readonly: true })
+    try {
+      const cols = (db.query('PRAGMA table_info(v_figure_relationships)').all() as Array<{ name: string }>).map(
+        (c) => c.name
+      )
+      for (const reqCol of [
+        'edge_id',
+        'source_full_name',
+        'target_full_name',
+        'source_primary_org_name',
+        'target_primary_org_name',
+        'is_cross_cohort',
+        'source_kind',
+        'source_canonical_url',
+        'source_content_sha256'
+      ]) {
+        expect(cols.includes(reqCol), `v_figure_relationships missing column ${reqCol}`).toBe(true)
+      }
+      const tblCnt = (db.query('SELECT COUNT(*) AS cnt FROM figure_relationships').get() as { cnt: number }).cnt
+      const viewCnt = (db.query('SELECT COUNT(*) AS cnt FROM v_figure_relationships').get() as { cnt: number }).cnt
+      expect(viewCnt).toBe(tblCnt)
+      expect(viewCnt).toBeGreaterThanOrEqual(70)
     } finally {
       db.close()
     }
