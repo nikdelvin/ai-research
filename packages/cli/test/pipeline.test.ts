@@ -8920,7 +8920,67 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
         .get() as { cnt: number; df: number; st: number }
       expect(row.cnt).toBe(59)
       expect(row.df).toBe(59)
-      expect(row.st).toBe(68)
+      expect(row.st).toBe(81)
+    } finally {
+      db.close()
+    }
+  })
+
+  test('Phase 6 W1 src-p6w1-* sources obey zero-URL-collision, non-bare-root, non-synthetic-SHA, and zero-orphan hygiene', () => {
+    const db = new Database(join(REPO_ROOT, 'dist', 'ai-research.sqlite'), { readonly: true })
+    try {
+      const dupUrls = db
+        .query(
+          'SELECT COUNT(*) AS cnt FROM (SELECT canonical_url FROM sources GROUP BY canonical_url HAVING COUNT(*) > 1)'
+        )
+        .get() as { cnt: number }
+      expect(dupUrls.cnt).toBe(4)
+
+      const p6w1Rows = db
+        .query(
+          "SELECT source_id, source_kind, title, authors_or_org, published_at, canonical_url, storage_mode, content_sha256 FROM sources WHERE source_id LIKE 'src-p6w1-%'"
+        )
+        .all() as Array<{
+        source_id: string
+        source_kind: string
+        title: string
+        authors_or_org: string
+        published_at: string
+        canonical_url: string
+        storage_mode: string
+        content_sha256: string | null
+      }>
+      expect(p6w1Rows.length).toBe(21)
+
+      const relSrcs = new Set(
+        (db.query('SELECT DISTINCT source_id FROM figure_relationships').all() as Array<{ source_id: string }>).map(
+          (r) => r.source_id
+        )
+      )
+      const shiftSrcs = new Set<string>()
+      for (const r of db.query('SELECT source_ids FROM figure_stance_shifts').all() as Array<{ source_ids: string }>) {
+        for (const sid of JSON.parse(r.source_ids) as string[]) shiftSrcs.add(sid)
+      }
+
+      for (const row of p6w1Rows) {
+        const pathname = new URL(row.canonical_url).pathname
+        expect(['/', '/press/', '/investors/'].includes(pathname), `bare-root ${row.source_id}`).toBe(false)
+        expect(row.storage_mode).toBe('metadata_only')
+        expect(typeof row.content_sha256).toBe('string')
+        const syntheticHash = createHash('sha256')
+          .update(
+            JSON.stringify({
+              canonical_url: row.canonical_url,
+              source_kind: row.source_kind,
+              title: row.title,
+              authors_or_org: row.authors_or_org,
+              published_at: row.published_at
+            })
+          )
+          .digest('hex')
+        expect(row.content_sha256).not.toBe(syntheticHash)
+        expect(relSrcs.has(row.source_id) || shiftSrcs.has(row.source_id), `unreferenced ${row.source_id}`).toBe(true)
+      }
     } finally {
       db.close()
     }

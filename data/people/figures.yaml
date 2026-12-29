@@ -25,7 +25,7 @@
   nationality_iso2s: [CA, FR]
   cohorts: [foundational_scientist, policy_safety_architect]
   primary_org_id: mila-montreal
-  affiliated_org_ids: [university-of-toronto]
+  affiliated_org_ids: [university-of-toronto, mit]
   education_and_mentors: ["McGill University (PhD Computer Science)", "MIT / AT&T Bell Labs (postdoc with Yann LeCun)"]
   formative_background_summary: "Canadian computer scientist who built Mila in Montreal into an open academic institute outside Silicon Valley industrial control while co-pioneering neural language models and attention mechanisms."
   personal_growth_trajectory: "Transitioned from unconditional open-academic publishing toward chairing the 2025 International AI Safety Report and proposing non-agentic Scientist AI architectures; reached over one million Google Scholar citations in November 2025."
@@ -178,7 +178,7 @@
   nationality_iso2s: [US, CA]
   cohorts: [foundational_scientist]
   primary_org_id: university-of-alberta
-  affiliated_org_ids: [stanford-university]
+  affiliated_org_ids: [stanford-university, google-deepmind]
   education_and_mentors: ["Stanford University (BA Psychology)", "UMass Amherst (PhD CS, Andrew Barto)"]
   formative_background_summary: "American-Canadian computer scientist who co-founded modern computational reinforcement learning alongside Andrew Barto (temporal-difference learning, policy gradients) and mentored AlphaGo architect David Silver."
   personal_growth_trajectory: "Authored The Bitter Lesson (2019), formulating the core empirical thesis behind general compute-scalable learning over handcrafted domain knowledge; received the 2024 ACM A.M. Turing Award (announced March 2025) with Andrew Barto."
@@ -247,7 +247,7 @@
   nationality_iso2s: [US]
   cohorts: [frontier_ai_leader, policy_safety_architect]
   primary_org_id: anthropic
-  affiliated_org_ids: [openai, baidu, stanford-university, princeton, caltech]
+  affiliated_org_ids: [openai, baidu, stanford-university, princeton, caltech, alphabet]
   education_and_mentors: ["Caltech (BS Physics)", "Princeton University (PhD Biophysics)", "Stanford University (postdoc)"]
   formative_background_summary: "Biophysicist turned machine-learning researcher (Baidu Silicon Valley, Google Brain) who led GPT-2 and GPT-3 research at OpenAI before co-founding Anthropic in 2021."
   personal_growth_trajectory: "Scaled Constitutional AI, mechanistic interpretability, and Responsible Scaling Policies (RSP/ASL) while building Anthropic into a major enterprise and coding platform backed by hyperscaler compute partnerships."
@@ -366,7 +366,7 @@
   nationality_iso2s: [ZA, CA, US]
   cohorts: [frontier_ai_leader, robotics_leader, capital_vc_broker]
   primary_org_id: tesla
-  affiliated_org_ids: [spacex, xai, openai]
+  affiliated_org_ids: [spacex, xai, openai, paypal]
   education_and_mentors: ["Queens University (attended)", "University of Pennsylvania (BA Physics & BS Economics)"]
   formative_background_summary: "South African-born industrialist who co-founded Zip2/PayPal, leads SpaceX and Tesla, co-founded OpenAI (2015, exited 2018), and founded xAI (2023) to build Colossus GPU clusters."
   personal_growth_trajectory: "Consolidated xAI into SpaceX via an all-stock acquisition on February 2, 2026 (subsequently rebranded SpaceX Super Intelligence ahead of SpaceX June 2026 Nasdaq IPO) while staking Tesla long-term narrative on autonomous driving and Optimus humanoids."
@@ -452,7 +452,7 @@
   nationality_iso2s: [US]
   cohorts: [foundational_scientist, robotics_leader]
   primary_org_id: rai-institute
-  affiliated_org_ids: [boston-dynamics, hyundai-motor-group, mit, cmu, northeastern-university]
+  affiliated_org_ids: [boston-dynamics, hyundai-motor-group, mit, cmu, northeastern-university, alphabet, softbank]
   education_and_mentors: ["Northeastern University (BSEE)", "MIT (PhD Brain & Cognitive Sciences; advisors Berthold K.P. Horn & Whitman Richards)", "CMU Leg Laboratory (1980)"]
   formative_background_summary: "American roboticist who founded the Leg Laboratory at CMU (1980) and later moved it to MIT, establishing dynamic balance and self-balancing hopping locomotion before founding Boston Dynamics in 1992."
   personal_growth_trajectory: "Led Boston Dynamics through three parent transitions (Google X 2013–2017, SoftBank Group 2017–2020, Hyundai Motor Group 2020–present), building BigDog, Spot, Stretch, and Atlas; serves as Chairman of Boston Dynamics and Founder & Executive Director of the Robotics and AI Institute (RAI Institute, Hyundai Motor Group)."
@@ -761,7 +761,7 @@
   nationality_iso2s: [US]
   cohorts: [capital_vc_broker]
   primary_org_id: blue-owl
-  affiliated_org_ids: [upenn, nyu]
+  affiliated_org_ids: [upenn, nyu, blackstone]
   education_and_mentors: ["University of Pennsylvania (BA Economics)", "NYU Stern School of Business (MBA)", "GSO Capital Partners (co-founder)"]
   formative_background_summary: "Leveraged-finance and alternative-credit specialist who held senior roles at DLJ and CSFB before co-founding GSO Capital Partners (Blackstone credit arm, departing 2015), co-founding Owl Rock Capital Partners, and launching publicly listed Blue Owl Capital (May 2021)."
   personal_growth_trajectory: "Built Blue Owl into a premier permanent-capital direct-lending and net-lease infrastructure financier of AI data centers, including the May 2025 $15B Crusoe Abilene JV and the October 2025 ~$27.3B Meta Hyperion (Beignet) Richland Parish Louisiana SPV."
@@ -795,7 +795,7 @@
   nationality_iso2s: [US]
   cohorts: [capital_vc_broker]
   primary_org_id: greylock
-  affiliated_org_ids: [microsoft, linkedin, inflection-ai, manas-ai, openai, stanford-university, university-of-oxford]
+  affiliated_org_ids: [microsoft, linkedin, inflection-ai, manas-ai, openai, stanford-university, university-of-oxford, paypal]
   education_and_mentors: ["Stanford University (BS Symbolic Systems)", "University of Oxford Wolfson College (MSt Philosophy, Marshall Scholar)"]
   formative_background_summary: "Born August 5, 1967 in Palo Alto, Hoffman studied Symbolic Systems at Stanford and philosophy at Oxford before serving on PayPal founding executive team and co-founding LinkedIn (2002; sold to Microsoft for $26.2B in 2016)."
   personal_growth_trajectory: "Joined Greylock Partners as a partner, served as an early OpenAI board member/donor and Microsoft board director, co-founded Inflection AI (2022, whose leadership exited to Microsoft in March 2024) and biotech startup Manas AI (2025), and joined the Arc Institute board."
@@ -880,7 +880,7 @@
   nationality_iso2s: [IL, US]
   cohorts: [capital_vc_broker, frontier_ai_leader]
   primary_org_id: meta-ai
-  affiliated_org_ids: [safe-superintelligence, y-combinator]
+  affiliated_org_ids: [safe-superintelligence, y-combinator, apple]
   education_and_mentors: ["Y Combinator (founder Cue, later YC Partner)", "Apple (AI & Search leadership)"]
   formative_background_summary: "Born in 1991 in Jerusalem, Gross co-founded search startup Cue (acquired by Apple, 2013), led AI/ML product initiatives at Apple, served as a Y Combinator partner, and became a prolific AI angel/seed investor (CoreWeave, Perplexity, Character.AI, Figma, GitHub, AI Grant)."
   personal_growth_trajectory: "Co-founded Safe Superintelligence Inc. (SSI) as CEO alongside Ilya Sutskever and Daniel Levy in June 2024 and co-led NFDG with Nat Friedman; exited SSI in June 2025 to join Meta Platforms leading Meta Compute following Meta unsuccessful bid to acquire SSI outright."
@@ -898,7 +898,7 @@
   nationality_iso2s: [GB]
   cohorts: [policy_safety_architect, capital_vc_broker]
   primary_org_id: uk-aisi
-  affiliated_org_ids: [university-of-cambridge]
+  affiliated_org_ids: [university-of-cambridge, tsinghua-university]
   education_and_mentors: ["University of Cambridge (BA/MEng Information Engineering, Machine Learning specialization)", "Tsinghua University (visiting study)"]
   formative_background_summary: "British entrepreneur and investor who co-founded live-music platform Songkick (2007), co-authored the annual State of AI Report (2018-present), and co-founded deep-tech VC Plural Platform (2021) before entering public AI safety governance."
   personal_growth_trajectory: "Appointed Chair of the UK AI Foundation Model Taskforce (later AI Safety Institute, 2023) ahead of the Bletchley Park Summit, and led its February 2025 recasting as the UK AI Security Institute (AISI) sharpened around bio, cyber, and criminal-misuse national-security evaluations."

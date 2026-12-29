@@ -2814,7 +2814,7 @@
   name: "Texas Instruments Incorporated"
   org_type: chipmaker
   country_iso2: US
-  sec_cik: null
+  sec_cik: "0000097476"
   founded_year: 1930
   official_urls:
     - "https://en.wikipedia.org/wiki/Morris_Chang"
@@ -2859,7 +2859,7 @@
   name: "Archer Aviation Inc."
   org_type: industrial_supplier
   country_iso2: US
-  sec_cik: null
+  sec_cik: "0001824502"
   founded_year: 2018
   official_urls:
     - "https://en.wikipedia.org/wiki/Brett_Adcock"
@@ -3030,7 +3030,7 @@
   name: "PayPal Holdings, Inc."
   org_type: capital_investor
   country_iso2: US
-  sec_cik: null
+  sec_cik: "0001633917"
   founded_year: 1998
   official_urls:
     - "https://en.wikipedia.org/wiki/Peter_Thiel"
