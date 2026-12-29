@@ -7939,6 +7939,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       'packages/pipeline/src/adapters/phase5-cards.ts',
       'packages/pipeline/src/adapters/phase6-cards.ts',
       'packages/pipeline/src/adapters/phase7-cards.ts',
+      'packages/pipeline/src/adapters/phase8-cards.ts',
       'packages/cli/src/phase5-inventory.ts',
       'content/audits/phase5-coverage-inventory.md',
       'content/audits/structural-blockers-and-regimes.md',
@@ -10791,6 +10792,25 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       }
       writeFileSync(srcPath, `${readFileSync(srcPath, 'utf-8').trimEnd()}\n${JSON.stringify(unrefSrc)}\n`, 'utf-8')
 
+      // 6b: Add a non-permissive full_markdown_snapshot src-p801-* row to verify Pass 4be rejects it
+      const badSnapSrc = {
+        source_id: 'src-p801-bad-snap-test',
+        source_kind: 'paper',
+        title: 'Non-Permissive Snapshot P8.01 Test Paper',
+        authors_or_org: 'Test Author',
+        published_at: '2024-01-01',
+        captured_at: '2026-12-29T00:00:00Z',
+        canonical_url: 'https://api.openalex.org/works/W9999999998',
+        wayback_url: null,
+        license_spdx: 'All-Rights-Reserved',
+        storage_mode: 'full_markdown_snapshot',
+        content_sha256: null,
+        local_path: 'content/sources/open-cards/fake-p801.md',
+        citation_count: null,
+        citation_velocity_per_yr: null
+      }
+      writeFileSync(srcPath, `${readFileSync(srcPath, 'utf-8').trimEnd()}\n${JSON.stringify(badSnapSrc)}\n`, 'utf-8')
+
       // 7: Add a P8.01 finding citing a non-src-p801-* source (and verify missing dossier check triggers)
       const findPath = join(tmp, 'data', 'synthesis', 'findings.jsonl')
       const badFinding = {
@@ -10825,6 +10845,26 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(
         rep.errors.some((e) =>
           e.message.includes('Pass 4be zero-unreferenced src-p801-* linkage violation: "src-p801-orphan-test"')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some((e) =>
+          e.message.includes(
+            'Pass 4be P8.01 storage_mode violation: "src-p801-orphan-test" has disallowed storage_mode="metadata_only"'
+          )
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some((e) => e.message.includes('Pass 4be P8.01 local_path violation: "src-p801-orphan-test"'))
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.pass === 'schema' &&
+            e.table === 'sources' &&
+            e.message.includes(
+              'storage_mode "full_markdown_snapshot" requires a permissive SPDX license; got "All-Rights-Reserved"'
+            )
         )
       ).toBe(true)
       expect(rep.errors.some((e) => e.message.includes('Pass 4be P8.01 source-isolation violation'))).toBe(true)
@@ -11331,6 +11371,25 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       }
       writeFileSync(srcPath, `${readFileSync(srcPath, 'utf-8').trimEnd()}\n${JSON.stringify(synthSrc)}\n`, 'utf-8')
 
+      // Add a non-permissive full_markdown_snapshot src-p806-* row to verify Pass 4bj rejects it
+      const badSnapSrc = {
+        source_id: 'src-p806-bad-snap-test',
+        source_kind: 'paper',
+        title: 'Non-Permissive Snapshot P8.06 Test Paper',
+        authors_or_org: 'Test Author',
+        published_at: '2024-01-01',
+        captured_at: '2026-12-29T00:00:00Z',
+        canonical_url: 'https://api.openalex.org/works/W9999999997',
+        wayback_url: null,
+        license_spdx: 'All-Rights-Reserved',
+        storage_mode: 'full_markdown_snapshot',
+        content_sha256: '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef',
+        local_path: 'content/sources/open-cards/fake-p806.md',
+        citation_count: null,
+        citation_velocity_per_yr: null
+      }
+      writeFileSync(srcPath, `${readFileSync(srcPath, 'utf-8').trimEnd()}\n${JSON.stringify(badSnapSrc)}\n`, 'utf-8')
+
       // Inject non-src-p806-* bleed into P8.06 finding
       const findPath = join(tmp, 'data', 'synthesis', 'findings.jsonl')
       const findRows = readFileSync(findPath, 'utf-8')
@@ -11377,6 +11436,26 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(
         rep.errors.some((e) =>
           e.message.includes('Pass 4bj zero-unreferenced src-p806-* linkage violation: "src-p806-synth-test"')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some((e) =>
+          e.message.includes(
+            'Pass 4bj P8.06 storage_mode violation: "src-p806-synth-test" has disallowed storage_mode="metadata_only"'
+          )
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some((e) => e.message.includes('Pass 4bj P8.06 local_path violation: "src-p806-synth-test"'))
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.pass === 'schema' &&
+            e.table === 'sources' &&
+            e.message.includes(
+              'storage_mode "full_markdown_snapshot" requires a permissive SPDX license; got "All-Rights-Reserved"'
+            )
         )
       ).toBe(true)
       expect(rep.errors.some((e) => e.message.includes('Pass 4bj P8.06 source-isolation violation'))).toBe(true)
@@ -11504,6 +11583,9 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
         .digest('hex')
       expect(sha).not.toBe(syntheticHash)
       expect(citedIds.has(sid)).toBe(true)
+      expect(['structured_digest_only', 'full_markdown_snapshot'].includes(String(r.storage_mode))).toBe(true)
+      expect(typeof r.local_path === 'string' && r.local_path.length > 0).toBe(true)
+      expect(existsSync(join(REPO_ROOT, String(r.local_path)))).toBe(true)
     }
   })
 })

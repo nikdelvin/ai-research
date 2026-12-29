@@ -406,7 +406,7 @@ export const COGNITION_BANDWIDTH_GITHUB_SPECS: readonly CognitionBandwidthGithub
     source_id: 'src-p802-deepseek-open-infra-2025',
     url: 'https://raw.githubusercontent.com/deepseek-ai/open-infra-index/main/202502OpenSourceWeek/day_6_one_more_thing_deepseekV3R1_inference_system_overview.md',
     source_kind: 'lab_blog',
-    license_spdx: 'MIT',
+    license_spdx: 'CC0-1.0',
     title: 'Day 6: One More Thing, DeepSeek-V3/R1 Inference System Overview (24h Production Statistics)',
     authors_or_org: 'DeepSeek-AI (Open Infra Index)',
     published_at: '2025-03-01',
