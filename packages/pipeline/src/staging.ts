@@ -4,6 +4,7 @@ import {
   DATASET_MANIFEST,
   type DatasetEntrySpec,
   type DatasetTableName,
+  isPermissiveSnapshotLicense,
   type PrismaScreeningLog,
   PrismaScreeningLogSchema
 } from '@ai-research/schema'
@@ -255,8 +256,9 @@ export const canonicalStringify = (value: unknown): string => JSON.stringify(nor
 
 /**
  * Preserves downstream source-artifact enrichments (`local_path`, upgraded `storage_mode` + snapshot SHA,
- * OpenAlex `citation_count`/`citation_velocity_per_yr`, and `wayback_url`) when a raw dataset adapter
- * re-emits a `metadata_only` `PrimarySource` row already enriched by `ring1b-cards`, `model-cards`, or `arxiv`.
+ * non-fallback `license_spdx`, OpenAlex `citation_count`/`citation_velocity_per_yr`, and `wayback_url`) when a raw
+ * dataset adapter re-emits a `metadata_only` `PrimarySource` row already enriched by `ring1b-cards`, `model-cards`,
+ * `phase6-cards`, or `arxiv`.
  */
 export const preserveCanonicalSourceEnrichments = (
   rootDir: string,
@@ -303,6 +305,17 @@ export const preserveCanonicalSourceEnrichments = (
     }
     if (next.content_sha256 === null && typeof prev.content_sha256 === 'string') {
       next.content_sha256 = prev.content_sha256
+    }
+    if (typeof prev.license_spdx === 'string' && typeof next.license_spdx === 'string') {
+      const incomingIsFallback = next.license_spdx === 'All-Rights-Reserved-Metadata-Only'
+      const prevIsNonFallback = prev.license_spdx !== 'All-Rights-Reserved-Metadata-Only'
+      const snapshotDowngrade =
+        next.storage_mode === 'full_markdown_snapshot' &&
+        !isPermissiveSnapshotLicense(next.license_spdx) &&
+        isPermissiveSnapshotLicense(prev.license_spdx)
+      if ((incomingIsFallback && prevIsNonFallback) || snapshotDowngrade) {
+        next.license_spdx = prev.license_spdx
+      }
     }
     if (next.citation_count === null && typeof prev.citation_count === 'number') {
       next.citation_count = prev.citation_count

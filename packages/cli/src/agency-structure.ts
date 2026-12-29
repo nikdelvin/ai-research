@@ -893,11 +893,75 @@ export const analyzeAgencyStructure = (db: Database): AgencyStructureReport => {
     }
   ]
 
+  const westHumanoids = ['tesla-optimus-gen3', 'figure-02', 'agility-digit', '1x-neo', 'boston-dynamics-atlas-electric']
+    .map((id) => robMap.get(id)?.verifiedAnnualShipmentsUnits)
+    .filter((v): v is number => typeof v === 'number')
+  const westMin = westHumanoids.length > 0 ? Math.min(...westHumanoids) : null
+  const westMax = westHumanoids.length > 0 ? Math.max(...westHumanoids) : null
+  const proteusUnits = robMap.get('amazon-proteus-amr')?.verifiedAnnualShipmentsUnits ?? null
+  const fanucUnits = robMap.get('fanuc-industrial-6axis-ref')?.verifiedAnnualShipmentsUnits ?? null
+  const westRangeStr =
+    westMin !== null && westMax !== null
+      ? westMin === westMax
+        ? westMin.toLocaleString('en-US')
+        : `${westMin.toLocaleString('en-US')}–${westMax.toLocaleString('en-US')}`
+      : 'n/a'
+  const proteusStr = proteusUnits !== null ? proteusUnits.toLocaleString('en-US') : 'n/a'
+  const fanucStr = fanucUnits !== null ? fanucUnits.toLocaleString('en-US') : 'n/a'
+
+  const h1Verdict: AgencyStructureHypothesis['verdict'] =
+    latestCompleteQuarter !== null &&
+    latestCompleteQuarter.nvidiaH100EqSharePct >= 60 &&
+    (tsmcFin?.sbcAdjustedFcfUsdB ?? -1) > 0
+      ? 'supported'
+      : latestCompleteQuarter !== null && latestCompleteQuarter.nvidiaH100EqSharePct >= 50
+        ? 'mixed_conditional'
+        : 'refuted'
+
+  const h2Core =
+    (dsOpen?.openWeightSharePct ?? 0) >= 50 &&
+    (antOpen?.totalModels ?? 0) > 0 &&
+    (antOpen?.openWeightSharePct ?? 100) < 50 &&
+    (acadStratum?.shiftTotal ?? 0) > 0 &&
+    (commStratum?.shiftTotal ?? 0) > 0 &&
+    (acadStratum?.reversedSharePct ?? 100) < (commStratum?.reversedSharePct ?? 0)
+  const h2Verdict: AgencyStructureHypothesis['verdict'] =
+    h2Core && (acadStratum?.shiftTotal ?? 0) >= 20 && (acadStratum?.reversedSharePct ?? 100) === 0
+      ? 'supported'
+      : h2Core
+        ? 'mixed_conditional'
+        : 'refuted'
+
+  const h3CommRev = (commStratum?.shiftTotal ?? 0) > 0 && (commStratum?.reversedSharePct ?? 0) >= 25
+  const h3Recoupled =
+    networkSummary.distinctSplinterCount > 0 &&
+    networkSummary.recoupledWithin1HopCount / networkSummary.distinctSplinterCount >= 0.4
+  const h3Robotics = westMax !== null && westMax < 20_000 && proteusUnits !== null && proteusUnits >= 50_000
+  const h3Verdict: AgencyStructureHypothesis['verdict'] =
+    h3CommRev && h3Recoupled && h3Robotics
+      ? 'supported'
+      : [h3CommRev, h3Recoupled, h3Robotics].filter(Boolean).length >= 2
+        ? 'mixed_conditional'
+        : 'refuted'
+
+  const h4Verdict: AgencyStructureHypothesis['verdict'] =
+    networkSummary.chinaInGiantCount === 0 &&
+    networkSummary.chinaCrossWestEdgeCount === 0 &&
+    (qwenOpen?.openWeightSharePct ?? 0) >= 50 &&
+    (chinaStratum?.shiftTotal ?? 0) > 0 &&
+    (chinaStratum?.consistentSharePct ?? 0) >= 75
+      ? 'supported'
+      : networkSummary.chinaInGiantCount <= 1 &&
+          networkSummary.chinaCrossWestEdgeCount <= 1 &&
+          (qwenOpen?.openWeightSharePct ?? 0) >= 50
+        ? 'mixed_conditional'
+        : 'refuted'
+
   const hypothesisTests: readonly AgencyStructureHypothesis[] = [
     {
       id: 'H1',
       title: 'Early Path-Dependent Timing & Architecture Agency',
-      verdict: 'supported',
+      verdict: h1Verdict,
       keyMetrics: [
         qStr,
         `nvidia ${nvdaFin?.fiscalPeriod ?? 'n/a'} SBC-adj FCF ${formatSignedUsdB(nvdaFin?.sbcAdjustedFcfUsdB)}`,
@@ -911,7 +975,7 @@ export const analyzeAgencyStructure = (db: Database): AgencyStructureReport => {
     {
       id: 'H2',
       title: 'Governance-Shape & Open-Weight Counter-Equilibrium Agency',
-      verdict: 'mixed_conditional',
+      verdict: h2Verdict,
       keyMetrics: [
         `deepseek ${dsOpen?.openWeightModels ?? 0}/${dsOpen?.totalModels ?? 0} (${dsOpen?.openWeightSharePct ?? 0}%) vs anthropic ${antOpen?.openWeightModels ?? 0}/${antOpen?.totalModels ?? 0} (${antOpen?.openWeightSharePct ?? 0}%)`,
         `academic_and_public_safety reversed ${acadStratum?.shiftReversed ?? 0}/${acadStratum?.shiftTotal ?? 0} (${acadStratum?.reversedSharePct ?? 0}%)`
@@ -924,11 +988,11 @@ export const analyzeAgencyStructure = (db: Database): AgencyStructureReport => {
     {
       id: 'H3',
       title: 'Symmetric CapEx, Credit-Cycle & Physics Convergence',
-      verdict: 'supported',
+      verdict: h3Verdict,
       keyMetrics: [
         `commercial reversed ${commStratum?.shiftReversed ?? 0}/${commStratum?.shiftTotal ?? 0} (${commStratum?.reversedSharePct ?? 0}%)`,
         `1-hop CapEx/SPOF reconsolidation ${networkSummary.recoupledWithin1HopCount}/${networkSummary.distinctSplinterCount}`,
-        `structured_financing_deals=${totalDeals}; Western humanoids 100–1,000 vs Proteus 200,000 / FANUC 110,000`
+        `structured_financing_deals=${totalDeals}; Western humanoids ${westRangeStr} vs Proteus ${proteusStr} / FANUC ${fanucStr}`
       ],
       steelmannedCounterEvidence:
         'Sample selection over headline frontier firms amplifies convergence metrics, and firms retain meaningful heterogeneity in balance-sheet buffering (e.g., Microsoft positive SBC-adj FCF vs. negative Amazon/Alphabet/Meta/Oracle quarterly draws) and open-weight distribution.',
@@ -938,7 +1002,7 @@ export const analyzeAgencyStructure = (db: Database): AgencyStructureReport => {
     {
       id: 'H4',
       title: 'Non-Western Parallel Structural Convergence',
-      verdict: 'supported',
+      verdict: h4Verdict,
       keyMetrics: [
         `china control in Western giant component: ${networkSummary.chinaInGiantCount}/4`,
         `cross-West mentor/cofounder edges: ${networkSummary.chinaCrossWestEdgeCount}`,

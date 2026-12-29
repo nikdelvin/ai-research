@@ -505,7 +505,7 @@ export const analyzeStanceShifts = (db: Database): StanceShiftsReport => {
   if (hasTable(db, 'v_governance_forensics_sbc')) {
     const sbcRows = db
       .query(
-        'SELECT org_id, fiscal_period, period_end_date, stock_based_compensation_usd_b, share_repurchases_usd_b, sbc_adjusted_fcf_usd_b, buyback_to_sbc_ratio FROM v_governance_forensics_sbc ORDER BY org_id ASC, period_end_date DESC'
+        "SELECT org_id, fiscal_period, period_end_date, stock_based_compensation_usd_b, share_repurchases_usd_b, sbc_adjusted_fcf_usd_b, buyback_to_sbc_ratio FROM v_governance_forensics_sbc ORDER BY org_id ASC, period_end_date DESC, CASE WHEN period_kind = 'quarterly' THEN 0 ELSE 1 END ASC"
       )
       .all() as SbcRow[]
     for (const row of sbcRows) {
@@ -635,7 +635,7 @@ export const analyzeStanceShifts = (db: Database): StanceShiftsReport => {
     crossRingCouplings: {
       claimAudits,
       claimAuditMappingNote:
-        'Primary org_id join against v_claim_audits; google-deepmind inherits alphabet principal status for non-double-counted corporate umbrella mapping. tesla and xai are mapped directly when their principals appear in figure_stance_shifts.',
+        'Primary org_id join against v_claim_audits; google-deepmind inherits alphabet principal status for non-double-counted corporate umbrella mapping. tesla is mapped directly via elon-musk (primary_org_id="tesla"), while xai (8 claims) is excluded from the primary-org join because xai appears only under elon-musk.affiliated_org_ids (avoiding multi-org affiliate double-attribution).',
       governanceAndFinancing,
       networkHubs: {
         top15HubFigureIds: top15Ids,

@@ -51,7 +51,7 @@ Additional honesty notes: **`sergey-levine`**, **`karol-hausman`**, and **`bernt
 | **Birth-Decade Distribution** | `1930s`: `1` (`Chang 1931`) · `1940s`: `2` (`Ren 1944`, `Raibert 1949`) · `1950s`: `3` (`Tan 1951`, `Wei 1953`, `Wennink 1957`) · `1960s`: `3` (`Chey 1960`, `Huang 1963`, `Su 1969`) · `1970s`: `1` (`Fouquet 1973`) · `1980s`: `1` (`Adcock 1986`) · `1990s`: `2` (`Wang 1990`, `Peng 1993`) · `null`: `3` (`Levine`, `Hausman`, `Børnich`) |
 | **Primary Org Country (`primary_org_country`)** | `US`: `7` (`figure-ai`, `rai-institute`, `physical-intelligence` ×2, `nvidia`, `broadcom`, `amd`) · `CN`: `3` (`unitree-robotics`, `agibot`, `huawei`) · `TW`: `2` (`tsmc` ×2) · `NL`: `2` (`asml` ×2) · `NO`: `1` (`1x-technologies`) · `KR`: `1` (`sk-group`) |
 | **Placeholder Orgs (`other-industry`)** | **`0 / 16`** (`0 / 41` total repo-wide after `P6.02`) |
-| **Primary Sources per Figure** | Minimum **`2`**, maximum **`5`**, `100%` `metadata_only` (`47` unique `src-p602-*` records, `47/47` SHA-256 verified) |
+| **Primary Sources per Figure** | Minimum **`2`**, maximum **`5`**, `100%` `structured_digest_only` post-Wave-2 (`100.0%` local `.md`; `47` unique `src-p602-*` records, `47/47` SHA-256 verified) |
 
 ### 2.2 Ring 2 Physical Chokepoints Coupled to Cohort 4 Stewards (`supply_chokepoints`, `19` Nodes Total)
 

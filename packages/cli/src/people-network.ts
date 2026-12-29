@@ -123,6 +123,11 @@ export interface PeopleNetworkReport {
     readonly recoupledWithin1HopCount: number
     readonly recoupledWithin2HopsCount: number
     readonly recoupledWithin2HopsPct: number
+    readonly selfHubTargetIds: readonly string[]
+    readonly strictNonHubSplinterIds: readonly string[]
+    readonly strictNonHubRecoupledWithin1HopCount: number
+    readonly strictNonHubRecoupledWithin2HopsCount: number
+    readonly strictNonHubRecoupledWithin2HopsPct: number
   }
   readonly chinaControlMetrics: {
     readonly memberIds: readonly string[]
@@ -562,33 +567,58 @@ export const analyzePeopleNetwork = (db: Database): PeopleNetworkReport => {
       e.relation_type === 'litigation_adversary' ||
       e.relation_type === 'lab_successor'
   )
+  const countRecoupledToHubs = (
+    ids: readonly string[]
+  ): { readonly recoupled1Hop: number; readonly recoupled2Hops: number; readonly pct2Hops: number } => {
+    let recoupled1Hop = 0
+    let recoupled2Hops = 0
+    for (const id of ids) {
+      const hop1 = capSpofAdj.get(id) ?? new Set<string>()
+      const hit1 = [...hop1].some((n) => CAPITAL_AND_SPOF_HUBS.has(n))
+      if (hit1) {
+        recoupled1Hop += 1
+        recoupled2Hops += 1
+        continue
+      }
+      let hit2 = false
+      for (const n1 of hop1) {
+        if ([...(capSpofAdj.get(n1) ?? [])].some((n2) => n2 !== id && CAPITAL_AND_SPOF_HUBS.has(n2))) {
+          hit2 = true
+          break
+        }
+      }
+      if (hit2) recoupled2Hops += 1
+    }
+    return {
+      recoupled1Hop,
+      recoupled2Hops,
+      pct2Hops: ids.length > 0 ? round((recoupled2Hops / ids.length) * 100, 1) : 0
+    }
+  }
+
   const splinterTargets = new Set<string>()
+  const strictNonHubSplinterTargets = new Set<string>()
   for (const e of schismEdges) {
     if (e.relation_type === 'lab_successor' || e.tension_or_alliance === 'tension_or_schism') {
       splinterTargets.add(e.target_figure_id)
     }
+    if (
+      !CAPITAL_AND_SPOF_HUBS.has(e.target_figure_id) &&
+      (e.tension_or_alliance === 'tension_or_schism' ||
+        (e.relation_type === 'lab_successor' && e.tension_or_alliance !== 'alliance'))
+    ) {
+      strictNonHubSplinterTargets.add(e.target_figure_id)
+    }
   }
   const splinterList = [...splinterTargets].sort()
-  let recoupled1Hop = 0
-  let recoupled2Hops = 0
-  for (const id of splinterList) {
-    const hop1 = capSpofAdj.get(id) ?? new Set<string>()
-    const hit1 = [...hop1].some((n) => CAPITAL_AND_SPOF_HUBS.has(n))
-    if (hit1) {
-      recoupled1Hop += 1
-      recoupled2Hops += 1
-      continue
-    }
-    let hit2 = false
-    for (const n1 of hop1) {
-      if ([...(capSpofAdj.get(n1) ?? [])].some((n2) => n2 !== id && CAPITAL_AND_SPOF_HUBS.has(n2))) {
-        hit2 = true
-        break
-      }
-    }
-    if (hit2) recoupled2Hops += 1
-  }
-  const recoupledWithin2HopsPct = splinterList.length > 0 ? round((recoupled2Hops / splinterList.length) * 100, 1) : 0
+  const selfHubTargetIds = splinterList.filter((id) => CAPITAL_AND_SPOF_HUBS.has(id))
+  const strictNonHubSplinterIds = [...strictNonHubSplinterTargets].sort()
+  const { recoupled1Hop, recoupled2Hops, pct2Hops: recoupledWithin2HopsPct } = countRecoupledToHubs(splinterList)
+  const {
+    recoupled1Hop: strictNonHubRecoupledWithin1HopCount,
+    recoupled2Hops: strictNonHubRecoupledWithin2HopsCount,
+    pct2Hops: strictNonHubRecoupledWithin2HopsPct
+  } = countRecoupledToHubs(strictNonHubSplinterIds)
 
   // Parallel China / open-weight control cluster
   const chinaSet = new Set<string>(CHINA_CONTROL_IDS)
@@ -636,10 +666,10 @@ export const analyzePeopleNetwork = (db: Database): PeopleNetworkReport => {
       keyMetrics: [
         `Schism/litigation/lab-successor edges: ${schismEdges.length} covering ${splinterList.length} distinct target/splinter principals`,
         `Re-coupled within 1 hop via capital_investor or supply_chain_dependency to hyperscaler/silicon hubs: ${recoupled1Hop}/${splinterList.length}`,
-        `Re-coupled within 2 hops: ${recoupled2Hops}/${splinterList.length} (${recoupledWithin2HopsPct}%)`
+        `Re-coupled within 2 hops: ${recoupled2Hops}/${splinterList.length} (${recoupledWithin2HopsPct}%)`,
+        `Strict non-hub sensitivity (excl. ${selfHubTargetIds.length} self-hub targets & alliance lab_successor handoffs): ${strictNonHubRecoupledWithin1HopCount}/${strictNonHubSplinterIds.length} 1-hop, ${strictNonHubRecoupledWithin2HopsCount}/${strictNonHubSplinterIds.length} 2-hop (${strictNonHubRecoupledWithin2HopsPct}%)`
       ],
-      steelmannedCounterEvidence:
-        'Governance/safety splits still create genuine operational differentiation (e.g., Anthropic LTBT, SSI zero-product mandate, METR external evals). Shared dependence on Microsoft/Amazon/Alphabet/NVIDIA/TSMC reflects extreme fixed-cost GPU/EUV economies of scale rather than collusion.',
+      steelmannedCounterEvidence: `Excluding the ${selfHubTargetIds.length} target principals already in CAPITAL_AND_SPOF_HUBS (incl. alliance CEO handoffs) and non-hub alliance lab_successor ties lowers re-coupling from ${recoupledWithin2HopsPct}% (broad ${recoupled2Hops}/${splinterList.length}) to ${strictNonHubRecoupledWithin2HopsPct}% (strict ${strictNonHubRecoupledWithin2HopsCount}/${strictNonHubSplinterIds.length}), leaving H2 mixed_conditional under both definitions. Governance/safety splits still create genuine operational differentiation (e.g., Anthropic LTBT, SSI zero-product mandate, METR external evals). Shared dependence on Microsoft/Amazon/Alphabet/NVIDIA/TSMC reflects extreme fixed-cost GPU/EUV economies of scale rather than collusion.`,
       falsificationTrigger:
         'Refuted if >= 50% of frontier splinter labs achieve competitive frontier training runs independently of hyperscaler cloud/equity agreements and non-TSMC/NVIDIA silicon across 2027-2030.'
     },
@@ -693,7 +723,12 @@ export const analyzePeopleNetwork = (db: Database): PeopleNetworkReport => {
       distinctSplinterOrChallengedIds: splinterList,
       recoupledWithin1HopCount: recoupled1Hop,
       recoupledWithin2HopsCount: recoupled2Hops,
-      recoupledWithin2HopsPct
+      recoupledWithin2HopsPct,
+      selfHubTargetIds,
+      strictNonHubSplinterIds,
+      strictNonHubRecoupledWithin1HopCount,
+      strictNonHubRecoupledWithin2HopsCount,
+      strictNonHubRecoupledWithin2HopsPct
     },
     chinaControlMetrics: {
       memberIds: chinaPresent,

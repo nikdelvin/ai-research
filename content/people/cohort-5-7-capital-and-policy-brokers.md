@@ -49,7 +49,7 @@ All `20` dedicated Cohort 5–7 profiles and the `mark-zuckerberg` Cross-Cohort 
 | **Birth-Decade Distribution** | `1940s`: `1` (`Ellison 1944`) · `1950s`: `2` (`Khosla 1955`, `Son 1957`) · `1960s`: `7` (`Rowan 1962`, `Nadella/Hoffman/Thiel 1967`, `Jassy/Vestager 1968`) · `1970s`: `5` (`Andreessen/Raimondo 1971`, `Pichai/Sacks 1972`, `Sullivan 1976`, `Friedman 1977`) · `1980s`: `1` (`Khan 1989`) · `1990s`: `1` (`Gross 1991`) · `null`: `3` (`Ostrover`, `Hogarth`, `Barnes`) |
 | **Primary Org Country (`primary_org_country`)** | `US`: `17` · `JP`: `1` (`softbank`) · `GB`: `1` (`uk-aisi`) · `EU/BE` (`european-commission`, Danish national `DK`): `1` |
 | **Placeholder Orgs (`other-industry`)** | **`0 / 20`** (`0 / 59` total repo-wide after `P6.03`) |
-| **Primary Sources per Figure** | Minimum **`2`**, maximum **`5`**, `100%` `metadata_only` (`56` unique `src-p603-*` rows; `55/56` SHA-256 verified) |
+| **Primary Sources per Figure** | Minimum **`2`**, maximum **`5`**, `100%` `structured_digest_only` post-Wave-2 (`100.0%` local `.md`; `56` unique `src-p603-*` rows; `55/56` SHA-256 verified) |
 
 ### 2.2 Ring 2 Hyperscaler Annual Financials & Off-BS Commitments (`corporate_financials`)
 

@@ -9388,4 +9388,43 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       }
     }
   })
+
+  test('Phase 6 Red-Team R2 (D4): Ring 3B monographs carry zero stale pre-Wave-1/2/4 internal counts and README §6 lists all 23 OpenAlex-cited papers', () => {
+    const checks: readonly { readonly path: string; readonly banned: readonly string[] }[] = [
+      {
+        path: 'content/people/worldview-evolution-and-revealed-preferences.md',
+        banned: ['5 / 9 = 55.6%', '4 / 11 = 36.4%', 'all `9` audited records', '`6` consistent, `3` evolved']
+      },
+      {
+        path: 'content/people/agency-vs-structure-synthesis.md',
+        banned: ['`21` OpenAlex-cited', 'Pre-Convergence Readiness Summary', 'Ready for **Wave 4**']
+      },
+      {
+        path: 'content/people/cohort-1-2-scientists-and-ai-founders.md',
+        banned: ['`100%` `metadata_only`']
+      },
+      {
+        path: 'content/people/cohort-3-4-robotics-and-hardware-stewards.md',
+        banned: ['`100%` `metadata_only`']
+      },
+      {
+        path: 'content/people/cohort-5-7-capital-and-policy-brokers.md',
+        banned: ['`100%` `metadata_only`']
+      },
+      {
+        path: 'content/people/README.md',
+        banned: ['OpenAlex-Cited Phase 6 Papers (`21`)']
+      }
+    ]
+    for (const c of checks) {
+      const text = readFileSync(join(REPO_ROOT, c.path), 'utf-8')
+      for (const s of c.banned) {
+        expect(text.includes(s), `${c.path} contains superseded pre-Wave string "${s}"`).toBe(false)
+      }
+    }
+    const readme = readFileSync(join(REPO_ROOT, 'content/people/README.md'), 'utf-8')
+    expect(readme).toContain('OpenAlex-Cited Phase 6 Papers (`23`)')
+    expect(readme).toContain('src-vla-arxiv-2410-24164')
+    expect(readme).toContain('src-paper-other-industry-pi0-5-pi-0-5')
+  })
 })

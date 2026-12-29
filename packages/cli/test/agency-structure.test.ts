@@ -281,6 +281,33 @@ describe('agency-structure capstone synthesis analyzer', () => {
     }
   })
 
+  test('adversarial falsification and empty robot/deal tables flip H1-H4 verdicts to refuted and render n/a dynamically', () => {
+    const db = buildSyntheticAgencyDb()
+    try {
+      db.exec(`
+        DELETE FROM structured_financing_deals;
+        DELETE FROM robot_platforms;
+        UPDATE v_chip_supply_quarterly SET nvidia_h100_eq_share_pct = 30.0 WHERE period_quarter = '2026-Q3';
+        UPDATE models SET openness_level = 'L0_closed_api' WHERE org_id = 'deepseek';
+        INSERT INTO models VALUES ('qwen-closed', 'alibaba-qwen', 'L0_closed_api');
+        INSERT INTO figure_relationships VALUES ('e-cross-1', 'liang-wenfeng', 'dario-amodei', 'cofounder', 'alliance', 2024, null, 'src-x1');
+        INSERT INTO figure_relationships VALUES ('e-cross-2', 'liang-wenfeng', 'sundar-pichai', 'capital_investor', 'alliance', 2024, null, 'src-x2');
+        DELETE FROM figure_stance_shifts WHERE figure_id = 'dario-amodei';
+      `)
+      const report = analyzeAgencyStructure(db)
+      const byId = new Map(report.hypothesisTests.map((h) => [h.id, h]))
+      expect(byId.get('H1')?.verdict).toBe('refuted')
+      expect(byId.get('H2')?.verdict).toBe('refuted')
+      expect(byId.get('H3')?.verdict).toBe('refuted')
+      expect(byId.get('H4')?.verdict).toBe('refuted')
+      expect(byId.get('H3')?.keyMetrics).toContain(
+        'structured_financing_deals=0; Western humanoids n/a vs Proteus n/a / FANUC n/a'
+      )
+    } finally {
+      db.close()
+    }
+  })
+
   test('live dist/ai-research.sqlite produces valid 59-row P6.06 capstone synthesis report', () => {
     const db = new Database(join(REPO_ROOT, 'dist', 'ai-research.sqlite'), { readonly: true })
     try {
@@ -294,6 +321,16 @@ describe('agency-structure capstone synthesis analyzer', () => {
       expect(report.ring2SiliconAndSpof.latestCompleteQuarter?.nvidiaH100EqSharePct).toBeCloseTo(79.07, 1)
       expect(report.counterfactualCases.length).toBe(8)
       expect(report.hypothesisTests.length).toBe(4)
+      const byId = new Map(report.hypothesisTests.map((h) => [h.id, h]))
+      expect(byId.get('H1')?.verdict).toBe('supported')
+      expect(byId.get('H2')?.verdict).toBe('mixed_conditional')
+      expect(byId.get('H3')?.verdict).toBe('supported')
+      expect(byId.get('H4')?.verdict).toBe('supported')
+      expect(
+        byId
+          .get('H3')
+          ?.keyMetrics.some((m) => m.includes('Western humanoids 100–1,000 vs Proteus 200,000 / FANUC 110,000'))
+      ).toBe(true)
       expect(report.networkSummary.chinaInGiantCount).toBe(0)
       expect(report.networkSummary.chinaCrossWestEdgeCount).toBe(0)
     } finally {

@@ -58,5 +58,74 @@
     "ci_passed": true,
     "commit_sha": null,
     "notes": "Phase 6 Red-Team R1 Tick 2 remediated all 3 defects (2 HIGH, 1 MEDIUM, 0 LOW) uncovered by V01-V12 + deep lenses L1/L2/L3 (15 checks) with zero canonical data/ mutations (67,578 validated records across 52/59 populated tables, prisma_logs: 140, 28,532 FTS5 rows, 61 JSON views, 59 JSON Schemas, 52 Parquet files = 4,388,220 B, 2,286/2,286 local source .md). Rebuilt DB and refreshed content/audits/phase6-coverage-inventory.md (0/3,940 unfilled_gap); all 5/5 inventories report 0 unfilled_gap; V02 offline replay passed (51/51 ok, 0 diffs, 0 stagedFiles); bun run ci PASSED (420 pass / 0 fail / 93,031 expect() across 79 files, 0 Biome errors/warnings). Advancing to Phase 6 REDTEAM R2/4 (orthogonal lenses L4/L5)."
+  },
+  {
+    "phase": 6,
+    "round": 2,
+    "recorded_at": "2026-12-29T06:25:00.000Z",
+    "checks_run": [
+      "V01-ci-full",
+      "V02-offline-adapter-replay",
+      "V03-all-epistemic-inventories-zero-gap",
+      "V04-sqlite-integrity",
+      "V05-sql-views-and-fts5",
+      "V06-zero-orphan-source-md",
+      "V07-zero-broken-relative-links",
+      "V08-zero-encoding-and-control-chars",
+      "V09-sha-and-provenance-hygiene",
+      "V10-zero-unlinked-digests",
+      "V11-workspace-and-secret-hygiene",
+      "V12-fair-and-doc-version-sync",
+      "L4-adapter-schema-and-validator-edges",
+      "L5-adversarial-epistemic-and-statistical-stress"
+    ],
+    "defects_found_count": 4,
+    "defects_fixed_count": 4,
+    "consecutive_zero_rounds": 0,
+    "defects": [
+      {
+        "id": "D1",
+        "severity": "HIGH",
+        "category": "preserve_enrichments_license_spdx_clobber",
+        "file": "packages/pipeline/src/staging.ts",
+        "detail": "preserveCanonicalSourceEnrichments() (lines 261-329) preserves storage_mode='full_markdown_snapshot' and local_path when an upstream adapter re-emits a canonical source with fallback license_spdx='All-Rights-Reserved-Metadata-Only', yet silently overwrites license_spdx to 'All-Rights-Reserved-Metadata-Only'. Confirmed live on src-p6w1-github-openpi (Apache-2.0 -> ARR while keeping full_markdown_snapshot, violating Pass 4a/4aw) and normalized Phase 6 rows (e.g., CC-BY-SA-4.0 -> ARR).",
+        "proposed_fix": "Import isPermissiveSnapshotLicense in packages/pipeline/src/staging.ts and preserve canonical non-fallback prev.license_spdx when incoming next.license_spdx === 'All-Rights-Reserved-Metadata-Only' or when next.storage_mode === 'full_markdown_snapshot' and !isPermissiveSnapshotLicense(next.license_spdx) while isPermissiveSnapshotLicense(prev.license_spdx), while allowing explicit non-fallback updates (e.g. MIT -> Apache-2.0). Add regression tests in packages/pipeline/test/phase6-cards.test.ts.",
+        "fixed": true,
+        "root_cause_fix": "Imported isPermissiveSnapshotLicense from @ai-research/schema in packages/pipeline/src/staging.ts and hardened preserveCanonicalSourceEnrichments() to preserve canonical non-fallback prev.license_spdx whenever incoming next.license_spdx is the fallback 'All-Rights-Reserved-Metadata-Only' or downgrades a permissive 'full_markdown_snapshot' license to a non-permissive SPDX string, while allowing explicit non-fallback upstream license updates (e.g., MIT -> Apache-2.0). Added regression coverage in packages/pipeline/test/phase6-cards.test.ts covering Apache-2.0 openpi ARR fallback, arXiv snapshot downgrade, CC-BY-SA-4.0 normalized ARR fallback, and explicit MIT -> Apache-2.0 relicense."
+      },
+      {
+        "id": "D2",
+        "severity": "HIGH",
+        "category": "agency_structure_hardcoded_verdicts_and_robotics_string",
+        "file": "packages/cli/src/agency-structure.ts",
+        "detail": "analyzeAgencyStructure() hardcodes all four hypothesis verdict literals (H1='supported', H2='mixed_conditional', H3='supported', H4='supported' at lines 900, 914, 927, 941) and hardcodes 'Western humanoids 100–1,000 vs Proteus 200,000 / FANUC 110,000' at line 931. Feeding a falsified/empty SQLite DB (NVIDIA 30% H100-eq share, DeepSeek 0% open-weight, 0 deals, 0 robots) still returned supported/mixed_conditional/supported/supported.",
+        "proposed_fix": "Replace H1-H4 hardcoded verdicts with deterministic metric-driven rules aligned with agency-vs-structure-synthesis.md §6 thresholds (returning 'refuted' when falsified or empty), derive the line 931 robotics summary string dynamically from robMap (falling back to 'n/a'), and add adversarial falsification & empty-DB regression tests in packages/cli/test/agency-structure.test.ts while verifying live DB retains H1=supported, H2=mixed_conditional, H3=supported, H4=supported.",
+        "fixed": true,
+        "root_cause_fix": "Replaced all four hardcoded H1-H4 verdict literals in packages/cli/src/agency-structure.ts with deterministic metric-driven rules aligned with agency-vs-structure-synthesis.md §6 thresholds, and derived the Western humanoid range and Proteus/FANUC baseline summary dynamically from robMap (falling back to 'n/a' when absent). Added adversarial falsification and empty-table regression test plus live DB verdict/string assertions in packages/cli/test/agency-structure.test.ts proving falsified inputs flip H1-H4 to 'refuted' and render 'n/a' dynamically while live SQLite preserves H1=supported, H2=mixed_conditional, H3=supported, H4=supported."
+      },
+      {
+        "id": "D3",
+        "severity": "MEDIUM",
+        "category": "reconsolidation_self_hub_confounding_and_stance_shifts_sql_note",
+        "file": "packages/cli/src/people-network.ts",
+        "detail": "(1) In people-network.ts, 6 of the 27 distinctSplinterOrChallengedIds (andy-jassy, cc-wei, christophe-fouquet, mark-zuckerberg, satya-nadella, sundar-pichai) are themselves in CAPITAL_AND_SPOF_HUBS (incl. 2 alliance CEO handoffs: cc-wei, christophe-fouquet), accounting for 6/13 1-hop re-couplings (13/27=48.1% broad vs 7/19=36.8% strict non-hub splinter principals). (2) stance-shifts.ts:508 omits CASE WHEN period_kind='quarterly' THEN 0 ELSE 1 END ASC tie-breaking used in agency-structure.ts:506 & db-builder.ts:3902. (3) stance-shifts.ts:638 inaccurately says 'tesla and xai are mapped directly' despite 0 key_figures having primary_org_id='xai' (xai's 8 claim_audits are excluded because elon-musk's primary_org_id is 'tesla').",
+        "proposed_fix": "Preserve backward-compatible reconsolidationMetrics fields (13/27=48.1%) in people-network.ts and add additive sensitivity fields (selfHubTargetIds, strictNonHubSplinterIds, strictNonHubRecoupledWithin1HopCount, strictNonHubRecoupledWithin2HopsCount, strictNonHubRecoupledWithin2HopsPct=36.8), surfacing strict sensitivity in H2 and content/people/mentor-lineages-and-lab-schisms.md §7. Add period_kind='quarterly' tie-break to stance-shifts.ts:508 and correct claimAuditMappingNote line 638 regarding xai. Lock both with tests in people-network.test.ts and stance-shifts.test.ts.",
+        "fixed": true,
+        "root_cause_fix": "Added additive sensitivity fields (selfHubTargetIds [6], strictNonHubSplinterIds [19], strictNonHubRecoupledWithin1HopCount [7], strictNonHubRecoupledWithin2HopsCount [7], strictNonHubRecoupledWithin2HopsPct [36.8]) to PeopleNetworkReport.reconsolidationMetrics via shared countRecoupledToHubs() helper while preserving broad 13/27 (48.1%), surfaced strict sensitivity in H2 and content/people/mentor-lineages-and-lab-schisms.md §7, added quarterly SQL tie-break to stance-shifts.ts ORDER BY, and corrected claimAuditMappingNote to accurately document why xai (8 claims) is excluded from the primary-org join. Added regression tests in people-network.test.ts and stance-shifts.test.ts (incl. same-date annual vs quarterly tie-break)."
+      },
+      {
+        "id": "D4",
+        "severity": "MEDIUM",
+        "category": "ring3b_monograph_pre_wave_internal_drift",
+        "file": "content/people/worldview-evolution-and-revealed-preferences.md",
+        "detail": "Six Ring 3B Markdown files retain superseded pre-Wave-1/2/4 counts and status text contradicting live SQLite (67,578 rows): worldview-evolution-and-revealed-preferences.md lines 110 (5/9=55.6% vs 5/10=50.0%), 115 (4/11=36.4% vs 4/16=25.0%), 138 (6 consistent, 3 evolved / 9 records vs 6 consistent, 4 evolved / 10 records); agency-vs-structure-synthesis.md lines 117 (21 vs 23 OpenAlex-cited papers), 188 ('Pre-Convergence Readiness Summary'), 215 ('Ready for Wave 4'); cohort-1-2:51, cohort-3-4:54, cohort-5-7:52 summary tables ('100% metadata_only' vs post-Wave-2 structured_digest_only); content/people/README.md lines 127/134 ('21' OpenAlex-cited papers omitting shared src-vla-arxiv-2410-24164 [4,964 cites] and src-paper-other-industry-pi0-5-pi-0-5 [3,256 cites]).",
+        "proposed_fix": "Synchronize all 6 Ring 3B Markdown files to live post-Wave-4 SQLite counts (preserving dated historical ingest notes untouched and keeping data/ byte-untouched), add both missing shared VLA papers to content/people/README.md §6 (23 total), and add regression assertions in packages/cli/test/pipeline.test.ts banning the superseded internal strings.",
+        "fixed": true,
+        "root_cause_fix": "Synchronized all 6 Ring 3B Markdown files to live post-Wave-4 SQLite counts (5/10=50.0%, 4/16=25.0%, 6 consistent / 4 evolved / 10 audited records incl. Lisa Su; 23 OpenAlex-cited papers; Waves W1-W4 complete; 100% structured_digest_only post-Wave-2 summary rows), inserted src-vla-arxiv-2410-24164 (4,964 cites) and src-paper-other-industry-pi0-5-pi-0-5 (3,256 cites) into content/people/README.md §6, refreshed content/audits/phase6-coverage-inventory.md (0/3,940 unfilled_gap), and added anti-regression assertions in packages/cli/test/pipeline.test.ts with zero data/ mutations."
+      }
+    ],
+    "ci_passed": true,
+    "commit_sha": null,
+    "notes": "Phase 6 Red-Team R2 Tick 2 remediated all 4 defects (2 HIGH, 2 MEDIUM, 0 LOW) uncovered by V01-V12 + orthogonal lenses L4/L5 (14 checks) with zero canonical data/ mutations (67,578 validated records across 52/59 populated tables, 28,532 FTS5 rows, 61 JSON views, 59 JSON Schemas, 52 Parquet files = 4,388,220 B, 2,286/2,286 local source .md). Rebuilt DB, refreshed content/audits/phase6-coverage-inventory.md (0/3,940 unfilled_gap), verified all 5/5 inventories report 0 unfilled_gap, V02 offline replay passed (50/50 ok, 1 skipped_missing_env, 0 diffs, 0 stagedFiles), V07/V08 modified Markdown passed (0 broken links, 0 bad chars), and bun run ci PASSED (424 pass / 0 fail / 93,076 expect() across 79 files, 0 Biome errors/warnings). Advancing to Phase 6 REDTEAM R3/4."
   }
 ]

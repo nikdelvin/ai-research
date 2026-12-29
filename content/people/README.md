@@ -124,14 +124,14 @@
 | `2025-10-06` | `ms-2025-10-amd-openai-6gw-warrant-deal` | `infrastructure` | AMD and OpenAI Sign 6-Gigawatt GPU Pact With Up to 160M-Share Equity Warrant | [p604-amd-openai-6gw-press-2025.md](../sources/digests/p604-amd-openai-6gw-press-2025.md) |
 | `2026-05-18` | `ms-2026-05-musk-v-altman-jury-verdict` | `policy_legal` | Jury Returns Verdict for OpenAI and Executives in Musk v. Altman Trial | [p604-wiki-musk-v-openai.md](../sources/digests/p604-wiki-musk-v-openai.md) |
 
-## 6. Verbatim Apache-2.0 Open-Cards (`2`) & OpenAlex-Cited Phase 6 Papers (`21`)
+## 6. Verbatim Apache-2.0 Open-Cards (`2`) & OpenAlex-Cited Phase 6 Papers (`23`)
 
 ### Verbatim Permissive Open-Cards (`full_markdown_snapshot`, Pass `4a` Disk SHA-256 Parity)
 
 - [`p6w1-github-openpi.md`](../sources/open-cards/p6w1-github-openpi.md) — `src-p6w1-github-openpi` (`Apache-2.0`, SHA `567fc57766bd…`): Physical Intelligence openpi Repository README (Open-Weight pi0 / pi0.5 Release)
 - [`p6w1-hf-essential-rnj1.md`](../sources/open-cards/p6w1-hf-essential-rnj1.md) — `src-p6w1-hf-essential-rnj1` (`Apache-2.0`, SHA `11f18d72c034…`): EssentialAI/rnj-1 Model Card (8.3B Apache-2.0 Open-Weight Base Model)
 
-### OpenAlex `CC0`-Cited Phase 6 Academic Papers (`13` Wave 2 + `8` `src-p606-oa-*`)
+### OpenAlex `CC0`-Cited Phase 6 Academic Papers (`13` Wave 2 + `8` `src-p606-oa-*` + `2` Shared VLA Papers)
 
 | `source_id` | Title | Published | License | Citations | Velocity (`/yr`) | Digest Card |
 | :--- | :--- | :---: | :--- | ---: | ---: | :--- |
@@ -144,6 +144,8 @@
 | `src-p606-oa-arthur-1989-increasing-returns` | Competing Technologies, Increasing Returns, and Lock-In by Historical Events (OpenAlex W2129261459, 10075 cites) | `1989-03-01` | `CC0-1.0` | `10,075` | `272.3` | [p606-oa-arthur-1989-increasing-returns.md](../sources/digests/p606-oa-arthur-1989-increasing-returns.md) |
 | `src-p606-oa-dosi-1982-paradigms` | Technological paradigms and technological trajectories (OpenAlex W1535129021, 9601 cites) | `1982-06-01` | `CC0-1.0` | `9,601` | `218.2` | [p606-oa-dosi-1982-paradigms.md](../sources/digests/p606-oa-dosi-1982-paradigms.md) |
 | `src-p606-oa-david-1985-qwerty-aer` | Clio and the Economics of QWERTY (OpenAlex W1495886451, 9096 cites) | `1985-01-01` | `CC0-1.0` | `9,096` | `221.9` | [p606-oa-david-1985-qwerty-aer.md](../sources/digests/p606-oa-david-1985-qwerty-aer.md) |
+| `src-vla-arxiv-2410-24164` | $π_0$: A Vision-Language-Action Flow Model for General Robot Control | `2024-10-31` | `arXiv-Non-Exclusive-Distribution` | `4,964` | `2477.5` | [vla-arxiv-2410-24164.md](../sources/digests/vla-arxiv-2410-24164.md) |
+| `src-paper-other-industry-pi0-5-pi-0-5` | $π_{0.5}$: a Vision-Language-Action Model with Open-World Generalization | `2025-04-22` | `arXiv-Non-Exclusive-Distribution` | `3,256` | `1942.7` | [paper-other-industry-pi0-5-pi-0-5.md](../sources/digests/paper-other-industry-pi0-5-pi-0-5.md) |
 | `src-p606-oa-nickolls-2008-cuda` | Scalable Parallel Programming with CUDA: Is CUDA the parallel programming model that application developers have been waiting for? (OpenAlex W3138798301, 2572 cites) | `2008-03-01` | `CC0-1.0` | `2,572` | `142.9` | [p606-oa-nickolls-2008-cuda.md](../sources/digests/p606-oa-nickolls-2008-cuda.md) |
 | `src-p601-arxiv-2405-04434-deepseek-v2` | DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (arXiv:2405.04434) | `2024-05-07` | `arXiv-Non-Exclusive-Distribution` | `2,352` | `1104` | [p601-arxiv-2405-04434-deepseek-v2.md](../sources/digests/p601-arxiv-2405-04434-deepseek-v2.md) |
 | `src-p606-oa-lindholm-2008-tesla` | NVIDIA Tesla: A Unified Graphics and Computing Architecture (OpenAlex W2155503253, 1789 cites) | `2008-03-01` | `CC0-1.0` | `1,789` | `99.4` | [p606-oa-lindholm-2008-tesla.md](../sources/digests/p606-oa-lindholm-2008-tesla.md) |

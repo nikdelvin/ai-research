@@ -153,6 +153,105 @@ describe('phase6-cards adapter helpers, boundaries & staging preservation', () =
     }
   })
 
+  test('preserveCanonicalSourceEnrichments preserves non-fallback license_spdx on ARR fallback or snapshot downgrade while honoring explicit license updates', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'p6-cards-license-preserve-'))
+    try {
+      mkdirSync(join(tmp, 'data/observations'), { recursive: true })
+      const canonical: PrimarySource[] = [
+        {
+          source_id: 'src-p6w1-github-openpi',
+          source_kind: 'model_card',
+          title: 'Physical Intelligence openpi README',
+          authors_or_org: 'Physical Intelligence',
+          published_at: '2025-01-31',
+          captured_at: '2026-12-29T00:00:00Z',
+          canonical_url: 'https://raw.githubusercontent.com/Physical-Intelligence/openpi/main/README.md',
+          wayback_url: null,
+          license_spdx: 'Apache-2.0',
+          storage_mode: 'full_markdown_snapshot',
+          content_sha256: '1a2b3c4d'.repeat(8),
+          local_path: 'content/sources/open-cards/p6w1-github-openpi.md',
+          citation_count: null,
+          citation_velocity_per_yr: null
+        },
+        {
+          source_id: 'src-p605-congress-altman-2023',
+          source_kind: 'policy_doc',
+          title: 'Senate Oversight Testimony',
+          authors_or_org: 'U.S. Congress',
+          published_at: '2023-05-16',
+          captured_at: '2026-12-29T00:00:00Z',
+          canonical_url: 'https://www.congress.gov/118/chrg/CHRG-118shrg52002/CHRG-118shrg52002.htm',
+          wayback_url: null,
+          license_spdx: 'CC-BY-SA-4.0',
+          storage_mode: 'structured_digest_only',
+          content_sha256: '3c4d5e6f'.repeat(8),
+          local_path: 'content/sources/digests/p605-congress-altman-2023.md',
+          citation_count: null,
+          citation_velocity_per_yr: null
+        },
+        {
+          source_id: 'src-explicit-relicense',
+          source_kind: 'model_card',
+          title: 'Relicensed Open Model Card',
+          authors_or_org: 'Example Org',
+          published_at: '2026-01-01',
+          captured_at: '2026-12-29T00:00:00Z',
+          canonical_url: 'https://example.org/models/relicensed',
+          wayback_url: null,
+          license_spdx: 'MIT',
+          storage_mode: 'full_markdown_snapshot',
+          content_sha256: '4d5e6f70'.repeat(8),
+          local_path: 'content/sources/open-cards/relicensed.md',
+          citation_count: null,
+          citation_velocity_per_yr: null
+        }
+      ]
+      writeFileSync(
+        join(tmp, 'data/observations/sources.jsonl'),
+        `${canonical.map((r) => JSON.stringify(r)).join('\n')}\n`,
+        'utf-8'
+      )
+
+      const replayed = [
+        {
+          ...canonical[0],
+          storage_mode: 'metadata_only',
+          local_path: null,
+          license_spdx: 'All-Rights-Reserved-Metadata-Only'
+        },
+        {
+          ...canonical[0],
+          storage_mode: 'full_markdown_snapshot',
+          license_spdx: 'arXiv-Non-Exclusive-Distribution'
+        },
+        {
+          ...canonical[1],
+          storage_mode: 'metadata_only',
+          local_path: null,
+          license_spdx: 'All-Rights-Reserved-Metadata-Only'
+        },
+        {
+          ...canonical[2],
+          storage_mode: 'full_markdown_snapshot',
+          license_spdx: 'Apache-2.0'
+        }
+      ]
+
+      const preserved = preserveCanonicalSourceEnrichments(tmp, replayed) as readonly Record<string, unknown>[]
+      expect(preserved[0]?.storage_mode).toBe('full_markdown_snapshot')
+      expect(preserved[0]?.local_path).toBe('content/sources/open-cards/p6w1-github-openpi.md')
+      expect(preserved[0]?.license_spdx).toBe('Apache-2.0')
+      expect(preserved[1]?.storage_mode).toBe('full_markdown_snapshot')
+      expect(preserved[1]?.license_spdx).toBe('Apache-2.0')
+      expect(preserved[2]?.storage_mode).toBe('structured_digest_only')
+      expect(preserved[2]?.license_spdx).toBe('CC-BY-SA-4.0')
+      expect(preserved[3]?.license_spdx).toBe('Apache-2.0')
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  })
+
   test('renderPhase6DigestMarkdown renders all 7 tables cleanly with >=200B, honest null SHA, zero Paper VIII, and zero template corruption', () => {
     const md = renderPhase6DigestMarkdown({
       source: {

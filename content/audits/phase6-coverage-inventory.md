@@ -664,13 +664,13 @@
 
 | Entity ID | file_present_and_size | compliance_banner | goldwater_pii_clean | portability_and_hygiene | index_linked |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `content/people/README.md` | 25,453 B | Goldwater banner present | clean | clean | self-index |
-| `content/people/agency-vs-structure-synthesis.md` | 31,514 B | Goldwater banner present | clean | clean | content/people/README.md |
-| `content/people/cohort-1-2-scientists-and-ai-founders.md` | 62,364 B | Goldwater banner present | clean | clean | content/people/README.md |
-| `content/people/cohort-3-4-robotics-and-hardware-stewards.md` | 60,619 B | Goldwater banner present | clean | clean | content/people/README.md |
-| `content/people/cohort-5-7-capital-and-policy-brokers.md` | 60,497 B | Goldwater banner present | clean | clean | content/people/README.md |
-| `content/people/mentor-lineages-and-lab-schisms.md` | 28,211 B | Goldwater banner present | clean | clean | content/people/README.md |
-| `content/people/worldview-evolution-and-revealed-preferences.md` | 26,333 B | Goldwater banner present | clean | clean | content/people/README.md |
+| `content/people/README.md` | 26,016 B | Goldwater banner present | clean | clean | self-index |
+| `content/people/agency-vs-structure-synthesis.md` | 31,529 B | Goldwater banner present | clean | clean | content/people/README.md |
+| `content/people/cohort-1-2-scientists-and-ai-founders.md` | 62,407 B | Goldwater banner present | clean | clean | content/people/README.md |
+| `content/people/cohort-3-4-robotics-and-hardware-stewards.md` | 60,662 B | Goldwater banner present | clean | clean | content/people/README.md |
+| `content/people/cohort-5-7-capital-and-policy-brokers.md` | 60,540 B | Goldwater banner present | clean | clean | content/people/README.md |
+| `content/people/mentor-lineages-and-lab-schisms.md` | 28,827 B | Goldwater banner present | clean | clean | content/people/README.md |
+| `content/people/worldview-evolution-and-revealed-preferences.md` | 26,346 B | Goldwater banner present | clean | clean | content/people/README.md |
 | `content/people/figures/andrej-karpathy.md` | 9,726 B | Goldwater banner present | clean | clean | content/people/README.md |
 | `content/people/figures/andy-jassy.md` | 10,691 B | Goldwater banner present | clean | clean | content/people/README.md |
 | `content/people/figures/arthur-mensch.md` | 8,172 B | Goldwater banner present | clean | clean | content/people/README.md |

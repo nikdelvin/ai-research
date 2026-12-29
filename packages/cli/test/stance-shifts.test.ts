@@ -37,6 +37,7 @@ const buildSyntheticStanceDb = (): Database => {
     CREATE TABLE v_governance_forensics_sbc (
       org_id TEXT,
       fiscal_period TEXT,
+      period_kind TEXT,
       period_end_date TEXT,
       stock_based_compensation_usd_b REAL,
       share_repurchases_usd_b REAL,
@@ -175,9 +176,10 @@ const buildSyntheticStanceDb = (): Database => {
   db.prepare('INSERT INTO v_claim_audits VALUES (?, ?)').run('lab-b', 'inflated_or_cherrypicked')
   db.prepare('INSERT INTO v_claim_audits VALUES (?, ?)').run('rob-d', 'verified')
   db.prepare('INSERT INTO structured_financing_deals VALUES (?, ?)').run('reverse_acquihire_license_hire', 'hyp-g')
-  db.prepare('INSERT INTO v_governance_forensics_sbc VALUES (?, ?, ?, ?, ?, ?, ?)').run(
+  db.prepare('INSERT INTO v_governance_forensics_sbc VALUES (?, ?, ?, ?, ?, ?, ?, ?)').run(
     'hyp-g',
     'FY2026',
+    'annual',
     '2026-06-30',
     12.0,
     20.0,
@@ -226,6 +228,32 @@ describe('stance-shifts revealed-preference analyzer', () => {
       expect(report.crossRingCouplings.networkHubs.chinaControlShifts.shiftCount).toBe(1)
       expect(report.hypothesisTests.length).toBe(3)
       expect(formatStanceShiftsReport(report)).toContain('Pooled hypocrisy index: null')
+      expect(report.crossRingCouplings.claimAuditMappingNote).not.toContain('tesla and xai are mapped directly')
+      expect(report.crossRingCouplings.claimAuditMappingNote).toContain('xai (8 claims) is excluded')
+    } finally {
+      db.close()
+    }
+  })
+
+  test('breaks same-date annual vs quarterly ties in favor of quarterly in v_governance_forensics_sbc', () => {
+    const db = buildSyntheticStanceDb()
+    try {
+      db.prepare('INSERT INTO v_governance_forensics_sbc VALUES (?, ?, ?, ?, ?, ?, ?, ?)').run(
+        'hyp-g',
+        'Q4-FY2026',
+        'quarterly',
+        '2026-06-30',
+        3.5,
+        6.0,
+        14.2,
+        1.71
+      )
+      const report = analyzeStanceShifts(db)
+      const row = report.crossRingCouplings.governanceAndFinancing[0].latestSbcAdjustedFcfOrgs.find(
+        (o) => o.orgId === 'hyp-g'
+      )
+      expect(row?.fiscalPeriod).toBe('Q4-FY2026')
+      expect(row?.sbcAdjustedFcfUsdB).toBe(14.2)
     } finally {
       db.close()
     }

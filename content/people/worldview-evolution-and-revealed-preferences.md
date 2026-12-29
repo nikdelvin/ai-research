@@ -107,12 +107,12 @@ Unlike silent governance or policy pivots, `evolved_openly` entries explicitly s
 
 These records strictly juxtapose dated public pledges, charters, or frameworks against subsequent verified institutional or operational actions — with zero imputation of internal motives:
 
-- **Nonprofit → Commercial Governance (`5 / 9 = 55.6%`)**:
+- **Nonprofit → Commercial Governance (`5 / 10 = 50.0%`)**:
   - **`Sam Altman` & `Greg Brockman`**: Dec 2015 OpenAI 501(c)(3) founding post (*"unconstrained by a need to generate financial return"*) → 2019 capped-profit LP → **Oct 28, 2025 `OpenAI Group PBC`** recapitalization alongside Microsoft's **`~$135B` (`~27%` diluted)** stake (`src-p605-openai-pbc-recap-2025`, `src-p604-msft-openai-pbc-oct2025`).
   - **`Elon Musk`**: 2015 OpenAI nonprofit co-chair → documented 2018 Tesla-merger proposal → 2023 commercial **xAI** launch (*note*: `Musk v. Altman` `4:24-cv-04722` ended in a **May 18, 2026 jury verdict for defendants** on statute of limitations).
   - **`Ilya Sutskever`**: Nov 17, 2023 OpenAI nonprofit board vote removing Altman → signed reversal letter within 72 hours → May 2024 exit → Jun 2024 venture-backed for-profit **Safe Superintelligence Inc.**
   - **`Reid Hoffman`**: OpenAI nonprofit donor/board member (to 2023) → co-founded commercial **Inflection AI** (monetized via Mar 2024 `$650M+` Microsoft license-hire deal) while retaining Microsoft board seat.
-- **Open → Closed Frontier Shifts (`4 / 11 = 36.4%`)**:
+- **Open → Closed Frontier Shifts (`4 / 16 = 25.0%`)**:
   - **`Sam Altman`**: Dec 2015 open-publication pledge → Mar 2023 `GPT-4` nondisclosure & closed APIs.
   - **`Mark Zuckerberg`**: Jul 23, 2024 *"Open Source AI Is the Path Forward"* manifesto → Apr–May 2025 `Llama 4 Behemoth` delay + mid-2025 `$13.80B` Scale AI non-voting stake & Meta Superintelligence Labs restructuring without an immediate frontier open-weight successor.
   - **`Elon Musk`**: 2015–2018 open-research critique (and earlier `Grok-1` release) → closed proprietary `Grok 3` and `Grok 4` APIs (2025).
@@ -135,7 +135,7 @@ These records strictly juxtapose dated public pledges, charters, or frameworks a
 
 - **`robotics_timelines` (`5` consistent, `0` evolved, `3` reversed = `37.5%`)**: All three reversals directly mirror `P5.03` hardware audits — **`Elon Musk`** (2025 `5,000` Optimus target vs. `~800–1,000` baseline in FY2025 `10-K` / Counterpoint, followed by Oct 2026 `20,000/week` = `1.72×` all IFR industrial robots), **`Brett Adcock`** (`BotQ` `100k` framing vs. single-site BMW Spartanburg pilot), and **`Bernt Børnich`** (autonomous home `NEO` positioning vs. Oct 2025 *"Expert Mode"* human-teleoperation disclosure). By contrast, **`Marc Raibert`**, **`Sergey Levine`**, **`Wang Xingxing`**, **`Peng Zhihui`** (`5,168` Omdia-verified 2025 AgiBot shipments), and **`Jensen Huang`** (`Isaac GR00T N1` horizontal platform) stayed `consistent`.
 - **`labor_displacement` (`2` consistent, `5` evolved, `1` reversed = `12.5%`)**: Only **`Dario Amodei`** (`Mar 2025` CFR *"90% of code in 3–6 months"* falsified against METR RCTs in `P4.25`) scored `reversed_or_diverged`, shifting in his Jan 2026 essay (*The Adolescence of Technology*) to multi-year transition framing. **`Vinod Khosla`** (*"possibly 80% of 80% of all jobs"*) and **`Jensen Huang`** (augmentation) remained `consistent`.
-- **`china_export_controls` (`6` consistent, `3` evolved, `0` reversed = `0.0%`)**: Zero reversals across all `9` audited records. Policy actors (`Jake Sullivan`, `Gina Raimondo`), hardware stewards (`Jensen Huang`, `C.C. Wei`, `Christophe Fouquet`, `Morris Chang`, `Peter Wennink`), **`Dario Amodei`** (*On DeepSeek and Export Controls*, Jan 2025), and **`Ren Zhengfei`** (post-2019 Ascend self-reliance) all tracked their founding doctrinal/commercial positions closely.
+- **`china_export_controls` (`6` consistent, `4` evolved, `0` reversed = `0.0%`)**: Zero reversals across all `10` audited records. Policy actors (`Jake Sullivan`, `Gina Raimondo`), hardware stewards (`Jensen Huang`, `Lisa Su`, `C.C. Wei`, `Christophe Fouquet`, `Morris Chang`, `Peter Wennink`), **`Dario Amodei`** (*On DeepSeek and Export Controls*, Jan 2025), and **`Ren Zhengfei`** (post-2019 Ascend self-reliance) all tracked their founding doctrinal/commercial positions closely.
 
 ---
 

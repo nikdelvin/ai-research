@@ -114,7 +114,7 @@ This capstone integrates all five prior Ring 3B dossiers without modifying a sin
 - [`cohort-5-7-capital-and-policy-brokers.md`](./cohort-5-7-capital-and-policy-brokers.md) (`P6.03`): `20` Cohort 5–7 profiles showing quarterly multi-hundred-billion capital allocation outpacing multi-year antitrust, export, and safety governance lag (`EO 14110 → EO 14179` reversal in `15` months).
 - [`mentor-lineages-and-lab-schisms.md`](./mentor-lineages-and-lab-schisms.md) (`P6.04`): `117` directed multiplex edges (`55/57 = 96.5%` giant component; top-5 Brandes `51.4%`; `13/27 = 48.1%` 1-hop reconsolidation).
 - [`worldview-evolution-and-revealed-preferences.md`](./worldview-evolution-and-revealed-preferences.md) (`P6.05`): `81` unique `(figure_id, topic)` shifts (`59/59 = 100.0%` figures) exposing the `0.0%` vs. `34.8%` commercial reversal gradient and `4/4` China control consistency.
-- [`README.md`](./README.md) (`Wave 3 Master Index`): Complete `59/59` individual dossier directory (`./figures/<id>.md`), `14` Wave-1 Ring 3B milestones, `2` Apache-2.0 open-cards, and `21` OpenAlex-cited Phase 6 papers.
+- [`README.md`](./README.md) (`Wave 3 Master Index`): Complete `59/59` individual dossier directory (`./figures/<id>.md`), `14` Wave-1 Ring 3B milestones, `2` Apache-2.0 open-cards, and `23` OpenAlex-cited Phase 6 papers.
 
 Cross-ring linkage into Ring 2 / 2B / 4 dossiers: [`ai-supply-chain-spof-fragility.md`](../macro/ai-supply-chain-spof-fragility.md), [`gpu-depreciation-and-ai-debt.md`](../macro/gpu-depreciation-and-ai-debt.md), [`governance-acquihires-sbc-insiders.md`](../macro/governance-acquihires-sbc-insiders.md), [`dual-front-unemployment-synthesis.md`](../robotics/dual-front-unemployment-synthesis.md), and [`ecological-validity-rcts.md`](../audits/ecological-validity-rcts.md).
 
@@ -185,7 +185,7 @@ This monograph establishes an empirical bridge into **Phase 9 (`Paper IX` — *N
 
 ---
 
-## 8. Provenance Log & Phase 6 Pre-Convergence Readiness Summary
+## 8. Provenance Log & Post-Convergence Phase 6 Status
 
 All **`18`** `src-p606-*` records were upgraded in Wave 2 from `metadata_only` to `structured_digest_only` (`100.0%` local `.md` digests via `phase6-cards`, **`2,286 / 2,286`** global), live-captured `HTTP 200` with byte-verified lowercase 64-hex SHA-256 digests under `.cache/raw/people-agency-structure/2026-12-29/`, zero URL collisions (`dup_urls = 4` exact legacy), zero bare-root URLs, and **`100%` cited inside Paper X Finding `#82`** (`find-agency-vs-structure-timing-shape-within-physical-capital-envelope-2026`):
 
@@ -212,4 +212,4 @@ All **`18`** `src-p606-*` records were upgraded in Wave 2 from `metadata_only` t
 
 *Excluded during PRISMA screening (`sweep-p606-agency-vs-structure`, `paper_7`, `29` identified, `4` deduplicated existing URLs, `25` screened, `7` excluded, `18` included)*: `3` wrong-entity/secondary-edition OpenAlex hits (2011 QWERTY paper, 2010 Nelson–Winter secondary record, 1978 Chandler book review), `1` HTTP-`404` SEC legacy path (`nvda10kfy08.htm`), `1` HTTP-`429` OpenAlex lookup (`Merton 1961`, replaced cleanly by `Multiple_discovery` public record), and `2` OpenAlex no-match queries. Zero WAF/429 bypasses attempted.
 
-**Phase 6 Status**: **`6 / 6`** atomic steps (`P6.01`–`P6.06`) + **Convergence Waves `W1–W3`** complete (`phase6-cards`, **`59/59`** individual dossiers under `./figures/`, `README.md`, `findings.jsonl` `#77–#82` & `mechanisms.yaml` synced). Ready for **Wave 4** (`phase6-inventory.ts` locking `0` `unfilled_gap`, Pass `4aw`, and FAIR `0.6.0-phase6` sync) and hostile red-team revalidation.
+**Phase 6 Status**: **`6 / 6`** atomic steps (`P6.01`–`P6.06`) + **Convergence Waves `W1–W4`** complete (`phase6-cards`, **`59/59`** individual dossiers under `./figures/`, `README.md`, `findings.jsonl` `#77–#82` & `mechanisms.yaml` synced, `phase6-inventory.ts` locking `0 / 3,940` `unfilled_gap`, Validator Pass `4aw`, and FAIR `0.6.0-phase6` sync); currently undergoing hostile red-team revalidation (`R1–R4`).

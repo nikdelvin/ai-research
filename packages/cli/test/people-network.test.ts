@@ -122,6 +122,22 @@ describe('people-network graph analytics engine', () => {
       expect(report.allNodeMetrics[37]?.betweennessCentrality).toBe(0.5)
       expect(report.largestComponentShareOfConnectedPct).toBeGreaterThan(50)
       expect(report.chinaControlMetrics.memberIds.length).toBe(4)
+      expect(report.reconsolidationMetrics.distinctSplinterOrChallengedIds.length).toBe(27)
+      expect(report.reconsolidationMetrics.recoupledWithin1HopCount).toBe(13)
+      expect(report.reconsolidationMetrics.recoupledWithin2HopsPct).toBe(48.1)
+      expect(report.reconsolidationMetrics.selfHubTargetIds).toEqual([
+        'andy-jassy',
+        'cc-wei',
+        'christophe-fouquet',
+        'mark-zuckerberg',
+        'satya-nadella',
+        'sundar-pichai'
+      ])
+      expect(report.reconsolidationMetrics.strictNonHubSplinterIds.length).toBe(19)
+      expect(report.reconsolidationMetrics.strictNonHubRecoupledWithin1HopCount).toBe(7)
+      expect(report.reconsolidationMetrics.strictNonHubRecoupledWithin2HopsCount).toBe(7)
+      expect(report.reconsolidationMetrics.strictNonHubRecoupledWithin2HopsPct).toBe(36.8)
+      expect(report.hypothesisTests.find((h) => h.id === 'H2')?.verdict).toBe('mixed_conditional')
     } finally {
       db.close()
     }

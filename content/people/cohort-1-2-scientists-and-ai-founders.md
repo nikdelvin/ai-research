@@ -48,7 +48,7 @@ Additional birth-year corrections verified from live records: `greg-brockman` (`
 | **Birth-Decade Distribution** | `1940s`: `1` (`Hinton 1947`) · `1950s`: `1` (`Sutton 1957`) · `1960s`: `3` (`LeCun 1960`, `Schmidhuber 1963`, `Bengio 1964`) · `1970s`: `5` (`Musk 1971`, `Legg 1973`, `Hassabis/Li/Shazeer 1976`) · `1980s`: `12` (`Vaswani 1980`, `Dario Amodei 1983`, `Suleyman/Zuckerberg 1984`, `Altman/Liang 1985`, `Sutskever/Karpathy 1986`, `Brockman/Daniela Amodei 1987`, `Schulman/Murati 1988`) · `1990s`: `1` (`Mensch 1992`) |
 | **Primary Org Country (`primary_org_country`)** | `US`: `14` · `CA`: `3` (`university-of-toronto`, `mila-montreal`, `university-of-alberta`) · `GB`: `2` (`google-deepmind` ×2) · `FR`: `2` (`ami-labs`, `mistral-ai`) · `CN`: `1` (`deepseek`) · `SA`: `1` (`kaust`) |
 | **Placeholder Orgs (`other-industry`)** | **`0 / 23`** (down from `2 / 14` in the seed file) |
-| **Primary Sources per Figure** | Minimum **`2`**, maximum **`4`**, `100%` `metadata_only` (`61` new `src-p601-*` + `1` existing `src-tesla-optimus-20k-week-2026`) |
+| **Primary Sources per Figure** | Minimum **`2`**, maximum **`4`**, `100%` `structured_digest_only` post-Wave-2 (`100.0%` local `.md`; `61` new `src-p601-*` + `1` existing `src-tesla-optimus-20k-week-2026`) |
 
 ### 2.2 Four Primary Intellectual & Organizational Lineage Hubs
 
