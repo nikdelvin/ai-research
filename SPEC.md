@@ -166,7 +166,7 @@ flowchart LR
     end
 
     subgraph Surfaces["Research and Publication Surfaces"]
-        UI["Astro Starlight + React 19\n10-Lens Interactive Observatory"]
+        UI["Astro Starlight + React 19\n12-Lens Interactive Observatory"]
         CLI["Bun CLI Query and Audit Tool"]
         SCI["analysis/ and manuscript/\n(Python uv, PyMC IRT, Econometrics,\nQuarto/LaTeX -> Papers I-V)"]
     end

@@ -7831,4 +7831,26 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     expect(agentsDoc.includes('Phases 5–8')).toBe(false)
     expect(agentsDoc.includes('Phases 5-8')).toBe(false)
   })
+
+  test('Phase 5 Red-Team R3 (D1–D3): zero residual pre-expansion runner scope, P7.11 macro refs & SPEC 10-Lens diagram label', () => {
+    const agentsDoc = readFileSync(join(REPO_ROOT, 'AGENTS.md'), 'utf-8')
+    expect(agentsDoc.includes('P8.14')).toBe(false)
+    expect(agentsDoc.includes('Phases 4 → 8')).toBe(false)
+    expect(agentsDoc.includes('Phases 4-8')).toBe(false)
+    expect(agentsDoc.includes('native 10-min Scheduled Automation')).toBe(false)
+    expect(agentsDoc.includes('hard-blocks `P11.16`')).toBe(true)
+    expect(agentsDoc.includes('Phases 4 → 11')).toBe(true)
+
+    const demandDoc = readFileSync(join(REPO_ROOT, 'content/macro/automation-demand-paradox.md'), 'utf-8')
+    expect(demandDoc.includes('P7.11')).toBe(false)
+    expect(demandDoc.includes('P10.05')).toBe(true)
+
+    const bubblesDoc = readFileSync(join(REPO_ROOT, 'content/macro/historical-tech-bubbles-cliometrics.md'), 'utf-8')
+    expect(bubblesDoc.includes('P7.11')).toBe(false)
+    expect(bubblesDoc.includes('P10.05')).toBe(true)
+
+    const specDoc = readFileSync(join(REPO_ROOT, 'SPEC.md'), 'utf-8')
+    expect(specDoc.includes('10-Lens')).toBe(false)
+    expect(specDoc.includes('12-Lens Interactive Observatory')).toBe(true)
+  })
 })

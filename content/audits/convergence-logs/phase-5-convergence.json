@@ -127,5 +127,65 @@
     "ci_passed": true,
     "commit_sha": null,
     "notes": "Phase 5 Red-Team R2 Tick 2 remediated all 3 residual prose/taxonomy drift defects (0 HIGH, 2 MEDIUM, 1 LOW) uncovered by V01-V12 + orthogonal deep lenses L4/L5 (14 checks) with zero data, schema, adapter, or SQLite mutations: 66,972 validated canonical records across 50/59 tables (prisma_logs: 129), 28,135 FTS5 rows, 58 JSON views, 59 JSON Schemas, 50 Parquet files (4,226,103 B), 1,996/1,996 local .md. bun run ci PASSED (384 pass / 0 fail / 88,893 expect() calls across 74 files, 0 Biome errors/warnings). Round 2 advances Phase 5 to Red-Team Round 3 (consecutive_zero_rounds: 0)."
+  },
+  {
+    "phase": 5,
+    "round": 3,
+    "recorded_at": "2026-12-29T00:29:55.000Z",
+    "checks_run": [
+      "V01-ci-full",
+      "V02-offline-adapter-replay",
+      "V03-all-epistemic-inventories-zero-gap",
+      "V04-sqlite-integrity",
+      "V05-sql-views-and-fts5",
+      "V06-zero-orphan-source-md",
+      "V07-zero-broken-relative-links",
+      "V08-zero-encoding-and-control-chars",
+      "V09-sha-and-provenance-hygiene",
+      "V10-zero-unlinked-digests",
+      "V11-workspace-and-secret-hygiene",
+      "V12-fair-and-doc-version-sync",
+      "L1-raw-cache-and-primary-truth",
+      "L2-cross-ring-reconciliation-and-math",
+      "L3-temporal-legal-security-goldwater"
+    ],
+    "defects_found_count": 3,
+    "defects_fixed_count": 3,
+    "consecutive_zero_rounds": 0,
+    "defects": [
+      {
+        "id": "D1",
+        "severity": "MEDIUM",
+        "category": "stale_pre_expansion_runner_scope_and_hard_stop_step_in_agents_md",
+        "file": "AGENTS.md",
+        "detail": "AGENTS.md:104 still says 'native 10-min Scheduled Automation (scripts/phase-runner/TICK_PROMPT.md; hard-blocks P8.14)' and AGENTS.md:172 still says 'Autonomous Phase Runner Two-Tick Protocol (Phases 4 → 8, pre-P8.14)', whereas post-a7b8077 P8.14 does not exist, packages/cli/src/phase-runner.ts:19 hard-blocks P11.16, and TICK_PROMPT.md:3 specifies a 2-minute lock-gated schedule.",
+        "proposed_fix": "Update AGENTS.md:104 to '2-min Scheduled Automation' and 'hard-blocks P11.16', and AGENTS.md:172 to 'Phases 4 → 11, pre-P11.16' (keeping intentional git branch identifier auto/phases-4-8 untouched); add regression assertions banning 'P8.14' and 'Phases 4 → 8' in AGENTS.md inside packages/cli/test/pipeline.test.ts.",
+        "fixed": true,
+        "root_cause_fix": "Updated AGENTS.md:104 to 'native 2-min Scheduled Automation' and 'hard-blocks `P11.16`', and AGENTS.md:172 to 'Phases 4 → 11, pre-`P11.16`' (preserving intentional git branch identifier auto/phases-4-8 and CORE 10-min burst note on line 113 untouched); added regression assertions banning 'P8.14', 'Phases 4 → 8', 'Phases 4-8', and 'native 10-min Scheduled Automation' in AGENTS.md inside packages/cli/test/pipeline.test.ts."
+      },
+      {
+        "id": "D2",
+        "severity": "MEDIUM",
+        "category": "stale_pre_expansion_step_ref_p711_in_macro_dossiers",
+        "file": "content/macro/automation-demand-paradox.md",
+        "detail": "content/macro/automation-demand-paradox.md:7,214 and content/macro/historical-tech-bubbles-cliometrics.md:143 hand off analysis/bubble_cliometrics.py to non-existent step P7.11 (ROADMAP.md Phase 7 ends at P7.06). Post-a7b8077, analysis/bubble_cliometrics.py lives at P10.05 (ROADMAP.md:658-660). These were the remaining 3 of 5 non-existent step references across all active authored docs (the other 2 being D1's P8.14).",
+        "proposed_fix": "Update P7.11 to P10.05 in content/macro/automation-demand-paradox.md:7,214 (preserving historical P4.23 snapshot counts on line 7 untouched) and content/macro/historical-tech-bubbles-cliometrics.md:143; add regression assertions banning 'P7.11' and requiring 'P10.05' in both files inside packages/cli/test/pipeline.test.ts.",
+        "fixed": true,
+        "root_cause_fix": "Updated P7.11 to P10.05 in content/macro/automation-demand-paradox.md:7,214 (preserving historical P4.23 snapshot counts on line 7 verbatim) and content/macro/historical-tech-bubbles-cliometrics.md:143; added regression assertions banning 'P7.11' and requiring 'P10.05' in both files inside packages/cli/test/pipeline.test.ts."
+      },
+      {
+        "id": "D3",
+        "severity": "LOW",
+        "category": "stale_10_lens_diagram_label_in_spec_md",
+        "file": "SPEC.md",
+        "detail": "SPEC.md:169 Mermaid diagram node still reads 'UI[\"Astro Starlight + React 19\\n10-Lens Interactive Observatory\"]', contradicting SPEC.md:3,6,38,293,1122 which all specify '12-Lens Interactive Observatory' post-a7b8077.",
+        "proposed_fix": "Update SPEC.md:169 from '10-Lens Interactive Observatory' to '12-Lens Interactive Observatory'; add a regression assertion banning '10-Lens' in SPEC.md inside packages/cli/test/pipeline.test.ts.",
+        "fixed": true,
+        "root_cause_fix": "Updated SPEC.md:169 Mermaid node label from '10-Lens Interactive Observatory' to '12-Lens Interactive Observatory' matching SPEC.md:3,6,38,293,1122; added regression assertions banning '10-Lens' and requiring '12-Lens Interactive Observatory' in SPEC.md inside packages/cli/test/pipeline.test.ts."
+      }
+    ],
+    "ci_passed": true,
+    "commit_sha": null,
+    "notes": "Phase 5 Red-Team R3 Tick 2 remediated all 3 residual pre-expansion doc/diagram drift defects (0 HIGH, 2 MEDIUM, 1 LOW) uncovered by V01-V12 + orthogonal deep lenses L1/L2/L3 (15 checks) with zero data, schema, adapter, or SQLite mutations: 66,972 validated canonical records across 50/59 tables (prisma_logs: 129), 28,135 FTS5 rows, 58 JSON views, 59 JSON Schemas, 50 Parquet files (4,226,103 B), 1,996/1,996 local .md. bun run ci PASSED (385 pass / 0 fail / 88,905 expect() calls across 74 files, 0 Biome errors/warnings). Round 3 advances Phase 5 to Red-Team Round 4 (consecutive_zero_rounds: 0)."
   }
 ]
