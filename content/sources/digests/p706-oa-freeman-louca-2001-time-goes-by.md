@@ -1,0 +1,28 @@
+# As Time Goes By: From the Industrial Revolutions to the Information Revolution (OpenAlex W4213235867, 1438 cites)
+
+> **Provenance Notice**: Original factual analytical digest generated deterministically by `phase7-cards` (`storage_mode: structured_digest_only`). Contains strictly bibliographic metadata, provenance status, and cross-referenced canonical observations — zero copied copyrighted prose.
+
+## Source Metadata
+
+| Field | Value |
+| :--- | :--- |
+| **Source ID** | `src-p706-oa-freeman-louca-2001-time-goes-by` |
+| **Kind** | `paper` |
+| **Authors / Organization** | Chris Freeman, Francisco Louçã |
+| **Published** | `2002-03-07` |
+| **Captured** | `2026-12-29T10:14:02.803Z` |
+| **Canonical URL** | https://api.openalex.org/works/W4213235867 |
+| **License SPDX** | `CC0-1.0` |
+| **Storage Mode** | `structured_digest_only` |
+| **Content SHA-256** | `095096cfc9484863b77b9f291b0423b8833220545b9e6f45e04a6c6eb61fdcd8` |
+| **Capture Verification** | Verified against cached raw artifact SHA-256. |
+| **Citations / Velocity** | 1,438 total (57.5/yr via OpenAlex CC0) |
+
+## Linked Canonical Observations
+
+- **Total Linked Rows**: `1` (synthesis_findings: `1`)
+
+### Paper X Synthesis Findings (`synthesis_findings`)
+
+- `find-ring3a-long-duree-asymmetric-constraint-envelope-installation-collision-2026` (`P7.06`, `E4_EMPIRICAL_FORENSIC`): Ring 3A Capstone Verdict: AI Occupies an Asymmetric Installation-Phase Capital-vs.-State Constraint Envelope
+

@@ -7859,6 +7859,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       'packages/pipeline/src/adapters/phase4-cards.ts',
       'packages/pipeline/src/adapters/phase5-cards.ts',
       'packages/pipeline/src/adapters/phase6-cards.ts',
+      'packages/pipeline/src/adapters/phase7-cards.ts',
       'packages/cli/src/phase5-inventory.ts',
       'content/audits/phase5-coverage-inventory.md',
       'content/audits/structural-blockers-and-regimes.md',
@@ -10079,6 +10080,137 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(rep.errors.some((e) => e.message.includes('Pass 4bc Ring 3A continuity violation'))).toBe(true)
     } finally {
       rmSync(tmp, { recursive: true, force: true })
+    }
+  })
+
+  test('Phase 7 Wave 2: Passes 4ax and 4bc reject metadata_only regression and non-permissive full_markdown_snapshot', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p7w2-mode-lock-'))
+    try {
+      copyRepoToTmp(tmp)
+      const srcPath = join(tmp, 'data', 'observations', 'sources.jsonl')
+      const rows = readFileSync(srcPath, 'utf-8')
+        .trim()
+        .split('\n')
+        .map((l) => JSON.parse(l) as Record<string, unknown>)
+
+      const base = {
+        source_kind: 'policy_doc',
+        title: 'Synthetic Storage-Mode Regression Fixture',
+        authors_or_org: 'Test Org',
+        published_at: '2026-01-01',
+        captured_at: '2026-12-29T00:00:00Z',
+        wayback_url: null,
+        content_sha256: null,
+        local_path: null,
+        citation_count: null,
+        citation_velocity_per_yr: null
+      }
+      const extras = [
+        {
+          ...base,
+          source_id: 'src-p701-neg-metadata-only-regression',
+          canonical_url: 'https://example.org/p701-metadata-only-regression',
+          license_spdx: 'Public-Domain',
+          storage_mode: 'metadata_only'
+        },
+        {
+          ...base,
+          source_id: 'src-p701-neg-nonpermissive-snapshot',
+          canonical_url: 'https://example.org/p701-nonpermissive-snapshot',
+          license_spdx: 'All-Rights-Reserved-Metadata-Only',
+          storage_mode: 'full_markdown_snapshot'
+        },
+        {
+          ...base,
+          source_id: 'src-p706-neg-metadata-only-regression',
+          canonical_url: 'https://example.org/p706-metadata-only-regression',
+          license_spdx: 'All-Rights-Reserved-Metadata-Only',
+          storage_mode: 'metadata_only'
+        },
+        {
+          ...base,
+          source_id: 'src-p706-neg-nonpermissive-snapshot',
+          canonical_url: 'https://example.org/p706-nonpermissive-snapshot',
+          license_spdx: 'All-Rights-Reserved-Metadata-Only',
+          storage_mode: 'full_markdown_snapshot'
+        }
+      ]
+      writeFileSync(srcPath, `${[...rows, ...extras].map((r) => JSON.stringify(r)).join('\n')}\n`, 'utf-8')
+
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      for (const [sid, passPrefix] of [
+        ['src-p701-neg-metadata-only-regression', 'Pass 4ax src-p701-* provenance violation'],
+        ['src-p706-neg-metadata-only-regression', 'Pass 4bc src-p706-* provenance violation']
+      ] as const) {
+        expect(
+          rep.errors.some(
+            (e) =>
+              e.location.includes(sid) &&
+              e.message.includes(passPrefix) &&
+              e.message.includes('storage_mode must be "structured_digest_only" or permissive "full_markdown_snapshot"')
+          ),
+          `expected ${passPrefix} for ${sid}`
+        ).toBe(true)
+      }
+      for (const lineNum of [rows.length + 2, rows.length + 4]) {
+        expect(
+          rep.errors.some(
+            (e) =>
+              e.pass === 'schema' &&
+              e.location.endsWith(`sources.jsonl:${lineNum}`) &&
+              e.message.includes('storage_mode "full_markdown_snapshot" requires a permissive SPDX license')
+          ),
+          `expected Pass 1 schema rejection for non-permissive snapshot on sources.jsonl:${lineNum}`
+        ).toBe(true)
+      }
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  })
+
+  test('Phase 7 Wave 2: all src-p7w1-* rows pass local artifact, URL, and SHA-256 provenance hygiene', () => {
+    const srcPath = join(REPO_ROOT, 'data', 'observations', 'sources.jsonl')
+    const rows = readFileSync(srcPath, 'utf-8')
+      .trim()
+      .split('\n')
+      .map((l) => JSON.parse(l) as Record<string, unknown>)
+
+    const urlCounts = new Map<string, number>()
+    for (const row of rows) {
+      const url = typeof row.canonical_url === 'string' ? row.canonical_url : ''
+      if (url) urlCounts.set(url, (urlCounts.get(url) ?? 0) + 1)
+    }
+
+    const p7w1Rows = rows.filter((r) => typeof r.source_id === 'string' && r.source_id.startsWith('src-p7w1-'))
+    expect(p7w1Rows.length).toBe(8)
+    for (const row of p7w1Rows) {
+      const sid = String(row.source_id)
+      const url = String(row.canonical_url ?? '')
+      expect(
+        ['structured_digest_only', 'full_markdown_snapshot'].includes(String(row.storage_mode)),
+        `${sid} storage_mode`
+      ).toBe(true)
+      expect(typeof row.local_path === 'string' && row.local_path.length > 0, `${sid} local_path`).toBe(true)
+      expect(existsSync(join(REPO_ROOT, String(row.local_path))), `${sid} local file missing`).toBe(true)
+      expect(new URL(url).pathname).not.toBe('/')
+      expect(urlCounts.get(url), `${sid} duplicate URL`).toBe(1)
+      if (typeof row.content_sha256 === 'string') {
+        expect(/^[a-f0-9]{64}$/.test(row.content_sha256), `${sid} SHA hex`).toBe(true)
+        expect(/^([a-f0-9])\1{63}$/.test(row.content_sha256), `${sid} repeated SHA`).toBe(false)
+        const syntheticHash = createHash('sha256')
+          .update(
+            JSON.stringify({
+              canonical_url: row.canonical_url,
+              source_kind: row.source_kind,
+              title: row.title,
+              authors_or_org: row.authors_or_org,
+              published_at: row.published_at
+            })
+          )
+          .digest('hex')
+        expect(row.content_sha256).not.toBe(syntheticHash)
+      }
     }
   })
 })

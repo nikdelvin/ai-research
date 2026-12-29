@@ -39,6 +39,7 @@ import { paperEvalsAdapter } from './adapters/paper-evals.ts'
 import { phase4CardsAdapter } from './adapters/phase4-cards.ts'
 import { phase5CardsAdapter } from './adapters/phase5-cards.ts'
 import { phase6CardsAdapter } from './adapters/phase6-cards.ts'
+import { phase7CardsAdapter } from './adapters/phase7-cards.ts'
 import { ring1bCardsAdapter } from './adapters/ring1b-cards.ts'
 import { roboticsDeploymentsAdapter } from './adapters/robotics-deployments.ts'
 import { roboticsEconometricsAdapter } from './adapters/robotics-econometrics.ts'
@@ -187,6 +188,7 @@ export const ADAPTER_REGISTRY: readonly SyncAdapter[] = [
   roboticsTcoAdapter,
   phase5CardsAdapter,
   phase6CardsAdapter,
+  phase7CardsAdapter,
   jstMaddisonImfAdapter,
   unOecdAdapter,
   sipriDefenseAdapter,
@@ -287,6 +289,7 @@ export const runAdapter = async (adapter: SyncAdapter, options: RunAdapterOption
     'phase4-cards',
     'phase5-cards',
     'phase6-cards',
+    'phase7-cards',
     'model-cards',
     'hf-cards',
     'arxiv'
@@ -367,6 +370,7 @@ export * from './adapters/paper-evals.ts'
 export * from './adapters/phase4-cards.ts'
 export * from './adapters/phase5-cards.ts'
 export * from './adapters/phase6-cards.ts'
+export * from './adapters/phase7-cards.ts'
 export * from './adapters/ring1b-cards.ts'
 export * from './adapters/robotics-deployments.ts'
 export * from './adapters/robotics-econometrics.ts'

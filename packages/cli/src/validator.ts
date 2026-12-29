@@ -8472,7 +8472,6 @@ export const validateDataset = (rootDir: string): ValidationReport => {
         })
       }
       const p4axValidMode =
-        row.storage_mode === 'metadata_only' ||
         row.storage_mode === 'structured_digest_only' ||
         (row.storage_mode === 'full_markdown_snapshot' && PERMISSIVE_SNAPSHOT_SET.has(String(row.license_spdx ?? '')))
       if (!p4axValidMode) {
@@ -8480,7 +8479,7 @@ export const validateDataset = (rootDir: string): ValidationReport => {
           pass: 'policy',
           table: 'sources',
           location: loc,
-          message: `Pass 4ax src-p701-* provenance violation: invalid storage_mode "${String(row.storage_mode)}" for license "${String(row.license_spdx ?? '')}"`
+          message: `Pass 4ax src-p701-* provenance violation: storage_mode must be "structured_digest_only" or permissive "full_markdown_snapshot" (got "${String(row.storage_mode)}" for license "${String(row.license_spdx ?? '')}")`
         })
       }
       if (typeof row.content_sha256 === 'string') {
@@ -8921,14 +8920,14 @@ export const validateDataset = (rootDir: string): ValidationReport => {
         })
       }
       const isValidMode =
-        row.storage_mode === 'metadata_only' ||
+        row.storage_mode === 'structured_digest_only' ||
         (row.storage_mode === 'full_markdown_snapshot' && PERMISSIVE_SNAPSHOT_SET.has(String(row.license_spdx ?? '')))
       if (!isValidMode) {
         errors.push({
           pass: 'policy',
           table: 'sources',
           location: loc,
-          message: `Pass 4ay src-p702-* provenance violation: invalid storage_mode "${String(row.storage_mode)}" for license "${String(row.license_spdx ?? '')}"`
+          message: `Pass 4ay src-p702-* provenance violation: storage_mode must be "structured_digest_only" or permissive "full_markdown_snapshot" (got "${String(row.storage_mode)}" for license "${String(row.license_spdx ?? '')}")`
         })
       }
       if (typeof row.content_sha256 !== 'string' || !/^[a-f0-9]{64}$/.test(row.content_sha256)) {
@@ -9346,14 +9345,14 @@ export const validateDataset = (rootDir: string): ValidationReport => {
         })
       }
       const isValidMode =
-        row.storage_mode === 'metadata_only' ||
+        row.storage_mode === 'structured_digest_only' ||
         (row.storage_mode === 'full_markdown_snapshot' && PERMISSIVE_SNAPSHOT_SET.has(String(row.license_spdx ?? '')))
       if (!isValidMode) {
         errors.push({
           pass: 'policy',
           table: 'sources',
           location: loc,
-          message: `Pass 4az src-p703-* provenance violation: invalid storage_mode "${String(row.storage_mode)}" for license "${String(row.license_spdx ?? '')}"`
+          message: `Pass 4az src-p703-* provenance violation: storage_mode must be "structured_digest_only" or permissive "full_markdown_snapshot" (got "${String(row.storage_mode)}" for license "${String(row.license_spdx ?? '')}")`
         })
       }
       if (row.content_sha256 === null) {
@@ -9707,14 +9706,14 @@ export const validateDataset = (rootDir: string): ValidationReport => {
         })
       }
       const isValidMode =
-        row.storage_mode === 'metadata_only' ||
+        row.storage_mode === 'structured_digest_only' ||
         (row.storage_mode === 'full_markdown_snapshot' && PERMISSIVE_SNAPSHOT_SET.has(String(row.license_spdx ?? '')))
       if (!isValidMode) {
         errors.push({
           pass: 'policy',
           table: 'sources',
           location: loc,
-          message: `Pass 4ba src-p704-* provenance violation: invalid storage_mode "${String(row.storage_mode)}"`
+          message: `Pass 4ba src-p704-* provenance violation: storage_mode must be "structured_digest_only" or permissive "full_markdown_snapshot" (got "${String(row.storage_mode)}" for license "${String(row.license_spdx ?? '')}")`
         })
       }
       if (typeof row.content_sha256 !== 'string' || !/^[a-f0-9]{64}$/.test(row.content_sha256)) {
@@ -10260,14 +10259,14 @@ export const validateDataset = (rootDir: string): ValidationReport => {
         })
       }
       const isValidMode =
-        row.storage_mode === 'metadata_only' ||
+        row.storage_mode === 'structured_digest_only' ||
         (row.storage_mode === 'full_markdown_snapshot' && PERMISSIVE_SNAPSHOT_SET.has(String(row.license_spdx ?? '')))
       if (!isValidMode) {
         errors.push({
           pass: 'policy',
           table: 'sources',
           location: loc,
-          message: `Pass 4bb src-p705-* provenance violation: invalid storage_mode "${String(row.storage_mode)}"`
+          message: `Pass 4bb src-p705-* provenance violation: storage_mode must be "structured_digest_only" or permissive "full_markdown_snapshot" (got "${String(row.storage_mode)}" for license "${String(row.license_spdx ?? '')}")`
         })
       }
       if (typeof row.content_sha256 !== 'string' || !/^[a-f0-9]{64}$/.test(row.content_sha256)) {
@@ -10446,12 +10445,15 @@ export const validateDataset = (rootDir: string): ValidationReport => {
           message: `Pass 4bc src-p706-* invalid URL: "${url}"`
         })
       }
-      if (row.storage_mode !== 'metadata_only') {
+      const p4bcValidMode =
+        row.storage_mode === 'structured_digest_only' ||
+        (row.storage_mode === 'full_markdown_snapshot' && PERMISSIVE_SNAPSHOT_SET.has(String(row.license_spdx ?? '')))
+      if (!p4bcValidMode) {
         errors.push({
           pass: 'policy',
           table: 'sources',
           location: loc,
-          message: `Pass 4bc src-p706-* provenance violation: expected storage_mode "metadata_only", got "${String(row.storage_mode)}"`
+          message: `Pass 4bc src-p706-* provenance violation: storage_mode must be "structured_digest_only" or permissive "full_markdown_snapshot" (got "${String(row.storage_mode)}" for license "${String(row.license_spdx ?? '')}")`
         })
       }
       if (row.content_sha256 !== null) {
