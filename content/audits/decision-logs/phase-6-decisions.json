@@ -467,5 +467,124 @@
       "ROADMAP.md"
     ],
     "user_override_applied": false
+  },
+  {
+    "step_id": "P6.05",
+    "phase": 6,
+    "recorded_at": "2026-12-29",
+    "question_id": "P6.05-Q1",
+    "topic": "Ledger scope, behavioral alignment operationalization, (figure_id, topic) uniqueness, and zero-mutation boundary",
+    "question": "How should P6.05 operationalize the 3 revealed_action_alignment labels without ad hominem or mind-reading, prevent padded duplicate shifts, and bound mutations?",
+    "options": [
+      "(Recommended) Keep DATASET_MANIFEST.length === 59, FigureStanceShiftSchema .strict(), all 59 figures.yaml rows, all 105 relationships.jsonl rows, and all 346 orgs.yaml rows byte-untouched. Populate ~55-75 primary-cited, chronologically ordered longitudinal audit records (earlier_date < later_date, >= 2 unique source_ids anchoring both endpoints, unique (figure_id, topic) pairs) covering all 7/7 topics, all 3/3 revealed_action_alignment labels (consistent, evolved_openly, reversed_or_diverged operationalized strictly via observable public-record behavioral criteria with zero motive imputation), and >= 32 distinct canonical figures spanning all 7/7 cohorts.",
+      "Allow unlimited multiple rows per (figure_id, topic) and include unverified gossip or subjective motive scoring.",
+      "Restrict stance-shifts.jsonl solely to reversed_or_diverged cases without consistent or evolved_openly control records."
+    ],
+    "recommended_option": "(Recommended) Keep DATASET_MANIFEST.length === 59, FigureStanceShiftSchema .strict(), all 59 figures.yaml rows, all 105 relationships.jsonl rows, and all 346 orgs.yaml rows byte-untouched. Populate ~55-75 primary-cited, chronologically ordered longitudinal audit records (earlier_date < later_date, >= 2 unique source_ids anchoring both endpoints, unique (figure_id, topic) pairs) covering all 7/7 topics, all 3/3 revealed_action_alignment labels (consistent, evolved_openly, reversed_or_diverged operationalized strictly via observable public-record behavioral criteria with zero motive imputation), and >= 32 distinct canonical figures spanning all 7/7 cohorts.",
+    "chosen_option": "(Recommended) Keep DATASET_MANIFEST.length === 59, FigureStanceShiftSchema .strict(), all 59 figures.yaml rows, all 105 relationships.jsonl rows, and all 346 orgs.yaml rows byte-untouched. Populate ~55-75 primary-cited, chronologically ordered longitudinal audit records (earlier_date < later_date, >= 2 unique source_ids anchoring both endpoints, unique (figure_id, topic) pairs) covering all 7/7 topics, all 3/3 revealed_action_alignment labels (consistent, evolved_openly, reversed_or_diverged operationalized strictly via observable public-record behavioral criteria with zero motive imputation), and >= 32 distinct canonical figures spanning all 7/7 cohorts.",
+    "rationale": "Freezing figures.yaml, relationships.jsonl, and orgs.yaml protects Passes 4aq-4at, while unique (figure_id, topic) cells with balanced consistent/evolved_openly/reversed_or_diverged baselines prevent cherry-picking bias and enable clean stratified comparison across cohorts and topics.",
+    "reversibility": "easy",
+    "affected_files": [
+      "data/people/stance-shifts.jsonl",
+      "content/people/worldview-evolution-and-revealed-preferences.md"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P6.05",
+    "phase": 6,
+    "recorded_at": "2026-12-29",
+    "question_id": "P6.05-Q2",
+    "topic": "Live-cached src-p605-* primary provenance, reuse of canonical P4.17/P4.25/P6.01-P6.04 sources vs strict Finding #81 isolation, and dup_urls = 4 lock",
+    "question": "How should P6.05 source new longitudinal primary records while preserving exact 0-diff offline replays on all certified Phase 2-5 adapters?",
+    "options": [
+      "(Recommended) Leave phase4-cards, phase5-cards, ring1b-cards, and mechanisms.yaml completely untouched. Live-fetch and cache ~30-45 dedicated src-p605-* metadata_only PrimarySource rows under .cache/raw/people-stance-shifts/2026-12-29/ with real 64-hex SHA-256 hashes (honest null ONLY on WAF-403/429/JS-challenge/paywall hosts, zero bypass, zero synthetic SHAs, zero bare-root URLs, zero canonical_url collisions across all 2,192 existing rows so dup_urls = 4 exact). Require >= 2 unique source_ids per stance-shifts.jsonl row (new src-p605-* or directly applicable canonical P4.17/P4.25/P5.03/P6.01-P6.04 rows); strictly isolate Paper X Finding #81 (step_id P6.05) to src-p605-* exclusively. Append 1 PrismaScreeningLog (sweep-p605-stance-shifts, paper_id paper_7, 135 to 136).",
+      "Cite Phase 1-5 or src-p601..604-* source IDs inside Paper X Finding #81 and regenerate certified Phase 3-5 card digests.",
+      "Allow single-source stance shifts reusing only existing biographical sources without live-caching dated earlier-vs-later primary speeches, charters, or policy revisions."
+    ],
+    "recommended_option": "(Recommended) Leave phase4-cards, phase5-cards, ring1b-cards, and mechanisms.yaml completely untouched. Live-fetch and cache ~30-45 dedicated src-p605-* metadata_only PrimarySource rows under .cache/raw/people-stance-shifts/2026-12-29/ with real 64-hex SHA-256 hashes (honest null ONLY on WAF-403/429/JS-challenge/paywall hosts, zero bypass, zero synthetic SHAs, zero bare-root URLs, zero canonical_url collisions across all 2,192 existing rows so dup_urls = 4 exact). Require >= 2 unique source_ids per stance-shifts.jsonl row (new src-p605-* or directly applicable canonical P4.17/P4.25/P5.03/P6.01-P6.04 rows); strictly isolate Paper X Finding #81 (step_id P6.05) to src-p605-* exclusively. Append 1 PrismaScreeningLog (sweep-p605-stance-shifts, paper_id paper_7, 135 to 136).",
+    "chosen_option": "(Recommended) Leave phase4-cards, phase5-cards, ring1b-cards, and mechanisms.yaml completely untouched. Live-fetch and cache ~30-45 dedicated src-p605-* metadata_only PrimarySource rows under .cache/raw/people-stance-shifts/2026-12-29/ with real 64-hex SHA-256 hashes (honest null ONLY on WAF-403/429/JS-challenge/paywall hosts, zero bypass, zero synthetic SHAs, zero bare-root URLs, zero canonical_url collisions across all 2,192 existing rows so dup_urls = 4 exact). Require >= 2 unique source_ids per stance-shifts.jsonl row (new src-p605-* or directly applicable canonical P4.17/P4.25/P5.03/P6.01-P6.04 rows); strictly isolate Paper X Finding #81 (step_id P6.05) to src-p605-* exclusively. Append 1 PrismaScreeningLog (sweep-p605-stance-shifts, paper_id paper_7, 135 to 136).",
+    "rationale": "Mirrors P6.01-P6.04 proven zero-drift isolation (0 adapter edits, 0-diff offline replays on certified Phase 2-5 cards adapters, exact dup_urls = 4) while mechanically requiring paired earlier-and-later primary documentation for every audited shift.",
+    "reversibility": "easy",
+    "affected_files": [
+      "data/people/stance-shifts.jsonl",
+      "data/observations/sources.jsonl",
+      "data/audits/prisma-logs.jsonl",
+      "data/synthesis/findings.jsonl"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P6.05",
+    "phase": 6,
+    "recorded_at": "2026-12-29",
+    "question_id": "P6.05-Q3",
+    "topic": "SQLite View #59 v_figure_stance_shifts and deterministic zero-dependency revealed-preference analyzer (analyze:stance-shifts)",
+    "question": "Should P6.05 add SQLite View #59 v_figure_stance_shifts and a zero-dependency CLI analyzer coupling figure_stance_shifts with live P4.17, P4.25, P5.03, and P6.04 SQLite tables, or calculate cross-tabs manually in Markdown?",
+    "options": [
+      "(Recommended) Append SQLite View #59 v_figure_stance_shifts to packages/cli/src/db-builder.ts (58 to 59 SQL views; 59 to 60 JSON exports incl. summary.json; update sole assertion in packages/cli/test/pipeline.test.ts:141 from 59 to 60) and add zero-dep packages/cli/src/stance-shifts.ts + CLI command bun run analyze:stance-shifts [--json] + packages/cli/test/stance-shifts.test.ts computing strictly stratified metrics (pooledCrossTopicHypocrisyScore: null), 7x3 topic and cohort matrices (primary and all-cohort), institutional-role stratification, live SQLite joins to v_claim_audits, structured_financing_deals, v_governance_forensics_sbc, and v_figure_relationships, and 3 symmetric hypothesis tests (H1-H3).",
+      "Leave db-builder.ts at 58 SQL views and tabulate stance-shift percentages manually in Markdown prose.",
+      "Collapse all 7 topics into a single weighted per-person hypocrisy index."
+    ],
+    "recommended_option": "(Recommended) Append SQLite View #59 v_figure_stance_shifts to packages/cli/src/db-builder.ts (58 to 59 SQL views; 59 to 60 JSON exports incl. summary.json; update sole assertion in packages/cli/test/pipeline.test.ts:141 from 59 to 60) and add zero-dep packages/cli/src/stance-shifts.ts + CLI command bun run analyze:stance-shifts [--json] + packages/cli/test/stance-shifts.test.ts computing strictly stratified metrics (pooledCrossTopicHypocrisyScore: null), 7x3 topic and cohort matrices (primary and all-cohort), institutional-role stratification, live SQLite joins to v_claim_audits, structured_financing_deals, v_governance_forensics_sbc, and v_figure_relationships, and 3 symmetric hypothesis tests (H1-H3).",
+    "chosen_option": "(Recommended) Append SQLite View #59 v_figure_stance_shifts to packages/cli/src/db-builder.ts (58 to 59 SQL views; 59 to 60 JSON exports incl. summary.json; update sole assertion in packages/cli/test/pipeline.test.ts:141 from 59 to 60) and add zero-dep packages/cli/src/stance-shifts.ts + CLI command bun run analyze:stance-shifts [--json] + packages/cli/test/stance-shifts.test.ts computing strictly stratified metrics (pooledCrossTopicHypocrisyScore: null), 7x3 topic and cohort matrices (primary and all-cohort), institutional-role stratification, live SQLite joins to v_claim_audits, structured_financing_deals, v_governance_forensics_sbc, and v_figure_relationships, and 3 symmetric hypothesis tests (H1-H3).",
+    "rationale": "Eliminates manual arithmetic drift, feeds static v_figure_stance_shifts.json directly into the future Observatory, preserves zero external dependencies (AGENTS.md section 5), and forbids ad-hoc cross-topic moral scoring in favor of transparent stratified contingency tables.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/cli/src/db-builder.ts",
+      "packages/cli/src/stance-shifts.ts",
+      "packages/cli/src/index.ts",
+      "package.json",
+      "packages/cli/test/stance-shifts.test.ts",
+      "packages/cli/test/pipeline.test.ts"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P6.05",
+    "phase": 6,
+    "recorded_at": "2026-12-29",
+    "question_id": "P6.05-Q4",
+    "topic": "Validator Pass 4au mechanical chronology, dual-source, uniqueness, Goldwater/PII, coverage, dossier, and provenance locks",
+    "question": "How should CI validation mechanically block inverted dates, single-source longitudinal claims, duplicate (figure_id, topic) rows, Goldwater/PII prose leaks, incomplete topic/alignment/cohort coverage, src-p605-* provenance defects, and Finding #81 cross-phase bleed without breaking minimal synthetic fixtures?",
+    "options": [
+      "(Recommended) Append Validator Pass 4au immediately after Pass 4at in packages/cli/src/validator.ts (row-level hygiene checks active when figure_stance_shifts.length > 0, full-ledger coverage and dossier locks gated on >= 40 rows, src-p605-* and P6.05 finding checks active when matching rows exist) + targeted negative unit tests in packages/cli/test/pipeline.test.ts enforcing 6 invariants: (1) strict chronology (earlier_date < later_date) and later_date <= 2026-12-31; (2) >= 2 unique source_ids and unique (figure_id, topic) pairs; (3) Goldwater-Rule clinical/PII scan across earlier_stated_position, later_stated_or_revealed_position, and catalyst_event; (4) 7/7 topics, 3/3 alignments, >= 32 distinct figures spanning all 7/7 cohorts, dossier disk existence, and zero local file:// URIs; (5) src-p605-* provenance lock; and (6) P6.05 finding completeness and src-p605-* isolation lock.",
+      "Rely solely on Zod schema parsing and manifest FKs without chronology, dual-source, uniqueness, Goldwater, coverage, or provenance guards.",
+      "Gate every Pass 4au check unconditionally on >= 40 rows so minimal synthetic test fixtures fail."
+    ],
+    "recommended_option": "(Recommended) Append Validator Pass 4au immediately after Pass 4at in packages/cli/src/validator.ts (row-level hygiene checks active when figure_stance_shifts.length > 0, full-ledger coverage and dossier locks gated on >= 40 rows, src-p605-* and P6.05 finding checks active when matching rows exist) + targeted negative unit tests in packages/cli/test/pipeline.test.ts enforcing 6 invariants: (1) strict chronology (earlier_date < later_date) and later_date <= 2026-12-31; (2) >= 2 unique source_ids and unique (figure_id, topic) pairs; (3) Goldwater-Rule clinical/PII scan across earlier_stated_position, later_stated_or_revealed_position, and catalyst_event; (4) 7/7 topics, 3/3 alignments, >= 32 distinct figures spanning all 7/7 cohorts, dossier disk existence, and zero local file:// URIs; (5) src-p605-* provenance lock; and (6) P6.05 finding completeness and src-p605-* isolation lock.",
+    "chosen_option": "(Recommended) Append Validator Pass 4au immediately after Pass 4at in packages/cli/src/validator.ts (row-level hygiene checks active when figure_stance_shifts.length > 0, full-ledger coverage and dossier locks gated on >= 40 rows, src-p605-* and P6.05 finding checks active when matching rows exist) + targeted negative unit tests in packages/cli/test/pipeline.test.ts enforcing 6 invariants: (1) strict chronology (earlier_date < later_date) and later_date <= 2026-12-31; (2) >= 2 unique source_ids and unique (figure_id, topic) pairs; (3) Goldwater-Rule clinical/PII scan across earlier_stated_position, later_stated_or_revealed_position, and catalyst_event; (4) 7/7 topics, 3/3 alignments, >= 32 distinct figures spanning all 7/7 cohorts, dossier disk existence, and zero local file:// URIs; (5) src-p605-* provenance lock; and (6) P6.05 finding completeness and src-p605-* isolation lock.",
+    "rationale": "Mirrors Passes 4aq-4at, mechanically enforces dual-source longitudinal rigor and Goldwater compliance across all prose fields, and isolates minimal test fixtures cleanly from corpus-completeness floors.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/cli/src/validator.ts",
+      "packages/cli/test/pipeline.test.ts"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P6.05",
+    "phase": 6,
+    "recorded_at": "2026-12-29",
+    "question_id": "P6.05-Q5",
+    "topic": "Epistemic-neutrality rubric, 8-section monograph, fiduciary and commercial-consistency counter-evidence, P6.06 handoff, and Paper X Finding #81",
+    "question": "What rubric, synthesis thesis, counter-evidence standard, and P6.06 boundary should govern P6.05?",
+    "options": [
+      "(Recommended) Open content/people/worldview-evolution-and-revealed-preferences.md with the formal Goldwater-Rule, Anti-Doxxing, Epistemic-Neutrality & Non-Investment-Advice Compliance Banner. Author an 8-section SQLite- and analyze:stance-shifts-anchored monograph spotlighting the Commercial Capital-Intensity vs. Stated-Ideal Divergence Asymmetry paired symmetrically with Steelmanned Fiduciary Adaptation, Competitive-Survival Pressure & Commercial Consistency Controls (Huang, C.C. Wei, Morris Chang, Liang Wenfeng, Wang Xingxing, LeCun — P6.06 input). Append Paper X Finding #81 (find-worldview-evolution-commercial-incentive-divergence-asymmetry-2026, step_id P6.05, cross_ring_paradox, E2_DISCLOSED_QUALITATIVE, src-p605-* exclusively). Leave content/people/agency-vs-structure-synthesis.md untouched for P6.06, update ATTRIBUTION.md and AGENTS.md, and mark P6.05 [x] (5/6) in ROADMAP.md.",
+      "Treat every corporate governance or policy pivot as bad-faith hypocrisy without distinguishing fiduciary adaptation or auditing commercial consistent controls.",
+      "Begin drafting content/people/agency-vs-structure-synthesis.md inside P6.05."
+    ],
+    "recommended_option": "(Recommended) Open content/people/worldview-evolution-and-revealed-preferences.md with the formal Goldwater-Rule, Anti-Doxxing, Epistemic-Neutrality & Non-Investment-Advice Compliance Banner. Author an 8-section SQLite- and analyze:stance-shifts-anchored monograph spotlighting the Commercial Capital-Intensity vs. Stated-Ideal Divergence Asymmetry paired symmetrically with Steelmanned Fiduciary Adaptation, Competitive-Survival Pressure & Commercial Consistency Controls (Huang, C.C. Wei, Morris Chang, Liang Wenfeng, Wang Xingxing, LeCun — P6.06 input). Append Paper X Finding #81 (find-worldview-evolution-commercial-incentive-divergence-asymmetry-2026, step_id P6.05, cross_ring_paradox, E2_DISCLOSED_QUALITATIVE, src-p605-* exclusively). Leave content/people/agency-vs-structure-synthesis.md untouched for P6.06, update ATTRIBUTION.md and AGENTS.md, and mark P6.05 [x] (5/6) in ROADMAP.md.",
+    "chosen_option": "(Recommended) Open content/people/worldview-evolution-and-revealed-preferences.md with the formal Goldwater-Rule, Anti-Doxxing, Epistemic-Neutrality & Non-Investment-Advice Compliance Banner. Author an 8-section SQLite- and analyze:stance-shifts-anchored monograph spotlighting the Commercial Capital-Intensity vs. Stated-Ideal Divergence Asymmetry paired symmetrically with Steelmanned Fiduciary Adaptation, Competitive-Survival Pressure & Commercial Consistency Controls (Huang, C.C. Wei, Morris Chang, Liang Wenfeng, Wang Xingxing, LeCun — P6.06 input). Append Paper X Finding #81 (find-worldview-evolution-commercial-incentive-divergence-asymmetry-2026, step_id P6.05, cross_ring_paradox, E2_DISCLOSED_QUALITATIVE, src-p605-* exclusively). Leave content/people/agency-vs-structure-synthesis.md untouched for P6.06, update ATTRIBUTION.md and AGENTS.md, and mark P6.05 [x] (5/6) in ROADMAP.md.",
+    "rationale": "Upholds SPEC.md section 14 zero-ad-hominem standards, explicitly separates transparent scientific Bayesian updating from structural commercial-incentive divergence, isolates Finding #81 to src-p605-*, and supplies a clean quantitative input matrix to P6.06.",
+    "reversibility": "easy",
+    "affected_files": [
+      "content/people/worldview-evolution-and-revealed-preferences.md",
+      "data/synthesis/findings.jsonl",
+      "ATTRIBUTION.md",
+      "AGENTS.md",
+      "ROADMAP.md"
+    ],
+    "user_override_applied": false
   }
 ]
