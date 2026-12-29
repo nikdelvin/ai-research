@@ -10396,6 +10396,296 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     }
   }
 
+  // Pass 4bc: P7.06 Ring 3A Capstone Synthesis provenance, zero-unreferenced linkage, 6-pillar monograph coverage & continuity locks
+  const p4bcSources = parsed.sources.filter(
+    (r) => typeof r.source_id === 'string' && r.source_id.startsWith('src-p706-')
+  )
+  const p706Findings = parsed.synthesis_findings.filter((r) => r.step_id === 'P7.06')
+  const p4bcBashDollarRe = /(?:^|[\s(])[+-]?\.\d+[BMKT]\b/
+  const p4bcLocalUriRe = /file:\/\/\/(?:Users|home)\//
+
+  if (p4bcSources.length > 0) {
+    const p4bcAllUrlOwners = new Map<string, string[]>()
+    for (const row of parsed.sources) {
+      const url = typeof row.canonical_url === 'string' ? row.canonical_url : ''
+      if (url.length === 0) continue
+      const arr = p4bcAllUrlOwners.get(url) ?? []
+      arr.push(String(row.source_id ?? '?'))
+      p4bcAllUrlOwners.set(url, arr)
+    }
+
+    for (const row of p4bcSources) {
+      const sid = String(row.source_id ?? '?')
+      const loc = `${loaded.sources.filePath}#${sid}`
+      const url = typeof row.canonical_url === 'string' ? row.canonical_url : ''
+      const owners = p4bcAllUrlOwners.get(url) ?? []
+      if (owners.length > 1) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4bc src-p706-* duplicate URL violation: "${url}" shared by ${owners.join(', ')}`
+        })
+      }
+      try {
+        if (new URL(url).pathname === '/') {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message: `Pass 4bc src-p706-* bare-root URL violation: "${url}"`
+          })
+        }
+      } catch {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4bc src-p706-* invalid URL: "${url}"`
+        })
+      }
+      if (row.storage_mode !== 'metadata_only') {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4bc src-p706-* provenance violation: expected storage_mode "metadata_only", got "${String(row.storage_mode)}"`
+        })
+      }
+      if (row.content_sha256 !== null) {
+        if (typeof row.content_sha256 !== 'string' || !/^[a-f0-9]{64}$/.test(row.content_sha256)) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message: `Pass 4bc src-p706-* SHA-256 violation: expected lowercase 64-hex content_sha256 or null on "${sid}"`
+          })
+        } else {
+          const syntheticHash = createHash('sha256')
+            .update(
+              JSON.stringify({
+                canonical_url: row.canonical_url,
+                source_kind: row.source_kind,
+                title: row.title,
+                authors_or_org: row.authors_or_org,
+                published_at: row.published_at
+              })
+            )
+            .digest('hex')
+          if (row.content_sha256 === syntheticHash) {
+            errors.push({
+              pass: 'policy',
+              table: 'sources',
+              location: loc,
+              message:
+                'Pass 4bc src-p706-* zero-synthetic-JSON-SHA guard violation: content_sha256 matches synthetic JSON.stringify metadata hash'
+            })
+          }
+        }
+      }
+    }
+  }
+
+  if (p4bcSources.length > 0 && p706Findings.length > 0) {
+    const citedP706Ids = new Set<string>()
+    for (const f of p706Findings) {
+      if (Array.isArray(f.source_ids)) {
+        for (const sid of f.source_ids) {
+          if (typeof sid === 'string') citedP706Ids.add(sid)
+        }
+      }
+    }
+    for (const row of p4bcSources) {
+      const sid = String(row.source_id ?? '?')
+      if (!citedP706Ids.has(sid)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: `${loaded.sources.filePath}#${sid}`,
+          message: `Pass 4bc zero-unreferenced src-p706-* linkage violation: "${sid}" is not cited by any P7.06 synthesis_findings row`
+        })
+      }
+    }
+  }
+
+  if (p706Findings.length > 0) {
+    for (const row of p706Findings) {
+      const fid = String(row.finding_id ?? '?')
+      const loc = `${loaded.synthesis_findings.filePath}#${fid}`
+      const srcIds = Array.isArray(row.source_ids)
+        ? row.source_ids.filter((v): v is string => typeof v === 'string')
+        : []
+      if (srcIds.length === 0 || srcIds.some((sid) => !sid.startsWith('src-p706-'))) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: loc,
+          message: `Pass 4bc Paper X P7.06 source isolation violation: all source_ids must start with "src-p706-" (got ${JSON.stringify(srcIds)})`
+        })
+      }
+      const rings = Array.isArray(row.rings) ? row.rings.filter((v): v is string => typeof v === 'string') : []
+      const distinctRings = new Set(rings)
+      if (!distinctRings.has('3') || distinctRings.size < 3) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: loc,
+          message: `Pass 4bc Paper X P7.06 multi-ring violation: expected ring "3" plus >= 2 other distinct ring codes (got ${JSON.stringify(rings)})`
+        })
+      }
+      const counterEv =
+        typeof row.counter_evidence_and_limits === 'string' ? row.counter_evidence_and_limits.trim() : ''
+      const falsify = typeof row.falsification_trigger === 'string' ? row.falsification_trigger.trim() : ''
+      if (counterEv.length === 0 || falsify.length === 0) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: loc,
+          message:
+            'Pass 4bc Paper X P7.06 hygiene violation: requires non-empty counter_evidence_and_limits and falsification_trigger'
+        })
+      }
+      for (const [k, v] of Object.entries(row)) {
+        if (typeof v === 'string' && p4bcBashDollarRe.test(v)) {
+          errors.push({
+            pass: 'policy',
+            table: 'synthesis_findings',
+            location: `${loc}.${k}`,
+            message: `Pass 4bc Paper X P7.06 hygiene violation: bash-$-corrupted magnitude token in "${v.slice(0, 120)}"`
+          })
+        }
+      }
+    }
+
+    const p4bcMonographRel = 'content/macro/long-duree-geopolitics-and-metascience.md'
+    const p4bcMonographAbs = join(rootDir, p4bcMonographRel)
+    if (!existsSync(p4bcMonographAbs)) {
+      errors.push({
+        pass: 'policy',
+        table: 'synthesis_findings',
+        location: p4bcMonographRel,
+        message: `Pass 4bc monograph lock violation: missing "${p4bcMonographRel}"`
+      })
+    } else {
+      const monoText = readFileSync(p4bcMonographAbs, 'utf-8')
+      if (Buffer.byteLength(monoText, 'utf-8') < 4000) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: p4bcMonographRel,
+          message: `Pass 4bc monograph lock violation: "${p4bcMonographRel}" is shorter than 4000 bytes`
+        })
+      }
+      if (p4bcLocalUriRe.test(monoText)) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: p4bcMonographRel,
+          message: `Pass 4bc monograph portability violation: local workstation file:// URI found in "${p4bcMonographRel}"`
+        })
+      }
+      if (monoText.includes('\uFFFD')) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: p4bcMonographRel,
+          message: `Pass 4bc monograph encoding violation: replacement char U+FFFD found in "${p4bcMonographRel}"`
+        })
+      }
+      for (let i = 0; i < monoText.length; i += 1) {
+        const code = monoText.charCodeAt(i)
+        if ((code >= 0 && code <= 8) || code === 11 || code === 12 || (code >= 14 && code <= 31)) {
+          errors.push({
+            pass: 'policy',
+            table: 'synthesis_findings',
+            location: p4bcMonographRel,
+            message: `Pass 4bc monograph encoding violation: disallowed control char 0x${code.toString(16)} in "${p4bcMonographRel}"`
+          })
+          break
+        }
+      }
+      if (p4bcBashDollarRe.test(monoText)) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: p4bcMonographRel,
+          message: `Pass 4bc monograph hygiene violation: bash-$-corrupted magnitude token in "${p4bcMonographRel}"`
+        })
+      }
+      const requiredPillars = [
+        'Kondratiev',
+        'Perez',
+        'Sovereign Defense Floor',
+        'Taiwan',
+        'China',
+        'Apprenticeship Cliff',
+        'Metascience',
+        'Steelmanned',
+        'Falsification'
+      ] as const
+      for (const kw of requiredPillars) {
+        if (!monoText.includes(kw)) {
+          errors.push({
+            pass: 'policy',
+            table: 'synthesis_findings',
+            location: p4bcMonographRel,
+            message: `Pass 4bc monograph 6-pillar coverage violation: missing required keyword "${kw}"`
+          })
+        }
+      }
+    }
+
+    const cnSpofCount = parsed.supply_chokepoints.filter((r) => r.china_parallel_status !== null).length
+    if (parsed.long_waves.length < 7) {
+      errors.push({
+        pass: 'policy',
+        table: 'long_waves',
+        location: loaded.long_waves.filePath,
+        message: `Pass 4bc Ring 3A continuity violation: expected >= 7 long_waves rows, got ${parsed.long_waves.length}`
+      })
+    }
+    if (parsed.sovereign_macro.length < 3100) {
+      errors.push({
+        pass: 'policy',
+        table: 'sovereign_macro',
+        location: loaded.sovereign_macro.filePath,
+        message: `Pass 4bc Ring 3A continuity violation: expected >= 3100 sovereign_macro rows, got ${parsed.sovereign_macro.length}`
+      })
+    }
+    if (parsed.demographics_fiscal.length < 5300) {
+      errors.push({
+        pass: 'policy',
+        table: 'demographics_fiscal',
+        location: loaded.demographics_fiscal.filePath,
+        message: `Pass 4bc Ring 3A continuity violation: expected >= 5300 demographics_fiscal rows, got ${parsed.demographics_fiscal.length}`
+      })
+    }
+    if (parsed.defense_budgets.length < 1700) {
+      errors.push({
+        pass: 'policy',
+        table: 'defense_budgets',
+        location: loaded.defense_budgets.filePath,
+        message: `Pass 4bc Ring 3A continuity violation: expected >= 1700 defense_budgets rows, got ${parsed.defense_budgets.length}`
+      })
+    }
+    if (parsed.metascience_tfp.length < 1650) {
+      errors.push({
+        pass: 'policy',
+        table: 'metascience_tfp',
+        location: loaded.metascience_tfp.filePath,
+        message: `Pass 4bc Ring 3A continuity violation: expected >= 1650 metascience_tfp rows, got ${parsed.metascience_tfp.length}`
+      })
+    }
+    if (parsed.supply_chokepoints.length !== 19 || cnSpofCount !== 19) {
+      errors.push({
+        pass: 'policy',
+        table: 'supply_chokepoints',
+        location: loaded.supply_chokepoints.filePath,
+        message: `Pass 4bc Ring 3A continuity violation: expected 19/19 supply_chokepoints with non-null china_parallel_status, got ${cnSpofCount}/${parsed.supply_chokepoints.length}`
+      })
+    }
+  }
+
   const totalRows = Object.values(counts).reduce((acc, n) => acc + n, 0)
 
   return {

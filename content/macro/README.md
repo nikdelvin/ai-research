@@ -86,3 +86,21 @@ Live topology: **`19` nodes (`19/19` audited: `16` Ring 2 + `3` Layer-6 Ring 2B 
 | `bun run analyze:demand [--json]` | [`automation-demand.ts`](../../packages/cli/src/automation-demand.ts) | `16` live indicators, Acemoglu–Restrepo CES / Hulten, Jevons, Kaleckian MPC & fiscal shock |
 
 - **Cross-Ring Indexes**: [Ring 2B Robotics & Labor](../robotics/README.md) · [Ring 3B Figures Behind](../people/README.md) · [Ring 4 Audits & Blockers/Regimes](../audits/README.md) · [Tier-1 Model Dossiers](../models/README.md) · [Structural Blockers & Regimes](../audits/structural-blockers-and-regimes.md) · [`SPEC.md` §8](../../SPEC.md)
+
+---
+
+## 5. Ring 3A Monographs & Analytical CLI Suites (`P7.01`–`P7.06`, `6` Files)
+
+| Step | Ring 3A Monograph Dossier | Primary SQLite View(s) | Core Empirical Scope |
+| :---: | :--- | :--- | :--- |
+| `P7.01` | [Sovereign Debt & Fiscal Headroom (`1870–2026`)](./sovereign-debt-fiscal-headroom-1870-2026.md) | `v_sovereign_macro_headroom` | `3,144` rows across `21` economies (`18` JST + `CN, KR, IN`); `US` headroom `+6.18%→-3.23%` |
+| `P7.02` | [Demographics & Labor-Tax Collision (`1950–2100`)](./demographics-labor-tax-collision-1950-2100.md) | `v_demographics_fiscal_stress` | `5,346` rows across `36` entities (`UN WPP 2024` + `OECD S13`); `OECD 2024` narrow `51.07%` vs. narrow+VAT `71.42%` |
+| `P7.03` | [Sovereign Defense Floor (`1949–2026`)](./sovereign-defense-floor-1949-2026.md) | `v_sovereign_defense_floor` | `1,702` rows across `26` entities (`SIPRI v1.2` + `WB EUU/WLD`); `$2,886.57B` headline vs. `2.61%` US AI floor |
+| `P7.04` | [China Sovereign Silicon & Open-Weight Weapon](./china-sovereign-silicon-open-weight-weapon.md) | `v_china_parallel_stack_audit` | `19/19` SPOFs audited; `2026-Q2` `25.99×` domestic scaling (`3.71%` global / `75.00%` CN), `8.77×–40.32×` squeeze |
+| `P7.05` | [Metascience TFP & Critical Minerals (`1950–2026`)](./metascience-tfp-and-critical-minerals-1950-2026.md) | `v_metascience_tfp_and_minerals` | `1,668` rows (`1,660` coalesced, `25` entities); `PWT 11.0`, `BLS +1.1%/yr`, `FDA 2026=61`, `USGS MCS 2026` |
+| **`P7.06`** | **[Long-Durée Cycles, Geopolitics, China Stack, Apprenticeship Cliff & Metascience TFP](./long-duree-geopolitics-and-metascience.md)** | **`v_long_duree_ring3_synthesis`** | **Ring 3A capstone (`26` entities, `H1–H6`, `pooledLongDureeStressScore: null`, `P8.04` handoff, Finding `#88`)** |
+
+| Command | Owning Engine | Scope |
+| :--- | :--- | :--- |
+| `bun run analyze:china-stack [--json]` | [`china-stack-analysis.ts`](../../packages/cli/src/china-stack-analysis.ts) | `19/19` SPOFs, complete `<= 2026-Q2` 6-vendor chip panel, paid API squeeze, `L2→L1` license audit |
+| `bun run analyze:long-duree [--json]` | [`long-duree-synthesis.ts`](../../packages/cli/src/long-duree-synthesis.ts) | `26`-entity Ring 3A scoreboard, `6` prerequisite analyzers read-only, `H1–H6` & `2030/2040` Regime `A–E` coupling |

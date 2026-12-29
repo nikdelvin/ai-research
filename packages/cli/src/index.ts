@@ -30,6 +30,7 @@ import { analyzeDualFrontEquilibrium, formatDualFrontSummary } from './dual-fron
 import { analyzeEcologicalValidity } from './ecological-validity.ts'
 import { FORECAST_DOMAINS, scoreForecasts } from './forecast-scorer.ts'
 import { analyzeIdentityMilitary } from './identity-military.ts'
+import { analyzeLongDuree, formatLongDureeReport } from './long-duree-synthesis.ts'
 import { analyzeMacroDebt } from './macro-debt-analysis.ts'
 import { buildModelCoverageInventory, writeModelInventoryArtifacts } from './model-inventory.ts'
 import { exportParquet } from './parquet-exporter.ts'
@@ -119,6 +120,7 @@ Usage:
   bun run analyze:stance-shifts [--json]                        Run Ring 3B P6.05 longitudinal worldview evolution & stated-vs-revealed-preference audit suite
   bun run analyze:agency-structure [--json]                     Run Ring 3B P6.06 agency-vs-structure cross-ring synthesis & 8-case counterfactual suite
   bun run analyze:china-stack [--json]                          Run Ring 3A P7.04 China parallel silicon stack & open-weight margin squeeze suite
+  bun run analyze:long-duree [--json]                           Run Ring 3A P7.06 6-pillar capstone synthesis, H1-H6 & Regime A-E coupling suite
   bun run inventory:models [--json] [--write] [--html <path>]   Generate 5-state epistemic 1,199-model coverage inventory & gap audit
   bun run inventory:ring1b [--json] [--write] [--html <path>]   Generate 5-domain Ring 1B epistemic coverage inventory & HTML explorer
   bun run inventory:phase4 [--json] [--write] [--html <path>]   Generate 11-domain Phase 4 epistemic coverage inventory & HTML explorer
@@ -1590,6 +1592,40 @@ const main = async (): Promise<void> => {
         count: s.count,
         gap_min: s.minGapLowYears,
         gap_max: s.maxGapHighYears
+      }))
+    )
+    return
+  }
+
+  if (command === 'analyze:long-duree') {
+    const jsonFlag = args.includes('--json')
+    if (!existsSync(dbPath)) {
+      console.error(`Database not found at ${dbPath}. Run "bun run build:db" first.`)
+      process.exit(1)
+    }
+    const report = analyzeLongDuree(dbPath)
+    if (jsonFlag) {
+      console.log(JSON.stringify(report, null, 2))
+      return
+    }
+    console.log(formatLongDureeReport(report))
+    console.table(
+      report.hypotheses.map((h) => ({
+        id: h.id,
+        verdict: h.verdict,
+        pillar: h.pillar
+      }))
+    )
+    console.table(
+      report.collisionMatrix.map((r) => ({
+        iso2: r.country_iso2,
+        d99: r.debt1999PctGdp,
+        d26: r.debt2026PctGdp,
+        headroom26: r.fiscalHeadroom2026Pct,
+        wa40: r.waPopIdx2040,
+        wa50: r.waPopIdx2050,
+        mil25_b: r.milSpend2025UsdB,
+        sov_ai_pct: r.latestSovereignAiPctCapex
       }))
     )
     return

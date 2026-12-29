@@ -139,7 +139,16 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(existsSync(dbResult.dbPath)).toBe(true)
       expect(existsSync(dbResult.croissantPath)).toBe(true)
       expect(dbResult.ftsIndexedRows).toBeGreaterThanOrEqual(200)
-      expect(dbResult.viewsWritten.length).toBe(66)
+      expect(dbResult.viewsWritten.length).toBe(67)
+      expect(existsSync(join(tmpDist, 'views', 'v_long_duree_ring3_synthesis.json'))).toBe(true)
+      const ring3Rows = JSON.parse(
+        readFileSync(join(tmpDist, 'views', 'v_long_duree_ring3_synthesis.json'), 'utf-8')
+      ) as { country_iso2: string; debt_pct_gdp_2026: number | null; mil_spend_2025_usd_b: number | null }[]
+      expect(ring3Rows.length).toBe(26)
+      expect(new Set(ring3Rows.map((r) => r.country_iso2)).size).toBe(26)
+      for (const reqIso of ['US', 'CN', 'JP', 'DE', 'KR', 'EU', 'GLOBAL']) {
+        expect(ring3Rows.some((r) => r.country_iso2 === reqIso)).toBe(true)
+      }
       expect(existsSync(join(tmpDist, 'views', 'v_metascience_tfp_and_minerals.json'))).toBe(true)
       const metaRows = JSON.parse(
         readFileSync(join(tmpDist, 'views', 'v_metascience_tfp_and_minerals.json'), 'utf-8')
@@ -9898,6 +9907,176 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       )
       expect(rep.errors.some((e) => e.message.includes('Pass 4bb Paper X P7.05 source isolation violation'))).toBe(true)
       expect(rep.errors.some((e) => e.message.includes('Pass 4bb Paper X P7.05 hygiene violation'))).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  })
+
+  test('Phase 7 P7.06: Pass 4bc hard-fails on src-p706 duplicate URL / synthetic SHA-256', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p706-p4bc-src-'))
+    try {
+      copyRepoToTmp(tmp)
+      const srcPath = join(tmp, 'data', 'observations', 'sources.jsonl')
+      const rows = readFileSync(srcPath, 'utf-8')
+        .trim()
+        .split('\n')
+        .map((l) => JSON.parse(l) as Record<string, unknown>)
+      const mutated = rows.map((row) => {
+        if (row.source_id === 'src-p706-oa-blanchard-2019-public-debt') {
+          const synth = createHash('sha256')
+            .update(
+              JSON.stringify({
+                canonical_url: row.canonical_url,
+                source_kind: row.source_kind,
+                title: row.title,
+                authors_or_org: row.authors_or_org,
+                published_at: row.published_at
+              })
+            )
+            .digest('hex')
+          return { ...row, content_sha256: synth }
+        }
+        if (row.source_id === 'src-p706-oa-ruttan-2006-war-economic-growth') {
+          return { ...row, canonical_url: 'https://api.openalex.org/works/W2918799501' }
+        }
+        return row
+      })
+      writeFileSync(srcPath, `${mutated.map((r) => JSON.stringify(r)).join('\n')}\n`, 'utf-8')
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(
+        rep.errors.some((e) => e.message.includes('Pass 4bc src-p706-* zero-synthetic-JSON-SHA guard violation'))
+      ).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bc src-p706-* duplicate URL violation'))).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  })
+
+  test('Phase 7 P7.06: Pass 4bc hard-fails on unreferenced src-p706-* source row', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p706-p4bc-unref-'))
+    try {
+      copyRepoToTmp(tmp)
+      const findPath = join(tmp, 'data', 'synthesis', 'findings.jsonl')
+      const rows = readFileSync(findPath, 'utf-8')
+        .trim()
+        .split('\n')
+        .map((l) => JSON.parse(l) as Record<string, unknown>)
+      const mutated = rows.map((r) => {
+        if (r.step_id === 'P7.06' && Array.isArray(r.source_ids)) {
+          return {
+            ...r,
+            source_ids: r.source_ids.filter((s) => s !== 'src-p706-oa-kondratiev-1935-long-waves')
+          }
+        }
+        return r
+      })
+      writeFileSync(findPath, `${mutated.map((r) => JSON.stringify(r)).join('\n')}\n`, 'utf-8')
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(
+        rep.errors.some((e) => e.message.includes('Pass 4bc zero-unreferenced src-p706-* linkage violation'))
+      ).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  })
+
+  test('Phase 7 P7.06: Pass 4bc hard-fails on non-src-p706-* bleed and fewer than 3 rings in P7.06 finding', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p706-p4bc-find-'))
+    try {
+      copyRepoToTmp(tmp)
+      const findPath = join(tmp, 'data', 'synthesis', 'findings.jsonl')
+      const rows = readFileSync(findPath, 'utf-8')
+        .trim()
+        .split('\n')
+        .map((l) => JSON.parse(l) as Record<string, unknown>)
+      const mutated = rows.map((r) =>
+        r.step_id === 'P7.06'
+          ? {
+              ...r,
+              rings: ['3', '2'],
+              source_ids: ['src-p706-oa-blanchard-2019-public-debt', 'src-p705-pwt-11-0-xlsx']
+            }
+          : r
+      )
+      writeFileSync(findPath, `${mutated.map((r) => JSON.stringify(r)).join('\n')}\n`, 'utf-8')
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bc Paper X P7.06 source isolation violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bc Paper X P7.06 multi-ring violation'))).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  })
+
+  test('Phase 7 P7.06: Pass 4bc hard-fails on missing monograph or local file:/// URI', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p706-p4bc-mono-'))
+    try {
+      copyRepoToTmp(tmp)
+      const monoPath = join(tmp, 'content', 'macro', 'long-duree-geopolitics-and-metascience.md')
+      rmSync(monoPath, { force: true })
+      const repMissing = validateDataset(tmp)
+      expect(repMissing.ok).toBe(false)
+      expect(repMissing.errors.some((e) => e.message.includes('Pass 4bc monograph lock violation: missing'))).toBe(true)
+
+      const monoContent = `${'Kondratiev Perez Sovereign Defense Floor Taiwan China Apprenticeship Cliff Metascience Steelmanned Falsification '.repeat(60)}file:///Users/alice/test.md`
+      writeFileSync(monoPath, monoContent, 'utf-8')
+      const repUri = validateDataset(tmp)
+      expect(repUri.ok).toBe(false)
+      expect(repUri.errors.some((e) => e.message.includes('Pass 4bc monograph portability violation'))).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  })
+
+  test('Phase 7 P7.06: Pass 4bc hard-fails on monograph missing required pillar keyword', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p706-p4bc-kw-'))
+    try {
+      copyRepoToTmp(tmp)
+      const monoPath = join(tmp, 'content', 'macro', 'long-duree-geopolitics-and-metascience.md')
+      const stripped = readFileSync(monoPath, 'utf-8')
+        .replaceAll('Apprenticeship Cliff', 'Entry Hiring Shift')
+        .replaceAll('Falsification', 'Testing Note')
+      writeFileSync(monoPath, stripped, 'utf-8')
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(
+        rep.errors.some((e) =>
+          e.message.includes(
+            'Pass 4bc monograph 6-pillar coverage violation: missing required keyword "Apprenticeship Cliff"'
+          )
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some((e) =>
+          e.message.includes('Pass 4bc monograph 6-pillar coverage violation: missing required keyword "Falsification"')
+        )
+      ).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  })
+
+  test('Phase 7 P7.06: Pass 4bc hard-fails on Ring 3A foundation continuity breach', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p706-p4bc-cont-'))
+    try {
+      copyRepoToTmp(tmp)
+      const spofPath = join(tmp, 'data', 'geopolitics', 'supply-chokepoints.yaml')
+      const mutatedSpof = readFileSync(spofPath, 'utf-8').replace(
+        /china_parallel_status: [a-z_]+/,
+        'china_parallel_status: null'
+      )
+      writeFileSync(spofPath, mutatedSpof, 'utf-8')
+      const lwPath = join(tmp, 'data', 'history', 'long-waves.yaml')
+      const lwLines = readFileSync(lwPath, 'utf-8').split('\n')
+      const cutIdx = lwLines.findIndex((l) => l.includes('wave-6-ai-biotech-energy'))
+      if (cutIdx > 0) {
+        writeFileSync(lwPath, `${lwLines.slice(0, cutIdx - 1).join('\n')}\n`, 'utf-8')
+      }
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bc Ring 3A continuity violation'))).toBe(true)
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }

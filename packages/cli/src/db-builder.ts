@@ -4392,6 +4392,193 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
       CROSS JOIN usgs_ctx u
       ORDER BY c.country_iso2 ASC, c.year ASC
     `
+  },
+  {
+    name: 'v_long_duree_ring3_synthesis',
+    sql: `
+      CREATE VIEW v_long_duree_ring3_synthesis AS
+      SELECT
+        e.country_iso2,
+        e.geopolitical_bloc,
+        -- P7.01: Sovereign debt & fiscal headroom (1999 vs 2026)
+        (
+          SELECT m.public_debt_pct_gdp
+          FROM v_sovereign_macro_headroom m
+          WHERE m.country_iso2 = e.country_iso2 AND m.year = 1999
+          LIMIT 1
+        ) AS debt_pct_gdp_1999,
+        (
+          SELECT m.public_debt_pct_gdp
+          FROM v_sovereign_macro_headroom m
+          WHERE m.country_iso2 = e.country_iso2 AND m.year = 2026
+          LIMIT 1
+        ) AS debt_pct_gdp_2026,
+        (
+          SELECT m.r_minus_g_pct
+          FROM v_sovereign_macro_headroom m
+          WHERE m.country_iso2 = e.country_iso2 AND m.year = 2026
+          LIMIT 1
+        ) AS r_minus_g_pct_2026,
+        (
+          SELECT m.fiscal_headroom_gap_pct
+          FROM v_sovereign_macro_headroom m
+          WHERE m.country_iso2 = e.country_iso2 AND m.year = 2026
+          LIMIT 1
+        ) AS fiscal_headroom_gap_pct_2026,
+        (
+          SELECT CASE
+            WHEN SUM(CASE WHEN m.financial_crisis_flag IS NOT NULL THEN 1 ELSE 0 END) > 0
+            THEN SUM(CASE WHEN m.financial_crisis_flag = 1 THEN 1 ELSE 0 END)
+            ELSE NULL
+          END
+          FROM v_sovereign_macro_headroom m
+          WHERE m.country_iso2 = e.country_iso2
+        ) AS jst_crisis_years_count,
+        -- P7.02: Demographic inversion & OECD labor-tax shares
+        (
+          SELECT d.wa_pop_index_2025_100
+          FROM v_demographics_fiscal_stress d
+          WHERE d.country_iso2 = e.country_iso2 AND d.year = 2040
+          LIMIT 1
+        ) AS wa_pop_idx_2040,
+        (
+          SELECT d.wa_pop_index_2025_100
+          FROM v_demographics_fiscal_stress d
+          WHERE d.country_iso2 = e.country_iso2 AND d.year = 2050
+          LIMIT 1
+        ) AS wa_pop_idx_2050,
+        (
+          SELECT d.old_age_dependency_ratio
+          FROM v_demographics_fiscal_stress d
+          WHERE d.country_iso2 = e.country_iso2 AND d.year = 2025
+          LIMIT 1
+        ) AS oadr_2025,
+        (
+          SELECT d.old_age_dependency_ratio
+          FROM v_demographics_fiscal_stress d
+          WHERE d.country_iso2 = e.country_iso2 AND d.year = 2040
+          LIMIT 1
+        ) AS oadr_2040,
+        (
+          SELECT d.old_age_dependency_ratio
+          FROM v_demographics_fiscal_stress d
+          WHERE d.country_iso2 = e.country_iso2 AND d.year = 2050
+          LIMIT 1
+        ) AS oadr_2050,
+        (
+          SELECT d.labor_payroll_tax_share_of_total_rev_pct
+          FROM v_demographics_fiscal_stress d
+          WHERE d.country_iso2 = e.country_iso2 AND d.year = 2024
+          LIMIT 1
+        ) AS oecd_labor_narrow_2024_pct,
+        (
+          SELECT d.narrow_plus_vat_share_pct
+          FROM v_demographics_fiscal_stress d
+          WHERE d.country_iso2 = e.country_iso2 AND d.year = 2024
+          LIMIT 1
+        ) AS oecd_labor_plus_vat_2024_pct,
+        -- P7.03 / P7.04: Sovereign Defense Floor & latest disclosed AI/compute line
+        (
+          SELECT f.military_spend_usd_b
+          FROM v_sovereign_defense_floor f
+          WHERE f.country_iso2 = e.country_iso2 AND f.year = 2025
+          LIMIT 1
+        ) AS mil_spend_2025_usd_b,
+        (
+          SELECT f.military_spend_pct_gdp
+          FROM v_sovereign_defense_floor f
+          WHERE f.country_iso2 = e.country_iso2 AND f.year = 2025
+          LIMIT 1
+        ) AS mil_spend_2025_pct_gdp,
+        (
+          SELECT f.headline_defense_to_hyperscaler_capex_ratio
+          FROM v_sovereign_defense_floor f
+          WHERE f.country_iso2 = e.country_iso2 AND f.year = 2025
+          LIMIT 1
+        ) AS headline_def_to_capex_2025_ratio,
+        (
+          SELECT f.year
+          FROM v_sovereign_defense_floor f
+          WHERE f.country_iso2 = e.country_iso2 AND f.total_sovereign_ai_compute_usd_b IS NOT NULL
+          ORDER BY f.year DESC
+          LIMIT 1
+        ) AS latest_sovereign_ai_year,
+        (
+          SELECT f.total_sovereign_ai_compute_usd_b
+          FROM v_sovereign_defense_floor f
+          WHERE f.country_iso2 = e.country_iso2 AND f.total_sovereign_ai_compute_usd_b IS NOT NULL
+          ORDER BY f.year DESC
+          LIMIT 1
+        ) AS latest_sovereign_ai_usd_b,
+        (
+          SELECT f.dedicated_ai_floor_to_hyperscaler_capex_pct
+          FROM v_sovereign_defense_floor f
+          WHERE f.country_iso2 = e.country_iso2 AND f.total_sovereign_ai_compute_usd_b IS NOT NULL
+          ORDER BY f.year DESC
+          LIMIT 1
+        ) AS latest_sovereign_ai_pct_capex,
+        -- P7.05: Metascience TFP, R&D intensity, FDA NMEs & academic frontier AI share
+        (
+          SELECT mt.tfp_index
+          FROM v_metascience_tfp_and_minerals mt
+          WHERE mt.country_iso2 = e.country_iso2 AND mt.year = 1973
+          LIMIT 1
+        ) AS pwt_tfp_1973,
+        (
+          SELECT mt.tfp_index
+          FROM v_metascience_tfp_and_minerals mt
+          WHERE mt.country_iso2 = e.country_iso2 AND mt.year = 2000
+          LIMIT 1
+        ) AS pwt_tfp_2000,
+        (
+          SELECT mt.tfp_index
+          FROM v_metascience_tfp_and_minerals mt
+          WHERE mt.country_iso2 = e.country_iso2 AND mt.year = 2019
+          LIMIT 1
+        ) AS pwt_tfp_2019,
+        (
+          SELECT mt.tfp_index
+          FROM v_metascience_tfp_and_minerals mt
+          WHERE mt.country_iso2 = e.country_iso2 AND mt.year = 2023
+          LIMIT 1
+        ) AS pwt_tfp_2023,
+        (
+          SELECT mt.rd_spend_pct_gdp
+          FROM v_metascience_tfp_and_minerals mt
+          WHERE mt.country_iso2 = e.country_iso2 AND mt.year IN (2022, 2023) AND mt.rd_spend_pct_gdp IS NOT NULL
+          ORDER BY mt.year DESC
+          LIMIT 1
+        ) AS latest_rd_pct_gdp_2022_2023,
+        (
+          SELECT mt.bls_us_nonfarm_tfp_index_2017_100
+          FROM v_metascience_tfp_and_minerals mt
+          WHERE mt.country_iso2 = e.country_iso2 AND mt.year = 2025
+          LIMIT 1
+        ) AS us_bls_tfp_2025,
+        (
+          SELECT mt.novel_fda_nme_approvals
+          FROM v_metascience_tfp_and_minerals mt
+          WHERE mt.country_iso2 = e.country_iso2 AND mt.year = 2026
+          LIMIT 1
+        ) AS us_fda_nme_2026,
+        (
+          SELECT mt.academic_share_of_frontier_ai_pct
+          FROM v_metascience_tfp_and_minerals mt
+          WHERE mt.country_iso2 = e.country_iso2 AND mt.year = 2017
+          LIMIT 1
+        ) AS global_acad_ai_share_2017_pct,
+        (
+          SELECT mt.academic_share_of_frontier_ai_pct
+          FROM v_metascience_tfp_and_minerals mt
+          WHERE mt.country_iso2 = e.country_iso2 AND mt.year = 2026
+          LIMIT 1
+        ) AS global_acad_ai_share_2026_pct
+      FROM (
+        SELECT DISTINCT country_iso2, geopolitical_bloc
+        FROM v_sovereign_defense_floor
+      ) e
+      ORDER BY e.country_iso2 ASC
+    `
   }
 ]
 
