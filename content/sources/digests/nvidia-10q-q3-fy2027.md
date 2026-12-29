@@ -22,7 +22,7 @@
 
 - **Total Linked Rows**: `19` (synthesis_findings: `6`, blockers: `2`, cross_ring_mechanisms: `3`, supply_chokepoints: `1`, structured_financing_deals: `5`, historical_bubbles: `1`, corporate_financials: `1`)
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-us-design-quartz-power-chokepoint-funnel-and-asic-grid-divergence-2026` (`P4.07`, `E4_EMPIRICAL_FORENSIC`): US Design, Optics, Spruce Pine Quartz & Power-Delivery Monopolies Funnel Both GPUs and Custom ASICs Into Sold-Out 2029-2031+ Grid Queues
 - `find-spof-dag-stock-flow-asymmetry-common-mode-compound-risk-and-regime-transmission-2026` (`P4.11`, `E5_STRUCTURAL_ESTIMATE`): End-to-End 19-Node SPOF DAG: Topology-vs-Flow Inversion, HBM4 Base-Die Coupling, Common-Mode Compound Risk & Asymmetric Regime Transmission

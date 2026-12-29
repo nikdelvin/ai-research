@@ -22,7 +22,7 @@
 
 - **Total Linked Rows**: `10` (synthesis_findings: `2`, blockers: `1`, cross_ring_mechanisms: `1`, pricing_perf: `6`)
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-gpu-spot-rebound-front-loaded-cash-yield-and-neocloud-vs-hyperscaler-depreciation-split-2026` (`P4.15`, `E1_DISCLOSED_EXACT`): Live GPU Spot Stabilization, Front-Loaded Cash-Yield Decay & Hyperscaler vs. Neocloud Depreciation Split
 - `find-gpu-depreciation-reconsolidated-leverage-credit-contagion-concentration-and-patience-2026` (`P4.21`, `E5_STRUCTURAL_ESTIMATE`): GPU Depreciation Trap, 4-Tier Reconsolidated Leverage, Credit Bifurcation, ASIC 3.32x Compression & Early Patience Fatigue

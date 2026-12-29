@@ -22,7 +22,7 @@
 
 - **Total Linked Rows**: `2` (synthesis_findings: `1`, historical_bubbles: `1`)
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-ai-cliometric-hybrid-anomaly-short-silicon-life-extreme-concentration-and-patience-clock-2026` (`P4.22`, `E5_STRUCTURAL_ESTIMATE`): AI Cliometric Hybrid Anomaly: Short Silicon Useful Life, #2 All-Time CAPE with 38%-41% Concentration, and 16-Quarter Patience Clock
 

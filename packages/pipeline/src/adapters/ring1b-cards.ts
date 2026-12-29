@@ -340,7 +340,7 @@ const renderRing1bDigestMarkdown = (params: {
   }
 
   if (refs.findings.length > 0) {
-    lines.push('', '### Paper VIII Synthesis Findings (`synthesis_findings`)', '')
+    lines.push('', '### Paper X Synthesis Findings (`synthesis_findings`)', '')
     for (const r of refs.findings.slice(0, 8)) {
       lines.push(
         `- \`${String(r.finding_id)}\` (\`${String(r.step_id)}\`, \`${String(r.evidence_tier)}\`): ${String(r.title ?? '').slice(0, 200)}`

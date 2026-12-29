@@ -22,7 +22,7 @@
 
 - **Total Linked Rows**: `6` (synthesis_findings: `2`, blockers: `1`, forecasts: `2`, claim_audits: `1`)
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-frontier-lab-claim-audit-scaffold-cost-inflation-file-drawer-asymmetry-and-holdout-drops-2026` (`P4.25`, `E1_DISCLOSED_EXACT`): Frontier-Lab Claim Audit: Third-Party Scaffold Dominance (86.8%), 477x TTC Cost Spreads, File-Drawer Asymmetry & Universal OOD Holdout Drops
 - `find-preregistered-multidecade-forecast-v1-regime-odds-baseline-divergence-and-lab-brier-calibration-2026` (`P4.32`, `E5_STRUCTURAL_ESTIMATE`): Pre-Registered Multi-Decade Forecast Set v1: Modal Tool-AI Regime, Crowd-vs-Institutional Divergence & Lab Brier Asymmetry

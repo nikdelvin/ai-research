@@ -22,7 +22,7 @@
 
 - **Total Linked Rows**: `9` (synthesis_findings: `2`, blockers: `1`, real_world_rcts: `1`, forecasts: `5`)
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-ecological-validity-chasm-jagged-rcts-perception-gap-and-discovery-novelty-ladder-2026` (`P4.24`, `E1_DISCLOSED_EXACT`): Ecological Validity Chasm: Jagged RCT Gains, 38.8pp Perception Illusion, Legal-RAG Hallucinations & Zero Tier-4 Autonomous Invention
 - `find-preregistered-multidecade-forecast-v1-regime-odds-baseline-divergence-and-lab-brier-calibration-2026` (`P4.32`, `E5_STRUCTURAL_ESTIMATE`): Pre-Registered Multi-Decade Forecast Set v1: Modal Tool-AI Regime, Crowd-vs-Institutional Divergence & Lab Brier Asymmetry

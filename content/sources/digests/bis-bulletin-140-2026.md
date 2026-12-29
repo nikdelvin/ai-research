@@ -22,7 +22,7 @@
 
 - **Total Linked Rows**: `10` (synthesis_findings: `2`, cross_ring_mechanisms: `1`, structured_financing_deals: `7`)
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-forensic-spvs-rvgs-circular-credit-loops-and-asc280-reverse-reflexivity-2026` (`P4.14`, `E1_DISCLOSED_EXACT`): Forensic SPV Reconsolidation ($271.10B Net Off-BS Pool), Circular Equity-for-Compute Loops & ASC 280 Reverse-Reflexivity
 - `find-private-credit-insurer-contagion-hybrid-2001-vs-2008-test-2026` (`P4.16`, `E1_DISCLOSED_EXACT`): Bifurcated Hybrid Contagion Regime: Cash-Rich 2001 Core vs. Localized 2008-Style Private-Credit & Insurer Fragility

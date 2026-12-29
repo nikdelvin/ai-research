@@ -26,7 +26,7 @@
 
 - `fcst-econ-morgan-stanley-1b-humanoid-2050` (`economist_consensus`, p=`0.5`): Morgan Stanley Research (2025-05): Global humanoid robot installed base reaches nearly 1 billion units ($5T market) by 2050, with adoption relatively slow until mid-2030s.
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-preregistered-robotics-scaling-workspace-replacement-and-regional-unemployment-forecasts-2026` (`P5.09`, `E5_STRUCTURAL_ESTIMATE`): Pre-Registered Ring 2B Robotics Forecasts Sit 27-76 pp Below OEM, Crowd, and Institutional Baselines Under Layer-6 SPOF and Moravec 2.0 Constraints
 

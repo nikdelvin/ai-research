@@ -26,7 +26,7 @@
 
 - `study-berkeley-warehouse-work-2019-2022` (`physical_robotics`, `2019-10-22`): Warehouse Automation & Work-Design Ground Truth (UC Berkeley Labor Center 2019 & Berkers et al. 2022)
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-causal-robot-employment-regime-divergence-firm-market-wedge-and-amazon-compression-2026` (`P5.06`, `E1_DISCLOSED_EXACT`): Robot Employment Effects Diverge by Institutional Regime, Flip Between Firms and Markets (7/8 vs 4/6), and Show +88% Amazon AMR Density Against Flat Headcount
 

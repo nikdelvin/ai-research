@@ -43,7 +43,7 @@
 
 - `blk/macro-demand-fiscal-shock` (ring `2-3`): Macroeconomic Labor-Displacement, Aggregate Demand, and Labor-Tax Fiscal Shock
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-onet-oews-eight-sector-physical-vs-cognitive-exposure-duality-2026` (`P5.05`, `E1_DISCLOSED_EXACT`): O*NET 31.1 x BLS OEWS May 2025 Maps a Sharp Physical-vs-Cognitive Exposure Duality Across 62.66M U.S. Workers (40.30% of OEWS)
 

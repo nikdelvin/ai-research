@@ -35,7 +35,7 @@
 
 - `study-amazon-fy2020-2025-amr-headcount-audit` (`physical_robotics`, `2026-02-06`): Amazon SEC Form 10-K FY2020-FY2025 Global AMR Fleet vs. Headcount & Revenue/Employee Audit
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-ifr-industrial-scale-vs-humanoid-taxonomy-and-china-density-revision-2026` (`P5.01`, `E4_EMPIRICAL_FORENSIC`): Industrial Robotics Crosses 5.08M Stock & 603k Flow While Humanoid Trackers Diverge 2.29x-2.57x and China NBS Revises Density
 - `find-causal-robot-employment-regime-divergence-firm-market-wedge-and-amazon-compression-2026` (`P5.06`, `E1_DISCLOSED_EXACT`): Robot Employment Effects Diverge by Institutional Regime, Flip Between Firms and Markets (7/8 vs 4/6), and Show +88% Amazon AMR Density Against Flat Headcount

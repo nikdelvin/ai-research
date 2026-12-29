@@ -1,7 +1,7 @@
 # Phase 4 (Rings 2 & 4) 11-Domain Epistemic Coverage Inventory & Zero-Gap Audit
 
 > **Total Audited Cells**: `7,856` across `11` Phase 4 domains  
-> **Epistemic Totals**: Populated `6772` (`86.2%`) · Not Applicable `823` (`10.5%`) · Undisclosed Proprietary `82` (`1%`) · Unreported `179` (`2.3%`) · **Unfilled Gap: `0 / 7,856` (`0%`)**
+> **Epistemic Totals**: Populated `6772` (`86.2%`) · Not Applicable `828` (`10.5%`) · Undisclosed Proprietary `82` (`1%`) · Unreported `174` (`2.2%`) · **Unfilled Gap: `0 / 7,856` (`0%`)**
 
 ## Domain Summary
 
@@ -14,7 +14,7 @@
 | Domain E: Structured Financing Deals (52) | 52 | 312 | 296 | 3 | 11 | 2 | **0** |
 | Domain F: Historical Bubbles Cliometrics (8) | 8 | 48 | 42 | 6 | 0 | 0 | **0** |
 | Domain G: Ecological Ground-Truth RCTs (47) | 47 | 282 | 240 | 33 | 0 | 9 | **0** |
-| Domain H: Frontier-Lab Claim Audits (39) | 39 | 234 | 213 | 13 | 3 | 5 | **0** |
+| Domain H: Frontier-Lab Claim Audits (39) | 39 | 234 | 213 | 18 | 3 | 0 | **0** |
 | Domain I: Defensive AI Security Audits (181) | 181 | 1086 | 1006 | 80 | 0 | 0 | **0** |
 | Domain J: Pre-Registered Forecasts (56) | 56 | 336 | 283 | 50 | 0 | 3 | **0** |
 | Domain K: Blockers, Regimes & Tier-1 Models (40) | 40 | 200 | 199 | 0 | 0 | 1 | **0** |
@@ -30,11 +30,10 @@
 | `sec_xbrl_quarterly_footnote_omitted` | 10 |
 | `upstream_study_no_scalar_n` | 9 |
 | `unindexed_non_doi_paper` | 8 |
-| `ring2b_deferred_p5_03` | 5 |
 | `sec_xbrl_tag_absent_historical` | 4 |
 | `metaculus_cdf_horizon_no_iqr` | 3 |
 | `historical_2000_dotcom_control` | 2 |
-| `video_media_deferred_p5_03` | 1 |
+| `video_media_oembed_only` | 1 |
 | `wave3_eval_pending_isolated_from_terra` | 1 |
 
 ## Domain A: Phase 4 PrimarySources (652 rows)
@@ -600,7 +599,7 @@
 | `src-tbench-2-0-2026-12-24` | B_dedicated_primary_url | digest_md | dd426eef8d24 | `not_applicable` (n/a (non-paper)) | Apache-2.0 | 2026-12-24 |
 | `src-tbench-2-1-2026-12-24` | B_dedicated_primary_url | digest_md | 789db9285bb1 | `not_applicable` (n/a (non-paper)) | Apache-2.0 | 2026-12-24 |
 | `src-tbench-4-1-2026-12-24` | B_dedicated_primary_url | digest_md | 720fd840c1db | `not_applicable` (n/a (non-paper)) | Apache-2.0 | 2026-12-24 |
-| `src-tesla-optimus-20k-week-2026` | B_dedicated_primary_url | digest_md | `unreported` (null (video deferred P5.03)) | `not_applicable` (n/a (non-paper)) | Proprietary | 2026-12-24 |
+| `src-tesla-optimus-20k-week-2026` | B_dedicated_primary_url | digest_md | `unreported` (null (video media oEmbed only)) | `not_applicable` (n/a (non-paper)) | Proprietary | 2026-12-24 |
 | `src-tln-10k-fy2025` | B_dedicated_primary_url | digest_md | 7ee150a53b04 | `not_applicable` (n/a (non-paper)) | Public-Domain | 2026-02-26 |
 | `src-tln-8k-20241103-er24-2172` | B_dedicated_primary_url | digest_md | f5d09f502838 | `not_applicable` (n/a (non-paper)) | Public-Domain | 2024-11-04 |
 | `src-tok-fy2026-results-release` | B_dedicated_primary_url | digest_md | 46304e8b76d5 | `not_applicable` (n/a (non-paper)) | All-Rights-Reserved | 2026-11-10 |
@@ -1106,7 +1105,7 @@
 | `claim-openai-o3-osworld-scaffold-spread-2025` | scaffold_or_ttc_inflation (pct_pp) | partially_verified | 33 | src-arxiv-2504-00906-agents2 | E1_DISCLOSED_EXACT | documented |
 | `claim-openai-preparedness-v2-governance-2025` | safety_rsp_commitment (pct_refusal_rate) | partially_verified | `not_applicable` (n/a (qualitative/asymmetric)) | src-evaleval-eee-warehouse-2026-12-24 | E2_DISCLOSED_QUALITATIVE | documented |
 | `claim-openai-training-data-disclosure-nyt-e3-2025` | training_data_disclosure (disclosure_tier) | unverifiable | `undisclosed_proprietary` (unverifiable / closed) | src-e3-eu-ai-act-gpai-summary-2025-2026 | E3_LEGAL_REGULATORY_RECORD | documented |
-| `claim-tesla-optimus-20k-week` | `unreported` (deferred P5.03) | pending | `unreported` (deferred P5.03) | `unreported` (deferred P5.03) | `unreported` (deferred P5.03) | `unreported` (deferred P5.03) |
+| `claim-tesla-optimus-20k-week` | `not_applicable` (n/a (superseded by P5.03 row)) | pending | `not_applicable` (n/a (superseded by P5.03 row)) | `not_applicable` (n/a (superseded by P5.03 row)) | `not_applicable` (n/a (superseded by P5.03 row)) | `not_applicable` (n/a (superseded by P5.03 row)) |
 | `claim-xai-grok3-smartest-ai-holdout-drop-2025` | selective_reporting_file_drawer (pct_pp) | inflated_or_cherrypicked | 5.58 | src-arc-prize-v2-2026-12-21 | E1_DISCLOSED_EXACT | documented |
 | `claim-xai-grok4-arc-agi-2-ttc-cost-498x-2025` | scaffold_or_ttc_inflation (pct_pp) | inflated_or_cherrypicked | 13.46 | src-arc-prize-v2-2026-12-21 | E1_DISCLOSED_EXACT | documented |
 | `claim-xai-grok4-cybench-unguided-self-report-2025` | delta_hype_benchmark (pct_score) | unverifiable | `undisclosed_proprietary` (unverifiable / closed) | src-xai-grok4-model-card-pdf-2025 | E2_DISCLOSED_QUALITATIVE | documented |

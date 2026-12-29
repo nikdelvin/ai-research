@@ -22,7 +22,7 @@
 
 - **Total Linked Rows**: `29` (synthesis_findings: `1`, equity_valuations: `13`, corporate_financials: `15`)
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-sec-edgar-capex-fcf-inversion-uncommenced-leases-and-asc280-concentration-2026` (`P4.12`, `E1_DISCLOSED_EXACT`): Audited 2026 SEC EDGAR Filings Confirm Hyperscaler FCF Inversion, $1.36T Off-Balance-Sheet Commitments & Upstream ASC 280 Concentration
 

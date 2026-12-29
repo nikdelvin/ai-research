@@ -22,7 +22,7 @@
 
 - **Total Linked Rows**: `1` (synthesis_findings: `1`)
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-dual-front-automation-pincer-demographic-divergence-and-oecd-labor-tax-cliff-2026` (`P5.08`, `E5_STRUCTURAL_ESTIMATE`): Dual-Front Automation Pincer Splits Uncushioned U.S. Unemployment Risk from Aging Full-Employment Fiscal Cliffs Across OECD Tax Bases
 

@@ -22,7 +22,7 @@
 
 - **Total Linked Rows**: `4` (synthesis_findings: `2`, structured_financing_deals: `1`, historical_bubbles: `1`)
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-forensic-spvs-rvgs-circular-credit-loops-and-asc280-reverse-reflexivity-2026` (`P4.14`, `E1_DISCLOSED_EXACT`): Forensic SPV Reconsolidation ($271.10B Net Off-BS Pool), Circular Equity-for-Compute Loops & ASC 280 Reverse-Reflexivity
 - `find-ai-cliometric-hybrid-anomaly-short-silicon-life-extreme-concentration-and-patience-clock-2026` (`P4.22`, `E5_STRUCTURAL_ESTIMATE`): AI Cliometric Hybrid Anomaly: Short Silicon Useful Life, #2 All-Time CAPE with 38%-41% Concentration, and 16-Quarter Patience Clock

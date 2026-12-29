@@ -39,7 +39,7 @@
 
 - `2026-07-20` `ms-2026-07-bartz-v-anthropic-1-5b-settlement`: Bartz v. Anthropic $1.5B Class Settlement Institutionalizes Split Fair-Use vs. Acquisition Liability
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-epistemic-opacity-inversion-and-split-fair-use-precedent-2026` (`P3.09`, `E3_LEGAL_REGULATORY_RECORD`): The February 2023 Epistemic Transparency Cliff, Split Fair-Use Doctrine ($1.5B Acquisition Liability vs. Lawful Training), and MIA Forensic Quarantine
 - `find-modality-stratified-copyright-moat-and-transatlantic-weight-split-2026` (`P3.10`, `E3_LEGAL_REGULATORY_RECORD`): Modality-Stratified Copyright Moat & The Transatlantic Weight-Reproduction Contradiction (UK Getty vs. Munich GEMA) Across 40 Global Litigation Milestones

@@ -30,7 +30,7 @@
 
 - `2024-02-27` `ms-2024-02-goldman-sachs-humanoid-38b-forecast`: Goldman Sachs Raises 2035 Humanoid TAM Forecast to $38B / 1.4M Annual Shipments
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-preregistered-robotics-scaling-workspace-replacement-and-regional-unemployment-forecasts-2026` (`P5.09`, `E5_STRUCTURAL_ESTIMATE`): Pre-Registered Ring 2B Robotics Forecasts Sit 27-76 pp Below OEM, Crowd, and Institutional Baselines Under Layer-6 SPOF and Moravec 2.0 Constraints
 

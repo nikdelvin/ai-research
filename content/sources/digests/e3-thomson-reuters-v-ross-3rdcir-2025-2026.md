@@ -33,7 +33,7 @@
 
 - `2026-09-29` `ms-2026-09-thomson-reuters-v-ross-3rd-cir`: Third Circuit Affirms Thomson Reuters v. ROSS, Issuing First Federal Appellate AI Fair-Use Denial
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-modality-stratified-copyright-moat-and-transatlantic-weight-split-2026` (`P3.10`, `E3_LEGAL_REGULATORY_RECORD`): Modality-Stratified Copyright Moat & The Transatlantic Weight-Reproduction Contradiction (UK Getty vs. Munich GEMA) Across 40 Global Litigation Milestones
 

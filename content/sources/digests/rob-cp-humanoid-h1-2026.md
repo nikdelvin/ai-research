@@ -45,7 +45,7 @@
 - `claim-ubtech-walker-s-2026-guidance-ramp` (`ubtech-robotics`, `2026-12-03`): UBTECH raised 2026 Walker S guidance from 2,000-3,000 to 5,000 units and surged to #3 globally at 19.8% Q3 2026 share (>16,000 total quarter), vs. ~1,000 verified H1 2026 shipments
 - `claim-unitree-g1-bom-compression-and-shipments-2026` (`unitree-robotics`, `2026-01-09`): Unitree Robotics delivered 4,200 full-size humanoid units in 2025 (Omdia 32% share via SCMP) and >7,000 units in H1 2026 (Counterpoint 31% share) at ~$16k base ASP (~$9k est. BOM),
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-ifr-industrial-scale-vs-humanoid-taxonomy-and-china-density-revision-2026` (`P5.01`, `E4_EMPIRICAL_FORENSIC`): Industrial Robotics Crosses 5.08M Stock & 603k Flow While Humanoid Trackers Diverge 2.29x-2.57x and China NBS Revises Density
 - `find-humanoid-oem-scaling-hype-gap-and-robotics-hardware-spof-wall-2026` (`P5.03`, `E4_EMPIRICAL_FORENSIC`): Humanoid OEM 1,040x Scaling Gap vs. 19/19 Audited Robotics Hardware SPOFs and Chinese Positive Controls

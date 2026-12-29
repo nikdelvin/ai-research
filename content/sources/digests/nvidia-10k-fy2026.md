@@ -22,7 +22,7 @@
 
 - **Total Linked Rows**: `11` (synthesis_findings: `4`, blockers: `1`, cross_ring_mechanisms: `2`, supply_chokepoints: `1`, structured_financing_deals: `2`, corporate_financials: `1`)
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-us-design-quartz-power-chokepoint-funnel-and-asic-grid-divergence-2026` (`P4.07`, `E4_EMPIRICAL_FORENSIC`): US Design, Optics, Spruce Pine Quartz & Power-Delivery Monopolies Funnel Both GPUs and Custom ASICs Into Sold-Out 2029-2031+ Grid Queues
 - `find-sec-edgar-capex-fcf-inversion-uncommenced-leases-and-asc280-concentration-2026` (`P4.12`, `E1_DISCLOSED_EXACT`): Audited 2026 SEC EDGAR Filings Confirm Hyperscaler FCF Inversion, $1.36T Off-Balance-Sheet Commitments & Upstream ASC 280 Concentration

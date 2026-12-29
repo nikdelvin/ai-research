@@ -22,7 +22,7 @@
 
 - **Total Linked Rows**: `5` (synthesis_findings: `2`, blockers: `1`, cross_ring_mechanisms: `1`, supply_chokepoints: `1`)
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-east-asia-foundry-substrate-chemical-hbm-chokepoint-coupling-2026` (`P4.06`, `E4_EMPIRICAL_FORENSIC`): East-Asian Silicon, Substrate, Chemical, Inspection & HBM Monopolies Fabricate 96.29% of Global H100e Compute Amid Historic 2026 Memory Margin Inversion
 - `find-spof-dag-stock-flow-asymmetry-common-mode-compound-risk-and-regime-transmission-2026` (`P4.11`, `E5_STRUCTURAL_ESTIMATE`): End-to-End 19-Node SPOF DAG: Topology-vs-Flow Inversion, HBM4 Base-Die Coupling, Common-Mode Compound Risk & Asymmetric Regime Transmission

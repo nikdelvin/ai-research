@@ -26,7 +26,7 @@
 
 - Anchors `5` calibrated stock rows across `4` scientific field(s).
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-bio-sequence-abundance-and-arxiv-2026-acceleration-2026` (`P3.03`, `E1_DISCLOSED_EXACT`): Experimental Bio-Sequence Stock Dwarfs All Human Scientific Prose by 2.5x-34x While Official arXiv Submissions Doubled Post-2022 to 396k/Yr
 - `find-rlvr-verifiability-dominates-token-volume-across-28-fields-2026` (`P3.11`, `E1_DISCLOSED_EXACT`): RLVR Verifiability and Wet-Lab Friction (R2=0.59-0.62) Overpower Raw Wave 1 Text Volume (R2=0.02-0.06) Across All 28 Scientific Fields

@@ -30,7 +30,7 @@
 
 - Anchors all `16,260` CORE data provider records.
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-core-16260-concentration-ojs-fragmentation-fulltext-gap-2026` (`P3.02`, `E1_DISCLOSED_EXACT`): CORE's 16,260 Data Providers Combine Extreme Mega-Hub Metadata Concentration (Top 7 = 60%) with 45.3% OJS Journal Fragmentation and a Steep Long-Tail Full-Text Wall
 - `find-bio-sequence-abundance-and-arxiv-2026-acceleration-2026` (`P3.03`, `E1_DISCLOSED_EXACT`): Experimental Bio-Sequence Stock Dwarfs All Human Scientific Prose by 2.5x-34x While Official arXiv Submissions Doubled Post-2022 to 396k/Yr

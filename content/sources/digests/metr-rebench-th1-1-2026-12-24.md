@@ -22,7 +22,7 @@
 
 - **Total Linked Rows**: `22` (synthesis_findings: `1`, security_audits: `1`, evals: `20`)
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-metr-rct-productivity-paradox-and-selection-breakdown-2026` (`P2.11`, `E1_DISCLOSED_EXACT`): Self-Contained RE-Bench Saturated at 97.4 While Real-World OSS Developer RCTs Moved From -18.8% Slowdown (+20% Perceived Illusion) to Selection-Bias Breakdown
 

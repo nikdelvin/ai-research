@@ -22,7 +22,7 @@
 
 - **Total Linked Rows**: `7` (synthesis_findings: `3`, cross_ring_mechanisms: `1`, structured_financing_deals: `3`)
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-forensic-spvs-rvgs-circular-credit-loops-and-asc280-reverse-reflexivity-2026` (`P4.14`, `E1_DISCLOSED_EXACT`): Forensic SPV Reconsolidation ($271.10B Net Off-BS Pool), Circular Equity-for-Compute Loops & ASC 280 Reverse-Reflexivity
 - `find-gpu-spot-rebound-front-loaded-cash-yield-and-neocloud-vs-hyperscaler-depreciation-split-2026` (`P4.15`, `E1_DISCLOSED_EXACT`): Live GPU Spot Stabilization, Front-Loaded Cash-Yield Decay & Hyperscaler vs. Neocloud Depreciation Split

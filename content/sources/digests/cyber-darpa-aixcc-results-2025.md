@@ -22,7 +22,7 @@
 
 - **Total Linked Rows**: `7` (synthesis_findings: `1`, blockers: `1`, cross_ring_mechanisms: `1`, security_audits: `1`, policy_social_events: `1`, real_world_rcts: `1`, milestones: `1`)
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-cybersecurity-three-clock-asymmetry-sandbox-saturation-legacy-mttr-and-insurability-bifurcation-2026` (`P4.26`, `E1_DISCLOSED_EXACT`): Cybersecurity Three-Clock Asymmetry: AI Patching Matches Offense in Sandboxes While Legacy MTTR Lags 14.3x and Insurability Bifurcates
 

@@ -22,7 +22,7 @@
 
 - **Total Linked Rows**: `82` (synthesis_findings: `5`, blockers: `1`, security_audits: `1`, evals: `72`, forecasts: `1`, claim_audits: `2`)
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-gui-consumer-vs-enterprise-p-n-cliff-2026` (`P2.10`, `E1_DISCLOSED_EXACT`): Desktop Consumer-App Autonomy Surpassed 85% on OSWorld-Verified While Multi-Step Enterprise WorkArena L3 and OSWorld-v2 Collapsed by 52pp-71pp
 - `find-screenspot-pro-general-vlm-grounding-bottleneck-2026` (`P2.10`, `E1_DISCLOSED_EXACT`): General Frontier VLMs Score 0.8%-18.5% on High-Resolution Professional GUI Grounding (With Inverse GPT-5 TTC Scaling), Trailing GUI-Trained Models by 35pp-67pp

@@ -22,7 +22,7 @@
 
 - **Total Linked Rows**: `6` (synthesis_findings: `2`, cross_ring_mechanisms: `1`, structured_financing_deals: `3`)
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-forensic-spvs-rvgs-circular-credit-loops-and-asc280-reverse-reflexivity-2026` (`P4.14`, `E1_DISCLOSED_EXACT`): Forensic SPV Reconsolidation ($271.10B Net Off-BS Pool), Circular Equity-for-Compute Loops & ASC 280 Reverse-Reflexivity
 - `find-governance-forensics-acquihire-goodwill-sbc-buyback-reversal-and-insider-retention-2026` (`P4.17`, `E1_DISCLOSED_EXACT`): Reverse-Acquihire ASC 805 Goodwill, 2026 Hyperscaler Buyback-to-Equity-Issuance Reversal & Insider Retention Paradox

@@ -22,7 +22,7 @@
 
 - **Total Linked Rows**: `485` (synthesis_findings: `3`, cross_ring_mechanisms: `2`, security_audits: `1`, pricing_perf: `324`, models_tier2: `155`)
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-cost-constant-capability-deflation-2023-2026` (`P2.06`, `E1_DISCLOSED_EXACT`): Audited Cost-for-Constant-Capability API Prices Fell 104x-682x on Major Clouds and Up to 866x Across All Hosts (2023-2026)
 - `find-open-weight-multi-host-price-dispersion-2026` (`P2.05`, `E1_DISCLOSED_EXACT`): Identical Open-Weight Models Exhibit 4.8x-13.1x Same-Day Multi-Host Price Spreads and Cloud Context Caps

@@ -28,7 +28,7 @@
 - `2025-11-04` `GB` (`[2025] EWHC 2863 (Ch)`, `trial_verdict`): After Getty dropped primary UK training claims (training occurred abroad), Mrs Justice Joanna Smith rejected secondary copyright infringement because Stable Diffusion weights do not store copies of training images, grant
 - `2026-12-10` `GB` (`[2026] EWCA Civ 1599`, `appellate_ruling`): Unanimous UK Court of Appeal ruling (Lord Justice Arnold) dismissed Getty's appeal, holding CDPA secondary-infringement articles must be tangible physical objects and intangible overseas-trained AI model weights are not 
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-modality-stratified-copyright-moat-and-transatlantic-weight-split-2026` (`P3.10`, `E3_LEGAL_REGULATORY_RECORD`): Modality-Stratified Copyright Moat & The Transatlantic Weight-Reproduction Contradiction (UK Getty vs. Munich GEMA) Across 40 Global Litigation Milestones
 

@@ -2,7 +2,7 @@
 
 > **Academic Non-Investment-Advice Notice**: All comparative metrics, valuation percentiles, multi-axis similarity scores, and `2027–2030` cycle scenario templates in this dossier are strictly academic economic and cliometric research anchored in audited public filings (`SEC EDGAR`), Robert Shiller IE data (`1881–2026`), and official `FRED`/`BEA`/`Census`/`BIS` series. Nothing herein constitutes investment advice, valuation targets, or market-timing predictions. Zero subjective Brier-scored crash probabilities are assigned in `P4.22` (formally deferred to `P4.32`).
 
-- **Roadmap Step**: `P4.22` (`[THEORY]`) · **Ring**: `2` (`Paper III`, cross-linked to `Paper IV` / `Paper V` / `Paper VIII`)
+- **Roadmap Step**: `P4.22` (`[THEORY]`) · **Ring**: `2` (`Paper III`, cross-linked to `Paper IV` / `Paper V` / `Paper X`)
 - **Reproducible Engines**: `bun run analyze:bubbles [--json]` ([bubble-cliometrics.ts](../../packages/cli/src/bubble-cliometrics.ts)) · SQLite View `#43 v_historical_bubble_cliometrics` · Validator Pass `4ab`
 - **Evidence-Tier Discipline**: `E1_DISCLOSED_EXACT` for live SQLite series (`equity_valuations`, `macro_labor_series`, `corporate_financials`, `SEC` `10-K`/`10-Q`/`8-K`/enforcement releases); `E5_STRUCTURAL_ESTIMATE` for cross-cycle range blends, standardized multi-axis similarity distances, and neutral `2027–2030` scenario templates.
 - **Canonical Data**: [historical-bubbles.yaml](../../data/registries/historical-bubbles.yaml) (`8` locked rows, `21` additive cliometric/FK fields, `12` new primary historical sources cached under `.cache/raw/cliometrics/2026-12-27/`, `1,572` total `sources`, `73` `prisma_logs`, `0` `forecasts`).

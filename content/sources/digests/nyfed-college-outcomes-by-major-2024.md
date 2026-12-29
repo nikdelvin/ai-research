@@ -22,7 +22,7 @@
 
 - **Total Linked Rows**: `59` (synthesis_findings: `1`, blockers: `1`, cross_ring_mechanisms: `1`, macro_labor_series: `56`)
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-ict-capex-dotcom-breakout-labor-share-sub50-and-apprenticeship-cliff-flow-stock-paradox-2026` (`P4.20`, `E1_DISCLOSED_EXACT`): Broad ICT Breaks Dot-Com Peak (5.38% GDP), Labor Share Drops Sub-50% & Flow-vs-Stock Apprenticeship Cliff Paradox
 

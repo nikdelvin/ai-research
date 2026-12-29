@@ -121,4 +121,4 @@ In *Do Membership Inference Attacks Work on Large Language Models?* (`arXiv:2402
 ## 5. Verification & Cross-Ring Linkages
 
 - **Schema & CI Enforcement**: Extended `TrainingUsageEvidenceSchema` (`counterparty_or_docket`, `deal_or_settlement_usd_m`, `legal_or_epistemic_status`, `low <= high` bound check), added Pass `4o` (union `models ∪ models_tier2` FK, `E1` quantitative/corpus floor, `E4` status guard, duplicate-tuple guard), and compiled SQL view #19 `v_training_usage_ledger`.
-- **Cross-Ring Coupling**: Feeds directly into `P3.10` (Copyright Litigation & Licensing-Moat Oligopoly Economics), `P3.11` (Per-Field Token Budgets × Legal Access), `P3.13` (Wave 3 Telemetry Flywheel), and Paper VIII Finding #31 (`find-epistemic-opacity-inversion-and-split-fair-use-precedent-2026`).
+- **Cross-Ring Coupling**: Feeds directly into `P3.10` (Copyright Litigation & Licensing-Moat Oligopoly Economics), `P3.11` (Per-Field Token Budgets × Legal Access), `P3.13` (Wave 3 Telemetry Flywheel), and Paper X Finding #31 (`find-epistemic-opacity-inversion-and-split-fair-use-precedent-2026`).

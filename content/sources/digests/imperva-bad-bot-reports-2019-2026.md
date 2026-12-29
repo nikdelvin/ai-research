@@ -30,7 +30,7 @@
 
 - `2024-12-31` `ms-2024-12-imperva-bot-majority-crossover`: Automated Bots Surpass 50% of Global Internet Traffic (Imperva 51.0% Crossover)
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-bot-majority-html-stagnation-and-c2pa-hardware-gap-2026` (`P3.06`, `E1_DISCLOSED_EXACT`): Bots Captured 59.8% of Global HTML Requests as Human Web Browsing Flatlined (+1.6%), Search Crawlers Overtook AI Training, and C2PA Grew 15x With Only 3.1% Hardware Attestation
 

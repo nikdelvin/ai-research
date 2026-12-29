@@ -22,7 +22,7 @@
 
 - **Total Linked Rows**: `3` (synthesis_findings: `1`, policy_social_events: `2`)
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-geopolitical-chokepoint-asymmetry-allied-friction-and-dual-front-east-asia-risk-2026` (`P4.09`, `E4_EMPIRICAL_FORENSIC`): Asymmetric Chokepoint Weaponization (2020-2026): 33 4-Theater Events Couple US BIS/MATCH Act Controls, China's Rolling Mineral Truces, Taiwan's LNG Cliff & Korea's HBM Front
 

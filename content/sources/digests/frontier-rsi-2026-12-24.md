@@ -22,7 +22,7 @@
 
 - **Total Linked Rows**: `92` (synthesis_findings: `2`, evals: `90`)
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-ai-rd-rsi-verifiable-vs-posttrain-asymmetry-2026` (`P2.13`, `E1_DISCLOSED_EXACT`): AI R&D Agents Reached 54%-72% on Verifiable ML/Kernel Optimization Yet Stalled at 26% on PaperBench and 0%-16.8% on FrontierRSI Post-Training Self-Improvement
 - `find-epoch4-eci-structural-break-and-4factor-growth-2026` (`P2.15`, `E1_DISCLOSED_EXACT`): Q2-Q3 2024 Breakout and Epoch 4 RLVR/TTC Sustained a 3.45x-5.35x ECI Slope Shift (p_bonf<=7.4e-6) While Splitting Verifiable vs. Open-Ended AI

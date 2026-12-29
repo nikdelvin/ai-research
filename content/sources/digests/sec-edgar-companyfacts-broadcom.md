@@ -22,7 +22,7 @@
 
 - **Total Linked Rows**: `16` (synthesis_findings: `1`, equity_valuations: `15`)
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-equity-valuation-cycles-cape-concentration-credit-divergence-and-investor-patience-2026` (`P4.13`, `E1_DISCLOSED_EXACT`): Equity Valuation Cycles (1881–2026), Real-Yield vs. Credit-Spread Divergence & Investor Patience Inflection
 

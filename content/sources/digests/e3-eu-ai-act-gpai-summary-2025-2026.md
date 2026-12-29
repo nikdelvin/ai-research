@@ -37,7 +37,7 @@
 - `2025-07-24` `EU` (`EU Reg. 2024/1689 Art. 53(1)(d)`, `statutory_rule_or_guidance`): European AI Office published the mandatory Art. 53(1)(d) GPAI training-content summary template (effective Aug 2, 2025), requiring narrative category and domain-class disclosures plus TDM opt-out compliance, but omitting
 - `2025-08-01` `EU` (`EU Reg. 2024/1689 GPAI Code (xAI)`, `statutory_rule_or_guidance`): xAI signed only the Safety & Security chapter of the EU GPAI Code while refusing both the Transparency and Copyright chapters.
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-epistemic-opacity-inversion-and-split-fair-use-precedent-2026` (`P3.09`, `E3_LEGAL_REGULATORY_RECORD`): The February 2023 Epistemic Transparency Cliff, Split Fair-Use Doctrine ($1.5B Acquisition Liability vs. Lawful Training), and MIA Forensic Quarantine
 

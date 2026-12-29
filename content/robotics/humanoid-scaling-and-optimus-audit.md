@@ -2,7 +2,7 @@
 
 > **Academic Research & Non-Investment-Advice Notice**: This dossier is strictly academic industrial-economics, supply-chain, and measurement-validity research anchored in public filings (`SEC EDGAR`, `USGS`, `IEA`), independent robotics trackers (`IFR`, `Omdia`, `Counterpoint`), and primary engineering disclosures cached with SHA-256 verification. It is **not investment advice**, contains zero trading recommendations, and treats all `Δ_hype` audits symmetrically across Western and Chinese OEMs without ad hominem editorializing.
 
-- **Step / Ring / Paper**: `P5.03` · Ring `2B` · *Paper VI* (coupled with *Paper III* SPOF DAG, *Paper V* Measurement Validity & *Paper VIII* Synthesis)
+- **Step / Ring / Paper**: `P5.03` · Ring `2B` · *Paper VI* (coupled with *Paper III* SPOF DAG, *Paper V* Measurement Validity & *Paper X* Synthesis)
 - **Live SQLite Views**: `v_robotics_oem_scaling_audit` (View `#51`, **`15` platforms** post-Wave 1: `12` bipedal + `1` wheeled `galbot-g1` + `2` controls), `v_claim_audits` (`10` Ring 2B rows: `1` untouched legacy `pending` + `9` new appended across `8` OEMs), `v_supply_chokepoints_dag` (**`19 / 19` audited & blocker-linked, `0` deferred**; `blk/geopolitical-chokepoint-shock` carries `34` cited sources post-Wave 2). See [Robot Platforms Catalog (`15/15`)](./robot-platforms-catalog.md) for 1:1 anchored profiles.
 - **Deterministic CLI Suite**: `bun run analyze:robotics-scaling [--json]` (`packages/cli/src/robotics-audit.ts`) + `bun run analyze:spof [--json]`
 - **Anti-Pooling Policy**: `pooledHypeDeltaGrandMean: null` — heterogeneous horizons, target types, and tracker taxonomies are **never** pooled into a grand mean.

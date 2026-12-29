@@ -27,7 +27,7 @@
 - `2018-05-25` `JP` (`Japan Copyright Act Art. 30-4`, `statutory_rule_or_guidance`): Japan enacted Copyright Act Article 30-4 (effective Jan 1, 2019), creating one of the world's broadest non-enjoyment Text and Data Mining (TDM) exceptions permitting commercial and non-commercial AI training unless use u
 - `2024-03-15` `JP` (`Bunkacho General Understanding (Art. 30-4)`, `statutory_rule_or_guidance`): Japan's Agency for Cultural Affairs clarified Art. 30-4 boundaries: non-enjoyment AI pretraining remains lawful, but targeting an individual creator's style/works for enjoyment reproduction, ingesting known pirate sites,
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-modality-stratified-copyright-moat-and-transatlantic-weight-split-2026` (`P3.10`, `E3_LEGAL_REGULATORY_RECORD`): Modality-Stratified Copyright Moat & The Transatlantic Weight-Reproduction Contradiction (UK Getty vs. Munich GEMA) Across 40 Global Litigation Milestones
 

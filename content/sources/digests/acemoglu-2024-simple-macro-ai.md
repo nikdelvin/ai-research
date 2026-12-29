@@ -22,7 +22,7 @@
 
 - **Total Linked Rows**: `7` (synthesis_findings: `2`, blockers: `1`, cross_ring_mechanisms: `1`, forecasts: `3`)
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-automation-demand-paradox-compute-vs-labor-jevons-split-and-pre-equilibrium-divergence-2026` (`P4.23`, `E5_STRUCTURAL_ESTIMATE`): Automation-Demand Paradox: Compute-Jevons Coexists with Mixed Labor Reallocation & Unconfirmed Demand Collapse
 - `find-preregistered-multidecade-forecast-v1-regime-odds-baseline-divergence-and-lab-brier-calibration-2026` (`P4.32`, `E5_STRUCTURAL_ESTIMATE`): Pre-Registered Multi-Decade Forecast Set v1: Modal Tool-AI Regime, Crowd-vs-Institutional Divergence & Lab Brier Asymmetry

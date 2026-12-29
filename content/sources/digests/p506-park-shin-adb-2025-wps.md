@@ -26,7 +26,7 @@
 
 - `study-park-shin-adb-2025-korea-ai-robots` (`physical_robotics`, `2025-02-01`): Implications of Artificial Intelligence and Robots for Employment and Labor Productivity: Firm-Level Evidence from the Republic of Korea (ADB WPS 2025)
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-causal-robot-employment-regime-divergence-firm-market-wedge-and-amazon-compression-2026` (`P5.06`, `E1_DISCLOSED_EXACT`): Robot Employment Effects Diverge by Institutional Regime, Flip Between Firms and Markets (7/8 vs 4/6), and Show +88% Amazon AMR Density Against Flat Headcount
 

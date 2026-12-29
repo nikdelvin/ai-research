@@ -38,7 +38,7 @@
 
 - `claim-tesla-optimus-20k-week-physical-feasibility-2026` (`tesla`, `2026-10-19`): Evaluating Tesla 20,000 Optimus/week (~1,040,000/yr) scaling claim against 2025-2026 physical supply chains and ~1,000 verified pilot baseline (Δ = 1,039,000 units/yr): equals 1.72
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-ifr-industrial-scale-vs-humanoid-taxonomy-and-china-density-revision-2026` (`P5.01`, `E4_EMPIRICAL_FORENSIC`): Industrial Robotics Crosses 5.08M Stock & 603k Flow While Humanoid Trackers Diverge 2.29x-2.57x and China NBS Revises Density
 - `find-humanoid-oem-scaling-hype-gap-and-robotics-hardware-spof-wall-2026` (`P5.03`, `E4_EMPIRICAL_FORENSIC`): Humanoid OEM 1,040x Scaling Gap vs. 19/19 Audited Robotics Hardware SPOFs and Chinese Positive Controls

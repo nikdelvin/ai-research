@@ -22,7 +22,7 @@
 
 - **Total Linked Rows**: `7` (synthesis_findings: `1`, pricing_perf: `6`)
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-gpu-spot-rebound-front-loaded-cash-yield-and-neocloud-vs-hyperscaler-depreciation-split-2026` (`P4.15`, `E1_DISCLOSED_EXACT`): Live GPU Spot Stabilization, Front-Loaded Cash-Yield Decay & Hyperscaler vs. Neocloud Depreciation Split
 

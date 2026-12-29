@@ -22,7 +22,7 @@
 
 - **Total Linked Rows**: `414` (synthesis_findings: `2`, cross_ring_mechanisms: `1`, pricing_perf: `411`)
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-cost-constant-capability-deflation-2023-2026` (`P2.06`, `E1_DISCLOSED_EXACT`): Audited Cost-for-Constant-Capability API Prices Fell 104x-682x on Major Clouds and Up to 866x Across All Hosts (2023-2026)
 - `find-three-stage-proliferation-lag-u-curve-2026` (`P2.15`, `E1_DISCLOSED_EXACT`): Open-Weight Frontier Lag Followed a U-Curve (13.2 -> 4.3 -> 6.7-8.0 Months) While Total-VRAM MoE Bloat Kept Consumer-GPU Lag at 9.3-14.7 Months Through ECI 155

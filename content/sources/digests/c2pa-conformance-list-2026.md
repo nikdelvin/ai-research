@@ -26,7 +26,7 @@
 
 - Anchors `12` indicator rows across metrics: `c2pa_conformant_products_count`, `web_protocol_adoption_pct`.
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-bot-majority-html-stagnation-and-c2pa-hardware-gap-2026` (`P3.06`, `E1_DISCLOSED_EXACT`): Bots Captured 59.8% of Global HTML Requests as Human Web Browsing Flatlined (+1.6%), Search Crawlers Overtook AI Training, and C2PA Grew 15x With Only 3.1% Hardware Attestation
 - `find-marginal-human-commons-squeeze-not-total-model-collapse-2026` (`P3.12`, `E1_DISCLOSED_EXACT`): The Marginal Human Commons Squeeze: Why Neither Total Model Collapse Nor Benign Synthetic Abundance Holds Across 2024-2026 Telemetry

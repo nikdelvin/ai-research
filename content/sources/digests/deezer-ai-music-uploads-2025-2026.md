@@ -26,7 +26,7 @@
 
 - Anchors `9` indicator rows across metrics: `synthetic_web_content_pct`.
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-marginal-human-commons-squeeze-not-total-model-collapse-2026` (`P3.12`, `E1_DISCLOSED_EXACT`): The Marginal Human Commons Squeeze: Why Neither Total Model Collapse Nor Benign Synthetic Abundance Holds Across 2024-2026 Telemetry
 

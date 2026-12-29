@@ -34,7 +34,7 @@
 
 - `2023-09-18` `ms-2023-09-agility-robofab-humanoid-factory`: Agility Robotics Opens Salem, Oregon RoboFab Humanoid Factory (10,000/yr Nameplate)
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-humanoid-oem-scaling-hype-gap-and-robotics-hardware-spof-wall-2026` (`P5.03`, `E4_EMPIRICAL_FORENSIC`): Humanoid OEM 1,040x Scaling Gap vs. 19/19 Audited Robotics Hardware SPOFs and Chinese Positive Controls
 

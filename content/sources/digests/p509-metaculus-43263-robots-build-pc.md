@@ -26,7 +26,7 @@
 
 - `fcst-mc-43263-robots-build-pc-2030` (`metaculus_community`, p=`0.5617`): Metaculus #43263 (Epoch Robotics Series): Cumulative probability that commercially available robots autonomously build a PC on or before 2030-01-01.
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-preregistered-robotics-scaling-workspace-replacement-and-regional-unemployment-forecasts-2026` (`P5.09`, `E5_STRUCTURAL_ESTIMATE`): Pre-Registered Ring 2B Robotics Forecasts Sit 27-76 pp Below OEM, Crowd, and Institutional Baselines Under Layer-6 SPOF and Moravec 2.0 Constraints
 

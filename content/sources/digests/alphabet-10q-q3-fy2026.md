@@ -22,7 +22,7 @@
 
 - **Total Linked Rows**: `12` (synthesis_findings: `4`, blockers: `1`, cross_ring_mechanisms: `2`, structured_financing_deals: `3`, historical_bubbles: `1`, corporate_financials: `1`)
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-sec-edgar-capex-fcf-inversion-uncommenced-leases-and-asc280-concentration-2026` (`P4.12`, `E1_DISCLOSED_EXACT`): Audited 2026 SEC EDGAR Filings Confirm Hyperscaler FCF Inversion, $1.36T Off-Balance-Sheet Commitments & Upstream ASC 280 Concentration
 - `find-forensic-spvs-rvgs-circular-credit-loops-and-asc280-reverse-reflexivity-2026` (`P4.14`, `E1_DISCLOSED_EXACT`): Forensic SPV Reconsolidation ($271.10B Net Off-BS Pool), Circular Equity-for-Compute Loops & ASC 280 Reverse-Reflexivity

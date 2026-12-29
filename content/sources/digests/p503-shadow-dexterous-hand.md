@@ -26,7 +26,7 @@
 
 - `dexterous-tactile-hands` (`tactile_end_effectors`, top-country share `55%`): Multi-DoF Dexterous Robotic Hands, Miniature Actuators, and Tactile Sensor Arrays
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-humanoid-oem-scaling-hype-gap-and-robotics-hardware-spof-wall-2026` (`P5.03`, `E4_EMPIRICAL_FORENSIC`): Humanoid OEM 1,040x Scaling Gap vs. 19/19 Audited Robotics Hardware SPOFs and Chinese Positive Controls
 

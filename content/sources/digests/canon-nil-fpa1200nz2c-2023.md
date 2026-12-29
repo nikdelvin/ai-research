@@ -22,7 +22,7 @@
 
 - **Total Linked Rows**: `3` (synthesis_findings: `1`, cross_ring_mechanisms: `1`, supply_chokepoints: `1`)
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-europe-euv-triopoly-capacity-ceiling-and-asymmetric-disruption-2026` (`P4.05`, `E4_EMPIRICAL_FORENSIC`): Europe's EUV Triopoly (ASML, Carl Zeiss SMT VIE, TRUMPF) Gates 95.05% of Frontier Compute With 2027-2028 Supply Shortfalls and Asymmetric Three-Tier Disruption
 

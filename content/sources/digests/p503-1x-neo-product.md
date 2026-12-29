@@ -30,7 +30,7 @@
 
 - `claim-1x-neo-home-autonomy-and-expert-mode-2026` (`1x-technologies`, `2025-10-28`): 1X Technologies markets NEO for residential household tasks (~10,000 units/yr scaled target) while disclosing an Expert Mode human-teleoperation fallback for unfamiliar chores; ind
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-humanoid-oem-scaling-hype-gap-and-robotics-hardware-spof-wall-2026` (`P5.03`, `E4_EMPIRICAL_FORENSIC`): Humanoid OEM 1,040x Scaling Gap vs. 19/19 Audited Robotics Hardware SPOFs and Chinese Positive Controls
 

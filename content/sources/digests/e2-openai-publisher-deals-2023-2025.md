@@ -31,7 +31,7 @@
 - `ue-e2-openai-axel-springer-deal` (`E2_DISCLOSED_QUALITATIVE`, `openai` -> `src/commercial-publisher-deals`): First major European publisher agreement explicitly combining historical model training access with attributed live summaries in ChatGPT.
 - `ue-e2-openai-ap-deal` (`E2_DISCLOSED_QUALITATIVE`, `openai` -> `src/commercial-publisher-deals`): Foundational multi-year deal licensing part of AP's 1985-present text archive for OpenAI training.
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-epistemic-opacity-inversion-and-split-fair-use-precedent-2026` (`P3.09`, `E3_LEGAL_REGULATORY_RECORD`): The February 2023 Epistemic Transparency Cliff, Split Fair-Use Doctrine ($1.5B Acquisition Liability vs. Lawful Training), and MIA Forensic Quarantine
 

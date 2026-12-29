@@ -13,9 +13,8 @@ import type { EpistemicCellState } from './model-inventory.ts'
 
 export type Phase4UnreportedReason =
   | 'waf_blocked_403_no_bypass'
-  | 'video_media_deferred_p5_03'
+  | 'video_media_oembed_only'
   | 'unindexed_non_doi_paper'
-  | 'ring2b_deferred_p5_03'
   | 'colocation_or_owner_operated_unsplit'
   | 'epoch_satellite_unobserved'
   | 'sec_xbrl_tag_absent_historical'
@@ -138,11 +137,6 @@ const collectVerifiedShas = (rootDir: string): ReadonlySet<string> => {
 
 const UNLINKED_DIGEST_RE = /Total Linked Rows(?:\*\*:\s*`0`|:\s*0\b)/
 
-const RING2B_DEFERRED_CHOKEPOINTS = new Set([
-  'dexterous-tactile-hands',
-  'ndfeb-rare-earth-magnets',
-  'precision-robot-actuators'
-])
 const SUPPLIER_ORGS = new Set(['nvidia', 'tsmc', 'asml'])
 const HYPERSCALER_ORGS = new Set(['alphabet', 'amazon', 'meta-ai', 'microsoft', 'oracle'])
 const DOTCOM_CONTROL_IDS = new Set(['deal-hist-lucent-vendor-financing-2000', 'deal-hist-nortel-vendor-financing-2000'])
@@ -264,7 +258,7 @@ export const buildPhase4CoverageInventory = (
       if (s.content_sha256 === null) {
         const cachedStatus = latestHttpStatusByUrl.get(s.canonical_url)
         if (PHASE4_SKIP_LIVE_FETCH_IDS.has(s.source_id)) {
-          shaCell = cell('unreported', 'null (video deferred P5.03)', 'video_media_deferred_p5_03')
+          shaCell = cell('unreported', 'null (video media oEmbed only)', 'video_media_oembed_only')
         } else if (cachedStatus === 404 || cachedStatus === 410) {
           shaCell = cell('unfilled_gap', `dead_url_http_${cachedStatus}`)
         } else {
@@ -328,12 +322,8 @@ export const buildPhase4CoverageInventory = (
     }[]
 
     for (const cp of spofRows) {
-      const deferred = RING2B_DEFERRED_CHOKEPOINTS.has(cp.id)
       const hazardTypes = parseJsonStringArray(cp.primary_hazard_types)
       const srcIds = parseJsonStringArray(cp.primary_source_ids)
-
-      const deferredOrGap = (missingLabel: string): Phase4CellResolution =>
-        deferred ? cell('unreported', 'deferred P5.03', 'ring2b_deferred_p5_03') : cell('unfilled_gap', missingLabel)
 
       const hasLead =
         cp.lead_time_years_low !== null && cp.lead_time_to_diversify_years !== null && cp.lead_time_years_high !== null
@@ -350,29 +340,29 @@ export const buildPhase4CoverageInventory = (
         cells: {
           capacity_ceiling: hasText(cp.annual_capacity_ceiling)
             ? cell('populated', cp.annual_capacity_ceiling.slice(0, 60))
-            : deferredOrGap('missing_capacity_ceiling'),
+            : cell('unfilled_gap', 'missing_capacity_ceiling'),
           lead_time_bounds: hasLead
             ? cell(
                 'populated',
                 `${cp.lead_time_years_low}-${cp.lead_time_to_diversify_years}-${cp.lead_time_years_high} yr`
               )
-            : deferredOrGap('missing_lead_time_bounds'),
+            : cell('unfilled_gap', 'missing_lead_time_bounds'),
           halt_months_bounds: hasHalt
             ? cell(
                 'populated',
                 `${cp.halt_months_low}-${cp.estimated_global_halt_months_if_failed}-${cp.halt_months_high} mo`
               )
-            : deferredOrGap('missing_halt_bounds'),
+            : cell('unfilled_gap', 'missing_halt_bounds'),
           hazard_classification:
             hasText(cp.natural_hazard_risk_level) && hazardTypes.length > 0
               ? cell('populated', `${cp.natural_hazard_risk_level} (${hazardTypes.length})`)
               : cell('unfilled_gap', 'missing_hazard_classification'),
           primary_source_citations: allSrcOk
             ? cell('populated', `${srcIds.length}/${srcIds.length} local .md`)
-            : deferredOrGap('missing_primary_sources'),
+            : cell('unfilled_gap', 'missing_primary_sources'),
           last_audited_at: hasText(cp.last_audited_at)
             ? cell('populated', cp.last_audited_at)
-            : deferredOrGap('missing_last_audited_at')
+            : cell('unfilled_gap', 'missing_last_audited_at')
         }
       })
     }
@@ -758,13 +748,13 @@ export const buildPhase4CoverageInventory = (
     for (const c of claimRows) {
       const isTesla = c.claim_id === 'claim-tesla-optimus-20k-week'
       const teslaOrGap = (missingLabel: string): Phase4CellResolution =>
-        isTesla ? cell('unreported', 'deferred P5.03', 'ring2b_deferred_p5_03') : cell('unfilled_gap', missingLabel)
+        isTesla ? cell('not_applicable', 'n/a (superseded by P5.03 row)') : cell('unfilled_gap', missingLabel)
 
       let hdCell: Phase4CellResolution
       if (c.hype_delta !== null) {
         hdCell = cell('populated', String(c.hype_delta))
       } else if (isTesla) {
-        hdCell = cell('unreported', 'deferred P5.03', 'ring2b_deferred_p5_03')
+        hdCell = cell('not_applicable', 'n/a (superseded by P5.03 row)')
       } else if (c.claim_id === 'claim-xai-southaven-colossus2-deployment-suit-2026') {
         hdCell = cell('not_applicable', 'n/a (pending litigation)')
       } else if (c.verification_status === 'unverifiable') {

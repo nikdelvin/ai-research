@@ -22,7 +22,7 @@
 
 - **Total Linked Rows**: `9` (synthesis_findings: `1`, evals: `8`)
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-screenspot-pro-general-vlm-grounding-bottleneck-2026` (`P2.10`, `E1_DISCLOSED_EXACT`): General Frontier VLMs Score 0.8%-18.5% on High-Resolution Professional GUI Grounding (With Inverse GPT-5 TTC Scaling), Trailing GUI-Trained Models by 35pp-67pp
 

@@ -22,7 +22,7 @@
 
 - **Total Linked Rows**: `5` (synthesis_findings: `1`, blockers: `1`, security_audits: `3`)
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-cbrn-uplift-vs-wetlab-bottleneck-dna-screening-and-regulatory-capture-2026` (`P4.29`, `E1_DISCLOSED_EXACT`): Written Bio-Chem Uplift vs. Physical Wet-Lab Wall, Universal DNA Screening Leverage & Anti-Capture Policy Shift
 

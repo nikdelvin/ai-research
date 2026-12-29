@@ -22,7 +22,7 @@
 
 - **Total Linked Rows**: `4336` (synthesis_findings: `11`, blockers: `2`, cross_ring_mechanisms: `1`, security_audits: `9`, evals: `3825`, claim_audits: `2`, models_tier2: `195`, composites: `291`)
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-cost-constant-capability-deflation-2023-2026` (`P2.06`, `E1_DISCLOSED_EXACT`): Audited Cost-for-Constant-Capability API Prices Fell 104x-682x on Major Clouds and Up to 866x Across All Hosts (2023-2026)
 - `find-lmarena-style-control-eci-alignment-2026` (`P2.07`, `E1_DISCLOSED_EXACT`): LMArena Style-Control Raises Objective ECI Rank Alignment by +0.051 While Raw Ratings Exhibit +34 Elo Verbosity Inflation and +17.5/+81 Elo Scale Drift

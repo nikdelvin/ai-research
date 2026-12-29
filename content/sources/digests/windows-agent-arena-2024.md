@@ -22,7 +22,7 @@
 
 - **Total Linked Rows**: `7` (synthesis_findings: `1`, evals: `6`)
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-gui-consumer-vs-enterprise-p-n-cliff-2026` (`P2.10`, `E1_DISCLOSED_EXACT`): Desktop Consumer-App Autonomy Surpassed 85% on OSWorld-Verified While Multi-Step Enterprise WorkArena L3 and OSWorld-v2 Collapsed by 52pp-71pp
 

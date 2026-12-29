@@ -32,7 +32,7 @@
 - `rob-ifr-pre-us-all-industries-2024` (`US`, `industrial_all`, `2024`): all_industries (`actual_preliminary`)
 - `rob-ifr-pre-us-all-industries-2025` (`US`, `industrial_all`, `2025`): all_industries (`actual_preliminary`)
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-ifr-industrial-scale-vs-humanoid-taxonomy-and-china-density-revision-2026` (`P5.01`, `E4_EMPIRICAL_FORENSIC`): Industrial Robotics Crosses 5.08M Stock & 603k Flow While Humanoid Trackers Diverge 2.29x-2.57x and China NBS Revises Density
 

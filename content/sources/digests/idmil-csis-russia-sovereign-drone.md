@@ -22,7 +22,7 @@
 
 - **Total Linked Rows**: `9` (synthesis_findings: `1`, blockers: `1`, cross_ring_mechanisms: `1`, security_audits: `5`, sociology_indicators: `1`)
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-identity-collapse-deepfake-fraud-c2pa-tax-and-autonomous-military-c2-compression-2026` (`P4.31`, `E1_DISCLOSED_EXACT`): Bifurcated Identity Trust Collapse, C2PA Hardware Gap & Tactical Military Autonomy vs. Intact NC3 Firebreaks
 

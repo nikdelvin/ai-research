@@ -22,7 +22,7 @@
 
 - **Total Linked Rows**: `3` (synthesis_findings: `1`, real_world_rcts: `2`)
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-ecological-validity-chasm-jagged-rcts-perception-gap-and-discovery-novelty-ladder-2026` (`P4.24`, `E1_DISCLOSED_EXACT`): Ecological Validity Chasm: Jagged RCT Gains, 38.8pp Perception Illusion, Legal-RAG Hallucinations & Zero Tier-4 Autonomous Invention
 

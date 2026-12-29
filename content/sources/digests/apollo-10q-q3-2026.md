@@ -22,7 +22,7 @@
 
 - **Total Linked Rows**: `5` (synthesis_findings: `1`, cross_ring_mechanisms: `1`, structured_financing_deals: `3`)
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-private-credit-insurer-contagion-hybrid-2001-vs-2008-test-2026` (`P4.16`, `E1_DISCLOSED_EXACT`): Bifurcated Hybrid Contagion Regime: Cash-Rich 2001 Core vs. Localized 2008-Style Private-Credit & Insurer Fragility
 

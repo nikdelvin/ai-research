@@ -22,7 +22,7 @@
 
 - **Total Linked Rows**: `7` (synthesis_findings: `2`, blockers: `1`, cross_ring_mechanisms: `1`, policy_social_events: `1`, supply_chokepoints: `2`)
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-spof-engineering-defense-vs-tail-geometry-and-indirect-water-asymmetry-2026` (`P4.10`, `E4_EMPIRICAL_FORENSIC`): SPOF Physical & Climate Hazards (16/19 Ring 2 Complete): Proximity-over-Magnitude Quake Inversion, ~12x Indirect Water Asymmetry & €12B Dutch Delta Gap
 - `find-spof-dag-stock-flow-asymmetry-common-mode-compound-risk-and-regime-transmission-2026` (`P4.11`, `E5_STRUCTURAL_ESTIMATE`): End-to-End 19-Node SPOF DAG: Topology-vs-Flow Inversion, HBM4 Base-Die Coupling, Common-Mode Compound Risk & Asymmetric Regime Transmission

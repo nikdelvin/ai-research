@@ -22,7 +22,7 @@
 
 - **Total Linked Rows**: `2` (usage_evidence: `0`, policy_social_events: `0`, open_corpus_mixes: `0`, field_token_stock: `0`, sociology_indicators: `0`, synthesis_findings: `1`, cross_ring_mechanisms: `1`)
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-wave3-consumer-telemetry-selection-bias-and-enterprise-pn-wall-2026` (`P3.13`, `E2_DISCLOSED_QUALITATIVE`): The Wave 3 Consumer-Only Telemetry Paradox: Regulated Enterprise Privacy Walls (No-Train/ZDR/MDM) and 9.2x-9.6x p^n Decay Split Consumer OS Saturation (93.5%) From Enterprise Collapse (11.5%)
 

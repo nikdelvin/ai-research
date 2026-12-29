@@ -22,7 +22,7 @@
 
 - **Total Linked Rows**: `5` (synthesis_findings: `1`, blockers: `1`, cross_ring_mechanisms: `1`, policy_social_events: `2`)
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-datacenter-zoning-moratoriums-ratepayer-tariffs-nuclear-gas-timeline-split-and-sovereign-pledge-gap-2026` (`P4.19`, `E1_DISCLOSED_EXACT`): Data-Center Zoning Moratoriums, Ratepayer Tariffs, Nuclear/Gas Delivery-Horizon Split & Sovereign Pledge Gap
 

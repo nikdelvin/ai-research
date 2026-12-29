@@ -5605,7 +5605,7 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     let hasOptimusPreregAnchor = false
     for (let i = 0; i < ring2bForecasts.length; i += 1) {
       const row = ring2bForecasts[i]
-      if (!row || row.forecaster_type !== 'ai_research_preregistered') continue
+      if (row?.forecaster_type !== 'ai_research_preregistered') continue
       const fid = String(row.forecast_id ?? i)
       const loc = `${loaded.forecasts.filePath}#${fid}`
       const cluster = typeof row.question_cluster_id === 'string' ? row.question_cluster_id.trim() : ''

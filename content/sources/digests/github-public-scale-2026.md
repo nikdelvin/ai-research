@@ -30,7 +30,7 @@
 
 - Anchors `10` indicator rows across metrics: `public_code_repos_created`.
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-two-sided-code-squeeze-so-collapse-vs-github-surge-2026` (`P3.04`, `E1_DISCLOSED_EXACT`): The Two-Sided Code Squeeze: Stack Overflow Human Questions Collapsed -99.3% (6.8-Month Half-Life) Across a Monotonic LLM-Substitutability Gradient While Public GitHub Repo Creation Exploded to 95.7M/Y
 

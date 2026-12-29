@@ -30,7 +30,7 @@
 
 - `1x-world-model-neo` (`1x-technologies`, `world_model_action`, `2024-09-17`): 1X World Model / NEO
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-embodied-vla-teleop-bottleneck-dual-system-control-and-moravec-2-0-2026` (`P5.02`, `E4_EMPIRICAL_FORENSIC`): Embodied VLAs Shift to Dual-System 1 kHz Control While Facing 0/27 Intervention Disclosure and a 10^2-10^4h Teleop Bottleneck
 

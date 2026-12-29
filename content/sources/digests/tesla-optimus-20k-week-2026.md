@@ -22,7 +22,7 @@
 
 - **Total Linked Rows**: `6` (synthesis_findings: `1`, cross_ring_mechanisms: `2`, forecasts: `1`, claim_audits: `1`, key_figures: `1`)
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-preregistered-multidecade-forecast-v1-regime-odds-baseline-divergence-and-lab-brier-calibration-2026` (`P4.32`, `E5_STRUCTURAL_ESTIMATE`): Pre-Registered Multi-Decade Forecast Set v1: Modal Tool-AI Regime, Crowd-vs-Institutional Divergence & Lab Brier Asymmetry
 

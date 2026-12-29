@@ -26,7 +26,7 @@
 
 - `study-acemoglu-lelarge-restrepo-2020-france-firms-aea` (`physical_robotics`, `2020-05-01`): Competing with Robots: Firm-Level Evidence from France (AEA P&P 2020)
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-causal-robot-employment-regime-divergence-firm-market-wedge-and-amazon-compression-2026` (`P5.06`, `E1_DISCLOSED_EXACT`): Robot Employment Effects Diverge by Institutional Regime, Flip Between Firms and Markets (7/8 vs 4/6), and Show +88% Amazon AMR Density Against Flat Headcount
 

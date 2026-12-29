@@ -27,7 +27,7 @@
 - `2025-04-03` `US` (`MDL No. 3143 (1:25-md-03143)`, `preliminary_motion`): U.S. JPML centralized 12 news publisher and author copyright actions against OpenAI and Microsoft (including NYT v. OpenAI and Authors Guild) into S.D.N.Y. MDL No. 3143 before Judge Sidney H. Stein.
 - `2025-05-13` `US` (`MDL No. 3143 (1:25-md-03143)`, `discovery_order`): Magistrate Judge Ona T. Wang issued sweeping preservation order requiring OpenAI to retain and segregate deleted/temporary ChatGPT output logs amid news-plaintiff allegations of infringing outputs, sparking a major disco
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-modality-stratified-copyright-moat-and-transatlantic-weight-split-2026` (`P3.10`, `E3_LEGAL_REGULATORY_RECORD`): Modality-Stratified Copyright Moat & The Transatlantic Weight-Reproduction Contradiction (UK Getty vs. Munich GEMA) Across 40 Global Litigation Milestones
 

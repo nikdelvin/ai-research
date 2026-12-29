@@ -22,7 +22,7 @@
 
 - **Total Linked Rows**: `4` (synthesis_findings: `2`, policy_social_events: `1`, supply_chokepoints: `1`)
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-europe-euv-triopoly-capacity-ceiling-and-asymmetric-disruption-2026` (`P4.05`, `E4_EMPIRICAL_FORENSIC`): Europe's EUV Triopoly (ASML, Carl Zeiss SMT VIE, TRUMPF) Gates 95.05% of Frontier Compute With 2027-2028 Supply Shortfalls and Asymmetric Three-Tier Disruption
 - `find-spof-engineering-defense-vs-tail-geometry-and-indirect-water-asymmetry-2026` (`P4.10`, `E4_EMPIRICAL_FORENSIC`): SPOF Physical & Climate Hazards (16/19 Ring 2 Complete): Proximity-over-Magnitude Quake Inversion, ~12x Indirect Water Asymmetry & €12B Dutch Delta Gap

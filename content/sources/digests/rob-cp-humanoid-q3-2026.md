@@ -53,7 +53,7 @@
 
 - `2026-12-03` `ms-2026-12-counterpoint-q3-humanoid-shipments`: Counterpoint Q3 2026 Tracks >16,000 Quarterly (>38,000 9M-2026) Humanoid Shipments
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-ifr-industrial-scale-vs-humanoid-taxonomy-and-china-density-revision-2026` (`P5.01`, `E4_EMPIRICAL_FORENSIC`): Industrial Robotics Crosses 5.08M Stock & 603k Flow While Humanoid Trackers Diverge 2.29x-2.57x and China NBS Revises Density
 - `find-humanoid-oem-scaling-hype-gap-and-robotics-hardware-spof-wall-2026` (`P5.03`, `E4_EMPIRICAL_FORENSIC`): Humanoid OEM 1,040x Scaling Gap vs. 19/19 Audited Robotics Hardware SPOFs and Chinese Positive Controls

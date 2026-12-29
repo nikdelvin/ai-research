@@ -22,7 +22,7 @@
 
 - **Total Linked Rows**: `1` (synthesis_findings: `1`)
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-spof-engineering-defense-vs-tail-geometry-and-indirect-water-asymmetry-2026` (`P4.10`, `E4_EMPIRICAL_FORENSIC`): SPOF Physical & Climate Hazards (16/19 Ring 2 Complete): Proximity-over-Magnitude Quake Inversion, ~12x Indirect Water Asymmetry & €12B Dutch Delta Gap
 

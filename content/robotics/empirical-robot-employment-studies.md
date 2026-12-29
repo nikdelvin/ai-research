@@ -6,7 +6,7 @@
 - **CLI Analyzer**: `bun run analyze:robot-labor [--json]`
 - **Primary Adapter & Provider**: `robotics-econometrics` (Adapter `#48`, `robotics-econometrics-sources`; `25` fresh `HTTP 200` SHA-256-verified `metadata_only` sources + `10` reused canonical Amazon sources; `0` null SHAs, `dup_urls = 4` unchanged)
 - **Validator Gate**: Pass `4al` (`5` invariants: causal metadata completeness, `>= 2` studies across all `5` core regimes, `secondary_source_ids` dedupe/non-self FK, quasi-experimental/observational pairing, non-discovery `not_applicable` lock)
-- **Paper VIII Synthesis Entry**: `find-causal-robot-employment-regime-divergence-firm-market-wedge-and-amazon-compression-2026` (Finding `#73`)
+- **Paper X Synthesis Entry**: `find-causal-robot-employment-regime-divergence-firm-market-wedge-and-amazon-compression-2026` (Finding `#73`)
 
 ---
 

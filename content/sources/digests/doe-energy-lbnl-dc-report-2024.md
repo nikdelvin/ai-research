@@ -22,7 +22,7 @@
 
 - **Total Linked Rows**: `9` (synthesis_findings: `2`, blockers: `1`, cross_ring_mechanisms: `1`, policy_social_events: `1`, supply_chokepoints: `1`, macro_labor_series: `3`)
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-spof-engineering-defense-vs-tail-geometry-and-indirect-water-asymmetry-2026` (`P4.10`, `E4_EMPIRICAL_FORENSIC`): SPOF Physical & Climate Hazards (16/19 Ring 2 Complete): Proximity-over-Magnitude Quake Inversion, ~12x Indirect Water Asymmetry & €12B Dutch Delta Gap
 - `find-grid-queue-gpu-cycle-mismatch-regional-tariff-divergence-and-dc-load-concentration-2026` (`P4.18`, `E1_DISCLOSED_EXACT`): 2.9x Grid-to-GPU Cycle Mismatch, Commercial-vs-Industrial AI Tariff Split & Local-vs-Global Grid Saturation

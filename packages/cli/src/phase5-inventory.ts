@@ -943,7 +943,7 @@ export const buildPhase5CoverageInventory = (
             hasText(f.counter_evidence_and_limits) && hasText(f.falsification_trigger)
               ? cell('populated', 'counter-evidence + falsification')
               : cell('unfilled_gap', 'missing_counter_or_falsification'),
-          index_linked: cell('not_applicable', 'n/a (Paper VIII ledger row)')
+          index_linked: cell('not_applicable', 'n/a (Paper X ledger row)')
         }
       })
     }

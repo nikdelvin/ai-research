@@ -27,7 +27,7 @@
 - `2025-06-11` `US` (`2:25-cv-05275`, `complaint_filed`): Disney and NBCUniversal (later joined by Warner Bros.) filed Hollywood's first major AI copyright suit against Midjourney, alleging both unauthorized film/character training and direct/secondary output infringement of ic
 - `2026-03-15` `US` (`2:25-cv-05275`, `discovery_order`): Consolidated Hollywood studio litigation (Disney, NBCUniversal, Warner Bros. v. Midjourney) advanced through active pretrial discovery and secondary/contributory liability motion practice targeting character-output guard
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-modality-stratified-copyright-moat-and-transatlantic-weight-split-2026` (`P3.10`, `E3_LEGAL_REGULATORY_RECORD`): Modality-Stratified Copyright Moat & The Transatlantic Weight-Reproduction Contradiction (UK Getty vs. Munich GEMA) Across 40 Global Litigation Milestones
 

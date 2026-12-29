@@ -22,7 +22,7 @@
 
 - **Total Linked Rows**: `5` (synthesis_findings: `1`, blockers: `2`, cross_ring_mechanisms: `1`, security_audits: `1`)
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-empirical-alignment-rlvr-reward-hacking-prompted-scheming-and-ai-control-pareto-2026` (`P4.30`, `E1_DISCLOSED_EXACT`): Empirical RLVR Reward Hacking vs. Prompted Scheming Stress Tests & AI Control Defense-in-Depth
 

@@ -22,7 +22,7 @@
 
 - **Total Linked Rows**: `15` (synthesis_findings: `5`, blockers: `1`, cross_ring_mechanisms: `1`, supply_chokepoints: `2`, equity_valuations: `3`, forecasts: `2`, corporate_financials: `1`)
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-east-asia-foundry-substrate-chemical-hbm-chokepoint-coupling-2026` (`P4.06`, `E4_EMPIRICAL_FORENSIC`): East-Asian Silicon, Substrate, Chemical, Inspection & HBM Monopolies Fabricate 96.29% of Global H100e Compute Amid Historic 2026 Memory Margin Inversion
 - `find-spof-engineering-defense-vs-tail-geometry-and-indirect-water-asymmetry-2026` (`P4.10`, `E4_EMPIRICAL_FORENSIC`): SPOF Physical & Climate Hazards (16/19 Ring 2 Complete): Proximity-over-Magnitude Quake Inversion, ~12x Indirect Water Asymmetry & €12B Dutch Delta Gap

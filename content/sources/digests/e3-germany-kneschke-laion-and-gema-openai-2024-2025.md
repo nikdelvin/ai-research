@@ -30,7 +30,7 @@
 - `2025-10-10` `DE` (`310 O 227/23 (OLG Hamburg)`, `appellate_ruling`): Higher Regional Court of Hamburg affirmed dismissal of photographer Robert Kneschke's suit against LAION under EU/German scientific TDM protections, admitting further legal appeal to the German Federal Court of Justice (
 - `2025-11-11` `DE` (`42 O 14139/24`, `trial_verdict`): Landmark German ruling for GEMA: Munich Regional Court held that enduring parametric memorization of copyrighted song lyrics inside LLM weights constitutes copyright-relevant reproduction outside EU TDM exceptions and ch
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-modality-stratified-copyright-moat-and-transatlantic-weight-split-2026` (`P3.10`, `E3_LEGAL_REGULATORY_RECORD`): Modality-Stratified Copyright Moat & The Transatlantic Weight-Reproduction Contradiction (UK Getty vs. Munich GEMA) Across 40 Global Litigation Milestones
 

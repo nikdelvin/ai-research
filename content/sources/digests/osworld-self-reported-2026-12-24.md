@@ -22,7 +22,7 @@
 
 - **Total Linked Rows**: `73` (synthesis_findings: `2`, evals: `70`, claim_audits: `1`)
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-gui-consumer-vs-enterprise-p-n-cliff-2026` (`P2.10`, `E1_DISCLOSED_EXACT`): Desktop Consumer-App Autonomy Surpassed 85% on OSWorld-Verified While Multi-Step Enterprise WorkArena L3 and OSWorld-v2 Collapsed by 52pp-71pp
 - `find-frontier-lab-claim-audit-scaffold-cost-inflation-file-drawer-asymmetry-and-holdout-drops-2026` (`P4.25`, `E1_DISCLOSED_EXACT`): Frontier-Lab Claim Audit: Third-Party Scaffold Dominance (86.8%), 477x TTC Cost Spreads, File-Drawer Asymmetry & Universal OOD Holdout Drops

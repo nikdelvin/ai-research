@@ -31,7 +31,7 @@
 
 - `2025-02-20` `ms-2025-02-figure-helix-dual-system-vla`: Figure Unveils Helix Dual-System Humanoid VLA (7-9 Hz VLM + 200 Hz Visuomotor Policy)
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-embodied-vla-teleop-bottleneck-dual-system-control-and-moravec-2-0-2026` (`P5.02`, `E4_EMPIRICAL_FORENSIC`): Embodied VLAs Shift to Dual-System 1 kHz Control While Facing 0/27 Intervention Disclosure and a 10^2-10^4h Teleop Bottleneck
 

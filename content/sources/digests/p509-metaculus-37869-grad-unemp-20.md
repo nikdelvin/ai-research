@@ -26,7 +26,7 @@
 
 - `fcst-mc-37869-grad-unemp-20-2030` (`metaculus_community`, p=`0.4`): Metaculus #37869: Will US recent college graduate unemployment (age 22-27) remain >=20% for 3 months before 2030?
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-preregistered-robotics-scaling-workspace-replacement-and-regional-unemployment-forecasts-2026` (`P5.09`, `E5_STRUCTURAL_ESTIMATE`): Pre-Registered Ring 2B Robotics Forecasts Sit 27-76 pp Below OEM, Crowd, and Institutional Baselines Under Layer-6 SPOF and Moravec 2.0 Constraints
 

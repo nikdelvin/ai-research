@@ -22,7 +22,7 @@
 
 - **Total Linked Rows**: `11` (synthesis_findings: `3`, blockers: `1`, cross_ring_mechanisms: `1`, policy_social_events: `2`, supply_chokepoints: `3`, corporate_financials: `1`)
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-europe-euv-triopoly-capacity-ceiling-and-asymmetric-disruption-2026` (`P4.05`, `E4_EMPIRICAL_FORENSIC`): Europe's EUV Triopoly (ASML, Carl Zeiss SMT VIE, TRUMPF) Gates 95.05% of Frontier Compute With 2027-2028 Supply Shortfalls and Asymmetric Three-Tier Disruption
 - `find-spof-dag-stock-flow-asymmetry-common-mode-compound-risk-and-regime-transmission-2026` (`P4.11`, `E5_STRUCTURAL_ESTIMATE`): End-to-End 19-Node SPOF DAG: Topology-vs-Flow Inversion, HBM4 Base-Die Coupling, Common-Mode Compound Risk & Asymmetric Regime Transmission

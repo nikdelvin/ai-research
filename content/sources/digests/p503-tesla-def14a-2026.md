@@ -38,7 +38,7 @@
 
 - `mech-spof-geopolitics-vs-defense-floor` (`empirically_observed`): Hardware Supply-Chain SPOF Concentration vs. Sovereign Defense Floor Underwriting
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-humanoid-oem-scaling-hype-gap-and-robotics-hardware-spof-wall-2026` (`P5.03`, `E4_EMPIRICAL_FORENSIC`): Humanoid OEM 1,040x Scaling Gap vs. 19/19 Audited Robotics Hardware SPOFs and Chinese Positive Controls
 - `find-preregistered-robotics-scaling-workspace-replacement-and-regional-unemployment-forecasts-2026` (`P5.09`, `E5_STRUCTURAL_ESTIMATE`): Pre-Registered Ring 2B Robotics Forecasts Sit 27-76 pp Below OEM, Crowd, and Institutional Baselines Under Layer-6 SPOF and Moravec 2.0 Constraints

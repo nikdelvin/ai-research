@@ -22,7 +22,7 @@
 
 - **Total Linked Rows**: `5` (synthesis_findings: `2`, blockers: `1`, cross_ring_mechanisms: `1`, real_world_rcts: `1`)
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-automation-demand-paradox-compute-vs-labor-jevons-split-and-pre-equilibrium-divergence-2026` (`P4.23`, `E5_STRUCTURAL_ESTIMATE`): Automation-Demand Paradox: Compute-Jevons Coexists with Mixed Labor Reallocation & Unconfirmed Demand Collapse
 - `find-ecological-validity-chasm-jagged-rcts-perception-gap-and-discovery-novelty-ladder-2026` (`P4.24`, `E1_DISCLOSED_EXACT`): Ecological Validity Chasm: Jagged RCT Gains, 38.8pp Perception Illusion, Legal-RAG Hallucinations & Zero Tier-4 Autonomous Invention

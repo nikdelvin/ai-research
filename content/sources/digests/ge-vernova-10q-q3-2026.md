@@ -22,7 +22,7 @@
 
 - **Total Linked Rows**: `5` (synthesis_findings: `1`, blockers: `1`, cross_ring_mechanisms: `1`, supply_chokepoints: `2`)
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-us-design-quartz-power-chokepoint-funnel-and-asic-grid-divergence-2026` (`P4.07`, `E4_EMPIRICAL_FORENSIC`): US Design, Optics, Spruce Pine Quartz & Power-Delivery Monopolies Funnel Both GPUs and Custom ASICs Into Sold-Out 2029-2031+ Grid Queues
 

@@ -22,7 +22,7 @@
 
 - **Total Linked Rows**: `6` (synthesis_findings: `1`, blockers: `1`, cross_ring_mechanisms: `1`, security_audits: `3`)
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-weight-security-sl4-gap-distillation-erosion-and-abliteration-irreversibility-2026` (`P4.28`, `E1_DISCLOSED_EXACT`): Pillar 3 Weight Security: SL4 Attestation Gap, Reasoning-Trace Distillation Compression & Irreversible Open-Weight Guard Stripping
 

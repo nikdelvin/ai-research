@@ -26,7 +26,7 @@
 
 - `study-amazon-shreveport-2024-nextgen-fc` (`physical_robotics`, `2024-10-09`): Amazon Shreveport (SHV1) Next-Generation Fulfillment Center Robotics Deployment Announcement
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-causal-robot-employment-regime-divergence-firm-market-wedge-and-amazon-compression-2026` (`P5.06`, `E1_DISCLOSED_EXACT`): Robot Employment Effects Diverge by Institutional Regime, Flip Between Firms and Markets (7/8 vs 4/6), and Show +88% Amazon AMR Density Against Flat Headcount
 

@@ -1,14 +1,14 @@
 # Ring 1B (Phase 3) 5-Domain Epistemic Coverage Inventory & Zero-Gap Audit
 
 > **Total Audited Cells**: `1,312` across `5` Ring 1B domains  
-> **Epistemic Totals**: Populated `1133` (`86.4%`) · Not Applicable `109` (`8.3%`) · Undisclosed Proprietary `28` (`2.1%`) · Unreported `42` (`3.2%`) · **Unfilled Gap: `0 / 1312` (`0%`)**
+> **Epistemic Totals**: Populated `1133` (`86.4%`) · Not Applicable `112` (`8.5%`) · Undisclosed Proprietary `28` (`2.1%`) · Unreported `39` (`3%`) · **Unfilled Gap: `0 / 1312` (`0%`)**
 
 ## Domain Summary
 
 | Domain | Entities | Cells | Populated | N/A | Undisclosed Proprietary | Unreported | Unfilled Gap |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Domain A: Phase 3 PrimarySources | 116 | 696 | 600 | 79 | 0 | 17 | **0** |
-| Domain B: Training Data Sources (37) | 37 | 222 | 162 | 29 | 28 | 3 | **0** |
+| Domain B: Training Data Sources (37) | 37 | 222 | 162 | 32 | 28 | 0 | **0** |
 | Domain C: Open Reference Corpora | 23 | 138 | 138 | 0 | 0 | 0 | **0** |
 | Domain D: 28 Scientific Fields | 28 | 168 | 145 | 1 | 0 | 22 | **0** |
 | Domain E: 22 Tier-1 Anchor Models (Usage Evidence) | 22 | 88 | 88 | 0 | 0 | 0 | **0** |
@@ -20,7 +20,6 @@
 | `waf_blocked_403_no_bypass` | 16 |
 | `embedded_in_broad_scholarly_or_web_mix` | 16 |
 | `no_public_frontier_benchmark` | 6 |
-| `ring2b_pending_wave3b` | 3 |
 | `unindexed_non_doi_paper` | 1 |
 
 ## Domain A: Phase 3 PrimarySources (116 rows)
@@ -183,7 +182,7 @@
 | `src/rlvr-formal-rollouts` | 20.000T | `undisclosed_proprietary` (proprietary/undisclosed) | `undisclosed_proprietary` (proprietary/undisclosed) | 3 | u=3, m=1 | `undisclosed_proprietary` (no public stats API) |
 | `src/synthetic-textbooks-distill` | 10.000T | `not_applicable` (n/a (synthetic class)) | `not_applicable` (n/a) | `not_applicable` (n/a (overlap-guarded)) | u=4, m=15 | `undisclosed_proprietary` (no public stats API) |
 | `src/wave3-desktop-computer-use` | 2.000T | `undisclosed_proprietary` (proprietary/undisclosed) | `undisclosed_proprietary` (proprietary/undisclosed) | 1 | u=2, m=0 | `undisclosed_proprietary` (no public stats API) |
-| `src/wave3-embodied-robotics` | `unreported` (Ring 2B P5.01) | `undisclosed_proprietary` (proprietary/undisclosed) | `undisclosed_proprietary` (proprietary/undisclosed) | `unreported` (Ring 2B P5.01) | `unreported` (Ring 2B P5.01) | `undisclosed_proprietary` (no public stats API) |
+| `src/wave3-embodied-robotics` | `not_applicable` (n/a (tracked in Ring 2B embodied_models)) | `undisclosed_proprietary` (proprietary/undisclosed) | `undisclosed_proprietary` (proprietary/undisclosed) | `not_applicable` (n/a (tracked in Ring 2B embodied_models)) | `not_applicable` (n/a (tracked in Ring 2B embodied_models)) | `undisclosed_proprietary` (no public stats API) |
 | `src/wave3-ide-coding-traces` | 5.000T | `undisclosed_proprietary` (proprietary/undisclosed) | `undisclosed_proprietary` (proprietary/undisclosed) | 1 | u=1, m=0 | `undisclosed_proprietary` (no public stats API) |
 
 ## Domain C: Open Reference Corpora (23 rows)

@@ -434,7 +434,7 @@ const formatTableSummaryLine = (table: ReferencingTable, rows: readonly Canonica
     case 'synthesis_findings':
       return [
         '',
-        '### Paper VIII Synthesis Findings (`synthesis_findings`)',
+        '### Paper X Synthesis Findings (`synthesis_findings`)',
         '',
         ...rows
           .slice(0, 12)

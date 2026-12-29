@@ -3,7 +3,7 @@
 - **Step / Ring**: `P4.06` · Ring 2 / Ring 3 (`Paper III` / `Paper IV` / `Paper V` — Physical Infrastructure & Geopolitical Chokepoints)
 - **Audit Date**: `2026-12-26`
 - **Canonical SQLite Surface**: `supply_chokepoints` (`19` total DAG nodes; **`7/19` audited** with `last_audited_at = '2026-12-26'`, adding `4` East-Asian nodes + completing the deferred Japanese `Lasertec` half of `trumpf-lasertec-euv-subsystems` from [spof-europe-euv-monopolies.md](./spof-europe-euv-monopolies.md)), `v_supply_chokepoints_dag` (`25` SQL views / `26` JSON exports), `orgs` (`+13` canonical SPOF orgs → `124` total; `14` total East-Asian/memory orgs incl. `tsmc`), `sources` (`+18` deep-linked `metadata_only` rows: `14` HTTP-200 verified SHA-256 + `4` honest `null` on WAF-403/timeout/HTTP2-reset), enforced by tightened `validator.ts` Pass `4u`
-- **Cross-Ring Links**: Paper VIII Finding #41 (`find-east-asia-foundry-substrate-chemical-hbm-chokepoint-coupling-2026`), `mech-spof-geopolitics-vs-defense-floor`, `blk/geopolitical-chokepoint-shock`, `blk/energy-grid-zoning-ceilings`
+- **Cross-Ring Links**: Paper X Finding #41 (`find-east-asia-foundry-substrate-chemical-hbm-chokepoint-coupling-2026`), `mech-spof-geopolitics-vs-defense-floor`, `blk/geopolitical-chokepoint-shock`, `blk/energy-grid-zoning-ceilings`
 - **Academic Scope Notice**: Strictly academic semiconductor supply-chain and industrial-concentration forensics anchored to audited public filings (`SEC EDGAR`, corporate annual/quarterly reports) and live SQLite data (`P4.03`, `P4.04`, `P4.05`); not investment advice.
 
 ---

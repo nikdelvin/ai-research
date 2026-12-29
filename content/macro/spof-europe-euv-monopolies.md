@@ -3,7 +3,7 @@
 - **Step / Ring**: `P4.05` · Ring 2 / Ring 3 (`Paper III` / `Paper IV` / `Paper V` — Physical Infrastructure & Geopolitical Chokepoints)
 - **Audit Date**: `2026-12-26`
 - **Canonical SQLite Surface**: `supply_chokepoints` (`19` total DAG nodes; `3` European EUV nodes audited with `last_audited_at = '2026-12-26'`), `v_supply_chokepoints_dag` (`25`th SQL view / `26` JSON exports), `orgs` (`asml`, `carl-zeiss-smt`, `trumpf`), `sources` (`+11` deep-linked `metadata_only` rows; **post-Wave-2 `2539a54`: `9/11` SHA-verified, `2` honest `null`-SHA WAF-403 hosts**), enforced by `validator.ts` Pass `4u`
-- **Cross-Ring Links**: Paper VIII Finding #40 (`find-europe-euv-triopoly-capacity-ceiling-and-asymmetric-disruption-2026`), `mech-spof-geopolitics-vs-defense-floor`, `blk/geopolitical-chokepoint-shock`, `blk/energy-grid-zoning-ceilings`
+- **Cross-Ring Links**: Paper X Finding #40 (`find-europe-euv-triopoly-capacity-ceiling-and-asymmetric-disruption-2026`), `mech-spof-geopolitics-vs-defense-floor`, `blk/geopolitical-chokepoint-shock`, `blk/energy-grid-zoning-ceilings`
 - **Academic Scope Notice**: Strictly academic semiconductor supply-chain and industrial-concentration research anchored to audited public filings (`SEC EDGAR`, corporate annual reports) and live SQLite data (`P4.03`, `P4.04`); not investment advice.
 
 ---

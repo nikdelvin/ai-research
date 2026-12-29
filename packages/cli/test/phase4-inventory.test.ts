@@ -100,6 +100,44 @@ describe('phase4-inventory — 11-domain Phase 4 epistemic coverage & zero-gap l
     for (const domainId of Object.keys(EXPECTED_DOMAIN_COUNTS)) {
       expect(html).toContain(`"${domainId}"`)
     }
+
+    // Phase 5 Red-Team R1 (D4): zero stale deferred-P5.03 labels post-Phase-5 completion
+    const staleTerms = ['deferred P5.03', 'ring2b_deferred_p5_03', 'video_media_deferred_p5_03']
+    for (const term of staleTerms) {
+      expect(md.includes(term)).toBe(false)
+    }
+    for (const row of report.rows) {
+      for (const cell of Object.values(row.cells)) {
+        for (const term of staleTerms) {
+          expect(cell.display.includes(term)).toBe(false)
+          expect((cell.reason ?? '').includes(term)).toBe(false)
+        }
+      }
+    }
+    const optimusSrc = report.rows.find(
+      (r) => r.domain === 'sources' && r.entity_id === 'src-tesla-optimus-20k-week-2026'
+    )
+    expect(optimusSrc?.cells.sha256_integrity).toEqual({
+      state: 'unreported',
+      reason: 'video_media_oembed_only',
+      display: 'null (video media oEmbed only)'
+    })
+    const legacyOptimusClaim = report.rows.find(
+      (r) => r.domain === 'claim_audits' && r.entity_id === 'claim-tesla-optimus-20k-week'
+    )
+    for (const col of [
+      'audit_dimension_and_unit',
+      'quantitative_hype_delta',
+      'independent_source_citation',
+      'evidence_tier',
+      'counter_evidence_summary'
+    ]) {
+      expect(legacyOptimusClaim?.cells[col]).toEqual({
+        state: 'not_applicable',
+        reason: null,
+        display: 'n/a (superseded by P5.03 row)'
+      })
+    }
   }, 30_000)
 
   test('anti-cheating negative test: unbacked synthetic SHA, bare-root URL, and cached HTTP 404/410 flip cells to unfilled_gap', () => {

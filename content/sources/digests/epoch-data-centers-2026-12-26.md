@@ -22,7 +22,7 @@
 
 - **Total Linked Rows**: `113` (synthesis_findings: `8`, blockers: `2`, policy_social_events: `1`, supply_chokepoints: `1`, data_centers: `101`)
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-epoch-frontier-datacenters-operational-vs-planned-gap-2026` (`P4.03`, `E4_EMPIRICAL_FORENSIC`): Satellite-Verified Frontier AI Campuses (N=101) Show 2.56x Total Facility Expansion (21.25->54.47 GW, $1.57T), 4.23x H100e Density, and 90.1% Unreported Water
 - `find-epoch-ai-chip-sales-compute-power-capex-reconciliation-2026` (`P4.04`, `E4_EMPIRICAL_FORENSIC`): Global AI Silicon (2022-2026): 7.44x Compute Flow vs. 2.13x Units, 2.94x China-Market Density Penalty, and 44.6%-55.3% P4.03 Campus Capture

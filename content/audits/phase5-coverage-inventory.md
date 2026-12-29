@@ -557,25 +557,25 @@
 | `ms-2026-09-ifr-world-robotics-5m-stock` | milestone | 2026-09-24 (3 linked) | src-rob-ifr-wr2026-global | `not_applicable` (n/a (factual milestone)) | content/robotics/README.md |
 | `ms-2026-11-agility-aglt-nasdaq-listing` | milestone | 2026-11-05 (4 linked) | src-p503-agility-aglt-nasdaq | `not_applicable` (n/a (factual milestone)) | content/robotics/README.md |
 | `ms-2026-12-counterpoint-q3-humanoid-shipments` | milestone | 2026-12-03 (8 linked) | src-rob-cp-humanoid-q3-2026 | `not_applicable` (n/a (factual milestone)) | content/robotics/README.md |
-| `find-ifr-industrial-scale-vs-humanoid-taxonomy-and-china-density-revision-2026` | synthesis_finding | P5.01 | 23/23 local .md | counter-evidence + falsification | `not_applicable` (n/a (Paper VIII ledger row)) |
-| `find-embodied-vla-teleop-bottleneck-dual-system-control-and-moravec-2-0-2026` | synthesis_finding | P5.02 | 29/29 local .md | counter-evidence + falsification | `not_applicable` (n/a (Paper VIII ledger row)) |
-| `find-humanoid-oem-scaling-hype-gap-and-robotics-hardware-spof-wall-2026` | synthesis_finding | P5.03 | 31/31 local .md | counter-evidence + falsification | `not_applicable` (n/a (Paper VIII ledger row)) |
-| `find-comparative-four-region-labor-and-robot-density-divergence-2026` | synthesis_finding | P5.04 | 38/38 local .md | counter-evidence + falsification | `not_applicable` (n/a (Paper VIII ledger row)) |
-| `find-onet-oews-eight-sector-physical-vs-cognitive-exposure-duality-2026` | synthesis_finding | P5.05 | 4/4 local .md | counter-evidence + falsification | `not_applicable` (n/a (Paper VIII ledger row)) |
-| `find-causal-robot-employment-regime-divergence-firm-market-wedge-and-amazon-compression-2026` | synthesis_finding | P5.06 | 20/20 local .md | counter-evidence + falsification | `not_applicable` (n/a (Paper VIII ledger row)) |
-| `find-robot-fte-tco-teleop-breakeven-regional-divergence-and-eight-sector-scurves-2026` | synthesis_finding | P5.07 | 13/13 local .md | counter-evidence + falsification | `not_applicable` (n/a (Paper VIII ledger row)) |
-| `find-dual-front-automation-pincer-demographic-divergence-and-oecd-labor-tax-cliff-2026` | synthesis_finding | P5.08 | 14/14 local .md | counter-evidence + falsification | `not_applicable` (n/a (Paper VIII ledger row)) |
-| `find-preregistered-robotics-scaling-workspace-replacement-and-regional-unemployment-forecasts-2026` | synthesis_finding | P5.09 | 21/21 local .md | counter-evidence + falsification | `not_applicable` (n/a (Paper VIII ledger row)) |
+| `find-ifr-industrial-scale-vs-humanoid-taxonomy-and-china-density-revision-2026` | synthesis_finding | P5.01 | 23/23 local .md | counter-evidence + falsification | `not_applicable` (n/a (Paper X ledger row)) |
+| `find-embodied-vla-teleop-bottleneck-dual-system-control-and-moravec-2-0-2026` | synthesis_finding | P5.02 | 29/29 local .md | counter-evidence + falsification | `not_applicable` (n/a (Paper X ledger row)) |
+| `find-humanoid-oem-scaling-hype-gap-and-robotics-hardware-spof-wall-2026` | synthesis_finding | P5.03 | 31/31 local .md | counter-evidence + falsification | `not_applicable` (n/a (Paper X ledger row)) |
+| `find-comparative-four-region-labor-and-robot-density-divergence-2026` | synthesis_finding | P5.04 | 38/38 local .md | counter-evidence + falsification | `not_applicable` (n/a (Paper X ledger row)) |
+| `find-onet-oews-eight-sector-physical-vs-cognitive-exposure-duality-2026` | synthesis_finding | P5.05 | 4/4 local .md | counter-evidence + falsification | `not_applicable` (n/a (Paper X ledger row)) |
+| `find-causal-robot-employment-regime-divergence-firm-market-wedge-and-amazon-compression-2026` | synthesis_finding | P5.06 | 20/20 local .md | counter-evidence + falsification | `not_applicable` (n/a (Paper X ledger row)) |
+| `find-robot-fte-tco-teleop-breakeven-regional-divergence-and-eight-sector-scurves-2026` | synthesis_finding | P5.07 | 13/13 local .md | counter-evidence + falsification | `not_applicable` (n/a (Paper X ledger row)) |
+| `find-dual-front-automation-pincer-demographic-divergence-and-oecd-labor-tax-cliff-2026` | synthesis_finding | P5.08 | 14/14 local .md | counter-evidence + falsification | `not_applicable` (n/a (Paper X ledger row)) |
+| `find-preregistered-robotics-scaling-workspace-replacement-and-regional-unemployment-forecasts-2026` | synthesis_finding | P5.09 | 21/21 local .md | counter-evidence + falsification | `not_applicable` (n/a (Paper X ledger row)) |
 | `content/robotics/README.md` | index | 12,504 B | `not_applicable` (n/a (curated prose/catalog)) | non-investment-advice notice | self-index |
-| `content/robotics/comparative-labor-and-robot-density.md` | dossier_or_catalog | 18,385 B | `not_applicable` (n/a (curated prose/catalog)) | non-investment-advice notice | content/robotics/README.md |
+| `content/robotics/comparative-labor-and-robot-density.md` | dossier_or_catalog | 18,377 B | `not_applicable` (n/a (curated prose/catalog)) | non-investment-advice notice | content/robotics/README.md |
 | `content/robotics/dual-front-unemployment-synthesis.md` | dossier_or_catalog | 27,916 B | `not_applicable` (n/a (curated prose/catalog)) | non-investment-advice notice | content/robotics/README.md |
 | `content/robotics/embodied-ai-vla-and-moravec.md` | dossier_or_catalog | 20,703 B | `not_applicable` (n/a (curated prose/catalog)) | non-investment-advice notice | content/robotics/README.md |
 | `content/robotics/embodied-models-catalog.md` | dossier_or_catalog | 52,312 B | `not_applicable` (n/a (curated prose/catalog)) | non-investment-advice notice | content/robotics/README.md |
-| `content/robotics/empirical-robot-employment-studies.md` | dossier_or_catalog | 24,450 B | `not_applicable` (n/a (curated prose/catalog)) | non-investment-advice notice | content/robotics/README.md |
-| `content/robotics/humanoid-scaling-and-optimus-audit.md` | dossier_or_catalog | 18,069 B | `not_applicable` (n/a (curated prose/catalog)) | non-investment-advice notice | content/robotics/README.md |
+| `content/robotics/empirical-robot-employment-studies.md` | dossier_or_catalog | 24,447 B | `not_applicable` (n/a (curated prose/catalog)) | non-investment-advice notice | content/robotics/README.md |
+| `content/robotics/humanoid-scaling-and-optimus-audit.md` | dossier_or_catalog | 18,066 B | `not_applicable` (n/a (curated prose/catalog)) | non-investment-advice notice | content/robotics/README.md |
 | `content/robotics/ifr-industrial-and-humanoid-deployments-2026.md` | dossier_or_catalog | 11,983 B | `not_applicable` (n/a (curated prose/catalog)) | non-investment-advice notice | content/robotics/README.md |
 | `content/robotics/onet-oews-eight-sector-exposure.md` | dossier_or_catalog | 19,701 B | `not_applicable` (n/a (curated prose/catalog)) | non-investment-advice notice | content/robotics/README.md |
-| `content/robotics/preregistered-robotics-forecasts.md` | dossier_or_catalog | 18,392 B | `not_applicable` (n/a (curated prose/catalog)) | non-investment-advice notice | content/robotics/README.md |
+| `content/robotics/preregistered-robotics-forecasts.md` | dossier_or_catalog | 18,394 B | `not_applicable` (n/a (curated prose/catalog)) | non-investment-advice notice | content/robotics/README.md |
 | `content/robotics/repetitive-workspace-replacement-curves.md` | dossier_or_catalog | 21,684 B | `not_applicable` (n/a (curated prose/catalog)) | non-investment-advice notice | content/robotics/README.md |
 | `content/robotics/robot-platforms-catalog.md` | dossier_or_catalog | 33,420 B | `not_applicable` (n/a (curated prose/catalog)) | non-investment-advice notice | content/robotics/README.md |
 

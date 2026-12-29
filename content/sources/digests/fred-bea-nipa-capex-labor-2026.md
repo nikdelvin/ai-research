@@ -22,7 +22,7 @@
 
 - **Total Linked Rows**: `2842` (synthesis_findings: `5`, blockers: `2`, cross_ring_mechanisms: `1`, historical_bubbles: `2`, forecasts: `2`, milestones: `1`, macro_labor_series: `2829`)
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-ict-capex-dotcom-breakout-labor-share-sub50-and-apprenticeship-cliff-flow-stock-paradox-2026` (`P4.20`, `E1_DISCLOSED_EXACT`): Broad ICT Breaks Dot-Com Peak (5.38% GDP), Labor Share Drops Sub-50% & Flow-vs-Stock Apprenticeship Cliff Paradox
 - `find-gpu-depreciation-reconsolidated-leverage-credit-contagion-concentration-and-patience-2026` (`P4.21`, `E5_STRUCTURAL_ESTIMATE`): GPU Depreciation Trap, 4-Tier Reconsolidated Leverage, Credit Bifurcation, ASIC 3.32x Compression & Early Patience Fatigue

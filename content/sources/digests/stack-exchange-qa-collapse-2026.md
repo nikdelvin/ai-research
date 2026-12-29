@@ -30,7 +30,7 @@
 
 - Anchors `455` indicator rows across metrics: `human_qa_answers_count`, `human_qa_influx_index`, `human_qa_questions_count`.
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-two-sided-code-squeeze-so-collapse-vs-github-surge-2026` (`P3.04`, `E1_DISCLOSED_EXACT`): The Two-Sided Code Squeeze: Stack Overflow Human Questions Collapsed -99.3% (6.8-Month Half-Life) Across a Monotonic LLM-Substitutability Gradient While Public GitHub Repo Creation Exploded to 95.7M/Y
 - `find-marginal-human-commons-squeeze-not-total-model-collapse-2026` (`P3.12`, `E1_DISCLOSED_EXACT`): The Marginal Human Commons Squeeze: Why Neither Total Model Collapse Nor Benign Synthetic Abundance Holds Across 2024-2026 Telemetry

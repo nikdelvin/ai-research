@@ -27,7 +27,7 @@
 - `fcst-pre-us-unemp-10pct-2030` (`ai_research_preregistered`, p=`0.21`): Will the U.S. headline unemployment rate (BLS UNRATE) reach >=10.0% in any monthly print before 2031-01-01?
 - `fcst-mc-18664-us-unemp-10-2031` (`metaculus_community`, p=`0.5`): Metaculus #18664: Will the US unemployment rate reach 10% before 2031?
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-preregistered-robotics-scaling-workspace-replacement-and-regional-unemployment-forecasts-2026` (`P5.09`, `E5_STRUCTURAL_ESTIMATE`): Pre-Registered Ring 2B Robotics Forecasts Sit 27-76 pp Below OEM, Crowd, and Institutional Baselines Under Layer-6 SPOF and Moravec 2.0 Constraints
 

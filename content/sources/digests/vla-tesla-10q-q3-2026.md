@@ -34,7 +34,7 @@
 
 - `dexterous-tactile-hands` (`tactile_end_effectors`, top-country share `55%`): Multi-DoF Dexterous Robotic Hands, Miniature Actuators, and Tactile Sensor Arrays
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-embodied-vla-teleop-bottleneck-dual-system-control-and-moravec-2-0-2026` (`P5.02`, `E4_EMPIRICAL_FORENSIC`): Embodied VLAs Shift to Dual-System 1 kHz Control While Facing 0/27 Intervention Disclosure and a 10^2-10^4h Teleop Bottleneck
 - `find-humanoid-oem-scaling-hype-gap-and-robotics-hardware-spof-wall-2026` (`P5.03`, `E4_EMPIRICAL_FORENSIC`): Humanoid OEM 1,040x Scaling Gap vs. 19/19 Audited Robotics Hardware SPOFs and Chinese Positive Controls

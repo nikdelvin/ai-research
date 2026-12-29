@@ -23,7 +23,7 @@ import {
   PrismaTracker,
   stageRun
 } from '@ai-research/pipeline'
-import { isPermissiveSnapshotLicense } from '@ai-research/schema'
+import { buildCroissantMetadata, isPermissiveSnapshotLicense } from '@ai-research/schema'
 import { parquetReadObjects } from 'hyparquet'
 import { buildDatabase } from '../src/db-builder.ts'
 import { exportParquet } from '../src/parquet-exporter.ts'
@@ -7742,6 +7742,75 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       ).toBe(true)
     } finally {
       rmSync(tmp, { recursive: true, force: true })
+    }
+  })
+
+  test('Phase 5 Red-Team R1 (D1): zero stale Paper VIII synthesis labels in emitters, digests, inventory, active dossiers & AGENTS.md', () => {
+    const staleSynthesisPatterns = [
+      '### Paper VIII Synthesis Findings',
+      'Paper VIII Finding',
+      'Paper VIII Synthesis',
+      '*Paper VIII* Synthesis',
+      'n/a (Paper VIII ledger row)',
+      '`Paper V` / `Paper VIII`'
+    ]
+    const activeFiles = [
+      'packages/pipeline/src/adapters/ring1b-cards.ts',
+      'packages/pipeline/src/adapters/phase4-cards.ts',
+      'packages/pipeline/src/adapters/phase5-cards.ts',
+      'packages/cli/src/phase5-inventory.ts',
+      'content/audits/phase5-coverage-inventory.md',
+      'content/audits/structural-blockers-and-regimes.md',
+      'content/corpora/training-usage-evidence-ledger.md',
+      'content/macro/governance-acquihires-sbc-insiders.md',
+      'content/macro/historical-tech-bubbles-cliometrics.md',
+      'content/macro/spof-east-asia-silicon-hbm.md',
+      'content/macro/spof-europe-euv-monopolies.md',
+      'content/macro/spof-us-design-power-quartz.md',
+      'content/macro/supply-chain-country-geography.md',
+      'content/robotics/dual-front-unemployment-synthesis.md',
+      'content/robotics/empirical-robot-employment-studies.md',
+      'content/robotics/humanoid-scaling-and-optimus-audit.md',
+      'content/robotics/preregistered-robotics-forecasts.md',
+      'AGENTS.md'
+    ]
+
+    for (const relPath of activeFiles) {
+      const content = readFileSync(join(REPO_ROOT, relPath), 'utf-8')
+      for (const pat of staleSynthesisPatterns) {
+        expect(content.includes(pat), `${relPath} contains stale synthesis label "${pat}"`).toBe(false)
+      }
+    }
+
+    const digestDir = join(REPO_ROOT, 'content/sources/digests')
+    const staleDigests: string[] = []
+    for (const file of readdirSync(digestDir)) {
+      if (!file.endsWith('.md')) continue
+      const content = readFileSync(join(digestDir, file), 'utf-8')
+      if (content.includes('Paper VIII')) staleDigests.push(file)
+    }
+    expect(staleDigests).toEqual([])
+  })
+
+  test('Phase 5 Red-Team R1 (D3): CITATION.cff version matches Croissant metadata and active doc headers carry zero pre-Phase-5 banners', () => {
+    const cff = readFileSync(join(REPO_ROOT, 'CITATION.cff'), 'utf-8')
+    const versionMatch = cff.match(/^version:\s*"([^"]+)"/m)
+    expect(versionMatch).not.toBeNull()
+    const cffVersion = versionMatch?.[1] ?? ''
+    expect(cffVersion).toBe(buildCroissantMetadata([]).version)
+
+    const staleBanners = ['61,438', '47/55', '0.4.0-phase4']
+    const headerDocs = [
+      'README.md',
+      'SPEC.md',
+      'content/models/README.md',
+      'content/macro/supply-chain-country-geography.md'
+    ]
+    for (const relPath of headerDocs) {
+      const header = readFileSync(join(REPO_ROOT, relPath), 'utf-8').split('\n').slice(0, 10).join('\n')
+      for (const banner of staleBanners) {
+        expect(header.includes(banner), `${relPath} header contains stale banner "${banner}"`).toBe(false)
+      }
     }
   })
 })

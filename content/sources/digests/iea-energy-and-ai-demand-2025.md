@@ -22,7 +22,7 @@
 
 - **Total Linked Rows**: `111` (synthesis_findings: `1`, blockers: `1`, macro_labor_series: `109`)
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-grid-queue-gpu-cycle-mismatch-regional-tariff-divergence-and-dc-load-concentration-2026` (`P4.18`, `E1_DISCLOSED_EXACT`): 2.9x Grid-to-GPU Cycle Mismatch, Commercial-vs-Industrial AI Tariff Split & Local-vs-Global Grid Saturation
 

@@ -22,7 +22,7 @@
 
 - **Total Linked Rows**: `6` (synthesis_findings: `2`, blockers: `1`, cross_ring_mechanisms: `1`, policy_social_events: `1`, milestones: `1`)
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-geopolitical-chokepoint-asymmetry-allied-friction-and-dual-front-east-asia-risk-2026` (`P4.09`, `E4_EMPIRICAL_FORENSIC`): Asymmetric Chokepoint Weaponization (2020-2026): 33 4-Theater Events Couple US BIS/MATCH Act Controls, China's Rolling Mineral Truces, Taiwan's LNG Cliff & Korea's HBM Front
 - `find-spof-dag-stock-flow-asymmetry-common-mode-compound-risk-and-regime-transmission-2026` (`P4.11`, `E5_STRUCTURAL_ESTIMATE`): End-to-End 19-Node SPOF DAG: Topology-vs-Flow Inversion, HBM4 Base-Die Coupling, Common-Mode Compound Risk & Asymmetric Regime Transmission

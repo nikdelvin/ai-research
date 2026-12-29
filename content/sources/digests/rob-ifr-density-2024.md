@@ -31,7 +31,7 @@
 - `rob-ifr-ind-sg-all-industries-2023` (`SG`, `industrial_all`, `2023`): all_industries (`actual_final`)
 - `rob-ifr-ind-eu-all-industries-2023` (`EU`, `industrial_all`, `2023`): all_industries (`actual_final`)
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-ifr-industrial-scale-vs-humanoid-taxonomy-and-china-density-revision-2026` (`P5.01`, `E4_EMPIRICAL_FORENSIC`): Industrial Robotics Crosses 5.08M Stock & 603k Flow While Humanoid Trackers Diverge 2.29x-2.57x and China NBS Revises Density
 - `find-comparative-four-region-labor-and-robot-density-divergence-2026` (`P5.04`, `E4_EMPIRICAL_FORENSIC`): Four-Region Labor Tightness, Warehousing Expansion & China Denominator Breaks Alongside Rising Robot Density (2015-2026)

@@ -22,7 +22,7 @@
 
 - **Total Linked Rows**: `7` (synthesis_findings: `1`, cross_ring_mechanisms: `1`, policy_social_events: `1`, structured_financing_deals: `4`)
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-governance-forensics-acquihire-goodwill-sbc-buyback-reversal-and-insider-retention-2026` (`P4.17`, `E1_DISCLOSED_EXACT`): Reverse-Acquihire ASC 805 Goodwill, 2026 Hyperscaler Buyback-to-Equity-Issuance Reversal & Insider Retention Paradox
 

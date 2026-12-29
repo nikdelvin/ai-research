@@ -22,7 +22,7 @@
 
 - **Total Linked Rows**: `25` (synthesis_findings: `1`, evals: `24`)
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-lcb-difficulty-confounder-and-deepseek-v3-contamination-did-2026` (`P2.13`, `E1_DISCLOSED_EXACT`): LiveCodeBench Time-Cutoff Drops Are Heavily Confounded by 2x Hard-Problem Drift, Yet Difficulty-Controlled DiD Still Isolates a -57.3pp Contamination Collapse in DeepSeek-V3
 

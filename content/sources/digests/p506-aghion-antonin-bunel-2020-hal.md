@@ -26,7 +26,7 @@
 
 - `study-aghion-antonin-bunel-2020-france-automation-hal` (`physical_robotics`, `2020-01-01`): What Are the Labor and Product Market Effects of Automation? New Evidence from France (HAL 2020)
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-causal-robot-employment-regime-divergence-firm-market-wedge-and-amazon-compression-2026` (`P5.06`, `E1_DISCLOSED_EXACT`): Robot Employment Effects Diverge by Institutional Regime, Flip Between Firms and Markets (7/8 vs 4/6), and Show +88% Amazon AMR Density Against Flat Headcount
 

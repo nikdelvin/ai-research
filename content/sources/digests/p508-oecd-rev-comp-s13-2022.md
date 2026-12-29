@@ -30,7 +30,7 @@
 
 - `blk/macro-demand-fiscal-shock` (ring `2-3`): Macroeconomic Labor-Displacement, Aggregate Demand, and Labor-Tax Fiscal Shock
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-dual-front-automation-pincer-demographic-divergence-and-oecd-labor-tax-cliff-2026` (`P5.08`, `E5_STRUCTURAL_ESTIMATE`): Dual-Front Automation Pincer Splits Uncushioned U.S. Unemployment Risk from Aging Full-Employment Fiscal Cliffs Across OECD Tax Bases
 - `find-preregistered-robotics-scaling-workspace-replacement-and-regional-unemployment-forecasts-2026` (`P5.09`, `E5_STRUCTURAL_ESTIMATE`): Pre-Registered Ring 2B Robotics Forecasts Sit 27-76 pp Below OEM, Crowd, and Institutional Baselines Under Layer-6 SPOF and Moravec 2.0 Constraints

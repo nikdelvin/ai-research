@@ -22,7 +22,7 @@
 
 - **Total Linked Rows**: `4` (synthesis_findings: `1`, blockers: `1`, security_audits: `2`)
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-agentic-lethal-trifecta-constant-count-poisoning-and-supply-chain-fragility-2026` (`P4.27`, `E1_DISCLOSED_EXACT`): Agentic Lethal Trifecta, Constant-Count 250-Doc Poisoning & Legacy Pickle Supply-Chain Fragility vs. Capability Separation
 

@@ -22,7 +22,7 @@
 
 - **Total Linked Rows**: `47` (synthesis_findings: `1`, models_tier2: `25`, compute: `21`)
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-academic-frontier-collapse-2017-2026` (`P2.02`, `E1_DISCLOSED_EXACT`): Pure-Academic Frontier Model Share Collapsed from 34.55% to 0.00% Alongside Compute Opacity
 

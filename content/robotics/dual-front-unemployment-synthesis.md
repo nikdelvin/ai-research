@@ -6,8 +6,8 @@
 - **Step / Ring / Paper**: `P5.08` (`[THEORY]`) · Ring 2B × Rings 1A/2/3 · Paper VI (*Embodied AI, Robotics Scaling, Unemployment Dynamics & Repetitive-Workspace Labor Replacement*)
 - **Date**: `2026-12-27`
 - **Canonical Engine & View**: `packages/cli/src/dual-front-equilibrium.ts` (`bun run analyze:dual-front [--json]`) · SQLite View `#56 v_dual_front_exposure_summary` (`9` strictly non-pooled sector rows; `57` SQL views / `58` JSON exports post-`P5.09`)
-- **Living Ledger Anchors**: `blk/macro-demand-fiscal-shock` (kept at **`3/5`**, `7` tracking indicators, **`34` cited sources** post-Wave 2 [`22` Phase 4 untouched + `12` Phase 5] preserving Domain-K lock `0 / 7,856`), `mech-dual-front-displacement-fiscal-contraction`, Paper VIII Finding `#75` (`find-dual-front-automation-pincer-demographic-divergence-and-oecd-labor-tax-cliff-2026`)
-- **Primary `P5.08` Additions**: `4` SHA-256-verified `metadata_only` sources (`src-p508-wb-pop-1564-proj-2025-2040`, `src-p508-wb-old-age-dep-2015-2025`, `src-p508-oecd-rev-comp-s13-2022`, `src-p508-autor-dorn-2013-aer`; reusing existing `src-p506-acemoglu-restrepo-2022-restud`, `dup_urls = 4`), `1` PRISMA log (`119 → 120`, `paper_6`), `demographics_fiscal` untouched (`0`, owned by `P7.02`), `analysis/robotics_labor.py` untouched (`P7.13`).
+- **Living Ledger Anchors**: `blk/macro-demand-fiscal-shock` (kept at **`3/5`**, `7` tracking indicators, **`34` cited sources** post-Wave 2 [`22` Phase 4 untouched + `12` Phase 5] preserving Domain-K lock `0 / 7,856`), `mech-dual-front-displacement-fiscal-contraction`, Paper X Finding `#75` (`find-dual-front-automation-pincer-demographic-divergence-and-oecd-labor-tax-cliff-2026`)
+- **Primary `P5.08` Additions**: `4` SHA-256-verified `metadata_only` sources (`src-p508-wb-pop-1564-proj-2025-2040`, `src-p508-wb-old-age-dep-2015-2025`, `src-p508-oecd-rev-comp-s13-2022`, `src-p508-autor-dorn-2013-aer`; reusing existing `src-p506-acemoglu-restrepo-2022-restud`, `dup_urls = 4`), `1` PRISMA log (`119 → 120`, `paper_6`), `demographics_fiscal` untouched (`0`, owned by `P7.02`), `analysis/robotics_labor.py` untouched (`P10.07`).
 
 ---
 
@@ -208,4 +208,4 @@ At `S2` (`-4.5 pp`, `ΔMPC = 0.50`), dual-front labor-share compression removes 
 - **Downstream Handoff**:
   - **`P5.09` (Completed — [`preregistered-robotics-forecasts.md`](./preregistered-robotics-forecasts.md))**: Registered `32` Git-SHA-anchored Brier-scored `2027–2040+` Ring 2B forecasts (`forecasts.jsonl: 56 → 88` total rows across `9` domains).
   - **`P7.02`**: Bulk-ingests multi-decade UN WPP & OECD Revenue panels into `data/history/demographics-fiscal.jsonl` (currently untouched at `0`).
-  - **`P7.13`**: Replicates Monte Carlo robot-FTE TCO, 8-sector S-curves, and dual-front simulations in Python `analysis/robotics_labor.py` after `P7.07` `uv` bootstrapping.
+  - **`P10.07`**: Replicates Monte Carlo robot-FTE TCO, 8-sector S-curves, and dual-front simulations in Python `analysis/robotics_labor.py` after `P10.01` `uv` bootstrapping.

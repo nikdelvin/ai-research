@@ -22,7 +22,7 @@
 
 - **Total Linked Rows**: `1768` (synthesis_findings: `4`, blockers: `1`, cross_ring_mechanisms: `1`, historical_bubbles: `7`, equity_valuations: `1752`, forecasts: `2`, milestones: `1`)
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-equity-valuation-cycles-cape-concentration-credit-divergence-and-investor-patience-2026` (`P4.13`, `E1_DISCLOSED_EXACT`): Equity Valuation Cycles (1881–2026), Real-Yield vs. Credit-Spread Divergence & Investor Patience Inflection
 - `find-gpu-depreciation-reconsolidated-leverage-credit-contagion-concentration-and-patience-2026` (`P4.21`, `E5_STRUCTURAL_ESTIMATE`): GPU Depreciation Trap, 4-Tier Reconsolidated Leverage, Credit Bifurcation, ASIC 3.32x Compression & Early Patience Fatigue

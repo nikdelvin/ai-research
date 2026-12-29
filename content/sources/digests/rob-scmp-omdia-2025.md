@@ -44,7 +44,7 @@
 - `fcst-pre-video-learning-robot-20k-2030` (`ai_research_preregistered`, p=`0.22`): Before 2030-01-01, will a commercially available general-purpose robot capable of learning novel tasks via video demonstrations be priced under USD 20,000?
 - `fcst-retro-unitree-4k-2025` (`frontier_lab`, p=`0.8`): Unitree Robotics (2025 volume benchmark): Ship >=4,000 humanoid robots during calendar year 2025.
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-ifr-industrial-scale-vs-humanoid-taxonomy-and-china-density-revision-2026` (`P5.01`, `E4_EMPIRICAL_FORENSIC`): Industrial Robotics Crosses 5.08M Stock & 603k Flow While Humanoid Trackers Diverge 2.29x-2.57x and China NBS Revises Density
 - `find-humanoid-oem-scaling-hype-gap-and-robotics-hardware-spof-wall-2026` (`P5.03`, `E4_EMPIRICAL_FORENSIC`): Humanoid OEM 1,040x Scaling Gap vs. 19/19 Audited Robotics Hardware SPOFs and Chinese Positive Controls

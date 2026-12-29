@@ -382,7 +382,7 @@ const formatPhase5TableSummaryLine = (table: Phase5ReferencingTable, rows: reado
     case 'synthesis_findings':
       return [
         '',
-        '### Paper VIII Synthesis Findings (`synthesis_findings`)',
+        '### Paper X Synthesis Findings (`synthesis_findings`)',
         '',
         ...rows
           .slice(0, 12)

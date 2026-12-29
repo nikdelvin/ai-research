@@ -34,7 +34,7 @@
 
 - `mech-spof-geopolitics-vs-defense-floor` (`empirically_observed`): Hardware Supply-Chain SPOF Concentration vs. Sovereign Defense Floor Underwriting
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-humanoid-oem-scaling-hype-gap-and-robotics-hardware-spof-wall-2026` (`P5.03`, `E4_EMPIRICAL_FORENSIC`): Humanoid OEM 1,040x Scaling Gap vs. 19/19 Audited Robotics Hardware SPOFs and Chinese Positive Controls
 - `find-robot-fte-tco-teleop-breakeven-regional-divergence-and-eight-sector-scurves-2026` (`P5.07`, `E5_STRUCTURAL_ESTIMATE`): Full Robot-FTE TCO Shifts Payback to Teleop & Utilization, Splits 4 Regions, and Flags 2035 SPOF Fleet Ceilings

@@ -30,7 +30,7 @@
 
 - `2024-07-18` `ms-2024-07-consent-in-crisis-robots-enclosure`: Data Provenance Initiative Documents Rapid Web Commons Enclosure (25%-45% Active Restrictions)
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-open-web-double-enclosure-cc-and-dpi-consent-attrition-2026` (`P3.05`, `E1_DISCLOSED_EXACT`): Open-Web Double Enclosure: Common Crawl Usable Fetch Yield Fell -14.3pp Through 2026 Under 23.9% Combined robots.txt + Host-Exception Friction, Compounding Asymmetric DPI Consent Attrition
 

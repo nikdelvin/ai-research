@@ -30,7 +30,7 @@
 
 - Anchors `513` longitudinal OpenAlex field-supply rows.
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-openalex-oa-license-illusion-paywall-asymmetry-2026` (`P3.01`, `E1_DISCLOSED_EXACT`): The Open-Access License Illusion: Only 11.1% of Global Scholarly Prose Is Permissively Licensed, While Chemistry/Materials Face 73%-77% Paywalls and Math/Physics Lead Despite Small Volume
 - `find-openalex-2025-2026-datacite-surge-artifact-2026` (`P3.01`, `E1_DISCLOSED_EXACT`): OpenAlex's +94.8% (2024-2026) Headline Volume Surge Is 88.8% Driven by an 8.57x DataCite Specimen & Dataset Indexing Shift (DiSSCo/GBIF/SESAR), Not a Doubling of Scientific Papers

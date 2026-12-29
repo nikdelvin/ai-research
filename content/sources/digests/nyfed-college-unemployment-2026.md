@@ -22,7 +22,7 @@
 
 - **Total Linked Rows**: `582` (synthesis_findings: `3`, blockers: `1`, cross_ring_mechanisms: `1`, forecasts: `1`, macro_labor_series: `576`)
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-ict-capex-dotcom-breakout-labor-share-sub50-and-apprenticeship-cliff-flow-stock-paradox-2026` (`P4.20`, `E1_DISCLOSED_EXACT`): Broad ICT Breaks Dot-Com Peak (5.38% GDP), Labor Share Drops Sub-50% & Flow-vs-Stock Apprenticeship Cliff Paradox
 - `find-automation-demand-paradox-compute-vs-labor-jevons-split-and-pre-equilibrium-divergence-2026` (`P4.23`, `E5_STRUCTURAL_ESTIMATE`): Automation-Demand Paradox: Compute-Jevons Coexists with Mixed Labor Reallocation & Unconfirmed Demand Collapse

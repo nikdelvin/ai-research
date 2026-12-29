@@ -28,7 +28,7 @@
 - `2025-10-29` `US` (`1:24-cv-04777 (UMG-Udio)`, `settlement_or_license`): Universal Music Group fractured the major-label litigation front by settling its copyright suit with Udio in exchange for an upfront payment, ongoing revenue-sharing, and a walled-garden licensed AI music platform (while
 - `2025-11-25` `US` (`1:24-cv-11611 / 1:24-cv-04777 (WMG)`, `settlement_or_license`): Warner Music Group settled with both Udio and Suno (incorporating artist opt-in licensing and Suno acquiring Songkick from WMG), leaving Sony Music as the lone holdout label pursuing a federal fair-use ruling against bot
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-modality-stratified-copyright-moat-and-transatlantic-weight-split-2026` (`P3.10`, `E3_LEGAL_REGULATORY_RECORD`): Modality-Stratified Copyright Moat & The Transatlantic Weight-Reproduction Contradiction (UK Getty vs. Munich GEMA) Across 40 Global Litigation Milestones
 

@@ -22,7 +22,7 @@
 
 - **Total Linked Rows**: `1350` (synthesis_findings: `5`, blockers: `1`, cross_ring_mechanisms: `2`, milestones: `1`, models_tier2: `809`, compute: `522`, metascience_tfp: `10`)
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-academic-frontier-collapse-2017-2026` (`P2.02`, `E1_DISCLOSED_EXACT`): Pure-Academic Frontier Model Share Collapsed from 34.55% to 0.00% Alongside Compute Opacity
 - `find-epoch4-eci-structural-break-and-4factor-growth-2026` (`P2.15`, `E1_DISCLOSED_EXACT`): Q2-Q3 2024 Breakout and Epoch 4 RLVR/TTC Sustained a 3.45x-5.35x ECI Slope Shift (p_bonf<=7.4e-6) While Splitting Verifiable vs. Open-Ended AI

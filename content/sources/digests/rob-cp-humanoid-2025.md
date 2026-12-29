@@ -43,7 +43,7 @@
 - `claim-figure-botq-100k-and-bmw-pilot-2025` (`figure-ai`, `2025-03-15`): Figure AI announced BotQ targeting up to 100,000 humanoid units/yr (or 3,000,000 actuators) over 4 years (initial line 12,000/yr) alongside an 11-month BMW Spartanburg pilot (90,00
 - `claim-tesla-optimus-2025-5k-target-vs-shipments` (`tesla`, `2026-01-29`): Tesla guided internal 2025 Optimus output toward ~5,000 units (parts-ordered/production ambition), yet FY2025 SEC 10-K reports no material Optimus commercial deliveries and Counter
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-ifr-industrial-scale-vs-humanoid-taxonomy-and-china-density-revision-2026` (`P5.01`, `E4_EMPIRICAL_FORENSIC`): Industrial Robotics Crosses 5.08M Stock & 603k Flow While Humanoid Trackers Diverge 2.29x-2.57x and China NBS Revises Density
 - `find-humanoid-oem-scaling-hype-gap-and-robotics-hardware-spof-wall-2026` (`P5.03`, `E4_EMPIRICAL_FORENSIC`): Humanoid OEM 1,040x Scaling Gap vs. 19/19 Audited Robotics Hardware SPOFs and Chinese Positive Controls

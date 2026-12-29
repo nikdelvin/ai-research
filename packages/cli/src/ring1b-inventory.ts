@@ -13,7 +13,6 @@ export interface Ring1bInventoryOptions {
 export type Ring1bUnreportedReason =
   | 'waf_blocked_403_no_bypass'
   | 'unindexed_non_doi_paper'
-  | 'ring2b_pending_wave3b'
   | 'no_public_frontier_benchmark'
   | 'embedded_in_broad_scholarly_or_web_mix'
 
@@ -256,7 +255,7 @@ export const buildRing1bCoverageInventory = (
           : isMetaDir
             ? cell('not_applicable', 'n/a (meta-directory)')
             : isWave3bRobotics
-              ? cell('unreported', 'Ring 2B P5.01', 'ring2b_pending_wave3b')
+              ? cell('not_applicable', 'n/a (tracked in Ring 2B embodied_models)')
               : cell('unfilled_gap', 'missing_tokens_mid')
 
       const docCell: Ring1bCellResolution =
@@ -281,7 +280,7 @@ export const buildRing1bCoverageInventory = (
         ts.fts_rows > 0
           ? cell('populated', String(ts.fts_rows))
           : isWave3bRobotics
-            ? cell('unreported', 'Ring 2B P5.01', 'ring2b_pending_wave3b')
+            ? cell('not_applicable', 'n/a (tracked in Ring 2B embodied_models)')
             : NON_OVERLAP_FTS_EXEMPT_IDS.has(ts.id)
               ? cell('not_applicable', 'n/a (overlap-guarded)')
               : cell('unfilled_gap', '0_fts_rows')
@@ -291,7 +290,7 @@ export const buildRing1bCoverageInventory = (
         linkTotal > 0
           ? cell('populated', `u=${ts.usage_rows}, m=${ts.mix_rows}`)
           : isWave3bRobotics
-            ? cell('unreported', 'Ring 2B P5.01', 'ring2b_pending_wave3b')
+            ? cell('not_applicable', 'n/a (tracked in Ring 2B embodied_models)')
             : CATALOG_OR_BENCH_ONLY_TRAINING_SOURCES.has(ts.id)
               ? cell('not_applicable', 'n/a (catalog/directory)')
               : cell('unfilled_gap', '0_links')

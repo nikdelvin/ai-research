@@ -22,7 +22,7 @@
 
 - **Total Linked Rows**: `60` (synthesis_findings: `4`, blockers: `1`, security_audits: `1`, forecasts: `2`, composites: `52`)
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-metr-p50-vs-p80-reliability-cliff-and-v11-scissor-2026` (`P2.11`, `E1_DISCLOSED_EXACT`): METR 80%-Reliability Horizons Lag 50% Horizons by 4.3x-10.3x Despite rho=0.977 ECI Alignment, While v1.0->v1.1 Shows a Methodology Scissor Shift
 - `find-epoch4-eci-structural-break-and-4factor-growth-2026` (`P2.15`, `E1_DISCLOSED_EXACT`): Q2-Q3 2024 Breakout and Epoch 4 RLVR/TTC Sustained a 3.45x-5.35x ECI Slope Shift (p_bonf<=7.4e-6) While Splitting Verifiable vs. Open-Ended AI

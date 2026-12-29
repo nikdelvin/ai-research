@@ -124,6 +124,30 @@ describe('ring1b-inventory — 5-domain Phase 3 epistemic coverage & zero-gap lo
     expect(html).toContain('"open_corpora"')
     expect(html).toContain('"tier1_usage"')
     expect(html).toContain('Export Filtered CSV')
+
+    // Phase 5 Red-Team R1 (D4): zero stale pending-Wave-3B / Ring 2B P5.01 labels post-Phase-5 completion
+    const staleTerms = ['Ring 2B P5.01', 'ring2b_pending_wave3b']
+    for (const term of staleTerms) {
+      expect(md.includes(term)).toBe(false)
+    }
+    for (const row of report.rows) {
+      for (const cell of Object.values(row.cells)) {
+        for (const term of staleTerms) {
+          expect(cell.display.includes(term)).toBe(false)
+          expect((cell.reason ?? '').includes(term)).toBe(false)
+        }
+      }
+    }
+    const wave3bRow = report.rows.find(
+      (r) => r.domain === 'training_sources' && r.entity_id === 'src/wave3-embodied-robotics'
+    )
+    for (const col of ['tokens_mid', 'field_token_stock_rows', 'usage_or_mix_links']) {
+      expect(wave3bRow?.cells[col]).toEqual({
+        state: 'not_applicable',
+        reason: null,
+        display: 'n/a (tracked in Ring 2B embodied_models)'
+      })
+    }
   }, 30_000)
 
   test('anti-cheating negative test: unbacked synthetic SHA, bare-root URL, and cached HTTP 404/410 flip cells to unfilled_gap while 403 remains unreported', () => {

@@ -27,7 +27,7 @@
 - `fcst-pre-ai-competent-cook-2030` (`ai_research_preregistered`, p=`0.14`): Will an AI-powered robot work as a competent cook in arbitrary unseen kitchens preparing >=20 non-trivial dishes before 2030-01-01?
 - `fcst-mc-11179-ai-cook-2030` (`metaculus_community`, p=`0.49`): Metaculus #11179: Will an AI be able to work as a competent cook in an arbitrary kitchen before 2030?
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-preregistered-robotics-scaling-workspace-replacement-and-regional-unemployment-forecasts-2026` (`P5.09`, `E5_STRUCTURAL_ESTIMATE`): Pre-Registered Ring 2B Robotics Forecasts Sit 27-76 pp Below OEM, Crowd, and Institutional Baselines Under Layer-6 SPOF and Moravec 2.0 Constraints
 

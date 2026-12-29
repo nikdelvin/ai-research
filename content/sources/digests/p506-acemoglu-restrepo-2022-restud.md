@@ -26,7 +26,7 @@
 
 - `study-acemoglu-restrepo-2022-demographics-automation-restud` (`physical_robotics`, `2021-06-10`): Demographics and Automation (REStud 2022)
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-dual-front-automation-pincer-demographic-divergence-and-oecd-labor-tax-cliff-2026` (`P5.08`, `E5_STRUCTURAL_ESTIMATE`): Dual-Front Automation Pincer Splits Uncushioned U.S. Unemployment Risk from Aging Full-Employment Fiscal Cliffs Across OECD Tax Bases
 

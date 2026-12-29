@@ -22,7 +22,7 @@
 
 - **Total Linked Rows**: `5` (synthesis_findings: `2`, cross_ring_mechanisms: `1`, policy_social_events: `1`, supply_chokepoints: `1`)
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-europe-euv-triopoly-capacity-ceiling-and-asymmetric-disruption-2026` (`P4.05`, `E4_EMPIRICAL_FORENSIC`): Europe's EUV Triopoly (ASML, Carl Zeiss SMT VIE, TRUMPF) Gates 95.05% of Frontier Compute With 2027-2028 Supply Shortfalls and Asymmetric Three-Tier Disruption
 - `find-geopolitical-chokepoint-asymmetry-allied-friction-and-dual-front-east-asia-risk-2026` (`P4.09`, `E4_EMPIRICAL_FORENSIC`): Asymmetric Chokepoint Weaponization (2020-2026): 33 4-Theater Events Couple US BIS/MATCH Act Controls, China's Rolling Mineral Truces, Taiwan's LNG Cliff & Korea's HBM Front

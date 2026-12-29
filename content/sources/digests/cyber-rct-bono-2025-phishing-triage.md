@@ -22,7 +22,7 @@
 
 - **Total Linked Rows**: `6` (synthesis_findings: `2`, blockers: `1`, security_audits: `2`, real_world_rcts: `1`)
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-cybersecurity-three-clock-asymmetry-sandbox-saturation-legacy-mttr-and-insurability-bifurcation-2026` (`P4.26`, `E1_DISCLOSED_EXACT`): Cybersecurity Three-Clock Asymmetry: AI Patching Matches Offense in Sandboxes While Legacy MTTR Lags 14.3x and Insurability Bifurcates
 - `find-identity-collapse-deepfake-fraud-c2pa-tax-and-autonomous-military-c2-compression-2026` (`P4.31`, `E1_DISCLOSED_EXACT`): Bifurcated Identity Trust Collapse, C2PA Hardware Gap & Tactical Military Autonomy vs. Intact NC3 Firebreaks

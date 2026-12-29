@@ -22,7 +22,7 @@
 
 - **Total Linked Rows**: `40` (synthesis_findings: `2`, blockers: `1`, forecasts: `1`, macro_labor_series: `36`)
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-grid-queue-gpu-cycle-mismatch-regional-tariff-divergence-and-dc-load-concentration-2026` (`P4.18`, `E1_DISCLOSED_EXACT`): 2.9x Grid-to-GPU Cycle Mismatch, Commercial-vs-Industrial AI Tariff Split & Local-vs-Global Grid Saturation
 - `find-preregistered-multidecade-forecast-v1-regime-odds-baseline-divergence-and-lab-brier-calibration-2026` (`P4.32`, `E5_STRUCTURAL_ESTIMATE`): Pre-Registered Multi-Decade Forecast Set v1: Modal Tool-AI Regime, Crowd-vs-Institutional Divergence & Lab Brier Asymmetry

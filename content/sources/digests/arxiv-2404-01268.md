@@ -22,7 +22,7 @@
 
 - **Total Linked Rows**: `1` (usage_evidence: `0`, policy_social_events: `0`, open_corpus_mixes: `0`, field_token_stock: `0`, sociology_indicators: `0`, synthesis_findings: `1`)
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-marginal-human-commons-squeeze-not-total-model-collapse-2026` (`P3.12`, `E1_DISCLOSED_EXACT`): The Marginal Human Commons Squeeze: Why Neither Total Model Collapse Nor Benign Synthetic Abundance Holds Across 2024-2026 Telemetry
 

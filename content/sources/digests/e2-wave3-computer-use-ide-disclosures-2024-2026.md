@@ -32,7 +32,7 @@
 
 - Anchors `2` calibrated stock rows across `2` scientific field(s).
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-wave3-consumer-telemetry-selection-bias-and-enterprise-pn-wall-2026` (`P3.13`, `E2_DISCLOSED_QUALITATIVE`): The Wave 3 Consumer-Only Telemetry Paradox: Regulated Enterprise Privacy Walls (No-Train/ZDR/MDM) and 9.2x-9.6x p^n Decay Split Consumer OS Saturation (93.5%) From Enterprise Collapse (11.5%)
 

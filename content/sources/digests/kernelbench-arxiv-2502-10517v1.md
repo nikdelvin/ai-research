@@ -22,7 +22,7 @@
 
 - **Total Linked Rows**: `52` (synthesis_findings: `1`, evals: `51`)
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-ai-rd-rsi-verifiable-vs-posttrain-asymmetry-2026` (`P2.13`, `E1_DISCLOSED_EXACT`): AI R&D Agents Reached 54%-72% on Verifiable ML/Kernel Optimization Yet Stalled at 26% on PaperBench and 0%-16.8% on FrontierRSI Post-Training Self-Improvement
 

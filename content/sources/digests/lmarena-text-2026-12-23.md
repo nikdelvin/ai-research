@@ -22,7 +22,7 @@
 
 - **Total Linked Rows**: `2730` (synthesis_findings: `1`, composites: `2729`)
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-lmarena-style-control-eci-alignment-2026` (`P2.07`, `E1_DISCLOSED_EXACT`): LMArena Style-Control Raises Objective ECI Rank Alignment by +0.051 While Raw Ratings Exhibit +34 Elo Verbosity Inflation and +17.5/+81 Elo Scale Drift
 

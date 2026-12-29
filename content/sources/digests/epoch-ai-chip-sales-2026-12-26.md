@@ -22,7 +22,7 @@
 
 - **Total Linked Rows**: `292` (synthesis_findings: `7`, blockers: `2`, forecasts: `1`, pricing_perf: `5`, chip_supply: `277`)
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-epoch-ai-chip-sales-compute-power-capex-reconciliation-2026` (`P4.04`, `E4_EMPIRICAL_FORENSIC`): Global AI Silicon (2022-2026): 7.44x Compute Flow vs. 2.13x Units, 2.94x China-Market Density Penalty, and 44.6%-55.3% P4.03 Campus Capture
 - `find-europe-euv-triopoly-capacity-ceiling-and-asymmetric-disruption-2026` (`P4.05`, `E4_EMPIRICAL_FORENSIC`): Europe's EUV Triopoly (ASML, Carl Zeiss SMT VIE, TRUMPF) Gates 95.05% of Frontier Compute With 2027-2028 Supply Shortfalls and Asymmetric Three-Tier Disruption

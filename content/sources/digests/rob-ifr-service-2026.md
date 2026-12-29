@@ -42,7 +42,7 @@
 - `claim-agility-robofab-10k-vs-gxo-commercial-2026` (`agility-robotics`, `2023-09-18`): Agility Robotics announced RoboFab capacity of up to 10,000 Digit humanoids/yr (70,000 sq ft Salem, OR) and expanded GXO Logistics deployments (>100,000 totes moved at Flowery Bran
 - `claim-boston-dynamics-atlas-30k-hyundai-scale-2026` (`boston-dynamics`, `2026-01-05`): Boston Dynamics (Hyundai Motor Group) targets industrial scaling of electric Atlas toward ~30,000 units/yr across Hyundai automotive factories (vs. ~100 internal pilot units baseli
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-ifr-industrial-scale-vs-humanoid-taxonomy-and-china-density-revision-2026` (`P5.01`, `E4_EMPIRICAL_FORENSIC`): Industrial Robotics Crosses 5.08M Stock & 603k Flow While Humanoid Trackers Diverge 2.29x-2.57x and China NBS Revises Density
 - `find-humanoid-oem-scaling-hype-gap-and-robotics-hardware-spof-wall-2026` (`P5.03`, `E4_EMPIRICAL_FORENSIC`): Humanoid OEM 1,040x Scaling Gap vs. 19/19 Audited Robotics Hardware SPOFs and Chinese Positive Controls

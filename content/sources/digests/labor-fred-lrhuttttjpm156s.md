@@ -26,7 +26,7 @@
 
 - Anchors `142` canonical observation row(s) in `macro_labor_series`.
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-comparative-four-region-labor-and-robot-density-divergence-2026` (`P5.04`, `E4_EMPIRICAL_FORENSIC`): Four-Region Labor Tightness, Warehousing Expansion & China Denominator Breaks Alongside Rising Robot Density (2015-2026)
 

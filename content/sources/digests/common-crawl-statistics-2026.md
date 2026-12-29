@@ -34,7 +34,7 @@
 
 - Anchors `131` official crawl-archive statistics rows.
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-open-web-double-enclosure-cc-and-dpi-consent-attrition-2026` (`P3.05`, `E1_DISCLOSED_EXACT`): Open-Web Double Enclosure: Common Crawl Usable Fetch Yield Fell -14.3pp Through 2026 Under 23.9% Combined robots.txt + Host-Exception Friction, Compounding Asymmetric DPI Consent Attrition
 - `find-rlvr-verifiability-dominates-token-volume-across-28-fields-2026` (`P3.11`, `E1_DISCLOSED_EXACT`): RLVR Verifiability and Wet-Lab Friction (R2=0.59-0.62) Overpower Raw Wave 1 Text Volume (R2=0.02-0.06) Across All 28 Scientific Fields

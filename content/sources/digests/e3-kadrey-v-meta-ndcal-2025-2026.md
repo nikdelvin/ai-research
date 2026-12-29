@@ -34,7 +34,7 @@
 - `2025-02-05` `US` (`3:23-cv-03417`, `discovery_order`): Unsealed discovery in Kadrey v. Meta exposed internal executive communications on downloading LibGen/Anna's Archive for Llama 3 and plaintiff forensic allegations that Meta torrented ~333 TiB and seeded ~81.7 TiB over AW
 - `2025-06-25` `US` (`3:23-cv-03417`, `summary_judgment`): Judge Vince Chhabria granted Meta summary judgment on transformative training fair use solely because these specific plaintiffs failed to submit evidence of market dilution — explicitly warning future rightsholders with 
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-epistemic-opacity-inversion-and-split-fair-use-precedent-2026` (`P3.09`, `E3_LEGAL_REGULATORY_RECORD`): The February 2023 Epistemic Transparency Cliff, Split Fair-Use Doctrine ($1.5B Acquisition Liability vs. Lawful Training), and MIA Forensic Quarantine
 - `find-modality-stratified-copyright-moat-and-transatlantic-weight-split-2026` (`P3.10`, `E3_LEGAL_REGULATORY_RECORD`): Modality-Stratified Copyright Moat & The Transatlantic Weight-Reproduction Contradiction (UK Getty vs. Munich GEMA) Across 40 Global Litigation Milestones

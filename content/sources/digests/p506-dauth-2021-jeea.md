@@ -47,7 +47,7 @@
 
 - `blk/macro-demand-fiscal-shock` (ring `2-3`): Macroeconomic Labor-Displacement, Aggregate Demand, and Labor-Tax Fiscal Shock
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-causal-robot-employment-regime-divergence-firm-market-wedge-and-amazon-compression-2026` (`P5.06`, `E1_DISCLOSED_EXACT`): Robot Employment Effects Diverge by Institutional Regime, Flip Between Firms and Markets (7/8 vs 4/6), and Show +88% Amazon AMR Density Against Flat Headcount
 - `find-robot-fte-tco-teleop-breakeven-regional-divergence-and-eight-sector-scurves-2026` (`P5.07`, `E5_STRUCTURAL_ESTIMATE`): Full Robot-FTE TCO Shifts Payback to Teleop & Utilization, Splits 4 Regions, and Flags 2035 SPOF Fleet Ceilings

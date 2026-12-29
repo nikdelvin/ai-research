@@ -22,7 +22,7 @@
 
 - **Total Linked Rows**: `6` (synthesis_findings: `2`, security_audits: `1`, real_world_rcts: `1`, claim_audits: `1`, milestones: `1`)
 
-### Paper VIII Synthesis Findings (`synthesis_findings`)
+### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-metr-rct-productivity-paradox-and-selection-breakdown-2026` (`P2.11`, `E1_DISCLOSED_EXACT`): Self-Contained RE-Bench Saturated at 97.4 While Real-World OSS Developer RCTs Moved From -18.8% Slowdown (+20% Perceived Illusion) to Selection-Bias Breakdown
 - `find-ecological-validity-chasm-jagged-rcts-perception-gap-and-discovery-novelty-ladder-2026` (`P4.24`, `E1_DISCLOSED_EXACT`): Ecological Validity Chasm: Jagged RCT Gains, 38.8pp Perception Illusion, Legal-RAG Hallucinations & Zero Tier-4 Autonomous Invention
