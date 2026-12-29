@@ -1,0 +1,62 @@
+# Phase 8 Autonomous `/grill-me` Decision Log
+
+> **Total Logged Decisions**: `5` across `1` step(s) · **User Overrides Applied**: `0` · **Schema-Impacting Choices**: `0`  
+> **Audit Policy**: Every architectural, schema, inclusion, or methodology fork encountered during autonomous Phase 8 execution is recorded here with all options considered, the auto-selected `(Recommended)` choice, and its scientific rationale. Reply on the Phase 8 Gmail thread with `OVERRIDE <STEP_ID>: <instruction>` or `REDO <STEP_ID>` to revise any choice.
+
+## `P8.01` (5 decisions)
+
+### P8.01-Q1: 12-Subsystem Taxonomy Coverage & Additive DataProviderSchema.ring Extension ('3C', '3D')
+- **Recorded**: `2026-12-29T16:07:00Z` · **Reversibility**: `moderate`
+- **Question**: BrainSubsystemSpecSchema (.strict()) and DATASET_MANIFEST (59 tables) are locked, whereas DataProviderSchema.ring (packages/schema/src/core.ts:61) omits '3C' and '3D'. How should P8.01 structure the ~10-14 biological neural subsystems and register its Ring 3C provider?
+- **Options Considered**:
+  - (Recommended) Keep DATASET_MANIFEST.length === 59 and BrainSubsystemSpecSchema .strict() unchanged; extend DataProviderSchema.ring additively with '3C' and '3D' (matching RingCodeSchema); populate 12 subsystems covering 11/11 modalities, 5/5 evolutionary buckets, 4/4 genomic splits, and 3/3 Moravec polarities (6 human_dominant, 3 mixed_transitional, 3 silicon_dominant), splitting nonverbal_spatial_conceptual_thought into sub-hippocampal-spatial-map vs. sub-symbolic-formal-math-reasoning. **[CHOSEN]**
+  - Populate only 10 subsystems leaving chemosensory_taste_smell or cultural_self_evolution_lt10kyr sparse and mapping cognition-subsystems-sources onto an inaccurate ring: '3' tag.
+  - Add a 60th manifest table splitting sensory vs. symbolic subsystems and altering BrainSubsystemSpecSchema fields.
+- **Chosen Option**: (Recommended) Keep DATASET_MANIFEST.length === 59 and BrainSubsystemSpecSchema .strict() unchanged; extend DataProviderSchema.ring additively with '3C' and '3D' (matching RingCodeSchema); populate 12 subsystems covering 11/11 modalities, 5/5 evolutionary buckets, 4/4 genomic splits, and 3/3 Moravec polarities (6 human_dominant, 3 mixed_transitional, 3 silicon_dominant), splitting nonverbal_spatial_conceptual_thought into sub-hippocampal-spatial-map vs. sub-symbolic-formal-math-reasoning.
+- **Rationale**: Extending DataProviderSchema.ring to include '3C' and '3D' aligns it with RingCodeSchema without perturbing existing providers or the locked 59-table manifest. Twelve subsystems cover every enum axis while splitting nonverbal_spatial_conceptual_thought provides a within-domain control contrasting ancient spatial navigation against culturally recycled formal mathematics.
+- **Affected Files**: `packages/schema/src/core.ts`, `packages/schema/test/schema.test.ts`, `data/registries/providers.yaml`, `data/cognition/brain-subsystems.yaml`
+
+### P8.01-Q2: Zero-Auth Adapter #57 (cognition-subsystems.ts) Over 36 Live-Verified OpenAlex CC0 Works
+- **Recorded**: `2026-12-29T16:07:00Z` · **Reversibility**: `easy`
+- **Question**: Landmark peer-reviewed neuroscience papers sit behind publisher paywalls and WAF-403 walls that yield null SHAs and brittle scraping. How should P8.01 source, cache, hash, and replay primary citations for brain-subsystems.yaml?
+- **Options Considered**:
+  - (Recommended) Build zero-auth Adapter #57 (packages/pipeline/src/adapters/cognition-subsystems.ts, ring '3C', paperId 'paper_8') fetching 36 live-verified OpenAlex CC0 Work JSONs (0 URL collisions, dup_urls = 4 exact, expectedDoi check, >= '1900-01-01' date floor, real SHA-256, live citation counts/velocities, storage_mode 'metadata_only', 36/36 linked in brain_subsystems), append 1 PRISMA paper_8 log (159 -> 160), and verify 0-diff offline replay. **[CHOSEN]**
+  - Scrape publisher DOI landing pages directly and accept ~70% WAF-403 content_sha256: null rows with no OpenAlex citation counts.
+  - Hand-edit brain-subsystems.yaml and sources.jsonl without a reproducible zero-auth pipeline adapter or offline replay test.
+- **Chosen Option**: (Recommended) Build zero-auth Adapter #57 (packages/pipeline/src/adapters/cognition-subsystems.ts, ring '3C', paperId 'paper_8') fetching 36 live-verified OpenAlex CC0 Work JSONs (0 URL collisions, dup_urls = 4 exact, expectedDoi check, >= '1900-01-01' date floor, real SHA-256, live citation counts/velocities, storage_mode 'metadata_only', 36/36 linked in brain_subsystems), append 1 PRISMA paper_8 log (159 -> 160), and verify 0-diff offline replay.
+- **Rationale**: OpenAlex CC0 API responses deliver DOI-verified bibliographic metadata, citation counts, and velocities without hitting paywalls or WAF-403 anti-bot challenges, while remaining 100% reproducible via local caching and 0-diff offline replay. Using a 1900-01-01 date floor preserves authentic publication dates across classic 1992-2016 neuroscience landmarks.
+- **Affected Files**: `packages/pipeline/src/adapters/cognition-subsystems.ts`, `packages/pipeline/src/index.ts`, `packages/pipeline/src/rate-limiter.ts`, `packages/pipeline/test/cognition-subsystems.test.ts`, `data/cognition/brain-subsystems.yaml`, `data/observations/sources.jsonl`, `data/audits/prisma-logs.jsonl`
+
+### P8.01-Q3: Single-Level Bandwidth Basis Isolation & Non-Additive Metabolic Power Shares
+- **Recorded**: `2026-12-29T16:07:00Z` · **Reversibility**: `easy`
+- **Question**: Peripheral sensory nerves (~10^7-10^9 bits/s) differ by ~8 orders of magnitude from conscious behavioral throughput (~10-40 bits/s), and 60-80% of the ~20 W brain energy budget funds overlapping baseline signaling. How should effective_bandwidth_bits_per_sec_est and metabolic_power_share_pct_est avoid cross-level splicing or fabricated 100% partitions?
+- **Options Considered**:
+  - (Recommended) Restrict effective_bandwidth_bits_per_sec_est strictly to behavioral/functional cortical output channel capacity in bits/s (capped <= 1,000 bits/s in Pass 4be; 6/12 populated: 15, 35, 39.15, 40, 10, 10; 6/12 honest null; peripheral rates documented in prose only and queued for P8.02) and populate metabolic_power_share_pct_est strictly with non-additive overlapping literature estimates (6/12 populated: 18, 12, 8, 6, 5, 4%; 6/12 honest null; never summed to 100%). **[CHOSEN]**
+  - Populate all 12 rows by mixing 10^7 optic-nerve peripheral bits/s with 10 conscious behavioral bits/s in the same column and scaling regional metabolic guesses to sum to 100%.
+  - Leave effective_bandwidth_bits_per_sec_est and metabolic_power_share_pct_est null on all 12 rows despite published peer-reviewed numbers.
+- **Chosen Option**: (Recommended) Restrict effective_bandwidth_bits_per_sec_est strictly to behavioral/functional cortical output channel capacity in bits/s (capped <= 1,000 bits/s in Pass 4be; 6/12 populated: 15, 35, 39.15, 40, 10, 10; 6/12 honest null; peripheral rates documented in prose only and queued for P8.02) and populate metabolic_power_share_pct_est strictly with non-additive overlapping literature estimates (6/12 populated: 18, 12, 8, 6, 5, 4%; 6/12 honest null; never summed to 100%).
+- **Rationale**: Mixing peripheral receptor bandwidths with conscious behavioral throughput in one numeric column creates a 6-8 order-of-magnitude unit splice. Biological cortical energy is dominated by overlapping intrinsic baseline signaling, so fabricated additive partitions summing to 100% violate AGENTS.md §4 neurobiological precision.
+- **Affected Files**: `packages/pipeline/src/adapters/cognition-subsystems.ts`, `packages/cli/src/validator.ts`, `data/cognition/brain-subsystems.yaml`, `content/cognition/modular-brain-subsystems-and-evolutionary-timeline.md`
+
+### P8.01-Q4: Neurobiological Precision, Anti-Pop-Science Guardrails, Anendophasia Terminology & Counter-Evidence
+- **Recorded**: `2026-12-29T16:07:00Z` · **Reversibility**: `easy`
+- **Question**: Evolutionary-prior framing risks genetic determinism or pop-neuroscience clichés, and ROADMAP.md uses 'anendophonia' whereas Nedergaard & Lupyan (2024) defines the construct as anendophasia. How should P8.01 lock epistemic precision, terminology, and step boundaries?
+- **Options Considered**:
+  - (Recommended) Require non-zero onset uncertainty bands (low < mid < high) consistent with bucket windows; >= 80-char plasticity_and_counter_evidence_notes citing primary counter-evidence (Arcaro 2017, Bedny 2011, Saffran 1996, Pessoa & Adolphs 2010, Gerkin & Castro 2015, Nedergaard & Lupyan 2024 anendophasia noting anendophonia once for FTS5, Fedorenko 2024); ban pop-neuroscience myths in Pass 4be; keep human-ai-bandwidth.jsonl (0 rows) untouched until P8.02 and mechanisms.yaml untouched until P8.05/W3. **[CHOSEN]**
+  - Present genomic priors as fixed innate modules without citing Arcaro 2017, Bedny 2011, or Gerkin & Castro 2015 counter-evidence.
+  - Pre-populate human-ai-bandwidth.jsonl rows during P8.01 ahead of P8.02.
+- **Chosen Option**: (Recommended) Require non-zero onset uncertainty bands (low < mid < high) consistent with bucket windows; >= 80-char plasticity_and_counter_evidence_notes citing primary counter-evidence (Arcaro 2017, Bedny 2011, Saffran 1996, Pessoa & Adolphs 2010, Gerkin & Castro 2015, Nedergaard & Lupyan 2024 anendophasia noting anendophonia once for FTS5, Fedorenko 2024); ban pop-neuroscience myths in Pass 4be; keep human-ai-bandwidth.jsonl (0 rows) untouched until P8.02 and mechanisms.yaml untouched until P8.05/W3.
+- **Rationale**: Enforces AGENTS.md §4's Neurobiological Precision & Anti-Pop-Science Guardrail mechanically via Pass 4be, corrects informal terminology to peer-reviewed anendophasia while retaining FTS5 discoverability, and keeps human-ai-bandwidth.jsonl cleanly scoped to P8.02.
+- **Affected Files**: `packages/pipeline/src/adapters/cognition-subsystems.ts`, `packages/cli/src/validator.ts`, `data/cognition/brain-subsystems.yaml`, `content/cognition/modular-brain-subsystems-and-evolutionary-timeline.md`
+
+### P8.01-Q5: Phase 2-7 Zero-Diff Isolation, View #67 (v_brain_subsystems), Pass 4be, Monograph & Finding #89
+- **Recorded**: `2026-12-29T16:07:00Z` · **Reversibility**: `easy`
+- **Question**: Certified Phases 2-7 maintain 0 unfilled_gap, 55/55 zero-auth zero-diff adapters (ring1b-cards.ts:425 indexes synthesis_findings.source_ids globally), dup_urls = 4, and 66 SQL / 67 JSON views. How should P8.01 expose SQLite analytics, validation, monograph synthesis, and Finding #89 without regressions?
+- **Options Considered**:
+  - (Recommended) Isolate all brain_subsystems rows and Finding #89 (find-modular-brain-evolutionary-recency-gradient-2026, step_id 'P8.01') strictly to src-p801-* source_ids; leave mechanisms.yaml and blockers.yaml untouched; append SQLite View #67 v_brain_subsystems (66 -> 67 SQL / 67 -> 68 JSON views; pipeline.test.ts:143 -> 68) using native LOG10() with zero pooled cross-unit means; append Validator Pass 4be (5 guards + negative tests); author modular-brain-subsystems-and-evolutionary-timeline.md; update ATTRIBUTION.md, AGENTS.md, and ROADMAP.md (P8.01 [x]). **[CHOSEN]**
+  - Reuse Phase 2-7 source_ids inside Finding #89 and defer adding v_brain_subsystems or Pass 4be until P8.05.
+  - Add a pooled cross-subsystem metabolic/bandwidth composite row to v_brain_subsystems.
+- **Chosen Option**: (Recommended) Isolate all brain_subsystems rows and Finding #89 (find-modular-brain-evolutionary-recency-gradient-2026, step_id 'P8.01') strictly to src-p801-* source_ids; leave mechanisms.yaml and blockers.yaml untouched; append SQLite View #67 v_brain_subsystems (66 -> 67 SQL / 67 -> 68 JSON views; pipeline.test.ts:143 -> 68) using native LOG10() with zero pooled cross-unit means; append Validator Pass 4be (5 guards + negative tests); author modular-brain-subsystems-and-evolutionary-timeline.md; update ATTRIBUTION.md, AGENTS.md, and ROADMAP.md (P8.01 [x]).
+- **Rationale**: Isolating src-p801-* protects ring1b-cards (global synthesis_findings index) and guarantees 0-diff offline replays across all 56 certified Phase 2-7 adapters, while shipping v_brain_subsystems and Pass 4be now gives P8.02-P8.06 a SQLite-native, mechanically validated base without invalid pooled averages.
+- **Affected Files**: `packages/cli/src/db-builder.ts`, `packages/cli/src/validator.ts`, `packages/cli/test/pipeline.test.ts`, `content/cognition/modular-brain-subsystems-and-evolutionary-timeline.md`, `data/synthesis/findings.jsonl`, `ATTRIBUTION.md`, `AGENTS.md`, `ROADMAP.md`
+
