@@ -1,0 +1,58 @@
+{
+  "round": 2,
+  "recorded_at": "2026-12-29T00:08:00.000Z",
+  "checks_run": [
+    "V01-ci-full",
+    "V02-offline-adapter-replay",
+    "V03-all-epistemic-inventories-zero-gap",
+    "V04-sqlite-integrity",
+    "V05-sql-views-and-fts5",
+    "V06-zero-orphan-source-md",
+    "V07-zero-broken-relative-links",
+    "V08-zero-encoding-and-control-chars",
+    "V09-sha-and-provenance-hygiene",
+    "V10-zero-unlinked-digests",
+    "V11-workspace-and-secret-hygiene",
+    "V12-fair-and-doc-version-sync",
+    "L4-adapter-schema-and-validator-edges",
+    "L5-adversarial-epistemic-and-statistical-stress"
+  ],
+  "lenses_run": [
+    "L4-adapter-schema-and-validator-edges",
+    "L5-adversarial-epistemic-and-statistical-stress"
+  ],
+  "defects_found_count": 3,
+  "defects": [
+    {
+      "id": "D1",
+      "severity": "MEDIUM",
+      "category": "stale_deferred_p503_mermaid_and_ring_x_paper_viii_spec_label",
+      "file": "content/macro/ai-supply-chain-spof-fragility.md",
+      "detail": "content/macro/ai-supply-chain-spof-fragility.md:48 retains 'subgraph Rob[\"Ring 2B Robotics (Deferred P5.03)\"]' despite all 3/3 Layer-6 robotics SPOFs being audited and blocker-linked (19/19 DAG complete), and SPEC.md:1112 (Phase 1 row) retains 'Ring X Paper VIII synthesis' after a7b8077 moved synthesis to Paper X.",
+      "proposed_fix": "Update ai-supply-chain-spof-fragility.md:48 to 'Ring 2B Robotics (Audited P5.03)' and SPEC.md:1112 to 'Ring X Paper X synthesis'; extend the R1 regression test in packages/cli/test/pipeline.test.ts to ban 'Deferred P5.03' in ai-supply-chain-spof-fragility.md and 'Ring X Paper VIII' in SPEC.md.",
+      "fixed": false,
+      "root_cause_fix": null
+    },
+    {
+      "id": "D2",
+      "severity": "MEDIUM",
+      "category": "stale_pre_expansion_step_ref_p707_p708_in_epoch_validation",
+      "file": "content/eras/epoch-0-to-4-validation.md",
+      "detail": "content/eras/epoch-0-to-4-validation.md:211-213 still says 'Handoff to Phases 3-7' and 'Phase 7 (P7.07-P7.08)' for PyMC Bayesian 2PL IRT + structural-break/Chow tests, which moved to Phase 10 (P10.02) in ROADMAP.md:643-646 post-a7b8077.",
+      "proposed_fix": "Update line 211 to 'Handoff to Phases 3-10' and line 213 to 'Phase 10 (`P10.02`)'; add a regression assertion in packages/cli/test/pipeline.test.ts banning 'P7.07–P7.08' in content/eras/epoch-0-to-4-validation.md.",
+      "fixed": false,
+      "root_cause_fix": null
+    },
+    {
+      "id": "D3",
+      "severity": "LOW",
+      "category": "stale_phase_range_in_agents_phase4_note",
+      "file": "AGENTS.md",
+      "detail": "AGENTS.md:180 still says 'keeping local_path === null valid inside validator.ts for Phases 5-8 step ingestion' whereas AGENTS.md:184 was updated to 'Phases 6-11' post-Phase-5 and post-a7b8077.",
+      "proposed_fix": "Update AGENTS.md:180 to 'Phases 6-11 step ingestion' and add a regression assertion banning 'Phases 5–8' in AGENTS.md inside packages/cli/test/pipeline.test.ts.",
+      "fixed": false,
+      "root_cause_fix": null
+    }
+  ],
+  "notes": "Phase 5 Red-Team R2 read-only audit (V01-V12 + orthogonal deep lenses L4/L5; 14 checks total) verified zero defects across CI (383/383, 88,885 expect(), 0 Biome errors/warnings), 49/49 zero-diff offline adapters, 4/4 zero-gap inventories, SQLite/views/FTS5, sources/digests, SHA/provenance, and independent L5 math/anti-gap-hiding checks, while uncovering 3 residual prose/taxonomy drift defects (0 HIGH, 2 MEDIUM, 1 LOW) handed off cleanly to Tick 2 Fixer."
+}
