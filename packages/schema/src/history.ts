@@ -23,7 +23,20 @@ export const SovereignMacroFiscalSchema = z.object({
   interest_payments_pct_gdp: z.number().nonnegative().nullable().default(null),
   real_long_rate_pct: z.number().nullable().default(null),
   financial_crisis_flag: z.boolean().default(false),
-  source_id: SlugIdSchema
+  source_id: SlugIdSchema,
+  primary_balance_pct_gdp: z.number().nullable().default(null),
+  net_interest_pct_gdp: z.number().nullable().default(null),
+  real_gdp_growth_pct: z.number().nullable().default(null),
+  observation_kind: z.enum(['historical_actual', 'preliminary_or_weo_estimate']).default('historical_actual'),
+  gdp_ppp_basis: z.enum(['maddison_2011_int_usd']).nullable().default(null),
+  debt_source_tag: z.enum(['jst_r6', 'imf_fpp', 'imf_gdd', 'imf_weo_oct2026']).nullable().default(null),
+  interest_basis: z.enum(['gross_interest_paid_fpp']).nullable().default(null),
+  real_rate_basis: z
+    .enum(['imf_fpp_rltir', 'jst_fisher_ltrate_cpi', 'fred_oecd_10y_weo_cpi_fisher'])
+    .nullable()
+    .default(null),
+  crisis_series_covered: z.boolean().default(false),
+  secondary_source_ids: z.array(SlugIdSchema).default([])
 })
 
 export const DemographicTaxProfileSchema = z.object({
@@ -178,6 +191,7 @@ export const SociologyIndicatorSchema = z.object({
 
 export type LongWaveCycle = z.infer<typeof LongWaveCycleSchema>
 export type SovereignMacroFiscal = z.infer<typeof SovereignMacroFiscalSchema>
+export type SovereignMacroFiscalInput = z.input<typeof SovereignMacroFiscalSchema>
 export type DemographicTaxProfile = z.infer<typeof DemographicTaxProfileSchema>
 export type DefenseGeopoliticsRecord = z.infer<typeof DefenseGeopoliticsRecordSchema>
 export type SupplyChainChokepoint = z.infer<typeof SupplyChainChokepointSchema>

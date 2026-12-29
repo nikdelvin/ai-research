@@ -44,6 +44,7 @@ import {
   type SecurityThreatAuditInput,
   SecurityThreatAuditSchema,
   SociologyIndicatorSchema,
+  SovereignMacroFiscalSchema,
   StructuredFinancingDealSchema,
   SubProviderRecordSchema,
   SupplyChainChokepointSchema,
@@ -3388,5 +3389,77 @@ describe('@ai-research/schema governance and policy invariants', () => {
     expect(uncitedEquilibrium.success).toBe(false)
     expect(step10Finding.success).toBe(true)
     expect(step12Finding.success).toBe(false)
+  })
+
+  test('SovereignMacroFiscalSchema preserves 9-field backward compatibility and validates P7.01 basis/signed fields', () => {
+    expect(DATASET_MANIFEST.length).toBe(59)
+    const minimal = SovereignMacroFiscalSchema.safeParse({
+      record_id: 'sov-us-1999',
+      country_iso2: 'US',
+      year: 1999,
+      public_debt_pct_gdp: 59.1,
+      interest_payments_pct_gdp: 3.6,
+      real_long_rate_pct: 3.4,
+      financial_crisis_flag: false,
+      source_id: 'src-p701-jst-macrohistory-r6'
+    })
+    expect(minimal.success).toBe(true)
+    if (minimal.success) {
+      expect(minimal.data.primary_balance_pct_gdp).toBeNull()
+      expect(minimal.data.net_interest_pct_gdp).toBeNull()
+      expect(minimal.data.real_gdp_growth_pct).toBeNull()
+      expect(minimal.data.observation_kind).toBe('historical_actual')
+      expect(minimal.data.gdp_ppp_basis).toBeNull()
+      expect(minimal.data.debt_source_tag).toBeNull()
+      expect(minimal.data.interest_basis).toBeNull()
+      expect(minimal.data.real_rate_basis).toBeNull()
+      expect(minimal.data.crisis_series_covered).toBe(false)
+      expect(minimal.data.secondary_source_ids).toEqual([])
+    }
+
+    const norwayNetCreditor = SovereignMacroFiscalSchema.safeParse({
+      record_id: 'sov-no-2025',
+      country_iso2: 'NO',
+      year: 2025,
+      public_debt_pct_gdp: 42.1,
+      interest_payments_pct_gdp: null,
+      net_interest_pct_gdp: -4.941,
+      primary_balance_pct_gdp: 12.1,
+      real_gdp_growth_pct: 1.8,
+      real_long_rate_pct: 1.5,
+      observation_kind: 'preliminary_or_weo_estimate',
+      debt_source_tag: 'imf_weo_oct2026',
+      real_rate_basis: 'fred_oecd_10y_weo_cpi_fisher',
+      crisis_series_covered: false,
+      financial_crisis_flag: false,
+      source_id: 'src-p701-imf-weo-oct2026',
+      secondary_source_ids: ['src-p701-imf-fm-oct2026', 'src-p701-fred-oecd-india-10y-yields']
+    })
+    expect(norwayNetCreditor.success).toBe(true)
+
+    const negGrossInterest = SovereignMacroFiscalSchema.safeParse({
+      record_id: 'sov-bad-gi',
+      country_iso2: 'NO',
+      year: 2024,
+      interest_payments_pct_gdp: -1.2,
+      source_id: 'src-p701-imf-fpp-dec2025'
+    })
+    const badDebtTag = SovereignMacroFiscalSchema.safeParse({
+      record_id: 'sov-bad-tag',
+      country_iso2: 'US',
+      year: 2024,
+      debt_source_tag: 'unknown_vintage',
+      source_id: 'src-p701-imf-fpp-dec2025'
+    })
+    const badObsKind = SovereignMacroFiscalSchema.safeParse({
+      record_id: 'sov-bad-kind',
+      country_iso2: 'US',
+      year: 2026,
+      observation_kind: 'forecast_2030',
+      source_id: 'src-p701-imf-weo-oct2026'
+    })
+    expect(negGrossInterest.success).toBe(false)
+    expect(badDebtTag.success).toBe(false)
+    expect(badObsKind.success).toBe(false)
   })
 })

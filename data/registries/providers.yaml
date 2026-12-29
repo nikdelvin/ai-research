@@ -492,7 +492,7 @@
   endpoint_or_url: "https://www.macrohistory.net/database/"
   canonical_targets: ["sovereign_macro"]
   refresh_cadence: annual
-  caveats: "1870-Present sovereign debt, interest rates, asset returns, and financial crises across 18 countries."
+  caveats: "Release 6 XLSX (https://www.macrohistory.net/app/download/9834512569/JSTdatasetR6.xlsx, Sheet1, 1870-2020, 18 advanced economies, crisisJST indicator). Live-verified 2026-12-29: debtgdp is a decimal ratio (must multiply by 100 to match % GDP; e.g. US 1999 = 0.591 -> 59.1%), while ltrate is already in percent. Six genuine wartime/hyperinflation Fisher real yields fall below -50% (keep IMF FPP rltir primary, JST Fisher backfill only)."
 
 - id: maddison-project
   name: "Maddison Project Database"
@@ -504,7 +504,7 @@
   endpoint_or_url: "https://www.rug.nl/ggdc/historicaldevelopment/maddison/"
   canonical_targets: ["sovereign_macro", "long_waves"]
   refresh_cadence: annual
-  caveats: "Multi-century real GDP per capita PPP anchor across historical industrial waves."
+  caveats: "Maddison Project Database 2023 (CC-BY-4.0) via Dataverse (https://dataverse.nl/api/access/datafile/421302, sheet 'Full data', constant 2011 Int-$ PPP across 21 economies 1870-2022). Live-verified 2026-12-29: Dataverse 303-redirects to presigned objectstore.surf.nl S3 (HTTP 403 on HEAD, HTTP 200 on GET). Ends in 2022 — leave 2023-2026 gdp_per_capita_ppp honest null rather than splicing current-dollar WEO PPPPC."
 
 - id: imf-global-debt
   name: "IMF Global Debt Database and WEO"
@@ -516,7 +516,7 @@
   endpoint_or_url: "https://www.imf.org/external/datamapper/datasets/GDD"
   canonical_targets: ["sovereign_macro"]
   refresh_cadence: annual
-  caveats: "Tracks post-1950 public and private debt-to-GDP trajectories."
+  caveats: "IMF DataMapper REST API v1 (https://www.imf.org/external/datamapper/api/v1/, live-verified 2026-12-29): combines FPP (Dec 2025: ie gross interest, rltir, d, pb, rgc through 2024), GDD (Sep 2025: GG_DEBT_GDP through 2024), WEO (Oct 2026: GGXWDG_NGDP, NGDP_RPCH, PCPIPCH), and FM (Oct 2026: GGXONLB_G01_GDP_PT, GGXCNL_G01_GDP_PT). Strictly filter WEO/FM to year <= 2026 (blocking 2027-2031 projections). Keep FPP gross interest separate from signed FM net interest (GGXONLB - GGXCNL; preserves negative net interest for NO/DK/CH/CA). Note WEO Oct 2026 revised Japan 2024 gross debt downward vs Dec 2025 FPP (213.6% vs 236.7%); stamp debt_source_tag on every row."
 
 - id: un-wpp
   name: "UN World Population Prospects"

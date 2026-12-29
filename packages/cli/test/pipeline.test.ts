@@ -139,7 +139,24 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(existsSync(dbResult.dbPath)).toBe(true)
       expect(existsSync(dbResult.croissantPath)).toBe(true)
       expect(dbResult.ftsIndexedRows).toBeGreaterThanOrEqual(200)
-      expect(dbResult.viewsWritten.length).toBe(61)
+      expect(dbResult.viewsWritten.length).toBe(62)
+      expect(existsSync(join(tmpDist, 'views', 'v_sovereign_macro_headroom.json'))).toBe(true)
+      const sovRows = JSON.parse(readFileSync(join(tmpDist, 'views', 'v_sovereign_macro_headroom.json'), 'utf-8')) as {
+        country_iso2: string
+        year: number
+        public_debt_pct_gdp: number | null
+        fiscal_headroom_gap_pct: number | null
+      }[]
+      expect(sovRows.length).toBeGreaterThanOrEqual(2900)
+      expect(new Set(sovRows.map((r) => r.country_iso2)).size).toBe(21)
+      const us1999 = sovRows.find((r) => r.country_iso2 === 'US' && r.year === 1999)
+      const us2026 = sovRows.find((r) => r.country_iso2 === 'US' && r.year === 2026)
+      expect(us1999?.public_debt_pct_gdp).toBeGreaterThan(50)
+      expect(us1999?.public_debt_pct_gdp).toBeLessThan(70)
+      expect(us2026?.public_debt_pct_gdp).toBeGreaterThan(120)
+      expect(us2026?.public_debt_pct_gdp).toBeLessThan(140)
+      expect(us1999?.fiscal_headroom_gap_pct).toBeGreaterThan(0)
+      expect(us2026?.fiscal_headroom_gap_pct).toBeLessThan(0)
       expect(existsSync(join(tmpDist, 'views', 'v_figure_relationships.json'))).toBe(true)
       expect(existsSync(join(tmpDist, 'views', 'v_figure_stance_shifts.json'))).toBe(true)
       expect(existsSync(join(tmpDist, 'views', 'v_figure_agency_structure_panel.json'))).toBe(true)
@@ -9493,5 +9510,58 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       'utf-8'
     )
     expect(chipsDigest.includes('(NVIDIA H20 Record)')).toBe(false)
+  })
+
+  test('Phase 7 P7.01: Pass 4ax hard-fails on un-multiplied JST debt, 2027 forecast leakage, post-2022 PPP splice, post-2024 gross interest, uncovered crisis flag, and non-src-p701 finding citation', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p701-p4ax-'))
+    try {
+      copyRepoToTmp(tmp)
+      const sovPath = join(tmp, 'data', 'history', 'sovereign-macro.jsonl')
+      const sovRows = readFileSync(sovPath, 'utf-8')
+        .trim()
+        .split('\n')
+        .map((l) => JSON.parse(l) as Record<string, unknown>)
+
+      const mutated = sovRows.map((row) => {
+        if (row.country_iso2 === 'KR' && typeof row.public_debt_pct_gdp === 'number') {
+          return { ...row, public_debt_pct_gdp: row.public_debt_pct_gdp / 100 }
+        }
+        if (row.record_id === 'sov-us-2026') {
+          return { ...row, year: 2027, observation_kind: 'historical_actual' }
+        }
+        if (row.record_id === 'sov-us-2024') {
+          return { ...row, gdp_per_capita_ppp: 65000, gdp_ppp_basis: 'maddison_2011_int_usd' }
+        }
+        if (row.record_id === 'sov-us-2025') {
+          return { ...row, interest_payments_pct_gdp: 3.9, interest_basis: 'gross_interest_paid_fpp' }
+        }
+        if (row.record_id === 'sov-cn-2020') {
+          return { ...row, financial_crisis_flag: true, crisis_series_covered: false }
+        }
+        return row
+      })
+      writeFileSync(sovPath, `${mutated.map((r) => JSON.stringify(r)).join('\n')}\n`, 'utf-8')
+
+      const findPath = join(tmp, 'data', 'synthesis', 'findings.jsonl')
+      const findRows = readFileSync(findPath, 'utf-8')
+        .trim()
+        .split('\n')
+        .map((l) => JSON.parse(l) as Record<string, unknown>)
+      const mutatedFindings = findRows.map((r) =>
+        r.step_id === 'P7.01' ? { ...r, source_ids: ['src-p701-jst-macrohistory-r6', 'src-fred-dfii10-2026'] } : r
+      )
+      writeFileSync(findPath, `${mutatedFindings.map((r) => JSON.stringify(r)).join('\n')}\n`, 'utf-8')
+
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4ax JST 100x scaling violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4ax temporal cap violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4ax PPP zero-splice violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4ax gross-interest zero-splice violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4ax crisis-flag violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4ax Paper X P7.01 source isolation violation'))).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
   })
 })

@@ -116,9 +116,10 @@
 
 | Provider / Dataset | Canonical Source | License / Terms | Required Attribution / Citation |
 | :--- | :--- | :--- | :--- |
-| **Jordà–Schularick–Taylor Macrohistory Database** | `https://www.macrohistory.net/database/` | Academic Open Attribution | Jordà, Schularick & Taylor (2017), *NBER Macroeconomics Annual* (Release 6+). |
-| **Maddison Project Database** | University of Groningen (`ggdc.net`) | **CC BY 4.0** | Bolt & van Zanden, Maddison Project Database. |
-| **IMF Global Debt & WEO** | `imf.org` | IMF Open Data Terms | International Monetary Fund, Global Debt Database & World Economic Outlook. |
+| **Jordà–Schularick–Taylor Macrohistory Database (R6)** | `https://www.macrohistory.net/database/` · `.../9834512569/JSTdatasetR6.xlsx` | Academic Open Attribution | Jordà, Schularick & Taylor (2017), *NBER Macroeconomics Annual* (Release 6 XLSX, `1870–2020`, `18` economies, `debtgdp` decimal ratio × `100`, `crisisJST` indicator; `src-p701-jst-macrohistory-r6`). |
+| **Maddison Project Database (2023)** | University of Groningen (`ggdc.net`) · `https://dataverse.nl/api/access/datafile/421302` | **CC BY 4.0** | Bolt & van Zanden, Maddison Project Database 2023 (`Full data` sheet, constant `2011 Int-$ PPP`, `1870–2022`, `src-p701-maddison-mpd-2023`). |
+| **IMF FPP, GDD, WEO & Fiscal Monitor (DataMapper v1)** | `https://www.imf.org/external/datamapper/api/v1/` | IMF Open Data Terms | International Monetary Fund: `FPP` (Dec 2025: `ie`, `rltir`, `d`, `pb`, `rgc`), `GDD` (Sep 2025: `GG_DEBT_GDP`), `WEO` (Oct 2026: `GGXWDG_NGDP`, `NGDP_RPCH`, `PCPIPCH`), `FM` (Oct 2026: `GGXONLB_G01_GDP_PT`, `GGXCNL_G01_GDP_PT`), strictly filtered `year <= 2026` (`src-p701-imf-*`). |
+| **FRED 10Y Sovereign Yields & US Fiscal Triangulation (`P7.01`)** | `https://fred.stlouisfed.org/graph/fredgraph.csv?id={GS10,IRLTLT01*M156N,INDIRLTLT01STM,FYOIGDA188S,GFDEGDQ188S,DFII10}` | **U.S. Public Domain** (Fed/OMB/Treasury) / **OECD Open Data** | `2025–2026` nominal 10Y yields Fisher-deflated with WEO `PCPIPCH` (`CN` honest `null` — `IRLTLT01CNM156N` HTTP `404`), plus US fiscal triangulation (`src-p701-fred-*`). |
 | **UN World Population Prospects** | `population.un.org` | **CC BY 3.0 IGO** | United Nations, Department of Economic and Social Affairs, Population Division. |
 | **OECD Revenue Statistics** | `data.oecd.org` | OECD Open Data Terms | Organisation for Economic Co-operation and Development (OECD). |
 | **SIPRI Military Expenditure Database** | `https://www.sipri.org/databases/milex` | Open Attribution | Stockholm International Peace Research Institute (SIPRI). |

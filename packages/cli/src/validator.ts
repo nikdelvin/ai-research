@@ -8281,6 +8281,328 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     }
   }
 
+  // Pass 4ax: Phase 7 / P7.01 Sovereign Macro fiscal-headroom, 100x JST scaling,
+  // zero-splice basis isolation, src-p701-* provenance, dossier & Paper X Finding #83 lock
+  const p701Findings = parsed.synthesis_findings.filter((row) => row.step_id === 'P7.01')
+  if (parsed.sovereign_macro.length > 0 || p701Findings.length > 0) {
+    const p4axJst18 = new Set([
+      'AU',
+      'BE',
+      'CA',
+      'CH',
+      'DE',
+      'DK',
+      'ES',
+      'FI',
+      'FR',
+      'GB',
+      'IE',
+      'IT',
+      'JP',
+      'NL',
+      'NO',
+      'PT',
+      'SE',
+      'US'
+    ])
+    const p4axRequired21 = [...p4axJst18, 'CN', 'KR', 'IN']
+    const p4axSeenCountries = new Set<string>()
+    const p4axSeenKeys = new Set<string>()
+    const p4axMaxDebtByCountry = new Map<string, number>()
+
+    if (parsed.sovereign_macro.length < 2900) {
+      errors.push({
+        pass: 'policy',
+        table: 'sovereign_macro',
+        location: loaded.sovereign_macro.filePath,
+        message: `Pass 4ax sovereign macro row floor violation: count ${parsed.sovereign_macro.length} < 2900`
+      })
+    }
+
+    for (let i = 0; i < parsed.sovereign_macro.length; i += 1) {
+      const row = parsed.sovereign_macro[i]
+      if (!row) continue
+      const iso2 = typeof row.country_iso2 === 'string' ? row.country_iso2 : ''
+      const year = typeof row.year === 'number' ? row.year : Number.NaN
+      const loc = `${loaded.sovereign_macro.filePath}#${String(row.record_id ?? i)}`
+      p4axSeenCountries.add(iso2)
+
+      const cyKey = `${iso2}:${year}`
+      if (p4axSeenKeys.has(cyKey)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sovereign_macro',
+          location: loc,
+          message: `Pass 4ax uniqueness violation: duplicate (country_iso2, year) = (${iso2}, ${year})`
+        })
+      }
+      p4axSeenKeys.add(cyKey)
+
+      if (!Number.isInteger(year) || year < 1870 || year > 2026) {
+        errors.push({
+          pass: 'policy',
+          table: 'sovereign_macro',
+          location: loc,
+          message: `Pass 4ax temporal cap violation: year ${String(row.year)} outside [1870, 2026] (2027+ forecast leakage blocked)`
+        })
+      }
+
+      if (typeof row.public_debt_pct_gdp === 'number') {
+        if (row.public_debt_pct_gdp > 350) {
+          errors.push({
+            pass: 'policy',
+            table: 'sovereign_macro',
+            location: loc,
+            message: `Pass 4ax JST debt bound violation: public_debt_pct_gdp ${row.public_debt_pct_gdp} > 350`
+          })
+        }
+        const curMax = p4axMaxDebtByCountry.get(iso2) ?? -1
+        if (row.public_debt_pct_gdp > curMax) {
+          p4axMaxDebtByCountry.set(iso2, row.public_debt_pct_gdp)
+        }
+      }
+
+      if (row.gdp_per_capita_ppp !== null && row.gdp_per_capita_ppp !== undefined) {
+        if (year > 2022 || row.gdp_ppp_basis !== 'maddison_2011_int_usd') {
+          errors.push({
+            pass: 'policy',
+            table: 'sovereign_macro',
+            location: loc,
+            message: `Pass 4ax PPP zero-splice violation: non-null gdp_per_capita_ppp requires year <= 2022 and gdp_ppp_basis = "maddison_2011_int_usd" (got year=${year}, basis=${String(row.gdp_ppp_basis)})`
+          })
+        }
+      }
+
+      if (typeof row.interest_payments_pct_gdp === 'number') {
+        if (year > 2024 || row.interest_basis !== 'gross_interest_paid_fpp' || row.interest_payments_pct_gdp > 25) {
+          errors.push({
+            pass: 'policy',
+            table: 'sovereign_macro',
+            location: loc,
+            message: `Pass 4ax gross-interest zero-splice violation: interest_payments_pct_gdp=${row.interest_payments_pct_gdp} requires year <= 2024, interest_basis = "gross_interest_paid_fpp", and value <= 25`
+          })
+        }
+      }
+
+      const expectedCrisisCovered = p4axJst18.has(iso2) && year >= 1870 && year <= 2020
+      if (row.crisis_series_covered !== expectedCrisisCovered) {
+        errors.push({
+          pass: 'policy',
+          table: 'sovereign_macro',
+          location: loc,
+          message: `Pass 4ax crisis-coverage violation: crisis_series_covered must be ${String(expectedCrisisCovered)} for (${iso2}, ${year})`
+        })
+      }
+      if (row.financial_crisis_flag === true && row.crisis_series_covered !== true) {
+        errors.push({
+          pass: 'policy',
+          table: 'sovereign_macro',
+          location: loc,
+          message: `Pass 4ax crisis-flag violation: financial_crisis_flag = true requires crisis_series_covered = true for (${iso2}, ${year})`
+        })
+      }
+
+      if (year >= 2025 && row.observation_kind !== 'preliminary_or_weo_estimate') {
+        errors.push({
+          pass: 'policy',
+          table: 'sovereign_macro',
+          location: loc,
+          message: `Pass 4ax observation_kind violation: year ${year} >= 2025 requires observation_kind = "preliminary_or_weo_estimate"`
+        })
+      }
+    }
+
+    for (const reqIso2 of p4axRequired21) {
+      if (!p4axSeenCountries.has(reqIso2)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sovereign_macro',
+          location: `${loaded.sovereign_macro.filePath}#${reqIso2}`,
+          message: `Pass 4ax country spine violation: missing required economy "${reqIso2}"`
+        })
+      }
+      const maxDebt = p4axMaxDebtByCountry.get(reqIso2) ?? -1
+      if (maxDebt < 15) {
+        errors.push({
+          pass: 'policy',
+          table: 'sovereign_macro',
+          location: `${loaded.sovereign_macro.filePath}#${reqIso2}`,
+          message: `Pass 4ax JST 100x scaling violation: max public_debt_pct_gdp for "${reqIso2}" is ${maxDebt} < 15 (check debtgdp * 100 scaling)`
+        })
+      }
+    }
+
+    // src-p701-* provenance hygiene
+    const p4axUrlCounts = new Map<string, number>()
+    for (const src of parsed.sources) {
+      if (typeof src.canonical_url === 'string' && src.canonical_url.length > 0) {
+        p4axUrlCounts.set(src.canonical_url, (p4axUrlCounts.get(src.canonical_url) ?? 0) + 1)
+      }
+    }
+    for (let i = 0; i < parsed.sources.length; i += 1) {
+      const row = parsed.sources[i]
+      if (!row) continue
+      const sid = String(row.source_id ?? '')
+      if (!sid.startsWith('src-p701-')) continue
+      const loc = `${loaded.sources.filePath}#${sid}`
+      const url = typeof row.canonical_url === 'string' ? row.canonical_url : ''
+      if ((p4axUrlCounts.get(url) ?? 0) > 1) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4ax src-p701-* provenance violation: duplicate canonical_url "${url}" collides with another source row`
+        })
+      }
+      let isBareRoot = false
+      try {
+        const parsedUrl = new URL(url)
+        isBareRoot = parsedUrl.pathname === '/'
+      } catch {
+        isBareRoot = true
+      }
+      if (isBareRoot) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4ax src-p701-* provenance violation: bare-root canonical_url "${url}"`
+        })
+      }
+      const p4axValidMode =
+        row.storage_mode === 'metadata_only' ||
+        row.storage_mode === 'structured_digest_only' ||
+        (row.storage_mode === 'full_markdown_snapshot' && PERMISSIVE_SNAPSHOT_SET.has(String(row.license_spdx ?? '')))
+      if (!p4axValidMode) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4ax src-p701-* provenance violation: invalid storage_mode "${String(row.storage_mode)}" for license "${String(row.license_spdx ?? '')}"`
+        })
+      }
+      if (typeof row.content_sha256 === 'string') {
+        const syntheticHash = createHash('sha256')
+          .update(
+            JSON.stringify({
+              canonical_url: row.canonical_url,
+              source_kind: row.source_kind,
+              title: row.title,
+              authors_or_org: row.authors_or_org,
+              published_at: row.published_at
+            })
+          )
+          .digest('hex')
+        if (row.content_sha256 === syntheticHash) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message:
+              'Pass 4ax src-p701-* zero-synthetic-JSON-SHA guard violation: content_sha256 matches synthetic JSON.stringify metadata hash'
+          })
+        }
+      }
+    }
+
+    // Dossier disk & encoding lock + P7.01 Finding #83 isolation lock
+    const p4axBashDollarRe = /(?:^|[\s(])[+-]?\.\d+[BMKT]\b/
+    const p4axDossierRel = 'content/macro/sovereign-debt-fiscal-headroom-1870-2026.md'
+    const p4axDossierAbs = join(rootDir, p4axDossierRel)
+    if (!existsSync(p4axDossierAbs)) {
+      errors.push({
+        pass: 'policy',
+        table: 'sovereign_macro',
+        location: p4axDossierRel,
+        message: `Pass 4ax dossier lock violation: missing "${p4axDossierRel}"`
+      })
+    } else {
+      const dossierText = readFileSync(p4axDossierAbs, 'utf-8')
+      if (Buffer.byteLength(dossierText, 'utf-8') < 2000) {
+        errors.push({
+          pass: 'policy',
+          table: 'sovereign_macro',
+          location: p4axDossierRel,
+          message: `Pass 4ax dossier lock violation: "${p4axDossierRel}" is shorter than 2000 bytes`
+        })
+      }
+      if (dossierText.includes('\uFFFD')) {
+        errors.push({
+          pass: 'policy',
+          table: 'sovereign_macro',
+          location: p4axDossierRel,
+          message: `Pass 4ax dossier encoding violation: replacement char U+FFFD found in "${p4axDossierRel}"`
+        })
+      }
+      for (let i = 0; i < dossierText.length; i += 1) {
+        const code = dossierText.charCodeAt(i)
+        if ((code >= 0 && code <= 8) || code === 11 || code === 12 || (code >= 14 && code <= 31)) {
+          errors.push({
+            pass: 'policy',
+            table: 'sovereign_macro',
+            location: p4axDossierRel,
+            message: `Pass 4ax dossier encoding violation: disallowed control char 0x${code.toString(16)} in "${p4axDossierRel}"`
+          })
+          break
+        }
+      }
+      if (p4axBashDollarRe.test(dossierText)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sovereign_macro',
+          location: p4axDossierRel,
+          message: `Pass 4ax dossier hygiene violation: bash-$-corrupted magnitude token in "${p4axDossierRel}"`
+        })
+      }
+    }
+
+    if (p701Findings.length < 1) {
+      errors.push({
+        pass: 'policy',
+        table: 'synthesis_findings',
+        location: `${loaded.synthesis_findings.filePath}#P7.01`,
+        message: 'Pass 4ax Paper X finding lock violation: missing P7.01 finding in synthesis_findings'
+      })
+    }
+    for (const row of p701Findings) {
+      const fid = String(row.finding_id ?? '?')
+      const loc = `${loaded.synthesis_findings.filePath}#${fid}`
+      const srcIds = Array.isArray(row.source_ids)
+        ? row.source_ids.filter((v): v is string => typeof v === 'string')
+        : []
+      if (srcIds.length === 0 || srcIds.some((sid) => !sid.startsWith('src-p701-'))) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: loc,
+          message: `Pass 4ax Paper X P7.01 source isolation violation: all source_ids must start with "src-p701-" (got ${JSON.stringify(srcIds)})`
+        })
+      }
+      const counterEv =
+        typeof row.counter_evidence_and_limits === 'string' ? row.counter_evidence_and_limits.trim() : ''
+      const falsify = typeof row.falsification_trigger === 'string' ? row.falsification_trigger.trim() : ''
+      if (counterEv.length === 0 || falsify.length === 0) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: loc,
+          message:
+            'Pass 4ax Paper X P7.01 hygiene violation: requires non-empty counter_evidence_and_limits and falsification_trigger'
+        })
+      }
+      for (const [k, v] of Object.entries(row)) {
+        if (typeof v === 'string' && p4axBashDollarRe.test(v)) {
+          errors.push({
+            pass: 'policy',
+            table: 'synthesis_findings',
+            location: `${loc}.${k}`,
+            message: `Pass 4ax Paper X P7.01 hygiene violation: bash-$-corrupted magnitude token in "${v.slice(0, 120)}"`
+          })
+        }
+      }
+    }
+  }
+
   const totalRows = Object.values(counts).reduce((acc, n) => acc + n, 0)
 
   return {

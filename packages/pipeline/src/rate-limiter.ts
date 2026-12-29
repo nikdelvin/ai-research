@@ -73,7 +73,11 @@ export const DEFAULT_PROVIDER_LIMITS: Readonly<Record<string, ProviderRateLimit>
   'robotics-econometrics': { minIntervalMs: 300, maxConcurrent: 2 },
   'robotics-econometrics-sources': { minIntervalMs: 300, maxConcurrent: 2 },
   'robotics-tco': { minIntervalMs: 500, maxConcurrent: 1 },
-  'bls-ecec': { minIntervalMs: 500, maxConcurrent: 1 }
+  'bls-ecec': { minIntervalMs: 500, maxConcurrent: 1 },
+  'jst-maddison-imf': { minIntervalMs: 350, maxConcurrent: 2 },
+  'jst-macrohistory': { minIntervalMs: 500, maxConcurrent: 1 },
+  'maddison-project': { minIntervalMs: 500, maxConcurrent: 1 },
+  'imf-global-debt': { minIntervalMs: 350, maxConcurrent: 2 }
 }
 
 const createAbortError = (signal: AbortSignal): Error => {

@@ -16,12 +16,12 @@
 | **Phase 4** | Curated Dossiers, Ring 2 Infra/SPOF/Forensic SPVs/Private Credit/Governance & Ring 4 AI Security Pillar/Audits | `P4.01`–`P4.32` (32) | 32 / 32 | **Complete (Zero-Gap Convergence W1–W4 Complete)** |
 | **Phase 5** | Ring 2B — Embodied AI, Robotics Scaling, Hardware SPOFs, Unemployment & Repetitive-Workspace Replacement | `P5.01`–`P5.09` (9) | 9 / 9 | **Complete (Zero-Gap Convergence W1–W4 Complete)** |
 | **Phase 6** | Ring 3B — *Figures Behind*: Biographies, Documentary Psychobiography, Worldviews & Power/Schism Networks | `P6.01`–`P6.06` (6) | 6 / 6 | **Complete (Zero-Gap Convergence W1–W4 Complete)** |
-| **Phase 7** | Ring 3A — Long-Durée History, Geopolitics, China Parallel Stack & Metascience TFP | `P7.01`–`P7.06` (6) | 0 / 6 | Pending |
+| **Phase 7** | Ring 3A — Long-Durée History, Geopolitics, China Parallel Stack & Metascience TFP | `P7.01`–`P7.06` (6) | 1 / 6 | **In Progress (`P7.01` Done)** |
 | **Phase 8** | Ring 3C — *Modular Brains, Evolutionary Recency & Inverse-Moravec Cognitive Prosthetics* (**Paper VIII**) | `P8.01`–`P8.06` (6) | 0 / 6 | Pending |
 | **Phase 9** | Ring 3D — *Neurochemical Drives, Performative Niche Construction & Evolutionary Power Equilibria* (**Paper IX**) | `P9.01`–`P9.06` (6) | 0 / 6 | Pending |
 | **Phase 10** | Python (`uv`/PyMC) Statistical Suite & Quarto 10-Paper Monograph Program (incl. **Paper X** Epilogue) | `P10.01`–`P10.20` (20) | 0 / 20 | Pending |
 | **Phase 11** | 12-Lens Interactive Observatory, CLI Expansion, Red-Team Revalidation & Public Release Gate | `P11.01`–`P11.16` (16) | 0 / 16 | Pending |
-| **Total** | **Full Concentric 10-Paper & 12-Lens Program** | **132 Atomic Steps** | **78 / 132** | **Phases 0–6 Complete · Phase 6 Red-Team Next** |
+| **Total** | **Full Concentric 10-Paper & 12-Lens Program** | **132 Atomic Steps** | **79 / 132** | **Phases 0–6 Certified · Phase 7 In Progress** |
 
 ---
 
@@ -540,7 +540,8 @@ To start any step in a fresh session, copy the matching prompt from [STEP_PROMPT
 
 ## Phase 7 — Ring 3A: Long-Durée History, Geopolitics, China Parallel Stack, and Metascience TFP (6 Steps)
 
-- [ ] **`P7.01`** `[DATA]` **Ingest Jordà–Schularick–Taylor Macrohistory, Maddison Project & IMF Global Debt**
+- [x] **`P7.01`** `[DATA]` **Ingest Jordà–Schularick–Taylor Macrohistory, Maddison Project & IMF Global Debt**
+  - **Completed**: `2026-12-29` — Kept `DATASET_MANIFEST.length === 59` locked while extending `SovereignMacroFiscalSchema` additively (`10` nullable/defaulted fiscal-headroom, basis-isolation, crisis-coverage & `secondary_source_ids` FK fields). Built zero-auth Adapter **#52** [jst-maddison-imf.ts](./packages/pipeline/src/adapters/jst-maddison-imf.ts) (`36/36` HTTP-200 SHA-256 cached artifacts, `0` conflicts, `0` schema errors, `0`-diff offline replay) populating **`3,144`** dense rows across **`21` economies** (`18` JST + `CN, KR, IN`, `1870–2026`, `0` post-`2026` forecasts; `525` IMF `2027–2031` projections & `153` empty country-years excluded), **`9`** fresh non-colliding `src-p701-*` `metadata_only` sources (`2,286 → 2,295`, `dup_urls = 4` exact), and `1` PRISMA log (`141 → 142`). Added Validator **Pass `4ax`** (`100×` JST guard, zero-splice PPP/gross-interest/crisis/forecast locks, `src-p701-*` provenance & dossier/finding checks + negative tests) and SQLite View **`#61 v_sovereign_macro_headroom`** (`62` JSON exports). Authored SQLite-anchored dossier [sovereign-debt-fiscal-headroom-1870-2026.md](./content/macro/sovereign-debt-fiscal-headroom-1870-2026.md) (w/ steelmanned counter-evidence) and appended Paper X Finding **#83** (`find-sovereign-fiscal-headroom-asymmetry-1999-vs-2026`). Key finding: `US` debt `59.10% → 126.80%` (`1999→2026`), headroom **`+6.18% → -3.23%`** (`-9.41 pp`); `CN` debt `21.61% → 104.40%` (`4.83×`, `CN 2025–2026` real 10Y honest `null`); `JP 2024` `23.06 pp` WEO-vs-FPP revision (`213.60%` vs `236.66%`) and `2026` yield normalization (`2.64%` Nov, Fisher `+0.60%`); `88` verified JST crisis country-years; sharp heterogeneity (`DE 64.60%`, `KR 47.30%`, `NO -4.75%` net interest).
   - **Depends On**: `P2.01`
   - **Target Files**: `packages/pipeline/src/adapters/jst-maddison-imf.ts`, `data/history/sovereign-macro.jsonl`
   - **Objective & Gate**: Populate 1870–Present sovereign debt/GDP, interest-service ratios, real long rates, and financial crisis indicators across major economies to contrast 1999 vs. 2026+ fiscal headroom.

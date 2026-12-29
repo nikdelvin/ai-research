@@ -21,6 +21,7 @@ import { frontierSuitesAdapter } from './adapters/frontier-suites.ts'
 import { gpuSpotPricesAdapter } from './adapters/gpu-spot-prices.ts'
 import { hfCardsAdapter } from './adapters/hf-cards.ts'
 import { hfOpenLlmAdapter } from './adapters/hf-open-llm.ts'
+import { jstMaddisonImfAdapter } from './adapters/jst-maddison-imf.ts'
 import { laborUnemploymentAdapter } from './adapters/labor-unemployment.ts'
 import { litellmHistoryAdapter } from './adapters/litellm-history.ts'
 import { lmarenaAdapter } from './adapters/lmarena.ts'
@@ -129,7 +130,7 @@ export interface AdapterListing {
 }
 
 /**
- * Canonical registry of production sync adapters (populated across P2.02 - P6 W2).
+ * Canonical registry of production sync adapters (populated across P2.02 - P7.01).
  */
 export const ADAPTER_REGISTRY: readonly SyncAdapter[] = [
   epochModelsAdapter,
@@ -182,7 +183,8 @@ export const ADAPTER_REGISTRY: readonly SyncAdapter[] = [
   roboticsEconometricsAdapter,
   roboticsTcoAdapter,
   phase5CardsAdapter,
-  phase6CardsAdapter
+  phase6CardsAdapter,
+  jstMaddisonImfAdapter
 ]
 
 export const getAdapterById = (id: string): SyncAdapter | undefined => ADAPTER_REGISTRY.find((a) => a.id === id)
@@ -341,6 +343,7 @@ export * from './adapters/gpu-spot-prices.ts'
 export * from './adapters/hf-cards.ts'
 export * from './adapters/hf-discovery.ts'
 export * from './adapters/hf-open-llm.ts'
+export * from './adapters/jst-maddison-imf.ts'
 export * from './adapters/labor-unemployment.ts'
 export * from './adapters/litellm-history.ts'
 export * from './adapters/lmarena.ts'

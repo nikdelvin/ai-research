@@ -3925,6 +3925,79 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
       LEFT JOIN orgs o ON o.id = kf.primary_org_id
       ORDER BY kf.id ASC
     `
+  },
+  {
+    name: 'v_sovereign_macro_headroom',
+    sql: `
+      CREATE VIEW v_sovereign_macro_headroom AS
+      SELECT
+        sm.record_id,
+        sm.country_iso2,
+        sm.year,
+        sm.gdp_per_capita_ppp,
+        sm.gdp_ppp_basis,
+        sm.public_debt_pct_gdp,
+        sm.debt_source_tag,
+        sm.interest_payments_pct_gdp,
+        sm.interest_basis,
+        sm.net_interest_pct_gdp,
+        sm.primary_balance_pct_gdp,
+        sm.real_gdp_growth_pct,
+        sm.real_long_rate_pct,
+        sm.real_rate_basis,
+        sm.financial_crisis_flag,
+        sm.crisis_series_covered,
+        sm.observation_kind,
+        sm.source_id,
+        sm.secondary_source_ids,
+        CASE
+          WHEN sm.real_long_rate_pct IS NOT NULL AND sm.real_gdp_growth_pct IS NOT NULL
+          THEN ROUND(sm.real_long_rate_pct - sm.real_gdp_growth_pct, 4)
+          ELSE NULL
+        END AS r_minus_g_pct,
+        CASE
+          WHEN sm.interest_payments_pct_gdp IS NOT NULL AND sm.net_interest_pct_gdp IS NOT NULL
+          THEN ROUND(sm.interest_payments_pct_gdp - sm.net_interest_pct_gdp, 4)
+          ELSE NULL
+        END AS gross_vs_net_interest_gap_pct,
+        CASE
+          WHEN sm.real_long_rate_pct IS NOT NULL
+            AND sm.real_gdp_growth_pct IS NOT NULL
+            AND sm.public_debt_pct_gdp IS NOT NULL
+            AND (100.0 + sm.real_gdp_growth_pct) > 0
+          THEN ROUND(((sm.real_long_rate_pct - sm.real_gdp_growth_pct) / (100.0 + sm.real_gdp_growth_pct)) * sm.public_debt_pct_gdp, 4)
+          ELSE NULL
+        END AS debt_stabilizing_primary_balance_pct,
+        CASE
+          WHEN sm.primary_balance_pct_gdp IS NOT NULL
+            AND sm.real_long_rate_pct IS NOT NULL
+            AND sm.real_gdp_growth_pct IS NOT NULL
+            AND sm.public_debt_pct_gdp IS NOT NULL
+            AND (100.0 + sm.real_gdp_growth_pct) > 0
+          THEN ROUND(
+            sm.primary_balance_pct_gdp - (((sm.real_long_rate_pct - sm.real_gdp_growth_pct) / (100.0 + sm.real_gdp_growth_pct)) * sm.public_debt_pct_gdp),
+            4
+          )
+          ELSE NULL
+        END AS fiscal_headroom_gap_pct,
+        CASE
+          WHEN sm.year BETWEEN 1870 AND 1913 THEN '1870_1913_gold_standard'
+          WHEN sm.year BETWEEN 1914 AND 1945 THEN '1914_1945_wars_depression'
+          WHEN sm.year BETWEEN 1946 AND 1973 THEN '1946_1973_postwar_bretton_woods'
+          WHEN sm.year BETWEEN 1974 AND 1998 THEN '1974_1998_disinflation_ict'
+          WHEN sm.year = 1999 THEN '1999_dotcom_baseline'
+          WHEN sm.year BETWEEN 2000 AND 2019 THEN '2000_2019_gfc_zlb'
+          WHEN sm.year BETWEEN 2020 AND 2024 THEN '2020_2024_covid_reset'
+          WHEN sm.year BETWEEN 2025 AND 2026 THEN '2025_2026_ai_capex_rate_reset'
+          ELSE 'other'
+        END AS era_benchmark_tag,
+        s.title AS source_title,
+        s.canonical_url AS source_url,
+        s.content_sha256 AS source_sha256
+      FROM sovereign_macro sm
+      LEFT JOIN sources s ON s.source_id = sm.source_id
+      ORDER BY sm.country_iso2 ASC, sm.year ASC
+    `
   }
 ]
 
