@@ -180,7 +180,7 @@ describe('P4.32 live SQLite integration via buildDatabase', () => {
     expect(cs.liveRing3cAnchors.embodiedClosedLoopCount).toBe(6)
     expect(cs.liveRing3cAnchors.sensoryFeedforwardCount).toBe(2)
     expect(cs.liveRing3cAnchors.symbolicCulturalCount).toBe(4)
-    expect(cs.liveRing3cAnchors.bandwidthRowsCount).toBe(47)
+    expect(cs.liveRing3cAnchors.bandwidthRowsCount).toBe(59)
     expect(cs.liveRing3cAnchors.rctPositiveCount).toBe(9)
     expect(cs.liveRing3cAnchors.rctNegativeCount).toBe(9)
     expect(cs.liveRing3cAnchors.consciousPowerPenaltyWattsRatio).toBe(70)

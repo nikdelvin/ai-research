@@ -170,19 +170,19 @@ describe('P8.02 cognition-bandwidth adapter & pure helpers', () => {
     expect(() => parseDeepSeekOpenInfraMetrics('empty markdown')).toThrow(/missing average output speed/)
   })
 
-  test('buildHumanAiBandwidthRows emits 29 schema-valid rows covering 10/11 categories, 5/6 units, ratio parity, and 30/30 src-p802-*', () => {
+  test('buildHumanAiBandwidthRows emits 41 schema-valid rows covering 10/11 categories, 5/6 units, ratio parity, and 32/32 adapter sources', () => {
     const rows = buildHumanAiBandwidthRows({
       mlperf: parseMlperfV60Metrics(MOCK_MLPERF_JSON),
       loadgen: parseMlperfLoadgenConf(MOCK_LOADGEN_CONF),
       deepseek: parseDeepSeekOpenInfraMetrics(MOCK_DEEPSEEK_MD)
     })
-    expect(rows.length).toBe(29)
-    expect(COGNITION_BANDWIDTH_OPENALEX_SPECS.length).toBe(27)
+    expect(rows.length).toBe(41)
+    expect(COGNITION_BANDWIDTH_OPENALEX_SPECS.length).toBe(29)
     expect(COGNITION_BANDWIDTH_GITHUB_SPECS.length).toBe(3)
 
     const cats = new Set<string>()
     const units = new Set<string>()
-    const citedP802 = new Set<string>()
+    const citedAdapterIds = new Set<string>()
     let paired = 0
     let humanOnly = 0
 
@@ -191,8 +191,12 @@ describe('P8.02 cognition-bandwidth adapter & pure helpers', () => {
       cats.add(row.channel_category)
       units.add(row.human_metric_unit)
       expect(row.counter_evidence_and_limits.trim().length).toBeGreaterThanOrEqual(80)
-      if (row.source_id.startsWith('src-p802-')) citedP802.add(row.source_id)
-      if (row.independent_source_id?.startsWith('src-p802-')) citedP802.add(row.independent_source_id)
+      if (row.source_id.startsWith('src-p802-') || row.source_id.startsWith('src-p8w1-')) {
+        citedAdapterIds.add(row.source_id)
+      }
+      if (row.independent_source_id?.startsWith('src-p802-') || row.independent_source_id?.startsWith('src-p8w1-')) {
+        citedAdapterIds.add(row.independent_source_id)
+      }
 
       if (row.ai_metric_value === null) {
         humanOnly += 1
@@ -218,24 +222,24 @@ describe('P8.02 cognition-bandwidth adapter & pure helpers', () => {
     expect(units.size).toBe(BandwidthMetricUnitSchema.options.length - 1)
     expect(units.has('effect_pct')).toBe(false)
     expect(paired).toBe(16)
-    expect(humanOnly).toBe(13)
+    expect(humanOnly).toBe(25)
 
     const allSpecIds = [
       ...COGNITION_BANDWIDTH_OPENALEX_SPECS.map((s) => s.source_id),
       ...COGNITION_BANDWIDTH_GITHUB_SPECS.map((s) => s.source_id)
     ]
-    expect(new Set(allSpecIds).size).toBe(30)
-    expect(allSpecIds.filter((id) => !citedP802.has(id))).toEqual([])
+    expect(new Set(allSpecIds).size).toBe(32)
+    expect(allSpecIds.filter((id) => !citedAdapterIds.has(id))).toEqual([])
   })
 
-  test('0 canonical_url collisions against non-p802 canonical sources.jsonl rows', () => {
+  test('0 canonical_url collisions against non-adapter canonical sources.jsonl rows', () => {
     const srcPath = join(REPO_ROOT, 'data', 'observations', 'sources.jsonl')
     const existingNonP802Urls = new Set<string>()
     for (const line of readFileSync(srcPath, 'utf-8').split(/\r?\n/)) {
       const trimmed = line.trim()
       if (!trimmed) continue
       const row = JSON.parse(trimmed) as { source_id?: string; canonical_url?: string }
-      if (row.source_id?.startsWith('src-p802-')) continue
+      if (row.source_id?.startsWith('src-p802-') || row.source_id?.startsWith('src-p8w1-')) continue
       if (row.canonical_url) existingNonP802Urls.add(row.canonical_url)
     }
     const candidateUrls = [
@@ -319,13 +323,13 @@ describe('P8.02 cognition-bandwidth adapter & pure helpers', () => {
       expect(srcDiff?.updated.length ?? 0).toBe(0)
       expect(srcDiff?.conflicts.length ?? 0).toBe(0)
       expect(srcDiff?.schemaErrors.length ?? 0).toBe(0)
-      expect(srcDiff?.unchangedCount).toBe(30)
+      expect(srcDiff?.unchangedCount).toBe(32)
 
       expect(bwDiff?.added.length ?? 0).toBe(0)
       expect(bwDiff?.updated.length ?? 0).toBe(0)
       expect(bwDiff?.conflicts.length ?? 0).toBe(0)
       expect(bwDiff?.schemaErrors.length ?? 0).toBe(0)
-      expect(bwDiff?.unchangedCount).toBe(29)
+      expect(bwDiff?.unchangedCount).toBe(41)
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }

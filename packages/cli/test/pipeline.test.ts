@@ -173,7 +173,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
         min_blended_3to1_usd: number | null
         human_reading_hour_output_usd: number | null
       }[]
-      expect(bwRows.length).toBe(47)
+      expect(bwRows.length).toBe(59)
       expect(new Set(bwRows.map((r) => r.channel_category)).size).toBe(11)
       expect(new Set(bwRows.map((r) => r.human_metric_unit)).size).toBe(6)
       const pairedBw = bwRows.filter((r) => r.ai_metric_value !== null)
@@ -183,7 +183,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       )
       expect(pairedBw.length).toBe(16)
       expect(rctBw.length).toBe(18)
-      expect(humanOnlyBw.length).toBe(13)
+      expect(humanOnlyBw.length).toBe(25)
       for (const r of pairedBw) {
         expect(r.min_blended_3to1_usd).not.toBeNull()
         expect(r.human_reading_hour_output_usd).not.toBeNull()
@@ -11403,4 +11403,107 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       rmSync(tmp, { recursive: true, force: true })
     }
   }, 30_000)
+
+  test('Phase 8 W1: Pass 3e resolves brain_subsystems FKs and rejects dangling sub-* IDs', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p8w1-p3e-'))
+    try {
+      copyRepoToTmp(tmp)
+      const msPath = join(tmp, 'data', 'observations', 'milestones.jsonl')
+      const origMs = readFileSync(msPath, 'utf-8').trimEnd()
+      writeFileSync(
+        msPath,
+        [
+          origMs,
+          JSON.stringify({
+            event_id: 'ms-p8w1-valid-subsystem',
+            date: '2024-01-09',
+            epoch_id: 'epoch-3-omni-open-convergence',
+            category: 'infrastructure',
+            title: 'Valid brain_subsystems FK test',
+            summary: 'Verifies Pass 3e accepts canonical brain_subsystems IDs.',
+            linked_entity_ids: ['sub-vestibular-balance-gyroscope'],
+            source_id: 'src-p801-angelaki-cullen-2008'
+          }),
+          JSON.stringify({
+            event_id: 'ms-p8w1-dangling-subsystem',
+            date: '2024-01-09',
+            epoch_id: 'epoch-3-omni-open-convergence',
+            category: 'infrastructure',
+            title: 'Dangling brain_subsystems FK test',
+            summary: 'Verifies Pass 3e rejects dangling sub-* IDs.',
+            linked_entity_ids: ['sub-nonexistent-circuit'],
+            source_id: 'src-p801-angelaki-cullen-2008'
+          })
+        ].join('\n') + '\n',
+        'utf-8'
+      )
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.table === 'milestones' &&
+            e.message.includes('ms-p8w1-valid-subsystem') &&
+            e.message.includes('sub-vestibular-balance-gyroscope')
+        )
+      ).toBe(false)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.table === 'milestones' &&
+            e.message.includes('ms-p8w1-dangling-subsystem') &&
+            e.message.includes('sub-nonexistent-circuit')
+        )
+      ).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  }, 30_000)
+
+  test('Phase 8 W1: src-p8w1-* sources obey zero-URL-collision, non-bare-root, non-synthetic SHA & 100% linkage', () => {
+    const srcRows = readFileSync(join(REPO_ROOT, 'data', 'observations', 'sources.jsonl'), 'utf-8')
+      .split(/\r?\n/)
+      .filter((l) => l.trim().length > 0)
+      .map((l) => JSON.parse(l) as Record<string, unknown>)
+    const bwRows = readFileSync(join(REPO_ROOT, 'data', 'cognition', 'human-ai-bandwidth.jsonl'), 'utf-8')
+      .split(/\r?\n/)
+      .filter((l) => l.trim().length > 0)
+      .map((l) => JSON.parse(l) as Record<string, unknown>)
+
+    const p8w1 = srcRows.filter((r) => typeof r.source_id === 'string' && r.source_id.startsWith('src-p8w1-'))
+    expect(p8w1.length).toBe(2)
+
+    const urlCounts = new Map<string, number>()
+    for (const r of srcRows) {
+      const url = typeof r.canonical_url === 'string' ? r.canonical_url : ''
+      if (url) urlCounts.set(url, (urlCounts.get(url) ?? 0) + 1)
+    }
+    const citedIds = new Set<string>()
+    for (const r of bwRows) {
+      if (typeof r.source_id === 'string') citedIds.add(r.source_id)
+      if (typeof r.independent_source_id === 'string') citedIds.add(r.independent_source_id)
+    }
+    for (const r of p8w1) {
+      const sid = String(r.source_id)
+      const url = String(r.canonical_url ?? '')
+      expect(urlCounts.get(url)).toBe(1)
+      expect(new URL(url).pathname).not.toBe('/')
+      const sha = String(r.content_sha256 ?? '')
+      expect(/^[0-9a-f]{64}$/.test(sha)).toBe(true)
+      expect(/^(.)\1{63}$/.test(sha)).toBe(false)
+      const syntheticHash = createHash('sha256')
+        .update(
+          JSON.stringify({
+            canonical_url: r.canonical_url,
+            source_kind: r.source_kind,
+            title: r.title,
+            authors_or_org: r.authors_or_org,
+            published_at: r.published_at
+          })
+        )
+        .digest('hex')
+      expect(sha).not.toBe(syntheticHash)
+      expect(citedIds.has(sid)).toBe(true)
+    }
+  })
 })

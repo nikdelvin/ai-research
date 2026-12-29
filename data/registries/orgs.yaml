@@ -3142,3 +3142,21 @@
   founded_year: 2012
   official_urls:
     - "https://clinicaltrials.gov/study/NCT05035823"
+
+- id: paradromics
+  name: "Paradromics, Inc."
+  org_type: frontier_lab
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2015
+  official_urls:
+    - "https://clinicaltrials.gov/study/NCT07357428"
+
+- id: braingate
+  name: "BrainGate Consortium / Massachusetts General Hospital"
+  org_type: academic
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2004
+  official_urls:
+    - "https://clinicaltrials.gov/study/NCT06094205"

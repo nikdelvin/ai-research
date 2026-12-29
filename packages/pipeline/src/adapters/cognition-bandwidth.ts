@@ -353,6 +353,25 @@ export const COGNITION_BANDWIDTH_OPENALEX_SPECS: readonly CognitionBandwidthOpen
       'Cheng-Ping Hsieh, Simeng Sun, Samuel Kriman, Shantanu Acharya, Dima Rekesh, Fei Jia, Yang Zhang, Boris Ginsburg (COLM 2024)',
     fallbackPublishedAt: '2024-01-01',
     slug: 'oa-w4394778349-hsieh-ruler-2024'
+  },
+  {
+    source_id: 'src-p8w1-doeller-2010',
+    openAlexId: 'W2081197259',
+    expectedDoi: '10.1038/nature08704',
+    fallbackTitle: 'Evidence for grid cells in a human memory network',
+    fallbackAuthors: 'Christian F. Doeller, Caswell Barry, Neil Burgess (Nature)',
+    fallbackPublishedAt: '2010-01-20',
+    slug: 'oa-w2081197259-doeller-2010'
+  },
+  {
+    source_id: 'src-p8w1-olofsson-2014',
+    openAlexId: 'W1964365324',
+    expectedDoi: '10.3389/fpsyg.2014.00033',
+    fallbackTitle:
+      'Time to smell: a cascade model of human olfactory perception based on response-time (RT) measurement',
+    fallbackAuthors: 'Jonas Olofsson (Frontiers in Psychology)',
+    fallbackPublishedAt: '2014-01-01',
+    slug: 'oa-w1964365324-olofsson-2014'
   }
 ]
 
@@ -718,10 +737,271 @@ const fetchGithubBandwidthSource = async (
 }
 
 /**
- * Builds the 29 canonical Ring 3C P8.02 Human-vs.-Silicon bandwidth benchmarks spanning
- * 10/11 categories (cognitive_prosthetic_rct reserved for P8.04), 5/6 units (effect_pct reserved for P8.04),
- * 16 silicon-paired rows across 6 canonical live-priced models, and 13 honest human-only null rows.
- * Covers 30/30 src-p802-* primary sources with zero unreferenced records.
+ * 12 Ring 3C Convergence Wave 1 human_only_baseline rows (no fabricated LLM comparator pairings):
+ * - 6 bw-w1-sub-* baselines closing the 6 previously unlinked neural subsystems (6/12 -> 12/12 = 100%).
+ * - 6 bw-w1-bci-* empirical clinical and non-invasive BCI channel benchmarks grounded in src-p806-*.
+ */
+export const WAVE1_SUBSYSTEM_AND_BCI_BANDWIDTH_ROWS: readonly HumanAiBandwidthBenchmark[] = [
+  {
+    obs_id: 'bw-w1-sub-vestibular-vor-ms',
+    subsystem_id: 'sub-vestibular-balance-gyroscope',
+    task_or_channel_name: 'Human vestibulo-ocular reflex (VOR) stabilization latency',
+    channel_category: 'proprioceptive_motor_control',
+    human_metric_value: 10,
+    human_metric_unit: 'ms',
+    human_ci_or_range_low: 7,
+    human_ci_or_range_high: 20,
+    ai_comparator_model_id: null,
+    ai_metric_value: null,
+    ai_metric_unit: null,
+    silicon_to_human_ratio: null,
+    evidence_tier: 'E4_EMPIRICAL_FORENSIC',
+    population_or_phenomenon_notes:
+      'Three-neuron vestibular-ocular reflex arc stabilizes retinal image slip during rapid head rotation in roughly 7-20 ms (~10 ms typical onset; Angelaki & Cullen 2008; Cullen 2012), enabling continuous active self-motion cancellation via efference copy.',
+    counter_evidence_and_limits:
+      'Three-neuron VOR reflex onset reflects low-level brainstem sensorimotor stabilization rather than conscious spatial awareness or volitional postural recovery (which takes 80-200 ms), and no canonical LLM comparator runs a closed-loop head-stabilization reflex (Cullen 2012).',
+    source_id: 'src-p801-angelaki-cullen-2008',
+    independent_source_id: 'src-p801-cullen-2012'
+  },
+  {
+    obs_id: 'bw-w1-sub-chemosensory-odor-ms',
+    subsystem_id: 'sub-chemosensory-olfaction-gustation',
+    task_or_channel_name: 'Human sniff-onset olfactory perceptual detection latency (cascade stage 1)',
+    channel_category: 'raw_sensory_input',
+    human_metric_value: 250,
+    human_metric_unit: 'ms',
+    human_ci_or_range_low: 150,
+    human_ci_or_range_high: 400,
+    ai_comparator_model_id: null,
+    ai_metric_value: null,
+    ai_metric_unit: null,
+    silicon_to_human_ratio: null,
+    evidence_tier: 'E4_EMPIRICAL_FORENSIC',
+    population_or_phenomenon_notes:
+      'Olfactory mental-chronometry cascade places early sniff-locked odor detection onset in the ~150-400 ms window (mid 250 ms) preceding full odor-object, valence, and edibility decisions that complete within ~1 s of sniff onset (Olofsson 2014; Gerkin & Castro 2015).',
+    counter_evidence_and_limits:
+      'Olfactory latency is strongly confounded by respiratory sniff flow rate, nasal-mucosa sorption kinetics, stimulus volatility, and motor-response overhead; total human olfactory discriminable dimensionality remains unpinned after Gerkin & Castro (2015) refuted the trillion-odor lower-bound claim.',
+    source_id: 'src-p8w1-olofsson-2014',
+    independent_source_id: 'src-p801-gerkin-castro-2015'
+  },
+  {
+    obs_id: 'bw-w1-sub-affective-threat-ms',
+    subsystem_id: 'sub-affective-threat-salience',
+    task_or_channel_name: 'Subcortical and multi-road amygdala threat-salience evaluation onset',
+    channel_category: 'raw_sensory_input',
+    human_metric_value: 50,
+    human_metric_unit: 'ms',
+    human_ci_or_range_low: 20,
+    human_ci_or_range_high: 80,
+    ai_comparator_model_id: null,
+    ai_metric_value: null,
+    ai_metric_unit: null,
+    silicon_to_human_ratio: null,
+    evidence_tier: 'E4_EMPIRICAL_FORENSIC',
+    population_or_phenomenon_notes:
+      'Rapid valuation of biological salience across amygdala-pulvinar-cortical circuits initiates affective screening within ~20-80 ms (mid 50 ms) across distributed parallel pathways rather than a single linear relay (Pessoa & Adolphs 2010; LeDoux 2000).',
+    counter_evidence_and_limits:
+      'Pessoa & Adolphs (2010) critique simplistic "low-road-only" accounts, showing cortical visual routes operate on overlapping fast latencies and that salience responses vary sharply with attention, context, and arousal; early neural onset cannot be equated with full emotional appraisal or behavioral action.',
+    source_id: 'src-p801-pessoa-adolphs-2010',
+    independent_source_id: 'src-p801-ledoux-2000'
+  },
+  {
+    obs_id: 'bw-w1-sub-auditory-spatial-itd-ms',
+    subsystem_id: 'sub-auditory-spatial-acoustic',
+    task_or_channel_name: 'Mammalian binaural sound-localization brainstem-to-cortical latency',
+    channel_category: 'auditory_comprehension',
+    human_metric_value: 30,
+    human_metric_unit: 'ms',
+    human_ci_or_range_low: 15,
+    human_ci_or_range_high: 50,
+    ai_comparator_model_id: null,
+    ai_metric_value: null,
+    ai_metric_unit: null,
+    silicon_to_human_ratio: null,
+    evidence_tier: 'E4_EMPIRICAL_FORENSIC',
+    population_or_phenomenon_notes:
+      'Central auditory pathways compute interaural time and level differences (ITD/ILD) from bilateral cochlear spikes to construct spatial source coordinates within ~15-50 ms (mid 30 ms; Grothe et al. 2010; dual-stream dorsal spatial/motor interface reviewed in Hickok & Poeppel 2007).',
+    counter_evidence_and_limits:
+      'Subcortical ITD sensitivity reaches sub-millisecond phase precision inside the brainstem, yet full reverberant acoustic scene segregation and conscious source-localization responses require slower cortical integration (>100-250 ms) and degrade under competing talkers and pinna-cue occlusion (Grothe et al. 2010).',
+    source_id: 'src-p801-grothe-2010',
+    independent_source_id: 'src-p801-hickok-poeppel-2007'
+  },
+  {
+    obs_id: 'bw-w1-sub-hippocampal-spatial-ms',
+    subsystem_id: 'sub-hippocampal-spatial-map',
+    task_or_channel_name: 'Hippocampal-entorhinal spatial and episodic context retrieval onset',
+    channel_category: 'conscious_throughput',
+    human_metric_value: 150,
+    human_metric_unit: 'ms',
+    human_ci_or_range_low: 80,
+    human_ci_or_range_high: 250,
+    ai_comparator_model_id: null,
+    ai_metric_value: null,
+    ai_metric_unit: null,
+    silicon_to_human_ratio: null,
+    evidence_tier: 'E4_EMPIRICAL_FORENSIC',
+    population_or_phenomenon_notes:
+      'Entorhinal grid cells and hippocampal place networks provide metric path-integration coordinates supporting spatial navigation and episodic recall on theta-cycle timescales (~80-250 ms, mid 150 ms; Moser et al. 2008; human grid-like fMRI representation demonstrated in Doeller et al. 2010).',
+    counter_evidence_and_limits:
+      'Human evidence relies primarily on macroscopic fMRI hexagonal directional modulation (Doeller et al. 2010) and intracranial epilepsy cohorts rather than dense population recordings in freely foraging adults; allocentric cognitive-map dynamics cannot be mapped directly onto stateless transformer KV-cache lookup.',
+    source_id: 'src-p801-moser-2008',
+    independent_source_id: 'src-p8w1-doeller-2010'
+  },
+  {
+    obs_id: 'bw-w1-sub-dorsal-visuomotor-ms',
+    subsystem_id: 'sub-vision-dorsal-intuitive-physics',
+    task_or_channel_name: 'Dorsal stream visuomotor action-correction and intuitive-physics onset',
+    channel_category: 'proprioceptive_motor_control',
+    human_metric_value: 100,
+    human_metric_unit: 'ms',
+    human_ci_or_range_low: 50,
+    human_ci_or_range_high: 150,
+    ai_comparator_model_id: null,
+    ai_metric_value: null,
+    ai_metric_unit: null,
+    silicon_to_human_ratio: null,
+    evidence_tier: 'E4_EMPIRICAL_FORENSIC',
+    population_or_phenomenon_notes:
+      'Dorsal occipitoparietal-premotor circuits update online reach trajectories and egocentric spatial affordances within ~50-150 ms (mid 100 ms; Goodale & Milner 1992), interfacing with frontoparietal intuitive-physics networks engaged during object collision and stability prediction (Fischer et al. 2016).',
+    counter_evidence_and_limits:
+      'Fast ~100 ms online trajectory correction reflects automatic dorsal visual-to-motor updating, whereas deliberate multi-object intuitive-physics prediction engages slower recurrent frontoparietal activity (~150-250+ ms) and strongly interacts with ventral semantic identity cues (Fischer et al. 2016).',
+    source_id: 'src-p801-goodale-milner-1992',
+    independent_source_id: 'src-p801-fischer-2016'
+  },
+  {
+    obs_id: 'bw-w1-bci-willett-2021-handwriting-wpm',
+    subsystem_id: 'sub-somatosensory-proprioception-hand',
+    task_or_channel_name: 'Intracortical handwriting BCI typing rate (Willett et al. 2021, BrainGate)',
+    channel_category: 'proprioceptive_motor_control',
+    human_metric_value: 18,
+    human_metric_unit: 'wpm',
+    human_ci_or_range_low: 15,
+    human_ci_or_range_high: 20,
+    ai_comparator_model_id: null,
+    ai_metric_value: null,
+    ai_metric_unit: null,
+    silicon_to_human_ratio: null,
+    evidence_tier: 'E1_DISCLOSED_EXACT',
+    population_or_phenomenon_notes:
+      'Single participant (T5, spinal cord injury) with two 96-channel intracortical microelectrode arrays in hand-knob motor cortex achieved 90 characters/min (~18 wpm; 94.1% raw accuracy, >99% with autocorrect; Willett et al. 2021), more than doubling prior point-and-click BCI benchmarks (Pandarinath et al. 2017).',
+    counter_evidence_and_limits:
+      'Single-participant n=1 feasibility demonstration requiring invasive craniotomy, daily/periodic RNN decoder calibration, and external language-model autocorrect; CI reflects approximate character-to-word rate variance (~15-20 wpm) and excludes long-term electrode signal drift or non-paralysis generalization.',
+    source_id: 'src-p806-willett-2021-handwriting',
+    independent_source_id: 'src-p806-pandarinath-2017'
+  },
+  {
+    obs_id: 'bw-w1-bci-willett-2023-speech-wpm',
+    subsystem_id: 'sub-spoken-language-perisylvian',
+    task_or_channel_name: 'Intracortical speech-to-text BCI decoding rate (Willett et al. 2023, Nature)',
+    channel_category: 'speech_production',
+    human_metric_value: 62,
+    human_metric_unit: 'wpm',
+    human_ci_or_range_low: 50,
+    human_ci_or_range_high: 75,
+    ai_comparator_model_id: null,
+    ai_metric_value: null,
+    ai_metric_unit: null,
+    silicon_to_human_ratio: null,
+    evidence_tier: 'E1_DISCLOSED_EXACT',
+    population_or_phenomenon_notes:
+      'Attempted-speech decoding from intracortical microelectrode arrays in a participant with ALS reached 62 wpm (9.1% WER on 50-word vocabulary; 23.8% WER on 125,000-word vocabulary; Willett et al. 2023), 3.4x faster than earlier subdural ECoG speech decoding (Moses et al. 2021, NEJM).',
+    counter_evidence_and_limits:
+      'Single-participant ALS case study with high large-vocabulary word error rate (23.8% WER on 125k words), ~2.6x slower than ~160 wpm natural conversation, and reliant on an external language model prior plus invasive Utah-array implantation; range reflects session-level speed fluctuation rather than multi-site RCT bounds.',
+    source_id: 'src-p806-willett-2023-speech',
+    independent_source_id: 'src-p806-moses-2021-nejm'
+  },
+  {
+    obs_id: 'bw-w1-bci-metzger-2023-ecog-speech-wpm',
+    subsystem_id: 'sub-spoken-language-perisylvian',
+    task_or_channel_name: 'High-density subdural ECoG speech & avatar BCI rate (Metzger et al. 2023)',
+    channel_category: 'speech_production',
+    human_metric_value: 78,
+    human_metric_unit: 'wpm',
+    human_ci_or_range_low: 60,
+    human_ci_or_range_high: 90,
+    ai_comparator_model_id: null,
+    ai_metric_value: null,
+    ai_metric_unit: null,
+    silicon_to_human_ratio: null,
+    evidence_tier: 'E1_DISCLOSED_EXACT',
+    population_or_phenomenon_notes:
+      'Subdural high-density ECoG electrode grid over speech sensorimotor cortex in a brainstem-stroke survivor achieved median 78 wpm large-vocabulary text decoding (median 25% WER) alongside personalized voice synthesis and facial-avatar animation (Metzger et al. 2023; paired benchmark Willett et al. 2023).',
+    counter_evidence_and_limits:
+      'Single-participant n=1 clinical feasibility study requiring open neurosurgery for subdural ECoG grid placement, carrying a 25% median word error rate and heavy neural-decoder training overhead; headline WPM measures gross decoded words rather than error-corrected Shannon information transfer rate (ITR).',
+    source_id: 'src-p806-metzger-2023-avatar',
+    independent_source_id: 'src-p806-willett-2023-speech'
+  },
+  {
+    obs_id: 'bw-w1-bci-card-2024-nejm-speech-wpm',
+    subsystem_id: 'sub-spoken-language-perisylvian',
+    task_or_channel_name: 'BrainGate2 self-paced conversational speech BCI rate (Card et al. 2024, NEJM)',
+    channel_category: 'speech_production',
+    human_metric_value: 32,
+    human_metric_unit: 'wpm',
+    human_ci_or_range_low: 25,
+    human_ci_or_range_high: 40,
+    ai_comparator_model_id: null,
+    ai_metric_value: null,
+    ai_metric_unit: null,
+    silicon_to_human_ratio: null,
+    evidence_tier: 'E1_DISCLOSED_EXACT',
+    population_or_phenomenon_notes:
+      'Four microelectrode arrays (256 intracortical electrodes) in left ventral precentral gyrus of a 45-year-old man with ALS delivered rapid 30-min day-one calibration (99.6% 50-word accuracy; 90.2% 125k-word day-two accuracy) and ~32 wpm sustained self-paced conversational use at 97.5% accuracy over 248+ cumulative hours (Card et al. 2024).',
+    counter_evidence_and_limits:
+      'Self-paced naturalistic speech trades raw burst speed (~32 wpm vs. 62-78 wpm prompted decoding) for high accuracy (97.5%) and user control; remains an n=1 invasive BrainGate2 feasibility case (NCT06094205) still ~5x below natural 160 wpm conversation and unapproved for commercial deployment.',
+    source_id: 'src-p806-card-2024-nejm',
+    independent_source_id: 'src-p806-willett-2023-speech'
+  },
+  {
+    obs_id: 'bw-w1-bci-chen-2015-noninvasive-ssvep-bits',
+    subsystem_id: 'sub-vision-ventral-object-face',
+    task_or_channel_name: 'Non-invasive EEG SSVEP evoked-potential speller average ITR (Chen et al. 2015)',
+    channel_category: 'visual_classification',
+    human_metric_value: 4.45,
+    human_metric_unit: 'bits_per_sec',
+    human_ci_or_range_low: 3.5,
+    human_ci_or_range_high: 5.32,
+    ai_comparator_model_id: null,
+    ai_metric_value: null,
+    ai_metric_unit: null,
+    silicon_to_human_ratio: null,
+    evidence_tier: 'E1_DISCLOSED_EXACT',
+    population_or_phenomenon_notes:
+      'Joint frequency-phase modulation (JFPM) 40-target EEG SSVEP speller achieved ~267 bits/min average peak ITR (4.45 bits/s; single-subject max 5.32 bits/s) across 12 healthy subjects using 0.5-s visual flicker stimulation (Chen et al. 2015; critically contextualized in Edelman et al. 2024 review).',
+    counter_evidence_and_limits:
+      'SSVEP measures gaze-locked evoked steady-state visual responses to external flickering screens rather than endogenous free-form thought decoding, causes visual fatigue under prolonged use, requires healthy oculomotor gaze control, and excludes skull/CSF-limited spontaneous cortical decoding (Edelman et al. 2024).',
+    source_id: 'src-p806-chen-2015-ssvep',
+    independent_source_id: 'src-p806-edelman-2024-review'
+  },
+  {
+    obs_id: 'bw-w1-bci-kaifosh-2025-semg-handwriting-wpm',
+    subsystem_id: 'sub-somatosensory-proprioception-hand',
+    task_or_channel_name: 'Generic non-invasive wrist sEMG handwriting rate (Kaifosh et al. 2025, Nature)',
+    channel_category: 'proprioceptive_motor_control',
+    human_metric_value: 20.9,
+    human_metric_unit: 'wpm',
+    human_ci_or_range_low: 17,
+    human_ci_or_range_high: 25,
+    ai_comparator_model_id: null,
+    ai_metric_value: null,
+    ai_metric_unit: null,
+    silicon_to_human_ratio: null,
+    evidence_tier: 'E1_DISCLOSED_EXACT',
+    population_or_phenomenon_notes:
+      'Calibration-free surface electromyography (sEMG) wristband trained across thousands of consenting participants achieved median 20.9 wpm handwriting decoding out-of-the-box (+16% with individual personalization; Kaifosh et al. 2025, CTRL-labs/Meta), eliminating surgical risk for general HCI (Edelman et al. 2024).',
+    counter_evidence_and_limits:
+      'Surface EMG captures peripheral neuromuscular forearm/wrist motor-unit potentials rather than direct central cortical signals; it cannot restore communication for completely locked-in patients lacking intact peripheral nerve/muscle pathways and trails skilled keyboard typing (~60 wpm) by nearly 3x.',
+    source_id: 'src-p806-kaifosh-2025-semg',
+    independent_source_id: 'src-p806-edelman-2024-review'
+  }
+]
+
+/**
+ * Builds the 41 canonical Ring 3C P8.02 + Convergence Wave 1 Human-vs.-Silicon bandwidth benchmarks
+ * spanning 10/11 categories (cognitive_prosthetic_rct reserved for P8.04), 5/6 units (effect_pct reserved for P8.04),
+ * 16 silicon-paired rows across 6 canonical live-priced models, and 25 honest human-only null rows
+ * (13 P8.02 + 6 unlinked subsystem baselines + 6 clinical/non-invasive BCI channel baselines).
+ * Covers 32/32 adapter specs (30 src-p802-* + 2 src-p8w1-*) with zero unreferenced records.
  */
 export const buildHumanAiBandwidthRows = (metrics: ParsedSiliconBandwidthMetrics): HumanAiBandwidthBenchmark[] => {
   const { mlperf, loadgen, deepseek } = metrics
@@ -1345,20 +1625,21 @@ export const buildHumanAiBandwidthRows = (metrics: ParsedSiliconBandwidthMetrics
         'Headline prefill throughput counts repeated system prompts, chat histories, and multi-turn document prefixes read from SSD cache rather than fresh attentional processing — inflating raw token-ingestion ratios by 2.29x over uncached compute prefill. Purified to bits_per_sec so pct_accuracy remains strictly retrieval accuracy.',
       source_id: 'src-p802-deepseek-open-infra-2025',
       independent_source_id: 'src-p802-zheng-sglang-2024'
-    }
+    },
+    ...WAVE1_SUBSYSTEM_AND_BCI_BANDWIDTH_ROWS
   ]
 }
 
 /**
- * Builds the zero-auth Ring 3C P8.02 adapter fetching 27 OpenAlex CC0 works (1951-2025)
+ * Builds the zero-auth Ring 3C P8.02 + Convergence Wave 1 adapter fetching 29 OpenAlex CC0 works (1951-2025)
  * + 3 raw GitHub permissive primary artifacts (MLPerf v6.0, mlperf.conf, DeepSeek Day 6),
- * emitting 30 non-colliding metadata_only sources and 29 human-vs.-silicon bandwidth rows.
+ * emitting 32 non-colliding metadata_only sources and 41 human-vs.-silicon bandwidth rows.
  */
 export const buildCognitionBandwidthAdapter = (): SyncAdapter => ({
   id: 'cognition-bandwidth',
   providerId: COGNITION_BANDWIDTH_PROVIDER_ID,
   description:
-    'P8.02 Human biological I/O vs. frontier AI symbolic bandwidth benchmarks (27 OpenAlex CC0 + 3 GitHub MLPerf/DeepSeek artifacts = 30 sources + 29 human_ai_bandwidth rows across 10/11 categories, 5/6 units)',
+    'P8.02 + Wave 1 Human biological I/O, BCI channels & frontier AI symbolic bandwidth benchmarks (29 OpenAlex CC0 + 3 GitHub MLPerf/DeepSeek artifacts = 32 sources + 41 human_ai_bandwidth rows across 10/11 categories, 5/6 units)',
   ring: '3C',
   paperId: 'paper_8',
   requiredEnvVars: [],
@@ -1400,7 +1681,7 @@ export const buildCognitionBandwidthAdapter = (): SyncAdapter => ({
         human_ai_bandwidth: bandwidthRows
       },
       databasesQueried: ['openalex', 'mlcommons-github', 'deepseek-open-infra'],
-      searchQueryExact: `cognition-bandwidth: ${COGNITION_BANDWIDTH_OPENALEX_SPECS.length} OpenAlex CC0 metadata_only works (1951-2025) + ${COGNITION_BANDWIDTH_GITHUB_SPECS.length} permissive GitHub MLPerf/DeepSeek artifacts + ${bandwidthRows.length} human_ai_bandwidth rows (Ring 3C P8.02)`
+      searchQueryExact: `cognition-bandwidth: ${COGNITION_BANDWIDTH_OPENALEX_SPECS.length} OpenAlex CC0 metadata_only works (1951-2025) + ${COGNITION_BANDWIDTH_GITHUB_SPECS.length} permissive GitHub MLPerf/DeepSeek artifacts + ${bandwidthRows.length} human_ai_bandwidth rows (Ring 3C P8.02 + Wave 1)`
     }
   }
 })
