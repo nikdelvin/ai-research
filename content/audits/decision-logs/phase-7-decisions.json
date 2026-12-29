@@ -1,0 +1,125 @@
+[
+  {
+    "step_id": "P7.01",
+    "phase": 7,
+    "recorded_at": "2026-12-29",
+    "question_id": "P7.01-Q1",
+    "topic": "Additive fiscal-headroom and provenance fields on SovereignMacroFiscalSchema (59-table manifest lock)",
+    "question": "How should P7.01 extend SovereignMacroFiscalSchema to capture multi-source provenance, gross-vs.-net interest separation, Blanchard r - g terms, and explicit crisis-series coverage while keeping DATASET_MANIFEST.length === 59 locked?",
+    "options": [
+      "(Recommended) Keep DATASET_MANIFEST.length === 59 and all 9 existing SovereignMacroFiscalSchema fields intact. Extend SovereignMacroFiscalSchema additively with nullable/defaulted fields: primary_balance_pct_gdp, signed net_interest_pct_gdp, real_gdp_growth_pct, observation_kind ('historical_actual' | 'preliminary_or_weo_estimate'), gdp_ppp_basis ('maddison_2011_int_usd'), debt_source_tag ('jst_r6' | 'imf_fpp' | 'imf_gdd' | 'imf_weo_oct2026'), interest_basis ('gross_interest_paid_fpp'), real_rate_basis ('imf_fpp_rltir' | 'jst_fisher_ltrate_cpi' | 'fred_oecd_10y_weo_cpi_fisher'), crisis_series_covered, and secondary_source_ids FK array to sources.",
+      "Keep SovereignMacroFiscalSchema frozen at 9 fields, forcing net interest into nonnegative gross interest_payments_pct_gdp, omitting primary balance and real GDP growth, and leaving CN/KR/IN financial_crisis_flag=false indistinguishable from JST-verified non-crisis years.",
+      "Add a 60th manifest table exclusively for post-2020 IMF WEO/FM fiscal balances, breaking the locked 59-table manifest contract."
+    ],
+    "recommended_option": "(Recommended) Keep DATASET_MANIFEST.length === 59 and all 9 existing SovereignMacroFiscalSchema fields intact. Extend SovereignMacroFiscalSchema additively with nullable/defaulted fields: primary_balance_pct_gdp, signed net_interest_pct_gdp, real_gdp_growth_pct, observation_kind ('historical_actual' | 'preliminary_or_weo_estimate'), gdp_ppp_basis ('maddison_2011_int_usd'), debt_source_tag ('jst_r6' | 'imf_fpp' | 'imf_gdd' | 'imf_weo_oct2026'), interest_basis ('gross_interest_paid_fpp'), real_rate_basis ('imf_fpp_rltir' | 'jst_fisher_ltrate_cpi' | 'fred_oecd_10y_weo_cpi_fisher'), crisis_series_covered, and secondary_source_ids FK array to sources.",
+    "chosen_option": "(Recommended) Keep DATASET_MANIFEST.length === 59 and all 9 existing SovereignMacroFiscalSchema fields intact. Extend SovereignMacroFiscalSchema additively with nullable/defaulted fields: primary_balance_pct_gdp, signed net_interest_pct_gdp, real_gdp_growth_pct, observation_kind ('historical_actual' | 'preliminary_or_weo_estimate'), gdp_ppp_basis ('maddison_2011_int_usd'), debt_source_tag ('jst_r6' | 'imf_fpp' | 'imf_gdd' | 'imf_weo_oct2026'), interest_basis ('gross_interest_paid_fpp'), real_rate_basis ('imf_fpp_rltir' | 'jst_fisher_ltrate_cpi' | 'fred_oecd_10y_weo_cpi_fisher'), crisis_series_covered, and secondary_source_ids FK array to sources.",
+    "rationale": "Additive defaulted fields preserve compatibility with SPEC.md and the locked 59-table manifest while eliminating four structural measurement flaws caught during live probing: gross-vs.-net interest conflation (CAN 3.53% gross vs. 0.01% net in 2024; NOR net -4.94%), missing r - g and primary-balance terms, ambiguous financial_crisis_flag=false outside JST coverage, and unlinked multi-source provenance.",
+    "reversibility": "moderate",
+    "affected_files": [
+      "packages/schema/src/history.ts",
+      "packages/schema/src/manifest.ts",
+      "packages/schema/test/schema.test.ts"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P7.01",
+    "phase": 7,
+    "recorded_at": "2026-12-29",
+    "question_id": "P7.01-Q2",
+    "topic": "21-economy country spine and live-verified 5-stream zero-auth Adapter #52 (jst-maddison-imf.ts)",
+    "question": "How should Adapter #52 ingest and harmonize JST R6, Maddison 2023, IMF DataMapper, and FRED across major economies and 1870-2026 without auth, fragile HTML scraping, or duplicating existing sources?",
+    "options": [
+      "(Recommended) Build zero-auth Adapter #52 (packages/pipeline/src/adapters/jst-maddison-imf.ts, id: 'jst-maddison-imf', providerId: 'jst-macrohistory', ring: '3', paperId: 'paper_4') caching raw HTTP 200 artifacts under .cache/raw/jst-maddison-imf/<YYYY-MM-DD>/ across 21 major economies (18 JST + CN, KR, IN) over 1870-2026 (strictly year <= 2026; deterministic record_id 'sov-<iso2>-<year>') from 5 live-verified streams: JST R6 XLSX, Maddison 2023 XLSX via Dataverse, IMF FPP (Dec 2025), IMF GDD/WEO/FM DataMapper APIs, and FRED 10Y sovereign yields (CN 2025-2026 real_long_rate_pct honest null because IRLTLT01CNM156N is HTTP 404).",
+      "Ingest only the 18 JST countries through 2020 plus Maddison 2023, omitting China, South Korea, India, and the 2021-2026 rate-reset window needed to contrast 1999 vs. 2026+ fiscal headroom.",
+      "Query all 226 IMF countries into sovereign-macro.jsonl, inflating the table to ~30,000+ sparse rows without JST/Maddison historical depth or FRED 10Y sovereign yields."
+    ],
+    "recommended_option": "(Recommended) Build zero-auth Adapter #52 (packages/pipeline/src/adapters/jst-maddison-imf.ts, id: 'jst-maddison-imf', providerId: 'jst-macrohistory', ring: '3', paperId: 'paper_4') caching raw HTTP 200 artifacts under .cache/raw/jst-maddison-imf/<YYYY-MM-DD>/ across 21 major economies (18 JST + CN, KR, IN) over 1870-2026 (strictly year <= 2026; deterministic record_id 'sov-<iso2>-<year>') from 5 live-verified streams: JST R6 XLSX, Maddison 2023 XLSX via Dataverse, IMF FPP (Dec 2025), IMF GDD/WEO/FM DataMapper APIs, and FRED 10Y sovereign yields (CN 2025-2026 real_long_rate_pct honest null because IRLTLT01CNM156N is HTTP 404).",
+    "chosen_option": "(Recommended) Build zero-auth Adapter #52 (packages/pipeline/src/adapters/jst-maddison-imf.ts, id: 'jst-maddison-imf', providerId: 'jst-macrohistory', ring: '3', paperId: 'paper_4') caching raw HTTP 200 artifacts under .cache/raw/jst-maddison-imf/<YYYY-MM-DD>/ across 21 major economies (18 JST + CN, KR, IN) over 1870-2026 (strictly year <= 2026; deterministic record_id 'sov-<iso2>-<year>') from 5 live-verified streams: JST R6 XLSX, Maddison 2023 XLSX via Dataverse, IMF FPP (Dec 2025), IMF GDD/WEO/FM DataMapper APIs, and FRED 10Y sovereign yields (CN 2025-2026 real_long_rate_pct honest null because IRLTLT01CNM156N is HTTP 404).",
+    "rationale": "All 5 upstream streams returned HTTP 200 without authentication on 2026-12-29 and parse cleanly via pure-TS parseXlsxWorkbook and native fetch. Adding CN, KR, and IN covers every major AI/semiconductor/macro power while keeping row volume dense (~3,100-3,250 rows) and 0-diff replayable offline.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/pipeline/src/adapters/jst-maddison-imf.ts",
+      "packages/pipeline/src/index.ts",
+      "packages/pipeline/src/rate-limiter.ts",
+      "packages/pipeline/test/jst-maddison-imf.test.ts",
+      "data/registries/providers.yaml"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P7.01",
+    "phase": 7,
+    "recorded_at": "2026-12-29",
+    "question_id": "P7.01-Q3",
+    "topic": "Strict zero-splice basis segregation (PPP base year, gross vs. net interest, WEO revisions, crisis coverage)",
+    "question": "How should P7.01 combine Maddison 2023, JST R6, IMF FPP/GDD/WEO/FM, and FRED 10Y yields without creating artificial structural breaks?",
+    "options": [
+      "(Recommended) Enforce zero-splice basis isolation mechanically: gdp_per_capita_ppp strictly Maddison 2023 constant 2011 Int-$ PPP (1870-2022, null in 2023-2026); interest_payments_pct_gdp strictly gross FPP ie (<= 2024, null in 2025-2026) while FM net interest (GGXONLB - GGXCNL, 1990-2026) lives in signed net_interest_pct_gdp; explicit debt_source_tag precedence (1870-2020: JST R6 -> FPP -> GDD; 2021-2024: FPP -> GDD -> WEO; 2025-2026: WEO preliminary_or_weo_estimate); real_rate_basis precedence (1870-2024: FPP rltir -> JST Fisher; 2025-2026: FRED 10Y + WEO PCPIPCH Fisher, CN null); and crisis_series_covered true strictly on 18 JST economies 1870-2020.",
+      "Splice IMF WEO current-dollar PPPPC into gdp_per_capita_ppp for 2023-2026 and IMF FM net interest (clamped at 0) into interest_payments_pct_gdp for 2025-2026 so zero cells are null.",
+      "Use IMF WEO GGXWDG_NGDP back to 1980 instead of JST R6 and FPP, discarding JST 1870-1979 continuity."
+    ],
+    "recommended_option": "(Recommended) Enforce zero-splice basis isolation mechanically: gdp_per_capita_ppp strictly Maddison 2023 constant 2011 Int-$ PPP (1870-2022, null in 2023-2026); interest_payments_pct_gdp strictly gross FPP ie (<= 2024, null in 2025-2026) while FM net interest (GGXONLB - GGXCNL, 1990-2026) lives in signed net_interest_pct_gdp; explicit debt_source_tag precedence (1870-2020: JST R6 -> FPP -> GDD; 2021-2024: FPP -> GDD -> WEO; 2025-2026: WEO preliminary_or_weo_estimate); real_rate_basis precedence (1870-2024: FPP rltir -> JST Fisher; 2025-2026: FRED 10Y + WEO PCPIPCH Fisher, CN null); and crisis_series_covered true strictly on 18 JST economies 1870-2020.",
+    "chosen_option": "(Recommended) Enforce zero-splice basis isolation mechanically: gdp_per_capita_ppp strictly Maddison 2023 constant 2011 Int-$ PPP (1870-2022, null in 2023-2026); interest_payments_pct_gdp strictly gross FPP ie (<= 2024, null in 2025-2026) while FM net interest (GGXONLB - GGXCNL, 1990-2026) lives in signed net_interest_pct_gdp; explicit debt_source_tag precedence (1870-2020: JST R6 -> FPP -> GDD; 2021-2024: FPP -> GDD -> WEO; 2025-2026: WEO preliminary_or_weo_estimate); real_rate_basis precedence (1870-2024: FPP rltir -> JST Fisher; 2025-2026: FRED 10Y + WEO PCPIPCH Fisher, CN null); and crisis_series_covered true strictly on 18 JST economies 1870-2020.",
+    "rationale": "Isolating constant-2011 PPP, gross vs. net interest, WEO revision tags (e.g., JP 2024 debt 236.7% FPP vs. 213.6% WEO Oct 2026), and JST crisis coverage prevents artificial 2022->2023 PPP jumps, 2024->2025 gross-to-net interest cliffs, and false crisis-absence inferences in P7.06 and P10.03.",
+    "reversibility": "moderate",
+    "affected_files": [
+      "packages/pipeline/src/adapters/jst-maddison-imf.ts",
+      "packages/cli/src/validator.ts",
+      "packages/cli/src/db-builder.ts",
+      "content/macro/sovereign-debt-fiscal-headroom-1870-2026.md"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P7.01",
+    "phase": 7,
+    "recorded_at": "2026-12-29",
+    "question_id": "P7.01-Q4",
+    "topic": "Phase 2-6 boundary isolation, src-p701-* provenance, dossier and Paper X Finding #83",
+    "question": "How should P7.01 introduce primary sources, author its empirical synthesis, and append Paper X Finding #83 without disturbing certified Phase 2-6 boundaries or slipping into one-sided sovereign-crisis alarmism?",
+    "options": [
+      "(Recommended) Emit 9 fresh non-colliding src-p701-* metadata_only PrimarySource rows with real SHA-256 hashes from .cache/raw/jst-maddison-imf/<YYYY-MM-DD>/ (dup_urls = 4 preserved exact; zero edits to Phase 3-6 tables/cards/inventories), append 1 PrismaScreeningLog (paper_id: 'paper_4', 141 -> 142), author SQLite-anchored dossier content/macro/sovereign-debt-fiscal-headroom-1870-2026.md with steelmanned counter-evidence (DE/KR/NO/DK/CH heterogeneity, JP >200% debt sustainability, 1999 higher real yields, post-WWII 1946-1973 deleveraging), and append Paper X Finding #83 (find-sovereign-fiscal-headroom-asymmetry-1999-vs-2026, E4_EMPIRICAL_FORENSIC, citing strictly src-p701-*).",
+      "Reuse existing src-fcst-imf-weo-oct-2026 and Phase 4 FRED source IDs in sovereign_macro and Finding #83, cross-coupling Phase 7 rows into Phase 4 source digests.",
+      "Skip writing a dossier and Paper X finding because P7.01 carries a [DATA] tag, deferring all 1999 vs. 2026 empirical synthesis to P7.06."
+    ],
+    "recommended_option": "(Recommended) Emit 9 fresh non-colliding src-p701-* metadata_only PrimarySource rows with real SHA-256 hashes from .cache/raw/jst-maddison-imf/<YYYY-MM-DD>/ (dup_urls = 4 preserved exact; zero edits to Phase 3-6 tables/cards/inventories), append 1 PrismaScreeningLog (paper_id: 'paper_4', 141 -> 142), author SQLite-anchored dossier content/macro/sovereign-debt-fiscal-headroom-1870-2026.md with steelmanned counter-evidence (DE/KR/NO/DK/CH heterogeneity, JP >200% debt sustainability, 1999 higher real yields, post-WWII 1946-1973 deleveraging), and append Paper X Finding #83 (find-sovereign-fiscal-headroom-asymmetry-1999-vs-2026, E4_EMPIRICAL_FORENSIC, citing strictly src-p701-*).",
+    "chosen_option": "(Recommended) Emit 9 fresh non-colliding src-p701-* metadata_only PrimarySource rows with real SHA-256 hashes from .cache/raw/jst-maddison-imf/<YYYY-MM-DD>/ (dup_urls = 4 preserved exact; zero edits to Phase 3-6 tables/cards/inventories), append 1 PrismaScreeningLog (paper_id: 'paper_4', 141 -> 142), author SQLite-anchored dossier content/macro/sovereign-debt-fiscal-headroom-1870-2026.md with steelmanned counter-evidence (DE/KR/NO/DK/CH heterogeneity, JP >200% debt sustainability, 1999 higher real yields, post-WWII 1946-1973 deleveraging), and append Paper X Finding #83 (find-sovereign-fiscal-headroom-asymmetry-1999-vs-2026, E4_EMPIRICAL_FORENSIC, citing strictly src-p701-*).",
+    "rationale": "Dedicated src-p701-* provenance isolates Phase 7 from certified Phases 2-6 (preserving dup_urls = 4 and 0-diff replays across all 51 existing adapters), while the balanced dossier and Finding #83 establish the empirical baseline and counter-evidence bounds needed by P7.02-P7.06 and P10.03.",
+    "reversibility": "easy",
+    "affected_files": [
+      "data/observations/sources.jsonl",
+      "data/audits/prisma-logs.jsonl",
+      "data/synthesis/findings.jsonl",
+      "content/macro/sovereign-debt-fiscal-headroom-1870-2026.md",
+      "ATTRIBUTION.md",
+      "AGENTS.md",
+      "ROADMAP.md"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P7.01",
+    "phase": 7,
+    "recorded_at": "2026-12-29",
+    "question_id": "P7.01-Q5",
+    "topic": "Mechanical Validator Pass 4ax, SQLite View #61 (v_sovereign_macro_headroom) and 0-diff offline-replay gate",
+    "question": "Which mechanical invariants and SQL views should P7.01 lock into CI to prevent JST 100x decimal-ratio errors, gross/net interest conflation, post-2026 forecast leakage, and crisis-coverage misrepresentation?",
+    "options": [
+      "(Recommended) Add Validator Pass 4ax (+ negative tests in packages/cli/test/pipeline.test.ts): unique (country_iso2, year), 1870 <= year <= 2026, 21 economies, >= 2,900 rows, JST 100x guard (debt <= 350 and per-country max >= 15), zero-splice basis & crisis-coverage invariants, src-p701-* provenance hygiene, and dossier/Finding #83 locks. Append SQLite View #61 v_sovereign_macro_headroom (60 -> 61 SQL views / 61 -> 62 JSON exports, updating pipeline.test.ts:142) with Blanchard r - g, gross-vs.-net gap, debt-stabilizing primary balance, fiscal headroom gap, era tags, and zero pooled mean row. Add 0-diff offline-replay tests in packages/pipeline/test/jst-maddison-imf.test.ts.",
+      "Rely solely on Zod SovereignMacroFiscalSchema validation without adding Pass 4ax or a dedicated SQLite view.",
+      "Add a pooled 21-country unweighted average row directly into v_sovereign_macro_headroom."
+    ],
+    "recommended_option": "(Recommended) Add Validator Pass 4ax (+ negative tests in packages/cli/test/pipeline.test.ts): unique (country_iso2, year), 1870 <= year <= 2026, 21 economies, >= 2,900 rows, JST 100x guard (debt <= 350 and per-country max >= 15), zero-splice basis & crisis-coverage invariants, src-p701-* provenance hygiene, and dossier/Finding #83 locks. Append SQLite View #61 v_sovereign_macro_headroom (60 -> 61 SQL views / 61 -> 62 JSON exports, updating pipeline.test.ts:142) with Blanchard r - g, gross-vs.-net gap, debt-stabilizing primary balance, fiscal headroom gap, era tags, and zero pooled mean row. Add 0-diff offline-replay tests in packages/pipeline/test/jst-maddison-imf.test.ts.",
+    "chosen_option": "(Recommended) Add Validator Pass 4ax (+ negative tests in packages/cli/test/pipeline.test.ts): unique (country_iso2, year), 1870 <= year <= 2026, 21 economies, >= 2,900 rows, JST 100x guard (debt <= 350 and per-country max >= 15), zero-splice basis & crisis-coverage invariants, src-p701-* provenance hygiene, and dossier/Finding #83 locks. Append SQLite View #61 v_sovereign_macro_headroom (60 -> 61 SQL views / 61 -> 62 JSON exports, updating pipeline.test.ts:142) with Blanchard r - g, gross-vs.-net gap, debt-stabilizing primary balance, fiscal headroom gap, era tags, and zero pooled mean row. Add 0-diff offline-replay tests in packages/pipeline/test/jst-maddison-imf.test.ts.",
+    "rationale": "Pass 4ax mechanically blocks every upstream quirk and splicing trap caught in live probing, while View #61 v_sovereign_macro_headroom exposes reproducible Blanchard r - g and fiscal-headroom metrics to P7.06 and P10.03 without pooling heterogeneous sovereigns.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/cli/src/validator.ts",
+      "packages/cli/src/db-builder.ts",
+      "packages/cli/test/pipeline.test.ts",
+      "packages/pipeline/test/jst-maddison-imf.test.ts"
+    ],
+    "user_override_applied": false
+  }
+]
