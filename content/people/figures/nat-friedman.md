@@ -19,8 +19,8 @@
 | **Affiliated Organizations** | `github`, `microsoft` (CIK `0000789019`), `mit` |
 | **Canonical Dossier Path** | `content/people/figures/nat-friedman.md` |
 | **Network Component (`P6.04`)** | Western Giant Component (`55/57` connected, `93.2%` of all `59`) |
-| **Degree (In / Out / Total)** | `2` / `0` / **`2`** *(unique neighbors: `0`, cohorts touched: `0`)* |
-| **Brandes Betweenness Rank / Raw / Norm** | `0.00` *(isolated — no edges in 59-node graph)* |
+| **Degree (In / Out / Total)** | `2` / `0` / **`2`** *(unique neighbors: `2`, cohorts touched: `3`)* |
+| **Brandes Betweenness Rank / Raw / Norm** | Rank **`#45`** / `59` · raw **`0.00`** · norm `0.0000` |
 | **Schism/Lit. & Capital/SPOF Edges** | `0` schism/litigation · `1` capital/SPOF |
 | **Stance Shifts (`P6.05`: Total = C / E / R)** | **`1`** = `0` `consistent` / `1` `evolved_openly` / `0` `reversed_or_diverged` |
 | **Org Models / Open-Weight (`Ring 1A`)** | `95` total (`71` open-weight) |
@@ -31,14 +31,14 @@
 
 ## 2. Formative Background & Education / Mentors
 
-
+Born August 6, 1977, Friedman co-founded Ximian and Xamarin (acquired by Microsoft in 2016), served as Chairman of the GNOME Foundation, and led GitHub as CEO (2018-2021) overseeing early GitHub Copilot commercialization before exiting to invest independently.
 
 - MIT (BS Computer Science & Mathematics)
 - Miguel de Icaza (Ximian/Xamarin co-founder)
 
 ## 3. Observed Trajectory & Stated Worldview Tags
 
-
+Co-founded the NFDG investment partnership with Daniel Gross (backing early AI startups including SSI and Perplexity), funded open-science grants (Vesuvius Challenge), and joined Meta Superintelligence Labs as Head of Product in mid-2025 following Meta partial NFDG buyout.
 
 - **Stated Worldview Tags**: `open-source-developer-craft` · `rapid-ai-productization` · `scientific-prize-funding` · `applied-agent-tooling`
 

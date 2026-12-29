@@ -19,8 +19,8 @@
 | **Affiliated Organizations** | `boston-dynamics`, `hyundai-motor-group`, `mit`, `cmu`, `northeastern-university`, `alphabet` (CIK `0001652044`), `softbank` |
 | **Canonical Dossier Path** | `content/people/figures/marc-raibert.md` |
 | **Network Component (`P6.04`)** | Western Giant Component (`55/57` connected, `93.2%` of all `59`) |
-| **Degree (In / Out / Total)** | `1` / `0` / **`1`** *(unique neighbors: `0`, cohorts touched: `0`)* |
-| **Brandes Betweenness Rank / Raw / Norm** | `0.00` *(isolated — no edges in 59-node graph)* |
+| **Degree (In / Out / Total)** | `1` / `0` / **`1`** *(unique neighbors: `1`, cohorts touched: `2`)* |
+| **Brandes Betweenness Rank / Raw / Norm** | Rank **`#52`** / `59` · raw **`0.00`** · norm `0.0000` |
 | **Schism/Lit. & Capital/SPOF Edges** | `0` schism/litigation · `1` capital/SPOF |
 | **Stance Shifts (`P6.05`: Total = C / E / R)** | **`1`** = `1` `consistent` / `0` `evolved_openly` / `0` `reversed_or_diverged` |
 | **Org Models / Open-Weight (`Ring 1A`)** | `0` total (`0` open-weight) |
@@ -31,7 +31,7 @@
 
 ## 2. Formative Background & Education / Mentors
 
-
+American roboticist who founded the Leg Laboratory at CMU (1980) and later moved it to MIT, establishing dynamic balance and self-balancing hopping locomotion before founding Boston Dynamics in 1992.
 
 - Northeastern University (BSEE)
 - MIT (PhD Brain & Cognitive Sciences; advisors Berthold K.P. Horn & Whitman Richards)
@@ -39,7 +39,7 @@
 
 ## 3. Observed Trajectory & Stated Worldview Tags
 
-
+Led Boston Dynamics through three parent transitions (Google X 2013–2017, SoftBank Group 2017–2020, Hyundai Motor Group 2020–present), building BigDog, Spot, Stretch, and Atlas; serves as Chairman of Boston Dynamics and Founder & Executive Director of the Robotics and AI Institute (RAI Institute, Hyundai Motor Group).
 
 - **Stated Worldview Tags**: `athletic-intelligence` · `control-theory-plus-ai` · `long-horizon-robotics-craft` · `dynamic-locomotion`
 

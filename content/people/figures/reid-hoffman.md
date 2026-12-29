@@ -19,8 +19,8 @@
 | **Affiliated Organizations** | `microsoft` (CIK `0000789019`), `linkedin`, `inflection-ai`, `manas-ai`, `openai`, `stanford-university`, `university-of-oxford`, `paypal` (CIK `0001633917`) |
 | **Canonical Dossier Path** | `content/people/figures/reid-hoffman.md` |
 | **Network Component (`P6.04`)** | Western Giant Component (`55/57` connected, `93.2%` of all `59`) |
-| **Degree (In / Out / Total)** | `1` / `1` / **`2`** *(unique neighbors: `0`, cohorts touched: `0`)* |
-| **Brandes Betweenness Rank / Raw / Norm** | `0.00` *(isolated — no edges in 59-node graph)* |
+| **Degree (In / Out / Total)** | `1` / `1` / **`2`** *(unique neighbors: `2`, cohorts touched: `3`)* |
+| **Brandes Betweenness Rank / Raw / Norm** | Rank **`#34`** / `59` · raw **`4.23`** · norm `0.0026` |
 | **Schism/Lit. & Capital/SPOF Edges** | `0` schism/litigation · `1` capital/SPOF |
 | **Stance Shifts (`P6.05`: Total = C / E / R)** | **`1`** = `0` `consistent` / `0` `evolved_openly` / `1` `reversed_or_diverged` |
 | **Org Models / Open-Weight (`Ring 1A`)** | `0` total (`0` open-weight) |
@@ -31,14 +31,14 @@
 
 ## 2. Formative Background & Education / Mentors
 
-
+Born August 5, 1967 in Palo Alto, Hoffman studied Symbolic Systems at Stanford and philosophy at Oxford before serving on PayPal founding executive team and co-founding LinkedIn (2002; sold to Microsoft for $26.2B in 2016).
 
 - Stanford University (BS Symbolic Systems)
 - University of Oxford Wolfson College (MSt Philosophy, Marshall Scholar)
 
 ## 3. Observed Trajectory & Stated Worldview Tags
 
-
+Joined Greylock Partners as a partner, served as an early OpenAI board member/donor and Microsoft board director, co-founded Inflection AI (2022, whose leadership exited to Microsoft in March 2024) and biotech startup Manas AI (2025), and joined the Arc Institute board.
 
 - **Stated Worldview Tags**: `superagency-optimism` · `blitzscaling-networks` · `ecosystem-interlocking-boards` · `democratic-ai-diffusion`
 

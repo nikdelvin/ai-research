@@ -31,13 +31,13 @@
 
 ## 2. Formative Background & Education / Mentors
 
-
+Quantitative finance engineer from Guangdong who co-founded High-Flyer Quant (2016), built large domestic GPU clusters before tightening US export controls, and founded DeepSeek in 2023.
 
 - Zhejiang University (BS & MS Electronic Information Engineering)
 
 ## 3. Observed Trajectory & Stated Worldview Tags
 
-
+Guided DeepSeek-V2 (MLA), V3, and R1 (GRPO) open-weight releases in 2024–2025, demonstrating sharp algorithmic training-efficiency gains that pressured global API pricing assumptions.
 
 - **Stated Worldview Tags**: `algorithmic-efficiency-first` · `open-weight-research` · `young-domestic-talent` · `original-architecture`
 

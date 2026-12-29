@@ -19,8 +19,8 @@
 | **Affiliated Organizations** | `sk-hynix`, `korea-university`, `university-of-chicago` |
 | **Canonical Dossier Path** | `content/people/figures/chey-tae-won.md` |
 | **Network Component (`P6.04`)** | Western Giant Component (`55/57` connected, `93.2%` of all `59`) |
-| **Degree (In / Out / Total)** | `0` / `2` / **`2`** *(unique neighbors: `0`, cohorts touched: `0`)* |
-| **Brandes Betweenness Rank / Raw / Norm** | `0.00` *(isolated — no edges in 59-node graph)* |
+| **Degree (In / Out / Total)** | `0` / `2` / **`2`** *(unique neighbors: `2`, cohorts touched: `2`)* |
+| **Brandes Betweenness Rank / Raw / Norm** | Rank **`#36`** / `59` · raw **`3.23`** · norm `0.0020` |
 | **Schism/Lit. & Capital/SPOF Edges** | `0` schism/litigation · `2` capital/SPOF |
 | **Stance Shifts (`P6.05`: Total = C / E / R)** | **`1`** = `1` `consistent` / `0` `evolved_openly` / `0` `reversed_or_diverged` |
 | **Org Models / Open-Weight (`Ring 1A`)** | `0` total (`0` open-weight) |
@@ -31,14 +31,14 @@
 
 ## 2. Formative Background & Education / Mentors
 
-
+Born December 3, 1960 in Suwon, South Korea, Chey studied physics at Korea University and economics at the University of Chicago before succeeding his father Chey Jong-hyun as Chairman of SK Group at age 38 (1998), later acquiring Hynix Semiconductor (now SK hynix) and also chairing the Korea Chamber of Commerce and Industry (KCCI, since March 2021).
 
 - Korea University (BS Physics)
 - University of Chicago (PhD Economics coursework, incomplete)
 
 ## 3. Observed Trajectory & Stated Worldview Tags
 
-
+Transformed SK hynix through counter-cyclical memory CapEx and early High Bandwidth Memory (HBM/HBM3E/HBM4) bets into the critical AI-memory bottleneck partner of both NVIDIA and TSMC (DAG node hbm-memory: 80% Korea/US concentration, 4-yr diversify lead time, 24-mo halt) while stewarding SK Group 186-subsidiary industrial portfolio.
 
 - **Stated Worldview Tags**: `counter-cyclical-memory-betting` · `hbm-packaging-alliance` · `chaebol-long-horizon-capex` · `double-bottom-line`
 

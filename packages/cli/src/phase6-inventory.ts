@@ -809,6 +809,13 @@ export const buildPhase6CoverageInventory = (
           }))
       : []
 
+    const figureById = new Map(figureRows.map((f) => [f.id, f]))
+    const connectedFigureIds = new Set<string>()
+    for (const r of relRows) {
+      if (hasText(r.source_figure_id)) connectedFigureIds.add(r.source_figure_id)
+      if (hasText(r.target_figure_id)) connectedFigureIds.add(r.target_figure_id)
+    }
+
     for (const item of [...topFiles, ...figureFiles]) {
       const byteSize = statSync(item.absPath).size
       const text = readFileSync(item.absPath, 'utf-8')
@@ -819,6 +826,40 @@ export const buildPhase6CoverageInventory = (
         hasDisallowedControlOrReplacementChar(text) ||
         text.includes('Paper VIII') ||
         SHELL_DOLLAR_CORRUPT_RE.test(text)
+      let hygieneError: string | null = portBad ? 'hygiene_violation' : null
+      if (hygieneError === null && item.isFigure) {
+        const figId = item.fileName.replace(/\.md$/, '')
+        const fig = figureById.get(figId)
+        if (/\n\n\n/.test(text)) {
+          hygieneError = 'blank_section_hole'
+        } else if (
+          fig &&
+          hasText(fig.formative_background_summary) &&
+          !text.includes(fig.formative_background_summary.trim())
+        ) {
+          hygieneError = 'missing_formative_prose'
+        } else if (
+          fig &&
+          hasText(fig.personal_growth_trajectory) &&
+          !text.includes(fig.personal_growth_trajectory.trim())
+        ) {
+          hygieneError = 'missing_trajectory_prose'
+        } else if (
+          connectedFigureIds.has(figId) &&
+          (text.includes('isolated — no edges') || text.includes('unique neighbors: `0`'))
+        ) {
+          hygieneError = 'false_isolate_dossier'
+        }
+      } else if (hygieneError === null && item.isReadme) {
+        const readmeLines = text.split('\n')
+        for (const fid of connectedFigureIds) {
+          const marker = `\`${fid}\``
+          if (readmeLines.some((line) => line.includes(marker) && line.includes('iso (`0.00`)'))) {
+            hygieneError = 'false_isolate_in_readme'
+            break
+          }
+        }
+      }
       const linkedOk = item.isReadme
         ? true
         : item.isFigure
@@ -839,7 +880,8 @@ export const buildPhase6CoverageInventory = (
             : cell('unfilled_gap', 'missing_goldwater_banner'),
           goldwater_pii_clean:
             gpHit === null ? cell('populated', 'clean') : cell('unfilled_gap', `violation:${gpHit.slice(0, 32)}`),
-          portability_and_hygiene: portBad ? cell('unfilled_gap', 'hygiene_violation') : cell('populated', 'clean'),
+          portability_and_hygiene:
+            hygieneError !== null ? cell('unfilled_gap', hygieneError) : cell('populated', 'clean'),
           index_linked: linkedOk
             ? cell('populated', item.isReadme ? 'self-index' : 'content/people/README.md')
             : cell('unfilled_gap', 'unlinked_in_people_readme')

@@ -7921,6 +7921,66 @@ export const validateDataset = (rootDir: string): ValidationReport => {
           })
         }
       }
+      const p4awReadmeLines = readmeText.split('\n')
+      for (const fid of p4awConnectedFigs) {
+        const marker = `\`${fid}\``
+        if (p4awReadmeLines.some((line) => line.includes(marker) && line.includes('iso (`0.00`)'))) {
+          errors.push({
+            pass: 'policy',
+            table: 'key_figures',
+            location: p4awReadmeRelPath,
+            message: `Pass 4aw master index Brandes mislabeling violation: connected figure "${fid}" is falsely labeled "iso (\`0.00\`)" in content/people/README.md`
+          })
+        }
+      }
+    }
+
+    // 1b. Individual figure dossier prose parity, blank-section & Brandes anti-mislabeling lock
+    for (const row of parsed.key_figures) {
+      const fid = typeof row.id === 'string' ? row.id : ''
+      if (!fid) continue
+      const figRelPath = `content/people/figures/${fid}.md`
+      const figAbsPath = join(rootDir, figRelPath)
+      if (!existsSync(figAbsPath)) continue
+      const figText = readFileSync(figAbsPath, 'utf-8')
+      const formative =
+        typeof row.formative_background_summary === 'string' ? row.formative_background_summary.trim() : ''
+      const trajectory = typeof row.personal_growth_trajectory === 'string' ? row.personal_growth_trajectory.trim() : ''
+      if (formative.length > 0 && !figText.includes(formative)) {
+        errors.push({
+          pass: 'policy',
+          table: 'key_figures',
+          location: figRelPath,
+          message: `Pass 4aw figure dossier prose parity violation: "${figRelPath}" is missing canonical formative_background_summary`
+        })
+      }
+      if (trajectory.length > 0 && !figText.includes(trajectory)) {
+        errors.push({
+          pass: 'policy',
+          table: 'key_figures',
+          location: figRelPath,
+          message: `Pass 4aw figure dossier prose parity violation: "${figRelPath}" is missing canonical personal_growth_trajectory`
+        })
+      }
+      if (/\n\n\n/.test(figText)) {
+        errors.push({
+          pass: 'policy',
+          table: 'key_figures',
+          location: figRelPath,
+          message: `Pass 4aw figure dossier formatting violation: "${figRelPath}" contains blank-section hole (3+ consecutive newlines)`
+        })
+      }
+      if (
+        p4awConnectedFigs.has(fid) &&
+        (figText.includes('isolated — no edges') || figText.includes('unique neighbors: `0`'))
+      ) {
+        errors.push({
+          pass: 'policy',
+          table: 'key_figures',
+          location: figRelPath,
+          message: `Pass 4aw figure dossier Brandes mislabeling violation: connected figure "${fid}" is falsely labeled isolated or zero-neighbor in "${figRelPath}"`
+        })
+      }
     }
 
     // 2. Ring 3B Milestones & Paper X P6.01-P6.06 Hygiene Lock

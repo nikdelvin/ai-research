@@ -19,8 +19,8 @@
 | **Affiliated Organizations** | `dtu`, `university-of-copenhagen`, `university-of-oxford` |
 | **Canonical Dossier Path** | `content/people/figures/margrethe-vestager.md` |
 | **Network Component (`P6.04`)** | Western Giant Component (`55/57` connected, `93.2%` of all `59`) |
-| **Degree (In / Out / Total)** | `1` / `1` / **`2`** *(unique neighbors: `0`, cohorts touched: `0`)* |
-| **Brandes Betweenness Rank / Raw / Norm** | `0.00` *(isolated — no edges in 59-node graph)* |
+| **Degree (In / Out / Total)** | `1` / `1` / **`2`** *(unique neighbors: `2`, cohorts touched: `2`)* |
+| **Brandes Betweenness Rank / Raw / Norm** | Rank **`#44`** / `59` · raw **`0.00`** · norm `0.0000` |
 | **Schism/Lit. & Capital/SPOF Edges** | `1` schism/litigation · `0` capital/SPOF |
 | **Stance Shifts (`P6.05`: Total = C / E / R)** | **`1`** = `1` `consistent` / `0` `evolved_openly` / `0` `reversed_or_diverged` |
 | **Org Models / Open-Weight (`Ring 1A`)** | `0` total (`0` open-weight) |
@@ -31,13 +31,13 @@
 
 ## 2. Formative Background & Education / Mentors
 
-
+Born April 13, 1968 in Glostrup, Denmark, Vestager served as Danish Minister of Education, Minister for Economic Affairs and the Interior, and Deputy Prime Minister before serving two terms as EU Commissioner for Competition (2014-2024) and Executive Vice-President for A Europe Fit for the Digital Age (2019-November 2024).
 
 - University of Copenhagen (MSc Economics, 1993)
 
 ## 3. Observed Trajectory & Stated Worldview Tags
 
-
+Oversaw landmark multi-billion-euro antitrust rulings against Google/Apple/Big Tech, the Digital Markets Act (DMA), Digital Services Act (DSA), and EU AI Act enactment; post-term assumed Chair of the Board of Governors of the Technical University of Denmark (DTU, January 2025) and Blavatnik World Leader Fellow at Oxford.
 
 - **Stated Worldview Tags**: `ex-ante-digital-markets` · `human-centric-ai-statutes` · `transatlantic-competition-enforcement` · `european-sovereign-standards`
 

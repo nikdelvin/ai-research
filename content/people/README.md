@@ -35,75 +35,75 @@
 
 | Figure | `id` | Birth | Primary Org | Deg | Brandes | Shifts (`C/E/R`) | Dossier |
 | :--- | :--- | :---: | :--- | :---: | ---: | :---: | :--- |
-| Andrej Karpathy | `andrej-karpathy` | `1986` | `anthropic` | `9` | iso (`0.00`) | `1` (`0/1/0`) | [`andrej-karpathy.md`](./figures/andrej-karpathy.md) |
-| Arthur Mensch | `arthur-mensch` | `1992` | `mistral-ai` | `3` | iso (`0.00`) | `1` (`0/1/0`) | [`arthur-mensch.md`](./figures/arthur-mensch.md) |
-| Ashish Vaswani | `ashish-vaswani` | `1980` | `nvidia` | `2` | iso (`0.00`) | `1` (`1/0/0`) | [`ashish-vaswani.md`](./figures/ashish-vaswani.md) |
-| Daniela Amodei | `daniela-amodei` | `1987` | `anthropic` | `2` | iso (`0.00`) | `1` (`1/0/0`) | [`daniela-amodei.md`](./figures/daniela-amodei.md) |
+| Andrej Karpathy | `andrej-karpathy` | `1986` | `anthropic` | `9` | #21 (`41.18`) | `1` (`0/1/0`) | [`andrej-karpathy.md`](./figures/andrej-karpathy.md) |
+| Arthur Mensch | `arthur-mensch` | `1992` | `mistral-ai` | `3` | #23 (`38.79`) | `1` (`0/1/0`) | [`arthur-mensch.md`](./figures/arthur-mensch.md) |
+| Ashish Vaswani | `ashish-vaswani` | `1980` | `nvidia` | `2` | #41 (`0.00`) | `1` (`1/0/0`) | [`ashish-vaswani.md`](./figures/ashish-vaswani.md) |
+| Daniela Amodei | `daniela-amodei` | `1987` | `anthropic` | `2` | #42 (`0.00`) | `1` (`1/0/0`) | [`daniela-amodei.md`](./figures/daniela-amodei.md) |
 | Dario Amodei | `dario-amodei` | `1983` | `anthropic` | `7` | #14 (`80.25`) | `5` (`3/0/2`) | [`dario-amodei.md`](./figures/dario-amodei.md) |
 | Demis Hassabis | `demis-hassabis` | `1976` | `google-deepmind` | `9` | #3 (`261.08`) | `2` (`0/1/1`) | [`demis-hassabis.md`](./figures/demis-hassabis.md) |
 | Elon Musk | `elon-musk` | `1971` | `tesla` | `13` | #6 (`115.83`) | `5` (`0/0/5`) | [`elon-musk.md`](./figures/elon-musk.md) |
-| Fei-Fei Li | `fei-fei-li` | `1976` | `stanford-university` | `2` | iso (`0.00`) | `1` (`1/0/0`) | [`fei-fei-li.md`](./figures/fei-fei-li.md) |
+| Fei-Fei Li | `fei-fei-li` | `1976` | `stanford-university` | `2` | #35 (`3.89`) | `1` (`1/0/0`) | [`fei-fei-li.md`](./figures/fei-fei-li.md) |
 | Geoffrey Hinton | `geoffrey-hinton` | `1947` | `university-of-toronto` | `6` | #12 (`88.82`) | `2` (`0/2/0`) | [`geoffrey-hinton.md`](./figures/geoffrey-hinton.md) |
-| Greg Brockman | `greg-brockman` | `1987` | `openai` | `6` | iso (`0.00`) | `1` (`0/0/1`) | [`greg-brockman.md`](./figures/greg-brockman.md) |
-| Ilya Sutskever | `ilya-sutskever` | `1986` | `safe-superintelligence` | `10` | iso (`0.00`) | `2` (`0/1/1`) | [`ilya-sutskever.md`](./figures/ilya-sutskever.md) |
-| John Schulman | `john-schulman` | `1988` | `thinking-machines` | `8` | iso (`0.00`) | `1` (`0/1/0`) | [`john-schulman.md`](./figures/john-schulman.md) |
-| Jürgen Schmidhuber | `juergen-schmidhuber` | `1963` | `kaust` | `1` | iso (`0.00`) | `1` (`1/0/0`) | [`juergen-schmidhuber.md`](./figures/juergen-schmidhuber.md) |
+| Greg Brockman | `greg-brockman` | `1987` | `openai` | `6` | #39 (`0.00`) | `1` (`0/0/1`) | [`greg-brockman.md`](./figures/greg-brockman.md) |
+| Ilya Sutskever | `ilya-sutskever` | `1986` | `safe-superintelligence` | `10` | #17 (`62.69`) | `2` (`0/1/1`) | [`ilya-sutskever.md`](./figures/ilya-sutskever.md) |
+| John Schulman | `john-schulman` | `1988` | `thinking-machines` | `8` | #30 (`9.22`) | `1` (`0/1/0`) | [`john-schulman.md`](./figures/john-schulman.md) |
+| Jürgen Schmidhuber | `juergen-schmidhuber` | `1963` | `kaust` | `1` | #51 (`0.00`) | `1` (`1/0/0`) | [`juergen-schmidhuber.md`](./figures/juergen-schmidhuber.md) |
 | Liang Wenfeng | `liang-wenfeng` | `1985` | `deepseek` | `0` | iso (`0.00`) | `1` (`1/0/0`) | [`liang-wenfeng.md`](./figures/liang-wenfeng.md) |
 | Mark Zuckerberg | `mark-zuckerberg` | `1984` | `meta-ai` | `5` | #13 (`82.54`) | `1` (`0/0/1`) | [`mark-zuckerberg.md`](./figures/mark-zuckerberg.md) |
-| Mira Murati | `mira-murati` | `1988` | `thinking-machines` | `3` | iso (`0.00`) | `1` (`0/1/0`) | [`mira-murati.md`](./figures/mira-murati.md) |
+| Mira Murati | `mira-murati` | `1988` | `thinking-machines` | `3` | #40 (`0.00`) | `1` (`0/1/0`) | [`mira-murati.md`](./figures/mira-murati.md) |
 | Mustafa Suleyman | `mustafa-suleyman` | `1984` | `microsoft` | `6` | #9 (`92.41`) | `1` (`0/0/1`) | [`mustafa-suleyman.md`](./figures/mustafa-suleyman.md) |
-| Noam Shazeer | `noam-shazeer` | `1976` | `openai` | `2` | iso (`0.00`) | `1` (`0/1/0`) | [`noam-shazeer.md`](./figures/noam-shazeer.md) |
-| Richard S. Sutton | `richard-sutton` | `1957` | `university-of-alberta` | `1` | iso (`0.00`) | `1` (`1/0/0`) | [`richard-sutton.md`](./figures/richard-sutton.md) |
+| Noam Shazeer | `noam-shazeer` | `1976` | `openai` | `2` | #46 (`0.00`) | `1` (`0/1/0`) | [`noam-shazeer.md`](./figures/noam-shazeer.md) |
+| Richard S. Sutton | `richard-sutton` | `1957` | `university-of-alberta` | `1` | #56 (`0.00`) | `1` (`1/0/0`) | [`richard-sutton.md`](./figures/richard-sutton.md) |
 | Sam Altman | `sam-altman` | `1985` | `openai` | `28` | #1 (`599.64`) | `5` (`0/1/4`) | [`sam-altman.md`](./figures/sam-altman.md) |
-| Shane Legg | `shane-legg` | `1973` | `google-deepmind` | `3` | iso (`0.00`) | `1` (`1/0/0`) | [`shane-legg.md`](./figures/shane-legg.md) |
-| Yann LeCun | `yann-lecun` | `1960` | `ami-labs` | `3` | iso (`0.00`) | `2` (`2/0/0`) | [`yann-lecun.md`](./figures/yann-lecun.md) |
+| Shane Legg | `shane-legg` | `1973` | `google-deepmind` | `3` | #18 (`53.00`) | `1` (`1/0/0`) | [`shane-legg.md`](./figures/shane-legg.md) |
+| Yann LeCun | `yann-lecun` | `1960` | `ami-labs` | `3` | #27 (`20.73`) | `2` (`2/0/0`) | [`yann-lecun.md`](./figures/yann-lecun.md) |
 | Yoshua Bengio | `yoshua-bengio` | `1964` | `mila-montreal` | `4` | #8 (`99.27`) | `2` (`1/1/0`) | [`yoshua-bengio.md`](./figures/yoshua-bengio.md) |
 
 ### Cohort 3–4 — Robotics Leaders & Hardware SPOF Stewards (`16` Files)
 
 | Figure | `id` | Birth | Primary Org | Deg | Brandes | Shifts (`C/E/R`) | Dossier |
 | :--- | :--- | :---: | :--- | :---: | ---: | :---: | :--- |
-| Bernt Øivind Børnich | `bernt-bornich` | `null` | `1x-technologies` | `1` | iso (`0.00`) | `1` (`0/0/1`) | [`bernt-bornich.md`](./figures/bernt-bornich.md) |
-| Brett Adcock | `brett-adcock` | `1986` | `figure-ai` | `3` | iso (`0.00`) | `1` (`0/0/1`) | [`brett-adcock.md`](./figures/brett-adcock.md) |
+| Bernt Øivind Børnich | `bernt-bornich` | `null` | `1x-technologies` | `1` | #49 (`0.00`) | `1` (`0/0/1`) | [`bernt-bornich.md`](./figures/bernt-bornich.md) |
+| Brett Adcock | `brett-adcock` | `1986` | `figure-ai` | `3` | #33 (`4.38`) | `1` (`0/0/1`) | [`brett-adcock.md`](./figures/brett-adcock.md) |
 | C.C. Wei | `cc-wei` | `1953` | `tsmc` | `5` | #5 (`187.57`) | `1` (`1/0/0`) | [`cc-wei.md`](./figures/cc-wei.md) |
-| Chey Tae-won | `chey-tae-won` | `1960` | `sk-group` | `2` | iso (`0.00`) | `1` (`1/0/0`) | [`chey-tae-won.md`](./figures/chey-tae-won.md) |
-| Christophe Fouquet | `christophe-fouquet` | `1973` | `asml` | `2` | iso (`0.00`) | `1` (`1/0/0`) | [`christophe-fouquet.md`](./figures/christophe-fouquet.md) |
-| Hock Tan | `hock-tan` | `1951` | `broadcom` | `3` | iso (`0.00`) | `1` (`1/0/0`) | [`hock-tan.md`](./figures/hock-tan.md) |
+| Chey Tae-won | `chey-tae-won` | `1960` | `sk-group` | `2` | #36 (`3.23`) | `1` (`1/0/0`) | [`chey-tae-won.md`](./figures/chey-tae-won.md) |
+| Christophe Fouquet | `christophe-fouquet` | `1973` | `asml` | `2` | #24 (`26.00`) | `1` (`1/0/0`) | [`christophe-fouquet.md`](./figures/christophe-fouquet.md) |
+| Hock Tan | `hock-tan` | `1951` | `broadcom` | `3` | #16 (`66.50`) | `1` (`1/0/0`) | [`hock-tan.md`](./figures/hock-tan.md) |
 | Jensen Huang | `jensen-huang` | `1963` | `nvidia` | `11` | #2 (`339.19`) | `3` (`3/0/0`) | [`jensen-huang.md`](./figures/jensen-huang.md) |
-| Karol Hausman | `karol-hausman` | `null` | `physical-intelligence` | `2` | iso (`0.00`) | `1` (`1/0/0`) | [`karol-hausman.md`](./figures/karol-hausman.md) |
+| Karol Hausman | `karol-hausman` | `null` | `physical-intelligence` | `2` | #43 (`0.00`) | `1` (`1/0/0`) | [`karol-hausman.md`](./figures/karol-hausman.md) |
 | Lisa Su | `lisa-su` | `1969` | `amd` | `4` | #10 (`91.80`) | `1` (`0/1/0`) | [`lisa-su.md`](./figures/lisa-su.md) |
-| Marc Raibert | `marc-raibert` | `1949` | `rai-institute` | `1` | iso (`0.00`) | `1` (`1/0/0`) | [`marc-raibert.md`](./figures/marc-raibert.md) |
-| Morris Chang | `morris-chang` | `1931` | `tsmc` | `2` | iso (`0.00`) | `1` (`0/1/0`) | [`morris-chang.md`](./figures/morris-chang.md) |
-| Peng Zhihui (Zhihui Jun) | `peng-zhihui` | `1993` | `agibot` | `1` | iso (`0.00`) | `1` (`1/0/0`) | [`peng-zhihui.md`](./figures/peng-zhihui.md) |
-| Peter Wennink | `peter-wennink` | `1957` | `asml` | `2` | iso (`0.00`) | `1` (`0/1/0`) | [`peter-wennink.md`](./figures/peter-wennink.md) |
-| Ren Zhengfei | `ren-zhengfei` | `1944` | `huawei` | `1` | iso (`0.00`) | `1` (`1/0/0`) | [`ren-zhengfei.md`](./figures/ren-zhengfei.md) |
-| Sergey Levine | `sergey-levine` | `null` | `physical-intelligence` | `2` | iso (`0.00`) | `1` (`1/0/0`) | [`sergey-levine.md`](./figures/sergey-levine.md) |
+| Marc Raibert | `marc-raibert` | `1949` | `rai-institute` | `1` | #52 (`0.00`) | `1` (`1/0/0`) | [`marc-raibert.md`](./figures/marc-raibert.md) |
+| Morris Chang | `morris-chang` | `1931` | `tsmc` | `2` | #25 (`26.00`) | `1` (`0/1/0`) | [`morris-chang.md`](./figures/morris-chang.md) |
+| Peng Zhihui (Zhihui Jun) | `peng-zhihui` | `1993` | `agibot` | `1` | #54 (`0.00`) | `1` (`1/0/0`) | [`peng-zhihui.md`](./figures/peng-zhihui.md) |
+| Peter Wennink | `peter-wennink` | `1957` | `asml` | `2` | #38 (`0.50`) | `1` (`0/1/0`) | [`peter-wennink.md`](./figures/peter-wennink.md) |
+| Ren Zhengfei | `ren-zhengfei` | `1944` | `huawei` | `1` | #55 (`0.00`) | `1` (`1/0/0`) | [`ren-zhengfei.md`](./figures/ren-zhengfei.md) |
+| Sergey Levine | `sergey-levine` | `null` | `physical-intelligence` | `2` | #48 (`0.00`) | `1` (`1/0/0`) | [`sergey-levine.md`](./figures/sergey-levine.md) |
 | Wang Xingxing | `wang-xingxing` | `1990` | `unitree-robotics` | `0` | iso (`0.00`) | `1` (`1/0/0`) | [`wang-xingxing.md`](./figures/wang-xingxing.md) |
 
 ### Cohort 5–7 — Hyperscaler Allocators, Private-Credit/VC Brokers & Policy Architects (`20` Files)
 
 | Figure | `id` | Birth | Primary Org | Deg | Brandes | Shifts (`C/E/R`) | Dossier |
 | :--- | :--- | :---: | :--- | :---: | ---: | :---: | :--- |
-| Andy Jassy | `andy-jassy` | `1968` | `amazon` | `4` | iso (`0.00`) | `2` (`0/1/1`) | [`andy-jassy.md`](./figures/andy-jassy.md) |
+| Andy Jassy | `andy-jassy` | `1968` | `amazon` | `4` | #31 (`7.50`) | `2` (`0/1/1`) | [`andy-jassy.md`](./figures/andy-jassy.md) |
 | Beth Barnes | `beth-barnes` | `null` | `metr` | `2` | #15 (`78.71`) | `1` (`1/0/0`) | [`beth-barnes.md`](./figures/beth-barnes.md) |
-| Daniel Gross | `daniel-gross` | `1991` | `meta-ai` | `4` | iso (`0.00`) | `1` (`0/0/1`) | [`daniel-gross.md`](./figures/daniel-gross.md) |
-| David Sacks | `david-sacks` | `1972` | `us-white-house` | `2` | iso (`0.00`) | `1` (`1/0/0`) | [`david-sacks.md`](./figures/david-sacks.md) |
-| Doug Ostrover | `doug-ostrover` | `null` | `blue-owl` | `2` | iso (`0.00`) | `1` (`1/0/0`) | [`doug-ostrover.md`](./figures/doug-ostrover.md) |
-| Gina Raimondo | `gina-raimondo` | `1971` | `us-commerce` | `2` | iso (`0.00`) | `1` (`0/1/0`) | [`gina-raimondo.md`](./figures/gina-raimondo.md) |
+| Daniel Gross | `daniel-gross` | `1991` | `meta-ai` | `4` | #26 (`21.34`) | `1` (`0/0/1`) | [`daniel-gross.md`](./figures/daniel-gross.md) |
+| David Sacks | `david-sacks` | `1972` | `us-white-house` | `2` | #28 (`20.58`) | `1` (`1/0/0`) | [`david-sacks.md`](./figures/david-sacks.md) |
+| Doug Ostrover | `doug-ostrover` | `null` | `blue-owl` | `2` | #37 (`2.92`) | `1` (`1/0/0`) | [`doug-ostrover.md`](./figures/doug-ostrover.md) |
+| Gina Raimondo | `gina-raimondo` | `1971` | `us-commerce` | `2` | #19 (`53.00`) | `1` (`0/1/0`) | [`gina-raimondo.md`](./figures/gina-raimondo.md) |
 | Ian Hogarth | `ian-hogarth` | `null` | `uk-aisi` | `3` | #7 (`106.39`) | `1` (`0/1/0`) | [`ian-hogarth.md`](./figures/ian-hogarth.md) |
-| Jake Sullivan | `jake-sullivan` | `1976` | `us-white-house` | `1` | iso (`0.00`) | `1` (`1/0/0`) | [`jake-sullivan.md`](./figures/jake-sullivan.md) |
-| Larry Ellison | `larry-ellison` | `1944` | `oracle` | `3` | iso (`0.00`) | `1` (`1/0/0`) | [`larry-ellison.md`](./figures/larry-ellison.md) |
-| Lina Khan | `lina-khan` | `1989` | `ftc` | `5` | iso (`0.00`) | `1` (`1/0/0`) | [`lina-khan.md`](./figures/lina-khan.md) |
-| Marc Andreessen | `marc-andreessen` | `1971` | `andreessen-horowitz` | `2` | iso (`0.00`) | `1` (`1/0/0`) | [`marc-andreessen.md`](./figures/marc-andreessen.md) |
-| Marc Rowan | `marc-rowan` | `1962` | `apollo-global` | `1` | iso (`0.00`) | `1` (`1/0/0`) | [`marc-rowan.md`](./figures/marc-rowan.md) |
-| Margrethe Vestager | `margrethe-vestager` | `1968` | `european-commission` | `2` | iso (`0.00`) | `1` (`1/0/0`) | [`margrethe-vestager.md`](./figures/margrethe-vestager.md) |
-| Masayoshi Son | `masayoshi-son` | `1957` | `softbank` | `2` | iso (`0.00`) | `1` (`0/0/1`) | [`masayoshi-son.md`](./figures/masayoshi-son.md) |
-| Nat Friedman | `nat-friedman` | `1977` | `meta-ai` | `2` | iso (`0.00`) | `1` (`0/1/0`) | [`nat-friedman.md`](./figures/nat-friedman.md) |
-| Peter Thiel | `peter-thiel` | `1967` | `founders-fund` | `2` | iso (`0.00`) | `1` (`1/0/0`) | [`peter-thiel.md`](./figures/peter-thiel.md) |
-| Reid Hoffman | `reid-hoffman` | `1967` | `greylock` | `2` | iso (`0.00`) | `1` (`0/0/1`) | [`reid-hoffman.md`](./figures/reid-hoffman.md) |
+| Jake Sullivan | `jake-sullivan` | `1976` | `us-white-house` | `1` | #50 (`0.00`) | `1` (`1/0/0`) | [`jake-sullivan.md`](./figures/jake-sullivan.md) |
+| Larry Ellison | `larry-ellison` | `1944` | `oracle` | `3` | #22 (`40.17`) | `1` (`1/0/0`) | [`larry-ellison.md`](./figures/larry-ellison.md) |
+| Lina Khan | `lina-khan` | `1989` | `ftc` | `5` | #29 (`20.44`) | `1` (`1/0/0`) | [`lina-khan.md`](./figures/lina-khan.md) |
+| Marc Andreessen | `marc-andreessen` | `1971` | `andreessen-horowitz` | `2` | #32 (`4.70`) | `1` (`1/0/0`) | [`marc-andreessen.md`](./figures/marc-andreessen.md) |
+| Marc Rowan | `marc-rowan` | `1962` | `apollo-global` | `1` | #53 (`0.00`) | `1` (`1/0/0`) | [`marc-rowan.md`](./figures/marc-rowan.md) |
+| Margrethe Vestager | `margrethe-vestager` | `1968` | `european-commission` | `2` | #44 (`0.00`) | `1` (`1/0/0`) | [`margrethe-vestager.md`](./figures/margrethe-vestager.md) |
+| Masayoshi Son | `masayoshi-son` | `1957` | `softbank` | `2` | #20 (`53.00`) | `1` (`0/0/1`) | [`masayoshi-son.md`](./figures/masayoshi-son.md) |
+| Nat Friedman | `nat-friedman` | `1977` | `meta-ai` | `2` | #45 (`0.00`) | `1` (`0/1/0`) | [`nat-friedman.md`](./figures/nat-friedman.md) |
+| Peter Thiel | `peter-thiel` | `1967` | `founders-fund` | `2` | #47 (`0.00`) | `1` (`1/0/0`) | [`peter-thiel.md`](./figures/peter-thiel.md) |
+| Reid Hoffman | `reid-hoffman` | `1967` | `greylock` | `2` | #34 (`4.23`) | `1` (`0/0/1`) | [`reid-hoffman.md`](./figures/reid-hoffman.md) |
 | Satya Nadella | `satya-nadella` | `1967` | `microsoft` | `7` | #11 (`88.98`) | `2` (`0/1/1`) | [`satya-nadella.md`](./figures/satya-nadella.md) |
 | Sundar Pichai | `sundar-pichai` | `1972` | `alphabet` | `10` | #4 (`209.52`) | `2` (`0/1/1`) | [`sundar-pichai.md`](./figures/sundar-pichai.md) |
-| Vinod Khosla | `vinod-khosla` | `1955` | `khosla-ventures` | `1` | iso (`0.00`) | `1` (`1/0/0`) | [`vinod-khosla.md`](./figures/vinod-khosla.md) |
+| Vinod Khosla | `vinod-khosla` | `1955` | `khosla-ventures` | `1` | #57 (`0.00`) | `1` (`1/0/0`) | [`vinod-khosla.md`](./figures/vinod-khosla.md) |
 
 ## 5. Ring 3B Timeline Milestones (`14` Wave-1 Anchored Events, `2015–2026`)
 

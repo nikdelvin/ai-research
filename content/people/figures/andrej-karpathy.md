@@ -19,19 +19,19 @@
 | **Affiliated Organizations** | `eureka-labs`, `openai`, `tesla` (CIK `0001318605`), `stanford-university`, `university-of-toronto` |
 | **Canonical Dossier Path** | `content/people/figures/andrej-karpathy.md` |
 | **Network Component (`P6.04`)** | Western Giant Component (`55/57` connected, `93.2%` of all `59`) |
-| **Degree (In / Out / Total)** | `4` / `5` / **`9`** *(unique neighbors: `0`, cohorts touched: `0`)* |
-| **Brandes Betweenness Rank / Raw / Norm** | `0.00` *(isolated — no edges in 59-node graph)* |
+| **Degree (In / Out / Total)** | `4` / `5` / **`9`** *(unique neighbors: `7`, cohorts touched: `5`)* |
+| **Brandes Betweenness Rank / Raw / Norm** | Rank **`#21`** / `59` · raw **`41.18`** · norm `0.0249` |
 | **Schism/Lit. & Capital/SPOF Edges** | `0` schism/litigation · `0` capital/SPOF |
 | **Stance Shifts (`P6.05`: Total = C / E / R)** | **`1`** = `0` `consistent` / `1` `evolved_openly` / `0` `reversed_or_diverged` |
 | **Org Models / Open-Weight (`Ring 1A`)** | `35` total (`0` open-weight) |
 | **Org Claim Audits (`P4.25`/`P5.03`)** | `8` total (`3` inflated/falsified) |
-| **Org Structured Deals (`P4.14`–`P4.17`)** | `1` deals ($1.96B) |
+| **Org Structured Deals (`P4.14`–`P4.17`)** | `1` deal ($1.96B) |
 | **Org Latest Filing / CapEx / SBC-Adj FCF** | — |
 | **Org Verified Robot Shipments Max (`Ring 2B`)** | — |
 
 ## 2. Formative Background & Education / Mentors
 
-
+Slovak-Canadian computer-vision researcher trained under Fei-Fei Li at Stanford (ImageNet lineage) who bridged frontier language models (OpenAI co-founder) and embodied vision stacks (Tesla Director of AI / Autopilot).
 
 - University of Toronto (Geoffrey Hinton)
 - UBC (MSc)
@@ -39,7 +39,7 @@
 
 ## 3. Observed Trajectory & Stated Worldview Tags
 
-
+Founded AI-native education startup Eureka Labs (2024–2026), popularized terms vibe coding (2025) and agentic engineering (February 2026), and joined Anthropic pretraining team in 2026.
 
 - **Stated Worldview Tags**: `software-2-0` · `radical-pedagogical-clarity` · `hands-on-minimalism` · `agentic-engineering`
 

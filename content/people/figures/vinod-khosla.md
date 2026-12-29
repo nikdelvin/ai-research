@@ -19,8 +19,8 @@
 | **Affiliated Organizations** | `sun-microsystems`, `openai`, `iit-delhi`, `cmu`, `stanford-university` |
 | **Canonical Dossier Path** | `content/people/figures/vinod-khosla.md` |
 | **Network Component (`P6.04`)** | Western Giant Component (`55/57` connected, `93.2%` of all `59`) |
-| **Degree (In / Out / Total)** | `0` / `1` / **`1`** *(unique neighbors: `0`, cohorts touched: `0`)* |
-| **Brandes Betweenness Rank / Raw / Norm** | `0.00` *(isolated — no edges in 59-node graph)* |
+| **Degree (In / Out / Total)** | `0` / `1` / **`1`** *(unique neighbors: `1`, cohorts touched: `2`)* |
+| **Brandes Betweenness Rank / Raw / Norm** | Rank **`#57`** / `59` · raw **`0.00`** · norm `0.0000` |
 | **Schism/Lit. & Capital/SPOF Edges** | `0` schism/litigation · `1` capital/SPOF |
 | **Stance Shifts (`P6.05`: Total = C / E / R)** | **`1`** = `1` `consistent` / `0` `evolved_openly` / `0` `reversed_or_diverged` |
 | **Org Models / Open-Weight (`Ring 1A`)** | `0` total (`0` open-weight) |
@@ -31,7 +31,7 @@
 
 ## 2. Formative Background & Education / Mentors
 
-
+Born January 28, 1955 in India, Khosla co-founded Daisy Systems and Sun Microsystems (1982), served as a long-time General Partner at Kleiner Perkins (1986-2004), and founded Khosla Ventures in 2004 to pursue high-variance deep-tech bets.
 
 - IIT Delhi (BTech Electrical Engineering)
 - Carnegie Mellon University (MS Biomedical Engineering)
@@ -39,7 +39,7 @@
 
 ## 3. Observed Trajectory & Stated Worldview Tags
 
-
+Became the first institutional venture investor in OpenAI capped-profit arm (2019), pairing aggressive frontier-AI optimism (forecasting broad knowledge-work automation and abundant expertise) with strong opposition to U.S. domestic slowdown mandates amid China competition.
 
 - **Stated Worldview Tags**: `first-principles-deep-tech` · `high-variance-venture-risk` · `open-vs-closed-geopolitics` · `abundance-automation-thesis`
 

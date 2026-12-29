@@ -361,65 +361,65 @@
 
 | Entity ID | identity_and_cohorts | birth_year_record | org_affiliations | biography_and_governance | tension_points_and_dossier | primary_source_citations |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `andrej-karpathy` | anthropic (2 cohorts) | 1986 | 5 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 9,314 B | 3 local .md |
-| `andy-jassy` | amazon (1 cohort) | 1968 | 2 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 10,107 B | 2 local .md |
-| `arthur-mensch` | mistral-ai (1 cohort) | 1992 | 2 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 7,784 B | 2 local .md |
-| `ashish-vaswani` | nvidia (2 cohorts) | 1980 | 3 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 6,772 B | 2 local .md |
-| `bernt-bornich` | 1x-technologies (1 cohort) | `unreported` (null (undisclosed public record)) | 1 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 6,482 B | 3 local .md |
-| `beth-barnes` | metr (1 cohort) | `unreported` (null (undisclosed public record)) | 1 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 6,862 B | 2 local .md |
-| `brett-adcock` | figure-ai (1 cohort) | 1986 | 2 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 7,500 B | 3 local .md |
-| `cc-wei` | tsmc (1 cohort) | 1953 | 3 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 9,644 B | 3 local .md |
-| `chey-tae-won` | sk-group (2 cohorts) | 1960 | 3 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 7,513 B | 3 local .md |
-| `christophe-fouquet` | asml (1 cohort) | 1973 | 1 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 7,001 B | 2 local .md |
-| `daniel-gross` | meta-ai (2 cohorts) | 1991 | 3 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 8,203 B | 2 local .md |
-| `daniela-amodei` | anthropic (2 cohorts) | 1987 | 1 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 7,561 B | 3 local .md |
-| `dario-amodei` | anthropic (2 cohorts) | 1983 | 6 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 16,133 B | 3 local .md |
-| `david-sacks` | us-white-house (2 cohorts) | 1972 | 4 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 7,912 B | 3 local .md |
-| `demis-hassabis` | google-deepmind (2 cohorts) | 1976 | 4 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 13,865 B | 3 local .md |
-| `doug-ostrover` | blue-owl (1 cohort) | `unreported` (null (undisclosed public record)) | 3 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 7,856 B | 3 local .md |
-| `elon-musk` | tesla (3 cohorts) | 1971 | 4 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 19,464 B | 3 local .md |
-| `fei-fei-li` | stanford-university (2 cohorts) | 1976 | 4 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 7,423 B | 4 local .md |
-| `geoffrey-hinton` | university-of-toronto (2 cohorts) | 1947 | 4 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 11,351 B | 4 local .md |
-| `gina-raimondo` | us-commerce (1 cohort) | 1971 | 4 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 8,437 B | 5 local .md |
-| `greg-brockman` | openai (1 cohort) | 1987 | 2 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 9,966 B | 3 local .md |
-| `hock-tan` | broadcom (2 cohorts) | 1951 | 2 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 7,866 B | 3 local .md |
-| `ian-hogarth` | uk-aisi (2 cohorts) | `unreported` (null (undisclosed public record)) | 2 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 8,069 B | 2 local .md |
-| `ilya-sutskever` | safe-superintelligence (2 cohorts) | 1986 | 3 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 12,574 B | 4 local .md |
-| `jake-sullivan` | us-white-house (1 cohort) | 1976 | 3 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 7,271 B | 4 local .md |
-| `jensen-huang` | nvidia (2 cohorts) | 1963 | 2 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 13,675 B | 3 local .md |
-| `john-schulman` | thinking-machines (2 cohorts) | 1988 | 3 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 9,551 B | 4 local .md |
-| `juergen-schmidhuber` | kaust (1 cohort) | 1963 | 2 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 7,532 B | 4 local .md |
-| `karol-hausman` | physical-intelligence (1 cohort) | `unreported` (null (undisclosed public record)) | 5 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 7,793 B | 3 local .md |
-| `larry-ellison` | oracle (1 cohort) | 1944 | 2 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 8,445 B | 3 local .md |
-| `liang-wenfeng` | deepseek (2 cohorts) | 1985 | 2 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 6,756 B | 3 local .md |
-| `lina-khan` | ftc (1 cohort) | 1989 | 2 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 9,659 B | 4 local .md |
-| `lisa-su` | amd (1 cohort) | 1969 | 3 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 8,895 B | 3 local .md |
-| `marc-andreessen` | andreessen-horowitz (1 cohort) | 1971 | 2 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 7,626 B | 3 local .md |
-| `marc-raibert` | rai-institute (2 cohorts) | 1949 | 7 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 7,192 B | 4 local .md |
-| `marc-rowan` | apollo-global (1 cohort) | 1962 | 1 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 7,566 B | 3 local .md |
-| `margrethe-vestager` | european-commission (1 cohort) | 1968 | 3 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 7,645 B | 2 local .md |
-| `mark-zuckerberg` | meta-ai (2 cohorts) | 1984 | 1 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 11,029 B | 2 local .md |
-| `masayoshi-son` | softbank (2 cohorts) | 1957 | 1 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 7,757 B | 3 local .md |
-| `mira-murati` | thinking-machines (2 cohorts) | 1988 | 2 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 7,282 B | 3 local .md |
-| `morris-chang` | tsmc (1 cohort) | 1931 | 4 org(s) | 4/4 fields (Goldwater clean) | 1 tension(s), 7,818 B | 4 local .md |
-| `mustafa-suleyman` | microsoft (2 cohorts) | 1984 | 3 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 8,575 B | 2 local .md |
-| `nat-friedman` | meta-ai (2 cohorts) | 1977 | 3 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 7,520 B | 3 local .md |
-| `noam-shazeer` | openai (2 cohorts) | 1976 | 3 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 6,802 B | 2 local .md |
-| `peng-zhihui` | agibot (1 cohort) | 1993 | 2 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 6,698 B | 2 local .md |
-| `peter-thiel` | founders-fund (1 cohort) | 1967 | 3 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 7,331 B | 3 local .md |
-| `peter-wennink` | asml (2 cohorts) | 1957 | `not_applicable` (n/a (single-org tenure)) | 4/4 fields (Goldwater clean) | 2 tension(s), 8,019 B | 4 local .md |
-| `reid-hoffman` | greylock (1 cohort) | 1967 | 8 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 7,999 B | 3 local .md |
-| `ren-zhengfei` | huawei (1 cohort) | 1944 | `not_applicable` (n/a (single-org tenure)) | 4/4 fields (Goldwater clean) | 2 tension(s), 6,988 B | 4 local .md |
-| `richard-sutton` | university-of-alberta (1 cohort) | 1957 | 2 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 6,766 B | 3 local .md |
-| `sam-altman` | openai (2 cohorts) | 1985 | 3 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 29,315 B | 3 local .md |
-| `satya-nadella` | microsoft (2 cohorts) | 1967 | 5 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 13,193 B | 3 local .md |
-| `sergey-levine` | physical-intelligence (2 cohorts) | `unreported` (null (undisclosed public record)) | 3 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 7,771 B | 5 local .md |
-| `shane-legg` | google-deepmind (2 cohorts) | 1973 | 2 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 7,400 B | 3 local .md |
-| `sundar-pichai` | alphabet (1 cohort) | 1972 | 4 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 14,824 B | 3 local .md |
-| `vinod-khosla` | khosla-ventures (1 cohort) | 1955 | 5 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 6,407 B | 2 local .md |
-| `wang-xingxing` | unitree-robotics (1 cohort) | 1990 | 2 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 6,440 B | 3 local .md |
-| `yann-lecun` | ami-labs (2 cohorts) | 1960 | 3 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 9,299 B | 4 local .md |
-| `yoshua-bengio` | mila-montreal (2 cohorts) | 1964 | 2 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 10,095 B | 4 local .md |
+| `andrej-karpathy` | anthropic (2 cohorts) | 1986 | 5 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 9,726 B | 3 local .md |
+| `andy-jassy` | amazon (1 cohort) | 1968 | 2 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 10,691 B | 2 local .md |
+| `arthur-mensch` | mistral-ai (1 cohort) | 1992 | 2 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 8,172 B | 2 local .md |
+| `ashish-vaswani` | nvidia (2 cohorts) | 1980 | 3 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 7,106 B | 2 local .md |
+| `bernt-bornich` | 1x-technologies (1 cohort) | `unreported` (null (undisclosed public record)) | 1 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 7,047 B | 3 local .md |
+| `beth-barnes` | metr (1 cohort) | `unreported` (null (undisclosed public record)) | 1 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 7,426 B | 2 local .md |
+| `brett-adcock` | figure-ai (1 cohort) | 1986 | 2 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 8,085 B | 3 local .md |
+| `cc-wei` | tsmc (1 cohort) | 1953 | 3 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 10,217 B | 3 local .md |
+| `chey-tae-won` | sk-group (2 cohorts) | 1960 | 3 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 8,206 B | 3 local .md |
+| `christophe-fouquet` | asml (1 cohort) | 1973 | 1 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 7,600 B | 2 local .md |
+| `daniel-gross` | meta-ai (2 cohorts) | 1991 | 3 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 8,748 B | 2 local .md |
+| `daniela-amodei` | anthropic (2 cohorts) | 1987 | 1 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 7,962 B | 3 local .md |
+| `dario-amodei` | anthropic (2 cohorts) | 1983 | 6 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 16,508 B | 3 local .md |
+| `david-sacks` | us-white-house (2 cohorts) | 1972 | 4 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 8,499 B | 3 local .md |
+| `demis-hassabis` | google-deepmind (2 cohorts) | 1976 | 4 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 14,255 B | 3 local .md |
+| `doug-ostrover` | blue-owl (1 cohort) | `unreported` (null (undisclosed public record)) | 3 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 8,382 B | 3 local .md |
+| `elon-musk` | tesla (3 cohorts) | 1971 | 4 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 19,892 B | 3 local .md |
+| `fei-fei-li` | stanford-university (2 cohorts) | 1976 | 4 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 7,813 B | 4 local .md |
+| `geoffrey-hinton` | university-of-toronto (2 cohorts) | 1947 | 4 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 11,755 B | 4 local .md |
+| `gina-raimondo` | us-commerce (1 cohort) | 1971 | 4 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 8,998 B | 5 local .md |
+| `greg-brockman` | openai (1 cohort) | 1987 | 2 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 10,419 B | 3 local .md |
+| `hock-tan` | broadcom (2 cohorts) | 1951 | 2 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 8,445 B | 3 local .md |
+| `ian-hogarth` | uk-aisi (2 cohorts) | `unreported` (null (undisclosed public record)) | 2 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 8,588 B | 2 local .md |
+| `ilya-sutskever` | safe-superintelligence (2 cohorts) | 1986 | 3 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 13,007 B | 4 local .md |
+| `jake-sullivan` | us-white-house (1 cohort) | 1976 | 3 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 7,860 B | 4 local .md |
+| `jensen-huang` | nvidia (2 cohorts) | 1963 | 2 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 14,191 B | 3 local .md |
+| `john-schulman` | thinking-machines (2 cohorts) | 1988 | 3 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 9,957 B | 4 local .md |
+| `juergen-schmidhuber` | kaust (1 cohort) | 1963 | 2 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 7,941 B | 4 local .md |
+| `karol-hausman` | physical-intelligence (1 cohort) | `unreported` (null (undisclosed public record)) | 5 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 8,301 B | 3 local .md |
+| `larry-ellison` | oracle (1 cohort) | 1944 | 2 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 9,006 B | 3 local .md |
+| `liang-wenfeng` | deepseek (2 cohorts) | 1985 | 2 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 7,127 B | 3 local .md |
+| `lina-khan` | ftc (1 cohort) | 1989 | 2 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 10,244 B | 4 local .md |
+| `lisa-su` | amd (1 cohort) | 1969 | 3 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 9,535 B | 3 local .md |
+| `marc-andreessen` | andreessen-horowitz (1 cohort) | 1971 | 2 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 8,143 B | 3 local .md |
+| `marc-raibert` | rai-institute (2 cohorts) | 1949 | 7 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 7,723 B | 4 local .md |
+| `marc-rowan` | apollo-global (1 cohort) | 1962 | 1 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 8,097 B | 3 local .md |
+| `margrethe-vestager` | european-commission (1 cohort) | 1968 | 3 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 8,298 B | 2 local .md |
+| `mark-zuckerberg` | meta-ai (2 cohorts) | 1984 | 1 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 11,407 B | 2 local .md |
+| `masayoshi-son` | softbank (2 cohorts) | 1957 | 1 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 8,267 B | 3 local .md |
+| `mira-murati` | thinking-machines (2 cohorts) | 1988 | 2 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 7,719 B | 3 local .md |
+| `morris-chang` | tsmc (1 cohort) | 1931 | 4 org(s) | 4/4 fields (Goldwater clean) | 1 tension(s), 8,514 B | 4 local .md |
+| `mustafa-suleyman` | microsoft (2 cohorts) | 1984 | 3 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 9,025 B | 2 local .md |
+| `nat-friedman` | meta-ai (2 cohorts) | 1977 | 3 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 8,060 B | 3 local .md |
+| `noam-shazeer` | openai (2 cohorts) | 1976 | 3 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 7,268 B | 2 local .md |
+| `peng-zhihui` | agibot (1 cohort) | 1993 | 2 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 7,359 B | 2 local .md |
+| `peter-thiel` | founders-fund (1 cohort) | 1967 | 3 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 7,915 B | 3 local .md |
+| `peter-wennink` | asml (2 cohorts) | 1957 | `not_applicable` (n/a (single-org tenure)) | 4/4 fields (Goldwater clean) | 2 tension(s), 8,748 B | 4 local .md |
+| `reid-hoffman` | greylock (1 cohort) | 1967 | 8 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 8,499 B | 3 local .md |
+| `ren-zhengfei` | huawei (1 cohort) | 1944 | `not_applicable` (n/a (single-org tenure)) | 4/4 fields (Goldwater clean) | 2 tension(s), 7,661 B | 4 local .md |
+| `richard-sutton` | university-of-alberta (1 cohort) | 1957 | 2 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 7,215 B | 3 local .md |
+| `sam-altman` | openai (2 cohorts) | 1985 | 3 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 29,712 B | 3 local .md |
+| `satya-nadella` | microsoft (2 cohorts) | 1967 | 5 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 13,758 B | 3 local .md |
+| `sergey-levine` | physical-intelligence (2 cohorts) | `unreported` (null (undisclosed public record)) | 3 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 8,348 B | 5 local .md |
+| `shane-legg` | google-deepmind (2 cohorts) | 1973 | 2 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 7,795 B | 3 local .md |
+| `sundar-pichai` | alphabet (1 cohort) | 1972 | 4 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 15,352 B | 3 local .md |
+| `vinod-khosla` | khosla-ventures (1 cohort) | 1955 | 5 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 6,926 B | 2 local .md |
+| `wang-xingxing` | unitree-robotics (1 cohort) | 1990 | 2 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 7,059 B | 3 local .md |
+| `yann-lecun` | ami-labs (2 cohorts) | 1960 | 3 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 9,734 B | 4 local .md |
+| `yoshua-bengio` | mila-montreal (2 cohorts) | 1964 | 2 org(s) | 4/4 fields (Goldwater clean) | 2 tension(s), 10,526 B | 4 local .md |
 
 ## Domain C: Interpersonal & Capital Relationships (117) (117 rows)
 
@@ -664,70 +664,70 @@
 
 | Entity ID | file_present_and_size | compliance_banner | goldwater_pii_clean | portability_and_hygiene | index_linked |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `content/people/README.md` | 25,439 B | Goldwater banner present | clean | clean | self-index |
+| `content/people/README.md` | 25,453 B | Goldwater banner present | clean | clean | self-index |
 | `content/people/agency-vs-structure-synthesis.md` | 31,514 B | Goldwater banner present | clean | clean | content/people/README.md |
 | `content/people/cohort-1-2-scientists-and-ai-founders.md` | 62,364 B | Goldwater banner present | clean | clean | content/people/README.md |
 | `content/people/cohort-3-4-robotics-and-hardware-stewards.md` | 60,619 B | Goldwater banner present | clean | clean | content/people/README.md |
 | `content/people/cohort-5-7-capital-and-policy-brokers.md` | 60,497 B | Goldwater banner present | clean | clean | content/people/README.md |
 | `content/people/mentor-lineages-and-lab-schisms.md` | 28,211 B | Goldwater banner present | clean | clean | content/people/README.md |
 | `content/people/worldview-evolution-and-revealed-preferences.md` | 26,333 B | Goldwater banner present | clean | clean | content/people/README.md |
-| `content/people/figures/andrej-karpathy.md` | 9,314 B | Goldwater banner present | clean | clean | content/people/README.md |
-| `content/people/figures/andy-jassy.md` | 10,107 B | Goldwater banner present | clean | clean | content/people/README.md |
-| `content/people/figures/arthur-mensch.md` | 7,784 B | Goldwater banner present | clean | clean | content/people/README.md |
-| `content/people/figures/ashish-vaswani.md` | 6,772 B | Goldwater banner present | clean | clean | content/people/README.md |
-| `content/people/figures/bernt-bornich.md` | 6,482 B | Goldwater banner present | clean | clean | content/people/README.md |
-| `content/people/figures/beth-barnes.md` | 6,862 B | Goldwater banner present | clean | clean | content/people/README.md |
-| `content/people/figures/brett-adcock.md` | 7,500 B | Goldwater banner present | clean | clean | content/people/README.md |
-| `content/people/figures/cc-wei.md` | 9,644 B | Goldwater banner present | clean | clean | content/people/README.md |
-| `content/people/figures/chey-tae-won.md` | 7,513 B | Goldwater banner present | clean | clean | content/people/README.md |
-| `content/people/figures/christophe-fouquet.md` | 7,001 B | Goldwater banner present | clean | clean | content/people/README.md |
-| `content/people/figures/daniel-gross.md` | 8,203 B | Goldwater banner present | clean | clean | content/people/README.md |
-| `content/people/figures/daniela-amodei.md` | 7,561 B | Goldwater banner present | clean | clean | content/people/README.md |
-| `content/people/figures/dario-amodei.md` | 16,133 B | Goldwater banner present | clean | clean | content/people/README.md |
-| `content/people/figures/david-sacks.md` | 7,912 B | Goldwater banner present | clean | clean | content/people/README.md |
-| `content/people/figures/demis-hassabis.md` | 13,865 B | Goldwater banner present | clean | clean | content/people/README.md |
-| `content/people/figures/doug-ostrover.md` | 7,856 B | Goldwater banner present | clean | clean | content/people/README.md |
-| `content/people/figures/elon-musk.md` | 19,464 B | Goldwater banner present | clean | clean | content/people/README.md |
-| `content/people/figures/fei-fei-li.md` | 7,423 B | Goldwater banner present | clean | clean | content/people/README.md |
-| `content/people/figures/geoffrey-hinton.md` | 11,351 B | Goldwater banner present | clean | clean | content/people/README.md |
-| `content/people/figures/gina-raimondo.md` | 8,437 B | Goldwater banner present | clean | clean | content/people/README.md |
-| `content/people/figures/greg-brockman.md` | 9,966 B | Goldwater banner present | clean | clean | content/people/README.md |
-| `content/people/figures/hock-tan.md` | 7,866 B | Goldwater banner present | clean | clean | content/people/README.md |
-| `content/people/figures/ian-hogarth.md` | 8,069 B | Goldwater banner present | clean | clean | content/people/README.md |
-| `content/people/figures/ilya-sutskever.md` | 12,574 B | Goldwater banner present | clean | clean | content/people/README.md |
-| `content/people/figures/jake-sullivan.md` | 7,271 B | Goldwater banner present | clean | clean | content/people/README.md |
-| `content/people/figures/jensen-huang.md` | 13,675 B | Goldwater banner present | clean | clean | content/people/README.md |
-| `content/people/figures/john-schulman.md` | 9,551 B | Goldwater banner present | clean | clean | content/people/README.md |
-| `content/people/figures/juergen-schmidhuber.md` | 7,532 B | Goldwater banner present | clean | clean | content/people/README.md |
-| `content/people/figures/karol-hausman.md` | 7,793 B | Goldwater banner present | clean | clean | content/people/README.md |
-| `content/people/figures/larry-ellison.md` | 8,445 B | Goldwater banner present | clean | clean | content/people/README.md |
-| `content/people/figures/liang-wenfeng.md` | 6,756 B | Goldwater banner present | clean | clean | content/people/README.md |
-| `content/people/figures/lina-khan.md` | 9,659 B | Goldwater banner present | clean | clean | content/people/README.md |
-| `content/people/figures/lisa-su.md` | 8,895 B | Goldwater banner present | clean | clean | content/people/README.md |
-| `content/people/figures/marc-andreessen.md` | 7,626 B | Goldwater banner present | clean | clean | content/people/README.md |
-| `content/people/figures/marc-raibert.md` | 7,192 B | Goldwater banner present | clean | clean | content/people/README.md |
-| `content/people/figures/marc-rowan.md` | 7,566 B | Goldwater banner present | clean | clean | content/people/README.md |
-| `content/people/figures/margrethe-vestager.md` | 7,645 B | Goldwater banner present | clean | clean | content/people/README.md |
-| `content/people/figures/mark-zuckerberg.md` | 11,029 B | Goldwater banner present | clean | clean | content/people/README.md |
-| `content/people/figures/masayoshi-son.md` | 7,757 B | Goldwater banner present | clean | clean | content/people/README.md |
-| `content/people/figures/mira-murati.md` | 7,282 B | Goldwater banner present | clean | clean | content/people/README.md |
-| `content/people/figures/morris-chang.md` | 7,818 B | Goldwater banner present | clean | clean | content/people/README.md |
-| `content/people/figures/mustafa-suleyman.md` | 8,575 B | Goldwater banner present | clean | clean | content/people/README.md |
-| `content/people/figures/nat-friedman.md` | 7,520 B | Goldwater banner present | clean | clean | content/people/README.md |
-| `content/people/figures/noam-shazeer.md` | 6,802 B | Goldwater banner present | clean | clean | content/people/README.md |
-| `content/people/figures/peng-zhihui.md` | 6,698 B | Goldwater banner present | clean | clean | content/people/README.md |
-| `content/people/figures/peter-thiel.md` | 7,331 B | Goldwater banner present | clean | clean | content/people/README.md |
-| `content/people/figures/peter-wennink.md` | 8,019 B | Goldwater banner present | clean | clean | content/people/README.md |
-| `content/people/figures/reid-hoffman.md` | 7,999 B | Goldwater banner present | clean | clean | content/people/README.md |
-| `content/people/figures/ren-zhengfei.md` | 6,988 B | Goldwater banner present | clean | clean | content/people/README.md |
-| `content/people/figures/richard-sutton.md` | 6,766 B | Goldwater banner present | clean | clean | content/people/README.md |
-| `content/people/figures/sam-altman.md` | 29,315 B | Goldwater banner present | clean | clean | content/people/README.md |
-| `content/people/figures/satya-nadella.md` | 13,193 B | Goldwater banner present | clean | clean | content/people/README.md |
-| `content/people/figures/sergey-levine.md` | 7,771 B | Goldwater banner present | clean | clean | content/people/README.md |
-| `content/people/figures/shane-legg.md` | 7,400 B | Goldwater banner present | clean | clean | content/people/README.md |
-| `content/people/figures/sundar-pichai.md` | 14,824 B | Goldwater banner present | clean | clean | content/people/README.md |
-| `content/people/figures/vinod-khosla.md` | 6,407 B | Goldwater banner present | clean | clean | content/people/README.md |
-| `content/people/figures/wang-xingxing.md` | 6,440 B | Goldwater banner present | clean | clean | content/people/README.md |
-| `content/people/figures/yann-lecun.md` | 9,299 B | Goldwater banner present | clean | clean | content/people/README.md |
-| `content/people/figures/yoshua-bengio.md` | 10,095 B | Goldwater banner present | clean | clean | content/people/README.md |
+| `content/people/figures/andrej-karpathy.md` | 9,726 B | Goldwater banner present | clean | clean | content/people/README.md |
+| `content/people/figures/andy-jassy.md` | 10,691 B | Goldwater banner present | clean | clean | content/people/README.md |
+| `content/people/figures/arthur-mensch.md` | 8,172 B | Goldwater banner present | clean | clean | content/people/README.md |
+| `content/people/figures/ashish-vaswani.md` | 7,106 B | Goldwater banner present | clean | clean | content/people/README.md |
+| `content/people/figures/bernt-bornich.md` | 7,047 B | Goldwater banner present | clean | clean | content/people/README.md |
+| `content/people/figures/beth-barnes.md` | 7,426 B | Goldwater banner present | clean | clean | content/people/README.md |
+| `content/people/figures/brett-adcock.md` | 8,085 B | Goldwater banner present | clean | clean | content/people/README.md |
+| `content/people/figures/cc-wei.md` | 10,217 B | Goldwater banner present | clean | clean | content/people/README.md |
+| `content/people/figures/chey-tae-won.md` | 8,206 B | Goldwater banner present | clean | clean | content/people/README.md |
+| `content/people/figures/christophe-fouquet.md` | 7,600 B | Goldwater banner present | clean | clean | content/people/README.md |
+| `content/people/figures/daniel-gross.md` | 8,748 B | Goldwater banner present | clean | clean | content/people/README.md |
+| `content/people/figures/daniela-amodei.md` | 7,962 B | Goldwater banner present | clean | clean | content/people/README.md |
+| `content/people/figures/dario-amodei.md` | 16,508 B | Goldwater banner present | clean | clean | content/people/README.md |
+| `content/people/figures/david-sacks.md` | 8,499 B | Goldwater banner present | clean | clean | content/people/README.md |
+| `content/people/figures/demis-hassabis.md` | 14,255 B | Goldwater banner present | clean | clean | content/people/README.md |
+| `content/people/figures/doug-ostrover.md` | 8,382 B | Goldwater banner present | clean | clean | content/people/README.md |
+| `content/people/figures/elon-musk.md` | 19,892 B | Goldwater banner present | clean | clean | content/people/README.md |
+| `content/people/figures/fei-fei-li.md` | 7,813 B | Goldwater banner present | clean | clean | content/people/README.md |
+| `content/people/figures/geoffrey-hinton.md` | 11,755 B | Goldwater banner present | clean | clean | content/people/README.md |
+| `content/people/figures/gina-raimondo.md` | 8,998 B | Goldwater banner present | clean | clean | content/people/README.md |
+| `content/people/figures/greg-brockman.md` | 10,419 B | Goldwater banner present | clean | clean | content/people/README.md |
+| `content/people/figures/hock-tan.md` | 8,445 B | Goldwater banner present | clean | clean | content/people/README.md |
+| `content/people/figures/ian-hogarth.md` | 8,588 B | Goldwater banner present | clean | clean | content/people/README.md |
+| `content/people/figures/ilya-sutskever.md` | 13,007 B | Goldwater banner present | clean | clean | content/people/README.md |
+| `content/people/figures/jake-sullivan.md` | 7,860 B | Goldwater banner present | clean | clean | content/people/README.md |
+| `content/people/figures/jensen-huang.md` | 14,191 B | Goldwater banner present | clean | clean | content/people/README.md |
+| `content/people/figures/john-schulman.md` | 9,957 B | Goldwater banner present | clean | clean | content/people/README.md |
+| `content/people/figures/juergen-schmidhuber.md` | 7,941 B | Goldwater banner present | clean | clean | content/people/README.md |
+| `content/people/figures/karol-hausman.md` | 8,301 B | Goldwater banner present | clean | clean | content/people/README.md |
+| `content/people/figures/larry-ellison.md` | 9,006 B | Goldwater banner present | clean | clean | content/people/README.md |
+| `content/people/figures/liang-wenfeng.md` | 7,127 B | Goldwater banner present | clean | clean | content/people/README.md |
+| `content/people/figures/lina-khan.md` | 10,244 B | Goldwater banner present | clean | clean | content/people/README.md |
+| `content/people/figures/lisa-su.md` | 9,535 B | Goldwater banner present | clean | clean | content/people/README.md |
+| `content/people/figures/marc-andreessen.md` | 8,143 B | Goldwater banner present | clean | clean | content/people/README.md |
+| `content/people/figures/marc-raibert.md` | 7,723 B | Goldwater banner present | clean | clean | content/people/README.md |
+| `content/people/figures/marc-rowan.md` | 8,097 B | Goldwater banner present | clean | clean | content/people/README.md |
+| `content/people/figures/margrethe-vestager.md` | 8,298 B | Goldwater banner present | clean | clean | content/people/README.md |
+| `content/people/figures/mark-zuckerberg.md` | 11,407 B | Goldwater banner present | clean | clean | content/people/README.md |
+| `content/people/figures/masayoshi-son.md` | 8,267 B | Goldwater banner present | clean | clean | content/people/README.md |
+| `content/people/figures/mira-murati.md` | 7,719 B | Goldwater banner present | clean | clean | content/people/README.md |
+| `content/people/figures/morris-chang.md` | 8,514 B | Goldwater banner present | clean | clean | content/people/README.md |
+| `content/people/figures/mustafa-suleyman.md` | 9,025 B | Goldwater banner present | clean | clean | content/people/README.md |
+| `content/people/figures/nat-friedman.md` | 8,060 B | Goldwater banner present | clean | clean | content/people/README.md |
+| `content/people/figures/noam-shazeer.md` | 7,268 B | Goldwater banner present | clean | clean | content/people/README.md |
+| `content/people/figures/peng-zhihui.md` | 7,359 B | Goldwater banner present | clean | clean | content/people/README.md |
+| `content/people/figures/peter-thiel.md` | 7,915 B | Goldwater banner present | clean | clean | content/people/README.md |
+| `content/people/figures/peter-wennink.md` | 8,748 B | Goldwater banner present | clean | clean | content/people/README.md |
+| `content/people/figures/reid-hoffman.md` | 8,499 B | Goldwater banner present | clean | clean | content/people/README.md |
+| `content/people/figures/ren-zhengfei.md` | 7,661 B | Goldwater banner present | clean | clean | content/people/README.md |
+| `content/people/figures/richard-sutton.md` | 7,215 B | Goldwater banner present | clean | clean | content/people/README.md |
+| `content/people/figures/sam-altman.md` | 29,712 B | Goldwater banner present | clean | clean | content/people/README.md |
+| `content/people/figures/satya-nadella.md` | 13,758 B | Goldwater banner present | clean | clean | content/people/README.md |
+| `content/people/figures/sergey-levine.md` | 8,348 B | Goldwater banner present | clean | clean | content/people/README.md |
+| `content/people/figures/shane-legg.md` | 7,795 B | Goldwater banner present | clean | clean | content/people/README.md |
+| `content/people/figures/sundar-pichai.md` | 15,352 B | Goldwater banner present | clean | clean | content/people/README.md |
+| `content/people/figures/vinod-khosla.md` | 6,926 B | Goldwater banner present | clean | clean | content/people/README.md |
+| `content/people/figures/wang-xingxing.md` | 7,059 B | Goldwater banner present | clean | clean | content/people/README.md |
+| `content/people/figures/yann-lecun.md` | 9,734 B | Goldwater banner present | clean | clean | content/people/README.md |
+| `content/people/figures/yoshua-bengio.md` | 10,526 B | Goldwater banner present | clean | clean | content/people/README.md |
 

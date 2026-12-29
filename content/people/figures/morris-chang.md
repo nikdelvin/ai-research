@@ -19,8 +19,8 @@
 | **Affiliated Organizations** | `mit`, `stanford-university`, `harvard-university`, `texas-instruments` (CIK `0000097476`) |
 | **Canonical Dossier Path** | `content/people/figures/morris-chang.md` |
 | **Network Component (`P6.04`)** | Western Giant Component (`55/57` connected, `93.2%` of all `59`) |
-| **Degree (In / Out / Total)** | `1` / `1` / **`2`** *(unique neighbors: `0`, cohorts touched: `0`)* |
-| **Brandes Betweenness Rank / Raw / Norm** | `0.00` *(isolated — no edges in 59-node graph)* |
+| **Degree (In / Out / Total)** | `1` / `1` / **`2`** *(unique neighbors: `2`, cohorts touched: `2`)* |
+| **Brandes Betweenness Rank / Raw / Norm** | Rank **`#25`** / `59` · raw **`26.00`** · norm `0.0157` |
 | **Schism/Lit. & Capital/SPOF Edges** | `0` schism/litigation · `1` capital/SPOF |
 | **Stance Shifts (`P6.05`: Total = C / E / R)** | **`1`** = `0` `consistent` / `1` `evolved_openly` / `0` `reversed_or_diverged` |
 | **Org Models / Open-Weight (`Ring 1A`)** | `0` total (`0` open-weight) |
@@ -31,7 +31,7 @@
 
 ## 2. Formative Background & Education / Mentors
 
-
+Born in Ningbo and educated at MIT and Stanford after beginning undergraduate study at Harvard, Morris Chang spent 25 years rising through Texas Instruments and served as President & COO of General Instrument (1984–1985) before founding TSMC in Taiwan (1987) and inventing the dedicated pure-play semiconductor foundry model.
 
 - Harvard University (attended)
 - MIT (BS, MS & ME Mechanical Engineering)
@@ -40,7 +40,7 @@
 
 ## 3. Observed Trajectory & Stated Worldview Tags
 
-
+Chaired TSMC for 31 years (1987–2018), turning customer non-competition and relentless manufacturing yield discipline into the indispensable core of global computing (~90% advanced-node concentration); in retirement received honorary doctorates (incl. HKUST, Dec 2026) while issuing realist warnings on semiconductor de-globalization and US fab cost barriers.
 
 - **Stated Worldview Tags**: `pure-play-foundry-trust` · `manufacturing-yield-discipline` · `geopolitical-realism` · `silicon-shield`
 

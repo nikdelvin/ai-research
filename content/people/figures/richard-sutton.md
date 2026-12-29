@@ -19,8 +19,8 @@
 | **Affiliated Organizations** | `stanford-university`, `google-deepmind` (CIK `0001652044`) |
 | **Canonical Dossier Path** | `content/people/figures/richard-sutton.md` |
 | **Network Component (`P6.04`)** | Western Giant Component (`55/57` connected, `93.2%` of all `59`) |
-| **Degree (In / Out / Total)** | `1` / `0` / **`1`** *(unique neighbors: `0`, cohorts touched: `0`)* |
-| **Brandes Betweenness Rank / Raw / Norm** | `0.00` *(isolated — no edges in 59-node graph)* |
+| **Degree (In / Out / Total)** | `1` / `0` / **`1`** *(unique neighbors: `1`, cohorts touched: `2`)* |
+| **Brandes Betweenness Rank / Raw / Norm** | Rank **`#56`** / `59` · raw **`0.00`** · norm `0.0000` |
 | **Schism/Lit. & Capital/SPOF Edges** | `0` schism/litigation · `0` capital/SPOF |
 | **Stance Shifts (`P6.05`: Total = C / E / R)** | **`1`** = `1` `consistent` / `0` `evolved_openly` / `0` `reversed_or_diverged` |
 | **Org Models / Open-Weight (`Ring 1A`)** | `1` total (`0` open-weight) |
@@ -31,14 +31,14 @@
 
 ## 2. Formative Background & Education / Mentors
 
-
+American-Canadian computer scientist who co-founded modern computational reinforcement learning alongside Andrew Barto (temporal-difference learning, policy gradients) and mentored AlphaGo architect David Silver.
 
 - Stanford University (BA Psychology)
 - UMass Amherst (PhD CS, Andrew Barto)
 
 ## 3. Observed Trajectory & Stated Worldview Tags
 
-
+Authored The Bitter Lesson (2019), formulating the core empirical thesis behind general compute-scalable learning over handcrafted domain knowledge; received the 2024 ACM A.M. Turing Award (announced March 2025) with Andrew Barto.
 
 - **Stated Worldview Tags**: `bitter-lesson` · `reinforcement-learning` · `compute-scalability` · `continual-experience-learning`
 

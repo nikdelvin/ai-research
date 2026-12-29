@@ -25,20 +25,20 @@
 | **Stance Shifts (`P6.05`: Total = C / E / R)** | **`5`** = `0` `consistent` / `1` `evolved_openly` / `4` `reversed_or_diverged` |
 | **Org Models / Open-Weight (`Ring 1A`)** | `116` total (`12` open-weight) |
 | **Org Claim Audits (`P4.25`/`P5.03`)** | `8` total (`3` inflated/falsified) |
-| **Org Structured Deals (`P4.14`–`P4.17`)** | `1` deals ($15.10B) |
+| **Org Structured Deals (`P4.14`–`P4.17`)** | `1` deal ($15.10B) |
 | **Org Latest Filing / CapEx / SBC-Adj FCF** | — |
 | **Org Verified Robot Shipments Max (`Ring 2B`)** | — |
 
 ## 2. Formative Background & Education / Mentors
 
-
+Startup founder and former President of Y Combinator (2014–2019) who co-founded OpenAI as a nonprofit in 2015 and became CEO in 2019, converting it into a global compute and consumer platform.
 
 - Stanford University (attended)
 - Paul Graham (Y Combinator)
 
 ## 3. Observed Trajectory & Stated Worldview Tags
 
-
+Survived the November 2023 board ouster, orchestrated hyperscaler and sovereign compute partnerships, and completed the October 28, 2025 conversion into OpenAI Group PBC overseen by the OpenAI Foundation.
 
 - **Stated Worldview Tags**: `exponential-scaling` · `compute-as-currency` · `iterative-deployment` · `capital-mobilization`
 

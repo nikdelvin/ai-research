@@ -19,8 +19,8 @@
 | **Affiliated Organizations** | `upenn` |
 | **Canonical Dossier Path** | `content/people/figures/marc-rowan.md` |
 | **Network Component (`P6.04`)** | Western Giant Component (`55/57` connected, `93.2%` of all `59`) |
-| **Degree (In / Out / Total)** | `0` / `1` / **`1`** *(unique neighbors: `0`, cohorts touched: `0`)* |
-| **Brandes Betweenness Rank / Raw / Norm** | `0.00` *(isolated — no edges in 59-node graph)* |
+| **Degree (In / Out / Total)** | `0` / `1` / **`1`** *(unique neighbors: `1`, cohorts touched: `2`)* |
+| **Brandes Betweenness Rank / Raw / Norm** | Rank **`#53`** / `59` · raw **`0.00`** · norm `0.0000` |
 | **Schism/Lit. & Capital/SPOF Edges** | `0` schism/litigation · `1` capital/SPOF |
 | **Stance Shifts (`P6.05`: Total = C / E / R)** | **`1`** = `1` `consistent` / `0` `evolved_openly` / `0` `reversed_or_diverged` |
 | **Org Models / Open-Weight (`Ring 1A`)** | `0` total (`0` open-weight) |
@@ -31,14 +31,14 @@
 
 ## 2. Formative Background & Education / Mentors
 
-
+Born in 1962, Rowan earned his BS and MBA at Wharton, worked in M&A at Drexel Burnham Lambert, and co-founded Apollo Global Management in 1990 alongside Leon Black and Josh Harris, later architecting Apollo retirement-services merger with Athene Holding.
 
 - University of Pennsylvania Wharton (BS & MBA)
 - Drexel Burnham Lambert (pre-1990 M&A)
 
 ## 3. Observed Trajectory & Stated Worldview Tags
 
-
+Appointed CEO of Apollo in 2021 (Chair & CEO as of 2026 proxy), scaling firm AUM to $1.074T (incl. $870B credit) and deploying Athene annuity-backed capital into investment-grade AI/semiconductor asset-backed structures including Intel Fab 34 Ireland and Big Sky AI XPV.
 
 - **Stated Worldview Tags**: `insurance-liability-matching` · `private-investment-grade-credit` · `bank-disintermediation` · `duration-arbitrage`
 

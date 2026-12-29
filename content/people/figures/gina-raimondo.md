@@ -19,8 +19,8 @@
 | **Affiliated Organizations** | `raise-us`, `harvard-university`, `university-of-oxford`, `yale-university` |
 | **Canonical Dossier Path** | `content/people/figures/gina-raimondo.md` |
 | **Network Component (`P6.04`)** | Western Giant Component (`55/57` connected, `93.2%` of all `59`) |
-| **Degree (In / Out / Total)** | `0` / `2` / **`2`** *(unique neighbors: `0`, cohorts touched: `0`)* |
-| **Brandes Betweenness Rank / Raw / Norm** | `0.00` *(isolated — no edges in 59-node graph)* |
+| **Degree (In / Out / Total)** | `0` / `2` / **`2`** *(unique neighbors: `2`, cohorts touched: `2`)* |
+| **Brandes Betweenness Rank / Raw / Norm** | Rank **`#19`** / `59` · raw **`53.00`** · norm `0.0321` |
 | **Schism/Lit. & Capital/SPOF Edges** | `0` schism/litigation · `0` capital/SPOF |
 | **Stance Shifts (`P6.05`: Total = C / E / R)** | **`1`** = `0` `consistent` / `1` `evolved_openly` / `0` `reversed_or_diverged` |
 | **Org Models / Open-Weight (`Ring 1A`)** | `0` total (`0` open-weight) |
@@ -31,7 +31,7 @@
 
 ## 2. Formative Background & Education / Mentors
 
-
+Born May 17, 1971 in Rhode Island, Raimondo co-founded venture firm Point Judith Capital (2000), served as Rhode Island General Treasurer (2011-2015) and Governor (2015-2021), and became the 40th U.S. Secretary of Commerce (2021-January 2025).
 
 - Harvard University (BA Economics)
 - University of Oxford New College (MA & DPhil, Rhodes Scholar)
@@ -39,7 +39,7 @@
 
 ## 3. Observed Trajectory & Stated Worldview Tags
 
-
+Directed CHIPS and Science Act domestic-fab subsidies and historic BIS semiconductor export controls (Oct 2022, Oct 2023, Dec 2024 HBM/FDPR rules) alongside the U.S. AI Safety Institute; post-term (2025-2026) became Co-Chair & CEO of workforce-infrastructure nonprofit RAISE US and Distinguished Fellow at CFR.
 
 - **Stated Worldview Tags**: `industrial-policy-reshoring` · `export-control-containment` · `public-private-workforce` · `allied-tech-alignment`
 

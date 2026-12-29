@@ -1,0 +1,62 @@
+[
+  {
+    "phase": 6,
+    "round": 1,
+    "recorded_at": "2026-12-29T05:57:47.888Z",
+    "checks_run": [
+      "V01-ci-full",
+      "V02-offline-adapter-replay",
+      "V03-all-epistemic-inventories-zero-gap",
+      "V04-sqlite-integrity",
+      "V05-sql-views-and-fts5",
+      "V06-zero-orphan-source-md",
+      "V07-zero-broken-relative-links",
+      "V08-zero-encoding-and-control-chars",
+      "V09-sha-and-provenance-hygiene",
+      "V10-zero-unlinked-digests",
+      "V11-workspace-and-secret-hygiene",
+      "V12-fair-and-doc-version-sync",
+      "L1-raw-cache-and-primary-truth",
+      "L2-cross-ring-reconciliation-and-math",
+      "L3-temporal-legal-security-goldwater"
+    ],
+    "defects_found_count": 3,
+    "defects_fixed_count": 3,
+    "consecutive_zero_rounds": 0,
+    "defects": [
+      {
+        "id": "D1",
+        "severity": "HIGH",
+        "category": "dossier_template_dropped_biography_and_trajectory_prose",
+        "file": "content/people/figures/sam-altman.md",
+        "detail": "All 59/59 individual Ring 3B figure dossiers under content/people/figures/*.md contain literal quadruple-newline (\\n\\n\\n\\n) empty blocks beneath both '## 2. Formative Background & Education / Mentors' and '## 3. Observed Trajectory & Stated Worldview Tags', silently dropping canonical key_figures.formative_background_summary (59/59 missing) and key_figures.personal_growth_trajectory (58/59 absent from file, 59/59 absent from ## 3). Neither phase6-inventory.ts Domain G nor validator.ts Pass 4aw checked prose completeness or blank-section holes.",
+        "proposed_fix": "Restore both canonical key_figures.formative_background_summary (under ## 2) and key_figures.personal_growth_trajectory (under ## 3) across all 59/59 content/people/figures/*.md dossiers directly from dist/ai-research.sqlite, removing every \\n\\n\\n\\n blank block (and fixing '`1` deals' -> '`1` deal' on 6 dossiers). Harden packages/cli/src/phase6-inventory.ts Domain G and packages/cli/src/validator.ts Pass 4aw to enforce both prose fields and zero \\n\\n\\n blank blocks across all 59/59 figure dossiers, with negative unit tests in phase6-inventory.test.ts and pipeline.test.ts.",
+        "fixed": true,
+        "root_cause_fix": "Restored canonical key_figures.formative_background_summary (under ## 2) and key_figures.personal_growth_trajectory (under ## 3) from dist/ai-research.sqlite across all 59/59 content/people/figures/*.md dossiers, eliminating all quadruple-newline blank-section holes and fixing singular grammar (`1` deals -> `1` deal) on 6 dossiers (andrej-karpathy, daniela-amodei, dario-amodei, greg-brockman, noam-shazeer, sam-altman). Hardened packages/cli/src/phase6-inventory.ts Domain G (portability_and_hygiene, preserving exact 3,940 cell count) and packages/cli/src/validator.ts Pass 4aw to enforce prose parity and ban 3+ consecutive newlines, locked by negative unit tests in phase6-inventory.test.ts and pipeline.test.ts."
+      },
+      {
+        "id": "D2",
+        "severity": "HIGH",
+        "category": "brandes_betweenness_top15_truncation_mislabels_42_connected_figures_as_isolated",
+        "file": "packages/cli/src/people-network.ts",
+        "detail": "packages/cli/src/people-network.ts:472 computes Brandes betweenness centrality across all 59 nodes (allHubs) but truncates the exported array to topHubs = allHubs.slice(0, 15). Consequently content/people/README.md and content/people/figures/*.md falsely labeled all 42 connected figures ranked #16-#57 as 'iso (`0.00`)' / '`0.00` *(isolated — no edges in 59-node graph)*' despite non-zero Degree (1-10) and Western Giant Component membership (55/57). Exactly 23 of those 42 mislabeled figures carry strictly positive Brandes betweenness (0.50-66.50), led by #16 hock-tan (66.50), #17 ilya-sutskever (62.69), #18 shane-legg (53.00), #19 gina-raimondo (53.00), #20 masayoshi-son (53.00), #21 andrej-karpathy (41.18), #22 larry-ellison (40.17), #23 arthur-mensch (38.79), #24 christophe-fouquet (26.00), #25 morris-chang (26.00), #26 daniel-gross (21.34), #27 yann-lecun (20.73), #28 david-sacks (20.58), and #29 lina-khan (20.44); only liang-wenfeng and wang-xingxing are true isolates.",
+        "proposed_fix": "Add additive allNodeMetrics: readonly HubMetrics[] (all 59 sorted nodes, preserving topHubs length 15 for backward compatibility) to PeopleNetworkReport in packages/cli/src/people-network.ts. Update content/people/README.md and all 42 affected content/people/figures/*.md dossiers with exact #rank, raw Brandes score, and normalized Brandes score (reserving 'iso (`0.00`)' / 'isolated — no edges in 59-node graph' strictly for liang-wenfeng and wang-xingxing). Add mechanical anti-mislabeling guards in phase6-inventory.ts Domain G and validator.ts Pass 4aw plus regression tests in people-network.test.ts, phase6-inventory.test.ts, and pipeline.test.ts.",
+        "fixed": true,
+        "root_cause_fix": "Added additive allNodeMetrics: readonly HubMetrics[] (all 59 sorted nodes; topHubs length 15 preserved) to PeopleNetworkReport in packages/cli/src/people-network.ts. Updated content/people/README.md (42 rows) and all 42 affected connected figure dossiers (#16-#57) with exact Brandes #rank/raw/norm AND repaired their Degree line unique-neighbors/cohorts-touched values (previously misprinted as 0 due to topHubs truncation), reserving iso (`0.00`) / isolated — no edges strictly for liang-wenfeng and wang-xingxing. Hardened phase6-inventory.ts Domain G and validator.ts Pass 4aw against false-isolate dossier/README labels and added regression tests in people-network.test.ts (38 positive, 19 zero connected, #16 hock-tan=66.50, #17 ilya-sutskever=62.69, #38 peter-wennink=0.50), phase6-inventory.test.ts, and pipeline.test.ts."
+      },
+      {
+        "id": "D3",
+        "severity": "MEDIUM",
+        "category": "fair_and_doc_version_count_drift_post_phase6",
+        "file": "content/models/README.md",
+        "detail": "Five active repo-wide snapshot headers retain superseded Phase 5 counts following Phase 6 completion (0.6.0-phase6, 67,578 canonical rows, 52/59 populated tables, 2,286/2,286 local source .md, 83 repo-wide milestones, 60 SQL / 61 JSON views): content/models/README.md:4 (66,972, 50/59), content/macro/README.md:4 (1,996), content/macro/supply-chain-country-geography.md:5 (1,996 current, 66,972 current), content/robotics/README.md:5 (69 repo-wide milestones, 1,996/1,996 repo-wide), and content/robotics/comparative-labor-and-robot-density.md:3 (66,972 rows, 57 SQL / 58 JSON).",
+        "proposed_fix": "Update all 5 active repo-wide snapshot lines to live Phase 6 canonical counts while preserving historical step-completion notes untouched, and upgrade the forward-safe doc-sync regression test in packages/cli/test/pipeline.test.ts to ban superseded Phase 5 active-banner strings (66,972, 50/59, 0.5.0-phase5, 69 repo-wide, 1,996/1,996 repo-wide) across those active headers while maintaining CITATION.cff === buildCroissantMetadata().version.",
+        "fixed": true,
+        "root_cause_fix": "Updated all 5 active repo-wide snapshot headers (content/models/README.md:4, content/macro/README.md:4, content/macro/supply-chain-country-geography.md:5, content/robotics/README.md:5, content/robotics/comparative-labor-and-robot-density.md:3) to live Phase 6 counts (67,578 rows, 52/59 populated tables, 2,286/2,286 local source .md, 83 repo-wide milestones, 60 SQL / 61 JSON views) while preserving historical P4.08 step-level counts untouched; added Phase 6 Red-Team R1 (D3) doc-sync regression test in packages/cli/test/pipeline.test.ts enforcing CITATION.cff === buildCroissantMetadata([]).version and banning superseded Phase 5 active-banner strings across 7 active doc headers."
+      }
+    ],
+    "ci_passed": true,
+    "commit_sha": null,
+    "notes": "Phase 6 Red-Team R1 Tick 2 remediated all 3 defects (2 HIGH, 1 MEDIUM, 0 LOW) uncovered by V01-V12 + deep lenses L1/L2/L3 (15 checks) with zero canonical data/ mutations (67,578 validated records across 52/59 populated tables, prisma_logs: 140, 28,532 FTS5 rows, 61 JSON views, 59 JSON Schemas, 52 Parquet files = 4,388,220 B, 2,286/2,286 local source .md). Rebuilt DB and refreshed content/audits/phase6-coverage-inventory.md (0/3,940 unfilled_gap); all 5/5 inventories report 0 unfilled_gap; V02 offline replay passed (51/51 ok, 0 diffs, 0 stagedFiles); bun run ci PASSED (420 pass / 0 fail / 93,031 expect() across 79 files, 0 Biome errors/warnings). Advancing to Phase 6 REDTEAM R2/4 (orthogonal lenses L4/L5)."
+  }
+]

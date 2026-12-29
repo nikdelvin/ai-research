@@ -19,8 +19,8 @@
 | **Affiliated Organizations** | `openai`, `alphabet` (CIK `0001652044`), `university-of-toronto` |
 | **Canonical Dossier Path** | `content/people/figures/ilya-sutskever.md` |
 | **Network Component (`P6.04`)** | Western Giant Component (`55/57` connected, `93.2%` of all `59`) |
-| **Degree (In / Out / Total)** | `6` / `4` / **`10`** *(unique neighbors: `0`, cohorts touched: `0`)* |
-| **Brandes Betweenness Rank / Raw / Norm** | `0.00` *(isolated — no edges in 59-node graph)* |
+| **Degree (In / Out / Total)** | `6` / `4` / **`10`** *(unique neighbors: `7`, cohorts touched: `5`)* |
+| **Brandes Betweenness Rank / Raw / Norm** | Rank **`#17`** / `59` · raw **`62.69`** · norm `0.0379` |
 | **Schism/Lit. & Capital/SPOF Edges** | `2` schism/litigation · `0` capital/SPOF |
 | **Stance Shifts (`P6.05`: Total = C / E / R)** | **`2`** = `0` `consistent` / `1` `evolved_openly` / `1` `reversed_or_diverged` |
 | **Org Models / Open-Weight (`Ring 1A`)** | `0` total (`0` open-weight) |
@@ -31,14 +31,14 @@
 
 ## 2. Formative Background & Education / Mentors
 
-
+Soviet-born Israeli-Canadian researcher trained under Geoffrey Hinton in Toronto who co-created AlexNet (2012) and seq2seq (2014) before co-founding OpenAI as Chief Scientist.
 
 - University of Toronto (PhD CS, Geoffrey Hinton)
 - Alex Krizhevsky
 
 ## 3. Observed Trajectory & Stated Worldview Tags
 
-
+Championed GPT pretraining scale, shifted focus toward Superalignment and reasoning research (o1 lineage), served on OpenAI nonprofit board during the November 2023 leadership crisis, and departed in May 2024 to co-found Safe Superintelligence (SSI).
 
 - **Stated Worldview Tags**: `scaling-conviction` · `superalignment` · `pure-research-isolation` · `post-pretraining-paradigms`
 

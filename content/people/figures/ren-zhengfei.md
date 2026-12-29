@@ -19,8 +19,8 @@
 | **Affiliated Organizations** | `[]` *(none recorded in canonical `affiliated_org_ids`)* |
 | **Canonical Dossier Path** | `content/people/figures/ren-zhengfei.md` |
 | **Network Component (`P6.04`)** | China Hardware Dyad (`peng-zhihui`, `ren-zhengfei`, outside Western giant) |
-| **Degree (In / Out / Total)** | `0` / `1` / **`1`** *(unique neighbors: `0`, cohorts touched: `0`)* |
-| **Brandes Betweenness Rank / Raw / Norm** | `0.00` *(isolated — no edges in 59-node graph)* |
+| **Degree (In / Out / Total)** | `0` / `1` / **`1`** *(unique neighbors: `1`, cohorts touched: `1`)* |
+| **Brandes Betweenness Rank / Raw / Norm** | Rank **`#55`** / `59` · raw **`0.00`** · norm `0.0000` |
 | **Schism/Lit. & Capital/SPOF Edges** | `0` schism/litigation · `0` capital/SPOF |
 | **Stance Shifts (`P6.05`: Total = C / E / R)** | **`1`** = `1` `consistent` / `0` `evolved_openly` / `0` `reversed_or_diverged` |
 | **Org Models / Open-Weight (`Ring 1A`)** | `3` total (`1` open-weight) |
@@ -31,14 +31,14 @@
 
 ## 2. Formative Background & Education / Mentors
 
-
+Born in 1944 in Guizhou Province to schoolteacher parents, Ren served in the PLA Capital Construction Engineering Corps before founding Huawei in Shenzhen (1987) and scaling it into China flagship telecom, systems-engineering, and domestic AI-silicon (HiSilicon/Ascend) enterprise.
 
 - Chongqing Institute of Civil Engineering and Architecture (1963)
 - PLA Capital Construction Engineering Corps (1970–1982)
 
 ## 3. Observed Trajectory & Stated Worldview Tags
 
-
+Following 2019–2020 US Entity List restrictions cutting off TSMC leading-edge access, steered Huawei into domestic parallel AI-stack self-reliance (Ascend accelerators, CloudMatrix, HarmonyOS), sustaining CNY 862.072B FY2024 revenue and CNY 179.7B R&D (20.8% of revenue; CNY 1.249T cumulative over 10 years, 113,000 R&D staff / 54.1%, 150,000+ active patents per 2024 Annual Report).
 
 - **Stated Worldview Tags**: `industrial-self-reliance` · `systems-level-engineering` · `crisis-survival-culture` · `basic-science-investment`
 

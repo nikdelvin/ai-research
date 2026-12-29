@@ -19,19 +19,19 @@
 | **Affiliated Organizations** | `openai` |
 | **Canonical Dossier Path** | `content/people/figures/daniela-amodei.md` |
 | **Network Component (`P6.04`)** | Western Giant Component (`55/57` connected, `93.2%` of all `59`) |
-| **Degree (In / Out / Total)** | `1` / `1` / **`2`** *(unique neighbors: `0`, cohorts touched: `0`)* |
-| **Brandes Betweenness Rank / Raw / Norm** | `0.00` *(isolated — no edges in 59-node graph)* |
+| **Degree (In / Out / Total)** | `1` / `1` / **`2`** *(unique neighbors: `2`, cohorts touched: `3`)* |
+| **Brandes Betweenness Rank / Raw / Norm** | Rank **`#42`** / `59` · raw **`0.00`** · norm `0.0000` |
 | **Schism/Lit. & Capital/SPOF Edges** | `1` schism/litigation · `0` capital/SPOF |
 | **Stance Shifts (`P6.05`: Total = C / E / R)** | **`1`** = `1` `consistent` / `0` `evolved_openly` / `0` `reversed_or_diverged` |
 | **Org Models / Open-Weight (`Ring 1A`)** | `35` total (`0` open-weight) |
 | **Org Claim Audits (`P4.25`/`P5.03`)** | `8` total (`3` inflated/falsified) |
-| **Org Structured Deals (`P4.14`–`P4.17`)** | `1` deals ($1.96B) |
+| **Org Structured Deals (`P4.14`–`P4.17`)** | `1` deal ($1.96B) |
 | **Org Latest Filing / CapEx / SBC-Adj FCF** | — |
 | **Org Verified Robot Shipments Max (`Ring 2B`)** | — |
 
 ## 2. Formative Background & Education / Mentors
 
-
+Operations, risk, and policy executive who previously led recruiting/risk teams at Stripe and served as VP of Safety and Policy at OpenAI before co-founding Anthropic with Dario Amodei in 2021.
 
 - UC Santa Cruz (BA English Literature, Politics, & Music)
 - Stripe (risk & operations)
@@ -39,7 +39,7 @@
 
 ## 3. Observed Trajectory & Stated Worldview Tags
 
-
+Built Anthropic commercial, enterprise-trust, policy, and governance infrastructure as President while operationalizing the Long-Term Benefit Trust and enterprise cloud partnerships with AWS and Google.
 
 - **Stated Worldview Tags**: `pbc-governance` · `enterprise-trust-safety` · `institutional-stewardship` · `long-term-benefit-trust`
 

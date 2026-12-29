@@ -19,8 +19,8 @@
 | **Affiliated Organizations** | `stanford-university`, `google-deepmind` (CIK `0001652044`), `usc`, `tu-munich`, `warsaw-university-of-technology` |
 | **Canonical Dossier Path** | `content/people/figures/karol-hausman.md` |
 | **Network Component (`P6.04`)** | Western Giant Component (`55/57` connected, `93.2%` of all `59`) |
-| **Degree (In / Out / Total)** | `1` / `1` / **`2`** *(unique neighbors: `0`, cohorts touched: `0`)* |
-| **Brandes Betweenness Rank / Raw / Norm** | `0.00` *(isolated — no edges in 59-node graph)* |
+| **Degree (In / Out / Total)** | `1` / `1` / **`2`** *(unique neighbors: `2`, cohorts touched: `3`)* |
+| **Brandes Betweenness Rank / Raw / Norm** | Rank **`#43`** / `59` · raw **`0.00`** · norm `0.0000` |
 | **Schism/Lit. & Capital/SPOF Edges** | `0` schism/litigation · `0` capital/SPOF |
 | **Stance Shifts (`P6.05`: Total = C / E / R)** | **`1`** = `1` `consistent` / `0` `evolved_openly` / `0` `reversed_or_diverged` |
 | **Org Models / Open-Weight (`Ring 1A`)** | `2` total (`0` open-weight) |
@@ -31,7 +31,7 @@
 
 ## 2. Formative Background & Education / Mentors
 
-
+Polish-born roboticist trained across Warsaw, Munich, and USC before serving as a Staff Research Scientist at Google Brain / Google DeepMind (co-leading RT-1, RT-2, AutoRT, and Open X-Embodiment initiatives) and Adjunct Professor at Stanford University (since 2021).
 
 - Warsaw University of Technology (BSc & MSc Mechatronics)
 - Technical University of Munich (MSc Robotics)
@@ -39,7 +39,7 @@
 
 ## 3. Observed Trajectory & Stated Worldview Tags
 
-
+Co-founded Physical Intelligence in 2024 as CEO, unifying researchers from Google DeepMind, UC Berkeley, and Stanford to ship π0 (2024), π0.5 (2025), π*0.6 (2025), and steerable generalist model π0.7 (arXiv:2604.15483, April 2026).
 
 - **Stated Worldview Tags**: `embodied-foundation-models` · `open-x-embodiment` · `hardware-agnostic-brains` · `real-world-dexterity`
 

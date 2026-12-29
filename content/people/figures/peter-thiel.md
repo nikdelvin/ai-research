@@ -19,8 +19,8 @@
 | **Affiliated Organizations** | `palantir` (CIK `0001321655`), `paypal` (CIK `0001633917`), `stanford-university` |
 | **Canonical Dossier Path** | `content/people/figures/peter-thiel.md` |
 | **Network Component (`P6.04`)** | Western Giant Component (`55/57` connected, `93.2%` of all `59`) |
-| **Degree (In / Out / Total)** | `1` / `1` / **`2`** *(unique neighbors: `0`, cohorts touched: `0`)* |
-| **Brandes Betweenness Rank / Raw / Norm** | `0.00` *(isolated — no edges in 59-node graph)* |
+| **Degree (In / Out / Total)** | `1` / `1` / **`2`** *(unique neighbors: `2`, cohorts touched: `3`)* |
+| **Brandes Betweenness Rank / Raw / Norm** | Rank **`#47`** / `59` · raw **`0.00`** · norm `0.0000` |
 | **Schism/Lit. & Capital/SPOF Edges** | `0` schism/litigation · `1` capital/SPOF |
 | **Stance Shifts (`P6.05`: Total = C / E / R)** | **`1`** = `1` `consistent` / `0` `evolved_openly` / `0` `reversed_or_diverged` |
 | **Org Models / Open-Weight (`Ring 1A`)** | `0` total (`0` open-weight) |
@@ -31,14 +31,14 @@
 
 ## 2. Formative Background & Education / Mentors
 
-
+Born October 11, 1967 in Frankfurt, Germany, Thiel earned BA and JD degrees at Stanford, clerked federally, worked in derivatives trading, co-founded PayPal (1998) and Palantir Technologies (2003), became Facebook first outside investor (2004), and co-founded Founders Fund (2005).
 
 - Stanford University (BA Philosophy, JD Law)
 - René Girard (mimetic theory influence)
 
 ## 3. Observed Trajectory & Stated Worldview Tags
 
-
+Built a defense, AI, and frontier-technology investment network spanning Palantir (public defense/enterprise AI), Founders Fund (Anduril, SpaceX, OpenAI early backing), Thiel Capital, and Valar Ventures, exerting sustained ideological influence across Silicon Valley and U.S. defense-tech policy.
 
 - **Stated Worldview Tags**: `zero-to-one-monopoly` · `technological-stagnation-critique` · `defense-tech-nationalism` · `contrarian-founder-autonomy`
 

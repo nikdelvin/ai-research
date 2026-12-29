@@ -31,14 +31,14 @@
 
 ## 2. Formative Background & Education / Mentors
 
-
+British entrepreneur with community-organizing roots who co-founded DeepMind (2010, leading Applied AI), co-founded Inflection AI (2022), and joined Microsoft in March 2024 as CEO of Microsoft AI.
 
 - University of Oxford (attended)
 - Reclaim (community-organizing background)
 
 ## 3. Observed Trajectory & Stated Worldview Tags
 
-
+Moved from applied healthcare/energy AI inside DeepMind to building Inflection consumer assistant Pi, entering Microsoft via the landmark 2024 licensing/talent reverse-acquihire, and advocating Humanist Superintelligence containment norms in 2025–2026.
 
 - **Stated Worldview Tags**: `humanist-superintelligence` · `containment-governance` · `applied-consumer-ai` · `alignment-red-lines`
 

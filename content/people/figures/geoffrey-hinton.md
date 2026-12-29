@@ -31,7 +31,7 @@
 
 ## 2. Formative Background & Education / Mentors
 
-
+British-Canadian cognitive psychologist and computer scientist who persisted through multiple AI winters defending distributed neural representations and backpropagation against symbolic AI orthodoxy.
 
 - University of Cambridge (BA Experimental Psychology)
 - University of Edinburgh (PhD AI, Christopher Longuet-Higgins)
@@ -39,7 +39,7 @@
 
 ## 3. Observed Trajectory & Stated Worldview Tags
 
-
+Co-authored the 1986 backpropagation paper and AlexNet (2012) before departing Google in 2023 to issue public frontier-risk warnings; awarded the 2018 ACM Turing Award and the 2024 Nobel Prize in Physics.
 
 - **Stated Worldview Tags**: `connectionism` · `biological-inspiration` · `frontier-risk-warning` · `public-safety-advocacy`
 

@@ -31,14 +31,14 @@
 
 ## 2. Formative Background & Education / Mentors
 
-
+Chinese mechatronics engineer born in Ningbo who built his first small bipedal robot as an undergraduate using roughly 200 RMB of parts, focused his thesis on brushless DC motor controllers, and developed the low-cost XDog quadruped during graduate school before founding Unitree Robotics in Hangzhou (2016).
 
 - Zhejiang Sci-Tech University (BEng Mechatronics)
 - Shanghai University (MEng Mechatronics)
 
 ## 3. Observed Trajectory & Stated Worldview Tags
 
-
+Scaled Unitree into a global retail and industrial leader in quadrupeds and low-cost humanoids (G1 at ~$16,000 target ASP vs. ~$9,000 est. BOM, ~10,000 verified annual shipments against 20,000 claimed), appeared in the front row at Xi Jinping January 2025 business symposium, and was named to TIME100 AI (2025).
 
 - **Stated Worldview Tags**: `radical-hardware-cost-compression` · `in-house-actuator-design` · `pragmatic-staged-ai-readiness` · `mechatronics-first`
 

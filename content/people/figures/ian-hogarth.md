@@ -31,14 +31,14 @@
 
 ## 2. Formative Background & Education / Mentors
 
-
+British entrepreneur and investor who co-founded live-music platform Songkick (2007), co-authored the annual State of AI Report (2018-present), and co-founded deep-tech VC Plural Platform (2021) before entering public AI safety governance.
 
 - University of Cambridge (BA/MEng Information Engineering, Machine Learning specialization)
 - Tsinghua University (visiting study)
 
 ## 3. Observed Trajectory & Stated Worldview Tags
 
-
+Appointed Chair of the UK AI Foundation Model Taskforce (later AI Safety Institute, 2023) ahead of the Bletchley Park Summit, and led its February 2025 recasting as the UK AI Security Institute (AISI) sharpened around bio, cyber, and criminal-misuse national-security evaluations.
 
 - **Stated Worldview Tags**: `state-backed-evaluations` · `national-security-refocus` · `pragmatic-frontier-monitoring` · `european-deep-tech-capacity`
 

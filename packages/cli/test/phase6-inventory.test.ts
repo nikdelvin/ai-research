@@ -1,7 +1,7 @@
 import { Database } from 'bun:sqlite'
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { createHash } from 'node:crypto'
-import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { copyFileSync, cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { buildDatabase } from '../src/db-builder.ts'
@@ -287,6 +287,117 @@ describe('phase6-inventory — 7-domain Phase 6 epistemic coverage & zero-gap lo
       expect(findFig('jensen-huang')?.cells.org_affiliations?.state).toBe('unfilled_gap')
     } finally {
       rmSync(tmpNeg, { recursive: true, force: true })
+    }
+  }, 30_000)
+
+  test('Phase 6 Red-Team R1 (D1–D2): Domain G hard-fails on dropped dossier bio/trajectory prose, blank-section holes, and false-isolate labeling', () => {
+    const tmpRoot = mkdtempSync(join(tmpdir(), 'ai-research-p6-inv-d1d2-'))
+    try {
+      mkdirSync(join(tmpRoot, 'content'), { recursive: true })
+      symlinkSync(join(REPO_ROOT, 'data'), join(tmpRoot, 'data'))
+      symlinkSync(join(REPO_ROOT, '.cache'), join(tmpRoot, '.cache'))
+      symlinkSync(join(REPO_ROOT, 'content', 'sources'), join(tmpRoot, 'content', 'sources'))
+      cpSync(join(REPO_ROOT, 'content', 'people'), join(tmpRoot, 'content', 'people'), { recursive: true })
+
+      const db = new Database(sharedDbPath, { readonly: true })
+      let samBio = ''
+      let darioTraj = ''
+      try {
+        samBio =
+          (
+            db.query("SELECT formative_background_summary FROM key_figures WHERE id = 'sam-altman'").get() as {
+              formative_background_summary: string
+            } | null
+          )?.formative_background_summary.trim() ?? ''
+        darioTraj =
+          (
+            db.query("SELECT personal_growth_trajectory FROM key_figures WHERE id = 'dario-amodei'").get() as {
+              personal_growth_trajectory: string
+            } | null
+          )?.personal_growth_trajectory.trim() ?? ''
+      } finally {
+        db.close()
+      }
+      expect(samBio.length).toBeGreaterThan(20)
+      expect(darioTraj.length).toBeGreaterThan(20)
+
+      const samPath = join(tmpRoot, 'content', 'people', 'figures', 'sam-altman.md')
+      writeFileSync(samPath, readFileSync(samPath, 'utf-8').replace(samBio, 'REDACTED_BIO'), 'utf-8')
+
+      const darioPath = join(tmpRoot, 'content', 'people', 'figures', 'dario-amodei.md')
+      writeFileSync(darioPath, readFileSync(darioPath, 'utf-8').replace(darioTraj, 'REDACTED_TRAJ'), 'utf-8')
+
+      const hintonPath = join(tmpRoot, 'content', 'people', 'figures', 'geoffrey-hinton.md')
+      writeFileSync(
+        hintonPath,
+        readFileSync(hintonPath, 'utf-8').replace(
+          '## 2. Formative Background & Education / Mentors\n\n',
+          '## 2. Formative Background & Education / Mentors\n\n\n\n'
+        ),
+        'utf-8'
+      )
+
+      const ilyaPath = join(tmpRoot, 'content', 'people', 'figures', 'ilya-sutskever.md')
+      writeFileSync(
+        ilyaPath,
+        readFileSync(ilyaPath, 'utf-8').replace(
+          /\| \*\*Brandes Betweenness Rank \/ Raw \/ Norm\*\* \|.*$/m,
+          '| **Brandes Betweenness Rank / Raw / Norm** | `0.00` *(isolated — no edges in 59-node graph)* |'
+        ),
+        'utf-8'
+      )
+
+      const hockPath = join(tmpRoot, 'content', 'people', 'figures', 'hock-tan.md')
+      writeFileSync(
+        hockPath,
+        readFileSync(hockPath, 'utf-8').replace('unique neighbors: `3`', 'unique neighbors: `0`'),
+        'utf-8'
+      )
+
+      const readmePath = join(tmpRoot, 'content', 'people', 'README.md')
+      writeFileSync(
+        readmePath,
+        readFileSync(readmePath, 'utf-8').replace(/(\| `hock-tan` \|[^\n]*?)#16 \(`66\.50`\)/, '$1iso (`0.00`)'),
+        'utf-8'
+      )
+
+      const tampered = buildPhase6CoverageInventory(tmpRoot, sharedDbPath)
+      const cellOf = (entityId: string) =>
+        tampered.rows.find((r) => r.domain === 'ring3b_dossiers_and_monographs' && r.entity_id === entityId)?.cells
+          .portability_and_hygiene
+
+      expect(cellOf('content/people/figures/sam-altman.md')).toEqual({
+        state: 'unfilled_gap',
+        reason: null,
+        display: 'missing_formative_prose'
+      })
+      expect(cellOf('content/people/figures/dario-amodei.md')).toEqual({
+        state: 'unfilled_gap',
+        reason: null,
+        display: 'missing_trajectory_prose'
+      })
+      expect(cellOf('content/people/figures/geoffrey-hinton.md')).toEqual({
+        state: 'unfilled_gap',
+        reason: null,
+        display: 'blank_section_hole'
+      })
+      expect(cellOf('content/people/figures/ilya-sutskever.md')).toEqual({
+        state: 'unfilled_gap',
+        reason: null,
+        display: 'false_isolate_dossier'
+      })
+      expect(cellOf('content/people/figures/hock-tan.md')).toEqual({
+        state: 'unfilled_gap',
+        reason: null,
+        display: 'false_isolate_dossier'
+      })
+      expect(cellOf('content/people/README.md')).toEqual({
+        state: 'unfilled_gap',
+        reason: null,
+        display: 'false_isolate_in_readme'
+      })
+    } finally {
+      rmSync(tmpRoot, { recursive: true, force: true })
     }
   }, 30_000)
 })

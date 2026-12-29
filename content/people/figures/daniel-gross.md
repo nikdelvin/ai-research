@@ -19,8 +19,8 @@
 | **Affiliated Organizations** | `safe-superintelligence`, `y-combinator`, `apple` (CIK `0000320193`) |
 | **Canonical Dossier Path** | `content/people/figures/daniel-gross.md` |
 | **Network Component (`P6.04`)** | Western Giant Component (`55/57` connected, `93.2%` of all `59`) |
-| **Degree (In / Out / Total)** | `2` / `2` / **`4`** *(unique neighbors: `0`, cohorts touched: `0`)* |
-| **Brandes Betweenness Rank / Raw / Norm** | `0.00` *(isolated — no edges in 59-node graph)* |
+| **Degree (In / Out / Total)** | `2` / `2` / **`4`** *(unique neighbors: `3`, cohorts touched: `4`)* |
+| **Brandes Betweenness Rank / Raw / Norm** | Rank **`#26`** / `59` · raw **`21.34`** · norm `0.0129` |
 | **Schism/Lit. & Capital/SPOF Edges** | `0` schism/litigation · `1` capital/SPOF |
 | **Stance Shifts (`P6.05`: Total = C / E / R)** | **`1`** = `0` `consistent` / `0` `evolved_openly` / `1` `reversed_or_diverged` |
 | **Org Models / Open-Weight (`Ring 1A`)** | `95` total (`71` open-weight) |
@@ -31,14 +31,14 @@
 
 ## 2. Formative Background & Education / Mentors
 
-
+Born in 1991 in Jerusalem, Gross co-founded search startup Cue (acquired by Apple, 2013), led AI/ML product initiatives at Apple, served as a Y Combinator partner, and became a prolific AI angel/seed investor (CoreWeave, Perplexity, Character.AI, Figma, GitHub, AI Grant).
 
 - Y Combinator (founder Cue, later YC Partner)
 - Apple (AI & Search leadership)
 
 ## 3. Observed Trajectory & Stated Worldview Tags
 
-
+Co-founded Safe Superintelligence Inc. (SSI) as CEO alongside Ilya Sutskever and Daniel Levy in June 2024 and co-led NFDG with Nat Friedman; exited SSI in June 2025 to join Meta Platforms leading Meta Compute following Meta unsuccessful bid to acquire SSI outright.
 
 - **Stated Worldview Tags**: `compute-first-bottleneck` · `talent-density-acceleration` · `early-stage-ai-grantmaking` · `infrastructure-pragmatism`
 

@@ -19,8 +19,8 @@
 | **Affiliated Organizations** | `uc-berkeley` |
 | **Canonical Dossier Path** | `content/people/figures/masayoshi-son.md` |
 | **Network Component (`P6.04`)** | Western Giant Component (`55/57` connected, `93.2%` of all `59`) |
-| **Degree (In / Out / Total)** | `0` / `2` / **`2`** *(unique neighbors: `0`, cohorts touched: `0`)* |
-| **Brandes Betweenness Rank / Raw / Norm** | `0.00` *(isolated — no edges in 59-node graph)* |
+| **Degree (In / Out / Total)** | `0` / `2` / **`2`** *(unique neighbors: `2`, cohorts touched: `4`)* |
+| **Brandes Betweenness Rank / Raw / Norm** | Rank **`#20`** / `59` · raw **`53.00`** · norm `0.0321` |
 | **Schism/Lit. & Capital/SPOF Edges** | `0` schism/litigation · `2` capital/SPOF |
 | **Stance Shifts (`P6.05`: Total = C / E / R)** | **`1`** = `0` `consistent` / `0` `evolved_openly` / `1` `reversed_or_diverged` |
 | **Org Models / Open-Weight (`Ring 1A`)** | `0` total (`0` open-weight) |
@@ -31,13 +31,13 @@
 
 ## 2. Formative Background & Education / Mentors
 
-
+Born in 1957 in Tosu, Saga Prefecture, Japan to a Zainichi Korean family, Son studied economics at UC Berkeley before founding SoftBank in 1981 and orchestrating landmark concentrated venture bets spanning Yahoo!, Alibaba, Sprint, Arm Holdings, and the $100B Vision Fund.
 
 - UC Berkeley (BA Economics, 1980)
 
 ## 3. Observed Trajectory & Stated Worldview Tags
 
-
+Following Vision Fund write-downs (2019-2022) and Arm IPO recovery (2023), executed an all-in 2024-2026 AI pivot anchored in Arm compute IP, large-scale OpenAI equity commitments, and the Stargate U.S. AI infrastructure initiative.
 
 - **Stated Worldview Tags**: `ultra-concentrated-conviction` · `30-year-singularity-horizon` · `debt-amplified-scale` · `sovereign-co-investment`
 

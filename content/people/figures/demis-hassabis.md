@@ -31,14 +31,14 @@
 
 ## 2. Formative Background & Education / Mentors
 
-
+British chess prodigy, game designer, and cognitive neuroscientist who co-founded DeepMind (2010) to solve intelligence and apply it to fundamental science.
 
 - University of Cambridge (BA Computer Science)
 - UCL (PhD Cognitive Neuroscience, Eleanor Maguire)
 
 ## 3. Observed Trajectory & Stated Worldview Tags
 
-
+Guided AlphaGo (2016) and AlphaFold (2020–2024, winning the 2024 Nobel Prize in Chemistry with John Jumper), unified Google Brain and DeepMind in 2023, and serves as CEO/co-founder of Isomorphic Labs and Chief Scientist of Alphabet.
 
 - **Stated Worldview Tags**: `scientific-discovery-first` · `neuroscience-inspired-ai` · `methodical-rigor` · `long-horizon-agi`
 

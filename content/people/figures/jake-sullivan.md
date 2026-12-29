@@ -19,8 +19,8 @@
 | **Affiliated Organizations** | `harvard-university`, `yale-university`, `university-of-oxford` |
 | **Canonical Dossier Path** | `content/people/figures/jake-sullivan.md` |
 | **Network Component (`P6.04`)** | Western Giant Component (`55/57` connected, `93.2%` of all `59`) |
-| **Degree (In / Out / Total)** | `1` / `0` / **`1`** *(unique neighbors: `0`, cohorts touched: `0`)* |
-| **Brandes Betweenness Rank / Raw / Norm** | `0.00` *(isolated — no edges in 59-node graph)* |
+| **Degree (In / Out / Total)** | `1` / `0` / **`1`** *(unique neighbors: `1`, cohorts touched: `1`)* |
+| **Brandes Betweenness Rank / Raw / Norm** | Rank **`#50`** / `59` · raw **`0.00`** · norm `0.0000` |
 | **Schism/Lit. & Capital/SPOF Edges** | `0` schism/litigation · `0` capital/SPOF |
 | **Stance Shifts (`P6.05`: Total = C / E / R)** | **`1`** = `1` `consistent` / `0` `evolved_openly` / `0` `reversed_or_diverged` |
 | **Org Models / Open-Weight (`Ring 1A`)** | `0` total (`0` open-weight) |
@@ -31,14 +31,14 @@
 
 ## 2. Formative Background & Education / Mentors
 
-
+Born November 28, 1976, Sullivan served as Deputy Chief of Staff to Secretary of State Hillary Clinton, Director of Policy Planning, and National Security Advisor to Vice President Biden before serving as the 28th U.S. National Security Advisor (January 2021-January 2025).
 
 - Yale University (BA & JD Law)
 - University of Oxford Magdalen College (MPhil, Rhodes Scholar)
 
 ## 3. Observed Trajectory & Stated Worldview Tags
 
-
+Articulated the small-yard, high-fence doctrine (September 2022) and April 2023 Brookings economic-security framework linking compute export controls, CHIPS industrial policy, and EO 14110 (88 FR 75191, Nov 2023); post-term became Kissinger Professor of the Practice at Harvard Kennedy School / Belfer Center.
 
 - **Stated Worldview Tags**: `small-yard-high-fence` · `economic-security-doctrine` · `allied-supply-chain-resilience` · `executive-ai-governance`
 

@@ -1,7 +1,7 @@
 # Ring 2 Master Index — Physical Infrastructure, SPOF DAG, Capital Markets & Macro Demand (`content/macro/`)
 
 > **Academic Research & Non-Investment-Advice Notice**: Every dossier in `content/macro/` constitutes strictly reproducible academic economic, industrial-organization, and physical-infrastructure research anchored to public filings (`SEC EDGAR`), government statistical agencies (`FRED`, `BLS`, `BEA`, `USGS`, `LBNL`, `EIA`), central-bank stability reports (`BIS`, `Federal Reserve`), and `CC-BY-4.0` datasets (`Epoch AI`). Nothing in this directory is financial, legal, or investment advice.  
-> **Live Canonical Snapshot**: `21` Ring 2 monographs (`P4.03`–`P4.23`, `0` retired files) · `22` Ring 2 SQL views (`dist/ai-research.sqlite`) · **`19/19` `supply_chokepoints` audited** (`16` Ring 2 + `3` Layer-6 Ring 2B robotics completed in `P5.03`) · `8/8` `historical_bubbles` · **`1,996`** repository `PrimarySource` records (`100.0%` local `.md`).
+> **Live Canonical Snapshot**: `21` Ring 2 monographs (`P4.03`–`P4.23`, `0` retired files) · `22` Ring 2 SQL views (`dist/ai-research.sqlite`) · **`19/19` `supply_chokepoints` audited** (`16` Ring 2 + `3` Layer-6 Ring 2B robotics completed in `P5.03`) · `8/8` `historical_bubbles` · **`2,286`** repository `PrimarySource` records (`100.0%` local `.md`).
 
 ---
 

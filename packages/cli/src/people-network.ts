@@ -110,6 +110,7 @@ export interface PeopleNetworkReport {
   readonly cohortAdjacencyPrimary: Readonly<Record<FigureCohort, Readonly<Record<FigureCohort, number>>>>
   readonly cohortAdjacencyAllPairs: Readonly<Record<FigureCohort, Readonly<Record<FigureCohort, number>>>>
   readonly topHubs: readonly HubMetrics[]
+  readonly allNodeMetrics: readonly HubMetrics[]
   readonly top5BetweennessSharePct: number
   readonly totalBetweennessSum: number
   readonly weaklyConnectedComponents: readonly ConnectedComponentSummary[]
@@ -680,6 +681,7 @@ export const analyzePeopleNetwork = (db: Database): PeopleNetworkReport => {
     cohortAdjacencyPrimary,
     cohortAdjacencyAllPairs,
     topHubs,
+    allNodeMetrics: allHubs,
     top5BetweennessSharePct,
     totalBetweennessSum: round(totalBetweennessSum, 2),
     weaklyConnectedComponents,

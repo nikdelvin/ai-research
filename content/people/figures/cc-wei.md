@@ -31,7 +31,7 @@
 
 ## 2. Formative Background & Education / Mentors
 
-
+Taiwanese semiconductor device physicist who earned his PhD at Yale (1985), worked at Texas Instruments, STMicroelectronics, and Chartered Semiconductor (SVP Technology), and joined TSMC in 1998 climbing through southern Taiwan fab operations and business development.
 
 - National Chiao Tung University (NCTU / now NYCU, BS & MS EE)
 - Yale University (PhD EE, 1985)
@@ -39,7 +39,7 @@
 
 ## 3. Observed Trajectory & Stated Worldview Tags
 
-
+Served as Co-COO (2012–2013), President & Co-CEO (2013–2018), sole CEO (June 2018–June 2024), and was elected Chairman & CEO in June 2024 (per TSMC FY2023 Form 20-F and executive directory), scaling FY2025 revenue to $121.423B and CapEx to $40.561B while expanding CoWoS packaging and overseas fabs.
 
 - **Stated Worldview Tags**: `customer-trust-neutrality` · `disciplined-capex-execution` · `cautious-demand-verification` · `co-packaged-scaling`
 

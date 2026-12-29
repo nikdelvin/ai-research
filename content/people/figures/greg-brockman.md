@@ -19,19 +19,19 @@
 | **Affiliated Organizations** | `mit`, `harvard-university` |
 | **Canonical Dossier Path** | `content/people/figures/greg-brockman.md` |
 | **Network Component (`P6.04`)** | Western Giant Component (`55/57` connected, `93.2%` of all `59`) |
-| **Degree (In / Out / Total)** | `3` / `3` / **`6`** *(unique neighbors: `0`, cohorts touched: `0`)* |
-| **Brandes Betweenness Rank / Raw / Norm** | `0.00` *(isolated — no edges in 59-node graph)* |
+| **Degree (In / Out / Total)** | `3` / `3` / **`6`** *(unique neighbors: `5`, cohorts touched: `4`)* |
+| **Brandes Betweenness Rank / Raw / Norm** | Rank **`#39`** / `59` · raw **`0.00`** · norm `0.0000` |
 | **Schism/Lit. & Capital/SPOF Edges** | `1` schism/litigation · `0` capital/SPOF |
 | **Stance Shifts (`P6.05`: Total = C / E / R)** | **`1`** = `0` `consistent` / `0` `evolved_openly` / `1` `reversed_or_diverged` |
 | **Org Models / Open-Weight (`Ring 1A`)** | `116` total (`12` open-weight) |
 | **Org Claim Audits (`P4.25`/`P5.03`)** | `8` total (`3` inflated/falsified) |
-| **Org Structured Deals (`P4.14`–`P4.17`)** | `1` deals ($15.10B) |
+| **Org Structured Deals (`P4.14`–`P4.17`)** | `1` deal ($15.10B) |
 | **Org Latest Filing / CapEx / SBC-Adj FCF** | — |
 | **Org Verified Robot Shipments Max (`Ring 2B`)** | — |
 
 ## 2. Formative Background & Education / Mentors
 
-
+Former Stripe CTO and Chemistry Olympiad medalist who left Stripe in 2015 to co-found OpenAI as founding CTO and President, recruiting the core initial engineering and research roster.
 
 - Harvard University (attended)
 - MIT (attended)
@@ -39,7 +39,7 @@
 
 ## 3. Observed Trajectory & Stated Worldview Tags
 
-
+Built OpenAI engineering and distributed-training execution from founding through GPT-4 and ChatGPT; briefly resigned in solidarity during the November 2023 board crisis before returning to steer scaled infrastructure and product execution under OpenAI Group PBC.
 
 - **Stated Worldview Tags**: `engineering-execution` · `distributed-systems-scale` · `iterative-deployment` · `infrastructure-velocity`
 

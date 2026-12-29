@@ -19,8 +19,8 @@
 | **Affiliated Organizations** | `grenoble-inp` |
 | **Canonical Dossier Path** | `content/people/figures/christophe-fouquet.md` |
 | **Network Component (`P6.04`)** | Western Giant Component (`55/57` connected, `93.2%` of all `59`) |
-| **Degree (In / Out / Total)** | `1` / `1` / **`2`** *(unique neighbors: `0`, cohorts touched: `0`)* |
-| **Brandes Betweenness Rank / Raw / Norm** | `0.00` *(isolated — no edges in 59-node graph)* |
+| **Degree (In / Out / Total)** | `1` / `1` / **`2`** *(unique neighbors: `2`, cohorts touched: `2`)* |
+| **Brandes Betweenness Rank / Raw / Norm** | Rank **`#24`** / `59` · raw **`26.00`** · norm `0.0157` |
 | **Schism/Lit. & Capital/SPOF Edges** | `0` schism/litigation · `1` capital/SPOF |
 | **Stance Shifts (`P6.05`: Total = C / E / R)** | **`1`** = `1` `consistent` / `0` `evolved_openly` / `0` `reversed_or_diverged` |
 | **Org Models / Open-Weight (`Ring 1A`)** | `0` total (`0` open-weight) |
@@ -31,14 +31,14 @@
 
 ## 2. Formative Background & Education / Mentors
 
-
+French semiconductor physicist who spent 15+ years ascending ASML Applications, EUV (EVP 2018–2022), and Chief Business Officer (2022–2024) ranks after prior metrology leadership at KLA-Tencor and Applied Materials.
 
 - Grenoble INP (MS Physics)
 - Prior equipment roles at KLA-Tencor (2003–2008) & Applied Materials
 
 ## 3. Observed Trajectory & Stated Worldview Tags
 
-
+Appointed President, CEO, and Chair of ASML Board of Management at the April 2024 AGM succeeding Peter Wennink and Martin van den Brink (term expiring 2028); oversaw installation of the first High-NA EUV scanner (TWINSCAN EXE:5000, 0.55 NA), scaled FY2025 sales to $36.912B ($12.525B FCF), and was appointed Non-Executive Director of Airbus S.E. effective October 1, 2026.
 
 - **Stated Worldview Tags**: `precision-systems-engineering` · `european-industrial-autonomy` · `pragmatic-trade-realism` · `supplier-web-stewardship`
 

@@ -31,14 +31,14 @@
 
 ## 2. Formative Background & Education / Mentors
 
-
+Canadian computer scientist who built Mila in Montreal into an open academic institute outside Silicon Valley industrial control while co-pioneering neural language models and attention mechanisms.
 
 - McGill University (PhD Computer Science)
 - MIT / AT&T Bell Labs (postdoc with Yann LeCun)
 
 ## 3. Observed Trajectory & Stated Worldview Tags
 
-
+Transitioned from unconditional open-academic publishing toward chairing the 2025 International AI Safety Report and proposing non-agentic Scientist AI architectures; reached over one million Google Scholar citations in November 2025.
 
 - **Stated Worldview Tags**: `open-academia` · `precautionary-safety` · `international-governance` · `scientist-ai`
 

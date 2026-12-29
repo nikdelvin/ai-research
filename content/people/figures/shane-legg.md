@@ -19,8 +19,8 @@
 | **Affiliated Organizations** | `alphabet` (CIK `0001652044`), `idsia` |
 | **Canonical Dossier Path** | `content/people/figures/shane-legg.md` |
 | **Network Component (`P6.04`)** | Western Giant Component (`55/57` connected, `93.2%` of all `59`) |
-| **Degree (In / Out / Total)** | `3` / `0` / **`3`** *(unique neighbors: `0`, cohorts touched: `0`)* |
-| **Brandes Betweenness Rank / Raw / Norm** | `0.00` *(isolated — no edges in 59-node graph)* |
+| **Degree (In / Out / Total)** | `3` / `0` / **`3`** *(unique neighbors: `3`, cohorts touched: `3`)* |
+| **Brandes Betweenness Rank / Raw / Norm** | Rank **`#18`** / `59` · raw **`53.00`** · norm `0.0321` |
 | **Schism/Lit. & Capital/SPOF Edges** | `0` schism/litigation · `0` capital/SPOF |
 | **Stance Shifts (`P6.05`: Total = C / E / R)** | **`1`** = `1` `consistent` / `0` `evolved_openly` / `0` `reversed_or_diverged` |
 | **Org Models / Open-Weight (`Ring 1A`)** | `206` total (`38` open-weight) |
@@ -31,7 +31,7 @@
 
 ## 2. Formative Background & Education / Mentors
 
-
+New Zealand-born theoretical AI scientist trained under Marcus Hutter at IDSIA (Switzerland), co-authoring the formal definition of universal machine intelligence (2007) before co-founding DeepMind in 2010.
 
 - University of Waikato (BCMS)
 - University of Auckland (MSc, Cristian Calude)
@@ -39,7 +39,7 @@
 
 ## 3. Observed Trajectory & Stated Worldview Tags
 
-
+Transitioned from theoretical AGI formalization (AIXI/Solomonoff induction lineage) to stewarding Google DeepMind Frontier Safety Framework and AGI readiness as Chief AGI Scientist.
 
 - **Stated Worldview Tags**: `universal-intelligence` · `agi-formalism` · `frontier-safety-framework` · `scientific-caution`
 

@@ -19,8 +19,8 @@
 | **Affiliated Organizations** | `google-deepmind` (CIK `0001652044`), `inria` |
 | **Canonical Dossier Path** | `content/people/figures/arthur-mensch.md` |
 | **Network Component (`P6.04`)** | Western Giant Component (`55/57` connected, `93.2%` of all `59`) |
-| **Degree (In / Out / Total)** | `3` / `0` / **`3`** *(unique neighbors: `0`, cohorts touched: `0`)* |
-| **Brandes Betweenness Rank / Raw / Norm** | `0.00` *(isolated — no edges in 59-node graph)* |
+| **Degree (In / Out / Total)** | `3` / `0` / **`3`** *(unique neighbors: `3`, cohorts touched: `4`)* |
+| **Brandes Betweenness Rank / Raw / Norm** | Rank **`#23`** / `59` · raw **`38.79`** · norm `0.0235` |
 | **Schism/Lit. & Capital/SPOF Edges** | `0` schism/litigation · `2` capital/SPOF |
 | **Stance Shifts (`P6.05`: Total = C / E / R)** | **`1`** = `0` `consistent` / `1` `evolved_openly` / `0` `reversed_or_diverged` |
 | **Org Models / Open-Weight (`Ring 1A`)** | `31` total (`25` open-weight) |
@@ -31,7 +31,7 @@
 
 ## 2. Formative Background & Education / Mentors
 
-
+French machine-learning scientist who researched optimal transport, stochastic optimization, Chinchilla scaling laws, and Flamingo at DeepMind Paris before co-founding Mistral AI in 2023.
 
 - Ecole Polytechnique
 - ENS Paris-Saclay
@@ -40,7 +40,7 @@
 
 ## 3. Observed Trajectory & Stated Worldview Tags
 
-
+Built Mistral AI into Europe leading independent frontier lab, evolving from Apache-2.0 open-weight releases (Mistral 7B, Mixtral) toward a hybrid open-weight and sovereign enterprise platform.
 
 - **Stated Worldview Tags**: `european-ai-sovereignty` · `parameter-efficiency` · `pragmatic-open-commercial-hybrid` · `pro-innovation-eu-policy`
 

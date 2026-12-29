@@ -19,8 +19,8 @@
 | **Affiliated Organizations** | `openai`, `tesla` (CIK `0001318605`) |
 | **Canonical Dossier Path** | `content/people/figures/mira-murati.md` |
 | **Network Component (`P6.04`)** | Western Giant Component (`55/57` connected, `93.2%` of all `59`) |
-| **Degree (In / Out / Total)** | `3` / `0` / **`3`** *(unique neighbors: `0`, cohorts touched: `0`)* |
-| **Brandes Betweenness Rank / Raw / Norm** | `0.00` *(isolated — no edges in 59-node graph)* |
+| **Degree (In / Out / Total)** | `3` / `0` / **`3`** *(unique neighbors: `3`, cohorts touched: `4`)* |
+| **Brandes Betweenness Rank / Raw / Norm** | Rank **`#40`** / `59` · raw **`0.00`** · norm `0.0000` |
 | **Schism/Lit. & Capital/SPOF Edges** | `0` schism/litigation · `0` capital/SPOF |
 | **Stance Shifts (`P6.05`: Total = C / E / R)** | **`1`** = `0` `consistent` / `1` `evolved_openly` / `0` `reversed_or_diverged` |
 | **Org Models / Open-Weight (`Ring 1A`)** | `5` total (`4` open-weight) |
@@ -31,14 +31,14 @@
 
 ## 2. Formative Background & Education / Mentors
 
-
+Albanian-born mechanical engineer with prior roles at Zodiac Aerospace, Tesla (Model X), and Leap Motion who became OpenAI CTO overseeing ChatGPT, DALL-E, and GPT-4 deployment.
 
 - Colby College (BA)
 - Dartmouth College (BE Mechanical Engineering)
 
 ## 3. Observed Trajectory & Stated Worldview Tags
 
-
+Served as interim OpenAI CEO during the November 2023 crisis, exited OpenAI in September 2024, and launched Thinking Machines Lab PBC in February 2025 ($2B seed at $12B valuation in July 2025), shipping Apache-licensed open-weight Inkling models in 2026.
 
 - **Stated Worldview Tags**: `human-ai-collaboration` · `customizable-open-weights` · `multimodal-productization` · `research-engineering-alignment`
 

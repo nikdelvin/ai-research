@@ -19,8 +19,8 @@
 | **Affiliated Organizations** | `uiuc`, `meta-ai` (CIK `0001326801`) |
 | **Canonical Dossier Path** | `content/people/figures/marc-andreessen.md` |
 | **Network Component (`P6.04`)** | Western Giant Component (`55/57` connected, `93.2%` of all `59`) |
-| **Degree (In / Out / Total)** | `1` / `1` / **`2`** *(unique neighbors: `0`, cohorts touched: `0`)* |
-| **Brandes Betweenness Rank / Raw / Norm** | `0.00` *(isolated — no edges in 59-node graph)* |
+| **Degree (In / Out / Total)** | `1` / `1` / **`2`** *(unique neighbors: `2`, cohorts touched: `3`)* |
+| **Brandes Betweenness Rank / Raw / Norm** | Rank **`#32`** / `59` · raw **`4.70`** · norm `0.0028` |
 | **Schism/Lit. & Capital/SPOF Edges** | `0` schism/litigation · `1` capital/SPOF |
 | **Stance Shifts (`P6.05`: Total = C / E / R)** | **`1`** = `1` `consistent` / `0` `evolved_openly` / `0` `reversed_or_diverged` |
 | **Org Models / Open-Weight (`Ring 1A`)** | `0` total (`0` open-weight) |
@@ -31,13 +31,13 @@
 
 ## 2. Formative Background & Education / Mentors
 
-
+Born July 9, 1971 in Cedar Falls, Iowa, Andreessen co-authored the Mosaic web browser at UIUC NCSA, co-founded Netscape Communications (1994) and Opsware/Loudcloud, and co-founded Andreessen Horowitz (a16z) in 2009 with Ben Horowitz.
 
 - University of Illinois Urbana-Champaign (BS Computer Science, NCSA Mosaic)
 
 ## 3. Observed Trajectory & Stated Worldview Tags
 
-
+Transformed a16z into an institutional-scale VC and policy-lobbying platform backing open-weight AI, American dynamism defense tech, and frontier labs; published The Techno-Optimist Manifesto (October 2023) opposing regulatory slowdown and advocating open-source proliferation.
 
 - **Stated Worldview Tags**: `techno-optimism` · `open-weight-acceleration` · `anti-regulatory-capture` · `software-eats-the-world`
 

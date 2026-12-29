@@ -19,8 +19,8 @@
 | **Affiliated Organizations** | `idsia`, `tu-munich` |
 | **Canonical Dossier Path** | `content/people/figures/juergen-schmidhuber.md` |
 | **Network Component (`P6.04`)** | Western Giant Component (`55/57` connected, `93.2%` of all `59`) |
-| **Degree (In / Out / Total)** | `0` / `1` / **`1`** *(unique neighbors: `0`, cohorts touched: `0`)* |
-| **Brandes Betweenness Rank / Raw / Norm** | `0.00` *(isolated — no edges in 59-node graph)* |
+| **Degree (In / Out / Total)** | `0` / `1` / **`1`** *(unique neighbors: `1`, cohorts touched: `2`)* |
+| **Brandes Betweenness Rank / Raw / Norm** | Rank **`#51`** / `59` · raw **`0.00`** · norm `0.0000` |
 | **Schism/Lit. & Capital/SPOF Edges** | `0` schism/litigation · `0` capital/SPOF |
 | **Stance Shifts (`P6.05`: Total = C / E / R)** | **`1`** = `1` `consistent` / `0` `evolved_openly` / `0` `reversed_or_diverged` |
 | **Org Models / Open-Weight (`Ring 1A`)** | `0` total (`0` open-weight) |
@@ -31,14 +31,14 @@
 
 ## 2. Formative Background & Education / Mentors
 
-
+German computer scientist whose lab at TU Munich and IDSIA Switzerland co-invented Long Short-Term Memory (LSTM, 1997), linear Transformers predecessors, and formal theories of algorithmic curiosity.
 
 - TU Munich (Diploma & PhD Computer Science, Wilfried Brauer)
 - Sepp Hochreiter (co-inventor of LSTM)
 
 ## 3. Observed Trajectory & Stated Worldview Tags
 
-
+Moved from European academic stewardship at IDSIA and TU Munich to directing the AI Initiative at KAUST in Saudi Arabia while continuing to document priority claims across deep learning and universal AI.
 
 - **Stated Worldview Tags**: `recurrent-architectures` · `algorithmic-curiosity` · `universal-ai` · `historical-priority-rigor`
 

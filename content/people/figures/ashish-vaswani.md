@@ -19,8 +19,8 @@
 | **Affiliated Organizations** | `essential-ai`, `adept-ai`, `alphabet` (CIK `0001652044`) |
 | **Canonical Dossier Path** | `content/people/figures/ashish-vaswani.md` |
 | **Network Component (`P6.04`)** | Western Giant Component (`55/57` connected, `93.2%` of all `59`) |
-| **Degree (In / Out / Total)** | `2` / `0` / **`2`** *(unique neighbors: `0`, cohorts touched: `0`)* |
-| **Brandes Betweenness Rank / Raw / Norm** | `0.00` *(isolated — no edges in 59-node graph)* |
+| **Degree (In / Out / Total)** | `2` / `0` / **`2`** *(unique neighbors: `2`, cohorts touched: `3`)* |
+| **Brandes Betweenness Rank / Raw / Norm** | Rank **`#41`** / `59` · raw **`0.00`** · norm `0.0000` |
 | **Schism/Lit. & Capital/SPOF Edges** | `0` schism/litigation · `1` capital/SPOF |
 | **Stance Shifts (`P6.05`: Total = C / E / R)** | **`1`** = `1` `consistent` / `0` `evolved_openly` / `0` `reversed_or_diverged` |
 | **Org Models / Open-Weight (`Ring 1A`)** | `30` total (`20` open-weight) |
@@ -31,14 +31,14 @@
 
 ## 2. Formative Background & Education / Mentors
 
-
+Statistical machine-translation researcher who joined Google Brain and served as first author of Attention Is All You Need (2017), initiating the modern Transformer era.
 
 - Birla Institute of Technology, Mesra (BTech)
 - USC Information Sciences Institute (PhD CS, David Chiang & Liang Huang)
 
 ## 3. Observed Trajectory & Stated Worldview Tags
 
-
+Left Google Brain to co-found Adept AI and then serve as co-founder and CEO of Essential AI (2023) before Essential AI was acqui-hired by NVIDIA in June 2026.
 
 - **Stated Worldview Tags**: `architectural-innovation` · `open-scientific-tradition` · `self-attention-paradigm` · `efficiency-science`
 

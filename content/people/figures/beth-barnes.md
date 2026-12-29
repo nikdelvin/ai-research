@@ -31,14 +31,14 @@
 
 ## 2. Formative Background & Education / Mentors
 
-
+Former OpenAI alignment researcher who departed in 2022 to establish ARC Evals inside Paul Christiano Alignment Research Center before spinning the team out in December 2023 as independent nonprofit Model Evaluation and Threat Research (METR) in Berkeley, California.
 
 - Paul Christiano (Alignment Research Center / ARC Evals mentor)
 - OpenAI (former alignment researcher)
 
 ## 3. Observed Trajectory & Stated Worldview Tags
 
-
+Established autonomous-task time-horizon benchmarking (e.g., 50%/80% software-task horizon curves cited across Ring 1A and Ring 4) and led third-party pre-deployment evaluations for OpenAI (GPT-4o, o3, o4-mini, GPT-4.5) and Anthropic Claude families, plus independent post-incident audits in 2026.
 
 - **Stated Worldview Tags**: `empirical-capability-measurement` · `independent-third-party-evals` · `autonomy-horizon-tracking` · `transparency-over-hype`
 

@@ -19,8 +19,8 @@
 | **Affiliated Organizations** | `huawei`, `uestc` |
 | **Canonical Dossier Path** | `content/people/figures/peng-zhihui.md` |
 | **Network Component (`P6.04`)** | China Hardware Dyad (`peng-zhihui`, `ren-zhengfei`, outside Western giant) |
-| **Degree (In / Out / Total)** | `1` / `0` / **`1`** *(unique neighbors: `0`, cohorts touched: `0`)* |
-| **Brandes Betweenness Rank / Raw / Norm** | `0.00` *(isolated — no edges in 59-node graph)* |
+| **Degree (In / Out / Total)** | `1` / `0` / **`1`** *(unique neighbors: `1`, cohorts touched: `1`)* |
+| **Brandes Betweenness Rank / Raw / Norm** | Rank **`#54`** / `59` · raw **`0.00`** · norm `0.0000` |
 | **Schism/Lit. & Capital/SPOF Edges** | `0` schism/litigation · `0` capital/SPOF |
 | **Stance Shifts (`P6.05`: Total = C / E / R)** | **`1`** = `1` `consistent` / `0` `evolved_openly` / `0` `reversed_or_diverged` |
 | **Org Models / Open-Weight (`Ring 1A`)** | `0` total (`0` open-weight) |
@@ -31,14 +31,14 @@
 
 ## 2. Formative Background & Education / Mentors
 
-
+Chinese embedded-systems engineer and Bilibili hardware creator who joined Huawei via its Top Minds program (2020) working on AI projects before departing in December 2022 to co-found Shanghai-based AgiBot (Zhiyuan Robotics) in February 2023 alongside former Huawei executive Deng Taihua.
 
 - University of Electronic Science and Technology of China (UESTC)
 - Huawei Top Minds / Genius Youth Program (2020–2022)
 
 ## 3. Observed Trajectory & Stated Worldview Tags
 
-
+Directed AgiBot product and CTO roadmap across A-, X-, and G-Series humanoids and Genie Studio / GO-1 embodied models; AgiBot entered mass production in December 2024 (962 units by Dec 15, 2024), reached Guinness World Records walking >100 km with A2 in November 2025, and achieved ~12,000 verified annual shipments vs. 15,000 claimed (1.3x ratio in Ring 2B SQLite).
 
 - **Stated Worldview Tags**: `embodied-data-factories` · `open-robotics-ecosystems` · `rapid-industrial-scaling` · `maker-to-manufacturing`
 

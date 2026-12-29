@@ -31,7 +31,7 @@
 
 ## 2. Formative Background & Education / Mentors
 
-
+Born August 19, 1967 in Hyderabad, India, Nadella led Microsoft Cloud and Enterprise Group before succeeding Steve Ballmer as CEO (2014) and John W. Thompson as Chairman (2021), pivoting Microsoft around Azure hyperscale cloud and multi-year platform partnerships.
 
 - Manipal Institute of Technology (BEng Electrical Engineering)
 - University of Wisconsin-Milwaukee (MS Computer Science)
@@ -39,7 +39,7 @@
 
 ## 3. Observed Trajectory & Stated Worldview Tags
 
-
+Executed the multi-billion-dollar OpenAI strategic alliance and Azure compute integration, then hedged single-lab concentration by recruiting Mustafa Suleyman via the 2024 Inflection reverse-acquihire, backing Mistral, and deploying custom silicon while stewarding $80B+ annual infrastructure outlays.
 
 - **Stated Worldview Tags**: `growth-mindset-culture` · `platform-ecosystem-hedging` · `enterprise-copilot-distribution` · `disciplined-cloud-economics`
 

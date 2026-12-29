@@ -19,8 +19,8 @@
 | **Affiliated Organizations** | `mit`, `harvard-university` |
 | **Canonical Dossier Path** | `content/people/figures/hock-tan.md` |
 | **Network Component (`P6.04`)** | Western Giant Component (`55/57` connected, `93.2%` of all `59`) |
-| **Degree (In / Out / Total)** | `2` / `1` / **`3`** *(unique neighbors: `0`, cohorts touched: `0`)* |
-| **Brandes Betweenness Rank / Raw / Norm** | `0.00` *(isolated — no edges in 59-node graph)* |
+| **Degree (In / Out / Total)** | `2` / `1` / **`3`** *(unique neighbors: `3`, cohorts touched: `3`)* |
+| **Brandes Betweenness Rank / Raw / Norm** | Rank **`#16`** / `59` · raw **`66.50`** · norm `0.0402` |
 | **Schism/Lit. & Capital/SPOF Edges** | `0` schism/litigation · `3` capital/SPOF |
 | **Stance Shifts (`P6.05`: Total = C / E / R)** | **`1`** = `1` `consistent` / `0` `evolved_openly` / `0` `reversed_or_diverged` |
 | **Org Models / Open-Weight (`Ring 1A`)** | `0` total (`0` open-weight) |
@@ -31,7 +31,7 @@
 
 ## 2. Formative Background & Education / Mentors
 
-
+Malaysian-born American executive (Tan Hock Eng, Penang) educated at MIT and Harvard who led Integrated Circuit Systems (1999–2005) after finance roles at PepsiCo, GM, and Commodore, then became CEO of Avago Technologies / Broadcom Inc. in March 2006.
 
 - MIT (BS & MS Mechanical Engineering)
 - Harvard University (MBA)
@@ -39,7 +39,7 @@
 
 ## 3. Observed Trajectory & Stated Worldview Tags
 
-
+Executed one of technology history most disciplined serial M&A playbooks (Avago → Broadcom → VMware) while turning Broadcom into the dominant custom AI ASIC (XPU) and high-radix Ethernet optical-interconnect supplier alongside NVIDIA (DAG node nvidia-broadcom-optical: 85% concentration, 5-yr diversify lead time).
 
 - **Stated Worldview Tags**: `capital-allocation-discipline` · `franchise-durability` · `custom-xpu-interconnects` · `ma-operating-leverage`
 

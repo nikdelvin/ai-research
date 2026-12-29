@@ -19,8 +19,8 @@
 | **Affiliated Organizations** | `nyu`, `meta-ai` (CIK `0001326801`), `university-of-toronto` |
 | **Canonical Dossier Path** | `content/people/figures/yann-lecun.md` |
 | **Network Component (`P6.04`)** | Western Giant Component (`55/57` connected, `93.2%` of all `59`) |
-| **Degree (In / Out / Total)** | `1` / `2` / **`3`** *(unique neighbors: `0`, cohorts touched: `0`)* |
-| **Brandes Betweenness Rank / Raw / Norm** | `0.00` *(isolated — no edges in 59-node graph)* |
+| **Degree (In / Out / Total)** | `1` / `2` / **`3`** *(unique neighbors: `3`, cohorts touched: `4`)* |
+| **Brandes Betweenness Rank / Raw / Norm** | Rank **`#27`** / `59` · raw **`20.73`** · norm `0.0125` |
 | **Schism/Lit. & Capital/SPOF Edges** | `1` schism/litigation · `0` capital/SPOF |
 | **Stance Shifts (`P6.05`: Total = C / E / R)** | **`2`** = `2` `consistent` / `0` `evolved_openly` / `0` `reversed_or_diverged` |
 | **Org Models / Open-Weight (`Ring 1A`)** | `0` total (`0` open-weight) |
@@ -31,7 +31,7 @@
 
 ## 2. Formative Background & Education / Mentors
 
-
+French-American electrical engineer and pioneer of convolutional neural networks (LeNet) at Bell Labs who founded Meta FAIR as an open-research industrial laboratory in 2013.
 
 - ESIEE Paris (Engineer Diploma)
 - Sorbonne / UPMC (PhD Computer Science)
@@ -40,7 +40,7 @@
 
 ## 3. Observed Trajectory & Stated Worldview Tags
 
-
+Maintained a decade-long commitment to open research and non-autoregressive world models (JEPA); departed Meta Platforms in November 2025 and co-founded Paris-based Advanced Machine Intelligence Labs (AMI Labs) in December 2025 with a $1.03B seed round.
 
 - **Stated Worldview Tags**: `open-source-ai` · `world-models-jepa` · `anti-regulatory-capture` · `llm-scaling-skeptic`
 

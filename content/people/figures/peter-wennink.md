@@ -19,8 +19,8 @@
 | **Affiliated Organizations** | `[]` *(none recorded in canonical `affiliated_org_ids`)* |
 | **Canonical Dossier Path** | `content/people/figures/peter-wennink.md` |
 | **Network Component (`P6.04`)** | Western Giant Component (`55/57` connected, `93.2%` of all `59`) |
-| **Degree (In / Out / Total)** | `0` / `2` / **`2`** *(unique neighbors: `0`, cohorts touched: `0`)* |
-| **Brandes Betweenness Rank / Raw / Norm** | `0.00` *(isolated — no edges in 59-node graph)* |
+| **Degree (In / Out / Total)** | `0` / `2` / **`2`** *(unique neighbors: `2`, cohorts touched: `1`)* |
+| **Brandes Betweenness Rank / Raw / Norm** | Rank **`#38`** / `59` · raw **`0.50`** · norm `0.0003` |
 | **Schism/Lit. & Capital/SPOF Edges** | `0` schism/litigation · `1` capital/SPOF |
 | **Stance Shifts (`P6.05`: Total = C / E / R)** | **`1`** = `0` `consistent` / `1` `evolved_openly` / `0` `reversed_or_diverged` |
 | **Org Models / Open-Weight (`Ring 1A`)** | `0` total (`0` open-weight) |
@@ -31,14 +31,14 @@
 
 ## 2. Formative Background & Education / Mentors
 
-
+Dutch chartered accountant and former Deloitte partner who joined ASML as EVP & CFO (1999), co-architecting customer co-investment funding for EUV development alongside long-time CTO Martin van den Brink before becoming ASML President & CEO (2013–2024).
 
 - NIVRA registered auditor (Netherlands)
 - Deloitte (partner, 1993)
 
 ## 3. Observed Trajectory & Stated Worldview Tags
 
-
+Steered ASML through the commercialization of 0.33 NA EUV into a 100% global monopoly before retiring at the April 2024 AGM (succeeded by Christophe Fouquet); transitioned to European industrial-policy and governance roles including Chairman of the Supervisory Board of Heineken N.V. (April 2025) and authoring the Dutch government-commissioned Wennink Report on future prosperity and tech investment (December 2025, with 2026 follow-up letter to the Prime Minister).
 
 - **Stated Worldview Tags**: `euv-co-investment-capitalism` · `european-competitiveness` · `free-trade-realism` · `long-term-infra-investment`
 

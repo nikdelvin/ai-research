@@ -31,7 +31,7 @@
 
 ## 2. Formative Background & Education / Mentors
 
-
+Born June 10, 1972 in India, Pichai trained as a materials engineer and worked briefly at McKinsey before joining Google (2004) to lead Chrome, ChromeOS, Google Drive, and Android, becoming CEO of Google (2015) and Alphabet Inc. (2019).
 
 - IIT Kharagpur (BTech Metallurgical Engineering)
 - Stanford University (MS Materials Science)
@@ -39,7 +39,7 @@
 
 ## 3. Observed Trajectory & Stated Worldview Tags
 
-
+Declared Google AI-first in 2016 and scaled proprietary TPU silicon; navigated the post-ChatGPT inflection by unifying Google Brain and DeepMind under Demis Hassabis (2023), integrating AI Overviews into Search, and pushing Alphabet FY2025 CapEx to $91.447B ($402.836B revenue, $73.266B FCF).
 
 - **Stated Worldview Tags**: `full-stack-tpu-integration` · `cautious-incumbent-stewardship` · `search-ecosystem-transition` · `broad-product-distribution`
 

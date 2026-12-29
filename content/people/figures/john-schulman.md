@@ -19,8 +19,8 @@
 | **Affiliated Organizations** | `openai`, `anthropic` (CIK `0002130357`), `uc-berkeley` |
 | **Canonical Dossier Path** | `content/people/figures/john-schulman.md` |
 | **Network Component (`P6.04`)** | Western Giant Component (`55/57` connected, `93.2%` of all `59`) |
-| **Degree (In / Out / Total)** | `6` / `2` / **`8`** *(unique neighbors: `0`, cohorts touched: `0`)* |
-| **Brandes Betweenness Rank / Raw / Norm** | `0.00` *(isolated — no edges in 59-node graph)* |
+| **Degree (In / Out / Total)** | `6` / `2` / **`8`** *(unique neighbors: `7`, cohorts touched: `5`)* |
+| **Brandes Betweenness Rank / Raw / Norm** | Rank **`#30`** / `59` · raw **`9.22`** · norm `0.0056` |
 | **Schism/Lit. & Capital/SPOF Edges** | `0` schism/litigation · `0` capital/SPOF |
 | **Stance Shifts (`P6.05`: Total = C / E / R)** | **`1`** = `0` `consistent` / `1` `evolved_openly` / `0` `reversed_or_diverged` |
 | **Org Models / Open-Weight (`Ring 1A`)** | `5` total (`4` open-weight) |
@@ -31,14 +31,14 @@
 
 ## 2. Formative Background & Education / Mentors
 
-
+Reinforcement-learning scientist trained under Pieter Abbeel at UC Berkeley who co-founded OpenAI and led development of Proximal Policy Optimization (PPO, 2017) and ChatGPT RLHF post-training.
 
 - Caltech (BS Physics)
 - UC Berkeley (PhD EECS, Pieter Abbeel)
 
 ## 3. Observed Trajectory & Stated Worldview Tags
 
-
+Transitioned from nine years leading post-training and alignment research at OpenAI (2015–2024) to Anthropic (August 2024) and then to co-leading Thinking Machines Lab as Chief Scientist in February 2025.
 
 - **Stated Worldview Tags**: `reinforcement-learning-posttraining` · `alignment-science` · `rlhf-ppo` · `open-research-craft`
 

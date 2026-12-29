@@ -19,8 +19,8 @@
 | **Affiliated Organizations** | `anthropic` (CIK `0002130357`), `harvard-university` |
 | **Canonical Dossier Path** | `content/people/figures/andy-jassy.md` |
 | **Network Component (`P6.04`)** | Western Giant Component (`55/57` connected, `93.2%` of all `59`) |
-| **Degree (In / Out / Total)** | `3` / `1` / **`4`** *(unique neighbors: `0`, cohorts touched: `0`)* |
-| **Brandes Betweenness Rank / Raw / Norm** | `0.00` *(isolated — no edges in 59-node graph)* |
+| **Degree (In / Out / Total)** | `3` / `1` / **`4`** *(unique neighbors: `3`, cohorts touched: `4`)* |
+| **Brandes Betweenness Rank / Raw / Norm** | Rank **`#31`** / `59` · raw **`7.50`** · norm `0.0045` |
 | **Schism/Lit. & Capital/SPOF Edges** | `2` schism/litigation · `2` capital/SPOF |
 | **Stance Shifts (`P6.05`: Total = C / E / R)** | **`2`** = `0` `consistent` / `1` `evolved_openly` / `1` `reversed_or_diverged` |
 | **Org Models / Open-Weight (`Ring 1A`)** | `9` total (`1` open-weight) |
@@ -31,7 +31,7 @@
 
 ## 2. Formative Background & Education / Mentors
 
-
+Born January 13, 1968 in Scarsdale, New York, Jassy joined Amazon in 1997 prior to its IPO, served as Jeff Bezos technical advisor, founded Amazon Web Services (AWS) in 2006, and led AWS as CEO (2016-2021) before succeeding Bezos as President and CEO of Amazon in July 2021.
 
 - Harvard University (BA Government)
 - Harvard Business School (MBA)
@@ -39,7 +39,7 @@
 
 ## 3. Observed Trajectory & Stated Worldview Tags
 
-
+Directed Amazon post-founder profitability discipline alongside a rapid pivot into frontier AI infrastructure: FY2025 CapEx reached $131.819B (up from $52.729B in FY2023) compressing FY2025 free cash flow to $7.695B, backed by Trainium/Inferentia ASICs, Anthropic partnerships, and 1M+ warehouse robots.
 
 - **Stated Worldview Tags**: `cloud-infrastructure-utility` · `custom-asic-price-performance` · `operational-frugality` · `multi-model-bedrock-neutrality`
 

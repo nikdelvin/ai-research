@@ -31,14 +31,14 @@
 
 ## 2. Formative Background & Education / Mentors
 
-
+Taiwanese-American electrical engineer who co-founded NVIDIA (1993), sustained a decade-long capital commitment to CUDA general-purpose GPU computing (2006), and built the dominant full-stack hardware-software accelerator platform of modern AI.
 
 - Oregon State University (BS EE)
 - Stanford University (MS EE)
 
 ## 3. Observed Trajectory & Stated Worldview Tags
 
-
+Expanded NVIDIA FY2026 revenue to $215.938B ($96.676B FCF, up from $16.675B revenue in FY2021) while pairing annual GPU architectures with Physical AI robotics stacks (GR00T N1, N1.5, N1.6) and absorbing key Transformer talent (e.g., Essential AI acqui-hire in June 2026).
 
 - **Stated Worldview Tags**: `accelerated-computing-inevitability` · `full-stack-co-design` · `physical-ai-factories` · `flat-organizational-intensity`
 

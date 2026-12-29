@@ -19,8 +19,8 @@
 | **Affiliated Organizations** | `openai` |
 | **Canonical Dossier Path** | `content/people/figures/bernt-bornich.md` |
 | **Network Component (`P6.04`)** | Western Giant Component (`55/57` connected, `93.2%` of all `59`) |
-| **Degree (In / Out / Total)** | `1` / `0` / **`1`** *(unique neighbors: `0`, cohorts touched: `0`)* |
-| **Brandes Betweenness Rank / Raw / Norm** | `0.00` *(isolated — no edges in 59-node graph)* |
+| **Degree (In / Out / Total)** | `1` / `0` / **`1`** *(unique neighbors: `1`, cohorts touched: `2`)* |
+| **Brandes Betweenness Rank / Raw / Norm** | Rank **`#49`** / `59` · raw **`0.00`** · norm `0.0000` |
 | **Schism/Lit. & Capital/SPOF Edges** | `0` schism/litigation · `1` capital/SPOF |
 | **Stance Shifts (`P6.05`: Total = C / E / R)** | **`1`** = `0` `consistent` / `0` `evolved_openly` / `1` `reversed_or_diverged` |
 | **Org Models / Open-Weight (`Ring 1A`)** | `0` total (`0` open-weight) |
@@ -31,13 +31,13 @@
 
 ## 2. Formative Background & Education / Mentors
 
-
+Norwegian roboticist who founded Halodi Robotics in 2014 (rebranded 1X Technologies, now headquartered in San Carlos, California with manufacturing in Hayward and Moss, Norway) to build safe, low gear-ratio tendon-actuated humanoids.
 
 - Norwegian robotics & mechatronics background (Halodi Robotics founder, 2014)
 
 ## 3. Observed Trajectory & Stated Worldview Tags
 
-
+Developed the Revo1 high-torque-to-weight drive motor (2018), deployed wheeled factory humanoid EVE (2022), pivoted explicitly toward consumer home humanoids with NEO Beta / Gamma (2023–2025) and 1X World Model, scaling toward a claimed 10,000-unit ambition against ~200 verified annual units (50x ratio in Ring 2B SQLite).
 
 - **Stated Worldview Tags**: `tendon-actuated-safety` · `home-first-humanoids` · `embodied-world-models` · `human-coexistence`
 

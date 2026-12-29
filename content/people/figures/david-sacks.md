@@ -19,8 +19,8 @@
 | **Affiliated Organizations** | `craft-ventures`, `paypal` (CIK `0001633917`), `stanford-university`, `university-of-chicago` |
 | **Canonical Dossier Path** | `content/people/figures/david-sacks.md` |
 | **Network Component (`P6.04`)** | Western Giant Component (`55/57` connected, `93.2%` of all `59`) |
-| **Degree (In / Out / Total)** | `0` / `2` / **`2`** *(unique neighbors: `0`, cohorts touched: `0`)* |
-| **Brandes Betweenness Rank / Raw / Norm** | `0.00` *(isolated — no edges in 59-node graph)* |
+| **Degree (In / Out / Total)** | `0` / `2` / **`2`** *(unique neighbors: `2`, cohorts touched: `3`)* |
+| **Brandes Betweenness Rank / Raw / Norm** | Rank **`#28`** / `59` · raw **`20.58`** · norm `0.0124` |
 | **Schism/Lit. & Capital/SPOF Edges** | `0` schism/litigation · `0` capital/SPOF |
 | **Stance Shifts (`P6.05`: Total = C / E / R)** | **`1`** = `1` `consistent` / `0` `evolved_openly` / `0` `reversed_or_diverged` |
 | **Org Models / Open-Weight (`Ring 1A`)** | `0` total (`0` open-weight) |
@@ -31,14 +31,14 @@
 
 ## 2. Formative Background & Education / Mentors
 
-
+Born May 25, 1972 in Cape Town, South Africa, Sacks served as founding COO of PayPal, founded Yammer (sold to Microsoft for $1.2B, 2012), served as interim CEO of Zenefits (2016), co-founded Craft Ventures (2017), and co-hosts the All-In Podcast.
 
 - Stanford University (BA Economics)
 - University of Chicago Law School (JD)
 
 ## 3. Observed Trajectory & Stated Worldview Tags
 
-
+Appointed White House Special Advisor for AI and Crypto (January 20, 2025 - March 26, 2026, succeeded by Jay Clayton upon federal service term limits) and Co-Chair of PCAST (since January 23, 2025), steering EO 14179 (90 FR 8741) deregulation pivot replacing EO 14110 while advocating federal preemption of fragmented state AI rules.
 
 - **Stated Worldview Tags**: `deregulatory-acceleration` · `anti-regulatory-capture` · `vc-insider-policymaking` · `federal-ai-preemption`
 

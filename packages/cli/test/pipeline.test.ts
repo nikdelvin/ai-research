@@ -9251,4 +9251,141 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       rmSync(tmp, { recursive: true, force: true })
     }
   })
+
+  test('Phase 6 Red-Team R1 (D1–D2): Pass 4aw hard-fails on dropped dossier bio/trajectory prose, blank-section holes, and false-isolate labeling', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p6-r1-d1d2-'))
+    try {
+      copyRepoToTmp(tmp)
+      const figYaml = readFileSync(join(tmp, 'data', 'people', 'figures.yaml'), 'utf-8')
+      const extractField = (id: string, field: string): string => {
+        const block = figYaml.split(`- id: ${id}\n`)[1]?.split('\n- id: ')[0] ?? ''
+        const m = block.match(new RegExp(`${field}:\\s*(.+)`))
+        const raw = (m?.[1] ?? '').trim()
+        return raw.replace(/^['"]|['"]$/g, '')
+      }
+      const samBio = extractField('sam-altman', 'formative_background_summary')
+      const darioTraj = extractField('dario-amodei', 'personal_growth_trajectory')
+      expect(samBio.length).toBeGreaterThan(20)
+      expect(darioTraj.length).toBeGreaterThan(20)
+
+      const samPath = join(tmp, 'content', 'people', 'figures', 'sam-altman.md')
+      writeFileSync(samPath, readFileSync(samPath, 'utf-8').replace(samBio, 'REDACTED_BIO'), 'utf-8')
+
+      const darioPath = join(tmp, 'content', 'people', 'figures', 'dario-amodei.md')
+      writeFileSync(darioPath, readFileSync(darioPath, 'utf-8').replace(darioTraj, 'REDACTED_TRAJ'), 'utf-8')
+
+      const hintonPath = join(tmp, 'content', 'people', 'figures', 'geoffrey-hinton.md')
+      writeFileSync(
+        hintonPath,
+        readFileSync(hintonPath, 'utf-8').replace(
+          '## 2. Formative Background & Education / Mentors\n\n',
+          '## 2. Formative Background & Education / Mentors\n\n\n\n'
+        ),
+        'utf-8'
+      )
+
+      const ilyaPath = join(tmp, 'content', 'people', 'figures', 'ilya-sutskever.md')
+      writeFileSync(
+        ilyaPath,
+        readFileSync(ilyaPath, 'utf-8').replace(
+          /\| \*\*Brandes Betweenness Rank \/ Raw \/ Norm\*\* \|.*$/m,
+          '| **Brandes Betweenness Rank / Raw / Norm** | `0.00` *(isolated — no edges in 59-node graph)* |'
+        ),
+        'utf-8'
+      )
+
+      const hockPath = join(tmp, 'content', 'people', 'figures', 'hock-tan.md')
+      writeFileSync(
+        hockPath,
+        readFileSync(hockPath, 'utf-8').replace('unique neighbors: `3`', 'unique neighbors: `0`'),
+        'utf-8'
+      )
+
+      const readmePath = join(tmp, 'content', 'people', 'README.md')
+      writeFileSync(
+        readmePath,
+        readFileSync(readmePath, 'utf-8').replace(/(\| `hock-tan` \|[^\n]*?)#16 \(`66\.50`\)/, '$1iso (`0.00`)'),
+        'utf-8'
+      )
+
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(
+        rep.errors.some((e) =>
+          e.message.includes(
+            'Pass 4aw figure dossier prose parity violation: "content/people/figures/sam-altman.md" is missing canonical formative_background_summary'
+          )
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some((e) =>
+          e.message.includes(
+            'Pass 4aw figure dossier prose parity violation: "content/people/figures/dario-amodei.md" is missing canonical personal_growth_trajectory'
+          )
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some((e) =>
+          e.message.includes(
+            'Pass 4aw figure dossier formatting violation: "content/people/figures/geoffrey-hinton.md" contains blank-section hole'
+          )
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some((e) =>
+          e.message.includes(
+            'Pass 4aw figure dossier Brandes mislabeling violation: connected figure "ilya-sutskever" is falsely labeled isolated or zero-neighbor'
+          )
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some((e) =>
+          e.message.includes(
+            'Pass 4aw figure dossier Brandes mislabeling violation: connected figure "hock-tan" is falsely labeled isolated or zero-neighbor'
+          )
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some((e) =>
+          e.message.includes(
+            'Pass 4aw master index Brandes mislabeling violation: connected figure "hock-tan" is falsely labeled "iso (`0.00`)"'
+          )
+        )
+      ).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  })
+
+  test('Phase 6 Red-Team R1 (D3): CITATION.cff version matches Croissant metadata and active doc headers carry zero superseded Phase 5 banners', () => {
+    const cff = readFileSync(join(REPO_ROOT, 'CITATION.cff'), 'utf-8')
+    const versionMatch = cff.match(/^version:\s*"([^"]+)"/m)
+    expect(versionMatch).not.toBeNull()
+    const cffVersion = versionMatch?.[1] ?? ''
+    expect(cffVersion).toBe(buildCroissantMetadata([]).version)
+
+    const staleBanners = [
+      '66,972',
+      '50/59',
+      '0.5.0-phase5',
+      '`69` repo-wide',
+      '1,996',
+      '`57` SQL views / `58` JSON exports'
+    ]
+    const headerDocs = [
+      'README.md',
+      'SPEC.md',
+      'content/models/README.md',
+      'content/macro/README.md',
+      'content/macro/supply-chain-country-geography.md',
+      'content/robotics/README.md',
+      'content/robotics/comparative-labor-and-robot-density.md'
+    ]
+    for (const relPath of headerDocs) {
+      const header = readFileSync(join(REPO_ROOT, relPath), 'utf-8').split('\n').slice(0, 10).join('\n')
+      for (const banner of staleBanners) {
+        expect(header.includes(banner), `${relPath} header contains stale Phase 5 banner "${banner}"`).toBe(false)
+      }
+    }
+  })
 })

@@ -31,13 +31,13 @@
 
 ## 2. Formative Background & Education / Mentors
 
-
+Founder of Facebook/Meta who retained dual-class super-voting stock at the 2012 IPO, permitting unilateral multi-decade capital pivots across mobile, XR/Metaverse, and frontier AI infrastructure.
 
 - Harvard University (attended)
 
 ## 3. Observed Trajectory & Stated Worldview Tags
 
-
+Pivoted aggressively from 2021–2022 Reality Labs drawdowns to open-weight Llama releases and tens-of-billions GPU clusters backed by advertising cash flows and structured financing.
 
 - **Stated Worldview Tags**: `commoditize-the-complement` · `open-weight-strategy` · `founder-mode-control` · `aggressive-capex`
 

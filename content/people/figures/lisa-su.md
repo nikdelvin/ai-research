@@ -31,14 +31,14 @@
 
 ## 2. Formative Background & Education / Mentors
 
-
+Taiwanese-born American electrical engineer (MIT PhD, SOI MOSFET physics) who held semiconductor engineering leadership at Texas Instruments, IBM, and Freescale before joining AMD (2012) and becoming President & CEO in October 2014 (Board Chair since February 2022).
 
 - MIT (BS, MS & PhD Electrical Engineering)
 - Texas Instruments / IBM Semiconductor R&D
 
 ## 3. Observed Trajectory & Stated Worldview Tags
 
-
+Engineered AMD chiplet-based turnaround against Intel and scaled Instinct GPUs as the primary merchant alternative to NVIDIA; per AMD FY2025 Form 10-K, executed an October 2025 agreement with OpenAI to deploy 6 GW of AMD Instinct GPUs paired with a 160M-share $0.01/share performance-vested warrant; received the 2026 National Medal of Science (per Wikipedia public record).
 
 - **Stated Worldview Tags**: `chiplet-heterogeneous-compute` · `open-ecosystem-rocm` · `multi-year-execution-discipline` · `second-source-merchant-gpu`
 

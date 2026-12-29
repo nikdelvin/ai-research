@@ -31,14 +31,14 @@
 
 ## 2. Formative Background & Education / Mentors
 
-
+South African-born industrialist who co-founded Zip2/PayPal, leads SpaceX and Tesla, co-founded OpenAI (2015, exited 2018), and founded xAI (2023) to build Colossus GPU clusters.
 
 - Queens University (attended)
 - University of Pennsylvania (BA Physics & BS Economics)
 
 ## 3. Observed Trajectory & Stated Worldview Tags
 
-
+Consolidated xAI into SpaceX via an all-stock acquisition on February 2, 2026 (subsequently rebranded SpaceX Super Intelligence ahead of SpaceX June 2026 Nasdaq IPO) while staking Tesla long-term narrative on autonomous driving and Optimus humanoids.
 
 - **Stated Worldview Tags**: `first-principles-manufacturing` · `vertical-integration` · `truth-seeking-ai` · `civilizational-scale-targets`
 

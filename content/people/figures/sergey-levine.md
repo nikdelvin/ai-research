@@ -19,8 +19,8 @@
 | **Affiliated Organizations** | `uc-berkeley`, `stanford-university`, `google-deepmind` (CIK `0001652044`) |
 | **Canonical Dossier Path** | `content/people/figures/sergey-levine.md` |
 | **Network Component (`P6.04`)** | Western Giant Component (`55/57` connected, `93.2%` of all `59`) |
-| **Degree (In / Out / Total)** | `2` / `0` / **`2`** *(unique neighbors: `0`, cohorts touched: `0`)* |
-| **Brandes Betweenness Rank / Raw / Norm** | `0.00` *(isolated — no edges in 59-node graph)* |
+| **Degree (In / Out / Total)** | `2` / `0` / **`2`** *(unique neighbors: `2`, cohorts touched: `3`)* |
+| **Brandes Betweenness Rank / Raw / Norm** | Rank **`#48`** / `59` · raw **`0.00`** · norm `0.0000` |
 | **Schism/Lit. & Capital/SPOF Edges** | `0` schism/litigation · `0` capital/SPOF |
 | **Stance Shifts (`P6.05`: Total = C / E / R)** | **`1`** = `1` `consistent` / `0` `evolved_openly` / `0` `reversed_or_diverged` |
 | **Org Models / Open-Weight (`Ring 1A`)** | `2` total (`0` open-weight) |
@@ -31,7 +31,7 @@
 
 ## 2. Formative Background & Education / Mentors
 
-
+Computer scientist and UC Berkeley EECS professor directing the Robotic AI & Learning (RAIL) Lab, specializing in deep reinforcement learning, optimal control, and data-driven generalist robotic policies; previously held a part-time research scientist role at Google.
 
 - Stanford University (BS, MS, PhD Computer Science)
 - UC Berkeley Robot Learning Lab (postdoc with Pieter Abbeel)
@@ -39,7 +39,7 @@
 
 ## 3. Observed Trajectory & Stated Worldview Tags
 
-
+Co-authored large-scale robot-learning benchmarks and orchestration systems including AutoRT (arXiv:2401.12963, 2024) before co-founding Physical Intelligence (π) in 2024 to develop cross-embodiment VLA foundation models including π0, π0-FAST, π0.5, π*0.6, and π0.7 (arXiv:2604.15483, April 2026).
 
 - **Stated Worldview Tags**: `generalist-robot-policies` · `offline-reinforcement-learning` · `cross-embodiment-vla` · `academic-industry-bridge`
 

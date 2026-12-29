@@ -19,8 +19,8 @@
 | **Affiliated Organizations** | `columbia-university`, `yale-university` |
 | **Canonical Dossier Path** | `content/people/figures/lina-khan.md` |
 | **Network Component (`P6.04`)** | Western Giant Component (`55/57` connected, `93.2%` of all `59`) |
-| **Degree (In / Out / Total)** | `0` / `5` / **`5`** *(unique neighbors: `0`, cohorts touched: `0`)* |
-| **Brandes Betweenness Rank / Raw / Norm** | `0.00` *(isolated — no edges in 59-node graph)* |
+| **Degree (In / Out / Total)** | `0` / `5` / **`5`** *(unique neighbors: `4`, cohorts touched: `3`)* |
+| **Brandes Betweenness Rank / Raw / Norm** | Rank **`#29`** / `59` · raw **`20.44`** · norm `0.0124` |
 | **Schism/Lit. & Capital/SPOF Edges** | `4` schism/litigation · `0` capital/SPOF |
 | **Stance Shifts (`P6.05`: Total = C / E / R)** | **`1`** = `1` `consistent` / `0` `evolved_openly` / `0` `reversed_or_diverged` |
 | **Org Models / Open-Weight (`Ring 1A`)** | `0` total (`0` open-weight) |
@@ -31,14 +31,14 @@
 
 ## 2. Formative Background & Education / Mentors
 
-
+Born March 3, 1989 in London, Khan rose to prominence as a Yale Law student publishing Amazon Antitrust Paradox (2017), worked on the U.S. House Judiciary Antitrust Subcommittee report, taught at Columbia Law School, and served as FTC Chair (June 2021-January 2025).
 
 - Williams College (BA Political Theory)
 - Yale Law School (JD, 2017)
 
 ## 3. Observed Trajectory & Stated Worldview Tags
 
-
+Directed FTC Section 6(b) inquiry into cloud/AI partnerships (Microsoft-OpenAI, Amazon/Google-Anthropic), finalized the October 2024 HSR premerger notification overhaul (89 FR 89216, Nov 2024), and highlighted reverse-acquihire circumvention risks before returning to Columbia Law School as Associate Professor.
 
 - **Stated Worldview Tags**: `structural-antimonopoly` · `platform-gatekeeper-remedies` · `reverse-acquihire-scrutiny` · `procedural-merger-disclosure`
 

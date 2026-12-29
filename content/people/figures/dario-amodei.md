@@ -25,13 +25,13 @@
 | **Stance Shifts (`P6.05`: Total = C / E / R)** | **`5`** = `3` `consistent` / `0` `evolved_openly` / `2` `reversed_or_diverged` |
 | **Org Models / Open-Weight (`Ring 1A`)** | `35` total (`0` open-weight) |
 | **Org Claim Audits (`P4.25`/`P5.03`)** | `8` total (`3` inflated/falsified) |
-| **Org Structured Deals (`P4.14`–`P4.17`)** | `1` deals ($1.96B) |
+| **Org Structured Deals (`P4.14`–`P4.17`)** | `1` deal ($1.96B) |
 | **Org Latest Filing / CapEx / SBC-Adj FCF** | — |
 | **Org Verified Robot Shipments Max (`Ring 2B`)** | — |
 
 ## 2. Formative Background & Education / Mentors
 
-
+Biophysicist turned machine-learning researcher (Baidu Silicon Valley, Google Brain) who led GPT-2 and GPT-3 research at OpenAI before co-founding Anthropic in 2021.
 
 - Caltech (BS Physics)
 - Princeton University (PhD Biophysics)
@@ -39,7 +39,7 @@
 
 ## 3. Observed Trajectory & Stated Worldview Tags
 
-
+Scaled Constitutional AI, mechanistic interpretability, and Responsible Scaling Policies (RSP/ASL) while building Anthropic into a major enterprise and coding platform backed by hyperscaler compute partnerships.
 
 - **Stated Worldview Tags**: `responsible-scaling-policy` · `empirical-scaling-laws` · `mechanistic-interpretability` · `democratic-ai-lead`
 

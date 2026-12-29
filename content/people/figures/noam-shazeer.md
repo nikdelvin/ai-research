@@ -19,26 +19,26 @@
 | **Affiliated Organizations** | `google-deepmind` (CIK `0001652044`), `character-ai`, `alphabet` (CIK `0001652044`) |
 | **Canonical Dossier Path** | `content/people/figures/noam-shazeer.md` |
 | **Network Component (`P6.04`)** | Western Giant Component (`55/57` connected, `93.2%` of all `59`) |
-| **Degree (In / Out / Total)** | `2` / `0` / **`2`** *(unique neighbors: `0`, cohorts touched: `0`)* |
-| **Brandes Betweenness Rank / Raw / Norm** | `0.00` *(isolated — no edges in 59-node graph)* |
+| **Degree (In / Out / Total)** | `2` / `0` / **`2`** *(unique neighbors: `1`, cohorts touched: `1`)* |
+| **Brandes Betweenness Rank / Raw / Norm** | Rank **`#46`** / `59` · raw **`0.00`** · norm `0.0000` |
 | **Schism/Lit. & Capital/SPOF Edges** | `0` schism/litigation · `1` capital/SPOF |
 | **Stance Shifts (`P6.05`: Total = C / E / R)** | **`1`** = `0` `consistent` / `1` `evolved_openly` / `0` `reversed_or_diverged` |
 | **Org Models / Open-Weight (`Ring 1A`)** | `116` total (`12` open-weight) |
 | **Org Claim Audits (`P4.25`/`P5.03`)** | `8` total (`3` inflated/falsified) |
-| **Org Structured Deals (`P4.14`–`P4.17`)** | `1` deals ($15.10B) |
+| **Org Structured Deals (`P4.14`–`P4.17`)** | `1` deal ($15.10B) |
 | **Org Latest Filing / CapEx / SBC-Adj FCF** | — |
 | **Org Verified Robot Shipments Max (`Ring 2B`)** | — |
 
 ## 2. Formative Background & Education / Mentors
 
-
+Mathematician and veteran Google engineer who co-invented the Transformer (2017), sparsely-gated Mixture-of-Experts (2017), Mesh-TensorFlow, and Multi-Query Attention (2019).
 
 - Duke University (BS Mathematics & Computer Science)
 - Jeff Dean / Google Brain
 
 ## 3. Observed Trajectory & Stated Worldview Tags
 
-
+Departed Google in 2021 to co-found Character.AI, returned to Google DeepMind via a ~$2.7B licensing/reverse-acquihire deal in August 2024 to co-lead Gemini, was elected to the National Academy of Engineering in 2026, and announced his departure from Google to join OpenAI in June 2026.
 
 - **Stated Worldview Tags**: `sparse-moe-scaling` · `transformer-systems` · `consumer-chatbot-deployment` · `architecture-efficiency`
 

@@ -19,8 +19,8 @@
 | **Affiliated Organizations** | `university-of-chicago`, `uc-berkeley` |
 | **Canonical Dossier Path** | `content/people/figures/larry-ellison.md` |
 | **Network Component (`P6.04`)** | Western Giant Component (`55/57` connected, `93.2%` of all `59`) |
-| **Degree (In / Out / Total)** | `2` / `1` / **`3`** *(unique neighbors: `0`, cohorts touched: `0`)* |
-| **Brandes Betweenness Rank / Raw / Norm** | `0.00` *(isolated — no edges in 59-node graph)* |
+| **Degree (In / Out / Total)** | `2` / `1` / **`3`** *(unique neighbors: `3`, cohorts touched: `4`)* |
+| **Brandes Betweenness Rank / Raw / Norm** | Rank **`#22`** / `59` · raw **`40.17`** · norm `0.0243` |
 | **Schism/Lit. & Capital/SPOF Edges** | `0` schism/litigation · `3` capital/SPOF |
 | **Stance Shifts (`P6.05`: Total = C / E / R)** | **`1`** = `1` `consistent` / `0` `evolved_openly` / `0` `reversed_or_diverged` |
 | **Org Models / Open-Weight (`Ring 1A`)** | `0` total (`0` open-weight) |
@@ -31,14 +31,14 @@
 
 ## 2. Formative Background & Education / Mentors
 
-
+Born August 17, 1944 in New York City, Ellison co-founded Software Development Laboratories (now Oracle Corporation) in 1977 after building database systems at Ampex, turning relational enterprise databases into one of software history most durable cash-flow franchises.
 
 - University of Illinois Urbana-Champaign (attended)
 - University of Chicago (attended)
 
 ## 3. Observed Trajectory & Stated Worldview Tags
 
-
+Transitioned from CEO (1977-2014) to Executive Chairman and Chief Technology Officer, aggressively repositioning Oracle Cloud Infrastructure (OCI) as a late-entrant GPU training mega-cluster provider tied to Stargate, sovereign AI clouds, and massive multi-year AI backlog contracts.
 
 - **Stated Worldview Tags**: `aggressive-founder-leverage` · `late-mover-cloud-scale` · `enterprise-database-moat` · `sovereign-cloud-nationalism`
 

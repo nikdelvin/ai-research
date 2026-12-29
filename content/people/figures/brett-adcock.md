@@ -19,8 +19,8 @@
 | **Affiliated Organizations** | `university-of-florida`, `archer-aviation` (CIK `0001824502`) |
 | **Canonical Dossier Path** | `content/people/figures/brett-adcock.md` |
 | **Network Component (`P6.04`)** | Western Giant Component (`55/57` connected, `93.2%` of all `59`) |
-| **Degree (In / Out / Total)** | `3` / `0` / **`3`** *(unique neighbors: `0`, cohorts touched: `0`)* |
-| **Brandes Betweenness Rank / Raw / Norm** | `0.00` *(isolated — no edges in 59-node graph)* |
+| **Degree (In / Out / Total)** | `3` / `0` / **`3`** *(unique neighbors: `3`, cohorts touched: `5`)* |
+| **Brandes Betweenness Rank / Raw / Norm** | Rank **`#33`** / `59` · raw **`4.38`** · norm `0.0027` |
 | **Schism/Lit. & Capital/SPOF Edges** | `0` schism/litigation · `3` capital/SPOF |
 | **Stance Shifts (`P6.05`: Total = C / E / R)** | **`1`** = `0` `consistent` / `0` `evolved_openly` / `1` `reversed_or_diverged` |
 | **Org Models / Open-Weight (`Ring 1A`)** | `0` total (`0` open-weight) |
@@ -31,13 +31,13 @@
 
 ## 2. Formative Background & Education / Mentors
 
-
+Serial marketplace and hardware entrepreneur who co-founded Vettery and eVTOL developer Archer Aviation before launching Figure AI (2022) and later establishing Cover (2023) and Hark (2025) to pursue AI hardware and embodied systems.
 
 - University of Florida (BS Finance)
 
 ## 3. Observed Trajectory & Stated Worldview Tags
 
-
+Recruited robotics veterans from Boston Dynamics, Tesla, and NASA JPL to iterate Figure 01 (May 2023) through Figure 02 workforce pilots and Figure 03 home-targeted hardware while launching proprietary Helix VLAs after stepping back from an OpenAI model partnership; public records also note his May 2026 $700M raise for Hark at a $6B valuation.
 
 - **Stated Worldview Tags**: `commercial-humanoid-urgency` · `vertical-vla-ownership` · `industrial-labor-replacement` · `rapid-iteration`
 

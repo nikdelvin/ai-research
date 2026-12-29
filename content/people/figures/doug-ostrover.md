@@ -19,8 +19,8 @@
 | **Affiliated Organizations** | `upenn`, `nyu`, `blackstone` (CIK `0001393818`) |
 | **Canonical Dossier Path** | `content/people/figures/doug-ostrover.md` |
 | **Network Component (`P6.04`)** | Western Giant Component (`55/57` connected, `93.2%` of all `59`) |
-| **Degree (In / Out / Total)** | `0` / `2` / **`2`** *(unique neighbors: `0`, cohorts touched: `0`)* |
-| **Brandes Betweenness Rank / Raw / Norm** | `0.00` *(isolated — no edges in 59-node graph)* |
+| **Degree (In / Out / Total)** | `0` / `2` / **`2`** *(unique neighbors: `2`, cohorts touched: `2`)* |
+| **Brandes Betweenness Rank / Raw / Norm** | Rank **`#37`** / `59` · raw **`2.92`** · norm `0.0018` |
 | **Schism/Lit. & Capital/SPOF Edges** | `0` schism/litigation · `2` capital/SPOF |
 | **Stance Shifts (`P6.05`: Total = C / E / R)** | **`1`** = `1` `consistent` / `0` `evolved_openly` / `0` `reversed_or_diverged` |
 | **Org Models / Open-Weight (`Ring 1A`)** | `0` total (`0` open-weight) |
@@ -31,7 +31,7 @@
 
 ## 2. Formative Background & Education / Mentors
 
-
+Leveraged-finance and alternative-credit specialist who held senior roles at DLJ and CSFB before co-founding GSO Capital Partners (Blackstone credit arm, departing 2015), co-founding Owl Rock Capital Partners, and launching publicly listed Blue Owl Capital (May 2021).
 
 - University of Pennsylvania (BA Economics)
 - NYU Stern School of Business (MBA)
@@ -39,7 +39,7 @@
 
 ## 3. Observed Trajectory & Stated Worldview Tags
 
-
+Built Blue Owl into a premier permanent-capital direct-lending and net-lease infrastructure financier of AI data centers, including the May 2025 $15B Crusoe Abilene JV and the October 2025 ~$27.3B Meta Hyperion (Beignet) Richland Parish Louisiana SPV.
 
 - **Stated Worldview Tags**: `permanent-capital-credit` · `net-lease-infrastructure` · `private-credit-disintermediation` · `investment-grade-off-bs-structuring`
 
