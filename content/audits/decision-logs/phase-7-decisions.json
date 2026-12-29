@@ -612,5 +612,124 @@
       "packages/pipeline/test/metascience-minerals.test.ts"
     ],
     "user_override_applied": false
+  },
+  {
+    "step_id": "P7.06",
+    "phase": 7,
+    "recorded_at": "2026-12-29",
+    "question_id": "P7.06-Q1",
+    "topic": "Six-pillar causal synthesis architecture, zero composite stress index & core Ring 3A freeze",
+    "question": "How should P7.06 synthesize six distinct Ring 3A/2/4 empirical pillars without inventing a meaningless cross-unit scalar score or mutating certified Ring 3A/2/4 tables?",
+    "options": [
+      "(Recommended) Keep DATASET_MANIFEST.length === 59 and all certified Ring 3A, Ring 2/4, and synthesis-registry data files byte-for-byte untouched. Formalize a Six-Pillar Asymmetric Constraint-Envelope Synthesis (Installation-Phase Capital-vs.-State Collision) across 6 testable cross-ring hypotheses (H1-H6) coupled read-only to live SQLite views and 6 prerequisite analyzers (analyzeSpofDag, analyzeIdentityMilitary, analyzeHistoricalBubbles, analyzeAutomationDemand, analyzeChinaStack, analyzeDualFrontEquilibrium), and mechanically forbid any synthetic cross-unit scalar index (pooledLongDureeStressScore: null).",
+      "Collapse debt/GDP, OADR, defense ratios, SPOF halt months, job postings, and CD5 scores into a single weighted 0-100 Long-Duree Fragility Index.",
+      "Mutate data/history/long-waves.yaml, data/registries/blockers.yaml, data/registries/regimes.yaml, or data/synthesis/mechanisms.yaml directly inside P7.06 to rewrite Ring 3A priors."
+    ],
+    "recommended_option": "(Recommended) Keep DATASET_MANIFEST.length === 59 and all certified Ring 3A, Ring 2/4, and synthesis-registry data files byte-for-byte untouched. Formalize a Six-Pillar Asymmetric Constraint-Envelope Synthesis (Installation-Phase Capital-vs.-State Collision) across 6 testable cross-ring hypotheses (H1-H6) coupled read-only to live SQLite views and 6 prerequisite analyzers (analyzeSpofDag, analyzeIdentityMilitary, analyzeHistoricalBubbles, analyzeAutomationDemand, analyzeChinaStack, analyzeDualFrontEquilibrium), and mechanically forbid any synthetic cross-unit scalar index (pooledLongDureeStressScore: null).",
+    "chosen_option": "(Recommended) Keep DATASET_MANIFEST.length === 59 and all certified Ring 3A, Ring 2/4, and synthesis-registry data files byte-for-byte untouched. Formalize a Six-Pillar Asymmetric Constraint-Envelope Synthesis (Installation-Phase Capital-vs.-State Collision) across 6 testable cross-ring hypotheses (H1-H6) coupled read-only to live SQLite views and 6 prerequisite analyzers (analyzeSpofDag, analyzeIdentityMilitary, analyzeHistoricalBubbles, analyzeAutomationDemand, analyzeChinaStack, analyzeDualFrontEquilibrium), and mechanically forbid any synthetic cross-unit scalar index (pooledLongDureeStressScore: null).",
+    "rationale": "Mirrors P6.06 pooledAgencyVsStructureScore: null and P7.04 pooledGrandMean: null anti-pooling discipline so disparate units (% GDP, halt months, index points, CD5) are never spuriously blended. Freezing every certified Phase 2-7 data file keeps Passes 4ax-4bb and pre-registered forecasts.jsonl intact for honest out-of-sample scoring.",
+    "reversibility": "easy",
+    "affected_files": [
+      "content/macro/long-duree-geopolitics-and-metascience.md",
+      "packages/cli/src/long-duree-synthesis.ts"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P7.06",
+    "phase": 7,
+    "recorded_at": "2026-12-29",
+    "question_id": "P7.06-Q2",
+    "topic": "Live-cached src-p706-* primary provenance, strict Finding #88 isolation, zero unreferenced sources & dup_urls = 4 lock",
+    "question": "How should P7.06 anchor foundational Ring 3A theory literature while maintaining exact 0-diff offline replay across Phases 2-6 and 0 unreferenced src-p706-* rows for Phase 7 Convergence?",
+    "options": [
+      "(Recommended) Keep packages/pipeline/src/adapters/{ring1b-cards,phase4-cards,phase5-cards,phase6-cards}.ts and data/synthesis/mechanisms.yaml completely untouched. Live-fetch and SHA-256-cache ~12-18 dedicated new src-p706-* metadata_only PrimarySource entries under .cache/raw/long-duree-synthesis/<YYYY-MM-DD>/ covering foundational Ring 3A literature not yet in sources.jsonl (deduplicated against all 2,365 existing canonical_urls so dup_urls = 4 exact). Enforce real lowercase 64-hex SHA-256 hashes (honest null ONLY on WAF-403/paywall hosts, zero bypass, zero synthetic SHAs, zero bare-root URLs). Cite 100% of new src-p706-* IDs inside Paper X Finding #88 (step_id: P7.06) exclusively. Append 1 PrismaScreeningLog (sweep-p706-long-duree-synthesis, paper_id: paper_4, 147 -> 148).",
+      "Cite existing Phase 1-6 or src-p701..705-* source_ids inside Finding #88 without caching foundational long-wave, r-g, Ruttan, J-curve, and Jones primaries.",
+      "Mutate data/synthesis/mechanisms.yaml directly and regenerate certified Phase 3-6 source cards inside P7.06."
+    ],
+    "recommended_option": "(Recommended) Keep packages/pipeline/src/adapters/{ring1b-cards,phase4-cards,phase5-cards,phase6-cards}.ts and data/synthesis/mechanisms.yaml completely untouched. Live-fetch and SHA-256-cache ~12-18 dedicated new src-p706-* metadata_only PrimarySource entries under .cache/raw/long-duree-synthesis/<YYYY-MM-DD>/ covering foundational Ring 3A literature not yet in sources.jsonl (deduplicated against all 2,365 existing canonical_urls so dup_urls = 4 exact). Enforce real lowercase 64-hex SHA-256 hashes (honest null ONLY on WAF-403/paywall hosts, zero bypass, zero synthetic SHAs, zero bare-root URLs). Cite 100% of new src-p706-* IDs inside Paper X Finding #88 (step_id: P7.06) exclusively. Append 1 PrismaScreeningLog (sweep-p706-long-duree-synthesis, paper_id: paper_4, 147 -> 148).",
+    "chosen_option": "(Recommended) Keep packages/pipeline/src/adapters/{ring1b-cards,phase4-cards,phase5-cards,phase6-cards}.ts and data/synthesis/mechanisms.yaml completely untouched. Live-fetch and SHA-256-cache ~12-18 dedicated new src-p706-* metadata_only PrimarySource entries under .cache/raw/long-duree-synthesis/<YYYY-MM-DD>/ covering foundational Ring 3A literature not yet in sources.jsonl (deduplicated against all 2,365 existing canonical_urls so dup_urls = 4 exact). Enforce real lowercase 64-hex SHA-256 hashes (honest null ONLY on WAF-403/paywall hosts, zero bypass, zero synthetic SHAs, zero bare-root URLs). Cite 100% of new src-p706-* IDs inside Paper X Finding #88 (step_id: P7.06) exclusively. Append 1 PrismaScreeningLog (sweep-p706-long-duree-synthesis, paper_id: paper_4, 147 -> 148).",
+    "rationale": "Replicates the exact proven isolation pattern from P6.06 and P7.01-P7.05: protects certified Phase 2-6 card adapters at exact 0-diff offline replay, locks dup_urls = 4, eliminates unreferenced src-p706-* digests ahead of Phase 7 Convergence Wave 2, and anchors Ring 3A theoretical claims in primary economics literature rather than secondary summaries.",
+    "reversibility": "easy",
+    "affected_files": [
+      "data/observations/sources.jsonl",
+      "data/audits/prisma-logs.jsonl",
+      "data/synthesis/findings.jsonl"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P7.06",
+    "phase": 7,
+    "recorded_at": "2026-12-29",
+    "question_id": "P7.06-Q3",
+    "topic": "SQLite View #66 v_long_duree_ring3_synthesis & zero-dependency synthesis analyzer (bun run analyze:long-duree)",
+    "question": "Should P7.06 add a 26-entity Ring 3A cross-pillar sovereign scoreboard view and deterministic analyzer calling the prerequisite Ring 2/3/4 engines read-only?",
+    "options": [
+      "(Recommended) Append SQLite View #66 v_long_duree_ring3_synthesis to packages/cli/src/db-builder.ts (65 -> 66 SQL views; 66 -> 67 JSON exports incl. summary.json, updating packages/cli/test/pipeline.test.ts:142 from 66 to 67) producing a 26-entity Ring 3A cross-pillar sovereign scoreboard built via correlated scalar subqueries over v_sovereign_macro_headroom, v_demographics_fiscal_stress, v_sovereign_defense_floor, and v_metascience_tfp_and_minerals (unique country_iso2, zero synthetic grand-mean row). Build zero-dependency packages/cli/src/long-duree-synthesis.ts + CLI bun run analyze:long-duree [--json] + unit tests returning pooledLongDureeStressScore: null, calling all 6 prerequisite analyzers read-only, computing the 1999 vs. 2026 collision matrix & Apprenticeship Cliff flow-vs.-stock wedge, and evaluating H1-H6.",
+      "Leave db-builder.ts at 65 SQL views and transcribe Ring 3A cross-pillar tables manually into Markdown prose.",
+      "Use unguarded multi-table LEFT JOINs without scalar subqueries, risking country-year fan-out and double-counting across EU/GLOBAL aggregates."
+    ],
+    "recommended_option": "(Recommended) Append SQLite View #66 v_long_duree_ring3_synthesis to packages/cli/src/db-builder.ts (65 -> 66 SQL views; 66 -> 67 JSON exports incl. summary.json, updating packages/cli/test/pipeline.test.ts:142 from 66 to 67) producing a 26-entity Ring 3A cross-pillar sovereign scoreboard built via correlated scalar subqueries over v_sovereign_macro_headroom, v_demographics_fiscal_stress, v_sovereign_defense_floor, and v_metascience_tfp_and_minerals (unique country_iso2, zero synthetic grand-mean row). Build zero-dependency packages/cli/src/long-duree-synthesis.ts + CLI bun run analyze:long-duree [--json] + unit tests returning pooledLongDureeStressScore: null, calling all 6 prerequisite analyzers read-only, computing the 1999 vs. 2026 collision matrix & Apprenticeship Cliff flow-vs.-stock wedge, and evaluating H1-H6.",
+    "chosen_option": "(Recommended) Append SQLite View #66 v_long_duree_ring3_synthesis to packages/cli/src/db-builder.ts (65 -> 66 SQL views; 66 -> 67 JSON exports incl. summary.json, updating packages/cli/test/pipeline.test.ts:142 from 66 to 67) producing a 26-entity Ring 3A cross-pillar sovereign scoreboard built via correlated scalar subqueries over v_sovereign_macro_headroom, v_demographics_fiscal_stress, v_sovereign_defense_floor, and v_metascience_tfp_and_minerals (unique country_iso2, zero synthetic grand-mean row). Build zero-dependency packages/cli/src/long-duree-synthesis.ts + CLI bun run analyze:long-duree [--json] + unit tests returning pooledLongDureeStressScore: null, calling all 6 prerequisite analyzers read-only, computing the 1999 vs. 2026 collision matrix & Apprenticeship Cliff flow-vs.-stock wedge, and evaluating H1-H6.",
+    "rationale": "Correlated scalar subqueries over the 26 distinct v_sovereign_defense_floor entities guarantee exact 1:1 rows (zero fan-out duplicates) and produce a reusable static JSON view for Observatory Ring 3 lenses. Reusing the six existing packages/cli/src/*.ts analyzers (all accepting dbPath: string) guarantees zero mathematical divergence from P4.11, P4.22, P4.23, P4.31, P5.08, and P7.04.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/cli/src/db-builder.ts",
+      "packages/cli/src/long-duree-synthesis.ts",
+      "packages/cli/src/index.ts",
+      "package.json",
+      "packages/cli/test/long-duree-synthesis.test.ts",
+      "packages/cli/test/pipeline.test.ts"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P7.06",
+    "phase": 7,
+    "recorded_at": "2026-12-29",
+    "question_id": "P7.06-Q4",
+    "topic": "Validator Pass 4bc provenance, zero-unreferenced linkage, 6-pillar monograph coverage & Ring 3A continuity locks",
+    "question": "What mechanical CI checks should Pass 4bc enforce without breaking minimal synthetic unit-test fixtures?",
+    "options": [
+      "(Recommended) Append Validator Pass 4bc immediately after Pass 4bb in packages/cli/src/validator.ts + 6 targeted negative unit tests in packages/cli/test/pipeline.test.ts, enforcing 5 mechanical invariants: (1) src-p706-* provenance lock, (2) zero-unreferenced src-p706-* linkage lock, (3) Paper X P7.06 finding completeness, isolation, multi-ring ('3' + >= 2 others), and hygiene lock, (4) P7.06 monograph disk (>= 4,000 B), portability, encoding/bash-$, and 6-pillar coverage lock (Kondratiev, Perez, Sovereign Defense Floor, Taiwan, China, Apprenticeship Cliff, Metascience, Steelmanned, Falsification) gated on p706Findings.length > 0, and (5) Ring 3A foundation continuity lock gated on p706Findings.length > 0.",
+      "Skip adding a validator pass for P7.06 because it is a [THEORY] synthesis step.",
+      "Enforce Pass 4bc monograph disk checks unconditionally even on minimal synthetic test fixtures."
+    ],
+    "recommended_option": "(Recommended) Append Validator Pass 4bc immediately after Pass 4bb in packages/cli/src/validator.ts + 6 targeted negative unit tests in packages/cli/test/pipeline.test.ts, enforcing 5 mechanical invariants: (1) src-p706-* provenance lock, (2) zero-unreferenced src-p706-* linkage lock, (3) Paper X P7.06 finding completeness, isolation, multi-ring ('3' + >= 2 others), and hygiene lock, (4) P7.06 monograph disk (>= 4,000 B), portability, encoding/bash-$, and 6-pillar coverage lock (Kondratiev, Perez, Sovereign Defense Floor, Taiwan, China, Apprenticeship Cliff, Metascience, Steelmanned, Falsification) gated on p706Findings.length > 0, and (5) Ring 3A foundation continuity lock gated on p706Findings.length > 0.",
+    "chosen_option": "(Recommended) Append Validator Pass 4bc immediately after Pass 4bb in packages/cli/src/validator.ts + 6 targeted negative unit tests in packages/cli/test/pipeline.test.ts, enforcing 5 mechanical invariants: (1) src-p706-* provenance lock, (2) zero-unreferenced src-p706-* linkage lock, (3) Paper X P7.06 finding completeness, isolation, multi-ring ('3' + >= 2 others), and hygiene lock, (4) P7.06 monograph disk (>= 4,000 B), portability, encoding/bash-$, and 6-pillar coverage lock (Kondratiev, Perez, Sovereign Defense Floor, Taiwan, China, Apprenticeship Cliff, Metascience, Steelmanned, Falsification) gated on p706Findings.length > 0, and (5) Ring 3A foundation continuity lock gated on p706Findings.length > 0.",
+    "rationale": "Directly mirrors Passes 4av and 4ax-4bb, guarantees zero unlinked src-p706-* digests ahead of Phase 7 Convergence, mechanically verifies all 6 ROADMAP pillars inside the capstone monograph, and stays safe for minimal synthetic fixture tests.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/cli/src/validator.ts",
+      "packages/cli/test/pipeline.test.ts"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P7.06",
+    "phase": 7,
+    "recorded_at": "2026-12-29",
+    "question_id": "P7.06-Q5",
+    "topic": "10-section Ring 3A capstone monograph, Paper X Finding #88, P8.04 Apprenticeship-Cliff handoff & Phase 7 6/6 completion",
+    "question": "How should the capstone monograph synthesize counter-evidence, Regime A-E coupling, the Apprenticeship Cliff handoff to Phase 8 (P8.04), and Phase 7 6/6 implementation completion?",
+    "options": [
+      "(Recommended) Open content/macro/long-duree-geopolitics-and-metascience.md with the formal Academic Economic Research, Epistemic Neutrality, Non-Investment-Advice & Defensive-Only Security Compliance Banner. Author a 10-section SQLite- and analyze:long-duree-anchored capstone monograph covering all 6 ROADMAP pillars, 6 symmetric H1-H6 hypothesis tests, 6 steelmanned counter-evidence pillars, a bidirectional 2027-2035 falsification matrix, read-only coupling to the 13 Ring 4 blockers and 5 Regimes (A-E, zero edits to forecasts.jsonl or regimes.yaml), an explicit Apprenticeship Cliff flow-vs.-stock handoff to P8.04, and a Phase 7 pre-convergence audit summary. Append Paper X Finding #88 (find-ring3a-long-duree-asymmetric-constraint-envelope-installation-collision-2026, policy_or_macro_verdict, E4_EMPIRICAL_FORENSIC, src-p706-* exclusively). Update content/macro/README.md, ATTRIBUTION.md, AGENTS.md, and ROADMAP.md (P7.06 [x], Phase 7 6/6, Total 84/132).",
+      "Present a single deterministic macro thesis without per-pillar steelmanned counter-evidence or falsification thresholds.",
+      "Re-weight data/audits/forecasts.jsonl 2030/2040 Regime A-E probabilities inside P7.06."
+    ],
+    "recommended_option": "(Recommended) Open content/macro/long-duree-geopolitics-and-metascience.md with the formal Academic Economic Research, Epistemic Neutrality, Non-Investment-Advice & Defensive-Only Security Compliance Banner. Author a 10-section SQLite- and analyze:long-duree-anchored capstone monograph covering all 6 ROADMAP pillars, 6 symmetric H1-H6 hypothesis tests, 6 steelmanned counter-evidence pillars, a bidirectional 2027-2035 falsification matrix, read-only coupling to the 13 Ring 4 blockers and 5 Regimes (A-E, zero edits to forecasts.jsonl or regimes.yaml), an explicit Apprenticeship Cliff flow-vs.-stock handoff to P8.04, and a Phase 7 pre-convergence audit summary. Append Paper X Finding #88 (find-ring3a-long-duree-asymmetric-constraint-envelope-installation-collision-2026, policy_or_macro_verdict, E4_EMPIRICAL_FORENSIC, src-p706-* exclusively). Update content/macro/README.md, ATTRIBUTION.md, AGENTS.md, and ROADMAP.md (P7.06 [x], Phase 7 6/6, Total 84/132).",
+    "chosen_option": "(Recommended) Open content/macro/long-duree-geopolitics-and-metascience.md with the formal Academic Economic Research, Epistemic Neutrality, Non-Investment-Advice & Defensive-Only Security Compliance Banner. Author a 10-section SQLite- and analyze:long-duree-anchored capstone monograph covering all 6 ROADMAP pillars, 6 symmetric H1-H6 hypothesis tests, 6 steelmanned counter-evidence pillars, a bidirectional 2027-2035 falsification matrix, read-only coupling to the 13 Ring 4 blockers and 5 Regimes (A-E, zero edits to forecasts.jsonl or regimes.yaml), an explicit Apprenticeship Cliff flow-vs.-stock handoff to P8.04, and a Phase 7 pre-convergence audit summary. Append Paper X Finding #88 (find-ring3a-long-duree-asymmetric-constraint-envelope-installation-collision-2026, policy_or_macro_verdict, E4_EMPIRICAL_FORENSIC, src-p706-* exclusively). Update content/macro/README.md, ATTRIBUTION.md, AGENTS.md, and ROADMAP.md (P7.06 [x], Phase 7 6/6, Total 84/132).",
+    "rationale": "Keeps pre-registered 2030/2040 Git-SHA-anchored Brier forecasts uncorrupted, documents nuance across every Ring 3A paradox (US vs. DE/KR/JP/NO, headline vs. dedicated defense floor, Indeed flow vs. BLS CPS stock, raw CD5 vs. bias critiques), hands P8.04 a grounded Apprenticeship Cliff baseline, and closes Phase 7 implementation cleanly at 6/6 before Checkpoint 1 and Convergence W1-W4.",
+    "reversibility": "easy",
+    "affected_files": [
+      "content/macro/long-duree-geopolitics-and-metascience.md",
+      "content/macro/README.md",
+      "data/synthesis/findings.jsonl",
+      "ATTRIBUTION.md",
+      "AGENTS.md",
+      "ROADMAP.md"
+    ],
+    "user_override_applied": false
   }
 ]
