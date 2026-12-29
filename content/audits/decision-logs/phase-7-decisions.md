@@ -1,6 +1,6 @@
 # Phase 7 Autonomous `/grill-me` Decision Log
 
-> **Total Logged Decisions**: `10` across `2` step(s) · **User Overrides Applied**: `0` · **Schema-Impacting Choices**: `0`  
+> **Total Logged Decisions**: `15` across `3` step(s) · **User Overrides Applied**: `0` · **Schema-Impacting Choices**: `0`  
 > **Audit Policy**: Every architectural, schema, inclusion, or methodology fork encountered during autonomous Phase 7 execution is recorded here with all options considered, the auto-selected `(Recommended)` choice, and its scientific rationale. Reply on the Phase 7 Gmail thread with `OVERRIDE <STEP_ID>: <instruction>` or `REDO <STEP_ID>` to revise any choice.
 
 ## `P7.01` (5 decisions)
@@ -116,4 +116,61 @@
 - **Chosen Option**: (Recommended) Add Validator Pass 4ay (+ 6 negative tests in packages/cli/test/pipeline.test.ts): unique (country_iso2, year), 1950 <= year <= 2100, 36 required entities, >= 5,200 rows, WPP bounds (wa_share 35-85, OADR 0-150, <= 2023 estimate vs. >= 2024 projection, OECD null demographics), OECD tax integrity (year <= 2025, > 0 blocking CHN zeros, T_1300 <= 15%, narrow/broad sum parity <= 0.05 pp, null tax on IN/ET/EU/SSA/GLOBAL), src-p702-* hygiene, and dossier/Finding #84 lock. Append SQLite View #62 v_demographics_fiscal_stress (61 -> 62 SQL / 62 -> 63 JSON exports, updating pipeline.test.ts:142) joining v_sovereign_macro_headroom with zero pooled mean row. Add 0-diff offline-replay tests in packages/pipeline/test/un-oecd.test.ts.
 - **Rationale**: Pass 4ay mechanically blocks every upstream quirk caught in live probing, while View #62 v_demographics_fiscal_stress couples demographics, OECD S13 tax reliance, and P7.01 sovereign debt headroom for P7.06 and P10.07 without pooling incompatible regimes.
 - **Affected Files**: `packages/cli/src/validator.ts`, `packages/cli/src/db-builder.ts`, `packages/cli/test/pipeline.test.ts`, `packages/pipeline/test/un-oecd.test.ts`
+
+## `P7.03` (5 decisions)
+
+### P7.03-Q1: Additive schema extension on DefenseGeopoliticsRecordSchema and 59-table manifest lock
+- **Recorded**: `2026-12-29T08:31:30.000Z` · **Reversibility**: `moderate`
+- **Question**: How should P7.03 extend DefenseGeopoliticsRecordSchema to capture constant-USD military totals, % govt spending, DARPA/defense R&D, annualized vs multi-year sovereign compute pledges, geopolitical blocs, source tags, E1-E5 evidence tiers, scope notes, and secondary source FKs while keeping DATASET_MANIFEST.length === 59 locked?
+- **Options Considered**:
+  - Keep DATASET_MANIFEST.length === 59 and all 8 core fields intact; widen DefenseGeopoliticsRecordSchema.country_iso2 locally to CountryOrGlobalSchema; add 10 backward-compatible nullable/defaulted fields (military_spend_const_2024_usd_b, military_spend_pct_govt, darpa_or_defense_rd_usd_b, sovereign_compute_pledge_total_usd_b, sovereign_compute_horizon_years, geopolitical_bloc, spend_source_tag, ai_budget_evidence_tier, budget_scope_notes, secondary_source_ids); export DefenseGeopoliticsRecordInput and register secondary_source_ids FK in manifest.ts **[CHOSEN]**
+  - Freeze DefenseGeopoliticsRecordSchema at 8 fields, mixing multi-year pledges into annual sovereign_compute_fund_usd_b and blocking GLOBAL/EU macro-bloc rows
+  - Add a 60th manifest table splitting SIPRI historical series from sovereign AI/compute allocations, breaking the locked 59-table manifest contract
+- **Chosen Option**: Keep DATASET_MANIFEST.length === 59 and all 8 core fields intact; widen DefenseGeopoliticsRecordSchema.country_iso2 locally to CountryOrGlobalSchema; add 10 backward-compatible nullable/defaulted fields (military_spend_const_2024_usd_b, military_spend_pct_govt, darpa_or_defense_rd_usd_b, sovereign_compute_pledge_total_usd_b, sovereign_compute_horizon_years, geopolitical_bloc, spend_source_tag, ai_budget_evidence_tier, budget_scope_notes, secondary_source_ids); export DefenseGeopoliticsRecordInput and register secondary_source_ids FK in manifest.ts
+- **Rationale**: Additive defaulted fields mirror P7.01 and P7.02 conventions, preserving DATASET_MANIFEST.length === 59 and backward compatibility. Separating pledge totals/horizons from annualized sovereign_compute_fund_usd_b and separating DARPA/R&D from ai_autonomy_defense_budget_usd_b prevents headline-pledge inflation of the Sovereign Defense Floor Ratio.
+- **Affected Files**: `packages/schema/src/history.ts`, `packages/schema/src/manifest.ts`, `packages/schema/test/schema.test.ts`
+
+### P7.03-Q2: 26-entity geopolitical spine, multi-banner SIPRI v1.2 coordinate parser and zero-auth Adapter #54
+- **Recorded**: `2026-12-29T08:31:30.000Z` · **Reversibility**: `easy`
+- **Question**: Which XLSX parser, entity spine, and triangulation architecture should Adapter #54 (sipri-defense.ts) use given SIPRI v1.2 multi-banner headers, omitted blank Notes cells, mixed $M/$B/decimal units, Unicode ellipsis sentinels, USSR/RU breaks, and AE post-2014 omission?
+- **Options Considered**:
+  - Add zero-breaking parseXlsxSheetGrids() in xlsx.ts for strict Excel colIdx mapping; build zero-auth sipri-defense.ts across 26 entities (24 sovereign + GLOBAL + EU, 1949-2026, ~1,620-1,700 dense rows) from SIPRI v1.2 with /1000 ($M->$B) and *100 (decimal->%) scaling, '...'/'…'/'xxx'->null, RU>=1992 (no USSR splice), AE null post-2014, SIPRI World 2025 $2,886.572B preserved over WB WLD, and cached WB/FRED/USAspending triangulation only **[CHOSEN]**
+  - Reuse parseXlsxWorkbook() directly with positional Object.values(), misaligning every country with a blank Notes cell
+  - Use World Bank MS.MIL.XPND.CD as primary spine instead of SIPRI v1.2, losing 1949-1959 history, constant-2024 USD, % govt spending, and Taiwan
+- **Chosen Option**: Add zero-breaking parseXlsxSheetGrids() in xlsx.ts for strict Excel colIdx mapping; build zero-auth sipri-defense.ts across 26 entities (24 sovereign + GLOBAL + EU, 1949-2026, ~1,620-1,700 dense rows) from SIPRI v1.2 with /1000 ($M->$B) and *100 (decimal->%) scaling, '...'/'…'/'xxx'->null, RU>=1992 (no USSR splice), AE null post-2014, SIPRI World 2025 $2,886.572B preserved over WB WLD, and cached WB/FRED/USAspending triangulation only
+- **Rationale**: Coordinate-indexed XLSX parsing eliminates blank-Notes column drift without altering any existing xlsx.ts caller. Using SIPRI v1.2 as primary preserves 1949-2025 depth, constant-2024 real terms, % govt spending, and Taiwan coverage while keeping WB/FRED/USAspending isolated for reconciliation.
+- **Affected Files**: `packages/pipeline/src/xlsx.ts`, `packages/pipeline/src/adapters/sipri-defense.ts`, `packages/pipeline/src/index.ts`, `packages/pipeline/src/rate-limiter.ts`, `packages/pipeline/test/sipri-defense.test.ts`, `data/registries/providers.yaml`
+
+### P7.03-Q3: Sovereign AI/autonomy and compute flow accounting discipline, dual floor ratio and P7.04 handoff
+- **Recorded**: `2026-12-29T08:31:30.000Z` · **Reversibility**: `moderate`
+- **Question**: How should P7.03 account for single-year appropriated R&D vs multi-year public compute pledges, kinetic UAV procurement, Gulf SWF equity vehicles, WAF-403 .gov/.mil hosts, and P7.04 append_only coordination for China?
+- **Options Considered**:
+  - Enforce annualized-flow vs multi-year-pledge separation (sovereign_compute_fund_usd_b vs pledge_total + horizon_years), verified HTTP-200 provenance (honest null-SHA fallback only on WAF-403 .gov/.mil hosts), SWF vehicle flagging in budget_scope_notes, honest null CN AI/compute lines (def-cn-2026 omitted) for clean P7.04 append_only handoff, and dual View #63 ratios (Headline Total Military vs Dedicated AI+Compute Floor) **[CHOSEN]**
+  - Compare total $2,886.57B global military spending directly against $378.72B hyperscaler CapEx as a 7.62x Sovereign AI Floor
+  - Fold multi-year EUR 200B EU mobilization headlines, $100B+ Saudi ambitions, and unappropriated FY2027 requests into single-year 2025 sovereign_compute_fund_usd_b
+- **Chosen Option**: Enforce annualized-flow vs multi-year-pledge separation (sovereign_compute_fund_usd_b vs pledge_total + horizon_years), verified HTTP-200 provenance (honest null-SHA fallback only on WAF-403 .gov/.mil hosts), SWF vehicle flagging in budget_scope_notes, honest null CN AI/compute lines (def-cn-2026 omitted) for clean P7.04 append_only handoff, and dual View #63 ratios (Headline Total Military vs Dedicated AI+Compute Floor)
+- **Rationale**: Comparing multi-year mobilization pledges or conventional payroll against single-year hyperscaler CapEx commits a stock-flow and composition error. Dual ratios and explicit scope/tier annotations expose both the small disclosed AI floor (~3.5%-4.7% of US FY2025 CapEx) and the large conventional base (2.52x US / 7.62x Global) while preserving a collision-free append_only handoff to P7.04.
+- **Affected Files**: `packages/pipeline/src/adapters/sipri-defense.ts`, `packages/cli/src/db-builder.ts`, `packages/cli/src/validator.ts`, `content/macro/sovereign-defense-floor-1949-2026.md`
+
+### P7.03-Q4: Phase 2-6 isolation, src-p703-* provenance, dossier and Paper X Finding #85
+- **Recorded**: `2026-12-29T08:31:30.000Z` · **Reversibility**: `easy`
+- **Question**: How should P7.03 isolate provenance from certified Phase 4 military/SIPRI entries, synthesize its findings, and steelman counter-evidence against dismissing the Sovereign Defense Floor as negligible?
+- **Options Considered**:
+  - Emit 11-14 fresh non-colliding src-p703-* metadata_only sources (dup_urls=4 exact, zero edits to Phase 2-6), append 1 PRISMA log (143->144), author SQLite-anchored dossier content/macro/sovereign-defense-floor-1949-2026.md with 4 steelmanned counter-evidence pillars (classified NIP/MIP & JWCC, Survival Floor vs CapEx-Parity Floor, NATO Hague 5% GDP upside vs P7.01/P7.02 fiscal walls, Gulf SWFs/China fusion/open-weight deflation), and append Paper X Finding #85 strictly citing src-p703-* **[CHOSEN]**
+  - Reuse src-idmil-sipri-milex-2025-2026 from P4.31 inside defense-budgets.jsonl and Finding #85, cross-coupling Phase 7 into certified Phase 4 security digests
+  - Defer dossier and Finding #85 entirely to P7.06 because P7.03 is tagged [DATA]
+- **Chosen Option**: Emit 11-14 fresh non-colliding src-p703-* metadata_only sources (dup_urls=4 exact, zero edits to Phase 2-6), append 1 PRISMA log (143->144), author SQLite-anchored dossier content/macro/sovereign-defense-floor-1949-2026.md with 4 steelmanned counter-evidence pillars (classified NIP/MIP & JWCC, Survival Floor vs CapEx-Parity Floor, NATO Hague 5% GDP upside vs P7.01/P7.02 fiscal walls, Gulf SWFs/China fusion/open-weight deflation), and append Paper X Finding #85 strictly citing src-p703-*
+- **Rationale**: Dedicated src-p703-* provenance preserves clean Phase 2-6 certification boundaries (dup_urls=4 exact, 0-diff replays across all 53 existing adapters). Framing Finding #85 around Compositional Asymmetry (small CapEx-parity replacement vs viable frontier survival floor) prevents one-sided dismissal or hype.
+- **Affected Files**: `data/observations/sources.jsonl`, `data/audits/prisma-logs.jsonl`, `data/synthesis/findings.jsonl`, `content/macro/sovereign-defense-floor-1949-2026.md`, `ATTRIBUTION.md`, `AGENTS.md`, `ROADMAP.md`
+
+### P7.03-Q5: Validator Pass 4az, live-joined SQLite View #63 v_sovereign_defense_floor and 0-diff replay gate
+- **Recorded**: `2026-12-29T08:31:30.000Z` · **Reversibility**: `easy`
+- **Question**: Which mechanical CI checks and SQLite view design should P7.03 install to lock unit-scaling, null-integrity, pledge-horizon math, and live hyperscaler CapEx joins?
+- **Options Considered**:
+  - Add Validator Pass 4az (26 entities, >=1,500 rows, zero empty rows, US/GLOBAL/UA unit bounds, AE 2015-2025 / RU <=1991 / GLOBAL 1991 null locks, pledge/horizon flow bound, src-p703-* hygiene, dossier/Finding #85 lock + 6 negative tests), append live-joined View #63 v_sovereign_defense_floor (63->64 JSON exports, live corporate_financials FY2021-FY2025 annual + TTM-2026 CapEx, P7.01/P7.02 joins, zero synthetic grand mean), and add sipri-defense.test.ts with 0-diff offline replay **[CHOSEN]**
+  - Rely solely on base Zod DefenseGeopoliticsRecordSchema parsing without Pass 4az or a dedicated SQLite view
+  - Hardcode static hyperscaler CapEx constants inside sipri-defense.ts instead of live-joining corporate_financials in View #63
+- **Chosen Option**: Add Validator Pass 4az (26 entities, >=1,500 rows, zero empty rows, US/GLOBAL/UA unit bounds, AE 2015-2025 / RU <=1991 / GLOBAL 1991 null locks, pledge/horizon flow bound, src-p703-* hygiene, dossier/Finding #85 lock + 6 negative tests), append live-joined View #63 v_sovereign_defense_floor (63->64 JSON exports, live corporate_financials FY2021-FY2025 annual + TTM-2026 CapEx, P7.01/P7.02 joins, zero synthetic grand mean), and add sipri-defense.test.ts with 0-diff offline replay
+- **Rationale**: Pass 4az mechanically prevents every empirically observed SIPRI v1.2 failure mode ($M/$B scaling, decimal/% scaling, blank-Notes shifts, AE/RU/GLOBAL breaks, and pledge leakage), while live SQL joins keep Sovereign Defense Floor ratios synchronized with future sec-edgar updates.
+- **Affected Files**: `packages/cli/src/validator.ts`, `packages/cli/src/db-builder.ts`, `packages/cli/test/pipeline.test.ts`, `packages/pipeline/test/sipri-defense.test.ts`
 
