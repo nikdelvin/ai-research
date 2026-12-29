@@ -1,0 +1,127 @@
+[
+  {
+    "step_id": "P9.01",
+    "phase": 9,
+    "recorded_at": "2026-12-29T22:45:00Z",
+    "question_id": "P9.01-Q1",
+    "topic": "10-Circuit Functional Taxonomy Across 7/7 Neuromodulator Classes & 4/4 Conservation Levels",
+    "question": "NeuromodulatoryDriveSchema (.strict()), DataProviderSchema.ring (already containing '3D'), and DATASET_MANIFEST (59 tables, neuromodulatory_loops upsert) are locked. Should P9.01 populate 7 monolithic 1:1 class rows or split the three classes where distinct Ring 3D mechanisms operate separately?",
+    "options": [
+      "(Recommended) Keep DATASET_MANIFEST.length === 59, NeuromodulatoryDriveSchema .strict(), and DataProviderSchema.ring unchanged; add unit tests for NeuromodulatoryDriveSchema and NicheConstructionEquilibriumSchema in packages/schema/test/schema.test.ts; populate 10 canonical circuits covering 7/7 classes and 4/4 conservation tiers (2 pan_bilaterian, 5 vertebrate_conserved, 1 mammalian_conserved, 2 primate_expanded) splitting dopamine (mesolimbic RPE/seeking vs. nigrostriatal habit lock-in), serotonin (patience/aversion vs. social-rank calibration), and prefrontal override (dlPFC/dACC EVC metacontrol vs. vmPFC/rLPFC sanction-backed norm valuation); leave niche-construction-equilibria.jsonl (0 rows) and mechanisms.yaml untouched.",
+      "Populate only 7 monolithic 1:1 class rows merging mesolimbic wanting with nigrostriatal habit lock-in and merging cognitive-control EVC with third-party sanction compliance.",
+      "Add a 60th manifest table splitting subcortical vs. cortical drives and modifying .strict() schema fields."
+    ],
+    "recommended_option": "(Recommended) Keep DATASET_MANIFEST.length === 59, NeuromodulatoryDriveSchema .strict(), and DataProviderSchema.ring unchanged; add unit tests for NeuromodulatoryDriveSchema and NicheConstructionEquilibriumSchema in packages/schema/test/schema.test.ts; populate 10 canonical circuits covering 7/7 classes and 4/4 conservation tiers (2 pan_bilaterian, 5 vertebrate_conserved, 1 mammalian_conserved, 2 primate_expanded) splitting dopamine (mesolimbic RPE/seeking vs. nigrostriatal habit lock-in), serotonin (patience/aversion vs. social-rank calibration), and prefrontal override (dlPFC/dACC EVC metacontrol vs. vmPFC/rLPFC sanction-backed norm valuation); leave niche-construction-equilibria.jsonl (0 rows) and mechanisms.yaml untouched.",
+    "chosen_option": "(Recommended) Keep DATASET_MANIFEST.length === 59, NeuromodulatoryDriveSchema .strict(), and DataProviderSchema.ring unchanged; add unit tests for NeuromodulatoryDriveSchema and NicheConstructionEquilibriumSchema in packages/schema/test/schema.test.ts; populate 10 canonical circuits covering 7/7 classes and 4/4 conservation tiers (2 pan_bilaterian, 5 vertebrate_conserved, 1 mammalian_conserved, 2 primate_expanded) splitting dopamine (mesolimbic RPE/seeking vs. nigrostriatal habit lock-in), serotonin (patience/aversion vs. social-rank calibration), and prefrontal override (dlPFC/dACC EVC metacontrol vs. vmPFC/rLPFC sanction-backed norm valuation); leave niche-construction-equilibria.jsonl (0 rows) and mechanisms.yaml untouched.",
+    "rationale": "Splitting dopamine, serotonin, and prefrontal override preserves distinct anatomical pathways, evolutionary conservation tiers, and causal hooks needed by P9.02-P9.05 without touching the locked 59-table manifest or .strict() schemas.",
+    "reversibility": "moderate",
+    "affected_files": [
+      "packages/schema/test/schema.test.ts",
+      "data/registries/providers.yaml",
+      "data/evolutionary-dynamics/neuromodulatory-loops.yaml"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P9.01",
+    "phase": 9,
+    "recorded_at": "2026-12-29T22:45:00Z",
+    "question_id": "P9.01-Q2",
+    "topic": "Zero-Auth Adapter #64 (evolutionary-neuromodulation.ts) Over 56 Live-Verified OpenAlex CC0 Works",
+    "question": "Landmark neuroscience, neuroendocrinology, and neuroeconomics papers sit behind publisher paywalls and WAF-403 hosts, and pre-scan probes exposed 4 upstream DOI traps plus one canonical reprint redirect (Moncrieff 2022). How should P9.01 source, verify, cache, and replay primary citations?",
+    "options": [
+      "(Recommended) Build zero-auth Adapter #64 (packages/pipeline/src/adapters/evolutionary-neuromodulation.ts, providerId 'evolutionary-neuromodulation-sources', ring '3D', paperId 'paper_9') fetching 56 live-verified OpenAlex CC0 Work JSONs (130,678 cumulative cites, 1974-03-01 to 2023-06-16, 0 URL collisions preserving dup_urls = 4, real 64-hex SHA-256, strict expectedDoi lock avoiding 4 DOI traps and locking Moncrieff 2022 W4285891880 to FOCUS reprint 10.1176/appi.focus.26024112 while noting original Mol. Psych. DOI 10.1038/s41380-022-01661-0, >= '1900-01-01' date floor, storage_mode 'metadata_only', 56/56 linked), append 1 PRISMA paper_9 log (169 -> 170), and verify 0-diff offline replay.",
+      "Scrape publisher DOI landing pages directly and accept widespread WAF-403 content_sha256: null rows without OpenAlex citation metadata.",
+      "Hand-edit neuromodulatory-loops.yaml and sources.jsonl without a reproducible zero-auth pipeline adapter or offline replay test."
+    ],
+    "recommended_option": "(Recommended) Build zero-auth Adapter #64 (packages/pipeline/src/adapters/evolutionary-neuromodulation.ts, providerId 'evolutionary-neuromodulation-sources', ring '3D', paperId 'paper_9') fetching 56 live-verified OpenAlex CC0 Work JSONs (130,678 cumulative cites, 1974-03-01 to 2023-06-16, 0 URL collisions preserving dup_urls = 4, real 64-hex SHA-256, strict expectedDoi lock avoiding 4 DOI traps and locking Moncrieff 2022 W4285891880 to FOCUS reprint 10.1176/appi.focus.26024112 while noting original Mol. Psych. DOI 10.1038/s41380-022-01661-0, >= '1900-01-01' date floor, storage_mode 'metadata_only', 56/56 linked), append 1 PRISMA paper_9 log (169 -> 170), and verify 0-diff offline replay.",
+    "chosen_option": "(Recommended) Build zero-auth Adapter #64 (packages/pipeline/src/adapters/evolutionary-neuromodulation.ts, providerId 'evolutionary-neuromodulation-sources', ring '3D', paperId 'paper_9') fetching 56 live-verified OpenAlex CC0 Work JSONs (130,678 cumulative cites, 1974-03-01 to 2023-06-16, 0 URL collisions preserving dup_urls = 4, real 64-hex SHA-256, strict expectedDoi lock avoiding 4 DOI traps and locking Moncrieff 2022 W4285891880 to FOCUS reprint 10.1176/appi.focus.26024112 while noting original Mol. Psych. DOI 10.1038/s41380-022-01661-0, >= '1900-01-01' date floor, storage_mode 'metadata_only', 56/56 linked), append 1 PRISMA paper_9 log (169 -> 170), and verify 0-diff offline replay.",
+    "rationale": "OpenAlex CC0 Work JSONs provide DOI-verified bibliographic metadata, real SHA-256 digests, and live citation counts/velocities without bypassing paywalls or WAF-403 anti-bot challenges. Strict expectedDoi locking avoids look-alike DOI traps while the 1900-01-01 date floor preserves seminal 1974-2016 citations accurately.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/pipeline/src/adapters/evolutionary-neuromodulation.ts",
+      "packages/pipeline/src/index.ts",
+      "packages/pipeline/src/rate-limiter.ts",
+      "packages/pipeline/test/evolutionary-neuromodulation.test.ts",
+      "data/evolutionary-dynamics/neuromodulatory-loops.yaml",
+      "data/observations/sources.jsonl",
+      "data/audits/prisma-logs.jsonl"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P9.01",
+    "phase": 9,
+    "recorded_at": "2026-12-29T22:45:00Z",
+    "question_id": "P9.01-Q3",
+    "topic": "Anti-Pop-Neuroscience Guardrails, Replication-Crisis Counter-Evidence & Structural-vs.-Fiduciary Boundary",
+    "question": "How should P9.01 mechanically enforce epistemic precision, Goldwater-Rule compliance, and replication-crisis counter-evidence without blocking explicit naming and refutation of pop-neuroscience myths?",
+    "options": [
+      "(Recommended) Require popular_myth_corrected (>= 80 chars) with explicit refutation framing; ban pop-neuroscience cliches (triune/reptilian/lizard brain, dopamine detox, chemical imbalance, cuddle/love hormone, pleasure molecule, happy hormone, left-brain/right-brain, 10% of the brain, phrenology) and Goldwater-Rule clinical labels (narcissist, sociopath, psychopath, bipolar) across all 5 affirmative prose fields; pair seminal papers symmetrically with replication/context critiques (Moncrieff 2022 + Jauhar 2023; Kosfeld 2005 + De Dreu 2010 + Bartz 2011 + Nave 2015 + Walum 2016; Sapolsky 2005; Arnsten 2009; Spitzer 2007 + Ruff 2013); require prosocial_or_balancing_counter_mechanism (>= 80 chars) separating structural explanation from legal/fiduciary accountability.",
+      "Apply a single global regex ban across all fields including popular_myth_corrected and omit replication critiques (Nave 2015, Walum 2016, Jauhar 2023).",
+      "Document circuits descriptively without mechanical pop-science or Goldwater-Rule validator guards."
+    ],
+    "recommended_option": "(Recommended) Require popular_myth_corrected (>= 80 chars) with explicit refutation framing; ban pop-neuroscience cliches (triune/reptilian/lizard brain, dopamine detox, chemical imbalance, cuddle/love hormone, pleasure molecule, happy hormone, left-brain/right-brain, 10% of the brain, phrenology) and Goldwater-Rule clinical labels (narcissist, sociopath, psychopath, bipolar) across all 5 affirmative prose fields; pair seminal papers symmetrically with replication/context critiques (Moncrieff 2022 + Jauhar 2023; Kosfeld 2005 + De Dreu 2010 + Bartz 2011 + Nave 2015 + Walum 2016; Sapolsky 2005; Arnsten 2009; Spitzer 2007 + Ruff 2013); require prosocial_or_balancing_counter_mechanism (>= 80 chars) separating structural explanation from legal/fiduciary accountability.",
+    "chosen_option": "(Recommended) Require popular_myth_corrected (>= 80 chars) with explicit refutation framing; ban pop-neuroscience cliches (triune/reptilian/lizard brain, dopamine detox, chemical imbalance, cuddle/love hormone, pleasure molecule, happy hormone, left-brain/right-brain, 10% of the brain, phrenology) and Goldwater-Rule clinical labels (narcissist, sociopath, psychopath, bipolar) across all 5 affirmative prose fields; pair seminal papers symmetrically with replication/context critiques (Moncrieff 2022 + Jauhar 2023; Kosfeld 2005 + De Dreu 2010 + Bartz 2011 + Nave 2015 + Walum 2016; Sapolsky 2005; Arnsten 2009; Spitzer 2007 + Ruff 2013); require prosocial_or_balancing_counter_mechanism (>= 80 chars) separating structural explanation from legal/fiduciary accountability.",
+    "rationale": "Separating popular_myth_corrected (mandatory refutation cue) from affirmative prose fields (strict cliche and clinical-label ban) satisfies AGENTS.md section 4 guardrails mechanically while preserving scholarly clarity and symmetric replication-crisis evidence.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/pipeline/src/adapters/evolutionary-neuromodulation.ts",
+      "packages/cli/src/validator.ts",
+      "data/evolutionary-dynamics/neuromodulatory-loops.yaml",
+      "content/evolutionary-dynamics/conserved-neuromodulatory-drive-loops.md"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P9.01",
+    "phase": 9,
+    "recorded_at": "2026-12-29T22:45:00Z",
+    "question_id": "P9.01-Q4",
+    "topic": "Cross-Phase Card Isolation (phase4-cards.ts Regex Fix), SQLite View #71 & Zero Scalar Pooling",
+    "question": "phase4-cards.ts:436 currently skips synthesis_findings matching /^P[5-8]\\./ (which would bleed P9.* into Phase 4 digests), and ring1b-cards.ts:425 indexes synthesis_findings.source_ids globally. How should P9.01 preserve 0-diff isolation across certified Phases 2-8 while exposing SQLite analytics?",
+    "options": [
+      "(Recommended) Widen packages/pipeline/src/adapters/phase4-cards.ts:436 from /^P[5-8]\\./ to /^P(?:[5-9]|1[0-1])\\./; isolate all neuromodulatory_loops rows and Paper X Finding #95 (step_id 'P9.01') strictly to src-p901-* source_ids (0-diff replays across ring1b-cards and phase4..8-cards, dup_urls = 4 exact); append SQLite View #71 v_neuromodulatory_loops (70 -> 71 SQL / 71 -> 72 JSON exports; pipeline.test.ts:144 71 -> 72) with conservation_order, class_order, source_count, myth_correction_chars, counter_mechanism_chars, and zero composite drive-intensity score.",
+      "Leave phase4-cards.ts:436 capped at /^P[5-8]\\./ and defer v_neuromodulatory_loops until P9.05.",
+      "Add an arbitrary numeric power-drive weight column to v_neuromodulatory_loops and reuse Phase 6/8 source_ids inside Finding #95."
+    ],
+    "recommended_option": "(Recommended) Widen packages/pipeline/src/adapters/phase4-cards.ts:436 from /^P[5-8]\\./ to /^P(?:[5-9]|1[0-1])\\./; isolate all neuromodulatory_loops rows and Paper X Finding #95 (step_id 'P9.01') strictly to src-p901-* source_ids (0-diff replays across ring1b-cards and phase4..8-cards, dup_urls = 4 exact); append SQLite View #71 v_neuromodulatory_loops (70 -> 71 SQL / 71 -> 72 JSON exports; pipeline.test.ts:144 71 -> 72) with conservation_order, class_order, source_count, myth_correction_chars, counter_mechanism_chars, and zero composite drive-intensity score.",
+    "chosen_option": "(Recommended) Widen packages/pipeline/src/adapters/phase4-cards.ts:436 from /^P[5-8]\\./ to /^P(?:[5-9]|1[0-1])\\./; isolate all neuromodulatory_loops rows and Paper X Finding #95 (step_id 'P9.01') strictly to src-p901-* source_ids (0-diff replays across ring1b-cards and phase4..8-cards, dup_urls = 4 exact); append SQLite View #71 v_neuromodulatory_loops (70 -> 71 SQL / 71 -> 72 JSON exports; pipeline.test.ts:144 71 -> 72) with conservation_order, class_order, source_count, myth_correction_chars, counter_mechanism_chars, and zero composite drive-intensity score.",
+    "rationale": "Widening the Phase 4 regex guard once to P5-P11 prevents cross-phase contamination permanently at the root cause. Strict src-p901-* isolation protects all certified Phase 2-8 card adapters and dup_urls = 4, while View #71 gives clean relational ordering without inventing invalid scalar indices.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/pipeline/src/adapters/phase4-cards.ts",
+      "packages/cli/src/db-builder.ts",
+      "packages/cli/test/pipeline.test.ts",
+      "data/synthesis/findings.jsonl"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P9.01",
+    "phase": 9,
+    "recorded_at": "2026-12-29T22:45:00Z",
+    "question_id": "P9.01-Q5",
+    "topic": "Validator Pass 4bl, SQLite-Anchored Monograph & Paper X Finding #95",
+    "question": "Should P9.01 ship a dedicated mechanical Validator Pass (4bl), curated monograph dossier, and Paper X Finding #95 immediately — matching P8.01's Pass 4be + Finding #89 contract — or defer enforcement until P9.05?",
+    "options": [
+      "(Recommended) Append Validator Pass 4bl after Pass 4bk (5 mechanical guards + negative tests in packages/cli/test/pipeline.test.ts: taxonomy >= 10 / 7/7 / 4/4, myth refutation cue & >= 80-char counter-mechanism, affirmative-field pop-science + Goldwater-Rule ban, >= 56 src-p901-* provenance / 0 dup URL / 0 bare-root / real non-synthetic SHA / 100% linkage, monograph >= 2,000B clean hygiene + Paper X Finding #95 strictly citing src-p901-*); author content/evolutionary-dynamics/conserved-neuromodulatory-drive-loops.md; update ATTRIBUTION.md, AGENTS.md section 6, and mark P9.01 [x] in ROADMAP.md.",
+      "Defer Validator Pass 4bl and Paper X Finding #95 until P9.05, leaving neuromodulatory-loops.yaml checked only by baseline Zod parsing.",
+      "Mutate mech-performative-niche-construction-power-ess and Ring 2/3 blockers during P9.01 before P9.02-P9.05 equilibria and replicator dynamics are completed."
+    ],
+    "recommended_option": "(Recommended) Append Validator Pass 4bl after Pass 4bk (5 mechanical guards + negative tests in packages/cli/test/pipeline.test.ts: taxonomy >= 10 / 7/7 / 4/4, myth refutation cue & >= 80-char counter-mechanism, affirmative-field pop-science + Goldwater-Rule ban, >= 56 src-p901-* provenance / 0 dup URL / 0 bare-root / real non-synthetic SHA / 100% linkage, monograph >= 2,000B clean hygiene + Paper X Finding #95 strictly citing src-p901-*); author content/evolutionary-dynamics/conserved-neuromodulatory-drive-loops.md; update ATTRIBUTION.md, AGENTS.md section 6, and mark P9.01 [x] in ROADMAP.md.",
+    "chosen_option": "(Recommended) Append Validator Pass 4bl after Pass 4bk (5 mechanical guards + negative tests in packages/cli/test/pipeline.test.ts: taxonomy >= 10 / 7/7 / 4/4, myth refutation cue & >= 80-char counter-mechanism, affirmative-field pop-science + Goldwater-Rule ban, >= 56 src-p901-* provenance / 0 dup URL / 0 bare-root / real non-synthetic SHA / 100% linkage, monograph >= 2,000B clean hygiene + Paper X Finding #95 strictly citing src-p901-*); author content/evolutionary-dynamics/conserved-neuromodulatory-drive-loops.md; update ATTRIBUTION.md, AGENTS.md section 6, and mark P9.01 [x] in ROADMAP.md.",
+    "rationale": "Mirroring P8.01's Pass 4be + monograph + Finding #89 contract locks Phase 9's scientific, provenance, anti-pop-science, and Goldwater-Rule invariants in CI from step 1 while leaving mech-performative-niche-construction-power-ess intact until P9.05/W3 completes the empirical case ledger and replicator dynamics.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/cli/src/validator.ts",
+      "packages/cli/test/pipeline.test.ts",
+      "content/evolutionary-dynamics/conserved-neuromodulatory-drive-loops.md",
+      "data/synthesis/findings.jsonl",
+      "ATTRIBUTION.md",
+      "AGENTS.md",
+      "ROADMAP.md"
+    ],
+    "user_override_applied": false
+  }
+]
