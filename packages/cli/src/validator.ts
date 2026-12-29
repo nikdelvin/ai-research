@@ -13714,6 +13714,582 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     }
   }
 
+  // Pass 4bk: Consolidated Phase 8 (Ring 3C — Paper VIII) Wave 1-4 Spine, Dossier, Coupling & Universal Provenance Locks
+  const p4bkSources = parsed.sources.filter((r) => typeof r.source_id === 'string' && r.source_id.startsWith('src-p8'))
+  if (p4bkSources.length > 0 || (parsed.brain_subsystems.length >= 12 && parsed.human_ai_bandwidth.length >= 59)) {
+    const p4bkLowerHexShaRe = /^[0-9a-f]{64}$/
+    const p4bkStaleP802MitRe =
+      /src-p802-deepseek-open-infra-2025[^\n]{0,80}(?:\*\*`?MIT`?\*\*|\(`?MIT`?\))|1`?\s+`?MIT`?\s+(?:verbatim\s+)?open-card/i
+    const p4bkBciSponsors = ['braingate', 'neuralink', 'paradromics', 'synchron'] as const
+    const p4bkRing1Blockers = [
+      'blk/continual-online-learning',
+      'blk/physical-wetlab-latency',
+      'blk/verification-gap'
+    ] as const
+    const p4bkNonRing1BlockerRings = new Set(['2', '2-3', '3', '4'])
+    const p4bkExpectedW1Subs = [
+      'bw-w1-sub-affective-threat-ms',
+      'bw-w1-sub-auditory-spatial-itd-ms',
+      'bw-w1-sub-chemosensory-odor-ms',
+      'bw-w1-sub-dorsal-visuomotor-ms',
+      'bw-w1-sub-hippocampal-spatial-ms',
+      'bw-w1-sub-vestibular-vor-ms'
+    ] as const
+    const p4bkExpectedW1Bcis = [
+      'bw-w1-bci-card-2024-nejm-speech-wpm',
+      'bw-w1-bci-chen-2015-noninvasive-ssvep-bits',
+      'bw-w1-bci-kaifosh-2025-semg-handwriting-wpm',
+      'bw-w1-bci-metzger-2023-ecog-speech-wpm',
+      'bw-w1-bci-willett-2021-handwriting-wpm',
+      'bw-w1-bci-willett-2023-speech-wpm'
+    ] as const
+    const p4bkCognitionFiles = [
+      'content/cognition/README.md',
+      'content/cognition/brain-subsystems-and-bci-catalog.md',
+      'content/cognition/modular-brain-subsystems-and-evolutionary-timeline.md',
+      'content/cognition/human-ai-bandwidth-benchmarks.md',
+      'content/cognition/genomic-bottleneck-and-neuronal-recycling.md',
+      'content/cognition/cognitive-prosthetics-synergy-vs-atrophy.md',
+      'content/cognition/evolutionary-recency-inverse-moravec-law.md',
+      'content/cognition/preregistered-cognition-forecasts.md'
+    ] as const
+
+    // Guard 4: Universal src-p8* (closing src-p8w1-* gap) provenance & CC0-1.0 lock
+    // Note: local_path === null stays valid inside validator.ts for minimal fixtures & Phases 9-11 pre-Wave-2 steps.
+    const p4bkUrlOwners = new Map<string, string[]>()
+    for (const row of parsed.sources) {
+      const url = typeof row.canonical_url === 'string' ? row.canonical_url : ''
+      if (!url) continue
+      const arr = p4bkUrlOwners.get(url) ?? []
+      arr.push(String(row.source_id ?? '?'))
+      p4bkUrlOwners.set(url, arr)
+    }
+    for (const row of p4bkSources) {
+      const sid = String(row.source_id ?? '?')
+      const loc = `${loaded.sources.filePath}#${sid}`
+      const url = typeof row.canonical_url === 'string' ? row.canonical_url : ''
+      const owners = p4bkUrlOwners.get(url) ?? []
+      if (owners.length > 1) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4bk Phase 8 provenance violation: duplicate canonical_url "${url}" shared by ${owners.join(', ')}`
+        })
+      }
+      try {
+        const parsedUrl = new URL(url)
+        if (parsedUrl.pathname === '/' || parsedUrl.pathname === '/press/' || parsedUrl.pathname === '/investors/') {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message: `Pass 4bk Phase 8 provenance violation: bare-root canonical_url "${url}"`
+          })
+        }
+      } catch {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4bk Phase 8 provenance violation: invalid canonical_url "${url}"`
+        })
+      }
+      const mode = String(row.storage_mode ?? '')
+      const spdx = String(row.license_spdx ?? '')
+      if (mode === 'metadata_only') {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4bk Phase 8 provenance violation: storage_mode="metadata_only" regression on "${sid}"`
+        })
+      } else if (
+        mode !== 'structured_digest_only' &&
+        !(mode === 'full_markdown_snapshot' && PERMISSIVE_SNAPSHOT_SET.has(spdx))
+      ) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4bk Phase 8 provenance violation: disallowed storage_mode="${mode}" with license_spdx="${spdx}" on "${sid}"`
+        })
+      }
+      if (row.content_sha256 !== null && row.content_sha256 !== undefined) {
+        if (typeof row.content_sha256 !== 'string' || !p4bkLowerHexShaRe.test(row.content_sha256)) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message: `Pass 4bk Phase 8 SHA-256 format violation: "${sid}" requires lowercase 64-hex content_sha256`
+          })
+        } else {
+          if (p4bdRepeatedShaRe.test(row.content_sha256)) {
+            errors.push({
+              pass: 'policy',
+              table: 'sources',
+              location: loc,
+              message: `Pass 4bk Phase 8 repeated-char SHA violation on "${sid}"`
+            })
+          }
+          const syntheticHash = createHash('sha256')
+            .update(
+              JSON.stringify({
+                canonical_url: row.canonical_url,
+                source_kind: row.source_kind,
+                title: row.title,
+                authors_or_org: row.authors_or_org,
+                published_at: row.published_at
+              })
+            )
+            .digest('hex')
+          if (row.content_sha256 === syntheticHash) {
+            errors.push({
+              pass: 'policy',
+              table: 'sources',
+              location: loc,
+              message:
+                'Pass 4bk Phase 8 zero-synthetic-JSON-SHA guard violation: content_sha256 matches synthetic JSON.stringify metadata hash'
+            })
+          }
+        }
+      }
+      if (sid === 'src-p802-deepseek-open-infra-2025') {
+        if (spdx !== 'CC0-1.0' || mode !== 'full_markdown_snapshot') {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message: `Pass 4bk Phase 8 CC0-1.0 open-card lock violation: "${sid}" requires license_spdx="CC0-1.0" and storage_mode="full_markdown_snapshot" (got "${spdx}", "${mode}")`
+          })
+        }
+      }
+    }
+
+    // Guard 5: Honest-null SHA & 100% OpenAlex paper citation boundary (gated on >= 200 src-p8* sources)
+    if (p4bkSources.length >= 200) {
+      for (const row of p4bkSources) {
+        const sid = String(row.source_id ?? '?')
+        const loc = `${loaded.sources.filePath}#${sid}`
+        if (row.content_sha256 === null && sid !== 'src-p806-mc-4966-neuralink-fda') {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message: `Pass 4bk Phase 8 honest-null SHA violation: non-whitelisted source "${sid}" cannot have null content_sha256`
+          })
+        }
+        if (row.source_kind === 'paper' && (row.citation_count === null || row.citation_count === undefined)) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message: `Pass 4bk Phase 8 honest-null citation violation: paper "${sid}" requires non-null OpenAlex citation_count`
+          })
+        }
+      }
+    }
+
+    // Guards 1-3: Gated on full Ring 3C spine (brain_subsystems >= 12 && human_ai_bandwidth >= 59)
+    if (parsed.brain_subsystems.length >= 12 && parsed.human_ai_bandwidth.length >= 59) {
+      // Guard 1: Wave 1 Expanded Ring 3C Spine (12/12 linkage, 12 bw-w1-*, 4/4 BCI sponsors, >=16 milestones)
+      const bwById = new Map<string, Record<string, unknown>>()
+      const linkedSubIds = new Set<string>()
+      for (const row of parsed.human_ai_bandwidth) {
+        const obsId = String(row.obs_id ?? '')
+        if (obsId) bwById.set(obsId, row)
+        if (typeof row.subsystem_id === 'string' && row.subsystem_id.length > 0) linkedSubIds.add(row.subsystem_id)
+      }
+      const subIds = parsed.brain_subsystems
+        .map((r) => (typeof r.id === 'string' ? r.id : ''))
+        .filter((id) => id.length > 0)
+      for (const sid of subIds) {
+        if (!linkedSubIds.has(sid)) {
+          errors.push({
+            pass: 'policy',
+            table: 'brain_subsystems',
+            location: `${loaded.brain_subsystems.filePath}#${sid}`,
+            message: `Pass 4bk Wave 1 linkage violation: brain_subsystem "${sid}" has 0 linked human_ai_bandwidth rows`
+          })
+        }
+      }
+      for (const obsId of [...p4bkExpectedW1Subs, ...p4bkExpectedW1Bcis]) {
+        const row = bwById.get(obsId)
+        if (!row) {
+          errors.push({
+            pass: 'policy',
+            table: 'human_ai_bandwidth',
+            location: `${loaded.human_ai_bandwidth.filePath}#${obsId}`,
+            message: `Pass 4bk Wave 1 spine violation: missing required row "${obsId}"`
+          })
+          continue
+        }
+        if (
+          row.ai_comparator_model_id !== null ||
+          row.ai_metric_value !== null ||
+          row.ai_metric_unit !== null ||
+          row.silicon_to_human_ratio !== null
+        ) {
+          errors.push({
+            pass: 'policy',
+            table: 'human_ai_bandwidth',
+            location: `${loaded.human_ai_bandwidth.filePath}#${obsId}`,
+            message: `Pass 4bk Wave 1 spine violation: "${obsId}" must keep all 4 silicon comparator fields strictly null`
+          })
+        }
+      }
+      const orgById = new Map<string, Record<string, unknown>>()
+      for (const row of parsed.orgs) {
+        if (typeof row.id === 'string') orgById.set(row.id, row)
+      }
+      for (const orgId of p4bkBciSponsors) {
+        const org = orgById.get(orgId)
+        if (!org) {
+          errors.push({
+            pass: 'policy',
+            table: 'orgs',
+            location: `${loaded.orgs.filePath}#${orgId}`,
+            message: `Pass 4bk Wave 1 BCI sponsor violation: missing org "${orgId}"`
+          })
+          continue
+        }
+        const urls = Array.isArray(org.official_urls)
+          ? org.official_urls.filter((u): u is string => typeof u === 'string')
+          : []
+        if (!urls.some((u) => /https:\/\/clinicaltrials\.gov\/study\/NCT\d+/i.test(u))) {
+          errors.push({
+            pass: 'policy',
+            table: 'orgs',
+            location: `${loaded.orgs.filePath}#${orgId}`,
+            message: `Pass 4bk Wave 1 BCI sponsor violation: org "${orgId}" lacks a clinicaltrials.gov NCT URL`
+          })
+        }
+      }
+      const figureIdSet = new Set(
+        parsed.key_figures.map((r) => (typeof r.id === 'string' ? r.id : '')).filter((id) => id.length > 0)
+      )
+      const p4bkMilestones = parsed.milestones.filter(
+        (r) => typeof r.source_id === 'string' && r.source_id.startsWith('src-p8')
+      )
+      if (p4bkMilestones.length < 16) {
+        errors.push({
+          pass: 'policy',
+          table: 'milestones',
+          location: loaded.milestones.filePath,
+          message: `Pass 4bk Wave 1 milestones violation: expected >= 16 Ring 3C milestones, got ${p4bkMilestones.length}`
+        })
+      }
+      for (const m of p4bkMilestones) {
+        const eid = String(m.event_id ?? '?')
+        const linked = Array.isArray(m.linked_entity_ids)
+          ? m.linked_entity_ids.filter((v): v is string => typeof v === 'string' && v.trim().length > 0)
+          : []
+        if (linked.length === 0) {
+          errors.push({
+            pass: 'policy',
+            table: 'milestones',
+            location: `${loaded.milestones.filePath}#${eid}`,
+            message: `Pass 4bk Wave 1 milestones violation: Ring 3C milestone "${eid}" requires >= 1 linked_entity_ids`
+          })
+        }
+        const bleed = linked.filter((id) => figureIdSet.has(id))
+        if (bleed.length > 0) {
+          errors.push({
+            pass: 'policy',
+            table: 'milestones',
+            location: `${loaded.milestones.filePath}#${eid}`,
+            message: `Pass 4bk Wave 1 milestones isolation violation: "${eid}" bleeds key_figures ID(s) ${JSON.stringify(bleed)}`
+          })
+        }
+      }
+
+      // Guard 2: Wave 3 Ring 3C Dossiers, Catalog (12/12 anchors) & Master Index Parity
+      for (const relPath of p4bkCognitionFiles) {
+        const absPath = join(rootDir, relPath)
+        if (!existsSync(absPath)) {
+          errors.push({
+            pass: 'policy',
+            table: 'brain_subsystems',
+            location: relPath,
+            message: `Pass 4bk Wave 3 dossier violation: missing "${relPath}"`
+          })
+          continue
+        }
+        const text = readFileSync(absPath, 'utf-8')
+        if (Buffer.byteLength(text, 'utf-8') < 10_000) {
+          errors.push({
+            pass: 'policy',
+            table: 'brain_subsystems',
+            location: relPath,
+            message: `Pass 4bk Wave 3 dossier violation: "${relPath}" is under 10,000 bytes`
+          })
+        }
+        if (!/neurobiolog|anti-pop-science/i.test(text) || !/non-investment-advice|investment[- ]advice/i.test(text)) {
+          errors.push({
+            pass: 'policy',
+            table: 'brain_subsystems',
+            location: relPath,
+            message: `Pass 4bk Wave 3 dossier violation: "${relPath}" missing Neurobiological/Anti-Pop-Science or Non-Investment-Advice banner`
+          })
+        }
+        if (p4bdLocalUriRe.test(text)) {
+          errors.push({
+            pass: 'policy',
+            table: 'brain_subsystems',
+            location: relPath,
+            message: `Pass 4bk Wave 3 dossier portability violation: local file:// URI in "${relPath}"`
+          })
+        }
+        if (text.includes('\uFFFD')) {
+          errors.push({
+            pass: 'policy',
+            table: 'brain_subsystems',
+            location: relPath,
+            message: `Pass 4bk Wave 3 dossier encoding violation: U+FFFD in "${relPath}"`
+          })
+        }
+        for (let i = 0; i < text.length; i += 1) {
+          const code = text.charCodeAt(i)
+          if ((code >= 0 && code <= 8) || code === 11 || code === 12 || (code >= 14 && code <= 31)) {
+            errors.push({
+              pass: 'policy',
+              table: 'brain_subsystems',
+              location: relPath,
+              message: `Pass 4bk Wave 3 dossier encoding violation: control char 0x${code.toString(16)} in "${relPath}"`
+            })
+            break
+          }
+        }
+        if (p4bdBashDollarRe.test(text)) {
+          errors.push({
+            pass: 'policy',
+            table: 'brain_subsystems',
+            location: relPath,
+            message: `Pass 4bk Wave 3 dossier hygiene violation: bash-$-corrupted token in "${relPath}"`
+          })
+        }
+        if (p4bhPopMythRe.test(text)) {
+          errors.push({
+            pass: 'policy',
+            table: 'brain_subsystems',
+            location: relPath,
+            message: `Pass 4bk Wave 3 dossier anti-pop-science violation: banned myth in "${relPath}"`
+          })
+        }
+        if (relPath.endsWith('brain-subsystems-and-bci-catalog.md')) {
+          for (const sid of subIds) {
+            if (!text.includes(`{#${sid}}`)) {
+              errors.push({
+                pass: 'policy',
+                table: 'brain_subsystems',
+                location: relPath,
+                message: `Pass 4bk Wave 3 catalog anchor violation: missing "{#${sid}}" in "${relPath}"`
+              })
+            }
+          }
+        }
+        if (relPath.endsWith('content/cognition/README.md')) {
+          for (const sibling of p4bkCognitionFiles.slice(1)) {
+            const base = sibling.split('/').pop() ?? ''
+            if (!text.includes(base)) {
+              errors.push({
+                pass: 'policy',
+                table: 'brain_subsystems',
+                location: relPath,
+                message: `Pass 4bk Wave 3 index parity violation: README missing link to "${base}"`
+              })
+            }
+          }
+          if (!text.includes('../sources/open-cards/p802-deepseek-open-infra-2025.md')) {
+            errors.push({
+              pass: 'policy',
+              table: 'brain_subsystems',
+              location: relPath,
+              message: 'Pass 4bk Wave 3 index parity violation: README missing CC0-1.0 open-card link'
+            })
+          }
+          if (!text.includes('../audits/phase8-coverage-inventory.md')) {
+            errors.push({
+              pass: 'policy',
+              table: 'brain_subsystems',
+              location: relPath,
+              message: 'Pass 4bk Wave 3 index parity violation: README missing phase8-coverage-inventory.md link'
+            })
+          }
+          for (const m of p4bkMilestones) {
+            const eid = String(m.event_id ?? '')
+            if (eid && !text.includes(eid)) {
+              errors.push({
+                pass: 'policy',
+                table: 'milestones',
+                location: relPath,
+                message: `Pass 4bk Wave 3 index parity violation: README missing milestone "${eid}"`
+              })
+            }
+          }
+        }
+        if (relPath.endsWith('human-ai-bandwidth-benchmarks.md')) {
+          if (
+            !text.includes('p802-deepseek-open-infra-2025.md') ||
+            !text.includes('CC0-1.0') ||
+            p4bkStaleP802MitRe.test(text)
+          ) {
+            errors.push({
+              pass: 'policy',
+              table: 'human_ai_bandwidth',
+              location: relPath,
+              message: 'Pass 4bk Wave 3 P8.02 open-card parity violation: CC0-1.0 missing or MIT regression detected'
+            })
+          }
+        }
+        if (
+          relPath.endsWith('preregistered-cognition-forecasts.md') &&
+          (text.includes('handing cleanly to **Convergence Wave 4**') || text.includes('Handoff to Convergence Wave 4'))
+        ) {
+          errors.push({
+            pass: 'policy',
+            table: 'forecasts',
+            location: relPath,
+            message: 'Pass 4bk Wave 4 handoff violation: stale Convergence Wave 4 handoff text remains in P8.06'
+          })
+        }
+      }
+
+      // Guard 3: Paper X P8.01-P8.06 Hygiene, mech-evolutionary-recency & Ring 1/1-2 Blocker Isolation
+      for (const stepId of ['P8.01', 'P8.02', 'P8.03', 'P8.04', 'P8.05', 'P8.06'] as const) {
+        const matches = parsed.synthesis_findings.filter((r) => r.step_id === stepId)
+        if (matches.length === 0) {
+          errors.push({
+            pass: 'policy',
+            table: 'synthesis_findings',
+            location: `${loaded.synthesis_findings.filePath}#${stepId}`,
+            message: `Pass 4bk Wave 3 findings violation: missing Paper X finding for "${stepId}"`
+          })
+          continue
+        }
+        for (const f of matches) {
+          const fid = String(f.finding_id ?? '?')
+          const srcIds = Array.isArray(f.source_ids)
+            ? f.source_ids.filter((v): v is string => typeof v === 'string')
+            : []
+          const counterEv =
+            typeof f.counter_evidence_and_limits === 'string' ? f.counter_evidence_and_limits.trim() : ''
+          const trigger = typeof f.falsification_trigger === 'string' ? f.falsification_trigger.trim() : ''
+          if (srcIds.length === 0 || counterEv.length === 0 || trigger.length === 0) {
+            errors.push({
+              pass: 'policy',
+              table: 'synthesis_findings',
+              location: `${loaded.synthesis_findings.filePath}#${fid}`,
+              message: `Pass 4bk Wave 3 findings violation: "${fid}" missing source_ids, counter_evidence_and_limits, or falsification_trigger`
+            })
+          }
+          for (const field of [
+            'title',
+            'headline_claim',
+            'quantitative_effect_summary',
+            'baseline_or_prior_refuted',
+            'counter_evidence_and_limits',
+            'falsification_trigger'
+          ] as const) {
+            const val = typeof f[field] === 'string' ? f[field] : ''
+            if (p4bdBashDollarRe.test(val) || p4bhPopMythRe.test(val)) {
+              errors.push({
+                pass: 'policy',
+                table: 'synthesis_findings',
+                location: `${loaded.synthesis_findings.filePath}#${fid}.${field}`,
+                message: `Pass 4bk Wave 3 findings hygiene violation: bash-dollar or pop-myth in "${field}"`
+              })
+            }
+          }
+        }
+      }
+
+      const p4bkMech = parsed.cross_ring_mechanisms.find(
+        (r) => r.id === 'mech-evolutionary-recency-inverse-moravec-prosthetic'
+      )
+      if (!p4bkMech) {
+        errors.push({
+          pass: 'policy',
+          table: 'cross_ring_mechanisms',
+          location: loaded.cross_ring_mechanisms.filePath,
+          message: 'Pass 4bk Wave 3 mechanism violation: missing mech-evolutionary-recency-inverse-moravec-prosthetic'
+        })
+      } else {
+        const mSrcs = Array.isArray(p4bkMech.source_ids)
+          ? p4bkMech.source_ids.filter((v): v is string => typeof v === 'string')
+          : []
+        const mBlks = Array.isArray(p4bkMech.linked_blocker_ids)
+          ? p4bkMech.linked_blocker_ids.filter((v): v is string => typeof v === 'string')
+          : []
+        const mP8 = mSrcs.filter((s) => s.startsWith('src-p8'))
+        const mBanned = mSrcs.filter((s) => p4bhQuarantinedSet.has(s) || s === 'src-p806-mc-4966-neuralink-fda')
+        const mElast =
+          typeof p4bkMech.quantified_elasticity_or_threshold === 'string'
+            ? p4bkMech.quantified_elasticity_or_threshold.trim()
+            : ''
+        const mCounter =
+          typeof p4bkMech.counter_mechanism_notes === 'string' ? p4bkMech.counter_mechanism_notes.trim() : ''
+        if (
+          p4bkMech.empirical_status !== 'empirically_observed' ||
+          mBlks.length < 3 ||
+          mP8.length < 18 ||
+          mElast.length === 0 ||
+          mCounter.length === 0 ||
+          mBanned.length > 0
+        ) {
+          errors.push({
+            pass: 'policy',
+            table: 'cross_ring_mechanisms',
+            location: `${loaded.cross_ring_mechanisms.filePath}#mech-evolutionary-recency-inverse-moravec-prosthetic`,
+            message: `Pass 4bk Wave 3 mechanism violation: status=${String(p4bkMech.empirical_status)}, blockers=${mBlks.length}, p8=${mP8.length}, banned=${JSON.stringify(mBanned)}`
+          })
+        }
+      }
+
+      for (const blkId of p4bkRing1Blockers) {
+        const blk = parsed.blockers.find((r) => r.id === blkId)
+        if (!blk) {
+          errors.push({
+            pass: 'policy',
+            table: 'blockers',
+            location: `${loaded.blockers.filePath}#${blkId}`,
+            message: `Pass 4bk Wave 3 blocker violation: missing "${blkId}"`
+          })
+          continue
+        }
+        const bSrcs = Array.isArray(blk.source_ids)
+          ? blk.source_ids.filter((v): v is string => typeof v === 'string')
+          : []
+        const bP8 = bSrcs.filter((s) => s.startsWith('src-p8'))
+        const bBanned = bSrcs.filter((s) => p4bhQuarantinedSet.has(s) || s === 'src-p806-mc-4966-neuralink-fda')
+        if (bP8.length < 8 || bBanned.length > 0) {
+          errors.push({
+            pass: 'policy',
+            table: 'blockers',
+            location: `${loaded.blockers.filePath}#${blkId}`,
+            message: `Pass 4bk Wave 3 blocker coupling violation: "${blkId}" requires >= 8 src-p8* (got ${bP8.length}) and 0 quarantined/#4966 IDs (got ${JSON.stringify(bBanned)})`
+          })
+        }
+      }
+      for (const blk of parsed.blockers) {
+        const ring = String(blk.ring ?? '')
+        if (!p4bkNonRing1BlockerRings.has(ring)) continue
+        const bSrcs = Array.isArray(blk.source_ids)
+          ? blk.source_ids.filter((v): v is string => typeof v === 'string')
+          : []
+        const bleed = bSrcs.filter((s) => s.startsWith('src-p8'))
+        if (bleed.length > 0) {
+          errors.push({
+            pass: 'policy',
+            table: 'blockers',
+            location: `${loaded.blockers.filePath}#${String(blk.id ?? '?')}`,
+            message: `Pass 4bk Wave 3 blocker isolation violation: ring "${ring}" blocker bleeds src-p8* ID(s) ${JSON.stringify(bleed)}`
+          })
+        }
+      }
+    }
+  }
+
   const totalRows = Object.values(counts).reduce((acc, n) => acc + n, 0)
 
   return {

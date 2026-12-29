@@ -1,11 +1,11 @@
 # Ring 4 Master Index — Measurement Validity, 6-Domain Defensive AI Security, Forecasts & Epistemic Inventories (`content/audits/`)
 
 > **Defensive-Only & Academic Non-Investment-Advice Notice**: Every security audit in `content/audits/` stores strictly aggregate metrics, published evaluation citations, institutional timelines, and defensive posture ONLY — zero exploit code, zero weaponized prompts, zero malware artifacts, and zero actionable CBRN protocols (`Validator Pass 4ae`). Economic and forecast analyses are strictly reproducible academic research, not investment advice.  
-> **Live Canonical Snapshot**: `9` Phase 4 Ring 4 monographs (`P4.24`–`P4.32`) + [`structural-blockers-and-regimes.md`](./structural-blockers-and-regimes.md) (`13/13` blockers, `5/5` regimes) + `6` Phase 2–7 epistemic inventories (`0` `unfilled_gap`).
+> **Live Canonical Snapshot**: `9` Phase 4 Ring 4 monographs (`P4.24`–`P4.32`) + [`structural-blockers-and-regimes.md`](./structural-blockers-and-regimes.md) (`13/13` blockers, `5/5` regimes) + `7` Phase 2–8 epistemic inventories (`0` `unfilled_gap`).
 
 ---
 
-## 1. Complete Ring 4 Monograph & Registry Index (`10` Phase 4 Files + `6` Inventories)
+## 1. Complete Ring 4 Monograph & Registry Index (`10` Phase 4 Files + `7` Inventories)
 
 | Step / Type | Dossier | Primary Surface | Key Live Headline |
 | :---: | :--- | :--- | :--- |
@@ -25,6 +25,7 @@
 | Phase 5 | [Phase 5 (Ring 2B) Epistemic Coverage Inventory](./phase5-coverage-inventory.md) | `inventory:phase5` | `10` domains, `498` entities, `0 / 2,846` `unfilled_gap` |
 | Phase 6 | [Phase 6 (Ring 3B) Epistemic Coverage Inventory](./phase6-coverage-inventory.md) | `inventory:phase6` | `7` domains, `670` entities, `0 / 3,940` `unfilled_gap` |
 | Phase 7 | [Phase 7 (Ring 3A) Epistemic Coverage Inventory](./phase7-coverage-inventory.md) | `inventory:phase7` | `10` domains, `319` entities, `0 / 1,886` `unfilled_gap` |
+| Phase 8 | [Phase 8 (Ring 3C) Epistemic Coverage Inventory](./phase8-coverage-inventory.md) | `inventory:phase8` | `7` domains, `355` entities, `0 / 2,118` `unfilled_gap` |
 
 ---
 

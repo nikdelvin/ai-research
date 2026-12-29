@@ -159,9 +159,9 @@ Within `cognitive_bandwidth_and_bci`, **`5` resolved retrospective rows** span b
 
 ---
 
-## 9. Handoff to Convergence Wave 4, `P9`, `P10` & Observatory Lens 10
+## 9. Post-Convergence `W1–W4` Status & Handoff to `P9`, `P10` & Observatory Lens 10
 
-- **Phase 8 Implementation (`6 / 6`) & Convergence Waves `W1–W3` Complete**: All `219` Phase 8 sources carry local `.md` coverage (`phase8-cards`, `1` `CC0-1.0` open-card + `218` digests = `2,613/2,613 = 100.0%`), `content/cognition/README.md` + `brain-subsystems-and-bci-catalog.md` cover `12/12` subsystems & `12` Wave 1 `bw-w1-*` rows, `mech-evolutionary-recency-inverse-moravec-prosthetic` is upgraded to `empirically_observed`, and cross-ring summaries are synced — handing cleanly to **Convergence Wave 4** (`packages/cli/src/phase8-inventory.ts` / `inventory:phase8` `unfilled_gap === 0`, Validator Pass `4bk`, and FAIR `0.8.0-phase8`).
+- **Phase 8 Implementation (`6 / 6`) & Convergence Waves `W1–W4` Complete (`0.8.0-phase8`)**: All `219` Phase 8 sources carry local `.md` coverage (`phase8-cards`, `1` `CC0-1.0` open-card + `218` digests = `2,613/2,613 = 100.0%`), `content/cognition/README.md` + `brain-subsystems-and-bci-catalog.md` cover `12/12` subsystems & `12` Wave 1 `bw-w1-*` rows, `mech-evolutionary-recency-inverse-moravec-prosthetic` is upgraded to `empirically_observed`, cross-ring summaries are synced, **`inventory:phase8`** ([`phase8-coverage-inventory.md`](../audits/phase8-coverage-inventory.md)) locks **`0 / 2,118` `unfilled_gap`** (`7` domains, `355` entities), Validator **Pass `4bk`** locks consolidated Wave 1–4 invariants permanently, and FAIR metadata is synced at **`0.8.0-phase8`** — ready for Phase 8 Hostile Red-Team (`R1/4`).
 - **Downstream Consumers**:
   - **Ring 3D (`P9.01–P9.06`, *Paper IX*)**: Inherits calibrated verification-loop & offloading forecasts (`fcst-pre-unguarded-llm-deskilling-majority-2029`, `fcst-pre-default-llm-calibration-retention-2030`) for neuromodulatory drive and active-inference niche-construction loops.
   - **Paper X & Python Stats (`P10.06`, `P10.09`, `P10.17`)**: Ingests `v_cognition_forecast_scorecard` + `score-forecasts --json` `cognitionSlice` directly into Bayesian regime updating and joint `Paper X` scorecard tables.
