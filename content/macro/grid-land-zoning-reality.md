@@ -138,4 +138,4 @@ Comparing **`$819.506B`** of `E2_DISCLOSED_QUALITATIVE` headline capital pledges
 ### Explicit Scope Deferrals
 - **Macroeconomic Labor, Wages & ICT CapEx % GDP**: Deferred to **`P4.20`** (`FRED` / `BLS`).
 - **Consolidated Off-Balance-Sheet SPV Leverage vs. Sovereign Financing**: Cross-linked to **`P4.14`/`P4.16`** and synthesized in **`P4.21`**.
-- **Long-Term Sovereign Defense Floor & China Silicon Substitution**: Synthesized further in Phase 6 (`Paper IV`).
+- **Long-Term Sovereign Defense Floor & China Silicon Substitution**: Synthesized further in Phase 7 (`Paper IV`, `P7.03`–`P7.04`).

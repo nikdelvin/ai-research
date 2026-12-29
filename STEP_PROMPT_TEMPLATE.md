@@ -29,7 +29,7 @@ Additional focus / notes for this step (optional): <NONE>
 
 ## Template 2 — `[DATA]` Ingestion Step Prompt (Single Upstream Data Source)
 
-Use for steps tagged `[DATA]` (e.g., `P2.02` Epoch Models, `P2.04` OpenRouter, `P3.01` OpenAlex, `P3.02` CORE 16,260, `P3.03` Scolary, `P4.12` SEC EDGAR XBRL, `P4.13` Equity Cycles & Shiller CAPE, `P4.15` Live GPU Spot-Rental Decay, `P5.01` JST/Maddison):
+Use for steps tagged `[DATA]` (e.g., `P2.02` Epoch Models, `P2.04` OpenRouter, `P3.01` OpenAlex, `P3.02` CORE 16,260, `P3.03` Scolary, `P4.12` SEC EDGAR XBRL, `P4.13` Equity Cycles & Shiller CAPE, `P4.15` Live GPU Spot-Rental Decay, `P5.01` IFR Robotics, `P7.01` JST/Maddison):
 
 ````text
 We are executing `[DATA]` ingestion step <STEP_ID> from ROADMAP.md in `/Users/nikdelvin/Projects/ai-research`.

@@ -187,5 +187,64 @@
     "ci_passed": true,
     "commit_sha": null,
     "notes": "Phase 5 Red-Team R3 Tick 2 remediated all 3 residual pre-expansion doc/diagram drift defects (0 HIGH, 2 MEDIUM, 1 LOW) uncovered by V01-V12 + orthogonal deep lenses L1/L2/L3 (15 checks) with zero data, schema, adapter, or SQLite mutations: 66,972 validated canonical records across 50/59 tables (prisma_logs: 129), 28,135 FTS5 rows, 58 JSON views, 59 JSON Schemas, 50 Parquet files (4,226,103 B), 1,996/1,996 local .md. bun run ci PASSED (385 pass / 0 fail / 88,905 expect() calls across 74 files, 0 Biome errors/warnings). Round 3 advances Phase 5 to Red-Team Round 4 (consecutive_zero_rounds: 0)."
+  },
+  {
+    "phase": 5,
+    "round": 4,
+    "recorded_at": "2026-12-29T00:54:27.451Z",
+    "checks_run": [
+      "V01-ci-full",
+      "V02-offline-adapter-replay",
+      "V03-all-epistemic-inventories-zero-gap",
+      "V04-sqlite-integrity",
+      "V05-sql-views-and-fts5",
+      "V06-zero-orphan-source-md",
+      "V07-zero-broken-relative-links",
+      "V08-zero-encoding-and-control-chars",
+      "V09-sha-and-provenance-hygiene",
+      "V10-zero-unlinked-digests",
+      "V11-workspace-and-secret-hygiene",
+      "V12-fair-and-doc-version-sync",
+      "L4-adapter-schema-and-validator-edges",
+      "L5-adversarial-epistemic-and-statistical-stress"
+    ],
+    "defects_found_count": 3,
+    "defects_fixed_count": 3,
+    "consecutive_zero_rounds": 0,
+    "defects": [
+      {
+        "id": "D1",
+        "severity": "MEDIUM",
+        "category": "stale_pre_expansion_step_topic_in_step_prompt_template",
+        "file": "STEP_PROMPT_TEMPLATE.md",
+        "detail": "STEP_PROMPT_TEMPLATE.md:32 lists `P5.01` JST/Maddison as a [DATA] step example. Post-a7b8077 expansion, P5.01 is IFR World Robotics (ROADMAP.md:441) and JST/Maddison moved to P7.01 (ROADMAP.md:536). Missed by R3's step-ID existence sweep because P5.01 still exists.",
+        "proposed_fix": "Update STEP_PROMPT_TEMPLATE.md:32 from `P5.01` JST/Maddison to `P5.01` IFR Robotics, `P7.01` JST/Maddison and add a permanent regression test in packages/cli/test/pipeline.test.ts banning P5.01 paired with JST/Maddison.",
+        "fixed": true,
+        "root_cause_fix": "Updated STEP_PROMPT_TEMPLATE.md:32 from `P5.01` JST/Maddison to `P5.01` IFR Robotics, `P7.01` JST/Maddison; added permanent regression assertions in packages/cli/test/pipeline.test.ts banning `P5.01` JST/Maddison and requiring both `P5.01` IFR Robotics and `P7.01` JST/Maddison."
+      },
+      {
+        "id": "D2",
+        "severity": "MEDIUM",
+        "category": "stale_pre_expansion_phase_handoff_targets_in_active_dossiers",
+        "file": "content/audits/preregistered-forecasts-v1.md",
+        "detail": "content/audits/preregistered-forecasts-v1.md:170,175 uses heading 'Phase 7 / 8 Handoffs' and cites Phase 7 (analysis/bias_brier.py) and Phase 8 (Lens 7), whereas post-a7b8077 analysis/bias_and_brier.py lives in Phase 10 (P10.06, ROADMAP.md:663-666) and Lens 7 lives in Phase 11 (P11.08, ROADMAP.md:777-780). content/macro/grid-land-zoning-reality.md:141 cites Phase 6 (Paper IV), whereas Paper IV lives in Phase 7 (P7.03-P7.04, ROADMAP.md:534,546-555).",
+        "proposed_fix": "Update content/audits/preregistered-forecasts-v1.md:170,175 to Phase 10 / 11 Handoffs, Phase 10 (`P10.06`, `analysis/bias_and_brier.py`), and Phase 11 (`P11.08`, Lens 7); update content/macro/grid-land-zoning-reality.md:141 to Phase 7 (`Paper IV`, `P7.03`-`P7.04`); add permanent regression assertions in packages/cli/test/pipeline.test.ts.",
+        "fixed": true,
+        "root_cause_fix": "Updated content/audits/preregistered-forecasts-v1.md:170,175 to Phase 10 / 11 Handoffs, Phase 10 (`P10.06`, `analysis/bias_and_brier.py`), and Phase 11 (`P11.08`, Lens 7), and content/macro/grid-land-zoning-reality.md:141 to Phase 7 (`Paper IV`, `P7.03`–`P7.04`); added permanent regression assertions for both files in packages/cli/test/pipeline.test.ts."
+      },
+      {
+        "id": "D3",
+        "severity": "LOW",
+        "category": "stale_score_forecasts_cli_row_count_and_validator_phase_comment",
+        "file": "content/audits/README.md",
+        "detail": "content/audits/README.md:80 describes bun run score-forecasts [--json] as covering 56 forecasts, whereas live score-forecasts scores all 88 forecasts across 9 domains (56 Ring 4 + 32 Ring 2B). packages/cli/src/validator.ts:5958 Pass 4ap comment still reads '(preserves local_path === null validity for Phases 6-8)' instead of Phases 6-11.",
+        "proposed_fix": "Update content/audits/README.md:80 to `88` forecasts (`56` Ring 4 + `32` Ring 2B across `9` domains), Brier/BSS/Murphy, `2030`/`2040` simplex entropy (preserving Sections 1-4 Ring 4 isolation) and update packages/cli/src/validator.ts:5958 comment from Phases 6-8 to Phases 6-11; add regression assertions in packages/cli/test/pipeline.test.ts.",
+        "fixed": true,
+        "root_cause_fix": "Updated content/audits/README.md:80 to `88` forecasts (`56` Ring 4 + `32` Ring 2B across `9` domains) while keeping Sections 1-4 Ring 4 isolation untouched, and updated packages/cli/src/validator.ts:5958 Pass 4ap comment from Phases 6-8 to Phases 6-11; added permanent regression assertions for both files in packages/cli/test/pipeline.test.ts."
+      }
+    ],
+    "ci_passed": true,
+    "commit_sha": null,
+    "notes": "Phase 5 Red-Team R4 Tick 2 remediated all 3 residual semantic pre-expansion doc/CLI-table/comment drift defects (0 HIGH, 2 MEDIUM, 1 LOW) uncovered by V01-V12 + orthogonal deep lenses L4/L5 (14 checks) with zero data, schema, adapter, or SQLite mutations: 66,972 validated canonical records across 50/59 tables (prisma_logs: 129), 28,135 FTS5 rows, 58 JSON views, 59 JSON Schemas, 50 Parquet files (4,226,103 B), 1,996/1,996 local .md. bun run ci PASSED (386 pass / 0 fail / 88,920 expect() calls across 74 files, 0 Biome errors/warnings). Round 4 completes max_redteam_rounds (4) and advances Phase 5 to CHECKPOINT_2 (13 found / 13 fixed across R1-R4)."
   }
 ]

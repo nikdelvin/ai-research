@@ -7853,4 +7853,31 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     expect(specDoc.includes('10-Lens')).toBe(false)
     expect(specDoc.includes('12-Lens Interactive Observatory')).toBe(true)
   })
+
+  test('Phase 5 Red-Team R4 (D1–D3): zero residual semantic step/phase topic drift, CLI row-count drift & validator phase comment drift', () => {
+    const promptDoc = readFileSync(join(REPO_ROOT, 'STEP_PROMPT_TEMPLATE.md'), 'utf-8')
+    expect(promptDoc.includes('`P5.01` JST/Maddison')).toBe(false)
+    expect(promptDoc.includes('`P5.01` IFR Robotics')).toBe(true)
+    expect(promptDoc.includes('`P7.01` JST/Maddison')).toBe(true)
+
+    const forecastDoc = readFileSync(join(REPO_ROOT, 'content/audits/preregistered-forecasts-v1.md'), 'utf-8')
+    expect(forecastDoc.includes('Phase 7 / 8 Handoffs')).toBe(false)
+    expect(forecastDoc.includes('analysis/bias_brier.py')).toBe(false)
+    expect(forecastDoc.includes('Phase 8 (Lens 7)')).toBe(false)
+    expect(forecastDoc.includes('Phase 10 / 11 Handoffs')).toBe(true)
+    expect(forecastDoc.includes('Phase 10 (`P10.06`, `analysis/bias_and_brier.py`)')).toBe(true)
+    expect(forecastDoc.includes('Phase 11 (`P11.08`, Lens 7)')).toBe(true)
+
+    const gridDoc = readFileSync(join(REPO_ROOT, 'content/macro/grid-land-zoning-reality.md'), 'utf-8')
+    expect(gridDoc.includes('Phase 6 (`Paper IV`)')).toBe(false)
+    expect(gridDoc.includes('Phase 7 (`Paper IV`, `P7.03`–`P7.04`)')).toBe(true)
+
+    const auditsReadme = readFileSync(join(REPO_ROOT, 'content/audits/README.md'), 'utf-8')
+    expect(auditsReadme.includes('| `56` forecasts, Brier/BSS/Murphy')).toBe(false)
+    expect(auditsReadme.includes('`88` forecasts (`56` Ring 4 + `32` Ring 2B across `9` domains)')).toBe(true)
+
+    const validatorSrc = readFileSync(join(REPO_ROOT, 'packages/cli/src/validator.ts'), 'utf-8')
+    expect(validatorSrc.includes('for Phases 6-8)')).toBe(false)
+    expect(validatorSrc.includes('for Phases 6-11)')).toBe(true)
+  })
 })

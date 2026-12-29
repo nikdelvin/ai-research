@@ -77,6 +77,6 @@
 | `bun run analyze:cbrn [--json]` | [`cbrn-uplift.ts`](../../packages/cli/src/cbrn-uplift.ts) | `28` CBRN audits, wet-lab kill-chain & DNA-screening leakage |
 | `bun run analyze:alignment [--json]` | [`alignment-control.ts`](../../packages/cli/src/alignment-control.ts) | `30` alignment audits, METR `50%/80%` horizons, AI Control models |
 | `bun run analyze:identity-military [--json]` | [`identity-military.ts`](../../packages/cli/src/identity-military.ts) | `36` identity/military audits, verification tax & C2 compression |
-| `bun run score-forecasts [--json]` | [`forecast-scorer.ts`](../../packages/cli/src/forecast-scorer.ts) | `56` forecasts, Brier/BSS/Murphy, `2030`/`2040` simplex entropy |
+| `bun run score-forecasts [--json]` | [`forecast-scorer.ts`](../../packages/cli/src/forecast-scorer.ts) | `88` forecasts (`56` Ring 4 + `32` Ring 2B across `9` domains), Brier/BSS/Murphy, `2030`/`2040` simplex entropy |
 
 - **Cross-Ring Indexes**: [Ring 2 Macro & Infrastructure Master Index](../macro/README.md) · [Ring 2B Robotics & Labor](../robotics/README.md) · [Tier-1 Model Dossiers](../models/README.md) · [`SPEC.md` §10](../../SPEC.md)
