@@ -20,7 +20,7 @@
 
 ## Linked Canonical Observations
 
-- **Total Linked Rows**: `3` (defense_budgets: `1`, supply_chokepoints: `1`, synthesis_findings: `1`)
+- **Total Linked Rows**: `4` (defense_budgets: `1`, supply_chokepoints: `1`, synthesis_findings: `1`, blockers: `1`)
 
 ### Defense & Sovereign Compute Budgets (`defense_budgets`)
 
@@ -33,4 +33,8 @@
 ### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-china-parallel-stack-dual-effect-and-asymmetric-open-weight-squeeze-2026` (`P7.04`, `E4_EMPIRICAL_FORENSIC`): Dual Export-Control Paradox: Binding Upstream Silicon Lag Coexists With 25.99x Domestic Scaling and Sub-165 ECI Open-Weight Price Compression
+
+### Structural Progress Blockers (`blockers`)
+
+- `blk/geopolitical-chokepoint-shock` (ring `3`): Semiconductor, Lithography, Critical-Mineral, and Kinetic Geopolitical Chokepoints
 

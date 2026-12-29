@@ -20,7 +20,7 @@
 
 ## Linked Canonical Observations
 
-- **Total Linked Rows**: `2670` (sovereign_macro: `2669`, synthesis_findings: `1`)
+- **Total Linked Rows**: `2672` (sovereign_macro: `2669`, synthesis_findings: `1`, blockers: `1`, cross_ring_mechanisms: `1`)
 
 ### Sovereign Macro & Fiscal Panel (`sovereign_macro`)
 
@@ -41,4 +41,12 @@
 ### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-sovereign-fiscal-headroom-asymmetry-1999-vs-2026` (`P7.01`, `E4_EMPIRICAL_FORENSIC`): 1999 vs. 2026 Sovereign Fiscal-Headroom Asymmetry Driven by Debt Stock and Primary Deficits Rather Than Record Real Rates
+
+### Structural Progress Blockers (`blockers`)
+
+- `blk/macro-demand-fiscal-shock` (ring `2-3`): Macroeconomic Labor-Displacement, Aggregate Demand, and Labor-Tax Fiscal Shock
+
+### Cross-Ring Feedback Mechanisms (`cross_ring_mechanisms`)
+
+- `mech-dual-front-displacement-fiscal-contraction` (`partially_observed`): Dual-Front Cognitive and Physical Automation vs. Household Demand and Labor-Tax Base
 

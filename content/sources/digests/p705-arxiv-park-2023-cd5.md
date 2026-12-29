@@ -20,7 +20,7 @@
 
 ## Linked Canonical Observations
 
-- **Total Linked Rows**: `94` (metascience_tfp: `92`, milestones: `1`, synthesis_findings: `1`)
+- **Total Linked Rows**: `95` (metascience_tfp: `92`, milestones: `1`, synthesis_findings: `1`, blockers: `1`)
 
 ### Metascience & TFP Series (`metascience_tfp`)
 
@@ -45,4 +45,8 @@
 ### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-metascience-rd-productivity-paradox-cd-measurement-bias-and-mineral-refining-hhi-1950-2026` (`P7.05`, `E4_EMPIRICAL_FORENSIC`): Metascience Paradox: Rising R&D Inputs Coexist With Contested CD5 Drops, a +1.1%/yr BLS Rebound, Peak 2026 FDA Output & Midstream Mineral HHIs
+
+### Structural Progress Blockers (`blockers`)
+
+- `blk/geopolitical-chokepoint-shock` (ring `3`): Semiconductor, Lithography, Critical-Mineral, and Kinetic Geopolitical Chokepoints
 

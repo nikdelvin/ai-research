@@ -20,7 +20,7 @@
 
 ## Linked Canonical Observations
 
-- **Total Linked Rows**: `1745` (metascience_tfp: `1744`, synthesis_findings: `1`)
+- **Total Linked Rows**: `1746` (metascience_tfp: `1744`, synthesis_findings: `1`, blockers: `1`)
 
 ### Metascience & TFP Series (`metascience_tfp`)
 
@@ -41,4 +41,8 @@
 ### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-metascience-rd-productivity-paradox-cd-measurement-bias-and-mineral-refining-hhi-1950-2026` (`P7.05`, `E4_EMPIRICAL_FORENSIC`): Metascience Paradox: Rising R&D Inputs Coexist With Contested CD5 Drops, a +1.1%/yr BLS Rebound, Peak 2026 FDA Output & Midstream Mineral HHIs
+
+### Structural Progress Blockers (`blockers`)
+
+- `blk/macro-demand-fiscal-shock` (ring `2-3`): Macroeconomic Labor-Displacement, Aggregate Demand, and Labor-Tax Fiscal Shock
 

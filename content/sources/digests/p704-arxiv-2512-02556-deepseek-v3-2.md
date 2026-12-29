@@ -20,7 +20,7 @@
 
 ## Linked Canonical Observations
 
-- **Total Linked Rows**: `2` (milestones: `1`, synthesis_findings: `1`)
+- **Total Linked Rows**: `3` (milestones: `1`, synthesis_findings: `1`, cross_ring_mechanisms: `1`)
 
 ### Timeline Milestones (`milestones`)
 
@@ -29,4 +29,8 @@
 ### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-china-parallel-stack-dual-effect-and-asymmetric-open-weight-squeeze-2026` (`P7.04`, `E4_EMPIRICAL_FORENSIC`): Dual Export-Control Paradox: Binding Upstream Silicon Lag Coexists With 25.99x Domestic Scaling and Sub-165 ECI Open-Weight Price Compression
+
+### Cross-Ring Feedback Mechanisms (`cross_ring_mechanisms`)
+
+- `mech-deflation-capex-margin-squeeze` (`empirically_observed`): Inference Deflation and Open-Weight Margin Squeeze vs. Hyperscaler CapEx Payback
 

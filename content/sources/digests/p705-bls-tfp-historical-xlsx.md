@@ -20,7 +20,7 @@
 
 ## Linked Canonical Observations
 
-- **Total Linked Rows**: `77` (metascience_tfp: `76`, synthesis_findings: `1`)
+- **Total Linked Rows**: `78` (metascience_tfp: `76`, synthesis_findings: `1`, cross_ring_mechanisms: `1`)
 
 ### Metascience & TFP Series (`metascience_tfp`)
 
@@ -41,4 +41,8 @@
 ### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-metascience-rd-productivity-paradox-cd-measurement-bias-and-mineral-refining-hhi-1950-2026` (`P7.05`, `E4_EMPIRICAL_FORENSIC`): Metascience Paradox: Rising R&D Inputs Coexist With Contested CD5 Drops, a +1.1%/yr BLS Rebound, Peak 2026 FDA Output & Midstream Mineral HHIs
+
+### Cross-Ring Feedback Mechanisms (`cross_ring_mechanisms`)
+
+- `mech-deflation-capex-margin-squeeze` (`empirically_observed`): Inference Deflation and Open-Weight Margin Squeeze vs. Hyperscaler CapEx Payback
 

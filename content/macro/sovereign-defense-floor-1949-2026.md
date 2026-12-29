@@ -2,11 +2,11 @@
 
 > **Scope & Epistemic Notice**: Strictly academic macroeconomic and geopolitical budget research anchored in audited public statistical releases (`SIPRI v1.2`, `World Bank WDI`, `BEA/FRED FDEFX`, `USAspending Agency 097`, and official `DARPA`/`NATO`/`EC`/`GOV.UK`/`IndiaAI` documents). **Not investment advice**; contains zero operational weapons, targeting, or dual-use synthesis information.
 
-- **Canonical Table**: `data/geopolitics/defense-budgets.jsonl` (`1,701` dense entity-years across `26` geopolitical entities: `24` sovereign countries + `EU` + `GLOBAL`, `1949–2026`, `0` empty rows, `0` schema errors, `0`-diff offline replay)
+- **Canonical Table**: `data/geopolitics/defense-budgets.jsonl` (`1,704` dense entity-years across `26` geopolitical entities: `24` sovereign countries + `EU` + `GLOBAL`, `1949–2026`, incl. `P7.04` `def-cn-2026` + Wave 1 `def-ca-2026` & `def-sa-2026`; `0` empty rows, `0` schema errors, `0`-diff offline replay)
 - **Analytical SQLite View**: `#63 v_sovereign_defense_floor` (live-joined against `corporate_financials` 5-hyperscaler CapEx, `v_sovereign_macro_headroom`, `v_demographics_fiscal_stress`, and `sources`)
-- **Primary Provenance**: `16` isolated `src-p703-*` `metadata_only` rows (`15` HTTP-`200` SHA-256-verified + `1` honest `content_sha256: null` on WAF-`403` `comptroller.defense.gov` FY2026 Overview PDF; zero bypass; `dup_urls = 4` preserved exact)
-- **Adapter & Validator**: Adapter `#54` (`sipri-defense`), Validator Pass `4az`, PRISMA sweep `sweep-20261229t084233z-sipri-defense` (`2,031` identified/screened, `326` all-null omitted, `4` pre-1992 `USSR`/`RU` excluded, `1,701` included)
-- **`P7.04` Handoff**: `CN` AI/autonomy/compute/DARPA fields remain honest `null` across `1989–2025` and `def-cn-2026` is intentionally omitted so `P7.04` (`Depends On: P7.03`) can append China's parallel domestic silicon / Big Fund III lines cleanly under `append_only` rules.
+- **Primary Provenance**: `16` isolated `src-p703-*` `structured_digest_only` rows (`100.0%` local `.md` post-Wave 2; `15` HTTP-`200` SHA-256-verified + `1` honest `content_sha256: null` on WAF-`403` `comptroller.defense.gov` FY2026 Overview PDF; zero bypass; `dup_urls = 4` preserved exact) + `3` Wave 1 `src-p7w1-*` compute/equity sources
+- **Adapter & Validator**: Adapter `#54` (`sipri-defense`), Validator Pass `4az`, PRISMA sweep `sweep-20261229t084233z-sipri-defense` (`2,031` identified/screened, `326` all-null omitted, `4` pre-1992 `USSR`/`RU` excluded, `1,701` base included → `1,704` post-`P7.04`/W1)
+- **Cross-Links**: Live `def-cn-2026` (`$3.1665B/yr`) completed in [`P7.04` China Parallel Stack](./china-sovereign-silicon-open-weight-weapon.md) · capstone synthesis in [`P7.06`](./long-duree-geopolitics-and-metascience.md) · [Ring 2 & 3A Master Index](./README.md)
 
 ---
 
@@ -54,7 +54,9 @@ To eliminate stock-flow errors, multi-year headline commitments live in `soverei
 | `def-gb-2025` | `GB 2025` | — | — | **0.512** | 2.56 / 5 yr | `E3_LEGAL_REGULATORY_RECORD` | UK Compute Roadmap (`<= GBP 2B` public through 2030 at `1.28 USD/GBP`, incl. `>GBP 1B` AIRR 20x + `<= GBP 750M` Edinburgh; excl. `GBP 44B` private DC investment) |
 | `def-in-2025` | `IN 2025` | — | — | **0.220** | 1.10 / 5 yr | `E3_LEGAL_REGULATORY_RECORD` | IndiaAI Mission (`INR 10,371.92 crore`, `~US$1.1B` over 5 yr; `18,000+` subsidized GPU compute units at up to 40% reduced cost) |
 | `def-ae-2025` | `AE 2025` | — | — | — (`null`) | 100.00 / 10 yr | `E2_DISCLOSED_QUALITATIVE` | Abu Dhabi `MGX` SWF equity vehicle (`$100B` AUM target) — explicitly NOT an appropriated defense outlay; SIPRI milex stays `null` |
-| *(Reserved)* | `CN 2026` | `null` | `null` | `null` | `null` | — | Reserved strictly for `P7.04` `append_only` domestic silicon / Big Fund III audit |
+| `def-cn-2026` | `CN 2026` (`P7.04`) | — | — | **3.1665** | 47.4974 / 15 yr | `E3_LEGAL_REGULATORY_RECORD` | Big Fund III (`CNY 344B` @ `7.2425` `FRED DEXCHUS`, `2024–2039`); Jan 2025 `CNY 60B` JV excluded for overlap; classified PLA AI & Huawei R&D excluded |
+| `def-ca-2026` | `CA 2026` (`W1`) | — | — | **0.292** | 1.46 / 5 yr | `E3_LEGAL_REGULATORY_RECORD` | ISED Canadian Sovereign AI Compute Strategy (`CAD 2.0B` over 5 yr @ `0.73` USD/CAD = `0.043%` TTM-2026 CapEx; Budget 2024) |
+| `def-sa-2026` | `SA 2026` (`W1`) | — | — | — (`null`) | 2.60 / 5 yr | `E1_DISCLOSED_EXACT` | PIF (`51%`) / Aramco (`49%`, `~SAR 9.9B` / `$2.6B` cash) `HUMAIN` close (Nov 1, 2026) — SWF/SOE equity pledge only, matching `def-ae-2025` |
 
 ---
 
@@ -74,6 +76,8 @@ Comparing total military payroll, pensions, ships, munitions, and fuel against p
 | Strict `US 2026` Core AI SW + DARPA | 5.522 | 678.06 | `ttm_4q_latest` (`2026`) | **0.81%** | Excludes kinetic UAV/maritime/ground hulls |
 | Disclosed `US26 + EU25 + GB25 + IN25` | 20.614 | 378.72 | `annual_fy_5_complete` (`FY2025`) | **5.44%** | Western + India annualized public AI/compute floor |
 | Disclosed `US26 + EU25 + GB25 + IN25` | 20.614 | 678.06 | `ttm_4q_latest` (`2026`) | **3.04%** | **Compositional asymmetry exposed** |
+| Disclosed Allied `US26 + EU25 + GB25 + IN25 + CA26` *(W1)* | 20.906 | 678.06 | `ttm_4q_latest` (`2026`) | **3.08%** | Adds Canada ISED public compute (`$0.292B/yr = 0.043%`) |
+| Disclosed Global incl. `CN26` (`Big Fund III`) *(P7.04/W1)* | 24.073 | 678.06 | `ttm_4q_latest` (`2026`) | **3.55%** | Adds central Big Fund III (`$3.1665B/yr = 0.467%`) |
 
 *(Note: `17.722B` equals `$13.4B` FY2026 standalone DoD autonomy/AI request + `$4.322B` FY2026 enacted DARPA, representing only `1.86%` of `US 2025` military spending — and `0.58%` if isolating pure `$1.2B` enabling autonomy software + `$4.322B` DARPA.)*
 
@@ -90,10 +94,10 @@ At the June 25, 2025 Hague Summit, NATO Allies committed to **`5%` of GDP annual
 
 | Country | 2025 Milex % GDP | Gap to 3.5% Core (pp) | Gap to 5.0% Total (pp) | 2025 Debt % GDP (`P7.01`) | 2025 Fiscal Headroom Gap (`P7.01`) | 2025 → 2035 OADR (`P7.02`) | 2035 15–64 Index (`2025=100`) | 2025 Narrow Labor Tax (`P7.02`) |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `PL` | **4.50%** | 0.00 | +0.50 | — | — | 32.03 → 36.67 | 94.95 | 53.47% |
+| `PL` | **4.50%** | 0.00 | +0.50 | **59.7%** | `null` | 32.03 → 36.67 | 94.95 | 53.47% |
 | `US` | 3.12% | +0.38 | +1.88 | **124.4%** | **-2.97%** | 28.50 → 34.32 | 101.53 | 63.05% |
-| `NO` | 3.28% | +0.22 | +1.72 | 54.0% | +5.77% | — | — | — |
-| `SE` | 2.47% | +1.03 | +2.53 | 34.5% | -0.71% | — | — | — |
+| `NO` | 3.28% | +0.22 | +1.72 | 54.0% | +5.77% | 29.36 → 36.68 | 99.68 | 49.86% |
+| `SE` | 2.47% | +1.03 | +2.53 | 34.5% | -0.71% | 33.52 → 37.52 | 103.01 | 61.49% |
 | `GB` | 2.35% | +1.15 | +2.65 | **102.1%** | **-2.61%** | 31.11 → 35.85 | 103.25 | 50.91% |
 | `DE` | 2.27% | +1.23 | +2.73 | 62.7% | **-2.12%** | 37.98 → **49.71** | **90.52** | **66.02%** |
 | `NL` | 2.19% | +1.31 | +2.81 | 44.7% | -0.48% | 32.51 → 41.08 | 97.39 | 56.10% |
@@ -102,7 +106,7 @@ At the June 25, 2025 Hague Summit, NATO Allies committed to **`5%` of GDP annual
 | `IT` | 1.89% | +1.61 | +3.11 | **137.1%** | **-1.45%** | 39.68 → **53.55** | **88.40** | 56.60% |
 | `CA` | 1.63% | +1.87 | +3.37 | **113.6%** | **-1.02%** | 31.29 → 38.09 | 102.91 | 54.62% |
 
-*(Note: `PL` is outside `P7.01`'s 21-economy fiscal panel; `NO` and `SE` were outside the 13-entity `P7.02` 2035 comparison slice.)*
+*(Note: Wave 1 backfilled `PL` [`2025` debt `59.7%`, `2026` `66.6%`, `headroom = null` without spliced 10Y yield], `NO`, and `SE` directly from `P7.01` and `P7.02`.)*
 
 ---
 
@@ -113,7 +117,7 @@ Dismissing the Sovereign Defense Floor as "only 2.6%–3.0% of hyperscaler CapEx
 1. **Classified NIP/MIP Black Budgets & Commercial-Cloud OpEx**: Disclosed lines (`$13.4B` DoD autonomy, `$4.322B` DARPA) exclude the U.S. National Intelligence Program (NIP), Military Intelligence Program (MIP), classified RDT&E, and commercial multi-year cloud contracts (e.g., JWCC) billed across non-AI service accounts. The `2.61%` (`TTM-2026`) and `0.81%` (strict software+DARPA) ratios are therefore **strict lower bounds** on true state demand.
 2. **Survival Floor vs. CapEx-Parity Floor**: A `$20B–$60B/yr` sovereign floor cannot replace a `$300B+` Wall Street hyperscaler pullback during a Regime E capex digestion bust — **yet it can keep 2–4 frontier labs training and preserve strategic silicon fabrication lines**, echoing 1950s–1960s DoD/NASA semiconductor procurement that sustained Fairchild and early integrated circuits before commercial scale took over.
 3. **Kinetic-Escalation & NATO Hague `5%` GDP Step-Function Upside**: If `EU` (`$460.56B`, `2.18%` GDP) and major allies converge toward `3.5%` core + `1.5%` resilience/AI-infrastructure by `2035`, incremental defense-and-resilience outlays would add hundreds of billions annually — **though constrained directly by `P7.01` debt headroom (`FR -4.76%`, `US -2.97%`, `GB -2.61%`, `DE -2.12%`) and `P7.02` aging (`DE OADR 37.98→49.71`, `IT 39.68→53.55`)**.
-4. **Gulf SWFs, China Civil-Military Fusion & Open-Weight Deflation**: Non-traditional vehicles (`AE MGX` `$100B` AUM target, Saudi `HUMAIN`), China's parallel domestic silicon & Big Fund III ecosystem (reserved for `P7.04`), and rapid open-weight efficiency deflation dramatically lower the dollar CapEx threshold required for sovereigns to sustain frontier-adjacent defense autonomy without matching U.S. hyperscaler spend 1-for-1.
+4. **Gulf SWFs, China Civil-Military Fusion & Open-Weight Deflation**: Non-traditional vehicles (`AE MGX` `$100B` AUM target, Saudi `HUMAIN` [`def-sa-2026`: `$2.60B` PIF/Aramco equity close]), China's parallel domestic silicon & Big Fund III ecosystem ([`def-cn-2026`](./china-sovereign-silicon-open-weight-weapon.md): `$3.17B/yr` annualized), and rapid open-weight efficiency deflation dramatically lower the dollar CapEx threshold required for sovereigns to sustain frontier-adjacent defense autonomy without matching U.S. hyperscaler spend 1-for-1.
 
 ### Bidirectional Falsification Thresholds
 - **Falsifies "tiny/insufficient Sovereign Defense Floor"**: Disclosed annual Western+allied sovereign AI/compute/autonomy outlays (excluding kinetic airframes) reach `>= 15%` of 5-hyperscaler CapEx OR sustain frontier training runs (`>= 10^26 FLOP`) directly through a `>= 25%` private hyperscaler CapEx drawdown.

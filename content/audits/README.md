@@ -80,4 +80,4 @@
 | `bun run analyze:identity-military [--json]` | [`identity-military.ts`](../../packages/cli/src/identity-military.ts) | `36` identity/military audits, verification tax & C2 compression |
 | `bun run score-forecasts [--json]` | [`forecast-scorer.ts`](../../packages/cli/src/forecast-scorer.ts) | `88` forecasts (`56` Ring 4 + `32` Ring 2B across `9` domains), Brier/BSS/Murphy, `2030`/`2040` simplex entropy |
 
-- **Cross-Ring Indexes**: [Ring 2 Macro & Infrastructure Master Index](../macro/README.md) · [Ring 2B Robotics & Labor](../robotics/README.md) · [Ring 3B Figures Behind](../people/README.md) · [Tier-1 Model Dossiers](../models/README.md) · [`SPEC.md` §10](../../SPEC.md)
+- **Cross-Ring Indexes**: [Ring 2 & 3A Macro, SPOF & Long-Durée](../macro/README.md) · [Ring 2B Robotics & Labor](../robotics/README.md) · [Ring 3B Figures Behind](../people/README.md) · [Tier-1 Model Dossiers](../models/README.md) · [`SPEC.md` §10](../../SPEC.md)

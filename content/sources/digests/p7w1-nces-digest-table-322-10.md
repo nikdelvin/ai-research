@@ -20,7 +20,7 @@
 
 ## Linked Canonical Observations
 
-- **Total Linked Rows**: `48` (sociology_indicators: `48`)
+- **Total Linked Rows**: `50` (sociology_indicators: `48`, blockers: `1`, cross_ring_mechanisms: `1`)
 
 ### STEM & Sociology Indicators (`sociology_indicators`)
 
@@ -37,4 +37,12 @@
 - `soc-p7w1-stem-us-nces-cs-eng-199091` (`US`, `1990-91`, `tertiary_stem_grad_ratio`): `8.004` pct
 - `soc-p7w1-stem-us-nces-broad-stem-199091` (`US`, `1990-91`, `tertiary_stem_grad_ratio`): `14.4185` pct
 - _...and 36 additional sociology_indicators row(s)._
+
+### Structural Progress Blockers (`blockers`)
+
+- `blk/macro-demand-fiscal-shock` (ring `2-3`): Macroeconomic Labor-Displacement, Aggregate Demand, and Labor-Tax Fiscal Shock
+
+### Cross-Ring Feedback Mechanisms (`cross_ring_mechanisms`)
+
+- `mech-dual-front-displacement-fiscal-contraction` (`partially_observed`): Dual-Front Cognitive and Physical Automation vs. Household Demand and Labor-Tax Base
 

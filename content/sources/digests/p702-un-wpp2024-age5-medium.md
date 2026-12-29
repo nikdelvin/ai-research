@@ -20,7 +20,7 @@
 
 ## Linked Canonical Observations
 
-- **Total Linked Rows**: `6494` (demographics_fiscal: `6493`, synthesis_findings: `1`)
+- **Total Linked Rows**: `6496` (demographics_fiscal: `6493`, synthesis_findings: `1`, blockers: `1`, cross_ring_mechanisms: `1`)
 
 ### Demographics & Fiscal Tax Collision (`demographics_fiscal`)
 
@@ -41,4 +41,12 @@
 ### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-demographic-inversion-and-labor-tax-definition-asymmetry-1950-2100` (`P7.02`, `E4_EMPIRICAL_FORENSIC`): 1950-2100 Working-Age Inversion Collides With S13 Direct-Labor + VAT Tax Bases Rather Than Narrow 60-75% Labor Alone
+
+### Structural Progress Blockers (`blockers`)
+
+- `blk/macro-demand-fiscal-shock` (ring `2-3`): Macroeconomic Labor-Displacement, Aggregate Demand, and Labor-Tax Fiscal Shock
+
+### Cross-Ring Feedback Mechanisms (`cross_ring_mechanisms`)
+
+- `mech-dual-front-displacement-fiscal-contraction` (`partially_observed`): Dual-Front Cognitive and Physical Automation vs. Household Demand and Labor-Tax Base
 

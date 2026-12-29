@@ -2,9 +2,9 @@
 
 - **Step**: `P7.02` (`[DATA]`, Ring 3 / Paper IV, cross-linked to Rings 2 & 2B)
 - **Date**: `2026-12-29`
-- **Canonical Panel**: `data/history/demographics-fiscal.jsonl` (`5,346` rows across `36` entities: `32` sovereign economies = strict superset of `P7.01`'s `21` economies plus `11` EU-East & Global South anchors, alongside `4` official non-synthetic macro-blocs: `EU`, `SSA`, `GLOBAL`, `OECD`)
-- **SQLite View**: `v_demographics_fiscal_stress` (View `#62`, `63` JSON exports incl. `summary.json`)
-- **Provenance**: `5` fresh, non-colliding `src-p702-*` `metadata_only` records (`CC-BY-3.0-IGO` / `CC-BY-4.0`, real HTTP-`200` SHA-256 hashes from `.cache/raw/un-oecd/2026-12-29/`; `dup_urls = 4` unchanged)
+- **Canonical Panel**: `data/history/demographics-fiscal.jsonl` (`6,554` rows across `44` entities: `40` sovereign economies = strict superset of `P7.01`'s `30` economies plus `10` EU-East & Global South anchors, alongside `4` official non-synthetic macro-blocs: `EU`, `SSA`, `GLOBAL`, `OECD`; incl. `+1,208` Wave 1 UN WPP rows adding `AE, IL, RU, SA, SG, TR, TW, UA` for `26/26` `100%` demographic coverage in View `#66`)
+- **SQLite View**: `v_demographics_fiscal_stress` (View `#62`, `66` SQL views / `67` JSON exports incl. `summary.json`)
+- **Provenance**: `5` `src-p702-*` + `2` Wave 1 OECD `S13` tax `src-p7w1-*` `structured_digest_only` records (`100.0%` local `.md` post-Wave 2; `CC-BY-3.0-IGO` / `CC-BY-4.0`, real HTTP-`200` SHA-256 hashes; `dup_urls = 4` unchanged)
 - **Scope Note**: Strictly academic economic research anchored in official public releases (`UN DESA`, `OECD`, `World Bank`). Non-investment-advice.
 
 ---
@@ -41,6 +41,19 @@ All figures come directly from `v_demographics_fiscal_stress` (`UN WPP 2024` `Ag
 - **Peak Old-Age Dependency Ratio (`OADR`)**: **`KR 2083` reaches `113.71`** (`42.88%` working-age share, `TFR = 1.23`), meaning `1.14` retirees (`65+`) per working-age resident (`15–64`). Passing `OADR` uncapped (`[0, 150]` in Pass `4ay`) prevents distorting East Asian peak trajectories (`KR 2079–2086` all exceed `110`).
 - **Median Age Shift (`2025 → 2050 → 2100`)**: `KR 45.6 → 56.7 → 59.8`, `CN 40.1 → 52.1 → 60.7`, `JP 49.8 → 52.8 → 53.0`, `DE 45.5 → 47.9 → 47.4`, `US 38.5 → 41.9 → 45.3`, `IN 28.8 → 38.3 → 47.8`, `SSA 18.4 → 23.4 → 34.3`.
 
+### Wave 1 Spine Addendum: `8` Additional Entities (`2025 → 2040 / 2050 / 2100`, `+1,208` UN WPP Rows)
+
+| Entity | 2025 `15–64` (M / % / OADR / TFR) | 2040 `15–64` (M / `%Δ vs '25` / OADR) | 2050 `15–64` (M / `%Δ vs '25` / OADR) | 2100 `15–64` (M / `%Δ vs '25` / OADR) |
+| :--- | :--- | :--- | :--- | :--- |
+| **TW** | `15.82M` / `68.44%` / `29.31` / `0.86` | `12.85M` / `-18.74%` / `52.14` | `10.30M` / `-34.87%` / `73.08` | `4.84M` / `-69.38%` / `86.54` |
+| **UA** | `26.25M` / `67.33%` / `28.18` / `1.00` | `23.27M` / `-11.33%` / `36.56` | `19.43M` / `-25.97%` / `47.82` | `7.56M` / `-71.19%` / `83.90` |
+| **SG** | `4.35M` / `74.10%` / `19.18` / `0.96` | `4.14M` / `-4.75%` / `32.05` | `3.90M` / `-10.35%` / `41.72` | `2.05M` / `-52.93%` / `82.55` |
+| **RU** | `93.86M` / `65.18%` / `27.30` / `1.46` | `89.67M` / `-4.46%` / `32.84` | `82.37M` / `-12.24%` / `39.40` | `74.72M` / `-20.39%` / `45.07` |
+| **TR** | `59.98M` / `68.41%` / `15.45` / `1.62` | `61.31M` / `+2.22%` / `24.75` | `57.44M` / `-4.24%` / `35.18` | `33.47M` / `-44.20%` / `73.80` |
+| **IL** | `5.72M` / `60.14%` / `21.10` / `2.75` | `7.13M` / `+24.62%` / `23.47` | `7.95M` / `+38.97%` / `25.88` | `11.59M` / `+102.54%` / `40.78` |
+| **SA** | `25.34M` / `73.32%` / `4.17` / `2.29` | `31.09M` / `+22.65%` / `7.31` | `34.21M` / `+34.97%` / `11.43` | `46.83M` / `+84.79%` / `25.40` |
+| **AE** | `9.33M` / `82.23%` / `2.18` / `1.21` | `10.88M` / `+16.63%` / `3.36` | `12.26M` / `+31.40%` / `2.60` | `18.32M` / `+96.38%` / `16.30` |
+
 ---
 
 ## 3. OECD `S13` Revenue Decomposition vs. the `60–75%` Labor-Tax Prior & `P7.01` Sovereign Debt Cross-Join
@@ -62,7 +75,7 @@ All tax shares are **`S13` General Government (`%` of total tax revenue, `PT_OTR
 | **NL** | `2025` | `56.10%` | `23.93%` | `32.16%` | `0.00%` | `11.58%` | `28.22%` | `18.29%` | `74.38%` | `84.31%` | `4.84×` | `38.87%` | `45.40%` | `-1.48%` |
 | **CA** | `2025` | `54.62%` | `37.38%` | `14.98%` | `2.27%` | `13.25%` | `21.17%` | `13.74%` | `68.36%` | `75.79%` | `4.12×` | `33.69%` | `115.60%` | `-2.16%` |
 | **CH** | `2025` | `54.47%` | `30.64%` | `23.83%` | `0.00%` | `12.65%` | `20.07%` | `11.72%` | `66.19%` | `74.54%` | `4.31×` | `27.38%` | `38.30%` | `+0.60%` |
-| **PL** | `2025` | `53.47%` | `14.30%` | `39.17%` | `null` | `6.38%` | `32.90%` | `22.91%` | `76.38%` | `86.37%` | `8.38×` | `36.79%` | — | — |
+| **PL** | `2025` | `53.47%` | `14.30%` | `39.17%` | `null` | `6.38%` | `32.90%` | `22.91%` | `76.38%` | `86.37%` | `8.38×` | `36.79%` | `66.60%` | `null` |
 | **OECD** (`OECD_REP`) | `2024` | **`51.07%`** | `24.02%` | `25.68%` | `1.36%` | `11.40%` | `30.95%` | `20.35%` | **`71.42%`** | **`82.01%`** | `4.48×` | `33.89%` | — | — |
 | **GB** | `2025` | `50.91%` | `31.77%` | `18.74%` | `0.41%` | `9.43%` | `28.75%` | `20.02%` | `70.94%` | `79.67%` | `5.40×` | `34.65%` | `102.00%` | `-1.39%` |
 | **KR** | `2025` | `50.09%` | `20.73%` | `29.04%` | `0.33%` | `13.67%` | `22.48%` | `15.20%` | `65.29%` | `72.58%` | `3.66×` | `26.18%` | `47.30%` | `-0.10%` |
@@ -80,6 +93,9 @@ All tax shares are **`S13` General Government (`%` of total tax revenue, `PT_OTR
 | **ID** | `2024` | `13.57%` | `9.30%` | `4.28%` | `0.00%` | `31.22%` | `43.07%` | `30.86%` | `44.43%` | `56.64%` | `0.43×` | `11.84%` | — | — |
 | **NG** | `2025` | `12.19%` | `6.20%` | `5.98%` | `0.00%` | `44.33%` | `37.14%` | `20.05%` | `32.24%` | `49.33%` | `0.27×` | `9.69%` | — | — |
 | **BD** | `2024` | `8.21%` | `8.21%` | `0.00%` | `0.00%` | `26.02%` | `64.67%` | `37.08%` | `45.30%` | `72.89%` | `0.32×` | `6.72%` | — | — |
+| **TR** *(W1)* | `2025` | `46.16%` | `18.17%` | `27.99%` | `0.00%` | `7.90%` | `41.66%` | `21.18%` | `67.34%` | `87.82%` | `5.84×` | `24.48%` | `22.50%` | `null` |
+| **IL** *(W1)* | `2025` | `40.26%` | `21.34%` | `15.89%` | `3.03%` | `13.24%` | `32.51%` | `22.64%` | `62.90%` | `72.77%` | `3.04×` | `32.99%` | `68.80%` | `null` |
+| **SG** *(W1)* | `2024` | `18.35%` | `18.35%` | `0.00%` | `0.00%` | `30.39%` | `28.04%` | `19.30%` | `37.64%` | `46.38%` | `0.60×` | `13.42%` | `166.40%` | `null` |
 
 **Note on `P7.01` Triple-Collision Sovereigns**: Among major AI/macro powers, **France (`118.50%` debt, `-4.23%` headroom, `59.37%` narrow / `75.11%` narrow+VAT, `EU -10.1%` working-age)**, **United States (`126.80%` debt, `-3.23%` headroom, `63.05%` narrow, `+2.5%` working-age)**, **Japan (`199.40%` debt, `-0.97%` headroom, `56.13%` narrow / `71.42%` narrow+VAT, `-15.9%` working-age)**, and **China (`104.40%` debt, `39.05%` narrow / `64.02%` narrow+VAT, `19.51%` Tax/GDP, `-12.9%` working-age)** combine acute fiscal rigidity with heavy labor/consumption tax reliance. `CN` `2026` headroom is honestly `null` because FRED `IRLTLT01CNM156N` returns HTTP `404` (`P7.01`).
 
@@ -87,9 +103,9 @@ All tax shares are **`S13` General Government (`%` of total tax revenue, `PT_OTR
 
 ## 4. Methodological Integrity, Quarantines & Independent Triangulation
 
-- **UN WPP 2024 Internal Parity & Multi-Member Gzip**: `WPP2024_PopulationByAge5GroupSex_Medium.csv.gz` (`29,948,947` B) and `WPP2024_Demographic_Indicators_Medium.csv.gz` (`16,557,272` B) are multi-member gzip files where `Bun.gunzipSync` silently truncates after member #1 (`634` B); `un-oecd.ts` decompresses strictly via `node:zlib.gunzipSync` and strips UTF-8 BOM `\uFEFF`. Across all **`5,285` entity-years (`35` entities × `151` years)**, `bracket_mismatches = 0` (`21` 5-year brackets everywhere) and max `Age5`-vs-`TPopulation1July` relative diff is **`0.0002%`** (`IE:1971`).
+- **UN WPP 2024 Internal Parity & Multi-Member Gzip**: `WPP2024_PopulationByAge5GroupSex_Medium.csv.gz` (`29,948,947` B) and `WPP2024_Demographic_Indicators_Medium.csv.gz` (`16,557,272` B) are multi-member gzip files where `Bun.gunzipSync` silently truncates after member #1 (`634` B); `un-oecd.ts` decompresses strictly via `node:zlib.gunzipSync` and strips UTF-8 BOM `\uFEFF`. Across all **`6,493` entity-years (`43` WPP entities × `151` years, incl. `+1,208` Wave 1 rows + `61` `OECD_REP` = `6,554`)**, `bracket_mismatches = 0` (`21` 5-year brackets everywhere) and max `Age5`-vs-`TPopulation1July` relative diff is **`0.0002%`** (`IE:1971`).
 - **World Bank `source=40` Independent Triangulation (`lastupdated 2026-07-01`)**: Comparing `SP.POP.1564.TO.ZS` (`2025–2050`) against `UN WPP 2024` yields **`0.000071 pp`** max absolute diff across **`832` sovereign country-years** (`32` countries; max at `IE:2026`, `65.8153%` vs. `65.815371%`) — confirming exact 4-decimal identity. Including the `3` regional blocs (`910` matched rows), max diff is **`0.034911 pp`** (`SSA:2031`, `58.1569%` vs. `58.121989%`), reflecting minor World Bank vs. UN DESA Sub-Saharan Africa geographic-boundary differences. Reconciles closely with `P5.08`'s earlier `SP.POP.1564.TO` `2025–2040` working-age deltas (`US +1.98%` vs. `+2.5%`, `EU -10.38%` vs. `-10.1%`, `DE -11.09%` vs. `-11.3%`, `CN -13.23%` vs. `-12.9%`, `JP -16.49%` vs. `-15.9%`, `KR -20.95%` vs. `-20.3%`).
-- **OECD `UNIT_MEASURE` Separation & Quarantine Log (`1,462` valid narrow-labor rows; `1,526` Tax/GDP rows; `0` post-`2025` leaks)**:
+- **OECD `UNIT_MEASURE` Separation & Quarantine Log (`1,574` valid narrow-labor rows; `1,638` Tax/GDP rows post-Wave-1 `IL/TR/SG` additions; `0` post-`2025` leaks)**:
   - `PT_OTR_SECTOR` (`%` total tax revenue) and `PT_B1GQ` (`_T` Tax/GDP) are strictly separated.
   - **`CHN 2007–2018` (`12` rows) + `OECD_REP 2025` (`1` row) = `13` `missing_pit_tax_only` rows quarantined**: Live byte inspection of `DF_RSGLOBAL v2.1` revealed that `CHN 2007–2018` emits **empty `PT_OTR_SECTOR` cells** (`,,`) and omits `T_2000` SSC prior to `2019` (while populating `PT_B1GQ`, e.g., `2015`: `T_1100 = 1.23%` GDP, `T_1200 = 3.86%` GDP, `T_5000 = 10.20%` GDP, `_T = 17.78%` GDP). Quarantining prevents splicing non-SSC China onto `2019–2024` SSC-included China (`32.30% → 39.05%`), while preserving `tax_to_gdp_pct`.
   - **`T_1300 > 15%` Unallocable Income Tax Quarantine (`51` rows)**: `ID` `1997–2001` (`5` rows, max `54.53%`), `MX` `1980–2001` (`22` rows, max `36.97%`), and `PT` `1965–1988` (`24` rows, max `25.76%`) pool PIT and CIT in `T_1300`; narrow labor and broad shares are nulled while `tax_to_gdp_pct` and `unallocable_income_tax_share_pct` remain preserved.

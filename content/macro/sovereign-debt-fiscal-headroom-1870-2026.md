@@ -3,9 +3,9 @@
 > **Academic Research Notice**: This dossier is strictly academic macroeconomic research anchored in public historical archives (`JST Macrohistory R6`, `Maddison Project Database 2023`, `IMF DataMapper FPP/GDD/WEO/FM`, and `FRED`/`OECD`/`RBI`). It is **not** financial, legal, or investment advice.
 
 - **Step / Ring / Paper**: `P7.01` · Ring `3` (`paper_4`, cross-coupled to Ring `2` `paper_3`)
-- **Adapter & Sources**: Adapter `#52` (`jst-maddison-imf`, zero-auth, `0`-diff offline replay) · `9` fresh `metadata_only` `src-p701-*` sources (all SHA-256 verified from HTTP `200` raw captures on `2026-12-29`)
-- **Canonical Panel**: `data/history/sovereign-macro.jsonl` (`3,144` dense rows across `21` economies, `1870–2026`; `0` post-`2026` forecasts; `153` empty country-years excluded; `525` IMF `2027–2031` projection cells excluded)
-- **Analytical SQL View**: `#61` `v_sovereign_macro_headroom` (`61` SQL views / `62` JSON exports; zero pooled 21-country grand-mean row)
+- **Adapter & Sources**: Adapter `#52` (`jst-maddison-imf`, zero-auth, `0`-diff offline replay) · `9` fresh `structured_digest_only` `src-p701-*` sources (`100.0%` local `.md` post-Wave 2; all SHA-256 verified from HTTP `200` raw captures on `2026-12-29`)
+- **Canonical Panel**: `data/history/sovereign-macro.jsonl` (`4,048` dense rows across `30` economies, `1870–2026`, incl. `+904` cached Wave 1 rows adding `AE, IL, PL, RU, SA, SG, TR, TW, UA` for `24/24` sovereign debt coverage in View `#66`; `0` post-`2026` forecasts; `525` IMF `2027–2031` projection cells excluded)
+- **Analytical SQL View**: `#61` `v_sovereign_macro_headroom` (`66` SQL views / `67` JSON exports; zero pooled 30-country grand-mean row)
 
 ---
 
@@ -63,11 +63,27 @@ All ratios are `% of GDP` except `r`, `g`, and `r - g` (percentage points, `pp`)
 
 **Net-Creditor Sovereign Reference (`NO`, `DK`, `CH`, `2026`)**: `NO` net interest **`-4.75%`** (`-4.94%` in `2025`, headroom `+8.92%`), `DK` `-0.55%` (debt `26.40%`, headroom `+1.36%`), and `CH` `-0.03%` (debt `38.30%`, headroom `+0.60%`). Signed `net_interest_pct_gdp` preserves negative values faithfully without clamping to zero.
 
+### Wave 1 Spine Addendum: `9` Additional Economies (`2026` IMF WEO Oct 2026)
+
+To achieve `24/24` sovereign-debt coverage inside View `#66` (`v_long_duree_ring3_synthesis`), Phase 7 Convergence Wave 1 added `+904` cached rows across `9` economies (`crisis_series_covered = false` and `real_long_rate_pct` / headroom honestly `null` where no matching OECD/FRED 10Y benchmark series is spliced):
+
+| Economy | Panel Span (`n`) | `2026` Debt `% GDP` (`imf_weo_oct2026`) | `2026` Net Int `ni` | `2026` Primary Bal `pb` | `2026` Real Growth `g` | Real 10Y / Headroom | `crisis_series_covered` |
+| :--- | :---: | ---: | ---: | ---: | ---: | :---: | :---: |
+| **`AE`** | `1950–2026` (`77`) | `32.8%` | `0.79%` | `+2.31%` | `-3.9%` | `null` | `false` |
+| **`IL`** | `1950–2026` (`77`) | `68.8%` | `2.75%` | `-3.08%` | `+4.5%` | `null` | `false` |
+| **`PL`** | `1870–2026` (`123`) | `66.6%` | `2.70%` | `-4.47%` | `+3.4%` | `null` | `false` |
+| **`RU`** | `1870–2026` (`157`) | `19.3%` | `1.07%` | `-2.10%` | `+0.9%` | `null` | `false` |
+| **`SA`** | `1870–2026` (`79`) | `35.4%` | `0.53%` | `-5.94%` | `-3.3%` | `null` | `false` |
+| **`SG`** | `1870–2026` (`118`) | `166.4%` | `null` | `null` | `+5.0%` | `null` | `false` |
+| **`TR`** | `1870–2026` (`107`) | `22.5%` | `2.72%` | `-0.42%` | `+2.7%` | `null` | `false` |
+| **`TW`** | `1870–2026` (`118`) | `21.1%` | `null` | `null` | `+10.7%` | `null` | `false` |
+| **`UA`** | `1973–2026` (`48`) | `111.8%` | `5.08%` | `-6.26%` | `+1.0%` | `null` | `false` |
+
 ---
 
 ## 3. Long-Durée Context (`1870–2026`): Debt Peaks & `88` JST Financial Crises
 
-- **Coverage**: `21` economies (`18` JST countries: `157` yrs each except `IE` `108` yrs; plus `CN` `93` yrs, `KR` `117` yrs, `IN` `157` yrs). Debt tag provenance: `jst_r6` (`2,489`), `imf_fpp` (`331`), `imf_weo_oct2026` (`42`). Real rate tag provenance: `imf_fpp_rltir` (`2,129`), `jst_fisher_ltrate_cpi` (`665`), `fred_oecd_10y_weo_cpi_fisher` (`40`).
+- **Coverage**: `30` economies (`18` JST countries: `157` yrs each except `IE` `108` yrs; plus `CN` `93` yrs, `KR` `117` yrs, `IN` `157` yrs, and `9` Wave 1 additions `AE` `77`, `IL` `77`, `PL` `123`, `RU` `157`, `SA` `79`, `SG` `118`, `TR` `107`, `TW` `118`, `UA` `48`). Debt tag provenance: `jst_r6` (`2,489`), `imf_fpp` (`655`), `imf_weo_oct2026` (`64`), `imf_gdd` (`46`). Real rate tag provenance: `imf_fpp_rltir` (`2,251`), `jst_fisher_ltrate_cpi` (`665`), `fred_oecd_10y_weo_cpi_fisher` (`40`).
 - **Peak Historical Ratios**: Max public debt/GDP = **`GB 1946: 269.80%`** (`jst_r6`); max gross interest paid = **`IT 1993: 12.66%`** (`imf_fpp`); lowest signed net interest = **`NO 2025: -4.94%`** (`imf_fm`).
 - **`88` Verified JST Financial Crisis Country-Years (`1870–2020`, `18` Economies)**: Concentrated in the `1930s` (`14`), `1920s` (`13`), `2000s` (`13`), `1870s` (`10`), `1890s` (`9`), and `1900s` (`9`), with zero verified crises recorded inside the `2010–2020` window (and `crisis_series_covered = false` honestly stamped on `CN`/`KR`/`IN` and `2021–2026` so non-coverage is never misread as absence of stress).
 - **Wartime / Hyperinflation Fisher Tails (`r < -50%`)**: Exactly `6` genuine `jst_fisher_ltrate_cpi` observations fall below `-50%`: `DE:1920 (-56.82%)`, `DE:1924 (-86.98%)`, `FI:1918 (-68.76%)`, `IT:1944 (-76.01%)`, `JP:1945 (-90.36%)`, and `JP:1947 (-53.98%)`. None appear in `imf_fpp_rltir` or post-`2024` FRED series.
@@ -93,5 +109,5 @@ All ratios are `% of GDP` except `r`, `g`, and `r - g` (percentage points, `pp`)
 1. **Cross-Country Heterogeneity**: Grouping advanced and Asian economies under a single "fiscal crisis" label fails empirically. Germany (`64.6%` debt, `0.94%` net interest), South Korea (`47.3%` debt, `0.27%` net interest), and Nordic/Swiss net creditors (`NO -4.75%`, `DK -0.55%`, `CH -0.03%`) retain substantial balance-sheet capacity relative to `US`/`FR`/`GB`/`IT`/`CN`.
 2. **Japan's Prolonged `>200%` Debt Sustainability**: Japan sustained debt ratios above `205%` of GDP (`2010: 205.69%`, `2020: 253.91%`, `2024: 236.66%` FPP) for over a decade without acute default or currency collapse, backed by domestic savings, current-account surpluses, and BOJ balance-sheet absorption — though `2026` nominal 10Y normalization (`2.61%` mean, `2.64%` Nov `2026`) tests whether that equilibrium persists at positive real yields (`+0.60%`).
 3. **`1999` Actually Had *Higher* Real Long Yields and Higher `IT`/`CA` Gross Interest**: In `1999`, G7 real long rates (`US 3.44%`, `DE 3.88%`, `GB 3.76%`, `FR 4.03%`, `CA 3.81%`, `IT 3.08%`) exceeded `2026` WEO-CPI Fisher real rates (`0.37%–1.54%`; spot US `DFII10` `2.87%` is still below `1999` `US 3.44%`), and gross interest in `IT` (`6.64%`) and `CA` (`7.64%`) exceeded `2024` (`3.89%`, `3.53%`). Thus, the `2026` squeeze is a **`debt-stock × primary-deficit × normalizing-rate` interaction**, not record interest rates alone.
-4. **Post-WWII `1946–1973` Deleveraging Precedent**: Major reserve sovereigns have historically compressed even larger war-time debt overhangs without overt default via combinations of strong real growth, primary surpluses, and financial repression: **`US` fell from `118.9%` (`1946`) to `34.4%` (`1973`, `-84.5 pp`)**; **`GB` fell from `269.8%` (`1946`) to `54.6%` (`1973`, `-215.2 pp`)**. Whether AI-driven productivity growth can reproduce post-WWII `g > r` under aging demographics is tested downstream in `P7.02` and `P7.06`.
+4. **Post-WWII `1946–1973` Deleveraging Precedent**: Major reserve sovereigns have historically compressed even larger war-time debt overhangs without overt default via combinations of strong real growth, primary surpluses, and financial repression: **`US` fell from `118.9%` (`1946`) to `34.4%` (`1973`, `-84.5 pp`)**; **`GB` fell from `269.8%` (`1946`) to `54.6%` (`1973`, `-215.2 pp`)**. Whether AI-driven productivity growth can reproduce post-WWII `g > r` under aging demographics is analyzed in [`P7.02`](./demographics-labor-tax-collision-1950-2100.md) and [`P7.06`](./long-duree-geopolitics-and-metascience.md).
 5. **Revisions & Preliminary-Estimate Limit**: All `2025–2026` IMF WEO/FM values are flagged `preliminary_or_weo_estimate`, and contemporaneous CPI Fisher real yields diverge from forward TIPS yields during inflation transitions (`US 2026`: `+0.93%` vs. `DFII10 +2.87%`). Downstream modeling (`P7.06`, `P10.03`) should run sensitivity sweeps over both bases.

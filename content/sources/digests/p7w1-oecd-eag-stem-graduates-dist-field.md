@@ -20,7 +20,7 @@
 
 ## Linked Canonical Observations
 
-- **Total Linked Rows**: `195` (sociology_indicators: `195`)
+- **Total Linked Rows**: `196` (sociology_indicators: `195`, blockers: `1`)
 
 ### STEM & Sociology Indicators (`sociology_indicators`)
 
@@ -37,4 +37,8 @@
 - `soc-p7w1-stem-de-oecd-f05t07-2023` (`DE`, `2023`, `tertiary_stem_grad_ratio`): `35.499` pct
 - `soc-p7w1-stem-il-oecd-f05t07-2023` (`IL`, `2023`, `tertiary_stem_grad_ratio`): `26.9458` pct
 - _...and 183 additional sociology_indicators row(s)._
+
+### Structural Progress Blockers (`blockers`)
+
+- `blk/macro-demand-fiscal-shock` (ring `2-3`): Macroeconomic Labor-Displacement, Aggregate Demand, and Labor-Tax Fiscal Shock
 

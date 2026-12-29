@@ -20,7 +20,7 @@
 
 ## Linked Canonical Observations
 
-- **Total Linked Rows**: `2` (defense_budgets: `1`, synthesis_findings: `1`)
+- **Total Linked Rows**: `4` (defense_budgets: `1`, synthesis_findings: `1`, blockers: `1`, cross_ring_mechanisms: `1`)
 
 ### Defense & Sovereign Compute Budgets (`defense_budgets`)
 
@@ -29,4 +29,12 @@
 ### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-sovereign-defense-floor-compositional-asymmetry-1949-2026` (`P7.03`, `E4_EMPIRICAL_FORENSIC`): Sovereign Defense Floor Exhibits Extreme Compositional Asymmetry: 7.62x Total Military vs. 2.61%-3.04% Disclosed AI+Compute Share of Live Hyperscaler CapEx
+
+### Structural Progress Blockers (`blockers`)
+
+- `blk/geopolitical-chokepoint-shock` (ring `3`): Semiconductor, Lithography, Critical-Mineral, and Kinetic Geopolitical Chokepoints
+
+### Cross-Ring Feedback Mechanisms (`cross_ring_mechanisms`)
+
+- `mech-spof-geopolitics-vs-defense-floor` (`empirically_observed`): Hardware Supply-Chain SPOF Concentration vs. Sovereign Defense Floor Underwriting
 

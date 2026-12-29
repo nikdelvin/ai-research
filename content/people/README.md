@@ -161,5 +161,5 @@
 
 ## 7. Cross-Ring Navigation
 
-- [Phase 6 Epistemic Coverage Inventory (`0 / 3,940`)](../audits/phase6-coverage-inventory.md) · [Ring 2 Macro, Infrastructure & SPOF Master Index](../macro/README.md) · [Ring 2B Embodied AI, Robotics & Labor](../robotics/README.md) · [Ring 4 Audits, Security & Forecast Scorecards](../audits/README.md) · [Tier-1 Model Dossiers](../models/README.md) · [Structural Blockers (`13/13`) & Competing Regimes (`5/5`)](../audits/structural-blockers-and-regimes.md) · [`SPEC.md` §4.4B](../../SPEC.md)
+- [Phase 6 Epistemic Coverage Inventory (`0 / 3,940`)](../audits/phase6-coverage-inventory.md) · [Ring 2 & 3A Macro, SPOF & Long-Durée](../macro/README.md) · [Ring 2B Embodied AI, Robotics & Labor](../robotics/README.md) · [Ring 4 Audits, Security & Forecast Scorecards](../audits/README.md) · [Tier-1 Model Dossiers](../models/README.md) · [Structural Blockers (`13/13`) & Competing Regimes (`5/5`)](../audits/structural-blockers-and-regimes.md) · [`SPEC.md` §4.4B](../../SPEC.md)
 

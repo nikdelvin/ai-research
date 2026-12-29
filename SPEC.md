@@ -278,7 +278,7 @@ ai-research/
 │   │   └── digests/<year>/<slug>.md       # Structured digests + SHA-256 + Wayback links (proprietary blogs)
 │   ├── corpora/<source-or-wave>.md        # Deep dives on Wave 1-3, CORE, OpenAlex, Skydive telemetry
 │   ├── fields/<field>.md                  # Scientific Field Capability Dossiers (Code, Math, Cyber, Bio...)
-│   ├── macro/<topic>.md                   # Data-center grid, GPU depreciation, bubble & demand essays
+│   ├── macro/<topic>.md                   # Ring 2 infra/debt/bubbles/demand & Ring 3A long-durée/geopolitics/China stack/metascience essays
 │   ├── robotics/<topic>.md                # Ring 2B embodied AI, humanoid scaling, causal labor & TCO essays
 │   ├── people/<topic>.md                  # Ring 3B documentary psychobiography & power-network monographs (Paper VII)
 │   │   └── figures/<figure>.md            # Dedicated 1:1 individual decision-maker dossiers (59/59)
@@ -833,6 +833,8 @@ Pure private-market bubble analysis misses one of history's strongest empirical 
 
 - **Planetary Ceilings Beyond Power**: Freshwater withdrawal stress in arid data-center regions, copper/grid-metal deficits, sub-2nm physical lithography scaling limits, and corporate net-zero emissions collisions.
 - **Metascience Ground Truth (`metascience-tfp.jsonl`)**: Drawing on Bloom et al. (*"Are Ideas Getting Harder to Find?"*) and Park et al. (*Nature* 2023 declining paper/patent CD-index disruptiveness), tracking **Penn World Table Total Factor Productivity (TFP)**, novel FDA drug approvals, R&D yield per researcher, and **Academic vs. Industry Frontier AI Share** (from Epoch AI) to measure whether AI reverses humanity's decades-long decline in scientific discovery productivity.
+
+> **Phase 7 Empirical Calibration Note (`2026-12-29`, `P7.01`–`P7.06` + Waves `1–2`)**: Live Ring 3A ingestion refines five baseline heuristics across §9.1–§9.4 without altering pre-registered forecasts: (1) Under **`S13` General Government**, OECD narrow direct labor taxation (`T_1100+T_2000+T_3000`) averages **`51.07%`** (`OECD_REP 2024`; only `3/21` sampled members `>= 60%`), whereas the **`60–75%`** prior holds for **`narrow + VAT` (`71.42%`, `20/21` in `60–85%`)** or central/federal-only receipts (`US MTS 84.14%–86.19%`); (2) The **Sovereign Defense Floor** exhibits acute compositional asymmetry — `GLOBAL 2025` headline military spend (`$2,886.57B`, `7.62×` FY25 CapEx) vs. disclosed dedicated AI/autonomy/compute (`US FY26 $17.72B = 2.61%` TTM-2026 CapEx; allied incl. `CA26 $20.91B = 3.08%`; global incl. `CN26 $24.07B = 3.55%`); (3) **China's Parallel Stack** scaled domestic silicon **`25.99×`** (`1.1747M H100e` = `3.71%` global / `75.00%` CN, `2026-Q2`) and compresses paid APIs **`8.77×–40.32×`** in `ECI 125–164.9`, yet holds `0` models in `ECI 165+` and shows `5/8` `L2 → L1` restricted-license shifts at `ECI >= 155`; (4) Raw `Park 2023 CD5` declines are confounded by citation-truncation, zero-reference, and reference-count artifacts (`Macher 2024/2026`, `Holst 2024/2026`, `Petersen 2024`), while U.S. `BLS XG` TFP ran **`+1.1%/yr` (`2019–2025`)** and **`FDA CDER` peaked at `61` approvals (`2026`)**; and (5) **`243` `tertiary_stem_grad_ratio` rows across `20` countries** empirically anchor §9.3 Elite Overproduction (`US NCES` CS `0.28% → 5.38%`, CS+Eng `5.65% → 11.49%`; `2024` OECD EAG led by `DE 35.77%`, `KR 31.05%`, `FI 30.78%`).
 
 ### 9.5 Ring 3C (Paper VIII): Modular Biological Neural Subsystems, Evolutionary Recency, and Inverse-Moravec Cognitive Prosthetics
 

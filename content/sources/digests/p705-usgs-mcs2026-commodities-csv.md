@@ -20,7 +20,7 @@
 
 ## Linked Canonical Observations
 
-- **Total Linked Rows**: `6` (supply_chokepoints: `5`, synthesis_findings: `1`)
+- **Total Linked Rows**: `8` (supply_chokepoints: `5`, synthesis_findings: `1`, blockers: `1`, cross_ring_mechanisms: `1`)
 
 ### Supply-Chain Chokepoints (`supply_chokepoints`)
 
@@ -33,4 +33,12 @@
 ### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-metascience-rd-productivity-paradox-cd-measurement-bias-and-mineral-refining-hhi-1950-2026` (`P7.05`, `E4_EMPIRICAL_FORENSIC`): Metascience Paradox: Rising R&D Inputs Coexist With Contested CD5 Drops, a +1.1%/yr BLS Rebound, Peak 2026 FDA Output & Midstream Mineral HHIs
+
+### Structural Progress Blockers (`blockers`)
+
+- `blk/geopolitical-chokepoint-shock` (ring `3`): Semiconductor, Lithography, Critical-Mineral, and Kinetic Geopolitical Chokepoints
+
+### Cross-Ring Feedback Mechanisms (`cross_ring_mechanisms`)
+
+- `mech-spof-geopolitics-vs-defense-floor` (`empirically_observed`): Hardware Supply-Chain SPOF Concentration vs. Sovereign Defense Floor Underwriting
 

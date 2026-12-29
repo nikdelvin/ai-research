@@ -33,7 +33,10 @@
     38.28%-40.66% S&P 500 top-10 concentration, and 4.5 yr core silicon life (Y034 Info Equip 2.844% = -0.068 pp vs.
     2000-Q4); P4.28 confirms reasoning-trace distillation compresses follower post-training cost (Alpaca <$600; s1 1,000
     traces / 26 min; LIMO 817 traces; DeepSeek-R1-Distill-Qwen-32B 72.6% AIME24; Anthropic >16M exchanges / CISA
-    AA26-251A 6 PRC entities) while closed-frontier ECI re-widened from -5.56 (2025-Q3) to -16.17 (2026-Q4)
+    AA26-251A 6 PRC entities) while closed-frontier ECI re-widened from -5.56 (2025-Q3) to -16.17 (2026-Q4).
+    Ring 3A (P7.01/P7.04/P7.05/P7.06) confirms China 2026-Q2 paid API compression of 8.77x-40.32x across ECI 125-164.9
+    (DeepSeek-V4.1-Flash $0.15/$0.60 off-peak) vs. 0 Chinese models in ECI 165+, US 2026 public debt 126.80% (headroom
+    -3.23%), and BLS XG TFP +1.1%/yr (2019-2025) echoing GPT Productivity J-Curve lags
   linked_blocker_ids:
     - blk/capex-depreciation-patience
   favors_regime_ids:
@@ -50,7 +53,9 @@
     moderate ~2% aggregate US life-insurer capital loss (~$14B debt / ~$17B incl. equity; >7% at 90th pctile), while
     permanent capital (Blue Owl ~85%), surrender charges and MVAs (Athene 87% / 69%; 36% non-surrenderable reserves),
     and post-Basel III bank capital dampen 2008-style overnight wholesale-funding runs. META accounts for 12/19 CapEx
-    guidance raises, tempering over-interpretation of n=22 short-window equity reactions.
+    guidance raises, tempering over-interpretation of n=22 short-window equity reactions. In Ring 3A (P7.04), late-2026
+    Chinese frontier releases show an L2->L1 license retreat (5/8 at ECI >= 155) while Western closed APIs retain an
+    uncontested ECI 165+ tier ($2.00-$20.00/M).
   empirical_status: empirically_observed
   source_ids:
     - src-litellm-prices-2023-q3
@@ -89,6 +94,11 @@
     - src-weight-anthropic-distillation-2026
     - src-weight-cisa-aa26-251a-distillation-2026
     - src-weight-arxiv-2504-13146-antidistillation
+    - src-p704-deepseek-api-pricing
+    - src-p704-arxiv-2512-02556-deepseek-v3-2
+    - src-p701-imf-weo-oct2026
+    - src-p706-oa-brynjolfsson-rock-syverson-2021-jcurve
+    - src-p705-bls-tfp-historical-xlsx
 
 - id: mech-slopification-to-wave3-telemetry
   name: Wave 1 Exhaustion and AI-Slopification Forcing the Wave 3 Computer-Use and Teleop Pivot
@@ -221,6 +231,10 @@
     Pre-registered Ring 2B forecasts (P5.09, v_robotics_forecast_scorecard: 32 appended rows / 33-row slice, 88 total)
     diverge -27 to -76 pp below OEM/crowd baselines (Optimus 20k/wk 2028: 0.04 vs 0.80 = -76 pp; cook 2030: 0.14 vs 0.49;
     US 10% unemp 2030: 0.21 vs 0.50; GS 1M 2033: 0.28 vs 0.55) with balanced OEM retrospective Brier 0.240 (BSS -0.080).
+    Ring 3A (P7.01/P7.02/P7.06 + W1, 30-econ 4,048-row sovereign panel & 44-entity 6,554-row demo/tax panel) anchors
+    fiscal compression: US debt 59.10%->126.80% (headroom +6.18%->-3.23%), FR headroom -4.23%, OECD_REP 2024 narrow S13
+    labor 51.07% vs. narrow+VAT 71.42% & broad 82.01%, while 243 tertiary_stem_grad_ratio rows (US NCES CS 0.28%->5.38%,
+    CS+Eng 5.65%->11.49%) test Elite Overproduction against Canaries 2025 entry-level hiring flows.
   linked_blocker_ids:
     - blk/macro-demand-fiscal-shock
   favors_regime_ids:
@@ -243,7 +257,8 @@
     In P5.08, Autor & Dorn (2013) document historical reallocation into human-complementary interpersonal services, 1.5x
     IFR physical supply ceilings (~904.96k/yr) physically cap steady-state humanoid replacement over 2030-2040, and VAT
     bases (14.9%-18.8% in DE/JP/KR) plus automation-driven TFP growth could stabilize aggregate tax receipts if rents or
-    consumption are taxed broadly rather than payroll alone.
+    consumption are taxed broadly rather than payroll alone. Ring 3A confirms wide sovereign heterogeneity (DE 64.6%,
+    KR 47.3%, NO +8.92% headroom, Blanchard 2019 r-g<0) and resilient BLS CPS 11b age 20-24 software stock (6.21%).
   empirical_status: partially_observed
   source_ids:
     - src-tesla-optimus-20k-week-2026
@@ -269,6 +284,13 @@
     - src-us-treasury-mts-fy2026-receipts
     - src-oecd-revenue-statistics-overview
     - src-brynjolfsson-li-raymond-2023-genai-work
+    - src-p701-jst-macrohistory-r6
+    - src-p701-imf-fpp-dec2025
+    - src-p702-un-wpp2024-age5-medium
+    - src-p702-oecd-rsoecd-v2-s13
+    - src-p706-oa-blanchard-2019-public-debt
+    - src-p706-stanford-canaries-2025
+    - src-p7w1-nces-digest-table-322-10
 
 - id: mech-spof-geopolitics-vs-defense-floor
   name: Hardware Supply-Chain SPOF Concentration vs. Sovereign Defense Floor Underwriting
@@ -349,6 +371,11 @@
     precision actuators (29.12M-52.00M/yr = 8.04x-14.37x 3.62M IFR global), and 22-DoF/hand durability (45.76M DoFs/yr; Novanta
     FY25 $980.60M / AET $500.84M) — contrasted against AgiBot/Unitree verified positive controls (1.3x-2.0x) and Agility 2-DoF
     paddles (>100k GXO totes, AGLT).
+    Ring 3A (P7.03/P7.04/P7.05 + W1, 1,704 defense rows / 26 ents) quantifies the compositional defense floor:
+    GLOBAL 2025 $2,886.57B (7.62x FY25 CapEx) vs. disclosed US FY26 AI+DARPA $17.72B (2.61% TTM-2026), allied w/ CA26
+    $20.906B (3.08%), global w/ CN26 Big Fund III $24.073B (3.55%), and NATO Hague 5% GDP by 2035; across 19/19
+    china_parallel_status nodes, domestic silicon scaled 25.99x to 1.1747M H100e (3.71% global / 75.00% CN; CloudMatrix384
+    EP320); USGS MCS 2026 LB HHIs lock midstream refining at Ga CN 99.01%/9,804, Cu ref CN 48.28%/2,532, REO mine CN 69.23%/5,054.
   linked_blocker_ids:
     - blk/geopolitical-chokepoint-shock
     - blk/energy-grid-zoning-ceilings
@@ -371,6 +398,8 @@
     GA PSC 15-yr custom contracts) counter local NIMBY moratoriums and cross-subsidy fears while extending existing nuclear life.
     In Layer-6 robotics, Chinese domestic actuator BOM deflation (50-70%), MP Materials Mountain Pass + Independence/10X TX (~10,000
     t/yr post-2028), Agility 2-DoF paddles, and Figure 03 / BD 13-DoF DFM hand redesigns mitigate long-run bottlenecks.
+    Ring 3A adds mineral/silicon counterweights (US helium net exporter 81M/190M m3, 13.08% US REO mining, SMIC DUV yield/energy
+    ceiling & 0 CN models in ECI 165+) while noting classified NIP/MIP black budgets make 2.61% a strict lower bound.
   empirical_status: empirically_observed
   source_ids:
     - src-epoch-notable-ai-models-2026-12-24
@@ -467,6 +496,12 @@
     - src-p503-bd-robot-hands
     - src-p503-figure-botq-2025
     - src-p503-agility-gxo-expand
+    - src-p703-sipri-milex-v1-2-xlsx
+    - src-p703-darpa-about-budgets
+    - src-p703-nato-hague-2025
+    - src-p704-uscc-2026-ch8-silicon-sovereignty
+    - src-p704-arxiv-2506-12708-cloudmatrix384
+    - src-p705-usgs-mcs2026-commodities-csv
 
 - id: mech-open-weight-proliferation-security-asymmetry
   name: Three-Stage Open-Weight Proliferation Lag vs. Asymmetric Cyber and Cognitive Security Risk

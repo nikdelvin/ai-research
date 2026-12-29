@@ -20,9 +20,13 @@
 
 ## Linked Canonical Observations
 
-- **Total Linked Rows**: `1` (synthesis_findings: `1`)
+- **Total Linked Rows**: `2` (synthesis_findings: `1`, cross_ring_mechanisms: `1`)
 
 ### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-ring3a-long-duree-asymmetric-constraint-envelope-installation-collision-2026` (`P7.06`, `E4_EMPIRICAL_FORENSIC`): Ring 3A Capstone Verdict: AI Occupies an Asymmetric Installation-Phase Capital-vs.-State Constraint Envelope
+
+### Cross-Ring Feedback Mechanisms (`cross_ring_mechanisms`)
+
+- `mech-deflation-capex-margin-squeeze` (`empirically_observed`): Inference Deflation and Open-Weight Margin Squeeze vs. Hyperscaler CapEx Payback
 
