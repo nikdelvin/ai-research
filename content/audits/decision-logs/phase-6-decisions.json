@@ -232,5 +232,121 @@
       "ROADMAP.md"
     ],
     "user_override_applied": false
+  },
+  {
+    "step_id": "P6.03",
+    "phase": 6,
+    "recorded_at": "2026-12-29",
+    "question_id": "P6.03-Q1",
+    "topic": "Cohort 5-7 roster expansion (2 to 20 dedicated + mark-zuckerberg bridge; 41 to 59 total), Friedman/Gross split, Cohort 7 three-pillar balance, and former-official org anchoring",
+    "question": "How should P6.03 structure Cohorts 5-7, split Friedman/Gross, balance Cohort 7 across all three policy pillars and US/UK/EU regimes, and anchor former government officials without violating SPEC.md ~45-60 target or Pass 4aq/4ar locks?",
+    "options": [
+      "(Recommended) Keep DATASET_MANIFEST.length === 59 and KeyFigureSchema .strict() unchanged. Leave all 23 P6.01 Cohort 1-2 rows (incl. mark-zuckerberg retaining hyperscaler_allocator) and all 16 P6.02 Cohort 3-4 rows byte-untouched. Expand dedicated Cohort 5-7 rows to 20 (41 to 59 total): 5 Cohort 5 (satya-nadella, sundar-pichai, andy-jassy, larry-ellison, masayoshi-son) + mark-zuckerberg bridge; 8 Cohort 6 (doug-ostrover, marc-rowan, reid-hoffman, peter-thiel, marc-andreessen, vinod-khosla, nat-friedman, daniel-gross split into two rows); 7 Cohort 7 (Safety: ian-hogarth, beth-barnes; Export/Fed: gina-raimondo, jake-sullivan, david-sacks; Antitrust: lina-khan, margrethe-vestager). Anchor former Cohort 7 officials to their defining policy institution (post-term 2026-12 affiliations in affiliated_org_ids/prose), assign active private-sector figures their live-verified 2026-12 active primary org, append only verified missing orgs to orgs.yaml preserving comments, and run epoch-models --offline --dry-run immediately afterward.",
+      "Merge nat-friedman and daniel-gross into one combined row, omit 2025-2026 policy shifts (david-sacks), or duplicate mark-zuckerberg under a second slug.",
+      "Add an uncurated 15+ Cohort 7 roster exceeding SPEC.md ~45-60 total figure target."
+    ],
+    "recommended_option": "(Recommended) Keep DATASET_MANIFEST.length === 59 and KeyFigureSchema .strict() unchanged. Leave all 23 P6.01 Cohort 1-2 rows (incl. mark-zuckerberg retaining hyperscaler_allocator) and all 16 P6.02 Cohort 3-4 rows byte-untouched. Expand dedicated Cohort 5-7 rows to 20 (41 to 59 total): 5 Cohort 5 (satya-nadella, sundar-pichai, andy-jassy, larry-ellison, masayoshi-son) + mark-zuckerberg bridge; 8 Cohort 6 (doug-ostrover, marc-rowan, reid-hoffman, peter-thiel, marc-andreessen, vinod-khosla, nat-friedman, daniel-gross split into two rows); 7 Cohort 7 (Safety: ian-hogarth, beth-barnes; Export/Fed: gina-raimondo, jake-sullivan, david-sacks; Antitrust: lina-khan, margrethe-vestager). Anchor former Cohort 7 officials to their defining policy institution (post-term 2026-12 affiliations in affiliated_org_ids/prose), assign active private-sector figures their live-verified 2026-12 active primary org, append only verified missing orgs to orgs.yaml preserving comments, and run epoch-models --offline --dry-run immediately afterward.",
+    "chosen_option": "(Recommended) Keep DATASET_MANIFEST.length === 59 and KeyFigureSchema .strict() unchanged. Leave all 23 P6.01 Cohort 1-2 rows (incl. mark-zuckerberg retaining hyperscaler_allocator) and all 16 P6.02 Cohort 3-4 rows byte-untouched. Expand dedicated Cohort 5-7 rows to 20 (41 to 59 total): 5 Cohort 5 (satya-nadella, sundar-pichai, andy-jassy, larry-ellison, masayoshi-son) + mark-zuckerberg bridge; 8 Cohort 6 (doug-ostrover, marc-rowan, reid-hoffman, peter-thiel, marc-andreessen, vinod-khosla, nat-friedman, daniel-gross split into two rows); 7 Cohort 7 (Safety: ian-hogarth, beth-barnes; Export/Fed: gina-raimondo, jake-sullivan, david-sacks; Antitrust: lina-khan, margrethe-vestager). Anchor former Cohort 7 officials to their defining policy institution (post-term 2026-12 affiliations in affiliated_org_ids/prose), assign active private-sector figures their live-verified 2026-12 active primary org, append only verified missing orgs to orgs.yaml preserving comments, and run epoch-models --offline --dry-run immediately afterward.",
+    "rationale": "Preserving one canonical mark-zuckerberg row keeps Pass 4aq green and P6.04 graph centrality uncorrupted, splitting nat-friedman and daniel-gross preserves distinct capital/lab-transition edges, and balancing Cohort 7 across Safety/Export-Control/Antitrust plus 2021-2024 and 2025-2026 regimes avoids partisan omission at 59 total figures (SPEC.md ~45-60). Running epoch-models --offline --dry-run catches org-resolver side effects immediately.",
+    "reversibility": "easy",
+    "affected_files": [
+      "data/people/figures.yaml",
+      "data/registries/orgs.yaml",
+      "content/people/cohort-5-7-capital-and-policy-brokers.md"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P6.03",
+    "phase": 6,
+    "recorded_at": "2026-12-29",
+    "question_id": "P6.03-Q2",
+    "topic": "Live-cached src-p603-* primary provenance, zero cross-phase adapter drift, and dup_urls = 4 lock",
+    "question": "How should P6.03 anchor primary provenance for all 20 dedicated Cohort 5-7 figures and Paper X Finding #79 without triggering drift in any certified Phase 2-5 replay?",
+    "options": [
+      "(Recommended) Keep phase4-cards, phase5-cards, ring1b-cards, and mechanisms.yaml untouched. Anchor all 20 dedicated Cohort 5-7 figures (>= 2 unique src-p603-* primary sources each) to ~45-65 newly live-fetched src-p603-* metadata_only PrimarySource rows cached under .cache/raw/people-cohort57/2026-12-29/ with real SHA-256 hashes (honest null ONLY on WAF-403/429/JS-challenge hosts, zero bypass, zero synthetic SHAs, zero bare-root URLs, zero collisions against all 2,104 existing rows so dup_urls stays 4 exact). Isolate Paper X Finding #79 strictly to src-p603-* source_ids only, and append 1 PrismaScreeningLog (paper_id: paper_7, 133 to 134; +1 only if epoch-models replay upgrades an org alias).",
+      "Reuse Phase 4 SEC/FTC/BIS source_ids inside figures.yaml and Finding #79 and regenerate Phase 4 digests.",
+      "Populate src-p603-* without live raw caching using synthetic metadata-JSON SHA-256 hashes."
+    ],
+    "recommended_option": "(Recommended) Keep phase4-cards, phase5-cards, ring1b-cards, and mechanisms.yaml untouched. Anchor all 20 dedicated Cohort 5-7 figures (>= 2 unique src-p603-* primary sources each) to ~45-65 newly live-fetched src-p603-* metadata_only PrimarySource rows cached under .cache/raw/people-cohort57/2026-12-29/ with real SHA-256 hashes (honest null ONLY on WAF-403/429/JS-challenge hosts, zero bypass, zero synthetic SHAs, zero bare-root URLs, zero collisions against all 2,104 existing rows so dup_urls stays 4 exact). Isolate Paper X Finding #79 strictly to src-p603-* source_ids only, and append 1 PrismaScreeningLog (paper_id: paper_7, 133 to 134; +1 only if epoch-models replay upgrades an org alias).",
+    "chosen_option": "(Recommended) Keep phase4-cards, phase5-cards, ring1b-cards, and mechanisms.yaml untouched. Anchor all 20 dedicated Cohort 5-7 figures (>= 2 unique src-p603-* primary sources each) to ~45-65 newly live-fetched src-p603-* metadata_only PrimarySource rows cached under .cache/raw/people-cohort57/2026-12-29/ with real SHA-256 hashes (honest null ONLY on WAF-403/429/JS-challenge hosts, zero bypass, zero synthetic SHAs, zero bare-root URLs, zero collisions against all 2,104 existing rows so dup_urls stays 4 exact). Isolate Paper X Finding #79 strictly to src-p603-* source_ids only, and append 1 PrismaScreeningLog (paper_id: paper_7, 133 to 134; +1 only if epoch-models replay upgrades an org alias).",
+    "rationale": "Mirrors P6.01 and P6.02 proven zero-drift isolation: zero adapter code churn, 0-diff offline replay across certified Phase 2-5 cards adapters, strict SPDX metadata_only compliance, honest raw-byte SHA-256 provenance, and exact preservation of dup_urls = 4.",
+    "reversibility": "easy",
+    "affected_files": [
+      "data/people/figures.yaml",
+      "data/observations/sources.jsonl",
+      "data/audits/prisma-logs.jsonl",
+      "data/synthesis/findings.jsonl"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P6.03",
+    "phase": 6,
+    "recorded_at": "2026-12-29",
+    "question_id": "P6.03-Q3",
+    "topic": "Goldwater-Rule, non-partisan regulatory neutrality, non-investment-advice rubric, and P6.04/P6.05 boundaries",
+    "question": "What documentary rubric and step boundaries should govern Cohort 5-7 profiles spanning executives with pledged/super-voting stock, private-credit sponsors, VCs, and bipartisan regulators?",
+    "options": [
+      "(Recommended) Enforce the identical 6-part public-record rubric from P6.01-P6.02 across all 20 dedicated Cohort 5-7 profiles plus mark-zuckerberg bridge (metadata with birth_year null where unverified, formative/institutional lineage, live 2026-12 trajectory, worldview/decision style tied strictly to observable actions, formal voting/ownership/fiduciary/statutory control anchored to live Ring 2/4 SQLite, tension points paired symmetrically with steelmanned sympathetic counter-readings). Open with the formal Goldwater-Rule, Anti-Doxxing, Non-Partisan Neutrality & Non-Investment-Advice Compliance Banner. Keep relationships.jsonl (0 rows) and stance-shifts.jsonl (0 rows) untouched until P6.04 and P6.05.",
+      "Treat private-credit executives and regulators asymmetrically without steelmanned counter-readings.",
+      "Pre-populate capital_investor or policy_coalition edges in relationships.jsonl during P6.03."
+    ],
+    "recommended_option": "(Recommended) Enforce the identical 6-part public-record rubric from P6.01-P6.02 across all 20 dedicated Cohort 5-7 profiles plus mark-zuckerberg bridge (metadata with birth_year null where unverified, formative/institutional lineage, live 2026-12 trajectory, worldview/decision style tied strictly to observable actions, formal voting/ownership/fiduciary/statutory control anchored to live Ring 2/4 SQLite, tension points paired symmetrically with steelmanned sympathetic counter-readings). Open with the formal Goldwater-Rule, Anti-Doxxing, Non-Partisan Neutrality & Non-Investment-Advice Compliance Banner. Keep relationships.jsonl (0 rows) and stance-shifts.jsonl (0 rows) untouched until P6.04 and P6.05.",
+    "chosen_option": "(Recommended) Enforce the identical 6-part public-record rubric from P6.01-P6.02 across all 20 dedicated Cohort 5-7 profiles plus mark-zuckerberg bridge (metadata with birth_year null where unverified, formative/institutional lineage, live 2026-12 trajectory, worldview/decision style tied strictly to observable actions, formal voting/ownership/fiduciary/statutory control anchored to live Ring 2/4 SQLite, tension points paired symmetrically with steelmanned sympathetic counter-readings). Open with the formal Goldwater-Rule, Anti-Doxxing, Non-Partisan Neutrality & Non-Investment-Advice Compliance Banner. Keep relationships.jsonl (0 rows) and stance-shifts.jsonl (0 rows) untouched until P6.04 and P6.05.",
+    "rationale": "Maintains epistemic and political symmetry across all 7 cohorts (P6.01-P6.03), satisfies AGENTS.md section 4 Goldwater-Rule and non-investment-advice guardrails, and defers relationships.jsonl/stance-shifts.jsonl so P6.04-P6.05 construct complete 59-node graphs without partial-edge bias.",
+    "reversibility": "easy",
+    "affected_files": [
+      "data/people/figures.yaml",
+      "content/people/cohort-5-7-capital-and-policy-brokers.md"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P6.03",
+    "phase": 6,
+    "recorded_at": "2026-12-29",
+    "question_id": "P6.03-Q4",
+    "topic": "Zero view-count churn (57 SQL / 58 JSON preserved) and Validator Pass 4as Cohort 5-7 mechanical lock",
+    "question": "How should SQLite views and CI validation enforce P6.03 Cohort 5-7 integrity without churning view-count assertions?",
+    "options": [
+      "(Recommended) Keep packages/cli/src/db-builder.ts untouched (viewsWritten.length === 58: 57 SQL views + summary.json, reusing enriched View #7 v_key_figures). Add Validator Pass 4as immediately after Pass 4ar (gated on key_figures.length >= 59 for completeness, always active for src-p603-* and P6.03 findings) enforcing 5 mechanical invariants: (1) all 20 Cohort 5-7 slugs present and mark-zuckerberg retains hyperscaler_allocator; (2) >= 2 unique primary_source_ids and non-placeholder org; (3) exact Cohort 5-7 dossier_path, disk existence, zero file:///(Users|home)/ URIs, and no non-Cohort-5-7 other-industry bleed; (4) src-p603-* provenance lock (no URL collision, non-bare-root, metadata_only, zero synthetic SHA); and (5) P6.03 finding completeness and src-p603-* isolation lock, plus negative unit tests in packages/cli/test/pipeline.test.ts.",
+      "Rely solely on Passes 4aq-4ar without adding Pass 4as.",
+      "Add a new v_capital_policy_brokers SQLite view now, bumping viewsWritten.length to 59 before P6.04/P6.05."
+    ],
+    "recommended_option": "(Recommended) Keep packages/cli/src/db-builder.ts untouched (viewsWritten.length === 58: 57 SQL views + summary.json, reusing enriched View #7 v_key_figures). Add Validator Pass 4as immediately after Pass 4ar (gated on key_figures.length >= 59 for completeness, always active for src-p603-* and P6.03 findings) enforcing 5 mechanical invariants: (1) all 20 Cohort 5-7 slugs present and mark-zuckerberg retains hyperscaler_allocator; (2) >= 2 unique primary_source_ids and non-placeholder org; (3) exact Cohort 5-7 dossier_path, disk existence, zero file:///(Users|home)/ URIs, and no non-Cohort-5-7 other-industry bleed; (4) src-p603-* provenance lock (no URL collision, non-bare-root, metadata_only, zero synthetic SHA); and (5) P6.03 finding completeness and src-p603-* isolation lock, plus negative unit tests in packages/cli/test/pipeline.test.ts.",
+    "chosen_option": "(Recommended) Keep packages/cli/src/db-builder.ts untouched (viewsWritten.length === 58: 57 SQL views + summary.json, reusing enriched View #7 v_key_figures). Add Validator Pass 4as immediately after Pass 4ar (gated on key_figures.length >= 59 for completeness, always active for src-p603-* and P6.03 findings) enforcing 5 mechanical invariants: (1) all 20 Cohort 5-7 slugs present and mark-zuckerberg retains hyperscaler_allocator; (2) >= 2 unique primary_source_ids and non-placeholder org; (3) exact Cohort 5-7 dossier_path, disk existence, zero file:///(Users|home)/ URIs, and no non-Cohort-5-7 other-industry bleed; (4) src-p603-* provenance lock (no URL collision, non-bare-root, metadata_only, zero synthetic SHA); and (5) P6.03 finding completeness and src-p603-* isolation lock, plus negative unit tests in packages/cli/test/pipeline.test.ts.",
+    "rationale": "Reuses View #7 v_key_figures with zero view-count assertion churn while mechanically locking Cohort 5-7 completeness, src-p603-* provenance hygiene, and Finding #79 isolation alongside Passes 4aq and 4ar.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/cli/src/validator.ts",
+      "packages/cli/test/pipeline.test.ts"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P6.03",
+    "phase": 6,
+    "recorded_at": "2026-12-29",
+    "question_id": "P6.03-Q5",
+    "topic": "8-section SQLite-anchored monograph, Capital-Leverage vs Governance-Lag Asymmetry, and Paper X Finding #79",
+    "question": "How should content/people/cohort-5-7-capital-and-policy-brokers.md synthesize capital/governance profiles with live Ring 2/4 SQLite panels and log verified findings into Paper X?",
+    "options": [
+      "(Recommended) Author content/people/cohort-5-7-capital-and-policy-brokers.md as an 8-section SQLite-anchored monograph spotlighting the Capital-Leverage vs. Governance-Lag Asymmetry (quarterly deployment of $709.8B TTM CapEx, $271.096B net contingent SPVs, $1.174T-$1.5T listed AI debt / 94x NAIC wedge, and 8 reverse acquihires vs. 26-33 mo antitrust lag, EO 14110->14179 oscillation, and non-binding safety evals) paired with steelmanned market-discipline and institutional-persistence determinism (2026 Investor Patience -5.28% 5d penalty p=0.0083, Athene 441% RBC, bipartisan 91 FR 74970 and Dec 17 2026 FTC-DOJ closure) for P6.06. Append Paper X Finding #79 (find-cohort57-capital-leverage-vs-regulatory-lag-asymmetry-2026, step_id P6.03, cross_ring_paradox, E2_DISCLOSED_QUALITATIVE, src-p603-* only), update ATTRIBUTION.md and AGENTS.md, and mark P6.03 [x] (3/6) in ROADMAP.md.",
+      "Write disconnected biographies without Ring 2/4 SQLite coupling.",
+      "Defer Paper X Finding #79 until P6.06."
+    ],
+    "recommended_option": "(Recommended) Author content/people/cohort-5-7-capital-and-policy-brokers.md as an 8-section SQLite-anchored monograph spotlighting the Capital-Leverage vs. Governance-Lag Asymmetry (quarterly deployment of $709.8B TTM CapEx, $271.096B net contingent SPVs, $1.174T-$1.5T listed AI debt / 94x NAIC wedge, and 8 reverse acquihires vs. 26-33 mo antitrust lag, EO 14110->14179 oscillation, and non-binding safety evals) paired with steelmanned market-discipline and institutional-persistence determinism (2026 Investor Patience -5.28% 5d penalty p=0.0083, Athene 441% RBC, bipartisan 91 FR 74970 and Dec 17 2026 FTC-DOJ closure) for P6.06. Append Paper X Finding #79 (find-cohort57-capital-leverage-vs-regulatory-lag-asymmetry-2026, step_id P6.03, cross_ring_paradox, E2_DISCLOSED_QUALITATIVE, src-p603-* only), update ATTRIBUTION.md and AGENTS.md, and mark P6.03 [x] (3/6) in ROADMAP.md.",
+    "chosen_option": "(Recommended) Author content/people/cohort-5-7-capital-and-policy-brokers.md as an 8-section SQLite-anchored monograph spotlighting the Capital-Leverage vs. Governance-Lag Asymmetry (quarterly deployment of $709.8B TTM CapEx, $271.096B net contingent SPVs, $1.174T-$1.5T listed AI debt / 94x NAIC wedge, and 8 reverse acquihires vs. 26-33 mo antitrust lag, EO 14110->14179 oscillation, and non-binding safety evals) paired with steelmanned market-discipline and institutional-persistence determinism (2026 Investor Patience -5.28% 5d penalty p=0.0083, Athene 441% RBC, bipartisan 91 FR 74970 and Dec 17 2026 FTC-DOJ closure) for P6.06. Append Paper X Finding #79 (find-cohort57-capital-leverage-vs-regulatory-lag-asymmetry-2026, step_id P6.03, cross_ring_paradox, E2_DISCLOSED_QUALITATIVE, src-p603-* only), update ATTRIBUTION.md and AGENTS.md, and mark P6.03 [x] (3/6) in ROADMAP.md.",
+    "rationale": "Couples all 20 dedicated Cohort 5-7 figures plus mark-zuckerberg bridge directly to live Ring 2/4 CapEx, SPV, private-credit, antitrust, and export-control tables while keeping Finding #79 strictly isolated to src-p603-* and preparing P6.06 agency-vs-structure testing.",
+    "reversibility": "easy",
+    "affected_files": [
+      "content/people/cohort-5-7-capital-and-policy-brokers.md",
+      "data/synthesis/findings.jsonl",
+      "ATTRIBUTION.md",
+      "AGENTS.md",
+      "ROADMAP.md"
+    ],
+    "user_override_applied": false
   }
 ]
