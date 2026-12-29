@@ -41,12 +41,39 @@ export const SovereignMacroFiscalSchema = z.object({
 
 export const DemographicTaxProfileSchema = z.object({
   record_id: SlugIdSchema,
-  country_iso2: CountryIso2Schema,
+  country_iso2: z.union([CountryOrGlobalSchema, z.literal('SSA'), z.literal('OECD')]),
   year: z.number().int().min(1950).max(2100),
   working_age_share_15_64_pct: z.number().min(0).max(100).nullable().default(null),
   old_age_dependency_ratio: z.number().nonnegative().nullable().default(null),
   labor_payroll_tax_share_of_total_rev_pct: z.number().min(0).max(100).nullable().default(null),
-  source_id: SlugIdSchema
+  source_id: SlugIdSchema,
+  total_population_thousands: z.number().positive().nullable().default(null),
+  working_age_pop_15_64_thousands: z.number().positive().nullable().default(null),
+  pop_65_plus_thousands: z.number().nonnegative().nullable().default(null),
+  total_fertility_rate: z.number().nonnegative().nullable().default(null),
+  median_age_years: z.number().positive().nullable().default(null),
+  pit_share_pct: z.number().min(0).max(100).nullable().default(null),
+  ssc_share_pct: z.number().min(0).max(100).nullable().default(null),
+  payroll_tax_share_pct: z.number().min(0).max(100).nullable().default(null),
+  cit_share_pct: z.number().min(0).max(100).nullable().default(null),
+  unallocable_income_tax_share_pct: z.number().min(0).max(100).nullable().default(null),
+  goods_services_tax_share_pct: z.number().min(0).max(100).nullable().default(null),
+  vat_share_pct: z.number().min(0).max(100).nullable().default(null),
+  broad_household_tax_share_pct: z.number().min(0).max(100).nullable().default(null),
+  tax_to_gdp_pct: z.number().min(0).max(100).nullable().default(null),
+  region_group: z
+    .enum([
+      'oecd_advanced',
+      'east_asia_aging',
+      'eu_bloc',
+      'global_south_emerging',
+      'global_south_ssa',
+      'global_aggregate'
+    ])
+    .default('oecd_advanced'),
+  demographic_kind: z.enum(['historical_estimate', 'wpp2024_medium_projection']).nullable().default(null),
+  tax_source_tag: z.enum(['oecd_rsoecd_v2_s13', 'oecd_rsglobal_v2_1_s13']).nullable().default(null),
+  secondary_source_ids: z.array(SlugIdSchema).default([])
 })
 
 export const DefenseGeopoliticsRecordSchema = z.object({
@@ -193,6 +220,7 @@ export type LongWaveCycle = z.infer<typeof LongWaveCycleSchema>
 export type SovereignMacroFiscal = z.infer<typeof SovereignMacroFiscalSchema>
 export type SovereignMacroFiscalInput = z.input<typeof SovereignMacroFiscalSchema>
 export type DemographicTaxProfile = z.infer<typeof DemographicTaxProfileSchema>
+export type DemographicTaxProfileInput = z.input<typeof DemographicTaxProfileSchema>
 export type DefenseGeopoliticsRecord = z.infer<typeof DefenseGeopoliticsRecordSchema>
 export type SupplyChainChokepoint = z.infer<typeof SupplyChainChokepointSchema>
 export type MetascienceTfpSeries = z.infer<typeof MetascienceTfpSeriesSchema>

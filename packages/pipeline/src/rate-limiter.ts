@@ -77,7 +77,10 @@ export const DEFAULT_PROVIDER_LIMITS: Readonly<Record<string, ProviderRateLimit>
   'jst-maddison-imf': { minIntervalMs: 350, maxConcurrent: 2 },
   'jst-macrohistory': { minIntervalMs: 500, maxConcurrent: 1 },
   'maddison-project': { minIntervalMs: 500, maxConcurrent: 1 },
-  'imf-global-debt': { minIntervalMs: 350, maxConcurrent: 2 }
+  'imf-global-debt': { minIntervalMs: 350, maxConcurrent: 2 },
+  'un-oecd': { minIntervalMs: 500, maxConcurrent: 1 },
+  'un-wpp': { minIntervalMs: 500, maxConcurrent: 1 },
+  'oecd-revenue': { minIntervalMs: 400, maxConcurrent: 2 }
 }
 
 const createAbortError = (signal: AbortSignal): Error => {

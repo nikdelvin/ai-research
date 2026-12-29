@@ -13,6 +13,7 @@ import {
   CrossRingMechanismSchema,
   DATASET_MANIFEST,
   DataCenterFacilitySchema,
+  DemographicTaxProfileSchema,
   type EmbodiedAiModelInput,
   EmbodiedAiModelSchema,
   EmbodimentScopeSchema,
@@ -3461,5 +3462,84 @@ describe('@ai-research/schema governance and policy invariants', () => {
     expect(negGrossInterest.success).toBe(false)
     expect(badDebtTag.success).toBe(false)
     expect(badObsKind.success).toBe(false)
+  })
+
+  test('DemographicTaxProfileSchema preserves 7-field backward compatibility, macro-blocs, OADR > 100, and bounds', () => {
+    expect(DATASET_MANIFEST.length).toBe(59)
+    const minimal = DemographicTaxProfileSchema.safeParse({
+      record_id: 'demo-de-2024',
+      country_iso2: 'DE',
+      year: 2024,
+      working_age_share_15_64_pct: 63.2,
+      old_age_dependency_ratio: 36.4,
+      labor_payroll_tax_share_of_total_rev_pct: 66.0,
+      source_id: 'src-p702-un-wpp2024-age5-medium'
+    })
+    expect(minimal.success).toBe(true)
+    if (minimal.success) {
+      expect(minimal.data.total_population_thousands).toBeNull()
+      expect(minimal.data.pit_share_pct).toBeNull()
+      expect(minimal.data.broad_household_tax_share_pct).toBeNull()
+      expect(minimal.data.region_group).toBe('oecd_advanced')
+      expect(minimal.data.demographic_kind).toBeNull()
+      expect(minimal.data.tax_source_tag).toBeNull()
+      expect(minimal.data.secondary_source_ids).toEqual([])
+    }
+
+    for (const bloc of ['EU', 'GLOBAL', 'SSA', 'OECD'] as const) {
+      const parsedBloc = DemographicTaxProfileSchema.safeParse({
+        record_id: `demo-${bloc.toLowerCase()}-2025`,
+        country_iso2: bloc,
+        year: 2025,
+        source_id: bloc === 'OECD' ? 'src-p702-oecd-rsoecd-v2-s13' : 'src-p702-un-wpp2024-age5-medium'
+      })
+      expect(parsedBloc.success).toBe(true)
+    }
+
+    const kor2083 = DemographicTaxProfileSchema.safeParse({
+      record_id: 'demo-kr-2083',
+      country_iso2: 'KR',
+      year: 2083,
+      working_age_share_15_64_pct: 42.88,
+      old_age_dependency_ratio: 113.71,
+      region_group: 'east_asia_aging',
+      demographic_kind: 'wpp2024_medium_projection',
+      source_id: 'src-p702-un-wpp2024-age5-medium',
+      secondary_source_ids: ['src-p702-un-wpp2024-demo-indicators-medium']
+    })
+    expect(kor2083.success).toBe(true)
+
+    const badRegion = DemographicTaxProfileSchema.safeParse({
+      record_id: 'demo-bad-region',
+      country_iso2: 'US',
+      year: 2025,
+      region_group: 'unknown_region',
+      source_id: 'src-p702-un-wpp2024-age5-medium'
+    })
+    const badTaxTag = DemographicTaxProfileSchema.safeParse({
+      record_id: 'demo-bad-tax-tag',
+      country_iso2: 'US',
+      year: 2025,
+      tax_source_tag: 'oecd_v1',
+      source_id: 'src-p702-oecd-rsoecd-v2-s13'
+    })
+    const negShare = DemographicTaxProfileSchema.safeParse({
+      record_id: 'demo-neg-share',
+      country_iso2: 'US',
+      year: 2025,
+      pit_share_pct: -2.0,
+      source_id: 'src-p702-oecd-rsoecd-v2-s13'
+    })
+    const over100 = DemographicTaxProfileSchema.safeParse({
+      record_id: 'demo-over-100',
+      country_iso2: 'US',
+      year: 2025,
+      broad_household_tax_share_pct: 105.0,
+      source_id: 'src-p702-oecd-rsoecd-v2-s13'
+    })
+    expect(badRegion.success).toBe(false)
+    expect(badTaxTag.success).toBe(false)
+    expect(negShare.success).toBe(false)
+    expect(over100.success).toBe(false)
   })
 })

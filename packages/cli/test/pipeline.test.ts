@@ -139,7 +139,28 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(existsSync(dbResult.dbPath)).toBe(true)
       expect(existsSync(dbResult.croissantPath)).toBe(true)
       expect(dbResult.ftsIndexedRows).toBeGreaterThanOrEqual(200)
-      expect(dbResult.viewsWritten.length).toBe(62)
+      expect(dbResult.viewsWritten.length).toBe(63)
+      expect(existsSync(join(tmpDist, 'views', 'v_demographics_fiscal_stress.json'))).toBe(true)
+      const demoRows = JSON.parse(
+        readFileSync(join(tmpDist, 'views', 'v_demographics_fiscal_stress.json'), 'utf-8')
+      ) as {
+        country_iso2: string
+        year: number
+        wa_pop_index_2025_100: number | null
+        old_age_dependency_ratio: number | null
+        labor_payroll_tax_share_of_total_rev_pct: number | null
+      }[]
+      expect(demoRows.length).toBeGreaterThanOrEqual(5200)
+      expect(new Set(demoRows.map((r) => r.country_iso2)).size).toBe(36)
+      const kr2040 = demoRows.find((r) => r.country_iso2 === 'KR' && r.year === 2040)
+      const us2040 = demoRows.find((r) => r.country_iso2 === 'US' && r.year === 2040)
+      const deLatestTax = demoRows
+        .filter((r) => r.country_iso2 === 'DE' && r.year <= 2025 && r.labor_payroll_tax_share_of_total_rev_pct !== null)
+        .sort((a, b) => b.year - a.year)[0]
+      expect(kr2040?.wa_pop_index_2025_100).toBeLessThan(85)
+      expect(us2040?.wa_pop_index_2025_100).toBeGreaterThan(100)
+      expect(deLatestTax?.labor_payroll_tax_share_of_total_rev_pct).toBeGreaterThan(55)
+      expect(deLatestTax?.labor_payroll_tax_share_of_total_rev_pct).toBeLessThan(75)
       expect(existsSync(join(tmpDist, 'views', 'v_sovereign_macro_headroom.json'))).toBe(true)
       const sovRows = JSON.parse(readFileSync(join(tmpDist, 'views', 'v_sovereign_macro_headroom.json'), 'utf-8')) as {
         country_iso2: string
@@ -9560,6 +9581,76 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(rep.errors.some((e) => e.message.includes('Pass 4ax gross-interest zero-splice violation'))).toBe(true)
       expect(rep.errors.some((e) => e.message.includes('Pass 4ax crisis-flag violation'))).toBe(true)
       expect(rep.errors.some((e) => e.message.includes('Pass 4ax Paper X P7.01 source isolation violation'))).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  })
+
+  test('Phase 7 P7.02: Pass 4ay hard-fails on missing SSA, OADR > 150, post-2025 tax leakage, CHN placeholder zero, T_1300 > 15% contamination, and non-src-p702 finding citation', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p702-p4ay-'))
+    try {
+      copyRepoToTmp(tmp)
+      const demoPath = join(tmp, 'data', 'history', 'demographics-fiscal.jsonl')
+      const demoRows = readFileSync(demoPath, 'utf-8')
+        .trim()
+        .split('\n')
+        .map((l) => JSON.parse(l) as Record<string, unknown>)
+
+      const mutated = demoRows
+        .filter((row) => row.country_iso2 !== 'SSA')
+        .map((row) => {
+          if (row.record_id === 'demo-kr-2083') {
+            return { ...row, old_age_dependency_ratio: 160 }
+          }
+          if (row.record_id === 'demo-us-2026') {
+            return {
+              ...row,
+              labor_payroll_tax_share_of_total_rev_pct: 62.5,
+              tax_source_tag: 'oecd_rsoecd_v2_s13',
+              pit_share_pct: 40.0
+            }
+          }
+          if (row.record_id === 'demo-cn-2015') {
+            return {
+              ...row,
+              labor_payroll_tax_share_of_total_rev_pct: 0,
+              tax_source_tag: 'oecd_rsglobal_v2_1_s13',
+              pit_share_pct: 0
+            }
+          }
+          if (row.record_id === 'demo-id-2000') {
+            return {
+              ...row,
+              labor_payroll_tax_share_of_total_rev_pct: 10.0,
+              tax_source_tag: 'oecd_rsglobal_v2_1_s13',
+              pit_share_pct: 10.0,
+              unallocable_income_tax_share_pct: 49.5
+            }
+          }
+          return row
+        })
+      writeFileSync(demoPath, `${mutated.map((r) => JSON.stringify(r)).join('\n')}\n`, 'utf-8')
+
+      const findPath = join(tmp, 'data', 'synthesis', 'findings.jsonl')
+      const findRows = readFileSync(findPath, 'utf-8')
+        .trim()
+        .split('\n')
+        .map((l) => JSON.parse(l) as Record<string, unknown>)
+      const mutatedFindings = findRows.map((r) =>
+        r.step_id === 'P7.02'
+          ? { ...r, source_ids: ['src-p702-un-wpp2024-age5-medium', 'src-p701-jst-macrohistory-r6'] }
+          : r
+      )
+      writeFileSync(findPath, `${mutatedFindings.map((r) => JSON.stringify(r)).join('\n')}\n`, 'utf-8')
+
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4ay missing required entity "SSA"'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4ay OADR bound violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4ay post-2025 tax leakage violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4ay placeholder-zero quarantine violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4ay T_1300 contamination violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4ay Paper X P7.02 source isolation violation'))).toBe(true)
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }

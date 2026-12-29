@@ -8603,6 +8603,460 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     }
   }
 
+  // Pass 4ay: Phase 7 / P7.02 UN WPP 2024 demographics & OECD Revenue Statistics S13 integrity,
+  // placeholder-zero & T_1300 quarantine, src-p702-* provenance, dossier & Paper X Finding #84 lock
+  const p702Findings = parsed.synthesis_findings.filter((row) => row.step_id === 'P7.02')
+  if (parsed.demographics_fiscal.length > 0 || p702Findings.length > 0) {
+    const p4ayRequired36 = [
+      'AU',
+      'BD',
+      'BE',
+      'BR',
+      'CA',
+      'CH',
+      'CN',
+      'DE',
+      'DK',
+      'EG',
+      'ES',
+      'ET',
+      'EU',
+      'FI',
+      'FR',
+      'GB',
+      'GLOBAL',
+      'ID',
+      'IE',
+      'IN',
+      'IT',
+      'JP',
+      'KR',
+      'MX',
+      'NG',
+      'NL',
+      'NO',
+      'OECD',
+      'PH',
+      'PL',
+      'PT',
+      'SE',
+      'SSA',
+      'US',
+      'VN',
+      'ZA'
+    ]
+    const p4ayTaxExempt = new Set(['IN', 'ET', 'EU', 'SSA', 'GLOBAL'])
+    const p4ayExpectedSources = [
+      'src-p702-un-wpp2024-age5-medium',
+      'src-p702-un-wpp2024-demo-indicators-medium',
+      'src-p702-oecd-rsoecd-v2-s13',
+      'src-p702-oecd-rsglobal-v2-1-s13',
+      'src-p702-wb-source40-triangulation'
+    ]
+    const p4aySeenEntities = new Set<string>()
+    const p4aySeenKeys = new Set<string>()
+
+    if (parsed.demographics_fiscal.length < 5200) {
+      errors.push({
+        pass: 'policy',
+        table: 'demographics_fiscal',
+        location: loaded.demographics_fiscal.filePath,
+        message: `Pass 4ay demographics row floor violation: count ${parsed.demographics_fiscal.length} < 5200`
+      })
+    }
+
+    for (let i = 0; i < parsed.demographics_fiscal.length; i += 1) {
+      const row = parsed.demographics_fiscal[i]
+      if (!row) continue
+      const iso = String(row.country_iso2 ?? '')
+      const year = typeof row.year === 'number' ? row.year : Number.NaN
+      const loc = `${loaded.demographics_fiscal.filePath}#${String(row.record_id ?? i)}`
+      p4aySeenEntities.add(iso)
+
+      if (!Number.isInteger(year) || year < 1950 || year > 2100) {
+        errors.push({
+          pass: 'policy',
+          table: 'demographics_fiscal',
+          location: loc,
+          message: `Pass 4ay temporal bounds violation: year ${String(row.year)} outside [1950, 2100]`
+        })
+      }
+
+      const key = `${iso}:${year}`
+      if (p4aySeenKeys.has(key)) {
+        errors.push({
+          pass: 'policy',
+          table: 'demographics_fiscal',
+          location: loc,
+          message: `Pass 4ay duplicate (country_iso2, year) key "${key}"`
+        })
+      }
+      p4aySeenKeys.add(key)
+
+      const waShare = row.working_age_share_15_64_pct
+      const oadr = row.old_age_dependency_ratio
+      const totalPop = row.total_population_thousands
+      const waPop = row.working_age_pop_15_64_thousands
+      const pop65 = row.pop_65_plus_thousands
+      const demoKind = row.demographic_kind
+
+      if (iso === 'OECD') {
+        if (
+          waShare !== null ||
+          oadr !== null ||
+          totalPop !== null ||
+          waPop !== null ||
+          pop65 !== null ||
+          row.total_fertility_rate !== null ||
+          row.median_age_years !== null ||
+          demoKind !== null
+        ) {
+          errors.push({
+            pass: 'policy',
+            table: 'demographics_fiscal',
+            location: loc,
+            message: 'Pass 4ay OECD bloc demographics guard violation: OECD aggregate row must keep demographics null'
+          })
+        }
+      } else {
+        const expectedKind = year <= 2023 ? 'historical_estimate' : 'wpp2024_medium_projection'
+        if (demoKind !== expectedKind) {
+          errors.push({
+            pass: 'policy',
+            table: 'demographics_fiscal',
+            location: loc,
+            message: `Pass 4ay estimate/projection split violation: year ${year} requires demographic_kind="${expectedKind}" (got "${String(demoKind)}")`
+          })
+        }
+        if (typeof waShare === 'number' && (waShare < 35 || waShare > 85)) {
+          errors.push({
+            pass: 'policy',
+            table: 'demographics_fiscal',
+            location: loc,
+            message: `Pass 4ay working-age share bound violation: ${iso} ${year} = ${waShare}% outside [35, 85]`
+          })
+        }
+        if (typeof oadr === 'number' && (oadr < 0 || oadr > 150)) {
+          errors.push({
+            pass: 'policy',
+            table: 'demographics_fiscal',
+            location: loc,
+            message: `Pass 4ay OADR bound violation: ${iso} ${year} = ${oadr} outside [0, 150]`
+          })
+        }
+        if (typeof totalPop === 'number' && typeof waPop === 'number' && waPop > totalPop) {
+          errors.push({
+            pass: 'policy',
+            table: 'demographics_fiscal',
+            location: loc,
+            message: `Pass 4ay headcount invariant violation: working_age_pop (${waPop}) > total_pop (${totalPop})`
+          })
+        }
+        if (typeof totalPop === 'number' && typeof pop65 === 'number' && pop65 > totalPop) {
+          errors.push({
+            pass: 'policy',
+            table: 'demographics_fiscal',
+            location: loc,
+            message: `Pass 4ay headcount invariant violation: pop_65_plus (${pop65}) > total_pop (${totalPop})`
+          })
+        }
+      }
+
+      const labor = row.labor_payroll_tax_share_of_total_rev_pct
+      const pit = row.pit_share_pct
+      const ssc = row.ssc_share_pct
+      const payroll = row.payroll_tax_share_pct
+      const cit = row.cit_share_pct
+      const unalloc = row.unallocable_income_tax_share_pct
+      const gs = row.goods_services_tax_share_pct
+      const vat = row.vat_share_pct
+      const broad = row.broad_household_tax_share_pct
+      const taxGdp = row.tax_to_gdp_pct
+      const taxTag = row.tax_source_tag
+
+      const hasAnyTax =
+        labor !== null ||
+        pit !== null ||
+        ssc !== null ||
+        payroll !== null ||
+        cit !== null ||
+        unalloc !== null ||
+        gs !== null ||
+        vat !== null ||
+        broad !== null ||
+        taxGdp !== null ||
+        taxTag !== null
+
+      if (year >= 2026 && hasAnyTax) {
+        errors.push({
+          pass: 'policy',
+          table: 'demographics_fiscal',
+          location: loc,
+          message: `Pass 4ay post-2025 tax leakage violation: ${iso} ${year} must keep all OECD tax fields null for year >= 2026`
+        })
+      }
+      if (p4ayTaxExempt.has(iso) && hasAnyTax) {
+        errors.push({
+          pass: 'policy',
+          table: 'demographics_fiscal',
+          location: loc,
+          message: `Pass 4ay exempt-entity tax violation: ${iso} ${year} must keep OECD tax fields honest null`
+        })
+      }
+
+      if (typeof labor === 'number') {
+        if (year > 2025 || taxTag === null || typeof pit !== 'number') {
+          errors.push({
+            pass: 'policy',
+            table: 'demographics_fiscal',
+            location: loc,
+            message: `Pass 4ay labor-tax metadata violation: ${iso} ${year} with non-null labor share requires year <= 2025, tax_source_tag, and pit_share_pct`
+          })
+        }
+        if (labor <= 0) {
+          errors.push({
+            pass: 'policy',
+            table: 'demographics_fiscal',
+            location: loc,
+            message: `Pass 4ay placeholder-zero quarantine violation: ${iso} ${year} labor_payroll_tax_share_of_total_rev_pct = ${labor} must be > 0`
+          })
+        }
+        if (typeof unalloc === 'number' && unalloc > 15) {
+          errors.push({
+            pass: 'policy',
+            table: 'demographics_fiscal',
+            location: loc,
+            message: `Pass 4ay T_1300 contamination violation: ${iso} ${year} unallocable_income_tax_share_pct = ${unalloc}% > 15% must quarantine labor share`
+          })
+        }
+        if (typeof pit === 'number') {
+          const sumNarrow = pit + (typeof ssc === 'number' ? ssc : 0) + (typeof payroll === 'number' ? payroll : 0)
+          if (Math.abs(labor - sumNarrow) > 0.05) {
+            errors.push({
+              pass: 'policy',
+              table: 'demographics_fiscal',
+              location: loc,
+              message: `Pass 4ay narrow labor sum parity violation: ${iso} ${year} labor=${labor} vs pit+ssc+payroll=${sumNarrow.toFixed(4)}`
+            })
+          }
+        }
+        if (typeof broad === 'number' && typeof gs === 'number') {
+          const sumBroad = labor + gs
+          if (Math.abs(broad - sumBroad) > 0.05) {
+            errors.push({
+              pass: 'policy',
+              table: 'demographics_fiscal',
+              location: loc,
+              message: `Pass 4ay broad tax sum parity violation: ${iso} ${year} broad=${broad} vs labor+gs=${sumBroad.toFixed(4)}`
+            })
+          }
+        }
+      }
+    }
+
+    for (const reqEntity of p4ayRequired36) {
+      if (!p4aySeenEntities.has(reqEntity)) {
+        errors.push({
+          pass: 'policy',
+          table: 'demographics_fiscal',
+          location: `${loaded.demographics_fiscal.filePath}#${reqEntity}`,
+          message: `Pass 4ay missing required entity "${reqEntity}" (36-entity spine required)`
+        })
+      }
+    }
+
+    const p4ayAllUrlOwners = new Map<string, string[]>()
+    for (const row of parsed.sources) {
+      const url = typeof row.canonical_url === 'string' ? row.canonical_url : ''
+      if (url.length === 0) continue
+      const owners = p4ayAllUrlOwners.get(url) ?? []
+      owners.push(String(row.source_id ?? '?'))
+      p4ayAllUrlOwners.set(url, owners)
+    }
+
+    const p4aySources = parsed.sources.filter(
+      (row) => typeof row.source_id === 'string' && row.source_id.startsWith('src-p702-')
+    )
+    const p4aySourceIds = new Set(p4aySources.map((row) => String(row.source_id)))
+    for (const reqSrc of p4ayExpectedSources) {
+      if (!p4aySourceIds.has(reqSrc)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: `${loaded.sources.filePath}#${reqSrc}`,
+          message: `Pass 4ay src-p702-* provenance violation: missing required source "${reqSrc}"`
+        })
+      }
+    }
+    for (const row of p4aySources) {
+      const sid = String(row.source_id ?? '?')
+      const loc = `${loaded.sources.filePath}#${sid}`
+      const url = typeof row.canonical_url === 'string' ? row.canonical_url : ''
+      const owners = p4ayAllUrlOwners.get(url) ?? []
+      if (owners.length > 1) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4ay src-p702-* duplicate URL violation: "${url}" shared by ${owners.join(', ')}`
+        })
+      }
+      try {
+        if (new URL(url).pathname === '/') {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message: `Pass 4ay src-p702-* bare-root URL violation: "${url}"`
+          })
+        }
+      } catch {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4ay src-p702-* invalid URL: "${url}"`
+        })
+      }
+      const isValidMode =
+        row.storage_mode === 'metadata_only' ||
+        (row.storage_mode === 'full_markdown_snapshot' && PERMISSIVE_SNAPSHOT_SET.has(String(row.license_spdx ?? '')))
+      if (!isValidMode) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4ay src-p702-* provenance violation: invalid storage_mode "${String(row.storage_mode)}" for license "${String(row.license_spdx ?? '')}"`
+        })
+      }
+      if (typeof row.content_sha256 !== 'string' || !/^[a-f0-9]{64}$/.test(row.content_sha256)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: 'Pass 4ay src-p702-* SHA-256 violation: requires non-null lowercase 64-hex content_sha256'
+        })
+      } else {
+        const syntheticHash = createHash('sha256')
+          .update(
+            JSON.stringify({
+              canonical_url: row.canonical_url,
+              source_kind: row.source_kind,
+              title: row.title,
+              authors_or_org: row.authors_or_org,
+              published_at: row.published_at
+            })
+          )
+          .digest('hex')
+        if (row.content_sha256 === syntheticHash) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message:
+              'Pass 4ay src-p702-* zero-synthetic-JSON-SHA guard violation: content_sha256 matches synthetic JSON.stringify metadata hash'
+          })
+        }
+      }
+    }
+
+    const p4ayBashDollarRe = /(?:^|[\s(])[+-]?\.\d+[BMKT]\b/
+    const p4ayDossierRel = 'content/macro/demographics-labor-tax-collision-1950-2100.md'
+    const p4ayDossierAbs = join(rootDir, p4ayDossierRel)
+    if (!existsSync(p4ayDossierAbs)) {
+      errors.push({
+        pass: 'policy',
+        table: 'demographics_fiscal',
+        location: p4ayDossierRel,
+        message: `Pass 4ay dossier lock violation: missing "${p4ayDossierRel}"`
+      })
+    } else {
+      const dossierText = readFileSync(p4ayDossierAbs, 'utf-8')
+      if (Buffer.byteLength(dossierText, 'utf-8') < 2000) {
+        errors.push({
+          pass: 'policy',
+          table: 'demographics_fiscal',
+          location: p4ayDossierRel,
+          message: `Pass 4ay dossier lock violation: "${p4ayDossierRel}" is shorter than 2000 bytes`
+        })
+      }
+      if (dossierText.includes('\uFFFD')) {
+        errors.push({
+          pass: 'policy',
+          table: 'demographics_fiscal',
+          location: p4ayDossierRel,
+          message: `Pass 4ay dossier encoding violation: replacement char U+FFFD found in "${p4ayDossierRel}"`
+        })
+      }
+      for (let i = 0; i < dossierText.length; i += 1) {
+        const code = dossierText.charCodeAt(i)
+        if ((code >= 0 && code <= 8) || code === 11 || code === 12 || (code >= 14 && code <= 31)) {
+          errors.push({
+            pass: 'policy',
+            table: 'demographics_fiscal',
+            location: p4ayDossierRel,
+            message: `Pass 4ay dossier encoding violation: disallowed control char 0x${code.toString(16)} in "${p4ayDossierRel}"`
+          })
+          break
+        }
+      }
+      if (p4ayBashDollarRe.test(dossierText)) {
+        errors.push({
+          pass: 'policy',
+          table: 'demographics_fiscal',
+          location: p4ayDossierRel,
+          message: `Pass 4ay dossier hygiene violation: bash-$-corrupted magnitude token in "${p4ayDossierRel}"`
+        })
+      }
+    }
+
+    if (p702Findings.length < 1) {
+      errors.push({
+        pass: 'policy',
+        table: 'synthesis_findings',
+        location: `${loaded.synthesis_findings.filePath}#P7.02`,
+        message: 'Pass 4ay Paper X finding lock violation: missing P7.02 finding in synthesis_findings'
+      })
+    }
+    for (const row of p702Findings) {
+      const fid = String(row.finding_id ?? '?')
+      const loc = `${loaded.synthesis_findings.filePath}#${fid}`
+      const srcIds = Array.isArray(row.source_ids)
+        ? row.source_ids.filter((v): v is string => typeof v === 'string')
+        : []
+      if (srcIds.length === 0 || srcIds.some((sid) => !sid.startsWith('src-p702-'))) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: loc,
+          message: `Pass 4ay Paper X P7.02 source isolation violation: all source_ids must start with "src-p702-" (got ${JSON.stringify(srcIds)})`
+        })
+      }
+      const counterEv =
+        typeof row.counter_evidence_and_limits === 'string' ? row.counter_evidence_and_limits.trim() : ''
+      const falsify = typeof row.falsification_trigger === 'string' ? row.falsification_trigger.trim() : ''
+      if (counterEv.length === 0 || falsify.length === 0) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: loc,
+          message:
+            'Pass 4ay Paper X P7.02 hygiene violation: requires non-empty counter_evidence_and_limits and falsification_trigger'
+        })
+      }
+      for (const [k, v] of Object.entries(row)) {
+        if (typeof v === 'string' && p4ayBashDollarRe.test(v)) {
+          errors.push({
+            pass: 'policy',
+            table: 'synthesis_findings',
+            location: `${loc}.${k}`,
+            message: `Pass 4ay Paper X P7.02 hygiene violation: bash-$-corrupted magnitude token in "${v.slice(0, 120)}"`
+          })
+        }
+      }
+    }
+  }
+
   const totalRows = Object.values(counts).reduce((acc, n) => acc + n, 0)
 
   return {

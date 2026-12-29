@@ -770,7 +770,10 @@ export const DATASET_MANIFEST: readonly DatasetEntrySpec[] = [
     format: 'jsonl',
     primaryKey: 'record_id',
     schema: DemographicTaxProfileSchema,
-    fks: [{ field: 'source_id', targetTable: 'sources' }]
+    fks: [
+      { field: 'source_id', targetTable: 'sources' },
+      { field: 'secondary_source_ids', targetTable: 'sources', isArray: true }
+    ]
   },
   {
     table: 'metascience_tfp',

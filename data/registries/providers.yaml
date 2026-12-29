@@ -528,7 +528,7 @@
   endpoint_or_url: "https://population.un.org/wpp/"
   canonical_targets: ["demographics_fiscal"]
   refresh_cadence: annual
-  caveats: "Working-age shares and old-age dependency projections (1950-2100)."
+  caveats: "UN WPP 2024 Medium-variant multi-member gzipped CSVs (CC-BY-3.0-IGO) at /wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/ (1950-2100; <=2023 historical_estimate, >=2024 wpp2024_medium_projection). Live-verified 2026-12-29: Data Portal /data/ API returns HTTP 401 (auth-gated) and legacy /wpp/Download/Files/ returns HTTP 404 (never bypass); Bun.gunzipSync silently truncates multi-member gzip at 634 B (must use node:zlib.gunzipSync + strip UTF-8 BOM). Regional LocIDs: 1551 (EU-27), 1834 (Sub-Saharan Africa), 900 (World). Do NOT cap OADR at 100 (KOR peaks >110 in 2083). Triangulated against World Bank source=40 SP.POP.1564.TO.ZS (lastupdated 2026-07-01)."
 
 - id: oecd-revenue
   name: "OECD Global Revenue Statistics"
@@ -536,11 +536,11 @@
   ring: "3"
   auth_mode: none
   format: "JSON/CSV"
-  license_spdx: "OECD-Open"
-  endpoint_or_url: "https://data.oecd.org"
+  license_spdx: "CC-BY-4.0"
+  endpoint_or_url: "https://sdmx.oecd.org/public/rest/data/"
   canonical_targets: ["demographics_fiscal"]
   refresh_cadence: annual
-  caveats: "Quantifies government fiscal reliance on personal income and payroll taxes (60-75% OECD share)."
+  caveats: "OECD SDMX REST API v1 (CC-BY-4.0, S13 General Government, zero auth): DF_RSOECD v2.0 (1965-2025, 21 members + official 38-country average OECD_REP — NOT OAVG) and DF_RSGLOBAL v2.1 (1990-2025, 9 non-OECD economies; IND and ETH absent across all sectors). Live-verified 2026-12-29: separate UNIT_MEASURE PT_OTR_SECTOR (% total tax revenue) from PT_B1GQ (_T Tax/GDP); quarantine CHN 2007-2018 empty PT_OTR_SECTOR / missing T_2000 SSC rows (12 rows, preserving Tax/GDP), T_1300 > 15% unallocable income tax (51 rows: IDN 1997-2001, MEX 1980-2001, PRT 1965-1988), and OECD_REP 2025 Tax/GDP-only row (34.17%); tax fields strictly null for year >= 2026. Narrow direct labor (T_1100+T_2000+T_3000) averages 51.07% in OECD_REP 2024, whereas narrow+VAT averages 71.42% (20/21 sampled OECD in 60-85%) and US federal-only MTS reaches 84-86%."
 
 - id: sipri-milex
   name: "SIPRI Military Expenditure Database"

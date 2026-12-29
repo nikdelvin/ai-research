@@ -3998,6 +3998,84 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
       LEFT JOIN sources s ON s.source_id = sm.source_id
       ORDER BY sm.country_iso2 ASC, sm.year ASC
     `
+  },
+  {
+    name: 'v_demographics_fiscal_stress',
+    sql: `
+      CREATE VIEW v_demographics_fiscal_stress AS
+      WITH base_2025 AS (
+        SELECT
+          country_iso2,
+          working_age_pop_15_64_thousands AS wa_pop_2025
+        FROM demographics_fiscal
+        WHERE year = 2025
+      )
+      SELECT
+        df.record_id,
+        df.country_iso2,
+        df.region_group,
+        df.year,
+        df.demographic_kind,
+        df.total_population_thousands,
+        df.working_age_pop_15_64_thousands,
+        df.pop_65_plus_thousands,
+        df.working_age_share_15_64_pct,
+        df.old_age_dependency_ratio,
+        df.total_fertility_rate,
+        df.median_age_years,
+        CASE
+          WHEN df.working_age_pop_15_64_thousands IS NOT NULL
+            AND b.wa_pop_2025 IS NOT NULL
+            AND b.wa_pop_2025 > 0
+          THEN ROUND((df.working_age_pop_15_64_thousands / b.wa_pop_2025) * 100.0, 2)
+          ELSE NULL
+        END AS wa_pop_index_2025_100,
+        df.labor_payroll_tax_share_of_total_rev_pct,
+        df.pit_share_pct,
+        df.ssc_share_pct,
+        df.payroll_tax_share_pct,
+        df.cit_share_pct,
+        df.unallocable_income_tax_share_pct,
+        df.goods_services_tax_share_pct,
+        df.vat_share_pct,
+        df.broad_household_tax_share_pct,
+        df.tax_to_gdp_pct,
+        df.tax_source_tag,
+        CASE
+          WHEN df.labor_payroll_tax_share_of_total_rev_pct IS NOT NULL
+            AND df.vat_share_pct IS NOT NULL
+          THEN ROUND(df.labor_payroll_tax_share_of_total_rev_pct + df.vat_share_pct, 4)
+          ELSE NULL
+        END AS narrow_plus_vat_share_pct,
+        CASE
+          WHEN df.labor_payroll_tax_share_of_total_rev_pct IS NOT NULL
+            AND df.cit_share_pct IS NOT NULL
+            AND df.cit_share_pct > 0
+          THEN ROUND(df.labor_payroll_tax_share_of_total_rev_pct / df.cit_share_pct, 4)
+          ELSE NULL
+        END AS labor_to_cit_ratio,
+        CASE
+          WHEN df.year BETWEEN 1950 AND 1979 THEN '1950_1979_postwar_boom'
+          WHEN df.year BETWEEN 1980 AND 2009 THEN '1980_2009_demographic_dividend'
+          WHEN df.year BETWEEN 2010 AND 2023 THEN '2010_2023_inflection_historical'
+          WHEN df.year BETWEEN 2024 AND 2040 THEN '2024_2040_ai_transition_proj'
+          WHEN df.year BETWEEN 2041 AND 2050 THEN '2041_2050_midcentury_proj'
+          WHEN df.year BETWEEN 2051 AND 2100 THEN '2051_2100_long_horizon_proj'
+          ELSE 'other'
+        END AS era_horizon_tag,
+        sm.public_debt_pct_gdp,
+        sm.fiscal_headroom_gap_pct,
+        df.source_id,
+        df.secondary_source_ids,
+        s.title AS source_title,
+        s.canonical_url AS source_url,
+        s.content_sha256 AS source_sha256
+      FROM demographics_fiscal df
+      LEFT JOIN base_2025 b ON b.country_iso2 = df.country_iso2
+      LEFT JOIN v_sovereign_macro_headroom sm ON sm.country_iso2 = df.country_iso2 AND sm.year = df.year
+      LEFT JOIN sources s ON s.source_id = df.source_id
+      ORDER BY df.country_iso2 ASC, df.year ASC
+    `
   }
 ]
 

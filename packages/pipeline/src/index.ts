@@ -51,6 +51,7 @@ import { stackExchangeAdapter } from './adapters/stack-exchange.ts'
 import { stanfordHelmAdapter } from './adapters/stanford-helm.ts'
 import { swebenchAdapter } from './adapters/swebench.ts'
 import { terminalBenchAdapter } from './adapters/terminal-bench.ts'
+import { unOecdAdapter } from './adapters/un-oecd.ts'
 import { AliasResolver } from './alias-resolver.ts'
 import { type CacheMode, HttpCacheClient, type HttpCacheClientOptions, sanitizeSlug } from './http-cache.ts'
 import { PrismaTracker, resolveGitSha } from './prisma.ts'
@@ -184,7 +185,8 @@ export const ADAPTER_REGISTRY: readonly SyncAdapter[] = [
   roboticsTcoAdapter,
   phase5CardsAdapter,
   phase6CardsAdapter,
-  jstMaddisonImfAdapter
+  jstMaddisonImfAdapter,
+  unOecdAdapter
 ]
 
 export const getAdapterById = (id: string): SyncAdapter | undefined => ADAPTER_REGISTRY.find((a) => a.id === id)
@@ -373,6 +375,7 @@ export * from './adapters/stack-exchange.ts'
 export * from './adapters/stanford-helm.ts'
 export * from './adapters/swebench.ts'
 export * from './adapters/terminal-bench.ts'
+export * from './adapters/un-oecd.ts'
 export * from './alias-resolver.ts'
 export * from './csv.ts'
 export * from './extractors/llm-staging.ts'
