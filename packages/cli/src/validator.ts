@@ -6534,6 +6534,236 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     }
   }
 
+  // Pass 4as: Phase 6 / Ring 3B (P6.03) Cohort 5-7 completeness, mark-zuckerberg hyperscaler bridge, provenance & non-placeholder orgs, dossier disk/URI lock, src-p603-* provenance, and P6.03 finding isolation
+  const p603Cohort57Ids = [
+    'satya-nadella',
+    'sundar-pichai',
+    'andy-jassy',
+    'larry-ellison',
+    'masayoshi-son',
+    'doug-ostrover',
+    'marc-rowan',
+    'reid-hoffman',
+    'peter-thiel',
+    'marc-andreessen',
+    'vinod-khosla',
+    'nat-friedman',
+    'daniel-gross',
+    'ian-hogarth',
+    'beth-barnes',
+    'gina-raimondo',
+    'jake-sullivan',
+    'david-sacks',
+    'lina-khan',
+    'margrethe-vestager'
+  ] as const
+  const p603Cohort57Set = new Set<string>(p603Cohort57Ids)
+  const p603DossierRelPath = 'content/people/cohort-5-7-capital-and-policy-brokers.md'
+
+  if (parsed.key_figures.length >= 59) {
+    const figuresById = new Map<string, ParsedRow>()
+    for (let i = 0; i < parsed.key_figures.length; i += 1) {
+      const row = parsed.key_figures[i]
+      if (!row) continue
+      figuresById.set(String(row.id ?? i), row)
+    }
+
+    // 1. Cohort 5-7 completeness, mark-zuckerberg hyperscaler_allocator bridge, non-placeholder org, and >= 2 unique sources
+    for (const slug of p603Cohort57Ids) {
+      const row = figuresById.get(slug)
+      if (!row) {
+        errors.push({
+          pass: 'policy',
+          table: 'key_figures',
+          location: `${loaded.key_figures.filePath}#${slug}`,
+          message: `Pass 4as Cohort 5-7 completeness violation: missing required figure "${slug}"`
+        })
+        continue
+      }
+      const srcs = Array.isArray(row.primary_source_ids)
+        ? new Set(row.primary_source_ids.filter((v): v is string => typeof v === 'string' && v.trim().length > 0))
+        : new Set<string>()
+      if (srcs.size < 2) {
+        errors.push({
+          pass: 'policy',
+          table: 'key_figures',
+          location: `${loaded.key_figures.filePath}#${slug}`,
+          message: `Pass 4as Cohort 5-7 provenance violation: "${slug}" requires >= 2 unique primary_source_ids (got ${srcs.size})`
+        })
+      }
+      if (row.primary_org_id === 'other-industry') {
+        errors.push({
+          pass: 'policy',
+          table: 'key_figures',
+          location: `${loaded.key_figures.filePath}#${slug}`,
+          message: `Pass 4as non-placeholder org violation: "${slug}" may not use primary_org_id "other-industry"`
+        })
+      }
+      if (row.dossier_path !== p603DossierRelPath) {
+        errors.push({
+          pass: 'policy',
+          table: 'key_figures',
+          location: `${loaded.key_figures.filePath}#${slug}`,
+          message: `Pass 4as dossier_path violation: "${slug}" must point to "${p603DossierRelPath}" (got "${String(row.dossier_path)}")`
+        })
+      }
+    }
+
+    const zuckRow = figuresById.get('mark-zuckerberg')
+    const zuckCohorts = Array.isArray(zuckRow?.cohorts) ? zuckRow.cohorts : []
+    if (!zuckRow || !zuckCohorts.includes('hyperscaler_allocator')) {
+      errors.push({
+        pass: 'policy',
+        table: 'key_figures',
+        location: `${loaded.key_figures.filePath}#mark-zuckerberg`,
+        message:
+          'Pass 4as Cohort 5-7 bridge violation: "mark-zuckerberg" must exist and retain "hyperscaler_allocator" in cohorts'
+      })
+    }
+
+    // 2. Dossier disk existence & zero file:/// local-URI guard
+    const p603DossierAbs = join(rootDir, p603DossierRelPath)
+    if (!existsSync(p603DossierAbs)) {
+      errors.push({
+        pass: 'policy',
+        table: 'key_figures',
+        location: p603DossierRelPath,
+        message: `Pass 4as dossier disk lock violation: missing "${p603DossierRelPath}"`
+      })
+    } else {
+      const p603DossierText = readFileSync(p603DossierAbs, 'utf-8')
+      if (/file:\/\/\/(?:Users|home)\//i.test(p603DossierText)) {
+        errors.push({
+          pass: 'policy',
+          table: 'key_figures',
+          location: p603DossierRelPath,
+          message: 'Pass 4as dossier local-URI violation: contains forbidden file:///(Users|home)/ URI'
+        })
+      }
+    }
+
+    for (const [fid, row] of figuresById) {
+      if (
+        !p603Cohort57Set.has(fid) &&
+        row.dossier_path === p603DossierRelPath &&
+        row.primary_org_id === 'other-industry'
+      ) {
+        errors.push({
+          pass: 'policy',
+          table: 'key_figures',
+          location: `${loaded.key_figures.filePath}#${fid}`,
+          message: `Pass 4as non-placeholder org violation: "${fid}" uses Cohort 5-7 dossier_path with "other-industry"`
+        })
+      }
+    }
+  }
+
+  // 3. src-p603-* provenance lock (zero canonical_url collision, non-bare-root, metadata_only, zero synthetic SHA)
+  const p603Sources = parsed.sources.filter(
+    (src) => typeof src.source_id === 'string' && src.source_id.startsWith('src-p603-')
+  )
+  if (p603Sources.length > 0) {
+    const p603UrlCounts = new Map<string, number>()
+    for (const src of parsed.sources) {
+      if (typeof src.canonical_url === 'string' && src.canonical_url.length > 0) {
+        p603UrlCounts.set(src.canonical_url, (p603UrlCounts.get(src.canonical_url) ?? 0) + 1)
+      }
+    }
+    for (let i = 0; i < p603Sources.length; i += 1) {
+      const row = p603Sources[i]
+      if (!row) continue
+      const sid = String(row.source_id ?? i)
+      const loc = `${loaded.sources.filePath}#${sid}`
+      const url = typeof row.canonical_url === 'string' ? row.canonical_url : ''
+      if ((p603UrlCounts.get(url) ?? 0) > 1) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4as src-p603 provenance violation: duplicate canonical_url "${url}" collides with another source row`
+        })
+      }
+      let isBareRoot = false
+      try {
+        const parsedUrl = new URL(url)
+        isBareRoot =
+          parsedUrl.pathname === '/' || parsedUrl.pathname === '/press/' || parsedUrl.pathname === '/investors/'
+      } catch {
+        isBareRoot = true
+      }
+      if (isBareRoot) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4as src-p603 provenance violation: bare-root canonical_url "${url}"`
+        })
+      }
+      if (row.storage_mode !== 'metadata_only') {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4as src-p603 provenance violation: storage_mode must be "metadata_only" (got "${String(row.storage_mode)}")`
+        })
+      }
+      if (typeof row.content_sha256 === 'string') {
+        const syntheticHash = createHash('sha256')
+          .update(
+            JSON.stringify({
+              canonical_url: row.canonical_url,
+              source_kind: row.source_kind,
+              title: row.title,
+              authors_or_org: row.authors_or_org,
+              published_at: row.published_at
+            })
+          )
+          .digest('hex')
+        if (row.content_sha256 === syntheticHash) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message:
+              'Pass 4as src-p603 zero-synthetic-JSON-SHA guard violation: content_sha256 matches synthetic JSON.stringify metadata hash'
+          })
+        }
+      }
+    }
+  }
+
+  // 4. Paper X P6.03 finding completeness & src-p603-* isolation lock
+  const p603Findings = parsed.synthesis_findings.filter((row) => row.step_id === 'P6.03')
+  for (let i = 0; i < p603Findings.length; i += 1) {
+    const row = p603Findings[i]
+    if (!row) continue
+    const fid = String(row.finding_id ?? i)
+    const srcIds = Array.isArray(row.source_ids)
+      ? row.source_ids.filter((v): v is string => typeof v === 'string' && v.trim().length > 0)
+      : []
+    const counterEv = typeof row.counter_evidence_and_limits === 'string' ? row.counter_evidence_and_limits.trim() : ''
+    const falsify = typeof row.falsification_trigger === 'string' ? row.falsification_trigger.trim() : ''
+    if (srcIds.length < 1 || counterEv.length === 0 || falsify.length === 0) {
+      errors.push({
+        pass: 'policy',
+        table: 'synthesis_findings',
+        location: `${loaded.synthesis_findings.filePath}#${fid}`,
+        message:
+          'Pass 4as Paper X P6.03 finding completeness violation: requires >= 1 source_ids, non-empty counter_evidence_and_limits, and non-empty falsification_trigger'
+      })
+    }
+    for (const sid of srcIds) {
+      if (!sid.startsWith('src-p603-')) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: `${loaded.synthesis_findings.filePath}#${fid}`,
+          message: `Pass 4as Paper X P6.03 isolation violation: source_id "${sid}" must start with "src-p603-"`
+        })
+      }
+    }
+  }
+
   const totalRows = Object.values(counts).reduce((acc, n) => acc + n, 0)
 
   return {

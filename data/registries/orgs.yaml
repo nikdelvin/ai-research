@@ -2953,3 +2953,174 @@
   founded_year: 1896
   official_urls:
     - "https://www.tsmc.com/english/aboutTSMC/executives"
+
+- id: greylock
+  name: "Greylock Partners"
+  org_type: capital_investor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1965
+  official_urls:
+    - "https://greylock.com/team/reid-hoffman/"
+
+- id: founders-fund
+  name: "Founders Fund"
+  org_type: capital_investor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2005
+  official_urls:
+    - "https://foundersfund.com/team/peter-thiel/"
+
+- id: andreessen-horowitz
+  name: "Andreessen Horowitz (a16z)"
+  org_type: capital_investor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2009
+  official_urls:
+    - "https://a16z.com/author/marc-andreessen/"
+
+- id: khosla-ventures
+  name: "Khosla Ventures"
+  org_type: capital_investor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2004
+  official_urls:
+    - "https://www.khoslaventures.com/team/vinod-khosla/"
+
+- id: craft-ventures
+  name: "Craft Ventures"
+  org_type: capital_investor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2017
+  official_urls:
+    - "https://www.craftventures.com/team/david-sacks"
+
+- id: us-commerce
+  name: "U.S. Department of Commerce"
+  org_type: sovereign
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1903
+  official_urls:
+    - "https://www.commerce.gov/about/leadership/gina-m-raimondo"
+
+- id: github
+  name: "GitHub, Inc."
+  org_type: frontier_lab
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2008
+  official_urls:
+    - "https://github.blog/news-insights/company-news/thank-you-github/"
+
+- id: linkedin
+  name: "LinkedIn Corporation"
+  org_type: frontier_lab
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2002
+  official_urls:
+    - "https://en.wikipedia.org/wiki/Reid_Hoffman"
+
+- id: paypal
+  name: "PayPal Holdings, Inc."
+  org_type: capital_investor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1998
+  official_urls:
+    - "https://en.wikipedia.org/wiki/Peter_Thiel"
+
+- id: sun-microsystems
+  name: "Sun Microsystems, Inc."
+  org_type: chipmaker
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1982
+  official_urls:
+    - "https://en.wikipedia.org/wiki/Vinod_Khosla"
+
+- id: manas-ai
+  name: "Manas AI"
+  org_type: frontier_lab
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2025
+  official_urls:
+    - "https://en.wikipedia.org/wiki/Reid_Hoffman"
+
+- id: raise-us
+  name: "RAISE US"
+  org_type: eval_org
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2025
+  official_urls:
+    - "https://www.raiseus.ai/about"
+
+- id: dtu
+  name: "Technical University of Denmark (DTU)"
+  org_type: academic
+  country_iso2: DK
+  sec_cik: null
+  founded_year: 1829
+  official_urls:
+    - "https://en.wikipedia.org/wiki/Margrethe_Vestager"
+
+- id: iit-delhi
+  name: "Indian Institute of Technology Delhi"
+  org_type: academic
+  country_iso2: IN
+  sec_cik: null
+  founded_year: 1961
+  official_urls:
+    - "https://en.wikipedia.org/wiki/Vinod_Khosla"
+
+- id: iit-kharagpur
+  name: "Indian Institute of Technology Kharagpur"
+  org_type: academic
+  country_iso2: IN
+  sec_cik: null
+  founded_year: 1951
+  official_urls:
+    - "https://en.wikipedia.org/wiki/Sundar_Pichai"
+
+- id: manipal-institute-of-technology
+  name: "Manipal Institute of Technology"
+  org_type: academic
+  country_iso2: IN
+  sec_cik: null
+  founded_year: 1957
+  official_urls:
+    - "https://en.wikipedia.org/wiki/Satya_Nadella"
+
+- id: uw-milwaukee
+  name: "University of Wisconsin–Milwaukee"
+  org_type: academic
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1956
+  official_urls:
+    - "https://en.wikipedia.org/wiki/Satya_Nadella"
+
+- id: upenn
+  name: "University of Pennsylvania"
+  org_type: academic
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1740
+  official_urls:
+    - "https://en.wikipedia.org/wiki/Marc_Rowan"
+
+- id: university-of-copenhagen
+  name: "University of Copenhagen"
+  org_type: academic
+  country_iso2: DK
+  sec_cik: null
+  founded_year: 1479
+  official_urls:
+    - "https://en.wikipedia.org/wiki/Margrethe_Vestager"

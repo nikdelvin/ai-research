@@ -1,4 +1,4 @@
-# Registry of 41 Cross-Ring Key Decision-Makers Across Cohorts 1-5 (Ring 3B — Paper VII: Figures Behind)
+# Registry of 59 Cross-Ring Key Decision-Makers Across Cohorts 1-7 (Ring 3B — Paper VII: Figures Behind)
 # Strictly documentary psychobiography & revealed-preference forensics anchored in public records (Goldwater-Rule compliant).
 
 # Cohort 1 — Foundational Scientists & Paradigm Architects (11)
@@ -668,23 +668,23 @@
   dossier_path: "content/people/cohort-3-4-robotics-and-hardware-stewards.md"
   primary_source_ids: ["src-p602-wiki-chey-tae-won", "src-p602-sk-group-wiki", "src-p602-sk-hynix-wiki"]
 
-# Cohort 5 — Hyperscaler Capital & Cloud Allocators
+# Cohort 5 — Hyperscaler Capital & Cloud Allocators (5 dedicated; + mark-zuckerberg Cross-Cohort Bridge in Cohort 2)
 - id: satya-nadella
   full_name: "Satya Nadella"
   birth_year: 1967
   nationality_iso2s: [IN, US]
   cohorts: [hyperscaler_allocator, capital_vc_broker]
   primary_org_id: microsoft
-  affiliated_org_ids: [openai, inflection-ai]
-  education_and_mentors: ["Manipal Institute of Technology", "UW-Milwaukee (MS CS)", "University of Chicago Booth (MBA)"]
-  formative_background_summary: "Indian-born cloud systems executive who revitalized Microsoft's culture ('learn-it-all' growth mindset), scaled Azure into a hyperscale cloud titan, and executed the landmark 2019-2023 OpenAI strategic partnership."
-  personal_growth_trajectory: "Shifted Microsoft from single-partner OpenAI dependence toward a hedged multi-model strategy (recruiting Mustafa Suleyman via the Inflection reverse-acquihire, backing Mistral, and deploying custom Maia silicon) while balancing $80B+ annual CapEx against enterprise ROI."
+  affiliated_org_ids: [openai, inflection-ai, manipal-institute-of-technology, uw-milwaukee, university-of-chicago]
+  education_and_mentors: ["Manipal Institute of Technology (BEng Electrical Engineering)", "University of Wisconsin-Milwaukee (MS Computer Science)", "University of Chicago Booth (MBA)"]
+  formative_background_summary: "Born August 19, 1967 in Hyderabad, India, Nadella led Microsoft Cloud and Enterprise Group before succeeding Steve Ballmer as CEO (2014) and John W. Thompson as Chairman (2021), pivoting Microsoft around Azure hyperscale cloud and multi-year platform partnerships."
+  personal_growth_trajectory: "Executed the multi-billion-dollar OpenAI strategic alliance and Azure compute integration, then hedged single-lab concentration by recruiting Mustafa Suleyman via the 2024 Inflection reverse-acquihire, backing Mistral, and deploying custom silicon while stewarding $80B+ annual infrastructure outlays."
   stated_worldview_tags: [growth-mindset-culture, platform-ecosystem-hedging, enterprise-copilot-distribution, disciplined-cloud-economics]
-  decision_style_notes: "Diplomatic institutional strategist who uses balance-sheet partnerships and cloud distribution to capture upside while hedging single-lab tail risks."
-  governance_control_notes: "Chairman & CEO of Microsoft controlling one of the world's largest AI CapEx budgets and Azure compute allocation."
-  key_tension_points: ["Complex contractual tension with OpenAI over AGI-clause thresholds and Stargate exclusivity", "Antitrust scrutiny over the Inflection AI reverse-acquihire structure"]
+  decision_style_notes: "Diplomatic institutional strategist combining balance-sheet partnerships, cloud-distribution lock-in, and multi-model hedging to absorb frontier uncertainty without founding-equity control."
+  governance_control_notes: "Per Microsoft 2025 DEF 14A (2025-10-21), Chairman and CEO (age 58, director since 2014) under conventional one-share-one-vote public governance ($96.497M FY2025 total compensation incl. $84.245M stock awards); exercises vast CapEx allocation authority without dual-class voting rights."
+  key_tension_points: ["Contractual renegotiation and exclusivity tension with OpenAI alongside Stargate compute diversification", "Antitrust scrutiny by FTC/DOJ and UK CMA over the 2024 Inflection AI reverse-acquihire structure"]
   dossier_path: "content/people/cohort-5-7-capital-and-policy-brokers.md"
-  primary_source_ids: []
+  primary_source_ids: ["src-p603-msft-def14a-2025", "src-p603-msft-bio-nadella", "src-p603-wiki-satya-nadella"]
 
 - id: sundar-pichai
   full_name: "Sundar Pichai"
@@ -692,13 +692,321 @@
   nationality_iso2s: [IN, US]
   cohorts: [hyperscaler_allocator]
   primary_org_id: alphabet
-  affiliated_org_ids: [google-deepmind, stanford-university]
-  education_and_mentors: ["IIT Kharagpur", "Stanford University (MS Materials Science)", "Wharton (MBA)"]
-  formative_background_summary: "Indian-born materials engineer and product builder (Google Chrome, Android) who became CEO of Google (2015) and Alphabet (2019), declaring Google 'AI-first' in 2016 while scaling custom TPUs in-house."
-  personal_growth_trajectory: "Navigated the 2022-2023 'Code Red' shock following ChatGPT by merging Google Brain and DeepMind under Demis Hassabis, defending Search ad economics through AI Overviews, and exploiting Google's proprietary TPU cost advantage across Gemini 2.5-4."
+  affiliated_org_ids: [google-deepmind, iit-kharagpur, stanford-university, upenn]
+  education_and_mentors: ["IIT Kharagpur (BTech Metallurgical Engineering)", "Stanford University (MS Materials Science)", "University of Pennsylvania Wharton (MBA)"]
+  formative_background_summary: "Born June 10, 1972 in India, Pichai trained as a materials engineer and worked briefly at McKinsey before joining Google (2004) to lead Chrome, ChromeOS, Google Drive, and Android, becoming CEO of Google (2015) and Alphabet Inc. (2019)."
+  personal_growth_trajectory: "Declared Google AI-first in 2016 and scaled proprietary TPU silicon; navigated the post-ChatGPT inflection by unifying Google Brain and DeepMind under Demis Hassabis (2023), integrating AI Overviews into Search, and pushing Alphabet FY2025 CapEx to $91.447B ($402.836B revenue, $73.266B FCF)."
   stated_worldview_tags: [full-stack-tpu-integration, cautious-incumbent-stewardship, search-ecosystem-transition, broad-product-distribution]
-  decision_style_notes: "Consensus-oriented institutional operator prioritizing ecosystem stability, vertical TPU economics, and regulatory durability over provocative public rhetoric."
-  governance_control_notes: "CEO of Alphabet operating under founders Larry Page and Sergey Brin's super-voting Class B control structure."
-  key_tension_points: ["DOJ federal antitrust rulings threatening Search distribution defaults", "Balancing Search ad monetization against zero-click AI answer cannibalization"]
+  decision_style_notes: "Consensus-oriented institutional operator prioritizing ecosystem continuity, proprietary TPU unit economics, and regulatory durability over provocative public rhetoric."
+  governance_control_notes: "Per Alphabet 2025 DEF 14A (2025-04-25), CEO holding 227,560 Class A shares (<1%), operating under co-founders Larry Page (27.1% total voting power) and Sergey Brin (25.2%), who together control 52.3% voting power via 10-vote Class B shares."
+  key_tension_points: ["Federal DOJ antitrust rulings threatening Search distribution defaults alongside EU DMA compliance pressures", "Defending high-margin Search ad economics while absorbing surging TPU/data-center CapEx and zero-click AI query shifts"]
   dossier_path: "content/people/cohort-5-7-capital-and-policy-brokers.md"
-  primary_source_ids: []
+  primary_source_ids: ["src-p603-googl-def14a-2025", "src-p603-alphabet-bio-pichai", "src-p603-wiki-sundar-pichai"]
+
+- id: andy-jassy
+  full_name: "Andy Jassy"
+  birth_year: 1968
+  nationality_iso2s: [US]
+  cohorts: [hyperscaler_allocator]
+  primary_org_id: amazon
+  affiliated_org_ids: [anthropic, harvard-university]
+  education_and_mentors: ["Harvard University (BA Government)", "Harvard Business School (MBA)", "Jeff Bezos (technical advisor / shadow, 2002-2003)"]
+  formative_background_summary: "Born January 13, 1968 in Scarsdale, New York, Jassy joined Amazon in 1997 prior to its IPO, served as Jeff Bezos technical advisor, founded Amazon Web Services (AWS) in 2006, and led AWS as CEO (2016-2021) before succeeding Bezos as President and CEO of Amazon in July 2021."
+  personal_growth_trajectory: "Directed Amazon post-founder profitability discipline alongside a rapid pivot into frontier AI infrastructure: FY2025 CapEx reached $131.819B (up from $52.729B in FY2023) compressing FY2025 free cash flow to $7.695B, backed by Trainium/Inferentia ASICs, Anthropic partnerships, and 1M+ warehouse robots."
+  stated_worldview_tags: [cloud-infrastructure-utility, custom-asic-price-performance, operational-frugality, multi-model-bedrock-neutrality]
+  decision_style_notes: "Structured written-memo operator rooted in AWS building-block primitives, insisting on customer-driven ROI and optionality across model providers rather than single-lab exclusivity."
+  governance_control_notes: "Per Amazon 2025 DEF 14A (2025-04-10), President, CEO and Director beneficially owning 2,194,288 shares (<1%; $1.597M FY2024 summary comp), alongside Executive Chair Jeff Bezos holding 1,021,742,026 shares (9.6%) under one-share-one-vote public governance."
+  key_tension_points: ["FY2025 $131.819B CapEx surge and $96.373B uncommenced lease commitments compressing reported free cash flow to $7.695B", "Balancing neutral multi-model AWS Bedrock hosting with deep equity/compute alignment to Anthropic"]
+  dossier_path: "content/people/cohort-5-7-capital-and-policy-brokers.md"
+  primary_source_ids: ["src-p603-amzn-def14a-2025", "src-p603-wiki-andy-jassy"]
+
+- id: larry-ellison
+  full_name: "Larry Ellison"
+  birth_year: 1944
+  nationality_iso2s: [US]
+  cohorts: [hyperscaler_allocator]
+  primary_org_id: oracle
+  affiliated_org_ids: [university-of-chicago, uc-berkeley]
+  education_and_mentors: ["University of Illinois Urbana-Champaign (attended)", "University of Chicago (attended)"]
+  formative_background_summary: "Born August 17, 1944 in New York City, Ellison co-founded Software Development Laboratories (now Oracle Corporation) in 1977 after building database systems at Ampex, turning relational enterprise databases into one of software history most durable cash-flow franchises."
+  personal_growth_trajectory: "Transitioned from CEO (1977-2014) to Executive Chairman and Chief Technology Officer, aggressively repositioning Oracle Cloud Infrastructure (OCI) as a late-entrant GPU training mega-cluster provider tied to Stargate, sovereign AI clouds, and massive multi-year AI backlog contracts."
+  stated_worldview_tags: [aggressive-founder-leverage, late-mover-cloud-scale, enterprise-database-moat, sovereign-cloud-nationalism]
+  decision_style_notes: "High-conviction founder-controller willing to deploy extreme balance-sheet leverage, rapid CapEx expansion, and pledged-equity structures to leapfrog incumbent cloud capacity."
+  governance_control_notes: "Per Oracle 2025 DEF 14A (2025-09-26), Founder, Executive Chair, CTO and largest stockholder holding ~40.6%-40.9% of common stock (1.158B-1.167B shares) under one-share-one-vote governance, with 346,000,000 shares pledged as collateral securing personal indebtedness."
+  key_tension_points: ["346M pledged shares creating potential personal-margin/governance sensitivity under severe equity drawdowns", "Elevated Oracle leverage, debt-tag shifts, and lessor debt-guarantee exposures supporting OCI AI buildout ($3.3B guarantee in structured_financing_deals)"]
+  dossier_path: "content/people/cohort-5-7-capital-and-policy-brokers.md"
+  primary_source_ids: ["src-p603-orcl-def14a-2025", "src-p603-oracle-bio-ellison", "src-p603-wiki-larry-ellison"]
+
+- id: masayoshi-son
+  full_name: "Masayoshi Son"
+  birth_year: 1957
+  nationality_iso2s: [JP]
+  cohorts: [hyperscaler_allocator, capital_vc_broker]
+  primary_org_id: softbank
+  affiliated_org_ids: [uc-berkeley]
+  education_and_mentors: ["UC Berkeley (BA Economics, 1980)"]
+  formative_background_summary: "Born in 1957 in Tosu, Saga Prefecture, Japan to a Zainichi Korean family, Son studied economics at UC Berkeley before founding SoftBank in 1981 and orchestrating landmark concentrated venture bets spanning Yahoo!, Alibaba, Sprint, Arm Holdings, and the $100B Vision Fund."
+  personal_growth_trajectory: "Following Vision Fund write-downs (2019-2022) and Arm IPO recovery (2023), executed an all-in 2024-2026 AI pivot anchored in Arm compute IP, large-scale OpenAI equity commitments, and the Stargate U.S. AI infrastructure initiative."
+  stated_worldview_tags: [ultra-concentrated-conviction, 30-year-singularity-horizon, debt-amplified-scale, sovereign-co-investment]
+  decision_style_notes: "Unusually high risk tolerance favoring blockbuster top-down capital commitments and founder intuition over diversified portfolio sizing or quarterly earnings smoothing."
+  governance_control_notes: "Founder, Chairman and CEO of SoftBank Group Corp. (Tokyo-listed holding company), steering Arm majority ownership, Vision Fund LP capital, and leveraged holding-company borrowing toward global AI infrastructure."
+  key_tension_points: ["Historical cyclical volatility from concentrated, leverage-amplified tech bets (dot-com crash, WeWork/Vision Fund) recurring inside Stargate/OpenAI commitments", "Execution risk between multi-hundred-billion announced Stargate targets and verifiable power/grid/financing closes"]
+  dossier_path: "content/people/cohort-5-7-capital-and-policy-brokers.md"
+  primary_source_ids: ["src-p603-softbank-bio-son", "src-p603-wiki-masayoshi-son", "src-p603-wiki-softbank-group"]
+
+# Cohort 6 — Private-Credit & Venture Capital Brokers (8 dedicated; nat-friedman split from daniel-gross)
+- id: doug-ostrover
+  full_name: "Doug Ostrover"
+  birth_year: null
+  nationality_iso2s: [US]
+  cohorts: [capital_vc_broker]
+  primary_org_id: blue-owl
+  affiliated_org_ids: [upenn, nyu]
+  education_and_mentors: ["University of Pennsylvania (BA Economics)", "NYU Stern School of Business (MBA)", "GSO Capital Partners (co-founder)"]
+  formative_background_summary: "Leveraged-finance and alternative-credit specialist who held senior roles at DLJ and CSFB before co-founding GSO Capital Partners (Blackstone credit arm, departing 2015), co-founding Owl Rock Capital Partners, and launching publicly listed Blue Owl Capital (May 2021)."
+  personal_growth_trajectory: "Built Blue Owl into a premier permanent-capital direct-lending and net-lease infrastructure financier of AI data centers, including the May 2025 $15B Crusoe Abilene JV and the October 2025 ~$27.3B Meta Hyperion (Beignet) Richland Parish Louisiana SPV."
+  stated_worldview_tags: [permanent-capital-credit, net-lease-infrastructure, private-credit-disintermediation, investment-grade-off-bs-structuring]
+  decision_style_notes: "Structured-credit pragmatist translating hyperscaler investment-grade tenancy commitments into long-duration private-credit and real-assets yields funded by institutional and BDC/insurer pools."
+  governance_control_notes: "Per Blue Owl 2026 DEF 14A (2026-04-17), Chairman of the Board and Co-CEO (age 63, $29.237M FY2025 total comp); Class C and Class D Shares held by Principals collectively control 80% of total voting power of all capital stock."
+  key_tension_points: ["Super-voting 80% Principal control alongside rapid migration of multi-decade AI data-center risk into private-credit/BDC balance sheets (e.g., KAM/IPI/OBDC $329.9B channel)", "Birth year unverified in checked public records (age 63 on April 2026 proxy supports 1962/1963; stored honestly as null)"]
+  dossier_path: "content/people/cohort-5-7-capital-and-policy-brokers.md"
+  primary_source_ids: ["src-p603-owl-def14a-latest", "src-p603-owl-10k-latest", "src-p603-wiki-blue-owl-capital"]
+
+- id: marc-rowan
+  full_name: "Marc Rowan"
+  birth_year: 1962
+  nationality_iso2s: [US]
+  cohorts: [capital_vc_broker]
+  primary_org_id: apollo-global
+  affiliated_org_ids: [upenn]
+  education_and_mentors: ["University of Pennsylvania Wharton (BS & MBA)", "Drexel Burnham Lambert (pre-1990 M&A)"]
+  formative_background_summary: "Born in 1962, Rowan earned his BS and MBA at Wharton, worked in M&A at Drexel Burnham Lambert, and co-founded Apollo Global Management in 1990 alongside Leon Black and Josh Harris, later architecting Apollo retirement-services merger with Athene Holding."
+  personal_growth_trajectory: "Appointed CEO of Apollo in 2021 (Chair & CEO as of 2026 proxy), scaling firm AUM to $1.074T (incl. $870B credit) and deploying Athene annuity-backed capital into investment-grade AI/semiconductor asset-backed structures including Intel Fab 34 Ireland and Big Sky AI XPV."
+  stated_worldview_tags: [insurance-liability-matching, private-investment-grade-credit, bank-disintermediation, duration-arbitrage]
+  decision_style_notes: "Balance-sheet architect pairing long-duration fixed-annuity liabilities (Athene) with senior bespoke corporate/infrastructure credit assets priced above public bond spreads."
+  governance_control_notes: "Per Apollo 2026 DEF 14A (2026-04-24), Chair and CEO (age 63) beneficially owning 34,198,816 shares (5.9%) under conventional one-share-one-vote governance following Apollo 2022 Athene merger and governance simplification."
+  key_tension_points: ["Systemic scrutiny over insurer-affiliated private credit and NAIC capital-charge gaps (94x wedge in Ring 2 P4.16) even as Athene reports 441% RBC buffer", "Maturity mismatch risk if 15-30 year AI fab/data-center assets suffer faster GPU-obsolescence repricing than annuity liabilities"]
+  dossier_path: "content/people/cohort-5-7-capital-and-policy-brokers.md"
+  primary_source_ids: ["src-p603-apo-def14a-latest", "src-p603-wiki-marc-rowan", "src-p603-wiki-apollo-global"]
+
+- id: reid-hoffman
+  full_name: "Reid Hoffman"
+  birth_year: 1967
+  nationality_iso2s: [US]
+  cohorts: [capital_vc_broker]
+  primary_org_id: greylock
+  affiliated_org_ids: [microsoft, linkedin, inflection-ai, manas-ai, openai, stanford-university, university-of-oxford]
+  education_and_mentors: ["Stanford University (BS Symbolic Systems)", "University of Oxford Wolfson College (MSt Philosophy, Marshall Scholar)"]
+  formative_background_summary: "Born August 5, 1967 in Palo Alto, Hoffman studied Symbolic Systems at Stanford and philosophy at Oxford before serving on PayPal founding executive team and co-founding LinkedIn (2002; sold to Microsoft for $26.2B in 2016)."
+  personal_growth_trajectory: "Joined Greylock Partners as a partner, served as an early OpenAI board member/donor and Microsoft board director, co-founded Inflection AI (2022, whose leadership exited to Microsoft in March 2024) and biotech startup Manas AI (2025), and joined the Arc Institute board."
+  stated_worldview_tags: [superagency-optimism, blitzscaling-networks, ecosystem-interlocking-boards, democratic-ai-diffusion]
+  decision_style_notes: "Network-theoretic venture builder operating across interlocking board seats, venture partnerships, and founding roles to accelerate ecosystem adoption while advocating broad civic access."
+  governance_control_notes: "Partner at Greylock Partners and Microsoft Board Director (non-controlling); exemplifies cross-entity board/investor interlocks bridging frontier labs (OpenAI/Inflection), hyperscalers (Microsoft), and biotech AI (Manas AI)."
+  key_tension_points: ["Conflict-of-interest scrutiny over interlocking board/founder positions spanning Microsoft, OpenAI, and Inflection AI reverse-acquihire", "Optimistic Superagency narrative vs. labor-displacement and concentration warnings from academic peers"]
+  dossier_path: "content/people/cohort-5-7-capital-and-policy-brokers.md"
+  primary_source_ids: ["src-p603-greylock-bio-hoffman", "src-p603-wiki-reid-hoffman", "src-p603-wiki-greylock"]
+
+- id: peter-thiel
+  full_name: "Peter Thiel"
+  birth_year: 1967
+  nationality_iso2s: [DE, US, NZ]
+  cohorts: [capital_vc_broker]
+  primary_org_id: founders-fund
+  affiliated_org_ids: [palantir, paypal, stanford-university]
+  education_and_mentors: ["Stanford University (BA Philosophy, JD Law)", "René Girard (mimetic theory influence)"]
+  formative_background_summary: "Born October 11, 1967 in Frankfurt, Germany, Thiel earned BA and JD degrees at Stanford, clerked federally, worked in derivatives trading, co-founded PayPal (1998) and Palantir Technologies (2003), became Facebook first outside investor (2004), and co-founded Founders Fund (2005)."
+  personal_growth_trajectory: "Built a defense, AI, and frontier-technology investment network spanning Palantir (public defense/enterprise AI), Founders Fund (Anduril, SpaceX, OpenAI early backing), Thiel Capital, and Valar Ventures, exerting sustained ideological influence across Silicon Valley and U.S. defense-tech policy."
+  stated_worldview_tags: [zero-to-one-monopoly, technological-stagnation-critique, defense-tech-nationalism, contrarian-founder-autonomy]
+  decision_style_notes: "Concentrated contrarian capital allocator backing non-consensus, defense-aligned, and winner-take-most infrastructure franchises with long holding horizons."
+  governance_control_notes: "Per Palantir 2026 DEF 14A (2026-04-24), Co-Founder & Chairman (age 58) holding 68.9M Class A (3.0%), 29.1M Class B (29.1%), and 335,000 Class F shares (33.3% of class) inside a 3-founder Voting Trust (1,005,000 Class F shares) controlling 49.999999% of total voting power."
+  key_tension_points: ["Perpetual Founder Voting Trust insulation from public-shareholder dissent at Palantir alongside rising sovereign-defense procurement dependency", "Ideological tension between libertarian founder-autonomy rhetoric and deep reliance on state intelligence/military contracts"]
+  dossier_path: "content/people/cohort-5-7-capital-and-policy-brokers.md"
+  primary_source_ids: ["src-p603-pltr-def14a-latest", "src-p603-foundersfund-bio-thiel", "src-p603-wiki-peter-thiel"]
+
+- id: marc-andreessen
+  full_name: "Marc Andreessen"
+  birth_year: 1971
+  nationality_iso2s: [US]
+  cohorts: [capital_vc_broker]
+  primary_org_id: andreessen-horowitz
+  affiliated_org_ids: [uiuc, meta-ai]
+  education_and_mentors: ["University of Illinois Urbana-Champaign (BS Computer Science, NCSA Mosaic)"]
+  formative_background_summary: "Born July 9, 1971 in Cedar Falls, Iowa, Andreessen co-authored the Mosaic web browser at UIUC NCSA, co-founded Netscape Communications (1994) and Opsware/Loudcloud, and co-founded Andreessen Horowitz (a16z) in 2009 with Ben Horowitz."
+  personal_growth_trajectory: "Transformed a16z into an institutional-scale VC and policy-lobbying platform backing open-weight AI, American dynamism defense tech, and frontier labs; published The Techno-Optimist Manifesto (October 2023) opposing regulatory slowdown and advocating open-source proliferation."
+  stated_worldview_tags: [techno-optimism, open-weight-acceleration, anti-regulatory-capture, software-eats-the-world]
+  decision_style_notes: "High-conviction narrative strategist coupling massive multi-stage venture funds with explicit public policy advocacy and portfolio-services scaling."
+  governance_control_notes: "Co-founder and General Partner at privately held Andreessen Horowitz alongside corporate board seats (e.g., Meta Platforms); no personal super-voting control of hyperscaler equities."
+  key_tension_points: ["Public advocacy against frontier safety licensing coincides financially with VC stakes across open-weight and defense-AI startups (and potential conflict with hyperscaler board duties)", "Sharp ideological clash with precautionary safety architects (Hinton, Bengio, Khan) over risk externalities"]
+  dossier_path: "content/people/cohort-5-7-capital-and-policy-brokers.md"
+  primary_source_ids: ["src-p603-a16z-bio-andreessen", "src-p603-a16z-techno-optimist", "src-p603-wiki-marc-andreessen"]
+
+- id: vinod-khosla
+  full_name: "Vinod Khosla"
+  birth_year: 1955
+  nationality_iso2s: [IN, US]
+  cohorts: [capital_vc_broker]
+  primary_org_id: khosla-ventures
+  affiliated_org_ids: [sun-microsystems, openai, iit-delhi, cmu, stanford-university]
+  education_and_mentors: ["IIT Delhi (BTech Electrical Engineering)", "Carnegie Mellon University (MS Biomedical Engineering)", "Stanford GSB (MBA)"]
+  formative_background_summary: "Born January 28, 1955 in India, Khosla co-founded Daisy Systems and Sun Microsystems (1982), served as a long-time General Partner at Kleiner Perkins (1986-2004), and founded Khosla Ventures in 2004 to pursue high-variance deep-tech bets."
+  personal_growth_trajectory: "Became the first institutional venture investor in OpenAI capped-profit arm (2019), pairing aggressive frontier-AI optimism (forecasting broad knowledge-work automation and abundant expertise) with strong opposition to U.S. domestic slowdown mandates amid China competition."
+  stated_worldview_tags: [first-principles-deep-tech, high-variance-venture-risk, open-vs-closed-geopolitics, abundance-automation-thesis]
+  decision_style_notes: "First-principles contrarian embracing extreme failure rates in pursuit of civilizational-scale technological discontinuities across compute, energy, and biotech."
+  governance_control_notes: "Founder and managing principal of privately held Khosla Ventures; notable early OpenAI institutional backer exercising reputational and LP-capital influence rather than public-company voting shares."
+  key_tension_points: ["Vocal support for aggressive closed-lab frontier velocity vs. open-weight/regulatory-capture critiques from peers like Marc Andreessen and Yann LeCun", "Public predictions of 80%-task automation test political acceptability and aggregate-demand transition constraints (Ring 2 P4.23)"]
+  dossier_path: "content/people/cohort-5-7-capital-and-policy-brokers.md"
+  primary_source_ids: ["src-p603-khosla-bio-vinod", "src-p603-wiki-vinod-khosla"]
+
+- id: nat-friedman
+  full_name: "Nat Friedman"
+  birth_year: 1977
+  nationality_iso2s: [US]
+  cohorts: [capital_vc_broker, frontier_ai_leader]
+  primary_org_id: meta-ai
+  affiliated_org_ids: [github, microsoft, mit]
+  education_and_mentors: ["MIT (BS Computer Science & Mathematics)", "Miguel de Icaza (Ximian/Xamarin co-founder)"]
+  formative_background_summary: "Born August 6, 1977, Friedman co-founded Ximian and Xamarin (acquired by Microsoft in 2016), served as Chairman of the GNOME Foundation, and led GitHub as CEO (2018-2021) overseeing early GitHub Copilot commercialization before exiting to invest independently."
+  personal_growth_trajectory: "Co-founded the NFDG investment partnership with Daniel Gross (backing early AI startups including SSI and Perplexity), funded open-science grants (Vesuvius Challenge), and joined Meta Superintelligence Labs as Head of Product in mid-2025 following Meta partial NFDG buyout."
+  stated_worldview_tags: [open-source-developer-craft, rapid-ai-productization, scientific-prize-funding, applied-agent-tooling]
+  decision_style_notes: "Developer-centric operator bridging open-source community stewardship, high-velocity angel investing, and pragmatic frontier product execution."
+  governance_control_notes: "Head of Product at Meta Superintelligence Labs inside Meta Platforms (under Mark Zuckerberg 60.8%-61.0% dual-class voting control); previously controlled GitHub operations under Microsoft and co-led private NFDG capital."
+  key_tension_points: ["Transition from independent open-science/VC backer (NFDG) into closed/hybrid hyperscaler product leadership via mid-2025 talent-and-fund buyout", "Distinct role split from former NFDG co-partner Daniel Gross preserves accurate SSI/Meta Superintelligence graph edges in P6.04"]
+  dossier_path: "content/people/cohort-5-7-capital-and-policy-brokers.md"
+  primary_source_ids: ["src-p603-github-friedman-exit", "src-p603-wiki-nat-friedman", "src-p603-wiki-meta-superintelligence"]
+
+- id: daniel-gross
+  full_name: "Daniel Gross"
+  birth_year: 1991
+  nationality_iso2s: [IL, US]
+  cohorts: [capital_vc_broker, frontier_ai_leader]
+  primary_org_id: meta-ai
+  affiliated_org_ids: [safe-superintelligence, y-combinator]
+  education_and_mentors: ["Y Combinator (founder Cue, later YC Partner)", "Apple (AI & Search leadership)"]
+  formative_background_summary: "Born in 1991 in Jerusalem, Gross co-founded search startup Cue (acquired by Apple, 2013), led AI/ML product initiatives at Apple, served as a Y Combinator partner, and became a prolific AI angel/seed investor (CoreWeave, Perplexity, Character.AI, Figma, GitHub, AI Grant)."
+  personal_growth_trajectory: "Co-founded Safe Superintelligence Inc. (SSI) as CEO alongside Ilya Sutskever and Daniel Levy in June 2024 and co-led NFDG with Nat Friedman; exited SSI in June 2025 to join Meta Platforms leading Meta Compute following Meta unsuccessful bid to acquire SSI outright."
+  stated_worldview_tags: [compute-first-bottleneck, talent-density-acceleration, early-stage-ai-grantmaking, infrastructure-pragmatism]
+  decision_style_notes: "Operator-investor moving fluidly across seed grantmaking (AI Grant), pure-research lab founding (SSI), and hyperscaler compute procurement (Meta Compute)."
+  governance_control_notes: "Leads Meta Compute inside Meta Platforms (under Mark Zuckerberg super-voting control); stepped down from SSI CEO seat in mid-2025, illustrating hyperscaler balance-sheet gravity pulling founder-investors inside Big Tech."
+  key_tension_points: ["Departure from safety-isolated SSI co-founding role into hyperscaler compute buildout only 12 months after launch", "Potential ecosystem overlap across pre-2025 personal angel investments (CoreWeave, Perplexity, Character.AI) and Meta compute strategy"]
+  dossier_path: "content/people/cohort-5-7-capital-and-policy-brokers.md"
+  primary_source_ids: ["src-p603-wiki-daniel-gross", "src-p603-wiki-meta-superintelligence"]
+
+# Cohort 7 — Institutional Safety, Export-Control & Antitrust Policy Architects (7 dedicated: Safety 2, Export/Fed 3, Antitrust 2)
+- id: ian-hogarth
+  full_name: "Ian Hogarth"
+  birth_year: null
+  nationality_iso2s: [GB]
+  cohorts: [policy_safety_architect, capital_vc_broker]
+  primary_org_id: uk-aisi
+  affiliated_org_ids: [university-of-cambridge]
+  education_and_mentors: ["University of Cambridge (BA/MEng Information Engineering, Machine Learning specialization)", "Tsinghua University (visiting study)"]
+  formative_background_summary: "British entrepreneur and investor who co-founded live-music platform Songkick (2007), co-authored the annual State of AI Report (2018-present), and co-founded deep-tech VC Plural Platform (2021) before entering public AI safety governance."
+  personal_growth_trajectory: "Appointed Chair of the UK AI Foundation Model Taskforce (later AI Safety Institute, 2023) ahead of the Bletchley Park Summit, and led its February 2025 recasting as the UK AI Security Institute (AISI) sharpened around bio, cyber, and criminal-misuse national-security evaluations."
+  stated_worldview_tags: [state-backed-evaluations, national-security-refocus, pragmatic-frontier-monitoring, european-deep-tech-capacity]
+  decision_style_notes: "Startup-operator turned institutional builder prioritizing empirical pre-deployment testing, technical staff hiring inside government, and international evaluation coordination."
+  governance_control_notes: "Chair of the UK AI Security Institute (AISI, non-statutory executive body inside DSIT) operating under UK public transparency rules for declared outside venture interests; no binding licensing veto power."
+  key_tension_points: ["Tension between commercial VC partnerships (Plural) and independent sovereign evaluator neutrality managed via declared-interest disclosures", "Strategic 2025 narrowing away from broader social harms toward national security drew both praise for rigor and critique for dropping bias/democracy audits; birth year unverified in checked records (null)"]
+  dossier_path: "content/people/cohort-5-7-capital-and-policy-brokers.md"
+  primary_source_ids: ["src-p603-aisi-about", "src-p603-wiki-ian-hogarth"]
+
+- id: beth-barnes
+  full_name: "Beth Barnes"
+  birth_year: null
+  nationality_iso2s: [GB, US]
+  cohorts: [policy_safety_architect]
+  primary_org_id: metr
+  affiliated_org_ids: [openai]
+  education_and_mentors: ["Paul Christiano (Alignment Research Center / ARC Evals mentor)", "OpenAI (former alignment researcher)"]
+  formative_background_summary: "Former OpenAI alignment researcher who departed in 2022 to establish ARC Evals inside Paul Christiano Alignment Research Center before spinning the team out in December 2023 as independent nonprofit Model Evaluation and Threat Research (METR) in Berkeley, California."
+  personal_growth_trajectory: "Established autonomous-task time-horizon benchmarking (e.g., 50%/80% software-task horizon curves cited across Ring 1A and Ring 4) and led third-party pre-deployment evaluations for OpenAI (GPT-4o, o3, o4-mini, GPT-4.5) and Anthropic Claude families, plus independent post-incident audits in 2026."
+  stated_worldview_tags: [empirical-capability-measurement, independent-third-party-evals, autonomy-horizon-tracking, transparency-over-hype]
+  decision_style_notes: "Methodologically conservative evaluator publishing reproducible task suites, confidence intervals, and explicit methodological caveats rather than sensationalist headlines."
+  governance_control_notes: "Founder and CEO of 501(c)(3) nonprofit METR; relies on voluntary pre-deployment access agreements with commercial frontier labs rather than statutory subpoena or halt authority."
+  key_tension_points: ["Structural independence risk when nonprofit evaluators rely on voluntary frontier-lab API access and philanthropic funding", "Rapidly saturating coding/autonomy benchmarks force continuous recalibration; birth year unverified in checked public records (null)"]
+  dossier_path: "content/people/cohort-5-7-capital-and-policy-brokers.md"
+  primary_source_ids: ["src-p603-metr-about", "src-p603-wiki-metr"]
+
+- id: gina-raimondo
+  full_name: "Gina Raimondo"
+  birth_year: 1971
+  nationality_iso2s: [US]
+  cohorts: [policy_safety_architect]
+  primary_org_id: us-commerce
+  affiliated_org_ids: [raise-us, harvard-university, university-of-oxford, yale-university]
+  education_and_mentors: ["Harvard University (BA Economics)", "University of Oxford New College (MA & DPhil, Rhodes Scholar)", "Yale Law School (JD)"]
+  formative_background_summary: "Born May 17, 1971 in Rhode Island, Raimondo co-founded venture firm Point Judith Capital (2000), served as Rhode Island General Treasurer (2011-2015) and Governor (2015-2021), and became the 40th U.S. Secretary of Commerce (2021-January 2025)."
+  personal_growth_trajectory: "Directed CHIPS and Science Act domestic-fab subsidies and historic BIS semiconductor export controls (Oct 2022, Oct 2023, Dec 2024 HBM/FDPR rules) alongside the U.S. AI Safety Institute; post-term (2025-2026) became Co-Chair & CEO of workforce-infrastructure nonprofit RAISE US and Distinguished Fellow at CFR."
+  stated_worldview_tags: [industrial-policy-reshoring, export-control-containment, public-private-workforce, allied-tech-alignment]
+  decision_style_notes: "Pragmatic technocratic executive blending venture-finance fluency with federal subsidy allocation and statutory BIS export-licensing instruments."
+  governance_control_notes: "Anchored to defining policy institution us-commerce (Secretary 2021-2025, term ended Jan 2025); currently holds zero statutory authority, operating from RAISE US and CFR."
+  key_tension_points: ["Balancing national-security BIS export bans (which accelerated domestic Chinese Ascend/SMIC R&D) against U.S. chipmaker commercial R&D revenues", "CHIPS Act domestic fab cost/workforce overruns vs. Taiwan science-park efficiency (cross-check Morris Chang P6.02); commerce.gov bio returned WAF-403 (honest null SHA)"]
+  dossier_path: "content/people/cohort-5-7-capital-and-policy-brokers.md"
+  primary_source_ids: ["src-p603-commerce-raimondo", "src-p603-cfr-raimondo", "src-p603-raiseus-about", "src-p603-wiki-gina-raimondo", "src-p603-fedreg-eo14110"]
+
+- id: jake-sullivan
+  full_name: "Jake Sullivan"
+  birth_year: 1976
+  nationality_iso2s: [US]
+  cohorts: [policy_safety_architect]
+  primary_org_id: us-white-house
+  affiliated_org_ids: [harvard-university, yale-university, university-of-oxford]
+  education_and_mentors: ["Yale University (BA & JD Law)", "University of Oxford Magdalen College (MPhil, Rhodes Scholar)"]
+  formative_background_summary: "Born November 28, 1976, Sullivan served as Deputy Chief of Staff to Secretary of State Hillary Clinton, Director of Policy Planning, and National Security Advisor to Vice President Biden before serving as the 28th U.S. National Security Advisor (January 2021-January 2025)."
+  personal_growth_trajectory: "Articulated the small-yard, high-fence doctrine (September 2022) and April 2023 Brookings economic-security framework linking compute export controls, CHIPS industrial policy, and EO 14110 (88 FR 75191, Nov 2023); post-term became Kissinger Professor of the Practice at Harvard Kennedy School / Belfer Center."
+  stated_worldview_tags: [small-yard-high-fence, economic-security-doctrine, allied-supply-chain-resilience, executive-ai-governance]
+  decision_style_notes: "Grand-strategy attorney framing frontier semiconductors and foundation models explicitly as force-multiplying national-security assets rather than neutral commercial goods."
+  governance_control_notes: "Anchored to defining policy institution us-white-house (NSA 2021-2025, term ended Jan 2025); currently holds academic appointments at Harvard Kennedy School and UNH Carsey School with no executive statutory power."
+  key_tension_points: ["Expanding yard creep from leading-edge logic into HBM, DUV, and allied FDPR rules strained relations with Dutch/Japanese/Korean partners", "EO 14110 reporting framework was swiftly rescinded by EO 14179 (January 2025), exposing executive-order vulnerability to partisan swings"]
+  dossier_path: "content/people/cohort-5-7-capital-and-policy-brokers.md"
+  primary_source_ids: ["src-p603-bidenwh-sullivan", "src-p603-hks-belfer-sullivan", "src-p603-wiki-jake-sullivan", "src-p603-fedreg-eo14110"]
+
+- id: david-sacks
+  full_name: "David Sacks"
+  birth_year: 1972
+  nationality_iso2s: [ZA, US]
+  cohorts: [policy_safety_architect, capital_vc_broker]
+  primary_org_id: us-white-house
+  affiliated_org_ids: [craft-ventures, paypal, stanford-university, university-of-chicago]
+  education_and_mentors: ["Stanford University (BA Economics)", "University of Chicago Law School (JD)"]
+  formative_background_summary: "Born May 25, 1972 in Cape Town, South Africa, Sacks served as founding COO of PayPal, founded Yammer (sold to Microsoft for $1.2B, 2012), served as interim CEO of Zenefits (2016), co-founded Craft Ventures (2017), and co-hosts the All-In Podcast."
+  personal_growth_trajectory: "Appointed White House Special Advisor for AI and Crypto (January 20, 2025 - March 26, 2026, succeeded by Jay Clayton upon federal service term limits) and Co-Chair of PCAST (since January 23, 2025), steering EO 14179 (90 FR 8741) deregulation pivot replacing EO 14110 while advocating federal preemption of fragmented state AI rules."
+  stated_worldview_tags: [deregulatory-acceleration, anti-regulatory-capture, vc-insider-policymaking, federal-ai-preemption]
+  decision_style_notes: "Blunt venture-operator communicator arguing against precautionary licensing burdens that entrench incumbent frontier labs, paired with aggressive federal-level AI/crypto competitiveness framing."
+  governance_control_notes: "Multi-cohort policy/capital bridge: incumbent Co-Chair of PCAST (advisory, alongside Michael Kratsios) and GP at Craft Ventures; completed Special Advisor for AI and Crypto term March 26, 2026 without independent statutory rulemaking authority."
+  key_tension_points: ["Conflict-of-interest scrutiny over simultaneous venture-capital stakes (Craft Ventures) and White House AI/crypto advisory leadership", "Rescinding EO 14110 safety reporting via EO 14179 drew praise for competitiveness while raising bipartisan debate over external safety oversight — even as BIS export controls (91 FR 74970) remained tight"]
+  dossier_path: "content/people/cohort-5-7-capital-and-policy-brokers.md"
+  primary_source_ids: ["src-p603-craft-bio-sacks", "src-p603-fedreg-eo14179", "src-p603-wiki-david-sacks"]
+
+- id: lina-khan
+  full_name: "Lina Khan"
+  birth_year: 1989
+  nationality_iso2s: [GB, US]
+  cohorts: [policy_safety_architect]
+  primary_org_id: ftc
+  affiliated_org_ids: [columbia-university, yale-university]
+  education_and_mentors: ["Williams College (BA Political Theory)", "Yale Law School (JD, 2017)"]
+  formative_background_summary: "Born March 3, 1989 in London, Khan rose to prominence as a Yale Law student publishing Amazon Antitrust Paradox (2017), worked on the U.S. House Judiciary Antitrust Subcommittee report, taught at Columbia Law School, and served as FTC Chair (June 2021-January 2025)."
+  personal_growth_trajectory: "Directed FTC Section 6(b) inquiry into cloud/AI partnerships (Microsoft-OpenAI, Amazon/Google-Anthropic), finalized the October 2024 HSR premerger notification overhaul (89 FR 89216, Nov 2024), and highlighted reverse-acquihire circumvention risks before returning to Columbia Law School as Associate Professor."
+  stated_worldview_tags: [structural-antimonopoly, platform-gatekeeper-remedies, reverse-acquihire-scrutiny, procedural-merger-disclosure]
+  decision_style_notes: "Doctrinally rigorous legal scholar shifting antitrust focus from narrow short-term consumer-price tests toward structural power, vertical bottlenecks, and labor/creator ecosystem fairness."
+  governance_control_notes: "Anchored to defining policy institution ftc (Chair 2021-2025, term ended Jan 2025); currently Associate Professor at Columbia Law School with academic and public-commentary influence."
+  key_tension_points: ["Critics argue aggressive enforcement deterred startup exits and chilled venture liquidity, whereas supporters credit HSR reforms and Dec 2026 bipartisan FTC-DOJ follow-through on reverse-acquihire scrutiny", "Long 26-33 month antitrust investigation lags vs. rapid quarterly hyperscaler talent/compute deals"]
+  dossier_path: "content/people/cohort-5-7-capital-and-policy-brokers.md"
+  primary_source_ids: ["src-p603-columbia-khan-profile", "src-p603-fedreg-ftc-hsr-2024", "src-p603-wiki-lina-khan", "src-p603-wiki-federal-trade-commission"]
+
+- id: margrethe-vestager
+  full_name: "Margrethe Vestager"
+  birth_year: 1968
+  nationality_iso2s: [DK]
+  cohorts: [policy_safety_architect]
+  primary_org_id: european-commission
+  affiliated_org_ids: [dtu, university-of-copenhagen, university-of-oxford]
+  education_and_mentors: ["University of Copenhagen (MSc Economics, 1993)"]
+  formative_background_summary: "Born April 13, 1968 in Glostrup, Denmark, Vestager served as Danish Minister of Education, Minister for Economic Affairs and the Interior, and Deputy Prime Minister before serving two terms as EU Commissioner for Competition (2014-2024) and Executive Vice-President for A Europe Fit for the Digital Age (2019-November 2024)."
+  personal_growth_trajectory: "Oversaw landmark multi-billion-euro antitrust rulings against Google/Apple/Big Tech, the Digital Markets Act (DMA), Digital Services Act (DSA), and EU AI Act enactment; post-term assumed Chair of the Board of Governors of the Technical University of Denmark (DTU, January 2025) and Blavatnik World Leader Fellow at Oxford."
+  stated_worldview_tags: [ex-ante-digital-markets, human-centric-ai-statutes, transatlantic-competition-enforcement, european-sovereign-standards]
+  decision_style_notes: "Consensus-seeking European statutory regulator applying ex-ante gatekeeper rules and multi-year litigation fines to curb incumbent platform self-preferencing."
+  governance_control_notes: "Anchored to defining policy institution european-commission (EVP 2019-2024, succeeded by Teresa Ribera); currently chairs DTU Board of Governors (non-regulatory university governance)."
+  key_tension_points: ["Tension between rigorous ex-ante EU compliance regimes (DMA/AI Act) and European competitiveness warnings (e.g., Wennink Report P6.02) over slower domestic startup scaling", "Decade-scale litigation horizons vs. quarterly AI model and distribution releases"]
+  dossier_path: "content/people/cohort-5-7-capital-and-policy-brokers.md"
+  primary_source_ids: ["src-p603-ec-bio-vestager", "src-p603-wiki-margrethe-vestager"]

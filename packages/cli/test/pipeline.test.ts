@@ -8110,7 +8110,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     const db = new Database(join(REPO_ROOT, 'dist', 'ai-research.sqlite'), { readonly: true })
     try {
       const total = db.query('SELECT COUNT(*) AS cnt FROM key_figures').get() as { cnt: number }
-      expect(total.cnt).toBe(41)
+      expect(total.cnt).toBeGreaterThanOrEqual(41)
       const stats = db
         .query(
           "SELECT COUNT(*) AS cnt, MIN(primary_source_count) AS min_src, SUM(CASE WHEN primary_org_id = 'other-industry' THEN 1 ELSE 0 END) AS placeholders FROM v_key_figures WHERE dossier_path = 'content/people/cohort-3-4-robotics-and-hardware-stewards.md'"
@@ -8125,6 +8125,138 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       }
       expect(musk.cohorts.includes('robotics_leader')).toBe(true)
       expect(musk.dossier_path).toBe('content/people/cohort-1-2-scientists-and-ai-founders.md')
+    } finally {
+      db.close()
+    }
+  })
+
+  test('Pass 4as (P6.03): hard-fails on missing Cohort 5-7 slug, broken mark-zuckerberg bridge, <2 sources, placeholder org, dup URL, synthetic SHA, and non-src-p603 finding bleed', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p603-neg-'))
+    try {
+      copyRepoToTmp(tmp)
+      const figPath = join(tmp, 'data', 'people', 'figures.yaml')
+      const origFig = readFileSync(figPath, 'utf-8')
+      // Keep total key_figures length at 59 by renaming daniel-gross instead of deleting so Pass 4as gate fires
+      const mutatedFig = origFig
+        .replace('- id: daniel-gross', '- id: test-placeholder-cohort57')
+        .replace('cohorts: [frontier_ai_leader, hyperscaler_allocator]', 'cohorts: [frontier_ai_leader]')
+        .replace(
+          /(- id: andy-jassy[\s\S]*?primary_source_ids:\s*\[)([^\]]+)\]/,
+          (_m, head: string, inner: string) => `${head}${inner.split(',')[0]?.trim() ?? ''}]`
+        )
+        .replace(/(- id: vinod-khosla[\s\S]*?)primary_org_id:\s*khosla-ventures/, '$1primary_org_id: other-industry')
+      writeFileSync(figPath, mutatedFig, 'utf-8')
+
+      const srcPath = join(tmp, 'data', 'observations', 'sources.jsonl')
+      const srcRows = readFileSync(srcPath, 'utf-8')
+        .trim()
+        .split('\n')
+        .map((l) => JSON.parse(l) as Record<string, unknown>)
+      const existingUrl = String(srcRows[0]?.canonical_url ?? 'https://example.org/existing')
+      const synthEntry: Record<string, unknown> = {
+        source_id: 'src-p603-neg-test-fixture',
+        source_kind: 'lab_blog',
+        title: 'Synthetic P6.03 Negative Test Fixture',
+        authors_or_org: 'Test Org',
+        published_at: '2026-01-01',
+        captured_at: '2026-12-29T00:00:00Z',
+        canonical_url: existingUrl,
+        wayback_url: null,
+        license_spdx: 'All-Rights-Reserved-Metadata-Only',
+        storage_mode: 'metadata_only',
+        content_sha256: '',
+        local_path: null,
+        citation_count: null,
+        citation_velocity_per_yr: null
+      }
+      synthEntry.content_sha256 = createHash('sha256')
+        .update(
+          JSON.stringify({
+            canonical_url: synthEntry.canonical_url,
+            source_kind: synthEntry.source_kind,
+            title: synthEntry.title,
+            authors_or_org: synthEntry.authors_or_org,
+            published_at: synthEntry.published_at
+          })
+        )
+        .digest('hex')
+      writeFileSync(srcPath, `${[...srcRows, synthEntry].map((r) => JSON.stringify(r)).join('\n')}\n`, 'utf-8')
+
+      // Inject non-src-p603-* source_id bleed into P6.03 synthesis finding
+      const findingsPath = join(tmp, 'data', 'synthesis', 'findings.jsonl')
+      const findingRows = readFileSync(findingsPath, 'utf-8')
+        .trim()
+        .split('\n')
+        .map((l) => JSON.parse(l) as Record<string, unknown>)
+      const mutatedFindings = findingRows.map((row) => {
+        if (row.step_id === 'P6.03' && Array.isArray(row.source_ids)) {
+          return { ...row, source_ids: [...row.source_ids, 'src-p601-wiki-mark-zuckerberg'] }
+        }
+        return row
+      })
+      writeFileSync(findingsPath, `${mutatedFindings.map((r) => JSON.stringify(r)).join('\n')}\n`, 'utf-8')
+
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(
+        rep.errors.some((e) =>
+          e.message.includes('Pass 4as Cohort 5-7 completeness violation: missing required figure "daniel-gross"')
+        )
+      ).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4as Cohort 5-7 bridge violation'))).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) => e.location.includes('andy-jassy') && e.message.includes('Pass 4as Cohort 5-7 provenance violation')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) => e.location.includes('vinod-khosla') && e.message.includes('Pass 4as non-placeholder org violation')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.location.includes('src-p603-neg-test-fixture') &&
+            e.message.includes('Pass 4as src-p603 provenance violation: duplicate canonical_url')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.location.includes('src-p603-neg-test-fixture') &&
+            e.message.includes('Pass 4as src-p603 zero-synthetic-JSON-SHA guard violation')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some((e) =>
+          e.message.includes('Pass 4as Paper X P6.03 isolation violation: source_id "src-p601-wiki-mark-zuckerberg"')
+        )
+      ).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  })
+
+  test('v_key_figures covers 59 total figures including 20 dedicated Cohort 5-7 brokers/architects with >=2 sources and mark-zuckerberg bridge', () => {
+    const db = new Database(join(REPO_ROOT, 'dist', 'ai-research.sqlite'), { readonly: true })
+    try {
+      const total = db.query('SELECT COUNT(*) AS cnt FROM key_figures').get() as { cnt: number }
+      expect(total.cnt).toBe(59)
+      const stats = db
+        .query(
+          "SELECT COUNT(*) AS cnt, MIN(primary_source_count) AS min_src, SUM(CASE WHEN primary_org_id = 'other-industry' THEN 1 ELSE 0 END) AS placeholders FROM v_key_figures WHERE dossier_path = 'content/people/cohort-5-7-capital-and-policy-brokers.md'"
+        )
+        .get() as { cnt: number; min_src: number; placeholders: number }
+      expect(stats.cnt).toBe(20)
+      expect(stats.min_src).toBeGreaterThanOrEqual(2)
+      expect(stats.placeholders).toBe(0)
+      const zuck = db.query("SELECT cohorts, dossier_path FROM v_key_figures WHERE id = 'mark-zuckerberg'").get() as {
+        cohorts: string
+        dossier_path: string
+      }
+      expect(zuck.cohorts.includes('hyperscaler_allocator')).toBe(true)
+      expect(zuck.dossier_path).toBe('content/people/cohort-1-2-scientists-and-ai-founders.md')
     } finally {
       db.close()
     }
