@@ -625,5 +625,132 @@
       "ROADMAP.md"
     ],
     "user_override_applied": false
+  },
+  {
+    "step_id": "P8.06",
+    "phase": 8,
+    "recorded_at": "2026-12-29T18:48:00Z",
+    "question_id": "P8.06-Q1",
+    "topic": "Additive ForecastDomainSchema Extension (9 -> 10) & Zero-Leakage Phase 4/5/6/7 Isolation",
+    "question": "How should P8.06 add the cognitive_bandwidth_and_bci domain inside data/audits/forecasts.jsonl while keeping DATASET_MANIFEST.length === 59, lines 1-88 immutable, RING2B_FORECAST_DOMAINS.size === 3, Phase 4 0/7,856, Phase 5 0-gap, and content/audits/README.md passing?",
+    "options": [
+      "(Recommended) Keep DATASET_MANIFEST.length === 59, lines 1-88 of data/audits/forecasts.jsonl byte-immutable, RING2B_FORECAST_DOMAINS.size === 3, and content/audits/README.md untouched. Add 'cognitive_bandwidth_and_bci' to ForecastDomainSchema (packages/schema/src/audits.ts) and FORECAST_DOMAINS (packages/cli/src/forecast-scorer.ts). Export RING3C_FORECAST_DOMAINS = new Set(['cognitive_bandwidth_and_bci']) in packages/pipeline/src/adapters/phase4-cards.ts, excluding it in BOTH computePhase4SourceIds() and indexAllTableRefs(), and add 'cognitive_bandwidth_and_bci' to Domain J's NOT IN clause in packages/cli/src/phase4-inventory.ts (locking 652 Phase 4 sources, 56 Domain J forecasts, 0/7,856 unfilled_gap, byte-exact phase4-coverage-inventory.md, and 32 Phase 5 forecasts at 0 unfilled_gap).",
+      "Add 'cognitive_bandwidth_and_bci' into RING2B_FORECAST_DOMAINS instead of defining a separate RING3C_FORECAST_DOMAINS, breaking phase4-cards.test.ts:98, phase5-cards.ts, and phase5-inventory.test.ts:26.",
+      "Create a 60th manifest table data/cognition/forecasts.jsonl separate from data/audits/forecasts.jsonl, violating ROADMAP.md Target Files and the locked 59-table manifest."
+    ],
+    "recommended_option": "(Recommended) Keep DATASET_MANIFEST.length === 59, lines 1-88 of data/audits/forecasts.jsonl byte-immutable, RING2B_FORECAST_DOMAINS.size === 3, and content/audits/README.md untouched. Add 'cognitive_bandwidth_and_bci' to ForecastDomainSchema (packages/schema/src/audits.ts) and FORECAST_DOMAINS (packages/cli/src/forecast-scorer.ts). Export RING3C_FORECAST_DOMAINS = new Set(['cognitive_bandwidth_and_bci']) in packages/pipeline/src/adapters/phase4-cards.ts, excluding it in BOTH computePhase4SourceIds() and indexAllTableRefs(), and add 'cognitive_bandwidth_and_bci' to Domain J's NOT IN clause in packages/cli/src/phase4-inventory.ts (locking 652 Phase 4 sources, 56 Domain J forecasts, 0/7,856 unfilled_gap, byte-exact phase4-coverage-inventory.md, and 32 Phase 5 forecasts at 0 unfilled_gap).",
+    "chosen_option": "(Recommended) Keep DATASET_MANIFEST.length === 59, lines 1-88 of data/audits/forecasts.jsonl byte-immutable, RING2B_FORECAST_DOMAINS.size === 3, and content/audits/README.md untouched. Add 'cognitive_bandwidth_and_bci' to ForecastDomainSchema (packages/schema/src/audits.ts) and FORECAST_DOMAINS (packages/cli/src/forecast-scorer.ts). Export RING3C_FORECAST_DOMAINS = new Set(['cognitive_bandwidth_and_bci']) in packages/pipeline/src/adapters/phase4-cards.ts, excluding it in BOTH computePhase4SourceIds() and indexAllTableRefs(), and add 'cognitive_bandwidth_and_bci' to Domain J's NOT IN clause in packages/cli/src/phase4-inventory.ts (locking 652 Phase 4 sources, 56 Domain J forecasts, 0/7,856 unfilled_gap, byte-exact phase4-coverage-inventory.md, and 32 Phase 5 forecasts at 0 unfilled_gap).",
+    "rationale": "Replicates the exact P5.09 isolation pattern (RING2B_FORECAST_DOMAINS -> RING3C_FORECAST_DOMAINS) so certified Phase 4 (652 sources, 56 forecasts, 0/7,856 unfilled_gap) and Phase 5 (32 Ring 2B forecasts, 0-gap) boundaries remain completely unperturbed without brittle ID-prefix filtering or manifest schema churn.",
+    "reversibility": "moderate",
+    "affected_files": [
+      "packages/schema/src/audits.ts",
+      "packages/pipeline/src/adapters/phase4-cards.ts",
+      "packages/pipeline/test/phase4-cards.test.ts",
+      "packages/cli/src/phase4-inventory.ts",
+      "packages/cli/src/forecast-scorer.ts"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P8.06",
+    "phase": 8,
+    "recorded_at": "2026-12-29T18:48:00Z",
+    "question_id": "P8.06-Q2",
+    "topic": "Ring 3C cognitive_bandwidth_and_bci Forecast Portfolio (26-29 Rows) & Balanced Retrospective Calibration",
+    "question": "Which concrete 2027-2040+ forecasts, external Metaculus baselines, and balanced retrospective calibration anchors should P8.06 append to data/audits/forecasts.jsonl to cover BCI throughput (bits/s), symbolic bandwidth/wall-socket efficiency, cognitive-offloading vs. amplification RCTs, and non-degenerate retrospective scoring?",
+    "options": [
+      "(Recommended) Append 26-29 Git-SHA-anchored rows (parent SHA before Tick 2 commit; strictly academic non-investment-advice) in cognitive_bandwidth_and_bci (88 -> 114-117, lines 1-88 immutable): 17 ai_research_preregistered unresolved forward rows (8 Pillar A BCI throughput/FDA + 4 Pillar B wall-socket bits/J, TTFT, RULER & reading + 5 Pillar C RCT productivity, deskilling/amplification & calibration across all 4 forward horizon buckets) + 9-12 external & balanced retrospective rows (4-5 paced Metaculus SSR baselines #23937/#372/#4319/#2955 and optional #4966; 4-5 balanced retrospective_scored rows with >=2 resolved 0 and >=2 resolved 1 for Neuralink 2020 [0], METR ex-ante +24% [0], Neuralink PRIME 2024 [1], Synchron SWITCH 2023 [1], and optional MC #9551 [1]; 1 pending frontier_lab baseline).",
+      "Register 8-10 uncalibrated preregistered rows only, omitting Metaculus baselines, ClinicalTrials.gov anchors, and retrospective 0/1 scoring controls.",
+      "Include only failed Neuralink 2020 human-implant timeline claims (base rate 0.0, undefined BSS) and fabricate Metaculus crowd medians for HTTP-403 questions like #40281."
+    ],
+    "recommended_option": "(Recommended) Append 26-29 Git-SHA-anchored rows (parent SHA before Tick 2 commit; strictly academic non-investment-advice) in cognitive_bandwidth_and_bci (88 -> 114-117, lines 1-88 immutable): 17 ai_research_preregistered unresolved forward rows (8 Pillar A BCI throughput/FDA + 4 Pillar B wall-socket bits/J, TTFT, RULER & reading + 5 Pillar C RCT productivity, deskilling/amplification & calibration across all 4 forward horizon buckets) + 9-12 external & balanced retrospective rows (4-5 paced Metaculus SSR baselines #23937/#372/#4319/#2955 and optional #4966; 4-5 balanced retrospective_scored rows with >=2 resolved 0 and >=2 resolved 1 for Neuralink 2020 [0], METR ex-ante +24% [0], Neuralink PRIME 2024 [1], Synchron SWITCH 2023 [1], and optional MC #9551 [1]; 1 pending frontier_lab baseline).",
+    "chosen_option": "(Recommended) Append 26-29 Git-SHA-anchored rows (parent SHA before Tick 2 commit; strictly academic non-investment-advice) in cognitive_bandwidth_and_bci (88 -> 114-117, lines 1-88 immutable): 17 ai_research_preregistered unresolved forward rows (8 Pillar A BCI throughput/FDA + 4 Pillar B wall-socket bits/J, TTFT, RULER & reading + 5 Pillar C RCT productivity, deskilling/amplification & calibration across all 4 forward horizon buckets) + 9-12 external & balanced retrospective rows (4-5 paced Metaculus SSR baselines #23937/#372/#4319/#2955 and optional #4966; 4-5 balanced retrospective_scored rows with >=2 resolved 0 and >=2 resolved 1 for Neuralink 2020 [0], METR ex-ante +24% [0], Neuralink PRIME 2024 [1], Synchron SWITCH 2023 [1], and optional MC #9551 [1]; 1 pending frontier_lab baseline).",
+    "rationale": "Directly operationalizes P8.05's H2/H3/H5 falsification axes alongside clinical BCI throughput (bits/s), pairs directly against live-paced Metaculus SSR questions, avoids BSS degeneracy with balanced 0/1 retrospective anchors (2/4 base rate + [0.70, 0.80, 0.90] qualitative sensitivity sweep), and honestly excludes HTTP-403 #40281 without bypass.",
+    "reversibility": "easy",
+    "affected_files": [
+      "data/audits/forecasts.jsonl",
+      "data/registries/orgs.yaml",
+      "data/observations/sources.jsonl",
+      "data/audits/prisma-logs.jsonl"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P8.06",
+    "phase": 8,
+    "recorded_at": "2026-12-29T18:48:00Z",
+    "question_id": "P8.06-Q3",
+    "topic": "Zero-Auth Adapter #62 (cognition-forecasts.ts), SQLite View #70 & score-forecasts cognitionSlice",
+    "question": "Should P8.06 ingest its BCI/ClinicalTrials/Metaculus primary sources via a registered zero-auth offline-replayable adapter and expose Ring 3C scoring inside score-forecasts + View #70, or insert sources manually and split scoring into a separate CLI?",
+    "options": [
+      "(Recommended) Register zero-auth Adapter #62 (packages/pipeline/src/adapters/cognition-forecasts.ts, providers.yaml 66 -> 67, sources only, HISTORICAL_DATE_FLOOR='1900-01-01') fetching 21 DOI-locked OpenAlex CC0 works (17,975 cites) + 4 ClinicalTrials.gov v2 JSON trials + 5-6 paced Metaculus SSR HTML pages (minIntervalMs 2200, maxConcurrent 1, >100 KB & recency_weighted check, honest null SHA on WAF/challenge, zero bypass), 0 URL collisions (dup_urls=4), 1 PRISMA paper_8 log (164 -> 165), 0-diff offline replay. Append SQLite View #70 v_cognition_forecast_scorecard (69 -> 70 SQL / 70 -> 71 JSON; pipeline.test.ts:143 -> 71). Extend forecast-scorer.ts (FORECAST_DOMAINS 9 -> 10, RING3C_FORECAST_DOMAINS, schemaVersion 'v3-ring3c', cognitionSlice, zero grand mean, assertFiniteJson) and update index.ts & forecast-scorer.test.ts.",
+      "Append src-p806-* rows manually into sources.jsonl without registering a zero-auth adapter, losing V02-offline-adapter-replay reproducibility and parser tests.",
+      "Create a standalone score-cognition-forecasts CLI disconnected from score-forecasts, fragmenting proper-scoring and Murphy decomposition logic across two modules."
+    ],
+    "recommended_option": "(Recommended) Register zero-auth Adapter #62 (packages/pipeline/src/adapters/cognition-forecasts.ts, providers.yaml 66 -> 67, sources only, HISTORICAL_DATE_FLOOR='1900-01-01') fetching 21 DOI-locked OpenAlex CC0 works (17,975 cites) + 4 ClinicalTrials.gov v2 JSON trials + 5-6 paced Metaculus SSR HTML pages (minIntervalMs 2200, maxConcurrent 1, >100 KB & recency_weighted check, honest null SHA on WAF/challenge, zero bypass), 0 URL collisions (dup_urls=4), 1 PRISMA paper_8 log (164 -> 165), 0-diff offline replay. Append SQLite View #70 v_cognition_forecast_scorecard (69 -> 70 SQL / 70 -> 71 JSON; pipeline.test.ts:143 -> 71). Extend forecast-scorer.ts (FORECAST_DOMAINS 9 -> 10, RING3C_FORECAST_DOMAINS, schemaVersion 'v3-ring3c', cognitionSlice, zero grand mean, assertFiniteJson) and update index.ts & forecast-scorer.test.ts.",
+    "chosen_option": "(Recommended) Register zero-auth Adapter #62 (packages/pipeline/src/adapters/cognition-forecasts.ts, providers.yaml 66 -> 67, sources only, HISTORICAL_DATE_FLOOR='1900-01-01') fetching 21 DOI-locked OpenAlex CC0 works (17,975 cites) + 4 ClinicalTrials.gov v2 JSON trials + 5-6 paced Metaculus SSR HTML pages (minIntervalMs 2200, maxConcurrent 1, >100 KB & recency_weighted check, honest null SHA on WAF/challenge, zero bypass), 0 URL collisions (dup_urls=4), 1 PRISMA paper_8 log (164 -> 165), 0-diff offline replay. Append SQLite View #70 v_cognition_forecast_scorecard (69 -> 70 SQL / 70 -> 71 JSON; pipeline.test.ts:143 -> 71). Extend forecast-scorer.ts (FORECAST_DOMAINS 9 -> 10, RING3C_FORECAST_DOMAINS, schemaVersion 'v3-ring3c', cognitionSlice, zero grand mean, assertFiniteJson) and update index.ts & forecast-scorer.test.ts.",
+    "rationale": "Emitting sources only from Adapter #62 replicates the zero-diff replay contract proven in Adapters #59 and #61, pacing Metaculus SSR prevents ~5.4 KB burst rate-limit shells without bypassing any block, and View #70 + cognitionSlice keep all proper-scoring math centralized for Observatory Lens 10.",
+    "reversibility": "moderate",
+    "affected_files": [
+      "packages/pipeline/src/adapters/cognition-forecasts.ts",
+      "packages/pipeline/src/index.ts",
+      "packages/pipeline/src/rate-limiter.ts",
+      "packages/pipeline/test/cognition-forecasts.test.ts",
+      "data/registries/providers.yaml",
+      "packages/cli/src/db-builder.ts",
+      "packages/cli/src/forecast-scorer.ts",
+      "packages/cli/src/index.ts",
+      "packages/cli/test/forecast-scorer.test.ts",
+      "packages/cli/test/pipeline.test.ts"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P8.06",
+    "phase": 8,
+    "recorded_at": "2026-12-29T18:48:00Z",
+    "question_id": "P8.06-Q4",
+    "topic": "Validator Pass 4bj (7 Ring 3C Forecast Invariants + >=8 Negative Tests) Preserving Passes 4af, 4ao & 4bi",
+    "question": "Which mechanical CI invariants should Validator Pass 4bj enforce specifically for Ring 3C cognitive_bandwidth_and_bci forecasts, src-p806-* provenance, Paper X Finding #94, and the monograph without disturbing Pass 4af, 4ao, or 4bi?",
+    "options": [
+      "(Recommended) Keep Passes 4af, 4ao, and 4bi 100% intact, and append Pass 4bj (gated on ring3cForecasts.length > 0) enforcing 7 guards (+ >=8 negative tests in pipeline.test.ts): (1) >=15 preregistered spanning 4 forward horizon buckets + >=4 external across >=2 external types; (2) unique non-null question_cluster_id + >=3 paired clusters; (3) >=2 resolved 0 AND >=2 resolved 1 within cognitive_bandwidth_and_bci; (4) linked_blocker_ids >= 1, linked_regime_ids >= 1, strict low < p < high, zero pop-neuroscience myths; (5) >=24 src-p806-* sources (0 dup URLs, 0 bare-root, 0 synthetic/repeated SHAs, safe storage_mode, 100% linked); (6) Finding #94 strictly src-p806-* isolated, rings incl. '3C' + >=2 others, length guards, zero pop-myths/bash-$; (7) monograph exists, >=8,000 bytes, clean encoding, zero file:// or bash-$, required anchors.",
+      "Rely solely on Pass 4af without Ring 3C horizon-coverage, balanced 2/2 retrospective, strict probability-band, src-p806-* linkage, or Finding #94 isolation guards.",
+      "Fold cognitive_bandwidth_and_bci into Pass 4ao, conflating Ring 2B robotics invariants with Ring 3C BCI/cognition invariants."
+    ],
+    "recommended_option": "(Recommended) Keep Passes 4af, 4ao, and 4bi 100% intact, and append Pass 4bj (gated on ring3cForecasts.length > 0) enforcing 7 guards (+ >=8 negative tests in pipeline.test.ts): (1) >=15 preregistered spanning 4 forward horizon buckets + >=4 external across >=2 external types; (2) unique non-null question_cluster_id + >=3 paired clusters; (3) >=2 resolved 0 AND >=2 resolved 1 within cognitive_bandwidth_and_bci; (4) linked_blocker_ids >= 1, linked_regime_ids >= 1, strict low < p < high, zero pop-neuroscience myths; (5) >=24 src-p806-* sources (0 dup URLs, 0 bare-root, 0 synthetic/repeated SHAs, safe storage_mode, 100% linked); (6) Finding #94 strictly src-p806-* isolated, rings incl. '3C' + >=2 others, length guards, zero pop-myths/bash-$; (7) monograph exists, >=8,000 bytes, clean encoding, zero file:// or bash-$, required anchors.",
+    "chosen_option": "(Recommended) Keep Passes 4af, 4ao, and 4bi 100% intact, and append Pass 4bj (gated on ring3cForecasts.length > 0) enforcing 7 guards (+ >=8 negative tests in pipeline.test.ts): (1) >=15 preregistered spanning 4 forward horizon buckets + >=4 external across >=2 external types; (2) unique non-null question_cluster_id + >=3 paired clusters; (3) >=2 resolved 0 AND >=2 resolved 1 within cognitive_bandwidth_and_bci; (4) linked_blocker_ids >= 1, linked_regime_ids >= 1, strict low < p < high, zero pop-neuroscience myths; (5) >=24 src-p806-* sources (0 dup URLs, 0 bare-root, 0 synthetic/repeated SHAs, safe storage_mode, 100% linked); (6) Finding #94 strictly src-p806-* isolated, rings incl. '3C' + >=2 others, length guards, zero pop-myths/bash-$; (7) monograph exists, >=8,000 bytes, clean encoding, zero file:// or bash-$, required anchors.",
+    "rationale": "Locks every Ring 3C provenance, anti-pop-science, calibration balance, cluster pairing, and monograph hygiene requirement mechanically while leaving Pass 4af, Pass 4ao, and Pass 4bi untouched and minimal synthetic unit-test fixtures green.",
+    "reversibility": "moderate",
+    "affected_files": [
+      "packages/cli/src/validator.ts",
+      "packages/cli/test/pipeline.test.ts"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P8.06",
+    "phase": 8,
+    "recorded_at": "2026-12-29T18:48:00Z",
+    "question_id": "P8.06-Q5",
+    "topic": "Minimal orgs.yaml Additions, 9-Section Monograph, Paper X Finding #94 & Phase 8 (6/6) Closure",
+    "question": "How should P8.06 handle missing BCI org issuers, preserve cross-phase adapter replay isolation, author the capstone Ring 3C forecast monograph, and close Phase 8 implementation (6/6) ahead of Checkpoint 1?",
+    "options": [
+      "(Recommended) Preserve all 346 existing orgs & YAML comments in data/registries/orgs.yaml, appending only missing cited issuers (neuralink, synchron, plus paradromics if cited; reuse existing metaculus, metr, meta-ai). Keep data/synthesis/mechanisms.yaml (8), data/cognition/* (12 subsystems, 47 bandwidth rows), and content/audits/README.md untouched. Author 9-section content/cognition/preregistered-cognition-forecasts.md with Compliance Banner, 6 steelmanned counter-evidence pillars, qualitative [0.70, 0.80, 0.90] Brier sensitivity sweep, and append-only v2 policy. Append Paper X Finding #94 (policy_or_macro_verdict, E5_STRUCTURAL_ESTIMATE, strictly src-p806-* isolated), update ATTRIBUTION.md and AGENTS.md, and mark P8.06 [x] in ROADMAP.md (6/6 complete ahead of Checkpoint 1).",
+      "Cite Phase 3/4 or src-p801..p805-* source IDs inside Finding #94, risking ring1b-cards replay drift and breaking P8.06 source isolation.",
+      "Edit content/audits/README.md and data/synthesis/mechanisms.yaml during P8.06, breaking packages/cli/test/pipeline.test.ts:8051 and pre-empting Phase 8 Convergence W3/W4."
+    ],
+    "recommended_option": "(Recommended) Preserve all 346 existing orgs & YAML comments in data/registries/orgs.yaml, appending only missing cited issuers (neuralink, synchron, plus paradromics if cited; reuse existing metaculus, metr, meta-ai). Keep data/synthesis/mechanisms.yaml (8), data/cognition/* (12 subsystems, 47 bandwidth rows), and content/audits/README.md untouched. Author 9-section content/cognition/preregistered-cognition-forecasts.md with Compliance Banner, 6 steelmanned counter-evidence pillars, qualitative [0.70, 0.80, 0.90] Brier sensitivity sweep, and append-only v2 policy. Append Paper X Finding #94 (policy_or_macro_verdict, E5_STRUCTURAL_ESTIMATE, strictly src-p806-* isolated), update ATTRIBUTION.md and AGENTS.md, and mark P8.06 [x] in ROADMAP.md (6/6 complete ahead of Checkpoint 1).",
+    "chosen_option": "(Recommended) Preserve all 346 existing orgs & YAML comments in data/registries/orgs.yaml, appending only missing cited issuers (neuralink, synchron, plus paradromics if cited; reuse existing metaculus, metr, meta-ai). Keep data/synthesis/mechanisms.yaml (8), data/cognition/* (12 subsystems, 47 bandwidth rows), and content/audits/README.md untouched. Author 9-section content/cognition/preregistered-cognition-forecasts.md with Compliance Banner, 6 steelmanned counter-evidence pillars, qualitative [0.70, 0.80, 0.90] Brier sensitivity sweep, and append-only v2 policy. Append Paper X Finding #94 (policy_or_macro_verdict, E5_STRUCTURAL_ESTIMATE, strictly src-p806-* isolated), update ATTRIBUTION.md and AGENTS.md, and mark P8.06 [x] in ROADMAP.md (6/6 complete ahead of Checkpoint 1).",
+    "rationale": "Mirrors P5.09-Q5 and P8.05-Q5: protects all certified Phase 2-7 and P8.01-P8.05 boundaries (0 digest drift, 0 unlinked Wave 2 digests, pipeline.test.ts:8051 intact) while closing Phase 8 implementation (6/6) cleanly for Checkpoint 1 and Convergence W1-W4.",
+    "reversibility": "easy",
+    "affected_files": [
+      "data/registries/orgs.yaml",
+      "content/cognition/preregistered-cognition-forecasts.md",
+      "data/synthesis/findings.jsonl",
+      "ATTRIBUTION.md",
+      "AGENTS.md",
+      "ROADMAP.md"
+    ],
+    "user_override_applied": false
   }
 ]
