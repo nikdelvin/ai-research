@@ -564,7 +564,7 @@
   endpoint_or_url: "https://www.rug.nl/ggdc/productivity/pwt/"
   canonical_targets: ["metascience_tfp"]
   refresh_cadence: annual
-  caveats: "Macroeconomic Total Factor Productivity (TFP) ground truth for testing AI Solow Paradox 2.0."
+  caveats: "PWT 11.0 (doi:10.34894/FABVLR, published 2025-10-07, CC-BY-4.0) via DataverseNL file 554105 (pwt110.xlsx, GET redirect follow; HEAD 403). Sheet 'Data' holds 13,690 rows across 185 economies (1950-2023; rtfpna 2021=1.0, ctfp USA=1.0), verified exact vs FRED RTFPNAUSA632NRUG. Never splice post-2023 BLS private nonfarm XG (2017=100, 1948-2025) onto economy-wide PWT rtfpna. Paired in metascience-minerals with FDA CDER 1985-2025 XLSX + 2026 HTML, WB WDI (quarantines upstream WLD 2005-2016 GB.XPD.RSDV.GD.ZS 12.7M%-139.7M% corruption to null), OECD MSTI v1.3 TWN backfill (G/PT_B1GQ & T_RS/FTE div. PWT pop), FRED PATENTUSALLTOTAL, and Park et al. 2023 (arXiv:2106.11184) Table 3 CD5 explicitly paired with 2023-2026 bias critiques (Macher, Holst, Petersen)."
 
 - id: usgs-minerals
   name: "USGS Mineral Commodity Summaries"
@@ -576,7 +576,7 @@
   endpoint_or_url: "https://www.usgs.gov/centers/national-minerals-information-center"
   canonical_targets: ["supply_chokepoints"]
   refresh_cadence: annual
-  caveats: "Global concentration and production shares for copper, gallium, germanium, and semiconductor inputs."
+  caveats: "USGS MCS 2026 Data Release (doi:10.5066/P1WKQ63T, ScienceBase 696a75d5d4be0228872d3bf8, Public-Domain). MCS2026_Commodities_Data.csv (8,886 rows) is Windows-1252 encoded — MUST decode via new TextDecoder('windows-1252') to avoid U+FFFD on em/en-dashes. Gallium 2025 named sum (909,000 kg) exceeds rounded World total (900,000 kg) and Fluorspar (10,240 kt vs 10,000 kt) — guard shares via denom=max(worldTotal, observedSum). Named-country HHI is a conservative lower bound excluding 'Other countries'. Upstream T7 has typos ('Leading_source_precent_world', 'Rare earths (compounds and metals)9')."
 
 # Tier B — Optional .env-Gated Enriched Providers
 - id: artificial-analysis

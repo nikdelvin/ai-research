@@ -9843,6 +9843,559 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     }
   }
 
+  // Pass 4bb: Phase 7 / P7.05 Metascience TFP (PWT 11.0, BLS XG, FDA CDER 1985-2026, Park Table 3 CD5),
+  // USGS MCS 2026 5-node mineral HHI refresh, src-p705-* provenance hygiene, dossier & Paper X Finding #87 lock
+  const p705Findings = parsed.synthesis_findings.filter((row) => row.step_id === 'P7.05')
+  const p705AnyPopulated =
+    parsed.metascience_tfp.some((row) => typeof row.record_id === 'string' && row.record_id.startsWith('meta-')) ||
+    parsed.supply_chokepoints.some(
+      (row) => row.usgs_mineral_audit_edition !== null && row.usgs_mineral_audit_edition !== undefined
+    ) ||
+    p705Findings.length > 0
+  if (p705AnyPopulated) {
+    const p4bbRequiredEntities = [
+      'AU',
+      'BR',
+      'CA',
+      'CH',
+      'CN',
+      'DE',
+      'ES',
+      'EU',
+      'FR',
+      'GB',
+      'GLOBAL',
+      'ID',
+      'IL',
+      'IN',
+      'IT',
+      'JP',
+      'KR',
+      'MX',
+      'NL',
+      'PL',
+      'RU',
+      'SE',
+      'SG',
+      'TW',
+      'US'
+    ]
+    const p4bbAuditedSpofIds = new Set([
+      'copper-supply',
+      'gallium-germanium',
+      'japan-wafers-photoresists',
+      'ndfeb-rare-earth-magnets',
+      'spruce-pine-quartz'
+    ])
+    const p4bbSpofsRequiringNumericShare = new Set([
+      'copper-supply',
+      'gallium-germanium',
+      'japan-wafers-photoresists',
+      'ndfeb-rare-earth-magnets'
+    ])
+
+    const p4bbMetaRows = parsed.metascience_tfp
+    if (p4bbMetaRows.length < 1600) {
+      errors.push({
+        pass: 'policy',
+        table: 'metascience_tfp',
+        location: loaded.metascience_tfp.filePath,
+        message: `Pass 4bb metascience_tfp coverage violation: expected >= 1600 rows, got ${p4bbMetaRows.length}`
+      })
+    }
+
+    const p4bbSeenIds = new Set<string>()
+    const p4bbSeenPrefixKey = new Set<string>()
+    const p4bbEntitiesSeen = new Set<string>()
+    const p4bbEpochYears = new Set<number>()
+    let p4bbUs2021Pwt: number | null = null
+    let p4bbUs2017Bls: number | null = null
+    let p4bbUs2025Fda: number | null = null
+    let p4bbUs2026Fda: number | null = null
+
+    for (let i = 0; i < p4bbMetaRows.length; i += 1) {
+      const row = p4bbMetaRows[i]
+      if (!row) continue
+      const rid = String(row.record_id ?? i)
+      const loc = `${loaded.metascience_tfp.filePath}#${rid}`
+      if (p4bbSeenIds.has(rid)) {
+        errors.push({
+          pass: 'policy',
+          table: 'metascience_tfp',
+          location: loc,
+          message: `Pass 4bb duplicate record_id "${rid}"`
+        })
+      }
+      p4bbSeenIds.add(rid)
+
+      const iso2 = String(row.country_iso2 ?? '')
+      const year = typeof row.year === 'number' ? row.year : -1
+      p4bbEntitiesSeen.add(iso2)
+
+      const prefix = rid.startsWith('epoch-acad-share-') ? 'epoch' : rid.startsWith('meta-') ? 'meta' : 'other'
+      const pKey = `${prefix}:${iso2}:${year}`
+      if (p4bbSeenPrefixKey.has(pKey)) {
+        errors.push({
+          pass: 'policy',
+          table: 'metascience_tfp',
+          location: loc,
+          message: `Pass 4bb duplicate (prefix, country_iso2, year) key "${pKey}"`
+        })
+      }
+      p4bbSeenPrefixKey.add(pKey)
+
+      if (prefix === 'epoch' && iso2 === 'GLOBAL') {
+        p4bbEpochYears.add(year)
+        continue
+      }
+
+      if (year < 1950 || year > 2026) {
+        errors.push({
+          pass: 'policy',
+          table: 'metascience_tfp',
+          location: loc,
+          message: `Pass 4bb year bound violation: ${year} outside [1950, 2026]`
+        })
+      }
+
+      const metricValues = [
+        row.tfp_index,
+        row.tfp_level_vs_us,
+        row.bls_us_nonfarm_tfp_index_2017_100,
+        row.rd_spend_pct_gdp,
+        row.researchers_per_million,
+        row.novel_fda_nme_approvals,
+        row.resident_patent_applications,
+        row.nonresident_patent_applications,
+        row.uspto_utility_patents_granted,
+        row.patent_cd_disruptiveness_index,
+        row.paper_cd_disruptiveness_index,
+        row.academic_share_of_frontier_ai_pct,
+        row.industry_academic_collab_share_pct
+      ]
+      if (metricValues.every((v) => v === null || v === undefined)) {
+        errors.push({
+          pass: 'policy',
+          table: 'metascience_tfp',
+          location: loc,
+          message: `Pass 4bb all-null metric row violation on "${rid}"`
+        })
+      }
+
+      // World Bank WDI R&D % GDP plausibility guard (blocks upstream WLD 2005-2016 12.7M%-139.7M% corruption)
+      if (typeof row.rd_spend_pct_gdp === 'number' && (row.rd_spend_pct_gdp < 0 || row.rd_spend_pct_gdp > 15)) {
+        errors.push({
+          pass: 'policy',
+          table: 'metascience_tfp',
+          location: loc,
+          message: `Pass 4bb R&D % GDP bound violation on "${rid}": ${row.rd_spend_pct_gdp} outside [0, 15]`
+        })
+      }
+
+      // Zero-splice PWT 11.0 guard
+      if (row.tfp_index !== null && row.tfp_index !== undefined) {
+        if (year > 2023) {
+          errors.push({
+            pass: 'policy',
+            table: 'metascience_tfp',
+            location: loc,
+            message: `Pass 4bb PWT 11.0 zero-splice violation: tfp_index must be null for year > 2023 (got year=${year})`
+          })
+        }
+        if (row.tfp_basis !== 'pwt_11_0_rtfpna_2021_1') {
+          errors.push({
+            pass: 'policy',
+            table: 'metascience_tfp',
+            location: loc,
+            message: `Pass 4bb PWT tfp_basis violation: expected "pwt_11_0_rtfpna_2021_1", got "${String(row.tfp_basis)}"`
+          })
+        }
+        if (iso2 === 'US' && year === 2021 && typeof row.tfp_index === 'number') {
+          p4bbUs2021Pwt = row.tfp_index
+        }
+      }
+
+      // US-only BLS XG guard
+      if (row.bls_us_nonfarm_tfp_index_2017_100 !== null && row.bls_us_nonfarm_tfp_index_2017_100 !== undefined) {
+        if (iso2 !== 'US') {
+          errors.push({
+            pass: 'policy',
+            table: 'metascience_tfp',
+            location: loc,
+            message: `Pass 4bb BLS XG scope violation: bls_us_nonfarm_tfp_index_2017_100 allowed only on US (got ${iso2})`
+          })
+        }
+        if (iso2 === 'US' && year === 2017 && typeof row.bls_us_nonfarm_tfp_index_2017_100 === 'number') {
+          p4bbUs2017Bls = row.bls_us_nonfarm_tfp_index_2017_100
+        }
+      }
+
+      // FDA NDA/BLA parity guard
+      if (row.novel_fda_nme_approvals !== null && row.novel_fda_nme_approvals !== undefined) {
+        const total = typeof row.novel_fda_nme_approvals === 'number' ? row.novel_fda_nme_approvals : null
+        const nda = typeof row.fda_cder_nda_approvals === 'number' ? row.fda_cder_nda_approvals : null
+        const bla = typeof row.fda_cder_bla_approvals === 'number' ? row.fda_cder_bla_approvals : null
+        if (iso2 === 'US' && year >= 1985 && year <= 2025) {
+          if (total === null || nda === null || bla === null || nda + bla !== total) {
+            errors.push({
+              pass: 'policy',
+              table: 'metascience_tfp',
+              location: loc,
+              message: `Pass 4bb FDA NDA+BLA parity violation: total=${String(total)}, nda=${String(nda)}, bla=${String(bla)}`
+            })
+          }
+          if (year === 2025) p4bbUs2025Fda = total
+        } else if (iso2 === 'US' && year === 2026) {
+          p4bbUs2026Fda = total
+          if (nda !== null || bla !== null) {
+            errors.push({
+              pass: 'policy',
+              table: 'metascience_tfp',
+              location: loc,
+              message: `Pass 4bb FDA 2026 honest-null NDA/BLA violation: expected null, got nda=${String(nda)}, bla=${String(bla)}`
+            })
+          }
+        }
+      }
+
+      // CD-index basis caveat lock
+      const hasCd =
+        (row.patent_cd_disruptiveness_index !== null && row.patent_cd_disruptiveness_index !== undefined) ||
+        (row.paper_cd_disruptiveness_index !== null && row.paper_cd_disruptiveness_index !== undefined)
+      if (hasCd && (row.cd_index_basis === null || row.cd_index_basis === undefined)) {
+        errors.push({
+          pass: 'policy',
+          table: 'metascience_tfp',
+          location: loc,
+          message: `Pass 4bb CD-index basis violation: non-null CD index requires non-null cd_index_basis on "${rid}"`
+        })
+      }
+    }
+
+    for (const req of p4bbRequiredEntities) {
+      if (!p4bbEntitiesSeen.has(req)) {
+        errors.push({
+          pass: 'policy',
+          table: 'metascience_tfp',
+          location: loaded.metascience_tfp.filePath,
+          message: `Pass 4bb missing required entity "${req}" in metascience_tfp`
+        })
+      }
+    }
+    for (let y = 2017; y <= 2026; y += 1) {
+      if (!p4bbEpochYears.has(y)) {
+        errors.push({
+          pass: 'policy',
+          table: 'metascience_tfp',
+          location: loaded.metascience_tfp.filePath,
+          message: `Pass 4bb legacy Epoch overlay violation: missing epoch-acad-share-global-${y}`
+        })
+      }
+    }
+    if (p4bbUs2021Pwt === null || p4bbUs2021Pwt < 0.999 || p4bbUs2021Pwt > 1.001) {
+      errors.push({
+        pass: 'policy',
+        table: 'metascience_tfp',
+        location: `${loaded.metascience_tfp.filePath}#meta-us-2021`,
+        message: `Pass 4bb PWT 2021=1.0 base check violation: got ${String(p4bbUs2021Pwt)}`
+      })
+    }
+    if (p4bbUs2017Bls === null || p4bbUs2017Bls < 99.9 || p4bbUs2017Bls > 100.1) {
+      errors.push({
+        pass: 'policy',
+        table: 'metascience_tfp',
+        location: `${loaded.metascience_tfp.filePath}#meta-us-2017`,
+        message: `Pass 4bb BLS 2017=100 base check violation: got ${String(p4bbUs2017Bls)}`
+      })
+    }
+    if (p4bbUs2025Fda !== 46) {
+      errors.push({
+        pass: 'policy',
+        table: 'metascience_tfp',
+        location: `${loaded.metascience_tfp.filePath}#meta-us-2025`,
+        message: `Pass 4bb FDA 2025 cross-check violation: expected 46, got ${String(p4bbUs2025Fda)}`
+      })
+    }
+    if (p4bbUs2026Fda === null || p4bbUs2026Fda < 50) {
+      errors.push({
+        pass: 'policy',
+        table: 'metascience_tfp',
+        location: `${loaded.metascience_tfp.filePath}#meta-us-2026`,
+        message: `Pass 4bb FDA 2026 floor violation: expected >= 50, got ${String(p4bbUs2026Fda)}`
+      })
+    }
+
+    // USGS MCS 2026 5-node refresh guard
+    const p4bbSeenAuditedSpofs = new Set<string>()
+    for (let i = 0; i < parsed.supply_chokepoints.length; i += 1) {
+      const row = parsed.supply_chokepoints[i]
+      if (!row) continue
+      const cpId = String(row.id ?? i)
+      if (cpId.startsWith('p4u-') || !p4bbAuditedSpofIds.has(cpId)) continue
+      p4bbSeenAuditedSpofs.add(cpId)
+      const loc = `${loaded.supply_chokepoints.filePath}#${cpId}`
+      if (row.usgs_mineral_audit_edition !== 'MCS2026') {
+        errors.push({
+          pass: 'policy',
+          table: 'supply_chokepoints',
+          location: loc,
+          message: `Pass 4bb USGS edition violation: expected "MCS2026" on "${cpId}", got "${String(row.usgs_mineral_audit_edition)}"`
+        })
+      }
+      const summary = typeof row.usgs_mineral_audit_summary === 'string' ? row.usgs_mineral_audit_summary.trim() : ''
+      if (summary.length === 0 || summary.includes('\uFFFD')) {
+        errors.push({
+          pass: 'policy',
+          table: 'supply_chokepoints',
+          location: loc,
+          message: `Pass 4bb USGS summary/encoding violation on "${cpId}" (empty or U+FFFD)`
+        })
+      }
+      const srcIds = Array.isArray(row.usgs_mineral_source_ids)
+        ? row.usgs_mineral_source_ids.filter((v): v is string => typeof v === 'string')
+        : []
+      if (srcIds.length === 0 || srcIds.some((sid) => !sid.startsWith('src-p705-'))) {
+        errors.push({
+          pass: 'policy',
+          table: 'supply_chokepoints',
+          location: loc,
+          message: `Pass 4bb usgs_mineral_source_ids isolation violation: "${cpId}" must cite >= 1 "src-p705-*" source only (got ${JSON.stringify(srcIds)})`
+        })
+      }
+      const mineShare = typeof row.usgs_mine_top_share_pct === 'number' ? row.usgs_mine_top_share_pct : null
+      const mineHhi = typeof row.usgs_mine_hhi_0_to_10000 === 'number' ? row.usgs_mine_hhi_0_to_10000 : null
+      const refShare = typeof row.usgs_refining_top_share_pct === 'number' ? row.usgs_refining_top_share_pct : null
+      const refHhi = typeof row.usgs_refining_hhi_0_to_10000 === 'number' ? row.usgs_refining_hhi_0_to_10000 : null
+      for (const [label, share, hhi] of [
+        ['mine', mineShare, mineHhi],
+        ['refining', refShare, refHhi]
+      ] as const) {
+        if (share !== null && (share < 0 || share > 100)) {
+          errors.push({
+            pass: 'policy',
+            table: 'supply_chokepoints',
+            location: loc,
+            message: `Pass 4bb USGS ${label} share bound violation on "${cpId}": ${share} outside [0, 100]`
+          })
+        }
+        if (hhi !== null && (hhi < 0 || hhi > 10_000)) {
+          errors.push({
+            pass: 'policy',
+            table: 'supply_chokepoints',
+            location: loc,
+            message: `Pass 4bb USGS ${label} HHI bound violation on "${cpId}": ${hhi} outside [0, 10000]`
+          })
+        }
+      }
+      if (p4bbSpofsRequiringNumericShare.has(cpId) && mineShare === null && refShare === null) {
+        errors.push({
+          pass: 'policy',
+          table: 'supply_chokepoints',
+          location: loc,
+          message: `Pass 4bb USGS share completeness violation: "${cpId}" requires mine or refining share`
+        })
+      }
+    }
+    for (const reqSpof of p4bbAuditedSpofIds) {
+      if (!p4bbSeenAuditedSpofs.has(reqSpof)) {
+        errors.push({
+          pass: 'policy',
+          table: 'supply_chokepoints',
+          location: loaded.supply_chokepoints.filePath,
+          message: `Pass 4bb missing audited USGS SPOF node "${reqSpof}"`
+        })
+      }
+    }
+
+    // src-p705-* provenance hygiene
+    const p4bbAllUrlOwners = new Map<string, string[]>()
+    for (const row of parsed.sources) {
+      const url = typeof row.canonical_url === 'string' ? row.canonical_url : ''
+      if (url.length === 0) continue
+      const owners = p4bbAllUrlOwners.get(url) ?? []
+      owners.push(String(row.source_id ?? '?'))
+      p4bbAllUrlOwners.set(url, owners)
+    }
+    const p4bbSources = parsed.sources.filter(
+      (row) => typeof row.source_id === 'string' && row.source_id.startsWith('src-p705-')
+    )
+    if (p4bbSources.length < 15) {
+      errors.push({
+        pass: 'policy',
+        table: 'sources',
+        location: loaded.sources.filePath,
+        message: `Pass 4bb src-p705-* provenance violation: expected >= 15 sources, got ${p4bbSources.length}`
+      })
+    }
+    for (const row of p4bbSources) {
+      const sid = String(row.source_id ?? '?')
+      const loc = `${loaded.sources.filePath}#${sid}`
+      const url = typeof row.canonical_url === 'string' ? row.canonical_url : ''
+      const owners = p4bbAllUrlOwners.get(url) ?? []
+      if (owners.length > 1) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4bb src-p705-* duplicate URL violation: "${url}" shared by ${owners.join(', ')}`
+        })
+      }
+      try {
+        if (new URL(url).pathname === '/') {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message: `Pass 4bb src-p705-* bare-root URL violation: "${url}"`
+          })
+        }
+      } catch {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4bb src-p705-* invalid URL: "${url}"`
+        })
+      }
+      const isValidMode =
+        row.storage_mode === 'metadata_only' ||
+        (row.storage_mode === 'full_markdown_snapshot' && PERMISSIVE_SNAPSHOT_SET.has(String(row.license_spdx ?? '')))
+      if (!isValidMode) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4bb src-p705-* provenance violation: invalid storage_mode "${String(row.storage_mode)}"`
+        })
+      }
+      if (typeof row.content_sha256 !== 'string' || !/^[a-f0-9]{64}$/.test(row.content_sha256)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4bb src-p705-* SHA-256 violation: expected lowercase 64-hex content_sha256 on "${sid}"`
+        })
+      } else {
+        const syntheticHash = createHash('sha256')
+          .update(
+            JSON.stringify({
+              canonical_url: row.canonical_url,
+              source_kind: row.source_kind,
+              title: row.title,
+              authors_or_org: row.authors_or_org,
+              published_at: row.published_at
+            })
+          )
+          .digest('hex')
+        if (row.content_sha256 === syntheticHash) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message:
+              'Pass 4bb src-p705-* zero-synthetic-JSON-SHA guard violation: content_sha256 matches synthetic JSON.stringify metadata hash'
+          })
+        }
+      }
+    }
+
+    const p4bbBashDollarRe = /(?:^|[\s(])[+-]?\.\d+[BMKT]\b/
+    const p4bbDossierRel = 'content/macro/metascience-tfp-and-critical-minerals-1950-2026.md'
+    const p4bbDossierAbs = join(rootDir, p4bbDossierRel)
+    if (!existsSync(p4bbDossierAbs)) {
+      errors.push({
+        pass: 'policy',
+        table: 'metascience_tfp',
+        location: p4bbDossierRel,
+        message: `Pass 4bb dossier lock violation: missing "${p4bbDossierRel}"`
+      })
+    } else {
+      const dossierText = readFileSync(p4bbDossierAbs, 'utf-8')
+      if (Buffer.byteLength(dossierText, 'utf-8') < 2000) {
+        errors.push({
+          pass: 'policy',
+          table: 'metascience_tfp',
+          location: p4bbDossierRel,
+          message: `Pass 4bb dossier lock violation: "${p4bbDossierRel}" is shorter than 2000 bytes`
+        })
+      }
+      if (dossierText.includes('\uFFFD')) {
+        errors.push({
+          pass: 'policy',
+          table: 'metascience_tfp',
+          location: p4bbDossierRel,
+          message: `Pass 4bb dossier encoding violation: replacement char U+FFFD found in "${p4bbDossierRel}"`
+        })
+      }
+      for (let i = 0; i < dossierText.length; i += 1) {
+        const code = dossierText.charCodeAt(i)
+        if ((code >= 0 && code <= 8) || code === 11 || code === 12 || (code >= 14 && code <= 31)) {
+          errors.push({
+            pass: 'policy',
+            table: 'metascience_tfp',
+            location: p4bbDossierRel,
+            message: `Pass 4bb dossier encoding violation: disallowed control char 0x${code.toString(16)} in "${p4bbDossierRel}"`
+          })
+          break
+        }
+      }
+      if (p4bbBashDollarRe.test(dossierText)) {
+        errors.push({
+          pass: 'policy',
+          table: 'metascience_tfp',
+          location: p4bbDossierRel,
+          message: `Pass 4bb dossier hygiene violation: bash-$-corrupted magnitude token in "${p4bbDossierRel}"`
+        })
+      }
+    }
+
+    if (p705Findings.length < 1) {
+      errors.push({
+        pass: 'policy',
+        table: 'synthesis_findings',
+        location: `${loaded.synthesis_findings.filePath}#P7.05`,
+        message: 'Pass 4bb Paper X finding lock violation: missing P7.05 finding in synthesis_findings'
+      })
+    }
+    for (const row of p705Findings) {
+      const fid = String(row.finding_id ?? '?')
+      const loc = `${loaded.synthesis_findings.filePath}#${fid}`
+      const srcIds = Array.isArray(row.source_ids)
+        ? row.source_ids.filter((v): v is string => typeof v === 'string')
+        : []
+      if (srcIds.length === 0 || srcIds.some((sid) => !sid.startsWith('src-p705-'))) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: loc,
+          message: `Pass 4bb Paper X P7.05 source isolation violation: all source_ids must start with "src-p705-" (got ${JSON.stringify(srcIds)})`
+        })
+      }
+      const counterEv =
+        typeof row.counter_evidence_and_limits === 'string' ? row.counter_evidence_and_limits.trim() : ''
+      const falsify = typeof row.falsification_trigger === 'string' ? row.falsification_trigger.trim() : ''
+      if (counterEv.length === 0 || falsify.length === 0) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: loc,
+          message:
+            'Pass 4bb Paper X P7.05 hygiene violation: requires non-empty counter_evidence_and_limits and falsification_trigger'
+        })
+      }
+      for (const [k, v] of Object.entries(row)) {
+        if (typeof v === 'string' && p4bbBashDollarRe.test(v)) {
+          errors.push({
+            pass: 'policy',
+            table: 'synthesis_findings',
+            location: `${loc}.${k}`,
+            message: `Pass 4bb Paper X P7.05 hygiene violation: bash-$-corrupted magnitude token in "${v.slice(0, 120)}"`
+          })
+        }
+      }
+    }
+  }
+
   const totalRows = Object.values(counts).reduce((acc, n) => acc + n, 0)
 
   return {

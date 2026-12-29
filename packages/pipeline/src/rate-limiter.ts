@@ -87,7 +87,14 @@ export const DEFAULT_PROVIDER_LIMITS: Readonly<Record<string, ProviderRateLimit>
   darpa: { minIntervalMs: 500, maxConcurrent: 1 },
   'ec-presscorner': { minIntervalMs: 400, maxConcurrent: 2 },
   'gov-uk': { minIntervalMs: 300, maxConcurrent: 2 },
-  usaspending: { minIntervalMs: 400, maxConcurrent: 2 }
+  usaspending: { minIntervalMs: 400, maxConcurrent: 2 },
+  'metascience-minerals': { minIntervalMs: 300, maxConcurrent: 2 },
+  'penn-world-table': { minIntervalMs: 500, maxConcurrent: 1 },
+  'dataverse-nl': { minIntervalMs: 500, maxConcurrent: 1 },
+  'fda-gov': { minIntervalMs: 400, maxConcurrent: 2 },
+  'usgs-sciencebase': { minIntervalMs: 400, maxConcurrent: 2 },
+  'bls-gov': { minIntervalMs: 400, maxConcurrent: 2 },
+  'oecd-msti': { minIntervalMs: 500, maxConcurrent: 1 }
 }
 
 const createAbortError = (signal: AbortSignal): Error => {

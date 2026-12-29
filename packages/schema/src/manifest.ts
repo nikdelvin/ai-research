@@ -782,7 +782,10 @@ export const DATASET_MANIFEST: readonly DatasetEntrySpec[] = [
     format: 'jsonl',
     primaryKey: 'record_id',
     schema: MetascienceTfpSeriesSchema,
-    fks: [{ field: 'source_id', targetTable: 'sources' }]
+    fks: [
+      { field: 'source_id', targetTable: 'sources' },
+      { field: 'secondary_source_ids', targetTable: 'sources', isArray: true }
+    ]
   },
   {
     table: 'defense_budgets',
@@ -806,7 +809,8 @@ export const DATASET_MANIFEST: readonly DatasetEntrySpec[] = [
     fks: [
       { field: 'upstream_dependency_ids', targetTable: 'supply_chokepoints', isArray: true },
       { field: 'primary_source_ids', targetTable: 'sources', isArray: true },
-      { field: 'china_parallel_source_ids', targetTable: 'sources', isArray: true }
+      { field: 'china_parallel_source_ids', targetTable: 'sources', isArray: true },
+      { field: 'usgs_mineral_source_ids', targetTable: 'sources', isArray: true }
     ],
     searchFields: {
       title: 'name',
@@ -827,7 +831,8 @@ export const DATASET_MANIFEST: readonly DatasetEntrySpec[] = [
         'notes',
         'china_parallel_status',
         'china_domestic_champions',
-        'china_parallel_assessment'
+        'china_parallel_assessment',
+        'usgs_mineral_audit_summary'
       ]
     }
   },

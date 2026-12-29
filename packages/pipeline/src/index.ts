@@ -25,6 +25,7 @@ import { jstMaddisonImfAdapter } from './adapters/jst-maddison-imf.ts'
 import { laborUnemploymentAdapter } from './adapters/labor-unemployment.ts'
 import { litellmHistoryAdapter } from './adapters/litellm-history.ts'
 import { lmarenaAdapter } from './adapters/lmarena.ts'
+import { metascienceMineralsAdapter } from './adapters/metascience-minerals.ts'
 import { metrAdapter } from './adapters/metr.ts'
 import { modelCardsAdapter } from './adapters/model-cards.ts'
 import { modelEnrichmentAdapter } from './adapters/model-enrichment.ts'
@@ -188,7 +189,8 @@ export const ADAPTER_REGISTRY: readonly SyncAdapter[] = [
   phase6CardsAdapter,
   jstMaddisonImfAdapter,
   unOecdAdapter,
-  sipriDefenseAdapter
+  sipriDefenseAdapter,
+  metascienceMineralsAdapter
 ]
 
 export const getAdapterById = (id: string): SyncAdapter | undefined => ADAPTER_REGISTRY.find((a) => a.id === id)
@@ -351,6 +353,7 @@ export * from './adapters/jst-maddison-imf.ts'
 export * from './adapters/labor-unemployment.ts'
 export * from './adapters/litellm-history.ts'
 export * from './adapters/lmarena.ts'
+export * from './adapters/metascience-minerals.ts'
 export * from './adapters/metr.ts'
 export * from './adapters/model-cards.ts'
 export * from './adapters/model-enrichment.ts'

@@ -204,7 +204,17 @@ export const SupplyChainChokepointSchema = z.object({
   china_gap_vs_frontier_years_low: z.number().nonnegative().nullable().default(null),
   china_gap_vs_frontier_years_high: z.number().nonnegative().nullable().default(null),
   china_parallel_assessment: z.string().min(1).nullable().default(null),
-  china_parallel_source_ids: z.array(SlugIdSchema).default([])
+  china_parallel_source_ids: z.array(SlugIdSchema).default([]),
+  usgs_mineral_audit_edition: z.string().min(1).nullable().default(null),
+  usgs_mine_top_country_iso2: CountryIso2Schema.nullable().default(null),
+  usgs_mine_top_share_pct: z.number().min(0).max(100).nullable().default(null),
+  usgs_mine_hhi_0_to_10000: z.number().min(0).max(10000).nullable().default(null),
+  usgs_refining_top_country_iso2: CountryIso2Schema.nullable().default(null),
+  usgs_refining_top_share_pct: z.number().min(0).max(100).nullable().default(null),
+  usgs_refining_hhi_0_to_10000: z.number().min(0).max(10000).nullable().default(null),
+  usgs_us_net_import_reliance_label: z.string().min(1).nullable().default(null),
+  usgs_mineral_audit_summary: z.string().min(1).nullable().default(null),
+  usgs_mineral_source_ids: z.array(SlugIdSchema).default([])
 })
 
 export const MetascienceTfpSeriesSchema = z.object({
@@ -218,7 +228,27 @@ export const MetascienceTfpSeriesSchema = z.object({
   patent_cd_disruptiveness_index: z.number().nullable().default(null),
   academic_share_of_frontier_ai_pct: z.number().min(0).max(100).nullable().default(null),
   industry_academic_collab_share_pct: z.number().min(0).max(100).nullable().default(null),
-  source_id: SlugIdSchema
+  source_id: SlugIdSchema,
+  tfp_level_vs_us: z.number().positive().nullable().default(null),
+  tfp_basis: z.enum(['pwt_11_0_rtfpna_2021_1']).nullable().default(null),
+  bls_us_nonfarm_tfp_index_2017_100: z.number().positive().nullable().default(null),
+  fda_cder_nda_approvals: z.number().int().nonnegative().nullable().default(null),
+  fda_cder_bla_approvals: z.number().int().nonnegative().nullable().default(null),
+  resident_patent_applications: z.number().int().nonnegative().nullable().default(null),
+  nonresident_patent_applications: z.number().int().nonnegative().nullable().default(null),
+  uspto_utility_patents_granted: z.number().int().nonnegative().nullable().default(null),
+  paper_cd_disruptiveness_index: z.number().nullable().default(null),
+  cd_index_basis: z
+    .enum([
+      'park_2023_raw_table3_wos_col1',
+      'park_2023_raw_table3_uspto_col5_uncorrected',
+      'park_2023_raw_table3_combined_uncorrected'
+    ])
+    .nullable()
+    .default(null),
+  rd_source_tag: z.enum(['wb_wdi_uis', 'oecd_msti_v1_3', 'wb_wdi_uis_and_oecd_msti']).nullable().default(null),
+  series_scope_notes: z.string().min(1).nullable().default(null),
+  secondary_source_ids: z.array(SlugIdSchema).default([])
 })
 
 export const SociologyIndicatorSchema = z.object({
@@ -266,4 +296,5 @@ export type DefenseGeopoliticsRecordInput = z.input<typeof DefenseGeopoliticsRec
 export type SupplyChainChokepoint = z.infer<typeof SupplyChainChokepointSchema>
 export type SupplyChainChokepointInput = z.input<typeof SupplyChainChokepointSchema>
 export type MetascienceTfpSeries = z.infer<typeof MetascienceTfpSeriesSchema>
+export type MetascienceTfpSeriesInput = z.input<typeof MetascienceTfpSeriesSchema>
 export type SociologyIndicator = z.infer<typeof SociologyIndicatorSchema>

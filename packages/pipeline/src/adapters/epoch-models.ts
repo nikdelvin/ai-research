@@ -1,6 +1,6 @@
 import type {
   EntityAlias,
-  MetascienceTfpSeries,
+  MetascienceTfpSeriesInput,
   ModelRelease,
   PrimarySource,
   TrainingComputeRecord
@@ -1118,7 +1118,7 @@ export const createEpochModelsAdapter = (urls: EpochModelsUrls = {}): SyncAdapte
 
       // Compute 2017-2026 global Academic vs. Industry Frontier Share from Notable AI Models
       const academicSeries = computeAcademicShareByYear(notableRows)
-      const metascienceRows: MetascienceTfpSeries[] = academicSeries.map((pt) => ({
+      const metascienceRows: MetascienceTfpSeriesInput[] = academicSeries.map((pt) => ({
         record_id: `epoch-acad-share-global-${pt.year}`,
         country_iso2: 'GLOBAL',
         year: pt.year,

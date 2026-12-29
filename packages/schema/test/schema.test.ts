@@ -29,6 +29,7 @@ import {
   HumanAiBandwidthBenchmarkSchema,
   KeyFigureSchema,
   MacroEconomicSeriesSchema,
+  MetascienceTfpSeriesSchema,
   NeuromodulatoryDriveSchema,
   NicheConstructionEquilibriumSchema,
   OccupationAutomationExposureSchema,
@@ -3693,5 +3694,103 @@ describe('@ai-research/schema governance and policy invariants', () => {
     expect(badStatus.success).toBe(false)
     expect(negGapLow.success).toBe(false)
     expect(negGapHigh.success).toBe(false)
+  })
+
+  test('MetascienceTfpSeriesSchema and SupplyChainChokepointSchema support backward-compat P7.05 additive fields', () => {
+    expect(DATASET_MANIFEST.length).toBe(59)
+    const legacyEpochRow = {
+      record_id: 'epoch-acad-share-global-2025',
+      country_iso2: 'GLOBAL' as const,
+      year: 2025,
+      tfp_index: null,
+      rd_spend_pct_gdp: null,
+      researchers_per_million: null,
+      novel_fda_nme_approvals: null,
+      patent_cd_disruptiveness_index: null,
+      academic_share_of_frontier_ai_pct: 1.82,
+      industry_academic_collab_share_pct: 4.55,
+      source_id: 'src-epoch-notable-ai-models-2026-12-24'
+    }
+    const parsedLegacy = MetascienceTfpSeriesSchema.safeParse(legacyEpochRow)
+    expect(parsedLegacy.success).toBe(true)
+    if (parsedLegacy.success) {
+      expect(parsedLegacy.data.tfp_level_vs_us).toBeNull()
+      expect(parsedLegacy.data.tfp_basis).toBeNull()
+      expect(parsedLegacy.data.bls_us_nonfarm_tfp_index_2017_100).toBeNull()
+      expect(parsedLegacy.data.fda_cder_nda_approvals).toBeNull()
+      expect(parsedLegacy.data.fda_cder_bla_approvals).toBeNull()
+      expect(parsedLegacy.data.resident_patent_applications).toBeNull()
+      expect(parsedLegacy.data.nonresident_patent_applications).toBeNull()
+      expect(parsedLegacy.data.uspto_utility_patents_granted).toBeNull()
+      expect(parsedLegacy.data.paper_cd_disruptiveness_index).toBeNull()
+      expect(parsedLegacy.data.cd_index_basis).toBeNull()
+      expect(parsedLegacy.data.rd_source_tag).toBeNull()
+      expect(parsedLegacy.data.series_scope_notes).toBeNull()
+      expect(parsedLegacy.data.secondary_source_ids).toEqual([])
+    }
+
+    const fullMeta = MetascienceTfpSeriesSchema.safeParse({
+      ...legacyEpochRow,
+      record_id: 'meta-us-2025',
+      country_iso2: 'US',
+      bls_us_nonfarm_tfp_index_2017_100: 108.854,
+      novel_fda_nme_approvals: 46,
+      fda_cder_nda_approvals: 34,
+      fda_cder_bla_approvals: 12,
+      rd_source_tag: 'wb_wdi_uis',
+      cd_index_basis: 'park_2023_raw_table3_uspto_col5_uncorrected',
+      series_scope_notes: 'Zero-splice basis check.',
+      secondary_source_ids: ['src-p705-fda-cder-1985-2025-xlsx']
+    })
+    expect(fullMeta.success).toBe(true)
+
+    const badCdBasis = MetascienceTfpSeriesSchema.safeParse({
+      ...legacyEpochRow,
+      cd_index_basis: 'untagged_cd5'
+    })
+    const negPatents = MetascienceTfpSeriesSchema.safeParse({
+      ...legacyEpochRow,
+      resident_patent_applications: -1
+    })
+    const negFdaNda = MetascienceTfpSeriesSchema.safeParse({
+      ...legacyEpochRow,
+      fda_cder_nda_approvals: -2
+    })
+    expect(badCdBasis.success).toBe(false)
+    expect(negPatents.success).toBe(false)
+    expect(negFdaNda.success).toBe(false)
+
+    const baseSpof = {
+      id: 'test-mineral-spof',
+      name: 'Test Mineral SPOF',
+      category: 'critical_mineral' as const,
+      country_iso2s: ['CN' as const],
+      dominant_geography: 'China',
+      key_monopoly_companies: ['Refiner'],
+      top_country_concentration_pct: 85,
+      lead_time_to_diversify_years: 5,
+      kinetic_or_embargo_risk_level: 'high' as const,
+      natural_hazard_and_climate_risk: 'Water stress.',
+      engineering_defense_and_resilience: 'Recycling.',
+      notes: 'Mineral test node.'
+    }
+    const minSpof = SupplyChainChokepointSchema.safeParse(baseSpof)
+    expect(minSpof.success).toBe(true)
+    if (minSpof.success) {
+      expect(minSpof.data.usgs_mineral_audit_edition).toBeNull()
+      expect(minSpof.data.usgs_mine_top_share_pct).toBeNull()
+      expect(minSpof.data.usgs_mine_hhi_0_to_10000).toBeNull()
+      expect(minSpof.data.usgs_mineral_source_ids).toEqual([])
+    }
+    const badShare = SupplyChainChokepointSchema.safeParse({
+      ...baseSpof,
+      usgs_mine_top_share_pct: 101.2
+    })
+    const badHhi = SupplyChainChokepointSchema.safeParse({
+      ...baseSpof,
+      usgs_mine_hhi_0_to_10000: 10001
+    })
+    expect(badShare.success).toBe(false)
+    expect(badHhi.success).toBe(false)
   })
 })

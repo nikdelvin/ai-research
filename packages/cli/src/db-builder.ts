@@ -4298,6 +4298,100 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
       CROSS JOIN cn_dc d
       ORDER BY sc.id ASC
     `
+  },
+  {
+    name: 'v_metascience_tfp_and_minerals',
+    sql: `
+      CREATE VIEW v_metascience_tfp_and_minerals AS
+      WITH coalesced AS (
+        SELECT
+          COALESCE(
+            MAX(CASE WHEN m.record_id LIKE 'meta-%' THEN m.record_id END),
+            MAX(m.record_id)
+          ) AS record_id,
+          m.country_iso2,
+          m.year,
+          COUNT(*) AS source_row_count,
+          MAX(m.tfp_index) AS tfp_index,
+          MAX(m.tfp_level_vs_us) AS tfp_level_vs_us,
+          MAX(m.tfp_basis) AS tfp_basis,
+          MAX(m.bls_us_nonfarm_tfp_index_2017_100) AS bls_us_nonfarm_tfp_index_2017_100,
+          MAX(m.rd_spend_pct_gdp) AS rd_spend_pct_gdp,
+          MAX(m.researchers_per_million) AS researchers_per_million,
+          MAX(m.rd_source_tag) AS rd_source_tag,
+          MAX(m.novel_fda_nme_approvals) AS novel_fda_nme_approvals,
+          MAX(m.fda_cder_nda_approvals) AS fda_cder_nda_approvals,
+          MAX(m.fda_cder_bla_approvals) AS fda_cder_bla_approvals,
+          MAX(m.resident_patent_applications) AS resident_patent_applications,
+          MAX(m.nonresident_patent_applications) AS nonresident_patent_applications,
+          MAX(m.uspto_utility_patents_granted) AS uspto_utility_patents_granted,
+          MAX(m.patent_cd_disruptiveness_index) AS patent_cd_disruptiveness_index,
+          MAX(m.paper_cd_disruptiveness_index) AS paper_cd_disruptiveness_index,
+          MAX(m.cd_index_basis) AS cd_index_basis,
+          MAX(m.academic_share_of_frontier_ai_pct) AS academic_share_of_frontier_ai_pct,
+          MAX(m.industry_academic_collab_share_pct) AS industry_academic_collab_share_pct,
+          MAX(m.series_scope_notes) AS series_scope_notes,
+          COALESCE(
+            MAX(CASE WHEN m.record_id LIKE 'meta-%' THEN m.source_id END),
+            MAX(m.source_id)
+          ) AS source_id,
+          MAX(CASE WHEN m.record_id LIKE 'epoch-acad-share-%' THEN m.source_id END) AS epoch_overlay_source_id
+        FROM metascience_tfp m
+        GROUP BY m.country_iso2, m.year
+      ),
+      fda_sum AS (
+        SELECT SUM(novel_fda_nme_approvals) AS us_total_fda_1985_2026
+        FROM metascience_tfp
+        WHERE country_iso2 = 'US' AND year BETWEEN 1985 AND 2026
+      ),
+      usgs_ctx AS (
+        SELECT COUNT(*) AS usgs_audited_spof_count
+        FROM supply_chokepoints
+        WHERE usgs_mineral_audit_edition IS NOT NULL
+      )
+      SELECT
+        c.record_id,
+        c.country_iso2,
+        c.year,
+        CASE
+          WHEN c.year <= 1973 THEN '1950_1973_golden_age'
+          WHEN c.year <= 1995 THEN '1974_1995_solow_computer_lag'
+          WHEN c.year <= 2007 THEN '1996_2007_ict_boom'
+          WHEN c.year <= 2019 THEN '2008_2019_great_slowdown'
+          ELSE '2020_2026_ai_transition'
+        END AS era_metascience_tag,
+        c.source_row_count,
+        c.tfp_index,
+        c.tfp_level_vs_us,
+        c.tfp_basis,
+        c.bls_us_nonfarm_tfp_index_2017_100,
+        c.rd_spend_pct_gdp,
+        c.researchers_per_million,
+        c.rd_source_tag,
+        c.novel_fda_nme_approvals,
+        c.fda_cder_nda_approvals,
+        c.fda_cder_bla_approvals,
+        c.resident_patent_applications,
+        c.nonresident_patent_applications,
+        c.uspto_utility_patents_granted,
+        c.patent_cd_disruptiveness_index,
+        c.paper_cd_disruptiveness_index,
+        c.cd_index_basis,
+        c.academic_share_of_frontier_ai_pct,
+        c.industry_academic_collab_share_pct,
+        c.series_scope_notes,
+        c.source_id,
+        c.epoch_overlay_source_id,
+        ps.canonical_url AS primary_source_url,
+        ps.content_sha256 AS primary_source_sha256,
+        f.us_total_fda_1985_2026,
+        u.usgs_audited_spof_count
+      FROM coalesced c
+      JOIN sources ps ON ps.source_id = c.source_id
+      CROSS JOIN fda_sum f
+      CROSS JOIN usgs_ctx u
+      ORDER BY c.country_iso2 ASC, c.year ASC
+    `
   }
 ]
 

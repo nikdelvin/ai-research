@@ -139,7 +139,29 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(existsSync(dbResult.dbPath)).toBe(true)
       expect(existsSync(dbResult.croissantPath)).toBe(true)
       expect(dbResult.ftsIndexedRows).toBeGreaterThanOrEqual(200)
-      expect(dbResult.viewsWritten.length).toBe(65)
+      expect(dbResult.viewsWritten.length).toBe(66)
+      expect(existsSync(join(tmpDist, 'views', 'v_metascience_tfp_and_minerals.json'))).toBe(true)
+      const metaRows = JSON.parse(
+        readFileSync(join(tmpDist, 'views', 'v_metascience_tfp_and_minerals.json'), 'utf-8')
+      ) as {
+        country_iso2: string
+        year: number
+        novel_fda_nme_approvals: number | null
+        academic_share_of_frontier_ai_pct: number | null
+      }[]
+      expect(metaRows.length).toBeGreaterThanOrEqual(1600)
+      expect(new Set(metaRows.map((r) => `${r.country_iso2}:${r.year}`)).size).toBe(metaRows.length)
+      expect(new Set(metaRows.map((r) => r.country_iso2)).size).toBe(25)
+      expect(metaRows.find((r) => r.country_iso2 === 'US' && r.year === 2025)?.novel_fda_nme_approvals).toBe(46)
+      expect(
+        metaRows.find((r) => r.country_iso2 === 'US' && r.year === 2026)?.novel_fda_nme_approvals ?? 0
+      ).toBeGreaterThanOrEqual(50)
+      expect(
+        metaRows.find((r) => r.country_iso2 === 'GLOBAL' && r.year === 2017)?.academic_share_of_frontier_ai_pct
+      ).toBeCloseTo(34.55, 2)
+      expect(
+        metaRows.find((r) => r.country_iso2 === 'GLOBAL' && r.year === 2026)?.academic_share_of_frontier_ai_pct
+      ).toBe(0)
       expect(existsSync(join(tmpDist, 'views', 'v_china_parallel_stack_audit.json'))).toBe(true)
       const cnStackRows = JSON.parse(
         readFileSync(join(tmpDist, 'views', 'v_china_parallel_stack_audit.json'), 'utf-8')
@@ -9812,6 +9834,70 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
         rep.errors.some((e) => e.message.includes('Pass 4ba src-p704-* zero-synthetic-JSON-SHA guard violation'))
       ).toBe(true)
       expect(rep.errors.some((e) => e.message.includes('Pass 4ba Paper X P7.04 source isolation violation'))).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  })
+
+  test('Phase 7 P7.05: Pass 4bb hard-fails on PWT >2023 splice, FDA 2025 NDA+BLA mismatch, null cd_index_basis, USGS >100% share, non-src-p705 USGS citation, and non-src-p705 finding citation', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p705-p4bb-'))
+    try {
+      copyRepoToTmp(tmp)
+      const metaPath = join(tmp, 'data', 'history', 'metascience-tfp.jsonl')
+      const metaRows = readFileSync(metaPath, 'utf-8')
+        .trim()
+        .split('\n')
+        .map((l) => JSON.parse(l) as Record<string, unknown>)
+      const mutatedMeta = metaRows
+        .filter((row) => row.country_iso2 !== 'TW')
+        .map((row) => {
+          if (row.record_id === 'meta-us-2024') {
+            return { ...row, tfp_index: 1.005, tfp_basis: 'pwt_11_0_rtfpna_2021_1' }
+          }
+          if (row.record_id === 'meta-us-2025') {
+            return { ...row, fda_cder_nda_approvals: 30, fda_cder_bla_approvals: 12 }
+          }
+          if (row.record_id === 'meta-us-2010') {
+            return { ...row, cd_index_basis: null }
+          }
+          return row
+        })
+      writeFileSync(metaPath, `${mutatedMeta.map((r) => JSON.stringify(r)).join('\n')}\n`, 'utf-8')
+
+      const spofPath = join(tmp, 'data', 'geopolitics', 'supply-chokepoints.yaml')
+      const spofRaw = readFileSync(spofPath, 'utf-8')
+      const mutatedSpof = spofRaw
+        .replace('usgs_mine_top_share_pct: 23.03', 'usgs_mine_top_share_pct: 101.2')
+        .replace('    - src-p705-usgs-mcs2026-t4-export-ctrl', '    - src-p704-uscc-2025-ch6-innovation-flywheels')
+      writeFileSync(spofPath, mutatedSpof, 'utf-8')
+
+      const findPath = join(tmp, 'data', 'synthesis', 'findings.jsonl')
+      const findRows = readFileSync(findPath, 'utf-8')
+        .trim()
+        .split('\n')
+        .map((l) => JSON.parse(l) as Record<string, unknown>)
+      const mutatedFindings = findRows.map((r) =>
+        r.step_id === 'P7.05'
+          ? {
+              ...r,
+              source_ids: ['src-p705-pwt-11-0-xlsx', 'src-p704-uscc-2026-ch8-silicon-sovereignty'],
+              falsification_trigger: ' '.repeat(20)
+            }
+          : r
+      )
+      writeFileSync(findPath, `${mutatedFindings.map((r) => JSON.stringify(r)).join('\n')}\n`, 'utf-8')
+
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bb missing required entity "TW"'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bb PWT 11.0 zero-splice violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bb FDA NDA+BLA parity violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bb CD-index basis violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bb usgs_mineral_source_ids isolation violation'))).toBe(
+        true
+      )
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bb Paper X P7.05 source isolation violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bb Paper X P7.05 hygiene violation'))).toBe(true)
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }

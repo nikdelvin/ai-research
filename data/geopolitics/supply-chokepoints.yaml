@@ -51,6 +51,20 @@
   china_parallel_source_ids:
     - src-p704-uscc-2026-ch8-silicon-sovereignty
     - src-p704-uscc-2025-ch6-innovation-flywheels
+  usgs_mineral_audit_edition: "MCS2026"
+  usgs_mine_top_country_iso2: null
+  usgs_mine_top_share_pct: null
+  usgs_mine_hhi_0_to_10000: null
+  usgs_refining_top_country_iso2: null
+  usgs_refining_top_share_pct: null
+  usgs_refining_hhi_0_to_10000: null
+  usgs_us_net_import_reliance_label: "NA (US salient only; no world table)"
+  usgs_mineral_audit_summary: "USGS MCS 2026 Ground high-purity quartz reports US salient statistics only (Sold or used 100,000 t in 2025e, unit value USD 500-12,000/t, Net import reliance NA) with zero world country production table; mine/refining shares and HHI are kept honest null rather than substituting non-USGS estimates."
+  usgs_mineral_source_ids:
+    - src-p705-usgs-mcs2026-commodities-csv
+    - src-p705-usgs-mcs2026-t7-salient
+    - src-p705-usgs-mcs2026-fig2-reliance
+    - src-p705-usgs-mcs2026-t4-export-ctrl
 
 - id: gallium-germanium
   name: "Gallium, Germanium, Rare Earths, and Semiconductor Neon/Helium"
@@ -115,6 +129,20 @@
   china_parallel_source_ids:
     - src-p704-uscc-2026-ch8-silicon-sovereignty
     - src-p704-uscc-2025-ch6-innovation-flywheels
+  usgs_mineral_audit_edition: "MCS2026"
+  usgs_mine_top_country_iso2: null
+  usgs_mine_top_share_pct: null
+  usgs_mine_hhi_0_to_10000: null
+  usgs_refining_top_country_iso2: "CN"
+  usgs_refining_top_share_pct: 99.01
+  usgs_refining_hhi_0_to_10000: 9804
+  usgs_us_net_import_reliance_label: "100% (Gallium); >50% (Germanium); 67% (REO)"
+  usgs_mineral_audit_summary: "USGS MCS 2026 (2025e) Gallium primary byproduct refining: China 900,000 kg, Russia 6,000 kg, Japan 3,000 kg; named sum 909,000 kg exceeds rounded World total 900,000 kg, so denom=max(world,named)=909,000 kg yields CN 99.01% / lower-bound HHI 9804. Germanium has no MCS2026 world country table (>50% US net import reliance); Helium 2025e (190M m3): US 81M m3 (42.63%, net exporter), Qatar 63M m3 (33.16%)."
+  usgs_mineral_source_ids:
+    - src-p705-usgs-mcs2026-commodities-csv
+    - src-p705-usgs-mcs2026-t7-salient
+    - src-p705-usgs-mcs2026-fig2-reliance
+    - src-p705-usgs-mcs2026-t4-export-ctrl
 
 - id: copper-supply
   name: "Refined Copper for Grid Expansion and Data-Center Power Distribution"
@@ -175,6 +203,20 @@
   china_parallel_assessment: "Midstream smelting and electro-refining dominance (~48.3% global refined output in 2025e) despite import reliance on Andean/DRC concentrates; positions China as cost-setting hub for grid transformers, cooling plates, and power distribution."
   china_parallel_source_ids:
     - src-p704-uscc-2025-ch6-innovation-flywheels
+  usgs_mineral_audit_edition: "MCS2026"
+  usgs_mine_top_country_iso2: "CL"
+  usgs_mine_top_share_pct: 23.03
+  usgs_mine_hhi_0_to_10000: 1036
+  usgs_refining_top_country_iso2: "CN"
+  usgs_refining_top_share_pct: 48.28
+  usgs_refining_hhi_0_to_10000: 2532
+  usgs_us_net_import_reliance_label: "57% (refined copper, 2025e)"
+  usgs_mineral_audit_summary: "USGS MCS 2026 (2025e) Copper separates dispersed mining (Chile 5,300 / 23,013 kt = 23.03%, lower-bound named HHI 1036, Other countries 13.04%) from concentrated smelting/refining (China 14,000 / 29,000 kt = 48.28%, lower-bound named HHI 2532, Other countries 7.24%). Added to US Final 2025 Critical Minerals List."
+  usgs_mineral_source_ids:
+    - src-p705-usgs-mcs2026-commodities-csv
+    - src-p705-usgs-mcs2026-t7-salient
+    - src-p705-usgs-mcs2026-fig2-reliance
+    - src-p705-usgs-mcs2026-t4-export-ctrl
 
 - id: freshwater-arid-hubs
   name: "Municipal Freshwater Allocation in Arid Data-Center and Fab Hubs"
@@ -299,6 +341,20 @@
   china_parallel_source_ids:
     - src-p704-uscc-2026-ch8-silicon-sovereignty
     - src-p704-wiki-big-fund-detail
+  usgs_mineral_audit_edition: "MCS2026"
+  usgs_mine_top_country_iso2: "CN"
+  usgs_mine_top_share_pct: 58.62
+  usgs_mine_hhi_0_to_10000: 3889
+  usgs_refining_top_country_iso2: "CN"
+  usgs_refining_top_share_pct: 86.96
+  usgs_refining_hhi_0_to_10000: 7589
+  usgs_us_net_import_reliance_label: "100% (Fluorspar); >50% (Silicon metal & FeSi)"
+  usgs_mineral_audit_summary: "Upstream mineral feedstocks ONLY (distinct from Japanese 11N prime silicon wafers & EUV photoresists): USGS MCS 2026 (2025e) Fluorspar mine (HF etchant feedstock) CN 6,000 / 10,235 kt (58.62%, lower-bound HHI 3889, Other 1.95%; denom=max(world 10000, observed 10235)). Metallurgical Silicon metal CN 4,000 / 4,600 kt (86.96%, lower-bound HHI 7589, Other 1%, excludes withheld US production 'W')."
+  usgs_mineral_source_ids:
+    - src-p705-usgs-mcs2026-commodities-csv
+    - src-p705-usgs-mcs2026-t7-salient
+    - src-p705-usgs-mcs2026-fig2-reliance
+    - src-p705-usgs-mcs2026-t4-export-ctrl
 
 - id: ajinomoto-abf-substrate
   name: "Ajinomoto Build-up Film (ABF) Insulation Substrate for Advanced GPUs"
@@ -1035,6 +1091,20 @@
   china_parallel_source_ids:
     - src-p704-uscc-2025-ch6-innovation-flywheels
     - src-p704-uscc-2026-ch8-silicon-sovereignty
+  usgs_mineral_audit_edition: "MCS2026"
+  usgs_mine_top_country_iso2: "CN"
+  usgs_mine_top_share_pct: 69.23
+  usgs_mine_hhi_0_to_10000: 5054
+  usgs_refining_top_country_iso2: null
+  usgs_refining_top_share_pct: null
+  usgs_refining_hhi_0_to_10000: null
+  usgs_us_net_import_reliance_label: "67% (REO compounds & metals); 100% (Heavy REEs)"
+  usgs_mineral_audit_summary: "USGS MCS 2026 (2025e) REO mining: China 270,000 / 390,000 t (69.23%), US 51,000 t (13.08%), lower-bound named-country mine HHI 5054 (excl. Other countries residual 0.14%). Magnet refining/separation is NOT disaggregated in MCS2026_Commodities_Data.csv (kept null rather than conflating mining with ~90% China sintered NdFeB magnet processing)."
+  usgs_mineral_source_ids:
+    - src-p705-usgs-mcs2026-commodities-csv
+    - src-p705-usgs-mcs2026-t7-salient
+    - src-p705-usgs-mcs2026-fig2-reliance
+    - src-p705-usgs-mcs2026-t4-export-ctrl
 
 - id: precision-robot-actuators
   name: "Harmonic/Cycloidal Reducers, Planetary Roller Screws, and Frameless Torque Motors"
