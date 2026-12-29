@@ -2790,3 +2790,166 @@
   founded_year: 2021
   official_urls:
     - "https://deepmind.google/about/"
+
+# Ring 3B / Paper VII Cohort 3-4 Organizations (P6.02)
+- id: rai-institute
+  name: "Robotics and AI Institute (RAI Institute)"
+  org_type: frontier_lab
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2022
+  official_urls:
+    - "https://rai-inst.com/team/marc-raibert/"
+
+- id: sk-group
+  name: "SK Group (SK Inc.)"
+  org_type: capital_investor
+  country_iso2: KR
+  sec_cik: null
+  founded_year: 1953
+  official_urls:
+    - "https://en.wikipedia.org/wiki/SK_Group"
+
+- id: texas-instruments
+  name: "Texas Instruments Incorporated"
+  org_type: chipmaker
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1930
+  official_urls:
+    - "https://en.wikipedia.org/wiki/Morris_Chang"
+
+- id: yale-university
+  name: "Yale University"
+  org_type: academic
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1701
+  official_urls:
+    - "https://www.tsmc.com/english/aboutTSMC/executives"
+
+- id: oregon-state-university
+  name: "Oregon State University"
+  org_type: academic
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1868
+  official_urls:
+    - "https://nvidianews.nvidia.com/bios/jensen-huang"
+
+- id: university-of-florida
+  name: "University of Florida"
+  org_type: academic
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1853
+  official_urls:
+    - "https://en.wikipedia.org/wiki/Brett_Adcock"
+
+- id: usc
+  name: "University of Southern California (USC)"
+  org_type: academic
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1880
+  official_urls:
+    - "https://en.wikipedia.org/wiki/Karol_Hausman"
+
+- id: archer-aviation
+  name: "Archer Aviation Inc."
+  org_type: industrial_supplier
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2018
+  official_urls:
+    - "https://en.wikipedia.org/wiki/Brett_Adcock"
+
+- id: hyundai-motor-group
+  name: "Hyundai Motor Group"
+  org_type: industrial_supplier
+  country_iso2: KR
+  sec_cik: null
+  founded_year: 2000
+  official_urls:
+    - "https://en.wikipedia.org/wiki/Boston_Dynamics"
+
+- id: northeastern-university
+  name: "Northeastern University"
+  org_type: academic
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1898
+  official_urls:
+    - "https://en.wikipedia.org/wiki/Marc_Raibert"
+
+- id: korea-university
+  name: "Korea University"
+  org_type: academic
+  country_iso2: KR
+  sec_cik: null
+  founded_year: 1905
+  official_urls:
+    - "https://en.wikipedia.org/wiki/Chey_Tae-won"
+
+- id: university-of-chicago
+  name: "University of Chicago"
+  org_type: academic
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1890
+  official_urls:
+    - "https://en.wikipedia.org/wiki/Chey_Tae-won"
+
+- id: zhejiang-sci-tech-university
+  name: "Zhejiang Sci-Tech University"
+  org_type: academic
+  country_iso2: CN
+  sec_cik: null
+  founded_year: 1897
+  official_urls:
+    - "https://en.wikipedia.org/wiki/Wang_Xingxing"
+
+- id: shanghai-university
+  name: "Shanghai University"
+  org_type: academic
+  country_iso2: CN
+  sec_cik: null
+  founded_year: 1922
+  official_urls:
+    - "https://en.wikipedia.org/wiki/Wang_Xingxing"
+
+- id: uestc
+  name: "University of Electronic Science and Technology of China (UESTC)"
+  org_type: academic
+  country_iso2: CN
+  sec_cik: null
+  founded_year: 1956
+  official_urls:
+    - "https://en.wikipedia.org/wiki/AgiBot"
+
+- id: warsaw-university-of-technology
+  name: "Warsaw University of Technology"
+  org_type: academic
+  country_iso2: PL
+  sec_cik: null
+  founded_year: 1915
+  official_urls:
+    - "https://en.wikipedia.org/wiki/Karol_Hausman"
+
+- id: grenoble-inp
+  name: "Grenoble INP (Institut Polytechnique de Grenoble)"
+  org_type: academic
+  country_iso2: FR
+  sec_cik: null
+  founded_year: 1900
+  official_urls:
+    - "https://www.asml.com/en/company/governance/board-of-management"
+
+- id: nycu
+  name: "National Yang Ming Chiao Tung University (formerly NCTU)"
+  org_type: academic
+  country_iso2: TW
+  sec_cik: null
+  founded_year: 1896
+  official_urls:
+    - "https://www.tsmc.com/english/aboutTSMC/executives"

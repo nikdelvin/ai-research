@@ -1,4 +1,4 @@
-# Registry of 34 Cross-Ring Key Decision-Makers Across Cohorts 1-5 (Ring 3B — Paper VII: Figures Behind)
+# Registry of 41 Cross-Ring Key Decision-Makers Across Cohorts 1-5 (Ring 3B — Paper VII: Figures Behind)
 # Strictly documentary psychobiography & revealed-preference forensics anchored in public records (Goldwater-Rule compliant).
 
 # Cohort 1 — Foundational Scientists & Paradigm Architects (11)
@@ -394,23 +394,23 @@
   dossier_path: "content/people/cohort-1-2-scientists-and-ai-founders.md"
   primary_source_ids: ["src-p601-suleyman-microsoft-ai", "src-p601-wiki-mustafa-suleyman"]
 
-# Cohort 3 — Robotics & Embodied AI Leaders
+# Cohort 3 — Robotics & Embodied AI Leaders (7 dedicated; + elon-musk Cross-Cohort Bridge in Cohort 2)
 - id: brett-adcock
   full_name: "Brett Adcock"
   birth_year: 1986
   nationality_iso2s: [US]
   cohorts: [robotics_leader]
   primary_org_id: figure-ai
-  affiliated_org_ids: []
+  affiliated_org_ids: [university-of-florida, archer-aviation]
   education_and_mentors: ["University of Florida (BS Finance)"]
-  formative_background_summary: "Serial hardware-and-marketplace entrepreneur (Vettery, Archer Aviation eVTOL) who founded Figure AI (2022) to commercialize general-purpose bipedal humanoids for industrial labor shortages."
-  personal_growth_trajectory: "Moved from marketplace and aviation ventures into assembling veteran Boston Dynamics/Tesla robotics engineers, initially partnering with OpenAI before pivoting to proprietary in-house Helix VLA models and BotQ manufacturing."
-  stated_worldview_tags: [commercial-humanoid-urgency, vertical-vla-ownership, industrial-labor-replacement]
-  decision_style_notes: "Aggressive capital-raising and media demonstration cadence paired with rapid strategic pivots (exiting OpenAI partnership to own the embodied AI stack)."
-  governance_control_notes: "Founder and CEO with strong executive direction over Figure AI's multi-billion venture war chest."
-  key_tension_points: ["Public disputes over scale and autonomy of early BMW factory pilots", "Direct commercial race against Tesla Optimus and Chinese humanoid OEMs"]
+  formative_background_summary: "Serial marketplace and hardware entrepreneur who co-founded Vettery and eVTOL developer Archer Aviation before launching Figure AI (2022) and later establishing Cover (2023) and Hark (2025) to pursue AI hardware and embodied systems."
+  personal_growth_trajectory: "Recruited robotics veterans from Boston Dynamics, Tesla, and NASA JPL to iterate Figure 01 (May 2023) through Figure 02 workforce pilots and Figure 03 home-targeted hardware while launching proprietary Helix VLAs after stepping back from an OpenAI model partnership; public records also note his May 2026 $700M raise for Hark at a $6B valuation."
+  stated_worldview_tags: [commercial-humanoid-urgency, vertical-vla-ownership, industrial-labor-replacement, rapid-iteration]
+  decision_style_notes: "High-velocity capital raiser and serial founder prioritizing aggressive demonstration cadence, vertical stack ownership, and parallel multi-venture bets."
+  governance_control_notes: "Founder and CEO of privately held Figure AI (and founder of Cover and Hark); wields direct executive control without public-market quarterly reporting constraints."
+  key_tension_points: ["Wide divergence between Figure AI claimed 100,000-unit annual production ambition and ~500 verified annual shipments (200x ratio in Ring 2B SQLite)", "Attention split across parallel startups (Figure AI, Cover, Hark) alongside public October 2025 forecast that every home will have a humanoid within 10 years"]
   dossier_path: "content/people/cohort-3-4-robotics-and-hardware-stewards.md"
-  primary_source_ids: []
+  primary_source_ids: ["src-p602-figure-home-company", "src-p602-wiki-brett-adcock", "src-p602-wiki-figure-ai"]
 
 - id: wang-xingxing
   full_name: "Wang Xingxing"
@@ -418,16 +418,16 @@
   nationality_iso2s: [CN]
   cohorts: [robotics_leader]
   primary_org_id: unitree-robotics
-  affiliated_org_ids: []
-  education_and_mentors: ["Zhejiang Sci-Tech University", "Shanghai University (ME Mechanical Engineering)"]
-  formative_background_summary: "Hands-on Chinese mechanical engineer who built the low-cost brushless-motor quadruped XDog during graduate school before founding Unitree Robotics in Hangzhou (2016)."
-  personal_growth_trajectory: "Transformed Unitree from a niche quadruped maker into a global cost-disruption leader in humanoids (H1, G1 at ~$16k), proving aggressive in-house actuator engineering can slash hardware BOM by an order of magnitude."
-  stated_worldview_tags: [radical-hardware-cost-compression, in-house-actuator-design, pragmatic-staged-ai-readiness]
-  decision_style_notes: "Hardware-first engineer notably more candid than Western peers about current embodied AI limitations, publicly noting that general humanoid autonomy remains years behind hardware readiness."
-  governance_control_notes: "Founder & CEO steering vertically integrated Hangzhou manufacturing lines with strong Chinese industrial-policy backing."
-  key_tension_points: ["Balancing massive research/demo hardware shipments against slower real-world industrial autonomous ROI", "Western dual-use scrutiny over low-cost Chinese quadrupeds/humanoids"]
+  affiliated_org_ids: [zhejiang-sci-tech-university, shanghai-university]
+  education_and_mentors: ["Zhejiang Sci-Tech University (BEng Mechatronics)", "Shanghai University (MEng Mechatronics)"]
+  formative_background_summary: "Chinese mechatronics engineer born in Ningbo who built his first small bipedal robot as an undergraduate using roughly 200 RMB of parts, focused his thesis on brushless DC motor controllers, and developed the low-cost XDog quadruped during graduate school before founding Unitree Robotics in Hangzhou (2016)."
+  personal_growth_trajectory: "Scaled Unitree into a global retail and industrial leader in quadrupeds and low-cost humanoids (G1 at ~$16,000 target ASP vs. ~$9,000 est. BOM, ~10,000 verified annual shipments against 20,000 claimed), appeared in the front row at Xi Jinping January 2025 business symposium, and was named to TIME100 AI (2025)."
+  stated_worldview_tags: [radical-hardware-cost-compression, in-house-actuator-design, pragmatic-staged-ai-readiness, mechatronics-first]
+  decision_style_notes: "Hands-on hardware engineer citing Marc Raibert as an inspiration, known for aggressive BOM compression and notably candid public commentary that general humanoid autonomy lags hardware readiness."
+  governance_control_notes: "Founder, CEO, and CTO steering vertically integrated Hangzhou manufacturing lines aligned with Chinese domestic robotics standardization and industrial-policy priorities."
+  key_tension_points: ["Balancing high hardware shipment volumes (research, education, media demos) against still-immature autonomous industrial ROI", "Heightened Western dual-use and export-security scrutiny over low-cost Chinese quadruped and humanoid platforms"]
   dossier_path: "content/people/cohort-3-4-robotics-and-hardware-stewards.md"
-  primary_source_ids: []
+  primary_source_ids: ["src-p602-unitree-about", "src-p602-wiki-wang-xingxing", "src-p602-wiki-unitree-robotics"]
 
 - id: peng-zhihui
   full_name: "Peng Zhihui (Zhihui Jun)"
@@ -435,51 +435,102 @@
   nationality_iso2s: [CN]
   cohorts: [robotics_leader]
   primary_org_id: agibot
-  affiliated_org_ids: [huawei]
-  education_and_mentors: ["University of Electronic Science and Technology of China (ME)", "Huawei Genius Youth Program"]
-  formative_background_summary: "Chinese embedded-systems prodigy, Huawei 'Genius Youth' recruit (Ascend AI), and hugely popular hardware engineering creator who co-founded AgiBot (Zhiyuan Robotics) in Shanghai in 2023."
-  personal_growth_trajectory: "Leveraged Huawei Ascend systems training and Shanghai's automotive/actuator supply chain to scale AgiBot into the #1 global volume shipper of full-size humanoids in 2026 alongside open-source teleoperation datasets (AgiBot World)."
-  stated_worldview_tags: [embodied-data-factories, open-robotics-ecosystems, rapid-industrial-scaling]
-  decision_style_notes: "Combines viral maker/engineering culture with disciplined industrial supply-chain execution and large-scale teleop data collection."
-  governance_control_notes: "Co-founder & CTO guiding AgiBot's hardware/VLA roadmap alongside seasoned industrial manufacturing executives."
-  key_tension_points: ["Competing directly with Tesla Optimus and Unitree on humanoid cost-performance and factory deployment speed"]
+  affiliated_org_ids: [huawei, uestc]
+  education_and_mentors: ["University of Electronic Science and Technology of China (UESTC)", "Huawei Top Minds / Genius Youth Program (2020–2022)"]
+  formative_background_summary: "Chinese embedded-systems engineer and Bilibili hardware creator who joined Huawei via its Top Minds program (2020) working on AI projects before departing in December 2022 to co-found Shanghai-based AgiBot (Zhiyuan Robotics) in February 2023 alongside former Huawei executive Deng Taihua."
+  personal_growth_trajectory: "Directed AgiBot product and CTO roadmap across A-, X-, and G-Series humanoids and Genie Studio / GO-1 embodied models; AgiBot entered mass production in December 2024 (962 units by Dec 15, 2024), reached Guinness World Records walking >100 km with A2 in November 2025, and achieved ~12,000 verified annual shipments vs. 15,000 claimed (1.3x ratio in Ring 2B SQLite)."
+  stated_worldview_tags: [embodied-data-factories, open-robotics-ecosystems, rapid-industrial-scaling, maker-to-manufacturing]
+  decision_style_notes: "Blends rapid embedded-hardware prototyping with Shanghai automotive/electronics supply-chain discipline and teleoperation data-collection infrastructure."
+  governance_control_notes: "Co-founder and CTO partnering alongside co-founder/CEO Deng Taihua inside privately held AgiBot Innovation (Shanghai) Technology Co., Ltd.; zero US public-equity voting exposure."
+  key_tension_points: ["Converting rapid volume shipments into durable high-margin factory productivity across 3C assembly and service lines", "Public-record biographical gaps: English Wikipedia lacks a standalone Peng Zhihui entry (records anchored to AgiBot corporate page and Wikipedia corporate entry; canonical birth year 1993 retained from seed pending primary Chinese registry citation)"]
   dossier_path: "content/people/cohort-3-4-robotics-and-hardware-stewards.md"
-  primary_source_ids: []
+  primary_source_ids: ["src-p602-agibot-about", "src-p602-wiki-agibot"]
 
 - id: marc-raibert
   full_name: "Marc Raibert"
   birth_year: 1949
   nationality_iso2s: [US]
   cohorts: [foundational_scientist, robotics_leader]
-  primary_org_id: boston-dynamics
-  affiliated_org_ids: [mit, cmu]
-  education_and_mentors: ["Northeastern University", "MIT (PhD Brain & Cognitive Sciences)"]
-  formative_background_summary: "Founded the MIT Leg Lab (1980) and Boston Dynamics (1992), spending four decades pioneering dynamic legged locomotion across BigDog, Spot, Stretch, and Atlas."
-  personal_growth_trajectory: "Navigated Boston Dynamics across DARPA defense funding, Google X, SoftBank, and Hyundai ownership before founding the Boston Dynamics AI Institute to bridge classical dynamic control with modern foundation models."
-  stated_worldview_tags: [athletic-intelligence, control-theory-plus-ai, long-horizon-robotics-craft]
-  decision_style_notes: "Engineering-perfectionist builder prioritizing physical dynamic capability and reliability over premature hype."
-  governance_control_notes: "Founder and Executive Director of the AI Institute; transitioned operational CEO duties while shaping long-term research vision."
-  key_tension_points: ["Historical tension between long-horizon robotics R&D timelines and parent-company commercial ROI expectations (Google, SoftBank, Hyundai)"]
+  primary_org_id: rai-institute
+  affiliated_org_ids: [boston-dynamics, hyundai-motor-group, mit, cmu, northeastern-university]
+  education_and_mentors: ["Northeastern University (BSEE)", "MIT (PhD Brain & Cognitive Sciences; advisors Berthold K.P. Horn & Whitman Richards)", "CMU Leg Laboratory (1980)"]
+  formative_background_summary: "American roboticist who founded the Leg Laboratory at CMU (1980) and later moved it to MIT, establishing dynamic balance and self-balancing hopping locomotion before founding Boston Dynamics in 1992."
+  personal_growth_trajectory: "Led Boston Dynamics through three parent transitions (Google X 2013–2017, SoftBank Group 2017–2020, Hyundai Motor Group 2020–present), building BigDog, Spot, Stretch, and Atlas; serves as Chairman of Boston Dynamics and Founder & Executive Director of the Robotics and AI Institute (RAI Institute, Hyundai Motor Group)."
+  stated_worldview_tags: [athletic-intelligence, control-theory-plus-ai, long-horizon-robotics-craft, dynamic-locomotion]
+  decision_style_notes: "Research-driven perfectionist prioritizing physically rigorous dynamic capability, hardware durability, and decade-scale scientific foundations over compressed commercial hype cycles."
+  governance_control_notes: "Non-controlling institute executive director and subsidiary chairman under Hyundai Motor Group corporate ownership, separating long-horizon R&D at RAI Institute from commercial deployment at Boston Dynamics."
+  key_tension_points: ["Four-decade tension between long-horizon dynamic-robotics research timelines and successive parent-company ROI mandates (Google X, SoftBank, Hyundai)", "Sharp 300x ratio between Boston Dynamics Electric Atlas 30,000-unit annual ambition and ~100 verified early units in Ring 2B SQLite"]
   dossier_path: "content/people/cohort-3-4-robotics-and-hardware-stewards.md"
-  primary_source_ids: []
+  primary_source_ids: ["src-p602-rai-team-raibert", "src-p602-bd-about", "src-p602-wiki-marc-raibert", "src-p602-wiki-boston-dynamics"]
 
-# Cohort 4 — Hardware & Supply-Chain SPOF Stewards
+- id: sergey-levine
+  full_name: "Sergey Levine"
+  birth_year: null
+  nationality_iso2s: [US]
+  cohorts: [foundational_scientist, robotics_leader]
+  primary_org_id: physical-intelligence
+  affiliated_org_ids: [uc-berkeley, stanford-university, google-deepmind]
+  education_and_mentors: ["Stanford University (BS, MS, PhD Computer Science)", "UC Berkeley Robot Learning Lab (postdoc with Pieter Abbeel)", "Doctoral advisee: Chelsea Finn"]
+  formative_background_summary: "Computer scientist and UC Berkeley EECS professor directing the Robotic AI & Learning (RAIL) Lab, specializing in deep reinforcement learning, optimal control, and data-driven generalist robotic policies; previously held a part-time research scientist role at Google."
+  personal_growth_trajectory: "Co-authored large-scale robot-learning benchmarks and orchestration systems including AutoRT (arXiv:2401.12963, 2024) before co-founding Physical Intelligence (π) in 2024 to develop cross-embodiment VLA foundation models including π0, π0-FAST, π0.5, π*0.6, and π0.7 (arXiv:2604.15483, April 2026)."
+  stated_worldview_tags: [generalist-robot-policies, offline-reinforcement-learning, cross-embodiment-vla, academic-industry-bridge]
+  decision_style_notes: "Empirically driven algorithmic researcher focusing on scalable data-driven control laws and cross-embodiment generalization rather than betting on a single proprietary humanoid chassis."
+  governance_control_notes: "Co-founder at privately held Physical Intelligence alongside tenured UC Berkeley EECS faculty chair; holds scientific/founder influence without controlling hardware manufacturing chokepoints."
+  key_tension_points: ["Horizontal software/VLA-first model vs. vertically integrated humanoid OEMs (Tesla, Figure, Unitree, AgiBot) capturing proprietary fleet telemetry", "Note: public records checked on 2026-12-29 omit a confirmed birth year; canonical row records birth_year: null rather than speculating"]
+  dossier_path: "content/people/cohort-3-4-robotics-and-hardware-stewards.md"
+  primary_source_ids: ["src-p602-berkeley-sergey-levine", "src-p602-rail-sergey-levine", "src-p602-wiki-sergey-levine", "src-p602-arxiv-2604-15483-pi07", "src-p602-arxiv-2401-12963-autort"]
+
+- id: karol-hausman
+  full_name: "Karol Hausman"
+  birth_year: null
+  nationality_iso2s: [PL, US]
+  cohorts: [robotics_leader]
+  primary_org_id: physical-intelligence
+  affiliated_org_ids: [stanford-university, google-deepmind, usc, tu-munich, warsaw-university-of-technology]
+  education_and_mentors: ["Warsaw University of Technology (BSc & MSc Mechatronics)", "Technical University of Munich (MSc Robotics)", "University of Southern California (PhD Computer Science)"]
+  formative_background_summary: "Polish-born roboticist trained across Warsaw, Munich, and USC before serving as a Staff Research Scientist at Google Brain / Google DeepMind (co-leading RT-1, RT-2, AutoRT, and Open X-Embodiment initiatives) and Adjunct Professor at Stanford University (since 2021)."
+  personal_growth_trajectory: "Co-founded Physical Intelligence in 2024 as CEO, unifying researchers from Google DeepMind, UC Berkeley, and Stanford to ship π0 (2024), π0.5 (2025), π*0.6 (2025), and steerable generalist model π0.7 (arXiv:2604.15483, April 2026)."
+  stated_worldview_tags: [embodied-foundation-models, open-x-embodiment, hardware-agnostic-brains, real-world-dexterity]
+  decision_style_notes: "Cross-institutional research leader blending Google-scale robotics datasets with rapid startup iteration on dexterous household and commercial manipulation tasks."
+  governance_control_notes: "Co-founder and CEO of venture-backed Physical Intelligence while maintaining Stanford adjunct teaching affiliation; software-layer independence exposes the firm to partner-hardware supply dependencies."
+  key_tension_points: ["Translating impressive short-clip manipulation demos (laundry, espresso machines in π0.7) into multi-shift industrial MTBF reliability", "Note: public records checked on 2026-12-29 omit a confirmed birth year; canonical row records birth_year: null"]
+  dossier_path: "content/people/cohort-3-4-robotics-and-hardware-stewards.md"
+  primary_source_ids: ["src-p602-wiki-karol-hausman", "src-p602-arxiv-2604-15483-pi07", "src-p602-arxiv-2401-12963-autort"]
+
+- id: bernt-bornich
+  full_name: "Bernt Øivind Børnich"
+  birth_year: null
+  nationality_iso2s: [NO]
+  cohorts: [robotics_leader]
+  primary_org_id: 1x-technologies
+  affiliated_org_ids: [openai]
+  education_and_mentors: ["Norwegian robotics & mechatronics background (Halodi Robotics founder, 2014)"]
+  formative_background_summary: "Norwegian roboticist who founded Halodi Robotics in 2014 (rebranded 1X Technologies, now headquartered in San Carlos, California with manufacturing in Hayward and Moss, Norway) to build safe, low gear-ratio tendon-actuated humanoids."
+  personal_growth_trajectory: "Developed the Revo1 high-torque-to-weight drive motor (2018), deployed wheeled factory humanoid EVE (2022), pivoted explicitly toward consumer home humanoids with NEO Beta / Gamma (2023–2025) and 1X World Model, scaling toward a claimed 10,000-unit ambition against ~200 verified annual units (50x ratio in Ring 2B SQLite)."
+  stated_worldview_tags: [tendon-actuated-safety, home-first-humanoids, embodied-world-models, human-coexistence]
+  decision_style_notes: "Hardware-safety contrarian rejecting rigid high-gear industrial actuators for softer tendon-driven home-safe mechanics paired with remote-assistance/data-flywheel deployment strategies."
+  governance_control_notes: "Founder and CEO of privately held Norwegian-American 1X Technologies (backed by OpenAI Startup Fund and venture investors); faces tight consumer-safety liability thresholds."
+  key_tension_points: ["Home-deployment safety, privacy, and teleoperation-data reliance vs. industrial-factory revenue bridges", "50x gap between 10,000-unit production target and ~200 verified annual shipments; public records checked on 2026-12-29 omit a confirmed birth year (recorded as null)"]
+  dossier_path: "content/people/cohort-3-4-robotics-and-hardware-stewards.md"
+  primary_source_ids: ["src-p602-1x-about", "src-p602-1x-discover", "src-p602-wiki-1x-technologies"]
+
+# Cohort 4 — Hardware & Supply-Chain SPOF Stewards (9)
 - id: jensen-huang
   full_name: "Jensen Huang"
   birth_year: 1963
   nationality_iso2s: [TW, US]
   cohorts: [hardware_spof_steward, robotics_leader]
   primary_org_id: nvidia
-  affiliated_org_ids: [stanford-university]
+  affiliated_org_ids: [stanford-university, oregon-state-university]
   education_and_mentors: ["Oregon State University (BS EE)", "Stanford University (MS EE)"]
-  formative_background_summary: "Taiwanese-American electrical engineer who co-founded NVIDIA (1993), made the decade-long bet on CUDA general-purpose GPU computing (2006) long before Wall Street rewarded it, and built the indispensable hardware-software moat of modern AI."
-  personal_growth_trajectory: "Expanded NVIDIA from gaming GPUs to full-stack AI factory infrastructure (CUDA, NVLink, Blackwell/Rubin) and 'Physical AI' robotics platforms (Isaac Sim, GR00T) while managing extreme geopolitical and customer-concentration complexity."
+  formative_background_summary: "Taiwanese-American electrical engineer who co-founded NVIDIA (1993), sustained a decade-long capital commitment to CUDA general-purpose GPU computing (2006), and built the dominant full-stack hardware-software accelerator platform of modern AI."
+  personal_growth_trajectory: "Expanded NVIDIA FY2026 revenue to $215.938B ($96.676B FCF, up from $16.675B revenue in FY2021) while pairing annual GPU architectures with Physical AI robotics stacks (GR00T N1, N1.5, N1.6) and absorbing key Transformer talent (e.g., Essential AI acqui-hire in June 2026)."
   stated_worldview_tags: [accelerated-computing-inevitability, full-stack-co-design, physical-ai-factories, flat-organizational-intensity]
-  decision_style_notes: "Founder-CEO with ultra-flat direct-report hierarchy (~50+ direct reports), zero-layer technical candor, and relentless 1-year silicon release cadence."
-  governance_control_notes: "Longest-tenured major semiconductor founder-CEO; wields decisive allocation power over global frontier GPU supply."
-  key_tension_points: ["Extreme ASC 280 revenue concentration (~4-5 hyperscalers building competing custom ASICs)", "Caught between US export controls to China and Chinese domestic Ascend substitution"]
+  decision_style_notes: "Founder-CEO operating an ultra-flat direct-report hierarchy with rapid annual silicon cadences and explicit full-stack software-plus-networking co-design."
+  governance_control_notes: "Per NVIDIA 2025 DEF 14A, beneficially owned 922,922,938 shares (3.77% of common stock) with no dual-class super-voting stock; power stems from 33-year founder legitimacy, CUDA lock-in, and frontier GPU allocation discretion."
+  key_tension_points: ["FY2026 ASC 280 concentration: 36% of NVIDIA revenue derived from top disclosed customers who are simultaneously funding custom ASICs (Broadcom/AMD/TPU/Trainium)", "Caught between tightening US semiconductor export controls to China and Chinese domestic Ascend substitution"]
   dossier_path: "content/people/cohort-3-4-robotics-and-hardware-stewards.md"
-  primary_source_ids: []
+  primary_source_ids: ["src-p602-nvidia-bio-huang", "src-p602-nvda-def14a-2025", "src-p602-wiki-jensen-huang"]
 
 - id: morris-chang
   full_name: "Morris Chang"
@@ -487,16 +538,16 @@
   nationality_iso2s: [TW, US]
   cohorts: [hardware_spof_steward]
   primary_org_id: tsmc
-  affiliated_org_ids: [mit, stanford-university]
-  education_and_mentors: ["MIT (BS & MS Mechanical Engineering)", "Stanford University (PhD EE)"]
-  formative_background_summary: "Born in Ningbo, educated at MIT and Stanford, rose through Texas Instruments for 25 years before founding TSMC in Taiwan (1987) and inventing the pure-play semiconductor foundry business model."
-  personal_growth_trajectory: "Transformed Taiwan into the indispensable 'Silicon Shield' of global computing through ruthless yield discipline and strict customer non-competition; in retirement, emerged as a candid realist warning that 'globalization is almost dead' in semiconductors."
+  affiliated_org_ids: [mit, stanford-university, harvard-university, texas-instruments]
+  education_and_mentors: ["Harvard University (attended)", "MIT (BS, MS & ME Mechanical Engineering)", "Stanford University (PhD EE)", "Texas Instruments (25-year executive career)"]
+  formative_background_summary: "Born in Ningbo and educated at MIT and Stanford after beginning undergraduate study at Harvard, Morris Chang spent 25 years rising through Texas Instruments and served as President & COO of General Instrument (1984–1985) before founding TSMC in Taiwan (1987) and inventing the dedicated pure-play semiconductor foundry model."
+  personal_growth_trajectory: "Chaired TSMC for 31 years (1987–2018), turning customer non-competition and relentless manufacturing yield discipline into the indispensable core of global computing (~90% advanced-node concentration); in retirement received honorary doctorates (incl. HKUST, Dec 2026) while issuing realist warnings on semiconductor de-globalization and US fab cost barriers."
   stated_worldview_tags: [pure-play-foundry-trust, manufacturing-yield-discipline, geopolitical-realism, silicon-shield]
-  decision_style_notes: "Long-horizon strategic institutionalist who prioritized customer trust, engineering execution, and cost-structure realism over political wishful thinking."
-  governance_control_notes: "Retired founder whose institutional DNA and strategic warnings still anchor TSMC's governance and global fab-expansion debates."
-  key_tension_points: ["Publicly warned that US semiconductor reshoring faces steep cost and workforce-culture hurdles compared to Taiwan's science-park ecosystem"]
+  decision_style_notes: "Long-horizon institutional strategist anchoring capital commitments on strict customer-trust neutrality, ecosystem density, and candid engineering cost realism."
+  governance_control_notes: "Retired founder holding no active board chair post since June 2018, yet his pure-play trust doctrine continues to define TSMC governance and customer-neutral allocation rules."
+  key_tension_points: ["Publicly cautioned that semiconductor reshoring outside Taiwan science-park ecosystems confronts severe unit-cost, supply-chain, and workforce hurdles"]
   dossier_path: "content/people/cohort-3-4-robotics-and-hardware-stewards.md"
-  primary_source_ids: []
+  primary_source_ids: ["src-p602-chm-morris-chang", "src-p602-tsmc-20f-fy2022", "src-p602-mit-tsmc-morris-chang", "src-p602-wiki-morris-chang"]
 
 - id: cc-wei
   full_name: "C.C. Wei"
@@ -504,16 +555,16 @@
   nationality_iso2s: [TW]
   cohorts: [hardware_spof_steward]
   primary_org_id: tsmc
-  affiliated_org_ids: []
-  education_and_mentors: ["National Chiao Tung University (BS EE)", "Yale University (PhD EE)"]
-  formative_background_summary: "Semiconductor device physicist and longtime TSMC operations leader who succeeded Mark Liu and Morris Chang as Chairman and CEO, stewarding leading-edge 3nm/2nm and CoWoS packaging capacity."
-  personal_growth_trajectory: "Navigated TSMC through the post-2023 AI CoWoS packaging crunch while balancing Taiwan core-node concentration against politically mandated overseas fabs in Arizona, Kumamoto, and Dresden."
-  stated_worldview_tags: [customer-trust-neutrality, disciplined-capex-execution, cautious-demand-verification]
-  decision_style_notes: "Disciplined operational realist who insists on verified multi-year hyperscaler demand before committing $30B-$40B+ annual fab CapEx."
-  governance_control_notes: "Chairman & CEO controlling the single highest-impact physical SPOF in global frontier AI compute."
-  key_tension_points: ["Managing cross-Strait geopolitical risk and US/allied export-compliance mandates", "Rationing CoWoS advanced packaging among competing AI chipmakers"]
+  affiliated_org_ids: [yale-university, nycu, texas-instruments]
+  education_and_mentors: ["National Chiao Tung University (NCTU / now NYCU, BS & MS EE)", "Yale University (PhD EE, 1985)", "Texas Instruments / Chartered Semiconductor"]
+  formative_background_summary: "Taiwanese semiconductor device physicist who earned his PhD at Yale (1985), worked at Texas Instruments, STMicroelectronics, and Chartered Semiconductor (SVP Technology), and joined TSMC in 1998 climbing through southern Taiwan fab operations and business development."
+  personal_growth_trajectory: "Served as Co-COO (2012–2013), President & Co-CEO (2013–2018), sole CEO (June 2018–June 2024), and was elected Chairman & CEO in June 2024 (per TSMC FY2023 Form 20-F and executive directory), scaling FY2025 revenue to $121.423B and CapEx to $40.561B while expanding CoWoS packaging and overseas fabs."
+  stated_worldview_tags: [customer-trust-neutrality, disciplined-capex-execution, cautious-demand-verification, co-packaged-scaling]
+  decision_style_notes: "Disciplined operational realist pairing verified multi-year hyperscaler demand gates with steady $29B–$41B annual CapEx deployment rather than speculative oversupply."
+  governance_control_notes: "Combined Chairman & CEO of TSMC (one-share-one-vote public company), stewarding the highest-impact physical SPOF node in our 19-node DAG (tsmc-advanced-node: 90% concentration, 7-yr diversify lead time, 60-mo est. global halt)."
+  key_tension_points: ["Rationing scarce CoWoS packaging and leading-edge 3nm/2nm wafers among fierce AI rivals (NVIDIA, AMD, Broadcom, Apple, hyperscaler ASICs)", "Balancing Taiwan core-node economics against geopolitically mandated fab builds in Arizona, Japan, and Germany"]
   dossier_path: "content/people/cohort-3-4-robotics-and-hardware-stewards.md"
-  primary_source_ids: []
+  primary_source_ids: ["src-p602-tsmc-executives-dir", "src-p602-tsmc-20f-fy2023", "src-p602-mit-tsmc-morris-chang"]
 
 - id: christophe-fouquet
   full_name: "Christophe Fouquet"
@@ -521,16 +572,67 @@
   nationality_iso2s: [FR]
   cohorts: [hardware_spof_steward]
   primary_org_id: asml
-  affiliated_org_ids: []
-  education_and_mentors: ["Grenoble INP (MS Physics)"]
-  formative_background_summary: "French semiconductor physicist who spent 15+ years ascending ASML's EUV lithography product leadership before becoming CEO in 2024, stewarding the world's sole monopoly on EUV and High-NA EUV machines."
-  personal_growth_trajectory: "Inherited ASML at the exact intersection of High-NA EUV deployment ($380M+ per scanner) and escalating US-Dutch-Chinese export-control diplomacy over DUV servicing and lithography sales."
-  stated_worldview_tags: [precision-systems-engineering, European-industrial-autonomy, pragmatic-trade-realism]
-  decision_style_notes: "Measured engineering executive defending ASML's complex global supplier web (Zeiss, TRUMPF, Cymer) against abrupt geopolitical fragmentation."
-  governance_control_notes: "CEO of a 100% single-company hardware monopoly subject to Dutch and US bilateral export licensing regimes."
-  key_tension_points: ["US pressure to restrict ASML DUV maintenance in China vs. Dutch commercial autonomy and China revenue exposure"]
+  affiliated_org_ids: [grenoble-inp]
+  education_and_mentors: ["Grenoble INP (MS Physics)", "Prior equipment roles at KLA-Tencor (2003–2008) & Applied Materials"]
+  formative_background_summary: "French semiconductor physicist who spent 15+ years ascending ASML Applications, EUV (EVP 2018–2022), and Chief Business Officer (2022–2024) ranks after prior metrology leadership at KLA-Tencor and Applied Materials."
+  personal_growth_trajectory: "Appointed President, CEO, and Chair of ASML Board of Management at the April 2024 AGM succeeding Peter Wennink and Martin van den Brink (term expiring 2028); oversaw installation of the first High-NA EUV scanner (TWINSCAN EXE:5000, 0.55 NA), scaled FY2025 sales to $36.912B ($12.525B FCF), and was appointed Non-Executive Director of Airbus S.E. effective October 1, 2026."
+  stated_worldview_tags: [precision-systems-engineering, european-industrial-autonomy, pragmatic-trade-realism, supplier-web-stewardship]
+  decision_style_notes: "Measured systems-engineering executive defending multi-decade optical/laser supplier interdependencies (Zeiss, TRUMPF, Cymer) against abrupt geopolitical fragmentation."
+  governance_control_notes: "CEO & Chair of Management Board at ASML (100% single-company global EUV monopoly; 10-yr diversify lead time, 48-mo global halt in DAG) operating under Dutch, EU, and US extraterritorial export-licensing statutes."
+  key_tension_points: ["Navigating bilateral US-Dutch pressure over DUV servicing and shipments to China vs. 61.2% top-customer concentration (FY2025) and commercial R&D funding cycles", "Note: excluded Wikipedia slug Christophe_Fouquet because it documents a French Olympic bobsledder born 1975 rather than ASML CEO born 1973"]
   dossier_path: "content/people/cohort-3-4-robotics-and-hardware-stewards.md"
-  primary_source_ids: []
+  primary_source_ids: ["src-p602-asml-management-board", "src-p602-asml-20f-fy2024"]
+
+- id: peter-wennink
+  full_name: "Peter Wennink"
+  birth_year: 1957
+  nationality_iso2s: [NL]
+  cohorts: [hardware_spof_steward, policy_safety_architect]
+  primary_org_id: asml
+  affiliated_org_ids: []
+  education_and_mentors: ["NIVRA registered auditor (Netherlands)", "Deloitte (partner, 1993)"]
+  formative_background_summary: "Dutch chartered accountant and former Deloitte partner who joined ASML as EVP & CFO (1999), co-architecting customer co-investment funding for EUV development alongside long-time CTO Martin van den Brink before becoming ASML President & CEO (2013–2024)."
+  personal_growth_trajectory: "Steered ASML through the commercialization of 0.33 NA EUV into a 100% global monopoly before retiring at the April 2024 AGM (succeeded by Christophe Fouquet); transitioned to European industrial-policy and governance roles including Chairman of the Supervisory Board of Heineken N.V. (April 2025) and authoring the Dutch government-commissioned Wennink Report on future prosperity and tech investment (December 2025, with 2026 follow-up letter to the Prime Minister)."
+  stated_worldview_tags: [euv-co-investment-capitalism, european-competitiveness, free-trade-realism, long-term-infra-investment]
+  decision_style_notes: "Finance-trained industrial strategist who treated high-uncertainty deep-tech bets (EUV) as ecosystem-shared balance-sheet commitments while publicly warning against abrupt decoupling."
+  governance_control_notes: "Former CEO (2013–2024) with zero ongoing ASML executive authority; wields significant Dutch and European industrial-policy advisory influence via the Wennink Report and corporate supervisory boards."
+  key_tension_points: ["Tension between outspoken free-trade / China-market openness rhetoric during ASML tenure and escalating national-security export-control mandates", "Post-retirement policy push urging higher European risk appetite for deep-tech infrastructure against domestic fiscal conservatism"]
+  dossier_path: "content/people/cohort-3-4-robotics-and-hardware-stewards.md"
+  primary_source_ids: ["src-p602-asml-management-board", "src-p602-asml-20f-fy2024", "src-p602-rapport-wennink-2025", "src-p602-wiki-peter-wennink"]
+
+- id: hock-tan
+  full_name: "Hock Tan"
+  birth_year: 1951
+  nationality_iso2s: [MY, US]
+  cohorts: [hardware_spof_steward, capital_vc_broker]
+  primary_org_id: broadcom
+  affiliated_org_ids: [mit, harvard-university]
+  education_and_mentors: ["MIT (BS & MS Mechanical Engineering)", "Harvard University (MBA)", "Integrated Circuit Systems (CEO, 1999–2005)"]
+  formative_background_summary: "Malaysian-born American executive (Tan Hock Eng, Penang) educated at MIT and Harvard who led Integrated Circuit Systems (1999–2005) after finance roles at PepsiCo, GM, and Commodore, then became CEO of Avago Technologies / Broadcom Inc. in March 2006."
+  personal_growth_trajectory: "Executed one of technology history most disciplined serial M&A playbooks (Avago → Broadcom → VMware) while turning Broadcom into the dominant custom AI ASIC (XPU) and high-radix Ethernet optical-interconnect supplier alongside NVIDIA (DAG node nvidia-broadcom-optical: 85% concentration, 5-yr diversify lead time)."
+  stated_worldview_tags: [capital-allocation-discipline, franchise-durability, custom-xpu-interconnects, ma-operating-leverage]
+  decision_style_notes: "Returns-obsessed operator combining private-equity-grade acquisition integration with selective multi-year co-design bets for hyperscaler custom AI silicon."
+  governance_control_notes: "Per Broadcom 2026 DEF 14A (March 2, 2026), serves as President, CEO, and Director (age 74, director since 2006) under independent Chairman Henry Samueli, holding 908,474 shares (<1% ownership) while commanding high equity-incentive alignment."
+  key_tension_points: ["Extreme customer concentration across a handful of hyperscaler custom-ASIC programs competing directly with NVIDIA merchant GPUs", "Note: public records vary by 1 year on birth year (1951 or 1952; age 74 on March 2, 2026 proxy supports 1951/early 1952; canonical row records 1951)"]
+  dossier_path: "content/people/cohort-3-4-robotics-and-hardware-stewards.md"
+  primary_source_ids: ["src-p602-broadcom-def14a-2026", "src-p602-broadcom-def14a-2025", "src-p602-wiki-hock-tan"]
+
+- id: lisa-su
+  full_name: "Lisa Su"
+  birth_year: 1969
+  nationality_iso2s: [TW, US]
+  cohorts: [hardware_spof_steward]
+  primary_org_id: amd
+  affiliated_org_ids: [mit, ibm, texas-instruments]
+  education_and_mentors: ["MIT (BS, MS & PhD Electrical Engineering)", "Texas Instruments / IBM Semiconductor R&D"]
+  formative_background_summary: "Taiwanese-born American electrical engineer (MIT PhD, SOI MOSFET physics) who held semiconductor engineering leadership at Texas Instruments, IBM, and Freescale before joining AMD (2012) and becoming President & CEO in October 2014 (Board Chair since February 2022)."
+  personal_growth_trajectory: "Engineered AMD chiplet-based turnaround against Intel and scaled Instinct GPUs as the primary merchant alternative to NVIDIA; per AMD FY2025 Form 10-K, executed an October 2025 agreement with OpenAI to deploy 6 GW of AMD Instinct GPUs paired with a 160M-share $0.01/share performance-vested warrant; received the 2026 National Medal of Science (per Wikipedia public record)."
+  stated_worldview_tags: [chiplet-heterogeneous-compute, open-ecosystem-rocm, multi-year-execution-discipline, second-source-merchant-gpu]
+  decision_style_notes: "Technically fluent semiconductor CEO prioritizing disciplined multi-generation roadmap reliability, chiplet packaging modularity, and strategic anchor-customer deals."
+  governance_control_notes: "Per AMD 2026 DEF 14A (March 27, 2026), Chair, President & CEO (age 56) holding 4,305,973 shares (<1%) under conventional one-share-one-vote public governance."
+  key_tension_points: ["FY2025 OpenAI 6 GW supply deal paired with a 160M-share $0.01 warrant intensified scholarly debate over circular customer-financing incentives in AI hardware", "Competing simultaneously against NVIDIA CUDA software moat and hyperscaler internal ASICs while navigating US-China export rules"]
+  dossier_path: "content/people/cohort-3-4-robotics-and-hardware-stewards.md"
+  primary_source_ids: ["src-p602-amd-def14a-2026", "src-p602-amd-10k-fy2025", "src-p602-wiki-lisa-su"]
 
 - id: ren-zhengfei
   full_name: "Ren Zhengfei"
@@ -539,15 +641,32 @@
   cohorts: [hardware_spof_steward]
   primary_org_id: huawei
   affiliated_org_ids: []
-  education_and_mentors: ["Chongqing Institute of Civil Engineering and Architecture", "PLA Engineering Corps"]
-  formative_background_summary: "Former PLA civil engineer who founded Huawei in Shenzhen (1987) with ~21,000 RMB and built it into China's premier telecom, silicon (HiSilicon/Ascend), and systems-engineering industrial champion."
-  personal_growth_trajectory: "After the 2019-2020 US Entity List sanctions cut Huawei off from TSMC and Google, pivoted Huawei into leading China's parallel domestic AI stack (Ascend 910C/920, CloudMatrix, HarmonyOS) while advocating basic mathematics and physics investment."
+  education_and_mentors: ["Chongqing Institute of Civil Engineering and Architecture (1963)", "PLA Capital Construction Engineering Corps (1970–1982)"]
+  formative_background_summary: "Born in 1944 in Guizhou Province to schoolteacher parents, Ren served in the PLA Capital Construction Engineering Corps before founding Huawei in Shenzhen (1987) and scaling it into China flagship telecom, systems-engineering, and domestic AI-silicon (HiSilicon/Ascend) enterprise."
+  personal_growth_trajectory: "Following 2019–2020 US Entity List restrictions cutting off TSMC leading-edge access, steered Huawei into domestic parallel AI-stack self-reliance (Ascend accelerators, CloudMatrix, HarmonyOS), sustaining CNY 862.072B FY2024 revenue and CNY 179.7B R&D (20.8% of revenue; CNY 1.249T cumulative over 10 years, 113,000 R&D staff / 54.1%, 150,000+ active patents per 2024 Annual Report)."
   stated_worldview_tags: [industrial-self-reliance, systems-level-engineering, crisis-survival-culture, basic-science-investment]
-  decision_style_notes: "Long-horizon crisis strategist who institutionalizes employee-owned resilience and relentlessly invests >20% of revenue into R&D."
-  governance_control_notes: "Founder holding veto rights within Huawei's private employee-shareholding union governance structure."
-  key_tension_points: ["Direct epicenter of US-China technological decoupling", "Scaling domestic Ascend + SMIC compute to substitute for restricted NVIDIA/TSMC ecosystems"]
+  decision_style_notes: "Long-horizon crisis strategist advocating foundational mathematics and physics investment while substituting system-level clustering and packaging for restricted single-die lithography."
+  governance_control_notes: "Retains ~1% personal equity inside Huawei Investment & Holding alongside a trade-union employee-shareholding committee holding the remainder, insulating multi-year R&D spending from public-equity quarterly pressure."
+  key_tension_points: ["Central focus of US-China technological decoupling and allied security restrictions", "Yield and energy-efficiency gap between domestic SMIC/Ascend parallel silicon and EUV-enabled TSMC/NVIDIA frontier nodes"]
   dossier_path: "content/people/cohort-3-4-robotics-and-hardware-stewards.md"
-  primary_source_ids: []
+  primary_source_ids: ["src-p602-huawei-exec-ren-zhengfei", "src-p602-huawei-annual-report-2024", "src-p602-wiki-ren-zhengfei", "src-p602-wiki-huawei"]
+
+- id: chey-tae-won
+  full_name: "Chey Tae-won"
+  birth_year: 1960
+  nationality_iso2s: [KR]
+  cohorts: [hardware_spof_steward, capital_vc_broker]
+  primary_org_id: sk-group
+  affiliated_org_ids: [sk-hynix, korea-university, university-of-chicago]
+  education_and_mentors: ["Korea University (BS Physics)", "University of Chicago (PhD Economics coursework, incomplete)"]
+  formative_background_summary: "Born December 3, 1960 in Suwon, South Korea, Chey studied physics at Korea University and economics at the University of Chicago before succeeding his father Chey Jong-hyun as Chairman of SK Group at age 38 (1998), later acquiring Hynix Semiconductor (now SK hynix) and also chairing the Korea Chamber of Commerce and Industry (KCCI, since March 2021)."
+  personal_growth_trajectory: "Transformed SK hynix through counter-cyclical memory CapEx and early High Bandwidth Memory (HBM/HBM3E/HBM4) bets into the critical AI-memory bottleneck partner of both NVIDIA and TSMC (DAG node hbm-memory: 80% Korea/US concentration, 4-yr diversify lead time, 24-mo halt) while stewarding SK Group 186-subsidiary industrial portfolio."
+  stated_worldview_tags: [counter-cyclical-memory-betting, hbm-packaging-alliance, chaebol-long-horizon-capex, double-bottom-line]
+  decision_style_notes: "Conglomerate capital allocator willing to absorb severe DRAM downturn losses to lock in next-generation HBM co-packaging leadership and sovereign-scale AI partnerships."
+  governance_control_notes: "Chairman of SK Group (SK Inc. holding structure) and Chairman of KCCI; exercises chaebol group-level strategic oversight over SK hynix without conventional Western dispersed-shareholder governance."
+  key_tension_points: ["Cyclical capital-intensity risk if AI HBM demand pauses while multi-billion-dollar fab commitments ramp across Korea and Indiana", "Concentration of advanced HBM supply inside South Korea exposed to regional geopolitical risk alongside chaebol governance reform debates"]
+  dossier_path: "content/people/cohort-3-4-robotics-and-hardware-stewards.md"
+  primary_source_ids: ["src-p602-wiki-chey-tae-won", "src-p602-sk-group-wiki", "src-p602-sk-hynix-wiki"]
 
 # Cohort 5 — Hyperscaler Capital & Cloud Allocators
 - id: satya-nadella

@@ -151,7 +151,7 @@ Every audited column across all `1,199` models is partitioned into five mutually
 | Other Industry Organizations (Long Tail) … | 108 | 30 | 64 | 14 | 0 | 0 | 108 | 68 | 73 | 30 | 12 | 3 | 47 |
 | Meta AI (Meta Platforms) (meta-ai) | 95 | 23 | 66 | 6 | 0 | 0 | 95 | 80 | 50 | 47 | 37 | 27 | 21 |
 | Alibaba Cloud (Qwen) (alibaba-qwen) | 89 | 42 | 31 | 16 | 0 | 0 | 89 | 64 | 82 | 18 | 65 | 43 | 67 |
-| Other Academic Institutions (Long Tail) (… | 69 | 3 | 64 | 2 | 0 | 0 | 69 | 52 | 11 | 38 | 1 | 0 | 0 |
+| Other Academic Institutions (Long Tail) (… | 65 | 3 | 60 | 2 | 0 | 0 | 65 | 48 | 9 | 34 | 1 | 0 | 0 |
 | Anthropic (anthropic) | 35 | 0 | 22 | 13 | 0 | 0 | 35 | 0 | 35 | 3 | 31 | 30 | 34 |
 | Mistral AI (mistral-ai) | 31 | 17 | 14 | 0 | 0 | 0 | 31 | 26 | 30 | 4 | 24 | 13 | 22 |
 | Microsoft Corporation (microsoft) | 30 | 8 | 20 | 2 | 0 | 0 | 30 | 25 | 11 | 14 | 9 | 6 | 2 |

@@ -6309,6 +6309,231 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     }
   }
 
+  // Pass 4ar: Phase 6 / Ring 3B (P6.02) Cohort 3-4 completeness, elon-musk robotics bridge, provenance & non-placeholder orgs, dossier disk/URI lock, src-p602-* provenance, and P6.02 finding isolation
+  const p602Cohort34Ids = [
+    'brett-adcock',
+    'wang-xingxing',
+    'peng-zhihui',
+    'marc-raibert',
+    'sergey-levine',
+    'karol-hausman',
+    'bernt-bornich',
+    'jensen-huang',
+    'morris-chang',
+    'cc-wei',
+    'christophe-fouquet',
+    'peter-wennink',
+    'hock-tan',
+    'lisa-su',
+    'ren-zhengfei',
+    'chey-tae-won'
+  ] as const
+  const p602Cohort34Set = new Set<string>(p602Cohort34Ids)
+  const p602DossierRelPath = 'content/people/cohort-3-4-robotics-and-hardware-stewards.md'
+
+  if (parsed.key_figures.length >= 41) {
+    const figuresById = new Map<string, ParsedRow>()
+    for (let i = 0; i < parsed.key_figures.length; i += 1) {
+      const row = parsed.key_figures[i]
+      if (!row) continue
+      figuresById.set(String(row.id ?? i), row)
+    }
+
+    // 1. Cohort 3-4 completeness, elon-musk robotics_leader bridge, non-placeholder org, and >= 2 unique sources
+    for (const slug of p602Cohort34Ids) {
+      const row = figuresById.get(slug)
+      if (!row) {
+        errors.push({
+          pass: 'policy',
+          table: 'key_figures',
+          location: `${loaded.key_figures.filePath}#${slug}`,
+          message: `Pass 4ar Cohort 3-4 completeness violation: missing required figure "${slug}"`
+        })
+        continue
+      }
+      const srcs = Array.isArray(row.primary_source_ids)
+        ? new Set(row.primary_source_ids.filter((v): v is string => typeof v === 'string' && v.trim().length > 0))
+        : new Set<string>()
+      if (srcs.size < 2) {
+        errors.push({
+          pass: 'policy',
+          table: 'key_figures',
+          location: `${loaded.key_figures.filePath}#${slug}`,
+          message: `Pass 4ar Cohort 3-4 provenance violation: "${slug}" requires >= 2 unique primary_source_ids (got ${srcs.size})`
+        })
+      }
+      if (row.primary_org_id === 'other-industry') {
+        errors.push({
+          pass: 'policy',
+          table: 'key_figures',
+          location: `${loaded.key_figures.filePath}#${slug}`,
+          message: `Pass 4ar non-placeholder org violation: "${slug}" may not use primary_org_id "other-industry"`
+        })
+      }
+      if (row.dossier_path !== p602DossierRelPath) {
+        errors.push({
+          pass: 'policy',
+          table: 'key_figures',
+          location: `${loaded.key_figures.filePath}#${slug}`,
+          message: `Pass 4ar dossier_path violation: "${slug}" must point to "${p602DossierRelPath}" (got "${String(row.dossier_path)}")`
+        })
+      }
+    }
+
+    const muskRow = figuresById.get('elon-musk')
+    const muskCohorts = Array.isArray(muskRow?.cohorts) ? muskRow.cohorts : []
+    if (!muskRow || !muskCohorts.includes('robotics_leader')) {
+      errors.push({
+        pass: 'policy',
+        table: 'key_figures',
+        location: `${loaded.key_figures.filePath}#elon-musk`,
+        message: 'Pass 4ar Cohort 3-4 bridge violation: "elon-musk" must exist and retain "robotics_leader" in cohorts'
+      })
+    }
+
+    // 2. Dossier disk existence & zero file:/// local-URI guard
+    const p602DossierAbs = join(rootDir, p602DossierRelPath)
+    if (!existsSync(p602DossierAbs)) {
+      errors.push({
+        pass: 'policy',
+        table: 'key_figures',
+        location: p602DossierRelPath,
+        message: `Pass 4ar dossier disk lock violation: missing "${p602DossierRelPath}"`
+      })
+    } else {
+      const p602DossierText = readFileSync(p602DossierAbs, 'utf-8')
+      if (/file:\/\/\/(?:Users|home)\//i.test(p602DossierText)) {
+        errors.push({
+          pass: 'policy',
+          table: 'key_figures',
+          location: p602DossierRelPath,
+          message: 'Pass 4ar dossier local-URI violation: contains forbidden file:///(Users|home)/ URI'
+        })
+      }
+    }
+
+    for (const [fid, row] of figuresById) {
+      if (
+        !p602Cohort34Set.has(fid) &&
+        row.dossier_path === p602DossierRelPath &&
+        row.primary_org_id === 'other-industry'
+      ) {
+        errors.push({
+          pass: 'policy',
+          table: 'key_figures',
+          location: `${loaded.key_figures.filePath}#${fid}`,
+          message: `Pass 4ar non-placeholder org violation: "${fid}" uses Cohort 3-4 dossier_path with "other-industry"`
+        })
+      }
+    }
+  }
+
+  // 3. src-p602-* provenance lock (zero canonical_url collision, non-bare-root, metadata_only, zero synthetic SHA)
+  const p602Sources = parsed.sources.filter(
+    (src) => typeof src.source_id === 'string' && src.source_id.startsWith('src-p602-')
+  )
+  if (p602Sources.length > 0) {
+    const p602UrlCounts = new Map<string, number>()
+    for (const src of parsed.sources) {
+      if (typeof src.canonical_url === 'string' && src.canonical_url.length > 0) {
+        p602UrlCounts.set(src.canonical_url, (p602UrlCounts.get(src.canonical_url) ?? 0) + 1)
+      }
+    }
+    for (let i = 0; i < p602Sources.length; i += 1) {
+      const row = p602Sources[i]
+      if (!row) continue
+      const sid = String(row.source_id ?? i)
+      const loc = `${loaded.sources.filePath}#${sid}`
+      const url = typeof row.canonical_url === 'string' ? row.canonical_url : ''
+      if ((p602UrlCounts.get(url) ?? 0) > 1) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4ar src-p602 provenance violation: duplicate canonical_url "${url}" collides with another source row`
+        })
+      }
+      let isBareRoot = false
+      try {
+        const parsedUrl = new URL(url)
+        isBareRoot =
+          parsedUrl.pathname === '/' || parsedUrl.pathname === '/press/' || parsedUrl.pathname === '/investors/'
+      } catch {
+        isBareRoot = true
+      }
+      if (isBareRoot) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4ar src-p602 provenance violation: bare-root canonical_url "${url}"`
+        })
+      }
+      if (row.storage_mode !== 'metadata_only') {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4ar src-p602 provenance violation: storage_mode must be "metadata_only" (got "${String(row.storage_mode)}")`
+        })
+      }
+      if (typeof row.content_sha256 === 'string') {
+        const syntheticHash = createHash('sha256')
+          .update(
+            JSON.stringify({
+              canonical_url: row.canonical_url,
+              source_kind: row.source_kind,
+              title: row.title,
+              authors_or_org: row.authors_or_org,
+              published_at: row.published_at
+            })
+          )
+          .digest('hex')
+        if (row.content_sha256 === syntheticHash) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message:
+              'Pass 4ar src-p602 zero-synthetic-JSON-SHA guard violation: content_sha256 matches synthetic JSON.stringify metadata hash'
+          })
+        }
+      }
+    }
+  }
+
+  // 4. Paper X P6.02 finding completeness & src-p602-* isolation lock
+  const p602Findings = parsed.synthesis_findings.filter((row) => row.step_id === 'P6.02')
+  for (let i = 0; i < p602Findings.length; i += 1) {
+    const row = p602Findings[i]
+    if (!row) continue
+    const fid = String(row.finding_id ?? i)
+    const srcIds = Array.isArray(row.source_ids)
+      ? row.source_ids.filter((v): v is string => typeof v === 'string' && v.trim().length > 0)
+      : []
+    const counterEv = typeof row.counter_evidence_and_limits === 'string' ? row.counter_evidence_and_limits.trim() : ''
+    const falsify = typeof row.falsification_trigger === 'string' ? row.falsification_trigger.trim() : ''
+    if (srcIds.length < 1 || counterEv.length === 0 || falsify.length === 0) {
+      errors.push({
+        pass: 'policy',
+        table: 'synthesis_findings',
+        location: `${loaded.synthesis_findings.filePath}#${fid}`,
+        message:
+          'Pass 4ar Paper X P6.02 finding completeness violation: requires >= 1 source_ids, non-empty counter_evidence_and_limits, and non-empty falsification_trigger'
+      })
+    }
+    for (const sid of srcIds) {
+      if (!sid.startsWith('src-p602-')) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: `${loaded.synthesis_findings.filePath}#${fid}`,
+          message: `Pass 4ar Paper X P6.02 isolation violation: source_id "${sid}" must start with "src-p602-"`
+        })
+      }
+    }
+  }
+
   const totalRows = Object.values(counts).reduce((acc, n) => acc + n, 0)
 
   return {
