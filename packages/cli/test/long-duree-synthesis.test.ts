@@ -62,4 +62,55 @@ describe('P7.06 Ring 3A Long-Durée Capstone Synthesis (analyzeLongDuree)', () =
     expect(formatted).toContain('2030 sum=1')
     expect(formatted).toContain('2040 sum=1')
   })
+
+  test('Phase 7 Red-Team R4 (D1): v_long_duree_ring3_synthesis.jst_crisis_years_count returns exact counts on all 12 JST economies and honest null on all 14 non-JST/aggregate entities', () => {
+    expect(existsSync(DB_PATH)).toBe(true)
+    const report = analyzeLongDuree(DB_PATH)
+    const expectedJstCounts: Record<string, number> = {
+      AU: 2,
+      CA: 1,
+      DE: 5,
+      ES: 8,
+      FR: 4,
+      GB: 4,
+      IT: 9,
+      JP: 7,
+      NL: 2,
+      NO: 4,
+      SE: 6,
+      US: 6
+    }
+    const expectedNullEntities = [
+      'AE',
+      'CN',
+      'EU',
+      'GLOBAL',
+      'IL',
+      'IN',
+      'KR',
+      'PL',
+      'RU',
+      'SA',
+      'SG',
+      'TR',
+      'TW',
+      'UA'
+    ]
+
+    const actualByIso = new Map(report.panel.map((r) => [r.country_iso2, r.jst_crisis_years_count]))
+    expect(actualByIso.size).toBe(26)
+
+    for (const [iso2, expected] of Object.entries(expectedJstCounts)) {
+      expect(actualByIso.get(iso2), `JST crisis count mismatch for ${iso2}`).toBe(expected)
+    }
+    for (const iso2 of expectedNullEntities) {
+      expect(actualByIso.get(iso2), `Expected honest null JST crisis count for ${iso2}`).toBeNull()
+    }
+
+    const nonNullCount = report.panel.filter((r) => r.jst_crisis_years_count !== null).length
+    const nullCount = report.panel.filter((r) => r.jst_crisis_years_count === null).length
+    expect(nonNullCount).toBe(12)
+    expect(nullCount).toBe(14)
+    expect(nonNullCount + nullCount).toBe(26)
+  })
 })

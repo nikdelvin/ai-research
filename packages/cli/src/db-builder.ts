@@ -4427,8 +4427,8 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
         ) AS fiscal_headroom_gap_pct_2026,
         (
           SELECT CASE
-            WHEN SUM(CASE WHEN m.financial_crisis_flag IS NOT NULL THEN 1 ELSE 0 END) > 0
-            THEN SUM(CASE WHEN m.financial_crisis_flag = 1 THEN 1 ELSE 0 END)
+            WHEN SUM(CASE WHEN m.crisis_series_covered = 1 THEN 1 ELSE 0 END) > 0
+            THEN SUM(CASE WHEN m.crisis_series_covered = 1 AND m.financial_crisis_flag = 1 THEN 1 ELSE 0 END)
             ELSE NULL
           END
           FROM v_sovereign_macro_headroom m

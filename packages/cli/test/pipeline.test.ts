@@ -10618,4 +10618,53 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     expect(peopleReadme.includes('2,389 / 2,389')).toBe(false)
     expect(peopleReadme.includes('`2,112` grounded digests')).toBe(false)
   })
+
+  test('Phase 7 Red-Team R4 (D1): P7.06 Table 1.1 renders CN and KR JST Crisis Yrs as *null* and notes 12/26 JST coverage', () => {
+    const p706 = readFileSync(join(REPO_ROOT, 'content/macro/long-duree-geopolitics-and-metascience.md'), 'utf-8')
+    const lines = p706.split('\n')
+
+    for (const iso of ['CN', 'KR']) {
+      const rowLine = lines.find((l) => l.startsWith(`| **\`${iso}\`** |`))
+      expect(rowLine, `Missing P7.06 Table 1.1 row for ${iso}`).toBeDefined()
+      const cols = (rowLine ?? '').split('|').map((c) => c.trim())
+      // Column 0 is empty before leading pipe; column 7 is JST Crisis Yrs
+      expect(cols[7], `P7.06 ${iso} JST Crisis Yrs must be *null* (not fabricated 0)`).toBe('*null*')
+    }
+
+    const coverageNote = lines.find((l) => l.includes('Additional `15` View `#66` entities')) ?? ''
+    expect(coverageNote).toContain('**`12/26`** JST crisis years')
+    expect(coverageNote).toContain('`14` honest `null`')
+  })
+
+  test('Phase 7 Red-Team R4 (D2): Pass 4bd blocker ring-isolation rejects src-p7* bleed on ring "1" and ring "1-2" blockers', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p7r4-p4bd-'))
+    try {
+      copyRepoToTmp(tmp)
+      const blkPath = join(tmp, 'data', 'registries', 'blockers.yaml')
+      let blkRaw = readFileSync(blkPath, 'utf-8')
+      for (const blkId of ['blk/static-data-exhaustion', 'blk/physical-wetlab-latency']) {
+        const re = new RegExp(`(- id: ${blkId.replace('/', '\\/')}[\\s\\S]*?source_ids:\\n)`)
+        expect(re.test(blkRaw), `Failed to match source_ids for ${blkId}`).toBe(true)
+        blkRaw = blkRaw.replace(re, '$1    - src-p701-imf-weo-oct2026\n')
+      }
+      writeFileSync(blkPath, blkRaw, 'utf-8')
+
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(
+        rep.errors.some((e) =>
+          e.message.includes('Pass 4bd blocker ring-isolation violation: ring "1" blocker "blk/static-data-exhaustion"')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some((e) =>
+          e.message.includes(
+            'Pass 4bd blocker ring-isolation violation: ring "1-2" blocker "blk/physical-wetlab-latency"'
+          )
+        )
+      ).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  }, 30_000)
 })

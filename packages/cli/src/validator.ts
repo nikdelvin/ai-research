@@ -11198,7 +11198,7 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     }
     for (const blk of parsed.blockers) {
       const ring = typeof blk.ring === 'string' ? blk.ring : ''
-      if (ring !== '2' && ring !== '4') continue
+      if (ring !== '1' && ring !== '1-2' && ring !== '2' && ring !== '4') continue
       const srcIds = Array.isArray(blk.source_ids)
         ? blk.source_ids.filter((v): v is string => typeof v === 'string')
         : []

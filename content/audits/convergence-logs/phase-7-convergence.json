@@ -207,5 +207,54 @@
     "ci_passed": true,
     "commit_sha": null,
     "notes": "Phase 7 Red-Team R3 Tick 2 remediated all 5 defects (0 HIGH, 3 MEDIUM, 2 LOW) uncovered by V01-V12 + orthogonal deep lenses L1/L2/L3 (15 checks) with zero canonical row-count changes (82,160 rows, 2,394 sources, 159 prisma_logs, source_ids byte-untouched). Fixed D1 (PL 2025 headroom -3.67% / 2026 -3.83% in P7.03), D2 (3/23 & 22/23 OECD + 9 confirmed 0-tax entities across P7.02, SPEC.md:814/837, AGENTS.md:200, and Finding #84), D3 (Finding #87 headline_claim 1,894/1,886), D4 (long-waves catalog --w1w4 anchor), and D5 (6 stale post-R2 doc count lines + README.md:5 tag). Refreshed content/audits/phase7-coverage-inventory.md byte counts (0 / 1,886 unfilled_gap). Verified V02 (55/55 zero-auth offline adapters 0-diff/0-drift, 1 skipped artificial-analysis), V03 (6/6 inventories 0 unfilled_gap), V07 (2,312 .md scanned, 0 broken files, 0 broken anchors), V12 (0 stale hits), and permanent regression test in packages/cli/test/pipeline.test.ts. Advancing to Phase 7 REDTEAM R4/4."
+  },
+  {
+    "phase": 7,
+    "round": 4,
+    "recorded_at": "2026-12-29T15:50:40.000Z",
+    "checks_run": [
+      "V01-ci-full",
+      "V02-offline-adapter-replay",
+      "V03-all-epistemic-inventories-zero-gap",
+      "V04-sqlite-integrity",
+      "V05-sql-views-and-fts5",
+      "V06-zero-orphan-source-md",
+      "V07-zero-broken-relative-links",
+      "V08-zero-encoding-and-control-chars",
+      "V09-sha-and-provenance-hygiene",
+      "V10-zero-unlinked-digests",
+      "V11-workspace-and-secret-hygiene",
+      "V12-fair-and-doc-version-sync",
+      "L4-adapter-schema-and-validator-edges",
+      "L5-adversarial-epistemic-and-statistical-stress"
+    ],
+    "defects_found_count": 2,
+    "defects_fixed_count": 2,
+    "consecutive_zero_rounds": 0,
+    "defects": [
+      {
+        "id": "D1",
+        "severity": "HIGH",
+        "category": "false_zero_jst_crisis_years_on_non_jst_economies_in_v66_and_p706",
+        "file": "packages/cli/src/db-builder.ts",
+        "detail": "SovereignMacroFiscalSchema defines non-nullable financial_crisis_flag (0/1 across all 4,048 rows) alongside crisis_series_covered (1 strictly on the 18 JST economies for 1870-2020, 0 otherwise). View #66 v_long_duree_ring3_synthesis (packages/cli/src/db-builder.ts:4429-4436) gates jst_crisis_years_count on SUM(CASE WHEN m.financial_crisis_flag IS NOT NULL THEN 1 ELSE 0 END) > 0, which is always true for every sovereign in sovereign_macro, fabricating jst_crisis_years_count = 0 on all 12 non-JST View #66 economies (AE, CN, IL, IN, KR, PL, RU, SA, SG, TR, TW, UA) instead of honest null (EU and GLOBAL already return null). Those fabricated zeros leaked verbatim into content/macro/long-duree-geopolitics-and-metascience.md line 24 (CN: `0`) and line 27 (KR: `0`), contradicting line 19 and P7.01:88.",
+        "proposed_fix": "Gate jst_crisis_years_count in packages/cli/src/db-builder.ts:4429-4436 on m.crisis_series_covered = 1 (yielding AU:2, CA:1, DE:5, ES:8, FR:4, GB:4, IT:9, JP:7, NL:2, NO:4, SE:6, US:6 and honest null on all 12 non-JST sovereigns + EU + GLOBAL = 14 null rows); update content/macro/long-duree-geopolitics-and-metascience.md:24 (CN) and :27 (KR) to *null* plus note 12/26 JST-covered (14 honest null) at line 37; refresh content/audits/phase7-coverage-inventory.md via bun run inventory:phase7 --write; add regression tests in packages/cli/test/long-duree-synthesis.test.ts and packages/cli/test/pipeline.test.ts.",
+        "fixed": true,
+        "root_cause_fix": "Gated jst_crisis_years_count in View #66 v_long_duree_ring3_synthesis (packages/cli/src/db-builder.ts:4429-4436) on m.crisis_series_covered = 1 (yielding exact counts on all 12 JST economies AU:2, CA:1, DE:5, ES:8, FR:4, GB:4, IT:9, JP:7, NL:2, NO:4, SE:6, US:6 and honest null on all 12 non-JST sovereigns + EU + GLOBAL = 14 null rows); updated content/macro/long-duree-geopolitics-and-metascience.md lines 24 (CN) and 27 (KR) from `0` to *null* and added 12/26 JST coverage (14 honest null) at line 37; refreshed content/audits/phase7-coverage-inventory.md via bun run inventory:phase7 --write; added permanent regression tests locking all 26 SQLite View #66 values in packages/cli/test/long-duree-synthesis.test.ts and P7.06 Table 1.1 CN/KR *null* cells + coverage note in packages/cli/test/pipeline.test.ts."
+      },
+      {
+        "id": "D2",
+        "severity": "MEDIUM",
+        "category": "pass_4bd_blocker_ring_isolation_skips_ring_1_and_1_2",
+        "file": "packages/cli/src/validator.ts",
+        "detail": "data/synthesis/blockers.yaml holds 13 blockers across rings '1' (6), '1-2' (2), '2' (2), '2-3' (2), '3' (1), and '4' (0). Validator Pass 4bd (packages/cli/src/validator.ts:11199-11214) filters if (ring !== '2' && ring !== '4') continue, guarding only 2 blockers while silently skipping all 8 Ring 1 and 1-2 blockers (8/11 non-Ring-3 blockers completely unguarded against src-p7* bleed).",
+        "proposed_fix": "Change packages/cli/src/validator.ts:11201 to if (ring !== '1' && ring !== '1-2' && ring !== '2' && ring !== '4') continue (keeping ring '2-3' and '3' eligible for src-p7*), and add negative regression tests in packages/cli/test/pipeline.test.ts injecting src-p7* into blk/static-data-exhaustion (ring '1') and blk/physical-wetlab-latency (ring '1-2') asserting Pass 4bd blocker ring-isolation violation fires on both.",
+        "fixed": true,
+        "root_cause_fix": "Widened Pass 4bd blocker ring-isolation guard in packages/cli/src/validator.ts:11201 to skip only rings outside {'1', '1-2', '2', '4'} (leaving '2-3' and '3' eligible for src-p7*, closing the 8/11 unguarded Ring 1/1-2 blocker blind spot in data/registries/blockers.yaml with 0 false positives on canonical data), and added a negative regression test in packages/cli/test/pipeline.test.ts injecting src-p701-imf-weo-oct2026 into blk/static-data-exhaustion (ring '1') and blk/physical-wetlab-latency (ring '1-2') asserting Pass 4bd blocker ring-isolation violation fires on both."
+      }
+    ],
+    "ci_passed": true,
+    "commit_sha": null,
+    "notes": "Phase 7 Red-Team R4 Tick 2 remediated both defects (1 HIGH, 1 MEDIUM, 0 LOW) uncovered by V01-V12 + orthogonal deep lenses L4/L5 (14 checks) with zero canonical data/ row-count changes (82,160 rows across 55/59 populated tables, 2,394/2,394 local source .md, 159 prisma_logs, 28,905 FTS5 rows, 66 SQL / 67 JSON views, 55 Parquet files = 5,153,944 B). Fixed D1 (View #66 jst_crisis_years_count crisis_series_covered = 1 gate -> 12 JST counts + 14 honest nulls; P7.06 CN/KR *null* + 12/26 note; refreshed phase7-coverage-inventory.md) and D2 (Pass 4bd Ring 1/1-2 blocker isolation guard + negative tests). Verified V02 (55/55 zero-auth adapters 0 added/updated/conflicts/schemaErrors/writtenFiles, 1 skipped artificial-analysis), V03 (6/6 epistemic inventories 0 unfilled_gap), V05 (View #66 exact 12+14 & analyze:long-duree --json exit 0), and full bun run ci PASSED (491 pass / 0 fail / 96,180 expect() across 87 files, tsc 0 errors, biome 209 files 0 errors/warnings). Round 4 hits maxRounds=4 -> converged to CHECKPOINT_2."
   }
 ]
