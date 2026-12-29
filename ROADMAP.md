@@ -16,12 +16,12 @@
 | **Phase 4** | Curated Dossiers, Ring 2 Infra/SPOF/Forensic SPVs/Private Credit/Governance & Ring 4 AI Security Pillar/Audits | `P4.01`–`P4.32` (32) | 32 / 32 | **Complete (Zero-Gap Convergence W1–W4 Complete)** |
 | **Phase 5** | Ring 2B — Embodied AI, Robotics Scaling, Hardware SPOFs, Unemployment & Repetitive-Workspace Replacement | `P5.01`–`P5.09` (9) | 9 / 9 | **Complete (Zero-Gap Convergence W1–W4 Complete)** |
 | **Phase 6** | Ring 3B — *Figures Behind*: Biographies, Documentary Psychobiography, Worldviews & Power/Schism Networks | `P6.01`–`P6.06` (6) | 6 / 6 | **Complete (Zero-Gap Convergence W1–W4 Complete)** |
-| **Phase 7** | Ring 3A — Long-Durée History, Geopolitics, China Parallel Stack & Metascience TFP | `P7.01`–`P7.06` (6) | 6 / 6 | **Complete (6/6 — Ready for Checkpoint 1 & Zero-Gap Convergence)** |
+| **Phase 7** | Ring 3A — Long-Durée History, Geopolitics, China Parallel Stack & Metascience TFP | `P7.01`–`P7.06` (6) | 6 / 6 | **Complete (Zero-Gap Convergence W1–W4 Complete)** |
 | **Phase 8** | Ring 3C — *Modular Brains, Evolutionary Recency & Inverse-Moravec Cognitive Prosthetics* (**Paper VIII**) | `P8.01`–`P8.06` (6) | 0 / 6 | Pending |
 | **Phase 9** | Ring 3D — *Neurochemical Drives, Performative Niche Construction & Evolutionary Power Equilibria* (**Paper IX**) | `P9.01`–`P9.06` (6) | 0 / 6 | Pending |
 | **Phase 10** | Python (`uv`/PyMC) Statistical Suite & Quarto 10-Paper Monograph Program (incl. **Paper X** Epilogue) | `P10.01`–`P10.20` (20) | 0 / 20 | Pending |
 | **Phase 11** | 12-Lens Interactive Observatory, CLI Expansion, Red-Team Revalidation & Public Release Gate | `P11.01`–`P11.16` (16) | 0 / 16 | Pending |
-| **Total** | **Full Concentric 10-Paper & 12-Lens Program** | **132 Atomic Steps** | **84 / 132** | **Phases 0–6 Certified · Phase 7 6/6 Pre-Convergence** |
+| **Total** | **Full Concentric 10-Paper & 12-Lens Program** | **132 Atomic Steps** | **84 / 132** | **Phases 0–7 Complete · Phase 7 Red-Team Next** |
 
 ---
 
@@ -575,6 +575,8 @@ To start any step in a fresh session, copy the matching prompt from [STEP_PROMPT
   - **Depends On**: `P4.11`, `P4.31`, `P7.01`, `P7.02`, `P7.03`, `P7.04`, `P7.05`
   - **Target Files**: `content/macro/long-duree-geopolitics-and-metascience.md`
   - **Objective & Gate**: Synthesize Ring 3 empirical evidence: Kondratiev/Perez installation vs. deployment, sovereign debt × demographic × labor-tax collision, Sovereign Defense Floor & autonomous military C2 escalation vs. Taiwan/EUV/Zeiss/Ajinomoto SPOF kinetic shock, China's parallel stack & open-weight margin compression, Apprenticeship Cliff, and declining human R&D yield.
+
+  - **Phase 7 Zero-Gap Convergence (`W1–W4`, `2026-12-29`)**: `W1` (`094ce8d`) closed Wave 1 spine/STEM/milestone gaps (`sovereign_macro: 4,048` / `30` economies, `demographics_fiscal: 6,554` / `44` entities incl. `IL/TR/SG`, `defense_budgets: 1,704` / `26` entities incl. `CN/CA/SA`, `metascience_tfp: 1,890` / `29` entities, `243` `tertiary_stem_grad_ratio` / `20` countries, `16` Ring 3A milestones, `8` `src-p7w1-*` sources); `W2` (`2b45809`) built Adapter `#56` `phase7-cards.ts` achieving `2,389/2,389` (`100.0%`) local `.md` (`277` open-cards incl. `3` GitHub READMEs + `2,112` digests, `27/28` scholarly papers OpenAlex-cited, `1` honest WAF-403 `null` SHA, `0`-diff offline replay); `W3` (`dcf55f9`) delivered `long-waves-and-stem-credential-catalog.md`, expanded `content/macro/README.md` §5, reconciled all `6/6` Ring 3A monographs (incl. `P7.06` `NO 0.9810`/`1.85%` fix), coupled `22` unique `src-p7*` sources into `3` mechanisms + `2` Ring `2-3`/`3` blockers, and synced `SPEC.md` §3.2/§9.4; `W4` locks `inventory:phase7` (`0 / 1,856` `unfilled_gap`, `10` domains, `314` entities, HTML explorer + `phase7-inventory.test.ts`), Validator Pass `4bd` (`5` backward-safe guards + negative tests + `p3..p7 >= 1,309` zero-synthetic-SHA lock), FAIR `0.7.0-phase7`, and `17`-surface doc sync (`82,147` canonical rows across `55/59` tables, `prisma_logs: 155`, `66` SQL / `67` JSON views, `55` Parquet).
 
 ---
 

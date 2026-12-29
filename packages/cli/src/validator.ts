@@ -10690,6 +10690,580 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     }
   }
 
+  // Pass 4bd: Phase 7 / Ring 3A consolidated convergence lock (Wave 1 spine + tertiary_stem_grad_ratio +
+  // long_waves + milestones, Wave 3 8-file content/macro dossier/catalog/README parity, Paper X P7.01–P7.06 &
+  // cross-ring mechanism/blocker coupling, universal src-p7*/src-p7w1-* provenance, and honest-null bounds).
+  // Spine/dossier checks stay gated on populated Ring 3A tables so minimal fixtures remain green;
+  // local_path === null stays valid inside validator.ts for pipeline.test.ts:395 and Phases 8–11.
+  const p4bdBashDollarRe = /(?:^|[\s(])[+-]?\.\d+[BMKT]\b/
+  const p4bdLocalUriRe = /file:\/\/\/(?:Users|home)\//i
+  const p4bdRepeatedShaRe = /^([0-9a-f])\1{63}$/i
+  const p4bdReservedCnRe = /\*\(Reserved\)\*[^\n]*CN 2026|CN 2026[^\n]*\*\(Reserved\)\*/i
+  const p4bdAllowedNullShaIds = new Set(['src-p703-dod-fy2026-budget-overview'])
+  const p4bdAllowedNullCitPaperIds = new Set(['src-p706-stanford-canaries-2025'])
+  const p4bdRing3aMacroFiles = [
+    'content/macro/README.md',
+    'content/macro/sovereign-debt-fiscal-headroom-1870-2026.md',
+    'content/macro/demographics-labor-tax-collision-1950-2100.md',
+    'content/macro/sovereign-defense-floor-1949-2026.md',
+    'content/macro/china-sovereign-silicon-open-weight-weapon.md',
+    'content/macro/metascience-tfp-and-critical-minerals-1950-2026.md',
+    'content/macro/long-duree-geopolitics-and-metascience.md',
+    'content/macro/long-waves-and-stem-credential-catalog.md'
+  ] as const
+  const p4bdOpenCardLinks = [
+    '../sources/open-cards/p704-github-vllm-ascend.md',
+    '../sources/open-cards/p704-github-deepseek-v3.md',
+    '../sources/open-cards/p704-github-qwen3.md'
+  ] as const
+  const p4bdSpinePopulated =
+    parsed.sovereign_macro.length >= 3000 &&
+    parsed.demographics_fiscal.length >= 5000 &&
+    parsed.defense_budgets.length >= 1700 &&
+    parsed.metascience_tfp.length >= 1650
+
+  // Guard 1: Wave 1 expanded spine, tertiary_stem_grad_ratio, long_waves (7/7), and Ring 3A milestones (>= 16)
+  if (p4bdSpinePopulated) {
+    const smEconomies = new Set(
+      parsed.sovereign_macro.map((r) => String(r.country_iso2 ?? '')).filter((s) => s.length > 0)
+    )
+    if (parsed.sovereign_macro.length < 4000 || smEconomies.size < 30) {
+      errors.push({
+        pass: 'policy',
+        table: 'sovereign_macro',
+        location: loaded.sovereign_macro.filePath,
+        message: `Pass 4bd Wave 1 spine violation: sovereign_macro requires >= 4000 rows and >= 30 economies (got ${parsed.sovereign_macro.length} rows, ${smEconomies.size} economies)`
+      })
+    }
+
+    const dfEntities = new Set(
+      parsed.demographics_fiscal.map((r) => String(r.country_iso2 ?? '')).filter((s) => s.length > 0)
+    )
+    if (parsed.demographics_fiscal.length < 6500 || dfEntities.size < 44) {
+      errors.push({
+        pass: 'policy',
+        table: 'demographics_fiscal',
+        location: loaded.demographics_fiscal.filePath,
+        message: `Pass 4bd Wave 1 spine violation: demographics_fiscal requires >= 6500 rows and >= 44 entities (got ${parsed.demographics_fiscal.length} rows, ${dfEntities.size} entities)`
+      })
+    }
+    for (const reqIso of ['IL', 'TR', 'SG'] as const) {
+      const hasLaborTax = parsed.demographics_fiscal.some(
+        (r) => r.country_iso2 === reqIso && typeof r.labor_payroll_tax_share_of_total_rev_pct === 'number'
+      )
+      const hasTaxGdp = parsed.demographics_fiscal.some(
+        (r) => r.country_iso2 === reqIso && typeof r.tax_to_gdp_pct === 'number'
+      )
+      if (!hasLaborTax || !hasTaxGdp) {
+        errors.push({
+          pass: 'policy',
+          table: 'demographics_fiscal',
+          location: `${loaded.demographics_fiscal.filePath}#${reqIso}`,
+          message: `Pass 4bd Wave 1 OECD tax violation: "${reqIso}" requires >= 1 non-null labor_payroll_tax_share_of_total_rev_pct and tax_to_gdp_pct`
+        })
+      }
+    }
+
+    if (parsed.defense_budgets.length < 1704) {
+      errors.push({
+        pass: 'policy',
+        table: 'defense_budgets',
+        location: loaded.defense_budgets.filePath,
+        message: `Pass 4bd Wave 1 spine violation: defense_budgets requires >= 1704 rows (got ${parsed.defense_budgets.length})`
+      })
+    }
+    const defById = new Map(parsed.defense_budgets.map((r) => [String(r.record_id ?? ''), r]))
+    for (const reqDefId of ['def-cn-2026', 'def-ca-2026', 'def-sa-2026'] as const) {
+      if (!defById.has(reqDefId)) {
+        errors.push({
+          pass: 'policy',
+          table: 'defense_budgets',
+          location: `${loaded.defense_budgets.filePath}#${reqDefId}`,
+          message: `Pass 4bd Wave 1 defense overlay violation: missing "${reqDefId}"`
+        })
+      }
+    }
+    const defSa2026 = defById.get('def-sa-2026')
+    if (
+      defSa2026 &&
+      defSa2026.sovereign_compute_fund_usd_b !== null &&
+      defSa2026.sovereign_compute_fund_usd_b !== undefined
+    ) {
+      errors.push({
+        pass: 'policy',
+        table: 'defense_budgets',
+        location: `${loaded.defense_budgets.filePath}#def-sa-2026`,
+        message: 'Pass 4bd def-sa-2026 honest-null violation: sovereign_compute_fund_usd_b must remain null'
+      })
+    }
+
+    const mtEntities = new Set(
+      parsed.metascience_tfp.map((r) => String(r.country_iso2 ?? '')).filter((s) => s.length > 0)
+    )
+    if (parsed.metascience_tfp.length < 1850 || mtEntities.size < 29) {
+      errors.push({
+        pass: 'policy',
+        table: 'metascience_tfp',
+        location: loaded.metascience_tfp.filePath,
+        message: `Pass 4bd Wave 1 spine violation: metascience_tfp requires >= 1850 rows and >= 29 entities (got ${parsed.metascience_tfp.length} rows, ${mtEntities.size} entities)`
+      })
+    }
+
+    const stemRows = parsed.sociology_indicators.filter((r) => r.metric_name === 'tertiary_stem_grad_ratio')
+    const stemCountries = new Set(stemRows.map((r) => String(r.country_iso2 ?? '')).filter((s) => s.length > 0))
+    if (stemRows.length < 240 || stemCountries.size < 20) {
+      errors.push({
+        pass: 'policy',
+        table: 'sociology_indicators',
+        location: loaded.sociology_indicators.filePath,
+        message: `Pass 4bd tertiary_stem_grad_ratio violation: requires >= 240 rows across >= 20 countries (got ${stemRows.length} rows, ${stemCountries.size} countries)`
+      })
+    }
+
+    const p4bdFigIds = new Set(parsed.key_figures.map((r) => String(r.id ?? '')))
+    const p4bdRobPlatIds = new Set(parsed.robot_platforms.map((r) => String(r.id ?? '')))
+    const p4bdEmbModelIds = new Set(parsed.embodied_models.map((r) => String(r.id ?? '')))
+    const p4bdMilestones = parsed.milestones.filter(
+      (r) => typeof r.source_id === 'string' && r.source_id.startsWith('src-p7')
+    )
+    if (p4bdMilestones.length < 16) {
+      errors.push({
+        pass: 'policy',
+        table: 'milestones',
+        location: loaded.milestones.filePath,
+        message: `Pass 4bd Ring 3A milestones lock violation: requires >= 16 src-p7* milestones (got ${p4bdMilestones.length})`
+      })
+    }
+    for (const ms of p4bdMilestones) {
+      const eid = String(ms.event_id ?? '?')
+      const linked = Array.isArray(ms.linked_entity_ids)
+        ? ms.linked_entity_ids.filter((v): v is string => typeof v === 'string' && v.trim().length > 0)
+        : []
+      if (linked.length === 0) {
+        errors.push({
+          pass: 'policy',
+          table: 'milestones',
+          location: `${loaded.milestones.filePath}#${eid}`,
+          message: `Pass 4bd Ring 3A milestone isolation violation: "${eid}" requires >= 1 linked_entity_ids`
+        })
+      }
+      const bleed = linked.filter((id) => p4bdFigIds.has(id) || p4bdRobPlatIds.has(id) || p4bdEmbModelIds.has(id))
+      if (bleed.length > 0) {
+        errors.push({
+          pass: 'policy',
+          table: 'milestones',
+          location: `${loaded.milestones.filePath}#${eid}`,
+          message: `Pass 4bd Ring 3A milestone cross-ring bleed violation: "${eid}" links non-Ring-3A entities ${JSON.stringify(bleed)}`
+        })
+      }
+    }
+
+    if (parsed.long_waves.length !== 7) {
+      errors.push({
+        pass: 'policy',
+        table: 'long_waves',
+        location: loaded.long_waves.filePath,
+        message: `Pass 4bd long_waves lock violation: expected exactly 7 rows, got ${parsed.long_waves.length}`
+      })
+    }
+    for (const w of parsed.long_waves) {
+      const wid = String(w.id ?? '?')
+      const turn = w.turning_point_year
+      const end = w.deployment_end_year
+      if (wid === 'wave-6-ai-biotech-energy') {
+        if ((turn !== null && turn !== undefined) || (end !== null && end !== undefined)) {
+          errors.push({
+            pass: 'policy',
+            table: 'long_waves',
+            location: `${loaded.long_waves.filePath}#${wid}`,
+            message: `Pass 4bd long_waves right-censored violation: "${wid}" must keep turning_point_year and deployment_end_year null (got turn=${String(turn)}, end=${String(end)})`
+          })
+        }
+      } else if (typeof turn !== 'number' || typeof end !== 'number') {
+        errors.push({
+          pass: 'policy',
+          table: 'long_waves',
+          location: `${loaded.long_waves.filePath}#${wid}`,
+          message: `Pass 4bd long_waves closed-wave violation: "${wid}" requires non-null turning_point_year and deployment_end_year`
+        })
+      }
+    }
+  }
+
+  // Guard 2 & Guard 3: Wave 3 8-file content/macro parity + Paper X P7.01–P7.06 & mechanism/blocker coupling
+  if (p706Findings.length > 0) {
+    const macroReadmeRel = 'content/macro/README.md'
+    const macroReadmeAbs = join(rootDir, macroReadmeRel)
+    const macroReadmeText = existsSync(macroReadmeAbs) ? readFileSync(macroReadmeAbs, 'utf-8') : ''
+    const siblingNames = p4bdRing3aMacroFiles.filter((p) => p !== macroReadmeRel).map((p) => p.split('/').pop() ?? '')
+
+    for (const relPath of p4bdRing3aMacroFiles) {
+      const absPath = join(rootDir, relPath)
+      if (!existsSync(absPath)) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: relPath,
+          message: `Pass 4bd Ring 3A dossier lock violation: missing "${relPath}"`
+        })
+        continue
+      }
+      const text = readFileSync(absPath, 'utf-8')
+      if (Buffer.byteLength(text, 'utf-8') < 4000) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: relPath,
+          message: `Pass 4bd Ring 3A dossier size violation: "${relPath}" is under 4,000 bytes`
+        })
+      }
+      if (!/academic/i.test(text) || !/investment[- ]advice/i.test(text)) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: relPath,
+          message: `Pass 4bd Ring 3A dossier banner violation: "${relPath}" missing academic/non-investment-advice notice`
+        })
+      }
+      if (p4bdLocalUriRe.test(text)) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: relPath,
+          message: `Pass 4bd Ring 3A dossier portability violation: local file:// URI found in "${relPath}"`
+        })
+      }
+      if (text.includes('\uFFFD')) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: relPath,
+          message: `Pass 4bd Ring 3A dossier encoding violation: U+FFFD found in "${relPath}"`
+        })
+      }
+      for (let i = 0; i < text.length; i += 1) {
+        const code = text.charCodeAt(i)
+        if ((code >= 0 && code <= 8) || code === 11 || code === 12 || (code >= 14 && code <= 31)) {
+          errors.push({
+            pass: 'policy',
+            table: 'synthesis_findings',
+            location: relPath,
+            message: `Pass 4bd Ring 3A dossier encoding violation: disallowed control char 0x${code.toString(16)} in "${relPath}"`
+          })
+          break
+        }
+      }
+      if (p4bdBashDollarRe.test(text)) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: relPath,
+          message: `Pass 4bd Ring 3A dossier hygiene violation: bash-$-corrupted magnitude token in "${relPath}"`
+        })
+      }
+      if (text.includes('Paper VIII')) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: relPath,
+          message: `Pass 4bd Ring 3A dossier hygiene violation: stale "Paper VIII" label found in "${relPath}"`
+        })
+      }
+      if (relPath === 'content/macro/long-waves-and-stem-credential-catalog.md') {
+        for (const w of parsed.long_waves) {
+          const wid = String(w.id ?? '')
+          if (wid && !text.includes(`{#${wid}}`)) {
+            errors.push({
+              pass: 'policy',
+              table: 'long_waves',
+              location: relPath,
+              message: `Pass 4bd Ring 3A catalog anchor violation: missing "{#${wid}}" in "${relPath}"`
+            })
+          }
+        }
+      }
+      if (relPath === 'content/macro/long-duree-geopolitics-and-metascience.md') {
+        if (!text.includes('0.9810') || !text.includes('1.85%')) {
+          errors.push({
+            pass: 'policy',
+            table: 'synthesis_findings',
+            location: relPath,
+            message: `Pass 4bd P7.06 parity violation: "${relPath}" must retain Norway PWT 0.9810 and R&D 1.85%`
+          })
+        }
+      }
+      if (relPath === 'content/macro/sovereign-defense-floor-1949-2026.md' && p4bdReservedCnRe.test(text)) {
+        errors.push({
+          pass: 'policy',
+          table: 'defense_budgets',
+          location: relPath,
+          message: `Pass 4bd P7.03 parity violation: stale "*(Reserved)* CN 2026" marker found in "${relPath}"`
+        })
+      }
+    }
+
+    if (macroReadmeText.length > 0) {
+      for (const name of siblingNames) {
+        if (!macroReadmeText.includes(name)) {
+          errors.push({
+            pass: 'policy',
+            table: 'synthesis_findings',
+            location: macroReadmeRel,
+            message: `Pass 4bd macro README index violation: missing link to "${name}"`
+          })
+        }
+      }
+      for (const cardLink of p4bdOpenCardLinks) {
+        if (!macroReadmeText.includes(cardLink)) {
+          errors.push({
+            pass: 'policy',
+            table: 'synthesis_findings',
+            location: macroReadmeRel,
+            message: `Pass 4bd macro README open-card link violation: missing link to "${cardLink}"`
+          })
+        }
+      }
+    }
+
+    // Guard 3: Paper X P7.01–P7.06 hygiene & cross-ring mechanism/blocker coupling
+    const p4bdP7Findings = parsed.synthesis_findings.filter(
+      (r) => typeof r.step_id === 'string' && r.step_id.startsWith('P7.')
+    )
+    const p4bdSeenSteps = new Set<string>()
+    for (const row of p4bdP7Findings) {
+      const fid = String(row.finding_id ?? '?')
+      const stepId = String(row.step_id ?? '')
+      p4bdSeenSteps.add(stepId)
+      const loc = `${loaded.synthesis_findings.filePath}#${fid}`
+      const srcIds = Array.isArray(row.source_ids)
+        ? row.source_ids.filter((v): v is string => typeof v === 'string')
+        : []
+      const counterEv =
+        typeof row.counter_evidence_and_limits === 'string' ? row.counter_evidence_and_limits.trim() : ''
+      const falsify = typeof row.falsification_trigger === 'string' ? row.falsification_trigger.trim() : ''
+      if (srcIds.length < 1 || counterEv.length === 0 || falsify.length === 0) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: loc,
+          message:
+            'Pass 4bd Paper X P7 hygiene violation: requires >= 1 source_ids, non-empty counter_evidence_and_limits, and non-empty falsification_trigger'
+        })
+      }
+      for (const [k, v] of Object.entries(row)) {
+        if (typeof v !== 'string') continue
+        if (p4bdBashDollarRe.test(v)) {
+          errors.push({
+            pass: 'policy',
+            table: 'synthesis_findings',
+            location: `${loc}.${k}`,
+            message: `Pass 4bd Paper X P7 hygiene violation: bash-$-corrupted magnitude token in "${v.slice(0, 120)}"`
+          })
+        }
+        if (v.includes('Paper VIII')) {
+          errors.push({
+            pass: 'policy',
+            table: 'synthesis_findings',
+            location: `${loc}.${k}`,
+            message: 'Pass 4bd Paper X P7 hygiene violation: stale "Paper VIII" label detected'
+          })
+        }
+      }
+    }
+    for (const reqStep of ['P7.01', 'P7.02', 'P7.03', 'P7.04', 'P7.05', 'P7.06'] as const) {
+      if (!p4bdSeenSteps.has(reqStep)) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: `${loaded.synthesis_findings.filePath}#${reqStep}`,
+          message: `Pass 4bd Paper X P7 findings lock violation: missing finding for "${reqStep}"`
+        })
+      }
+    }
+
+    const p4bdMechFloors: Readonly<Record<string, number>> = {
+      'mech-deflation-capex-margin-squeeze': 5,
+      'mech-dual-front-displacement-fiscal-contraction': 7,
+      'mech-spof-geopolitics-vs-defense-floor': 6
+    }
+    for (const [mechId, floor] of Object.entries(p4bdMechFloors)) {
+      const mech = parsed.cross_ring_mechanisms.find((m) => m.id === mechId)
+      if (!mech) {
+        errors.push({
+          pass: 'policy',
+          table: 'cross_ring_mechanisms',
+          location: `${loaded.cross_ring_mechanisms.filePath}#${mechId}`,
+          message: `Pass 4bd mechanism coupling violation: missing "${mechId}"`
+        })
+        continue
+      }
+      const srcIds = Array.isArray(mech.source_ids)
+        ? mech.source_ids.filter((v): v is string => typeof v === 'string')
+        : []
+      const p7Count = srcIds.filter((s) => s.startsWith('src-p7')).length
+      if (p7Count < floor) {
+        errors.push({
+          pass: 'policy',
+          table: 'cross_ring_mechanisms',
+          location: `${loaded.cross_ring_mechanisms.filePath}#${mechId}`,
+          message: `Pass 4bd mechanism coupling violation: "${mechId}" requires >= ${floor} src-p7* source_ids (got ${p7Count})`
+        })
+      }
+      const counterNotes = typeof mech.counter_mechanism_notes === 'string' ? mech.counter_mechanism_notes.trim() : ''
+      if (counterNotes.length === 0) {
+        errors.push({
+          pass: 'policy',
+          table: 'cross_ring_mechanisms',
+          location: `${loaded.cross_ring_mechanisms.filePath}#${mechId}`,
+          message: `Pass 4bd mechanism coupling violation: "${mechId}" requires non-empty counter_mechanism_notes`
+        })
+      }
+    }
+
+    const p4bdRequiredBlockers = ['blk/geopolitical-chokepoint-shock', 'blk/macro-demand-fiscal-shock'] as const
+    for (const blkId of p4bdRequiredBlockers) {
+      const blk = parsed.blockers.find((b) => b.id === blkId)
+      const srcIds =
+        blk && Array.isArray(blk.source_ids) ? blk.source_ids.filter((v): v is string => typeof v === 'string') : []
+      const p7Count = srcIds.filter((s) => s.startsWith('src-p7')).length
+      if (!blk || p7Count < 8) {
+        errors.push({
+          pass: 'policy',
+          table: 'blockers',
+          location: `${loaded.blockers.filePath}#${blkId}`,
+          message: `Pass 4bd blocker coupling violation: "${blkId}" requires >= 8 src-p7* source_ids (got ${p7Count})`
+        })
+      }
+    }
+    for (const blk of parsed.blockers) {
+      const ring = typeof blk.ring === 'string' ? blk.ring : ''
+      if (ring !== '2' && ring !== '4') continue
+      const srcIds = Array.isArray(blk.source_ids)
+        ? blk.source_ids.filter((v): v is string => typeof v === 'string')
+        : []
+      const bleed = srcIds.filter((s) => s.startsWith('src-p7'))
+      if (bleed.length > 0) {
+        errors.push({
+          pass: 'policy',
+          table: 'blockers',
+          location: `${loaded.blockers.filePath}#${String(blk.id ?? '?')}`,
+          message: `Pass 4bd blocker ring-isolation violation: ring "${ring}" blocker "${String(blk.id ?? '?')}" contains src-p7* bleed ${JSON.stringify(bleed)}`
+        })
+      }
+    }
+  }
+
+  // Guard 4 & Guard 5: Universal src-p7* (incl. src-p7w1-*) provenance + honest-null bounds
+  const p4bdP7Sources = parsed.sources.filter(
+    (r) => typeof r.source_id === 'string' && r.source_id.startsWith('src-p7')
+  )
+  if (p4bdP7Sources.length > 0) {
+    const p4bdUrlOwners = new Map<string, string[]>()
+    for (const row of parsed.sources) {
+      const url = typeof row.canonical_url === 'string' ? row.canonical_url : ''
+      if (!url) continue
+      const arr = p4bdUrlOwners.get(url) ?? []
+      arr.push(String(row.source_id ?? '?'))
+      p4bdUrlOwners.set(url, arr)
+    }
+
+    for (const row of p4bdP7Sources) {
+      const sid = String(row.source_id ?? '?')
+      const loc = `${loaded.sources.filePath}#${sid}`
+      const url = typeof row.canonical_url === 'string' ? row.canonical_url : ''
+      const owners = p4bdUrlOwners.get(url) ?? []
+      if (owners.length > 1) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4bd Phase 7 provenance violation: duplicate canonical_url "${url}" shared by ${owners.join(', ')}`
+        })
+      }
+      try {
+        if (new URL(url).pathname === '/') {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message: `Pass 4bd Phase 7 provenance violation: bare-root canonical_url "${url}"`
+          })
+        }
+      } catch {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4bd Phase 7 provenance violation: invalid canonical_url "${url}"`
+        })
+      }
+      const p4bdValidMode =
+        row.storage_mode === 'structured_digest_only' ||
+        (row.storage_mode === 'full_markdown_snapshot' && PERMISSIVE_SNAPSHOT_SET.has(String(row.license_spdx ?? '')))
+      if (!p4bdValidMode) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4bd Phase 7 provenance violation: storage_mode must be "structured_digest_only" or permissive "full_markdown_snapshot" (got "${String(row.storage_mode)}" with license "${String(row.license_spdx ?? '')}")`
+        })
+      }
+      if (typeof row.content_sha256 === 'string') {
+        if (p4bdRepeatedShaRe.test(row.content_sha256)) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message: `Pass 4bd Phase 7 repeated-char SHA violation on "${sid}"`
+          })
+        }
+        const syntheticHash = createHash('sha256')
+          .update(
+            JSON.stringify({
+              canonical_url: row.canonical_url,
+              source_kind: row.source_kind,
+              title: row.title,
+              authors_or_org: row.authors_or_org,
+              published_at: row.published_at
+            })
+          )
+          .digest('hex')
+        if (row.content_sha256 === syntheticHash) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message:
+              'Pass 4bd Phase 7 zero-synthetic-JSON-SHA guard violation: content_sha256 matches synthetic JSON.stringify metadata hash'
+          })
+        }
+      }
+
+      if (p4bdP7Sources.length >= 90) {
+        if (row.content_sha256 === null && !p4bdAllowedNullShaIds.has(sid)) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message: `Pass 4bd Phase 7 honest-null SHA violation: non-whitelisted source "${sid}" has content_sha256 = null`
+          })
+        }
+        if (
+          row.source_kind === 'paper' &&
+          (row.citation_count === null || row.citation_count === undefined) &&
+          !p4bdAllowedNullCitPaperIds.has(sid)
+        ) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message: `Pass 4bd Phase 7 honest-null citation violation: non-whitelisted paper "${sid}" has citation_count = null`
+          })
+        }
+      }
+    }
+  }
+
   const totalRows = Object.values(counts).reduce((acc, n) => acc + n, 0)
 
   return {

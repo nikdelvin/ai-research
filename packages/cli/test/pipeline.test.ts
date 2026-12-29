@@ -20,6 +20,7 @@ import {
   computePhase4SourceIds,
   computePhase5SourceIds,
   computePhase6SourceIds,
+  computePhase7SourceIds,
   mergeStagedRun,
   PrismaTracker,
   stageRun
@@ -6529,13 +6530,14 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     }
   })
 
-  test('Phase 3, Phase 4, Phase 5, and Phase 6 audited sources contain zero synthetic JSON metadata SHA-256 hashes (R8 D1 + P5 W4 + P6 W4)', () => {
+  test('Phase 3, Phase 4, Phase 5, Phase 6, and Phase 7 audited sources contain zero synthetic JSON metadata SHA-256 hashes (R8 D1 + P5 W4 + P6 W4 + P7 W4)', () => {
     const shaHex = (s: string): string => createHash('sha256').update(s).digest('hex')
     const p3 = computePhase3SourceIds(REPO_ROOT)
     const p4 = computePhase4SourceIds(REPO_ROOT)
     const p5 = computePhase5SourceIds(REPO_ROOT)
     const p6 = computePhase6SourceIds(REPO_ROOT)
-    const auditedIds = new Set<string>([...p3, ...p4, ...p5, ...p6])
+    const p7 = computePhase7SourceIds(REPO_ROOT)
+    const auditedIds = new Set<string>([...p3, ...p4, ...p5, ...p6, ...p7])
     const rows = readFileSync(join(REPO_ROOT, 'data', 'observations', 'sources.jsonl'), 'utf-8')
       .split('\n')
       .filter((l) => l.trim().length > 0)
@@ -6571,7 +6573,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
         violations.push(`${row.source_id}: matches synthetic JSON.stringify metadata hash`)
       }
     }
-    expect(checked).toBeGreaterThanOrEqual(1206)
+    expect(checked).toBeGreaterThanOrEqual(1309)
     expect(violations).toEqual([])
   })
 
@@ -10212,5 +10214,169 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
         expect(row.content_sha256).not.toBe(syntheticHash)
       }
     }
+  })
+
+  test('Pass 4bd (Phase 7 W4): hard-fails on wave-6 premature turn, milestone key_figures bleed, Reserved CN 2026 in P7.03, missing open-card link, blocker ring-2 src-p7 bleed, weak mechanism coupling, src-p7w1 synthetic SHA/metadata_only, and non-whitelisted null SHA/citation', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p7w4-p4bd-'))
+    try {
+      copyRepoToTmp(tmp)
+
+      // Guard 1: wave-6 premature turning_point_year + Ring 3A milestone key_figures bleed
+      const lwPath = join(tmp, 'data', 'history', 'long-waves.yaml')
+      writeFileSync(
+        lwPath,
+        readFileSync(lwPath, 'utf-8').replace(
+          /id: wave-6-ai-biotech-energy([\s\S]*?)turning_point_year: null/,
+          'id: wave-6-ai-biotech-energy$1turning_point_year: 2028'
+        ),
+        'utf-8'
+      )
+      const msPath = join(tmp, 'data', 'observations', 'milestones.jsonl')
+      const msRows = readFileSync(msPath, 'utf-8')
+        .trim()
+        .split('\n')
+        .map((l) => JSON.parse(l) as Record<string, unknown>)
+      const mutatedMs = msRows.map((r) =>
+        r.event_id === 'ms-2024-05-china-big-fund-iii-344b-cny' ? { ...r, linked_entity_ids: ['sam-altman'] } : r
+      )
+      writeFileSync(msPath, `${mutatedMs.map((r) => JSON.stringify(r)).join('\n')}\n`, 'utf-8')
+
+      // Guard 2: Reserved CN 2026 in P7.03 + missing open-card link in macro README
+      const p703Path = join(tmp, 'content', 'macro', 'sovereign-defense-floor-1949-2026.md')
+      writeFileSync(p703Path, `${readFileSync(p703Path, 'utf-8')}\n| *(Reserved)* | CN 2026 |\n`, 'utf-8')
+      const readmePath = join(tmp, 'content', 'macro', 'README.md')
+      writeFileSync(
+        readmePath,
+        readFileSync(readmePath, 'utf-8').replaceAll('../sources/open-cards/p704-github-qwen3.md', './gone-card.md'),
+        'utf-8'
+      )
+
+      // Guard 3: src-p7* bleed onto ring:"2" blocker + mechanism src-p7* below floor 5
+      const blkPath = join(tmp, 'data', 'registries', 'blockers.yaml')
+      const blkRaw = readFileSync(blkPath, 'utf-8')
+      const ring2Match = blkRaw.match(/- id: (blk\/[^\n]+)\n(?:(?!- id:)[\s\S])*?ring: ['"]2['"]/)
+      expect(ring2Match).not.toBeNull()
+      const ring2Id = ring2Match?.[1] ?? ''
+      writeFileSync(
+        blkPath,
+        blkRaw.replace(
+          new RegExp(`(- id: ${ring2Id.replace('/', '\\/')}[\\s\\S]*?source_ids:\\n)`),
+          '$1    - src-p701-imf-weo-oct2026\n'
+        ),
+        'utf-8'
+      )
+      const mechPath = join(tmp, 'data', 'synthesis', 'mechanisms.yaml')
+      writeFileSync(
+        mechPath,
+        readFileSync(mechPath, 'utf-8').replace('    - src-p705-bls-tfp-historical-xlsx\n', ''),
+        'utf-8'
+      )
+
+      // Guard 4 & 5: src-p7w1-* synthetic SHA + metadata_only + non-whitelisted null SHA & paper citation
+      const srcPath = join(tmp, 'data', 'observations', 'sources.jsonl')
+      const srcRows = readFileSync(srcPath, 'utf-8')
+        .trim()
+        .split('\n')
+        .map((l) => JSON.parse(l) as Record<string, unknown>)
+      const mutatedSrc = srcRows.map((row) => {
+        if (row.source_id === 'src-p7w1-nces-digest-table-322-10') {
+          const synth = createHash('sha256')
+            .update(
+              JSON.stringify({
+                canonical_url: row.canonical_url,
+                source_kind: row.source_kind,
+                title: row.title,
+                authors_or_org: row.authors_or_org,
+                published_at: row.published_at
+              })
+            )
+            .digest('hex')
+          return { ...row, storage_mode: 'metadata_only', content_sha256: synth }
+        }
+        if (row.source_id === 'src-p701-fred-us-10y-gs10') {
+          return { ...row, content_sha256: null }
+        }
+        if (row.source_id === 'src-p704-arxiv-2512-02556-deepseek-v3-2') {
+          return { ...row, citation_count: null }
+        }
+        return row
+      })
+      writeFileSync(srcPath, `${mutatedSrc.map((r) => JSON.stringify(r)).join('\n')}\n`, 'utf-8')
+
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bd long_waves right-censored violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bd Ring 3A milestone cross-ring bleed violation'))).toBe(
+        true
+      )
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bd P7.03 parity violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bd macro README open-card link violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bd blocker ring-isolation violation'))).toBe(true)
+      expect(
+        rep.errors.some((e) =>
+          e.message.includes('Pass 4bd mechanism coupling violation: "mech-deflation-capex-margin-squeeze"')
+        )
+      ).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bd Phase 7 provenance violation: storage_mode'))).toBe(
+        true
+      )
+      expect(
+        rep.errors.some((e) => e.message.includes('Pass 4bd Phase 7 zero-synthetic-JSON-SHA guard violation'))
+      ).toBe(true)
+      expect(
+        rep.errors.some((e) =>
+          e.message.includes(
+            'Pass 4bd Phase 7 honest-null SHA violation: non-whitelisted source "src-p701-fred-us-10y-gs10"'
+          )
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some((e) =>
+          e.message.includes(
+            'Pass 4bd Phase 7 honest-null citation violation: non-whitelisted paper "src-p704-arxiv-2512-02556-deepseek-v3-2"'
+          )
+        )
+      ).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  })
+
+  test('Phase 7 Wave 4: CITATION.cff matches Croissant 0.7.0-phase7 and active doc headers carry zero superseded Phase 6 banners', () => {
+    const cff = readFileSync(join(REPO_ROOT, 'CITATION.cff'), 'utf-8')
+    const versionMatch = cff.match(/^version:\s*"([^"]+)"/m)
+    expect(versionMatch).not.toBeNull()
+    const cffVersion = versionMatch?.[1] ?? ''
+    expect(cffVersion).toBe('0.7.0-phase7')
+    expect(cffVersion).toBe(buildCroissantMetadata([]).version)
+
+    const staleBanners = [
+      '67,578',
+      '67,579',
+      '52/59',
+      '0.6.0-phase6',
+      '2,286',
+      '`60` SQL views / `61` JSON exports',
+      '`83` repo-wide'
+    ]
+    const headerDocs = [
+      'README.md',
+      'SPEC.md',
+      'content/models/README.md',
+      'content/macro/README.md',
+      'content/macro/supply-chain-country-geography.md',
+      'content/robotics/README.md',
+      'content/robotics/comparative-labor-and-robot-density.md',
+      'content/people/README.md'
+    ]
+    for (const relPath of headerDocs) {
+      const header = readFileSync(join(REPO_ROOT, relPath), 'utf-8').split('\n').slice(0, 12).join('\n')
+      for (const banner of staleBanners) {
+        expect(header.includes(banner), `${relPath} header contains stale Phase 6 banner "${banner}"`).toBe(false)
+      }
+    }
+
+    const p706 = readFileSync(join(REPO_ROOT, 'content/macro/long-duree-geopolitics-and-metascience.md'), 'utf-8')
+    expect(p706.includes('ready for **Wave 4**')).toBe(false)
   })
 })

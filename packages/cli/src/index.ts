@@ -67,6 +67,7 @@ import {
 import { buildPhase4CoverageInventory, writePhase4InventoryArtifacts } from './phase4-inventory.ts'
 import { buildPhase5CoverageInventory, writePhase5InventoryArtifacts } from './phase5-inventory.ts'
 import { buildPhase6CoverageInventory, writePhase6InventoryArtifacts } from './phase6-inventory.ts'
+import { buildPhase7CoverageInventory, writePhase7InventoryArtifacts } from './phase7-inventory.ts'
 import { analyzeRing1a } from './ring1a-analysis.ts'
 import { analyzeFields } from './ring1b-field-analysis.ts'
 import { buildRing1bCoverageInventory, writeRing1bInventoryArtifacts } from './ring1b-inventory.ts'
@@ -82,7 +83,7 @@ const rootDir = resolve(import.meta.dir, '../../..')
 const dbPath = join(rootDir, 'dist', 'ai-research.sqlite')
 
 const printUsage = (): void => {
-  console.log(`ai-research CLI (Phase 6)
+  console.log(`ai-research CLI (Phase 7)
 
 Usage:
   bun run validate                                              Validate all YAML/JSONL registries, FKs, and governance policies
@@ -126,6 +127,7 @@ Usage:
   bun run inventory:phase4 [--json] [--write] [--html <path>]   Generate 11-domain Phase 4 epistemic coverage inventory & HTML explorer
   bun run inventory:phase5 [--json] [--write] [--html <path>]   Generate 10-domain Phase 5 epistemic coverage inventory & HTML explorer
   bun run inventory:phase6 [--json] [--write] [--html <path>]   Generate 7-domain Phase 6 epistemic coverage inventory & HTML explorer
+  bun run inventory:phase7 [--json] [--write] [--html <path>]   Generate 10-domain Phase 7 epistemic coverage inventory & HTML explorer
   bun run runner:status [--json]                                Show Autonomous Phase Runner (Phases 4-11) state & remaining steps
   bun run runner:next [--json]                                  Compute exact next autonomous work unit (hard-blocks P11.16)
   bun run runner:lock [--owner <id>] [--ttl-minutes 90] [--json] Acquire atomic overlap lock (exits 2 if another tick is active)
@@ -2016,6 +2018,60 @@ const main = async (): Promise<void> => {
     }
     console.log(
       `=== Phase 6 7-Domain Epistemic Coverage Inventory (unfilled_gap: ${report.epistemicTotals.unfilled_gap.count}/${report.totalAuditedCells}) ===`
+    )
+    console.table(
+      report.domains.map((d) => ({
+        domain: d.domain,
+        entities: d.entityCount,
+        cells: d.totalCells,
+        populated: d.counts.populated,
+        not_applicable: d.counts.not_applicable,
+        undisclosed_prop: d.counts.undisclosed_proprietary,
+        unreported: d.counts.unreported,
+        unfilled_gap: d.counts.unfilled_gap
+      }))
+    )
+    return
+  }
+
+  if (command === 'inventory:phase7') {
+    const jsonFlag = args.includes('--json')
+    const writeFlag = args.includes('--write')
+    const htmlIdx = args.indexOf('--html')
+    const htmlPath = htmlIdx !== -1 ? args[htmlIdx + 1] : undefined
+    if (htmlIdx !== -1 && (!htmlPath || htmlPath.startsWith('--'))) {
+      console.error('Missing file path after --html.')
+      process.exit(1)
+    }
+
+    if (writeFlag || htmlPath) {
+      const written = writePhase7InventoryArtifacts(rootDir, {
+        writeDist: writeFlag,
+        writeMarkdown: writeFlag,
+        htmlPath
+      })
+      if (jsonFlag) {
+        console.log(JSON.stringify(written.report, null, 2))
+        return
+      }
+      console.log(
+        `Generated 10-domain Phase 7 epistemic inventory (unfilled_gap: ${written.report.epistemicTotals.unfilled_gap.count} / ${written.report.totalAuditedCells} audited cells):`
+      )
+      if (written.markdownPath) console.log(`  Markdown ledger: ${written.markdownPath}`)
+      if (written.csvPath) console.log(`  CSV table:       ${written.csvPath}`)
+      if (written.jsonPath) console.log(`  JSON summary:    ${written.jsonPath}`)
+      if (written.distHtmlPath) console.log(`  HTML explorer:   ${written.distHtmlPath}`)
+      if (written.extraHtmlPath) console.log(`  Artifact HTML:   ${written.extraHtmlPath}`)
+      return
+    }
+
+    const report = buildPhase7CoverageInventory(rootDir, dbPath)
+    if (jsonFlag) {
+      console.log(JSON.stringify(report, null, 2))
+      return
+    }
+    console.log(
+      `=== Phase 7 10-Domain Epistemic Coverage Inventory (unfilled_gap: ${report.epistemicTotals.unfilled_gap.count}/${report.totalAuditedCells}) ===`
     )
     console.table(
       report.domains.map((d) => ({
