@@ -134,7 +134,7 @@ Within `cognitive_bandwidth_and_bci`, **`5` resolved retrospective rows** span b
 | `fcst-retro-synchron-switch-safety-2023` | `frontier_lab` (`synchron`) | `E2` | **`1`** | `0.80` | `0.040000` | `0.223144` |
 | `fcst-retro-mc-9551-neuralink-human-2025` | `metaculus_community` (`metaculus`) | `E1` | **`1`** | `0.5939` | `0.164917` | `0.521044` |
 
-*(Snapshot caveat for `#9551`: final cached `recency_weighted.latest` reports `end_time: null` with `start_time = 2024-01-30T01:49:48Z`, ~27 hours after `actual_resolve_time = 2024-01-29T22:37:00Z`; `CDF(2025-01-01) = 0.5939` is explicitly disclosed as the archived final community curve rather than a frozen mid-2023 snapshot.)*
+*(Snapshot caveat for `#9551`: final cached `recency_weighted.latest` reports `end_time: null` with `start_time = 2024-01-30T01:49:48Z`, ~3.2 hours (3h 12m 48s) after `actual_resolve_time = 2024-01-29T22:37:00Z`; cached `recency_weighted.history` (`114` entries) shows `fc: 109 -> 108 -> 111` and `median_norm: 0.2172 -> 0.2167 -> 0.2031`, and historical SSR entries omit `forecast_values` CDF bins, so `CDF(2025-01-01) = 0.5939` is explicitly disclosed as derived from the archived final `latest` community curve rather than a frozen mid-2023 snapshot.)*
 
 ### Qualitative `E2_DISCLOSED_QUALITATIVE` Sensitivity Sweep (`n = 4`, base rate `2/4 = 0.500`)
 

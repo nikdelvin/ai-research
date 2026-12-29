@@ -11851,4 +11851,69 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     expect(f90?.quantitative_effect_summary).toContain('lower_is_better_ai_over_human_cost_penalty')
     expect(f90?.quantitative_effect_summary).toContain('p802-deepseek-open-infra-2025.md')
   })
+
+  test('Phase 8 Red-Team R2: Pass 4bf locks 4-way human_ai_bandwidth invariants and P8.06 fixes #9551 ~3.2h arithmetic', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p8-r2-'))
+    try {
+      copyRepoToTmp(tmp)
+
+      const bwPath = join(tmp, 'data', 'cognition', 'human-ai-bandwidth.jsonl')
+      const rows = readFileSync(bwPath, 'utf-8')
+        .split('\n')
+        .filter((l) => l.trim().length > 0)
+        .map((l) => JSON.parse(l) as Record<string, unknown>)
+
+      for (const r of rows) {
+        if (r.obs_id === 'bw-auditory-conversation-listen-wpm') {
+          r.ai_comparator_model_id = 'deepseek/deepseek-r1'
+        } else if (r.obs_id === 'bw-speech-production-rate-wpm') {
+          r.ai_metric_value = -500
+        } else if (r.obs_id === 'bw-reading-silent-fiction-wpm') {
+          r.human_ci_or_range_low = 200
+          r.human_ci_or_range_high = 250
+          r.human_metric_value = 160
+        } else if (r.obs_id === 'bw-visual-rsvp-gist-ms') {
+          r.human_ci_or_range_low = 250
+          r.human_ci_or_range_high = null
+        }
+      }
+      writeFileSync(bwPath, `${rows.map((r) => JSON.stringify(r)).join('\n')}\n`, 'utf-8')
+
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.message.includes('Pass 4bf partial-null violation') &&
+            e.message.includes('bw-auditory-conversation-listen-wpm')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.message.includes('Pass 4bf paired non-positive value violation') &&
+            e.message.includes('bw-speech-production-rate-wpm')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.message.includes('Pass 4bf CI containment violation') &&
+            e.message.includes('bw-reading-silent-fiction-wpm')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) => e.message.includes('Pass 4bf partial CI violation') && e.message.includes('bw-visual-rsvp-gist-ms')
+        )
+      ).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+
+    const p806 = readFileSync(join(REPO_ROOT, 'content/cognition/preregistered-cognition-forecasts.md'), 'utf-8')
+    expect(p806).not.toContain('~27 hours after')
+    expect(p806).toContain('~3.2 hours (3h 12m 48s) after')
+    expect(p806).toContain('recency_weighted.history')
+  }, 30_000)
 })

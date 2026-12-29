@@ -349,7 +349,7 @@ export const preserveCanonicalSourceEnrichments = (
       try {
         const nextPath = new URL(next.canonical_url).pathname
         const prevPath = new URL(prev.canonical_url).pathname
-        if ((nextPath === '/' || nextPath === '') && prevPath !== '/' && prevPath !== '') {
+        if (isGenericHubPath(nextPath) && !isGenericHubPath(prevPath)) {
           next.canonical_url = prev.canonical_url
         }
       } catch {
@@ -367,6 +367,10 @@ export const preserveCanonicalSourceEnrichments = (
     return next
   })
 }
+
+const GENERIC_HUB_PATHS = new Set(['', '/', '/press', '/press/', '/investors', '/investors/'])
+
+const isGenericHubPath = (pathname: string): boolean => GENERIC_HUB_PATHS.has(pathname.trim().toLowerCase())
 
 export const extractRowKey = (spec: DatasetEntrySpec, row: CanonicalRow): string | null => {
   if (spec.table === 'aliases') {

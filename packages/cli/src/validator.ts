@@ -11783,20 +11783,24 @@ export const validateDataset = (rootDir: string): ValidationReport => {
       const loc = `${loaded.human_ai_bandwidth.filePath}#${obsId}`
       const humanVal = Number(row.human_metric_value)
       const humanUnit = String(row.human_metric_unit ?? '')
+      const channelCat = String(row.channel_category ?? '')
+      const ciLow = row.human_ci_or_range_low
+      const ciHigh = row.human_ci_or_range_high
       const aiModelId = row.ai_comparator_model_id
       const aiVal = row.ai_metric_value
       const aiUnit = row.ai_metric_unit
       const ratio = row.silicon_to_human_ratio
 
+      const aiModelNull = aiModelId === null || aiModelId === undefined
       const aiValsNull = aiVal === null || aiVal === undefined
       const aiUnitNull = aiUnit === null || aiUnit === undefined
       const ratioNull = ratio === null || ratio === undefined
-      if (!(aiValsNull === aiUnitNull && aiUnitNull === ratioNull)) {
+      if (!(aiModelNull === aiValsNull && aiValsNull === aiUnitNull && aiUnitNull === ratioNull)) {
         errors.push({
           pass: 'policy',
           table: 'human_ai_bandwidth',
           location: loc,
-          message: `Pass 4bf partial-null violation: "${obsId}" must populate or null all of (ai_metric_value, ai_metric_unit, silicon_to_human_ratio)`
+          message: `Pass 4bf partial-null violation: "${obsId}" must populate or null all 4 of (ai_comparator_model_id, ai_metric_value, ai_metric_unit, silicon_to_human_ratio)`
         })
       }
       if (aiValsNull) {
@@ -11819,6 +11823,16 @@ export const validateDataset = (rootDir: string): ValidationReport => {
             message: `Pass 4bf unknown model FK violation: paired row "${obsId}" comparator "${String(aiModelId ?? 'null')}" not found in models union models_tier2`
           })
         }
+        const pairedValuesPositive =
+          Number.isFinite(humanVal) && humanVal > 0 && typeof aiVal === 'number' && Number.isFinite(aiVal) && aiVal > 0
+        if (channelCat !== 'cognitive_prosthetic_rct' && !pairedValuesPositive) {
+          errors.push({
+            pass: 'policy',
+            table: 'human_ai_bandwidth',
+            location: loc,
+            message: `Pass 4bf paired non-positive value violation: "${obsId}" requires positive finite human_metric_value (${String(row.human_metric_value)}) and ai_metric_value (${String(aiVal)})`
+          })
+        }
         if (String(aiUnit) !== humanUnit) {
           errors.push({
             pass: 'policy',
@@ -11826,13 +11840,7 @@ export const validateDataset = (rootDir: string): ValidationReport => {
             location: `${loc}.ai_metric_unit`,
             message: `Pass 4bf unit mismatch violation: "${obsId}" pairs human_metric_unit="${humanUnit}" with ai_metric_unit="${String(aiUnit)}"`
           })
-        } else if (
-          typeof aiVal === 'number' &&
-          typeof ratio === 'number' &&
-          Number.isFinite(humanVal) &&
-          humanVal > 0 &&
-          aiVal > 0
-        ) {
+        } else if (pairedValuesPositive && typeof ratio === 'number' && Number.isFinite(ratio)) {
           const expected = humanUnit === 'ms' ? humanVal / aiVal : aiVal / humanVal
           const relErr = Math.abs(ratio - expected) / expected
           if (relErr > 0.02) {
@@ -11844,6 +11852,31 @@ export const validateDataset = (rootDir: string): ValidationReport => {
             })
           }
         }
+      }
+
+      const ciLowNull = ciLow === null || ciLow === undefined
+      const ciHighNull = ciHigh === null || ciHigh === undefined
+      if (ciLowNull !== ciHighNull) {
+        errors.push({
+          pass: 'policy',
+          table: 'human_ai_bandwidth',
+          location: loc,
+          message: `Pass 4bf partial CI violation: "${obsId}" must populate or null both human_ci_or_range_low (${String(ciLow ?? 'null')}) and human_ci_or_range_high (${String(ciHigh ?? 'null')})`
+        })
+      } else if (
+        typeof ciLow === 'number' &&
+        typeof ciHigh === 'number' &&
+        Number.isFinite(ciLow) &&
+        Number.isFinite(ciHigh) &&
+        Number.isFinite(humanVal) &&
+        (humanVal < ciLow || humanVal > ciHigh)
+      ) {
+        errors.push({
+          pass: 'policy',
+          table: 'human_ai_bandwidth',
+          location: loc,
+          message: `Pass 4bf CI containment violation: "${obsId}" human_metric_value (${humanVal}) lies outside [${ciLow}, ${ciHigh}]`
+        })
       }
 
       const counterEv =

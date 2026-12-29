@@ -68,5 +68,74 @@
     "ci_passed": true,
     "commit_sha": null,
     "notes": "Phase 8 Red-Team R1 Tick 2 remediated 4/4 defects (1 HIGH: D1 View #68 watts ratio_direction sign inversion; 1 MEDIUM: D2 P8.02 bits/J speech-vs-reading denominator mismatch; 2 LOW: D3 5 Biome warnings + 4 infos incl. dead readFileSync -> 0 errors / 0 warnings / 0 infos across 227 files, D4 Finding #90 Wave 1-2 sync parity) with zero data/cognition/* or canonical row-count drift (82,519 rows across 57/59 populated tables, 169 prisma_logs, 2,613/2,613 local source .md, 29,254 FTS5 rows, 70 SQL / 71 JSON views, 57 Parquet files = 5,315,793 B). Verified V02 (62/62 zero-auth adapters 0-diff/0-staged-files, 1 skipped artificial-analysis), V03 (phase8-inventory 0/2,118 unfilled_gap + phase8-coverage-inventory.md refreshed), V08 (0 encoding/control chars), V12 (CITATION.cff === dist/croissant.json === 0.8.0-phase8), and full bun run ci PASSED (546 pass / 0 fail / 101,274 expect() across 96 files in 244.32s, tsc 0 errors, biome 227 files 0 errors / 0 warnings / 0 infos). Advancing to Red-Team R2/4 (L4 + L5 orthogonal)."
+  },
+  {
+    "phase": 8,
+    "round": 2,
+    "recorded_at": "2026-12-29T21:46:05.000Z",
+    "checks_run": [
+      "V01-ci-full",
+      "V02-offline-adapter-replay",
+      "V03-all-epistemic-inventories-zero-gap",
+      "V04-sqlite-integrity",
+      "V05-sql-views-and-fts5",
+      "V06-zero-orphan-source-md",
+      "V07-zero-broken-relative-links",
+      "V08-zero-encoding-and-control-chars",
+      "V09-sha-and-provenance-hygiene",
+      "V10-zero-unlinked-digests",
+      "V11-workspace-and-secret-hygiene",
+      "V12-fair-and-doc-version-sync",
+      "L4-adapter-schema-and-validator-edges",
+      "L5-adversarial-epistemic-and-statistical-stress"
+    ],
+    "defects_found_count": 4,
+    "defects_fixed_count": 4,
+    "consecutive_zero_rounds": 0,
+    "defects": [
+      {
+        "id": "D1",
+        "severity": "MEDIUM",
+        "category": "pass4bf_four_way_bandwidth_validator_bypass",
+        "file": "packages/cli/src/validator.ts",
+        "detail": "In an isolated /tmp PoC, validateDataset() Pass 4bf (packages/cli/src/validator.ts:11781-11874) returned ok=true with 0 errors after injecting 4 simultaneous defects into human_ai_bandwidth: (a) dangling non-null ai_comparator_model_id='deepseek/deepseek-r1' on human-only row bw-auditory-conversation-listen-wpm while ai_metric_value/ai_metric_unit/silicon_to_human_ratio were null; (b) negative ai_metric_value=-500 on paired row bw-speech-production-rate-wpm silently bypassing the humanVal>0 && aiVal>0 ratio check; (c) non-RCT CI containment breach (160 outside [200, 250]); and (d) partial one-sided CI (low=250, high=null). Live canonical rows are clean (ciOut=[], nonPositivePaired=[], partialAi=[]).",
+        "proposed_fix": "Tighten Pass 4bf in packages/cli/src/validator.ts:11781-11874 to enforce 4-field all-or-none comparator parity, strict positivity on paired non-RCT human_metric_value and ai_metric_value, symmetric non-partial CIs, and universal ciLow <= humanVal <= ciHigh containment across all 59 rows; add negative regression tests in packages/cli/test/pipeline.test.ts locking all 4 failure modes.",
+        "fixed": true,
+        "root_cause_fix": "Tightened Pass 4bf in packages/cli/src/validator.ts to enforce (a) 4-field all-or-none comparator parity across (ai_comparator_model_id, ai_metric_value, ai_metric_unit, silicon_to_human_ratio), (b) strict positivity on paired non-RCT human_metric_value and ai_metric_value, (c) symmetric non-partial CIs, and (d) universal ciLow <= humanVal <= ciHigh containment across all 59 human_ai_bandwidth rows (0 live canonical violations); added negative regression test 'Phase 8 Red-Team R2' in packages/cli/test/pipeline.test.ts locking all 4 failure modes."
+      },
+      {
+        "id": "D2",
+        "severity": "MEDIUM",
+        "category": "p806_mc9551_27h_vs_3_2h_timestamp_arithmetic_error",
+        "file": "content/cognition/preregistered-cognition-forecasts.md",
+        "detail": "content/cognition/preregistered-cognition-forecasts.md:137 claims Metaculus #9551's cached recency_weighted.latest.start_time (2024-01-30T01:49:48Z) occurred '~27 hours after' actual_resolve_time (2024-01-29T22:37:00Z). Exact subtraction is 3 hours 12 minutes 48 seconds (~3.2 hours) — an off-by-24h (8.4x) arithmetic error. Cached HTML recency_weighted.history (114 entries) shows fc: 109 -> 108 -> 111, median_norm: 0.2172 -> 0.2167 -> 0.2031, and historical SSR entries omit forecast_values CDF bins.",
+        "proposed_fix": "Keep append-only data/audits/forecasts.jsonl strictly byte-untouched; update content/cognition/preregistered-cognition-forecasts.md:137 to state '~3.2 hours (3h 12m 48s) after' with exact recency_weighted.history context (fc: 109 -> 108 -> 111, median_norm: 0.2172 -> 0.2167 -> 0.2031, historical SSR entries omit forecast_values CDF bins); add regression assertion in packages/cli/test/pipeline.test.ts banning '~27 hours after'.",
+        "fixed": true,
+        "root_cause_fix": "Kept append-only data/audits/forecasts.jsonl strictly byte-untouched; updated content/cognition/preregistered-cognition-forecasts.md:137 to state '~3.2 hours (3h 12m 48s) after' with cached recency_weighted.history context (114 entries: fc: 109 -> 108 -> 111, median_norm: 0.2172 -> 0.2167 -> 0.2031, historical SSR entries omit forecast_values CDF bins); added regression assertions in packages/cli/test/pipeline.test.ts banning '~27 hours after' and requiring '~3.2 hours (3h 12m 48s) after' and 'recency_weighted.history'."
+      },
+      {
+        "id": "D3",
+        "severity": "MEDIUM",
+        "category": "metaculus_ssr_parser_drops_iso_date_continuous_range",
+        "file": "packages/pipeline/src/adapters/cognition-forecasts.ts",
+        "detail": "parseMetaculusSsrSummary() (packages/pipeline/src/adapters/cognition-forecasts.ts:84, 530-531, 607-622) passes scaling.continuous_range through asNumberArrayOrNull(), silently returning continuousRange=null on 2/2 (100%) real cached Phase 8 continuous Metaculus SSR HTML pages (#2955 and #9551, cdfLen=201) because real date questions serialize continuous_range as 201 ISO-8601 date strings (masked by the numeric-only [0, 0.5, 1] fixture at packages/pipeline/test/cognition-forecasts.test.ts:57).",
+        "proposed_fix": "Upgrade scaling.continuous_range parsing in packages/pipeline/src/adapters/cognition-forecasts.ts to accept both finite numeric arrays and ISO-8601 date-string arrays (converting valid ISO strings to Unix epoch seconds via Date.parse(s)/1000 matching range_min/range_max, rejecting mixed/invalid entries to null), preserving readonly number[] | null return type and 0-diff offline replay; add unit tests in packages/pipeline/test/cognition-forecasts.test.ts covering numeric, ISO-date, and malformed/mixed arrays.",
+        "fixed": true,
+        "root_cause_fix": "Added ISO_DATE_RANGE_RE and asContinuousRangeOrNull() in packages/pipeline/src/adapters/cognition-forecasts.ts accepting both finite numeric arrays and ISO-8601 date-string arrays (normalized to Unix epoch seconds via Date.parse(s)/1000, rejecting mixed/malformed/empty arrays to null) while preserving the readonly number[] | null contract; verified live cached HTML replay returns exact 201-point epoch-second endpoints for #2955 (1563926400..2240524800) and #9551 (1640995200..2051222400); added unit tests in packages/pipeline/test/cognition-forecasts.test.ts."
+      },
+      {
+        "id": "D4",
+        "severity": "LOW",
+        "category": "staging_preserve_enrichments_missing_press_investors_hub_paths",
+        "file": "packages/pipeline/src/staging.ts",
+        "detail": "preserveCanonicalSourceEnrichments() (packages/pipeline/src/staging.ts:348-358) guards only nextPath === '/' || nextPath === '', omitting /press/ and /investors/ generic hub paths banned by Pass 4bk (packages/cli/src/validator.ts:13782) and phase8-inventory.ts:111. In an isolated PoC, incoming https://clinicaltrials.gov/press/ clobbered src-p806-ct-neuralink-prime's canonical https://clinicaltrials.gov/api/v2/studies/NCT06429735.",
+        "proposed_fix": "Add isGenericHubPath(pathname) matching '', '/', '/press', '/press/', '/investors', '/investors/' (case-insensitive) in packages/pipeline/src/staging.ts and use it inside preserveCanonicalSourceEnrichments() lines 348-358; add unit test in packages/pipeline/test/phase8-cards.test.ts verifying /press/ and /investors/ do not clobber dedicated canonical URLs while legitimate dedicated-URL updates still pass through.",
+        "fixed": true,
+        "root_cause_fix": "Added GENERIC_HUB_PATHS and case-insensitive isGenericHubPath(pathname) matching '', '/', '/press', '/press/', '/investors', '/investors/' in packages/pipeline/src/staging.ts and applied it inside preserveCanonicalSourceEnrichments() so generic hub URLs cannot clobber dedicated canonical URLs; added regression unit test in packages/pipeline/test/phase8-cards.test.ts covering /, /press/, /press, /PRESS/, /investors/, /investors, and dedicated-URL updates."
+      }
+    ],
+    "ci_passed": true,
+    "commit_sha": null,
+    "notes": "Phase 8 Red-Team R2 Tick 2 remediated 4/4 defects (0 HIGH, 3 MEDIUM, 1 LOW: D1 Pass 4bf 4-way human_ai_bandwidth validator bypass, D2 P8.06:137 Metaculus #9551 ~27h vs ~3.2h timestamp arithmetic error, D3 parseMetaculusSsrSummary ISO-8601 continuous_range dropped to null, D4 staging.ts /press/ & /investors/ hub-URL clobber) with zero canonical data/ mutations (82,519 rows across 57/59 populated tables, 169 prisma_logs, 2,613/2,613 local source .md, 29,254 FTS5 rows, 70 SQL / 71 JSON views, 57 Parquet files = 5,315,793 B). Verified D3 live cached HTMLs (#2955 and #9551 both 201 points matching range_min/range_max), V02 (62/62 zero-auth adapters 0-diff/0-staged-files, 1 skipped artificial-analysis), V03 (7/7 epistemic inventories 0 unfilled_gap: models 0/17,985, ring1b 0/1,312, phase4 0/7,856, phase5 0/2,846, phase6 0/3,940, phase7 0/1,886, phase8 0/2,118), and full bun run ci PASSED (549 pass / 0 fail / 101,300 expect() across 96 files in 257.43s, tsc 0 errors, biome 227 files 0 errors / 0 warnings / 0 infos). Advancing to Red-Team R3/4."
   }
 ]

@@ -151,6 +151,38 @@ describe('P8.06 cognition-forecasts adapter & pure parsers', () => {
     expect(shell.source.content_sha256).toBeNull()
   })
 
+  test('parseMetaculusSsrSummary parses ISO-8601 date continuous_range to epoch seconds and rejects mixed/malformed/empty arrays', () => {
+    const sha = 'd'.repeat(64)
+    const spec = COGNITION_FORECASTS_METACULUS_SPECS[3]
+    expect(spec).toBeDefined()
+    if (!spec) return
+
+    const buildWithRange = (rawRangeJson: string): string => {
+      const i18n = String.raw`recency_weighted\":\"Recency weighted\"`
+      const nullRec = `"recency_weighted":{"history":[],"latest":null}`
+      const liveRec = `"scaling":{"range_min":1640995200,"range_max":2051222400,"continuous_range":${rawRangeJson}},"recency_weighted":{"history":[],"latest":{"forecaster_count":120,"centers":[0.5],"interval_lower_bounds":[0.2],"interval_upper_bounds":[0.8],"forecast_values":[0.1,0.5,0.9]}}`
+      const qMeta = `"id":${spec.questionId},"title":"ISO Range Fixture","created_at":"${spec.fallbackPublishedAt}T00:00:00Z","resolution":null`
+      const escaped = `{${qMeta},${nullRec},${liveRec}}`.replace(/"/g, '\\"')
+      const padding = 'x'.repeat(105_000)
+      return `<!doctype html><html><body><script>${i18n}</script><script>${escaped}</script><!--${padding}--></body></html>`
+    }
+
+    const isoOk = parseMetaculusSsrSummary(
+      spec,
+      buildWithRange('["2022-01-01T00:00:00Z","2028-07-02T12:00:00Z","2035-01-01T00:00:00Z"]'),
+      '2026-12-29T00:00:00Z',
+      sha
+    )
+    expect(isoOk.valid).toBe(true)
+    expect(isoOk.summary?.continuousRange).toEqual([1640995200, 1846152000, 2051222400])
+
+    for (const badRange of ['[0,"2022-01-01T00:00:00Z"]', '["not-a-date"]', '["2022-13-01T00:00:00Z"]', '[]']) {
+      const bad = parseMetaculusSsrSummary(spec, buildWithRange(badRange), '2026-12-29T00:00:00Z', sha)
+      expect(bad.valid).toBe(true)
+      expect(bad.summary?.continuousRange).toBeNull()
+    }
+  })
+
   test('31 unique src-p806-* specs have 0 canonical_url collisions against non-p806 sources.jsonl rows', () => {
     expect(COGNITION_FORECASTS_OPENALEX_SPECS.length).toBe(21)
     expect(COGNITION_FORECASTS_CLINICAL_TRIALS_SPECS.length).toBe(4)

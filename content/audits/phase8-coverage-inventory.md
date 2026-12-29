@@ -415,5 +415,5 @@
 | `content/cognition/genomic-bottleneck-and-neuronal-recycling.md` | 30,082 B | Neuro/Anti-Pop + Non-Inv banner | clean | clean | content/cognition/README.md |
 | `content/cognition/cognitive-prosthetics-synergy-vs-atrophy.md` | 31,023 B | Neuro/Anti-Pop + Non-Inv banner | clean | clean | content/cognition/README.md |
 | `content/cognition/evolutionary-recency-inverse-moravec-law.md` | 23,896 B | Neuro/Anti-Pop + Non-Inv banner | clean | clean | content/cognition/README.md |
-| `content/cognition/preregistered-cognition-forecasts.md` | 21,461 B | Neuro/Anti-Pop + Non-Inv banner | clean | clean | content/cognition/README.md |
+| `content/cognition/preregistered-cognition-forecasts.md` | 21,687 B | Neuro/Anti-Pop + Non-Inv banner | clean | clean | content/cognition/README.md |
 

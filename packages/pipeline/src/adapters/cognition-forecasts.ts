@@ -530,6 +530,25 @@ const asNumberOrNull = (val: unknown): number | null => (typeof val === 'number'
 const asNumberArrayOrNull = (val: unknown): number[] | null =>
   Array.isArray(val) && val.every((x) => typeof x === 'number' && Number.isFinite(x)) ? (val as number[]) : null
 
+const ISO_DATE_RANGE_RE = /^\d{4}-\d{2}-\d{2}(?:[T ]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})?)?$/
+
+const asContinuousRangeOrNull = (val: unknown): number[] | null => {
+  if (!Array.isArray(val) || val.length === 0) return null
+  if (val.every((x) => typeof x === 'number' && Number.isFinite(x))) {
+    return val as number[]
+  }
+  if (val.every((x) => typeof x === 'string' && ISO_DATE_RANGE_RE.test(x))) {
+    const epochs: number[] = []
+    for (const s of val as string[]) {
+      const ms = Date.parse(s)
+      if (!Number.isFinite(ms)) return null
+      epochs.push(ms / 1000)
+    }
+    return epochs
+  }
+  return null
+}
+
 /**
  * Parses a Metaculus Next.js RSC SSR HTML page.
  * Rejects short challenge/rate-limit shells (< minBytes or lacking `recency_weighted`) honestly
@@ -614,7 +633,7 @@ export const parseMetaculusSsrSummary = (
     if (scalingJson) {
       try {
         const scalingObj = JSON.parse(scalingJson) as Record<string, unknown>
-        continuousRange = asNumberArrayOrNull(scalingObj.continuous_range)
+        continuousRange = asContinuousRangeOrNull(scalingObj.continuous_range)
       } catch {
         continuousRange = null
       }

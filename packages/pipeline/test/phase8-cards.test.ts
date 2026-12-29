@@ -276,4 +276,49 @@ describe('phase8-cards adapter helpers, boundaries & staging preservation', () =
     expect(md).not.toContain('Paper VIII')
     expect(md).not.toMatch(/`undefined`|\(undefined\)|\[object Object\]/)
   })
+
+  test('preserveCanonicalSourceEnrichments blocks /press/ and /investors/ generic hub URL clobbers while allowing dedicated URL updates', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'p8-cards-hub-guard-'))
+    try {
+      mkdirSync(join(tmp, 'data/observations'), { recursive: true })
+      const canonical: PrimarySource = {
+        source_id: 'src-p806-ct-neuralink-prime',
+        source_kind: 'dataset',
+        title: 'PRIME Study (ClinicalTrials.gov)',
+        authors_or_org: 'Neuralink Corp.',
+        published_at: '2024-01-01',
+        captured_at: '2026-12-29T00:00:00Z',
+        canonical_url: 'https://clinicaltrials.gov/api/v2/studies/NCT06429735',
+        wayback_url: null,
+        license_spdx: 'CC0-1.0',
+        storage_mode: 'structured_digest_only',
+        content_sha256: 'a'.repeat(64),
+        local_path: 'content/sources/digests/p806-ct-neuralink-prime.md',
+        citation_count: null,
+        citation_velocity_per_yr: null
+      }
+      writeFileSync(join(tmp, 'data/observations/sources.jsonl'), `${JSON.stringify(canonical)}\n`, 'utf-8')
+
+      for (const hubUrl of [
+        'https://clinicaltrials.gov/',
+        'https://clinicaltrials.gov/press/',
+        'https://clinicaltrials.gov/press',
+        'https://clinicaltrials.gov/PRESS/',
+        'https://clinicaltrials.gov/investors/',
+        'https://clinicaltrials.gov/investors'
+      ]) {
+        const preserved = preserveCanonicalSourceEnrichments(tmp, [
+          { ...canonical, canonical_url: hubUrl }
+        ]) as readonly Record<string, unknown>[]
+        expect(preserved[0]?.canonical_url).toBe('https://clinicaltrials.gov/api/v2/studies/NCT06429735')
+      }
+
+      const dedicatedUpdate = preserveCanonicalSourceEnrichments(tmp, [
+        { ...canonical, canonical_url: 'https://clinicaltrials.gov/study/NCT06429735' }
+      ]) as readonly Record<string, unknown>[]
+      expect(dedicatedUpdate[0]?.canonical_url).toBe('https://clinicaltrials.gov/study/NCT06429735')
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  })
 })
