@@ -4,7 +4,7 @@
 - **Date**: `2026-12-29`
 - **Canonical Panel**: `data/history/demographics-fiscal.jsonl` (`6,554` rows across `44` entities: `40` sovereign economies = strict superset of `P7.01`'s `30` economies plus `10` EU-East & Global South anchors, alongside `4` official non-synthetic macro-blocs: `EU`, `SSA`, `GLOBAL`, `OECD`; incl. `+1,208` Wave 1 UN WPP rows adding `AE, IL, RU, SA, SG, TR, TW, UA` for `26/26` `100%` demographic coverage in View `#66`)
 - **SQLite View**: `v_demographics_fiscal_stress` (View `#62`, `66` SQL views / `67` JSON exports incl. `summary.json`)
-- **Provenance**: `5` `src-p702-*` + `2` Wave 1 OECD `S13` tax `src-p7w1-*` `structured_digest_only` records (`100.0%` local `.md` post-Wave 2; `CC-BY-3.0-IGO` / `CC-BY-4.0`, real HTTP-`200` SHA-256 hashes; `dup_urls = 4` unchanged)
+- **Provenance**: `5` `src-p702-*` + `2` Wave 1 OECD `S13` tax `src-p7w1-*` + `1` Red-Team R2 `src-p7r2-oecd-rsglobal-v2-1-s13-ukr` `structured_digest_only` records (`100.0%` local `.md`; `CC-BY-3.0-IGO` / `CC-BY-4.0`, real HTTP-`200` SHA-256 hashes; `dup_urls = 4` unchanged)
 - **Scope Note**: Strictly academic economic research anchored in official public releases (`UN DESA`, `OECD`, `World Bank`). Non-investment-advice.
 
 ---
@@ -75,7 +75,7 @@ All tax shares are **`S13` General Government (`%` of total tax revenue, `PT_OTR
 | **NL** | `2025` | `56.10%` | `23.93%` | `32.16%` | `0.00%` | `11.58%` | `28.22%` | `18.29%` | `74.38%` | `84.31%` | `4.84×` | `38.87%` | `45.40%` | `-1.48%` |
 | **CA** | `2025` | `54.62%` | `37.38%` | `14.98%` | `2.27%` | `13.25%` | `21.17%` | `13.74%` | `68.36%` | `75.79%` | `4.12×` | `33.69%` | `115.60%` | `-2.16%` |
 | **CH** | `2025` | `54.47%` | `30.64%` | `23.83%` | `0.00%` | `12.65%` | `20.07%` | `11.72%` | `66.19%` | `74.54%` | `4.31×` | `27.38%` | `38.30%` | `+0.60%` |
-| **PL** | `2025` | `53.47%` | `14.30%` | `39.17%` | `null` | `6.38%` | `32.90%` | `22.91%` | `76.38%` | `86.37%` | `8.38×` | `36.79%` | `66.60%` | `null` |
+| **PL** | `2025` | `53.47%` | `14.30%` | `39.17%` | `null` | `6.38%` | `32.90%` | `22.91%` | `76.38%` | `86.37%` | `8.38×` | `36.79%` | `66.60%` | `-3.83%` |
 | **OECD** (`OECD_REP`) | `2024` | **`51.07%`** | `24.02%` | `25.68%` | `1.36%` | `11.40%` | `30.95%` | `20.35%` | **`71.42%`** | **`82.01%`** | `4.48×` | `33.89%` | — | — |
 | **GB** | `2025` | `50.91%` | `31.77%` | `18.74%` | `0.41%` | `9.43%` | `28.75%` | `20.02%` | `70.94%` | `79.67%` | `5.40×` | `34.65%` | `102.00%` | `-1.39%` |
 | **KR** | `2025` | `50.09%` | `20.73%` | `29.04%` | `0.33%` | `13.67%` | `22.48%` | `15.20%` | `65.29%` | `72.58%` | `3.66×` | `26.18%` | `47.30%` | `-0.10%` |
@@ -94,8 +94,9 @@ All tax shares are **`S13` General Government (`%` of total tax revenue, `PT_OTR
 | **NG** | `2025` | `12.19%` | `6.20%` | `5.98%` | `0.00%` | `44.33%` | `37.14%` | `20.05%` | `32.24%` | `49.33%` | `0.27×` | `9.69%` | — | — |
 | **BD** | `2024` | `8.21%` | `8.21%` | `0.00%` | `0.00%` | `26.02%` | `64.67%` | `37.08%` | `45.30%` | `72.89%` | `0.32×` | `6.72%` | — | — |
 | **TR** *(W1)* | `2025` | `46.16%` | `18.17%` | `27.99%` | `0.00%` | `7.90%` | `41.66%` | `21.18%` | `67.34%` | `87.82%` | `5.84×` | `24.48%` | `22.50%` | `null` |
-| **IL** *(W1)* | `2025` | `40.26%` | `21.34%` | `15.89%` | `3.03%` | `13.24%` | `32.51%` | `22.64%` | `62.90%` | `72.77%` | `3.04×` | `32.99%` | `68.80%` | `null` |
+| **IL** *(W1)* | `2025` | `40.26%` | `21.34%` | `15.89%` | `3.03%` | `13.24%` | `32.51%` | `22.64%` | `62.90%` | `72.77%` | `3.04×` | `32.99%` | `68.80%` | `-1.51%` |
 | **SG** *(W1)* | `2024` | `18.35%` | `18.35%` | `0.00%` | `0.00%` | `30.39%` | `28.04%` | `19.30%` | `37.64%` | `46.38%` | `0.60×` | `13.42%` | `166.40%` | `null` |
+| **UA** *(R2 `D2`)* | `2025` | `46.51%` | `25.33%` | `21.17%` | `0.00%` | `9.86%` | `41.78%` | `27.13%` | `73.64%` | `88.29%` | `4.72×` | `35.03%` | `111.80%` | `null` |
 
 **Note on `P7.01` Triple-Collision Sovereigns**: Among major AI/macro powers, **France (`118.50%` debt, `-4.23%` headroom, `59.37%` narrow / `75.11%` narrow+VAT, `EU -10.1%` working-age)**, **United States (`126.80%` debt, `-3.23%` headroom, `63.05%` narrow, `+2.5%` working-age)**, **Japan (`199.40%` debt, `-0.97%` headroom, `56.13%` narrow / `71.42%` narrow+VAT, `-15.9%` working-age)**, and **China (`104.40%` debt, `39.05%` narrow / `64.02%` narrow+VAT, `19.51%` Tax/GDP, `-12.9%` working-age)** combine acute fiscal rigidity with heavy labor/consumption tax reliance. `CN` `2026` headroom is honestly `null` because FRED `IRLTLT01CNM156N` returns HTTP `404` (`P7.01`).
 
@@ -105,7 +106,7 @@ All tax shares are **`S13` General Government (`%` of total tax revenue, `PT_OTR
 
 - **UN WPP 2024 Internal Parity & Multi-Member Gzip**: `WPP2024_PopulationByAge5GroupSex_Medium.csv.gz` (`29,948,947` B) and `WPP2024_Demographic_Indicators_Medium.csv.gz` (`16,557,272` B) are multi-member gzip files where `Bun.gunzipSync` silently truncates after member #1 (`634` B); `un-oecd.ts` decompresses strictly via `node:zlib.gunzipSync` and strips UTF-8 BOM `\uFEFF`. Across all **`6,493` entity-years (`43` WPP entities × `151` years, incl. `+1,208` Wave 1 rows + `61` `OECD_REP` = `6,554`)**, `bracket_mismatches = 0` (`21` 5-year brackets everywhere) and max `Age5`-vs-`TPopulation1July` relative diff is **`0.0002%`** (`IE:1971`).
 - **World Bank `source=40` Independent Triangulation (`lastupdated 2026-07-01`)**: Comparing `SP.POP.1564.TO.ZS` (`2025–2050`) against `UN WPP 2024` yields **`0.000071 pp`** max absolute diff across **`832` sovereign country-years** (`32` countries; max at `IE:2026`, `65.8153%` vs. `65.815371%`) — confirming exact 4-decimal identity. Including the `3` regional blocs (`910` matched rows), max diff is **`0.034911 pp`** (`SSA:2031`, `58.1569%` vs. `58.121989%`), reflecting minor World Bank vs. UN DESA Sub-Saharan Africa geographic-boundary differences. Reconciles closely with `P5.08`'s earlier `SP.POP.1564.TO` `2025–2040` working-age deltas (`US +1.98%` vs. `+2.5%`, `EU -10.38%` vs. `-10.1%`, `DE -11.09%` vs. `-11.3%`, `CN -13.23%` vs. `-12.9%`, `JP -16.49%` vs. `-15.9%`, `KR -20.95%` vs. `-20.3%`).
-- **OECD `UNIT_MEASURE` Separation & Quarantine Log (`1,574` valid narrow-labor rows; `1,638` Tax/GDP rows post-Wave-1 `IL/TR/SG` additions; `0` post-`2025` leaks)**:
+- **OECD `UNIT_MEASURE` Separation & Quarantine Log (`1,588` valid narrow-labor rows; `1,652` Tax/GDP rows post-Wave-1 `IL/TR/SG` and R2 `D2` `UA` `2012–2025` [`+14` yrs, `2024`: `43.90%` narrow / `72.38%` narrow+VAT / `86.45%` broad / `33.66%` Tax/GDP] additions; `0` post-`2025` leaks)**:
   - `PT_OTR_SECTOR` (`%` total tax revenue) and `PT_B1GQ` (`_T` Tax/GDP) are strictly separated.
   - **`CHN 2007–2018` (`12` rows) + `OECD_REP 2025` (`1` row) = `13` `missing_pit_tax_only` rows quarantined**: Live byte inspection of `DF_RSGLOBAL v2.1` revealed that `CHN 2007–2018` emits **empty `PT_OTR_SECTOR` cells** (`,,`) and omits `T_2000` SSC prior to `2019` (while populating `PT_B1GQ`, e.g., `2015`: `T_1100 = 1.23%` GDP, `T_1200 = 3.86%` GDP, `T_5000 = 10.20%` GDP, `_T = 17.78%` GDP). Quarantining prevents splicing non-SSC China onto `2019–2024` SSC-included China (`32.30% → 39.05%`), while preserving `tax_to_gdp_pct`.
   - **`T_1300 > 15%` Unallocable Income Tax Quarantine (`51` rows)**: `ID` `1997–2001` (`5` rows, max `54.53%`), `MX` `1980–2001` (`22` rows, max `36.97%`), and `PT` `1965–1988` (`24` rows, max `25.76%`) pool PIT and CIT in `T_1300`; narrow labor and broad shares are nulled while `tax_to_gdp_pct` and `unallocable_income_tax_share_pct` remain preserved.

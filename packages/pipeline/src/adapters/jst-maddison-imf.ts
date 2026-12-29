@@ -102,11 +102,13 @@ export const FRED_10Y_SERIES_BY_ISO2: Readonly<Record<string, string>> = {
   FR: 'IRLTLT01FRM156N',
   GB: 'IRLTLT01GBM156N',
   IE: 'IRLTLT01IEM156N',
+  IL: 'IRLTLT01ILM156N',
   IT: 'IRLTLT01ITM156N',
   JP: 'IRLTLT01JPM156N',
   KR: 'IRLTLT01KRM156N',
   NL: 'IRLTLT01NLM156N',
   NO: 'IRLTLT01NOM156N',
+  PL: 'IRLTLT01PLM156N',
   PT: 'IRLTLT01PTM156N',
   SE: 'IRLTLT01SEM156N',
   IN: 'INDIRLTLT01STM'
@@ -446,6 +448,13 @@ export const composeSovereignMacroPanel = (inputs: SovereignMacroComposeInputs):
             publicDebtPctGdp = v
             debtSourceTag = 'imf_gdd'
             contributors.add(SRC_P701_IMF_GDD)
+          }
+        } else if (inputs.weoDebt.has(key)) {
+          const v = inputs.weoDebt.get(key) ?? null
+          if (v !== null && v >= 0) {
+            publicDebtPctGdp = v
+            debtSourceTag = 'imf_weo_oct2026'
+            contributors.add(SRC_P701_IMF_WEO)
           }
         }
       } else if (year <= FPP_MAX_YEAR) {
@@ -820,7 +829,7 @@ export const jstMaddisonImfAdapter: SyncAdapter = {
       }),
       makeMetadataSource({
         sourceId: SRC_P701_FRED_OECD_IN_10Y,
-        title: 'FRED OECD & India 10-Year Sovereign Bond Yields (18 OECD IRLTLT01*M156N + INDIRLTLT01STM; DE Anchor)',
+        title: 'FRED OECD & India 10-Year Sovereign Bond Yields (20 OECD IRLTLT01*M156N + INDIRLTLT01STM; DE Anchor)',
         authorsOrOrg: 'OECD / Reserve Bank of India (via Federal Reserve Bank of St. Louis FRED)',
         publishedAt: '2026-12-01',
         capturedAt: fredDe10yRes.fetchedAt,

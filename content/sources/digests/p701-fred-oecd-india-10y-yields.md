@@ -1,4 +1,4 @@
-# FRED OECD & India 10-Year Sovereign Bond Yields (18 OECD IRLTLT01*M156N + INDIRLTLT01STM; DE Anchor)
+# FRED OECD & India 10-Year Sovereign Bond Yields (20 OECD IRLTLT01*M156N + INDIRLTLT01STM; DE Anchor)
 
 > **Provenance Notice**: Original factual analytical digest generated deterministically by `phase7-cards` (`storage_mode: structured_digest_only`). Contains strictly bibliographic metadata, provenance status, and cross-referenced canonical observations — zero copied copyrighted prose.
 
@@ -20,7 +20,7 @@
 
 ## Linked Canonical Observations
 
-- **Total Linked Rows**: `39` (sovereign_macro: `38`, synthesis_findings: `1`)
+- **Total Linked Rows**: `43` (sovereign_macro: `42`, synthesis_findings: `1`)
 
 ### Sovereign Macro & Fiscal Panel (`sovereign_macro`)
 
@@ -36,7 +36,7 @@
 - `sov-de-2026` (`DE`, `2026`): debt: `64.6% GDP`, tag: `imf_weo_oct2026`, kind: `preliminary_or_weo_estimate`
 - `sov-dk-2025` (`DK`, `2025`): debt: `27.4% GDP`, tag: `imf_weo_oct2026`, kind: `preliminary_or_weo_estimate`
 - `sov-dk-2026` (`DK`, `2026`): debt: `26.4% GDP`, tag: `imf_weo_oct2026`, kind: `preliminary_or_weo_estimate`
-- _...and 26 additional sovereign_macro row(s)._
+- _...and 30 additional sovereign_macro row(s)._
 
 ### Paper X Synthesis Findings (`synthesis_findings`)
 

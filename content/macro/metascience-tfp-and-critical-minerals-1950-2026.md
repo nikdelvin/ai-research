@@ -1,12 +1,12 @@
 # Metascience R&D Productivity, TFP Regimes & Critical-Mineral Concentration (1950–2026)
 
-> **Scope & Provenance**: Ring 3A (`Paper IV`, Step `P7.05`, Adapter `#55 metascience-minerals`, Validator **Pass `4bb`**, SQLite View **`#65 v_metascience_tfp_and_minerals`**). Grounded strictly in `26` live HTTP-`200` SHA-256-verified `src-p705-*` `structured_digest_only` sources (`100.0%` local `.md` post-Wave 2) + Wave 1 `src-p7w1-oecd-msti-v1-3-isr-nor-tur` (`0` duplicate URLs, `0` bare-root URLs, `0` WAF bypasses; Springer `503`, WIPO `403`, and legacy USPTO `taf` `404` skipped cleanly). Academic economic and metascience research only; non-investment-advice.
+> **Scope & Provenance**: Ring 3A (`Paper IV`, Step `P7.05`, Adapter `#55 metascience-minerals`, Validator **Pass `4bb`/`4bd`**, SQLite View **`#65 v_metascience_tfp_and_minerals`**). Grounded strictly in `26` live HTTP-`200` SHA-256-verified `src-p705-*` `structured_digest_only` sources (`100.0%` local `.md`) + Wave 1 `src-p7w1-oecd-msti-v1-3-isr-nor-tur` + Red-Team R2 `D1` `4` companion World Bank WDI `src-p7r2-wb-*` sources (`NOR;SAU;TUR;UKR`; `0` duplicate URLs, `0` bare-root URLs, `0` WAF bypasses; Springer `503`, WIPO `403`, and legacy USPTO `taf` `404` skipped cleanly). Academic economic and metascience research only; non-investment-advice.
 
 ---
 
-## 1. Panel Architecture & Zero-Splice Basis Separation (`1,890` Canonical Rows)
+## 1. Panel Architecture & Zero-Splice Basis Separation (`1,894` Canonical Rows)
 
-`data/history/metascience-tfp.jsonl` expands from `10` legacy Epoch rows (`epoch-acad-share-global-2017..2026`, kept byte-for-byte immutable) to **`1,890` rows** (`1,880` `meta-*` rows, incl. `+222` Wave 1 rows adding `NO, SA, TR, UA` PWT `11.0` + OECD MSTI `v1.3` for `NO`/`TR`) across **`29` entities** (`27` sovereign economies plus `EU` and `GLOBAL`) spanning **`1950–2026`**. SQLite View **`v_metascience_tfp_and_minerals`** coalesces `GLOBAL` `2017–2024` across `meta-*` and `epoch-acad-share-*` by `(country_iso2, year)` to **`1,882` rows** with zero synthetic cross-country grand-mean row.
+`data/history/metascience-tfp.jsonl` expands from `10` legacy Epoch rows (`epoch-acad-share-global-2017..2026`, kept byte-for-byte immutable) to **`1,894` rows** (`1,884` `meta-*` rows, incl. `+222` Wave 1 rows adding `NO, SA, TR, UA` PWT `11.0` + OECD MSTI `v1.3` for `NO`/`TR` and `+4` R2 `D1` World Bank WDI boundary rows `meta-sa-2024`, `meta-ua-1992`, `meta-ua-1993`, `meta-ua-2024`) across **`29` entities** (`27` sovereign economies plus `EU` and `GLOBAL`) spanning **`1950–2026`**. SQLite View **`v_metascience_tfp_and_minerals`** coalesces `GLOBAL` `2017–2024` across `meta-*` and `epoch-acad-share-*` by `(country_iso2, year)` to **`1,886` rows** with zero synthetic cross-country grand-mean row.
 
 To prevent index-splicing artifacts, **economy-wide PWT 11.0 TFP** (`rtfpna`, `2021 = 1.0`, `1950–2023`, verified exact against FRED `RTFPNAUSA632NRUG` to `max diff <= 0.000001`) is **never** spliced onto **U.S. BLS `XG` private nonfarm business TFP** (`2017 = 100`, released `Nov 20, 2026`, `1948–2025`).
 
@@ -29,12 +29,12 @@ Live Stage-3 inspection revealed a **12-year upstream data corruption** inside W
 | `IN` | `0.7511` | `0.7816` | `0.8492` | `1.0357` | `1.0000` | `1.0105` | `0.3972` | `0.82%` (`2022`) | `259.26` (`2020`) | `63,217` |
 | `IL` | `1.0392` | `0.9649` | `0.9469` | `0.9656` | `1.0000` | `0.9791` | `0.7236` | `6.33%` (`2023`) | `null` (WB omitted) | `1,448` |
 | `TW` | `0.4123` | `0.6122` | `0.7622` | `0.9454` | `1.0000` | `0.9869` | `0.8255` | `4.10%` (`2024`, MSTI) | `7,532.68` (`2023`, MSTI) | `null` (WB omitted) |
-| `NO` *(W1)* | `0.8242` | `0.9565` | `1.1249` | `1.0031` | `1.0000` | `0.9810` | `1.0766` | `1.85%` (`2023`) / `1.80%` (`2024`, MSTI) | `7,409.27` (`2023`, MSTI) | `null` |
-| `SA` *(W1)* | `null` | `2.4382` | `2.0884` | `1.1046` | `1.0000` | `0.9467` | `0.6498` | `null` | `null` | `null` |
-| `TR` *(W1)* | `1.3316` | `1.1850` | `1.0177` | `0.9571` | `1.0000` | `0.9902` | `1.0925` | `1.39%` (`2023`) / `1.46%` (`2024`, MSTI) | `2,641.59` (`2023`, MSTI) | `null` |
-| `UA` *(W1)* | `null` | `null` | `0.5836` | `0.9636` | `1.0000` | `0.7604` | `0.3099` | `null` | `null` | `null` |
+| `NO` *(W1/R2)* | `0.8242` | `0.9565` | `1.1249` | `1.0031` | `1.0000` | `0.9810` | `1.0766` | `1.85%` (`2023`) / `1.80%` (`2024`, MSTI) | `7,409.27` (`2023`, MSTI) | `732` *(R2 `D1`)* |
+| `SA` *(W1/R2)* | `null` | `2.4382` | `2.0884` | `1.1046` | `1.0000` | `0.9467` | `0.6498` | `0.63%` (`2024`; `2023`: `0.49%`, WB) | `1,234.71` (`2024`, WB) | `3,108` *(R2 `D1`)* |
+| `TR` *(W1/R2)* | `1.3316` | `1.1850` | `1.0177` | `0.9571` | `1.0000` | `0.9902` | `1.0925` | `1.39%` (`2023`) / `1.46%` (`2024`, MSTI) | `2,641.59` (`2023`, MSTI) | `10,004` *(R2 `D1`)* |
+| `UA` *(W1/R2)* | `null` | `null` | `0.5836` | `0.9636` | `1.0000` | `0.7604` | `0.3099` | `0.37%` (`2024`; `2023`: `0.32%`, WB) | `586.08` (`2022`, WB) | `969` *(R2 `D1`)* |
 
-*Taiwan (`TW`), Norway (`NO`), and Turkiye (`TR`) R&D backfill*: World Bank WDI omits `TWN`, and Wave 1 extends OECD MSTI `v1.3` (`src-p7w1-oecd-msti-v1-3-isr-nor-tur`) to `NO`/`TR` (`G` / `PT_B1GQ` for GERD `% GDP`, and `T_RS` / `FTE` divided by PWT 11.0 `pop` in millions to match WB `SP.POP.SCIE.RD.P6` units). `IL` `researchers_per_million` remains honestly `null` upstream in both WB WDI and OECD MSTI `v1.3`; `AE`/`ARE` PWT `rtfpna` remains honestly `null`; U.S. USPTO `PATENTUSALLTOTAL` remains capped at `2020 = 183,147`.
+*Taiwan (`TW`), Norway (`NO`), Turkiye (`TR`), Saudi Arabia (`SA`), and Ukraine (`UA`) R&D/patent backfill*: World Bank WDI omits `TWN` (`IP.PAT.RESD`), so `TW` uses OECD MSTI `v1.3`. Wave 1 extended OECD MSTI `v1.3` (`src-p7w1-oecd-msti-v1-3-isr-nor-tur`) to `NO`/`TR` (`G` / `PT_B1GQ` for GERD `% GDP`, and `T_RS` / `FTE` divided by PWT 11.0 `pop` in millions to match WB `SP.POP.SCIE.RD.P6` units). Red-Team Round 2 (`D1`) added `4` companion zero-auth World Bank WDI queries (`src-p7r2-wb-*`) for `NOR;SAU;TUR;UKR`, populating `SA` (`16` R&D yrs `2003–2024`, `5` researcher yrs `2020–2024`, `33` patent yrs), `UA` (`28` R&D yrs `1997–2024`, `17` researcher yrs `2006–2022`, `33`/`32` patent yrs), `NO` (`45` patent yrs), and `TR` (`44` patent yrs) while preserving OECD MSTI precedence for `NO`/`TR` R&D & researchers (`NO 2023` `1.8514%`, `TR 2023` `1.3936%`). `IL` `researchers_per_million` remains honestly `null` upstream in both WB WDI and OECD MSTI `v1.3`; `AE`/`ARE` PWT `rtfpna` remains honestly `null`; U.S. USPTO `PATENTUSALLTOTAL` remains capped at `2020 = 183,147`.
 
 ### U.S. BLS `XG` Private Nonfarm Business TFP Business-Cycle CAGRs (`Nov 20, 2026` Release)
 - **`1948–1973` (Golden Age)**: **`+1.9%/yr`** (`1950` index `50.287` → `1973: 74.752`)

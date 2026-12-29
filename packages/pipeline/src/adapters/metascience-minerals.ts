@@ -61,6 +61,17 @@ export const SRC_P7W1_OECD_MSTI_ISR_NOR_TUR = 'src-p7w1-oecd-msti-v1-3-isr-nor-t
 export const OECD_MSTI_ISR_NOR_TUR_URL =
   'https://sdmx.oecd.org/public/rest/data/OECD.STI.STP,DSD_MSTI@DF_MSTI,1.3/ISR+NOR+TUR.A.G+T_RS.PT_B1GQ+FTE..?startPeriod=1981&endPeriod=2025&format=csvfilewithlabels'
 
+export const WB_COUNTRIES_W1 = 'NOR;SAU;TUR;UKR'
+export const WB_W1_METASCIENCE_CODES: ReadonlySet<string> = new Set(['NO', 'SA', 'TR', 'UA'])
+export const SRC_P7R2_WB_RD_W1 = 'src-p7r2-wb-rd-pct-gdp-w1'
+export const SRC_P7R2_WB_RES_W1 = 'src-p7r2-wb-researchers-pm-w1'
+export const SRC_P7R2_WB_PAT_RES_W1 = 'src-p7r2-wb-patents-resident-w1'
+export const SRC_P7R2_WB_PAT_NRES_W1 = 'src-p7r2-wb-patents-nonresident-w1'
+export const WB_RD_W1_URL = `https://api.worldbank.org/v2/country/${WB_COUNTRIES_W1}/indicator/GB.XPD.RSDV.GD.ZS?date=1980:2025&format=json&per_page=2000`
+export const WB_RES_W1_URL = `https://api.worldbank.org/v2/country/${WB_COUNTRIES_W1}/indicator/SP.POP.SCIE.RD.P6?date=1980:2025&format=json&per_page=2000`
+export const WB_PAT_RES_W1_URL = `https://api.worldbank.org/v2/country/${WB_COUNTRIES_W1}/indicator/IP.PAT.RESD?date=1980:2025&format=json&per_page=2000`
+export const WB_PAT_NRES_W1_URL = `https://api.worldbank.org/v2/country/${WB_COUNTRIES_W1}/indicator/IP.PAT.NRES?date=1980:2025&format=json&per_page=2000`
+
 export const FDA_CDER_XLSX_URL = 'https://www.fda.gov/media/177921/download?attachment'
 export const FDA_2025_HTML_URL = 'https://www.fda.gov/drugs/novel-drug-approvals-fda/novel-drug-approvals-2025'
 export const FDA_2026_HTML_URL = 'https://www.fda.gov/drugs/novel-drug-approvals-fda/novel-drug-approvals-2026'
@@ -720,11 +731,17 @@ export const composeMetascienceAndMinerals = (inputs: ComposeInputs): ComposeOut
           ? roundTo(oecdPt.researchersFte / pwt.popMillions, 2)
           : null
 
-      const rdSpendPctGdp = wbRdVal !== null ? roundTo(wbRdVal, 4) : oecdRdVal
-      const researchersPerMillion = wbResVal !== null ? roundTo(wbResVal, 2) : oecdResPerM
+      const preferOecd = code === 'NO' || code === 'TR'
+      const useOecdRd = preferOecd ? oecdRdVal !== null : wbRdVal === null && oecdRdVal !== null
+      const useWbRd = !useOecdRd && wbRdVal !== null
+      const useOecdRes = preferOecd ? oecdResPerM !== null : wbResVal === null && oecdResPerM !== null
+      const useWbRes = !useOecdRes && wbResVal !== null
+      const rdSpendPctGdp = useOecdRd ? oecdRdVal : useWbRd ? roundTo(wbRdVal, 4) : null
+      const researchersPerMillion = useOecdRes ? oecdResPerM : useWbRes ? roundTo(wbResVal, 2) : null
 
-      const usedWbRd = wbRdVal !== null || wbResVal !== null
-      const usedOecdRd = (wbRdVal === null && oecdRdVal !== null) || (wbResVal === null && oecdResPerM !== null)
+      const usedWbRd = useWbRd || useWbRes
+      const usedOecdRd = useOecdRd || useOecdRes
+      const isWbW1 = WB_W1_METASCIENCE_CODES.has(code)
       const rdSourceTag: MetascienceTfpSeriesInput['rd_source_tag'] =
         usedWbRd && usedOecdRd
           ? 'wb_wdi_uis_and_oecd_msti'
@@ -771,13 +788,13 @@ export const composeMetascienceAndMinerals = (inputs: ComposeInputs): ComposeOut
       const sourcesUsed: string[] = []
       if (tfpIndex !== null || tfpLevelVsUs !== null) sourcesUsed.push(SRC_P705_PWT_XLSX)
       if (blsTfp !== null) sourcesUsed.push(SRC_P705_BLS_TFP_XLSX)
-      if (wbRdVal !== null) sourcesUsed.push(SRC_P705_WB_RD)
-      if (wbResVal !== null) sourcesUsed.push(SRC_P705_WB_RES)
+      if (useWbRd) sourcesUsed.push(isWbW1 ? SRC_P7R2_WB_RD_W1 : SRC_P705_WB_RD)
+      if (useWbRes) sourcesUsed.push(isWbW1 ? SRC_P7R2_WB_RES_W1 : SRC_P705_WB_RES)
       if (usedOecdRd) {
         sourcesUsed.push(code === 'TW' ? SRC_P705_OECD_MSTI_TWN : SRC_P7W1_OECD_MSTI_ISR_NOR_TUR)
       }
-      if (residentPatents !== null) sourcesUsed.push(SRC_P705_WB_PAT_RES)
-      if (nonresidentPatents !== null) sourcesUsed.push(SRC_P705_WB_PAT_NRES)
+      if (residentPatents !== null) sourcesUsed.push(isWbW1 ? SRC_P7R2_WB_PAT_RES_W1 : SRC_P705_WB_PAT_RES)
+      if (nonresidentPatents !== null) sourcesUsed.push(isWbW1 ? SRC_P7R2_WB_PAT_NRES_W1 : SRC_P705_WB_PAT_NRES)
       if (usptoUtilityInt !== null) sourcesUsed.push(SRC_P705_FRED_PATENT)
       if (fdaTotal !== null) {
         sourcesUsed.push(year === 2026 ? SRC_P705_FDA_2026_HTML : SRC_P705_FDA_XLSX)
@@ -983,6 +1000,7 @@ const makeMetadataSource = (params: {
   readonly canonicalUrl: string
   readonly licenseSpdx: string
   readonly sha256: string
+  readonly storageMode?: PrimarySource['storage_mode']
 }): PrimarySource => ({
   source_id: params.sourceId,
   source_kind: params.sourceKind,
@@ -993,7 +1011,7 @@ const makeMetadataSource = (params: {
   canonical_url: params.canonicalUrl,
   wayback_url: null,
   license_spdx: params.licenseSpdx,
-  storage_mode: 'metadata_only',
+  storage_mode: params.storageMode ?? 'metadata_only',
   content_sha256: params.sha256,
   local_path: null,
   citation_count: null,
@@ -1004,7 +1022,7 @@ export const metascienceMineralsAdapter: SyncAdapter = {
   id: 'metascience-minerals',
   providerId: PROVIDER_METASCIENCE_MINERALS,
   description:
-    'Zero-auth metascience R&D productivity (PWT 11.0 29 entities, BLS TFP, FDA CDER 1985-2026, WB WDI, OECD MSTI TWN + W1 ISR/NOR/TUR, FRED USPTO, Park Table 3 CD5 + bias critiques) and USGS MCS 2026 critical-mineral HHI refresh',
+    'Zero-auth metascience R&D productivity (PWT 11.0 29 entities, BLS TFP, FDA CDER 1985-2026, WB WDI + W1 NOR/SAU/TUR/UKR, OECD MSTI TWN + W1 ISR/NOR/TUR, FRED USPTO, Park Table 3 CD5 + bias critiques) and USGS MCS 2026 critical-mineral HHI refresh',
   ring: '3',
   paperId: 'paper_4',
   requiredEnvVars: [],
@@ -1022,6 +1040,10 @@ export const metascienceMineralsAdapter: SyncAdapter = {
       wbResRes,
       wbPatResRes,
       wbPatNresRes,
+      wbRdW1Res,
+      wbResW1Res,
+      wbPatResW1Res,
+      wbPatNresW1Res,
       oecdTwnRes,
       oecdIsrNorTurRes,
       fdaXlsxRes,
@@ -1125,6 +1147,42 @@ export const metascienceMineralsAdapter: SyncAdapter = {
         providerId: 'world-bank',
         url: WB_PAT_NRES_URL,
         slug: 'wb-patents-nres',
+        extension: '.json',
+        headers: uaHeaders,
+        timeoutMs: 45_000,
+        signal: ctx.signal
+      }),
+      ctx.http.fetch({
+        providerId: 'world-bank',
+        url: WB_RD_W1_URL,
+        slug: 'wb-rd-pct-gdp-w1',
+        extension: '.json',
+        headers: uaHeaders,
+        timeoutMs: 45_000,
+        signal: ctx.signal
+      }),
+      ctx.http.fetch({
+        providerId: 'world-bank',
+        url: WB_RES_W1_URL,
+        slug: 'wb-researchers-pm-w1',
+        extension: '.json',
+        headers: uaHeaders,
+        timeoutMs: 45_000,
+        signal: ctx.signal
+      }),
+      ctx.http.fetch({
+        providerId: 'world-bank',
+        url: WB_PAT_RES_W1_URL,
+        slug: 'wb-patents-res-w1',
+        extension: '.json',
+        headers: uaHeaders,
+        timeoutMs: 45_000,
+        signal: ctx.signal
+      }),
+      ctx.http.fetch({
+        providerId: 'world-bank',
+        url: WB_PAT_NRES_W1_URL,
+        slug: 'wb-patents-nres-w1',
         extension: '.json',
         headers: uaHeaders,
         timeoutMs: 45_000,
@@ -1323,10 +1381,26 @@ export const metascienceMineralsAdapter: SyncAdapter = {
 
     const fredOphnfb = parseFredCsvSeries(fredOphnfbRes.text())
     const fredPatentByYear = parseFredAnnualMap(fredPatentRes.text())
-    const wbRd = parseWorldBankIndicator(wbRdRes.text())
-    const wbRes = parseWorldBankIndicator(wbResRes.text())
-    const wbPatRes = parseWorldBankIndicator(wbPatResRes.text())
-    const wbPatNres = parseWorldBankIndicator(wbPatNresRes.text())
+    const mergeWbMaps = (
+      base: Map<string, Map<number, number>>,
+      extra: ReadonlyMap<string, ReadonlyMap<number, number>>
+    ): Map<string, Map<number, number>> => {
+      for (const [code, years] of extra.entries()) {
+        if (base.has(code)) continue
+        base.set(code, new Map(years))
+      }
+      return base
+    }
+    const wbRd = mergeWbMaps(parseWorldBankIndicator(wbRdRes.text()), parseWorldBankIndicator(wbRdW1Res.text()))
+    const wbRes = mergeWbMaps(parseWorldBankIndicator(wbResRes.text()), parseWorldBankIndicator(wbResW1Res.text()))
+    const wbPatRes = mergeWbMaps(
+      parseWorldBankIndicator(wbPatResRes.text()),
+      parseWorldBankIndicator(wbPatResW1Res.text())
+    )
+    const wbPatNres = mergeWbMaps(
+      parseWorldBankIndicator(wbPatNresRes.text()),
+      parseWorldBankIndicator(wbPatNresW1Res.text())
+    )
     const oecdTwn = parseOecdMstiTwn(oecdTwnRes.text())
     const oecdExtraByCode = parseOecdMstiMulti(oecdIsrNorTurRes.text(), { NOR: 'NO', TUR: 'TR' })
     const parkCd = parseParkTable3CdSeries(parkRes.text())
@@ -1655,6 +1729,58 @@ export const metascienceMineralsAdapter: SyncAdapter = {
         canonicalUrl: OECD_MSTI_ISR_NOR_TUR_URL,
         licenseSpdx: 'CC-BY-4.0',
         sha256: oecdIsrNorTurRes.sha256
+      }),
+      makeMetadataSource({
+        sourceId: SRC_P7R2_WB_RD_W1,
+        sourceKind: 'dataset',
+        title:
+          'World Bank WDI GB.XPD.RSDV.GD.ZS — Research and Development Expenditure (% of GDP, 1980-2025; NOR/SAU/TUR/UKR W1 Expansion)',
+        authorsOrOrg: 'UNESCO Institute for Statistics via World Bank WDI',
+        publishedAt: '2026-12-16',
+        capturedAt: wbRdW1Res.fetchedAt,
+        canonicalUrl: WB_RD_W1_URL,
+        licenseSpdx: 'CC-BY-4.0',
+        sha256: wbRdW1Res.sha256,
+        storageMode: 'structured_digest_only'
+      }),
+      makeMetadataSource({
+        sourceId: SRC_P7R2_WB_RES_W1,
+        sourceKind: 'dataset',
+        title:
+          'World Bank WDI SP.POP.SCIE.RD.P6 — Researchers in R&D (per million people, 1980-2025; NOR/SAU/TUR/UKR W1 Expansion)',
+        authorsOrOrg: 'UNESCO Institute for Statistics via World Bank WDI',
+        publishedAt: '2026-12-16',
+        capturedAt: wbResW1Res.fetchedAt,
+        canonicalUrl: WB_RES_W1_URL,
+        licenseSpdx: 'CC-BY-4.0',
+        sha256: wbResW1Res.sha256,
+        storageMode: 'structured_digest_only'
+      }),
+      makeMetadataSource({
+        sourceId: SRC_P7R2_WB_PAT_RES_W1,
+        sourceKind: 'dataset',
+        title:
+          'World Bank WDI IP.PAT.RESD — Patent Applications, Residents (1980-2025, WIPO-derived; NOR/SAU/TUR/UKR W1 Expansion)',
+        authorsOrOrg: 'World Intellectual Property Organization via World Bank WDI',
+        publishedAt: '2026-12-16',
+        capturedAt: wbPatResW1Res.fetchedAt,
+        canonicalUrl: WB_PAT_RES_W1_URL,
+        licenseSpdx: 'CC-BY-4.0',
+        sha256: wbPatResW1Res.sha256,
+        storageMode: 'structured_digest_only'
+      }),
+      makeMetadataSource({
+        sourceId: SRC_P7R2_WB_PAT_NRES_W1,
+        sourceKind: 'dataset',
+        title:
+          'World Bank WDI IP.PAT.NRES — Patent Applications, Nonresidents (1980-2025, WIPO-derived; NOR/SAU/TUR/UKR W1 Expansion)',
+        authorsOrOrg: 'World Intellectual Property Organization via World Bank WDI',
+        publishedAt: '2026-12-16',
+        capturedAt: wbPatNresW1Res.fetchedAt,
+        canonicalUrl: WB_PAT_NRES_W1_URL,
+        licenseSpdx: 'CC-BY-4.0',
+        sha256: wbPatNresW1Res.sha256,
+        storageMode: 'structured_digest_only'
       })
     ]
 

@@ -7,6 +7,7 @@ import {
   composeDemographicsFiscalPanel,
   decompressIfGzip,
   OECD_RSGLOBAL_SGP_URL,
+  OECD_RSGLOBAL_UKR_URL,
   OECD_RSGLOBAL_URL,
   OECD_RSOECD_ISR_TUR_URL,
   OECD_RSOECD_URL,
@@ -15,6 +16,7 @@ import {
   parseWppDemoIndicatorsCsv,
   REQUIRED_CODES_44,
   runAdapter,
+  SRC_P7R2_OECD_RSGLOBAL_UKR,
   SRC_P7W1_OECD_RSGLOBAL_SGP,
   SRC_P7W1_OECD_RSOECD_ISR_TUR,
   SRC_P702_OECD_RSGLOBAL,
@@ -58,6 +60,8 @@ const buildAge5Fixture = (): string => {
   push21('360', 'IDN', 'Indonesia', 2024, 21000, 19000, 2500)
   // IND 2024 (absent from OECD)
   push21('356', 'IND', 'India', 2024, 120000, 95000, 12000)
+  // UKR 2024 (R2 RSGLOBAL backfill)
+  push21('804', 'UKR', 'Ukraine', 2024, 5500, 24000, 8000)
   // Regional LocIDs (EU=1551, SSA=1834, GLOBAL=900)
   push21('1551', '', 'European Union (EU: 27)', 2025, 20000, 28000, 12000)
   push21('1834', '', 'Sub-Saharan Africa', 2025, 160000, 70000, 5000)
@@ -76,6 +80,7 @@ const buildDemoFixture = (): string =>
     ',360,,IDN,,,,,,,2,Medium,2000,212000,2.52,24.4',
     ',360,,IDN,,,,,,,2,Medium,2024,282000,2.11,30.1',
     ',356,,IND,,,,,,,2,Medium,2024,1440000,1.98,28.4',
+    ',804,,UKR,,,,,,,2,Medium,2024,37500,1.0,42.0',
     ',1551,,,,,,,,European Union (EU: 27),2,Medium,2025,450000,1.49,44.7',
     ',1834,,,,,,,,Sub-Saharan Africa,2,Medium,2025,1220000,4.28,18.9',
     ',900,,,,,,,,World,2,Medium,2025,8235000,2.24,30.9'
@@ -120,7 +125,14 @@ const buildRsGlobalFixture = (): string =>
     'DF,IDN,TAX_REV,S13,T_1100,_T,PT_OTR_SECTOR,A,2000,10.0,A,0,1100,1,_Z',
     'DF,IDN,TAX_REV,S13,T_1300,_T,PT_OTR_SECTOR,A,2000,49.5,A,0,1300,1,_Z',
     'DF,IDN,TAX_REV,S13,T_5000,_T,PT_OTR_SECTOR,A,2000,25.0,A,0,5000,1,_Z',
-    'DF,IDN,TAX_REV,S13,_T,_T,PT_B1GQ,A,2000,11.0,A,0,TOTALTAX,1,_Z'
+    'DF,IDN,TAX_REV,S13,_T,_T,PT_B1GQ,A,2000,11.0,A,0,TOTALTAX,1,_Z',
+    // UKR 2024 valid RSGLOBAL v2.1
+    'DF,UKR,TAX_REV,S13,T_1100,_T,PT_OTR_SECTOR,A,2024,22.6301,A,0,1100,1,_Z',
+    'DF,UKR,TAX_REV,S13,T_2000,_T,PT_OTR_SECTOR,A,2024,21.2717,A,0,2000,1,_Z',
+    'DF,UKR,TAX_REV,S13,T_3000,_T,PT_OTR_SECTOR,A,2024,0,A,0,3000,1,_Z',
+    'DF,UKR,TAX_REV,S13,T_5000,_T,PT_OTR_SECTOR,A,2024,42.5473,A,0,5000,1,_Z',
+    'DF,UKR,TAX_REV,S13,T_5111,_T,PT_OTR_SECTOR,A,2024,28.4785,A,0,5111,1,_Z',
+    'DF,UKR,TAX_REV,S13,_T,_T,PT_B1GQ,A,2024,33.6578,A,0,TOTALTAX,1,_Z'
   ].join('\n')
 
 const concatGzipMembers = (a: string, b: string): Uint8Array => {
@@ -210,6 +222,13 @@ describe('un-oecd adapter (P7.02)', () => {
     expect(in2024?.labor_payroll_tax_share_of_total_rev_pct).toBeNull()
     expect(in2024?.tax_source_tag).toBeNull()
     expect(in2024?.source_id).toBe(SRC_P702_WPP_AGE5)
+
+    // UKR 2024 routes to SRC_P7R2_OECD_RSGLOBAL_UKR
+    const ua2024 = composed.rows.find((r) => r.record_id === 'demo-ua-2024')
+    expect(ua2024?.labor_payroll_tax_share_of_total_rev_pct).toBeCloseTo(43.9018, 4)
+    expect(ua2024?.broad_household_tax_share_pct).toBeCloseTo(86.4491, 4)
+    expect(ua2024?.tax_to_gdp_pct).toBeCloseTo(33.6578, 4)
+    expect(ua2024?.secondary_source_ids).toEqual([SRC_P702_WPP_DEMO, SRC_P7R2_OECD_RSGLOBAL_UKR])
   })
 
   test('src-p702-* canonical URLs have zero collisions with canonical data/observations/sources.jsonl', () => {
@@ -218,7 +237,12 @@ describe('un-oecd adapter (P7.02)', () => {
         .trim()
         .split('\n')
         .map((line) => JSON.parse(line) as { source_id: string; canonical_url: string })
-        .filter((s) => !s.source_id.startsWith('src-p702-') && !s.source_id.startsWith('src-p7w1-oecd-'))
+        .filter(
+          (s) =>
+            !s.source_id.startsWith('src-p702-') &&
+            !s.source_id.startsWith('src-p7w1-oecd-') &&
+            !s.source_id.startsWith('src-p7r2-oecd-')
+        )
         .map((s) => s.canonical_url)
     )
     for (const url of [
@@ -228,6 +252,7 @@ describe('un-oecd adapter (P7.02)', () => {
       OECD_RSGLOBAL_URL,
       OECD_RSOECD_ISR_TUR_URL,
       OECD_RSGLOBAL_SGP_URL,
+      OECD_RSGLOBAL_UKR_URL,
       WB_SOURCE40_URL
     ]) {
       expect(existingUrls.has(url)).toBe(false)
@@ -235,6 +260,7 @@ describe('un-oecd adapter (P7.02)', () => {
     }
     expect(SRC_P7W1_OECD_RSOECD_ISR_TUR).toBe('src-p7w1-oecd-rsoecd-v2-s13-isr-tur')
     expect(SRC_P7W1_OECD_RSGLOBAL_SGP).toBe('src-p7w1-oecd-rsglobal-v2-1-s13-sgp')
+    expect(SRC_P7R2_OECD_RSGLOBAL_UKR).toBe('src-p7r2-oecd-rsglobal-v2-1-s13-ukr')
   })
 
   test('runAdapter offline replay produces deterministic 0-conflict append_only output', async () => {
@@ -261,6 +287,12 @@ describe('un-oecd adapter (P7.02)', () => {
           )
         }
         if (url === OECD_RSGLOBAL_SGP_URL) {
+          return new Response(
+            'DATAFLOW,REF_AREA,MEASURE,SECTOR,STANDARD_REVENUE,CTRY_SPECIFIC_REVENUE,UNIT_MEASURE,FREQ,TIME_PERIOD,OBS_VALUE,OBS_STATUS,UNIT_MULT,REVENUE_CODE,DECIMALS,CURRENCY\n',
+            { status: 200 }
+          )
+        }
+        if (url === OECD_RSGLOBAL_UKR_URL) {
           return new Response(
             'DATAFLOW,REF_AREA,MEASURE,SECTOR,STANDARD_REVENUE,CTRY_SPECIFIC_REVENUE,UNIT_MEASURE,FREQ,TIME_PERIOD,OBS_VALUE,OBS_STATUS,UNIT_MULT,REVENUE_CODE,DECIMALS,CURRENCY\n',
             { status: 200 }
@@ -304,9 +336,9 @@ describe('un-oecd adapter (P7.02)', () => {
         const secondDemo = readFileSync(join(stagingDir, second.runId, 'tables/demographics_fiscal.jsonl'), 'utf-8')
         const firstSrc = readFileSync(join(stagingDir, first.runId, 'tables/sources.jsonl'), 'utf-8')
         const secondSrc = readFileSync(join(stagingDir, second.runId, 'tables/sources.jsonl'), 'utf-8')
-        expect(firstDemo.trim().split('\n').length).toBe(11)
+        expect(firstDemo.trim().split('\n').length).toBe(12)
         expect(secondDemo).toBe(firstDemo)
-        expect(firstSrc.trim().split('\n').length).toBe(7)
+        expect(firstSrc.trim().split('\n').length).toBe(8)
         expect(secondSrc).toBe(firstSrc)
         const firstSummary = first.staged.manifest.tables.find((t) => t.table === 'demographics_fiscal')
         const secondSummary = second.staged.manifest.tables.find((t) => t.table === 'demographics_fiscal')

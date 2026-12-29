@@ -16,7 +16,8 @@ import {
   parseImfDataMapperJson,
   parseJstXlsx,
   parseMaddisonXlsx,
-  runAdapter
+  runAdapter,
+  SRC_P701_IMF_WEO
 } from '../src/index.ts'
 
 const REPO_ROOT = resolve(import.meta.dir, '../../..')
@@ -245,15 +246,20 @@ describe('jst-maddison-imf adapter parsers, zero-splice rules & offline replay',
       weoDebt: new Map([
         ['JP:2024', 213.6],
         ['NO:2025', 42.0],
-        ['CN:2026', 96.0]
+        ['CN:2026', 96.0],
+        ['SG:1999', 85.3]
       ]),
       weoRgc: new Map([
         ['NO:2025', 1.8],
-        ['CN:2026', 4.5]
+        ['CN:2026', 4.5],
+        ['IL:2026', 4.5],
+        ['PL:2026', 3.4]
       ]),
       weoCpi: new Map([
         ['NO:2025', 2.5],
-        ['CN:2026', 0.8]
+        ['CN:2026', 0.8],
+        ['IL:2026', 2.1],
+        ['PL:2026', 3.6]
       ]),
       fmPrimaryBalance: new Map([
         ['US:2024', -4.2],
@@ -265,7 +271,11 @@ describe('jst-maddison-imf adapter parsers, zero-splice rules & offline replay',
         ['NO:2025', 14.941],
         ['US:2025', -7.0]
       ]),
-      fred10yByIso2: new Map([['NO', new Map([[2025, 3.9]])]])
+      fred10yByIso2: new Map([
+        ['NO', new Map([[2025, 3.9]])],
+        ['IL', new Map([[2026, 4.2618]])],
+        ['PL', new Map([[2026, 6.0951]])]
+      ])
     })
 
     const byId = new Map(composed.rows.map((r) => [r.record_id, r]))
@@ -305,6 +315,22 @@ describe('jst-maddison-imf adapter parsers, zero-splice rules & offline replay',
     expect(jp2020?.crisis_series_covered).toBe(true)
     expect(jp2020?.real_long_rate_pct).toBe(-0.1)
     expect(jp2020?.real_rate_basis).toBe('imf_fpp_rltir')
+
+    // R2 D3: SG <= 2020 falls back to IMF WEO debt
+    const sg1999 = byId.get('sov-sg-1999')
+    expect(sg1999?.public_debt_pct_gdp).toBe(85.3)
+    expect(sg1999?.debt_source_tag).toBe('imf_weo_oct2026')
+    expect(sg1999?.source_id).toBe(SRC_P701_IMF_WEO)
+
+    // R2 D4: IL and PL map OECD FRED 10Y yields
+    expect(FRED_10Y_SERIES_BY_ISO2.IL).toBe('IRLTLT01ILM156N')
+    expect(FRED_10Y_SERIES_BY_ISO2.PL).toBe('IRLTLT01PLM156N')
+    const il2026 = byId.get('sov-il-2026')
+    expect(il2026?.real_rate_basis).toBe('fred_oecd_10y_weo_cpi_fisher')
+    expect(il2026?.real_long_rate_pct).toBe(computeFisherRealRate(4.2618, 2.1))
+    const pl2026 = byId.get('sov-pl-2026')
+    expect(pl2026?.real_rate_basis).toBe('fred_oecd_10y_weo_cpi_fisher')
+    expect(pl2026?.real_long_rate_pct).toBe(computeFisherRealRate(6.0951, 3.6))
   })
 
   test('all 9 src-p701-* URLs are dedicated non-bare-root and do not collide with any pre-P7.01 canonical source URL', () => {

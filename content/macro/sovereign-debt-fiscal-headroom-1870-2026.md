@@ -4,7 +4,7 @@
 
 - **Step / Ring / Paper**: `P7.01` · Ring `3` (`paper_4`, cross-coupled to Ring `2` `paper_3`)
 - **Adapter & Sources**: Adapter `#52` (`jst-maddison-imf`, zero-auth, `0`-diff offline replay) · `9` fresh `structured_digest_only` `src-p701-*` sources (`100.0%` local `.md` post-Wave 2; all SHA-256 verified from HTTP `200` raw captures on `2026-12-29`)
-- **Canonical Panel**: `data/history/sovereign-macro.jsonl` (`4,048` dense rows across `30` economies, `1870–2026`, incl. `+904` cached Wave 1 rows adding `AE, IL, PL, RU, SA, SG, TR, TW, UA` for `24/24` sovereign debt coverage in View `#66`; `0` post-`2026` forecasts; `525` IMF `2027–2031` projection cells excluded)
+- **Canonical Panel**: `data/history/sovereign-macro.jsonl` (`4,048` dense rows across `30` economies, `1870–2026`, incl. `+904` cached Wave 1 rows adding `AE, IL, PL, RU, SA, SG, TR, TW, UA` for `24/24` sovereign debt coverage in View `#66` plus R2 `D3` `SG 1990–2020` WEO debt backfill & R2 `D4` `IL`/`PL` `2025–2026` FRED OECD 10Y yields; `0` post-`2026` forecasts; `525` IMF `2027–2031` projection cells excluded)
 - **Analytical SQL View**: `#61` `v_sovereign_macro_headroom` (`66` SQL views / `67` JSON exports; zero pooled 30-country grand-mean row)
 
 ---
@@ -65,16 +65,16 @@ All ratios are `% of GDP` except `r`, `g`, and `r - g` (percentage points, `pp`)
 
 ### Wave 1 Spine Addendum: `9` Additional Economies (`2026` IMF WEO Oct 2026)
 
-To achieve `24/24` sovereign-debt coverage inside View `#66` (`v_long_duree_ring3_synthesis`), Phase 7 Convergence Wave 1 added `+904` cached rows across `9` economies (`crisis_series_covered = false` and `real_long_rate_pct` / headroom honestly `null` where no matching OECD/FRED 10Y benchmark series is spliced):
+To achieve `24/24` sovereign-debt coverage inside View `#66` (`v_long_duree_ring3_synthesis`), Phase 7 Convergence Wave 1 added `+904` cached rows across `9` economies (`crisis_series_covered = false`). Red-Team Round 2 (`D3`/`D4`) subsequently restored `SG` `1990–2020` cached IMF WEO debt (`1990: 73.5%`, `1999: 85.3%`, `2020: 147.1%`; `24/24` `debt_pct_gdp_1999` in View `#66`) and added live FRED OECD 10Y yields for `IL` (`IRLTLT01ILM156N`) and `PL` (`IRLTLT01PLM156N`) (`2025–2026` Fisher real yields, `r - g`, and fiscal headroom; `16/26` `fiscal_headroom_gap_pct_2026` in View `#66`), while keeping `real_long_rate_pct` / headroom honestly `null` for non-FRED economies:
 
-| Economy | Panel Span (`n`) | `2026` Debt `% GDP` (`imf_weo_oct2026`) | `2026` Net Int `ni` | `2026` Primary Bal `pb` | `2026` Real Growth `g` | Real 10Y / Headroom | `crisis_series_covered` |
+| Economy | Panel Span (`n`) | `2026` Debt `% GDP` (`imf_weo_oct2026`) | `2026` Net Int `ni` | `2026` Primary Bal `pb` | `2026` Real Growth `g` | `2026` Real 10Y / Headroom | `crisis_series_covered` |
 | :--- | :---: | ---: | ---: | ---: | ---: | :---: | :---: |
 | **`AE`** | `1950–2026` (`77`) | `32.8%` | `0.79%` | `+2.31%` | `-3.9%` | `null` | `false` |
-| **`IL`** | `1950–2026` (`77`) | `68.8%` | `2.75%` | `-3.08%` | `+4.5%` | `null` | `false` |
-| **`PL`** | `1870–2026` (`123`) | `66.6%` | `2.70%` | `-4.47%` | `+3.4%` | `null` | `false` |
+| **`IL`** | `1950–2026` (`77`) | `68.8%` | `2.75%` | `-3.08%` | `+4.5%` | `+2.12%` / **`-1.51%`** *(R2 `D4`)* | `false` |
+| **`PL`** | `1870–2026` (`123`) | `66.6%` | `2.70%` | `-4.47%` | `+3.4%` | `+2.41%` / **`-3.83%`** *(R2 `D4`)* | `false` |
 | **`RU`** | `1870–2026` (`157`) | `19.3%` | `1.07%` | `-2.10%` | `+0.9%` | `null` | `false` |
 | **`SA`** | `1870–2026` (`79`) | `35.4%` | `0.53%` | `-5.94%` | `-3.3%` | `null` | `false` |
-| **`SG`** | `1870–2026` (`118`) | `166.4%` | `null` | `null` | `+5.0%` | `null` | `false` |
+| **`SG`** | `1870–2026` (`118`) | `166.4%` *(1999: `85.3%`, R2 `D3`)* | `null` | `null` | `+5.0%` | `null` | `false` |
 | **`TR`** | `1870–2026` (`107`) | `22.5%` | `2.72%` | `-0.42%` | `+2.7%` | `null` | `false` |
 | **`TW`** | `1870–2026` (`118`) | `21.1%` | `null` | `null` | `+10.7%` | `null` | `false` |
 | **`UA`** | `1973–2026` (`48`) | `111.8%` | `5.08%` | `-6.26%` | `+1.0%` | `null` | `false` |
@@ -83,7 +83,7 @@ To achieve `24/24` sovereign-debt coverage inside View `#66` (`v_long_duree_ring
 
 ## 3. Long-Durée Context (`1870–2026`): Debt Peaks & `88` JST Financial Crises
 
-- **Coverage**: `30` economies (`18` JST countries: `157` yrs each except `IE` `108` yrs; plus `CN` `93` yrs, `KR` `117` yrs, `IN` `157` yrs, and `9` Wave 1 additions `AE` `77`, `IL` `77`, `PL` `123`, `RU` `157`, `SA` `79`, `SG` `118`, `TR` `107`, `TW` `118`, `UA` `48`). Debt tag provenance: `jst_r6` (`2,489`), `imf_fpp` (`655`), `imf_weo_oct2026` (`64`), `imf_gdd` (`46`). Real rate tag provenance: `imf_fpp_rltir` (`2,251`), `jst_fisher_ltrate_cpi` (`665`), `fred_oecd_10y_weo_cpi_fisher` (`40`).
+- **Coverage**: `30` economies (`18` JST countries: `157` yrs each except `IE` `108` yrs; plus `CN` `93` yrs, `KR` `117` yrs, `IN` `157` yrs, and `9` Wave 1 additions `AE` `77`, `IL` `77`, `PL` `123`, `RU` `157`, `SA` `79`, `SG` `118`, `TR` `107`, `TW` `118`, `UA` `48`). Debt tag provenance: `jst_r6` (`2,489`), `imf_fpp` (`655`), `imf_weo_oct2026` (`95`, incl. `+31` R2 `D3` `SG 1990–2020`), `imf_gdd` (`46`). Real rate tag provenance: `imf_fpp_rltir` (`2,251`), `jst_fisher_ltrate_cpi` (`665`), `fred_oecd_10y_weo_cpi_fisher` (`44`, incl. `+4` R2 `D4` `IL`/`PL` `2025–2026`).
 - **Peak Historical Ratios**: Max public debt/GDP = **`GB 1946: 269.80%`** (`jst_r6`); max gross interest paid = **`IT 1993: 12.66%`** (`imf_fpp`); lowest signed net interest = **`NO 2025: -4.94%`** (`imf_fm`).
 - **`88` Verified JST Financial Crisis Country-Years (`1870–2020`, `18` Economies)**: Concentrated in the `1930s` (`14`), `1920s` (`13`), `2000s` (`13`), `1870s` (`10`), `1890s` (`9`), and `1900s` (`9`), with zero verified crises recorded inside the `2010–2020` window (and `crisis_series_covered = false` honestly stamped on `CN`/`KR`/`IN` and `2021–2026` so non-coverage is never misread as absence of stress).
 - **Wartime / Hyperinflation Fisher Tails (`r < -50%`)**: Exactly `6` genuine `jst_fisher_ltrate_cpi` observations fall below `-50%`: `DE:1920 (-56.82%)`, `DE:1924 (-86.98%)`, `FI:1918 (-68.76%)`, `IT:1944 (-76.01%)`, `JP:1945 (-90.36%)`, and `JP:1947 (-53.98%)`. None appear in `imf_fpp_rltir` or post-`2024` FRED series.

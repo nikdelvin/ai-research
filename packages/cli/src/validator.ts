@@ -10735,6 +10735,35 @@ export const validateDataset = (rootDir: string): ValidationReport => {
         message: `Pass 4bd Wave 1 spine violation: sovereign_macro requires >= 4000 rows and >= 30 economies (got ${parsed.sovereign_macro.length} rows, ${smEconomies.size} economies)`
       })
     }
+    const smById = new Map(parsed.sovereign_macro.map((r) => [String(r.record_id ?? ''), r]))
+    const sg1999 = smById.get('sov-sg-1999')
+    if (!sg1999 || typeof sg1999.public_debt_pct_gdp !== 'number' || sg1999.debt_source_tag !== 'imf_weo_oct2026') {
+      errors.push({
+        pass: 'policy',
+        table: 'sovereign_macro',
+        location: `${loaded.sovereign_macro.filePath}#sov-sg-1999`,
+        message:
+          'Pass 4bd R2 SG WEO debt violation: "sov-sg-1999" requires numeric public_debt_pct_gdp with debt_source_tag="imf_weo_oct2026"'
+      })
+    }
+    for (const iso of ['IL', 'PL'] as const) {
+      for (const yr of [2025, 2026] as const) {
+        const rid = `sov-${iso.toLowerCase()}-${yr}`
+        const rec = smById.get(rid)
+        if (
+          !rec ||
+          typeof rec.real_long_rate_pct !== 'number' ||
+          rec.real_rate_basis !== 'fred_oecd_10y_weo_cpi_fisher'
+        ) {
+          errors.push({
+            pass: 'policy',
+            table: 'sovereign_macro',
+            location: `${loaded.sovereign_macro.filePath}#${rid}`,
+            message: `Pass 4bd R2 IL/PL FRED 10Y yield violation: "${rid}" requires numeric real_long_rate_pct with real_rate_basis="fred_oecd_10y_weo_cpi_fisher"`
+          })
+        }
+      }
+    }
 
     const dfEntities = new Set(
       parsed.demographics_fiscal.map((r) => String(r.country_iso2 ?? '')).filter((s) => s.length > 0)
@@ -10747,7 +10776,7 @@ export const validateDataset = (rootDir: string): ValidationReport => {
         message: `Pass 4bd Wave 1 spine violation: demographics_fiscal requires >= 6500 rows and >= 44 entities (got ${parsed.demographics_fiscal.length} rows, ${dfEntities.size} entities)`
       })
     }
-    for (const reqIso of ['IL', 'TR', 'SG'] as const) {
+    for (const reqIso of ['IL', 'TR', 'SG', 'UA'] as const) {
       const hasLaborTax = parsed.demographics_fiscal.some(
         (r) => r.country_iso2 === reqIso && typeof r.labor_payroll_tax_share_of_total_rev_pct === 'number'
       )
@@ -10807,6 +10836,38 @@ export const validateDataset = (rootDir: string): ValidationReport => {
         location: loaded.metascience_tfp.filePath,
         message: `Pass 4bd Wave 1 spine violation: metascience_tfp requires >= 1850 rows and >= 29 entities (got ${parsed.metascience_tfp.length} rows, ${mtEntities.size} entities)`
       })
+    }
+    for (const reqIso of ['SA', 'UA'] as const) {
+      const hasRd = parsed.metascience_tfp.some(
+        (r) => r.country_iso2 === reqIso && typeof r.rd_spend_pct_gdp === 'number'
+      )
+      const hasRes = parsed.metascience_tfp.some(
+        (r) => r.country_iso2 === reqIso && typeof r.researchers_per_million === 'number'
+      )
+      const hasPat = parsed.metascience_tfp.some(
+        (r) => r.country_iso2 === reqIso && typeof r.resident_patent_applications === 'number'
+      )
+      if (!hasRd || !hasRes || !hasPat) {
+        errors.push({
+          pass: 'policy',
+          table: 'metascience_tfp',
+          location: `${loaded.metascience_tfp.filePath}#${reqIso}`,
+          message: `Pass 4bd R2 WB WDI metascience violation: "${reqIso}" requires >= 1 non-null rd_spend_pct_gdp, researchers_per_million, and resident_patent_applications`
+        })
+      }
+    }
+    for (const reqIso of ['NO', 'TR'] as const) {
+      const hasPat = parsed.metascience_tfp.some(
+        (r) => r.country_iso2 === reqIso && typeof r.resident_patent_applications === 'number'
+      )
+      if (!hasPat) {
+        errors.push({
+          pass: 'policy',
+          table: 'metascience_tfp',
+          location: `${loaded.metascience_tfp.filePath}#${reqIso}`,
+          message: `Pass 4bd R2 WB WDI patent violation: "${reqIso}" requires >= 1 non-null resident_patent_applications`
+        })
+      }
     }
 
     const stemRows = parsed.sociology_indicators.filter((r) => r.metric_name === 'tertiary_stem_grad_ratio')

@@ -401,7 +401,7 @@ export const createPhase7CardsAdapter = (): SyncAdapter => ({
   id: 'phase7-cards',
   providerId: 'phase7-cards',
   description:
-    'Phase 7 (Ring 3A) Source Provenance, 3 Verbatim GitHub Open-Cards, 100 Grounded Digests & 12 OpenAlex CC0 Citations',
+    'Phase 7 (Ring 3A) Source Provenance, 3 Verbatim GitHub Open-Cards, 105 Grounded Digests & 12 OpenAlex CC0 Citations',
   ring: '3',
   paperId: 'paper_4',
   run: async (ctx: SyncContext) => {

@@ -30,14 +30,23 @@ import {
   parseParkTable3CdSeries,
   parseUsgsCommoditiesWindows1252,
   REQUIRED_METASCIENCE_CODES_29,
+  SRC_P7R2_WB_PAT_NRES_W1,
+  SRC_P7R2_WB_PAT_RES_W1,
+  SRC_P7R2_WB_RD_W1,
+  SRC_P7R2_WB_RES_W1,
+  SRC_P7W1_OECD_MSTI_ISR_NOR_TUR,
   USGS_COMMODITIES_URL,
   USGS_FIG2_URL,
   USGS_T4_URL,
   USGS_T7_URL,
   WB_PAT_NRES_URL,
+  WB_PAT_NRES_W1_URL,
   WB_PAT_RES_URL,
+  WB_PAT_RES_W1_URL,
   WB_RD_URL,
-  WB_RES_URL
+  WB_RD_W1_URL,
+  WB_RES_URL,
+  WB_RES_W1_URL
 } from '../src/adapters/metascience-minerals.ts'
 import { getAdapterById, runAdapter } from '../src/index.ts'
 
@@ -310,7 +319,77 @@ describe('metascience-minerals adapter (P7.05)', () => {
     expect(new URL(OECD_MSTI_ISR_NOR_TUR_URL).pathname).not.toBe('/')
   })
 
-  test('src-p705-* URLs have zero collisions with non-p705 canonical sources and zero bare-root URLs', () => {
+  test('R2 D1: NO/TR preserve OECD MSTI precedence while routing patents to src-p7r2-*, and SA/UA route R&D/researchers/patents to src-p7r2-*', () => {
+    const existing = [
+      'copper-supply',
+      'gallium-germanium',
+      'japan-wafers-photoresists',
+      'ndfeb-rare-earth-magnets',
+      'spruce-pine-quartz'
+    ].map(makeBaseChokepoint)
+    const composed = composeMetascienceAndMinerals({
+      pwt: {
+        obs: [
+          { code: 'NO', year: 2023, rtfpna: 0.980953, ctfp: 1.0, popMillions: 5.5 },
+          { code: 'SA', year: 2023, rtfpna: 0.94667, ctfp: 0.9, popMillions: 36.9 }
+        ],
+        excludedNonTargetRows: 0
+      },
+      blsXgByYear: new Map(),
+      fdaByYear: new Map(),
+      fda2026Total: 0,
+      parkCd: { wosCol1ByYear: new Map(), usptoCol5ByYear: new Map(), wosN: 0, usptoN: 0 },
+      wbRd: new Map([
+        ['NO', new Map([[2023, 1.99]])],
+        ['SA', new Map([[2023, 0.4949]])],
+        ['UA', new Map([[2024, 0.3697]])]
+      ]),
+      wbRes: new Map([
+        ['NO', new Map([[2023, 7000]])],
+        ['SA', new Map([[2023, 1120.63]])]
+      ]),
+      wbPatRes: new Map([
+        ['NO', new Map([[2023, 815]])],
+        ['SA', new Map([[2023, 2819]])],
+        ['UA', new Map([[2024, 969]])]
+      ]),
+      wbPatNres: new Map([
+        ['NO', new Map([[2023, 582]])],
+        ['SA', new Map([[2023, 4265]])],
+        ['UA', new Map([[2024, 1590]])]
+      ]),
+      oecdTwn: new Map(),
+      oecdExtraByCode: new Map([['NO', new Map([[2023, { year: 2023, gerdPctGdp: 1.8514, researchersFte: 40751 }]])]]),
+      fredPatentByYear: new Map(),
+      usgsRows: [],
+      existingChokepoints: existing
+    })
+
+    const no2023 = composed.metascienceRows.find((r) => r.record_id === 'meta-no-2023')
+    expect(no2023?.rd_spend_pct_gdp).toBe(1.8514)
+    expect(no2023?.rd_source_tag).toBe('oecd_msti_v1_3')
+    expect(no2023?.resident_patent_applications).toBe(815)
+    expect(no2023?.secondary_source_ids).toContain(SRC_P7W1_OECD_MSTI_ISR_NOR_TUR)
+    expect(no2023?.secondary_source_ids).toContain(SRC_P7R2_WB_PAT_RES_W1)
+    expect(no2023?.secondary_source_ids).toContain(SRC_P7R2_WB_PAT_NRES_W1)
+    expect(no2023?.secondary_source_ids).not.toContain(SRC_P7R2_WB_RD_W1)
+
+    const sa2023 = composed.metascienceRows.find((r) => r.record_id === 'meta-sa-2023')
+    expect(sa2023?.rd_spend_pct_gdp).toBe(0.4949)
+    expect(sa2023?.researchers_per_million).toBe(1120.63)
+    expect(sa2023?.rd_source_tag).toBe('wb_wdi_uis')
+    expect(sa2023?.secondary_source_ids).toContain(SRC_P7R2_WB_RD_W1)
+    expect(sa2023?.secondary_source_ids).toContain(SRC_P7R2_WB_RES_W1)
+    expect(sa2023?.secondary_source_ids).toContain(SRC_P7R2_WB_PAT_RES_W1)
+    expect(sa2023?.secondary_source_ids).toContain(SRC_P7R2_WB_PAT_NRES_W1)
+
+    const ua2024 = composed.metascienceRows.find((r) => r.record_id === 'meta-ua-2024')
+    expect(ua2024?.source_id).toBe(SRC_P7R2_WB_RD_W1)
+    expect(ua2024?.rd_spend_pct_gdp).toBe(0.3697)
+    expect(ua2024?.resident_patent_applications).toBe(969)
+  })
+
+  test('src-p705-* and src-p7r2-wb-* URLs have zero collisions with other canonical sources and zero bare-root URLs', () => {
     const p705Urls = [
       PWT_110_XLSX_URL,
       PWT_110_META_URL,
@@ -322,6 +401,10 @@ describe('metascience-minerals adapter (P7.05)', () => {
       WB_RES_URL,
       WB_PAT_RES_URL,
       WB_PAT_NRES_URL,
+      WB_RD_W1_URL,
+      WB_RES_W1_URL,
+      WB_PAT_RES_W1_URL,
+      WB_PAT_NRES_W1_URL,
       OECD_MSTI_TWN_URL,
       FDA_CDER_XLSX_URL,
       FDA_2025_HTML_URL,
@@ -348,7 +431,7 @@ describe('metascience-minerals adapter (P7.05)', () => {
         .trim()
         .split('\n')
         .map((l) => JSON.parse(l) as { source_id: string; canonical_url: string })
-        .filter((s) => !s.source_id.startsWith('src-p705-'))
+        .filter((s) => !s.source_id.startsWith('src-p705-') && !s.source_id.startsWith('src-p7r2-wb-'))
         .map((s) => s.canonical_url)
     )
     for (const u of p705Urls) {

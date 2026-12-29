@@ -15,7 +15,7 @@ import {
 const REPO_ROOT = resolve(import.meta.dir, '../../..')
 
 const EXPECTED_DOMAIN_COUNTS: Readonly<Record<string, number>> = {
-  sources: 104,
+  sources: 109,
   long_waves: 7,
   sovereign_macro_panel: 30,
   demographics_fiscal_panel: 44,
@@ -43,15 +43,15 @@ describe('phase7-inventory — 10-domain Phase 7 epistemic coverage & zero-gap l
     }
   })
 
-  test('live canonical DB achieves 0 unfilled_gap across all 10 Phase 7 domains (314 entities, 1,856 audited cells)', () => {
+  test('live canonical DB achieves 0 unfilled_gap across all 10 Phase 7 domains (319 entities, 1,886 audited cells)', () => {
     const report = buildPhase7CoverageInventory(REPO_ROOT, sharedDbPath)
 
     expect(report.domains.length).toBe(10)
-    expect(report.totalAuditedCells).toBe(1856)
-    expect(report.epistemicTotals.populated.count).toBe(1596)
-    expect(report.epistemicTotals.not_applicable.count).toBe(207)
+    expect(report.totalAuditedCells).toBe(1886)
+    expect(report.epistemicTotals.populated.count).toBe(1631)
+    expect(report.epistemicTotals.not_applicable.count).toBe(212)
     expect(report.epistemicTotals.undisclosed_proprietary.count).toBe(0)
-    expect(report.epistemicTotals.unreported.count).toBe(53)
+    expect(report.epistemicTotals.unreported.count).toBe(43)
     expect(report.epistemicTotals.unfilled_gap.count).toBe(0)
 
     let grandTotal = 0
@@ -69,28 +69,27 @@ describe('phase7-inventory — 10-domain Phase 7 epistemic coverage & zero-gap l
       grandTotal += d.totalCells
       totalEntities += d.entityCount
     }
-    expect(totalEntities).toBe(314)
-    expect(grandTotal).toBe(1856)
+    expect(totalEntities).toBe(319)
+    expect(grandTotal).toBe(1886)
 
-    // Closed 13-code enum (12 active codes summing to 53 + rate_limited_429_no_bypass parity)
+    // Closed 12-code enum (11 active codes summing to 43 + rate_limited_429_no_bypass parity)
     expect(report.unreportedReasons).toEqual({
       waf_blocked_403_no_bypass: 1,
       unindexed_working_paper_pdf: 1,
       imf_fpp_no_10y_yield_series: 4,
       imf_fpp_fiscal_flow_absent: 2,
-      oecd_revenue_stats_unreported_economy: 14,
+      oecd_revenue_stats_unreported_economy: 12,
       sipri_uae_post_2014_omitted: 1,
       no_line_item_sovereign_ai_budget_disclosed: 17,
       waf_blocked_403_companion_source: 2,
       usgs_mcs2026_quartz_global_table_omitted: 1,
-      wb_wdi_msti_rd_absent_for_w1_pwt_entity: 2,
-      oecd_msti_wdi_researchers_unreported: 3,
-      wb_wdi_patents_absent_for_entity: 5
+      oecd_msti_wdi_researchers_unreported: 1,
+      wb_wdi_patents_absent_for_entity: 1
     })
 
     // Domain A strict zero-exemption SHA, local_path & dedicated URL lock
     const domainA = report.rows.filter((r) => r.domain === 'sources')
-    expect(domainA.length).toBe(104)
+    expect(domainA.length).toBe(109)
     for (const row of domainA) {
       expect(row.cells.local_artifact_md?.state).toBe('populated')
       expect(row.cells.provenance_grade?.state).toBe('populated')
@@ -111,7 +110,7 @@ describe('phase7-inventory — 10-domain Phase 7 epistemic coverage & zero-gap l
     // Renderers produce clean Markdown, CSV, and interactive HTML explorer
     const md = renderPhase7InventoryMarkdown(report)
     expect(md).toContain('# Phase 7 (Ring 3A — Paper IV) 10-Domain Epistemic Coverage Inventory & Zero-Gap Audit')
-    expect(md).toContain('Unfilled Gap: `0 / 1,856`')
+    expect(md).toContain('Unfilled Gap: `0 / 1,886`')
 
     // D1 lock: committed inventory Markdown matches freshly compiled SQLite output (timestamp-stripped)
     const stripTimestamps = (s: string): string => s.replace(/^.*Generated.*\d{4}-\d{2}-\d{2}T.*$/gm, '').trimEnd()
@@ -120,7 +119,7 @@ describe('phase7-inventory — 10-domain Phase 7 epistemic coverage & zero-gap l
 
     const csv = renderPhase7InventoryCsv(report)
     const csvLines = csv.trim().split('\n')
-    expect(csvLines.length).toBe(1857)
+    expect(csvLines.length).toBe(1887)
 
     const html = renderPhase7InventoryHtml(report)
     expect(html).toContain('Phase 7 (Ring 3A) 10-Domain Epistemic Coverage Inventory')
@@ -222,6 +221,10 @@ describe('phase7-inventory — 10-domain Phase 7 epistemic coverage & zero-gap l
         db.query('UPDATE long_waves SET turning_point_year = 2028 WHERE id = ?').run('wave-6-ai-biotech-energy')
         db.query('UPDATE sovereign_macro SET real_long_rate_pct = NULL WHERE country_iso2 = ?').run('JP')
         db.query('UPDATE metascience_tfp SET rd_spend_pct_gdp = NULL WHERE country_iso2 = ?').run('US')
+        db.query('UPDATE metascience_tfp SET rd_spend_pct_gdp = NULL WHERE country_iso2 = ?').run('SA')
+        db.query(
+          'UPDATE demographics_fiscal SET labor_payroll_tax_share_of_total_rev_pct = NULL WHERE country_iso2 = ?'
+        ).run('UA')
       } finally {
         db.close()
       }
@@ -302,6 +305,12 @@ describe('phase7-inventory — 10-domain Phase 7 epistemic coverage & zero-gap l
 
       const usMeta = tampered.rows.find((r) => r.domain === 'metascience_tfp_panel' && r.entity_id === 'US')
       expect(usMeta?.cells.rd_spend_pct_gdp?.state).toBe('unfilled_gap')
+
+      const saMeta = tampered.rows.find((r) => r.domain === 'metascience_tfp_panel' && r.entity_id === 'SA')
+      expect(saMeta?.cells.rd_spend_pct_gdp?.state).toBe('unfilled_gap')
+
+      const uaDemo = tampered.rows.find((r) => r.domain === 'demographics_fiscal_panel' && r.entity_id === 'UA')
+      expect(uaDemo?.cells.oecd_labor_tax_shares?.state).toBe('unfilled_gap')
     } finally {
       rmSync(tmpNeg, { recursive: true, force: true })
     }

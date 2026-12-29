@@ -58,5 +58,74 @@
     "ci_passed": true,
     "commit_sha": null,
     "notes": "Phase 7 Red-Team R1 Tick 2 remediated all 3 defects (0 HIGH, 2 MEDIUM, 1 LOW) uncovered by V01-V12 + deep lenses L1/L2/L3 (15 checks) with zero canonical data/ mutations (82,147 validated records across 55/59 populated tables, prisma_logs: 155, 28,900 FTS5 rows, 67 JSON views, 59 JSON Schemas, 55 Parquet files = 5,149,729 B, 2,389/2,389 local source .md). Refreshed content/audits/phase6-coverage-inventory.md (0/3,940 unfilled_gap) and content/audits/phase7-coverage-inventory.md (0/1,856 unfilled_gap); all 6/6 epistemic inventories report 0 unfilled_gap; V07/V08/V12 clean; bun run ci PASSED (485 pass / 0 fail / 95,956 expect() across 87 files, 0 Biome errors/warnings). Advancing to Phase 7 REDTEAM R2/4 (orthogonal lenses L4/L5)."
+  },
+  {
+    "phase": 7,
+    "round": 2,
+    "recorded_at": "2026-12-29T13:40:00.000Z",
+    "checks_run": [
+      "V01-ci-full",
+      "V02-offline-adapter-replay",
+      "V03-all-epistemic-inventories-zero-gap",
+      "V04-sqlite-integrity",
+      "V05-sql-views-and-fts5",
+      "V06-zero-orphan-source-md",
+      "V07-zero-broken-relative-links",
+      "V08-zero-encoding-and-control-chars",
+      "V09-sha-and-provenance-hygiene",
+      "V10-zero-unlinked-digests",
+      "V11-workspace-and-secret-hygiene",
+      "V12-fair-and-doc-version-sync",
+      "L4-adapter-schema-and-validator-edges",
+      "L5-adversarial-epistemic-and-statistical-stress"
+    ],
+    "defects_found_count": 4,
+    "defects_fixed_count": 4,
+    "consecutive_zero_rounds": 0,
+    "defects": [
+      {
+        "id": "D1",
+        "severity": "HIGH",
+        "category": "lazy_gap_hiding_wb_wdi_omission_metascience_minerals",
+        "file": "packages/pipeline/src/adapters/metascience-minerals.ts",
+        "detail": "When Phase 7 Wave 1 expanded ISO3_TO_METASCIENCE_CODE (lines 115-145) to 29 entities (+NOR, SAU, TUR, UKR), line 53 WB_COUNTRIES remained frozen at the original 24 P7.05 economies. Wave 4 (packages/cli/src/phase7-inventory.ts:248-251) then misclassified 8 genuine unfilled_gap cells as unreported (SA/UA R&D, SA/UA researchers, NO/SA/TR/UA patents). Live zero-auth World Bank WDI API checks confirm all four countries have official series: SA (16 R&D yrs 2003-2024 latest 0.62681%, 5 researcher yrs 2020-2024 latest 1234.71/M, 33 res/nres patent yrs), UA (28 R&D yrs 1997-2024 latest 0.36971%, 17 researcher yrs 2006-2022 latest 586.08/M, 33/32 patent yrs), NO (45 res/nres patent yrs 1980-2024), TR (44 res/nres patent yrs 1980-2024). Only IL researchers and TW patents are genuinely absent upstream.",
+        "proposed_fix": "Add 4 companion zero-auth World Bank WDI queries for NOR;SAU;TUR;UKR (src-p7r2-wb-rd-pct-gdp-w1, src-p7r2-wb-researchers-pm-w1, src-p7r2-wb-patents-resident-w1, src-p7r2-wb-patents-nonresident-w1) preserving src-p705-wb-* URLs/SHAs intact; sync & merge into metascience-tfp.jsonl and sources.jsonl; generate digests via phase7-cards --offline; remove UNREPORTED_RD_ENTITIES and shrink UNREPORTED_RESEARCHER_ENTITIES to ['IL'] and UNREPORTED_PATENT_ENTITIES to ['TW'] in phase7-inventory.ts; strengthen Pass 4bd in validator.ts; update tests, content/macro/ monographs, and Findings #87/#88.",
+        "fixed": true,
+        "root_cause_fix": "Added 4 companion zero-auth World Bank WDI queries (src-p7r2-wb-rd-pct-gdp-w1, src-p7r2-wb-researchers-pm-w1, src-p7r2-wb-patents-resident-w1, src-p7r2-wb-patents-nonresident-w1) for NOR;SAU;TUR;UKR inside metascience-minerals.ts while preserving all 4 src-p705-wb-* URLs/SHAs and OECD MSTI precedence for NO/TR R&D and researchers (NO 2023 preserved at 0.980953 / 1.8514% / 7,409.27/M; TR 2023 at 0.990219 / 1.3936% / 2,641.59/M). Backfilled 154 rows + added 4 boundary rows (meta-sa-2024, meta-ua-1992, meta-ua-1993, meta-ua-2024; metascience_tfp 1,890 -> 1,894; View #65 1,882 -> 1,886), generated 4 grounded digests via phase7-cards --offline, removed UNREPORTED_RD_ENTITIES and wb_wdi_msti_rd_absent_for_w1_pwt_entity from phase7-inventory.ts (shrinking researchers to ['IL'] and patents to ['TW'], promoting 8 cells to populated), locked SA/UA R&D/researchers/patents and NO/TR patents in Pass 4bd, and added regression tests in metascience-minerals.test.ts, phase7-inventory.test.ts, and pipeline.test.ts."
+      },
+      {
+        "id": "D2",
+        "severity": "HIGH",
+        "category": "lazy_gap_hiding_ukr_oecd_rsglobal_omission",
+        "file": "packages/pipeline/src/adapters/un-oecd.ts",
+        "detail": "When Phase 7 Wave 1 expanded demographics_fiscal to 44 entities, un-oecd.ts:28-32 added ISR+TUR (RSOECD v2.0) and SGP (RSGLOBAL v2.1) but omitted UKR. Wave 4 (packages/cli/src/phase7-inventory.ts:213) then listed 'UA' in UNREPORTED_OECD_TAX_ECONOMIES, misclassifying 2 Domain D cells (oecd_labor_tax_shares and oecd_tax_to_gdp) as unreported. Live 7-key zero-auth OECD SDMX query (DSD_REV_COMP_GLOBAL@DF_RSGLOBAL,2.1/UKR.TAX_REV.S13...) returns HTTP 200 (224 obs) yielding 14 complete consecutive years (2012-2025, unalloc: 0; 2024 narrow labor 43.9018%, narrow+VAT 72.3803%, broad 86.4491%, Tax/GDP 33.6578%; 2025 narrow labor 46.5056%, Tax/GDP 35.0332%). AE/ET/IN/RU/SA/TW return 0 observations in both RSGLOBAL and RSOECD.",
+        "proposed_fix": "Add companion source src-p7r2-oecd-rsglobal-v2-1-s13-ukr (mirroring src-p7w1-oecd-rsglobal-v2-1-s13-sgp) in packages/pipeline/src/adapters/un-oecd.ts, sync & merge 2012-2025 into demographics-fiscal.jsonl and sources.jsonl, generate digest via phase7-cards --offline, remove 'UA' from UNREPORTED_OECD_TAX_ECONOMIES (14->12 cells across 6 economies), add 'UA' to Pass 4bd required OECD tax entities in validator.ts:10750, and update tests, content/macro/ monographs, and Findings #84/#88.",
+        "fixed": true,
+        "root_cause_fix": "Added companion source src-p7r2-oecd-rsglobal-v2-1-s13-ukr (OECD_RSGLOBAL_UKR_URL) in un-oecd.ts preserving src-p702-oecd-rsglobal-v2-1-s13 untouched, routed UA tax provenance in oecdSourceIdForTag(), backfilled all 14 consecutive years (2012-2025; narrow-labor valid rows 1,574 -> 1,588, Tax/GDP valid rows 1,638 -> 1,652; 2024: 43.9018% narrow / 72.3803% narrow+VAT / 86.4491% broad / 33.6578% Tax/GDP; 2025: 46.5056% / 73.6379% / 88.2874% / 35.0332%; View #66 OECD 2024 tax 18/26 -> 19/26), generated its grounded digest via phase7-cards --offline, removed 'UA' from UNREPORTED_OECD_TAX_ECONOMIES (14 -> 12 cells across 6 economies), added 'UA' to Pass 4bd required OECD tax entities, and added regression tests in un-oecd.test.ts, phase7-inventory.test.ts, and pipeline.test.ts."
+      },
+      {
+        "id": "D3",
+        "severity": "MEDIUM",
+        "category": "sg_weo_debt_1990_2020_dropped_in_jst_adapter",
+        "file": "packages/pipeline/src/adapters/jst-maddison-imf.ts",
+        "detail": "In composeSovereignMacroPanel() (packages/pipeline/src/adapters/jst-maddison-imf.ts:431-450), the year <= JST_MAX_YEAR (<=2020) public-debt precedence ladder checks jst -> fpp -> gdd and omits the weoDebt fallback present in lines 451-467 (2021-2024). Singapore (SG) is absent in JST/FPP/GDD yet already cached locally in .cache/raw/jst-maddison-imf/2026-12-29/imf-ggxwdg-ngdp-6f0a9ea5.json for 1990-2026 (1990: 73.5%, 1999: 85.3%, 2020: 147.1%, 2026: 166.4%), causing 31 historical debt years (1990-2020) to be dropped to null and leaving v_long_duree_ring3_synthesis.debt_pct_gdp_1999 = null exclusively for SG (zero impact on the other 29 economies).",
+        "proposed_fix": "Add else if (inputs.weoDebt.has(key)) fallback (debtSourceTag = 'imf_weo_oct2026', contributors.add(SRC_P701_IMF_WEO)) inside the year <= JST_MAX_YEAR block of composeSovereignMacroPanel(), re-sync & merge sovereign-macro.jsonl (imf_weo_oct2026 64->95; SG 1999 = 85.3%), add regression assertions in jst-maddison-imf.test.ts and validator.ts Pass 4bd, and sync content/macro/ monographs + Findings #83/#88.",
+        "fixed": true,
+        "root_cause_fix": "Added else if (inputs.weoDebt.has(key)) fallback (debtSourceTag = 'imf_weo_oct2026', contributors.add(SRC_P701_IMF_WEO)) inside the year <= JST_MAX_YEAR branch of composeSovereignMacroPanel() in jst-maddison-imf.ts. Backfilled exclusively SG 1990-2020 (31 rows, 0 other economies touched; imf_weo_oct2026 64 -> 95; SG 1990=73.5%, 1999=85.3%, 2020=147.1%; View #66 debt_pct_gdp_1999 24/24), locked sov-sg-1999 in Pass 4bd, and added regression assertions in jst-maddison-imf.test.ts and pipeline.test.ts."
+      },
+      {
+        "id": "D4",
+        "severity": "MEDIUM",
+        "category": "il_pl_fred_10y_yields_2025_2026_omitted",
+        "file": "packages/pipeline/src/adapters/jst-maddison-imf.ts",
+        "detail": "FRED_10Y_SERIES_BY_ISO2 (packages/pipeline/src/adapters/jst-maddison-imf.ts:92-113) maps 20 economies and omitted OECD members IL (IRLTLT01ILM156N, live HTTP 200, 360 rows through 2026-11-01 = 4.23%) and PL (IRLTLT01PLM156N, live HTTP 200, 312 rows through 2026-11-01 = 6.18%), leaving 2025-2026 real_long_rate_pct, r_minus_g_pct_2026, and fiscal_headroom_gap_pct_2026 null for IL and PL despite populated debt, primary balance, growth, and WEO CPI. Live probes confirm TR/SG/TW/CN return HTTP 404 on FRED and RU ended 2018-06-01.",
+        "proposed_fix": "Add IL: 'IRLTLT01ILM156N' and PL: 'IRLTLT01PLM156N' to FRED_10Y_SERIES_BY_ISO2, update SRC_P701_FRED_OECD_IN_10Y title (line 823) from '18 OECD' to '20 OECD' (keeping DE canonical URL & SHA intact), sync & merge sovereign-macro.jsonl + sources.jsonl (fred_oecd_10y_weo_cpi_fisher 40->44), refresh digest via phase7-cards --offline, add assertions in jst-maddison-imf.test.ts and Pass 4bd, and sync content/macro/ monographs + Findings #83/#88.",
+        "fixed": true,
+        "root_cause_fix": "Added IL: 'IRLTLT01ILM156N' and PL: 'IRLTLT01PLM156N' to FRED_10Y_SERIES_BY_ISO2 and updated SRC_P701_FRED_OECD_IN_10Y title from '18 OECD' to '20 OECD' (keeping DE canonical URL & SHA intact). Fetched live FRED CSVs, backfilled IL 2025/2026 (+1.2071%/+2.1174% Fisher; 2026 headroom -1.5096%) and PL 2025/2026 (+1.8316%/+2.4084% Fisher; 2026 headroom -3.8326%; fred_oecd_10y_weo_cpi_fisher 40 -> 44; View #66 fiscal_headroom_gap_pct_2026 14/26 -> 16/26), locked sov-il/pl-2025/2026 in Pass 4bd, and added regression tests in jst-maddison-imf.test.ts and pipeline.test.ts."
+      }
+    ],
+    "ci_passed": true,
+    "commit_sha": null,
+    "notes": "Phase 7 Red-Team R2 Tick 2 remediated all 4 defects (2 HIGH, 2 MEDIUM, 0 LOW) uncovered by V01-V12 + orthogonal deep lenses L4/L5 (14 checks): added 5 companion zero-auth src-p7r2-* sources (2,389 -> 2,394 local .md, 100.0%), backfilled metascience_tfp (+4 rows -> 1,894; NO/SA/TR/UA WB WDI), demographics_fiscal (UA 2012-2025 OECD RSGLOBAL), sovereign_macro (SG 1990-2020 WEO debt + IL/PL 2025-2026 FRED 10Y yields), shrank Phase 7 unreported cells 53 -> 43 (1,886 cells, 319 entities, 1,631 / 212 / 0 / 43 / 0, 0 unfilled_gap), strengthened Pass 4bd + unit/pipeline regression tests, synced content/macro/ monographs, Findings #83/#84/#87/#88 (source_ids untouched), and cross-repo docs to 82,160 canonical rows (prisma_logs: 159, 66 SQL / 67 JSON views, 55 Parquet). V02 55/55 zero-auth adapters 0-diff/0-drift, V04 SQLite ok, V06-V11 0 errors. Advancing to Phase 7 REDTEAM R3/4."
   }
 ]

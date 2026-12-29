@@ -23,7 +23,6 @@ export type Phase7UnreportedReason =
   | 'no_line_item_sovereign_ai_budget_disclosed'
   | 'waf_blocked_403_companion_source'
   | 'usgs_mcs2026_quartz_global_table_omitted'
-  | 'wb_wdi_msti_rd_absent_for_w1_pwt_entity'
   | 'oecd_msti_wdi_researchers_unreported'
   | 'wb_wdi_patents_absent_for_entity'
 
@@ -210,7 +209,7 @@ const NON_JST_ECONOMIES: ReadonlySet<string> = new Set([
 
 const NON_WPP_DEMO_ENTITIES: ReadonlySet<string> = new Set(['OECD'])
 const NON_TAX_DEMO_BLOCS: ReadonlySet<string> = new Set(['EU', 'GLOBAL', 'SSA'])
-const UNREPORTED_OECD_TAX_ECONOMIES: ReadonlySet<string> = new Set(['AE', 'ET', 'IN', 'RU', 'SA', 'TW', 'UA'])
+const UNREPORTED_OECD_TAX_ECONOMIES: ReadonlySet<string> = new Set(['AE', 'ET', 'IN', 'RU', 'SA', 'TW'])
 
 const SIPRI_UAE_OMITTED_ENTITIES: ReadonlySet<string> = new Set(['AE'])
 const DEFENSE_CONST_NA_ENTITIES: ReadonlySet<string> = new Set(['EU'])
@@ -245,10 +244,9 @@ const USGS_MINERAL_SPOF_IDS: ReadonlySet<string> = new Set([
 const USGS_QUARTZ_OMITTED_SPOF_IDS: ReadonlySet<string> = new Set(['spruce-pine-quartz'])
 
 const NON_PWT_TFP_ENTITIES: ReadonlySet<string> = new Set(['EU', 'GLOBAL'])
-const UNREPORTED_RD_ENTITIES: ReadonlySet<string> = new Set(['SA', 'UA'])
-const UNREPORTED_RESEARCHER_ENTITIES: ReadonlySet<string> = new Set(['IL', 'SA', 'UA'])
+const UNREPORTED_RESEARCHER_ENTITIES: ReadonlySet<string> = new Set(['IL'])
 const NON_PATENT_ENTITIES: ReadonlySet<string> = new Set(['EU'])
-const UNREPORTED_PATENT_ENTITIES: ReadonlySet<string> = new Set(['NO', 'SA', 'TR', 'TW', 'UA'])
+const UNREPORTED_PATENT_ENTITIES: ReadonlySet<string> = new Set(['TW'])
 const FRONTIER_OVERLAY_ENTITIES: ReadonlySet<string> = new Set(['US', 'GLOBAL'])
 
 const COUPLED_MECHANISM_IDS: readonly string[] = [
@@ -379,7 +377,7 @@ export const buildPhase7CoverageInventory = (
     const catalogAbs = join(rootDir, 'content', 'macro', 'long-waves-and-stem-credential-catalog.md')
     const catalogText = existsSync(catalogAbs) ? readFileSync(catalogAbs, 'utf-8') : ''
 
-    // Domain A: Phase 7 PrimarySources (104)
+    // Domain A: Phase 7 PrimarySources (109)
     const p7Ids = Array.from(computePhase7SourceIds(rootDir)).sort()
     const ph = p7Ids.map(() => '?').join(',')
     const p7SourceRows = (
@@ -883,7 +881,7 @@ export const buildPhase7CoverageInventory = (
       })
     }
 
-    // Domain G: Metascience & TFP Panel (29 entities aggregating 1,890 rows)
+    // Domain G: Metascience & TFP Panel (29 entities aggregating 1,894 rows)
     const mtSrcRows = db.query('SELECT country_iso2, source_id, secondary_source_ids FROM metascience_tfp').all() as {
       readonly country_iso2: string
       readonly source_id: string
@@ -931,11 +929,7 @@ export const buildPhase7CoverageInventory = (
             ? cell('not_applicable', 'aggregate outside PWT 11.0')
             : cell('unfilled_gap', 'missing_pwt_tfp')
       const rdCell: Phase7CellResolution =
-        r.rd_n > 0
-          ? cell('populated', `${r.rd_n} yrs`)
-          : UNREPORTED_RD_ENTITIES.has(r.country_iso2)
-            ? cell('unreported', 'absent in WB WDI/MSTI', 'wb_wdi_msti_rd_absent_for_w1_pwt_entity')
-            : cell('unfilled_gap', 'unexpected_missing_rd')
+        r.rd_n > 0 ? cell('populated', `${r.rd_n} yrs`) : cell('unfilled_gap', 'unexpected_missing_rd')
       const resCell: Phase7CellResolution =
         r.res_n > 0
           ? cell('populated', `${r.res_n} yrs`)
@@ -1328,6 +1322,7 @@ export const buildPhase7CoverageInventory = (
       })
     }
 
+    const mtTotalRows = mtRows.reduce((acc, r) => acc + r.n, 0)
     const domainMeta: readonly {
       readonly domain: Phase7DomainId
       readonly title: string
@@ -1335,7 +1330,7 @@ export const buildPhase7CoverageInventory = (
     }[] = [
       {
         domain: 'sources',
-        title: 'Domain A: Phase 7 PrimarySources (104)',
+        title: `Domain A: Phase 7 PrimarySources (${p7SourceRows.length})`,
         cols: [
           'provenance_grade',
           'local_artifact_md',
@@ -1407,7 +1402,7 @@ export const buildPhase7CoverageInventory = (
       },
       {
         domain: 'metascience_tfp_panel',
-        title: 'Domain G: Metascience & TFP Panel (29 Entities, 1,890 Rows)',
+        title: `Domain G: Metascience & TFP Panel (29 Entities, ${mtTotalRows.toLocaleString('en-US')} Rows)`,
         cols: [
           'pwt_11_0_rtfpna_series',
           'rd_spend_pct_gdp',
@@ -1528,7 +1523,7 @@ export const renderPhase7InventoryMarkdown = (report: Phase7CoverageReport): str
     '',
     `> **Total Audited Cells**: \`${totalStr}\` across \`${report.domains.length}\` Phase 7 domains (\`${totalEntities}\` entities)  `,
     `> **Epistemic Totals**: Populated \`${report.epistemicTotals.populated.count}\` (\`${report.epistemicTotals.populated.pct}%\`) · Not Applicable \`${report.epistemicTotals.not_applicable.count}\` (\`${report.epistemicTotals.not_applicable.pct}%\`) · Undisclosed Proprietary \`${report.epistemicTotals.undisclosed_proprietary.count}\` (\`${report.epistemicTotals.undisclosed_proprietary.pct}%\`) · Unreported \`${report.epistemicTotals.unreported.count}\` (\`${report.epistemicTotals.unreported.pct}%\`) · **Unfilled Gap: \`${report.epistemicTotals.unfilled_gap.count} / ${totalStr}\` (\`${report.epistemicTotals.unfilled_gap.pct}%\`)**  `,
-    '> **Compliance & Scope**: Aggregates all `104` Phase 7 canonical `PrimarySources`, `7` Kondratiev/Perez `long_waves`, `14,439` longitudinal panel rows (`sovereign_macro` `4,048`, `demographics_fiscal` `6,554`, `defense_budgets` `1,704`, `metascience_tfp` `1,890`, `tertiary_stem_grad_ratio` `243`), `19` additive `supply_chokepoints` Ring 3A/USGS overlays, `16` milestones, `6` Paper X `P7.*` findings, `3` coupled mechanisms, `2` Ring `2-3`/`3` blockers, and `8` `content/macro/` Ring 3A Markdown files under strict zero-synthetic-SHA, zero-splice, and academic non-investment-advice rules. Base `supply_chokepoints` fields remain audited inside Phase 4 without duplication.',
+    '> **Compliance & Scope**: Aggregates all `109` Phase 7 canonical `PrimarySources`, `7` Kondratiev/Perez `long_waves`, `14,443` longitudinal panel rows (`sovereign_macro` `4,048`, `demographics_fiscal` `6,554`, `defense_budgets` `1,704`, `metascience_tfp` `1,894`, `tertiary_stem_grad_ratio` `243`), `19` additive `supply_chokepoints` Ring 3A/USGS overlays, `16` milestones, `6` Paper X `P7.*` findings, `3` coupled mechanisms, `2` Ring `2-3`/`3` blockers, and `8` `content/macro/` Ring 3A Markdown files under strict zero-synthetic-SHA, zero-splice, and academic non-investment-advice rules. Base `supply_chokepoints` fields remain audited inside Phase 4 without duplication.',
     '',
     '## Domain Summary',
     '',

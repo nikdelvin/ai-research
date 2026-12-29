@@ -10396,13 +10396,61 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     )
     expect(worldview.includes('67,579')).toBe(false)
     expect(worldview.includes('`60` SQL views / `61` JSON exports')).toBe(false)
-    expect(worldview).toContain('82,147')
+    expect(worldview).toContain('82,160')
     expect(worldview).toContain('`66` SQL views / `67` JSON exports')
 
     const agency = readFileSync(join(REPO_ROOT, 'content/people/agency-vs-structure-synthesis.md'), 'utf-8')
     expect(agency.includes('`346` orgs · `2,286` sources')).toBe(false)
     expect(agency.includes('currently undergoing hostile red-team revalidation')).toBe(false)
-    expect(agency).toContain('`346` orgs · `2,389` sources')
+    expect(agency).toContain('`346` orgs · `2,394` sources')
     expect(agency).toContain('0.7.0-phase7')
   })
+
+  test('Pass 4bd (Phase 7 R2): hard-fails on missing SG 1999 WEO debt, IL 2026 FRED 10Y real yield, UA OECD tax, and SA WB WDI R&D', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p7r2-p4bd-'))
+    try {
+      copyRepoToTmp(tmp)
+
+      const smPath = join(tmp, 'data', 'history', 'sovereign-macro.jsonl')
+      const smRows = readFileSync(smPath, 'utf-8')
+        .trim()
+        .split('\n')
+        .map((l) => JSON.parse(l) as Record<string, unknown>)
+      const mutatedSm = smRows.map((r) => {
+        if (r.record_id === 'sov-sg-1999') return { ...r, public_debt_pct_gdp: null, debt_source_tag: null }
+        if (r.record_id === 'sov-il-2026') return { ...r, real_long_rate_pct: null, real_rate_basis: null }
+        return r
+      })
+      writeFileSync(smPath, `${mutatedSm.map((r) => JSON.stringify(r)).join('\n')}\n`, 'utf-8')
+
+      const dfPath = join(tmp, 'data', 'history', 'demographics-fiscal.jsonl')
+      const dfRows = readFileSync(dfPath, 'utf-8')
+        .trim()
+        .split('\n')
+        .map((l) => JSON.parse(l) as Record<string, unknown>)
+      const mutatedDf = dfRows.map((r) =>
+        r.country_iso2 === 'UA' ? { ...r, labor_payroll_tax_share_of_total_rev_pct: null, tax_to_gdp_pct: null } : r
+      )
+      writeFileSync(dfPath, `${mutatedDf.map((r) => JSON.stringify(r)).join('\n')}\n`, 'utf-8')
+
+      const mtPath = join(tmp, 'data', 'history', 'metascience-tfp.jsonl')
+      const mtRows = readFileSync(mtPath, 'utf-8')
+        .trim()
+        .split('\n')
+        .map((l) => JSON.parse(l) as Record<string, unknown>)
+      const mutatedMt = mtRows.map((r) => (r.country_iso2 === 'SA' ? { ...r, rd_spend_pct_gdp: null } : r))
+      writeFileSync(mtPath, `${mutatedMt.map((r) => JSON.stringify(r)).join('\n')}\n`, 'utf-8')
+
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bd R2 SG WEO debt violation'))).toBe(true)
+      expect(
+        rep.errors.some((e) => e.message.includes('Pass 4bd R2 IL/PL FRED 10Y yield violation: "sov-il-2026"'))
+      ).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bd Wave 1 OECD tax violation: "UA"'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bd R2 WB WDI metascience violation: "SA"'))).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  }, 30_000)
 })

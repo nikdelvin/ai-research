@@ -46,7 +46,7 @@ describe('phase7-cards adapter helpers, boundaries & staging preservation', () =
     expect(PHASE7_EXPLICIT_OPENALEX_LOOKUPS['src-p705-oa-scannell-2012-eroom']?.workId).toBe('W2028279608')
   })
 
-  test('computePhase7SourceIds covers 104 sources and computePhase7CardsTargetIds covers 103 targets strictly disjoint from Phases 3-6', () => {
+  test('computePhase7SourceIds covers 109 sources and computePhase7CardsTargetIds covers 108 targets strictly disjoint from Phases 3-6', () => {
     const p3 = computePhase3SourceIds(REPO_ROOT)
     const p4 = computePhase4SourceIds(REPO_ROOT)
     const p5 = computePhase5SourceIds(REPO_ROOT)
@@ -58,8 +58,19 @@ describe('phase7-cards adapter helpers, boundaries & staging preservation', () =
     expect(p4.size).toBe(652)
     expect(p5.size).toBe(181)
     expect(p6.size).toBe(326)
-    expect(p7.size).toBe(104)
-    expect(targets.size).toBe(103)
+    expect(p7.size).toBe(109)
+    expect(targets.size).toBe(108)
+
+    for (const r2Id of [
+      'src-p7r2-oecd-rsglobal-v2-1-s13-ukr',
+      'src-p7r2-wb-rd-pct-gdp-w1',
+      'src-p7r2-wb-researchers-pm-w1',
+      'src-p7r2-wb-patents-resident-w1',
+      'src-p7r2-wb-patents-nonresident-w1'
+    ]) {
+      expect(p7.has(r2Id)).toBe(true)
+      expect(targets.has(r2Id)).toBe(true)
+    }
 
     expect(p7.has('src-epoch-notable-ai-models-2026-12-24')).toBe(true)
     expect(targets.has('src-epoch-notable-ai-models-2026-12-24')).toBe(false)

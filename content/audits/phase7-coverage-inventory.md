@@ -1,20 +1,20 @@
 # Phase 7 (Ring 3A — Paper IV) 10-Domain Epistemic Coverage Inventory & Zero-Gap Audit
 
-> **Total Audited Cells**: `1,856` across `10` Phase 7 domains (`314` entities)  
-> **Epistemic Totals**: Populated `1596` (`86%`) · Not Applicable `207` (`11.2%`) · Undisclosed Proprietary `0` (`0%`) · Unreported `53` (`2.9%`) · **Unfilled Gap: `0 / 1,856` (`0%`)**  
-> **Compliance & Scope**: Aggregates all `104` Phase 7 canonical `PrimarySources`, `7` Kondratiev/Perez `long_waves`, `14,439` longitudinal panel rows (`sovereign_macro` `4,048`, `demographics_fiscal` `6,554`, `defense_budgets` `1,704`, `metascience_tfp` `1,890`, `tertiary_stem_grad_ratio` `243`), `19` additive `supply_chokepoints` Ring 3A/USGS overlays, `16` milestones, `6` Paper X `P7.*` findings, `3` coupled mechanisms, `2` Ring `2-3`/`3` blockers, and `8` `content/macro/` Ring 3A Markdown files under strict zero-synthetic-SHA, zero-splice, and academic non-investment-advice rules. Base `supply_chokepoints` fields remain audited inside Phase 4 without duplication.
+> **Total Audited Cells**: `1,886` across `10` Phase 7 domains (`319` entities)  
+> **Epistemic Totals**: Populated `1631` (`86.5%`) · Not Applicable `212` (`11.2%`) · Undisclosed Proprietary `0` (`0%`) · Unreported `43` (`2.3%`) · **Unfilled Gap: `0 / 1,886` (`0%`)**  
+> **Compliance & Scope**: Aggregates all `109` Phase 7 canonical `PrimarySources`, `7` Kondratiev/Perez `long_waves`, `14,443` longitudinal panel rows (`sovereign_macro` `4,048`, `demographics_fiscal` `6,554`, `defense_budgets` `1,704`, `metascience_tfp` `1,894`, `tertiary_stem_grad_ratio` `243`), `19` additive `supply_chokepoints` Ring 3A/USGS overlays, `16` milestones, `6` Paper X `P7.*` findings, `3` coupled mechanisms, `2` Ring `2-3`/`3` blockers, and `8` `content/macro/` Ring 3A Markdown files under strict zero-synthetic-SHA, zero-splice, and academic non-investment-advice rules. Base `supply_chokepoints` fields remain audited inside Phase 4 without duplication.
 
 ## Domain Summary
 
 | Domain | Entities | Cells | Populated | N/A | Undisclosed Proprietary | Unreported | Unfilled Gap |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Domain A: Phase 7 PrimarySources (104) | 104 | 624 | 546 | 76 | 0 | 2 | **0** |
+| Domain A: Phase 7 PrimarySources (109) | 109 | 654 | 571 | 81 | 0 | 2 | **0** |
 | Domain B: Kondratiev / Perez Long Waves (7) | 7 | 42 | 41 | 1 | 0 | 0 | **0** |
 | Domain C: Sovereign Macro Panel (30 Economies, 4,048 Rows) | 30 | 180 | 162 | 12 | 0 | 6 | **0** |
-| Domain D: Demographics & OECD Fiscal Panel (44 Entities, 6,554 Rows) | 44 | 264 | 242 | 8 | 0 | 14 | **0** |
+| Domain D: Demographics & OECD Fiscal Panel (44 Entities, 6,554 Rows) | 44 | 264 | 244 | 8 | 0 | 12 | **0** |
 | Domain E: Defense Budgets & Sovereign AI Panel (26 Entities, 1,704 Rows) | 26 | 156 | 135 | 2 | 0 | 19 | **0** |
 | Domain F: China Parallel Stack & USGS MCS 2026 Overlays (19 SPOFs) | 19 | 114 | 70 | 43 | 0 | 1 | **0** |
-| Domain G: Metascience & TFP Panel (29 Entities, 1,890 Rows) | 29 | 174 | 134 | 30 | 0 | 10 | **0** |
+| Domain G: Metascience & TFP Panel (29 Entities, 1,894 Rows) | 29 | 174 | 142 | 30 | 0 | 2 | **0** |
 | Domain H: Tertiary STEM Credentials Panel (20 Countries, 243 Rows) | 20 | 100 | 81 | 19 | 0 | 0 | **0** |
 | Domain I: Ring 3A Milestones, Findings & Coupling (27) | 27 | 162 | 145 | 16 | 0 | 1 | **0** |
 | Domain J: Ring 3A Dossiers, Catalog & Master Index (8) | 8 | 40 | 40 | 0 | 0 | 0 | **0** |
@@ -24,19 +24,18 @@
 | Reason Code | Cells |
 | :--- | ---: |
 | `no_line_item_sovereign_ai_budget_disclosed` | 17 |
-| `oecd_revenue_stats_unreported_economy` | 14 |
-| `wb_wdi_patents_absent_for_entity` | 5 |
+| `oecd_revenue_stats_unreported_economy` | 12 |
 | `imf_fpp_no_10y_yield_series` | 4 |
-| `oecd_msti_wdi_researchers_unreported` | 3 |
 | `imf_fpp_fiscal_flow_absent` | 2 |
 | `waf_blocked_403_companion_source` | 2 |
-| `wb_wdi_msti_rd_absent_for_w1_pwt_entity` | 2 |
+| `oecd_msti_wdi_researchers_unreported` | 1 |
 | `sipri_uae_post_2014_omitted` | 1 |
 | `unindexed_working_paper_pdf` | 1 |
 | `usgs_mcs2026_quartz_global_table_omitted` | 1 |
 | `waf_blocked_403_no_bypass` | 1 |
+| `wb_wdi_patents_absent_for_entity` | 1 |
 
-## Domain A: Phase 7 PrimarySources (104) (104 rows)
+## Domain A: Phase 7 PrimarySources (109) (109 rows)
 
 | Entity ID | provenance_grade | local_artifact_md | sha256_integrity | paper_citation_count | license_spdx | published_at |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -136,6 +135,11 @@
 | `src-p706-oa-schumpeter-1939-business-cycles` | B_dedicated_primary_url | digest_md | 864da7c87bf4 | 805 (9.3 /yr) | CC0-1.0 | 1940-04-01 |
 | `src-p706-oa-turchin-2013-political-instability` | B_dedicated_primary_url | digest_md | b7584188e548 | 72 (5.1 /yr) | CC0-1.0 | 2013-12-31 |
 | `src-p706-stanford-canaries-2025` | B_dedicated_primary_url | digest_md | c8d2e5c4ccc0 | `unreported` (unindexed working paper PDF) | All-Rights-Reserved-Metadata-Only | 2025-08-26 |
+| `src-p7r2-oecd-rsglobal-v2-1-s13-ukr` | B_dedicated_primary_url | digest_md | cabd1a9223b1 | `not_applicable` (n/a (non-paper)) | CC-BY-4.0 | 2026-12-01 |
+| `src-p7r2-wb-patents-nonresident-w1` | B_dedicated_primary_url | digest_md | bfb1b0c96ad3 | `not_applicable` (n/a (non-paper)) | CC-BY-4.0 | 2026-12-16 |
+| `src-p7r2-wb-patents-resident-w1` | B_dedicated_primary_url | digest_md | 4cd7103432b5 | `not_applicable` (n/a (non-paper)) | CC-BY-4.0 | 2026-12-16 |
+| `src-p7r2-wb-rd-pct-gdp-w1` | B_dedicated_primary_url | digest_md | e0a3eb2e3b79 | `not_applicable` (n/a (non-paper)) | CC-BY-4.0 | 2026-12-16 |
+| `src-p7r2-wb-researchers-pm-w1` | B_dedicated_primary_url | digest_md | b0490c8b468e | `not_applicable` (n/a (non-paper)) | CC-BY-4.0 | 2026-12-16 |
 | `src-p7w1-ised-canada-ai-compute-2024` | B_dedicated_primary_url | digest_md | 46676fc87bf9 | `not_applicable` (n/a (non-paper)) | All-Rights-Reserved-Metadata-Only | 2024-12-05 |
 | `src-p7w1-nces-digest-table-322-10` | B_dedicated_primary_url | digest_md | 504b1f80a4ea | `not_applicable` (n/a (non-paper)) | Public-Domain | 2023-09-01 |
 | `src-p7w1-oecd-eag-stem-graduates-dist-field` | B_dedicated_primary_url | digest_md | c4ff0f61bcfb | `not_applicable` (n/a (non-paper)) | CC-BY-4.0 | 2026-09-01 |
@@ -174,14 +178,14 @@
 | `FR` | 2026 WEO present | 153 yrs | 156 yrs | 129 yrs | JST crisis covered | 6 local .md, clean |
 | `GB` | 2026 WEO present | 153 yrs | 157 yrs | 157 yrs | JST crisis covered | 6 local .md, clean |
 | `IE` | 2026 WEO present | 104 yrs | 104 yrs | 95 yrs | JST crisis covered | 6 local .md, clean |
-| `IL` | 2026 WEO present | 73 yrs | 25 yrs | 64 yrs | `not_applicable` (non-JST economy) | 4 local .md, clean |
+| `IL` | 2026 WEO present | 73 yrs | 27 yrs | 64 yrs | `not_applicable` (non-JST economy) | 5 local .md, clean |
 | `IN` | 2026 WEO present | 140 yrs | 31 yrs | 136 yrs | `not_applicable` (non-JST economy) | 5 local .md, clean |
 | `IT` | 2026 WEO present | 153 yrs | 157 yrs | 157 yrs | JST crisis covered | 6 local .md, clean |
 | `JP` | 2026 WEO present | 140 yrs | 156 yrs | 149 yrs | JST crisis covered | 6 local .md, clean |
 | `KR` | 2026 WEO present | 111 yrs | 54 yrs | 73 yrs | `not_applicable` (non-JST economy) | 5 local .md, clean |
 | `NL` | 2026 WEO present | 153 yrs | 156 yrs | 138 yrs | JST crisis covered | 6 local .md, clean |
 | `NO` | 2026 WEO present | 153 yrs | 156 yrs | 141 yrs | JST crisis covered | 6 local .md, clean |
-| `PL` | 2026 WEO present | 119 yrs | 26 yrs | 37 yrs | `not_applicable` (non-JST economy) | 4 local .md, clean |
+| `PL` | 2026 WEO present | 119 yrs | 28 yrs | 37 yrs | `not_applicable` (non-JST economy) | 5 local .md, clean |
 | `PT` | 2026 WEO present | 153 yrs | 156 yrs | 142 yrs | JST crisis covered | 6 local .md, clean |
 | `RU` | 2026 WEO present | 153 yrs | 27 yrs | 62 yrs | `not_applicable` (non-JST economy) | 4 local .md, clean |
 | `SA` | 2026 WEO present | 75 yrs | `unreported` (no 10Y yield series in IMF FPP) | 36 yrs | `not_applicable` (non-JST economy) | 4 local .md, clean |
@@ -236,7 +240,7 @@
 | `SSA` | 151 yrs | 151 yrs | `not_applicable` (non-tax geographic bloc) | `not_applicable` (non-tax geographic bloc) | max OADR 21.1 | 2 local .md |
 | `TR` | 151 yrs | 151 yrs | 61 yrs | 61 yrs | max OADR 73.8 | 3 local .md |
 | `TW` | 151 yrs | 151 yrs | `unreported` (absent in OECD Revenue Statistics) | `unreported` (absent in OECD Revenue Statistics) | max OADR 94.9 | 2 local .md |
-| `UA` | 151 yrs | 151 yrs | `unreported` (absent in OECD Revenue Statistics) | `unreported` (absent in OECD Revenue Statistics) | max OADR 88.4 | 2 local .md |
+| `UA` | 151 yrs | 151 yrs | 14 yrs | 14 yrs | max OADR 88.4 | 3 local .md |
 | `US` | 151 yrs | 151 yrs | 61 yrs | 61 yrs | max OADR 49.7 | 3 local .md |
 | `VN` | 151 yrs | 151 yrs | 22 yrs | 22 yrs | max OADR 56.7 | 3 local .md |
 | `ZA` | 151 yrs | 151 yrs | 35 yrs | 35 yrs | max OADR 29.6 | 3 local .md |
@@ -296,7 +300,7 @@
 | `us-eda-software` | lagging_1_to_3_gen | 4-8 yr | 3 champ(s), 2 local .md | `not_applicable` (non-mineral SPOF) | `not_applicable` (non-mineral SPOF) | `not_applicable` (non-mineral SPOF) |
 | `zeiss-euv-mirrors` | zero_domestic_hvm_chokepoint | 10-15 yr | 2 champ(s), 2 local .md | `not_applicable` (non-mineral SPOF) | `not_applicable` (non-mineral SPOF) | `not_applicable` (non-mineral SPOF) |
 
-## Domain G: Metascience & TFP Panel (29 Entities, 1,890 Rows) (29 rows)
+## Domain G: Metascience & TFP Panel (29 Entities, 1,894 Rows) (29 rows)
 
 | Entity ID | pwt_11_0_rtfpna_series | rd_spend_pct_gdp | researchers_per_million | wipo_resident_patents | frontier_or_us_overlays | source_hygiene_verified |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -319,15 +323,15 @@
 | `KR` | 67 yrs | 28 yrs | 28 yrs | 45 yrs | `not_applicable` (non-US/global) | 5 local .md, clean |
 | `MX` | 70 yrs | 29 yrs | 29 yrs | 45 yrs | `not_applicable` (non-US/global) | 5 local .md, clean |
 | `NL` | 70 yrs | 28 yrs | 28 yrs | 45 yrs | `not_applicable` (non-US/global) | 5 local .md, clean |
-| `NO` | 70 yrs | 36 yrs | 34 yrs | `unreported` (absent in WB WDI WIPO patents) | `not_applicable` (non-US/global) | 2 local .md, clean |
+| `NO` | 70 yrs | 36 yrs | 34 yrs | 45 yrs | `not_applicable` (non-US/global) | 4 local .md, clean |
 | `PL` | 50 yrs | 28 yrs | 28 yrs | 45 yrs | `not_applicable` (non-US/global) | 5 local .md, clean |
 | `RU` | 30 yrs | 29 yrs | 29 yrs | 33 yrs | `not_applicable` (non-US/global) | 5 local .md, clean |
-| `SA` | 50 yrs | `unreported` (absent in WB WDI/MSTI) | `unreported` (absent in OECD MSTI/WDI) | `unreported` (absent in WB WDI WIPO patents) | `not_applicable` (non-US/global) | 1 local .md, clean |
+| `SA` | 50 yrs | 16 yrs | 5 yrs | 33 yrs | `not_applicable` (non-US/global) | 5 local .md, clean |
 | `SE` | 70 yrs | 24 yrs | 24 yrs | 45 yrs | `not_applicable` (non-US/global) | 5 local .md, clean |
 | `SG` | 60 yrs | 27 yrs | 27 yrs | 35 yrs | `not_applicable` (non-US/global) | 5 local .md, clean |
-| `TR` | 70 yrs | 35 yrs | 34 yrs | `unreported` (absent in WB WDI WIPO patents) | `not_applicable` (non-US/global) | 2 local .md, clean |
+| `TR` | 70 yrs | 35 yrs | 34 yrs | 44 yrs | `not_applicable` (non-US/global) | 4 local .md, clean |
 | `TW` | 69 yrs | 29 yrs | 28 yrs | `unreported` (absent in WB WDI WIPO patents) | `not_applicable` (non-US/global) | 2 local .md, clean |
-| `UA` | 30 yrs | `unreported` (absent in WB WDI/MSTI) | `unreported` (absent in OECD MSTI/WDI) | `unreported` (absent in WB WDI WIPO patents) | `not_applicable` (non-US/global) | 1 local .md, clean |
+| `UA` | 30 yrs | 28 yrs | 17 yrs | 33 yrs | `not_applicable` (non-US/global) | 5 local .md, clean |
 | `US` | 70 yrs | 28 yrs | 27 yrs | 45 yrs | 77 overlay yr(s) | 15 local .md, clean |
 
 ## Domain H: Tertiary STEM Credentials Panel (20 Countries, 243 Rows) (20 rows)
@@ -391,12 +395,12 @@
 
 | Entity ID | file_present_and_size | compliance_banner | portability_and_encoding | drift_and_hygiene_clean | index_linked |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `content/macro/README.md` | 30,163 B | Academic/non-investment banner | clean | clean | self-index (7 docs + 3 open-cards) |
-| `content/macro/sovereign-debt-fiscal-headroom-1870-2026.md` | 16,639 B | Academic/non-investment banner | clean | clean | content/macro/README.md |
-| `content/macro/demographics-labor-tax-collision-1950-2100.md` | 21,607 B | Academic/non-investment banner | clean | clean | content/macro/README.md |
+| `content/macro/README.md` | 30,227 B | Academic/non-investment banner | clean | clean | self-index (7 docs + 3 open-cards) |
+| `content/macro/sovereign-debt-fiscal-headroom-1870-2026.md` | 17,284 B | Academic/non-investment banner | clean | clean | content/macro/README.md |
+| `content/macro/demographics-labor-tax-collision-1950-2100.md` | 21,953 B | Academic/non-investment banner | clean | clean | content/macro/README.md |
 | `content/macro/sovereign-defense-floor-1949-2026.md` | 17,380 B | Academic/non-investment banner | clean | clean | content/macro/README.md |
 | `content/macro/china-sovereign-silicon-open-weight-weapon.md` | 19,921 B | Academic/non-investment banner | clean | clean | content/macro/README.md |
-| `content/macro/metascience-tfp-and-critical-minerals-1950-2026.md` | 13,878 B | Academic/non-investment banner | clean | clean | content/macro/README.md |
-| `content/macro/long-duree-geopolitics-and-metascience.md` | 32,448 B | Academic/non-investment banner | clean | clean | content/macro/README.md |
+| `content/macro/metascience-tfp-and-critical-minerals-1950-2026.md` | 14,787 B | Academic/non-investment banner | clean | clean | content/macro/README.md |
+| `content/macro/long-duree-geopolitics-and-metascience.md` | 32,607 B | Academic/non-investment banner | clean | clean | content/macro/README.md |
 | `content/macro/long-waves-and-stem-credential-catalog.md` | 16,418 B | Academic/non-investment banner | clean | clean | content/macro/README.md |
 

@@ -17,6 +17,7 @@ export const SRC_P702_OECD_RSGLOBAL = 'src-p702-oecd-rsglobal-v2-1-s13'
 export const SRC_P702_WB_SOURCE40 = 'src-p702-wb-source40-triangulation'
 export const SRC_P7W1_OECD_RSOECD_ISR_TUR = 'src-p7w1-oecd-rsoecd-v2-s13-isr-tur'
 export const SRC_P7W1_OECD_RSGLOBAL_SGP = 'src-p7w1-oecd-rsglobal-v2-1-s13-sgp'
+export const SRC_P7R2_OECD_RSGLOBAL_UKR = 'src-p7r2-oecd-rsglobal-v2-1-s13-ukr'
 
 export const WPP2024_AGE5_URL =
   'https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_PopulationByAge5GroupSex_Medium.csv.gz'
@@ -30,6 +31,8 @@ export const OECD_RSOECD_ISR_TUR_URL =
   'https://sdmx.oecd.org/public/rest/data/OECD.CTP.TPS,DSD_REV_COMP_OECD@DF_RSOECD,2.0/ISR+TUR.TAX_REV.S13._T+T_1100+T_1200+T_1300+T_2000+T_3000+T_5000+T_5111._T.PT_B1GQ+PT_OTR_SECTOR.A?startPeriod=1965&endPeriod=2025&format=csvfile'
 export const OECD_RSGLOBAL_SGP_URL =
   'https://sdmx.oecd.org/public/rest/data/OECD.CTP.TPS,DSD_REV_COMP_GLOBAL@DF_RSGLOBAL,2.1/SGP.TAX_REV.S13._T+T_1100+T_1200+T_1300+T_2000+T_3000+T_5000+T_5111._T.PT_B1GQ+PT_OTR_SECTOR.A?startPeriod=1990&endPeriod=2025&format=csvfile'
+export const OECD_RSGLOBAL_UKR_URL =
+  'https://sdmx.oecd.org/public/rest/data/OECD.CTP.TPS,DSD_REV_COMP_GLOBAL@DF_RSGLOBAL,2.1/UKR.TAX_REV.S13._T+T_1100+T_1200+T_1300+T_2000+T_3000+T_5000+T_5111._T.PT_B1GQ+PT_OTR_SECTOR.A?startPeriod=1990&endPeriod=2025&format=csvfile'
 export const WB_SOURCE40_URL =
   'https://api.worldbank.org/v2/country/AUS;BEL;CAN;CHE;DEU;DNK;ESP;FIN;FRA;GBR;IRL;ITA;JPN;KOR;MEX;NLD;NOR;POL;PRT;SWE;USA;CHN;IND;BRA;IDN;VNM;PHL;BGD;ZAF;EGY;NGA;ETH;EUU;SSF;WLD/indicator/SP.POP.1564.TO.ZS?source=40&date=2025:2050&format=json&per_page=1000'
 
@@ -663,7 +666,11 @@ const oecdSourceIdForTag = (code: string, tag: TaxSourceTag): string => {
   if (tag === 'oecd_rsoecd_v2_s13') {
     return code === 'IL' || code === 'TR' ? SRC_P7W1_OECD_RSOECD_ISR_TUR : SRC_P702_OECD_RSOECD
   }
-  return code === 'SG' ? SRC_P7W1_OECD_RSGLOBAL_SGP : SRC_P702_OECD_RSGLOBAL
+  return code === 'SG'
+    ? SRC_P7W1_OECD_RSGLOBAL_SGP
+    : code === 'UA'
+      ? SRC_P7R2_OECD_RSGLOBAL_UKR
+      : SRC_P702_OECD_RSGLOBAL
 }
 
 export const composeDemographicsFiscalPanel = (inputs: DemographicsComposeInputs): DemographicsComposeResult => {
@@ -804,6 +811,7 @@ const makeMetadataSource = (params: {
   readonly canonicalUrl: string
   readonly licenseSpdx: string
   readonly sha256: string
+  readonly storageMode?: PrimarySource['storage_mode']
 }): PrimarySource => ({
   source_id: params.sourceId,
   source_kind: 'dataset',
@@ -814,7 +822,7 @@ const makeMetadataSource = (params: {
   canonical_url: params.canonicalUrl,
   wayback_url: null,
   license_spdx: params.licenseSpdx,
-  storage_mode: 'metadata_only',
+  storage_mode: params.storageMode ?? 'metadata_only',
   content_sha256: params.sha256,
   local_path: null,
   citation_count: null,
@@ -825,7 +833,7 @@ export const unOecdAdapter: SyncAdapter = {
   id: PROVIDER_UN_OECD,
   providerId: 'un-wpp',
   description:
-    'Zero-auth demographic-fiscal panel (1950–2100, 44 entities): UN WPP 2024 multi-member gzipped CSVs, OECD SDMX DF_RSOECD v2.0 / DF_RSGLOBAL v2.1 (S13, incl. W1 ISR/TUR/SGP), and cached World Bank source=40 triangulation',
+    'Zero-auth demographic-fiscal panel (1950–2100, 44 entities): UN WPP 2024 multi-member gzipped CSVs, OECD SDMX DF_RSOECD v2.0 / DF_RSGLOBAL v2.1 (S13, incl. W1 ISR/TUR/SGP & R2 UKR), and cached World Bank source=40 triangulation',
   ring: '3',
   paperId: 'paper_4',
   requiredEnvVars: [],
@@ -890,6 +898,16 @@ export const unOecdAdapter: SyncAdapter = {
     })
     const rsGlobalSgpParsed = parseOecdRevenueCsv(rsGlobalSgpRes.text(), 'oecd_rsglobal_v2_1_s13')
 
+    const rsGlobalUkrRes = await ctx.http.fetch({
+      providerId: PROVIDER_UN_OECD,
+      url: OECD_RSGLOBAL_UKR_URL,
+      slug: 'oecd-rsglobal-v2-1-s13-ukr',
+      extension: 'csv',
+      timeoutMs: 60_000,
+      signal: ctx.signal
+    })
+    const rsGlobalUkrParsed = parseOecdRevenueCsv(rsGlobalUkrRes.text(), 'oecd_rsglobal_v2_1_s13')
+
     const wbRes = await ctx.http.fetch({
       providerId: PROVIDER_UN_OECD,
       url: WB_SOURCE40_URL,
@@ -908,6 +926,9 @@ export const unOecdAdapter: SyncAdapter = {
       if (!combinedOecdRows.has(k)) combinedOecdRows.set(k, v)
     }
     for (const [k, v] of rsGlobalSgpParsed.rows.entries()) {
+      if (!combinedOecdRows.has(k)) combinedOecdRows.set(k, v)
+    }
+    for (const [k, v] of rsGlobalUkrParsed.rows.entries()) {
       if (!combinedOecdRows.has(k)) combinedOecdRows.set(k, v)
     }
 
@@ -994,6 +1015,18 @@ export const unOecdAdapter: SyncAdapter = {
         canonicalUrl: OECD_RSGLOBAL_SGP_URL,
         licenseSpdx: 'CC-BY-4.0',
         sha256: rsGlobalSgpRes.sha256
+      }),
+      makeMetadataSource({
+        sourceId: SRC_P7R2_OECD_RSGLOBAL_UKR,
+        title:
+          'OECD Global Revenue Statistics SDMX API (DSD_REV_COMP_GLOBAL@DF_RSGLOBAL v2.1, S13 General Government, 1990-2025; Ukraine R2 Backfill)',
+        authorsOrOrg: 'Organisation for Economic Co-operation and Development (OECD)',
+        publishedAt: '2026-12-01',
+        capturedAt: rsGlobalUkrRes.fetchedAt,
+        canonicalUrl: OECD_RSGLOBAL_UKR_URL,
+        licenseSpdx: 'CC-BY-4.0',
+        sha256: rsGlobalUkrRes.sha256,
+        storageMode: 'structured_digest_only'
       })
     ]
 
@@ -1002,6 +1035,7 @@ export const unOecdAdapter: SyncAdapter = {
       oecdIsrTurParsed.excludedPost2025Rows +
       rsGlobalParsed.excludedPost2025Rows +
       rsGlobalSgpParsed.excludedPost2025Rows +
+      rsGlobalUkrParsed.excludedPost2025Rows +
       composed.excludedPost2025TaxRows
     const quarantinedTaxRows = composed.placeholderZeroQuarantined + composed.highUnallocableQuarantined
     const identified = composed.rows.length + totalExcludedPost2025
