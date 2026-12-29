@@ -116,5 +116,121 @@
       "ROADMAP.md"
     ],
     "user_override_applied": false
+  },
+  {
+    "step_id": "P6.02",
+    "phase": 6,
+    "recorded_at": "2026-12-29",
+    "question_id": "P6.02-Q1",
+    "topic": "Cohort 3-4 roster expansion (9 -> 16 dedicated figures + elon-musk bridge; 34 -> 41 total key_figures), Fouquet/Wennink dual-row succession, and org normalization",
+    "question": "How should P6.02 structure the Cohort 3-4 roster (incl. elon-musk and Fouquet/Wennink) and org references without mutating the 59-table manifest, KeyFigureSchema .strict(), or Pass 4aq locks?",
+    "options": [
+      "(Recommended) Keep DATASET_MANIFEST.length === 59 and KeyFigureSchema .strict() unchanged. Leave all 23 P6.01 Cohort 1-2 rows (incl. elon-musk, whose cohorts already includes robotics_leader and whose dossier_path is Pass 4aq-locked to Cohort 1-2) and both Cohort 5 seed rows byte-for-byte untouched. Expand dedicated Cohort 3-4 rows (dossier_path: content/people/cohort-3-4-robotics-and-hardware-stewards.md) from 9 to 16 (34 -> 41 total key_figures): 7 Cohort 3 (brett-adcock, wang-xingxing, peng-zhihui, marc-raibert, sergey-levine, karol-hausman, bernt-bornich) plus an elon-musk Cross-Cohort Bridge Profile, and 9 Cohort 4 (jensen-huang, morris-chang, cc-wei, christophe-fouquet, peter-wennink, hock-tan, lisa-su, ren-zhengfei, chey-tae-won). Append only verified missing secondary orgs to data/registries/orgs.yaml preserving YAML comments.",
+      "Merge Christophe Fouquet and Peter Wennink into one combined row and move elon-musk.dossier_path to Cohort 3-4 (breaking Pass 4aq).",
+      "Duplicate elon-musk under a second elon-musk-robotics slug in data/people/figures.yaml."
+    ],
+    "recommended_option": "(Recommended) Keep DATASET_MANIFEST.length === 59 and KeyFigureSchema .strict() unchanged. Leave all 23 P6.01 Cohort 1-2 rows (incl. elon-musk, whose cohorts already includes robotics_leader and whose dossier_path is Pass 4aq-locked to Cohort 1-2) and both Cohort 5 seed rows byte-for-byte untouched. Expand dedicated Cohort 3-4 rows (dossier_path: content/people/cohort-3-4-robotics-and-hardware-stewards.md) from 9 to 16 (34 -> 41 total key_figures): 7 Cohort 3 (brett-adcock, wang-xingxing, peng-zhihui, marc-raibert, sergey-levine, karol-hausman, bernt-bornich) plus an elon-musk Cross-Cohort Bridge Profile, and 9 Cohort 4 (jensen-huang, morris-chang, cc-wei, christophe-fouquet, peter-wennink, hock-tan, lisa-su, ren-zhengfei, chey-tae-won). Append only verified missing secondary orgs to data/registries/orgs.yaml preserving YAML comments.",
+    "chosen_option": "(Recommended) Keep DATASET_MANIFEST.length === 59 and KeyFigureSchema .strict() unchanged. Leave all 23 P6.01 Cohort 1-2 rows (incl. elon-musk, whose cohorts already includes robotics_leader and whose dossier_path is Pass 4aq-locked to Cohort 1-2) and both Cohort 5 seed rows byte-for-byte untouched. Expand dedicated Cohort 3-4 rows (dossier_path: content/people/cohort-3-4-robotics-and-hardware-stewards.md) from 9 to 16 (34 -> 41 total key_figures): 7 Cohort 3 (brett-adcock, wang-xingxing, peng-zhihui, marc-raibert, sergey-levine, karol-hausman, bernt-bornich) plus an elon-musk Cross-Cohort Bridge Profile, and 9 Cohort 4 (jensen-huang, morris-chang, cc-wei, christophe-fouquet, peter-wennink, hock-tan, lisa-su, ren-zhengfei, chey-tae-won). Append only verified missing secondary orgs to data/registries/orgs.yaml preserving YAML comments.",
+    "rationale": "Preserving one canonical elon-musk row satisfies Pass 4aq and keeps downstream P6.04 graph centrality free of duplicate person nodes, while distinct peter-wennink and christophe-fouquet rows preserve ASML 2013-2024 EUV succession lineage for P6.04/P6.05. All 15 primary Cohort 3-4 orgs already exist in orgs.yaml.",
+    "reversibility": "easy",
+    "affected_files": [
+      "data/people/figures.yaml",
+      "data/registries/orgs.yaml",
+      "content/people/cohort-3-4-robotics-and-hardware-stewards.md"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P6.02",
+    "phase": 6,
+    "recorded_at": "2026-12-29",
+    "question_id": "P6.02-Q2",
+    "topic": "Live-cached src-p602-* primary provenance, zero cross-phase adapter drift, and dup_urls = 4 lock",
+    "question": "How should P6.02 anchor primary provenance for all 16 Cohort 3-4 figures and Paper X Finding #78 without triggering drift in certified Phase 2-5 offline replays?",
+    "options": [
+      "(Recommended) Keep packages/pipeline/src/adapters/{phase4-cards,phase5-cards,ring1b-cards}.ts and data/synthesis/mechanisms.yaml completely untouched. Anchor all 16 dedicated Cohort 3-4 figures (>= 2 unique src-p602-* primary sources each) to ~35-55 newly live-fetched src-p602-* metadata_only PrimarySource rows cached raw under .cache/raw/people-cohort34/2026-12-29/ with real lowercase 64-hex SHA-256 hashes (honest null ONLY on WAF-403/429/JS-challenge hosts, zero bypass, zero synthetic metadata-JSON SHAs, zero bare-root URLs, zero canonical_url collisions against all 2,057 existing rows so dup_urls stays 4 exact). Isolate Paper X Finding #78 strictly to src-p602-* source_ids only, and append 1 PrismaScreeningLog (paper_id: paper_7, 131 -> 132).",
+      "Reuse existing Phase 4/5 SEC and robotics source_ids inside figures.yaml and Finding #78 and regenerate Phase 4/5 digests.",
+      "Populate src-p602-* without live raw caching using synthetic metadata-JSON SHA-256 hashes."
+    ],
+    "recommended_option": "(Recommended) Keep packages/pipeline/src/adapters/{phase4-cards,phase5-cards,ring1b-cards}.ts and data/synthesis/mechanisms.yaml completely untouched. Anchor all 16 dedicated Cohort 3-4 figures (>= 2 unique src-p602-* primary sources each) to ~35-55 newly live-fetched src-p602-* metadata_only PrimarySource rows cached raw under .cache/raw/people-cohort34/2026-12-29/ with real lowercase 64-hex SHA-256 hashes (honest null ONLY on WAF-403/429/JS-challenge hosts, zero bypass, zero synthetic metadata-JSON SHAs, zero bare-root URLs, zero canonical_url collisions against all 2,057 existing rows so dup_urls stays 4 exact). Isolate Paper X Finding #78 strictly to src-p602-* source_ids only, and append 1 PrismaScreeningLog (paper_id: paper_7, 131 -> 132).",
+    "chosen_option": "(Recommended) Keep packages/pipeline/src/adapters/{phase4-cards,phase5-cards,ring1b-cards}.ts and data/synthesis/mechanisms.yaml completely untouched. Anchor all 16 dedicated Cohort 3-4 figures (>= 2 unique src-p602-* primary sources each) to ~35-55 newly live-fetched src-p602-* metadata_only PrimarySource rows cached raw under .cache/raw/people-cohort34/2026-12-29/ with real lowercase 64-hex SHA-256 hashes (honest null ONLY on WAF-403/429/JS-challenge hosts, zero bypass, zero synthetic metadata-JSON SHAs, zero bare-root URLs, zero canonical_url collisions against all 2,057 existing rows so dup_urls stays 4 exact). Isolate Paper X Finding #78 strictly to src-p602-* source_ids only, and append 1 PrismaScreeningLog (paper_id: paper_7, 131 -> 132).",
+    "rationale": "phase4-cards.ts already guards key_figures and P5-P8 findings, and phase5-cards.ts omits key_figures and filters findings to P5.*. Isolating Finding #78 to src-p602-* protects ring1b-cards.ts:425 global indexing for 0-diff offline replay while preserving SPDX metadata_only compliance and dup_urls = 4.",
+    "reversibility": "easy",
+    "affected_files": [
+      "data/people/figures.yaml",
+      "data/observations/sources.jsonl",
+      "data/audits/prisma-logs.jsonl",
+      "data/synthesis/findings.jsonl"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P6.02",
+    "phase": 6,
+    "recorded_at": "2026-12-29",
+    "question_id": "P6.02-Q3",
+    "topic": "Goldwater-Rule hardware/robotics stewardship rubric, live SPOF/OEM coupling, and strict P6.04/P6.05 boundaries",
+    "question": "What documentary rubric and cross-step boundaries should govern P6.02 biographies across contested humanoid timelines and semiconductor chokepoints?",
+    "options": [
+      "(Recommended) Enforce the 6-part public-record rubric from P6.01 across all 16 dedicated Cohort 3-4 profiles plus the elon-musk Cross-Cohort Robotics Stewardship Bridge (metadata, formative/manufacturing lineage, live 2026-12 trajectory, worldview/decision style tied strictly to observable choices, formal governance/ownership/physical chokepoint leverage anchored to live SQLite SPOF/OEM/VLA/financial views, and tension points paired with steelmanned sympathetic counter-readings). Open with Goldwater-Rule, Anti-Doxxing & Non-Investment-Advice Compliance Banner and keep relationships.jsonl (0) and stance-shifts.jsonl (0) untouched until P6.04/P6.05.",
+      "Focus purely on SPOF market shares and corporate financials without biographical trajectories or sympathetic counter-readings.",
+      "Pre-populate supply_chain_dependency and lab_successor edges in relationships.jsonl during P6.02."
+    ],
+    "recommended_option": "(Recommended) Enforce the 6-part public-record rubric from P6.01 across all 16 dedicated Cohort 3-4 profiles plus the elon-musk Cross-Cohort Robotics Stewardship Bridge (metadata, formative/manufacturing lineage, live 2026-12 trajectory, worldview/decision style tied strictly to observable choices, formal governance/ownership/physical chokepoint leverage anchored to live SQLite SPOF/OEM/VLA/financial views, and tension points paired with steelmanned sympathetic counter-readings). Open with Goldwater-Rule, Anti-Doxxing & Non-Investment-Advice Compliance Banner and keep relationships.jsonl (0) and stance-shifts.jsonl (0) untouched until P6.04/P6.05.",
+    "chosen_option": "(Recommended) Enforce the 6-part public-record rubric from P6.01 across all 16 dedicated Cohort 3-4 profiles plus the elon-musk Cross-Cohort Robotics Stewardship Bridge (metadata, formative/manufacturing lineage, live 2026-12 trajectory, worldview/decision style tied strictly to observable choices, formal governance/ownership/physical chokepoint leverage anchored to live SQLite SPOF/OEM/VLA/financial views, and tension points paired with steelmanned sympathetic counter-readings). Open with Goldwater-Rule, Anti-Doxxing & Non-Investment-Advice Compliance Banner and keep relationships.jsonl (0) and stance-shifts.jsonl (0) untouched until P6.04/P6.05.",
+    "rationale": "Preserves methodological symmetry across Paper VII cohorts, enforces AGENTS.md section 4 Goldwater-Rule and non-investment-advice guardrails, and defers network edges/stance shifts until all 7 cohorts exist in P6.04/P6.05.",
+    "reversibility": "easy",
+    "affected_files": [
+      "data/people/figures.yaml",
+      "content/people/cohort-3-4-robotics-and-hardware-stewards.md"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P6.02",
+    "phase": 6,
+    "recorded_at": "2026-12-29",
+    "question_id": "P6.02-Q4",
+    "topic": "Zero view-count churn (57 SQL / 58 JSON preserved) and Validator Pass 4ar Cohort 3-4 mechanical lock",
+    "question": "How should SQLite views and CI validation enforce P6.02 Cohort 3-4 integrity without breaking existing 58-view assertions?",
+    "options": [
+      "(Recommended) Keep packages/cli/src/db-builder.ts untouched (viewsWritten.length === 58: 57 SQL views + summary.json, reusing enriched View #7 v_key_figures). Add Validator Pass 4ar immediately after Pass 4aq (gated on key_figures.length >= 41 for completeness, always active for src-p602-* and P6.02 findings) enforcing 5 mechanical invariants: (1) all 16 Cohort 3-4 slugs present and elon-musk retains robotics_leader; (2) >= 2 unique primary_source_ids and non-placeholder org; (3) exact Cohort 3-4 dossier_path, disk existence, and zero file:///(Users|home)/ URIs; (4) src-p602-* provenance lock (no URL collision, non-bare-root, metadata_only, zero synthetic SHA); and (5) P6.02 finding completeness and src-p602-* isolation lock, plus negative unit tests in packages/cli/test/pipeline.test.ts.",
+      "Rely solely on Pass 4aq without adding Pass 4ar.",
+      "Add a new v_spof_stewards SQLite view now, bumping viewsWritten.length to 59 before P6.04/P6.05."
+    ],
+    "recommended_option": "(Recommended) Keep packages/cli/src/db-builder.ts untouched (viewsWritten.length === 58: 57 SQL views + summary.json, reusing enriched View #7 v_key_figures). Add Validator Pass 4ar immediately after Pass 4aq (gated on key_figures.length >= 41 for completeness, always active for src-p602-* and P6.02 findings) enforcing 5 mechanical invariants: (1) all 16 Cohort 3-4 slugs present and elon-musk retains robotics_leader; (2) >= 2 unique primary_source_ids and non-placeholder org; (3) exact Cohort 3-4 dossier_path, disk existence, and zero file:///(Users|home)/ URIs; (4) src-p602-* provenance lock (no URL collision, non-bare-root, metadata_only, zero synthetic SHA); and (5) P6.02 finding completeness and src-p602-* isolation lock, plus negative unit tests in packages/cli/test/pipeline.test.ts.",
+    "chosen_option": "(Recommended) Keep packages/cli/src/db-builder.ts untouched (viewsWritten.length === 58: 57 SQL views + summary.json, reusing enriched View #7 v_key_figures). Add Validator Pass 4ar immediately after Pass 4aq (gated on key_figures.length >= 41 for completeness, always active for src-p602-* and P6.02 findings) enforcing 5 mechanical invariants: (1) all 16 Cohort 3-4 slugs present and elon-musk retains robotics_leader; (2) >= 2 unique primary_source_ids and non-placeholder org; (3) exact Cohort 3-4 dossier_path, disk existence, and zero file:///(Users|home)/ URIs; (4) src-p602-* provenance lock (no URL collision, non-bare-root, metadata_only, zero synthetic SHA); and (5) P6.02 finding completeness and src-p602-* isolation lock, plus negative unit tests in packages/cli/test/pipeline.test.ts.",
+    "rationale": "Reuses View #7 v_key_figures with zero view-count assertion churn while mechanically locking Cohort 3-4 completeness, src-p602-* provenance hygiene, and Finding #78 isolation alongside Pass 4aq's repo-wide Goldwater/PII/dedupe guards.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/cli/src/validator.ts",
+      "packages/cli/test/pipeline.test.ts"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P6.02",
+    "phase": 6,
+    "recorded_at": "2026-12-29",
+    "question_id": "P6.02-Q5",
+    "topic": "8-section SQLite-anchored monograph, physical-chokepoint vs humanoid-hype contrast, and Paper X Finding #78",
+    "question": "How should content/people/cohort-3-4-robotics-and-hardware-stewards.md synthesize stewardship profiles with live Ring 2/2B SQLite data and log verified findings into Paper X?",
+    "options": [
+      "(Recommended) Author content/people/cohort-3-4-robotics-and-hardware-stewards.md as an 8-section SQLite-anchored monograph spotlighting the Execution-Cadence & Candor Asymmetry (semiconductor monopoly stewards gated by 3-10 yr fab/EUV lead times vs. Western humanoid OEM delta_hype, Chinese cost disruptors, and VLA foundation labs) plus steelmanned physical/geopolitical determinism counter-evidence for P6.06. Append Paper X Finding #78 (find-cohort34-physical-spof-stewardship-vs-humanoid-hype-asymmetry-2026, step_id P6.02, cross_ring_paradox, E2_DISCLOSED_QUALITATIVE, src-p602-* only), update ATTRIBUTION.md and AGENTS.md, and mark P6.02 [x] in ROADMAP.md.",
+      "Write disconnected executive biographies without live SQLite SPOF/OEM couplings.",
+      "Defer Paper X finding logging until P6.06."
+    ],
+    "recommended_option": "(Recommended) Author content/people/cohort-3-4-robotics-and-hardware-stewards.md as an 8-section SQLite-anchored monograph spotlighting the Execution-Cadence & Candor Asymmetry (semiconductor monopoly stewards gated by 3-10 yr fab/EUV lead times vs. Western humanoid OEM delta_hype, Chinese cost disruptors, and VLA foundation labs) plus steelmanned physical/geopolitical determinism counter-evidence for P6.06. Append Paper X Finding #78 (find-cohort34-physical-spof-stewardship-vs-humanoid-hype-asymmetry-2026, step_id P6.02, cross_ring_paradox, E2_DISCLOSED_QUALITATIVE, src-p602-* only), update ATTRIBUTION.md and AGENTS.md, and mark P6.02 [x] in ROADMAP.md.",
+    "chosen_option": "(Recommended) Author content/people/cohort-3-4-robotics-and-hardware-stewards.md as an 8-section SQLite-anchored monograph spotlighting the Execution-Cadence & Candor Asymmetry (semiconductor monopoly stewards gated by 3-10 yr fab/EUV lead times vs. Western humanoid OEM delta_hype, Chinese cost disruptors, and VLA foundation labs) plus steelmanned physical/geopolitical determinism counter-evidence for P6.06. Append Paper X Finding #78 (find-cohort34-physical-spof-stewardship-vs-humanoid-hype-asymmetry-2026, step_id P6.02, cross_ring_paradox, E2_DISCLOSED_QUALITATIVE, src-p602-* only), update ATTRIBUTION.md and AGENTS.md, and mark P6.02 [x] in ROADMAP.md.",
+    "rationale": "Anchors Paper VII Cohort 3-4 directly to live Ring 2/2B SPOF lead times, humanoid shipment audits, and VLA gaps while keeping Finding #78 strictly isolated to src-p602-* and teeing up P6.06's agency-vs-structure test.",
+    "reversibility": "easy",
+    "affected_files": [
+      "content/people/cohort-3-4-robotics-and-hardware-stewards.md",
+      "data/synthesis/findings.jsonl",
+      "ATTRIBUTION.md",
+      "AGENTS.md",
+      "ROADMAP.md"
+    ],
+    "user_override_applied": false
   }
 ]
