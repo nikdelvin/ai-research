@@ -127,5 +127,85 @@
     "ci_passed": true,
     "commit_sha": null,
     "notes": "Phase 7 Red-Team R2 Tick 2 remediated all 4 defects (2 HIGH, 2 MEDIUM, 0 LOW) uncovered by V01-V12 + orthogonal deep lenses L4/L5 (14 checks): added 5 companion zero-auth src-p7r2-* sources (2,389 -> 2,394 local .md, 100.0%), backfilled metascience_tfp (+4 rows -> 1,894; NO/SA/TR/UA WB WDI), demographics_fiscal (UA 2012-2025 OECD RSGLOBAL), sovereign_macro (SG 1990-2020 WEO debt + IL/PL 2025-2026 FRED 10Y yields), shrank Phase 7 unreported cells 53 -> 43 (1,886 cells, 319 entities, 1,631 / 212 / 0 / 43 / 0, 0 unfilled_gap), strengthened Pass 4bd + unit/pipeline regression tests, synced content/macro/ monographs, Findings #83/#84/#87/#88 (source_ids untouched), and cross-repo docs to 82,160 canonical rows (prisma_logs: 159, 66 SQL / 67 JSON views, 55 Parquet). V02 55/55 zero-auth adapters 0-diff/0-drift, V04 SQLite ok, V06-V11 0 errors. Advancing to Phase 7 REDTEAM R3/4."
+  },
+  {
+    "phase": 7,
+    "round": 3,
+    "recorded_at": "2026-12-29T14:12:00.000Z",
+    "checks_run": [
+      "V01-ci-full",
+      "V02-offline-adapter-replay",
+      "V03-all-epistemic-inventories-zero-gap",
+      "V04-sqlite-integrity",
+      "V05-sql-views-and-fts5",
+      "V06-zero-orphan-source-md",
+      "V07-zero-broken-relative-links",
+      "V08-zero-encoding-and-control-chars",
+      "V09-sha-and-provenance-hygiene",
+      "V10-zero-unlinked-digests",
+      "V11-workspace-and-secret-hygiene",
+      "V12-fair-and-doc-version-sync",
+      "L1-raw-cache-and-primary-truth",
+      "L2-cross-ring-reconciliation-and-math",
+      "L3-temporal-legal-security-goldwater"
+    ],
+    "defects_found_count": 5,
+    "defects_fixed_count": 5,
+    "consecutive_zero_rounds": 0,
+    "defects": [
+      {
+        "id": "D1",
+        "severity": "MEDIUM",
+        "category": "stale_pl_2025_headroom_null_in_p703_nato_table",
+        "file": "content/macro/sovereign-defense-floor-1949-2026.md",
+        "detail": "content/macro/sovereign-defense-floor-1949-2026.md lines 97 and 109 still show PL 2025 Fiscal Headroom Gap as null ('headroom = null without spliced 10Y yield'), contradicting live v_sovereign_macro_headroom after Red-Team R2 D4 added FRED IRLTLT01PLM156N (PL 2025: debt 59.7%, pb -4.7497%, r +1.8316%, g +3.7%, r-g -1.8684%, pb* -1.0756%, fiscal_headroom_gap_pct -3.6741% [-3.67%]; 2026: -3.83%).",
+        "proposed_fix": "Update content/macro/sovereign-defense-floor-1949-2026.md line 97 PL cell to -3.67% and line 109 footnote to cite live FRED IRLTLT01PLM156N (2025: -3.67%, 2026: -3.83%), plus add a regression test in packages/cli/test/pipeline.test.ts.",
+        "fixed": true,
+        "root_cause_fix": "Updated content/macro/sovereign-defense-floor-1949-2026.md:97 PL 2025 Fiscal Headroom Gap cell to **-3.67%** and line 109 footnote to cite live FRED IRLTLT01PLM156N (2025: -3.67%, 2026: -3.83%) matching v_sovereign_macro_headroom exact formula (-3.6741% / -3.8326%); refreshed content/audits/phase7-coverage-inventory.md byte counts and added regression assertion in packages/cli/test/pipeline.test.ts."
+      },
+      {
+        "id": "D2",
+        "severity": "MEDIUM",
+        "category": "stale_oecd_member_denominator_and_absences_in_p702_spec_finding84",
+        "file": "content/macro/demographics-labor-tax-collision-1950-2100.md",
+        "detail": "After Wave 1 added OECD members IL (40.26% narrow / 62.90% narrow+VAT) and TR (46.16% / 67.34%) under oecd_rsoecd_v2_s13, live SQLite contains 23 sampled OECD members (3/23 >= 60% narrow; 22/23 inside 60%-85% narrow+VAT, sole outlier AU 58.05%), yet demographics-labor-tax-collision-1950-2100.md (lines 17, 119), SPEC.md (line 837), and data/synthesis/findings.jsonl Finding #84 headline_claim (line 84) still assert 3/21 and 20/21. Moreover, demographics-labor-tax-collision-1950-2100.md:113 ('Honest Absences') lists only IN, ET, EU, SSA, GLOBAL and omits Wave 1 confirmed-absent AE, RU, SA, TW (9 total 0-OECD-tax entities in SQLite).",
+        "proposed_fix": "Update all 4 occurrences (demographics-labor-tax-collision-1950-2100.md:17,119, SPEC.md:837, Finding #84 headline_claim) to 3/23 and 22/23, list all 9 0-OECD-tax entities (AE, ET, IN, RU, SA, TW, EU, SSA, GLOBAL) at demographics-labor-tax-collision-1950-2100.md:113, keep source_ids untouched, and lock via regression assertions in packages/cli/test/pipeline.test.ts.",
+        "fixed": true,
+        "root_cause_fix": "Updated demographics-labor-tax-collision-1950-2100.md (lines 17, 119), SPEC.md (lines 814 sibling + 837), AGENTS.md (line 200 sibling), and data/synthesis/findings.jsonl Finding #84 headline_claim to 3/23 (>=60% narrow) and 22/23 (60%-85% narrow+VAT); updated demographics-labor-tax-collision-1950-2100.md:113 and Finding #84 counter_evidence_and_limits to list all 9 confirmed 0-OECD-tax entities (AE, ET, IN, RU, SA, TW, EU, SSA, GLOBAL; ARE/ETH/IND/RUS/SAU/TWN absent upstream); kept source_ids byte-untouched; refreshed phase7-coverage-inventory.md byte counts and added live regression assertions in packages/cli/test/pipeline.test.ts."
+      },
+      {
+        "id": "D3",
+        "severity": "MEDIUM",
+        "category": "internal_row_count_contradiction_in_finding87_headline_claim",
+        "file": "data/synthesis/findings.jsonl",
+        "detail": "In data/synthesis/findings.jsonl line 87 (find-metascience-rd-productivity-paradox-cd-measurement-bias-and-mineral-refining-hhi-1950-2026), R2 D1 updated quantitative_effect_summary to 1,894 rows (1,886 coalesced in View #65) while leaving headline_claim one field above at 1,890 canonical metascience rows (1,882 coalesced in View #65), causing an internal self-contradiction inside the canonical JSONL record.",
+        "proposed_fix": "Update Finding #87 headline_claim to 1,894 canonical metascience rows (1,886 coalesced in View #65), leaving source_ids byte-untouched, and add a regression check in packages/cli/test/pipeline.test.ts asserting parity with SQLite COUNT(*) on metascience_tfp and v_metascience_tfp_and_minerals.",
+        "fixed": true,
+        "root_cause_fix": "Updated Finding #87 headline_claim in data/synthesis/findings.jsonl to '1,894 canonical metascience rows (1,886 coalesced in View #65', matching quantitative_effect_summary and live metascience-tfp.jsonl / v_metascience_tfp_and_minerals counts while keeping source_ids byte-untouched; locked via regression assertions in packages/cli/test/pipeline.test.ts."
+      },
+      {
+        "id": "D4",
+        "severity": "LOW",
+        "category": "broken_markdown_anchor_in_long_waves_catalog",
+        "file": "content/macro/long-waves-and-stem-credential-catalog.md",
+        "detail": "content/macro/long-waves-and-stem-credential-catalog.md:83 links to ./README.md#5-ring-3a-master-index--monographs-catalog-waves-views-milestones--papers-p701p706--w1w3, which broke when Wave 4 renamed content/macro/README.md:92 from W1-W3 to W1-W4 (--w1w4). Sole broken relative link/anchor repo-wide (brokenFiles=0, brokenAnchors=1).",
+        "proposed_fix": "Update the fragment in content/macro/long-waves-and-stem-credential-catalog.md:83 from --w1w3 to --w1w4 and add an anchor-resolution regression test in packages/cli/test/pipeline.test.ts.",
+        "fixed": true,
+        "root_cause_fix": "Updated content/macro/long-waves-and-stem-credential-catalog.md:83 fragment from --w1w3 to --w1w4 matching content/macro/README.md:92; verified V07 repo-wide (2,312 .md scanned, brokenFiles=0, brokenAnchors=0) and added GitHub heading-slug regression test in packages/cli/test/pipeline.test.ts."
+      },
+      {
+        "id": "D5",
+        "severity": "LOW",
+        "category": "stale_post_r2_inventory_and_source_counts_across_six_docs",
+        "file": "README.md",
+        "detail": "Six active present-tense navigation/snapshot lines still cite pre-R2 counts after R2 bumped sources (2,389 -> 2,394, digests 2,112 -> 2,117, Phase 7 sources 104 -> 109), metascience_tfp (1,890 -> 1,894, Phase 7 panel rows 14,439 -> 14,443), and inventory:phase7 (314 -> 319 entities, 1,856 -> 1,886 cells, 1,596/207/0/53/0 -> 1,631/212/0/43/0): README.md:22, AGENTS.md:110, content/macro/README.md:94, content/audits/README.md:27, content/robotics/README.md:5, and content/people/README.md:8.",
+        "proposed_fix": "Synchronize all 6 active present-tense doc lines to live post-R2 counts (319 entities, 109 Phase 7 sources, 0/1,886 unfilled_gap, 1,631/212/0/43/0, 14,443 panel rows, 2,394/2,394 local .md, 2,117 digests), leave dated historical ROADMAP notes untouched, and lock all 6 lines in packages/cli/test/pipeline.test.ts.",
+        "fixed": true,
+        "root_cause_fix": "Synchronized all 6 active present-tense doc lines (README.md:22 + line 5 status tag to R3 remediated, AGENTS.md:110, content/macro/README.md:94, content/audits/README.md:27, content/robotics/README.md:5, content/people/README.md:8) to live post-R2 counts (319 entities, 109 Phase 7 sources, 0 / 1,886 unfilled_gap, 1,631 / 212 / 0 / 43 / 0, 14,443 panel rows, 2,394/2,394 local .md, 2,117 digests); left dated historical ROADMAP notes untouched and locked all 6 lines in packages/cli/test/pipeline.test.ts."
+      }
+    ],
+    "ci_passed": true,
+    "commit_sha": null,
+    "notes": "Phase 7 Red-Team R3 Tick 2 remediated all 5 defects (0 HIGH, 3 MEDIUM, 2 LOW) uncovered by V01-V12 + orthogonal deep lenses L1/L2/L3 (15 checks) with zero canonical row-count changes (82,160 rows, 2,394 sources, 159 prisma_logs, source_ids byte-untouched). Fixed D1 (PL 2025 headroom -3.67% / 2026 -3.83% in P7.03), D2 (3/23 & 22/23 OECD + 9 confirmed 0-tax entities across P7.02, SPEC.md:814/837, AGENTS.md:200, and Finding #84), D3 (Finding #87 headline_claim 1,894/1,886), D4 (long-waves catalog --w1w4 anchor), and D5 (6 stale post-R2 doc count lines + README.md:5 tag). Refreshed content/audits/phase7-coverage-inventory.md byte counts (0 / 1,886 unfilled_gap). Verified V02 (55/55 zero-auth offline adapters 0-diff/0-drift, 1 skipped artificial-analysis), V03 (6/6 inventories 0 unfilled_gap), V07 (2,312 .md scanned, 0 broken files, 0 broken anchors), V12 (0 stale hits), and permanent regression test in packages/cli/test/pipeline.test.ts. Advancing to Phase 7 REDTEAM R4/4."
   }
 ]

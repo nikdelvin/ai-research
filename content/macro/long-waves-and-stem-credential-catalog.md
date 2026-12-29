@@ -80,7 +80,7 @@
 - **ID**: `wave-6-ai-biotech-energy` · **Period**: `2017` → turning point *open* (`null`) → deployment end *open* (`null`) · **Dominant Hegemon**: Multipolar (US-China Competition)
 - **Core GPT Technology**: Foundation AI models, autonomous agents, computational biology, grid-scale clean/nuclear energy
 - **Linked `P4.22` Cycles**: `av-hype-2015` (`sector_subcycle_within_wave`; `2015–2021–2023`), `ai-cycle-2022-present` (`ongoing_installation_test`; `2022–present`, `16` elapsed patience quarters, `#2` CAPE `41.09`, `4.5`-yr silicon life)
-- **Linked Ring 3A Milestones (`16` events, `2020–2026`)**: Indexed in full inside [`./README.md` §5](./README.md#5-ring-3a-master-index--monographs-catalog-waves-views-milestones--papers-p701p706--w1w3).
+- **Linked Ring 3A Milestones (`16` events, `2020–2026`)**: Indexed in full inside [`./README.md` §5](./README.md#5-ring-3a-master-index--monographs-catalog-waves-views-milestones--papers-p701p706--w1w4).
 - **Institutional Reforms Required**:
   - Autonomous AI liability, copyright, and privacy frameworks
   - Fiscal tax-base modernization beyond pure labor/payroll taxes

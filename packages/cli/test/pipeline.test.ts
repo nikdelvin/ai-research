@@ -10453,4 +10453,169 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       rmSync(tmp, { recursive: true, force: true })
     }
   }, 30_000)
+
+  test('Phase 7 Red-Team R3 (D1-D5): locks PL 2025 headroom, 3/23 & 22/23 OECD + 9 absences, Finding #87 counts, --w1w4 anchor, and post-R2 doc counts', () => {
+    const readJsonlRows = (relPath: string): Record<string, unknown>[] =>
+      readFileSync(join(REPO_ROOT, relPath), 'utf-8')
+        .trim()
+        .split('\n')
+        .map((l) => JSON.parse(l) as Record<string, unknown>)
+
+    // D1: PL 2025 fiscal headroom matches sovereign-macro.jsonl formula (-3.67%) and cites IRLTLT01PLM156N
+    const sovPl2025 = readJsonlRows('data/history/sovereign-macro.jsonl').find((r) => r.record_id === 'sov-pl-2025')
+    expect(sovPl2025).toBeDefined()
+    const debt = Number(sovPl2025?.public_debt_pct_gdp)
+    const pb = Number(sovPl2025?.primary_balance_pct_gdp)
+    const r = Number(sovPl2025?.real_long_rate_pct)
+    const g = Number(sovPl2025?.real_gdp_growth_pct)
+    const headroomPl2025 = pb - ((r - g) / (100 + g)) * debt
+    expect(headroomPl2025.toFixed(2)).toBe('-3.67')
+
+    const p703 = readFileSync(join(REPO_ROOT, 'content/macro/sovereign-defense-floor-1949-2026.md'), 'utf-8')
+    const plLine = p703.split('\n').find((l) => l.startsWith('| `PL` | **4.50%** |')) ?? ''
+    expect(plLine).toContain('**-3.67%**')
+    expect(p703).toContain('IRLTLT01PLM156N')
+    expect(p703).toContain('-3.67%')
+    expect(p703).toContain('-3.83%')
+    expect(p703.includes('headroom = null without spliced 10Y yield')).toBe(false)
+
+    // D2: 23 sampled OECD members (3/23 narrow >= 60%, 22/23 narrow+VAT in [60,85]) and 9 zero-OECD-tax entities
+    const demoRows = readJsonlRows('data/history/demographics-fiscal.jsonl')
+    const latestOecd = new Map<string, Record<string, unknown>>()
+    const entitiesWithTax = new Set<string>()
+    const allDemoEntities = new Set<string>()
+    for (const row of demoRows) {
+      const iso = String(row.country_iso2)
+      allDemoEntities.add(iso)
+      if (row.tax_source_tag !== null && row.tax_source_tag !== undefined) {
+        entitiesWithTax.add(iso)
+      }
+      if (
+        row.tax_source_tag === 'oecd_rsoecd_v2_s13' &&
+        iso !== 'OECD' &&
+        typeof row.labor_payroll_tax_share_of_total_rev_pct === 'number'
+      ) {
+        const prev = latestOecd.get(iso)
+        if (!prev || Number(row.year) > Number(prev.year)) {
+          latestOecd.set(iso, row)
+        }
+      }
+    }
+    expect(latestOecd.size).toBe(23)
+    const oecdValues = Array.from(latestOecd.values())
+    const narrowGe60 = oecdValues.filter((row) => Number(row.labor_payroll_tax_share_of_total_rev_pct) >= 60).length
+    const narrowPlusVatInBand = oecdValues.filter((row) => {
+      const nv = Number(row.labor_payroll_tax_share_of_total_rev_pct) + Number(row.vat_share_pct ?? 0)
+      return nv >= 60 && nv <= 85
+    }).length
+    expect(narrowGe60).toBe(3)
+    expect(narrowPlusVatInBand).toBe(22)
+
+    const zeroTaxEntities = Array.from(allDemoEntities)
+      .filter((iso) => !entitiesWithTax.has(iso))
+      .sort()
+    expect(zeroTaxEntities).toEqual(['AE', 'ET', 'EU', 'GLOBAL', 'IN', 'RU', 'SA', 'SSA', 'TW'])
+
+    const findings = readJsonlRows('data/synthesis/findings.jsonl')
+    const f84 = findings.find(
+      (f) => f.finding_id === 'find-demographic-inversion-and-labor-tax-definition-asymmetry-1950-2100'
+    )
+    expect(String(f84?.headline_claim ?? '')).toContain('3/23')
+    expect(String(f84?.headline_claim ?? '')).toContain('22/23')
+    expect(String(f84?.counter_evidence_and_limits ?? '')).toContain('ARE, ETH, IND, RUS, SAU, and TWN')
+
+    const p702 = readFileSync(join(REPO_ROOT, 'content/macro/demographics-labor-tax-collision-1950-2100.md'), 'utf-8')
+    expect(p702).toContain('3 / 23')
+    expect(p702).toContain('22 / 23')
+    const absencesLine = p702.split('\n').find((l) => l.includes('**Honest Absences**')) ?? ''
+    for (const code of zeroTaxEntities) {
+      expect(absencesLine, `P7.02 Honest Absences missing ${code}`).toContain(`\`${code}\``)
+    }
+
+    const spec = readFileSync(join(REPO_ROOT, 'SPEC.md'), 'utf-8')
+    const agents = readFileSync(join(REPO_ROOT, 'AGENTS.md'), 'utf-8')
+    for (const [label, text] of [
+      ['P7.02', p702],
+      ['SPEC.md', spec],
+      ['AGENTS.md', agents],
+      ['Finding #84', `${String(f84?.headline_claim ?? '')}\n${String(f84?.counter_evidence_and_limits ?? '')}`]
+    ] as const) {
+      for (const staleRe of [/\b3\s*\/\s*21\b/, /\b20\s*\/\s*21\b/]) {
+        expect(staleRe.test(text), `${label} contains stale OECD denominator matching ${staleRe}`).toBe(false)
+      }
+    }
+    expect(spec).toContain('3/23')
+    expect(spec).toContain('22/23')
+    expect(agents).toContain('3/23')
+    expect(agents).toContain('22/23')
+
+    // D3: Finding #87 headline_claim matches live metascience-tfp.jsonl total and distinct (country_iso2, year) coalesced count
+    const metaRows = readJsonlRows('data/history/metascience-tfp.jsonl')
+    const coalescedKeys = new Set(metaRows.map((row) => `${String(row.country_iso2)}::${String(row.year)}`))
+    expect(metaRows.length).toBe(1894)
+    expect(coalescedKeys.size).toBe(1886)
+    const f87 = findings.find(
+      (f) =>
+        f.finding_id ===
+        'find-metascience-rd-productivity-paradox-cd-measurement-bias-and-mineral-refining-hhi-1950-2026'
+    )
+    const f87Headline = String(f87?.headline_claim ?? '')
+    expect(f87Headline).toContain('1,894 canonical metascience rows (1,886 coalesced in View #65')
+    expect(f87Headline.includes('1,890')).toBe(false)
+    expect(f87Headline.includes('1,882')).toBe(false)
+
+    // D4: Relative #fragment anchor in long-waves catalog resolves to exact GitHub heading slug in content/macro/README.md
+    const catalog = readFileSync(join(REPO_ROOT, 'content/macro/long-waves-and-stem-credential-catalog.md'), 'utf-8')
+    expect(catalog.includes('--w1w3')).toBe(false)
+    const anchorMatch = catalog.match(/\]\(\.\/README\.md#([^)]+)\)/)
+    expect(anchorMatch).not.toBeNull()
+    const targetSlug = anchorMatch?.[1] ?? ''
+    const macroReadme = readFileSync(join(REPO_ROOT, 'content/macro/README.md'), 'utf-8')
+    const githubSlug = (heading: string): string =>
+      heading
+        .trim()
+        .toLowerCase()
+        .replace(/[`*_~]/g, '')
+        .replace(/[^\p{L}\p{N}\s-]/gu, '')
+        .replace(/ /g, '-')
+    const macroSlugs = new Set(
+      macroReadme
+        .split('\n')
+        .map((line) => line.match(/^#{1,6}\s+(.+)$/)?.[1])
+        .filter((h): h is string => h !== undefined)
+        .map(githubSlug)
+    )
+    expect(macroSlugs.has(targetSlug), `Missing slug "#${targetSlug}" in content/macro/README.md`).toBe(true)
+
+    // D5: All 6 active present-tense navigation/snapshot doc lines stay synced to post-R2 counts
+    const rootReadme = readFileSync(join(REPO_ROOT, 'README.md'), 'utf-8')
+    const auditsReadme = readFileSync(join(REPO_ROOT, 'content/audits/README.md'), 'utf-8')
+    const roboticsReadme = readFileSync(join(REPO_ROOT, 'content/robotics/README.md'), 'utf-8')
+    const peopleReadme = readFileSync(join(REPO_ROOT, 'content/people/README.md'), 'utf-8')
+
+    expect(rootReadme).toContain('`319` entities / `109` Phase 7 sources')
+    expect(rootReadme).toContain('`0 / 1,886`')
+    expect(rootReadme).toContain('`14,443` panel rows')
+    expect(rootReadme.includes('`0 / 1,856`')).toBe(false)
+    expect(rootReadme.includes('`14,439`')).toBe(false)
+
+    expect(agents).toContain('CI-locked at `0 / 1,886` `unfilled_gap`')
+    expect(agents.includes('0 / 1,856')).toBe(false)
+
+    expect(macroReadme).toContain('`319` entities, `1,886` cells')
+    expect(macroReadme).toContain('`1,631 / 212 / 0 / 43 / 0`')
+    expect(macroReadme.includes('`0 / 1,856`')).toBe(false)
+    expect(macroReadme.includes('`1,596 / 207 / 0 / 53 / 0`')).toBe(false)
+
+    expect(auditsReadme).toContain('`10` domains, `319` entities, `0 / 1,886` `unfilled_gap`')
+    expect(auditsReadme.includes('`0 / 1,856`')).toBe(false)
+
+    expect(roboticsReadme).toContain('`2,394/2,394` repo-wide')
+    expect(roboticsReadme.includes('2,389/2,389')).toBe(false)
+
+    expect(peopleReadme).toContain('`2,394 / 2,394` (`100.0%`)')
+    expect(peopleReadme).toContain('`2,117` grounded digests')
+    expect(peopleReadme.includes('2,389 / 2,389')).toBe(false)
+    expect(peopleReadme.includes('`2,112` grounded digests')).toBe(false)
+  })
 })

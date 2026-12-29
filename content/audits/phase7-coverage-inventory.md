@@ -397,8 +397,8 @@
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `content/macro/README.md` | 30,227 B | Academic/non-investment banner | clean | clean | self-index (7 docs + 3 open-cards) |
 | `content/macro/sovereign-debt-fiscal-headroom-1870-2026.md` | 17,284 B | Academic/non-investment banner | clean | clean | content/macro/README.md |
-| `content/macro/demographics-labor-tax-collision-1950-2100.md` | 21,953 B | Academic/non-investment banner | clean | clean | content/macro/README.md |
-| `content/macro/sovereign-defense-floor-1949-2026.md` | 17,380 B | Academic/non-investment banner | clean | clean | content/macro/README.md |
+| `content/macro/demographics-labor-tax-collision-1950-2100.md` | 22,060 B | Academic/non-investment banner | clean | clean | content/macro/README.md |
+| `content/macro/sovereign-defense-floor-1949-2026.md` | 17,471 B | Academic/non-investment banner | clean | clean | content/macro/README.md |
 | `content/macro/china-sovereign-silicon-open-weight-weapon.md` | 19,921 B | Academic/non-investment banner | clean | clean | content/macro/README.md |
 | `content/macro/metascience-tfp-and-critical-minerals-1950-2026.md` | 14,787 B | Academic/non-investment banner | clean | clean | content/macro/README.md |
 | `content/macro/long-duree-geopolitics-and-metascience.md` | 32,607 B | Academic/non-investment banner | clean | clean | content/macro/README.md |

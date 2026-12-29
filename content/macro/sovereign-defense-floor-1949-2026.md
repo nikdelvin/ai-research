@@ -94,7 +94,7 @@ At the June 25, 2025 Hague Summit, NATO Allies committed to **`5%` of GDP annual
 
 | Country | 2025 Milex % GDP | Gap to 3.5% Core (pp) | Gap to 5.0% Total (pp) | 2025 Debt % GDP (`P7.01`) | 2025 Fiscal Headroom Gap (`P7.01`) | 2025 → 2035 OADR (`P7.02`) | 2035 15–64 Index (`2025=100`) | 2025 Narrow Labor Tax (`P7.02`) |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `PL` | **4.50%** | 0.00 | +0.50 | **59.7%** | `null` | 32.03 → 36.67 | 94.95 | 53.47% |
+| `PL` | **4.50%** | 0.00 | +0.50 | **59.7%** | **-3.67%** | 32.03 → 36.67 | 94.95 | 53.47% |
 | `US` | 3.12% | +0.38 | +1.88 | **124.4%** | **-2.97%** | 28.50 → 34.32 | 101.53 | 63.05% |
 | `NO` | 3.28% | +0.22 | +1.72 | 54.0% | +5.77% | 29.36 → 36.68 | 99.68 | 49.86% |
 | `SE` | 2.47% | +1.03 | +2.53 | 34.5% | -0.71% | 33.52 → 37.52 | 103.01 | 61.49% |
@@ -106,7 +106,7 @@ At the June 25, 2025 Hague Summit, NATO Allies committed to **`5%` of GDP annual
 | `IT` | 1.89% | +1.61 | +3.11 | **137.1%** | **-1.45%** | 39.68 → **53.55** | **88.40** | 56.60% |
 | `CA` | 1.63% | +1.87 | +3.37 | **113.6%** | **-1.02%** | 31.29 → 38.09 | 102.91 | 54.62% |
 
-*(Note: Wave 1 backfilled `PL` [`2025` debt `59.7%`, `2026` `66.6%`, `headroom = null` without spliced 10Y yield], `NO`, and `SE` directly from `P7.01` and `P7.02`.)*
+*(Note: Wave 1 backfilled `PL` [`2025` debt `59.7%`, `2026` `66.6%`], `NO`, and `SE` directly from `P7.01` and `P7.02`; Red-Team R2 `D4` added live FRED OECD 10Y `IRLTLT01PLM156N`, populating `PL` `2025` headroom `-3.67%` and `2026` headroom `-3.83%`.)*
 
 ---
 

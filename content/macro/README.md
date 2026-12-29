@@ -91,7 +91,7 @@ Live topology: **`19` nodes (`19/19` audited: `16` Ring 2 + `3` Layer-6 Ring 2B 
 
 ## 5. Ring 3A Master Index — Monographs, Catalog, Waves, Views, Milestones & Papers (`P7.01`–`P7.06` + `W1–W4`)
 
-- **Zero-Gap Epistemic Inventory (`W4`)**: [`phase7-coverage-inventory.md`](../audits/phase7-coverage-inventory.md) via `bun run inventory:phase7` (`10` domains, `314` entities, `1,856` cells — **`0 / 1,856` `unfilled_gap`**, `1,596 / 207 / 0 / 53 / 0`, Validator Pass `4bd`, FAIR `0.7.0-phase7`).
+- **Zero-Gap Epistemic Inventory (`W4`)**: [`phase7-coverage-inventory.md`](../audits/phase7-coverage-inventory.md) via `bun run inventory:phase7` (`10` domains, `319` entities, `1,886` cells — **`0 / 1,886` `unfilled_gap`**, `1,631 / 212 / 0 / 43 / 0`, Validator Pass `4bd`, FAIR `0.7.0-phase7`).
 
 ### 5.1 Ring 3A Monographs (`6` Files) & Long-Waves / STEM Catalog (`1` File)
 
