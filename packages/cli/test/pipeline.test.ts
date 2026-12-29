@@ -19,6 +19,7 @@ import {
   computePhase3SourceIds,
   computePhase4SourceIds,
   computePhase5SourceIds,
+  computePhase6SourceIds,
   mergeStagedRun,
   PrismaTracker,
   stageRun
@@ -6437,12 +6438,13 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     }
   })
 
-  test('Phase 3, Phase 4, and Phase 5 audited sources contain zero synthetic JSON metadata SHA-256 hashes (R8 D1 + P5 W4)', () => {
+  test('Phase 3, Phase 4, Phase 5, and Phase 6 audited sources contain zero synthetic JSON metadata SHA-256 hashes (R8 D1 + P5 W4 + P6 W4)', () => {
     const shaHex = (s: string): string => createHash('sha256').update(s).digest('hex')
     const p3 = computePhase3SourceIds(REPO_ROOT)
     const p4 = computePhase4SourceIds(REPO_ROOT)
     const p5 = computePhase5SourceIds(REPO_ROOT)
-    const auditedIds = new Set<string>([...p3, ...p4, ...p5])
+    const p6 = computePhase6SourceIds(REPO_ROOT)
+    const auditedIds = new Set<string>([...p3, ...p4, ...p5, ...p6])
     const rows = readFileSync(join(REPO_ROOT, 'data', 'observations', 'sources.jsonl'), 'utf-8')
       .split('\n')
       .filter((l) => l.trim().length > 0)
@@ -6478,7 +6480,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
         violations.push(`${row.source_id}: matches synthetic JSON.stringify metadata hash`)
       }
     }
-    expect(checked).toBeGreaterThanOrEqual(915)
+    expect(checked).toBeGreaterThanOrEqual(1206)
     expect(violations).toEqual([])
   })
 
@@ -9119,6 +9121,134 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       }
     } finally {
       db.close()
+    }
+  })
+
+  test('Pass 4aw (Phase 6 W4): hard-fails on 100% stance-shift/README link drop, P6.* bash-$/Paper-VIII hygiene, mechanism coupling, honest-null breaches, and src-p6w1-* synthetic SHA/metadata_only', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p4aw-neg-'))
+    try {
+      copyRepoToTmp(tmp)
+
+      // 1. Remove liang-wenfeng's sole stance-shift row and drop its link from content/people/README.md
+      const shiftPath = join(tmp, 'data', 'people', 'stance-shifts.jsonl')
+      const shiftRows = readFileSync(shiftPath, 'utf-8')
+        .trim()
+        .split('\n')
+        .map((l) => JSON.parse(l) as Record<string, unknown>)
+        .filter((r) => r.figure_id !== 'liang-wenfeng')
+      writeFileSync(shiftPath, `${shiftRows.map((r) => JSON.stringify(r)).join('\n')}\n`, 'utf-8')
+
+      const readmePath = join(tmp, 'content', 'people', 'README.md')
+      writeFileSync(
+        readmePath,
+        readFileSync(readmePath, 'utf-8').replace('./figures/liang-wenfeng.md', './figures/removed-link.md'),
+        'utf-8'
+      )
+
+      // 2. Inject bash-$ corruption and stale "Paper VIII" into a P6.05 finding
+      const findPath = join(tmp, 'data', 'synthesis', 'findings.jsonl')
+      const findRows = readFileSync(findPath, 'utf-8')
+        .trim()
+        .split('\n')
+        .map((l) => JSON.parse(l) as Record<string, unknown>)
+      const p605Finding = findRows.find((r) => r.step_id === 'P6.05')
+      if (p605Finding) {
+        p605Finding.quantitative_effect_summary = `${String(p605Finding.quantitative_effect_summary)} (-.24B Paper VIII)`
+      }
+      writeFileSync(findPath, `${findRows.map((r) => JSON.stringify(r)).join('\n')}\n`, 'utf-8')
+
+      // 3. Drop src-p6* IDs below 10 on mech-founder-concentration-governance-drift
+      const mechPath = join(tmp, 'data', 'synthesis', 'mechanisms.yaml')
+      const mechYaml = readFileSync(mechPath, 'utf-8')
+      let droppedCount = 0
+      const mutatedMech = mechYaml.replace(/^(\s*-\s*src-p6\S+\s*\n)/gm, (line) => {
+        if (droppedCount < 5) {
+          droppedCount += 1
+          return ''
+        }
+        return line
+      })
+      writeFileSync(mechPath, mutatedMech, 'utf-8')
+
+      // 4. Set birth_year: null on sam-altman and affiliated_org_ids: [] on jensen-huang
+      const figPath = join(tmp, 'data', 'people', 'figures.yaml')
+      const figYamlFixed = readFileSync(figPath, 'utf-8')
+        .replace(/(- id:\s*sam-altman[\s\S]*?birth_year:\s*)\d+/, '$1null')
+        .replace(/(- id:\s*jensen-huang[\s\S]*?affiliated_org_ids:\s*)\[[^\]]*\]/, '$1[]')
+      writeFileSync(figPath, figYamlFixed, 'utf-8')
+
+      // 5. Inject synthetic JSON metadata SHA + metadata_only on a src-p6w1-* row
+      const srcPath = join(tmp, 'data', 'observations', 'sources.jsonl')
+      const srcRows = readFileSync(srcPath, 'utf-8')
+        .trim()
+        .split('\n')
+        .map((l) => JSON.parse(l) as Record<string, unknown>)
+      const p6w1 = srcRows.find((r) => typeof r.source_id === 'string' && r.source_id.startsWith('src-p6w1-'))
+      if (p6w1) {
+        p6w1.storage_mode = 'metadata_only'
+        p6w1.content_sha256 = createHash('sha256')
+          .update(
+            JSON.stringify({
+              canonical_url: p6w1.canonical_url,
+              source_kind: p6w1.source_kind,
+              title: p6w1.title,
+              authors_or_org: p6w1.authors_or_org,
+              published_at: p6w1.published_at
+            })
+          )
+          .digest('hex')
+      }
+      writeFileSync(srcPath, `${srcRows.map((r) => JSON.stringify(r)).join('\n')}\n`, 'utf-8')
+
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(
+        rep.errors.some((e) =>
+          e.message.includes(
+            'Pass 4aw 100% stance-shift coverage violation: figure "liang-wenfeng" has 0 stance shifts'
+          )
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some((e) =>
+          e.message.includes('Pass 4aw master index link violation: missing link to "./figures/liang-wenfeng.md"')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some((e) =>
+          e.message.includes('Pass 4aw Paper X P6 hygiene violation: bash-$-corrupted magnitude token')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some((e) =>
+          e.message.includes('Pass 4aw Paper X P6 hygiene violation: stale "Paper VIII" synthesis label detected')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some((e) =>
+          e.message.includes('Pass 4aw mechanism coupling violation: requires >= 10 src-p6* source_ids')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some((e) =>
+          e.message.includes('Pass 4aw honest-null birth_year violation: non-whitelisted figure "sam-altman"')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some((e) =>
+          e.message.includes('Pass 4aw honest-null affiliated_org_ids violation: non-whitelisted figure "jensen-huang"')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some((e) =>
+          e.message.includes('Pass 4aw Phase 6 provenance violation: storage_mode must be "structured_digest_only"')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some((e) => e.message.includes('Pass 4aw Phase 6 zero-synthetic-JSON-SHA guard violation'))
+      ).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
     }
   })
 })

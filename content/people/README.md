@@ -2,10 +2,10 @@
 
 > **Compliance & Epistemic Banner (Goldwater Rule, Anti-Doxxing, Litigation Neutrality & Non-Investment-Advice Notice)**: Every monograph and individual dossier under `content/people/` relies exclusively on **verifiable public records** (SEC EDGAR filings, court dockets, official lab/corporate/agency records, peer-reviewed/arXiv papers, OpenAlex `CC0` citation metadata, and cross-checked Wikipedia public-record articles). Zero armchair clinical diagnoses, zero private contact or residential PII, zero uncited personal gossip, and zero speculative motive imputation. All financial, CapEx, FCF, SBC, and structured-financing metrics are strictly academic economic research — never investment, trading, or legal advice. Zero composite hypocrisy or agency-vs.-structure indices are computed (`pooledCrossTopicHypocrisyScore: null`, `pooledAgencyVsStructureScore: null`).
 
-## 1. Live Ring 3B Canonical Snapshot (Post-Wave-1/Wave-2/Wave-3)
+## 1. Live Ring 3B Canonical Snapshot (Post-Convergence `W1–W4`)
 
 - **Canonical Entities**: **`59`** `key_figures` (`59/59` dedicated 1:1 dossiers under `./figures/<id>.md`, `0` `other-industry` placeholders, `6/59` honest `birth_year: null`, `2/59` honest empty `affiliated_org_ids: []` [`peter-wennink`, `ren-zhengfei`]) · **`117`** directed multiplex `figure_relationships` (`57/59 = 96.6%` connected, `55/57 = 96.5%` Western giant component, `2` isolates [`liang-wenfeng`, `wang-xingxing`], `0/4` China control in giant, `0` cross-West edges) · **`81`** `figure_stance_shifts` (**`59/59 = 100.0%`** figure coverage, `37` `consistent` / `20` `evolved_openly` / `24` `reversed_or_diverged`) · **`14`** Ring 3B `milestones` (`83` repo-wide).
-- **Provenance (`phase6-cards`, Wave 2)**: **`326`** canonical Phase 6 sources (`290` `phase6-cards` targets + `36` shared) across **`2,286 / 2,286` (`100.0%`)** global local `.md` coverage (`274` open-cards incl. `2` Phase 6 Apache-2.0 READMEs + `2,012` grounded digests; `5` honest WAF-403 `null` SHAs preserved; `http://` Bitter Lesson TLS exception preserved).
+- **Provenance & Zero-Gap Lock (`phase6-cards` + `inventory:phase6`, `W2`–`W4`)**: **`326`** canonical Phase 6 sources (`290` `phase6-cards` targets + `36` shared) across **`2,286 / 2,286` (`100.0%`)** global local `.md` coverage (`274` open-cards incl. `2` Phase 6 Apache-2.0 READMEs + `2,012` grounded digests; `5` honest WAF-403 `null` SHAs preserved; `http://` Bitter Lesson TLS exception preserved), locked at **`0 / 3,940` `unfilled_gap`** across `7` domains (`670` entities) in [`phase6-coverage-inventory.md`](../audits/phase6-coverage-inventory.md) and Validator Passes `4aq`–`4aw`.
 - **Paper X Findings & Mechanism**: Findings **`#77–#82`** (`data/synthesis/findings.jsonl`, `#81` bash-`$` FCF corruption repaired in Wave 3) and **`mech-founder-concentration-governance-drift`** (`data/synthesis/mechanisms.yaml`, `+10` Phase 6-owned `src-p6*` citations synced via `phase6-cards --offline`).
 
 ## 2. Six Ring 3B Monographs (`P6.01`–`P6.06`)
@@ -27,6 +27,7 @@
 | `v_figure_relationships` | `#58` | `bun run analyze:people-network [--json]` | Brandes centrality, weakly connected components, `7×7` cohort matrices, `H1–H3` |
 | `v_figure_stance_shifts` | `#59` | `bun run analyze:stance-shifts [--json]` | `7×3` topic & cohort matrices, role splits, `P4.17`/`P4.25`/`P5.03`/`P6.04` couplings, `H1–H3` |
 | `v_figure_agency_structure_panel` | `#60` | `bun run analyze:agency-structure [--json]` | 25-column cross-ring agency-vs.-structure panel (`59/59` rows), 8 counterfactual cases, `H1–H4` |
+| [`phase6-coverage-inventory.md`](../audits/phase6-coverage-inventory.md) | — | `bun run inventory:phase6 [--json] [--write]` | 7-domain Phase 6 epistemic coverage ledger & HTML explorer (`670` entities, `0 / 3,940` `unfilled_gap`) |
 
 ## 4. Individual Figure Dossier Directory (`59 / 59` Dedicated 1:1 Files)
 
@@ -158,5 +159,5 @@
 
 ## 7. Cross-Ring Navigation
 
-- [Ring 2 Macro, Infrastructure & SPOF Master Index](../macro/README.md) · [Ring 2B Embodied AI, Robotics & Labor](../robotics/README.md) · [Ring 4 Audits, Security & Forecast Scorecards](../audits/README.md) · [Tier-1 Model Dossiers](../models/README.md) · [Structural Blockers (`13/13`) & Competing Regimes (`5/5`)](../audits/structural-blockers-and-regimes.md) · [`SPEC.md` §4.4B](../../SPEC.md)
+- [Phase 6 Epistemic Coverage Inventory (`0 / 3,940`)](../audits/phase6-coverage-inventory.md) · [Ring 2 Macro, Infrastructure & SPOF Master Index](../macro/README.md) · [Ring 2B Embodied AI, Robotics & Labor](../robotics/README.md) · [Ring 4 Audits, Security & Forecast Scorecards](../audits/README.md) · [Tier-1 Model Dossiers](../models/README.md) · [Structural Blockers (`13/13`) & Competing Regimes (`5/5`)](../audits/structural-blockers-and-regimes.md) · [`SPEC.md` §4.4B](../../SPEC.md)
 

@@ -40,6 +40,7 @@
     "inventory:ring1b": "bun packages/cli/src/index.ts inventory:ring1b",
     "inventory:phase4": "bun packages/cli/src/index.ts inventory:phase4",
     "inventory:phase5": "bun packages/cli/src/index.ts inventory:phase5",
+    "inventory:phase6": "bun packages/cli/src/index.ts inventory:phase6",
     "runner:status": "bun packages/cli/src/index.ts runner:status",
     "runner:next": "bun packages/cli/src/index.ts runner:next",
     "runner:lock": "bun packages/cli/src/index.ts runner:lock",

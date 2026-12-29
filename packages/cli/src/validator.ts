@@ -7723,6 +7723,449 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     }
   }
 
+  // Pass 4aw: Phase 6 / Ring 3B consolidated convergence lock (7-cohort/topology/100% stance-shift/README index,
+  // milestones & P6.* Paper X hygiene, mechanism coupling, honest-null bounds, and universal src-p6*/src-p6w1-* provenance;
+  // preserves local_path === null validity for Phases 7-11)
+  if (p606Findings.length > 0) {
+    const p4awCohorts = [
+      'foundational_scientist',
+      'frontier_ai_leader',
+      'robotics_leader',
+      'hardware_spof_steward',
+      'hyperscaler_allocator',
+      'capital_vc_broker',
+      'policy_safety_architect'
+    ] as const
+    const p4awRelTypes = [
+      'board_governance_conflict',
+      'capital_investor',
+      'cofounder',
+      'lab_successor',
+      'litigation_adversary',
+      'mentor_protege',
+      'policy_coalition',
+      'supply_chain_dependency'
+    ] as const
+    const p4awPolarities = ['alliance', 'neutral_institutional', 'tension_or_schism'] as const
+    const p4awRequiredSteps = ['P6.01', 'P6.02', 'P6.03', 'P6.04', 'P6.05', 'P6.06'] as const
+    const p4awAllowedNullBirthYear = new Set([
+      'bernt-bornich',
+      'beth-barnes',
+      'doug-ostrover',
+      'ian-hogarth',
+      'karol-hausman',
+      'sergey-levine'
+    ])
+    const p4awAllowedEmptyAffil = new Set(['peter-wennink', 'ren-zhengfei'])
+    const p4awBashDollarRe = /(?:^|[\s(])[+-]?\.\d+[BMKT]\b/
+
+    // 1. Complete 7-Cohort, Topology, 100% Stance-Shift & Master Index Lock
+    const p4awFigureIds = new Set<string>()
+    const p4awSeenCohorts = new Set<string>()
+    for (const row of parsed.key_figures) {
+      if (typeof row.id === 'string' && row.id.length > 0) p4awFigureIds.add(row.id)
+      if (Array.isArray(row.cohorts)) {
+        for (const c of row.cohorts) {
+          if (typeof c === 'string') p4awSeenCohorts.add(c)
+        }
+      }
+    }
+    if (parsed.key_figures.length < 59) {
+      errors.push({
+        pass: 'policy',
+        table: 'key_figures',
+        location: loaded.key_figures.filePath,
+        message: `Pass 4aw 7-cohort lock violation: key_figures count ${parsed.key_figures.length} < 59`
+      })
+    }
+    for (const reqCohort of p4awCohorts) {
+      if (!p4awSeenCohorts.has(reqCohort)) {
+        errors.push({
+          pass: 'policy',
+          table: 'key_figures',
+          location: loaded.key_figures.filePath,
+          message: `Pass 4aw 7-cohort lock violation: missing cohort "${reqCohort}"`
+        })
+      }
+    }
+
+    const p4awSeenRelTypes = new Set<string>()
+    const p4awSeenPolarities = new Set<string>()
+    const p4awConnectedFigs = new Set<string>()
+    for (const row of parsed.figure_relationships) {
+      if (typeof row.relation_type === 'string') p4awSeenRelTypes.add(row.relation_type)
+      if (typeof row.tension_or_alliance === 'string') p4awSeenPolarities.add(row.tension_or_alliance)
+      if (typeof row.source_figure_id === 'string') p4awConnectedFigs.add(row.source_figure_id)
+      if (typeof row.target_figure_id === 'string') p4awConnectedFigs.add(row.target_figure_id)
+    }
+    if (parsed.figure_relationships.length < 117) {
+      errors.push({
+        pass: 'policy',
+        table: 'figure_relationships',
+        location: loaded.figure_relationships.filePath,
+        message: `Pass 4aw topology lock violation: figure_relationships count ${parsed.figure_relationships.length} < 117`
+      })
+    }
+    for (const rt of p4awRelTypes) {
+      if (!p4awSeenRelTypes.has(rt)) {
+        errors.push({
+          pass: 'policy',
+          table: 'figure_relationships',
+          location: loaded.figure_relationships.filePath,
+          message: `Pass 4aw topology lock violation: missing relation_type "${rt}"`
+        })
+      }
+    }
+    for (const pol of p4awPolarities) {
+      if (!p4awSeenPolarities.has(pol)) {
+        errors.push({
+          pass: 'policy',
+          table: 'figure_relationships',
+          location: loaded.figure_relationships.filePath,
+          message: `Pass 4aw topology lock violation: missing tension_or_alliance polarity "${pol}"`
+        })
+      }
+    }
+    if (p4awConnectedFigs.size < 57) {
+      errors.push({
+        pass: 'policy',
+        table: 'figure_relationships',
+        location: loaded.figure_relationships.filePath,
+        message: `Pass 4aw topology lock violation: connected figures ${p4awConnectedFigs.size} < 57`
+      })
+    }
+
+    const p4awShiftedFigs = new Set<string>()
+    for (const row of parsed.figure_stance_shifts) {
+      if (typeof row.figure_id === 'string' && row.figure_id.length > 0) p4awShiftedFigs.add(row.figure_id)
+    }
+    if (parsed.figure_stance_shifts.length < 81) {
+      errors.push({
+        pass: 'policy',
+        table: 'figure_stance_shifts',
+        location: loaded.figure_stance_shifts.filePath,
+        message: `Pass 4aw 100% stance-shift coverage violation: figure_stance_shifts count ${parsed.figure_stance_shifts.length} < 81`
+      })
+    }
+    for (const fid of p4awFigureIds) {
+      if (!p4awShiftedFigs.has(fid)) {
+        errors.push({
+          pass: 'policy',
+          table: 'figure_stance_shifts',
+          location: `${loaded.figure_stance_shifts.filePath}#${fid}`,
+          message: `Pass 4aw 100% stance-shift coverage violation: figure "${fid}" has 0 stance shifts`
+        })
+      }
+    }
+
+    const p4awReadmeRelPath = 'content/people/README.md'
+    const p4awReadmeAbs = join(rootDir, p4awReadmeRelPath)
+    if (!existsSync(p4awReadmeAbs)) {
+      errors.push({
+        pass: 'policy',
+        table: 'key_figures',
+        location: p4awReadmeRelPath,
+        message: `Pass 4aw master index disk lock violation: missing "${p4awReadmeRelPath}"`
+      })
+    } else {
+      const readmeText = readFileSync(p4awReadmeAbs, 'utf-8')
+      if (Buffer.byteLength(readmeText, 'utf-8') < 2000) {
+        errors.push({
+          pass: 'policy',
+          table: 'key_figures',
+          location: p4awReadmeRelPath,
+          message: `Pass 4aw master index size violation: "${p4awReadmeRelPath}" is under 2,000 bytes`
+        })
+      }
+      if (/file:\/\/\/(?:Users|home)\//i.test(readmeText)) {
+        errors.push({
+          pass: 'policy',
+          table: 'key_figures',
+          location: p4awReadmeRelPath,
+          message: 'Pass 4aw master index local-URI violation: contains forbidden file:///(Users|home)/ URI'
+        })
+      }
+      if (hasDisallowedControlOrReplacementChar(readmeText)) {
+        errors.push({
+          pass: 'policy',
+          table: 'key_figures',
+          location: p4awReadmeRelPath,
+          message: 'Pass 4aw master index encoding violation: disallowed U+FFFD or ASCII control character detected'
+        })
+      }
+      const readmeClinHit = readmeText.match(goldwaterClinicalRe)
+      if (readmeClinHit) {
+        errors.push({
+          pass: 'policy',
+          table: 'key_figures',
+          location: p4awReadmeRelPath,
+          message: `Pass 4aw master index Goldwater-Rule clinical-diagnosis violation: forbidden term "${readmeClinHit[0]}"`
+        })
+      }
+      const readmePiiHit = readmeText.match(piiEmailRe) ?? readmeText.match(piiSsnRe) ?? readmeText.match(piiPhoneRe)
+      if (readmePiiHit) {
+        errors.push({
+          pass: 'policy',
+          table: 'key_figures',
+          location: p4awReadmeRelPath,
+          message: `Pass 4aw master index Goldwater-Rule PII guard violation: forbidden private pattern "${readmePiiHit[0]}"`
+        })
+      }
+      for (const fid of p4awFigureIds) {
+        if (!readmeText.includes(`./figures/${fid}.md`)) {
+          errors.push({
+            pass: 'policy',
+            table: 'key_figures',
+            location: p4awReadmeRelPath,
+            message: `Pass 4aw master index link violation: missing link to "./figures/${fid}.md"`
+          })
+        }
+      }
+    }
+
+    // 2. Ring 3B Milestones & Paper X P6.01-P6.06 Hygiene Lock
+    const p4awMilestones = parsed.milestones.filter((row) => {
+      const linked = Array.isArray(row.linked_entity_ids) ? row.linked_entity_ids : []
+      const linkedMatch = linked.some((item) => typeof item === 'string' && p4awFigureIds.has(item))
+      const sid = typeof row.source_id === 'string' ? row.source_id : ''
+      return linkedMatch || sid.startsWith('src-p6')
+    })
+    if (p4awMilestones.length < 14) {
+      errors.push({
+        pass: 'policy',
+        table: 'milestones',
+        location: loaded.milestones.filePath,
+        message: `Pass 4aw Ring 3B milestones lock violation: requires >= 14 Ring 3B milestones (got ${p4awMilestones.length})`
+      })
+    }
+
+    const p4awP6Findings = parsed.synthesis_findings.filter(
+      (row) => typeof row.step_id === 'string' && row.step_id.startsWith('P6.')
+    )
+    if (p4awP6Findings.length < 6) {
+      errors.push({
+        pass: 'policy',
+        table: 'synthesis_findings',
+        location: `${loaded.synthesis_findings.filePath}#P6.*`,
+        message: `Pass 4aw Paper X P6 findings lock violation: requires >= 6 P6.* findings (got ${p4awP6Findings.length})`
+      })
+    }
+    const p4awSeenSteps = new Set<string>()
+    for (let i = 0; i < p4awP6Findings.length; i += 1) {
+      const row = p4awP6Findings[i]
+      if (!row) continue
+      const fid = String(row.finding_id ?? i)
+      const loc = `${loaded.synthesis_findings.filePath}#${fid}`
+      const stepId = typeof row.step_id === 'string' ? row.step_id : ''
+      p4awSeenSteps.add(stepId)
+      const srcIds = Array.isArray(row.source_ids)
+        ? row.source_ids.filter((v): v is string => typeof v === 'string' && v.trim().length > 0)
+        : []
+      const counterEv =
+        typeof row.counter_evidence_and_limits === 'string' ? row.counter_evidence_and_limits.trim() : ''
+      const falsify = typeof row.falsification_trigger === 'string' ? row.falsification_trigger.trim() : ''
+      if (srcIds.length < 1 || counterEv.length === 0 || falsify.length === 0) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: loc,
+          message:
+            'Pass 4aw Paper X P6 hygiene violation: requires >= 1 source_ids, non-empty counter_evidence_and_limits, and non-empty falsification_trigger'
+        })
+      }
+      for (const [k, v] of Object.entries(row)) {
+        if (typeof v !== 'string') continue
+        if (p4awBashDollarRe.test(v)) {
+          errors.push({
+            pass: 'policy',
+            table: 'synthesis_findings',
+            location: `${loc}.${k}`,
+            message: `Pass 4aw Paper X P6 hygiene violation: bash-$-corrupted magnitude token in "${v.slice(0, 120)}"`
+          })
+        }
+        if (v.includes('Paper VIII')) {
+          errors.push({
+            pass: 'policy',
+            table: 'synthesis_findings',
+            location: `${loc}.${k}`,
+            message: 'Pass 4aw Paper X P6 hygiene violation: stale "Paper VIII" synthesis label detected'
+          })
+        }
+      }
+    }
+    for (const reqStep of p4awRequiredSteps) {
+      if (!p4awSeenSteps.has(reqStep)) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: `${loaded.synthesis_findings.filePath}#${reqStep}`,
+          message: `Pass 4aw Paper X P6 findings lock violation: missing finding for "${reqStep}"`
+        })
+      }
+    }
+
+    // 3. Cross-Ring Mechanism Ring 3B Coupling Lock
+    const p4awMech = parsed.cross_ring_mechanisms.find(
+      (row) => row.id === 'mech-founder-concentration-governance-drift'
+    )
+    if (!p4awMech) {
+      errors.push({
+        pass: 'policy',
+        table: 'cross_ring_mechanisms',
+        location: `${loaded.cross_ring_mechanisms.filePath}#mech-founder-concentration-governance-drift`,
+        message: 'Pass 4aw mechanism coupling violation: missing "mech-founder-concentration-governance-drift"'
+      })
+    } else {
+      const mechSrcIds = Array.isArray(p4awMech.source_ids)
+        ? p4awMech.source_ids.filter((v): v is string => typeof v === 'string' && v.trim().length > 0)
+        : []
+      const p6MechCount = mechSrcIds.filter((sid) => sid.startsWith('src-p6')).length
+      const counterNotes =
+        typeof p4awMech.counter_mechanism_notes === 'string' ? p4awMech.counter_mechanism_notes.trim() : ''
+      if (p6MechCount < 10) {
+        errors.push({
+          pass: 'policy',
+          table: 'cross_ring_mechanisms',
+          location: `${loaded.cross_ring_mechanisms.filePath}#mech-founder-concentration-governance-drift`,
+          message: `Pass 4aw mechanism coupling violation: requires >= 10 src-p6* source_ids (got ${p6MechCount})`
+        })
+      }
+      if (counterNotes.length === 0) {
+        errors.push({
+          pass: 'policy',
+          table: 'cross_ring_mechanisms',
+          location: `${loaded.cross_ring_mechanisms.filePath}#mech-founder-concentration-governance-drift`,
+          message: 'Pass 4aw mechanism coupling violation: counter_mechanism_notes must be non-empty'
+        })
+      }
+    }
+
+    // 4. Honest-Null Boundary Guard (key_figures)
+    for (const row of parsed.key_figures) {
+      const fid = typeof row.id === 'string' ? row.id : ''
+      const loc = `${loaded.key_figures.filePath}#${fid}`
+      if (row.birth_year === null && !p4awAllowedNullBirthYear.has(fid)) {
+        errors.push({
+          pass: 'policy',
+          table: 'key_figures',
+          location: loc,
+          message: `Pass 4aw honest-null birth_year violation: non-whitelisted figure "${fid}" has birth_year = null`
+        })
+      }
+      const affil = Array.isArray(row.affiliated_org_ids) ? row.affiliated_org_ids : []
+      if (affil.length === 0 && !p4awAllowedEmptyAffil.has(fid)) {
+        errors.push({
+          pass: 'policy',
+          table: 'key_figures',
+          location: loc,
+          message: `Pass 4aw honest-null affiliated_org_ids violation: non-whitelisted figure "${fid}" has empty affiliated_org_ids`
+        })
+      }
+    }
+
+    // 5. Phase 6 Universal Zero-Synthetic-JSON-SHA & src-p6w1-* Provenance Guard
+    const p4awAllSourceIds = new Set<string>()
+    const addP4awRef = (row: ParsedRow): void => {
+      for (const field of [
+        'source_id',
+        'independent_source_id',
+        'source_ids',
+        'primary_source_ids',
+        'secondary_source_ids'
+      ] as const) {
+        const val = row[field]
+        if (typeof val === 'string' && val.length > 0) p4awAllSourceIds.add(val)
+        else if (Array.isArray(val)) {
+          for (const item of val) {
+            if (typeof item === 'string' && item.length > 0) p4awAllSourceIds.add(item)
+          }
+        }
+      }
+    }
+    for (const row of parsed.key_figures) addP4awRef(row)
+    for (const row of parsed.figure_relationships) addP4awRef(row)
+    for (const row of parsed.figure_stance_shifts) addP4awRef(row)
+    for (const row of p4awP6Findings) addP4awRef(row)
+    for (const row of p4awMilestones) addP4awRef(row)
+    for (const src of parsed.sources) {
+      if (typeof src.source_id === 'string' && src.source_id.startsWith('src-p6')) {
+        p4awAllSourceIds.add(src.source_id)
+      }
+    }
+
+    const p4awUrlCounts = new Map<string, number>()
+    for (const src of parsed.sources) {
+      if (typeof src.canonical_url === 'string' && src.canonical_url.length > 0) {
+        p4awUrlCounts.set(src.canonical_url, (p4awUrlCounts.get(src.canonical_url) ?? 0) + 1)
+      }
+    }
+    for (let i = 0; i < parsed.sources.length; i += 1) {
+      const row = parsed.sources[i]
+      if (!row) continue
+      const sid = String(row.source_id ?? i)
+      if (!p4awAllSourceIds.has(sid)) continue
+      const loc = `${loaded.sources.filePath}#${sid}`
+      const url = typeof row.canonical_url === 'string' ? row.canonical_url : ''
+      if ((p4awUrlCounts.get(url) ?? 0) > 1) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4aw Phase 6 provenance violation: duplicate canonical_url "${url}" collides with another source row`
+        })
+      }
+      let isBareRoot = false
+      try {
+        const parsedUrl = new URL(url)
+        isBareRoot =
+          parsedUrl.pathname === '/' || parsedUrl.pathname === '/press/' || parsedUrl.pathname === '/investors/'
+      } catch {
+        isBareRoot = true
+      }
+      if (isBareRoot) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4aw Phase 6 provenance violation: bare-root canonical_url "${url}"`
+        })
+      }
+      const p4awValidMode =
+        row.storage_mode === 'structured_digest_only' ||
+        (row.storage_mode === 'full_markdown_snapshot' && PERMISSIVE_SNAPSHOT_SET.has(String(row.license_spdx ?? '')))
+      if (!p4awValidMode) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4aw Phase 6 provenance violation: storage_mode must be "structured_digest_only" or permissive "full_markdown_snapshot" (got "${String(row.storage_mode)}" with license "${String(row.license_spdx ?? '')}")`
+        })
+      }
+      if (typeof row.content_sha256 === 'string') {
+        const syntheticHash = createHash('sha256')
+          .update(
+            JSON.stringify({
+              canonical_url: row.canonical_url,
+              source_kind: row.source_kind,
+              title: row.title,
+              authors_or_org: row.authors_or_org,
+              published_at: row.published_at
+            })
+          )
+          .digest('hex')
+        if (row.content_sha256 === syntheticHash) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message:
+              'Pass 4aw Phase 6 zero-synthetic-JSON-SHA guard violation: content_sha256 matches synthetic JSON.stringify metadata hash'
+          })
+        }
+      }
+    }
+  }
+
   const totalRows = Object.values(counts).reduce((acc, n) => acc + n, 0)
 
   return {
