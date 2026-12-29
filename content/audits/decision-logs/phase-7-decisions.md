@@ -1,6 +1,6 @@
 # Phase 7 Autonomous `/grill-me` Decision Log
 
-> **Total Logged Decisions**: `15` across `3` step(s) · **User Overrides Applied**: `0` · **Schema-Impacting Choices**: `0`  
+> **Total Logged Decisions**: `20` across `4` step(s) · **User Overrides Applied**: `0` · **Schema-Impacting Choices**: `0`  
 > **Audit Policy**: Every architectural, schema, inclusion, or methodology fork encountered during autonomous Phase 7 execution is recorded here with all options considered, the auto-selected `(Recommended)` choice, and its scientific rationale. Reply on the Phase 7 Gmail thread with `OVERRIDE <STEP_ID>: <instruction>` or `REDO <STEP_ID>` to revise any choice.
 
 ## `P7.01` (5 decisions)
@@ -173,4 +173,61 @@
 - **Chosen Option**: Add Validator Pass 4az (26 entities, >=1,500 rows, zero empty rows, US/GLOBAL/UA unit bounds, AE 2015-2025 / RU <=1991 / GLOBAL 1991 null locks, pledge/horizon flow bound, src-p703-* hygiene, dossier/Finding #85 lock + 6 negative tests), append live-joined View #63 v_sovereign_defense_floor (63->64 JSON exports, live corporate_financials FY2021-FY2025 annual + TTM-2026 CapEx, P7.01/P7.02 joins, zero synthetic grand mean), and add sipri-defense.test.ts with 0-diff offline replay
 - **Rationale**: Pass 4az mechanically prevents every empirically observed SIPRI v1.2 failure mode ($M/$B scaling, decimal/% scaling, blank-Notes shifts, AE/RU/GLOBAL breaks, and pledge leakage), while live SQL joins keep Sovereign Defense Floor ratios synchronized with future sec-edgar updates.
 - **Affected Files**: `packages/cli/src/validator.ts`, `packages/cli/src/db-builder.ts`, `packages/cli/test/pipeline.test.ts`, `packages/pipeline/test/sipri-defense.test.ts`
+
+## `P7.04` (5 decisions)
+
+### P7.04-Q1: Additive parallel-stack schema on SupplyChainChokepointSchema vs. 19-node DAG and Phase 4-6 boundary lock
+- **Recorded**: `2026-12-29T08:59:30.000Z` · **Reversibility**: `moderate`
+- **Question**: How should P7.04 add China domestic substitution assessments across all 19 SPOF nodes without mutating certified Phase 4-6 fields, phase4-coverage-inventory.md, or the 19-node / 24-edge DAG?
+- **Options Considered**:
+  - Keep DATASET_MANIFEST.length === 59, the 19-node / 24-edge DAG, primary_source_ids, annual_capacity_ceiling, lead_time_*, halt_months_*, and last_audited_at byte-untouched; add 6 backward-compatible nullable/defaulted china_parallel_* fields (incl. china_parallel_source_ids FK ignored by extractRowSourceIds) to SupplyChainChokepointSchema and manifest.ts FTS5, and populate all 19/19 nodes preserving # Layer YAML comments **[CHOSEN]**
+  - Append src-p704-* IDs into primary_source_ids and edit annual_capacity_ceiling/notes/last_audited_at, churning certified Phase 4 cards and phase4-inventory.test.ts (sources: 652)
+  - Add new China-only nodes (smic-duv, cxmt-hbm, smee-litho) to supply-chokepoints.yaml, breaking locked 19-node / 24-edge DAG assertions across spof-dag-analysis.test.ts and phase4/5 inventories
+- **Chosen Option**: Keep DATASET_MANIFEST.length === 59, the 19-node / 24-edge DAG, primary_source_ids, annual_capacity_ceiling, lead_time_*, halt_months_*, and last_audited_at byte-untouched; add 6 backward-compatible nullable/defaulted china_parallel_* fields (incl. china_parallel_source_ids FK ignored by extractRowSourceIds) to SupplyChainChokepointSchema and manifest.ts FTS5, and populate all 19/19 nodes preserving # Layer YAML comments
+- **Rationale**: extractRowSourceIds() in phase4-cards.ts strictly enumerates source_id, independent_source_id, source_ids, primary_source_ids, and secondary_source_ids — so dedicated china_parallel_source_ids keeps Phase 7 provenance mechanically isolated from certified Phase 4-6 inventories (sources: 652, 0 unfilled_gap, byte-identical phase4-coverage-inventory.md) while keeping DATASET_MANIFEST.length === 59 and enriching all 19/19 nodes for FTS5 and View #64.
+- **Affected Files**: `packages/schema/src/history.ts`, `packages/schema/src/manifest.ts`, `packages/schema/test/schema.test.ts`, `data/geopolitics/supply-chokepoints.yaml`
+
+### P7.04-Q2: append_only defense-budgets.jsonl def-cn-2026 sovereign compute accounting and sipri-defense 0-diff isolation
+- **Recorded**: `2026-12-29T08:59:30.000Z` · **Reversibility**: `easy`
+- **Question**: How should P7.04 record China's central sovereign semiconductor/AI capital (Big Fund III CNY 344B, National AI Fund CNY 60B) alongside classified PLA AI budgets and Huawei corporate R&D (CNY 192.3B) in append_only defense-budgets.jsonl?
+- **Options Considered**:
+  - Leave def-cn-1989..2025 byte-untouched (0-diff sipri-defense offline replay) and append strictly def-cn-2026 with honest null SIPRI milex and PLA defense-AI lines, verified central multi-year equity pledges annualized under <= pledge/horizon + 0.5, explicit scope notes separating provincial/LGFV funds and Huawei CNY 192.3B R&D, and src-p704-* citations **[CHOSEN]**
+  - Fold full multi-year CNY 344B + CNY 60B principal plus provincial headlines and Huawei R&D directly into single-year 2026 sovereign_compute_fund_usd_b, violating Pass 4az annualized-flow math
+  - Backfill def-cn-2024 or def-cn-2025 in place, breaking append_only immutability and sipri-defense offline replay
+- **Chosen Option**: Leave def-cn-1989..2025 byte-untouched (0-diff sipri-defense offline replay) and append strictly def-cn-2026 with honest null SIPRI milex and PLA defense-AI lines, verified central multi-year equity pledges annualized under <= pledge/horizon + 0.5, explicit scope notes separating provincial/LGFV funds and Huawei CNY 192.3B R&D, and src-p704-* citations
+- **Rationale**: Preserving def-cn-1989..2025 keeps sipri-defense 0-diff offline replayable and honors temporal immutability, while separating multi-year equity-fund principal from annualized fiscal flows obeys P7.03 stock-flow discipline and prevents overstating disclosed Chinese sovereign AI spending.
+- **Affected Files**: `data/geopolitics/defense-budgets.jsonl`, `packages/cli/src/validator.ts`
+
+### P7.04-Q3: Deterministic analyzer analyze:china-stack, SQLite View #64 v_china_parallel_stack_audit and econometric guards
+- **Recorded**: `2026-12-29T08:59:30.000Z` · **Reversibility**: `easy`
+- **Question**: How should P7.04 expose repeatable quantitative China-stack and open-weight pricing metrics while preventing incomplete 2026-Q3/Q4 chip quarters, :free zero-dollar tiers, and pooled-ECI distortion?
+- **Options Considered**:
+  - Build zero-dep packages/cli/src/china-stack-analysis.ts (bun run analyze:china-stack --json + unit tests) and append SQLite View #64 v_china_parallel_stack_audit (64 SQL / 65 JSON exports) enforcing complete 6-vendor chip_supply quarters (2024-Q1..2026-Q2), paid-only pricing_perf (>0 blended_3to1_usd, non-sentinel), pooledGrandMean: null, stratified ECI bands (125-134.9 to 165+), L2->L1 license counts, and symmetric H1-H3 verdicts **[CHOSEN]**
+  - Compute summary ratios ad hoc once in Markdown without a CLI analyzer or SQLite view
+  - Report a single pooled China-vs-West API price discount % across all ECI >= 125 models, masking the uncontested 165+ Western frontier
+- **Chosen Option**: Build zero-dep packages/cli/src/china-stack-analysis.ts (bun run analyze:china-stack --json + unit tests) and append SQLite View #64 v_china_parallel_stack_audit (64 SQL / 65 JSON exports) enforcing complete 6-vendor chip_supply quarters (2024-Q1..2026-Q2), paid-only pricing_perf (>0 blended_3to1_usd, non-sentinel), pooledGrandMean: null, stratified ECI bands (125-134.9 to 165+), L2->L1 license counts, and symmetric H1-H3 verdicts
+- **Rationale**: Pinning complete 6-vendor chip quarters and paid-only API pricing eliminates the two largest silent selection biases in the live DB (2026-Q3/Q4 missing vendors and :free routing tiers), while stratified ECI bands and pooledGrandMean: null mirror Phase 4-6 statistical rigor.
+- **Affected Files**: `packages/cli/src/china-stack-analysis.ts`, `packages/cli/test/china-stack-analysis.test.ts`, `packages/cli/src/index.ts`, `packages/cli/src/db-builder.ts`, `packages/cli/test/pipeline.test.ts`, `package.json`
+
+### P7.04-Q4: Fresh src-p704-* provenance, PRISMA log, balanced dossier (5 counter-evidence pillars) and Paper X Finding #86
+- **Recorded**: `2026-12-29T08:59:30.000Z` · **Reversibility**: `easy`
+- **Question**: How should P7.04 isolate provenance without touching mechanisms.yaml or certified Phase 2-6 tables/cards while balancing export-control retardation vs. parallel-stack acceleration and open-weight margin compression?
+- **Options Considered**:
+  - Cache 12-16 fresh HTTP 200 non-colliding src-p704-* metadata_only sources (dup_urls = 4 exact, 0 synthetic SHAs, 0 WAF bypasses, 0 edits to mechanisms.yaml or Phase 2-6), append 1 PRISMA log (144->145), author SQLite-anchored china-sovereign-silicon-open-weight-weapon.md w/ 5 steelmanned bidirectional counter-evidence pillars + 2027-2030 falsification table, and append Finding #86 (cross_ring_paradox, E4_EMPIRICAL_FORENSIC, src-p704-* isolated) **[CHOSEN]**
+  - Reuse existing src-bis-fr-*, src-reuters-china-euv-prototype-2025, and src-china-big-fund-summary-2026 inside Finding #86 and mutate mech-spof-geopolitics-vs-defense-floor
+  - Frame P7.04 strictly as a one-sided export-control success or failure narrative without bidirectional counter-evidence pillars or falsification thresholds
+- **Chosen Option**: Cache 12-16 fresh HTTP 200 non-colliding src-p704-* metadata_only sources (dup_urls = 4 exact, 0 synthetic SHAs, 0 WAF bypasses, 0 edits to mechanisms.yaml or Phase 2-6), append 1 PRISMA log (144->145), author SQLite-anchored china-sovereign-silicon-open-weight-weapon.md w/ 5 steelmanned bidirectional counter-evidence pillars + 2027-2030 falsification table, and append Finding #86 (cross_ring_paradox, E4_EMPIRICAL_FORENSIC, src-p704-* isolated)
+- **Rationale**: Dedicated src-p704-* isolation mirrors P7.01-P7.03, preserving dup_urls = 4 and certified Phase 2-6 inventories with zero churn. Framing Finding #86 as a cross_ring_paradox captures both immediate binding silicon lag and simultaneous parallel-stack/open-weight margin compression below ECI 165 without partisan framing.
+- **Affected Files**: `data/observations/sources.jsonl`, `data/audits/prisma-logs.jsonl`, `data/synthesis/findings.jsonl`, `content/macro/china-sovereign-silicon-open-weight-weapon.md`, `ATTRIBUTION.md`, `AGENTS.md`, `ROADMAP.md`
+
+### P7.04-Q5: Mechanical Validator Pass 4ba, 6 negative unit tests and cross-phase non-regression gate
+- **Recorded**: `2026-12-29T08:59:30.000Z` · **Reversibility**: `easy`
+- **Question**: Which mechanical CI checks should lock P7.04 invariants across supply_chokepoints, def-cn-2026, src-p704-* sources, the dossier, and Finding #86?
+- **Options Considered**:
+  - Add standalone Validator Pass 4ba (+ 6 negative unit tests in pipeline.test.ts) enforcing 19/19 china_parallel_* completeness/gap ordering/src-p704-* linkage, def-cn-2026 honest nulls and annualized-flow math, >= 12 clean SHA-256 src-p704-* sources, dossier disk/encoding/anti-bash-$ lock, and Finding #86 isolation + counter-evidence/falsification fields, gated with cross-phase tests and 0-diff offline replays (sipri-defense, phase4-cards) **[CHOSEN]**
+  - Rely solely on base Zod validation without Pass 4ba invariants or negative unit tests
+  - Fold P7.04 checks into existing Pass 4u or Pass 4az, coupling Phase 4/P7.03 failure modes with P7.04 parallel-stack auditing
+- **Chosen Option**: Add standalone Validator Pass 4ba (+ 6 negative unit tests in pipeline.test.ts) enforcing 19/19 china_parallel_* completeness/gap ordering/src-p704-* linkage, def-cn-2026 honest nulls and annualized-flow math, >= 12 clean SHA-256 src-p704-* sources, dossier disk/encoding/anti-bash-$ lock, and Finding #86 isolation + counter-evidence/falsification fields, gated with cross-phase tests and 0-diff offline replays (sipri-defense, phase4-cards)
+- **Rationale**: A dedicated Pass 4ba mirrors P7.01 (4ax), P7.02 (4ay), and P7.03 (4az), keeping failure diagnostics crisp and automatically catching regressions in china_parallel_* coverage, def-cn-2026 null/flow discipline, provenance hygiene, and bash-$ corruption in CI.
+- **Affected Files**: `packages/cli/src/validator.ts`, `packages/cli/test/pipeline.test.ts`
 
