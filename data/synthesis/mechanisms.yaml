@@ -753,21 +753,66 @@
     Asymmetric biological vs. silicon bottlenecks steer AI investment and talent toward symbolic reasoning, code,
     and high-throughput text synthesis first, exposing human users to both Extended-Mind synergy gains and
     cognitive-offloading / junior-skill atrophy risks when verification lags generation speed.
-  quantified_elasticity_or_threshold: null
+  quantified_elasticity_or_threshold: >-
+    12 peer-reviewed brain_subsystems span 5.02 OOM (~5,000 yr formal math to ~520M yr chemosensation); exact
+    18,480-partition permutation yields Spearman rho=+0.7866 (one-sided p=0.002219, two-sided p=0.004275; LOO
+    [0.7253, 0.8663]; Kendall tau_b=+0.6841; genomic-prior rho=+0.8474; log-log latency rho=-0.6316). Intercept OLS:
+    1-factor log10(onset) R^2=0.7931 (p=0.000103); true 6/2/4 2-factor [1, log10(onset), physical_actuation_flag]
+    R^2=0.9369 (adjR^2=0.9229, beta_phys=+0.9066, p=0.001429); non-tautological 4-row strict motor/navigation
+    sensitivity R^2=0.8623 (beta_strict=+0.5198, p=0.0622); 3-factor collinearity beta_gen=-0.1134 (p=0.6712).
+    59 canonical human_ai_bandwidth rows (12/12 subsystems linked: 16 paired + 25 human_only_baseline + 18
+    signed_rct_effect_pct; 11/11 categories, 6/6 units): silicon symbolic output hits 2.9502x-10,133.75x (bits/s)
+    and 3.9706x-6,089.54x (wpm; 25.0x QWERTY typing flagged as symbolic) vs. humans 5.0x-21.4x faster at
+    interactive ms latency (0.2000x/0.0467x), RULER 128K 44.5% (0.4944x), and 70.0x GB300 GPU-TGP power-cost
+    penalty (1,400 W / 20 W = 0.0143x efficiency, NOT speedup). Genomic bottleneck: 88.1-656.3 TB neocortical
+    connectome exceeds 763.8 MB raw T2T-CHM13 DNA by 1.15e5x-8.59e5x and 25.2-81.7 MB Zoonomia DNA by
+    1.08e6x-2.60e7x (vs. 50T tokens / 232.67 MW training peak = 11,633,500x brain power). Cognitive prosthetics
+    split 9+/9- (+4.4 pp to +133.3% vs. -6.0 pp to -38.8 pp; Vaccaro 2024 Hedges' g=-0.23). Embodied Ring 2B
+    coupling: 27 VLAs (7/27 teleop, 1/27 sim 9.4x, 3/27 S2/S1 12x-125x, 0/27 continuous intervention %), 13
+    humanoids (2-5 hr battery, 1,040x Optimus gap). Ring 3C forecasts: 27 cognitive_bandwidth_and_bci rows
+    (17 prereg + 10 ext, 5 balanced resolved base rate 0.600, meanBrier=0.304983, zero grand mean).
   linked_blocker_ids:
     - blk/continual-online-learning
     - blk/physical-wetlab-latency
+    - blk/verification-gap
   favors_regime_ids:
     - regime-b-jagged-tool-ai
     - regime-c-multi-wave-scurves
   opposes_regime_ids:
     - regime-a-fast-rsi
   counter_mechanism_notes: >-
-    Cortical plasticity, rapid literacy acquisition, and emerging sim-to-real VLA robotics policies narrow parts of
-    the genomic-prior gap; moreover, real-world developer RCTs show cognitive offloading can slow experts or mask
-    rework overhead rather than producing monotonic human-AI synergy.
-  empirical_status: structural_hypothesis
-  source_ids: []
+    Six steelmanned counter-evidence pillars bound evolutionary determinism: (1) small-n=12 ordinal labels carry
+    class-boundary tautology risk (mitigated via exact 18,480-partition permutation, LOO jackknife, and 4-row strict
+    motor sensitivity p=0.0622); (2) ancient feedforward sensory circuits (210 Myr auditory spatial, 60 Myr ventral
+    vision) are already mixed_transitional; (3) cortical plasticity (Arcaro 2017 face-deprivation, Bedny 2011/2017
+    blind V1 recycling, Saffran 1996 infant statistical learning, SAYCam/BabyLM), Silver 2021 Reward-is-Enough,
+    GR00T N1 9.4x sim ratio, and Helix 02 1,000 Hz motor loops narrow parts of the prior gap; (4) sparse MoE
+    GPU-TGP-only serving (DeepSeek-R1 13.68 bits/J, gpt-oss-120b 36.95 bits/J) exceeds whole-brain 1.96 bits/J
+    speech despite dense Llama-3.1-405B trailing at 1.00 bits/J and excluding host/PUE overhead; (5) humans win
+    interactive latency (5.0x-21.4x) and 128K RULER retention (44.5% vs. 90%), and QWERTY typing (25x) is a
+    symbolic interface rather than 3D tactile manipulation; and (6) identical LLMs produce +127%-+133.3% scaffolded
+    gains (Bastani 2025 GPT Tutor, Kestin 2025) versus -15.4% to -38.8 pp unguarded atrophy/miscalibration
+    depending on verification-loop UX. Structural offloading explanations never excuse fiduciary accountability.
+  empirical_status: empirically_observed
+  source_ids:
+    - src-p801-zador-2019
+    - src-p801-dehaene-cohen-2007
+    - src-p801-coupe-2019
+    - src-p801-brysbaert-2019
+    - src-p801-zheng-meister-2024
+    - src-p801-fedorenko-2024-nat
+    - src-p802-mlperf-v60-results
+    - src-p802-deepseek-r1-2025
+    - src-p803-nurk-2022
+    - src-p803-shuvaev-2024
+    - src-p804-clark-chalmers-1998
+    - src-p804-bastani-2025
+    - src-p804-becker-metr-2025
+    - src-p804-vaccaro-2024
+    - src-p805-moravec-1980
+    - src-p805-shannon-1948
+    - src-p806-willett-2023-speech
+    - src-p806-kaifosh-2025-semg
 
 - id: mech-performative-niche-construction-power-ess
   name: Performative Niche Construction and Power-Accumulating Evolutionary Equilibrium

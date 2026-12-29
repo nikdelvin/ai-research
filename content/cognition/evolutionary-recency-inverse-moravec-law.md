@@ -1,11 +1,11 @@
 # Formalizing & Testing the Evolutionary-Recency Inverse-Moravec Law (`P8.05`)
 
-> **Compliance Banner — Neurobiological Precision, Anti-Pop-Science & Anti-Pooling Mandate (`SPEC.md` §9.5, `AGENTS.md` §4)**
+> **Compliance Banner — Neurobiological Precision, Anti-Pop-Science, Anti-Pooling & Academic Non-Investment-Advice Mandate (`SPEC.md` §9.5, `AGENTS.md` §4)**
 >
 > - **Zero Cross-Unit Composite Index**: `pooledInverseMoravecScore: null`. Ordinal polarity scores (`{-1, 0, +1}`), symbolic throughput (`bits/s`, `wpm`), latency (`ms`), retrieval accuracy (`pct_accuracy`), thermal power draw (`watts`), VLA loop frequencies (`Hz`), and signed cognitive-prosthetic RCT effects (`effect_pct`) are reported strictly in their native units.
-> - **Peer-Reviewed Evolutionary Grounding**: Every onset estimate preserves paleoneurobiological `low`–`high` uncertainty bounds (`1.12x–15.0x` spans). Popular simplifications lacking empirical basis are excluded; structural explanations are strictly separated from legal, fiduciary, or safety accountability.
+> - **Peer-Reviewed Evolutionary Grounding & Non-Investment-Advice**: Every onset estimate preserves paleoneurobiological `low`–`high` uncertainty bounds (`1.12x–15.0x` spans). Popular simplifications lacking empirical basis are excluded; structural explanations are strictly separated from legal, fiduciary, or safety accountability. Zero investment advice is implied.
 > - **Live SQLite Anchoring**: Every empirical value below is verified directly against `dist/ai-research.sqlite` (`v_cognition_inverse_moravec_panel`, `v_human_ai_bandwidth`, `v_embodied_vla_landscape`, `v_robotics_platforms`, `v_ecological_ground_truth`), `analyzeRing1a(dbPath)` (`P2.15`), and `bun run analyze:cognition [--json]`.
-> - **Evidence Snapshot Date**: `2026-12-29` · **Paper Scope**: `paper_8` (Ring 3C Capstone Theory, feeding `P8.06` forecasts).
+> - **Evidence Snapshot Date**: `2026-12-29` (Post-Wave 1/2/3) · **Paper Scope**: `paper_8` (Ring 3C Capstone Theory, linked to [README.md](./README.md), [brain-subsystems-and-bci-catalog.md](./brain-subsystems-and-bci-catalog.md), and [preregistered-cognition-forecasts.md](./preregistered-cognition-forecasts.md)).
 
 ---
 
@@ -23,20 +23,20 @@ $$\text{MoravecAdvantage}_s \sim f\!\left(\log_{10}(\text{EvolutionaryOnsetYears
 
 ### Live `v_cognition_inverse_moravec_panel` Scoreboard (`12` Subsystems)
 
-| Subsystem ID | Class | Onset Mid (yr) | Genomic Ord | Phys | Polarity | Max Tput (`x`) | Min Latency (`x`) | Power Pen (`x`) | RCT (`+/-`) |
-| :--- | :--- | ---: | :---: | :---: | :---: | ---: | ---: | ---: | :---: |
-| `sub-chemosensory-olfaction-gustation` | `embodied_closed_loop` | `520,000,000` | `3` | `1` | `+1` | — | — | — | `0/0` |
-| `sub-vestibular-balance-gyroscope` | `embodied_closed_loop` | `480,000,000` | `3` | `1` | `+1` | — | — | — | `0/0` |
-| `sub-affective-threat-salience` | `embodied_closed_loop` | `450,000,000` | `3` | `1` | `+1` | — | — | — | `0/0` |
-| `sub-auditory-spatial-acoustic` | `sensory_feedforward` | `210,000,000` | `2` | `0` | `0` | — | — | — | `0/0` |
-| `sub-hippocampal-spatial-map` | `embodied_closed_loop` | `200,000,000` | `2` | `1` | `+1` | — | — | — | `0/0` |
-| `sub-somatosensory-proprioception-hand` | `embodied_closed_loop` | `200,000,000` | `2` | `1` | `+1` | `25.0`* | — | — | `0/0` |
-| `sub-vision-ventral-object-face` | `sensory_feedforward` | `60,000,000` | `2` | `0` | `0` | — | — | — | `1/3` |
-| `sub-vision-dorsal-intuitive-physics` | `embodied_closed_loop` | `55,000,000` | `2` | `1` | `+1` | — | — | — | `0/0` |
-| `sub-spoken-language-perisylvian` | `symbolic_cultural` | `300,000` | `1` | `0` | `0` | `6.3` | — | — | `0/0` |
-| `sub-inner-speech-articulatory-loop` | `symbolic_cultural` | `200,000` | `1` | `0` | `-1` | — | `0.2000` | — | `0/2` |
-| `sub-written-text-vwfa-reading` | `symbolic_cultural` | `5,300` | `0` | `0` | `-1` | `10,133.75` | `0.0467` | — | `3/1` |
-| `sub-symbolic-formal-math-reasoning` | `symbolic_cultural` | `5,000` | `0` | `0` | `-1` | `36.667` | — | `70.0`** | `5/3` |
+| Subsystem ID | Class | Onset Mid (yr) | Genomic Ord | Phys | Polarity | Human-Only | Max Tput (`x`) | Min Latency (`x`) | Power Pen (`x`) | RCT (`+/-`) |
+| :--- | :--- | ---: | :---: | :---: | :---: | :---: | ---: | ---: | ---: | :---: |
+| `sub-chemosensory-olfaction-gustation` | `embodied_closed_loop` | `520,000,000` | `3` | `1` | `+1` | `1` | — | — | — | `0/0` |
+| `sub-vestibular-balance-gyroscope` | `embodied_closed_loop` | `480,000,000` | `3` | `1` | `+1` | `1` | — | — | — | `0/0` |
+| `sub-affective-threat-salience` | `embodied_closed_loop` | `450,000,000` | `3` | `1` | `+1` | `1` | — | — | — | `0/0` |
+| `sub-auditory-spatial-acoustic` | `sensory_feedforward` | `210,000,000` | `2` | `0` | `0` | `1` | — | — | — | `0/0` |
+| `sub-hippocampal-spatial-map` | `embodied_closed_loop` | `200,000,000` | `2` | `1` | `+1` | `1` | — | — | — | `0/0` |
+| `sub-somatosensory-proprioception-hand` | `embodied_closed_loop` | `200,000,000` | `2` | `1` | `+1` | `3` | `25.0`* | — | — | `0/0` |
+| `sub-vision-ventral-object-face` | `sensory_feedforward` | `60,000,000` | `2` | `0` | `0` | `6` | — | — | — | `1/3` |
+| `sub-vision-dorsal-intuitive-physics` | `embodied_closed_loop` | `55,000,000` | `2` | `1` | `+1` | `1` | — | — | — | `0/0` |
+| `sub-spoken-language-perisylvian` | `symbolic_cultural` | `300,000` | `1` | `0` | `0` | `6` | `6.3` | — | — | `0/0` |
+| `sub-inner-speech-articulatory-loop` | `symbolic_cultural` | `200,000` | `1` | `0` | `-1` | `1` | — | `0.2000` | — | `0/2` |
+| `sub-written-text-vwfa-reading` | `symbolic_cultural` | `5,300` | `0` | `0` | `-1` | `2` | `10,133.75` | `0.0467` | — | `3/1` |
+| `sub-symbolic-formal-math-reasoning` | `symbolic_cultural` | `5,000` | `0` | `0` | `-1` | `1` | `36.667` | — | `70.0`** | `5/3` |
 
 *\*`bw-motor-typing-skilled-wpm` (`25.0x`) measures a ~150-yr symbolic QWERTY keyboard interface, not closed-loop 3D hand dexterity.*
 *\*\*`bw-conscious-power-watts` (`70.0x` = `1,400 W / 20 W`) is a power-cost penalty (`0.0143x` efficiency), not a speedup.*
@@ -71,7 +71,7 @@ Because asymptotic normal approximations are fragile at `n = 12`, primary infere
 
 ## 3. Unit-Pure Human-vs-Silicon Bandwidth Atlas & Power-Cost Disambiguation (`H2`)
 
-Across all **`47`** canonical rows in `v_human_ai_bandwidth` (`16` silicon-paired, `13` human-only baselines, `18` signed cognitive-prosthetic RCT rows; zero cross-unit pooling):
+Across all **`59`** canonical rows in `v_human_ai_bandwidth` (`16` silicon-paired, **`25` `human_only_baseline`** incl. Wave 1's `6` `bw-w1-sub-*` latency baselines & `6` `bw-w1-bci-*` channels closing **`12/12` subsystem linkage**, and `18` signed cognitive-prosthetic RCT rows; zero cross-unit pooling):
 
 - **Symbolic Throughput (`bits_per_sec`, `n = 7`)**: Silicon exceeds human rates by **`2.9502x`** (per-user DeepSeek-R1 `115.5` vs. `39.15 bits/s`) up to **`10,133.75x`** (8-H800 node prefill incl. `56.3%` KV-cache hits).
 - **Symbolic Throughput (`wpm`, `n = 5`)**: **`3.9706x`** (DeepSeek-V3/R1 `945 wpm` vs. `238 wpm` silent reading) up to **`6,089.5399x`** (8-H800 uncached prefill). Crucially, `bw-motor-typing-skilled-wpm` (`25.0x`, `1,500` vs. `60 wpm`) is quarantined as a **symbolic QWERTY keyboard encoding** (`~150 yr` old) rather than 3D closed-loop tactile hand dexterity.
@@ -146,13 +146,13 @@ To uphold strict bidirectional falsification (`AGENTS.md` §4), six steelmanned 
 | **`H4`** | `supported` | `>= 3` OEMs disclose audited `>= 10,000-hr` MTBI in unstructured environments, `>= 8 hr` batteries, and `>= 100,000` verified annual humanoid shipments by 2030. | Continuous intervention rates remain `>= 1%/hr` or undisclosed through 2029, with volume restricted to structured cages/AMRs. |
 | **`H5`** | `partial_or_contested` | `>= 3` preregistered RCTs (`n >= 500` each) show default general-purpose LLMs yield `>= +5%` unassisted retention and `<= 5 pp` calibration error without forcing UX. | Unguarded adoption continues showing `>= 10%` skill loss or `>= 10 pp` automation-bias errors alongside persistent perception-reality gaps through 2030. |
 
-**`P8.06` Forecast Handoff**: The next and final Phase 8 step (`P8.06`, `cognitive_bandwidth_and_bci` domain) translates these five falsification axes into Git-SHA-anchored, Brier-scored `2027–2040+` probabilistic forecasts across wall-socket `bits/J` × TTFT × context retention, non-invasive/invasive BCI symbolic throughput (`bits/s`), unassisted skill-atrophy RCTs, and verified humanoid continuous intervention rates.
+**Completed `P8.06` Forecast Integration**: The final Phase 8 step ([preregistered-cognition-forecasts.md](./preregistered-cognition-forecasts.md), `cognitive_bandwidth_and_bci` domain, `27` rows) translates these five falsification axes into Git-SHA-anchored, Brier-scored `2027–2040+` probabilistic forecasts across wall-socket `bits/J` × TTFT × context retention, non-invasive/invasive BCI symbolic throughput (`bits/s`), unassisted skill-atrophy RCTs, and verified humanoid continuous intervention rates.
 
 ---
 
 ## 9. Foundational Lineage & OpenAlex CC0 Provenance Audit (`32/32` `src-p805-*`)
 
-Zero-auth Adapter **`#61`** (`cognition-moravec-theory`, `data/registries/providers.yaml` `#66`) fetches and SHA-256-verifies **`32/32`** non-colliding `metadata_only` OpenAlex `CC0-1.0` foundational works spanning **`1948-07-01` to `2022-10-12`**, totaling **`203,089` cumulative citations** (mean **`6,346.5`**), with `0` URL collisions (preserving legacy `dup_urls = 4` exact). Verified upstream traps excluded: `10.2307/j.ctv1pnc1k7` (Verba 1995), `10.2307/1575314` (*Leonardo* review), and `10.48550/arxiv.2409.14496` (Gurevich 2024; true Chollet 2019 is `W2984217758`).
+Zero-auth Adapter **`#61`** (`cognition-moravec-theory`, `data/registries/providers.yaml` `#66`) fetches and SHA-256-verifies **`32/32`** non-colliding `structured_digest_only` OpenAlex `CC0-1.0` foundational works (`32/32` Wave 2 local digests in `content/sources/digests/p805-*.md`) spanning **`1948-07-01` to `2022-10-12`**, totaling **`203,089` cumulative citations** (mean **`6,346.5`**), with `0` URL collisions (preserving legacy `dup_urls = 4` exact). Verified upstream traps excluded: `10.2307/j.ctv1pnc1k7` (Verba 1995), `10.2307/1575314` (*Leonardo* review), and `10.48550/arxiv.2409.14496` (Gurevich 2024; true Chollet 2019 is `W2984217758`).
 
 - **Robotics, Embodiment & Symbol Grounding (`6`)**: Moravec (`1980`, `W1639227073`, `530` cites), Moravec (`1998`, `W2166815360`, DOI-less title-locked, `330` cites), Brooks (`1990`, `1,711`; `1991`, `6,212`), Anderson (`2003`, `1,439`), Harnad (`1990`, `5,887`).
 - **Modularity, Levels & Physical Symbol Systems (`3`)**: Fodor (`1983`, `11,310`), Marr (`1982`/`2010` ed., `1,475`), Newell & Simon (`1976`, `3,401`).
@@ -167,4 +167,4 @@ Zero-auth Adapter **`#61`** (`cognition-moravec-theory`, `data/registries/provid
 - `bun run sync cognition-moravec-theory --offline --dry-run` — confirms `0` diffs & `0` conflicts across all `32` cached OpenAlex CC0 works.
 - `bun run analyze:cognition [--json]` — reproduces every test, table, OLS reconciliation, cross-ring coupling, and `H1–H5` falsification threshold live from `dist/ai-research.sqlite`.
 - `bun run query "SELECT * FROM v_cognition_inverse_moravec_panel;"` — inspects exact `12`-row SQLite View `#69`.
-- `bun run ci` — enforces Validator Pass `4bi` (`6` guards + `8` negative unit tests), full TypeScript/Biome/test checks, DB rebuild (`69` SQL / `70` JSON views), and Parquet exports.
+- `bun run ci` — enforces Validator Pass `4bi` (`6` guards + `8` negative unit tests), full TypeScript/Biome/test checks, DB rebuild (**`70` SQL / `71` JSON views**), and Parquet exports.

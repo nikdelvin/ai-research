@@ -20,7 +20,7 @@
 
 ## Linked Canonical Observations
 
-- **Total Linked Rows**: `3` (brain_subsystems: `1`, human_ai_bandwidth: `1`, synthesis_findings: `1`)
+- **Total Linked Rows**: `4` (brain_subsystems: `1`, human_ai_bandwidth: `1`, synthesis_findings: `1`, blockers: `1`)
 
 ### Modular Biological Brain Subsystems (`brain_subsystems`)
 
@@ -33,4 +33,8 @@
 ### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-modular-brain-evolutionary-recency-gradient-2026` (`P8.01`, `E4_EMPIRICAL_FORENSIC`): Five-Order-of-Magnitude Evolutionary-Recency Gradient Maps onto Moravec Polarity Across 12 Modular Neural Subsystems
+
+### Structural Progress Blockers (`blockers`)
+
+- `blk/verification-gap` (ring `1`): The Verification Gap (RLVR Boundary)
 

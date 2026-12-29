@@ -20,7 +20,7 @@
 
 ## Linked Canonical Observations
 
-- **Total Linked Rows**: `5` (human_ai_bandwidth: `4`, synthesis_findings: `1`)
+- **Total Linked Rows**: `6` (human_ai_bandwidth: `4`, synthesis_findings: `1`, cross_ring_mechanisms: `1`)
 
 ### Human-AI Bandwidth & Cognitive Prosthetic Benchmarks (`human_ai_bandwidth`)
 
@@ -32,4 +32,8 @@
 ### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-human-ai-bandwidth-asymmetry-and-power-context-bounds-2026` (`P8.02`, `E4_EMPIRICAL_FORENSIC`): Symbolic Bandwidth Asymmetry vs. Energy, Latency, Context-Fidelity, and Cache Bounds (29 Human-AI Benchmarks)
+
+### Cross-Ring Feedback Mechanisms (`cross_ring_mechanisms`)
+
+- `mech-evolutionary-recency-inverse-moravec-prosthetic` (`empirically_observed`): Evolutionary Recency Bottleneck and Inverse-Moravec Cognitive Prosthetic Loop
 

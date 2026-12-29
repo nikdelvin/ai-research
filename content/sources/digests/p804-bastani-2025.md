@@ -20,7 +20,7 @@
 
 ## Linked Canonical Observations
 
-- **Total Linked Rows**: `5` (human_ai_bandwidth: `4`, synthesis_findings: `1`)
+- **Total Linked Rows**: `7` (human_ai_bandwidth: `4`, synthesis_findings: `1`, blockers: `1`, cross_ring_mechanisms: `1`)
 
 ### Human-AI Bandwidth & Cognitive Prosthetic Benchmarks (`human_ai_bandwidth`)
 
@@ -32,4 +32,12 @@
 ### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-cognitive-prosthetics-synergy-offloading-asymmetry-2026` (`P8.04`, `E4_EMPIRICAL_FORENSIC`): Cognitive Prosthetics Asymmetry: Assisted Synergy Coexists With Post-Removal Atrophy, Automation Bias & Metacognitive Overconfidence
+
+### Structural Progress Blockers (`blockers`)
+
+- `blk/verification-gap` (ring `1`): The Verification Gap (RLVR Boundary)
+
+### Cross-Ring Feedback Mechanisms (`cross_ring_mechanisms`)
+
+- `mech-evolutionary-recency-inverse-moravec-prosthetic` (`empirically_observed`): Evolutionary Recency Bottleneck and Inverse-Moravec Cognitive Prosthetic Loop
 

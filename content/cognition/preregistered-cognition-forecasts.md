@@ -14,7 +14,7 @@ This monograph registers the **Ring 3C (`Paper VIII`)** pre-registered forecast 
 
 - **Parent Git Commit SHA Anchor** (zero circular self-hashing): `e47b4ee0e916da154da4206793b88f0a0860fac7`
 - **Append-Only Temporal Immutability**: Lines `1–88` of `data/audits/forecasts.jsonl` (`56` Ring 4 + `32` Ring 2B rows) remain byte-for-byte unchanged (`SHA-256 prefix: d444b99b00de285b`); **`27` new Ring 3C rows** are appended (`88 → 115` total forecasts across `10/10` domains: `70` `ai_research_preregistered`, `45` external baselines, `14` resolved, `101` unresolved).
-- **Zero-Auth Provenance Corpus (`Adapter #62`, `cognition-forecasts`)**: Emits `sources` only (`providers.yaml: 66 → 67`, `prisma_logs: 164 → 165`) so offline replays remain `0`-diff despite parent-SHA anchors on `forecasts.jsonl`:
+- **Zero-Auth Provenance Corpus (`Adapter #62`, `cognition-forecasts` + Wave 2 `phase8-cards`)**: Emits `sources` only (`providers.yaml: 66 → 67`; `31/31` Wave 2 `structured_digest_only` local digests in `content/sources/digests/p806-*.md`, plus Wave 1 `4/4` ClinicalTrials.gov sponsors in `orgs.yaml` [`350` total: `neuralink`, `synchron`, `paradromics`, `braingate`] and `16` Ring 3C `milestones`!) so offline replays remain `0`-diff despite parent-SHA anchors on `forecasts.jsonl`:
   - **`21/21` SHA-verified DOI-locked OpenAlex CC0 works** (`2006-01-26` to `2025-08-01`, **`17,975` cumulative citations**, mean **`856.0`**);
   - **`4/4` SHA-verified `ClinicalTrials.gov` v2 U.S. Public Domain JSON studies** (`NCT06429735` Neuralink PRIME `n=15`, `NCT05035823` Synchron COMMAND `n=6`, `NCT06094205` BrainGate2 BG-Speech-02 `n=2`, `NCT07357428` Paradromics Connect-One `n=2`; `NCT06041016` returned HTTP `404` and is excluded);
   - **`5/6` SHA-verified live-paced Metaculus SSR HTML pages** (`#2955`, `#9551`, `#23937`, `#372`, `#4319` at `minIntervalMs: 2200, maxConcurrent: 1`, `382–429 KB` full Next.js RSC payloads; `#4966` honestly recorded `content_sha256: null` when uncached/blocked; `#40281` returned HTTP `403` and is excluded with zero bypass or fabricated crowd values).
@@ -36,7 +36,7 @@ All scoring executes inside the single canonical **`bun run score-forecasts [--j
 - **Brier Skill Score**: $\text{BSS} = 1 - \overline{\text{BS}} / [\bar{y}(1 - \bar{y})]$, undefined (`null`) whenever the base rate is degenerate ($0$ or $1$).
 - **Exact Murphy (1973) Decomposition**: $\overline{\text{BS}} = \text{REL} - \text{RES} + \text{UNC}$ grouped by distinct forecast probabilities (`checkResidual < 1e-15`).
 - **Macro-Regime Simplices Unchanged**: Both `2030-12-31` and `2040-12-31` 5-regime `A–E` simplices remain exact `1.000000`.
-- **Live Ring 3C SQLite Couplings**: Anchored directly to **`v_cognition_inverse_moravec_panel`** (`12` subsystems: `6` `embodied_closed_loop` / `2` `sensory_feedforward` / `4` `symbolic_cultural`), **`v_human_ai_bandwidth`** (`47` rows, `18` `cognitive_prosthetic_rct` split `9+` / `9-`, `bw-conscious-power-watts = 70.0x` power-cost penalty = `0.0143x` efficiency), and **`v_embodied_vla_landscape`** (`27` VLAs, `0/27` continuous intervention `%` disclosed).
+- **Live Ring 3C SQLite Couplings**: Anchored directly to **`v_cognition_inverse_moravec_panel`** (`12` subsystems: `6` `embodied_closed_loop` / `2` `sensory_feedforward` / `4` `symbolic_cultural`), **`v_human_ai_bandwidth`** (**`59` live rows** post-Wave-1 matching `score-forecasts --json` `cognitionSlice.liveRing3cAnchors.bandwidthRowsCount === 59`: `16` paired + `25` `human_only_baseline` [incl. `6` `bw-w1-sub-*` + `6` `bw-w1-bci-*`] + `18` `cognitive_prosthetic_rct` split `9+` / `9-`; `bw-conscious-power-watts = 70.0x` power-cost penalty = `0.0143x` efficiency), and **`v_embodied_vla_landscape`** (`27` VLAs, `0/27` continuous intervention `%` disclosed).
 
 ### Horizon Distribution (`v_cognition_forecast_scorecard`, `27` rows)
 
@@ -159,9 +159,9 @@ Within `cognitive_bandwidth_and_bci`, **`5` resolved retrospective rows** span b
 
 ---
 
-## 9. Handoff to Phase 8 Checkpoint 1, Convergence `W1–W4`, `P9`, `P10` & Observatory Lens 10
+## 9. Handoff to Convergence Wave 4, `P9`, `P10` & Observatory Lens 10
 
-- **Phase 8 Implementation Complete (`6 / 6`)**: Ready for **Checkpoint 1**, followed by **Convergence Waves `W1–W4`** (`phase8-cards.ts` local `.md` open-cards/digests for all `src-p801..p806-*` sources incl. `P8.06` OpenAlex/ClinicalTrials/Metaculus citations, `mechanisms.yaml` empirical upgrade, cross-doc summary refreshes incl. `content/audits/README.md`, and `inventory:phase8` `unfilled_gap === 0`).
+- **Phase 8 Implementation (`6 / 6`) & Convergence Waves `W1–W3` Complete**: All `219` Phase 8 sources carry local `.md` coverage (`phase8-cards`, `1` `CC0-1.0` open-card + `218` digests = `2,613/2,613 = 100.0%`), `content/cognition/README.md` + `brain-subsystems-and-bci-catalog.md` cover `12/12` subsystems & `12` Wave 1 `bw-w1-*` rows, `mech-evolutionary-recency-inverse-moravec-prosthetic` is upgraded to `empirically_observed`, and cross-ring summaries are synced — handing cleanly to **Convergence Wave 4** (`packages/cli/src/phase8-inventory.ts` / `inventory:phase8` `unfilled_gap === 0`, Validator Pass `4bk`, and FAIR `0.8.0-phase8`).
 - **Downstream Consumers**:
   - **Ring 3D (`P9.01–P9.06`, *Paper IX*)**: Inherits calibrated verification-loop & offloading forecasts (`fcst-pre-unguarded-llm-deskilling-majority-2029`, `fcst-pre-default-llm-calibration-retention-2030`) for neuromodulatory drive and active-inference niche-construction loops.
   - **Paper X & Python Stats (`P10.06`, `P10.09`, `P10.17`)**: Ingests `v_cognition_forecast_scorecard` + `score-forecasts --json` `cognitionSlice` directly into Bayesian regime updating and joint `Paper X` scorecard tables.

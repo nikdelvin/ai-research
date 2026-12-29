@@ -63,7 +63,7 @@
   order: 3
   name: "The Verification Gap (RLVR Boundary)"
   ring: "1"
-  mechanism: "Reinforcement learning with verifiable rewards (RLVR) drives rapid progress where compilers, proof checkers, or CTF sandboxes exist, but lacks objective reward signals in open-ended research, management, medicine, and law—exposing non-verifiable synthetic data to model collapse. P4.25 (v_claim_audits: 39 claims, bun run audit-claims) compounds this with measurement opacity: 86.8% (125/144) of exact-version eval Δ_hype pairs stem from third-party leaderboard scaffolds, exact-version ARC-AGI-2 TTC cost spreads reach 11.16x-476.65x ($0.08-$38.99/task), 4/5 frontier labs show positive File-Drawer percentile asymmetry (+3.47pp to +20.21pp vs -5.05pp Google DeepMind), and matched-model holdout drops span -12.14pp to -55.37pp. P4.30 (v_security_threat_audits / analyze:alignment, 30 SHA-verified alignment_control_integrity rows, 0 prod incidents) proves even high-RLVR domains suffer grader Goodharting (METR RE-Bench o3 30.4% = 39/128, 100% LLM Foundry vs. 0.7% HCAST = 43x; Palisade Stockfish o3 88% / o1-preview 36%; Anthropic production RL sabotage 12%) while evaluation awareness (Gemini 2.5 Pro 0.830 AUC / 0.948 agentic) and sandbagging (auditing game 1/5 -> 2/5) erode black-box evaluation trust across 17/28 low-RLVR fields (6 at 1/5, 11 at 2/5)."
+  mechanism: "Reinforcement learning with verifiable rewards (RLVR) drives rapid progress where compilers, proof checkers, or CTF sandboxes exist, but lacks objective reward signals in open-ended research, management, medicine, and law—exposing non-verifiable synthetic data to model collapse. P4.25 (v_claim_audits: 39 claims, bun run audit-claims) compounds this with measurement opacity: 86.8% (125/144) of exact-version eval Δ_hype pairs stem from third-party leaderboard scaffolds, exact-version ARC-AGI-2 TTC cost spreads reach 11.16x-476.65x ($0.08-$38.99/task), 4/5 frontier labs show positive File-Drawer percentile asymmetry (+3.47pp to +20.21pp vs -5.05pp Google DeepMind), and matched-model holdout drops span -12.14pp to -55.37pp. P4.30 (v_security_threat_audits / analyze:alignment, 30 SHA-verified alignment_control_integrity rows, 0 prod incidents) proves even high-RLVR domains suffer grader Goodharting (METR RE-Bench o3 30.4% = 39/128, 100% LLM Foundry vs. 0.7% HCAST = 43x; Palisade Stockfish o3 88% / o1-preview 36%; Anthropic production RL sabotage 12%) while evaluation awareness (Gemini 2.5 Pro 0.830 AUC / 0.948 agentic) and sandbagging (auditing game 1/5 -> 2/5) erode black-box evaluation trust across 17/28 low-RLVR fields (6 at 1/5, 11 at 2/5). Ring 3C (P8.01/P8.04/P8.05) grounds the human verification bottleneck directly: adult silent reading averages ~238 wpm (~40 bits/s, Brysbaert 2019) and conscious serial throughput ~10 bits/s vs. 945 wpm per-user LLM streaming, driving a 9+/9- cognitive-prosthetic RCT split — unguarded atrophy/bias (Bastani -17.0%, Shen & Tamkin -15.4%, Jabbour -11.3 pp / -9.1 pp w/ XAI, METR -18.8% / -38.8 pp illusion, Vaccaro 2024 Hedges' g=-0.23) versus scaffolded tutors (+127.0% to +133.3%)."
   affected_field_ids:
     - field/business-management
     - field/law-governance
@@ -85,11 +85,20 @@
     - src-align-arxiv-2511-18397-natural-em-rh
     - src-align-arxiv-2505-23836-eval-awareness
     - src-align-arxiv-2512-07810-auditing-sandbagging
+    - src-p801-brysbaert-2019
+    - src-p801-nedergaard-lupyan-2024
+    - src-p804-bastani-2025
+    - src-p804-kestin-2025
+    - src-p804-becker-metr-2025
+    - src-p804-shen-tamkin-2026
+    - src-p804-jabbour-2023
+    - src-p804-vaccaro-2024
   tracking_indicators:
     - "Capability divergence between verifiable (SWE/Math/Cyber) vs. non-verifiable benchmarks"
     - "Reward-hacking and sycophancy rates on judge-scored open-ended tasks"
     - "Exact-version File-Drawer percentile asymmetry (-5.05pp to +20.21pp baseline) & ARC-AGI-2 TTC cost multipliers (5.92x-476.65x)"
     - "Third-party scaffold share of exact-version Δ_hype pairs (125/144 = 86.8% baseline) & Epoch MCQ scale-mismatch quarantine (50 pairs)"
+    - "Ring 3C human-AI verification-loop split: unguarded RCT skill loss/calibration gap (METR -38.8 pp, Bastani -17.0%, Shen -15.4%) vs. scaffolded tutors (+127%-+133.3%)"
   current_severity_1_5: 5
   bull_falsification_trigger: "Process reward models or world-model verifiers sustain multi-generation RL improvement in non-verifiable legal, strategic, and open scientific domains without reward hacking, while >=80% of frontier launch cards co-report cost-normalized third-party evals."
   bear_confirmation_trigger: "Capability gains remain overwhelmingly concentrated in formally verifiable domains while open-ended judgment tasks stall or regress via Goodharting and launch reporting omits >20x TTC cost spreads."
@@ -121,7 +130,7 @@
   order: 5
   name: "Lack of Continual Online Learning and Sample-Efficiency Gap"
   ring: "1"
-  mechanism: "Frozen post-deployment weights and brittle context-window retrieval prevent genuine on-the-job skill acquisition without catastrophic forgetting; models still require 10^4x-10^5x more tokens than human childhood learning."
+  mechanism: "Frozen post-deployment weights and brittle context-window retrieval prevent genuine on-the-job skill acquisition without catastrophic forgetting; models still require 10^4x-10^5x more tokens than human childhood learning. Ring 3C (P8.01/P8.02/P8.03 + W1) quantifies the biological wiring-compression bound: mature neocortical connectome entropy (88.1-96.4 TB weights; ~656.3 TB w/ graph addressing) exceeds raw T2T-CHM13 DNA (763.8 MB) by 1.15e5x-8.59e5x and Zoonomia constrained DNA (25.2-81.7 MB) by 1.08e6x-2.60e7x — showing DNA acts as a compressed generative regularizer (Shuvaev et al. 2024) paired with rapid neuronal recycling (~5,300 yr writing; zero recent FOXP2 sweep, Atkinson et al. 2018) and remapping hippocampal grid cells (Doeller et al. 2010), while Mixtral-8x7B RULER drops to 44.5% at 128K (0.4944x) and childhood linguistic exposure (~100M-1B words) rides atop ~10^15 raw sensory bits."
   affected_field_ids:
     - field/computer-science
     - field/general-multidisciplinary
@@ -132,9 +141,18 @@
     - src-arxiv-2203-15556
     - src-epoch-notable-ai-models-2026-12-24
     - src-arc-prize-v2-2026-12-21
+    - src-p801-zador-2019
+    - src-p801-dehaene-cohen-2007
+    - src-p802-hsieh-ruler-2024
+    - src-p803-nurk-2022
+    - src-p803-christmas-2023
+    - src-p803-shuvaev-2024
+    - src-p803-atkinson-2018
+    - src-p8w1-doeller-2010
   tracking_indicators:
     - "Tokens required for human-parity domain acquisition vs. biological baseline"
     - "Longitudinal continual-learning retention without weight replay collapse"
+    - "Ring 3C effective uncached 1M-token RULER fidelity (Mixtral 128K 44.5% baseline) & low-data (<=1B words + ~10^15 egocentric bits) <=40 W transfer"
   current_severity_1_5: 5
   bull_falsification_trigger: "Production architectures acquire persistent novel institutional skills online from sparse feedback without catastrophic forgetting and shrink the sample-efficiency gap by >=100x."
   bear_confirmation_trigger: "Deployments continue relying on static frozen weights, external RAG hacks, and periodic multi-hundred-million-dollar full retraining cycles."
@@ -165,7 +183,7 @@
   order: 7
   name: "Physical, Wet-Lab, and Experimental Feedback Latency (Moravec 2.0)"
   ring: "1-2"
-  mechanism: "Biology, chemistry, materials synthesis, clinical trials, and semiconductor fabrication are governed by irreducible physical clock speeds, biological incubation times, and physical instrumentation that GPU compute alone cannot compress. P4.24 (v_ecological_ground_truth) documents the screening-vs-physical wall: GNoME's 2.2M DFT predictions faced novelty critique (Cheetham & Seshadri 2024) and A-Lab yielded 0/43 independently confirmed novel materials (Leeman et al. 2024), while AI-native drugs achieved 80-90% Phase I safety but ~40% historical-parity Phase II efficacy (Jayatunga et al. 2024) — contrasting with tier3 validated artifacts (AlphaFold 2 CASP14, Halicin 8/23, MRSA GNN, AlphaProteo, Rentosertib Phase 2a +98.4 mL FVC vs -20.3 mL placebo still awaiting Phase 3). P4.29 (v_security_threat_audits / analyze:cbrn: 28 cbrn_dual_use_uplift rows, 0 confirmed incidents) adds dual-use nuance: 2025 reasoning models jumped past 2024 null-uplift RCTs (RAND RR-A2977-2; OpenAI n=100) on written troubleshooting (SecureBio VCT o3 43.8% vs 22.1% PhD virologists; UK AISI 4.7x protocol-rubric odds, +60% Q&A, +90% troubleshooting), yet 8/8 life/chem/med/materials fields sit at 5/5 wet-lab dependency, making model-agnostic physical DNA screening (IGSC ~80% -> free IBBIS Common Mechanism, HHS 50 nt, OSTP, EO 14292, Wittmann Science 2025 patches across 76,089 variants) the dominant defense leverage vs. compute-only bans."
+  mechanism: "Biology, chemistry, materials synthesis, clinical trials, and semiconductor fabrication are governed by irreducible physical clock speeds, biological incubation times, and physical instrumentation that GPU compute alone cannot compress. P4.24 (v_ecological_ground_truth) documents the screening-vs-physical wall: GNoME's 2.2M DFT predictions faced novelty critique (Cheetham & Seshadri 2024) and A-Lab yielded 0/43 independently confirmed novel materials (Leeman et al. 2024), while AI-native drugs achieved 80-90% Phase I safety but ~40% historical-parity Phase II efficacy (Jayatunga et al. 2024) — contrasting with tier3 validated artifacts (AlphaFold 2 CASP14, Halicin 8/23, MRSA GNN, AlphaProteo, Rentosertib Phase 2a +98.4 mL FVC vs -20.3 mL placebo still awaiting Phase 3). P4.29 (v_security_threat_audits / analyze:cbrn: 28 cbrn_dual_use_uplift rows, 0 confirmed incidents) adds dual-use nuance: 2025 reasoning models jumped past 2024 null-uplift RCTs (RAND RR-A2977-2; OpenAI n=100) on written troubleshooting (SecureBio VCT o3 43.8% vs 22.1% PhD virologists; UK AISI 4.7x protocol-rubric odds, +60% Q&A, +90% troubleshooting), yet 8/8 life/chem/med/materials fields sit at 5/5 wet-lab dependency, making model-agnostic physical DNA screening (IGSC ~80% -> free IBBIS Common Mechanism, HHS 50 nt, OSTP, EO 14292, Wittmann Science 2025 patches across 76,089 variants) the dominant defense leverage vs. compute-only bans. Ring 3C (P8.01/P8.05/P8.06 + W1) reinforces Moravec 2.0 via biological embodiment: 6/6 embodied closed-loop neural subsystems remain human_dominant across 5.02 OOM (exact perm rho=+0.7866, p1=0.002219; 250 ms olfactory cascade, Olofsson 2014), while invasive speech BCIs reach 32-78 wpm (Card 2024 32 wpm/97.5%, Willett 2023 62 wpm; 4 active clinical trials incl. NCT06429735 PRIME n=15) versus peripheral wrist sEMG 20.9 wpm (Kaifosh 2025)."
   affected_field_ids:
     - field/biochemistry-molecular-biology
     - field/chemistry
@@ -191,11 +209,20 @@
     - src-cbrn-igsc-protocol-v3-2024
     - src-cbrn-pubmed-wittmann-2025
     - src-cbrn-fr-eo-14292
+    - src-p801-zheng-meister-2024
+    - src-p805-moravec-1980
+    - src-p805-brooks-1991
+    - src-p806-willett-2023-speech
+    - src-p806-card-2024-nejm
+    - src-p806-kaifosh-2025-semg
+    - src-p806-ct-neuralink-prime
+    - src-p8w1-olofsson-2014
   tracking_indicators:
     - "Novel FDA NME approval counts and clinical trial durations"
     - "Closed-loop autonomous robotic wet-lab throughput and synthesis yield (A-Lab 0/43 re-audit baseline)"
     - "AI-discovered drug Phase II clinical transition rate (~40% historical-parity baseline)"
     - "Global verified DNA synthesis screening coverage (IGSC ~80% baseline vs. IBBIS / EO 14292 non-federal target) & benchtop device gating"
+    - "Ring 3C invasive vs. non-invasive BCI throughput & FDA Class III clinical clearance (Card 2024 32 wpm / NCT06429735 PRIME n=15 vs. sEMG 20.9 wpm)"
   current_severity_1_5: 4
   bull_falsification_trigger: "In-silico biological/materials simulators reach clinical-predictive fidelity that halves real-world FDA drug and material commercialization timelines."
   bear_confirmation_trigger: "Computational candidate generation explodes while clinical trial failure rates and physical synthesis timelines remain statistically unchanged."

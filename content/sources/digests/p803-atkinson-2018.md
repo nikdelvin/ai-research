@@ -20,9 +20,13 @@
 
 ## Linked Canonical Observations
 
-- **Total Linked Rows**: `1` (synthesis_findings: `1`)
+- **Total Linked Rows**: `2` (synthesis_findings: `1`, blockers: `1`)
 
 ### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-genomic-bottleneck-neuronal-recycling-and-plasticity-bounds-2026` (`P8.03`, `E4_EMPIRICAL_FORENSIC`): Falsified: DNA Encodes Pre-Trained Synaptic Weights or a Recent FOXP2 Language Sweep (Genomic Bottleneck & Recycling Bounds)
+
+### Structural Progress Blockers (`blockers`)
+
+- `blk/continual-online-learning` (ring `1`): Lack of Continual Online Learning and Sample-Efficiency Gap
 

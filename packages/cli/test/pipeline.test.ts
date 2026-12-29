@@ -8056,7 +8056,10 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
 
     const auditsReadme = readFileSync(join(REPO_ROOT, 'content/audits/README.md'), 'utf-8')
     expect(auditsReadme.includes('| `56` forecasts, Brier/BSS/Murphy')).toBe(false)
-    expect(auditsReadme.includes('`88` forecasts (`56` Ring 4 + `32` Ring 2B across `9` domains)')).toBe(true)
+    expect(auditsReadme.includes('`88` forecasts (`56` Ring 4 + `32` Ring 2B across `9` domains)')).toBe(false)
+    expect(
+      auditsReadme.includes('`115` forecasts (`56` Ring 4 + `32` Ring 2B + `27` Ring 3C across `10` domains)')
+    ).toBe(true)
 
     const validatorSrc = readFileSync(join(REPO_ROOT, 'packages/cli/src/validator.ts'), 'utf-8')
     expect(validatorSrc.includes('for Phases 6-8)')).toBe(false)

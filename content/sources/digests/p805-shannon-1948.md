@@ -20,9 +20,13 @@
 
 ## Linked Canonical Observations
 
-- **Total Linked Rows**: `1` (synthesis_findings: `1`)
+- **Total Linked Rows**: `2` (synthesis_findings: `1`, cross_ring_mechanisms: `1`)
 
 ### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-evolutionary-recency-inverse-moravec-three-factor-law-2026` (`P8.05`, `E4_EMPIRICAL_FORENSIC`): Evolutionary-Recency Inverse-Moravec Law: 5.02-OOM Onset Gradient, 6/2/4 Embodied Split, Power-Cost Penalty & Verification-Rate Paradox
+
+### Cross-Ring Feedback Mechanisms (`cross_ring_mechanisms`)
+
+- `mech-evolutionary-recency-inverse-moravec-prosthetic` (`empirically_observed`): Evolutionary Recency Bottleneck and Inverse-Moravec Cognitive Prosthetic Loop
 

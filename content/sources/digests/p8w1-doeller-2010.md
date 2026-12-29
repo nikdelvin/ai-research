@@ -20,9 +20,13 @@
 
 ## Linked Canonical Observations
 
-- **Total Linked Rows**: `1` (human_ai_bandwidth: `1`)
+- **Total Linked Rows**: `2` (human_ai_bandwidth: `1`, blockers: `1`)
 
 ### Human-AI Bandwidth & Cognitive Prosthetic Benchmarks (`human_ai_bandwidth`)
 
 - `bw-w1-sub-hippocampal-spatial-ms` (Hippocampal-entorhinal spatial and episodic context retrieval onset): category: `conscious_throughput`, human: `150 ms`
+
+### Structural Progress Blockers (`blockers`)
+
+- `blk/continual-online-learning` (ring `1`): Lack of Continual Online Learning and Sample-Efficiency Gap
 

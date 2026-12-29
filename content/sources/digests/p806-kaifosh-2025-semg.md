@@ -20,7 +20,7 @@
 
 ## Linked Canonical Observations
 
-- **Total Linked Rows**: `4` (human_ai_bandwidth: `1`, forecasts: `1`, milestones: `1`, synthesis_findings: `1`)
+- **Total Linked Rows**: `6` (human_ai_bandwidth: `1`, forecasts: `1`, milestones: `1`, synthesis_findings: `1`, blockers: `1`, cross_ring_mechanisms: `1`)
 
 ### Human-AI Bandwidth & Cognitive Prosthetic Benchmarks (`human_ai_bandwidth`)
 
@@ -37,4 +37,12 @@
 ### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-preregistered-cognitive-bandwidth-bci-and-offloading-forecasts-2026` (`P8.06`, `E5_STRUCTURAL_ESTIMATE`): Pre-Registered Ring 3C Cognitive Bandwidth, BCI & Cognitive-Offloading Forecast Set (2027-2040+) Anchored to Proper Scoring and Balanced Retrospective Calibration
+
+### Structural Progress Blockers (`blockers`)
+
+- `blk/physical-wetlab-latency` (ring `1-2`): Physical, Wet-Lab, and Experimental Feedback Latency (Moravec 2.0)
+
+### Cross-Ring Feedback Mechanisms (`cross_ring_mechanisms`)
+
+- `mech-evolutionary-recency-inverse-moravec-prosthetic` (`empirically_observed`): Evolutionary Recency Bottleneck and Inverse-Moravec Cognitive Prosthetic Loop
 

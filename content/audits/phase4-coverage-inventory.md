@@ -1368,11 +1368,11 @@
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `blk/static-data-exhaustion` | blocker | structural-blockers-and-regimes.md | 10/10 local .md | bull+bear triggers | content/audits/README.md |
 | `blk/wave3-privacy-telemetry` | blocker | structural-blockers-and-regimes.md | 10/10 local .md | bull+bear triggers | content/audits/README.md |
-| `blk/verification-gap` | blocker | structural-blockers-and-regimes.md | 14/14 local .md | bull+bear triggers | content/audits/README.md |
+| `blk/verification-gap` | blocker | structural-blockers-and-regimes.md | 22/22 local .md | bull+bear triggers | content/audits/README.md |
 | `blk/compounding-step-decay` | blocker | structural-blockers-and-regimes.md | 5/5 local .md | bull+bear triggers | content/audits/README.md |
-| `blk/continual-online-learning` | blocker | structural-blockers-and-regimes.md | 5/5 local .md | bull+bear triggers | content/audits/README.md |
+| `blk/continual-online-learning` | blocker | structural-blockers-and-regimes.md | 13/13 local .md | bull+bear triggers | content/audits/README.md |
 | `blk/ood-algorithmic-novelty` | blocker | structural-blockers-and-regimes.md | 4/4 local .md | bull+bear triggers | content/audits/README.md |
-| `blk/physical-wetlab-latency` | blocker | structural-blockers-and-regimes.md | 18/18 local .md | bull+bear triggers | content/audits/README.md |
+| `blk/physical-wetlab-latency` | blocker | structural-blockers-and-regimes.md | 26/26 local .md | bull+bear triggers | content/audits/README.md |
 | `blk/energy-grid-zoning-ceilings` | blocker | structural-blockers-and-regimes.md | 37/37 local .md | bull+bear triggers | content/audits/README.md |
 | `blk/capex-depreciation-patience` | blocker | structural-blockers-and-regimes.md | 26/26 local .md | bull+bear triggers | content/audits/README.md |
 | `blk/liability-insurability-trust` | blocker | structural-blockers-and-regimes.md | 30/30 local .md | bull+bear triggers | content/audits/README.md |

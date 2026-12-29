@@ -20,9 +20,13 @@
 
 ## Linked Canonical Observations
 
-- **Total Linked Rows**: `1` (human_ai_bandwidth: `1`)
+- **Total Linked Rows**: `2` (human_ai_bandwidth: `1`, blockers: `1`)
 
 ### Human-AI Bandwidth & Cognitive Prosthetic Benchmarks (`human_ai_bandwidth`)
 
 - `bw-w1-sub-chemosensory-odor-ms` (Human sniff-onset olfactory perceptual detection latency (cascade stage 1)): category: `raw_sensory_input`, human: `250 ms`
+
+### Structural Progress Blockers (`blockers`)
+
+- `blk/physical-wetlab-latency` (ring `1-2`): Physical, Wet-Lab, and Experimental Feedback Latency (Moravec 2.0)
 

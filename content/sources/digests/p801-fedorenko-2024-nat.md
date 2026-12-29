@@ -20,7 +20,7 @@
 
 ## Linked Canonical Observations
 
-- **Total Linked Rows**: `5` (brain_subsystems: `3`, milestones: `1`, synthesis_findings: `1`)
+- **Total Linked Rows**: `6` (brain_subsystems: `3`, milestones: `1`, synthesis_findings: `1`, cross_ring_mechanisms: `1`)
 
 ### Modular Biological Brain Subsystems (`brain_subsystems`)
 
@@ -35,4 +35,8 @@
 ### Paper X Synthesis Findings (`synthesis_findings`)
 
 - `find-modular-brain-evolutionary-recency-gradient-2026` (`P8.01`, `E4_EMPIRICAL_FORENSIC`): Five-Order-of-Magnitude Evolutionary-Recency Gradient Maps onto Moravec Polarity Across 12 Modular Neural Subsystems
+
+### Cross-Ring Feedback Mechanisms (`cross_ring_mechanisms`)
+
+- `mech-evolutionary-recency-inverse-moravec-prosthetic` (`empirically_observed`): Evolutionary Recency Bottleneck and Inverse-Moravec Cognitive Prosthetic Loop
 
