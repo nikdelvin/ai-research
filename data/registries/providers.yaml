@@ -749,3 +749,15 @@
   canonical_targets: ["brain_subsystems", "sources"]
   refresh_cadence: annual
   caveats: "Fetches 36 live-verified OpenAlex CC0 neuroscience and evolutionary-biology work JSON records (1992-2024; historical date floor >= 1900-01-01, exact expectedDoi check, 0 URL collisions against canonical sources.jsonl) avoiding paywalled publisher WAF-403 HTML pages. Strictly metadata-only records backing 12 biological neural subsystems in data/cognition/brain-subsystems.yaml."
+
+- id: cognition-bandwidth-sources
+  name: "Ring 3C Human Biological I/O vs. Frontier AI Symbolic Bandwidth Corpus (OpenAlex CC0 / MLCommons / DeepSeek)"
+  tier: A4
+  ring: "3C"
+  auth_mode: none
+  format: "OpenAlex CC0 Work JSON + MLCommons Apache-2.0 JSON/CONF + DeepSeek MIT Markdown"
+  license_spdx: "Mixed-CC0-Apache-2.0-MIT"
+  endpoint_or_url: "https://api.openalex.org/works"
+  canonical_targets: ["human_ai_bandwidth", "sources"]
+  refresh_cadence: annual
+  caveats: "Fetches 27 live-verified OpenAlex CC0 human-I/O, psycholinguistics, information-theory, and LLM-serving work JSONs (1951-2025; historical date floor >= 1900-01-01, expectedDoi or DOI-less title-fragment lock for Brown et al. 1992 W2149741699) plus 3 raw GitHub permissive artifacts (mlcommons/inference_results_v6.0 summary_results.json [Apache-2.0], mlcommons/inference loadgen/mlperf.conf [Apache-2.0], deepseek-ai/open-infra-index Day 6 overview [MIT]) dynamically parsed from cached bytes. Zero URL collisions; metadata_only records backing 29 human_ai_bandwidth rows."

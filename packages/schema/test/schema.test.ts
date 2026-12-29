@@ -3854,4 +3854,50 @@ describe('@ai-research/schema governance and policy invariants', () => {
       }).success
     ).toBe(false)
   })
+
+  test('HumanAiBandwidthBenchmarkSchema strict invariants (P8.02)', () => {
+    const humanOnly = {
+      obs_id: 'bw-test-human-only',
+      subsystem_id: 'sub-vision-ventral-object-face',
+      task_or_channel_name: 'Visual RSVP scene detection baseline',
+      channel_category: 'visual_classification' as const,
+      human_metric_value: 13,
+      human_metric_unit: 'ms' as const,
+      human_ci_or_range_low: 13,
+      human_ci_or_range_high: 80,
+      ai_comparator_model_id: null,
+      ai_metric_value: null,
+      ai_metric_unit: null,
+      silicon_to_human_ratio: null,
+      evidence_tier: 'E4_EMPIRICAL_FORENSIC' as const,
+      population_or_phenomenon_notes: 'Adults detect scene gist in 13 ms RSVP streams.',
+      counter_evidence_and_limits: 'Minimal exposure duration differs from behavioral RT.',
+      source_id: 'src-p802-potter-2014',
+      independent_source_id: 'src-p801-thorpe-1996'
+    }
+    expect(HumanAiBandwidthBenchmarkSchema.safeParse(humanOnly).success).toBe(true)
+    expect(
+      HumanAiBandwidthBenchmarkSchema.safeParse({
+        ...humanOnly,
+        obs_id: 'bw-test-paired-ms',
+        ai_comparator_model_id: 'deepseek/deepseek-r1',
+        ai_metric_value: 1500,
+        ai_metric_unit: 'ms' as const,
+        silicon_to_human_ratio: 0.2
+      }).success
+    ).toBe(true)
+    expect(
+      HumanAiBandwidthBenchmarkSchema.safeParse({
+        ...humanOnly,
+        human_ci_or_range_low: 100,
+        human_ci_or_range_high: 50
+      }).success
+    ).toBe(false)
+    expect(
+      HumanAiBandwidthBenchmarkSchema.safeParse({
+        ...humanOnly,
+        unexpected_field: true
+      }).success
+    ).toBe(false)
+  })
 })

@@ -140,8 +140,35 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(existsSync(dbResult.dbPath)).toBe(true)
       expect(existsSync(dbResult.croissantPath)).toBe(true)
       expect(dbResult.ftsIndexedRows).toBeGreaterThanOrEqual(200)
-      expect(dbResult.viewsWritten.length).toBe(68)
+      expect(dbResult.viewsWritten.length).toBe(69)
       expect(existsSync(join(tmpDist, 'views', 'v_brain_subsystems.json'))).toBe(true)
+      expect(existsSync(join(tmpDist, 'views', 'v_human_ai_bandwidth.json'))).toBe(true)
+      const bwRows = JSON.parse(readFileSync(join(tmpDist, 'views', 'v_human_ai_bandwidth.json'), 'utf-8')) as {
+        obs_id: string
+        channel_category: string
+        human_metric_unit: string
+        ai_metric_value: number | null
+        ratio_direction: string
+        min_blended_3to1_usd: number | null
+        human_reading_hour_output_usd: number | null
+      }[]
+      expect(bwRows.length).toBe(29)
+      expect(new Set(bwRows.map((r) => r.channel_category)).size).toBe(10)
+      expect(new Set(bwRows.map((r) => r.human_metric_unit)).size).toBe(5)
+      const pairedBw = bwRows.filter((r) => r.ai_metric_value !== null)
+      const humanOnlyBw = bwRows.filter((r) => r.ai_metric_value === null)
+      expect(pairedBw.length).toBe(16)
+      expect(humanOnlyBw.length).toBe(13)
+      for (const r of pairedBw) {
+        expect(r.min_blended_3to1_usd).not.toBeNull()
+        expect(r.human_reading_hour_output_usd).not.toBeNull()
+        expect(r.ratio_direction).toBe(
+          r.human_metric_unit === 'ms' ? 'lower_is_better_human_over_ai' : 'higher_is_better_ai_over_human'
+        )
+      }
+      for (const r of humanOnlyBw) {
+        expect(r.ratio_direction).toBe('human_only_baseline')
+      }
       const brainRows = JSON.parse(readFileSync(join(tmpDist, 'views', 'v_brain_subsystems.json'), 'utf-8')) as {
         id: string
         modality_domain: string
@@ -10773,6 +10800,103 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
         )
       ).toBe(true)
       expect(rep.errors.some((e) => e.message.includes('Pass 4be P8.01 source-isolation violation'))).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  }, 30_000)
+
+  test('Pass 4bf (P8.02): hard-fails on unit mismatch, inverted ms ratio, unknown model FK, pop-neuro myth, short counter-evidence, unreferenced src-p802-*, non-p802 Finding #90 bleed, and missing category', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p802-p4bf-'))
+    try {
+      copyRepoToTmp(tmp)
+
+      const bwPath = join(tmp, 'data', 'cognition', 'human-ai-bandwidth.jsonl')
+      const rows = readFileSync(bwPath, 'utf-8')
+        .split('\n')
+        .filter((l) => l.trim().length > 0)
+        .map((l) => JSON.parse(l) as Record<string, unknown>)
+
+      // (a) Mismatched ai_metric_unit, (b) inverted ms ratio, (c) unknown model FK, (d) pop-neuro myth, (e) short counter-evidence, (h) missing category
+      for (const r of rows) {
+        if (r.obs_id === 'bw-speech-production-rate-wpm') {
+          r.ai_metric_unit = 'bits_per_sec'
+        } else if (r.obs_id === 'bw-inner-speech-articulatory-latency-ms') {
+          r.silicon_to_human_ratio = 5.0
+        } else if (r.obs_id === 'bw-llm-gen-dsr1-user-wpm') {
+          r.ai_comparator_model_id = 'acme/nonexistent-model-999b'
+        } else if (r.obs_id === 'bw-visual-rsvp-gist-ms') {
+          r.population_or_phenomenon_notes =
+            'Pop claim invoking left-brain/right-brain specialization to explain RSVP speed.'
+        } else if (r.obs_id === 'bw-reading-silent-fiction-wpm') {
+          r.counter_evidence_and_limits = 'Too short to satisfy eighty chars.'
+        }
+      }
+      // Drop all raw_sensory_input rows so required category check fires
+      const filteredRows = rows.filter((r) => r.channel_category !== 'raw_sensory_input')
+      writeFileSync(bwPath, `${filteredRows.map((r) => JSON.stringify(r)).join('\n')}\n`, 'utf-8')
+
+      // (f) Unreferenced src-p802-* source
+      const srcPath = join(tmp, 'data', 'observations', 'sources.jsonl')
+      const unrefSrc = {
+        source_id: 'src-p802-orphan-test',
+        source_kind: 'paper',
+        title: 'Unreferenced P8.02 Test Paper',
+        authors_or_org: 'Test Author',
+        published_at: '2024-01-01',
+        captured_at: '2026-12-29T00:00:00Z',
+        canonical_url: 'https://api.openalex.org/works/W8888888888',
+        wayback_url: null,
+        license_spdx: 'CC0-1.0',
+        storage_mode: 'metadata_only',
+        content_sha256: null,
+        local_path: null,
+        citation_count: null,
+        citation_velocity_per_yr: null
+      }
+      writeFileSync(srcPath, `${readFileSync(srcPath, 'utf-8').trimEnd()}\n${JSON.stringify(unrefSrc)}\n`, 'utf-8')
+
+      // (g) Finding #90 citing a non-src-p802-* source
+      const findPath = join(tmp, 'data', 'synthesis', 'findings.jsonl')
+      const badFinding = {
+        finding_id: 'find-p802-bleed-test',
+        recorded_at: '2026-12-29',
+        step_id: 'P8.02',
+        finding_kind: 'cross_ring_paradox',
+        title: 'Test P8.02 Finding With Cross-Phase Source Bleed',
+        rings: ['3C', '1A'],
+        paper_ids: ['paper_8', 'paper_1'],
+        evidence_tier: 'E4_EMPIRICAL_FORENSIC',
+        confidence_level: 'high',
+        headline_claim: 'Negative unit test confirming Pass 4bf rejects non-src-p802-* citations in P8.02 findings.',
+        quantitative_effect_summary: '29 rows tested across 8 negative fault injections.',
+        baseline_or_prior_refuted: 'Allows cross-phase source bleed inside Ring 3C findings.',
+        counter_evidence_and_limits: 'Synthetic negative test fixture only.',
+        falsification_trigger: 'Never merged; asserts validator hard-fail rejection.',
+        linked_mechanism_ids: ['mech-evolutionary-recency-inverse-moravec-prosthetic'],
+        linked_blocker_ids: ['blk/continual-online-learning'],
+        linked_regime_ids: ['regime-b-jagged-tool-ai'],
+        source_ids: ['src-p802-potter-2014', 'src-p801-zador-2019']
+      }
+      writeFileSync(findPath, `${readFileSync(findPath, 'utf-8').trimEnd()}\n${JSON.stringify(badFinding)}\n`, 'utf-8')
+
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bf unit mismatch violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bf ratio direction/formula violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bf unknown model FK violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bf anti-pop-science violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bf counter-evidence length violation'))).toBe(true)
+      expect(
+        rep.errors.some((e) =>
+          e.message.includes('Pass 4bf zero-unreferenced src-p802-* linkage violation: "src-p802-orphan-test"')
+        )
+      ).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bf P8.02 source-isolation violation'))).toBe(true)
+      expect(
+        rep.errors.some((e) =>
+          e.message.includes('Pass 4bf P8.02 category coverage violation: missing channel_category "raw_sensory_input"')
+        )
+      ).toBe(true)
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }

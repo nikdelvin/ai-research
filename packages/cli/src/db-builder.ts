@@ -4629,6 +4629,92 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
       FROM brain_subsystems
       ORDER BY evolutionary_bucket_order ASC, evolutionary_onset_years_ago_mid DESC, id ASC
     `
+  },
+  {
+    name: 'v_human_ai_bandwidth',
+    sql: `
+      CREATE VIEW v_human_ai_bandwidth AS
+      SELECT
+        hb.obs_id,
+        hb.subsystem_id,
+        bs.name AS subsystem_name,
+        bs.evolutionary_origin_bucket,
+        bs.moravec_advantage_polarity,
+        hb.task_or_channel_name,
+        hb.channel_category,
+        hb.human_metric_value,
+        hb.human_metric_unit,
+        hb.human_ci_or_range_low,
+        hb.human_ci_or_range_high,
+        hb.ai_comparator_model_id,
+        m.name AS canonical_model_name,
+        m.openness_level,
+        m.context_window_tokens,
+        m.params_total_b,
+        m.params_active_b,
+        hb.ai_metric_value,
+        hb.ai_metric_unit,
+        hb.silicon_to_human_ratio,
+        CASE
+          WHEN hb.silicon_to_human_ratio IS NOT NULL AND hb.silicon_to_human_ratio > 0
+          THEN ROUND(LOG10(hb.silicon_to_human_ratio), 4)
+          ELSE NULL
+        END AS log10_silicon_to_human_ratio,
+        CASE
+          WHEN hb.ai_metric_value IS NULL THEN 'human_only_baseline'
+          WHEN hb.human_metric_unit = 'ms' THEN 'lower_is_better_human_over_ai'
+          ELSE 'higher_is_better_ai_over_human'
+        END AS ratio_direction,
+        (
+          SELECT c.value
+          FROM composites c
+          WHERE c.model_id = hb.ai_comparator_model_id AND c.index_id = 'epoch_eci'
+          ORDER BY c.observed_at DESC
+          LIMIT 1
+        ) AS epoch_eci,
+        p.min_blended_3to1_usd,
+        p.min_output_usd_per_m,
+        p.min_input_usd_per_m,
+        p.live_pricing_throughput_tok_s,
+        p.live_pricing_ttft_ms,
+        p.pricing_observed_at,
+        CASE
+          WHEN p.min_output_usd_per_m IS NOT NULL
+          THEN ROUND(19040.0 * p.min_output_usd_per_m / 1000000.0, 6)
+          ELSE NULL
+        END AS human_reading_hour_output_usd,
+        hb.evidence_tier,
+        hb.population_or_phenomenon_notes,
+        hb.counter_evidence_and_limits,
+        hb.source_id,
+        s.title AS primary_source_title,
+        s.published_at AS primary_source_published_at,
+        hb.independent_source_id,
+        s2.title AS independent_source_title
+      FROM human_ai_bandwidth hb
+      LEFT JOIN brain_subsystems bs ON bs.id = hb.subsystem_id
+      LEFT JOIN (
+        SELECT id, name, openness_level, context_window_tokens, params_total_b, params_active_b FROM models
+        UNION ALL
+        SELECT id, name, openness_level, context_window_tokens, params_total_b, params_active_b FROM models_tier2
+      ) m ON m.id = hb.ai_comparator_model_id
+      LEFT JOIN (
+        SELECT
+          model_id,
+          MIN(CASE WHEN blended_3to1_usd > 0 AND is_dynamic_sentinel = 0 THEN blended_3to1_usd END) AS min_blended_3to1_usd,
+          MIN(CASE WHEN price_output_per_m_usd > 0 AND is_dynamic_sentinel = 0 THEN price_output_per_m_usd END) AS min_output_usd_per_m,
+          MIN(CASE WHEN price_input_per_m_usd > 0 AND is_dynamic_sentinel = 0 THEN price_input_per_m_usd END) AS min_input_usd_per_m,
+          MAX(throughput_tok_s) AS live_pricing_throughput_tok_s,
+          MIN(ttft_ms) AS live_pricing_ttft_ms,
+          MAX(observed_at) AS pricing_observed_at
+        FROM pricing_perf
+        WHERE pricing_kind = 'llm_api_token' AND model_id IS NOT NULL
+        GROUP BY model_id
+      ) p ON p.model_id = hb.ai_comparator_model_id
+      LEFT JOIN sources s ON s.source_id = hb.source_id
+      LEFT JOIN sources s2 ON s2.source_id = hb.independent_source_id
+      ORDER BY hb.channel_category ASC, hb.obs_id ASC
+    `
   }
 ]
 

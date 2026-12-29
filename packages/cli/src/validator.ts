@@ -11697,6 +11697,373 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     }
   }
 
+  // Pass 4bf: Ring 3C P8.02 Human Biological I/O vs. Frontier AI Symbolic Bandwidth Guardrails
+  const p4bfRows = parsed.human_ai_bandwidth
+  if (p4bfRows.length > 0) {
+    // Guard 1: 29+ row minimum, 10 P8.02 channel categories & 5 non-RCT metric units
+    const reqP802Categories = [
+      'visual_classification',
+      'auditory_comprehension',
+      'speech_production',
+      'silent_reading',
+      'inner_speech',
+      'conscious_throughput',
+      'raw_sensory_input',
+      'proprioceptive_motor_control',
+      'llm_text_generation',
+      'llm_context_ingestion'
+    ]
+    const reqP802Units = ['wpm', 'bits_per_sec', 'ms', 'watts', 'pct_accuracy']
+    if (p4bfRows.length < 29) {
+      errors.push({
+        pass: 'policy',
+        table: 'human_ai_bandwidth',
+        location: loaded.human_ai_bandwidth.filePath,
+        message: `Pass 4bf P8.02 row count violation: expected >= 29 human_ai_bandwidth rows, got ${p4bfRows.length}`
+      })
+    }
+    const seenCats = new Set(p4bfRows.map((r) => String(r.channel_category ?? '')))
+    const seenUnits = new Set(p4bfRows.map((r) => String(r.human_metric_unit ?? '')))
+    for (const c of reqP802Categories) {
+      if (!seenCats.has(c)) {
+        errors.push({
+          pass: 'policy',
+          table: 'human_ai_bandwidth',
+          location: loaded.human_ai_bandwidth.filePath,
+          message: `Pass 4bf P8.02 category coverage violation: missing channel_category "${c}"`
+        })
+      }
+    }
+    for (const u of reqP802Units) {
+      if (!seenUnits.has(u)) {
+        errors.push({
+          pass: 'policy',
+          table: 'human_ai_bandwidth',
+          location: loaded.human_ai_bandwidth.filePath,
+          message: `Pass 4bf P8.02 unit coverage violation: missing human_metric_unit "${u}"`
+        })
+      }
+    }
+
+    // Guard 2, 3, 4: Unit parity, ratio formula direction, union model FK, anti-pop-science & human-only floor
+    const p4bfPopMythRe =
+      /left[- ]brain\s*\/\s*right[- ]brain|\btriune brain\b|\breptilian brain\b|\b10%\s+of\s+the\s+brain\b|\bphrenology\b/i
+    const p4bfAllModelIds = new Set<string>()
+    for (const m of parsed.models) {
+      if (typeof m.id === 'string') p4bfAllModelIds.add(m.id)
+    }
+    for (const m of parsed.models_tier2) {
+      if (typeof m.id === 'string') p4bfAllModelIds.add(m.id)
+    }
+    let p4bfPairedCount = 0
+    let p4bfHumanOnlyCount = 0
+    for (const row of p4bfRows) {
+      const obsId = String(row.obs_id ?? '?')
+      const loc = `${loaded.human_ai_bandwidth.filePath}#${obsId}`
+      const humanVal = Number(row.human_metric_value)
+      const humanUnit = String(row.human_metric_unit ?? '')
+      const aiModelId = row.ai_comparator_model_id
+      const aiVal = row.ai_metric_value
+      const aiUnit = row.ai_metric_unit
+      const ratio = row.silicon_to_human_ratio
+
+      const aiValsNull = aiVal === null || aiVal === undefined
+      const aiUnitNull = aiUnit === null || aiUnit === undefined
+      const ratioNull = ratio === null || ratio === undefined
+      if (!(aiValsNull === aiUnitNull && aiUnitNull === ratioNull)) {
+        errors.push({
+          pass: 'policy',
+          table: 'human_ai_bandwidth',
+          location: loc,
+          message: `Pass 4bf partial-null violation: "${obsId}" must populate or null all of (ai_metric_value, ai_metric_unit, silicon_to_human_ratio)`
+        })
+      }
+      if (aiValsNull) {
+        p4bfHumanOnlyCount += 1
+        if (aiModelId !== null && aiModelId !== undefined && !p4bfAllModelIds.has(String(aiModelId))) {
+          errors.push({
+            pass: 'policy',
+            table: 'human_ai_bandwidth',
+            location: `${loc}.ai_comparator_model_id`,
+            message: `Pass 4bf unknown model FK violation: "${String(aiModelId)}" not found in models union models_tier2`
+          })
+        }
+      } else {
+        p4bfPairedCount += 1
+        if (typeof aiModelId !== 'string' || !p4bfAllModelIds.has(aiModelId)) {
+          errors.push({
+            pass: 'policy',
+            table: 'human_ai_bandwidth',
+            location: `${loc}.ai_comparator_model_id`,
+            message: `Pass 4bf unknown model FK violation: paired row "${obsId}" comparator "${String(aiModelId ?? 'null')}" not found in models union models_tier2`
+          })
+        }
+        if (String(aiUnit) !== humanUnit) {
+          errors.push({
+            pass: 'policy',
+            table: 'human_ai_bandwidth',
+            location: `${loc}.ai_metric_unit`,
+            message: `Pass 4bf unit mismatch violation: "${obsId}" pairs human_metric_unit="${humanUnit}" with ai_metric_unit="${String(aiUnit)}"`
+          })
+        } else if (
+          typeof aiVal === 'number' &&
+          typeof ratio === 'number' &&
+          Number.isFinite(humanVal) &&
+          humanVal > 0 &&
+          aiVal > 0
+        ) {
+          const expected = humanUnit === 'ms' ? humanVal / aiVal : aiVal / humanVal
+          const relErr = Math.abs(ratio - expected) / expected
+          if (relErr > 0.02) {
+            errors.push({
+              pass: 'policy',
+              table: 'human_ai_bandwidth',
+              location: `${loc}.silicon_to_human_ratio`,
+              message: `Pass 4bf ratio direction/formula violation: "${obsId}" (${humanUnit}) has ratio=${ratio}, expected=${expected.toFixed(4)} (${humanUnit === 'ms' ? 'human/ai' : 'ai/human'}, relErr=${(relErr * 100).toFixed(2)}% > 2%)`
+            })
+          }
+        }
+      }
+
+      const counterEv =
+        typeof row.counter_evidence_and_limits === 'string' ? row.counter_evidence_and_limits.trim() : ''
+      if (counterEv.length < 80) {
+        errors.push({
+          pass: 'policy',
+          table: 'human_ai_bandwidth',
+          location: `${loc}.counter_evidence_and_limits`,
+          message: `Pass 4bf counter-evidence length violation: "${obsId}" counter_evidence_and_limits must be >= 80 chars (got ${counterEv.length})`
+        })
+      }
+      for (const field of [
+        'task_or_channel_name',
+        'population_or_phenomenon_notes',
+        'counter_evidence_and_limits'
+      ] as const) {
+        const val = typeof row[field] === 'string' ? row[field] : ''
+        if (p4bfPopMythRe.test(val)) {
+          errors.push({
+            pass: 'policy',
+            table: 'human_ai_bandwidth',
+            location: `${loc}.${field}`,
+            message: `Pass 4bf anti-pop-science violation: banned pop-neuroscience myth detected in "${field}"`
+          })
+        }
+      }
+    }
+    if (p4bfPairedCount < 1) {
+      errors.push({
+        pass: 'policy',
+        table: 'human_ai_bandwidth',
+        location: loaded.human_ai_bandwidth.filePath,
+        message: 'Pass 4bf P8.02 violation: requires >= 1 silicon-paired human_ai_bandwidth row'
+      })
+    }
+    if (p4bfHumanOnlyCount < 10) {
+      errors.push({
+        pass: 'policy',
+        table: 'human_ai_bandwidth',
+        location: loaded.human_ai_bandwidth.filePath,
+        message: `Pass 4bf P8.02 human-only baseline violation: requires >= 10 honest null silicon rows (got ${p4bfHumanOnlyCount})`
+      })
+    }
+  }
+
+  // Guard 5: src-p802-* provenance, zero-dup URL, zero-synthetic SHA & zero-unreferenced lock
+  const p4bfSources = parsed.sources.filter(
+    (r) => typeof r.source_id === 'string' && r.source_id.startsWith('src-p802-')
+  )
+  if (p4bfSources.length > 0) {
+    if (p4bfSources.length < 30) {
+      errors.push({
+        pass: 'policy',
+        table: 'sources',
+        location: loaded.sources.filePath,
+        message: `Pass 4bf P8.02 source count violation: expected >= 30 src-p802-* rows, got ${p4bfSources.length}`
+      })
+    }
+    const p4bfUrlOwners = new Map<string, string[]>()
+    for (const row of parsed.sources) {
+      const url = typeof row.canonical_url === 'string' ? row.canonical_url : ''
+      if (!url) continue
+      const arr = p4bfUrlOwners.get(url) ?? []
+      arr.push(String(row.source_id ?? '?'))
+      p4bfUrlOwners.set(url, arr)
+    }
+    const p4bfCitedIds = new Set<string>()
+    for (const row of p4bfRows) {
+      if (typeof row.source_id === 'string') p4bfCitedIds.add(row.source_id)
+      if (typeof row.independent_source_id === 'string') p4bfCitedIds.add(row.independent_source_id)
+    }
+    for (const row of p4bfSources) {
+      const sid = String(row.source_id ?? '?')
+      const loc = `${loaded.sources.filePath}#${sid}`
+      const url = typeof row.canonical_url === 'string' ? row.canonical_url : ''
+      const owners = p4bfUrlOwners.get(url) ?? []
+      if (owners.length > 1) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4bf P8.02 provenance violation: duplicate canonical_url "${url}" shared by ${owners.join(', ')}`
+        })
+      }
+      try {
+        if (new URL(url).pathname === '/') {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message: `Pass 4bf P8.02 provenance violation: bare-root canonical_url "${url}"`
+          })
+        }
+      } catch {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4bf P8.02 provenance violation: invalid canonical_url "${url}"`
+        })
+      }
+      if (typeof row.content_sha256 === 'string') {
+        if (p4bdRepeatedShaRe.test(row.content_sha256)) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message: `Pass 4bf P8.02 repeated-char SHA violation on "${sid}"`
+          })
+        }
+        const syntheticHash = createHash('sha256')
+          .update(
+            JSON.stringify({
+              canonical_url: row.canonical_url,
+              source_kind: row.source_kind,
+              title: row.title,
+              authors_or_org: row.authors_or_org,
+              published_at: row.published_at
+            })
+          )
+          .digest('hex')
+        if (row.content_sha256 === syntheticHash) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message:
+              'Pass 4bf P8.02 zero-synthetic-JSON-SHA guard violation: content_sha256 matches synthetic JSON.stringify metadata hash'
+          })
+        }
+      }
+      if (!p4bfCitedIds.has(sid)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4bf zero-unreferenced src-p802-* linkage violation: "${sid}" is not cited by any human_ai_bandwidth row`
+        })
+      }
+    }
+  }
+
+  // Guard 6: P8.02 monograph dossier & Paper X Finding #90 lock
+  const p4bfFindings = parsed.synthesis_findings.filter((r) => r.step_id === 'P8.02')
+  if (p4bfRows.length > 0 && p4bfFindings.length === 0) {
+    errors.push({
+      pass: 'policy',
+      table: 'synthesis_findings',
+      location: loaded.synthesis_findings.filePath,
+      message: 'Pass 4bf P8.02 Paper X finding violation: missing synthesis_findings entry with step_id="P8.02"'
+    })
+  }
+  if (p4bfFindings.length > 0) {
+    const p4bfDossierRel = 'content/cognition/human-ai-bandwidth-benchmarks.md'
+    const p4bfDossierAbs = join(rootDir, p4bfDossierRel)
+    if (!existsSync(p4bfDossierAbs)) {
+      errors.push({
+        pass: 'policy',
+        table: 'synthesis_findings',
+        location: p4bfDossierRel,
+        message: `Pass 4bf P8.02 dossier lock violation: missing "${p4bfDossierRel}"`
+      })
+    } else {
+      const text = readFileSync(p4bfDossierAbs, 'utf-8')
+      if (Buffer.byteLength(text, 'utf-8') < 2500) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: p4bfDossierRel,
+          message: `Pass 4bf P8.02 dossier size violation: "${p4bfDossierRel}" is under 2,500 bytes`
+        })
+      }
+      if (p4bdLocalUriRe.test(text)) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: p4bfDossierRel,
+          message: `Pass 4bf P8.02 dossier portability violation: local file:// URI found in "${p4bfDossierRel}"`
+        })
+      }
+      if (text.includes('\uFFFD')) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: p4bfDossierRel,
+          message: `Pass 4bf P8.02 dossier encoding violation: U+FFFD found in "${p4bfDossierRel}"`
+        })
+      }
+      for (let i = 0; i < text.length; i += 1) {
+        const code = text.charCodeAt(i)
+        if ((code >= 0 && code <= 8) || code === 11 || code === 12 || (code >= 14 && code <= 31)) {
+          errors.push({
+            pass: 'policy',
+            table: 'synthesis_findings',
+            location: p4bfDossierRel,
+            message: `Pass 4bf P8.02 dossier encoding violation: disallowed control char 0x${code.toString(16)} in "${p4bfDossierRel}"`
+          })
+          break
+        }
+      }
+      if (p4bdBashDollarRe.test(text)) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: p4bfDossierRel,
+          message: `Pass 4bf P8.02 dossier hygiene violation: bash-$-corrupted magnitude token in "${p4bfDossierRel}"`
+        })
+      }
+    }
+
+    for (const row of p4bfFindings) {
+      const fid = String(row.finding_id ?? '?')
+      const loc = `${loaded.synthesis_findings.filePath}#${fid}`
+      const srcIds = Array.isArray(row.source_ids)
+        ? row.source_ids.filter((v): v is string => typeof v === 'string')
+        : []
+      const counterEv =
+        typeof row.counter_evidence_and_limits === 'string' ? row.counter_evidence_and_limits.trim() : ''
+      const falsify = typeof row.falsification_trigger === 'string' ? row.falsification_trigger.trim() : ''
+      if (srcIds.length < 1 || counterEv.length === 0 || falsify.length === 0) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: loc,
+          message:
+            'Pass 4bf P8.02 Paper X finding violation: requires >= 1 source_ids, non-empty counter_evidence_and_limits, and non-empty falsification_trigger'
+        })
+      }
+      const nonP802 = srcIds.filter((s) => !s.startsWith('src-p802-'))
+      if (nonP802.length > 0) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: loc,
+          message: `Pass 4bf P8.02 source-isolation violation: finding cites non-src-p802-* source(s) ${JSON.stringify(nonP802)}`
+        })
+      }
+    }
+  }
+
   const totalRows = Object.values(counts).reduce((acc, n) => acc + n, 0)
 
   return {
