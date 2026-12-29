@@ -1,0 +1,120 @@
+[
+  {
+    "step_id": "P6.01",
+    "phase": 6,
+    "recorded_at": "2026-12-29",
+    "question_id": "P6.01-Q1",
+    "topic": "Cohort 1-2 roster expansion (14 -> 23 figures; 25 -> 34 total key_figures), .strict() schema preservation, and org normalization",
+    "question": "How should P6.01 expand the Cohort 1-2 roster and normalize placeholder other-industry org foreign keys without altering the locked 59-table manifest or KeyFigureSchema .strict() contract?",
+    "options": [
+      "(Recommended) Keep DATASET_MANIFEST.length === 59 and KeyFigureSchema .strict() unchanged. Preserve all 11 Cohort 3-5 seed rows in data/people/figures.yaml untouched for P6.02/P6.03. Expand Cohort 1-2 from 14 to 23 canonical figures (25 -> 34 total key_figures): Cohort 1 (11: geoffrey-hinton, yoshua-bengio, yann-lecun, juergen-schmidhuber, ashish-vaswani, noam-shazeer, ilya-sutskever, john-schulman, andrej-karpathy, fei-fei-li, richard-sutton) and Cohort 2 (12: sam-altman, greg-brockman, mira-murati, dario-amodei, daniela-amodei, demis-hassabis, shane-legg, mark-zuckerberg, liang-wenfeng, arthur-mensch, elon-musk, mustafa-suleyman). Update all 14 existing Cohort 1-2 rows strictly to primary-verified 2026-12 facts, replace placeholder primary_org_id other-industry on ashish-vaswani (essential-ai) and andrej-karpathy (eureka-labs), and append only newly required academic/lab orgs to data/registries/orgs.yaml preserving YAML comments.",
+      "Add only the 9 missing Cohort 1-2 figures while keeping ashish-vaswani and andrej-karpathy mapped to other-industry and leaving 14 seed rows unverified.",
+      "Create a new extended KeyFigure schema with clinical/biographical sub-objects and add a 60th manifest table exclusively for Cohort 1-2 scientists."
+    ],
+    "recommended_option": "(Recommended) Keep DATASET_MANIFEST.length === 59 and KeyFigureSchema .strict() unchanged. Preserve all 11 Cohort 3-5 seed rows in data/people/figures.yaml untouched for P6.02/P6.03. Expand Cohort 1-2 from 14 to 23 canonical figures (25 -> 34 total key_figures): Cohort 1 (11: geoffrey-hinton, yoshua-bengio, yann-lecun, juergen-schmidhuber, ashish-vaswani, noam-shazeer, ilya-sutskever, john-schulman, andrej-karpathy, fei-fei-li, richard-sutton) and Cohort 2 (12: sam-altman, greg-brockman, mira-murati, dario-amodei, daniela-amodei, demis-hassabis, shane-legg, mark-zuckerberg, liang-wenfeng, arthur-mensch, elon-musk, mustafa-suleyman). Update all 14 existing Cohort 1-2 rows strictly to primary-verified 2026-12 facts, replace placeholder primary_org_id other-industry on ashish-vaswani (essential-ai) and andrej-karpathy (eureka-labs), and append only newly required academic/lab orgs to data/registries/orgs.yaml preserving YAML comments.",
+    "chosen_option": "(Recommended) Keep DATASET_MANIFEST.length === 59 and KeyFigureSchema .strict() unchanged. Preserve all 11 Cohort 3-5 seed rows in data/people/figures.yaml untouched for P6.02/P6.03. Expand Cohort 1-2 from 14 to 23 canonical figures (25 -> 34 total key_figures): Cohort 1 (11: geoffrey-hinton, yoshua-bengio, yann-lecun, juergen-schmidhuber, ashish-vaswani, noam-shazeer, ilya-sutskever, john-schulman, andrej-karpathy, fei-fei-li, richard-sutton) and Cohort 2 (12: sam-altman, greg-brockman, mira-murati, dario-amodei, daniela-amodei, demis-hassabis, shane-legg, mark-zuckerberg, liang-wenfeng, arthur-mensch, elon-musk, mustafa-suleyman). Update all 14 existing Cohort 1-2 rows strictly to primary-verified 2026-12 facts, replace placeholder primary_org_id other-industry on ashish-vaswani (essential-ai) and andrej-karpathy (eureka-labs), and append only newly required academic/lab orgs to data/registries/orgs.yaml preserving YAML comments.",
+    "rationale": "Every named P6.01 figure maps cleanly onto the existing .strict() KeyFigureSchema without mutating the 59-table manifest or disturbing Cohort 3-5 seed rows reserved for P6.02/P6.03, and replacing other-industry placeholders enables exact institutional lineage queries for P6.04.",
+    "reversibility": "easy",
+    "affected_files": [
+      "data/people/figures.yaml",
+      "data/registries/orgs.yaml"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P6.01",
+    "phase": 6,
+    "recorded_at": "2026-12-29",
+    "question_id": "P6.01-Q2",
+    "topic": "Phase 2-5 zero-diff isolation guard (phase4-cards.ts key_figures freeze) and live-cached src-p601-* primary provenance",
+    "question": "How should P6.01 isolate new key_figures primary_source_ids and Paper X Finding #77 from certified Phase 3-5 card adapters while ensuring authentic SHA-256 provenance?",
+    "options": [
+      "(Recommended) Guard packages/pipeline/src/adapters/phase4-cards.ts (indexAllTableRefs) so key_figures ONLY indexes the certified Phase 1/4 pair (row.id === 'elon-musk' && sid === 'src-tesla-optimus-20k-week-2026') with a permanent regression test in packages/pipeline/test/phase4-cards.test.ts. Preserve elon-musk's existing src-tesla-optimus-20k-week-2026 intact and anchor all 23 Cohort 1-2 figures (>= 2 unique primary sources each) to ~40-55 newly live-fetched src-p601-* metadata_only PrimarySource entries cached under .cache/raw/people-cohort12/2026-12-29/ with real lowercase 64-hex SHA-256 hashes (honest null ONLY on WAF-403/JS-challenge hosts, zero bypass, zero synthetic SHAs, zero bare-root URLs, dup_urls = 4 exact). Keep data/synthesis/mechanisms.yaml untouched, cite ONLY src-p601-* in Finding #77, and append 1 PrismaScreeningLog (paper_id: 'paper_7', 129 -> 130).",
+      "Reuse existing Phase 2-5 source_ids inside Finding #77 and regenerate Phase 4/5 digests to absorb new key_figures references.",
+      "Populate key_figures.primary_source_ids with un-cached URLs and synthetic metadata-JSON SHA-256 placeholders."
+    ],
+    "recommended_option": "(Recommended) Guard packages/pipeline/src/adapters/phase4-cards.ts (indexAllTableRefs) so key_figures ONLY indexes the certified Phase 1/4 pair (row.id === 'elon-musk' && sid === 'src-tesla-optimus-20k-week-2026') with a permanent regression test in packages/pipeline/test/phase4-cards.test.ts. Preserve elon-musk's existing src-tesla-optimus-20k-week-2026 intact and anchor all 23 Cohort 1-2 figures (>= 2 unique primary sources each) to ~40-55 newly live-fetched src-p601-* metadata_only PrimarySource entries cached under .cache/raw/people-cohort12/2026-12-29/ with real lowercase 64-hex SHA-256 hashes (honest null ONLY on WAF-403/JS-challenge hosts, zero bypass, zero synthetic SHAs, zero bare-root URLs, dup_urls = 4 exact). Keep data/synthesis/mechanisms.yaml untouched, cite ONLY src-p601-* in Finding #77, and append 1 PrismaScreeningLog (paper_id: 'paper_7', 129 -> 130).",
+    "chosen_option": "(Recommended) Guard packages/pipeline/src/adapters/phase4-cards.ts (indexAllTableRefs) so key_figures ONLY indexes the certified Phase 1/4 pair (row.id === 'elon-musk' && sid === 'src-tesla-optimus-20k-week-2026') with a permanent regression test in packages/pipeline/test/phase4-cards.test.ts. Preserve elon-musk's existing src-tesla-optimus-20k-week-2026 intact and anchor all 23 Cohort 1-2 figures (>= 2 unique primary sources each) to ~40-55 newly live-fetched src-p601-* metadata_only PrimarySource entries cached under .cache/raw/people-cohort12/2026-12-29/ with real lowercase 64-hex SHA-256 hashes (honest null ONLY on WAF-403/JS-challenge hosts, zero bypass, zero synthetic SHAs, zero bare-root URLs, dup_urls = 4 exact). Keep data/synthesis/mechanisms.yaml untouched, cite ONLY src-p601-* in Finding #77, and append 1 PrismaScreeningLog (paper_id: 'paper_7', 129 -> 130).",
+    "rationale": "Replicates the proven Phase 5 cross-phase boundary-isolation pattern protecting certified Phases 2-4 offline replays (0 diffs) and Ring 1B/4/5 inventories (0 unfilled_gap), while adhering strictly to SPDX metadata_only allowlist rules and preserving dup_urls = 4.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/pipeline/src/adapters/phase4-cards.ts",
+      "packages/pipeline/test/phase4-cards.test.ts",
+      "data/people/figures.yaml",
+      "data/observations/sources.jsonl",
+      "data/audits/prisma-logs.jsonl",
+      "data/synthesis/findings.jsonl"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P6.01",
+    "phase": 6,
+    "recorded_at": "2026-12-29",
+    "question_id": "P6.01-Q3",
+    "topic": "Goldwater-Rule documentary psychobiography protocol, strict step boundaries (P6.01 vs P6.04/P6.05), and sympathetic counter-readings",
+    "question": "What narrative rubric and step boundaries should govern documentary psychobiographies of living public scientists and CEOs in P6.01?",
+    "options": [
+      "(Recommended) Enforce a 6-part verifiable public-record rubric across all 23 Cohort 1-2 figures in content/people/cohort-1-2-scientists-and-ai-founders.md: (1) biographical/institutional metadata; (2) formative background & intellectual lineage; (3) observed trajectory; (4) stated worldview tags & decision style tied exclusively to observable technical/hiring/governance/capital choices (zero armchair clinical/DSM diagnoses, zero private PII/doxxing, zero uncited gossip); (5) formal governance/voting/capital control anchored to live SQLite; and (6) tension points paired with steelmanned sympathetic counter-readings. Open with a Goldwater-Rule, Anti-Doxxing & Non-Investment-Advice Banner, and keep data/people/relationships.jsonl (0 rows) and data/people/stance-shifts.jsonl (0 rows) untouched until P6.04 and P6.05.",
+      "Write narrative essays inferring latent personality traits without separating governance mechanics or including sympathetic counter-readings.",
+      "Pre-populate relationships.jsonl and stance-shifts.jsonl edges during P6.01 before Cohorts 3-7 are documented in P6.02-P6.03."
+    ],
+    "recommended_option": "(Recommended) Enforce a 6-part verifiable public-record rubric across all 23 Cohort 1-2 figures in content/people/cohort-1-2-scientists-and-ai-founders.md: (1) biographical/institutional metadata; (2) formative background & intellectual lineage; (3) observed trajectory; (4) stated worldview tags & decision style tied exclusively to observable technical/hiring/governance/capital choices (zero armchair clinical/DSM diagnoses, zero private PII/doxxing, zero uncited gossip); (5) formal governance/voting/capital control anchored to live SQLite; and (6) tension points paired with steelmanned sympathetic counter-readings. Open with a Goldwater-Rule, Anti-Doxxing & Non-Investment-Advice Banner, and keep data/people/relationships.jsonl (0 rows) and data/people/stance-shifts.jsonl (0 rows) untouched until P6.04 and P6.05.",
+    "chosen_option": "(Recommended) Enforce a 6-part verifiable public-record rubric across all 23 Cohort 1-2 figures in content/people/cohort-1-2-scientists-and-ai-founders.md: (1) biographical/institutional metadata; (2) formative background & intellectual lineage; (3) observed trajectory; (4) stated worldview tags & decision style tied exclusively to observable technical/hiring/governance/capital choices (zero armchair clinical/DSM diagnoses, zero private PII/doxxing, zero uncited gossip); (5) formal governance/voting/capital control anchored to live SQLite; and (6) tension points paired with steelmanned sympathetic counter-readings. Open with a Goldwater-Rule, Anti-Doxxing & Non-Investment-Advice Banner, and keep data/people/relationships.jsonl (0 rows) and data/people/stance-shifts.jsonl (0 rows) untouched until P6.04 and P6.05.",
+    "rationale": "Anchoring decision style strictly to observable public choices and pairing tension points with sympathetic counter-readings enforces AGENTS.md section 4 Goldwater-Rule neutrality, while leaving relationships.jsonl and stance-shifts.jsonl empty respects P6.04/P6.05 ROADMAP dependencies.",
+    "reversibility": "easy",
+    "affected_files": [
+      "data/people/figures.yaml",
+      "content/people/cohort-1-2-scientists-and-ai-founders.md"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P6.01",
+    "phase": 6,
+    "recorded_at": "2026-12-29",
+    "question_id": "P6.01-Q4",
+    "topic": "Additive v_key_figures SQLite view enrichment (57 SQL / 58 JSON preserved) and Validator Pass 4aq Goldwater-Rule/provenance lock",
+    "question": "How should SQLite views and CI validation be upgraded for Ring 3B without perturbing existing viewsWritten.length === 58 assertions?",
+    "options": [
+      "(Recommended) Enrich existing SQLite View #7 v_key_figures in packages/cli/src/db-builder.ts additively (affiliated_org_ids, education_and_mentors, decision_style_notes, governance_control_notes, primary_source_ids, json_array_length(kf.primary_source_ids) AS primary_source_count) while preserving viewsWritten.length === 58 (57 SQL views + summary.json). Add Validator Pass 4aq right after Pass 4ap plus negative unit tests in packages/cli/test/pipeline.test.ts enforcing 5 invariants: (1) Goldwater-Rule clinical-diagnosis & PII ban across key_figures text fields; (2) 23-figure Cohort 1-2 completeness, >= 2 unique primary_source_ids, and FK deduplication; (3) non-placeholder primary_org_id !== 'other-industry' and dossier_path disk-existence/non-file:// check; (4) src-p601-* zero URL collision, non-bare-root, and zero synthetic JSON.stringify SHA-256 guard; and (5) P6.01 Paper X finding completeness lock.",
+      "Add new empty SQLite views for relationships and stance shifts now, changing pipeline.test.ts view counts from 58 to 60 before data exists.",
+      "Rely solely on KeyFigureSchema .strict() field-name rejection without mechanical Goldwater-Rule text scanning, Cohort 1-2 completeness checks, or src-p601-* provenance guards."
+    ],
+    "recommended_option": "(Recommended) Enrich existing SQLite View #7 v_key_figures in packages/cli/src/db-builder.ts additively (affiliated_org_ids, education_and_mentors, decision_style_notes, governance_control_notes, primary_source_ids, json_array_length(kf.primary_source_ids) AS primary_source_count) while preserving viewsWritten.length === 58 (57 SQL views + summary.json). Add Validator Pass 4aq right after Pass 4ap plus negative unit tests in packages/cli/test/pipeline.test.ts enforcing 5 invariants: (1) Goldwater-Rule clinical-diagnosis & PII ban across key_figures text fields; (2) 23-figure Cohort 1-2 completeness, >= 2 unique primary_source_ids, and FK deduplication; (3) non-placeholder primary_org_id !== 'other-industry' and dossier_path disk-existence/non-file:// check; (4) src-p601-* zero URL collision, non-bare-root, and zero synthetic JSON.stringify SHA-256 guard; and (5) P6.01 Paper X finding completeness lock.",
+    "chosen_option": "(Recommended) Enrich existing SQLite View #7 v_key_figures in packages/cli/src/db-builder.ts additively (affiliated_org_ids, education_and_mentors, decision_style_notes, governance_control_notes, primary_source_ids, json_array_length(kf.primary_source_ids) AS primary_source_count) while preserving viewsWritten.length === 58 (57 SQL views + summary.json). Add Validator Pass 4aq right after Pass 4ap plus negative unit tests in packages/cli/test/pipeline.test.ts enforcing 5 invariants: (1) Goldwater-Rule clinical-diagnosis & PII ban across key_figures text fields; (2) 23-figure Cohort 1-2 completeness, >= 2 unique primary_source_ids, and FK deduplication; (3) non-placeholder primary_org_id !== 'other-industry' and dossier_path disk-existence/non-file:// check; (4) src-p601-* zero URL collision, non-bare-root, and zero synthetic JSON.stringify SHA-256 guard; and (5) P6.01 Paper X finding completeness lock.",
+    "rationale": ".strict() rejects unauthorized keys but not prohibited clinical labels or private contact PII embedded inside prose fields; Pass 4aq mechanically closes that gap while additive v_key_figures columns avoid premature view-count churn.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/cli/src/db-builder.ts",
+      "packages/cli/src/validator.ts",
+      "packages/cli/test/pipeline.test.ts"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P6.01",
+    "phase": 6,
+    "recorded_at": "2026-12-29",
+    "question_id": "P6.01-Q5",
+    "topic": "SQLite-anchored 8-section Cohort 1-2 monograph, cross-ring lineage synthesis, and Paper X Finding #77",
+    "question": "How should content/people/cohort-1-2-scientists-and-ai-founders.md synthesize individual profiles with Rings 1A/2/4 data, counter-evidence, and Paper X findings?",
+    "options": [
+      "(Recommended) Author content/people/cohort-1-2-scientists-and-ai-founders.md as an 8-section SQLite-anchored monograph coupling all 23 profiles to live v_key_figures, models, v_antitrust_acquihire_rulings, and v_claim_audits tables, including spinout dispersion vs. reverse-acquihire re-centralization, 0.00% 2026 pure-academic share, safety-policy convergence, and steelmanned structural-determinism counter-evidence ahead of P6.06. Append Paper X Finding #77 (find-cohort12-lineage-concentration-and-governance-divergence-2026, E2_DISCLOSED_QUALITATIVE, paper_7 + paper_10, src-p601-* source_ids only), update ATTRIBUTION.md and AGENTS.md, and mark P6.01 [x] in ROADMAP.md.",
+      "Publish standalone biographies as disconnected bullet lists without live SQLite cross-ring tables or steelmanned structural-determinism counter-evidence.",
+      "Defer Paper X synthesis logging until P6.06 instead of recording P6.01's empirical lineage-concentration finding now."
+    ],
+    "recommended_option": "(Recommended) Author content/people/cohort-1-2-scientists-and-ai-founders.md as an 8-section SQLite-anchored monograph coupling all 23 profiles to live v_key_figures, models, v_antitrust_acquihire_rulings, and v_claim_audits tables, including spinout dispersion vs. reverse-acquihire re-centralization, 0.00% 2026 pure-academic share, safety-policy convergence, and steelmanned structural-determinism counter-evidence ahead of P6.06. Append Paper X Finding #77 (find-cohort12-lineage-concentration-and-governance-divergence-2026, E2_DISCLOSED_QUALITATIVE, paper_7 + paper_10, src-p601-* source_ids only), update ATTRIBUTION.md and AGENTS.md, and mark P6.01 [x] in ROADMAP.md.",
+    "chosen_option": "(Recommended) Author content/people/cohort-1-2-scientists-and-ai-founders.md as an 8-section SQLite-anchored monograph coupling all 23 profiles to live v_key_figures, models, v_antitrust_acquihire_rulings, and v_claim_audits tables, including spinout dispersion vs. reverse-acquihire re-centralization, 0.00% 2026 pure-academic share, safety-policy convergence, and steelmanned structural-determinism counter-evidence ahead of P6.06. Append Paper X Finding #77 (find-cohort12-lineage-concentration-and-governance-divergence-2026, E2_DISCLOSED_QUALITATIVE, paper_7 + paper_10, src-p601-* source_ids only), update ATTRIBUTION.md and AGENTS.md, and mark P6.01 [x] in ROADMAP.md.",
+    "rationale": "Anchoring all 23 dossiers to live SQLite Ring 1A/2/4 tables keeps Paper VII empirically coupled, isolating Finding #77 to src-p601-* protects zero-diff replay across Phases 3-5, and steelmanning structural determinism prevents confirmation bias before P6.06.",
+    "reversibility": "easy",
+    "affected_files": [
+      "content/people/cohort-1-2-scientists-and-ai-founders.md",
+      "data/synthesis/findings.jsonl",
+      "ATTRIBUTION.md",
+      "AGENTS.md",
+      "ROADMAP.md"
+    ],
+    "user_override_applied": false
+  }
+]
