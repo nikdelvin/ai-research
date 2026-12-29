@@ -188,7 +188,23 @@ export const SupplyChainChokepointSchema = z.object({
     )
     .default([]),
   key_ports_and_airports: z.array(z.string().min(1)).default([]),
-  reshoring_programs: z.array(z.string().min(1)).default([])
+  reshoring_programs: z.array(z.string().min(1)).default([]),
+  china_parallel_status: z
+    .enum([
+      'china_dominant_exporter',
+      'commercial_parity_or_cost_leader',
+      'lagging_1_to_3_gen',
+      'pilot_or_prototype_only',
+      'zero_domestic_hvm_chokepoint',
+      'not_applicable'
+    ])
+    .nullable()
+    .default(null),
+  china_domestic_champions: z.array(z.string().min(1)).default([]),
+  china_gap_vs_frontier_years_low: z.number().nonnegative().nullable().default(null),
+  china_gap_vs_frontier_years_high: z.number().nonnegative().nullable().default(null),
+  china_parallel_assessment: z.string().min(1).nullable().default(null),
+  china_parallel_source_ids: z.array(SlugIdSchema).default([])
 })
 
 export const MetascienceTfpSeriesSchema = z.object({
@@ -248,5 +264,6 @@ export type DemographicTaxProfileInput = z.input<typeof DemographicTaxProfileSch
 export type DefenseGeopoliticsRecord = z.infer<typeof DefenseGeopoliticsRecordSchema>
 export type DefenseGeopoliticsRecordInput = z.input<typeof DefenseGeopoliticsRecordSchema>
 export type SupplyChainChokepoint = z.infer<typeof SupplyChainChokepointSchema>
+export type SupplyChainChokepointInput = z.input<typeof SupplyChainChokepointSchema>
 export type MetascienceTfpSeries = z.infer<typeof MetascienceTfpSeriesSchema>
 export type SociologyIndicator = z.infer<typeof SociologyIndicatorSchema>

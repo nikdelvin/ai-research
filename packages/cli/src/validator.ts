@@ -9491,6 +9491,358 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     }
   }
 
+  // Pass 4ba: Phase 7 / P7.04 China parallel silicon stack, 19/19 supply_chokepoints china_parallel_* coverage,
+  // def-cn-2026 honest nulls & annualized flow math, src-p704-* provenance hygiene, dossier & Paper X Finding #86 lock
+  const p704Findings = parsed.synthesis_findings.filter((row) => row.step_id === 'P7.04')
+  const p704AnyPopulated =
+    parsed.supply_chokepoints.some(
+      (row) => row.china_parallel_status !== null && row.china_parallel_status !== undefined
+    ) ||
+    parsed.defense_budgets.some((row) => row.record_id === 'def-cn-2026') ||
+    p704Findings.length > 0
+  if (p704AnyPopulated) {
+    const p4baGapRequiredStatuses = new Set([
+      'lagging_1_to_3_gen',
+      'pilot_or_prototype_only',
+      'zero_domestic_hvm_chokepoint'
+    ])
+    for (let i = 0; i < parsed.supply_chokepoints.length; i += 1) {
+      const row = parsed.supply_chokepoints[i]
+      if (!row) continue
+      const cpId = String(row.id ?? i)
+      // Skip synthetic fixture nodes injected by Pass 4u unit tests (p4u-*) so orthogonal Pass 4u checks stay isolated
+      if (cpId.startsWith('p4u-')) continue
+      const loc = `${loaded.supply_chokepoints.filePath}#${cpId}`
+      const status = typeof row.china_parallel_status === 'string' ? row.china_parallel_status : null
+      const assessment = typeof row.china_parallel_assessment === 'string' ? row.china_parallel_assessment.trim() : ''
+      const champs = Array.isArray(row.china_domestic_champions)
+        ? row.china_domestic_champions.filter((v): v is string => typeof v === 'string' && v.trim().length > 0)
+        : []
+      const gapLow =
+        typeof row.china_gap_vs_frontier_years_low === 'number' ? row.china_gap_vs_frontier_years_low : null
+      const gapHigh =
+        typeof row.china_gap_vs_frontier_years_high === 'number' ? row.china_gap_vs_frontier_years_high : null
+      const srcIds = Array.isArray(row.china_parallel_source_ids)
+        ? row.china_parallel_source_ids.filter((v): v is string => typeof v === 'string')
+        : []
+
+      if (status === null) {
+        errors.push({
+          pass: 'policy',
+          table: 'supply_chokepoints',
+          location: loc,
+          message: `Pass 4ba china_parallel_status lock violation: "${cpId}" requires non-null china_parallel_status`
+        })
+      } else {
+        if (assessment.length === 0) {
+          errors.push({
+            pass: 'policy',
+            table: 'supply_chokepoints',
+            location: loc,
+            message: `Pass 4ba china_parallel_assessment violation: "${cpId}" requires non-empty assessment`
+          })
+        }
+        if (status !== 'not_applicable' && champs.length === 0) {
+          errors.push({
+            pass: 'policy',
+            table: 'supply_chokepoints',
+            location: loc,
+            message: `Pass 4ba china_domestic_champions violation: "${cpId}" (${status}) requires >= 1 champion`
+          })
+        }
+        if (
+          p4baGapRequiredStatuses.has(status) &&
+          (gapLow === null || gapLow <= 0 || gapHigh === null || gapHigh <= 0)
+        ) {
+          errors.push({
+            pass: 'policy',
+            table: 'supply_chokepoints',
+            location: loc,
+            message: `Pass 4ba china_gap_vs_frontier positive-bound violation: "${cpId}" (${status}) requires gap_low > 0 and gap_high > 0 (got ${String(gapLow)}, ${String(gapHigh)})`
+          })
+        }
+      }
+      if (gapLow !== null && gapHigh !== null && gapLow > gapHigh) {
+        errors.push({
+          pass: 'policy',
+          table: 'supply_chokepoints',
+          location: loc,
+          message: `Pass 4ba china_gap_vs_frontier ordering violation: "${cpId}" gap_low (${gapLow}) > gap_high (${gapHigh})`
+        })
+      }
+      if (srcIds.length === 0 || srcIds.some((sid) => !sid.startsWith('src-p704-'))) {
+        errors.push({
+          pass: 'policy',
+          table: 'supply_chokepoints',
+          location: loc,
+          message: `Pass 4ba china_parallel_source_ids isolation violation: "${cpId}" must cite >= 1 "src-p704-*" source only (got ${JSON.stringify(srcIds)})`
+        })
+      }
+    }
+
+    const defCn2026 = parsed.defense_budgets.find((row) => row.record_id === 'def-cn-2026')
+    if (!defCn2026) {
+      errors.push({
+        pass: 'policy',
+        table: 'defense_budgets',
+        location: `${loaded.defense_budgets.filePath}#def-cn-2026`,
+        message: 'Pass 4ba def-cn-2026 lock violation: missing reserved def-cn-2026 row'
+      })
+    } else {
+      const loc = `${loaded.defense_budgets.filePath}#def-cn-2026`
+      if (defCn2026.spend_source_tag !== 'national_sovereign_budget_only') {
+        errors.push({
+          pass: 'policy',
+          table: 'defense_budgets',
+          location: loc,
+          message: `Pass 4ba def-cn-2026 spend_source_tag violation: expected "national_sovereign_budget_only", got "${String(defCn2026.spend_source_tag)}"`
+        })
+      }
+      for (const nullField of [
+        'military_spend_usd_b',
+        'military_spend_const_2024_usd_b',
+        'military_spend_pct_gdp',
+        'military_spend_pct_govt',
+        'ai_autonomy_defense_budget_usd_b',
+        'darpa_or_defense_rd_usd_b'
+      ] as const) {
+        if (defCn2026[nullField] !== null && defCn2026[nullField] !== undefined) {
+          errors.push({
+            pass: 'policy',
+            table: 'defense_budgets',
+            location: loc,
+            message: `Pass 4ba def-cn-2026 honest-null lock violation: "${nullField}" must remain null (got ${String(defCn2026[nullField])})`
+          })
+        }
+      }
+      const fund =
+        typeof defCn2026.sovereign_compute_fund_usd_b === 'number' ? defCn2026.sovereign_compute_fund_usd_b : null
+      const pledge =
+        typeof defCn2026.sovereign_compute_pledge_total_usd_b === 'number'
+          ? defCn2026.sovereign_compute_pledge_total_usd_b
+          : null
+      const horizon =
+        typeof defCn2026.sovereign_compute_horizon_years === 'number' ? defCn2026.sovereign_compute_horizon_years : null
+      if (fund !== null && pledge !== null && horizon !== null && fund > pledge / horizon + 0.5) {
+        errors.push({
+          pass: 'policy',
+          table: 'defense_budgets',
+          location: loc,
+          message: `Pass 4ba def-cn-2026 annualized-flow violation: ${fund} > ${pledge}/${horizon} + 0.5`
+        })
+      }
+      const tier = typeof defCn2026.ai_budget_evidence_tier === 'string' ? defCn2026.ai_budget_evidence_tier.trim() : ''
+      const notes = typeof defCn2026.budget_scope_notes === 'string' ? defCn2026.budget_scope_notes.trim() : ''
+      if (tier.length === 0 || notes.length === 0) {
+        errors.push({
+          pass: 'policy',
+          table: 'defense_budgets',
+          location: loc,
+          message: 'Pass 4ba def-cn-2026 requires non-empty ai_budget_evidence_tier and budget_scope_notes'
+        })
+      }
+      const defSrc = typeof defCn2026.source_id === 'string' ? defCn2026.source_id : ''
+      const defSec = Array.isArray(defCn2026.secondary_source_ids)
+        ? defCn2026.secondary_source_ids.filter((v): v is string => typeof v === 'string')
+        : []
+      if (!defSrc.startsWith('src-p704-') || defSec.some((s) => !s.startsWith('src-p704-'))) {
+        errors.push({
+          pass: 'policy',
+          table: 'defense_budgets',
+          location: loc,
+          message: `Pass 4ba def-cn-2026 source isolation violation: source_id and secondary_source_ids must start with "src-p704-"`
+        })
+      }
+    }
+
+    const p4baAllUrlOwners = new Map<string, string[]>()
+    for (const row of parsed.sources) {
+      const url = typeof row.canonical_url === 'string' ? row.canonical_url : ''
+      if (url.length === 0) continue
+      const owners = p4baAllUrlOwners.get(url) ?? []
+      owners.push(String(row.source_id ?? '?'))
+      p4baAllUrlOwners.set(url, owners)
+    }
+    const p4baSources = parsed.sources.filter(
+      (row) => typeof row.source_id === 'string' && row.source_id.startsWith('src-p704-')
+    )
+    if (p4baSources.length < 12) {
+      errors.push({
+        pass: 'policy',
+        table: 'sources',
+        location: loaded.sources.filePath,
+        message: `Pass 4ba src-p704-* provenance violation: expected >= 12 sources, got ${p4baSources.length}`
+      })
+    }
+    for (const row of p4baSources) {
+      const sid = String(row.source_id ?? '?')
+      const loc = `${loaded.sources.filePath}#${sid}`
+      const url = typeof row.canonical_url === 'string' ? row.canonical_url : ''
+      const owners = p4baAllUrlOwners.get(url) ?? []
+      if (owners.length > 1) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4ba src-p704-* duplicate URL violation: "${url}" shared by ${owners.join(', ')}`
+        })
+      }
+      try {
+        if (new URL(url).pathname === '/') {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message: `Pass 4ba src-p704-* bare-root URL violation: "${url}"`
+          })
+        }
+      } catch {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4ba src-p704-* invalid URL: "${url}"`
+        })
+      }
+      const isValidMode =
+        row.storage_mode === 'metadata_only' ||
+        (row.storage_mode === 'full_markdown_snapshot' && PERMISSIVE_SNAPSHOT_SET.has(String(row.license_spdx ?? '')))
+      if (!isValidMode) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4ba src-p704-* provenance violation: invalid storage_mode "${String(row.storage_mode)}"`
+        })
+      }
+      if (typeof row.content_sha256 !== 'string' || !/^[a-f0-9]{64}$/.test(row.content_sha256)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4ba src-p704-* SHA-256 violation: expected lowercase 64-hex content_sha256 on "${sid}"`
+        })
+      } else {
+        const syntheticHash = createHash('sha256')
+          .update(
+            JSON.stringify({
+              canonical_url: row.canonical_url,
+              source_kind: row.source_kind,
+              title: row.title,
+              authors_or_org: row.authors_or_org,
+              published_at: row.published_at
+            })
+          )
+          .digest('hex')
+        if (row.content_sha256 === syntheticHash) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message:
+              'Pass 4ba src-p704-* zero-synthetic-JSON-SHA guard violation: content_sha256 matches synthetic JSON.stringify metadata hash'
+          })
+        }
+      }
+    }
+
+    const p4baBashDollarRe = /(?:^|[\s(])[+-]?\.\d+[BMKT]\b/
+    const p4baDossierRel = 'content/macro/china-sovereign-silicon-open-weight-weapon.md'
+    const p4baDossierAbs = join(rootDir, p4baDossierRel)
+    if (!existsSync(p4baDossierAbs)) {
+      errors.push({
+        pass: 'policy',
+        table: 'supply_chokepoints',
+        location: p4baDossierRel,
+        message: `Pass 4ba dossier lock violation: missing "${p4baDossierRel}"`
+      })
+    } else {
+      const dossierText = readFileSync(p4baDossierAbs, 'utf-8')
+      if (Buffer.byteLength(dossierText, 'utf-8') < 2000) {
+        errors.push({
+          pass: 'policy',
+          table: 'supply_chokepoints',
+          location: p4baDossierRel,
+          message: `Pass 4ba dossier lock violation: "${p4baDossierRel}" is shorter than 2000 bytes`
+        })
+      }
+      if (dossierText.includes('\uFFFD')) {
+        errors.push({
+          pass: 'policy',
+          table: 'supply_chokepoints',
+          location: p4baDossierRel,
+          message: `Pass 4ba dossier encoding violation: replacement char U+FFFD found in "${p4baDossierRel}"`
+        })
+      }
+      for (let i = 0; i < dossierText.length; i += 1) {
+        const code = dossierText.charCodeAt(i)
+        if ((code >= 0 && code <= 8) || code === 11 || code === 12 || (code >= 14 && code <= 31)) {
+          errors.push({
+            pass: 'policy',
+            table: 'supply_chokepoints',
+            location: p4baDossierRel,
+            message: `Pass 4ba dossier encoding violation: disallowed control char 0x${code.toString(16)} in "${p4baDossierRel}"`
+          })
+          break
+        }
+      }
+      if (p4baBashDollarRe.test(dossierText)) {
+        errors.push({
+          pass: 'policy',
+          table: 'supply_chokepoints',
+          location: p4baDossierRel,
+          message: `Pass 4ba dossier hygiene violation: bash-$-corrupted magnitude token in "${p4baDossierRel}"`
+        })
+      }
+    }
+
+    if (p704Findings.length < 1) {
+      errors.push({
+        pass: 'policy',
+        table: 'synthesis_findings',
+        location: `${loaded.synthesis_findings.filePath}#P7.04`,
+        message: 'Pass 4ba Paper X finding lock violation: missing P7.04 finding in synthesis_findings'
+      })
+    }
+    for (const row of p704Findings) {
+      const fid = String(row.finding_id ?? '?')
+      const loc = `${loaded.synthesis_findings.filePath}#${fid}`
+      const srcIds = Array.isArray(row.source_ids)
+        ? row.source_ids.filter((v): v is string => typeof v === 'string')
+        : []
+      if (srcIds.length === 0 || srcIds.some((sid) => !sid.startsWith('src-p704-'))) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: loc,
+          message: `Pass 4ba Paper X P7.04 source isolation violation: all source_ids must start with "src-p704-" (got ${JSON.stringify(srcIds)})`
+        })
+      }
+      const counterEv =
+        typeof row.counter_evidence_and_limits === 'string' ? row.counter_evidence_and_limits.trim() : ''
+      const falsify = typeof row.falsification_trigger === 'string' ? row.falsification_trigger.trim() : ''
+      if (counterEv.length === 0 || falsify.length === 0) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: loc,
+          message:
+            'Pass 4ba Paper X P7.04 hygiene violation: requires non-empty counter_evidence_and_limits and falsification_trigger'
+        })
+      }
+      for (const [k, v] of Object.entries(row)) {
+        if (typeof v === 'string' && p4baBashDollarRe.test(v)) {
+          errors.push({
+            pass: 'policy',
+            table: 'synthesis_findings',
+            location: `${loc}.${k}`,
+            message: `Pass 4ba Paper X P7.04 hygiene violation: bash-$-corrupted magnitude token in "${v.slice(0, 120)}"`
+          })
+        }
+      }
+    }
+  }
+
   const totalRows = Object.values(counts).reduce((acc, n) => acc + n, 0)
 
   return {

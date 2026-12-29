@@ -22,6 +22,7 @@ import { analyzeAlignmentControl } from './alignment-control.ts'
 import { analyzeAutomationDemand } from './automation-demand.ts'
 import { analyzeHistoricalBubbles } from './bubble-cliometrics.ts'
 import { analyzeCbrnUplift } from './cbrn-uplift.ts'
+import { analyzeChinaStack, formatChinaStackReport } from './china-stack-analysis.ts'
 import { auditClaims } from './claim-auditor.ts'
 import { analyzeCyberAsymmetry } from './cyber-asymmetry.ts'
 import { buildDatabase } from './db-builder.ts'
@@ -117,6 +118,7 @@ Usage:
   bun run analyze:people-network [--json]                       Run Ring 3B P6.04 interpersonal lineage, Brandes centrality & schism-reconsolidation graph suite
   bun run analyze:stance-shifts [--json]                        Run Ring 3B P6.05 longitudinal worldview evolution & stated-vs-revealed-preference audit suite
   bun run analyze:agency-structure [--json]                     Run Ring 3B P6.06 agency-vs-structure cross-ring synthesis & 8-case counterfactual suite
+  bun run analyze:china-stack [--json]                          Run Ring 3A P7.04 China parallel silicon stack & open-weight margin squeeze suite
   bun run inventory:models [--json] [--write] [--html <path>]   Generate 5-state epistemic 1,199-model coverage inventory & gap audit
   bun run inventory:ring1b [--json] [--write] [--html <path>]   Generate 5-domain Ring 1B epistemic coverage inventory & HTML explorer
   bun run inventory:phase4 [--json] [--write] [--html <path>]   Generate 11-domain Phase 4 epistemic coverage inventory & HTML explorer
@@ -1560,6 +1562,39 @@ const main = async (): Promise<void> => {
     return
   }
 
+  if (command === 'analyze:china-stack') {
+    const jsonFlag = args.includes('--json')
+    if (!existsSync(dbPath)) {
+      console.error(`Database not found at ${dbPath}. Run "bun run build:db" first.`)
+      process.exit(1)
+    }
+    const report = analyzeChinaStack(dbPath)
+    if (jsonFlag) {
+      console.log(JSON.stringify(report, null, 2))
+      return
+    }
+    console.log(formatChinaStackReport(report))
+    console.table(
+      report.pricingBands.map((b) => ({
+        band: b.band,
+        cn_open_n: b.cnOpenModels,
+        cn_open_avg: b.cnOpenAvgUsd,
+        west_closed_n: b.westClosedModels,
+        west_closed_avg: b.westClosedAvgUsd,
+        ratio_wc_to_cn: b.westClosedToCnOpenAvgRatio
+      }))
+    )
+    console.table(
+      report.chokepointStatusRollups.map((s) => ({
+        status: s.status,
+        count: s.count,
+        gap_min: s.minGapLowYears,
+        gap_max: s.maxGapHighYears
+      }))
+    )
+    return
+  }
+
   if (command === 'analyze:agency-structure') {
     const jsonFlag = args.includes('--json')
     const db = requireDb()
@@ -1620,6 +1655,39 @@ const main = async (): Promise<void> => {
     } finally {
       db.close()
     }
+    return
+  }
+
+  if (command === 'analyze:china-stack') {
+    const jsonFlag = args.includes('--json')
+    if (!existsSync(dbPath)) {
+      console.error(`Database not found at ${dbPath}. Run "bun run build:db" first.`)
+      process.exit(1)
+    }
+    const report = analyzeChinaStack(dbPath)
+    if (jsonFlag) {
+      console.log(JSON.stringify(report, null, 2))
+      return
+    }
+    console.log(formatChinaStackReport(report))
+    console.table(
+      report.pricingBands.map((b) => ({
+        band: b.band,
+        cn_open_n: b.cnOpenModels,
+        cn_open_avg: b.cnOpenAvgUsd,
+        west_closed_n: b.westClosedModels,
+        west_closed_avg: b.westClosedAvgUsd,
+        ratio_wc_to_cn: b.westClosedToCnOpenAvgRatio
+      }))
+    )
+    console.table(
+      report.chokepointStatusRollups.map((s) => ({
+        status: s.status,
+        count: s.count,
+        gap_min: s.minGapLowYears,
+        gap_max: s.maxGapHighYears
+      }))
+    )
     return
   }
 

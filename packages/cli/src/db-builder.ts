@@ -4227,6 +4227,77 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
       FROM enriched
       ORDER BY country_iso2 ASC, year ASC
     `
+  },
+  {
+    name: 'v_china_parallel_stack_audit',
+    sql: `
+      CREATE VIEW v_china_parallel_stack_audit AS
+      WITH chip_2026q2 AS (
+        SELECT
+          ROUND(SUM(cumulative_h100_eq_millions), 4) AS global_2026q2_h100e_m,
+          ROUND(SUM(CASE WHEN is_china_market = 1 THEN cumulative_h100_eq_millions ELSE 0 END), 4) AS china_market_2026q2_h100e_m,
+          ROUND(SUM(CASE WHEN vendor_org_id IN ('huawei', 'cambricon') THEN cumulative_h100_eq_millions ELSE 0 END), 4) AS china_domestic_2026q2_h100e_m,
+          COUNT(DISTINCT vendor_org_id) AS chip_2026q2_vendor_count
+        FROM chip_supply
+        WHERE period_quarter = '2026-Q2' AND is_incomplete_quarter = 0
+      ),
+      cn_sov AS (
+        SELECT
+          record_id AS cn_sovereign_record_id,
+          sovereign_compute_fund_usd_b AS cn_sovereign_compute_annual_usd_b,
+          sovereign_compute_pledge_total_usd_b AS cn_sovereign_compute_pledge_total_usd_b,
+          sovereign_compute_horizon_years AS cn_sovereign_compute_horizon_years,
+          ai_budget_evidence_tier AS cn_sovereign_evidence_tier
+        FROM defense_budgets
+        WHERE record_id = 'def-cn-2026'
+      ),
+      cn_dc AS (
+        SELECT
+          COUNT(*) AS cn_satellite_dc_count,
+          ROUND(SUM(power_capacity_mw) / 1000.0, 4) AS cn_satellite_dc_planned_gw
+        FROM data_centers
+        WHERE country_iso2 = 'CN'
+      )
+      SELECT
+        sc.id,
+        sc.name,
+        sc.category,
+        sc.dominant_geography,
+        sc.top_country_concentration_pct,
+        sc.kinetic_or_embargo_risk_level,
+        sc.china_parallel_status,
+        sc.china_domestic_champions,
+        sc.china_gap_vs_frontier_years_low,
+        sc.china_gap_vs_frontier_years_high,
+        sc.china_parallel_assessment,
+        sc.china_parallel_source_ids,
+        json_array_length(sc.china_parallel_source_ids) AS china_parallel_source_count,
+        c.global_2026q2_h100e_m,
+        c.china_market_2026q2_h100e_m,
+        c.china_domestic_2026q2_h100e_m,
+        CASE
+          WHEN c.global_2026q2_h100e_m > 0
+          THEN ROUND((100.0 * c.china_domestic_2026q2_h100e_m) / c.global_2026q2_h100e_m, 2)
+          ELSE NULL
+        END AS china_domestic_share_of_global_pct,
+        CASE
+          WHEN c.china_market_2026q2_h100e_m > 0
+          THEN ROUND((100.0 * c.china_domestic_2026q2_h100e_m) / c.china_market_2026q2_h100e_m, 2)
+          ELSE NULL
+        END AS china_domestic_share_of_china_pct,
+        s.cn_sovereign_record_id,
+        s.cn_sovereign_compute_annual_usd_b,
+        s.cn_sovereign_compute_pledge_total_usd_b,
+        s.cn_sovereign_compute_horizon_years,
+        s.cn_sovereign_evidence_tier,
+        d.cn_satellite_dc_count,
+        d.cn_satellite_dc_planned_gw
+      FROM supply_chokepoints sc
+      CROSS JOIN chip_2026q2 c
+      LEFT JOIN cn_sov s ON 1 = 1
+      CROSS JOIN cn_dc d
+      ORDER BY sc.id ASC
+    `
   }
 ]
 

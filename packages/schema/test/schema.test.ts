@@ -3630,4 +3630,68 @@ describe('@ai-research/schema governance and policy invariants', () => {
     expect(govtOver100.success).toBe(false)
     expect(negUsd.success).toBe(false)
   })
+
+  test('SupplyChainChokepointSchema accepts backward-compat defaults and validates all 6 china_parallel_status enums (P7.04)', () => {
+    expect(DATASET_MANIFEST.length).toBe(59)
+    const base = {
+      id: 'test-spof-node',
+      name: 'Test SPOF Node',
+      category: 'lithography' as const,
+      country_iso2s: ['NL' as const],
+      dominant_geography: 'Netherlands',
+      key_monopoly_companies: ['ASML'],
+      top_country_concentration_pct: 100,
+      lead_time_to_diversify_years: 10,
+      kinetic_or_embargo_risk_level: 'critical' as const,
+      natural_hazard_and_climate_risk: 'Low seismicity.',
+      engineering_defense_and_resilience: 'Cleanroom controls.',
+      notes: 'Baseline test node.'
+    }
+    const minimal = SupplyChainChokepointSchema.safeParse(base)
+    expect(minimal.success).toBe(true)
+    if (minimal.success) {
+      expect(minimal.data.china_parallel_status).toBeNull()
+      expect(minimal.data.china_domestic_champions).toEqual([])
+      expect(minimal.data.china_gap_vs_frontier_years_low).toBeNull()
+      expect(minimal.data.china_gap_vs_frontier_years_high).toBeNull()
+      expect(minimal.data.china_parallel_assessment).toBeNull()
+      expect(minimal.data.china_parallel_source_ids).toEqual([])
+    }
+
+    for (const status of [
+      'china_dominant_exporter',
+      'commercial_parity_or_cost_leader',
+      'lagging_1_to_3_gen',
+      'pilot_or_prototype_only',
+      'zero_domestic_hvm_chokepoint',
+      'not_applicable'
+    ] as const) {
+      const res = SupplyChainChokepointSchema.safeParse({
+        ...base,
+        china_parallel_status: status,
+        china_domestic_champions: status === 'not_applicable' ? [] : ['SMIC'],
+        china_gap_vs_frontier_years_low: status === 'not_applicable' ? null : 0,
+        china_gap_vs_frontier_years_high: status === 'not_applicable' ? null : 5,
+        china_parallel_assessment: 'Verified test assessment.',
+        china_parallel_source_ids: ['src-p704-uscc-2026-ch8-silicon-sovereignty']
+      })
+      expect(res.success).toBe(true)
+    }
+
+    const badStatus = SupplyChainChokepointSchema.safeParse({
+      ...base,
+      china_parallel_status: 'full_autarky'
+    })
+    const negGapLow = SupplyChainChokepointSchema.safeParse({
+      ...base,
+      china_gap_vs_frontier_years_low: -1
+    })
+    const negGapHigh = SupplyChainChokepointSchema.safeParse({
+      ...base,
+      china_gap_vs_frontier_years_high: -0.5
+    })
+    expect(badStatus.success).toBe(false)
+    expect(negGapLow.success).toBe(false)
+    expect(negGapHigh.success).toBe(false)
+  })
 })

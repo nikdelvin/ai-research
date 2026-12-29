@@ -805,7 +805,8 @@ export const DATASET_MANIFEST: readonly DatasetEntrySpec[] = [
     schema: SupplyChainChokepointSchema,
     fks: [
       { field: 'upstream_dependency_ids', targetTable: 'supply_chokepoints', isArray: true },
-      { field: 'primary_source_ids', targetTable: 'sources', isArray: true }
+      { field: 'primary_source_ids', targetTable: 'sources', isArray: true },
+      { field: 'china_parallel_source_ids', targetTable: 'sources', isArray: true }
     ],
     searchFields: {
       title: 'name',
@@ -823,7 +824,10 @@ export const DATASET_MANIFEST: readonly DatasetEntrySpec[] = [
         'primary_hazard_types',
         'natural_hazard_and_climate_risk',
         'engineering_defense_and_resilience',
-        'notes'
+        'notes',
+        'china_parallel_status',
+        'china_domestic_champions',
+        'china_parallel_assessment'
       ]
     }
   },

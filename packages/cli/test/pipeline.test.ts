@@ -139,7 +139,13 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(existsSync(dbResult.dbPath)).toBe(true)
       expect(existsSync(dbResult.croissantPath)).toBe(true)
       expect(dbResult.ftsIndexedRows).toBeGreaterThanOrEqual(200)
-      expect(dbResult.viewsWritten.length).toBe(64)
+      expect(dbResult.viewsWritten.length).toBe(65)
+      expect(existsSync(join(tmpDist, 'views', 'v_china_parallel_stack_audit.json'))).toBe(true)
+      const cnStackRows = JSON.parse(
+        readFileSync(join(tmpDist, 'views', 'v_china_parallel_stack_audit.json'), 'utf-8')
+      ) as { id: string; china_parallel_status: string | null }[]
+      expect(cnStackRows.length).toBe(19)
+      expect(cnStackRows.every((r) => r.china_parallel_status !== null)).toBe(true)
       expect(existsSync(join(tmpDist, 'views', 'v_sovereign_defense_floor.json'))).toBe(true)
       const defRows = JSON.parse(readFileSync(join(tmpDist, 'views', 'v_sovereign_defense_floor.json'), 'utf-8')) as {
         country_iso2: string
@@ -9723,6 +9729,89 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(rep.errors.some((e) => e.message.includes('Pass 4az AE Footnote 98 null lock violation'))).toBe(true)
       expect(rep.errors.some((e) => e.message.includes('Pass 4az annualized-flow violation'))).toBe(true)
       expect(rep.errors.some((e) => e.message.includes('Pass 4az Paper X P7.03 source isolation violation'))).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  })
+
+  test('Phase 7 P7.04: Pass 4ba hard-fails on null china_parallel_status, inverted gap bounds, non-src-p704 chokepoint citation, non-null def-cn-2026 milex/PLA, synthetic src-p704 SHA, and non-src-p704 finding citation', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p704-p4ba-'))
+    try {
+      copyRepoToTmp(tmp)
+      const spofPath = join(tmp, 'data', 'geopolitics', 'supply-chokepoints.yaml')
+      const spofRaw = readFileSync(spofPath, 'utf-8')
+      const mutatedSpof = spofRaw
+        .replace('  china_parallel_status: zero_domestic_hvm_chokepoint', '  china_parallel_status: null')
+        .replace(
+          '  china_gap_vs_frontier_years_low: 10\n  china_gap_vs_frontier_years_high: 15',
+          '  china_gap_vs_frontier_years_low: 15\n  china_gap_vs_frontier_years_high: 10'
+        )
+        .replace('    - src-p704-wiki-empyrean-eda', '    - src-p703-sipri-milex-v1-2-xlsx')
+      writeFileSync(spofPath, mutatedSpof, 'utf-8')
+
+      const defPath = join(tmp, 'data', 'geopolitics', 'defense-budgets.jsonl')
+      const defRows = readFileSync(defPath, 'utf-8')
+        .trim()
+        .split('\n')
+        .map((l) => JSON.parse(l) as Record<string, unknown>)
+      const mutatedDef = defRows.map((row) =>
+        row.record_id === 'def-cn-2026'
+          ? { ...row, military_spend_usd_b: 340.0, ai_autonomy_defense_budget_usd_b: 12.0 }
+          : row
+      )
+      writeFileSync(defPath, `${mutatedDef.map((r) => JSON.stringify(r)).join('\n')}\n`, 'utf-8')
+
+      const srcPath = join(tmp, 'data', 'observations', 'sources.jsonl')
+      const srcRows = readFileSync(srcPath, 'utf-8')
+        .trim()
+        .split('\n')
+        .map((l) => JSON.parse(l) as Record<string, unknown>)
+      const mutatedSrc = srcRows.map((row) => {
+        if (row.source_id === 'src-p704-wiki-smic') {
+          const synth = createHash('sha256')
+            .update(
+              JSON.stringify({
+                canonical_url: row.canonical_url,
+                source_kind: row.source_kind,
+                title: row.title,
+                authors_or_org: row.authors_or_org,
+                published_at: row.published_at
+              })
+            )
+            .digest('hex')
+          return { ...row, content_sha256: synth }
+        }
+        return row
+      })
+      writeFileSync(srcPath, `${mutatedSrc.map((r) => JSON.stringify(r)).join('\n')}\n`, 'utf-8')
+
+      const findPath = join(tmp, 'data', 'synthesis', 'findings.jsonl')
+      const findRows = readFileSync(findPath, 'utf-8')
+        .trim()
+        .split('\n')
+        .map((l) => JSON.parse(l) as Record<string, unknown>)
+      const mutatedFindings = findRows.map((r) =>
+        r.step_id === 'P7.04'
+          ? {
+              ...r,
+              source_ids: ['src-p704-uscc-2026-ch8-silicon-sovereignty', 'src-p703-sipri-milex-v1-2-xlsx']
+            }
+          : r
+      )
+      writeFileSync(findPath, `${mutatedFindings.map((r) => JSON.stringify(r)).join('\n')}\n`, 'utf-8')
+
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4ba china_parallel_status lock violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4ba china_gap_vs_frontier ordering violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4ba china_parallel_source_ids isolation violation'))).toBe(
+        true
+      )
+      expect(rep.errors.some((e) => e.message.includes('Pass 4ba def-cn-2026 honest-null lock violation'))).toBe(true)
+      expect(
+        rep.errors.some((e) => e.message.includes('Pass 4ba src-p704-* zero-synthetic-JSON-SHA guard violation'))
+      ).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4ba Paper X P7.04 source isolation violation'))).toBe(true)
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }
