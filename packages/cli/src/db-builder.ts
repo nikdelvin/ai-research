@@ -4874,6 +4874,51 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
       FROM neuromodulatory_loops
       ORDER BY conservation_order ASC, class_order ASC, id ASC
     `
+  },
+  {
+    name: 'v_niche_construction_equilibria',
+    sql: `
+      CREATE VIEW v_niche_construction_equilibria AS
+      SELECT
+        case_id,
+        title,
+        domain_scale,
+        equilibrium_polarity,
+        performative_feedback_mechanism,
+        intergenerational_imitation_channel,
+        dominant_strategy_description,
+        empirical_indicator_summary,
+        linked_ring_codes,
+        linked_org_ids,
+        linked_mechanism_ids,
+        evidence_tier,
+        steelmanned_counter_explanation,
+        falsification_condition,
+        source_ids,
+        CASE domain_scale
+          WHEN 'biological_primate' THEN 1
+          WHEN 'cultural_intergenerational' THEN 2
+          WHEN 'corporate_capital_markets' THEN 3
+          WHEN 'algorithmic_performative_ml' THEN 4
+          WHEN 'open_source_commons' THEN 5
+          WHEN 'geopolitical_multipolar' THEN 6
+          ELSE 99
+        END AS scale_order,
+        CASE equilibrium_polarity
+          WHEN 'power_ess_lock_in' THEN 1
+          WHEN 'cooperative_or_commons_equilibrium' THEN 2
+          WHEN 'contested_mixed_regime' THEN 3
+          ELSE 99
+        END AS polarity_order,
+        json_array_length(source_ids) AS source_count,
+        json_array_length(linked_ring_codes) AS ring_count,
+        json_array_length(linked_org_ids) AS org_count,
+        json_array_length(linked_mechanism_ids) AS mechanism_count,
+        LENGTH(steelmanned_counter_explanation) AS counter_explanation_chars,
+        LENGTH(falsification_condition) AS falsification_chars
+      FROM niche_construction_equilibria
+      ORDER BY scale_order ASC, polarity_order ASC, case_id ASC
+    `
   }
 ]
 

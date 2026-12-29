@@ -141,7 +141,20 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(existsSync(dbResult.dbPath)).toBe(true)
       expect(existsSync(dbResult.croissantPath)).toBe(true)
       expect(dbResult.ftsIndexedRows).toBeGreaterThanOrEqual(200)
-      expect(dbResult.viewsWritten.length).toBe(72)
+      expect(dbResult.viewsWritten.length).toBe(73)
+      expect(existsSync(join(tmpDist, 'views', 'v_niche_construction_equilibria.json'))).toBe(true)
+      const ncCases = JSON.parse(
+        readFileSync(join(tmpDist, 'views', 'v_niche_construction_equilibria.json'), 'utf-8')
+      ) as {
+        case_id: string
+        domain_scale: string
+        equilibrium_polarity: string
+      }[]
+      expect(ncCases.length).toBe(21)
+      expect(new Set(ncCases.map((r) => r.domain_scale)).size).toBe(6)
+      expect(ncCases.filter((r) => r.equilibrium_polarity === 'power_ess_lock_in').length).toBe(7)
+      expect(ncCases.filter((r) => r.equilibrium_polarity === 'cooperative_or_commons_equilibrium').length).toBe(7)
+      expect(ncCases.filter((r) => r.equilibrium_polarity === 'contested_mixed_regime').length).toBe(7)
       expect(existsSync(join(tmpDist, 'views', 'v_neuromodulatory_loops.json'))).toBe(true)
       const nmLoops = JSON.parse(readFileSync(join(tmpDist, 'views', 'v_neuromodulatory_loops.json'), 'utf-8')) as {
         id: string
@@ -12290,6 +12303,135 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       const rep = validateDataset(tmp)
       expect(rep.ok).toBe(false)
       expect(rep.errors.some((e) => e.message.includes('Pass 4bm P9.02 monograph lock violation'))).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  }, 30_000)
+
+  test('Pass 4bn (P9.03): hard-fails on polarity imbalance/missing cell, short counter/falsification, pop-neuro & Goldwater labels, unreferenced src-p903-* & synthetic SHA, Finding #97 bleed, and dossier file:// / missing anchor', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p903-p4bn-'))
+    try {
+      copyRepoToTmp(tmp)
+
+      // (a), (b), (c): Mutate niche-construction-equilibria.jsonl
+      const casesPath = join(tmp, 'data', 'evolutionary-dynamics', 'niche-construction-equilibria.jsonl')
+      const rows = readFileSync(casesPath, 'utf-8')
+        .split('\n')
+        .filter((l) => l.trim().length > 0)
+        .map((l) => JSON.parse(l) as Record<string, unknown>)
+        .filter((r) => r.case_id !== 'case-primate-dominance-rhp-ess')
+      const c0 = rows[0]
+      const c1 = rows[1]
+      if (c0 && c1) {
+        c0.steelmanned_counter_explanation = 'Too short counter explanation for the 100-char minimum.'
+        c0.falsification_condition = 'Too short falsification for the 80-char minimum.'
+        c1.dominant_strategy_description =
+          'Executives act as a textbook narcissist following a lizard brain impulse with investment advice implications.'
+      }
+      writeFileSync(casesPath, `${rows.map((r) => JSON.stringify(r)).join('\n')}\n`, 'utf-8')
+
+      // (d): Append unreferenced src-p903-* source with synthetic JSON-metadata SHA-256
+      const srcPath = join(tmp, 'data', 'observations', 'sources.jsonl')
+      const synRowBase = {
+        canonical_url: 'https://api.openalex.org/works/W9999999903',
+        source_kind: 'paper',
+        title: 'Unreferenced P9.03 Synthetic SHA Test Paper',
+        authors_or_org: 'Test Author',
+        published_at: '2024-01-01'
+      }
+      const synSha = createHash('sha256').update(JSON.stringify(synRowBase)).digest('hex')
+      const badSrc = {
+        source_id: 'src-p903-orphan-syn-test',
+        ...synRowBase,
+        captured_at: '2026-12-30T00:00:00Z',
+        wayback_url: null,
+        license_spdx: 'CC0-1.0',
+        storage_mode: 'metadata_only',
+        content_sha256: synSha,
+        local_path: null,
+        citation_count: null,
+        citation_velocity_per_yr: null
+      }
+      writeFileSync(srcPath, `${readFileSync(srcPath, 'utf-8').trimEnd()}\n${JSON.stringify(badSrc)}\n`, 'utf-8')
+
+      // (e): Append P9.03 finding with cross-phase bleed
+      const findPath = join(tmp, 'data', 'synthesis', 'findings.jsonl')
+      const badFinding = {
+        finding_id: 'find-p903-bleed-test',
+        recorded_at: '2026-12-30',
+        step_id: 'P9.03',
+        finding_kind: 'cross_ring_paradox',
+        title: 'Negative Test P9.03 Bleed',
+        rings: ['3D', '2'],
+        paper_ids: ['paper_9', 'paper_3'],
+        evidence_tier: 'E4_EMPIRICAL_FORENSIC',
+        confidence_level: 'high',
+        headline_claim: 'Negative test verifying Pass 4bn blocks non-src-p903-* bleed.',
+        quantitative_effect_summary: 'Tests cross-phase isolation on Finding #97.',
+        baseline_or_prior_refuted: 'Allows cross-phase source bleed into P9.03.',
+        counter_evidence_and_limits:
+          'Synthetic negative test fixture strictly verifying that Pass 4bn rejects cross-phase source IDs and keeps every Ring 3D source ledger isolated.',
+        falsification_trigger:
+          'Never merged into canonical; confirms validator hard-fail rejection on P9.03 finding isolation.',
+        linked_mechanism_ids: ['mech-performative-niche-construction-power-ess'],
+        linked_blocker_ids: ['blk/capex-depreciation-patience'],
+        linked_regime_ids: ['regime-b-jagged-tool-ai'],
+        source_ids: ['src-p903-ostrom-1990-governing', 'src-p902-perdomo-2020']
+      }
+      writeFileSync(findPath, `${readFileSync(findPath, 'utf-8').trimEnd()}\n${JSON.stringify(badFinding)}\n`, 'utf-8')
+
+      // (f): Inject file:// URI and remove required anchor "Ostrom"
+      const dossierPath = join(tmp, 'content', 'evolutionary-dynamics', 'power-ess-vs-cooperative-equilibria.md')
+      const stripped = `${readFileSync(dossierPath, 'utf-8').replaceAll(/ostrom/gi, 'scholar')}\nSee file:///Users/example/local.md\n`
+      writeFileSync(dossierPath, stripped, 'utf-8')
+
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bn P9.03 polarity balance violation'))).toBe(true)
+      expect(
+        rep.errors.some((e) =>
+          e.message.includes(
+            'Pass 4bn P9.03 full-factorial cell violation: missing (biological_primate, power_ess_lock_in)'
+          )
+        )
+      ).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bn P9.03 counter-explanation depth violation'))).toBe(
+        true
+      )
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bn P9.03 falsification depth violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bn anti-pop-science violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bn Goldwater-Rule violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bn non-investment-advice violation'))).toBe(true)
+      expect(
+        rep.errors.some((e) =>
+          e.message.includes('Pass 4bn zero-unreferenced src-p903-* linkage violation: "src-p903-orphan-syn-test"')
+        )
+      ).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bn P9.03 zero-synthetic-JSON-SHA guard violation'))).toBe(
+        true
+      )
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bn P9.03 source-isolation violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bn P9.03 dossier portability violation'))).toBe(true)
+      expect(
+        rep.errors.some((e) =>
+          e.message.includes('Pass 4bn P9.03 dossier anchor violation: missing required section anchor "Ostrom"')
+        )
+      ).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  }, 30_000)
+
+  test('Pass 4bn (P9.03): hard-fails when dossier is missing', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p903-p4bn-missing-'))
+    try {
+      copyRepoToTmp(tmp)
+      rmSync(join(tmp, 'content', 'evolutionary-dynamics', 'power-ess-vs-cooperative-equilibria.md'), {
+        force: true
+      })
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bn P9.03 dossier lock violation'))).toBe(true)
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }

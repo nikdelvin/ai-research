@@ -833,3 +833,15 @@
   canonical_targets: ["sources"]
   refresh_cadence: annual
   caveats: "Fetches 48 live-verified OpenAlex CC0 evolutionary-biology, theoretical-neuroscience, performative-ML, cultural-evolution, and institutional-economics work JSON records (1948-2023; direct zero-credit Work endpoints, historical date floor >= 1900-01-01, strict expectedDoi lock incl. Hardt 2022 W7133193486 canonical NeurIPS Curran Associates DOI 10.52202/068431-1669 for arXiv:2203.17232, avoiding 3 upstream wrong-paper DOI traps [10.48550/arxiv.2011.01885, 10.1016/j.jtbi.2008.11.022, 10.1093/oxfordjournals.jleo.a036865], 0 URL collisions preserving dup_urls=4). Strictly metadata_only records backing P9.02 monograph and Paper X Finding #96."
+
+- id: evolutionary-equilibria-ledger-sources
+  name: "Ring 3D Evolutionary Game Theory & Institutional Equilibrium Case Ledger Corpus (OpenAlex CC0)"
+  tier: A4
+  ring: "3D"
+  auth_mode: none
+  format: "OpenAlex CC0 Work JSON"
+  license_spdx: "CC0-1.0"
+  endpoint_or_url: "https://api.openalex.org/works"
+  canonical_targets: ["niche_construction_equilibria", "sources"]
+  refresh_cadence: annual
+  caveats: "Fetches 86 live-verified OpenAlex CC0 works (1964-2024) via direct zero-credit /works/W... endpoints paced at minIntervalMs=150 maxConcurrent=2 (preventing burst HTTP 429), locking 9 canonical OpenAlex DOI redirects (Scheidel 2017, Dietz/Ostrom 2003, Ostrom 2010, Kim 2018, Lerner & Tirole 2006, Philippon 2019, Liang 2023, Strathern 1997, Krugman 1991), falling back to spec.fallbackAuthors for Keohane 1984 (W4237897854 empty authorships[]), excluding 8 caught wrong-paper DOI traps and 2 already-canonical works (Autor 2020, DeepSeek-R1 2025), and emitting 21 balanced niche_construction_equilibria rows (7/7/7 polarities, 6/6 scales, 18/18 full-factorial cells)."
