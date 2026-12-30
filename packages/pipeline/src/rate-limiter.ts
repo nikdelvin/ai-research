@@ -168,7 +168,12 @@ export const DEFAULT_PROVIDER_LIMITS: Readonly<Record<string, ProviderRateLimit>
   'wayback-cohort': { minIntervalMs: 1200, maxConcurrent: 1 },
   'vendor-docs-cohort': { minIntervalMs: 350, maxConcurrent: 2 },
   'saas-edgar-panel-sources': { minIntervalMs: 120, maxConcurrent: 2 },
-  'saas-edgar-panel': { minIntervalMs: 120, maxConcurrent: 2 }
+  'saas-edgar-panel': { minIntervalMs: 120, maxConcurrent: 2 },
+  'saas-benchmarks-pivots': { minIntervalMs: 250, maxConcurrent: 2 },
+  'saas-benchmarks-pivots-sources': { minIntervalMs: 250, maxConcurrent: 2 },
+  'bvp-cloud-index': { minIntervalMs: 500, maxConcurrent: 1 },
+  'yahoo-finance-saas': { minIntervalMs: 300, maxConcurrent: 2 },
+  'saas-benchmarks-web': { minIntervalMs: 400, maxConcurrent: 2 }
 }
 
 const createAbortError = (signal: AbortSignal): Error => {

@@ -1001,3 +1001,15 @@
   canonical_targets: ["saas_market_panel", "sources"]
   refresh_cadence: quarterly
   caveats: "Zero-auth P11.01 financial panel covering 40 stratified public software/SaaS issuers across 5 strata (9 Core Enterprise SoR/Platform, 10 Cloud Infra/Consumption/Security, 13 Per-Seat Workflow/DevOps/EdTech, 4 Desktop-to-Cloud/CAD/Game/EDA controls, 4 exited/acquired/taken-private anti-survivorship controls; hyperscalers excluded to avoid duplicating P4.12 companyfacts URLs). Emits 41 zero-collision Public-Domain metadata_only src-p1101-* sources (40 companyfacts + 1 FRED EXUSEU 2018-2026 H.10 EUR/USD CSV; local_path deferred to Phase 11 Wave 2 phase11-cards.ts). Bridges live-verified XBRL tag switches (Shopify, Chegg, CrowdStrike, Adobe, Atlassian ifrs-full->us-gaap), computes SAP ratios in native EUR prior to USD translation using SAP's IFRS CapEx tag, preserves honest nulls on Workday/Intuit Gross Margin and missing standalone PP&E CapEx, uses +/-14-day YoY matching for 52/53-week calendars, de-cumulates 2026 10-Q YTD flows, and assigns fiscal-window era_class vs 2023-01-01. Keeps NDR, CAC payback, and EV/NTM multiples null on saas-sec-* rows for append-only P11.02 cohort appends. Strictly academic economic research; never investment advice."
+
+- id: saas-benchmarks-pivots-sources
+  name: "Ring 2D SaaS Retention, Valuation Multiples, CAC Payback & AI Pricing-Pivot Benchmarks (2019-2026+)"
+  tier: A3
+  ring: "2D"
+  auth_mode: none
+  format: "BVP EMCLOUD Next.js capIq JSON (Live + Wayback), SEC EDGAR 10-K HTML, Yahoo Finance v8 Chart JSON, Official SaaS Surveys & Pricing Docs, OpenAlex CC0 JSON"
+  license_spdx: "Public-Fact-Metadata"
+  endpoint_or_url: "https://cloudindex.bvp.com/companies"
+  canonical_targets: ["saas_market_panel", "sources"]
+  refresh_cadence: quarterly
+  caveats: "Zero-auth P11.02 benchmark and pricing-pivot registry appending saas-bench-* (period_kind=benchmark_cohort, filing_type=earnings_or_benchmark) without mutating P11.01 saas-sec-* rows. Separates BVP EMCLOUD S&P Capital IQ consensus EV/NTM (bvp_consensus_ntm, 10 live+Wayback id_ captures 2021-2026) from Yahoo v8 + cached P11.01 SEC companyfacts realized_forward_ntm (2019-2025) and trailing_ltm (2026, ZoomInfo ticker ZI->GTM; WCLD/CLOU/IGV ETF controls). Meritech benchmarking portal returns Framer 404/auth SPA and is not scraped. KeyBanc x Sapphire Ventures uses open HTTP-200 sapphireventures.com/press releases rather than WAF-403 www.key.com; helpx.adobe.com and www.servicenow.com are likewise banned (zero WAF/CAPTCHA/crumb bypass). Separates exact SEC EDGAR 10-K NDR disclosures from honest nulls (qualitative_or_threshold, retired_from_10k, never_disclosed) to track selective metric-retirement bias, and separates public GAAP implied GM-adjusted blended CAC payback from private-survey New-ARR medians (KeyBanc x Sapphire, Benchmarkit). Strictly academic economic research; never investment advice."

@@ -5456,10 +5456,13 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
         s.rd_pct_revenue,
         s.sbc_pct_revenue,
         s.net_dollar_retention_pct,
+        s.ndr_disclosure_status,
         s.rule_of_40_pct,
         s.sm_pct_revenue,
         s.cac_payback_months,
+        s.cac_payback_method,
         s.ev_ntm_revenue_multiple,
+        s.ev_multiple_basis,
         s.pricing_model_type,
         s.ai_pricing_shift_notes,
         s.evidence_tier,
@@ -5488,6 +5491,79 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
       LEFT JOIN orgs o ON o.id = s.org_id
       JOIN sources ps ON ps.source_id = s.source_id
       ORDER BY s.org_id ASC, s.period_kind ASC, s.period ASC
+    `
+  },
+  {
+    name: 'v_saas_benchmarks_and_pivots',
+    sql: `
+      CREATE VIEW v_saas_benchmarks_and_pivots AS
+      SELECT
+        s.snapshot_id,
+        s.org_id,
+        o.name AS org_name,
+        o.country_iso2 AS org_country_iso2,
+        o.sec_cik AS org_sec_cik,
+        s.ticker_or_cohort,
+        s.period,
+        s.period_kind,
+        s.filing_type,
+        s.period_end_date,
+        s.era_class,
+        s.segment,
+        COALESCE(s.revenue_usd_m, a.revenue_usd_m) AS revenue_usd_m,
+        COALESCE(s.yoy_growth_pct, a.yoy_growth_pct) AS yoy_growth_pct,
+        COALESCE(s.gross_margin_pct, a.gross_margin_pct) AS gross_margin_pct,
+        COALESCE(s.operating_margin_pct, a.operating_margin_pct) AS operating_margin_pct,
+        COALESCE(s.fcf_margin_pct, a.fcf_margin_pct) AS fcf_margin_pct,
+        COALESCE(s.rd_pct_revenue, a.rd_pct_revenue) AS rd_pct_revenue,
+        COALESCE(s.sbc_pct_revenue, a.sbc_pct_revenue) AS sbc_pct_revenue,
+        s.net_dollar_retention_pct,
+        s.ndr_disclosure_status,
+        COALESCE(s.rule_of_40_pct, a.rule_of_40_pct) AS rule_of_40_pct,
+        COALESCE(s.sm_pct_revenue, a.sm_pct_revenue) AS sm_pct_revenue,
+        s.cac_payback_months,
+        s.cac_payback_method,
+        s.ev_ntm_revenue_multiple,
+        s.ev_multiple_basis,
+        s.pricing_model_type,
+        s.ai_pricing_shift_notes,
+        s.evidence_tier,
+        s.source_id,
+        ps.canonical_url AS source_url,
+        ps.content_sha256 AS source_sha256,
+        a.snapshot_id AS matched_annual_snapshot_id,
+        CASE
+          WHEN s.yoy_growth_pct IS NOT NULL AND s.fcf_margin_pct IS NOT NULL
+          THEN ROUND(2 * s.yoy_growth_pct + s.fcf_margin_pct, 2)
+          ELSE NULL
+        END AS rule_of_x_2x,
+        CASE
+          WHEN s.ev_ntm_revenue_multiple IS NOT NULL AND s.rule_of_40_pct IS NOT NULL AND s.rule_of_40_pct > 0
+          THEN ROUND(s.ev_ntm_revenue_multiple / s.rule_of_40_pct, 4)
+          ELSE NULL
+        END AS ev_to_rule_of_40_ratio,
+        CASE
+          WHEN s.net_dollar_retention_pct IS NULL THEN NULL
+          WHEN s.net_dollar_retention_pct < 100 THEN 1
+          ELSE 0
+        END AS is_sub_100_ndr_contraction,
+        CASE
+          WHEN s.snapshot_id LIKE 'saas-bench-pivot-%' THEN 1
+          ELSE 0
+        END AS is_ai_pricing_pivot_case,
+        CASE
+          WHEN s.org_id IS NULL THEN 1
+          ELSE 0
+        END AS is_cohort_index_row
+      FROM saas_market_panel s
+      LEFT JOIN saas_market_panel a
+        ON a.org_id = s.org_id
+       AND a.period = substr(s.period, 1, 4)
+       AND a.period_kind = 'annual'
+      LEFT JOIN orgs o ON o.id = s.org_id
+      JOIN sources ps ON ps.source_id = s.source_id
+      WHERE s.period_kind = 'benchmark_cohort'
+      ORDER BY is_cohort_index_row DESC, is_ai_pricing_pivot_case DESC, s.ticker_or_cohort ASC, s.period ASC
     `
   }
 ]

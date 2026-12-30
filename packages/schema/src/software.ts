@@ -147,6 +147,27 @@ export const SaasPricingModelTypeSchema = z.enum([
   'perpetual_or_oss'
 ])
 
+export const SaasNdrDisclosureStatusSchema = z.enum([
+  'exact_disclosed',
+  'qualitative_or_threshold',
+  'retired_from_10k',
+  'never_disclosed',
+  'cohort_survey_median'
+])
+
+export const SaasCacPaybackMethodSchema = z.enum([
+  'gaap_implied_gm_adjusted',
+  'survey_new_arr_median',
+  'company_disclosed'
+])
+
+export const SaasEvMultipleBasisSchema = z.enum([
+  'bvp_consensus_ntm',
+  'realized_forward_ntm',
+  'trailing_ltm',
+  'cohort_survey_median'
+])
+
 /**
  * Append-only audited public SaaS financial, retention, valuation, and pricing-pivot panel
  * (Ring 2D — Paper XI). Academic economic research only; not investment advice.
@@ -174,10 +195,13 @@ export const SaasMarketPanelSchema = z
     rd_pct_revenue: z.number().finite().min(0).max(500).nullable().default(null),
     sbc_pct_revenue: z.number().finite().min(0).max(500).nullable().default(null),
     net_dollar_retention_pct: z.number().finite().min(0).max(300).nullable().default(null),
+    ndr_disclosure_status: SaasNdrDisclosureStatusSchema.nullable().default(null),
     rule_of_40_pct: z.number().finite().nullable().default(null),
     sm_pct_revenue: z.number().finite().min(0).max(500).nullable().default(null),
     cac_payback_months: z.number().finite().nonnegative().nullable().default(null),
+    cac_payback_method: SaasCacPaybackMethodSchema.nullable().default(null),
     ev_ntm_revenue_multiple: z.number().finite().nonnegative().nullable().default(null),
+    ev_multiple_basis: SaasEvMultipleBasisSchema.nullable().default(null),
     pricing_model_type: SaasPricingModelTypeSchema,
     ai_pricing_shift_notes: z.string().min(10).nullable().default(null),
     evidence_tier: EvidenceTierSchema,
@@ -237,6 +261,9 @@ export type SoftwareProductCohort = z.infer<typeof SoftwareProductCohortSchema>
 export type SaasPanelPeriodKind = z.infer<typeof SaasPanelPeriodKindSchema>
 export type SaasPanelFilingType = z.infer<typeof SaasPanelFilingTypeSchema>
 export type SaasPricingModelType = z.infer<typeof SaasPricingModelTypeSchema>
+export type SaasNdrDisclosureStatus = z.infer<typeof SaasNdrDisclosureStatusSchema>
+export type SaasCacPaybackMethod = z.infer<typeof SaasCacPaybackMethodSchema>
+export type SaasEvMultipleBasis = z.infer<typeof SaasEvMultipleBasisSchema>
 export type SaasMarketPanel = z.infer<typeof SaasMarketPanelSchema>
 export type PostAiArchetypeClass = z.infer<typeof PostAiArchetypeClassSchema>
 export type PostAiProductArchetype = z.infer<typeof PostAiProductArchetypeSchema>

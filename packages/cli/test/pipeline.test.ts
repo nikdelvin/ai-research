@@ -144,8 +144,35 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(existsSync(dbResult.dbPath)).toBe(true)
       expect(existsSync(dbResult.croissantPath)).toBe(true)
       expect(dbResult.ftsIndexedRows).toBeGreaterThanOrEqual(200)
-      expect(dbResult.viewsWritten.length).toBe(82)
+      expect(dbResult.viewsWritten.length).toBe(83)
       expect(existsSync(join(tmpDist, 'views', 'v_saas_market_panel.json'))).toBe(true)
+      expect(existsSync(join(tmpDist, 'views', 'v_saas_benchmarks_and_pivots.json'))).toBe(true)
+      const saasBenchRows = JSON.parse(
+        readFileSync(join(tmpDist, 'views', 'v_saas_benchmarks_and_pivots.json'), 'utf-8')
+      ) as {
+        snapshot_id: string
+        org_id: string | null
+        ticker_or_cohort: string
+        net_dollar_retention_pct: number | null
+        ndr_disclosure_status: string | null
+        cac_payback_months: number | null
+        cac_payback_method: string | null
+        ev_ntm_revenue_multiple: number | null
+        ev_multiple_basis: string | null
+      }[]
+      expect(saasBenchRows.some((r) => r.ticker_or_cohort === 'BVP-EMCLOUD')).toBe(true)
+      expect(saasBenchRows.some((r) => r.ticker_or_cohort === 'KEYBANC-SAPPHIRE-PRIVATE-SAAS')).toBe(true)
+      expect(saasBenchRows.some((r) => r.ticker_or_cohort === 'BENCHMARKIT-PRIVATE-SAAS')).toBe(true)
+      expect(saasBenchRows.some((r) => r.org_id === 'intercom')).toBe(true)
+      expect(saasBenchRows.some((r) => r.org_id === 'zendesk')).toBe(true)
+      expect(
+        saasBenchRows.every(
+          (r) =>
+            (r.ev_ntm_revenue_multiple === null || r.ev_multiple_basis !== null) &&
+            (r.cac_payback_months === null || r.cac_payback_method !== null) &&
+            (r.net_dollar_retention_pct === null || r.ndr_disclosure_status !== null)
+        )
+      ).toBe(true)
       const saasPanelRows = JSON.parse(readFileSync(join(tmpDist, 'views', 'v_saas_market_panel.json'), 'utf-8')) as {
         snapshot_id: string
         org_id: string | null
@@ -15679,6 +15706,94 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(hasMsg('Pass 4cd P11.01 prose/advice hygiene violation')).toBe(true)
       expect(hasMsg('Pass 4cd P11.01 provenance violation: bare-root canonical_url')).toBe(true)
       expect(hasMsg('Pass 4cd P11.01 unreferenced source violation: "src-p1101-sec-cf-orphan-test"')).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  }, 30_000)
+
+  test('P11.02 Pass 4ce rejects missing ev_multiple_basis, fabricated NDR on retired_from_10k, invalid period_kind, bare-root/WAF-403 source, advice phrase & local file:// URI', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p1102-4ce-'))
+    try {
+      copyRepoToTmp(tmp)
+
+      const panelPath = join(tmp, 'data', 'software', 'saas-market-panel.jsonl')
+      const panelLines = readFileSync(panelPath, 'utf-8')
+        .split('\n')
+        .filter((l) => l.trim().length > 0)
+        .map((l) => JSON.parse(l) as Record<string, unknown>)
+
+      const adviceToken = ['price', 'target'].join(' ')
+      panelLines.push({
+        snapshot_id: 'saas-bench-bad-method-test',
+        org_id: null,
+        ticker_or_cohort: 'BAD-COHORT',
+        period: '2026-12',
+        period_kind: 'annual',
+        filing_type: '10-K',
+        period_end_date: '2026-12-30',
+        era_class: 'ai_era',
+        segment: 'b2b_web_saas',
+        revenue_usd_m: null,
+        yoy_growth_pct: null,
+        gross_margin_pct: null,
+        operating_margin_pct: null,
+        fcf_margin_pct: null,
+        rd_pct_revenue: null,
+        sbc_pct_revenue: null,
+        net_dollar_retention_pct: 112,
+        ndr_disclosure_status: 'retired_from_10k',
+        rule_of_40_pct: null,
+        sm_pct_revenue: null,
+        cac_payback_months: 24,
+        cac_payback_method: null,
+        ev_ntm_revenue_multiple: 5.5,
+        ev_multiple_basis: null,
+        pricing_model_type: 'per_seat',
+        ai_pricing_shift_notes: `Bad test row with ${adviceToken} and file:///Users/dev/secret.md`,
+        evidence_tier: 'E1_DISCLOSED_EXACT',
+        source_id: 'src-p1102-bvp-emcloud-2026-12'
+      })
+      writeFileSync(panelPath, `${panelLines.map((r) => JSON.stringify(r)).join('\n')}\n`, 'utf-8')
+
+      const srcPath = join(tmp, 'data', 'observations', 'sources.jsonl')
+      const srcRows = readFileSync(srcPath, 'utf-8')
+        .split('\n')
+        .filter((l) => l.trim().length > 0)
+        .map((l) => JSON.parse(l) as Record<string, unknown>)
+      srcRows.push({
+        source_id: 'src-p1102-waf-baroot-test',
+        source_kind: 'policy_doc',
+        title: 'Banned WAF-403 Source Test',
+        authors_or_org: 'Test Org',
+        published_at: '2026-12-30',
+        captured_at: '2026-12-30T00:00:00.000Z',
+        canonical_url: 'https://helpx.adobe.com/',
+        wayback_url: null,
+        license_spdx: 'All-Rights-Reserved',
+        storage_mode: 'metadata_only',
+        content_sha256: 'cd'.repeat(32),
+        local_path: null,
+        citation_count: null,
+        citation_velocity_per_yr: null
+      })
+      writeFileSync(srcPath, `${srcRows.map((r) => JSON.stringify(r)).join('\n')}\n`, 'utf-8')
+
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      const hasMsg = (needle: string): boolean => rep.errors.some((e) => e.message.includes(needle))
+      expect(hasMsg('Pass 4ce P11.02 period/filing violation')).toBe(true)
+      expect(hasMsg('Pass 4ce P11.02 NDR fabrication guard violation')).toBe(true)
+      expect(
+        hasMsg('Pass 4ce P11.02 method-tag violation: "saas-bench-bad-method-test" has non-null cac_payback_months')
+      ).toBe(true)
+      expect(
+        hasMsg(
+          'Pass 4ce P11.02 method-tag violation: "saas-bench-bad-method-test" has non-null ev_ntm_revenue_multiple'
+        )
+      ).toBe(true)
+      expect(hasMsg('Pass 4ce P11.02 prose/advice hygiene violation')).toBe(true)
+      expect(hasMsg('Pass 4ce P11.02 provenance violation: bare-root canonical_url')).toBe(true)
+      expect(hasMsg('Pass 4ce P11.02 WAF-403 host ban violation')).toBe(true)
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }

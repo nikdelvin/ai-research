@@ -4099,7 +4099,24 @@ describe('@ai-research/schema governance and policy invariants', () => {
       evidence_tier: 'E1_DISCLOSED_EXACT' as const,
       source_id: 'src-test'
     }
-    expect(SaasMarketPanelSchema.safeParse(validSaas).success).toBe(true)
+    const parsedSaas = SaasMarketPanelSchema.safeParse(validSaas)
+    expect(parsedSaas.success).toBe(true)
+    if (parsedSaas.success) {
+      expect(parsedSaas.data.ndr_disclosure_status).toBeNull()
+      expect(parsedSaas.data.cac_payback_method).toBeNull()
+      expect(parsedSaas.data.ev_multiple_basis).toBeNull()
+    }
+    expect(
+      SaasMarketPanelSchema.safeParse({
+        ...validSaas,
+        ndr_disclosure_status: 'exact_disclosed',
+        cac_payback_method: 'gaap_implied_gm_adjusted',
+        ev_multiple_basis: 'bvp_consensus_ntm'
+      }).success
+    ).toBe(true)
+    expect(SaasMarketPanelSchema.safeParse({ ...validSaas, ndr_disclosure_status: 'guessed' }).success).toBe(false)
+    expect(SaasMarketPanelSchema.safeParse({ ...validSaas, cac_payback_method: 'magic' }).success).toBe(false)
+    expect(SaasMarketPanelSchema.safeParse({ ...validSaas, ev_multiple_basis: 'target_pt' }).success).toBe(false)
     expect(SaasMarketPanelSchema.safeParse({ ...validSaas, period: '2026-Q5' }).success).toBe(false)
     expect(SaasMarketPanelSchema.safeParse({ ...validSaas, extra: 'x' }).success).toBe(false)
 
