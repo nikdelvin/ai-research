@@ -1,6 +1,6 @@
 # Phase 10 Autonomous `/grill-me` Decision Log
 
-> **Total Logged Decisions**: `35` across `7` step(s) · **User Overrides Applied**: `0` · **Schema-Impacting Choices**: `0`  
+> **Total Logged Decisions**: `40` across `8` step(s) · **User Overrides Applied**: `0` · **Schema-Impacting Choices**: `0`  
 > **Audit Policy**: Every architectural, schema, inclusion, or methodology fork encountered during autonomous Phase 10 execution is recorded here with all options considered, the auto-selected `(Recommended)` choice, and its scientific rationale. Reply on the Phase 10 Gmail thread with `OVERRIDE <STEP_ID>: <instruction>` or `REDO <STEP_ID>` to revise any choice.
 
 ## `P10.01` (5 decisions)
@@ -401,4 +401,61 @@
 - **Chosen Option**: (Recommended) Extend Pass 4p for digital_ownership_consumer_law, append Pass 4by (6 guards + negative tests), author 9-section dossier (>= 6,000B), append Finding #107 (policy_or_macro_verdict, strictly 79/79 src-p1007-* isolated), hand off cleanly to P10.09/P10.10/P11.05/P11.07, and update ATTRIBUTION.md, AGENTS.md §6, and ROADMAP.md (P10.07 [x]) in Tick 2.
 - **Rationale**: Strict src-p1007-* isolation mirrors P10.01-P10.06 and keeps all 76 prior adapters 0-diff offline-replayable. Extending Pass 4p and adding Pass 4by prevents v_copyright_litigation_timeline contamination, WAF-202 eur-lex regressions, P11.01 companyfacts bleed, unreferenced sources, and investment-advice leakage mechanically on every CI run.
 - **Affected Files**: `packages/cli/src/validator.ts`, `packages/cli/test/pipeline.test.ts`, `packages/schema/test/schema.test.ts`, `content/software/digital-ownership-revocation-and-law.md`, `data/synthesis/findings.jsonl`, `ATTRIBUTION.md`, `AGENTS.md`, `ROADMAP.md`
+
+## `P10.08` (5 decisions)
+
+### P10.08-Q1: Scope boundary, locked 67-table manifest, View #79 preservation & cross-ring prerequisite linking
+- **Recorded**: `2026-12-30T12:43:30Z` · **Reversibility**: `easy`
+- **Question**: Should P10.08 leave the 67-table manifest, SQLite View #79 (79 SQL / 80 JSON views), all prerequisite tables, and mechanisms.yaml untouched while cross-linking live SQLite anchors from P2.05, P3.04, P4.24, P10.02, P10.01, and v_software_product_cohort?
+- **Options Considered**:
+  - (Recommended) Keep DATASET_MANIFEST.length === 67 (62/67 populated), db-builder.ts (79 SQL / 80 JSON views), software_product_cohort (296), software_supply_series (1,004), orgs (559), policy_social_events (216: 185 non-Ring-2C + 31 Ring 2C), real_world_rcts (71), pricing_perf (2,893), sociology_indicators (1,148), saas_market_panel (0, reserved for P11.01-P11.02), and mechanisms.yaml (10, structural_hypothesis) byte-untouched; synthesize live SQLite anchors across P2.05, P3.04, P4.24, P10.02, P10.01, and v_software_product_cohort with pooledReleaseCompressionScore: null. **[CHOSEN]**
+  - Create a new 68th table or SQLite view inside P10.08, needlessly churning DATASET_MANIFEST and pipeline.test.ts ahead of P10.09.
+  - Upgrade mechanisms.yaml or mutate real_world_rcts inside P10.08, overlapping P4.24 and P10.09-P10.10.
+- **Chosen Option**: (Recommended) Keep DATASET_MANIFEST.length === 67 (62/67 populated), db-builder.ts (79 SQL / 80 JSON views), software_product_cohort (296), software_supply_series (1,004), orgs (559), policy_social_events (216: 185 non-Ring-2C + 31 Ring 2C), real_world_rcts (71), pricing_perf (2,893), sociology_indicators (1,148), saas_market_panel (0, reserved for P11.01-P11.02), and mechanisms.yaml (10, structural_hypothesis) byte-untouched; synthesize live SQLite anchors across P2.05, P3.04, P4.24, P10.02, P10.01, and v_software_product_cohort with pooledReleaseCompressionScore: null.
+- **Rationale**: Every quantitative prerequisite (P2.05 pricing deflation, P3.04 GitHub/SWH/SO squeeze, P4.24 developer RCTs, P10.02 registry/storefront supply, P10.01 Steam, and v_software_product_cohort distribution eras) already resides in live SQLite views. Keeping the 67-table manifest, 79 SQL views, saas_market_panel, and mechanisms.yaml untouched preserves clean step isolation across Phases 10 and 11 and avoids premature mechanism upgrades ahead of P10.09-P10.10.
+- **Affected Files**: `content/software/release-cycle-compression-1969-2026.md`, `packages/cli/src/validator.ts`
+
+### P10.08-Q2: Zero-auth Adapter #78 (software-release-cycles.ts), 90 live-verified src-p1008-* sources & providers.yaml #80
+- **Recorded**: `2026-12-30T12:43:30Z` · **Reversibility**: `easy`
+- **Question**: How should P10.08 ingest its 90 primary engineering, release-cadence, and OpenAlex provenance cleanly given Cloudflare-403 gitclear.com, vis=0 x.com Wayback SPA shells, expired TLS on homepages.cs.ncl.ac.uk, 404/300 legacy URLs, wrong-paper DOI traps, and 13 canonical overlaps?
+- **Options Considered**:
+  - (Recommended) Register providers.yaml #80 (79 -> 80) and build zero-auth Adapter #78 (software-release-cycles.ts) with p1008- cache slugs emitting JSONL-only: 90 live-verified non-colliding non-bare-root non-SPA src-p1008-* metadata_only sources (52 DOI-locked OpenAlex CC0 = 58,920 live citations, mean 1,133.1 + 1 Royce 1970 PDF + 2 Wayback id_ captures for gitclear.com + 2 MediaWiki CC-BY-SA-4.0 batches + 33 primary engineering/DORA/SO/NIST/FDA/FAA docs) and 1 PRISMA paper_10 log (dup_urls = 4 exact), banning companyfacts, 4 wrong DOI traps & 13 canonical URL exclusions, locked by 0-diff offline replay. **[CHOSEN]**
+  - Hand-append sources.jsonl without an adapter, breaking repo-wide V02 offline replay guarantees.
+  - Attempt Cloudflare bypasses on gitclear.com or ingest vis=0 x.com Wayback SPA shells / expired-TLS homepages.cs.ncl.ac.uk URLs.
+- **Chosen Option**: (Recommended) Register providers.yaml #80 (79 -> 80) and build zero-auth Adapter #78 (software-release-cycles.ts) with p1008- cache slugs emitting JSONL-only: 90 live-verified non-colliding non-bare-root non-SPA src-p1008-* metadata_only sources (52 DOI-locked OpenAlex CC0 = 58,920 live citations, mean 1,133.1 + 1 Royce 1970 PDF + 2 Wayback id_ captures for gitclear.com + 2 MediaWiki CC-BY-SA-4.0 batches + 33 primary engineering/DORA/SO/NIST/FDA/FAA docs) and 1 PRISMA paper_10 log (dup_urls = 4 exact), banning companyfacts, 4 wrong DOI traps & 13 canonical URL exclusions, locked by 0-diff offline replay.
+- **Rationale**: All 90 endpoints passed live HTTP 200 verification on 2026-12-30 with 0 URL collisions, 0 bare-root paths, 0 SPA shells, and 0 anti-bot bypasses. Wrapping ingestion in Adapter #78 with reused tested parsers guarantees repeatable 0-diff offline replay under V02.
+- **Affected Files**: `packages/pipeline/src/adapters/software-release-cycles.ts`, `packages/pipeline/src/index.ts`, `packages/pipeline/src/rate-limiter.ts`, `packages/pipeline/test/software-release-cycles.test.ts`, `data/registries/providers.yaml`, `data/observations/sources.jsonl`, `data/audits/prisma-logs.jsonl`
+
+### P10.08-Q3: Strict 4-construct separation: prototype/code-emission velocity vs. verified production lead time & observational vs. RCT evidence
+- **Recorded**: `2026-12-30T12:43:30Z` · **Reversibility**: `easy`
+- **Question**: How should P10.08 handle construct validity across package-registry explosions, developer surveys, vendor git-churn reports, and randomized field experiments?
+- **Options Considered**:
+  - (Recommended) Enforce strict four-construct separation (distribution/release cadence, code-emission & package-supply flow, randomized developer RCTs, and observational vendor/survey telemetry) with pooledReleaseCompressionScore: null; explicitly distinguish vibe coding from verified production engineering and flag severe right-censoring on 1.80 yr ai_native_agent lifespans. **[CHOSEN]**
+  - Pool vendor telemetry (GitClear/DORA), package counts, and RCT speedups into a single headline AI acceleration multiplier.
+  - Treat raw v_software_product_cohort dead lifespans (1.80 yr for ai_native_agent vs. 12.81 yr for physical_media_floppy_cd) as hazard-adjusted compression without flagging severe right-censoring.
+- **Chosen Option**: (Recommended) Enforce strict four-construct separation (distribution/release cadence, code-emission & package-supply flow, randomized developer RCTs, and observational vendor/survey telemetry) with pooledReleaseCompressionScore: null; explicitly distinguish vibe coding from verified production engineering and flag severe right-censoring on 1.80 yr ai_native_agent lifespans.
+- **Rationale**: Code volume (+187% GitHub repos, 4x clones) is not equivalent to verified production reliability (-7.2% DORA delivery stability, -18.8% experienced OSS brownfield RCT slowdown), and ai_native_agent lifespans (1.80 yr) suffer extreme right-censoring relative to 1980s cohorts. Separating constructs prevents apples-to-oranges aggregation and prepares clean strata for P10.09 Kaplan-Meier modeling.
+- **Affected Files**: `content/software/release-cycle-compression-1969-2026.md`, `data/synthesis/findings.jsonl`
+
+### P10.08-Q4: Four-epoch quantitative compression architecture (1968-2026+) & six-pillar steelmanned counter-evidence
+- **Recorded**: `2026-12-30T12:43:30Z` · **Reversibility**: `easy`
+- **Question**: How should content/software/release-cycle-compression-1969-2026.md organize 55 years of delivery-model history while steelmanning both engineering friction and genuine faster-release welfare gains?
+- **Options Considered**:
+  - (Recommended) Anchor the 9-section dossier in all 4 historical delivery epochs (1968-1994, 1995-2008, 2009-2021, 2022-2026+) linked to live P2.05/P3.04/P4.24/P10.02/P10.01/cohort SQLite data, steelman all 6 counter-evidence pillars (Brooks essential complexity & verification wall, rapid-release defect trade-offs, safety-critical/mature cadence throttling, genuine welfare/experimentation-option gains, observational/spam/right-censoring confounders, and 0->1 prototype vs. brownfield production bifurcation) with bidirectional falsification bounds and non-investment-advice framing. **[CHOSEN]**
+  - Narrate a linear techno-optimist compression curve omitting Brooks's Law, METR slowdown, DORA stability penalty, and regulated-domain ceilings.
+  - Narrate a pure AI-slop collapse story omitting Cui +26.08%, Peng +55.8%, lower experimentation costs, and rapid-deploy MTTR benefits.
+- **Chosen Option**: (Recommended) Anchor the 9-section dossier in all 4 historical delivery epochs (1968-1994, 1995-2008, 2009-2021, 2022-2026+) linked to live P2.05/P3.04/P4.24/P10.02/P10.01/cohort SQLite data, steelman all 6 counter-evidence pillars (Brooks essential complexity & verification wall, rapid-release defect trade-offs, safety-critical/mature cadence throttling, genuine welfare/experimentation-option gains, observational/spam/right-censoring confounders, and 0->1 prototype vs. brownfield production bifurcation) with bidirectional falsification bounds and non-investment-advice framing.
+- **Rationale**: Fifty-five years of software engineering show repeated compression of accidental build/distribution/syntax overhead while essential specification, verification, security, and regulatory complexity re-asserts itself at every inflection. Steelmanning all six pillars satisfies AGENTS.md Stage 4 rigor without technological determinism or doomism.
+- **Affected Files**: `content/software/release-cycle-compression-1969-2026.md`, `data/synthesis/findings.jsonl`
+
+### P10.08-Q5: Validator Pass 4bz, Paper XII Finding #108 (cross_ring_paradox, strict src-p1008-* isolation) & handoffs
+- **Recorded**: `2026-12-30T12:43:30Z` · **Reversibility**: `easy`
+- **Question**: How should P10.08 enforce provenance integrity, companyfacts and live-gitclear.com bans, 90/90 citation linkage, and cross-phase zero-drift mechanically in CI?
+- **Options Considered**:
+  - (Recommended) Append Validator Pass 4bz (6 guards + negative tests keeping viewsWritten.length === 80), author 9-section dossier (>= 6,000B), append Finding #108 (cross_ring_paradox, strictly 90/90 src-p1008-* isolated), hand off cleanly to P10.09/P10.10/P11.04/P12.11, and update ATTRIBUTION.md, AGENTS.md §6, and ROADMAP.md (P10.08 [x]) in Tick 2. **[CHOSEN]**
+  - Cite src-p2*/src-p3*/src-p4*/src-p1002-* directly in Finding #108's source_ids, risking cross-adapter replay drift.
+  - Defer Pass 4bz and Finding #108 to P10.10.
+- **Chosen Option**: (Recommended) Append Validator Pass 4bz (6 guards + negative tests keeping viewsWritten.length === 80), author 9-section dossier (>= 6,000B), append Finding #108 (cross_ring_paradox, strictly 90/90 src-p1008-* isolated), hand off cleanly to P10.09/P10.10/P11.04/P12.11, and update ATTRIBUTION.md, AGENTS.md §6, and ROADMAP.md (P10.08 [x]) in Tick 2.
+- **Rationale**: Strict src-p1008-* isolation mirrors P10.01-P10.07 and keeps all 77 prior adapters 0-diff offline-replayable. Pass 4bz mechanically enforces the P11.01 companyfacts ban, live-gitclear.com Wayback-only rule, 90/90 citation linkage, dossier anchors, encoding/hygiene, and non-investment-advice discipline on every CI run.
+- **Affected Files**: `packages/cli/src/validator.ts`, `packages/cli/test/pipeline.test.ts`, `content/software/release-cycle-compression-1969-2026.md`, `data/synthesis/findings.jsonl`, `ATTRIBUTION.md`, `AGENTS.md`, `ROADMAP.md`
 
