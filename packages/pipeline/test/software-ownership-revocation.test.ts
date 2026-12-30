@@ -198,4 +198,67 @@ describe('P10.07 software-ownership-revocation adapter invariants & offline repl
       rmSync(tmpStage, { recursive: true, force: true })
     }
   }, 30_000)
+
+  test('Phase 10 W1: retires all 4/4 other-* placeholders, links named courts/legislatures/agencies on 11 statutory rows, and references all 10 Wave 1 orgs', () => {
+    const byId = new Map(SOFTWARE_OWNERSHIP_POLICY_EVENTS.map((ev) => [ev.event_id, ev]))
+    for (const ev of SOFTWARE_OWNERSHIP_POLICY_EVENTS) {
+      for (const oid of ev.linked_org_ids) {
+        expect(oid.startsWith('other-')).toBe(false)
+      }
+    }
+
+    const expectedLinkedOrgs: Record<string, readonly string[]> = {
+      'pse-p1007-uk-cra-2015': ['uk-parliament'],
+      'pse-p1007-uk-dmcc-act-2024': ['uk-parliament'],
+      'pse-p1007-uk-petition-702074-debate-2025': ['uk-parliament'],
+      'pse-p1007-us-capitol-v-redigi-2018': ['us-courts-ca2'],
+      'pse-p1007-us-vernor-v-autodesk-2010': ['autodesk', 'us-courts-ca9'],
+      'pse-p1007-eu-cjeu-usedsoft-2012': ['oracle', 'cjeu'],
+      'pse-p1007-us-dmca-1201-2015': ['us-congress', 'us-copyright-office'],
+      'pse-p1007-au-accc-v-valve-2016': ['valve', 'accc'],
+      'pse-p1007-eu-cjeu-tomkabinet-2019': ['european-commission', 'cjeu'],
+      'pse-p1007-fr-cass-valve-2024': ['valve', 'french-cour-de-cassation'],
+      'pse-p1007-us-dmca-1201-2024': ['us-congress', 'us-copyright-office']
+    }
+    for (const [evId, expected] of Object.entries(expectedLinkedOrgs)) {
+      const ev = byId.get(evId)
+      expect(ev).toBeDefined()
+      expect(ev?.linked_org_ids).toEqual([...expected])
+    }
+
+    const orgRows = Bun.YAML.parse(readFileSync(join(REPO_ROOT, 'data/registries/orgs.yaml'), 'utf-8')) as {
+      id: string
+    }[]
+    const orgIds = new Set(orgRows.map((r) => r.id))
+    const referencedOrgs = new Set<string>()
+    for (const ev of SOFTWARE_OWNERSHIP_POLICY_EVENTS) {
+      for (const oid of ev.linked_org_ids) referencedOrgs.add(oid)
+    }
+    const milestones = readFileSync(join(REPO_ROOT, 'data/observations/milestones.jsonl'), 'utf-8')
+      .split(/\r?\n/)
+      .filter((l) => l.trim().length > 0)
+      .map((l) => JSON.parse(l) as { source_id?: string; linked_entity_ids?: string[] })
+    for (const m of milestones) {
+      if (typeof m.source_id === 'string' && m.source_id.startsWith('src-p10')) {
+        for (const eid of m.linked_entity_ids ?? []) referencedOrgs.add(eid)
+      }
+    }
+
+    const wave1Orgs = [
+      'uk-parliament',
+      'us-courts-ca2',
+      'us-courts-ca9',
+      'us-copyright-office',
+      'cjeu',
+      'accc',
+      'french-cour-de-cassation',
+      'uk-cma',
+      'internet-archive',
+      'software-heritage'
+    ]
+    for (const oid of wave1Orgs) {
+      expect(orgIds.has(oid)).toBe(true)
+      expect(referencedOrgs.has(oid)).toBe(true)
+    }
+  })
 })

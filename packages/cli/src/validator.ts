@@ -297,7 +297,9 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     ...pkIndex.supply_chokepoints,
     ...pkIndex.brain_subsystems,
     ...pkIndex.neuromodulatory_loops,
-    ...pkIndex.niche_construction_equilibria
+    ...pkIndex.niche_construction_equilibria,
+    ...pkIndex.software_product_cohort,
+    ...pkIndex.policy_social_events
   ])
   for (let i = 0; i < parsed.milestones.length; i += 1) {
     const row = parsed.milestones[i]

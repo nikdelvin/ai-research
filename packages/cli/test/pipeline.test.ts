@@ -14710,4 +14710,205 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       rmSync(tmp, { recursive: true, force: true })
     }
   }, 30_000)
+
+  test('Phase 10 W1: Pass 3e resolves software_product_cohort & policy_social_events FKs and rejects dangling product/pse IDs', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p10w1-p3e-'))
+    try {
+      copyRepoToTmp(tmp)
+      const msPath = join(tmp, 'data', 'observations', 'milestones.jsonl')
+      const origMs = readFileSync(msPath, 'utf-8').trimEnd()
+      writeFileSync(
+        msPath,
+        `${[
+          origMs,
+          JSON.stringify({
+            event_id: 'ms-p10w1-valid-product',
+            date: '2026-03-06',
+            epoch_id: 'epoch-4-rlvr-agents-computer-use',
+            category: 'data_wave',
+            title: 'Valid software_product_cohort FK test',
+            summary: 'Verifies Pass 3e accepts canonical software_product_cohort IDs.',
+            linked_entity_ids: ['valve-steam'],
+            source_id: 'src-p1001-steamworks-yir-2025'
+          }),
+          JSON.stringify({
+            event_id: 'ms-p10w1-valid-pse',
+            date: '2024-09-24',
+            epoch_id: 'epoch-3-omni-open-convergence',
+            category: 'policy_legal',
+            title: 'Valid policy_social_events FK test',
+            summary: 'Verifies Pass 3e accepts canonical policy_social_events IDs.',
+            linked_entity_ids: ['pse-p1007-ca-ab2426-enacted-2024'],
+            source_id: 'src-p1007-ca-ab2426-statute'
+          }),
+          JSON.stringify({
+            event_id: 'ms-p10w1-dangling-product',
+            date: '2026-03-06',
+            epoch_id: 'epoch-4-rlvr-agents-computer-use',
+            category: 'data_wave',
+            title: 'Dangling software_product_cohort FK test',
+            summary: 'Verifies Pass 3e rejects dangling software product IDs.',
+            linked_entity_ids: ['nonexistent-software-cohort-product'],
+            source_id: 'src-p1001-steamworks-yir-2025'
+          }),
+          JSON.stringify({
+            event_id: 'ms-p10w1-dangling-pse',
+            date: '2024-09-24',
+            epoch_id: 'epoch-3-omni-open-convergence',
+            category: 'policy_legal',
+            title: 'Dangling policy_social_events FK test',
+            summary: 'Verifies Pass 3e rejects dangling policy_social_events IDs.',
+            linked_entity_ids: ['pse-p1007-nonexistent-event'],
+            source_id: 'src-p1007-ca-ab2426-statute'
+          })
+        ].join('\n')}\n`,
+        'utf-8'
+      )
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.table === 'milestones' &&
+            e.message.includes('ms-p10w1-valid-product') &&
+            e.message.includes('valve-steam')
+        )
+      ).toBe(false)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.table === 'milestones' &&
+            e.message.includes('ms-p10w1-valid-pse') &&
+            e.message.includes('pse-p1007-ca-ab2426-enacted-2024')
+        )
+      ).toBe(false)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.table === 'milestones' &&
+            e.message.includes('ms-p10w1-dangling-product') &&
+            e.message.includes('nonexistent-software-cohort-product')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.table === 'milestones' &&
+            e.message.includes('ms-p10w1-dangling-pse') &&
+            e.message.includes('pse-p1007-nonexistent-event')
+        )
+      ).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  }, 30_000)
+
+  test('Phase 10 W1: 16 Ring 2C src-p10* milestones obey 5/5 epochs, 10/10 steps, SHA-verified sources, hygiene, zero Phase 2-9 bleed, and 10 Wave 1 orgs are referenced', () => {
+    const readJsonl = (relPath: string): Record<string, unknown>[] =>
+      readFileSync(join(REPO_ROOT, relPath), 'utf-8')
+        .split(/\r?\n/)
+        .filter((l) => l.trim().length > 0)
+        .map((l) => JSON.parse(l) as Record<string, unknown>)
+    const readYamlIds = (relPath: string): Set<string> => {
+      const rows = Bun.YAML.parse(readFileSync(join(REPO_ROOT, relPath), 'utf-8')) as { id: string }[]
+      return new Set(rows.map((r) => r.id))
+    }
+
+    const milestones = readJsonl('data/observations/milestones.jsonl')
+    const sources = readJsonl('data/observations/sources.jsonl')
+    const sourceById = new Map(sources.map((s) => [String(s.source_id), s]))
+    const p10Milestones = milestones.filter((m) => typeof m.source_id === 'string' && m.source_id.startsWith('src-p10'))
+
+    expect(p10Milestones.length).toBe(16)
+    expect(new Set(p10Milestones.map((m) => String(m.epoch_id))).size).toBe(5)
+
+    const requiredStepPrefixes = Array.from({ length: 10 }, (_, idx) => `src-p10${String(idx + 1).padStart(2, '0')}-`)
+    for (const prefix of requiredStepPrefixes) {
+      expect(p10Milestones.some((m) => String(m.source_id).startsWith(prefix))).toBe(true)
+    }
+
+    const popMythRe =
+      /\btriune brain\b|\breptilian brain\b|\blizard brain\b|\bdopamine detox\b|\bdopamine hit\b|\bchemical imbalance\b|\bcuddle hormone\b|\blove hormone\b|\bpleasure molecule\b|\bhappy hormone\b|\balpha male\b|left[- ]brain\s*\/\s*right[- ]brain|\b10%\s+of\s+the\s+brain\b|\bphrenology\b/i
+    const goldwaterRe = /\bnarcissist(?:ic|ism)?\b|\bsociopath(?:ic|y)?\b|\bpsychopath(?:ic|y)?\b|\bbipolar\b/i
+    const adviceRe = /\binvestment advice\b|\bstrong buy\b|\bprice target\b/i
+    const localUriRe = /file:\/\//i
+    const hasDisallowedCtrlChar = (text: string): boolean => {
+      for (let i = 0; i < text.length; i += 1) {
+        const code = text.charCodeAt(i)
+        if ((code >= 0x00 && code <= 0x08) || code === 0x0b || code === 0x0c || (code >= 0x0e && code <= 0x1f)) {
+          return true
+        }
+      }
+      return false
+    }
+
+    const figureIds = readYamlIds('data/people/figures.yaml')
+    const platformIds = readYamlIds('data/robotics/platforms.yaml')
+    const embodiedIds = new Set(readJsonl('data/robotics/embodied-models.jsonl').map((r) => String(r.id)))
+    const longWaveIds = readYamlIds('data/history/long-waves.yaml')
+    const brainIds = readYamlIds('data/cognition/brain-subsystems.yaml')
+    const loopIds = readYamlIds('data/evolutionary-dynamics/neuromodulatory-loops.yaml')
+    const caseIds = new Set(
+      readJsonl('data/evolutionary-dynamics/niche-construction-equilibria.jsonl').map((r) => String(r.case_id))
+    )
+
+    const referencedOrgs = new Set<string>()
+    for (const m of p10Milestones) {
+      const sid = String(m.source_id)
+      const src = sourceById.get(sid)
+      expect(src).toBeDefined()
+      expect(typeof src?.content_sha256 === 'string' && /^[a-f0-9]{64}$/.test(src.content_sha256)).toBe(true)
+
+      const prose = `${String(m.title ?? '')}\n${String(m.summary ?? '')}`
+      expect(prose.includes('\uFFFD')).toBe(false)
+      expect(hasDisallowedCtrlChar(prose)).toBe(false)
+      expect(localUriRe.test(prose)).toBe(false)
+      expect(popMythRe.test(prose)).toBe(false)
+      expect(goldwaterRe.test(prose)).toBe(false)
+      expect(adviceRe.test(prose)).toBe(false)
+
+      const linked = Array.isArray(m.linked_entity_ids) ? (m.linked_entity_ids as string[]) : []
+      expect(linked.length).toBeGreaterThanOrEqual(1)
+      for (const eid of linked) {
+        expect(figureIds.has(eid)).toBe(false)
+        expect(platformIds.has(eid)).toBe(false)
+        expect(embodiedIds.has(eid)).toBe(false)
+        expect(RING2B_SPOF_NODE_IDS.has(eid)).toBe(false)
+        expect(longWaveIds.has(eid)).toBe(false)
+        expect(brainIds.has(eid)).toBe(false)
+        expect(loopIds.has(eid)).toBe(false)
+        expect(caseIds.has(eid)).toBe(false)
+        referencedOrgs.add(eid)
+      }
+    }
+
+    const policyEvents = readJsonl('data/macro/policy-social-events.jsonl')
+    for (const ev of policyEvents) {
+      if (ev.category !== 'digital_ownership_consumer_law') continue
+      const orgs = Array.isArray(ev.linked_org_ids) ? (ev.linked_org_ids as string[]) : []
+      for (const oid of orgs) {
+        expect(oid.startsWith('other-')).toBe(false)
+        referencedOrgs.add(oid)
+      }
+    }
+
+    const orgIds = readYamlIds('data/registries/orgs.yaml')
+    expect(orgIds.size).toBeGreaterThanOrEqual(569)
+    const wave1Orgs = [
+      'uk-parliament',
+      'us-courts-ca2',
+      'us-courts-ca9',
+      'us-copyright-office',
+      'cjeu',
+      'accc',
+      'french-cour-de-cassation',
+      'uk-cma',
+      'internet-archive',
+      'software-heritage'
+    ]
+    for (const oid of wave1Orgs) {
+      expect(orgIds.has(oid)).toBe(true)
+      expect(referencedOrgs.has(oid)).toBe(true)
+    }
+  })
 })

@@ -4985,3 +4985,93 @@
   founded_year: 2004
   official_urls:
     - "https://www.eclipse.org/"
+
+- id: uk-parliament
+  name: "Parliament of the United Kingdom"
+  org_type: sovereign
+  country_iso2: GB
+  sec_cik: null
+  founded_year: 1707
+  official_urls:
+    - "https://www.parliament.uk/"
+
+- id: us-courts-ca2
+  name: "U.S. Court of Appeals for the Second Circuit"
+  org_type: sovereign
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1891
+  official_urls:
+    - "https://www.ca2.uscourts.gov/"
+
+- id: us-courts-ca9
+  name: "U.S. Court of Appeals for the Ninth Circuit"
+  org_type: sovereign
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1891
+  official_urls:
+    - "https://www.ca9.uscourts.gov/"
+
+- id: us-copyright-office
+  name: "United States Copyright Office"
+  org_type: sovereign
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1897
+  official_urls:
+    - "https://www.copyright.gov/"
+
+- id: cjeu
+  name: "Court of Justice of the European Union (CJEU)"
+  org_type: sovereign
+  country_iso2: EU
+  sec_cik: null
+  founded_year: 1952
+  official_urls:
+    - "https://curia.europa.eu/"
+
+- id: accc
+  name: "Australian Competition and Consumer Commission (ACCC)"
+  org_type: sovereign
+  country_iso2: AU
+  sec_cik: null
+  founded_year: 1995
+  official_urls:
+    - "https://www.accc.gov.au/"
+
+- id: french-cour-de-cassation
+  name: "Cour de cassation (France)"
+  org_type: sovereign
+  country_iso2: FR
+  sec_cik: null
+  founded_year: 1790
+  official_urls:
+    - "https://www.courdecassation.fr/"
+
+- id: uk-cma
+  name: "Competition and Markets Authority (UK CMA)"
+  org_type: sovereign
+  country_iso2: GB
+  sec_cik: null
+  founded_year: 2014
+  official_urls:
+    - "https://www.gov.uk/government/organisations/competition-and-markets-authority"
+
+- id: internet-archive
+  name: "Internet Archive"
+  org_type: open_collective
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1996
+  official_urls:
+    - "https://archive.org/"
+
+- id: software-heritage
+  name: "Software Heritage"
+  org_type: open_collective
+  country_iso2: FR
+  sec_cik: null
+  founded_year: 2016
+  official_urls:
+    - "https://www.softwareheritage.org/"
