@@ -738,5 +738,126 @@
       "ROADMAP.md"
     ],
     "user_override_applied": false
+  },
+  {
+    "step_id": "P11.07",
+    "phase": 11,
+    "recorded_at": "2026-12-30T22:38:16.555Z",
+    "question_id": "P11.07-Q1",
+    "topic": "Scope boundary, 67-table manifest (65/67 populated), View #84 preservation and zero scalar pooling (pooledPlatformTimingScore: null)",
+    "question": "P11.07 is an [EVIDENCE] step targeting content/software/build-now-for-2030-timing-framework.md and data/synthesis/findings.jsonl. Should it leave the 67-table manifest (65/67 populated), SQLite View #84 (84 SQL / 85 JSON exports), orgs.yaml, post_ai_archetypes, blockers.yaml, forecasts.jsonl, and mechanisms.yaml byte-untouched while enforcing pooledPlatformTimingScore: null?",
+    "options": [
+      "(Recommended) Keep DATASET_MANIFEST.length === 67 (65/67 populated), packages/cli/src/db-builder.ts (84 SQL / 85 JSON views; pipeline.test.ts:147 === 85), orgs.yaml (575), post_ai_archetypes (9), saas_market_panel (679), software_supply_series (1,204), software_product_cohort (296), blockers.yaml (13), forecasts.jsonl (143), and mechanisms.yaml (10, partially_observed) byte-untouched; cross-link live SQLite anchors across all 7 prerequisites (P2.09, P4.27, P4.30, P5.08, P8.02, P10.07, P11.06) plus macro/regime baselines with pooledPlatformTimingScore: null.",
+      "Add a 68th canonical table or View #85 for timing windows, churning DATASET_MANIFEST ahead of P11.08 (analyze:saas-apocalypse) and P11.09.",
+      "Mutate post_ai_archetypes.yaml horizon windows or mechanisms.yaml inside P11.07, overlapping certified P11.06 / P11.08 boundaries."
+    ],
+    "recommended_option": "(Recommended) Keep DATASET_MANIFEST.length === 67 (65/67 populated), packages/cli/src/db-builder.ts (84 SQL / 85 JSON views; pipeline.test.ts:147 === 85), orgs.yaml (575), post_ai_archetypes (9), saas_market_panel (679), software_supply_series (1,204), software_product_cohort (296), blockers.yaml (13), forecasts.jsonl (143), and mechanisms.yaml (10, partially_observed) byte-untouched; cross-link live SQLite anchors across all 7 prerequisites (P2.09, P4.27, P4.30, P5.08, P8.02, P10.07, P11.06) plus macro/regime baselines with pooledPlatformTimingScore: null.",
+    "chosen_option": "(Recommended) Keep DATASET_MANIFEST.length === 67 (65/67 populated), packages/cli/src/db-builder.ts (84 SQL / 85 JSON views; pipeline.test.ts:147 === 85), orgs.yaml (575), post_ai_archetypes (9), saas_market_panel (679), software_supply_series (1,204), software_product_cohort (296), blockers.yaml (13), forecasts.jsonl (143), and mechanisms.yaml (10, partially_observed) byte-untouched; cross-link live SQLite anchors across all 7 prerequisites (P2.09, P4.27, P4.30, P5.08, P8.02, P10.07, P11.06) plus macro/regime baselines with pooledPlatformTimingScore: null.",
+    "rationale": "Mirroring P11.04 and P11.05, every empirical archetype, survival cohort, bottleneck, and pre-registered 2027-2035 unlock probability already lives inside live SQLite. Preserving DATASET_MANIFEST === 67, View #84, post_ai_archetypes (9), and mechanisms.yaml (partially_observed) prevents premature schema churn right before P11.08 equilibrium modeling and P11.09 forecast registration.",
+    "reversibility": "easy",
+    "affected_files": [
+      "content/software/build-now-for-2030-timing-framework.md",
+      "packages/cli/src/validator.ts",
+      "data/synthesis/findings.jsonl"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P11.07",
+    "phase": 11,
+    "recorded_at": "2026-12-30T22:38:16.555Z",
+    "question_id": "P11.07-Q2",
+    "topic": "Zero-auth Adapter #88 (platform-timing-framework.ts), 67 live-verified zero-collision src-p1107-* sources and providers.yaml #89",
+    "question": "Live 2026-12-30/31 probes uncovered WAF-403 blocks on fcc.gov and iso.org, SI-rebranded nist.gov/caisi/caissi, EUR-Lex 202/0B, commission.europa.eu 429, homepage-redirect media.ford.com, wrong-post pytorch.org/blog/pytorch-foundation/, ?bc=HL Salesforce redirect, rate-limited api.github.com, 6 dead 404 URLs, 12 wrong-paper DOI traps, and 37 already-canonical URLs (29 OpenAlex + 8 primary/SEC). How should P11.07 ingest its timing literature, historical platform dates, casualty filings, and statutory clocks?",
+    "options": [
+      "(Recommended) Register providers.yaml #89 (platform-timing-framework-sources, 88 -> 89, preserve YAML comments) and build zero-auth Adapter #88 (packages/pipeline/src/adapters/platform-timing-framework.ts, ADAPTER_REGISTRY: 87 -> 88, p1107- cache slugs, 1 paper_11 PRISMA log 200 -> 201, 0 orgs.yaml edits, 0-diff offline replay) emitting 67 live-verified HTTP 200 SHA-256 non-bare-root zero-collision src-p1107-* metadata_only sources (3 SEC EDGAR filings [Workday FY2026 10-K, Uber FY2025 10-K, Ford Q3 2022 10-Q] + 29 primary platform/casualty/statutory/edge docs + 35 direct OpenAlex CC0-1.0 works 1957-2018 = 115,194 live citations, mean 3,291.3; sources: 4,024 -> 4,091, dup_urls === 4 exact, local_path: null pending Wave 2 phase11-cards.ts), mechanically banning WAF-403 fcc.gov & iso.org, SI-rebranded nist.gov/caisi/caissi, EUR-Lex 202/0B, commission.europa.eu 429, homepage-redirect media.ford.com, wrong-post pytorch.org/blog/pytorch-foundation/, ?bc=HL Salesforce redirect, rate-limited api.github.com, 6 dead 404s, 12 caught wrong-paper DOIs, and 37 excluded canonical URLs.",
+      "Write content/software/build-now-for-2030-timing-framework.md without an adapter or new primary sources, leaving timing theory and historical platform/casualty dates uncited in sources.jsonl and breaking P11.04/P11.05 V02 offline-replay parity.",
+      "Use unauthenticated api.github.com or OpenAlex ?filter=/?search= queries, triggering HTTP 403/429 instability during live refresh."
+    ],
+    "recommended_option": "(Recommended) Register providers.yaml #89 (platform-timing-framework-sources, 88 -> 89, preserve YAML comments) and build zero-auth Adapter #88 (packages/pipeline/src/adapters/platform-timing-framework.ts, ADAPTER_REGISTRY: 87 -> 88, p1107- cache slugs, 1 paper_11 PRISMA log 200 -> 201, 0 orgs.yaml edits, 0-diff offline replay) emitting 67 live-verified HTTP 200 SHA-256 non-bare-root zero-collision src-p1107-* metadata_only sources (3 SEC EDGAR filings [Workday FY2026 10-K, Uber FY2025 10-K, Ford Q3 2022 10-Q] + 29 primary platform/casualty/statutory/edge docs + 35 direct OpenAlex CC0-1.0 works 1957-2018 = 115,194 live citations, mean 3,291.3; sources: 4,024 -> 4,091, dup_urls === 4 exact, local_path: null pending Wave 2 phase11-cards.ts), mechanically banning WAF-403 fcc.gov & iso.org, SI-rebranded nist.gov/caisi/caissi, EUR-Lex 202/0B, commission.europa.eu 429, homepage-redirect media.ford.com, wrong-post pytorch.org/blog/pytorch-foundation/, ?bc=HL Salesforce redirect, rate-limited api.github.com, 6 dead 404s, 12 caught wrong-paper DOIs, and 37 excluded canonical URLs.",
+    "chosen_option": "(Recommended) Register providers.yaml #89 (platform-timing-framework-sources, 88 -> 89, preserve YAML comments) and build zero-auth Adapter #88 (packages/pipeline/src/adapters/platform-timing-framework.ts, ADAPTER_REGISTRY: 87 -> 88, p1107- cache slugs, 1 paper_11 PRISMA log 200 -> 201, 0 orgs.yaml edits, 0-diff offline replay) emitting 67 live-verified HTTP 200 SHA-256 non-bare-root zero-collision src-p1107-* metadata_only sources (3 SEC EDGAR filings [Workday FY2026 10-K, Uber FY2025 10-K, Ford Q3 2022 10-Q] + 29 primary platform/casualty/statutory/edge docs + 35 direct OpenAlex CC0-1.0 works 1957-2018 = 115,194 live citations, mean 3,291.3; sources: 4,024 -> 4,091, dup_urls === 4 exact, local_path: null pending Wave 2 phase11-cards.ts), mechanically banning WAF-403 fcc.gov & iso.org, SI-rebranded nist.gov/caisi/caissi, EUR-Lex 202/0B, commission.europa.eu 429, homepage-redirect media.ford.com, wrong-post pytorch.org/blog/pytorch-foundation/, ?bc=HL Salesforce redirect, rate-limited api.github.com, 6 dead 404s, 12 caught wrong-paper DOIs, and 37 excluded canonical URLs.",
+    "rationale": "Every timing mechanism (Golder & Tellis 1993, Adner & Kapoor 2016, McDonald & Siegel 1986, Dixit 1989, Ewens, Nanda & Rhodes-Kropf 2018) and historical pre-inflection date (AWS S3 2006, iPhone 2007, App Store 2008, LTE Rel-8, TensorFlow 2015, Copilot 2021-2022, Kite / OnLive / Google Glass Wayback id_ captures, Ford Q3 2022 Argo AI $2.7B impairment) requires direct, SHA-256-anchored, zero-collision provenance. All 67 URLs verified live HTTP 200 with 0 collisions against 4,024 canonical sources and 0 bare-root paths.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/pipeline/src/adapters/platform-timing-framework.ts",
+      "packages/pipeline/src/index.ts",
+      "packages/pipeline/src/rate-limiter.ts",
+      "packages/pipeline/test/platform-timing-framework.test.ts",
+      "data/registries/providers.yaml",
+      "data/observations/sources.jsonl",
+      "data/audits/prisma-logs.jsonl"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P11.07",
+    "phase": 11,
+    "recorded_at": "2026-12-30T22:38:16.555Z",
+    "question_id": "P11.07-Q3",
+    "topic": "Balanced three-wave historical calibration (2006->2012 Cloud, 2008->2014 Mobile, 2016->2022 Dev-AI) and 3-gate real-options readiness rule",
+    "question": "How should P11.07 extract generalizable timing rules from 2006->2012 cloud, 2008->2014 mobile, and 2016->2022 dev-AI without succumbing to pioneer-winner survivorship bias or arbitrary composite scoring?",
+    "options": [
+      "(Recommended) Pair every historical 4-6 year pre-inflection build window with BOTH surviving platform winners (Workday/Shopify/Twilio/Okta/Datadog/Stripe; Airbnb/Uber/WhatsApp/Instagram/Strava; Hugging Face/TensorFlow/GitHub Copilot) AND empirically documented premature casualties (Google Wave, OnLive, RethinkDB, Heroku PaaS squeeze; Foursquare, Google Glass Explorer, CyanogenMod, Quibi; Kite shut down 2022-11-16 14 days before ChatGPT, IBM Watson Health 2022 divestiture, Argo AI $2.7B Ford Q3 2022 impairment, Olive AI, Humane AI Pin), formalizing a non-pooled 3-Gate Real-Options Ecosystem-Bottleneck Readiness Rule (Adner & Kapoor 2016 x McDonald & Siegel 1986 x Dixit 1989 x Golder & Tellis 1993 x Ewens, Nanda & Rhodes-Kropf 2018): (1) Bottleneck unlock probability by T_inflect, (2) Capital-efficiency / runway survivability through a 2027-2029 Regime E CapEx digestion shock, and (3) Non-fast-followable time-compression asset accumulation (Dierickx & Cool 1989).",
+      "Cite only surviving decacorns (AWS, Uber, Stripe, Cursor), inducing severe survivorship bias (AGENTS.md §4 violation) and falsely implying early entry always dominates.",
+      "Collapse timing decisions into a single composite Build-Now Timing Score (0-100), violating zero-scalar-pooling discipline and hiding irreversible burn-rate vs. unlock-delay trade-offs."
+    ],
+    "recommended_option": "(Recommended) Pair every historical 4-6 year pre-inflection build window with BOTH surviving platform winners (Workday/Shopify/Twilio/Okta/Datadog/Stripe; Airbnb/Uber/WhatsApp/Instagram/Strava; Hugging Face/TensorFlow/GitHub Copilot) AND empirically documented premature casualties (Google Wave, OnLive, RethinkDB, Heroku PaaS squeeze; Foursquare, Google Glass Explorer, CyanogenMod, Quibi; Kite shut down 2022-11-16 14 days before ChatGPT, IBM Watson Health 2022 divestiture, Argo AI $2.7B Ford Q3 2022 impairment, Olive AI, Humane AI Pin), formalizing a non-pooled 3-Gate Real-Options Ecosystem-Bottleneck Readiness Rule (Adner & Kapoor 2016 x McDonald & Siegel 1986 x Dixit 1989 x Golder & Tellis 1993 x Ewens, Nanda & Rhodes-Kropf 2018): (1) Bottleneck unlock probability by T_inflect, (2) Capital-efficiency / runway survivability through a 2027-2029 Regime E CapEx digestion shock, and (3) Non-fast-followable time-compression asset accumulation (Dierickx & Cool 1989).",
+    "chosen_option": "(Recommended) Pair every historical 4-6 year pre-inflection build window with BOTH surviving platform winners (Workday/Shopify/Twilio/Okta/Datadog/Stripe; Airbnb/Uber/WhatsApp/Instagram/Strava; Hugging Face/TensorFlow/GitHub Copilot) AND empirically documented premature casualties (Google Wave, OnLive, RethinkDB, Heroku PaaS squeeze; Foursquare, Google Glass Explorer, CyanogenMod, Quibi; Kite shut down 2022-11-16 14 days before ChatGPT, IBM Watson Health 2022 divestiture, Argo AI $2.7B Ford Q3 2022 impairment, Olive AI, Humane AI Pin), formalizing a non-pooled 3-Gate Real-Options Ecosystem-Bottleneck Readiness Rule (Adner & Kapoor 2016 x McDonald & Siegel 1986 x Dixit 1989 x Golder & Tellis 1993 x Ewens, Nanda & Rhodes-Kropf 2018): (1) Bottleneck unlock probability by T_inflect, (2) Capital-efficiency / runway survivability through a 2027-2029 Regime E CapEx digestion shock, and (3) Non-fast-followable time-compression asset accumulation (Dierickx & Cool 1989).",
+    "rationale": "In software_product_cohort, 2006-2012 launches show 34/64 surviving vs. 30/64 non-surviving and 2016-2021 shows only 10/31 surviving vs. 21/31 non-surviving. Pioneers like Kite (14 days before ChatGPT), OnLive (cloud gaming latency), Google Glass (battery/social/privacy), and Argo AI ($2.7B write-off) prove that arriving before the ecosystem bottleneck clears destroys capital unless the firm survives via low burn and accumulates non-fast-followable assets.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/pipeline/src/adapters/platform-timing-framework.ts",
+      "content/software/build-now-for-2030-timing-framework.md"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P11.07",
+    "phase": 11,
+    "recorded_at": "2026-12-30T22:38:16.555Z",
+    "question_id": "P11.07-Q4",
+    "topic": "Six cross-ring bottleneck unlock schedules mapped 1:1 to P11.06's 9 archetypes, premature-bet quarantine and six counter-evidence pillars",
+    "question": "Should all 6 cross-ring bottleneck clocks be treated as unlocking uniformly around 2030, or stratified explicitly by binding unlock probability, CapEx digestion exposure, and archetype horizon (2026_2028 / 2028_2031 / 2030_2035)?",
+    "options": [
+      "(Recommended) Map all 6 required cross-ring bottleneck tracks (P2.09 local hardware, P4.27 agentic security, P4.30 verification/control, P5.08 physical robotics, P8.02 cognitive bandwidth, P10.07 ownership/compliance law) + P4.19/P4.21/P4.22 macro CapEx/grid constraints directly onto live pre-registered 2027-2035 probabilities and P11.06's 9 archetypes, separating (a) Ready-Now 2026-2028 structural builds (embedded_transaction_rail, proprietary_data_system_of_record, open_core_protocol_runtime, narrowly verifiable outcome_priced_vertical_agent), (b) Build-Now-for-2028-2031 time-compression moat builders (regulated_liability_verification, human_trust_curated_network, local_first_sovereign_owned), (c) Long-Horizon 2030-2035 physical builds (structured industrial physical_hardware_coupled), and (d) Quarantined Premature Bets (2026-2029) (unsupervised Wave-3 desktop autonomy p=0.12-0.18, general domestic humanoids p=0.04-0.18, consumer cortical BCIs p=0.08-0.14, legislation-dependent ownership plays, thin_ai_wrapper_crud_control). Pair with 6 steelmanned counter-evidence pillars, bidirectional 2027-2033 falsification triggers, and strict academic non-investment-advice framing.",
+      "Treat all 6 bottleneck clocks as unlocking uniformly by 2030, erasing the critical asymmetry between already-binding compliance clocks (2026-2028), permanent biological bandwidth ceilings (P8.02), and post-2030 physical robotics (P5.08).",
+      "Omit P4.21/P4.22 CapEx digestion (Regime E 0.22, fcst-pre-hyperscaler-capex-cut-15pct-2028 p=0.46) from startup timing analysis."
+    ],
+    "recommended_option": "(Recommended) Map all 6 required cross-ring bottleneck tracks (P2.09 local hardware, P4.27 agentic security, P4.30 verification/control, P5.08 physical robotics, P8.02 cognitive bandwidth, P10.07 ownership/compliance law) + P4.19/P4.21/P4.22 macro CapEx/grid constraints directly onto live pre-registered 2027-2035 probabilities and P11.06's 9 archetypes, separating (a) Ready-Now 2026-2028 structural builds (embedded_transaction_rail, proprietary_data_system_of_record, open_core_protocol_runtime, narrowly verifiable outcome_priced_vertical_agent), (b) Build-Now-for-2028-2031 time-compression moat builders (regulated_liability_verification, human_trust_curated_network, local_first_sovereign_owned), (c) Long-Horizon 2030-2035 physical builds (structured industrial physical_hardware_coupled), and (d) Quarantined Premature Bets (2026-2029) (unsupervised Wave-3 desktop autonomy p=0.12-0.18, general domestic humanoids p=0.04-0.18, consumer cortical BCIs p=0.08-0.14, legislation-dependent ownership plays, thin_ai_wrapper_crud_control). Pair with 6 steelmanned counter-evidence pillars, bidirectional 2027-2033 falsification triggers, and strict academic non-investment-advice framing.",
+    "chosen_option": "(Recommended) Map all 6 required cross-ring bottleneck tracks (P2.09 local hardware, P4.27 agentic security, P4.30 verification/control, P5.08 physical robotics, P8.02 cognitive bandwidth, P10.07 ownership/compliance law) + P4.19/P4.21/P4.22 macro CapEx/grid constraints directly onto live pre-registered 2027-2035 probabilities and P11.06's 9 archetypes, separating (a) Ready-Now 2026-2028 structural builds (embedded_transaction_rail, proprietary_data_system_of_record, open_core_protocol_runtime, narrowly verifiable outcome_priced_vertical_agent), (b) Build-Now-for-2028-2031 time-compression moat builders (regulated_liability_verification, human_trust_curated_network, local_first_sovereign_owned), (c) Long-Horizon 2030-2035 physical builds (structured industrial physical_hardware_coupled), and (d) Quarantined Premature Bets (2026-2029) (unsupervised Wave-3 desktop autonomy p=0.12-0.18, general domestic humanoids p=0.04-0.18, consumer cortical BCIs p=0.08-0.14, legislation-dependent ownership plays, thin_ai_wrapper_crud_control). Pair with 6 steelmanned counter-evidence pillars, bidirectional 2027-2033 falsification triggers, and strict academic non-investment-advice framing.",
+    "rationale": "Live pre-registered probabilities vary by an order of magnitude across bottlenecks — from p=0.78 enterprise ZDR persistence and p=0.66 open-weight coding lag <=12 mo down to p=0.12 prompt-injection <0.1025%, p=0.04 Optimus 20k/week, and p=0.08 elective healthy cortical BCIs. Stratifying timing prescriptions directly against these asymmetric clocks and Regime E (p=0.22) separates durable time-compression investments from capital-incinerating premature bets.",
+    "reversibility": "easy",
+    "affected_files": [
+      "content/software/build-now-for-2030-timing-framework.md",
+      "data/synthesis/findings.jsonl"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P11.07",
+    "phase": 11,
+    "recorded_at": "2026-12-30T22:38:16.555Z",
+    "question_id": "P11.07-Q5",
+    "topic": "Validator Pass 4cj, Paper XII Finding #117 (strict src-p1107-* isolation) and downstream handoffs",
+    "question": "Should P11.07 land Validator Pass 4cj, the 9-section dossier, and Paper XII Finding #117 atomically matching P11.04-P11.06 precedent, or defer validation and synthesis until P11.08?",
+    "options": [
+      "(Recommended) Ship atomically in Tick 2 matching P11.04-P11.06 precedent: (1) append Validator Pass 4cj after Pass 4ci (6 mechanical guards + negative tests in packages/cli/test/pipeline.test.ts keeping viewsWritten.length === 85); (2) author 9-section SQLite-anchored dossier content/software/build-now-for-2030-timing-framework.md (>= 7,500 bytes); (3) append Paper XII Finding #117 (finding_id: 'find-build-now-for-2030-platform-timing-and-staggered-bottleneck-unlocks-2026', step_id: 'P11.07', finding_kind: 'cross_ring_paradox', rings: ['2D', '1A', '2B', '2C', '3C', '4'], paper_ids: ['paper_11', 'paper_1', 'paper_5', 'paper_6', 'paper_8', 'paper_10', 'paper_12'], evidence_tier: 'E4_EMPIRICAL_FORENSIC', confidence_level: 'high', strictly 67/67 src-p1107-* isolated; synthesis_findings: 116 -> 117); and (4) keep mechanisms.yaml untouched at partially_observed, hand off cleanly to P11.08 (analyze:saas-apocalypse) and P11.09 (software_and_saas_evolution forecasts), and update ATTRIBUTION.md, AGENTS.md §6, and ROADMAP.md (P11.07 [x]).",
+      "Defer Pass 4cj and Finding #117 until P11.08, leaving 67 src-p1107-* sources unguarded against WAF-403 / SI-rebranding / wrong-DOI regressions.",
+      "Mix src-p1106-* or upstream src-p4*/src-p8* IDs into Finding #117 source_ids, breaking per-adapter source isolation."
+    ],
+    "recommended_option": "(Recommended) Ship atomically in Tick 2 matching P11.04-P11.06 precedent: (1) append Validator Pass 4cj after Pass 4ci (6 mechanical guards + negative tests in packages/cli/test/pipeline.test.ts keeping viewsWritten.length === 85); (2) author 9-section SQLite-anchored dossier content/software/build-now-for-2030-timing-framework.md (>= 7,500 bytes); (3) append Paper XII Finding #117 (finding_id: 'find-build-now-for-2030-platform-timing-and-staggered-bottleneck-unlocks-2026', step_id: 'P11.07', finding_kind: 'cross_ring_paradox', rings: ['2D', '1A', '2B', '2C', '3C', '4'], paper_ids: ['paper_11', 'paper_1', 'paper_5', 'paper_6', 'paper_8', 'paper_10', 'paper_12'], evidence_tier: 'E4_EMPIRICAL_FORENSIC', confidence_level: 'high', strictly 67/67 src-p1107-* isolated; synthesis_findings: 116 -> 117); and (4) keep mechanisms.yaml untouched at partially_observed, hand off cleanly to P11.08 (analyze:saas-apocalypse) and P11.09 (software_and_saas_evolution forecasts), and update ATTRIBUTION.md, AGENTS.md §6, and ROADMAP.md (P11.07 [x]).",
+    "chosen_option": "(Recommended) Ship atomically in Tick 2 matching P11.04-P11.06 precedent: (1) append Validator Pass 4cj after Pass 4ci (6 mechanical guards + negative tests in packages/cli/test/pipeline.test.ts keeping viewsWritten.length === 85); (2) author 9-section SQLite-anchored dossier content/software/build-now-for-2030-timing-framework.md (>= 7,500 bytes); (3) append Paper XII Finding #117 (finding_id: 'find-build-now-for-2030-platform-timing-and-staggered-bottleneck-unlocks-2026', step_id: 'P11.07', finding_kind: 'cross_ring_paradox', rings: ['2D', '1A', '2B', '2C', '3C', '4'], paper_ids: ['paper_11', 'paper_1', 'paper_5', 'paper_6', 'paper_8', 'paper_10', 'paper_12'], evidence_tier: 'E4_EMPIRICAL_FORENSIC', confidence_level: 'high', strictly 67/67 src-p1107-* isolated; synthesis_findings: 116 -> 117); and (4) keep mechanisms.yaml untouched at partially_observed, hand off cleanly to P11.08 (analyze:saas-apocalypse) and P11.09 (software_and_saas_evolution forecasts), and update ATTRIBUTION.md, AGENTS.md §6, and ROADMAP.md (P11.07 [x]).",
+    "rationale": "Atomic delivery mirrors P11.04-P11.06, mechanically locking 67/67 src-p1107-* source isolation, banned WAF/SI-rebrand/429/202/wrong-DOI hygiene, three-wave casualty coverage, non-investment-advice compliance, and FAIR portability inside CI.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/cli/src/validator.ts",
+      "packages/cli/test/pipeline.test.ts",
+      "content/software/build-now-for-2030-timing-framework.md",
+      "data/synthesis/findings.jsonl",
+      "ATTRIBUTION.md",
+      "AGENTS.md",
+      "ROADMAP.md"
+    ],
+    "user_override_applied": false
   }
 ]
