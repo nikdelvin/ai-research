@@ -1105,5 +1105,124 @@
       "ROADMAP.md"
     ],
     "user_override_applied": false
+  },
+  {
+    "step_id": "P10.10",
+    "phase": 10,
+    "recorded_at": "2026-12-30T13:47:00Z",
+    "question_id": "P10.10-Q1",
+    "topic": "Six-law synthesis framework (L1-L6), zero scalar pooling & core Ring 2C freeze",
+    "question": "How should P10.10 synthesize platform shifts, distribution rent-seeking, lock-in durability, digital-ownership cycles, release-cycle compression, and pre-AI to AI-era structural continuity across P10.01-P10.09 without inventing a cross-construct composite score, adding a redundant SQL view, or mutating certified Ring 2C/Ring 4 tables?",
+    "options": [
+      "(Recommended) Keep DATASET_MANIFEST === 67 (63/67 populated), SQLite at 80 SQL / 81 JSON views (pipeline.test.ts:146 === 81 preserved; reuse analyze:software-history and Views #77-#80), and all certified tables (software_supply_series: 1,004, software_product_cohort: 296, policy_social_events: 216, orgs: 559, saas_market_panel: 0, post_ai_archetypes: 0, mechanisms: 10, blockers: 13, regimes: 5, forecasts: 143) byte-untouched. Formalize Six Empirically Verified Historical Laws (L1-L6) strictly enforcing pooledSoftwareLongevityLawScore: null.",
+      "Collapse L1-L6 into a composite Software Longevity Index (0-100) and add a redundant View #81 / duplicate CLI analyzer.",
+      "Mutate software_product_cohort, regimes.yaml, or forecasts.jsonl inside P10.10."
+    ],
+    "recommended_option": "(Recommended) Keep DATASET_MANIFEST === 67 (63/67 populated), SQLite at 80 SQL / 81 JSON views (pipeline.test.ts:146 === 81 preserved; reuse analyze:software-history and Views #77-#80), and all certified tables (software_supply_series: 1,004, software_product_cohort: 296, policy_social_events: 216, orgs: 559, saas_market_panel: 0, post_ai_archetypes: 0, mechanisms: 10, blockers: 13, regimes: 5, forecasts: 143) byte-untouched. Formalize Six Empirically Verified Historical Laws (L1-L6) strictly enforcing pooledSoftwareLongevityLawScore: null.",
+    "chosen_option": "(Recommended) Keep DATASET_MANIFEST === 67 (63/67 populated), SQLite at 80 SQL / 81 JSON views (pipeline.test.ts:146 === 81 preserved; reuse analyze:software-history and Views #77-#80), and all certified tables (software_supply_series: 1,004, software_product_cohort: 296, policy_social_events: 216, orgs: 559, saas_market_panel: 0, post_ai_archetypes: 0, mechanisms: 10, blockers: 13, regimes: 5, forecasts: 143) byte-untouched. Formalize Six Empirically Verified Historical Laws (L1-L6) strictly enforcing pooledSoftwareLongevityLawScore: null.",
+    "rationale": "Mirrors P6.06, P7.06, and P10.09 anti-pooling discipline: survival probabilities, GAAP fish curves, storefront rejection rates, statutory exhaustion holdings, and developer RCT effect sizes are incommensurable units that cannot be collapsed into one scalar. Reusing Views #77-#80 and analyze:software-history avoids redundant schema surface while locking certified Phase 10 tables intact ahead of Checkpoint 1 and Convergence Waves 1-4.",
+    "reversibility": "easy",
+    "affected_files": [
+      "content/software/historical-laws-of-software-longevity.md",
+      "data/synthesis/findings.jsonl"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P10.10",
+    "phase": 10,
+    "recorded_at": "2026-12-30T13:47:00Z",
+    "question_id": "P10.10-Q2",
+    "topic": "Zero-auth Adapter #80 (software-longevity-laws.ts) over 40 live-verified DOI-locked OpenAlex CC0-1.0 works & providers.yaml #82",
+    "question": "How should P10.10 anchor the foundational platform-shift, two-sided-market, lock-in/switching-cost, OSS-governance, and general-purpose-technology literature while avoiding 7 already-canonical OpenAlex overlaps, 6 caught wrong-paper DOI traps, and 5 HTTP-404 OpenAlex DOIs?",
+    "options": [
+      "(Recommended) Register providers.yaml #82 (software-longevity-laws-sources, 81 -> 82, preserving YAML comments), add pacing { minIntervalMs: 150, maxConcurrent: 2 } to packages/pipeline/src/rate-limiter.ts, and build zero-auth Adapter #80 (packages/pipeline/src/adapters/software-longevity-laws.ts, p1010- cache slugs, reusing parseOpenAlexHistoryWork) fetching 40/40 direct zero-credit /works/W... OpenAlex CC0-1.0 works (10 each across P1-P4, 1985-2021, 93,607 cumulative live citations, dup_urls = 4 exact, local_path: null deferred to Wave 2) + 1 PrismaScreeningLog (paper_10, 189 -> 190), mechanically banning companyfacts, 7 canonical overlaps, and 11 caught DOI traps, with 0-diff offline replay.",
+      "Reuse src-p1001..p1009-* inside Finding #110 without a dedicated platform-shift/lock-in/GPT literature adapter (risking cross-adapter bleed).",
+      "Scrape paywalled journal pages (ASQ, SMJ, RAND, JPE, AER), incurring avoidable WAF-403 null SHAs."
+    ],
+    "recommended_option": "(Recommended) Register providers.yaml #82 (software-longevity-laws-sources, 81 -> 82, preserving YAML comments), add pacing { minIntervalMs: 150, maxConcurrent: 2 } to packages/pipeline/src/rate-limiter.ts, and build zero-auth Adapter #80 (packages/pipeline/src/adapters/software-longevity-laws.ts, p1010- cache slugs, reusing parseOpenAlexHistoryWork) fetching 40/40 direct zero-credit /works/W... OpenAlex CC0-1.0 works (10 each across P1-P4, 1985-2021, 93,607 cumulative live citations, dup_urls = 4 exact, local_path: null deferred to Wave 2) + 1 PrismaScreeningLog (paper_10, 189 -> 190), mechanically banning companyfacts, 7 canonical overlaps, and 11 caught DOI traps, with 0-diff offline replay.",
+    "chosen_option": "(Recommended) Register providers.yaml #82 (software-longevity-laws-sources, 81 -> 82, preserving YAML comments), add pacing { minIntervalMs: 150, maxConcurrent: 2 } to packages/pipeline/src/rate-limiter.ts, and build zero-auth Adapter #80 (packages/pipeline/src/adapters/software-longevity-laws.ts, p1010- cache slugs, reusing parseOpenAlexHistoryWork) fetching 40/40 direct zero-credit /works/W... OpenAlex CC0-1.0 works (10 each across P1-P4, 1985-2021, 93,607 cumulative live citations, dup_urls = 4 exact, local_path: null deferred to Wave 2) + 1 PrismaScreeningLog (paper_10, 189 -> 190), mechanically banning companyfacts, 7 canonical overlaps, and 11 caught DOI traps, with 0-diff offline replay.",
+    "rationale": "Direct zero-credit OpenAlex CC0 /works/W... requests avoid paywall WAF-403 null SHAs, yield 40/40 verified lowercase 64-hex SHA-256 digests with 0 URL collisions (dup_urls = 4 exact), keep caught wrong-paper/404 DOI traps permanently locked out, preserve 1985-1999 dates via HISTORICAL_DATE_FLOOR = '1900-01-01', and maintain deterministic 0-diff offline replay across all 80 adapters.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/pipeline/src/adapters/software-longevity-laws.ts",
+      "packages/pipeline/src/index.ts",
+      "packages/pipeline/src/rate-limiter.ts",
+      "packages/pipeline/test/software-longevity-laws.test.ts",
+      "data/registries/providers.yaml",
+      "data/observations/sources.jsonl",
+      "data/audits/prisma-logs.jsonl"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P10.10",
+    "phase": 10,
+    "recorded_at": "2026-12-30T13:47:00Z",
+    "question_id": "P10.10-Q3",
+    "topic": "Audited mechanisms.yaml Ring 2C->2D upgrade blueprint (deferred to Wave 3) & Paper XI / Paper XII interface contract",
+    "question": "Should P10.10 edit data/synthesis/mechanisms.yaml now or defer mutation to Phase 10 Convergence Wave 3 matching Phases 5-9 history?",
+    "options": [
+      "(Recommended) Match exact Phases 5-9 git history by keeping data/synthesis/mechanisms.yaml byte-untouched in P10.10, while authoring an explicit Audited Ring 2C->2D Mechanism Upgrade Specification in Section 8 evaluating both mechanisms as ready for structural_hypothesis -> partially_observed in Phase 10 Convergence Wave 3 (deferring empirically_observed until Phase 11 completes saas_market_panel, P11.05, and post_ai_archetypes), paired with a Paper XI (P11.01-P11.09) & Paper XII (P12.23-P12.24) Testable Prediction Interface Table.",
+      "Mutate data/synthesis/mechanisms.yaml directly inside P10.10 before Phase 10 Wave 2 phase10-cards.ts generates local .md cards.",
+      "Prematurely declare both Ring 2C/2D mechanisms empirically_observed while saas_market_panel and post_ai_archetypes have 0 rows."
+    ],
+    "recommended_option": "(Recommended) Match exact Phases 5-9 git history by keeping data/synthesis/mechanisms.yaml byte-untouched in P10.10, while authoring an explicit Audited Ring 2C->2D Mechanism Upgrade Specification in Section 8 evaluating both mechanisms as ready for structural_hypothesis -> partially_observed in Phase 10 Convergence Wave 3 (deferring empirically_observed until Phase 11 completes saas_market_panel, P11.05, and post_ai_archetypes), paired with a Paper XI (P11.01-P11.09) & Paper XII (P12.23-P12.24) Testable Prediction Interface Table.",
+    "chosen_option": "(Recommended) Match exact Phases 5-9 git history by keeping data/synthesis/mechanisms.yaml byte-untouched in P10.10, while authoring an explicit Audited Ring 2C->2D Mechanism Upgrade Specification in Section 8 evaluating both mechanisms as ready for structural_hypothesis -> partially_observed in Phase 10 Convergence Wave 3 (deferring empirically_observed until Phase 11 completes saas_market_panel, P11.05, and post_ai_archetypes), paired with a Paper XI (P11.01-P11.09) & Paper XII (P12.23-P12.24) Testable Prediction Interface Table.",
+    "rationale": "Every prior phase (5-9) synchronized data/synthesis/mechanisms.yaml strictly inside Convergence Wave 3 after Wave 2 verified local .md source cards (ring1b-cards.ts globally indexes cross_ring_mechanisms.source_ids). Deferring mutation preserves 0-diff offline replay across prior card adapters while rigorously refusing to label Ring 2D outcomes empirically_observed before P11.01-P11.06 ingest data.",
+    "reversibility": "easy",
+    "affected_files": [
+      "content/software/historical-laws-of-software-longevity.md"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P10.10",
+    "phase": 10,
+    "recorded_at": "2026-12-30T13:47:00Z",
+    "question_id": "P10.10-Q4",
+    "topic": "Six steelmanned counter-examples (Counter-L1..L6) & bidirectional 2027-2035 falsification matrix",
+    "question": "What steelmanned counter-examples and disconfirming thresholds must bound L1-L6 so Paper X transmits disciplined, falsifiable hypotheses (rather than deterministic narratives) to Paper XI and Paper XII?",
+    "options": [
+      "(Recommended) Pair every law (L1-L6) 1:1 with a dedicated steelmanned counter-example (Counter-L1 architectural collapses & psi left-truncation, Counter-L2 storefront curation/discovery surplus, Counter-L3 lock-in porosity & Unity/Mantel-Byar limits, Counter-L4 cloud welfare/OSS abandonment & 6/42 offline 2022-2026 launches, Counter-L5 greenfield & mature-CI RCT speedups, Counter-L6 Regime A post-code discontinuity risk) plus a bidirectional 2027-2035 falsification matrix and strict non-investment-advice discipline.",
+      "Frame L1-L6 as deterministic historical inevitabilities (SaaS is doomed or incumbents always win) without counter-examples.",
+      "Include stock/portfolio recommendations for public SaaS vendors ahead of P11.01."
+    ],
+    "recommended_option": "(Recommended) Pair every law (L1-L6) 1:1 with a dedicated steelmanned counter-example (Counter-L1 architectural collapses & psi left-truncation, Counter-L2 storefront curation/discovery surplus, Counter-L3 lock-in porosity & Unity/Mantel-Byar limits, Counter-L4 cloud welfare/OSS abandonment & 6/42 offline 2022-2026 launches, Counter-L5 greenfield & mature-CI RCT speedups, Counter-L6 Regime A post-code discontinuity risk) plus a bidirectional 2027-2035 falsification matrix and strict non-investment-advice discipline.",
+    "chosen_option": "(Recommended) Pair every law (L1-L6) 1:1 with a dedicated steelmanned counter-example (Counter-L1 architectural collapses & psi left-truncation, Counter-L2 storefront curation/discovery surplus, Counter-L3 lock-in porosity & Unity/Mantel-Byar limits, Counter-L4 cloud welfare/OSS abandonment & 6/42 offline 2022-2026 launches, Counter-L5 greenfield & mature-CI RCT speedups, Counter-L6 Regime A post-code discontinuity risk) plus a bidirectional 2027-2035 falsification matrix and strict non-investment-advice discipline.",
+    "rationale": "Satisfies AGENTS.md §4's anti-survivorship, left-truncation, non-investment-advice, and bidirectional-falsification mandates while ensuring Paper XI begins from balanced competing hypotheses rather than confirmation bias.",
+    "reversibility": "easy",
+    "affected_files": [
+      "content/software/historical-laws-of-software-longevity.md",
+      "data/synthesis/findings.jsonl"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P10.10",
+    "phase": 10,
+    "recorded_at": "2026-12-30T13:47:00Z",
+    "question_id": "P10.10-Q5",
+    "topic": "Cross-phase zero-diff isolation, Validator Pass 4cb, Paper XII Finding #110, 10-section monograph & Phase 10 10/10 completion",
+    "question": "How should P10.10 mechanically lock provenance isolation (40/40 src-p1010-oa-*), full Phase 10 prerequisite continuity (P10.01-P10.09), monograph depth, and non-investment-advice hygiene in CI while closing out Phase 10 implementation cleanly at 10/10?",
+    "options": [
+      "(Recommended) Append Validator Pass 4cb directly after Pass 4ca in packages/cli/src/validator.ts (6 mechanical guards + >= 8 negative test assertions in packages/cli/test/pipeline.test.ts; keeping viewsWritten.length === 81 exact), author the 10-section SQLite-anchored capstone monograph content/software/historical-laws-of-software-longevity.md (>= 10,000 bytes), append Paper XII Finding #110 (empirical_law, strictly 40/40 src-p1010-oa-* isolated, 109 -> 110), and update ATTRIBUTION.md, AGENTS.md §6, and ROADMAP.md (P10.10 [x], Phase 10 10/10, Total 106/161) in Tick 2.",
+      "Skip Validator Pass 4cb because P10.10 is the final [EVIDENCE] step of Phase 10.",
+      "Cite src-p1001..p1009-* directly inside Finding #110, risking cross-adapter replay drift."
+    ],
+    "recommended_option": "(Recommended) Append Validator Pass 4cb directly after Pass 4ca in packages/cli/src/validator.ts (6 mechanical guards + >= 8 negative test assertions in packages/cli/test/pipeline.test.ts; keeping viewsWritten.length === 81 exact), author the 10-section SQLite-anchored capstone monograph content/software/historical-laws-of-software-longevity.md (>= 10,000 bytes), append Paper XII Finding #110 (empirical_law, strictly 40/40 src-p1010-oa-* isolated, 109 -> 110), and update ATTRIBUTION.md, AGENTS.md §6, and ROADMAP.md (P10.10 [x], Phase 10 10/10, Total 106/161) in Tick 2.",
+    "chosen_option": "(Recommended) Append Validator Pass 4cb directly after Pass 4ca in packages/cli/src/validator.ts (6 mechanical guards + >= 8 negative test assertions in packages/cli/test/pipeline.test.ts; keeping viewsWritten.length === 81 exact), author the 10-section SQLite-anchored capstone monograph content/software/historical-laws-of-software-longevity.md (>= 10,000 bytes), append Paper XII Finding #110 (empirical_law, strictly 40/40 src-p1010-oa-* isolated, 109 -> 110), and update ATTRIBUTION.md, AGENTS.md §6, and ROADMAP.md (P10.10 [x], Phase 10 10/10, Total 106/161) in Tick 2.",
+    "rationale": "Mirrors P10.01-P10.09 isolation and Phase 6-9 capstones: guarantees 0 cross-phase replay drift across all 79 prior adapters, 40/40 Wave 2 digest linkage, mechanical CI enforcement of all 10 Phase 10 findings and >= 651 src-p10* sources, and clean transition into Phase 10 Checkpoint 1 & Convergence Waves 1-4.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/cli/src/validator.ts",
+      "packages/cli/test/pipeline.test.ts",
+      "content/software/historical-laws-of-software-longevity.md",
+      "data/synthesis/findings.jsonl",
+      "ATTRIBUTION.md",
+      "AGENTS.md",
+      "ROADMAP.md"
+    ],
+    "user_override_applied": false
   }
 ]
