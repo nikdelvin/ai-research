@@ -115,6 +115,8 @@ export const DEFAULT_PROVIDER_LIMITS: Readonly<Record<string, ProviderRateLimit>
   'evolutionary-niche-framework': { minIntervalMs: 120, maxConcurrent: 4 },
   'evolutionary-equilibria-ledger-sources': { minIntervalMs: 150, maxConcurrent: 2 },
   'evolutionary-equilibria-ledger': { minIntervalMs: 150, maxConcurrent: 2 },
+  'evolutionary-accountability-audit-sources': { minIntervalMs: 150, maxConcurrent: 2 },
+  'evolutionary-accountability-audit': { minIntervalMs: 150, maxConcurrent: 2 },
   'clinicaltrials-gov': { minIntervalMs: 300, maxConcurrent: 2 },
   'metaculus-ssr': { minIntervalMs: 2200, maxConcurrent: 1 }
 }

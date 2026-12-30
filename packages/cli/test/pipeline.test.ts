@@ -12436,4 +12436,129 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       rmSync(tmp, { recursive: true, force: true })
     }
   }, 30_000)
+
+  test('Pass 4bo (P9.04): hard-fails on unreferenced src-p904-* & synthetic SHA, Finding #98 bleed, weak depths, missing mechanism link, pop-neuro/Goldwater/advice bans, net off-BS drift, and dossier file:// / missing anchor', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p904-p4bo-'))
+    try {
+      copyRepoToTmp(tmp)
+
+      // (a) + (b): Append unreferenced src-p904-* source with synthetic JSON-metadata SHA-256
+      const srcPath = join(tmp, 'data', 'observations', 'sources.jsonl')
+      const synRowBase = {
+        canonical_url: 'https://api.openalex.org/works/W9999999904',
+        source_kind: 'paper',
+        title: 'Unreferenced P9.04 Synthetic SHA Test Paper',
+        authors_or_org: 'Test Author',
+        published_at: '2024-01-01'
+      }
+      const synSha = createHash('sha256').update(JSON.stringify(synRowBase)).digest('hex')
+      const badSrc = {
+        source_id: 'src-p904-orphan-syn-test',
+        ...synRowBase,
+        captured_at: '2026-12-30T00:00:00Z',
+        wayback_url: null,
+        license_spdx: 'CC0-1.0',
+        storage_mode: 'metadata_only',
+        content_sha256: synSha,
+        local_path: null,
+        citation_count: null,
+        citation_velocity_per_yr: null
+      }
+      writeFileSync(srcPath, `${readFileSync(srcPath, 'utf-8').trimEnd()}\n${JSON.stringify(badSrc)}\n`, 'utf-8')
+
+      // (c) + (d) + (e): Mutate canonical P9.04 finding to drop one required mechanism link, shorten depths, add bleed & hygiene violations
+      const findPath = join(tmp, 'data', 'synthesis', 'findings.jsonl')
+      const findingRows = readFileSync(findPath, 'utf-8')
+        .split('\n')
+        .filter((l) => l.trim().length > 0)
+        .map((l) => JSON.parse(l) as Record<string, unknown>)
+      const p904Row = findingRows.find((r) => r.step_id === 'P9.04')
+      expect(p904Row).toBeDefined()
+      if (p904Row) {
+        p904Row.source_ids = [
+          ...(Array.isArray(p904Row.source_ids) ? (p904Row.source_ids as string[]) : []),
+          'src-p903-ostrom-1990-governing'
+        ]
+        p904Row.linked_mechanism_ids = [
+          'mech-performative-niche-construction-power-ess',
+          'mech-founder-concentration-governance-drift'
+        ]
+        p904Row.baseline_or_prior_refuted = 'Too short'
+        p904Row.counter_evidence_and_limits = 'Too short for 120 chars.'
+        p904Row.headline_claim =
+          'Executives exhibit lizard brain psychopath behavior with investment advice implications in negative fixture.'
+      }
+      writeFileSync(findPath, `${findingRows.map((r) => JSON.stringify(r)).join('\n')}\n`, 'utf-8')
+
+      // Guard 6 check: flip one net off-BS deal off so count becomes 7 instead of 8
+      const sfaPath = join(tmp, 'data', 'macro', 'structured-financing-deals.jsonl')
+      const sfaRows = readFileSync(sfaPath, 'utf-8')
+        .split('\n')
+        .filter((l) => l.trim().length > 0)
+        .map((l) => JSON.parse(l) as Record<string, unknown>)
+      const firstOffBs = sfaRows.find((r) => r.include_in_net_off_bs_sum === true)
+      if (firstOffBs) firstOffBs.include_in_net_off_bs_sum = false
+      writeFileSync(sfaPath, `${sfaRows.map((r) => JSON.stringify(r)).join('\n')}\n`, 'utf-8')
+
+      // (f): Inject file:// URI and remove required anchor "Antitrust"
+      const dossierPath = join(
+        tmp,
+        'content',
+        'evolutionary-dynamics',
+        'structural-non-moralism-frontier-ai-capital.md'
+      )
+      const stripped = `${readFileSync(dossierPath, 'utf-8').replaceAll(/antitrust/gi, 'competition')}\nSee file:///Users/example/local.md\n`
+      writeFileSync(dossierPath, stripped, 'utf-8')
+
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(
+        rep.errors.some((e) =>
+          e.message.includes('Pass 4bo zero-unreferenced src-p904-* linkage violation: "src-p904-orphan-syn-test"')
+        )
+      ).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bo P9.04 zero-synthetic-JSON-SHA guard violation'))).toBe(
+        true
+      )
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bo P9.04 source-isolation violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bo P9.04 baseline_or_prior_refuted violation'))).toBe(
+        true
+      )
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bo P9.04 counter-evidence length violation'))).toBe(true)
+      expect(
+        rep.errors.some((e) =>
+          e.message.includes(
+            'Pass 4bo P9.04 mechanism-link violation: P9.04 findings must link "mech-deflation-capex-margin-squeeze"'
+          )
+        )
+      ).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bo anti-pop-science violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bo Goldwater-Rule violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bo non-investment-advice violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bo P9.04 anti-double-count violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bo P9.04 dossier portability violation'))).toBe(true)
+      expect(
+        rep.errors.some((e) =>
+          e.message.includes('Pass 4bo P9.04 dossier anchor violation: missing required section anchor "Antitrust"')
+        )
+      ).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  }, 30_000)
+
+  test('Pass 4bo (P9.04): hard-fails when dossier is missing', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p904-p4bo-missing-'))
+    try {
+      copyRepoToTmp(tmp)
+      rmSync(join(tmp, 'content', 'evolutionary-dynamics', 'structural-non-moralism-frontier-ai-capital.md'), {
+        force: true
+      })
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bo P9.04 dossier lock violation'))).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  }, 30_000)
 })

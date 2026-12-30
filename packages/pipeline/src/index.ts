@@ -22,6 +22,7 @@ import { epochDatacentersAdapter } from './adapters/epoch-datacenters.ts'
 import { epochModelsAdapter } from './adapters/epoch-models.ts'
 import { equityCyclesAdapter } from './adapters/equity-cycles.ts'
 import { evalevalEeeAdapter } from './adapters/evaleval-eee.ts'
+import { evolutionaryAccountabilityAuditAdapter } from './adapters/evolutionary-accountability-audit.ts'
 import { evolutionaryEquilibriaLedgerAdapter } from './adapters/evolutionary-equilibria-ledger.ts'
 import { evolutionaryNeuromodulationAdapter } from './adapters/evolutionary-neuromodulation.ts'
 import { evolutionaryNicheFrameworkAdapter } from './adapters/evolutionary-niche-framework.ts'
@@ -144,7 +145,7 @@ export interface AdapterListing {
 }
 
 /**
- * Canonical registry of production sync adapters (populated across P2.02 - P9.03).
+ * Canonical registry of production sync adapters (populated across P2.02 - P9.04).
  */
 export const ADAPTER_REGISTRY: readonly SyncAdapter[] = [
   epochModelsAdapter,
@@ -212,7 +213,8 @@ export const ADAPTER_REGISTRY: readonly SyncAdapter[] = [
   cognitionForecastsAdapter,
   evolutionaryNeuromodulationAdapter,
   evolutionaryNicheFrameworkAdapter,
-  evolutionaryEquilibriaLedgerAdapter
+  evolutionaryEquilibriaLedgerAdapter,
+  evolutionaryAccountabilityAuditAdapter
 ]
 
 export const getAdapterById = (id: string): SyncAdapter | undefined => ADAPTER_REGISTRY.find((a) => a.id === id)
@@ -373,6 +375,7 @@ export * from './adapters/epoch-datacenters.ts'
 export * from './adapters/epoch-models.ts'
 export * from './adapters/equity-cycles.ts'
 export * from './adapters/evaleval-eee.ts'
+export * from './adapters/evolutionary-accountability-audit.ts'
 export * from './adapters/evolutionary-equilibria-ledger.ts'
 export * from './adapters/evolutionary-neuromodulation.ts'
 export * from './adapters/evolutionary-niche-framework.ts'
