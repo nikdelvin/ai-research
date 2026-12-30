@@ -1375,10 +1375,10 @@
 | `blk/physical-wetlab-latency` | blocker | structural-blockers-and-regimes.md | 26/26 local .md | bull+bear triggers | content/audits/README.md |
 | `blk/energy-grid-zoning-ceilings` | blocker | structural-blockers-and-regimes.md | 37/37 local .md | bull+bear triggers | content/audits/README.md |
 | `blk/capex-depreciation-patience` | blocker | structural-blockers-and-regimes.md | 26/26 local .md | bull+bear triggers | content/audits/README.md |
-| `blk/liability-insurability-trust` | blocker | structural-blockers-and-regimes.md | 30/30 local .md | bull+bear triggers | content/audits/README.md |
+| `blk/liability-insurability-trust` | blocker | structural-blockers-and-regimes.md | 38/38 local .md | bull+bear triggers | content/audits/README.md |
 | `blk/macro-demand-fiscal-shock` | blocker | structural-blockers-and-regimes.md | 42/42 local .md | bull+bear triggers | content/audits/README.md |
-| `blk/geopolitical-chokepoint-shock` | blocker | structural-blockers-and-regimes.md | 42/42 local .md | bull+bear triggers | content/audits/README.md |
-| `blk/adversarial-agentic-security` | blocker | structural-blockers-and-regimes.md | 75/75 local .md | bull+bear triggers | content/audits/README.md |
+| `blk/geopolitical-chokepoint-shock` | blocker | structural-blockers-and-regimes.md | 50/50 local .md | bull+bear triggers | content/audits/README.md |
+| `blk/adversarial-agentic-security` | blocker | structural-blockers-and-regimes.md | 83/83 local .md | bull+bear triggers | content/audits/README.md |
 | `regime-a-fast-rsi` | regime | structural-blockers-and-regimes.md | 16 forecast src(s) | confirm=4 / falsify=4 | content/audits/README.md |
 | `regime-b-jagged-tool-ai` | regime | structural-blockers-and-regimes.md | 16 forecast src(s) | confirm=4 / falsify=4 | content/audits/README.md |
 | `regime-c-multi-wave-scurves` | regime | structural-blockers-and-regimes.md | 6 forecast src(s) | confirm=4 / falsify=4 | content/audits/README.md |

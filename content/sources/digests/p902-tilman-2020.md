@@ -20,7 +20,7 @@
 
 ## Linked Canonical Observations
 
-- **Total Linked Rows**: `2` (milestones: `1`, synthesis_findings: `1`)
+- **Total Linked Rows**: `3` (milestones: `1`, synthesis_findings: `1`, cross_ring_mechanisms: `1`)
 
 ### Timeline Milestones (`milestones`)
 
@@ -29,4 +29,8 @@
 ### Paper XII Synthesis Findings (`synthesis_findings`)
 
 - `find-performative-niche-construction-stability-and-destabilization-bounds-2026` (`P9.02`, `E4_EMPIRICAL_FORENSIC`): Performative Niche Construction Paradox: Recursive Environment-Shaping Produces Both Self-Confirming Lock-In and Five Destabilization Regimes
+
+### Cross-Ring Feedback Mechanisms (`cross_ring_mechanisms`)
+
+- `mech-performative-niche-construction-power-ess` (`empirically_observed`): Performative Niche Construction and Power-Accumulating Evolutionary Equilibrium
 

@@ -388,14 +388,14 @@
 | `mech-deflation-capex-margin-squeeze` | mechanism / balancing | clean | present | empirically_observed | 5/5 src-p7 SHA-verified | 41 total (5 src-p7*) |
 | `mech-dual-front-displacement-fiscal-contraction` | mechanism / balancing | clean | present | partially_observed | 7/7 src-p7 SHA-verified | 30 total (7 src-p7*) |
 | `mech-spof-geopolitics-vs-defense-floor` | mechanism / balancing | clean | present | empirically_observed | 6/6 src-p7 SHA-verified | 100 total (6 src-p7*) |
-| `blk/geopolitical-chokepoint-shock` | blocker / ring 3 | clean | bull+bear present | ring 3 bidirectional | 8/8 src-p7 SHA-verified | 42 total (8 src-p7*) |
+| `blk/geopolitical-chokepoint-shock` | blocker / ring 3 | clean | bull+bear present | ring 3 bidirectional | 8/8 src-p7 SHA-verified | 50 total (8 src-p7*) |
 | `blk/macro-demand-fiscal-shock` | blocker / ring 2-3 | clean | bull+bear present | ring 2-3 bidirectional | 8/8 src-p7 SHA-verified | 42 total (8 src-p7*) |
 
 ## Domain J: Ring 3A Dossiers, Catalog & Master Index (8) (8 rows)
 
 | Entity ID | file_present_and_size | compliance_banner | portability_and_encoding | drift_and_hygiene_clean | index_linked |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `content/macro/README.md` | 30,291 B | Academic/non-investment banner | clean | clean | self-index (7 docs + 3 open-cards) |
+| `content/macro/README.md` | 30,380 B | Academic/non-investment banner | clean | clean | self-index (7 docs + 3 open-cards) |
 | `content/macro/sovereign-debt-fiscal-headroom-1870-2026.md` | 17,284 B | Academic/non-investment banner | clean | clean | content/macro/README.md |
 | `content/macro/demographics-labor-tax-collision-1950-2100.md` | 22,060 B | Academic/non-investment banner | clean | clean | content/macro/README.md |
 | `content/macro/sovereign-defense-floor-1949-2026.md` | 17,471 B | Academic/non-investment banner | clean | clean | content/macro/README.md |

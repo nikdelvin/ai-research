@@ -20,9 +20,13 @@
 
 ## Linked Canonical Observations
 
-- **Total Linked Rows**: `1` (synthesis_findings: `1`)
+- **Total Linked Rows**: `2` (synthesis_findings: `1`, cross_ring_mechanisms: `1`)
 
 ### Paper XII Synthesis Findings (`synthesis_findings`)
 
 - `find-replicator-dynamics-gaussian-tail-selection-and-niche-lock-in-thresholds-2026` (`P9.05`, `E4_EMPIRICAL_FORENSIC`): Closed-Form Replicator-Niche ODE, Inverse-Mills Tail Selection & Sanction Thresholds Quantify Power-ESS Lock-In vs. Escape Regimes Without Scalar Pooling
+
+### Cross-Ring Feedback Mechanisms (`cross_ring_mechanisms`)
+
+- `mech-performative-niche-construction-power-ess` (`empirically_observed`): Performative Niche Construction and Power-Accumulating Evolutionary Equilibrium
 

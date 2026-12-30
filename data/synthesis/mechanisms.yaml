@@ -840,10 +840,28 @@
     Performative environment-shaping locks frontier AI labs, sovereign states, and capital allocators into power- and
     compute-accumulating arms races where individual optimization drives oligopolistic CapEx concentration, dual-class
     control, and strategic safety-policy softening even absent uniquely malicious actors.
-  quantified_elasticity_or_threshold: null
+  quantified_elasticity_or_threshold: >-
+    10 conserved neuromodulatory circuits (7/7 classes, 4/4 conservation tiers: 2 pan_bilaterian / 5 vertebrate /
+    1 mammalian / 2 primate) anchor 21 balanced niche_construction_equilibria cases (7/7/7 polarities across 6/6 scales,
+    18/18 full-factorial cells, 15/15 modern institutional cases linked to 357 orgs, 16 Ring 3D milestones 2017-2024):
+    5/6 pure 3rd_degree lock-in cases sit in power_ess_lock_in vs. 6/7 counter_lock_in in cooperative_or_commons_equilibrium.
+    Coupled replicator-niche ODE + RK4 verification (bun run analyze:power-equilibria, zero scalar pooling:
+    pooledPowerEquilibriumScore=null, err <= 1.79e-9): Scenario 1 Power-ESS (0,0), Scenario 2 bistable separatrix
+    x_crit=0.3333, Scenario 3 under-calibrated fine backfire F=0.50 (s_net=-0.0458 < 0), Scenario 4 Hopf limit cycle
+    (x*=0.1765, gamma_Hopf=0.1381, amp=0.9590 at gamma=0.08), Scenario 5 escape (1,1); break-even F*=1.1958 and escape
+    F_esc=6.8553; Perdomo performative wedges 0.1111 (rho=0.24) and 0.4832 (rho=0.63; rho=1.20 non-contracting);
+    inverse-Mills upper-tail shifts +1.7550 (10%) to +3.3669 sigma (0.1%); Price-Lande delta_mu=+0.1846; Granovetter
+    (mu=0.25) cascades 0.9049 (sigma=0.5), 0.6586 (1.0), 0.5895 (1.5). Cross-ring calibrations: Ring 2 $709.807B TTM
+    CapEx (3.77x D&A $188.466B), $1,278.752B uncommenced ASC 842 leases, $271.096B exact net off-BS (8 rows), 8/8
+    reverse acquihires ($43.150B); Ring 3A 8.77x-40.32x API compression, 0 CN models in ECI 165+, 5/8 L2->L1 retreat;
+    Ring 3B 81 shifts across 59/59 figures (24/69=34.8% commercial reversals vs. 0/12 academic & 0/11 hardware SPOF,
+    3/3 dual-class/founder leverage tails); 28 Ring 3D forecasts (5 resolved, baseRate=0.400, meanBrier=0.144500,
+    BSS=+0.397917; 318 Phase 9 digests = 308/308 OpenAlex 969,517 cites + 10 non-paper).
   linked_blocker_ids:
     - blk/capex-depreciation-patience
     - blk/liability-insurability-trust
+    - blk/geopolitical-chokepoint-shock
+    - blk/adversarial-agentic-security
   favors_regime_ids:
     - regime-b-jagged-tool-ai
     - regime-e-bubble-reset-digestion
@@ -851,10 +869,35 @@
     - regime-c-multi-wave-scurves
   counter_mechanism_notes: >-
     Cooperative counter-equilibria persist via Nowak's five rules, Elinor Ostrom commons governance, open-source
-    software ecosystems (Linux, Wikipedia), permissive open-weight competition, and antitrust/treaty institutions;
-    moreover, structural explanation of actor incentives does not substitute for legal or governance accountability.
-  empirical_status: structural_hypothesis
-  source_ids: []
+    ecosystems (Linux GPLv2, Wikipedia CC-BY-SA), permissive open-weight competition (DeepSeek/Qwen), and
+    antitrust/treaty institutions. Six steelmanned pillars bound mean-field determinism: (1) Pareto power-law firm
+    and wealth tails (Gabaix 2009) make thin-tailed Gaussian inverse-Mills shifts conservative lower bounds; (2)
+    finite-N stochastic drift across 5-15 frontier labs overrides infinite-population ODE gradients; (3) sparse
+    network topology and ~25% committed minorities can tip conventions without crossing well-mixed separatrices;
+    (4) multi-player chaotic learning and unstable zero-determinant extortion undercut simple ESS convergence; (5)
+    21-case L-M mapping is in-sample calibration requiring out-of-sample Brier-scored P9.06 forecasts; and (6)
+    Two-Layer Accountability Separation guarantees structural explanation never weakens statutory, fiduciary,
+    disclosure, or antitrust duties (strictly academic research — never financial, trading, or portfolio guidance).
+  empirical_status: empirically_observed
+  source_ids:
+    - src-p901-schultz-1997
+    - src-p901-sapolsky-2000
+    - src-p901-daw-2005
+    - src-p901-spitzer-2007
+    - src-p902-dimaggio-powell-1983
+    - src-p902-perdomo-2020
+    - src-p902-weitz-2016
+    - src-p902-tilman-2020
+    - src-p903-ostrom-1990-governing
+    - src-p903-nowak-2006-five-rules
+    - src-p903-korinek-vipra-2025-ep
+    - src-p903-farrell-newman-2019-weaponized
+    - src-p904-shleifer-2004-ethics
+    - src-p904-becker-1968-crime
+    - src-p905-taylor-jonker-1978
+    - src-p905-granovetter-1978-threshold
+    - src-p906-gneiting-raftery-2007
+    - src-p906-eurlex-eu-ai-act-2024
 
 - id: mech-marginal-code-collapse-saas-oversupply-loop
   name: AI Marginal-Code Collapse, SaaS Oversupply, and Distribution/CAC Saturation

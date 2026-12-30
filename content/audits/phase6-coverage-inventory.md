@@ -664,7 +664,7 @@
 
 | Entity ID | file_present_and_size | compliance_banner | goldwater_pii_clean | portability_and_hygiene | index_linked |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `content/people/README.md` | 26,070 B | Goldwater banner present | clean | clean | self-index |
+| `content/people/README.md` | 26,159 B | Goldwater banner present | clean | clean | self-index |
 | `content/people/agency-vs-structure-synthesis.md` | 31,557 B | Goldwater banner present | clean | clean | content/people/README.md |
 | `content/people/cohort-1-2-scientists-and-ai-founders.md` | 62,407 B | Goldwater banner present | clean | clean | content/people/README.md |
 | `content/people/cohort-3-4-robotics-and-hardware-stewards.md` | 60,662 B | Goldwater banner present | clean | clean | content/people/README.md |

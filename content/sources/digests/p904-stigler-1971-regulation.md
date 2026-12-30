@@ -20,9 +20,13 @@
 
 ## Linked Canonical Observations
 
-- **Total Linked Rows**: `1` (synthesis_findings: `1`)
+- **Total Linked Rows**: `2` (synthesis_findings: `1`, blockers: `1`)
 
 ### Paper XII Synthesis Findings (`synthesis_findings`)
 
 - `find-structural-non-moralism-vs-institutional-accountability-frontier-ai-capital-2026` (`P9.04`, `E4_EMPIRICAL_FORENSIC`): Two-Layer Accountability Separation: Frontier AI Capital Concentration Reflects Symmetric Structural Equilibria That Sharpen Rather Than Weaken Legal, Fiduciary & Antitrust Rules
+
+### Structural Progress Blockers (`blockers`)
+
+- `blk/liability-insurability-trust` (ring `2-3`): Legal Liability, Malpractice, Regulatory Clearance, and Insurability
 

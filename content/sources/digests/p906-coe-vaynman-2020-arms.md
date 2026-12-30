@@ -20,7 +20,7 @@
 
 ## Linked Canonical Observations
 
-- **Total Linked Rows**: `2` (forecasts: `1`, synthesis_findings: `1`)
+- **Total Linked Rows**: `3` (forecasts: `1`, synthesis_findings: `1`, blockers: `1`)
 
 ### Pre-Registered Power Equilibria & Coordination Forecasts (`forecasts`)
 
@@ -29,4 +29,8 @@
 ### Paper XII Synthesis Findings (`synthesis_findings`)
 
 - `find-preregistered-power-equilibria-open-weight-and-coordination-forecasts-2026` (`P9.06`, `E5_STRUCTURAL_ESTIMATE`): Pre-Registered Ring 3D Power-Equilibria, Open-Weight Counter-Equilibrium & Coordination Forecasts (2027-2040+)
+
+### Structural Progress Blockers (`blockers`)
+
+- `blk/geopolitical-chokepoint-shock` (ring `3`): Semiconductor, Lithography, Critical-Mineral, and Kinetic Geopolitical Chokepoints
 

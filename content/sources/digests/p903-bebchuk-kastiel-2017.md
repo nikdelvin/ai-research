@@ -20,7 +20,7 @@
 
 ## Linked Canonical Observations
 
-- **Total Linked Rows**: `2` (niche_construction_equilibria: `1`, synthesis_findings: `1`)
+- **Total Linked Rows**: `3` (niche_construction_equilibria: `1`, synthesis_findings: `1`, blockers: `1`)
 
 ### Performative Niche Construction & Power Equilibria Cases (`niche_construction_equilibria`)
 
@@ -29,4 +29,8 @@
 ### Paper XII Synthesis Findings (`synthesis_findings`)
 
 - `find-power-ess-vs-cooperative-commons-equilibria-case-ledger-2026` (`P9.03`, `E4_EMPIRICAL_FORENSIC`): Balanced 21-Case Full-Factorial Equilibrium Ledger Refutes Both Pure Power-ESS Fatalism and Frictionless Commons Optimism Across Six Organizational Scales
+
+### Structural Progress Blockers (`blockers`)
+
+- `blk/liability-insurability-trust` (ring `2-3`): Legal Liability, Malpractice, Regulatory Clearance, and Insurability
 

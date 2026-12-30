@@ -408,7 +408,7 @@
 
 | Entity ID | file_present_and_size | compliance_banner | portability_and_encoding | drift_and_hygiene_clean | index_linked |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `content/cognition/README.md` | 22,212 B | Neuro/Anti-Pop + Non-Inv banner | clean | clean | self-index (7 docs + 16 ms + open-card + inv) |
+| `content/cognition/README.md` | 22,301 B | Neuro/Anti-Pop + Non-Inv banner | clean | clean | self-index (7 docs + 16 ms + open-card + inv) |
 | `content/cognition/brain-subsystems-and-bci-catalog.md` | 42,672 B | Neuro/Anti-Pop + Non-Inv banner | clean | clean | content/cognition/README.md |
 | `content/cognition/modular-brain-subsystems-and-evolutionary-timeline.md` | 14,838 B | Neuro/Anti-Pop + Non-Inv banner | clean | clean | content/cognition/README.md |
 | `content/cognition/human-ai-bandwidth-benchmarks.md` | 25,395 B | Neuro/Anti-Pop + Non-Inv banner | clean | clean | content/cognition/README.md |

@@ -20,7 +20,7 @@
 
 ## Linked Canonical Observations
 
-- **Total Linked Rows**: `2` (neuromodulatory_loops: `1`, synthesis_findings: `1`)
+- **Total Linked Rows**: `3` (neuromodulatory_loops: `1`, synthesis_findings: `1`, cross_ring_mechanisms: `1`)
 
 ### Conserved Neuromodulatory Drive Loops (`neuromodulatory_loops`)
 
@@ -29,4 +29,8 @@
 ### Paper XII Synthesis Findings (`synthesis_findings`)
 
 - `find-conserved-neuromodulatory-drives-wanting-liking-and-control-loops-2026` (`P9.01`, `E4_EMPIRICAL_FORENSIC`): Ten Conserved Neuromodulatory Drive Circuits Dissociate Wanting, Liking, Habit Caching, Uncertainty Control & Sanction-Backed Norm Compliance
+
+### Cross-Ring Feedback Mechanisms (`cross_ring_mechanisms`)
+
+- `mech-performative-niche-construction-power-ess` (`empirically_observed`): Performative Niche Construction and Power-Accumulating Evolutionary Equilibrium
 

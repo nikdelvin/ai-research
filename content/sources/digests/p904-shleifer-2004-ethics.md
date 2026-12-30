@@ -20,9 +20,13 @@
 
 ## Linked Canonical Observations
 
-- **Total Linked Rows**: `1` (synthesis_findings: `1`)
+- **Total Linked Rows**: `2` (synthesis_findings: `1`, cross_ring_mechanisms: `1`)
 
 ### Paper XII Synthesis Findings (`synthesis_findings`)
 
 - `find-structural-non-moralism-vs-institutional-accountability-frontier-ai-capital-2026` (`P9.04`, `E4_EMPIRICAL_FORENSIC`): Two-Layer Accountability Separation: Frontier AI Capital Concentration Reflects Symmetric Structural Equilibria That Sharpen Rather Than Weaken Legal, Fiduciary & Antitrust Rules
+
+### Cross-Ring Feedback Mechanisms (`cross_ring_mechanisms`)
+
+- `mech-performative-niche-construction-power-ess` (`empirically_observed`): Performative Niche Construction and Power-Accumulating Evolutionary Equilibrium
 

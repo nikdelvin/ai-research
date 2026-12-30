@@ -20,9 +20,13 @@
 
 ## Linked Canonical Observations
 
-- **Total Linked Rows**: `1` (synthesis_findings: `1`)
+- **Total Linked Rows**: `2` (synthesis_findings: `1`, cross_ring_mechanisms: `1`)
 
 ### Paper XII Synthesis Findings (`synthesis_findings`)
 
 - `find-preregistered-power-equilibria-open-weight-and-coordination-forecasts-2026` (`P9.06`, `E5_STRUCTURAL_ESTIMATE`): Pre-Registered Ring 3D Power-Equilibria, Open-Weight Counter-Equilibrium & Coordination Forecasts (2027-2040+)
+
+### Cross-Ring Feedback Mechanisms (`cross_ring_mechanisms`)
+
+- `mech-performative-niche-construction-power-ess` (`empirically_observed`): Performative Niche Construction and Power-Accumulating Evolutionary Equilibrium
 

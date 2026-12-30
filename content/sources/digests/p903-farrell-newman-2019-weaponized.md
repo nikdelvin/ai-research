@@ -20,7 +20,7 @@
 
 ## Linked Canonical Observations
 
-- **Total Linked Rows**: `4` (niche_construction_equilibria: `2`, milestones: `1`, synthesis_findings: `1`)
+- **Total Linked Rows**: `6` (niche_construction_equilibria: `2`, milestones: `1`, synthesis_findings: `1`, blockers: `1`, cross_ring_mechanisms: `1`)
 
 ### Performative Niche Construction & Power Equilibria Cases (`niche_construction_equilibria`)
 
@@ -34,4 +34,12 @@
 ### Paper XII Synthesis Findings (`synthesis_findings`)
 
 - `find-power-ess-vs-cooperative-commons-equilibria-case-ledger-2026` (`P9.03`, `E4_EMPIRICAL_FORENSIC`): Balanced 21-Case Full-Factorial Equilibrium Ledger Refutes Both Pure Power-ESS Fatalism and Frictionless Commons Optimism Across Six Organizational Scales
+
+### Structural Progress Blockers (`blockers`)
+
+- `blk/geopolitical-chokepoint-shock` (ring `3`): Semiconductor, Lithography, Critical-Mineral, and Kinetic Geopolitical Chokepoints
+
+### Cross-Ring Feedback Mechanisms (`cross_ring_mechanisms`)
+
+- `mech-performative-niche-construction-power-ess` (`empirically_observed`): Performative Niche Construction and Power-Accumulating Evolutionary Equilibrium
 
