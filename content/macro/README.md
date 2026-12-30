@@ -85,7 +85,7 @@ Live topology: **`19` nodes (`19/19` audited: `16` Ring 2 + `3` Layer-6 Ring 2B 
 | `bun run analyze:bubbles [--json]` | [`bubble-cliometrics.ts`](../../packages/cli/src/bubble-cliometrics.ts) | `145`-yr Shiller percentiles, BEA `Y034`/`B985` CapEx ladder, `n=7` completed vs. right-censored AI |
 | `bun run analyze:demand [--json]` | [`automation-demand.ts`](../../packages/cli/src/automation-demand.ts) | `16` live indicators, Acemoglu–Restrepo CES / Hulten, Jevons, Kaleckian MPC & fiscal shock |
 
-- **Cross-Ring Indexes**: [Ring 2B Robotics & Labor](../robotics/README.md) · [Ring 3B Figures Behind](../people/README.md) · [Ring 3C Modular Brains & Cognition](../cognition/README.md) · [Ring 3D Neurochemical Drives & Power Equilibria](../evolutionary-dynamics/README.md) · [Ring 4 Audits & Blockers/Regimes](../audits/README.md) · [Tier-1 Model Dossiers](../models/README.md) · [Structural Blockers & Regimes](../audits/structural-blockers-and-regimes.md) · [`SPEC.md` §8](../../SPEC.md)
+- **Cross-Ring Indexes**: [Ring 2B Robotics & Labor](../robotics/README.md) · [Ring 2C Software History & Digital Ownership](../software/README.md) · [Ring 3B Figures Behind](../people/README.md) · [Ring 3C Modular Brains & Cognition](../cognition/README.md) · [Ring 3D Neurochemical Drives & Power Equilibria](../evolutionary-dynamics/README.md) · [Ring 4 Audits & Blockers/Regimes](../audits/README.md) · [Tier-1 Model Dossiers](../models/README.md) · [Structural Blockers & Regimes](../audits/structural-blockers-and-regimes.md) · [`SPEC.md` §8](../../SPEC.md)
 
 ---
 

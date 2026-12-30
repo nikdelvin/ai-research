@@ -167,4 +167,4 @@
 
 ## 7. Cross-Ring Navigation
 
-- [Ring 2 & 3A Macro, SPOF & Long-Durée](../macro/README.md) · [Ring 2B Embodied AI, Robotics & Labor](../robotics/README.md) · [Ring 3B Figures Behind](../people/README.md) · [Ring 3C Modular Brains & Cognition](../cognition/README.md) · [Ring 4 Audits, Security & Inventories](../audits/README.md) · [Structural Blockers (`13/13`) & Regimes (`5/5`)](../audits/structural-blockers-and-regimes.md) · [Tier-1 Model Dossiers](../models/README.md) · [`SPEC.md` §4.4D & §9.6](../../SPEC.md)
+- [Ring 2 & 3A Macro, SPOF & Long-Durée](../macro/README.md) · [Ring 2B Embodied AI, Robotics & Labor](../robotics/README.md) · [Ring 2C Software History & Digital Ownership](../software/README.md) · [Ring 3B Figures Behind](../people/README.md) · [Ring 3C Modular Brains & Cognition](../cognition/README.md) · [Ring 4 Audits, Security & Inventories](../audits/README.md) · [Structural Blockers (`13/13`) & Regimes (`5/5`)](../audits/structural-blockers-and-regimes.md) · [Tier-1 Model Dossiers](../models/README.md) · [`SPEC.md` §4.4D & §9.6](../../SPEC.md)

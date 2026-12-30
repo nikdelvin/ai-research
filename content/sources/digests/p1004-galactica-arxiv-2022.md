@@ -21,7 +21,7 @@
 
 ## Linked Canonical Observations
 
-- **Total Linked Rows**: `2` (software_product_cohort: `1`, synthesis_findings: `1`)
+- **Total Linked Rows**: `3` (software_product_cohort: `1`, synthesis_findings: `1`, cross_ring_mechanisms: `1`)
 
 ### Longitudinal Software Product Cohort (`software_product_cohort`)
 
@@ -30,4 +30,8 @@
 ### Paper XII Synthesis Findings (`synthesis_findings`)
 
 - `find-cloud-mobile-ai-revocability-ratchet-and-compressed-wrapper-mortality-2026` (`P10.04`, `E4_EMPIRICAL_FORENSIC`): 120-Product Cloud/Mobile/AI Cohort (1994-2025) Shows 96.7% Cloud-Revocable Ratchet, 56.7% Non-Active Turnover & Rapid Early AI-Native Churn
+
+### Cross-Ring Feedback Mechanisms (`cross_ring_mechanisms`)
+
+- `mech-marginal-code-collapse-saas-oversupply-loop` (`partially_observed`): AI Marginal-Code Collapse, SaaS Oversupply, and Distribution/CAC Saturation
 

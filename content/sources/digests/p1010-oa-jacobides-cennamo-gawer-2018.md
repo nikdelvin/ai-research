@@ -21,9 +21,13 @@
 
 ## Linked Canonical Observations
 
-- **Total Linked Rows**: `1` (synthesis_findings: `1`)
+- **Total Linked Rows**: `2` (synthesis_findings: `1`, cross_ring_mechanisms: `1`)
 
 ### Paper XII Synthesis Findings (`synthesis_findings`)
 
 - `find-historical-laws-software-longevity-lockin-and-ai-continuity-2026` (`P10.10`, `E4_EMPIRICAL_FORENSIC`): Six Historical Laws of Software Longevity, Ownership Revocability & Pre-AI to AI-Era Structural Continuity (1948-2026+)
+
+### Cross-Ring Feedback Mechanisms (`cross_ring_mechanisms`)
+
+- `mech-marginal-code-collapse-saas-oversupply-loop` (`partially_observed`): AI Marginal-Code Collapse, SaaS Oversupply, and Distribution/CAC Saturation
 

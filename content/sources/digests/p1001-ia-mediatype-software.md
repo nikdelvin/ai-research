@@ -21,7 +21,7 @@
 
 ## Linked Canonical Observations
 
-- **Total Linked Rows**: `80` (software_supply_series: `79`, synthesis_findings: `1`)
+- **Total Linked Rows**: `81` (software_supply_series: `79`, synthesis_findings: `1`, blockers: `1`)
 
 ### Software Ecosystem & Release Supply Series (`software_supply_series`)
 
@@ -42,4 +42,8 @@
 ### Paper XII Synthesis Findings (`synthesis_findings`)
 
 - `find-multi-frame-software-census-bilateral-truncation-and-steam-ai-surge-2026` (`P10.01`, `E4_EMPIRICAL_FORENSIC`): Multi-Frame Software Census (1948-2026) Exposes Bilateral Truncation, DRM Archival Opacity & 3.05x Steam AI-Era Surge Paired With USD 642 Median Revenue
+
+### Structural Progress Blockers (`blockers`)
+
+- `blk/static-data-exhaustion` (ring `1`): Static Human Data Exhaustion, AI-Slopification, and Open-Web Enclosure
 

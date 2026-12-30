@@ -203,8 +203,8 @@ Under just `psi = 5x` unobserved pre-web infant failures, `1948–1989` `S(10)` 
 | `H4` (AI-era early mortality compression) | Extended `2022–2026` follow-up (`tau = 8`) converges within `+/- 5 pp` of `2008–2021` web/mobile (`S(8)`) | Extended `2022–2026` `S(8)` stays `>= 15 pp` below `2008–2021` web/mobile (`p < 0.01` log-rank) |
 | `H5` (User-utility fork protection) | Statutory end-of-life mandates keep `>= 80%` of newly sunset commercial cloud games natively playable post-shutdown | Unpatched cloud-game shutdowns remain `< 10%` playable while `>= 75%` of retired major OSS projects preserve active forks |
 
-**Downstream Handoffs**:
-- **`P10.10`**: Synthesize historical laws of software longevity, lock-in durability, and digital-ownership cycles; evaluate whether both Ring 2C/2D mechanisms in `data/synthesis/mechanisms.yaml` merit status upgrades.
+**Completed Ring 2C Links & Downstream Handoffs**:
+- **`P10.10` (Complete)**: [`historical-laws-of-software-longevity.md`](./historical-laws-of-software-longevity.md) synthesizes `L1–L6`; Wave 3 authored [Ring 2C Master Index](./README.md) & [Entity Catalog](./product-cohort-and-ownership-events-catalog.md) and promoted both Ring 2C→2D mechanisms strictly to **`partially_observed`** (`18` `src-p10*` IDs each).
 - **`P11.03` / `P11.07`**: Couple AI-era survival hazards and `H3`/`H4` bounds directly with `SEC EDGAR` SaaS panel NDR/EV compression (`P11.01`) and `4–5` yr platform-timing frameworks.
 - **`P12.11` & Observatory Lens 12**: Replicate Python `lifelines`/PyMC Bayesian survival checks directly against `dist/ai-research.sqlite` View `#80 v_software_survival_panel` (`296` rows).
 
@@ -212,7 +212,9 @@ Under just `psi = 5x` unobserved pre-web infant failures, `1948–1989` `S(10)` 
 
 ---
 
-## 10. References (`40/40` `src-p1009-oa-*`, OpenAlex `CC0-1.0`, `metadata_only`)
+## 10. References (`40/40` `src-p1009-oa-*`, OpenAlex `CC0-1.0`, Wave 2 `structured_digest_only` Digests)
+
+*Post-Wave 2/3 provenance note: all `40/40` `src-p1009-oa-*` works (`207,904` cumulative cites) carry SHA-verified local digests under `content/sources/digests/p1009-*.md` within `3,583/3,583 = 100.0%` global local `.md` coverage.*
 
 | # | Pillar | `source_id` | Published | Live Cites | Authors & Title |
 | :---: | :---: | :--- | :---: | :---: | :--- |

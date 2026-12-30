@@ -21,7 +21,7 @@
 
 ## Linked Canonical Observations
 
-- **Total Linked Rows**: `17` (software_supply_series: `16`, synthesis_findings: `1`)
+- **Total Linked Rows**: `18` (software_supply_series: `16`, synthesis_findings: `1`, cross_ring_mechanisms: `1`)
 
 ### Software Ecosystem & Release Supply Series (`software_supply_series`)
 
@@ -42,4 +42,8 @@
 ### Paper XII Synthesis Findings (`synthesis_findings`)
 
 - `find-oss-package-explosion-vs-gatekept-app-store-purge-bifurcation-2026` (`P10.02`, `E4_EMPIRICAL_FORENSIC`): Bifurcated Software Supply (1991-2026): Ungated OSS/Package & Extension Surges Contrast With Gatekept Storefront Purges, Human-Curated Ceilings & 80% Sub-100-User Tails
+
+### Cross-Ring Feedback Mechanisms (`cross_ring_mechanisms`)
+
+- `mech-marginal-code-collapse-saas-oversupply-loop` (`partially_observed`): AI Marginal-Code Collapse, SaaS Oversupply, and Distribution/CAC Saturation
 

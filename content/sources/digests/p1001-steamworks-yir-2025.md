@@ -21,7 +21,7 @@
 
 ## Linked Canonical Observations
 
-- **Total Linked Rows**: `2` (milestones: `1`, synthesis_findings: `1`)
+- **Total Linked Rows**: `3` (milestones: `1`, synthesis_findings: `1`, cross_ring_mechanisms: `1`)
 
 ### Timeline Milestones (`milestones`)
 
@@ -30,4 +30,8 @@
 ### Paper XII Synthesis Findings (`synthesis_findings`)
 
 - `find-multi-frame-software-census-bilateral-truncation-and-steam-ai-surge-2026` (`P10.01`, `E4_EMPIRICAL_FORENSIC`): Multi-Frame Software Census (1948-2026) Exposes Bilateral Truncation, DRM Archival Opacity & 3.05x Steam AI-Era Surge Paired With USD 642 Median Revenue
+
+### Cross-Ring Feedback Mechanisms (`cross_ring_mechanisms`)
+
+- `mech-marginal-code-collapse-saas-oversupply-loop` (`partially_observed`): AI Marginal-Code Collapse, SaaS Oversupply, and Distribution/CAC Saturation
 

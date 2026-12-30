@@ -21,9 +21,13 @@
 
 ## Linked Canonical Observations
 
-- **Total Linked Rows**: `1` (synthesis_findings: `1`)
+- **Total Linked Rows**: `2` (synthesis_findings: `1`, blockers: `1`)
 
 ### Paper XII Synthesis Findings (`synthesis_findings`)
 
 - `find-oss-package-explosion-vs-gatekept-app-store-purge-bifurcation-2026` (`P10.02`, `E4_EMPIRICAL_FORENSIC`): Bifurcated Software Supply (1991-2026): Ungated OSS/Package & Extension Surges Contrast With Gatekept Storefront Purges, Human-Curated Ceilings & 80% Sub-100-User Tails
+
+### Structural Progress Blockers (`blockers`)
+
+- `blk/static-data-exhaustion` (ring `1`): Static Human Data Exhaustion, AI-Slopification, and Open-Web Enclosure
 

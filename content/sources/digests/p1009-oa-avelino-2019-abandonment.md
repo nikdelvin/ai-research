@@ -21,7 +21,7 @@
 
 ## Linked Canonical Observations
 
-- **Total Linked Rows**: `2` (milestones: `1`, synthesis_findings: `1`)
+- **Total Linked Rows**: `3` (milestones: `1`, synthesis_findings: `1`, cross_ring_mechanisms: `1`)
 
 ### Timeline Milestones (`milestones`)
 
@@ -30,4 +30,8 @@
 ### Paper XII Synthesis Findings (`synthesis_findings`)
 
 - `find-75-year-software-survival-immortal-time-collapse-and-revocability-ratchet-2026` (`P10.09`, `E4_EMPIRICAL_FORENSIC`): 75-Year Software Survival, Dual Immortal-Time Collapse & the One-Way Ownership-Revocability Ratchet (1948-2026+)
+
+### Cross-Ring Feedback Mechanisms (`cross_ring_mechanisms`)
+
+- `mech-digital-ownership-erosion-sovereign-software-backlash` (`partially_observed`): Digital Ownership Erosion Driving Regulatory Pushback and Local-First Resurgence
 

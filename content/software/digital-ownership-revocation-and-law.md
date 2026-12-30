@@ -132,17 +132,18 @@ Any balanced audit must steelman the strongest technical, legal, and economic ar
 
 ## 8. `79`-Source Provenance Summary & Downstream Handoffs
 
-- **Adapter `#77` (`software-ownership-revocation`)**: `79/79` live `HTTP 200`, non-colliding (`dup_urls = 4` exact across canonical `sources.jsonl`), non-bare-root (`pathname !== '/'`), non-SPA-shell `src-p1007-*` `metadata_only` sources (`local_path: null`, deferred cleanly to Phase 10 Wave 2 `phase10-cards.ts`), all SHA-256 verified directly against raw `.cache/raw/` payloads.
+- **Adapter `#77` (`software-ownership-revocation`)**: `79/79` live `HTTP 200`, non-colliding (`dup_urls = 4` exact across canonical `sources.jsonl`), non-bare-root (`pathname !== '/'`), non-SPA-shell `src-p1007-*` sources — post-Wave 2 `phase10-cards.ts`: **`79/79` `structured_digest_only` local digests under `content/sources/digests/p1007-*.md`** (within **`3,583/3,583 = 100.0%` global local `.md` coverage**), all SHA-256 verified directly against raw `.cache/raw/` payloads. **Wave 1 (`e1fb376`) completed `11` `linked_org_ids` closures**, retiring all `4/4` `other-government` placeholders (**`0/31` `other-*`, `569` canonical `orgs`**).
 - **OpenAlex Citation Profile (`30/30` DOI-locked `CC0-1.0` works)**: **`4,062` cumulative live citations**, mean **`135.4`**, spanning **`1982-12-01` to `2024-05-06`** (top 5: Bakos/Marotta-Wurgler/Trossen `2014` [`571`], Givon/Mahajan/Muller `1995` [`412`], Gordon `1982` [`403`], Balkin `2017` [`321`], Radin `2012` [`265`]).
 - **Upstream WAF/API Hygiene (Zero Bypass)**: Replaced AWS-WAF-`202` `eur-lex.europa.eu` with official **EU Publications Office CELLAR REST API** (`publications.europa.eu/resource/celex/...`, XHTML); grounded WAF-`403` `leginfo.legislature.ca.gov` (`AB 2426`, **Chapter 513**), `justia.com` (*ReDigi*), and `accc.gov.au` (*ACCC v. Valve*), plus SPA-shell/blocked corporate terms, via verified `HTTP 200` Wayback `id_` captures; excluded `8` already-canonical `P10.05` URLs and banned `2` caught wrong-paper DOI traps (`10.2139/ssrn.3264556`, `10.2139/ssrn.2809826`). Reserved `data.sec.gov/api/xbrl/companyfacts/` strictly for `P11.01`.
-- **Downstream Handoffs**:
-  - **`P10.09`** (75-yr survival modeling): consumes View `#78` + View `#79` for time-varying revocation/policy covariate checks alongside immortal-time adjustments.
-  - **`P10.10`** (Historical laws synthesis): integrates the transatlantic exhaustion split and `0/10` vs. `9/11` fork-survival contrast into Paper X's empirical laws.
-  - **`P11.05` / `P11.07`** (Local-first resurgence & `2026–2031` build-now-for-2030 timing): feeds the `2024–2026` "Disclosure-Without-Ownership" ceiling directly into regulatory tailwind/headwind scoring (`mech-digital-ownership-erosion-sovereign-software-backlash`, `blk/liability-insurability-trust`).
+- **Completed Ring 2C Links & Phase 11 Handoff**:
+  - **Master Index & Entity Catalog**: [Ring 2C Master Index](./README.md) · [Product Cohort (`296/296`) & Ownership Events (`31/31`) Catalog](./product-cohort-and-ownership-events-catalog.md)
+  - **`P10.09` (Complete)**: [software-survival-and-ownership-regimes.md](./software-survival-and-ownership-regimes.md) consumes Views `#78` + `#79` for time-varying revocation/policy checks and immortal-time adjustments.
+  - **`P10.10` (Complete)**: [historical-laws-of-software-longevity.md](./historical-laws-of-software-longevity.md) integrates the transatlantic exhaustion split and `0/10` vs. `10/11` OSS continuation asymmetry (`L4`).
+  - **`P11.05` / `P11.07` (Phase 11)**: feeds the `2024–2026` "Disclosure-Without-Ownership" ceiling directly into regulatory tailwind/headwind scoring (`mech-digital-ownership-erosion-sovereign-software-backlash` upgraded strictly to **`partially_observed`** in Wave 3; `blk/liability-insurability-trust` enriched to `46` cited sources).
 
 ---
 
-## 9. Complete `src-p1007-*` References (`79/79`, `metadata_only`)
+## 9. Complete `src-p1007-*` References (`79/79`, Wave 2 `structured_digest_only` Digests)
 
 | # | `source_id` | Kind | License | Date | Primary / API Anchor |
 | :---: | :--- | :--- | :--- | :---: | :--- |

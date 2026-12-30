@@ -21,9 +21,17 @@
 
 ## Linked Canonical Observations
 
-- **Total Linked Rows**: `1` (synthesis_findings: `1`)
+- **Total Linked Rows**: `3` (synthesis_findings: `1`, blockers: `1`, cross_ring_mechanisms: `1`)
 
 ### Paper XII Synthesis Findings (`synthesis_findings`)
 
 - `find-55-year-release-cycle-compression-prototype-vs-production-bifurcation-2026` (`P10.08`, `E4_EMPIRICAL_FORENSIC`): 55-Year Release-Cycle Compression vs. the Prototype-to-Production Verification Bifurcation (1969-2026+)
+
+### Structural Progress Blockers (`blockers`)
+
+- `blk/verification-gap` (ring `1`): The Verification Gap (RLVR Boundary)
+
+### Cross-Ring Feedback Mechanisms (`cross_ring_mechanisms`)
+
+- `mech-marginal-code-collapse-saas-oversupply-loop` (`partially_observed`): AI Marginal-Code Collapse, SaaS Oversupply, and Distribution/CAC Saturation
 

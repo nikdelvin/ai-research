@@ -21,7 +21,7 @@
 
 ## Linked Canonical Observations
 
-- **Total Linked Rows**: `2` (milestones: `1`, synthesis_findings: `1`)
+- **Total Linked Rows**: `3` (milestones: `1`, synthesis_findings: `1`, blockers: `1`)
 
 ### Timeline Milestones (`milestones`)
 
@@ -30,4 +30,8 @@
 ### Paper XII Synthesis Findings (`synthesis_findings`)
 
 - `find-perpetual-to-subscription-fish-curves-revocability-ratchet-and-backlash-bounds-2026` (`P10.06`, `E4_EMPIRICAL_FORENSIC`): Perpetual-to-Subscription Fish Curves, 94.7% Revocability Ratchet, and the Backlash Boundary (1969-2026+)
+
+### Structural Progress Blockers (`blockers`)
+
+- `blk/liability-insurability-trust` (ring `2-3`): Legal Liability, Malpractice, Regulatory Clearance, and Insurability
 

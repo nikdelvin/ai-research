@@ -21,7 +21,7 @@
 
 ## Linked Canonical Observations
 
-- **Total Linked Rows**: `3` (software_product_cohort: `1`, milestones: `1`, synthesis_findings: `1`)
+- **Total Linked Rows**: `4` (software_product_cohort: `1`, milestones: `1`, synthesis_findings: `1`, cross_ring_mechanisms: `1`)
 
 ### Longitudinal Software Product Cohort (`software_product_cohort`)
 
@@ -34,4 +34,8 @@
 ### Paper XII Synthesis Findings (`synthesis_findings`)
 
 - `find-games-drm-killswitch-vs-oss-fork-survival-asymmetry-2026` (`P10.05`, `E4_EMPIRICAL_FORENSIC`): Digital Storefront Kill-Switches vs. Open-Source Fork-Survival Asymmetry (Cohort 3, n=80)
+
+### Cross-Ring Feedback Mechanisms (`cross_ring_mechanisms`)
+
+- `mech-digital-ownership-erosion-sovereign-software-backlash` (`partially_observed`): Digital Ownership Erosion Driving Regulatory Pushback and Local-First Resurgence
 

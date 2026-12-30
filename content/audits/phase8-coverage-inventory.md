@@ -402,13 +402,13 @@
 | `mech-evolutionary-recency-inverse-moravec-prosthetic` | mechanism / threshold_phase_shift | clean | present | empirically_observed (3b/18p8) | 18/18 src-p8 SHA-verified | 18 total (18 src-p8*) |
 | `blk/continual-online-learning` | blocker / ring 1 | clean | bull+bear present | ring 1 bidirectional | 8/8 src-p8 SHA-verified | 13 total (8 src-p8*) |
 | `blk/physical-wetlab-latency` | blocker / ring 1-2 | clean | bull+bear present | ring 1-2 bidirectional | 8/8 src-p8 SHA-verified | 26 total (8 src-p8*) |
-| `blk/verification-gap` | blocker / ring 1 | clean | bull+bear present | ring 1 bidirectional | 8/8 src-p8 SHA-verified | 22 total (8 src-p8*) |
+| `blk/verification-gap` | blocker / ring 1 | clean | bull+bear present | ring 1 bidirectional | 8/8 src-p8 SHA-verified | 30 total (8 src-p8*) |
 
 ## Domain G: Ring 3C Dossiers, Catalog & Master Index (8) (8 rows)
 
 | Entity ID | file_present_and_size | compliance_banner | portability_and_encoding | drift_and_hygiene_clean | index_linked |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `content/cognition/README.md` | 22,311 B | Neuro/Anti-Pop + Non-Inv banner | clean | clean | self-index (7 docs + 16 ms + open-card + inv) |
+| `content/cognition/README.md` | 22,384 B | Neuro/Anti-Pop + Non-Inv banner | clean | clean | self-index (7 docs + 16 ms + open-card + inv) |
 | `content/cognition/brain-subsystems-and-bci-catalog.md` | 42,672 B | Neuro/Anti-Pop + Non-Inv banner | clean | clean | content/cognition/README.md |
 | `content/cognition/modular-brain-subsystems-and-evolutionary-timeline.md` | 14,838 B | Neuro/Anti-Pop + Non-Inv banner | clean | clean | content/cognition/README.md |
 | `content/cognition/human-ai-bandwidth-benchmarks.md` | 25,395 B | Neuro/Anti-Pop + Non-Inv banner | clean | clean | content/cognition/README.md |

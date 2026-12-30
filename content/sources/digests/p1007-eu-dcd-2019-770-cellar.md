@@ -21,7 +21,7 @@
 
 ## Linked Canonical Observations
 
-- **Total Linked Rows**: `2` (policy_social_events: `1`, synthesis_findings: `1`)
+- **Total Linked Rows**: `4` (policy_social_events: `1`, synthesis_findings: `1`, blockers: `1`, cross_ring_mechanisms: `1`)
 
 ### Digital Ownership & Consumer Law Events (`policy_social_events`)
 
@@ -30,4 +30,12 @@
 ### Paper XII Synthesis Findings (`synthesis_findings`)
 
 - `find-digital-ownership-revocation-disclosure-without-ownership-ceiling-2026` (`P10.07`, `E3_LEGAL_REGULATORY_RECORD`): The 2024-2026 Disclosure-Without-Ownership Ceiling: Revocable Software Licenses vs. Statutory Counter-Movements
+
+### Structural Progress Blockers (`blockers`)
+
+- `blk/liability-insurability-trust` (ring `2-3`): Legal Liability, Malpractice, Regulatory Clearance, and Insurability
+
+### Cross-Ring Feedback Mechanisms (`cross_ring_mechanisms`)
+
+- `mech-digital-ownership-erosion-sovereign-software-backlash` (`partially_observed`): Digital Ownership Erosion Driving Regulatory Pushback and Local-First Resurgence
 

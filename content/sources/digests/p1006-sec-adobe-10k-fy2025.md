@@ -21,9 +21,13 @@
 
 ## Linked Canonical Observations
 
-- **Total Linked Rows**: `1` (synthesis_findings: `1`)
+- **Total Linked Rows**: `2` (synthesis_findings: `1`, cross_ring_mechanisms: `1`)
 
 ### Paper XII Synthesis Findings (`synthesis_findings`)
 
 - `find-perpetual-to-subscription-fish-curves-revocability-ratchet-and-backlash-bounds-2026` (`P10.06`, `E4_EMPIRICAL_FORENSIC`): Perpetual-to-Subscription Fish Curves, 94.7% Revocability Ratchet, and the Backlash Boundary (1969-2026+)
+
+### Cross-Ring Feedback Mechanisms (`cross_ring_mechanisms`)
+
+- `mech-digital-ownership-erosion-sovereign-software-backlash` (`partially_observed`): Digital Ownership Erosion Driving Regulatory Pushback and Local-First Resurgence
 

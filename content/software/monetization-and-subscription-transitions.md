@@ -162,7 +162,7 @@ A credible scientific audit must steelman genuine welfare gains from recurring c
 
 ## 7. `63`-Source Provenance & OpenAlex Triangulation Summary
 
-- **Total Canonical Sources (`src-p1006-*`)**: **`63/63`** HTTP `200`, SHA-256 verified, non-bare-root (`pathname !== '/'`), non-SPA-shell, zero URL collisions (`dup_urls = 4` exact repo-wide), `storage_mode: 'metadata_only'` (`local_path: null` deferred cleanly to Phase 10 Wave 2 `phase10-cards.ts`).
+- **Total Canonical Sources (`src-p1006-*`)**: **`63/63`** HTTP `200`, SHA-256 verified, non-bare-root (`pathname !== '/'`), non-SPA-shell, zero URL collisions (`dup_urls = 4` exact repo-wide), post-Wave 2 `phase10-cards.ts`: **`63/63` `structured_digest_only` local digests under `content/sources/digests/p1006-*.md`** (within **`3,583/3,583 = 100.0%` global local `.md` coverage**).
 - **OpenAlex `CC0-1.0` Scholarly Corpus (`32/32`)**: **`21,465` cumulative live citations**, mean **`670.8`**, span `1972-04-01` to `2025-11-25` (zero pre-1900 fallback truncation).
 - **Immutable `SEC EDGAR` Archive Filings (`16/16`, `Public-Domain`)**: Fetched sequentially without `Range:` headers (avoiding Bun gzip `ZlibError`). **`data.sec.gov/api/xbrl/companyfacts/` count inside `src-p1006-*` = `0`** (reserved strictly for `P11.01`, mechanically enforced in Validator Pass `4bx`).
 - **Primary Official, Regulatory & Wayback `id_` Docs (`15/15`)**: Replaces Angular SPA shell `ec.europa.eu/commission/presscorner/detail/en/ip_23_3777` (`38` visible chars) with Presscorner JSON API `IP/23/3777` (`11,247`B); anchors WAF-`403` `ftc.gov` and timed-out `blog.unity.com` Sep 2023 posts via verified Wayback `id_` captures (`3,899–13,232` visible chars); zero anti-bot/WAF/CAPTCHA bypasses. Excludes WAF-`403` `investors.broadcom.com` & `investors.autodesk.com`.
@@ -170,15 +170,16 @@ A credible scientific audit must steelman genuine welfare gains from recurring c
 
 ---
 
-## 8. Downstream Handoffs (`P10.07`, `P10.09`, `P11.01–P11.02`)
+## 8. Completed Ring 2C Links & Phase 11 Handoff (`P11.01–P11.02`)
 
-- **`P10.07` (Statutory Laws & Digital Ownership Revocation)**: `data/macro/policy-social-events.jsonl` remains reserved for *Stop Killing Games* EU Citizens' Initiative, California `AB 2426`, and EU Digital Content Directive `2019/770`.
-- **`P10.09` (75-Year Survival Modeling)**: Must model perpetual-to-subscription switching as a **time-varying covariate** (e.g., Mantel-Byar / landmark analysis) to eliminate immortal-time confounding behind the raw `73.7%` vs. `16.0%` active rate gap.
-- **`P11.01–P11.02` (Ring 2D Public SaaS Panel)**: `https://data.sec.gov/api/xbrl/companyfacts/CIK*.json` remains completely collision-free and unreserved for `saas-edgar-panel.ts`. Both linked Paper XII mechanisms (`mech-digital-ownership-erosion-sovereign-software-backlash`, `mech-marginal-code-collapse-saas-oversupply-loop`) stay at `structural_hypothesis` pending `P10.09–P10.10`.
+- **Master Index & Entity Catalog**: [Ring 2C Master Index](./README.md) · [Product Cohort (`296/296`) & Ownership Events (`31/31`) Catalog](./product-cohort-and-ownership-events-catalog.md)
+- **`P10.07` (Complete)**: [digital-ownership-revocation-and-law.md](./digital-ownership-revocation-and-law.md) covers *Stop Killing Games* EU Citizens' Initiative, California `AB 2426`, and EU Digital Content Directive `2019/770` (`31` events, `0/31` `other-*`).
+- **`P10.09` & `P10.10` (Complete)**: [software-survival-and-ownership-regimes.md](./software-survival-and-ownership-regimes.md) models perpetual-to-subscription switching as a time-varying Mantel-Byar covariate (`χ²` collapsing `-91.17%` / `-99.30%`), and [historical-laws-of-software-longevity.md](./historical-laws-of-software-longevity.md) synthesizes `L1–L6`.
+- **`P11.01–P11.02` (Phase 11 Reservation)**: `https://data.sec.gov/api/xbrl/companyfacts/CIK*.json` remains completely reserved for `saas-edgar-panel.ts`. Both linked Paper XII mechanisms (`mech-digital-ownership-erosion-sovereign-software-backlash`, `mech-marginal-code-collapse-saas-oversupply-loop`) were promoted strictly to **`partially_observed`** in Wave 3 (awaiting Phase 11 for `empirically_observed`).
 
 ---
 
-## 9. References (`63/63` `src-p1006-*`, `metadata_only`)
+## 9. References (`63/63` `src-p1006-*`, Wave 2 `structured_digest_only` Digests)
 
 | # | `source_id` | Kind | License | Date | Live Cites |
 | ---: | :--- | :--- | :--- | :---: | ---: |

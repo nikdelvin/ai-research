@@ -21,7 +21,7 @@
 
 ## Linked Canonical Observations
 
-- **Total Linked Rows**: `4` (software_product_cohort: `3`, synthesis_findings: `1`)
+- **Total Linked Rows**: `5` (software_product_cohort: `3`, synthesis_findings: `1`, cross_ring_mechanisms: `1`)
 
 ### Longitudinal Software Product Cohort (`software_product_cohort`)
 
@@ -32,4 +32,8 @@
 ### Paper XII Synthesis Findings (`synthesis_findings`)
 
 - `find-desktop-software-survivorship-reversal-and-perpetual-to-tethered-lockin-2026` (`P10.03`, `E4_EMPIRICAL_FORENSIC`): Balanced 96-Product Desktop/Mainframe/DevTools Cohort (1957-2025) Documents 56.3% Non-Active Turnover & Perpetual-to-Tethered Ownership Ratchet
+
+### Cross-Ring Feedback Mechanisms (`cross_ring_mechanisms`)
+
+- `mech-marginal-code-collapse-saas-oversupply-loop` (`partially_observed`): AI Marginal-Code Collapse, SaaS Oversupply, and Distribution/CAC Saturation
 

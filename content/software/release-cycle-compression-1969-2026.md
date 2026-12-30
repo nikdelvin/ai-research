@@ -167,8 +167,8 @@ Because a product launched in `2023` that dies by `2026` can *only* register a d
 
 ## 8. `90`-Source Provenance Summary, Deviations & Downstream Handoffs
 
-- **Canonical `src-p1008-*` Provenance (`Adapter #78`, `providers.yaml` `#80`)**: **`90/90` HTTP `200`, SHA-256 verified, non-colliding (`dup_urls = 4` exact), non-bare-root (`pathname !== '/'`), non-SPA `metadata_only` sources** (`local_path: null` deferred cleanly to Phase 10 Wave 2 `phase10-cards.ts`):
-  - **`52`** DOI-locked OpenAlex `CC0-1.0` works (`1972-12-01` to `2025-10-14`; exact live SQLite sum **`58,920`** citations, mean **`1,133.1`**).
+- **Canonical `src-p1008-*` Provenance (`Adapter #78`, `providers.yaml` `#80`)**: **`90/90` HTTP `200`, SHA-256 verified, non-colliding (`dup_urls = 4` exact), non-bare-root (`pathname !== '/'`), non-SPA sources** — post-Wave 2 `phase10-cards.ts`: **`90/90` `structured_digest_only` local digests under `content/sources/digests/p1008-*.md`** (within **`3,583/3,583 = 100.0%` global local `.md` coverage**):
+  - **`52 / 54`** scholarly papers OpenAlex `CC0-1.0` cited (`1972-12-01` to `2025-10-14`; exact live SQLite sum **`58,920`** citations, mean **`1,133.1`**; Conway 1968 & Royce 1970 honestly `null`).
   - **`2`** direct official PDFs (`%PDF-` verified): Royce `1970` WESCON (`royce1970.pdf`) and **FAA `AC 20-115D`** (`AC_20-115D.pdf`, `511,369`B).
   - **`2`** Wayback `id_` captures for Cloudflare-`403` `gitclear.com` (`2024`/`2025`; live `gitclear.com` banned by Pass `4bz`).
   - **`2`** MediaWiki API `CC-BY-SA-4.0` batches (`12/12` full non-redirect articles; `Google_Chrome` and `Adobe_Photoshop` replace missing/redirect version-history titles).
@@ -179,15 +179,16 @@ Because a product launched in `2023` that dies by `2026` can *only* register a d
   3. All `4` `dora.dev` pages declare **`CC BY 4.0`** (`CC-BY-4.0`) in their live footer (updated from `CC-BY-NC-SA-4.0`).
   4. `src-p1008-doc-chm-1968-software-crisis` title updated to accurately reflect page contents (*Dijkstra GO TO, CICS, Apollo AGC, Floppy & NLS Demo*); NATO 1968 is anchored in MediaWiki Batch 2.
 - **Excluded Already-Canonical URLs (`13`, prose cross-reference only)** and **Banned Wrong-Paper DOI Traps (`4`)**: Enforced mechanically in `packages/pipeline/test/software-release-cycles.test.ts` (`data.sec.gov/api/xbrl/companyfacts/` reserved for `P11.01`, `x.com` `vis=0` Wayback SPA shell excluded, expired-TLS `homepages.cs.ncl.ac.uk` excluded).
-- **Downstream Handoffs**:
-  - **`P10.09`** (`software-history.ts`): Stratify Kaplan-Meier survival & hazard ratios across `initial_distribution_model`, `is_ai_native_2022_plus_flag`, and era class — explicitly controlling the `1.80 yr` right-censoring artifact and immortal-time bias from `P10.06`.
-  - **`P10.10`**: Calibrate Ring 2C historical laws and decide whether `mech-marginal-code-collapse-saas-oversupply-loop` / `mech-digital-ownership-erosion-sovereign-software-backlash` advance past `structural_hypothesis`.
+- **Completed Ring 2C Links & Downstream Handoffs**:
+  - **Master Index & Entity Catalog**: [Ring 2C Master Index](./README.md) · [Product Cohort (`296/296`) & Ownership Events (`31/31`) Catalog](./product-cohort-and-ownership-events-catalog.md)
+  - **`P10.09` (Complete)**: [software-survival-and-ownership-regimes.md](./software-survival-and-ownership-regimes.md) (`software-history.ts`) stratifies Kaplan-Meier survival & hazard ratios across `launch_epoch`, `initial_ownership_regime`, and `is_ai_native_2022_plus_flag`.
+  - **`P10.10` (Complete)**: [historical-laws-of-software-longevity.md](./historical-laws-of-software-longevity.md) calibrates `L5`; Wave 3 promoted both `mech-marginal-code-collapse-saas-oversupply-loop` and `mech-digital-ownership-erosion-sovereign-software-backlash` strictly to **`partially_observed`** (`18` `src-p10*` IDs each).
   - **`P11.04`**: Test enterprise *build-vs.-buy* substitution claims against the prototype-vs.-production verification wall documented here.
-  - **`P12.11`**: Generate Paper X statistical figures directly from SQLite Views `#77–#79` and `pricing_perf`/`sociology_indicators`/`v_ecological_ground_truth`.
+  - **`P12.11`**: Generate Paper X statistical figures directly from SQLite Views `#77–#80` and `pricing_perf`/`sociology_indicators`/`v_ecological_ground_truth`.
 
 ---
 
-## 9. References (`src-p1008-*`, `metadata_only`, `n = 90`)
+## 9. References (`src-p1008-*`, Wave 2 `structured_digest_only` Digests, `n = 90`)
 
 | # | `source_id` | Kind | License | Published | Cites | Title | URL |
 | :---: | :--- | :--- | :--- | :---: | ---: | :--- | :--- |

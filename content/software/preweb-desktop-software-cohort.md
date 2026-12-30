@@ -6,9 +6,9 @@
 
 ## 1. Scope, Segment Purity & Anti-Survivorship Design
 
-`P10.03` populates Cohort 1 of `data/software/product-cohort.jsonl` (`0 → 96` rows) strictly inside `segment: 'desktop_creative_os_devtools'`, leaving B2B web SaaS (`b2b_web_saas`) for `P10.04` and games/storefronts/OSS commons (`games_drm_storefronts`, `oss_local_first`) for `P10.05`. Data ingestion executes deterministically through zero-auth Adapter `#73` (`software-cohort-desktop`), linked `100.0%` (`96/96`) to canonical vendor entities in `data/registries/orgs.yaml` (`357 → 409`, adding the additive `org_type: 'software_vendor'` enum across `52` new software publishers and reusing `11` existing product-vendor orgs, including `7` live-verified `10`-digit `sec_cik` identifiers).
+`P10.03` populates Cohort 1 of `data/software/product-cohort.jsonl` (`0 → 96` rows) strictly inside `segment: 'desktop_creative_os_devtools'`, leaving B2B web SaaS (`b2b_web_saas`) for `P10.04` and games/storefronts/OSS commons (`games_drm_storefronts`, `oss_local_first`) for `P10.05`. Data ingestion executes deterministically through zero-auth Adapter `#73` (`software-cohort-desktop`), linked `100.0%` (`96/96`) to canonical vendor entities in `data/registries/orgs.yaml` (step-time `357 → 409`; **live post-Wave 1: `569` canonical orgs**, adding the additive `org_type: 'software_vendor'` enum across `52` new software publishers and reusing `11` existing product-vendor orgs, including `7` live-verified `10`-digit `sec_cik` identifiers).
 
-Every product cites `>= 2` isolated, non-bare-root (`pathname !== '/'`), HTTP `200`, SHA-256-verified `src-p1003-*` `metadata_only` sources (`sources: 3,007 → 3,065`, `0` new URL collisions preserving `dup_urls = 4` exact): `12` DOI-locked OpenAlex `CC0-1.0` software-history and platform-economics papers (`14,802` cumulative citations), `13` sequentially fetched SEC EDGAR `submissions/CIK*.json` records, `27` official vendor/regulator/Wayback Machine primary notices (zero TLS/WAF bypasses), and `6` Wikimedia-UA-paced Wikipedia MediaWiki API `CC-BY-SA-4.0` verification batches confirming `91` unique non-disambiguation titles (`0` missing, `0` redirects).
+Every product cites `>= 2` isolated, non-bare-root (`pathname !== '/'`), HTTP `200`, SHA-256-verified `src-p1003-*` sources (step-time `metadata_only` across `3,007 → 3,065`; **post-Wave 2 `phase10-cards.ts`: `1` verbatim `MIT` open-card [`p1003-adobe-brackets-eol.md`](../sources/open-cards/p1003-adobe-brackets-eol.md) + `57` `structured_digest_only` digests = `58/58` local `.md`**, within **`3,583/3,583 = 100.0%` global coverage**, `0` new URL collisions preserving `dup_urls = 4` exact): `12/12` DOI-locked OpenAlex `CC0-1.0` software-history and platform-economics papers (`14,802` cumulative citations), `13` sequentially fetched SEC EDGAR `submissions/CIK*.json` records, `27` official vendor/regulator/Wayback Machine primary notices (zero TLS/WAF bypasses), and `6` Wikimedia-UA-paced Wikipedia MediaWiki API `CC-BY-SA-4.0` verification batches confirming `91` unique non-disambiguation titles (`0` missing, `0` redirects).
 
 ### Live SQLite Cohort Summary (`v_software_product_cohort`, `n = 96`, `1957–2025`)
 
@@ -52,7 +52,7 @@ Every product cites `>= 2` isolated, non-bare-root (`pathname !== '/'`), HTTP `2
 | `ai_era` | 1 | 0 | 4 | **5** |
 | **All Cohort 1** | **35 (36.5%)** | **40 (41.7%)** | **21 (21.9%)** | **96** |
 
-*Note on zero grand-mean pooling*: raw decade means above are unadjusted right-censored snapshots (a `2024` launch can only observe `0–2` years of mortality, whereas a `1980s` launch observes `37–46` years). Proper Kaplan-Meier hazard estimation is deferred to `P10.09` once Cohorts 2 and 3 join this panel.
+*Note on zero grand-mean pooling*: raw decade means above are unadjusted right-censored snapshots (a `2024` launch can only observe `0–2` years of mortality, whereas a `1980s` launch observes `37–46` years). Proper Kaplan-Meier hazard estimation across all `296` products is implemented in [`P10.09`](./software-survival-and-ownership-regimes.md) (`v_software_survival_panel`, View `#80`).
 
 ---
 
@@ -86,17 +86,18 @@ Across the `96`-product panel, **`53` (`55.2%`) changed distribution model** and
 
 ---
 
-## 5. Handoff to `P10.04`–`P10.09` & Mechanism Discipline
+## 5. Completed Ring 2C Links & Wave 3 Mechanism Status
 
-- **`P10.04`** adds Cohort 2 (`b2b_web_saas`, `~100–130` web SaaS, mobile, and `2022–2026+` AI-era apps) without overlapping any of these `96` `desktop_creative_os_devtools` product IDs.
-- **`P10.05`** adds Cohort 3 (`games_drm_storefronts` & `oss_local_first`, `~60–80` products), enabling balanced cross-segment comparison against offline perpetual/open-source baselines.
-- **`P10.06` & `P10.07`** deep-dive monetization transitions (using IBM `1969`, Adobe CC `2013`, Office `365`, AutoCAD `2016`, Broadcom/VMware `2023`, and Unity `2023–2024` as anchors) and statutory revocation counter-movements.
-- **`P10.09`** fits segment-stratified Kaplan-Meier survival curves and right-censored hazard ratios across the full `240–310` cohort.
-- Both linked Paper XII mechanisms (`mech-digital-ownership-erosion-sovereign-software-backlash` and `mech-marginal-code-collapse-saas-oversupply-loop`) remain at **`structural_hypothesis`** pending `P10.04–P10.09` completion.
+- **Master Index & Entity Catalog**: [Ring 2C Master Index](./README.md) · [Product Cohort (`296/296`) & Ownership Events (`31/31`) Catalog](./product-cohort-and-ownership-events-catalog.md)
+- **`P10.04` (Complete)**: [web-saas-mobile-ai-cohort.md](./web-saas-mobile-ai-cohort.md) (`120` `b2b_web_saas` rows, zero overlap).
+- **`P10.05` (Complete)**: [games-drm-and-local-first-cohort.md](./games-drm-and-local-first-cohort.md) (`40` `games_drm_storefronts` + `40` `oss_local_first` rows).
+- **`P10.06` & `P10.07` (Complete)**: [monetization-and-subscription-transitions.md](./monetization-and-subscription-transitions.md) and [digital-ownership-revocation-and-law.md](./digital-ownership-revocation-and-law.md) (`31` events, `0/31` `other-*`).
+- **`P10.09` & `P10.10` (Complete)**: [software-survival-and-ownership-regimes.md](./software-survival-and-ownership-regimes.md) and [historical-laws-of-software-longevity.md](./historical-laws-of-software-longevity.md).
+- **Wave 3 Mechanism Status**: Both linked Paper XII mechanisms (`mech-digital-ownership-erosion-sovereign-software-backlash` and `mech-marginal-code-collapse-saas-oversupply-loop`) were promoted strictly to **`partially_observed`** in Phase 10 Convergence Wave 3 (`18` verified `src-p10*` IDs each), awaiting Phase 11 (`saas_market_panel` & `post_ai_archetypes`) before `empirically_observed`.
 
 ---
 
-## 6. Key Primary Sources (`src-p1003-*`, `metadata_only`)
+## 6. Key Primary Sources (`src-p1003-*`, Wave 2: `1` Open-Card + `57` Digests)
 
 - **OpenAlex `CC0-1.0` History & Platform Economics (`12` works, `14,802` cites)**: `Bresnahan & Greenstein 1999` (`W2112390372`), `Grad 2002` (`W2168079837`), `Haigh 2002` (`W2152040673`), `Liebowitz & Margolis 1994` (`W2031698600`), `Gawer & Cusumano 2013` (`W1900470919`), `Evans, Hagiu & Schmalensee 2006` (`W4232853886`), `Rochet & Tirole 2006` (`W2129998937`), `Katz & Shapiro 1994` (`W2172169275`), `Bresnahan & Yin 2006` (`W1007572407`), `Zhang & Seidmann 2009` (`W2169798741`), `Choudhary 2007` (`W1975680228`), `Schilling 2002` (`W2027039996`).
 - **SEC EDGAR `submissions/CIK*.json` (`13` issuers, `Public-Domain`)**: IBM, Microsoft, Apple, Oracle, Broadcom, Synopsys, Cadence, Adobe, Autodesk, Intuit, Unity, SAP, and Figma.

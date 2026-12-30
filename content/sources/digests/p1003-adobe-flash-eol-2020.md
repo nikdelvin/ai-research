@@ -21,7 +21,7 @@
 
 ## Linked Canonical Observations
 
-- **Total Linked Rows**: `2` (software_product_cohort: `1`, milestones: `1`)
+- **Total Linked Rows**: `3` (software_product_cohort: `1`, milestones: `1`, cross_ring_mechanisms: `1`)
 
 ### Longitudinal Software Product Cohort (`software_product_cohort`)
 
@@ -30,4 +30,8 @@
 ### Timeline Milestones (`milestones`)
 
 - `2020-12-31` `ms-2020-12-adobe-flash-player-eol-killswitch`: Adobe Flash Player Reaches End-of-Life With Runtime Content Blocking
+
+### Cross-Ring Feedback Mechanisms (`cross_ring_mechanisms`)
+
+- `mech-digital-ownership-erosion-sovereign-software-backlash` (`partially_observed`): Digital Ownership Erosion Driving Regulatory Pushback and Local-First Resurgence
 

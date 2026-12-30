@@ -923,10 +923,23 @@
     Lower code-generation cost expands product supply faster than buyer attention and IT budgets, eroding per-seat
     pricing power, compressing net dollar retention on low-moat tools, and pushing competition into paid acquisition,
     ecosystem bundling, and outcome-based or local-first pricing transitions.
-  quantified_elasticity_or_threshold: null
+  quantified_elasticity_or_threshold: >-
+    Supply-side explosion across 1,004 v_software_supply_series rows (13 registries, 54 disjoint metrics, 1948-2026):
+    SWH blobs 7.78x (4.14B->32.24B) & origins 5.75x (81.66M->469.35M), Cargo 4.29x (100,623->431,564), Steam 3.05x
+    (11,427->34,858; median lifetime USD 642, 54.86% < USD 1k), GitHub public repos 2.91x (33.29M->96.94M), Chrome Web
+    Store 2.41x (138,186->333,263; 80% < 100 users), PyPI 2.25x (425,139->956,933), and npm 2.15x (2.23M->4.79M;
+    ecosyste.ms +31.24% unpublished/spam wedge) versus gatekept controls (Apple 24.85%-27.53% rejections, Google Play
+    1.32M purge / -40.04% trough, Linux 4-6 mainline releases/yr, Debian ~2 yr stable). Paired with P2.06 681.8x-865.8x
+    API deflation & SO Q&A -99.32% against prototype-vs-production verification walls (METR early-2025 -18.8% / +38.8 pp
+    perception gap, DORA 2024 -7.2% delivery stability, GitClear 4x code clones, SO trust 43.0%->33%). Cohort n=296
+    (pooledSoftwareSurvivalScore=null): b2b_web_saas S(20)=0.5189 (Cox Efron HR=1.7569, p=0.0175 vs desktop 0.6666);
+    ai_native_2022_plus (n=32, maxT=4) S(3)=0.8138 / S(4)=0.6781 vs 2008-2021 web/mobile 0.9240 / 0.8624 (tau=4
+    chi2=3.8417, p=0.0500); Mantel-Byar switch collapse -91.17% (n=98) / -99.30% (n=100). Remains partially_observed
+    awaiting buyer-side saas_market_panel = 0 in Phase 11 (P11.01-P11.09).
   linked_blocker_ids:
     - blk/verification-gap
     - blk/liability-insurability-trust
+    - blk/static-data-exhaustion
   favors_regime_ids:
     - regime-b-jagged-tool-ai
     - regime-e-bubble-reset-digestion
@@ -936,8 +949,27 @@
     Steelmanned incumbent defenses persist via SOC2/HIPAA/FedRAMP compliance liability, multi-year ERP switching
     costs, curated proprietary systems of record, integrated cloud suites, and Jevons-style demand expansion for
     bespoke internal and vertical software rather than uniform revenue destruction across public SaaS vendors.
-  empirical_status: structural_hypothesis
-  source_ids: []
+    Strictly academic economic research — never financial or investment advice.
+  empirical_status: partially_observed
+  source_ids:
+    - src-p1001-gamalytic-steam-stats
+    - src-p1001-steamworks-yir-2025
+    - src-p1002-github-search-annual-2008-2026
+    - src-p1002-swh-counters-2026
+    - src-p1002-crates-summary-live-2026
+    - src-p1002-npm-replicate-live-2026
+    - src-p1002-ecosystems-npm-2026
+    - src-p1002-apple-transparency-2024
+    - src-p1002-appbrain-android-2026
+    - src-p1002-chromestats-live-2026
+    - src-p1003-oa-rochet-tirole-2006
+    - src-p1004-galactica-arxiv-2022
+    - src-p1008-doc-dora-2024-report
+    - src-p1008-wb-gitclear-2025-clones
+    - src-p1008-doc-so-survey-2025-ai
+    - src-p1009-oa-suissa-2008
+    - src-p1010-oa-teece-1986
+    - src-p1010-oa-jacobides-cennamo-gawer-2018
 
 - id: mech-digital-ownership-erosion-sovereign-software-backlash
   name: Digital Ownership Erosion Driving Regulatory Pushback and Local-First Resurgence
@@ -963,7 +995,19 @@
     Vendor lock-in and unilateral revocability amplify user loss aversion and control-stress responses, shifting
     marginal adopters and regulators toward digital-ownership disclosure mandates, open-core self-hosting, CRDT
     local-first apps, and sovereign consumer-hardware runtimes.
-  quantified_elasticity_or_threshold: null
+  quantified_elasticity_or_threshold: >-
+    View #80 v_software_survival_panel (n=296, 105 terminal deaths, pooledSoftwareSurvivalScore=null): one-way
+    cloud_revocable ratchet across launch epochs 8.33% (1948-1989) -> 39.36% (1990-2007) -> 67.86% (2008-2021) ->
+    85.71% (2022-2026; +77.38 pp / 10.29x), with 64/132 (48.48%) initially offline/OSS products migrating rightward vs.
+    0/126 cloud->offline reversals. Exogenous t=0 ownership S(20): init_offline_or_oss_perpetual 0.6733 (n=132) >
+    init_bundled_or_drm 0.5618 (n=38) > init_cloud_mobile_ai 0.4832 (n=126; Cox Efron HR=1.9418, p=0.0025).
+    User-utility survival: 0/10 natively playable terminal cloud_revocable games vs. 10/11 continued terminal OSS
+    lineages (8 forks + OpenJDK + CNCF), plus Valkey fork & Redis AGPLv3 return. Audited GAAP fish curves: Adobe
+    FY14 -65.0% OpInc -> FY25 $23.769B/$8.706B; Autodesk FY18 -$509.1M -> FY26 $7.206B/$1.578B; Broadcom/VMware +148%
+    FY24 OpInc; Unity -17.1% FY24 rev & Sep 2024 Runtime Fee cancellation. View #79 (31 events: 13 EULA/shutdown +
+    18 statutory/judicial, 0/31 other-*, 569 orgs): EC C(2026) 4110 / IP/26/1369 (1,294,188 ECI sigs) disclosure-without-
+    ownership ceiling, CA AB 2426, EU DCD 2019/770, UsedSoft vs. Vernor/ReDigi. Remains partially_observed awaiting
+    post_ai_archetypes = 0 in Phase 11 (P11.05-P11.09).
   linked_blocker_ids:
     - blk/liability-insurability-trust
   favors_regime_ids:
@@ -975,6 +1019,24 @@
     Cloud subscriptions deliver genuine offsetting value: continuous security patching, cross-device sync, zero
     local-hardware CapEx, collaborative real-time editing, lower upfront entry prices, and hosted inference for
     heavy models that exceed typical consumer devices. Structural backlash explanations remain academic analysis only
-    and never imply investment advice.
-  empirical_status: structural_hypothesis
-  source_ids: []
+    and never financial or investment advice.
+  empirical_status: partially_observed
+  source_ids:
+    - src-p1003-adobe-flash-eol-2020
+    - src-p1005-google-stadia-eol
+    - src-p1005-ubisoft-the-crew-wb
+    - src-p1005-valkey-lf-press
+    - src-p1005-redis-agpl-2025
+    - src-p1005-gog-preservation
+    - src-p1006-sec-adobe-10k-fy2025
+    - src-p1006-sec-autodesk-10k-fy2026
+    - src-p1006-sec-broadcom-10k-fy2025
+    - src-p1006-sec-unity-10k-fy2024
+    - src-p1006-oa-coase-1972-durability
+    - src-p1006-oa-shapiro-2011-crdt
+    - src-p1007-ec-skg-c2026-4110-pdf
+    - src-p1007-ca-ab2426-statute
+    - src-p1007-eu-dcd-2019-770-cellar
+    - src-p1007-cjeu-usedsoft-c128-11
+    - src-p1007-ca9-vernor-autodesk-2010
+    - src-p1009-oa-avelino-2019-abandonment
