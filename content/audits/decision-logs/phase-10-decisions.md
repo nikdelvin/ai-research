@@ -1,6 +1,6 @@
 # Phase 10 Autonomous `/grill-me` Decision Log
 
-> **Total Logged Decisions**: `25` across `5` step(s) · **User Overrides Applied**: `0` · **Schema-Impacting Choices**: `0`  
+> **Total Logged Decisions**: `30` across `6` step(s) · **User Overrides Applied**: `0` · **Schema-Impacting Choices**: `0`  
 > **Audit Policy**: Every architectural, schema, inclusion, or methodology fork encountered during autonomous Phase 10 execution is recorded here with all options considered, the auto-selected `(Recommended)` choice, and its scientific rationale. Reply on the Phase 10 Gmail thread with `OVERRIDE <STEP_ID>: <instruction>` or `REDO <STEP_ID>` to revise any choice.
 
 ## `P10.01` (5 decisions)
@@ -287,4 +287,61 @@
 - **Chosen Option**: (Recommended) Upgrade View #78 in place (78 SQL / 79 JSON unchanged) with is_offline_perpetual_flag and is_sovereign_or_oss_flag, append Validator Pass 4bw (6 guards + negative tests), author content/software/games-drm-and-local-first-cohort.md (>= 4,000B), append Finding #105 (empirical_law, strictly src-p1005-* isolated), keep mechanisms.yaml at structural_hypothesis, and update ATTRIBUTION.md, AGENTS.md §6, and ROADMAP.md (P10.05 [x]) in Tick 2.
 - **Rationale**: Keeping View #78 unified gives P10.09 and Lens 12 one Kaplan-Meier-ready table over all 296 rows across all 4/4 segments, while Pass 4bw mechanically locks dual-segment anti-survivorship, honest 0 cloud_revocable OSS rows, non-bare-root provenance, and 100% citation linkage immediately in CI.
 - **Affected Files**: `packages/cli/src/db-builder.ts`, `packages/cli/src/validator.ts`, `packages/cli/test/pipeline.test.ts`, `content/software/games-drm-and-local-first-cohort.md`, `data/synthesis/findings.jsonl`, `ATTRIBUTION.md`, `AGENTS.md`, `ROADMAP.md`
+
+## `P10.06` (5 decisions)
+
+### P10.06-Q1: Scope boundary, locked 67-table manifest, View #78 preservation & narrow vs. broad switch reconciliation
+- **Recorded**: `2026-12-30T11:32:00Z` · **Reversibility**: `easy`
+- **Question**: Should P10.06 leave the 67-table manifest, SQLite View #78, orgs.yaml, policy_social_events, saas_market_panel, and mechanisms.yaml untouched while reconciling View #78's narrow perpetual_to_subscription_flag = 1 (26) against the broader perpetual_owned | perpetual_plus_maintenance -> recurring transition set (38)?
+- **Options Considered**:
+  - (Recommended) Keep DATASET_MANIFEST.length === 67 (62/67 populated), software_product_cohort (296), software_supply_series (1,004), orgs (559), policy_social_events (reserved for P10.07), saas_market_panel (0, reserved for P11.01-P11.02), mechanisms.yaml (10, structural_hypothesis), and db-builder.ts (78 SQL / 79 JSON views) byte-untouched; reconcile narrow (26) vs. broad (38; 36/38 = 94.7% non-sovereign) switches with pooledMonetizationExtractionScore: null. **[CHOSEN]**
+  - Modify packages/cli/src/db-builder.ts to add a new view or extra column inside P10.06, needlessly churning pipeline.test.ts ahead of P10.09.
+  - Populate policy_social_events or saas_market_panel early inside P10.06, overlapping P10.07 and P11.01.
+- **Chosen Option**: (Recommended) Keep DATASET_MANIFEST.length === 67 (62/67 populated), software_product_cohort (296), software_supply_series (1,004), orgs (559), policy_social_events (reserved for P10.07), saas_market_panel (0, reserved for P11.01-P11.02), mechanisms.yaml (10, structural_hypothesis), and db-builder.ts (78 SQL / 79 JSON views) byte-untouched; reconcile narrow (26) vs. broad (38; 36/38 = 94.7% non-sovereign) switches with pooledMonetizationExtractionScore: null.
+- **Rationale**: Every flagship vendor org already exists in orgs.yaml (559 rows, 110 with sec_cik, including canva and serif-europe) and View #78 already supports exact SQL decomposition across all 296 cohort rows. Holding policy_social_events for P10.07, saas_market_panel for P11.01-P11.02, and mechanism upgrades for P10.09-P10.10 preserves clean step isolation across Phases 10 and 11.
+- **Affected Files**: `content/software/monetization-and-subscription-transitions.md`, `packages/cli/src/validator.ts`
+
+### P10.06-Q2: Clean SEC EDGAR URL isolation from P11.01 via immutable historical 10-K/8-K filings
+- **Recorded**: `2026-12-30T11:32:00Z` · **Reversibility**: `easy`
+- **Question**: How should P10.06 cite audited SEC financials for Adobe, Autodesk, Microsoft, Broadcom/VMware, Unity, Atlassian, Intuit, and IBM without colliding with P11.01's data.sec.gov/api/xbrl/companyfacts/ panel?
+- **Options Considered**:
+  - (Recommended) Reserve data.sec.gov/api/xbrl/companyfacts/CIK*.json strictly for P11.01 (enforced mechanically in Pass 4bx), and anchor P10.06 exclusively to 16 immutable HTTP 200 historical www.sec.gov/Archives/edgar/data/... 10-K/8-K HTML filings preserving dup_urls = 4 exact. **[CHOSEN]**
+  - Ingest data.sec.gov/api/xbrl/companyfacts/CIK*.json directly inside P10.06, creating URL-collision debt for P11.01 and mutable live-JSON SHAs.
+  - Cite secondary press summaries instead of primary audited SEC EDGAR 10-K/8-K filings.
+- **Chosen Option**: (Recommended) Reserve data.sec.gov/api/xbrl/companyfacts/CIK*.json strictly for P11.01 (enforced mechanically in Pass 4bx), and anchor P10.06 exclusively to 16 immutable HTTP 200 historical www.sec.gov/Archives/edgar/data/... 10-K/8-K HTML filings preserving dup_urls = 4 exact.
+- **Rationale**: Historical 10-K/8-K archive URLs never mutate once filed, yielding permanently stable SHA-256 provenance while keeping companyfacts JSON endpoints completely collision-free for Ring 2D's P11.01 automated XBRL panel.
+- **Affected Files**: `packages/pipeline/src/adapters/software-monetization-forensics.ts`, `packages/cli/src/validator.ts`
+
+### P10.06-Q3: Zero-auth Adapter #76 (software-monetization-forensics.ts), 63 live-verified src-p1006-* sources & providers.yaml #78
+- **Recorded**: `2026-12-30T11:32:00Z` · **Reversibility**: `easy`
+- **Question**: How should P10.06 ingest and validate provenance given WAF-403 blocks (ftc.gov, investors.broadcom.com, investors.autodesk.com), the EC Presscorner Angular SPA shell, timed-out blog.unity.com posts, 7 already-canonical OpenAlex papers, and 8 wrong-paper DOI traps?
+- **Options Considered**:
+  - (Recommended) Build zero-auth Adapter #76 (software-monetization-forensics.ts) with p1006- cache slugs and providers.yaml #78 (77 -> 78), emitting JSONL-only (63 live-verified non-colliding non-bare-root non-SPA src-p1006-* metadata_only sources [32 OA 21,465 cites + 16 SEC + 15 primary/regulatory/Wayback], 1 PRISMA paper_10 log; dup_urls = 4 exact), 7 canonical OA exclusions, 8 banned DOI traps, and 0-diff offline replay. **[CHOSEN]**
+  - Hand-append sources.jsonl without an adapter or offline replay test, breaking repo-wide V02 replay standards.
+  - Attempt bypasses on WAF-403 ftc.gov / investors.broadcom.com / investors.autodesk.com or duplicate already-canonical OpenAlex works.
+- **Chosen Option**: (Recommended) Build zero-auth Adapter #76 (software-monetization-forensics.ts) with p1006- cache slugs and providers.yaml #78 (77 -> 78), emitting JSONL-only (63 live-verified non-colliding non-bare-root non-SPA src-p1006-* metadata_only sources [32 OA 21,465 cites + 16 SEC + 15 primary/regulatory/Wayback], 1 PRISMA paper_10 log; dup_urls = 4 exact), 7 canonical OA exclusions, 8 banned DOI traps, and 0-diff offline replay.
+- **Rationale**: All 63 endpoints passed live HTTP 200 verification on 2026-12-30 with 0 collisions, 0 bare-root paths, 0 SPA shells (3,915-13,293 visible HTML chars; 11,247B EC API JSON), and 0 anti-bot bypasses. Wrapping ingestion in Adapter #76 guarantees repeatable 0-diff offline replay under V02.
+- **Affected Files**: `packages/pipeline/src/adapters/software-monetization-forensics.ts`, `packages/pipeline/src/index.ts`, `packages/pipeline/src/rate-limiter.ts`, `packages/pipeline/test/software-monetization-forensics.test.ts`, `data/registries/providers.yaml`, `data/observations/sources.jsonl`, `data/audits/prisma-logs.jsonl`
+
+### P10.06-Q4: Seven-case switch forensics, immortal-time control & six-pillar steelmanned cloud/subscription counter-evidence
+- **Recorded**: `2026-12-30T11:32:00Z` · **Reversibility**: `easy`
+- **Question**: How should the dossier balance historical switch forensics against genuine cloud/subscription benefits and statistical selection bias inside v_software_product_cohort (28/38 = 73.7% active among switchers vs. 8/50 = 16.0% active among perpetual stayers)?
+- **Options Considered**:
+  - (Recommended) Anchor all 7 ROADMAP.md regimes (1969-2026+) in audited SEC 10-K/8-K fish-curve financials plus JetBrains/ONCE/Affinity hybrid counter-models, steelman all 6 counter-evidence pillars (incl. immortal-time confounding behind 73.7% vs. 16.0% active rates, patching, CapEx, OT/CRDT, Coase quality, cloud/AI COGS), and enforce bidirectional falsification and non-investment-advice boundaries. **[CHOSEN]**
+  - Frame perpetual-to-subscription conversion purely as monopolistic rent extraction without steelmanning patching, CapEx reduction, multiplayer sync, or immortal-time confounding.
+  - Omit audited SEC financial troughs and report only qualitative anecdotes.
+- **Chosen Option**: (Recommended) Anchor all 7 ROADMAP.md regimes (1969-2026+) in audited SEC 10-K/8-K fish-curve financials plus JetBrains/ONCE/Affinity hybrid counter-models, steelman all 6 counter-evidence pillars (incl. immortal-time confounding behind 73.7% vs. 16.0% active rates, patching, CapEx, OT/CRDT, Coase quality, cloud/AI COGS), and enforce bidirectional falsification and non-investment-advice boundaries.
+- **Rationale**: Products that survived into the 2011-2024 subscription window had already cleared decades of early mortality, so raw active-rate gaps (73.7% vs 16.0%) would mislead readers without explicit immortal-time-bias correction. Auditing real GAAP fish curves alongside peer-reviewed patching, CapEx, and OT/CRDT literature fulfills AGENTS.md §3 Stage 4 rigor.
+- **Affected Files**: `content/software/monetization-and-subscription-transitions.md`, `data/synthesis/findings.jsonl`
+
+### P10.06-Q5: Validator Pass 4bx, Paper XII Finding #106 (cross_ring_paradox, strict src-p1006-* isolation) & handoffs
+- **Recorded**: `2026-12-30T11:32:00Z` · **Reversibility**: `easy`
+- **Question**: How should P10.06 enforce provenance, anti-collision, and counter-evidence hygiene mechanically in CI while protecting offline replay across all 75 prior adapters?
+- **Options Considered**:
+  - (Recommended) Append Validator Pass 4bx (6 guards + negative tests), author content/software/monetization-and-subscription-transitions.md (>= 6,000B), append Finding #106 (cross_ring_paradox, strictly 63/63 src-p1006-* isolated), hand off cleanly to P10.07/P10.09/P11.01, and update ATTRIBUTION.md, AGENTS.md §6, and ROADMAP.md (P10.06 [x]) in Tick 2. **[CHOSEN]**
+  - Cite src-p1003-*/src-p1004-* directly inside Finding #106's source_ids, risking cross-phase card-adapter drift.
+  - Defer Pass 4bx and Finding #106 until P10.10.
+- **Chosen Option**: (Recommended) Append Validator Pass 4bx (6 guards + negative tests), author content/software/monetization-and-subscription-transitions.md (>= 6,000B), append Finding #106 (cross_ring_paradox, strictly 63/63 src-p1006-* isolated), hand off cleanly to P10.07/P10.09/P11.01, and update ATTRIBUTION.md, AGENTS.md §6, and ROADMAP.md (P10.06 [x]) in Tick 2.
+- **Rationale**: Strict src-p1006-* isolation matches P10.01-P10.05 and keeps every existing card-adapter replay deterministic (0 diff). Pass 4bx mechanically enforces the P11.01 companyfacts ban, 63/63 citation linkage, dossier anchors, encoding/hygiene, and non-investment-advice discipline on every CI run.
+- **Affected Files**: `packages/cli/src/validator.ts`, `packages/cli/test/pipeline.test.ts`, `content/software/monetization-and-subscription-transitions.md`, `data/synthesis/findings.jsonl`, `ATTRIBUTION.md`, `AGENTS.md`, `ROADMAP.md`
 
