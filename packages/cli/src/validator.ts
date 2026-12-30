@@ -21490,6 +21490,414 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     }
   }
 
+  // Pass 4ca: Ring 2C P10.09 75-Year Software Survival Curves, Hazard Rates & Ownership-Revocability Regimes (6 guards)
+  const p4caSources = parsed.sources.filter(
+    (r) => typeof r.source_id === 'string' && r.source_id.startsWith('src-p1009-oa-')
+  )
+  const p4caFindings = parsed.synthesis_findings.filter((r) => r.step_id === 'P10.09')
+  if (p4caSources.length > 0 || p4caFindings.length > 0) {
+    const p4caHexShaRe = /^[0-9a-f]{64}$/
+    const p4caRepeatedShaRe = /^(.)\1{63}$/
+    const p4caBashDollarRe = /(?:^|[\s(])[+-]?\.\d+[BMKT]\b/
+    const p4caLocalUriRe = /file:\/\/\/(?:Users|home)\//i
+    const p4caAdviceRe =
+      /\b(?:buy rating|price target|strong buy|guaranteed return|stock pick|portfolio recommendation)\b|(?<!\b(?:not|never|no|nor)\s+)(?<!\b(?:financial|trading)\s+or\s+)(?<!non-)\b(?:financial|investment)\s+advice\b/i
+    const p4caOpenAlexRe = /^https:\/\/api\.openalex\.org\/works\/W\d+$/
+    const p4caRequiredMechs = [
+      'mech-marginal-code-collapse-saas-oversupply-loop',
+      'mech-digital-ownership-erosion-sovereign-software-backlash'
+    ] as const
+    const p4caRequiredBlockers = ['blk/verification-gap', 'blk/liability-insurability-trust'] as const
+    const p4caRequiredAnchors = [
+      'Kaplan-Meier',
+      'Mantel-Byar',
+      'Aalen-Johansen',
+      'Cox',
+      'Left-Truncation',
+      'Ratchet',
+      'Counter-Evidence',
+      'Falsification',
+      'P10.10'
+    ] as const
+
+    const p4caFindingCitedIds = new Set<string>()
+    const p4caUrlCounts = new Map<string, number>()
+    for (const s of parsed.sources) {
+      const u = typeof s.canonical_url === 'string' ? s.canonical_url : ''
+      if (u) p4caUrlCounts.set(u, (p4caUrlCounts.get(u) ?? 0) + 1)
+    }
+
+    // Guard 2 & Guard 3: Paper XII Finding #109 isolation, depth, mechanism/blocker links, hygiene & non-investment-advice
+    if (p4caFindings.length === 0) {
+      errors.push({
+        pass: 'policy',
+        table: 'synthesis_findings',
+        location: loaded.synthesis_findings.filePath,
+        message: 'Pass 4ca Finding #109 violation: missing synthesis_findings entry for step_id="P10.09"'
+      })
+    }
+    for (const f of p4caFindings) {
+      const fid = String(f.finding_id ?? '?')
+      const fLoc = `${loaded.synthesis_findings.filePath}#${fid}`
+      if (f.finding_kind !== 'empirical_law') {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: `${fLoc}.finding_kind`,
+          message: `Pass 4ca Finding #109 kind violation: expected "empirical_law", got "${String(f.finding_kind)}"`
+        })
+      }
+      const fSrcIds = Array.isArray(f.source_ids) ? f.source_ids.filter((v): v is string => typeof v === 'string') : []
+      if (fSrcIds.length === 0) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: `${fLoc}.source_ids`,
+          message: `Pass 4ca Finding #109 violation: "${fid}" has empty source_ids`
+        })
+      }
+      for (const sid of fSrcIds) {
+        p4caFindingCitedIds.add(sid)
+        if (!sid.startsWith('src-p1009-oa-')) {
+          errors.push({
+            pass: 'policy',
+            table: 'synthesis_findings',
+            location: `${fLoc}.source_ids`,
+            message: `Pass 4ca Finding #109 isolation violation: non-src-p1009-oa-* citation "${sid}" bleeds across adapters`
+          })
+        }
+      }
+      const paperIds = Array.isArray(f.paper_ids) ? f.paper_ids.filter((v): v is string => typeof v === 'string') : []
+      if (!paperIds.includes('paper_12')) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: `${fLoc}.paper_ids`,
+          message: `Pass 4ca Finding #109 paper_ids violation: "${fid}" missing "paper_12"`
+        })
+      }
+      const baseline = typeof f.baseline_or_prior_refuted === 'string' ? f.baseline_or_prior_refuted : ''
+      const counter = typeof f.counter_evidence_and_limits === 'string' ? f.counter_evidence_and_limits : ''
+      const falsify = typeof f.falsification_trigger === 'string' ? f.falsification_trigger : ''
+      if (baseline.length < 20 || counter.length < 120 || falsify.length < 80) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: fLoc,
+          message: `Pass 4ca Finding #109 depth violation: "${fid}" requires baseline>=20 (${baseline.length}), counter>=120 (${counter.length}), falsification>=80 (${falsify.length})`
+        })
+      }
+      const mechIds = Array.isArray(f.linked_mechanism_ids)
+        ? f.linked_mechanism_ids.filter((v): v is string => typeof v === 'string')
+        : []
+      for (const reqMech of p4caRequiredMechs) {
+        if (!mechIds.includes(reqMech)) {
+          errors.push({
+            pass: 'policy',
+            table: 'synthesis_findings',
+            location: `${fLoc}.linked_mechanism_ids`,
+            message: `Pass 4ca Finding #109 mechanism link violation: missing "${reqMech}"`
+          })
+        }
+      }
+      const blkIds = Array.isArray(f.linked_blocker_ids)
+        ? f.linked_blocker_ids.filter((v): v is string => typeof v === 'string')
+        : []
+      for (const reqBlk of p4caRequiredBlockers) {
+        if (!blkIds.includes(reqBlk)) {
+          errors.push({
+            pass: 'policy',
+            table: 'synthesis_findings',
+            location: `${fLoc}.linked_blocker_ids`,
+            message: `Pass 4ca Finding #109 blocker link violation: missing "${reqBlk}"`
+          })
+        }
+      }
+      for (const field of [
+        'title',
+        'headline_claim',
+        'quantitative_effect_summary',
+        'baseline_or_prior_refuted',
+        'counter_evidence_and_limits',
+        'falsification_trigger'
+      ] as const) {
+        const val = typeof f[field] === 'string' ? f[field] : ''
+        if (p4caAdviceRe.test(val)) {
+          errors.push({
+            pass: 'policy',
+            table: 'synthesis_findings',
+            location: `${fLoc}.${field}`,
+            message: `Pass 4ca Finding #109 non-investment-advice violation in "${field}"`
+          })
+        }
+        if (p4caBashDollarRe.test(val)) {
+          errors.push({
+            pass: 'policy',
+            table: 'synthesis_findings',
+            location: `${fLoc}.${field}`,
+            message: `Pass 4ca Finding #109 prose hygiene violation: bash-$-corrupted token in "${field}"`
+          })
+        }
+      }
+    }
+
+    // Guard 1: src-p1009-oa-* provenance, OpenAlex URL, companyfacts ban, non-synthetic SHA & 40/40 linkage
+    if (p4caSources.length < 40) {
+      errors.push({
+        pass: 'policy',
+        table: 'sources',
+        location: loaded.sources.filePath,
+        message: `Pass 4ca source count violation: expected >= 40 src-p1009-oa-* sources, got ${p4caSources.length}`
+      })
+    }
+    for (const s of p4caSources) {
+      const sid = String(s.source_id ?? '?')
+      const sLoc = `${loaded.sources.filePath}#${sid}`
+      const url = typeof s.canonical_url === 'string' ? s.canonical_url : ''
+      if ((p4caUrlCounts.get(url) ?? 0) > 1) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: `${sLoc}.canonical_url`,
+          message: `Pass 4ca duplicate canonical_url violation: "${url}" appears more than once in sources`
+        })
+      }
+      if (url.includes('data.sec.gov/api/xbrl/companyfacts/')) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: `${sLoc}.canonical_url`,
+          message: `Pass 4ca P11.01 companyfacts reservation violation: "${url}" must stay reserved for P11.01`
+        })
+      }
+      try {
+        const parsedUrl = new URL(url)
+        if (parsedUrl.pathname === '/' || parsedUrl.pathname.length === 0) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: `${sLoc}.canonical_url`,
+            message: `Pass 4ca bare-root URL violation: "${url}" has pathname="/"`
+          })
+        }
+      } catch {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: `${sLoc}.canonical_url`,
+          message: `Pass 4ca invalid canonical_url violation: "${url}"`
+        })
+      }
+      if (!p4caOpenAlexRe.test(url)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: `${sLoc}.canonical_url`,
+          message: `Pass 4ca OpenAlex URL lock violation: "${sid}" must match https://api.openalex.org/works/W<id>, got "${url}"`
+        })
+      }
+      const spdx = typeof s.license_spdx === 'string' ? s.license_spdx : ''
+      if (spdx !== 'CC0-1.0') {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: `${sLoc}.license_spdx`,
+          message: `Pass 4ca license lock violation: "${sid}" expected CC0-1.0, got "${spdx}"`
+        })
+      }
+      const sha = typeof s.content_sha256 === 'string' ? s.content_sha256 : ''
+      if (!p4caHexShaRe.test(sha)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: `${sLoc}.content_sha256`,
+          message: `Pass 4ca SHA-256 format violation on "${sid}": expected lowercase 64-hex content_sha256`
+        })
+      } else if (p4caRepeatedShaRe.test(sha)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: `${sLoc}.content_sha256`,
+          message: `Pass 4ca repeated-char SHA violation on "${sid}"`
+        })
+      } else {
+        const synthCandidate = createHash('sha256')
+          .update(
+            JSON.stringify({
+              canonical_url: url,
+              source_kind: s.source_kind,
+              title: s.title,
+              authors_or_org: s.authors_or_org,
+              published_at: s.published_at
+            })
+          )
+          .digest('hex')
+        if (sha === synthCandidate) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: `${sLoc}.content_sha256`,
+            message:
+              'Pass 4ca zero-synthetic-JSON-SHA guard violation: content_sha256 matches synthetic JSON.stringify metadata hash'
+          })
+        }
+      }
+      const mode = typeof s.storage_mode === 'string' ? s.storage_mode : ''
+      const modeOk = mode === 'metadata_only' || (mode === 'structured_digest_only' && s.local_path !== null)
+      if (!modeOk) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: `${sLoc}.storage_mode`,
+          message: `Pass 4ca storage_mode violation: "${sid}" has disallowed storage_mode="${mode}"`
+        })
+      }
+      if (!p4caFindingCitedIds.has(sid)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: sLoc,
+          message: `Pass 4ca zero-unreferenced src-p1009-oa-* linkage violation: "${sid}" is not cited in Finding #109`
+        })
+      }
+    }
+
+    // Guard 4: 10-section monograph lock
+    const p4caDossierRel = 'content/software/software-survival-and-ownership-regimes.md'
+    const p4caDossierAbs = join(rootDir, p4caDossierRel)
+    if (!existsSync(p4caDossierAbs)) {
+      errors.push({
+        pass: 'policy',
+        table: 'sources',
+        location: p4caDossierRel,
+        message: `Pass 4ca dossier lock violation: missing "${p4caDossierRel}"`
+      })
+    } else {
+      const text = readFileSync(p4caDossierAbs, 'utf-8')
+      const byteLen = Buffer.byteLength(text, 'utf-8')
+      if (byteLen < 8_000) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: p4caDossierRel,
+          message: `Pass 4ca dossier size violation: "${p4caDossierRel}" is ${byteLen} bytes (min 8,000 bytes)`
+        })
+      }
+      for (const anchor of p4caRequiredAnchors) {
+        if (!text.includes(anchor)) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: p4caDossierRel,
+            message: `Pass 4ca dossier anchor violation: "${p4caDossierRel}" missing required anchor "${anchor}"`
+          })
+        }
+      }
+      if (p4caLocalUriRe.test(text)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: p4caDossierRel,
+          message: `Pass 4ca dossier portability violation: local file:// URI in "${p4caDossierRel}"`
+        })
+      }
+      if (text.includes('\uFFFD')) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: p4caDossierRel,
+          message: `Pass 4ca dossier encoding violation: U+FFFD in "${p4caDossierRel}"`
+        })
+      }
+      for (let i = 0; i < text.length; i += 1) {
+        const code = text.charCodeAt(i)
+        if ((code >= 0 && code <= 8) || code === 11 || code === 12 || (code >= 14 && code <= 31)) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: p4caDossierRel,
+            message: `Pass 4ca dossier encoding violation: control char 0x${code.toString(16)} in "${p4caDossierRel}"`
+          })
+          break
+        }
+      }
+      if (p4caBashDollarRe.test(text)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: p4caDossierRel,
+          message: `Pass 4ca dossier prose hygiene violation: bash-$-corrupted token in "${p4caDossierRel}"`
+        })
+      }
+      if (p4caAdviceRe.test(text)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: p4caDossierRel,
+          message: `Pass 4ca dossier non-investment-advice violation: banned advice phrase in "${p4caDossierRel}"`
+        })
+      }
+    }
+
+    // Guard 5: Prerequisite non-regression lock
+    if (parsed.software_product_cohort.length < 296) {
+      errors.push({
+        pass: 'policy',
+        table: 'software_product_cohort',
+        location: loaded.software_product_cohort.filePath,
+        message: `Pass 4ca prerequisite regression: expected >= 296 software_product_cohort rows, got ${parsed.software_product_cohort.length}`
+      })
+    }
+    if (parsed.software_supply_series.length < 1004) {
+      errors.push({
+        pass: 'policy',
+        table: 'software_supply_series',
+        location: loaded.software_supply_series.filePath,
+        message: `Pass 4ca prerequisite regression: expected >= 1004 software_supply_series rows, got ${parsed.software_supply_series.length}`
+      })
+    }
+    if (parsed.policy_social_events.length < 216) {
+      errors.push({
+        pass: 'policy',
+        table: 'policy_social_events',
+        location: loaded.policy_social_events.filePath,
+        message: `Pass 4ca prerequisite regression: expected >= 216 policy_social_events rows, got ${parsed.policy_social_events.length}`
+      })
+    }
+    const p4caNonRing2cEvents = parsed.policy_social_events.filter(
+      (r) => r.category !== 'digital_ownership_consumer_law'
+    ).length
+    if (p4caNonRing2cEvents !== 185) {
+      errors.push({
+        pass: 'policy',
+        table: 'policy_social_events',
+        location: loaded.policy_social_events.filePath,
+        message: `Pass 4ca non-regression violation: expected exactly 185 non-digital_ownership_consumer_law policy_social_events, got ${p4caNonRing2cEvents}`
+      })
+    }
+    if (parsed.orgs.length < 559) {
+      errors.push({
+        pass: 'policy',
+        table: 'orgs',
+        location: loaded.orgs.filePath,
+        message: `Pass 4ca prerequisite regression: expected >= 559 orgs rows, got ${parsed.orgs.length}`
+      })
+    }
+
+    // Guard 6: cross_ring_mechanisms non-regression lock (backward-safe for post-P10.10/W3 status upgrades)
+    for (const reqMech of p4caRequiredMechs) {
+      const found = parsed.cross_ring_mechanisms.some((m) => m.id === reqMech)
+      if (!found) {
+        errors.push({
+          pass: 'policy',
+          table: 'cross_ring_mechanisms',
+          location: `${loaded.cross_ring_mechanisms.filePath}#${reqMech}`,
+          message: `Pass 4ca cross_ring_mechanisms regression: missing required mechanism "${reqMech}"`
+        })
+      }
+    }
+  }
+
   const totalRows = Object.values(counts).reduce((acc, n) => acc + n, 0)
 
   return {

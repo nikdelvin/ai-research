@@ -143,9 +143,17 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(existsSync(dbResult.dbPath)).toBe(true)
       expect(existsSync(dbResult.croissantPath)).toBe(true)
       expect(dbResult.ftsIndexedRows).toBeGreaterThanOrEqual(200)
-      expect(dbResult.viewsWritten.length).toBe(80)
+      expect(dbResult.viewsWritten.length).toBe(81)
       expect(existsSync(join(tmpDist, 'views', 'v_software_product_cohort.json'))).toBe(true)
       expect(existsSync(join(tmpDist, 'views', 'v_digital_ownership_revocation_events.json'))).toBe(true)
+      expect(existsSync(join(tmpDist, 'views', 'v_software_survival_panel.json'))).toBe(true)
+      const survivalPanelRows = JSON.parse(
+        readFileSync(join(tmpDist, 'views', 'v_software_survival_panel.json'), 'utf-8')
+      ) as { launch_epoch: string; initial_ownership_regime: string }[]
+      expect(survivalPanelRows.length).toBe(296)
+      expect(survivalPanelRows.every((r) => r.launch_epoch !== 'other' && r.initial_ownership_regime !== 'other')).toBe(
+        true
+      )
       const revocationRows = JSON.parse(
         readFileSync(join(tmpDist, 'views', 'v_digital_ownership_revocation_events.json'), 'utf-8')
       ) as unknown[]
@@ -14494,6 +14502,108 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
         )
       ).toBe(true)
       expect(rep.errors.some((e) => e.message.includes('Pass 4bz dossier portability violation'))).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  }, 30_000)
+
+  test('Pass 4ca enforces Ring 2C P10.09 survival methodology isolation, OpenAlex URL lock, SHA hygiene, anchors & non-investment-advice', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p4ca-'))
+    try {
+      cpSync(join(REPO_ROOT, 'data'), join(tmp, 'data'), { recursive: true })
+      cpSync(join(REPO_ROOT, 'content/software'), join(tmp, 'content/software'), { recursive: true })
+
+      const readJsonl = (rel: string): Record<string, unknown>[] =>
+        readFileSync(join(tmp, rel), 'utf-8')
+          .split('\n')
+          .map((l) => l.trim())
+          .filter(Boolean)
+          .map((l) => JSON.parse(l) as Record<string, unknown>)
+      const writeJsonl = (rel: string, rows: readonly Record<string, unknown>[]): void => {
+        writeFileSync(join(tmp, rel), `${rows.map((r) => JSON.stringify(r)).join('\n')}\n`, 'utf-8')
+      }
+
+      const sources = readJsonl('data/observations/sources.jsonl')
+      const synthBase = {
+        canonical_url: 'https://example.org/',
+        source_kind: 'paper',
+        title: 'Synthetic Bare-Root Unreferenced P1009 Source',
+        authors_or_org: 'Test Author',
+        published_at: '2026-01-01'
+      }
+      const synthSha = createHash('sha256').update(JSON.stringify(synthBase)).digest('hex')
+      sources.push({
+        source_id: 'src-p1009-oa-unreferenced-bare-root',
+        ...synthBase,
+        captured_at: '2026-12-30T00:00:00Z',
+        wayback_url: null,
+        license_spdx: 'CC0-1.0',
+        storage_mode: 'metadata_only',
+        content_sha256: synthSha,
+        local_path: null,
+        citation_count: null,
+        citation_velocity_per_yr: null
+      })
+      sources.push({
+        source_id: 'src-p1009-oa-banned-companyfacts',
+        canonical_url: 'https://data.sec.gov/api/xbrl/companyfacts/CIK0000796343.json',
+        source_kind: 'paper',
+        title: 'Banned P11.01 Companyfacts Endpoint Test',
+        authors_or_org: 'SEC',
+        published_at: '2026-01-01',
+        captured_at: '2026-12-30T00:00:00Z',
+        wayback_url: null,
+        license_spdx: 'Public-Domain',
+        storage_mode: 'metadata_only',
+        content_sha256: 'e'.repeat(64),
+        local_path: null,
+        citation_count: null,
+        citation_velocity_per_yr: null
+      })
+      writeJsonl('data/observations/sources.jsonl', sources)
+
+      const findings = readJsonl('data/synthesis/findings.jsonl')
+      const p1009Find = findings.find((r) => r.step_id === 'P10.09')
+      if (p1009Find && Array.isArray(p1009Find.source_ids)) {
+        p1009Find.source_ids = [...p1009Find.source_ids, 'src-p1008-oa-parnas-1972-modules']
+        p1009Find.linked_mechanism_ids = []
+        p1009Find.linked_blocker_ids = []
+        p1009Find.counter_evidence_and_limits = 'Too short counter.'
+        p1009Find.headline_claim = `${String(p1009Find.headline_claim ?? '')} strong buy price target`
+      }
+      writeJsonl('data/synthesis/findings.jsonl', findings)
+
+      writeFileSync(
+        join(tmp, 'content/software/software-survival-and-ownership-regimes.md'),
+        '# Short\n\nKaplan-Meier Aalen-Johansen Cox Left-Truncation Ratchet Counter-Evidence Falsification P10.10 file:///Users/test/a.md\n',
+        'utf-8'
+      )
+
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(
+        rep.errors.some((e) => e.message.includes('Pass 4ca zero-unreferenced src-p1009-oa-* linkage violation'))
+      ).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4ca P11.01 companyfacts reservation violation'))).toBe(
+        true
+      )
+      expect(rep.errors.some((e) => e.message.includes('Pass 4ca OpenAlex URL lock violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4ca bare-root URL violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4ca zero-synthetic-JSON-SHA guard violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4ca Finding #109 isolation violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4ca Finding #109 mechanism link violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4ca Finding #109 blocker link violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4ca Finding #109 depth violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4ca Finding #109 non-investment-advice violation'))).toBe(
+        true
+      )
+      expect(rep.errors.some((e) => e.message.includes('Pass 4ca dossier size violation'))).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) => e.message.includes('Pass 4ca dossier anchor violation') && e.message.includes('Mantel-Byar')
+        )
+      ).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4ca dossier portability violation'))).toBe(true)
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }

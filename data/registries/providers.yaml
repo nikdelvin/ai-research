@@ -965,3 +965,15 @@
   canonical_targets: ["sources"]
   refresh_cadence: quarterly
   caveats: "Zero-auth P10.08 55-year release-cycle compression registry backing 90 isolated HTTP 200 non-bare-root non-SPA src-p1008-* metadata_only sources (52 DOI-locked OpenAlex CC0 works 1972-2025, 2 primary PDFs [Royce 1970 + FAA AC 20-115D], 2 Wayback id_ captures for Cloudflare-403 gitclear.com 2024/2025, 2 MediaWiki API CC-BY-SA-4.0 batches covering 12 full non-redirect articles, and 32 primary engineering/release-cadence/DORA/Stack Overflow/NIST/FDA docs). Uses p1008- cache slugs. Reserves data.sec.gov/api/xbrl/companyfacts/ strictly for P11.01, excludes 13 already-canonical OA/doc URLs, and bans 4 caught wrong-paper DOI traps (10.1145/363347.363387, 10.1109/ms.2016.58, 10.1002/net.3230070108, 10.1109/msr.2015.22). Zero WAF/CAPTCHA/Cloudflare/SPA bypass (excludes docker.com/blog 301 redirect replaced by moby v0.1.0 tag, FAA soft-404 documentID/1021863 replaced by AC_20-115D.pdf, x.com vis=0 Wayback SPA shell, and expired-TLS homepages.cs.ncl.ac.uk). Strictly academic software-engineering and economic research; never investment advice."
+
+- id: software-survival-methodology-sources
+  name: "Ring 2C 75-Year Software Survival, Competing-Risks & Ownership-Regime Methodology Sources (1958-2019)"
+  tier: A4
+  ring: "2C"
+  auth_mode: none
+  format: "OpenAlex CC0 JSON"
+  license_spdx: "CC0-1.0"
+  endpoint_or_url: "https://api.openalex.org/works/W3041047318"
+  canonical_targets: ["sources"]
+  refresh_cadence: quarterly
+  caveats: "Zero-auth P10.09 survival-analysis, competing-risks, immortal-time, industry-shakeout, and software-ecosystem longevity registry backing 40 isolated HTTP 200 DOI-locked src-p1009-oa-* OpenAlex CC0-1.0 metadata_only sources (10 each across P1-P4, 1958-2019, fetched strictly via direct zero-credit /works/W... endpoints with HISTORICAL_DATE_FLOOR='1900-01-01' and p1009- cache slugs; local_path deferred to Phase 10 Wave 2 phase10-cards.ts). Reserves data.sec.gov/api/xbrl/companyfacts/ strictly for P11.01, excludes 4 already-canonical OpenAlex URLs (W2112390372, W3125061297, W2766195476, W3090035558), and bans 5 caught DOI traps (1 wrong-paper DOI 10.1007/s10664-019-09686-w and 4 HTTP-404 JSTOR DOIs: 10.2307/4615704, 10.2307/2006592, 10.2307/2118212, 10.2307/1814809). Zero paywall/WAF/CAPTCHA bypass. Strictly academic biostatistical and economic research; never investment advice."

@@ -1,0 +1,197 @@
+import { describe, expect, test } from 'bun:test'
+import { existsSync } from 'node:fs'
+import { resolve } from 'node:path'
+import {
+  analyzeSoftwareHistory,
+  chiSquare1dfPValue,
+  computeAalenJohansen,
+  computeKaplanMeier,
+  computeLeftTruncationBounds,
+  computeLogRank,
+  computeMantelByar,
+  computeRmst,
+  computeSimonMakuch,
+  fitCoxPh,
+  formatSoftwareHistoryReport
+} from '../src/software-history.ts'
+
+const REPO_ROOT = resolve(import.meta.dir, '../../..')
+const DB_PATH = resolve(REPO_ROOT, 'dist/ai-research.sqlite')
+
+describe('software-history survival engine pure math (P10.09)', () => {
+  test('chiSquare1dfPValue hits critical thresholds accurately', () => {
+    expect(chiSquare1dfPValue(0)).toBe(1)
+    expect(chiSquare1dfPValue(3.841459)).toBeCloseTo(0.05, 4)
+    expect(chiSquare1dfPValue(6.634897)).toBeCloseTo(0.01, 4)
+  })
+
+  test('computeKaplanMeier computes exact product-limit S(t), Greenwood SE, Nelson-Aalen, null past maxT, and RMST', () => {
+    const sample = [
+      { time: 1, event: 1 as const },
+      { time: 2, event: 0 as const },
+      { time: 3, event: 1 as const },
+      { time: 4, event: 1 as const },
+      { time: 5, event: 0 as const }
+    ]
+    const km = computeKaplanMeier(sample, [1, 3, 5, 10], [3, 5, 10])
+    expect(km.n).toBe(5)
+    expect(km.events).toBe(3)
+    expect(km.censored).toBe(2)
+    expect(km.maxObservedT).toBe(5)
+
+    // At t=1: 4/5 = 0.8; at t=3: 0.8 * (2/3) = 0.533333; at t=4: 0.533333 * (1/2) = 0.266667
+    expect(km.horizons.find((h) => h.horizon === 1)?.survival).toBeCloseTo(0.8, 4)
+    expect(km.horizons.find((h) => h.horizon === 3)?.survival).toBeCloseTo(0.5333, 4)
+    expect(km.horizons.find((h) => h.horizon === 5)?.survival).toBeCloseTo(0.2667, 4)
+    // Strict null past maxObservedT
+    expect(km.horizons.find((h) => h.horizon === 10)?.survival).toBeNull()
+    expect(km.horizons.find((h) => h.horizon === 10)?.nelsonAalen).toBeNull()
+    expect(km.rmst['10']).toBeNull()
+
+    // Nelson-Aalen monotonic: 1/5 = 0.2 -> +1/3 = 0.5333 -> +1/2 = 1.0333
+    expect(km.horizons.find((h) => h.horizon === 5)?.nelsonAalen).toBeCloseTo(1.0333, 4)
+
+    // Exact RMST(5) = 1*1 + 0.8*2 + 0.533333*1 + 0.266667*1 = 3.4
+    expect(computeRmst(km, 5)?.rmst).toBeCloseTo(3.4, 3)
+  })
+
+  test('computeAalenJohansen preserves cifDeath + cifAcquired + sFree === 1 exactly', () => {
+    const items = [
+      { time: 1, cause: 1 as const },
+      { time: 2, cause: 2 as const },
+      { time: 3, cause: 1 as const },
+      { time: 4, cause: 0 as const },
+      { time: 5, cause: 2 as const },
+      { time: 6, cause: 1 as const }
+    ]
+    const aj = computeAalenJohansen(items, [1, 3, 5, 6, 10])
+    expect(aj.deaths).toBe(3)
+    expect(aj.acquired).toBe(2)
+    expect(aj.censored).toBe(1)
+    for (const h of aj.horizons) {
+      if (h.horizon <= 6) {
+        expect(h.identityGap).not.toBeNull()
+        expect(h.identityGap as number).toBeLessThan(1e-10)
+      } else {
+        expect(h.cifDeath).toBeNull()
+        expect(h.cifAcquired).toBeNull()
+        expect(h.sFree).toBeNull()
+      }
+    }
+  })
+
+  test('computeMantelByar and computeSimonMakuch collapse synthetic immortal-time bias', () => {
+    // Late switchers must survive to t=10 before switching, creating large naive log-rank bias
+    // even though their post-switch instantaneous hazard equals unswitched products.
+    const records = [
+      { id: 'u1', duration: 2, event: 1 as const, switched: false, switchTime: null },
+      { id: 'u2', duration: 4, event: 1 as const, switched: false, switchTime: null },
+      { id: 'u3', duration: 6, event: 1 as const, switched: false, switchTime: null },
+      { id: 'u4', duration: 12, event: 1 as const, switched: false, switchTime: null },
+      { id: 'u5', duration: 14, event: 0 as const, switched: false, switchTime: null },
+      { id: 's1', duration: 12, event: 1 as const, switched: true, switchTime: 10 },
+      { id: 's2', duration: 14, event: 1 as const, switched: true, switchTime: 10 },
+      { id: 's3', duration: 16, event: 0 as const, switched: true, switchTime: 10 }
+    ]
+    const mb = computeMantelByar(records)
+    expect(mb.naiveFixedGroupLogRank.chi2).toBeGreaterThan(mb.chi2)
+    expect(mb.unswitchedPersonYears).toBe(2 + 4 + 6 + 12 + 14 + 30)
+    expect(mb.switchedPersonYears).toBe(2 + 4 + 6)
+    expect(mb.switchedEvents).toBe(2)
+    const sm = computeSimonMakuch(records, [5, 10, 12, 16])
+    expect(sm.horizons.find((h) => h.horizon === 5)?.switchedSurvival).toBeNull()
+    expect(sm.horizons.find((h) => h.horizon === 12)?.atRiskSwitched).toBe(3)
+  })
+
+  test('computeLogRank handles administrative censoring at tau', () => {
+    const a = [
+      { time: 1, event: 1 as const },
+      { time: 5, event: 1 as const }
+    ]
+    const b = [
+      { time: 4, event: 0 as const },
+      { time: 6, event: 1 as const }
+    ]
+    const lr3 = computeLogRank(a, b, 3)
+    expect(lr3.eventsA).toBe(1)
+    expect(lr3.eventsB).toBe(0)
+    expect(lr3.tau).toBe(3)
+  })
+
+  test('fitCoxPh converges under both Breslow and Efron ties with positive hazard direction', () => {
+    const obs = [
+      { time: 1, event: 1 as const, x: [1] },
+      { time: 1, event: 1 as const, x: [1] },
+      { time: 2, event: 1 as const, x: [1] },
+      { time: 3, event: 1 as const, x: [1] },
+      { time: 5, event: 1 as const, x: [0] },
+      { time: 7, event: 1 as const, x: [0] },
+      { time: 9, event: 0 as const, x: [0] },
+      { time: 10, event: 0 as const, x: [0] }
+    ]
+    const breslow = fitCoxPh(obs, ['exposed'], 'breslow')
+    const efron = fitCoxPh(obs, ['exposed'], 'efron')
+    expect(breslow.converged).toBe(true)
+    expect(efron.converged).toBe(true)
+    expect(efron.coefficients[0]?.hazardRatio ?? 0).toBeGreaterThan(1)
+    expect(breslow.coefficients[0]?.hazardRatio ?? 0).toBeGreaterThan(1)
+  })
+
+  test('computeLeftTruncationBounds degrades monotonically as psi increases', () => {
+    const subset = Array.from({ length: 20 }, () => ({ time: 15, event: 0 as const }))
+    const res = computeLeftTruncationBounds('1948-1989', subset, [1, 2, 5, 10], 10, 0.15)
+    expect(res.basis).toBe('calibrated_2008_2021_reference')
+    const vals = res.sweeps.map((s) => s.survivalAtTau)
+    expect(vals[0]).toBe(1)
+    for (let i = 1; i < vals.length; i += 1) {
+      expect(vals[i] as number).toBeLessThan(vals[i - 1] as number)
+    }
+  })
+})
+
+describe('analyzeSoftwareHistory live SQLite integration (P10.09)', () => {
+  test('computes unpooled View #80 survival, dual anti-immortal-time collapse, ratchet, and 40/40 provenance', () => {
+    if (!existsSync(DB_PATH)) return
+    const report = analyzeSoftwareHistory(DB_PATH)
+    expect(report.pooledSoftwareSurvivalScore).toBeNull()
+    expect(report.cohortSize).toBe(296)
+    expect(report.zeroOtherClassifications).toBe(true)
+    expect(report.sameYearZeroExits.length).toBe(5)
+    expect(report.undatedZombieCount).toBe(32)
+
+    // Retrospective era_class contamination guard
+    expect(report.retrospectiveEraContaminationAudit.preAiActive).toBe(0)
+    expect(report.retrospectiveEraContaminationAudit.preAiZombie).toBe(0)
+
+    // Dual immortal-time collapse: perpetual switch
+    const mb98 = report.perpetualSwitchImmortalTimeAudit.mantelByarDated98
+    const mb100 = report.perpetualSwitchImmortalTimeAudit.mantelByarMidpoint100
+    expect(mb98.chi2CollapsePct).toBeGreaterThan(90)
+    expect(mb100.chi2CollapsePct).toBeGreaterThan(98)
+
+    // Dual immortal-time collapse: exogenous t=0 ownership flip vs end-of-life artifact
+    expect(report.endOfLifeRevocabilityArtifact.cloudToOfflineReverseCount).toBe(0)
+    expect(report.endOfLifeRevocabilityArtifact.offlineToTetheredOrCloudCount).toBe(64)
+    const exoOffline = report.exogenousOwnershipSurvival.init_offline_or_oss_perpetual?.horizons.find(
+      (h) => h.horizon === 20
+    )?.survival
+    const exoCloud = report.exogenousOwnershipSurvival.init_cloud_mobile_or_ai_tethered?.horizons.find(
+      (h) => h.horizon === 20
+    )?.survival
+    expect(exoOffline ?? 0).toBeGreaterThan(exoCloud ?? 1)
+
+    // Strict null past maxT for 2022-2026 epoch
+    expect(report.launchEpochSurvival['2022-2026']?.horizons.find((h) => h.horizon === 10)?.survival).toBeNull()
+
+    // Hypotheses, counter-evidence, and P10.09 provenance
+    expect(report.hypotheses.length).toBe(5)
+    expect(report.sixCounterEvidencePillars.length).toBe(6)
+    expect(report.p1009ProvenanceAudit.sourceCount).toBe(40)
+    expect(report.p1009ProvenanceAudit.shaVerifiedCount).toBe(40)
+    expect(report.p1009ProvenanceAudit.dupUrlCount).toBe(4)
+
+    const formatted = formatSoftwareHistoryReport(report)
+    expect(formatted).toContain('pooledScore=null')
+    expect(formatted).toContain('Mantel-Byar')
+  })
+})

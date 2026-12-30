@@ -5309,6 +5309,127 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
       WHERE p.category = 'digital_ownership_consumer_law'
       ORDER BY p.date ASC, p.friction_domain ASC, p.event_id ASC
     `
+  },
+  {
+    name: 'v_software_survival_panel',
+    sql: `
+      CREATE VIEW v_software_survival_panel AS
+      SELECT
+        c.product_id,
+        c.name,
+        c.vendor_org_id,
+        c.vendor_name,
+        c.segment,
+        c.business_category,
+        c.release_year,
+        c.release_decade,
+        c.era_class,
+        c.initial_distribution_model,
+        c.current_distribution_model,
+        c.initial_monetization_model,
+        c.current_monetization_model,
+        c.ownership_revocability_tier,
+        c.pricing_shift_year,
+        c.lifecycle_status,
+        c.failure_or_exit_year,
+        c.failure_mechanism,
+        c.observed_end_year,
+        c.observed_lifespan_years,
+        MAX(0.5, CAST(c.observed_lifespan_years AS REAL)) AS analysis_duration_years,
+        c.is_terminal_death,
+        c.is_distressed_or_dead,
+        CASE
+          WHEN c.lifecycle_status IN ('sunset', 'failed_bankrupt') THEN 1
+          WHEN c.lifecycle_status = 'acquired' THEN 2
+          ELSE 0
+        END AS competing_event_code,
+        CASE
+          WHEN c.release_year BETWEEN 1948 AND 1989 THEN '1948-1989'
+          WHEN c.release_year BETWEEN 1990 AND 2007 THEN '1990-2007'
+          WHEN c.release_year BETWEEN 2008 AND 2021 THEN '2008-2021'
+          WHEN c.release_year >= 2022 THEN '2022-2026'
+          ELSE 'other'
+        END AS launch_epoch,
+        CASE WHEN c.release_year >= 2022 THEN 1 ELSE 0 END AS is_ai_era_launch_2022_plus,
+        CASE
+          WHEN c.initial_distribution_model IN (
+            'physical_media_floppy_cd',
+            'open_source_package',
+            'digital_download_perpetual',
+            'local_first_sovereign'
+          ) THEN 'init_offline_or_oss_perpetual'
+          WHEN c.initial_distribution_model IN (
+            'mainframe_bundled',
+            'digital_game_storefront'
+          ) THEN 'init_bundled_or_drm_storefront'
+          WHEN c.initial_distribution_model IN (
+            'web_saas',
+            'ai_native_agent',
+            'mobile_app_store',
+            'desktop_subscription'
+          ) THEN 'init_cloud_mobile_or_ai_tethered'
+          ELSE 'other'
+        END AS initial_ownership_regime,
+        CASE
+          WHEN (
+            c.initial_distribution_model IN (
+              'physical_media_floppy_cd',
+              'open_source_package',
+              'digital_download_perpetual',
+              'local_first_sovereign'
+            )
+            AND c.ownership_revocability_tier IN ('drm_tethered', 'cloud_revocable')
+          ) OR (
+            c.initial_distribution_model IN ('mainframe_bundled', 'digital_game_storefront')
+            AND c.ownership_revocability_tier = 'cloud_revocable'
+          ) THEN 'eroded_to_tethered_or_cloud'
+          WHEN c.initial_distribution_model IN (
+            'mainframe_bundled',
+            'digital_game_storefront',
+            'web_saas',
+            'ai_native_agent',
+            'mobile_app_store',
+            'desktop_subscription'
+          ) AND c.ownership_revocability_tier = 'offline_perpetual' THEN 'opened_to_offline'
+          ELSE 'stable'
+        END AS revocability_ratchet_direction,
+        CASE
+          WHEN c.initial_monetization_model IN ('perpetual_owned', 'perpetual_plus_maintenance') THEN 1
+          ELSE 0
+        END AS is_initial_perpetual,
+        CASE
+          WHEN c.initial_monetization_model IN ('perpetual_owned', 'perpetual_plus_maintenance')
+            AND c.current_monetization_model IN (
+              'seat_subscription',
+              'annual_license_key',
+              'usage_or_credit_consumption',
+              'outcome_based'
+            )
+          THEN 1
+          ELSE 0
+        END AS is_broad_recurring_switcher,
+        CASE
+          WHEN c.initial_monetization_model IN ('perpetual_owned', 'perpetual_plus_maintenance')
+            AND c.current_monetization_model IN (
+              'seat_subscription',
+              'annual_license_key',
+              'usage_or_credit_consumption',
+              'outcome_based'
+            )
+            AND c.pricing_shift_year IS NOT NULL
+          THEN c.pricing_shift_year - c.release_year
+          ELSE NULL
+        END AS switch_age_years,
+        c.perpetual_to_subscription_flag,
+        c.is_ai_native_2022_plus_flag,
+        c.is_cloud_revocable_flag,
+        c.is_offline_perpetual_flag,
+        c.is_sovereign_or_oss_flag,
+        c.evidence_tier,
+        c.source_count
+      FROM v_software_product_cohort c
+      ORDER BY c.segment ASC, c.release_year ASC, c.product_id ASC
+    `
   }
 ]
 

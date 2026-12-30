@@ -79,6 +79,7 @@ import { buildRing1bCoverageInventory, writeRing1bInventoryArtifacts } from './r
 import { analyzeRoboticsScaling, formatRoboticsScalingSummary } from './robotics-audit.ts'
 import { analyzeRobotLaborEconometrics, formatRobotLaborSummary } from './robotics-labor-econometrics.ts'
 import { analyzeRoboticsTco, formatRoboticsTcoSummary } from './robotics-tco-scurves.ts'
+import { analyzeSoftwareHistory, formatSoftwareHistoryReport } from './software-history.ts'
 import { analyzeSpofDag } from './spof-dag-analysis.ts'
 import { analyzeStanceShifts, formatStanceShiftsReport } from './stance-shifts.ts'
 import { validateDataset } from './validator.ts'
@@ -131,6 +132,7 @@ Usage:
   bun run analyze:long-duree [--json]                           Run Ring 3A P7.06 6-pillar capstone synthesis, H1-H6 & Regime A-E coupling suite
   bun run analyze:cognition [--json]                            Run Ring 3C P8.05 Evolutionary-Recency Inverse-Moravec Law statistical suite
   bun run analyze:power-equilibria [--json]                     Run Ring 3D P9.05 replicator-niche, Gaussian tail & escape-threshold suite
+  bun run analyze:software-history [--json]                     Run Ring 2C P10.09 75-yr software survival, competing-risks & revocability suite
   bun run inventory:models [--json] [--write] [--html <path>]   Generate 5-state epistemic 1,199-model coverage inventory & gap audit
   bun run inventory:ring1b [--json] [--write] [--html <path>]   Generate 5-domain Ring 1B epistemic coverage inventory & HTML explorer
   bun run inventory:phase4 [--json] [--write] [--html <path>]   Generate 11-domain Phase 4 epistemic coverage inventory & HTML explorer
@@ -1717,6 +1719,39 @@ const main = async (): Promise<void> => {
     return
   }
 
+  if (command === 'analyze:software-history') {
+    const jsonFlag = args.includes('--json')
+    if (!existsSync(dbPath)) {
+      console.error(`Database not found at ${dbPath}. Run "bun run build:db" first.`)
+      process.exit(1)
+    }
+    const report = analyzeSoftwareHistory(dbPath)
+    if (jsonFlag) {
+      console.log(JSON.stringify(report, null, 2))
+      return
+    }
+    console.log(formatSoftwareHistoryReport(report))
+    console.table(
+      Object.entries(report.segmentSurvival).map(([segment, km]) => ({
+        segment,
+        n: km.n,
+        deaths: km.events,
+        s5: km.horizons.find((h) => h.horizon === 5)?.survival ?? 'null',
+        s10: km.horizons.find((h) => h.horizon === 10)?.survival ?? 'null',
+        s20: km.horizons.find((h) => h.horizon === 20)?.survival ?? 'null',
+        median: km.medianSurvival ?? 'NR'
+      }))
+    )
+    console.table(
+      report.hypotheses.map((h) => ({
+        id: h.id,
+        status: h.status,
+        keyStatistic: h.keyStatistic
+      }))
+    )
+    return
+  }
+
   if (command === 'analyze:cognition') {
     const jsonFlag = args.includes('--json')
     if (!existsSync(dbPath)) {
@@ -1844,6 +1879,39 @@ const main = async (): Promise<void> => {
         count: s.count,
         gap_min: s.minGapLowYears,
         gap_max: s.maxGapHighYears
+      }))
+    )
+    return
+  }
+
+  if (command === 'analyze:software-history') {
+    const jsonFlag = args.includes('--json')
+    if (!existsSync(dbPath)) {
+      console.error(`Database not found at ${dbPath}. Run "bun run build:db" first.`)
+      process.exit(1)
+    }
+    const report = analyzeSoftwareHistory(dbPath)
+    if (jsonFlag) {
+      console.log(JSON.stringify(report, null, 2))
+      return
+    }
+    console.log(formatSoftwareHistoryReport(report))
+    console.table(
+      Object.entries(report.segmentSurvival).map(([segment, km]) => ({
+        segment,
+        n: km.n,
+        deaths: km.events,
+        s5: km.horizons.find((h) => h.horizon === 5)?.survival ?? 'null',
+        s10: km.horizons.find((h) => h.horizon === 10)?.survival ?? 'null',
+        s20: km.horizons.find((h) => h.horizon === 20)?.survival ?? 'null',
+        median: km.medianSurvival ?? 'NR'
+      }))
+    )
+    console.table(
+      report.hypotheses.map((h) => ({
+        id: h.id,
+        status: h.status,
+        keyStatistic: h.keyStatistic
       }))
     )
     return
