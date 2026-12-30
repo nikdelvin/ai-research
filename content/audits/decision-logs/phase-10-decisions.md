@@ -1,6 +1,6 @@
 # Phase 10 Autonomous `/grill-me` Decision Log
 
-> **Total Logged Decisions**: `20` across `4` step(s) · **User Overrides Applied**: `0` · **Schema-Impacting Choices**: `0`  
+> **Total Logged Decisions**: `25` across `5` step(s) · **User Overrides Applied**: `0` · **Schema-Impacting Choices**: `0`  
 > **Audit Policy**: Every architectural, schema, inclusion, or methodology fork encountered during autonomous Phase 10 execution is recorded here with all options considered, the auto-selected `(Recommended)` choice, and its scientific rationale. Reply on the Phase 10 Gmail thread with `OVERRIDE <STEP_ID>: <instruction>` or `REDO <STEP_ID>` to revise any choice.
 
 ## `P10.01` (5 decisions)
@@ -230,4 +230,61 @@
 - **Chosen Option**: (Recommended) Upgrade View #78 in place (78 SQL / 79 JSON unchanged) with 3 per-row flags (seat_to_usage_or_outcome_flag, is_ai_native_2022_plus_flag, is_cloud_revocable_flag), append Validator Pass 4bv (6 mechanical guards + negative tests), author content/software/web-saas-mobile-ai-cohort.md (>= 4,000B), append Finding #104 (empirical_law, strictly src-p1004-* isolated), keep mechanisms.yaml at structural_hypothesis, and update ATTRIBUTION.md, AGENTS.md §6, and ROADMAP.md (P10.04 [x]) in Tick 2.
 - **Rationale**: Extending View #78 in place provides one unified Kaplan-Meier-ready view across all segments while Pass 4bv mechanically locks anti-survivorship, 0% offline_perpetual honesty, non-bare-root provenance, and 100% citation linkage immediately in CI.
 - **Affected Files**: `packages/cli/src/db-builder.ts`, `packages/cli/src/validator.ts`, `packages/cli/test/pipeline.test.ts`, `content/software/web-saas-mobile-ai-cohort.md`, `data/synthesis/findings.jsonl`, `ATTRIBUTION.md`, `AGENTS.md`, `ROADMAP.md`
+
+## `P10.05` (5 decisions)
+
+### P10.05-Q1: Dual-segment Cohort 3 stratification (40+40=80 -> 296 total), GOG/itch.io counterfactual & dual anti-survivorship
+- **Recorded**: `2026-12-30T10:52:00Z` · **Reversibility**: `easy`
+- **Question**: How should P10.05 partition games_drm_storefronts vs. oss_local_first to hit 240-310 total rows across all 4 segments, where should DRM-free storefronts (GOG.com, itch.io) sit, and how should survivorship bias be defeated in both halves?
+- **Options Considered**:
+  - (Recommended) Keep SoftwareSegmentSchema (4 unified segments) and DATASET_MANIFEST.length === 67 untouched; build an exact 80-product Cohort 3 (1985-2024) split into 40 games_drm_storefronts + 40 oss_local_first (296 total across 4/4 segments), keep GOG.com/itch.io inside games_drm_storefronts (7 offline_perpetual / 17 drm_tethered / 16 cloud_revocable), defeat survivorship bias in both segments (games: 18 active / 2 acquired / 3 zombie / 13 sunset / 4 failed_bankrupt; oss: 22 active / 3 acquired / 4 zombie / 8 sunset / 3 failed_bankrupt; honest 37/3/0 revocability in OSS), and document the Fork-Survival Asymmetry. **[CHOSEN]**
+  - Place GOG.com and itch.io inside oss_local_first, distorting OSS governance metrics and removing within-segment game-storefront counterfactuals.
+  - Build a survivor-only OSS counter-cohort (>85% active) omitting OSS sunsets, zombies, bankruptcies, and open-core relicensing pivots.
+- **Chosen Option**: (Recommended) Keep SoftwareSegmentSchema (4 unified segments) and DATASET_MANIFEST.length === 67 untouched; build an exact 80-product Cohort 3 (1985-2024) split into 40 games_drm_storefronts + 40 oss_local_first (296 total across 4/4 segments), keep GOG.com/itch.io inside games_drm_storefronts (7 offline_perpetual / 17 drm_tethered / 16 cloud_revocable), defeat survivorship bias in both segments (games: 18 active / 2 acquired / 3 zombie / 13 sunset / 4 failed_bankrupt; oss: 22 active / 3 acquired / 4 zombie / 8 sunset / 3 failed_bankrupt; honest 37/3/0 revocability in OSS), and document the Fork-Survival Asymmetry.
+- **Rationale**: Symmetric 40+40 partitioning hits 296 rows squarely inside Paper X's 240-310 target while keeping GOG/itch.io directly comparable against DRM-tethered storefronts in the same market segment. Including real OSS deaths, zombies, insolvencies, and relicensing pivots defeats survivorship bias in both halves while exposing the Fork-Survival Asymmetry.
+- **Affected Files**: `packages/pipeline/src/adapters/software-cohort-games-oss.ts`, `data/software/product-cohort.jsonl`, `content/software/games-drm-and-local-first-cohort.md`
+
+### P10.05-Q2: Uniform calendar-year era_class boundary (>= 2023 => ai_era) & P10.07 statutory separation
+- **Recorded**: `2026-12-30T10:52:00Z` · **Reversibility**: `easy`
+- **Question**: How should P10.05 classify 2023-2024 live-service game shutdowns and local-first AI runtimes on era_class, and where should statutory digital-ownership URLs (Stop Killing Games, CA AB 2426, EU DCD 2019/770) live?
+- **Options Considered**:
+  - (Recommended) Maintain 100% uniform calendar-year era_class matching P10.01-P10.04 (19 pre_ai / 53 spanning / 8 ai_era: 9/27/4 in games and 10/26/4 in OSS), and reserve statutory/regulatory primary URLs (Stop Killing Games, CA AB 2426, EU DCD 2019/770) cleanly for P10.07 to prevent canonical_url collisions. **[CHOSEN]**
+  - Mix statutory CA AB 2426, EU Citizens' Initiative, and EU DCD 2019/770 URLs into P10.05 sources, creating URL collision and card-adapter isolation debt for P10.07.
+  - Code 2023-2024 live-service game shutdowns or local-first AI runtimes as spanning instead of ai_era, breaking cross-table calendar consistency with P10.01-P10.04.
+- **Chosen Option**: (Recommended) Maintain 100% uniform calendar-year era_class matching P10.01-P10.04 (19 pre_ai / 53 spanning / 8 ai_era: 9/27/4 in games and 10/26/4 in OSS), and reserve statutory/regulatory primary URLs (Stop Killing Games, CA AB 2426, EU DCD 2019/770) cleanly for P10.07 to prevent canonical_url collisions.
+- **Rationale**: Uniform calendar-year era_class boundaries keep P10.09 Kaplan-Meier era stratification coherent across software_supply_series and all 296 cohort rows, while deferring statutory primary URLs to P10.07 keeps sources.jsonl collision-free.
+- **Affected Files**: `packages/pipeline/src/adapters/software-cohort-games-oss.ts`, `packages/cli/src/validator.ts`
+
+### P10.05-Q3: Canonical org registry expansion (+56 collision-free orgs) & zero-drift alias-resolver parity
+- **Recorded**: `2026-12-30T10:52:00Z` · **Reversibility**: `easy`
+- **Question**: Only 6 of the 62 unique Cohort 3 steward/vendor organizations exist in orgs.yaml (503 orgs). How should the 56 missing orgs be typed and checked for alias-resolver replay drift?
+- **Options Considered**:
+  - (Recommended) Reuse 6 existing canonical orgs and append 56 collision-free new orgs (39 software_vendor + 17 open_collective, comments preserved; orgs: 503 -> 559, sec_cik: 101 -> 110 w/ 9 live-verified CIKs) for 80/80 (296/296 total) vendor_org_id FK coverage, and confirm 0 drift on epoch-models / models-dev --offline --dry-run in Tick 2. **[CHOSEN]**
+  - Code non-profit foundations (FSF, Debian, Blender Foundation, Apache, Document Foundation, Godot Foundation, Eclipse Foundation) inaccurately as software_vendor instead of open_collective.
+  - Leave vendor_org_id: null across OSS projects and defunct game studios, degrading FK coverage below 100% in View #78.
+- **Chosen Option**: (Recommended) Reuse 6 existing canonical orgs and append 56 collision-free new orgs (39 software_vendor + 17 open_collective, comments preserved; orgs: 503 -> 559, sec_cik: 101 -> 110 w/ 9 live-verified CIKs) for 80/80 (296/296 total) vendor_org_id FK coverage, and confirm 0 drift on epoch-models / models-dev --offline --dry-run in Tick 2.
+- **Rationale**: Separating open_collective foundations from commercial software_vendor publishers preserves governance precision, and scanning cached epoch-models and models-dev payloads confirmed 0 alias-resolver collisions before modifying orgs.yaml.
+- **Affected Files**: `data/registries/orgs.yaml`
+
+### P10.05-Q4: Zero-auth Adapter #75 (software-cohort-games-oss.ts), 98 live-verified src-p1005-* sources & providers.yaml #77
+- **Recorded**: `2026-12-30T10:52:00Z` · **Reversibility**: `easy`
+- **Question**: How should Cohort 3 ingest and isolate provenance given live WAF/Cloudflare/404 blocks (blender.org, epicgames.com, ubisoft.com, truecrypt.sourceforge.net, minecraft.net), 3 already-canonical P10.02 OpenAlex papers, wrong SEC CIK 0000865752, and Overwatch disambiguation?
+- **Options Considered**:
+  - (Recommended) Build zero-auth Adapter #75 (software-cohort-games-oss.ts) reusing shared pure parsers with p1005- cache slugs, register providers.yaml #77 (76 -> 77), emit JSONL-only (80 cohort rows, 98 live-verified non-colliding non-bare-root src-p1005-* metadata_only sources [14 OA 4,808 cites + 9 SEC + 71 primary/GitHub/Wayback + 4 WP batches = 80 titles], 1 PRISMA paper_10 log; dup_urls = 4 exact), >= 2 unique citations per row, 100% linkage, and 0-diff offline replay. **[CHOSEN]**
+  - Attempt bypasses against Cloudflare-403 blender.org or WAF-403 epicgames.com, or retain live 404 ubisoft.com URLs.
+  - Reuse P10.02 OpenAlex IDs or P10.03/P10.04 SEC CIKs, violating global URL uniqueness or cross-phase card-adapter isolation.
+- **Chosen Option**: (Recommended) Build zero-auth Adapter #75 (software-cohort-games-oss.ts) reusing shared pure parsers with p1005- cache slugs, register providers.yaml #77 (76 -> 77), emit JSONL-only (80 cohort rows, 98 live-verified non-colliding non-bare-root src-p1005-* metadata_only sources [14 OA 4,808 cites + 9 SEC + 71 primary/GitHub/Wayback + 4 WP batches = 80 titles], 1 PRISMA paper_10 log; dup_urls = 4 exact), >= 2 unique citations per row, 100% linkage, and 0-diff offline replay.
+- **Rationale**: All 98 endpoints returned HTTP 200 on 2026-12-30 with WIKIMEDIA_USER_AGENT / SEC_EDGAR_COHORT_USER_AGENT, zero WAF/CAPTCHA bypass, zero bare-root paths, zero collisions across 3,173 canonical sources, and verified DOI/title locks. Strict src-p1005-* and p1005- slug isolation protects 0-diff offline replays across all 74 prior adapters.
+- **Affected Files**: `packages/pipeline/src/adapters/software-cohort-games-oss.ts`, `packages/pipeline/src/index.ts`, `packages/pipeline/src/rate-limiter.ts`, `packages/pipeline/test/software-cohort-games-oss.test.ts`, `data/registries/providers.yaml`, `data/software/product-cohort.jsonl`, `data/observations/sources.jsonl`, `data/audits/prisma-logs.jsonl`
+
+### P10.05-Q5: In-place View #78 upgrade, Validator Pass 4bw, Cohort 3 dossier & Paper XII Finding #105
+- **Recorded**: `2026-12-30T10:52:00Z` · **Reversibility**: `easy`
+- **Question**: Should P10.05 extend View #78 in place with sovereignty flags and ship Pass 4bw, Cohort 3 dossier, and Finding #105 immediately?
+- **Options Considered**:
+  - (Recommended) Upgrade View #78 in place (78 SQL / 79 JSON unchanged) with is_offline_perpetual_flag and is_sovereign_or_oss_flag, append Validator Pass 4bw (6 guards + negative tests), author content/software/games-drm-and-local-first-cohort.md (>= 4,000B), append Finding #105 (empirical_law, strictly src-p1005-* isolated), keep mechanisms.yaml at structural_hypothesis, and update ATTRIBUTION.md, AGENTS.md §6, and ROADMAP.md (P10.05 [x]) in Tick 2. **[CHOSEN]**
+  - Add a separate games/OSS SQL view instead of extending View #78 in place, fracturing P10.09 Kaplan-Meier queries across two views.
+  - Defer Pass 4bw, Cohort 3 dossier, and Finding #105 until P10.09.
+- **Chosen Option**: (Recommended) Upgrade View #78 in place (78 SQL / 79 JSON unchanged) with is_offline_perpetual_flag and is_sovereign_or_oss_flag, append Validator Pass 4bw (6 guards + negative tests), author content/software/games-drm-and-local-first-cohort.md (>= 4,000B), append Finding #105 (empirical_law, strictly src-p1005-* isolated), keep mechanisms.yaml at structural_hypothesis, and update ATTRIBUTION.md, AGENTS.md §6, and ROADMAP.md (P10.05 [x]) in Tick 2.
+- **Rationale**: Keeping View #78 unified gives P10.09 and Lens 12 one Kaplan-Meier-ready table over all 296 rows across all 4/4 segments, while Pass 4bw mechanically locks dual-segment anti-survivorship, honest 0 cloud_revocable OSS rows, non-bare-root provenance, and 100% citation linkage immediately in CI.
+- **Affected Files**: `packages/cli/src/db-builder.ts`, `packages/cli/src/validator.ts`, `packages/cli/test/pipeline.test.ts`, `content/software/games-drm-and-local-first-cohort.md`, `data/synthesis/findings.jsonl`, `ATTRIBUTION.md`, `AGENTS.md`, `ROADMAP.md`
 
