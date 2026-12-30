@@ -289,7 +289,8 @@ describe('phase10-inventory — 7-domain Phase 10 epistemic coverage & zero-gap 
           "UPDATE milestones SET linked_entity_ids = '[\"cjeu\"]' WHERE linked_entity_ids LIKE '%software-heritage%' AND source_id LIKE 'src-p10%'"
         ).run()
 
-        // Domain F: mechanism downgrade, premature empirically_observed, and Ring 2 blocker bleed
+        // Domain F: mechanism downgrade, premature empirically_observed (with Ring 2D cleared in mutant DB), and Ring 2 blocker bleed
+        db.query('DELETE FROM post_ai_archetypes').run()
         db.query(
           "UPDATE cross_ring_mechanisms SET empirical_status = 'structural_hypothesis' WHERE id = 'mech-marginal-code-collapse-saas-oversupply-loop'"
         ).run()

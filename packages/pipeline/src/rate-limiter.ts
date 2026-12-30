@@ -188,7 +188,11 @@ export const DEFAULT_PROVIDER_LIMITS: Readonly<Record<string, ProviderRateLimit>
   'local-first-sovereign-resurgence': { minIntervalMs: 250, maxConcurrent: 1 },
   'local-first-sovereign-resurgence-sources': { minIntervalMs: 250, maxConcurrent: 1 },
   'sovereign-resurgence-gh': { minIntervalMs: 300, maxConcurrent: 1 },
-  'sovereign-resurgence-oa': { minIntervalMs: 250, maxConcurrent: 1 }
+  'sovereign-resurgence-oa': { minIntervalMs: 250, maxConcurrent: 1 },
+  'post-ai-archetypes': { minIntervalMs: 250, maxConcurrent: 1 },
+  'post-ai-archetypes-sources': { minIntervalMs: 250, maxConcurrent: 1 },
+  'post-ai-archetypes-sec': { minIntervalMs: 350, maxConcurrent: 1 },
+  'post-ai-archetypes-oa': { minIntervalMs: 250, maxConcurrent: 1 }
 }
 
 const createAbortError = (signal: AbortSignal): Error => {

@@ -144,7 +144,27 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(existsSync(dbResult.dbPath)).toBe(true)
       expect(existsSync(dbResult.croissantPath)).toBe(true)
       expect(dbResult.ftsIndexedRows).toBeGreaterThanOrEqual(200)
-      expect(dbResult.viewsWritten.length).toBe(84)
+      expect(dbResult.viewsWritten.length).toBe(85)
+      expect(existsSync(join(tmpDist, 'views', 'v_post_ai_archetypes.json'))).toBe(true)
+      const archRows = JSON.parse(readFileSync(join(tmpDist, 'views', 'v_post_ai_archetypes.json'), 'utf-8')) as {
+        id: string
+        archetype_class: string
+        is_negative_control: number
+        code_commoditization_exposure_1_5: number
+        code_insulation_1_5: number
+        analog_count: number
+        non_survivor_analog_count: number
+      }[]
+      expect(archRows.length).toBe(9)
+      expect(archRows.filter((r) => r.is_negative_control === 1).length).toBe(1)
+      expect(
+        archRows.every(
+          (r) =>
+            r.code_insulation_1_5 === 6 - r.code_commoditization_exposure_1_5 &&
+            r.analog_count >= 6 &&
+            r.non_survivor_analog_count >= 1
+        )
+      ).toBe(true)
       expect(existsSync(join(tmpDist, 'views', 'v_ai_micro_saas_saturation_panel.json'))).toBe(true)
       const satPanelRows = JSON.parse(
         readFileSync(join(tmpDist, 'views', 'v_ai_micro_saas_saturation_panel.json'), 'utf-8')
@@ -15188,6 +15208,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
           ),
         'utf-8'
       )
+      writeFileSync(join(tmp, 'data', 'software', 'post-ai-archetypes.yaml'), '[]\n', 'utf-8')
       const blkPath = join(tmp, 'data', 'registries', 'blockers.yaml')
       writeFileSync(
         blkPath,
@@ -16125,6 +16146,144 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(hasMsg('Pass 4ch P11.05 prose/advice hygiene violation')).toBe(true)
       expect(hasMsg('Pass 4ch P11.05 finding kind violation')).toBe(true)
       expect(hasMsg('Pass 4ch P11.05 finding source-isolation violation')).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  }, 30_000)
+
+  test('P11.06 Pass 4ci rejects missing class, bad negative control, survivor-only analogs, low count, banned WAF/stub/FR/DOI, advice phrase, local URI & Finding #116 bleed', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p1106-4ci-'))
+    try {
+      cpSync(join(REPO_ROOT, 'data'), join(tmp, 'data'), { recursive: true })
+      cpSync(join(REPO_ROOT, 'content'), join(tmp, 'content'), { recursive: true })
+
+      const adviceToken = ['price', 'target'].join(' ')
+      const archPath = join(tmp, 'data/software/post-ai-archetypes.yaml')
+      const rawArch = Bun.YAML.parse(readFileSync(archPath, 'utf-8')) as Record<string, unknown>[]
+      const mutatedArch = rawArch.slice(0, 8).map((row, idx) => {
+        if (idx === 0) {
+          return {
+            ...row,
+            is_negative_control: true,
+            empirical_analog_product_ids: [
+              'sierra-cx-agent',
+              'intercom-fin',
+              'harvey-legal-ai',
+              'okta-identity',
+              'stripe-payments',
+              'reddit-platform'
+            ],
+            steelmanned_failure_mode: `Synthetic ${adviceToken} file:///Users/dev/secret.md`
+          }
+        }
+        return row
+      })
+      writeFileSync(archPath, Bun.YAML.stringify(mutatedArch, null, 2), 'utf-8')
+
+      const srcPath = join(tmp, 'data/observations/sources.jsonl')
+      const srcLines = readFileSync(srcPath, 'utf-8')
+        .trim()
+        .split('\n')
+        .filter(Boolean)
+        .filter((l) => !l.includes('"src-p1106-'))
+      srcLines.push(
+        JSON.stringify({
+          source_id: 'src-p1106-bad-waf-test',
+          source_kind: 'policy_doc',
+          title: 'Bad ServiceNow WAF 10.2307/20032125',
+          authors_or_org: 'Test',
+          published_at: '2026-12-31',
+          captured_at: '2026-12-31T00:00:00Z',
+          canonical_url: 'https://www.servicenow.com/platform/now-platform.html',
+          wayback_url: null,
+          license_spdx: 'Public-Fact-Metadata',
+          storage_mode: 'metadata_only',
+          content_sha256: 'a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90',
+          local_path: null,
+          citation_count: null,
+          citation_velocity_per_yr: null
+        }),
+        JSON.stringify({
+          source_id: 'src-p1106-bad-fr-test',
+          source_kind: 'policy_doc',
+          title: 'Bad FR 2024-21208 trap',
+          authors_or_org: 'Test',
+          published_at: '2026-12-31',
+          captured_at: '2026-12-31T00:00:00Z',
+          canonical_url: 'https://www.federalregister.gov/api/v1/documents/2024-21208.json',
+          wayback_url: null,
+          license_spdx: 'Public-Domain',
+          storage_mode: 'metadata_only',
+          content_sha256: 'b1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90',
+          local_path: null,
+          citation_count: null,
+          citation_velocity_per_yr: null
+        }),
+        JSON.stringify({
+          source_id: 'src-p1106-bad-root-test',
+          source_kind: 'policy_doc',
+          title: 'Bad bare root Adyen',
+          authors_or_org: 'Test',
+          published_at: '2026-12-31',
+          captured_at: '2026-12-31T00:00:00Z',
+          canonical_url: 'https://investors.adyen.com/',
+          wayback_url: null,
+          license_spdx: 'Public-Fact-Metadata',
+          storage_mode: 'metadata_only',
+          content_sha256: 'c1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90',
+          local_path: null,
+          citation_count: null,
+          citation_velocity_per_yr: null
+        })
+      )
+      writeFileSync(srcPath, `${srcLines.join('\n')}\n`, 'utf-8')
+
+      const findPath = join(tmp, 'data/synthesis/findings.jsonl')
+      const findLines = readFileSync(findPath, 'utf-8')
+        .trim()
+        .split('\n')
+        .filter(Boolean)
+        .filter((l) => !l.includes('"step_id":"P11.06"'))
+      findLines.push(
+        JSON.stringify({
+          finding_id: 'find-p1106-bleed-test',
+          recorded_at: '2026-12-31',
+          step_id: 'P11.06',
+          finding_kind: 'empirical_law',
+          title: 'Bleed Test Finding',
+          rings: ['2D'],
+          paper_ids: ['paper_11'],
+          evidence_tier: 'E4_EMPIRICAL_FORENSIC',
+          confidence_level: 'high',
+          headline_claim: 'Cross-adapter bleed test headline claim for Pass 4ci verification.',
+          quantitative_effect_summary: 'Synthetic test payload.',
+          baseline_or_prior_refuted: 'None needed for synthetic test.',
+          counter_evidence_and_limits: 'Synthetic test payload documenting limits.',
+          falsification_trigger: 'Refuted by validator Pass 4ci.',
+          linked_mechanism_ids: [],
+          linked_blocker_ids: [],
+          linked_regime_ids: [],
+          source_ids: ['src-p1105-gh-ollama']
+        })
+      )
+      writeFileSync(findPath, `${findLines.join('\n')}\n`, 'utf-8')
+
+      const report = validateDataset(tmp)
+      expect(report.ok).toBe(false)
+      const hasMsg = (needle: string): boolean => report.errors.some((e) => e.message.includes(needle))
+      expect(hasMsg('Pass 4ci P11.06 archetype count violation')).toBe(true)
+      expect(hasMsg('Pass 4ci P11.06 archetype class bijection violation')).toBe(true)
+      expect(hasMsg('Pass 4ci P11.06 negative control violation')).toBe(true)
+      expect(hasMsg('Pass 4ci P11.06 anti-survivorship analog violation')).toBe(true)
+      expect(hasMsg('Pass 4ci P11.06 non-investment-advice violation')).toBe(true)
+      expect(hasMsg('Pass 4ci P11.06 prose/advice hygiene violation')).toBe(true)
+      expect(hasMsg('Pass 4ci P11.06 source count violation')).toBe(true)
+      expect(hasMsg('Pass 4ci P11.06 domain breadth violation')).toBe(true)
+      expect(hasMsg('Pass 4ci P11.06 banned WAF/stub/FR/path violation')).toBe(true)
+      expect(hasMsg('Pass 4ci P11.06 wrong-DOI trap violation')).toBe(true)
+      expect(hasMsg('Pass 4ci P11.06 provenance violation: bare-root canonical_url')).toBe(true)
+      expect(hasMsg('Pass 4ci P11.06 finding kind violation')).toBe(true)
+      expect(hasMsg('Pass 4ci P11.06 finding source-isolation violation')).toBe(true)
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }

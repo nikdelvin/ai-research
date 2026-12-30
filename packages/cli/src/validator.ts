@@ -6,6 +6,7 @@ import {
   DATASET_MANIFEST,
   type DatasetTableName,
   PERMISSIVE_SNAPSHOT_LICENSES,
+  PostAiArchetypeClassSchema,
   RepetitiveSectorGroupSchema,
   SecurityDomainSchema
 } from '@ai-research/schema'
@@ -25409,6 +25410,469 @@ export const validateDataset = (rootDir: string): ValidationReport => {
             message: `Pass 4ch P11.05 finding prose/advice hygiene violation in "${fid}.${field}"`
           })
         }
+      }
+    }
+  }
+
+  // Pass 4ci: Ring 2D P11.06 Post-AI Product Archetype Matrix (6 mechanical guards)
+  const p4ciArchetypes = parsed.post_ai_archetypes
+  const p4ciSources = parsed.sources.filter(
+    (r) => typeof r.source_id === 'string' && r.source_id.startsWith('src-p1106-')
+  )
+  const p4ciFindings = parsed.synthesis_findings.filter((r) => r.step_id === 'P11.06')
+  if (p4ciArchetypes.length > 0 || p4ciSources.length > 0 || p4ciFindings.length > 0) {
+    const p4ciLowerHexShaRe = /^[0-9a-f]{64}$/
+    const p4ciRepeatedShaRe = /^(.)\1{63}$/
+    const p4ciBannedSubRe =
+      /servicenow\.com\/platform\/now-platform\.html|airbnb\.com\/aircover|support\.reddithelp\.com|palantir\.com\/platforms\/foundry|super-intelligence-enabled-medical-devices|federalregister\.gov\/api\/v1\/documents\/2024-21208\.json|support\.humane\.com\/hc\/en-us\/articles\/34705202868621|bvp\.com\/atlas\/roadmap-enterprise-ai|sierra\.ai\/blog\/outcomes-based-pricing|sierra\.ai\/product\/agent-os|thomson-reuters-completes-acquisition-of-casetext|strava-releases-11th-annual-year-in-sport-trend-report/i
+    const p4ciBannedExactUrls = new Set([
+      'https://investors.adyen.com/',
+      'https://investors.adyen.com',
+      'https://www.airbnb.com/aircover'
+    ])
+    const p4ciBannedDois = [
+      '10.2307/20032125',
+      '10.1111/j.1467-6451.2010.00413.x',
+      '10.2202/1446-9022.1079',
+      '10.1287/isre.1040.0029'
+    ] as const
+    const p4ciBashDollarRe = /(?:^|[\s(])[+-]?\.\d+[BMKT]\b/
+    const p4ciLocalUriRe = /file:\/\/\/(?:Users|home)\//i
+    const p4ciAdviceRe =
+      /\b(?:buy rating|price target|strong buy|sell recommendation|outperform rating|underperform rating|guaranteed return|stock pick|portfolio recommendation)\b|(?<!\b(?:not|never|no|nor)\s+)(?<!\b(?:financial|trading)\s+or\s+)(?<!non-)\b(?:financial|investment)\s+advice\b/i
+    const p4ciHasCtrlChar = (text: string): boolean => {
+      for (let i = 0; i < text.length; i += 1) {
+        const code = text.charCodeAt(i)
+        if ((code >= 0 && code <= 8) || code === 11 || code === 12 || (code >= 14 && code <= 31)) {
+          return true
+        }
+      }
+      return false
+    }
+
+    const p4ciCheckProse = (
+      table: DatasetTableName,
+      location: string,
+      text: string,
+      label: string
+    ): void => {
+      if (p4ciAdviceRe.test(text)) {
+        errors.push({
+          pass: 'policy',
+          table,
+          location,
+          message: `Pass 4ci P11.06 non-investment-advice violation in ${label}`
+        })
+      }
+      if (
+        p4ciLocalUriRe.test(text) ||
+        p4ciBashDollarRe.test(text) ||
+        text.includes('\uFFFD') ||
+        p4ciHasCtrlChar(text)
+      ) {
+        errors.push({
+          pass: 'policy',
+          table,
+          location,
+          message: `Pass 4ci P11.06 prose/advice hygiene violation in ${label}`
+        })
+      }
+    }
+
+    // Guard 1: Exact 9 archetypes covering 9/9 classes, 3/3 horizons, 1 strictly dominated negative control
+    const expectedClasses = new Set<string>(PostAiArchetypeClassSchema.options)
+    const seenClasses = new Set<string>()
+    const seenHorizons = new Set<string>()
+    const cohortStatusById = new Map<string, string>()
+    for (const c of parsed.software_product_cohort) {
+      if (typeof c.product_id === 'string' && typeof c.lifecycle_status === 'string') {
+        cohortStatusById.set(c.product_id, c.lifecycle_status)
+      }
+    }
+    const nonSurvivorStatuses = new Set(['failed_bankrupt', 'sunset', 'zombie'])
+    const linkedBlockersUnion = new Set<string>()
+    const archetypeSourceIds = new Set<string>()
+    let negCtrlCount = 0
+
+    if (p4ciArchetypes.length !== 9) {
+      errors.push({
+        pass: 'policy',
+        table: 'post_ai_archetypes',
+        location: loaded.post_ai_archetypes.filePath,
+        message: `Pass 4ci P11.06 archetype count violation: expected 9 rows, got ${p4ciArchetypes.length}`
+      })
+    }
+
+    for (const arch of p4ciArchetypes) {
+      const aid = String(arch.id ?? '?')
+      const loc = `${loaded.post_ai_archetypes.filePath}#${aid}`
+      const cls = String(arch.archetype_class ?? '')
+      if (seenClasses.has(cls)) {
+        errors.push({
+          pass: 'policy',
+          table: 'post_ai_archetypes',
+          location: loc,
+          message: `Pass 4ci P11.06 archetype class bijection violation: duplicate "${cls}"`
+        })
+      }
+      seenClasses.add(cls)
+      if (typeof arch.target_horizon_window === 'string') {
+        seenHorizons.add(arch.target_horizon_window)
+      }
+      if (arch.is_negative_control === true) {
+        negCtrlCount += 1
+        if (
+          cls !== 'thin_ai_wrapper_crud_control' ||
+          arch.code_commoditization_exposure_1_5 !== 5 ||
+          arch.non_code_moat_strength_1_5 !== 1 ||
+          arch.ownership_backlash_resilience_1_5 !== 1 ||
+          arch.distribution_cac_defensibility_1_5 !== 1
+        ) {
+          errors.push({
+            pass: 'policy',
+            table: 'post_ai_archetypes',
+            location: loc,
+            message: `Pass 4ci P11.06 negative control violation: "${aid}" must be thin_ai_wrapper_crud_control with [5,1,1,1]`
+          })
+        }
+      }
+
+      // Guard 2: Anti-survivorship analog balance (>= 6 unique, >= 1 non-survivor), >= 3 rings, >= 3 blockers
+      const analogs = Array.isArray(arch.empirical_analog_product_ids)
+        ? arch.empirical_analog_product_ids.filter((v): v is string => typeof v === 'string')
+        : []
+      const uniqueAnalogs = new Set(analogs)
+      let nonSurvivors = 0
+      for (const pid of uniqueAnalogs) {
+        const st = cohortStatusById.get(pid)
+        if (st && nonSurvivorStatuses.has(st)) nonSurvivors += 1
+      }
+      if (uniqueAnalogs.size < 6 || uniqueAnalogs.size !== analogs.length || nonSurvivors < 1) {
+        errors.push({
+          pass: 'policy',
+          table: 'post_ai_archetypes',
+          location: loc,
+          message: `Pass 4ci P11.06 anti-survivorship analog violation: "${aid}" unique=${uniqueAnalogs.size}, nonSurvivors=${nonSurvivors}`
+        })
+      }
+      const rings = Array.isArray(arch.linked_rings)
+        ? arch.linked_rings.filter((v): v is string => typeof v === 'string')
+        : []
+      const blockers = Array.isArray(arch.linked_blocker_ids)
+        ? arch.linked_blocker_ids.filter((v): v is string => typeof v === 'string')
+        : []
+      if (new Set(rings).size < 3 || new Set(blockers).size < 3) {
+        errors.push({
+          pass: 'policy',
+          table: 'post_ai_archetypes',
+          location: loc,
+          message: `Pass 4ci P11.06 cross-ring coupling violation: "${aid}" rings=${new Set(rings).size}, blockers=${new Set(blockers).size}`
+        })
+      }
+      for (const bid of blockers) linkedBlockersUnion.add(bid)
+
+      const sids = Array.isArray(arch.source_ids)
+        ? arch.source_ids.filter((v): v is string => typeof v === 'string')
+        : []
+      for (const sid of sids) archetypeSourceIds.add(sid)
+
+      for (const field of [
+        'name',
+        'distribution_channel',
+        'monetization_and_ownership_model',
+        'steelmanned_failure_mode',
+        'bull_confirmation_trigger',
+        'bear_falsification_trigger'
+      ] as const) {
+        const val = typeof arch[field] === 'string' ? arch[field] : ''
+        p4ciCheckProse('post_ai_archetypes', `${loc}.${field}`, val, `"${aid}.${field}"`)
+      }
+    }
+
+    if (seenClasses.size !== expectedClasses.size) {
+      errors.push({
+        pass: 'policy',
+        table: 'post_ai_archetypes',
+        location: loaded.post_ai_archetypes.filePath,
+        message: `Pass 4ci P11.06 archetype class bijection violation: expected ${expectedClasses.size} classes, got ${seenClasses.size}`
+      })
+    }
+    if (negCtrlCount !== 1) {
+      errors.push({
+        pass: 'policy',
+        table: 'post_ai_archetypes',
+        location: loaded.post_ai_archetypes.filePath,
+        message: `Pass 4ci P11.06 negative control count violation: expected 1, got ${negCtrlCount}`
+      })
+    }
+    if (seenHorizons.size !== 3) {
+      errors.push({
+        pass: 'policy',
+        table: 'post_ai_archetypes',
+        location: loaded.post_ai_archetypes.filePath,
+        message: `Pass 4ci P11.06 horizon coverage violation: expected 3 windows, got ${seenHorizons.size}`
+      })
+    }
+    if (linkedBlockersUnion.size < 10) {
+      errors.push({
+        pass: 'policy',
+        table: 'post_ai_archetypes',
+        location: loaded.post_ai_archetypes.filePath,
+        message: `Pass 4ci P11.06 blocker breadth violation: expected >= 10 unique blockers, got ${linkedBlockersUnion.size}`
+      })
+    }
+
+    // Guard 3: src-p1106-* provenance, domain breadth & banned-trap guard
+    const p4ciUrlOwners = new Map<string, string[]>()
+    for (const row of parsed.sources) {
+      const url = typeof row.canonical_url === 'string' ? row.canonical_url : ''
+      if (!url) continue
+      const arr = p4ciUrlOwners.get(url) ?? []
+      arr.push(String(row.source_id ?? '?'))
+      p4ciUrlOwners.set(url, arr)
+    }
+    const p4ciFindingSourceIds = new Set<string>()
+    for (const f of p4ciFindings) {
+      if (Array.isArray(f.source_ids)) {
+        for (const sid of f.source_ids) {
+          if (typeof sid === 'string') p4ciFindingSourceIds.add(sid)
+        }
+      }
+    }
+
+    if (p4ciSources.length < 67) {
+      errors.push({
+        pass: 'policy',
+        table: 'sources',
+        location: loaded.sources.filePath,
+        message: `Pass 4ci P11.06 source count violation: expected >= 67 src-p1106-* sources, got ${p4ciSources.length}`
+      })
+    }
+    const p4ciSec = p4ciSources.filter((r) => String(r.source_id).startsWith('src-p1106-sec-'))
+    const p4ciOa = p4ciSources.filter((r) => String(r.source_id).startsWith('src-p1106-oa-'))
+    const p4ciDocs = p4ciSources.filter(
+      (r) =>
+        !String(r.source_id).startsWith('src-p1106-sec-') && !String(r.source_id).startsWith('src-p1106-oa-')
+    )
+    if (p4ciSec.length < 3 || p4ciOa.length < 33 || p4ciDocs.length < 31) {
+      errors.push({
+        pass: 'policy',
+        table: 'sources',
+        location: loaded.sources.filePath,
+        message: `Pass 4ci P11.06 domain breadth violation: sec=${p4ciSec.length} (min 3), oa=${p4ciOa.length} (min 33), docs=${p4ciDocs.length} (min 31)`
+      })
+    }
+
+    for (const src of p4ciSources) {
+      const sid = String(src.source_id ?? '?')
+      const loc = `${loaded.sources.filePath}#${sid}`
+      const url = typeof src.canonical_url === 'string' ? src.canonical_url : ''
+      const sha = typeof src.content_sha256 === 'string' ? src.content_sha256 : ''
+      const mode = typeof src.storage_mode === 'string' ? src.storage_mode : ''
+      const lic = typeof src.license_spdx === 'string' ? src.license_spdx : ''
+      const title = typeof src.title === 'string' ? src.title : ''
+      const authors = typeof src.authors_or_org === 'string' ? src.authors_or_org : ''
+      const probe = `${url} ${title} ${authors}`
+
+      if (!p4ciLowerHexShaRe.test(sha) || p4ciRepeatedShaRe.test(sha)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4ci P11.06 provenance violation: invalid or synthetic SHA-256 on "${sid}"`
+        })
+      }
+      if (
+        mode !== 'metadata_only' &&
+        mode !== 'structured_digest_only' &&
+        !(PERMISSIVE_SNAPSHOT_LICENSES as readonly string[]).includes(lic)
+      ) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4ci P11.06 storage_mode violation: "${sid}" uses "${mode}" with license "${lic}"`
+        })
+      }
+      if (sid.startsWith('src-p1106-oa-') && lic !== 'CC0-1.0') {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4ci P11.06 OpenAlex license violation: "${sid}" expected CC0-1.0, got "${lic}"`
+        })
+      }
+      let pathname = '/'
+      try {
+        pathname = new URL(url).pathname
+      } catch {
+        pathname = '/'
+      }
+      if (pathname === '/') {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4ci P11.06 provenance violation: bare-root canonical_url "${url}" on "${sid}"`
+        })
+      }
+      const owners = p4ciUrlOwners.get(url) ?? []
+      if (owners.length > 1) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4ci P11.06 provenance violation: duplicate canonical_url "${url}" on "${sid}"`
+        })
+      }
+      if (p4ciBannedExactUrls.has(url) || p4ciBannedSubRe.test(url)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4ci P11.06 banned WAF/stub/FR/path violation: "${url}" on "${sid}"`
+        })
+      }
+      const probeLower = probe.toLowerCase()
+      for (const badDoi of p4ciBannedDois) {
+        if (probeLower.includes(badDoi)) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message: `Pass 4ci P11.06 wrong-DOI trap violation: "${badDoi}" on "${sid}"`
+          })
+        }
+      }
+      if (!archetypeSourceIds.has(sid) || !p4ciFindingSourceIds.has(sid)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4ci P11.06 linkage violation: "${sid}" must appear in both post_ai_archetypes and Finding #116`
+        })
+      }
+      p4ciCheckProse('sources', loc, `${title}\n${authors}`, `"${sid}"`)
+    }
+
+    // Guard 4 & 5: Dossier completeness, portability & non-investment-advice hygiene
+    const p4ciDossierRel = 'content/software/post-ai-product-archetype-matrix.md'
+    const p4ciDossierPath = join(rootDir, p4ciDossierRel)
+    if (!existsSync(p4ciDossierPath)) {
+      errors.push({
+        pass: 'policy',
+        table: 'post_ai_archetypes',
+        location: p4ciDossierRel,
+        message: `Pass 4ci P11.06 dossier violation: missing "${p4ciDossierRel}"`
+      })
+    } else {
+      const text = readFileSync(p4ciDossierPath, 'utf-8')
+      const bytes = Buffer.byteLength(text, 'utf-8')
+      if (bytes < 7_500) {
+        errors.push({
+          pass: 'policy',
+          table: 'post_ai_archetypes',
+          location: p4ciDossierRel,
+          message: `Pass 4ci P11.06 dossier violation: "${p4ciDossierRel}" too short (${bytes}B < 7,500B)`
+        })
+      }
+      const requiredAnchors: readonly RegExp[] = [
+        /pooledArchetypeScore:\s*null/,
+        /(?:not|never)\s+(?:(?:financial|trading)\s+or\s+)?(?:financial|investment)\s+advice/i,
+        /v_post_ai_archetypes/,
+        /code_insulation_1_5\s*=\s*6\s*-\s*code_commoditization_exposure_1_5/,
+        /\b54\b/,
+        /\bP5\.08\b/,
+        /\bP8\.05\b/,
+        /\bP9\.05\b/,
+        /\bP10\.09\b/,
+        /\bP11\.03\b/,
+        /\bP11\.04\b/,
+        /\bP11\.05\b/,
+        /counter-evidence/i,
+        /falsification/i,
+        ...PostAiArchetypeClassSchema.options.map((cls) => new RegExp(cls))
+      ]
+      for (const re of requiredAnchors) {
+        if (!re.test(text)) {
+          errors.push({
+            pass: 'policy',
+            table: 'post_ai_archetypes',
+            location: p4ciDossierRel,
+            message: `Pass 4ci P11.06 dossier rigor violation: "${p4ciDossierRel}" missing required anchor ${re.source}`
+          })
+        }
+      }
+      p4ciCheckProse('post_ai_archetypes', p4ciDossierRel, text, `"${p4ciDossierRel}"`)
+    }
+
+    // Guard 6: Paper XII Finding #116 isolation & hygiene
+    if (p4ciFindings.length === 0) {
+      errors.push({
+        pass: 'policy',
+        table: 'synthesis_findings',
+        location: loaded.synthesis_findings.filePath,
+        message: 'Pass 4ci P11.06 Paper XII finding violation: missing synthesis_findings entry with step_id="P11.06"'
+      })
+    }
+    for (const f of p4ciFindings) {
+      const fid = String(f.finding_id ?? '?')
+      const loc = `${loaded.synthesis_findings.filePath}#${fid}`
+      const pIds = Array.isArray(f.paper_ids) ? f.paper_ids.filter((v): v is string => typeof v === 'string') : []
+      const srcIds = Array.isArray(f.source_ids) ? f.source_ids.filter((v): v is string => typeof v === 'string') : []
+      if (f.finding_kind !== 'cross_ring_paradox') {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: loc,
+          message: `Pass 4ci P11.06 finding kind violation: "${fid}" expected cross_ring_paradox, got "${String(f.finding_kind ?? '')}"`
+        })
+      }
+      if (f.evidence_tier !== 'E4_EMPIRICAL_FORENSIC') {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: loc,
+          message: `Pass 4ci P11.06 finding tier violation: "${fid}" expected E4_EMPIRICAL_FORENSIC, got "${String(f.evidence_tier ?? '')}"`
+        })
+      }
+      if (!pIds.includes('paper_11') || !pIds.includes('paper_12')) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: loc,
+          message: `Pass 4ci P11.06 finding paper_ids violation: "${fid}" must include paper_11 and paper_12`
+        })
+      }
+      if (srcIds.length === 0 || !srcIds.every((s) => s.startsWith('src-p1106-'))) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: loc,
+          message: `Pass 4ci P11.06 finding source-isolation violation: "${fid}" must cite non-empty src-p1106-* sources only`
+        })
+      }
+      const baseline = typeof f.baseline_or_prior_refuted === 'string' ? f.baseline_or_prior_refuted.trim() : ''
+      const counterEv = typeof f.counter_evidence_and_limits === 'string' ? f.counter_evidence_and_limits.trim() : ''
+      const falsify = typeof f.falsification_trigger === 'string' ? f.falsification_trigger.trim() : ''
+      if (baseline.length === 0 || counterEv.length === 0 || falsify.length === 0) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: loc,
+          message: `Pass 4ci P11.06 finding completeness violation: "${fid}" requires non-empty baseline_or_prior_refuted, counter_evidence_and_limits, and falsification_trigger`
+        })
+      }
+      for (const field of [
+        'title',
+        'headline_claim',
+        'quantitative_effect_summary',
+        'baseline_or_prior_refuted',
+        'counter_evidence_and_limits',
+        'falsification_trigger'
+      ] as const) {
+        const val = typeof f[field] === 'string' ? f[field] : ''
+        p4ciCheckProse('synthesis_findings', `${loc}.${field}`, val, `"${fid}.${field}"`)
       }
     }
   }

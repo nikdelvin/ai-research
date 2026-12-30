@@ -1,1 +1,376 @@
-[]
+- id: arch-outcome-priced-vertical-agent
+  name: Outcome-Priced Vertical Agent
+  archetype_class: outcome_priced_vertical_agent
+  is_negative_control: false
+  distribution_channel: "Enterprise founder-led and domain-partner sales embedding directly into existing CRM, ticketing, legal, or RCM workflows with outcome-verified pilot proof."
+  monetization_and_ownership_model: "Per-resolution, per-case, or hybrid base-plus-outcome fee replacing seat licenses; cloud-revocable execution layer requiring live inference and audit logging."
+  code_commoditization_exposure_1_5: 3
+  non_code_moat_strength_1_5: 3
+  ownership_backlash_resilience_1_5: 2
+  distribution_cac_defensibility_1_5: 3
+  target_horizon_window: 2026_2028
+  linked_rings: 
+    - 1A
+    - 2D
+    - 3C
+    - "4"
+  linked_blocker_ids: 
+    - blk/compounding-step-decay
+    - blk/verification-gap
+    - blk/adversarial-agentic-security
+    - blk/liability-insurability-trust
+  empirical_analog_product_ids: 
+    - sierra-cx-agent
+    - intercom-fin
+    - harvey-legal-ai
+    - olive-ai-healthcare
+    - bench-accounting
+    - c3-ai-suite
+  steelmanned_failure_mode: "Attribution disputes over what qualifies as a resolved outcome, human-in-the-loop fallback labor hidden inside gross margins, and incumbent CRM/helpdesk suites bundling native agents at near-zero marginal distribution cost can collapse net margins to services-firm levels (as seen in Olive AI and Bench)."
+  bull_confirmation_trigger: "By 2028-Q4, >= 3 audited public or Form S-1 vertical-agent vendors sustain >= 65% GAAP gross margin and >= 110% NDR with >= 50% of revenue billed strictly per verified outcome rather than seats or token passthrough."
+  bear_falsification_trigger: "By 2028-Q4, median vertical-agent GAAP gross margin falls below 50% under inference and QA labor costs, or > 60% of enterprise buyers revert to incumbent-bundled agents within 24 months of pilot."
+  evidence_tier: E4_EMPIRICAL_FORENSIC
+  source_ids: 
+    - src-p1106-sierra-about
+    - src-p1106-sierra-customers
+    - src-p1106-harvey-company
+    - src-p1106-harvey-security
+    - src-p1106-stripe-billing-usage
+    - src-p1106-openai-canvas-intro
+    - src-p1106-github-copilot-agent
+    - src-p1106-sequoia-act-two
+    - src-p1106-oa-holmstrom-1979
+    - src-p1106-oa-eisenhardt-1989
+    - src-p1106-oa-lambrecht-skiera-2006
+    - src-p1106-oa-teece-2010
+- id: arch-local-first-sovereign-owned
+  name: Local-First Sovereign Owned Software
+  archetype_class: local_first_sovereign_owned
+  is_negative_control: false
+  distribution_channel: "Developer and power-user word-of-mouth, open-format community ecosystems, self-hosted repositories, and privacy-sensitive SMB/prosumer direct downloads."
+  monetization_and_ownership_model: "One-time perpetual binary license, BYO-key local inference, or optional end-to-end encrypted sync add-on with offline-readable files surviving vendor exit."
+  code_commoditization_exposure_1_5: 3
+  non_code_moat_strength_1_5: 3
+  ownership_backlash_resilience_1_5: 5
+  distribution_cac_defensibility_1_5: 4
+  target_horizon_window: 2028_2031
+  linked_rings: 
+    - 1A
+    - 2C
+    - 2D
+    - 3C
+  linked_blocker_ids: 
+    - blk/liability-insurability-trust
+    - blk/wave3-privacy-telemetry
+    - blk/ood-algorithmic-novelty
+  empirical_analog_product_ids: 
+    - obsidian-notes
+    - ollama-local-llm
+    - sqlite-db
+    - zed-editor
+    - skiff-privacy-suite
+    - serif-affinity-designer
+  steelmanned_failure_mode: "One-time licensing starves recurring R&D and cloud AI inference COGS, enterprise buyers demand centralized RBAC/SOC2/e-discovery beyond pure client-side CRDTs, and acquisition exits can reverse ownership terms overnight (Skiff sunset; Serif Affinity absorbed into Canva)."
+  bull_confirmation_trigger: "By 2030-Q4, >= 25% of surveyed SMB/prosumer knowledge-tool spend accrues to local-first, BYO-key, or perpetual-fallback products and >= 1 OSI-permissive <= 128 GB local model narrows the frontier ECI gap to <= 5 points."
+  bear_falsification_trigger: "By 2030-Q4, frontier cloud ECI gap remains >= 15 points and >= 75% of leading local-first/local-AI vendors derive > 80% of revenue from metered cloud tiers while cloud-to-offline reversals stay < 5%."
+  evidence_tier: E4_EMPIRICAL_FORENSIC
+  source_ids: 
+    - src-p1106-home-assistant-install
+    - src-p1106-zed-about
+    - src-p1106-syncthing-security
+    - src-p1106-oa-baldwin-clark-2000
+    - src-p1106-oa-chesbrough-2010
+    - src-p1106-oa-dierickx-cool-1989
+    - src-p1106-oa-tucker-2019
+- id: arch-proprietary-data-system-of-record
+  name: Proprietary Data System of Record
+  archetype_class: proprietary_data_system_of_record
+  is_negative_control: false
+  distribution_channel: "Top-down enterprise CIO/CFO procurement, global systems-integrator implementation channels, and multi-year cross-department suite expansion agreements."
+  monetization_and_ownership_model: "Annual multi-year enterprise platform commits mixing capacity, seats, and data-egress governance; high switching costs anchored in historical state and schema gravity."
+  code_commoditization_exposure_1_5: 2
+  non_code_moat_strength_1_5: 5
+  ownership_backlash_resilience_1_5: 2
+  distribution_cac_defensibility_1_5: 4
+  target_horizon_window: 2026_2028
+  linked_rings: 
+    - 1B
+    - 2D
+    - 3D
+    - "4"
+  linked_blocker_ids: 
+    - blk/static-data-exhaustion
+    - blk/wave3-privacy-telemetry
+    - blk/liability-insurability-trust
+  empirical_analog_product_ids: 
+    - salesforce-crm
+    - servicenow-platform
+    - workday-hcm
+    - sap-r2-s4hana
+    - ashton-tate-dbase
+    - evernote-notes
+  steelmanned_failure_mode: "If autonomous agents decouple UI and workflow state onto open lakehouse/ontology layers, incumbent SoRs suffer seat deflation, headcount-linked ARR compression, and pricing backlash; legacy database/note incumbents also decay when portability or architectural transitions stall (dBase, Evernote)."
+  bull_confirmation_trigger: "Through 2028-Q4, core public ERP/CRM/ITSM incumbents preserve median NDR >= 105% and <= 3% net logo attrition to bespoke internal AI rebuilds while capturing metered agent/data-cloud add-on growth."
+  bear_falsification_trigger: "By 2028-Q4, >= 20% of Fortune 1000 enterprises complete full production migration off a core ERP/CRM/HCM system of record onto AI-generated internal software or thin open-table stacks without third-party SoR replacement."
+  evidence_tier: E4_EMPIRICAL_FORENSIC
+  source_ids: 
+    - src-p1106-snowflake-architecture
+    - src-p1106-palantir-foundry
+    - src-p1106-oa-barney-1991
+    - src-p1106-oa-teece-2007
+    - src-p1106-oa-dierickx-cool-1989
+    - src-p1106-oa-bajari-2019
+    - src-p1106-oa-tucker-2019
+    - src-p1106-oa-goldfarb-2023
+- id: arch-regulated-liability-verification
+  name: Regulated Liability & Verification Infrastructure
+  archetype_class: regulated_liability_verification
+  is_negative_control: false
+  distribution_channel: "Board-mandated compliance, audit, CISO, and general-counsel procurement gated by FedRAMP, PCI DSS, FDA PCCP, OCC/FDIC TPRM, and EU AI Act certification pipelines."
+  monetization_and_ownership_model: "Annual audited-assurance, transaction-verification, and enterprise indemnification contracts; vendor carries contractual liability, attestations, and regulator-ready audit trails."
+  code_commoditization_exposure_1_5: 1
+  non_code_moat_strength_1_5: 5
+  ownership_backlash_resilience_1_5: 3
+  distribution_cac_defensibility_1_5: 4
+  target_horizon_window: 2028_2031
+  linked_rings: 
+    - 2D
+    - "3"
+    - 3D
+    - "4"
+  linked_blocker_ids: 
+    - blk/liability-insurability-trust
+    - blk/verification-gap
+    - blk/adversarial-agentic-security
+  empirical_analog_product_ids: 
+    - okta-identity
+    - docusign-esignature
+    - cadence-virtuoso
+    - splunk-enterprise
+    - synapse-baas
+    - forward-carepods
+  steelmanned_failure_mode: "Regulatory moats cut both ways: compliance failures, ledger-reconciliation breakdowns, or uninsurable clinical/financial tail events trigger catastrophic license revocation and bankruptcy (Synapse BaaS, Forward CarePods), while deregulatory repeal or automated certification lowers entry barriers."
+  bull_confirmation_trigger: "Through 2030-Q4, FedRAMP/DORA/EU AI Act/FDA-regulated software cohorts maintain >= 15 pp higher gross-retention stability and <= 1/3 the AI-native churn hazard of unregulated horizontal SMB SaaS."
+  bear_falsification_trigger: "By 2030-Q4, automated AI compliance harnesses cut full FedRAMP/SOC2/FDA software certification timelines and total cost by >= 70%, driving a >= 3x surge in newly authorized direct competitors and >= 25% incumbent pricing compression."
+  evidence_tier: E3_LEGAL_REGULATORY_RECORD
+  source_ids: 
+    - src-p1106-fr-tprm-2023
+    - src-p1106-fr-baas-rfi-2024
+    - src-p1106-ec-ai-act-policy
+    - src-p1106-fda-samd-pccp
+    - src-p1106-pci-ssc-about
+    - src-p1106-oa-dranove-jin-2010
+    - src-p1106-oa-aghion-bergeaud-vanreenen-2023
+    - src-p1106-oa-fuster-2019
+    - src-p1106-oa-berg-fuster-puri-2022
+- id: arch-physical-hardware-coupled
+  name: Physical Hardware-Coupled Software & Systems
+  archetype_class: physical_hardware_coupled
+  is_negative_control: false
+  distribution_channel: "Integrated hardware-OEM retail, industrial/broadcast integrator networks, embedded device pre-installation, and physical supply-chain channel partnerships."
+  monetization_and_ownership_model: "Upfront hardware margin subsidizing perpetual or long-cycle bundled software, optional pro studio keys, and maintenance/fleet service contracts; shielded from pure-code cloning by atoms."
+  code_commoditization_exposure_1_5: 1
+  non_code_moat_strength_1_5: 5
+  ownership_backlash_resilience_1_5: 3
+  distribution_cac_defensibility_1_5: 4
+  target_horizon_window: 2030_2035
+  linked_rings: 
+    - "2"
+    - 2B
+    - 2D
+    - "3"
+    - 3C
+  linked_blocker_ids: 
+    - blk/physical-wetlab-latency
+    - blk/geopolitical-chokepoint-shock
+    - blk/energy-grid-zoning-ceilings
+    - blk/capex-depreciation-patience
+  empirical_analog_product_ids: 
+    - blackmagic-davinci-resolve
+    - home-assistant-os
+    - apple-macos
+    - humane-ai-pin
+    - rabbit-r1-os
+    - bird-micromobility
+  steelmanned_failure_mode: "Inventory financing, BOM cost shocks, geopolitical component chokepoints, unit-economics depreciation, and consumer refusal to carry single-purpose AI gadgets destroy hardware-coupled ventures far faster than SaaS (Humane AI Pin, Rabbit r1, Bird micromobility)."
+  bull_confirmation_trigger: "Through 2033-Q4, profitable integrated hardware-software platforms with local silicon or industrial actuation sustain >= 40% blended gross margins and low churn while pure-play AI software rivals suffer margin compression below 55%."
+  bear_falsification_trigger: "By 2033-Q4, commoditized white-label hardware plus open-weight OS stacks collapse incumbent integrated hardware-software gross margins below 25%, or supply-chain/tariff shocks stall fleet deployment growth below IFR baseline."
+  evidence_tier: E5_STRUCTURAL_ESTIMATE
+  source_ids: 
+    - src-p1106-apple-silicon-dev
+    - src-p1106-blackmagic-resolve-studio
+    - src-p1106-oa-jacobides-2006
+    - src-p1106-oa-baldwin-clark-2000
+    - src-p1106-oa-teece-2007
+- id: arch-open-core-protocol-runtime
+  name: Open-Core Protocol & Neutral Runtime
+  archetype_class: open_core_protocol_runtime
+  is_negative_control: false
+  distribution_channel: "Bottom-up developer adoption via OSI/neutral-foundation repositories, package registries, wire-protocol standards (MCP/CNCF), and cloud-marketplace one-click deployments."
+  monetization_and_ownership_model: "Free OSI-licensed core runtime guaranteeing anti-lock-in exit rights, paired with commercial enterprise governance, RBAC, SLA, and managed-control-plane hosting tiers."
+  code_commoditization_exposure_1_5: 2
+  non_code_moat_strength_1_5: 4
+  ownership_backlash_resilience_1_5: 5
+  distribution_cac_defensibility_1_5: 4
+  target_horizon_window: 2026_2028
+  linked_rings: 
+    - 1A
+    - 2C
+    - 2D
+    - "3"
+    - 3D
+  linked_blocker_ids: 
+    - blk/capex-depreciation-patience
+    - blk/adversarial-agentic-security
+    - blk/verification-gap
+  empirical_analog_product_ids: 
+    - gitlab-devops
+    - mongodb-atlas
+    - llama-cpp-runtime
+    - valkey-db
+    - rethinkdb-db
+    - centos-linux
+  steelmanned_failure_mode: "Hyperscalers fork permissive cores and absorb managed hosting revenue without contributing proportionally, while relicensing to SSPL/BSL/FSL fractures developer trust and triggers retaliatory foundation forks (Valkey, CentOS Stream), or commercialization fails outright (RethinkDB)."
+  bull_confirmation_trigger: "By 2028-Q4, neutral-foundation or open-core protocol runtimes power >= 40% of new production enterprise AI agent/tool integrations and >= 2 independent vendors exceed $1B ARR with OSI-permissive cores intact."
+  bear_falsification_trigger: "By 2028-Q4, >= 60% of venture-backed open-core AI runtimes retreat from OSI licenses to source-available/proprietary cloud gates or fail to exceed 10% paid enterprise conversion on top of free self-hosted deployments."
+  evidence_tier: E4_EMPIRICAL_FORENSIC
+  source_ids: 
+    - src-p1106-cncf-about
+    - src-p1106-linux-foundation-about
+    - src-p1106-mcp-spec-2025
+    - src-p1106-oa-baldwin-clark-2000
+    - src-p1106-oa-economides-1996
+    - src-p1106-oa-chesbrough-2010
+    - src-p1106-oa-jacobides-2006
+- id: arch-human-trust-curated-network
+  name: Human-Trust & Curated Network Marketplace
+  archetype_class: human_trust_curated_network
+  is_negative_control: false
+  distribution_channel: "Direct habit-forming community participation, verified human-authored reputation graphs, identity-anchored peer reviews, and two-sided liquidity flywheel avoiding paid-search auctions."
+  monetization_and_ownership_model: "Two-sided marketplace take rate, native community advertising, and commercial API/data-licensing revenue; platform owns identity graph and curation rules, creating moderate lock-in tension."
+  code_commoditization_exposure_1_5: 2
+  non_code_moat_strength_1_5: 4
+  ownership_backlash_resilience_1_5: 3
+  distribution_cac_defensibility_1_5: 5
+  target_horizon_window: 2028_2031
+  linked_rings: 
+    - 1B
+    - 2C
+    - 2D
+    - 3C
+    - 3D
+  linked_blocker_ids: 
+    - blk/static-data-exhaustion
+    - blk/adversarial-agentic-security
+    - blk/verification-gap
+  empirical_analog_product_ids: 
+    - reddit-platform
+    - strava-fitness
+    - airbnb-platform
+    - valve-steam
+    - chegg-study
+    - clubhouse-audio
+  steelmanned_failure_mode: "Synthetic AI slop and automated sybil reviews erode trust-graph signal quality while AI search answers intercept informational demand before users reach the community (Chegg collapse), and transient synchronous-audio fads lose retention rapidly (Clubhouse); API gating can trigger moderator revolts."
+  bull_confirmation_trigger: "Through 2030-Q4, verified human-curated networks sustain >= 60% direct/app-originating traffic (independent of search referral) and grow high-margin commercial human-data licensing or transaction take revenue >= 15% YoY."
+  bear_falsification_trigger: "By 2030-Q4, bot/synthetic content exceeds >= 30% of perceived active contributions without effective proof-of-humanity controls, driving >= 25% YoY declines in verified DAU and commercial API licensing renewals."
+  evidence_tier: E4_EMPIRICAL_FORENSIC
+  source_ids: 
+    - src-p1106-sec-reddit-10k-fy2025
+    - src-p1106-sec-airbnb-10k-fy2025
+    - src-p1106-reddit-data-api-wiki
+    - src-p1106-wikimedia-ai-humans-first
+    - src-p1106-steamworks-pricing
+    - src-p1106-oa-akerlof-1970
+    - src-p1106-oa-shapiro-1983
+    - src-p1106-oa-spence-1973
+    - src-p1106-oa-resnick-2000
+    - src-p1106-oa-tadelis-2016
+    - src-p1106-oa-cabral-hortacsu-2010
+    - src-p1106-oa-luca-2011
+    - src-p1106-oa-einav-2016
+- id: arch-embedded-transaction-rail
+  name: Embedded Transaction & Payment Rail
+  archetype_class: embedded_transaction_rail
+  is_negative_control: false
+  distribution_channel: "Developer-first SDK/API defaults embedded inside merchant, SaaS, and platform checkouts, compounding through cross-border acquiring, sponsor-bank networks, and instant-rail certification."
+  monetization_and_ownership_model: "Percentage-of-GMV/TPV take rate plus FX, fraud/underwriting, and instant-payout spread; operationally tethered cloud/regulated ledger with high switching friction and merchant lock-in risk."
+  code_commoditization_exposure_1_5: 1
+  non_code_moat_strength_1_5: 5
+  ownership_backlash_resilience_1_5: 2
+  distribution_cac_defensibility_1_5: 5
+  target_horizon_window: 2026_2028
+  linked_rings: 
+    - "2"
+    - 2D
+    - 3D
+    - "4"
+  linked_blocker_ids: 
+    - blk/liability-insurability-trust
+    - blk/macro-demand-fiscal-shock
+    - blk/adversarial-agentic-security
+  empirical_analog_product_ids: 
+    - stripe-payments
+    - shopify-commerce
+    - uber-mobility
+    - fast-checkout
+    - convoy-freight
+    - groupon-deals
+  steelmanned_failure_mode: "Subsidized checkout/freight unit economics with weak fraud/chargeback discipline burn cash rapidly (Fast, Convoy), merchant-discounting deals collapse once acquisition subsidies end (Groupon), and sovereign instant-payment rails (FedNow/PIX/UPI) or agentic checkout routing can compress card-interchange spreads."
+  bull_confirmation_trigger: "Through 2028-Q4, leading embedded payment-rail platforms sustain positive operating leverage and net take-rate variance within <= 15 bps while capturing >= 20% of autonomous agent-to-merchant metered transaction volume."
+  bear_falsification_trigger: "By 2028-Q4, account-to-account instant rails and AI checkout routers compress net merchant-acquiring take rates by >= 30% across mature e-commerce cohorts, erasing software-subsidy margins."
+  evidence_tier: E4_EMPIRICAL_FORENSIC
+  source_ids: 
+    - src-p1106-sec-shopify-10k-fy2025
+    - src-p1106-stripe-connect-docs
+    - src-p1106-stripe-billing-usage
+    - src-p1106-fed-fednow-about
+    - src-p1106-shopify-payments-docs
+    - src-p1106-oa-rysman-2009
+    - src-p1106-oa-rochet-tirole-2002
+    - src-p1106-oa-varian-2010
+    - src-p1106-oa-philippon-2015
+    - src-p1106-oa-berg-fuster-puri-2022
+    - src-p1106-oa-fuster-2019
+    - src-p1106-oa-economides-1996
+- id: arch-thin-ai-wrapper-crud-control
+  name: Thin AI Wrapper & Commodity CRUD SaaS (Negative Control)
+  archetype_class: thin_ai_wrapper_crud_control
+  is_negative_control: true
+  distribution_channel: "SEO content blogs, paid-search/social arbitrage, Product Hunt launch spikes, and viral demo clips lacking proprietary data, compliance barriers, or owned habit-forming channels."
+  monetization_and_ownership_model: Low-ACV (<$50/mo) cloud-revocable seat or prompt-credit subscription passing through third-party foundation-model API tokens with zero local-file portability or durable switching costs.
+  code_commoditization_exposure_1_5: 5
+  non_code_moat_strength_1_5: 1
+  ownership_backlash_resilience_1_5: 1
+  distribution_cac_defensibility_1_5: 1
+  target_horizon_window: 2026_2028
+  linked_rings: 
+    - 1A
+    - 1B
+    - 2C
+    - 2D
+  linked_blocker_ids: 
+    - blk/static-data-exhaustion
+    - blk/compounding-step-decay
+    - blk/capex-depreciation-patience
+  empirical_analog_product_ids: 
+    - jasper-ai
+    - copy-ai
+    - tome-ai-decks
+    - builder-ai-studio
+    - kite-ai-autocomplete
+    - stackblitz-bolt-new
+  steelmanned_failure_mode: "Upstream foundation labs envelop wrapper features natively (GPTs, Canvas, Copilot Agent), zero-click AI search collapses SEO funnels (-34.5% to -58.0% Pos-1 CTR), low-ACV cohorts suffer severe GRR/NRR churn (23%/32% below $50/mo), and token COGS compress gross margins toward zero."
+  bull_confirmation_trigger: "Control falsified only if >= 25% of standalone <$50/mo prompt-wrapper SaaS entrants without proprietary data, compliance, or hardware moats achieve >= 75% 24-month GRR and >= 100% NRR through 2028-Q4."
+  bear_falsification_trigger: "Negative control confirmed through 2028-Q4 if standalone thin wrappers keep < 35% GRR below $50/mo, > 20% 2-to-3-year hard-dead/sunset attrition, and suffer continued native feature envelopment by frontier model labs."
+  evidence_tier: E4_EMPIRICAL_FORENSIC
+  source_ids: 
+    - src-p1106-openai-gpts-intro
+    - src-p1106-openai-canvas-intro
+    - src-p1106-github-copilot-agent
+    - src-p1106-sequoia-act-two
+    - src-p1106-a16z-platform-moats
+    - src-p1106-oa-stigler-1961
+    - src-p1106-oa-bakos-1997
+    - src-p1106-oa-brynjolfsson-smith-2000
+    - src-p1106-oa-barney-1991
+    - src-p1106-oa-goldfarb-2023

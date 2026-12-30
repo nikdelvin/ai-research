@@ -5711,6 +5711,61 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
       GROUP BY b.period, b.cac_payback_method, src.title, src.canonical_url
       ORDER BY panel_dimension ASC, source_regime ASC, metric_name ASC, period ASC
     `
+  },
+  {
+    name: 'v_post_ai_archetypes',
+    sql: `
+      CREATE VIEW v_post_ai_archetypes AS
+      SELECT
+        a.id,
+        a.name,
+        a.archetype_class,
+        a.is_negative_control,
+        a.distribution_channel,
+        a.monetization_and_ownership_model,
+        a.code_commoditization_exposure_1_5,
+        (6 - a.code_commoditization_exposure_1_5) AS code_insulation_1_5,
+        a.non_code_moat_strength_1_5,
+        a.ownership_backlash_resilience_1_5,
+        a.distribution_cac_defensibility_1_5,
+        a.target_horizon_window,
+        a.linked_rings,
+        a.linked_blocker_ids,
+        a.empirical_analog_product_ids,
+        a.steelmanned_failure_mode,
+        a.bull_confirmation_trigger,
+        a.bear_falsification_trigger,
+        a.evidence_tier,
+        a.source_ids,
+        json_array_length(COALESCE(a.linked_rings, '[]')) AS linked_ring_count,
+        json_array_length(COALESCE(a.linked_blocker_ids, '[]')) AS linked_blocker_count,
+        json_array_length(COALESCE(a.source_ids, '[]')) AS source_count,
+        (
+          SELECT COUNT(*)
+          FROM json_each(COALESCE(a.empirical_analog_product_ids, '[]')) je
+          INNER JOIN software_product_cohort c ON c.product_id = je.value
+        ) AS analog_count,
+        (
+          SELECT COUNT(*)
+          FROM json_each(COALESCE(a.empirical_analog_product_ids, '[]')) je
+          INNER JOIN software_product_cohort c ON c.product_id = je.value
+          WHERE c.lifecycle_status IN ('active', 'acquired')
+        ) AS active_or_acquired_analog_count,
+        (
+          SELECT COUNT(*)
+          FROM json_each(COALESCE(a.empirical_analog_product_ids, '[]')) je
+          INNER JOIN software_product_cohort c ON c.product_id = je.value
+          WHERE c.lifecycle_status IN ('failed_bankrupt', 'sunset', 'zombie')
+        ) AS non_survivor_analog_count,
+        (
+          SELECT COUNT(*)
+          FROM json_each(COALESCE(a.empirical_analog_product_ids, '[]')) je
+          INNER JOIN software_product_cohort c ON c.product_id = je.value
+          WHERE c.ownership_revocability_tier = 'offline_perpetual'
+        ) AS offline_perpetual_analog_count
+      FROM post_ai_archetypes a
+      ORDER BY a.is_negative_control ASC, a.id ASC
+    `
   }
 ]
 

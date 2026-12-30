@@ -58,6 +58,7 @@ import { phase7CardsAdapter } from './adapters/phase7-cards.ts'
 import { phase8CardsAdapter } from './adapters/phase8-cards.ts'
 import { phase9CardsAdapter } from './adapters/phase9-cards.ts'
 import { phase10CardsAdapter } from './adapters/phase10-cards.ts'
+import { postAiArchetypesAdapter } from './adapters/post-ai-archetypes.ts'
 import { ring1bCardsAdapter } from './adapters/ring1b-cards.ts'
 import { roboticsDeploymentsAdapter } from './adapters/robotics-deployments.ts'
 import { roboticsEconometricsAdapter } from './adapters/robotics-econometrics.ts'
@@ -164,7 +165,7 @@ export interface AdapterListing {
 }
 
 /**
- * Canonical registry of production sync adapters (populated across P2.02 - P11.05).
+ * Canonical registry of production sync adapters (populated across P2.02 - P11.06).
  */
 export const ADAPTER_REGISTRY: readonly SyncAdapter[] = [
   epochModelsAdapter,
@@ -252,7 +253,8 @@ export const ADAPTER_REGISTRY: readonly SyncAdapter[] = [
   saasBenchmarksPivotsAdapter,
   aiMicroSaaSOversupplyAdapter,
   buildVsBuyMoatsAdapter,
-  localFirstSovereignResurgenceAdapter
+  localFirstSovereignResurgenceAdapter,
+  postAiArchetypesAdapter
 ]
 
 export const getAdapterById = (id: string): SyncAdapter | undefined => ADAPTER_REGISTRY.find((a) => a.id === id)
@@ -451,6 +453,7 @@ export * from './adapters/phase7-cards.ts'
 export * from './adapters/phase8-cards.ts'
 export * from './adapters/phase9-cards.ts'
 export * from './adapters/phase10-cards.ts'
+export * from './adapters/post-ai-archetypes.ts'
 export * from './adapters/ring1b-cards.ts'
 export * from './adapters/robotics-deployments.ts'
 export * from './adapters/robotics-econometrics.ts'
