@@ -18159,16 +18159,18 @@ export const validateDataset = (rootDir: string): ValidationReport => {
       }
       const mode = String(row.storage_mode ?? '')
       const spdx = String(row.license_spdx ?? '')
+      const localPath = typeof row.local_path === 'string' ? row.local_path : ''
       const allowedMode =
-        mode === 'metadata_only' ||
-        mode === 'structured_digest_only' ||
-        (mode === 'full_markdown_snapshot' && PERMISSIVE_SNAPSHOT_SET.has(spdx))
+        (mode === 'structured_digest_only' && localPath.startsWith('content/sources/digests/')) ||
+        (mode === 'full_markdown_snapshot' &&
+          PERMISSIVE_SNAPSHOT_SET.has(spdx) &&
+          localPath.startsWith('content/sources/open-cards/'))
       if (!allowedMode) {
         errors.push({
           pass: 'policy',
           table: 'sources',
           location: loc,
-          message: `Pass 4bs storage_mode violation: "${sid}" has disallowed storage_mode="${mode}" with license_spdx="${spdx}"`
+          message: `Pass 4bs storage_mode violation: "${sid}" has disallowed storage_mode="${mode}" with license_spdx="${spdx}" and local_path="${localPath}"`
         })
       }
       if (!p4bsCitedIds.has(sid)) {
@@ -18583,16 +18585,18 @@ export const validateDataset = (rootDir: string): ValidationReport => {
       }
       const mode = String(row.storage_mode ?? '')
       const spdx = String(row.license_spdx ?? '')
+      const localPath = typeof row.local_path === 'string' ? row.local_path : ''
       const allowedMode =
-        mode === 'metadata_only' ||
-        mode === 'structured_digest_only' ||
-        (mode === 'full_markdown_snapshot' && PERMISSIVE_SNAPSHOT_SET.has(spdx))
+        (mode === 'structured_digest_only' && localPath.startsWith('content/sources/digests/')) ||
+        (mode === 'full_markdown_snapshot' &&
+          PERMISSIVE_SNAPSHOT_SET.has(spdx) &&
+          localPath.startsWith('content/sources/open-cards/'))
       if (!allowedMode) {
         errors.push({
           pass: 'policy',
           table: 'sources',
           location: loc,
-          message: `Pass 4bt storage_mode violation: "${sid}" has disallowed storage_mode="${mode}" with license_spdx="${spdx}"`
+          message: `Pass 4bt storage_mode violation: "${sid}" has disallowed storage_mode="${mode}" with license_spdx="${spdx}" and local_path="${localPath}"`
         })
       }
       if (!p4btCitedIds.has(sid)) {
@@ -19084,16 +19088,18 @@ export const validateDataset = (rootDir: string): ValidationReport => {
       }
       const mode = String(row.storage_mode ?? '')
       const spdx = String(row.license_spdx ?? '')
+      const localPath = typeof row.local_path === 'string' ? row.local_path : ''
       const allowedMode =
-        mode === 'metadata_only' ||
-        mode === 'structured_digest_only' ||
-        (mode === 'full_markdown_snapshot' && PERMISSIVE_SNAPSHOT_SET.has(spdx))
+        (mode === 'structured_digest_only' && localPath.startsWith('content/sources/digests/')) ||
+        (mode === 'full_markdown_snapshot' &&
+          PERMISSIVE_SNAPSHOT_SET.has(spdx) &&
+          localPath.startsWith('content/sources/open-cards/'))
       if (!allowedMode) {
         errors.push({
           pass: 'policy',
           table: 'sources',
           location: loc,
-          message: `Pass 4bu storage_mode violation: "${sid}" has disallowed storage_mode="${mode}" with license_spdx="${spdx}"`
+          message: `Pass 4bu storage_mode violation: "${sid}" has disallowed storage_mode="${mode}" with license_spdx="${spdx}" and local_path="${localPath}"`
         })
       }
       if (!p4buCitedIds.has(sid)) {
@@ -19641,16 +19647,18 @@ export const validateDataset = (rootDir: string): ValidationReport => {
       }
       const mode = String(row.storage_mode ?? '')
       const spdx = String(row.license_spdx ?? '')
+      const localPath = typeof row.local_path === 'string' ? row.local_path : ''
       const allowedMode =
-        mode === 'metadata_only' ||
-        mode === 'structured_digest_only' ||
-        (mode === 'full_markdown_snapshot' && PERMISSIVE_SNAPSHOT_SET.has(spdx))
+        (mode === 'structured_digest_only' && localPath.startsWith('content/sources/digests/')) ||
+        (mode === 'full_markdown_snapshot' &&
+          PERMISSIVE_SNAPSHOT_SET.has(spdx) &&
+          localPath.startsWith('content/sources/open-cards/'))
       if (!allowedMode) {
         errors.push({
           pass: 'policy',
           table: 'sources',
           location: loc,
-          message: `Pass 4bv storage_mode violation: "${sid}" has disallowed storage_mode="${mode}" with license_spdx="${spdx}"`
+          message: `Pass 4bv storage_mode violation: "${sid}" has disallowed storage_mode="${mode}" with license_spdx="${spdx}" and local_path="${localPath}"`
         })
       }
       if (!p4bvCitedIds.has(sid)) {
@@ -20187,16 +20195,18 @@ export const validateDataset = (rootDir: string): ValidationReport => {
       }
       const mode = String(row.storage_mode ?? '')
       const spdx = String(row.license_spdx ?? '')
+      const localPath = typeof row.local_path === 'string' ? row.local_path : ''
       const allowedMode =
-        mode === 'metadata_only' ||
-        mode === 'structured_digest_only' ||
-        (mode === 'full_markdown_snapshot' && PERMISSIVE_SNAPSHOT_SET.has(spdx))
+        (mode === 'structured_digest_only' && localPath.startsWith('content/sources/digests/')) ||
+        (mode === 'full_markdown_snapshot' &&
+          PERMISSIVE_SNAPSHOT_SET.has(spdx) &&
+          localPath.startsWith('content/sources/open-cards/'))
       if (!allowedMode) {
         errors.push({
           pass: 'policy',
           table: 'sources',
           location: loc,
-          message: `Pass 4bw storage_mode violation: "${sid}" has disallowed storage_mode="${mode}" with license_spdx="${spdx}"`
+          message: `Pass 4bw storage_mode violation: "${sid}" has disallowed storage_mode="${mode}" with license_spdx="${spdx}" and local_path="${localPath}"`
         })
       }
       if (!p4bwCitedIds.has(sid)) {
@@ -20487,16 +20497,18 @@ export const validateDataset = (rootDir: string): ValidationReport => {
       }
       const mode = String(row.storage_mode ?? '')
       const spdx = String(row.license_spdx ?? '')
+      const localPath = typeof row.local_path === 'string' ? row.local_path : ''
       const allowedMode =
-        mode === 'metadata_only' ||
-        mode === 'structured_digest_only' ||
-        (mode === 'full_markdown_snapshot' && PERMISSIVE_SNAPSHOT_SET.has(spdx))
+        (mode === 'structured_digest_only' && localPath.startsWith('content/sources/digests/')) ||
+        (mode === 'full_markdown_snapshot' &&
+          PERMISSIVE_SNAPSHOT_SET.has(spdx) &&
+          localPath.startsWith('content/sources/open-cards/'))
       if (!allowedMode) {
         errors.push({
           pass: 'policy',
           table: 'sources',
           location: loc,
-          message: `Pass 4bx storage_mode violation: "${sid}" has disallowed storage_mode="${mode}" with license_spdx="${spdx}"`
+          message: `Pass 4bx storage_mode violation: "${sid}" has disallowed storage_mode="${mode}" with license_spdx="${spdx}" and local_path="${localPath}"`
         })
       }
       if (!p4bxCitedIds.has(sid)) {
@@ -20916,16 +20928,18 @@ export const validateDataset = (rootDir: string): ValidationReport => {
       }
       const mode = String(row.storage_mode ?? '')
       const spdx = String(row.license_spdx ?? '')
+      const localPath = typeof row.local_path === 'string' ? row.local_path : ''
       const allowedMode =
-        mode === 'metadata_only' ||
-        mode === 'structured_digest_only' ||
-        (mode === 'full_markdown_snapshot' && PERMISSIVE_SNAPSHOT_SET.has(spdx))
+        (mode === 'structured_digest_only' && localPath.startsWith('content/sources/digests/')) ||
+        (mode === 'full_markdown_snapshot' &&
+          PERMISSIVE_SNAPSHOT_SET.has(spdx) &&
+          localPath.startsWith('content/sources/open-cards/'))
       if (!allowedMode) {
         errors.push({
           pass: 'policy',
           table: 'sources',
           location: loc,
-          message: `Pass 4by storage_mode violation: "${sid}" has disallowed storage_mode="${mode}" with license_spdx="${spdx}"`
+          message: `Pass 4by storage_mode violation: "${sid}" has disallowed storage_mode="${mode}" with license_spdx="${spdx}" and local_path="${localPath}"`
         })
       }
       if (!p4byCitedIds.has(sid) || !p4byFindingCitedIds.has(sid)) {
@@ -21312,16 +21326,18 @@ export const validateDataset = (rootDir: string): ValidationReport => {
       }
       const mode = String(row.storage_mode ?? '')
       const spdx = String(row.license_spdx ?? '')
+      const localPath = typeof row.local_path === 'string' ? row.local_path : ''
       const allowedMode =
-        mode === 'metadata_only' ||
-        mode === 'structured_digest_only' ||
-        (mode === 'full_markdown_snapshot' && PERMISSIVE_SNAPSHOT_SET.has(spdx))
+        (mode === 'structured_digest_only' && localPath.startsWith('content/sources/digests/')) ||
+        (mode === 'full_markdown_snapshot' &&
+          PERMISSIVE_SNAPSHOT_SET.has(spdx) &&
+          localPath.startsWith('content/sources/open-cards/'))
       if (!allowedMode) {
         errors.push({
           pass: 'policy',
           table: 'sources',
           location: loc,
-          message: `Pass 4bz storage_mode violation: "${sid}" has disallowed storage_mode="${mode}" with license_spdx="${spdx}"`
+          message: `Pass 4bz storage_mode violation: "${sid}" has disallowed storage_mode="${mode}" with license_spdx="${spdx}" and local_path="${localPath}"`
         })
       }
       if (!p4bzFindingCitedIds.has(sid)) {
@@ -21745,13 +21761,14 @@ export const validateDataset = (rootDir: string): ValidationReport => {
         }
       }
       const mode = typeof s.storage_mode === 'string' ? s.storage_mode : ''
-      const modeOk = mode === 'metadata_only' || (mode === 'structured_digest_only' && s.local_path !== null)
+      const localPath = typeof s.local_path === 'string' ? s.local_path : ''
+      const modeOk = mode === 'structured_digest_only' && localPath.startsWith('content/sources/digests/')
       if (!modeOk) {
         errors.push({
           pass: 'policy',
           table: 'sources',
           location: `${sLoc}.storage_mode`,
-          message: `Pass 4ca storage_mode violation: "${sid}" has disallowed storage_mode="${mode}"`
+          message: `Pass 4ca storage_mode violation: "${sid}" has disallowed storage_mode="${mode}" and local_path="${localPath}"`
         })
       }
       if (!p4caFindingCitedIds.has(sid)) {
@@ -22185,13 +22202,14 @@ export const validateDataset = (rootDir: string): ValidationReport => {
         }
       }
       const mode = typeof s.storage_mode === 'string' ? s.storage_mode : ''
-      const modeOk = mode === 'metadata_only' || (mode === 'structured_digest_only' && s.local_path !== null)
+      const localPath = typeof s.local_path === 'string' ? s.local_path : ''
+      const modeOk = mode === 'structured_digest_only' && localPath.startsWith('content/sources/digests/')
       if (!modeOk) {
         errors.push({
           pass: 'policy',
           table: 'sources',
           location: `${sLoc}.storage_mode`,
-          message: `Pass 4cb storage_mode violation: "${sid}" has disallowed storage_mode="${mode}"`
+          message: `Pass 4cb storage_mode violation: "${sid}" has disallowed storage_mode="${mode}" and local_path="${localPath}"`
         })
       }
       if (!p4cbFindingCitedIds.has(sid)) {

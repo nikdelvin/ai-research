@@ -8103,6 +8103,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       'packages/pipeline/src/adapters/phase7-cards.ts',
       'packages/pipeline/src/adapters/phase8-cards.ts',
       'packages/pipeline/src/adapters/phase9-cards.ts',
+      'packages/pipeline/src/adapters/phase10-cards.ts',
       'packages/cli/src/phase5-inventory.ts',
       'content/audits/phase5-coverage-inventory.md',
       'content/audits/structural-blockers-and-regimes.md',
@@ -13127,6 +13128,9 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(['structured_digest_only', 'full_markdown_snapshot'].includes(String(src?.storage_mode))).toBe(true)
       expect(typeof src?.local_path === 'string' && src.local_path.length > 0).toBe(true)
       expect(existsSync(join(REPO_ROOT, String(src?.local_path)))).toBe(true)
+      expect(['structured_digest_only', 'full_markdown_snapshot'].includes(String(src?.storage_mode))).toBe(true)
+      expect(typeof src?.local_path === 'string' && src.local_path.length > 0).toBe(true)
+      expect(existsSync(join(REPO_ROOT, String(src?.local_path)))).toBe(true)
 
       const prose = `${String(m.title ?? '')}\n${String(m.summary ?? '')}`
       expect(p4bqPopMythRe.test(prose)).toBe(false)
@@ -13677,6 +13681,38 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
         citation_count: null,
         citation_velocity_per_yr: null
       })
+      sources.push({
+        source_id: 'src-p1001-wrong-dir-digest',
+        canonical_url: 'https://example.org/p1001-wrong-dir-digest',
+        source_kind: 'dataset',
+        title: 'Synthetic Wrong-Dir Digest Test Source',
+        authors_or_org: 'Test Org',
+        published_at: '2026-01-01',
+        captured_at: '2026-12-30T00:00:00Z',
+        wayback_url: null,
+        license_spdx: 'CC0-1.0',
+        storage_mode: 'structured_digest_only',
+        content_sha256: 'a'.repeat(64),
+        local_path: 'content/sources/open-cards/wrong.md',
+        citation_count: null,
+        citation_velocity_per_yr: null
+      })
+      sources.push({
+        source_id: 'src-p1001-non-perm-snapshot',
+        canonical_url: 'https://example.org/p1001-non-perm-snapshot',
+        source_kind: 'dataset',
+        title: 'Synthetic Non-Permissive Snapshot Test Source',
+        authors_or_org: 'Test Org',
+        published_at: '2026-01-01',
+        captured_at: '2026-12-30T00:00:00Z',
+        wayback_url: null,
+        license_spdx: 'All-Rights-Reserved',
+        storage_mode: 'full_markdown_snapshot',
+        content_sha256: 'b'.repeat(64),
+        local_path: 'content/sources/open-cards/non-perm.md',
+        citation_count: null,
+        citation_velocity_per_yr: null
+      })
       writeJsonl('data/observations/sources.jsonl', sources)
 
       // (f) non-src-p1001-* bleed inside Finding #101
@@ -13698,6 +13734,20 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(rep.errors.some((e) => e.message.includes('Pass 4bs zero-synthetic-JSON-SHA guard violation'))).toBe(true)
       expect(
         rep.errors.some((e) => e.message.includes('Pass 4bs zero-unreferenced src-p1001-* linkage violation'))
+      ).toBe(true)
+      expect(
+        rep.errors.some((e) => e.message.includes('Pass 4bs storage_mode violation: "src-p1001-unreferenced-test"'))
+      ).toBe(true)
+      expect(
+        rep.errors.some((e) => e.message.includes('Pass 4bs storage_mode violation: "src-p1001-wrong-dir-digest"'))
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.pass === 'schema' &&
+            e.table === 'sources' &&
+            e.message.includes('storage_mode "full_markdown_snapshot" requires a permissive SPDX license')
+        )
       ).toBe(true)
       expect(rep.errors.some((e) => e.message.includes('Pass 4bs Finding #101 isolation violation'))).toBe(true)
     } finally {
@@ -14090,6 +14140,38 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
         citation_count: null,
         citation_velocity_per_yr: null
       })
+      sources.push({
+        source_id: 'src-p1005-wrong-dir-digest',
+        canonical_url: 'https://example.org/p1005-wrong-dir-digest',
+        source_kind: 'lab_blog',
+        title: 'Synthetic Wrong-Dir Digest P10.05 Test Source',
+        authors_or_org: 'Test Org',
+        published_at: '2026-01-01',
+        captured_at: '2026-12-30T00:00:00Z',
+        wayback_url: null,
+        license_spdx: 'CC0-1.0',
+        storage_mode: 'structured_digest_only',
+        content_sha256: 'c'.repeat(64),
+        local_path: 'content/sources/open-cards/wrong.md',
+        citation_count: null,
+        citation_velocity_per_yr: null
+      })
+      sources.push({
+        source_id: 'src-p1005-non-perm-snapshot',
+        canonical_url: 'https://example.org/p1005-non-perm-snapshot',
+        source_kind: 'lab_blog',
+        title: 'Synthetic Non-Permissive Snapshot P10.05 Test Source',
+        authors_or_org: 'Test Org',
+        published_at: '2026-01-01',
+        captured_at: '2026-12-30T00:00:00Z',
+        wayback_url: null,
+        license_spdx: 'All-Rights-Reserved',
+        storage_mode: 'full_markdown_snapshot',
+        content_sha256: 'd'.repeat(64),
+        local_path: 'content/sources/open-cards/non-perm.md',
+        citation_count: null,
+        citation_velocity_per_yr: null
+      })
       writeJsonl('data/observations/sources.jsonl', sources)
 
       const findings = readJsonl('data/synthesis/findings.jsonl')
@@ -14134,6 +14216,22 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(rep.errors.some((e) => e.message.includes('Pass 4bw zero-synthetic-JSON-SHA guard violation'))).toBe(true)
       expect(
         rep.errors.some((e) => e.message.includes('Pass 4bw zero-unreferenced src-p1005-* linkage violation'))
+      ).toBe(true)
+      expect(
+        rep.errors.some((e) =>
+          e.message.includes('Pass 4bw storage_mode violation: "src-p1005-unreferenced-bare-root"')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some((e) => e.message.includes('Pass 4bw storage_mode violation: "src-p1005-wrong-dir-digest"'))
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.pass === 'schema' &&
+            e.table === 'sources' &&
+            e.message.includes('storage_mode "full_markdown_snapshot" requires a permissive SPDX license')
+        )
       ).toBe(true)
       expect(rep.errors.some((e) => e.message.includes('Pass 4bw Finding #105 isolation violation'))).toBe(true)
     } finally {
@@ -14662,6 +14760,38 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
         citation_count: null,
         citation_velocity_per_yr: null
       })
+      sources.push({
+        source_id: 'src-p1010-oa-wrong-dir-digest',
+        canonical_url: 'https://api.openalex.org/works/W9999999901',
+        source_kind: 'paper',
+        title: 'Synthetic Wrong-Dir Digest P10.10 Test Source',
+        authors_or_org: 'Test Author',
+        published_at: '2026-01-01',
+        captured_at: '2026-12-30T00:00:00Z',
+        wayback_url: null,
+        license_spdx: 'CC0-1.0',
+        storage_mode: 'structured_digest_only',
+        content_sha256: 'f'.repeat(64),
+        local_path: 'content/sources/open-cards/wrong.md',
+        citation_count: null,
+        citation_velocity_per_yr: null
+      })
+      sources.push({
+        source_id: 'src-p1010-oa-disallowed-snapshot',
+        canonical_url: 'https://api.openalex.org/works/W9999999902',
+        source_kind: 'paper',
+        title: 'Synthetic Disallowed Snapshot P10.10 Test Source',
+        authors_or_org: 'Test Author',
+        published_at: '2026-01-01',
+        captured_at: '2026-12-30T00:00:00Z',
+        wayback_url: null,
+        license_spdx: 'CC0-1.0',
+        storage_mode: 'full_markdown_snapshot',
+        content_sha256: '1'.repeat(64),
+        local_path: 'content/sources/open-cards/p1010-oa-disallowed-snapshot.md',
+        citation_count: null,
+        citation_velocity_per_yr: null
+      })
       writeJsonl('data/observations/sources.jsonl', sources)
 
       const findings = readJsonl('data/synthesis/findings.jsonl')
@@ -14685,6 +14815,19 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(rep.ok).toBe(false)
       expect(
         rep.errors.some((e) => e.message.includes('Pass 4cb zero-unreferenced src-p1010-oa-* linkage violation'))
+      ).toBe(true)
+      expect(
+        rep.errors.some((e) =>
+          e.message.includes('Pass 4cb storage_mode violation: "src-p1010-oa-unreferenced-bare-root"')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some((e) => e.message.includes('Pass 4cb storage_mode violation: "src-p1010-oa-wrong-dir-digest"'))
+      ).toBe(true)
+      expect(
+        rep.errors.some((e) =>
+          e.message.includes('Pass 4cb storage_mode violation: "src-p1010-oa-disallowed-snapshot"')
+        )
       ).toBe(true)
       expect(rep.errors.some((e) => e.message.includes('Pass 4cb P11.01 companyfacts reservation violation'))).toBe(
         true
@@ -14858,6 +15001,9 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       const src = sourceById.get(sid)
       expect(src).toBeDefined()
       expect(typeof src?.content_sha256 === 'string' && /^[a-f0-9]{64}$/.test(src.content_sha256)).toBe(true)
+      expect(['structured_digest_only', 'full_markdown_snapshot'].includes(String(src?.storage_mode))).toBe(true)
+      expect(typeof src?.local_path === 'string' && src.local_path.length > 0).toBe(true)
+      expect(existsSync(join(REPO_ROOT, String(src?.local_path)))).toBe(true)
 
       const prose = `${String(m.title ?? '')}\n${String(m.summary ?? '')}`
       expect(prose.includes('\uFFFD')).toBe(false)
