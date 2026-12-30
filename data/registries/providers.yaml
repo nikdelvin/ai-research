@@ -977,3 +977,15 @@
   canonical_targets: ["sources"]
   refresh_cadence: quarterly
   caveats: "Zero-auth P10.09 survival-analysis, competing-risks, immortal-time, industry-shakeout, and software-ecosystem longevity registry backing 40 isolated HTTP 200 DOI-locked src-p1009-oa-* OpenAlex CC0-1.0 metadata_only sources (10 each across P1-P4, 1958-2019, fetched strictly via direct zero-credit /works/W... endpoints with HISTORICAL_DATE_FLOOR='1900-01-01' and p1009- cache slugs; local_path deferred to Phase 10 Wave 2 phase10-cards.ts). Reserves data.sec.gov/api/xbrl/companyfacts/ strictly for P11.01, excludes 4 already-canonical OpenAlex URLs (W2112390372, W3125061297, W2766195476, W3090035558), and bans 5 caught DOI traps (1 wrong-paper DOI 10.1007/s10664-019-09686-w and 4 HTTP-404 JSTOR DOIs: 10.2307/4615704, 10.2307/2006592, 10.2307/2118212, 10.2307/1814809). Zero paywall/WAF/CAPTCHA bypass. Strictly academic biostatistical and economic research; never investment advice."
+
+- id: software-longevity-laws-sources
+  name: "Ring 2C Historical Laws of Software Longevity & AI-Era Structural Continuity Sources (1985-2021)"
+  tier: A4
+  ring: "2C"
+  auth_mode: none
+  format: "OpenAlex CC0 JSON"
+  license_spdx: "CC0-1.0"
+  endpoint_or_url: "https://api.openalex.org/works/W2099670044"
+  canonical_targets: ["sources"]
+  refresh_cadence: quarterly
+  caveats: "Zero-auth P10.10 capstone synthesis registry covering technological discontinuities, two-sided platform economics, standards/switching-cost lock-in, OSS governance, and GPT structural continuity, backing 40 isolated HTTP 200 DOI-locked src-p1010-oa-* OpenAlex CC0-1.0 metadata_only sources (10 each across P1-P4, 1985-2021, fetched strictly via direct zero-credit /works/W... endpoints with HISTORICAL_DATE_FLOOR='1900-01-01' and p1010- cache slugs; local_path deferred to Phase 10 Wave 2 phase10-cards.ts). Reserves data.sec.gov/api/xbrl/companyfacts/ strictly for P11.01, excludes 7 already-canonical OpenAlex URLs (W1516051863, W3123336377, W3123293202, W2209421179, W2142440840, W2121424790, W4390920886), and bans 11 caught DOI traps (6 wrong-paper DOIs: 10.1093/oxfordjournals.jleo.a036865, 10.1086/426877, 10.1287/mnsc.2018.3077, 10.1017/s000819731700037x, 10.1145/3457197, 10.1257/jep.38.1.3 and 5 HTTP-404 OpenAlex DOIs: 10.1016/0022-0531(86)90043-9, 10.1093/jleo/11.1.205, 10.2307/1816461, 10.1257/aer.75.3.424, 10.2307/2555863). Zero paywall/WAF/CAPTCHA bypass. Strictly academic economic, legal, and software-history research; never investment advice."

@@ -14608,4 +14608,106 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       rmSync(tmp, { recursive: true, force: true })
     }
   }, 30_000)
+
+  test('Pass 4cb enforces Ring 2C P10.10 capstone synthesis isolation, OpenAlex URL lock, SHA hygiene, anchors & non-investment-advice', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p4cb-'))
+    try {
+      cpSync(join(REPO_ROOT, 'data'), join(tmp, 'data'), { recursive: true })
+      cpSync(join(REPO_ROOT, 'content/software'), join(tmp, 'content/software'), { recursive: true })
+
+      const readJsonl = (rel: string): Record<string, unknown>[] =>
+        readFileSync(join(tmp, rel), 'utf-8')
+          .split('\n')
+          .map((l) => l.trim())
+          .filter(Boolean)
+          .map((l) => JSON.parse(l) as Record<string, unknown>)
+      const writeJsonl = (rel: string, rows: readonly Record<string, unknown>[]): void => {
+        writeFileSync(join(tmp, rel), `${rows.map((r) => JSON.stringify(r)).join('\n')}\n`, 'utf-8')
+      }
+
+      const sources = readJsonl('data/observations/sources.jsonl')
+      const synthBase = {
+        canonical_url: 'https://example.org/',
+        source_kind: 'paper',
+        title: 'Synthetic Bare-Root Unreferenced P1010 Source',
+        authors_or_org: 'Test Author',
+        published_at: '2026-01-01'
+      }
+      const synthSha = createHash('sha256').update(JSON.stringify(synthBase)).digest('hex')
+      sources.push({
+        source_id: 'src-p1010-oa-unreferenced-bare-root',
+        ...synthBase,
+        captured_at: '2026-12-30T00:00:00Z',
+        wayback_url: null,
+        license_spdx: 'CC0-1.0',
+        storage_mode: 'metadata_only',
+        content_sha256: synthSha,
+        local_path: null,
+        citation_count: null,
+        citation_velocity_per_yr: null
+      })
+      sources.push({
+        source_id: 'src-p1010-oa-banned-companyfacts',
+        canonical_url: 'https://data.sec.gov/api/xbrl/companyfacts/CIK0000796343.json',
+        source_kind: 'paper',
+        title: 'Banned P11.01 Companyfacts Endpoint Test',
+        authors_or_org: 'SEC',
+        published_at: '2026-01-01',
+        captured_at: '2026-12-30T00:00:00Z',
+        wayback_url: null,
+        license_spdx: 'Public-Domain',
+        storage_mode: 'metadata_only',
+        content_sha256: 'e'.repeat(64),
+        local_path: null,
+        citation_count: null,
+        citation_velocity_per_yr: null
+      })
+      writeJsonl('data/observations/sources.jsonl', sources)
+
+      const findings = readJsonl('data/synthesis/findings.jsonl')
+      const p1010Find = findings.find((r) => r.step_id === 'P10.10')
+      if (p1010Find && Array.isArray(p1010Find.source_ids)) {
+        p1010Find.source_ids = [...p1010Find.source_ids, 'src-p1009-oa-kaplan-meier-1958']
+        p1010Find.linked_mechanism_ids = []
+        p1010Find.linked_blocker_ids = []
+        p1010Find.counter_evidence_and_limits = 'Too short counter.'
+        p1010Find.headline_claim = `${String(p1010Find.headline_claim ?? '')} strong buy price target`
+      }
+      writeJsonl('data/synthesis/findings.jsonl', findings)
+
+      writeFileSync(
+        join(tmp, 'content/software/historical-laws-of-software-longevity.md'),
+        '# Short\n\npooledSoftwareLongevityLawScore Platform Shift Rent-Seeking Revocability Verification Counter-Example Falsification Paper XI Paper XII file:///Users/test/a.md\n',
+        'utf-8'
+      )
+
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(
+        rep.errors.some((e) => e.message.includes('Pass 4cb zero-unreferenced src-p1010-oa-* linkage violation'))
+      ).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4cb P11.01 companyfacts reservation violation'))).toBe(
+        true
+      )
+      expect(rep.errors.some((e) => e.message.includes('Pass 4cb OpenAlex URL lock violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4cb bare-root URL violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4cb zero-synthetic-JSON-SHA guard violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4cb Finding #110 isolation violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4cb Finding #110 mechanism link violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4cb Finding #110 blocker link violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4cb Finding #110 depth violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4cb Finding #110 non-investment-advice violation'))).toBe(
+        true
+      )
+      expect(rep.errors.some((e) => e.message.includes('Pass 4cb monograph size violation'))).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) => e.message.includes('Pass 4cb monograph anchor violation') && e.message.includes('Lock-In')
+        )
+      ).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4cb monograph portability violation'))).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  }, 30_000)
 })

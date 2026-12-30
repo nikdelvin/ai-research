@@ -160,6 +160,8 @@ export const DEFAULT_PROVIDER_LIMITS: Readonly<Record<string, ProviderRateLimit>
   'software-release-cycles': { minIntervalMs: 150, maxConcurrent: 2 },
   'software-survival-methodology-sources': { minIntervalMs: 150, maxConcurrent: 2 },
   'software-survival-methodology': { minIntervalMs: 150, maxConcurrent: 2 },
+  'software-longevity-laws-sources': { minIntervalMs: 150, maxConcurrent: 2 },
+  'software-longevity-laws': { minIntervalMs: 150, maxConcurrent: 2 },
   'sec-edgar-cohort': { minIntervalMs: 300, maxConcurrent: 1 },
   'wikipedia-cohort': { minIntervalMs: 1200, maxConcurrent: 1 },
   'wayback-cohort': { minIntervalMs: 1200, maxConcurrent: 1 },
