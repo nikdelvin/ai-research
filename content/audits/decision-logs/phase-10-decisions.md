@@ -1,6 +1,6 @@
 # Phase 10 Autonomous `/grill-me` Decision Log
 
-> **Total Logged Decisions**: `5` across `1` step(s) · **User Overrides Applied**: `0` · **Schema-Impacting Choices**: `0`  
+> **Total Logged Decisions**: `10` across `2` step(s) · **User Overrides Applied**: `0` · **Schema-Impacting Choices**: `0`  
 > **Audit Policy**: Every architectural, schema, inclusion, or methodology fork encountered during autonomous Phase 10 execution is recorded here with all options considered, the auto-selected `(Recommended)` choice, and its scientific rationale. Reply on the Phase 10 Gmail thread with `OVERRIDE <STEP_ID>: <instruction>` or `REDO <STEP_ID>` to revise any choice.
 
 ## `P10.01` (5 decisions)
@@ -59,4 +59,61 @@
 - **Chosen Option**: (Recommended) Append Validator Pass 4bs (6 guards incl. >= 450 rows, >= 26 src-p1001-* sources, era boundaries, >= 40-char caveats, non-investment-advice hygiene, zero synthetic SHAs, 100% linkage + negative tests in pipeline.test.ts); author content/software/preweb-desktop-and-games-supply-census.md (>= 2,500B); append Paper XII Finding #101 (methodological_artifact, src-p1001-* isolated); update ATTRIBUTION.md, AGENTS.md §6, and mark P10.01 [x] in ROADMAP.md in Tick 2.
 - **Rationale**: Mechanical validation, provenance checks, and primary-anchored findings from step 1 of Phase 10 replicate the certified Phase 2-9 standard while keeping Ring 2C/2D mechanisms at structural_hypothesis until downstream empirical steps finish.
 - **Affected Files**: `packages/cli/src/validator.ts`, `packages/cli/test/pipeline.test.ts`, `content/software/preweb-desktop-and-games-supply-census.md`, `data/synthesis/findings.jsonl`, `ATTRIBUTION.md`, `AGENTS.md`, `ROADMAP.md`
+
+## `P10.02` (5 decisions)
+
+### P10.02-Q1: Schema preservation, SoftwareSegmentSchema mapping, and mechanical supply_layer separation
+- **Recorded**: `2026-12-30T08:47:00Z` · **Reversibility**: `easy`
+- **Question**: P10.02 must ingest 10 registry families while keeping DATASET_MANIFEST.length === 67 and strictly separating package/code volume from commercial product launches. How should those families map onto SoftwareRegistrySourceSchema and SoftwareSegmentSchema?
+- **Options Considered**:
+  - (Recommended) Keep DATASET_MANIFEST.length === 67 and ALL .strict() schemas in packages/schema/src/software.ts untouched. Map SWH and Linux kernel to other_open_registry/oss_local_first; github/npm/pypi/cargo/rubygems/debian_oss to oss_local_first; apple_app_store/google_play/chrome_web_store to b2b_web_saas (with 42matters 2026 mobile-game snapshots in games_drm_storefronts); and add supply_layer ('package_or_code_volume' | 'commercial_app_or_game_storefront' | 'encyclopedic_archival_or_curated_census') in SQLite View #77 v_software_supply_series. **[CHOSEN]**
+  - Mutate SoftwareRegistrySourceSchema to add 'software_heritage' and SoftwareSegmentSchema to add 'mobile_app_stores', cascading across SPEC.md, Pass 4bs, and downstream Phase 10-13 code.
+  - Place commercial app stores into desktop_creative_os_devtools without a supply_layer discriminator.
+- **Chosen Option**: (Recommended) Keep DATASET_MANIFEST.length === 67 and ALL .strict() schemas in packages/schema/src/software.ts untouched. Map SWH and Linux kernel to other_open_registry/oss_local_first; github/npm/pypi/cargo/rubygems/debian_oss to oss_local_first; apple_app_store/google_play/chrome_web_store to b2b_web_saas (with 42matters 2026 mobile-game snapshots in games_drm_storefronts); and add supply_layer ('package_or_code_volume' | 'commercial_app_or_game_storefront' | 'encyclopedic_archival_or_curated_census') in SQLite View #77 v_software_supply_series.
+- **Rationale**: Existing .strict() enums accommodate all 10 registry sources and 3 target segments without breaking Pass 4bs or downstream Phase 10-13 schemas, while supply_layer in View #77 mechanically prevents package-registry volume from being conflated with commercial app-store launches.
+- **Affected Files**: `packages/pipeline/src/adapters/software-census-ecosystems.ts`, `packages/cli/src/db-builder.ts`, `packages/cli/src/validator.ts`
+
+### P10.02-Q2: Zero-auth Adapter #72 (software-census-ecosystems.ts), non-bare-root provenance, and pure-TS PDF/Wayback parsing
+- **Recorded**: `2026-12-30T08:47:00Z` · **Reversibility**: `easy`
+- **Question**: Given modulecounts TLS failure, bare-root npm/PyPI URLs, absent 2022 SWH capture, Octoverse 2025 slug move, Apple 2025 PDF 404 plus footnote superscripts, and no pdftotext binary, how should Adapter #72 ingest all ecosystems cleanly and reproducibly?
+- **Options Considered**:
+  - (Recommended) Build zero-auth Adapter #72 (software-census-ecosystems.ts, ring '2C', paperId 'paper_10') emitting 49 unique non-colliding non-bare-root (pathname !== '/') src-p1002-* metadata_only sources (dup_urls = 4), ~320-360 rows across 35 disjoint metrics (1991-2026), and 1 PRISMA paper_10 log, using Wayback modulecounts.csv, non-root npm _all_docs and Wayback PyPI, SWH ?format=json + 7 Wayback captures (2022 honest gap), pure-TS node:zlib inflateSync Apple 2022-2024 PDFs (2025 404 honest), AppBrain JSON, 42matters, chrome-stats, ecosyste.ms, Debian/Linux Wikipedia, GitHub Search + Octoverse actual slugs, and 10 OpenAlex CC0 works, verified with 0-diff offline replay. **[CHOSEN]**
+  - Ignore TLS errors on www.modulecounts.com, shell out to pdftotext, or use bare-root URLs https://pypi.org/ and https://replicate.npmjs.com/.
+  - Hand-enter annual totals from secondary aggregator blogs without a reproducible adapter, raw SHA cache, or offline-replay test.
+- **Chosen Option**: (Recommended) Build zero-auth Adapter #72 (software-census-ecosystems.ts, ring '2C', paperId 'paper_10') emitting 49 unique non-colliding non-bare-root (pathname !== '/') src-p1002-* metadata_only sources (dup_urls = 4), ~320-360 rows across 35 disjoint metrics (1991-2026), and 1 PRISMA paper_10 log, using Wayback modulecounts.csv, non-root npm _all_docs and Wayback PyPI, SWH ?format=json + 7 Wayback captures (2022 honest gap), pure-TS node:zlib inflateSync Apple 2022-2024 PDFs (2025 404 honest), AppBrain JSON, 42matters, chrome-stats, ecosyste.ms, Debian/Linux Wikipedia, GitHub Search + Octoverse actual slugs, and 10 OpenAlex CC0 works, verified with 0-diff offline replay.
+- **Rationale**: All 49 selected URLs returned HTTP 200 on 2026-12-30 with zero TLS/WAF bypass, zero bare-root paths, and zero URL collisions against all 2,958 canonical sources; pure-TS node:zlib inflateSync decodes Apple 2022-2024 PDFs deterministically without external binaries.
+- **Affected Files**: `packages/pipeline/src/adapters/software-census-ecosystems.ts`, `packages/pipeline/src/index.ts`, `packages/pipeline/src/rate-limiter.ts`, `packages/pipeline/test/software-census-ecosystems.test.ts`, `data/registries/providers.yaml`, `data/software/supply-series.jsonl`, `data/observations/sources.jsonl`, `data/audits/prisma-logs.jsonl`
+
+### P10.02-Q3: Flow/stock/snapshot separation, non-splicing of incompatible crawlers, and View #77 upgrade
+- **Recorded**: `2026-12-30T08:47:00Z` · **Reversibility**: `easy`
+- **Question**: Given +31.2% npm spam/unpublished wedges and +64%/+27% 42matters vs. official Apple/AppBrain wedges alongside mixed flows, stocks, and snapshots, how should View #77 v_software_supply_series model P10.02 series?
+- **Options Considered**:
+  - (Recommended) Upgrade existing SQLite View #77 v_software_supply_series in place (preserving 77 SQL / 78 JSON exports) with 3-state series_kind ('annual_flow' | 'annual_stock' | 'cumulative_or_distribution_snapshot'), supply_layer, and 'platform_purge_regime'/'registry_spam_or_takedown_wedge' risk classes; compute within-series yoy_pct_change on flows and stocks (NULL on snapshots); enforce deterministic era_class; keep incompatible methodologies under disjoint metric_names; update pipeline.test.ts to 12 registries and >= 1000 rows. **[CHOSEN]**
+  - Create a second redundant SQLite view v_software_ecosystems_series duplicating v_software_supply_series.
+  - Splice 42matters directly onto official Apple Transparency and AppBrain series, fabricating a spurious +64% iOS jump.
+- **Chosen Option**: (Recommended) Upgrade existing SQLite View #77 v_software_supply_series in place (preserving 77 SQL / 78 JSON exports) with 3-state series_kind ('annual_flow' | 'annual_stock' | 'cumulative_or_distribution_snapshot'), supply_layer, and 'platform_purge_regime'/'registry_spam_or_takedown_wedge' risk classes; compute within-series yoy_pct_change on flows and stocks (NULL on snapshots); enforce deterministic era_class; keep incompatible methodologies under disjoint metric_names; update pipeline.test.ts to 12 registries and >= 1000 rows.
+- **Rationale**: Upgrading View #77 in place preserves a single canonical SQL interface across Phases 10, 11, and 13 while distinguishing flows, stocks, and snapshots explicitly and blocking spurious jumps from incompatible crawler methodologies.
+- **Affected Files**: `packages/cli/src/db-builder.ts`, `packages/cli/test/pipeline.test.ts`
+
+### P10.02-Q4: Zero-diff isolation across certified Phases 2-9 and P10.01 adapters
+- **Recorded**: `2026-12-30T08:47:00Z` · **Reversibility**: `easy`
+- **Question**: How should P10.02 reference Software Heritage, GitHub, and package registries without breaking replay determinism across the 71 existing certified adapters?
+- **Options Considered**:
+  - (Recommended) Isolate ALL P10.02 software_supply_series rows and Paper XII Finding #102 strictly to src-p1002-* source_ids (0 overlap with src-p1001-* or Phase 2 SWH/GitHub IDs), guarantee 0 URL collisions across all 3,007 canonical sources (dup_urls = 4 exact), and leave software-heritage.ts and software-census-preweb.ts untouched for exact 0-diff offline replay across all 71 existing adapters. **[CHOSEN]**
+  - Reuse Phase 2's src-software-heritage-counters-2026 and src-github-public-scale-2026 inside software_supply_series and Finding #102, triggering ring1b-cards digest link-count drift.
+  - Extend software-heritage.ts directly to emit software_supply_series rows, breaking Phase 2/3 frozen replay determinism.
+- **Chosen Option**: (Recommended) Isolate ALL P10.02 software_supply_series rows and Paper XII Finding #102 strictly to src-p1002-* source_ids (0 overlap with src-p1001-* or Phase 2 SWH/GitHub IDs), guarantee 0 URL collisions across all 3,007 canonical sources (dup_urls = 4 exact), and leave software-heritage.ts and software-census-preweb.ts untouched for exact 0-diff offline replay across all 71 existing adapters.
+- **Rationale**: ring1b-cards indexes synthesis_findings.source_ids globally, so strict src-p1002-* isolation and non-colliding URLs (?format=json on SWH, query URL on GitHub Search) eliminate cross-phase digest drift and keep all 71 existing adapters at 0-diff replay.
+- **Affected Files**: `packages/pipeline/src/adapters/software-census-ecosystems.ts`, `data/observations/sources.jsonl`, `data/synthesis/findings.jsonl`
+
+### P10.02-Q5: Validator Pass 4bt, SQLite-anchored Ring 2C dossier, and Paper XII Finding #102
+- **Recorded**: `2026-12-30T08:47:00Z` · **Reversibility**: `easy`
+- **Question**: Should P10.02 immediately ship mechanical Validator Pass 4bt (with negative tests), a SQLite-anchored Ring 2C dossier, and Paper XII Finding #102?
+- **Options Considered**:
+  - (Recommended) Append Validator Pass 4bt (6 guards: >= 260 src-p1002-* rows across 10 registries/3 segments/3 eras/1991..2026, deterministic era_class + >= 40-char caveats + global unique composite keys, prose/non-investment-advice hygiene, >= 49 non-root src-p1002-* sources with 100% linkage, dossier oss-packages-and-app-stores-supply-census.md >= 3,000B, and Finding #102 strictly src-p1002-* isolated) + negative tests in pipeline.test.ts; update ATTRIBUTION.md, AGENTS.md §6, and ROADMAP.md (P10.02 [x]). **[CHOSEN]**
+  - Defer Validator Pass 4bt, dossier, and Finding #102 until P10.09.
+  - Upgrade mech-marginal-code-collapse-saas-oversupply-loop in mechanisms.yaml during P10.02 before P10.03-P10.09 cohort/survival and Phase 11 SaaS financials land.
+- **Chosen Option**: (Recommended) Append Validator Pass 4bt (6 guards: >= 260 src-p1002-* rows across 10 registries/3 segments/3 eras/1991..2026, deterministic era_class + >= 40-char caveats + global unique composite keys, prose/non-investment-advice hygiene, >= 49 non-root src-p1002-* sources with 100% linkage, dossier oss-packages-and-app-stores-supply-census.md >= 3,000B, and Finding #102 strictly src-p1002-* isolated) + negative tests in pipeline.test.ts; update ATTRIBUTION.md, AGENTS.md §6, and ROADMAP.md (P10.02 [x]).
+- **Rationale**: Pass 4bt locks non-bare-root provenance, global composite-key uniqueness across P10.01+P10.02, strict era boundaries, bilateral caveats, non-investment-advice hygiene, and 100% citation linkage in CI from day one, while keeping mechanisms.yaml at structural_hypothesis until cohort/survival and SaaS financial evidence lands.
+- **Affected Files**: `packages/cli/src/validator.ts`, `packages/cli/test/pipeline.test.ts`, `content/software/oss-packages-and-app-stores-supply-census.md`, `data/synthesis/findings.jsonl`, `ATTRIBUTION.md`, `AGENTS.md`, `ROADMAP.md`
 
