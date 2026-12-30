@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { existsSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import {
   analyzeSoftwareHistory,
@@ -160,6 +160,7 @@ describe('software-history survival engine pure math (P10.09)', () => {
     expect(fit.coefficients[1]).toEqual({
       name: 'all_zero',
       identifiable: false,
+      monotoneSeparated: false,
       beta: 0,
       se: null,
       hazardRatio: 1,
@@ -168,6 +169,40 @@ describe('software-history survival engine pure math (P10.09)', () => {
       waldZ: null,
       pValue: null
     })
+  })
+
+  test('fitCoxPh flags quasi-complete monotone separation without dropping lrtDf while keeping finite overlapping Wald bounds', () => {
+    const obs = [
+      { time: 1, event: 1 as const, x: [0, 1] },
+      { time: 2, event: 1 as const, x: [0, 0] },
+      { time: 3, event: 1 as const, x: [0, 1] },
+      { time: 4, event: 1 as const, x: [0, 0] },
+      { time: 5, event: 0 as const, x: [1, 1] },
+      { time: 6, event: 0 as const, x: [1, 0] },
+      { time: 7, event: 0 as const, x: [0, 1] },
+      { time: 8, event: 0 as const, x: [0, 0] }
+    ]
+    const fit = fitCoxPh(obs, ['zero_event_sep', 'overlapping'], 'efron')
+    expect(fit.lrtDf).toBe(2)
+    expect(fit.coefficients[0]).toMatchObject({
+      name: 'zero_event_sep',
+      identifiable: true,
+      monotoneSeparated: true,
+      se: null,
+      ciLow: null,
+      ciHigh: null,
+      waldZ: null,
+      pValue: null
+    })
+    const overlap = fit.coefficients[1]
+    expect(overlap?.identifiable).toBe(true)
+    expect(overlap?.monotoneSeparated).toBe(false)
+    expect(overlap?.se).not.toBeNull()
+    expect(overlap?.ciLow).not.toBeNull()
+    expect(overlap?.ciHigh).not.toBeNull()
+    expect(overlap?.ciHigh ?? Number.POSITIVE_INFINITY).toBeLessThanOrEqual(1e6)
+    expect(overlap?.waldZ).not.toBeNull()
+    expect(overlap?.pValue).not.toBeNull()
   })
 
   test('computeLeftTruncationBounds degrades monotonically as psi increases', () => {
@@ -224,7 +259,61 @@ describe('analyzeSoftwareHistory live SQLite integration (P10.09)', () => {
     expect(report.coxModels[2]?.efron.lrtDf).toBe(3)
     expect(report.coxModels[2]?.lateWindowEfron.lrtDf).toBe(2)
     expect(report.coxModels[2]?.lateWindowEfron.coefficients[2]?.identifiable).toBe(false)
+    expect(report.coxModels[2]?.lateWindowEfron.coefficients[2]?.monotoneSeparated).toBe(false)
     expect(report.coxModels[2]?.lateWindowEfron.coefficients[2]?.ciHigh).toBeNull()
+
+    // Phase 10 R2 (D3): monotone separation preserves LRT df=3 while nulling exploded Wald bounds
+    expect(report.coxModels[2]?.earlyWindowEfron.lrtDf).toBe(3)
+    expect(report.coxModels[2]?.earlyWindowEfron.coefficients[0]).toMatchObject({
+      name: 'epoch_1948_1989',
+      identifiable: true,
+      monotoneSeparated: true,
+      se: null,
+      ciLow: null,
+      ciHigh: null,
+      waldZ: null,
+      pValue: null
+    })
+    for (const model of report.coxModels) {
+      for (const fit of [model.breslow, model.efron, model.earlyWindowEfron, model.lateWindowEfron]) {
+        for (const coeff of fit.coefficients) {
+          if (coeff.monotoneSeparated) {
+            expect(coeff.se).toBeNull()
+            expect(coeff.ciLow).toBeNull()
+            expect(coeff.ciHigh).toBeNull()
+            expect(coeff.waldZ).toBeNull()
+            expect(coeff.pValue).toBeNull()
+          } else if (coeff.ciHigh !== null) {
+            expect(coeff.ciHigh).toBeLessThanOrEqual(1e6)
+          }
+        }
+      }
+    }
+
+    // Phase 10 R2 (D1): Section 5.1 Aalen-Johansen CIF table in monograph matches live SQLite verbatim
+    const p1009Monograph = readFileSync(
+      resolve(REPO_ROOT, 'content/software/software-survival-and-ownership-regimes.md'),
+      'utf-8'
+    )
+    for (const seg of [
+      'desktop_creative_os_devtools',
+      'oss_local_first',
+      'b2b_web_saas',
+      'games_drm_storefronts'
+    ] as const) {
+      const aj = report.competingRisksBySegment[seg]
+      expect(aj).toBeDefined()
+      const h10 = aj?.horizons.find((h) => h.horizon === 10)
+      const h20 = aj?.horizons.find((h) => h.horizon === 20)
+      expect(h10?.cifDeath).not.toBeNull()
+      expect(h10?.cifAcquired).not.toBeNull()
+      expect(h10?.sFree).not.toBeNull()
+      expect(h20?.cifDeath).not.toBeNull()
+      expect(h20?.cifAcquired).not.toBeNull()
+      expect(h20?.sFree).not.toBeNull()
+      const expectedRow = `| \`${seg}\` | \`${aj?.n}\` | \`${aj?.deaths}\` | \`${aj?.acquired}\` | \`${aj?.censored}\` | \`${(h10?.cifDeath ?? 0).toFixed(4)}\` | \`${(h10?.cifAcquired ?? 0).toFixed(4)}\` | \`${(h10?.sFree ?? 0).toFixed(4)}\` | \`${(h20?.cifDeath ?? 0).toFixed(4)}\` | \`${(h20?.cifAcquired ?? 0).toFixed(4)}\` | \`${(h20?.sFree ?? 0).toFixed(4)}\` |`
+      expect(p1009Monograph, `stale Aalen-Johansen row for ${seg}`).toContain(expectedRow)
+    }
     expect(report.hypotheses[0]?.counterEvidenceNote).toContain('3.1787')
     expect(report.hypotheses[0]?.counterEvidenceNote).toContain('0.0746')
     expect(report.hypotheses[0]?.counterEvidenceNote.includes('3.19')).toBe(false)

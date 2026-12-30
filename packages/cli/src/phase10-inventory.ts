@@ -224,6 +224,7 @@ const UNLINKED_DIGEST_RE = /Total Linked Rows(?:\*\*:\s*`0`|:\s*0\b)/
 const BANNED_ADVICE_RE =
   /\b(?:buy rating|price target|strong buy|guaranteed return|stock pick|portfolio recommendation)\b|(?<!\b(?:not|never|no|nor)\s+)(?<!\b(?:financial|trading)\s+or\s+)(?<!non-)\b(?:financial|investment)\s+advice\b/i
 const STALE_PAPER8_RE = /\bPaper VIII\b/
+const STALE_P10_DIGEST_RE = /\bPaper VIII\b|Paper X Synthesis Findings/
 
 const hasDisallowedControlOrReplacementChar = (text: string): boolean => {
   for (let idx = 0; idx < text.length; idx += 1) {
@@ -377,7 +378,7 @@ export const buildPhase10CoverageInventory = (
       if (s.local_path.startsWith('content/sources/digests/')) {
         const text = readFileSync(fullPath, 'utf-8')
         if (UNLINKED_DIGEST_RE.test(text)) continue
-        if (s.source_id.startsWith('src-p10') && STALE_PAPER8_RE.test(text)) continue
+        if (s.source_id.startsWith('src-p10') && STALE_P10_DIGEST_RE.test(text)) continue
       }
       allLocalOkSourceIds.add(s.source_id)
     }

@@ -432,22 +432,26 @@ describe('phase10-inventory — 7-domain Phase 10 epistemic coverage & zero-gap 
     }
   }, 30_000)
 
-  test('anti-cheating negative test: Domain G hard-fails on missing catalog anchors, stale Post-Wave 1–3, missing inventory link, banned advice phrase, and stale Paper VIII label in dossier or src-p10* digest', () => {
+  test('anti-cheating negative test: Domain G hard-fails on missing catalog anchors, stale Post-Wave 1–3, missing inventory link, banned advice phrase, and stale Paper VIII / Paper X Synthesis Findings label in dossier or src-p10* digest', () => {
     const tmpRoot = mkdtempSync(join(tmpdir(), 'ai-research-p10-inv-domg-'))
     try {
       const db = new Database(sharedDbPath, { readonly: true })
       let targetSourceId = ''
       let targetRelPath = ''
+      let targetSourceId2 = ''
+      let targetRelPath2 = ''
       let sampleProductId = ''
       let sampleEventId = ''
       try {
-        const hit = db
+        const hits = db
           .query(
-            "SELECT source_id, local_path FROM sources WHERE source_id LIKE 'src-p1001-%' AND local_path LIKE 'content/sources/digests/%' ORDER BY source_id LIMIT 1"
+            "SELECT source_id, local_path FROM sources WHERE source_id LIKE 'src-p1001-%' AND local_path LIKE 'content/sources/digests/%' ORDER BY source_id LIMIT 2"
           )
-          .get() as { source_id: string; local_path: string } | null
-        targetSourceId = hit?.source_id ?? ''
-        targetRelPath = hit?.local_path ?? ''
+          .all() as { source_id: string; local_path: string }[]
+        targetSourceId = hits[0]?.source_id ?? ''
+        targetRelPath = hits[0]?.local_path ?? ''
+        targetSourceId2 = hits[1]?.source_id ?? ''
+        targetRelPath2 = hits[1]?.local_path ?? ''
         sampleProductId =
           (
             db.query('SELECT product_id FROM software_product_cohort ORDER BY product_id LIMIT 1').get() as {
@@ -466,10 +470,12 @@ describe('phase10-inventory — 7-domain Phase 10 epistemic coverage & zero-gap 
         db.close()
       }
       expect(targetSourceId.length).toBeGreaterThan(0)
+      expect(targetSourceId2.length).toBeGreaterThan(0)
       expect(sampleProductId.length).toBeGreaterThan(0)
       expect(sampleEventId.length).toBeGreaterThan(0)
 
       const targetBaseName = targetRelPath.slice('content/sources/digests/'.length)
+      const targetBaseName2 = targetRelPath2.slice('content/sources/digests/'.length)
       const tmpDigestsDir = join(tmpRoot, 'content', 'sources', 'digests')
       mkdirSync(tmpDigestsDir, { recursive: true })
       symlinkSync(join(REPO_ROOT, 'data'), join(tmpRoot, 'data'))
@@ -482,7 +488,7 @@ describe('phase10-inventory — 7-domain Phase 10 epistemic coverage & zero-gap 
 
       const realDigestsDir = join(REPO_ROOT, 'content', 'sources', 'digests')
       for (const entry of readdirSync(realDigestsDir)) {
-        if (entry === targetBaseName) {
+        if (entry === targetBaseName || entry === targetBaseName2) {
           copyFileSync(join(realDigestsDir, entry), join(tmpDigestsDir, entry))
         } else {
           symlinkSync(join(realDigestsDir, entry), join(tmpDigestsDir, entry))
@@ -514,6 +520,8 @@ describe('phase10-inventory — 7-domain Phase 10 epistemic coverage & zero-gap 
 
       const digestAbs = join(tmpDigestsDir, targetBaseName)
       writeFileSync(digestAbs, `${readFileSync(digestAbs, 'utf-8')}\n\nStale Paper VIII reference.\n`, 'utf-8')
+      const digestAbs2 = join(tmpDigestsDir, targetBaseName2)
+      writeFileSync(digestAbs2, `${readFileSync(digestAbs2, 'utf-8')}\n\n## Paper X Synthesis Findings\n`, 'utf-8')
 
       const tampered = buildPhase10CoverageInventory(tmpRoot, sharedDbPath)
       const findDoc = (relPath: string) =>
@@ -549,6 +557,8 @@ describe('phase10-inventory — 7-domain Phase 10 epistemic coverage & zero-gap 
 
       const badDigestSrc = tampered.rows.find((r) => r.domain === 'sources' && r.entity_id === targetSourceId)
       expect(badDigestSrc?.cells.local_artifact_md?.state).toBe('unfilled_gap')
+      const badDigestSrc2 = tampered.rows.find((r) => r.domain === 'sources' && r.entity_id === targetSourceId2)
+      expect(badDigestSrc2?.cells.local_artifact_md?.state).toBe('unfilled_gap')
     } finally {
       rmSync(tmpRoot, { recursive: true, force: true })
     }

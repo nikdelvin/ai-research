@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { PHASE10_LICENSE_OVERRIDES, PHASE10_VERBATIM_OPEN_CARD_URLS } from '@ai-research/pipeline'
 import {
   DATASET_MANIFEST,
   type DatasetTableName,
@@ -17860,6 +17861,7 @@ export const validateDataset = (rootDir: string): ValidationReport => {
       'oss_local_first'
     ] as const
     const p4bsRequiredEras = ['pre_ai', 'ai_era', 'spanning'] as const
+    const p4bsReservedPhase11Registries = new Set(['product_hunt', 'yc_directory'])
     const isP4bsSnapshot = (metricName: string): boolean =>
       metricName.endsWith('_cumulative') || metricName.includes('_median_') || metricName.endsWith('_share_pct')
 
@@ -17897,6 +17899,14 @@ export const validateDataset = (rootDir: string): ValidationReport => {
       p4bsSegmentsSeen.add(segment)
       p4bsErasSeen.add(era)
       if (sourceId) p4bsCitedIds.add(sourceId)
+      if (p4bsReservedPhase11Registries.has(registry)) {
+        errors.push({
+          pass: 'policy',
+          table: 'software_supply_series',
+          location: `${loc}.registry_source`,
+          message: `Pass 4bs Phase 11 reservation violation: reserved registry_source "${registry}" is forbidden on src-p1001-* supply rows`
+        })
+      }
 
       const yearInt = Number.parseInt(period.slice(0, 4), 10)
       if (Number.isInteger(yearInt)) {
@@ -17961,6 +17971,14 @@ export const validateDataset = (rootDir: string): ValidationReport => {
             table: 'software_supply_series',
             location: `${loc}.${field}`,
             message: `Pass 4bs prose hygiene violation: bash-$-corrupted token in "${field}"`
+          })
+        }
+        if (p4bsLocalUriRe.test(text)) {
+          errors.push({
+            pass: 'policy',
+            table: 'software_supply_series',
+            location: `${loc}.${field}`,
+            message: `Pass 4bs portability violation: local file:// URI in "${field}"`
           })
         }
       }
@@ -18279,6 +18297,7 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     ] as const
     const p4btRequiredSegments = ['oss_local_first', 'b2b_web_saas', 'games_drm_storefronts'] as const
     const p4btRequiredEras = ['pre_ai', 'ai_era', 'spanning'] as const
+    const p4btReservedPhase11Registries = new Set(['product_hunt', 'yc_directory'])
     const isP4btSnapshot = (metricName: string): boolean =>
       metricName.endsWith('_cumulative') || metricName.includes('_median_') || metricName.endsWith('_share_pct')
 
@@ -18335,6 +18354,14 @@ export const validateDataset = (rootDir: string): ValidationReport => {
       p4btSegmentsSeen.add(segment)
       p4btErasSeen.add(era)
       if (sourceId) p4btCitedIds.add(sourceId)
+      if (p4btReservedPhase11Registries.has(registry)) {
+        errors.push({
+          pass: 'policy',
+          table: 'software_supply_series',
+          location: `${loc}.registry_source`,
+          message: `Pass 4bt Phase 11 reservation violation: reserved registry_source "${registry}" is forbidden on src-p1002-* supply rows`
+        })
+      }
 
       const yearInt = Number.parseInt(period.slice(0, 4), 10)
       if (Number.isInteger(yearInt)) {
@@ -18387,6 +18414,14 @@ export const validateDataset = (rootDir: string): ValidationReport => {
             table: 'software_supply_series',
             location: `${loc}.${field}`,
             message: `Pass 4bt prose hygiene violation: bash-$-corrupted token in "${field}"`
+          })
+        }
+        if (p4btLocalUriRe.test(text)) {
+          errors.push({
+            pass: 'policy',
+            table: 'software_supply_series',
+            location: `${loc}.${field}`,
+            message: `Pass 4bt portability violation: local file:// URI in "${field}"`
           })
         }
       }
@@ -18774,6 +18809,31 @@ export const validateDataset = (rootDir: string): ValidationReport => {
         p4buDistressedOrDead += 1
       }
 
+      if (shiftYr !== null) {
+        if (shiftSummary.length < 40) {
+          errors.push({
+            pass: 'policy',
+            table: 'software_product_cohort',
+            location: `${loc}.pricing_shift_summary`,
+            message: `Pass 4bu pricing shift violation: "${pid}" requires pricing_shift_summary >= 40 chars when pricing_shift_year is set`
+          })
+        }
+        if (Number.isInteger(releaseYr) && shiftYr < releaseYr) {
+          errors.push({
+            pass: 'policy',
+            table: 'software_product_cohort',
+            location: `${loc}.pricing_shift_year`,
+            message: `Pass 4bu pricing shift violation: "${pid}" pricing_shift_year (${shiftYr}) precedes release_year (${releaseYr})`
+          })
+        }
+      } else if (row.pricing_shift_summary !== null && row.pricing_shift_summary !== undefined) {
+        errors.push({
+          pass: 'policy',
+          table: 'software_product_cohort',
+          location: `${loc}.pricing_shift_summary`,
+          message: `Pass 4bu pricing shift violation: "${pid}" sets pricing_shift_summary without pricing_shift_year`
+        })
+      }
       if (initMon === 'perpetual_owned' && (currMon === 'seat_subscription' || currMon === 'annual_license_key')) {
         p4buPerpToSub += 1
         if (shiftYr === null || shiftSummary.length < 40) {
@@ -18831,6 +18891,14 @@ export const validateDataset = (rootDir: string): ValidationReport => {
             message: `Pass 4bu exit integrity violation: "${pid}" (${status}) must keep failure_or_exit_year null`
           })
         }
+        if (status === 'active' && row.failure_mechanism !== null && row.failure_mechanism !== undefined) {
+          errors.push({
+            pass: 'policy',
+            table: 'software_product_cohort',
+            location: `${loc}.failure_mechanism`,
+            message: `Pass 4bu exit integrity violation: "${pid}" (active) must keep failure_mechanism null`
+          })
+        }
         if (status === 'zombie' && failureMech.length < 40) {
           errors.push({
             pass: 'policy',
@@ -18844,6 +18912,7 @@ export const validateDataset = (rootDir: string): ValidationReport => {
       // Guard 3: Non-investment-advice & prose hygiene
       for (const [field, text] of [
         ['name', typeof row.name === 'string' ? row.name : ''],
+        ['business_category', typeof row.business_category === 'string' ? row.business_category : ''],
         ['pricing_shift_summary', shiftSummary],
         ['failure_mechanism', failureMech]
       ] as const) {
@@ -18862,6 +18931,14 @@ export const validateDataset = (rootDir: string): ValidationReport => {
             table: 'software_product_cohort',
             location: `${loc}.${field}`,
             message: `Pass 4bu prose hygiene violation: bash-$-corrupted token in "${field}"`
+          })
+        }
+        if (p4buLocalUriRe.test(text)) {
+          errors.push({
+            pass: 'policy',
+            table: 'software_product_cohort',
+            location: `${loc}.${field}`,
+            message: `Pass 4bu portability violation: local file:// URI in "${field}"`
           })
         }
       }
@@ -19295,6 +19372,21 @@ export const validateDataset = (rootDir: string): ValidationReport => {
             message: `Pass 4bv pricing shift violation: "${pid}" requires pricing_shift_summary >= 40 chars when pricing_shift_year is set`
           })
         }
+        if (Number.isInteger(releaseYr) && shiftYr < releaseYr) {
+          errors.push({
+            pass: 'policy',
+            table: 'software_product_cohort',
+            location: `${loc}.pricing_shift_year`,
+            message: `Pass 4bv pricing shift violation: "${pid}" pricing_shift_year (${shiftYr}) precedes release_year (${releaseYr})`
+          })
+        }
+      } else if (row.pricing_shift_summary !== null && row.pricing_shift_summary !== undefined) {
+        errors.push({
+          pass: 'policy',
+          table: 'software_product_cohort',
+          location: `${loc}.pricing_shift_summary`,
+          message: `Pass 4bv pricing shift violation: "${pid}" sets pricing_shift_summary without pricing_shift_year`
+        })
       }
       if (
         initMon === 'seat_subscription' &&
@@ -19348,6 +19440,14 @@ export const validateDataset = (rootDir: string): ValidationReport => {
             message: `Pass 4bv exit integrity violation: "${pid}" (${status}) must keep failure_or_exit_year null`
           })
         }
+        if (status === 'active' && row.failure_mechanism !== null && row.failure_mechanism !== undefined) {
+          errors.push({
+            pass: 'policy',
+            table: 'software_product_cohort',
+            location: `${loc}.failure_mechanism`,
+            message: `Pass 4bv exit integrity violation: "${pid}" (active) must keep failure_mechanism null`
+          })
+        }
         if (status === 'zombie' && failureMech.length < 40) {
           errors.push({
             pass: 'policy',
@@ -19381,6 +19481,14 @@ export const validateDataset = (rootDir: string): ValidationReport => {
             table: 'software_product_cohort',
             location: `${loc}.${field}`,
             message: `Pass 4bv prose hygiene violation: bash-$-corrupted token in "${field}"`
+          })
+        }
+        if (p4bvLocalUriRe.test(val)) {
+          errors.push({
+            pass: 'policy',
+            table: 'software_product_cohort',
+            location: `${loc}.${field}`,
+            message: `Pass 4bv portability violation: local file:// URI in "${field}"`
           })
         }
       }
@@ -19866,12 +19974,29 @@ export const validateDataset = (rootDir: string): ValidationReport => {
         }
         for (const sid of p1005Refs) p4bwCitedIds.add(sid)
 
-        if (shiftYr !== null && shiftSummary.length < 40) {
+        if (shiftYr !== null) {
+          if (shiftSummary.length < 40) {
+            errors.push({
+              pass: 'policy',
+              table: 'software_product_cohort',
+              location: `${loc}.pricing_shift_summary`,
+              message: `Pass 4bw pricing shift violation: "${pid}" requires pricing_shift_summary >= 40 chars when pricing_shift_year is set`
+            })
+          }
+          if (Number.isInteger(releaseYr) && shiftYr < releaseYr) {
+            errors.push({
+              pass: 'policy',
+              table: 'software_product_cohort',
+              location: `${loc}.pricing_shift_year`,
+              message: `Pass 4bw pricing shift violation: "${pid}" pricing_shift_year (${shiftYr}) precedes release_year (${releaseYr})`
+            })
+          }
+        } else if (row.pricing_shift_summary !== null && row.pricing_shift_summary !== undefined) {
           errors.push({
             pass: 'policy',
             table: 'software_product_cohort',
             location: `${loc}.pricing_shift_summary`,
-            message: `Pass 4bw pricing shift violation: "${pid}" requires pricing_shift_summary >= 40 chars when pricing_shift_year is set`
+            message: `Pass 4bw pricing shift violation: "${pid}" sets pricing_shift_summary without pricing_shift_year`
           })
         }
 
@@ -19919,6 +20044,14 @@ export const validateDataset = (rootDir: string): ValidationReport => {
               message: `Pass 4bw exit integrity violation: "${pid}" (${status}) must keep failure_or_exit_year null`
             })
           }
+          if (status === 'active' && row.failure_mechanism !== null && row.failure_mechanism !== undefined) {
+            errors.push({
+              pass: 'policy',
+              table: 'software_product_cohort',
+              location: `${loc}.failure_mechanism`,
+              message: `Pass 4bw exit integrity violation: "${pid}" (active) must keep failure_mechanism null`
+            })
+          }
           if (status === 'zombie' && failureMech.length < 40) {
             errors.push({
               pass: 'policy',
@@ -19952,6 +20085,14 @@ export const validateDataset = (rootDir: string): ValidationReport => {
               table: 'software_product_cohort',
               location: `${loc}.${field}`,
               message: `Pass 4bw prose hygiene violation: bash-$-corrupted token in "${field}"`
+            })
+          }
+          if (p4bwLocalUriRe.test(val)) {
+            errors.push({
+              pass: 'policy',
+              table: 'software_product_cohort',
+              location: `${loc}.${field}`,
+              message: `Pass 4bw portability violation: local file:// URI in "${field}"`
             })
           }
         }
@@ -20710,6 +20851,55 @@ export const validateDataset = (rootDir: string): ValidationReport => {
       }
       if (ev.friction_domain === 'digital_ownership_eula_revocation') p4byEulaCount += 1
       else if (ev.friction_domain === 'digital_ownership_statutory_law') p4byStatuteCount += 1
+      for (const physCol of [
+        'hazard_class',
+        'bilateral_theater',
+        'monetary_impact_usd_m',
+        'capacity_mw',
+        'power_source_type'
+      ] as const) {
+        if (ev[physCol] !== null && ev[physCol] !== undefined) {
+          errors.push({
+            pass: 'policy',
+            table: 'policy_social_events',
+            location: `${evLoc}.${physCol}`,
+            message: `Pass 4by physical/geo column violation: "${evId}.${physCol}" must remain null on digital_ownership_consumer_law events`
+          })
+        }
+      }
+      const evSummary = typeof ev.summary === 'string' ? ev.summary.trim() : ''
+      if (evSummary.length < 80) {
+        errors.push({
+          pass: 'policy',
+          table: 'policy_social_events',
+          location: `${evLoc}.summary`,
+          message: `Pass 4by summary length violation: "${evId}" expected >= 80 chars, got ${evSummary.length}`
+        })
+      }
+      if (p4byLocalUriRe.test(evSummary)) {
+        errors.push({
+          pass: 'policy',
+          table: 'policy_social_events',
+          location: `${evLoc}.summary`,
+          message: `Pass 4by portability violation: local file:// URI in "${evId}.summary"`
+        })
+      }
+      if (p4byAdviceRe.test(evSummary)) {
+        errors.push({
+          pass: 'policy',
+          table: 'policy_social_events',
+          location: `${evLoc}.summary`,
+          message: `Pass 4by non-investment-advice violation: banned advice phrase in "${evId}.summary"`
+        })
+      }
+      if (p4byBashDollarRe.test(evSummary)) {
+        errors.push({
+          pass: 'policy',
+          table: 'policy_social_events',
+          location: `${evLoc}.summary`,
+          message: `Pass 4by prose hygiene violation: bash-$-corrupted token in "${evId}.summary"`
+        })
+      }
     }
     if (p4byEulaCount < 13 || p4byStatuteCount < 18) {
       errors.push({
@@ -22394,16 +22584,7 @@ export const validateDataset = (rootDir: string): ValidationReport => {
       /\b(?:buy rating|price target|strong buy|guaranteed return|stock pick|portfolio recommendation)\b|(?<!\b(?:not|never|no|nor)\s+)(?<!\b(?:financial|trading)\s+or\s+)(?<!non-)\b(?:financial|investment)\s+advice\b/i
     const p4ccPaper8Re = /\bPaper VIII\b/
     const p4ccGenericHubPaths = new Set(['', '/', '/press', '/press/', '/investors', '/investors/'])
-    const p4ccOpenCardIds = new Set([
-      'src-p1003-adobe-brackets-eol',
-      'src-p1005-ollama-github',
-      'src-p1005-llamacpp-github',
-      'src-p1005-rethinkdb-github'
-    ])
-    const p4ccLicenseOverrides: Readonly<Record<string, string>> = {
-      'src-p1005-valkey-lf-press': 'All-Rights-Reserved',
-      'src-p1005-veracrypt-github': 'LicenseRef-VeraCrypt-Dual-TrueCrypt3-Apache2'
-    }
+    const p4ccOpenCardIds = new Set(Object.keys(PHASE10_VERBATIM_OPEN_CARD_URLS))
     const p4ccPreDoiNullCitationIds = new Set([
       'src-p1008-doc-conway-1968-committees',
       'src-p1008-pdf-royce-1970-waterfall'
@@ -22534,13 +22715,21 @@ export const validateDataset = (rootDir: string): ValidationReport => {
           message: `Pass 4cc Phase 10 digest split violation on "${sid}": mode="${mode}", local_path="${localPath}"`
         })
       }
-      const expectedSpdx = Object.hasOwn(p4ccLicenseOverrides, sid) ? p4ccLicenseOverrides[sid] : undefined
+      const expectedSpdx = Object.hasOwn(PHASE10_LICENSE_OVERRIDES, sid) ? PHASE10_LICENSE_OVERRIDES[sid] : undefined
       if (expectedSpdx !== undefined && spdx !== expectedSpdx) {
         errors.push({
           pass: 'policy',
           table: 'sources',
           location: loc,
           message: `Pass 4cc Phase 10 license regression on "${sid}": expected "${expectedSpdx}", got "${spdx}"`
+        })
+      }
+      if (spdx === 'All-Rights-Reserved-Metadata-Only') {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4cc Phase 10 license downgrade violation on "${sid}": fallback "All-Rights-Reserved-Metadata-Only" is forbidden on Phase 10 sources`
         })
       }
       if (row.content_sha256 !== null && row.content_sha256 !== undefined) {

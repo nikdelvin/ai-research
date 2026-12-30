@@ -15436,4 +15436,165 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       }
     }
   })
+
+  test('Phase 10 Red-Team R2 (D2): Pass 4bs–4cc reject all 8 validator-vs-inventory bypass mutant classes', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p10r2-d2-'))
+    try {
+      copyRepoToTmp(tmp)
+
+      // 1 & 2: Pass 4bs (src-p1001-*) and Pass 4bt (src-p1002-*) reserved Phase 11 registries + local file:// URIs
+      const supplyPath = join(tmp, 'data', 'software', 'supply-series.jsonl')
+      let p1001SupplyDone = 0
+      let p1002SupplyDone = 0
+      const supplyRows = readFileSync(supplyPath, 'utf-8')
+        .split('\n')
+        .filter((l) => l.trim().length > 0)
+        .map((l) => {
+          const r = JSON.parse(l) as Record<string, unknown>
+          const sid = typeof r.source_id === 'string' ? r.source_id : ''
+          if (sid.startsWith('src-p1001-') && p1001SupplyDone === 0) {
+            p1001SupplyDone += 1
+            return {
+              ...r,
+              registry_source: 'product_hunt',
+              sampling_frame_notes: `${String(r.sampling_frame_notes ?? '')} file:///Users/dev/notes.txt`
+            }
+          }
+          if (sid.startsWith('src-p1002-') && p1002SupplyDone === 0) {
+            p1002SupplyDone += 1
+            return {
+              ...r,
+              registry_source: 'yc_directory',
+              left_truncation_caveat: `${String(r.left_truncation_caveat ?? '')} file:///home/dev/caveat.txt`
+            }
+          }
+          return r
+        })
+      writeFileSync(supplyPath, `${supplyRows.map((r) => JSON.stringify(r)).join('\n')}\n`, 'utf-8')
+
+      // 3, 4, 5, 6: Pass 4bu (desktop), 4bv (b2b_web_saas), 4bw (games_drm_storefronts)
+      // - one-sided pricing_shift_year (no summary) & pricing_shift_summary (no year)
+      // - active with non-null failure_mechanism
+      // - <40-char pricing_shift_summary when pricing_shift_year is set (4bu)
+      // - local file:/// URI in business_category / failure_mechanism / pricing_shift_summary
+      const cohortPath = join(tmp, 'data', 'software', 'product-cohort.jsonl')
+      const seenActive = new Set<string>()
+      const seenNoYr = new Set<string>()
+      const seenNoSum = new Set<string>()
+      const seenShortOrUri = new Set<string>()
+      const cohortRows = readFileSync(cohortPath, 'utf-8')
+        .split('\n')
+        .filter((l) => l.trim().length > 0)
+        .map((l) => {
+          const r = JSON.parse(l) as Record<string, unknown>
+          const seg = String(r.segment ?? '')
+          if (seg !== 'desktop_creative_os_devtools' && seg !== 'b2b_web_saas' && seg !== 'games_drm_storefronts') {
+            return r
+          }
+          if (r.lifecycle_status === 'active' && !seenActive.has(seg)) {
+            seenActive.add(seg)
+            return {
+              ...r,
+              failure_mechanism: 'Unexpected non-null failure mechanism on an active row file:///home/dev/leak.md'
+            }
+          }
+          if (r.pricing_shift_year === null && r.pricing_shift_summary === null && !seenNoYr.has(seg)) {
+            seenNoYr.add(seg)
+            return {
+              ...r,
+              pricing_shift_summary:
+                'One-sided pricing shift summary without shift year present file:///Users/dev/shift.md'
+            }
+          }
+          if (r.pricing_shift_year !== null && !seenNoSum.has(seg)) {
+            seenNoSum.add(seg)
+            return {
+              ...r,
+              pricing_shift_summary: null
+            }
+          }
+          if (r.pricing_shift_year !== null && !seenShortOrUri.has(seg)) {
+            seenShortOrUri.add(seg)
+            return {
+              ...r,
+              business_category: `${String(r.business_category ?? '')} file:///home/dev/cat.md`,
+              pricing_shift_summary: 'Too short summary'
+            }
+          }
+          return r
+        })
+      writeFileSync(cohortPath, `${cohortRows.map((r) => JSON.stringify(r)).join('\n')}\n`, 'utf-8')
+
+      // 7: Pass 4by (digital_ownership_consumer_law) non-null physical/geo col, <80-char summary, local file:/// URI
+      const psePath = join(tmp, 'data', 'macro', 'policy-social-events.jsonl')
+      let pseMutated = 0
+      const pseRows = readFileSync(psePath, 'utf-8')
+        .split('\n')
+        .filter((l) => l.trim().length > 0)
+        .map((l) => {
+          const r = JSON.parse(l) as Record<string, unknown>
+          if (r.category === 'digital_ownership_consumer_law' && pseMutated === 0) {
+            pseMutated += 1
+            return {
+              ...r,
+              hazard_class: 'seismic_tsunami',
+              summary: 'Short file:///Users/dev/doc.pdf'
+            }
+          }
+          return r
+        })
+      writeFileSync(psePath, `${pseRows.map((r) => JSON.stringify(r)).join('\n')}\n`, 'utf-8')
+
+      // 8: Pass 4cc All-Rights-Reserved-Metadata-Only downgrade & PHASE10_LICENSE_OVERRIDES regression
+      const srcPath = join(tmp, 'data', 'observations', 'sources.jsonl')
+      const srcRows = readFileSync(srcPath, 'utf-8')
+        .split('\n')
+        .filter((l) => l.trim().length > 0)
+        .map((l) => {
+          const r = JSON.parse(l) as Record<string, unknown>
+          if (r.source_id === 'src-p1001-wd-q7397-software') {
+            return { ...r, license_spdx: 'All-Rights-Reserved-Metadata-Only' }
+          }
+          if (r.source_id === 'src-p1005-veracrypt-github') {
+            return { ...r, license_spdx: 'MIT' }
+          }
+          return r
+        })
+      writeFileSync(srcPath, `${srcRows.map((r) => JSON.stringify(r)).join('\n')}\n`, 'utf-8')
+
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      const hasMsg = (needle: string): boolean => rep.errors.some((e) => e.message.includes(needle))
+
+      expect(hasMsg('Pass 4bs Phase 11 reservation violation')).toBe(true)
+      expect(hasMsg('Pass 4bs portability violation')).toBe(true)
+      expect(hasMsg('Pass 4bt Phase 11 reservation violation')).toBe(true)
+      expect(hasMsg('Pass 4bt portability violation')).toBe(true)
+
+      for (const passLabel of ['Pass 4bu', 'Pass 4bv', 'Pass 4bw'] as const) {
+        expect(hasMsg(`${passLabel} pricing shift violation`), `${passLabel} shift`).toBe(true)
+        expect(hasMsg('without pricing_shift_year'), `${passLabel} one-sided summary`).toBe(true)
+        expect(hasMsg(`${passLabel} exit integrity violation`), `${passLabel} active fail mech`).toBe(true)
+        expect(hasMsg(`${passLabel} portability violation`), `${passLabel} local URI`).toBe(true)
+      }
+      expect(
+        rep.errors.filter((e) => e.message.includes('sets pricing_shift_summary without pricing_shift_year')).length
+      ).toBe(3)
+      expect(rep.errors.filter((e) => e.message.includes('(active) must keep failure_mechanism null')).length).toBe(3)
+      expect(
+        rep.errors.filter((e) =>
+          e.message.includes('requires pricing_shift_summary >= 40 chars when pricing_shift_year is set')
+        ).length
+      ).toBeGreaterThanOrEqual(3)
+
+      expect(hasMsg('Pass 4by physical/geo column violation')).toBe(true)
+      expect(hasMsg('Pass 4by summary length violation')).toBe(true)
+      expect(hasMsg('Pass 4by portability violation')).toBe(true)
+
+      expect(hasMsg('Pass 4cc Phase 10 license downgrade violation on "src-p1001-wd-q7397-software"')).toBe(true)
+      expect(hasMsg('Pass 4cc Phase 10 license regression on "src-p1005-veracrypt-github"')).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  }, 30_000)
 })

@@ -127,6 +127,7 @@ export interface SimonMakuchResult {
 export interface CoxCoefficient {
   readonly name: string
   readonly identifiable: boolean
+  readonly monotoneSeparated: boolean
   readonly beta: number
   readonly se: number | null
   readonly hazardRatio: number
@@ -1117,6 +1118,7 @@ export const fitCoxPh = (
       return {
         name,
         identifiable: false,
+        monotoneSeparated: false,
         beta: round(b, 4),
         se: null,
         hazardRatio: hr,
@@ -1132,12 +1134,28 @@ export const fitCoxPh = (
     const rCiLow = round(Math.exp(b - Z_95 * rawSe), 4)
     const rCiHigh = round(Math.exp(b + Z_95 * rawSe), 4)
     const rWaldZ = round(rawWaldZ, 4)
+    const monotoneSeparated = Math.abs(b) >= 11.99 || rawSe > 50 || !Number.isFinite(rCiHigh) || rCiHigh > 1e6
+    if (monotoneSeparated) {
+      return {
+        name,
+        identifiable: true,
+        monotoneSeparated: true,
+        beta: round(b, 4),
+        se: null,
+        hazardRatio: hr,
+        ciLow: null,
+        ciHigh: null,
+        waldZ: null,
+        pValue: null
+      }
+    }
     const finiteBounds =
       Number.isFinite(rSe) && Number.isFinite(rCiLow) && Number.isFinite(rCiHigh) && Number.isFinite(rWaldZ)
     if (!finiteBounds) {
       return {
         name,
         identifiable: false,
+        monotoneSeparated: false,
         beta: round(b, 4),
         se: null,
         hazardRatio: hr,
@@ -1150,6 +1168,7 @@ export const fitCoxPh = (
     return {
       name,
       identifiable: true,
+      monotoneSeparated: false,
       beta: round(b, 4),
       se: rSe,
       hazardRatio: hr,
