@@ -5108,6 +5108,89 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
       WHERE forecast_domain = 'power_equilibria_and_coordination'
       ORDER BY horizon_bucket ASC, resolution_date ASC, forecaster_type ASC, forecast_id ASC
     `
+  },
+  {
+    name: 'v_software_supply_series',
+    sql: `
+      CREATE VIEW v_software_supply_series AS
+      WITH base AS (
+        SELECT
+          s.record_id,
+          s.registry_source,
+          s.segment,
+          s.era_class,
+          s.period,
+          s.metric_name,
+          s.value,
+          s.unit,
+          s.sampling_frame_notes,
+          s.left_truncation_caveat,
+          s.evidence_tier,
+          s.source_id,
+          src.title AS source_title,
+          src.license_spdx,
+          src.content_sha256,
+          CAST(SUBSTR(s.period, 1, 4) AS INTEGER) AS year_int,
+          CASE
+            WHEN s.metric_name LIKE '%_cumulative'
+              OR s.metric_name LIKE '%_median_%'
+              OR s.metric_name LIKE '%_share_pct'
+            THEN 'cumulative_or_distribution_snapshot'
+            ELSE 'annual_flow'
+          END AS series_kind
+        FROM software_supply_series s
+        INNER JOIN sources src ON src.source_id = s.source_id
+      ),
+      lagged AS (
+        SELECT
+          *,
+          LAG(value) OVER (
+            PARTITION BY registry_source, segment, metric_name
+            ORDER BY period ASC
+          ) AS prev_value,
+          LAG(year_int) OVER (
+            PARTITION BY registry_source, segment, metric_name
+            ORDER BY period ASC
+          ) AS prev_year_int
+        FROM base
+      )
+      SELECT
+        record_id,
+        registry_source,
+        segment,
+        era_class,
+        period,
+        metric_name,
+        value,
+        unit,
+        sampling_frame_notes,
+        left_truncation_caveat,
+        evidence_tier,
+        source_id,
+        source_title,
+        license_spdx,
+        content_sha256,
+        year_int,
+        series_kind,
+        CASE
+          WHEN series_kind = 'cumulative_or_distribution_snapshot' THEN 'snapshot_no_flow'
+          WHEN metric_name LIKE 'chm_%' OR metric_name LIKE 'ieee_%' THEN 'curatorial_right_truncated'
+          WHEN year_int < 1990 THEN 'pre1990_left_truncated'
+          WHEN registry_source = 'internet_archive' AND year_int BETWEEN 2005 AND 2015 THEN 'drm_saas_opacity_band'
+          WHEN year_int >= 2023 THEN 'ai_era_catalog_divergence'
+          ELSE 'standard_observed'
+        END AS truncation_risk_class,
+        CASE
+          WHEN series_kind = 'annual_flow'
+            AND prev_year_int = year_int - 1
+            AND prev_value IS NOT NULL
+            AND prev_value > 0
+          THEN ROUND(((value - prev_value) * 100.0) / prev_value, 2)
+          ELSE NULL
+        END AS yoy_pct_change
+      FROM lagged
+      ORDER BY registry_source ASC, segment ASC, metric_name ASC, period ASC
+    `
   }
 ]
 

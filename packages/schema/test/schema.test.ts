@@ -4431,4 +4431,51 @@ describe('Ring M (Paper XIII) zero-PII methodology schemas', () => {
       }).success
     ).toBe(false)
   })
+
+  test('DataProviderSchema accepts rings 2C, 2D, and M while SoftwareSupplySeriesSchema enforces strict invariants (P10.01)', () => {
+    expect(DATASET_MANIFEST.length).toBe(67)
+    for (const ring of ['2C', '2D', 'M'] as const) {
+      expect(
+        DataProviderSchema.safeParse({
+          id: `provider-ring-${ring.toLowerCase()}`,
+          name: `Ring ${ring} Provider`,
+          tier: 'A4',
+          ring,
+          auth_mode: 'none',
+          format: 'JSON',
+          license_spdx: 'CC0-1.0',
+          endpoint_or_url: 'https://api.openalex.org/works',
+          canonical_targets: ['software_supply_series'],
+          refresh_cadence: 'annual',
+          caveats: 'Unit test provider fixture.'
+        }).success
+      ).toBe(true)
+    }
+
+    const validSupplyRow = {
+      record_id: 'sws-wikidata-q7397-sw-2025',
+      registry_source: 'wikidata' as const,
+      segment: 'desktop_creative_os_devtools' as const,
+      era_class: 'ai_era' as const,
+      period: '2025',
+      metric_name: 'wikidata_q7397_software_releases',
+      value: 168,
+      unit: 'wikidata_items',
+      sampling_frame_notes: 'Wikidata CC0 items typed P31=Q7397 assigned to MIN(YEAR(P577|P571)); excludes Q21198342.',
+      left_truncation_caveat:
+        'Pre-1990 software is left-truncated; 2025-2026 reflects self-entered AI-SaaS listings and cataloging lag.',
+      evidence_tier: 'E4_EMPIRICAL_FORENSIC' as const,
+      source_id: 'src-p1001-wd-q7397-software'
+    }
+    expect(SoftwareSupplySeriesSchema.safeParse(validSupplyRow).success).toBe(true)
+    expect(SoftwareSupplySeriesSchema.safeParse({ ...validSupplyRow, unexpected_field: true }).success).toBe(false)
+    expect(SoftwareSupplySeriesSchema.safeParse({ ...validSupplyRow, period: '2025/01' }).success).toBe(false)
+    expect(SoftwareSupplySeriesSchema.safeParse({ ...validSupplyRow, value: -1 }).success).toBe(false)
+    expect(SoftwareSupplySeriesSchema.safeParse({ ...validSupplyRow, sampling_frame_notes: 'too short' }).success).toBe(
+      false
+    )
+    expect(SoftwareSupplySeriesSchema.safeParse({ ...validSupplyRow, left_truncation_caveat: 'short' }).success).toBe(
+      false
+    )
+  })
 })

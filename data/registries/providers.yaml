@@ -881,3 +881,15 @@
   canonical_targets: ["sources"]
   refresh_cadence: quarterly
   caveats: "Fetches 30 live-verified OpenAlex CC0 works (1950-2019, 72,864 cumulative citations) via direct zero-credit /works/W... endpoints paced at minIntervalMs=150 maxConcurrent=2 (enforcing >= 1900-01-01 floor and banning caught wrong-paper DOI traps 10.1093/oxrep/grad021 & 10.1111/j.1530-9134.2006.00112.x), 4 official statutory/antitrust/treaty HTML records (EUR-Lex (EU) 2024/1689, U.S. DOJ v. Google 2024, CA SB 53 2025, UN Global Digital Compact 2024; excludes HTTP-404 FTC AI-partnerships URL), and 6 live-paced Metaculus SSR HTML pages (minIntervalMs=2200 maxConcurrent=1, >100 KB & recency_weighted check; honestly excludes Cloudflare WAF-403 #39163 and #38418 without bypass). Strictly sources-only (local_path: null pending Wave 2 phase9-cards.ts) backing P9.06 forecasts, monograph, and Paper XII Finding #100."
+
+- id: software-census-preweb-sources
+  name: "Ring 2C Pre-Web, Desktop & Video Game Annual Software Release Census (Wikidata, IA Solr, Gamalytic/Valve Steam, CHM/IEEE & OpenAlex CC0)"
+  tier: A4
+  ring: "2C"
+  auth_mode: none
+  format: "SPARQL JSON + Solr JSON + REST JSON + Static HTML + MediaWiki JSON + OpenAlex CC0 JSON"
+  license_spdx: "CC0-1.0"
+  endpoint_or_url: "https://query.wikidata.org/sparql"
+  canonical_targets: ["software_supply_series", "sources"]
+  refresh_cadence: quarterly
+  caveats: "Zero-auth multi-frame census (P10.01) querying 7 sequential Wikidata SPARQL single-class endpoints (Wikimedia UA; Q21198342 manga series strictly banned; P1733 COUNT(DISTINCT ?item) avoids timeout with ~4.3% multi-year overlap and ~84%-85% 2026 lag), 160 exact Internet Archive Solr rows=0 queries (avoiding beta ES 10-bucket error and legacy archive.org/about/), Gamalytic public API + Valve official Store Search/Steamworks YIR 2024-2025 (never bypassing Cloudflare-403 steamdb.info), 3 CHM static HTML timelines + Wikipedia MediaWiki API List_of_IEEE_Milestones computing subset (CC-BY-SA-4.0; never bypassing WAF-gated ethw.org/ieee.org), and 8 DOI-locked OpenAlex CC0 software-history works. Emits 26 isolated src-p1001-* metadata_only sources (0 URL collisions preserving dup_urls=4) with bilateral truncation caveats and zero cross-registry pooling."

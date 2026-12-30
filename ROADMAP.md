@@ -19,11 +19,11 @@
 | **Phase 7** | Ring 3A — Long-Durée History, Geopolitics, China Parallel Stack & Metascience TFP | `P7.01`–`P7.06` (6) | 6 / 6 | **Complete (Zero-Gap Convergence W1–W4 Complete)** |
 | **Phase 8** | Ring 3C — *Modular Brains, Evolutionary Recency & Inverse-Moravec Cognitive Prosthetics* (**Paper VIII**) | `P8.01`–`P8.06` (6) | 6 / 6 | **Complete (Zero-Gap Convergence W1–W4 Complete)** |
 | **Phase 9** | Ring 3D — *Neurochemical Drives, Performative Niche Construction & Evolutionary Power Equilibria* (**Paper IX**) | `P9.01`–`P9.06` (6) | 6 / 6 | **Complete (Zero-Gap Convergence W1–W4 Complete)** |
-| **Phase 10** | Ring 2C — *History of Software, Distribution Regimes & Digital Ownership Erosion (`1948–2026+`)* (**Paper X**) | `P10.01`–`P10.10` (10) | 0 / 10 | Pending |
+| **Phase 10** | Ring 2C — *History of Software, Distribution Regimes & Digital Ownership Erosion (`1948–2026+`)* (**Paper X**) | `P10.01`–`P10.10` (10) | 1 / 10 | In Progress (`P10.01` Complete) |
 | **Phase 11** | Ring 2D — *AI-Era "SaaS Apocalypse", Marginal-Code Collapse & 2026–2031 Post-AI Product Architecture* (**Paper XI**) | `P11.01`–`P11.09` (9) | 0 / 9 | Pending |
 | **Phase 12** | Python (`uv`/PyMC) Statistical Suite & Quarto **13-Paper** Monograph Program (incl. **Paper XII** Epilogue & **Paper XIII** Methodology) | `P12.01`–`P12.27` (27) | 0 / 27 | Pending |
 | **Phase 13** | **15-Lens** Interactive Observatory, CLI Expansion, Red-Team Revalidation & Public Release Gate | `P13.01`–`P13.19` (19) | 0 / 19 | Pending |
-| **Total** | **Full Concentric 13-Paper & 15-Lens Program** | **161 Atomic Steps** | **96 / 161** | **Phases 0–9 Complete · Phase 9 Red-Team Next** |
+| **Total** | **Full Concentric 13-Paper & 15-Lens Program** | **161 Atomic Steps** | **97 / 161** | **Phases 0–9 Complete · Phase 10 In Progress (`P10.01` Done)** |
 
 ---
 
@@ -668,10 +668,11 @@ To start any step in a fresh session, copy the matching prompt from [STEP_PROMPT
 
 ## Phase 10 — Ring 2C: *History of Software, Distribution Regimes, and Digital Ownership Erosion (`1948–2026+`)* — Paper X (10 Steps)
 
-- [ ] **`P10.01`** `[DATA]` **Ingest Pre-Web, Desktop & Video Game Annual Software Release Census (`1948–2026+`)**
+- [x] **`P10.01`** `[DATA]` **Ingest Pre-Web, Desktop & Video Game Annual Software Release Census (`1948–2026+`)**
   - **Depends On**: `P2.01`
   - **Target Files**: `packages/pipeline/src/adapters/software-census-preweb.ts`, `data/software/supply-series.jsonl`, `data/observations/sources.jsonl`
   - **Objective & Gate**: Pull open metadata counts (`Wikidata` `Q7397`/`Q7889`, `Internet Archive` software collections, `CHM`/`IEEE` milestones, and `Steam` annual releases) with explicit sampling-frame and left-truncation caveats preventing naive cross-era conflation.
+  - **Completed**: `2026-12-30` — Extended `DataProviderSchema.ring` additively (`+'2C'`, `'2D'`, `'M'`, `DATASET_MANIFEST === 67` locked), built zero-auth Adapter `#71` (`software-census-preweb`, `providers: 73 → 74`, `70` zero-auth + `1` `.env` = `71` adapters) emitting `26/26` SHA-verified `src-p1001-*` `metadata_only` sources (`0` URL collisions preserving `dup_urls = 4`, `sources: 2,932 → 2,958`), `742` append-only rows across `19` disjoint metrics / `4` registries / `4` segments / `3` eras (`1948–2026`, `prisma_logs: 179 → 180`), SQLite View `#77 v_software_supply_series` (`77` SQL / `78` JSON exports), Validator Pass `4bs` (`6` guards + negative tests), dossier `content/software/preweb-desktop-and-games-supply-census.md`, and Paper XII Finding `#101` (`synthesis_findings: 100 → 101`, `src-p1001-*` isolated; Steam `2022–2026` `3.05×` surge `11,427 → 34,858` paired with `$642` median revenue / `54.86% <$1k` vs. Wikidata `P1733` `84.3%` `2026` lag; `84,052` total canonical rows).
 
 - [ ] **`P10.02`** `[DATA]` **Ingest Open-Source, Package Registry & Mobile/Web App Store Annual Supply Series (`1991–2026+`)**
   - **Depends On**: `P2.01`, `P10.01`

@@ -143,7 +143,26 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(existsSync(dbResult.dbPath)).toBe(true)
       expect(existsSync(dbResult.croissantPath)).toBe(true)
       expect(dbResult.ftsIndexedRows).toBeGreaterThanOrEqual(200)
-      expect(dbResult.viewsWritten.length).toBe(77)
+      expect(dbResult.viewsWritten.length).toBe(78)
+      expect(existsSync(join(tmpDist, 'views', 'v_software_supply_series.json'))).toBe(true)
+      const swSupplyRows = JSON.parse(
+        readFileSync(join(tmpDist, 'views', 'v_software_supply_series.json'), 'utf-8')
+      ) as {
+        registry_source: string
+        segment: string
+        era_class: string
+        series_kind: string
+        yoy_pct_change: number | null
+      }[]
+      expect(swSupplyRows.length).toBeGreaterThanOrEqual(450)
+      expect(new Set(swSupplyRows.map((r) => r.registry_source)).size).toBe(4)
+      expect(new Set(swSupplyRows.map((r) => r.segment)).size).toBe(4)
+      expect(new Set(swSupplyRows.map((r) => r.era_class)).size).toBe(3)
+      expect(
+        swSupplyRows
+          .filter((r) => r.series_kind === 'cumulative_or_distribution_snapshot')
+          .every((r) => r.yoy_pct_change === null)
+      ).toBe(true)
       expect(existsSync(join(tmpDist, 'views', 'v_power_equilibria_forecast_scorecard.json'))).toBe(true)
       const pwFcstRows = JSON.parse(
         readFileSync(join(tmpDist, 'views', 'v_power_equilibria_forecast_scorecard.json'), 'utf-8')
@@ -13514,6 +13533,85 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(
         rep.errors.some((e) => e.table === 'milestones' && e.message.includes('Pass 4br prose hygiene violation'))
       ).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  }, 30_000)
+
+  test('Pass 4bs rejects P10.01 coverage, era boundary, caveat, duplicate, synthetic SHA, advice, and bleed violations', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p4bs-neg-'))
+    try {
+      cpSync(join(REPO_ROOT, 'data'), join(tmp, 'data'), { recursive: true })
+      cpSync(join(REPO_ROOT, 'content'), join(tmp, 'content'), { recursive: true })
+      const readJsonl = (rel: string): Record<string, unknown>[] =>
+        readFileSync(join(tmp, rel), 'utf-8')
+          .split('\n')
+          .filter((l) => l.trim().length > 0)
+          .map((l) => JSON.parse(l) as Record<string, unknown>)
+      const writeJsonl = (rel: string, rows: readonly Record<string, unknown>[]): void => {
+        writeFileSync(join(tmp, rel), `${rows.map((r) => JSON.stringify(r)).join('\n')}\n`, 'utf-8')
+      }
+
+      // (a) Drop all steam rows + truncate below 450
+      const supply = readJsonl('data/software/supply-series.jsonl')
+      const kept = supply.filter((r) => r.registry_source !== 'steam').slice(0, 400)
+      // (b) era_class mismatch on 2025/2026 row
+      const aiRow = kept.find((r) => typeof r.period === 'string' && Number(r.period.slice(0, 4)) >= 2023)
+      if (aiRow) aiRow.era_class = 'pre_ai'
+      // (c) short caveat & non-investment-advice violation + duplicate composite key
+      const target = kept[0]
+      if (target) {
+        target.left_truncation_caveat = 'Short caveat >10 chars.'
+        target.sampling_frame_notes = `${String(target.sampling_frame_notes ?? '')} This is a guaranteed return buy rating.`
+        kept.push({ ...target, record_id: `${String(target.record_id)}-dup` })
+      }
+      writeJsonl('data/software/supply-series.jsonl', kept)
+
+      // (d) unreferenced src-p1001-* source & synthetic JSON metadata SHA
+      const sources = readJsonl('data/observations/sources.jsonl')
+      const synthBase = {
+        canonical_url: 'https://example.org/p1001-unreferenced-test',
+        source_kind: 'dataset',
+        title: 'Synthetic Unreferenced Test Source',
+        authors_or_org: 'Test Org',
+        published_at: '2026-01-01'
+      }
+      const synthSha = createHash('sha256').update(JSON.stringify(synthBase)).digest('hex')
+      sources.push({
+        source_id: 'src-p1001-unreferenced-test',
+        ...synthBase,
+        captured_at: '2026-12-30T00:00:00Z',
+        wayback_url: null,
+        license_spdx: 'CC0-1.0',
+        storage_mode: 'metadata_only',
+        content_sha256: synthSha,
+        local_path: null,
+        citation_count: null,
+        citation_velocity_per_yr: null
+      })
+      writeJsonl('data/observations/sources.jsonl', sources)
+
+      // (f) non-src-p1001-* bleed inside Finding #101
+      const findings = readJsonl('data/synthesis/findings.jsonl')
+      const p1001Find = findings.find((r) => r.step_id === 'P10.01')
+      if (p1001Find && Array.isArray(p1001Find.source_ids)) {
+        p1001Find.source_ids = [...p1001Find.source_ids, 'src-p901-schultz-1997']
+      }
+      writeJsonl('data/synthesis/findings.jsonl', findings)
+
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bs coverage violation: expected >= 450'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('missing required registry_source "steam"'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bs era_class boundary violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bs left_truncation_caveat violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bs duplicate key violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bs non-investment-advice violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bs zero-synthetic-JSON-SHA guard violation'))).toBe(true)
+      expect(
+        rep.errors.some((e) => e.message.includes('Pass 4bs zero-unreferenced src-p1001-* linkage violation'))
+      ).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bs Finding #101 isolation violation'))).toBe(true)
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }

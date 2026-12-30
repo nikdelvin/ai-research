@@ -124,7 +124,15 @@ export const DEFAULT_PROVIDER_LIMITS: Readonly<Record<string, ProviderRateLimit>
   'evolutionary-forecasts': { minIntervalMs: 150, maxConcurrent: 2 },
   'evolutionary-statutory-sources': { minIntervalMs: 350, maxConcurrent: 1 },
   'clinicaltrials-gov': { minIntervalMs: 300, maxConcurrent: 2 },
-  'metaculus-ssr': { minIntervalMs: 2200, maxConcurrent: 1 }
+  'metaculus-ssr': { minIntervalMs: 2200, maxConcurrent: 1 },
+  'software-census-preweb-sources': { minIntervalMs: 120, maxConcurrent: 4 },
+  'software-census-preweb': { minIntervalMs: 120, maxConcurrent: 4 },
+  'wikidata-sparql': { minIntervalMs: 1200, maxConcurrent: 1 },
+  'internet-archive-solr': { minIntervalMs: 120, maxConcurrent: 4 },
+  'gamalytic-steam': { minIntervalMs: 500, maxConcurrent: 2 },
+  'valve-steam': { minIntervalMs: 500, maxConcurrent: 2 },
+  'chm-timeline': { minIntervalMs: 300, maxConcurrent: 2 },
+  'wikipedia-mediawiki': { minIntervalMs: 300, maxConcurrent: 2 }
 }
 
 const createAbortError = (signal: AbortSignal): Error => {
