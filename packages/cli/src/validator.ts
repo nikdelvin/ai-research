@@ -5958,7 +5958,7 @@ export const validateDataset = (rootDir: string): ValidationReport => {
       }
     }
 
-    // 5. Phase 5 Zero-Synthetic-JSON-SHA Guard (preserves local_path === null validity for Phases 6-11)
+    // 5. Phase 5 Zero-Synthetic-JSON-SHA Guard (preserves local_path === null validity for Phases 6-13)
     const p4FrontierClaimOrgs = new Set(['openai', 'anthropic', 'google-deepmind', 'meta-ai', 'xai'])
     const p4MacroProviders = new Set(['energy-grid', 'fred-bls'])
     const ring2bSourceIds = new Set<string>()

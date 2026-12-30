@@ -16,7 +16,7 @@ export const ProgressBlockerSchema = z.object({
   id: NamespacedIdSchema,
   order: z.number().int().min(1),
   name: z.string().min(1),
-  ring: z.enum(['1', '1-2', '2', '2B', '2-3', '3', '3B', '3C', '3D', '3C-3D']),
+  ring: z.enum(['1', '1-2', '2', '2B', '2C', '2D', '2C-2D', '2-3', '3', '3B', '3C', '3D', '3C-3D']),
   mechanism: z.string().min(10),
   affected_field_ids: z.array(NamespacedIdSchema).default([]),
   linked_chokepoint_ids: z.array(SlugIdSchema).default([]),

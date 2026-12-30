@@ -15,7 +15,7 @@ import type { RecordedCacheArtifact } from './http-cache.ts'
 export type TableWritePolicy = 'append_only' | 'upsert'
 
 /**
- * Table-aware write policy across all 59 registered canonical tables:
+ * Table-aware write policy across all 63 registered canonical tables:
  * - `append_only`: Immutable historical observations, financial filings, macro series, and audit/synthesis ledgers.
  * - `upsert`: Curated registries, automated sub-provider directories, cross-ring mechanisms, and mutable facility statuses.
  */
@@ -46,6 +46,8 @@ export const TABLE_WRITE_POLICY: Readonly<Record<DatasetTableName, TableWritePol
   robot_platforms: 'upsert',
   occupation_exposure: 'upsert',
   embodied_models: 'upsert',
+  software_product_cohort: 'upsert',
+  post_ai_archetypes: 'upsert',
   key_figures: 'upsert',
   brain_subsystems: 'upsert',
   neuromodulatory_loops: 'upsert',
@@ -68,6 +70,8 @@ export const TABLE_WRITE_POLICY: Readonly<Record<DatasetTableName, TableWritePol
   policy_social_events: 'append_only',
   macro_labor_series: 'append_only',
   robotics_deployments: 'append_only',
+  software_supply_series: 'append_only',
+  saas_market_panel: 'append_only',
   sovereign_macro: 'append_only',
   demographics_fiscal: 'append_only',
   metascience_tfp: 'append_only',

@@ -15,8 +15,8 @@ import { dirname, join } from 'node:path'
 import { z } from '@ai-research/schema'
 import { validateDataset } from './validator.ts'
 
-export const AUTO_PHASES = [4, 5, 6, 7, 8, 9, 10, 11] as const
-export const HARD_BLOCKED_STEPS: ReadonlySet<string> = new Set(['P11.16'])
+export const AUTO_PHASES = [4, 5, 6, 7, 8, 9, 10, 11, 12, 13] as const
+export const HARD_BLOCKED_STEPS: ReadonlySet<string> = new Set(['P13.18'])
 export const DEFAULT_RUNNER_BRANCH = 'auto/phases-4-8'
 export const DEFAULT_RECIPIENT_EMAIL = 'nikdelvin.dev@gmail.com'
 export const DEFAULT_LOCK_TTL_MINUTES = 120
@@ -146,8 +146,8 @@ export const RunnerLockSchema = z.object({
 export type RunnerLock = z.infer<typeof RunnerLockSchema>
 
 export const DecisionRecordSchema = z.object({
-  step_id: z.string().regex(/^P(?:[4-9]|1[0-1])\.\d{2}$/),
-  phase: z.number().int().min(4).max(11),
+  step_id: z.string().regex(/^P(?:[4-9]|1[0-3])\.\d{2}$/),
+  phase: z.number().int().min(4).max(13),
   recorded_at: z.string().min(10),
   question_id: z.string().min(1),
   topic: z.string().min(2),
@@ -177,7 +177,7 @@ export const RedteamDefectSchema = z.object({
 export type RedteamDefect = z.infer<typeof RedteamDefectSchema>
 
 export const RedteamRoundRecordSchema = z.object({
-  phase: z.number().int().min(4).max(11),
+  phase: z.number().int().min(4).max(13),
   round: z.number().int().min(1).max(10),
   recorded_at: z.string().min(10),
   checks_run: z.array(z.string().min(1)).default([]),
@@ -223,7 +223,7 @@ export type RunnerStage = z.infer<typeof RunnerStageSchema>
 
 export const TickAuditEntrySchema = z.object({
   timestamp: z.string().min(10),
-  phase: z.number().int().min(4).max(11),
+  phase: z.number().int().min(4).max(13),
   action: z.string().min(1),
   step_or_round: z.string().nullable().default(null),
   status: z.enum(['ok', 'rolled_back', 'paused', 'budget_capped', 'skipped']),
@@ -236,7 +236,7 @@ export type TickAuditEntry = z.infer<typeof TickAuditEntrySchema>
 
 export const RunnerStateSchema = z.object({
   version: z.literal('1.0'),
-  active_phase: z.number().int().min(4).max(11).default(4),
+  active_phase: z.number().int().min(4).max(13).default(4),
   stage: RunnerStageSchema.default('IMPLEMENTING'),
   stage_before_pause: RunnerStageSchema.nullable().default(null),
   redteam_round: z.number().int().min(1).max(11).default(1),
@@ -249,7 +249,7 @@ export const RunnerStateSchema = z.object({
   pause_reason: z.string().nullable().default(null),
   gmail_threads: z.record(z.string(), GmailThreadStateSchema).default({}),
   overrides: z.record(z.string(), z.string()).default({}),
-  redo_queue: z.array(z.string().regex(/^P(?:[4-9]|1[0-1])\.\d{2}$/)).default([]),
+  redo_queue: z.array(z.string().regex(/^P(?:[4-9]|1[0-3])\.\d{2}$/)).default([]),
   external_blockers: z
     .array(
       z.object({
@@ -331,8 +331,8 @@ export type NextRunnerAction =
       readonly replyToMessageId: string | null
     }
   | {
-      readonly kind: 'hard_stop_p11_16'
-      readonly phase: 11
+      readonly kind: 'hard_stop_p13_18'
+      readonly phase: 13
       readonly reason: string
     }
   | {
@@ -482,8 +482,10 @@ export const getPhaseSubject = (phase: number): string => {
     7: 'Ring 3A Long-Duree History, Geopolitics, China Parallel Stack & Metascience TFP',
     8: 'Ring 3C Modular Brains, Evolutionary Recency & Inverse-Moravec Cognitive Prosthetics',
     9: 'Ring 3D Neurochemical Drives, Performative Niche Construction & Evolutionary Power Equilibria',
-    10: 'Reproducible Python/PyMC Statistical Suite & Quarto 10-Paper Monograph Program',
-    11: '12-Lens Interactive Observatory, CLI Expansion & Pre-Release Revalidation'
+    10: 'Ring 2C History of Software, Distribution Regimes & Digital Ownership Erosion',
+    11: 'Ring 2D AI-Era SaaS Apocalypse, Marginal-Code Collapse & 2026-2031 Product Architecture',
+    12: 'Reproducible Python/PyMC Statistical Suite & Quarto 12-Paper Monograph Program',
+    13: '14-Lens Interactive Observatory, CLI Expansion & Pre-Release Revalidation'
   }
   return `[ai-research] Phase ${phase} — ${titles[phase] ?? `Phase ${phase}`}`
 }
@@ -803,10 +805,10 @@ export const computeNextAction = (rootDir: string, providedState?: RunnerState):
 
   if (state.stage === 'AWAITING_HUMAN_RELEASE_GATE') {
     return {
-      kind: 'hard_stop_p11_16',
-      phase: 11,
+      kind: 'hard_stop_p13_18',
+      phase: 13,
       reason:
-        'P11.01–P11.15 certified. P11.16 (history squash, private -> public flip, Zenodo v1.0.0 DOI) requires explicit human approval.'
+        'P13.01–P13.17 certified. P13.18 (history squash, private -> public flip, Zenodo v1.0.0 DOI) requires explicit human approval.'
     }
   }
 
@@ -976,7 +978,7 @@ export const computeNextAction = (rootDir: string, providedState?: RunnerState):
         roundsCompleted: rounds.length,
         consecutiveZeroRounds: state.consecutive_zero_rounds,
         exitReason,
-        nextPhase: phase < 11 ? phase + 1 : null,
+        nextPhase: phase < 13 ? phase + 1 : null,
         subject: thread?.subject ?? getPhaseSubject(phase),
         threadId: thread?.thread_id ?? null,
         replyToMessageId: thread?.last_message_id ?? thread?.last_processed_message_id ?? null
@@ -1032,7 +1034,7 @@ export const computeNextAction = (rootDir: string, providedState?: RunnerState):
     roundsCompleted: rounds.length,
     consecutiveZeroRounds: state.consecutive_zero_rounds,
     exitReason,
-    nextPhase: phase < 11 ? phase + 1 : null,
+    nextPhase: phase < 13 ? phase + 1 : null,
     subject: thread?.subject ?? getPhaseSubject(phase),
     threadId: thread?.thread_id ?? null,
     replyToMessageId: thread?.last_message_id ?? thread?.last_processed_message_id ?? null
@@ -1145,9 +1147,9 @@ export const renderCheckpointEmailHtml = (
       )
       .join('')
     const nextMsg =
-      phase < 11
+      phase < 13
         ? `Automatically transitioning to <b>Phase ${phase + 1}</b> on the next paced tick.`
-        : `<b>HARD STOP REACHED BEFORE P11.16:</b> All autonomous Phases 4–11 (through P11.15) are certified complete. P11.16 (history squash, private → public flip, Zenodo DOI) awaits your explicit manual approval.`
+        : `<b>HARD STOP REACHED BEFORE P13.18:</b> All autonomous Phases 4–13 (through P13.17) are certified complete. P13.18 (history squash, private → public flip, Zenodo DOI) awaits your explicit manual approval.`
     bodyInner = `
       <h2 style="margin:0 0 8px;color:#065f46">Phase ${phase} Zero-Gap &amp; Red-Team Certified — Checkpoint 2</h2>
       <p style="color:#334155">Phase ${phase} completed <b>${rounds.length}</b> hostile red-team round(s): <b>${totalFound}</b> flaw(s) uncovered, <b>${totalFixed}</b> root-cause fixed, final consecutive zero-flaw streak = <b>${rounds[rounds.length - 1]?.consecutive_zero_rounds ?? 0}</b>. Live DB: <b>${valReport.totalRows.toLocaleString('en-US')}</b> validated canonical records (0 errors).</p>
@@ -1301,7 +1303,7 @@ export interface CommitUnitOptions {
   readonly unitSlug?: string
 }
 
-const VALID_UNIT_SLUG_RE = /^phase_([4-9]|1[0-1])_(?:step_\d{2}(?:_redo)?|convergence_w[1-4]|redteam_r\d{1,2})$/
+const VALID_UNIT_SLUG_RE = /^phase_([4-9]|1[0-3])_(?:step_\d{2}(?:_redo)?|convergence_w[1-4]|redteam_r\d{1,2})$/
 
 export const commitCertifiedUnit = (
   rootDir: string,

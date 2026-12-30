@@ -742,7 +742,7 @@
     - paper_2
     - paper_6
     - paper_8
-    - paper_10
+    - paper_12
   mechanism_summary: >-
     Ancient sensorimotor biological circuits (vision, audition, proprioception, vestibular balance) accumulated
     hundreds of millions of years of evolutionary selection priors, whereas spoken language (~100k-300k yr) and
@@ -830,7 +830,7 @@
     - paper_5
     - paper_7
     - paper_9
-    - paper_10
+    - paper_12
   mechanism_summary: >-
     Conserved neuromodulatory loops (dopamine RPE/seeking, serotonin status calibration, HPA stress reduction via
     resource and tool possession) interact with intergenerational cultural imitation: once an incumbent generation
@@ -853,5 +853,85 @@
     Cooperative counter-equilibria persist via Nowak's five rules, Elinor Ostrom commons governance, open-source
     software ecosystems (Linux, Wikipedia), permissive open-weight competition, and antitrust/treaty institutions;
     moreover, structural explanation of actor incentives does not substitute for legal or governance accountability.
+  empirical_status: structural_hypothesis
+  source_ids: []
+
+- id: mech-marginal-code-collapse-saas-oversupply-loop
+  name: AI Marginal-Code Collapse, SaaS Oversupply, and Distribution/CAC Saturation
+  loop_polarity: balancing
+  source_rings:
+    - '1A'
+    - '2C'
+  target_rings:
+    - '2D'
+    - '3D'
+  linked_paper_ids:
+    - paper_1
+    - paper_9
+    - paper_10
+    - paper_11
+    - paper_12
+  mechanism_summary: >-
+    Falling AI-assisted coding and deployment costs compress software creation cycles and trigger a web and
+    micro-SaaS launch surge ("SaaS Apocalypse"). As baseline CRUD and thin-wrapper code commoditizes toward zero
+    marginal cost, differentiation shifts from code production to distribution trust, proprietary data, compliance
+    liability, and hardware coupling while CAC and churn inflate.
+  transmission_channel: >-
+    Lower code-generation cost expands product supply faster than buyer attention and IT budgets, eroding per-seat
+    pricing power, compressing net dollar retention on low-moat tools, and pushing competition into paid acquisition,
+    ecosystem bundling, and outcome-based or local-first pricing transitions.
+  quantified_elasticity_or_threshold: null
+  linked_blocker_ids:
+    - blk/verification-gap
+    - blk/liability-insurability-trust
+  favors_regime_ids:
+    - regime-b-jagged-tool-ai
+    - regime-e-bubble-reset-digestion
+  opposes_regime_ids:
+    - regime-a-fast-rsi
+  counter_mechanism_notes: >-
+    Steelmanned incumbent defenses persist via SOC2/HIPAA/FedRAMP compliance liability, multi-year ERP switching
+    costs, curated proprietary systems of record, integrated cloud suites, and Jevons-style demand expansion for
+    bespoke internal and vertical software rather than uniform revenue destruction across public SaaS vendors.
+  empirical_status: structural_hypothesis
+  source_ids: []
+
+- id: mech-digital-ownership-erosion-sovereign-software-backlash
+  name: Digital Ownership Erosion Driving Regulatory Pushback and Local-First Resurgence
+  loop_polarity: threshold_phase_shift
+  source_rings:
+    - '2C'
+    - '3D'
+  target_rings:
+    - '2D'
+    - '3C'
+  linked_paper_ids:
+    - paper_8
+    - paper_9
+    - paper_10
+    - paper_11
+    - paper_12
+  mechanism_summary: >-
+    The historical shift from perpetual offline media (floppy/CD copies) to cloud-tethered subscriptions and
+    revocable account-locked game and creative licenses optimizes recurring vendor control and cash flow, but past
+    visible revocation shocks (always-online shutdowns, steep renewals, account bans) triggers statutory interventions
+    and renewed demand for local-first, open-weight, and perpetually owned software.
+  transmission_channel: >-
+    Vendor lock-in and unilateral revocability amplify user loss aversion and control-stress responses, shifting
+    marginal adopters and regulators toward digital-ownership disclosure mandates, open-core self-hosting, CRDT
+    local-first apps, and sovereign consumer-hardware runtimes.
+  quantified_elasticity_or_threshold: null
+  linked_blocker_ids:
+    - blk/liability-insurability-trust
+  favors_regime_ids:
+    - regime-c-multi-wave-scurves
+    - regime-d-physical-institutional-saturation
+  opposes_regime_ids:
+    - regime-a-fast-rsi
+  counter_mechanism_notes: >-
+    Cloud subscriptions deliver genuine offsetting value: continuous security patching, cross-device sync, zero
+    local-hardware CapEx, collaborative real-time editing, lower upfront entry prices, and hosted inference for
+    heavy models that exceed typical consumer devices. Structural backlash explanations remain academic analysis only
+    and never imply investment advice.
   empirical_status: structural_hypothesis
   source_ids: []

@@ -436,7 +436,7 @@ export const indexAllTableRefs = (rootDir: string): ReadonlyMap<string, Record<R
       if (
         table === 'synthesis_findings' &&
         typeof row.step_id === 'string' &&
-        /^P(?:[5-9]|1[0-1])\./.test(row.step_id)
+        /^P(?:[5-9]|1[0-3])\./.test(row.step_id)
       ) {
         continue
       }

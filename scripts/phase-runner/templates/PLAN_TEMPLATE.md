@@ -4,7 +4,7 @@
 > **Hard Constraint**: Tick 1 is **STRICTLY MD-ONLY**. Do NOT edit code, `data/`, `content/` dossiers, or `ROADMAP.md` in Tick 1.
 > **Tag-Specific Alignment** (mirroring `STEP_PROMPT_TEMPLATE.md`):
 > - **`[DATA]`**: Specify exact upstream URLs/APIs, `.cache/raw/<provider>/<YYYY-MM-DD>/` SHA-256 layout, rate-limiter pacing, PRISMA breakdown, unresolved alias handling, offline `0`-diff replay unit test, and SQL inspection queries.
-> - **`[THEORY]` / `[EVIDENCE]` / `[AUDIT]` / `[DOSSIER]` / `[FORECAST]`**: Specify live SQLite anchor queries, `E1–E5` primary citations, steelmanned counter-evidence / bidirectional falsification criteria, `low`/`mid`/`high` uncertainty bounds, target `content/` dossier(s), and candidate Paper X `data/synthesis/findings.jsonl` record(s).
+> - **`[THEORY]` / `[EVIDENCE]` / `[AUDIT]` / `[DOSSIER]` / `[FORECAST]`**: Specify live SQLite anchor queries, `E1–E5` primary citations, steelmanned counter-evidence / bidirectional falsification criteria, `low`/`mid`/`high` uncertainty bounds, target `content/` dossier(s), and candidate Paper XII `data/synthesis/findings.jsonl` record(s).
 > - **`[STATS]` / `[PAPER]`**: Specify read-only `analysis/` scripts over `dist/parquet/` & `dist/ai-research.sqlite`, deterministic seeds, 95% CIs, sensitivity sweeps, and vector figure / LaTeX exports.
 
 ---
@@ -49,7 +49,7 @@
 #### [NEW / MODIFY] `<content/...>`
 - `<Exact SQLite-anchored dossier path(s), tables, counter-evidence section>`
 #### [MODIFY] `data/synthesis/findings.jsonl`, `ATTRIBUTION.md`, `AGENTS.md`, `ROADMAP.md`
-- `<Candidate Paper X empirical finding ID, attribution entries, quirks, ROADMAP [x] gate>`
+- `<Candidate Paper XII empirical finding ID, attribution entries, quirks, ROADMAP [x] gate>`
 
 ---
 

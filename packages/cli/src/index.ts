@@ -132,8 +132,8 @@ Usage:
   bun run inventory:phase6 [--json] [--write] [--html <path>]   Generate 7-domain Phase 6 epistemic coverage inventory & HTML explorer
   bun run inventory:phase7 [--json] [--write] [--html <path>]   Generate 10-domain Phase 7 epistemic coverage inventory & HTML explorer
   bun run inventory:phase8 [--json] [--write] [--html <path>]   Generate 7-domain Phase 8 epistemic coverage inventory & HTML explorer
-  bun run runner:status [--json]                                Show Autonomous Phase Runner (Phases 4-11) state & remaining steps
-  bun run runner:next [--json]                                  Compute exact next autonomous work unit (hard-blocks P11.16)
+  bun run runner:status [--json]                                Show Autonomous Phase Runner (Phases 4-13) state & remaining steps
+  bun run runner:next [--json]                                  Compute exact next autonomous work unit (hard-blocks P13.18)
   bun run runner:lock [--owner <id>] [--ttl-minutes 90] [--json] Acquire atomic overlap lock (exits 2 if another tick is active)
   bun run runner:unlock [--lock-id <id>] [--force] [--json]     Release active overlap lock cleanly
   bun run runner:preflight [--branch <name>] [--no-create] [--recover-dirty] [--max-units-per-5h N]
@@ -2411,12 +2411,12 @@ const main = async (): Promise<void> => {
       const phaseRaw = getFlagValue('--phase')
       const inputPath = getFlagValue('--input')
       if (!phaseRaw || !inputPath) {
-        console.error('Usage: bun run runner:record-decisions --phase <4..11> --input <json-file>')
+        console.error('Usage: bun run runner:record-decisions --phase <4..13> --input <json-file>')
         process.exit(1)
       }
       const phase = Number.parseInt(phaseRaw, 10)
-      if (Number.isNaN(phase) || phase < 4 || phase > 11) {
-        console.error(`Invalid phase "${phaseRaw}" (expected 4..11).`)
+      if (Number.isNaN(phase) || phase < 4 || phase > 13) {
+        console.error(`Invalid phase "${phaseRaw}" (expected 4..13).`)
         process.exit(1)
       }
       const parsedRaw = JSON.parse(readFileSync(inputPath, 'utf-8')) as unknown
@@ -2442,12 +2442,12 @@ const main = async (): Promise<void> => {
       const phaseRaw = getFlagValue('--phase')
       const inputPath = getFlagValue('--input')
       if (!phaseRaw || !inputPath) {
-        console.error('Usage: bun run runner:record-round --phase <4..11> --input <json-file>')
+        console.error('Usage: bun run runner:record-round --phase <4..13> --input <json-file>')
         process.exit(1)
       }
       const phase = Number.parseInt(phaseRaw, 10)
-      if (Number.isNaN(phase) || phase < 4 || phase > 11) {
-        console.error(`Invalid phase "${phaseRaw}" (expected 4..11).`)
+      if (Number.isNaN(phase) || phase < 4 || phase > 13) {
+        console.error(`Invalid phase "${phaseRaw}" (expected 4..13).`)
         process.exit(1)
       }
       const parsedRaw = JSON.parse(readFileSync(inputPath, 'utf-8')) as Omit<
@@ -2479,13 +2479,13 @@ const main = async (): Promise<void> => {
         !phaseRaw
       ) {
         console.error(
-          'Usage: bun run runner:render-email --kind <step_update|checkpoint_1|checkpoint_2|escalation> --phase <4..11> [--step <P4.01>] [--sha <sha>] [--note <text>]'
+          'Usage: bun run runner:render-email --kind <step_update|checkpoint_1|checkpoint_2|escalation> --phase <4..13> [--step <P4.01>] [--sha <sha>] [--note <text>]'
         )
         process.exit(1)
       }
       const phase = Number.parseInt(phaseRaw, 10)
-      if (Number.isNaN(phase) || phase < 4 || phase > 11) {
-        console.error(`Invalid phase "${phaseRaw}" (expected 4..11).`)
+      if (Number.isNaN(phase) || phase < 4 || phase > 13) {
+        console.error(`Invalid phase "${phaseRaw}" (expected 4..13).`)
         process.exit(1)
       }
       const rendered = renderCheckpointEmailHtml(rootDir, kindRaw, phase, note, { stepId, commitSha })

@@ -37,6 +37,7 @@ import {
   OpenAlexFieldStatSchema,
   OrganizationSchema,
   PolicySocialEventSchema,
+  PostAiProductArchetypeSchema,
   PricingPerformancePointSchema,
   PrimarySourceSchema,
   ProgressBlockerSchema,
@@ -44,10 +45,13 @@ import {
   RegimeHypothesisSchema,
   RoboticsDeploymentSeriesSchema,
   RobotPlatformSchema,
+  SaasMarketPanelSchema,
   SecurityAsymmetryRoleSchema,
   type SecurityThreatAuditInput,
   SecurityThreatAuditSchema,
   SociologyIndicatorSchema,
+  SoftwareProductCohortSchema,
+  SoftwareSupplySeriesSchema,
   SovereignMacroFiscalSchema,
   StructuredFinancingDealSchema,
   SubProviderRecordSchema,
@@ -949,7 +953,7 @@ describe('@ai-research/schema governance and policy invariants', () => {
     expect(badShare.success).toBe(false)
     expect(badMethodology.success).toBe(false)
     expect(citedPlatform.success).toBe(true)
-    expect(DATASET_MANIFEST.length).toBe(59)
+    expect(DATASET_MANIFEST.length).toBe(63)
   })
 
   test('Ring 3B Figures Behind schemas enforce strict Goldwater-Rule & anti-doxxing boundaries', () => {
@@ -2093,7 +2097,7 @@ describe('@ai-research/schema governance and policy invariants', () => {
   })
 
   test('StructuredFinancingDealSchema supports additive P4.16 credit-chain fields and rejects invalid enums', () => {
-    expect(DATASET_MANIFEST.length).toBe(59)
+    expect(DATASET_MANIFEST.length).toBe(63)
     const legacy = StructuredFinancingDealSchema.safeParse({
       deal_id: 'deal-p416-legacy',
       deal_name: 'Legacy P4.14 Deal',
@@ -2665,7 +2669,7 @@ describe('@ai-research/schema governance and policy invariants', () => {
     expect(badPower.success).toBe(false)
     expect(badFriction.success).toBe(false)
     expect(badTier.success).toBe(false)
-    expect(DATASET_MANIFEST.length).toBe(59)
+    expect(DATASET_MANIFEST.length).toBe(63)
   })
 
   test('MacroEconomicSeriesSchema supports quarterly granularity and all five P4.20 macro-labor metrics', () => {
@@ -2745,11 +2749,11 @@ describe('@ai-research/schema governance and policy invariants', () => {
       })
       expect(ok.success).toBe(true)
     }
-    expect(DATASET_MANIFEST.length).toBe(59)
+    expect(DATASET_MANIFEST.length).toBe(63)
     const socSpec = DATASET_MANIFEST.find((m) => m.table === 'sociology_indicators')
     expect(socSpec?.searchFields?.title).toBe('record_id')
     expect(socSpec?.searchFields?.body).toEqual(['country_iso2', 'period', 'segment', 'metric_name', 'unit'])
-    expect(DATASET_MANIFEST.length).toBe(59)
+    expect(DATASET_MANIFEST.length).toBe(63)
   })
 
   test('HistoricalTechBubbleSchema supports additive P4.22 cliometrics fields, backward-compatible defaults, and FK manifest wiring', () => {
@@ -2804,7 +2808,7 @@ describe('@ai-research/schema governance and policy invariants', () => {
     ])
     expect(hbSpec?.searchFields?.body).toContain('financing_regime')
     expect(hbSpec?.searchFields?.body).toContain('asset_survival_class')
-    expect(DATASET_MANIFEST.length).toBe(59)
+    expect(DATASET_MANIFEST.length).toBe(63)
   })
 
   test('RealWorldImpactStudySchema supports legacy 12-field METR rows and additive 20-field ecological rows', () => {
@@ -2948,7 +2952,7 @@ describe('@ai-research/schema governance and policy invariants', () => {
     expect(rctSpec?.searchFields?.body).toContain('institutional_regime')
     expect(rctSpec?.searchFields?.body).toContain('employment_effect_direction')
     expect(rctSpec?.fks.some((fk) => fk.field === 'secondary_source_ids' && fk.isArray === true)).toBe(true)
-    expect(DATASET_MANIFEST.length).toBe(59)
+    expect(DATASET_MANIFEST.length).toBe(63)
 
     // P5.06 additive causal econometrics fields keep legacy defaults and reject invalid enums
     const legacyDefaults = RealWorldImpactStudySchema.parse({
@@ -3097,7 +3101,7 @@ describe('@ai-research/schema governance and policy invariants', () => {
     expect(spec?.searchFields?.title).toBe('claim_summary')
     expect(spec?.searchFields?.body).toContain('audit_dimension')
     expect(spec?.searchFields?.body).toContain('counter_evidence_summary')
-    expect(DATASET_MANIFEST.length).toBe(59)
+    expect(DATASET_MANIFEST.length).toBe(63)
   })
 
   test('EmbodiedAiModelSchema validates additive P5.02 dual-system fields, defaults, FK metadata, and bounds', () => {
@@ -3176,7 +3180,7 @@ describe('@ai-research/schema governance and policy invariants', () => {
     ).toBe(true)
     expect(spec?.searchFields?.body).toContain('action_head_type')
     expect(spec?.searchFields?.body).toContain('human_intervention_notes')
-    expect(DATASET_MANIFEST.length).toBe(59)
+    expect(DATASET_MANIFEST.length).toBe(63)
   })
 
   test('emitJsonSchemas generates valid JSON Schema for every registered dataset table', () => {
@@ -3184,7 +3188,7 @@ describe('@ai-research/schema governance and policy invariants', () => {
     try {
       const files = emitJsonSchemas(tmp)
       expect(files.length).toBe(DATASET_MANIFEST.length)
-      expect(DATASET_MANIFEST.length).toBe(59)
+      expect(DATASET_MANIFEST.length).toBe(63)
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }
@@ -3349,36 +3353,52 @@ describe('@ai-research/schema governance and policy invariants', () => {
       falsification_condition: 'Compute HHI drops below 0.15 without state intervention by 2035.',
       source_ids: []
     })
-    const step10Finding = SynthesisFindingSchema.safeParse({
-      finding_id: 'find-step-10-valid',
-      recorded_at: '2026-12-29',
-      step_id: 'P10.19',
+    const step12ValidFinding = SynthesisFindingSchema.safeParse({
+      finding_id: 'find-step-12-valid',
+      recorded_at: '2026-12-30',
+      step_id: 'P12.23',
       finding_kind: 'cross_ring_paradox',
-      title: 'Step 10.19 Cross-Ring Acceptance Test',
-      rings: ['3C', '3D', 'X'],
-      paper_ids: ['paper_8', 'paper_9', 'paper_10'],
+      title: 'Step 12.23 Cross-Ring Acceptance Test',
+      rings: ['2C', '2D', 'X'],
+      paper_ids: ['paper_10', 'paper_11', 'paper_12'],
       evidence_tier: 'E5_STRUCTURAL_ESTIMATE',
       confidence_level: 'preliminary',
-      headline_claim: 'Paper X synthesis schema accepts P10.19 and P11.15 step identifiers.',
-      quantitative_effect_summary: 'Valid regex test for Phases 0-11.',
+      headline_claim: 'Paper XII synthesis schema accepts P12.23 and P13.17 step identifiers.',
+      quantitative_effect_summary: 'Valid regex test for Phases 0-13.',
       counter_evidence_and_limits: 'Placeholder counter-evidence string meeting minimum length.',
-      falsification_trigger: 'Schema regex rejects valid P10 or P11 step IDs.',
+      falsification_trigger: 'Schema regex rejects valid P12 or P13 step IDs.',
       source_ids: ['src-test']
     })
-    const step12Finding = SynthesisFindingSchema.safeParse({
-      finding_id: 'find-step-12-invalid',
-      recorded_at: '2026-12-29',
-      step_id: 'P12.01',
+    const step13ValidFinding = SynthesisFindingSchema.safeParse({
+      finding_id: 'find-step-13-valid',
+      recorded_at: '2026-12-30',
+      step_id: 'P13.17',
       finding_kind: 'empirical_law',
-      title: 'Step 12.01 Rejection Test',
+      title: 'Step 13.17 Cross-Ring Acceptance Test',
       rings: ['X'],
-      paper_ids: ['paper_10'],
+      paper_ids: ['paper_12'],
       evidence_tier: 'E5_STRUCTURAL_ESTIMATE',
       confidence_level: 'preliminary',
-      headline_claim: 'Out-of-range P12.01 step ID must fail schema validation.',
+      headline_claim: 'Paper XII synthesis schema accepts final audit step P13.17.',
+      quantitative_effect_summary: 'Valid regex test for Phase 13.',
+      counter_evidence_and_limits: 'Placeholder counter-evidence string meeting minimum length.',
+      falsification_trigger: 'Schema regex rejects P13.17.',
+      source_ids: ['src-test']
+    })
+    const step14Finding = SynthesisFindingSchema.safeParse({
+      finding_id: 'find-step-14-invalid',
+      recorded_at: '2026-12-30',
+      step_id: 'P14.01',
+      finding_kind: 'empirical_law',
+      title: 'Step 14.01 Rejection Test',
+      rings: ['X'],
+      paper_ids: ['paper_12'],
+      evidence_tier: 'E5_STRUCTURAL_ESTIMATE',
+      confidence_level: 'preliminary',
+      headline_claim: 'Out-of-range P14.01 step ID must fail schema validation.',
       quantitative_effect_summary: 'Regex ceiling check.',
       counter_evidence_and_limits: 'Placeholder counter-evidence string meeting minimum length.',
-      falsification_trigger: 'Schema accepts P12.01.',
+      falsification_trigger: 'Schema accepts P14.01.',
       source_ids: ['src-test']
     })
     expect(validSubsystem.success).toBe(true)
@@ -3391,12 +3411,13 @@ describe('@ai-research/schema governance and policy invariants', () => {
     expect(extraDriveKey.success).toBe(false)
     expect(validEquilibrium.success).toBe(true)
     expect(uncitedEquilibrium.success).toBe(false)
-    expect(step10Finding.success).toBe(true)
-    expect(step12Finding.success).toBe(false)
+    expect(step12ValidFinding.success).toBe(true)
+    expect(step13ValidFinding.success).toBe(true)
+    expect(step14Finding.success).toBe(false)
   })
 
   test('SovereignMacroFiscalSchema preserves 9-field backward compatibility and validates P7.01 basis/signed fields', () => {
-    expect(DATASET_MANIFEST.length).toBe(59)
+    expect(DATASET_MANIFEST.length).toBe(63)
     const minimal = SovereignMacroFiscalSchema.safeParse({
       record_id: 'sov-us-1999',
       country_iso2: 'US',
@@ -3468,7 +3489,7 @@ describe('@ai-research/schema governance and policy invariants', () => {
   })
 
   test('DemographicTaxProfileSchema preserves 7-field backward compatibility, macro-blocs, OADR > 100, and bounds', () => {
-    expect(DATASET_MANIFEST.length).toBe(59)
+    expect(DATASET_MANIFEST.length).toBe(63)
     const minimal = DemographicTaxProfileSchema.safeParse({
       record_id: 'demo-de-2024',
       country_iso2: 'DE',
@@ -3547,7 +3568,7 @@ describe('@ai-research/schema governance and policy invariants', () => {
   })
 
   test('DefenseGeopoliticsRecordSchema preserves 8-field backward compatibility, macro-blocs, and additive P7.03 bounds', () => {
-    expect(DATASET_MANIFEST.length).toBe(59)
+    expect(DATASET_MANIFEST.length).toBe(63)
     const minimal = DefenseGeopoliticsRecordSchema.safeParse({
       record_id: 'def-us-2025',
       country_iso2: 'US',
@@ -3634,7 +3655,7 @@ describe('@ai-research/schema governance and policy invariants', () => {
   })
 
   test('SupplyChainChokepointSchema accepts backward-compat defaults and validates all 6 china_parallel_status enums (P7.04)', () => {
-    expect(DATASET_MANIFEST.length).toBe(59)
+    expect(DATASET_MANIFEST.length).toBe(63)
     const base = {
       id: 'test-spof-node',
       name: 'Test SPOF Node',
@@ -3698,7 +3719,7 @@ describe('@ai-research/schema governance and policy invariants', () => {
   })
 
   test('MetascienceTfpSeriesSchema and SupplyChainChokepointSchema support backward-compat P7.05 additive fields', () => {
-    expect(DATASET_MANIFEST.length).toBe(59)
+    expect(DATASET_MANIFEST.length).toBe(63)
     const legacyEpochRow = {
       record_id: 'epoch-acad-share-global-2025',
       country_iso2: 'GLOBAL' as const,
@@ -3796,7 +3817,7 @@ describe('@ai-research/schema governance and policy invariants', () => {
   })
 
   test('Ring 3C/3D DataProviderSchema rings and BrainSubsystemSpecSchema strict invariants (P8.01)', () => {
-    expect(DATASET_MANIFEST.length).toBe(59)
+    expect(DATASET_MANIFEST.length).toBe(63)
     const baseProvider = {
       id: 'cognition-subsystems-sources',
       name: 'Ring 3C OpenAlex CC0 Neuroscience Corpus',
@@ -3952,8 +3973,8 @@ describe('@ai-research/schema governance and policy invariants', () => {
     ).toBe(false)
   })
 
-  test('NicheConstructionEquilibriumSchema strict invariants and 59-table manifest lock (P9.01)', () => {
-    expect(DATASET_MANIFEST.length).toBe(59)
+  test('NicheConstructionEquilibriumSchema strict invariants and 63-table manifest lock (P9.01)', () => {
+    expect(DATASET_MANIFEST.length).toBe(63)
     const validEq = {
       case_id: 'eq-test-ostrom-commons',
       title: 'Ostrom Self-Governing Irrigation Commons Equilibrium',
@@ -3989,5 +4010,119 @@ describe('@ai-research/schema governance and policy invariants', () => {
         unexpected_field: true
       }).success
     ).toBe(false)
+  })
+
+  test('Ring 2C-2D software, ownership, SaaS panel, and post-AI archetype schemas enforce strict invariants and temporal guards', () => {
+    const validSupply = {
+      record_id: 'sw-sup-steam-2024',
+      registry_source: 'steam' as const,
+      segment: 'games_drm_storefronts' as const,
+      era_class: 'ai_era' as const,
+      period: '2024',
+      metric_name: 'annual_new_releases',
+      value: 18994,
+      unit: 'titles',
+      sampling_frame_notes: 'Steam catalog releases indexed by release year excluding DLC and soundtracks.',
+      left_truncation_caveat: 'Pre-2012 storefront curation excluded indie titles later admitted via Steam Direct.',
+      evidence_tier: 'E4_EMPIRICAL_FORENSIC' as const,
+      source_id: 'src-test'
+    }
+    expect(SoftwareSupplySeriesSchema.safeParse(validSupply).success).toBe(true)
+    expect(SoftwareSupplySeriesSchema.safeParse({ ...validSupply, value: -1 }).success).toBe(false)
+    expect(SoftwareSupplySeriesSchema.safeParse({ ...validSupply, extra_col: 1 }).success).toBe(false)
+
+    const validProduct = {
+      product_id: 'sw-adobe-photoshop',
+      name: 'Adobe Photoshop',
+      vendor_org_id: null,
+      segment: 'desktop_creative_os_devtools' as const,
+      business_category: 'raster_graphics_editor',
+      release_year: 1990,
+      era_class: 'spanning' as const,
+      initial_distribution_model: 'physical_media_floppy_cd' as const,
+      current_distribution_model: 'desktop_subscription' as const,
+      initial_monetization_model: 'perpetual_owned' as const,
+      current_monetization_model: 'seat_subscription' as const,
+      ownership_revocability_tier: 'cloud_revocable' as const,
+      pricing_shift_year: 2013,
+      pricing_shift_summary: 'Transitioned Creative Suite perpetual boxes to Creative Cloud subscriptions.',
+      lifecycle_status: 'active' as const,
+      failure_or_exit_year: null,
+      failure_mechanism: null,
+      evidence_tier: 'E1_DISCLOSED_EXACT' as const,
+      source_ids: ['src-test']
+    }
+    expect(SoftwareProductCohortSchema.safeParse(validProduct).success).toBe(true)
+    expect(SoftwareProductCohortSchema.safeParse({ ...validProduct, pricing_shift_year: 1989 }).success).toBe(false)
+    expect(
+      SoftwareProductCohortSchema.safeParse({
+        ...validProduct,
+        lifecycle_status: 'sunset',
+        failure_or_exit_year: 2024,
+        failure_mechanism: null
+      }).success
+    ).toBe(false)
+    expect(
+      SoftwareProductCohortSchema.safeParse({
+        ...validProduct,
+        lifecycle_status: 'sunset',
+        failure_or_exit_year: 1985,
+        failure_mechanism: 'Discontinued platform support and server shutdown.'
+      }).success
+    ).toBe(false)
+    expect(SoftwareProductCohortSchema.safeParse({ ...validProduct, extra: true }).success).toBe(false)
+
+    const validSaas = {
+      snapshot_id: 'saas-crm-2026-q2',
+      org_id: null,
+      ticker_or_cohort: 'CRM',
+      period: '2026-Q2',
+      era_class: 'ai_era' as const,
+      segment: 'b2b_web_saas' as const,
+      revenue_usd_m: 9830,
+      yoy_growth_pct: 8.4,
+      gross_margin_pct: 77.2,
+      net_dollar_retention_pct: 105.0,
+      rule_of_40_pct: 41.2,
+      sm_pct_revenue: 33.4,
+      cac_payback_months: 19.5,
+      ev_ntm_revenue_multiple: 6.1,
+      pricing_model_type: 'hybrid_seat_usage' as const,
+      ai_pricing_shift_notes: 'Paired per-seat core CRM with usage-based Agentforce credits.',
+      evidence_tier: 'E1_DISCLOSED_EXACT' as const,
+      source_id: 'src-test'
+    }
+    expect(SaasMarketPanelSchema.safeParse(validSaas).success).toBe(true)
+    expect(SaasMarketPanelSchema.safeParse({ ...validSaas, period: '2026-Q5' }).success).toBe(false)
+    expect(SaasMarketPanelSchema.safeParse({ ...validSaas, extra: 'x' }).success).toBe(false)
+
+    const validArchetype = {
+      id: 'arch-local-first-sovereign',
+      name: 'Local-First Sovereign Owned Software',
+      archetype_class: 'local_first_sovereign_owned' as const,
+      is_negative_control: false,
+      distribution_channel: 'Direct desktop download, package manager, and open-source word of mouth.',
+      monetization_and_ownership_model: 'One-time perpetual license key with optional paid sync or support.',
+      code_commoditization_exposure_1_5: 3,
+      non_code_moat_strength_1_5: 4,
+      ownership_backlash_resilience_1_5: 5,
+      distribution_cac_defensibility_1_5: 4,
+      target_horizon_window: '2028_2031' as const,
+      linked_rings: ['2C' as const, '2D' as const, '3C' as const],
+      linked_blocker_ids: ['blk/liability-insurability-trust'],
+      empirical_analog_product_ids: ['sw-adobe-photoshop'],
+      steelmanned_failure_mode: 'Weak recurring ARR slows R&D funding and enterprise multi-seat sync adoption.',
+      bull_confirmation_trigger:
+        'Open-weight local runtimes handle >80% of target workflows on consumer hardware by 2029.',
+      bear_falsification_trigger:
+        'Perpetual/local-first tools lose share below 5% in target creator and dev niches by 2030.',
+      evidence_tier: 'E5_STRUCTURAL_ESTIMATE' as const,
+      source_ids: ['src-test']
+    }
+    expect(PostAiProductArchetypeSchema.safeParse(validArchetype).success).toBe(true)
+    expect(PostAiProductArchetypeSchema.safeParse({ ...validArchetype, non_code_moat_strength_1_5: 6 }).success).toBe(
+      false
+    )
+    expect(PostAiProductArchetypeSchema.safeParse({ ...validArchetype, unexpected: true }).success).toBe(false)
   })
 })

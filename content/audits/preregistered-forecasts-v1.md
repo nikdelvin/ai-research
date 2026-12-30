@@ -167,9 +167,9 @@ Even at the **most charitable `p = 0.70` floor**, `frontier_lab` mean Brier (`0.
 
 ---
 
-## 8. Symmetric Steelmanned Counter-Evidence, Revision Policy & Phase 10 / 11 Handoffs
+## 8. Symmetric Steelmanned Counter-Evidence, Revision Policy & Phase 12 / 13 Handoffs
 
 - **Bull / Acceleration Steelman (`Regimes A / B`)**: Test-time compute scaling, RLVR verification expansion, custom-ASIC spend compression (`3.32×` vs. GPU), **`$728.097B/yr`** hyperscaler OCF buffers, and rapid coding/cyber ROI (`DARPA AIxCC`, `o3` `-80%` API cut) could compress capability timelines and lift TFP significantly faster than our historical-base-rate priors imply — making `Regime A` (`0.06`/`0.14`) too cautious and `Regime E` (`0.22`/`0.14`) overly bearish.
 - **Bear / Reset & Friction Steelman (`Regimes D / E`)**: `4.5-yr` core silicon life vs. `3.77×–4.94×` CapEx/D&A, `#2` all-time CAPE `41.09` peak (`ECY 0.96%`), `14.33×` enterprise patching lag, unsolved Lethal Trifecta indirect prompt injection, `96.29%` TSMC concentration, and `5.08-yr` U.S. grid queues could trigger deeper capital digestion or physical/institutional saturation than `0.22`/`0.24` assign.
 - **Append-Only Revision Policy**: Historical `v1` rows anchored to `c79e21db7711dc2398e2677f5d70862f16dc128c` MUST NEVER be edited in place except to append verified post-hoc `outcome_resolved`, `brier_score`, and `log_loss` once a resolution date passes. Belief updates create new `v2` rows under new Git SHAs.
-- **Handoffs**: **Phase 5 (`P5.03` / `P5.09`)** adds dedicated robotics/embodied forecasts alongside `fcst-lab-tesla-optimus-20k-week-2028`; **Phase 10 (`P10.06`, `analysis/bias_and_brier.py`)** consumes `dist/parquet/forecasts.parquet` for Bayesian calibration curves and posterior Regime `A`–`E` odds; **Phase 11 (`P11.08`, Lens 7)** renders `dist/views/v_forecast_scorecard.json` directly into the live forecast leaderboard.
+- **Handoffs**: **Phase 5 (`P5.03` / `P5.09`)** adds dedicated robotics/embodied forecasts alongside `fcst-lab-tesla-optimus-20k-week-2028`; **Phase 12 (`P12.06`, `analysis/bias_and_brier.py`)** consumes `dist/parquet/forecasts.parquet` for Bayesian calibration curves and posterior Regime `A`–`E` odds; **Phase 13 (`P13.08`, Lens 7)** renders `dist/views/v_forecast_scorecard.json` directly into the live forecast leaderboard.

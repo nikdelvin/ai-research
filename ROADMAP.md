@@ -1,7 +1,7 @@
 # `ROADMAP.md` — Atomic Step-by-Step Research Execution Ledger
 
 > **Master Specification**: [SPEC.md](./SPEC.md) · **Clean-Session Rules**: [AGENTS.md](./AGENTS.md) · **Copy-Paste Prompts**: [STEP_PROMPT_TEMPLATE.md](./STEP_PROMPT_TEMPLATE.md)  
-> **Execution Discipline**: Every individual data source, evidence ledger, theory validation, statistical model, manuscript, and observatory lens is isolated into its own numbered atomic step (`P0.01`–`P11.16`) so each can be planned, interrogated (`/plan /grill-me`), inspected against live data, cross-verified, and reflected upon cleanly in its own session.
+> **Execution Discipline**: Every individual data source, evidence ledger, theory validation, statistical model, manuscript, and observatory lens is isolated into its own numbered atomic step (`P0.01`–`P13.18`) so each can be planned, interrogated (`/plan /grill-me`), inspected against live data, cross-verified, and reflected upon cleanly in its own session.
 
 ---
 
@@ -18,10 +18,12 @@
 | **Phase 6** | Ring 3B — *Figures Behind*: Biographies, Documentary Psychobiography, Worldviews & Power/Schism Networks | `P6.01`–`P6.06` (6) | 6 / 6 | **Complete (Zero-Gap Convergence W1–W4 Complete)** |
 | **Phase 7** | Ring 3A — Long-Durée History, Geopolitics, China Parallel Stack & Metascience TFP | `P7.01`–`P7.06` (6) | 6 / 6 | **Complete (Zero-Gap Convergence W1–W4 Complete)** |
 | **Phase 8** | Ring 3C — *Modular Brains, Evolutionary Recency & Inverse-Moravec Cognitive Prosthetics* (**Paper VIII**) | `P8.01`–`P8.06` (6) | 6 / 6 | **Complete (Zero-Gap Convergence W1–W4 Complete)** |
-| **Phase 9** | Ring 3D — *Neurochemical Drives, Performative Niche Construction & Evolutionary Power Equilibria* (**Paper IX**) | `P9.01`–`P9.06` (6) | 0 / 6 | Pending |
-| **Phase 10** | Python (`uv`/PyMC) Statistical Suite & Quarto 10-Paper Monograph Program (incl. **Paper X** Epilogue) | `P10.01`–`P10.20` (20) | 0 / 20 | Pending |
-| **Phase 11** | 12-Lens Interactive Observatory, CLI Expansion, Red-Team Revalidation & Public Release Gate | `P11.01`–`P11.16` (16) | 0 / 16 | Pending |
-| **Total** | **Full Concentric 10-Paper & 12-Lens Program** | **132 Atomic Steps** | **90 / 132** | **Phases 0–8 Complete · Phase 8 Red-Team Next** |
+| **Phase 9** | Ring 3D — *Neurochemical Drives, Performative Niche Construction & Evolutionary Power Equilibria* (**Paper IX**) | `P9.01`–`P9.06` (6) | 3 / 6 | **In Progress (`P9.04` planned)** |
+| **Phase 10** | Ring 2C — *History of Software, Distribution Regimes & Digital Ownership Erosion (`1948–2026+`)* (**Paper X**) | `P10.01`–`P10.10` (10) | 0 / 10 | Pending |
+| **Phase 11** | Ring 2D — *AI-Era "SaaS Apocalypse", Marginal-Code Collapse & 2026–2031 Post-AI Product Architecture* (**Paper XI**) | `P11.01`–`P11.09` (9) | 0 / 9 | Pending |
+| **Phase 12** | Python (`uv`/PyMC) Statistical Suite & Quarto **12-Paper** Monograph Program (incl. **Paper XII** Epilogue) | `P12.01`–`P12.24` (24) | 0 / 24 | Pending |
+| **Phase 13** | **14-Lens** Interactive Observatory, CLI Expansion, Red-Team Revalidation & Public Release Gate | `P13.01`–`P13.18` (18) | 0 / 18 | Pending |
+| **Total** | **Full Concentric 12-Paper & 14-Lens Program** | **157 Atomic Steps** | **93 / 157** | **Phases 0–8 Complete · Phase 9 In Progress (`P9.04` Next)** |
 
 ---
 
@@ -659,188 +661,321 @@ To start any step in a fresh session, copy the matching prompt from [STEP_PROMPT
 
 ---
 
-## Phase 10 — Reproducible Python / Quarto 10-Paper Monograph Program (20 Steps)
+## Phase 10 — Ring 2C: *History of Software, Distribution Regimes, and Digital Ownership Erosion (`1948–2026+`)* — Paper X (10 Steps)
 
-- [ ] **`P10.01`** `[INFRA]` **Bootstrap Isolated Python (`uv` + DuckDB/Polars + PyMC/ArviZ + Quarto) Analysis Layer**
-  - **Depends On**: `P1.01`, `P2.15`, `P3.11`, `P4.32`, `P5.09`, `P6.06`, `P7.06`, `P8.06`, `P9.06`
-  - **Target Files**: `analysis/pyproject.toml`, `analysis/common.py`, `analysis/README.md`
-  - **Objective & Gate**: Install `uv` + reproducible Python lockfile reading strictly from `dist/parquet/*.parquet` and `dist/ai-research.sqlite`, with smoke tests verifying zero mutation of `data/`.
+- [ ] **`P10.01`** `[DATA]` **Ingest Pre-Web, Desktop & Video Game Annual Software Release Census (`1948–2026+`)**
+  - **Depends On**: `P2.01`
+  - **Target Files**: `packages/pipeline/src/adapters/software-census-preweb.ts`, `data/software/supply-series.jsonl`, `data/observations/sources.jsonl`
+  - **Objective & Gate**: Pull open metadata counts (`Wikidata` `Q7397`/`Q7889`, `Internet Archive` software collections, `CHM`/`IEEE` milestones, and `Steam` annual releases) with explicit sampling-frame and left-truncation caveats preventing naive cross-era conflation.
 
-- [ ] **`P10.02`** `[STATS]` **Implement Bayesian IRT Latent Capability & Structural-Break Changepoint Models**
+- [ ] **`P10.02`** `[DATA]` **Ingest Open-Source, Package Registry & Mobile/Web App Store Annual Supply Series (`1991–2026+`)**
+  - **Depends On**: `P2.01`, `P10.01`
+  - **Target Files**: `packages/pipeline/src/adapters/software-census-ecosystems.ts`, `data/software/supply-series.jsonl`, `data/observations/sources.jsonl`
+  - **Objective & Gate**: Backfill annual active/new counts across `Software Heritage`/`GitHub`, `npm`, `PyPI`, `Cargo`, `Debian` OSS, and public `Apple App Store`/`Google Play`/`Chrome Web Store` historical disclosures (`1991–2026+`), strictly separating package volume from commercial product launches.
+
+- [ ] **`P10.03`** `[DATA]` **Build Curated Longitudinal Cohort 1 — Mainframe, Desktop OS, Creative & DevTools (`~80–100` Products)**
   - **Depends On**: `P10.01`
-  - **Target Files**: `analysis/irt_capability.py`, `analysis/figures/fig1_*`
-  - **Objective & Gate**: Run seeded PyMC/ArviZ 2PL IRT (extending Epoch ECI with 95% CrI, R-hat < 1.01) and piecewise structural-break/Chow tests testing whether RLVR/Epoch 4 bent the latent progress slope.
+  - **Target Files**: `data/software/product-cohort.jsonl`, `data/observations/sources.jsonl`, `content/software/preweb-desktop-software-cohort.md`
+  - **Objective & Gate**: Compile primary-cited launch, failure/exit, distribution, monetization, and ownership-revocability records for landmark surviving, acquired, and failed desktop/mainframe/creative/DevTools products (e.g., VisiCalc, Lotus 1-2-3, WordPerfect, Netscape, Adobe Photoshop/Premiere, MS Office, AutoCAD, Borland, JetBrains, Figma) with balanced non-survivors.
 
-- [ ] **`P10.03`** `[STATS]` **Implement 4-Factor Growth Accounting, Biological Baseline & Compute-Normalized Pareto Models**
-  - **Depends On**: `P10.01`, `P10.02`
-  - **Target Files**: `analysis/growth_accounting.py`, `analysis/figures/fig2_*`
-  - **Objective & Gate**: Decompose latent capability growth across Compute × Algorithms × Data × Test-Time Compute, compute ARC-AGI/SWE compute-normalized frontiers, 3-stage proliferation lags, and biological ~20W/sample-efficiency ratios.
-
-- [ ] **`P10.04`** `[STATS]` **Implement Per-Field Token × Formalization × RLVR Mixed-Effects Variance Decomposition**
-  - **Depends On**: `P10.01`, `P3.11`
-  - **Target Files**: `analysis/domain_variance.py`, `analysis/figures/fig3_*`
-  - **Objective & Gate**: Fit hierarchical mixed-effects regressions with `tokens_low`/`mid`/`high` sensitivity sweeps testing partial variance explained by token stock vs. formalization vs. RLVR verifiability vs. contamination.
-
-- [ ] **`P10.05`** `[STATS]` **Implement CapEx/GDP Cliometrics, Shiller CAPE/Equity Cycles, SPV & Private-Credit Reconsolidation, Empirical GPU Depreciation & Automation-Demand Simulations**
-  - **Depends On**: `P10.01`, `P4.13`, `P4.14`, `P4.15`, `P4.16`, `P4.21`, `P4.22`, `P4.23`, `P7.06`
-  - **Target Files**: `analysis/bubble_cliometrics.py`, `analysis/figures/fig4_*`
-  - **Objective & Gate**: Generate quantitative comparative figures overlaying AI CapEx % GDP, re-consolidated SPV & private-credit contagion leverage, empirical GPU spot-price salvage decay, customer-concentration stress (NVIDIA top-5), Shiller CAPE & S&P 500 concentration cycles, quarterly CapEx-reaction sentiment, depreciation breakeven curves, JST sovereign debt headroom, and 3-equilibrium labor-demand sensitivity bounds.
-
-- [ ] **`P10.06`** `[STATS]` **Implement Selective Reporting Bias, `Δ_hype`, RCT Gap, Security-Audit Metrics & Brier/Log-Loss Calibration Suite**
-  - **Depends On**: `P10.01`, `P4.24`, `P4.25`, `P4.26`, `P4.27`, `P4.28`, `P4.29`, `P4.30`, `P4.31`, `P4.32`, `P5.09`, `P8.06`, `P9.06`
-  - **Target Files**: `analysis/bias_and_brier.py`, `analysis/figures/fig5_*`
-  - **Objective & Gate**: Compute File-Drawer Reporting Bias indices, funnel-plot asymmetry tests for `self_reported` vs. `independent` evals, RCT reality gaps, quantitative AI security-domain vulnerability/mitigation scorecards, and proper Brier/log-loss scoring pipelines across all forecast domains.
-
-- [ ] **`P10.07`** `[STATS]` **Implement Robotics Unit-Economics Breakeven, 8-Sector Replacement S-Curves & Dual-Front Unemployment Simulations**
-  - **Depends On**: `P10.01`, `P5.01`, `P5.04`, `P5.05`, `P5.07`, `P5.08`, `P7.02`
-  - **Target Files**: `analysis/robotics_labor.py`, `analysis/figures/fig6_*`
-  - **Objective & Gate**: Fit IFR industrial + humanoid adoption curves, compute Monte Carlo robot-FTE TCO vs. regional wage breakeven bands across US/China/EU/Japan-Korea, generate 8-sector O*NET replacement S-curves (`2026–2040+`), and simulate dual-front (cognitive + physical) U-3/U-6 unemployment and labor-tax sensitivity trajectories.
-
-- [ ] **`P10.08`** `[STATS]` **Implement Power-Network Centrality, Mentor-Diaspora Cascades & Stated-vs-Revealed-Preference Quantitative Analysis**
-  - **Depends On**: `P10.01`, `P6.04`, `P6.05`, `P6.06`
-  - **Target Files**: `analysis/figures_network.py`, `analysis/figures/fig7_*`
-  - **Objective & Gate**: Compute graph centrality, bridging-brokerage scores, lab-schism cascades, cohort voting-control concentration, and longitudinal stated-vs-revealed stance alignment metrics from `key_figures`, `figure_relationships`, and `figure_stance_shifts`.
-
-- [ ] **`P10.09`** `[STATS]` **Implement Evolutionary-Recency Inverse-Moravec Regression, Genomic-Bottleneck & Human–AI Bandwidth Models**
-  - **Depends On**: `P10.01`, `P8.01`, `P8.02`, `P8.05`
-  - **Target Files**: `analysis/cognitive_bandwidth.py`, `analysis/figures/fig8_*`
-  - **Objective & Gate**: Fit seeded evolutionary-onset vs. silicon-to-human bandwidth regressions over `brain_subsystems` and `human_ai_bandwidth` (reporting 95% CrI/CI, sensitivity sweeps over onset bounds, and cognitive-offloading vs. synergy meta-analysis).
-
-- [ ] **`P10.10`** `[STATS]` **Implement Performative Niche Construction & Power-vs-Altruism Replicator-Dynamics Monte Carlo Simulator**
-  - **Depends On**: `P10.01`, `P9.03`, `P9.05`
-  - **Target Files**: `analysis/evolutionary_equilibria.py`, `analysis/figures/fig9_*`
-  - **Objective & Gate**: Run deterministic seeded replicator-dynamics simulations with endogenous performative payoff drift, Gaussian population trait variance, and Nowak/Ostrom/open-weight cooperative-escape phase diagrams over `neuromodulatory_loops` and `niche_construction_equilibria`.
-
-- [ ] **`P10.11`** `[PAPER]` **Draft & Compile Paper I (*Capability Epochs, 4-Factor Growth & Compute-Normalized Progress*)**
+- [ ] **`P10.04`** `[DATA]` **Build Curated Longitudinal Cohort 2 — Web SaaS, Mobile & `2022–2026+` AI-Era Products (`~100–130` Products)**
   - **Depends On**: `P10.02`, `P10.03`
-  - **Target Files**: `manuscript/paper-1-epochs-scaling/`
-  - **Objective & Gate**: Full Quarto/LaTeX manuscript with PRISMA-AI flow, reproducible vector PDF/SVG figures, LaTeX tables, and explicit Limitations & Threats to Validity.
+  - **Target Files**: `data/software/product-cohort.jsonl`, `data/observations/sources.jsonl`, `content/software/web-saas-mobile-ai-cohort.md`
+  - **Objective & Gate**: Populate a balanced cohort spanning surviving, acquired, zombie, and failed/bankrupt web SaaS, mobile, and `2022–2026+` AI-era apps (explicitly defeating survivorship bias) with verified launch/exit years, pricing shifts, and failure mechanisms.
 
-- [ ] **`P10.12`** `[PAPER]` **Draft & Compile Paper II (*Global Training Data Universe, Scientific Field Token Budgets, Copyright Moats & Wave 3 Telemetry*)**
-  - **Depends On**: `P10.04`, `P3.10`, `P3.12`, `P3.13`
-  - **Target Files**: `manuscript/paper-2-training-data-fields/`
-  - **Objective & Gate**: Full Quarto/LaTeX manuscript covering OpenAlex/CORE 16,260/Scolary/SWH/Common Crawl/Open Corpora/E1–E5 ledger, copyright litigation & licensing moats, Top-5 fields, AI-Slopification, and Wave 3 computer-use telemetry.
+- [ ] **`P10.05`** `[DATA]` **Build Curated Longitudinal Cohort 3 — Video Games, Digital Storefronts & Local-First/OSS Counter-Cohort (`~60–80` Products)**
+  - **Depends On**: `P10.01`, `P10.04`
+  - **Target Files**: `data/software/product-cohort.jsonl`, `data/observations/sources.jsonl`, `content/software/games-drm-and-local-first-cohort.md`
+  - **Objective & Gate**: Populate cartridge/CD classics, always-online/DRM storefronts and shutdowns (Steam, Xbox, PlayStation, Stadia, *The Crew*), plus DRM-free/open-source/local-first counter-cases (GOG, Blender, Linux, SQLite, Obsidian) reaching `240–310` total cohort rows across all `4` segments.
 
-- [ ] **`P10.13`** `[PAPER]` **Draft & Compile Paper III (*Physical Infrastructure, Forensic SPVs/Private Credit, Empirical GPU Depreciation, Tech-Bubble Cliometrics & Automation-Demand Paradox*)**
-  - **Depends On**: `P10.05`, `P4.17`
-  - **Target Files**: `manuscript/paper-3-infra-debt-bubbles/`
-  - **Objective & Gate**: Full Quarto/LaTeX manuscript synthesizing data-center GW/grid queues, 19-node hardware SPOF DAG, SEC XBRL debt/SPVs/private-credit contagion, reverse-acquihire/SBC governance forensics, empirical GPU spot-price depreciation, 1840–2025 bubble cliometrics, and macroeconomic demand equilibria.
+- [ ] **`P10.06`** `[EVIDENCE]` **Audit Software Monetization & Perpetual-to-Subscription Switch Forensics (`1969–2026+`)**
+  - **Depends On**: `P10.03`, `P10.04`
+  - **Target Files**: `data/observations/sources.jsonl`, `content/software/monetization-and-subscription-transitions.md`
+  - **Objective & Gate**: Trace IBM 1969 software unbundling, physical boxed/CD perpetual keys, Adobe Creative Cloud (2013), Microsoft Office 365, Autodesk, Broadcom/VMware, and Unity runtime-fee backlash — steelmanning genuine cloud/subscription benefits (continuous patching, sync, lower upfront CapEx, collaborative editing).
 
-- [ ] **`P10.14`** `[PAPER]` **Draft & Compile Paper IV (*Long-Durée Cycles, Geopolitics, China Parallel Stack & Metascience*) & Paper V (*Validity, AI Security Pillar, Bottlenecks & 2025–2040+ Trajectories*)**
-  - **Depends On**: `P7.04`, `P7.06`, `P10.05`, `P10.06`, `P4.26`, `P4.27`, `P4.28`, `P4.29`, `P4.30`, `P4.31`
-  - **Target Files**: `manuscript/paper-4-history-geopolitics-tfp/`, `manuscript/paper-5-validity-trajectories/`
-  - **Objective & Gate**: Complete Papers IV & V unifying Ring 3 secular cycles, autonomous military/escalation dynamics & China parallel silicon/open-weight margin dynamics with Ring 4 claim audits, the 6-part AI Security Pillar, 13 bottlenecks, 5 competing regimes (A–E), bidirectional falsification tables, and pre-registered forecasts.
+- [ ] **`P10.07`** `[EVIDENCE]` **Audit Digital Ownership Revocation, Account Bans & Statutory Counter-Movements**
+  - **Depends On**: `P10.05`, `P10.06`
+  - **Target Files**: `data/macro/policy-social-events.jsonl`, `data/observations/sources.jsonl`, `content/software/digital-ownership-revocation-and-law.md`
+  - **Objective & Gate**: Document primary EULAs, delistings, account-ban lockouts, and server shutdowns across Steam, Xbox/Microsoft, PlayStation, Ubisoft, and cloud creative tools alongside statutory pushes (*Stop Killing Games* EU Citizens' Initiative, California `AB 2426`, EU Digital Content Directive `2019/770`).
 
-- [ ] **`P10.15`** `[PAPER]` **Draft & Compile Paper VI (*Embodied AI, Robotics Scaling, Unemployment Dynamics & Repetitive-Workspace Labor Replacement*)**
-  - **Depends On**: `P5.03`, `P5.07`, `P5.08`, `P5.09`, `P10.07`
-  - **Target Files**: `manuscript/paper-6-robotics-labor-replacement/`
-  - **Objective & Gate**: Full Quarto/LaTeX manuscript uniting IFR industrial ground truth vs. humanoid hype (`Tesla Optimus 20k/week` audit), VLA & Wave 3B teleop bottlenecks, robotics hardware SPOFs (NdFeB magnets, actuators, tactile hands), 4-region comparative unemployment & O*NET 8-sector replacement curves (`2026–2040+`), and Dual-Front cognitive + physical automation equilibria.
+- [ ] **`P10.08`** `[EVIDENCE]` **Compile 55-Year Software Development, Deployment & Release-Cycle Compression (`1969–2026+`)**
+  - **Depends On**: `P2.05`, `P3.04`, `P4.24`, `P10.02`
+  - **Target Files**: `data/observations/sources.jsonl`, `content/software/release-cycle-compression-1969-2026.md`
+  - **Objective & Gate**: Quantify compression from multi-year waterfall physical-media releases through agile/CI-CD/cloud deployments to AI-assisted coding and vibe-coding cycles, cross-linked to `P2.05` pricing deflation, `P3.04` code supply, and `P4.24` developer RCTs & code-churn evidence.
 
-- [ ] **`P10.16`** `[PAPER]` **Draft & Compile Paper VII (*Figures Behind: Biographies, Documentary Psychobiography, Worldview Evolution, Governance Forensics & Power Networks*)**
-  - **Depends On**: `P6.01`, `P6.02`, `P6.03`, `P6.04`, `P6.05`, `P6.06`, `P10.08`
-  - **Target Files**: `manuscript/paper-7-figures-behind/`
-  - **Objective & Gate**: Full Quarto/LaTeX manuscript adhering strictly to Goldwater-Rule documentary psychobiography and revealed-preference forensics across all 7 decision-maker cohorts, synthesizing mentor/diaspora lineages, boardroom schisms, longitudinal worldview shifts, founder voting-control governance, and agency-vs-structure empirical evidence.
+- [ ] **`P10.09`** `[THEORY]` **Model 75-Year Software Survival Curves, Hazard Rates & Ownership-Revocability Regimes**
+  - **Depends On**: `P10.01`, `P10.02`, `P10.03`, `P10.04`, `P10.05`, `P10.06`, `P10.07`, `P10.08`
+  - **Target Files**: `packages/cli/src/software-history.ts`, `content/software/software-survival-and-ownership-regimes.md`, `data/synthesis/findings.jsonl`
+  - **Objective & Gate**: Build deterministic CLI analyzer (`bun run analyze:software-history [--json]`) computing segment-stratified Kaplan-Meier survival curves, hazard ratios, pre-AI vs. AI-era launch deltas, and ownership-revocability transitions with explicit left-truncation and survivorship bounds (zero cross-era grand-mean pooling).
 
-- [ ] **`P10.17`** `[PAPER]` **Draft & Compile Paper VIII (*Modular Brains, Evolutionary Recency & Inverse-Moravec Cognitive Prosthetics*)**
-  - **Depends On**: `P8.01`, `P8.02`, `P8.03`, `P8.04`, `P8.05`, `P8.06`, `P10.09`
-  - **Target Files**: `manuscript/paper-8-modular-brains-bandwidth/`
-  - **Objective & Gate**: Full hypothesis-driven Quarto/LaTeX manuscript unifying modular biological neural subsystems, Genomic Bottleneck priors vs. cultural neuronal recycling (`~5,300 yr` writing vs. `~500M yr` sensorimotor vision), human vs. silicon symbolic bandwidth ceilings, Extended-Mind synergy vs. cognitive offloading RCTs, bidirectional falsification criteria, and Threats to Validity.
-
-- [ ] **`P10.18`** `[PAPER]` **Draft & Compile Paper IX (*Neurochemical Drives, Performative Niche Construction & Evolutionary Power Equilibria*)**
-  - **Depends On**: `P9.01`, `P9.02`, `P9.03`, `P9.04`, `P9.05`, `P9.06`, `P10.10`
-  - **Target Files**: `manuscript/paper-9-neurochemistry-power-equilibria/`
-  - **Objective & Gate**: Full hypothesis-driven Quarto/LaTeX manuscript uniting conserved neuromodulatory drive loops (with explicit pop-neuroscience corrections), Performative Niche Construction / Active Inference / intergenerational imitation, Power-ESS vs. Nowak/Ostrom/open-weight cooperative escape phase diagrams, structural non-moralism of frontier AI capital concentration, and Threats to Validity.
-
-- [ ] **`P10.19`** `[STATS]` **Implement Cross-Ring Coupled Feedback-Loop Model, Meta-Analytic Effect Synthesis & Joint Regime A–E Posterior Engine**
-  - **Depends On**: `P10.02`, `P10.03`, `P10.04`, `P10.05`, `P10.06`, `P10.07`, `P10.08`, `P10.09`, `P10.10`, `P10.11`, `P10.12`, `P10.13`, `P10.14`, `P10.15`, `P10.16`, `P10.17`, `P10.18`
-  - **Target Files**: `analysis/cross_domain_synthesis.py`, `analysis/figures/fig10_*`, `data/synthesis/mechanisms.yaml`, `data/synthesis/findings.jsonl`
-  - **Objective & Gate**: Quantitatively couple empirical outputs across all 9 foundational papers (capabilities, data exhaustion, CapEx/SPVs, robotics/unemployment, geopolitics/China stack, key-figure governance, modular-brain bandwidth, neurochemical/power-ESS equilibria, and security/validity), compute cross-ring feedback-loop sensitivities, finalize the complete `E1–E5` living findings & falsified-myths ledger (`findings.jsonl`), and estimate joint Bayesian Regime A–E posterior odds with explicit sensitivity sweeps.
-
-- [ ] **`P10.20`** `[PAPER]` **Draft & Compile Paper X (*Cross-Domain Epilogue: Coupled Feedback Loops, Scientific Breakthroughs & the Unified Verdict on 2017–2040+ AI*)**
-  - **Depends On**: `P10.11`, `P10.12`, `P10.13`, `P10.14`, `P10.15`, `P10.16`, `P10.17`, `P10.18`, `P10.19`
-  - **Target Files**: `manuscript/paper-10-cross-domain-synthesis/`, `content/synthesis/cross-domain-epilogue.md`
-  - **Objective & Gate**: Full flagship capstone Quarto/LaTeX epilogue manuscript uniting all 9 monographs into one coherent scientific verdict: confirmed empirical laws, major cross-domain breakthroughs and paradoxes, conventional myths refuted by audited data, coupled feedback-loop architecture, joint Regime A–E probabilities, and pre-registered 2027–2040+ falsification checkpoints.
+- [ ] **`P10.10`** `[EVIDENCE]` **Synthesize Historical Laws of Software Longevity & Pre-AI to AI-Era Structural Continuity**
+  - **Depends On**: `P10.06`, `P10.07`, `P10.08`, `P10.09`
+  - **Target Files**: `content/software/historical-laws-of-software-longevity.md`, `data/synthesis/findings.jsonl`
+  - **Objective & Gate**: Synthesize empirically verified laws of platform shifts, distribution rent-seeking, lock-in durability, and digital-ownership cycles feeding **Paper XI** (Ring 2D) and **Paper XII** (Ring X), with explicit steelmanned counter-examples and falsification criteria.
 
 ---
 
-## Phase 11 — 12-Lens Interactive Observatory, Revalidation, and Public Release Gate (16 Steps)
+## Phase 11 — Ring 2D: *The AI-Era "SaaS Apocalypse", Marginal-Code Collapse, and 2026–2031 Post-AI Product Architecture* — Paper XI (9 Steps)
 
-- [ ] **`P11.01`** `[UI]` **Scaffold Astro Starlight + React 19 Interactive Observatory (`apps/playground/`)**
+- [ ] **`P11.01`** `[DATA]` **Ingest Audited `SEC EDGAR` Public SaaS Financial Panel (`2019–2026+`, `30+` Bellwethers)**
+  - **Depends On**: `P2.01`, `P4.12`, `P10.04`
+  - **Target Files**: `packages/pipeline/src/adapters/saas-edgar-panel.ts`, `data/software/saas-market-panel.jsonl`, `data/observations/sources.jsonl`
+  - **Objective & Gate**: Pull audited `SEC EDGAR` XBRL revenue, YoY growth, gross margin, S&M % revenue, and operating leverage (`2019–2026+`) across `30+` representative public software/SaaS vendors (Salesforce, Adobe, Workday, ServiceNow, Atlassian, HubSpot, Snowflake, Datadog, Shopify, Zoom, DocuSign, Asana, GitLab, Duolingo, Chegg, etc.; strictly academic research, non-investment-advice).
+
+- [ ] **`P11.02`** `[DATA]` **Compile SaaS Retention, Valuation Multiples, CAC Payback & Seat-to-Usage Pricing Pivot Benchmarks**
+  - **Depends On**: `P11.01`
+  - **Target Files**: `data/software/saas-market-panel.jsonl`, `data/observations/sources.jsonl`, `content/software/saas-retention-valuation-and-pricing-pivots.md`
+  - **Objective & Gate**: Append disclosed NDR, Rule-of-40, CAC payback months, EV/NTM revenue multiples (BVP Cloud / Meritech / KeyBanc / earnings filings), and documented seat → hybrid/usage/outcome pricing transitions (e.g., `Agentforce`, `Intercom Fin`, `Zendesk` AI).
+
+- [ ] **`P11.03`** `[DATA]` **Quantify AI-Era Micro-SaaS Launch Surge, Distribution Saturation & Thin-Wrapper Churn (`2022–2026+`)**
+  - **Depends On**: `P3.12`, `P10.02`, `P10.04`, `P11.02`
+  - **Target Files**: `data/software/supply-series.jsonl`, `data/observations/sources.jsonl`, `content/software/ai-micro-saas-oversupply-and-churn.md`
+  - **Objective & Gate**: Measure AI-era launch velocity and customer-acquisition saturation (`YC` AI-batch share, `Product Hunt`, `GitHub`/`Vercel`/`Supabase`/App Store disclosures) coupled directly to `P3.12` bot/AI-slopification and organic-search click decay (`Pew CTR`).
+
+- [ ] **`P11.04`** `[EVIDENCE]` **Audit Enterprise "Build vs. Buy" Substitution Cases vs. Steelmanned Incumbent Moats**
+  - **Depends On**: `P4.24`, `P10.08`, `P11.01`, `P11.02`, `P11.03`
+  - **Target Files**: `data/observations/sources.jsonl`, `content/software/build-vs-buy-and-incumbent-moats.md`
+  - **Objective & Gate**: Contrast verified substitution/disruption cases (Klarna, Chegg, Stack Overflow, bespoke internal/shadow-AI apps) against steelmanned incumbent defenses (`SOC2`/`HIPAA`/`FedRAMP` compliance liability, ERP switching costs, audit trails, system-of-record gravity, and suite bundling).
+
+- [ ] **`P11.05`** `[EVIDENCE]` **Audit Ownership Backlash & Resurgence: Local-First, Sovereign Weights, Open-Core & Perpetual Licenses**
+  - **Depends On**: `P2.09`, `P7.04`, `P10.05`, `P10.07`
+  - **Target Files**: `data/observations/sources.jsonl`, `content/software/local-first-sovereign-software-resurgence.md`
+  - **Objective & Gate**: Document empirical traction and economic limits of local-first/CRDT architectures, perpetual/one-time licenses (Basecamp `ONCE`, Obsidian, JetBrains fallback), self-hosted open-core stacks (`Coolify`, `n8n`, `Supabase`), and consumer-hardware sovereign AI (`Ollama`/local open weights coupled to `P2.09` & `P7.04`).
+
+- [ ] **`P11.06`** `[DATA]` **Build & Score the `2026–2031` Post-AI Digital Product, Distribution & Business-Model Archetype Matrix**
+  - **Depends On**: `P5.08`, `P8.05`, `P9.05`, `P10.09`, `P11.03`, `P11.04`, `P11.05`
+  - **Target Files**: `data/software/post-ai-archetypes.yaml`, `data/observations/sources.jsonl`, `content/software/post-ai-product-archetype-matrix.md`
+  - **Objective & Gate**: Populate `9` evidence-anchored archetypes (including `thin_ai_wrapper_crud_control` negative control) scoring code-commoditization exposure, non-code moat strength, ownership-backlash resilience, and distribution/CAC defensibility — each with empirical historical analogs, steelmanned failure modes, and bidirectional falsification triggers.
+
+- [ ] **`P11.07`** `[EVIDENCE]` **Formalize the "Build-Now-for-2030" `4–5` Year Platform-Timing Framework**
+  - **Depends On**: `P2.09`, `P4.27`, `P4.30`, `P5.08`, `P8.02`, `P10.07`, `P11.06`
+  - **Target Files**: `content/software/build-now-for-2030-timing-framework.md`, `data/synthesis/findings.jsonl`
+  - **Objective & Gate**: Map historical `4–6` year pre-inflection build windows (`2006→2012` cloud, `2008→2014` mobile, `2016→2022` dev-AI) onto cross-ring bottleneck unlock schedules (local-hardware proliferation `P2.09`, agentic security `P4.27`, verification `P4.30`, robotics `P5.08`, cognitive bandwidth `P8.02`, ownership law `P10.07`) to separate premature bets from structural `2029–2031` winners.
+
+- [ ] **`P11.08`** `[THEORY]` **Model Post-AI Software Equilibrium, Code-vs-Distribution Elasticity & Archetype Survival Strategy**
+  - **Depends On**: `P11.01`, `P11.02`, `P11.03`, `P11.04`, `P11.05`, `P11.06`, `P11.07`
+  - **Target Files**: `packages/cli/src/saas-apocalypse.ts`, `content/software/post-ai-software-equilibrium-and-strategy.md`, `data/synthesis/findings.jsonl`
+  - **Objective & Gate**: Build deterministic CLI analyzer (`bun run analyze:saas-apocalypse [--json]`) testing NDR/multiple/CAC regime shifts across `per_seat` vs. `hybrid`/`usage`/`outcome` cohorts and ranking `9` post-AI archetypes across sensitivity weights (zero pooled grand mean; explicit negative-control contrast and non-investment-advice notice).
+
+- [ ] **`P11.09`** `[FORECAST]` **Register Pre-Registered Software Market, SaaS Pricing, Digital Ownership & Archetype Forecasts (`2027–2035+`)**
+  - **Depends On**: `P4.32`, `P11.06`, `P11.07`, `P11.08`
+  - **Target Files**: `packages/schema/src/audits.ts`, `data/audits/forecasts.jsonl`, `content/software/preregistered-software-saas-forecasts.md`
+  - **Objective & Gate**: Extend `ForecastDomainSchema` additively with `software_and_saas_evolution` and lock Git-SHA-anchored Brier-scored `2027–2035+` forecasts on public SaaS seat-to-outcome pricing transitions, NDR/EV-multiple compression, digital-ownership legislation adoption, local-first/open-core share, and post-AI archetype survival.
+
+---
+
+## Phase 12 — Reproducible Python / Quarto 12-Paper Monograph Program (24 Steps)
+
+- [ ] **`P12.01`** `[INFRA]` **Bootstrap Isolated Python (`uv` + DuckDB/Polars + PyMC/ArviZ + Quarto) Analysis Layer**
+  - **Depends On**: `P1.01`, `P2.15`, `P3.11`, `P4.32`, `P5.09`, `P6.06`, `P7.06`, `P8.06`, `P9.06`, `P10.10`, `P11.09`
+  - **Target Files**: `analysis/pyproject.toml`, `analysis/common.py`, `analysis/README.md`
+  - **Objective & Gate**: Install `uv` + reproducible Python lockfile reading strictly from `dist/parquet/*.parquet` and `dist/ai-research.sqlite`, with smoke tests verifying zero mutation of `data/`.
+
+- [ ] **`P12.02`** `[STATS]` **Implement Bayesian IRT Latent Capability & Structural-Break Changepoint Models**
+  - **Depends On**: `P12.01`
+  - **Target Files**: `analysis/irt_capability.py`, `analysis/figures/fig1_*`
+  - **Objective & Gate**: Run seeded PyMC/ArviZ 2PL IRT (extending Epoch ECI with 95% CrI, R-hat < 1.01) and piecewise structural-break/Chow tests testing whether RLVR/Epoch 4 bent the latent progress slope.
+
+- [ ] **`P12.03`** `[STATS]` **Implement 4-Factor Growth Accounting, Biological Baseline & Compute-Normalized Pareto Models**
+  - **Depends On**: `P12.01`, `P12.02`
+  - **Target Files**: `analysis/growth_accounting.py`, `analysis/figures/fig2_*`
+  - **Objective & Gate**: Decompose latent capability growth across Compute × Algorithms × Data × Test-Time Compute, compute ARC-AGI/SWE compute-normalized frontiers, 3-stage proliferation lags, and biological ~20W/sample-efficiency ratios.
+
+- [ ] **`P12.04`** `[STATS]` **Implement Per-Field Token × Formalization × RLVR Mixed-Effects Variance Decomposition**
+  - **Depends On**: `P12.01`, `P3.11`
+  - **Target Files**: `analysis/domain_variance.py`, `analysis/figures/fig3_*`
+  - **Objective & Gate**: Fit hierarchical mixed-effects regressions with `tokens_low`/`mid`/`high` sensitivity sweeps testing partial variance explained by token stock vs. formalization vs. RLVR verifiability vs. contamination.
+
+- [ ] **`P12.05`** `[STATS]` **Implement CapEx/GDP Cliometrics, Shiller CAPE/Equity Cycles, SPV & Private-Credit Reconsolidation, Empirical GPU Depreciation & Automation-Demand Simulations**
+  - **Depends On**: `P12.01`, `P4.13`, `P4.14`, `P4.15`, `P4.16`, `P4.21`, `P4.22`, `P4.23`, `P7.06`
+  - **Target Files**: `analysis/bubble_cliometrics.py`, `analysis/figures/fig4_*`
+  - **Objective & Gate**: Generate quantitative comparative figures overlaying AI CapEx % GDP, re-consolidated SPV & private-credit contagion leverage, empirical GPU spot-price salvage decay, customer-concentration stress (NVIDIA top-5), Shiller CAPE & S&P 500 concentration cycles, quarterly CapEx-reaction sentiment, depreciation breakeven curves, JST sovereign debt headroom, and 3-equilibrium labor-demand sensitivity bounds.
+
+- [ ] **`P12.06`** `[STATS]` **Implement Selective Reporting Bias, `Δ_hype`, RCT Gap, Security-Audit Metrics & Brier/Log-Loss Calibration Suite**
+  - **Depends On**: `P12.01`, `P4.24`, `P4.25`, `P4.26`, `P4.27`, `P4.28`, `P4.29`, `P4.30`, `P4.31`, `P4.32`, `P5.09`, `P8.06`, `P9.06`, `P11.09`
+  - **Target Files**: `analysis/bias_and_brier.py`, `analysis/figures/fig5_*`
+  - **Objective & Gate**: Compute File-Drawer Reporting Bias indices, funnel-plot asymmetry tests for `self_reported` vs. `independent` evals, RCT reality gaps, quantitative AI security-domain vulnerability/mitigation scorecards, and proper Brier/log-loss scoring pipelines across all forecast domains.
+
+- [ ] **`P12.07`** `[STATS]` **Implement Robotics Unit-Economics Breakeven, 8-Sector Replacement S-Curves & Dual-Front Unemployment Simulations**
+  - **Depends On**: `P12.01`, `P5.01`, `P5.04`, `P5.05`, `P5.07`, `P5.08`, `P7.02`
+  - **Target Files**: `analysis/robotics_labor.py`, `analysis/figures/fig6_*`
+  - **Objective & Gate**: Fit IFR industrial + humanoid adoption curves, compute Monte Carlo robot-FTE TCO vs. regional wage breakeven bands across US/China/EU/Japan-Korea, generate 8-sector O*NET replacement S-curves (`2026–2040+`), and simulate dual-front (cognitive + physical) U-3/U-6 unemployment and labor-tax sensitivity trajectories.
+
+- [ ] **`P12.08`** `[STATS]` **Implement Power-Network Centrality, Mentor-Diaspora Cascades & Stated-vs-Revealed-Preference Quantitative Analysis**
+  - **Depends On**: `P12.01`, `P6.04`, `P6.05`, `P6.06`
+  - **Target Files**: `analysis/figures_network.py`, `analysis/figures/fig7_*`
+  - **Objective & Gate**: Compute graph centrality, bridging-brokerage scores, lab-schism cascades, cohort voting-control concentration, and longitudinal stated-vs-revealed stance alignment metrics from `key_figures`, `figure_relationships`, and `figure_stance_shifts`.
+
+- [ ] **`P12.09`** `[STATS]` **Implement Evolutionary-Recency Inverse-Moravec Regression, Genomic-Bottleneck & Human–AI Bandwidth Models**
+  - **Depends On**: `P12.01`, `P8.01`, `P8.02`, `P8.05`
+  - **Target Files**: `analysis/cognitive_bandwidth.py`, `analysis/figures/fig8_*`
+  - **Objective & Gate**: Fit seeded evolutionary-onset vs. silicon-to-human bandwidth regressions over `brain_subsystems` and `human_ai_bandwidth` (reporting 95% CrI/CI, sensitivity sweeps over onset bounds, and cognitive-offloading vs. synergy meta-analysis).
+
+- [ ] **`P12.10`** `[STATS]` **Implement Performative Niche Construction & Power-vs-Altruism Replicator-Dynamics Monte Carlo Simulator**
+  - **Depends On**: `P12.01`, `P9.03`, `P9.05`
+  - **Target Files**: `analysis/evolutionary_equilibria.py`, `analysis/figures/fig9_*`
+  - **Objective & Gate**: Run deterministic seeded replicator-dynamics simulations with endogenous performative payoff drift, Gaussian population trait variance, and Nowak/Ostrom/open-weight cooperative-escape phase diagrams over `neuromodulatory_loops` and `niche_construction_equilibria`.
+
+- [ ] **`P12.11`** `[STATS]` **Implement Software History Survival Curves (Kaplan-Meier / Cox) & Ownership-Revocability Models**
+  - **Depends On**: `P12.01`, `P10.01`, `P10.02`, `P10.05`, `P10.09`
+  - **Target Files**: `analysis/software_history.py`, `analysis/figures/fig10_*`
+  - **Objective & Gate**: Fit seeded Kaplan-Meier survival curves, Cox proportional hazards across the 4 software segments, left-truncation sensitivity checks, and ownership-revocability transition matrices from `software_supply_series` and `software_product_cohort`.
+
+- [ ] **`P12.12`** `[STATS]` **Implement SaaS Apocalypse Panel Regressions, Code-vs-Distribution Elasticity & Post-AI Archetype Models**
+  - **Depends On**: `P12.01`, `P11.01`, `P11.02`, `P11.06`, `P11.08`
+  - **Target Files**: `analysis/saas_apocalypse.py`, `analysis/figures/fig11_*`
+  - **Objective & Gate**: Run panel regressions over `saas_market_panel` (`NDR`, `EV/NTM`, `CAC payback`, seat vs. usage/outcome cohorts), AI-era supply-shock structural-break tests, and weight-sensitivity rankings across all `9` `post_ai_archetypes`.
+
+- [ ] **`P12.13`** `[PAPER]` **Draft & Compile Paper I (*Capability Epochs, 4-Factor Growth & Compute-Normalized Progress*)**
+  - **Depends On**: `P12.02`, `P12.03`
+  - **Target Files**: `manuscript/paper-1-epochs-scaling/`
+  - **Objective & Gate**: Full Quarto/LaTeX manuscript with PRISMA-AI flow, reproducible vector PDF/SVG figures, LaTeX tables, and explicit Limitations & Threats to Validity.
+
+- [ ] **`P12.14`** `[PAPER]` **Draft & Compile Paper II (*Global Training Data Universe, Scientific Field Token Budgets, Copyright Moats & Wave 3 Telemetry*)**
+  - **Depends On**: `P12.04`, `P3.10`, `P3.12`, `P3.13`
+  - **Target Files**: `manuscript/paper-2-training-data-fields/`
+  - **Objective & Gate**: Full Quarto/LaTeX manuscript covering OpenAlex/CORE 16,260/Scolary/SWH/Common Crawl/Open Corpora/E1–E5 ledger, copyright litigation & licensing moats, Top-5 fields, AI-Slopification, and Wave 3 computer-use telemetry.
+
+- [ ] **`P12.15`** `[PAPER]` **Draft & Compile Paper III (*Physical Infrastructure, Forensic SPVs/Private Credit, Empirical GPU Depreciation, Tech-Bubble Cliometrics & Automation-Demand Paradox*)**
+  - **Depends On**: `P12.05`, `P4.17`
+  - **Target Files**: `manuscript/paper-3-infra-debt-bubbles/`
+  - **Objective & Gate**: Full Quarto/LaTeX manuscript synthesizing data-center GW/grid queues, 19-node hardware SPOF DAG, SEC XBRL debt/SPVs/private-credit contagion, reverse-acquihire/SBC governance forensics, empirical GPU spot-price depreciation, 1840–2025 bubble cliometrics, and macroeconomic demand equilibria.
+
+- [ ] **`P12.16`** `[PAPER]` **Draft & Compile Paper IV (*Long-Durée Cycles, Geopolitics, China Parallel Stack & Metascience*) & Paper V (*Validity, AI Security Pillar, Bottlenecks & 2025–2040+ Trajectories*)**
+  - **Depends On**: `P7.04`, `P7.06`, `P12.05`, `P12.06`, `P4.26`, `P4.27`, `P4.28`, `P4.29`, `P4.30`, `P4.31`
+  - **Target Files**: `manuscript/paper-4-history-geopolitics-tfp/`, `manuscript/paper-5-validity-trajectories/`
+  - **Objective & Gate**: Complete Papers IV & V unifying Ring 3 secular cycles, autonomous military/escalation dynamics & China parallel silicon/open-weight margin dynamics with Ring 4 claim audits, the 6-part AI Security Pillar, 13 bottlenecks, 5 competing regimes (A–E), bidirectional falsification tables, and pre-registered forecasts.
+
+- [ ] **`P12.17`** `[PAPER]` **Draft & Compile Paper VI (*Embodied AI, Robotics Scaling, Unemployment Dynamics & Repetitive-Workspace Labor Replacement*)**
+  - **Depends On**: `P5.03`, `P5.07`, `P5.08`, `P5.09`, `P12.07`
+  - **Target Files**: `manuscript/paper-6-robotics-labor-replacement/`
+  - **Objective & Gate**: Full Quarto/LaTeX manuscript uniting IFR industrial ground truth vs. humanoid hype (`Tesla Optimus 20k/week` audit), VLA & Wave 3B teleop bottlenecks, robotics hardware SPOFs (NdFeB magnets, actuators, tactile hands), 4-region comparative unemployment & O*NET 8-sector replacement curves (`2026–2040+`), and Dual-Front cognitive + physical automation equilibria.
+
+- [ ] **`P12.18`** `[PAPER]` **Draft & Compile Paper VII (*Figures Behind: Biographies, Documentary Psychobiography, Worldview Evolution, Governance Forensics & Power Networks*)**
+  - **Depends On**: `P6.01`, `P6.02`, `P6.03`, `P6.04`, `P6.05`, `P6.06`, `P12.08`
+  - **Target Files**: `manuscript/paper-7-figures-behind/`
+  - **Objective & Gate**: Full Quarto/LaTeX manuscript adhering strictly to Goldwater-Rule documentary psychobiography and revealed-preference forensics across all 7 decision-maker cohorts, synthesizing mentor/diaspora lineages, boardroom schisms, longitudinal worldview shifts, founder voting-control governance, and agency-vs-structure empirical evidence.
+
+- [ ] **`P12.19`** `[PAPER]` **Draft & Compile Paper VIII (*Modular Brains, Evolutionary Recency & Inverse-Moravec Cognitive Prosthetics*)**
+  - **Depends On**: `P8.01`, `P8.02`, `P8.03`, `P8.04`, `P8.05`, `P8.06`, `P12.09`
+  - **Target Files**: `manuscript/paper-8-modular-brains-bandwidth/`
+  - **Objective & Gate**: Full hypothesis-driven Quarto/LaTeX manuscript unifying modular biological neural subsystems, Genomic Bottleneck priors vs. cultural neuronal recycling (`~5,300 yr` writing vs. `~500M yr` sensorimotor vision), human vs. silicon symbolic bandwidth ceilings, Extended-Mind synergy vs. cognitive offloading RCTs, bidirectional falsification criteria, and Threats to Validity.
+
+- [ ] **`P12.20`** `[PAPER]` **Draft & Compile Paper IX (*Neurochemical Drives, Performative Niche Construction & Evolutionary Power Equilibria*)**
+  - **Depends On**: `P9.01`, `P9.02`, `P9.03`, `P9.04`, `P9.05`, `P9.06`, `P12.10`
+  - **Target Files**: `manuscript/paper-9-neurochemistry-power-equilibria/`
+  - **Objective & Gate**: Full hypothesis-driven Quarto/LaTeX manuscript uniting conserved neuromodulatory drive loops (with explicit pop-neuroscience corrections), Performative Niche Construction / Active Inference / intergenerational imitation, Power-ESS vs. Nowak/Ostrom/open-weight cooperative escape phase diagrams, structural non-moralism of frontier AI capital concentration, and Threats to Validity.
+
+- [ ] **`P12.21`** `[PAPER]` **Draft & Compile Paper X (*History of Software, Distribution Regimes & the Erosion of Digital Ownership, 1948–2026+*)**
+  - **Depends On**: `P10.01`, `P10.02`, `P10.05`, `P10.06`, `P10.07`, `P10.09`, `P10.10`, `P12.11`
+  - **Target Files**: `manuscript/paper-10-software-history-ownership/`
+  - **Objective & Gate**: Full hypothesis-driven Quarto/LaTeX manuscript uniting the 75-year dual-layer software supply & 240–310 product survival cohort, monetization switches, digital-ownership revocation & statutory laws, release-cycle compression, left-truncation/survivorship bounds, and Threats to Validity.
+
+- [ ] **`P12.22`** `[PAPER]` **Draft & Compile Paper XI (*The AI-Era "SaaS Apocalypse", Marginal-Code Collapse & 2026–2031 Post-AI Product Architecture*)**
+  - **Depends On**: `P11.01`, `P11.02`, `P11.04`, `P11.05`, `P11.06`, `P11.07`, `P11.08`, `P11.09`, `P12.12`
+  - **Target Files**: `manuscript/paper-11-saas-apocalypse-post-ai-software/`
+  - **Objective & Gate**: Full hypothesis-driven Quarto/LaTeX manuscript uniting SEC EDGAR public SaaS forensics, AI micro-SaaS oversupply/churn, build-vs-buy vs. incumbent moats, local-first resurgence, the scored `9`-archetype `2026–2031` builder matrix, pre-registered forecasts, non-investment-advice notice, and Threats to Validity.
+
+- [ ] **`P12.23`** `[STATS]` **Implement Cross-Ring Coupled Feedback-Loop Model, Meta-Analytic Effect Synthesis & Joint Regime A–E Posterior Engine**
+  - **Depends On**: `P12.02`, `P12.03`, `P12.04`, `P12.05`, `P12.06`, `P12.07`, `P12.08`, `P12.09`, `P12.10`, `P12.11`, `P12.12`, `P12.13`, `P12.14`, `P12.15`, `P12.16`, `P12.17`, `P12.18`, `P12.19`, `P12.20`, `P12.21`, `P12.22`
+  - **Target Files**: `analysis/cross_domain_synthesis.py`, `analysis/figures/fig12_*`, `data/synthesis/mechanisms.yaml`, `data/synthesis/findings.jsonl`
+  - **Objective & Gate**: Quantitatively couple empirical outputs across all 11 foundational papers (capabilities, data exhaustion, CapEx/SPVs, robotics/unemployment, geopolitics/China stack, key-figure governance, modular-brain bandwidth, neurochemical/power-ESS equilibria, software history/ownership, SaaS-apocalypse/post-AI strategy, and security/validity), compute cross-ring feedback-loop sensitivities, finalize the complete `E1–E5` living findings & falsified-myths ledger (`findings.jsonl`), and estimate joint Bayesian Regime A–E posterior odds with explicit sensitivity sweeps.
+
+- [ ] **`P12.24`** `[PAPER]` **Draft & Compile Paper XII (*Cross-Domain Epilogue: Coupled Feedback Loops, Scientific Breakthroughs & the Unified Verdict on 2017–2040+ AI*)**
+  - **Depends On**: `P12.13`, `P12.14`, `P12.15`, `P12.16`, `P12.17`, `P12.18`, `P12.19`, `P12.20`, `P12.21`, `P12.22`, `P12.23`
+  - **Target Files**: `manuscript/paper-12-cross-domain-synthesis/`, `content/synthesis/cross-domain-epilogue.md`
+  - **Objective & Gate**: Full flagship capstone Quarto/LaTeX epilogue manuscript uniting all 11 monographs into one coherent scientific verdict: confirmed empirical laws, major cross-domain breakthroughs and paradoxes, conventional myths refuted by audited data, coupled feedback-loop architecture, joint Regime A–E probabilities, and pre-registered 2027–2040+ falsification checkpoints.
+
+---
+
+## Phase 13 — 14-Lens Interactive Observatory, Revalidation, and Public Release Gate (18 Steps)
+
+- [ ] **`P13.01`** `[UI]` **Scaffold Astro Starlight + React 19 Interactive Observatory (`apps/playground/`)**
   - **Depends On**: `P1.01`, `P2.15`
   - **Target Files**: `apps/playground/`
   - **Objective & Gate**: Static-deployable Astro Starlight + React 19 + Tailwind shell reading pre-compiled `dist/views/*.json` and `content/` collections with zero backend runtime dependency.
 
-- [ ] **`P11.02`** `[UI]` **Build Lens 1 — Progress, Epochs & 4-Factor Growth Explorer**
-  - **Depends On**: `P11.01`, `P10.02`, `P10.03`
+- [ ] **`P13.02`** `[UI]` **Build Lens 1 — Progress, Epochs & 4-Factor Growth Explorer**
+  - **Depends On**: `P13.01`, `P12.02`, `P12.03`
   - **Target Files**: `apps/playground/src/features/progress/`
   - **Objective & Gate**: Interactive Bayesian IRT capability curves (95% CrI), epoch structural-break markers, METR 50%/80% time horizons, saturation waves, and biological baseline comparison.
 
-- [ ] **`P11.03`** `[UI]` **Build Lens 2 — Model Lineage Tree & Side-by-Side Diff**
-  - **Depends On**: `P11.01`, `P4.01`, `P4.02`
+- [ ] **`P13.03`** `[UI]` **Build Lens 2 — Model Lineage Tree & Side-by-Side Diff**
+  - **Depends On**: `P13.01`, `P4.01`, `P4.02`
   - **Target Files**: `apps/playground/src/features/lineage/`
   - **Objective & Gate**: Interactive 2017–2026+ genealogy tree + URL-synced side-by-side comparison of architecture, active/total params, effective context, openness, and harness-matched evals.
 
-- [ ] **`P11.04`** `[UI]` **Build Lens 3 — Economics, Compute-Normalized Pareto & 3-Stage Proliferation Lag**
-  - **Depends On**: `P11.01`, `P2.06`, `P2.09`
+- [ ] **`P13.04`** `[UI]` **Build Lens 3 — Economics, Compute-Normalized Pareto & 3-Stage Proliferation Lag**
+  - **Depends On**: `P13.01`, `P2.06`, `P2.09`
   - **Target Files**: `apps/playground/src/features/economics/`
   - **Objective & Gate**: Score vs. `$/task` & FLOPs/task frontiers, Cost-for-Constant-Capability deflation, blended `$/M` vs. throughput/TTFT, and Closed → Open → Consumer-Hardware proliferation lag.
 
-- [ ] **`P11.05`** `[UI]` **Build Lens 4 — Primary Source & Unified Timeline Reader**
-  - **Depends On**: `P11.01`, `P2.14`
+- [ ] **`P13.05`** `[UI]` **Build Lens 4 — Primary Source & Unified Timeline Reader**
+  - **Depends On**: `P13.01`, `P2.14`
   - **Target Files**: `apps/playground/src/features/timeline/`
   - **Objective & Gate**: Searchable, filterable timeline uniting papers, open model cards, proprietary blog digests, court dockets, SEC filings, and milestones linked to models, fields, figures, and blockers.
 
-- [ ] **`P11.06`** `[UI]` **Build Lens 5 — Training Data Universe, Copyright Moats, CORE/Scolary Explorer & Scientific Field Atlas**
-  - **Depends On**: `P11.01`, `P3.10`, `P3.11`, `P3.12`, `P3.13`
+- [ ] **`P13.06`** `[UI]` **Build Lens 5 — Training Data Universe, Copyright Moats, CORE/Scolary Explorer & Scientific Field Atlas**
+  - **Depends On**: `P13.01`, `P3.10`, `P3.11`, `P3.12`, `P3.13`
   - **Target Files**: `apps/playground/src/features/corpora/`
   - **Objective & Gate**: Wave 1–3 visualizer, searchable CORE 16,260 & Scolary sub-provider tables, open-corpus treemaps, E1–E5 usage evidence & copyright litigation moat tracker, AI-Slopification/bot-traffic trends, and Field Token × Formalization × RLVR quadrant plots.
 
-- [ ] **`P11.07`** `[UI]` **Build Lens 6 — Infrastructure, SPOF Supply Chain, Forensic SPVs/Private Credit/Equity Cycles, China Parallel Stack & Long-Durée Geopolitics**
-  - **Depends On**: `P11.01`, `P4.11`, `P4.13`, `P4.14`, `P4.15`, `P4.16`, `P4.17`, `P4.22`, `P4.23`, `P7.04`, `P7.06`
+- [ ] **`P13.07`** `[UI]` **Build Lens 6 — Infrastructure, SPOF Supply Chain, Forensic SPVs/Private Credit/Equity Cycles, China Parallel Stack & Long-Durée Geopolitics**
+  - **Depends On**: `P13.01`, `P4.11`, `P4.13`, `P4.14`, `P4.15`, `P4.16`, `P4.17`, `P4.22`, `P4.23`, `P7.04`, `P7.06`
   - **Target Files**: `apps/playground/src/features/macro/`
   - **Objective & Gate**: Interactive sub-tabs: (a) Data Centers, Grid Queues & 19-Node Hardware SPOF DAG, (b) Re-Consolidated SPV/Private-Credit Ledger, Circular Financing Graph, Empirical GPU Spot-Price Salvage Decay, Reverse-Acquihire/SBC Forensics, NVIDIA Customer Concentration, Quarterly Shareholder CapEx-Reaction, Shiller CAPE & 1840–2025 Bubble Overlay, (c) Long-Durée Debt/Demographics/Defense Floor, China Parallel Silicon/Open-Weight Margin Stack & Metascience TFP.
 
-- [ ] **`P11.08`** `[UI]` **Build Lens 7 — 13 Structural Bottlenecks, 6-Domain AI Security Matrix, 5-Regime Trajectories (2025–2040+) & Lab Claim Reality-Check**
-  - **Depends On**: `P11.01`, `P4.25`, `P4.26`, `P4.27`, `P4.28`, `P4.29`, `P4.30`, `P4.31`, `P4.32`, `P10.06`
+- [ ] **`P13.08`** `[UI]` **Build Lens 7 — 13 Structural Bottlenecks, 6-Domain AI Security Matrix, 5-Regime Trajectories (2025–2040+) & Lab Claim Reality-Check**
+  - **Depends On**: `P13.01`, `P4.25`, `P4.26`, `P4.27`, `P4.28`, `P4.29`, `P4.30`, `P4.31`, `P4.32`, `P12.06`
   - **Target Files**: `apps/playground/src/features/trajectories/`
-  - **Objective & Gate**: Interactive 13-blocker tracker, 6-domain AI Security & Threat Audit matrix (`security-audits.jsonl`), 5-Regime (A–E) bidirectional falsification scorecard, `Δ_hype` & Selective Reporting Bias dashboard, and Brier-scored Forecast Calibration leaderboard (including 2027–2030 equity/credit/security/CapEx-cycle, robotics, cognition & power-equilibrium forecasts).
+  - **Objective & Gate**: Interactive 13-blocker tracker, 6-domain AI Security & Threat Audit matrix (`security-audits.jsonl`), 5-Regime (A–E) bidirectional falsification scorecard, `Δ_hype` & Selective Reporting Bias dashboard, and Brier-scored Forecast Calibration leaderboard (including 2027–2030 equity/credit/security/CapEx-cycle, robotics, cognition, power-equilibrium & software/SaaS forecasts).
 
-- [ ] **`P11.09`** `[UI]` **Build Lens 8 — Robotics, Embodied AI & Repetitive-Workspace Replacement Atlas**
-  - **Depends On**: `P11.01`, `P5.03`, `P5.07`, `P5.08`, `P5.09`, `P10.07`
+- [ ] **`P13.09`** `[UI]` **Build Lens 8 — Robotics, Embodied AI & Repetitive-Workspace Replacement Atlas**
+  - **Depends On**: `P13.01`, `P5.03`, `P5.07`, `P5.08`, `P5.09`, `P12.07`
   - **Target Files**: `apps/playground/src/features/robotics/`
   - **Objective & Gate**: Interactive IFR industrial vs. humanoid scaling comparator (highlighting Tesla Optimus `20k/week` vs. audited shipments & robotics hardware SPOFs), VLA teleop-data tracker, interactive robot-FTE TCO vs. regional wage breakeven calculator (`US/China/EU/Japan-Korea`), 8-sector O*NET replacement S-curve explorer, and Dual-Front unemployment scenario simulator.
 
-- [ ] **`P11.10`** `[UI]` **Build Lens 9 — *Figures Behind*: Biographies, Worldview Shifts & Power/Schism Network**
-  - **Depends On**: `P11.01`, `P6.04`, `P6.05`, `P6.06`, `P10.08`
+- [ ] **`P13.10`** `[UI]` **Build Lens 9 — *Figures Behind*: Biographies, Worldview Shifts & Power/Schism Network**
+  - **Depends On**: `P13.01`, `P6.04`, `P6.05`, `P6.06`, `P12.08`
   - **Target Files**: `apps/playground/src/features/people/`
   - **Objective & Gate**: Interactive force-directed mentor/co-founder/boardroom-schism & capital-brokerage network graph across all 7 decision-maker cohorts, searchable documentary psychobiography dossiers, and longitudinal stated-vs-revealed-preference stance-shift timeline.
 
-- [ ] **`P11.11`** `[UI]` **Build Lens 10 — *Brain Modularity, Evolutionary Recency & Human–AI Cognitive Bandwidth Atlas* (Paper VIII)**
-  - **Depends On**: `P11.01`, `P8.05`, `P10.09`
+- [ ] **`P13.11`** `[UI]` **Build Lens 10 — *Brain Modularity, Evolutionary Recency & Human–AI Cognitive Bandwidth Atlas* (Paper VIII)**
+  - **Depends On**: `P13.01`, `P8.05`, `P12.09`
   - **Target Files**: `apps/playground/src/features/cognition/`
   - **Objective & Gate**: Interactive evolutionary-onset vs. symbolic-bandwidth comparator across modular neural subsystems (`brain_subsystems`), human WPM/`bits/s` vs. frontier LLM generation/context ratios (`human_ai_bandwidth`), Genomic Bottleneck vs. Neuronal Recycling diagram, and cognitive-prosthetic synergy-vs-atrophy RCT explorer.
 
-- [ ] **`P11.12`** `[UI]` **Build Lens 11 — *Neurochemical Drives, Performative Niche Construction & Power-vs-Altruism ESS Simulator* (Paper IX)**
-  - **Depends On**: `P11.01`, `P9.05`, `P10.10`
+- [ ] **`P13.12`** `[UI]` **Build Lens 11 — *Neurochemical Drives, Performative Niche Construction & Power-vs-Altruism ESS Simulator* (Paper IX)**
+  - **Depends On**: `P13.01`, `P9.05`, `P12.10`
   - **Target Files**: `apps/playground/src/features/evolutionary/`
   - **Objective & Gate**: Interactive neuromodulatory drive-loop reference (`neuromodulatory_loops` with myth-correction toggles), filterable `niche_construction_equilibria` case ledger, and client-side replicator-dynamics simulator exploring Power-ESS lock-in vs. Nowak/Ostrom/open-weight cooperative-escape thresholds.
 
-- [ ] **`P11.13`** `[UI]` **Build Lens 12 — Executive Cross-Domain Synthesis, Causal Feedback-Loop Graph & Master Findings Ledger (*Paper X*)**
-  - **Depends On**: `P11.01`, `P10.19`, `P10.20`
+- [ ] **`P13.13`** `[UI]` **Build Lens 12 — *History of Software, Survival Curves & Digital Ownership Erosion Atlas* (Paper X)**
+  - **Depends On**: `P13.01`, `P10.09`, `P12.11`
+  - **Target Files**: `apps/playground/src/features/software-history/`
+  - **Objective & Gate**: Interactive 1948–2026+ multi-registry software supply timeline, filterable `240–310` product survival/monetization cohort (`4` segments), Kaplan-Meier survival curves, perpetual-to-subscription transition flow, and digital-ownership revocation & statutory tracker.
+
+- [ ] **`P13.14`** `[UI]` **Build Lens 13 — *AI SaaS Apocalypse Forensics & 2026–2031 Post-AI Product Archetype Lab* (Paper XI)**
+  - **Depends On**: `P13.01`, `P11.08`, `P12.12`
+  - **Target Files**: `apps/playground/src/features/saas-apocalypse/`
+  - **Objective & Gate**: Interactive public SaaS NDR / EV-NTM / CAC / Rule-of-40 panel explorer, seat-to-usage/outcome pricing pivot timeline, AI micro-SaaS oversupply tracker, and client-side weight-slider scorer across the `9` `2026–2031` post-AI product archetypes (incl. thin-wrapper control).
+
+- [ ] **`P13.15`** `[UI]` **Build Lens 14 — Executive Cross-Domain Synthesis, Causal Feedback-Loop Graph & Master Findings Ledger (*Paper XII*)**
+  - **Depends On**: `P13.01`, `P12.23`, `P12.24`
   - **Target Files**: `apps/playground/src/features/synthesis/`
-  - **Objective & Gate**: Interactive cross-ring feedback-loop DAG (`cross_ring_mechanisms`), filterable `E1–E5` Breakthroughs, Empirical Laws, Paradoxes & Falsified Myths scorecard (`v_synthesis_findings`), and joint Regime A–E Bayesian posterior breakdown linking back to Lenses 1–11 and Papers I–X.
+  - **Objective & Gate**: Interactive cross-ring feedback-loop DAG (`cross_ring_mechanisms`), filterable `E1–E5` Breakthroughs, Empirical Laws, Paradoxes & Falsified Myths scorecard (`v_synthesis_findings`), and joint Regime A–E Bayesian posterior breakdown linking back to Lenses 1–13 and Papers I–XII.
 
-- [ ] **`P11.14`** `[CLI]` **Expand Analytical CLI Commands (`diff`, `corpus-stats`, `macro-audit`, `audit-claims`, `score-forecasts`, `analyze:cognition`, `analyze:power-equilibria`, `synthesis`)**
-  - **Depends On**: `P2.15`, `P3.11`, `P4.21`, `P4.25`, `P4.32`, `P5.09`, `P6.05`, `P8.05`, `P9.05`, `P10.19`
+- [ ] **`P13.16`** `[CLI]` **Expand Analytical CLI Commands (`diff`, `corpus-stats`, `macro-audit`, `audit-claims`, `score-forecasts`, `analyze:cognition`, `analyze:power-equilibria`, `analyze:software-history`, `analyze:saas-apocalypse`, `synthesis`)**
+  - **Depends On**: `P2.15`, `P3.11`, `P4.21`, `P4.25`, `P4.32`, `P5.09`, `P6.05`, `P8.05`, `P9.05`, `P10.09`, `P11.08`, `P12.23`
   - **Target Files**: `packages/cli/src/commands/*.ts`, `packages/cli/src/index.ts`
-  - **Objective & Gate**: Deliver all terminal research inspection commands specified in `SPEC.md` §15.2 (including robotics, key-figure, cognition, power-equilibria, and `bun run synthesis` Paper X summaries) with deterministic unit tests.
+  - **Objective & Gate**: Deliver all terminal research inspection commands specified in `SPEC.md` §15.2 (including robotics, key-figure, cognition, power-equilibria, software-history, saas-apocalypse, and `bun run synthesis` Paper XII summaries) with deterministic unit tests.
 
-- [ ] **`P11.15`** `[AUDIT]` **End-to-End Red-Team Peer Review, Full Revalidation & Clean-Room Reproducibility Audit**
-  - **Depends On**: `P10.11`, `P10.12`, `P10.13`, `P10.14`, `P10.15`, `P10.16`, `P10.17`, `P10.18`, `P10.20`, `P11.10`, `P11.11`, `P11.12`, `P11.13`, `P11.14`
+- [ ] **`P13.17`** `[AUDIT]` **End-to-End Red-Team Peer Review, Full Revalidation & Clean-Room Reproducibility Audit**
+  - **Depends On**: `P12.13`, `P12.14`, `P12.15`, `P12.16`, `P12.17`, `P12.18`, `P12.19`, `P12.20`, `P12.21`, `P12.22`, `P12.24`, `P13.10`, `P13.11`, `P13.12`, `P13.13`, `P13.14`, `P13.15`, `P13.16`
   - **Target Files**: All `data/`, `content/`, `analysis/`, `manuscript/`, `apps/playground/`
-  - **Objective & Gate**: Fresh clean-room clone passes `bun run ci`, Python `analysis/` reproduces every figure identically across all 10 papers, strict copyright/metadata-only/anti-contamination/Goldwater-Rule/anti-pop-neuroscience audit passes with 0 violations, and all `ATTRIBUTION.md` entries are verified.
+  - **Objective & Gate**: Fresh clean-room clone passes `bun run ci`, Python `analysis/` reproduces every figure identically across all 12 papers, strict copyright/metadata-only/anti-contamination/Goldwater-Rule/anti-pop-neuroscience/anti-survivorship audit passes with 0 violations, and all `ATTRIBUTION.md` entries are verified.
 
-- [ ] **`P11.16`** `[RELEASE]` **Pre-Public Release Gate: History Squash, Private → Public Flip, Static Deploy & Zenodo `v1.0.0` DOI**
-  - **Depends On**: `P11.15`
+- [ ] **`P13.18`** `[RELEASE]` **Pre-Public Release Gate: History Squash, Private → Public Flip, Static Deploy & Zenodo `v1.0.0` DOI**
+  - **Depends On**: `P13.17`
   - **Target Files**: Git repository & release tag `v1.0.0`
   - **Objective & Gate**: Squash private development history into a single clean release commit, scan full tree for zero secrets or raw third-party blobs, switch `nikdelvin/ai-research` from `PRIVATE` to `PUBLIC`, deploy static observatory (Cloudflare Pages / GitHub Pages), and mint persistent Zenodo `v1.0.0` DOI.

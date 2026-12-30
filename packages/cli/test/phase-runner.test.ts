@@ -39,12 +39,13 @@ const git = (cwd: string, args: readonly string[]): void => {
 }
 
 describe('phase-runner — deterministic ROADMAP parser, state machine, decision/red-team logs, and git guards', () => {
-  test('parses all 132 ROADMAP.md steps cleanly, resolves next unchecked step on fixture, and mechanically blocks P11.16', () => {
+  test('parses all 157 ROADMAP.md steps cleanly, resolves next unchecked step on fixture, and mechanically blocks P13.18', () => {
     const steps = parseRoadmapSteps(REPO_ROOT)
-    expect(steps.length).toBe(132)
-    expect(steps.filter((s) => s.completed).length).toBeGreaterThanOrEqual(72)
-    expect(steps.filter((s) => s.completed).length + steps.filter((s) => !s.completed).length).toBe(132)
-    expect(HARD_BLOCKED_STEPS.has('P11.16')).toBe(true)
+    expect(steps.length).toBe(157)
+    expect(steps.filter((s) => s.completed).length).toBeGreaterThanOrEqual(93)
+    expect(steps.filter((s) => s.completed).length + steps.filter((s) => !s.completed).length).toBe(157)
+    expect(HARD_BLOCKED_STEPS.has('P13.18')).toBe(true)
+    expect(HARD_BLOCKED_STEPS.has('P11.16')).toBe(false)
     expect(HARD_BLOCKED_STEPS.has('P8.14')).toBe(false)
     expect(steps.filter((s) => s.phase === 8).map((s) => s.id)).toEqual([
       'P8.01',
@@ -62,9 +63,11 @@ describe('phase-runner — deterministic ROADMAP parser, state machine, decision
       'P9.05',
       'P9.06'
     ])
-    expect(steps.filter((s) => s.phase === 10).length).toBe(20)
-    expect(steps.filter((s) => s.phase === 11).length).toBe(16)
-    for (const p of [7, 8, 9, 10, 11]) {
+    expect(steps.filter((s) => s.phase === 10).length).toBe(10)
+    expect(steps.filter((s) => s.phase === 11).length).toBe(9)
+    expect(steps.filter((s) => s.phase === 12).length).toBe(24)
+    expect(steps.filter((s) => s.phase === 13).length).toBe(18)
+    for (const p of [7, 8, 9, 10, 11, 12, 13]) {
       expect(getPhaseSubject(p)).not.toBe(`[ai-research] Phase ${p} — Phase ${p}`)
     }
     const stepIdSet = new Set(steps.map((s) => s.id))
@@ -154,13 +157,13 @@ describe('phase-runner — deterministic ROADMAP parser, state machine, decision
       external_blockers: [],
       history: []
     })
-    expect(releaseGate.kind).toBe('hard_stop_p11_16')
+    expect(releaseGate.kind).toBe('hard_stop_p13_18')
   })
 
   test('appends deduplicated /grill-me decisions and drives red-team 2x consecutive zero-flaw early stop', () => {
     const tmp = mkdtempSync(join(tmpdir(), 'ai-research-runner-state-'))
     try {
-      // Minimal ROADMAP.md with Phase 4 completed + Phase 11 P11.16 only pending
+      // Minimal ROADMAP.md with Phase 4 completed + Phase 13 P13.18 only pending
       writeFileSync(
         join(tmp, 'ROADMAP.md'),
         [
@@ -169,11 +172,11 @@ describe('phase-runner — deterministic ROADMAP parser, state machine, decision
           '  - **Depends On**: None',
           '  - **Target Files**: `content/models/`',
           '  - **Objective & Gate**: Done.',
-          '## Phase 11',
-          '- [x] **`P11.15`** `[AUDIT]` **Final Audit**',
+          '## Phase 13',
+          '- [x] **`P13.17`** `[AUDIT]` **Final Audit**',
           '  - **Depends On**: `P4.01`',
-          '- [ ] **`P11.16`** `[RELEASE]` **Pre-Public Release Gate**',
-          '  - **Depends On**: `P11.15`'
+          '- [ ] **`P13.18`** `[RELEASE]` **Pre-Public Release Gate**',
+          '  - **Depends On**: `P13.17`'
         ].join('\n')
       )
 
@@ -628,12 +631,12 @@ describe('phase-runner — deterministic ROADMAP parser, state machine, decision
       const okCommit = commitCertifiedUnit(tmp, 'auto(P4.01): test', DEFAULT_RUNNER_BRANCH, 'P4.01')
       expect(okCommit.committed).toBe(true)
 
-      // Refuses committing hard-blocked P11.16 even if plan files exist
-      const p1116Dir = join(tmp, 'runs', 'phase_11_step_16')
-      mkdirSync(p1116Dir, { recursive: true })
-      writeFileSync(join(p1116Dir, 'grill.md'), sampleGrill)
-      writeFileSync(join(p1116Dir, 'plan.md'), samplePlan)
-      const blocked = commitCertifiedUnit(tmp, 'auto(P11.16): forbidden', DEFAULT_RUNNER_BRANCH, 'P11.16')
+      // Refuses committing hard-blocked P13.18 even if plan files exist
+      const p1318Dir = join(tmp, 'runs', 'phase_13_step_18')
+      mkdirSync(p1318Dir, { recursive: true })
+      writeFileSync(join(p1318Dir, 'grill.md'), sampleGrill)
+      writeFileSync(join(p1318Dir, 'plan.md'), samplePlan)
+      const blocked = commitCertifiedUnit(tmp, 'auto(P13.18): forbidden', DEFAULT_RUNNER_BRANCH, 'P13.18')
       expect(blocked.committed).toBe(false)
       expect(blocked.error).toContain('hard-blocked')
 

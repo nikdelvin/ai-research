@@ -2,7 +2,7 @@
 
 Use these copy-paste prompt templates to execute any atomic step from [ROADMAP.md](./ROADMAP.md) inside a **brand-new, clean context window** while preserving 100% of our engineering standards, scientific rigor, and governance guardrails.
 
-> **How to use**: Pick your target Step ID (e.g., `P2.01`, `P3.02`, `P3.10`, `P4.05`, `P4.12`, `P4.14`, `P4.16`, `P4.26`–`P4.31`, `P5.04`, `P8.01`–`P8.06`, `P9.01`–`P9.06`) from [ROADMAP.md](./ROADMAP.md), select the matching template below, replace `<STEP_ID>` (and any optional `<EXTRA_NOTES>`), and paste into a fresh session in `/Users/nikdelvin/Projects/ai-research`.
+> **How to use**: Pick your target Step ID (e.g., `P2.01`, `P3.02`, `P3.10`, `P4.05`, `P4.12`, `P4.14`, `P4.16`, `P4.26`–`P4.31`, `P5.04`, `P8.01`–`P8.06`, `P9.01`–`P9.06`, `P10.01`–`P10.10`, `P11.01`–`P11.09`) from [ROADMAP.md](./ROADMAP.md), select the matching template below, replace `<STEP_ID>` (and any optional `<EXTRA_NOTES>`), and paste into a fresh session in `/Users/nikdelvin/Projects/ai-research`.
 
 ---
 
@@ -55,7 +55,7 @@ Specific goals for this `[DATA]` step:
 
 ## Template 3 — `[THEORY]`, `[EVIDENCE]`, or `[AUDIT]` Deep-Analysis Step Prompt
 
-Use for steps tagged `[THEORY]`, `[EVIDENCE]`, `[AUDIT]`, `[DOSSIER]`, or `[FORECAST]` (e.g., `P2.15`, `P3.09`–`P3.13`, `P4.05`–`P4.11`, `P4.14`–`P4.17`, `P4.21`–`P4.32`, `P5.03`–`P5.09`, `P6.01`–`P6.06`, `P7.04`–`P7.06`, **`P8.02`–`P8.06` Paper VIII**, **`P9.02`–`P9.06` Paper IX**):
+Use for steps tagged `[THEORY]`, `[EVIDENCE]`, `[AUDIT]`, `[DOSSIER]`, or `[FORECAST]` (e.g., `P2.15`, `P3.09`–`P3.13`, `P4.05`–`P4.11`, `P4.14`–`P4.17`, `P4.21`–`P4.32`, `P5.03`–`P5.09`, `P6.01`–`P6.06`, `P7.04`–`P7.06`, **`P8.02`–`P8.06` Paper VIII**, **`P9.02`–`P9.06` Paper IX**, **`P10.06`–`P10.10` Paper X**, **`P11.04`–`P11.09` Paper XI**):
 
 ````text
 We are executing scientific analysis step <STEP_ID> from ROADMAP.md in `/Users/nikdelvin/Projects/ai-research`.
@@ -80,9 +80,9 @@ Specific scientific standards for this step:
 
 ---
 
-## Template 4 — `[STATS]` or `[PAPER]` Reproducible Science Step Prompt (Phase 10)
+## Template 4 — `[STATS]` or `[PAPER]` Reproducible Science Step Prompt (Phase 12)
 
-Use for Phase 10 statistical modeling and manuscript steps (`P10.01`–`P10.20`, Papers I–X):
+Use for Phase 12 statistical modeling and manuscript steps (`P12.01`–`P12.24`, Papers I–XII):
 
 ````text
 We are executing reproducible statistical/manuscript step <STEP_ID> from ROADMAP.md in `/Users/nikdelvin/Projects/ai-research`.

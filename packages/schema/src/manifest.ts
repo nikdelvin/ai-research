@@ -64,6 +64,12 @@ import {
   RoboticsDeploymentSeriesSchema,
   RobotPlatformSchema
 } from './robotics.ts'
+import {
+  PostAiProductArchetypeSchema,
+  SaasMarketPanelSchema,
+  SoftwareProductCohortSchema,
+  SoftwareSupplySeriesSchema
+} from './software.ts'
 import { CrossRingMechanismSchema, type RingCode, SynthesisFindingSchema } from './synthesis.ts'
 
 export type DatasetTableName =
@@ -106,6 +112,10 @@ export type DatasetTableName =
   | 'robotics_deployments'
   | 'occupation_exposure'
   | 'embodied_models'
+  | 'software_supply_series'
+  | 'software_product_cohort'
+  | 'saas_market_panel'
+  | 'post_ai_archetypes'
   | 'long_waves'
   | 'sovereign_macro'
   | 'demographics_fiscal'
@@ -737,6 +747,85 @@ export const DATASET_MANIFEST: readonly DatasetEntrySpec[] = [
       ]
     }
   },
+  // Ring 2C — History of Software, Distribution Regimes & Digital Ownership Erosion (Paper X)
+  {
+    table: 'software_supply_series',
+    ring: '2C',
+    filePath: 'data/software/supply-series.jsonl',
+    format: 'jsonl',
+    primaryKey: 'record_id',
+    schema: SoftwareSupplySeriesSchema,
+    fks: [{ field: 'source_id', targetTable: 'sources' }],
+    searchFields: {
+      title: 'metric_name',
+      body: ['registry_source', 'segment', 'era_class', 'period', 'sampling_frame_notes']
+    }
+  },
+  {
+    table: 'software_product_cohort',
+    ring: '2C',
+    filePath: 'data/software/product-cohort.jsonl',
+    format: 'jsonl',
+    primaryKey: 'product_id',
+    schema: SoftwareProductCohortSchema,
+    fks: [
+      { field: 'vendor_org_id', targetTable: 'orgs', nullable: true },
+      { field: 'source_ids', targetTable: 'sources', isArray: true }
+    ],
+    searchFields: {
+      title: 'name',
+      body: [
+        'segment',
+        'business_category',
+        'era_class',
+        'ownership_revocability_tier',
+        'lifecycle_status',
+        'failure_mechanism',
+        'pricing_shift_summary'
+      ]
+    }
+  },
+  // Ring 2D — AI-Era SaaS Apocalypse, Marginal-Code Collapse & 2026-2031 Product Architecture (Paper XI)
+  {
+    table: 'saas_market_panel',
+    ring: '2D',
+    filePath: 'data/software/saas-market-panel.jsonl',
+    format: 'jsonl',
+    primaryKey: 'snapshot_id',
+    schema: SaasMarketPanelSchema,
+    fks: [
+      { field: 'org_id', targetTable: 'orgs', nullable: true },
+      { field: 'source_id', targetTable: 'sources' }
+    ],
+    searchFields: {
+      title: 'ticker_or_cohort',
+      body: ['period', 'segment', 'pricing_model_type', 'ai_pricing_shift_notes']
+    }
+  },
+  {
+    table: 'post_ai_archetypes',
+    ring: '2D',
+    filePath: 'data/software/post-ai-archetypes.yaml',
+    format: 'yaml',
+    primaryKey: 'id',
+    schema: PostAiProductArchetypeSchema,
+    fks: [
+      { field: 'linked_blocker_ids', targetTable: 'blockers', isArray: true },
+      { field: 'empirical_analog_product_ids', targetTable: 'software_product_cohort', isArray: true },
+      { field: 'source_ids', targetTable: 'sources', isArray: true }
+    ],
+    searchFields: {
+      title: 'name',
+      body: [
+        'archetype_class',
+        'distribution_channel',
+        'monetization_and_ownership_model',
+        'steelmanned_failure_mode',
+        'bull_confirmation_trigger',
+        'bear_falsification_trigger'
+      ]
+    }
+  },
   // Ring 3 — Long-Durée History, Geopolitics & Metascience
   {
     table: 'long_waves',
@@ -1057,7 +1146,7 @@ export const DATASET_MANIFEST: readonly DatasetEntrySpec[] = [
     schema: PrismaScreeningLogSchema,
     fks: []
   },
-  // Ring X — Cross-Domain Epilogue & Living Meta-Analysis Verdict (Paper X)
+  // Ring X — Cross-Domain Epilogue & Living Meta-Analysis Verdict (Paper XII)
   {
     table: 'cross_ring_mechanisms',
     ring: 'X',
