@@ -1,6 +1,6 @@
 # Phase 10 Autonomous `/grill-me` Decision Log
 
-> **Total Logged Decisions**: `15` across `3` step(s) · **User Overrides Applied**: `0` · **Schema-Impacting Choices**: `0`  
+> **Total Logged Decisions**: `20` across `4` step(s) · **User Overrides Applied**: `0` · **Schema-Impacting Choices**: `0`  
 > **Audit Policy**: Every architectural, schema, inclusion, or methodology fork encountered during autonomous Phase 10 execution is recorded here with all options considered, the auto-selected `(Recommended)` choice, and its scientific rationale. Reply on the Phase 10 Gmail thread with `OVERRIDE <STEP_ID>: <instruction>` or `REDO <STEP_ID>` to revise any choice.
 
 ## `P10.01` (5 decisions)
@@ -173,4 +173,61 @@
 - **Chosen Option**: (Recommended) Append Validator Pass 4bu (6 mechanical guards: >= 80 desktop_creative_os_devtools rows with 5/5 statuses, 3/3 tiers, 3/3 eras, >= 30% terminal deaths, >= 45% distressed/dead, >= 10 perpetual-to-sub shifts, 100% vendor_org_id; mechanical era_class/exit-year/failure_mechanism checks; non-investment-advice & prose hygiene; >= 58 non-root non-dup src-p1003-* sources with 100% linkage; dossier preweb-desktop-software-cohort.md >= 4,000B; Finding #103 strictly src-p1003-* isolated) + negative tests; keep mechanisms.yaml at structural_hypothesis; update ATTRIBUTION.md, AGENTS.md §6, and ROADMAP.md (P10.03 [x]).
 - **Rationale**: Pass 4bu locks anti-survivorship balance, exit-year completeness, non-bare-root provenance, 100% citation linkage, and non-investment-advice hygiene in CI immediately, matching P10.01 (4bs) and P10.02 (4bt) while keeping mechanisms.yaml conservative until Cohort 2/3 and statutory evidence land.
 - **Affected Files**: `packages/cli/src/validator.ts`, `packages/cli/test/pipeline.test.ts`, `content/software/preweb-desktop-software-cohort.md`, `data/synthesis/findings.jsonl`, `ATTRIBUTION.md`, `AGENTS.md`, `ROADMAP.md`
+
+## `P10.04` (5 decisions)
+
+### P10.04-Q1: Cohort 2 scope (120 rows), b2b_web_saas segment purity, honest 0% offline_perpetual, and anti-survivorship balance
+- **Recorded**: `2026-12-30T10:15:00Z` · **Reversibility**: `easy`
+- **Question**: How should Cohort 2 be stratified, segmented across SoftwareSegmentSchema, and coded on ownership_revocability_tier and failed_bankrupt while leaving games/storefronts/local-first OSS for P10.05?
+- **Options Considered**:
+  - (Recommended) Keep SoftwareSegmentSchema untouched (4 unified segments; DATASET_MANIFEST === 67 untouched) and build an exact 120-product Cohort 2 (1994-2025) strictly inside segment b2b_web_saas across 6x20 sub-domains (62 web_saas / 24 mobile_app_store / 34 ai_native_agent), reserving failed_bankrupt strictly for 14 documented insolvencies/Ch. 11/liquidations (52 active, 12 acquired, 14 zombie, 28 sunset, 14 failed_bankrupt = 56.7% non-active, 46.7% distressed/dead, 35.0% terminal deaths; honest 116 cloud_revocable / 4 drm_tethered / 0 offline_perpetual; 36 pricing shifts incl. 8 seat->usage/outcome and 3 outcome_based). **[CHOSEN]**
+  - Add a fifth mobile_and_ai_apps enum member to SoftwareSegmentSchema, breaking SPEC.md §4.3C 4-segment symmetry.
+  - Fabricate offline_perpetual entries inside cloud/mobile SaaS or construct a survivor-heavy SaaS/AI showcase (>70% active).
+- **Chosen Option**: (Recommended) Keep SoftwareSegmentSchema untouched (4 unified segments; DATASET_MANIFEST === 67 untouched) and build an exact 120-product Cohort 2 (1994-2025) strictly inside segment b2b_web_saas across 6x20 sub-domains (62 web_saas / 24 mobile_app_store / 34 ai_native_agent), reserving failed_bankrupt strictly for 14 documented insolvencies/Ch. 11/liquidations (52 active, 12 acquired, 14 zombie, 28 sunset, 14 failed_bankrupt = 56.7% non-active, 46.7% distressed/dead, 35.0% terminal deaths; honest 116 cloud_revocable / 4 drm_tethered / 0 offline_perpetual; 36 pricing shifts incl. 8 seat->usage/outcome and 3 outcome_based).
+- **Rationale**: Preserving the 4-segment schema keeps Cohort 1 (96), Cohort 2 (120), and Cohort 3 (60-80) non-overlapping at 276-296 products (inside the 240-310 Paper X target). Honestly reporting 0.0% offline_perpetual and 96.7% cloud_revocable captures the empirical +74.8 pp revocability shift versus Cohort 1 desktop (21.9%).
+- **Affected Files**: `packages/pipeline/src/adapters/software-cohort-web-ai.ts`, `data/software/product-cohort.jsonl`, `content/software/web-saas-mobile-ai-cohort.md`
+
+### P10.04-Q2: Uniform calendar-year era_class boundary (>= 2023 => ai_era) vs. late-2022 GenAI catalyst tagging
+- **Recorded**: `2026-12-30T10:15:00Z` · **Reversibility**: `easy`
+- **Question**: Should P10.04 shift era_class back to 2022 for late-2022 GenAI launches, drop them, or preserve uniform >= 2023 => ai_era with an explicit is_ai_native_2022_plus_flag in View #78?
+- **Options Considered**:
+  - (Recommended) Enforce uniform calendar-year era_class (>= 2023 => ai_era; <= 2022 terminal exit <= 2022 => pre_ai; else spanning -> 21 pre_ai / 80 spanning / 19 ai_era) and tag all 9 late-2022 GenAI catalyst launches with ai_native_agent distribution so is_ai_native_2022_plus_flag in upgraded View #78 exposes all 28 2022-2025 AI-native products cleanly. **[CHOSEN]**
+  - Redefine ai_era to >= 2022 strictly inside P10.04, breaking cross-table SQL comparability with supply_series and Cohort 1.
+  - Omit late-2022 generative AI launches (ChatGPT, Midjourney, Character.AI) from Cohort 2.
+- **Chosen Option**: (Recommended) Enforce uniform calendar-year era_class (>= 2023 => ai_era; <= 2022 terminal exit <= 2022 => pre_ai; else spanning -> 21 pre_ai / 80 spanning / 19 ai_era) and tag all 9 late-2022 GenAI catalyst launches with ai_native_agent distribution so is_ai_native_2022_plus_flag in upgraded View #78 exposes all 28 2022-2025 AI-native products cleanly.
+- **Rationale**: Uniform calendar-year era_class definitions ensure valid cross-table SQL joins and P10.09 Kaplan-Meier comparisons across P10.01-P10.04, while is_ai_native_2022_plus_flag cleanly enables 2022+ vs. 2023+ sensitivity sweeps.
+- **Affected Files**: `packages/pipeline/src/adapters/software-cohort-web-ai.ts`, `packages/cli/src/db-builder.ts`, `packages/cli/src/validator.ts`
+
+### P10.04-Q3: Canonical org registry expansion (+94 software_vendor orgs, +34 SEC CIKs) and epoch-models alias-resolver parity guard
+- **Recorded**: `2026-12-30T10:15:00Z` · **Reversibility**: `easy`
+- **Question**: How should Cohort 2 register its 94 missing SaaS/mobile/AI vendor orgs (including 34 SEC EDGAR filers) and protect epoch-models/models-dev offline replay parity?
+- **Options Considered**:
+  - (Recommended) Reuse 18 existing orgs, append 94 collision-free new software_vendor orgs (409 -> 503, comments preserved, 34 live-verified sec_ciks -> 101 total) for 120/120 FK coverage, and immediately test epoch-models & models-dev offline replay in Tick 2 (updating models-tier2.jsonl + inventory:models --write only if alias-resolver triggers). **[CHOSEN]**
+  - Leave vendor_org_id null across private/new SaaS and AI vendors, weakening FK joins and P11.01 SEC EDGAR linkage.
+  - Append 94 orgs without checking epoch-models and models-dev offline replay parity.
+- **Chosen Option**: (Recommended) Reuse 18 existing orgs, append 94 collision-free new software_vendor orgs (409 -> 503, comments preserved, 34 live-verified sec_ciks -> 101 total) for 120/120 FK coverage, and immediately test epoch-models & models-dev offline replay in Tick 2 (updating models-tier2.jsonl + inventory:models --write only if alias-resolver triggers).
+- **Rationale**: Pre-seeding 34 live-verified sec_ciks eliminates redundant org creation in P11.01, preserves YAML comments, and proactively catches other-industry/* alias-resolver replay drift such as suno-v4 or go-explore.
+- **Affected Files**: `data/registries/orgs.yaml`, `data/registries/models-tier2.jsonl`, `content/audits/model-coverage-inventory.md`
+
+### P10.04-Q4: Zero-auth Adapter #74 (software-cohort-web-ai.ts), 108 verified src-p1004-* sources, and providers.yaml #76
+- **Recorded**: `2026-12-30T10:15:00Z` · **Reversibility**: `easy`
+- **Question**: How should Cohort 2 ingest and isolate its 108 live-verified HTTP 200 sources reproducibly without reusing prior-phase IDs or bypassing WAF/anti-bot gates?
+- **Options Considered**:
+  - (Recommended) Build zero-auth Adapter #74 (software-cohort-web-ai.ts) reusing shared pure parsers, append software-cohort-web-ai-sources to providers.yaml (75 -> 76, leaving P10.03 omission for Wave 1 hygiene), emit JSONL-only (120 cohort rows, 108 live-verified non-colliding non-bare-root src-p1004-* metadata_only sources [14 OA 26,530 cites + 38 SEC + 50 primary/arXiv/Wayback + 6 WP batches = 108 titles], 1 PRISMA paper_10 log; dup_urls = 4 exact), and verify 0-diff offline replay. **[CHOSEN]**
+  - Hand-author product-cohort.jsonl directly without a reproducible adapter, raw SHA cache, or offline-replay test.
+  - Reuse src-p1003-* or P4.17 source IDs, causing cross-phase card-adapter digest link-count drift.
+- **Chosen Option**: (Recommended) Build zero-auth Adapter #74 (software-cohort-web-ai.ts) reusing shared pure parsers, append software-cohort-web-ai-sources to providers.yaml (75 -> 76, leaving P10.03 omission for Wave 1 hygiene), emit JSONL-only (120 cohort rows, 108 live-verified non-colliding non-bare-root src-p1004-* metadata_only sources [14 OA 26,530 cites + 38 SEC + 50 primary/arXiv/Wayback + 6 WP batches = 108 titles], 1 PRISMA paper_10 log; dup_urls = 4 exact), and verify 0-diff offline replay.
+- **Rationale**: All 108 endpoints returned HTTP 200 on 2026-12-30 with zero WAF/anti-bot bypass, zero bare-root paths, zero collisions across 3,065 canonical sources, and verified DOI/author locks while keeping all 73 prior adapters at 0-diff replay.
+- **Affected Files**: `packages/pipeline/src/adapters/software-cohort-web-ai.ts`, `packages/pipeline/src/index.ts`, `packages/pipeline/src/rate-limiter.ts`, `packages/pipeline/test/software-cohort-web-ai.test.ts`, `data/registries/providers.yaml`, `data/software/product-cohort.jsonl`, `data/observations/sources.jsonl`, `data/audits/prisma-logs.jsonl`
+
+### P10.04-Q5: In-place View #78 upgrade, Validator Pass 4bv, Cohort 2 dossier, and Paper XII Finding #104
+- **Recorded**: `2026-12-30T10:15:00Z` · **Reversibility**: `easy`
+- **Question**: Should P10.04 upgrade View #78 in place (vs. adding a redundant view) and ship Validator Pass 4bv, the Cohort 2 dossier, and Paper XII Finding #104 immediately?
+- **Options Considered**:
+  - (Recommended) Upgrade View #78 in place (78 SQL / 79 JSON unchanged) with 3 per-row flags (seat_to_usage_or_outcome_flag, is_ai_native_2022_plus_flag, is_cloud_revocable_flag), append Validator Pass 4bv (6 mechanical guards + negative tests), author content/software/web-saas-mobile-ai-cohort.md (>= 4,000B), append Finding #104 (empirical_law, strictly src-p1004-* isolated), keep mechanisms.yaml at structural_hypothesis, and update ATTRIBUTION.md, AGENTS.md §6, and ROADMAP.md (P10.04 [x]) in Tick 2. **[CHOSEN]**
+  - Add a redundant second cohort SQL view instead of extending View #78 in place.
+  - Defer Validator Pass 4bv, Cohort 2 dossier, and Finding #104 until P10.09.
+- **Chosen Option**: (Recommended) Upgrade View #78 in place (78 SQL / 79 JSON unchanged) with 3 per-row flags (seat_to_usage_or_outcome_flag, is_ai_native_2022_plus_flag, is_cloud_revocable_flag), append Validator Pass 4bv (6 mechanical guards + negative tests), author content/software/web-saas-mobile-ai-cohort.md (>= 4,000B), append Finding #104 (empirical_law, strictly src-p1004-* isolated), keep mechanisms.yaml at structural_hypothesis, and update ATTRIBUTION.md, AGENTS.md §6, and ROADMAP.md (P10.04 [x]) in Tick 2.
+- **Rationale**: Extending View #78 in place provides one unified Kaplan-Meier-ready view across all segments while Pass 4bv mechanically locks anti-survivorship, 0% offline_perpetual honesty, non-bare-root provenance, and 100% citation linkage immediately in CI.
+- **Affected Files**: `packages/cli/src/db-builder.ts`, `packages/cli/src/validator.ts`, `packages/cli/test/pipeline.test.ts`, `content/software/web-saas-mobile-ai-cohort.md`, `data/synthesis/findings.jsonl`, `ATTRIBUTION.md`, `AGENTS.md`, `ROADMAP.md`
 
