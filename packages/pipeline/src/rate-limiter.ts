@@ -132,7 +132,21 @@ export const DEFAULT_PROVIDER_LIMITS: Readonly<Record<string, ProviderRateLimit>
   'gamalytic-steam': { minIntervalMs: 500, maxConcurrent: 2 },
   'valve-steam': { minIntervalMs: 500, maxConcurrent: 2 },
   'chm-timeline': { minIntervalMs: 300, maxConcurrent: 2 },
-  'wikipedia-mediawiki': { minIntervalMs: 300, maxConcurrent: 2 }
+  'wikipedia-mediawiki': { minIntervalMs: 300, maxConcurrent: 2 },
+  'software-census-ecosystems-sources': { minIntervalMs: 250, maxConcurrent: 2 },
+  'software-census-ecosystems': { minIntervalMs: 250, maxConcurrent: 2 },
+  'swh-ecosystems': { minIntervalMs: 250, maxConcurrent: 2 },
+  'github-search-ecosystems': { minIntervalMs: 8000, maxConcurrent: 1 },
+  'github-blog': { minIntervalMs: 500, maxConcurrent: 1 },
+  'wayback-archive': { minIntervalMs: 1200, maxConcurrent: 1 },
+  'npm-replicate': { minIntervalMs: 250, maxConcurrent: 2 },
+  'crates-io': { minIntervalMs: 250, maxConcurrent: 2 },
+  'ecosystems-api': { minIntervalMs: 150, maxConcurrent: 3 },
+  'debian-org': { minIntervalMs: 300, maxConcurrent: 2 },
+  'apple-legal': { minIntervalMs: 500, maxConcurrent: 2 },
+  appbrain: { minIntervalMs: 500, maxConcurrent: 1 },
+  '42matters': { minIntervalMs: 500, maxConcurrent: 1 },
+  'chrome-stats': { minIntervalMs: 500, maxConcurrent: 1 }
 }
 
 const createAbortError = (signal: AbortSignal): Error => {

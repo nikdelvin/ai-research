@@ -63,6 +63,7 @@ import { scolaryAdapter } from './adapters/scolary.ts'
 import { screenspotProAdapter } from './adapters/screenspot-pro.ts'
 import { secEdgarAdapter } from './adapters/sec-edgar.ts'
 import { sipriDefenseAdapter } from './adapters/sipri-defense.ts'
+import { softwareCensusEcosystemsAdapter } from './adapters/software-census-ecosystems.ts'
 import { softwareCensusPrewebAdapter } from './adapters/software-census-preweb.ts'
 import { softwareHeritageAdapter } from './adapters/software-heritage.ts'
 import { stackExchangeAdapter } from './adapters/stack-exchange.ts'
@@ -149,7 +150,7 @@ export interface AdapterListing {
 }
 
 /**
- * Canonical registry of production sync adapters (populated across P2.02 - P10.01).
+ * Canonical registry of production sync adapters (populated across P2.02 - P10.02).
  */
 export const ADAPTER_REGISTRY: readonly SyncAdapter[] = [
   epochModelsAdapter,
@@ -222,7 +223,8 @@ export const ADAPTER_REGISTRY: readonly SyncAdapter[] = [
   evolutionaryAccountabilityAuditAdapter,
   evolutionaryReplicatorTheoryAdapter,
   evolutionaryForecastsAdapter,
-  softwareCensusPrewebAdapter
+  softwareCensusPrewebAdapter,
+  softwareCensusEcosystemsAdapter
 ]
 
 export const getAdapterById = (id: string): SyncAdapter | undefined => ADAPTER_REGISTRY.find((a) => a.id === id)
@@ -425,6 +427,7 @@ export * from './adapters/scolary.ts'
 export * from './adapters/screenspot-pro.ts'
 export * from './adapters/sec-edgar.ts'
 export * from './adapters/sipri-defense.ts'
+export * from './adapters/software-census-ecosystems.ts'
 export * from './adapters/software-census-preweb.ts'
 export * from './adapters/software-heritage.ts'
 export * from './adapters/stack-exchange.ts'

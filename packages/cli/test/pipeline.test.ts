@@ -152,12 +152,15 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
         segment: string
         era_class: string
         series_kind: string
+        supply_layer: string
         yoy_pct_change: number | null
       }[]
-      expect(swSupplyRows.length).toBeGreaterThanOrEqual(450)
-      expect(new Set(swSupplyRows.map((r) => r.registry_source)).size).toBe(4)
+      expect(swSupplyRows.length).toBeGreaterThanOrEqual(1000)
+      expect(new Set(swSupplyRows.map((r) => r.registry_source)).size).toBe(13)
       expect(new Set(swSupplyRows.map((r) => r.segment)).size).toBe(4)
       expect(new Set(swSupplyRows.map((r) => r.era_class)).size).toBe(3)
+      expect(new Set(swSupplyRows.map((r) => r.series_kind)).size).toBe(3)
+      expect(new Set(swSupplyRows.map((r) => r.supply_layer)).size).toBe(3)
       expect(
         swSupplyRows
           .filter((r) => r.series_kind === 'cumulative_or_distribution_snapshot')
@@ -13612,6 +13615,99 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
         rep.errors.some((e) => e.message.includes('Pass 4bs zero-unreferenced src-p1001-* linkage violation'))
       ).toBe(true)
       expect(rep.errors.some((e) => e.message.includes('Pass 4bs Finding #101 isolation violation'))).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  }, 30_000)
+
+  test('Pass 4bt rejects P10.02 coverage, era boundary, caveat, global duplicate, bare-root URL, synthetic SHA, advice, and bleed violations', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p4bt-neg-'))
+    try {
+      cpSync(join(REPO_ROOT, 'data'), join(tmp, 'data'), { recursive: true })
+      cpSync(join(REPO_ROOT, 'content'), join(tmp, 'content'), { recursive: true })
+      const readJsonl = (rel: string): Record<string, unknown>[] =>
+        readFileSync(join(tmp, rel), 'utf-8')
+          .split('\n')
+          .filter((l) => l.trim().length > 0)
+          .map((l) => JSON.parse(l) as Record<string, unknown>)
+      const writeJsonl = (rel: string, rows: readonly Record<string, unknown>[]): void => {
+        writeFileSync(join(tmp, rel), `${rows.map((r) => JSON.stringify(r)).join('\n')}\n`, 'utf-8')
+      }
+
+      // (a) Drop all cargo rows + truncate src-p1002-* below 260
+      const supply = readJsonl('data/software/supply-series.jsonl')
+      const p1001Rows = supply.filter((r) => typeof r.source_id === 'string' && r.source_id.startsWith('src-p1001-'))
+      const p1002Kept = supply
+        .filter(
+          (r) =>
+            typeof r.source_id === 'string' && r.source_id.startsWith('src-p1002-') && r.registry_source !== 'cargo'
+        )
+        .slice(0, 200)
+      // (b) era_class mismatch on 2025/2026 row
+      const aiRow = p1002Kept.find((r) => typeof r.period === 'string' && Number(r.period.slice(0, 4)) >= 2023)
+      if (aiRow) aiRow.era_class = 'pre_ai'
+      // (c) short caveat, advice violation, and global duplicate colliding with a P10.01 row
+      const target = p1002Kept[0]
+      if (target) {
+        target.left_truncation_caveat = 'Short caveat >10 chars.'
+        target.sampling_frame_notes = `${String(target.sampling_frame_notes ?? '')} This is a strong buy price target.`
+      }
+      const p1001Sample = p1001Rows[0]
+      if (p1001Sample) {
+        p1002Kept.push({ ...p1001Sample, record_id: `${String(p1001Sample.record_id)}-p1002-collide` })
+      }
+      writeJsonl('data/software/supply-series.jsonl', [...p1001Rows, ...p1002Kept])
+
+      // (d) bare-root URL with query string (pathname === '/') + synthetic SHA + unreferenced src-p1002-* source
+      const sources = readJsonl('data/observations/sources.jsonl')
+      const synthBase = {
+        canonical_url: 'https://pypi.org/?foo=1',
+        source_kind: 'dataset',
+        title: 'Synthetic Bare-Root Unreferenced Test Source',
+        authors_or_org: 'Test Org',
+        published_at: '2026-01-01'
+      }
+      const synthSha = createHash('sha256').update(JSON.stringify(synthBase)).digest('hex')
+      sources.push({
+        source_id: 'src-p1002-unreferenced-bare-root',
+        ...synthBase,
+        captured_at: '2026-12-30T00:00:00Z',
+        wayback_url: null,
+        license_spdx: 'CC0-1.0',
+        storage_mode: 'metadata_only',
+        content_sha256: synthSha,
+        local_path: null,
+        citation_count: null,
+        citation_velocity_per_yr: null
+      })
+      writeJsonl('data/observations/sources.jsonl', sources)
+
+      // (f) non-src-p1002-* bleed inside Finding #102
+      const findings = readJsonl('data/synthesis/findings.jsonl')
+      const p1002Find = findings.find((r) => r.step_id === 'P10.02')
+      if (p1002Find && Array.isArray(p1002Find.source_ids)) {
+        p1002Find.source_ids = [...p1002Find.source_ids, 'src-p1001-wd-q7397-software']
+      }
+      writeJsonl('data/synthesis/findings.jsonl', findings)
+
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bt coverage violation: expected >= 260'))).toBe(true)
+      expect(
+        rep.errors.some((e) =>
+          e.message.includes('Pass 4bt coverage violation: missing required registry_source "cargo"')
+        )
+      ).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bt era_class boundary violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bt left_truncation_caveat violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bt global duplicate key violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bt non-investment-advice violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bt bare-root URL violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bt zero-synthetic-JSON-SHA guard violation'))).toBe(true)
+      expect(
+        rep.errors.some((e) => e.message.includes('Pass 4bt zero-unreferenced src-p1002-* linkage violation'))
+      ).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bt Finding #102 isolation violation'))).toBe(true)
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }

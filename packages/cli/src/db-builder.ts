@@ -5136,8 +5136,18 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
               OR s.metric_name LIKE '%_median_%'
               OR s.metric_name LIKE '%_share_pct'
             THEN 'cumulative_or_distribution_snapshot'
+            WHEN s.metric_name LIKE '%_stock' THEN 'annual_stock'
             ELSE 'annual_flow'
-          END AS series_kind
+          END AS series_kind,
+          CASE
+            WHEN s.registry_source IN ('github', 'npm', 'pypi', 'cargo', 'rubygems', 'debian_oss')
+              OR s.metric_name LIKE 'swh_%'
+              OR s.metric_name LIKE 'linux_kernel_%'
+            THEN 'package_or_code_volume'
+            WHEN s.registry_source IN ('steam', 'apple_app_store', 'google_play', 'chrome_web_store')
+            THEN 'commercial_app_or_game_storefront'
+            ELSE 'encyclopedic_archival_or_curated_census'
+          END AS supply_layer
         FROM software_supply_series s
         INNER JOIN sources src ON src.source_id = s.source_id
       ),
@@ -5172,16 +5182,22 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
         content_sha256,
         year_int,
         series_kind,
+        supply_layer,
         CASE
           WHEN series_kind = 'cumulative_or_distribution_snapshot' THEN 'snapshot_no_flow'
           WHEN metric_name LIKE 'chm_%' OR metric_name LIKE 'ieee_%' THEN 'curatorial_right_truncated'
           WHEN year_int < 1990 THEN 'pre1990_left_truncated'
           WHEN registry_source = 'internet_archive' AND year_int BETWEEN 2005 AND 2015 THEN 'drm_saas_opacity_band'
+          WHEN (registry_source = 'apple_app_store' AND year_int >= 2017)
+            OR (registry_source = 'google_play' AND year_int >= 2023)
+          THEN 'platform_purge_regime'
+          WHEN registry_source IN ('npm', 'pypi', 'cargo', 'github') AND year_int >= 2023
+          THEN 'registry_spam_or_takedown_wedge'
           WHEN year_int >= 2023 THEN 'ai_era_catalog_divergence'
           ELSE 'standard_observed'
         END AS truncation_risk_class,
         CASE
-          WHEN series_kind = 'annual_flow'
+          WHEN series_kind IN ('annual_flow', 'annual_stock')
             AND prev_year_int = year_int - 1
             AND prev_value IS NOT NULL
             AND prev_value > 0

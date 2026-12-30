@@ -893,3 +893,15 @@
   canonical_targets: ["software_supply_series", "sources"]
   refresh_cadence: quarterly
   caveats: "Zero-auth multi-frame census (P10.01) querying 7 sequential Wikidata SPARQL single-class endpoints (Wikimedia UA; Q21198342 manga series strictly banned; P1733 COUNT(DISTINCT ?item) avoids timeout with ~4.3% multi-year overlap and ~84%-85% 2026 lag), 160 exact Internet Archive Solr rows=0 queries (avoiding beta ES 10-bucket error and legacy archive.org/about/), Gamalytic public API + Valve official Store Search/Steamworks YIR 2024-2025 (never bypassing Cloudflare-403 steamdb.info), 3 CHM static HTML timelines + Wikipedia MediaWiki API List_of_IEEE_Milestones computing subset (CC-BY-SA-4.0; never bypassing WAF-gated ethw.org/ieee.org), and 8 DOI-locked OpenAlex CC0 software-history works. Emits 26 isolated src-p1001-* metadata_only sources (0 URL collisions preserving dup_urls=4) with bilateral truncation caveats and zero cross-registry pooling."
+
+- id: software-census-ecosystems-sources
+  name: "Ring 2C Open-Source, Package Registry & Mobile/Web App Store Annual Supply Series (1991-2026)"
+  tier: A4
+  ring: "2C"
+  auth_mode: none
+  format: "REST JSON + Wayback CDX/id_ CSV/JSON/HTML + PDF (FlateDecode) + Static HTML + MediaWiki JSON + OpenAlex CC0 JSON"
+  license_spdx: "Public-API-Metadata"
+  endpoint_or_url: "https://archive.softwareheritage.org/api/1/stat/counters/?format=json"
+  canonical_targets: ["software_supply_series", "sources"]
+  refresh_cadence: quarterly
+  caveats: "Zero-auth multi-ecosystem census (P10.02) ingesting 10 OSS, package-registry, Linux/Debian, and mobile/web storefront families (1991-2026) via isolated cache buckets (github-search-ecosystems and swh-ecosystems keep P2.01 software-heritage caches untouched). Uses Wayback 20241218135359id_ modulecounts.csv (replacing TLS-broken www.modulecounts.com), non-bare-root replicate.npmjs.com/_all_docs?limit=1 and Wayback pypi.org/ snapshots, SWH ?format=json + 7 Wayback captures (2022 honestly absent), pure-TS node:zlib inflateSync Apple 2022-2024 Transparency PDFs (2025 PDF 404 accepted honestly), AppBrain live JSON, 42matters, chrome-stats.com/stats, ecosyste.ms (CC-BY-SA-4.0), Debian/Linux Wikipedia (CC-BY-SA-4.0), GitHub Search 2008-2026 + Octoverse 2024/2025, and 10 DOI-locked OpenAlex CC0 works. Emits 49 isolated non-bare-root src-p1002-* metadata_only sources (0 URL collisions preserving dup_urls=4) with zero cross-methodology splicing. Academic economic research only; never investment advice."

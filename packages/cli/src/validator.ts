@@ -18190,6 +18190,430 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     }
   }
 
+  // Pass 4bt: P10.02 Ring 2C OSS, Package Registry & Mobile/Web App Store Annual Supply Series (6 mechanical guards)
+  const p4btSources = parsed.sources.filter(
+    (r) => typeof r.source_id === 'string' && r.source_id.startsWith('src-p1002-')
+  )
+  const p4btSeries = parsed.software_supply_series.filter(
+    (r) => typeof r.source_id === 'string' && r.source_id.startsWith('src-p1002-')
+  )
+  const p4btFindings = parsed.synthesis_findings.filter((r) => r.step_id === 'P10.02')
+  if (p4btSources.length > 0 || p4btSeries.length > 0 || p4btFindings.length > 0) {
+    const p4btHexShaRe = /^[0-9a-f]{64}$/
+    const p4btRepeatedShaRe = /^(.)\1{63}$/
+    const p4btBashDollarRe = /(?:^|[\s(])[+-]?\.\d+[BMKT]\b/
+    const p4btLocalUriRe = /file:\/\/\/(?:Users|home)\//i
+    const p4btAdviceRe =
+      /\b(?:buy rating|price target|strong buy|guaranteed return|stock pick|portfolio recommendation)\b|(?<!\b(?:not|never|no|nor)\s+)(?<!\b(?:financial|trading)\s+or\s+)(?<!non-)\b(?:financial|investment)\s+advice\b/i
+    const p4btRequiredRegistries = [
+      'github',
+      'npm',
+      'pypi',
+      'cargo',
+      'rubygems',
+      'debian_oss',
+      'apple_app_store',
+      'google_play',
+      'chrome_web_store',
+      'other_open_registry'
+    ] as const
+    const p4btRequiredSegments = ['oss_local_first', 'b2b_web_saas', 'games_drm_storefronts'] as const
+    const p4btRequiredEras = ['pre_ai', 'ai_era', 'spanning'] as const
+    const isP4btSnapshot = (metricName: string): boolean =>
+      metricName.endsWith('_cumulative') || metricName.includes('_median_') || metricName.endsWith('_share_pct')
+
+    // Guard 1: Ecosystem coverage (>= 260 src-p1002-* rows, 10 registries, 3 segments, 3 eras, 1991-2026)
+    const p4btRegistriesSeen = new Set<string>()
+    const p4btSegmentsSeen = new Set<string>()
+    const p4btErasSeen = new Set<string>()
+    let p4btMinYear = Number.POSITIVE_INFINITY
+    let p4btMaxYear = Number.NEGATIVE_INFINITY
+    if (p4btSeries.length < 260) {
+      errors.push({
+        pass: 'policy',
+        table: 'software_supply_series',
+        location: loaded.software_supply_series.filePath,
+        message: `Pass 4bt coverage violation: expected >= 260 src-p1002-* software_supply_series rows, got ${p4btSeries.length}`
+      })
+    }
+
+    // Global composite-key uniqueness across ENTIRE software_supply_series table (P10.01 + P10.02)
+    const p4btGlobalKeys = new Set<string>()
+    const p4btGlobalDupReported = new Set<string>()
+    for (const row of parsed.software_supply_series) {
+      const compositeKey = `${String(row.registry_source ?? '')}|${String(row.segment ?? '')}|${String(row.metric_name ?? '')}|${String(row.period ?? '')}`
+      if (p4btGlobalKeys.has(compositeKey)) {
+        if (!p4btGlobalDupReported.has(compositeKey)) {
+          p4btGlobalDupReported.add(compositeKey)
+          errors.push({
+            pass: 'policy',
+            table: 'software_supply_series',
+            location: `${loaded.software_supply_series.filePath}#${String(row.record_id ?? '?')}`,
+            message: `Pass 4bt global duplicate key violation: duplicate (registry_source, segment, metric_name, period) "${compositeKey}"`
+          })
+        }
+      } else {
+        p4btGlobalKeys.add(compositeKey)
+      }
+    }
+
+    // Guard 2 & 3: Era boundaries, bilateral caveats (>= 40 chars) & prose/non-investment-advice hygiene
+    const p4btCitedIds = new Set<string>()
+    for (const row of p4btSeries) {
+      const recId = String(row.record_id ?? '?')
+      const registry = String(row.registry_source ?? '')
+      const segment = String(row.segment ?? '')
+      const era = String(row.era_class ?? '')
+      const period = String(row.period ?? '')
+      const metric = String(row.metric_name ?? '')
+      const sourceId = String(row.source_id ?? '')
+      const samplingNotes = typeof row.sampling_frame_notes === 'string' ? row.sampling_frame_notes.trim() : ''
+      const caveat = typeof row.left_truncation_caveat === 'string' ? row.left_truncation_caveat.trim() : ''
+      const loc = `${loaded.software_supply_series.filePath}#${recId}`
+
+      p4btRegistriesSeen.add(registry)
+      p4btSegmentsSeen.add(segment)
+      p4btErasSeen.add(era)
+      if (sourceId) p4btCitedIds.add(sourceId)
+
+      const yearInt = Number.parseInt(period.slice(0, 4), 10)
+      if (Number.isInteger(yearInt)) {
+        if (yearInt < p4btMinYear) p4btMinYear = yearInt
+        if (yearInt > p4btMaxYear) p4btMaxYear = yearInt
+        const snapshot = isP4btSnapshot(metric)
+        const expectedEra = snapshot ? 'spanning' : yearInt <= 2022 ? 'pre_ai' : 'ai_era'
+        if (era !== expectedEra) {
+          errors.push({
+            pass: 'policy',
+            table: 'software_supply_series',
+            location: loc,
+            message: `Pass 4bt era_class boundary violation: "${recId}" (${metric}, period=${period}) has era_class="${era}", expected "${expectedEra}"`
+          })
+        }
+      }
+
+      if (samplingNotes.length < 40) {
+        errors.push({
+          pass: 'policy',
+          table: 'software_supply_series',
+          location: `${loc}.sampling_frame_notes`,
+          message: `Pass 4bt sampling_frame_notes violation: expected >= 40 chars, got ${samplingNotes.length}`
+        })
+      }
+      if (caveat.length < 40) {
+        errors.push({
+          pass: 'policy',
+          table: 'software_supply_series',
+          location: `${loc}.left_truncation_caveat`,
+          message: `Pass 4bt left_truncation_caveat violation: expected >= 40 chars, got ${caveat.length}`
+        })
+      }
+
+      for (const [field, text] of [
+        ['sampling_frame_notes', samplingNotes],
+        ['left_truncation_caveat', caveat]
+      ] as const) {
+        if (p4btAdviceRe.test(text)) {
+          errors.push({
+            pass: 'policy',
+            table: 'software_supply_series',
+            location: `${loc}.${field}`,
+            message: `Pass 4bt non-investment-advice violation: banned advice phrase in "${field}"`
+          })
+        }
+        if (p4btBashDollarRe.test(text)) {
+          errors.push({
+            pass: 'policy',
+            table: 'software_supply_series',
+            location: `${loc}.${field}`,
+            message: `Pass 4bt prose hygiene violation: bash-$-corrupted token in "${field}"`
+          })
+        }
+      }
+    }
+
+    for (const req of p4btRequiredRegistries) {
+      if (!p4btRegistriesSeen.has(req)) {
+        errors.push({
+          pass: 'policy',
+          table: 'software_supply_series',
+          location: loaded.software_supply_series.filePath,
+          message: `Pass 4bt coverage violation: missing required registry_source "${req}"`
+        })
+      }
+    }
+    for (const req of p4btRequiredSegments) {
+      if (!p4btSegmentsSeen.has(req)) {
+        errors.push({
+          pass: 'policy',
+          table: 'software_supply_series',
+          location: loaded.software_supply_series.filePath,
+          message: `Pass 4bt coverage violation: missing required segment "${req}"`
+        })
+      }
+    }
+    for (const req of p4btRequiredEras) {
+      if (!p4btErasSeen.has(req)) {
+        errors.push({
+          pass: 'policy',
+          table: 'software_supply_series',
+          location: loaded.software_supply_series.filePath,
+          message: `Pass 4bt coverage violation: missing required era_class "${req}"`
+        })
+      }
+    }
+    if (p4btMinYear > 1991 || p4btMaxYear < 2026) {
+      errors.push({
+        pass: 'policy',
+        table: 'software_supply_series',
+        location: loaded.software_supply_series.filePath,
+        message: `Pass 4bt span violation: expected 1991..2026 span, got ${p4btMinYear}..${p4btMaxYear}`
+      })
+    }
+
+    // Guard 6: Paper XII Finding #102 lock (strictly src-p1002-* source isolation)
+    if (p4btFindings.length === 0) {
+      errors.push({
+        pass: 'policy',
+        table: 'synthesis_findings',
+        location: `${loaded.synthesis_findings.filePath}#P10.02`,
+        message: 'Pass 4bt Finding #102 violation: missing synthesis_findings entry for step_id="P10.02"'
+      })
+    }
+    for (const f of p4btFindings) {
+      const fid = String(f.finding_id ?? '?')
+      const loc = `${loaded.synthesis_findings.filePath}#${fid}`
+      const fSrcs = Array.isArray(f.source_ids) ? f.source_ids.filter((v): v is string => typeof v === 'string') : []
+      if (fSrcs.length === 0) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: loc,
+          message: `Pass 4bt Finding #102 violation: "${fid}" has empty source_ids`
+        })
+      }
+      for (const sid of fSrcs) {
+        if (!sid.startsWith('src-p1002-')) {
+          errors.push({
+            pass: 'policy',
+            table: 'synthesis_findings',
+            location: loc,
+            message: `Pass 4bt Finding #102 isolation violation: non-src-p1002-* citation "${sid}" bleeds across adapters`
+          })
+        } else {
+          p4btCitedIds.add(sid)
+        }
+      }
+      const counterEv = typeof f.counter_evidence_and_limits === 'string' ? f.counter_evidence_and_limits.trim() : ''
+      const trigger = typeof f.falsification_trigger === 'string' ? f.falsification_trigger.trim() : ''
+      if (counterEv.length === 0 || trigger.length === 0) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: loc,
+          message: `Pass 4bt Finding #102 violation: "${fid}" missing counter_evidence_and_limits or falsification_trigger`
+        })
+      }
+      for (const field of [
+        'title',
+        'headline_claim',
+        'quantitative_effect_summary',
+        'baseline_or_prior_refuted',
+        'counter_evidence_and_limits',
+        'falsification_trigger'
+      ] as const) {
+        const val = typeof f[field] === 'string' ? f[field] : ''
+        if (p4btAdviceRe.test(val)) {
+          errors.push({
+            pass: 'policy',
+            table: 'synthesis_findings',
+            location: `${loc}.${field}`,
+            message: `Pass 4bt Finding #102 non-investment-advice violation in "${field}"`
+          })
+        }
+        if (p4btBashDollarRe.test(val)) {
+          errors.push({
+            pass: 'policy',
+            table: 'synthesis_findings',
+            location: `${loc}.${field}`,
+            message: `Pass 4bt Finding #102 prose hygiene violation: bash-$-corrupted token in "${field}"`
+          })
+        }
+      }
+    }
+
+    // Guard 4: src-p1002-* provenance, zero dup/strict bare-root URLs (pathname === '/'), non-synthetic SHA, Wave-2-safe storage_mode & 100% linkage
+    if (p4btSources.length < 49) {
+      errors.push({
+        pass: 'policy',
+        table: 'sources',
+        location: loaded.sources.filePath,
+        message: `Pass 4bt source count violation: expected >= 49 src-p1002-* sources, got ${p4btSources.length}`
+      })
+    }
+    const p4btUrlCounts = new Map<string, number>()
+    for (const s of parsed.sources) {
+      const u = typeof s.canonical_url === 'string' ? s.canonical_url : ''
+      if (u) p4btUrlCounts.set(u, (p4btUrlCounts.get(u) ?? 0) + 1)
+    }
+    for (const row of p4btSources) {
+      const sid = String(row.source_id ?? '?')
+      const loc = `${loaded.sources.filePath}#${sid}`
+      const url = typeof row.canonical_url === 'string' ? row.canonical_url : ''
+      if ((p4btUrlCounts.get(url) ?? 0) > 1) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4bt duplicate canonical_url violation: "${url}" appears more than once in sources`
+        })
+      }
+      try {
+        const parsedUrl = new URL(url)
+        if (parsedUrl.pathname === '/') {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message: `Pass 4bt bare-root URL violation: "${url}" has pathname="/"`
+          })
+        }
+      } catch {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4bt invalid canonical_url violation: "${url}"`
+        })
+      }
+      if (typeof row.content_sha256 !== 'string' || !p4btHexShaRe.test(row.content_sha256)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4bt SHA-256 format violation on "${sid}": expected lowercase 64-hex content_sha256`
+        })
+      } else {
+        if (p4btRepeatedShaRe.test(row.content_sha256)) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message: `Pass 4bt repeated-char SHA violation on "${sid}"`
+          })
+        }
+        const syntheticHash = createHash('sha256')
+          .update(
+            JSON.stringify({
+              canonical_url: row.canonical_url,
+              source_kind: row.source_kind,
+              title: row.title,
+              authors_or_org: row.authors_or_org,
+              published_at: row.published_at
+            })
+          )
+          .digest('hex')
+        if (row.content_sha256 === syntheticHash) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message:
+              'Pass 4bt zero-synthetic-JSON-SHA guard violation: content_sha256 matches synthetic JSON.stringify metadata hash'
+          })
+        }
+      }
+      const mode = String(row.storage_mode ?? '')
+      const spdx = String(row.license_spdx ?? '')
+      const allowedMode =
+        mode === 'metadata_only' ||
+        mode === 'structured_digest_only' ||
+        (mode === 'full_markdown_snapshot' && PERMISSIVE_SNAPSHOT_SET.has(spdx))
+      if (!allowedMode) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4bt storage_mode violation: "${sid}" has disallowed storage_mode="${mode}" with license_spdx="${spdx}"`
+        })
+      }
+      if (!p4btCitedIds.has(sid)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4bt zero-unreferenced src-p1002-* linkage violation: "${sid}" is not cited in software_supply_series or Finding #102`
+        })
+      }
+    }
+
+    // Guard 5: Ring 2C P10.02 dossier lock (>= 3,000B, clean encoding/hygiene/advice/portability)
+    const p4btDossierRel = 'content/software/oss-packages-and-app-stores-supply-census.md'
+    const p4btDossierAbs = join(rootDir, p4btDossierRel)
+    if (!existsSync(p4btDossierAbs)) {
+      errors.push({
+        pass: 'policy',
+        table: 'software_supply_series',
+        location: p4btDossierRel,
+        message: `Pass 4bt dossier lock violation: missing "${p4btDossierRel}"`
+      })
+    } else {
+      const text = readFileSync(p4btDossierAbs, 'utf-8')
+      if (Buffer.byteLength(text, 'utf-8') < 3000) {
+        errors.push({
+          pass: 'policy',
+          table: 'software_supply_series',
+          location: p4btDossierRel,
+          message: `Pass 4bt dossier size violation: "${p4btDossierRel}" is under 3,000 bytes`
+        })
+      }
+      if (p4btLocalUriRe.test(text)) {
+        errors.push({
+          pass: 'policy',
+          table: 'software_supply_series',
+          location: p4btDossierRel,
+          message: `Pass 4bt dossier portability violation: local file:// URI in "${p4btDossierRel}"`
+        })
+      }
+      if (text.includes('\uFFFD')) {
+        errors.push({
+          pass: 'policy',
+          table: 'software_supply_series',
+          location: p4btDossierRel,
+          message: `Pass 4bt dossier encoding violation: U+FFFD in "${p4btDossierRel}"`
+        })
+      }
+      for (let i = 0; i < text.length; i += 1) {
+        const code = text.charCodeAt(i)
+        if ((code >= 0 && code <= 8) || code === 11 || code === 12 || (code >= 14 && code <= 31)) {
+          errors.push({
+            pass: 'policy',
+            table: 'software_supply_series',
+            location: p4btDossierRel,
+            message: `Pass 4bt dossier encoding violation: control char 0x${code.toString(16)} in "${p4btDossierRel}"`
+          })
+          break
+        }
+      }
+      if (p4btBashDollarRe.test(text)) {
+        errors.push({
+          pass: 'policy',
+          table: 'software_supply_series',
+          location: p4btDossierRel,
+          message: `Pass 4bt dossier prose hygiene violation: bash-$-corrupted token in "${p4btDossierRel}"`
+        })
+      }
+      if (p4btAdviceRe.test(text)) {
+        errors.push({
+          pass: 'policy',
+          table: 'software_supply_series',
+          location: p4btDossierRel,
+          message: `Pass 4bt dossier non-investment-advice violation: banned advice phrase in "${p4btDossierRel}"`
+        })
+      }
+    }
+  }
+
   const totalRows = Object.values(counts).reduce((acc, n) => acc + n, 0)
 
   return {
