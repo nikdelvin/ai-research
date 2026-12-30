@@ -470,12 +470,12 @@
 
 | Entity ID | file_present_and_size | compliance_banner | portability_and_encoding | drift_and_hygiene_clean | index_linked |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `content/evolutionary-dynamics/README.md` | 31,614 B | Scope + Restraint banner | clean | clean | self-index (7 docs + 16 ms + inv) |
-| `content/evolutionary-dynamics/neuromodulatory-loops-and-equilibria-catalog.md` | 116,088 B | Scope + Restraint banner | clean | clean | content/evolutionary-dynamics/README.md |
+| `content/evolutionary-dynamics/README.md` | 31,619 B | Scope + Restraint banner | clean | clean | self-index (7 docs + 16 ms + inv) |
+| `content/evolutionary-dynamics/neuromodulatory-loops-and-equilibria-catalog.md` | 116,114 B | Scope + Restraint banner | clean | clean | content/evolutionary-dynamics/README.md |
 | `content/evolutionary-dynamics/conserved-neuromodulatory-drive-loops.md` | 17,048 B | Scope + Restraint banner | clean | clean | content/evolutionary-dynamics/README.md |
 | `content/evolutionary-dynamics/performative-niche-construction-framework.md` | 40,297 B | Scope + Restraint banner | clean | clean | content/evolutionary-dynamics/README.md |
 | `content/evolutionary-dynamics/power-ess-vs-cooperative-equilibria.md` | 29,404 B | Scope + Restraint banner | clean | clean | content/evolutionary-dynamics/README.md |
 | `content/evolutionary-dynamics/structural-non-moralism-frontier-ai-capital.md` | 28,194 B | Scope + Restraint banner | clean | clean | content/evolutionary-dynamics/README.md |
 | `content/evolutionary-dynamics/replicator-dynamics-and-niche-lock-in.md` | 23,042 B | Scope + Restraint banner | clean | clean | content/evolutionary-dynamics/README.md |
-| `content/evolutionary-dynamics/preregistered-power-equilibria-forecasts.md` | 21,842 B | Scope + Restraint banner | clean | clean | content/evolutionary-dynamics/README.md |
+| `content/evolutionary-dynamics/preregistered-power-equilibria-forecasts.md` | 21,854 B | Scope + Restraint banner | clean | clean | content/evolutionary-dynamics/README.md |
 

@@ -1,5 +1,6 @@
+import { Database } from 'bun:sqlite'
 import { describe, expect, test } from 'bun:test'
-import { existsSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import {
   analyzePowerEquilibria,
@@ -219,5 +220,202 @@ describe('P9.05 live SQLite analyzePowerEquilibria integration', () => {
     const text = formatPowerEquilibriaReport(report)
     expect(text).toContain('pooledPowerEquilibriumScore: null')
     expect(text).toContain('Granovetter (1978)')
+  })
+
+  test('Phase 9 Red-Team R3 (D1/D2): catalog §1.2 summary table & §3 profile flags match live v_power_equilibria_panel 21/21 and Ring 3D headers stay synced post-R1-R2', () => {
+    if (!existsSync(DB_PATH)) return
+
+    type PanelRow = {
+      readonly case_id: string
+      readonly domain_scale: string
+      readonly equilibrium_polarity: string
+      readonly lm_lock_in_degree: string
+      readonly gamma_timescale_bucket: string
+      readonly statutory_or_sanction_flag: number
+      readonly oscillatory_or_contested_flag: number
+      readonly polarity_score: number
+      readonly org_count: number
+      readonly source_count: number
+    }
+
+    const db = new Database(DB_PATH, { readonly: true })
+    let dbRows: PanelRow[] = []
+    try {
+      dbRows = db
+        .query<PanelRow, []>(
+          'SELECT case_id, domain_scale, equilibrium_polarity, lm_lock_in_degree, gamma_timescale_bucket, statutory_or_sanction_flag, oscillatory_or_contested_flag, polarity_score, org_count, source_count FROM v_power_equilibria_panel ORDER BY scale_order ASC, polarity_order ASC, case_id ASC'
+        )
+        .all()
+    } finally {
+      db.close()
+    }
+
+    expect(dbRows.length).toBe(21)
+
+    const catalogPath = join(
+      REPO_ROOT,
+      'content',
+      'evolutionary-dynamics',
+      'neuromodulatory-loops-and-equilibria-catalog.md'
+    )
+    const readmePath = join(REPO_ROOT, 'content', 'evolutionary-dynamics', 'README.md')
+    const forecastsPath = join(
+      REPO_ROOT,
+      'content',
+      'evolutionary-dynamics',
+      'preregistered-power-equilibria-forecasts.md'
+    )
+
+    const catalogText = readFileSync(catalogPath, 'utf-8')
+    const readmeText = readFileSync(readmePath, 'utf-8')
+    const forecastsText = readFileSync(forecastsPath, 'utf-8')
+
+    // D1: parse and verify all 21 §1.2 Quick Navigation Matrix rows 1:1 against live View #73
+    const sec12Start = catalogText.indexOf('### 1.2 ')
+    expect(sec12Start).toBeGreaterThan(-1)
+    const sec12End = catalogText.indexOf('\n---\n', sec12Start)
+    expect(sec12End).toBeGreaterThan(sec12Start)
+    const sec12Text = catalogText.slice(sec12Start, sec12End)
+
+    const tableRowRe =
+      /^\|\s*\d+\s*\|\s*\[`([^`]+)`\]\(#([^)]+)\)\s*\|\s*`([^`]+)`\s*\|\s*`([^`]+)`\s*\|\s*`([^`]+)`\s*\|\s*`([^`]+)`\s*\|\s*`(\d+)`\s*\|\s*`(\d+)`\s*\|\s*`(\d+)`\s*\|\s*`(\d+)`\s*\|$/gm
+    const tableMatches = Array.from(sec12Text.matchAll(tableRowRe))
+    expect(tableMatches.length).toBe(21)
+
+    const tableStatutoryTotals: Record<string, number> = {
+      power_ess_lock_in: 0,
+      cooperative_or_commons_equilibrium: 0,
+      contested_mixed_regime: 0
+    }
+    const tableOscillatoryTotals: Record<string, number> = {
+      power_ess_lock_in: 0,
+      cooperative_or_commons_equilibrium: 0,
+      contested_mixed_regime: 0
+    }
+
+    for (let i = 0; i < dbRows.length; i += 1) {
+      const dbRow = dbRows[i]
+      const m = tableMatches[i]
+      expect(dbRow).toBeDefined()
+      expect(m).toBeDefined()
+      if (!dbRow || !m) continue
+
+      const caseId = m[1] ?? ''
+      const anchor = m[2] ?? ''
+      const scale = m[3] ?? ''
+      const polarity = m[4] ?? ''
+      const lm = m[5] ?? ''
+      const gamma = m[6] ?? ''
+      const statFlag = Number(m[7] ?? '-1')
+      const oscFlag = Number(m[8] ?? '-1')
+      const orgCount = Number(m[9] ?? '-1')
+      const sourceCount = Number(m[10] ?? '-1')
+
+      expect(anchor).toBe(caseId)
+      expect(caseId).toBe(dbRow.case_id)
+      expect(scale).toBe(dbRow.domain_scale)
+      expect(polarity).toBe(dbRow.equilibrium_polarity)
+      expect(lm).toBe(dbRow.lm_lock_in_degree)
+      expect(gamma).toBe(dbRow.gamma_timescale_bucket)
+      expect(statFlag).toBe(dbRow.statutory_or_sanction_flag)
+      expect(oscFlag).toBe(dbRow.oscillatory_or_contested_flag)
+      expect(orgCount).toBe(dbRow.org_count)
+      expect(sourceCount).toBe(dbRow.source_count)
+
+      tableStatutoryTotals[polarity] = (tableStatutoryTotals[polarity] ?? 0) + statFlag
+      tableOscillatoryTotals[polarity] = (tableOscillatoryTotals[polarity] ?? 0) + oscFlag
+    }
+
+    expect(tableStatutoryTotals).toEqual({
+      power_ess_lock_in: 0,
+      cooperative_or_commons_equilibrium: 4,
+      contested_mixed_regime: 3
+    })
+    expect(tableOscillatoryTotals).toEqual({
+      power_ess_lock_in: 1,
+      cooperative_or_commons_equilibrium: 0,
+      contested_mixed_regime: 7
+    })
+
+    // D1: parse and verify all 21 §3 individual profile blocks 1:1 against live View #73
+    const profileStartRe =
+      /^- \*\*Case ID\*\*: `(case-[^`]+)` · \*\*Domain Scale\*\*: `([^`]+)` · \*\*Equilibrium Polarity\*\*: `([^`]+)`/gm
+    const profileStarts = Array.from(catalogText.matchAll(profileStartRe))
+    expect(profileStarts.length).toBe(21)
+
+    const profileStatutoryTotals: Record<string, number> = {
+      power_ess_lock_in: 0,
+      cooperative_or_commons_equilibrium: 0,
+      contested_mixed_regime: 0
+    }
+    const profileOscillatoryTotals: Record<string, number> = {
+      power_ess_lock_in: 0,
+      cooperative_or_commons_equilibrium: 0,
+      contested_mixed_regime: 0
+    }
+
+    for (let i = 0; i < dbRows.length; i += 1) {
+      const dbRow = dbRows[i]
+      const startMatch = profileStarts[i]
+      expect(dbRow).toBeDefined()
+      expect(startMatch).toBeDefined()
+      if (!dbRow || !startMatch) continue
+
+      const blockStart = startMatch.index ?? 0
+      const nextStart = profileStarts[i + 1]?.index ?? catalogText.indexOf('\n---\n', blockStart)
+      const block = catalogText.slice(blockStart, nextStart > blockStart ? nextStart : catalogText.length)
+
+      const caseId = startMatch[1] ?? ''
+      const scale = startMatch[2] ?? ''
+      const polarity = startMatch[3] ?? ''
+
+      const flagsMatch = block.match(
+        /^- \*\*View `#73` Structural Flags\*\*: `lm_lock_in_degree = ([^`]+)` · `gamma_timescale_bucket = ([^`]+)` · `statutory_or_sanction_flag = (\d+)` · `oscillatory_or_contested_flag = (\d+)` · `polarity_score = (-?\d+)`$/m
+      )
+      const orgMatch = block.match(/^- \*\*Post-W1 Linked Organizations \(`(\d+)`\)\*\*:/m)
+      const srcMatch = block.match(/^- \*\*Primary Source Digests \(`(\d+)`\)\*\*:/m)
+
+      expect(flagsMatch).not.toBeNull()
+      expect(orgMatch).not.toBeNull()
+      expect(srcMatch).not.toBeNull()
+      if (!flagsMatch || !orgMatch || !srcMatch) continue
+
+      const statFlag = Number(flagsMatch[3] ?? '-1')
+      const oscFlag = Number(flagsMatch[4] ?? '-1')
+
+      expect(caseId).toBe(dbRow.case_id)
+      expect(scale).toBe(dbRow.domain_scale)
+      expect(polarity).toBe(dbRow.equilibrium_polarity)
+      expect(flagsMatch[1] ?? '').toBe(dbRow.lm_lock_in_degree)
+      expect(flagsMatch[2] ?? '').toBe(dbRow.gamma_timescale_bucket)
+      expect(statFlag).toBe(dbRow.statutory_or_sanction_flag)
+      expect(oscFlag).toBe(dbRow.oscillatory_or_contested_flag)
+      expect(Number(flagsMatch[5] ?? '99')).toBe(dbRow.polarity_score)
+      expect(Number(orgMatch[1] ?? '-1')).toBe(dbRow.org_count)
+      expect(Number(srcMatch[1] ?? '-1')).toBe(dbRow.source_count)
+
+      profileStatutoryTotals[polarity] = (profileStatutoryTotals[polarity] ?? 0) + statFlag
+      profileOscillatoryTotals[polarity] = (profileOscillatoryTotals[polarity] ?? 0) + oscFlag
+    }
+
+    expect(profileStatutoryTotals).toEqual({
+      power_ess_lock_in: 0,
+      cooperative_or_commons_equilibrium: 4,
+      contested_mixed_regime: 3
+    })
+    expect(profileOscillatoryTotals).toEqual({
+      power_ess_lock_in: 1,
+      cooperative_or_commons_equilibrium: 0,
+      contested_mixed_regime: 7
+    })
+
+    // D2: all 3 Ring 3D status headers stay synced to Post-Wave 1–4 & R1–R2 (0.9.0-phase9)
+    expect(catalogText).toContain('Post-Wave 1–4 & R1–R2, `0.9.0-phase9`')
+    expect(catalogText).not.toContain('Post-Wave 1–3')
+    expect(readmeText).toContain('Post-Wave 1–4 & R1–R2, `0.9.0-phase9`')
+    expect(readmeText).not.toContain('Post-Wave 1–4 & R1,')
+    expect(forecastsText).toContain('Post-Convergence Waves `1–4` & R1–R2 Fixes, `0.9.0-phase9`')
+    expect(forecastsText).toContain('**Red-Team R1–R2** fixes are complete')
+    expect(forecastsText).not.toContain('& R1 Fix')
   })
 })

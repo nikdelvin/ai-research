@@ -6,7 +6,7 @@
 > - **Goldwater-Rule & Two-Layer Accountability Separation**: Zero clinical or psychiatric characterizations are assigned to any named individual, executive, or organization. Explaining structural incentive loops never substitutes for or weakens statutory, fiduciary, disclosure, or antitrust accountability.
 > - **Zero Scalar Pooling**: Neither `v_neuromodulatory_loops` (`#71`) nor `v_power_equilibria_panel` (`#73`) computes any composite scalar index (`pooledPowerEquilibriumScore: null`).
 > - **Academic Non-Investment-Advice**: All corporate, capital-market, antitrust, open-weight, and treaty profiles are strictly reproducible academic research anchored in public registries and OpenAlex `CC0-1.0` records — never financial, trading, or portfolio guidance.
-> - **Live Canonical Snapshot (`2026-12-30`, Post-Wave 1–3)**: `10 / 10` `neuromodulatory_loops` (`7/7` classes, `4/4` conservation tiers `2/5/1/2`) · `21 / 21` `niche_construction_equilibria` (`7/7/7` polarities, `6/6` scales, `18/18` full-factorial cells, **`15/15` modern institutional cases org-linked** + `6/6` biological/cultural `[]`) · `16` Wave 1 Ring 3D `milestones` (`2017–2024`) · `357` canonical `orgs` (incl. `+7` Wave 1 stewards) · `319` Phase 9 sources (`2,932 / 2,932 = 100.0%` global local `.md`, `0` open-cards / `319` grounded digests).
+> - **Live Canonical Snapshot (`2026-12-30`, Post-Wave 1–4 & R1–R2, `0.9.0-phase9`)**: `10 / 10` `neuromodulatory_loops` (`7/7` classes, `4/4` conservation tiers `2/5/1/2`) · `21 / 21` `niche_construction_equilibria` (`7/7/7` polarities, `6/6` scales, `18/18` full-factorial cells, **`15/15` modern institutional cases org-linked** + `6/6` biological/cultural `[]`) · `16` Wave 1 Ring 3D `milestones` (`2017–2024`) · `357` canonical `orgs` (incl. `+7` Wave 1 stewards) · `319` Phase 9 sources (`2,932 / 2,932 = 100.0%` global local `.md`, `0` open-cards / `319` grounded digests).
 
 ---
 
@@ -36,7 +36,7 @@
 | 1 | [`case-primate-dominance-rhp-ess`](#case-primate-dominance-rhp-ess) | `biological_primate` | `power_ess_lock_in` | `2nd_degree` | `medium` | `0` | `0` | `0` | `4` |
 | 2 | [`case-nowak-five-rules-reciprocity`](#case-nowak-five-rules-reciprocity) | `biological_primate` | `cooperative_or_commons_equilibrium` | `counter_lock_in` | `medium` | `0` | `0` | `0` | `5` |
 | 3 | [`case-reverse-dominance-third-party-sanctions`](#case-reverse-dominance-third-party-sanctions) | `biological_primate` | `contested_mixed_regime` | `2nd_degree` | `medium` | `1` | `1` | `0` | `5` |
-| 4 | [`case-hereditary-elite-olson-sclerosis`](#case-hereditary-elite-olson-sclerosis) | `cultural_intergenerational` | `power_ess_lock_in` | `3rd_degree` | `slow` | `1` | `0` | `0` | `5` |
+| 4 | [`case-hereditary-elite-olson-sclerosis`](#case-hereditary-elite-olson-sclerosis) | `cultural_intergenerational` | `power_ess_lock_in` | `3rd_degree` | `slow` | `0` | `0` | `0` | `5` |
 | 5 | [`case-ostrom-polycentric-cpr-commons`](#case-ostrom-polycentric-cpr-commons) | `cultural_intergenerational` | `cooperative_or_commons_equilibrium` | `counter_lock_in` | `slow` | `1` | `0` | `0` | `5` |
 | 6 | [`case-mertonian-science-vs-publisher-enclosure`](#case-mertonian-science-vs-publisher-enclosure) | `cultural_intergenerational` | `contested_mixed_regime` | `3rd_degree` | `slow` | `0` | `1` | `0` | `3` |
 | 7 | [`case-dual-class-founder-voting-entrenchment`](#case-dual-class-founder-voting-entrenchment) | `corporate_capital_markets` | `power_ess_lock_in` | `3rd_degree` | `slow` | `0` | `0` | `6` | `4` |
@@ -53,7 +53,7 @@
 | 18 | [`case-moloch-multipolar-ai-arms-race`](#case-moloch-multipolar-ai-arms-race) | `geopolitical_multipolar` | `power_ess_lock_in` | `3rd_degree` | `fast` | `0` | `0` | `7` | `4` |
 | 19 | [`case-montreal-iaea-cern-verification-treaties`](#case-montreal-iaea-cern-verification-treaties) | `geopolitical_multipolar` | `cooperative_or_commons_equilibrium` | `counter_lock_in` | `slow` | `1` | `0` | `3` | `5` |
 | 20 | [`case-sovereign-silicon-autarky-dual-stack`](#case-sovereign-silicon-autarky-dual-stack) | `geopolitical_multipolar` | `contested_mixed_regime` | `2nd_3rd_mixed` | `slow` | `1` | `1` | `6` | `4` |
-| 21 | [`case-voluntary-ai-summits-vs-race-defection`](#case-voluntary-ai-summits-vs-race-defection) | `geopolitical_multipolar` | `contested_mixed_regime` | `2nd_degree` | `medium` | `1` | `1` | `9` | `4` |
+| 21 | [`case-voluntary-ai-summits-vs-race-defection`](#case-voluntary-ai-summits-vs-race-defection) | `geopolitical_multipolar` | `contested_mixed_regime` | `2nd_degree` | `medium` | `0` | `1` | `9` | `4` |
 
 ---
 
