@@ -17,10 +17,10 @@ const REPO_ROOT = resolve(import.meta.dir, '../../..')
 const SAMPLE_SHA = 'a'.repeat(64).replace(/a$/, 'b')
 
 describe('evolutionary-forecasts adapter (P9.06 Adapter #69)', () => {
-  test('exposes 40 unique src-p906-* specs with zero banned DOI traps', () => {
+  test('exposes 41 unique src-p906-* specs with zero banned DOI traps', () => {
     expect(EVOLUTIONARY_FORECASTS_PROVIDER_ID).toBe('evolutionary-forecasts-sources')
     expect(EVOLUTIONARY_FORECASTS_OPENALEX_SPECS.length).toBe(30)
-    expect(EVOLUTIONARY_FORECASTS_STATUTORY_SPECS.length).toBe(4)
+    expect(EVOLUTIONARY_FORECASTS_STATUTORY_SPECS.length).toBe(5)
     expect(EVOLUTIONARY_FORECASTS_METACULUS_SPECS.length).toBe(6)
 
     const allIds = [
@@ -28,11 +28,17 @@ describe('evolutionary-forecasts adapter (P9.06 Adapter #69)', () => {
       ...EVOLUTIONARY_FORECASTS_STATUTORY_SPECS.map((s) => s.source_id),
       ...EVOLUTIONARY_FORECASTS_METACULUS_SPECS.map((s) => s.source_id)
     ]
-    expect(allIds.length).toBe(40)
-    expect(new Set(allIds).size).toBe(40)
+    expect(allIds.length).toBe(41)
+    expect(new Set(allIds).size).toBe(41)
     for (const sid of allIds) {
       expect(sid.startsWith('src-p906-')).toBe(true)
     }
+
+    expect(EVOLUTIONARY_FORECASTS_STATUTORY_SPECS.some((s) => s.source_id === 'src-p906-de-ag-openai-pbc-2025')).toBe(
+      true
+    )
+    const mc6728 = EVOLUTIONARY_FORECASTS_METACULUS_SPECS.find((s) => s.source_id === 'src-p906-mc-6728-oss-imo-gold')
+    expect(mc6728?.fallbackTitle).toContain('open-source (public-weight)')
 
     const bannedSet = new Set(BANNED_P906_TRAP_DOIS.map((d) => d.toLowerCase()))
     for (const spec of EVOLUTIONARY_FORECASTS_OPENALEX_SPECS) {
@@ -111,7 +117,7 @@ describe('evolutionary-forecasts adapter (P9.06 Adapter #69)', () => {
     expect(res.source.content_sha256).toBeNull()
   })
 
-  test('all 40 canonical URLs have zero collisions with existing non-p906 sources.jsonl rows', () => {
+  test('all 41 canonical URLs have zero collisions with existing non-p906 sources.jsonl rows', () => {
     const existing = loadCanonicalTable(REPO_ROOT, 'sources')
     const existingUrls = new Set<string>()
     for (const row of existing) {
@@ -125,7 +131,7 @@ describe('evolutionary-forecasts adapter (P9.06 Adapter #69)', () => {
       ...EVOLUTIONARY_FORECASTS_STATUTORY_SPECS.map((s) => s.canonicalUrl),
       ...EVOLUTIONARY_FORECASTS_METACULUS_SPECS.map((s) => s.canonicalUrl)
     ]
-    expect(new Set(specUrls).size).toBe(40)
+    expect(new Set(specUrls).size).toBe(41)
     for (const url of specUrls) {
       expect(existingUrls.has(url)).toBe(false)
     }

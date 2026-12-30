@@ -6705,7 +6705,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
         violations.push(`${row.source_id}: matches synthetic JSON.stringify metadata hash`)
       }
     }
-    expect(checked).toBeGreaterThanOrEqual(1851)
+    expect(checked).toBeGreaterThanOrEqual(1852)
     expect(violations).toEqual([])
   })
 
@@ -10537,13 +10537,13 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     )
     expect(worldview.includes('67,579')).toBe(false)
     expect(worldview.includes('`60` SQL views / `61` JSON exports')).toBe(false)
-    expect(worldview).toContain('83,279')
+    expect(worldview).toContain('83,281')
     expect(worldview).toContain('`76` SQL views / `77` JSON exports')
 
     const agency = readFileSync(join(REPO_ROOT, 'content/people/agency-vs-structure-synthesis.md'), 'utf-8')
     expect(agency.includes('`346` orgs · `2,286` sources')).toBe(false)
     expect(agency.includes('currently undergoing hostile red-team revalidation')).toBe(false)
-    expect(agency).toContain('`357` orgs · `2,931` sources')
+    expect(agency).toContain('`357` orgs · `2,932` sources')
     expect(agency).toContain('0.9.0-phase9')
   })
 
@@ -10751,11 +10751,11 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     expect(auditsReadme).toContain('`10` domains, `319` entities, `0 / 1,886` `unfilled_gap`')
     expect(auditsReadme.includes('`0 / 1,856`')).toBe(false)
 
-    expect(roboticsReadme).toContain('`2,931/2,931` repo-wide')
+    expect(roboticsReadme).toContain('`2,932/2,932` repo-wide')
     expect(roboticsReadme.includes('2,389/2,389')).toBe(false)
 
-    expect(peopleReadme).toContain('`2,931 / 2,931` (`100.0%`)')
-    expect(peopleReadme).toContain('`2,653` grounded digests')
+    expect(peopleReadme).toContain('`2,932 / 2,932` (`100.0%`)')
+    expect(peopleReadme).toContain('`2,654` grounded digests')
     expect(peopleReadme.includes('2,389 / 2,389')).toBe(false)
     expect(peopleReadme.includes('`2,112` grounded digests')).toBe(false)
   })
@@ -13272,5 +13272,108 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     )
     expect(p906.includes('Handoff to Convergence Wave 4')).toBe(false)
     expect(p906.includes('Immediate Next Gate — Convergence Wave 4')).toBe(false)
+  })
+
+  test('Phase 9 Red-Team R1 (D2/D3/D4): uniform GFM table pipes across all 8 Ring 3D docs, Delaware DOJ Oct 2025 OpenAI PBC primary attribution, SB 53 Finding #100 retention, dup_urls === 4, and Metaculus #6728 open-source (public-weight) qualifier', () => {
+    const ring3dDocs = [
+      'content/evolutionary-dynamics/README.md',
+      'content/evolutionary-dynamics/neuromodulatory-loops-and-equilibria-catalog.md',
+      'content/evolutionary-dynamics/conserved-neuromodulatory-drive-loops.md',
+      'content/evolutionary-dynamics/performative-niche-construction-framework.md',
+      'content/evolutionary-dynamics/power-ess-vs-cooperative-equilibria.md',
+      'content/evolutionary-dynamics/structural-non-moralism-frontier-ai-capital.md',
+      'content/evolutionary-dynamics/replicator-dynamics-and-niche-lock-in.md',
+      'content/evolutionary-dynamics/preregistered-power-equilibria-forecasts.md'
+    ]
+    const countUnescapedPipes = (line: string): number => line.replace(/\\\|/g, '').split('|').length - 1
+    for (const relPath of ring3dDocs) {
+      const lines = readFileSync(join(REPO_ROOT, relPath), 'utf-8').split(/\r?\n/)
+      let inFence = false
+      let tableHeaderPipes: number | null = null
+      let tableStartLine = 0
+      for (let i = 0; i < lines.length; i += 1) {
+        const line = lines[i] ?? ''
+        const trimmed = line.trimStart()
+        if (trimmed.startsWith('```')) {
+          inFence = !inFence
+          tableHeaderPipes = null
+          continue
+        }
+        if (inFence) continue
+        if (trimmed.startsWith('|')) {
+          const pipes = countUnescapedPipes(trimmed)
+          if (tableHeaderPipes === null) {
+            tableHeaderPipes = pipes
+            tableStartLine = i + 1
+          } else {
+            expect(
+              pipes,
+              `${relPath}:${i + 1} GFM table pipe mismatch (got ${pipes}, expected ${tableHeaderPipes} from header L${tableStartLine})`
+            ).toBe(tableHeaderPipes)
+          }
+        } else {
+          tableHeaderPipes = null
+        }
+      }
+    }
+
+    const readJsonl = (relPath: string): Record<string, unknown>[] =>
+      readFileSync(join(REPO_ROOT, relPath), 'utf-8')
+        .split(/\r?\n/)
+        .filter((l) => l.trim().length > 0)
+        .map((l) => JSON.parse(l) as Record<string, unknown>)
+
+    const sources = readJsonl('data/observations/sources.jsonl')
+    const urlCounts = new Map<string, number>()
+    for (const s of sources) {
+      if (typeof s.canonical_url === 'string') {
+        urlCounts.set(s.canonical_url, (urlCounts.get(s.canonical_url) ?? 0) + 1)
+      }
+    }
+    const dupUrlCount = [...urlCounts.values()].filter((n) => n > 1).length
+    expect(dupUrlCount).toBe(4)
+
+    const deAg = sources.find((s) => s.source_id === 'src-p906-de-ag-openai-pbc-2025')
+    expect(deAg).toBeDefined()
+    expect(String(deAg?.canonical_url ?? '')).toContain('news.delaware.gov')
+    expect(typeof deAg?.content_sha256 === 'string' && /^[a-f0-9]{64}$/.test(deAg.content_sha256)).toBe(true)
+
+    const forecasts = readJsonl('data/audits/forecasts.jsonl')
+    const openaiRetro = forecasts.find((f) => f.forecast_id === 'fcst-retro-p9-openai-nonprofit-hold-2025')
+    expect(openaiRetro?.source_id).toBe('src-p906-de-ag-openai-pbc-2025')
+    expect(openaiRetro?.source_id).not.toBe('src-p906-ca-sb53-2025')
+
+    const findings = readJsonl('data/synthesis/findings.jsonl')
+    const finding100 = findings.find((f) => f.step_id === 'P9.06')
+    const f100Sources = Array.isArray(finding100?.source_ids) ? (finding100.source_ids as string[]) : []
+    expect(f100Sources.includes('src-p906-ca-sb53-2025')).toBe(true)
+    expect(f100Sources.includes('src-p906-de-ag-openai-pbc-2025')).toBe(true)
+
+    const sb53Digest = readFileSync(join(REPO_ROOT, 'content/sources/digests/p906-ca-sb53-2025.md'), 'utf-8')
+    expect(sb53Digest).toContain('**Total Linked Rows**: `1`')
+    const deAgDigest = readFileSync(join(REPO_ROOT, 'content/sources/digests/p906-de-ag-openai-pbc-2025.md'), 'utf-8')
+    expect(deAgDigest).toContain('**Total Linked Rows**: `2`')
+
+    for (const fid of ['fcst-pre-p9-ow-imo-gold-2030', 'fcst-mc-6728-oss-imo-gold-2030'] as const) {
+      const row = forecasts.find((f) => f.forecast_id === fid)
+      const qText = String(row?.question_text ?? '').toLowerCase()
+      const thresh = String(row?.resolution_threshold ?? '').toLowerCase()
+      const crit = String(row?.resolution_criteria_summary ?? '').toLowerCase()
+      expect(qText.includes('open-source') && qText.includes('public-weight')).toBe(true)
+      expect(thresh.includes('open-source') && thresh.includes('public-weight')).toBe(true)
+      expect(crit.includes('open-source') || crit.includes('public')).toBe(true)
+    }
+
+    const p906Doc = readFileSync(
+      join(REPO_ROOT, 'content/evolutionary-dynamics/preregistered-power-equilibria-forecasts.md'),
+      'utf-8'
+    )
+    const imoLine = p906Doc.split(/\r?\n/).find((l) => l.includes('fcst-pre-p9-ow-imo-gold-2030')) ?? ''
+    expect(imoLine.toLowerCase().includes('open-source') && imoLine.toLowerCase().includes('public-weight')).toBe(true)
+
+    const mc6728Digest = readFileSync(join(REPO_ROOT, 'content/sources/digests/p906-mc-6728-oss-imo-gold.md'), 'utf-8')
+    expect(
+      mc6728Digest.toLowerCase().includes('open-source') && mc6728Digest.toLowerCase().includes('public-weight')
+    ).toBe(true)
   })
 })

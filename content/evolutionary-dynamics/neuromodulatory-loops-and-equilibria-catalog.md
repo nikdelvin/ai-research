@@ -6,7 +6,7 @@
 > - **Goldwater-Rule & Two-Layer Accountability Separation**: Zero clinical or psychiatric characterizations are assigned to any named individual, executive, or organization. Explaining structural incentive loops never substitutes for or weakens statutory, fiduciary, disclosure, or antitrust accountability.
 > - **Zero Scalar Pooling**: Neither `v_neuromodulatory_loops` (`#71`) nor `v_power_equilibria_panel` (`#73`) computes any composite scalar index (`pooledPowerEquilibriumScore: null`).
 > - **Academic Non-Investment-Advice**: All corporate, capital-market, antitrust, open-weight, and treaty profiles are strictly reproducible academic research anchored in public registries and OpenAlex `CC0-1.0` records — never financial, trading, or portfolio guidance.
-> - **Live Canonical Snapshot (`2026-12-30`, Post-Wave 1–3)**: `10 / 10` `neuromodulatory_loops` (`7/7` classes, `4/4` conservation tiers `2/5/1/2`) · `21 / 21` `niche_construction_equilibria` (`7/7/7` polarities, `6/6` scales, `18/18` full-factorial cells, **`15/15` modern institutional cases org-linked** + `6/6` biological/cultural `[]`) · `16` Wave 1 Ring 3D `milestones` (`2017–2024`) · `357` canonical `orgs` (incl. `+7` Wave 1 stewards) · `318` Phase 9 sources (`2,931 / 2,931 = 100.0%` global local `.md`, `0` open-cards / `318` grounded digests).
+> - **Live Canonical Snapshot (`2026-12-30`, Post-Wave 1–3)**: `10 / 10` `neuromodulatory_loops` (`7/7` classes, `4/4` conservation tiers `2/5/1/2`) · `21 / 21` `niche_construction_equilibria` (`7/7/7` polarities, `6/6` scales, `18/18` full-factorial cells, **`15/15` modern institutional cases org-linked** + `6/6` biological/cultural `[]`) · `16` Wave 1 Ring 3D `milestones` (`2017–2024`) · `357` canonical `orgs` (incl. `+7` Wave 1 stewards) · `319` Phase 9 sources (`2,932 / 2,932 = 100.0%` global local `.md`, `0` open-cards / `319` grounded digests).
 
 ---
 
@@ -221,7 +221,7 @@
 ### 4. Hereditary Wealth Persistence, Elite Capture & Olson Institutional Sclerosis {#case-hereditary-elite-olson-sclerosis}
 
 - **Case ID**: `case-hereditary-elite-olson-sclerosis` · **Domain Scale**: `cultural_intergenerational` · **Equilibrium Polarity**: `power_ess_lock_in` · **Evidence Tier**: `E4_EMPIRICAL_FORENSIC`
-- **View `#73` Structural Flags**: `lm_lock_in_degree = 3rd_degree` · `gamma_timescale_bucket = slow` · `statutory_or_sanction_flag = 1` · `oscillatory_or_contested_flag = 0` · `polarity_score = -1`
+- **View `#73` Structural Flags**: `lm_lock_in_degree = 3rd_degree` · `gamma_timescale_bucket = slow` · `statutory_or_sanction_flag = 0` · `oscillatory_or_contested_flag = 0` · `polarity_score = -1`
 - **Linked Ring Codes (`2`)**: `3D`, `3` · **Linked Mechanisms (`1`)**: `mech-performative-niche-construction-power-ess`
 - **Post-W1 Linked Organizations (`0`)**: *None (`[]` — non-corporate biological/cultural scale)*
 - **Performative Feedback Mechanism**: Liebowitz-Margolis 3rd-degree lock-in at slow intergenerational timescale gamma: concentrated incumbents convert current rents into de facto political influence, statutory rules, educational sorting, and heritable wealth vehicles, altering the institutional game so inequality reproduces across centuries as a stabilizing theta_PS equilibrium until exogenous systemic shock.
@@ -476,7 +476,7 @@
 ### 21. Voluntary AI Safety Summits, RSP Pledges & Hardware-Enabled Compute Verification {#case-voluntary-ai-summits-vs-race-defection}
 
 - **Case ID**: `case-voluntary-ai-summits-vs-race-defection` · **Domain Scale**: `geopolitical_multipolar` · **Equilibrium Polarity**: `contested_mixed_regime` · **Evidence Tier**: `E3_LEGAL_REGULATORY_RECORD`
-- **View `#73` Structural Flags**: `lm_lock_in_degree = 2nd_degree` · `gamma_timescale_bucket = medium` · `statutory_or_sanction_flag = 1` · `oscillatory_or_contested_flag = 1` · `polarity_score = 0`
+- **View `#73` Structural Flags**: `lm_lock_in_degree = 2nd_degree` · `gamma_timescale_bucket = medium` · `statutory_or_sanction_flag = 0` · `oscillatory_or_contested_flag = 1` · `polarity_score = 0`
 - **Linked Ring Codes (`3`)**: `3D`, `3B`, `4` · **Linked Mechanisms (`2`)**: `mech-performative-niche-construction-power-ess`, `mech-founder-concentration-governance-drift`
 - **Post-W1 Linked Organizations (`9`)**: `openai` (OpenAI), `anthropic` (Anthropic), `google-deepmind` (Google DeepMind), `meta-ai` (Meta AI (Meta Platforms)), `xai` (xAI), `uk-aisi` (UK AI Security Institute (AISI)), `nist` (National Institute of Standards and Technology (NIST)), `european-commission` (European Commission), `un-ga` (United Nations General Assembly)
 - **Performative Feedback Mechanism**: Liebowitz-Margolis 2nd-degree contested regime at medium 1-2 yr summit/RSP timescale gamma: voluntary frontier safety commitments and government safety institutes temporarily raise coordination norms, yet remain non-binding under commercial racing pressure, oscillating between cooperative summit pledges and quiet threshold softening unless anchored to verifiable compute-governance mechanisms.

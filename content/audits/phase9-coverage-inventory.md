@@ -1,17 +1,17 @@
 # Phase 9 (Ring 3D — Paper IX) 7-Domain Epistemic Coverage Inventory & Zero-Gap Audit
 
-> **Total Audited Cells**: `2,493` across `7` Phase 9 domains (`418` entities)  
-> **Epistemic Totals**: Populated `2405` (`96.5%`) · Not Applicable `80` (`3.2%`) · Undisclosed Proprietary `0` (`0%`) · Unreported `8` (`0.3%`) · **Unfilled Gap: `0 / 2,493` (`0%`)**  
-> **Compliance & Scope**: Aggregates all `318` Phase 9 canonical `PrimarySources` (`308/308` OpenAlex-cited scholarly papers = `969,517` cites, `10` non-paper records, `318` grounded digests, `2` honest WAF-403 `null` SHAs [`src-p906-ca-sb53-2025`, `src-p906-mc-38597-us-gov-veto`]), `10` `neuromodulatory_loops`, `21` `niche_construction_equilibria` (`15/15` modern institutional org-linked + `6/6` bio/cultural `[]`), `28` `power_equilibria_and_coordination` `forecasts`, `7` commons/standards/treaty steward `orgs`, `26` coupling rows (`16` milestones + `6` Paper XII `P9.*` findings + `1` mechanism + `3` non-Ring-2 blockers), and `8` `content/evolutionary-dynamics/` Ring 3D Markdown files under strict zero-synthetic-SHA, anti-pop-neuroscience, Goldwater-Rule, Two-Layer Accountability Separation, and academic non-investment-advice rules. Zero Phase 2–8 base-table duplication.
+> **Total Audited Cells**: `2,499` across `7` Phase 9 domains (`419` entities)  
+> **Epistemic Totals**: Populated `2411` (`96.5%`) · Not Applicable `81` (`3.2%`) · Undisclosed Proprietary `0` (`0%`) · Unreported `7` (`0.3%`) · **Unfilled Gap: `0 / 2,499` (`0%`)**  
+> **Compliance & Scope**: Aggregates all `319` Phase 9 canonical `PrimarySources` (`308/308` OpenAlex-cited scholarly papers = `969,517` cites, `11` non-paper records, `319` grounded digests, `2` honest WAF-403 `null` SHAs [`src-p906-ca-sb53-2025`, `src-p906-mc-38597-us-gov-veto`]), `10` `neuromodulatory_loops`, `21` `niche_construction_equilibria` (`15/15` modern institutional org-linked + `6/6` bio/cultural `[]`), `28` `power_equilibria_and_coordination` `forecasts`, `7` commons/standards/treaty steward `orgs`, `26` coupling rows (`16` milestones + `6` Paper XII `P9.*` findings + `1` mechanism + `3` non-Ring-2 blockers), and `8` `content/evolutionary-dynamics/` Ring 3D Markdown files under strict zero-synthetic-SHA, anti-pop-neuroscience, Goldwater-Rule, Two-Layer Accountability Separation, and academic non-investment-advice rules. Zero Phase 2–8 base-table duplication.
 
 ## Domain Summary
 
 | Domain | Entities | Cells | Populated | N/A | Undisclosed Proprietary | Unreported | Unfilled Gap |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Domain A: Phase 9 PrimarySources (318) | 318 | 1908 | 1896 | 10 | 0 | 2 | **0** |
+| Domain A: Phase 9 PrimarySources (319) | 319 | 1914 | 1901 | 11 | 0 | 2 | **0** |
 | Domain B: Conserved Neuromodulatory Drive Loops (10) | 10 | 60 | 60 | 0 | 0 | 0 | **0** |
 | Domain C: Niche Construction & Power Equilibria Cases (21) | 21 | 126 | 120 | 6 | 0 | 0 | **0** |
-| Domain D: Pre-Registered Power Equilibria Forecasts (28) | 28 | 168 | 122 | 41 | 0 | 5 | **0** |
+| Domain D: Pre-Registered Power Equilibria Forecasts (28) | 28 | 168 | 123 | 41 | 0 | 4 | **0** |
 | Domain E: Commons, Standards & Treaty Steward Orgs (7) | 7 | 35 | 28 | 7 | 0 | 0 | **0** |
 | Domain F: Ring 3D Milestones, Findings & Coupling (26) | 26 | 156 | 139 | 16 | 0 | 1 | **0** |
 | Domain G: Ring 3D Dossiers, Catalog & Master Index (8) | 8 | 40 | 40 | 0 | 0 | 0 | **0** |
@@ -20,12 +20,12 @@
 
 | Reason Code | Cells |
 | :--- | ---: |
-| `waf_blocked_403_forecast_source` | 3 |
 | `metaculus_cdf_point_no_binary_ci_band` | 2 |
+| `waf_blocked_403_forecast_source` | 2 |
 | `waf_blocked_403_no_bypass` | 2 |
 | `waf_blocked_403_companion_source` | 1 |
 
-## Domain A: Phase 9 PrimarySources (318) (318 rows)
+## Domain A: Phase 9 PrimarySources (319) (319 rows)
 
 | Entity ID | provenance_grade | local_artifact_md | sha256_integrity | paper_citation_count | license_spdx | published_at |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -317,6 +317,7 @@
 | `src-p906-carlton-waldman-2002` | B_dedicated_primary_url | digest_md | 960cf00eb894 | 524 (15.5 /yr) | CC0-1.0 | 2002-01-01 |
 | `src-p906-casadesus-masanell-2006` | B_dedicated_primary_url | digest_md | d76e1e936008 | 285 (6 /yr) | CC0-1.0 | 2006-06-21 |
 | `src-p906-coe-vaynman-2020-arms` | B_dedicated_primary_url | digest_md | c5001ff69db7 | 97 (22 /yr) | CC0-1.0 | 2019-12-18 |
+| `src-p906-de-ag-openai-pbc-2025` | B_dedicated_primary_url | digest_md | 9bf747e08b3a | `not_applicable` (n/a (policy_doc)) | All-Rights-Reserved | 2025-10-28 |
 | `src-p906-doj-google-antitrust-2024` | B_dedicated_primary_url | digest_md | ab08c89fc055 | `not_applicable` (n/a (court_docket)) | CC0-1.0 | 2024-08-05 |
 | `src-p906-economides-katsamakas-2006` | B_dedicated_primary_url | digest_md | 773126c278cb | 649 (25.5 /yr) | CC0-1.0 | 2006-06-21 |
 | `src-p906-eurlex-eu-ai-act-2024` | B_dedicated_primary_url | digest_md | d092a2b872f1 | `not_applicable` (n/a (policy_doc)) | CC-BY-4.0 | 2024-07-12 |
@@ -419,7 +420,7 @@
 | `fcst-retro-p9-eu-ai-act-gpai-effective-2025` | p=0.8 | [0.7, 0.9] | cluster-p9-retro-eu-ai-act-2025 | resolved=1 | european-commission | 1b/1r, SHA ok |
 | `fcst-retro-p9-mc-41336-openai-price-cut-2026` | p=0.05 | [0.02, 0.12] | cluster-p9-retro-openai-price-2026 | resolved=0 | metaculus | 1b/1r, SHA ok |
 | `fcst-retro-p9-mc-41343-nvda-china-gpu-2026` | p=0.001 | [0.001, 0.002] | cluster-p9-retro-nvda-china-2026 | resolved=0 | metaculus | 1b/1r, SHA ok |
-| `fcst-retro-p9-openai-nonprofit-hold-2025` | p=0.8 | [0.7, 0.9] | cluster-p9-retro-openai-charter-2025 | resolved=0 | openai | `unreported` (WAF-403 source (local digest ok)) |
+| `fcst-retro-p9-openai-nonprofit-hold-2025` | p=0.8 | [0.7, 0.9] | cluster-p9-retro-openai-charter-2025 | resolved=0 | openai | 2b/2r, SHA ok |
 | `fcst-retro-p9-un-gdc-adoption-2024` | p=0.8 | [0.7, 0.9] | cluster-p9-retro-un-gdc-2024 | resolved=1 | un-ga | 2b/2r, SHA ok |
 
 ## Domain E: Commons, Standards & Treaty Steward Orgs (7) (7 rows)
@@ -459,7 +460,7 @@
 | `find-power-ess-vs-cooperative-commons-equilibria-case-ledger-2026` | P9.03 / cross_ring_paradox | clean | present | trigger + baseline | 86/86 src-p9 SHA-verified | 86 local .md |
 | `find-structural-non-moralism-vs-institutional-accountability-frontier-ai-capital-2026` | P9.04 / policy_or_macro_verdict | clean | present | trigger + baseline | 48/48 src-p9 SHA-verified | 48 local .md |
 | `find-replicator-dynamics-gaussian-tail-selection-and-niche-lock-in-thresholds-2026` | P9.05 / empirical_law | clean | present | trigger + baseline | 40/40 src-p9 SHA-verified | 40 local .md |
-| `find-preregistered-power-equilibria-open-weight-and-coordination-forecasts-2026` | P9.06 / policy_or_macro_verdict | clean | present | trigger + baseline | `unreported` (38/40 src-p9 SHA + 2 WAF-403) | 40 local .md |
+| `find-preregistered-power-equilibria-open-weight-and-coordination-forecasts-2026` | P9.06 / policy_or_macro_verdict | clean | present | trigger + baseline | `unreported` (39/41 src-p9 SHA + 2 WAF-403) | 41 local .md |
 | `mech-performative-niche-construction-power-ess` | mechanism / reinforcing | clean | present | empirically_observed (4b/18p9) | 18/18 src-p9 SHA-verified | 18 total (18 src-p9*) |
 | `blk/adversarial-agentic-security` | blocker / ring 1-2 | clean | bull+bear present | ring 1-2 bidirectional (0 bleed) | 8/8 src-p9 SHA-verified | 83 total (8 src-p9*) |
 | `blk/geopolitical-chokepoint-shock` | blocker / ring 3 | clean | bull+bear present | ring 3 bidirectional (0 bleed) | 8/8 src-p9 SHA-verified | 50 total (8 src-p9*) |
@@ -469,12 +470,12 @@
 
 | Entity ID | file_present_and_size | compliance_banner | portability_and_encoding | drift_and_hygiene_clean | index_linked |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `content/evolutionary-dynamics/README.md` | 31,294 B | Scope + Restraint banner | clean | clean | self-index (7 docs + 16 ms + inv) |
+| `content/evolutionary-dynamics/README.md` | 31,614 B | Scope + Restraint banner | clean | clean | self-index (7 docs + 16 ms + inv) |
 | `content/evolutionary-dynamics/neuromodulatory-loops-and-equilibria-catalog.md` | 116,088 B | Scope + Restraint banner | clean | clean | content/evolutionary-dynamics/README.md |
 | `content/evolutionary-dynamics/conserved-neuromodulatory-drive-loops.md` | 17,048 B | Scope + Restraint banner | clean | clean | content/evolutionary-dynamics/README.md |
 | `content/evolutionary-dynamics/performative-niche-construction-framework.md` | 40,297 B | Scope + Restraint banner | clean | clean | content/evolutionary-dynamics/README.md |
 | `content/evolutionary-dynamics/power-ess-vs-cooperative-equilibria.md` | 29,404 B | Scope + Restraint banner | clean | clean | content/evolutionary-dynamics/README.md |
 | `content/evolutionary-dynamics/structural-non-moralism-frontier-ai-capital.md` | 28,194 B | Scope + Restraint banner | clean | clean | content/evolutionary-dynamics/README.md |
-| `content/evolutionary-dynamics/replicator-dynamics-and-niche-lock-in.md` | 23,030 B | Scope + Restraint banner | clean | clean | content/evolutionary-dynamics/README.md |
-| `content/evolutionary-dynamics/preregistered-power-equilibria-forecasts.md` | 19,200 B | Scope + Restraint banner | clean | clean | content/evolutionary-dynamics/README.md |
+| `content/evolutionary-dynamics/replicator-dynamics-and-niche-lock-in.md` | 23,042 B | Scope + Restraint banner | clean | clean | content/evolutionary-dynamics/README.md |
+| `content/evolutionary-dynamics/preregistered-power-equilibria-forecasts.md` | 19,354 B | Scope + Restraint banner | clean | clean | content/evolutionary-dynamics/README.md |
 

@@ -26,7 +26,7 @@
 | Phase 6 | [Phase 6 (Ring 3B) Epistemic Coverage Inventory](./phase6-coverage-inventory.md) | `inventory:phase6` | `7` domains, `670` entities, `0 / 3,940` `unfilled_gap` |
 | Phase 7 | [Phase 7 (Ring 3A) Epistemic Coverage Inventory](./phase7-coverage-inventory.md) | `inventory:phase7` | `10` domains, `319` entities, `0 / 1,886` `unfilled_gap` |
 | Phase 8 | [Phase 8 (Ring 3C) Epistemic Coverage Inventory](./phase8-coverage-inventory.md) | `inventory:phase8` | `7` domains, `355` entities, `0 / 2,118` `unfilled_gap` |
-| Phase 9 | [Phase 9 (Ring 3D) Epistemic Coverage Inventory](./phase9-coverage-inventory.md) | `inventory:phase9` | `7` domains, `418` entities, `0 / 2,493` `unfilled_gap` |
+| Phase 9 | [Phase 9 (Ring 3D) Epistemic Coverage Inventory](./phase9-coverage-inventory.md) | `inventory:phase9` | `7` domains, `419` entities, `0 / 2,499` `unfilled_gap` |
 
 ---
 

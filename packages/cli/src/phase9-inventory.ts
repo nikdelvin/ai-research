@@ -190,8 +190,7 @@ const FORECAST_NULL_BAND_WHITELIST: ReadonlySet<string> = new Set([
 
 const FORECAST_WAF403_SOURCE_WHITELIST: ReadonlySet<string> = new Set([
   'fcst-mc-38597-us-gov-veto-2027',
-  'fcst-pre-p9-us-gov-veto-frontier-2027',
-  'fcst-retro-p9-openai-nonprofit-hold-2025'
+  'fcst-pre-p9-us-gov-veto-frontier-2027'
 ])
 
 const FINDING_100_ID = 'find-preregistered-power-equilibria-open-weight-and-coordination-forecasts-2026'
@@ -1274,7 +1273,7 @@ export const renderPhase9InventoryMarkdown = (report: Phase9CoverageReport): str
     '',
     `> **Total Audited Cells**: \`${totalStr}\` across \`${report.domains.length}\` Phase 9 domains (\`${totalEntities}\` entities)  `,
     `> **Epistemic Totals**: Populated \`${report.epistemicTotals.populated.count}\` (\`${report.epistemicTotals.populated.pct}%\`) · Not Applicable \`${report.epistemicTotals.not_applicable.count}\` (\`${report.epistemicTotals.not_applicable.pct}%\`) · Undisclosed Proprietary \`${report.epistemicTotals.undisclosed_proprietary.count}\` (\`${report.epistemicTotals.undisclosed_proprietary.pct}%\`) · Unreported \`${report.epistemicTotals.unreported.count}\` (\`${report.epistemicTotals.unreported.pct}%\`) · **Unfilled Gap: \`${report.epistemicTotals.unfilled_gap.count} / ${totalStr}\` (\`${report.epistemicTotals.unfilled_gap.pct}%\`)**  `,
-    '> **Compliance & Scope**: Aggregates all `318` Phase 9 canonical `PrimarySources` (`308/308` OpenAlex-cited scholarly papers = `969,517` cites, `10` non-paper records, `318` grounded digests, `2` honest WAF-403 `null` SHAs [`src-p906-ca-sb53-2025`, `src-p906-mc-38597-us-gov-veto`]), `10` `neuromodulatory_loops`, `21` `niche_construction_equilibria` (`15/15` modern institutional org-linked + `6/6` bio/cultural `[]`), `28` `power_equilibria_and_coordination` `forecasts`, `7` commons/standards/treaty steward `orgs`, `26` coupling rows (`16` milestones + `6` Paper XII `P9.*` findings + `1` mechanism + `3` non-Ring-2 blockers), and `8` `content/evolutionary-dynamics/` Ring 3D Markdown files under strict zero-synthetic-SHA, anti-pop-neuroscience, Goldwater-Rule, Two-Layer Accountability Separation, and academic non-investment-advice rules. Zero Phase 2–8 base-table duplication.',
+    '> **Compliance & Scope**: Aggregates all `319` Phase 9 canonical `PrimarySources` (`308/308` OpenAlex-cited scholarly papers = `969,517` cites, `11` non-paper records, `319` grounded digests, `2` honest WAF-403 `null` SHAs [`src-p906-ca-sb53-2025`, `src-p906-mc-38597-us-gov-veto`]), `10` `neuromodulatory_loops`, `21` `niche_construction_equilibria` (`15/15` modern institutional org-linked + `6/6` bio/cultural `[]`), `28` `power_equilibria_and_coordination` `forecasts`, `7` commons/standards/treaty steward `orgs`, `26` coupling rows (`16` milestones + `6` Paper XII `P9.*` findings + `1` mechanism + `3` non-Ring-2 blockers), and `8` `content/evolutionary-dynamics/` Ring 3D Markdown files under strict zero-synthetic-SHA, anti-pop-neuroscience, Goldwater-Rule, Two-Layer Accountability Separation, and academic non-investment-advice rules. Zero Phase 2–8 base-table duplication.',
     '',
     '## Domain Summary',
     '',

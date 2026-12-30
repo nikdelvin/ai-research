@@ -15,7 +15,7 @@ import {
 const REPO_ROOT = resolve(import.meta.dir, '../../..')
 
 const EXPECTED_DOMAIN_COUNTS: Readonly<Record<string, number>> = {
-  sources: 318,
+  sources: 319,
   neuromodulatory_loops: 10,
   niche_construction_equilibria: 21,
   power_equilibria_forecasts: 28,
@@ -40,15 +40,15 @@ describe('phase9-inventory — 7-domain Phase 9 epistemic coverage & zero-gap lo
     }
   })
 
-  test('live canonical DB achieves 0 unfilled_gap across all 7 Phase 9 domains (418 entities, 2,493 audited cells)', () => {
+  test('live canonical DB achieves 0 unfilled_gap across all 7 Phase 9 domains (419 entities, 2,499 audited cells)', () => {
     const report = buildPhase9CoverageInventory(REPO_ROOT, sharedDbPath)
 
     expect(report.domains.length).toBe(7)
-    expect(report.totalAuditedCells).toBe(2493)
-    expect(report.epistemicTotals.populated.count).toBe(2405)
-    expect(report.epistemicTotals.not_applicable.count).toBe(80)
+    expect(report.totalAuditedCells).toBe(2499)
+    expect(report.epistemicTotals.populated.count).toBe(2411)
+    expect(report.epistemicTotals.not_applicable.count).toBe(81)
     expect(report.epistemicTotals.undisclosed_proprietary.count).toBe(0)
-    expect(report.epistemicTotals.unreported.count).toBe(8)
+    expect(report.epistemicTotals.unreported.count).toBe(7)
     expect(report.epistemicTotals.unfilled_gap.count).toBe(0)
 
     let grandTotal = 0
@@ -66,20 +66,20 @@ describe('phase9-inventory — 7-domain Phase 9 epistemic coverage & zero-gap lo
       grandTotal += d.totalCells
       totalEntities += d.entityCount
     }
-    expect(totalEntities).toBe(418)
-    expect(grandTotal).toBe(2493)
+    expect(totalEntities).toBe(419)
+    expect(grandTotal).toBe(2499)
 
-    // Closed 5-code enum (4 active codes summing to 8 + rate_limited_429_no_bypass parity)
+    // Closed 5-code enum (4 active codes summing to 7 + rate_limited_429_no_bypass parity)
     expect(report.unreportedReasons).toEqual({
       waf_blocked_403_no_bypass: 2,
       metaculus_cdf_point_no_binary_ci_band: 2,
-      waf_blocked_403_forecast_source: 3,
+      waf_blocked_403_forecast_source: 2,
       waf_blocked_403_companion_source: 1
     })
 
     // Domain A strict zero-exemption SHA, local_path, license & dedicated URL lock
     const domainA = report.rows.filter((r) => r.domain === 'sources')
-    expect(domainA.length).toBe(318)
+    expect(domainA.length).toBe(319)
     for (const row of domainA) {
       expect(row.cells.local_artifact_md?.state).toBe('populated')
       expect(row.cells.provenance_grade?.state).toBe('populated')
@@ -99,7 +99,7 @@ describe('phase9-inventory — 7-domain Phase 9 epistemic coverage & zero-gap lo
     // Renderers produce clean Markdown, CSV, and interactive HTML explorer
     const md = renderPhase9InventoryMarkdown(report)
     expect(md).toContain('# Phase 9 (Ring 3D — Paper IX) 7-Domain Epistemic Coverage Inventory & Zero-Gap Audit')
-    expect(md).toContain('Unfilled Gap: `0 / 2,493`')
+    expect(md).toContain('Unfilled Gap: `0 / 2,499`')
 
     // D1 lock: committed inventory Markdown matches freshly compiled SQLite output (timestamp-stripped)
     const stripTimestamps = (s: string): string => s.replace(/^.*Generated.*\d{4}-\d{2}-\d{2}T.*$/gm, '').trimEnd()
@@ -108,7 +108,7 @@ describe('phase9-inventory — 7-domain Phase 9 epistemic coverage & zero-gap lo
 
     const csv = renderPhase9InventoryCsv(report)
     const csvLines = csv.trim().split('\n')
-    expect(csvLines.length).toBe(2494)
+    expect(csvLines.length).toBe(2500)
 
     const html = renderPhase9InventoryHtml(report)
     expect(html).toContain('Phase 9 (Ring 3D) 7-Domain Epistemic Coverage Inventory')

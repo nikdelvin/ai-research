@@ -29,7 +29,7 @@ Our synthesis therefore formalizes **Timing-and-Shape Agency Within a Binding Ph
 | Dimension | Live SQLite Value | Notes / Scope Guard |
 | :--- | :--- | :--- |
 | Canonical Ring 3B Panel | `59 / 59` figures · `117` edges · `81` shifts | Exact `v_figure_agency_structure_panel` row parity (`25` columns) |
-| Organizations / Sources / Registries | `357` orgs · `2,931` sources (`100.0%` local `.md`) · `10` mechanisms · `13` blockers · `5` regimes · `143` forecasts | `18` `src-p606-*` digests (`18/18` HTTP-`200` SHA-256 verified, `dup_urls = 4` exact) |
+| Organizations / Sources / Registries | `357` orgs · `2,932` sources (`100.0%` local `.md`) · `10` mechanisms · `13` blockers · `5` regimes · `143` forecasts | `18` `src-p606-*` digests (`18/18` HTTP-`200` SHA-256 verified, `dup_urls = 4` exact) |
 | Latest Complete Chip Quarter (`2026-Q3`) | `33.2429M` cum. `H100`-eq · `NVIDIA 26.2849M` (`79.07%`) · `$518.87B` cum. priced CapEx | Partial `2026-Q4` (`27.851M`, `100%` `NVIDIA` reporting window) explicitly excluded from share |
 | Interpersonal Graph (`P6.04`) | `55 / 57` (`96.5%`) giant component · Top-5 Brandes `51.4%` · `13/27` (`48.1%`) 1-hop reconsolidation | China control: `0/4` in Western giant component, `0` cross-West edges |
 | Stance-Shift Ledger (`P6.05`) | `consistent=37`, `evolved_openly=20`, `reversed_or_diverged=24` (`59/59 = 100.0%` figs) | `academic_and_public_safety`: `0/12` (`0.0%`) reversed vs. `commercial`: `24/69` (`34.8%`) |

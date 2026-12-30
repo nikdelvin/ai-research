@@ -6,7 +6,7 @@
 > - **Goldwater-Rule & Two-Layer Accountability Separation**: Zero clinical or psychiatric characterizations are attached to any named individual or organization. Explaining competitive or evolutionary equilibrium incentives never substitutes for legal, fiduciary, disclosure, or antitrust accountability.
 > - **Zero Cross-Unit / Cross-Horizon Pooling**: Neither `analyze:power-equilibria` (`pooledPowerEquilibriumScore: null`) nor `score-forecasts` (`ZERO_CROSS_HORIZON_GRAND_MEAN`) computes cross-unit or cross-horizon grand means.
 > - **Academic Non-Investment-Advice**: All analyses of hyperscalers, compute oligopolies, CapEx/D&A ratios, dual-class charters, open-weight competition, and coordination treaties are strictly reproducible academic research — never financial, trading, or portfolio guidance.
-> - **Live Canonical Snapshot (`2026-12-30`, Post-Wave 1–4, `0.9.0-phase9`)**: `83,279` canonical rows across `61 / 67` populated tables (`76` SQL views / `77` JSON exports, `ADAPTER_REGISTRY = 70`) · `6` Ring 3D monographs (`P9.01`–`P9.06`) + `1` dedicated 1:1 catalog (`10/10` loops + `21/21` equilibria) · `4` SQLite views (`#71/#72/#73/#76`) · `3` analytical/audit CLIs (`analyze:power-equilibria`, `score-forecasts`, `inventory:phase9` [`0 / 2,493` `unfilled_gap` — [`phase9-coverage-inventory.md`](../audits/phase9-coverage-inventory.md)], Pass `4br`) · `10` `neuromodulatory_loops` · `21` `niche_construction_equilibria` (`7/7/7`, `6/6` scales, `18/18` cells, **`15/15` modern institutional cases org-linked**) · `28` `power_equilibria_and_coordination` forecasts (`18` prereg + `10` ext, `5` resolved `0.400`, `meanBrier=0.144500`, `BSS=+0.397917`) · `16` Ring 3D milestones (`2017–2024`) · `357` `orgs` (incl. `+7` Wave 1 stewards: `arxiv`, `cern`, `iaea`, `ietf`, `linux-foundation`, `w3c`, `wikimedia-foundation`) · **`318` Phase 9 sources** (`308/308` OpenAlex = **`969,517`** cumulative cites, `10` non-paper, `0` open-cards / `318` grounded digests = **`2,931 / 2,931 = 100.0%` global local `.md`**, `316` SHA-verified + `2` honest WAF-403 `null` SHAs) · **`6` Paper XII findings (`#95–#100`)** · **`mech-performative-niche-construction-power-ess`** upgraded to **`empirically_observed`** (`18` `src-p9*` IDs, `4` blockers).
+> - **Live Canonical Snapshot (`2026-12-30`, Post-Wave 1–4 & R1, `0.9.0-phase9`)**: `83,281` canonical rows across `61 / 67` populated tables (`76` SQL views / `77` JSON exports, `ADAPTER_REGISTRY = 70`) · `6` Ring 3D monographs (`P9.01`–`P9.06`) + `1` dedicated 1:1 catalog (`10/10` loops + `21/21` equilibria) · `4` SQLite views (`#71/#72/#73/#76`) · `3` analytical/audit CLIs (`analyze:power-equilibria`, `score-forecasts`, `inventory:phase9` [`0 / 2,499` `unfilled_gap` — [`phase9-coverage-inventory.md`](../audits/phase9-coverage-inventory.md)], Pass `4br`) · `10` `neuromodulatory_loops` · `21` `niche_construction_equilibria` (`7/7/7`, `6/6` scales, `18/18` cells, **`15/15` modern institutional cases org-linked**) · `28` `power_equilibria_and_coordination` forecasts (`18` prereg + `10` ext, `5` resolved `0.400`, `meanBrier=0.144500`, `BSS=+0.397917`) · `16` Ring 3D milestones (`2017–2024`) · `357` `orgs` (incl. `+7` Wave 1 stewards: `arxiv`, `cern`, `iaea`, `ietf`, `linux-foundation`, `w3c`, `wikimedia-foundation`) · **`319` Phase 9 sources** (`308/308` OpenAlex = **`969,517`** cumulative cites, `11` non-paper, `0` open-cards / `319` grounded digests = **`2,932 / 2,932 = 100.0%` global local `.md`**, `317` SHA-verified + `2` honest WAF-403 `null` SHAs) · **`6` Paper XII findings (`#95–#100`)** · **`mech-performative-niche-construction-power-ess`** upgraded to **`empirically_observed`** (`18` `src-p9*` IDs, `4` blockers).
 
 ---
 
@@ -19,7 +19,7 @@
 | `P9.03` | [Power-ESS vs. Cooperative Equilibria (`21`-Case Ledger)](./power-ess-vs-cooperative-equilibria.md) | `v_niche_construction_equilibria` (`#72`) | `21` cases (`7/7/7`, `6/6` scales, `18/18` cells, `15/15` inst. org-linked), `86/86` `p903` digests (`355,188` cites), Finding `#97` |
 | `P9.04` | [Structural Non-Moralism of Frontier AI Capital](./structural-non-moralism-frontier-ai-capital.md) | Ring 2 × Ring 3B × `#72` | Two-Layer Accountability Separation, `D1–D6`, `48/48` `p904` digests (`217,554` cites), Finding `#98` |
 | **`P9.05`** | **[Replicator Dynamics & Niche Lock-In](./replicator-dynamics-and-niche-lock-in.md)** | **`v_power_equilibria_panel` (`#73`)** | **Coupled ODE + RK4 (`<= 1.79e-9`), Hopf `gamma_Hopf=0.1381`, `F*=1.1958`, `F_esc=6.8553`, `40/40` `p905` digests (`76,775` cites), Finding `#99`** |
-| `P9.06` | [Pre-Registered Power Equilibria Forecasts (`2027–2040+`)](./preregistered-power-equilibria-forecasts.md) | `v_power_equilibria_forecast_scorecard` (`#76`) | `28` Ring 3D forecasts (`18` prereg + `10` ext, `5` resolved `0.400`, `meanBrier=0.144500`, `BSS=+0.397917`), `40/40` `p906` digests (`72,864` cites, `2` WAF `null`), Finding `#100` |
+| `P9.06` | [Pre-Registered Power Equilibria Forecasts (`2027–2040+`)](./preregistered-power-equilibria-forecasts.md) | `v_power_equilibria_forecast_scorecard` (`#76`) | `28` Ring 3D forecasts (`18` prereg + `10` ext, `5` resolved `0.400`, `meanBrier=0.144500`, `BSS=+0.397917`), `41/41` `p906` digests (`72,864` cites, `2` WAF `null`), Finding `#100` |
 | `W3` | [Neuromodulatory Loops (`10/10`) & Equilibria (`21/21`) Catalog](./neuromodulatory-loops-and-equilibria-catalog.md) | `#71`, `#72`, `#73`, `milestones`, `orgs` | Dedicated 1:1 anchored profiles for all `10/10` loops and all `21/21` equilibrium cases with live post-W1 org links & digest cards |
 
 ---
@@ -103,9 +103,9 @@
 
 ---
 
-## 6. Phase 9 Provenance Summary (`318` Sources, `0` Open-Cards / `318` Digests)
+## 6. Phase 9 Provenance Summary (`319` Sources, `0` Open-Cards / `319` Digests)
 
-### 6.1 Exact `318`-Source Phase 9 Breakdown (`100.0%` Local `.md`, `0` Overlap With Phases 3–8)
+### 6.1 Exact `319`-Source Phase 9 Breakdown (`100.0%` Local `.md`, `0` Overlap With Phases 3–8)
 
 | Prefix | Total | OpenAlex-Cited Papers | Cumulative Citations | Open-Cards / Digests | Provenance Notes |
 | :--- | :---: | :---: | ---: | :---: | :--- |
@@ -114,8 +114,8 @@
 | `src-p903-*` | `86` | `86 / 86` | `355,188` | `0 / 86` | `86/86` SHA-verified (`1964–2024`, `21`-case equilibria ledger across `6` scales) |
 | `src-p904-*` | `48` | `48 / 48` | `217,554` | `0 / 48` | `48/48` SHA-verified (`1937–2021`, governance, antitrust, capture & accountability law) |
 | `src-p905-*` | `40` | `40 / 40` | `76,775` | `0 / 40` | `40/40` SHA-verified (`1970–2019`, replicator/ESS, Price–Lande, Granovetter & Hopf math) |
-| `src-p906-*` | `40` | `30 / 40` | `72,864` | `0 / 40` | `38/40` SHA-verified + **`2` honest WAF-403 `null` SHAs** (`ca-sb53-2025`, `mc-38597`); `10` non-paper (`4` statutory/court/UN + `6` Metaculus SSR) |
-| **Total** | **`318`** | **`308 / 308`** | **`969,517`** | **`0 / 318`** | **`316/318` SHA-verified + `2` honest WAF-403 `null` SHAs · `0` `null` `local_path`** |
+| `src-p906-*` | `41` | `30 / 41` | `72,864` | `0 / 41` | `39/41` SHA-verified + **`2` honest WAF-403 `null` SHAs** (`ca-sb53-2025`, `mc-38597`); `11` non-paper (`5` statutory/court/UN/AG + `6` Metaculus SSR) |
+| **Total** | **`319`** | **`308 / 308`** | **`969,517`** | **`0 / 319`** | **`317/319` SHA-verified + `2` honest WAF-403 `null` SHAs · `0` `null` `local_path`** |
 
 ### 6.2 Top-25 OpenAlex-Cited Phase 9 Landmark Papers (out of `308 / 308` Cited Works)
 
@@ -147,20 +147,21 @@
 | 24 | `src-p906-gompers-ishii-metrick-2003` | Corporate Governance and Equity Prices | `2003-02-01` | `CC0-1.0` | `8,691` | `519.0` | [`p906-gompers-ishii-metrick-2003.md`](../sources/digests/p906-gompers-ishii-metrick-2003.md) |
 | 25 | `src-p906-brier-1950-score` | VERIFICATION OF FORECASTS EXPRESSED IN TERMS OF PROBABILITY | `1950-01-01` | `CC0-1.0` | `8,590` | `1594.5` | [`p906-brier-1950-score.md`](../sources/digests/p906-brier-1950-score.md) |
 
-### 6.3 Complete Non-Paper Primary & Forecasting Baseline Records (`10` `src-p906-*` Rows)
+### 6.3 Complete Non-Paper Primary & Forecasting Baseline Records (`11` `src-p906-*` Rows)
 
 | `#` | `source_id` | Kind | Title | Published | License | SHA-12 | Digest Card |
 | :---: | :--- | :--- | :--- | :---: | :--- | :---: | :--- |
 | 1 | `src-p906-ca-sb53-2025` | `policy_doc` | California Senate Bill 53 (2025-2026): Transparency in Frontier Artificial Intelligence Act | `2025-09-29` | `CC0-1.0` | *null* (WAF-403) | [`p906-ca-sb53-2025.md`](../sources/digests/p906-ca-sb53-2025.md) |
-| 2 | `src-p906-doj-google-antitrust-2024` | `court_docket` | Department of Justice Prevails in Landmark Antitrust Case Against Google (Search Monopoly Ruling) | `2024-08-05` | `CC0-1.0` | `ab08c89fc055` | [`p906-doj-google-antitrust-2024.md`](../sources/digests/p906-doj-google-antitrust-2024.md) |
-| 3 | `src-p906-eurlex-eu-ai-act-2024` | `policy_doc` | Regulation (EU) 2024/1689 of the European Parliament and of the Council (Artificial Intelligence Act) | `2024-07-12` | `CC-BY-4.0` | `d092a2b872f1` | [`p906-eurlex-eu-ai-act-2024.md`](../sources/digests/p906-eurlex-eu-ai-act-2024.md) |
-| 4 | `src-p906-mc-16005-iphone-search` | `dataset` | Metaculus #16005: When will iPhones have a default search provider other than Google? (SSR snapshot) | `2023-04-17` | `All-Rights-Reserved` | `d9e20d076a09` | [`p906-mc-16005-iphone-search.md`](../sources/digests/p906-mc-16005-iphone-search.md) |
-| 5 | `src-p906-mc-38597-us-gov-veto` | `dataset` | Metaculus #38597: US government veto on frontier AI deployment by 2028 (SSR snapshot) | `2025-06-09` | `All-Rights-Reserved` | *null* (WAF-403) | [`p906-mc-38597-us-gov-veto.md`](../sources/digests/p906-mc-38597-us-gov-veto.md) |
-| 6 | `src-p906-mc-41336-openai-price-cut` | `dataset` | Metaculus #41336: Will OpenAI API token prices fall before March 14, 2026? (SSR snapshot) | `2025-12-27` | `All-Rights-Reserved` | `109d84fb057c` | [`p906-mc-41336-openai-price-cut.md`](../sources/digests/p906-mc-41336-openai-price-cut.md) |
-| 7 | `src-p906-mc-41343-nvidia-china-gpu` | `dataset` | Metaculus #41343: Will any NVIDIA GPUs better than the H200 be allowed to be exported to China before March 14, 2026? (SSR snapshot) | `2025-12-29` | `All-Rights-Reserved` | `c3a629a9e6a2` | [`p906-mc-41343-nvidia-china-gpu.md`](../sources/digests/p906-mc-41343-nvidia-china-gpu.md) |
-| 8 | `src-p906-mc-45465-ow-cyber-2027` | `dataset` | Metaculus #45465: Will an open weight AI model achieve Mythos-level cyber capabilities before July 2027? (SSR snapshot) | `2026-09-04` | `All-Rights-Reserved` | `34881bdf6e52` | [`p906-mc-45465-ow-cyber-2027.md`](../sources/digests/p906-mc-45465-ow-cyber-2027.md) |
-| 9 | `src-p906-mc-6728-oss-imo-gold` | `dataset` | Metaculus #6728: When will an open-source AI win a Gold Medal in the International Math Olympiad? (SSR snapshot) | `2021-03-04` | `All-Rights-Reserved` | `1c224b9add7c` | [`p906-mc-6728-oss-imo-gold.md`](../sources/digests/p906-mc-6728-oss-imo-gold.md) |
-| 10 | `src-p906-un-global-digital-compact-2024` | `policy_doc` | United Nations Global Digital Compact (Pact for the Future Annex I) | `2024-09-22` | `All-Rights-Reserved` | `410ae05fca99` | [`p906-un-global-digital-compact-2024.md`](../sources/digests/p906-un-global-digital-compact-2024.md) |
+| 2 | `src-p906-de-ag-openai-pbc-2025` | `policy_doc` | AG Jennings Completes Review of OpenAI Recapitalization (Delaware DOJ Statement of No Objection, Oct 28, 2025) | `2025-10-28` | `All-Rights-Reserved` | `9bf747e08b3a` | [`p906-de-ag-openai-pbc-2025.md`](../sources/digests/p906-de-ag-openai-pbc-2025.md) |
+| 3 | `src-p906-doj-google-antitrust-2024` | `court_docket` | Department of Justice Prevails in Landmark Antitrust Case Against Google (Search Monopoly Ruling) | `2024-08-05` | `CC0-1.0` | `ab08c89fc055` | [`p906-doj-google-antitrust-2024.md`](../sources/digests/p906-doj-google-antitrust-2024.md) |
+| 4 | `src-p906-eurlex-eu-ai-act-2024` | `policy_doc` | Regulation (EU) 2024/1689 of the European Parliament and of the Council (Artificial Intelligence Act) | `2024-07-12` | `CC-BY-4.0` | `d092a2b872f1` | [`p906-eurlex-eu-ai-act-2024.md`](../sources/digests/p906-eurlex-eu-ai-act-2024.md) |
+| 5 | `src-p906-mc-16005-iphone-search` | `dataset` | Metaculus #16005: When will iPhones have a default search provider other than Google? (SSR snapshot) | `2023-04-17` | `All-Rights-Reserved` | `d9e20d076a09` | [`p906-mc-16005-iphone-search.md`](../sources/digests/p906-mc-16005-iphone-search.md) |
+| 6 | `src-p906-mc-38597-us-gov-veto` | `dataset` | Metaculus #38597: US government veto on frontier AI deployment by 2028 (SSR snapshot) | `2025-06-09` | `All-Rights-Reserved` | *null* (WAF-403) | [`p906-mc-38597-us-gov-veto.md`](../sources/digests/p906-mc-38597-us-gov-veto.md) |
+| 7 | `src-p906-mc-41336-openai-price-cut` | `dataset` | Metaculus #41336: Will OpenAI API token prices fall before March 14, 2026? (SSR snapshot) | `2025-12-27` | `All-Rights-Reserved` | `109d84fb057c` | [`p906-mc-41336-openai-price-cut.md`](../sources/digests/p906-mc-41336-openai-price-cut.md) |
+| 8 | `src-p906-mc-41343-nvidia-china-gpu` | `dataset` | Metaculus #41343: Will any NVIDIA GPUs better than the H200 be allowed to be exported to China before March 14, 2026? (SSR snapshot) | `2025-12-29` | `All-Rights-Reserved` | `c3a629a9e6a2` | [`p906-mc-41343-nvidia-china-gpu.md`](../sources/digests/p906-mc-41343-nvidia-china-gpu.md) |
+| 9 | `src-p906-mc-45465-ow-cyber-2027` | `dataset` | Metaculus #45465: Will an open weight AI model achieve Mythos-level cyber capabilities before July 2027? (SSR snapshot) | `2026-09-04` | `All-Rights-Reserved` | `34881bdf6e52` | [`p906-mc-45465-ow-cyber-2027.md`](../sources/digests/p906-mc-45465-ow-cyber-2027.md) |
+| 10 | `src-p906-mc-6728-oss-imo-gold` | `dataset` | Metaculus #6728: When will an open-source AI win a Gold Medal in the International Math Olympiad? (SSR snapshot) | `2021-03-04` | `All-Rights-Reserved` | `1c224b9add7c` | [`p906-mc-6728-oss-imo-gold.md`](../sources/digests/p906-mc-6728-oss-imo-gold.md) |
+| 11 | `src-p906-un-global-digital-compact-2024` | `policy_doc` | United Nations Global Digital Compact (Pact for the Future Annex I) | `2024-09-22` | `All-Rights-Reserved` | `410ae05fca99` | [`p906-un-global-digital-compact-2024.md`](../sources/digests/p906-un-global-digital-compact-2024.md) |
 
 ---
 

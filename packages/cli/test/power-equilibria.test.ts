@@ -172,6 +172,18 @@ describe('P9.05 live SQLite analyzePowerEquilibria integration', () => {
       7
     )
     expect(report.casePanel.filter((r) => r.equilibrium_polarity === 'contested_mixed_regime').length).toBe(7)
+    expect(
+      report.casePanel.find((r) => r.case_id === 'case-voluntary-ai-summits-vs-race-defection')
+        ?.statutory_or_sanction_flag
+    ).toBe(0)
+    expect(
+      report.casePanel.find((r) => r.case_id === 'case-hereditary-elite-olson-sclerosis')?.statutory_or_sanction_flag
+    ).toBe(0)
+    expect(report.statutoryFlagByPolarity).toEqual({
+      power_ess_lock_in: 0,
+      cooperative_or_commons_equilibrium: 4,
+      contested_mixed_regime: 3
+    })
 
     expect(report.ring2Capital.ttmCapexUsdB).toBeCloseTo(709.807, 2)
     expect(report.ring2Capital.ttmCapexToDaRatio).toBeCloseTo(3.77, 1)

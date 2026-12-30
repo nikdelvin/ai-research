@@ -24,8 +24,8 @@
 
 ### Pre-Registered Power Equilibria & Coordination Forecasts (`forecasts`)
 
-- `fcst-pre-p9-ow-imo-gold-2030` (forecaster: `ai_research_preregistered`, horizon: `2029_2030`, prob: `0.72`): Will an AI system meet the Metaculus #6728 IMO gold-medal criterion on or before February 6, 2030 (paired with Metaculus #6728)?
-- `fcst-mc-6728-oss-imo-gold-2030` (forecaster: `metaculus_community`, horizon: `2029_2030`, prob: `0.8855`): External Baseline (Metaculus #6728 CDF at 2030-02-06): Cumulative probability that an AI wins an IMO gold medal by Feb 6, 2030.
+- `fcst-pre-p9-ow-imo-gold-2030` (forecaster: `ai_research_preregistered`, horizon: `2029_2030`, prob: `0.72`): Will an open-source (public-weight) AI system meet the Metaculus #6728 IMO gold-medal criterion on or before February 6, 2030 (paired with Metaculus #6728)?
+- `fcst-mc-6728-oss-imo-gold-2030` (forecaster: `metaculus_community`, horizon: `2029_2030`, prob: `0.8855`): External Baseline (Metaculus #6728 CDF at 2030-02-06): Cumulative probability that an open-source (public-weight) AI wins an IMO gold medal by Feb 6, 2030.
 
 ### Paper XII Synthesis Findings (`synthesis_findings`)
 

@@ -4947,7 +4947,11 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
         END AS gamma_timescale_bucket,
         CASE
           WHEN LOWER(performative_feedback_mechanism || ' ' || dominant_strategy_description || ' ' || empirical_indicator_summary) LIKE '%sanction%'
-            OR LOWER(performative_feedback_mechanism || ' ' || dominant_strategy_description || ' ' || empirical_indicator_summary) LIKE '%statutory%'
+            OR (
+              LOWER(performative_feedback_mechanism || ' ' || dominant_strategy_description || ' ' || empirical_indicator_summary) LIKE '%statutory%'
+              AND LOWER(performative_feedback_mechanism || ' ' || dominant_strategy_description || ' ' || empirical_indicator_summary) NOT LIKE '%forestall%statutory%'
+              AND LOWER(performative_feedback_mechanism || ' ' || dominant_strategy_description || ' ' || empirical_indicator_summary) NOT LIKE '%political influence, statutory rules%'
+            )
             OR LOWER(performative_feedback_mechanism || ' ' || dominant_strategy_description || ' ' || empirical_indicator_summary) LIKE '%decree%'
             OR LOWER(performative_feedback_mechanism || ' ' || dominant_strategy_description || ' ' || empirical_indicator_summary) LIKE '%antitrust%'
             OR LOWER(performative_feedback_mechanism || ' ' || dominant_strategy_description || ' ' || empirical_indicator_summary) LIKE '%treaty%'

@@ -123,7 +123,7 @@ This formalizes why *symbolic, under-calibrated penalties can perform strictly w
 
 Every closed-form scenario is cross-checked by deterministic fixed-step RK4 integration (`dt = 0.05`, `800` steps for fixed-point scenarios, `2,400` steps for Hopf cycles):
 
-| Scenario | Closed-Form Phase | $x^*$ / $x_{\text{crit}}$ | $\gamma_{\text{Hopf}}$ | RK4 Final $x$ | RK4 Amp. | $|x_{\text{RK4}} - x_{\text{exact}}|$ |
+| Scenario | Closed-Form Phase | $x^*$ / $x_{\text{crit}}$ | $\gamma_{\text{Hopf}}$ | RK4 Final $x$ | RK4 Amp. | $\lvert x_{\text{RK4}} - x_{\text{exact}} \rvert$ |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
 | 1. Power-ESS Lock-In ($F = 0$) | `power_ess_lock_in` | `null` | `null` | `0.000000` | `0.2000` | `1.06e-17` |
 | 2. Bistable Tipping Lock-In (below $x_{\text{crit}}$) | `bistable_tipping` | `0.333333` | `null` | `0.000000` | `0.2000` | `1.79e-09` |
@@ -141,7 +141,7 @@ SQLite **View `#73 v_power_equilibria_panel`** projects all `21` `P9.03` equilib
 
 - **Liebowitz–Margolis Lock-In Degree × Polarity**: `3rd_degree` = `5` `power_ess_lock_in` / `1` `contested_mixed_regime` / `0` `cooperative`; `2nd_3rd_mixed` = `1` `contested`; `2nd_degree` = `2` `power_ess` / `4` `contested`; `1st_degree` = `1` `cooperative`; `counter_lock_in` = `6` `cooperative` / `1` `contested` (*DeepSeek/Qwen open-weight margin squeeze*).
 - **Timescale $\gamma$ × Polarity**: `fast` = `2/2/2`, `medium` = `3/3/2`, `slow` = `2/2/2`, `coupled_slow_fast` = `1` `contested` (*antitrust breakups vs. reverse-acquihire*).
-- **Statutory / Sanction Flag**: `power_ess_lock_in = 1`, `cooperative = 4`, `contested = 4`. **Oscillatory / Contested Flag**: `power_ess_lock_in = 1`, `cooperative = 0`, `contested = 7`.
+- **Statutory / Sanction Flag**: `power_ess_lock_in = 0`, `cooperative = 4`, `contested = 3`. **Oscillatory / Contested Flag**: `power_ess_lock_in = 1`, `cooperative = 0`, `contested = 7`.
 
 **Read-Only Cross-Ring Anchors (Direct Live Analyzer Invocations)**:
 - **Ring 2 (`analyzeMacroDebt`)**: 5-hyperscaler True-TTM CapEx **`$709.807B`** (`3.77×` D&A `$188.466B`), latest-Q annualized CapEx **`$930.992B`**, uncommenced `ASC 842` leases **`$1,278.752B`**, exact net off-BS contingent pool **`$271.096B`** (`8` rows, `exactMatch: true`), `tier3Pv70ToEbitda: 2.60×`, `tier4NominalToEbitda: 3.14×`.

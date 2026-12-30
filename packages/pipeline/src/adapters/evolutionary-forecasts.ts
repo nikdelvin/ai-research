@@ -337,7 +337,7 @@ export const EVOLUTIONARY_FORECASTS_OPENALEX_SPECS: readonly EvolutionaryForecas
 ]
 
 /**
- * 4 official statutory, antitrust, and international-treaty primary records (HTTP 200 verified).
+ * 5 official statutory, antitrust, and international-treaty primary records (HTTP 200 verified).
  * Excludes HTTP-404 FTC AI-partnerships URL honestly.
  */
 export const EVOLUTIONARY_FORECASTS_STATUTORY_SPECS: readonly EvolutionaryForecastsStatutorySpec[] = [
@@ -388,6 +388,19 @@ export const EVOLUTIONARY_FORECASTS_STATUTORY_SPECS: readonly EvolutionaryForeca
     fallbackPublishedAt: '2024-09-22',
     slug: 'statutory-un-global-digital-compact-2024',
     extension: 'html'
+  },
+  {
+    source_id: 'src-p906-de-ag-openai-pbc-2025',
+    sourceKind: 'policy_doc',
+    canonicalUrl: 'https://news.delaware.gov/2025/10/28/ag-jennings-completes-review-of-openai-recapitalization/',
+    waybackUrl: null,
+    licenseSpdx: 'All-Rights-Reserved',
+    title:
+      'AG Jennings Completes Review of OpenAI Recapitalization (Delaware DOJ Statement of No Objection, Oct 28, 2025)',
+    authorsOrOrg: 'Delaware Department of Justice (Office of the Attorney General)',
+    fallbackPublishedAt: '2025-10-28',
+    slug: 'statutory-de-ag-openai-pbc-2025',
+    extension: 'html'
   }
 ]
 
@@ -410,7 +423,7 @@ export const EVOLUTIONARY_FORECASTS_METACULUS_SPECS: readonly CognitionForecasts
     questionId: 6728,
     canonicalUrl: 'https://www.metaculus.com/questions/6728/date-ai-wins-imo-gold-medal/',
     apiUrl: 'https://www.metaculus.com/api/posts/6728/',
-    fallbackTitle: 'Metaculus #6728: Date AI wins IMO gold medal (SSR snapshot)',
+    fallbackTitle: 'Metaculus #6728: Date an open-source (public-weight) AI wins IMO gold medal (SSR snapshot)',
     fallbackPublishedAt: '2021-03-04',
     slug: 'metaculus-6728'
   },
@@ -712,14 +725,14 @@ const fetchMetaculusSource = async (
 
 /**
  * Builds zero-auth Ring 3D P9.06 Adapter #69 emitting sources only:
- * 30 DOI-locked OpenAlex CC0 works (1950-2019), 4 official statutory/antitrust/treaty
+ * 30 DOI-locked OpenAlex CC0 works (1950-2019), 5 official statutory/antitrust/treaty
  * primary records, and 6 live-paced Metaculus SSR HTML snapshots.
  */
 export const buildEvolutionaryForecastsAdapter = (): SyncAdapter => ({
   id: 'evolutionary-forecasts',
   providerId: EVOLUTIONARY_FORECASTS_PROVIDER_ID,
   description:
-    'P9.06 Ring 3D power-equilibria, open-weight & coordination forecasts source corpus (30 OpenAlex CC0 + 4 statutory/antitrust/treaty + 6 paced Metaculus SSR; sources only)',
+    'P9.06 Ring 3D power-equilibria, open-weight & coordination forecasts source corpus (30 OpenAlex CC0 + 5 statutory/antitrust/treaty + 6 paced Metaculus SSR; sources only)',
   ring: '3D',
   paperId: 'paper_9',
   requiredEnvVars: [],
@@ -752,6 +765,7 @@ export const buildEvolutionaryForecastsAdapter = (): SyncAdapter => ({
         'justice-gov',
         'ca-leginfo',
         'un-org',
+        'delaware-doj',
         'metaculus-ssr',
         EVOLUTIONARY_FORECASTS_PROVIDER_ID
       ],

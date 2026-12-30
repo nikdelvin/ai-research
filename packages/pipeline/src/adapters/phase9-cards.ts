@@ -16,9 +16,9 @@ export const PHASE9_CARDS_USER_AGENT = 'ai-research/0.1 (+https://github.com/nik
 const PHASE9_DIGEST_OWNERSHIP_MARKER = 'generated deterministically by `phase9-cards`'
 
 /**
- * Strictly empty: 0 / 318 Phase 9 sources are native Markdown documents
- * (308 OpenAlex JSON API payloads, 4 statutory/court/UN HTML web pages, and
- * 6 proprietary Metaculus SSR HTML pages). All 318 are emitted strictly as
+ * Strictly empty: 0 / 319 Phase 9 sources are native Markdown documents
+ * (308 OpenAlex JSON API payloads, 5 statutory/court/UN/AG HTML web pages, and
+ * 6 proprietary Metaculus SSR HTML pages). All 319 are emitted strictly as
  * grounded metadata-only digests under `content/sources/digests/`.
  */
 export const PHASE9_VERBATIM_OPEN_CARD_URLS: Readonly<Record<string, string>> = {}
@@ -349,7 +349,7 @@ export const createPhase9CardsAdapter = (): SyncAdapter => ({
   id: 'phase9-cards',
   providerId: 'phase9-cards',
   description:
-    'Phase 9 (Ring 3D) Source Provenance, 318 Grounded Digests & Preserved OpenAlex CC0 Citations and .cache/raw/ SHA-256',
+    'Phase 9 (Ring 3D) Source Provenance, 319 Grounded Digests & Preserved OpenAlex CC0 Citations and .cache/raw/ SHA-256',
   ring: '3D',
   paperId: 'paper_9',
   run: async (ctx: SyncContext) => {

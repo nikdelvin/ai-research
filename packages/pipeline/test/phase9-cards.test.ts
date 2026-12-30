@@ -20,11 +20,11 @@ import { preserveCanonicalSourceEnrichments } from '../src/staging.ts'
 const REPO_ROOT = resolve(import.meta.dir, '../../..')
 
 describe('phase9-cards adapter helpers, boundaries & staging preservation', () => {
-  test('PHASE9_VERBATIM_OPEN_CARD_URLS is empty (0 native Markdown documents across 318 Ring 3D sources)', () => {
+  test('PHASE9_VERBATIM_OPEN_CARD_URLS is empty (0 native Markdown documents across 319 Ring 3D sources)', () => {
     expect(Object.keys(PHASE9_VERBATIM_OPEN_CARD_URLS)).toEqual([])
   })
 
-  test('computePhase9SourceIds and computePhase9CardsTargetIds both cover 318 sources strictly disjoint from Phases 3-8', () => {
+  test('computePhase9SourceIds and computePhase9CardsTargetIds both cover 319 sources strictly disjoint from Phases 3-8', () => {
     const p3 = computePhase3SourceIds(REPO_ROOT)
     const p4 = computePhase4SourceIds(REPO_ROOT)
     const p5 = computePhase5SourceIds(REPO_ROOT)
@@ -40,12 +40,13 @@ describe('phase9-cards adapter helpers, boundaries & staging preservation', () =
     expect(p6.size).toBe(326)
     expect(p7.size).toBe(109)
     expect(p8.size).toBe(219)
-    expect(p9.size).toBe(318)
-    expect(targets.size).toBe(318)
+    expect(p9.size).toBe(319)
+    expect(targets.size).toBe(319)
 
     for (const sid of [
       'src-p901-schultz-1997',
       'src-p906-ca-sb53-2025',
+      'src-p906-de-ag-openai-pbc-2025',
       'src-p906-mc-38597-us-gov-veto',
       'src-p906-eurlex-eu-ai-act-2024'
     ]) {
