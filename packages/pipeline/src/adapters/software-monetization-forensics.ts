@@ -929,7 +929,8 @@ const SEC_ERROR_STUB_RE =
  * Validates an European Commission Presscorner JSON API payload (avoiding Angular SPA shell HTML).
  */
 export const parseEcPresscornerDocument = (
-  rawJsonText: string
+  rawJsonText: string,
+  expectedRef = 'IP/23/3777'
 ): { readonly reference: string; readonly bytes: number } => {
   const bytes = Buffer.byteLength(rawJsonText, 'utf-8')
   if (bytes < 500) {
@@ -939,10 +940,10 @@ export const parseEcPresscornerDocument = (
   if (!parsed || typeof parsed !== 'object') {
     throw new Error('EC Presscorner JSON payload must be a non-null object')
   }
-  if (!rawJsonText.includes('IP/23/3777')) {
-    throw new Error('EC Presscorner JSON payload missing expected reference "IP/23/3777"')
+  if (!rawJsonText.includes(expectedRef)) {
+    throw new Error(`EC Presscorner JSON payload missing expected reference "${expectedRef}"`)
   }
-  return { reference: 'IP/23/3777', bytes }
+  return { reference: expectedRef, bytes }
 }
 
 /**

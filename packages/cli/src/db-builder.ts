@@ -5275,6 +5275,40 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
       LEFT JOIN orgs o ON o.id = c.vendor_org_id
       ORDER BY c.segment ASC, c.release_year ASC, c.product_id ASC
     `
+  },
+  {
+    name: 'v_digital_ownership_revocation_events',
+    sql: `
+      CREATE VIEW v_digital_ownership_revocation_events AS
+      SELECT
+        p.event_id,
+        p.date,
+        CAST(SUBSTR(p.date, 1, 4) AS INTEGER) AS year_int,
+        p.country_iso2,
+        p.jurisdiction,
+        p.category,
+        p.friction_domain,
+        CASE
+          WHEN p.friction_domain = 'digital_ownership_eula_revocation' THEN 'eula_lockout_or_shutdown'
+          ELSE 'statutory_or_judicial_countermovement'
+        END AS event_regime,
+        p.impact_direction,
+        p.docket_or_statute_id,
+        p.legal_posture,
+        p.evidence_tier,
+        p.linked_org_ids,
+        json_array_length(COALESCE(p.linked_org_ids, '[]')) AS linked_org_count,
+        p.summary,
+        p.source_id,
+        ps.title AS source_title,
+        ps.canonical_url AS source_url,
+        ps.license_spdx,
+        ps.content_sha256
+      FROM policy_social_events p
+      JOIN sources ps ON ps.source_id = p.source_id
+      WHERE p.category = 'digital_ownership_consumer_law'
+      ORDER BY p.date ASC, p.friction_domain ASC, p.event_id ASC
+    `
   }
 ]
 

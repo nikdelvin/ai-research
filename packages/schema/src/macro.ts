@@ -137,7 +137,8 @@ export const PolicySocialEventSchema = z.object({
     'labor_agreement',
     'liability_law',
     'natural_disaster_climate',
-    'antitrust_merger_ruling'
+    'antitrust_merger_ruling',
+    'digital_ownership_consumer_law'
   ]),
   hazard_class: z
     .enum([
@@ -221,6 +222,8 @@ export const PolicySocialEventSchema = z.object({
       'frontier_ai_safety_governance',
       'identity_deepfake_provenance',
       'autonomous_military_governance',
+      'digital_ownership_eula_revocation',
+      'digital_ownership_statutory_law',
       'not_applicable'
     ])
     .nullable()

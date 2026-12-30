@@ -253,6 +253,10 @@ const isRing1bPolicyEvent = (row: CanonicalRow): boolean =>
   row.category === 'copyright_ruling' ||
   (typeof row.content_modality === 'string' && row.content_modality !== 'infrastructure_non_ip')
 
+const isRing2cPolicyEvent = (row: CanonicalRow): boolean =>
+  row.category === 'digital_ownership_consumer_law' ||
+  (typeof row.source_id === 'string' && row.source_id.startsWith('src-p10'))
+
 const addStringOrArray = (target: Set<string>, value: unknown): void => {
   if (typeof value === 'string' && value.length > 0) {
     target.add(value)
@@ -304,7 +308,7 @@ export const computePhase4SourceIds = (rootDir: string): ReadonlySet<string> => 
     }
   }
   for (const row of loadCanonicalTable(rootDir, 'policy_social_events')) {
-    if (!isRing1bPolicyEvent(row)) addStringOrArray(ids, row.source_id)
+    if (!isRing1bPolicyEvent(row) && !isRing2cPolicyEvent(row)) addStringOrArray(ids, row.source_id)
   }
   for (const row of loadCanonicalTable(rootDir, 'sociology_indicators')) {
     if (
@@ -437,6 +441,9 @@ export const indexAllTableRefs = (rootDir: string): ReadonlyMap<string, Record<R
         ((typeof row.metric_name === 'string' && PHASE7_SOCIOLOGY_METRICS.has(row.metric_name)) ||
           (typeof row.source_id === 'string' && row.source_id.startsWith('src-p7')))
       ) {
+        continue
+      }
+      if (table === 'policy_social_events' && isRing2cPolicyEvent(row)) {
         continue
       }
       if (

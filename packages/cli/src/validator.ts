@@ -1617,6 +1617,62 @@ export const validateDataset = (rootDir: string): ValidationReport => {
       }
     }
 
+    if (category === 'digital_ownership_consumer_law') {
+      if (contentModality !== 'infrastructure_non_ip') {
+        errors.push({
+          pass: 'policy',
+          table: 'policy_social_events',
+          location: loc,
+          message:
+            'digital_ownership_consumer_law events must set content_modality to "infrastructure_non_ip" (protecting v_copyright_litigation_timeline)'
+        })
+      }
+      if (bilateralTheater !== null) {
+        errors.push({
+          pass: 'policy',
+          table: 'policy_social_events',
+          location: loc,
+          message: 'digital_ownership_consumer_law events must set bilateral_theater to null'
+        })
+      }
+      if (hazardClass !== null) {
+        errors.push({
+          pass: 'policy',
+          table: 'policy_social_events',
+          location: loc,
+          message: 'digital_ownership_consumer_law events must set hazard_class to null'
+        })
+      }
+      if (docket === null || posture === null) {
+        errors.push({
+          pass: 'policy',
+          table: 'policy_social_events',
+          location: loc,
+          message: 'digital_ownership_consumer_law events require non-null docket_or_statute_id and legal_posture'
+        })
+      }
+      if (
+        frictionDomain !== 'digital_ownership_eula_revocation' &&
+        frictionDomain !== 'digital_ownership_statutory_law'
+      ) {
+        errors.push({
+          pass: 'policy',
+          table: 'policy_social_events',
+          location: loc,
+          message:
+            'digital_ownership_consumer_law events require friction_domain "digital_ownership_eula_revocation" or "digital_ownership_statutory_law"'
+        })
+      }
+      if (evidenceTier === null) {
+        errors.push({
+          pass: 'policy',
+          table: 'policy_social_events',
+          location: loc,
+          message: 'digital_ownership_consumer_law events require non-null evidence_tier'
+        })
+      }
+    }
+
     if (docket !== null) {
       const tupleKey = `${date}|${docket.toLowerCase()}|${posture ?? '*'}`
       const prevEv = seenPolicyTuples.get(tupleKey)
@@ -20563,6 +20619,445 @@ export const validateDataset = (rootDir: string): ValidationReport => {
         table: 'orgs',
         location: loaded.orgs.filePath,
         message: `Pass 4bx prerequisite regression: expected >= 559 orgs rows, got ${parsed.orgs.length}`
+      })
+    }
+  }
+
+  // Pass 4by: Ring 2C P10.07 Digital Ownership Revocation, Account Bans & Statutory Counter-Movements (6 guards)
+  const p4bySources = parsed.sources.filter(
+    (r) => typeof r.source_id === 'string' && r.source_id.startsWith('src-p1007-')
+  )
+  const p4byEvents = parsed.policy_social_events.filter((r) => r.category === 'digital_ownership_consumer_law')
+  const p4byFindings = parsed.synthesis_findings.filter((r) => r.step_id === 'P10.07')
+  if (p4bySources.length > 0 || p4byEvents.length > 0 || p4byFindings.length > 0) {
+    const p4byHexShaRe = /^[0-9a-f]{64}$/
+    const p4byRepeatedShaRe = /^(.)\1{63}$/
+    const p4byBashDollarRe = /(?:^|[\s(])[+-]?\.\d+[BMKT]\b/
+    const p4byLocalUriRe = /file:\/\/\/(?:Users|home)\//i
+    const p4byAdviceRe =
+      /\b(?:buy rating|price target|strong buy|guaranteed return|stock pick|portfolio recommendation)\b|(?<!\b(?:not|never|no|nor)\s+)(?<!\b(?:financial|trading)\s+or\s+)(?<!non-)\b(?:financial|investment)\s+advice\b/i
+    const p4byOfficialLawHostRe =
+      /leginfo\.legislature\.ca\.gov|publications\.europa\.eu|register\.eci\.ec\.europa\.eu|ec\.europa\.eu|citizens-initiative\.europa\.eu|cdn\.ca9\.uscourts\.gov|law\.justia\.com|law\.cornell\.edu|federalregister\.gov|petition\.parliament\.uk|legislation\.gov\.uk|accc\.gov\.au/i
+    const p4byRequiredMechs = ['mech-digital-ownership-erosion-sovereign-software-backlash'] as const
+    const p4byRequiredBlockers = ['blk/liability-insurability-trust'] as const
+    const p4byRequiredAnchors = [
+      'Steam',
+      'Xbox',
+      'PlayStation',
+      'Ubisoft',
+      'Adobe',
+      'Stop Killing Games',
+      'AB 2426',
+      '2019/770',
+      'Counter-Evidence',
+      'Falsification'
+    ] as const
+
+    const p4byCitedIds = new Set<string>()
+    const p4byFindingCitedIds = new Set<string>()
+    const p4byUrlCounts = new Map<string, number>()
+    for (const s of parsed.sources) {
+      const u = typeof s.canonical_url === 'string' ? s.canonical_url : ''
+      if (u) p4byUrlCounts.set(u, (p4byUrlCounts.get(u) ?? 0) + 1)
+    }
+
+    // Guard 2: >= 31 digital_ownership_consumer_law events (13 EULA/shutdown + 18 statutory/judicial), strict src-p1007-* isolation
+    if (p4byEvents.length < 31) {
+      errors.push({
+        pass: 'policy',
+        table: 'policy_social_events',
+        location: loaded.policy_social_events.filePath,
+        message: `Pass 4by event count violation: expected >= 31 digital_ownership_consumer_law events, got ${p4byEvents.length}`
+      })
+    }
+    let p4byEulaCount = 0
+    let p4byStatuteCount = 0
+    for (const ev of p4byEvents) {
+      const evId = String(ev.event_id ?? '?')
+      const evLoc = `${loaded.policy_social_events.filePath}#${evId}`
+      const sid = typeof ev.source_id === 'string' ? ev.source_id : ''
+      if (!sid.startsWith('src-p1007-')) {
+        errors.push({
+          pass: 'policy',
+          table: 'policy_social_events',
+          location: `${evLoc}.source_id`,
+          message: `Pass 4by policy event isolation violation: non-src-p1007-* source_id "${sid}" bleeds across adapters`
+        })
+      } else {
+        p4byCitedIds.add(sid)
+      }
+      if (ev.content_modality !== 'infrastructure_non_ip') {
+        errors.push({
+          pass: 'policy',
+          table: 'policy_social_events',
+          location: `${evLoc}.content_modality`,
+          message: `Pass 4by modality isolation violation: expected "infrastructure_non_ip", got "${String(ev.content_modality)}"`
+        })
+      }
+      if (ev.friction_domain === 'digital_ownership_eula_revocation') p4byEulaCount += 1
+      else if (ev.friction_domain === 'digital_ownership_statutory_law') p4byStatuteCount += 1
+    }
+    if (p4byEulaCount < 13 || p4byStatuteCount < 18) {
+      errors.push({
+        pass: 'policy',
+        table: 'policy_social_events',
+        location: loaded.policy_social_events.filePath,
+        message: `Pass 4by event balance violation: expected >= 13 EULA/shutdown (${p4byEulaCount}) and >= 18 statutory/judicial (${p4byStatuteCount})`
+      })
+    }
+
+    // Guard 3: Paper XII Finding #107 isolation, depth, mechanism/blocker links, hygiene & non-investment-advice
+    if (p4byFindings.length === 0) {
+      errors.push({
+        pass: 'policy',
+        table: 'synthesis_findings',
+        location: loaded.synthesis_findings.filePath,
+        message: 'Pass 4by Finding #107 violation: missing synthesis_findings entry for step_id="P10.07"'
+      })
+    }
+    for (const f of p4byFindings) {
+      const fid = String(f.finding_id ?? '?')
+      const fLoc = `${loaded.synthesis_findings.filePath}#${fid}`
+      if (f.finding_kind !== 'policy_or_macro_verdict') {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: `${fLoc}.finding_kind`,
+          message: `Pass 4by Finding #107 kind violation: expected "policy_or_macro_verdict", got "${String(f.finding_kind)}"`
+        })
+      }
+      const fSrcIds = Array.isArray(f.source_ids) ? f.source_ids.filter((v): v is string => typeof v === 'string') : []
+      if (fSrcIds.length === 0) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: `${fLoc}.source_ids`,
+          message: `Pass 4by Finding #107 violation: "${fid}" has empty source_ids`
+        })
+      }
+      for (const sid of fSrcIds) {
+        if (!sid.startsWith('src-p1007-')) {
+          errors.push({
+            pass: 'policy',
+            table: 'synthesis_findings',
+            location: `${fLoc}.source_ids`,
+            message: `Pass 4by Finding #107 isolation violation: non-src-p1007-* citation "${sid}" bleeds across adapters`
+          })
+        } else {
+          p4byCitedIds.add(sid)
+          p4byFindingCitedIds.add(sid)
+        }
+      }
+      const baseline = typeof f.baseline_or_prior_refuted === 'string' ? f.baseline_or_prior_refuted.trim() : ''
+      const counter = typeof f.counter_evidence_and_limits === 'string' ? f.counter_evidence_and_limits.trim() : ''
+      const falsify = typeof f.falsification_trigger === 'string' ? f.falsification_trigger.trim() : ''
+      if (baseline.length < 20 || counter.length < 120 || falsify.length < 80) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: fLoc,
+          message: `Pass 4by Finding #107 depth violation: "${fid}" requires baseline>=20 (${baseline.length}), counter>=120 (${counter.length}), falsification>=80 (${falsify.length})`
+        })
+      }
+      const fMechs = new Set(
+        Array.isArray(f.linked_mechanism_ids)
+          ? f.linked_mechanism_ids.filter((v): v is string => typeof v === 'string')
+          : []
+      )
+      for (const reqMech of p4byRequiredMechs) {
+        if (!fMechs.has(reqMech)) {
+          errors.push({
+            pass: 'policy',
+            table: 'synthesis_findings',
+            location: `${fLoc}.linked_mechanism_ids`,
+            message: `Pass 4by Finding #107 mechanism link violation: missing "${reqMech}"`
+          })
+        }
+      }
+      const fBlockers = new Set(
+        Array.isArray(f.linked_blocker_ids)
+          ? f.linked_blocker_ids.filter((v): v is string => typeof v === 'string')
+          : []
+      )
+      for (const reqBlk of p4byRequiredBlockers) {
+        if (!fBlockers.has(reqBlk)) {
+          errors.push({
+            pass: 'policy',
+            table: 'synthesis_findings',
+            location: `${fLoc}.linked_blocker_ids`,
+            message: `Pass 4by Finding #107 blocker link violation: missing "${reqBlk}"`
+          })
+        }
+      }
+      for (const [field, val] of [
+        ['title', f.title],
+        ['headline_claim', f.headline_claim],
+        ['quantitative_effect_summary', f.quantitative_effect_summary],
+        ['baseline_or_prior_refuted', f.baseline_or_prior_refuted],
+        ['counter_evidence_and_limits', f.counter_evidence_and_limits],
+        ['falsification_trigger', f.falsification_trigger]
+      ] as const) {
+        if (typeof val !== 'string') continue
+        if (p4byAdviceRe.test(val)) {
+          errors.push({
+            pass: 'policy',
+            table: 'synthesis_findings',
+            location: `${fLoc}.${field}`,
+            message: `Pass 4by Finding #107 non-investment-advice violation in "${field}"`
+          })
+        }
+        if (p4byBashDollarRe.test(val)) {
+          errors.push({
+            pass: 'policy',
+            table: 'synthesis_findings',
+            location: `${fLoc}.${field}`,
+            message: `Pass 4by Finding #107 prose hygiene violation: bash-$-corrupted token in "${field}"`
+          })
+        }
+      }
+    }
+
+    // Guard 1 & Guard 6: >= 79 src-p1007-* provenance, zero dup/bare-root/eur-lex/companyfacts URLs, SHA, 100% linkage, >= 20 official law primaries
+    if (p4bySources.length < 79) {
+      errors.push({
+        pass: 'policy',
+        table: 'sources',
+        location: loaded.sources.filePath,
+        message: `Pass 4by source count violation: expected >= 79 src-p1007-* sources, got ${p4bySources.length}`
+      })
+    }
+    let p4byOfficialLawValid = 0
+    for (const row of p4bySources) {
+      const sid = String(row.source_id ?? '?')
+      const loc = `${loaded.sources.filePath}#${sid}`
+      const url = typeof row.canonical_url === 'string' ? row.canonical_url : ''
+      if ((p4byUrlCounts.get(url) ?? 0) > 1) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4by duplicate canonical_url violation: "${url}" appears more than once in sources`
+        })
+      }
+      if (url.includes('eur-lex.europa.eu')) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4by EUR-Lex WAF-202 ban violation: "${url}" must use publications.europa.eu CELLAR REST API`
+        })
+      }
+      if (url.includes('data.sec.gov/api/xbrl/companyfacts/')) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4by P11.01 companyfacts reservation violation: "${url}" must stay reserved for P11.01`
+        })
+      }
+      try {
+        const parsedUrl = new URL(url)
+        if (parsedUrl.pathname === '/') {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message: `Pass 4by bare-root URL violation: "${url}" has pathname="/"`
+          })
+        }
+      } catch {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4by invalid canonical_url violation: "${url}"`
+        })
+      }
+      let hasValidSha = false
+      if (typeof row.content_sha256 !== 'string' || !p4byHexShaRe.test(row.content_sha256)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4by SHA-256 format violation on "${sid}": expected lowercase 64-hex content_sha256`
+        })
+      } else if (p4byRepeatedShaRe.test(row.content_sha256)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4by repeated-char SHA violation on "${sid}"`
+        })
+      } else {
+        const syntheticHash = createHash('sha256')
+          .update(
+            JSON.stringify({
+              canonical_url: row.canonical_url,
+              source_kind: row.source_kind,
+              title: row.title,
+              authors_or_org: row.authors_or_org,
+              published_at: row.published_at
+            })
+          )
+          .digest('hex')
+        if (row.content_sha256 === syntheticHash) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message:
+              'Pass 4by zero-synthetic-JSON-SHA guard violation: content_sha256 matches synthetic JSON.stringify metadata hash'
+          })
+        } else {
+          hasValidSha = true
+        }
+      }
+      const mode = String(row.storage_mode ?? '')
+      const spdx = String(row.license_spdx ?? '')
+      const allowedMode =
+        mode === 'metadata_only' ||
+        mode === 'structured_digest_only' ||
+        (mode === 'full_markdown_snapshot' && PERMISSIVE_SNAPSHOT_SET.has(spdx))
+      if (!allowedMode) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4by storage_mode violation: "${sid}" has disallowed storage_mode="${mode}" with license_spdx="${spdx}"`
+        })
+      }
+      if (!p4byCitedIds.has(sid) || !p4byFindingCitedIds.has(sid)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4by zero-unreferenced src-p1007-* linkage violation: "${sid}" is not cited in Finding #107`
+        })
+      }
+      const kind = String(row.source_kind ?? '')
+      if ((kind === 'policy_doc' || kind === 'court_docket') && hasValidSha && p4byOfficialLawHostRe.test(url)) {
+        p4byOfficialLawValid += 1
+      }
+    }
+    if (p4byOfficialLawValid < 20) {
+      errors.push({
+        pass: 'policy',
+        table: 'sources',
+        location: loaded.sources.filePath,
+        message: `Pass 4by official statutory/judicial provenance floor violation: expected >= 20 official law primaries with valid SHA-256, got ${p4byOfficialLawValid}`
+      })
+    }
+
+    // Guard 4: Dossier lock (>= 6,000B, required anchors, clean encoding/hygiene/advice/portability)
+    const p4byDossierRel = 'content/software/digital-ownership-revocation-and-law.md'
+    const p4byDossierAbs = join(rootDir, p4byDossierRel)
+    if (!existsSync(p4byDossierAbs)) {
+      errors.push({
+        pass: 'policy',
+        table: 'sources',
+        location: p4byDossierRel,
+        message: `Pass 4by dossier lock violation: missing "${p4byDossierRel}"`
+      })
+    } else {
+      const text = readFileSync(p4byDossierAbs, 'utf-8')
+      if (Buffer.byteLength(text, 'utf-8') < 6000) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: p4byDossierRel,
+          message: `Pass 4by dossier size violation: "${p4byDossierRel}" is under 6,000 bytes`
+        })
+      }
+      for (const anchor of p4byRequiredAnchors) {
+        if (!text.includes(anchor)) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: p4byDossierRel,
+            message: `Pass 4by dossier anchor violation: "${p4byDossierRel}" missing required anchor "${anchor}"`
+          })
+        }
+      }
+      if (p4byLocalUriRe.test(text)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: p4byDossierRel,
+          message: `Pass 4by dossier portability violation: local file:// URI in "${p4byDossierRel}"`
+        })
+      }
+      if (text.includes('\uFFFD')) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: p4byDossierRel,
+          message: `Pass 4by dossier encoding violation: U+FFFD in "${p4byDossierRel}"`
+        })
+      }
+      for (let i = 0; i < text.length; i += 1) {
+        const code = text.charCodeAt(i)
+        if ((code >= 0 && code <= 8) || code === 11 || code === 12 || (code >= 14 && code <= 31)) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: p4byDossierRel,
+            message: `Pass 4by dossier encoding violation: control char 0x${code.toString(16)} in "${p4byDossierRel}"`
+          })
+          break
+        }
+      }
+      if (p4byBashDollarRe.test(text)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: p4byDossierRel,
+          message: `Pass 4by dossier prose hygiene violation: bash-$-corrupted token in "${p4byDossierRel}"`
+        })
+      }
+      if (p4byAdviceRe.test(text)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: p4byDossierRel,
+          message: `Pass 4by dossier non-investment-advice violation: banned advice phrase in "${p4byDossierRel}"`
+        })
+      }
+    }
+
+    // Guard 5: Prerequisite & Phase 4 policy non-regression lock
+    if (parsed.software_product_cohort.length < 296) {
+      errors.push({
+        pass: 'policy',
+        table: 'software_product_cohort',
+        location: loaded.software_product_cohort.filePath,
+        message: `Pass 4by prerequisite regression: expected >= 296 software_product_cohort rows, got ${parsed.software_product_cohort.length}`
+      })
+    }
+    if (parsed.software_supply_series.length < 1004) {
+      errors.push({
+        pass: 'policy',
+        table: 'software_supply_series',
+        location: loaded.software_supply_series.filePath,
+        message: `Pass 4by prerequisite regression: expected >= 1004 software_supply_series rows, got ${parsed.software_supply_series.length}`
+      })
+    }
+    if (parsed.orgs.length < 559) {
+      errors.push({
+        pass: 'policy',
+        table: 'orgs',
+        location: loaded.orgs.filePath,
+        message: `Pass 4by prerequisite regression: expected >= 559 orgs rows, got ${parsed.orgs.length}`
+      })
+    }
+    const nonRing2cEvents = parsed.policy_social_events.filter(
+      (r) => r.category !== 'digital_ownership_consumer_law'
+    ).length
+    if (nonRing2cEvents !== 185) {
+      errors.push({
+        pass: 'policy',
+        table: 'policy_social_events',
+        location: loaded.policy_social_events.filePath,
+        message: `Pass 4by non-regression violation: expected exactly 185 non-digital_ownership_consumer_law policy_social_events, got ${nonRing2cEvents}`
       })
     }
   }

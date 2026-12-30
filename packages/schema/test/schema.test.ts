@@ -4514,4 +4514,56 @@ describe('Ring M (Paper XIII) zero-PII methodology schemas', () => {
       }).success
     ).toBe(false)
   })
+
+  test('PolicySocialEventSchema supports additive digital_ownership_consumer_law category and friction domains', () => {
+    const base = {
+      event_id: 'pse-test-digital-ownership-eula',
+      date: '2024-10-15',
+      country_iso2: 'US',
+      jurisdiction: 'United States',
+      category: 'digital_ownership_consumer_law',
+      hazard_class: null,
+      impact_direction: 'mixed',
+      docket_or_statute_id: 'Valve-Steam-SSA-License-Disclosure-2024',
+      legal_posture: 'statutory_rule_or_guidance',
+      content_modality: 'infrastructure_non_ip',
+      linked_org_ids: ['valve'],
+      bilateral_theater: null,
+      target_country_iso2s: [],
+      linked_chokepoint_ids: [],
+      monetary_impact_usd_m: null,
+      capacity_mw: null,
+      power_source_type: null,
+      evidence_tier: 'E3_LEGAL_REGULATORY_RECORD',
+      summary: 'Test digital ownership EULA revocation event.',
+      linked_facility_ids: [],
+      source_id: 'src-p1007-steam-ssa-oct2024-wb'
+    }
+    expect(
+      PolicySocialEventSchema.safeParse({
+        ...base,
+        friction_domain: 'digital_ownership_eula_revocation'
+      }).success
+    ).toBe(true)
+    expect(
+      PolicySocialEventSchema.safeParse({
+        ...base,
+        event_id: 'pse-test-digital-ownership-statute',
+        friction_domain: 'digital_ownership_statutory_law'
+      }).success
+    ).toBe(true)
+    expect(
+      PolicySocialEventSchema.safeParse({
+        ...base,
+        category: 'unknown_ownership_category',
+        friction_domain: 'digital_ownership_statutory_law'
+      }).success
+    ).toBe(false)
+    expect(
+      PolicySocialEventSchema.safeParse({
+        ...base,
+        friction_domain: 'unknown_ownership_domain'
+      }).success
+    ).toBe(false)
+  })
 })

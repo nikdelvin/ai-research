@@ -143,8 +143,13 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(existsSync(dbResult.dbPath)).toBe(true)
       expect(existsSync(dbResult.croissantPath)).toBe(true)
       expect(dbResult.ftsIndexedRows).toBeGreaterThanOrEqual(200)
-      expect(dbResult.viewsWritten.length).toBe(79)
+      expect(dbResult.viewsWritten.length).toBe(80)
       expect(existsSync(join(tmpDist, 'views', 'v_software_product_cohort.json'))).toBe(true)
+      expect(existsSync(join(tmpDist, 'views', 'v_digital_ownership_revocation_events.json'))).toBe(true)
+      const revocationRows = JSON.parse(
+        readFileSync(join(tmpDist, 'views', 'v_digital_ownership_revocation_events.json'), 'utf-8')
+      ) as unknown[]
+      expect(revocationRows.length).toBe(31)
       const cohortRows = JSON.parse(
         readFileSync(join(tmpDist, 'views', 'v_software_product_cohort.json'), 'utf-8')
       ) as {
@@ -14223,6 +14228,151 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
         )
       ).toBe(true)
       expect(rep.errors.some((e) => e.message.includes('Pass 4bx dossier portability violation'))).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  }, 30_000)
+
+  test('Pass 4p digital_ownership_consumer_law and Pass 4by reject unreferenced source, EUR-Lex/companyfacts URLs, synthetic SHA, bare-root URL, cross-phase bleed, modality leak, missing links, advice phrase, and dossier violations', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p4by-neg-'))
+    try {
+      cpSync(join(REPO_ROOT, 'data'), join(tmp, 'data'), { recursive: true })
+      cpSync(join(REPO_ROOT, 'content'), join(tmp, 'content'), { recursive: true })
+      const readJsonl = (rel: string): Record<string, unknown>[] =>
+        readFileSync(join(tmp, rel), 'utf-8')
+          .split('\n')
+          .filter((l) => l.trim().length > 0)
+          .map((l) => JSON.parse(l) as Record<string, unknown>)
+      const writeJsonl = (rel: string, rows: readonly Record<string, unknown>[]): void => {
+        writeFileSync(join(tmp, rel), `${rows.map((r) => JSON.stringify(r)).join('\n')}\n`, 'utf-8')
+      }
+
+      // (a) unreferenced + (b) banned EUR-Lex WAF-202 & P11.01 companyfacts URLs + (c) synthetic JSON SHA + bare-root URL
+      const sources = readJsonl('data/observations/sources.jsonl')
+      const synthBase = {
+        canonical_url: 'https://www.stopkillinggames.com/?test=1',
+        source_kind: 'policy_doc',
+        title: 'Synthetic Bare-Root Unreferenced P10.07 Test Source',
+        authors_or_org: 'Test Org',
+        published_at: '2026-01-01'
+      }
+      const synthSha = createHash('sha256').update(JSON.stringify(synthBase)).digest('hex')
+      sources.push({
+        source_id: 'src-p1007-unreferenced-bare-root',
+        ...synthBase,
+        captured_at: '2026-12-30T00:00:00Z',
+        wayback_url: null,
+        license_spdx: 'CC0-1.0',
+        storage_mode: 'metadata_only',
+        content_sha256: synthSha,
+        local_path: null,
+        citation_count: null,
+        citation_velocity_per_yr: null
+      })
+      sources.push({
+        source_id: 'src-p1007-banned-eurlex',
+        canonical_url: 'https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019L0770',
+        source_kind: 'policy_doc',
+        title: 'Banned EUR-Lex WAF-202 Test Source',
+        authors_or_org: 'EUR-Lex',
+        published_at: '2019-05-20',
+        captured_at: '2026-12-30T00:00:00Z',
+        wayback_url: null,
+        license_spdx: 'CC-BY-4.0',
+        storage_mode: 'metadata_only',
+        content_sha256: 'd'.repeat(64),
+        local_path: null,
+        citation_count: null,
+        citation_velocity_per_yr: null
+      })
+      sources.push({
+        source_id: 'src-p1007-banned-companyfacts',
+        canonical_url: 'https://data.sec.gov/api/xbrl/companyfacts/CIK0000796343.json',
+        source_kind: 'policy_doc',
+        title: 'Banned P11.01 Companyfacts Endpoint Test',
+        authors_or_org: 'SEC',
+        published_at: '2026-01-01',
+        captured_at: '2026-12-30T00:00:00Z',
+        wayback_url: null,
+        license_spdx: 'Public-Domain',
+        storage_mode: 'metadata_only',
+        content_sha256: 'e'.repeat(64),
+        local_path: null,
+        citation_count: null,
+        citation_velocity_per_yr: null
+      })
+      writeJsonl('data/observations/sources.jsonl', sources)
+
+      // (d) cross-phase bleed + (e) wrong content_modality leaking into v_copyright_litigation_timeline
+      const events = readJsonl('data/macro/policy-social-events.jsonl')
+      const p1007Ev = events.find((r) => r.category === 'digital_ownership_consumer_law')
+      if (p1007Ev) {
+        p1007Ev.source_id = 'src-p1005-valve-ssa'
+        p1007Ev.content_modality = 'code'
+        p1007Ev.friction_domain = 'not_applicable'
+      }
+      writeJsonl('data/macro/policy-social-events.jsonl', events)
+
+      // (f) Finding #107 cross-phase bleed, missing mechanism/blocker link, short counter, banned advice phrase
+      const findings = readJsonl('data/synthesis/findings.jsonl')
+      const p1007Find = findings.find((r) => r.step_id === 'P10.07')
+      if (p1007Find && Array.isArray(p1007Find.source_ids)) {
+        p1007Find.source_ids = [...p1007Find.source_ids, 'src-p1005-valve-ssa']
+        p1007Find.linked_mechanism_ids = []
+        p1007Find.linked_blocker_ids = []
+        p1007Find.counter_evidence_and_limits = 'Too short counter.'
+        p1007Find.headline_claim = `${String(p1007Find.headline_claim ?? '')} strong buy price target`
+      }
+      writeJsonl('data/synthesis/findings.jsonl', findings)
+
+      // (g) missing anchor "2019/770", local file:// URI & under-6,000B dossier
+      writeFileSync(
+        join(tmp, 'content/software/digital-ownership-revocation-and-law.md'),
+        '# Short\n\nSteam Xbox PlayStation Ubisoft Adobe Stop Killing Games AB 2426 Counter-Evidence Falsification file:///Users/test/a.md\n',
+        'utf-8'
+      )
+
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(
+        rep.errors.some((e) => e.message.includes('Pass 4by zero-unreferenced src-p1007-* linkage violation'))
+      ).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4by EUR-Lex WAF-202 ban violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4by P11.01 companyfacts reservation violation'))).toBe(
+        true
+      )
+      expect(rep.errors.some((e) => e.message.includes('Pass 4by zero-synthetic-JSON-SHA guard violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4by bare-root URL violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4by policy event isolation violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4by modality isolation violation'))).toBe(true)
+      expect(
+        rep.errors.some((e) =>
+          e.message.includes(
+            'digital_ownership_consumer_law events must set content_modality to "infrastructure_non_ip"'
+          )
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some((e) =>
+          e.message.includes(
+            'digital_ownership_consumer_law events require friction_domain "digital_ownership_eula_revocation"'
+          )
+        )
+      ).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4by Finding #107 isolation violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4by Finding #107 mechanism link violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4by Finding #107 blocker link violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4by Finding #107 depth violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4by Finding #107 non-investment-advice violation'))).toBe(
+        true
+      )
+      expect(rep.errors.some((e) => e.message.includes('Pass 4by dossier size violation'))).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) => e.message.includes('Pass 4by dossier anchor violation') && e.message.includes('2019/770')
+        )
+      ).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4by dossier portability violation'))).toBe(true)
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }

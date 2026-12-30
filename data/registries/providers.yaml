@@ -941,3 +941,15 @@
   canonical_targets: ["sources"]
   refresh_cadence: quarterly
   caveats: "Zero-auth P10.06 monetization forensics source registry backing 63 isolated HTTP 200 non-bare-root non-SPA src-p1006-* metadata_only sources (32 DOI-locked OpenAlex CC0 works 1972-2025, 16 immutable historical SEC EDGAR 10-K/8-K HTML filings without Range headers, and 15 official/regulatory/Wayback id_ documents incl. EC Presscorner JSON API IP/23/3777). Reserves data.sec.gov/api/xbrl/companyfacts/ strictly for P11.01 (enforced in Pass 4bx). Uses p1006- cache slugs inside shared pacing buckets. Excludes 7 already-canonical OpenAlex duplicates, bans 8 caught wrong-paper DOI traps, and performs zero WAF/CAPTCHA/Cloudflare bypass (WAF-403 ftc.gov and timed-out blog.unity.com grounded via Wayback id_ captures; investors.broadcom.com and investors.autodesk.com excluded). Academic economic research only; never investment advice."
+
+- id: software-ownership-revocation-sources
+  name: "Ring 2C Digital Ownership Revocation, Account Bans & Statutory Counter-Movements (1993-2026+)"
+  tier: A4
+  ring: "2C"
+  auth_mode: none
+  format: "OpenAlex CC0 JSON + EU CELLAR XHTML + EC ECI/Presscorner JSON + PDF + Federal Register JSON + UK Parliament JSON + Zenodo JSON + MediaWiki JSON + HTML + Wayback id_ HTML"
+  license_spdx: "CC0-1.0"
+  endpoint_or_url: "https://register.eci.ec.europa.eu/core/api/register/details/2024/000007"
+  canonical_targets: ["sources", "policy_social_events"]
+  refresh_cadence: quarterly
+  caveats: "Zero-auth P10.07 digital ownership revocation and statutory counter-movement registry backing 79 isolated HTTP 200 non-bare-root non-SPA src-p1007-* metadata_only sources (30 DOI-locked OpenAlex CC0 works 1982-2024, 21 official statutory/judicial/regulatory/ECI primaries via EU Publications Office CELLAR REST, EC ECI Register 2024/000007, EC Presscorner IP/26/1369, C(2026) 4110 PDF, CA AB 2426 Ch. 513 Wayback id_, CA9 Vernor PDF, Cornell 17 U.S.C. 109, Federal Register 2015/2018/2024, UK Petition 702074, UK DMCC 2024/CRA 2015 & Wayback id_ ReDigi/ACCC v. Valve, plus 28 platform EULA/ban/shutdown/preservation/MediaWiki sources) and 31 balanced policy_social_events (13 EULA/shutdown + 18 statutory/judicial). Zero WAF/CAPTCHA/Cloudflare bypass: uses EU CELLAR instead of AWS-WAF-202 eur-lex.europa.eu and Wayback id_ captures for WAF-403/SPA hosts (incl. leginfo.legislature.ca.gov 403). Reserves data.sec.gov/api/xbrl/companyfacts/ strictly for P11.01, excludes 8 canonical P10.05 URLs, and bans 2 caught wrong-paper DOI traps (10.2139/ssrn.3264556, 10.2139/ssrn.2809826). Uses p1007- cache slugs. Academic legal/economic research only; never investment advice."
