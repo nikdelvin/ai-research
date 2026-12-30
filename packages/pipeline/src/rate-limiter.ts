@@ -197,7 +197,9 @@ export const DEFAULT_PROVIDER_LIMITS: Readonly<Record<string, ProviderRateLimit>
   'platform-timing-framework-sources': { minIntervalMs: 250, maxConcurrent: 1 },
   'platform-timing-sec': { minIntervalMs: 350, maxConcurrent: 1 },
   'platform-timing-oa': { minIntervalMs: 250, maxConcurrent: 1 },
-  'platform-timing-wb': { minIntervalMs: 1200, maxConcurrent: 1 }
+  'platform-timing-wb': { minIntervalMs: 1200, maxConcurrent: 1 },
+  'saas-equilibrium-methodology': { minIntervalMs: 250, maxConcurrent: 1 },
+  'saas-equilibrium-methodology-sources': { minIntervalMs: 250, maxConcurrent: 1 }
 }
 
 const createAbortError = (signal: AbortSignal): Error => {

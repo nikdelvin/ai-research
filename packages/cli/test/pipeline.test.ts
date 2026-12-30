@@ -144,7 +144,21 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(existsSync(dbResult.dbPath)).toBe(true)
       expect(existsSync(dbResult.croissantPath)).toBe(true)
       expect(dbResult.ftsIndexedRows).toBeGreaterThanOrEqual(200)
-      expect(dbResult.viewsWritten.length).toBe(85)
+      expect(dbResult.viewsWritten.length).toBe(86)
+      expect(existsSync(join(tmpDist, 'views', 'v_saas_equilibrium_panel.json'))).toBe(true)
+      const eqRows = JSON.parse(readFileSync(join(tmpDist, 'views', 'v_saas_equilibrium_panel.json'), 'utf-8')) as {
+        org_id: string | null
+        pricing_cohort_binary: string
+        benchmark_snapshot_id: string | null
+      }[]
+      expect(eqRows.length).toBe(283)
+      expect(new Set(eqRows.map((r) => r.org_id)).size).toBe(40)
+      expect(eqRows.some((r) => r.org_id === 'zoominfo' && r.benchmark_snapshot_id !== null)).toBe(true)
+      expect(
+        eqRows.every(
+          (r) => r.pricing_cohort_binary === 'per_seat' || r.pricing_cohort_binary === 'non_seat_hybrid_usage_outcome'
+        )
+      ).toBe(true)
       expect(existsSync(join(tmpDist, 'views', 'v_post_ai_archetypes.json'))).toBe(true)
       const archRows = JSON.parse(readFileSync(join(tmpDist, 'views', 'v_post_ai_archetypes.json'), 'utf-8')) as {
         id: string
@@ -16420,6 +16434,96 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(hasMsg('Pass 4cj P11.07 dossier rigor violation')).toBe(true)
       expect(hasMsg('Pass 4cj P11.07 finding kind violation')).toBe(true)
       expect(hasMsg('Pass 4cj P11.07 finding source-isolation violation')).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  }, 30_000)
+
+  test('P11.08 Pass 4ck rejects unreferenced source, non-OpenAlex/bare-root URL, synthetic SHA, banned DOI trap, cross-phase bleed, missing mechanism/blocker, advice phrase, short counter-evidence & bad monograph', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p1108-4ck-'))
+    try {
+      cpSync(join(REPO_ROOT, 'data'), join(tmp, 'data'), { recursive: true })
+      cpSync(join(REPO_ROOT, 'content'), join(tmp, 'content'), { recursive: true })
+
+      const adviceToken = ['buy', 'rating'].join(' ')
+      const srcPath = join(tmp, 'data/observations/sources.jsonl')
+      const srcLines = readFileSync(srcPath, 'utf-8')
+        .trim()
+        .split('\n')
+        .filter(Boolean)
+        .filter((l) => !l.includes('"src-p1108-oa-'))
+      srcLines.push(
+        JSON.stringify({
+          source_id: 'src-p1108-oa-bad-trap-test',
+          source_kind: 'paper',
+          title: `Bad wrong DOI 10.1016/s0377-2217(97)00169-0 ${adviceToken}`,
+          authors_or_org: 'Test Author',
+          published_at: '2026-12-31',
+          captured_at: '2026-12-31T00:00:00Z',
+          canonical_url: 'https://example.org/',
+          wayback_url: null,
+          license_spdx: 'MIT',
+          storage_mode: 'metadata_only',
+          content_sha256: 'a'.repeat(64),
+          local_path: null,
+          citation_count: null,
+          citation_velocity_per_yr: null
+        })
+      )
+      writeFileSync(srcPath, `${srcLines.join('\n')}\n`, 'utf-8')
+
+      writeFileSync(
+        join(tmp, 'content/software/post-ai-software-equilibrium-and-strategy.md'),
+        '# Short bad stub\n\nSee file:///Users/dev/secret.md with zero equilibrium anchors.\n',
+        'utf-8'
+      )
+
+      const findPath = join(tmp, 'data/synthesis/findings.jsonl')
+      const findLines = readFileSync(findPath, 'utf-8')
+        .trim()
+        .split('\n')
+        .filter(Boolean)
+        .filter((l) => !l.includes('"step_id":"P11.08"'))
+      findLines.push(
+        JSON.stringify({
+          finding_id: 'find-p1108-bleed-test',
+          recorded_at: '2026-12-31',
+          step_id: 'P11.08',
+          finding_kind: 'cross_ring_paradox',
+          title: 'Bleed Test Finding',
+          rings: ['2D'],
+          paper_ids: ['paper_11'],
+          evidence_tier: 'E4_EMPIRICAL_FORENSIC',
+          confidence_level: 'high',
+          headline_claim: 'Cross-adapter bleed test headline claim for Pass 4ck verification.',
+          quantitative_effect_summary: 'Synthetic test payload.',
+          baseline_or_prior_refuted: 'Too short baseline.',
+          counter_evidence_and_limits: 'Too short counter-evidence payload.',
+          falsification_trigger: 'Too short trigger payload.',
+          linked_mechanism_ids: [],
+          linked_blocker_ids: [],
+          linked_regime_ids: [],
+          source_ids: ['src-p1107-sec-workday-10k-fy2026']
+        })
+      )
+      writeFileSync(findPath, `${findLines.join('\n')}\n`, 'utf-8')
+
+      const report = validateDataset(tmp)
+      expect(report.ok).toBe(false)
+      const hasMsg = (needle: string): boolean => report.errors.some((e) => e.message.includes(needle))
+      expect(hasMsg('Pass 4ck P11.08 source count violation')).toBe(true)
+      expect(hasMsg('Pass 4ck P11.08 OpenAlex URL violation')).toBe(true)
+      expect(hasMsg('Pass 4ck P11.08 OpenAlex license violation')).toBe(true)
+      expect(hasMsg('Pass 4ck P11.08 provenance violation: invalid or synthetic SHA-256')).toBe(true)
+      expect(hasMsg('Pass 4ck P11.08 banned DOI trap violation')).toBe(true)
+      expect(hasMsg('Pass 4ck P11.08 linkage violation')).toBe(true)
+      expect(hasMsg('Pass 4ck P11.08 non-investment-advice violation')).toBe(true)
+      expect(hasMsg('Pass 4ck P11.08 finding source-isolation violation')).toBe(true)
+      expect(hasMsg('Pass 4ck P11.08 finding mechanism link violation')).toBe(true)
+      expect(hasMsg('Pass 4ck P11.08 finding blocker link violation')).toBe(true)
+      expect(hasMsg('Pass 4ck P11.08 finding completeness violation')).toBe(true)
+      expect(hasMsg('Pass 4ck P11.08 monograph violation')).toBe(true)
+      expect(hasMsg('Pass 4ck P11.08 prose/hygiene violation')).toBe(true)
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }

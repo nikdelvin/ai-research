@@ -67,6 +67,7 @@ import { roboticsSpofClaimsAdapter } from './adapters/robotics-spof-claims.ts'
 import { roboticsTcoAdapter } from './adapters/robotics-tco.ts'
 import { saasBenchmarksPivotsAdapter } from './adapters/saas-benchmarks-pivots.ts'
 import { saasEdgarPanelAdapter } from './adapters/saas-edgar-panel.ts'
+import { saasEquilibriumMethodologyAdapter } from './adapters/saas-equilibrium-methodology.ts'
 import { scolaryAdapter } from './adapters/scolary.ts'
 import { screenspotProAdapter } from './adapters/screenspot-pro.ts'
 import { secEdgarAdapter } from './adapters/sec-edgar.ts'
@@ -166,7 +167,7 @@ export interface AdapterListing {
 }
 
 /**
- * Canonical registry of production sync adapters (populated across P2.02 - P11.07).
+ * Canonical registry of production sync adapters (populated across P2.02 - P11.08).
  */
 export const ADAPTER_REGISTRY: readonly SyncAdapter[] = [
   epochModelsAdapter,
@@ -256,7 +257,8 @@ export const ADAPTER_REGISTRY: readonly SyncAdapter[] = [
   buildVsBuyMoatsAdapter,
   localFirstSovereignResurgenceAdapter,
   postAiArchetypesAdapter,
-  platformTimingFrameworkAdapter
+  platformTimingFrameworkAdapter,
+  saasEquilibriumMethodologyAdapter
 ]
 
 export const getAdapterById = (id: string): SyncAdapter | undefined => ADAPTER_REGISTRY.find((a) => a.id === id)
@@ -464,6 +466,7 @@ export * from './adapters/robotics-spof-claims.ts'
 export * from './adapters/robotics-tco.ts'
 export * from './adapters/saas-benchmarks-pivots.ts'
 export * from './adapters/saas-edgar-panel.ts'
+export * from './adapters/saas-equilibrium-methodology.ts'
 export * from './adapters/scolary.ts'
 export * from './adapters/screenspot-pro.ts'
 export * from './adapters/sec-edgar.ts'

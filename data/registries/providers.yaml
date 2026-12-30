@@ -1073,3 +1073,15 @@
   canonical_targets: ["sources"]
   refresh_cadence: quarterly
   caveats: "Zero-auth P11.07 evidentiary registry emitting 67 isolated HTTP-200 SHA-256-verified non-bare-root zero-collision src-p1107-* metadata_only sources (3 SEC EDGAR filings [Workday FY2026 10-K, Uber FY2025 10-K, Ford Q3 2022 10-Q Argo AI $2.7B impairment], 29 primary platform/casualty/statutory/edge-AI docs incl. 3 verbatim Wayback id_ casualty captures [Kite, OnLive, Google Glass], and 35 direct OpenAlex CC0-1.0 scholarly works 1957-2018; local_path deferred to Phase 11 Wave 2 phase11-cards.ts). Mechanically bans WAF-403 fcc.gov/general/national-broadband-plan and iso.org/standard/42001, SI-rebranded nist.gov/caisi and nist.gov/caissi, EUR-Lex 202/0B challenge, commission.europa.eu 429, homepage-redirect media.ford.com, wrong-post pytorch.org/blog/pytorch-foundation/, ?bc=HL Salesforce redirect, unauthenticated api.github.com 403, 6 dead 404 URLs, 12 caught wrong-paper DOIs, and 37 already-canonical URLs (29 OA + 8 primary/SEC). Fetches SEC EDGAR HTML sequentially (350ms/1-concurrent) without Range headers (avoiding Bun gzip ZlibError), paces direct OpenAlex /works/W... calls (250ms/1-concurrent), and paces Wayback id_ captures (1200ms/1-concurrent). Zero WAF/CAPTCHA/auth bypass. Strictly academic economic and technical systems research; never investment advice."
+
+- id: saas-equilibrium-methodology-sources
+  name: "Ring 2D Post-AI Software Equilibrium, Econometrics, CES Elasticity & MCDA Methodology Sources (1904-2023)"
+  tier: A4
+  ring: "2D"
+  auth_mode: none
+  format: "OpenAlex CC0 JSON"
+  license_spdx: "CC0-1.0"
+  endpoint_or_url: "https://api.openalex.org/works/W4252684946"
+  canonical_targets: ["sources"]
+  refresh_cadence: quarterly
+  caveats: "Zero-auth P11.08 methodological registry emitting 40 isolated HTTP-200 SHA-256-verified DOI-locked src-p1108-oa-* OpenAlex CC0-1.0 metadata_only works (10 each across P1 panel econometrics/DiD, P2 CES/Baumol elasticity, P3 free-entry/attention congestion, and P4 MCDA/SMAA/Pareto rank correlation; 1904-01-01 to 2023-04-29; local_path deferred to Phase 11 Wave 2 phase11-cards.ts). Applies canonical DOI override W3122305203 -> 10.1257/000282807780323523 (Edelman, Ostrovsky & Schwarz 2007), excludes 15 already-canonical OpenAlex URLs to preserve dup_urls = 4 exact, and mechanically bans 12 caught DOI traps (5 wrong-paper DOIs + 7 HTTP-404 DOIs). Paces direct zero-credit OpenAlex /works/W... endpoints (250ms/1-concurrent) to avoid ?search= 429 bursts. Zero WAF/CAPTCHA/auth bypass. Strictly academic economic research; never investment advice."

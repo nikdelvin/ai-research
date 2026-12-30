@@ -5766,6 +5766,95 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
       FROM post_ai_archetypes a
       ORDER BY a.is_negative_control ASC, a.id ASC
     `
+  },
+  {
+    name: 'v_saas_equilibrium_panel',
+    sql: `
+      CREATE VIEW v_saas_equilibrium_panel AS
+      SELECT
+        a.snapshot_id,
+        a.org_id,
+        a.org_name,
+        a.org_country_iso2,
+        a.org_sec_cik,
+        a.ticker_or_cohort,
+        a.period,
+        CAST(a.period AS INTEGER) AS fiscal_year_int,
+        a.filing_type,
+        a.period_end_date,
+        a.era_class,
+        a.is_ai_era_flag,
+        a.segment,
+        a.pricing_model_type,
+        CASE
+          WHEN a.pricing_model_type = 'per_seat' THEN 'per_seat'
+          ELSE 'non_seat_hybrid_usage_outcome'
+        END AS pricing_cohort_binary,
+        CASE WHEN a.org_id = 'palantir' THEN 1 ELSE 0 END AS is_pltr_outcome_outlier,
+        a.is_exited_control_flag,
+        CASE
+          WHEN EXISTS (
+            SELECT 1
+            FROM v_saas_benchmarks_and_pivots p
+            WHERE p.is_ai_pricing_pivot_case = 1
+              AND p.org_id = a.org_id
+          ) THEN 1
+          ELSE 0
+        END AS has_ai_pricing_pivot_flag,
+        a.revenue_usd_m,
+        a.yoy_growth_pct,
+        a.gross_margin_pct,
+        a.operating_margin_pct,
+        a.fcf_margin_pct,
+        a.rd_pct_revenue,
+        a.sbc_pct_revenue,
+        a.sm_pct_revenue,
+        a.rule_of_40_pct,
+        a.is_rule_of_40_pass,
+        a.gaap_op_to_fcf_sbc_wedge_pp,
+        CASE
+          WHEN a.yoy_growth_pct IS NOT NULL AND a.fcf_margin_pct IS NOT NULL
+          THEN ROUND(2 * a.yoy_growth_pct + a.fcf_margin_pct, 2)
+          ELSE NULL
+        END AS rule_of_x_2x,
+        CASE
+          WHEN a.sm_pct_revenue IS NOT NULL AND a.rd_pct_revenue IS NOT NULL AND a.rd_pct_revenue > 0
+          THEN ROUND(a.sm_pct_revenue / a.rd_pct_revenue, 4)
+          ELSE NULL
+        END AS sm_to_rd_ratio,
+        b.snapshot_id AS benchmark_snapshot_id,
+        b.ticker_or_cohort AS benchmark_ticker,
+        b.net_dollar_retention_pct,
+        b.ndr_disclosure_status,
+        CASE
+          WHEN b.ndr_disclosure_status = 'exact_disclosed' THEN b.net_dollar_retention_pct
+          ELSE NULL
+        END AS ndr_exact_disclosed_pct,
+        b.cac_payback_months,
+        b.cac_payback_method,
+        CASE
+          WHEN b.cac_payback_method = 'gaap_implied_gm_adjusted' THEN b.cac_payback_months
+          ELSE NULL
+        END AS cac_payback_gaap_implied_mo,
+        b.ev_ntm_revenue_multiple,
+        b.ev_multiple_basis,
+        CASE
+          WHEN b.ev_multiple_basis IS NOT NULL AND b.ev_multiple_basis <> 'trailing_ltm'
+          THEN b.ev_ntm_revenue_multiple
+          ELSE NULL
+        END AS ev_multiple_forward_ntm,
+        a.evidence_tier,
+        a.source_id,
+        b.source_id AS benchmark_source_id
+      FROM v_saas_market_panel a
+      LEFT JOIN v_saas_benchmarks_and_pivots b
+        ON a.org_id = b.org_id
+       AND a.period = b.period
+       AND b.is_cohort_index_row = 0
+       AND b.is_ai_pricing_pivot_case = 0
+      WHERE a.period_kind = 'annual'
+      ORDER BY a.org_id ASC, fiscal_year_int ASC
+    `
   }
 ]
 

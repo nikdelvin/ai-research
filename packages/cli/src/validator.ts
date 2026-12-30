@@ -26206,6 +26206,356 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     }
   }
 
+  // Pass 4ck: Ring 2D P11.08 Post-AI SaaS Equilibrium, OpenAlex Methodology, View #85, Monograph & Finding #118 Lock
+  const p4ckSources = parsed.sources.filter(
+    (r) => typeof r.source_id === 'string' && r.source_id.startsWith('src-p1108-oa-')
+  )
+  const p4ckFindings = parsed.synthesis_findings.filter((r) => r.step_id === 'P11.08')
+  if (p4ckSources.length > 0 || p4ckFindings.length > 0) {
+    const p4ckLowerHexShaRe = /^[0-9a-f]{64}$/
+    const p4ckRepeatedShaRe = /^(.)\1{63}$/
+    const p4ckOaUrlRe = /^https:\/\/api\.openalex\.org\/works\/W\d+$/
+    const p4ckBannedDois = [
+      '10.1287/mnsc.1070.0724',
+      '10.1111/j.1468-2354.2008.00520.x',
+      '10.1016/s0377-2217(97)00169-0',
+      '10.1162/0033553053970151',
+      '10.1162/003465304323023651',
+      '10.2307/2937781',
+      '10.2307/1812111',
+      '10.2307/1804098',
+      '10.1111/j.1756-2171.2012.00171.x',
+      '10.1257/aer.20130041',
+      '10.7916/d8-g63w-2c68',
+      '10.1111/j.1756-2171.2012.00172.x'
+    ] as const
+    const p4ckBashDollarRe = /(?:^|[\s(])[+-]?\.\d+[BMKT]\b/
+    const p4ckLocalUriRe = /file:\/\/\/(?:Users|home)\//i
+    const p4ckAdviceRe =
+      /\b(?:buy rating|price target|strong buy|sell recommendation|outperform rating|underperform rating|guaranteed return|stock pick|portfolio recommendation)\b|(?<!\b(?:not|never|no|nor)\s+)(?<!\b(?:financial|trading)\s+or\s+)(?<!non-)\b(?:financial|investment)\s+advice\b/i
+    const p4ckHasCtrlChar = (text: string): boolean => {
+      for (let i = 0; i < text.length; i += 1) {
+        const code = text.charCodeAt(i)
+        if ((code >= 0 && code <= 8) || code === 11 || code === 12 || (code >= 14 && code <= 31)) {
+          return true
+        }
+      }
+      return false
+    }
+    const p4ckCheckProse = (
+      table: DatasetTableName,
+      location: string,
+      text: string,
+      label: string
+    ): void => {
+      if (p4ckAdviceRe.test(text)) {
+        errors.push({
+          pass: 'policy',
+          table,
+          location,
+          message: `Pass 4ck P11.08 non-investment-advice violation in ${label}`
+        })
+      }
+      if (
+        p4ckLocalUriRe.test(text) ||
+        p4ckBashDollarRe.test(text) ||
+        text.includes('\uFFFD') ||
+        p4ckHasCtrlChar(text)
+      ) {
+        errors.push({
+          pass: 'policy',
+          table,
+          location,
+          message: `Pass 4ck P11.08 prose/hygiene violation in ${label}`
+        })
+      }
+    }
+
+    // Guard 1: src-p1108-oa-* provenance, OpenAlex URL, bare-root, banned-DOI & non-synthetic SHA lock
+    const p4ckUrlOwners = new Map<string, string[]>()
+    for (const row of parsed.sources) {
+      const url = typeof row.canonical_url === 'string' ? row.canonical_url : ''
+      if (!url) continue
+      const arr = p4ckUrlOwners.get(url) ?? []
+      arr.push(String(row.source_id ?? '?'))
+      p4ckUrlOwners.set(url, arr)
+    }
+    const p4ckFindingSourceIds = new Set<string>()
+    for (const f of p4ckFindings) {
+      if (Array.isArray(f.source_ids)) {
+        for (const sid of f.source_ids) {
+          if (typeof sid === 'string') p4ckFindingSourceIds.add(sid)
+        }
+      }
+    }
+    if (p4ckSources.length < 40) {
+      errors.push({
+        pass: 'policy',
+        table: 'sources',
+        location: loaded.sources.filePath,
+        message: `Pass 4ck P11.08 source count violation: expected >= 40 src-p1108-oa-* sources, got ${p4ckSources.length}`
+      })
+    }
+    for (const src of p4ckSources) {
+      const sid = String(src.source_id ?? '?')
+      const loc = `${loaded.sources.filePath}#${sid}`
+      const url = typeof src.canonical_url === 'string' ? src.canonical_url : ''
+      const sha = typeof src.content_sha256 === 'string' ? src.content_sha256 : ''
+      const mode = typeof src.storage_mode === 'string' ? src.storage_mode : ''
+      const lic = typeof src.license_spdx === 'string' ? src.license_spdx : ''
+      const title = typeof src.title === 'string' ? src.title : ''
+      const authors = typeof src.authors_or_org === 'string' ? src.authors_or_org : ''
+      const probeLower = `${url} ${title} ${authors}`.toLowerCase()
+
+      if (!p4ckOaUrlRe.test(url)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4ck P11.08 OpenAlex URL violation: "${url}" on "${sid}"`
+        })
+      }
+      if (lic !== 'CC0-1.0') {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4ck P11.08 OpenAlex license violation: "${sid}" expected CC0-1.0, got "${lic}"`
+        })
+      }
+      if (!p4ckLowerHexShaRe.test(sha) || p4ckRepeatedShaRe.test(sha)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4ck P11.08 provenance violation: invalid or synthetic SHA-256 on "${sid}"`
+        })
+      }
+      if (
+        mode !== 'metadata_only' &&
+        mode !== 'structured_digest_only' &&
+        !(PERMISSIVE_SNAPSHOT_LICENSES as readonly string[]).includes(lic)
+      ) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4ck P11.08 storage_mode violation: "${sid}" uses "${mode}" with license "${lic}"`
+        })
+      }
+      const owners = p4ckUrlOwners.get(url) ?? []
+      if (owners.length > 1) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4ck P11.08 duplicate canonical_url violation: "${url}" on "${sid}"`
+        })
+      }
+      for (const badDoi of p4ckBannedDois) {
+        if (probeLower.includes(badDoi)) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message: `Pass 4ck P11.08 banned DOI trap violation: "${badDoi}" on "${sid}"`
+          })
+        }
+      }
+      if (!p4ckFindingSourceIds.has(sid)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4ck P11.08 linkage violation: "${sid}" must appear inside Finding #118 source_ids`
+        })
+      }
+      p4ckCheckProse('sources', loc, `${title}\n${authors}`, `"${sid}"`)
+    }
+
+    // Guard 2 & 3: Paper XII Finding #118 isolation, mechanism/blocker links & epistemic hygiene
+    if (p4ckFindings.length === 0) {
+      errors.push({
+        pass: 'policy',
+        table: 'synthesis_findings',
+        location: loaded.synthesis_findings.filePath,
+        message: 'Pass 4ck P11.08 Paper XII finding violation: missing synthesis_findings entry with step_id="P11.08"'
+      })
+    }
+    const p4ckReqMechs = [
+      'mech-marginal-code-collapse-saas-oversupply-loop',
+      'mech-digital-ownership-erosion-sovereign-software-backlash'
+    ] as const
+    const p4ckReqBlockers = [
+      'blk/verification-gap',
+      'blk/liability-insurability-trust',
+      'blk/static-data-exhaustion'
+    ] as const
+    for (const f of p4ckFindings) {
+      const fid = String(f.finding_id ?? '?')
+      const loc = `${loaded.synthesis_findings.filePath}#${fid}`
+      const pIds = Array.isArray(f.paper_ids) ? f.paper_ids.filter((v): v is string => typeof v === 'string') : []
+      const srcIds = Array.isArray(f.source_ids) ? f.source_ids.filter((v): v is string => typeof v === 'string') : []
+      const mechIds = Array.isArray(f.linked_mechanism_ids)
+        ? f.linked_mechanism_ids.filter((v): v is string => typeof v === 'string')
+        : []
+      const blkIds = Array.isArray(f.linked_blocker_ids)
+        ? f.linked_blocker_ids.filter((v): v is string => typeof v === 'string')
+        : []
+      if (f.finding_kind !== 'empirical_law') {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: loc,
+          message: `Pass 4ck P11.08 finding kind violation: "${fid}" expected empirical_law, got "${String(f.finding_kind ?? '')}"`
+        })
+      }
+      if (f.evidence_tier !== 'E4_EMPIRICAL_FORENSIC') {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: loc,
+          message: `Pass 4ck P11.08 finding tier violation: "${fid}" expected E4_EMPIRICAL_FORENSIC, got "${String(f.evidence_tier ?? '')}"`
+        })
+      }
+      if (!pIds.includes('paper_11') || !pIds.includes('paper_12')) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: loc,
+          message: `Pass 4ck P11.08 finding paper_ids violation: "${fid}" must include paper_11 and paper_12`
+        })
+      }
+      if (srcIds.length === 0 || !srcIds.every((s) => s.startsWith('src-p1108-oa-'))) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: loc,
+          message: `Pass 4ck P11.08 finding source-isolation violation: "${fid}" must cite non-empty src-p1108-oa-* sources only`
+        })
+      }
+      for (const mid of p4ckReqMechs) {
+        if (!mechIds.includes(mid)) {
+          errors.push({
+            pass: 'policy',
+            table: 'synthesis_findings',
+            location: loc,
+            message: `Pass 4ck P11.08 finding mechanism link violation: "${fid}" missing "${mid}"`
+          })
+        }
+      }
+      for (const bid of p4ckReqBlockers) {
+        if (!blkIds.includes(bid)) {
+          errors.push({
+            pass: 'policy',
+            table: 'synthesis_findings',
+            location: loc,
+            message: `Pass 4ck P11.08 finding blocker link violation: "${fid}" missing "${bid}"`
+          })
+        }
+      }
+      const baseline = typeof f.baseline_or_prior_refuted === 'string' ? f.baseline_or_prior_refuted.trim() : ''
+      const counterEv = typeof f.counter_evidence_and_limits === 'string' ? f.counter_evidence_and_limits.trim() : ''
+      const falsify = typeof f.falsification_trigger === 'string' ? f.falsification_trigger.trim() : ''
+      if (baseline.length < 20 || counterEv.length < 120 || falsify.length < 80) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: loc,
+          message: `Pass 4ck P11.08 finding completeness violation: "${fid}" requires baseline>=20, counter_evidence>=120, falsification>=80`
+        })
+      }
+      for (const field of [
+        'title',
+        'headline_claim',
+        'quantitative_effect_summary',
+        'baseline_or_prior_refuted',
+        'counter_evidence_and_limits',
+        'falsification_trigger'
+      ] as const) {
+        const val = typeof f[field] === 'string' ? f[field] : ''
+        p4ckCheckProse('synthesis_findings', `${loc}.${field}`, val, `"${fid}.${field}"`)
+      }
+    }
+
+    // Guard 4: 10-section monograph lock
+    const p4ckMonographRel = 'content/software/post-ai-software-equilibrium-and-strategy.md'
+    const p4ckMonographPath = join(rootDir, p4ckMonographRel)
+    if (!existsSync(p4ckMonographPath)) {
+      errors.push({
+        pass: 'policy',
+        table: 'sources',
+        location: p4ckMonographRel,
+        message: `Pass 4ck P11.08 monograph violation: missing "${p4ckMonographRel}"`
+      })
+    } else {
+      const text = readFileSync(p4ckMonographPath, 'utf-8')
+      const bytes = Buffer.byteLength(text, 'utf-8')
+      if (bytes < 8_000) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: p4ckMonographRel,
+          message: `Pass 4ck P11.08 monograph violation: "${p4ckMonographRel}" too short (${bytes}B < 8,000B)`
+        })
+      }
+      const requiredAnchors: readonly RegExp[] = [
+        /pooledSaasEquilibriumScore:\s*null/,
+        /v_saas_equilibrium_panel/,
+        /\bper_seat\b/,
+        /\bnon_seat_ex_pltr\b/,
+        /Rule-of-X/,
+        /\bCES\b/,
+        /\bPareto\b/,
+        /\b969\b/,
+        /thin_ai_wrapper_crud_control/,
+        /Counter-Evidence/i,
+        /\b2027\b/,
+        /\bP11\.09\b/
+      ]
+      for (const re of requiredAnchors) {
+        if (!re.test(text)) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: p4ckMonographRel,
+            message: `Pass 4ck P11.08 monograph rigor violation: "${p4ckMonographRel}" missing required anchor ${re.source}`
+          })
+        }
+      }
+      p4ckCheckProse('sources', p4ckMonographRel, text, `"${p4ckMonographRel}"`)
+    }
+
+    // Guard 5: Ring 2D prerequisite non-regression lock
+    if (
+      parsed.saas_market_panel.length < 679 ||
+      parsed.post_ai_archetypes.length < 9 ||
+      parsed.software_supply_series.length < 1204 ||
+      parsed.software_product_cohort.length < 296 ||
+      parsed.orgs.length < 575
+    ) {
+      errors.push({
+        pass: 'policy',
+        table: 'saas_market_panel',
+        location: loaded.saas_market_panel.filePath,
+        message: 'Pass 4ck P11.08 prerequisite non-regression violation: Ring 2D/2C table count dropped below baseline'
+      })
+    }
+
+    // Guard 6: cross_ring_mechanisms non-regression lock (backward-safe for post-P11.09/Wave 3 status upgrades)
+    const mechIdSet = new Set(parsed.cross_ring_mechanisms.map((m) => String(m.id ?? '')))
+    for (const mid of p4ckReqMechs) {
+      if (!mechIdSet.has(mid)) {
+        errors.push({
+          pass: 'policy',
+          table: 'cross_ring_mechanisms',
+          location: loaded.cross_ring_mechanisms.filePath,
+          message: `Pass 4ck P11.08 mechanism non-regression violation: missing "${mid}"`
+        })
+      }
+    }
+  }
+
   const totalRows = Object.values(counts).reduce((acc, n) => acc + n, 0)
 
   return {
