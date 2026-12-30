@@ -184,7 +184,11 @@ export const DEFAULT_PROVIDER_LIMITS: Readonly<Record<string, ProviderRateLimit>
   'build-vs-buy-moats': { minIntervalMs: 250, maxConcurrent: 1 },
   'build-vs-buy-moats-sources': { minIntervalMs: 250, maxConcurrent: 1 },
   'build-vs-buy-sec': { minIntervalMs: 350, maxConcurrent: 1 },
-  'build-vs-buy-oa': { minIntervalMs: 250, maxConcurrent: 1 }
+  'build-vs-buy-oa': { minIntervalMs: 250, maxConcurrent: 1 },
+  'local-first-sovereign-resurgence': { minIntervalMs: 250, maxConcurrent: 1 },
+  'local-first-sovereign-resurgence-sources': { minIntervalMs: 250, maxConcurrent: 1 },
+  'sovereign-resurgence-gh': { minIntervalMs: 300, maxConcurrent: 1 },
+  'sovereign-resurgence-oa': { minIntervalMs: 250, maxConcurrent: 1 }
 }
 
 const createAbortError = (signal: AbortSignal): Error => {

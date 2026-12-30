@@ -39,6 +39,7 @@ import { jstMaddisonImfAdapter } from './adapters/jst-maddison-imf.ts'
 import { laborUnemploymentAdapter } from './adapters/labor-unemployment.ts'
 import { litellmHistoryAdapter } from './adapters/litellm-history.ts'
 import { lmarenaAdapter } from './adapters/lmarena.ts'
+import { localFirstSovereignResurgenceAdapter } from './adapters/local-first-sovereign-resurgence.ts'
 import { metascienceMineralsAdapter } from './adapters/metascience-minerals.ts'
 import { metrAdapter } from './adapters/metr.ts'
 import { modelCardsAdapter } from './adapters/model-cards.ts'
@@ -163,7 +164,7 @@ export interface AdapterListing {
 }
 
 /**
- * Canonical registry of production sync adapters (populated across P2.02 - P11.04).
+ * Canonical registry of production sync adapters (populated across P2.02 - P11.05).
  */
 export const ADAPTER_REGISTRY: readonly SyncAdapter[] = [
   epochModelsAdapter,
@@ -250,7 +251,8 @@ export const ADAPTER_REGISTRY: readonly SyncAdapter[] = [
   saasEdgarPanelAdapter,
   saasBenchmarksPivotsAdapter,
   aiMicroSaaSOversupplyAdapter,
-  buildVsBuyMoatsAdapter
+  buildVsBuyMoatsAdapter,
+  localFirstSovereignResurgenceAdapter
 ]
 
 export const getAdapterById = (id: string): SyncAdapter | undefined => ADAPTER_REGISTRY.find((a) => a.id === id)
@@ -430,6 +432,7 @@ export * from './adapters/jst-maddison-imf.ts'
 export * from './adapters/labor-unemployment.ts'
 export * from './adapters/litellm-history.ts'
 export * from './adapters/lmarena.ts'
+export * from './adapters/local-first-sovereign-resurgence.ts'
 export * from './adapters/metascience-minerals.ts'
 export * from './adapters/metr.ts'
 export * from './adapters/model-cards.ts'

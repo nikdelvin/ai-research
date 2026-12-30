@@ -16001,4 +16001,132 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       rmSync(tmp, { recursive: true, force: true })
     }
   }, 30_000)
+
+  test('P11.05 Pass 4ch rejects low count, domain breadth shortfall, banned blender/stub/wrong DOI, bare-root/dup URL, advice phrase, local URI & Finding #115 bleed', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p1105-4ch-'))
+    try {
+      cpSync(join(REPO_ROOT, 'data'), join(tmp, 'data'), { recursive: true })
+      cpSync(join(REPO_ROOT, 'content'), join(tmp, 'content'), { recursive: true })
+
+      const adviceToken = ['price', 'target'].join(' ')
+      const srcPath = join(tmp, 'data/observations/sources.jsonl')
+      const srcLines = readFileSync(srcPath, 'utf-8')
+        .trim()
+        .split('\n')
+        .filter(Boolean)
+        .filter((l) => !l.includes('"src-p1105-'))
+      srcLines.push(
+        JSON.stringify({
+          source_id: 'src-p1105-bad-blender-test',
+          source_kind: 'policy_doc',
+          title: `Bad Blender ${adviceToken} file:///Users/dev/x.md`,
+          authors_or_org: 'Test',
+          published_at: '2026-12-31',
+          captured_at: '2026-12-31T00:00:00Z',
+          canonical_url: 'https://www.blender.org/about/license/',
+          wayback_url: null,
+          license_spdx: 'All-Rights-Reserved',
+          storage_mode: 'metadata_only',
+          content_sha256: 'c1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90',
+          local_path: null,
+          citation_count: null,
+          citation_velocity_per_yr: null
+        }),
+        JSON.stringify({
+          source_id: 'src-p1105-bad-stub-test',
+          source_kind: 'lab_blog',
+          title: 'Bad Ink stub 10.3386/w32056',
+          authors_or_org: 'Test',
+          published_at: '2026-12-31',
+          captured_at: '2026-12-31T00:00:00Z',
+          canonical_url: 'https://www.inkandswitch.com/local-first/',
+          wayback_url: null,
+          license_spdx: 'All-Rights-Reserved',
+          storage_mode: 'metadata_only',
+          content_sha256: 'd1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90',
+          local_path: null,
+          citation_count: null,
+          citation_velocity_per_yr: null
+        }),
+        JSON.stringify({
+          source_id: 'src-p1105-bad-root-test',
+          source_kind: 'policy_doc',
+          title: 'Bad bare root FSL',
+          authors_or_org: 'Test',
+          published_at: '2026-12-31',
+          captured_at: '2026-12-31T00:00:00Z',
+          canonical_url: 'https://fsl.software/',
+          wayback_url: null,
+          license_spdx: 'Apache-2.0',
+          storage_mode: 'metadata_only',
+          content_sha256: 'e1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90',
+          local_path: null,
+          citation_count: null,
+          citation_velocity_per_yr: null
+        }),
+        JSON.stringify({
+          source_id: 'src-p1105-bad-dup-test',
+          source_kind: 'lab_blog',
+          title: 'Bad duplicate canonical URL',
+          authors_or_org: 'Test',
+          published_at: '2026-12-31',
+          captured_at: '2026-12-31T00:00:00Z',
+          canonical_url: 'https://once.com/campfire',
+          wayback_url: null,
+          license_spdx: 'All-Rights-Reserved',
+          storage_mode: 'metadata_only',
+          content_sha256: 'f1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90',
+          local_path: null,
+          citation_count: null,
+          citation_velocity_per_yr: null
+        })
+      )
+      writeFileSync(srcPath, `${srcLines.join('\n')}\n`, 'utf-8')
+
+      const findPath = join(tmp, 'data/synthesis/findings.jsonl')
+      const findLines = readFileSync(findPath, 'utf-8')
+        .trim()
+        .split('\n')
+        .filter(Boolean)
+        .filter((l) => !l.includes('"step_id":"P11.05"'))
+      findLines.push(
+        JSON.stringify({
+          finding_id: 'find-p1105-bleed-test',
+          recorded_at: '2026-12-31',
+          step_id: 'P11.05',
+          finding_kind: 'empirical_law',
+          title: 'Bleed Test Finding',
+          rings: ['2D'],
+          paper_ids: ['paper_11'],
+          evidence_tier: 'E4_EMPIRICAL_FORENSIC',
+          confidence_level: 'high',
+          headline_claim: 'Cross-adapter bleed test headline claim for Pass 4ch verification.',
+          quantitative_effect_summary: 'Synthetic test payload.',
+          baseline_or_prior_refuted: 'None needed for synthetic test.',
+          counter_evidence_and_limits: 'Synthetic test payload documenting limits.',
+          falsification_trigger: 'Refuted by validator Pass 4ch.',
+          linked_mechanism_ids: [],
+          linked_blocker_ids: [],
+          linked_regime_ids: [],
+          source_ids: ['src-p1104-sec-klar-20f-2025']
+        })
+      )
+      writeFileSync(findPath, `${findLines.join('\n')}\n`, 'utf-8')
+
+      const report = validateDataset(tmp)
+      expect(report.ok).toBe(false)
+      const hasMsg = (needle: string): boolean => report.errors.some((e) => e.message.includes(needle))
+      expect(hasMsg('Pass 4ch P11.05 source count violation')).toBe(true)
+      expect(hasMsg('Pass 4ch P11.05 domain breadth violation')).toBe(true)
+      expect(hasMsg('Pass 4ch P11.05 banned WAF/stub/path violation')).toBe(true)
+      expect(hasMsg('Pass 4ch P11.05 wrong-DOI trap violation')).toBe(true)
+      expect(hasMsg('Pass 4ch P11.05 provenance violation: bare-root canonical_url')).toBe(true)
+      expect(hasMsg('Pass 4ch P11.05 provenance violation: duplicate canonical_url')).toBe(true)
+      expect(hasMsg('Pass 4ch P11.05 prose/advice hygiene violation')).toBe(true)
+      expect(hasMsg('Pass 4ch P11.05 finding kind violation')).toBe(true)
+      expect(hasMsg('Pass 4ch P11.05 finding source-isolation violation')).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  }, 30_000)
 })
