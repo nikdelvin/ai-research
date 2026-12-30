@@ -167,6 +167,7 @@ const POP_NEURO_MYTH_RE =
 const GOLDWATER_RE = /\bnarcissist(?:ic|ism)?\b|\bsociopath(?:ic|y)?\b|\bpsychopath(?:ic|y)?\b|\bbipolar\b/i
 const BANNED_ADVICE_RE = /\binvestment advice\b/i
 const PAPER_X_96_97_RE = /Paper X Finding #9[67]\b/
+const STALE_P9_PAPER_LABEL_RE = /\bPaper (?:VIII|X)\b/
 
 const hasDisallowedControlOrReplacementChar = (text: string): boolean => {
   for (let idx = 0; idx < text.length; idx += 1) {
@@ -267,7 +268,7 @@ export const buildPhase9CoverageInventory = (
       if (s.local_path.startsWith('content/sources/digests/')) {
         const text = readFileSync(fullPath, 'utf-8')
         if (UNLINKED_DIGEST_RE.test(text)) continue
-        if (s.source_id.startsWith('src-p9') && text.includes('Paper VIII')) continue
+        if (s.source_id.startsWith('src-p9') && STALE_P9_PAPER_LABEL_RE.test(text)) continue
       }
       allLocalOkSourceIds.add(s.source_id)
     }
@@ -344,7 +345,7 @@ export const buildPhase9CoverageInventory = (
       return cell('populated', `${verifiedP9}/${p9Ids.length} src-p9 SHA-verified`)
     }
 
-    // Domain A: Phase 9 PrimarySources (318)
+    // Domain A: Phase 9 PrimarySources (319)
     const p9Ids = Array.from(computePhase9SourceIds(rootDir)).sort()
     const ph = p9Ids.map(() => '?').join(',')
     const p9SourceRows = (

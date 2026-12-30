@@ -1,7 +1,17 @@
 import { Database } from 'bun:sqlite'
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { createHash } from 'node:crypto'
-import { copyFileSync, cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
+import {
+  copyFileSync,
+  cpSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  symlinkSync,
+  writeFileSync
+} from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { buildDatabase } from '../src/db-builder.ts'
@@ -471,6 +481,68 @@ describe('phase9-inventory — 7-domain Phase 9 epistemic coverage & zero-gap lo
         display: 'stale_wave4_handoff_in_p906'
       })
       expect(findDoc('content/evolutionary-dynamics/README.md')?.cells.index_linked?.state).toBe('unfilled_gap')
+    } finally {
+      rmSync(tmpRoot, { recursive: true, force: true })
+    }
+  }, 30_000)
+
+  test('Phase 9 Red-Team R2 (D4): stale standalone Paper X label inside a src-p9* digest flips local_artifact_md to unfilled_gap while Paper XII stays populated', () => {
+    const tmpRoot = mkdtempSync(join(tmpdir(), 'ai-research-p9-inv-d4-'))
+    try {
+      const db = new Database(sharedDbPath, { readonly: true })
+      let targetSourceId = ''
+      let targetRelPath = ''
+      try {
+        const hit = db
+          .query(
+            "SELECT source_id, local_path FROM sources WHERE source_id LIKE 'src-p901-%' AND local_path LIKE 'content/sources/digests/%' ORDER BY source_id LIMIT 1"
+          )
+          .get() as { source_id: string; local_path: string } | null
+        targetSourceId = hit?.source_id ?? ''
+        targetRelPath = hit?.local_path ?? ''
+      } finally {
+        db.close()
+      }
+      expect(targetSourceId.length).toBeGreaterThan(0)
+      expect(targetRelPath.startsWith('content/sources/digests/')).toBe(true)
+
+      const targetBaseName = targetRelPath.slice('content/sources/digests/'.length)
+      const tmpDigestsDir = join(tmpRoot, 'content', 'sources', 'digests')
+      mkdirSync(tmpDigestsDir, { recursive: true })
+      symlinkSync(join(REPO_ROOT, 'data'), join(tmpRoot, 'data'))
+      symlinkSync(join(REPO_ROOT, '.cache'), join(tmpRoot, '.cache'))
+      symlinkSync(
+        join(REPO_ROOT, 'content', 'sources', 'open-cards'),
+        join(tmpRoot, 'content', 'sources', 'open-cards')
+      )
+      symlinkSync(
+        join(REPO_ROOT, 'content', 'evolutionary-dynamics'),
+        join(tmpRoot, 'content', 'evolutionary-dynamics')
+      )
+
+      const realDigestsDir = join(REPO_ROOT, 'content', 'sources', 'digests')
+      for (const entry of readdirSync(realDigestsDir)) {
+        if (entry === targetBaseName) {
+          copyFileSync(join(realDigestsDir, entry), join(tmpDigestsDir, entry))
+        } else {
+          symlinkSync(join(realDigestsDir, entry), join(tmpDigestsDir, entry))
+        }
+      }
+
+      const targetAbs = join(tmpDigestsDir, targetBaseName)
+      const origContent = readFileSync(targetAbs, 'utf-8')
+      expect(origContent.includes('Paper XII')).toBe(true)
+
+      writeFileSync(targetAbs, origContent.replaceAll('Paper XII', 'Paper X'), 'utf-8')
+      const tampered = buildPhase9CoverageInventory(tmpRoot, sharedDbPath)
+      const badRow = tampered.rows.find((r) => r.domain === 'sources' && r.entity_id === targetSourceId)
+      expect(badRow?.cells.local_artifact_md?.state).toBe('unfilled_gap')
+
+      writeFileSync(targetAbs, origContent, 'utf-8')
+      const restored = buildPhase9CoverageInventory(tmpRoot, sharedDbPath)
+      const okRow = restored.rows.find((r) => r.domain === 'sources' && r.entity_id === targetSourceId)
+      expect(okRow?.cells.local_artifact_md?.state).toBe('populated')
+      expect(restored.epistemicTotals.unfilled_gap.count).toBe(0)
     } finally {
       rmSync(tmpRoot, { recursive: true, force: true })
     }

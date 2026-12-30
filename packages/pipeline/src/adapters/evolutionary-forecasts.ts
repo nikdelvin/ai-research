@@ -337,7 +337,7 @@ export const EVOLUTIONARY_FORECASTS_OPENALEX_SPECS: readonly EvolutionaryForecas
 ]
 
 /**
- * 5 official statutory, antitrust, and international-treaty primary records (HTTP 200 verified).
+ * 5 official statutory, antitrust, and international-treaty primary records (4/5 HTTP 200 SHA-verified + 1 honest WAF-403 null SHA: src-p906-ca-sb53-2025).
  * Excludes HTTP-404 FTC AI-partnerships URL honestly.
  */
 export const EVOLUTIONARY_FORECASTS_STATUTORY_SPECS: readonly EvolutionaryForecastsStatutorySpec[] = [
@@ -405,7 +405,7 @@ export const EVOLUTIONARY_FORECASTS_STATUTORY_SPECS: readonly EvolutionaryForeca
 ]
 
 /**
- * 6 live-paced Metaculus SSR HTML snapshots (HTTP 200, >100 KB, recency_weighted verified).
+ * 6 live-paced Metaculus SSR HTML snapshots (5/6 HTTP 200 >100 KB recency_weighted SHA-verified + 1 honest WAF-403 null SHA on re-fetch: src-p906-mc-38597-us-gov-veto).
  * Honestly excludes Cloudflare WAF-403 questions #39163 and #38418 without bypass.
  */
 export const EVOLUTIONARY_FORECASTS_METACULUS_SPECS: readonly CognitionForecastsMetaculusSpec[] = [

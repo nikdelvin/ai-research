@@ -13376,4 +13376,146 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       mc6728Digest.toLowerCase().includes('open-source') && mc6728Digest.toLowerCase().includes('public-weight')
     ).toBe(true)
   })
+
+  test('Phase 9 Red-Team R2 (D2/D3): validator Pass 4bl-4br parity locks all 6 mutant classes and P9.06 discloses #41336/#41343 horizon sensitivity', () => {
+    const p906Doc = readFileSync(
+      join(REPO_ROOT, 'content/evolutionary-dynamics/preregistered-power-equilibria-forecasts.md'),
+      'utf-8'
+    )
+    for (const token of ['2026-02-28', '2026-03-10', '0.289583', '0.170500', '0.343667', '0.383547', '0.230917']) {
+      expect(p906Doc.includes(token), `P9.06 missing horizon sensitivity token "${token}"`).toBe(true)
+    }
+
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p9-r2-d2-'))
+    try {
+      copyRepoToTmp(tmp)
+      const advicePhrase = ['investment', 'advice'].join(' ')
+      const readJsonl = (rel: string): Record<string, unknown>[] =>
+        readFileSync(join(tmp, rel), 'utf-8')
+          .split(/\r?\n/)
+          .filter((l) => l.trim().length > 0)
+          .map((l) => JSON.parse(l) as Record<string, unknown>)
+      const writeJsonl = (rel: string, rows: readonly Record<string, unknown>[]): void =>
+        writeFileSync(join(tmp, rel), `${rows.map((r) => JSON.stringify(r)).join('\n')}\n`, 'utf-8')
+
+      // M1 (degenerate Metaculus band), M2 (null external cluster), M4 (non-allowlisted null Metaculus band)
+      const fcstRows = readJsonl('data/audits/forecasts.jsonl')
+      const m1 = fcstRows.find((r) => r.forecast_id === 'fcst-mc-45465-ow-cyber-2027')
+      if (m1) {
+        m1.probability_low_0_to_1 = 0.85
+        m1.probability_0_to_1 = 0.85
+        m1.probability_high_0_to_1 = 0.85
+      }
+      const m2 = fcstRows.find((r) => r.forecast_id === 'fcst-retro-p9-un-gdc-adoption-2024')
+      if (m2) {
+        m2.question_cluster_id = null
+      }
+      const m4 = fcstRows.find((r) => r.forecast_id === 'fcst-mc-38597-us-gov-veto-2027')
+      if (m4) {
+        m4.probability_low_0_to_1 = null
+        m4.probability_high_0_to_1 = null
+      }
+      writeJsonl('data/audits/forecasts.jsonl', fcstRows)
+
+      // M6/M9 (Pass 4bl: dopamine hit, alpha male, plus Goldwater, advice & bash-$ inside popular_myth_corrected)
+      const loopsPath = join(tmp, 'data/evolutionary-dynamics/neuromodulatory-loops.yaml')
+      const loopsRaw = Bun.YAML.parse(readFileSync(loopsPath, 'utf-8')) as Record<string, unknown>[]
+      if (loopsRaw[0]) {
+        loopsRaw[0].core_computational_role = `${String(loopsRaw[0].core_computational_role ?? '')} dopamine hit alpha male.`
+        loopsRaw[0].popular_myth_corrected = `${String(loopsRaw[0].popular_myth_corrected ?? '')} Not a narcissist, not ${advicePhrase}, spent .5B.`
+      }
+      writeFileSync(loopsPath, JSON.stringify(loopsRaw, null, 2), 'utf-8')
+
+      // M7 (Pass 4bn, 4bm, 4bo unified pop-neuro regex)
+      const eqRows = readJsonl('data/evolutionary-dynamics/niche-construction-equilibria.jsonl')
+      if (eqRows[0]) {
+        eqRows[0].empirical_indicator_summary = `${String(eqRows[0].empirical_indicator_summary ?? '')} alpha male signal.`
+      }
+      writeJsonl('data/evolutionary-dynamics/niche-construction-equilibria.jsonl', eqRows)
+
+      const findRows = readJsonl('data/synthesis/findings.jsonl')
+      const p902Find = findRows.find((r) => r.step_id === 'P9.02')
+      if (p902Find) {
+        p902Find.headline_claim = `${String(p902Find.headline_claim ?? '')} dopamine hit framing.`
+      }
+      const p904Find = findRows.find((r) => r.step_id === 'P9.04')
+      if (p904Find) {
+        p904Find.headline_claim = `${String(p904Find.headline_claim ?? '')} alpha male framing.`
+      }
+      writeJsonl('data/synthesis/findings.jsonl', findRows)
+
+      // M8b (Pass 4br Ring 3D milestone prose hygiene: pop-myth, Goldwater, advice, bash-$)
+      const mileRows = readJsonl('data/observations/milestones.jsonl')
+      const p9Mile = mileRows.find((r) => typeof r.source_id === 'string' && r.source_id.startsWith('src-p9'))
+      if (p9Mile) {
+        p9Mile.title = `${String(p9Mile.title ?? '')} alpha male`
+        p9Mile.summary = `${String(p9Mile.summary ?? '')} psychopath ${advicePhrase} .5B`
+      }
+      writeJsonl('data/observations/milestones.jsonl', mileRows)
+
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.message.includes('Pass 4bq P9.06 external probability band violation') &&
+            e.message.includes('fcst-mc-45465-ow-cyber-2027') &&
+            e.message.includes('invalid band')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.message.includes('Pass 4bq P9.06 external cluster violation') &&
+            e.location.includes('fcst-retro-p9-un-gdc-adoption-2024')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.message.includes('Pass 4bq P9.06 external probability band violation') &&
+            e.message.includes('fcst-mc-38597-us-gov-veto-2027') &&
+            e.message.includes('continuous-CDF allowlisted')
+        )
+      ).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bl anti-pop-science violation'))).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.message.includes('Pass 4bl Goldwater-Rule violation') && e.location.includes('popular_myth_corrected')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.message.includes('Pass 4bl non-investment-advice violation') &&
+            e.location.includes('popular_myth_corrected')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) => e.message.includes('Pass 4bl prose hygiene violation') && e.location.includes('popular_myth_corrected')
+        )
+      ).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bm anti-pop-science violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bn anti-pop-science violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bo anti-pop-science violation'))).toBe(true)
+      expect(
+        rep.errors.some((e) => e.table === 'milestones' && e.message.includes('Pass 4br anti-pop-science violation'))
+      ).toBe(true)
+      expect(
+        rep.errors.some((e) => e.table === 'milestones' && e.message.includes('Pass 4br Goldwater-Rule violation'))
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) => e.table === 'milestones' && e.message.includes('Pass 4br non-investment-advice violation')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some((e) => e.table === 'milestones' && e.message.includes('Pass 4br prose hygiene violation'))
+      ).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  }, 30_000)
 })

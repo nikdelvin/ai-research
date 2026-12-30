@@ -226,6 +226,53 @@ describe('P8.06 cognition-forecasts adapter & pure parsers', () => {
     }
   })
 
+  test('parseMetaculusSsrSummary prevents cross-question scaling.continuous_range bleed on binary questions and enforces length parity', () => {
+    const sha = 'f'.repeat(64)
+    const spec = COGNITION_FORECASTS_METACULUS_SPECS[3]
+    expect(spec).toBeDefined()
+    if (!spec) return
+
+    const buildBleedHtml = (forecastValuesJson: string, continuousRangeJson: string, gapLen: number): string => {
+      const i18n = String.raw`recency_weighted\":\"Recency weighted\"`
+      const sidebar = `"id":41627,"scaling":{"range_min":15,"range_max":45,"continuous_range":${continuousRangeJson}}`
+      const gap = 's'.repeat(gapLen)
+      const qMeta = `"id":${spec.questionId},"title":"Binary Bleed Guard Fixture","created_at":"${spec.fallbackPublishedAt}T00:00:00Z","resolution":"no"`
+      const liveRec = `"recency_weighted":{"history":[],"latest":{"forecaster_count":1059,"centers":[0.001],"interval_lower_bounds":[0.001],"interval_upper_bounds":[0.002],"forecast_values":${forecastValuesJson}}}`
+      const escaped = `{${sidebar},"pad":"${gap}",${qMeta},${liveRec}}`.replace(/"/g, '\\"')
+      const padding = 'x'.repeat(105_000)
+      return `<!doctype html><html><body><script>${i18n}</script><script>${escaped}</script><!--${padding}--></body></html>`
+    }
+
+    const binaryBleed = parseMetaculusSsrSummary(
+      spec,
+      buildBleedHtml('[0.999,0.001]', '[15,30,45]', 3395),
+      '2026-12-30T00:00:00Z',
+      sha
+    )
+    expect(binaryBleed.valid).toBe(true)
+    expect(binaryBleed.summary?.forecastValues).toEqual([0.999, 0.001])
+    expect(binaryBleed.summary?.continuousRange).toBeNull()
+
+    const lengthMismatch = parseMetaculusSsrSummary(
+      spec,
+      buildBleedHtml('[0.1,0.2,0.4,0.3]', '[15,30,45]', 200),
+      '2026-12-30T00:00:00Z',
+      sha
+    )
+    expect(lengthMismatch.valid).toBe(true)
+    expect(lengthMismatch.summary?.forecastValues).toEqual([0.1, 0.2, 0.4, 0.3])
+    expect(lengthMismatch.summary?.continuousRange).toBeNull()
+
+    const lengthMatched = parseMetaculusSsrSummary(
+      spec,
+      buildBleedHtml('[0.1,0.2,0.4,0.3]', '[15,25,35,45]', 200),
+      '2026-12-30T00:00:00Z',
+      sha
+    )
+    expect(lengthMatched.valid).toBe(true)
+    expect(lengthMatched.summary?.continuousRange).toEqual([15, 25, 35, 45])
+  })
+
   test('31 unique src-p806-* specs have 0 canonical_url collisions against non-p806 sources.jsonl rows', () => {
     expect(COGNITION_FORECASTS_OPENALEX_SPECS.length).toBe(21)
     expect(COGNITION_FORECASTS_CLINICAL_TRIALS_SPECS.length).toBe(4)

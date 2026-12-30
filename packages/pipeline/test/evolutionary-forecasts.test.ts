@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test'
-import { resolve } from 'node:path'
+import { existsSync, readFileSync } from 'node:fs'
+import { join, resolve } from 'node:path'
 import { PrimarySourceSchema } from '@ai-research/schema'
 import { parseMetaculusSsrSummary } from '../src/adapters/cognition-forecasts.ts'
 import {
@@ -112,9 +113,55 @@ describe('evolutionary-forecasts adapter (P9.06 Adapter #69)', () => {
     expect(spec).toBeDefined()
     if (!spec) return
     const shell = '<html><title>Just a moment...</title><body>Cloudflare</body></html>'
-    const res = parseMetaculusSsrSummary(spec, shell, '2026-12-30T03:00:00Z', SAMPLE_SHA)
+    const res = parseMetaculusSsrSummary(spec, shell, '2026-12-30T00:00:00Z', SAMPLE_SHA)
     expect(res.valid).toBe(false)
     expect(res.source.content_sha256).toBeNull()
+  })
+
+  test('parseMetaculusSsrSummary prevents linked #41627 201-pt scaling bleed onto binary #41343 (synthetic + cached SSR)', () => {
+    const mc41343 = EVOLUTIONARY_FORECASTS_METACULUS_SPECS.find((s) => s.questionId === 41343)
+    expect(mc41343).toBeDefined()
+    if (!mc41343) return
+
+    const range201 = Array.from({ length: 201 }, (_, i) => Number((15 + i * 0.15).toFixed(2)))
+    const i18n = String.raw`recency_weighted\":\"Recency weighted\"`
+    const sidebar = `"id":41627,"scaling":{"range_min":15,"range_max":45,"continuous_range":${JSON.stringify(range201)}}`
+    const qMeta = `"id":41343,"title":"NVIDIA China GPU sales 2026","created_at":"2025-12-29T02:09:12Z","resolution":"no"`
+    const liveRec = `"recency_weighted":{"history":[],"latest":{"forecaster_count":1059,"centers":[0.001],"interval_lower_bounds":[0.001],"interval_upper_bounds":[0.002],"forecast_values":[0.999,0.001]}}`
+    const escaped = `{${sidebar},"pad":"${'p'.repeat(3395)}",${qMeta},${liveRec}}`.replace(/"/g, '\\"')
+    const syntheticHtml = `<!doctype html><html><body><script>${i18n}</script><script>${escaped}</script><!--${'x'.repeat(105_000)}--></body></html>`
+
+    const syntheticRes = parseMetaculusSsrSummary(mc41343, syntheticHtml, '2026-12-30T03:00:00Z', SAMPLE_SHA)
+    expect(syntheticRes.valid).toBe(true)
+    expect(syntheticRes.summary?.forecastValues).toEqual([0.999, 0.001])
+    expect(syntheticRes.summary?.continuousRange).toBeNull()
+    expect(syntheticRes.summary?.resolution).toBe('no')
+
+    const cached41343 = join(REPO_ROOT, '.cache/raw/metaculus-ssr/2026-12-30/metaculus-41343-56cfd1cb.html')
+    if (existsSync(cached41343)) {
+      const liveRes = parseMetaculusSsrSummary(
+        mc41343,
+        readFileSync(cached41343, 'utf-8'),
+        '2026-12-30T03:00:00Z',
+        SAMPLE_SHA
+      )
+      expect(liveRes.valid).toBe(true)
+      expect(liveRes.summary?.forecastValues?.length).toBe(2)
+      expect(liveRes.summary?.continuousRange).toBeNull()
+    }
+    for (const [qid, file] of [
+      [6728, '.cache/raw/metaculus-ssr/2026-12-30/metaculus-6728-d7aa3b42.html'],
+      [16005, '.cache/raw/metaculus-ssr/2026-12-30/metaculus-16005-e7101d52.html']
+    ] as const) {
+      const spec = EVOLUTIONARY_FORECASTS_METACULUS_SPECS.find((s) => s.questionId === qid)
+      const abs = join(REPO_ROOT, file)
+      if (spec && existsSync(abs)) {
+        const contRes = parseMetaculusSsrSummary(spec, readFileSync(abs, 'utf-8'), '2026-12-30T03:00:00Z', SAMPLE_SHA)
+        expect(contRes.valid).toBe(true)
+        expect(contRes.summary?.forecastValues?.length).toBe(201)
+        expect(contRes.summary?.continuousRange?.length).toBe(201)
+      }
+    }
   })
 
   test('all 41 canonical URLs have zero collisions with existing non-p906 sources.jsonl rows', () => {

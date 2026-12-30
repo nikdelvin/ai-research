@@ -477,5 +477,5 @@
 | `content/evolutionary-dynamics/power-ess-vs-cooperative-equilibria.md` | 29,404 B | Scope + Restraint banner | clean | clean | content/evolutionary-dynamics/README.md |
 | `content/evolutionary-dynamics/structural-non-moralism-frontier-ai-capital.md` | 28,194 B | Scope + Restraint banner | clean | clean | content/evolutionary-dynamics/README.md |
 | `content/evolutionary-dynamics/replicator-dynamics-and-niche-lock-in.md` | 23,042 B | Scope + Restraint banner | clean | clean | content/evolutionary-dynamics/README.md |
-| `content/evolutionary-dynamics/preregistered-power-equilibria-forecasts.md` | 19,354 B | Scope + Restraint banner | clean | clean | content/evolutionary-dynamics/README.md |
+| `content/evolutionary-dynamics/preregistered-power-equilibria-forecasts.md` | 21,842 B | Scope + Restraint banner | clean | clean | content/evolutionary-dynamics/README.md |
 

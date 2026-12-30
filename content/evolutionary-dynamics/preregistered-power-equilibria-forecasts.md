@@ -127,6 +127,25 @@ To prevent degenerate `baseRate = 0.0` or `1.0` calibration sets, `power_equilib
   - At `p = 0.80`: `openai` BS `0.6400`, `eu-ai-act` BS `0.0400`, `un-gdc` BS `0.0400` → mean BS **`0.240000`**
   - At `p = 0.90`: `openai` BS `0.8100`, `eu-ai-act` BS `0.0100`, `un-gdc` BS `0.0100` → mean BS **`0.276667`**
 
+### Closing-Snapshot vs. Opening/Midpoint Horizon Sensitivity Disclosure (Metaculus `#41336` & `#41343`)
+
+Both retrospective `E1` Metaculus anchors record question `created_at` (`2025-12-27` / `2025-12-29`, prior to `open_time = 2026-01-12T16:00:00Z`) in `registered_at`, while canonical scoring uses final pre-close `recency_weighted.latest` consensus snapshots — strictly pre-resolution with zero post-resolution leakage:
+
+- **`#41336` (`n = 392` history entries)**: `latest.start_time = 2026-02-28T15:48:12Z` (`n = 1,063`, `p = 0.050`), `12 min` before `actual_close_time = 2026-02-28T16:00:00Z` and `15 d` before `actual_resolve_time = 2026-03-15T16:31:00Z`.
+- **`#41343` (`n = 372` history entries)**: `latest.start_time = 2026-03-10T15:55:31Z` (`n = 1,059`, `p = 0.001`), `4.5 min` before `actual_close_time = 2026-03-10T16:00:00Z` and `5 d` before `actual_resolve_time = 2026-03-15T16:23:00Z`.
+
+Holding the three `E2` retrospective rows fixed at `p = 0.80` (`UNC = 0.240000`), full `recency_weighted.history` replay across horizons yields:
+
+| Snapshot Horizon | `#41336` `p` (`UTC`, `n`) | `#41343` `p` (`UTC`, `n`) | Mean Brier | BSS | Mean Log-Loss |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| Opening multi-forecaster (`h[1]`) | `0.350` (`2026-01-13T01:14:38Z`, `196`) | `0.100` (`2026-01-13T00:03:59Z`, `216`) | `0.170500` | `+0.289583` | `0.518374` |
+| Day-1 (`h[2]`) | `0.240` (`2026-01-13T10:22:51Z`, `293`) | `0.100` (`2026-01-13T07:57:51Z`, `313`) | `0.157520` | `+0.343667` | `0.487104` |
+| Calendar midpoint | `0.450` (`2026-02-05T10:23:44Z`, `1,208`) | `0.020` (`2026-02-10T11:12:22Z`, `1,354`) | `0.184580` | `+0.230917` | `0.534753` |
+| History-index first quartile (`h[98]`/`h[93]`) | `0.140` (`2026-02-18T15:15:10Z`, `1,161`) | `0.012` (`2026-02-12T11:04:32Z`, `1,307`) | `0.147949` | `+0.383547` | `0.443724` |
+| Closing (`recency_weighted.latest`, scored) | `0.050` (`2026-02-28T15:48:12Z`, `1,063`) | `0.001` (`2026-03-10T15:55:31Z`, `1,059`) | `0.144500` | `+0.397917` | `0.421604` |
+
+Per append-only temporal immutability rules, canonical `data/audits/forecasts.jsonl` remains byte-untouched at the scored closing consensus snapshots (`0.050`, `0.001`).
+
 Note that binding enacted statutory/multilateral milestones (`EU AI Act GPAI` and `UN GDC`) resolved `1`, whereas the non-statutory founding nonprofit charter commitment resolved `0` — illustrating the core **`P9.05`** distinction between enforceable law and voluntary pledges.
 
 ---
@@ -141,7 +160,7 @@ Note that binding enacted statutory/multilateral milestones (`EU AI Act GPAI` an
 - Caught wrong-paper DOI traps `10.1093/oxrep/grad021` and `10.1111/j.1530-9134.2006.00112.x` plus HTTP-`404` FTC AI-partnerships URL are mechanically banned and excluded.
 
 **Six Steelmanned Counter-Evidence Pillars**:
-1. **Qualitative Elicitation Uncertainty**: `3/5` retrospective rows (`openai`, `eu-ai-act`, `un-gdc`) convert qualitative statements to `0.80 [0.70, 0.90]` rather than quoting explicit ex-ante probabilities.
+1. **Qualitative Elicitation Uncertainty**: `3/5` retrospective rows (`openai`, `eu-ai-act`, `un-gdc`) convert qualitative statements to `0.80 [0.70, 0.90]` rather than quoting explicit ex-ante probabilities. Moreover, scoring final pre-close Metaculus snapshots (`2026-02-28` / `2026-03-10`) rather than opening (`0.35`/`0.10`, `BSS = +0.289583`) or calendar-midpoint (`0.45`/`0.02`, `BSS = +0.230917`) liquidity lifts retrospective `BSS` by `+0.1083` to `+0.1670` despite zero post-resolution leakage.
 2. **WAF-403 Sampling & Hash Gaps**: `CA SB 53` (`leginfo.legislature.ca.gov`) and Metaculus `#38597` (re-fetch) returned HTTP `403` WAF shells (`content_sha256: null`), while `#39163` and `#38418` are excluded; live odds may drift post-capture.
 3. **Thin External Crowd Liquidity**: Metaculus `#16005` (`n = 8`) and `#38597` (`n = 38`) carry high sampling variance relative to `#41336` (`n = 1,063`) and `#41343` (`n = 1,059`).
 4. **Faster-Than-Expected Escape / Commoditization**: Permissive open-weight ecosystems (`DeepSeek`/`Qwen`), custom ASICs, and aggressive antitrust remedies could compress hyperscaler margins and API HHI below our `0.48–0.56` priors.

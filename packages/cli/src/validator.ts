@@ -14462,8 +14462,9 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     const p4blRefutationCueRe =
       /\b(not|myth|refute[sd]?|falsif|reductiv|oversimplif|mischaract|rather than|≠|contrast|fail(?:s|ed)? to replicate|limited|parochial)\b/i
     const p4blAffirmativeMythRe =
-      /\btriune brain\b|\breptilian brain\b|\blizard brain\b|\bdopamine detox\b|\bchemical imbalance\b|\bcuddle hormone\b|\blove hormone\b|\bpleasure molecule\b|\bhappy hormone\b|left[- ]brain\s*\/\s*right[- ]brain|\b10%\s+of\s+the\s+brain\b|\bphrenology\b/i
+      /\btriune brain\b|\breptilian brain\b|\blizard brain\b|\bdopamine detox\b|\bdopamine hit\b|\bchemical imbalance\b|\bcuddle hormone\b|\blove hormone\b|\bpleasure molecule\b|\bhappy hormone\b|\balpha male\b|left[- ]brain\s*\/\s*right[- ]brain|\b10%\s+of\s+the\s+brain\b|\bphrenology\b/i
     const p4blGoldwaterLabelRe = /\bnarcissist(?:ic|ism)?\b|\bsociopath(?:ic|y)?\b|\bpsychopath(?:ic|y)?\b|\bbipolar\b/i
+    const p4blAdviceRe = /\binvestment advice\b/i
     const p4blAffirmativeFields = [
       'system_name',
       'core_computational_role',
@@ -14471,6 +14472,7 @@ export const validateDataset = (rootDir: string): ValidationReport => {
       'economic_and_tech_incentive_mapping',
       'prosocial_or_balancing_counter_mechanism'
     ] as const
+    const p4blAllProseFields = [...p4blAffirmativeFields, 'popular_myth_corrected'] as const
 
     for (const row of p4blLoops) {
       const id = String(row.id ?? '?')
@@ -14506,12 +14508,31 @@ export const validateDataset = (rootDir: string): ValidationReport => {
             message: `Pass 4bl anti-pop-science violation: banned pop-neuroscience cliché detected in "${field}"`
           })
         }
+      }
+      for (const field of p4blAllProseFields) {
+        const val = typeof row[field] === 'string' ? row[field] : ''
         if (p4blGoldwaterLabelRe.test(val)) {
           errors.push({
             pass: 'policy',
             table: 'neuromodulatory_loops',
             location: `${loc}.${field}`,
             message: `Pass 4bl Goldwater-Rule violation: banned clinical label detected in "${field}"`
+          })
+        }
+        if (p4blAdviceRe.test(val)) {
+          errors.push({
+            pass: 'policy',
+            table: 'neuromodulatory_loops',
+            location: `${loc}.${field}`,
+            message: `Pass 4bl non-investment-advice violation: forbidden substring "investment advice" in "${field}"`
+          })
+        }
+        if (p4bdBashDollarRe.test(val)) {
+          errors.push({
+            pass: 'policy',
+            table: 'neuromodulatory_loops',
+            location: `${loc}.${field}`,
+            message: `Pass 4bl prose hygiene violation: bash-$-corrupted magnitude token detected in "${field}"`
           })
         }
       }
@@ -14884,7 +14905,7 @@ export const validateDataset = (rootDir: string): ValidationReport => {
 
     // Guard 2: Paper X Finding #96 isolation, completeness, anti-pop-neuro, Goldwater & bash-$ bans
     const p4bmPopMythRe =
-      /\btriune brain\b|\breptilian brain\b|\blizard brain\b|\bdopamine detox\b|\bchemical imbalance\b|\bcuddle hormone\b|\blove hormone\b|\bpleasure molecule\b|\bhappy hormone\b|left[- ]brain\s*\/\s*right[- ]brain|\b10%\s+of\s+the\s+brain\b|\bphrenology\b/i
+      /\btriune brain\b|\breptilian brain\b|\blizard brain\b|\bdopamine detox\b|\bdopamine hit\b|\bchemical imbalance\b|\bcuddle hormone\b|\blove hormone\b|\bpleasure molecule\b|\bhappy hormone\b|\balpha male\b|left[- ]brain\s*\/\s*right[- ]brain|\b10%\s+of\s+the\s+brain\b|\bphrenology\b/i
     const p4bmGoldwaterRe = /\bnarcissist(?:ic|ism)?\b|\bsociopath(?:ic|y)?\b|\bpsychopath(?:ic|y)?\b|\bbipolar\b/i
     if (p4bmFindings.length === 0) {
       errors.push({
@@ -15094,7 +15115,7 @@ export const validateDataset = (rootDir: string): ValidationReport => {
   const p4bnFindings = parsed.synthesis_findings.filter((r) => r.step_id === 'P9.03')
   if (p4bnCases.length > 0 || p4bnSources.length > 0 || p4bnFindings.length > 0) {
     const p4bnPopMythRe =
-      /\btriune brain\b|\breptilian brain\b|\blizard brain\b|\bdopamine detox\b|\bchemical imbalance\b|\bcuddle hormone\b|\blove hormone\b|\bpleasure molecule\b|\bhappy hormone\b|left[- ]brain\s*\/\s*right[- ]brain|\b10%\s+of\s+the\s+brain\b|\bphrenology\b/i
+      /\btriune brain\b|\breptilian brain\b|\blizard brain\b|\bdopamine detox\b|\bdopamine hit\b|\bchemical imbalance\b|\bcuddle hormone\b|\blove hormone\b|\bpleasure molecule\b|\bhappy hormone\b|\balpha male\b|left[- ]brain\s*\/\s*right[- ]brain|\b10%\s+of\s+the\s+brain\b|\bphrenology\b/i
     const p4bnGoldwaterRe = /\bnarcissist(?:ic|ism)?\b|\bsociopath(?:ic|y)?\b|\bpsychopath(?:ic|y)?\b|\bbipolar\b/i
     const p4bnAdviceRe = /\binvestment advice\b/i
     const p4bnHexShaRe = /^[0-9a-f]{64}$/
@@ -15606,7 +15627,7 @@ export const validateDataset = (rootDir: string): ValidationReport => {
   const p4boFindings = parsed.synthesis_findings.filter((r) => r.step_id === 'P9.04')
   if (p4boSources.length > 0 || p4boFindings.length > 0) {
     const p4boPopMythRe =
-      /\btriune brain\b|\breptilian brain\b|\blizard brain\b|\bdopamine detox\b|\bchemical imbalance\b|\bcuddle hormone\b|\blove hormone\b|\bpleasure molecule\b|\bhappy hormone\b|left[- ]brain\s*\/\s*right[- ]brain|\b10%\s+of\s+the\s+brain\b|\bphrenology\b/i
+      /\btriune brain\b|\breptilian brain\b|\blizard brain\b|\bdopamine detox\b|\bdopamine hit\b|\bchemical imbalance\b|\bcuddle hormone\b|\blove hormone\b|\bpleasure molecule\b|\bhappy hormone\b|\balpha male\b|left[- ]brain\s*\/\s*right[- ]brain|\b10%\s+of\s+the\s+brain\b|\bphrenology\b/i
     const p4boGoldwaterRe = /\bnarcissist(?:ic|ism)?\b|\bsociopath(?:ic|y)?\b|\bpsychopath(?:ic|y)?\b|\bbipolar\b/i
     const p4boAdviceRe = /\binvestment advice\b/i
     const p4boHexShaRe = /^[0-9a-f]{64}$/
@@ -16525,12 +16546,21 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     }
 
     // External baselines linkage, band & paired clusters
+    const p4bqAllowedNullBandIds = new Set(['fcst-mc-16005-iphone-search-2031', 'fcst-mc-6728-oss-imo-gold-2030'])
     const r3dPairedClusters = new Set<string>()
     for (const row of r3dExternal) {
       const fid = String(row.forecast_id ?? '?')
       const loc = `${loaded.forecasts.filePath}#${fid}`
       const cluster = typeof row.question_cluster_id === 'string' ? row.question_cluster_id.trim() : ''
-      if (cluster && r3dPreregClusters.has(cluster)) {
+      if (!cluster) {
+        errors.push({
+          pass: 'policy',
+          table: 'forecasts',
+          location: loc,
+          message:
+            'Pass 4bq P9.06 external cluster violation: external Ring 3D forecast row requires non-null question_cluster_id'
+        })
+      } else if (r3dPreregClusters.has(cluster)) {
         r3dPairedClusters.add(cluster)
       }
       const linkedBlockers = Array.isArray(row.linked_blocker_ids) ? row.linked_blocker_ids : []
@@ -16562,9 +16592,16 @@ export const validateDataset = (rootDir: string): ValidationReport => {
             location: loc,
             message: `Pass 4bq P9.06 external probability band violation: "${fid}" null band allowed only for forecaster_type="metaculus_community" (got "${String(row.forecaster_type)}")`
           })
+        } else if (r3dExternal.length >= 8 && !p4bqAllowedNullBandIds.has(fid)) {
+          errors.push({
+            pass: 'policy',
+            table: 'forecasts',
+            location: loc,
+            message: `Pass 4bq P9.06 external probability band violation: "${fid}" null band allowed only for continuous-CDF allowlisted Metaculus IDs`
+          })
         }
       } else if (pLow !== null && pHigh !== null) {
-        const validBand = isMetaculus ? pLow <= pMid && pMid <= pHigh : pLow < pMid && pMid < pHigh
+        const validBand = isMetaculus ? pLow <= pMid && pMid <= pHigh && pLow < pHigh : pLow < pMid && pMid < pHigh
         if (!validBand) {
           errors.push({
             pass: 'policy',
@@ -17339,6 +17376,41 @@ export const validateDataset = (rootDir: string): ValidationReport => {
             location: `${loaded.milestones.filePath}#${eid}`,
             message: `Pass 4br Wave 1 milestones isolation violation: "${eid}" bleeds Phase 3-8 entity ID(s) ${JSON.stringify(bleed)}`
           })
+        }
+        for (const field of ['title', 'summary'] as const) {
+          const val = typeof m[field] === 'string' ? m[field] : ''
+          if (p4brPopMythRe.test(val)) {
+            errors.push({
+              pass: 'policy',
+              table: 'milestones',
+              location: `${loaded.milestones.filePath}#${eid}.${field}`,
+              message: `Pass 4br anti-pop-science violation: banned pop-neuroscience cliché detected in Ring 3D milestone "${eid}.${field}"`
+            })
+          }
+          if (p4brGoldwaterRe.test(val)) {
+            errors.push({
+              pass: 'policy',
+              table: 'milestones',
+              location: `${loaded.milestones.filePath}#${eid}.${field}`,
+              message: `Pass 4br Goldwater-Rule violation: banned clinical label detected in Ring 3D milestone "${eid}.${field}"`
+            })
+          }
+          if (p4brAdviceRe.test(val)) {
+            errors.push({
+              pass: 'policy',
+              table: 'milestones',
+              location: `${loaded.milestones.filePath}#${eid}.${field}`,
+              message: `Pass 4br non-investment-advice violation: forbidden substring "investment advice" in Ring 3D milestone "${eid}.${field}"`
+            })
+          }
+          if (p4bdBashDollarRe.test(val)) {
+            errors.push({
+              pass: 'policy',
+              table: 'milestones',
+              location: `${loaded.milestones.filePath}#${eid}.${field}`,
+              message: `Pass 4br prose hygiene violation: bash-$-corrupted magnitude token detected in Ring 3D milestone "${eid}.${field}"`
+            })
+          }
         }
       }
       if (p4brEpochs.size < 5) {

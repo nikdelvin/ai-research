@@ -623,19 +623,24 @@ export const parseMetaculusSsrSummary = (
     return baseBlocked('No non-null recency_weighted.latest object found in SSR RSC HTML')
   }
 
-  // Extract continuous_range from the nearest preceding `"scaling":{...}` object if present
+  const forecastValues = asNumberArrayOrNull(bestLatest.forecast_values)
+
+  // Extract continuous_range only for continuous/date forecasts (> 2 bins) matching forecastValues length
   let continuousRange: number[] | null = null
-  const lookbackStart = Math.max(0, bestBlockStart - 12_000)
-  const precedingWindow = normalized.slice(lookbackStart, bestBlockStart)
-  const scalingIdx = precedingWindow.lastIndexOf('"scaling":{')
-  if (scalingIdx >= 0) {
-    const scalingJson = extractBalancedJsonObject(precedingWindow, scalingIdx + '"scaling":'.length)
-    if (scalingJson) {
-      try {
-        const scalingObj = JSON.parse(scalingJson) as Record<string, unknown>
-        continuousRange = asContinuousRangeOrNull(scalingObj.continuous_range)
-      } catch {
-        continuousRange = null
+  if (forecastValues !== null && forecastValues.length > 2) {
+    const lookbackStart = Math.max(0, bestBlockStart - 12_000)
+    const precedingWindow = normalized.slice(lookbackStart, bestBlockStart)
+    const scalingIdx = precedingWindow.lastIndexOf('"scaling":{')
+    if (scalingIdx >= 0) {
+      const scalingJson = extractBalancedJsonObject(precedingWindow, scalingIdx + '"scaling":'.length)
+      if (scalingJson) {
+        try {
+          const scalingObj = JSON.parse(scalingJson) as Record<string, unknown>
+          const parsedRange = asContinuousRangeOrNull(scalingObj.continuous_range)
+          continuousRange = parsedRange !== null && parsedRange.length === forecastValues.length ? parsedRange : null
+        } catch {
+          continuousRange = null
+        }
       }
     }
   }
@@ -682,7 +687,7 @@ export const parseMetaculusSsrSummary = (
     center: centers?.[0] ?? null,
     lowerBound: lowers?.[0] ?? null,
     upperBound: uppers?.[0] ?? null,
-    forecastValues: asNumberArrayOrNull(bestLatest.forecast_values),
+    forecastValues,
     continuousRange,
     resolution,
     title,

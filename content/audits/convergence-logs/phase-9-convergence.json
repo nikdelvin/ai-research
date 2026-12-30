@@ -68,5 +68,74 @@
     "ci_passed": true,
     "commit_sha": null,
     "notes": "Phase 9 Red-Team R1 Tick 2 Fixer resolved 4/4 defects (D1 View #73 statutory_or_sanction_flag 0/4/3, D2 P9.05 L126 GFM table pipes, D3 live SHA-verified Delaware DOJ Oct 28, 2025 OpenAI PBC primary src-p906-de-ag-openai-pbc-2025 + whitelist tightening, D4 Metaculus #6728 open-source (public-weight) AI qualifier). Verified 69/69 zero-auth offline adapter replays (0-diff/0-staged-files), 8/8 zero-gap inventories (phase9 0/2,499 across 419 entities), 2,932/2,932 local source .md (278 open-cards + 2,654 digests, dup_urls=4), score-forecasts parity (meanBrier=0.144500, BSS=+0.397917), and full CI green (619/619 pass, 109,865 expect(), 83,281 rows across 61/67 tables, 29,669 FTS5, 61 Parquet = 5,554,094 B, biome 249 files 0/0/0)."
+  },
+  {
+    "phase": 9,
+    "round": 2,
+    "recorded_at": "2026-12-30T06:51:15.000Z",
+    "checks_run": [
+      "V01-ci-full",
+      "V02-offline-adapter-replay",
+      "V03-all-epistemic-inventories-zero-gap",
+      "V04-sqlite-integrity",
+      "V05-sql-views-and-fts5",
+      "V06-zero-orphan-source-md",
+      "V07-zero-broken-relative-links",
+      "V08-zero-encoding-and-control-chars",
+      "V09-sha-and-provenance-hygiene",
+      "V10-zero-unlinked-digests",
+      "V11-workspace-and-secret-hygiene",
+      "V12-fair-and-doc-version-sync",
+      "L4-adapter-schema-and-validator-edges",
+      "L5-adversarial-epistemic-and-statistical-stress"
+    ],
+    "defects_found_count": 4,
+    "defects_fixed_count": 4,
+    "consecutive_zero_rounds": 0,
+    "defects": [
+      {
+        "id": "D1",
+        "severity": "HIGH",
+        "category": "metaculus_ssr_cross_question_scaling_bleed",
+        "file": "packages/pipeline/src/adapters/cognition-forecasts.ts",
+        "detail": "Replaying parseMetaculusSsrSummary() (packages/pipeline/src/adapters/cognition-forecasts.ts:626-641, 677-690; imported directly by Phase 9 Adapter #69 evolutionary-forecasts.ts:4, 699) against cached HTTP-200 binary question #41343 (metaculus-41343-56cfd1cb.html, 528,777B, forecastValues=[0.999, 0.001], resolution='no') returns a corrupted 201-element continuousRange=[15, 15.15, ..., 45] bled from an embedded causal-link sidebar numeric question (id: 41627, OpenRouter Chinese model share) sitting 3,395 chars upstream inside the blind 12,000-char backward scan for '\"scaling\":{'.",
+        "proposed_fix": "Parse forecastValues = asNumberArrayOrNull(bestLatest.forecast_values) BEFORE scanning for '\"scaling\":{' in packages/pipeline/src/adapters/cognition-forecasts.ts, and populate continuousRange ONLY when forecastValues !== null && forecastValues.length > 2 AND parsed continuous_range.length === forecastValues.length (otherwise return null). Verify all 10 cached Phase 8+9 Metaculus SSR HTMLs (4 continuous keep 201-element Unix-epoch arrays; 6 binary return null) and add permanent regression tests in packages/pipeline/test/cognition-forecasts.test.ts and packages/pipeline/test/evolutionary-forecasts.test.ts reproducing linked numeric scaling bleed before a binary question. Zero data/ mutations.",
+        "fixed": true,
+        "root_cause_fix": "Moved forecastValues = asNumberArrayOrNull(bestLatest.forecast_values) ahead of the 12,000-char \"scaling\":{ lookback in packages/pipeline/src/adapters/cognition-forecasts.ts and gated continuousRange extraction strictly on forecastValues !== null && forecastValues.length > 2 && parsedRange.length === forecastValues.length (reusing forecastValues in summary). Re-verified all 10 cached Phase 8+9 Metaculus SSR HTMLs (4/4 continuous #2955, #9551, #6728, #16005 preserve 201-element Unix-epoch arrays; 6/6 binary #23937, #372, #4319, #45465, #41336, #41343 return continuousRange: null). Added regression tests in packages/pipeline/test/cognition-forecasts.test.ts and packages/pipeline/test/evolutionary-forecasts.test.ts (incl. synthetic #41627-to-#41343 bleed fixture and cached SSR checks). Zero data/ mutations."
+      },
+      {
+        "id": "D2",
+        "severity": "MEDIUM",
+        "category": "validator_vs_phase9_inventory_enforcement_gaps",
+        "file": "packages/cli/src/validator.ts",
+        "detail": "Isolated /tmp mutation PoCs against validateDataset() returned ok:true (0 errors) on 6 concrete mutants that buildPhase9CoverageInventory() (phase9-inventory.ts) flags as unfilled_gap: (1) M1 degenerate [0.85, 0.85] Metaculus band on fcst-mc-45465-ow-cyber-2027 (Pass 4bq:16567); (2) M2 null question_cluster_id on external fcst-retro-p9-un-gdc-adoption-2024 (Pass 4bq:16532); (3) M4 null/null band on binary Metaculus fcst-mc-45465-ow-cyber-2027 (Pass 4bq:16558); (4) M6/M9 Pass 4bl:14464-14518 omitting 'dopamine hit', 'alpha male', bash-$, 'investment advice', and Goldwater checks on popular_myth_corrected; (5) M7 Pass 4bn:15097 (plus matching Pass 4bm:14887 & Pass 4bo:15609) omitting 'dopamine hit' and 'alpha male'; and (6) M8b Pass 4br:17302-17343 omitting pop-myth, Goldwater, and 'investment advice' checks on Ring 3D milestone title and summary.",
+        "proposed_fix": "Tighten packages/cli/src/validator.ts to full parity with phase9-inventory.ts: unify pop-neuroscience regex across Pass 4bl/4bm/4bn/4bo with Pass 4bp/4bq/4br (incl. 'dopamine hit' & 'alpha male'); in Pass 4bl enforce bash-$, 'investment advice', and Goldwater checks across neuromodulatory_loops prose fields incl. popular_myth_corrected; in Pass 4bq require non-empty question_cluster_id on r3dExternal, pLow < pHigh on non-null metaculus_community bands, and restrict null bands (when r3dExternal.length >= 8) to continuous-CDF allowlist ['fcst-mc-16005-iphone-search-2031', 'fcst-mc-6728-oss-imo-gold-2030']; in Pass 4br Guard 1 enforce p4brPopMythRe, p4brGoldwaterRe, and p4brAdviceRe on Ring 3D milestone title/summary. Add negative regression tests for all 6 mutants in packages/cli/test/pipeline.test.ts. Zero data/ mutations.",
+        "fixed": true,
+        "root_cause_fix": "Unified pop-neuroscience regex across Pass 4bl/4bm/4bn/4bo in packages/cli/src/validator.ts to include \\bdopamine hit\\b and \\balpha male\\b; enforced Goldwater, non-investment-advice, and bash-$ prose checks across all 6 neuromodulatory_loops fields (incl. popular_myth_corrected) in Pass 4bl; tightened Pass 4bq to require non-empty question_cluster_id on r3dExternal, pLow < pHigh on non-null Metaculus bands (retaining boundary-touching [0.001, 0.001, 0.002]), and restrict null bands (when r3dExternal.length >= 8) to ['fcst-mc-16005-iphone-search-2031', 'fcst-mc-6728-oss-imo-gold-2030']; and enforced pop-myth/Goldwater/advice/bash-$ checks on Ring 3D milestone title/summary in Pass 4br Guard 1. Added negative regression test covering all 6 mutant classes (M1, M2, M4, M6/M9, M7, M8b) in packages/cli/test/pipeline.test.ts. Zero data/ mutations."
+      },
+      {
+        "id": "D3",
+        "severity": "MEDIUM",
+        "category": "p906_retro_metaculus_closing_snapshot_horizon_undisclosed",
+        "file": "content/evolutionary-dynamics/preregistered-power-equilibria-forecasts.md",
+        "detail": "Live recency_weighted.history inspection of #41336 (n=392) and #41343 (n=372) shows both retrospective E1 Metaculus rows store pre-open created_at (2025-12-27 / 2025-12-29) in registered_at while scoring final pre-close snapshots (2026-02-28T15:48:12Z, 12m pre-close / 15d pre-resolve; 2026-03-10T15:55:31Z, 4.5m pre-close / 5d pre-resolve; zero post-resolution leakage). Scoring closing odds yields meanBrier=0.144500, BSS=+0.397917, meanLogLoss=0.421604 vs. midpoint 0.14/0.012 (0.147949 / +0.383547), Day-1 0.24/0.10 (0.157520 / +0.343667), and opening 0.35/0.10 (0.170500 / +0.289583, -0.1083 BSS), none of which is disclosed in P9.06.",
+        "proposed_fix": "Keep append-only data/audits/forecasts.jsonl strictly byte-untouched. Add an explicit Closing-Snapshot vs. Opening/Midpoint Horizon Sensitivity Disclosure in Section 8 (and counter-evidence caveat in Section 9) of content/evolutionary-dynamics/preregistered-power-equilibria-forecasts.md with verbatim latest.start_time, actual_close_time, actual_resolve_time, and opening/Day-1/midpoint/closing Brier, BSS, and log-loss figures. Refresh content/audits/phase9-coverage-inventory.md via bun run inventory:phase9 --write and add a regression assertion in packages/cli/test/pipeline.test.ts verifying P9.06 discloses 2026-02-28, 2026-03-10, and 0.289583.",
+        "fixed": true,
+        "root_cause_fix": "Kept append-only data/audits/forecasts.jsonl strictly byte-untouched (0.05, 0.001, meanBrier=0.144500, BSS=+0.397917, meanLogLoss=0.421604). Added Closing-Snapshot vs. Opening/Midpoint Horizon Sensitivity Disclosure table in Section 8 and counter-evidence caveat in Section 9 Pillar 1 of content/evolutionary-dynamics/preregistered-power-equilibria-forecasts.md with verbatim latest.start_time, actual_close_time, actual_resolve_time, and opening h[1] (0.170500 / +0.289583), Day-1 h[2] (0.157520 / +0.343667), calendar midpoint (0.184580 / +0.230917), history-index first quartile h[98]/h[93] (0.147949 / +0.383547), and closing (0.144500 / +0.397917) rows. Refreshed content/audits/phase9-coverage-inventory.md via bun run inventory:phase9 --write (0/2,499 unfilled_gap) and locked tokens in packages/cli/test/pipeline.test.ts."
+      },
+      {
+        "id": "D4",
+        "severity": "LOW",
+        "category": "p9_code_guard_and_provenance_comment_drift",
+        "file": "packages/pipeline/src/adapters/evolutionary-forecasts.ts",
+        "detail": "packages/pipeline/src/adapters/evolutionary-forecasts.ts:340 claims 5 statutory records are '(HTTP 200 verified)' when 4/5 are HTTP 200 and src-p906-ca-sb53-2025 is WAF-403 null SHA; line 408 claims 6 Metaculus SSR snapshots are '(HTTP 200, >100 KB, recency_weighted verified)' when 5/6 are HTTP 200 and src-p906-mc-38597-us-gov-veto is WAF-403 null SHA. In packages/cli/src/phase9-inventory.ts:270, text.includes('Paper VIII') fails to reject standalone stale 'Paper X' inside src-p9* digests, and line 347 comment still reads '(318)' instead of 319.",
+        "proposed_fix": "Update JSDoc comments in packages/pipeline/src/adapters/evolutionary-forecasts.ts:340, 408 to state exact 4/5 + 1 WAF-403 null (src-p906-ca-sb53-2025) and 5/6 + 1 WAF-403 null (src-p906-mc-38597-us-gov-veto). Replace text.includes('Paper VIII') at packages/cli/src/phase9-inventory.ts:270 with /\\bPaper (?:VIII|X)\\b/ (preserving 'Paper XII'), update comment 318 -> 319 on line 347, and add a negative unit test in packages/cli/test/phase9-inventory.test.ts proving a Phase 9 digest mutated to 'Paper X' flips to unfilled_gap while 'Paper XII' stays populated.",
+        "fixed": true,
+        "root_cause_fix": "Updated JSDoc comments in packages/pipeline/src/adapters/evolutionary-forecasts.ts:340 and :408 to exact 4/5 HTTP 200 + 1 honest WAF-403 null (src-p906-ca-sb53-2025) and 5/6 HTTP 200 >100 KB recency_weighted + 1 honest WAF-403 null (src-p906-mc-38597-us-gov-veto). Added STALE_P9_PAPER_LABEL_RE = /\\bPaper (?:VIII|X)\\b/ in packages/cli/src/phase9-inventory.ts (replacing text.includes('Paper VIII') on line 270 and preserving 'Paper XII'), updated Domain A comment 318 -> 319, and added an isolated negative test in packages/cli/test/phase9-inventory.test.ts verifying 'Paper X' flips local_artifact_md to unfilled_gap while restored 'Paper XII' returns populated with 0 unfilled_gap."
+      }
+    ],
+    "ci_passed": true,
+    "commit_sha": null,
+    "notes": "Phase 9 Red-Team R2 Tick 2 Fixer resolved 4/4 defects (D1 Metaculus SSR cross-question scaling bleed on binary #41343, D2 6-way validator Pass 4bl-4br vs phase9-inventory parity, D3 P9.06 #41336/#41343 closing-snapshot vs opening/Day-1/midpoint/Q1 horizon sensitivity disclosure, D4 evolutionary-forecasts WAF-403 JSDoc counts & phase9-inventory Paper X digest guard). Verified 10/10 cached Phase 8+9 Metaculus SSR HTMLs (4/4 continuous 201-pt, 6/6 binary null continuousRange), 69/69 zero-auth offline adapter replays (0 diffs / 0 conflicts / 0 schema errors / 0 staged files; artificial-analysis skipped_missing_env), 8/8 zero-gap inventories (phase9 0/2,499 across 419 entities; models 0/17,985), empty git diff on data/, and full CI green (623/623 pass, 109,922 expect(), 106 files, 290.22s; biome 249 files 0/0/0; 83,281 rows across 61/67 tables; 29,669 FTS5; 77 JSON views; 67 schemas; 61 Parquet = 5,554,094 B)."
   }
 ]
