@@ -1,6 +1,6 @@
 # Phase 10 Autonomous `/grill-me` Decision Log
 
-> **Total Logged Decisions**: `10` across `2` step(s) · **User Overrides Applied**: `0` · **Schema-Impacting Choices**: `0`  
+> **Total Logged Decisions**: `15` across `3` step(s) · **User Overrides Applied**: `0` · **Schema-Impacting Choices**: `0`  
 > **Audit Policy**: Every architectural, schema, inclusion, or methodology fork encountered during autonomous Phase 10 execution is recorded here with all options considered, the auto-selected `(Recommended)` choice, and its scientific rationale. Reply on the Phase 10 Gmail thread with `OVERRIDE <STEP_ID>: <instruction>` or `REDO <STEP_ID>` to revise any choice.
 
 ## `P10.01` (5 decisions)
@@ -116,4 +116,61 @@
 - **Chosen Option**: (Recommended) Append Validator Pass 4bt (6 guards: >= 260 src-p1002-* rows across 10 registries/3 segments/3 eras/1991..2026, deterministic era_class + >= 40-char caveats + global unique composite keys, prose/non-investment-advice hygiene, >= 49 non-root src-p1002-* sources with 100% linkage, dossier oss-packages-and-app-stores-supply-census.md >= 3,000B, and Finding #102 strictly src-p1002-* isolated) + negative tests in pipeline.test.ts; update ATTRIBUTION.md, AGENTS.md §6, and ROADMAP.md (P10.02 [x]).
 - **Rationale**: Pass 4bt locks non-bare-root provenance, global composite-key uniqueness across P10.01+P10.02, strict era boundaries, bilateral caveats, non-investment-advice hygiene, and 100% citation linkage in CI from day one, while keeping mechanisms.yaml at structural_hypothesis until cohort/survival and SaaS financial evidence lands.
 - **Affected Files**: `packages/cli/src/validator.ts`, `packages/cli/test/pipeline.test.ts`, `content/software/oss-packages-and-app-stores-supply-census.md`, `data/synthesis/findings.jsonl`, `ATTRIBUTION.md`, `AGENTS.md`, `ROADMAP.md`
+
+## `P10.03` (5 decisions)
+
+### P10.03-Q1: Cohort 1 scope, 96-product stratified design, segment purity, and anti-survivorship balance
+- **Recorded**: `2026-12-30T09:32:00Z` · **Reversibility**: `easy`
+- **Question**: How should P10.03 stratify Cohort 1 (~80-100 mainframe, desktop OS, creative, and DevTools products) while preserving segment purity against P10.04/P10.05 and coding failed_bankrupt and era_class honestly?
+- **Options Considered**:
+  - (Recommended) Build an exact 96-product Cohort 1 (1957-2025) strictly inside segment 'desktop_creative_os_devtools' across 6 sub-domains (15 mainframe/enterprise, 15 desktop/workstation/handheld OS, 15 office/spreadsheet/WP/DB/browser, 15 creative/DTP/photo/UI, 15 CAD/3D/AV/EDA/scientific, 21 DevTools/IDE/virtualization/game engines/AI-era IDEs), including every ROADMAP.md landmark and P10.06 anchor. Reserve failed_bankrupt strictly for documented corporate insolvencies/liquidations (Kite coded sunset; RHEL and Lotus/HCL Notes coded spanning): 42 active (43.8%), 8 acquired (8.3%), 11 zombie (11.5%), 26 sunset (27.1%), 9 failed_bankrupt (9.4%) = 56.3% non-active, 47.9% distressed/dead, 36.5% terminal deaths; 34 pre_ai / 57 spanning / 5 ai_era; 35 offline_perpetual / 40 drm_tethered / 21 cloud_revocable; 23 perpetual-to-subscription shifts. **[CHOSEN]**
+  - Include b2b_web_saas products or pure OSS/local-first commons (Linux, Blender, SQLite, Obsidian) inside P10.03, overlapping with P10.04 and P10.05.
+  - Build a survivor-heavy list of famous active tools (>70% active) or inflate failed_bankrupt/acquired counts by mislabeling voluntary shutdowns and still-shipping acquired lines.
+- **Chosen Option**: (Recommended) Build an exact 96-product Cohort 1 (1957-2025) strictly inside segment 'desktop_creative_os_devtools' across 6 sub-domains (15 mainframe/enterprise, 15 desktop/workstation/handheld OS, 15 office/spreadsheet/WP/DB/browser, 15 creative/DTP/photo/UI, 15 CAD/3D/AV/EDA/scientific, 21 DevTools/IDE/virtualization/game engines/AI-era IDEs), including every ROADMAP.md landmark and P10.06 anchor. Reserve failed_bankrupt strictly for documented corporate insolvencies/liquidations (Kite coded sunset; RHEL and Lotus/HCL Notes coded spanning): 42 active (43.8%), 8 acquired (8.3%), 11 zombie (11.5%), 26 sunset (27.1%), 9 failed_bankrupt (9.4%) = 56.3% non-active, 47.9% distressed/dead, 36.5% terminal deaths; 34 pre_ai / 57 spanning / 5 ai_era; 35 offline_perpetual / 40 drm_tethered / 21 cloud_revocable; 23 perpetual-to-subscription shifts.
+- **Rationale**: Strict desktop_creative_os_devtools segment purity avoids cross-cohort overlap across P10.03-P10.05 toward the 240-310 Paper X target, and honesty-first coding of failed_bankrupt and spanning preserves epistemic rigor while exceeding every anti-survivorship threshold (>= 30% terminal deaths, >= 45% distressed/dead).
+- **Affected Files**: `packages/pipeline/src/adapters/software-cohort-desktop.ts`, `data/software/product-cohort.jsonl`, `content/software/preweb-desktop-software-cohort.md`
+
+### P10.03-Q2: Additive OrganizationSchema.org_type extension 'software_vendor' and canonical vendor org closure
+- **Recorded**: `2026-12-30T09:32:00Z` · **Reversibility**: `easy`
+- **Question**: Since only 11 of 63 Cohort 1 product vendors exist in orgs.yaml (357 orgs), should P10.03 leave vendor_org_id null, overload existing org_type values, or add 'software_vendor' additively?
+- **Options Considered**:
+  - (Recommended) Extend OrganizationSchema.org_type in packages/schema/src/core.ts additively with 'software_vendor' (11 -> 12, DATASET_MANIFEST === 67 and software.ts untouched), reuse 11 existing product-vendor orgs, and append 52 collision-free software_vendor orgs directly to data/registries/orgs.yaml (357 -> 409, comments preserved, 7 live-verified sec_ciks incl. Adobe, Autodesk, Intuit, Unity, SAP, Trimble, Figma) for 96/96 (100.0%) vendor_org_id FK coverage. **[CHOSEN]**
+  - Leave vendor_org_id null across ~73% of Cohort 1, weakening vendor-level aggregation and P11.01 SEC EDGAR cross-links.
+  - Mislabel desktop/creative/CAD software firms (Adobe, Autodesk, Borland, VisiCorp, JetBrains) as hyperscaler, frontier_lab, or industrial_supplier.
+- **Chosen Option**: (Recommended) Extend OrganizationSchema.org_type in packages/schema/src/core.ts additively with 'software_vendor' (11 -> 12, DATASET_MANIFEST === 67 and software.ts untouched), reuse 11 existing product-vendor orgs, and append 52 collision-free software_vendor orgs directly to data/registries/orgs.yaml (357 -> 409, comments preserved, 7 live-verified sec_ciks incl. Adobe, Autodesk, Intuit, Unity, SAP, Trimble, Figma) for 96/96 (100.0%) vendor_org_id FK coverage.
+- **Rationale**: Ring 2C software history and Ring 2D public SaaS economics (P11.01) need an accurate software_vendor taxonomy rather than overloading hyperscaler/frontier_lab; appending directly preserves YAML comments and gives 100% FK closure in v_software_product_cohort.
+- **Affected Files**: `packages/schema/src/core.ts`, `packages/schema/test/schema.test.ts`, `data/registries/orgs.yaml`
+
+### P10.03-Q3: Zero-auth Adapter #73 (software-cohort-desktop.ts), verified 58-source provenance, and zero-diff isolation
+- **Recorded**: `2026-12-30T09:32:00Z` · **Reversibility**: `easy`
+- **Question**: Given TLS/WAF-403/404 traps, existing canonical URL collisions, Wikipedia disambiguation page Invision, and Wikimedia 429 pacing, how should Cohort 1 ingest and lock its provenance reproducibly?
+- **Options Considered**:
+  - (Recommended) Build zero-auth Adapter #73 (software-cohort-desktop.ts, ring '2C', paperId 'paper_10') emitting strictly JSONL (96 cohort rows, 58 live-verified HTTP 200 non-colliding non-bare-root src-p1003-* metadata_only sources [12 DOI-locked OpenAlex = 14,802 cites incl. Rochet & Tirole 2006, 13 SEC EDGAR CIK*.json, 27 official corporate/regulatory/Wayback docs, 6 Wikipedia batches = 91 unique canonical non-disambiguation titles], and 1 PRISMA paper_10 log), preserving dup_urls = 4 exact and zero-diff offline replay across all 72 existing adapters. **[CHOSEN]**
+  - Hand-author product-cohort.jsonl directly without a reproducible adapter, raw SHA cache, or offline-replay test.
+  - Reuse Phase 2-9 or P10.01-P10.02 source IDs, triggering cross-phase card-adapter digest link-count drift.
+- **Chosen Option**: (Recommended) Build zero-auth Adapter #73 (software-cohort-desktop.ts, ring '2C', paperId 'paper_10') emitting strictly JSONL (96 cohort rows, 58 live-verified HTTP 200 non-colliding non-bare-root src-p1003-* metadata_only sources [12 DOI-locked OpenAlex = 14,802 cites incl. Rochet & Tirole 2006, 13 SEC EDGAR CIK*.json, 27 official corporate/regulatory/Wayback docs, 6 Wikipedia batches = 91 unique canonical non-disambiguation titles], and 1 PRISMA paper_10 log), preserving dup_urls = 4 exact and zero-diff offline replay across all 72 existing adapters.
+- **Rationale**: All 58 endpoints returned HTTP 200 on 2026-12-30 with zero TLS/WAF bypass, zero bare-root paths, zero URL collisions against 3,007 canonical sources, and verified DOI/author accuracy (correcting Rochet & Tirole vs. Armstrong attribution). Strict src-p1003-* isolation keeps all 72 existing adapters at 0-diff replay.
+- **Affected Files**: `packages/pipeline/src/adapters/software-cohort-desktop.ts`, `packages/pipeline/src/index.ts`, `packages/pipeline/src/rate-limiter.ts`, `packages/pipeline/test/software-cohort-desktop.test.ts`, `data/registries/providers.yaml`, `data/software/product-cohort.jsonl`, `data/observations/sources.jsonl`, `data/audits/prisma-logs.jsonl`
+
+### P10.03-Q4: SQLite View #78 v_software_product_cohort and mechanical Kaplan-Meier / era_class rules
+- **Recorded**: `2026-12-30T09:32:00Z` · **Reversibility**: `easy`
+- **Question**: How should SQLite expose cohort survival, exit-year, and pricing-transition flags for P10.04-P10.06 and P10.09 without premature cross-segment pooling?
+- **Options Considered**:
+  - (Recommended) Add SQLite View #78 v_software_product_cohort in db-builder.ts (77 -> 78 SQL / 78 -> 79 JSON views incl. summary.json, updating pipeline.test.ts:146), LEFT JOIN orgs, compute deterministic observed_end_year/lifespan/decade/death/shift flags (zero pooled grand mean), and enforce strict era_class, exit-year, and failure_mechanism >= 40-char rules across all 5 lifecycle statuses. **[CHOSEN]**
+  - Defer creating v_software_product_cohort until P10.09, forcing P10.04-P10.06 to parse raw JSON arrays inside SQLite.
+  - Leave failure_or_exit_year nullable on sunset/failed_bankrupt rows, forcing Kaplan-Meier estimators in P10.09 to drop uncensored deaths.
+- **Chosen Option**: (Recommended) Add SQLite View #78 v_software_product_cohort in db-builder.ts (77 -> 78 SQL / 78 -> 79 JSON views incl. summary.json, updating pipeline.test.ts:146), LEFT JOIN orgs, compute deterministic observed_end_year/lifespan/decade/death/shift flags (zero pooled grand mean), and enforce strict era_class, exit-year, and failure_mechanism >= 40-char rules across all 5 lifecycle statuses.
+- **Rationale**: Materializing View #78 now gives P10.04, P10.05, P10.06, and P10.09 a single stable Kaplan-Meier-ready SQL interface with right-censoring anchored at 2026 and zero dropped death timestamps.
+- **Affected Files**: `packages/cli/src/db-builder.ts`, `packages/cli/test/pipeline.test.ts`
+
+### P10.03-Q5: Validator Pass 4bu, SQLite-anchored Cohort 1 dossier, and Paper XII Finding #103
+- **Recorded**: `2026-12-30T09:32:00Z` · **Reversibility**: `easy`
+- **Question**: Should P10.03 immediately enforce mechanical Validator Pass 4bu (with negative tests), ship the Cohort 1 dossier, and append Paper XII Finding #103?
+- **Options Considered**:
+  - (Recommended) Append Validator Pass 4bu (6 mechanical guards: >= 80 desktop_creative_os_devtools rows with 5/5 statuses, 3/3 tiers, 3/3 eras, >= 30% terminal deaths, >= 45% distressed/dead, >= 10 perpetual-to-sub shifts, 100% vendor_org_id; mechanical era_class/exit-year/failure_mechanism checks; non-investment-advice & prose hygiene; >= 58 non-root non-dup src-p1003-* sources with 100% linkage; dossier preweb-desktop-software-cohort.md >= 4,000B; Finding #103 strictly src-p1003-* isolated) + negative tests; keep mechanisms.yaml at structural_hypothesis; update ATTRIBUTION.md, AGENTS.md §6, and ROADMAP.md (P10.03 [x]). **[CHOSEN]**
+  - Defer Validator Pass 4bu, dossier, and Finding #103 until P10.09.
+  - Prematurely promote mech-digital-ownership-erosion-sovereign-software-backlash to empirically_observed before P10.05 and P10.07 land.
+- **Chosen Option**: (Recommended) Append Validator Pass 4bu (6 mechanical guards: >= 80 desktop_creative_os_devtools rows with 5/5 statuses, 3/3 tiers, 3/3 eras, >= 30% terminal deaths, >= 45% distressed/dead, >= 10 perpetual-to-sub shifts, 100% vendor_org_id; mechanical era_class/exit-year/failure_mechanism checks; non-investment-advice & prose hygiene; >= 58 non-root non-dup src-p1003-* sources with 100% linkage; dossier preweb-desktop-software-cohort.md >= 4,000B; Finding #103 strictly src-p1003-* isolated) + negative tests; keep mechanisms.yaml at structural_hypothesis; update ATTRIBUTION.md, AGENTS.md §6, and ROADMAP.md (P10.03 [x]).
+- **Rationale**: Pass 4bu locks anti-survivorship balance, exit-year completeness, non-bare-root provenance, 100% citation linkage, and non-investment-advice hygiene in CI immediately, matching P10.01 (4bs) and P10.02 (4bt) while keeping mechanisms.yaml conservative until Cohort 2/3 and statutory evidence land.
+- **Affected Files**: `packages/cli/src/validator.ts`, `packages/cli/test/pipeline.test.ts`, `content/software/preweb-desktop-software-cohort.md`, `data/synthesis/findings.jsonl`, `ATTRIBUTION.md`, `AGENTS.md`, `ROADMAP.md`
 
