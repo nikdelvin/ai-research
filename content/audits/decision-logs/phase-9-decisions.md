@@ -1,6 +1,6 @@
 # Phase 9 Autonomous `/grill-me` Decision Log
 
-> **Total Logged Decisions**: `15` across `3` step(s) · **User Overrides Applied**: `0` · **Schema-Impacting Choices**: `0`  
+> **Total Logged Decisions**: `20` across `4` step(s) · **User Overrides Applied**: `0` · **Schema-Impacting Choices**: `0`  
 > **Audit Policy**: Every architectural, schema, inclusion, or methodology fork encountered during autonomous Phase 9 execution is recorded here with all options considered, the auto-selected `(Recommended)` choice, and its scientific rationale. Reply on the Phase 9 Gmail thread with `OVERRIDE <STEP_ID>: <instruction>` or `REDO <STEP_ID>` to revise any choice.
 
 ## `P9.01` (5 decisions)
@@ -173,4 +173,61 @@
 - **Chosen Option**: (Recommended) Append Validator Pass 4bn after Pass 4bm (6 mechanical guards + 7 negative unit test assertions in pipeline.test.ts, Wave-2-safe storage_mode); author SQLite-anchored 9-section dossier content/evolutionary-dynamics/power-ess-vs-cooperative-equilibria.md (>= 6,000 bytes); append Paper X Finding #97 (find-power-ess-vs-cooperative-commons-equilibria-case-ledger-2026, cross_ring_paradox, 96 -> 97, strictly 86/86 src-p903-*); add handoffs to P9.04/P9.05/P9.06; update ATTRIBUTION.md, AGENTS.md §6, and mark P9.03 [x] in ROADMAP.md.
 - **Rationale**: Pass 4bn mechanically locks 7/7/7 balance, zero cross-phase source bleed, real SHA-256 provenance, counter-explanation depth, and anti-pop-science / Goldwater-Rule hygiene while keeping mechanism empirical promotion cleanly aligned with P9.05.
 - **Affected Files**: `packages/cli/src/validator.ts`, `packages/cli/test/pipeline.test.ts`, `content/evolutionary-dynamics/power-ess-vs-cooperative-equilibria.md`, `data/synthesis/findings.jsonl`, `ATTRIBUTION.md`, `AGENTS.md`, `ROADMAP.md`
+
+## `P9.04` (5 decisions)
+
+### P9.04-Q1: Scope Boundary & Locked 59-Table Manifest
+- **Recorded**: `2026-12-30T00:08:00Z` · **Reversibility**: `easy`
+- **Question**: Should P9.04 leave the 59-table manifest, db-builder.ts (72 SQL / 73 JSON views), and all prerequisite canonical tables untouched while reserving mechanism empirical-status promotion for P9.05?
+- **Options Considered**:
+  - (Recommended) Keep DATASET_MANIFEST (59/59 populated), db-builder.ts (72 SQL / 73 JSON exports; pipeline.test.ts:144 = 73), structured_financing_deals (52), corporate_financials (121), policy_social_events, key_figures (59), figure_stance_shifts (81), figure_relationships (117), neuromodulatory_loops (10), niche_construction_equilibria (21), mechanisms.yaml (8), and blockers.yaml (13) byte-untouched; ground P9.04 strictly on read-only live SQLite + CLI triangulation, 48 fresh src-p904-* works, dossier, Pass 4bo, and Finding #98. **[CHOSEN]**
+  - Add a 60th manifest table or SQLite View #73 in P9.04 before P9.05.
+  - Prematurely upgrade mech-performative-niche-construction-power-ess or append extra rows to niche_construction_equilibria / structured_financing_deals inside P9.04.
+- **Chosen Option**: (Recommended) Keep DATASET_MANIFEST (59/59 populated), db-builder.ts (72 SQL / 73 JSON exports; pipeline.test.ts:144 = 73), structured_financing_deals (52), corporate_financials (121), policy_social_events, key_figures (59), figure_stance_shifts (81), figure_relationships (117), neuromodulatory_loops (10), niche_construction_equilibria (21), mechanisms.yaml (8), and blockers.yaml (13) byte-untouched; ground P9.04 strictly on read-only live SQLite + CLI triangulation, 48 fresh src-p904-* works, dossier, Pass 4bo, and Finding #98.
+- **Rationale**: Preserving the locked 59/59 populated manifest and 72 SQL / 73 JSON views avoids view churn, keeps all 66 certified adapters 0-diff offline replayable, and ties mechanism empirical promotion cleanly to P9.05's closed-form replicator solver.
+- **Affected Files**: `data/observations/sources.jsonl`, `content/evolutionary-dynamics/structural-non-moralism-frontier-ai-capital.md`, `data/synthesis/findings.jsonl`, `packages/cli/src/validator.ts`
+
+### P9.04-Q2: Zero-Auth Adapter #67 (evolutionary-accountability-audit.ts) & 48 OpenAlex CC0 Works
+- **Recorded**: `2026-12-30T00:08:00Z` · **Reversibility**: `easy`
+- **Question**: How should P9.04 ingest, verify, cache, and replay its corporate governance, fiduciary law, organizational deviance, legal accountability, capture, and disclosure literature?
+- **Options Considered**:
+  - (Recommended) Register zero-auth Adapter #67 (evolutionary-accountability-audit, providers: 70 -> 71, paced { minIntervalMs: 150, maxConcurrent: 2 }) fetching 48 direct zero-credit OpenAlex CC0 /works/W... records (P1:10, P2:8, P3:8, P4:9, P5:13; 1937-2021, 217,554 cites, mean 4,532.4, 48/48 non-empty authorships[], dup_urls = 4 exact), locking 5 canonical DOI redirects, banning 3 wrong-paper DOI traps, excluding Buckholtz & Marois 2012 (W1978745469), enforcing >= 1900-01-01 date floor, emitting 1 PRISMA paper_9 log (172 -> 173), and locking 0-diff offline replay. **[CHOSEN]**
+  - Reuse Phase 4/6/P9.03 source_ids directly inside Finding #98 without a dedicated src-p904-* adapter, risking ring1b-cards cross-phase replay drift.
+  - Scrape paywalled law-review and journal HTML landing pages directly, incurring avoidable WAF-403 null-SHA records.
+- **Chosen Option**: (Recommended) Register zero-auth Adapter #67 (evolutionary-accountability-audit, providers: 70 -> 71, paced { minIntervalMs: 150, maxConcurrent: 2 }) fetching 48 direct zero-credit OpenAlex CC0 /works/W... records (P1:10, P2:8, P3:8, P4:9, P5:13; 1937-2021, 217,554 cites, mean 4,532.4, 48/48 non-empty authorships[], dup_urls = 4 exact), locking 5 canonical DOI redirects, banning 3 wrong-paper DOI traps, excluding Buckholtz & Marois 2012 (W1978745469), enforcing >= 1900-01-01 date floor, emitting 1 PRISMA paper_9 log (172 -> 173), and locking 0-diff offline replay.
+- **Rationale**: Direct zero-credit OpenAlex CC0 endpoints eliminate paywall and WAF-403 failures, yield 48/48 real SHA-256 digests with zero empty authorships[], lock expectedDoi against all 3 caught DOI traps, and protect all 66 existing adapters from cross-phase drift.
+- **Affected Files**: `packages/pipeline/src/adapters/evolutionary-accountability-audit.ts`, `packages/pipeline/src/index.ts`, `packages/pipeline/src/rate-limiter.ts`, `packages/pipeline/test/evolutionary-accountability-audit.test.ts`, `data/registries/providers.yaml`, `data/observations/sources.jsonl`, `data/audits/prisma-logs.jsonl`
+
+### P9.04-Q3: Six-Dimension Cross-Ring Empirical Symmetry Test & Zero Scalar Pooling
+- **Recorded**: `2026-12-30T00:08:00Z` · **Reversibility**: `easy`
+- **Question**: How should P9.04 empirically test whether frontier AI capital concentration arises symmetrically from structural equilibria rather than uniquely malicious actors without inventing a subjective scalar score?
+- **Options Considered**:
+  - (Recommended) Test D1-D6 quantitatively across live SQLite and macro-audit / analyze:stance-shifts / analyze:agency-structure with pooledNonMoralismScore: null (D1 governance-structure invariance of CapEx/leases/GPU-life/buyback-collapse; D2 HSR reverse-acquihire & off-BS SPV symmetry; D3 revealed-preference reversal gradient across roles/charters; D4 value-chain rent position vs. executive virtue; D5 Form 4 numerator-vs-denominator refutation; D6 extreme dual-class leverage & agency tails). **[CHOSEN]**
+  - Compute a subjective numerical 'structure vs. agency %' or 'moral culpability %' composite score.
+  - Audit only hyperscaler CapEx without pairing P6.05/P6.06 revealed-preference reversals and P4.17 Form 4 / ASC 805 controls.
+- **Chosen Option**: (Recommended) Test D1-D6 quantitatively across live SQLite and macro-audit / analyze:stance-shifts / analyze:agency-structure with pooledNonMoralismScore: null (D1 governance-structure invariance of CapEx/leases/GPU-life/buyback-collapse; D2 HSR reverse-acquihire & off-BS SPV symmetry; D3 revealed-preference reversal gradient across roles/charters; D4 value-chain rent position vs. executive virtue; D5 Form 4 numerator-vs-denominator refutation; D6 extreme dual-class leverage & agency tails).
+- **Rationale**: All six observable dimensions jointly falsify both naive bad-apple CEO caricatures and over-deterministic fatalism while keeping every claim traceable to live SQLite metrics with zero artificial scalar pooling.
+- **Affected Files**: `content/evolutionary-dynamics/structural-non-moralism-frontier-ai-capital.md`, `data/synthesis/findings.jsonl`
+
+### P9.04-Q4: Two-Layer Accountability Separation Theorem & Six-Pillar Counter-Evidence
+- **Recorded**: `2026-12-30T00:08:00Z` · **Reversibility**: `easy`
+- **Question**: How should P9.04 prevent structural neuro-economic explanation from sliding into legal or moral exoneration while steelmanning critiques of both determinism and deterrence?
+- **Options Considered**:
+  - (Recommended) Formalize the Two-Layer Accountability Separation Theorem (Layer 1 positive structural non-moralism strengthens rather than weakens Layer 2 legal, fiduciary, disclosure, and antitrust accountability); pair 6 steelmanned counter-evidence pillars (CEO fixed effects/overconfidence/leverage tails/agency AND regulatory capture/fine crowding-out/perverse liability/stakeholder-pledge limits); preserve Lucent/Nortel fraud vs. 2026 GAAP-disclosed boundary; ban pop-neuro clichés, Goldwater-Rule labels, and 'investment advice' substring. **[CHOSEN]**
+  - Treat structural determinism as a moral or legal excuse reducing fiduciary or antitrust accountability.
+  - Treat statutory deterrence as frictionless without steelmanning regulatory capture, fine crowding-out, and perverse corporate liability.
+- **Chosen Option**: (Recommended) Formalize the Two-Layer Accountability Separation Theorem (Layer 1 positive structural non-moralism strengthens rather than weakens Layer 2 legal, fiduciary, disclosure, and antitrust accountability); pair 6 steelmanned counter-evidence pillars (CEO fixed effects/overconfidence/leverage tails/agency AND regulatory capture/fine crowding-out/perverse liability/stakeholder-pledge limits); preserve Lucent/Nortel fraud vs. 2026 GAAP-disclosed boundary; ban pop-neuro clichés, Goldwater-Rule labels, and 'investment advice' substring.
+- **Rationale**: Enforces AGENTS.md §4 strictly: when competitive equilibria erode voluntary charters and reward stealth consolidation, binding external rules become more essential — subject to realistic capture and crowding-out constraints.
+- **Affected Files**: `content/evolutionary-dynamics/structural-non-moralism-frontier-ai-capital.md`, `data/synthesis/findings.jsonl`, `packages/cli/src/validator.ts`
+
+### P9.04-Q5: Cross-Phase Isolation, Paper X Finding #98, Pass 4bo & Downstream Handoffs
+- **Recorded**: `2026-12-30T00:08:00Z` · **Reversibility**: `easy`
+- **Question**: How should P9.04 mechanically lock provenance isolation, hygiene bans, mechanism links, and P4.14 non-regression in CI without disturbing certified adapters?
+- **Options Considered**:
+  - (Recommended) Append Paper X Finding #98 (policy_or_macro_verdict, 97 -> 98) strictly citing 48/48 src-p904-* IDs; append Validator Pass 4bo (6 guards incl. include_in_net_off_bs_sum === 8 + 7 negative test assertions in pipeline.test.ts); author 9-section dossier; hand off sanction/penalty hooks to P9.05-P9.06; update ATTRIBUTION.md, AGENTS.md §6, and ROADMAP.md (P9.04 [x]). **[CHOSEN]**
+  - Skip a dedicated Pass 4bo and rely solely on Zod schema validation.
+  - Mix src-p414-*, src-p605-*, or src-p903-* IDs inside Finding #98 source_ids, risking ring1b-cards replay drift.
+- **Chosen Option**: (Recommended) Append Paper X Finding #98 (policy_or_macro_verdict, 97 -> 98) strictly citing 48/48 src-p904-* IDs; append Validator Pass 4bo (6 guards incl. include_in_net_off_bs_sum === 8 + 7 negative test assertions in pipeline.test.ts); author 9-section dossier; hand off sanction/penalty hooks to P9.05-P9.06; update ATTRIBUTION.md, AGENTS.md §6, and ROADMAP.md (P9.04 [x]).
+- **Rationale**: Matches Pass 4bl/4bm/4bn isolation identically — preventing Wave 2 unlinked digests, cross-phase adapter drift, hygiene regressions, and any disturbance to P4.14's 8-row $271.096B off-BS contingent pool.
+- **Affected Files**: `packages/cli/src/validator.ts`, `packages/cli/test/pipeline.test.ts`, `data/synthesis/findings.jsonl`, `content/evolutionary-dynamics/structural-non-moralism-frontier-ai-capital.md`, `ATTRIBUTION.md`, `AGENTS.md`, `ROADMAP.md`
 
