@@ -4919,6 +4919,79 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
       FROM niche_construction_equilibria
       ORDER BY scale_order ASC, polarity_order ASC, case_id ASC
     `
+  },
+  {
+    name: 'v_power_equilibria_panel',
+    sql: `
+      CREATE VIEW v_power_equilibria_panel AS
+      SELECT
+        case_id,
+        title,
+        domain_scale,
+        equilibrium_polarity,
+        evidence_tier,
+        CASE
+          WHEN performative_feedback_mechanism LIKE '%2nd/3rd-degree%' THEN '2nd_3rd_mixed'
+          WHEN performative_feedback_mechanism LIKE '%3rd-degree%' THEN '3rd_degree'
+          WHEN performative_feedback_mechanism LIKE '%2nd-degree%' THEN '2nd_degree'
+          WHEN performative_feedback_mechanism LIKE '%1st-degree%' THEN '1st_degree'
+          WHEN LOWER(performative_feedback_mechanism) LIKE '%counter-lock-in%' THEN 'counter_lock_in'
+          ELSE 'other'
+        END AS lm_lock_in_degree,
+        CASE
+          WHEN performative_feedback_mechanism LIKE '%slow%' AND performative_feedback_mechanism LIKE '%fast%' THEN 'coupled_slow_fast'
+          WHEN performative_feedback_mechanism LIKE '%fast%' THEN 'fast'
+          WHEN performative_feedback_mechanism LIKE '%slow%' THEN 'slow'
+          WHEN performative_feedback_mechanism LIKE '%medium%' THEN 'medium'
+          ELSE 'other'
+        END AS gamma_timescale_bucket,
+        CASE
+          WHEN LOWER(performative_feedback_mechanism || ' ' || dominant_strategy_description || ' ' || empirical_indicator_summary) LIKE '%sanction%'
+            OR LOWER(performative_feedback_mechanism || ' ' || dominant_strategy_description || ' ' || empirical_indicator_summary) LIKE '%statutory%'
+            OR LOWER(performative_feedback_mechanism || ' ' || dominant_strategy_description || ' ' || empirical_indicator_summary) LIKE '%decree%'
+            OR LOWER(performative_feedback_mechanism || ' ' || dominant_strategy_description || ' ' || empirical_indicator_summary) LIKE '%antitrust%'
+            OR LOWER(performative_feedback_mechanism || ' ' || dominant_strategy_description || ' ' || empirical_indicator_summary) LIKE '%treaty%'
+            OR LOWER(performative_feedback_mechanism || ' ' || dominant_strategy_description || ' ' || empirical_indicator_summary) LIKE '%gplv2%'
+            OR LOWER(performative_feedback_mechanism || ' ' || dominant_strategy_description || ' ' || empirical_indicator_summary) LIKE '%copyleft%'
+            OR LOWER(performative_feedback_mechanism || ' ' || dominant_strategy_description || ' ' || empirical_indicator_summary) LIKE '%export control%'
+          THEN 1
+          ELSE 0
+        END AS statutory_or_sanction_flag,
+        CASE
+          WHEN equilibrium_polarity = 'contested_mixed_regime'
+            OR LOWER(performative_feedback_mechanism || ' ' || dominant_strategy_description) LIKE '%oscillat%'
+            OR LOWER(performative_feedback_mechanism || ' ' || dominant_strategy_description) LIKE '%hopf%'
+          THEN 1
+          ELSE 0
+        END AS oscillatory_or_contested_flag,
+        CASE equilibrium_polarity
+          WHEN 'power_ess_lock_in' THEN -1
+          WHEN 'contested_mixed_regime' THEN 0
+          WHEN 'cooperative_or_commons_equilibrium' THEN 1
+          ELSE 0
+        END AS polarity_score,
+        CASE domain_scale
+          WHEN 'biological_primate' THEN 1
+          WHEN 'cultural_intergenerational' THEN 2
+          WHEN 'corporate_capital_markets' THEN 3
+          WHEN 'algorithmic_performative_ml' THEN 4
+          WHEN 'open_source_commons' THEN 5
+          WHEN 'geopolitical_multipolar' THEN 6
+          ELSE 99
+        END AS scale_order,
+        CASE equilibrium_polarity
+          WHEN 'power_ess_lock_in' THEN 1
+          WHEN 'cooperative_or_commons_equilibrium' THEN 2
+          WHEN 'contested_mixed_regime' THEN 3
+          ELSE 99
+        END AS polarity_order,
+        json_array_length(source_ids) AS source_count,
+        json_array_length(linked_ring_codes) AS ring_count,
+        json_array_length(linked_org_ids) AS org_count,
+        json_array_length(linked_mechanism_ids) AS mechanism_count
+      FROM niche_construction_equilibria
+      ORDER BY scale_order ASC, polarity_order ASC, case_id ASC
+    `
   }
 ]
 

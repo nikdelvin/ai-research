@@ -15934,6 +15934,430 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     }
   }
 
+  // Pass 4bp: Ring 3D P9.05 Replicator Dynamics, Gaussian Tail Selection & Niche Lock-In Thresholds
+  // (6 mechanical guards: src-p905-* provenance & zero-unreferenced, Finding #99 isolation & hygiene,
+  // 3-mechanism cross-ring link lock, 10-section monograph lock, prerequisite non-regression, and mechanism check).
+  const p4bpSources = parsed.sources.filter(
+    (r) => typeof r.source_id === 'string' && r.source_id.startsWith('src-p905-')
+  )
+  const p4bpFindings = parsed.synthesis_findings.filter((r) => r.step_id === 'P9.05')
+  if (p4bpSources.length > 0 || p4bpFindings.length > 0) {
+    const p4bpPopMythRe =
+      /\btriune brain\b|\breptilian brain\b|\blizard brain\b|\bdopamine detox\b|\bdopamine hit\b|\bchemical imbalance\b|\bcuddle hormone\b|\blove hormone\b|\bpleasure molecule\b|\bhappy hormone\b|\balpha male\b|left[- ]brain\s*\/\s*right[- ]brain|\b10%\s+of\s+the\s+brain\b|\bphrenology\b/i
+    const p4bpGoldwaterRe = /\bnarcissist(?:ic|ism)?\b|\bsociopath(?:ic|y)?\b|\bpsychopath(?:ic|y)?\b|\bbipolar\b/i
+    const p4bpAdviceRe = /\binvestment advice\b/i
+    const p4bpHexShaRe = /^[0-9a-f]{64}$/
+    const p4bpRequiredMechanisms = [
+      'mech-performative-niche-construction-power-ess',
+      'mech-deflation-capex-margin-squeeze',
+      'mech-founder-concentration-governance-drift'
+    ] as const
+
+    // Guard 1: src-p905-* provenance, zero-dup/bare-root URL, non-synthetic SHA, Wave-2-safe storage_mode
+    if (p4bpSources.length < 40) {
+      errors.push({
+        pass: 'policy',
+        table: 'sources',
+        location: loaded.sources.filePath,
+        message: `Pass 4bp P9.05 source count violation: expected >= 40 src-p905-* rows, got ${p4bpSources.length}`
+      })
+    }
+    const p4bpUrlOwners = new Map<string, string[]>()
+    for (const row of parsed.sources) {
+      const url = typeof row.canonical_url === 'string' ? row.canonical_url : ''
+      if (!url) continue
+      const arr = p4bpUrlOwners.get(url) ?? []
+      arr.push(String(row.source_id ?? '?'))
+      p4bpUrlOwners.set(url, arr)
+    }
+    const p4bpSourceIdSet = new Set<string>()
+    for (const row of p4bpSources) {
+      const sid = String(row.source_id ?? '?')
+      p4bpSourceIdSet.add(sid)
+      const loc = `${loaded.sources.filePath}#${sid}`
+      const url = typeof row.canonical_url === 'string' ? row.canonical_url : ''
+      const owners = p4bpUrlOwners.get(url) ?? []
+      if (owners.length > 1) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4bp P9.05 provenance violation: duplicate canonical_url "${url}" shared by ${owners.join(', ')}`
+        })
+      }
+      try {
+        if (new URL(url).pathname === '/') {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message: `Pass 4bp P9.05 provenance violation: bare-root canonical_url "${url}"`
+          })
+        }
+      } catch {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4bp P9.05 provenance violation: invalid canonical_url "${url}"`
+        })
+      }
+      if (typeof row.content_sha256 !== 'string' || !p4bpHexShaRe.test(row.content_sha256)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4bp P9.05 SHA-256 format violation on "${sid}": expected lowercase 64-hex content_sha256`
+        })
+      } else {
+        if (p4bdRepeatedShaRe.test(row.content_sha256)) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message: `Pass 4bp P9.05 repeated-char SHA violation on "${sid}"`
+          })
+        }
+        const syntheticHash = createHash('sha256')
+          .update(
+            JSON.stringify({
+              canonical_url: row.canonical_url,
+              source_kind: row.source_kind,
+              title: row.title,
+              authors_or_org: row.authors_or_org,
+              published_at: row.published_at
+            })
+          )
+          .digest('hex')
+        if (row.content_sha256 === syntheticHash) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message:
+              'Pass 4bp P9.05 zero-synthetic-JSON-SHA guard violation: content_sha256 matches synthetic JSON.stringify metadata hash'
+          })
+        }
+      }
+      const mode = String(row.storage_mode ?? '')
+      const spdx = String(row.license_spdx ?? '')
+      const allowedMode =
+        mode === 'metadata_only' ||
+        mode === 'structured_digest_only' ||
+        (mode === 'full_markdown_snapshot' && PERMISSIVE_SNAPSHOT_SET.has(spdx))
+      if (!allowedMode) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4bp P9.05 storage_mode violation: "${sid}" has disallowed storage_mode="${mode}" with license_spdx="${spdx}"`
+        })
+      }
+    }
+
+    // Guard 2: Paper XII Finding #99 (step_id === 'P9.05') isolation, paper_12, full 40/40 coverage & hygiene
+    if (p4bpFindings.length === 0) {
+      errors.push({
+        pass: 'policy',
+        table: 'synthesis_findings',
+        location: loaded.synthesis_findings.filePath,
+        message: 'Pass 4bp P9.05 Paper XII finding violation: missing synthesis_findings entry with step_id="P9.05"'
+      })
+    }
+    const p4bpFindingSrcUnion = new Set<string>()
+    const p4bpMechanismsSeen = new Set<string>()
+    for (const row of p4bpFindings) {
+      const fid = String(row.finding_id ?? '?')
+      const loc = `${loaded.synthesis_findings.filePath}#${fid}`
+      const srcIds = Array.isArray(row.source_ids)
+        ? row.source_ids.filter((v): v is string => typeof v === 'string')
+        : []
+      const nonP905 = srcIds.filter((s) => !s.startsWith('src-p905-'))
+      if (nonP905.length > 0) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: loc,
+          message: `Pass 4bp P9.05 source-isolation violation: finding cites non-src-p905-* source(s) ${JSON.stringify(nonP905)}`
+        })
+      }
+      for (const sid of srcIds) {
+        if (sid.startsWith('src-p905-')) p4bpFindingSrcUnion.add(sid)
+      }
+      const paperIds = Array.isArray(row.paper_ids)
+        ? row.paper_ids.filter((v): v is string => typeof v === 'string')
+        : []
+      if (!paperIds.includes('paper_12')) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: `${loc}.paper_ids`,
+          message: 'Pass 4bp P9.05 Paper XII linkage violation: paper_ids must include "paper_12"'
+        })
+      }
+      const baseline = typeof row.baseline_or_prior_refuted === 'string' ? row.baseline_or_prior_refuted.trim() : ''
+      if (baseline.length < 20) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: `${loc}.baseline_or_prior_refuted`,
+          message: `Pass 4bp P9.05 baseline_or_prior_refuted violation: requires >= 20 chars (got ${baseline.length})`
+        })
+      }
+      const counterEv =
+        typeof row.counter_evidence_and_limits === 'string' ? row.counter_evidence_and_limits.trim() : ''
+      if (counterEv.length < 120) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: `${loc}.counter_evidence_and_limits`,
+          message: `Pass 4bp P9.05 counter-evidence length violation: requires >= 120 chars (got ${counterEv.length})`
+        })
+      }
+      const falsify = typeof row.falsification_trigger === 'string' ? row.falsification_trigger.trim() : ''
+      if (falsify.length < 80) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: `${loc}.falsification_trigger`,
+          message: `Pass 4bp P9.05 falsification_trigger length violation: requires >= 80 chars (got ${falsify.length})`
+        })
+      }
+      for (const field of [
+        'title',
+        'headline_claim',
+        'quantitative_effect_summary',
+        'baseline_or_prior_refuted',
+        'counter_evidence_and_limits',
+        'falsification_trigger'
+      ] as const) {
+        const val = typeof row[field] === 'string' ? row[field] : ''
+        if (p4bpPopMythRe.test(val)) {
+          errors.push({
+            pass: 'policy',
+            table: 'synthesis_findings',
+            location: `${loc}.${field}`,
+            message: `Pass 4bp anti-pop-science violation: banned pop-neuroscience cliché detected in "${field}"`
+          })
+        }
+        if (p4bpGoldwaterRe.test(val)) {
+          errors.push({
+            pass: 'policy',
+            table: 'synthesis_findings',
+            location: `${loc}.${field}`,
+            message: `Pass 4bp Goldwater-Rule violation: banned clinical label detected in "${field}"`
+          })
+        }
+        if (p4bpAdviceRe.test(val)) {
+          errors.push({
+            pass: 'policy',
+            table: 'synthesis_findings',
+            location: `${loc}.${field}`,
+            message: `Pass 4bp non-investment-advice violation: forbidden substring "investment advice" in "${field}"`
+          })
+        }
+        if (p4bdBashDollarRe.test(val)) {
+          errors.push({
+            pass: 'policy',
+            table: 'synthesis_findings',
+            location: `${loc}.${field}`,
+            message: `Pass 4bp finding hygiene violation: bash-$-corrupted magnitude token detected in "${field}"`
+          })
+        }
+      }
+      if (Array.isArray(row.linked_mechanism_ids)) {
+        for (const mid of row.linked_mechanism_ids) {
+          if (typeof mid === 'string') p4bpMechanismsSeen.add(mid)
+        }
+      }
+    }
+    for (const sid of p4bpSourceIdSet) {
+      if (!p4bpFindingSrcUnion.has(sid)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: `${loaded.sources.filePath}#${sid}`,
+          message: `Pass 4bp zero-unreferenced src-p905-* linkage violation: "${sid}" is not cited by any P9.05 synthesis_findings row`
+        })
+      }
+    }
+
+    // Guard 3: Cross-ring 3-mechanism link lock
+    if (p4bpFindings.length > 0) {
+      for (const reqMech of p4bpRequiredMechanisms) {
+        if (!p4bpMechanismsSeen.has(reqMech)) {
+          errors.push({
+            pass: 'policy',
+            table: 'synthesis_findings',
+            location: loaded.synthesis_findings.filePath,
+            message: `Pass 4bp P9.05 mechanism-link violation: P9.05 findings must link "${reqMech}"`
+          })
+        }
+      }
+    }
+
+    // Guard 4: 10-section monograph existence, size, encoding, hygiene & required anchors
+    const p4bpMonographRel = 'content/evolutionary-dynamics/replicator-dynamics-and-niche-lock-in.md'
+    const p4bpMonographAbs = join(rootDir, p4bpMonographRel)
+    if (!existsSync(p4bpMonographAbs)) {
+      errors.push({
+        pass: 'policy',
+        table: 'synthesis_findings',
+        location: p4bpMonographRel,
+        message: `Pass 4bp P9.05 monograph lock violation: missing "${p4bpMonographRel}"`
+      })
+    } else {
+      const text = readFileSync(p4bpMonographAbs, 'utf-8')
+      if (Buffer.byteLength(text, 'utf-8') < 8000) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: p4bpMonographRel,
+          message: `Pass 4bp P9.05 monograph size violation: "${p4bpMonographRel}" is under 8,000 bytes`
+        })
+      }
+      if (p4bdLocalUriRe.test(text)) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: p4bpMonographRel,
+          message: `Pass 4bp P9.05 monograph portability violation: local file:// URI found in "${p4bpMonographRel}"`
+        })
+      }
+      if (text.includes('\uFFFD')) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: p4bpMonographRel,
+          message: `Pass 4bp P9.05 monograph encoding violation: U+FFFD found in "${p4bpMonographRel}"`
+        })
+      }
+      for (let i = 0; i < text.length; i += 1) {
+        const code = text.charCodeAt(i)
+        if ((code >= 0 && code <= 8) || code === 11 || code === 12 || (code >= 14 && code <= 31)) {
+          errors.push({
+            pass: 'policy',
+            table: 'synthesis_findings',
+            location: p4bpMonographRel,
+            message: `Pass 4bp P9.05 monograph encoding violation: disallowed control char 0x${code.toString(16)} in "${p4bpMonographRel}"`
+          })
+          break
+        }
+      }
+      if (p4bdBashDollarRe.test(text)) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: p4bpMonographRel,
+          message: `Pass 4bp P9.05 monograph hygiene violation: bash-$-corrupted magnitude token in "${p4bpMonographRel}"`
+        })
+      }
+      if (p4bpPopMythRe.test(text)) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: p4bpMonographRel,
+          message: `Pass 4bp anti-pop-science violation: banned pop-neuroscience cliché in "${p4bpMonographRel}"`
+        })
+      }
+      if (p4bpGoldwaterRe.test(text)) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: p4bpMonographRel,
+          message: `Pass 4bp Goldwater-Rule violation: banned clinical label in "${p4bpMonographRel}"`
+        })
+      }
+      if (p4bpAdviceRe.test(text)) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: p4bpMonographRel,
+          message: `Pass 4bp non-investment-advice violation: forbidden substring "investment advice" in "${p4bpMonographRel}"`
+        })
+      }
+      const lowerText = text.toLowerCase()
+      for (const anchor of [
+        'Replicator',
+        'Hopf',
+        'Gaussian',
+        'Perdomo',
+        'Granovetter',
+        'Falsification',
+        'Pareto',
+        'P9.06'
+      ]) {
+        if (!lowerText.includes(anchor.toLowerCase())) {
+          errors.push({
+            pass: 'policy',
+            table: 'synthesis_findings',
+            location: p4bpMonographRel,
+            message: `Pass 4bp P9.05 monograph anchor violation: missing required section anchor "${anchor}"`
+          })
+        }
+      }
+    }
+
+    // Guard 5: Prerequisite table non-regression lock (7/7/7 balance + 10 circuits + 8 net off-BS deals)
+    if (parsed.niche_construction_equilibria.length !== 21) {
+      errors.push({
+        pass: 'policy',
+        table: 'niche_construction_equilibria',
+        location: loaded.niche_construction_equilibria.filePath,
+        message: `Pass 4bp P9.05 prerequisite non-regression violation: expected 21 niche_construction_equilibria rows, got ${parsed.niche_construction_equilibria.length}`
+      })
+    } else {
+      const pEss = parsed.niche_construction_equilibria.filter(
+        (r) => r.equilibrium_polarity === 'power_ess_lock_in'
+      ).length
+      const pCoop = parsed.niche_construction_equilibria.filter(
+        (r) => r.equilibrium_polarity === 'cooperative_or_commons_equilibrium'
+      ).length
+      const pCont = parsed.niche_construction_equilibria.filter(
+        (r) => r.equilibrium_polarity === 'contested_mixed_regime'
+      ).length
+      if (pEss !== 7 || pCoop !== 7 || pCont !== 7) {
+        errors.push({
+          pass: 'policy',
+          table: 'niche_construction_equilibria',
+          location: loaded.niche_construction_equilibria.filePath,
+          message: `Pass 4bp P9.05 polarity balance violation: expected 7/7/7, got ${pEss}/${pCoop}/${pCont}`
+        })
+      }
+    }
+    if (parsed.neuromodulatory_loops.length !== 10) {
+      errors.push({
+        pass: 'policy',
+        table: 'neuromodulatory_loops',
+        location: loaded.neuromodulatory_loops.filePath,
+        message: `Pass 4bp P9.05 prerequisite non-regression violation: expected 10 neuromodulatory_loops rows, got ${parsed.neuromodulatory_loops.length}`
+      })
+    }
+    const p4bpNetOffBsCount = parsed.structured_financing_deals.filter(
+      (r) => r.include_in_net_off_bs_sum === true
+    ).length
+    if (p4bpNetOffBsCount !== 8) {
+      errors.push({
+        pass: 'policy',
+        table: 'structured_financing_deals',
+        location: loaded.structured_financing_deals.filePath,
+        message: `Pass 4bp P9.05 anti-double-count violation: expected 8 structured_financing_deals with include_in_net_off_bs_sum === true, got ${p4bpNetOffBsCount}`
+      })
+    }
+
+    // Guard 6: cross_ring_mechanisms backward-safe presence lock (structural_hypothesis pre-W3, upgraded post-W3)
+    const p4bpMech = parsed.cross_ring_mechanisms.find((r) => r.id === 'mech-performative-niche-construction-power-ess')
+    const p4bpAllowedStatuses = new Set(['structural_hypothesis', 'empirically_observed', 'partially_observed'])
+    if (!p4bpMech || !p4bpAllowedStatuses.has(String(p4bpMech.empirical_status ?? ''))) {
+      errors.push({
+        pass: 'policy',
+        table: 'cross_ring_mechanisms',
+        location: loaded.cross_ring_mechanisms.filePath,
+        message: `Pass 4bp P9.05 mechanism non-regression violation: mech-performative-niche-construction-power-ess missing or unexpected empirical_status="${String(p4bpMech?.empirical_status ?? 'missing')}"`
+      })
+    }
+  }
+
   const totalRows = Object.values(counts).reduce((acc, n) => acc + n, 0)
 
   return {

@@ -70,6 +70,7 @@ import { buildPhase5CoverageInventory, writePhase5InventoryArtifacts } from './p
 import { buildPhase6CoverageInventory, writePhase6InventoryArtifacts } from './phase6-inventory.ts'
 import { buildPhase7CoverageInventory, writePhase7InventoryArtifacts } from './phase7-inventory.ts'
 import { buildPhase8CoverageInventory, writePhase8InventoryArtifacts } from './phase8-inventory.ts'
+import { analyzePowerEquilibria, formatPowerEquilibriaReport } from './power-equilibria.ts'
 import { analyzeRing1a } from './ring1a-analysis.ts'
 import { analyzeFields } from './ring1b-field-analysis.ts'
 import { buildRing1bCoverageInventory, writeRing1bInventoryArtifacts } from './ring1b-inventory.ts'
@@ -125,6 +126,7 @@ Usage:
   bun run analyze:china-stack [--json]                          Run Ring 3A P7.04 China parallel silicon stack & open-weight margin squeeze suite
   bun run analyze:long-duree [--json]                           Run Ring 3A P7.06 6-pillar capstone synthesis, H1-H6 & Regime A-E coupling suite
   bun run analyze:cognition [--json]                            Run Ring 3C P8.05 Evolutionary-Recency Inverse-Moravec Law statistical suite
+  bun run analyze:power-equilibria [--json]                     Run Ring 3D P9.05 replicator-niche, Gaussian tail & escape-threshold suite
   bun run inventory:models [--json] [--write] [--html <path>]   Generate 5-state epistemic 1,199-model coverage inventory & gap audit
   bun run inventory:ring1b [--json] [--write] [--html <path>]   Generate 5-domain Ring 1B epistemic coverage inventory & HTML explorer
   bun run inventory:phase4 [--json] [--write] [--html <path>]   Generate 11-domain Phase 4 epistemic coverage inventory & HTML explorer
@@ -1653,6 +1655,39 @@ const main = async (): Promise<void> => {
         wa50: r.waPopIdx2050,
         mil25_b: r.milSpend2025UsdB,
         sov_ai_pct: r.latestSovereignAiPctCapex
+      }))
+    )
+    return
+  }
+
+  if (command === 'analyze:power-equilibria') {
+    const jsonFlag = args.includes('--json')
+    if (!existsSync(dbPath)) {
+      console.error(`Database not found at ${dbPath}. Run "bun run build:db" first.`)
+      process.exit(1)
+    }
+    const report = analyzePowerEquilibria(dbPath)
+    if (jsonFlag) {
+      console.log(JSON.stringify(report, null, 2))
+      return
+    }
+    console.log(formatPowerEquilibriaReport(report))
+    console.table(
+      report.fiveCanonicalScenarios.map((s) => ({
+        scenario: s.scenarioId,
+        phase: s.closedFormPhase,
+        x_star: s.interiorXStar,
+        gamma_hopf: s.gammaHopfCeiling,
+        rk4_x: s.rk4FinalX,
+        rk4_amp: s.rk4AmplitudeX,
+        err: s.rk4ParityAbsError !== null ? s.rk4ParityAbsError.toExponential(2) : 'cycle'
+      }))
+    )
+    console.table(
+      report.hypotheses.map((h) => ({
+        id: h.id,
+        verdict: h.verdict,
+        title: h.title
       }))
     )
     return

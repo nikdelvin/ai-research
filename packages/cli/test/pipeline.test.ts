@@ -141,7 +141,20 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(existsSync(dbResult.dbPath)).toBe(true)
       expect(existsSync(dbResult.croissantPath)).toBe(true)
       expect(dbResult.ftsIndexedRows).toBeGreaterThanOrEqual(200)
-      expect(dbResult.viewsWritten.length).toBe(73)
+      expect(dbResult.viewsWritten.length).toBe(74)
+      expect(existsSync(join(tmpDist, 'views', 'v_power_equilibria_panel.json'))).toBe(true)
+      const pwPanel = JSON.parse(readFileSync(join(tmpDist, 'views', 'v_power_equilibria_panel.json'), 'utf-8')) as {
+        case_id: string
+        equilibrium_polarity: string
+        lm_lock_in_degree: string
+        gamma_timescale_bucket: string
+      }[]
+      expect(pwPanel.length).toBe(21)
+      expect(pwPanel.some((r) => r.lm_lock_in_degree === 'other')).toBe(false)
+      expect(pwPanel.some((r) => r.gamma_timescale_bucket === 'other')).toBe(false)
+      expect(pwPanel.filter((r) => r.equilibrium_polarity === 'power_ess_lock_in').length).toBe(7)
+      expect(pwPanel.filter((r) => r.equilibrium_polarity === 'cooperative_or_commons_equilibrium').length).toBe(7)
+      expect(pwPanel.filter((r) => r.equilibrium_polarity === 'contested_mixed_regime').length).toBe(7)
       expect(existsSync(join(tmpDist, 'views', 'v_niche_construction_equilibria.json'))).toBe(true)
       const ncCases = JSON.parse(
         readFileSync(join(tmpDist, 'views', 'v_niche_construction_equilibria.json'), 'utf-8')
@@ -12557,6 +12570,125 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       const rep = validateDataset(tmp)
       expect(rep.ok).toBe(false)
       expect(rep.errors.some((e) => e.message.includes('Pass 4bo P9.04 dossier lock violation'))).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  }, 30_000)
+
+  test('Pass 4bp (P9.05): hard-fails on unreferenced src-p905-* & synthetic SHA, Finding #99 bleed, missing paper_12, weak depths, missing mechanism link, pop-neuro/Goldwater/advice bans, net off-BS drift, and monograph file:// / missing anchor', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p905-p4bp-'))
+    try {
+      copyRepoToTmp(tmp)
+
+      // (a) + (b): Append unreferenced src-p905-* source with synthetic JSON-metadata SHA-256
+      const srcPath = join(tmp, 'data', 'observations', 'sources.jsonl')
+      const synRowBase = {
+        canonical_url: 'https://api.openalex.org/works/W9999999905',
+        source_kind: 'paper',
+        title: 'Unreferenced P9.05 Synthetic SHA Test Paper',
+        authors_or_org: 'Test Author',
+        published_at: '2024-01-01'
+      }
+      const synSha = createHash('sha256').update(JSON.stringify(synRowBase)).digest('hex')
+      const badSrc = {
+        source_id: 'src-p905-orphan-syn-test',
+        ...synRowBase,
+        captured_at: '2026-12-30T00:00:00Z',
+        wayback_url: null,
+        license_spdx: 'CC0-1.0',
+        storage_mode: 'metadata_only',
+        content_sha256: synSha,
+        local_path: null,
+        citation_count: null,
+        citation_velocity_per_yr: null
+      }
+      writeFileSync(srcPath, `${readFileSync(srcPath, 'utf-8').trimEnd()}\n${JSON.stringify(badSrc)}\n`, 'utf-8')
+
+      // (c) + (d) + (e): Mutate canonical P9.05 finding for bleed, missing paper_12, missing mechanism, weak depths & banned prose
+      const findPath = join(tmp, 'data', 'synthesis', 'findings.jsonl')
+      const findingRows = readFileSync(findPath, 'utf-8')
+        .split('\n')
+        .filter((l) => l.trim().length > 0)
+        .map((l) => JSON.parse(l) as Record<string, unknown>)
+      const p905Row = findingRows.find((r) => r.step_id === 'P9.05')
+      expect(p905Row).toBeDefined()
+      if (p905Row) {
+        p905Row.source_ids = [
+          ...(Array.isArray(p905Row.source_ids) ? (p905Row.source_ids as string[]) : []),
+          'src-p904-coase-1937-firm'
+        ]
+        p905Row.paper_ids = ['paper_9']
+        p905Row.linked_mechanism_ids = ['mech-performative-niche-construction-power-ess']
+        p905Row.baseline_or_prior_refuted = 'Too short'
+        p905Row.counter_evidence_and_limits = 'Too short for 120 chars.'
+        p905Row.headline_claim =
+          'Executives chase alpha male dopamine hit and psychopath investment advice inside negative fixture.'
+      }
+      writeFileSync(findPath, `${findingRows.map((r) => JSON.stringify(r)).join('\n')}\n`, 'utf-8')
+
+      // (f): Flip one net off-BS deal off so count becomes 7 instead of 8
+      const sfaPath = join(tmp, 'data', 'macro', 'structured-financing-deals.jsonl')
+      const sfaRows = readFileSync(sfaPath, 'utf-8')
+        .split('\n')
+        .filter((l) => l.trim().length > 0)
+        .map((l) => JSON.parse(l) as Record<string, unknown>)
+      const firstOffBs = sfaRows.find((r) => r.include_in_net_off_bs_sum === true)
+      if (firstOffBs) firstOffBs.include_in_net_off_bs_sum = false
+      writeFileSync(sfaPath, `${sfaRows.map((r) => JSON.stringify(r)).join('\n')}\n`, 'utf-8')
+
+      // (g): Inject local file:// URI and drop required anchor "Granovetter"
+      const monographPath = join(tmp, 'content', 'evolutionary-dynamics', 'replicator-dynamics-and-niche-lock-in.md')
+      const stripped = `${readFileSync(monographPath, 'utf-8').replaceAll(/granovetter/gi, 'theorist')}\nSee file:///Users/example/local.md\n`
+      writeFileSync(monographPath, stripped, 'utf-8')
+
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(
+        rep.errors.some((e) =>
+          e.message.includes('Pass 4bp zero-unreferenced src-p905-* linkage violation: "src-p905-orphan-syn-test"')
+        )
+      ).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bp P9.05 zero-synthetic-JSON-SHA guard violation'))).toBe(
+        true
+      )
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bp P9.05 source-isolation violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bp P9.05 Paper XII linkage violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bp P9.05 baseline_or_prior_refuted violation'))).toBe(
+        true
+      )
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bp P9.05 counter-evidence length violation'))).toBe(true)
+      expect(
+        rep.errors.some((e) =>
+          e.message.includes(
+            'Pass 4bp P9.05 mechanism-link violation: P9.05 findings must link "mech-deflation-capex-margin-squeeze"'
+          )
+        )
+      ).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bp anti-pop-science violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bp Goldwater-Rule violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bp non-investment-advice violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bp P9.05 anti-double-count violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bp P9.05 monograph portability violation'))).toBe(true)
+      expect(
+        rep.errors.some((e) =>
+          e.message.includes('Pass 4bp P9.05 monograph anchor violation: missing required section anchor "Granovetter"')
+        )
+      ).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  }, 30_000)
+
+  test('Pass 4bp (P9.05): hard-fails when monograph is missing', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p905-p4bp-missing-'))
+    try {
+      copyRepoToTmp(tmp)
+      rmSync(join(tmp, 'content', 'evolutionary-dynamics', 'replicator-dynamics-and-niche-lock-in.md'), {
+        force: true
+      })
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bp P9.05 monograph lock violation'))).toBe(true)
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }

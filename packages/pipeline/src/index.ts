@@ -26,6 +26,7 @@ import { evolutionaryAccountabilityAuditAdapter } from './adapters/evolutionary-
 import { evolutionaryEquilibriaLedgerAdapter } from './adapters/evolutionary-equilibria-ledger.ts'
 import { evolutionaryNeuromodulationAdapter } from './adapters/evolutionary-neuromodulation.ts'
 import { evolutionaryNicheFrameworkAdapter } from './adapters/evolutionary-niche-framework.ts'
+import { evolutionaryReplicatorTheoryAdapter } from './adapters/evolutionary-replicator-theory.ts'
 import { fredBlsAdapter } from './adapters/fred-bls.ts'
 import { frontierSuitesAdapter } from './adapters/frontier-suites.ts'
 import { gpuSpotPricesAdapter } from './adapters/gpu-spot-prices.ts'
@@ -145,7 +146,7 @@ export interface AdapterListing {
 }
 
 /**
- * Canonical registry of production sync adapters (populated across P2.02 - P9.04).
+ * Canonical registry of production sync adapters (populated across P2.02 - P9.05).
  */
 export const ADAPTER_REGISTRY: readonly SyncAdapter[] = [
   epochModelsAdapter,
@@ -214,7 +215,8 @@ export const ADAPTER_REGISTRY: readonly SyncAdapter[] = [
   evolutionaryNeuromodulationAdapter,
   evolutionaryNicheFrameworkAdapter,
   evolutionaryEquilibriaLedgerAdapter,
-  evolutionaryAccountabilityAuditAdapter
+  evolutionaryAccountabilityAuditAdapter,
+  evolutionaryReplicatorTheoryAdapter
 ]
 
 export const getAdapterById = (id: string): SyncAdapter | undefined => ADAPTER_REGISTRY.find((a) => a.id === id)
@@ -379,6 +381,7 @@ export * from './adapters/evolutionary-accountability-audit.ts'
 export * from './adapters/evolutionary-equilibria-ledger.ts'
 export * from './adapters/evolutionary-neuromodulation.ts'
 export * from './adapters/evolutionary-niche-framework.ts'
+export * from './adapters/evolutionary-replicator-theory.ts'
 export * from './adapters/fred-bls.ts'
 export * from './adapters/frontier-suites.ts'
 export * from './adapters/gpu-spot-prices.ts'

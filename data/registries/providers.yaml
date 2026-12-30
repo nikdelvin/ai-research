@@ -857,3 +857,15 @@
   canonical_targets: ["sources"]
   refresh_cadence: annual
   caveats: "Fetches 48 live-verified OpenAlex CC0 works (1937-2021) via direct zero-credit /works/W... endpoints paced at minIntervalMs=150 maxConcurrent=2 (preventing burst HTTP 429), enforcing historical date floor >= 1900-01-01 (preserving Coase 1937), locking 5 canonical OpenAlex DOI redirects (Bebchuk & Fried 2003 10.1017/cbo9780511817410.026, Morck 2005 10.3386/w10692, Lund & Pollman 2021 10.67929/ecgi-law-564-2021, Shleifer 2004 10.3386/w10269, Peltzman 1976 10.3386/w0133), excluding 3 caught wrong-paper DOI traps (10.1093/acprof:oso/9780199915262.003.0002, 10.1002/bsl.803, 10.1038/nrn3556) and already-canonical Buckholtz & Marois 2012 (W1978745469, prose-only). Strictly metadata_only records backing P9.04 dossier and Paper XII Finding #98."
+
+- id: evolutionary-replicator-theory-sources
+  name: "Ring 3D Replicator Dynamics, Quantitative Genetics & Threshold Cascade Corpus (OpenAlex CC0)"
+  tier: A4
+  ring: "3D"
+  auth_mode: none
+  format: "OpenAlex CC0 Work JSON"
+  license_spdx: "CC0-1.0"
+  endpoint_or_url: "https://api.openalex.org/works"
+  canonical_targets: ["sources"]
+  refresh_cadence: annual
+  caveats: "Fetches 40 live-verified OpenAlex CC0 works (1970-2019) via direct zero-credit /works/W... endpoints paced at minIntervalMs=150 maxConcurrent=2 (preventing burst HTTP 429), enforcing historical date floor >= 1900-01-01 (preserving Price 1970, Schelling 1971, Lande 1976, Taylor & Jonker 1978, Granovetter 1978, Lazear & Rosen 1981), and excluding caught non-existent HTTP-404 DOI trap 10.2307/1803469 (attempted for Rosen 1981 AER). Strictly metadata_only records backing P9.05 analyzer, monograph, and Paper XII Finding #99."
