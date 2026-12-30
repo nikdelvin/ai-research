@@ -65,6 +65,7 @@ import { secEdgarAdapter } from './adapters/sec-edgar.ts'
 import { sipriDefenseAdapter } from './adapters/sipri-defense.ts'
 import { softwareCensusEcosystemsAdapter } from './adapters/software-census-ecosystems.ts'
 import { softwareCensusPrewebAdapter } from './adapters/software-census-preweb.ts'
+import { softwareCohortDesktopAdapter } from './adapters/software-cohort-desktop.ts'
 import { softwareHeritageAdapter } from './adapters/software-heritage.ts'
 import { stackExchangeAdapter } from './adapters/stack-exchange.ts'
 import { stanfordHelmAdapter } from './adapters/stanford-helm.ts'
@@ -224,7 +225,8 @@ export const ADAPTER_REGISTRY: readonly SyncAdapter[] = [
   evolutionaryReplicatorTheoryAdapter,
   evolutionaryForecastsAdapter,
   softwareCensusPrewebAdapter,
-  softwareCensusEcosystemsAdapter
+  softwareCensusEcosystemsAdapter,
+  softwareCohortDesktopAdapter
 ]
 
 export const getAdapterById = (id: string): SyncAdapter | undefined => ADAPTER_REGISTRY.find((a) => a.id === id)
@@ -429,6 +431,7 @@ export * from './adapters/sec-edgar.ts'
 export * from './adapters/sipri-defense.ts'
 export * from './adapters/software-census-ecosystems.ts'
 export * from './adapters/software-census-preweb.ts'
+export * from './adapters/software-cohort-desktop.ts'
 export * from './adapters/software-heritage.ts'
 export * from './adapters/stack-exchange.ts'
 export * from './adapters/stanford-helm.ts'

@@ -143,7 +143,29 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(existsSync(dbResult.dbPath)).toBe(true)
       expect(existsSync(dbResult.croissantPath)).toBe(true)
       expect(dbResult.ftsIndexedRows).toBeGreaterThanOrEqual(200)
-      expect(dbResult.viewsWritten.length).toBe(78)
+      expect(dbResult.viewsWritten.length).toBe(79)
+      expect(existsSync(join(tmpDist, 'views', 'v_software_product_cohort.json'))).toBe(true)
+      const cohortRows = JSON.parse(
+        readFileSync(join(tmpDist, 'views', 'v_software_product_cohort.json'), 'utf-8')
+      ) as {
+        vendor_org_id: string | null
+        lifecycle_status: string
+        ownership_revocability_tier: string
+        era_class: string
+        is_terminal_death: number
+        is_distressed_or_dead: number
+        perpetual_to_subscription_flag: number
+      }[]
+      expect(cohortRows.length).toBe(96)
+      expect(new Set(cohortRows.map((r) => r.lifecycle_status)).size).toBe(5)
+      expect(new Set(cohortRows.map((r) => r.ownership_revocability_tier)).size).toBe(3)
+      expect(new Set(cohortRows.map((r) => r.era_class)).size).toBe(3)
+      expect(cohortRows.every((r) => r.vendor_org_id !== null)).toBe(true)
+      expect(cohortRows.filter((r) => r.is_terminal_death === 1).length / cohortRows.length).toBeGreaterThanOrEqual(0.3)
+      expect(cohortRows.filter((r) => r.is_distressed_or_dead === 1).length / cohortRows.length).toBeGreaterThanOrEqual(
+        0.45
+      )
+      expect(cohortRows.filter((r) => r.perpetual_to_subscription_flag === 1).length).toBeGreaterThanOrEqual(10)
       expect(existsSync(join(tmpDist, 'views', 'v_software_supply_series.json'))).toBe(true)
       const swSupplyRows = JSON.parse(
         readFileSync(join(tmpDist, 'views', 'v_software_supply_series.json'), 'utf-8')
@@ -13708,6 +13730,107 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
         rep.errors.some((e) => e.message.includes('Pass 4bt zero-unreferenced src-p1002-* linkage violation'))
       ).toBe(true)
       expect(rep.errors.some((e) => e.message.includes('Pass 4bt Finding #102 isolation violation'))).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  }, 30_000)
+
+  test('Pass 4bu rejects P10.03 coverage, survivorship bias, era/exit integrity, bare-root URL, synthetic SHA, advice, and bleed violations', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p4bu-neg-'))
+    try {
+      cpSync(join(REPO_ROOT, 'data'), join(tmp, 'data'), { recursive: true })
+      cpSync(join(REPO_ROOT, 'content'), join(tmp, 'content'), { recursive: true })
+      const readJsonl = (rel: string): Record<string, unknown>[] =>
+        readFileSync(join(tmp, rel), 'utf-8')
+          .split('\n')
+          .filter((l) => l.trim().length > 0)
+          .map((l) => JSON.parse(l) as Record<string, unknown>)
+      const writeJsonl = (rel: string, rows: readonly Record<string, unknown>[]): void => {
+        writeFileSync(join(tmp, rel), `${rows.map((r) => JSON.stringify(r)).join('\n')}\n`, 'utf-8')
+      }
+
+      // (a) Truncate < 80 rows, remove failed_bankrupt & ai_era, skew active > 70% (< 30% terminal deaths)
+      const cohort = readJsonl('data/software/product-cohort.jsonl')
+      const kept = cohort.filter((r) => r.lifecycle_status !== 'failed_bankrupt' && r.era_class !== 'ai_era')
+      const activeOnly = kept.filter((r) => r.lifecycle_status === 'active').slice(0, 42)
+      const fewDeaths = kept.filter((r) => r.lifecycle_status === 'sunset').slice(0, 5)
+      const zombies = kept.filter((r) => r.lifecycle_status === 'zombie').slice(0, 2)
+      const mutated = [...activeOnly, ...fewDeaths, ...zombies]
+
+      // (b) era_class mismatch, missing exit year / short failure_mechanism on sunset & zombie, advice violation
+      if (fewDeaths[0]) {
+        fewDeaths[0].era_class = 'spanning'
+        fewDeaths[0].failure_or_exit_year = null
+        fewDeaths[0].failure_mechanism = 'Short exit note.'
+      }
+      if (fewDeaths[1]) {
+        fewDeaths[1].era_class = 'spanning'
+      }
+      if (zombies[0]) {
+        zombies[0].failure_mechanism = 'Short zombie note.'
+      }
+      if (activeOnly[0]) {
+        activeOnly[0].name = `${String(activeOnly[0].name ?? '')} strong buy price target`
+        activeOnly[0].vendor_org_id = null
+      }
+      writeJsonl('data/software/product-cohort.jsonl', mutated)
+
+      // (c) bare-root URL (pathname === '/') + synthetic SHA + unreferenced src-p1003-* source
+      const sources = readJsonl('data/observations/sources.jsonl')
+      const synthBase = {
+        canonical_url: 'https://www.adobe.com/?test=1',
+        source_kind: 'lab_blog',
+        title: 'Synthetic Bare-Root Unreferenced P10.03 Test Source',
+        authors_or_org: 'Test Org',
+        published_at: '2026-01-01'
+      }
+      const synthSha = createHash('sha256').update(JSON.stringify(synthBase)).digest('hex')
+      sources.push({
+        source_id: 'src-p1003-unreferenced-bare-root',
+        ...synthBase,
+        captured_at: '2026-12-30T00:00:00Z',
+        wayback_url: null,
+        license_spdx: 'CC0-1.0',
+        storage_mode: 'metadata_only',
+        content_sha256: synthSha,
+        local_path: null,
+        citation_count: null,
+        citation_velocity_per_yr: null
+      })
+      writeJsonl('data/observations/sources.jsonl', sources)
+
+      // (d) non-src-p1003-* bleed inside Finding #103
+      const findings = readJsonl('data/synthesis/findings.jsonl')
+      const p1003Find = findings.find((r) => r.step_id === 'P10.03')
+      if (p1003Find && Array.isArray(p1003Find.source_ids)) {
+        p1003Find.source_ids = [...p1003Find.source_ids, 'src-p1001-wd-q7397-software']
+      }
+      writeJsonl('data/synthesis/findings.jsonl', findings)
+
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bu coverage violation: expected >= 80'))).toBe(true)
+      expect(
+        rep.errors.some((e) =>
+          e.message.includes('Pass 4bu coverage violation: missing required lifecycle_status "failed_bankrupt"')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some((e) => e.message.includes('Pass 4bu coverage violation: missing required era_class "ai_era"'))
+      ).toBe(true)
+      expect(
+        rep.errors.some((e) => e.message.includes('Pass 4bu anti-survivorship violation: terminal death share'))
+      ).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bu vendor FK violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bu era_class violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bu exit integrity violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bu non-investment-advice violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bu bare-root URL violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bu zero-synthetic-JSON-SHA guard violation'))).toBe(true)
+      expect(
+        rep.errors.some((e) => e.message.includes('Pass 4bu zero-unreferenced src-p1003-* linkage violation'))
+      ).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bu Finding #103 isolation violation'))).toBe(true)
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }

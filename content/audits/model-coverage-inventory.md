@@ -148,7 +148,7 @@ Every audited column across all `1,199` models is partitioned into five mutually
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Google DeepMind (google-deepmind) | 206 | 21 | 148 | 37 | 0 | 0 | 206 | 119 | 93 | 73 | 64 | 42 | 59 |
 | OpenAI (openai) | 116 | 10 | 51 | 55 | 0 | 0 | 116 | 24 | 91 | 26 | 74 | 49 | 73 |
-| Other Industry Organizations (Long Tail) … | 108 | 30 | 64 | 14 | 0 | 0 | 108 | 68 | 73 | 30 | 12 | 3 | 47 |
+| Other Industry Organizations (Long Tail) … | 107 | 30 | 63 | 14 | 0 | 0 | 107 | 68 | 73 | 30 | 12 | 3 | 47 |
 | Meta AI (Meta Platforms) (meta-ai) | 95 | 23 | 66 | 6 | 0 | 0 | 95 | 80 | 50 | 47 | 37 | 27 | 21 |
 | Alibaba Cloud (Qwen) (alibaba-qwen) | 89 | 42 | 31 | 16 | 0 | 0 | 89 | 64 | 82 | 18 | 65 | 43 | 67 |
 | Other Academic Institutions (Long Tail) (… | 65 | 3 | 60 | 2 | 0 | 0 | 65 | 48 | 9 | 34 | 1 | 0 | 0 |

@@ -5207,6 +5207,53 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
       FROM lagged
       ORDER BY registry_source ASC, segment ASC, metric_name ASC, period ASC
     `
+  },
+  {
+    name: 'v_software_product_cohort',
+    sql: `
+      CREATE VIEW v_software_product_cohort AS
+      SELECT
+        c.product_id,
+        c.name,
+        c.vendor_org_id,
+        o.name AS vendor_name,
+        o.org_type AS vendor_org_type,
+        o.country_iso2 AS vendor_country_iso2,
+        o.sec_cik AS vendor_sec_cik,
+        c.segment,
+        c.business_category,
+        c.release_year,
+        (c.release_year / 10) * 10 AS release_decade,
+        c.era_class,
+        c.initial_distribution_model,
+        c.current_distribution_model,
+        c.initial_monetization_model,
+        c.current_monetization_model,
+        c.ownership_revocability_tier,
+        c.pricing_shift_year,
+        c.pricing_shift_summary,
+        c.lifecycle_status,
+        c.failure_or_exit_year,
+        c.failure_mechanism,
+        COALESCE(c.failure_or_exit_year, 2026) AS observed_end_year,
+        COALESCE(c.failure_or_exit_year, 2026) - c.release_year AS observed_lifespan_years,
+        CASE WHEN c.lifecycle_status IN ('sunset', 'failed_bankrupt') THEN 1 ELSE 0 END AS is_terminal_death,
+        CASE WHEN c.lifecycle_status IN ('sunset', 'failed_bankrupt', 'zombie') THEN 1 ELSE 0 END AS is_distressed_or_dead,
+        CASE WHEN c.initial_distribution_model != c.current_distribution_model THEN 1 ELSE 0 END AS shifted_distribution_flag,
+        CASE WHEN c.initial_monetization_model != c.current_monetization_model THEN 1 ELSE 0 END AS shifted_monetization_flag,
+        CASE
+          WHEN c.initial_monetization_model = 'perpetual_owned'
+            AND c.current_monetization_model IN ('seat_subscription', 'annual_license_key')
+          THEN 1
+          ELSE 0
+        END AS perpetual_to_subscription_flag,
+        c.evidence_tier,
+        json_array_length(c.source_ids) AS source_count,
+        c.source_ids
+      FROM software_product_cohort c
+      LEFT JOIN orgs o ON o.id = c.vendor_org_id
+      ORDER BY c.segment ASC, c.release_year ASC, c.product_id ASC
+    `
   }
 ]
 

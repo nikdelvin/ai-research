@@ -146,7 +146,12 @@ export const DEFAULT_PROVIDER_LIMITS: Readonly<Record<string, ProviderRateLimit>
   'apple-legal': { minIntervalMs: 500, maxConcurrent: 2 },
   appbrain: { minIntervalMs: 500, maxConcurrent: 1 },
   '42matters': { minIntervalMs: 500, maxConcurrent: 1 },
-  'chrome-stats': { minIntervalMs: 500, maxConcurrent: 1 }
+  'chrome-stats': { minIntervalMs: 500, maxConcurrent: 1 },
+  'software-cohort-desktop-sources': { minIntervalMs: 250, maxConcurrent: 2 },
+  'sec-edgar-cohort': { minIntervalMs: 300, maxConcurrent: 1 },
+  'wikipedia-cohort': { minIntervalMs: 1200, maxConcurrent: 1 },
+  'wayback-cohort': { minIntervalMs: 1200, maxConcurrent: 1 },
+  'vendor-docs-cohort': { minIntervalMs: 350, maxConcurrent: 2 }
 }
 
 const createAbortError = (signal: AbortSignal): Error => {

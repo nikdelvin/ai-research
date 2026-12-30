@@ -4478,4 +4478,40 @@ describe('Ring M (Paper XIII) zero-PII methodology schemas', () => {
       false
     )
   })
+
+  test('OrganizationSchema accepts additive software_vendor org_type with optional 10-digit sec_cik (P10.03)', () => {
+    expect(
+      OrganizationSchema.safeParse({
+        id: 'adobe',
+        name: 'Adobe Inc.',
+        org_type: 'software_vendor',
+        country_iso2: 'US',
+        sec_cik: '0000796343',
+        founded_year: 1982,
+        official_urls: ['https://www.adobe.com/']
+      }).success
+    ).toBe(true)
+    expect(
+      OrganizationSchema.safeParse({
+        id: 'visicorp',
+        name: 'VisiCorp',
+        org_type: 'software_vendor',
+        country_iso2: 'US',
+        sec_cik: null,
+        founded_year: 1976,
+        official_urls: []
+      }).success
+    ).toBe(true)
+    expect(
+      OrganizationSchema.safeParse({
+        id: 'bad-cik-vendor',
+        name: 'Bad CIK Vendor',
+        org_type: 'software_vendor',
+        country_iso2: 'US',
+        sec_cik: '796343',
+        founded_year: 1982,
+        official_urls: []
+      }).success
+    ).toBe(false)
+  })
 })

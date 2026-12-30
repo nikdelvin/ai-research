@@ -31,7 +31,8 @@ export const OrganizationSchema = z.object({
     'capital_investor',
     'sovereign',
     'eval_org',
-    'data_provider'
+    'data_provider',
+    'software_vendor'
   ]),
   country_iso2: CountryOrGlobalSchema,
   sec_cik: z

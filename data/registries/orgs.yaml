@@ -3223,3 +3223,444 @@
   founded_year: 1991
   official_urls:
     - "https://arxiv.org/"
+
+- id: sas-institute
+  name: "SAS Institute Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1976
+  official_urls:
+    - "https://www.sas.com/"
+
+- id: micro-focus
+  name: "Micro Focus International"
+  org_type: software_vendor
+  country_iso2: GB
+  sec_cik: null
+  founded_year: 1976
+  official_urls:
+    - "https://www.microfocus.com/"
+
+- id: digital-equipment
+  name: "Digital Equipment Corporation (DEC)"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1957
+  official_urls: []
+
+- id: sap
+  name: "SAP SE"
+  org_type: software_vendor
+  country_iso2: DE
+  sec_cik: "0001000184"
+  founded_year: 1972
+  official_urls:
+    - "https://www.sap.com/"
+
+- id: novell
+  name: "Novell, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1979
+  official_urls: []
+
+- id: wang-laboratories
+  name: "Wang Laboratories, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1951
+  official_urls: []
+
+- id: symbolics
+  name: "Symbolics, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1980
+  official_urls: []
+
+- id: silicon-graphics
+  name: "Silicon Graphics, Inc. (SGI)"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1981
+  official_urls: []
+
+- id: digital-research
+  name: "Digital Research, Inc. (DRI)"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1974
+  official_urls: []
+
+- id: xerox
+  name: "Xerox Corporation"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1906
+  official_urls:
+    - "https://www.xerox.com/"
+
+- id: commodore-international
+  name: "Commodore International"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1954
+  official_urls: []
+
+- id: atari-corp
+  name: "Atari Corporation"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1984
+  official_urls: []
+
+- id: next-computer
+  name: "NeXT Computer, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1985
+  official_urls: []
+
+- id: go-corporation
+  name: "GO Corporation"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1987
+  official_urls: []
+
+- id: general-magic
+  name: "General Magic, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1990
+  official_urls: []
+
+- id: be-inc
+  name: "Be Incorporated"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1990
+  official_urls: []
+
+- id: taligent
+  name: "Taligent, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1992
+  official_urls: []
+
+- id: palm
+  name: "Palm, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1992
+  official_urls: []
+
+- id: red-hat
+  name: "Red Hat, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1993
+  official_urls:
+    - "https://www.redhat.com/"
+
+- id: micropro
+  name: "MicroPro International"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1978
+  official_urls: []
+
+- id: visicorp
+  name: "VisiCorp (Personal Software)"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1976
+  official_urls: []
+
+- id: ashton-tate
+  name: "Ashton-Tate Corporation"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1980
+  official_urls: []
+
+- id: wordperfect-corp
+  name: "WordPerfect Corporation (Satellite Software International)"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1979
+  official_urls: []
+
+- id: lotus-development
+  name: "Lotus Development Corporation"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1982
+  official_urls: []
+
+- id: borland
+  name: "Borland Software Corporation"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1983
+  official_urls: []
+
+- id: claris
+  name: "Claris International Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1987
+  official_urls:
+    - "https://www.claris.com/"
+
+- id: intuit
+  name: "Intuit Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0000896878"
+  founded_year: 1983
+  official_urls:
+    - "https://www.intuit.com/"
+
+- id: netscape
+  name: "Netscape Communications Corporation"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1994
+  official_urls: []
+
+- id: aldus
+  name: "Aldus Corporation"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1984
+  official_urls: []
+
+- id: adobe
+  name: "Adobe Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0000796343"
+  founded_year: 1982
+  official_urls:
+    - "https://www.adobe.com/"
+
+- id: quark
+  name: "Quark Software Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1981
+  official_urls:
+    - "https://www.quark.com/"
+
+- id: macromedia
+  name: "Macromedia, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1992
+  official_urls: []
+
+- id: corel
+  name: "Corel Corporation (Alludo)"
+  org_type: software_vendor
+  country_iso2: CA
+  sec_cik: null
+  founded_year: 1985
+  official_urls:
+    - "https://www.coreldraw.com/"
+
+- id: invision
+  name: "InVisionApp Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2011
+  official_urls: []
+
+- id: sketch-bv
+  name: "Sketch B.V."
+  org_type: software_vendor
+  country_iso2: NL
+  sec_cik: null
+  founded_year: 2010
+  official_urls:
+    - "https://www.sketch.com/"
+
+- id: serif-europe
+  name: "Serif (Europe) Ltd."
+  org_type: software_vendor
+  country_iso2: GB
+  sec_cik: null
+  founded_year: 1987
+  official_urls:
+    - "https://affinity.serif.com/"
+
+- id: figma
+  name: "Figma, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001579878"
+  founded_year: 2012
+  official_urls:
+    - "https://www.figma.com/"
+
+- id: dassault-systemes
+  name: "Dassault Systèmes SE"
+  org_type: software_vendor
+  country_iso2: FR
+  sec_cik: null
+  founded_year: 1981
+  official_urls:
+    - "https://www.3ds.com/"
+
+- id: autodesk
+  name: "Autodesk, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0000769397"
+  founded_year: 1982
+  official_urls:
+    - "https://www.autodesk.com/"
+
+- id: mathworks
+  name: "The MathWorks, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1984
+  official_urls:
+    - "https://www.mathworks.com/"
+
+- id: wolfram-research
+  name: "Wolfram Research, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1987
+  official_urls:
+    - "https://www.wolfram.com/"
+
+- id: avid-technology
+  name: "Avid Technology, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1987
+  official_urls:
+    - "https://www.avid.com/"
+
+- id: trimble
+  name: "Trimble Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0000864749"
+  founded_year: 1978
+  official_urls:
+    - "https://www.trimble.com/"
+
+- id: blackmagic-design
+  name: "Blackmagic Design Pty Ltd"
+  org_type: software_vendor
+  country_iso2: AU
+  sec_cik: null
+  founded_year: 2001
+  official_urls:
+    - "https://www.blackmagicdesign.com/"
+
+- id: metrowerks
+  name: "Metrowerks"
+  org_type: software_vendor
+  country_iso2: CA
+  sec_cik: null
+  founded_year: 1985
+  official_urls: []
+
+- id: symantec
+  name: "Symantec Corporation (Gen Digital)"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1982
+  official_urls: []
+
+- id: jetbrains
+  name: "JetBrains s.r.o."
+  org_type: software_vendor
+  country_iso2: CZ
+  sec_cik: null
+  founded_year: 2000
+  official_urls:
+    - "https://www.jetbrains.com/"
+
+- id: vmware
+  name: "VMware, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1998
+  official_urls:
+    - "https://www.vmware.com/"
+
+- id: unity-technologies
+  name: "Unity Software Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001810806"
+  founded_year: 2004
+  official_urls:
+    - "https://unity.com/"
+
+- id: sublime-hq
+  name: "Sublime HQ Pty Ltd"
+  org_type: software_vendor
+  country_iso2: AU
+  sec_cik: null
+  founded_year: 2008
+  official_urls:
+    - "https://www.sublimehq.com/"
+
+- id: kite-inc
+  name: "Kite (Manhattan Engineering Inc.)"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2014
+  official_urls: []
+
+- id: zed-industries
+  name: "Zed Industries, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2021
+  official_urls:
+    - "https://zed.dev/"
