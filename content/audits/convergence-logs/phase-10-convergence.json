@@ -137,5 +137,55 @@
     "ci_passed": true,
     "commit_sha": null,
     "notes": "Phase 10 Red-Team R2 Tick 2 completed all 4/4 root-cause fixes (1 HIGH, 2 MEDIUM, 1 LOW) with zero canonical data/ mutations and permanent regression tests for D1-D4. Verified 0/6,488 unfilled_gap on refreshed phase10-coverage-inventory.md, 0 broken relative links in edited Markdown files, and full bun run ci green (708/708 pass, 130,199 expect(), 119 files, 412.06s; 85,524 canonical rows across 63/67 tables; 31,898 FTS5; 81 JSON views; 63 Parquet = 5,832,482 B). Advancing to Red-Team R3 clean sweep."
+  },
+  {
+    "phase": 10,
+    "round": 3,
+    "recorded_at": "2026-12-30T17:46:10.000Z",
+    "checks_run": [
+      "V01-ci-full",
+      "V02-offline-adapter-replay",
+      "V03-all-epistemic-inventories-zero-gap",
+      "V04-sqlite-integrity",
+      "V05-sql-views-and-fts5",
+      "V06-zero-orphan-source-md",
+      "V07-zero-broken-relative-links",
+      "V08-zero-encoding-and-control-chars",
+      "V09-sha-and-provenance-hygiene",
+      "V10-zero-unlinked-digests",
+      "V11-workspace-and-secret-hygiene",
+      "V12-fair-and-doc-version-sync",
+      "L1-raw-cache-and-primary-truth",
+      "L2-cross-ring-reconciliation-and-math",
+      "L3-temporal-legal-security-goldwater"
+    ],
+    "defects_found_count": 2,
+    "defects_fixed_count": 2,
+    "consecutive_zero_rounds": 0,
+    "defects": [
+      {
+        "id": "D1",
+        "severity": "LOW",
+        "category": "p1009_stale_landmark_l15_chi2_p_and_missing_l20",
+        "file": "content/software/software-survival-and-ownership-regimes.md",
+        "detail": "Line 97 of content/software/software-survival-and-ownership-regimes.md (originating in initial P10.09 commit 18b9e8c) prints L = 15: 5 / 60, chi2 = 0.6324, p = 0.4265 instead of live analyzeSoftwareHistory('dist/ai-research.sqlite').perpetualSwitchImmortalTimeAudit.landmarks (chi2 = 0.6320, p = 0.4266 [0.426624]), and omits L = 20 (9 switched / 46 unswitched, chi2 = 0.6667, p = 0.4142) even though content/software/historical-laws-of-software-longevity.md:89 cites t in {5, 10, 15, 20} (p = 0.414-0.555).",
+        "proposed_fix": "Update content/software/software-survival-and-ownership-regimes.md:97 to match all 4 live landmarks (L = 5: 1/89 chi2=0.4708 p=0.4926; L = 10: 1/75 chi2=0.3490 p=0.5547; L = 15: 5/60 chi2=0.6320 p=0.4266; L = 20: 9/46 chi2=0.6667 p=0.4142), add a permanent regression test in packages/cli/test/software-history.test.ts locking all 4 landmark entries verbatim against live analyzeSoftwareHistory(), and refresh content/audits/phase10-coverage-inventory.md via bun run inventory:phase10 --write.",
+        "fixed": true,
+        "root_cause_fix": "Updated content/software/software-survival-and-ownership-regimes.md line 97 to match all 4 live analyzeSoftwareHistory() landmarks verbatim (L = 5: 1 switched / 89 unswitched, chi2 = 0.4708, p = 0.4926; L = 10: 1 / 75, chi2 = 0.3490, p = 0.5547; L = 15: 5 / 60, chi2 = 0.6320, p = 0.4266; L = 20: 9 / 46, chi2 = 0.6667, p = 0.4142); added permanent 4-landmark regression lock with strict null narrowing in packages/cli/test/software-history.test.ts (also rejecting stale 0.6324 and 0.4265); refreshed content/audits/phase10-coverage-inventory.md via bun run inventory:phase10 --write (0/6,488 unfilled_gap)."
+      },
+      {
+        "id": "D2",
+        "severity": "LOW",
+        "category": "phase10_snapshot_header_labels_stale_post_r1_r2",
+        "file": "content/software/README.md",
+        "detail": "Four live Ring 2C snapshot/status headers lag behind completed Convergence Wave 4 and Red-Team R1-R2 fixes (exact Phase 10 mirror of Phase 9 R3 D2): content/software/README.md:9 reads 'Post-Wave 1–4, 0.10.0-phase10', content/software/README.md:15 reads 'Core Live Scope (Post-Wave 1–4)', content/software/product-cohort-and-ownership-events-catalog.md:8 reads 'Live Canonical Snapshot (2026-12-30, Post-Wave 1–3)', and content/software/preweb-desktop-and-games-supply-census.md:101 reads '## 6. Cross-Step Links & Post-Wave-3 Status (Ring 2C / Phase 10)'. Additionally, content/software/preweb-desktop-and-games-supply-census.md:11 and content/software/oss-packages-and-app-stores-supply-census.md:11 cite '77 SQL views / 78 JSON exports' without qualifying step-time vs. live 80 / 81.",
+        "proposed_fix": "Update the 4 active status headers across content/software/{README.md:9,15, product-cohort-and-ownership-events-catalog.md:8, preweb-desktop-and-games-supply-census.md:101} concisely to 'Post-Wave 1–4 & R1–R2' (0.10.0-phase10), qualify preweb-desktop-and-games-supply-census.md:11 and oss-packages-and-app-stores-supply-census.md:11 as '(step-time P10.01/P10.02: 77 SQL views / 78 JSON exports; live: 80 / 81)', preserve dated historical logs in SPEC.md/AGENTS.md/ROADMAP.md/ATTRIBUTION.md untouched, and refresh content/audits/phase10-coverage-inventory.md via bun run inventory:phase10 --write.",
+        "fixed": true,
+        "root_cause_fix": "Updated all 4 active Ring 2C status headers to 'Post-Wave 1–4 & R1–R2' (content/software/README.md lines 9 and 15, product-cohort-and-ownership-events-catalog.md line 8 with 0.10.0-phase10, and preweb-desktop-and-games-supply-census.md line 101) and qualified step-time P10.01/P10.02 77 SQL views / 78 JSON exports vs. live 80 / 81 in preweb-desktop-and-games-supply-census.md line 11 and oss-packages-and-app-stores-supply-census.md line 11; preserved dated root logs untouched; added permanent Ring 2C header and view-count parity assertions in packages/cli/test/software-history.test.ts; refreshed content/audits/phase10-coverage-inventory.md via bun run inventory:phase10 --write."
+      }
+    ],
+    "ci_passed": true,
+    "commit_sha": null,
+    "notes": "Phase 10 Red-Team R3 Tick 2 resolved 2/2 LOW defects (D1 P10.09 L97 stale L=15 chi2=0.6324 p=0.4265 -> 0.6320/0.4266 + L=20 + 4-landmark regression lock; D2 4 active Ring 2C status headers synced to Post-Wave 1–4 & R1–R2 + 2 step-time 77/78 vs live 80/81 view notes + parity lock) with zero canonical data/ mutations and zero weakened checks. Verified V07_BROKEN_LINKS=0 across edited Ring 2C docs, V12 clean, 0/6,488 unfilled_gap on refreshed phase10-coverage-inventory.md, and full CI gate green (708/708 pass, 130,220 expect(), 119 files, 398.44s; biome 275 files 0/0/0; 85,524 canonical rows across 63/67 tables; 31,898 FTS5; 81 JSON views; 67 schemas; 63 Parquet = 5,832,482 B). Advancing to Red-Team R4 clean sweep."
   }
 ]

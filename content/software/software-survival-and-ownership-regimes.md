@@ -94,7 +94,7 @@ Of `100` products launched under perpetual ownership or maintenance licenses, **
 | Naive Fixed-Group (`n = 100` all) | `100` | `38` | `2` | `18.2969` | `8.8144` | `30.1312` | `<0.0001` | — | — | Baseline |
 | **Mantel-Byar (`n = 100` midpoint)** | `100` | `38` | `2` | `2.6698` | `2.1259` | `0.2110` | `0.6460` | `2,026` (`1.7275`) | `370` (`0.5405`) | **`-99.30%`** |
 
-Landmark checks confirm zero statistically significant post-landmark switching advantage at early horizons (`L = 5`: `1` switched / `89` unswitched, `chi2 = 0.4708`, `p = 0.4926`; `L = 10`: `1` / `75`, `chi2 = 0.3490`, `p = 0.5547`; `L = 15`: `5` / `60`, `chi2 = 0.6324`, `p = 0.4265`).
+Landmark checks confirm zero statistically significant post-landmark switching advantage across all tested horizons (`L = 5`: `1` switched / `89` unswitched, `chi2 = 0.4708`, `p = 0.4926`; `L = 10`: `1` / `75`, `chi2 = 0.3490`, `p = 0.5547`; `L = 15`: `5` / `60`, `chi2 = 0.6320`, `p = 0.4266`; `L = 20`: `9` / `46`, `chi2 = 0.6667`, `p = 0.4142`).
 
 ### 5.3 Immortal-Time Bias Collapse #2: End-of-Life Revocability Tier vs. Exogenous `t = 0` Ownership Regime
 

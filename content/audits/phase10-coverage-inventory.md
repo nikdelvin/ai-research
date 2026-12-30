@@ -1131,16 +1131,16 @@
 
 | Entity ID | file_present_and_size | compliance_banner | portability_and_encoding | drift_and_hygiene_clean | index_linked |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `content/software/README.md` | 22,427 B | Academic + Non-Investment-Advice banner | clean | clean | self-index (11 docs + 16 ms + inv) |
-| `content/software/product-cohort-and-ownership-events-catalog.md` | 351,094 B | Academic + Non-Investment-Advice banner | clean | clean | content/software/README.md |
-| `content/software/preweb-desktop-and-games-supply-census.md` | 14,741 B | Academic + Non-Investment-Advice banner | clean | clean | content/software/README.md |
-| `content/software/oss-packages-and-app-stores-supply-census.md` | 17,263 B | Academic + Non-Investment-Advice banner | clean | clean | content/software/README.md |
+| `content/software/README.md` | 22,447 B | Academic + Non-Investment-Advice banner | clean | clean | self-index (11 docs + 16 ms + inv) |
+| `content/software/product-cohort-and-ownership-events-catalog.md` | 351,122 B | Academic + Non-Investment-Advice banner | clean | clean | content/software/README.md |
+| `content/software/preweb-desktop-and-games-supply-census.md` | 14,794 B | Academic + Non-Investment-Advice banner | clean | clean | content/software/README.md |
+| `content/software/oss-packages-and-app-stores-supply-census.md` | 17,302 B | Academic + Non-Investment-Advice banner | clean | clean | content/software/README.md |
 | `content/software/preweb-desktop-software-cohort.md` | 16,917 B | Academic + Non-Investment-Advice banner | clean | clean | content/software/README.md |
 | `content/software/web-saas-mobile-ai-cohort.md` | 17,453 B | Academic + Non-Investment-Advice banner | clean | clean | content/software/README.md |
 | `content/software/games-drm-and-local-first-cohort.md` | 16,964 B | Academic + Non-Investment-Advice banner | clean | clean | content/software/README.md |
 | `content/software/monetization-and-subscription-transitions.md` | 34,293 B | Academic + Non-Investment-Advice banner | clean | clean | content/software/README.md |
 | `content/software/digital-ownership-revocation-and-law.md` | 37,812 B | Academic + Non-Investment-Advice banner | clean | clean | content/software/README.md |
 | `content/software/release-cycle-compression-1969-2026.md` | 50,810 B | Academic + Non-Investment-Advice banner | clean | clean | content/software/README.md |
-| `content/software/software-survival-and-ownership-regimes.md` | 35,641 B | Academic + Non-Investment-Advice banner | clean | clean | content/software/README.md |
+| `content/software/software-survival-and-ownership-regimes.md` | 35,703 B | Academic + Non-Investment-Advice banner | clean | clean | content/software/README.md |
 | `content/software/historical-laws-of-software-longevity.md` | 53,209 B | Academic + Non-Investment-Advice banner | clean | clean | content/software/README.md |
 

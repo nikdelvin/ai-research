@@ -8,7 +8,7 @@
 
 `P10.01` establishes the canonical long-horizon software-supply baseline (`data/software/supply-series.jsonl`, **742 append-only rows** across **19 disjoint metrics**, **4 registry families**, **4 segments**, and **3 `era_class` bands**) backed by **26 unique, SHA-256-verified `src-p1001-*` primary sources** (step-time `metadata_only` across `2,958` canonical sources; post-Wave 2 `phase10-cards.ts`: **`26/26` `structured_digest_only` local digests under `content/sources/digests/p1001-*.md`**, `8/8` OpenAlex = `4,530` cites, within **`3,583/3,583 = 100.0%` global local `.md` coverage**; `0` URL collisions preserving `dup_urls = 4` exact). Because **no single registry observes total human software output from 1948 to 2026**, every row carries explicit `sampling_frame_notes` (`>= 40` chars), bilateral `left_truncation_caveat` (`>= 40` chars), and deterministic `era_class` boundaries (`<= 2022` annual flows = `pre_ai`; `2023–2026` annual flows = `ai_era`; cumulative/distribution snapshots = `spanning`). **Cross-registry or cross-era pooling is strictly prohibited** — counts are comparable only *within* a fixed sampling frame, or via explicit cross-frame divergence ratios.
 
-All data are served through unified SQLite **View `#77 v_software_supply_series`** (`77` SQL views / `78` JSON exports), which enforces `NULL` `yoy_pct_change` on cumulative/distribution snapshots and computes `LAG()` YoY growth strictly within `(registry_source, segment, metric_name)` partitions.
+All data are served through unified SQLite **View `#77 v_software_supply_series`** (step-time `P10.01`: `77` SQL views / `78` JSON exports; live: `80` / `81`), which enforces `NULL` `yoy_pct_change` on cumulative/distribution snapshots and computes `LAG()` YoY growth strictly within `(registry_source, segment, metric_name)` partitions.
 
 ---
 
@@ -98,7 +98,7 @@ All eight live-verified, DOI-locked OpenAlex CC0 primary works (`src-p1001-oa-*`
 
 ---
 
-## 6. Cross-Step Links & Post-Wave-3 Status (Ring 2C / Phase 10)
+## 6. Cross-Step Links & Post-Wave 1–4 & R1–R2 Status (Ring 2C / Phase 10)
 
 - **Master Index & Entity Catalog**: [Ring 2C Master Index](./README.md) · [Product Cohort (`296/296`) & Ownership Events (`31/31`) Catalog](./product-cohort-and-ownership-events-catalog.md)
 - **`P10.02` (Complete)**: [oss-packages-and-app-stores-supply-census.md](./oss-packages-and-app-stores-supply-census.md) adds `1991–2026` OSS, package registry (`npm`/`PyPI`/`Cargo`/`Debian`), and mobile/web app store series (`+262 → 1,004` rows) strictly separated via `supply_layer`.

@@ -314,6 +314,48 @@ describe('analyzeSoftwareHistory live SQLite integration (P10.09)', () => {
       const expectedRow = `| \`${seg}\` | \`${aj?.n}\` | \`${aj?.deaths}\` | \`${aj?.acquired}\` | \`${aj?.censored}\` | \`${(h10?.cifDeath ?? 0).toFixed(4)}\` | \`${(h10?.cifAcquired ?? 0).toFixed(4)}\` | \`${(h10?.sFree ?? 0).toFixed(4)}\` | \`${(h20?.cifDeath ?? 0).toFixed(4)}\` | \`${(h20?.cifAcquired ?? 0).toFixed(4)}\` | \`${(h20?.sFree ?? 0).toFixed(4)}\` |`
       expect(p1009Monograph, `stale Aalen-Johansen row for ${seg}`).toContain(expectedRow)
     }
+
+    // Phase 10 R3 (D1): all 4 landmark checks (L = 5, 10, 15, 20) in monograph match live SQLite verbatim
+    const landmarks = report.perpetualSwitchImmortalTimeAudit.landmarks
+    expect(landmarks.map((l) => l.landmarkYear)).toEqual([5, 10, 15, 20])
+    for (const lm of landmarks) {
+      expect(lm.logRank).not.toBeNull()
+      if (!lm.logRank) continue
+      const counts =
+        lm.landmarkYear === 5
+          ? `\`${lm.switchedByLandmark}\` switched / \`${lm.unswitchedByLandmark}\` unswitched`
+          : `\`${lm.switchedByLandmark}\` / \`${lm.unswitchedByLandmark}\``
+      const expectedLm = `\`L = ${lm.landmarkYear}\`: ${counts}, \`chi2 = ${lm.logRank.chi2.toFixed(4)}\`, \`p = ${lm.logRank.pValue.toFixed(4)}\``
+      expect(p1009Monograph, `stale landmark row for L=${lm.landmarkYear}`).toContain(expectedLm)
+    }
+    expect(p1009Monograph.includes('0.6324')).toBe(false)
+    expect(p1009Monograph.includes('0.4265')).toBe(false)
+
+    // Phase 10 R3 (D2): Ring 2C active snapshot headers & step-time view counts stay synced post R1-R2
+    const swReadmeText = readFileSync(resolve(REPO_ROOT, 'content/software/README.md'), 'utf-8')
+    const swCatalogText = readFileSync(
+      resolve(REPO_ROOT, 'content/software/product-cohort-and-ownership-events-catalog.md'),
+      'utf-8'
+    )
+    const swPrewebText = readFileSync(
+      resolve(REPO_ROOT, 'content/software/preweb-desktop-and-games-supply-census.md'),
+      'utf-8'
+    )
+    const swOssText = readFileSync(
+      resolve(REPO_ROOT, 'content/software/oss-packages-and-app-stores-supply-census.md'),
+      'utf-8'
+    )
+    expect(swReadmeText).toContain('Post-Wave 1–4 & R1–R2, `0.10.0-phase10`')
+    expect(swReadmeText).toContain('Core Live Scope (Post-Wave 1–4 & R1–R2)')
+    expect(swReadmeText.includes('Post-Wave 1–3')).toBe(false)
+    expect(swReadmeText.includes('Post-Wave 1–4,')).toBe(false)
+    expect(swCatalogText).toContain('Post-Wave 1–4 & R1–R2, `0.10.0-phase10`')
+    expect(swCatalogText.includes('Post-Wave 1–3')).toBe(false)
+    expect(swPrewebText).toContain('## 6. Cross-Step Links & Post-Wave 1–4 & R1–R2 Status (Ring 2C / Phase 10)')
+    expect(swPrewebText).toContain('(step-time `P10.01`: `77` SQL views / `78` JSON exports; live: `80` / `81`)')
+    expect(swPrewebText.includes('Post-Wave-3 Status')).toBe(false)
+    expect(swOssText).toContain('(step-time `P10.02`: `77` SQL views / `78` JSON exports unchanged; live: `80` / `81`)')
+
     expect(report.hypotheses[0]?.counterEvidenceNote).toContain('3.1787')
     expect(report.hypotheses[0]?.counterEvidenceNote).toContain('0.0746')
     expect(report.hypotheses[0]?.counterEvidenceNote.includes('3.19')).toBe(false)
