@@ -4,6 +4,7 @@ import { resolve } from 'node:path'
 import {
   analyzeSoftwareHistory,
   chiSquare1dfPValue,
+  chiSquarePValue,
   computeAalenJohansen,
   computeKaplanMeier,
   computeLeftTruncationBounds,
@@ -19,10 +20,18 @@ const REPO_ROOT = resolve(import.meta.dir, '../../..')
 const DB_PATH = resolve(REPO_ROOT, 'dist/ai-research.sqlite')
 
 describe('software-history survival engine pure math (P10.09)', () => {
-  test('chiSquare1dfPValue hits critical thresholds accurately', () => {
+  test('chiSquare1dfPValue and chiSquarePValue hit exact critical thresholds across df=1..4', () => {
     expect(chiSquare1dfPValue(0)).toBe(1)
     expect(chiSquare1dfPValue(3.841459)).toBeCloseTo(0.05, 4)
     expect(chiSquare1dfPValue(6.634897)).toBeCloseTo(0.01, 4)
+    expect(chiSquarePValue(3.841459, 1)).toBeCloseTo(0.05, 5)
+    expect(chiSquarePValue(5.991465, 2)).toBeCloseTo(0.05, 5)
+    expect(chiSquarePValue(9.138, 2)).toBeCloseTo(0.010368, 5)
+    expect(chiSquarePValue(7.814728, 3)).toBeCloseTo(0.05, 5)
+    expect(chiSquarePValue(8.8781, 3)).toBeCloseTo(0.030956, 5)
+    expect(chiSquarePValue(11.7581, 3)).toBeCloseTo(0.008259, 5)
+    expect(chiSquarePValue(1.0987, 3)).toBeCloseTo(0.777388, 5)
+    expect(chiSquarePValue(9.487729, 4)).toBeCloseTo(0.05, 5)
   })
 
   test('computeKaplanMeier computes exact product-limit S(t), Greenwood SE, Nelson-Aalen, null past maxT, and RMST', () => {
@@ -135,6 +144,30 @@ describe('software-history survival engine pure math (P10.09)', () => {
     expect(efron.converged).toBe(true)
     expect(efron.coefficients[0]?.hazardRatio ?? 0).toBeGreaterThan(1)
     expect(breslow.coefficients[0]?.hazardRatio ?? 0).toBeGreaterThan(1)
+    expect(efron.lrtDf).toBe(1)
+  })
+
+  test('fitCoxPh flags all-zero unidentifiable covariates with nullable finite fields and excludes them from lrtDf', () => {
+    const obs = [
+      { time: 1, event: 1 as const, x: [1, 0] },
+      { time: 2, event: 1 as const, x: [1, 0] },
+      { time: 4, event: 1 as const, x: [0, 0] },
+      { time: 6, event: 0 as const, x: [0, 0] }
+    ]
+    const fit = fitCoxPh(obs, ['exposed', 'all_zero'], 'efron')
+    expect(fit.lrtDf).toBe(1)
+    expect(fit.coefficients[0]?.identifiable).toBe(true)
+    expect(fit.coefficients[1]).toEqual({
+      name: 'all_zero',
+      identifiable: false,
+      beta: 0,
+      se: null,
+      hazardRatio: 1,
+      ciLow: null,
+      ciHigh: null,
+      waldZ: null,
+      pValue: null
+    })
   })
 
   test('computeLeftTruncationBounds degrades monotonically as psi increases', () => {
@@ -182,6 +215,36 @@ describe('analyzeSoftwareHistory live SQLite integration (P10.09)', () => {
 
     // Strict null past maxT for 2022-2026 epoch
     expect(report.launchEpochSurvival['2022-2026']?.horizons.find((h) => h.horizon === 10)?.survival).toBeNull()
+
+    // Phase 10 R1 (D4): exact multi-df Cox LRT, nullable unidentifiable late-window coeff, live H1 interpolation & 0 non-finite numbers
+    expect(report.coxModels[0]?.efron.lrtDf).toBe(3)
+    expect(report.coxModels[0]?.efron.lrtPValue).toBeCloseTo(0.030956, 5)
+    expect(report.coxModels[1]?.efron.lrtDf).toBe(2)
+    expect(report.coxModels[1]?.efron.lrtPValue).toBeCloseTo(0.010368, 5)
+    expect(report.coxModels[2]?.efron.lrtDf).toBe(3)
+    expect(report.coxModels[2]?.lateWindowEfron.lrtDf).toBe(2)
+    expect(report.coxModels[2]?.lateWindowEfron.coefficients[2]?.identifiable).toBe(false)
+    expect(report.coxModels[2]?.lateWindowEfron.coefficients[2]?.ciHigh).toBeNull()
+    expect(report.hypotheses[0]?.counterEvidenceNote).toContain('3.1787')
+    expect(report.hypotheses[0]?.counterEvidenceNote).toContain('0.0746')
+    expect(report.hypotheses[0]?.counterEvidenceNote.includes('3.19')).toBe(false)
+
+    const nonFinitePaths: string[] = []
+    const walkFinite = (value: unknown, path: string): void => {
+      if (typeof value === 'number') {
+        if (!Number.isFinite(value)) nonFinitePaths.push(`${path}=${String(value)}`)
+        return
+      }
+      if (Array.isArray(value)) {
+        for (let i = 0; i < value.length; i += 1) walkFinite(value[i], `${path}[${i}]`)
+        return
+      }
+      if (value && typeof value === 'object') {
+        for (const [k, v] of Object.entries(value as Record<string, unknown>)) walkFinite(v, `${path}.${k}`)
+      }
+    }
+    walkFinite(report, '$')
+    expect(nonFinitePaths).toEqual([])
 
     // Hypotheses, counter-evidence, and P10.09 provenance
     expect(report.hypotheses.length).toBe(5)

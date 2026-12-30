@@ -2297,12 +2297,12 @@
 - **Summary**: Following widespread creator backlash over updated Terms of Use language regarding automated/manual access to user content, Adobe published a clarification stating it does not train generative AI on local or cloud customer content.
 - **Primary Source**: [`p1007-adobe-tou-blog-2024.md`](../sources/digests/p1007-adobe-tou-blog-2024.md) (`src-p1007-adobe-tou-blog-2024`) · **License**: `LicenseRef-Adobe-Blog` · **SHA-12**: `2e7bb9286c2a`
 
-### 24. Decision-EU-2024-1792-ECI-2024-000007 — 2024-06-19 (European Union) {#pse-p1007-eu-skg-eci-registered-2024}
+### 24. Decision-EU-2024-1824-ECI-2024-000007 — 2024-06-19 (European Union) {#pse-p1007-eu-skg-eci-registered-2024}
 
 - **Event ID**: `pse-p1007-eu-skg-eci-registered-2024` · **Date**: `2024-06-19` · **Country / Jurisdiction**: `EU` / European Union · **Regime**: `statutory_or_judicial_countermovement` · **Impact**: `accelerating` · **Tier**: `E3_LEGAL_REGULATORY_RECORD`
-- **Docket / Statute**: `Decision-EU-2024-1792-ECI-2024-000007` · **Legal Posture**: `agency_inquiry_or_clearance` · **Post-W1 Linked Orgs (`1`)**: `european-commission` (European Commission)
-- **Summary**: Commission Implementing Decision (EU) 2024/1792 formally registered European Citizens Initiative ECI(2024)000007 ("Stop Destroying Videogames"), opening the 1-year signature window to require publishers to leave games in a functional state post-support.
-- **Primary Source**: [`p1007-eu-skg-decision-2024-1792.md`](../sources/digests/p1007-eu-skg-decision-2024-1792.md) (`src-p1007-eu-skg-decision-2024-1792`) · **License**: `CC-BY-4.0` · **SHA-12**: `8388d0a6b0fe`
+- **Docket / Statute**: `Decision-EU-2024-1824-ECI-2024-000007` · **Legal Posture**: `agency_inquiry_or_clearance` · **Post-W1 Linked Orgs (`1`)**: `european-commission` (European Commission)
+- **Summary**: Commission Implementing Decision (EU) 2024/1824 formally registered European Citizens Initiative ECI(2024)000007 ("Stop Destroying Videogames"), opening the 1-year signature window to require publishers to leave games in a functional state post-support.
+- **Primary Source**: [`p1007-eu-skg-decision-2024-1824.md`](../sources/digests/p1007-eu-skg-decision-2024-1824.md) (`src-p1007-eu-skg-decision-2024-1824`) · **License**: `CC-BY-4.0` · **SHA-12**: `1e8fde6bb7fb`
 
 ### 25. Apple-Media-Services-TOS-Revocability-2024 — 2024-09-16 (United States (Apple Media Services & EA)) {#pse-p1007-apple-ea-revocable-terms-2024}
 

@@ -104,10 +104,10 @@
 | `src-p1002-wp-google-play` | B_dedicated_primary_url | digest_md | c928592359a9 | `not_applicable` (n/a (dataset)) | CC-BY-SA-4.0 | 2026-12-30 |
 | `src-p1002-wp-linux-kernel-history` | B_dedicated_primary_url | digest_md | 7d7fada443aa | `not_applicable` (n/a (dataset)) | CC-BY-SA-4.0 | 2026-12-30 |
 | `src-p1003-adobe-brackets-eol` | A_verbatim_open_card | open_card_md | 9ce1c6cb5ec1 | `not_applicable` (n/a (dataset)) | MIT | 2021-09-01 |
-| `src-p1003-adobe-cc-2013-news` | B_dedicated_primary_url | digest_md | b1d03f33c852 | `not_applicable` (n/a (lab_blog)) | LicenseRef-Adobe-Newsroom | 2013-05-06 |
+| `src-p1003-adobe-cc-2013-news` | B_dedicated_primary_url | digest_md | 6cd690f0624e | `not_applicable` (n/a (lab_blog)) | LicenseRef-Adobe-Newsroom | 2013-05-06 |
 | `src-p1003-adobe-figma-term-2023` | B_dedicated_primary_url | digest_md | 0978d3c2a5e8 | `not_applicable` (n/a (lab_blog)) | LicenseRef-Adobe-Newsroom | 2023-12-18 |
 | `src-p1003-adobe-flash-eol-2020` | B_dedicated_primary_url | digest_md | 53ca43d22595 | `not_applicable` (n/a (lab_blog)) | LicenseRef-Adobe-Docs | 2020-12-31 |
-| `src-p1003-apple-aperture-eol` | B_dedicated_primary_url | digest_md | 3b420728f828 | `not_applicable` (n/a (policy_doc)) | LicenseRef-Apple-Support | 2019-10-07 |
+| `src-p1003-apple-aperture-eol` | B_dedicated_primary_url | digest_md | fa21b2af58c1 | `not_applicable` (n/a (policy_doc)) | LicenseRef-Apple-Support | 2019-10-07 |
 | `src-p1003-avid-protools-sub` | B_dedicated_primary_url | digest_md | 4a1ab5c548bc | `not_applicable` (n/a (lab_blog)) | LicenseRef-Avid-Product | 2026-12-30 |
 | `src-p1003-blackmagic-resolve` | B_dedicated_primary_url | digest_md | 455bfa16cf04 | `not_applicable` (n/a (lab_blog)) | LicenseRef-Blackmagic-Product | 2026-12-30 |
 | `src-p1003-bricklin-visicalc-wb` | B_dedicated_primary_url | digest_md | 0e9fd6f1b248 | `not_applicable` (n/a (lab_blog)) | LicenseRef-Bricklin-Archive | 1999-01-01 |
@@ -150,7 +150,7 @@
 | `src-p1003-sec-synopsys` | B_dedicated_primary_url | digest_md | 368b835a773b | `not_applicable` (n/a (sec_filing)) | Public-Domain | 2026-12-30 |
 | `src-p1003-sec-unity` | B_dedicated_primary_url | digest_md | 45ad1e8a451d | `not_applicable` (n/a (sec_filing)) | Public-Domain | 2026-12-30 |
 | `src-p1003-sketch-pricing` | B_dedicated_primary_url | digest_md | 3f7c2b04d654 | `not_applicable` (n/a (policy_doc)) | LicenseRef-Sketch-Pricing | 2026-12-30 |
-| `src-p1003-sketchup-classic-end-2020` | B_dedicated_primary_url | digest_md | 121ba2caf415 | `not_applicable` (n/a (lab_blog)) | LicenseRef-Trimble-Blog | 2020-06-01 |
+| `src-p1003-sketchup-classic-end-2020` | B_dedicated_primary_url | digest_md | 97a068eba6ce | `not_applicable` (n/a (lab_blog)) | LicenseRef-Trimble-Blog | 2020-06-01 |
 | `src-p1003-sublime-licensing` | B_dedicated_primary_url | digest_md | 40fff7a9e734 | `not_applicable` (n/a (policy_doc)) | LicenseRef-Sublime-Store | 2026-12-30 |
 | `src-p1003-uk-cma-adobe-figma-2023` | B_dedicated_primary_url | digest_md | c41780eb1b4e | `not_applicable` (n/a (policy_doc)) | OGL-UK-3.0 | 2023-11-28 |
 | `src-p1003-unity-runtime-cancel-2024` | B_dedicated_primary_url | digest_md | 870f53b3fb19 | `not_applicable` (n/a (lab_blog)) | LicenseRef-Unity-Blog | 2024-09-12 |
@@ -185,7 +185,7 @@
 | `src-p1004-heroku-next-chapter-2022` | B_dedicated_primary_url | digest_md | c3a6c8dacbac | `not_applicable` (n/a (lab_blog)) | LicenseRef-Heroku-Blog | 2022-08-25 |
 | `src-p1004-hp-humane-2025` | B_dedicated_primary_url | digest_md | 7da060697bdb | `not_applicable` (n/a (lab_blog)) | LicenseRef-HP-Newsroom | 2025-02-18 |
 | `src-p1004-intercom-fin-pricing` | B_dedicated_primary_url | digest_md | fecfcee90155 | `not_applicable` (n/a (policy_doc)) | LicenseRef-Intercom-Pricing | 2025-01-01 |
-| `src-p1004-intuit-mint-eol-2024` | B_dedicated_primary_url | digest_md | 830c4938b624 | `not_applicable` (n/a (lab_blog)) | LicenseRef-Intuit-Blog | 2023-10-31 |
+| `src-p1004-intuit-mint-eol-2024` | B_dedicated_primary_url | digest_md | 661d95dd8811 | `not_applicable` (n/a (lab_blog)) | LicenseRef-Intuit-Blog | 2023-10-31 |
 | `src-p1004-jasper-blog` | B_dedicated_primary_url | digest_md | 9c331ff42a62 | `not_applicable` (n/a (lab_blog)) | LicenseRef-Jasper-Blog | 2024-01-01 |
 | `src-p1004-lovable-blog` | B_dedicated_primary_url | digest_md | 6da38c2be1ef | `not_applicable` (n/a (lab_blog)) | LicenseRef-Lovable-Blog | 2024-11-21 |
 | `src-p1004-mongodb-sspl-2018` | B_dedicated_primary_url | digest_md | ee55875c2b4e | `not_applicable` (n/a (policy_doc)) | LicenseRef-MongoDB-SSPL | 2018-10-16 |
@@ -204,7 +204,7 @@
 | `src-p1004-oa-ma-seidmann-2015` | B_dedicated_primary_url | digest_md | 35ee2da935ae | 65 (7 /yr) | CC0-1.0 | 2015-06-01 |
 | `src-p1004-oa-niculescu-wu-2014` | B_dedicated_primary_url | digest_md | 283e1e976052 | 202 (16 /yr) | CC0-1.0 | 2014-02-03 |
 | `src-p1004-oa-wen-zhu-2019-apps` | B_dedicated_primary_url | digest_md | 70c28d8927c0 | 425 (77.5 /yr) | CC0-1.0 | 2019-04-23 |
-| `src-p1004-olive-ai-wb-2023` | B_dedicated_primary_url | digest_md | 7858c9cee13e | `not_applicable` (n/a (lab_blog)) | LicenseRef-OliveAI-Archive | 2023-10-31 |
+| `src-p1004-olive-ai-wb-2023` | B_dedicated_primary_url | digest_md | 6d7f0fd15496 | `not_applicable` (n/a (media_interview)) | LicenseRef-FierceHealthcare | 2023-10-31 |
 | `src-p1004-openai-chatgpt-2022` | B_dedicated_primary_url | digest_md | 119e8cdc4a54 | `not_applicable` (n/a (lab_blog)) | LicenseRef-OpenAI-Blog | 2022-11-30 |
 | `src-p1004-openai-operator-2025` | B_dedicated_primary_url | digest_md | 3458f0abf222 | `not_applicable` (n/a (lab_blog)) | LicenseRef-OpenAI-Blog | 2025-01-23 |
 | `src-p1004-opentofu-fork-2023` | B_dedicated_primary_url | digest_md | 689f2606232e | `not_applicable` (n/a (lab_blog)) | Apache-2.0 | 2023-09-20 |
@@ -261,7 +261,7 @@
 | `src-p1004-tally-shutdown-wb-2024` | B_dedicated_primary_url | digest_md | 06d173634292 | `not_applicable` (n/a (lab_blog)) | LicenseRef-Tally-Archive | 2024-08-15 |
 | `src-p1004-tome-shutdown-wb-2025` | B_dedicated_primary_url | digest_md | 7ea9b5616113 | `not_applicable` (n/a (lab_blog)) | LicenseRef-Tome-Archive | 2025-04-10 |
 | `src-p1004-vercel-v0-2023` | B_dedicated_primary_url | digest_md | c78d746eae92 | `not_applicable` (n/a (lab_blog)) | LicenseRef-Vercel-Blog | 2023-10-16 |
-| `src-p1004-whatsapp-free-2016` | B_dedicated_primary_url | digest_md | e32ad732a20d | `not_applicable` (n/a (lab_blog)) | LicenseRef-WhatsApp-Blog | 2016-01-18 |
+| `src-p1004-whatsapp-free-2016` | B_dedicated_primary_url | digest_md | 399895cfcaa5 | `not_applicable` (n/a (lab_blog)) | LicenseRef-WhatsApp-Blog | 2016-01-18 |
 | `src-p1004-wp-batch1-saas-ent` | B_dedicated_primary_url | digest_md | c68ca89d381b | `not_applicable` (n/a (dataset)) | CC-BY-SA-4.0 | 2026-12-30 |
 | `src-p1004-wp-batch2-collab-fail` | B_dedicated_primary_url | digest_md | fd2f051f021f | `not_applicable` (n/a (dataset)) | CC-BY-SA-4.0 | 2026-12-30 |
 | `src-p1004-wp-batch3-web-consumer` | B_dedicated_primary_url | digest_md | 89714e45b5f6 | `not_applicable` (n/a (dataset)) | CC-BY-SA-4.0 | 2026-12-30 |
@@ -282,7 +282,7 @@
 | `src-p1005-cyan-myst` | B_dedicated_primary_url | digest_md | 2b48f7183128 | `not_applicable` (n/a (policy_doc)) | LicenseRef-Cyan-Docs | 2026-12-30 |
 | `src-p1005-debian-social-contract` | B_dedicated_primary_url | digest_md | 4724ba6ccce4 | `not_applicable` (n/a (policy_doc)) | LicenseRef-Debian-Contract | 1997-07-05 |
 | `src-p1005-desura-wb` | B_dedicated_primary_url | digest_md | 22455a978329 | `not_applicable` (n/a (lab_blog)) | LicenseRef-Desura-Archive | 2015-06-05 |
-| `src-p1005-docker-sub-2021` | B_dedicated_primary_url | digest_md | efaf59aa3446 | `not_applicable` (n/a (lab_blog)) | LicenseRef-Docker-Blog | 2021-08-31 |
+| `src-p1005-docker-sub-2021` | B_dedicated_primary_url | digest_md | 8008d099e755 | `not_applicable` (n/a (lab_blog)) | LicenseRef-Docker-Blog | 2021-08-31 |
 | `src-p1005-ea-origin-eol` | B_dedicated_primary_url | digest_md | af0195d3afe5 | `not_applicable` (n/a (policy_doc)) | LicenseRef-EA-Docs | 2026-12-30 |
 | `src-p1005-elastic-agpl-2024` | B_dedicated_primary_url | digest_md | edda2c826b84 | `not_applicable` (n/a (lab_blog)) | LicenseRef-Elastic-Blog | 2024-08-29 |
 | `src-p1005-elastic-sspl-2021` | B_dedicated_primary_url | digest_md | 26076206d3cb | `not_applicable` (n/a (lab_blog)) | LicenseRef-Elastic-Blog | 2021-01-14 |
@@ -358,7 +358,7 @@
 | `src-p1005-valve-steam-about` | B_dedicated_primary_url | digest_md | 0bd518b8ee4d | `not_applicable` (n/a (policy_doc)) | LicenseRef-Valve-Docs | 2026-12-30 |
 | `src-p1005-veracrypt-github` | B_dedicated_primary_url | digest_md | 33209a19652c | `not_applicable` (n/a (dataset)) | LicenseRef-VeraCrypt-Dual-TrueCrypt3-Apache2 | 2013-06-22 |
 | `src-p1005-videolan-vlc` | B_dedicated_primary_url | digest_md | 7ac053b8c486 | `not_applicable` (n/a (policy_doc)) | CC-BY-SA-3.0 | 2026-12-30 |
-| `src-p1005-wb-multiversus` | B_dedicated_primary_url | digest_md | bbc74dbb1de2 | `not_applicable` (n/a (lab_blog)) | LicenseRef-WBGames-News | 2025-01-31 |
+| `src-p1005-wb-multiversus` | B_dedicated_primary_url | digest_md | 8216f6675c95 | `not_applicable` (n/a (lab_blog)) | LicenseRef-WBGames-News | 2025-01-31 |
 | `src-p1005-wordpress-gpl` | B_dedicated_primary_url | digest_md | e061ce4e56c5 | `not_applicable` (n/a (policy_doc)) | GPL-2.0-or-later | 2026-12-30 |
 | `src-p1005-wp-batch1-games-active` | B_dedicated_primary_url | digest_md | 9d88db0aff21 | `not_applicable` (n/a (dataset)) | CC-BY-SA-4.0 | 2026-12-30 |
 | `src-p1005-wp-batch2-games-shutdowns` | B_dedicated_primary_url | digest_md | c636264cc125 | `not_applicable` (n/a (dataset)) | CC-BY-SA-4.0 | 2026-12-30 |
@@ -367,7 +367,7 @@
 | `src-p1005-xbox-360-store-eol` | B_dedicated_primary_url | digest_md | 48109587c197 | `not_applicable` (n/a (lab_blog)) | LicenseRef-Microsoft-Xbox | 2023-08-17 |
 | `src-p1005-xbox-gamepass` | B_dedicated_primary_url | digest_md | 39bdd605b45d | `not_applicable` (n/a (policy_doc)) | LicenseRef-Microsoft-Xbox | 2026-12-30 |
 | `src-p1005-xorg-foundation` | B_dedicated_primary_url | digest_md | 3515f85306a9 | `not_applicable` (n/a (policy_doc)) | MIT | 2004-01-22 |
-| `src-p1006-37signals-once-blog-2023` | B_dedicated_primary_url | digest_md | e994c66029de | `not_applicable` (n/a (lab_blog)) | LicenseRef-37signals-Blog | 2023-09-15 |
+| `src-p1006-37signals-once-blog-2023` | B_dedicated_primary_url | digest_md | 27f071553d82 | `not_applicable` (n/a (lab_blog)) | LicenseRef-37signals-Blog | 2023-09-06 |
 | `src-p1006-atlassian-cloud-journey-2020` | B_dedicated_primary_url | digest_md | d31355b4f706 | `not_applicable` (n/a (lab_blog)) | LicenseRef-Atlassian-Blog | 2020-10-16 |
 | `src-p1006-canva-affinity-pledge-2024` | B_dedicated_primary_url | digest_md | d4629b9d9258 | `not_applicable` (n/a (lab_blog)) | LicenseRef-Canva-Affinity | 2024-03-27 |
 | `src-p1006-chm-ibm-1969` | B_dedicated_primary_url | digest_md | d6c1b5df019b | `not_applicable` (n/a (policy_doc)) | LicenseRef-CHM-Docs | 1969-06-23 |
@@ -448,7 +448,7 @@
 | `src-p1007-ec-skg-ip-26-1369-api` | B_dedicated_primary_url | digest_md | 8e189f981a9b | `not_applicable` (n/a (policy_doc)) | CC-BY-4.0 | 2026-06-16 |
 | `src-p1007-eu-dcd-2019-770-cellar` | B_dedicated_primary_url | digest_md | f7f39a97410d | `not_applicable` (n/a (policy_doc)) | CC-BY-4.0 | 2019-05-20 |
 | `src-p1007-eu-dsa-2022-2065-cellar` | B_dedicated_primary_url | digest_md | 11b119a7d45f | `not_applicable` (n/a (policy_doc)) | CC-BY-4.0 | 2022-10-19 |
-| `src-p1007-eu-skg-decision-2024-1792` | B_dedicated_primary_url | digest_md | 8388d0a6b0fe | `not_applicable` (n/a (policy_doc)) | CC-BY-4.0 | 2024-06-19 |
+| `src-p1007-eu-skg-decision-2024-1824` | B_dedicated_primary_url | digest_md | 1e8fde6bb7fb | `not_applicable` (n/a (policy_doc)) | CC-BY-4.0 | 2024-06-19 |
 | `src-p1007-eu-software-2009-24-cellar` | B_dedicated_primary_url | digest_md | 38f407097080 | `not_applicable` (n/a (policy_doc)) | CC-BY-4.0 | 2009-04-23 |
 | `src-p1007-eu-uctd-1993-13-cellar` | B_dedicated_primary_url | digest_md | f66d765e1e46 | `not_applicable` (n/a (policy_doc)) | CC-BY-4.0 | 1993-04-05 |
 | `src-p1007-fr-dmca1201-2015` | B_dedicated_primary_url | digest_md | e3c925c869f5 | `not_applicable` (n/a (policy_doc)) | Public-Domain | 2015-10-28 |
@@ -1056,7 +1056,7 @@
 | `pse-p1007-eu-cjeu-usedsoft-2012` | 2012-07-03 (EU) | appellate_ruling / CJEU-C-128-11-UsedSoft | 2 org(s) | clean (254 ch) | `not_applicable` (5/5 physical/geo cols null) | src-p1007-cjeu-usedsoft-c128-11 SHA-verified |
 | `pse-p1007-eu-dcd-2019-770` | 2019-05-20 (EU) | statutory_rule_or_guidance / Directive-EU-2019-770 | 1 org(s) | clean (266 ch) | `not_applicable` (5/5 physical/geo cols null) | src-p1007-eu-dcd-2019-770-cellar SHA-verified |
 | `pse-p1007-eu-dsa-2022-2065` | 2022-10-19 (EU) | statutory_rule_or_guidance / Regulation-EU-2022-2065-Arts-17-21 | 1 org(s) | clean (261 ch) | `not_applicable` (5/5 physical/geo cols null) | src-p1007-eu-dsa-2022-2065-cellar SHA-verified |
-| `pse-p1007-eu-skg-eci-registered-2024` | 2024-06-19 (EU) | agency_inquiry_or_clearance / Decision-EU-2024-1792-ECI-2024-000007 | 1 org(s) | clean (253 ch) | `not_applicable` (5/5 physical/geo cols null) | src-p1007-eu-skg-decision-2024-1792 SHA-verified |
+| `pse-p1007-eu-skg-eci-registered-2024` | 2024-06-19 (EU) | agency_inquiry_or_clearance / Decision-EU-2024-1824-ECI-2024-000007 | 1 org(s) | clean (253 ch) | `not_applicable` (5/5 physical/geo cols null) | src-p1007-eu-skg-decision-2024-1824 SHA-verified |
 | `pse-p1007-eu-software-dir-2009` | 2009-04-23 (EU) | statutory_rule_or_guidance / Directive-2009-24-EC | 1 org(s) | clean (239 ch) | `not_applicable` (5/5 physical/geo cols null) | src-p1007-eu-software-2009-24-cellar SHA-verified |
 | `pse-p1007-eu-uctd-1993` | 1993-04-05 (EU) | statutory_rule_or_guidance / Directive-93-13-EEC | 1 org(s) | clean (248 ch) | `not_applicable` (5/5 physical/geo cols null) | src-p1007-eu-uctd-1993-13-cellar SHA-verified |
 | `pse-p1007-fr-cass-valve-2024` | 2024-10-23 (FR) | appellate_ruling / Cass-Civ1-23-13738-UFC-v-Valve | 2 org(s) | clean (254 ch) | `not_applicable` (5/5 physical/geo cols null) | src-p1007-wp-fr-valve-cass-2024 SHA-verified |
@@ -1138,9 +1138,9 @@
 | `content/software/preweb-desktop-software-cohort.md` | 16,917 B | Academic + Non-Investment-Advice banner | clean | clean | content/software/README.md |
 | `content/software/web-saas-mobile-ai-cohort.md` | 17,453 B | Academic + Non-Investment-Advice banner | clean | clean | content/software/README.md |
 | `content/software/games-drm-and-local-first-cohort.md` | 16,964 B | Academic + Non-Investment-Advice banner | clean | clean | content/software/README.md |
-| `content/software/monetization-and-subscription-transitions.md` | 34,278 B | Academic + Non-Investment-Advice banner | clean | clean | content/software/README.md |
+| `content/software/monetization-and-subscription-transitions.md` | 34,293 B | Academic + Non-Investment-Advice banner | clean | clean | content/software/README.md |
 | `content/software/digital-ownership-revocation-and-law.md` | 37,812 B | Academic + Non-Investment-Advice banner | clean | clean | content/software/README.md |
 | `content/software/release-cycle-compression-1969-2026.md` | 50,810 B | Academic + Non-Investment-Advice banner | clean | clean | content/software/README.md |
-| `content/software/software-survival-and-ownership-regimes.md` | 35,611 B | Academic + Non-Investment-Advice banner | clean | clean | content/software/README.md |
-| `content/software/historical-laws-of-software-longevity.md` | 53,147 B | Academic + Non-Investment-Advice banner | clean | clean | content/software/README.md |
+| `content/software/software-survival-and-ownership-regimes.md` | 35,641 B | Academic + Non-Investment-Advice banner | clean | clean | content/software/README.md |
+| `content/software/historical-laws-of-software-longevity.md` | 53,167 B | Academic + Non-Investment-Advice banner | clean | clean | content/software/README.md |
 

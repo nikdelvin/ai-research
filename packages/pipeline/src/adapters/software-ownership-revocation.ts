@@ -41,6 +41,8 @@ export interface RevocationSourceSpec {
   readonly expectedRef?: string
   readonly expectedTitles?: readonly string[]
   readonly minBytes?: number
+  readonly requiredSubstrings?: readonly string[]
+  readonly forbiddenSubstrings?: readonly string[]
 }
 
 /**
@@ -564,17 +566,19 @@ export const SOFTWARE_OWNERSHIP_REVOCATION_SOURCES: readonly RevocationSourceSpe
     httpProviderId: SOFTWARE_OWNERSHIP_REVOCATION_PROVIDER_ID
   },
   {
-    source_id: 'src-p1007-eu-skg-decision-2024-1792',
+    source_id: 'src-p1007-eu-skg-decision-2024-1824',
     group: 'cellar_xhtml',
     source_kind: 'policy_doc',
-    url: 'https://publications.europa.eu/resource/celex/32024D1792',
+    url: 'https://publications.europa.eu/resource/celex/32024D1824',
     license_spdx: 'CC-BY-4.0',
-    title: 'Commission Implementing Decision (EU) 2024/1792 Registering ECI "Stop Destroying Videogames" (CELLAR OJ)',
+    title: 'Commission Implementing Decision (EU) 2024/1824 Registering ECI "Stop Destroying Videogames" (CELLAR OJ)',
     authors_or_org: 'European Commission',
     fallbackPublishedAt: '2024-06-19',
-    slug: 'p1007-eu-skg-dec-2024-1792',
+    slug: 'p1007-eu-skg-dec-2024-1824',
     extension: 'xhtml',
-    httpProviderId: SOFTWARE_OWNERSHIP_REVOCATION_PROVIDER_ID
+    httpProviderId: SOFTWARE_OWNERSHIP_REVOCATION_PROVIDER_ID,
+    requiredSubstrings: ['Stop Destroying Videogames', '2024/1824'],
+    forbiddenSubstrings: ['Committee of the Regions']
   },
   {
     source_id: 'src-p1007-ec-eci-skg-register-api',
@@ -1786,7 +1790,7 @@ export const SOFTWARE_OWNERSHIP_POLICY_EVENTS: readonly PolicySocialEvent[] = [
     category: 'digital_ownership_consumer_law',
     hazard_class: null,
     impact_direction: 'accelerating',
-    docket_or_statute_id: 'Decision-EU-2024-1792-ECI-2024-000007',
+    docket_or_statute_id: 'Decision-EU-2024-1824-ECI-2024-000007',
     legal_posture: 'agency_inquiry_or_clearance',
     content_modality: 'infrastructure_non_ip',
     linked_org_ids: ['european-commission'],
@@ -1799,9 +1803,9 @@ export const SOFTWARE_OWNERSHIP_POLICY_EVENTS: readonly PolicySocialEvent[] = [
     friction_domain: 'digital_ownership_statutory_law',
     evidence_tier: 'E3_LEGAL_REGULATORY_RECORD',
     summary:
-      'Commission Implementing Decision (EU) 2024/1792 formally registered European Citizens Initiative ECI(2024)000007 ("Stop Destroying Videogames"), opening the 1-year signature window to require publishers to leave games in a functional state post-support.',
+      'Commission Implementing Decision (EU) 2024/1824 formally registered European Citizens Initiative ECI(2024)000007 ("Stop Destroying Videogames"), opening the 1-year signature window to require publishers to leave games in a functional state post-support.',
     linked_facility_ids: [],
-    source_id: 'src-p1007-eu-skg-decision-2024-1792'
+    source_id: 'src-p1007-eu-skg-decision-2024-1824'
   },
   {
     event_id: 'pse-p1007-ca-ab2426-enacted-2024',
@@ -1932,10 +1936,20 @@ export const SOFTWARE_OWNERSHIP_POLICY_EVENTS: readonly PolicySocialEvent[] = [
 
 const CELLAR_STUB_RE = /access denied|aws waf|challenge|error\s+404|not found|just a moment/i
 
+export interface CellarContentGuard {
+  readonly requiredSubstrings?: readonly string[]
+  readonly forbiddenSubstrings?: readonly string[]
+}
+
 /**
- * Validates an EU Publications Office CELLAR Official Journal XHTML response (>= 5,000 bytes, non-error).
+ * Validates an EU Publications Office CELLAR Official Journal XHTML response (>= 5,000 bytes, non-error)
+ * with optional content-authenticity checks preventing wrong-act CELEX mis-citations.
  */
-export const parseCellarXhtmlProof = (rawXhtml: string, minBytes = 5_000): { readonly bytes: number } => {
+export const parseCellarXhtmlProof = (
+  rawXhtml: string,
+  minBytes = 5_000,
+  guard?: CellarContentGuard
+): { readonly bytes: number } => {
   const bytes = Buffer.byteLength(rawXhtml, 'utf-8')
   if (bytes < minBytes) {
     throw new Error(`EU CELLAR XHTML too small: ${bytes} bytes (min ${minBytes})`)
@@ -1948,6 +1962,19 @@ export const parseCellarXhtmlProof = (rawXhtml: string, minBytes = 5_000): { rea
   const title = (titleMatch?.[1] ?? '').replace(/<[^>]+>/g, '').trim()
   if (CELLAR_STUB_RE.test(title)) {
     throw new Error(`EU CELLAR response appears to be an error/WAF stub: "${title}"`)
+  }
+  if (guard?.requiredSubstrings?.length || guard?.forbiddenSubstrings?.length) {
+    const lower = rawXhtml.toLowerCase()
+    for (const req of guard.requiredSubstrings ?? []) {
+      if (!lower.includes(req.toLowerCase())) {
+        throw new Error(`EU CELLAR XHTML missing required content marker "${req}"`)
+      }
+    }
+    for (const forbid of guard.forbiddenSubstrings ?? []) {
+      if (lower.includes(forbid.toLowerCase())) {
+        throw new Error(`EU CELLAR XHTML matched forbidden wrong-act marker "${forbid}"`)
+      }
+    }
   }
   return { bytes }
 }
@@ -2154,7 +2181,10 @@ export const buildSoftwareOwnershipRevocationAdapter = (): SyncAdapter => ({
           break
         }
         case 'cellar_xhtml': {
-          parseCellarXhtmlProof(res.text(), spec.minBytes ?? 5_000)
+          parseCellarXhtmlProof(res.text(), spec.minBytes ?? 5_000, {
+            requiredSubstrings: spec.requiredSubstrings,
+            forbiddenSubstrings: spec.forbiddenSubstrings
+          })
           statutoryPrimaryCount += 1
           sources.push(buildMetadataSource(spec, res.fetchedAt, res.sha256))
           break

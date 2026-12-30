@@ -1,4 +1,4 @@
-# Adobe Unveils Major Update to Creative Cloud (Subscription-Only Pivot, May 2013)
+# Adobe Accelerates Shift to the Cloud (Subscription-Only Pivot, May 2013, Wayback Archive)
 
 > **Provenance Notice**: Original factual analytical digest generated deterministically by `phase10-cards` (`storage_mode: structured_digest_only`). Contains strictly bibliographic metadata, provenance status, and cross-referenced Ring 2C canonical observations — zero copied copyrighted prose.
 
@@ -11,11 +11,11 @@
 | **Kind** | `lab_blog` |
 | **Authors / Organization** | Adobe Newsroom |
 | **Published** | `2013-05-06` |
-| **Captured** | `2026-12-30T09:42:51.960Z` |
-| **Canonical URL** | https://news.adobe.com/news/news-details/2013/Adobe-Unveils-Major-Update-to-Creative-Cloud/default.aspx |
+| **Captured** | `2026-12-30T16:30:33.085Z` |
+| **Canonical URL** | https://web.archive.org/web/20130507031731id_/http://www.adobe.com/aboutadobe/pressroom/pressreleases/201305/050613AdobeAcceleratesShifttotheCloud.html |
 | **License SPDX** | `LicenseRef-Adobe-Newsroom` |
 | **Storage Mode** | `structured_digest_only` |
-| **Content SHA-256** | `b1d03f33c8529cba96b32d446e797cd28753f2200f2ffac2e1291c12ade45777` |
+| **Content SHA-256** | `6cd690f0624e6387d6ef4fa63f86a25283dec61ebd85e5326850ee9fdca5d0fb` |
 | **Capture Verification** | Verified against cached raw artifact SHA-256. |
 | **Citations / Velocity** | N/A (non-paper) |
 

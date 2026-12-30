@@ -211,6 +211,73 @@ describe('P10.03 software-cohort-desktop adapter parsers & invariants', () => {
       extractPrimaryDocProof(`<html><head><title>Just a moment...</title></head><body>${'x'.repeat(220)}</body></html>`)
     ).toThrow(/anti-bot/)
 
+    const apertureSpec = SOFTWARE_COHORT_DESKTOP_SOURCES.find((s) => s.source_id === 'src-p1003-apple-aperture-eol')
+    expect(apertureSpec?.url).toBe('https://support.apple.com/en-us/100504')
+    expect(apertureSpec?.url.includes('102561')).toBe(false)
+    expect(
+      extractPrimaryDocProof(
+        `<html><head><title>Migrate your Aperture library</title><link rel="canonical" href="https://support.apple.com/en-us/100504" /></head><body>Aperture Photos macOS Catalina ${'x'.repeat(200)}</body></html>`,
+        200,
+        {
+          sourceUrl: 'https://support.apple.com/en-us/100504',
+          requiredSubstrings: ['Aperture', 'Photos', 'macOS Catalina'],
+          forbiddenSubstrings: ['error 9', '4013'],
+          rejectBareRootCanonical: true
+        }
+      ).title
+    ).toContain('Aperture')
+    expect(() =>
+      extractPrimaryDocProof(
+        `<html><head><title>iPhone restore</title></head><body>If you see error 9 or 4013 ${'x'.repeat(200)}</body></html>`,
+        200,
+        {
+          requiredSubstrings: ['Aperture'],
+          forbiddenSubstrings: ['error 9', '4013']
+        }
+      )
+    ).toThrow(/missing required authenticity substring/)
+    expect(() =>
+      extractPrimaryDocProof(
+        `<html><head><title>Aperture</title></head><body>Aperture Photos error 9 ${'x'.repeat(200)}</body></html>`,
+        200,
+        {
+          requiredSubstrings: ['Aperture'],
+          forbiddenSubstrings: ['error 9']
+        }
+      )
+    ).toThrow(/forbidden wrong-article/)
+    expect(() =>
+      extractPrimaryDocProof(
+        `<html><head><title>Adobe Newsroom</title><link rel="canonical" href="https://news.adobe.com/" /></head><body>${'x'.repeat(200)}</body></html>`,
+        200,
+        {
+          sourceUrl: 'https://news.adobe.com/news/2013',
+          rejectBareRootCanonical: true
+        }
+      )
+    ).toThrow(/homepage\/index canonical/)
+    expect(() =>
+      extractPrimaryDocProof(
+        `<html><head><title>SketchUp Blog</title><link rel="canonical" href="https://sketchup.trimble.com/en/blog" /></head><body>${'x'.repeat(200)}</body></html>`,
+        200,
+        {
+          sourceUrl: 'https://blog.sketchup.com/article/old',
+          rejectBareRootCanonical: true
+        }
+      )
+    ).toThrow(/homepage\/index canonical/)
+    expect(
+      extractPrimaryDocProof(
+        `<html><head><title>ONCE</title><link rel="canonical" href="https://once.com/" /></head><body>ONCE 37signals ${'x'.repeat(200)}</body></html>`,
+        200,
+        {
+          sourceUrl: 'https://once.com/',
+          requiredSubstrings: ['ONCE', '37signals'],
+          rejectBareRootCanonical: false
+        }
+      ).title
+    ).toBe('ONCE')
+
     expect(classifyCohortEra(2023, 'active', null, 'cursor-ide')).toBe('ai_era')
     expect(classifyCohortEra(1993, 'acquired', 1999, 'metrowerks-codewarrior')).toBe('pre_ai')
     expect(classifyCohortEra(2002, 'acquired', 2019, 'red-hat-enterprise-linux')).toBe('spanning')

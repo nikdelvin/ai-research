@@ -11,11 +11,11 @@
 | **Kind** | `lab_blog` |
 | **Authors / Organization** | Intuit Inc. |
 | **Published** | `2023-10-31` |
-| **Captured** | `2026-12-30T10:23:08.010Z` |
-| **Canonical URL** | https://mint.intuit.com/blog/mint-app-news/intuit-credit-karma-welcomes-minters/ |
+| **Captured** | `2026-12-30T16:30:35.593Z` |
+| **Canonical URL** | https://web.archive.org/web/20231101170706id_/https://mint.intuit.com/blog/mint-app-news/intuit-credit-karma-welcomes-minters/ |
 | **License SPDX** | `LicenseRef-Intuit-Blog` |
 | **Storage Mode** | `structured_digest_only` |
-| **Content SHA-256** | `830c4938b6242595f858b3e0bb09bc5186e495252d5a20dd1fe483368d95dce6` |
+| **Content SHA-256** | `661d95dd8811dc572531e5bf461abdda70d935abc0623b6b09b59f25ce609615` |
 | **Capture Verification** | Verified against cached raw artifact SHA-256. |
 | **Citations / Velocity** | N/A (non-paper) |
 

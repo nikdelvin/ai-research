@@ -11,11 +11,11 @@
 | **Kind** | `lab_blog` |
 | **Authors / Organization** | Docker, Inc. |
 | **Published** | `2021-08-31` |
-| **Captured** | `2026-12-30T11:05:02.342Z` |
-| **Canonical URL** | https://www.docker.com/blog/updating-product-subscriptions/ |
+| **Captured** | `2026-12-30T16:30:41.414Z` |
+| **Canonical URL** | https://web.archive.org/web/20210831152529id_/https://www.docker.com/blog/updating-product-subscriptions/ |
 | **License SPDX** | `LicenseRef-Docker-Blog` |
 | **Storage Mode** | `structured_digest_only` |
-| **Content SHA-256** | `efaf59aa34464ddffc998e20749c7b4515c2fe24b29d67f9b44b978de61b3e5e` |
+| **Content SHA-256** | `8008d099e75588c65896e50c7d2a07e8138949644880c4a254b87abad59f80ae` |
 | **Capture Verification** | Verified against cached raw artifact SHA-256. |
 | **Citations / Velocity** | N/A (non-paper) |
 

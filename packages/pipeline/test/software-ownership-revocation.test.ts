@@ -120,6 +120,35 @@ describe('P10.07 software-ownership-revocation adapter invariants & offline repl
       parseCellarXhtmlProof(`<html><title>Access Denied</title><body>${'x'.repeat(5200)}</body></html>`)
     ).toThrow()
 
+    const skgGuard = {
+      requiredSubstrings: ['Stop Destroying Videogames', '2024/1824'],
+      forbiddenSubstrings: ['Committee of the Regions']
+    }
+    const validSkg = `<?xml version="1.0"?><html><head><title>L_202401824EN</title></head><body>Commission Implementing Decision (EU) 2024/1824 Stop Destroying Videogames ${'x'.repeat(5100)}</body></html>`
+    expect(parseCellarXhtmlProof(validSkg, 5_000, skgGuard).bytes).toBeGreaterThan(5000)
+    expect(() =>
+      parseCellarXhtmlProof(
+        `<?xml version="1.0"?><html><head><title>L_202401792EN</title></head><body>Council Decision (EU) 2024/1792 Committee of the Regions ${'x'.repeat(5100)}</body></html>`,
+        5_000,
+        skgGuard
+      )
+    ).toThrow(/missing required content marker/)
+    expect(() =>
+      parseCellarXhtmlProof(
+        `<?xml version="1.0"?><html><head><title>bad</title></head><body>2024/1824 Stop Destroying Videogames Committee of the Regions ${'x'.repeat(5100)}</body></html>`,
+        5_000,
+        skgGuard
+      )
+    ).toThrow(/forbidden wrong-act marker/)
+
+    const skgSpec = SOFTWARE_OWNERSHIP_REVOCATION_SOURCES.find(
+      (s) => s.source_id === 'src-p1007-eu-skg-decision-2024-1824'
+    )
+    expect(skgSpec?.url).toBe('https://publications.europa.eu/resource/celex/32024D1824')
+    expect(
+      SOFTWARE_OWNERSHIP_REVOCATION_SOURCES.some((s) => s.source_id.includes('1792') || s.url.includes('32024D1792'))
+    ).toBe(false)
+
     expect(
       parseEciRegisterJson(
         JSON.stringify({

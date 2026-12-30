@@ -993,16 +993,19 @@ export const SOFTWARE_COHORT_WEB_AI_SOURCES: readonly CohortSourceSpec[] = [
   },
   {
     source_id: 'src-p1004-intuit-mint-eol-2024',
-    group: 'primary_doc',
+    group: 'wayback',
     source_kind: 'lab_blog',
-    url: 'https://mint.intuit.com/blog/mint-app-news/intuit-credit-karma-welcomes-minters/',
+    url: 'https://web.archive.org/web/20231101170706id_/https://mint.intuit.com/blog/mint-app-news/intuit-credit-karma-welcomes-minters/',
     license_spdx: 'LicenseRef-Intuit-Blog',
     title: 'Intuit Credit Karma Welcomes Minters (Mint Sunset Notice)',
     authors_or_org: 'Intuit Inc.',
     fallbackPublishedAt: '2023-10-31',
     slug: 'p1004-doc-intuit-mint-eol-2024',
     extension: 'html',
-    httpProviderId: 'vendor-docs-cohort'
+    httpProviderId: 'wayback-cohort',
+    requiredSubstrings: ['Minters', 'Credit Karma', 'Mint'],
+    forbiddenSubstrings: ['https://www.creditkarma.com/cash-flow'],
+    rejectBareRootCanonical: true
   },
   {
     source_id: 'src-p1004-skiff-notion-2024',
@@ -1110,16 +1113,19 @@ export const SOFTWARE_COHORT_WEB_AI_SOURCES: readonly CohortSourceSpec[] = [
   },
   {
     source_id: 'src-p1004-whatsapp-free-2016',
-    group: 'primary_doc',
+    group: 'wayback',
     source_kind: 'lab_blog',
-    url: 'https://blog.whatsapp.com/making-whatsapp-free-and-more-useful',
+    url: 'https://web.archive.org/web/20160119202655id_/https://blog.whatsapp.com/615/Making-WhatsApp-free-and-more-useful',
     license_spdx: 'LicenseRef-WhatsApp-Blog',
     title: 'Making WhatsApp Free and More Useful (Dropping Annual $0.99 Fee)',
     authors_or_org: 'WhatsApp Inc.',
     fallbackPublishedAt: '2016-01-18',
     slug: 'p1004-doc-whatsapp-free-2016',
     extension: 'html',
-    httpProviderId: 'vendor-docs-cohort'
+    httpProviderId: 'wayback-cohort',
+    requiredSubstrings: ['no longer charge', 'subscription', 'WhatsApp'],
+    forbiddenSubstrings: ['<link rel="canonical" href="https://blog.whatsapp.com"'],
+    rejectBareRootCanonical: true
   },
   {
     source_id: 'src-p1004-google-reader-eol-2013',
@@ -1513,16 +1519,19 @@ export const SOFTWARE_COHORT_WEB_AI_SOURCES: readonly CohortSourceSpec[] = [
   },
   {
     source_id: 'src-p1004-olive-ai-wb-2023',
-    group: 'wayback',
-    source_kind: 'lab_blog',
-    url: 'https://web.archive.org/web/20231102000000id_/https://oliveai.com/',
-    license_spdx: 'LicenseRef-OliveAI-Archive',
-    title: 'Olive AI — October 2023 Wind-Down Notice (Wayback Archive)',
-    authors_or_org: 'Olive AI, Inc.',
+    group: 'primary_doc',
+    source_kind: 'media_interview',
+    url: 'https://www.fiercehealthcare.com/health-tech/once-high-flying-unicorn-olive-ai-sells-two-key-businesses-winds-down-operations',
+    license_spdx: 'LicenseRef-FierceHealthcare',
+    title: 'Fierce Healthcare — Healthcare Automation Company Olive Is Shutting Down (Oct 31, 2023)',
+    authors_or_org: 'Fierce Healthcare (Heather Landi)',
     fallbackPublishedAt: '2023-10-31',
     slug: 'p1004-wb-olive-ai-2023',
     extension: 'html',
-    httpProviderId: 'wayback-cohort'
+    httpProviderId: 'vendor-docs-cohort',
+    requiredSubstrings: ['Olive', 'Waystar', 'Humata'],
+    forbiddenSubstrings: ['https://www.waystar.com/"'],
+    rejectBareRootCanonical: true
   },
   {
     source_id: 'src-p1004-builder-ai-wb-2025',
@@ -4163,7 +4172,12 @@ export const buildSoftwareCohortWebAiAdapter = (): SyncAdapter => ({
         verifiedWikiTitles += wiki.verifiedTitles.length
         sources.push(buildWebAiMetadataSource(spec, res.fetchedAt, res.sha256))
       } else {
-        extractPrimaryDocProof(body, 200)
+        extractPrimaryDocProof(body, 200, {
+          sourceUrl: spec.url,
+          requiredSubstrings: spec.requiredSubstrings,
+          forbiddenSubstrings: spec.forbiddenSubstrings,
+          rejectBareRootCanonical: spec.rejectBareRootCanonical
+        })
         sources.push(buildWebAiMetadataSource(spec, res.fetchedAt, res.sha256))
       }
     }

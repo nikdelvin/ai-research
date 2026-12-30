@@ -243,6 +243,6 @@ A credible scientific audit must steelman genuine welfare gains from recurring c
 | 58 | `src-p1006-unity-runtime-sep22-2023-wb` | `lab_blog` | `LicenseRef-Unity-Archive` | `2023-09-22` | — |
 | 59 | `src-p1006-jetbrains-fallback-docs` | `policy_doc` | `LicenseRef-JetBrains-Docs` | `2024-01-01` | — |
 | 60 | `src-p1006-atlassian-cloud-journey-2020` | `lab_blog` | `LicenseRef-Atlassian-Blog` | `2020-10-16` | — |
-| 61 | `src-p1006-37signals-once-blog-2023` | `lab_blog` | `LicenseRef-37signals-Blog` | `2023-09-15` | — |
+| 61 | `src-p1006-37signals-once-blog-2023` | `lab_blog` | `LicenseRef-37signals-Blog` | `2023-09-06` | Wayback `once.com` |
 | 62 | `src-p1006-once-campfire-2024` | `policy_doc` | `LicenseRef-37signals-Docs` | `2024-01-30` | — |
 | 63 | `src-p1006-canva-affinity-pledge-2024` | `lab_blog` | `LicenseRef-Canva-Affinity` | `2024-03-27` | — |

@@ -126,13 +126,14 @@ export interface SimonMakuchResult {
 
 export interface CoxCoefficient {
   readonly name: string
+  readonly identifiable: boolean
   readonly beta: number
-  readonly se: number
+  readonly se: number | null
   readonly hazardRatio: number
-  readonly ciLow: number
-  readonly ciHigh: number
-  readonly waldZ: number
-  readonly pValue: number
+  readonly ciLow: number | null
+  readonly ciHigh: number | null
+  readonly waldZ: number | null
+  readonly pValue: number | null
 }
 
 export interface CoxFitResult {
@@ -144,6 +145,7 @@ export interface CoxFitResult {
   readonly nullLogLikelihood: number
   readonly logLikelihood: number
   readonly lrtChi2: number
+  readonly lrtDf: number
   readonly lrtPValue: number
   readonly coefficients: readonly CoxCoefficient[]
 }
@@ -418,12 +420,37 @@ const erfcApprox = (x: number): number => {
 }
 
 /**
+ * Natural log of Gamma(k / 2) for positive integer k >= 1.
+ */
+const logGammaHalfInt = (k: number): number => {
+  const isOdd = k % 2 === 1
+  let acc = isOdd ? 0.5 * Math.log(Math.PI) : 0
+  for (let m = isOdd ? 1 : 2; m < k; m += 2) {
+    acc += Math.log(m / 2)
+  }
+  return acc
+}
+
+/**
+ * Exact upper-tail chi-square(df) p-value via regularized upper incomplete gamma recurrence
+ * Q(a + 1, x) = Q(a, x) + exp(a * ln(x) - x - lnGamma(a + 1)) for all integer df >= 1.
+ */
+export const chiSquarePValue = (chi2: number, df: number): number => {
+  if (!Number.isFinite(chi2) || chi2 <= 0) return 1
+  if (!Number.isInteger(df) || df < 1) return 1
+  const x = chi2 / 2
+  let q = df % 2 === 1 ? erfcApprox(Math.sqrt(x)) : Math.exp(-x)
+  const startK = df % 2 === 1 ? 1 : 2
+  for (let k = startK; k < df; k += 2) {
+    q += Math.exp((k / 2) * Math.log(x) - x - logGammaHalfInt(k + 2))
+  }
+  return Math.min(1, Math.max(0, q))
+}
+
+/**
  * Upper-tail chi-square(1 df) p-value via exact identity P(χ²₁ >= c) = erfc(√(c / 2)).
  */
-export const chiSquare1dfPValue = (chi2: number): number => {
-  if (!Number.isFinite(chi2) || chi2 <= 0) return 1
-  return Math.min(1, Math.max(0, erfcApprox(Math.sqrt(chi2 / 2))))
-}
+export const chiSquare1dfPValue = (chi2: number): number => chiSquarePValue(chi2, 1)
 
 const logLogBounds = (s: number, se: number): { ciLow: number; ciHigh: number } => {
   if (s <= 0) return { ciLow: 0, ciHigh: 0 }
@@ -1084,19 +1111,56 @@ export const fitCoxPh = (
 
   const coefficients: CoxCoefficient[] = covariateNames.map((name, j) => {
     const b = beta[j] ?? 0
-    const se = cov ? Math.sqrt(Math.max(0, cov[j]?.[j] ?? 0)) : 0
-    const waldZ = se > 0 ? b / se : 0
+    const hr = round(Math.exp(b), 4)
+    const preRidgeDiag = cur.info[j]?.[j] ?? 0
+    if (!Number.isFinite(preRidgeDiag) || preRidgeDiag <= 1e-12 || cov === null) {
+      return {
+        name,
+        identifiable: false,
+        beta: round(b, 4),
+        se: null,
+        hazardRatio: hr,
+        ciLow: null,
+        ciHigh: null,
+        waldZ: null,
+        pValue: null
+      }
+    }
+    const rawSe = Math.sqrt(Math.max(0, cov[j]?.[j] ?? 0))
+    const rawWaldZ = rawSe > 0 ? b / rawSe : 0
+    const rSe = round(rawSe, 4)
+    const rCiLow = round(Math.exp(b - Z_95 * rawSe), 4)
+    const rCiHigh = round(Math.exp(b + Z_95 * rawSe), 4)
+    const rWaldZ = round(rawWaldZ, 4)
+    const finiteBounds =
+      Number.isFinite(rSe) && Number.isFinite(rCiLow) && Number.isFinite(rCiHigh) && Number.isFinite(rWaldZ)
+    if (!finiteBounds) {
+      return {
+        name,
+        identifiable: false,
+        beta: round(b, 4),
+        se: null,
+        hazardRatio: hr,
+        ciLow: null,
+        ciHigh: null,
+        waldZ: null,
+        pValue: null
+      }
+    }
     return {
       name,
+      identifiable: true,
       beta: round(b, 4),
-      se: round(se, 4),
-      hazardRatio: round(Math.exp(b), 4),
-      ciLow: round(Math.exp(b - Z_95 * se), 4),
-      ciHigh: round(Math.exp(b + Z_95 * se), 4),
-      waldZ: round(waldZ, 4),
-      pValue: round(chiSquare1dfPValue(waldZ * waldZ), 6)
+      se: rSe,
+      hazardRatio: hr,
+      ciLow: rCiLow,
+      ciHigh: rCiHigh,
+      waldZ: rWaldZ,
+      pValue: round(chiSquare1dfPValue(rawWaldZ * rawWaldZ), 6)
     }
   })
+
+  const lrtDf = Math.max(1, coefficients.filter((c) => c.identifiable).length)
 
   return {
     tieMethod,
@@ -1107,7 +1171,8 @@ export const fitCoxPh = (
     nullLogLikelihood: round(nullEval.logLik, 4),
     logLikelihood: round(cur.logLik, 4),
     lrtChi2: round(lrtChi2, 4),
-    lrtPValue: round(chiSquare1dfPValue(lrtChi2), 6),
+    lrtDf,
+    lrtPValue: round(chiSquarePValue(lrtChi2, lrtDf), 6),
     coefficients
   }
 }
@@ -1612,8 +1677,7 @@ export const analyzeSoftwareHistory = (dbPath: string): SoftwareHistoryReport =>
           'Perpetual-to-subscription switching produces a massive naive survival premium that collapses under Mantel-Byar time-varying adjustment.',
         status: 'falsified_naive_artifact',
         keyStatistic: `Naive log-rank chi2=${mb98.naiveFixedGroupLogRank.chi2} -> Mantel-Byar chi2=${mb98.chi2} (n=98 dated, -${mb98.chi2CollapsePct}%) / chi2=${mb100.chi2} (n=100 midpoint, -${mb100.chi2CollapsePct}%)`,
-        counterEvidenceNote:
-          'Zero deaths after switching among dated switchers still leaves borderline Mantel-Byar χ²=3.19 (p=0.074); midpoint inclusion of google-stadia & caldera-openlinux collapses χ² to 0.21 (p=0.646).'
+        counterEvidenceNote: `Zero deaths after switching among dated switchers still leaves borderline Mantel-Byar χ²=${mb98.chi2.toFixed(4)} (p=${mb98.pValue.toFixed(4)}); midpoint inclusion of google-stadia & caldera-openlinux collapses χ² to ${mb100.chi2.toFixed(4)} (p=${mb100.pValue.toFixed(4)}).`
       },
       {
         id: 'H2',

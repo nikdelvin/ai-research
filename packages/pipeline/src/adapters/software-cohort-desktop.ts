@@ -33,6 +33,9 @@ export interface CohortSourceSpec {
   readonly expectedDoi?: string
   readonly expectedCik?: string
   readonly expectedTitles?: readonly string[]
+  readonly requiredSubstrings?: readonly string[]
+  readonly forbiddenSubstrings?: readonly string[]
+  readonly rejectBareRootCanonical?: boolean
 }
 
 const makeWikipediaBatchUrl = (titles: readonly string[]): string =>
@@ -508,16 +511,19 @@ export const SOFTWARE_COHORT_DESKTOP_SOURCES: readonly CohortSourceSpec[] = [
   // 26-52: Official corporate, regulator & Wayback primary docs
   {
     source_id: 'src-p1003-adobe-cc-2013-news',
-    group: 'primary_doc',
+    group: 'wayback',
     source_kind: 'lab_blog',
-    url: 'https://news.adobe.com/news/news-details/2013/Adobe-Unveils-Major-Update-to-Creative-Cloud/default.aspx',
+    url: 'https://web.archive.org/web/20130507031731id_/http://www.adobe.com/aboutadobe/pressroom/pressreleases/201305/050613AdobeAcceleratesShifttotheCloud.html',
     license_spdx: 'LicenseRef-Adobe-Newsroom',
-    title: 'Adobe Unveils Major Update to Creative Cloud (Subscription-Only Pivot, May 2013)',
+    title: 'Adobe Accelerates Shift to the Cloud (Subscription-Only Pivot, May 2013, Wayback Archive)',
     authors_or_org: 'Adobe Newsroom',
     fallbackPublishedAt: '2013-05-06',
     slug: 'doc-adobe-cc-2013-news',
     extension: 'html',
-    httpProviderId: 'vendor-docs-cohort'
+    httpProviderId: 'wayback-cohort',
+    requiredSubstrings: ['Creative Cloud', 'CS6', 'May 6, 2013'],
+    forbiddenSubstrings: ['<title>Adobe Newsroom</title>'],
+    rejectBareRootCanonical: true
   },
   {
     source_id: 'src-p1003-adobe-figma-term-2023',
@@ -783,14 +789,17 @@ export const SOFTWARE_COHORT_DESKTOP_SOURCES: readonly CohortSourceSpec[] = [
     source_id: 'src-p1003-apple-aperture-eol',
     group: 'primary_doc',
     source_kind: 'policy_doc',
-    url: 'https://support.apple.com/en-us/102561',
+    url: 'https://support.apple.com/en-us/100504',
     license_spdx: 'LicenseRef-Apple-Support',
     title: 'Apple Support — Transition from Aperture to Photos for macOS (EOL Notice)',
     authors_or_org: 'Apple Inc. Support',
     fallbackPublishedAt: '2019-10-07',
     slug: 'doc-apple-aperture-eol',
     extension: 'html',
-    httpProviderId: 'vendor-docs-cohort'
+    httpProviderId: 'vendor-docs-cohort',
+    requiredSubstrings: ['Aperture', 'Photos', 'macOS Catalina'],
+    forbiddenSubstrings: ['error 9', '4013'],
+    rejectBareRootCanonical: true
   },
   {
     source_id: 'src-p1003-avid-protools-sub',
@@ -807,16 +816,19 @@ export const SOFTWARE_COHORT_DESKTOP_SOURCES: readonly CohortSourceSpec[] = [
   },
   {
     source_id: 'src-p1003-sketchup-classic-end-2020',
-    group: 'primary_doc',
+    group: 'wayback',
     source_kind: 'lab_blog',
-    url: 'https://blog.sketchup.com/article/a-new-way-to-get-sketchup-and-more',
+    url: 'https://web.archive.org/web/20200815073604id_/https://blog.sketchup.com/article/same-sketchup-you-love-a-new-way-to-buy',
     license_spdx: 'LicenseRef-Trimble-Blog',
-    title: 'SketchUp Discontinues Classic Perpetual Licenses for Subscriptions (2020)',
+    title: 'Same SketchUp You Love, a New Way to Buy (Discontinuing Classic Perpetual Licenses, Wayback Archive)',
     authors_or_org: 'Trimble / SketchUp Blog',
     fallbackPublishedAt: '2020-06-01',
     slug: 'doc-sketchup-classic-end-2020',
     extension: 'html',
-    httpProviderId: 'vendor-docs-cohort'
+    httpProviderId: 'wayback-cohort',
+    requiredSubstrings: ['November 4, 2020', 'Classic', 'perpetual', 'subscription'],
+    forbiddenSubstrings: ['https://sketchup.trimble.com/en/blog"'],
+    rejectBareRootCanonical: true
   },
   {
     source_id: 'src-p1003-sublime-licensing',
@@ -3157,12 +3169,25 @@ export interface PrimaryDocProof {
   readonly title: string
 }
 
+export interface PrimaryDocProofOptions {
+  readonly sourceUrl?: string
+  readonly requiredSubstrings?: readonly string[]
+  readonly forbiddenSubstrings?: readonly string[]
+  readonly rejectBareRootCanonical?: boolean
+}
+
 const BLOCK_STUB_RE = /just a moment|attention required!\s*\|\s*cloudflare|access denied|enable javascript and cookies/i
+const GENERIC_INDEX_CANONICAL_PATHS = new Set(['/', '/blog', '/en/blog', '/world', '/news', '/cash-flow'])
 
 /**
- * Verifies an HTTP 200 corporate/regulatory/Wayback HTML document is non-empty and not an anti-bot challenge page.
+ * Verifies an HTTP 200 corporate/regulatory/Wayback HTML document is non-empty, not an anti-bot challenge page,
+ * and (when options are supplied) free of silent homepage/blog-index redirects and wrong-article payloads.
  */
-export const extractPrimaryDocProof = (rawHtml: string, minBytes = 200): PrimaryDocProof => {
+export const extractPrimaryDocProof = (
+  rawHtml: string,
+  minBytes = 200,
+  opts?: PrimaryDocProofOptions
+): PrimaryDocProof => {
   const bytes = Buffer.byteLength(rawHtml, 'utf-8')
   if (bytes < minBytes) {
     throw new Error(`Primary document too small: ${bytes} bytes (min ${minBytes})`)
@@ -3174,6 +3199,38 @@ export const extractPrimaryDocProof = (rawHtml: string, minBytes = 200): Primary
     .trim()
   if (BLOCK_STUB_RE.test(title)) {
     throw new Error(`Primary document appears to be an anti-bot/block stub: "${title}"`)
+  }
+  if (opts?.rejectBareRootCanonical) {
+    const canonMatch =
+      rawHtml.match(/<link[^>]+rel=["']canonical["'][^>]+href=["']([^"']+)["']/i) ??
+      rawHtml.match(/<link[^>]+href=["']([^"']+)["'][^>]+rel=["']canonical["']/i)
+    const canonHref = canonMatch?.[1]?.trim()
+    if (canonHref) {
+      try {
+        const canonUrl = new URL(canonHref, opts.sourceUrl)
+        const normPath = canonUrl.pathname.replace(/\/+$/, '').toLowerCase() || '/'
+        if (GENERIC_INDEX_CANONICAL_PATHS.has(normPath)) {
+          throw new Error(`Primary document silently redirected to homepage/index canonical "${canonHref}"`)
+        }
+      } catch (err) {
+        if (err instanceof Error && err.message.startsWith('Primary document silently redirected')) {
+          throw err
+        }
+      }
+    }
+  }
+  if (opts?.requiredSubstrings?.length || opts?.forbiddenSubstrings?.length) {
+    const lower = rawHtml.toLowerCase()
+    for (const req of opts.requiredSubstrings ?? []) {
+      if (!lower.includes(req.toLowerCase())) {
+        throw new Error(`Primary document missing required authenticity substring "${req}"`)
+      }
+    }
+    for (const forbid of opts.forbiddenSubstrings ?? []) {
+      if (lower.includes(forbid.toLowerCase())) {
+        throw new Error(`Primary document matched forbidden wrong-article/redirect marker "${forbid}"`)
+      }
+    }
   }
   return { bytes, title }
 }
@@ -3262,7 +3319,12 @@ export const buildSoftwareCohortDesktopAdapter = (): SyncAdapter => ({
         verifiedWikiTitles += wiki.verifiedTitles.length
         sources.push(buildMetadataSource(spec, res.fetchedAt, res.sha256))
       } else {
-        extractPrimaryDocProof(body, 200)
+        extractPrimaryDocProof(body, 200, {
+          sourceUrl: spec.url,
+          requiredSubstrings: spec.requiredSubstrings,
+          forbiddenSubstrings: spec.forbiddenSubstrings,
+          rejectBareRootCanonical: spec.rejectBareRootCanonical
+        })
         sources.push(buildMetadataSource(spec, res.fetchedAt, res.sha256))
       }
     }

@@ -44,12 +44,12 @@ All survival estimates below use the non-parametric **Kaplan-Meier** (1958) prod
 
 | Cox Model (Reference Baseline) | Covariate | Efron HR (95% CI) | Wald `p` | Breslow HR | Early-Window HR | Late-Window HR |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| `segment_vs_desktop_baseline` (`LRT = 8.8781`, `p = 0.0029`, split `t = 10`) | `is_b2b_web_saas` | `1.7569 (1.1039–2.7961)` | `0.0175` | `1.7481` | `2.2959` | `1.2270` |
+| `segment_vs_desktop_baseline` (`LRT = 8.8781`, `df = 3`, `p = 0.0310`, split `t = 10`) | `is_b2b_web_saas` | `1.7569 (1.1039–2.7961)` | `0.0175` | `1.7481` | `2.2959` | `1.2270` |
 | `segment_vs_desktop_baseline` | `is_games_drm` | `1.8166 (1.0132–3.2572)` | `0.0451` | `1.8030` | `2.8091` | `0.7747` |
 | `segment_vs_desktop_baseline` | `is_oss_local_first` | `0.9182 (0.4650–1.8131)` | `0.8059` | `0.9186` | `1.1733` | `0.7107` |
-| `initial_ownership_vs_offline_baseline` (`LRT = 9.1380`, `p = 0.0025`, split `t = 10`) | `init_bundled_or_drm` | `1.3744 (0.7754–2.4361)` | `0.2762` | `1.3708` | `1.1534` | `1.6982` |
+| `initial_ownership_vs_offline_baseline` (`LRT = 9.1380`, `df = 2`, `p = 0.0104`, split `t = 10`) | `init_bundled_or_drm` | `1.3744 (0.7754–2.4361)` | `0.2762` | `1.3708` | `1.1534` | `1.6982` |
 | `initial_ownership_vs_offline_baseline` | `init_cloud_mobile_ai` | `1.9418 (1.2640–2.9832)` | `0.0025` | `1.9279` | `1.9904` | `1.7308` |
-| `launch_epoch_vs_1990_2007_baseline` (`LRT = 41.5023`, `p < 0.0001`, split `t = 4`) | `epoch_1948_1989` | `1.1035 (0.6162–1.9762)` | `0.7404` | `1.1011` | `0.0000`* | `1.2194` |
+| `launch_epoch_vs_1990_2007_baseline` (`LRT = 41.5023`, `df = 3`, `p < 0.0001`, split `t = 4`) | `epoch_1948_1989` | `1.1035 (0.6162–1.9762)` | `0.7404` | `1.1011` | `0.0000`* | `1.2194` |
 | `launch_epoch_vs_1990_2007_baseline` | `epoch_2008_2021` | `2.9794 (1.8040–4.9204)` | `<0.0001` | `2.9366` | `3.2471` | `2.8255` |
 | `launch_epoch_vs_1990_2007_baseline` | `epoch_2022_2026` | `16.3556 (6.4115–41.7229)` | `<0.0001` | `15.6391` | `15.4957` | `1.0000`* |
 

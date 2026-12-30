@@ -178,7 +178,7 @@ describe('P10.06 software-monetization-forensics adapter invariants & offline re
           })
         }
         return new Response(
-          `<html><head><title>${spec.title}</title></head><body>${'content '.repeat(100)}</body></html>`,
+          `<html><head><title>${spec.title}</title></head><body>${(spec.requiredSubstrings ?? []).join(' ')} ${'content '.repeat(100)}</body></html>`,
           {
             status: 200,
             headers: { 'content-type': 'text/html' }

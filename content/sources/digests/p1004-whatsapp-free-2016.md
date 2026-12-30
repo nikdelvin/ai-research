@@ -11,11 +11,11 @@
 | **Kind** | `lab_blog` |
 | **Authors / Organization** | WhatsApp Inc. |
 | **Published** | `2016-01-18` |
-| **Captured** | `2026-12-30T10:23:18.337Z` |
-| **Canonical URL** | https://blog.whatsapp.com/making-whatsapp-free-and-more-useful |
+| **Captured** | `2026-12-30T16:30:37.549Z` |
+| **Canonical URL** | https://web.archive.org/web/20160119202655id_/https://blog.whatsapp.com/615/Making-WhatsApp-free-and-more-useful |
 | **License SPDX** | `LicenseRef-WhatsApp-Blog` |
 | **Storage Mode** | `structured_digest_only` |
-| **Content SHA-256** | `e32ad732a20d26ea7dc690fb4e76f73963e273f917cbb234918576a27cce8aa5` |
+| **Content SHA-256** | `399895cfcaa5ba22927655f39ce35946ceadaa30914dd2b74819a8583af16131` |
 | **Capture Verification** | Verified against cached raw artifact SHA-256. |
 | **Citations / Velocity** | N/A (non-paper) |
 

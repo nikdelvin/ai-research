@@ -11,11 +11,11 @@
 | **Kind** | `lab_blog` |
 | **Authors / Organization** | Warner Bros. Games |
 | **Published** | `2025-01-31` |
-| **Captured** | `2026-12-30T11:01:10.442Z` |
-| **Canonical URL** | https://multiversus.com/en/news/multiversus-update |
+| **Captured** | `2026-12-30T16:30:39.163Z` |
+| **Canonical URL** | https://web.archive.org/web/20250201034204id_/https://multiversus.com/en/news/multiversus-update |
 | **License SPDX** | `LicenseRef-WBGames-News` |
 | **Storage Mode** | `structured_digest_only` |
-| **Content SHA-256** | `bbc74dbb1de22656f1ea90f940cb97d1ac27ee1dbbd006844189190c6bd8960b` |
+| **Content SHA-256** | `8216f6675c959f5607939b43e757271021e58991c3ebef5c835e402d3abda2cd` |
 | **Capture Verification** | Verified against cached raw artifact SHA-256. |
 | **Citations / Velocity** | N/A (non-paper) |
 

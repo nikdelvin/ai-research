@@ -1,4 +1,4 @@
-# SketchUp Discontinues Classic Perpetual Licenses for Subscriptions (2020)
+# Same SketchUp You Love, a New Way to Buy (Discontinuing Classic Perpetual Licenses, Wayback Archive)
 
 > **Provenance Notice**: Original factual analytical digest generated deterministically by `phase10-cards` (`storage_mode: structured_digest_only`). Contains strictly bibliographic metadata, provenance status, and cross-referenced Ring 2C canonical observations — zero copied copyrighted prose.
 
@@ -11,11 +11,11 @@
 | **Kind** | `lab_blog` |
 | **Authors / Organization** | Trimble / SketchUp Blog |
 | **Published** | `2020-06-01` |
-| **Captured** | `2026-12-30T09:43:21.944Z` |
-| **Canonical URL** | https://blog.sketchup.com/article/a-new-way-to-get-sketchup-and-more |
+| **Captured** | `2026-12-30T16:30:34.848Z` |
+| **Canonical URL** | https://web.archive.org/web/20200815073604id_/https://blog.sketchup.com/article/same-sketchup-you-love-a-new-way-to-buy |
 | **License SPDX** | `LicenseRef-Trimble-Blog` |
 | **Storage Mode** | `structured_digest_only` |
-| **Content SHA-256** | `121ba2caf415be676b2e5959448cf4e060ac5f627e257dc718177d493ce8a9d9` |
+| **Content SHA-256** | `97a068eba6ce6c4e13d04de1d69e6ec08df028cdd3dbb559fc9249ebf0285b99` |
 | **Capture Verification** | Verified against cached raw artifact SHA-256. |
 | **Citations / Velocity** | N/A (non-paper) |
 

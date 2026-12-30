@@ -684,16 +684,19 @@ export const SOFTWARE_COHORT_GAMES_OSS_SOURCES: readonly CohortSourceSpec[] = [
   },
   {
     source_id: 'src-p1005-wb-multiversus',
-    group: 'primary_doc',
+    group: 'wayback',
     source_kind: 'lab_blog',
-    url: 'https://multiversus.com/en/news/multiversus-update',
+    url: 'https://web.archive.org/web/20250201034204id_/https://multiversus.com/en/news/multiversus-update',
     license_spdx: 'LicenseRef-WBGames-News',
     title: 'MultiVersus Official Update — Season 5 Conclusion & Offline Notice',
     authors_or_org: 'Warner Bros. Games',
     fallbackPublishedAt: '2025-01-31',
     slug: 'p1005-doc-wb-multiversus',
     extension: 'html',
-    httpProviderId: 'vendor-docs-cohort'
+    httpProviderId: 'wayback-cohort',
+    requiredSubstrings: ['Season 5', 'May 30', 'offline', 'MultiVersus'],
+    forbiddenSubstrings: ['<title>Warner Bros. Games</title>'],
+    rejectBareRootCanonical: true
   },
   {
     source_id: 'src-p1005-onlive-shutdown-wb',
@@ -1126,16 +1129,19 @@ export const SOFTWARE_COHORT_GAMES_OSS_SOURCES: readonly CohortSourceSpec[] = [
   },
   {
     source_id: 'src-p1005-docker-sub-2021',
-    group: 'primary_doc',
+    group: 'wayback',
     source_kind: 'lab_blog',
-    url: 'https://www.docker.com/blog/updating-product-subscriptions/',
+    url: 'https://web.archive.org/web/20210831152529id_/https://www.docker.com/blog/updating-product-subscriptions/',
     license_spdx: 'LicenseRef-Docker-Blog',
     title: 'Docker Is Updating and Extending Our Product Subscriptions (Aug 2021)',
     authors_or_org: 'Docker, Inc.',
     fallbackPublishedAt: '2021-08-31',
     slug: 'p1005-doc-docker-sub-2021',
     extension: 'html',
-    httpProviderId: 'vendor-docs-cohort'
+    httpProviderId: 'wayback-cohort',
+    requiredSubstrings: ['250 employees', '10 million', 'Docker Desktop'],
+    forbiddenSubstrings: ['november-2024-updated-plans-announcement'],
+    rejectBareRootCanonical: true
   },
   {
     source_id: 'src-p1005-proton-standard-notes',
@@ -3333,7 +3339,12 @@ export const buildSoftwareCohortGamesOssAdapter = (): SyncAdapter => ({
         verifiedWikiTitles += wiki.verifiedTitles.length
         sources.push(buildGamesOssMetadataSource(spec, res.fetchedAt, res.sha256))
       } else {
-        extractPrimaryDocProof(body, 200)
+        extractPrimaryDocProof(body, 200, {
+          sourceUrl: spec.url,
+          requiredSubstrings: spec.requiredSubstrings,
+          forbiddenSubstrings: spec.forbiddenSubstrings,
+          rejectBareRootCanonical: spec.rejectBareRootCanonical
+        })
         sources.push(buildGamesOssMetadataSource(spec, res.fetchedAt, res.sha256))
       }
     }

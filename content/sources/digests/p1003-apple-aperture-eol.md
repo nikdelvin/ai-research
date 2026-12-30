@@ -11,11 +11,11 @@
 | **Kind** | `policy_doc` |
 | **Authors / Organization** | Apple Inc. Support |
 | **Published** | `2019-10-07` |
-| **Captured** | `2026-12-30T09:43:18.749Z` |
-| **Canonical URL** | https://support.apple.com/en-us/102561 |
+| **Captured** | `2026-12-30T16:30:31.159Z` |
+| **Canonical URL** | https://support.apple.com/en-us/100504 |
 | **License SPDX** | `LicenseRef-Apple-Support` |
 | **Storage Mode** | `structured_digest_only` |
-| **Content SHA-256** | `3b420728f828da495c8c0a9646fd3db78685bfa435becc02d97a38e4ad06518e` |
+| **Content SHA-256** | `fa21b2af58c1a9dbeeb25fbb08fa36169a7583aea962c36a49a3238605eb9379` |
 | **Capture Verification** | Verified against cached raw artifact SHA-256. |
 | **Citations / Velocity** | N/A (non-paper) |
 

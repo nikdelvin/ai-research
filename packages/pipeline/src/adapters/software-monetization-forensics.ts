@@ -883,16 +883,19 @@ export const SOFTWARE_MONETIZATION_FORENSICS_SOURCES: readonly CohortSourceSpec[
   },
   {
     source_id: 'src-p1006-37signals-once-blog-2023',
-    group: 'primary_doc',
+    group: 'wayback',
     source_kind: 'lab_blog',
-    url: 'https://world.hey.com/jason/introducing-once-a-new-line-of-software-products-from-37signals-1d067d39',
+    url: 'https://web.archive.org/web/20230906181723id_/https://once.com/',
     license_spdx: 'LicenseRef-37signals-Blog',
-    title: 'Introducing ONCE, a New Line of Software Products from 37signals',
+    title: 'ONCE — Introducing ONCE (37signals Pay-Once Manifesto, Sep 2023, Wayback Archive)',
     authors_or_org: 'Jason Fried / 37signals',
-    fallbackPublishedAt: '2023-09-15',
+    fallbackPublishedAt: '2023-09-06',
     slug: 'p1006-doc-37signals-once-blog-2023',
     extension: 'html',
-    httpProviderId: 'vendor-docs-cohort'
+    httpProviderId: 'wayback-cohort',
+    requiredSubstrings: ['ONCE', '37signals', 'Jason Fried', 'subscription'],
+    forbiddenSubstrings: ['https://www.hey.com/world/'],
+    rejectBareRootCanonical: false
   },
   {
     source_id: 'src-p1006-once-campfire-2024',
@@ -1051,7 +1054,12 @@ export const buildSoftwareMonetizationForensicsAdapter = (): SyncAdapter => ({
         docCount += 1
         sources.push(buildForensicsMetadataSource(spec, res.fetchedAt, res.sha256))
       } else {
-        extractPrimaryDocProof(body, 200)
+        extractPrimaryDocProof(body, 200, {
+          sourceUrl: spec.url,
+          requiredSubstrings: spec.requiredSubstrings,
+          forbiddenSubstrings: spec.forbiddenSubstrings,
+          rejectBareRootCanonical: spec.rejectBareRootCanonical
+        })
         docCount += 1
         sources.push(buildForensicsMetadataSource(spec, res.fetchedAt, res.sha256))
       }

@@ -15311,4 +15311,129 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     expect(swReadme.includes('Post-Wave 1–3')).toBe(false)
     expect(swReadme).toContain('../audits/phase10-coverage-inventory.md')
   })
+
+  test('Phase 10 Red-Team R1 (D1–D3): all 10 remediated primary/Wayback caches pass content-authenticity guards with zero wrong-act/redirect markers', () => {
+    const srcRows = readFileSync(join(REPO_ROOT, 'data/observations/sources.jsonl'), 'utf-8')
+      .trimEnd()
+      .split('\n')
+      .map((l) => JSON.parse(l) as { source_id: string; canonical_url: string; content_sha256: string | null })
+    expect(srcRows.length).toBe(3583)
+    expect(computePhase10SourceIds(REPO_ROOT).size).toBe(651)
+    expect(srcRows.some((r) => r.source_id === 'src-p1007-eu-skg-decision-2024-1824')).toBe(true)
+    expect(srcRows.some((r) => r.source_id === 'src-p1007-eu-skg-decision-2024-1792')).toBe(false)
+
+    const urlCounts = new Map<string, number>()
+    for (const r of srcRows) urlCounts.set(r.canonical_url, (urlCounts.get(r.canonical_url) ?? 0) + 1)
+    const dupUrls = Array.from(urlCounts.values()).filter((c) => c > 1).length
+    expect(dupUrls).toBe(4)
+
+    const rawRoot = join(REPO_ROOT, '.cache/raw')
+    if (!existsSync(rawRoot)) return
+
+    const byId = new Map(srcRows.map((r) => [r.source_id, r]))
+    const checks: readonly {
+      readonly id: string
+      readonly provider: string
+      readonly required: readonly string[]
+      readonly forbidden: readonly string[]
+    }[] = [
+      {
+        id: 'src-p1007-eu-skg-decision-2024-1824',
+        provider: 'software-ownership-revocation-sources',
+        required: ['Stop Destroying Videogames', '2024/1824'],
+        forbidden: ['Committee of the Regions']
+      },
+      {
+        id: 'src-p1003-apple-aperture-eol',
+        provider: 'vendor-docs-cohort',
+        required: ['Aperture', 'Photos', 'macOS Catalina'],
+        forbidden: ['error 9', '4013']
+      },
+      {
+        id: 'src-p1003-adobe-cc-2013-news',
+        provider: 'wayback-cohort',
+        required: ['Creative Cloud', 'CS6', 'May 6, 2013'],
+        forbidden: ['<title>Adobe Newsroom</title>']
+      },
+      {
+        id: 'src-p1003-sketchup-classic-end-2020',
+        provider: 'wayback-cohort',
+        required: ['November 4, 2020', 'Classic', 'perpetual', 'subscription'],
+        forbidden: ['https://sketchup.trimble.com/en/blog"']
+      },
+      {
+        id: 'src-p1004-intuit-mint-eol-2024',
+        provider: 'wayback-cohort',
+        required: ['Minters', 'Credit Karma', 'Mint'],
+        forbidden: ['https://www.creditkarma.com/cash-flow']
+      },
+      {
+        id: 'src-p1004-whatsapp-free-2016',
+        provider: 'wayback-cohort',
+        required: ['no longer charge', 'subscription', 'WhatsApp'],
+        forbidden: ['<link rel="canonical" href="https://blog.whatsapp.com"']
+      },
+      {
+        id: 'src-p1004-olive-ai-wb-2023',
+        provider: 'vendor-docs-cohort',
+        required: ['Olive', 'Waystar', 'Humata'],
+        forbidden: ['https://www.waystar.com/"']
+      },
+      {
+        id: 'src-p1005-wb-multiversus',
+        provider: 'wayback-cohort',
+        required: ['Season 5', 'May 30', 'offline', 'MultiVersus'],
+        forbidden: ['<title>Warner Bros. Games</title>']
+      },
+      {
+        id: 'src-p1005-docker-sub-2021',
+        provider: 'wayback-cohort',
+        required: ['250 employees', '10 million', 'Docker Desktop'],
+        forbidden: ['november-2024-updated-plans-announcement']
+      },
+      {
+        id: 'src-p1006-37signals-once-blog-2023',
+        provider: 'wayback-cohort',
+        required: ['ONCE', '37signals', 'Jason Fried', 'subscription'],
+        forbidden: ['https://www.hey.com/world/']
+      }
+    ]
+
+    for (const c of checks) {
+      const row = byId.get(c.id)
+      expect(row, `missing source ${c.id}`).toBeDefined()
+      if (!row?.content_sha256) continue
+      const urlHash8 = createHash('sha256').update(row.canonical_url).digest('hex').slice(0, 8)
+      const providerDir = join(rawRoot, c.provider)
+      const dateDirs = readdirSync(providerDir)
+        .filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d))
+        .sort((a, b) => b.localeCompare(a))
+      let payloadPath: string | null = null
+      for (const d of dateDirs) {
+        const dirPath = join(providerDir, d)
+        const metaName = readdirSync(dirPath).find((n) => n.endsWith(`-${urlHash8}.meta.json`))
+        if (!metaName) continue
+        const meta = JSON.parse(readFileSync(join(dirPath, metaName), 'utf-8')) as {
+          url: string
+          file_path: string
+        }
+        if (meta.url === row.canonical_url) {
+          payloadPath = join(REPO_ROOT, meta.file_path)
+          break
+        }
+      }
+      expect(payloadPath, `missing cached payload for ${c.id}`).not.toBeNull()
+      if (!payloadPath) continue
+      const buf = readFileSync(payloadPath)
+      const diskSha = createHash('sha256').update(buf).digest('hex')
+      expect(diskSha, `SHA mismatch for ${c.id}`).toBe(row.content_sha256)
+      const lower = buf.toString('utf-8').toLowerCase()
+      for (const req of c.required) {
+        expect(lower.includes(req.toLowerCase()), `${c.id} missing required "${req}"`).toBe(true)
+      }
+      for (const forbid of c.forbidden) {
+        expect(lower.includes(forbid.toLowerCase()), `${c.id} matched forbidden "${forbid}"`).toBe(false)
+      }
+    }
+  })
 })
