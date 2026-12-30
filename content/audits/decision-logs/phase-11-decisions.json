@@ -374,5 +374,125 @@
       "ROADMAP.md"
     ],
     "user_override_applied": false
+  },
+  {
+    "step_id": "P11.04",
+    "phase": 11,
+    "recorded_at": "2026-12-30T20:15:30.000Z",
+    "question_id": "P11.04-Q1",
+    "topic": "Scope boundary, 67-table manifest, View #83 preservation and cross-ring prerequisite linking",
+    "question": "P11.04 is an [EVIDENCE] audit targeting data/observations/sources.jsonl and content/software/build-vs-buy-and-incumbent-moats.md. Should it leave the 67-table manifest, SQLite View #83 (83 SQL / 84 JSON views), all prerequisite tables, and mechanisms.yaml untouched while cross-linking live SQLite anchors from P4.24, P10.08, P11.01, P11.02, P11.03, P3.12, and P4.26-P4.27?",
+    "options": [
+      "(Recommended) Keep DATASET_MANIFEST.length === 67 (64/67 populated), packages/cli/src/db-builder.ts (83 SQL / 84 JSON views; pipeline.test.ts:147 === 84), data/registries/orgs.yaml (575), saas_market_panel (679), software_supply_series (1,204), software_product_cohort (296), real_world_rcts (71), security_audits (181), claim_audits (48), post_ai_archetypes (0, reserved strictly for P11.06), and data/synthesis/mechanisms.yaml (10, keeping both Ring 2C->2D loops at partially_observed) byte-untouched. Synthesize live SQLite anchors across P4.24, P10.08, P11.01, P11.02, P11.03, P3.12, and P4.26-P4.27 with pooledBuildVsBuyScore: null.",
+      "Add a 68th canonical table or a new SQLite view for P11.04 substitution cases, churning DATASET_MANIFEST and pipeline.test.ts ahead of P11.06 (post_ai_archetypes).",
+      "Mutate saas_market_panel, claim_audits, or mechanisms.yaml inside P11.04, overlapping P11.01-P11.02, P4.25, and P11.06-P11.08."
+    ],
+    "recommended_option": "(Recommended) Keep DATASET_MANIFEST.length === 67 (64/67 populated), packages/cli/src/db-builder.ts (83 SQL / 84 JSON views; pipeline.test.ts:147 === 84), data/registries/orgs.yaml (575), saas_market_panel (679), software_supply_series (1,204), software_product_cohort (296), real_world_rcts (71), security_audits (181), claim_audits (48), post_ai_archetypes (0, reserved strictly for P11.06), and data/synthesis/mechanisms.yaml (10, keeping both Ring 2C->2D loops at partially_observed) byte-untouched. Synthesize live SQLite anchors across P4.24, P10.08, P11.01, P11.02, P11.03, P3.12, and P4.26-P4.27 with pooledBuildVsBuyScore: null.",
+    "chosen_option": "(Recommended) Keep DATASET_MANIFEST.length === 67 (64/67 populated), packages/cli/src/db-builder.ts (83 SQL / 84 JSON views; pipeline.test.ts:147 === 84), data/registries/orgs.yaml (575), saas_market_panel (679), software_supply_series (1,204), software_product_cohort (296), real_world_rcts (71), security_audits (181), claim_audits (48), post_ai_archetypes (0, reserved strictly for P11.06), and data/synthesis/mechanisms.yaml (10, keeping both Ring 2C->2D loops at partially_observed) byte-untouched. Synthesize live SQLite anchors across P4.24, P10.08, P11.01, P11.02, P11.03, P3.12, and P4.26-P4.27 with pooledBuildVsBuyScore: null.",
+    "rationale": "Every quantitative prerequisite (P4.24 RCTs/CWE, P10.08 55-year compression, P11.01-P11.02 audited public SaaS panels, P11.03 supply/saturation/churn, P3.12 Stack Overflow, P4.26-P4.27 agentic/cyber risks) is already stored in live SQLite views. Keeping the 67-table manifest, 83 SQL views, post_ai_archetypes, and mechanisms.yaml untouched mirrors P10.08 cleanly and prevents premature schema or mechanism drift before P11.06-P11.08.",
+    "reversibility": "easy",
+    "affected_files": [
+      "content/software/build-vs-buy-and-incumbent-moats.md",
+      "packages/cli/src/validator.ts"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P11.04",
+    "phase": 11,
+    "recorded_at": "2026-12-30T20:15:30.000Z",
+    "question_id": "P11.04-Q2",
+    "topic": "Zero-auth Adapter #85 (build-vs-buy-moats.ts), 64 live-verified zero-collision src-p1104-* sources and providers.yaml #86",
+    "question": "Live 2026-12-30/31 probes uncovered Akamai-403 on hhs.gov, 401 on courtlistener.com, empty 6-K cover-page wrappers on Klarna's Q3 2026 filings, 404 on legacy stackoverflow.blog/okta.com/eba.europa.eu slugs, 8 wrong-paper OpenAlex DOI traps, 10 already-canonical duplicate URLs, and OpenAlex ?search= 429 bursts. How should P11.04 ingest its primary evidence reproducibly?",
+    "options": [
+      "(Recommended) Register providers.yaml #86 (build-vs-buy-moats-sources, 85 -> 86, preserve YAML comments) and build zero-auth Adapter #85 (packages/pipeline/src/adapters/build-vs-buy-moats.ts, id: build-vs-buy-moats, providerId: build-vs-buy-moats-sources, ring: 2D, paperId: paper_11, requiredEnvVars: [], optionalEnvVars: [], ADAPTER_REGISTRY: 84 -> 85, p1104- cache slugs under .cache/raw/build-vs-buy-moats/<YYYY-MM-DD>/, 1 paper_11 PRISMA log 196 -> 197, 0 orgs.yaml edits, 0-diff offline replay). Emit strictly 64 live-verified HTTP 200 SHA-256-hashed non-bare-root zero-collision src-p1104-* metadata_only sources (7 SEC EDGAR filings + 17 statutory/regulatory/audit primaries + 8 industry/survey primaries + 32 direct OpenAlex CC0-1.0 works paced >= 250ms / maxConcurrent: 1, 80,151 cumulative live citations; sources: 3,812 -> 3,876, dup_urls === 4 exact, local_path: null pending Wave 2 phase11-cards.ts). Mechanically ban Akamai-403 hhs.gov, 401 courtlistener.com, raw 6-K cover-page wrappers (form6-kxklarnagroupplcxq3n.htm, form6-kxklarnagroupplcxq3f.htm), survey.stackoverflow.co/2025/ai, 8 caught wrong-paper DOI traps, and 10 excluded canonical duplicate URLs.",
+      "Hand-append sources.jsonl without an adapter, breaking repo-wide V02 zero-diff offline replay guarantees.",
+      "Attempt WAF/403 bypass on hhs.gov or auth bypass on courtlistener.com, or ingest 6-K cover-page shells and unverified ?search= OpenAlex hits."
+    ],
+    "recommended_option": "(Recommended) Register providers.yaml #86 (build-vs-buy-moats-sources, 85 -> 86, preserve YAML comments) and build zero-auth Adapter #85 (packages/pipeline/src/adapters/build-vs-buy-moats.ts, id: build-vs-buy-moats, providerId: build-vs-buy-moats-sources, ring: 2D, paperId: paper_11, requiredEnvVars: [], optionalEnvVars: [], ADAPTER_REGISTRY: 84 -> 85, p1104- cache slugs under .cache/raw/build-vs-buy-moats/<YYYY-MM-DD>/, 1 paper_11 PRISMA log 196 -> 197, 0 orgs.yaml edits, 0-diff offline replay). Emit strictly 64 live-verified HTTP 200 SHA-256-hashed non-bare-root zero-collision src-p1104-* metadata_only sources (7 SEC EDGAR filings + 17 statutory/regulatory/audit primaries + 8 industry/survey primaries + 32 direct OpenAlex CC0-1.0 works paced >= 250ms / maxConcurrent: 1, 80,151 cumulative live citations; sources: 3,812 -> 3,876, dup_urls === 4 exact, local_path: null pending Wave 2 phase11-cards.ts). Mechanically ban Akamai-403 hhs.gov, 401 courtlistener.com, raw 6-K cover-page wrappers (form6-kxklarnagroupplcxq3n.htm, form6-kxklarnagroupplcxq3f.htm), survey.stackoverflow.co/2025/ai, 8 caught wrong-paper DOI traps, and 10 excluded canonical duplicate URLs.",
+    "chosen_option": "(Recommended) Register providers.yaml #86 (build-vs-buy-moats-sources, 85 -> 86, preserve YAML comments) and build zero-auth Adapter #85 (packages/pipeline/src/adapters/build-vs-buy-moats.ts, id: build-vs-buy-moats, providerId: build-vs-buy-moats-sources, ring: 2D, paperId: paper_11, requiredEnvVars: [], optionalEnvVars: [], ADAPTER_REGISTRY: 84 -> 85, p1104- cache slugs under .cache/raw/build-vs-buy-moats/<YYYY-MM-DD>/, 1 paper_11 PRISMA log 196 -> 197, 0 orgs.yaml edits, 0-diff offline replay). Emit strictly 64 live-verified HTTP 200 SHA-256-hashed non-bare-root zero-collision src-p1104-* metadata_only sources (7 SEC EDGAR filings + 17 statutory/regulatory/audit primaries + 8 industry/survey primaries + 32 direct OpenAlex CC0-1.0 works paced >= 250ms / maxConcurrent: 1, 80,151 cumulative live citations; sources: 3,812 -> 3,876, dup_urls === 4 exact, local_path: null pending Wave 2 phase11-cards.ts). Mechanically ban Akamai-403 hhs.gov, 401 courtlistener.com, raw 6-K cover-page wrappers (form6-kxklarnagroupplcxq3n.htm, form6-kxklarnagroupplcxq3f.htm), survey.stackoverflow.co/2025/ai, 8 caught wrong-paper DOI traps, and 10 excluded canonical duplicate URLs.",
+    "rationale": "Every single one of the 64 endpoints returned HTTP 200 with 0 collisions against all 3,812 existing sources.jsonl rows and 0 bare-root paths. Replacing Akamai-403 hhs.gov with eCFR 45 CFR Part 164 Subpart C + Federal Register 2024-30983.json and using Klarna's actual 6-K exhibit HTMLs guarantees reproducible, legally clean primary evidence with 0-diff offline replay.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/pipeline/src/adapters/build-vs-buy-moats.ts",
+      "packages/pipeline/src/index.ts",
+      "packages/pipeline/src/rate-limiter.ts",
+      "packages/pipeline/test/build-vs-buy-moats.test.ts",
+      "data/registries/providers.yaml",
+      "data/observations/sources.jsonl",
+      "data/audits/prisma-logs.jsonl"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P11.04",
+    "phase": 11,
+    "recorded_at": "2026-12-30T20:15:30.000Z",
+    "question_id": "P11.04-Q3",
+    "topic": "Forensic four-regime enterprise substitution taxonomy",
+    "question": "Public commentary lumps Chegg's collapse, Klarna's pre-IPO PR announcements, corporate shadow AI, and SAP/Salesforce enterprise ERP durability into a single SaaS replacement story. How should P11.04 stratify enterprise substitution cases without conflating unrelated business models?",
+    "options": [
+      "(Recommended) Enforce a strict 4-regime substitution taxonomy with pooledBuildVsBuyScore: null: (1) Unregulated Knowledge/Q&A Disintermediation (Chegg audited collapse + Chegg v. Google + Stack Overflow -99.32% & OverflowAPI pivot); (2) Pre-IPO SaaS Consolidation & PR-vs-20-F Reality (Klarna -$37M FY24 -> +$4M FY25 CS rebound, -34.9% FTEs, $1.24M rev/emp, zero audited full-ERP replacement); (3) Point-Tool Seat Compression & Shadow-AI Sprawl (ZI/ASAN/DOCU/ChartMogul <$50/mo + Menlo 47%->24% build / 53%->76% buy + Zylo +108%/+393% + IBM 2026); and (4) Core Systems of Record & ERP Gravity (SAP, CRM, NOW, WDAY, VEEV, INTU, CRWD, PLTR).",
+      "Treat Klarna's PR announcements and Chegg's revenue collapse as proof of universal enterprise SaaS replacement across Systems of Record.",
+      "Collapse unregulated B2C homework Q&A, point-tool shadow AI, and regulated ERP systems into a single pooled enterprise replacement score."
+    ],
+    "recommended_option": "(Recommended) Enforce a strict 4-regime substitution taxonomy with pooledBuildVsBuyScore: null: (1) Unregulated Knowledge/Q&A Disintermediation (Chegg audited collapse + Chegg v. Google + Stack Overflow -99.32% & OverflowAPI pivot); (2) Pre-IPO SaaS Consolidation & PR-vs-20-F Reality (Klarna -$37M FY24 -> +$4M FY25 CS rebound, -34.9% FTEs, $1.24M rev/emp, zero audited full-ERP replacement); (3) Point-Tool Seat Compression & Shadow-AI Sprawl (ZI/ASAN/DOCU/ChartMogul <$50/mo + Menlo 47%->24% build / 53%->76% buy + Zylo +108%/+393% + IBM 2026); and (4) Core Systems of Record & ERP Gravity (SAP, CRM, NOW, WDAY, VEEV, INTU, CRWD, PLTR).",
+    "chosen_option": "(Recommended) Enforce a strict 4-regime substitution taxonomy with pooledBuildVsBuyScore: null: (1) Unregulated Knowledge/Q&A Disintermediation (Chegg audited collapse + Chegg v. Google + Stack Overflow -99.32% & OverflowAPI pivot); (2) Pre-IPO SaaS Consolidation & PR-vs-20-F Reality (Klarna -$37M FY24 -> +$4M FY25 CS rebound, -34.9% FTEs, $1.24M rev/emp, zero audited full-ERP replacement); (3) Point-Tool Seat Compression & Shadow-AI Sprawl (ZI/ASAN/DOCU/ChartMogul <$50/mo + Menlo 47%->24% build / 53%->76% buy + Zylo +108%/+393% + IBM 2026); and (4) Core Systems of Record & ERP Gravity (SAP, CRM, NOW, WDAY, VEEV, INTU, CRWD, PLTR).",
+    "rationale": "Comparing Klarna's FY2025 Form 20-F directly against its 2024 press headlines reveals why audited filings must override media narratives: structural disintermediation hits unregulated, static information-lookup layers (Chegg, Stack Overflow), while regulated enterprise buyers overwhelmingly shifted toward buying (53% -> 76% Menlo) once pilot maintenance and security liabilities surfaced.",
+    "reversibility": "easy",
+    "affected_files": [
+      "content/software/build-vs-buy-and-incumbent-moats.md",
+      "data/synthesis/findings.jsonl"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P11.04",
+    "phase": 11,
+    "recorded_at": "2026-12-30T20:15:30.000Z",
+    "question_id": "P11.04-Q4",
+    "topic": "Five incumbent moat pillars vs. six moat-erosion counter-evidence pillars and bidirectional falsification",
+    "question": "How should P11.04 evaluate incumbent defenses (SOC2/HIPAA/FedRAMP, ERP switching costs, audit trails, system-of-record gravity, bundling) symmetrically against real moat-erosion mechanisms without degenerating into either SaaS apologetics or apocalypse hype?",
+    "options": [
+      "(Recommended) Quantify 5 primary-anchored incumbent moat pillars (Compliance/Liability Shield [517 FedRAMP, HIPAA, CMMC 2.0, EU DORA 19 CTPPs, SOX 404/PCAOB AS 2201, SOC 2], ERP/SoR Switching & Migration Hazard [Birmingham Oracle Fusion, Veeva 7-yr migration], Suite Bundling & AI Absorption [EC IP/24/3446 & IP/25/2048, Zylo 92%], Brownfield Maintenance & Verification Debt [METR -18.8%/DORA -7.2%/GitClear 4x/SO 2026 trust wall], and Jevons Bespoke Expansion) balanced against 6 steelmanned moat-erosion counter-evidence pillars (seat compression, AI migration deflation, headless UI disintermediation, FedRAMP 20x/compliance automation, antitrust/portability mandates, and survey/survivorship bias) with 2027-2031 bidirectional falsification triggers and strict non-investment-advice notice.",
+      "Present incumbent moats qualitatively with zero live FedRAMP/DORA/SEC anchors or omit counter-evidence pillars.",
+      "Assume compliance moats are permanently immutable despite FedRAMP 20x, automated compliance, and headless agent disintermediation."
+    ],
+    "recommended_option": "(Recommended) Quantify 5 primary-anchored incumbent moat pillars (Compliance/Liability Shield [517 FedRAMP, HIPAA, CMMC 2.0, EU DORA 19 CTPPs, SOX 404/PCAOB AS 2201, SOC 2], ERP/SoR Switching & Migration Hazard [Birmingham Oracle Fusion, Veeva 7-yr migration], Suite Bundling & AI Absorption [EC IP/24/3446 & IP/25/2048, Zylo 92%], Brownfield Maintenance & Verification Debt [METR -18.8%/DORA -7.2%/GitClear 4x/SO 2026 trust wall], and Jevons Bespoke Expansion) balanced against 6 steelmanned moat-erosion counter-evidence pillars (seat compression, AI migration deflation, headless UI disintermediation, FedRAMP 20x/compliance automation, antitrust/portability mandates, and survey/survivorship bias) with 2027-2031 bidirectional falsification triggers and strict non-investment-advice notice.",
+    "chosen_option": "(Recommended) Quantify 5 primary-anchored incumbent moat pillars (Compliance/Liability Shield [517 FedRAMP, HIPAA, CMMC 2.0, EU DORA 19 CTPPs, SOX 404/PCAOB AS 2201, SOC 2], ERP/SoR Switching & Migration Hazard [Birmingham Oracle Fusion, Veeva 7-yr migration], Suite Bundling & AI Absorption [EC IP/24/3446 & IP/25/2048, Zylo 92%], Brownfield Maintenance & Verification Debt [METR -18.8%/DORA -7.2%/GitClear 4x/SO 2026 trust wall], and Jevons Bespoke Expansion) balanced against 6 steelmanned moat-erosion counter-evidence pillars (seat compression, AI migration deflation, headless UI disintermediation, FedRAMP 20x/compliance automation, antitrust/portability mandates, and survey/survivorship bias) with 2027-2031 bidirectional falsification triggers and strict non-investment-advice notice.",
+    "rationale": "Pairing live GSA FedRAMP Marketplace counts (517 authorized), EU DORA 19 CTPP designations, Birmingham statutory oversight, and Veeva 10-K migration friction against concrete erosion vectors (seat compression, FedRAMP 20x, EC IP/25/2048) satisfies AGENTS.md sections 3-4 bidirectional falsification rigorously.",
+    "reversibility": "easy",
+    "affected_files": [
+      "content/software/build-vs-buy-and-incumbent-moats.md",
+      "data/synthesis/findings.jsonl"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P11.04",
+    "phase": 11,
+    "recorded_at": "2026-12-30T20:15:30.000Z",
+    "question_id": "P11.04-Q5",
+    "topic": "Validator Pass 4cg, Paper XII Finding #114 (strict src-p1104-* isolation) and downstream handoffs",
+    "question": "Should P11.04 land only prose and source rows now and defer validation guards and Paper XII synthesis until P11.08, or ship Pass 4cg, the dossier, and Finding #114 atomically matching P11.01-P11.03 precedent?",
+    "options": [
+      "(Recommended) Ship atomically in Tick 2: Pass 4cg (6 guards + negative tests keeping viewsWritten.length === 84), 9-section dossier (>= 6,500 bytes), Paper XII Finding #114 (cross_ring_paradox, E4_EMPIRICAL_FORENSIC, strictly 64/64 src-p1104-* isolated, 113 -> 114), mechanisms.yaml kept at partially_observed, handoffs to P11.05/P11.06/P11.08/P12.12, and updates to ATTRIBUTION.md, AGENTS.md §6, and ROADMAP.md (P11.04 [x]).",
+      "Defer Pass 4cg and Finding #114 to P11.08, leaving src-p1104-* sources unlinked and unguarded against WAF-403 / cover-wrapper / wrong-DOI regressions.",
+      "Cite src-p1101-*/src-p1102-*/src-p1103-* directly inside Finding #114 source_ids, breaking per-adapter isolation."
+    ],
+    "recommended_option": "(Recommended) Ship atomically in Tick 2: Pass 4cg (6 guards + negative tests keeping viewsWritten.length === 84), 9-section dossier (>= 6,500 bytes), Paper XII Finding #114 (cross_ring_paradox, E4_EMPIRICAL_FORENSIC, strictly 64/64 src-p1104-* isolated, 113 -> 114), mechanisms.yaml kept at partially_observed, handoffs to P11.05/P11.06/P11.08/P12.12, and updates to ATTRIBUTION.md, AGENTS.md §6, and ROADMAP.md (P11.04 [x]).",
+    "chosen_option": "(Recommended) Ship atomically in Tick 2: Pass 4cg (6 guards + negative tests keeping viewsWritten.length === 84), 9-section dossier (>= 6,500 bytes), Paper XII Finding #114 (cross_ring_paradox, E4_EMPIRICAL_FORENSIC, strictly 64/64 src-p1104-* isolated, 113 -> 114), mechanisms.yaml kept at partially_observed, handoffs to P11.05/P11.06/P11.08/P12.12, and updates to ATTRIBUTION.md, AGENTS.md §6, and ROADMAP.md (P11.04 [x]).",
+    "rationale": "Atomic delivery mirrors P10.08 and P11.01-P11.03, enforcing 100% citation linkage, banned-host/wrapper/DOI blocks, non-investment-advice hygiene, and FAIR portability immediately in CI while isolating Finding #114 strictly to src-p1104-*.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/cli/src/validator.ts",
+      "packages/cli/test/pipeline.test.ts",
+      "content/software/build-vs-buy-and-incumbent-moats.md",
+      "data/synthesis/findings.jsonl",
+      "ATTRIBUTION.md",
+      "AGENTS.md",
+      "ROADMAP.md"
+    ],
+    "user_override_applied": false
   }
 ]
