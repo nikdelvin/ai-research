@@ -17076,6 +17076,637 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     }
   }
 
+  // Pass 4br: Consolidated Phase 9 (Ring 3D — Paper IX) Wave 1-4 Spine, Dossier, Coupling & Universal Provenance Locks
+  const p4brSources = parsed.sources.filter((r) => typeof r.source_id === 'string' && r.source_id.startsWith('src-p9'))
+  if (
+    p4brSources.length > 0 ||
+    (parsed.neuromodulatory_loops.length >= 10 && parsed.niche_construction_equilibria.length >= 21)
+  ) {
+    const p4brLowerHexShaRe = /^[0-9a-f]{64}$/
+    const p4brGenericHubPaths = new Set(['', '/', '/press', '/press/', '/investors', '/investors/'])
+    const p4brWaf403NullIds = new Set(['src-p906-ca-sb53-2025', 'src-p906-mc-38597-us-gov-veto'])
+    const p4brBioCulturalScales = new Set(['biological_primate', 'cultural_intergenerational'])
+    const p4brStewardOrgIds = [
+      'arxiv',
+      'cern',
+      'iaea',
+      'ietf',
+      'linux-foundation',
+      'w3c',
+      'wikimedia-foundation'
+    ] as const
+    const p4brLayer6SpofIds = new Set([
+      'dexterous-tactile-hands',
+      'ndfeb-rare-earth-magnets',
+      'precision-robot-actuators'
+    ])
+    const p4brCoupledBlockers = new Set([
+      'blk/liability-insurability-trust',
+      'blk/geopolitical-chokepoint-shock',
+      'blk/adversarial-agentic-security'
+    ])
+    const p4brPopMythRe =
+      /\btriune brain\b|\breptilian brain\b|\blizard brain\b|\bdopamine detox\b|\bdopamine hit\b|\bchemical imbalance\b|\bcuddle hormone\b|\blove hormone\b|\bpleasure molecule\b|\bhappy hormone\b|\balpha male\b|left[- ]brain\s*\/\s*right[- ]brain|\b10%\s+of\s+the\s+brain\b|\bphrenology\b/i
+    const p4brGoldwaterRe = /\bnarcissist(?:ic|ism)?\b|\bsociopath(?:ic|y)?\b|\bpsychopath(?:ic|y)?\b|\bbipolar\b/i
+    const p4brAdviceRe = /\binvestment advice\b/i
+    const p4brPaperX9697Re = /Paper X Finding #9[67]\b/
+    const p4brEvolutionaryFiles = [
+      'content/evolutionary-dynamics/README.md',
+      'content/evolutionary-dynamics/neuromodulatory-loops-and-equilibria-catalog.md',
+      'content/evolutionary-dynamics/conserved-neuromodulatory-drive-loops.md',
+      'content/evolutionary-dynamics/performative-niche-construction-framework.md',
+      'content/evolutionary-dynamics/power-ess-vs-cooperative-equilibria.md',
+      'content/evolutionary-dynamics/structural-non-moralism-frontier-ai-capital.md',
+      'content/evolutionary-dynamics/replicator-dynamics-and-niche-lock-in.md',
+      'content/evolutionary-dynamics/preregistered-power-equilibria-forecasts.md'
+    ] as const
+
+    // Guard 4: Universal src-p9* provenance, case-insensitive hub-URL & zero-synthetic-SHA lock
+    // Note: local_path === null stays valid for non-src-p9* rows (pipeline.test.ts minimal fixtures & Phases 10-13).
+    const p4brUrlOwners = new Map<string, string[]>()
+    for (const row of parsed.sources) {
+      const url = typeof row.canonical_url === 'string' ? row.canonical_url : ''
+      if (!url) continue
+      const arr = p4brUrlOwners.get(url) ?? []
+      arr.push(String(row.source_id ?? '?'))
+      p4brUrlOwners.set(url, arr)
+    }
+    for (const row of p4brSources) {
+      const sid = String(row.source_id ?? '?')
+      const loc = `${loaded.sources.filePath}#${sid}`
+      const url = typeof row.canonical_url === 'string' ? row.canonical_url : ''
+      const owners = p4brUrlOwners.get(url) ?? []
+      if (owners.length > 1) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4br Phase 9 provenance violation: duplicate canonical_url "${url}" shared by ${owners.join(', ')}`
+        })
+      }
+      try {
+        const parsedUrl = new URL(url)
+        if (p4brGenericHubPaths.has(parsedUrl.pathname.trim().toLowerCase())) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message: `Pass 4br Phase 9 provenance violation: bare-root canonical_url "${url}"`
+          })
+        }
+      } catch {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4br Phase 9 provenance violation: invalid canonical_url "${url}"`
+        })
+      }
+      const mode = String(row.storage_mode ?? '')
+      const spdx = String(row.license_spdx ?? '')
+      if (mode === 'metadata_only') {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4br Phase 9 provenance violation: storage_mode="metadata_only" regression on "${sid}"`
+        })
+      } else if (
+        mode !== 'structured_digest_only' &&
+        !(mode === 'full_markdown_snapshot' && PERMISSIVE_SNAPSHOT_SET.has(spdx))
+      ) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4br Phase 9 provenance violation: disallowed storage_mode="${mode}" with license_spdx="${spdx}" on "${sid}"`
+        })
+      }
+      if (row.content_sha256 !== null && row.content_sha256 !== undefined) {
+        if (typeof row.content_sha256 !== 'string' || !p4brLowerHexShaRe.test(row.content_sha256)) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message: `Pass 4br Phase 9 SHA-256 format violation: "${sid}" requires lowercase 64-hex content_sha256`
+          })
+        } else {
+          if (p4bdRepeatedShaRe.test(row.content_sha256)) {
+            errors.push({
+              pass: 'policy',
+              table: 'sources',
+              location: loc,
+              message: `Pass 4br Phase 9 repeated-char SHA violation on "${sid}"`
+            })
+          }
+          const syntheticHash = createHash('sha256')
+            .update(
+              JSON.stringify({
+                canonical_url: row.canonical_url,
+                source_kind: row.source_kind,
+                title: row.title,
+                authors_or_org: row.authors_or_org,
+                published_at: row.published_at
+              })
+            )
+            .digest('hex')
+          if (row.content_sha256 === syntheticHash) {
+            errors.push({
+              pass: 'policy',
+              table: 'sources',
+              location: loc,
+              message:
+                'Pass 4br Phase 9 zero-synthetic-JSON-SHA guard violation: content_sha256 matches synthetic JSON.stringify metadata hash'
+            })
+          }
+        }
+      }
+    }
+
+    // Guard 5: Honest-null SHA & 100% OpenAlex paper citation boundary (gated on >= 300 src-p9* sources)
+    if (p4brSources.length >= 300) {
+      for (const row of p4brSources) {
+        const sid = String(row.source_id ?? '?')
+        const loc = `${loaded.sources.filePath}#${sid}`
+        if (row.content_sha256 === null && !p4brWaf403NullIds.has(sid)) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message: `Pass 4br Phase 9 honest-null SHA violation: non-whitelisted source "${sid}" cannot have null content_sha256`
+          })
+        }
+        if (row.source_kind === 'paper' && (row.citation_count === null || row.citation_count === undefined)) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message: `Pass 4br Phase 9 honest-null citation violation: paper "${sid}" requires non-null OpenAlex citation_count`
+          })
+        }
+      }
+    }
+
+    // Guards 1-3: Gated on full Ring 3D spine (neuromodulatory_loops >= 10 && niche_construction_equilibria >= 21)
+    if (parsed.neuromodulatory_loops.length >= 10 && parsed.niche_construction_equilibria.length >= 21) {
+      // Guard 1: Wave 1 Ring 3D Spine (15/15 inst. orgs, 6/6 bio/cultural [], 7/7 stewards, >=16 milestones)
+      const referencedOrgs = new Set<string>()
+      for (const c of parsed.niche_construction_equilibria) {
+        const cid = String(c.case_id ?? '?')
+        const scale = String(c.domain_scale ?? '')
+        const orgs = Array.isArray(c.linked_org_ids)
+          ? c.linked_org_ids.filter((v): v is string => typeof v === 'string' && v.trim().length > 0)
+          : []
+        for (const oid of orgs) referencedOrgs.add(oid)
+        if (p4brBioCulturalScales.has(scale)) {
+          if (orgs.length > 0) {
+            errors.push({
+              pass: 'policy',
+              table: 'niche_construction_equilibria',
+              location: `${loaded.niche_construction_equilibria.filePath}#${cid}`,
+              message: `Pass 4br Wave 1 spine violation: biological/cultural case "${cid}" must keep linked_org_ids empty (got ${JSON.stringify(orgs)})`
+            })
+          }
+        } else if (orgs.length === 0) {
+          errors.push({
+            pass: 'policy',
+            table: 'niche_construction_equilibria',
+            location: `${loaded.niche_construction_equilibria.filePath}#${cid}`,
+            message: `Pass 4br Wave 1 spine violation: modern institutional case "${cid}" requires >= 1 linked_org_ids`
+          })
+        }
+      }
+
+      const sourceById = new Map<string, ParsedRow>()
+      for (const s of parsed.sources) {
+        if (typeof s.source_id === 'string') sourceById.set(s.source_id, s)
+      }
+      const figureIdSet = new Set(parsed.key_figures.map((r) => String(r.id ?? '')).filter(Boolean))
+      const platformIdSet = new Set(parsed.robot_platforms.map((r) => String(r.id ?? '')).filter(Boolean))
+      const embodiedIdSet = new Set(parsed.embodied_models.map((r) => String(r.id ?? '')).filter(Boolean))
+      const longWaveIdSet = new Set(parsed.long_waves.map((r) => String(r.id ?? '')).filter(Boolean))
+      const brainIdSet = new Set(parsed.brain_subsystems.map((r) => String(r.id ?? '')).filter(Boolean))
+
+      const p4brMilestones = parsed.milestones.filter(
+        (r) => typeof r.source_id === 'string' && r.source_id.startsWith('src-p9')
+      )
+      if (p4brMilestones.length < 16) {
+        errors.push({
+          pass: 'policy',
+          table: 'milestones',
+          location: loaded.milestones.filePath,
+          message: `Pass 4br Wave 1 milestones violation: expected >= 16 Ring 3D milestones, got ${p4brMilestones.length}`
+        })
+      }
+      const p4brEpochs = new Set<string>()
+      for (const m of p4brMilestones) {
+        const eid = String(m.event_id ?? '?')
+        if (typeof m.epoch_id === 'string' && m.epoch_id.length > 0) p4brEpochs.add(m.epoch_id)
+        const src = sourceById.get(String(m.source_id ?? ''))
+        if (!src || typeof src.content_sha256 !== 'string' || !p4brLowerHexShaRe.test(src.content_sha256)) {
+          errors.push({
+            pass: 'policy',
+            table: 'milestones',
+            location: `${loaded.milestones.filePath}#${eid}`,
+            message: `Pass 4br Wave 1 milestones provenance violation: "${eid}" requires SHA-verified source "${String(m.source_id ?? '')}"`
+          })
+        }
+        const linked = Array.isArray(m.linked_entity_ids)
+          ? m.linked_entity_ids.filter((v): v is string => typeof v === 'string' && v.trim().length > 0)
+          : []
+        if (linked.length === 0) {
+          errors.push({
+            pass: 'policy',
+            table: 'milestones',
+            location: `${loaded.milestones.filePath}#${eid}`,
+            message: `Pass 4br Wave 1 milestones violation: Ring 3D milestone "${eid}" requires >= 1 linked_entity_ids`
+          })
+        }
+        for (const id of linked) referencedOrgs.add(id)
+        const bleed = linked.filter(
+          (id) =>
+            figureIdSet.has(id) ||
+            platformIdSet.has(id) ||
+            embodiedIdSet.has(id) ||
+            p4brLayer6SpofIds.has(id) ||
+            longWaveIdSet.has(id) ||
+            brainIdSet.has(id)
+        )
+        if (bleed.length > 0) {
+          errors.push({
+            pass: 'policy',
+            table: 'milestones',
+            location: `${loaded.milestones.filePath}#${eid}`,
+            message: `Pass 4br Wave 1 milestones isolation violation: "${eid}" bleeds Phase 3-8 entity ID(s) ${JSON.stringify(bleed)}`
+          })
+        }
+      }
+      if (p4brEpochs.size < 5) {
+        errors.push({
+          pass: 'policy',
+          table: 'milestones',
+          location: loaded.milestones.filePath,
+          message: `Pass 4br Wave 1 milestones epoch violation: expected 5/5 distinct epochs, got ${p4brEpochs.size}`
+        })
+      }
+
+      const orgById = new Map<string, ParsedRow>()
+      for (const row of parsed.orgs) {
+        if (typeof row.id === 'string') orgById.set(row.id, row)
+      }
+      for (const orgId of p4brStewardOrgIds) {
+        const org = orgById.get(orgId)
+        if (!org) {
+          errors.push({
+            pass: 'policy',
+            table: 'orgs',
+            location: `${loaded.orgs.filePath}#${orgId}`,
+            message: `Pass 4br Wave 1 steward org violation: missing org "${orgId}"`
+          })
+          continue
+        }
+        const urls = Array.isArray(org.official_urls)
+          ? org.official_urls.filter((u): u is string => typeof u === 'string')
+          : []
+        if (!urls.some((u) => /^https:\/\/\S+/i.test(u))) {
+          errors.push({
+            pass: 'policy',
+            table: 'orgs',
+            location: `${loaded.orgs.filePath}#${orgId}`,
+            message: `Pass 4br Wave 1 steward org violation: org "${orgId}" lacks an https:// official_urls entry`
+          })
+        }
+        if (!referencedOrgs.has(orgId)) {
+          errors.push({
+            pass: 'policy',
+            table: 'orgs',
+            location: `${loaded.orgs.filePath}#${orgId}`,
+            message: `Pass 4br Wave 1 steward org violation: org "${orgId}" is unreferenced in Ring 3D equilibria/milestones`
+          })
+        }
+      }
+
+      // Guard 2: Wave 3/4 Ring 3D Dossiers, Catalog (10/10 + 21/21 Anchors) & Master Index Parity
+      const loopIds = parsed.neuromodulatory_loops.map((r) => String(r.id ?? '')).filter(Boolean)
+      const caseIds = parsed.niche_construction_equilibria.map((r) => String(r.case_id ?? '')).filter(Boolean)
+      for (const relPath of p4brEvolutionaryFiles) {
+        const absPath = join(rootDir, relPath)
+        if (!existsSync(absPath)) {
+          errors.push({
+            pass: 'policy',
+            table: 'neuromodulatory_loops',
+            location: relPath,
+            message: `Pass 4br Wave 3 dossier violation: missing "${relPath}"`
+          })
+          continue
+        }
+        const text = readFileSync(absPath, 'utf-8')
+        if (Buffer.byteLength(text, 'utf-8') < 10_000) {
+          errors.push({
+            pass: 'policy',
+            table: 'neuromodulatory_loops',
+            location: relPath,
+            message: `Pass 4br Wave 3 dossier violation: "${relPath}" is under 10,000 bytes`
+          })
+        }
+        if (
+          !/strictly academic|neurobiolog|anti-pop-science|compliance/i.test(text) ||
+          !/goldwater|accountability|non-moralism|non-investment-advice|portfolio guidance/i.test(text)
+        ) {
+          errors.push({
+            pass: 'policy',
+            table: 'neuromodulatory_loops',
+            location: relPath,
+            message: `Pass 4br Wave 3 dossier violation: "${relPath}" missing scope or accountability/Goldwater restraint banner`
+          })
+        }
+        if (p4bdLocalUriRe.test(text)) {
+          errors.push({
+            pass: 'policy',
+            table: 'neuromodulatory_loops',
+            location: relPath,
+            message: `Pass 4br Wave 3 dossier portability violation: local file:// URI in "${relPath}"`
+          })
+        }
+        if (text.includes('\uFFFD')) {
+          errors.push({
+            pass: 'policy',
+            table: 'neuromodulatory_loops',
+            location: relPath,
+            message: `Pass 4br Wave 3 dossier encoding violation: U+FFFD in "${relPath}"`
+          })
+        }
+        for (let i = 0; i < text.length; i += 1) {
+          const code = text.charCodeAt(i)
+          if ((code >= 0 && code <= 8) || code === 11 || code === 12 || (code >= 14 && code <= 31)) {
+            errors.push({
+              pass: 'policy',
+              table: 'neuromodulatory_loops',
+              location: relPath,
+              message: `Pass 4br Wave 3 dossier encoding violation: control char 0x${code.toString(16)} in "${relPath}"`
+            })
+            break
+          }
+        }
+        if (p4bdBashDollarRe.test(text)) {
+          errors.push({
+            pass: 'policy',
+            table: 'neuromodulatory_loops',
+            location: relPath,
+            message: `Pass 4br Wave 3 dossier hygiene violation: bash-$-corrupted token in "${relPath}"`
+          })
+        }
+        if (p4brGoldwaterRe.test(text)) {
+          errors.push({
+            pass: 'policy',
+            table: 'neuromodulatory_loops',
+            location: relPath,
+            message: `Pass 4br Wave 3 dossier Goldwater-Rule violation: banned clinical label in "${relPath}"`
+          })
+        }
+        if (p4brAdviceRe.test(text)) {
+          errors.push({
+            pass: 'policy',
+            table: 'neuromodulatory_loops',
+            location: relPath,
+            message: `Pass 4br Wave 3 dossier non-investment-advice violation: banned phrase in "${relPath}"`
+          })
+        }
+        const popCheckText = relPath.endsWith('neuromodulatory-loops-and-equilibria-catalog.md')
+          ? text
+              .split('\n')
+              .filter((line) => !line.trimStart().startsWith('- **Popular Myth Corrected**:'))
+              .join('\n')
+          : text
+        if (p4brPopMythRe.test(popCheckText)) {
+          errors.push({
+            pass: 'policy',
+            table: 'neuromodulatory_loops',
+            location: relPath,
+            message: `Pass 4br Wave 3 dossier anti-pop-science violation: affirmative myth cliché in "${relPath}"`
+          })
+        }
+        if (relPath.endsWith('neuromodulatory-loops-and-equilibria-catalog.md')) {
+          for (const lid of loopIds) {
+            if (!text.includes(`{#${lid}}`)) {
+              errors.push({
+                pass: 'policy',
+                table: 'neuromodulatory_loops',
+                location: relPath,
+                message: `Pass 4br Wave 3 catalog anchor violation: missing "{#${lid}}" in "${relPath}"`
+              })
+            }
+          }
+          for (const cid of caseIds) {
+            if (!text.includes(`{#${cid}}`)) {
+              errors.push({
+                pass: 'policy',
+                table: 'niche_construction_equilibria',
+                location: relPath,
+                message: `Pass 4br Wave 3 catalog anchor violation: missing "{#${cid}}" in "${relPath}"`
+              })
+            }
+          }
+        }
+        if (relPath.endsWith('content/evolutionary-dynamics/README.md')) {
+          for (const sibling of p4brEvolutionaryFiles.slice(1)) {
+            const base = sibling.split('/').pop() ?? ''
+            if (!text.includes(base)) {
+              errors.push({
+                pass: 'policy',
+                table: 'neuromodulatory_loops',
+                location: relPath,
+                message: `Pass 4br Wave 3 index parity violation: README missing link to "${base}"`
+              })
+            }
+          }
+          if (!text.includes('../audits/phase9-coverage-inventory.md')) {
+            errors.push({
+              pass: 'policy',
+              table: 'neuromodulatory_loops',
+              location: relPath,
+              message: 'Pass 4br Wave 3 index parity violation: README missing phase9-coverage-inventory.md link'
+            })
+          }
+          for (const m of p4brMilestones) {
+            const eid = String(m.event_id ?? '')
+            if (eid && !text.includes(eid)) {
+              errors.push({
+                pass: 'policy',
+                table: 'milestones',
+                location: relPath,
+                message: `Pass 4br Wave 3 index parity violation: README missing milestone "${eid}"`
+              })
+            }
+          }
+        }
+        if (
+          (relPath.endsWith('performative-niche-construction-framework.md') ||
+            relPath.endsWith('power-ess-vs-cooperative-equilibria.md')) &&
+          p4brPaperX9697Re.test(text)
+        ) {
+          errors.push({
+            pass: 'policy',
+            table: 'synthesis_findings',
+            location: relPath,
+            message: `Pass 4br Wave 3 Paper XII label violation: stale "Paper X Finding #96/#97" in "${relPath}"`
+          })
+        }
+        if (
+          relPath.endsWith('preregistered-power-equilibria-forecasts.md') &&
+          (text.includes('Handoff to Convergence Wave 4') || text.includes('Immediate Next Gate — Convergence Wave 4'))
+        ) {
+          errors.push({
+            pass: 'policy',
+            table: 'forecasts',
+            location: relPath,
+            message: 'Pass 4br Wave 4 handoff violation: stale Convergence Wave 4 handoff text remains in P9.06'
+          })
+        }
+      }
+
+      // Guard 3: Paper XII P9.01-P9.06 Hygiene, mech-performative-niche-construction-power-ess & Non-Ring-2 Blocker Isolation
+      for (const stepId of ['P9.01', 'P9.02', 'P9.03', 'P9.04', 'P9.05', 'P9.06'] as const) {
+        const matches = parsed.synthesis_findings.filter((r) => r.step_id === stepId)
+        if (matches.length === 0) {
+          errors.push({
+            pass: 'policy',
+            table: 'synthesis_findings',
+            location: `${loaded.synthesis_findings.filePath}#${stepId}`,
+            message: `Pass 4br Wave 3 findings violation: missing Paper XII finding for "${stepId}"`
+          })
+          continue
+        }
+        for (const f of matches) {
+          const fid = String(f.finding_id ?? '?')
+          const srcIds = Array.isArray(f.source_ids)
+            ? f.source_ids.filter((v): v is string => typeof v === 'string')
+            : []
+          const baseline = typeof f.baseline_or_prior_refuted === 'string' ? f.baseline_or_prior_refuted.trim() : ''
+          const counterEv =
+            typeof f.counter_evidence_and_limits === 'string' ? f.counter_evidence_and_limits.trim() : ''
+          const trigger = typeof f.falsification_trigger === 'string' ? f.falsification_trigger.trim() : ''
+          if (srcIds.length === 0 || baseline.length === 0 || counterEv.length === 0 || trigger.length === 0) {
+            errors.push({
+              pass: 'policy',
+              table: 'synthesis_findings',
+              location: `${loaded.synthesis_findings.filePath}#${fid}`,
+              message: `Pass 4br Wave 3 findings violation: "${fid}" missing source_ids, baseline_or_prior_refuted, counter_evidence_and_limits, or falsification_trigger`
+            })
+          }
+          for (const field of [
+            'title',
+            'headline_claim',
+            'quantitative_effect_summary',
+            'baseline_or_prior_refuted',
+            'counter_evidence_and_limits',
+            'falsification_trigger'
+          ] as const) {
+            const val = typeof f[field] === 'string' ? f[field] : ''
+            const checkPopMyth = !(stepId === 'P9.01' && field === 'baseline_or_prior_refuted')
+            if (
+              p4bdBashDollarRe.test(val) ||
+              (checkPopMyth && p4brPopMythRe.test(val)) ||
+              p4brGoldwaterRe.test(val) ||
+              p4brAdviceRe.test(val)
+            ) {
+              errors.push({
+                pass: 'policy',
+                table: 'synthesis_findings',
+                location: `${loaded.synthesis_findings.filePath}#${fid}.${field}`,
+                message: `Pass 4br Wave 3 findings hygiene violation: bash-dollar, pop-myth, Goldwater, or banned advice phrase in "${field}"`
+              })
+            }
+          }
+        }
+      }
+
+      const p4brMech = parsed.cross_ring_mechanisms.find(
+        (r) => r.id === 'mech-performative-niche-construction-power-ess'
+      )
+      if (!p4brMech) {
+        errors.push({
+          pass: 'policy',
+          table: 'cross_ring_mechanisms',
+          location: loaded.cross_ring_mechanisms.filePath,
+          message: 'Pass 4br Wave 3 mechanism violation: missing mech-performative-niche-construction-power-ess'
+        })
+      } else {
+        const mSrcs = Array.isArray(p4brMech.source_ids)
+          ? p4brMech.source_ids.filter((v): v is string => typeof v === 'string')
+          : []
+        const mBlks = Array.isArray(p4brMech.linked_blocker_ids)
+          ? p4brMech.linked_blocker_ids.filter((v): v is string => typeof v === 'string')
+          : []
+        const mP9 = mSrcs.filter((s) => s.startsWith('src-p9'))
+        const mBanned = mSrcs.filter((s) => p4brWaf403NullIds.has(s))
+        const mElast =
+          typeof p4brMech.quantified_elasticity_or_threshold === 'string'
+            ? p4brMech.quantified_elasticity_or_threshold.trim()
+            : ''
+        const mCounter =
+          typeof p4brMech.counter_mechanism_notes === 'string' ? p4brMech.counter_mechanism_notes.trim() : ''
+        if (
+          p4brMech.empirical_status !== 'empirically_observed' ||
+          mBlks.length < 4 ||
+          mP9.length < 18 ||
+          mElast.length === 0 ||
+          mCounter.length === 0 ||
+          mBanned.length > 0
+        ) {
+          errors.push({
+            pass: 'policy',
+            table: 'cross_ring_mechanisms',
+            location: `${loaded.cross_ring_mechanisms.filePath}#mech-performative-niche-construction-power-ess`,
+            message: `Pass 4br Wave 3 mechanism violation: status=${String(p4brMech.empirical_status)}, blockers=${mBlks.length}, p9=${mP9.length}, banned=${JSON.stringify(mBanned)}`
+          })
+        }
+      }
+
+      for (const blkId of p4brCoupledBlockers) {
+        const blk = parsed.blockers.find((r) => r.id === blkId)
+        if (!blk) {
+          errors.push({
+            pass: 'policy',
+            table: 'blockers',
+            location: `${loaded.blockers.filePath}#${blkId}`,
+            message: `Pass 4br Wave 3 blocker violation: missing "${blkId}"`
+          })
+          continue
+        }
+        const bSrcs = Array.isArray(blk.source_ids)
+          ? blk.source_ids.filter((v): v is string => typeof v === 'string')
+          : []
+        const bP9 = bSrcs.filter((s) => s.startsWith('src-p9'))
+        const bBanned = bSrcs.filter((s) => p4brWaf403NullIds.has(s))
+        if (bP9.length < 8 || bBanned.length > 0) {
+          errors.push({
+            pass: 'policy',
+            table: 'blockers',
+            location: `${loaded.blockers.filePath}#${blkId}`,
+            message: `Pass 4br Wave 3 blocker coupling violation: "${blkId}" requires >= 8 src-p9* (got ${bP9.length}) and 0 WAF-403 IDs (got ${JSON.stringify(bBanned)})`
+          })
+        }
+      }
+      for (const blk of parsed.blockers) {
+        const bid = String(blk.id ?? '?')
+        if (p4brCoupledBlockers.has(bid)) continue
+        const bSrcs = Array.isArray(blk.source_ids)
+          ? blk.source_ids.filter((v): v is string => typeof v === 'string')
+          : []
+        const bleed = bSrcs.filter((s) => s.startsWith('src-p9'))
+        if (bleed.length > 0) {
+          errors.push({
+            pass: 'policy',
+            table: 'blockers',
+            location: `${loaded.blockers.filePath}#${bid}`,
+            message: `Pass 4br Wave 3 blocker isolation violation: non-coupled blocker "${bid}" (ring "${String(blk.ring ?? '')}") bleeds src-p9* ID(s) ${JSON.stringify(bleed)}`
+          })
+        }
+      }
+    }
+  }
+
   const totalRows = Object.values(counts).reduce((acc, n) => acc + n, 0)
 
   return {
