@@ -180,7 +180,11 @@ export const DEFAULT_PROVIDER_LIMITS: Readonly<Record<string, ProviderRateLimit>
   'hf-ph-graveyard': { minIntervalMs: 300, maxConcurrent: 1 },
   'github-search-ai': { minIntervalMs: 6500, maxConcurrent: 1 },
   'npm-downloads': { minIntervalMs: 250, maxConcurrent: 2 },
-  'saas-saturation-web': { minIntervalMs: 400, maxConcurrent: 2 }
+  'saas-saturation-web': { minIntervalMs: 400, maxConcurrent: 2 },
+  'build-vs-buy-moats': { minIntervalMs: 250, maxConcurrent: 1 },
+  'build-vs-buy-moats-sources': { minIntervalMs: 250, maxConcurrent: 1 },
+  'build-vs-buy-sec': { minIntervalMs: 350, maxConcurrent: 1 },
+  'build-vs-buy-oa': { minIntervalMs: 250, maxConcurrent: 1 }
 }
 
 const createAbortError = (signal: AbortSignal): Error => {

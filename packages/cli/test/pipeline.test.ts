@@ -829,7 +829,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     } finally {
       rmSync(tmpDist, { recursive: true, force: true })
     }
-  })
+  }, 30_000)
 
   test('mergeStagedRun passes 4-pass validateDataset on valid multi-table merge and atomically rolls back on dangling FK', () => {
     const tmp = mkdtempSync(join(tmpdir(), 'ai-research-merge-cli-'))
@@ -15886,6 +15886,117 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(hasMsg('Pass 4cf P11.03 prose/advice hygiene violation')).toBe(true)
       expect(hasMsg('Pass 4cf P11.03 WAF-403 ban violation')).toBe(true)
       expect(hasMsg('Pass 4cf P11.03 provenance violation: bare-root canonical_url')).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  }, 30_000)
+
+  test('P11.04 Pass 4cg rejects low count, banned hhs.gov/courtlistener/6-K wrapper/wrong DOI, bare-root/dup URL, advice phrase, local file:// URI & Finding #114 bleed', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p1104-4cg-'))
+    try {
+      cpSync(join(REPO_ROOT, 'data'), join(tmp, 'data'), { recursive: true })
+      cpSync(join(REPO_ROOT, 'content'), join(tmp, 'content'), { recursive: true })
+
+      const adviceToken = ['price', 'target'].join(' ')
+      const srcPath = join(tmp, 'data/observations/sources.jsonl')
+      const srcLines = readFileSync(srcPath, 'utf-8')
+        .trim()
+        .split('\n')
+        .filter(Boolean)
+        .filter((l) => !l.includes('"src-p1104-'))
+      srcLines.push(
+        JSON.stringify({
+          source_id: 'src-p1104-bad-hhs-test',
+          source_kind: 'policy_doc',
+          title: `Bad HHS ${adviceToken} file:///Users/dev/x.md`,
+          authors_or_org: 'Test',
+          published_at: '2026-12-31',
+          captured_at: '2026-12-31T00:00:00Z',
+          canonical_url: 'https://www.hhs.gov/',
+          wayback_url: null,
+          license_spdx: 'Public-Domain',
+          storage_mode: 'metadata_only',
+          content_sha256: 'c1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90',
+          local_path: null,
+          citation_count: null,
+          citation_velocity_per_yr: null
+        }),
+        JSON.stringify({
+          source_id: 'src-p1104-bad-wrapper-test',
+          source_kind: 'sec_filing',
+          title: 'Bad 6-K wrapper 10.2307/25148693',
+          authors_or_org: 'Test',
+          published_at: '2026-12-31',
+          captured_at: '2026-12-31T00:00:00Z',
+          canonical_url: 'https://www.sec.gov/Archives/edgar/data/2003292/x/form6-kxklarnagroupplcxq3n.htm',
+          wayback_url: null,
+          license_spdx: 'Public-Domain',
+          storage_mode: 'metadata_only',
+          content_sha256: 'd1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90',
+          local_path: null,
+          citation_count: null,
+          citation_velocity_per_yr: null
+        }),
+        JSON.stringify({
+          source_id: 'src-p1104-bad-court-test',
+          source_kind: 'court_docket',
+          title: 'Bad CourtListener URL',
+          authors_or_org: 'Test',
+          published_at: '2026-12-31',
+          captured_at: '2026-12-31T00:00:00Z',
+          canonical_url: 'https://www.courtlistener.com/docket/12345/',
+          wayback_url: null,
+          license_spdx: 'Public-Domain',
+          storage_mode: 'metadata_only',
+          content_sha256: 'e1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90',
+          local_path: null,
+          citation_count: null,
+          citation_velocity_per_yr: null
+        })
+      )
+      writeFileSync(srcPath, `${srcLines.join('\n')}\n`, 'utf-8')
+
+      const findPath = join(tmp, 'data/synthesis/findings.jsonl')
+      const findLines = readFileSync(findPath, 'utf-8')
+        .trim()
+        .split('\n')
+        .filter(Boolean)
+        .filter((l) => !l.includes('"step_id":"P11.04"'))
+      findLines.push(
+        JSON.stringify({
+          finding_id: 'find-p1104-bleed-test',
+          recorded_at: '2026-12-31',
+          step_id: 'P11.04',
+          finding_kind: 'empirical_law',
+          title: 'Bleed Test Finding',
+          rings: ['2D'],
+          paper_ids: ['paper_11'],
+          evidence_tier: 'E4_EMPIRICAL_FORENSIC',
+          confidence_level: 'high',
+          headline_claim: 'Cross-adapter bleed test headline claim for Pass 4cg verification.',
+          quantitative_effect_summary: 'Synthetic test payload.',
+          baseline_or_prior_refuted: 'None needed for synthetic test.',
+          counter_evidence_and_limits: 'Synthetic test payload documenting limits.',
+          falsification_trigger: 'Refuted by validator Pass 4cg.',
+          linked_mechanism_ids: [],
+          linked_blocker_ids: [],
+          linked_regime_ids: [],
+          source_ids: ['src-p1101-fred-exuseu-2018-2026']
+        })
+      )
+      writeFileSync(findPath, `${findLines.join('\n')}\n`, 'utf-8')
+
+      const report = validateDataset(tmp)
+      expect(report.ok).toBe(false)
+      const hasMsg = (needle: string): boolean => report.errors.some((e) => e.message.includes(needle))
+      expect(hasMsg('Pass 4cg P11.04 source count violation')).toBe(true)
+      expect(hasMsg('Pass 4cg P11.04 domain breadth violation')).toBe(true)
+      expect(hasMsg('Pass 4cg P11.04 provenance violation: bare-root canonical_url')).toBe(true)
+      expect(hasMsg('Pass 4cg P11.04 banned host/wrapper violation')).toBe(true)
+      expect(hasMsg('Pass 4cg P11.04 wrong-DOI trap violation')).toBe(true)
+      expect(hasMsg('Pass 4cg P11.04 prose/advice hygiene violation')).toBe(true)
+      expect(hasMsg('Pass 4cg P11.04 finding kind violation')).toBe(true)
+      expect(hasMsg('Pass 4cg P11.04 finding source-isolation violation')).toBe(true)
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }

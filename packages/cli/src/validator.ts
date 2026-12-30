@@ -24648,6 +24648,376 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     }
   }
 
+  // Pass 4cg: Ring 2D P11.04 Enterprise Build vs. Buy Substitution Cases & Steelmanned Incumbent Moats (6 mechanical guards)
+  const p4cgSources = parsed.sources.filter(
+    (r) => typeof r.source_id === 'string' && r.source_id.startsWith('src-p1104-')
+  )
+  const p4cgFindings = parsed.synthesis_findings.filter((r) => r.step_id === 'P11.04')
+  if (p4cgSources.length > 0 || p4cgFindings.length > 0) {
+    const p4cgLowerHexShaRe = /^[0-9a-f]{64}$/
+    const p4cgRepeatedShaRe = /^(.)\1{63}$/
+    const p4cgBannedHostOrWrapperRe =
+      /hhs\.gov|courtlistener\.com|form6-kxklarnagroupplcxq3[nf]\.htm|survey\.stackoverflow\.co\/2025\/ai/i
+    const p4cgBannedDois = [
+      '10.2307/25148693',
+      '10.1016/j.jsis.2006.07.001',
+      '10.1007/s12599-017-0490-4',
+      '10.1287/isre.1080.0195',
+      '10.1109/hicss.2004.1265571',
+      '10.1111/1467-6451.00126',
+      '10.1287/mnsc.2020.3693',
+      '10.5860/choice.36-3438'
+    ] as const
+    const p4cgRegAuditRe = /^src-p1104-(?:fedramp|omb|fr-|ecfr|eu-dora|esma-dora|ec-msft|pcaob|aicpa|nist|govuk)/
+    const p4cgBashDollarRe = /(?:^|[\s(])[+-]?\.\d+[BMKT]\b/
+    const p4cgLocalUriRe = /file:\/\/\/(?:Users|home)\//i
+    const p4cgAdviceRe =
+      /\b(?:buy rating|price target|strong buy|sell recommendation|outperform rating|underperform rating|guaranteed return|stock pick|portfolio recommendation)\b|(?<!\b(?:not|never|no|nor)\s+)(?<!\b(?:financial|trading)\s+or\s+)(?<!non-)\b(?:financial|investment)\s+advice\b/i
+    const p4cgHasCtrlChar = (text: string): boolean => {
+      for (let i = 0; i < text.length; i += 1) {
+        const code = text.charCodeAt(i)
+        if ((code >= 0 && code <= 8) || code === 11 || code === 12 || (code >= 14 && code <= 31)) {
+          return true
+        }
+      }
+      return false
+    }
+
+    const p4cgUrlOwners = new Map<string, string[]>()
+    for (const row of parsed.sources) {
+      const url = typeof row.canonical_url === 'string' ? row.canonical_url : ''
+      if (!url) continue
+      const arr = p4cgUrlOwners.get(url) ?? []
+      arr.push(String(row.source_id ?? '?'))
+      p4cgUrlOwners.set(url, arr)
+    }
+    const p4cgFindingSourceIds = new Set<string>()
+    for (const f of p4cgFindings) {
+      if (Array.isArray(f.source_ids)) {
+        for (const sid of f.source_ids) {
+          if (typeof sid === 'string') p4cgFindingSourceIds.add(sid)
+        }
+      }
+    }
+
+    // Guard 1 & 2 & 3: src-p1104-* count, structure, SHA, zero-dup, banned hosts/wrappers/DOIs, domain breadth & 100% linkage
+    if (p4cgSources.length < 64) {
+      errors.push({
+        pass: 'policy',
+        table: 'sources',
+        location: loaded.sources.filePath,
+        message: `Pass 4cg P11.04 source count violation: expected >= 64 src-p1104-* sources, got ${p4cgSources.length}`
+      })
+    }
+    let p4cgOaCount = 0
+    let p4cgSecCount = 0
+    let p4cgRegAuditCount = 0
+    for (const row of p4cgSources) {
+      const sid = String(row.source_id ?? '?')
+      const loc = `${loaded.sources.filePath}#${sid}`
+      const url = typeof row.canonical_url === 'string' ? row.canonical_url : ''
+      const title = typeof row.title === 'string' ? row.title : ''
+      const authors = typeof row.authors_or_org === 'string' ? row.authors_or_org : ''
+      if (sid.startsWith('src-p1104-oa-') && row.license_spdx === 'CC0-1.0') p4cgOaCount += 1
+      if (sid.startsWith('src-p1104-sec-')) p4cgSecCount += 1
+      if (p4cgRegAuditRe.test(sid)) p4cgRegAuditCount += 1
+
+      const owners = p4cgUrlOwners.get(url) ?? []
+      if (owners.length > 1) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4cg P11.04 provenance violation: duplicate canonical_url "${url}" shared by ${owners.join(', ')}`
+        })
+      }
+      try {
+        const parsedUrl = new URL(url)
+        if (parsedUrl.pathname === '/') {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message: `Pass 4cg P11.04 provenance violation: bare-root canonical_url "${url}"`
+          })
+        }
+      } catch {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4cg P11.04 provenance violation: invalid canonical_url "${url}"`
+        })
+      }
+      if (p4cgBannedHostOrWrapperRe.test(url)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4cg P11.04 banned host/wrapper violation: "${url}" is prohibited`
+        })
+      }
+      const lowerMeta = `${url}\n${title}\n${authors}`.toLowerCase()
+      for (const badDoi of p4cgBannedDois) {
+        if (lowerMeta.includes(badDoi)) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message: `Pass 4cg P11.04 wrong-DOI trap violation: "${sid}" references banned DOI "${badDoi}"`
+          })
+        }
+      }
+      const spdx = String(row.license_spdx ?? '')
+      const mode = String(row.storage_mode ?? '')
+      const modeOk =
+        mode === 'metadata_only' ||
+        mode === 'structured_digest_only' ||
+        (mode === 'full_markdown_snapshot' && PERMISSIVE_SNAPSHOT_SET.has(spdx))
+      if (!modeOk) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4cg P11.04 storage_mode violation: "${sid}" has disallowed mode="${mode}" for license_spdx="${spdx}"`
+        })
+      }
+      if (typeof row.content_sha256 !== 'string' || !p4cgLowerHexShaRe.test(row.content_sha256)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4cg P11.04 SHA-256 format violation on "${sid}": expected lowercase 64-hex content_sha256`
+        })
+      } else {
+        if (p4cgRepeatedShaRe.test(row.content_sha256)) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message: `Pass 4cg P11.04 repeated-char SHA violation on "${sid}"`
+          })
+        }
+        const syntheticHash = createHash('sha256')
+          .update(
+            JSON.stringify({
+              canonical_url: row.canonical_url,
+              source_kind: row.source_kind,
+              title: row.title,
+              authors_or_org: row.authors_or_org,
+              published_at: row.published_at
+            })
+          )
+          .digest('hex')
+        if (row.content_sha256 === syntheticHash) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message:
+              'Pass 4cg P11.04 zero-synthetic-JSON-SHA guard violation: content_sha256 matches synthetic JSON.stringify metadata hash'
+          })
+        }
+      }
+      if (!p4cgFindingSourceIds.has(sid)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4cg P11.04 unreferenced source violation: "${sid}" is not cited by P11.04 synthesis_findings`
+        })
+      }
+      const metaBlob = `${title}\n${authors}`
+      if (
+        p4cgAdviceRe.test(metaBlob) ||
+        p4cgLocalUriRe.test(metaBlob) ||
+        p4cgBashDollarRe.test(metaBlob) ||
+        metaBlob.includes('\uFFFD') ||
+        p4cgHasCtrlChar(metaBlob)
+      ) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4cg P11.04 prose/advice hygiene violation in source "${sid}"`
+        })
+      }
+    }
+    if (p4cgOaCount < 30 || p4cgSecCount < 7 || p4cgRegAuditCount < 15) {
+      errors.push({
+        pass: 'policy',
+        table: 'sources',
+        location: loaded.sources.filePath,
+        message: `Pass 4cg P11.04 domain breadth violation: expected >=30 OA CC0 (${p4cgOaCount}), >=7 SEC (${p4cgSecCount}), >=15 reg/audit (${p4cgRegAuditCount})`
+      })
+    }
+
+    // Guard 4 & 5: Dossier completeness, non-investment-advice & FAIR portability
+    const p4cgDossierRel = 'content/software/build-vs-buy-and-incumbent-moats.md'
+    const p4cgDossierAbs = join(rootDir, p4cgDossierRel)
+    if (!existsSync(p4cgDossierAbs)) {
+      errors.push({
+        pass: 'policy',
+        table: 'sources',
+        location: p4cgDossierRel,
+        message: `Pass 4cg P11.04 dossier lock violation: missing "${p4cgDossierRel}"`
+      })
+    } else {
+      const text = readFileSync(p4cgDossierAbs, 'utf-8')
+      if (Buffer.byteLength(text, 'utf-8') < 6500) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: p4cgDossierRel,
+          message: `Pass 4cg P11.04 dossier size violation: "${p4cgDossierRel}" is under 6,500 bytes`
+        })
+      }
+      if (!text.includes('pooledBuildVsBuyScore: null')) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: p4cgDossierRel,
+          message: `Pass 4cg P11.04 dossier pooling violation: "${p4cgDossierRel}" must declare pooledBuildVsBuyScore: null`
+        })
+      }
+      if (!/non-investment-advice|never investment advice|never financial|not investment advice/i.test(text)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: p4cgDossierRel,
+          message: `Pass 4cg P11.04 dossier compliance violation: "${p4cgDossierRel}" missing non-investment-advice disclaimer`
+        })
+      }
+      if (
+        !/Klarna/i.test(text) ||
+        !/\+\$4M|\+\$4 million/i.test(text) ||
+        !/Chegg v\. Google/i.test(text) ||
+        !/1-for-10|1:10/i.test(text) ||
+        !/-99\.32%/.test(text) ||
+        !/47%/.test(text) ||
+        !/24%/.test(text) ||
+        !/76%/.test(text) ||
+        !/517/.test(text) ||
+        !/19\s+CTPPs|19\s+Critical/i.test(text) ||
+        !/Birmingham/i.test(text) ||
+        !/Veeva/i.test(text) ||
+        !/counter-evidence/i.test(text) ||
+        !/2027[–-]2031/.test(text)
+      ) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: p4cgDossierRel,
+          message: `Pass 4cg P11.04 dossier rigor violation: "${p4cgDossierRel}" missing mandatory P11.04 case-study, moat, counter-evidence, or 2027-2031 falsification anchors`
+        })
+      }
+      if (p4cgAdviceRe.test(text)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: p4cgDossierRel,
+          message: `Pass 4cg P11.04 non-investment-advice violation: banned phrase in "${p4cgDossierRel}"`
+        })
+      }
+      if (
+        p4cgLocalUriRe.test(text) ||
+        p4cgBashDollarRe.test(text) ||
+        text.includes('\uFFFD') ||
+        p4cgHasCtrlChar(text)
+      ) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: p4cgDossierRel,
+          message: `Pass 4cg P11.04 dossier hygiene/portability violation in "${p4cgDossierRel}"`
+        })
+      }
+    }
+
+    // Guard 6: Paper XII Finding #114 isolation & hygiene
+    if (p4cgFindings.length === 0) {
+      errors.push({
+        pass: 'policy',
+        table: 'synthesis_findings',
+        location: loaded.synthesis_findings.filePath,
+        message: 'Pass 4cg P11.04 Paper XII finding violation: missing synthesis_findings entry with step_id="P11.04"'
+      })
+    }
+    for (const f of p4cgFindings) {
+      const fid = String(f.finding_id ?? '?')
+      const loc = `${loaded.synthesis_findings.filePath}#${fid}`
+      const pIds = Array.isArray(f.paper_ids) ? f.paper_ids.filter((v): v is string => typeof v === 'string') : []
+      const srcIds = Array.isArray(f.source_ids) ? f.source_ids.filter((v): v is string => typeof v === 'string') : []
+      if (f.finding_kind !== 'cross_ring_paradox') {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: loc,
+          message: `Pass 4cg P11.04 finding kind violation: "${fid}" expected cross_ring_paradox, got "${String(f.finding_kind ?? '')}"`
+        })
+      }
+      if (f.evidence_tier !== 'E4_EMPIRICAL_FORENSIC') {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: loc,
+          message: `Pass 4cg P11.04 finding tier violation: "${fid}" expected E4_EMPIRICAL_FORENSIC, got "${String(f.evidence_tier ?? '')}"`
+        })
+      }
+      if (!pIds.includes('paper_11') || !pIds.includes('paper_12')) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: loc,
+          message: `Pass 4cg P11.04 finding paper_ids violation: "${fid}" must include paper_11 and paper_12`
+        })
+      }
+      if (srcIds.length === 0 || !srcIds.every((s) => s.startsWith('src-p1104-'))) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: loc,
+          message: `Pass 4cg P11.04 finding source-isolation violation: "${fid}" must cite non-empty src-p1104-* sources only`
+        })
+      }
+      const baseline = typeof f.baseline_or_prior_refuted === 'string' ? f.baseline_or_prior_refuted.trim() : ''
+      const counterEv = typeof f.counter_evidence_and_limits === 'string' ? f.counter_evidence_and_limits.trim() : ''
+      const falsify = typeof f.falsification_trigger === 'string' ? f.falsification_trigger.trim() : ''
+      if (baseline.length === 0 || counterEv.length === 0 || falsify.length === 0) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: loc,
+          message: `Pass 4cg P11.04 finding completeness violation: "${fid}" requires non-empty baseline_or_prior_refuted, counter_evidence_and_limits, and falsification_trigger`
+        })
+      }
+      for (const field of [
+        'title',
+        'headline_claim',
+        'quantitative_effect_summary',
+        'baseline_or_prior_refuted',
+        'counter_evidence_and_limits',
+        'falsification_trigger'
+      ] as const) {
+        const val = typeof f[field] === 'string' ? f[field] : ''
+        if (
+          p4cgAdviceRe.test(val) ||
+          p4cgLocalUriRe.test(val) ||
+          p4cgBashDollarRe.test(val) ||
+          val.includes('\uFFFD') ||
+          p4cgHasCtrlChar(val)
+        ) {
+          errors.push({
+            pass: 'policy',
+            table: 'synthesis_findings',
+            location: `${loc}.${field}`,
+            message: `Pass 4cg P11.04 finding prose/advice hygiene violation in "${fid}.${field}"`
+          })
+        }
+      }
+    }
+  }
+
   const totalRows = Object.values(counts).reduce((acc, n) => acc + n, 0)
 
   return {
