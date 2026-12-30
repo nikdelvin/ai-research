@@ -14623,6 +14623,30 @@ export const validateDataset = (rootDir: string): ValidationReport => {
           message: `Pass 4bl zero-unreferenced src-p901-* linkage violation: "${sid}" is not cited by any neuromodulatory_loops row`
         })
       }
+      const mode = String(row.storage_mode ?? '')
+      const spdx = String(row.license_spdx ?? '')
+      const allowedMode =
+        mode === 'structured_digest_only' || (mode === 'full_markdown_snapshot' && PERMISSIVE_SNAPSHOT_SET.has(spdx))
+      if (!allowedMode) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4bl P9.01 storage_mode violation: "${sid}" has disallowed storage_mode="${mode}" with license_spdx="${spdx}"`
+        })
+      }
+      if (
+        typeof row.local_path !== 'string' ||
+        row.local_path.trim().length === 0 ||
+        !row.local_path.startsWith('content/sources/')
+      ) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4bl P9.01 local_path violation: "${sid}" requires a non-empty content/sources/... local_path`
+        })
+      }
     }
   }
 
@@ -14827,15 +14851,25 @@ export const validateDataset = (rootDir: string): ValidationReport => {
       const mode = String(row.storage_mode ?? '')
       const spdx = String(row.license_spdx ?? '')
       const allowedMode =
-        mode === 'metadata_only' ||
-        mode === 'structured_digest_only' ||
-        (mode === 'full_markdown_snapshot' && PERMISSIVE_SNAPSHOT_SET.has(spdx))
+        mode === 'structured_digest_only' || (mode === 'full_markdown_snapshot' && PERMISSIVE_SNAPSHOT_SET.has(spdx))
       if (!allowedMode) {
         errors.push({
           pass: 'policy',
           table: 'sources',
           location: loc,
           message: `Pass 4bm P9.02 storage_mode violation: "${sid}" has disallowed storage_mode="${mode}" with license_spdx="${spdx}"`
+        })
+      }
+      if (
+        typeof row.local_path !== 'string' ||
+        row.local_path.trim().length === 0 ||
+        !row.local_path.startsWith('content/sources/')
+      ) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4bm P9.02 local_path violation: "${sid}" requires a non-empty content/sources/... local_path`
         })
       }
       if (!p4bmCitedIds.has(sid)) {
@@ -15316,15 +15350,25 @@ export const validateDataset = (rootDir: string): ValidationReport => {
       const mode = String(row.storage_mode ?? '')
       const spdx = String(row.license_spdx ?? '')
       const allowedMode =
-        mode === 'metadata_only' ||
-        mode === 'structured_digest_only' ||
-        (mode === 'full_markdown_snapshot' && PERMISSIVE_SNAPSHOT_SET.has(spdx))
+        mode === 'structured_digest_only' || (mode === 'full_markdown_snapshot' && PERMISSIVE_SNAPSHOT_SET.has(spdx))
       if (!allowedMode) {
         errors.push({
           pass: 'policy',
           table: 'sources',
           location: loc,
           message: `Pass 4bn P9.03 storage_mode violation: "${sid}" has disallowed storage_mode="${mode}" with license_spdx="${spdx}"`
+        })
+      }
+      if (
+        typeof row.local_path !== 'string' ||
+        row.local_path.trim().length === 0 ||
+        !row.local_path.startsWith('content/sources/')
+      ) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4bn P9.03 local_path violation: "${sid}" requires a non-empty content/sources/... local_path`
         })
       }
       if (!p4bnCitedByCases.has(sid)) {
@@ -15661,15 +15705,25 @@ export const validateDataset = (rootDir: string): ValidationReport => {
       const mode = String(row.storage_mode ?? '')
       const spdx = String(row.license_spdx ?? '')
       const allowedMode =
-        mode === 'metadata_only' ||
-        mode === 'structured_digest_only' ||
-        (mode === 'full_markdown_snapshot' && PERMISSIVE_SNAPSHOT_SET.has(spdx))
+        mode === 'structured_digest_only' || (mode === 'full_markdown_snapshot' && PERMISSIVE_SNAPSHOT_SET.has(spdx))
       if (!allowedMode) {
         errors.push({
           pass: 'policy',
           table: 'sources',
           location: loc,
           message: `Pass 4bo P9.04 storage_mode violation: "${sid}" has disallowed storage_mode="${mode}" with license_spdx="${spdx}"`
+        })
+      }
+      if (
+        typeof row.local_path !== 'string' ||
+        row.local_path.trim().length === 0 ||
+        !row.local_path.startsWith('content/sources/')
+      ) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4bo P9.04 local_path violation: "${sid}" requires a non-empty content/sources/... local_path`
         })
       }
     }
@@ -16044,15 +16098,25 @@ export const validateDataset = (rootDir: string): ValidationReport => {
       const mode = String(row.storage_mode ?? '')
       const spdx = String(row.license_spdx ?? '')
       const allowedMode =
-        mode === 'metadata_only' ||
-        mode === 'structured_digest_only' ||
-        (mode === 'full_markdown_snapshot' && PERMISSIVE_SNAPSHOT_SET.has(spdx))
+        mode === 'structured_digest_only' || (mode === 'full_markdown_snapshot' && PERMISSIVE_SNAPSHOT_SET.has(spdx))
       if (!allowedMode) {
         errors.push({
           pass: 'policy',
           table: 'sources',
           location: loc,
           message: `Pass 4bp P9.05 storage_mode violation: "${sid}" has disallowed storage_mode="${mode}" with license_spdx="${spdx}"`
+        })
+      }
+      if (
+        typeof row.local_path !== 'string' ||
+        row.local_path.trim().length === 0 ||
+        !row.local_path.startsWith('content/sources/')
+      ) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4bp P9.05 local_path violation: "${sid}" requires a non-empty content/sources/... local_path`
         })
       }
     }
@@ -16850,9 +16914,7 @@ export const validateDataset = (rootDir: string): ValidationReport => {
       const mode = String(row.storage_mode ?? '')
       const spdx = String(row.license_spdx ?? '')
       const allowedMode =
-        mode === 'metadata_only' ||
-        mode === 'structured_digest_only' ||
-        (mode === 'full_markdown_snapshot' && PERMISSIVE_SNAPSHOT_SET.has(spdx))
+        mode === 'structured_digest_only' || (mode === 'full_markdown_snapshot' && PERMISSIVE_SNAPSHOT_SET.has(spdx))
       if (!allowedMode) {
         errors.push({
           pass: 'policy',
@@ -16861,16 +16923,17 @@ export const validateDataset = (rootDir: string): ValidationReport => {
           message: `Pass 4bq P9.06 storage_mode violation: "${sid}" has disallowed storage_mode="${mode}" with license_spdx="${spdx}"`
         })
       }
-      if (row.local_path !== null) {
-        const lp = String(row.local_path)
-        if (!lp.startsWith('content/sources/')) {
-          errors.push({
-            pass: 'policy',
-            table: 'sources',
-            location: loc,
-            message: `Pass 4bq P9.06 local_path violation: "${sid}" expected null (pre-W2) or content/sources/... path (got "${lp}")`
-          })
-        }
+      if (
+        typeof row.local_path !== 'string' ||
+        row.local_path.trim().length === 0 ||
+        !row.local_path.startsWith('content/sources/')
+      ) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4bq P9.06 local_path violation: "${sid}" requires a non-empty content/sources/... local_path`
+        })
       }
       if (!r3dCitedSources.has(sid) && !p4bqFindingSrcUnion.has(sid)) {
         errors.push({

@@ -7993,6 +7993,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       'packages/pipeline/src/adapters/phase6-cards.ts',
       'packages/pipeline/src/adapters/phase7-cards.ts',
       'packages/pipeline/src/adapters/phase8-cards.ts',
+      'packages/pipeline/src/adapters/phase9-cards.ts',
       'packages/cli/src/phase5-inventory.ts',
       'content/audits/phase5-coverage-inventory.md',
       'content/audits/structural-blockers-and-regimes.md',
@@ -12174,6 +12175,25 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       }
       writeFileSync(srcPath, `${readFileSync(srcPath, 'utf-8').trimEnd()}\n${JSON.stringify(badSrc)}\n`, 'utf-8')
 
+      // 4b: Append non-permissive full_markdown_snapshot src-p901-* row (rejected by Pass 1 schema allowlist)
+      const badSnapSrc = {
+        source_id: 'src-p901-bad-snap-test',
+        source_kind: 'paper',
+        title: 'Non-Permissive Snapshot P9.01 Test Paper',
+        authors_or_org: 'Test Author',
+        published_at: '2024-01-01',
+        captured_at: '2026-12-30T00:00:00Z',
+        canonical_url: 'https://api.openalex.org/works/W9999999911',
+        wayback_url: null,
+        license_spdx: 'All-Rights-Reserved',
+        storage_mode: 'full_markdown_snapshot',
+        content_sha256: '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef',
+        local_path: 'content/sources/open-cards/fake-p901.md',
+        citation_count: null,
+        citation_velocity_per_yr: null
+      }
+      writeFileSync(srcPath, `${readFileSync(srcPath, 'utf-8').trimEnd()}\n${JSON.stringify(badSnapSrc)}\n`, 'utf-8')
+
       // 5: Append P9.01 finding citing non-src-p901-* source
       const findPath = join(tmp, 'data', 'synthesis', 'findings.jsonl')
       const badFinding = {
@@ -12219,6 +12239,26 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(rep.errors.some((e) => e.message.includes('Pass 4bl P9.01 zero-synthetic-JSON-SHA guard violation'))).toBe(
         true
       )
+      expect(
+        rep.errors.some((e) =>
+          e.message.includes(
+            'Pass 4bl P9.01 storage_mode violation: "src-p901-orphan-syn-test" has disallowed storage_mode="metadata_only"'
+          )
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some((e) => e.message.includes('Pass 4bl P9.01 local_path violation: "src-p901-orphan-syn-test"'))
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.pass === 'schema' &&
+            e.table === 'sources' &&
+            e.message.includes(
+              'storage_mode "full_markdown_snapshot" requires a permissive SPDX license; got "All-Rights-Reserved"'
+            )
+        )
+      ).toBe(true)
       expect(rep.errors.some((e) => e.message.includes('Pass 4bl P9.01 source-isolation violation'))).toBe(true)
     } finally {
       rmSync(tmp, { recursive: true, force: true })
@@ -12727,6 +12767,25 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       }
       writeFileSync(srcPath, `${readFileSync(srcPath, 'utf-8').trimEnd()}\n${JSON.stringify(badSrc)}\n`, 'utf-8')
 
+      // (a2) Append non-permissive full_markdown_snapshot src-p906-* row (rejected by Pass 1 schema allowlist)
+      const badSnapSrc = {
+        source_id: 'src-p906-bad-snap-test',
+        source_kind: 'paper',
+        title: 'Non-Permissive Snapshot P9.06 Test Paper',
+        authors_or_org: 'Test Author',
+        published_at: '2024-01-01',
+        captured_at: '2026-12-30T00:00:00Z',
+        canonical_url: 'https://api.openalex.org/works/W9999999916',
+        wayback_url: null,
+        license_spdx: 'All-Rights-Reserved',
+        storage_mode: 'full_markdown_snapshot',
+        content_sha256: '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef',
+        local_path: 'content/sources/open-cards/fake-p906.md',
+        citation_count: null,
+        citation_velocity_per_yr: null
+      }
+      writeFileSync(srcPath, `${readFileSync(srcPath, 'utf-8').trimEnd()}\n${JSON.stringify(badSnapSrc)}\n`, 'utf-8')
+
       // (b) Mutate forecasts.jsonl: drop 2036_2040_plus & enough preregistered rows (<16), duplicate cluster, degenerate band,
       //     drop resolved=1 outcomes (<2), inject pop-myth/Goldwater/forbidden-advice prose & quarantined #39163
       const fcstPath = join(tmp, 'data', 'audits', 'forecasts.jsonl')
@@ -12795,6 +12854,26 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(
         rep.errors.some((e) =>
           e.message.includes('Pass 4bq zero-unreferenced src-p906-* linkage violation: "src-p906-orphan-test"')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some((e) =>
+          e.message.includes(
+            'Pass 4bq P9.06 storage_mode violation: "src-p906-orphan-test" has disallowed storage_mode="metadata_only"'
+          )
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some((e) => e.message.includes('Pass 4bq P9.06 local_path violation: "src-p906-orphan-test"'))
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.pass === 'schema' &&
+            e.table === 'sources' &&
+            e.message.includes(
+              'storage_mode "full_markdown_snapshot" requires a permissive SPDX license; got "All-Rights-Reserved"'
+            )
         )
       ).toBe(true)
       expect(rep.errors.some((e) => e.message.includes('Pass 4bq P9.06 source-isolation violation'))).toBe(true)
@@ -12932,6 +13011,9 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       const src = sourceById.get(sid)
       expect(src).toBeDefined()
       expect(typeof src?.content_sha256 === 'string' && /^[a-f0-9]{64}$/.test(src.content_sha256)).toBe(true)
+      expect(['structured_digest_only', 'full_markdown_snapshot'].includes(String(src?.storage_mode))).toBe(true)
+      expect(typeof src?.local_path === 'string' && src.local_path.length > 0).toBe(true)
+      expect(existsSync(join(REPO_ROOT, String(src?.local_path)))).toBe(true)
 
       const prose = `${String(m.title ?? '')}\n${String(m.summary ?? '')}`
       expect(p4bqPopMythRe.test(prose)).toBe(false)
