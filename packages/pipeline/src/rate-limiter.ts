@@ -152,6 +152,8 @@ export const DEFAULT_PROVIDER_LIMITS: Readonly<Record<string, ProviderRateLimit>
   'software-cohort-web-ai': { minIntervalMs: 250, maxConcurrent: 2 },
   'software-cohort-games-oss-sources': { minIntervalMs: 250, maxConcurrent: 2 },
   'software-cohort-games-oss': { minIntervalMs: 250, maxConcurrent: 2 },
+  'software-monetization-forensics-sources': { minIntervalMs: 150, maxConcurrent: 2 },
+  'software-monetization-forensics': { minIntervalMs: 150, maxConcurrent: 2 },
   'sec-edgar-cohort': { minIntervalMs: 300, maxConcurrent: 1 },
   'wikipedia-cohort': { minIntervalMs: 1200, maxConcurrent: 1 },
   'wayback-cohort': { minIntervalMs: 1200, maxConcurrent: 1 },

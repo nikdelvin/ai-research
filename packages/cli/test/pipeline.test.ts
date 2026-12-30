@@ -14127,4 +14127,104 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       rmSync(tmp, { recursive: true, force: true })
     }
   }, 30_000)
+
+  test('Pass 4bx rejects P10.06 unreferenced source, companyfacts reservation, synthetic SHA, bare-root URL, cross-phase bleed, missing mechanism, advice phrase, and dossier violations', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p4bx-neg-'))
+    try {
+      cpSync(join(REPO_ROOT, 'data'), join(tmp, 'data'), { recursive: true })
+      cpSync(join(REPO_ROOT, 'content'), join(tmp, 'content'), { recursive: true })
+      const readJsonl = (rel: string): Record<string, unknown>[] =>
+        readFileSync(join(tmp, rel), 'utf-8')
+          .split('\n')
+          .filter((l) => l.trim().length > 0)
+          .map((l) => JSON.parse(l) as Record<string, unknown>)
+      const writeJsonl = (rel: string, rows: readonly Record<string, unknown>[]): void => {
+        writeFileSync(join(tmp, rel), `${rows.map((r) => JSON.stringify(r)).join('\n')}\n`, 'utf-8')
+      }
+
+      // (a) unreferenced + (b) banned P11.01 companyfacts URL + (c) synthetic JSON-metadata SHA + bare-root URL
+      const sources = readJsonl('data/observations/sources.jsonl')
+      const synthBase = {
+        canonical_url: 'https://once.com/?test=1',
+        source_kind: 'lab_blog',
+        title: 'Synthetic Bare-Root Unreferenced P10.06 Test Source',
+        authors_or_org: 'Test Org',
+        published_at: '2026-01-01'
+      }
+      const synthSha = createHash('sha256').update(JSON.stringify(synthBase)).digest('hex')
+      sources.push({
+        source_id: 'src-p1006-unreferenced-bare-root',
+        ...synthBase,
+        captured_at: '2026-12-30T00:00:00Z',
+        wayback_url: null,
+        license_spdx: 'CC0-1.0',
+        storage_mode: 'metadata_only',
+        content_sha256: synthSha,
+        local_path: null,
+        citation_count: null,
+        citation_velocity_per_yr: null
+      })
+      sources.push({
+        source_id: 'src-p1006-banned-companyfacts',
+        canonical_url: 'https://data.sec.gov/api/xbrl/companyfacts/CIK0000796343.json',
+        source_kind: 'sec_filing',
+        title: 'Banned P11.01 Companyfacts Endpoint Test',
+        authors_or_org: 'SEC',
+        published_at: '2026-01-01',
+        captured_at: '2026-12-30T00:00:00Z',
+        wayback_url: null,
+        license_spdx: 'Public-Domain',
+        storage_mode: 'metadata_only',
+        content_sha256: 'c'.repeat(64),
+        local_path: null,
+        citation_count: null,
+        citation_velocity_per_yr: null
+      })
+      writeJsonl('data/observations/sources.jsonl', sources)
+
+      // (d) cross-phase bleed + (e) missing mechanism link & short counter_evidence_and_limits + (f) banned advice phrase
+      const findings = readJsonl('data/synthesis/findings.jsonl')
+      const p1006Find = findings.find((r) => r.step_id === 'P10.06')
+      if (p1006Find && Array.isArray(p1006Find.source_ids)) {
+        p1006Find.source_ids = [...p1006Find.source_ids, 'src-p1003-sec-adobe']
+        p1006Find.linked_mechanism_ids = ['mech-digital-ownership-erosion-sovereign-software-backlash']
+        p1006Find.counter_evidence_and_limits = 'Too short counter note.'
+        p1006Find.headline_claim = `${String(p1006Find.headline_claim ?? '')} strong buy price target`
+      }
+      writeJsonl('data/synthesis/findings.jsonl', findings)
+
+      // (g) missing anchor "Broadcom", local file:// URI & under-6,000B dossier
+      writeFileSync(
+        join(tmp, 'content/software/monetization-and-subscription-transitions.md'),
+        '# Short\n\nIBM Creative Cloud Office 365 Autodesk Unity Counter-Evidence Falsification file:///Users/test/a.md\n',
+        'utf-8'
+      )
+
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(
+        rep.errors.some((e) => e.message.includes('Pass 4bx zero-unreferenced src-p1006-* linkage violation'))
+      ).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bx P11.01 companyfacts reservation violation'))).toBe(
+        true
+      )
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bx zero-synthetic-JSON-SHA guard violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bx bare-root URL violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bx Finding #106 isolation violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bx Finding #106 mechanism link violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bx Finding #106 depth violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bx Finding #106 non-investment-advice violation'))).toBe(
+        true
+      )
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bx dossier size violation'))).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) => e.message.includes('Pass 4bx dossier anchor violation') && e.message.includes('Broadcom')
+        )
+      ).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bx dossier portability violation'))).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  }, 30_000)
 })

@@ -69,6 +69,7 @@ import { softwareCohortDesktopAdapter } from './adapters/software-cohort-desktop
 import { softwareCohortGamesOssAdapter } from './adapters/software-cohort-games-oss.ts'
 import { softwareCohortWebAiAdapter } from './adapters/software-cohort-web-ai.ts'
 import { softwareHeritageAdapter } from './adapters/software-heritage.ts'
+import { softwareMonetizationForensicsAdapter } from './adapters/software-monetization-forensics.ts'
 import { stackExchangeAdapter } from './adapters/stack-exchange.ts'
 import { stanfordHelmAdapter } from './adapters/stanford-helm.ts'
 import { swebenchAdapter } from './adapters/swebench.ts'
@@ -153,7 +154,7 @@ export interface AdapterListing {
 }
 
 /**
- * Canonical registry of production sync adapters (populated across P2.02 - P10.05).
+ * Canonical registry of production sync adapters (populated across P2.02 - P10.06).
  */
 export const ADAPTER_REGISTRY: readonly SyncAdapter[] = [
   epochModelsAdapter,
@@ -230,7 +231,8 @@ export const ADAPTER_REGISTRY: readonly SyncAdapter[] = [
   softwareCensusEcosystemsAdapter,
   softwareCohortDesktopAdapter,
   softwareCohortWebAiAdapter,
-  softwareCohortGamesOssAdapter
+  softwareCohortGamesOssAdapter,
+  softwareMonetizationForensicsAdapter
 ]
 
 export const getAdapterById = (id: string): SyncAdapter | undefined => ADAPTER_REGISTRY.find((a) => a.id === id)
@@ -439,6 +441,7 @@ export * from './adapters/software-cohort-desktop.ts'
 export * from './adapters/software-cohort-games-oss.ts'
 export * from './adapters/software-cohort-web-ai.ts'
 export * from './adapters/software-heritage.ts'
+export * from './adapters/software-monetization-forensics.ts'
 export * from './adapters/stack-exchange.ts'
 export * from './adapters/stanford-helm.ts'
 export * from './adapters/swebench.ts'

@@ -929,3 +929,15 @@
   canonical_targets: ["software_product_cohort", "sources"]
   refresh_cadence: quarterly
   caveats: "Zero-auth Cohort 3 census (P10.05) covering 80 curated products (1985-2024) split symmetrically into 40 games_drm_storefronts (incl. GOG.com and itch.io as within-segment DRM-free counterfactuals) and 40 oss_local_first, backed by 98 isolated HTTP 200 non-bare-root src-p1005-* metadata_only sources (14 DOI-locked OpenAlex CC0 works, 9 sequential SEC EDGAR CIK submissions, 66 official primary/GitHub/foundation docs + 5 Wayback archives, and 4 Wikipedia MediaWiki API CC-BY-SA-4.0 batches totaling 80 canonical non-disambiguation titles). Uses p1005- cache slugs inside shared pacing buckets so P10.03/P10.04 caches stay untouched. Zero WAF/CAPTCHA/Cloudflare bypass; excludes Cloudflare-403 blender.org, WAF-403 epicgames.com, live-404 ubisoft.com The Crew (replaced by Wayback 20231215000000id_), timed-out live gnu.org thegnuproject.html (replaced by Wayback 20241201000000id_), Wayback-403 truecrypt.sourceforge.net, Akamai-timeout minecraft.net, and wrong SEC CIK 0000865752. Academic economic research only; never investment advice."
+
+- id: software-monetization-forensics-sources
+  name: "Ring 2C Monetization & Perpetual-to-Subscription Switch Forensics Sources (1969-2026+)"
+  tier: A4
+  ring: "2C"
+  auth_mode: none
+  format: "OpenAlex CC0 JSON + SEC EDGAR 10-K/8-K HTML + EC Presscorner JSON API + Static HTML + Wayback id_ HTML"
+  license_spdx: "CC0-1.0"
+  endpoint_or_url: "https://api.openalex.org/works/W2063515507"
+  canonical_targets: ["sources"]
+  refresh_cadence: quarterly
+  caveats: "Zero-auth P10.06 monetization forensics source registry backing 63 isolated HTTP 200 non-bare-root non-SPA src-p1006-* metadata_only sources (32 DOI-locked OpenAlex CC0 works 1972-2025, 16 immutable historical SEC EDGAR 10-K/8-K HTML filings without Range headers, and 15 official/regulatory/Wayback id_ documents incl. EC Presscorner JSON API IP/23/3777). Reserves data.sec.gov/api/xbrl/companyfacts/ strictly for P11.01 (enforced in Pass 4bx). Uses p1006- cache slugs inside shared pacing buckets. Excludes 7 already-canonical OpenAlex duplicates, bans 8 caught wrong-paper DOI traps, and performs zero WAF/CAPTCHA/Cloudflare bypass (WAF-403 ftc.gov and timed-out blog.unity.com grounded via Wayback id_ captures; investors.broadcom.com and investors.autodesk.com excluded). Academic economic research only; never investment advice."

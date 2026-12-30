@@ -20218,6 +20218,355 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     }
   }
 
+  // Pass 4bx: Ring 2C P10.06 Software Monetization & Perpetual-to-Subscription Switch Forensics (6 guards)
+  const p4bxSources = parsed.sources.filter(
+    (r) => typeof r.source_id === 'string' && r.source_id.startsWith('src-p1006-')
+  )
+  const p4bxFindings = parsed.synthesis_findings.filter((r) => r.step_id === 'P10.06')
+  if (p4bxSources.length > 0 || p4bxFindings.length > 0) {
+    const p4bxHexShaRe = /^[0-9a-f]{64}$/
+    const p4bxRepeatedShaRe = /^(.)\1{63}$/
+    const p4bxBashDollarRe = /(?:^|[\s(])[+-]?\.\d+[BMKT]\b/
+    const p4bxLocalUriRe = /file:\/\/\/(?:Users|home)\//i
+    const p4bxAdviceRe =
+      /\b(?:buy rating|price target|strong buy|guaranteed return|stock pick|portfolio recommendation)\b|(?<!\b(?:not|never|no|nor)\s+)(?<!\b(?:financial|trading)\s+or\s+)(?<!non-)\b(?:financial|investment)\s+advice\b/i
+    const p4bxSecArchiveRe = /^https:\/\/www\.sec\.gov\/Archives\/edgar\/data\/\d+\//
+    const p4bxRequiredMechs = [
+      'mech-digital-ownership-erosion-sovereign-software-backlash',
+      'mech-marginal-code-collapse-saas-oversupply-loop'
+    ] as const
+    const p4bxRequiredAnchors = [
+      'IBM',
+      'Creative Cloud',
+      'Office 365',
+      'Autodesk',
+      'Broadcom',
+      'Unity',
+      'Counter-Evidence',
+      'Falsification'
+    ] as const
+
+    const p4bxCitedIds = new Set<string>()
+    const p4bxUrlCounts = new Map<string, number>()
+    for (const s of parsed.sources) {
+      const u = typeof s.canonical_url === 'string' ? s.canonical_url : ''
+      if (u) p4bxUrlCounts.set(u, (p4bxUrlCounts.get(u) ?? 0) + 1)
+    }
+
+    // Guard 2 & Guard 3: Paper XII Finding #106 isolation, epistemic hygiene & mechanism links
+    if (p4bxFindings.length === 0) {
+      errors.push({
+        pass: 'policy',
+        table: 'synthesis_findings',
+        location: loaded.synthesis_findings.filePath,
+        message: 'Pass 4bx Finding #106 violation: missing synthesis_findings entry for step_id="P10.06"'
+      })
+    }
+    for (const f of p4bxFindings) {
+      const fid = String(f.finding_id ?? '?')
+      const fLoc = `${loaded.synthesis_findings.filePath}#${fid}`
+      const fSrcIds = Array.isArray(f.source_ids) ? f.source_ids.filter((v): v is string => typeof v === 'string') : []
+      if (fSrcIds.length === 0) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: `${fLoc}.source_ids`,
+          message: `Pass 4bx Finding #106 violation: "${fid}" has empty source_ids`
+        })
+      }
+      for (const sid of fSrcIds) {
+        if (!sid.startsWith('src-p1006-')) {
+          errors.push({
+            pass: 'policy',
+            table: 'synthesis_findings',
+            location: `${fLoc}.source_ids`,
+            message: `Pass 4bx Finding #106 isolation violation: non-src-p1006-* citation "${sid}" bleeds across adapters`
+          })
+        } else {
+          p4bxCitedIds.add(sid)
+        }
+      }
+      const baseline = typeof f.baseline_or_prior_refuted === 'string' ? f.baseline_or_prior_refuted.trim() : ''
+      const counter = typeof f.counter_evidence_and_limits === 'string' ? f.counter_evidence_and_limits.trim() : ''
+      const falsify = typeof f.falsification_trigger === 'string' ? f.falsification_trigger.trim() : ''
+      if (baseline.length < 20 || counter.length < 120 || falsify.length < 80) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: fLoc,
+          message: `Pass 4bx Finding #106 depth violation: "${fid}" requires baseline>=20 (${baseline.length}), counter>=120 (${counter.length}), falsification>=80 (${falsify.length})`
+        })
+      }
+      const fMechs = new Set(
+        Array.isArray(f.linked_mechanism_ids)
+          ? f.linked_mechanism_ids.filter((v): v is string => typeof v === 'string')
+          : []
+      )
+      for (const reqMech of p4bxRequiredMechs) {
+        if (!fMechs.has(reqMech)) {
+          errors.push({
+            pass: 'policy',
+            table: 'synthesis_findings',
+            location: `${fLoc}.linked_mechanism_ids`,
+            message: `Pass 4bx Finding #106 mechanism link violation: missing "${reqMech}"`
+          })
+        }
+      }
+      for (const [field, val] of [
+        ['title', f.title],
+        ['headline_claim', f.headline_claim],
+        ['quantitative_effect_summary', f.quantitative_effect_summary],
+        ['baseline_or_prior_refuted', f.baseline_or_prior_refuted],
+        ['counter_evidence_and_limits', f.counter_evidence_and_limits],
+        ['falsification_trigger', f.falsification_trigger]
+      ] as const) {
+        if (typeof val !== 'string') continue
+        if (p4bxAdviceRe.test(val)) {
+          errors.push({
+            pass: 'policy',
+            table: 'synthesis_findings',
+            location: `${fLoc}.${field}`,
+            message: `Pass 4bx Finding #106 non-investment-advice violation in "${field}"`
+          })
+        }
+        if (p4bxBashDollarRe.test(val)) {
+          errors.push({
+            pass: 'policy',
+            table: 'synthesis_findings',
+            location: `${fLoc}.${field}`,
+            message: `Pass 4bx Finding #106 prose hygiene violation: bash-$-corrupted token in "${field}"`
+          })
+        }
+      }
+    }
+
+    // Guard 1: >= 63 src-p1006-* provenance, zero dup/bare-root/companyfacts URL, valid non-synthetic SHA, 100% linkage
+    if (p4bxSources.length < 63) {
+      errors.push({
+        pass: 'policy',
+        table: 'sources',
+        location: loaded.sources.filePath,
+        message: `Pass 4bx source count violation: expected >= 63 src-p1006-* sources, got ${p4bxSources.length}`
+      })
+    }
+    let p4bxSecValid = 0
+    for (const row of p4bxSources) {
+      const sid = String(row.source_id ?? '?')
+      const loc = `${loaded.sources.filePath}#${sid}`
+      const url = typeof row.canonical_url === 'string' ? row.canonical_url : ''
+      if ((p4bxUrlCounts.get(url) ?? 0) > 1) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4bx duplicate canonical_url violation: "${url}" appears more than once in sources`
+        })
+      }
+      if (url.includes('data.sec.gov/api/xbrl/companyfacts/')) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4bx P11.01 companyfacts reservation violation: "${url}" must stay reserved for P11.01`
+        })
+      }
+      try {
+        const parsedUrl = new URL(url)
+        if (parsedUrl.pathname === '/') {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message: `Pass 4bx bare-root URL violation: "${url}" has pathname="/"`
+          })
+        }
+      } catch {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4bx invalid canonical_url violation: "${url}"`
+        })
+      }
+      let hasValidSha = false
+      if (typeof row.content_sha256 !== 'string' || !p4bxHexShaRe.test(row.content_sha256)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4bx SHA-256 format violation on "${sid}": expected lowercase 64-hex content_sha256`
+        })
+      } else if (p4bxRepeatedShaRe.test(row.content_sha256)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4bx repeated-char SHA violation on "${sid}"`
+        })
+      } else {
+        const syntheticHash = createHash('sha256')
+          .update(
+            JSON.stringify({
+              canonical_url: row.canonical_url,
+              source_kind: row.source_kind,
+              title: row.title,
+              authors_or_org: row.authors_or_org,
+              published_at: row.published_at
+            })
+          )
+          .digest('hex')
+        if (row.content_sha256 === syntheticHash) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message:
+              'Pass 4bx zero-synthetic-JSON-SHA guard violation: content_sha256 matches synthetic JSON.stringify metadata hash'
+          })
+        } else {
+          hasValidSha = true
+        }
+      }
+      const mode = String(row.storage_mode ?? '')
+      const spdx = String(row.license_spdx ?? '')
+      const allowedMode =
+        mode === 'metadata_only' ||
+        mode === 'structured_digest_only' ||
+        (mode === 'full_markdown_snapshot' && PERMISSIVE_SNAPSHOT_SET.has(spdx))
+      if (!allowedMode) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4bx storage_mode violation: "${sid}" has disallowed storage_mode="${mode}" with license_spdx="${spdx}"`
+        })
+      }
+      if (!p4bxCitedIds.has(sid)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4bx zero-unreferenced src-p1006-* linkage violation: "${sid}" is not cited in Finding #106`
+        })
+      }
+      if (sid.startsWith('src-p1006-sec-') && p4bxSecArchiveRe.test(url) && hasValidSha) {
+        p4bxSecValid += 1
+      }
+    }
+
+    // Guard 6: >= 16 immutable historical SEC EDGAR archive filings with valid SHA-256
+    if (p4bxSecValid < 16) {
+      errors.push({
+        pass: 'policy',
+        table: 'sources',
+        location: loaded.sources.filePath,
+        message: `Pass 4bx SEC primary filing integrity violation: expected >= 16 valid immutable archive filings, got ${p4bxSecValid}`
+      })
+    }
+
+    // Guard 4: Dossier lock (>= 6,000B, required anchors, clean encoding/hygiene/advice/portability)
+    const p4bxDossierRel = 'content/software/monetization-and-subscription-transitions.md'
+    const p4bxDossierAbs = join(rootDir, p4bxDossierRel)
+    if (!existsSync(p4bxDossierAbs)) {
+      errors.push({
+        pass: 'policy',
+        table: 'sources',
+        location: p4bxDossierRel,
+        message: `Pass 4bx dossier lock violation: missing "${p4bxDossierRel}"`
+      })
+    } else {
+      const text = readFileSync(p4bxDossierAbs, 'utf-8')
+      if (Buffer.byteLength(text, 'utf-8') < 6000) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: p4bxDossierRel,
+          message: `Pass 4bx dossier size violation: "${p4bxDossierRel}" is under 6,000 bytes`
+        })
+      }
+      for (const anchor of p4bxRequiredAnchors) {
+        if (!text.includes(anchor)) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: p4bxDossierRel,
+            message: `Pass 4bx dossier anchor violation: "${p4bxDossierRel}" missing required anchor "${anchor}"`
+          })
+        }
+      }
+      if (p4bxLocalUriRe.test(text)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: p4bxDossierRel,
+          message: `Pass 4bx dossier portability violation: local file:// URI in "${p4bxDossierRel}"`
+        })
+      }
+      if (text.includes('\uFFFD')) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: p4bxDossierRel,
+          message: `Pass 4bx dossier encoding violation: U+FFFD in "${p4bxDossierRel}"`
+        })
+      }
+      for (let i = 0; i < text.length; i += 1) {
+        const code = text.charCodeAt(i)
+        if ((code >= 0 && code <= 8) || code === 11 || code === 12 || (code >= 14 && code <= 31)) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: p4bxDossierRel,
+            message: `Pass 4bx dossier encoding violation: control char 0x${code.toString(16)} in "${p4bxDossierRel}"`
+          })
+          break
+        }
+      }
+      if (p4bxBashDollarRe.test(text)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: p4bxDossierRel,
+          message: `Pass 4bx dossier prose hygiene violation: bash-$-corrupted token in "${p4bxDossierRel}"`
+        })
+      }
+      if (p4bxAdviceRe.test(text)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: p4bxDossierRel,
+          message: `Pass 4bx dossier non-investment-advice violation: banned advice phrase in "${p4bxDossierRel}"`
+        })
+      }
+    }
+
+    // Guard 5: Prerequisite non-regression lock
+    if (parsed.software_product_cohort.length < 296) {
+      errors.push({
+        pass: 'policy',
+        table: 'software_product_cohort',
+        location: loaded.software_product_cohort.filePath,
+        message: `Pass 4bx prerequisite regression: expected >= 296 software_product_cohort rows, got ${parsed.software_product_cohort.length}`
+      })
+    }
+    if (parsed.software_supply_series.length < 1004) {
+      errors.push({
+        pass: 'policy',
+        table: 'software_supply_series',
+        location: loaded.software_supply_series.filePath,
+        message: `Pass 4bx prerequisite regression: expected >= 1004 software_supply_series rows, got ${parsed.software_supply_series.length}`
+      })
+    }
+    if (parsed.orgs.length < 559) {
+      errors.push({
+        pass: 'policy',
+        table: 'orgs',
+        location: loaded.orgs.filePath,
+        message: `Pass 4bx prerequisite regression: expected >= 559 orgs rows, got ${parsed.orgs.length}`
+      })
+    }
+  }
+
   const totalRows = Object.values(counts).reduce((acc, n) => acc + n, 0)
 
   return {
