@@ -18,6 +18,8 @@ export const RING2B_FORECAST_DOMAINS = [
 
 export const RING3C_FORECAST_DOMAINS = ['cognitive_bandwidth_and_bci'] as const
 
+export const RING3D_FORECAST_DOMAINS = ['power_equilibria_and_coordination'] as const
+
 export const FORECAST_DOMAINS = [
   'macro_regime',
   'computer_use_agentic_security',
@@ -26,7 +28,8 @@ export const FORECAST_DOMAINS = [
   'capex_credit_equity_gpu_cycle',
   'macro_tfp_and_labor',
   ...RING2B_FORECAST_DOMAINS,
-  ...RING3C_FORECAST_DOMAINS
+  ...RING3C_FORECAST_DOMAINS,
+  ...RING3D_FORECAST_DOMAINS
 ] as const
 
 export const FORECAST_HORIZON_BUCKETS = [
@@ -228,9 +231,50 @@ export interface CognitionForecastSlice {
   }
 }
 
+export interface PowerEquilibriaForecastSlice {
+  readonly totals: {
+    readonly totalRows: number
+    readonly preregisteredCount: number
+    readonly externalBaselineCount: number
+    readonly resolvedCount: number
+    readonly unresolvedCount: number
+    readonly shaVerifiedSources: number
+    readonly nullShaSources: number
+    readonly domainsPopulatedCount: number
+  }
+  readonly byHorizonBucket: readonly {
+    readonly horizonBucket: string
+    readonly preregisteredCount: number
+    readonly externalBaselineCount: number
+    readonly resolvedCount: number
+  }[]
+  readonly retrospectivePowerCalibration: {
+    readonly resolvedCount: number
+    readonly meanBrier: number | null
+    readonly meanLogLoss: number | null
+    readonly baseRate: number | null
+    readonly brierSkillScore: number | null
+    readonly murphyExact: MurphyDecomposition | null
+    readonly qualitativeSensitivity: readonly QualitativeSensitivityPoint[]
+  }
+  readonly pairedPowerDivergence: readonly BaselineDivergenceEntry[]
+  readonly liveRing3dAnchors: {
+    readonly equilibriaCaseCount: number
+    readonly powerEssLockInCount: number
+    readonly cooperativeCommonsCount: number
+    readonly contestedMixedCount: number
+    readonly neuromodulatoryCircuitCount: number
+    readonly netOffBsDealCount: number
+    readonly stanceShiftCount: number
+    readonly stanceReversalCount: number
+    readonly chinaParallelNodeCount: number
+    readonly chinaDomesticGlobalShare2026Q2Pct: number | null
+  }
+}
+
 export interface ForecastScorerReport {
   readonly stepId: 'P4.32'
-  readonly schemaVersion: 'v3-ring3c'
+  readonly schemaVersion: 'v4-ring3d'
   readonly antiPoolingPolicy: string
   readonly nonInvestmentAdviceNotice: string
   readonly totals: {
@@ -292,6 +336,7 @@ export interface ForecastScorerReport {
   }
   readonly roboticsSlice: RoboticsForecastSlice
   readonly cognitionSlice: CognitionForecastSlice
+  readonly powerEquilibriaSlice: PowerEquilibriaForecastSlice
 }
 
 const roundTo = (val: number, digits: number): number => {
@@ -827,9 +872,39 @@ export const scoreForecasts = (dbPath: string): ForecastScorerReport => {
       )
       .get()
 
+    const powerRows = db.query<ForecastScorecardRow, []>('SELECT * FROM v_power_equilibria_forecast_scorecard').all()
+    const powerByHorizonBucket = FORECAST_HORIZON_BUCKETS.map((horizonBucket) => {
+      const subset = powerRows.filter((r) => r.horizon_bucket === horizonBucket)
+      return {
+        horizonBucket,
+        preregisteredCount: subset.filter((r) => r.is_preregistered === 1).length,
+        externalBaselineCount: subset.filter((r) => r.is_preregistered === 0).length,
+        resolvedCount: subset.filter((r) => r.is_resolved === 1).length
+      }
+    })
+    const powerResolved = powerRows.filter((r) => r.is_resolved === 1 && r.outcome_resolved !== null)
+    const powerPairs = powerResolved.map((r) => ({
+      p: r.probability_0_to_1,
+      y: (r.outcome_resolved ?? 0) as 0 | 1
+    }))
+    const pwrMurphyExact = powerPairs.length > 0 ? computeMurphyDecomposition(powerPairs, 'exact') : null
+    const pwrMeanBrier = pwrMurphyExact ? pwrMurphyExact.meanBrier : null
+    const pwrBaseRate = pwrMurphyExact ? pwrMurphyExact.baseRate : null
+    const pwrMeanLogLoss =
+      powerPairs.length > 0
+        ? roundTo(powerPairs.reduce((acc, item) => acc + computeLogLoss(item.p, item.y), 0) / powerPairs.length, 6)
+        : null
+    const pwrBss =
+      pwrMeanBrier !== null && pwrBaseRate !== null ? computeBrierSkillScore(pwrMeanBrier, pwrBaseRate) : null
+    const chinaShareRow = db
+      .query<{ cn_global_pct: number | null }, []>(
+        'SELECT MAX(china_domestic_share_of_global_pct) AS cn_global_pct FROM v_china_parallel_stack_audit'
+      )
+      .get()
+
     const report: ForecastScorerReport = {
       stepId: 'P4.32',
-      schemaVersion: 'v3-ring3c',
+      schemaVersion: 'v4-ring3d',
       antiPoolingPolicy:
         'ZERO_CROSS_HORIZON_GRAND_MEAN: Never pool probabilities across incompatible forecast domains, event definitions, or horizons. Compare external baselines strictly via paired question_cluster_id spreads and compute Murphy/Brier metrics solely over resolved outcomes.',
       nonInvestmentAdviceNotice:
@@ -970,6 +1045,51 @@ export const scoreForecasts = (dbPath: string): ForecastScorerReport => {
           embodiedInterventionDisclosedCount: countOf(
             'SELECT COUNT(*) AS c FROM v_embodied_vla_landscape WHERE human_intervention_rate_pct IS NOT NULL'
           )
+        }
+      },
+      powerEquilibriaSlice: {
+        totals: {
+          totalRows: powerRows.length,
+          preregisteredCount: powerRows.filter((r) => r.is_preregistered === 1).length,
+          externalBaselineCount: powerRows.filter((r) => r.is_preregistered === 0).length,
+          resolvedCount: powerRows.filter((r) => r.is_resolved === 1).length,
+          unresolvedCount: powerRows.filter((r) => r.is_resolved === 0).length,
+          shaVerifiedSources: powerRows.filter((r) => r.source_sha256 !== null).length,
+          nullShaSources: powerRows.filter((r) => r.source_sha256 === null).length,
+          domainsPopulatedCount: powerRows.length > 0 ? 1 : 0
+        },
+        byHorizonBucket: powerByHorizonBucket,
+        retrospectivePowerCalibration: {
+          resolvedCount: powerResolved.length,
+          meanBrier: pwrMeanBrier,
+          meanLogLoss: pwrMeanLogLoss,
+          baseRate: pwrBaseRate,
+          brierSkillScore: pwrBss !== null ? roundTo(pwrBss, 6) : null,
+          murphyExact: pwrMurphyExact,
+          qualitativeSensitivity: computeQualitativeSensitivitySweep(powerResolved)
+        },
+        pairedPowerDivergence: computeBaselineDivergence(powerRows),
+        liveRing3dAnchors: {
+          equilibriaCaseCount: countOf('SELECT COUNT(*) AS c FROM v_power_equilibria_panel'),
+          powerEssLockInCount: countOf(
+            "SELECT COUNT(*) AS c FROM v_power_equilibria_panel WHERE equilibrium_polarity = 'power_ess_lock_in'"
+          ),
+          cooperativeCommonsCount: countOf(
+            "SELECT COUNT(*) AS c FROM v_power_equilibria_panel WHERE equilibrium_polarity = 'cooperative_or_commons_equilibrium'"
+          ),
+          contestedMixedCount: countOf(
+            "SELECT COUNT(*) AS c FROM v_power_equilibria_panel WHERE equilibrium_polarity = 'contested_mixed_regime'"
+          ),
+          neuromodulatoryCircuitCount: countOf('SELECT COUNT(*) AS c FROM v_neuromodulatory_loops'),
+          netOffBsDealCount: countOf(
+            'SELECT COUNT(*) AS c FROM structured_financing_deals WHERE include_in_net_off_bs_sum = 1'
+          ),
+          stanceShiftCount: countOf('SELECT COUNT(*) AS c FROM v_figure_stance_shifts'),
+          stanceReversalCount: countOf(
+            "SELECT COUNT(*) AS c FROM v_figure_stance_shifts WHERE revealed_action_alignment = 'reversed_or_diverged'"
+          ),
+          chinaParallelNodeCount: countOf('SELECT COUNT(*) AS c FROM v_china_parallel_stack_audit'),
+          chinaDomesticGlobalShare2026Q2Pct: chinaShareRow?.cn_global_pct ?? null
         }
       }
     }

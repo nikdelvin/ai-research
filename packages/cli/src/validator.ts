@@ -16358,6 +16358,659 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     }
   }
 
+  // Pass 4bq: Ring 3D P9.06 power_equilibria_and_coordination pre-registered forecasts, src-p906-* provenance,
+  // Paper XII Finding #100 isolation, monograph hygiene & prerequisite non-regression (7 mechanical guards).
+  const ring3dForecastDomain = 'power_equilibria_and_coordination'
+  const ring3dForecasts = parsed.forecasts.filter((r) => r.forecast_domain === ring3dForecastDomain)
+  if (ring3dForecasts.length > 0) {
+    const p4bqPopMythRe =
+      /\btriune brain\b|\breptilian brain\b|\blizard brain\b|\bdopamine detox\b|\bdopamine hit\b|\bchemical imbalance\b|\bcuddle hormone\b|\blove hormone\b|\bpleasure molecule\b|\bhappy hormone\b|\balpha male\b|left[- ]brain\s*\/\s*right[- ]brain|\b10%\s+of\s+the\s+brain\b|\bphrenology\b/i
+    const p4bqGoldwaterRe = /\bnarcissist(?:ic|ism)?\b|\bsociopath(?:ic|y)?\b|\bpsychopath(?:ic|y)?\b|\bbipolar\b/i
+    const p4bqAdviceRe = /\binvestment advice\b/i
+    const p4bqHexShaRe = /^[0-9a-f]{64}$/
+    const p4bqForwardBuckets = ['2027_2028', '2029_2030', '2031_2035', '2036_2040_plus'] as const
+    const p4bqQuarantinedMcRe = /\b(?:39163|38418)\b/
+
+    const r3dPrereg = ring3dForecasts.filter((r) => r.forecaster_type === 'ai_research_preregistered')
+    const r3dExternal = ring3dForecasts.filter((r) => r.forecaster_type !== 'ai_research_preregistered')
+    const r3dExternalTypes = new Set(r3dExternal.map((r) => String(r.forecaster_type ?? '')))
+
+    // Guard 1: Portfolio depth, 4 forward horizon buckets & >= 3 external forecaster_types
+    if (r3dPrereg.length < 16) {
+      errors.push({
+        pass: 'policy',
+        table: 'forecasts',
+        location: loaded.forecasts.filePath,
+        message: `Pass 4bq P9.06 portfolio violation: expected >= 16 ai_research_preregistered rows in ${ring3dForecastDomain}, got ${r3dPrereg.length}`
+      })
+    }
+    for (const bucket of p4bqForwardBuckets) {
+      if (!r3dPrereg.some((r) => r.horizon_bucket === bucket)) {
+        errors.push({
+          pass: 'policy',
+          table: 'forecasts',
+          location: loaded.forecasts.filePath,
+          message: `Pass 4bq P9.06 horizon coverage violation: forward bucket "${bucket}" requires >= 1 ai_research_preregistered row`
+        })
+      }
+    }
+    if (r3dExternal.length < 8 || r3dExternalTypes.size < 3) {
+      errors.push({
+        pass: 'policy',
+        table: 'forecasts',
+        location: loaded.forecasts.filePath,
+        message: `Pass 4bq P9.06 external baseline violation: expected >= 8 external rows (got ${r3dExternal.length}) across >= 3 distinct forecaster_types (got ${r3dExternalTypes.size})`
+      })
+    }
+
+    // Guard 2 & Guard 4 (preregistered): unique cluster, null issuer, linkage, strict band
+    const r3dPreregClusters = new Map<string, string>()
+    for (const row of r3dPrereg) {
+      const fid = String(row.forecast_id ?? '?')
+      const loc = `${loaded.forecasts.filePath}#${fid}`
+      const cluster = typeof row.question_cluster_id === 'string' ? row.question_cluster_id.trim() : ''
+      if (!cluster) {
+        errors.push({
+          pass: 'policy',
+          table: 'forecasts',
+          location: loc,
+          message:
+            'Pass 4bq P9.06 cluster violation: ai_research_preregistered row requires non-null question_cluster_id'
+        })
+      } else if (r3dPreregClusters.has(cluster)) {
+        errors.push({
+          pass: 'policy',
+          table: 'forecasts',
+          location: loc,
+          message: `Pass 4bq P9.06 cluster violation: duplicate question_cluster_id "${cluster}" (also on "${r3dPreregClusters.get(cluster)}")`
+        })
+      } else {
+        r3dPreregClusters.set(cluster, fid)
+      }
+      if (row.issuer_org_id !== null) {
+        errors.push({
+          pass: 'policy',
+          table: 'forecasts',
+          location: loc,
+          message: `Pass 4bq P9.06 preregistered issuer violation: "${fid}" ai_research_preregistered row requires issuer_org_id=null (got ${String(row.issuer_org_id)})`
+        })
+      }
+      const linkedBlockers = Array.isArray(row.linked_blocker_ids) ? row.linked_blocker_ids : []
+      const linkedRegimes = Array.isArray(row.linked_regime_ids) ? row.linked_regime_ids : []
+      if (linkedBlockers.length < 1 || linkedRegimes.length < 1) {
+        errors.push({
+          pass: 'policy',
+          table: 'forecasts',
+          location: loc,
+          message: `Pass 4bq P9.06 linkage violation: "${fid}" requires >= 1 linked_blocker_ids (got ${linkedBlockers.length}) and >= 1 linked_regime_ids (got ${linkedRegimes.length})`
+        })
+      }
+      const pLow = typeof row.probability_low_0_to_1 === 'number' ? row.probability_low_0_to_1 : null
+      const pMid = typeof row.probability_0_to_1 === 'number' ? row.probability_0_to_1 : Number.NaN
+      const pHigh = typeof row.probability_high_0_to_1 === 'number' ? row.probability_high_0_to_1 : null
+      if (pLow === null || pHigh === null || !(pLow < pMid && pMid < pHigh)) {
+        errors.push({
+          pass: 'policy',
+          table: 'forecasts',
+          location: loc,
+          message: `Pass 4bq P9.06 probability band violation: "${fid}" requires strict low < prob < high (got low=${String(pLow)}, prob=${String(pMid)}, high=${String(pHigh)})`
+        })
+      }
+    }
+
+    // External baselines linkage, band & paired clusters
+    const r3dPairedClusters = new Set<string>()
+    for (const row of r3dExternal) {
+      const fid = String(row.forecast_id ?? '?')
+      const loc = `${loaded.forecasts.filePath}#${fid}`
+      const cluster = typeof row.question_cluster_id === 'string' ? row.question_cluster_id.trim() : ''
+      if (cluster && r3dPreregClusters.has(cluster)) {
+        r3dPairedClusters.add(cluster)
+      }
+      const linkedBlockers = Array.isArray(row.linked_blocker_ids) ? row.linked_blocker_ids : []
+      const linkedRegimes = Array.isArray(row.linked_regime_ids) ? row.linked_regime_ids : []
+      if (linkedBlockers.length < 1 || linkedRegimes.length < 1) {
+        errors.push({
+          pass: 'policy',
+          table: 'forecasts',
+          location: loc,
+          message: `Pass 4bq P9.06 external linkage violation: "${fid}" requires >= 1 linked_blocker_ids (got ${linkedBlockers.length}) and >= 1 linked_regime_ids (got ${linkedRegimes.length})`
+        })
+      }
+      const pLow = typeof row.probability_low_0_to_1 === 'number' ? row.probability_low_0_to_1 : null
+      const pMid = typeof row.probability_0_to_1 === 'number' ? row.probability_0_to_1 : Number.NaN
+      const pHigh = typeof row.probability_high_0_to_1 === 'number' ? row.probability_high_0_to_1 : null
+      const isMetaculus = row.forecaster_type === 'metaculus_community'
+      if ((pLow === null) !== (pHigh === null)) {
+        errors.push({
+          pass: 'policy',
+          table: 'forecasts',
+          location: loc,
+          message: `Pass 4bq P9.06 external probability band violation: "${fid}" forbids partial one-sided band (got low=${String(pLow)}, prob=${String(pMid)}, high=${String(pHigh)})`
+        })
+      } else if (pLow === null && pHigh === null) {
+        if (!isMetaculus) {
+          errors.push({
+            pass: 'policy',
+            table: 'forecasts',
+            location: loc,
+            message: `Pass 4bq P9.06 external probability band violation: "${fid}" null band allowed only for forecaster_type="metaculus_community" (got "${String(row.forecaster_type)}")`
+          })
+        }
+      } else if (pLow !== null && pHigh !== null) {
+        const validBand = isMetaculus ? pLow <= pMid && pMid <= pHigh : pLow < pMid && pMid < pHigh
+        if (!validBand) {
+          errors.push({
+            pass: 'policy',
+            table: 'forecasts',
+            location: loc,
+            message: `Pass 4bq P9.06 external probability band violation: "${fid}" invalid band (got low=${String(pLow)}, prob=${String(pMid)}, high=${String(pHigh)})`
+          })
+        }
+      }
+    }
+    if (r3dPairedClusters.size < 4) {
+      errors.push({
+        pass: 'policy',
+        table: 'forecasts',
+        location: loaded.forecasts.filePath,
+        message: `Pass 4bq P9.06 paired cluster violation: expected >= 4 paired preregistered-vs-external clusters, got ${r3dPairedClusters.size}`
+      })
+    }
+
+    // Guard 3: Balanced retrospective calibration (>= 2 resolved 0 AND >= 2 resolved 1)
+    const r3dResolved0 = ring3dForecasts.filter((r) => r.outcome_resolved === 0).length
+    const r3dResolved1 = ring3dForecasts.filter((r) => r.outcome_resolved === 1).length
+    if (r3dResolved0 < 2 || r3dResolved1 < 2) {
+      errors.push({
+        pass: 'policy',
+        table: 'forecasts',
+        location: loaded.forecasts.filePath,
+        message: `Pass 4bq P9.06 calibration balance violation: requires >= 2 outcome_resolved=0 (got ${r3dResolved0}) and >= 2 outcome_resolved=1 (got ${r3dResolved1})`
+      })
+    }
+
+    // Guard 4 (prose hygiene, source isolation & WAF-403 quarantine across all Ring 3D forecasts)
+    const r3dCitedSources = new Set<string>()
+    for (const row of ring3dForecasts) {
+      const fid = String(row.forecast_id ?? '?')
+      const loc = `${loaded.forecasts.filePath}#${fid}`
+      const sid = typeof row.source_id === 'string' ? row.source_id : ''
+      if (sid) {
+        r3dCitedSources.add(sid)
+        if (!sid.startsWith('src-p906-')) {
+          errors.push({
+            pass: 'policy',
+            table: 'forecasts',
+            location: loc,
+            message: `Pass 4bq P9.06 source-isolation violation: "${fid}" cites non-src-p906-* source "${sid}"`
+          })
+        }
+        if (p4bqQuarantinedMcRe.test(sid)) {
+          errors.push({
+            pass: 'policy',
+            table: 'forecasts',
+            location: loc,
+            message: `Pass 4bq P9.06 quarantined source violation: "${fid}" must not cite WAF-403 Metaculus question (${sid})`
+          })
+        }
+      }
+      for (const field of [
+        'question_text',
+        'resolution_threshold',
+        'resolution_criteria_summary',
+        'rationale_and_anchor_summary',
+        'counter_evidence_summary'
+      ] as const) {
+        const val = typeof row[field] === 'string' ? row[field] : ''
+        if (p4bqPopMythRe.test(val)) {
+          errors.push({
+            pass: 'policy',
+            table: 'forecasts',
+            location: `${loc}.${field}`,
+            message: `Pass 4bq anti-pop-science violation: banned pop-neuroscience cliché detected in "${field}"`
+          })
+        }
+        if (p4bqGoldwaterRe.test(val)) {
+          errors.push({
+            pass: 'policy',
+            table: 'forecasts',
+            location: `${loc}.${field}`,
+            message: `Pass 4bq Goldwater-Rule violation: banned clinical label detected in "${field}"`
+          })
+        }
+        if (p4bqAdviceRe.test(val)) {
+          errors.push({
+            pass: 'policy',
+            table: 'forecasts',
+            location: `${loc}.${field}`,
+            message: `Pass 4bq non-investment-advice violation: forbidden substring "investment advice" in "${field}"`
+          })
+        }
+        if (p4bdBashDollarRe.test(val)) {
+          errors.push({
+            pass: 'policy',
+            table: 'forecasts',
+            location: `${loc}.${field}`,
+            message: `Pass 4bq hygiene violation: bash-$-corrupted magnitude token detected in "${field}"`
+          })
+        }
+      }
+    }
+
+    // Guard 5: src-p906-* provenance, zero-dup/bare-root URL, non-synthetic SHA, Wave-2-safe storage & 100% linkage
+    const p4bqSources = parsed.sources.filter(
+      (r) => typeof r.source_id === 'string' && r.source_id.startsWith('src-p906-')
+    )
+    if (p4bqSources.length < 38) {
+      errors.push({
+        pass: 'policy',
+        table: 'sources',
+        location: loaded.sources.filePath,
+        message: `Pass 4bq P9.06 source count violation: expected >= 38 src-p906-* rows, got ${p4bqSources.length}`
+      })
+    }
+    const p4bqUrlOwners = new Map<string, string[]>()
+    for (const row of parsed.sources) {
+      const url = typeof row.canonical_url === 'string' ? row.canonical_url : ''
+      if (!url) continue
+      const arr = p4bqUrlOwners.get(url) ?? []
+      arr.push(String(row.source_id ?? '?'))
+      p4bqUrlOwners.set(url, arr)
+    }
+
+    // Guard 6: Paper XII Finding #100 (step_id === 'P9.06') isolation, cross-ring coverage & hygiene
+    const p4bqFindings = parsed.synthesis_findings.filter((r) => r.step_id === 'P9.06')
+    if (p4bqFindings.length === 0) {
+      errors.push({
+        pass: 'policy',
+        table: 'synthesis_findings',
+        location: loaded.synthesis_findings.filePath,
+        message: 'Pass 4bq P9.06 Paper XII finding violation: missing synthesis_findings entry with step_id="P9.06"'
+      })
+    }
+    const p4bqFindingSrcUnion = new Set<string>()
+    for (const row of p4bqFindings) {
+      const fid = String(row.finding_id ?? '?')
+      const loc = `${loaded.synthesis_findings.filePath}#${fid}`
+      if (row.finding_kind !== 'policy_or_macro_verdict') {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: `${loc}.finding_kind`,
+          message: `Pass 4bq P9.06 finding_kind violation: expected "policy_or_macro_verdict", got "${String(row.finding_kind)}"`
+        })
+      }
+      const srcIds = Array.isArray(row.source_ids)
+        ? row.source_ids.filter((v): v is string => typeof v === 'string')
+        : []
+      const nonP906 = srcIds.filter((s) => !s.startsWith('src-p906-'))
+      if (nonP906.length > 0) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: loc,
+          message: `Pass 4bq P9.06 source-isolation violation: finding cites non-src-p906-* source(s) ${JSON.stringify(nonP906)}`
+        })
+      }
+      for (const sid of srcIds) {
+        if (sid.startsWith('src-p906-')) p4bqFindingSrcUnion.add(sid)
+      }
+      const rings = Array.isArray(row.rings)
+        ? new Set(row.rings.filter((v): v is string => typeof v === 'string'))
+        : new Set<string>()
+      const otherRings = [...rings].filter((r) => r !== '3D')
+      if (!rings.has('3D') || otherRings.length < 2) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: `${loc}.rings`,
+          message: `Pass 4bq P9.06 cross-ring violation: rings must include "3D" and >= 2 other distinct rings (got ${JSON.stringify([...rings])})`
+        })
+      }
+      const paperIds = Array.isArray(row.paper_ids)
+        ? row.paper_ids.filter((v): v is string => typeof v === 'string')
+        : []
+      if (!paperIds.includes('paper_9') || !paperIds.includes('paper_12')) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: `${loc}.paper_ids`,
+          message: 'Pass 4bq P9.06 Paper XII linkage violation: paper_ids must include both "paper_9" and "paper_12"'
+        })
+      }
+      const mechIds = Array.isArray(row.linked_mechanism_ids)
+        ? row.linked_mechanism_ids.filter((v): v is string => typeof v === 'string')
+        : []
+      if (!mechIds.includes('mech-performative-niche-construction-power-ess')) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: `${loc}.linked_mechanism_ids`,
+          message:
+            'Pass 4bq P9.06 mechanism-link violation: finding must link "mech-performative-niche-construction-power-ess"'
+        })
+      }
+      const baseline = typeof row.baseline_or_prior_refuted === 'string' ? row.baseline_or_prior_refuted.trim() : ''
+      if (baseline.length < 20) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: `${loc}.baseline_or_prior_refuted`,
+          message: `Pass 4bq P9.06 baseline_or_prior_refuted violation: requires >= 20 chars (got ${baseline.length})`
+        })
+      }
+      const counterEv =
+        typeof row.counter_evidence_and_limits === 'string' ? row.counter_evidence_and_limits.trim() : ''
+      if (counterEv.length < 120) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: `${loc}.counter_evidence_and_limits`,
+          message: `Pass 4bq P9.06 counter-evidence length violation: requires >= 120 chars (got ${counterEv.length})`
+        })
+      }
+      const falsify = typeof row.falsification_trigger === 'string' ? row.falsification_trigger.trim() : ''
+      if (falsify.length < 80) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: `${loc}.falsification_trigger`,
+          message: `Pass 4bq P9.06 falsification_trigger length violation: requires >= 80 chars (got ${falsify.length})`
+        })
+      }
+      for (const field of [
+        'title',
+        'headline_claim',
+        'quantitative_effect_summary',
+        'baseline_or_prior_refuted',
+        'counter_evidence_and_limits',
+        'falsification_trigger'
+      ] as const) {
+        const val = typeof row[field] === 'string' ? row[field] : ''
+        if (p4bqPopMythRe.test(val)) {
+          errors.push({
+            pass: 'policy',
+            table: 'synthesis_findings',
+            location: `${loc}.${field}`,
+            message: `Pass 4bq anti-pop-science violation: banned pop-neuroscience cliché detected in "${field}"`
+          })
+        }
+        if (p4bqGoldwaterRe.test(val)) {
+          errors.push({
+            pass: 'policy',
+            table: 'synthesis_findings',
+            location: `${loc}.${field}`,
+            message: `Pass 4bq Goldwater-Rule violation: banned clinical label detected in "${field}"`
+          })
+        }
+        if (p4bqAdviceRe.test(val)) {
+          errors.push({
+            pass: 'policy',
+            table: 'synthesis_findings',
+            location: `${loc}.${field}`,
+            message: `Pass 4bq non-investment-advice violation: forbidden substring "investment advice" in "${field}"`
+          })
+        }
+        if (p4bdBashDollarRe.test(val)) {
+          errors.push({
+            pass: 'policy',
+            table: 'synthesis_findings',
+            location: `${loc}.${field}`,
+            message: `Pass 4bq finding hygiene violation: bash-$-corrupted magnitude token detected in "${field}"`
+          })
+        }
+      }
+    }
+
+    for (const row of p4bqSources) {
+      const sid = String(row.source_id ?? '?')
+      const loc = `${loaded.sources.filePath}#${sid}`
+      const url = typeof row.canonical_url === 'string' ? row.canonical_url : ''
+      const owners = p4bqUrlOwners.get(url) ?? []
+      if (owners.length > 1) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4bq P9.06 provenance violation: duplicate canonical_url "${url}" shared by ${owners.join(', ')}`
+        })
+      }
+      try {
+        if (new URL(url).pathname === '/') {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message: `Pass 4bq P9.06 provenance violation: bare-root canonical_url "${url}"`
+          })
+        }
+      } catch {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4bq P9.06 provenance violation: invalid canonical_url "${url}"`
+        })
+      }
+      if (row.content_sha256 === null) {
+        let hostname = ''
+        try {
+          hostname = new URL(url).hostname
+        } catch {
+          hostname = ''
+        }
+        if (hostname === 'api.openalex.org') {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message: `Pass 4bq P9.06 SHA-256 violation: "${sid}" on OpenAlex CC0 cannot have null content_sha256`
+          })
+        }
+      } else if (typeof row.content_sha256 !== 'string' || !p4bqHexShaRe.test(row.content_sha256)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4bq P9.06 SHA-256 format violation on "${sid}": expected lowercase 64-hex content_sha256`
+        })
+      } else {
+        if (p4bdRepeatedShaRe.test(row.content_sha256)) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message: `Pass 4bq P9.06 repeated-char SHA violation on "${sid}"`
+          })
+        }
+        const syntheticHash = createHash('sha256')
+          .update(
+            JSON.stringify({
+              canonical_url: row.canonical_url,
+              source_kind: row.source_kind,
+              title: row.title,
+              authors_or_org: row.authors_or_org,
+              published_at: row.published_at
+            })
+          )
+          .digest('hex')
+        if (row.content_sha256 === syntheticHash) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message:
+              'Pass 4bq P9.06 zero-synthetic-JSON-SHA guard violation: content_sha256 matches synthetic JSON.stringify metadata hash'
+          })
+        }
+      }
+      const mode = String(row.storage_mode ?? '')
+      const spdx = String(row.license_spdx ?? '')
+      const allowedMode =
+        mode === 'metadata_only' ||
+        mode === 'structured_digest_only' ||
+        (mode === 'full_markdown_snapshot' && PERMISSIVE_SNAPSHOT_SET.has(spdx))
+      if (!allowedMode) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4bq P9.06 storage_mode violation: "${sid}" has disallowed storage_mode="${mode}" with license_spdx="${spdx}"`
+        })
+      }
+      if (row.local_path !== null) {
+        const lp = String(row.local_path)
+        if (!lp.startsWith('content/sources/')) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message: `Pass 4bq P9.06 local_path violation: "${sid}" expected null (pre-W2) or content/sources/... path (got "${lp}")`
+          })
+        }
+      }
+      if (!r3dCitedSources.has(sid) && !p4bqFindingSrcUnion.has(sid)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4bq zero-unreferenced src-p906-* linkage violation: "${sid}" is not cited by any power_equilibria_and_coordination forecast or P9.06 finding`
+        })
+      }
+    }
+
+    // Guard 7: Monograph existence, size, encoding, hygiene, required anchors & prerequisite non-regression
+    const p4bqMonographRel = 'content/evolutionary-dynamics/preregistered-power-equilibria-forecasts.md'
+    const p4bqMonographAbs = join(rootDir, p4bqMonographRel)
+    if (!existsSync(p4bqMonographAbs)) {
+      errors.push({
+        pass: 'policy',
+        table: 'forecasts',
+        location: p4bqMonographRel,
+        message: `Pass 4bq P9.06 monograph lock violation: missing "${p4bqMonographRel}"`
+      })
+    } else {
+      const text = readFileSync(p4bqMonographAbs, 'utf-8')
+      if (Buffer.byteLength(text, 'utf-8') < 8000) {
+        errors.push({
+          pass: 'policy',
+          table: 'forecasts',
+          location: p4bqMonographRel,
+          message: `Pass 4bq P9.06 monograph size violation: "${p4bqMonographRel}" is under 8,000 bytes`
+        })
+      }
+      if (p4bdLocalUriRe.test(text)) {
+        errors.push({
+          pass: 'policy',
+          table: 'forecasts',
+          location: p4bqMonographRel,
+          message: `Pass 4bq P9.06 monograph portability violation: local file:// URI found in "${p4bqMonographRel}"`
+        })
+      }
+      if (text.includes('\uFFFD')) {
+        errors.push({
+          pass: 'policy',
+          table: 'forecasts',
+          location: p4bqMonographRel,
+          message: `Pass 4bq P9.06 monograph encoding violation: U+FFFD found in "${p4bqMonographRel}"`
+        })
+      }
+      for (let i = 0; i < text.length; i += 1) {
+        const code = text.charCodeAt(i)
+        if ((code >= 0 && code <= 8) || code === 11 || code === 12 || (code >= 14 && code <= 31)) {
+          errors.push({
+            pass: 'policy',
+            table: 'forecasts',
+            location: p4bqMonographRel,
+            message: `Pass 4bq P9.06 monograph encoding violation: disallowed control char 0x${code.toString(16)} in "${p4bqMonographRel}"`
+          })
+          break
+        }
+      }
+      if (p4bdBashDollarRe.test(text)) {
+        errors.push({
+          pass: 'policy',
+          table: 'forecasts',
+          location: p4bqMonographRel,
+          message: `Pass 4bq P9.06 monograph hygiene violation: bash-$-corrupted magnitude token in "${p4bqMonographRel}"`
+        })
+      }
+      if (p4bqPopMythRe.test(text)) {
+        errors.push({
+          pass: 'policy',
+          table: 'forecasts',
+          location: p4bqMonographRel,
+          message: `Pass 4bq anti-pop-science violation: banned pop-neuroscience cliché in "${p4bqMonographRel}"`
+        })
+      }
+      if (p4bqGoldwaterRe.test(text)) {
+        errors.push({
+          pass: 'policy',
+          table: 'forecasts',
+          location: p4bqMonographRel,
+          message: `Pass 4bq Goldwater-Rule violation: banned clinical label in "${p4bqMonographRel}"`
+        })
+      }
+      if (p4bqAdviceRe.test(text)) {
+        errors.push({
+          pass: 'policy',
+          table: 'forecasts',
+          location: p4bqMonographRel,
+          message: `Pass 4bq non-investment-advice violation: forbidden substring "investment advice" in "${p4bqMonographRel}"`
+        })
+      }
+      const lowerText = text.toLowerCase()
+      for (const anchor of [
+        'power_equilibria_and_coordination',
+        'Brier',
+        'Metaculus',
+        'Open-Weight',
+        'Treaty',
+        'Counter-Evidence',
+        'Falsification',
+        'P9.05'
+      ]) {
+        if (!lowerText.includes(anchor.toLowerCase())) {
+          errors.push({
+            pass: 'policy',
+            table: 'forecasts',
+            location: p4bqMonographRel,
+            message: `Pass 4bq P9.06 monograph anchor violation: missing required section anchor "${anchor}"`
+          })
+        }
+      }
+    }
+
+    if (parsed.niche_construction_equilibria.length !== 21) {
+      errors.push({
+        pass: 'policy',
+        table: 'niche_construction_equilibria',
+        location: loaded.niche_construction_equilibria.filePath,
+        message: `Pass 4bq P9.06 prerequisite non-regression violation: expected 21 niche_construction_equilibria rows, got ${parsed.niche_construction_equilibria.length}`
+      })
+    }
+    if (parsed.neuromodulatory_loops.length !== 10) {
+      errors.push({
+        pass: 'policy',
+        table: 'neuromodulatory_loops',
+        location: loaded.neuromodulatory_loops.filePath,
+        message: `Pass 4bq P9.06 prerequisite non-regression violation: expected 10 neuromodulatory_loops rows, got ${parsed.neuromodulatory_loops.length}`
+      })
+    }
+    const p4bqNetOffBsCount = parsed.structured_financing_deals.filter(
+      (r) => r.include_in_net_off_bs_sum === true
+    ).length
+    if (p4bqNetOffBsCount !== 8) {
+      errors.push({
+        pass: 'policy',
+        table: 'structured_financing_deals',
+        location: loaded.structured_financing_deals.filePath,
+        message: `Pass 4bq P9.06 anti-double-count violation: expected 8 structured_financing_deals with include_in_net_off_bs_sum === true, got ${p4bqNetOffBsCount}`
+      })
+    }
+  }
+
   const totalRows = Object.values(counts).reduce((acc, n) => acc + n, 0)
 
   return {

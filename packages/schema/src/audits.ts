@@ -97,7 +97,8 @@ export const ForecastDomainSchema = z.enum([
   'robotics_scaling_and_spof',
   'embodied_autonomy_and_workspace',
   'regional_unemployment_and_fiscal',
-  'cognitive_bandwidth_and_bci'
+  'cognitive_bandwidth_and_bci',
+  'power_equilibria_and_coordination'
 ])
 
 export const ForecastHorizonBucketSchema = z.enum([

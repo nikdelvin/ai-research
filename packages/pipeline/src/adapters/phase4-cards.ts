@@ -97,6 +97,8 @@ export const RING2B_FORECAST_DOMAINS: ReadonlySet<string> = new Set([
 
 export const RING3C_FORECAST_DOMAINS: ReadonlySet<string> = new Set(['cognitive_bandwidth_and_bci'])
 
+export const RING3D_FORECAST_DOMAINS: ReadonlySet<string> = new Set(['power_equilibria_and_coordination'])
+
 const isPhase4ClaimRow = (row: CanonicalRow): boolean =>
   (typeof row.issuer_org_id === 'string' && PHASE4_FRONTIER_CLAIM_ORGS.has(row.issuer_org_id)) ||
   row.claim_id === 'claim-tesla-optimus-20k-week'
@@ -288,7 +290,9 @@ export const computePhase4SourceIds = (rootDir: string): ReadonlySet<string> => 
       if (
         table === 'forecasts' &&
         typeof row.forecast_domain === 'string' &&
-        (RING2B_FORECAST_DOMAINS.has(row.forecast_domain) || RING3C_FORECAST_DOMAINS.has(row.forecast_domain))
+        (RING2B_FORECAST_DOMAINS.has(row.forecast_domain) ||
+          RING3C_FORECAST_DOMAINS.has(row.forecast_domain) ||
+          RING3D_FORECAST_DOMAINS.has(row.forecast_domain))
       ) {
         continue
       }
@@ -422,7 +426,9 @@ export const indexAllTableRefs = (rootDir: string): ReadonlyMap<string, Record<R
       if (
         table === 'forecasts' &&
         typeof row.forecast_domain === 'string' &&
-        (RING2B_FORECAST_DOMAINS.has(row.forecast_domain) || RING3C_FORECAST_DOMAINS.has(row.forecast_domain))
+        (RING2B_FORECAST_DOMAINS.has(row.forecast_domain) ||
+          RING3C_FORECAST_DOMAINS.has(row.forecast_domain) ||
+          RING3D_FORECAST_DOMAINS.has(row.forecast_domain))
       ) {
         continue
       }

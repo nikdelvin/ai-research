@@ -869,3 +869,15 @@
   canonical_targets: ["sources"]
   refresh_cadence: annual
   caveats: "Fetches 40 live-verified OpenAlex CC0 works (1970-2019) via direct zero-credit /works/W... endpoints paced at minIntervalMs=150 maxConcurrent=2 (preventing burst HTTP 429), enforcing historical date floor >= 1900-01-01 (preserving Price 1970, Schelling 1971, Lande 1976, Taylor & Jonker 1978, Granovetter 1978, Lazear & Rosen 1981), and excluding caught non-existent HTTP-404 DOI trap 10.2307/1803469 (attempted for Rosen 1981 AER). Strictly metadata_only records backing P9.05 analyzer, monograph, and Paper XII Finding #99."
+
+- id: evolutionary-forecasts-sources
+  name: "Ring 3D Power Equilibria, Open-Weight & Coordination Forecasts Source Corpus (OpenAlex CC0 + Official Statutes + Metaculus SSR)"
+  tier: A4
+  ring: "3D"
+  auth_mode: none
+  format: "OpenAlex CC0 Work JSON + Official Statutory HTML + Metaculus SSR HTML"
+  license_spdx: "CC0-1.0"
+  endpoint_or_url: "https://api.openalex.org/works"
+  canonical_targets: ["sources"]
+  refresh_cadence: quarterly
+  caveats: "Fetches 30 live-verified OpenAlex CC0 works (1950-2019, 72,864 cumulative citations) via direct zero-credit /works/W... endpoints paced at minIntervalMs=150 maxConcurrent=2 (enforcing >= 1900-01-01 floor and banning caught wrong-paper DOI traps 10.1093/oxrep/grad021 & 10.1111/j.1530-9134.2006.00112.x), 4 official statutory/antitrust/treaty HTML records (EUR-Lex (EU) 2024/1689, U.S. DOJ v. Google 2024, CA SB 53 2025, UN Global Digital Compact 2024; excludes HTTP-404 FTC AI-partnerships URL), and 6 live-paced Metaculus SSR HTML pages (minIntervalMs=2200 maxConcurrent=1, >100 KB & recency_weighted check; honestly excludes Cloudflare WAF-403 #39163 and #38418 without bypass). Strictly sources-only (local_path: null pending Wave 2 phase9-cards.ts) backing P9.06 forecasts, monograph, and Paper XII Finding #100."

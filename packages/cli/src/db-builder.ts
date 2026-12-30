@@ -5094,6 +5094,16 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
       FROM methodology_phase_metrics
       ORDER BY freeze_tag ASC, phase_number ASC
     `
+  },
+  {
+    name: 'v_power_equilibria_forecast_scorecard',
+    sql: `
+      CREATE VIEW v_power_equilibria_forecast_scorecard AS
+      SELECT *
+      FROM v_forecast_scorecard
+      WHERE forecast_domain = 'power_equilibria_and_coordination'
+      ORDER BY horizon_bucket ASC, resolution_date ASC, forecaster_type ASC, forecast_id ASC
+    `
   }
 ]
 

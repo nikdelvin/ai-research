@@ -122,7 +122,7 @@ Usage:
   bun run analyze:robot-labor [--json]                          Run Ring 2B P5.06 empirical causal robot-labor econometrics suite
   bun run analyze:robotics-tco [--json]                         Run Ring 2B P5.07 robot-FTE TCO breakeven & 8-sector S-curves suite
   bun run analyze:dual-front [--json]                           Run Ring 2B P5.08 dual-front cognitive+physical unemployment & OECD fiscal suite
-  bun run score-forecasts [--json]                              Run Ring 4 P4.32 + Ring 2B P5.09 + Ring 3C P8.06 forecast scorer (10 domains, Brier/Murphy, roboticsSlice, cognitionSlice)
+  bun run score-forecasts [--json]                              Run Ring 4 P4.32 + Ring 2B P5.09 + Ring 3C P8.06 + Ring 3D P9.06 forecast scorer (11 domains, Brier/Murphy, powerEquilibriaSlice)
   bun run analyze:people-network [--json]                       Run Ring 3B P6.04 interpersonal lineage, Brandes centrality & schism-reconsolidation graph suite
   bun run analyze:stance-shifts [--json]                        Run Ring 3B P6.05 longitudinal worldview evolution & stated-vs-revealed-preference audit suite
   bun run analyze:agency-structure [--json]                     Run Ring 3B P6.06 agency-vs-structure cross-ring synthesis & 8-case counterfactual suite
@@ -998,7 +998,7 @@ const main = async (): Promise<void> => {
       return
     }
     console.log(
-      '=== Ring 4 P4.32 + Ring 2B P5.09 + Ring 3C P8.06 Pre-Registered Forecast Set & Brier/Murphy Scorer (v3-ring3c) ==='
+      '=== Ring 4 P4.32 + Ring 2B P5.09 + Ring 3C P8.06 + Ring 3D P9.06 Pre-Registered Forecast Set & Brier/Murphy Scorer (v4-ring3d) ==='
     )
     console.log(`POLICY: ${report.antiPoolingPolicy}`)
     console.log(`NOTICE: ${report.nonInvestmentAdviceNotice}`)
@@ -1060,6 +1060,25 @@ const main = async (): Promise<void> => {
     )
     console.table(
       cs.pairedCognitionDivergence.map((d) => ({
+        cluster: d.questionClusterId,
+        prereg_p: d.preregisteredProb,
+        baseline_type: d.baselineForecasterType,
+        baseline_p: d.baselineProb,
+        delta: d.deltaPreregMinusBaseline,
+        resolved: d.baselineResolved
+      }))
+    )
+    const ps = report.powerEquilibriaSlice
+    console.log('--- Ring 3D Power Equilibria, Open-Weight & Coordination Forecast Slice (P9.06) ---')
+    console.log(
+      `Ring 3D rows: ${ps.totals.totalRows} (prereg=${ps.totals.preregisteredCount}, external=${ps.totals.externalBaselineCount}, resolved=${ps.totals.resolvedCount}) | Domains=${ps.totals.domainsPopulatedCount}/1 | SHA-ok=${ps.totals.shaVerifiedSources}, null-SHA=${ps.totals.nullShaSources}`
+    )
+    console.table(ps.byHorizonBucket)
+    console.log(
+      `Retrospective power-equilibria calibration: n=${ps.retrospectivePowerCalibration.resolvedCount}, baseRate=${ps.retrospectivePowerCalibration.baseRate}, meanBrier=${ps.retrospectivePowerCalibration.meanBrier}, meanLogLoss=${ps.retrospectivePowerCalibration.meanLogLoss}, BSS=${ps.retrospectivePowerCalibration.brierSkillScore}`
+    )
+    console.table(
+      ps.pairedPowerDivergence.map((d) => ({
         cluster: d.questionClusterId,
         prereg_p: d.preregisteredProb,
         baseline_type: d.baselineForecasterType,

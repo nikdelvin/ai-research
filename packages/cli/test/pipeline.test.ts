@@ -141,7 +141,12 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(existsSync(dbResult.dbPath)).toBe(true)
       expect(existsSync(dbResult.croissantPath)).toBe(true)
       expect(dbResult.ftsIndexedRows).toBeGreaterThanOrEqual(200)
-      expect(dbResult.viewsWritten.length).toBe(76)
+      expect(dbResult.viewsWritten.length).toBe(77)
+      expect(existsSync(join(tmpDist, 'views', 'v_power_equilibria_forecast_scorecard.json'))).toBe(true)
+      const pwFcstRows = JSON.parse(
+        readFileSync(join(tmpDist, 'views', 'v_power_equilibria_forecast_scorecard.json'), 'utf-8')
+      ) as { forecast_id: string }[]
+      expect(pwFcstRows.length).toBeGreaterThanOrEqual(26)
       expect(existsSync(join(tmpDist, 'views', 'v_methodology_sessions.json'))).toBe(true)
       expect(existsSync(join(tmpDist, 'views', 'v_methodology_phase_metrics.json'))).toBe(true)
       expect(existsSync(join(tmpDist, 'views', 'v_power_equilibria_panel.json'))).toBe(true)
@@ -12691,6 +12696,108 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       const rep = validateDataset(tmp)
       expect(rep.ok).toBe(false)
       expect(rep.errors.some((e) => e.message.includes('Pass 4bp P9.05 monograph lock violation'))).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  }, 30_000)
+
+  test('Pass 4bq (P9.06): hard-fails on <16 preregistered, missing forward horizon bucket, duplicate question_cluster_id, <2 resolved 0/1, degenerate band, pop-myth/Goldwater/advice prose, unlinked src-p906-*, Finding #100 bleed, and missing monograph', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p906-p4bq-'))
+    try {
+      copyRepoToTmp(tmp)
+
+      // (a) Append unreferenced src-p906-* source
+      const srcPath = join(tmp, 'data', 'observations', 'sources.jsonl')
+      const badSrc = {
+        source_id: 'src-p906-orphan-test',
+        source_kind: 'paper',
+        title: 'Unreferenced P9.06 Test Source',
+        authors_or_org: 'Test Author',
+        published_at: '2024-01-01',
+        captured_at: '2026-12-30T00:00:00Z',
+        canonical_url: 'https://api.openalex.org/works/W9999999906',
+        wayback_url: null,
+        license_spdx: 'CC0-1.0',
+        storage_mode: 'metadata_only',
+        content_sha256: 'c'.repeat(64).replace(/c$/, 'd'),
+        local_path: null,
+        citation_count: null,
+        citation_velocity_per_yr: null
+      }
+      writeFileSync(srcPath, `${readFileSync(srcPath, 'utf-8').trimEnd()}\n${JSON.stringify(badSrc)}\n`, 'utf-8')
+
+      // (b) Mutate forecasts.jsonl: drop 2036_2040_plus & enough preregistered rows (<16), duplicate cluster, degenerate band,
+      //     drop resolved=1 outcomes (<2), inject pop-myth/Goldwater/forbidden-advice prose & quarantined #39163
+      const fcstPath = join(tmp, 'data', 'audits', 'forecasts.jsonl')
+      const fcstRows = readFileSync(fcstPath, 'utf-8')
+        .split('\n')
+        .filter((l) => l.trim().length > 0)
+        .map((l) => JSON.parse(l) as Record<string, unknown>)
+
+      const kept = fcstRows.filter((r) => {
+        if (r.forecast_domain !== 'power_equilibria_and_coordination') return true
+        if (r.horizon_bucket === '2036_2040_plus') return false
+        if (r.forecast_id === 'fcst-pre-p9-nvidia-dc-share-70pct-2029') return false
+        if (r.forecast_id === 'fcst-retro-p9-un-gdc-adoption-2024') return false
+        if (r.forecast_id === 'fcst-retro-p9-mc-41336-openai-price-cut-2026') return false
+        if (r.forecast_id === 'fcst-retro-p9-mc-41343-nvda-china-gpu-2026') return false
+        return true
+      })
+      const r3dPreregs = kept.filter(
+        (r) =>
+          r.forecast_domain === 'power_equilibria_and_coordination' && r.forecaster_type === 'ai_research_preregistered'
+      )
+      if (r3dPreregs[0] && r3dPreregs[1]) {
+        r3dPreregs[1].question_cluster_id = r3dPreregs[0].question_cluster_id
+        r3dPreregs[0].probability_low_0_to_1 = r3dPreregs[0].probability_0_to_1
+        r3dPreregs[0].rationale_and_anchor_summary =
+          'Contains dopamine hit and psychopath investment advice and quarantined 39163 check.'
+        r3dPreregs[0].source_id = 'src-p906-mc-39163-quarantined'
+      }
+      writeFileSync(fcstPath, `${kept.map((r) => JSON.stringify(r)).join('\n')}\n`, 'utf-8')
+
+      // (c) Mutate Finding #100 with cross-phase source bleed
+      const findPath = join(tmp, 'data', 'synthesis', 'findings.jsonl')
+      const findingRows = readFileSync(findPath, 'utf-8')
+        .split('\n')
+        .filter((l) => l.trim().length > 0)
+        .map((l) => JSON.parse(l) as Record<string, unknown>)
+      const p906Find = findingRows.find((r) => r.step_id === 'P9.06')
+      if (p906Find) {
+        p906Find.source_ids = [
+          ...(Array.isArray(p906Find.source_ids) ? (p906Find.source_ids as string[]) : []),
+          'src-p905-taylor-jonker-1978'
+        ]
+      }
+      writeFileSync(findPath, `${findingRows.map((r) => JSON.stringify(r)).join('\n')}\n`, 'utf-8')
+
+      // (d) Remove monograph
+      rmSync(join(tmp, 'content', 'evolutionary-dynamics', 'preregistered-power-equilibria-forecasts.md'), {
+        force: true
+      })
+
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bq P9.06 portfolio violation'))).toBe(true)
+      expect(
+        rep.errors.some((e) =>
+          e.message.includes('Pass 4bq P9.06 horizon coverage violation: forward bucket "2036_2040_plus"')
+        )
+      ).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bq P9.06 cluster violation: duplicate'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bq P9.06 calibration balance violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bq P9.06 probability band violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bq anti-pop-science violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bq Goldwater-Rule violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bq non-investment-advice violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bq P9.06 quarantined source violation'))).toBe(true)
+      expect(
+        rep.errors.some((e) =>
+          e.message.includes('Pass 4bq zero-unreferenced src-p906-* linkage violation: "src-p906-orphan-test"')
+        )
+      ).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bq P9.06 source-isolation violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bq P9.06 monograph lock violation'))).toBe(true)
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }
