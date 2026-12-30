@@ -14377,4 +14377,125 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       rmSync(tmp, { recursive: true, force: true })
     }
   }, 30_000)
+
+  test('Pass 4bz rejects unreferenced source, companyfacts URL, live gitclear.com URL, synthetic SHA, bare-root URL, cross-phase bleed, missing mechanism/blocker links, advice phrase, and dossier violations', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p4bz-neg-'))
+    try {
+      cpSync(join(REPO_ROOT, 'data'), join(tmp, 'data'), { recursive: true })
+      cpSync(join(REPO_ROOT, 'content'), join(tmp, 'content'), { recursive: true })
+      const readJsonl = (rel: string): Record<string, unknown>[] =>
+        readFileSync(join(tmp, rel), 'utf-8')
+          .split('\n')
+          .filter((l) => l.trim().length > 0)
+          .map((l) => JSON.parse(l) as Record<string, unknown>)
+      const writeJsonl = (rel: string, rows: readonly Record<string, unknown>[]): void => {
+        writeFileSync(join(tmp, rel), `${rows.map((r) => JSON.stringify(r)).join('\n')}\n`, 'utf-8')
+      }
+
+      // (a) unreferenced + (b) banned P11.01 companyfacts + (c) live non-Wayback gitclear.com + (d) synthetic JSON SHA & bare-root URL
+      const sources = readJsonl('data/observations/sources.jsonl')
+      const synthBase = {
+        canonical_url: 'https://example.org/?test=p1008',
+        source_kind: 'policy_doc',
+        title: 'Synthetic Bare-Root Unreferenced P10.08 Test Source',
+        authors_or_org: 'Test Org',
+        published_at: '2026-01-01'
+      }
+      const synthSha = createHash('sha256').update(JSON.stringify(synthBase)).digest('hex')
+      sources.push({
+        source_id: 'src-p1008-unreferenced-bare-root',
+        ...synthBase,
+        captured_at: '2026-12-30T00:00:00Z',
+        wayback_url: null,
+        license_spdx: 'CC0-1.0',
+        storage_mode: 'metadata_only',
+        content_sha256: synthSha,
+        local_path: null,
+        citation_count: null,
+        citation_velocity_per_yr: null
+      })
+      sources.push({
+        source_id: 'src-p1008-banned-companyfacts',
+        canonical_url: 'https://data.sec.gov/api/xbrl/companyfacts/CIK0000796343.json',
+        source_kind: 'policy_doc',
+        title: 'Banned P11.01 Companyfacts Endpoint Test',
+        authors_or_org: 'SEC',
+        published_at: '2026-01-01',
+        captured_at: '2026-12-30T00:00:00Z',
+        wayback_url: null,
+        license_spdx: 'Public-Domain',
+        storage_mode: 'metadata_only',
+        content_sha256: 'e'.repeat(64),
+        local_path: null,
+        citation_count: null,
+        citation_velocity_per_yr: null
+      })
+      sources.push({
+        source_id: 'src-p1008-banned-live-gitclear',
+        canonical_url: 'https://www.gitclear.com/ai_assistant_code_quality_2025_research',
+        source_kind: 'dataset',
+        title: 'Banned Live GitClear URL Outside Wayback',
+        authors_or_org: 'GitClear',
+        published_at: '2025-01-28',
+        captured_at: '2026-12-30T00:00:00Z',
+        wayback_url: null,
+        license_spdx: 'LicenseRef-GitClear-Archive',
+        storage_mode: 'metadata_only',
+        content_sha256: '1'.repeat(64),
+        local_path: null,
+        citation_count: null,
+        citation_velocity_per_yr: null
+      })
+      writeJsonl('data/observations/sources.jsonl', sources)
+
+      // (e) cross-phase bleed (src-p1002-*) + (f) missing mechanism/blocker links, short counter & banned advice phrase
+      const findings = readJsonl('data/synthesis/findings.jsonl')
+      const p1008Find = findings.find((r) => r.step_id === 'P10.08')
+      if (p1008Find && Array.isArray(p1008Find.source_ids)) {
+        p1008Find.source_ids = [...p1008Find.source_ids, 'src-p1002-npm-replicate']
+        p1008Find.linked_mechanism_ids = []
+        p1008Find.linked_blocker_ids = []
+        p1008Find.counter_evidence_and_limits = 'Too short counter.'
+        p1008Find.headline_claim = `${String(p1008Find.headline_claim ?? '')} strong buy price target`
+      }
+      writeJsonl('data/synthesis/findings.jsonl', findings)
+
+      // (g) missing anchor "GitClear", local file:// URI & under-6,000B dossier
+      writeFileSync(
+        join(tmp, 'content/software/release-cycle-compression-1969-2026.md'),
+        '# Short\n\nWaterfall Agile Continuous Delivery DORA METR Vibe Counter-Evidence Falsification file:///Users/test/a.md\n',
+        'utf-8'
+      )
+
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(
+        rep.errors.some((e) => e.message.includes('Pass 4bz zero-unreferenced src-p1008-* linkage violation'))
+      ).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bz P11.01 companyfacts reservation violation'))).toBe(
+        true
+      )
+      expect(
+        rep.errors.some((e) => e.message.includes('Pass 4bz live gitclear.com Cloudflare-403 ban violation'))
+      ).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bz zero-synthetic-JSON-SHA guard violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bz bare-root URL violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bz Finding #108 isolation violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bz Finding #108 mechanism link violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bz Finding #108 blocker link violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bz Finding #108 depth violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bz Finding #108 non-investment-advice violation'))).toBe(
+        true
+      )
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bz dossier size violation'))).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) => e.message.includes('Pass 4bz dossier anchor violation') && e.message.includes('GitClear')
+        )
+      ).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bz dossier portability violation'))).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  }, 30_000)
 })

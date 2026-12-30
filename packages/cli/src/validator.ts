@@ -21062,6 +21062,434 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     }
   }
 
+  // Pass 4bz: Ring 2C P10.08 55-Year Software Development, Deployment & Release-Cycle Compression (6 guards)
+  const p4bzSources = parsed.sources.filter(
+    (r) => typeof r.source_id === 'string' && r.source_id.startsWith('src-p1008-')
+  )
+  const p4bzFindings = parsed.synthesis_findings.filter((r) => r.step_id === 'P10.08')
+  if (p4bzSources.length > 0 || p4bzFindings.length > 0) {
+    const p4bzHexShaRe = /^[0-9a-f]{64}$/
+    const p4bzRepeatedShaRe = /^(.)\1{63}$/
+    const p4bzBashDollarRe = /(?:^|[\s(])[+-]?\.\d+[BMKT]\b/
+    const p4bzLocalUriRe = /file:\/\/\/(?:Users|home)\//i
+    const p4bzAdviceRe =
+      /\b(?:buy rating|price target|strong buy|guaranteed return|stock pick|portfolio recommendation)\b|(?<!\b(?:not|never|no|nor)\s+)(?<!\b(?:financial|trading)\s+or\s+)(?<!non-)\b(?:financial|investment)\s+advice\b/i
+    const p4bzOpenAlexRe = /^https:\/\/api\.openalex\.org\/works\/W\d+$/
+    const p4bzWaybackGitClearRe = /^https:\/\/web\.archive\.org\/web\/\d+id_\/https?:\/\/[^/]*gitclear\.com\//i
+    const p4bzRequiredMechs = [
+      'mech-marginal-code-collapse-saas-oversupply-loop',
+      'mech-digital-ownership-erosion-sovereign-software-backlash'
+    ] as const
+    const p4bzRequiredBlockers = ['blk/verification-gap'] as const
+    const p4bzRequiredAnchors = [
+      'Waterfall',
+      'Agile',
+      'Continuous Delivery',
+      'DORA',
+      'METR',
+      'GitClear',
+      'Vibe',
+      'Counter-Evidence',
+      'Falsification'
+    ] as const
+
+    const p4bzFindingCitedIds = new Set<string>()
+    const p4bzUrlCounts = new Map<string, number>()
+    for (const s of parsed.sources) {
+      const u = typeof s.canonical_url === 'string' ? s.canonical_url : ''
+      if (u) p4bzUrlCounts.set(u, (p4bzUrlCounts.get(u) ?? 0) + 1)
+    }
+
+    // Guard 2 & Guard 3: Paper XII Finding #108 isolation, depth, mechanism/blocker links, hygiene & non-investment-advice
+    if (p4bzFindings.length === 0) {
+      errors.push({
+        pass: 'policy',
+        table: 'synthesis_findings',
+        location: loaded.synthesis_findings.filePath,
+        message: 'Pass 4bz Finding #108 violation: missing synthesis_findings entry for step_id="P10.08"'
+      })
+    }
+    for (const f of p4bzFindings) {
+      const fid = String(f.finding_id ?? '?')
+      const fLoc = `${loaded.synthesis_findings.filePath}#${fid}`
+      if (f.finding_kind !== 'cross_ring_paradox') {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: `${fLoc}.finding_kind`,
+          message: `Pass 4bz Finding #108 kind violation: expected "cross_ring_paradox", got "${String(f.finding_kind)}"`
+        })
+      }
+      const fSrcIds = Array.isArray(f.source_ids) ? f.source_ids.filter((v): v is string => typeof v === 'string') : []
+      if (fSrcIds.length === 0) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: `${fLoc}.source_ids`,
+          message: `Pass 4bz Finding #108 violation: "${fid}" has empty source_ids`
+        })
+      }
+      for (const sid of fSrcIds) {
+        if (!sid.startsWith('src-p1008-')) {
+          errors.push({
+            pass: 'policy',
+            table: 'synthesis_findings',
+            location: `${fLoc}.source_ids`,
+            message: `Pass 4bz Finding #108 isolation violation: non-src-p1008-* citation "${sid}" bleeds across adapters`
+          })
+        } else {
+          p4bzFindingCitedIds.add(sid)
+        }
+      }
+      const baseline = typeof f.baseline_or_prior_refuted === 'string' ? f.baseline_or_prior_refuted.trim() : ''
+      const counter = typeof f.counter_evidence_and_limits === 'string' ? f.counter_evidence_and_limits.trim() : ''
+      const falsify = typeof f.falsification_trigger === 'string' ? f.falsification_trigger.trim() : ''
+      if (baseline.length < 20 || counter.length < 120 || falsify.length < 80) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: fLoc,
+          message: `Pass 4bz Finding #108 depth violation: "${fid}" requires baseline>=20 (${baseline.length}), counter>=120 (${counter.length}), falsification>=80 (${falsify.length})`
+        })
+      }
+      const fMechs = new Set(
+        Array.isArray(f.linked_mechanism_ids)
+          ? f.linked_mechanism_ids.filter((v): v is string => typeof v === 'string')
+          : []
+      )
+      for (const reqMech of p4bzRequiredMechs) {
+        if (!fMechs.has(reqMech)) {
+          errors.push({
+            pass: 'policy',
+            table: 'synthesis_findings',
+            location: `${fLoc}.linked_mechanism_ids`,
+            message: `Pass 4bz Finding #108 mechanism link violation: missing "${reqMech}"`
+          })
+        }
+      }
+      const fBlockers = new Set(
+        Array.isArray(f.linked_blocker_ids)
+          ? f.linked_blocker_ids.filter((v): v is string => typeof v === 'string')
+          : []
+      )
+      for (const reqBlk of p4bzRequiredBlockers) {
+        if (!fBlockers.has(reqBlk)) {
+          errors.push({
+            pass: 'policy',
+            table: 'synthesis_findings',
+            location: `${fLoc}.linked_blocker_ids`,
+            message: `Pass 4bz Finding #108 blocker link violation: missing "${reqBlk}"`
+          })
+        }
+      }
+      for (const [field, val] of [
+        ['title', f.title],
+        ['headline_claim', f.headline_claim],
+        ['quantitative_effect_summary', f.quantitative_effect_summary],
+        ['baseline_or_prior_refuted', f.baseline_or_prior_refuted],
+        ['counter_evidence_and_limits', f.counter_evidence_and_limits],
+        ['falsification_trigger', f.falsification_trigger]
+      ] as const) {
+        if (typeof val !== 'string') continue
+        if (p4bzAdviceRe.test(val)) {
+          errors.push({
+            pass: 'policy',
+            table: 'synthesis_findings',
+            location: `${fLoc}.${field}`,
+            message: `Pass 4bz Finding #108 non-investment-advice violation in "${field}"`
+          })
+        }
+        if (p4bzBashDollarRe.test(val)) {
+          errors.push({
+            pass: 'policy',
+            table: 'synthesis_findings',
+            location: `${fLoc}.${field}`,
+            message: `Pass 4bz Finding #108 prose hygiene violation: bash-$-corrupted token in "${field}"`
+          })
+        }
+      }
+    }
+
+    // Guard 1 & Guard 6: >= 90 src-p1008-* provenance, zero dup/bare-root/companyfacts/live-gitclear URLs, SHA, 100% linkage, group floors
+    if (p4bzSources.length < 90) {
+      errors.push({
+        pass: 'policy',
+        table: 'sources',
+        location: loaded.sources.filePath,
+        message: `Pass 4bz source count violation: expected >= 90 src-p1008-* sources, got ${p4bzSources.length}`
+      })
+    }
+    let p4bzOpenAlexValid = 0
+    let p4bzPdfValid = 0
+    let p4bzWaybackGitClearValid = 0
+    let p4bzMediaWikiValid = 0
+    for (const row of p4bzSources) {
+      const sid = String(row.source_id ?? '?')
+      const loc = `${loaded.sources.filePath}#${sid}`
+      const url = typeof row.canonical_url === 'string' ? row.canonical_url : ''
+      if ((p4bzUrlCounts.get(url) ?? 0) > 1) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4bz duplicate canonical_url violation: "${url}" appears more than once in sources`
+        })
+      }
+      if (url.includes('data.sec.gov/api/xbrl/companyfacts/')) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4bz P11.01 companyfacts reservation violation: "${url}" must stay reserved for P11.01`
+        })
+      }
+      if (url.toLowerCase().includes('gitclear.com') && !url.startsWith('https://web.archive.org/')) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4bz live gitclear.com Cloudflare-403 ban violation: "${url}" must use Wayback id_ snapshot`
+        })
+      }
+      try {
+        const parsedUrl = new URL(url)
+        if (parsedUrl.pathname === '/') {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message: `Pass 4bz bare-root URL violation: "${url}" has pathname="/"`
+          })
+        }
+      } catch {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4bz invalid canonical_url violation: "${url}"`
+        })
+      }
+      let hasValidSha = false
+      if (typeof row.content_sha256 !== 'string' || !p4bzHexShaRe.test(row.content_sha256)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4bz SHA-256 format violation on "${sid}": expected lowercase 64-hex content_sha256`
+        })
+      } else if (p4bzRepeatedShaRe.test(row.content_sha256)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4bz repeated-char SHA violation on "${sid}"`
+        })
+      } else {
+        const syntheticHash = createHash('sha256')
+          .update(
+            JSON.stringify({
+              canonical_url: row.canonical_url,
+              source_kind: row.source_kind,
+              title: row.title,
+              authors_or_org: row.authors_or_org,
+              published_at: row.published_at
+            })
+          )
+          .digest('hex')
+        if (row.content_sha256 === syntheticHash) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message:
+              'Pass 4bz zero-synthetic-JSON-SHA guard violation: content_sha256 matches synthetic JSON.stringify metadata hash'
+          })
+        } else {
+          hasValidSha = true
+        }
+      }
+      const mode = String(row.storage_mode ?? '')
+      const spdx = String(row.license_spdx ?? '')
+      const allowedMode =
+        mode === 'metadata_only' ||
+        mode === 'structured_digest_only' ||
+        (mode === 'full_markdown_snapshot' && PERMISSIVE_SNAPSHOT_SET.has(spdx))
+      if (!allowedMode) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4bz storage_mode violation: "${sid}" has disallowed storage_mode="${mode}" with license_spdx="${spdx}"`
+        })
+      }
+      if (!p4bzFindingCitedIds.has(sid)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4bz zero-unreferenced src-p1008-* linkage violation: "${sid}" is not cited in Finding #108`
+        })
+      }
+      if (hasValidSha) {
+        if (sid.startsWith('src-p1008-oa-') && spdx === 'CC0-1.0' && p4bzOpenAlexRe.test(url)) p4bzOpenAlexValid += 1
+        if (sid.startsWith('src-p1008-pdf-') && url.toLowerCase().endsWith('.pdf')) p4bzPdfValid += 1
+        if (sid.startsWith('src-p1008-wb-') && p4bzWaybackGitClearRe.test(url)) p4bzWaybackGitClearValid += 1
+        if (
+          sid.startsWith('src-p1008-mw-') &&
+          spdx === 'CC-BY-SA-4.0' &&
+          url.startsWith('https://en.wikipedia.org/w/api.php?')
+        ) {
+          p4bzMediaWikiValid += 1
+        }
+      }
+    }
+    if (p4bzOpenAlexValid < 52 || p4bzPdfValid < 2 || p4bzWaybackGitClearValid < 2 || p4bzMediaWikiValid < 2) {
+      errors.push({
+        pass: 'policy',
+        table: 'sources',
+        location: loaded.sources.filePath,
+        message: `Pass 4bz group provenance floor violation: oa=${p4bzOpenAlexValid} (min 52), pdf=${p4bzPdfValid} (min 2), wb_gitclear=${p4bzWaybackGitClearValid} (min 2), mw=${p4bzMediaWikiValid} (min 2)`
+      })
+    }
+
+    // Guard 4: Dossier lock (>= 6,000B, required anchors, clean encoding/hygiene/advice/portability)
+    const p4bzDossierRel = 'content/software/release-cycle-compression-1969-2026.md'
+    const p4bzDossierAbs = join(rootDir, p4bzDossierRel)
+    if (!existsSync(p4bzDossierAbs)) {
+      errors.push({
+        pass: 'policy',
+        table: 'sources',
+        location: p4bzDossierRel,
+        message: `Pass 4bz dossier lock violation: missing "${p4bzDossierRel}"`
+      })
+    } else {
+      const text = readFileSync(p4bzDossierAbs, 'utf-8')
+      if (Buffer.byteLength(text, 'utf-8') < 6000) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: p4bzDossierRel,
+          message: `Pass 4bz dossier size violation: "${p4bzDossierRel}" is under 6,000 bytes`
+        })
+      }
+      for (const anchor of p4bzRequiredAnchors) {
+        if (!text.includes(anchor)) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: p4bzDossierRel,
+            message: `Pass 4bz dossier anchor violation: "${p4bzDossierRel}" missing required anchor "${anchor}"`
+          })
+        }
+      }
+      if (p4bzLocalUriRe.test(text)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: p4bzDossierRel,
+          message: `Pass 4bz dossier portability violation: local file:// URI in "${p4bzDossierRel}"`
+        })
+      }
+      if (text.includes('\uFFFD')) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: p4bzDossierRel,
+          message: `Pass 4bz dossier encoding violation: U+FFFD in "${p4bzDossierRel}"`
+        })
+      }
+      for (let i = 0; i < text.length; i += 1) {
+        const code = text.charCodeAt(i)
+        if ((code >= 0 && code <= 8) || code === 11 || code === 12 || (code >= 14 && code <= 31)) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: p4bzDossierRel,
+            message: `Pass 4bz dossier encoding violation: control char 0x${code.toString(16)} in "${p4bzDossierRel}"`
+          })
+          break
+        }
+      }
+      if (p4bzBashDollarRe.test(text)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: p4bzDossierRel,
+          message: `Pass 4bz dossier prose hygiene violation: bash-$-corrupted token in "${p4bzDossierRel}"`
+        })
+      }
+      if (p4bzAdviceRe.test(text)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: p4bzDossierRel,
+          message: `Pass 4bz dossier non-investment-advice violation: banned advice phrase in "${p4bzDossierRel}"`
+        })
+      }
+    }
+
+    // Guard 5: Prerequisite non-regression lock
+    if (parsed.software_product_cohort.length < 296) {
+      errors.push({
+        pass: 'policy',
+        table: 'software_product_cohort',
+        location: loaded.software_product_cohort.filePath,
+        message: `Pass 4bz prerequisite regression: expected >= 296 software_product_cohort rows, got ${parsed.software_product_cohort.length}`
+      })
+    }
+    if (parsed.software_supply_series.length < 1004) {
+      errors.push({
+        pass: 'policy',
+        table: 'software_supply_series',
+        location: loaded.software_supply_series.filePath,
+        message: `Pass 4bz prerequisite regression: expected >= 1004 software_supply_series rows, got ${parsed.software_supply_series.length}`
+      })
+    }
+    if (parsed.orgs.length < 559) {
+      errors.push({
+        pass: 'policy',
+        table: 'orgs',
+        location: loaded.orgs.filePath,
+        message: `Pass 4bz prerequisite regression: expected >= 559 orgs rows, got ${parsed.orgs.length}`
+      })
+    }
+    if (parsed.policy_social_events.length < 216) {
+      errors.push({
+        pass: 'policy',
+        table: 'policy_social_events',
+        location: loaded.policy_social_events.filePath,
+        message: `Pass 4bz prerequisite regression: expected >= 216 policy_social_events rows, got ${parsed.policy_social_events.length}`
+      })
+    }
+    const p4bzNonRing2cEvents = parsed.policy_social_events.filter(
+      (r) => r.category !== 'digital_ownership_consumer_law'
+    ).length
+    if (p4bzNonRing2cEvents !== 185) {
+      errors.push({
+        pass: 'policy',
+        table: 'policy_social_events',
+        location: loaded.policy_social_events.filePath,
+        message: `Pass 4bz non-regression violation: expected exactly 185 non-digital_ownership_consumer_law policy_social_events, got ${p4bzNonRing2cEvents}`
+      })
+    }
+    if (parsed.real_world_rcts.length < 71) {
+      errors.push({
+        pass: 'policy',
+        table: 'real_world_rcts',
+        location: loaded.real_world_rcts.filePath,
+        message: `Pass 4bz prerequisite regression: expected >= 71 real_world_rcts rows, got ${parsed.real_world_rcts.length}`
+      })
+    }
+    if (parsed.pricing_perf.length < 2893) {
+      errors.push({
+        pass: 'policy',
+        table: 'pricing_perf',
+        location: loaded.pricing_perf.filePath,
+        message: `Pass 4bz prerequisite regression: expected >= 2893 pricing_perf rows, got ${parsed.pricing_perf.length}`
+      })
+    }
+  }
+
   const totalRows = Object.values(counts).reduce((acc, n) => acc + n, 0)
 
   return {
