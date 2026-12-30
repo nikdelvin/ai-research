@@ -614,5 +614,129 @@
       "ROADMAP.md"
     ],
     "user_override_applied": false
+  },
+  {
+    "step_id": "P11.06",
+    "phase": 11,
+    "recorded_at": "2026-12-30T21:55:21.733Z",
+    "question_id": "P11.06-Q1",
+    "topic": "Schema reuse, populated table advancement (64/67 -> 65/67), View #84 v_post_ai_archetypes and mechanisms.yaml preservation",
+    "question": "Should P11.06 reuse the existing .strict() PostAiProductArchetypeSchema and add SQLite View #84 v_post_ai_archetypes while holding data/synthesis/mechanisms.yaml at partially_observed, or defer View #84 / promote mechanisms prematurely?",
+    "options": [
+      "(Recommended) Reuse .strict() PostAiProductArchetypeSchema and DATASET_MANIFEST === 67 without schema mutation; populate data/software/post-ai-archetypes.yaml (0 -> 9 rows, lifting populated tables 64/67 -> 65/67 & Parquet 64 -> 65); add SQLite View #84 v_post_ai_archetypes in packages/cli/src/db-builder.ts (83 -> 84 SQL / 84 -> 85 JSON exports; updating pipeline.test.ts:147 84 -> 85 with View #84 assertions) exposing code_insulation_1_5 = (6 - code_commoditization_exposure_1_5), live software_product_cohort analog survival counts (analog_count, active_or_acquired_analog_count, non_survivor_analog_count, offline_perpetual_analog_count), linked_ring_count, linked_blocker_count, source_count, and zero hardcoded composite grand mean (pooledArchetypeScore: null); keep orgs.yaml (575), saas_market_panel (679), software_supply_series (1,204), software_product_cohort (296), and data/synthesis/mechanisms.yaml (10, both Ring 2C->2D loops at partially_observed, verified backward-safe under Pass 4cc & phase10-inventory.ts) byte-untouched until P11.08 / Phase 11 Wave 3.",
+      "Defer View #84 until P11.08, leaving post_ai_archetypes without a static JSON view for P11.07 and Lens 13.",
+      "Promote mechanisms.yaml to empirically_observed inside P11.06 ahead of P11.07-P11.08 equilibrium modeling and Phase 11 Wave 3 convergence."
+    ],
+    "recommended_option": "(Recommended) Reuse .strict() PostAiProductArchetypeSchema and DATASET_MANIFEST === 67 without schema mutation; populate data/software/post-ai-archetypes.yaml (0 -> 9 rows, lifting populated tables 64/67 -> 65/67 & Parquet 64 -> 65); add SQLite View #84 v_post_ai_archetypes in packages/cli/src/db-builder.ts (83 -> 84 SQL / 84 -> 85 JSON exports; updating pipeline.test.ts:147 84 -> 85 with View #84 assertions) exposing code_insulation_1_5 = (6 - code_commoditization_exposure_1_5), live software_product_cohort analog survival counts (analog_count, active_or_acquired_analog_count, non_survivor_analog_count, offline_perpetual_analog_count), linked_ring_count, linked_blocker_count, source_count, and zero hardcoded composite grand mean (pooledArchetypeScore: null); keep orgs.yaml (575), saas_market_panel (679), software_supply_series (1,204), software_product_cohort (296), and data/synthesis/mechanisms.yaml (10, both Ring 2C->2D loops at partially_observed, verified backward-safe under Pass 4cc & phase10-inventory.ts) byte-untouched until P11.08 / Phase 11 Wave 3.",
+    "chosen_option": "(Recommended) Reuse .strict() PostAiProductArchetypeSchema and DATASET_MANIFEST === 67 without schema mutation; populate data/software/post-ai-archetypes.yaml (0 -> 9 rows, lifting populated tables 64/67 -> 65/67 & Parquet 64 -> 65); add SQLite View #84 v_post_ai_archetypes in packages/cli/src/db-builder.ts (83 -> 84 SQL / 84 -> 85 JSON exports; updating pipeline.test.ts:147 84 -> 85 with View #84 assertions) exposing code_insulation_1_5 = (6 - code_commoditization_exposure_1_5), live software_product_cohort analog survival counts (analog_count, active_or_acquired_analog_count, non_survivor_analog_count, offline_perpetual_analog_count), linked_ring_count, linked_blocker_count, source_count, and zero hardcoded composite grand mean (pooledArchetypeScore: null); keep orgs.yaml (575), saas_market_panel (679), software_supply_series (1,204), software_product_cohort (296), and data/synthesis/mechanisms.yaml (10, both Ring 2C->2D loops at partially_observed, verified backward-safe under Pass 4cc & phase10-inventory.ts) byte-untouched until P11.08 / Phase 11 Wave 3.",
+    "rationale": "PostAiProductArchetypeSchema already captures every field required by P11.06 and SPEC.md section 9.8 with .strict() enforcement. Adding View #84 now gives P11.07, P11.08, and Lens 13 a clean, dynamically joined cohort-survival surface with zero scalar grand-mean leakage, while deferring mechanisms.yaml promotion keeps causal-loop status aligned with full Ring 2D completion in P11.08 / Wave 3.",
+    "reversibility": "easy",
+    "affected_files": [
+      "data/software/post-ai-archetypes.yaml",
+      "packages/cli/src/db-builder.ts",
+      "packages/cli/test/pipeline.test.ts"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P11.06",
+    "phase": 11,
+    "recorded_at": "2026-12-30T21:55:21.733Z",
+    "question_id": "P11.06-Q2",
+    "topic": "Zero-auth Adapter #87 (post-ai-archetypes.ts), 67 live-verified zero-collision src-p1106-* sources and providers.yaml #88",
+    "question": "Should P11.06 register a deterministic zero-auth adapter (#87) emitting 9 archetypes alongside 67 live-verified HTTP 200 src-p1106-* sources (SEC 10-Ks, regulatory/architecture/pricing primaries, and OpenAlex CC0-1.0 works), or hand-author post-ai-archetypes.yaml without an adapter / reuse only src-p1101..p1105?",
+    "options": [
+      "(Recommended) Register providers.yaml #88 (post-ai-archetypes-sources, 87 -> 88, preserve YAML comments) and build zero-auth Adapter #87 (packages/pipeline/src/adapters/post-ai-archetypes.ts, id: 'post-ai-archetypes', providerId: 'post-ai-archetypes-sources', ring: '2D', paperId: 'paper_11', requiredEnvVars: [], optionalEnvVars: [], ADAPTER_REGISTRY: 86 -> 87, p1106- cache slugs under .cache/raw/post-ai-archetypes/<YYYY-MM-DD>/, 1 paper_11 PRISMA log 198 -> 199, 0 orgs.yaml edits, 0-diff offline replay) emitting 9 post_ai_archetypes rows (1:1 across all 9 PostAiArchetypeClassSchema classes) and 67 live-verified HTTP 200 SHA-256-hashed non-bare-root zero-collision src-p1106-* metadata_only sources (3 SEC EDGAR FY2025 10-K filings [Reddit, Airbnb, Shopify, paced 350ms/1-concurrent without Range headers] + 31 primary docs + 33 direct OpenAlex CC0-1.0 works paced 250ms/1-concurrent = 292,204 live cites, mean 8,854.7; sources: 3,957 -> 4,024, dup_urls === 4 exact, local_path: null pending Phase 11 Wave 2 phase11-cards.ts), mechanically banning WAF-403 servicenow.com, 823B airbnb.com/aircover, bare-root investors.adyen.com/, SI-rebranded FDA AI/ML list, wrong FR 2024-21208.json, 4 wrong-paper DOIs, 6 dead 404s, and all 35 canonical duplicates.",
+      "Hand-author post-ai-archetypes.yaml directly without a registered adapter, breaking the repo-wide V02 zero-diff offline replay invariant.",
+      "Reuse existing src-p1101..p1105 source IDs exclusively without adding primary economic and regulatory literature for transaction rails, regulated liability, hardware coupling, and reputation markets."
+    ],
+    "recommended_option": "(Recommended) Register providers.yaml #88 (post-ai-archetypes-sources, 87 -> 88, preserve YAML comments) and build zero-auth Adapter #87 (packages/pipeline/src/adapters/post-ai-archetypes.ts, id: 'post-ai-archetypes', providerId: 'post-ai-archetypes-sources', ring: '2D', paperId: 'paper_11', requiredEnvVars: [], optionalEnvVars: [], ADAPTER_REGISTRY: 86 -> 87, p1106- cache slugs under .cache/raw/post-ai-archetypes/<YYYY-MM-DD>/, 1 paper_11 PRISMA log 198 -> 199, 0 orgs.yaml edits, 0-diff offline replay) emitting 9 post_ai_archetypes rows (1:1 across all 9 PostAiArchetypeClassSchema classes) and 67 live-verified HTTP 200 SHA-256-hashed non-bare-root zero-collision src-p1106-* metadata_only sources (3 SEC EDGAR FY2025 10-K filings [Reddit, Airbnb, Shopify, paced 350ms/1-concurrent without Range headers] + 31 primary docs + 33 direct OpenAlex CC0-1.0 works paced 250ms/1-concurrent = 292,204 live cites, mean 8,854.7; sources: 3,957 -> 4,024, dup_urls === 4 exact, local_path: null pending Phase 11 Wave 2 phase11-cards.ts), mechanically banning WAF-403 servicenow.com, 823B airbnb.com/aircover, bare-root investors.adyen.com/, SI-rebranded FDA AI/ML list, wrong FR 2024-21208.json, 4 wrong-paper DOIs, 6 dead 404s, and all 35 canonical duplicates.",
+    "chosen_option": "(Recommended) Register providers.yaml #88 (post-ai-archetypes-sources, 87 -> 88, preserve YAML comments) and build zero-auth Adapter #87 (packages/pipeline/src/adapters/post-ai-archetypes.ts, id: 'post-ai-archetypes', providerId: 'post-ai-archetypes-sources', ring: '2D', paperId: 'paper_11', requiredEnvVars: [], optionalEnvVars: [], ADAPTER_REGISTRY: 86 -> 87, p1106- cache slugs under .cache/raw/post-ai-archetypes/<YYYY-MM-DD>/, 1 paper_11 PRISMA log 198 -> 199, 0 orgs.yaml edits, 0-diff offline replay) emitting 9 post_ai_archetypes rows (1:1 across all 9 PostAiArchetypeClassSchema classes) and 67 live-verified HTTP 200 SHA-256-hashed non-bare-root zero-collision src-p1106-* metadata_only sources (3 SEC EDGAR FY2025 10-K filings [Reddit, Airbnb, Shopify, paced 350ms/1-concurrent without Range headers] + 31 primary docs + 33 direct OpenAlex CC0-1.0 works paced 250ms/1-concurrent = 292,204 live cites, mean 8,854.7; sources: 3,957 -> 4,024, dup_urls === 4 exact, local_path: null pending Phase 11 Wave 2 phase11-cards.ts), mechanically banning WAF-403 servicenow.com, 823B airbnb.com/aircover, bare-root investors.adyen.com/, SI-rebranded FDA AI/ML list, wrong FR 2024-21208.json, 4 wrong-paper DOIs, 6 dead 404s, and all 35 canonical duplicates.",
+    "rationale": "Every single archetype introduced beyond P11.01-P11.05 (two-sided reputation networks, embedded payment rails, FDA/TPRM/PCI liability barriers, RBV/dynamic-capabilities moat theory, and agency-theory outcome contracting) requires primary peer-reviewed and filing-level grounding. All 67 endpoints were verified live HTTP 200 with 0 collisions against 3,957 canonical sources and 0 bare-root paths, ensuring clean 0-diff offline replay.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/pipeline/src/adapters/post-ai-archetypes.ts",
+      "packages/pipeline/src/index.ts",
+      "packages/pipeline/src/rate-limiter.ts",
+      "packages/pipeline/test/post-ai-archetypes.test.ts",
+      "data/registries/providers.yaml",
+      "data/software/post-ai-archetypes.yaml",
+      "data/observations/sources.jsonl",
+      "data/audits/prisma-logs.jsonl"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P11.06",
+    "phase": 11,
+    "recorded_at": "2026-12-30T21:55:21.733Z",
+    "question_id": "P11.06-Q3",
+    "topic": "Calibrated 1-5 ordinal scoring rubric, polarity inversion and zero scalar pooling (pooledArchetypeScore: null)",
+    "question": "How should the four 1-5 ordinal scoring axes — including code_commoditization_exposure_1_5 whose polarity is inverted relative to the other three axes — be calibrated and exposed without fabricating a single arbitrary composite winner?",
+    "options": [
+      "(Recommended) Ground every 1-5 score in live SQLite baselines across P5.08, P8.05, P9.05, P10.09, and P11.01-P11.05; explicitly track the inverted polarity of code_commoditization_exposure_1_5 (5 = worst exposure) via code_insulation_1_5 = (6 - code_commoditization_exposure_1_5) in View #84 v_post_ai_archetypes; enforce pooledArchetypeScore: null (deferring weight-vector sensitivity rankings to P11.08 analyze:saas-apocalypse and Lens 13 sliders); span all 3/3 target_horizon_window values (5 in 2026_2028, 3 in 2028_2031, 1 in 2030_2035); preserve genuine multi-axis trade-offs (no universal winner: e.g., high-moat rails/SoRs score 2 on ownership-backlash resilience while high-sovereignty local-first scores 3 on code exposure and non-code moat), with thin_ai_wrapper_crud_control (is_negative_control: true, [5, 1, 1, 1]) as the strictly dominated empirical control.",
+      "Hardcode an equal-weighted composite scalar rank in post_ai_archetypes or View #84, violating zero-scalar-pooling discipline and preempting P11.08 sensitivity analysis.",
+      "Score code_commoditization_exposure_1_5 positively (5 = insulated), contradicting the field name and breaking downstream consumers."
+    ],
+    "recommended_option": "(Recommended) Ground every 1-5 score in live SQLite baselines across P5.08, P8.05, P9.05, P10.09, and P11.01-P11.05; explicitly track the inverted polarity of code_commoditization_exposure_1_5 (5 = worst exposure) via code_insulation_1_5 = (6 - code_commoditization_exposure_1_5) in View #84 v_post_ai_archetypes; enforce pooledArchetypeScore: null (deferring weight-vector sensitivity rankings to P11.08 analyze:saas-apocalypse and Lens 13 sliders); span all 3/3 target_horizon_window values (5 in 2026_2028, 3 in 2028_2031, 1 in 2030_2035); preserve genuine multi-axis trade-offs (no universal winner: e.g., high-moat rails/SoRs score 2 on ownership-backlash resilience while high-sovereignty local-first scores 3 on code exposure and non-code moat), with thin_ai_wrapper_crud_control (is_negative_control: true, [5, 1, 1, 1]) as the strictly dominated empirical control.",
+    "chosen_option": "(Recommended) Ground every 1-5 score in live SQLite baselines across P5.08, P8.05, P9.05, P10.09, and P11.01-P11.05; explicitly track the inverted polarity of code_commoditization_exposure_1_5 (5 = worst exposure) via code_insulation_1_5 = (6 - code_commoditization_exposure_1_5) in View #84 v_post_ai_archetypes; enforce pooledArchetypeScore: null (deferring weight-vector sensitivity rankings to P11.08 analyze:saas-apocalypse and Lens 13 sliders); span all 3/3 target_horizon_window values (5 in 2026_2028, 3 in 2028_2031, 1 in 2030_2035); preserve genuine multi-axis trade-offs (no universal winner: e.g., high-moat rails/SoRs score 2 on ownership-backlash resilience while high-sovereignty local-first scores 3 on code exposure and non-code moat), with thin_ai_wrapper_crud_control (is_negative_control: true, [5, 1, 1, 1]) as the strictly dominated empirical control.",
+    "rationale": "Preserving multi-axis ordinal profiles without a hardcoded grand mean enforces AGENTS.md non-pooling discipline across Rings 2B-3D, highlights the core trade-off between moat durability / CAC defensibility and digital-ownership sovereignty, and lets P11.08 and Lens 13 test explicit preference weight vectors transparently while flagging code_commoditization_exposure_1_5's inverted polarity mechanically.",
+    "reversibility": "easy",
+    "affected_files": [
+      "data/software/post-ai-archetypes.yaml",
+      "packages/cli/src/db-builder.ts",
+      "content/software/post-ai-product-archetype-matrix.md"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P11.06",
+    "phase": 11,
+    "recorded_at": "2026-12-30T21:55:21.733Z",
+    "question_id": "P11.06-Q4",
+    "topic": "Anti-survivorship balanced empirical analogs (54 cohort links), cross-ring blocker coupling (12/13), six counter-evidence pillars and bidirectional falsification",
+    "question": "How should empirical_analog_product_ids and linked_blocker_ids be selected to defeat survivorship bias and couple Ring 2D rigorously to upstream rings?",
+    "options": [
+      "(Recommended) Anchor 54 unique verified software_product_cohort IDs (6 per archetype across all 4 segments, 0 duplicates) where every single archetype (9/9) pairs surviving (active/acquired) products with >= 1 non-survivor (failed_bankrupt, sunset, or zombie), and the negative control includes 1 active peer (stackblitz-bolt-new) alongside 5 zombie/sunset/failed wrappers to avoid 100% outcome-selection bias; couple 12/13 canonical blockers and 10 distinct rings (1A, 1B, 2, 2B, 2C, 2D, 3, 3C, 3D, 4); enforce mandatory steelmanned_failure_mode, bull_confirmation_trigger, and bear_falsification_trigger on every row plus 6 steelmanned counter-evidence pillars and strict academic non-investment-advice framing in the dossier.",
+      "Cite only surviving flagship winners (Stripe, Salesforce, Obsidian, Palantir) as historical analogs, violating AGENTS.md section 4 anti-survivorship rules.",
+      "Leave empirical_analog_product_ids or linked_blocker_ids sparse or empty and defer blocker linkage to P11.08."
+    ],
+    "recommended_option": "(Recommended) Anchor 54 unique verified software_product_cohort IDs (6 per archetype across all 4 segments, 0 duplicates) where every single archetype (9/9) pairs surviving (active/acquired) products with >= 1 non-survivor (failed_bankrupt, sunset, or zombie), and the negative control includes 1 active peer (stackblitz-bolt-new) alongside 5 zombie/sunset/failed wrappers to avoid 100% outcome-selection bias; couple 12/13 canonical blockers and 10 distinct rings (1A, 1B, 2, 2B, 2C, 2D, 3, 3C, 3D, 4); enforce mandatory steelmanned_failure_mode, bull_confirmation_trigger, and bear_falsification_trigger on every row plus 6 steelmanned counter-evidence pillars and strict academic non-investment-advice framing in the dossier.",
+    "chosen_option": "(Recommended) Anchor 54 unique verified software_product_cohort IDs (6 per archetype across all 4 segments, 0 duplicates) where every single archetype (9/9) pairs surviving (active/acquired) products with >= 1 non-survivor (failed_bankrupt, sunset, or zombie), and the negative control includes 1 active peer (stackblitz-bolt-new) alongside 5 zombie/sunset/failed wrappers to avoid 100% outcome-selection bias; couple 12/13 canonical blockers and 10 distinct rings (1A, 1B, 2, 2B, 2C, 2D, 3, 3C, 3D, 4); enforce mandatory steelmanned_failure_mode, bull_confirmation_trigger, and bear_falsification_trigger on every row plus 6 steelmanned counter-evidence pillars and strict academic non-investment-advice framing in the dossier.",
+    "rationale": "Pairing winners and failures inside every single archetype — e.g., stripe-payments/shopify-commerce alongside fast-checkout/convoy-freight/groupon-deals, and okta-identity/cadence-virtuoso alongside synapse-baas/forward-carepods — mechanically prevents pick-the-survivor storytelling and demonstrates that even strong structural moats fail via unit-economics burn, compliance collapse, or platform shifts.",
+    "reversibility": "easy",
+    "affected_files": [
+      "data/software/post-ai-archetypes.yaml",
+      "content/software/post-ai-product-archetype-matrix.md",
+      "data/synthesis/findings.jsonl"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P11.06",
+    "phase": 11,
+    "recorded_at": "2026-12-30T21:55:21.733Z",
+    "question_id": "P11.06-Q5",
+    "topic": "Validator Pass 4ci, Paper XII Finding #116 (strict src-p1106-* isolation) and downstream handoffs",
+    "question": "Should P11.06 land Validator Pass 4ci, the 9-section dossier, and Paper XII Finding #116 atomically matching P11.01-P11.05 precedent, or defer validation and synthesis until P11.08?",
+    "options": [
+      "(Recommended) Ship atomically in Tick 2 matching P11.01-P11.05 precedent: (1) append Validator Pass 4ci after Pass 4ch (6 mechanical guards + negative tests in packages/cli/test/pipeline.test.ts + View #84 assertion at viewsWritten.length === 85); (2) author 9-section SQLite-anchored dossier content/software/post-ai-product-archetype-matrix.md (>= 7,500 bytes); (3) append Paper XII Finding #116 (finding_id: 'find-post-ai-product-archetype-matrix-non-code-moat-vs-ownership-tradeoff-2026', step_id: 'P11.06', finding_kind: 'cross_ring_paradox', rings: ['2D', '2C', '2B', '3C', '3D', '1A'], paper_ids: ['paper_11', 'paper_10', 'paper_6', 'paper_8', 'paper_9', 'paper_12'], evidence_tier: 'E4_EMPIRICAL_FORENSIC', confidence_level: 'high', strictly 67/67 src-p1106-* isolated; synthesis_findings: 115 -> 116); and (4) keep mechanisms.yaml untouched at partially_observed, hand off cleanly to P11.07-P11.09, P12.12, and Lens 13, and update ATTRIBUTION.md, AGENTS.md §6, and ROADMAP.md (P11.06 [x]).",
+      "Defer Pass 4ci and Finding #116 until P11.08, leaving post_ai_archetypes and 67 src-p1106-* sources unguarded against WAF-403 / stub / wrong-DOI / survivorship regressions.",
+      "Mix src-p1101..p1105 IDs into Finding #116 source_ids, breaking per-adapter source isolation."
+    ],
+    "recommended_option": "(Recommended) Ship atomically in Tick 2 matching P11.01-P11.05 precedent: (1) append Validator Pass 4ci after Pass 4ch (6 mechanical guards + negative tests in packages/cli/test/pipeline.test.ts + View #84 assertion at viewsWritten.length === 85); (2) author 9-section SQLite-anchored dossier content/software/post-ai-product-archetype-matrix.md (>= 7,500 bytes); (3) append Paper XII Finding #116 (finding_id: 'find-post-ai-product-archetype-matrix-non-code-moat-vs-ownership-tradeoff-2026', step_id: 'P11.06', finding_kind: 'cross_ring_paradox', rings: ['2D', '2C', '2B', '3C', '3D', '1A'], paper_ids: ['paper_11', 'paper_10', 'paper_6', 'paper_8', 'paper_9', 'paper_12'], evidence_tier: 'E4_EMPIRICAL_FORENSIC', confidence_level: 'high', strictly 67/67 src-p1106-* isolated; synthesis_findings: 115 -> 116); and (4) keep mechanisms.yaml untouched at partially_observed, hand off cleanly to P11.07-P11.09, P12.12, and Lens 13, and update ATTRIBUTION.md, AGENTS.md §6, and ROADMAP.md (P11.06 [x]).",
+    "chosen_option": "(Recommended) Ship atomically in Tick 2 matching P11.01-P11.05 precedent: (1) append Validator Pass 4ci after Pass 4ch (6 mechanical guards + negative tests in packages/cli/test/pipeline.test.ts + View #84 assertion at viewsWritten.length === 85); (2) author 9-section SQLite-anchored dossier content/software/post-ai-product-archetype-matrix.md (>= 7,500 bytes); (3) append Paper XII Finding #116 (finding_id: 'find-post-ai-product-archetype-matrix-non-code-moat-vs-ownership-tradeoff-2026', step_id: 'P11.06', finding_kind: 'cross_ring_paradox', rings: ['2D', '2C', '2B', '3C', '3D', '1A'], paper_ids: ['paper_11', 'paper_10', 'paper_6', 'paper_8', 'paper_9', 'paper_12'], evidence_tier: 'E4_EMPIRICAL_FORENSIC', confidence_level: 'high', strictly 67/67 src-p1106-* isolated; synthesis_findings: 115 -> 116); and (4) keep mechanisms.yaml untouched at partially_observed, hand off cleanly to P11.07-P11.09, P12.12, and Lens 13, and update ATTRIBUTION.md, AGENTS.md §6, and ROADMAP.md (P11.06 [x]).",
+    "rationale": "Atomic delivery mirrors P11.01-P11.05, mechanically enforcing archetype bijection, single negative-control dominance, balanced non-survivor analogs, 100% src-p1106-* citation isolation, banned WAF/stub/FR/DOI hygiene, non-investment-advice compliance, and FAIR portability inside CI.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/cli/src/validator.ts",
+      "packages/cli/test/pipeline.test.ts",
+      "content/software/post-ai-product-archetype-matrix.md",
+      "data/synthesis/findings.jsonl",
+      "ATTRIBUTION.md",
+      "AGENTS.md",
+      "ROADMAP.md"
+    ],
+    "user_override_applied": false
   }
 ]
