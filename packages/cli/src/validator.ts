@@ -25877,6 +25877,335 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     }
   }
 
+  // Pass 4cj: Ring 2D P11.07 Build-Now-for-2030 Platform-Timing Framework (6 mechanical guards)
+  const p4cjSources = parsed.sources.filter(
+    (r) => typeof r.source_id === 'string' && r.source_id.startsWith('src-p1107-')
+  )
+  const p4cjFindings = parsed.synthesis_findings.filter((r) => r.step_id === 'P11.07')
+  if (p4cjSources.length > 0 || p4cjFindings.length > 0) {
+    const p4cjLowerHexShaRe = /^[0-9a-f]{64}$/
+    const p4cjRepeatedShaRe = /^(.)\1{63}$/
+    const p4cjBannedSubRe =
+      /fcc\.gov\/general\/national-broadband-plan|iso\.org\/standard\/42001|nist\.gov\/caisi|nist\.gov\/caissi|eur-lex\.europa\.eu\/EN\/legal-content\/summary\/artificial-intelligence-act\.html|commission\.europa\.eu|media\.ford\.com|pytorch\.org\/blog\/pytorch-foundation|salesforce\.com\/news\/press-releases\/2010\/12\/08\/salesforce-com-signs-definitive-agreement-to-acquire-heroku|api\.github\.com|apple\.com\/newsroom\/2009\/04\/24Apples-App-Store-Downloads-Top-One-Billion\/|1210-cruise\.html|stripe\.com\/annual-letter|stripe\.com\/blog\/stripe-launches|linuxfoundation\.org\/press\/press-release\/welcoming-pytorch-to-the-linux-foundation|a2053683z8-k\.htm/i
+    const p4cjBannedDois = [
+      '10.1016/j.jfineco.2017.12.001',
+      '10.1002/smj.2786',
+      '10.2307/2095614',
+      '10.1109/mm.2010.89',
+      '10.1145/1666420.1666429',
+      '10.1177/1075547095017002003',
+      '10.1080/08956308.1999.11671261',
+      '10.3386/w25132',
+      '10.1016/j.jfineco.2017.10.004',
+      '10.1002/smj.2913',
+      '10.2307/2095615',
+      '10.1111/1467-6451.00143'
+    ] as const
+    const p4cjBashDollarRe = /(?:^|[\s(])[+-]?\.\d+[BMKT]\b/
+    const p4cjLocalUriRe = /file:\/\/\/(?:Users|home)\//i
+    const p4cjAdviceRe =
+      /\b(?:buy rating|price target|strong buy|sell recommendation|outperform rating|underperform rating|guaranteed return|stock pick|portfolio recommendation)\b|(?<!\b(?:not|never|no|nor)\s+)(?<!\b(?:financial|trading)\s+or\s+)(?<!non-)\b(?:financial|investment)\s+advice\b/i
+    const p4cjHasCtrlChar = (text: string): boolean => {
+      for (let i = 0; i < text.length; i += 1) {
+        const code = text.charCodeAt(i)
+        if ((code >= 0 && code <= 8) || code === 11 || code === 12 || (code >= 14 && code <= 31)) {
+          return true
+        }
+      }
+      return false
+    }
+    const p4cjCheckProse = (
+      table: DatasetTableName,
+      location: string,
+      text: string,
+      label: string
+    ): void => {
+      if (p4cjAdviceRe.test(text)) {
+        errors.push({
+          pass: 'policy',
+          table,
+          location,
+          message: `Pass 4cj P11.07 non-investment-advice violation in ${label}`
+        })
+      }
+      if (
+        p4cjLocalUriRe.test(text) ||
+        p4cjBashDollarRe.test(text) ||
+        text.includes('\uFFFD') ||
+        p4cjHasCtrlChar(text)
+      ) {
+        errors.push({
+          pass: 'policy',
+          table,
+          location,
+          message: `Pass 4cj P11.07 prose/advice hygiene violation in ${label}`
+        })
+      }
+    }
+
+    // Guard 1 & 2: Count, structure, global uniqueness, linkage & domain breadth
+    const p4cjUrlOwners = new Map<string, string[]>()
+    for (const row of parsed.sources) {
+      const url = typeof row.canonical_url === 'string' ? row.canonical_url : ''
+      if (!url) continue
+      const arr = p4cjUrlOwners.get(url) ?? []
+      arr.push(String(row.source_id ?? '?'))
+      p4cjUrlOwners.set(url, arr)
+    }
+    const p4cjFindingSourceIds = new Set<string>()
+    for (const f of p4cjFindings) {
+      if (Array.isArray(f.source_ids)) {
+        for (const sid of f.source_ids) {
+          if (typeof sid === 'string') p4cjFindingSourceIds.add(sid)
+        }
+      }
+    }
+
+    if (p4cjSources.length < 67) {
+      errors.push({
+        pass: 'policy',
+        table: 'sources',
+        location: loaded.sources.filePath,
+        message: `Pass 4cj P11.07 source count violation: expected >= 67 src-p1107-* sources, got ${p4cjSources.length}`
+      })
+    }
+    const p4cjSec = p4cjSources.filter((r) => String(r.source_id).startsWith('src-p1107-sec-'))
+    const p4cjOa = p4cjSources.filter((r) => String(r.source_id).startsWith('src-p1107-oa-'))
+    const p4cjDocs = p4cjSources.filter(
+      (r) =>
+        !String(r.source_id).startsWith('src-p1107-sec-') && !String(r.source_id).startsWith('src-p1107-oa-')
+    )
+    const p4cjWbCasualties = p4cjDocs.filter((r) => {
+      const url = typeof r.canonical_url === 'string' ? r.canonical_url : ''
+      return /\/web\/\d{14}id_\//.test(url)
+    })
+    if (p4cjSec.length < 3 || p4cjOa.length < 35 || p4cjDocs.length < 29 || p4cjWbCasualties.length < 3) {
+      errors.push({
+        pass: 'policy',
+        table: 'sources',
+        location: loaded.sources.filePath,
+        message: `Pass 4cj P11.07 domain breadth violation: sec=${p4cjSec.length} (min 3), oa=${p4cjOa.length} (min 35), docs=${p4cjDocs.length} (min 29), wb_casualties=${p4cjWbCasualties.length} (min 3)`
+      })
+    }
+
+    // Guard 3 & 5 (sources): Provenance, banned traps, wrong DOIs, linkage & prose hygiene
+    for (const src of p4cjSources) {
+      const sid = String(src.source_id ?? '?')
+      const loc = `${loaded.sources.filePath}#${sid}`
+      const url = typeof src.canonical_url === 'string' ? src.canonical_url : ''
+      const sha = typeof src.content_sha256 === 'string' ? src.content_sha256 : ''
+      const mode = typeof src.storage_mode === 'string' ? src.storage_mode : ''
+      const lic = typeof src.license_spdx === 'string' ? src.license_spdx : ''
+      const title = typeof src.title === 'string' ? src.title : ''
+      const authors = typeof src.authors_or_org === 'string' ? src.authors_or_org : ''
+      const probeLower = `${url} ${title} ${authors}`.toLowerCase()
+
+      if (!p4cjLowerHexShaRe.test(sha) || p4cjRepeatedShaRe.test(sha)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4cj P11.07 provenance violation: invalid or synthetic SHA-256 on "${sid}"`
+        })
+      }
+      if (
+        mode !== 'metadata_only' &&
+        mode !== 'structured_digest_only' &&
+        !(PERMISSIVE_SNAPSHOT_LICENSES as readonly string[]).includes(lic)
+      ) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4cj P11.07 storage_mode violation: "${sid}" uses "${mode}" with license "${lic}"`
+        })
+      }
+      if (sid.startsWith('src-p1107-oa-') && lic !== 'CC0-1.0') {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4cj P11.07 OpenAlex license violation: "${sid}" expected CC0-1.0, got "${lic}"`
+        })
+      }
+      let pathname = '/'
+      try {
+        pathname = new URL(url).pathname
+      } catch {
+        pathname = '/'
+      }
+      if (pathname === '/') {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4cj P11.07 provenance violation: bare-root canonical_url "${url}" on "${sid}"`
+        })
+      }
+      const owners = p4cjUrlOwners.get(url) ?? []
+      if (owners.length > 1) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4cj P11.07 provenance violation: duplicate canonical_url "${url}" on "${sid}"`
+        })
+      }
+      if (p4cjBannedSubRe.test(url)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4cj P11.07 banned WAF/SI-rebrand/429/404 trap violation: "${url}" on "${sid}"`
+        })
+      }
+      for (const badDoi of p4cjBannedDois) {
+        if (probeLower.includes(badDoi)) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message: `Pass 4cj P11.07 wrong-DOI trap violation: "${badDoi}" on "${sid}"`
+          })
+        }
+      }
+      if (!p4cjFindingSourceIds.has(sid)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4cj P11.07 linkage violation: "${sid}" must appear inside Finding #117 source_ids`
+        })
+      }
+      p4cjCheckProse('sources', loc, `${title}\n${authors}`, `"${sid}"`)
+    }
+
+    // Guard 4 & 5 (dossier): Completeness, waves, prerequisites, casualties, counter-evidence & hygiene
+    const p4cjDossierRel = 'content/software/build-now-for-2030-timing-framework.md'
+    const p4cjDossierPath = join(rootDir, p4cjDossierRel)
+    if (!existsSync(p4cjDossierPath)) {
+      errors.push({
+        pass: 'policy',
+        table: 'sources',
+        location: p4cjDossierRel,
+        message: `Pass 4cj P11.07 dossier violation: missing "${p4cjDossierRel}"`
+      })
+    } else {
+      const text = readFileSync(p4cjDossierPath, 'utf-8')
+      const bytes = Buffer.byteLength(text, 'utf-8')
+      if (bytes < 7_500) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: p4cjDossierRel,
+          message: `Pass 4cj P11.07 dossier violation: "${p4cjDossierRel}" too short (${bytes}B < 7,500B)`
+        })
+      }
+      const requiredAnchors: readonly RegExp[] = [
+        /pooledPlatformTimingScore:\s*null/,
+        /(?:not|never)\s+(?:(?:financial|trading)\s+or\s+)?(?:financial|investment)\s+advice/i,
+        /2006[–→-]2012/,
+        /2008[–→-]2014/,
+        /2016[–→-]2022/,
+        /\bP2\.09\b/,
+        /\bP4\.27\b/,
+        /\bP4\.30\b/,
+        /\bP5\.08\b/,
+        /\bP8\.02\b/,
+        /\bP10\.07\b/,
+        /\bP11\.06\b/,
+        /v_post_ai_archetypes/,
+        /\bKite\b/,
+        /Argo AI/i,
+        /Google Glass/i,
+        /\bOnLive\b/,
+        /counter-evidence/i,
+        /2027[–-]2033/
+      ]
+      for (const re of requiredAnchors) {
+        if (!re.test(text)) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: p4cjDossierRel,
+            message: `Pass 4cj P11.07 dossier rigor violation: "${p4cjDossierRel}" missing required anchor ${re.source}`
+          })
+        }
+      }
+      p4cjCheckProse('sources', p4cjDossierRel, text, `"${p4cjDossierRel}"`)
+    }
+
+    // Guard 6: Paper XII Finding #117 isolation & hygiene
+    if (p4cjFindings.length === 0) {
+      errors.push({
+        pass: 'policy',
+        table: 'synthesis_findings',
+        location: loaded.synthesis_findings.filePath,
+        message: 'Pass 4cj P11.07 Paper XII finding violation: missing synthesis_findings entry with step_id="P11.07"'
+      })
+    }
+    for (const f of p4cjFindings) {
+      const fid = String(f.finding_id ?? '?')
+      const loc = `${loaded.synthesis_findings.filePath}#${fid}`
+      const pIds = Array.isArray(f.paper_ids) ? f.paper_ids.filter((v): v is string => typeof v === 'string') : []
+      const srcIds = Array.isArray(f.source_ids) ? f.source_ids.filter((v): v is string => typeof v === 'string') : []
+      if (f.finding_kind !== 'cross_ring_paradox') {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: loc,
+          message: `Pass 4cj P11.07 finding kind violation: "${fid}" expected cross_ring_paradox, got "${String(f.finding_kind ?? '')}"`
+        })
+      }
+      if (f.evidence_tier !== 'E4_EMPIRICAL_FORENSIC') {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: loc,
+          message: `Pass 4cj P11.07 finding tier violation: "${fid}" expected E4_EMPIRICAL_FORENSIC, got "${String(f.evidence_tier ?? '')}"`
+        })
+      }
+      if (!pIds.includes('paper_11') || !pIds.includes('paper_12')) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: loc,
+          message: `Pass 4cj P11.07 finding paper_ids violation: "${fid}" must include paper_11 and paper_12`
+        })
+      }
+      if (srcIds.length === 0 || !srcIds.every((s) => s.startsWith('src-p1107-'))) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: loc,
+          message: `Pass 4cj P11.07 finding source-isolation violation: "${fid}" must cite non-empty src-p1107-* sources only`
+        })
+      }
+      const baseline = typeof f.baseline_or_prior_refuted === 'string' ? f.baseline_or_prior_refuted.trim() : ''
+      const counterEv = typeof f.counter_evidence_and_limits === 'string' ? f.counter_evidence_and_limits.trim() : ''
+      const falsify = typeof f.falsification_trigger === 'string' ? f.falsification_trigger.trim() : ''
+      if (baseline.length === 0 || counterEv.length === 0 || falsify.length === 0) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: loc,
+          message: `Pass 4cj P11.07 finding completeness violation: "${fid}" requires non-empty baseline_or_prior_refuted, counter_evidence_and_limits, and falsification_trigger`
+        })
+      }
+      for (const field of [
+        'title',
+        'headline_claim',
+        'quantitative_effect_summary',
+        'baseline_or_prior_refuted',
+        'counter_evidence_and_limits',
+        'falsification_trigger'
+      ] as const) {
+        const val = typeof f[field] === 'string' ? f[field] : ''
+        p4cjCheckProse('synthesis_findings', `${loc}.${field}`, val, `"${fid}.${field}"`)
+      }
+    }
+  }
+
   const totalRows = Object.values(counts).reduce((acc, n) => acc + n, 0)
 
   return {

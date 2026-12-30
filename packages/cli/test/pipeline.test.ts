@@ -16288,4 +16288,140 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       rmSync(tmp, { recursive: true, force: true })
     }
   }, 30_000)
+
+  test('P11.07 Pass 4cj rejects low count, domain breadth shortfall, banned WAF/SI-rebrand/429/wrong-DOI traps, bare-root/dup URL, missing wave/casualty, advice phrase, local URI & Finding #117 bleed', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p1107-4cj-'))
+    try {
+      cpSync(join(REPO_ROOT, 'data'), join(tmp, 'data'), { recursive: true })
+      cpSync(join(REPO_ROOT, 'content'), join(tmp, 'content'), { recursive: true })
+
+      const adviceToken = ['price', 'target'].join(' ')
+      const srcPath = join(tmp, 'data/observations/sources.jsonl')
+      const srcLines = readFileSync(srcPath, 'utf-8')
+        .trim()
+        .split('\n')
+        .filter(Boolean)
+        .filter((l) => !l.includes('"src-p1107-'))
+      srcLines.push(
+        JSON.stringify({
+          source_id: 'src-p1107-bad-waf-test',
+          source_kind: 'policy_doc',
+          title: `Bad FCC WAF ${adviceToken} file:///Users/dev/x.md 10.1016/j.jfineco.2017.12.001`,
+          authors_or_org: 'Test',
+          published_at: '2026-12-31',
+          captured_at: '2026-12-31T00:00:00Z',
+          canonical_url: 'https://www.fcc.gov/general/national-broadband-plan',
+          wayback_url: null,
+          license_spdx: 'Public-Domain',
+          storage_mode: 'metadata_only',
+          content_sha256: 'a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90',
+          local_path: null,
+          citation_count: null,
+          citation_velocity_per_yr: null
+        }),
+        JSON.stringify({
+          source_id: 'src-p1107-bad-nist-test',
+          source_kind: 'policy_doc',
+          title: 'Bad NIST SI rebrand',
+          authors_or_org: 'Test',
+          published_at: '2026-12-31',
+          captured_at: '2026-12-31T00:00:00Z',
+          canonical_url: 'https://www.nist.gov/caisi',
+          wayback_url: null,
+          license_spdx: 'Public-Domain',
+          storage_mode: 'metadata_only',
+          content_sha256: 'b1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90',
+          local_path: null,
+          citation_count: null,
+          citation_velocity_per_yr: null
+        }),
+        JSON.stringify({
+          source_id: 'src-p1107-bad-root-test',
+          source_kind: 'policy_doc',
+          title: 'Bad bare root URL',
+          authors_or_org: 'Test',
+          published_at: '2026-12-31',
+          captured_at: '2026-12-31T00:00:00Z',
+          canonical_url: 'https://example.org/',
+          wayback_url: null,
+          license_spdx: 'Public-Fact-Metadata',
+          storage_mode: 'metadata_only',
+          content_sha256: 'c1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90',
+          local_path: null,
+          citation_count: null,
+          citation_velocity_per_yr: null
+        }),
+        JSON.stringify({
+          source_id: 'src-p1107-bad-dup-test',
+          source_kind: 'policy_doc',
+          title: 'Bad duplicate canonical URL',
+          authors_or_org: 'Test',
+          published_at: '2026-12-31',
+          captured_at: '2026-12-31T00:00:00Z',
+          canonical_url: 'https://www.fedramp.gov/20x/',
+          wayback_url: null,
+          license_spdx: 'Public-Domain',
+          storage_mode: 'metadata_only',
+          content_sha256: 'd1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90',
+          local_path: null,
+          citation_count: null,
+          citation_velocity_per_yr: null
+        })
+      )
+      writeFileSync(srcPath, `${srcLines.join('\n')}\n`, 'utf-8')
+
+      writeFileSync(
+        join(tmp, 'content/software/build-now-for-2030-timing-framework.md'),
+        `# Short stub\n\nMissing historical waves and casualties. ${'word '.repeat(1600)}\n`,
+        'utf-8'
+      )
+
+      const findPath = join(tmp, 'data/synthesis/findings.jsonl')
+      const findLines = readFileSync(findPath, 'utf-8')
+        .trim()
+        .split('\n')
+        .filter(Boolean)
+        .filter((l) => !l.includes('"step_id":"P11.07"'))
+      findLines.push(
+        JSON.stringify({
+          finding_id: 'find-p1107-bleed-test',
+          recorded_at: '2026-12-31',
+          step_id: 'P11.07',
+          finding_kind: 'empirical_law',
+          title: 'Bleed Test Finding',
+          rings: ['2D'],
+          paper_ids: ['paper_11'],
+          evidence_tier: 'E4_EMPIRICAL_FORENSIC',
+          confidence_level: 'high',
+          headline_claim: 'Cross-adapter bleed test headline claim for Pass 4cj verification.',
+          quantitative_effect_summary: 'Synthetic test payload.',
+          baseline_or_prior_refuted: 'None needed for synthetic test.',
+          counter_evidence_and_limits: 'Synthetic test payload documenting limits.',
+          falsification_trigger: 'Refuted by validator Pass 4cj.',
+          linked_mechanism_ids: [],
+          linked_blocker_ids: [],
+          linked_regime_ids: [],
+          source_ids: ['src-p1106-sec-reddit-10k-fy2025']
+        })
+      )
+      writeFileSync(findPath, `${findLines.join('\n')}\n`, 'utf-8')
+
+      const report = validateDataset(tmp)
+      expect(report.ok).toBe(false)
+      const hasMsg = (needle: string): boolean => report.errors.some((e) => e.message.includes(needle))
+      expect(hasMsg('Pass 4cj P11.07 source count violation')).toBe(true)
+      expect(hasMsg('Pass 4cj P11.07 domain breadth violation')).toBe(true)
+      expect(hasMsg('Pass 4cj P11.07 provenance violation: bare-root canonical_url')).toBe(true)
+      expect(hasMsg('Pass 4cj P11.07 provenance violation: duplicate canonical_url')).toBe(true)
+      expect(hasMsg('Pass 4cj P11.07 banned WAF/SI-rebrand/429/404 trap violation')).toBe(true)
+      expect(hasMsg('Pass 4cj P11.07 wrong-DOI trap violation')).toBe(true)
+      expect(hasMsg('Pass 4cj P11.07 non-investment-advice violation')).toBe(true)
+      expect(hasMsg('Pass 4cj P11.07 prose/advice hygiene violation')).toBe(true)
+      expect(hasMsg('Pass 4cj P11.07 dossier rigor violation')).toBe(true)
+      expect(hasMsg('Pass 4cj P11.07 finding kind violation')).toBe(true)
+      expect(hasMsg('Pass 4cj P11.07 finding source-isolation violation')).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  }, 30_000)
 })

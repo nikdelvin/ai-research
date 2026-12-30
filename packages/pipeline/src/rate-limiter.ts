@@ -192,7 +192,12 @@ export const DEFAULT_PROVIDER_LIMITS: Readonly<Record<string, ProviderRateLimit>
   'post-ai-archetypes': { minIntervalMs: 250, maxConcurrent: 1 },
   'post-ai-archetypes-sources': { minIntervalMs: 250, maxConcurrent: 1 },
   'post-ai-archetypes-sec': { minIntervalMs: 350, maxConcurrent: 1 },
-  'post-ai-archetypes-oa': { minIntervalMs: 250, maxConcurrent: 1 }
+  'post-ai-archetypes-oa': { minIntervalMs: 250, maxConcurrent: 1 },
+  'platform-timing-framework': { minIntervalMs: 250, maxConcurrent: 1 },
+  'platform-timing-framework-sources': { minIntervalMs: 250, maxConcurrent: 1 },
+  'platform-timing-sec': { minIntervalMs: 350, maxConcurrent: 1 },
+  'platform-timing-oa': { minIntervalMs: 250, maxConcurrent: 1 },
+  'platform-timing-wb': { minIntervalMs: 1200, maxConcurrent: 1 }
 }
 
 const createAbortError = (signal: AbortSignal): Error => {
