@@ -66,6 +66,7 @@ import { sipriDefenseAdapter } from './adapters/sipri-defense.ts'
 import { softwareCensusEcosystemsAdapter } from './adapters/software-census-ecosystems.ts'
 import { softwareCensusPrewebAdapter } from './adapters/software-census-preweb.ts'
 import { softwareCohortDesktopAdapter } from './adapters/software-cohort-desktop.ts'
+import { softwareCohortWebAiAdapter } from './adapters/software-cohort-web-ai.ts'
 import { softwareHeritageAdapter } from './adapters/software-heritage.ts'
 import { stackExchangeAdapter } from './adapters/stack-exchange.ts'
 import { stanfordHelmAdapter } from './adapters/stanford-helm.ts'
@@ -151,7 +152,7 @@ export interface AdapterListing {
 }
 
 /**
- * Canonical registry of production sync adapters (populated across P2.02 - P10.02).
+ * Canonical registry of production sync adapters (populated across P2.02 - P10.04).
  */
 export const ADAPTER_REGISTRY: readonly SyncAdapter[] = [
   epochModelsAdapter,
@@ -226,7 +227,8 @@ export const ADAPTER_REGISTRY: readonly SyncAdapter[] = [
   evolutionaryForecastsAdapter,
   softwareCensusPrewebAdapter,
   softwareCensusEcosystemsAdapter,
-  softwareCohortDesktopAdapter
+  softwareCohortDesktopAdapter,
+  softwareCohortWebAiAdapter
 ]
 
 export const getAdapterById = (id: string): SyncAdapter | undefined => ADAPTER_REGISTRY.find((a) => a.id === id)
@@ -432,6 +434,7 @@ export * from './adapters/sipri-defense.ts'
 export * from './adapters/software-census-ecosystems.ts'
 export * from './adapters/software-census-preweb.ts'
 export * from './adapters/software-cohort-desktop.ts'
+export * from './adapters/software-cohort-web-ai.ts'
 export * from './adapters/software-heritage.ts'
 export * from './adapters/stack-exchange.ts'
 export * from './adapters/stanford-helm.ts'

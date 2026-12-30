@@ -5247,6 +5247,19 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
           THEN 1
           ELSE 0
         END AS perpetual_to_subscription_flag,
+        CASE
+          WHEN c.initial_monetization_model = 'seat_subscription'
+            AND c.current_monetization_model IN ('usage_or_credit_consumption', 'outcome_based')
+          THEN 1
+          ELSE 0
+        END AS seat_to_usage_or_outcome_flag,
+        CASE
+          WHEN c.release_year >= 2022
+            AND (c.initial_distribution_model = 'ai_native_agent' OR c.current_distribution_model = 'ai_native_agent')
+          THEN 1
+          ELSE 0
+        END AS is_ai_native_2022_plus_flag,
+        CASE WHEN c.ownership_revocability_tier = 'cloud_revocable' THEN 1 ELSE 0 END AS is_cloud_revocable_flag,
         c.evidence_tier,
         json_array_length(c.source_ids) AS source_count,
         c.source_ids

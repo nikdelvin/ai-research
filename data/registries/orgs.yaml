@@ -3664,3 +3664,819 @@
   founded_year: 2021
   official_urls:
     - "https://zed.dev/"
+
+# Ring 2C / Paper X — P10.04 Cohort 2 (Web SaaS, Mobile & 2022-2026+ AI-Era Vendors)
+- id: servicenow
+  name: "ServiceNow, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001373715"
+  founded_year: 2004
+  official_urls:
+    - "https://www.servicenow.com/"
+
+- id: workday
+  name: "Workday, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001327811"
+  founded_year: 2005
+  official_urls:
+    - "https://www.workday.com/"
+
+- id: atlassian
+  name: "Atlassian Corporation"
+  org_type: software_vendor
+  country_iso2: AU
+  sec_cik: "0001650372"
+  founded_year: 2002
+  official_urls:
+    - "https://www.atlassian.com/"
+
+- id: hubspot
+  name: "HubSpot, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001404655"
+  founded_year: 2006
+  official_urls:
+    - "https://www.hubspot.com/"
+
+- id: shopify
+  name: "Shopify Inc."
+  org_type: software_vendor
+  country_iso2: CA
+  sec_cik: "0001594805"
+  founded_year: 2006
+  official_urls:
+    - "https://www.shopify.com/"
+
+- id: snowflake
+  name: "Snowflake Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001640147"
+  founded_year: 2012
+  official_urls:
+    - "https://www.snowflake.com/"
+
+- id: datadog
+  name: "Datadog, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001561550"
+  founded_year: 2010
+  official_urls:
+    - "https://www.datadoghq.com/"
+
+- id: twilio
+  name: "Twilio Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001447669"
+  founded_year: 2008
+  official_urls:
+    - "https://www.twilio.com/"
+
+- id: okta
+  name: "Okta, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001660134"
+  founded_year: 2009
+  official_urls:
+    - "https://www.okta.com/"
+
+- id: mongodb
+  name: "MongoDB, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001441816"
+  founded_year: 2007
+  official_urls:
+    - "https://www.mongodb.com/"
+
+- id: gitlab
+  name: "GitLab Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001653482"
+  founded_year: 2014
+  official_urls:
+    - "https://about.gitlab.com/"
+
+- id: docusign
+  name: "DocuSign, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001261333"
+  founded_year: 2003
+  official_urls:
+    - "https://www.docusign.com/"
+
+- id: zendesk
+  name: "Zendesk, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001463172"
+  founded_year: 2007
+  official_urls:
+    - "https://www.zendesk.com/"
+
+- id: splunk
+  name: "Splunk Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001353283"
+  founded_year: 2003
+  official_urls:
+    - "https://www.splunk.com/"
+
+- id: hashicorp
+  name: "HashiCorp, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001720671"
+  founded_year: 2012
+  official_urls:
+    - "https://www.hashicorp.com/"
+
+- id: new-relic
+  name: "New Relic, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001448056"
+  founded_year: 2008
+  official_urls:
+    - "https://newrelic.com/"
+
+- id: zoom-video
+  name: "Zoom Communications, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001585521"
+  founded_year: 2011
+  official_urls:
+    - "https://www.zoom.com/"
+
+- id: asana
+  name: "Asana, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001477720"
+  founded_year: 2008
+  official_urls:
+    - "https://asana.com/"
+
+- id: slack-technologies
+  name: "Slack Technologies, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001764925"
+  founded_year: 2009
+  official_urls:
+    - "https://slack.com/"
+
+- id: dropbox
+  name: "Dropbox, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001467623"
+  founded_year: 2007
+  official_urls:
+    - "https://www.dropbox.com/"
+
+- id: box-inc
+  name: "Box, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001372612"
+  founded_year: 2005
+  official_urls:
+    - "https://www.box.com/"
+
+- id: chegg
+  name: "Chegg, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001364954"
+  founded_year: 2005
+  official_urls:
+    - "https://www.chegg.com/"
+
+- id: groupon
+  name: "Groupon, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001490281"
+  founded_year: 2008
+  official_urls:
+    - "https://www.groupon.com/"
+
+- id: netflix
+  name: "Netflix, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001065280"
+  founded_year: 1997
+  official_urls:
+    - "https://www.netflix.com/"
+
+- id: reddit
+  name: "Reddit, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001713445"
+  founded_year: 2005
+  official_urls:
+    - "https://www.redditinc.com/"
+
+- id: duolingo
+  name: "Duolingo, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001562088"
+  founded_year: 2011
+  official_urls:
+    - "https://www.duolingo.com/"
+
+- id: x-corp
+  name: "X Corp. (formerly Twitter, Inc.)"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001418091"
+  founded_year: 2006
+  official_urls:
+    - "https://x.com/"
+
+- id: spotify
+  name: "Spotify Technology S.A."
+  org_type: software_vendor
+  country_iso2: LU
+  sec_cik: "0001639920"
+  founded_year: 2006
+  official_urls:
+    - "https://www.spotify.com/"
+
+- id: uber
+  name: "Uber Technologies, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001543151"
+  founded_year: 2009
+  official_urls:
+    - "https://www.uber.com/"
+
+- id: airbnb
+  name: "Airbnb, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001559720"
+  founded_year: 2008
+  official_urls:
+    - "https://www.airbnb.com/"
+
+- id: doordash
+  name: "DoorDash, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001792789"
+  founded_year: 2013
+  official_urls:
+    - "https://www.doordash.com/"
+
+- id: snap-inc
+  name: "Snap Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001564408"
+  founded_year: 2011
+  official_urls:
+    - "https://www.snap.com/"
+
+- id: bird-global
+  name: "Bird Global, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001861449"
+  founded_year: 2017
+  official_urls:
+    - "https://www.bird.co/"
+
+- id: c3-ai
+  name: "C3.ai, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001577526"
+  founded_year: 2009
+  official_urls:
+    - "https://c3.ai/"
+
+- id: heroku
+  name: "Heroku (Salesforce, Inc.)"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2007
+  official_urls:
+    - "https://www.heroku.com/"
+
+- id: parse-inc
+  name: "Parse, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2011
+  official_urls: []
+
+- id: notion-labs
+  name: "Notion Labs, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2013
+  official_urls:
+    - "https://www.notion.com/"
+
+- id: stripe
+  name: "Stripe, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2010
+  official_urls:
+    - "https://stripe.com/"
+
+- id: intercom
+  name: "Intercom, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2011
+  official_urls:
+    - "https://www.intercom.com/"
+
+- id: canva
+  name: "Canva Pty Ltd"
+  org_type: software_vendor
+  country_iso2: AU
+  sec_cik: null
+  founded_year: 2013
+  official_urls:
+    - "https://www.canva.com/"
+
+- id: 37signals
+  name: "37signals LLC"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1999
+  official_urls:
+    - "https://37signals.com/"
+
+- id: evernote
+  name: "Evernote Corporation"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2007
+  official_urls:
+    - "https://evernote.com/"
+
+- id: yammer
+  name: "Yammer, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2008
+  official_urls: []
+
+- id: skype-technologies
+  name: "Skype Technologies S.a.r.l."
+  org_type: software_vendor
+  country_iso2: LU
+  sec_cik: null
+  founded_year: 2003
+  official_urls: []
+
+- id: hopin
+  name: "Hopin Ltd."
+  org_type: software_vendor
+  country_iso2: GB
+  sec_cik: null
+  founded_year: 2019
+  official_urls: []
+
+- id: fast-af
+  name: "Fast AF, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2019
+  official_urls: []
+
+- id: convoy-inc
+  name: "Convoy, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2015
+  official_urls: []
+
+- id: olive-ai
+  name: "Olive AI, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2012
+  official_urls: []
+
+- id: bench-accounting
+  name: "Bench Accounting, Inc."
+  org_type: software_vendor
+  country_iso2: CA
+  sec_cik: null
+  founded_year: 2012
+  official_urls: []
+
+- id: geocities
+  name: "GeoCities (Beverly Hills Internet)"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1994
+  official_urls: []
+
+- id: napster-inc
+  name: "Napster, Inc. (Classic)"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1999
+  official_urls: []
+
+- id: delicious-inc
+  name: "Delicious, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2003
+  official_urls: []
+
+- id: mozilla-corp
+  name: "Mozilla Corporation"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2005
+  official_urls:
+    - "https://www.mozilla.org/"
+
+- id: 6wunderkinder
+  name: "6Wunderkinder GmbH"
+  org_type: software_vendor
+  country_iso2: DE
+  sec_cik: null
+  founded_year: 2010
+  official_urls: []
+
+- id: skiff-world
+  name: "Skiff (Skiff World, Inc.)"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2020
+  official_urls: []
+
+- id: myspace-inc
+  name: "Myspace LLC"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2003
+  official_urls:
+    - "https://myspace.com/"
+
+- id: tumblr-inc
+  name: "Tumblr, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2007
+  official_urls:
+    - "https://www.tumblr.com/"
+
+- id: escape-media
+  name: "Escape Media Group, Inc. (Grooveshark)"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2006
+  official_urls: []
+
+- id: rdio-inc
+  name: "Rdio, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2010
+  official_urls: []
+
+- id: whatsapp-inc
+  name: "WhatsApp Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2009
+  official_urls:
+    - "https://www.whatsapp.com/"
+
+- id: instagram-inc
+  name: "Instagram, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2010
+  official_urls:
+    - "https://www.instagram.com/"
+
+- id: telegram-fz
+  name: "Telegram FZ-LLC"
+  org_type: software_vendor
+  country_iso2: AE
+  sec_cik: null
+  founded_year: 2013
+  official_urls:
+    - "https://telegram.org/"
+
+- id: strava
+  name: "Strava, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2009
+  official_urls:
+    - "https://www.strava.com/"
+
+- id: foursquare
+  name: "Foursquare Labs, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2009
+  official_urls:
+    - "https://foursquare.com/"
+
+- id: alpha-exploration
+  name: "Alpha Exploration Co. (Clubhouse)"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2020
+  official_urls:
+    - "https://www.clubhouse.com/"
+
+- id: vine-labs
+  name: "Vine Labs, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2012
+  official_urls: []
+
+- id: periscope-inc
+  name: "Periscope, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2014
+  official_urls: []
+
+- id: life-on-air
+  name: "Life on Air, Inc. (Houseparty)"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2015
+  official_urls: []
+
+- id: dark-sky-co
+  name: "The Dark Sky Company, LLC"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2011
+  official_urls: []
+
+- id: quibi-holdings
+  name: "Quibi Holdings, LLC"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2018
+  official_urls: []
+
+- id: elevenlabs
+  name: "ElevenLabs Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2022
+  official_urls:
+    - "https://elevenlabs.io/"
+
+- id: suno-ai
+  name: "Suno, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2022
+  official_urls:
+    - "https://suno.com/"
+
+- id: harvey-ai
+  name: "Harvey AI Corporation"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2022
+  official_urls:
+    - "https://www.harvey.ai/"
+
+- id: sierra-ai
+  name: "Sierra Technologies, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2023
+  official_urls:
+    - "https://sierra.ai/"
+
+- id: cognition-labs
+  name: "Cognition AI, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2023
+  official_urls:
+    - "https://cognition.ai/"
+
+- id: vercel
+  name: "Vercel Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2015
+  official_urls:
+    - "https://vercel.com/"
+
+- id: lovable-labs
+  name: "Lovable Labs AB"
+  org_type: software_vendor
+  country_iso2: SE
+  sec_cik: null
+  founded_year: 2023
+  official_urls:
+    - "https://lovable.dev/"
+
+- id: stackblitz
+  name: "StackBlitz, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2017
+  official_urls:
+    - "https://stackblitz.com/"
+
+- id: replit
+  name: "Replit, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2016
+  official_urls:
+    - "https://replit.com/"
+
+- id: casetext
+  name: "Casetext Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2013
+  official_urls: []
+
+- id: mosaicml
+  name: "MosaicML, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2021
+  official_urls: []
+
+- id: builder-ai
+  name: "Builder.ai (Engineer.ai Corp.)"
+  org_type: software_vendor
+  country_iso2: GB
+  sec_cik: null
+  founded_year: 2016
+  official_urls: []
+
+- id: synapse-financial
+  name: "Synapse Financial Technologies, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2014
+  official_urls: []
+
+- id: forward-health
+  name: "Forward Health, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2016
+  official_urls: []
+
+- id: tally-technologies
+  name: "Tally Technologies, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2015
+  official_urls: []
+
+- id: humane-inc
+  name: "Humane Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2018
+  official_urls: []
+
+- id: artifact-news
+  name: "Artifact (Nokto, Inc.)"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2022
+  official_urls: []
+
+- id: tome-app
+  name: "Tome (Magical Team, Inc.)"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2020
+  official_urls: []
+
+- id: neeva-inc
+  name: "Neeva, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2019
+  official_urls: []
+
+- id: sunrise-atelier
+  name: "Sunrise Atelier, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2012
+  official_urls: []
+
+- id: jasper-ai
+  name: "Jasper AI, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2021
+  official_urls:
+    - "https://www.jasper.ai/"
+
+- id: copy-ai
+  name: "Copy.ai, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2020
+  official_urls:
+    - "https://www.copy.ai/"
+
+- id: rabbit-inc
+  name: "Rabbit Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2020
+  official_urls:
+    - "https://www.rabbit.tech/"
+
+- id: prisma-labs
+  name: "Prisma Labs, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2016
+  official_urls:
+    - "https://prisma-ai.com/"

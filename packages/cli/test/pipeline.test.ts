@@ -148,6 +148,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       const cohortRows = JSON.parse(
         readFileSync(join(tmpDist, 'views', 'v_software_product_cohort.json'), 'utf-8')
       ) as {
+        segment: string
         vendor_org_id: string | null
         lifecycle_status: string
         ownership_revocability_tier: string
@@ -155,17 +156,40 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
         is_terminal_death: number
         is_distressed_or_dead: number
         perpetual_to_subscription_flag: number
+        seat_to_usage_or_outcome_flag: number
+        is_ai_native_2022_plus_flag: number
+        is_cloud_revocable_flag: number
       }[]
-      expect(cohortRows.length).toBe(96)
-      expect(new Set(cohortRows.map((r) => r.lifecycle_status)).size).toBe(5)
-      expect(new Set(cohortRows.map((r) => r.ownership_revocability_tier)).size).toBe(3)
-      expect(new Set(cohortRows.map((r) => r.era_class)).size).toBe(3)
-      expect(cohortRows.every((r) => r.vendor_org_id !== null)).toBe(true)
-      expect(cohortRows.filter((r) => r.is_terminal_death === 1).length / cohortRows.length).toBeGreaterThanOrEqual(0.3)
-      expect(cohortRows.filter((r) => r.is_distressed_or_dead === 1).length / cohortRows.length).toBeGreaterThanOrEqual(
+      expect(cohortRows.length).toBe(216)
+      const desktopRows = cohortRows.filter((r) => r.segment === 'desktop_creative_os_devtools')
+      const saasRows = cohortRows.filter((r) => r.segment === 'b2b_web_saas')
+      expect(desktopRows.length).toBe(96)
+      expect(new Set(desktopRows.map((r) => r.lifecycle_status)).size).toBe(5)
+      expect(new Set(desktopRows.map((r) => r.ownership_revocability_tier)).size).toBe(3)
+      expect(new Set(desktopRows.map((r) => r.era_class)).size).toBe(3)
+      expect(desktopRows.every((r) => r.vendor_org_id !== null)).toBe(true)
+      expect(desktopRows.filter((r) => r.is_terminal_death === 1).length / desktopRows.length).toBeGreaterThanOrEqual(
+        0.3
+      )
+      expect(
+        desktopRows.filter((r) => r.is_distressed_or_dead === 1).length / desktopRows.length
+      ).toBeGreaterThanOrEqual(0.45)
+      expect(desktopRows.filter((r) => r.perpetual_to_subscription_flag === 1).length).toBeGreaterThanOrEqual(10)
+
+      expect(saasRows.length).toBe(120)
+      expect(new Set(saasRows.map((r) => r.lifecycle_status)).size).toBe(5)
+      expect(new Set(saasRows.map((r) => r.era_class)).size).toBe(3)
+      expect(saasRows.every((r) => r.vendor_org_id !== null)).toBe(true)
+      expect(saasRows.filter((r) => r.is_cloud_revocable_flag === 1).length / saasRows.length).toBeGreaterThanOrEqual(
+        0.85
+      )
+      expect(saasRows.filter((r) => r.ownership_revocability_tier === 'offline_perpetual').length).toBe(0)
+      expect(saasRows.filter((r) => r.is_terminal_death === 1).length / saasRows.length).toBeGreaterThanOrEqual(0.3)
+      expect(saasRows.filter((r) => r.is_distressed_or_dead === 1).length / saasRows.length).toBeGreaterThanOrEqual(
         0.45
       )
-      expect(cohortRows.filter((r) => r.perpetual_to_subscription_flag === 1).length).toBeGreaterThanOrEqual(10)
+      expect(saasRows.filter((r) => r.seat_to_usage_or_outcome_flag === 1).length).toBeGreaterThanOrEqual(6)
+      expect(saasRows.filter((r) => r.is_ai_native_2022_plus_flag === 1).length).toBeGreaterThanOrEqual(25)
       expect(existsSync(join(tmpDist, 'views', 'v_software_supply_series.json'))).toBe(true)
       const swSupplyRows = JSON.parse(
         readFileSync(join(tmpDist, 'views', 'v_software_supply_series.json'), 'utf-8')
@@ -13749,13 +13773,15 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
         writeFileSync(join(tmp, rel), `${rows.map((r) => JSON.stringify(r)).join('\n')}\n`, 'utf-8')
       }
 
-      // (a) Truncate < 80 rows, remove failed_bankrupt & ai_era, skew active > 70% (< 30% terminal deaths)
+      // (a) Truncate desktop segment < 80 rows, remove failed_bankrupt & ai_era, skew active > 70% (< 30% terminal deaths)
       const cohort = readJsonl('data/software/product-cohort.jsonl')
-      const kept = cohort.filter((r) => r.lifecycle_status !== 'failed_bankrupt' && r.era_class !== 'ai_era')
+      const desktopOnly = cohort.filter((r) => r.segment === 'desktop_creative_os_devtools')
+      const otherSegs = cohort.filter((r) => r.segment !== 'desktop_creative_os_devtools')
+      const kept = desktopOnly.filter((r) => r.lifecycle_status !== 'failed_bankrupt' && r.era_class !== 'ai_era')
       const activeOnly = kept.filter((r) => r.lifecycle_status === 'active').slice(0, 42)
       const fewDeaths = kept.filter((r) => r.lifecycle_status === 'sunset').slice(0, 5)
       const zombies = kept.filter((r) => r.lifecycle_status === 'zombie').slice(0, 2)
-      const mutated = [...activeOnly, ...fewDeaths, ...zombies]
+      const mutated = [...otherSegs, ...activeOnly, ...fewDeaths, ...zombies]
 
       // (b) era_class mismatch, missing exit year / short failure_mechanism on sunset & zombie, advice violation
       if (fewDeaths[0]) {
@@ -13831,6 +13857,122 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
         rep.errors.some((e) => e.message.includes('Pass 4bu zero-unreferenced src-p1003-* linkage violation'))
       ).toBe(true)
       expect(rep.errors.some((e) => e.message.includes('Pass 4bu Finding #103 isolation violation'))).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  }, 30_000)
+
+  test('Pass 4bv rejects P10.04 coverage, offline_perpetual fabrication, survivorship bias, era/exit integrity, bare-root URL, synthetic SHA, advice, and bleed violations', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p4bv-neg-'))
+    try {
+      cpSync(join(REPO_ROOT, 'data'), join(tmp, 'data'), { recursive: true })
+      cpSync(join(REPO_ROOT, 'content'), join(tmp, 'content'), { recursive: true })
+      const readJsonl = (rel: string): Record<string, unknown>[] =>
+        readFileSync(join(tmp, rel), 'utf-8')
+          .split('\n')
+          .filter((l) => l.trim().length > 0)
+          .map((l) => JSON.parse(l) as Record<string, unknown>)
+      const writeJsonl = (rel: string, rows: readonly Record<string, unknown>[]): void => {
+        writeFileSync(join(tmp, rel), `${rows.map((r) => JSON.stringify(r)).join('\n')}\n`, 'utf-8')
+      }
+
+      // (a) Truncate b2b_web_saas < 100 rows, drop failed_bankrupt & ai_era & ai_native_agent, skew active > 70%
+      const cohort = readJsonl('data/software/product-cohort.jsonl')
+      const desktopSeg = cohort.filter((r) => r.segment !== 'b2b_web_saas')
+      const saasSeg = cohort.filter((r) => r.segment === 'b2b_web_saas')
+      const kept = saasSeg.filter(
+        (r) =>
+          r.lifecycle_status !== 'failed_bankrupt' &&
+          r.era_class !== 'ai_era' &&
+          r.current_distribution_model !== 'ai_native_agent'
+      )
+      const activeOnly = kept.filter((r) => r.lifecycle_status === 'active').slice(0, 28)
+      const fewDeaths = kept.filter((r) => r.lifecycle_status === 'sunset').slice(0, 5)
+      const zombies = kept.filter((r) => r.lifecycle_status === 'zombie').slice(0, 2)
+      const mutated = [...desktopSeg, ...activeOnly, ...fewDeaths, ...zombies]
+
+      // (b) Fabricate offline_perpetual, wrong era_class, missing exit year / short failure_mechanism, advice violation
+      if (activeOnly[0]) {
+        activeOnly[0].ownership_revocability_tier = 'offline_perpetual'
+        activeOnly[0].name = `${String(activeOnly[0].name ?? '')} strong buy price target`
+        activeOnly[0].vendor_org_id = null
+      }
+      if (fewDeaths[0]) {
+        fewDeaths[0].failure_or_exit_year = null
+        fewDeaths[0].failure_mechanism = 'Short exit note.'
+      }
+      if (fewDeaths[1]) {
+        fewDeaths[1].era_class = fewDeaths[1].era_class === 'pre_ai' ? 'spanning' : 'pre_ai'
+      }
+      if (zombies[0]) {
+        zombies[0].failure_mechanism = 'Short zombie note.'
+      }
+      writeJsonl('data/software/product-cohort.jsonl', mutated)
+
+      // (c) bare-root URL (pathname === '/') + synthetic SHA + unreferenced src-p1004-* source
+      const sources = readJsonl('data/observations/sources.jsonl')
+      const synthBase = {
+        canonical_url: 'https://www.salesforce.com/?test=1',
+        source_kind: 'lab_blog',
+        title: 'Synthetic Bare-Root Unreferenced P10.04 Test Source',
+        authors_or_org: 'Test Org',
+        published_at: '2026-01-01'
+      }
+      const synthSha = createHash('sha256').update(JSON.stringify(synthBase)).digest('hex')
+      sources.push({
+        source_id: 'src-p1004-unreferenced-bare-root',
+        ...synthBase,
+        captured_at: '2026-12-30T00:00:00Z',
+        wayback_url: null,
+        license_spdx: 'CC0-1.0',
+        storage_mode: 'metadata_only',
+        content_sha256: synthSha,
+        local_path: null,
+        citation_count: null,
+        citation_velocity_per_yr: null
+      })
+      writeJsonl('data/observations/sources.jsonl', sources)
+
+      // (d) non-src-p1004-* bleed inside Finding #104
+      const findings = readJsonl('data/synthesis/findings.jsonl')
+      const p1004Find = findings.find((r) => r.step_id === 'P10.04')
+      if (p1004Find && Array.isArray(p1004Find.source_ids)) {
+        p1004Find.source_ids = [...p1004Find.source_ids, 'src-p1003-sec-adobe']
+      }
+      writeJsonl('data/synthesis/findings.jsonl', findings)
+
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bv coverage violation: expected >= 100'))).toBe(true)
+      expect(
+        rep.errors.some((e) =>
+          e.message.includes('Pass 4bv coverage violation: missing required lifecycle_status "failed_bankrupt"')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some((e) => e.message.includes('Pass 4bv coverage violation: missing required era_class "ai_era"'))
+      ).toBe(true)
+      expect(
+        rep.errors.some((e) =>
+          e.message.includes(
+            'Pass 4bv coverage violation: missing required current_distribution_model "ai_native_agent"'
+          )
+        )
+      ).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bv honest ownership coding violation'))).toBe(true)
+      expect(
+        rep.errors.some((e) => e.message.includes('Pass 4bv anti-survivorship violation: terminal death share'))
+      ).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bv vendor FK violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bv era_class violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bv exit integrity violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bv non-investment-advice violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bv bare-root URL violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bv zero-synthetic-JSON-SHA guard violation'))).toBe(true)
+      expect(
+        rep.errors.some((e) => e.message.includes('Pass 4bv zero-unreferenced src-p1004-* linkage violation'))
+      ).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bv Finding #104 isolation violation'))).toBe(true)
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }
