@@ -141,7 +141,9 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(existsSync(dbResult.dbPath)).toBe(true)
       expect(existsSync(dbResult.croissantPath)).toBe(true)
       expect(dbResult.ftsIndexedRows).toBeGreaterThanOrEqual(200)
-      expect(dbResult.viewsWritten.length).toBe(74)
+      expect(dbResult.viewsWritten.length).toBe(76)
+      expect(existsSync(join(tmpDist, 'views', 'v_methodology_sessions.json'))).toBe(true)
+      expect(existsSync(join(tmpDist, 'views', 'v_methodology_phase_metrics.json'))).toBe(true)
       expect(existsSync(join(tmpDist, 'views', 'v_power_equilibria_panel.json'))).toBe(true)
       const pwPanel = JSON.parse(readFileSync(join(tmpDist, 'views', 'v_power_equilibria_panel.json'), 'utf-8')) as {
         case_id: string
@@ -8065,7 +8067,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     expect(agentsDoc.includes('Phases 4 → 8')).toBe(false)
     expect(agentsDoc.includes('Phases 4-8')).toBe(false)
     expect(agentsDoc.includes('native 10-min Scheduled Automation')).toBe(false)
-    expect(agentsDoc.includes('hard-blocks `P13.18`')).toBe(true)
+    expect(agentsDoc.includes('hard-blocks `P13.19`')).toBe(true)
     expect(agentsDoc.includes('Phases 4 → 13')).toBe(true)
 
     const demandDoc = readFileSync(join(REPO_ROOT, 'content/macro/automation-demand-paradox.md'), 'utf-8')
@@ -8078,7 +8080,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
 
     const specDoc = readFileSync(join(REPO_ROOT, 'SPEC.md'), 'utf-8')
     expect(specDoc.includes('10-Lens')).toBe(false)
-    expect(specDoc.includes('14-Lens Interactive Observatory')).toBe(true)
+    expect(specDoc.includes('15-Lens Interactive Observatory')).toBe(true)
   })
 
   test('Phase 5 Red-Team R4 (D1–D3): zero residual semantic step/phase topic drift, CLI row-count drift & validator phase comment drift', () => {

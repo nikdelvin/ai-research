@@ -3,6 +3,7 @@ import { spawnSync } from 'node:child_process'
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
+import { z } from '@ai-research/schema'
 import {
   acquireRunnerLock,
   appendPhaseDecisions,
@@ -10,16 +11,19 @@ import {
   computeNextAction,
   countRecentHeavyUnits,
   DEFAULT_RUNNER_BRANCH,
+  DecisionRecordSchema,
   getConvergenceUnitSlug,
   getPhaseSubject,
   getRedteamUnitSlug,
   getStepUnitSlug,
   HARD_BLOCKED_STEPS,
   inspectRunArtifacts,
+  LOCAL_FILE_URI_RE,
   loadPhaseDecisions,
   loadRunnerState,
   parseRoadmapSteps,
   preflightRunner,
+  RedteamRoundRecordSchema,
   RunnerStateSchema,
   readRunnerLock,
   recordRedteamRound,
@@ -39,12 +43,12 @@ const git = (cwd: string, args: readonly string[]): void => {
 }
 
 describe('phase-runner — deterministic ROADMAP parser, state machine, decision/red-team logs, and git guards', () => {
-  test('parses all 157 ROADMAP.md steps cleanly, resolves next unchecked step on fixture, and mechanically blocks P13.18', () => {
+  test('parses all 161 ROADMAP.md steps cleanly, resolves next unchecked step on fixture, and mechanically blocks P13.19', () => {
     const steps = parseRoadmapSteps(REPO_ROOT)
-    expect(steps.length).toBe(157)
+    expect(steps.length).toBe(161)
     expect(steps.filter((s) => s.completed).length).toBeGreaterThanOrEqual(93)
-    expect(steps.filter((s) => s.completed).length + steps.filter((s) => !s.completed).length).toBe(157)
-    expect(HARD_BLOCKED_STEPS.has('P13.18')).toBe(true)
+    expect(steps.filter((s) => s.completed).length + steps.filter((s) => !s.completed).length).toBe(161)
+    expect(HARD_BLOCKED_STEPS.has('P13.19')).toBe(true)
     expect(HARD_BLOCKED_STEPS.has('P11.16')).toBe(false)
     expect(HARD_BLOCKED_STEPS.has('P8.14')).toBe(false)
     expect(steps.filter((s) => s.phase === 8).map((s) => s.id)).toEqual([
@@ -65,8 +69,8 @@ describe('phase-runner — deterministic ROADMAP parser, state machine, decision
     ])
     expect(steps.filter((s) => s.phase === 10).length).toBe(10)
     expect(steps.filter((s) => s.phase === 11).length).toBe(9)
-    expect(steps.filter((s) => s.phase === 12).length).toBe(24)
-    expect(steps.filter((s) => s.phase === 13).length).toBe(18)
+    expect(steps.filter((s) => s.phase === 12).length).toBe(27)
+    expect(steps.filter((s) => s.phase === 13).length).toBe(19)
     for (const p of [7, 8, 9, 10, 11, 12, 13]) {
       expect(getPhaseSubject(p)).not.toBe(`[ai-research] Phase ${p} — Phase ${p}`)
     }
@@ -157,13 +161,13 @@ describe('phase-runner — deterministic ROADMAP parser, state machine, decision
       external_blockers: [],
       history: []
     })
-    expect(releaseGate.kind).toBe('hard_stop_p13_18')
+    expect(releaseGate.kind).toBe('hard_stop_p13_19')
   })
 
   test('appends deduplicated /grill-me decisions and drives red-team 2x consecutive zero-flaw early stop', () => {
     const tmp = mkdtempSync(join(tmpdir(), 'ai-research-runner-state-'))
     try {
-      // Minimal ROADMAP.md with Phase 4 completed + Phase 13 P13.18 only pending
+      // Minimal ROADMAP.md with Phase 4 completed + Phase 13 P13.19 only pending
       writeFileSync(
         join(tmp, 'ROADMAP.md'),
         [
@@ -173,10 +177,10 @@ describe('phase-runner — deterministic ROADMAP parser, state machine, decision
           '  - **Target Files**: `content/models/`',
           '  - **Objective & Gate**: Done.',
           '## Phase 13',
-          '- [x] **`P13.17`** `[AUDIT]` **Final Audit**',
+          '- [x] **`P13.18`** `[AUDIT]` **Final Audit**',
           '  - **Depends On**: `P4.01`',
-          '- [ ] **`P13.18`** `[RELEASE]` **Pre-Public Release Gate**',
-          '  - **Depends On**: `P13.17`'
+          '- [ ] **`P13.19`** `[RELEASE]` **Pre-Public Release Gate**',
+          '  - **Depends On**: `P13.18`'
         ].join('\n')
       )
 
@@ -631,12 +635,12 @@ describe('phase-runner — deterministic ROADMAP parser, state machine, decision
       const okCommit = commitCertifiedUnit(tmp, 'auto(P4.01): test', DEFAULT_RUNNER_BRANCH, 'P4.01')
       expect(okCommit.committed).toBe(true)
 
-      // Refuses committing hard-blocked P13.18 even if plan files exist
-      const p1318Dir = join(tmp, 'runs', 'phase_13_step_18')
-      mkdirSync(p1318Dir, { recursive: true })
-      writeFileSync(join(p1318Dir, 'grill.md'), sampleGrill)
-      writeFileSync(join(p1318Dir, 'plan.md'), samplePlan)
-      const blocked = commitCertifiedUnit(tmp, 'auto(P13.18): forbidden', DEFAULT_RUNNER_BRANCH, 'P13.18')
+      // Refuses committing hard-blocked P13.19 even if plan files exist
+      const p1319Dir = join(tmp, 'runs', 'phase_13_step_19')
+      mkdirSync(p1319Dir, { recursive: true })
+      writeFileSync(join(p1319Dir, 'grill.md'), sampleGrill)
+      writeFileSync(join(p1319Dir, 'plan.md'), samplePlan)
+      const blocked = commitCertifiedUnit(tmp, 'auto(P13.19): forbidden', DEFAULT_RUNNER_BRANCH, 'P13.19')
       expect(blocked.committed).toBe(false)
       expect(blocked.error).toContain('hard-blocked')
 
@@ -934,6 +938,91 @@ describe('phase-runner — deterministic ROADMAP parser, state machine, decision
       expect(r4.roundRecord.consecutive_zero_rounds).toBe(1)
     } finally {
       rmSync(tmp, { recursive: true, force: true })
+    }
+  })
+
+  test('locks 100% runs/ and content/audits/ self-containment across all completed ROADMAP steps and Phase 0-8 logs', () => {
+    const completedSteps = parseRoadmapSteps(REPO_ROOT).filter((s) => s.completed)
+    expect(completedSteps.length).toBeGreaterThanOrEqual(95)
+
+    const reconstructedSlugs: string[] = [
+      'phase_0_step_01',
+      'phase_1_step_01',
+      ...Array.from({ length: 15 }, (_, i) => `phase_2_step_${String(i + 1).padStart(2, '0')}`),
+      'phase_2_convergence_w1',
+      'phase_2_convergence_w2',
+      'phase_2_convergence_w3',
+      'phase_2_convergence_w4',
+      'phase_2_redteam_r1',
+      'phase_2_redteam_r2',
+      'phase_2_redteam_r3',
+      'phase_2_redteam_r4',
+      ...Array.from({ length: 14 }, (_, i) => `phase_3_step_${String(i + 1).padStart(2, '0')}`),
+      'phase_3_convergence_w1',
+      'phase_3_redteam_r1',
+      'phase_4_step_01',
+      'phase_4_step_02'
+    ]
+    const strictPiiPatterns: readonly RegExp[] = [
+      /file:\/\/\//i,
+      /\/Users\//i,
+      /\/home\//i,
+      /\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/i
+    ]
+
+    for (const step of completedSteps) {
+      const slug = getStepUnitSlug(step.id)
+      const status = inspectRunArtifacts(REPO_ROOT, slug)
+      expect(status.issues).toEqual([])
+      expect(status.bothReady).toBe(true)
+    }
+
+    for (const slug of reconstructedSlugs) {
+      const status = inspectRunArtifacts(REPO_ROOT, slug)
+      expect(status.issues).toEqual([])
+      expect(status.bothReady).toBe(true)
+      for (const file of ['grill.md', 'plan.md']) {
+        const text = readFileSync(join(REPO_ROOT, 'runs', slug, file), 'utf-8')
+        for (const re of strictPiiPatterns) {
+          expect(re.test(text)).toBe(false)
+        }
+      }
+    }
+
+    for (let phase = 0; phase <= 8; phase += 1) {
+      const jsonPath = join(REPO_ROOT, 'content/audits/decision-logs', `phase-${phase}-decisions.json`)
+      const mdPath = join(REPO_ROOT, 'content/audits/decision-logs', `phase-${phase}-decisions.md`)
+      expect(existsSync(jsonPath)).toBe(true)
+      expect(existsSync(mdPath)).toBe(true)
+      const rawJson = readFileSync(jsonPath, 'utf-8')
+      const rawMd = readFileSync(mdPath, 'utf-8')
+      expect(z.array(DecisionRecordSchema).min(1).safeParse(JSON.parse(rawJson)).success).toBe(true)
+      expect(LOCAL_FILE_URI_RE.test(rawJson)).toBe(false)
+      expect(LOCAL_FILE_URI_RE.test(rawMd)).toBe(false)
+      if (phase <= 3) {
+        for (const re of strictPiiPatterns) {
+          expect(re.test(rawJson)).toBe(false)
+          expect(re.test(rawMd)).toBe(false)
+        }
+      }
+    }
+
+    for (let phase = 2; phase <= 8; phase += 1) {
+      const jsonPath = join(REPO_ROOT, 'content/audits/convergence-logs', `phase-${phase}-convergence.json`)
+      const mdPath = join(REPO_ROOT, 'content/audits/convergence-logs', `phase-${phase}-convergence.md`)
+      expect(existsSync(jsonPath)).toBe(true)
+      expect(existsSync(mdPath)).toBe(true)
+      const rawJson = readFileSync(jsonPath, 'utf-8')
+      const rawMd = readFileSync(mdPath, 'utf-8')
+      expect(z.array(RedteamRoundRecordSchema).min(1).safeParse(JSON.parse(rawJson)).success).toBe(true)
+      expect(LOCAL_FILE_URI_RE.test(rawJson)).toBe(false)
+      expect(LOCAL_FILE_URI_RE.test(rawMd)).toBe(false)
+      if (phase <= 3) {
+        for (const re of strictPiiPatterns) {
+          expect(re.test(rawJson)).toBe(false)
+          expect(re.test(rawMd)).toBe(false)
+        }
+      }
     }
   })
 })

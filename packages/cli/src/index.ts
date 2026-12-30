@@ -6,6 +6,7 @@ import {
   type CacheMode,
   EXTRACTION_PRESETS,
   extractFileToStaging,
+  extractMethodologyTelemetry,
   getAdapterById,
   isExtractionPresetId,
   type LlmProviderPreference,
@@ -15,7 +16,7 @@ import {
   runAdapter,
   type SyncAdapter
 } from '@ai-research/pipeline'
-import { DATASET_MANIFEST } from '@ai-research/schema'
+import { DATASET_MANIFEST, MethodologyFreezeTagSchema } from '@ai-research/schema'
 import { analyzeAgencyStructure, formatAgencyStructureReport } from './agency-structure.ts'
 import { analyzeAgenticSecurity } from './agentic-security.ts'
 import { analyzeAlignmentControl } from './alignment-control.ts'
@@ -99,6 +100,8 @@ Usage:
   bun run merge <run-id> [--apply] [--no-prisma]                Preview (dry-run) or atomically merge staging/<run-id>/ into data/
   bun run build:db                                              Compile SQLite (FTS5), JSON views, JSON Schemas, and croissant.json
   bun run export:parquet                                        Export populated tables to dist/parquet/*.parquet (pure-TS)
+  bun run extract:methodology [--write] [--dry-run] [--freeze <tag>] [--json]
+                                                                Extract zero-PII Tick A/B telemetry & calibrated */2 idle into data/methodology/
   bun run query "<sql>" [--json]                                Run read-only SQL query against dist/ai-research.sqlite
   bun run search "<fts>" [--limit N]                            Full-text search across all indexed entities
   bun run analyze:ring1a [--json]                               Run reproducible Ring 1A P2.15 statistical validation suite
@@ -135,7 +138,7 @@ Usage:
   bun run inventory:phase7 [--json] [--write] [--html <path>]   Generate 10-domain Phase 7 epistemic coverage inventory & HTML explorer
   bun run inventory:phase8 [--json] [--write] [--html <path>]   Generate 7-domain Phase 8 epistemic coverage inventory & HTML explorer
   bun run runner:status [--json]                                Show Autonomous Phase Runner (Phases 4-13) state & remaining steps
-  bun run runner:next [--json]                                  Compute exact next autonomous work unit (hard-blocks P13.18)
+  bun run runner:next [--json]                                  Compute exact next autonomous work unit (hard-blocks P13.19)
   bun run runner:lock [--owner <id>] [--ttl-minutes 90] [--json] Acquire atomic overlap lock (exits 2 if another tick is active)
   bun run runner:unlock [--lock-id <id>] [--force] [--json]     Release active overlap lock cleanly
   bun run runner:preflight [--branch <name>] [--no-create] [--recover-dirty] [--max-units-per-5h N]
@@ -2674,6 +2677,41 @@ const main = async (): Promise<void> => {
       if (!res.ok) process.exit(1)
       return
     }
+  }
+
+  if (command === 'extract:methodology') {
+    const jsonFlag = args.includes('--json')
+    const write = args.includes('--write')
+    const dryRun = args.includes('--dry-run')
+    const freezeIdx = args.indexOf('--freeze')
+    const freezeRaw = freezeIdx >= 0 ? (args[freezeIdx + 1] ?? 'phase0_to_9_baseline') : 'phase0_to_9_baseline'
+    const freezeParsed = MethodologyFreezeTagSchema.safeParse(freezeRaw)
+    if (!freezeParsed.success) {
+      console.error(
+        `Invalid --freeze "${freezeRaw}" (expected phase0_to_9_baseline | phase12_initial | phase13_pre_squash_final).`
+      )
+      process.exit(1)
+    }
+    const res = await extractMethodologyTelemetry({
+      rootDir,
+      write,
+      dryRun,
+      freezeTag: freezeParsed.data
+    })
+    if (jsonFlag) {
+      console.log(JSON.stringify(res, null, 2))
+    } else {
+      console.log(
+        `extract:methodology [${res.freezeTag}] sessions: ${res.existingSessions} existing + ${res.newSessions} new = ${res.totalSessions} total | phaseMetricsWritten=${res.phaseMetricsWritten} | sidecarLS=${res.sidecarLsConnected}`
+      )
+      console.log(
+        `Net Active: ${res.netActiveHours}h | Gross Active: ${res.grossActiveHours}h | Std */2 Idle: ${res.standardized2MinIdleHours}h [${res.standardized2MinIdleMinHours}h, ${res.standardized2MinIdleMaxHours}h] | Std */2 Wall: ${res.standardized2MinWallHours}h`
+      )
+      console.log(
+        `Tick A: ${res.tickACount} (mean ${res.tickAMeanMin}m) | Tick B: ${res.tickBCount} (mean ${res.tickBMeanMin}m) | API Cost Proxy Mid: $${res.apiCostProxyMidUsd}`
+      )
+    }
+    return
   }
 
   if (command === 'stats') {

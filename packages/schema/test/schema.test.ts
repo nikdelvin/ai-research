@@ -31,6 +31,10 @@ import {
   KeyFigureSchema,
   MacroEconomicSeriesSchema,
   MetascienceTfpSeriesSchema,
+  MethodologyDecisionSchema,
+  MethodologyPhaseMetricSchema,
+  MethodologyQualityAuditSchema,
+  MethodologySessionSchema,
   NeuromodulatoryDriveSchema,
   NicheConstructionEquilibriumSchema,
   OccupationAutomationExposureSchema,
@@ -40,9 +44,11 @@ import {
   PostAiProductArchetypeSchema,
   PricingPerformancePointSchema,
   PrimarySourceSchema,
+  PrismaScreeningLogSchema,
   ProgressBlockerSchema,
   RealWorldImpactStudySchema,
   RegimeHypothesisSchema,
+  RingCodeSchema,
   RoboticsDeploymentSeriesSchema,
   RobotPlatformSchema,
   SaasMarketPanelSchema,
@@ -53,6 +59,7 @@ import {
   SoftwareProductCohortSchema,
   SoftwareSupplySeriesSchema,
   SovereignMacroFiscalSchema,
+  SpecificPaperIdSchema,
   StructuredFinancingDealSchema,
   SubProviderRecordSchema,
   SupplyChainChokepointSchema,
@@ -953,7 +960,7 @@ describe('@ai-research/schema governance and policy invariants', () => {
     expect(badShare.success).toBe(false)
     expect(badMethodology.success).toBe(false)
     expect(citedPlatform.success).toBe(true)
-    expect(DATASET_MANIFEST.length).toBe(63)
+    expect(DATASET_MANIFEST.length).toBe(67)
   })
 
   test('Ring 3B Figures Behind schemas enforce strict Goldwater-Rule & anti-doxxing boundaries', () => {
@@ -2097,7 +2104,7 @@ describe('@ai-research/schema governance and policy invariants', () => {
   })
 
   test('StructuredFinancingDealSchema supports additive P4.16 credit-chain fields and rejects invalid enums', () => {
-    expect(DATASET_MANIFEST.length).toBe(63)
+    expect(DATASET_MANIFEST.length).toBe(67)
     const legacy = StructuredFinancingDealSchema.safeParse({
       deal_id: 'deal-p416-legacy',
       deal_name: 'Legacy P4.14 Deal',
@@ -2669,7 +2676,7 @@ describe('@ai-research/schema governance and policy invariants', () => {
     expect(badPower.success).toBe(false)
     expect(badFriction.success).toBe(false)
     expect(badTier.success).toBe(false)
-    expect(DATASET_MANIFEST.length).toBe(63)
+    expect(DATASET_MANIFEST.length).toBe(67)
   })
 
   test('MacroEconomicSeriesSchema supports quarterly granularity and all five P4.20 macro-labor metrics', () => {
@@ -2749,11 +2756,11 @@ describe('@ai-research/schema governance and policy invariants', () => {
       })
       expect(ok.success).toBe(true)
     }
-    expect(DATASET_MANIFEST.length).toBe(63)
+    expect(DATASET_MANIFEST.length).toBe(67)
     const socSpec = DATASET_MANIFEST.find((m) => m.table === 'sociology_indicators')
     expect(socSpec?.searchFields?.title).toBe('record_id')
     expect(socSpec?.searchFields?.body).toEqual(['country_iso2', 'period', 'segment', 'metric_name', 'unit'])
-    expect(DATASET_MANIFEST.length).toBe(63)
+    expect(DATASET_MANIFEST.length).toBe(67)
   })
 
   test('HistoricalTechBubbleSchema supports additive P4.22 cliometrics fields, backward-compatible defaults, and FK manifest wiring', () => {
@@ -2808,7 +2815,7 @@ describe('@ai-research/schema governance and policy invariants', () => {
     ])
     expect(hbSpec?.searchFields?.body).toContain('financing_regime')
     expect(hbSpec?.searchFields?.body).toContain('asset_survival_class')
-    expect(DATASET_MANIFEST.length).toBe(63)
+    expect(DATASET_MANIFEST.length).toBe(67)
   })
 
   test('RealWorldImpactStudySchema supports legacy 12-field METR rows and additive 20-field ecological rows', () => {
@@ -2952,7 +2959,7 @@ describe('@ai-research/schema governance and policy invariants', () => {
     expect(rctSpec?.searchFields?.body).toContain('institutional_regime')
     expect(rctSpec?.searchFields?.body).toContain('employment_effect_direction')
     expect(rctSpec?.fks.some((fk) => fk.field === 'secondary_source_ids' && fk.isArray === true)).toBe(true)
-    expect(DATASET_MANIFEST.length).toBe(63)
+    expect(DATASET_MANIFEST.length).toBe(67)
 
     // P5.06 additive causal econometrics fields keep legacy defaults and reject invalid enums
     const legacyDefaults = RealWorldImpactStudySchema.parse({
@@ -3101,7 +3108,7 @@ describe('@ai-research/schema governance and policy invariants', () => {
     expect(spec?.searchFields?.title).toBe('claim_summary')
     expect(spec?.searchFields?.body).toContain('audit_dimension')
     expect(spec?.searchFields?.body).toContain('counter_evidence_summary')
-    expect(DATASET_MANIFEST.length).toBe(63)
+    expect(DATASET_MANIFEST.length).toBe(67)
   })
 
   test('EmbodiedAiModelSchema validates additive P5.02 dual-system fields, defaults, FK metadata, and bounds', () => {
@@ -3180,7 +3187,7 @@ describe('@ai-research/schema governance and policy invariants', () => {
     ).toBe(true)
     expect(spec?.searchFields?.body).toContain('action_head_type')
     expect(spec?.searchFields?.body).toContain('human_intervention_notes')
-    expect(DATASET_MANIFEST.length).toBe(63)
+    expect(DATASET_MANIFEST.length).toBe(67)
   })
 
   test('emitJsonSchemas generates valid JSON Schema for every registered dataset table', () => {
@@ -3188,7 +3195,7 @@ describe('@ai-research/schema governance and policy invariants', () => {
     try {
       const files = emitJsonSchemas(tmp)
       expect(files.length).toBe(DATASET_MANIFEST.length)
-      expect(DATASET_MANIFEST.length).toBe(63)
+      expect(DATASET_MANIFEST.length).toBe(67)
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }
@@ -3417,7 +3424,7 @@ describe('@ai-research/schema governance and policy invariants', () => {
   })
 
   test('SovereignMacroFiscalSchema preserves 9-field backward compatibility and validates P7.01 basis/signed fields', () => {
-    expect(DATASET_MANIFEST.length).toBe(63)
+    expect(DATASET_MANIFEST.length).toBe(67)
     const minimal = SovereignMacroFiscalSchema.safeParse({
       record_id: 'sov-us-1999',
       country_iso2: 'US',
@@ -3489,7 +3496,7 @@ describe('@ai-research/schema governance and policy invariants', () => {
   })
 
   test('DemographicTaxProfileSchema preserves 7-field backward compatibility, macro-blocs, OADR > 100, and bounds', () => {
-    expect(DATASET_MANIFEST.length).toBe(63)
+    expect(DATASET_MANIFEST.length).toBe(67)
     const minimal = DemographicTaxProfileSchema.safeParse({
       record_id: 'demo-de-2024',
       country_iso2: 'DE',
@@ -3568,7 +3575,7 @@ describe('@ai-research/schema governance and policy invariants', () => {
   })
 
   test('DefenseGeopoliticsRecordSchema preserves 8-field backward compatibility, macro-blocs, and additive P7.03 bounds', () => {
-    expect(DATASET_MANIFEST.length).toBe(63)
+    expect(DATASET_MANIFEST.length).toBe(67)
     const minimal = DefenseGeopoliticsRecordSchema.safeParse({
       record_id: 'def-us-2025',
       country_iso2: 'US',
@@ -3655,7 +3662,7 @@ describe('@ai-research/schema governance and policy invariants', () => {
   })
 
   test('SupplyChainChokepointSchema accepts backward-compat defaults and validates all 6 china_parallel_status enums (P7.04)', () => {
-    expect(DATASET_MANIFEST.length).toBe(63)
+    expect(DATASET_MANIFEST.length).toBe(67)
     const base = {
       id: 'test-spof-node',
       name: 'Test SPOF Node',
@@ -3719,7 +3726,7 @@ describe('@ai-research/schema governance and policy invariants', () => {
   })
 
   test('MetascienceTfpSeriesSchema and SupplyChainChokepointSchema support backward-compat P7.05 additive fields', () => {
-    expect(DATASET_MANIFEST.length).toBe(63)
+    expect(DATASET_MANIFEST.length).toBe(67)
     const legacyEpochRow = {
       record_id: 'epoch-acad-share-global-2025',
       country_iso2: 'GLOBAL' as const,
@@ -3817,7 +3824,7 @@ describe('@ai-research/schema governance and policy invariants', () => {
   })
 
   test('Ring 3C/3D DataProviderSchema rings and BrainSubsystemSpecSchema strict invariants (P8.01)', () => {
-    expect(DATASET_MANIFEST.length).toBe(63)
+    expect(DATASET_MANIFEST.length).toBe(67)
     const baseProvider = {
       id: 'cognition-subsystems-sources',
       name: 'Ring 3C OpenAlex CC0 Neuroscience Corpus',
@@ -3974,7 +3981,7 @@ describe('@ai-research/schema governance and policy invariants', () => {
   })
 
   test('NicheConstructionEquilibriumSchema strict invariants and 63-table manifest lock (P9.01)', () => {
-    expect(DATASET_MANIFEST.length).toBe(63)
+    expect(DATASET_MANIFEST.length).toBe(67)
     const validEq = {
       case_id: 'eq-test-ostrom-commons',
       title: 'Ostrom Self-Governing Irrigation Commons Equilibrium',
@@ -4124,5 +4131,304 @@ describe('@ai-research/schema governance and policy invariants', () => {
       false
     )
     expect(PostAiProductArchetypeSchema.safeParse({ ...validArchetype, unexpected: true }).success).toBe(false)
+  })
+})
+
+describe('Ring M (Paper XIII) zero-PII methodology schemas', () => {
+  const validSession = {
+    session_id: 'sess-0123456789abcdef',
+    track_type: 'autonomous_implement' as const,
+    phase_number: 9,
+    step_or_round_id: 'P9.05',
+    started_at: '2026-12-30T01:00:00Z',
+    ended_at: '2026-12-30T01:30:00Z',
+    wall_clock_seconds: 1800,
+    active_agentic_seconds: 900,
+    active_sensitivity_60s_seconds: 720,
+    active_sensitivity_300s_seconds: 1080,
+    llm_inference_seconds: 540,
+    tool_execution_seconds: 360,
+    idle_excluded_seconds: 900,
+    turn_count: 14,
+    tool_call_count: 42,
+    subagent_spawn_count: 0,
+    models_used: ['gemini-4-neon-xhigh'],
+    input_tokens: 120000,
+    cache_read_tokens: 90000,
+    output_tokens: 18000,
+    cache_hit_ratio_0_to_1: 0.75,
+    api_cost_proxy_usd_low: 1.2,
+    api_cost_proxy_usd_mid: 1.8,
+    api_cost_proxy_usd_high: 2.6,
+    git_commits_produced: 1,
+    outcome_status: 'completed' as const,
+    telemetry_origin: 'brain_transcript_plus_git' as const,
+    notes: 'Sanitized autonomous implementation tick.'
+  }
+
+  const validPhaseMetric = {
+    snapshot_id: 'pm-p9-phase12-initial',
+    freeze_tag: 'phase12_initial' as const,
+    phase_number: 9,
+    ring_codes: ['3D' as const, 'M' as const],
+    steps_planned: 6,
+    steps_completed: 6,
+    calendar_start_at: '2026-12-29T00:00:00Z',
+    calendar_end_at: '2026-12-30T02:00:00Z',
+    interactive_active_hours: 0.5,
+    autonomous_plan_hours: 1.1,
+    autonomous_implement_hours: 2.4,
+    convergence_active_hours: 0.8,
+    redteam_active_hours: 0.6,
+    subagent_active_hours: 0.2,
+    total_active_agentic_hours: 5.6,
+    total_wall_clock_hours: 26.0,
+    total_idle_excluded_hours: 20.4,
+    session_count_interactive: 1,
+    session_count_autonomous: 12,
+    session_count_subagent: 2,
+    total_input_tokens: 1500000,
+    total_cache_read_tokens: 1100000,
+    total_output_tokens: 210000,
+    api_cost_proxy_usd_mid: 14.5,
+    redteam_rounds_executed: 4,
+    defects_found_total: 8,
+    defects_fixed_total: 8,
+    convergence_cells_audited: 1200,
+    convergence_unfilled_gaps: 0,
+    cumulative_canonical_rows: 82845,
+    cumulative_registered_tables: 67,
+    cumulative_sources: 2891,
+    cumulative_sources_sha_verified: 2800,
+    cumulative_tests_passing: 571,
+    cumulative_dossier_words: 15000,
+    notes: 'Phase 9 rollup snapshot.'
+  }
+
+  const validDecision = {
+    decision_id: 'dec-add-paper-xiii-methodology',
+    recorded_at: '2026-12-30',
+    spec_version: 'v1.10.0-spec',
+    category: 'vision_expansion' as const,
+    initiator: 'human_steering' as const,
+    title: 'Add Paper XIII methodological appendix and zero-PII telemetry',
+    trigger_context: 'Need reproducible active-time, provenance, and QA accounting prior to public launch.',
+    decision_taken: 'Register Ring M tables, Paper XIII, Lens 15, and pre-squash freeze inside P13.18.',
+    alternatives_rejected: 'Embedding an informal summary chapter inside Paper XII without canonical schemas.',
+    measurable_impact: 'Program expanded from 12 papers / 14 lenses / 63 tables / 157 steps to 13 / 15 / 67 / 161.',
+    linked_paper_ids: ['paper_12' as const, 'paper_13' as const],
+    linked_phase_numbers: [12, 13],
+    git_anchor_short: '7bb9cdf'
+  }
+
+  const validQualityAudit = {
+    audit_id: 'qa-phase9-redteam-r1',
+    phase_number: 9,
+    audit_kind: 'redteam_round' as const,
+    round_or_wave_number: 1,
+    executed_at: '2026-12-30T03:00:00Z',
+    checks_or_cells_evaluated: 18,
+    defects_found_total: 3,
+    defects_critical_high: 1,
+    defects_medium_low: 2,
+    defects_fixed: 3,
+    remaining_unfilled_gaps: 0,
+    root_cause_categories: ['prose_or_citation_drift' as const, 'test_or_ci_guard' as const],
+    ci_tests_passing: 571,
+    ci_assertions_passing: 102186,
+    notes: 'Hostile red-team round 1 verification.'
+  }
+
+  test('accepts valid Ring M records, RingCode M, paper_13, and PRISMA paper_11..paper_13', () => {
+    expect(MethodologySessionSchema.safeParse(validSession).success).toBe(true)
+    expect(MethodologyPhaseMetricSchema.safeParse(validPhaseMetric).success).toBe(true)
+    expect(MethodologyDecisionSchema.safeParse(validDecision).success).toBe(true)
+    expect(MethodologyQualityAuditSchema.safeParse(validQualityAudit).success).toBe(true)
+    expect(RingCodeSchema.safeParse('M').success).toBe(true)
+    expect(SpecificPaperIdSchema.safeParse('paper_13').success).toBe(true)
+    for (const paperId of ['paper_11', 'paper_12', 'paper_13'] as const) {
+      expect(
+        PrismaScreeningLogSchema.safeParse({
+          sweep_id: `sweep-${paperId}`,
+          paper_id: paperId,
+          executed_at: '2026-12-30T03:00:00Z',
+          databases_queried: ['internal-telemetry'],
+          search_query_exact: 'ring-m-test',
+          n_identified: 10,
+          n_deduplicated: 10,
+          n_screened: 10,
+          n_excluded_by_reason: {},
+          n_included: 10,
+          git_sha: '7bb9cdf'
+        }).success
+      ).toBe(true)
+    }
+  })
+
+  test('rejects unknown .strict() fields and unhashed UUID session_id', () => {
+    expect(MethodologySessionSchema.safeParse({ ...validSession, extra_field: true }).success).toBe(false)
+    expect(MethodologyPhaseMetricSchema.safeParse({ ...validPhaseMetric, extra_field: true }).success).toBe(false)
+    expect(MethodologyDecisionSchema.safeParse({ ...validDecision, extra_field: true }).success).toBe(false)
+    expect(MethodologyQualityAuditSchema.safeParse({ ...validQualityAudit, extra_field: true }).success).toBe(false)
+    expect(
+      MethodologySessionSchema.safeParse({
+        ...validSession,
+        session_id: 'f2b4f32f-4bbf-4efc-a6ba-43f2f6c1746c'
+      }).success
+    ).toBe(false)
+  })
+
+  test('mechanically rejects PII, local workstation paths, emails, raw prompt markers, and secrets', () => {
+    const forbidden = [
+      'Path /Users/alice/repo leaked',
+      'Path /home/bob/project leaked',
+      'URI file:///Users/alice/notes.md leaked',
+      'Contact person@example.com leaked',
+      'Raw <USER_REQUEST> tag leaked',
+      'Env ANTIGRAVITY_CSRF_TOKEN leaked'
+    ]
+    for (const bad of forbidden) {
+      expect(MethodologySessionSchema.safeParse({ ...validSession, notes: bad }).success).toBe(false)
+      expect(MethodologyPhaseMetricSchema.safeParse({ ...validPhaseMetric, notes: bad }).success).toBe(false)
+      expect(MethodologyDecisionSchema.safeParse({ ...validDecision, trigger_context: bad }).success).toBe(false)
+      expect(MethodologyQualityAuditSchema.safeParse({ ...validQualityAudit, notes: bad }).success).toBe(false)
+    }
+  })
+
+  test('enforces monotonic time/cost bounds and algebraic audit/phase invariants', () => {
+    expect(
+      MethodologySessionSchema.safeParse({
+        ...validSession,
+        ended_at: '2026-12-30T00:59:59Z'
+      }).success
+    ).toBe(false)
+    expect(
+      MethodologySessionSchema.safeParse({
+        ...validSession,
+        active_sensitivity_60s_seconds: 950
+      }).success
+    ).toBe(false)
+    expect(
+      MethodologySessionSchema.safeParse({
+        ...validSession,
+        active_sensitivity_300s_seconds: 2000
+      }).success
+    ).toBe(false)
+    expect(
+      MethodologySessionSchema.safeParse({
+        ...validSession,
+        api_cost_proxy_usd_low: 2.0
+      }).success
+    ).toBe(false)
+    expect(
+      MethodologyPhaseMetricSchema.safeParse({
+        ...validPhaseMetric,
+        steps_completed: 7
+      }).success
+    ).toBe(false)
+    expect(
+      MethodologyQualityAuditSchema.safeParse({
+        ...validQualityAudit,
+        defects_fixed: 4
+      }).success
+    ).toBe(false)
+    expect(
+      MethodologyQualityAuditSchema.safeParse({
+        ...validQualityAudit,
+        defects_critical_high: 2
+      }).success
+    ).toBe(false)
+    expect(
+      MethodologySessionSchema.safeParse({
+        ...validSession,
+        tick_role: 'tick_a_plan',
+        standardized_2min_idle_seconds: 60,
+        standardized_2min_idle_min_seconds: 0,
+        standardized_2min_idle_max_seconds: 120,
+        standardized_2min_wall_seconds: 960
+      }).success
+    ).toBe(true)
+    expect(
+      MethodologySessionSchema.safeParse({
+        ...validSession,
+        standardized_2min_idle_min_seconds: 90,
+        standardized_2min_idle_seconds: 60
+      }).success
+    ).toBe(false)
+    expect(
+      MethodologySessionSchema.safeParse({
+        ...validSession,
+        standardized_2min_idle_seconds: 150,
+        standardized_2min_idle_max_seconds: 120
+      }).success
+    ).toBe(false)
+    expect(
+      MethodologyPhaseMetricSchema.safeParse({
+        ...validPhaseMetric,
+        freeze_tag: 'phase0_to_9_baseline',
+        tick_a_count: 6,
+        tick_b_count: 6,
+        tick_a_active_hours: 1.5,
+        tick_b_active_hours: 4.1,
+        overhead_and_retry_hours: 0.3,
+        gross_active_agentic_hours: 5.9,
+        standardized_2min_idle_hours: 0.2,
+        standardized_2min_idle_min_hours: 0,
+        standardized_2min_idle_max_hours: 0.4,
+        standardized_2min_total_wall_hours: 5.8
+      }).success
+    ).toBe(true)
+    expect(
+      MethodologySessionSchema.safeParse({
+        ...validSession,
+        weekly_quota_pct_used: 0.85,
+        weekly_quota_pct_low: 0.85,
+        weekly_quota_pct_high: 0.85,
+        weekly_quota_measurement_basis: 'observed_gate_delta',
+        quota_weekly_remaining_at_start: 0.76,
+        quota_5h_remaining_at_start: 0.78
+      }).success
+    ).toBe(true)
+    expect(
+      MethodologySessionSchema.safeParse({
+        ...validSession,
+        weekly_quota_pct_used: 0.5,
+        weekly_quota_pct_low: 0.6,
+        weekly_quota_pct_high: 0.8,
+        weekly_quota_measurement_basis: 'calibrated_2factor_estimate'
+      }).success
+    ).toBe(false)
+    expect(
+      MethodologySessionSchema.safeParse({
+        ...validSession,
+        weekly_quota_pct_used: null,
+        weekly_quota_measurement_basis: 'observed_gate_delta'
+      }).success
+    ).toBe(false)
+    expect(
+      MethodologyPhaseMetricSchema.safeParse({
+        ...validPhaseMetric,
+        weekly_quota_pct_observed: 5,
+        weekly_quota_pct_estimated: 10,
+        weekly_quota_pct_total: 15,
+        weekly_quota_pct_low: 13,
+        weekly_quota_pct_high: 17,
+        sessions_with_observed_quota: 4
+      }).success
+    ).toBe(true)
+    expect(
+      MethodologyPhaseMetricSchema.safeParse({
+        ...validPhaseMetric,
+        weekly_quota_pct_total: 15,
+        weekly_quota_pct_low: 16,
+        weekly_quota_pct_high: 17
+      }).success
+    ).toBe(false)
+    expect(
+      MethodologyPhaseMetricSchema.safeParse({
+        ...validPhaseMetric,
+        sessions_with_observed_quota: 999
+      }).success
+    ).toBe(false)
   })
 })

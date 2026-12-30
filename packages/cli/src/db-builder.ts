@@ -4992,6 +4992,108 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
       FROM niche_construction_equilibria
       ORDER BY scale_order ASC, polarity_order ASC, case_id ASC
     `
+  },
+  {
+    name: 'v_methodology_sessions',
+    sql: `
+      CREATE VIEW v_methodology_sessions AS
+      SELECT
+        session_id,
+        track_type,
+        tick_role,
+        phase_number,
+        step_or_round_id,
+        started_at,
+        ended_at,
+        wall_clock_seconds,
+        active_agentic_seconds,
+        ROUND(active_agentic_seconds / 60.0, 2) AS active_agentic_minutes,
+        active_sensitivity_60s_seconds,
+        active_sensitivity_300s_seconds,
+        llm_inference_seconds,
+        tool_execution_seconds,
+        idle_excluded_seconds,
+        standardized_2min_idle_seconds,
+        standardized_2min_idle_min_seconds,
+        standardized_2min_idle_max_seconds,
+        standardized_2min_wall_seconds,
+        turn_count,
+        tool_call_count,
+        subagent_spawn_count,
+        models_used,
+        input_tokens,
+        cache_read_tokens,
+        output_tokens,
+        cache_hit_ratio_0_to_1,
+        api_cost_proxy_usd_low,
+        api_cost_proxy_usd_mid,
+        api_cost_proxy_usd_high,
+        weekly_quota_pct_used,
+        weekly_quota_pct_low,
+        weekly_quota_pct_high,
+        weekly_quota_measurement_basis,
+        quota_weekly_remaining_at_start,
+        quota_5h_remaining_at_start,
+        git_commits_produced,
+        outcome_status,
+        telemetry_origin,
+        notes
+      FROM methodology_sessions
+      ORDER BY started_at ASC, session_id ASC
+    `
+  },
+  {
+    name: 'v_methodology_phase_metrics',
+    sql: `
+      CREATE VIEW v_methodology_phase_metrics AS
+      SELECT
+        snapshot_id,
+        freeze_tag,
+        phase_number,
+        ring_codes,
+        steps_planned,
+        steps_completed,
+        calendar_start_at,
+        calendar_end_at,
+        tick_a_count,
+        tick_b_count,
+        tick_a_active_hours,
+        tick_b_active_hours,
+        autonomous_plan_hours,
+        autonomous_implement_hours,
+        convergence_active_hours,
+        redteam_active_hours,
+        total_active_agentic_hours,
+        overhead_and_retry_hours,
+        gross_active_agentic_hours,
+        standardized_2min_idle_hours,
+        standardized_2min_idle_min_hours,
+        standardized_2min_idle_max_hours,
+        standardized_2min_total_wall_hours,
+        total_wall_clock_hours,
+        total_idle_excluded_hours,
+        session_count_autonomous,
+        total_input_tokens,
+        total_cache_read_tokens,
+        total_output_tokens,
+        api_cost_proxy_usd_mid,
+        weekly_quota_pct_observed,
+        weekly_quota_pct_estimated,
+        weekly_quota_pct_total,
+        weekly_quota_pct_low,
+        weekly_quota_pct_high,
+        sessions_with_observed_quota,
+        redteam_rounds_executed,
+        defects_found_total,
+        defects_fixed_total,
+        cumulative_canonical_rows,
+        cumulative_registered_tables,
+        cumulative_sources,
+        cumulative_tests_passing,
+        notes
+      FROM methodology_phase_metrics
+      ORDER BY freeze_tag ASC, phase_number ASC
+    `
   }
 ]
 

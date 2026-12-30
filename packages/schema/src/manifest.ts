@@ -57,6 +57,12 @@ import {
   PolicySocialEventSchema,
   StructuredFinancingDealSchema
 } from './macro.ts'
+import {
+  MethodologyDecisionSchema,
+  MethodologyPhaseMetricSchema,
+  MethodologyQualityAuditSchema,
+  MethodologySessionSchema
+} from './methodology.ts'
 import { FigureRelationshipSchema, FigureStanceShiftSchema, KeyFigureSchema } from './people.ts'
 import {
   EmbodiedAiModelSchema,
@@ -136,6 +142,10 @@ export type DatasetTableName =
   | 'prisma_logs'
   | 'cross_ring_mechanisms'
   | 'synthesis_findings'
+  | 'methodology_sessions'
+  | 'methodology_phase_metrics'
+  | 'methodology_decisions'
+  | 'methodology_quality_audits'
 
 export interface ForeignKeySpec {
   readonly field: string
@@ -1188,6 +1198,58 @@ export const DATASET_MANIFEST: readonly DatasetEntrySpec[] = [
         'counter_evidence_and_limits',
         'falsification_trigger'
       ]
+    }
+  },
+  // Ring M — Research Methodology & Autonomous Meta-Science (Paper XIII)
+  {
+    table: 'methodology_sessions',
+    ring: 'M',
+    filePath: 'data/methodology/sessions.jsonl',
+    format: 'jsonl',
+    primaryKey: 'session_id',
+    schema: MethodologySessionSchema,
+    fks: []
+  },
+  {
+    table: 'methodology_phase_metrics',
+    ring: 'M',
+    filePath: 'data/methodology/phase-metrics.jsonl',
+    format: 'jsonl',
+    primaryKey: 'snapshot_id',
+    schema: MethodologyPhaseMetricSchema,
+    fks: []
+  },
+  {
+    table: 'methodology_decisions',
+    ring: 'M',
+    filePath: 'data/methodology/decisions.yaml',
+    format: 'yaml',
+    primaryKey: 'decision_id',
+    schema: MethodologyDecisionSchema,
+    fks: [],
+    searchFields: {
+      title: 'title',
+      body: [
+        'spec_version',
+        'category',
+        'trigger_context',
+        'decision_taken',
+        'alternatives_rejected',
+        'measurable_impact'
+      ]
+    }
+  },
+  {
+    table: 'methodology_quality_audits',
+    ring: 'M',
+    filePath: 'data/methodology/quality-audits.jsonl',
+    format: 'jsonl',
+    primaryKey: 'audit_id',
+    schema: MethodologyQualityAuditSchema,
+    fks: [],
+    searchFields: {
+      title: 'audit_id',
+      body: ['audit_kind', 'notes']
     }
   }
 ]

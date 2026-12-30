@@ -9,6 +9,7 @@
     "validate": "bun packages/cli/src/index.ts validate",
     "sync": "bun packages/cli/src/index.ts sync",
     "extract": "bun packages/cli/src/index.ts extract",
+    "extract:methodology": "bun packages/cli/src/index.ts extract:methodology",
     "merge": "bun packages/cli/src/index.ts merge",
     "build:db": "bun packages/cli/src/index.ts build:db",
     "export:parquet": "bun packages/cli/src/index.ts export:parquet",

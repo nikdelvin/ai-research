@@ -1,7 +1,7 @@
 # `ROADMAP.md` — Atomic Step-by-Step Research Execution Ledger
 
 > **Master Specification**: [SPEC.md](./SPEC.md) · **Clean-Session Rules**: [AGENTS.md](./AGENTS.md) · **Copy-Paste Prompts**: [STEP_PROMPT_TEMPLATE.md](./STEP_PROMPT_TEMPLATE.md)  
-> **Execution Discipline**: Every individual data source, evidence ledger, theory validation, statistical model, manuscript, and observatory lens is isolated into its own numbered atomic step (`P0.01`–`P13.18`) so each can be planned, interrogated (`/plan /grill-me`), inspected against live data, cross-verified, and reflected upon cleanly in its own session.
+> **Execution Discipline**: Every individual data source, evidence ledger, theory validation, statistical model, manuscript, and observatory lens is isolated into its own numbered atomic step (`P0.01`–`P13.19`) so each can be planned, interrogated (`/plan /grill-me`), inspected against live data, cross-verified, and reflected upon cleanly in its own session.
 
 ---
 
@@ -21,9 +21,9 @@
 | **Phase 9** | Ring 3D — *Neurochemical Drives, Performative Niche Construction & Evolutionary Power Equilibria* (**Paper IX**) | `P9.01`–`P9.06` (6) | 5 / 6 | **In Progress (`P9.06` next)** |
 | **Phase 10** | Ring 2C — *History of Software, Distribution Regimes & Digital Ownership Erosion (`1948–2026+`)* (**Paper X**) | `P10.01`–`P10.10` (10) | 0 / 10 | Pending |
 | **Phase 11** | Ring 2D — *AI-Era "SaaS Apocalypse", Marginal-Code Collapse & 2026–2031 Post-AI Product Architecture* (**Paper XI**) | `P11.01`–`P11.09` (9) | 0 / 9 | Pending |
-| **Phase 12** | Python (`uv`/PyMC) Statistical Suite & Quarto **12-Paper** Monograph Program (incl. **Paper XII** Epilogue) | `P12.01`–`P12.24` (24) | 0 / 24 | Pending |
-| **Phase 13** | **14-Lens** Interactive Observatory, CLI Expansion, Red-Team Revalidation & Public Release Gate | `P13.01`–`P13.18` (18) | 0 / 18 | Pending |
-| **Total** | **Full Concentric 12-Paper & 14-Lens Program** | **157 Atomic Steps** | **95 / 157** | **Phases 0–8 Complete · Phase 9 In Progress (`P9.06` Next)** |
+| **Phase 12** | Python (`uv`/PyMC) Statistical Suite & Quarto **13-Paper** Monograph Program (incl. **Paper XII** Epilogue & **Paper XIII** Methodology) | `P12.01`–`P12.27` (27) | 0 / 27 | Pending |
+| **Phase 13** | **15-Lens** Interactive Observatory, CLI Expansion, Red-Team Revalidation & Public Release Gate | `P13.01`–`P13.19` (19) | 0 / 19 | Pending |
+| **Total** | **Full Concentric 13-Paper & 15-Lens Program** | **161 Atomic Steps** | **95 / 161** | **Phases 0–8 Complete · Phase 9 In Progress (`P9.06` Next)** |
 
 ---
 
@@ -766,7 +766,7 @@ To start any step in a fresh session, copy the matching prompt from [STEP_PROMPT
 
 ---
 
-## Phase 12 — Reproducible Python / Quarto 12-Paper Monograph Program (24 Steps)
+## Phase 12 — Reproducible Python / Quarto 13-Paper Monograph Program (27 Steps)
 
 - [ ] **`P12.01`** `[INFRA]` **Bootstrap Isolated Python (`uv` + DuckDB/Polars + PyMC/ArviZ + Quarto) Analysis Layer**
   - **Depends On**: `P1.01`, `P2.15`, `P3.11`, `P4.32`, `P5.09`, `P6.06`, `P7.06`, `P8.06`, `P9.06`, `P10.10`, `P11.09`
@@ -888,9 +888,24 @@ To start any step in a fresh session, copy the matching prompt from [STEP_PROMPT
   - **Target Files**: `manuscript/paper-12-cross-domain-synthesis/`, `content/synthesis/cross-domain-epilogue.md`
   - **Objective & Gate**: Full flagship capstone Quarto/LaTeX epilogue manuscript uniting all 11 monographs into one coherent scientific verdict: confirmed empirical laws, major cross-domain breakthroughs and paradoxes, conventional myths refuted by audited data, coupled feedback-loop architecture, joint Regime A–E probabilities, and pre-registered 2027–2040+ falsification checkpoints.
 
+- [ ] **`P12.25`** `[INFRA]` **Build Zero-PII Dual-Track Research Telemetry Extractor & Populate Initial Phases `0–12` Methodology Ledger**
+  - **Depends On**: `P12.24`
+  - **Target Files**: `packages/pipeline/src/methodology-telemetry.ts`, `packages/cli/src/db-builder.ts`, `packages/cli/src/index.ts`, `data/methodology/sessions.jsonl`, `data/methodology/phase-metrics.jsonl`, `data/methodology/decisions.yaml`, `data/methodology/quality-audits.jsonl`, `data/audits/prisma-logs.jsonl`
+  - **Objective & Gate**: Incrementally extend the pre-populated `bun run extract:methodology` pipeline (`P0.01–P9.05` rows already locked in `sessions.jsonl`, Phases `0–8` baseline rollups in `phase-metrics.jsonl`, and Views `#74–#75` `v_methodology_sessions` / `v_methodology_phase_metrics` live) to append `P9.06–P12.24` ticks, ingest hybrid weekly-quota telemetry (calibrated 2-factor empirical estimates for `P0.01–P9.05` + exact `gate.sh` `.cache/phase-runner/quota-log.jsonl` observed deltas for `P9.06–P12.24`), populate `decisions.yaml` (`SPEC v1.0 → v1.10+`) & `quality-audits.jsonl`, add `v_methodology_quality_audits`, and certify zero-PII enforcement.
+
+- [ ] **`P12.26`** `[STATS]` **Implement Paper XIII Meta-Science Statistical Suite (`analysis/methodology_audit.py`) & Deterministic CLI Analyzer (`bun run analyze:methodology`)**
+  - **Depends On**: `P12.01`, `P12.25`
+  - **Target Files**: `analysis/methodology_audit.py`, `analysis/figures/fig13_*`, `packages/cli/src/methodology-audit.ts`, `packages/cli/src/index.ts`, `packages/cli/test/methodology-audit.test.ts`
+  - **Objective & Gate**: Compute active-vs-idle duration distributions across `60s`/`180s`/`300s` gap thresholds, plan/implement/convergence/red-team cycle models, token/cache-hit & API-equivalent compute-cost proxy bands, hybrid weekly-quota consumption (`calibrated_2factor_estimate` for `P0.01–P9.05` vs. `observed_gate_delta` from `gate.sh` `.cache/phase-runner/quota-log.jsonl` for `P9.06–P13.18`), PRISMA/SHA-256 provenance funnel, red-team round compression (`10 → 4`) & defect-fix taxonomy, and roadmap-growth chronology (`5 → 13` papers, zero cross-unit pooled grand mean).
+
+- [ ] **`P12.27`** `[PAPER]` **Draft & Compile Paper XIII (*Methodological Appendix & Meta-Science of Autonomous Human–AI Research*)**
+  - **Depends On**: `P12.24`, `P12.25`, `P12.26`
+  - **Target Files**: `manuscript/paper-13-methodology-agentic-science/`, `content/methodology/autonomous-research-methodology-audit.md`
+  - **Objective & Gate**: Full Quarto/LaTeX methodological monograph covering vision & roadmap evolution (`5 → 13` papers), mega-Phase 4 vs. 1-paper phases, zero-auth source hygiene, 6-Stage Loop + 2-tick autonomous `/grill-me`/`/plan` → implement + 4-wave convergence + 4-round red-team architecture, active hours, compute/cost & hybrid weekly-quota forensics (`P0.01–P9.05` calibrated vs. `P9.06–P13.18` live `gate.sh` observed deltas), automation reliability lessons (`gate.sh`), and rigorous *Threats to Validity of Agentic Science* (sycophancy, search/paywall bias, self-red-team blind spots, clean-room replication).
+
 ---
 
-## Phase 13 — 14-Lens Interactive Observatory, Revalidation, and Public Release Gate (18 Steps)
+## Phase 13 — 15-Lens Interactive Observatory, Revalidation, and Public Release Gate (19 Steps)
 
 - [ ] **`P13.01`** `[UI]` **Scaffold Astro Starlight + React 19 Interactive Observatory (`apps/playground/`)**
   - **Depends On**: `P1.01`, `P2.15`
@@ -967,17 +982,22 @@ To start any step in a fresh session, copy the matching prompt from [STEP_PROMPT
   - **Target Files**: `apps/playground/src/features/synthesis/`
   - **Objective & Gate**: Interactive cross-ring feedback-loop DAG (`cross_ring_mechanisms`), filterable `E1–E5` Breakthroughs, Empirical Laws, Paradoxes & Falsified Myths scorecard (`v_synthesis_findings`), and joint Regime A–E Bayesian posterior breakdown linking back to Lenses 1–13 and Papers I–XII.
 
-- [ ] **`P13.16`** `[CLI]` **Expand Analytical CLI Commands (`diff`, `corpus-stats`, `macro-audit`, `audit-claims`, `score-forecasts`, `analyze:cognition`, `analyze:power-equilibria`, `analyze:software-history`, `analyze:saas-apocalypse`, `synthesis`)**
-  - **Depends On**: `P2.15`, `P3.11`, `P4.21`, `P4.25`, `P4.32`, `P5.09`, `P6.05`, `P8.05`, `P9.05`, `P10.09`, `P11.08`, `P12.23`
+- [ ] **`P13.16`** `[UI]` **Build Lens 15 — *Research Methodology, Active-Time Telemetry & Quality-Assurance Audit* (*Paper XIII*)**
+  - **Depends On**: `P13.01`, `P12.25`, `P12.26`, `P12.27`
+  - **Target Files**: `apps/playground/src/features/methodology/`
+  - **Objective & Gate**: Interactive methodology observatory powered strictly by sanitized `data/methodology/` views (`v_methodology_*`): dual-track active vs. idle hours (with `60s`/`180s`/`300s` sensitivity toggles), token/cache & API-cost-proxy breakdowns, curated `SPEC v1.0 → v1.10+` decision timeline, PRISMA/SHA provenance funnel, and convergence/red-team defect-decay curves.
+
+- [ ] **`P13.17`** `[CLI]` **Expand Analytical CLI Commands (`diff`, `corpus-stats`, `macro-audit`, `audit-claims`, `score-forecasts`, `analyze:cognition`, `analyze:power-equilibria`, `analyze:software-history`, `analyze:saas-apocalypse`, `extract:methodology`, `analyze:methodology`, `synthesis`)**
+  - **Depends On**: `P2.15`, `P3.11`, `P4.21`, `P4.25`, `P4.32`, `P5.09`, `P6.05`, `P8.05`, `P9.05`, `P10.09`, `P11.08`, `P12.23`, `P12.25`, `P12.26`
   - **Target Files**: `packages/cli/src/commands/*.ts`, `packages/cli/src/index.ts`
-  - **Objective & Gate**: Deliver all terminal research inspection commands specified in `SPEC.md` §15.2 (including robotics, key-figure, cognition, power-equilibria, software-history, saas-apocalypse, and `bun run synthesis` Paper XII summaries) with deterministic unit tests.
+  - **Objective & Gate**: Deliver all terminal research inspection commands specified in `SPEC.md` §15.2 (including robotics, key-figure, cognition, power-equilibria, software-history, saas-apocalypse, methodology telemetry/audit, and `bun run synthesis` Paper XII summaries) with deterministic unit tests.
 
-- [ ] **`P13.17`** `[AUDIT]` **End-to-End Red-Team Peer Review, Full Revalidation & Clean-Room Reproducibility Audit**
-  - **Depends On**: `P12.13`, `P12.14`, `P12.15`, `P12.16`, `P12.17`, `P12.18`, `P12.19`, `P12.20`, `P12.21`, `P12.22`, `P12.24`, `P13.10`, `P13.11`, `P13.12`, `P13.13`, `P13.14`, `P13.15`, `P13.16`
+- [ ] **`P13.18`** `[AUDIT]` **End-to-End Red-Team Peer Review, Final Pre-Squash Phase `0–13` Telemetry Freeze (`Paper XIII` Refresh), Full Revalidation & Clean-Room Reproducibility Audit**
+  - **Depends On**: `P12.13`, `P12.14`, `P12.15`, `P12.16`, `P12.17`, `P12.18`, `P12.19`, `P12.20`, `P12.21`, `P12.22`, `P12.24`, `P12.27`, `P13.10`, `P13.11`, `P13.12`, `P13.13`, `P13.14`, `P13.15`, `P13.16`, `P13.17`
   - **Target Files**: All `data/`, `content/`, `analysis/`, `manuscript/`, `apps/playground/`
-  - **Objective & Gate**: Fresh clean-room clone passes `bun run ci`, Python `analysis/` reproduces every figure identically across all 12 papers, strict copyright/metadata-only/anti-contamination/Goldwater-Rule/anti-pop-neuroscience/anti-survivorship audit passes with 0 violations, and all `ATTRIBUTION.md` entries are verified.
+  - **Objective & Gate**: Execute final pre-squash telemetry freeze (`bun run extract:methodology --freeze phase13_pre_squash_final`), refresh `analysis/methodology_audit.py` + Paper XIII + Lens 15 views before history squash, verify zero PII/local paths/secrets across `data/methodology/`, confirm a fresh clean-room clone passes `bun run ci` and reproduces every figure across all 13 papers strictly from sanitized canonical tables without local brain logs or pre-squash git commits, verify strict copyright/metadata-only/anti-contamination/Goldwater-Rule/anti-pop-neuroscience/anti-survivorship compliance with 0 violations, and confirm all `ATTRIBUTION.md` entries.
 
-- [ ] **`P13.18`** `[RELEASE]` **Pre-Public Release Gate: History Squash, Private → Public Flip, Static Deploy & Zenodo `v1.0.0` DOI**
-  - **Depends On**: `P13.17`
+- [ ] **`P13.19`** `[RELEASE]` **Pre-Public Release Gate: History Squash, Private → Public Flip, Static Deploy & Zenodo `v1.0.0` DOI**
+  - **Depends On**: `P13.18`
   - **Target Files**: Git repository & release tag `v1.0.0`
   - **Objective & Gate**: Squash private development history into a single clean release commit, scan full tree for zero secrets or raw third-party blobs, switch `nikdelvin/ai-research` from `PRIVATE` to `PUBLIC`, deploy static observatory (Cloudflare Pages / GitHub Pages), and mint persistent Zenodo `v1.0.0` DOI.

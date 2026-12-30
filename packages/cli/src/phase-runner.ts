@@ -16,7 +16,7 @@ import { z } from '@ai-research/schema'
 import { validateDataset } from './validator.ts'
 
 export const AUTO_PHASES = [4, 5, 6, 7, 8, 9, 10, 11, 12, 13] as const
-export const HARD_BLOCKED_STEPS: ReadonlySet<string> = new Set(['P13.18'])
+export const HARD_BLOCKED_STEPS: ReadonlySet<string> = new Set(['P13.19'])
 export const DEFAULT_RUNNER_BRANCH = 'auto/phases-4-8'
 export const DEFAULT_RECIPIENT_EMAIL = 'nikdelvin.dev@gmail.com'
 export const DEFAULT_LOCK_TTL_MINUTES = 120
@@ -146,8 +146,8 @@ export const RunnerLockSchema = z.object({
 export type RunnerLock = z.infer<typeof RunnerLockSchema>
 
 export const DecisionRecordSchema = z.object({
-  step_id: z.string().regex(/^P(?:[4-9]|1[0-3])\.\d{2}$/),
-  phase: z.number().int().min(4).max(13),
+  step_id: z.string().regex(/^P(?:[0-9]|1[0-3])\.\d{2}$/),
+  phase: z.number().int().min(0).max(13),
   recorded_at: z.string().min(10),
   question_id: z.string().min(1),
   topic: z.string().min(2),
@@ -177,8 +177,8 @@ export const RedteamDefectSchema = z.object({
 export type RedteamDefect = z.infer<typeof RedteamDefectSchema>
 
 export const RedteamRoundRecordSchema = z.object({
-  phase: z.number().int().min(4).max(13),
-  round: z.number().int().min(1).max(10),
+  phase: z.number().int().min(0).max(13),
+  round: z.number().int().min(1).max(15),
   recorded_at: z.string().min(10),
   checks_run: z.array(z.string().min(1)).default([]),
   defects_found_count: z.number().int().nonnegative(),
@@ -331,7 +331,7 @@ export type NextRunnerAction =
       readonly replyToMessageId: string | null
     }
   | {
-      readonly kind: 'hard_stop_p13_18'
+      readonly kind: 'hard_stop_p13_19'
       readonly phase: 13
       readonly reason: string
     }
@@ -476,6 +476,10 @@ export const countRecentHeavyUnits = (state: RunnerState, windowHours = 5, nowMs
 
 export const getPhaseSubject = (phase: number): string => {
   const titles: Readonly<Record<number, string>> = {
+    0: 'Master Specification & Private Repo Foundation',
+    1: 'Bun/TS Workspace, Core Zod v4 Schemas, Validator, SQLite & Parquet',
+    2: 'Ring 1A Models, Evaluations, Compute, Pricing & Epoch Validation',
+    3: 'Ring 1B Training Data Universe, Copyright Moats, Scientific Fields & Wave 3',
     4: 'Ring 2 Infra, SPOF, Forensic SPVs/Private Credit & Ring 4 AI Security/Audits',
     5: 'Ring 2B Embodied AI, Robotics Scaling & Repetitive-Workspace Replacement',
     6: 'Ring 3B Figures Behind Documentary Psychobiography & Power Networks',
@@ -484,8 +488,8 @@ export const getPhaseSubject = (phase: number): string => {
     9: 'Ring 3D Neurochemical Drives, Performative Niche Construction & Evolutionary Power Equilibria',
     10: 'Ring 2C History of Software, Distribution Regimes & Digital Ownership Erosion',
     11: 'Ring 2D AI-Era SaaS Apocalypse, Marginal-Code Collapse & 2026-2031 Product Architecture',
-    12: 'Reproducible Python/PyMC Statistical Suite & Quarto 12-Paper Monograph Program',
-    13: '14-Lens Interactive Observatory, CLI Expansion & Pre-Release Revalidation'
+    12: 'Reproducible Python/PyMC Statistical Suite & Quarto 13-Paper Monograph Program',
+    13: '15-Lens Interactive Observatory, CLI Expansion & Pre-Release Revalidation'
   }
   return `[ai-research] Phase ${phase} — ${titles[phase] ?? `Phase ${phase}`}`
 }
@@ -805,10 +809,10 @@ export const computeNextAction = (rootDir: string, providedState?: RunnerState):
 
   if (state.stage === 'AWAITING_HUMAN_RELEASE_GATE') {
     return {
-      kind: 'hard_stop_p13_18',
+      kind: 'hard_stop_p13_19',
       phase: 13,
       reason:
-        'P13.01–P13.17 certified. P13.18 (history squash, private -> public flip, Zenodo v1.0.0 DOI) requires explicit human approval.'
+        'P13.01–P13.18 certified. P13.19 (history squash, private -> public flip, Zenodo v1.0.0 DOI) requires explicit human approval.'
     }
   }
 
@@ -1149,7 +1153,7 @@ export const renderCheckpointEmailHtml = (
     const nextMsg =
       phase < 13
         ? `Automatically transitioning to <b>Phase ${phase + 1}</b> on the next paced tick.`
-        : `<b>HARD STOP REACHED BEFORE P13.18:</b> All autonomous Phases 4–13 (through P13.17) are certified complete. P13.18 (history squash, private → public flip, Zenodo DOI) awaits your explicit manual approval.`
+        : `<b>HARD STOP REACHED BEFORE P13.19:</b> All autonomous Phases 4–13 (through P13.18) are certified complete. P13.19 (history squash, private → public flip, Zenodo DOI) awaits your explicit manual approval.`
     bodyInner = `
       <h2 style="margin:0 0 8px;color:#065f46">Phase ${phase} Zero-Gap &amp; Red-Team Certified — Checkpoint 2</h2>
       <p style="color:#334155">Phase ${phase} completed <b>${rounds.length}</b> hostile red-team round(s): <b>${totalFound}</b> flaw(s) uncovered, <b>${totalFixed}</b> root-cause fixed, final consecutive zero-flaw streak = <b>${rounds[rounds.length - 1]?.consecutive_zero_rounds ?? 0}</b>. Live DB: <b>${valReport.totalRows.toLocaleString('en-US')}</b> validated canonical records (0 errors).</p>

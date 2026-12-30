@@ -2,15 +2,15 @@
 
 **A unified, FAIR-compliant open dataset, reproducible scientific meta-analysis engine, epistemic audit ledger, and interactive observatory tracking artificial intelligence from 2017 Transformers through 2040+ trajectories.**
 
-> **Current Status**: Phases 0–8 (`Ring 1A` + `Ring 1B` + `Ring 2` + `Ring 2B` + `Ring 3A` + `Ring 3B` + `Ring 3C` + `Ring 4`) Complete & Zero-Gap Convergence Certified (`82,519` validated canonical records across `57` populated / `63` registered Zod v4 tables; `9,162` deduplicated eval observations across `99` populated / `114` registered benchmarks & `491` evaluated models; **`2,613/2,613` (`100.0%`)** local source `.md` artifacts [`278` verbatim OSI/CC open-cards + `2,335` grounded digests, `0` orphans, `0` bare-root URLs, `693` OpenAlex-cited]; **`7/7` zero-gap inventories** — **Ring 1A** `1,199`-model audit: **`0 / 17,985`**, **Ring 1B** 5-domain audit: **`0 / 1,312`**, **Phase 4** 11-domain audit: **`0 / 7,856`**, **Phase 5 (Ring 2B)** 10-domain audit: **`0 / 2,846`**, **Phase 6 (Ring 3B)** 7-domain audit: **`0 / 3,940`**, **Phase 7 (Ring 3A)** 10-domain audit: **`0 / 1,886`**, **Phase 8 (Ring 3C)** 7-domain audit: **`0 / 2,118` (`0.0%`) `unfilled_gap`** [`355` entities, `219` sources (`206/206` OpenAlex-cited papers = `564,110` cites), `12` `brain_subsystems`, `59` `human_ai_bandwidth` rows, `27` Ring 3C forecasts, `4` BCI sponsors, `16` milestones, `6` `P8.*` findings + `1` mechanism + `3` Ring `1`/`1-2` blockers, `8` `content/cognition/` Ring 3C files]; `62/62` zero-auth adapters verified at exact `0`-diff offline replay + `1` optional `.env` adapter = `63` adapters; Pass `3e + 4a–4bk` scientific-integrity CI; SQLite FTS5 [`70` SQL views / `71` JSON views] + `57` Parquet + Croissant `0.8.0-phase8` green) — Phase 9 (`P9.04` Next)  
-> **Architecture**: Concentric 12-Paper Monograph Program + 14-Lens Living Observatory
+> **Current Status**: Phases 0–8 (`Ring 1A` + `Ring 1B` + `Ring 2` + `Ring 2B` + `Ring 3A` + `Ring 3B` + `Ring 3C` + `Ring 4`) Complete & Zero-Gap Convergence Certified (`82,519` validated canonical records across `57` populated / `67` registered Zod v4 tables; `9,162` deduplicated eval observations across `99` populated / `114` registered benchmarks & `491` evaluated models; **`2,613/2,613` (`100.0%`)** local source `.md` artifacts [`278` verbatim OSI/CC open-cards + `2,335` grounded digests, `0` orphans, `0` bare-root URLs, `693` OpenAlex-cited]; **`7/7` zero-gap inventories** — **Ring 1A** `1,199`-model audit: **`0 / 17,985`**, **Ring 1B** 5-domain audit: **`0 / 1,312`**, **Phase 4** 11-domain audit: **`0 / 7,856`**, **Phase 5 (Ring 2B)** 10-domain audit: **`0 / 2,846`**, **Phase 6 (Ring 3B)** 7-domain audit: **`0 / 3,940`**, **Phase 7 (Ring 3A)** 10-domain audit: **`0 / 1,886`**, **Phase 8 (Ring 3C)** 7-domain audit: **`0 / 2,118` (`0.0%`) `unfilled_gap`** [`355` entities, `219` sources (`206/206` OpenAlex-cited papers = `564,110` cites), `12` `brain_subsystems`, `59` `human_ai_bandwidth` rows, `27` Ring 3C forecasts, `4` BCI sponsors, `16` milestones, `6` `P8.*` findings + `1` mechanism + `3` Ring `1`/`1-2` blockers, `8` `content/cognition/` Ring 3C files]; `62/62` zero-auth adapters verified at exact `0`-diff offline replay + `1` optional `.env` adapter = `63` adapters; Pass `3e + 4a–4bk` scientific-integrity CI; SQLite FTS5 [`70` SQL views / `71` JSON views] + `57` Parquet + Croissant `0.8.0-phase8` green) — Phase 9 (`P9.06` Next)  
+> **Architecture**: Concentric 13-Paper Monograph Program + 15-Lens Living Observatory
 
 ## Project Navigation & Clean-Session Self-Containment
 
 | Document | Purpose |
 | :--- | :--- |
 | **[SPEC.md](./SPEC.md)** | Authoritative 16-section technical & scientific specification (`v1.9.0-spec`: schemas, benchmarks, metrics, 3 data waves, cliometrics, robotics, *Figures Behind*, long-durée macro/geopolitics/China stack/TFP, modular brains & bandwidth, neurochemical power-ESS dynamics, software history & ownership erosion, AI SaaS Apocalypse & `2026–2031` product architecture, Paper XII synthesis, provider dictionary) |
-| **[ROADMAP.md](./ROADMAP.md)** | Atomic 157-step execution ledger (`P0.01`–`P13.18`) isolating each data source, company/country/geopolitical/disaster supply-chain audit, forensic SPV/private-credit/governance/equity audit, robotics/labor replacement audit, documentary psychobiography audit, modular-brain/bandwidth & neurochemical/power-ESS audits, software history/ownership & SaaS Apocalypse/post-AI archetype audits, 6-domain AI Security audit pillar, copyright/China parallel-stack audit, theory validation, statistical model, manuscript, and lens |
+| **[ROADMAP.md](./ROADMAP.md)** | Atomic 161-step execution ledger (`P0.01`–`P13.19`) isolating each data source, company/country/geopolitical/disaster supply-chain audit, forensic SPV/private-credit/governance/equity audit, robotics/labor replacement audit, documentary psychobiography audit, modular-brain/bandwidth & neurochemical/power-ESS audits, software history/ownership & SaaS Apocalypse/post-AI archetype audits, 6-domain AI Security audit pillar, copyright/China parallel-stack audit, theory validation, statistical model, manuscript, Paper XIII research-methodology telemetry audit, and lens |
 | **[AGENTS.md](./AGENTS.md)** | Clean-session engineering & scientific constitution (boot sequence, 6-stage loop, guardrails, commands, verified upstream technical quirks) |
 | **[STEP_PROMPT_TEMPLATE.md](./STEP_PROMPT_TEMPLATE.md)** | Copy-paste self-contained prompts to run any roadmap step in a fresh context window (`/plan /grill-me`) |
 | **[ATTRIBUTION.md](./ATTRIBUTION.md)** | Upstream datasets, SPDX licenses, metadata-only rule, and EvalEval anti-contamination compliance ledger |
@@ -72,7 +72,7 @@ bun run query "SELECT id, name, rlvr_verifiability_score_1_5 FROM v_field_capabi
 
 ---
 
-## Concentric 12-Paper Monograph Program
+## Concentric 13-Paper Monograph Program
 
 | Ring | Manuscript Track | Core Focus |
 | :--- | :--- | :--- |
@@ -88,12 +88,13 @@ bun run query "SELECT id, name, rlvr_verifiability_score_1_5 FROM v_field_capabi
 | **Ring 2D** | **Paper XI** | *The AI-Era "SaaS Apocalypse", Marginal-Code Collapse, and 2026–2031 Post-AI Product Architecture* |
 | **Ring 4** | **Paper V** | Measurement Validity, Defensive AI Security Pillar, Structural Bottlenecks, and Universal Trajectories (2025–2040+) |
 | **Ring X** | **Paper XII** | Cross-Domain Epilogue: Coupled Feedback Loops, Scientific Breakthroughs, and Unified Meta-Analytic Verdict |
+| **Ring M** | **Paper XIII** | Methodological Appendix & Meta-Science of Autonomous Human–AI Research (Zero-PII Telemetry, Active Hours & Audit Forensics) |
 
 ---
 
 ## Technical Stack
 
-- **Data & Observatory Runtime (`Bun` + `TypeScript`)**: Zod v4 canonical schemas (`data/` YAML & append-only JSONL) → compiled `bun:sqlite` (FTS5) + Parquet exports → CLI query/audit tools + static **Astro Starlight & React 19** 14-lens interactive observatory.
+- **Data & Observatory Runtime (`Bun` + `TypeScript`)**: Zod v4 canonical schemas (`data/` YAML & append-only JSONL) → compiled `bun:sqlite` (FTS5) + Parquet exports → CLI query/audit tools + static **Astro Starlight & React 19** 15-lens interactive observatory.
 - **Statistical Reproduction Layer (`Python` `uv` + `Quarto`)**: Read-only consumer of exported SQLite/Parquet views running Bayesian IRT (`PyMC`/`ArviZ`), structural-break changepoint tests, mixed-effects variance decomposition, cliometric regressions, and Brier/log-loss calibration scripts for publication-ready PDF/SVG figures and LaTeX tables.
 - **Zero-Secret Core**: Every core sync, validation, database build, and statistical script runs strictly on free, open upstream datasets; optional `.env` adapters are gated cleanly for extended enrichment.
 
@@ -107,4 +108,4 @@ bun run query "SELECT id, name, rlvr_verifiability_score_1_5 FROM v_field_capabi
 - **Goldwater Rule & Documentary Psychobiography**: Ring 3B records rely strictly on verifiable public records — never armchair clinical diagnoses, private contact/residential PII, or uncited gossip.
 - **Empirical Neutrality**: Bidirectional falsification criteria testing both sustainable AI takeover and bubble reset/stagnation equally; strictly academic economic research (not investment advice).
 
-See [SPEC.md](./SPEC.md) for the complete specification, [ROADMAP.md](./ROADMAP.md) for the 157-step atomic execution ledger, [AGENTS.md](./AGENTS.md) and [STEP_PROMPT_TEMPLATE.md](./STEP_PROMPT_TEMPLATE.md) for clean-session step execution, and [ATTRIBUTION.md](./ATTRIBUTION.md) for upstream licenses and citations.
+See [SPEC.md](./SPEC.md) for the complete specification, [ROADMAP.md](./ROADMAP.md) for the 161-step atomic execution ledger, [AGENTS.md](./AGENTS.md) and [STEP_PROMPT_TEMPLATE.md](./STEP_PROMPT_TEMPLATE.md) for clean-session step execution, and [ATTRIBUTION.md](./ATTRIBUTION.md) for upstream licenses and citations.

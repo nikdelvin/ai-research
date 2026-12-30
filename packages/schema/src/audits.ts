@@ -152,6 +152,9 @@ export const PrismaScreeningLogSchema = z.object({
     'paper_8',
     'paper_9',
     'paper_10',
+    'paper_11',
+    'paper_12',
+    'paper_13',
     'all'
   ]),
   executed_at: IsoTimestampSchema,

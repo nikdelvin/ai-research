@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import { EvidenceTierSchema, IsoDateSchema, NamespacedIdSchema, SlugIdSchema } from './common.ts'
 
-export const RingCodeSchema = z.enum(['1A', '1B', '2', '2B', '2C', '2D', '3', '3B', '3C', '3D', '4', 'X'])
+export const RingCodeSchema = z.enum(['1A', '1B', '2', '2B', '2C', '2D', '3', '3B', '3C', '3D', '4', 'X', 'M'])
 
 export const SpecificPaperIdSchema = z.enum([
   'paper_1',
@@ -15,7 +15,8 @@ export const SpecificPaperIdSchema = z.enum([
   'paper_9',
   'paper_10',
   'paper_11',
-  'paper_12'
+  'paper_12',
+  'paper_13'
 ])
 
 /**

@@ -15,7 +15,7 @@ import type { RecordedCacheArtifact } from './http-cache.ts'
 export type TableWritePolicy = 'append_only' | 'upsert'
 
 /**
- * Table-aware write policy across all 63 registered canonical tables:
+ * Table-aware write policy across all 67 registered canonical tables:
  * - `append_only`: Immutable historical observations, financial filings, macro series, and audit/synthesis ledgers.
  * - `upsert`: Curated registries, automated sub-provider directories, cross-ring mechanisms, and mutable facility statuses.
  */
@@ -52,6 +52,7 @@ export const TABLE_WRITE_POLICY: Readonly<Record<DatasetTableName, TableWritePol
   brain_subsystems: 'upsert',
   neuromodulatory_loops: 'upsert',
   cross_ring_mechanisms: 'upsert',
+  methodology_decisions: 'upsert',
 
   // Immutable historical observations, corporate/macro time-series, and epistemic audits (append_only)
   evals: 'append_only',
@@ -85,7 +86,10 @@ export const TABLE_WRITE_POLICY: Readonly<Record<DatasetTableName, TableWritePol
   security_audits: 'append_only',
   forecasts: 'append_only',
   prisma_logs: 'append_only',
-  synthesis_findings: 'append_only'
+  synthesis_findings: 'append_only',
+  methodology_sessions: 'append_only',
+  methodology_phase_metrics: 'append_only',
+  methodology_quality_audits: 'append_only'
 }
 
 export type CanonicalRow = Readonly<Record<string, unknown>>
