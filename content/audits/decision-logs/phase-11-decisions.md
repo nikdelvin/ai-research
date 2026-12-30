@@ -1,6 +1,6 @@
 # Phase 11 Autonomous `/grill-me` Decision Log
 
-> **Total Logged Decisions**: `35` across `7` step(s) · **User Overrides Applied**: `0` · **Schema-Impacting Choices**: `0`  
+> **Total Logged Decisions**: `40` across `8` step(s) · **User Overrides Applied**: `0` · **Schema-Impacting Choices**: `0`  
 > **Audit Policy**: Every architectural, schema, inclusion, or methodology fork encountered during autonomous Phase 11 execution is recorded here with all options considered, the auto-selected `(Recommended)` choice, and its scientific rationale. Reply on the Phase 11 Gmail thread with `OVERRIDE <STEP_ID>: <instruction>` or `REDO <STEP_ID>` to revise any choice.
 
 ## `P11.01` (5 decisions)
@@ -401,4 +401,61 @@
 - **Chosen Option**: (Recommended) Ship atomically in Tick 2 matching P11.04-P11.06 precedent: (1) append Validator Pass 4cj after Pass 4ci (6 mechanical guards + negative tests in packages/cli/test/pipeline.test.ts keeping viewsWritten.length === 85); (2) author 9-section SQLite-anchored dossier content/software/build-now-for-2030-timing-framework.md (>= 7,500 bytes); (3) append Paper XII Finding #117 (finding_id: 'find-build-now-for-2030-platform-timing-and-staggered-bottleneck-unlocks-2026', step_id: 'P11.07', finding_kind: 'cross_ring_paradox', rings: ['2D', '1A', '2B', '2C', '3C', '4'], paper_ids: ['paper_11', 'paper_1', 'paper_5', 'paper_6', 'paper_8', 'paper_10', 'paper_12'], evidence_tier: 'E4_EMPIRICAL_FORENSIC', confidence_level: 'high', strictly 67/67 src-p1107-* isolated; synthesis_findings: 116 -> 117); and (4) keep mechanisms.yaml untouched at partially_observed, hand off cleanly to P11.08 (analyze:saas-apocalypse) and P11.09 (software_and_saas_evolution forecasts), and update ATTRIBUTION.md, AGENTS.md §6, and ROADMAP.md (P11.07 [x]).
 - **Rationale**: Atomic delivery mirrors P11.04-P11.06, mechanically locking 67/67 src-p1107-* source isolation, banned WAF/SI-rebrand/429/202/wrong-DOI hygiene, three-wave casualty coverage, non-investment-advice compliance, and FAIR portability inside CI.
 - **Affected Files**: `packages/cli/src/validator.ts`, `packages/cli/test/pipeline.test.ts`, `content/software/build-now-for-2030-timing-framework.md`, `data/synthesis/findings.jsonl`, `ATTRIBUTION.md`, `AGENTS.md`, `ROADMAP.md`
+
+## `P11.08` (5 decisions)
+
+### P11.08-Q1: Five-module post-AI equilibrium, econometric and archetype architecture plus scope boundary
+- **Recorded**: `2026-12-30T23:19:45.000Z` · **Reversibility**: `easy`
+- **Question**: How should P11.08 test NDR/EV-multiple/CAC regime shifts across per_seat vs. hybrid_seat_usage/usage_consumption/outcome_based cohorts, model code-vs-distribution elasticity, and rank the 9 post-AI archetypes without collapsing metrics into a single grand-mean score, letting PLTR (n=1 public outcome_based issuer) distort non-seat averages, or prematurely mutating mechanisms.yaml?
+- **Options Considered**:
+  - (Recommended) Keep DATASET_MANIFEST === 67 (65/67 pop.), prerequisite tables, and mechanisms.yaml (10, partially_observed) untouched; implement zero-dep M1-M5 suite in packages/cli/src/saas-apocalypse.ts with pooledSaasEquilibriumScore: null, explicit ex_PLTR sensitivity, clustered OLS/DiD, CES/Baumol attention-congestion model, N=969 SMAA simplex & Pareto frontier, 13-pivot audit, and H1-H5 + 6 counter-evidence pillars. **[CHOSEN]**
+  - Pool PLTR with hybrid/usage without ex_PLTR sensitivity and emit a single scalar SaaS Apocalypse Index (0-100).
+  - Upgrade data/synthesis/mechanisms.yaml to empirically_observed inside P11.08 ahead of P11.09 forecasts and Phase 11 Wave 3 convergence.
+- **Chosen Option**: (Recommended) Keep DATASET_MANIFEST === 67 (65/67 pop.), prerequisite tables, and mechanisms.yaml (10, partially_observed) untouched; implement zero-dep M1-M5 suite in packages/cli/src/saas-apocalypse.ts with pooledSaasEquilibriumScore: null, explicit ex_PLTR sensitivity, clustered OLS/DiD, CES/Baumol attention-congestion model, N=969 SMAA simplex & Pareto frontier, 13-pivot audit, and H1-H5 + 6 counter-evidence pillars.
+- **Rationale**: Exploratory live SQLite diagnostics prove that pooling PLTR (40.25x EV/NTM) would distort non_seat multiples, GAAP CAC payback rose universally across both per_seat (+63.3%) and non_seat_ex_pltr (+39.4%), and per_seat suffers a conditional -25.2% EV/NTM discount (p=0.00988) only in ai_era. Keeping pooledSaasEquilibriumScore: null avoids scalar-pooling distortion and preserves mechanisms.yaml boundaries until Wave 3.
+- **Affected Files**: `packages/cli/src/saas-apocalypse.ts`, `content/software/post-ai-software-equilibrium-and-strategy.md`
+
+### P11.08-Q2: SQLite View #85 v_saas_equilibrium_panel (283 rows 1:1) and zero-dependency CLI analyzer
+- **Recorded**: `2026-12-30T23:19:45.000Z` · **Reversibility**: `easy`
+- **Question**: Should P11.08 append View #85 v_saas_equilibrium_panel (283 rows 1:1) alongside bun run analyze:saas-apocalypse [--json], bridging ZI/GTM on org_id='zoominfo' and isolating forward NTM, exact NDR, and GAAP CAC denominators?
+- **Options Considered**:
+  - (Recommended) Append SQLite View #85 v_saas_equilibrium_panel (283 rows 1:1, 84 -> 85 SQL / 85 -> 86 JSON exports, pipeline.test.ts:147 -> 86, 0 'other'), build zero-dependency packages/cli/src/saas-apocalypse.ts + CLI bun run analyze:saas-apocalypse [--json], and add pure-math + live-SQLite unit tests in packages/cli/test/saas-apocalypse.test.ts. **[CHOSEN]**
+  - Keep 84 SQL views and re-join saas_market_panel ad hoc inside CLI code without exposing an Observatory Lens 13 / Phase 12 JSON view export.
+  - Emit aggregated cohort-era summary rows inside a SQL view that mixes index, pivot, and issuer-year granularities.
+- **Chosen Option**: (Recommended) Append SQLite View #85 v_saas_equilibrium_panel (283 rows 1:1, 84 -> 85 SQL / 85 -> 86 JSON exports, pipeline.test.ts:147 -> 86, 0 'other'), build zero-dependency packages/cli/src/saas-apocalypse.ts + CLI bun run analyze:saas-apocalypse [--json], and add pure-math + live-SQLite unit tests in packages/cli/test/saas-apocalypse.test.ts.
+- **Rationale**: Mirrors P8.05 (View #69), P9.05 (View #73), and P10.09 (View #80): a clean 1:1 283-row analytical view eliminates ZI/GTM ticker-join traps, isolates forward NTM / exact NDR / GAAP CAC denominators mechanically, directly serves Observatory Lens 13 and Phase 12 analysis/saas_apocalypse.py, and avoids mixing granularities.
+- **Affected Files**: `packages/cli/src/db-builder.ts`, `packages/cli/src/saas-apocalypse.ts`, `packages/cli/src/index.ts`, `package.json`, `packages/cli/test/saas-apocalypse.test.ts`, `packages/cli/test/pipeline.test.ts`
+
+### P11.08-Q3: Zero-auth Adapter #89 (saas-equilibrium-methodology.ts) over 40 live-verified DOI-locked OpenAlex CC0 works and providers.yaml #90
+- **Recorded**: `2026-12-30T23:19:45.000Z` · **Reversibility**: `easy`
+- **Question**: How should P11.08 ground its panel econometrics, CES/Baumol elasticity, free-entry attention-congestion, and MCDA/SMAA weight-sensitivity theory in verifiable zero-collision primary sources while respecting OpenAlex ?search= 429 limits and caught DOI traps?
+- **Options Considered**:
+  - (Recommended) Register providers.yaml #90 (89 -> 90) and zero-auth Adapter #89 (saas-equilibrium-methodology.ts, ADAPTER_REGISTRY: 88 -> 89, p1108- slugs, { minIntervalMs: 250, maxConcurrent: 1 }) fetching 40/40 direct DOI-locked OpenAlex CC0-1.0 works (1904-2023, 280,930 cites, dup_urls === 4 exact, 1 PRISMA paper_11 log 201 -> 202), banning 15 canonical overlaps and 12 caught wrong-paper/404 DOI traps, with 0-diff offline replay. **[CHOSEN]**
+  - Reuse src-p1101..p1107-* inside Finding #118 without a dedicated methodology adapter, forfeiting econometric/CES/MCDA primary provenance and causing cross-step source-isolation bleed.
+  - Query OpenAlex via ?search= or scrape paywalled publisher HTML, triggering HTTP 429/403 instability.
+- **Chosen Option**: (Recommended) Register providers.yaml #90 (89 -> 90) and zero-auth Adapter #89 (saas-equilibrium-methodology.ts, ADAPTER_REGISTRY: 88 -> 89, p1108- slugs, { minIntervalMs: 250, maxConcurrent: 1 }) fetching 40/40 direct DOI-locked OpenAlex CC0-1.0 works (1904-2023, 280,930 cites, dup_urls === 4 exact, 1 PRISMA paper_11 log 201 -> 202), banning 15 canonical overlaps and 12 caught wrong-paper/404 DOI traps, with 0-diff offline replay.
+- **Rationale**: Direct zero-credit OpenAlex CC0 /works/W... endpoints bypass ?search= 429 throttling and publisher paywalls, preserve authentic 1904-1999 publication dates via HISTORICAL_DATE_FLOOR = '1900-01-01', lock out 5 caught wrong-paper DOI collisions and 7 404 DOIs, maintain dup_urls === 4 exact, and keep V02 offline replay deterministic across all 89 adapters.
+- **Affected Files**: `packages/pipeline/src/adapters/saas-equilibrium-methodology.ts`, `packages/pipeline/src/index.ts`, `packages/pipeline/src/rate-limiter.ts`, `packages/pipeline/test/saas-equilibrium-methodology.test.ts`, `data/registries/providers.yaml`, `data/observations/sources.jsonl`, `data/audits/prisma-logs.jsonl`
+
+### P11.08-Q4: Six-pillar steelmanned counter-evidence, negative-control rigor and non-investment-advice compliance
+- **Recorded**: `2026-12-30T23:19:45.000Z` · **Reversibility**: `easy`
+- **Question**: What econometric confounders, selection biases, and counter-mechanisms must bound P11.08's SaaS-apocalypse equilibrium claims and 9-archetype rankings so Paper XI never over-claims deterministic SaaS collapse or crosses into investment advice?
+- **Options Considered**:
+  - (Recommended) Embed all 6 steelmanned counter-evidence pillars (rate/ZIRP confounder, NDR disclosure attrition, per_seat FCF resilience, PLTR outlier & pure-usage volatility, ordinal rubric/BOM sensitivity, sigma >= 1 CES counter-case) + bidirectional 2027-2033 falsification matrix + strict academic non-investment-advice banner. **[CHOSEN]**
+  - Present raw pre_ai -> ai_era EV/NTM compression and PLTR-pooled non-seat averages as proof that SaaS is dead.
+  - Present a single deterministic #1-#9 archetype leaderboard without Pareto dominance, simplex intervals, or steelmanned failure modes.
+- **Chosen Option**: (Recommended) Embed all 6 steelmanned counter-evidence pillars (rate/ZIRP confounder, NDR disclosure attrition, per_seat FCF resilience, PLTR outlier & pure-usage volatility, ordinal rubric/BOM sensitivity, sigma >= 1 CES counter-case) + bidirectional 2027-2033 falsification matrix + strict academic non-investment-advice banner.
+- **Rationale**: Satisfies AGENTS.md §4's non-investment-advice, anti-survivorship, and bidirectional-falsification mandates while steelmanning the strongest econometric and economic objections directly against our own n=283 public SaaS panel and 9-archetype matrix.
+- **Affected Files**: `packages/cli/src/saas-apocalypse.ts`, `content/software/post-ai-software-equilibrium-and-strategy.md`, `data/synthesis/findings.jsonl`
+
+### P11.08-Q5: Cross-phase zero-diff isolation, Validator Pass 4ck, Paper XII Finding #118 and 10-section monograph
+- **Recorded**: `2026-12-30T23:19:45.000Z` · **Reversibility**: `easy`
+- **Question**: How should P11.08 mechanically lock View #85 parity (85 SQL / 86 JSON views), 40/40 src-p1108-oa-* provenance isolation, non-investment-advice hygiene, and monograph rigor in CI while setting up clean handoffs to P11.09 and P12.12?
+- **Options Considered**:
+  - (Recommended) Ship atomically in Tick 2: append Pass 4ck (6 guards + >= 8 negative tests, viewsWritten.length === 86), author 10-section monograph (>= 8,000B), append Finding #118 (empirical_law, strictly 40/40 src-p1108-oa-* isolated, 117 -> 118), keep mechanisms.yaml untouched, hand off to P11.09/P12.12, and update ATTRIBUTION.md, AGENTS.md §6, and ROADMAP.md (P11.08 [x]). **[CHOSEN]**
+  - Defer Pass 4ck or Finding #118 to P11.09, leaving 40 src-p1108-oa-* sources unguarded against DOI traps and cross-phase bleed.
+  - Mix src-p1101..p1107-* IDs into Finding #118, breaking per-adapter isolation and risking replay drift.
+- **Chosen Option**: (Recommended) Ship atomically in Tick 2: append Pass 4ck (6 guards + >= 8 negative tests, viewsWritten.length === 86), author 10-section monograph (>= 8,000B), append Finding #118 (empirical_law, strictly 40/40 src-p1108-oa-* isolated, 117 -> 118), keep mechanisms.yaml untouched, hand off to P11.09/P12.12, and update ATTRIBUTION.md, AGENTS.md §6, and ROADMAP.md (P11.08 [x]).
+- **Rationale**: Mirrors P10.09 Pass 4ca and P11.07 Pass 4cj: guarantees 0 cross-phase adapter replay drift across all 88 prior adapters, clean 40/40 Wave 2 digest linkage, mechanical non-investment-advice hygiene, and full CI regression protection.
+- **Affected Files**: `packages/cli/src/validator.ts`, `packages/cli/test/pipeline.test.ts`, `content/software/post-ai-software-equilibrium-and-strategy.md`, `data/synthesis/findings.jsonl`, `ATTRIBUTION.md`, `AGENTS.md`, `ROADMAP.md`
 
