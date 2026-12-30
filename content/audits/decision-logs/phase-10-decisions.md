@@ -1,6 +1,6 @@
 # Phase 10 Autonomous `/grill-me` Decision Log
 
-> **Total Logged Decisions**: `30` across `6` step(s) · **User Overrides Applied**: `0` · **Schema-Impacting Choices**: `0`  
+> **Total Logged Decisions**: `35` across `7` step(s) · **User Overrides Applied**: `0` · **Schema-Impacting Choices**: `0`  
 > **Audit Policy**: Every architectural, schema, inclusion, or methodology fork encountered during autonomous Phase 10 execution is recorded here with all options considered, the auto-selected `(Recommended)` choice, and its scientific rationale. Reply on the Phase 10 Gmail thread with `OVERRIDE <STEP_ID>: <instruction>` or `REDO <STEP_ID>` to revise any choice.
 
 ## `P10.01` (5 decisions)
@@ -344,4 +344,61 @@
 - **Chosen Option**: (Recommended) Append Validator Pass 4bx (6 guards + negative tests), author content/software/monetization-and-subscription-transitions.md (>= 6,000B), append Finding #106 (cross_ring_paradox, strictly 63/63 src-p1006-* isolated), hand off cleanly to P10.07/P10.09/P11.01, and update ATTRIBUTION.md, AGENTS.md §6, and ROADMAP.md (P10.06 [x]) in Tick 2.
 - **Rationale**: Strict src-p1006-* isolation matches P10.01-P10.05 and keeps every existing card-adapter replay deterministic (0 diff). Pass 4bx mechanically enforces the P11.01 companyfacts ban, 63/63 citation linkage, dossier anchors, encoding/hygiene, and non-investment-advice discipline on every CI run.
 - **Affected Files**: `packages/cli/src/validator.ts`, `packages/cli/test/pipeline.test.ts`, `content/software/monetization-and-subscription-transitions.md`, `data/synthesis/findings.jsonl`, `ATTRIBUTION.md`, `AGENTS.md`, `ROADMAP.md`
+
+## `P10.07` (5 decisions)
+
+### P10.07-Q1: Additive PolicySocialEventSchema taxonomy (digital_ownership_consumer_law) & zero-drift Phase 4 / Ring 1B isolation
+- **Recorded**: `2026-12-30T12:09:30Z` · **Reversibility**: `moderate`
+- **Question**: Should P10.07 extend PolicySocialEventSchema additively with category 'digital_ownership_consumer_law' and two disjoint friction_domain values while adding an explicit isRing2cPolicyEvent guard to phase4-cards.ts?
+- **Options Considered**:
+  - (Recommended) Extend PolicySocialEventSchema additively (category += 'digital_ownership_consumer_law'; friction_domain += 'digital_ownership_eula_revocation' | 'digital_ownership_statutory_law'), enforce content_modality: 'infrastructure_non_ip', bilateral_theater: null, hazard_class: null, non-null docket_or_statute_id, legal_posture, and evidence_tier, and add isRing2cPolicyEvent exclusion in phase4-cards.ts (computePhase4SourceIds & indexAllTableRefs). Keep DATASET_MANIFEST.length === 67, orgs (559), software_product_cohort (296), software_supply_series (1,004), saas_market_panel (0), mechanisms.yaml (10), v_copyright_litigation_timeline (46), and inventory:phase4 (sources: 652) untouched. **[CHOSEN]**
+  - Reuse category 'liability_law' or 'copyright_ruling' for Ring 2C software-ownership laws, risking contamination of Ring 1B v_copyright_litigation_timeline or Ring 4 AI-security policy rollups.
+  - Leave data/macro/policy-social-events.jsonl untouched and place revocation events only in Markdown prose, violating ROADMAP.md's explicit Target Files gate.
+- **Chosen Option**: (Recommended) Extend PolicySocialEventSchema additively (category += 'digital_ownership_consumer_law'; friction_domain += 'digital_ownership_eula_revocation' | 'digital_ownership_statutory_law'), enforce content_modality: 'infrastructure_non_ip', bilateral_theater: null, hazard_class: null, non-null docket_or_statute_id, legal_posture, and evidence_tier, and add isRing2cPolicyEvent exclusion in phase4-cards.ts (computePhase4SourceIds & indexAllTableRefs). Keep DATASET_MANIFEST.length === 67, orgs (559), software_product_cohort (296), software_supply_series (1,004), saas_market_panel (0), mechanisms.yaml (10), v_copyright_litigation_timeline (46), and inventory:phase4 (sources: 652) untouched.
+- **Rationale**: Every downstream Phase 4 analyzer and v_copyright_litigation_timeline (46 rows) filters policy_social_events by category/domain, so a disjoint additive category + friction_domain pair guarantees zero semantic leakage. Adding isRing2cPolicyEvent in phase4-cards.ts preserves Phase 4's locked sources: 652 inventory and 0-diff offline replay across prior card adapters.
+- **Affected Files**: `packages/schema/src/macro.ts`, `packages/schema/test/schema.test.ts`, `packages/pipeline/src/adapters/phase4-cards.ts`, `data/macro/policy-social-events.jsonl`
+
+### P10.07-Q2: Dedicated SQLite View #79 (v_digital_ownership_revocation_events) & balanced 31-event ledger
+- **Recorded**: `2026-12-30T12:09:30Z` · **Reversibility**: `easy`
+- **Question**: Should P10.07 expose a dedicated analytical SQLite view (v_digital_ownership_revocation_events) backed by a balanced set of 31 primary-cited digital_ownership_consumer_law events (13 EULA/shutdown + 18 statutory/judicial)?
+- **Options Considered**:
+  - (Recommended) Add SQLite View #79 (v_digital_ownership_revocation_events, 78 -> 79 SQL / 79 -> 80 JSON views, pooledDigitalOwnershipScore: null) backed by 31 balanced, non-duplicate digital_ownership_consumer_law events (13 EULA/shutdown + 18 statutory/judicial across 1993-2026, including adverse appellate rulings Vernor, ReDigi, Tom Kabinet, Cour de cassation 23-13.738, and the June 16, 2026 EC answer C(2026) 4110 / IP/26/1369). **[CHOSEN]**
+  - Omit SQLite View #79 and force downstream P10.09, P11.05, P11.07, and Lens 12 to query raw policy_social_events with ad-hoc joins.
+  - Include only consumer-favorable statutory milestones without adverse appellate rulings or the June 2026 EC non-legislative response (IP/26/1369).
+- **Chosen Option**: (Recommended) Add SQLite View #79 (v_digital_ownership_revocation_events, 78 -> 79 SQL / 79 -> 80 JSON views, pooledDigitalOwnershipScore: null) backed by 31 balanced, non-duplicate digital_ownership_consumer_law events (13 EULA/shutdown + 18 statutory/judicial across 1993-2026, including adverse appellate rulings Vernor, ReDigi, Tom Kabinet, Cour de cassation 23-13.738, and the June 16, 2026 EC answer C(2026) 4110 / IP/26/1369).
+- **Rationale**: A dedicated analytical view establishes a single typed SQL/JSON contract for P10.09 survival modeling, P11.05/P11.07 architecture timing, and Lens 12 UI components. Including adverse appellate rulings and the Commission's non-legislative IP/26/1369 response prevents advocacy selection bias.
+- **Affected Files**: `packages/cli/src/db-builder.ts`, `packages/cli/test/pipeline.test.ts`, `data/macro/policy-social-events.jsonl`
+
+### P10.07-Q3: Zero-auth Adapter #77 (software-ownership-revocation.ts), 79 live-verified src-p1007-* sources & providers.yaml #79
+- **Recorded**: `2026-12-30T12:09:30Z` · **Reversibility**: `easy`
+- **Question**: How should P10.07 ingest its 79 primary statutory, judicial, EULA, and OpenAlex provenance cleanly given EU EUR-Lex WAF-202 challenges, Cloudflare 403 hosts, SPA shells, wrong-paper DOI traps, and 8 canonical P10.05 overlaps?
+- **Options Considered**:
+  - (Recommended) Register providers.yaml #79 (78 -> 79) and build zero-auth Adapter #77 (software-ownership-revocation.ts) with p1007- cache slugs emitting JSONL-only: 79 live-verified non-colliding non-bare-root non-SPA src-p1007-* metadata_only sources (30 DOI-locked OpenAlex CC0 = 4,062 live citations, mean 135.4 + 21 statutory/judicial/ECI via EU CELLAR, EC ECI/Presscorner APIs, C(2026) 4110 PDF, LegInfo, CA9 PDF, Federal Register, UK Parl. Petition/legislation.gov.uk & Wayback + 28 platform/preservation/MediaWiki), 31 policy_social_events, and 1 PRISMA paper_10 log (dup_urls = 4 exact), locked by 0-diff offline replay. **[CHOSEN]**
+  - Hand-append sources.jsonl and policy-social-events.jsonl without an adapter, breaking repo-wide V02 replay guarantees.
+  - Attempt WAF bypasses on eur-lex.europa.eu, amazon.com, accc.gov.au, or justia.com, or duplicate P10.05 canonical URLs.
+- **Chosen Option**: (Recommended) Register providers.yaml #79 (78 -> 79) and build zero-auth Adapter #77 (software-ownership-revocation.ts) with p1007- cache slugs emitting JSONL-only: 79 live-verified non-colliding non-bare-root non-SPA src-p1007-* metadata_only sources (30 DOI-locked OpenAlex CC0 = 4,062 live citations, mean 135.4 + 21 statutory/judicial/ECI via EU CELLAR, EC ECI/Presscorner APIs, C(2026) 4110 PDF, LegInfo, CA9 PDF, Federal Register, UK Parl. Petition/legislation.gov.uk & Wayback + 28 platform/preservation/MediaWiki), 31 policy_social_events, and 1 PRISMA paper_10 log (dup_urls = 4 exact), locked by 0-diff offline replay.
+- **Rationale**: All 79 endpoints passed live HTTP 200 verification on 2026-12-30 with 0 URL collisions, 0 bare-root paths, 0 SPA shells, and 0 anti-bot bypasses, using official public REST APIs and Wayback id_ captures for WAF-gated hosts. Wrapping ingestion in Adapter #77 satisfies V02 offline-replay reproducibility.
+- **Affected Files**: `packages/pipeline/src/adapters/software-ownership-revocation.ts`, `packages/pipeline/src/index.ts`, `packages/pipeline/src/rate-limiter.ts`, `packages/pipeline/test/software-ownership-revocation.test.ts`, `data/registries/providers.yaml`, `data/observations/sources.jsonl`, `data/macro/policy-social-events.jsonl`, `data/audits/prisma-logs.jsonl`
+
+### P10.07-Q4: Disclosure-Without-Ownership regulatory ceiling & 6-pillar steelmanned licensor counter-evidence
+- **Recorded**: `2026-12-30T12:09:30Z` · **Reversibility**: `easy`
+- **Question**: How should content/software/digital-ownership-revocation-and-law.md synthesize EULA revocability, transatlantic exhaustion divergence, and 2024-2026 statutory outcomes without partisan advocacy?
+- **Options Considered**:
+  - (Recommended) Anchor the 9-section dossier in live View #78 (153 cloud_revocable / 79 offline_perpetual / 64 drm_tethered; 0/10 terminal cloud_revocable games vs 9/11 terminal OSS fork survivals) and View #79 (13/18), cover Steam, Xbox, PlayStation, Ubisoft, Adobe + controls, transatlantic split, 2024-2026 Disclosure-Without-Ownership ceiling (AB 2426, UK 702074, EU ECI(2024)000007 -> C(2026) 4110 / IP/26/1369, DMCA 1201 2024), and steelman 6 licensor pillars with bidirectional falsification and non-investment-advice framing. **[CHOSEN]**
+  - Present digital-ownership revocation as pure corporate abuse without steelmanning live-ops OPEX, third-party license expiry, anti-cheat necessity, resale cannibalization, or voluntary refund precedents.
+  - Treat CA AB 2426 or Stop Killing Games registration as having already legislated binding perpetual offline ownership, ignoring the June 16, 2026 C(2026) 4110 / IP/26/1369 primary record.
+- **Chosen Option**: (Recommended) Anchor the 9-section dossier in live View #78 (153 cloud_revocable / 79 offline_perpetual / 64 drm_tethered; 0/10 terminal cloud_revocable games vs 9/11 terminal OSS fork survivals) and View #79 (13/18), cover Steam, Xbox, PlayStation, Ubisoft, Adobe + controls, transatlantic split, 2024-2026 Disclosure-Without-Ownership ceiling (AB 2426, UK 702074, EU ECI(2024)000007 -> C(2026) 4110 / IP/26/1369, DMCA 1201 2024), and steelman 6 licensor pillars with bidirectional falsification and non-investment-advice framing.
+- **Rationale**: Grounding the analysis in primary revocation clauses and real statutory/judicial outcomes — including June 2026's EC non-legislative answer — while steelmanning OPEX, licensing expiry, anti-cheat, resale cannibalization, disclosure fatigue, and voluntary refund precedents meets AGENTS.md Stage 4 rigor without editorializing.
+- **Affected Files**: `content/software/digital-ownership-revocation-and-law.md`, `data/synthesis/findings.jsonl`
+
+### P10.07-Q5: Pass 4p extension, Validator Pass 4by, Paper XII Finding #107 & downstream handoffs
+- **Recorded**: `2026-12-30T12:09:30Z` · **Reversibility**: `easy`
+- **Question**: How should P10.07 enforce schema isolation, View #79 integrity, 79/79 provenance linkage, and cross-phase zero-drift mechanically in CI?
+- **Options Considered**:
+  - (Recommended) Extend Pass 4p for digital_ownership_consumer_law, append Pass 4by (6 guards + negative tests), author 9-section dossier (>= 6,000B), append Finding #107 (policy_or_macro_verdict, strictly 79/79 src-p1007-* isolated), hand off cleanly to P10.09/P10.10/P11.05/P11.07, and update ATTRIBUTION.md, AGENTS.md §6, and ROADMAP.md (P10.07 [x]) in Tick 2. **[CHOSEN]**
+  - Skip Pass 4p / Pass 4by guards and defer Finding #107 to P10.10.
+  - Cite src-p1005-*/src-p1006-* inside policy_social_events or Finding #107, risking cross-adapter replay coupling.
+- **Chosen Option**: (Recommended) Extend Pass 4p for digital_ownership_consumer_law, append Pass 4by (6 guards + negative tests), author 9-section dossier (>= 6,000B), append Finding #107 (policy_or_macro_verdict, strictly 79/79 src-p1007-* isolated), hand off cleanly to P10.09/P10.10/P11.05/P11.07, and update ATTRIBUTION.md, AGENTS.md §6, and ROADMAP.md (P10.07 [x]) in Tick 2.
+- **Rationale**: Strict src-p1007-* isolation mirrors P10.01-P10.06 and keeps all 76 prior adapters 0-diff offline-replayable. Extending Pass 4p and adding Pass 4by prevents v_copyright_litigation_timeline contamination, WAF-202 eur-lex regressions, P11.01 companyfacts bleed, unreferenced sources, and investment-advice leakage mechanically on every CI run.
+- **Affected Files**: `packages/cli/src/validator.ts`, `packages/cli/test/pipeline.test.ts`, `packages/schema/test/schema.test.ts`, `content/software/digital-ownership-revocation-and-law.md`, `data/synthesis/findings.jsonl`, `ATTRIBUTION.md`, `AGENTS.md`, `ROADMAP.md`
 
