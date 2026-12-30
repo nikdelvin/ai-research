@@ -1,0 +1,27 @@
+{
+  "round": 4,
+  "recorded_at": "2026-12-30T18:04:00.000Z",
+  "checks_run": [
+    "V01-ci-full",
+    "V02-offline-adapter-replay",
+    "V03-all-epistemic-inventories-zero-gap",
+    "V04-sqlite-integrity",
+    "V05-sql-views-and-fts5",
+    "V06-zero-orphan-source-md",
+    "V07-zero-broken-relative-links",
+    "V08-zero-encoding-and-control-chars",
+    "V09-sha-and-provenance-hygiene",
+    "V10-zero-unlinked-digests",
+    "V11-workspace-and-secret-hygiene",
+    "V12-fair-and-doc-version-sync",
+    "L4-adapter-schema-and-validator-edges",
+    "L5-adversarial-epistemic-and-statistical-stress"
+  ],
+  "lenses_run": [
+    "L4-adapter-schema-and-validator-edges",
+    "L5-adversarial-epistemic-and-statistical-stress"
+  ],
+  "defects_found_count": 0,
+  "defects": [],
+  "notes": "Phase 10 Red-Team R4 Clean Sweep (0 defects; V01-V12 + orthogonal rotating deep lenses L4-adapter-schema-and-validator-edges & L5-adversarial-epistemic-and-statistical-stress = 14 distinct checks). Passed full CI (708/708 pass, 130,220 expect(), 119 files, 416.24s; biome 275 files 0/0/0; 85,524 rows across 63/67 tables; 31,898 FTS5; 80 SQL / 81 JSON views [90 JSON files]; 63 Parquet = 5,832,482 B), 80/80 zero-auth offline adapter replays (0 diffs/conflicts/schemaErrors/stagedFiles; artificial-analysis skipped_missing_env), 9/9 zero-gap inventories (phase10 0/6,488, 196,471 B timestamp-stripped byte-exact parity), SQLite integrity/FKs, 80/80 view parity + 20 FTS5 probes, V06-V12 (3,583/3,583 local .md, 0 broken relative links/anchors, 0 encoding/control chars, 282/282 open-card SHA parity, dup_urls=4 legacy / 0 P10, 0 secrets, 0.10.0-phase10 & R3-D2 headers synced, 0 stale R1-R3 tokens), L4 (R3 live regression test verified non-tautological, 12 P10 adapters protected & 0-diff, Views #77-#80 1:1 clean, .strict() on 4 P10 schemas / 0 extra keys on legacy schemas, 28/30 isolated /tmp mutants caught incl. 12/12 R2-D2 classes), and L5 (0 non-finite values, maxCiHigh=58.0743, AJ diff<=4.95e-5 / residual<=2.22e-16, chiSquarePValue err<=6.94e-18, monotoneSeparated/unidentifiable flags verified, MB98/MB100 & L=5,10,15,20 exact, 3x3 ratchet=296, Manski & psi monotone, 10/10 P10.* findings carry paper_12, 2/2 Ring 2C->2D mechanisms partially_observed w/ 18 src-p10* each, 868 NA & 79 unreported legitimately justified, 651 P10 sources / 253 of 255 papers = 439,529 cites). Four non-defect Phase 12 hardening notes logged in grill.md Q1. Zero-Defect Fast Path advances Phase 10 directly to CHECKPOINT_2."
+}
