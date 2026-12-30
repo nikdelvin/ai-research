@@ -243,9 +243,9 @@ describe('phase10-inventory — 7-domain Phase 10 epistemic coverage & zero-gap 
           'src-p1005-valkey-lf-press'
         )
 
-        // Domain B: Phase 11 product_hunt bleed
+        // Domain B: Phase 11 product_hunt bleed onto a Phase 10 src-p10% supply row
         db.query(
-          'UPDATE software_supply_series SET registry_source = ? WHERE record_id = (SELECT record_id FROM software_supply_series LIMIT 1)'
+          "UPDATE software_supply_series SET registry_source = ? WHERE record_id = (SELECT record_id FROM software_supply_series WHERE source_id LIKE 'src-p10%' LIMIT 1)"
         ).run('product_hunt')
 
         // Domain C: non-whitelisted shift null, partial shift null, sunset null exit, active non-null exit

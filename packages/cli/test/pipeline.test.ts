@@ -144,7 +144,13 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(existsSync(dbResult.dbPath)).toBe(true)
       expect(existsSync(dbResult.croissantPath)).toBe(true)
       expect(dbResult.ftsIndexedRows).toBeGreaterThanOrEqual(200)
-      expect(dbResult.viewsWritten.length).toBe(83)
+      expect(dbResult.viewsWritten.length).toBe(84)
+      expect(existsSync(join(tmpDist, 'views', 'v_ai_micro_saas_saturation_panel.json'))).toBe(true)
+      const satPanelRows = JSON.parse(
+        readFileSync(join(tmpDist, 'views', 'v_ai_micro_saas_saturation_panel.json'), 'utf-8')
+      ) as { panel_dimension: string; source_id: string | null }[]
+      expect(new Set(satPanelRows.map((r) => r.panel_dimension)).size).toBe(4)
+      expect(satPanelRows.every((r) => r.source_id !== null && r.source_id.length > 0)).toBe(true)
       expect(existsSync(join(tmpDist, 'views', 'v_saas_market_panel.json'))).toBe(true)
       expect(existsSync(join(tmpDist, 'views', 'v_saas_benchmarks_and_pivots.json'))).toBe(true)
       const saasBenchRows = JSON.parse(
@@ -288,11 +294,11 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
         yoy_pct_change: number | null
       }[]
       expect(swSupplyRows.length).toBeGreaterThanOrEqual(1000)
-      expect(new Set(swSupplyRows.map((r) => r.registry_source)).size).toBe(13)
+      expect(new Set(swSupplyRows.map((r) => r.registry_source)).size).toBe(15)
       expect(new Set(swSupplyRows.map((r) => r.segment)).size).toBe(4)
       expect(new Set(swSupplyRows.map((r) => r.era_class)).size).toBe(3)
       expect(new Set(swSupplyRows.map((r) => r.series_kind)).size).toBe(3)
-      expect(new Set(swSupplyRows.map((r) => r.supply_layer)).size).toBe(3)
+      expect(new Set(swSupplyRows.map((r) => r.supply_layer)).size).toBe(4)
       expect(
         swSupplyRows
           .filter((r) => r.series_kind === 'cumulative_or_distribution_snapshot')
@@ -15794,6 +15800,92 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(hasMsg('Pass 4ce P11.02 prose/advice hygiene violation')).toBe(true)
       expect(hasMsg('Pass 4ce P11.02 provenance violation: bare-root canonical_url')).toBe(true)
       expect(hasMsg('Pass 4ce P11.02 WAF-403 host ban violation')).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  }, 30_000)
+
+  test('P11.03 Pass 4cf rejects missing yc_directory/product_hunt, resource_link_rot inflation, banned PH 403 URL, bare-root/dup source, weak caveat, advice phrase & local file:// URI', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p1103-'))
+    try {
+      cpSync(join(REPO_ROOT, 'data'), join(tmp, 'data'), { recursive: true })
+      cpSync(join(REPO_ROOT, 'content'), join(tmp, 'content'), { recursive: true })
+      const supPath = join(tmp, 'data/software/supply-series.jsonl')
+      const supLines = readFileSync(supPath, 'utf-8')
+        .trim()
+        .split('\n')
+        .filter(Boolean)
+        .map((line) => {
+          const row = JSON.parse(line) as Record<string, unknown>
+          if (row.registry_source === 'yc_directory') row.registry_source = 'other_open_registry'
+          return JSON.stringify(row)
+        })
+      supLines.push(
+        JSON.stringify({
+          record_id: 'sup-p1103-bad-rot-test',
+          registry_source: 'product_hunt',
+          segment: 'b2b_web_saas',
+          era_class: 'ai_era',
+          period: '2026',
+          metric_name: 'deadpool_resource_link_rot_pct',
+          value: 42.8,
+          unit: 'pct_tools',
+          sampling_frame_notes: 'Too short buy rating',
+          left_truncation_caveat: 'See file:///Users/test/local.md',
+          evidence_tier: 'E4_EMPIRICAL_FORENSIC',
+          source_id: 'src-p1103-yc-oss-all'
+        })
+      )
+      writeFileSync(supPath, `${supLines.join('\n')}\n`, 'utf-8')
+
+      const srcPath = join(tmp, 'data/observations/sources.jsonl')
+      const srcLines = readFileSync(srcPath, 'utf-8').trim().split('\n').filter(Boolean)
+      srcLines.push(
+        JSON.stringify({
+          source_id: 'src-p1103-bad-ph403-test',
+          source_kind: 'dataset',
+          title: 'Bad PH 403',
+          authors_or_org: 'Test',
+          published_at: '2026-12-30',
+          captured_at: '2026-12-30T00:00:00Z',
+          canonical_url: 'https://www.producthunt.com/about',
+          wayback_url: null,
+          license_spdx: 'All-Rights-Reserved',
+          storage_mode: 'metadata_only',
+          content_sha256: 'a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90',
+          local_path: null,
+          citation_count: null,
+          citation_velocity_per_yr: null
+        }),
+        JSON.stringify({
+          source_id: 'src-p1103-bad-root-test',
+          source_kind: 'dataset',
+          title: 'Bad bare root',
+          authors_or_org: 'Test',
+          published_at: '2026-12-30',
+          captured_at: '2026-12-30T00:00:00Z',
+          canonical_url: 'https://example.org/',
+          wayback_url: null,
+          license_spdx: 'All-Rights-Reserved',
+          storage_mode: 'metadata_only',
+          content_sha256: 'b1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90',
+          local_path: null,
+          citation_count: null,
+          citation_velocity_per_yr: null
+        })
+      )
+      writeFileSync(srcPath, `${srcLines.join('\n')}\n`, 'utf-8')
+
+      const report = validateDataset(tmp)
+      expect(report.ok).toBe(false)
+      const hasMsg = (needle: string): boolean => report.errors.some((e) => e.message.includes(needle))
+      expect(hasMsg('Pass 4cf P11.03 registry completeness violation')).toBe(true)
+      expect(hasMsg('Pass 4cf P11.03 mortality inflation violation')).toBe(true)
+      expect(hasMsg('Pass 4cf P11.03 caveat violation: sampling_frame_notes')).toBe(true)
+      expect(hasMsg('Pass 4cf P11.03 caveat violation: left_truncation_caveat')).toBe(true)
+      expect(hasMsg('Pass 4cf P11.03 prose/advice hygiene violation')).toBe(true)
+      expect(hasMsg('Pass 4cf P11.03 WAF-403 ban violation')).toBe(true)
+      expect(hasMsg('Pass 4cf P11.03 provenance violation: bare-root canonical_url')).toBe(true)
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }

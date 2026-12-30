@@ -1013,3 +1013,15 @@
   canonical_targets: ["saas_market_panel", "sources"]
   refresh_cadence: quarterly
   caveats: "Zero-auth P11.02 benchmark and pricing-pivot registry appending saas-bench-* (period_kind=benchmark_cohort, filing_type=earnings_or_benchmark) without mutating P11.01 saas-sec-* rows. Separates BVP EMCLOUD S&P Capital IQ consensus EV/NTM (bvp_consensus_ntm, 10 live+Wayback id_ captures 2021-2026) from Yahoo v8 + cached P11.01 SEC companyfacts realized_forward_ntm (2019-2025) and trailing_ltm (2026, ZoomInfo ticker ZI->GTM; WCLD/CLOU/IGV ETF controls). Meritech benchmarking portal returns Framer 404/auth SPA and is not scraped. KeyBanc x Sapphire Ventures uses open HTTP-200 sapphireventures.com/press releases rather than WAF-403 www.key.com; helpx.adobe.com and www.servicenow.com are likewise banned (zero WAF/CAPTCHA/crumb bypass). Separates exact SEC EDGAR 10-K NDR disclosures from honest nulls (qualitative_or_threshold, retired_from_10k, never_disclosed) to track selective metric-retirement bias, and separates public GAAP implied GM-adjusted blended CAC payback from private-survey New-ARR medians (KeyBanc x Sapphire, Benchmarkit). Strictly academic economic research; never investment advice."
+
+- id: ai-micro-saas-oversupply-sources
+  name: "Ring 2D AI-Era Micro-SaaS Launch Surge, Distribution Saturation & Thin-Wrapper Churn (2015-2026+)"
+  tier: A3
+  ring: "2D"
+  auth_mode: none
+  format: "YC OSS JSON, Hugging Face CC-BY-4.0 JSON, GitHub Search API JSON, npm Downloads JSON, Official Platform/Report HTML, OpenAlex CC0 JSON"
+  license_spdx: "CC-BY-4.0 / Public-Fact-Metadata"
+  endpoint_or_url: "https://yc-oss.github.io/api/companies/all.json"
+  canonical_targets: ["software_supply_series", "sources"]
+  refresh_cadence: quarterly
+  caveats: "Zero-auth P11.03 registry populating reserved yc_directory and product_hunt slots (unlocking 15/15 SoftwareRegistrySourceSchema registries) plus disjoint github, npm, and other_open_registry sup-p1103-* rows without mutating any of the 1,004 Phase 10 rows. Exposes yc-oss Winter 2026 (128/197) and Spring 2026 (116/191) empty tags[] omission artifact via dual metrics (yc_ai_tagged_share_pct lower bound vs yc_ai_text_or_tag_share_pct upper bound). Uses CC-BY-4.0 RightAIChoice Product Hunt Graveyard 2026 and AI Tools Deadpool 2026 (DOI 10.5281/zenodo.21598672) instead of Cloudflare-403 producthunt.com/{about,categories/*,sitemaps_v3/*} (zero WAF/CAPTCHA bypass); strictly bans 42.8% diagnostic resource_link_rot (88% derived-URL artifacts) from mortality metrics. Omits HTTP-404 Apple 2025 App Store Transparency Report PDF (P10.02 owns 2022-2024 Apple PDFs and AppBrain). Paces unauthenticated GitHub Search API at 6500ms/1-concurrent. Encodes declining metrics losslessly to satisfy SoftwareSupplySeriesSchema nonnegative values (CTR/customer decline magnitudes and ChartMogul Bottom-25% ARR growth base-100 index = 100 + signed_yoy_pct). Flags ChartMogul self-selection (analytics-buying startups vs raw hobbyists) and non-investment-advice academic scope. Strictly academic economic research; never investment advice."

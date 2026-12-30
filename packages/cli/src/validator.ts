@@ -24207,6 +24207,447 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     }
   }
 
+  // Pass 4cf: Ring 2D P11.03 AI-Era Micro-SaaS Launch Surge, Distribution Saturation & Thin-Wrapper Churn (6 mechanical guards)
+  const p4cfSeries = parsed.software_supply_series.filter(
+    (r) => typeof r.source_id === 'string' && r.source_id.startsWith('src-p1103-')
+  )
+  const p4cfSources = parsed.sources.filter(
+    (r) => typeof r.source_id === 'string' && r.source_id.startsWith('src-p1103-')
+  )
+  const p4cfFindings = parsed.synthesis_findings.filter((r) => r.step_id === 'P11.03')
+  if (p4cfSeries.length > 0 || p4cfSources.length > 0 || p4cfFindings.length > 0) {
+    const p4cfLowerHexShaRe = /^[0-9a-f]{64}$/
+    const p4cfRepeatedShaRe = /^(.)\1{63}$/
+    const p4cfBannedPhRe =
+      /producthunt\.com\/(?:about(?:\/|$|\?)|categories\/|sitemaps_v3\/(?:product_about|topics)_sitemap)/i
+    const p4cfBannedApple404Re = /2025-App-Store-Transparency-Report\.pdf/i
+    const p4cfBashDollarRe = /(?:^|[\s(])[+-]?\.\d+[BMKT]\b/
+    const p4cfLocalUriRe = /file:\/\/\/(?:Users|home)\//i
+    const p4cfAdviceRe =
+      /\b(?:buy rating|strong buy|price target|sell recommendation|outperform rating|underperform rating|invest in)\b/i
+    const p4cfHasCtrlChar = (text: string): boolean => {
+      for (let i = 0; i < text.length; i += 1) {
+        const code = text.charCodeAt(i)
+        if ((code >= 0 && code <= 8) || code === 11 || code === 12 || (code >= 14 && code <= 31)) {
+          return true
+        }
+      }
+      return false
+    }
+    const isP4cfSnapshot = (metricName: string): boolean =>
+      metricName.endsWith('_cumulative') ||
+      metricName.includes('_median_') ||
+      metricName.endsWith('_share_pct') ||
+      metricName.startsWith('deadpool_') ||
+      metricName.startsWith('ph_graveyard_all_2023_2025_') ||
+      metricName.startsWith('chartmogul_odds_') ||
+      metricName.startsWith('chartmogul_growth_endurance_') ||
+      metricName.startsWith('revenuecat_top5_to_bottom25_')
+
+    // Guard 1: Registry completeness (15/15 global), breadth, uniqueness & Phase 10 non-regression
+    if (p4cfSeries.length < 90) {
+      errors.push({
+        pass: 'policy',
+        table: 'software_supply_series',
+        location: loaded.software_supply_series.filePath,
+        message: `Pass 4cf P11.03 breadth violation: expected >= 90 src-p1103-* software_supply_series rows, got ${p4cfSeries.length}`
+      })
+    }
+    const p4cfPhase10Count = parsed.software_supply_series.filter(
+      (r) =>
+        typeof r.source_id === 'string' &&
+        (r.source_id.startsWith('src-p1001-') || r.source_id.startsWith('src-p1002-'))
+    ).length
+    if (p4cfPhase10Count < 1004) {
+      errors.push({
+        pass: 'policy',
+        table: 'software_supply_series',
+        location: loaded.software_supply_series.filePath,
+        message: `Pass 4cf P11.03 Phase 10 non-regression violation: expected >= 1,004 src-p1001/p1002 rows, got ${p4cfPhase10Count}`
+      })
+    }
+    const p4cfGlobalRegs = new Set(parsed.software_supply_series.map((r) => String(r.registry_source ?? '')))
+    if (p4cfGlobalRegs.size < 15 || !p4cfGlobalRegs.has('yc_directory') || !p4cfGlobalRegs.has('product_hunt')) {
+      errors.push({
+        pass: 'policy',
+        table: 'software_supply_series',
+        location: loaded.software_supply_series.filePath,
+        message: `Pass 4cf P11.03 registry completeness violation: expected 15/15 registries incl. yc_directory and product_hunt, got ${p4cfGlobalRegs.size}`
+      })
+    }
+    const p4cfCompositeKeys = new Map<string, string>()
+    for (const row of parsed.software_supply_series) {
+      const key = `${String(row.registry_source ?? '')}|${String(row.segment ?? '')}|${String(row.metric_name ?? '')}|${String(row.period ?? '')}`
+      const recId = String(row.record_id ?? '?')
+      const prev = p4cfCompositeKeys.get(key)
+      if (prev) {
+        errors.push({
+          pass: 'policy',
+          table: 'software_supply_series',
+          location: `${loaded.software_supply_series.filePath}#${recId}`,
+          message: `Pass 4cf P11.03 composite-key uniqueness violation: duplicate "${key}" shared with "${prev}"`
+        })
+      } else {
+        p4cfCompositeKeys.set(key, recId)
+      }
+    }
+
+    // Guard 2 & 4 (notes): Era bounds, caveats >= 40 chars, resource_link_rot ban & prose hygiene
+    const p4cfCitedSourceIds = new Set<string>()
+    for (const row of p4cfSeries) {
+      const recId = String(row.record_id ?? '?')
+      const loc = `${loaded.software_supply_series.filePath}#${recId}`
+      if (!recId.startsWith('sup-p1103-')) {
+        errors.push({
+          pass: 'policy',
+          table: 'software_supply_series',
+          location: loc,
+          message: `Pass 4cf P11.03 record_id prefix violation: expected sup-p1103-*, got "${recId}"`
+        })
+      }
+      const srcId = String(row.source_id ?? '')
+      if (srcId) p4cfCitedSourceIds.add(srcId)
+      const metric = String(row.metric_name ?? '')
+      const period = String(row.period ?? '')
+      const era = String(row.era_class ?? '')
+      if (/resource_link_rot/i.test(metric)) {
+        errors.push({
+          pass: 'policy',
+          table: 'software_supply_series',
+          location: `${loc}.metric_name`,
+          message: `Pass 4cf P11.03 mortality inflation violation: resource_link_rot metric "${metric}" is banned (88% derived-URL noise)`
+        })
+      }
+      const yearInt = Number.parseInt(period.slice(0, 4), 10)
+      if (Number.isInteger(yearInt)) {
+        const expectedEra = isP4cfSnapshot(metric) ? 'spanning' : yearInt <= 2022 ? 'pre_ai' : 'ai_era'
+        if (era !== expectedEra) {
+          errors.push({
+            pass: 'policy',
+            table: 'software_supply_series',
+            location: loc,
+            message: `Pass 4cf P11.03 era_class violation: "${recId}" (${metric}, period=${period}) got "${era}", expected "${expectedEra}"`
+          })
+        }
+      }
+      const sampling = typeof row.sampling_frame_notes === 'string' ? row.sampling_frame_notes.trim() : ''
+      const caveat = typeof row.left_truncation_caveat === 'string' ? row.left_truncation_caveat.trim() : ''
+      if (sampling.length < 40) {
+        errors.push({
+          pass: 'policy',
+          table: 'software_supply_series',
+          location: `${loc}.sampling_frame_notes`,
+          message: `Pass 4cf P11.03 caveat violation: sampling_frame_notes must be >= 40 chars, got ${sampling.length}`
+        })
+      }
+      if (caveat.length < 40) {
+        errors.push({
+          pass: 'policy',
+          table: 'software_supply_series',
+          location: `${loc}.left_truncation_caveat`,
+          message: `Pass 4cf P11.03 caveat violation: left_truncation_caveat must be >= 40 chars, got ${caveat.length}`
+        })
+      }
+      const blob = `${sampling}\n${caveat}`
+      if (
+        p4cfAdviceRe.test(blob) ||
+        p4cfLocalUriRe.test(blob) ||
+        p4cfBashDollarRe.test(blob) ||
+        blob.includes('\uFFFD') ||
+        p4cfHasCtrlChar(blob)
+      ) {
+        errors.push({
+          pass: 'policy',
+          table: 'software_supply_series',
+          location: loc,
+          message: `Pass 4cf P11.03 prose/advice hygiene violation in "${recId}" notes`
+        })
+      }
+    }
+
+    // Guard 3: src-p1103-* provenance, zero-collision, WAF-403 PH & 404 Apple ban & 100% linkage
+    if (p4cfSources.length < 20) {
+      errors.push({
+        pass: 'policy',
+        table: 'sources',
+        location: loaded.sources.filePath,
+        message: `Pass 4cf P11.03 source breadth violation: expected >= 20 src-p1103-* rows, got ${p4cfSources.length}`
+      })
+    }
+    const p4cfUrlOwners = new Map<string, string[]>()
+    for (const row of parsed.sources) {
+      const url = typeof row.canonical_url === 'string' ? row.canonical_url : ''
+      if (!url) continue
+      const arr = p4cfUrlOwners.get(url) ?? []
+      arr.push(String(row.source_id ?? '?'))
+      p4cfUrlOwners.set(url, arr)
+    }
+    const p4cfFindingSourceIds = new Set<string>()
+    for (const f of p4cfFindings) {
+      if (Array.isArray(f.source_ids)) {
+        for (const sid of f.source_ids) {
+          if (typeof sid === 'string') p4cfFindingSourceIds.add(sid)
+        }
+      }
+    }
+    for (const row of p4cfSources) {
+      const sid = String(row.source_id ?? '?')
+      const loc = `${loaded.sources.filePath}#${sid}`
+      const url = typeof row.canonical_url === 'string' ? row.canonical_url : ''
+      const owners = p4cfUrlOwners.get(url) ?? []
+      if (owners.length > 1) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4cf P11.03 provenance violation: duplicate canonical_url "${url}" shared by ${owners.join(', ')}`
+        })
+      }
+      try {
+        const parsedUrl = new URL(url)
+        if (parsedUrl.pathname === '/') {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message: `Pass 4cf P11.03 provenance violation: bare-root canonical_url "${url}"`
+          })
+        }
+      } catch {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4cf P11.03 provenance violation: invalid canonical_url "${url}"`
+        })
+      }
+      if (p4cfBannedPhRe.test(url)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4cf P11.03 WAF-403 ban violation: banned Cloudflare Product Hunt URL "${url}"`
+        })
+      }
+      if (p4cfBannedApple404Re.test(url)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4cf P11.03 HTTP-404 ban violation: banned 2025 Apple App Store PDF URL "${url}"`
+        })
+      }
+      const spdx = String(row.license_spdx ?? '')
+      const mode = String(row.storage_mode ?? '')
+      const modeOk =
+        mode === 'metadata_only' ||
+        mode === 'structured_digest_only' ||
+        (mode === 'full_markdown_snapshot' && PERMISSIVE_SNAPSHOT_SET.has(spdx))
+      if (!modeOk) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4cf P11.03 storage_mode violation: "${sid}" has disallowed mode="${mode}" for license_spdx="${spdx}"`
+        })
+      }
+      if (typeof row.content_sha256 !== 'string' || !p4cfLowerHexShaRe.test(row.content_sha256)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4cf P11.03 SHA-256 format violation on "${sid}": expected lowercase 64-hex content_sha256`
+        })
+      } else {
+        if (p4cfRepeatedShaRe.test(row.content_sha256)) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message: `Pass 4cf P11.03 repeated-char SHA violation on "${sid}"`
+          })
+        }
+        const syntheticHash = createHash('sha256')
+          .update(
+            JSON.stringify({
+              canonical_url: row.canonical_url,
+              source_kind: row.source_kind,
+              title: row.title,
+              authors_or_org: row.authors_or_org,
+              published_at: row.published_at
+            })
+          )
+          .digest('hex')
+        if (row.content_sha256 === syntheticHash) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message:
+              'Pass 4cf P11.03 zero-synthetic-JSON-SHA guard violation: content_sha256 matches synthetic JSON.stringify metadata hash'
+          })
+        }
+      }
+      if (!p4cfCitedSourceIds.has(sid) && !p4cfFindingSourceIds.has(sid)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4cf P11.03 unreferenced source violation: "${sid}" is not cited by software_supply_series or P11.03 synthesis_findings`
+        })
+      }
+    }
+
+    // Guard 5: Dossier completeness, disclaimer & portability
+    const p4cfDossierRel = 'content/software/ai-micro-saas-oversupply-and-churn.md'
+    const p4cfDossierAbs = join(rootDir, p4cfDossierRel)
+    if (!existsSync(p4cfDossierAbs)) {
+      errors.push({
+        pass: 'policy',
+        table: 'software_supply_series',
+        location: p4cfDossierRel,
+        message: `Pass 4cf P11.03 dossier lock violation: missing "${p4cfDossierRel}"`
+      })
+    } else {
+      const text = readFileSync(p4cfDossierAbs, 'utf-8')
+      if (Buffer.byteLength(text, 'utf-8') < 5500) {
+        errors.push({
+          pass: 'policy',
+          table: 'software_supply_series',
+          location: p4cfDossierRel,
+          message: `Pass 4cf P11.03 dossier size violation: "${p4cfDossierRel}" is under 5,500 bytes`
+        })
+      }
+      if (!text.includes('v_ai_micro_saas_saturation_panel')) {
+        errors.push({
+          pass: 'policy',
+          table: 'software_supply_series',
+          location: p4cfDossierRel,
+          message: `Pass 4cf P11.03 dossier anchor violation: "${p4cfDossierRel}" must reference v_ai_micro_saas_saturation_panel`
+        })
+      }
+      if (!/non-investment-advice|never investment advice|never financial|not investment advice/i.test(text)) {
+        errors.push({
+          pass: 'policy',
+          table: 'software_supply_series',
+          location: p4cfDossierRel,
+          message: `Pass 4cf P11.03 dossier compliance violation: "${p4cfDossierRel}" missing non-investment-advice disclaimer`
+        })
+      }
+      if (
+        !/empty\s+`?tags\[\]`?|tag-omission|Winter 2026/i.test(text) ||
+        !/resource_link_rot/i.test(text) ||
+        !/Pew/i.test(text) ||
+        !/Ahrefs/i.test(text) ||
+        !/ChartMogul/i.test(text) ||
+        !/counter-evidence/i.test(text)
+      ) {
+        errors.push({
+          pass: 'policy',
+          table: 'software_supply_series',
+          location: p4cfDossierRel,
+          message: `Pass 4cf P11.03 dossier rigor violation: "${p4cfDossierRel}" must cover YC W26/X26 tag omission, resource_link_rot non-mortality, Pew/Ahrefs CTR coupling, ChartMogul price-tier cliff, and counter-evidence`
+        })
+      }
+      if (p4cfAdviceRe.test(text)) {
+        errors.push({
+          pass: 'policy',
+          table: 'software_supply_series',
+          location: p4cfDossierRel,
+          message: `Pass 4cf P11.03 non-investment-advice violation: banned phrase in "${p4cfDossierRel}"`
+        })
+      }
+      if (
+        p4cfLocalUriRe.test(text) ||
+        p4cfBashDollarRe.test(text) ||
+        text.includes('\uFFFD') ||
+        p4cfHasCtrlChar(text)
+      ) {
+        errors.push({
+          pass: 'policy',
+          table: 'software_supply_series',
+          location: p4cfDossierRel,
+          message: `Pass 4cf P11.03 dossier hygiene/portability violation in "${p4cfDossierRel}"`
+        })
+      }
+    }
+
+    // Guard 6: Paper XII Finding #113 isolation & hygiene
+    if (p4cfFindings.length === 0) {
+      errors.push({
+        pass: 'policy',
+        table: 'synthesis_findings',
+        location: loaded.synthesis_findings.filePath,
+        message: 'Pass 4cf P11.03 Paper XII finding violation: missing synthesis_findings entry with step_id="P11.03"'
+      })
+    }
+    for (const f of p4cfFindings) {
+      const fid = String(f.finding_id ?? '?')
+      const loc = `${loaded.synthesis_findings.filePath}#${fid}`
+      const pIds = Array.isArray(f.paper_ids) ? f.paper_ids.filter((v): v is string => typeof v === 'string') : []
+      const srcIds = Array.isArray(f.source_ids) ? f.source_ids.filter((v): v is string => typeof v === 'string') : []
+      if (f.evidence_tier !== 'E4_EMPIRICAL_FORENSIC') {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: loc,
+          message: `Pass 4cf P11.03 finding tier violation: "${fid}" expected E4_EMPIRICAL_FORENSIC, got "${String(f.evidence_tier ?? '')}"`
+        })
+      }
+      if (!pIds.includes('paper_11') || !pIds.includes('paper_12')) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: loc,
+          message: `Pass 4cf P11.03 finding paper_ids violation: "${fid}" must include paper_11 and paper_12`
+        })
+      }
+      if (srcIds.length === 0 || !srcIds.every((s) => s.startsWith('src-p1103-'))) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: loc,
+          message: `Pass 4cf P11.03 finding source-isolation violation: "${fid}" must cite non-empty src-p1103-* sources only`
+        })
+      }
+      const baseline = typeof f.baseline_or_prior_refuted === 'string' ? f.baseline_or_prior_refuted.trim() : ''
+      const counterEv = typeof f.counter_evidence_and_limits === 'string' ? f.counter_evidence_and_limits.trim() : ''
+      const falsify = typeof f.falsification_trigger === 'string' ? f.falsification_trigger.trim() : ''
+      if (baseline.length === 0 || counterEv.length === 0 || falsify.length === 0) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: loc,
+          message: `Pass 4cf P11.03 finding completeness violation: "${fid}" requires non-empty baseline_or_prior_refuted, counter_evidence_and_limits, and falsification_trigger`
+        })
+      }
+      for (const field of [
+        'title',
+        'headline_claim',
+        'quantitative_effect_summary',
+        'baseline_or_prior_refuted',
+        'counter_evidence_and_limits',
+        'falsification_trigger'
+      ] as const) {
+        const val = typeof f[field] === 'string' ? f[field] : ''
+        if (
+          p4cfAdviceRe.test(val) ||
+          p4cfLocalUriRe.test(val) ||
+          p4cfBashDollarRe.test(val) ||
+          val.includes('\uFFFD') ||
+          p4cfHasCtrlChar(val)
+        ) {
+          errors.push({
+            pass: 'policy',
+            table: 'synthesis_findings',
+            location: `${loc}.${field}`,
+            message: `Pass 4cf P11.03 finding prose/advice hygiene violation in "${fid}.${field}"`
+          })
+        }
+      }
+    }
+  }
+
   const totalRows = Object.values(counts).reduce((acc, n) => acc + n, 0)
 
   return {

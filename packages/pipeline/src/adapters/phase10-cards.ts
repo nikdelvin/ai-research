@@ -97,10 +97,13 @@ const isPhase10FindingRow = (row: CanonicalRow): boolean =>
 export const computePhase10SourceIds = (rootDir: string): ReadonlySet<string> => {
   const ids = new Set<string>()
 
-  for (const table of ['software_supply_series', 'software_product_cohort'] as const) {
-    for (const row of loadCanonicalTable(rootDir, table)) {
+  for (const row of loadCanonicalTable(rootDir, 'software_supply_series')) {
+    if (typeof row.source_id === 'string' && row.source_id.startsWith('src-p10')) {
       for (const sid of extractRowSourceIds(row)) ids.add(sid)
     }
+  }
+  for (const row of loadCanonicalTable(rootDir, 'software_product_cohort')) {
+    for (const sid of extractRowSourceIds(row)) ids.add(sid)
   }
   for (const row of loadCanonicalTable(rootDir, 'policy_social_events')) {
     if (isPhase10PolicyEventRow(row)) {

@@ -1,4 +1,5 @@
 import type { DatasetTableName, PrismaScreeningLog, RingCode } from '@ai-research/schema'
+import { aiMicroSaaSOversupplyAdapter } from './adapters/ai-micro-saas-oversupply.ts'
 import { arcPrizeAdapter } from './adapters/arc-prize.ts'
 import { artificialAnalysisAdapter } from './adapters/artificial-analysis.ts'
 import { arxivAdapter } from './adapters/arxiv.ts'
@@ -161,7 +162,7 @@ export interface AdapterListing {
 }
 
 /**
- * Canonical registry of production sync adapters (populated across P2.02 - P11.02).
+ * Canonical registry of production sync adapters (populated across P2.02 - P11.03).
  */
 export const ADAPTER_REGISTRY: readonly SyncAdapter[] = [
   epochModelsAdapter,
@@ -246,7 +247,8 @@ export const ADAPTER_REGISTRY: readonly SyncAdapter[] = [
   softwareSurvivalMethodologyAdapter,
   softwareLongevityLawsAdapter,
   saasEdgarPanelAdapter,
-  saasBenchmarksPivotsAdapter
+  saasBenchmarksPivotsAdapter,
+  aiMicroSaaSOversupplyAdapter
 ]
 
 export const getAdapterById = (id: string): SyncAdapter | undefined => ADAPTER_REGISTRY.find((a) => a.id === id)
@@ -385,6 +387,7 @@ export const runAdapter = async (adapter: SyncAdapter, options: RunAdapterOption
   }
 }
 
+export * from './adapters/ai-micro-saas-oversupply.ts'
 export * from './adapters/arc-prize.ts'
 export * from './adapters/artificial-analysis.ts'
 export * from './adapters/arxiv.ts'

@@ -5140,6 +5140,9 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
             ELSE 'annual_flow'
           END AS series_kind,
           CASE
+            WHEN s.registry_source IN ('yc_directory', 'product_hunt')
+              OR s.source_id LIKE 'src-p1103-%'
+            THEN 'startup_launch_and_distribution_funnel'
             WHEN s.registry_source IN ('github', 'npm', 'pypi', 'cargo', 'rubygems', 'debian_oss')
               OR s.metric_name LIKE 'swh_%'
               OR s.metric_name LIKE 'linux_kernel_%'
@@ -5158,6 +5161,10 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
             PARTITION BY registry_source, segment, metric_name
             ORDER BY period ASC
           ) AS prev_value,
+          LAG(period) OVER (
+            PARTITION BY registry_source, segment, metric_name
+            ORDER BY period ASC
+          ) AS prev_period,
           LAG(year_int) OVER (
             PARTITION BY registry_source, segment, metric_name
             ORDER BY period ASC
@@ -5198,6 +5205,8 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
         END AS truncation_risk_class,
         CASE
           WHEN series_kind IN ('annual_flow', 'annual_stock')
+            AND LENGTH(period) = 4
+            AND LENGTH(prev_period) = 4
             AND prev_year_int = year_int - 1
             AND prev_value IS NOT NULL
             AND prev_value > 0
@@ -5564,6 +5573,143 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
       JOIN sources ps ON ps.source_id = s.source_id
       WHERE s.period_kind = 'benchmark_cohort'
       ORDER BY is_cohort_index_row DESC, is_ai_pricing_pivot_case DESC, s.ticker_or_cohort ASC, s.period ASC
+    `
+  },
+  {
+    name: 'v_ai_micro_saas_saturation_panel',
+    sql: `
+      CREATE VIEW v_ai_micro_saas_saturation_panel AS
+      SELECT
+        'supply_velocity' AS panel_dimension,
+        s.record_id,
+        '2D' AS ring,
+        s.registry_source AS source_regime,
+        s.segment,
+        s.metric_name,
+        s.period,
+        s.value,
+        s.value AS signed_value,
+        s.unit,
+        s.source_id,
+        s.source_title,
+        src.canonical_url AS source_url
+      FROM v_software_supply_series s
+      INNER JOIN sources src ON src.source_id = s.source_id
+      WHERE s.source_id LIKE 'src-p1103-%'
+        AND (
+          s.registry_source IN ('yc_directory', 'github', 'npm')
+          OR (
+            s.registry_source = 'other_open_registry'
+            AND (
+              s.metric_name LIKE 'vercel_%'
+              OR s.metric_name LIKE 'supabase_%'
+              OR s.metric_name LIKE 'stripe_%'
+            )
+          )
+        )
+      UNION ALL
+      SELECT
+        'distribution_funnel_decay' AS panel_dimension,
+        sl.record_id,
+        '1B' AS ring,
+        'p3_12_slopification_and_ctr' AS source_regime,
+        sl.segment,
+        sl.metric_name,
+        sl.period,
+        sl.value,
+        sl.value AS signed_value,
+        sl.unit,
+        sl.source_id,
+        sl.source_title,
+        sl.source_url
+      FROM v_slopification_indicators sl
+      WHERE sl.source_id IN (
+        'src-pew-research-ai-overviews-ctr-2025',
+        'src-cloudflare-radar-yir-2026',
+        'src-imperva-bad-bot-reports-2019-2026',
+        'src-stack-exchange-qa-collapse-2026'
+      )
+      UNION ALL
+      SELECT
+        'distribution_funnel_decay' AS panel_dimension,
+        s.record_id,
+        '2D' AS ring,
+        'p11_03_search_ctr_triangulation' AS source_regime,
+        s.segment,
+        s.metric_name,
+        s.period,
+        s.value,
+        CASE
+          WHEN s.metric_name LIKE 'ahrefs_%_decline_pct' THEN -s.value
+          ELSE s.value
+        END AS signed_value,
+        s.unit,
+        s.source_id,
+        s.source_title,
+        src.canonical_url AS source_url
+      FROM v_software_supply_series s
+      INNER JOIN sources src ON src.source_id = s.source_id
+      WHERE s.source_id LIKE 'src-p1103-%'
+        AND (s.metric_name LIKE 'sparktoro_%' OR s.metric_name LIKE 'ahrefs_%')
+      UNION ALL
+      SELECT
+        'thin_wrapper_churn_and_mortality' AS panel_dimension,
+        s.record_id,
+        '2D' AS ring,
+        CASE
+          WHEN s.registry_source = 'product_hunt' THEN 'product_hunt_graveyard_deadpool'
+          WHEN s.metric_name LIKE 'chartmogul_%' THEN 'chartmogul_private_saas'
+          WHEN s.metric_name LIKE 'revenuecat_%' THEN 'revenuecat_subscription_apps'
+          ELSE 'a16z_top100_turnover'
+        END AS source_regime,
+        s.segment,
+        s.metric_name,
+        s.period,
+        s.value,
+        CASE
+          WHEN s.metric_name = 'chartmogul_arr_growth_bottom25_index_pct' THEN ROUND(s.value - 100.0, 2)
+          WHEN s.metric_name LIKE 'chartmogul_2026_net_new_customer_decline_%' THEN -s.value
+          ELSE s.value
+        END AS signed_value,
+        s.unit,
+        s.source_id,
+        s.source_title,
+        src.canonical_url AS source_url
+      FROM v_software_supply_series s
+      INNER JOIN sources src ON src.source_id = s.source_id
+      WHERE s.source_id LIKE 'src-p1103-%'
+        AND (
+          s.registry_source = 'product_hunt'
+          OR s.metric_name LIKE 'chartmogul_%'
+          OR s.metric_name LIKE 'revenuecat_%'
+          OR s.metric_name LIKE 'a16z_%'
+        )
+      UNION ALL
+      SELECT
+        'incumbent_cac_overlay' AS panel_dimension,
+        'p1102-cac-' || b.cac_payback_method || '-' || b.period AS record_id,
+        '2D' AS ring,
+        b.cac_payback_method AS source_regime,
+        'b2b_web_saas' AS segment,
+        'saas_cac_payback_months_mean' AS metric_name,
+        b.period,
+        ROUND(AVG(b.cac_payback_months), 2) AS value,
+        ROUND(AVG(b.cac_payback_months), 2) AS signed_value,
+        'months_cac_payback_mean' AS unit,
+        MIN(b.source_id) AS source_id,
+        src.title AS source_title,
+        src.canonical_url AS source_url
+      FROM v_saas_benchmarks_and_pivots b
+      INNER JOIN sources src ON src.source_id = (
+        SELECT MIN(b2.source_id)
+        FROM v_saas_benchmarks_and_pivots b2
+        WHERE b2.cac_payback_months IS NOT NULL
+          AND b2.period = b.period
+          AND b2.cac_payback_method = b.cac_payback_method
+      )
+      WHERE b.cac_payback_months IS NOT NULL
+      GROUP BY b.period, b.cac_payback_method, src.title, src.canonical_url
+      ORDER BY panel_dimension ASC, source_regime ASC, metric_name ASC, period ASC
     `
   }
 ]

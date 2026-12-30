@@ -555,10 +555,10 @@ export const buildPhase10CoverageInventory = (
       })
     }
 
-    // Domain B: Software Ecosystem & Release Supply Series (54 disjoint series covering all 1,004 rows)
+    // Domain B: Software Ecosystem & Release Supply Series (54 disjoint Phase 10 series covering all 1,004 src-p10% rows)
     const supplyRows = db
       .query(
-        'SELECT record_id, registry_source, segment, era_class, period, metric_name, value, unit, sampling_frame_notes, left_truncation_caveat, evidence_tier, source_id FROM software_supply_series ORDER BY registry_source, metric_name, period, record_id'
+        "SELECT record_id, registry_source, segment, era_class, period, metric_name, value, unit, sampling_frame_notes, left_truncation_caveat, evidence_tier, source_id FROM software_supply_series WHERE source_id LIKE 'src-p10%' ORDER BY registry_source, metric_name, period, record_id"
       )
       .all() as SupplyRow[]
 

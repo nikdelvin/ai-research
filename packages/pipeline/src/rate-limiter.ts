@@ -173,7 +173,14 @@ export const DEFAULT_PROVIDER_LIMITS: Readonly<Record<string, ProviderRateLimit>
   'saas-benchmarks-pivots-sources': { minIntervalMs: 250, maxConcurrent: 2 },
   'bvp-cloud-index': { minIntervalMs: 500, maxConcurrent: 1 },
   'yahoo-finance-saas': { minIntervalMs: 300, maxConcurrent: 2 },
-  'saas-benchmarks-web': { minIntervalMs: 400, maxConcurrent: 2 }
+  'saas-benchmarks-web': { minIntervalMs: 400, maxConcurrent: 2 },
+  'ai-micro-saas-oversupply': { minIntervalMs: 250, maxConcurrent: 2 },
+  'ai-micro-saas-oversupply-sources': { minIntervalMs: 250, maxConcurrent: 2 },
+  'yc-oss': { minIntervalMs: 300, maxConcurrent: 1 },
+  'hf-ph-graveyard': { minIntervalMs: 300, maxConcurrent: 1 },
+  'github-search-ai': { minIntervalMs: 6500, maxConcurrent: 1 },
+  'npm-downloads': { minIntervalMs: 250, maxConcurrent: 2 },
+  'saas-saturation-web': { minIntervalMs: 400, maxConcurrent: 2 }
 }
 
 const createAbortError = (signal: AbortSignal): Error => {
