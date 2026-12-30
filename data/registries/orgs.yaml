@@ -4480,3 +4480,508 @@
   founded_year: 2016
   official_urls:
     - "https://prisma-ai.com/"
+
+# Ring 2C P10.05 Cohort 3 — Video Games, Digital Storefronts & OSS/Local-First (56 new orgs: 39 software_vendor + 17 open_collective)
+- id: electronic-arts
+  name: "Electronic Arts Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0000712515"
+  founded_year: 1982
+  official_urls:
+    - "https://www.ea.com/"
+
+- id: take-two-interactive
+  name: "Take-Two Interactive Software, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0000946581"
+  founded_year: 1993
+  official_urls:
+    - "https://www.take2games.com/"
+
+- id: roblox-corp
+  name: "Roblox Corporation"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001315098"
+  founded_year: 2004
+  official_urls:
+    - "https://corp.roblox.com/"
+
+- id: sony-interactive
+  name: "Sony Interactive Entertainment LLC"
+  org_type: software_vendor
+  country_iso2: JP
+  sec_cik: "0000313838"
+  founded_year: 1993
+  official_urls:
+    - "https://sonyinteractive.com/"
+
+- id: warner-bros-games
+  name: "Warner Bros. Games (Warner Bros. Discovery, Inc.)"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001437107"
+  founded_year: 2004
+  official_urls:
+    - "https://www.warnerbrosgames.com/"
+
+- id: activision-blizzard
+  name: "Activision Blizzard, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0000718877"
+  founded_year: 1979
+  official_urls:
+    - "https://www.activisionblizzard.com/"
+
+- id: zynga
+  name: "Zynga Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001439404"
+  founded_year: 2007
+  official_urls:
+    - "https://www.zynga.com/"
+
+- id: elastic-nv
+  name: "Elastic N.V."
+  org_type: software_vendor
+  country_iso2: NL
+  sec_cik: "0001707753"
+  founded_year: 2012
+  official_urls:
+    - "https://www.elastic.co/"
+
+- id: sco-group
+  name: "The SCO Group, Inc. (formerly Caldera Systems)"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001102542"
+  founded_year: 1994
+  official_urls:
+    - "https://en.wikipedia.org/wiki/SCO_Group"
+
+- id: nintendo
+  name: "Nintendo Co., Ltd."
+  org_type: software_vendor
+  country_iso2: JP
+  sec_cik: null
+  founded_year: 1889
+  official_urls:
+    - "https://www.nintendo.co.jp/ir/en/"
+
+- id: id-software
+  name: "id Software LLC"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1991
+  official_urls:
+    - "https://www.idsoftware.com/"
+
+- id: cyan-worlds
+  name: "Cyan Worlds, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1987
+  official_urls:
+    - "https://cyan.com/"
+
+- id: valve
+  name: "Valve Corporation"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1996
+  official_urls:
+    - "https://www.valvesoftware.com/"
+
+- id: hasbro-interactive
+  name: "Hasbro Interactive, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1995
+  official_urls:
+    - "https://en.wikipedia.org/wiki/Hasbro_Interactive"
+
+- id: cd-projekt
+  name: "CD Projekt S.A."
+  org_type: software_vendor
+  country_iso2: PL
+  sec_cik: null
+  founded_year: 1994
+  official_urls:
+    - "https://www.cdprojekt.com/en/"
+
+- id: itch-io
+  name: "itch.io Corp."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2013
+  official_urls:
+    - "https://itch.io/"
+
+- id: epic-games
+  name: "Epic Games, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1991
+  official_urls:
+    - "https://www.epicgames.com/"
+
+- id: mojang-studios
+  name: "Mojang Studios AB"
+  org_type: software_vendor
+  country_iso2: SE
+  sec_cik: null
+  founded_year: 2009
+  official_urls:
+    - "https://www.minecraft.net/"
+
+- id: riot-games
+  name: "Riot Games, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2006
+  official_urls:
+    - "https://www.riotgames.com/"
+
+- id: larian-studios
+  name: "Larian Studios NV"
+  org_type: software_vendor
+  country_iso2: BE
+  sec_cik: null
+  founded_year: 1996
+  official_urls:
+    - "https://larian.com/"
+
+- id: ouya-inc
+  name: "Ouya, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2012
+  official_urls:
+    - "https://en.wikipedia.org/wiki/Ouya"
+
+- id: ubisoft
+  name: "Ubisoft Entertainment SA"
+  org_type: software_vendor
+  country_iso2: FR
+  sec_cik: null
+  founded_year: 1986
+  official_urls:
+    - "https://www.ubisoft.com/"
+
+- id: square-enix
+  name: "Square Enix Holdings Co., Ltd."
+  org_type: software_vendor
+  country_iso2: JP
+  sec_cik: null
+  founded_year: 1975
+  official_urls:
+    - "https://www.square-enix.com/"
+
+- id: onlive-inc
+  name: "OnLive, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2003
+  official_urls:
+    - "https://en.wikipedia.org/wiki/OnLive"
+
+- id: bad-juju-games
+  name: "Bad Juju Games, Inc. (Desura)"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2012
+  official_urls:
+    - "https://en.wikipedia.org/wiki/Desura"
+
+- id: telltale-games
+  name: "Telltale Games (Telltale, Inc.)"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2004
+  official_urls:
+    - "https://telltale.com/"
+
+- id: 38-studios
+  name: "38 Studios, LLC"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2006
+  official_urls:
+    - "https://en.wikipedia.org/wiki/38_Studios"
+
+- id: hwaci-sqlite
+  name: "Hwaci (SQLite Consortium)"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2000
+  official_urls:
+    - "https://www.sqlite.org/"
+
+- id: dynalist-obsidian
+  name: "Dynalist Inc. (Obsidian)"
+  org_type: software_vendor
+  country_iso2: CA
+  sec_cik: null
+  founded_year: 2020
+  official_urls:
+    - "https://obsidian.md/"
+
+- id: ollama-inc
+  name: "Ollama Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2023
+  official_urls:
+    - "https://ollama.com/"
+
+- id: redis-ltd
+  name: "Redis Ltd."
+  org_type: software_vendor
+  country_iso2: IL
+  sec_cik: null
+  founded_year: 2011
+  official_urls:
+    - "https://redis.io/"
+
+- id: docker-inc
+  name: "Docker, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2010
+  official_urls:
+    - "https://www.docker.com/"
+
+- id: mysql-ab
+  name: "MySQL AB"
+  org_type: software_vendor
+  country_iso2: SE
+  sec_cik: null
+  founded_year: 1995
+  official_urls:
+    - "https://www.mysql.com/"
+
+- id: muse-group
+  name: "Muse Group"
+  org_type: software_vendor
+  country_iso2: CY
+  sec_cik: null
+  founded_year: 2021
+  official_urls:
+    - "https://www.mu.se/"
+
+- id: standard-notes-inc
+  name: "Standard Notes, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2016
+  official_urls:
+    - "https://standardnotes.com/"
+
+- id: cyanogen-inc
+  name: "Cyanogen Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2013
+  official_urls:
+    - "https://en.wikipedia.org/wiki/CyanogenMod"
+
+- id: coreos-inc
+  name: "CoreOS, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2013
+  official_urls:
+    - "https://en.wikipedia.org/wiki/Container_Linux"
+
+- id: mandriva-sa
+  name: "Mandriva S.A."
+  org_type: software_vendor
+  country_iso2: FR
+  sec_cik: null
+  founded_year: 1998
+  official_urls:
+    - "https://en.wikipedia.org/wiki/Mandriva_Linux"
+
+- id: rethinkdb-inc
+  name: "RethinkDB, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2009
+  official_urls:
+    - "https://rethinkdb.com/"
+
+- id: free-software-foundation
+  name: "Free Software Foundation"
+  org_type: open_collective
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1985
+  official_urls:
+    - "https://www.fsf.org/"
+
+- id: debian-project
+  name: "Debian Project"
+  org_type: open_collective
+  country_iso2: GLOBAL
+  sec_cik: null
+  founded_year: 1993
+  official_urls:
+    - "https://www.debian.org/"
+
+- id: blender-foundation
+  name: "Blender Foundation"
+  org_type: open_collective
+  country_iso2: NL
+  sec_cik: null
+  founded_year: 2002
+  official_urls:
+    - "https://www.blender.org/"
+
+- id: postgresql-global
+  name: "PostgreSQL Global Development Group"
+  org_type: open_collective
+  country_iso2: GLOBAL
+  sec_cik: null
+  founded_year: 1996
+  official_urls:
+    - "https://www.postgresql.org/"
+
+- id: videolan
+  name: "VideoLAN"
+  org_type: open_collective
+  country_iso2: FR
+  sec_cik: null
+  founded_year: 2001
+  official_urls:
+    - "https://www.videolan.org/"
+
+- id: wordpress-foundation
+  name: "WordPress Foundation"
+  org_type: open_collective
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2010
+  official_urls:
+    - "https://wordpressfoundation.org/"
+
+- id: software-freedom-conservancy
+  name: "Software Freedom Conservancy"
+  org_type: open_collective
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2006
+  official_urls:
+    - "https://sfconservancy.org/"
+
+- id: document-foundation
+  name: "The Document Foundation"
+  org_type: open_collective
+  country_iso2: DE
+  sec_cik: null
+  founded_year: 2010
+  official_urls:
+    - "https://www.documentfoundation.org/"
+
+- id: syncthing-foundation
+  name: "Syncthing Foundation"
+  org_type: open_collective
+  country_iso2: SE
+  sec_cik: null
+  founded_year: 2013
+  official_urls:
+    - "https://syncthing.net/"
+
+- id: open-home-foundation
+  name: "Open Home Foundation"
+  org_type: open_collective
+  country_iso2: CH
+  sec_cik: null
+  founded_year: 2024
+  official_urls:
+    - "https://www.openhomefoundation.org/"
+
+- id: godot-foundation
+  name: "Godot Foundation"
+  org_type: open_collective
+  country_iso2: NL
+  sec_cik: null
+  founded_year: 2022
+  official_urls:
+    - "https://godot.foundation/"
+
+- id: ggml-ai
+  name: "ggml.ai (llama.cpp Contributors)"
+  org_type: open_collective
+  country_iso2: BG
+  sec_cik: null
+  founded_year: 2023
+  official_urls:
+    - "https://github.com/ggml-org/llama.cpp"
+
+- id: apache-software-foundation
+  name: "The Apache Software Foundation"
+  org_type: open_collective
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1999
+  official_urls:
+    - "https://www.apache.org/"
+
+- id: pidgin-project
+  name: "Pidgin Project (IM Freedom)"
+  org_type: open_collective
+  country_iso2: GLOBAL
+  sec_cik: null
+  founded_year: 1998
+  official_urls:
+    - "https://pidgin.im/"
+
+- id: xfree86-project
+  name: "The XFree86 Project, Inc."
+  org_type: open_collective
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1992
+  official_urls:
+    - "https://www.xfree86.org/"
+
+- id: truecrypt-foundation
+  name: "TrueCrypt Foundation"
+  org_type: open_collective
+  country_iso2: GLOBAL
+  sec_cik: null
+  founded_year: 2004
+  official_urls:
+    - "https://en.wikipedia.org/wiki/TrueCrypt"
+
+- id: eclipse-foundation
+  name: "Eclipse Foundation AISBL"
+  org_type: open_collective
+  country_iso2: BE
+  sec_cik: null
+  founded_year: 2004
+  official_urls:
+    - "https://www.eclipse.org/"

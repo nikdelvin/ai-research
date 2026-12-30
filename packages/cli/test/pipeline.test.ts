@@ -159,10 +159,14 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
         seat_to_usage_or_outcome_flag: number
         is_ai_native_2022_plus_flag: number
         is_cloud_revocable_flag: number
+        is_offline_perpetual_flag: number
+        is_sovereign_or_oss_flag: number
       }[]
-      expect(cohortRows.length).toBe(216)
+      expect(cohortRows.length).toBe(296)
       const desktopRows = cohortRows.filter((r) => r.segment === 'desktop_creative_os_devtools')
       const saasRows = cohortRows.filter((r) => r.segment === 'b2b_web_saas')
+      const gamesRows = cohortRows.filter((r) => r.segment === 'games_drm_storefronts')
+      const ossRows = cohortRows.filter((r) => r.segment === 'oss_local_first')
       expect(desktopRows.length).toBe(96)
       expect(new Set(desktopRows.map((r) => r.lifecycle_status)).size).toBe(5)
       expect(new Set(desktopRows.map((r) => r.ownership_revocability_tier)).size).toBe(3)
@@ -182,6 +186,28 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(saasRows.every((r) => r.vendor_org_id !== null)).toBe(true)
       expect(saasRows.filter((r) => r.is_cloud_revocable_flag === 1).length / saasRows.length).toBeGreaterThanOrEqual(
         0.85
+      )
+
+      expect(gamesRows.length).toBe(40)
+      expect(new Set(gamesRows.map((r) => r.lifecycle_status)).size).toBe(5)
+      expect(new Set(gamesRows.map((r) => r.ownership_revocability_tier)).size).toBe(3)
+      expect(new Set(gamesRows.map((r) => r.era_class)).size).toBe(3)
+      expect(gamesRows.every((r) => r.vendor_org_id !== null)).toBe(true)
+      expect(gamesRows.filter((r) => r.is_offline_perpetual_flag === 1).length).toBe(7)
+      expect(gamesRows.filter((r) => r.is_terminal_death === 1).length / gamesRows.length).toBeGreaterThanOrEqual(0.35)
+
+      expect(ossRows.length).toBe(40)
+      expect(new Set(ossRows.map((r) => r.lifecycle_status)).size).toBe(5)
+      expect(new Set(ossRows.map((r) => r.era_class)).size).toBe(3)
+      expect(ossRows.every((r) => r.vendor_org_id !== null)).toBe(true)
+      expect(ossRows.filter((r) => r.is_cloud_revocable_flag === 1).length).toBe(0)
+      expect(ossRows.filter((r) => r.is_offline_perpetual_flag === 1).length / ossRows.length).toBeGreaterThanOrEqual(
+        0.85
+      )
+      expect(ossRows.filter((r) => r.is_sovereign_or_oss_flag === 1).length).toBe(40)
+      expect(ossRows.filter((r) => r.is_terminal_death === 1).length / ossRows.length).toBeGreaterThanOrEqual(0.2)
+      expect(ossRows.filter((r) => r.lifecycle_status !== 'active').length / ossRows.length).toBeGreaterThanOrEqual(
+        0.35
       )
       expect(saasRows.filter((r) => r.ownership_revocability_tier === 'offline_perpetual').length).toBe(0)
       expect(saasRows.filter((r) => r.is_terminal_death === 1).length / saasRows.length).toBeGreaterThanOrEqual(0.3)
@@ -13973,6 +13999,130 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
         rep.errors.some((e) => e.message.includes('Pass 4bv zero-unreferenced src-p1004-* linkage violation'))
       ).toBe(true)
       expect(rep.errors.some((e) => e.message.includes('Pass 4bv Finding #104 isolation violation'))).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  }, 30_000)
+
+  test('Pass 4bw rejects P10.05 coverage, cloud_revocable OSS fabrication, survivorship bias, era/exit integrity, bare-root URL, synthetic SHA, advice, and bleed violations', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p4bw-neg-'))
+    try {
+      cpSync(join(REPO_ROOT, 'data'), join(tmp, 'data'), { recursive: true })
+      cpSync(join(REPO_ROOT, 'content'), join(tmp, 'content'), { recursive: true })
+      const readJsonl = (rel: string): Record<string, unknown>[] =>
+        readFileSync(join(tmp, rel), 'utf-8')
+          .split('\n')
+          .filter((l) => l.trim().length > 0)
+          .map((l) => JSON.parse(l) as Record<string, unknown>)
+      const writeJsonl = (rel: string, rows: readonly Record<string, unknown>[]): void => {
+        writeFileSync(join(tmp, rel), `${rows.map((r) => JSON.stringify(r)).join('\n')}\n`, 'utf-8')
+      }
+
+      const cohort = readJsonl('data/software/product-cohort.jsonl')
+      const priorSegs = cohort.filter((r) => r.segment !== 'games_drm_storefronts' && r.segment !== 'oss_local_first')
+      const gamesKeep = cohort
+        .filter((r) => r.segment === 'games_drm_storefronts' && r.lifecycle_status !== 'failed_bankrupt')
+        .filter((r) => r.era_class !== 'ai_era' && r.lifecycle_status !== 'sunset')
+        .slice(0, 10)
+      const gamesFewDeaths = cohort
+        .filter((r) => r.segment === 'games_drm_storefronts' && r.lifecycle_status === 'sunset')
+        .slice(0, 2)
+      const ossKeep = cohort
+        .filter((r) => r.segment === 'oss_local_first' && r.lifecycle_status === 'active')
+        .slice(0, 8)
+      const ossFewDeaths = cohort
+        .filter((r) => r.segment === 'oss_local_first' && r.lifecycle_status === 'sunset')
+        .slice(0, 1)
+
+      if (gamesKeep[0]) {
+        gamesKeep[0].vendor_org_id = null
+        gamesKeep[0].name = `${String(gamesKeep[0].name ?? '')} strong buy price target`
+      }
+      if (gamesFewDeaths[0]) {
+        gamesFewDeaths[0].failure_or_exit_year = null
+        gamesFewDeaths[0].failure_mechanism = 'Short exit note.'
+      }
+      if (gamesFewDeaths[1]) {
+        gamesFewDeaths[1].era_class = gamesFewDeaths[1].era_class === 'pre_ai' ? 'spanning' : 'pre_ai'
+      }
+      if (ossKeep[0]) {
+        ossKeep[0].ownership_revocability_tier = 'cloud_revocable'
+      }
+      writeJsonl('data/software/product-cohort.jsonl', [
+        ...priorSegs,
+        ...gamesKeep,
+        ...gamesFewDeaths,
+        ...ossKeep,
+        ...ossFewDeaths
+      ])
+
+      const sources = readJsonl('data/observations/sources.jsonl')
+      const synthBase = {
+        canonical_url: 'https://www.gog.com/?test=1',
+        source_kind: 'lab_blog',
+        title: 'Synthetic Bare-Root Unreferenced P10.05 Test Source',
+        authors_or_org: 'Test Org',
+        published_at: '2026-01-01'
+      }
+      const synthSha = createHash('sha256').update(JSON.stringify(synthBase)).digest('hex')
+      sources.push({
+        source_id: 'src-p1005-unreferenced-bare-root',
+        ...synthBase,
+        captured_at: '2026-12-30T00:00:00Z',
+        wayback_url: null,
+        license_spdx: 'CC0-1.0',
+        storage_mode: 'metadata_only',
+        content_sha256: synthSha,
+        local_path: null,
+        citation_count: null,
+        citation_velocity_per_yr: null
+      })
+      writeJsonl('data/observations/sources.jsonl', sources)
+
+      const findings = readJsonl('data/synthesis/findings.jsonl')
+      const p1005Find = findings.find((r) => r.step_id === 'P10.05')
+      if (p1005Find && Array.isArray(p1005Find.source_ids)) {
+        p1005Find.source_ids = [...p1005Find.source_ids, 'src-p1004-sec-salesforce']
+      }
+      writeJsonl('data/synthesis/findings.jsonl', findings)
+
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bw total cohort range violation'))).toBe(true)
+      expect(
+        rep.errors.some((e) => e.message.includes('Pass 4bw coverage violation: expected >= 35 games_drm_storefronts'))
+      ).toBe(true)
+      expect(
+        rep.errors.some((e) => e.message.includes('Pass 4bw coverage violation: expected >= 35 oss_local_first'))
+      ).toBe(true)
+      expect(
+        rep.errors.some((e) =>
+          e.message.includes(
+            'Pass 4bw coverage violation: segment "games_drm_storefronts" missing required lifecycle_status "failed_bankrupt"'
+          )
+        )
+      ).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bw honest ownership coding violation'))).toBe(true)
+      expect(
+        rep.errors.some((e) =>
+          e.message.includes('Pass 4bw anti-survivorship violation: games_drm_storefronts terminal death share')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some((e) =>
+          e.message.includes('Pass 4bw anti-survivorship violation: oss_local_first terminal death share')
+        )
+      ).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bw vendor FK violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bw era_class violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bw exit integrity violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bw non-investment-advice violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bw bare-root URL violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bw zero-synthetic-JSON-SHA guard violation'))).toBe(true)
+      expect(
+        rep.errors.some((e) => e.message.includes('Pass 4bw zero-unreferenced src-p1005-* linkage violation'))
+      ).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4bw Finding #105 isolation violation'))).toBe(true)
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }

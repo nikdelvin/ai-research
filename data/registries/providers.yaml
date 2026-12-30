@@ -917,3 +917,15 @@
   canonical_targets: ["software_product_cohort", "sources"]
   refresh_cadence: quarterly
   caveats: "Zero-auth Cohort 2 census (P10.04) covering 120 curated b2b_web_saas products (1994-2025) across 6x20 sub-domains (62 web_saas / 24 mobile_app_store / 34 ai_native_agent) backed by 108 isolated HTTP 200 non-bare-root src-p1004-* metadata_only sources (14 DOI-locked OpenAlex CC0 works, 38 sequential SEC EDGAR CIK submissions, 50 official vendor/arXiv/Wayback primary documents, and 6 Wikipedia MediaWiki API CC-BY-SA-4.0 batches totaling 108 canonical non-disambiguation titles). Reuses isolated p1004- cache slugs inside shared pacing buckets so P10.03 and earlier caches stay untouched. Zero WAF/CAPTCHA/Cloudflare bypass; excludes support.mozilla.org JS challenge, hashicorp.com Vercel 429, courtlistener.com 403, and adept.ai Cloudflare 403. Academic economic research only; never investment advice."
+
+- id: software-cohort-games-oss-sources
+  name: "Ring 2C Cohort 3 — Video Games, Digital Storefronts & Local-First/OSS Counter-Cohort (1985-2024)"
+  tier: A4
+  ring: "2C"
+  auth_mode: none
+  format: "OpenAlex CC0 JSON + SEC EDGAR Submissions JSON + Static HTML + GitHub HTML + Wayback HTML + MediaWiki JSON"
+  license_spdx: "Public-API-Metadata"
+  endpoint_or_url: "https://data.sec.gov/submissions/CIK0000712515.json"
+  canonical_targets: ["software_product_cohort", "sources"]
+  refresh_cadence: quarterly
+  caveats: "Zero-auth Cohort 3 census (P10.05) covering 80 curated products (1985-2024) split symmetrically into 40 games_drm_storefronts (incl. GOG.com and itch.io as within-segment DRM-free counterfactuals) and 40 oss_local_first, backed by 98 isolated HTTP 200 non-bare-root src-p1005-* metadata_only sources (14 DOI-locked OpenAlex CC0 works, 9 sequential SEC EDGAR CIK submissions, 66 official primary/GitHub/foundation docs + 5 Wayback archives, and 4 Wikipedia MediaWiki API CC-BY-SA-4.0 batches totaling 80 canonical non-disambiguation titles). Uses p1005- cache slugs inside shared pacing buckets so P10.03/P10.04 caches stay untouched. Zero WAF/CAPTCHA/Cloudflare bypass; excludes Cloudflare-403 blender.org, WAF-403 epicgames.com, live-404 ubisoft.com The Crew (replaced by Wayback 20231215000000id_), timed-out live gnu.org thegnuproject.html (replaced by Wayback 20241201000000id_), Wayback-403 truecrypt.sourceforge.net, Akamai-timeout minecraft.net, and wrong SEC CIK 0000865752. Academic economic research only; never investment advice."

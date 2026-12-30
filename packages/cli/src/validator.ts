@@ -19672,6 +19672,552 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     }
   }
 
+  // Pass 4bw: P10.05 Ring 2C Cohort 3 — Video Games, Digital Storefronts & Local-First/OSS Counter-Cohort (6 mechanical guards)
+  const p4bwGames = parsed.software_product_cohort.filter((r) => r.segment === 'games_drm_storefronts')
+  const p4bwOss = parsed.software_product_cohort.filter((r) => r.segment === 'oss_local_first')
+  const p4bwCohort = [...p4bwGames, ...p4bwOss]
+  const p4bwSources = parsed.sources.filter(
+    (r) => typeof r.source_id === 'string' && r.source_id.startsWith('src-p1005-')
+  )
+  const p4bwFindings = parsed.synthesis_findings.filter((r) => r.step_id === 'P10.05')
+  if (p4bwCohort.length > 0 || p4bwSources.length > 0 || p4bwFindings.length > 0) {
+    const p4bwHexShaRe = /^[0-9a-f]{64}$/
+    const p4bwRepeatedShaRe = /^(.)\1{63}$/
+    const p4bwBashDollarRe = /(?:^|[\s(])[+-]?\.\d+[BMKT]\b/
+    const p4bwLocalUriRe = /file:\/\/\/(?:Users|home)\//i
+    const p4bwAdviceRe =
+      /\b(?:buy rating|price target|strong buy|guaranteed return|stock pick|portfolio recommendation)\b|(?<!\b(?:not|never|no|nor)\s+)(?<!\b(?:financial|trading)\s+or\s+)(?<!non-)\b(?:financial|investment)\s+advice\b/i
+    const p4bwRequiredSegments = [
+      'desktop_creative_os_devtools',
+      'b2b_web_saas',
+      'games_drm_storefronts',
+      'oss_local_first'
+    ] as const
+    const p4bwRequiredStatuses = ['active', 'acquired', 'zombie', 'sunset', 'failed_bankrupt'] as const
+    const p4bwRequiredEras = ['pre_ai', 'spanning', 'ai_era'] as const
+    const p4bwRequiredTiers = ['offline_perpetual', 'drm_tethered', 'cloud_revocable'] as const
+
+    const p4bwAllSegments = new Set(parsed.software_product_cohort.map((r) => String(r.segment ?? '')))
+    const p4bwCitedIds = new Set<string>()
+
+    // Guard 1: Dual-segment coverage, total 240..310 across 4/4 segments, revocability honesty & anti-survivorship
+    if (parsed.software_product_cohort.length < 240 || parsed.software_product_cohort.length > 310) {
+      errors.push({
+        pass: 'policy',
+        table: 'software_product_cohort',
+        location: loaded.software_product_cohort.filePath,
+        message: `Pass 4bw total cohort range violation: expected 240..310 total rows, got ${parsed.software_product_cohort.length}`
+      })
+    }
+    for (const seg of p4bwRequiredSegments) {
+      if (!p4bwAllSegments.has(seg)) {
+        errors.push({
+          pass: 'policy',
+          table: 'software_product_cohort',
+          location: loaded.software_product_cohort.filePath,
+          message: `Pass 4bw segment coverage violation: missing required segment "${seg}"`
+        })
+      }
+    }
+    if (p4bwGames.length < 35) {
+      errors.push({
+        pass: 'policy',
+        table: 'software_product_cohort',
+        location: loaded.software_product_cohort.filePath,
+        message: `Pass 4bw coverage violation: expected >= 35 games_drm_storefronts rows, got ${p4bwGames.length}`
+      })
+    }
+    if (p4bwOss.length < 35) {
+      errors.push({
+        pass: 'policy',
+        table: 'software_product_cohort',
+        location: loaded.software_product_cohort.filePath,
+        message: `Pass 4bw coverage violation: expected >= 35 oss_local_first rows, got ${p4bwOss.length}`
+      })
+    }
+
+    const inspectP4bwSegment = (
+      segName: 'games_drm_storefronts' | 'oss_local_first',
+      rows: Record<string, unknown>[]
+    ) => {
+      const statusesSeen = new Set<string>()
+      const erasSeen = new Set<string>()
+      const tiersSeen = new Set<string>()
+      let terminalDeaths = 0
+      let nonActive = 0
+      let cloudRevocable = 0
+      let offlinePerpetual = 0
+
+      for (const row of rows) {
+        const pid = String(row.product_id ?? '?')
+        const loc = `${loaded.software_product_cohort.filePath}#${pid}`
+        const releaseYr = typeof row.release_year === 'number' ? row.release_year : Number.NaN
+        const era = String(row.era_class ?? '')
+        const status = String(row.lifecycle_status ?? '')
+        const revTier = String(row.ownership_revocability_tier ?? '')
+        const vendorOrgId = typeof row.vendor_org_id === 'string' && row.vendor_org_id.trim().length > 0
+        const exitYr = typeof row.failure_or_exit_year === 'number' ? row.failure_or_exit_year : null
+        const failureMech = typeof row.failure_mechanism === 'string' ? row.failure_mechanism.trim() : ''
+        const shiftYr = typeof row.pricing_shift_year === 'number' ? row.pricing_shift_year : null
+        const shiftSummary = typeof row.pricing_shift_summary === 'string' ? row.pricing_shift_summary.trim() : ''
+        const srcIds = Array.isArray(row.source_ids)
+          ? row.source_ids.filter((v): v is string => typeof v === 'string')
+          : []
+
+        statusesSeen.add(status)
+        erasSeen.add(era)
+        tiersSeen.add(revTier)
+        if (status === 'sunset' || status === 'failed_bankrupt') terminalDeaths += 1
+        if (status !== 'active') nonActive += 1
+        if (revTier === 'cloud_revocable') cloudRevocable += 1
+        if (revTier === 'offline_perpetual') offlinePerpetual += 1
+
+        if (!vendorOrgId) {
+          errors.push({
+            pass: 'policy',
+            table: 'software_product_cohort',
+            location: `${loc}.vendor_org_id`,
+            message: `Pass 4bw vendor FK violation: "${pid}" requires non-null vendor_org_id`
+          })
+        }
+
+        const p1005Refs = srcIds.filter((s) => s.startsWith('src-p1005-'))
+        if (p1005Refs.length < 2) {
+          errors.push({
+            pass: 'policy',
+            table: 'software_product_cohort',
+            location: `${loc}.source_ids`,
+            message: `Pass 4bw citation density violation: "${pid}" requires >= 2 src-p1005-* citations, got ${p1005Refs.length}`
+          })
+        }
+        if (new Set(srcIds).size !== srcIds.length) {
+          errors.push({
+            pass: 'policy',
+            table: 'software_product_cohort',
+            location: `${loc}.source_ids`,
+            message: `Pass 4bw duplicate source_ids violation: "${pid}" contains duplicate source_ids`
+          })
+        }
+        for (const sid of p1005Refs) p4bwCitedIds.add(sid)
+
+        if (shiftYr !== null && shiftSummary.length < 40) {
+          errors.push({
+            pass: 'policy',
+            table: 'software_product_cohort',
+            location: `${loc}.pricing_shift_summary`,
+            message: `Pass 4bw pricing shift violation: "${pid}" requires pricing_shift_summary >= 40 chars when pricing_shift_year is set`
+          })
+        }
+
+        // Guard 2: Mechanical uniform era_class, exit-year, and failure_mechanism integrity
+        if (Number.isInteger(releaseYr)) {
+          const expectedEra =
+            releaseYr >= 2023
+              ? 'ai_era'
+              : (status === 'sunset' || status === 'failed_bankrupt') && exitYr !== null && exitYr <= 2022
+                ? 'pre_ai'
+                : 'spanning'
+          if (era !== expectedEra) {
+            errors.push({
+              pass: 'policy',
+              table: 'software_product_cohort',
+              location: `${loc}.era_class`,
+              message: `Pass 4bw era_class violation: "${pid}" (release=${releaseYr}, status=${status}, exit=${String(exitYr)}) has era_class="${era}", expected "${expectedEra}"`
+            })
+          }
+        }
+        if (status === 'sunset' || status === 'failed_bankrupt') {
+          if (exitYr === null || failureMech.length < 40) {
+            errors.push({
+              pass: 'policy',
+              table: 'software_product_cohort',
+              location: loc,
+              message: `Pass 4bw exit integrity violation: "${pid}" (${status}) requires non-null failure_or_exit_year and failure_mechanism >= 40 chars`
+            })
+          }
+        } else if (status === 'acquired') {
+          if (exitYr === null) {
+            errors.push({
+              pass: 'policy',
+              table: 'software_product_cohort',
+              location: `${loc}.failure_or_exit_year`,
+              message: `Pass 4bw exit integrity violation: "${pid}" (acquired) requires non-null failure_or_exit_year`
+            })
+          }
+        } else if (status === 'active' || status === 'zombie') {
+          if (exitYr !== null) {
+            errors.push({
+              pass: 'policy',
+              table: 'software_product_cohort',
+              location: `${loc}.failure_or_exit_year`,
+              message: `Pass 4bw exit integrity violation: "${pid}" (${status}) must keep failure_or_exit_year null`
+            })
+          }
+          if (status === 'zombie' && failureMech.length < 40) {
+            errors.push({
+              pass: 'policy',
+              table: 'software_product_cohort',
+              location: `${loc}.failure_mechanism`,
+              message: `Pass 4bw exit integrity violation: "${pid}" (zombie) requires failure_mechanism >= 40 chars`
+            })
+          }
+        }
+
+        // Guard 3: Non-investment-advice & prose hygiene across Cohort 3 text fields
+        const textFields = [
+          ['name', row.name],
+          ['business_category', row.business_category],
+          ['pricing_shift_summary', row.pricing_shift_summary],
+          ['failure_mechanism', row.failure_mechanism]
+        ] as const
+        for (const [field, val] of textFields) {
+          if (typeof val !== 'string') continue
+          if (p4bwAdviceRe.test(val)) {
+            errors.push({
+              pass: 'policy',
+              table: 'software_product_cohort',
+              location: `${loc}.${field}`,
+              message: `Pass 4bw non-investment-advice violation: banned advice phrase in "${field}"`
+            })
+          }
+          if (p4bwBashDollarRe.test(val)) {
+            errors.push({
+              pass: 'policy',
+              table: 'software_product_cohort',
+              location: `${loc}.${field}`,
+              message: `Pass 4bw prose hygiene violation: bash-$-corrupted token in "${field}"`
+            })
+          }
+        }
+      }
+
+      for (const req of p4bwRequiredStatuses) {
+        if (!statusesSeen.has(req)) {
+          errors.push({
+            pass: 'policy',
+            table: 'software_product_cohort',
+            location: loaded.software_product_cohort.filePath,
+            message: `Pass 4bw coverage violation: segment "${segName}" missing required lifecycle_status "${req}"`
+          })
+        }
+      }
+      for (const req of p4bwRequiredEras) {
+        if (!erasSeen.has(req)) {
+          errors.push({
+            pass: 'policy',
+            table: 'software_product_cohort',
+            location: loaded.software_product_cohort.filePath,
+            message: `Pass 4bw coverage violation: segment "${segName}" missing required era_class "${req}"`
+          })
+        }
+      }
+
+      if (rows.length > 0) {
+        if (segName === 'games_drm_storefronts') {
+          for (const req of p4bwRequiredTiers) {
+            if (!tiersSeen.has(req)) {
+              errors.push({
+                pass: 'policy',
+                table: 'software_product_cohort',
+                location: loaded.software_product_cohort.filePath,
+                message: `Pass 4bw revocability coverage violation: games_drm_storefronts missing "${req}"`
+              })
+            }
+          }
+          const terminalShare = terminalDeaths / rows.length
+          if (terminalShare < 0.35) {
+            errors.push({
+              pass: 'policy',
+              table: 'software_product_cohort',
+              location: loaded.software_product_cohort.filePath,
+              message: `Pass 4bw anti-survivorship violation: games_drm_storefronts terminal death share ${(terminalShare * 100).toFixed(1)}% is below 35.0%`
+            })
+          }
+        } else {
+          if (cloudRevocable > 0) {
+            errors.push({
+              pass: 'policy',
+              table: 'software_product_cohort',
+              location: loaded.software_product_cohort.filePath,
+              message: `Pass 4bw honest ownership coding violation: expected 0 cloud_revocable rows in oss_local_first, got ${cloudRevocable}`
+            })
+          }
+          const offlineShare = offlinePerpetual / rows.length
+          if (offlineShare < 0.85) {
+            errors.push({
+              pass: 'policy',
+              table: 'software_product_cohort',
+              location: loaded.software_product_cohort.filePath,
+              message: `Pass 4bw revocability violation: oss_local_first offline_perpetual share ${(offlineShare * 100).toFixed(1)}% is below 85.0%`
+            })
+          }
+          const terminalShare = terminalDeaths / rows.length
+          if (terminalShare < 0.2) {
+            errors.push({
+              pass: 'policy',
+              table: 'software_product_cohort',
+              location: loaded.software_product_cohort.filePath,
+              message: `Pass 4bw anti-survivorship violation: oss_local_first terminal death share ${(terminalShare * 100).toFixed(1)}% is below 20.0%`
+            })
+          }
+          const nonActiveShare = nonActive / rows.length
+          if (nonActiveShare < 0.35) {
+            errors.push({
+              pass: 'policy',
+              table: 'software_product_cohort',
+              location: loaded.software_product_cohort.filePath,
+              message: `Pass 4bw anti-survivorship violation: oss_local_first non-active share ${(nonActiveShare * 100).toFixed(1)}% is below 35.0%`
+            })
+          }
+        }
+      }
+    }
+
+    inspectP4bwSegment('games_drm_storefronts', p4bwGames)
+    inspectP4bwSegment('oss_local_first', p4bwOss)
+
+    // Guard 6: Paper XII Finding #105 lock (src-p1005-* isolation + counter-evidence + falsification)
+    if (p4bwFindings.length === 0) {
+      errors.push({
+        pass: 'policy',
+        table: 'synthesis_findings',
+        location: loaded.synthesis_findings.filePath,
+        message: 'Pass 4bw Finding #105 violation: missing synthesis_findings entry for step_id="P10.05"'
+      })
+    }
+    for (const f of p4bwFindings) {
+      const fid = String(f.finding_id ?? '?')
+      const fLoc = `${loaded.synthesis_findings.filePath}#${fid}`
+      const fSrcIds = Array.isArray(f.source_ids) ? f.source_ids.filter((v): v is string => typeof v === 'string') : []
+      if (fSrcIds.length === 0) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: `${fLoc}.source_ids`,
+          message: `Pass 4bw Finding #105 violation: "${fid}" has empty source_ids`
+        })
+      }
+      for (const sid of fSrcIds) {
+        if (!sid.startsWith('src-p1005-')) {
+          errors.push({
+            pass: 'policy',
+            table: 'synthesis_findings',
+            location: `${fLoc}.source_ids`,
+            message: `Pass 4bw Finding #105 isolation violation: non-src-p1005-* citation "${sid}" bleeds across adapters`
+          })
+        } else {
+          p4bwCitedIds.add(sid)
+        }
+      }
+      const counter = typeof f.counter_evidence_and_limits === 'string' ? f.counter_evidence_and_limits.trim() : ''
+      const falsify = typeof f.falsification_trigger === 'string' ? f.falsification_trigger.trim() : ''
+      if (counter.length === 0 || falsify.length === 0) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: fLoc,
+          message: `Pass 4bw Finding #105 violation: "${fid}" missing counter_evidence_and_limits or falsification_trigger`
+        })
+      }
+      for (const [field, val] of [
+        ['title', f.title],
+        ['headline_claim', f.headline_claim],
+        ['quantitative_effect_summary', f.quantitative_effect_summary],
+        ['counter_evidence_and_limits', f.counter_evidence_and_limits],
+        ['falsification_trigger', f.falsification_trigger]
+      ] as const) {
+        if (typeof val !== 'string') continue
+        if (p4bwAdviceRe.test(val)) {
+          errors.push({
+            pass: 'policy',
+            table: 'synthesis_findings',
+            location: `${fLoc}.${field}`,
+            message: `Pass 4bw Finding #105 non-investment-advice violation in "${field}"`
+          })
+        }
+        if (p4bwBashDollarRe.test(val)) {
+          errors.push({
+            pass: 'policy',
+            table: 'synthesis_findings',
+            location: `${fLoc}.${field}`,
+            message: `Pass 4bw Finding #105 prose hygiene violation: bash-$-corrupted token in "${field}"`
+          })
+        }
+      }
+    }
+
+    // Guard 4: >= 98 src-p1005-* provenance, zero dup URL, zero bare-root URL, non-synthetic SHA, 100% linkage
+    if (p4bwSources.length < 98) {
+      errors.push({
+        pass: 'policy',
+        table: 'sources',
+        location: loaded.sources.filePath,
+        message: `Pass 4bw source count violation: expected >= 98 src-p1005-* sources, got ${p4bwSources.length}`
+      })
+    }
+    const p4bwUrlCounts = new Map<string, number>()
+    for (const s of parsed.sources) {
+      const u = typeof s.canonical_url === 'string' ? s.canonical_url : ''
+      if (u) p4bwUrlCounts.set(u, (p4bwUrlCounts.get(u) ?? 0) + 1)
+    }
+    for (const row of p4bwSources) {
+      const sid = String(row.source_id ?? '?')
+      const loc = `${loaded.sources.filePath}#${sid}`
+      const url = typeof row.canonical_url === 'string' ? row.canonical_url : ''
+      if ((p4bwUrlCounts.get(url) ?? 0) > 1) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4bw duplicate canonical_url violation: "${url}" appears more than once in sources`
+        })
+      }
+      try {
+        const parsedUrl = new URL(url)
+        if (parsedUrl.pathname === '/') {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message: `Pass 4bw bare-root URL violation: "${url}" has pathname="/"`
+          })
+        }
+      } catch {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4bw invalid canonical_url violation: "${url}"`
+        })
+      }
+      if (typeof row.content_sha256 !== 'string' || !p4bwHexShaRe.test(row.content_sha256)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4bw SHA-256 format violation on "${sid}": expected lowercase 64-hex content_sha256`
+        })
+      } else {
+        if (p4bwRepeatedShaRe.test(row.content_sha256)) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message: `Pass 4bw repeated-char SHA violation on "${sid}"`
+          })
+        }
+        const syntheticHash = createHash('sha256')
+          .update(
+            JSON.stringify({
+              canonical_url: row.canonical_url,
+              source_kind: row.source_kind,
+              title: row.title,
+              authors_or_org: row.authors_or_org,
+              published_at: row.published_at
+            })
+          )
+          .digest('hex')
+        if (row.content_sha256 === syntheticHash) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message:
+              'Pass 4bw zero-synthetic-JSON-SHA guard violation: content_sha256 matches synthetic JSON.stringify metadata hash'
+          })
+        }
+      }
+      const mode = String(row.storage_mode ?? '')
+      const spdx = String(row.license_spdx ?? '')
+      const allowedMode =
+        mode === 'metadata_only' ||
+        mode === 'structured_digest_only' ||
+        (mode === 'full_markdown_snapshot' && PERMISSIVE_SNAPSHOT_SET.has(spdx))
+      if (!allowedMode) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4bw storage_mode violation: "${sid}" has disallowed storage_mode="${mode}" with license_spdx="${spdx}"`
+        })
+      }
+      if (!p4bwCitedIds.has(sid)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4bw zero-unreferenced src-p1005-* linkage violation: "${sid}" is not cited in software_product_cohort or Finding #105`
+        })
+      }
+    }
+
+    // Guard 5: Ring 2C P10.05 dossier lock (>= 4,000B, clean encoding/hygiene/advice/portability)
+    const p4bwDossierRel = 'content/software/games-drm-and-local-first-cohort.md'
+    const p4bwDossierAbs = join(rootDir, p4bwDossierRel)
+    if (!existsSync(p4bwDossierAbs)) {
+      errors.push({
+        pass: 'policy',
+        table: 'software_product_cohort',
+        location: p4bwDossierRel,
+        message: `Pass 4bw dossier lock violation: missing "${p4bwDossierRel}"`
+      })
+    } else {
+      const text = readFileSync(p4bwDossierAbs, 'utf-8')
+      if (Buffer.byteLength(text, 'utf-8') < 4000) {
+        errors.push({
+          pass: 'policy',
+          table: 'software_product_cohort',
+          location: p4bwDossierRel,
+          message: `Pass 4bw dossier size violation: "${p4bwDossierRel}" is under 4,000 bytes`
+        })
+      }
+      if (p4bwLocalUriRe.test(text)) {
+        errors.push({
+          pass: 'policy',
+          table: 'software_product_cohort',
+          location: p4bwDossierRel,
+          message: `Pass 4bw dossier portability violation: local file:// URI in "${p4bwDossierRel}"`
+        })
+      }
+      if (text.includes('\uFFFD')) {
+        errors.push({
+          pass: 'policy',
+          table: 'software_product_cohort',
+          location: p4bwDossierRel,
+          message: `Pass 4bw dossier encoding violation: U+FFFD in "${p4bwDossierRel}"`
+        })
+      }
+      for (let i = 0; i < text.length; i += 1) {
+        const code = text.charCodeAt(i)
+        if ((code >= 0 && code <= 8) || code === 11 || code === 12 || (code >= 14 && code <= 31)) {
+          errors.push({
+            pass: 'policy',
+            table: 'software_product_cohort',
+            location: p4bwDossierRel,
+            message: `Pass 4bw dossier encoding violation: control char 0x${code.toString(16)} in "${p4bwDossierRel}"`
+          })
+          break
+        }
+      }
+      if (p4bwBashDollarRe.test(text)) {
+        errors.push({
+          pass: 'policy',
+          table: 'software_product_cohort',
+          location: p4bwDossierRel,
+          message: `Pass 4bw dossier prose hygiene violation: bash-$-corrupted token in "${p4bwDossierRel}"`
+        })
+      }
+      if (p4bwAdviceRe.test(text)) {
+        errors.push({
+          pass: 'policy',
+          table: 'software_product_cohort',
+          location: p4bwDossierRel,
+          message: `Pass 4bw dossier non-investment-advice violation: banned advice phrase in "${p4bwDossierRel}"`
+        })
+      }
+    }
+  }
+
   const totalRows = Object.values(counts).reduce((acc, n) => acc + n, 0)
 
   return {

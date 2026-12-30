@@ -5260,6 +5260,14 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
           ELSE 0
         END AS is_ai_native_2022_plus_flag,
         CASE WHEN c.ownership_revocability_tier = 'cloud_revocable' THEN 1 ELSE 0 END AS is_cloud_revocable_flag,
+        CASE WHEN c.ownership_revocability_tier = 'offline_perpetual' THEN 1 ELSE 0 END AS is_offline_perpetual_flag,
+        CASE
+          WHEN c.segment = 'oss_local_first'
+            OR c.initial_distribution_model IN ('open_source_package', 'local_first_sovereign')
+            OR c.current_distribution_model IN ('open_source_package', 'local_first_sovereign')
+          THEN 1
+          ELSE 0
+        END AS is_sovereign_or_oss_flag,
         c.evidence_tier,
         json_array_length(c.source_ids) AS source_count,
         c.source_ids
