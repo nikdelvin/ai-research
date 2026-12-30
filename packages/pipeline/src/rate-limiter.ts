@@ -166,7 +166,9 @@ export const DEFAULT_PROVIDER_LIMITS: Readonly<Record<string, ProviderRateLimit>
   'sec-edgar-cohort': { minIntervalMs: 300, maxConcurrent: 1 },
   'wikipedia-cohort': { minIntervalMs: 1200, maxConcurrent: 1 },
   'wayback-cohort': { minIntervalMs: 1200, maxConcurrent: 1 },
-  'vendor-docs-cohort': { minIntervalMs: 350, maxConcurrent: 2 }
+  'vendor-docs-cohort': { minIntervalMs: 350, maxConcurrent: 2 },
+  'saas-edgar-panel-sources': { minIntervalMs: 120, maxConcurrent: 2 },
+  'saas-edgar-panel': { minIntervalMs: 120, maxConcurrent: 2 }
 }
 
 const createAbortError = (signal: AbortSignal): Error => {

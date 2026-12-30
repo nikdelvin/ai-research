@@ -5430,6 +5430,65 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
       FROM v_software_product_cohort c
       ORDER BY c.segment ASC, c.release_year ASC, c.product_id ASC
     `
+  },
+  {
+    name: 'v_saas_market_panel',
+    sql: `
+      CREATE VIEW v_saas_market_panel AS
+      SELECT
+        s.snapshot_id,
+        s.org_id,
+        o.name AS org_name,
+        o.country_iso2 AS org_country_iso2,
+        o.sec_cik AS org_sec_cik,
+        s.ticker_or_cohort,
+        s.period,
+        s.period_kind,
+        s.filing_type,
+        s.period_end_date,
+        s.era_class,
+        s.segment,
+        s.revenue_usd_m,
+        s.yoy_growth_pct,
+        s.gross_margin_pct,
+        s.operating_margin_pct,
+        s.fcf_margin_pct,
+        s.rd_pct_revenue,
+        s.sbc_pct_revenue,
+        s.net_dollar_retention_pct,
+        s.rule_of_40_pct,
+        s.sm_pct_revenue,
+        s.cac_payback_months,
+        s.ev_ntm_revenue_multiple,
+        s.pricing_model_type,
+        s.ai_pricing_shift_notes,
+        s.evidence_tier,
+        s.source_id,
+        ps.canonical_url AS source_url,
+        ps.content_sha256 AS source_sha256,
+        CASE WHEN s.period_kind = 'annual' THEN 1 ELSE 0 END AS is_annual_flag,
+        CASE WHEN s.period_kind = 'quarterly' THEN 1 ELSE 0 END AS is_quarterly_flag,
+        CASE WHEN s.period_kind = 'benchmark_cohort' THEN 1 ELSE 0 END AS is_benchmark_flag,
+        CASE
+          WHEN s.org_id IN ('hashicorp', 'splunk', 'new-relic', 'zendesk', 'confluent') THEN 1
+          ELSE 0
+        END AS is_exited_control_flag,
+        CASE WHEN s.era_class = 'ai_era' THEN 1 ELSE 0 END AS is_ai_era_flag,
+        CASE
+          WHEN s.rule_of_40_pct IS NULL THEN NULL
+          WHEN s.rule_of_40_pct >= 40 THEN 1
+          ELSE 0
+        END AS is_rule_of_40_pass,
+        CASE
+          WHEN s.fcf_margin_pct IS NOT NULL AND s.operating_margin_pct IS NOT NULL
+          THEN ROUND(s.fcf_margin_pct - s.operating_margin_pct, 2)
+          ELSE NULL
+        END AS gaap_op_to_fcf_sbc_wedge_pp
+      FROM saas_market_panel s
+      LEFT JOIN orgs o ON o.id = s.org_id
+      JOIN sources ps ON ps.source_id = s.source_id
+      ORDER BY s.org_id ASC, s.period_kind ASC, s.period ASC
+    `
   }
 ]
 

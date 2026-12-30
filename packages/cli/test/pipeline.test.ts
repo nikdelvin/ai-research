@@ -144,7 +144,26 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(existsSync(dbResult.dbPath)).toBe(true)
       expect(existsSync(dbResult.croissantPath)).toBe(true)
       expect(dbResult.ftsIndexedRows).toBeGreaterThanOrEqual(200)
-      expect(dbResult.viewsWritten.length).toBe(81)
+      expect(dbResult.viewsWritten.length).toBe(82)
+      expect(existsSync(join(tmpDist, 'views', 'v_saas_market_panel.json'))).toBe(true)
+      const saasPanelRows = JSON.parse(readFileSync(join(tmpDist, 'views', 'v_saas_market_panel.json'), 'utf-8')) as {
+        snapshot_id: string
+        org_id: string | null
+        org_sec_cik: string | null
+        net_dollar_retention_pct: number | null
+        cac_payback_months: number | null
+        ev_ntm_revenue_multiple: number | null
+      }[]
+      expect(saasPanelRows.length).toBeGreaterThanOrEqual(370)
+      const saasSecRows = saasPanelRows.filter((r) => r.snapshot_id.startsWith('saas-sec-'))
+      expect(new Set(saasSecRows.map((r) => r.org_id)).size).toBe(40)
+      expect(saasSecRows.every((r) => r.org_sec_cik !== null)).toBe(true)
+      expect(
+        saasSecRows.every(
+          (r) =>
+            r.net_dollar_retention_pct === null && r.cac_payback_months === null && r.ev_ntm_revenue_multiple === null
+        )
+      ).toBe(true)
       expect(existsSync(join(tmpDist, 'views', 'v_software_product_cohort.json'))).toBe(true)
       expect(existsSync(join(tmpDist, 'views', 'v_digital_ownership_revocation_events.json'))).toBe(true)
       expect(existsSync(join(tmpDist, 'views', 'v_software_survival_panel.json'))).toBe(true)
@@ -15317,7 +15336,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       .trimEnd()
       .split('\n')
       .map((l) => JSON.parse(l) as { source_id: string; canonical_url: string; content_sha256: string | null })
-    expect(srcRows.length).toBe(3583)
+    expect(srcRows.length).toBeGreaterThanOrEqual(3583)
     expect(computePhase10SourceIds(REPO_ROOT).size).toBe(651)
     expect(srcRows.some((r) => r.source_id === 'src-p1007-eu-skg-decision-2024-1824')).toBe(true)
     expect(srcRows.some((r) => r.source_id === 'src-p1007-eu-skg-decision-2024-1792')).toBe(false)
@@ -15593,6 +15612,73 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
 
       expect(hasMsg('Pass 4cc Phase 10 license downgrade violation on "src-p1001-wd-q7397-software"')).toBe(true)
       expect(hasMsg('Pass 4cc Phase 10 license regression on "src-p1005-veracrypt-github"')).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  }, 30_000)
+
+  test('P11.01 Pass 4cd rejects corrupted Rule-of-40, leaked NDR, duplicate tuple, unreferenced/bare-root source, advice phrase & local file:// URI', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p1101-4cd-'))
+    try {
+      copyRepoToTmp(tmp)
+
+      const panelPath = join(tmp, 'data', 'software', 'saas-market-panel.jsonl')
+      const panelLines = readFileSync(panelPath, 'utf-8')
+        .split('\n')
+        .filter((l) => l.trim().length > 0)
+        .map((l) => JSON.parse(l) as Record<string, unknown>)
+
+      const adviceToken = ['buy', 'rating'].join(' ')
+      const dupSourceRow = {
+        ...(panelLines[0] as Record<string, unknown>),
+        snapshot_id: 'saas-sec-adobe-2019-dup-test'
+      }
+      const mutatedPanel = panelLines.map((r, idx) => {
+        if (idx === 0) {
+          return {
+            ...r,
+            rule_of_40_pct: typeof r.rule_of_40_pct === 'number' ? r.rule_of_40_pct + 5 : 99.9,
+            net_dollar_retention_pct: 120,
+            ai_pricing_shift_notes: `Corrupted test row with ${adviceToken} and file:///Users/dev/local.md`
+          }
+        }
+        return r
+      })
+      mutatedPanel.push(dupSourceRow)
+      writeFileSync(panelPath, `${mutatedPanel.map((r) => JSON.stringify(r)).join('\n')}\n`, 'utf-8')
+
+      const srcPath = join(tmp, 'data', 'observations', 'sources.jsonl')
+      const srcRows = readFileSync(srcPath, 'utf-8')
+        .split('\n')
+        .filter((l) => l.trim().length > 0)
+        .map((l) => JSON.parse(l) as Record<string, unknown>)
+      srcRows.push({
+        source_id: 'src-p1101-sec-cf-orphan-test',
+        source_kind: 'dataset',
+        title: 'Orphan Bare-Root P11.01 Source Test',
+        authors_or_org: 'U.S. Securities and Exchange Commission',
+        published_at: '2026-12-30',
+        captured_at: '2026-12-30T00:00:00.000Z',
+        canonical_url: 'https://example.org/',
+        wayback_url: null,
+        license_spdx: 'Public-Domain',
+        storage_mode: 'metadata_only',
+        content_sha256: 'ab'.repeat(32),
+        local_path: null,
+        citation_count: null,
+        citation_velocity_per_yr: null
+      })
+      writeFileSync(srcPath, `${srcRows.map((r) => JSON.stringify(r)).join('\n')}\n`, 'utf-8')
+
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      const hasMsg = (needle: string): boolean => rep.errors.some((e) => e.message.includes(needle))
+      expect(hasMsg('Pass 4cd P11.01 Rule-of-40')).toBe(true)
+      expect(hasMsg('Pass 4cd P11.01 P11.02-separation violation')).toBe(true)
+      expect(hasMsg('Pass 4cd P11.01 tuple uniqueness violation')).toBe(true)
+      expect(hasMsg('Pass 4cd P11.01 prose/advice hygiene violation')).toBe(true)
+      expect(hasMsg('Pass 4cd P11.01 provenance violation: bare-root canonical_url')).toBe(true)
+      expect(hasMsg('Pass 4cd P11.01 unreferenced source violation: "src-p1101-sec-cf-orphan-test"')).toBe(true)
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }

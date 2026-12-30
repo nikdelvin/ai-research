@@ -23254,6 +23254,523 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     }
   }
 
+  // Pass 4cd: Ring 2D P11.01 Audited SEC EDGAR Public SaaS Financial Panel (6 forward-safe mechanical guards)
+  const p4cdSaasSecRows = parsed.saas_market_panel.filter(
+    (r) => typeof r.snapshot_id === 'string' && r.snapshot_id.startsWith('saas-sec-')
+  )
+  const p4cdSources = parsed.sources.filter(
+    (r) => typeof r.source_id === 'string' && r.source_id.startsWith('src-p1101-')
+  )
+  const p4cdFindings = parsed.synthesis_findings.filter((r) => r.step_id === 'P11.01')
+  if (p4cdSaasSecRows.length > 0 || p4cdSources.length > 0 || p4cdFindings.length > 0) {
+    const p4cdLowerHexShaRe = /^[0-9a-f]{64}$/
+    const p4cdRepeatedShaRe = /^(.)\1{63}$/
+    const p4cdBashDollarRe = /(?:^|[\s(])[+-]?\.\d+[BMKT]\b/
+    const p4cdLocalUriRe = /file:\/\/\/(?:Users|home)\//i
+    const p4cdAdviceRe =
+      /\b(?:buy rating|strong buy|price target|sell recommendation|outperform rating|underperform rating|invest in)\b/i
+    const p4cdCikRe = /^\d{10}$/
+    const p4cdHasCtrlChar = (text: string): boolean => {
+      for (let i = 0; i < text.length; i += 1) {
+        const code = text.charCodeAt(i)
+        if ((code >= 0 && code <= 8) || code === 11 || code === 12 || (code >= 14 && code <= 31)) {
+          return true
+        }
+      }
+      return false
+    }
+
+    const p4cdRequiredTickers = [
+      'CRM',
+      'ADBE',
+      'WDAY',
+      'NOW',
+      'TEAM',
+      'HUBS',
+      'SNOW',
+      'DDOG',
+      'SHOP',
+      'ZM',
+      'DOCU',
+      'ASAN',
+      'GTLB',
+      'DUOL',
+      'CHGG'
+    ] as const
+    const p4cdExitedOrgIds = ['hashicorp', 'splunk', 'new-relic', 'zendesk'] as const
+    const p4cdOrgById = new Map(parsed.orgs.map((o) => [String(o.id ?? ''), o]))
+
+    // Guard 1: Panel breadth, bellwether tickers, exited controls, segments, eras & org/CIK FK integrity
+    const p4cdOrgIds = new Set<string>()
+    const p4cdTickers = new Set<string>()
+    const p4cdSegments = new Set<string>()
+    const p4cdEras = new Set<string>()
+    let p4cdAnnualCount = 0
+    let p4cdQuarterly2026Count = 0
+    const p4cdPanelSourceIds = new Set<string>()
+
+    for (const row of p4cdSaasSecRows) {
+      const sid = String(row.snapshot_id ?? '?')
+      const loc = `${loaded.saas_market_panel.filePath}#${sid}`
+      const orgId = typeof row.org_id === 'string' ? row.org_id : ''
+      if (!orgId) {
+        errors.push({
+          pass: 'policy',
+          table: 'saas_market_panel',
+          location: loc,
+          message: `Pass 4cd P11.01 org/CIK violation: "${sid}" requires non-null org_id`
+        })
+      } else {
+        p4cdOrgIds.add(orgId)
+        const org = p4cdOrgById.get(orgId)
+        const cik = org && typeof org.sec_cik === 'string' ? org.sec_cik : ''
+        if (!org || !p4cdCikRe.test(cik)) {
+          errors.push({
+            pass: 'policy',
+            table: 'saas_market_panel',
+            location: loc,
+            message: `Pass 4cd P11.01 org/CIK violation: "${sid}" org_id="${orgId}" lacks a verified 10-digit sec_cik`
+          })
+        }
+      }
+      if (typeof row.ticker_or_cohort === 'string') p4cdTickers.add(row.ticker_or_cohort)
+      if (typeof row.segment === 'string') p4cdSegments.add(row.segment)
+      if (typeof row.era_class === 'string') p4cdEras.add(row.era_class)
+      const periodKind = row.period_kind
+      const period = typeof row.period === 'string' ? row.period : ''
+      if (periodKind === 'annual' && /^20(?:19|2[0-6])$/.test(period)) p4cdAnnualCount += 1
+      if (periodKind === 'quarterly' && period.startsWith('2026-')) p4cdQuarterly2026Count += 1
+
+      // Guard 2: Accounting invariants, P11.02 separation & src-p1101-* source binding
+      const srcId = typeof row.source_id === 'string' ? row.source_id : ''
+      if (!srcId.startsWith('src-p1101-')) {
+        errors.push({
+          pass: 'policy',
+          table: 'saas_market_panel',
+          location: loc,
+          message: `Pass 4cd P11.01 source-isolation violation: "${sid}" must cite src-p1101-*, got "${srcId}"`
+        })
+      } else {
+        p4cdPanelSourceIds.add(srcId)
+      }
+      const yoy = typeof row.yoy_growth_pct === 'number' ? row.yoy_growth_pct : null
+      const fcf = typeof row.fcf_margin_pct === 'number' ? row.fcf_margin_pct : null
+      const r40 = typeof row.rule_of_40_pct === 'number' ? row.rule_of_40_pct : null
+      if (yoy !== null && fcf !== null) {
+        if (r40 === null || Math.abs(r40 - (yoy + fcf)) > 0.05) {
+          errors.push({
+            pass: 'policy',
+            table: 'saas_market_panel',
+            location: `${loc}.rule_of_40_pct`,
+            message: `Pass 4cd P11.01 Rule-of-40 math violation: "${sid}" expected ~${(yoy + fcf).toFixed(2)}, got ${String(r40)}`
+          })
+        }
+      } else if (r40 !== null) {
+        errors.push({
+          pass: 'policy',
+          table: 'saas_market_panel',
+          location: `${loc}.rule_of_40_pct`,
+          message: `Pass 4cd P11.01 Rule-of-40 nullability violation: "${sid}" must keep rule_of_40_pct null when YoY or FCF margin is null`
+        })
+      }
+      const op = typeof row.operating_margin_pct === 'number' ? row.operating_margin_pct : null
+      const gm = typeof row.gross_margin_pct === 'number' ? row.gross_margin_pct : null
+      if (op !== null && gm !== null && op > gm + 0.05) {
+        errors.push({
+          pass: 'policy',
+          table: 'saas_market_panel',
+          location: `${loc}.operating_margin_pct`,
+          message: `Pass 4cd P11.01 margin ordering violation: "${sid}" operating_margin_pct (${op}) > gross_margin_pct (${gm}) + 0.05`
+        })
+      }
+      if (
+        row.net_dollar_retention_pct !== null ||
+        row.cac_payback_months !== null ||
+        row.ev_ntm_revenue_multiple !== null
+      ) {
+        errors.push({
+          pass: 'policy',
+          table: 'saas_market_panel',
+          location: loc,
+          message: `Pass 4cd P11.01 P11.02-separation violation: "${sid}" must keep NDR, CAC payback, and EV/NTM multiples null`
+        })
+      }
+
+      // Guard 4 (panel prose hygiene & non-investment-advice)
+      const notes = typeof row.ai_pricing_shift_notes === 'string' ? row.ai_pricing_shift_notes : ''
+      if (
+        p4cdAdviceRe.test(notes) ||
+        p4cdLocalUriRe.test(notes) ||
+        p4cdBashDollarRe.test(notes) ||
+        notes.includes('\uFFFD') ||
+        p4cdHasCtrlChar(notes)
+      ) {
+        errors.push({
+          pass: 'policy',
+          table: 'saas_market_panel',
+          location: `${loc}.ai_pricing_shift_notes`,
+          message: `Pass 4cd P11.01 prose/advice hygiene violation in "${sid}.ai_pricing_shift_notes"`
+        })
+      }
+    }
+
+    // Tuple uniqueness across ALL saas_market_panel rows (forward-safe for P11.02 appends)
+    const p4cdTuples = new Map<string, string>()
+    for (const row of parsed.saas_market_panel) {
+      const sid = String(row.snapshot_id ?? '?')
+      const key = `${typeof row.org_id === 'string' && row.org_id ? row.org_id : String(row.ticker_or_cohort ?? '')}|${String(row.period ?? '')}|${String(row.period_kind ?? '')}`
+      const prev = p4cdTuples.get(key)
+      if (prev) {
+        errors.push({
+          pass: 'policy',
+          table: 'saas_market_panel',
+          location: `${loaded.saas_market_panel.filePath}#${sid}`,
+          message: `Pass 4cd P11.01 tuple uniqueness violation: duplicate (org_id, period, period_kind) key "${key}" shared with "${prev}"`
+        })
+      } else {
+        p4cdTuples.set(key, sid)
+      }
+    }
+
+    if (p4cdOrgIds.size < 35) {
+      errors.push({
+        pass: 'policy',
+        table: 'saas_market_panel',
+        location: loaded.saas_market_panel.filePath,
+        message: `Pass 4cd P11.01 breadth violation: expected >= 35 distinct issuers, got ${p4cdOrgIds.size}`
+      })
+    }
+    for (const ticker of p4cdRequiredTickers) {
+      if (!p4cdTickers.has(ticker)) {
+        errors.push({
+          pass: 'policy',
+          table: 'saas_market_panel',
+          location: loaded.saas_market_panel.filePath,
+          message: `Pass 4cd P11.01 bellwether violation: missing roadmap-named ticker "${ticker}"`
+        })
+      }
+    }
+    if (p4cdAnnualCount < 275) {
+      errors.push({
+        pass: 'policy',
+        table: 'saas_market_panel',
+        location: loaded.saas_market_panel.filePath,
+        message: `Pass 4cd P11.01 annual coverage violation: expected >= 275 annual 2019-2026 rows, got ${p4cdAnnualCount}`
+      })
+    }
+    if (p4cdQuarterly2026Count < 90) {
+      errors.push({
+        pass: 'policy',
+        table: 'saas_market_panel',
+        location: loaded.saas_market_panel.filePath,
+        message: `Pass 4cd P11.01 quarterly bridge violation: expected >= 90 standalone 2026 10-Q rows, got ${p4cdQuarterly2026Count}`
+      })
+    }
+    const p4cdExitedPresent = p4cdExitedOrgIds.filter((id) => p4cdOrgIds.has(id)).length
+    if (p4cdExitedPresent < 4) {
+      errors.push({
+        pass: 'policy',
+        table: 'saas_market_panel',
+        location: loaded.saas_market_panel.filePath,
+        message: `Pass 4cd P11.01 anti-survivorship violation: expected 4/4 exited controls, got ${p4cdExitedPresent}`
+      })
+    }
+    for (const seg of ['b2b_web_saas', 'desktop_creative_os_devtools'] as const) {
+      if (!p4cdSegments.has(seg)) {
+        errors.push({
+          pass: 'policy',
+          table: 'saas_market_panel',
+          location: loaded.saas_market_panel.filePath,
+          message: `Pass 4cd P11.01 segment coverage violation: missing segment "${seg}"`
+        })
+      }
+    }
+    for (const era of ['pre_ai', 'spanning', 'ai_era'] as const) {
+      if (!p4cdEras.has(era)) {
+        errors.push({
+          pass: 'policy',
+          table: 'saas_market_panel',
+          location: loaded.saas_market_panel.filePath,
+          message: `Pass 4cd P11.01 era coverage violation: missing era_class "${era}"`
+        })
+      }
+    }
+
+    // Guard 3: src-p1101-* provenance, Wave-2-safe storage mode & zero-unreferenced linkage
+    if (p4cdSources.length < 41) {
+      errors.push({
+        pass: 'policy',
+        table: 'sources',
+        location: loaded.sources.filePath,
+        message: `Pass 4cd P11.01 source count violation: expected >= 41 src-p1101-* rows, got ${p4cdSources.length}`
+      })
+    }
+    const p4cdUrlOwners = new Map<string, string[]>()
+    for (const row of parsed.sources) {
+      const url = typeof row.canonical_url === 'string' ? row.canonical_url : ''
+      if (!url) continue
+      const arr = p4cdUrlOwners.get(url) ?? []
+      arr.push(String(row.source_id ?? '?'))
+      p4cdUrlOwners.set(url, arr)
+    }
+    const p4cdFindingSourceIds = new Set<string>()
+    for (const f of p4cdFindings) {
+      if (Array.isArray(f.source_ids)) {
+        for (const sid of f.source_ids) {
+          if (typeof sid === 'string') p4cdFindingSourceIds.add(sid)
+        }
+      }
+    }
+    for (const row of p4cdSources) {
+      const sid = String(row.source_id ?? '?')
+      const loc = `${loaded.sources.filePath}#${sid}`
+      const url = typeof row.canonical_url === 'string' ? row.canonical_url : ''
+      const owners = p4cdUrlOwners.get(url) ?? []
+      if (owners.length > 1) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4cd P11.01 provenance violation: duplicate canonical_url "${url}" shared by ${owners.join(', ')}`
+        })
+      }
+      try {
+        if (new URL(url).pathname === '/') {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message: `Pass 4cd P11.01 provenance violation: bare-root canonical_url "${url}"`
+          })
+        }
+      } catch {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4cd P11.01 provenance violation: invalid canonical_url "${url}"`
+        })
+      }
+      const spdx = String(row.license_spdx ?? '')
+      const mode = String(row.storage_mode ?? '')
+      if (spdx !== 'Public-Domain') {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4cd P11.01 license violation: "${sid}" expected Public-Domain, got "${spdx}"`
+        })
+      }
+      const modeOk =
+        mode === 'metadata_only' ||
+        mode === 'structured_digest_only' ||
+        (mode === 'full_markdown_snapshot' && PERMISSIVE_SNAPSHOT_SET.has(spdx))
+      if (!modeOk) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4cd P11.01 storage_mode violation: "${sid}" has disallowed mode="${mode}" for license_spdx="${spdx}"`
+        })
+      }
+      if (typeof row.content_sha256 !== 'string' || !p4cdLowerHexShaRe.test(row.content_sha256)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4cd P11.01 SHA-256 format violation on "${sid}": expected lowercase 64-hex content_sha256`
+        })
+      } else {
+        if (p4cdRepeatedShaRe.test(row.content_sha256)) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message: `Pass 4cd P11.01 repeated-char SHA violation on "${sid}"`
+          })
+        }
+        const syntheticHash = createHash('sha256')
+          .update(
+            JSON.stringify({
+              canonical_url: row.canonical_url,
+              source_kind: row.source_kind,
+              title: row.title,
+              authors_or_org: row.authors_or_org,
+              published_at: row.published_at
+            })
+          )
+          .digest('hex')
+        if (row.content_sha256 === syntheticHash) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message:
+              'Pass 4cd P11.01 zero-synthetic-JSON-SHA guard violation: content_sha256 matches synthetic JSON.stringify metadata hash'
+          })
+        }
+      }
+      if (sid.startsWith('src-p1101-sec-cf-') && !p4cdPanelSourceIds.has(sid)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4cd P11.01 unreferenced source violation: "${sid}" is not cited by saas_market_panel`
+        })
+      }
+      if (!p4cdPanelSourceIds.has(sid) && !p4cdFindingSourceIds.has(sid)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4cd P11.01 unreferenced source violation: "${sid}" is not cited by saas_market_panel or P11.01 synthesis_findings`
+        })
+      }
+    }
+
+    // Guard 5: Dossier completeness, disclaimer & portability
+    const p4cdDossierRel = 'content/software/sec-edgar-public-saas-panel.md'
+    const p4cdDossierAbs = join(rootDir, p4cdDossierRel)
+    if (!existsSync(p4cdDossierAbs)) {
+      errors.push({
+        pass: 'policy',
+        table: 'saas_market_panel',
+        location: p4cdDossierRel,
+        message: `Pass 4cd P11.01 dossier lock violation: missing "${p4cdDossierRel}"`
+      })
+    } else {
+      const text = readFileSync(p4cdDossierAbs, 'utf-8')
+      if (Buffer.byteLength(text, 'utf-8') < 4500) {
+        errors.push({
+          pass: 'policy',
+          table: 'saas_market_panel',
+          location: p4cdDossierRel,
+          message: `Pass 4cd P11.01 dossier size violation: "${p4cdDossierRel}" is under 4,500 bytes`
+        })
+      }
+      if (!text.includes('v_saas_market_panel')) {
+        errors.push({
+          pass: 'policy',
+          table: 'saas_market_panel',
+          location: p4cdDossierRel,
+          message: `Pass 4cd P11.01 dossier anchor violation: "${p4cdDossierRel}" must reference v_saas_market_panel`
+        })
+      }
+      if (!/non-investment-advice|never investment advice|never financial|not investment advice/i.test(text)) {
+        errors.push({
+          pass: 'policy',
+          table: 'saas_market_panel',
+          location: p4cdDossierRel,
+          message: `Pass 4cd P11.01 dossier compliance violation: "${p4cdDossierRel}" missing non-investment-advice disclaimer`
+        })
+      }
+      if (!/counter-evidence/i.test(text) || !/zirp|interest[- ]rate|macro/i.test(text)) {
+        errors.push({
+          pass: 'policy',
+          table: 'saas_market_panel',
+          location: p4cdDossierRel,
+          message: `Pass 4cd P11.01 dossier rigor violation: "${p4cdDossierRel}" missing counter-evidence / macro-confounder section`
+        })
+      }
+      if (p4cdAdviceRe.test(text)) {
+        errors.push({
+          pass: 'policy',
+          table: 'saas_market_panel',
+          location: p4cdDossierRel,
+          message: `Pass 4cd P11.01 non-investment-advice violation: banned phrase in "${p4cdDossierRel}"`
+        })
+      }
+      if (
+        p4cdLocalUriRe.test(text) ||
+        p4cdBashDollarRe.test(text) ||
+        text.includes('\uFFFD') ||
+        p4cdHasCtrlChar(text)
+      ) {
+        errors.push({
+          pass: 'policy',
+          table: 'saas_market_panel',
+          location: p4cdDossierRel,
+          message: `Pass 4cd P11.01 dossier hygiene/portability violation in "${p4cdDossierRel}"`
+        })
+      }
+    }
+
+    // Guard 6: Paper XII Finding #111 isolation & hygiene
+    if (p4cdFindings.length === 0) {
+      errors.push({
+        pass: 'policy',
+        table: 'synthesis_findings',
+        location: loaded.synthesis_findings.filePath,
+        message: 'Pass 4cd P11.01 Paper XII finding violation: missing synthesis_findings entry with step_id="P11.01"'
+      })
+    }
+    for (const f of p4cdFindings) {
+      const fid = String(f.finding_id ?? '?')
+      const loc = `${loaded.synthesis_findings.filePath}#${fid}`
+      const pIds = Array.isArray(f.paper_ids) ? f.paper_ids.filter((v): v is string => typeof v === 'string') : []
+      const srcIds = Array.isArray(f.source_ids) ? f.source_ids.filter((v): v is string => typeof v === 'string') : []
+      if (f.evidence_tier !== 'E1_DISCLOSED_EXACT') {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: loc,
+          message: `Pass 4cd P11.01 finding tier violation: "${fid}" expected E1_DISCLOSED_EXACT, got "${String(f.evidence_tier ?? '')}"`
+        })
+      }
+      if (!pIds.includes('paper_11') || !pIds.includes('paper_12')) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: loc,
+          message: `Pass 4cd P11.01 finding paper_ids violation: "${fid}" must include paper_11 and paper_12`
+        })
+      }
+      if (srcIds.length === 0 || !srcIds.every((s) => s.startsWith('src-p1101-'))) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: loc,
+          message: `Pass 4cd P11.01 finding source-isolation violation: "${fid}" must cite non-empty src-p1101-* sources only`
+        })
+      }
+      const baseline = typeof f.baseline_or_prior_refuted === 'string' ? f.baseline_or_prior_refuted.trim() : ''
+      const counterEv = typeof f.counter_evidence_and_limits === 'string' ? f.counter_evidence_and_limits.trim() : ''
+      const falsify = typeof f.falsification_trigger === 'string' ? f.falsification_trigger.trim() : ''
+      if (baseline.length === 0 || counterEv.length === 0 || falsify.length === 0) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: loc,
+          message: `Pass 4cd P11.01 finding completeness violation: "${fid}" requires non-empty baseline_or_prior_refuted, counter_evidence_and_limits, and falsification_trigger`
+        })
+      }
+      for (const field of [
+        'title',
+        'headline_claim',
+        'quantitative_effect_summary',
+        'baseline_or_prior_refuted',
+        'counter_evidence_and_limits',
+        'falsification_trigger'
+      ] as const) {
+        const val = typeof f[field] === 'string' ? f[field] : ''
+        if (
+          p4cdAdviceRe.test(val) ||
+          p4cdLocalUriRe.test(val) ||
+          p4cdBashDollarRe.test(val) ||
+          val.includes('\uFFFD') ||
+          p4cdHasCtrlChar(val)
+        ) {
+          errors.push({
+            pass: 'policy',
+            table: 'synthesis_findings',
+            location: `${loc}.${field}`,
+            message: `Pass 4cd P11.01 finding prose/advice hygiene violation in "${fid}.${field}"`
+          })
+        }
+      }
+    }
+  }
+
   const totalRows = Object.values(counts).reduce((acc, n) => acc + n, 0)
 
   return {

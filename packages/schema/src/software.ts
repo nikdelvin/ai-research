@@ -135,6 +135,10 @@ export const SoftwareProductCohortSchema = z
     }
   })
 
+export const SaasPanelPeriodKindSchema = z.enum(['annual', 'quarterly', 'benchmark_cohort'])
+
+export const SaasPanelFilingTypeSchema = z.enum(['10-K', '10-Q', '20-F', '40-F', 'earnings_or_benchmark'])
+
 export const SaasPricingModelTypeSchema = z.enum([
   'per_seat',
   'hybrid_seat_usage',
@@ -153,11 +157,22 @@ export const SaasMarketPanelSchema = z
     org_id: SlugIdSchema.nullable().default(null),
     ticker_or_cohort: z.string().min(1),
     period: PeriodSchema,
+    period_kind: SaasPanelPeriodKindSchema.nullable().default(null),
+    filing_type: SaasPanelFilingTypeSchema.nullable().default(null),
+    period_end_date: z
+      .string()
+      .regex(/^\d{4}-\d{2}-\d{2}$/)
+      .nullable()
+      .default(null),
     era_class: SoftwareEraClassSchema,
     segment: SoftwareSegmentSchema,
     revenue_usd_m: z.number().finite().nonnegative().nullable().default(null),
     yoy_growth_pct: z.number().finite().nullable().default(null),
     gross_margin_pct: z.number().finite().min(-100).max(100).nullable().default(null),
+    operating_margin_pct: z.number().finite().min(-500).max(100).nullable().default(null),
+    fcf_margin_pct: z.number().finite().min(-500).max(300).nullable().default(null),
+    rd_pct_revenue: z.number().finite().min(0).max(500).nullable().default(null),
+    sbc_pct_revenue: z.number().finite().min(0).max(500).nullable().default(null),
     net_dollar_retention_pct: z.number().finite().min(0).max(300).nullable().default(null),
     rule_of_40_pct: z.number().finite().nullable().default(null),
     sm_pct_revenue: z.number().finite().min(0).max(500).nullable().default(null),
@@ -219,6 +234,8 @@ export type SoftwareLifecycleStatus = z.infer<typeof SoftwareLifecycleStatusSche
 export type SoftwareRegistrySource = z.infer<typeof SoftwareRegistrySourceSchema>
 export type SoftwareSupplySeries = z.infer<typeof SoftwareSupplySeriesSchema>
 export type SoftwareProductCohort = z.infer<typeof SoftwareProductCohortSchema>
+export type SaasPanelPeriodKind = z.infer<typeof SaasPanelPeriodKindSchema>
+export type SaasPanelFilingType = z.infer<typeof SaasPanelFilingTypeSchema>
 export type SaasPricingModelType = z.infer<typeof SaasPricingModelTypeSchema>
 export type SaasMarketPanel = z.infer<typeof SaasMarketPanelSchema>
 export type PostAiArchetypeClass = z.infer<typeof PostAiArchetypeClassSchema>

@@ -733,10 +733,11 @@ To start any step in a fresh session, copy the matching prompt from [STEP_PROMPT
 
 ## Phase 11 — Ring 2D: *The AI-Era "SaaS Apocalypse", Marginal-Code Collapse, and 2026–2031 Post-AI Product Architecture* — Paper XI (9 Steps)
 
-- [ ] **`P11.01`** `[DATA]` **Ingest Audited `SEC EDGAR` Public SaaS Financial Panel (`2019–2026+`, `30+` Bellwethers)**
+- [x] **`P11.01`** `[DATA]` **Ingest Audited `SEC EDGAR` Public SaaS Financial Panel (`2019–2026+`, `30+` Bellwethers)**
   - **Depends On**: `P2.01`, `P4.12`, `P10.04`
   - **Target Files**: `packages/pipeline/src/adapters/saas-edgar-panel.ts`, `data/software/saas-market-panel.jsonl`, `data/observations/sources.jsonl`
   - **Objective & Gate**: Pull audited `SEC EDGAR` XBRL revenue, YoY growth, gross margin, S&M % revenue, and operating leverage (`2019–2026+`) across `30+` representative public software/SaaS vendors (Salesforce, Adobe, Workday, ServiceNow, Atlassian, HubSpot, Snowflake, Datadog, Shopify, Zoom, DocuSign, Asana, GitLab, Duolingo, Chegg, etc.; strictly academic research, non-investment-advice).
+  - **Completed**: `2026-12-30` — Zero-auth Adapter `#82` (`saas-edgar-panel`, `providers.yaml` `#83`, `orgs: 569 → 575`, `0`-diff offline replay) ingested **`384` audited rows** (`283` annual `10-K`/`20-F` `FY2019–FY2026` + `101` standalone `2026` `10-Q` bridge rows across `40` stratified issuers incl. `15/15` roadmap-named tickers, `4` desktop-to-cloud/EDA controls, and `5` exited/acquired controls incl. `Confluent` closed into IBM `2026-03-17`; `41` `src-p1101-*` `Public-Domain` SHA-256 sources, `dup_urls = 4` exact). Added View `#81 v_saas_market_panel` (`81` SQL / `82` JSON exports), Validator Pass `4cd` (`6` guards + negative tests), dossier `content/software/sec-edgar-public-saas-panel.md`, and Paper XII Finding `#111` (`b2b_web_saas` medians `pre_ai → ai_era`: YoY `41.42% → 19.20%`, GM `74.87% → 76.87%`, S&M `48.17% → 34.98%`, OpM `-14.57% → -1.29%`, FCF `7.69% → 26.41%`, SBC `17.37% → 19.85%`, wedge `25.10 pp`; Adobe `FY2025` `$23,769M` & Autodesk `FY2026` `$7,206M` match `P10.06` with `0` drift; Adobe software R&D tag added = `0` null R&D; `fcf_margin_pct` max widened `100 → 300` for audited `Figma` `FY2023` `+206.70%` Adobe breakup fee).
 
 - [ ] **`P11.02`** `[DATA]` **Compile SaaS Retention, Valuation Multiples, CAC Payback & Seat-to-Usage Pricing Pivot Benchmarks**
   - **Depends On**: `P11.01`

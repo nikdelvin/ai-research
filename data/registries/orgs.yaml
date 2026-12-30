@@ -5075,3 +5075,58 @@
   founded_year: 2016
   official_urls:
     - "https://www.softwareheritage.org/"
+
+# Ring 2D (P11.01) — Additional audited public SaaS vendors
+- id: crowdstrike
+  name: "CrowdStrike Holdings, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001535527"
+  founded_year: 2011
+  official_urls:
+    - "https://www.crowdstrike.com/"
+
+- id: veeva
+  name: "Veeva Systems Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001393052"
+  founded_year: 2007
+  official_urls:
+    - "https://www.veeva.com/"
+
+- id: zscaler
+  name: "Zscaler, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001713683"
+  founded_year: 2007
+  official_urls:
+    - "https://www.zscaler.com/"
+
+- id: confluent
+  name: "Confluent, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001699838"
+  founded_year: 2014
+  official_urls:
+    - "https://www.confluent.io/"
+
+- id: freshworks
+  name: "Freshworks Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001544522"
+  founded_year: 2010
+  official_urls:
+    - "https://www.freshworks.com/"
+
+- id: zoominfo
+  name: "ZoomInfo Technologies Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001794515"
+  founded_year: 2007
+  official_urls:
+    - "https://www.zoominfo.com/"
