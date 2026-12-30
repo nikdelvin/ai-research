@@ -470,8 +470,8 @@
 
 | Entity ID | file_present_and_size | compliance_banner | portability_and_encoding | drift_and_hygiene_clean | index_linked |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `content/evolutionary-dynamics/README.md` | 31,692 B | Scope + Restraint banner | clean | clean | self-index (7 docs + 16 ms + inv) |
-| `content/evolutionary-dynamics/neuromodulatory-loops-and-equilibria-catalog.md` | 116,114 B | Scope + Restraint banner | clean | clean | content/evolutionary-dynamics/README.md |
+| `content/evolutionary-dynamics/README.md` | 31,720 B | Scope + Restraint banner | clean | clean | self-index (7 docs + 16 ms + inv) |
+| `content/evolutionary-dynamics/neuromodulatory-loops-and-equilibria-catalog.md` | 116,142 B | Scope + Restraint banner | clean | clean | content/evolutionary-dynamics/README.md |
 | `content/evolutionary-dynamics/conserved-neuromodulatory-drive-loops.md` | 17,048 B | Scope + Restraint banner | clean | clean | content/evolutionary-dynamics/README.md |
 | `content/evolutionary-dynamics/performative-niche-construction-framework.md` | 40,297 B | Scope + Restraint banner | clean | clean | content/evolutionary-dynamics/README.md |
 | `content/evolutionary-dynamics/power-ess-vs-cooperative-equilibria.md` | 29,404 B | Scope + Restraint banner | clean | clean | content/evolutionary-dynamics/README.md |

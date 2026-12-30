@@ -32,7 +32,7 @@ Across two live-fetch batches (`81` candidate URLs deduplicated against `2,192` 
 
 ## 2. Global Ledger Topology (`bun run analyze:stance-shifts`)
 
-Live SQLite View `#59 v_figure_stance_shifts` (**`83,281`** total canonical rows as of `0.9.0-phase9`; `76` SQL views / `77` JSON exports incl. `summary.json`) spans **`81` unique `(figure_id, topic)` audit cells** across **`59 / 59` (`100.0%`, up from `46 / 59 = 78.0%`) canonical figures** (`0` zero-shift figures!) covering **`7 / 7` topics**, **`3 / 3` alignments**, and **`7 / 7` cohorts** (`2007-12-20` → `2026-12-22`; median span **`2.34` years**, mean **`3.64` years**).
+Live SQLite View `#59 v_figure_stance_shifts` (**`85,524`** total canonical rows as of `0.10.0-phase10`; `80` SQL views / `81` JSON exports incl. `summary.json`) spans **`81` unique `(figure_id, topic)` audit cells** across **`59 / 59` (`100.0%`, up from `46 / 59 = 78.0%`) canonical figures** (`0` zero-shift figures!) covering **`7 / 7` topics**, **`3 / 3` alignments**, and **`7 / 7` cohorts** (`2007-12-20` → `2026-12-22`; median span **`2.34` years**, mean **`3.64` years**).
 
 - **Global Alignment Counts**: `consistent` **`37` (`45.7%`)** · `evolved_openly` **`20` (`24.7%`)** · `reversed_or_diverged` **`24` (`29.6%`)** · **`pooledCrossTopicHypocrisyScore: null`**.
 
