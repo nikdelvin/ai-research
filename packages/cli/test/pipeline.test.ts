@@ -24,6 +24,7 @@ import {
   computePhase8SourceIds,
   mergeStagedRun,
   PrismaTracker,
+  RING2B_SPOF_NODE_IDS,
   stageRun
 } from '@ai-research/pipeline'
 import { buildCroissantMetadata, isPermissiveSnapshotLicense } from '@ai-research/schema'
@@ -12802,4 +12803,166 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       rmSync(tmp, { recursive: true, force: true })
     }
   }, 30_000)
+
+  test('Phase 9 W1: Pass 3e resolves neuromodulatory_loops & niche_construction_equilibria FKs and rejects dangling loop-*/case-* IDs', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p9w1-p3e-'))
+    try {
+      copyRepoToTmp(tmp)
+      const msPath = join(tmp, 'data', 'observations', 'milestones.jsonl')
+      const origMs = readFileSync(msPath, 'utf-8').trimEnd()
+      writeFileSync(
+        msPath,
+        `${[
+          origMs,
+          JSON.stringify({
+            event_id: 'ms-p9w1-valid-loop',
+            date: '2017-05-31',
+            epoch_id: 'epoch-0-foundations',
+            category: 'architecture',
+            title: 'Valid neuromodulatory_loops FK test',
+            summary: 'Verifies Pass 3e accepts canonical neuromodulatory_loops IDs.',
+            linked_entity_ids: ['loop-hpa-cortisol-uncertainty-control'],
+            source_id: 'src-p901-peters-2017'
+          }),
+          JSON.stringify({
+            event_id: 'ms-p9w1-valid-case',
+            date: '2020-02-14',
+            epoch_id: 'epoch-1-scaling-laws',
+            category: 'scaling_law',
+            title: 'Valid niche_construction_equilibria FK test',
+            summary: 'Verifies Pass 3e accepts canonical niche_construction_equilibria IDs.',
+            linked_entity_ids: ['case-ostrom-polycentric-cpr-commons'],
+            source_id: 'src-p903-ostrom-1990-governing'
+          }),
+          JSON.stringify({
+            event_id: 'ms-p9w1-dangling-loop',
+            date: '2017-05-31',
+            epoch_id: 'epoch-0-foundations',
+            category: 'architecture',
+            title: 'Dangling neuromodulatory_loops FK test',
+            summary: 'Verifies Pass 3e rejects dangling loop-* IDs.',
+            linked_entity_ids: ['loop-nonexistent-drive'],
+            source_id: 'src-p901-peters-2017'
+          }),
+          JSON.stringify({
+            event_id: 'ms-p9w1-dangling-case',
+            date: '2020-02-14',
+            epoch_id: 'epoch-1-scaling-laws',
+            category: 'scaling_law',
+            title: 'Dangling niche_construction_equilibria FK test',
+            summary: 'Verifies Pass 3e rejects dangling case-* IDs.',
+            linked_entity_ids: ['case-nonexistent-equilibrium'],
+            source_id: 'src-p903-ostrom-1990-governing'
+          })
+        ].join('\n')}\n`,
+        'utf-8'
+      )
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.table === 'milestones' &&
+            e.message.includes('ms-p9w1-valid-loop') &&
+            e.message.includes('loop-hpa-cortisol-uncertainty-control')
+        )
+      ).toBe(false)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.table === 'milestones' &&
+            e.message.includes('ms-p9w1-valid-case') &&
+            e.message.includes('case-ostrom-polycentric-cpr-commons')
+        )
+      ).toBe(false)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.table === 'milestones' &&
+            e.message.includes('ms-p9w1-dangling-loop') &&
+            e.message.includes('loop-nonexistent-drive')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.table === 'milestones' &&
+            e.message.includes('ms-p9w1-dangling-case') &&
+            e.message.includes('case-nonexistent-equilibrium')
+        )
+      ).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  }, 30_000)
+
+  test('Phase 9 W1: 16 Ring 3D src-p9* milestones obey 5/5 epochs, SHA-verified sources, hygiene, zero Phase 3-8 bleed, and 7 Wave 1 orgs are referenced', () => {
+    const readJsonl = (relPath: string): Record<string, unknown>[] =>
+      readFileSync(join(REPO_ROOT, relPath), 'utf-8')
+        .split(/\r?\n/)
+        .filter((l) => l.trim().length > 0)
+        .map((l) => JSON.parse(l) as Record<string, unknown>)
+    const readYamlIds = (relPath: string): Set<string> => {
+      const rows = Bun.YAML.parse(readFileSync(join(REPO_ROOT, relPath), 'utf-8')) as { id: string }[]
+      return new Set(rows.map((r) => r.id))
+    }
+
+    const milestones = readJsonl('data/observations/milestones.jsonl')
+    const sources = readJsonl('data/observations/sources.jsonl')
+    const sourceById = new Map(sources.map((s) => [String(s.source_id), s]))
+    const p9Milestones = milestones.filter((m) => typeof m.source_id === 'string' && m.source_id.startsWith('src-p9'))
+
+    expect(p9Milestones.length).toBe(16)
+    expect(new Set(p9Milestones.map((m) => String(m.epoch_id))).size).toBe(5)
+
+    const p4bqPopMythRe =
+      /\btriune brain\b|\breptilian brain\b|\blizard brain\b|\bdopamine detox\b|\bdopamine hit\b|\bchemical imbalance\b|\bcuddle hormone\b|\blove hormone\b|\bpleasure molecule\b|\bhappy hormone\b|\balpha male\b|left[- ]brain\s*\/\s*right[- ]brain|\b10%\s+of\s+the\s+brain\b|\bphrenology\b/i
+    const p4bqGoldwaterRe = /\bnarcissist(?:ic|ism)?\b|\bsociopath(?:ic|y)?\b|\bpsychopath(?:ic|y)?\b|\bbipolar\b/i
+    const p4bqAdviceRe = /\binvestment advice\b/i
+
+    const figureIds = readYamlIds('data/people/figures.yaml')
+    const platformIds = readYamlIds('data/robotics/platforms.yaml')
+    const embodiedIds = new Set(readJsonl('data/robotics/embodied-models.jsonl').map((r) => String(r.id)))
+    const longWaveIds = readYamlIds('data/history/long-waves.yaml')
+    const brainIds = readYamlIds('data/cognition/brain-subsystems.yaml')
+
+    const referencedOrgs = new Set<string>()
+    for (const m of p9Milestones) {
+      const sid = String(m.source_id)
+      const src = sourceById.get(sid)
+      expect(src).toBeDefined()
+      expect(typeof src?.content_sha256 === 'string' && /^[a-f0-9]{64}$/.test(src.content_sha256)).toBe(true)
+
+      const prose = `${String(m.title ?? '')}\n${String(m.summary ?? '')}`
+      expect(p4bqPopMythRe.test(prose)).toBe(false)
+      expect(p4bqGoldwaterRe.test(prose)).toBe(false)
+      expect(p4bqAdviceRe.test(prose)).toBe(false)
+
+      const linked = Array.isArray(m.linked_entity_ids) ? (m.linked_entity_ids as string[]) : []
+      expect(linked.length).toBeGreaterThanOrEqual(1)
+      for (const eid of linked) {
+        expect(figureIds.has(eid)).toBe(false)
+        expect(platformIds.has(eid)).toBe(false)
+        expect(embodiedIds.has(eid)).toBe(false)
+        expect(RING2B_SPOF_NODE_IDS.has(eid)).toBe(false)
+        expect(longWaveIds.has(eid)).toBe(false)
+        expect(brainIds.has(eid)).toBe(false)
+        referencedOrgs.add(eid)
+      }
+    }
+
+    const cases = readJsonl('data/evolutionary-dynamics/niche-construction-equilibria.jsonl')
+    for (const c of cases) {
+      const orgs = Array.isArray(c.linked_org_ids) ? (c.linked_org_ids as string[]) : []
+      for (const oid of orgs) referencedOrgs.add(oid)
+    }
+
+    const orgIds = readYamlIds('data/registries/orgs.yaml')
+    expect(orgIds.size).toBeGreaterThanOrEqual(357)
+    const wave1Orgs = ['linux-foundation', 'wikimedia-foundation', 'ietf', 'w3c', 'iaea', 'cern', 'arxiv']
+    for (const oid of wave1Orgs) {
+      expect(orgIds.has(oid)).toBe(true)
+      expect(referencedOrgs.has(oid)).toBe(true)
+    }
+  })
 })

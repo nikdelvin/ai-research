@@ -289,4 +289,56 @@ describe('P9.03 evolutionary-equilibria-ledger adapter & pure helpers', () => {
       rmSync(tmp, { recursive: true, force: true })
     }
   })
+
+  test('Phase 9 W1: 15/15 modern institutional cases carry >= 1 linked_org_ids, 6/6 biological/cultural remain [], adapter & canonical JSONL match, and all 7 Wave 1 orgs are linked', () => {
+    const adapterCases = buildNicheConstructionEquilibria()
+    const canonicalCases = readFileSync(
+      join(REPO_ROOT, 'data', 'evolutionary-dynamics', 'niche-construction-equilibria.jsonl'),
+      'utf-8'
+    )
+      .split(/\r?\n/)
+      .filter((l) => l.trim().length > 0)
+      .map((l) => JSON.parse(l) as { case_id: string; domain_scale: string; linked_org_ids: string[] })
+    const canonicalById = new Map(canonicalCases.map((c) => [c.case_id, c]))
+
+    const bioCultScales = new Set(['biological_primate', 'cultural_intergenerational'])
+    let bioCultCount = 0
+    let instCount = 0
+    const referencedOrgs = new Set<string>()
+
+    for (const row of adapterCases) {
+      const canon = canonicalById.get(row.case_id)
+      expect(canon).toBeDefined()
+      expect(canon?.linked_org_ids).toEqual(row.linked_org_ids)
+      if (bioCultScales.has(row.domain_scale)) {
+        bioCultCount += 1
+        expect(row.linked_org_ids).toEqual([])
+      } else {
+        instCount += 1
+        expect(row.linked_org_ids.length).toBeGreaterThanOrEqual(1)
+        for (const oid of row.linked_org_ids) referencedOrgs.add(oid)
+      }
+    }
+
+    expect(bioCultCount).toBe(6)
+    expect(instCount).toBe(15)
+
+    const milestones = readFileSync(join(REPO_ROOT, 'data', 'observations', 'milestones.jsonl'), 'utf-8')
+      .split(/\r?\n/)
+      .filter((l) => l.trim().length > 0)
+      .map((l) => JSON.parse(l) as { linked_entity_ids?: string[] })
+    for (const ms of milestones) {
+      for (const eid of ms.linked_entity_ids ?? []) referencedOrgs.add(eid)
+    }
+
+    const orgs = Bun.YAML.parse(readFileSync(join(REPO_ROOT, 'data', 'registries', 'orgs.yaml'), 'utf-8')) as {
+      id: string
+    }[]
+    const orgIds = new Set(orgs.map((o) => o.id))
+    const wave1Orgs = ['linux-foundation', 'wikimedia-foundation', 'ietf', 'w3c', 'iaea', 'cern', 'arxiv']
+    for (const oid of wave1Orgs) {
+      expect(orgIds.has(oid)).toBe(true)
+      expect(referencedOrgs.has(oid)).toBe(true)
+    }
+  })
 })

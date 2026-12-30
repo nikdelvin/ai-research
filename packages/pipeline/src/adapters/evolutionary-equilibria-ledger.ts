@@ -1192,7 +1192,7 @@ export const buildNicheConstructionEquilibria = (): NicheConstructionEquilibrium
     empirical_indicator_summary:
       'Empirical U.S. dual-class agency-cost and cash-value-discount studies (Masulis et al. 2009; Gompers, Ishii & Metrick 2010), perpetual dual-class lifecycle erosion analysis (Bebchuk & Kastiel 2017), and multi-class institutional-investor governance study (Kim & Michaely 2018). Live Ring 3B SQLite cross-ref (v_figure_stance_shifts): 81 shifts across 59/59 figures, with nonprofit_vs_forprofit showing 5/10 reversed_or_diverged.',
     linked_ring_codes: ['3D', '2', '3B'],
-    linked_org_ids: ['alphabet', 'meta-ai', 'openai', 'anthropic', 'oracle'],
+    linked_org_ids: ['alphabet', 'meta-ai', 'openai', 'anthropic', 'oracle', 'coreweave'],
     linked_mechanism_ids: [
       'mech-performative-niche-construction-power-ess',
       'mech-founder-concentration-governance-drift'
@@ -1223,7 +1223,7 @@ export const buildNicheConstructionEquilibria = (): NicheConstructionEquilibrium
     empirical_indicator_summary:
       'Forum-shopping economics of standard-setting organizations (Lerner & Tirole 2006), IETF consensus governance delay vs. quality panel evidence (Simcoe 2012; Farrell & Simcoe 2012), and causal patent-citation evidence showing the 1956 Bell Labs consent decree spurred follow-on U.S. innovation by young entrants outside telecom (Watzinger et al. 2020).',
     linked_ring_codes: ['3D', '2', '3'],
-    linked_org_ids: [],
+    linked_org_ids: ['ietf', 'w3c', 'us-doj'],
     linked_mechanism_ids: ['mech-performative-niche-construction-power-ess'],
     evidence_tier: 'E4_EMPIRICAL_FORENSIC',
     steelmanned_counter_explanation:
@@ -1251,7 +1251,7 @@ export const buildNicheConstructionEquilibria = (): NicheConstructionEquilibrium
     empirical_indicator_summary:
       'Century-scale U.S. antitrust evolution (Kovacic & Shapiro 2000), historical bigness comparisons from Standard Oil to Google (Lamoreaux 2019), modern pro-enforcement synthesis (Baker 2019), and cross-Atlantic market-concentration comparison (Philippon 2019). Live Ring 2 SQLite anchor (v_antitrust_acquihire_rulings): 10 curated AI antitrust/reverse-acquihire rulings and P4.17 FTC/CMA/DOJ filings.',
     linked_ring_codes: ['3D', '2', '3B'],
-    linked_org_ids: ['microsoft', 'amazon', 'alphabet', 'openai', 'anthropic'],
+    linked_org_ids: ['microsoft', 'amazon', 'alphabet', 'openai', 'anthropic', 'us-doj', 'ftc', 'european-commission'],
     linked_mechanism_ids: [
       'mech-performative-niche-construction-power-ess',
       'mech-founder-concentration-governance-drift'
@@ -1310,7 +1310,7 @@ export const buildNicheConstructionEquilibria = (): NicheConstructionEquilibrium
     empirical_indicator_summary:
       'arXiv 20-year preprint commons record (Ginsparg 2011), PyTorch imperative tensor library (Paszke et al. 2019), methodological ML scholarship critique (Lipton & Steinhardt 2019), Hugging Face Transformers library (Wolf et al. 2020), and multi-scenario HELM evaluation framework (Liang et al. 2023).',
     linked_ring_codes: ['3D', '1A', '4'],
-    linked_org_ids: ['huggingface', 'meta-ai'],
+    linked_org_ids: ['huggingface', 'meta-ai', 'arxiv', 'stanford-crfm', 'linux-foundation'],
     linked_mechanism_ids: ['mech-performative-niche-construction-power-ess'],
     evidence_tier: 'E4_EMPIRICAL_FORENSIC',
     steelmanned_counter_explanation:
@@ -1399,7 +1399,7 @@ export const buildNicheConstructionEquilibria = (): NicheConstructionEquilibrium
     empirical_indicator_summary:
       'Commons-based peer-production theory (Benkler 2002), private-collective innovation model (von Hippel & von Krogh 2003), empirical governance comparison of open vs. gated OSS communities (Shah 2006), and global economic valuation estimating massive supply-side/demand-side value embedded in widely used OSS packages (Hoffmann et al. 2024).',
     linked_ring_codes: ['3D', '1B', '2'],
-    linked_org_ids: [],
+    linked_org_ids: ['linux-foundation'],
     linked_mechanism_ids: ['mech-performative-niche-construction-power-ess'],
     evidence_tier: 'E4_EMPIRICAL_FORENSIC',
     steelmanned_counter_explanation:
@@ -1427,7 +1427,7 @@ export const buildNicheConstructionEquilibria = (): NicheConstructionEquilibrium
     empirical_indicator_summary:
       'Blind science-article comparison vs. Britannica (Giles 2005), coordination-role quality evidence (Kittur & Kraut 2008), empirical slant convergence toward neutrality over revision depth (Greenstein & Zhu 2012), and longitudinal newcomer-retention decline driven by automated revert friction (Halfaker et al. 2013).',
     linked_ring_codes: ['3D', '1B'],
-    linked_org_ids: [],
+    linked_org_ids: ['wikimedia-foundation'],
     linked_mechanism_ids: ['mech-performative-niche-construction-power-ess', 'mech-slopification-to-wave3-telemetry'],
     evidence_tier: 'E4_EMPIRICAL_FORENSIC',
     steelmanned_counter_explanation:
@@ -1516,7 +1516,7 @@ export const buildNicheConstructionEquilibria = (): NicheConstructionEquilibrium
     empirical_indicator_summary:
       'Institutional neoliberal regime theory (Keohane 1984; empty OA authorships fallback), self-enforcing environmental-agreement game theory (Barrett 1994), Montreal Protocol voluntary/regulatory empirical decomposition (Murdoch & Sandler 1997), polycentric climate governance (Ostrom 2010), and nuclear non-proliferation causal review (Sagan 2011).',
     linked_ring_codes: ['3D', '3', '4'],
-    linked_org_ids: [],
+    linked_org_ids: ['iaea', 'cern', 'un-ga'],
     linked_mechanism_ids: ['mech-performative-niche-construction-power-ess'],
     evidence_tier: 'E3_LEGAL_REGULATORY_RECORD',
     steelmanned_counter_explanation:
@@ -1545,7 +1545,7 @@ export const buildNicheConstructionEquilibria = (): NicheConstructionEquilibrium
     empirical_indicator_summary:
       'Increasing-returns economic geography (Krugman 1991), modern industrial-policy empirical revival (Juhász, Lane & Rodrik 2024), global semiconductor industrial-policy audit (Goldberg et al. 2024), and weaponized network interdependence (Farrell & Newman 2019). Live Ring 3A SQLite anchor (v_china_parallel_stack_audit): 19-node hardware SPOF DAG.',
     linked_ring_codes: ['3D', '2', '3'],
-    linked_org_ids: ['tsmc', 'asml', 'nvidia', 'huawei'],
+    linked_org_ids: ['tsmc', 'asml', 'nvidia', 'huawei', 'smic', 'cxmt'],
     linked_mechanism_ids: ['mech-spof-geopolitics-vs-defense-floor', 'mech-performative-niche-construction-power-ess'],
     evidence_tier: 'E4_EMPIRICAL_FORENSIC',
     steelmanned_counter_explanation:
@@ -1573,7 +1573,17 @@ export const buildNicheConstructionEquilibria = (): NicheConstructionEquilibrium
     empirical_indicator_summary:
       'Hardware-level neural-network training verification framework (Shavit 2023), frontier AI regulatory architecture proposals (Anderljung et al. 2023), compute-governance bottleneck analysis (Sastry et al. 2024), and cooperation-feasibility assessment (Askell et al. 2019). Live Ring 3B SQLite cross-ref (v_figure_stance_shifts): safety_vs_speed 6/18 reversed_or_diverged, regulatory_posture 5/11 reversed_or_diverged.',
     linked_ring_codes: ['3D', '3B', '4'],
-    linked_org_ids: ['openai', 'anthropic', 'google-deepmind', 'meta-ai', 'xai'],
+    linked_org_ids: [
+      'openai',
+      'anthropic',
+      'google-deepmind',
+      'meta-ai',
+      'xai',
+      'uk-aisi',
+      'nist',
+      'european-commission',
+      'un-ga'
+    ],
     linked_mechanism_ids: [
       'mech-performative-niche-construction-power-ess',
       'mech-founder-concentration-governance-drift'

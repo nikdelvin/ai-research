@@ -3160,3 +3160,66 @@
   founded_year: 2004
   official_urls:
     - "https://clinicaltrials.gov/study/NCT06094205"
+
+- id: linux-foundation
+  name: "The Linux Foundation"
+  org_type: open_collective
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2000
+  official_urls:
+    - "https://www.linuxfoundation.org/"
+
+- id: wikimedia-foundation
+  name: "Wikimedia Foundation"
+  org_type: open_collective
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2003
+  official_urls:
+    - "https://wikimediafoundation.org/"
+
+- id: ietf
+  name: "Internet Engineering Task Force (IETF)"
+  org_type: open_collective
+  country_iso2: GLOBAL
+  sec_cik: null
+  founded_year: 1986
+  official_urls:
+    - "https://www.ietf.org/"
+
+- id: w3c
+  name: "World Wide Web Consortium (W3C)"
+  org_type: open_collective
+  country_iso2: GLOBAL
+  sec_cik: null
+  founded_year: 1994
+  official_urls:
+    - "https://www.w3.org/"
+
+- id: iaea
+  name: "International Atomic Energy Agency (IAEA)"
+  org_type: sovereign
+  country_iso2: GLOBAL
+  sec_cik: null
+  founded_year: 1957
+  official_urls:
+    - "https://www.iaea.org/"
+
+- id: cern
+  name: "European Organization for Nuclear Research (CERN)"
+  org_type: academic
+  country_iso2: CH
+  sec_cik: null
+  founded_year: 1954
+  official_urls:
+    - "https://home.cern/"
+
+- id: arxiv
+  name: "arXiv (Cornell University)"
+  org_type: academic
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1991
+  official_urls:
+    - "https://arxiv.org/"
