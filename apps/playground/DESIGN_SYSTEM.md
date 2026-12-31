@@ -1,6 +1,6 @@
 # `DESIGN_SYSTEM.md` — Phase 12 Obsidian Telemetry HUD Specification
 
-> **Binding UI Contract for `P12.01–P12.16`**: Every autonomous or interactive Phase 12 step building `apps/playground/` MUST follow this architecture, token system, routing contract, and 5-band lens anatomy verbatim. Zero external CDN dependencies, zero local workstation paths, and zero runtime backend services.
+> **Binding UI Contract for `P12.01–P12.16`**: Every autonomous or interactive Phase 12 step building `apps/playground/` MUST follow this architecture, token system, routing contract, 5-band lens anatomy, and **§7 Editorial Voice & Copy Density Contract** verbatim. Zero external CDN dependencies, zero local workstation paths, and zero runtime backend services.
 
 ---
 
@@ -215,3 +215,39 @@ Lens 15 MUST function as the full **Research Operations & Corpus Telemetry Obser
 | **7** | **Agentic Compute, Tokens, Cost Proxy & Hybrid Weekly Quota** | `data/methodology/sessions.jsonl`, `data/methodology/phase-metrics.jsonl`, `.cache/phase-runner/quota-log.jsonl` | Active vs. idle hours under `60s`/`180s`/`300s` turn-gap sensitivity toggles, input/output/cache-read token totals, API-cost-proxy bands, hybrid `gemini-weekly` observed gate deltas (`%/tick`, avg min/tick, skip counts, remaining usable headroom above safety floor) | `84` live gate ticks / `23.77h` (`0` `skip_quota`) · `0.589%/tick` · `17.1 min/tick` · `26.53%` remaining (`24.53%` usable above `2.0%` floor) at last snapshot |
 
 > **Zero-PII & Clean-Room Rule for Lens 15**: All 7 pillars MUST store strictly anonymized aggregate numeric counts, histograms, and curated editorial decisions (hashed `sess-<hex>` IDs, integer counts, byte totals, percentages). Raw URLs, local workstation paths, email addresses, recipient identifiers, unhashed UUIDs, raw prompts, secrets, and raw `.cache/` blobs MUST NEVER be written to tracked `data/methodology/` files or emitted into `apps/playground/` client slices. When extracting `quota-log.jsonl`, match ticks strictly by timestamp and bucket fractions (note that `state.json` uses `active_phase` without `active_step_id`, so raw gate lines may carry `null` phase/step metadata).
+
+---
+
+## 7. Editorial Voice & Copy Density Contract (Zero-Fluff Scientific Telemetry)
+
+### 7.1 Core Principle: Compact Yet Detailed
+
+Every visible string across `/` and `/lens/01-progress` … `/lens/15-methodology` MUST read as **telegraphic, high-signal, data-centric scientific telemetry** — zero filler, zero essay prose, zero "text for the sake of text".
+
+- **Cut *verbiage*, never *precision***: Preserve exact figures, units, sample sizes (`n`), time windows, uncertainty intervals (`95% CrI`, `p`, `R²`, Brier scores, `Δ_hype`), and `source_id` / view tags.
+- **Prefer structured density over paragraphs**: Encode detail in numeric chips, key-value badges, compact tables, inline `·`-separated telemetry tags, and interactive tooltips rather than explanatory sentences.
+
+### 7.2 Hard Copy Budgets per UI Slot
+
+| UI Slot | Max Budget | Required Content & Format |
+| :--- | :--- | :--- |
+| **Lens Header Thesis** (`§6.2` Band 1) | `1` sentence · `<= 22 words` | Headline empirical finding + numeric anchor (never *"This lens explores…"*) |
+| **KPI Card Sub-label** (`§6.2` Band 2) | `<= 8 words` | Delta, CI/range, `n`, or timeframe — zero filler prose |
+| **Chart Subtitle & Callouts** (`§6.2` Band 3) | `1` line · `<= 16 words` | Variables, units, `n`, and window; defer point-level notes to tooltips/annotations |
+| **Evidence Table Cells & Notes** (`§6.2` Band 4) | `<= 15 words`/cell | Scannable fragments; move long citations, formulas, or quotes into expandable drawers/popovers |
+| **Counter-Evidence / Limitations Drawer** (`§6.2` Band 5) | `3–5` bullets · `1–2` tight sentences/bullet | Structured strictly as `[Counter-Evidence / Caveat] → [Quantitative Anchor] → [Impact]` (never multi-paragraph essays) |
+| **Executive Overview (`/`) & Lens Cards** | `1` line · `<= 14 words` + `2–3` chips | Empirical hook paired with live numeric telemetry chips |
+
+### 7.3 Forbidden Copy Anti-Patterns
+
+1. **Meta-narration & filler openers**: Ban *"In this chart we can see…"*, *"This section provides an overview of…"*, *"It is important to note that…"*, *"In order to understand…"*, and *"As shown above…"*.
+2. **Narrative redundancy**: Never restate in prose numbers already visible in an adjacent KPI strip, table column, or chart legend.
+3. **Unanchored qualitative adjectives**: Ban *"massive"*, *"dramatic"*, *"significant"*, *"rapid"*, *"huge"*, or *"negligible"* unless paired inline with an exact value, ratio, delta, or statistical threshold.
+4. **Explaining the obvious**: Never narrate basic chart mechanics (e.g., *"Hover over bars to see values"*), textbook definitions, or units already shown on axes/legends.
+
+### 7.4 Format Contrast *(Illustrative Format Only — Non-Canonical)*
+
+> Values below (`X`, `Y%`, `n=N`) are **format placeholders only**, not canonical dataset figures.
+
+- **❌ Verbose (Rejected)**: *"In this section, we explore how unit economics evolved over recent years. It is important to note that costs experienced a dramatic decline, which can be clearly seen in the chart below when comparing the baseline cohort to newer systems."*
+- **✅ Telemetry (Required)**: *"Median unit cost fell `−Y%` (`$A → $B`, `95% CI [L, U]`, `n=N`, `T1–T2`) · constant-quality parity · `v_example_view`."*
