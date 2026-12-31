@@ -370,5 +370,119 @@
       "ROADMAP.md"
     ],
     "user_override_applied": false
+  },
+  {
+    "step_id": "P12.04",
+    "phase": 12,
+    "recorded_at": "2026-12-31T08:35:00Z",
+    "question_id": "P12.04-Q1",
+    "topic": "Canonical Economics Slice Scope, analyzeRing1a() Reuse & Locked db-builder.ts View Count",
+    "question": "Should Lens 3 (/lens/03-economics) add a new SQL view to packages/cli/src/db-builder.ts, swap LENSES[2].primaryViews[0] away from v_gpu_spot_depreciation, or reuse analyzeRing1a(dbPath) + read-only bun:sqlite while keeping db-builder.ts untouched at 86 SQL / 87 JSON views?",
+    "options": [
+      "(Recommended) Keep packages/cli/src/db-builder.ts untouched at 86 SQL / 87 JSON views (0 churn to pipeline.test.ts or DESIGN_SYSTEM.md). Build apps/playground/src/data/builders/economics.ts reusing analyzeRing1a(dbPath) alongside read-only bun:sqlite (closed in finally) across models UNION ALL models_tier2, evals, pricing_perf, composites, human_ai_bandwidth, and sources (src-hf-card-*) to emit apps/playground/src/data/generated/economics.json (<= 256,000 B, ~115-155 KB). Flip LENSES[2] (03-economics) to status: 'live', retaining primaryViews: ['v_gpu_spot_depreciation', 'v_benchmark_catalog', 'analyze:ring1a'] so Overview's primaryViewRows: 295 stays stable while deferring full GPU cloud/secondary depreciation modeling to Lens 6 (/lens/06-macro).",
+      "Modify packages/cli/src/db-builder.ts to add a new economics SQL view #87, churning locked view-count tests in pipeline.test.ts and Phase 6-11 docs.",
+      "Duplicate GPU depreciation calculators from Lens 6 into Lens 3 or re-implement deflation/proliferation math separately instead of reusing analyzeRing1a()."
+    ],
+    "recommended_option": "(Recommended) Keep packages/cli/src/db-builder.ts untouched at 86 SQL / 87 JSON views (0 churn to pipeline.test.ts or DESIGN_SYSTEM.md). Build apps/playground/src/data/builders/economics.ts reusing analyzeRing1a(dbPath) alongside read-only bun:sqlite (closed in finally) across models UNION ALL models_tier2, evals, pricing_perf, composites, human_ai_bandwidth, and sources (src-hf-card-*) to emit apps/playground/src/data/generated/economics.json (<= 256,000 B, ~115-155 KB). Flip LENSES[2] (03-economics) to status: 'live', retaining primaryViews: ['v_gpu_spot_depreciation', 'v_benchmark_catalog', 'analyze:ring1a'] so Overview's primaryViewRows: 295 stays stable while deferring full GPU cloud/secondary depreciation modeling to Lens 6 (/lens/06-macro).",
+    "chosen_option": "(Recommended) Keep packages/cli/src/db-builder.ts untouched at 86 SQL / 87 JSON views (0 churn to pipeline.test.ts or DESIGN_SYSTEM.md). Build apps/playground/src/data/builders/economics.ts reusing analyzeRing1a(dbPath) alongside read-only bun:sqlite (closed in finally) across models UNION ALL models_tier2, evals, pricing_perf, composites, human_ai_bandwidth, and sources (src-hf-card-*) to emit apps/playground/src/data/generated/economics.json (<= 256,000 B, ~115-155 KB). Flip LENSES[2] (03-economics) to status: 'live', retaining primaryViews: ['v_gpu_spot_depreciation', 'v_benchmark_catalog', 'analyze:ring1a'] so Overview's primaryViewRows: 295 stays stable while deferring full GPU cloud/secondary depreciation modeling to Lens 6 (/lens/06-macro).",
+    "rationale": "Mirrors the proven P12.02-P12.03 pattern by leaving all locked Phase 1-11 SQL view counts untouched, guaranteeing exact 1:1 numerical agreement with analyzeRing1a() (content/eras/epoch-0-to-4-validation.md), and keeping Overview's primaryViews[0] link stable while keeping Ring 2 GPU depreciation modeling cleanly scoped to Lens 6.",
+    "reversibility": "moderate",
+    "affected_files": [
+      "apps/playground/src/data/builders/economics.ts",
+      "apps/playground/scripts/build-data.ts",
+      "apps/playground/src/config/lenses.ts"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P12.04",
+    "phase": 12,
+    "recorded_at": "2026-12-31T08:35:00Z",
+    "question_id": "P12.04-Q2",
+    "topic": "Unit-Safe Pareto Frontier Scope ($/task vs $/suite vs Tokens/task vs 2*N_active*T FLOPs/task) & Zero-Cost / Undisclosed-Active Guards",
+    "question": "How should Lens 3 model Score vs. Cost / FLOPs Pareto frontiers across 10 heterogeneous benchmarks without mixing per-task and total-suite USD units, double-counting Epoch ARC mirrors, plotting $0 rows on log axes, or miscomputing dense FLOPs for undisclosed MoEs like xai/grok-4.7?",
+    "options": [
+      "(Recommended) Implement pure TS apps/playground/src/features/economics/pareto-engine.ts + ParetoFrontierHero.tsx (client:load, heightPx=440) covering 10 canonical non-duplicate independent suites (1,212 runs, excluding 114 redundant Epoch arc-agi-1 v1 / arc-agi-2 v2 mirrors): 8 usd_per_task suites (arc-agi-1, arc-agi-2, terminal-bench-4.1, terminal-bench-4.0, swe-bench-verified, weirdml-v1, weirdml-v3, re-bench) and 2 strictly isolated usd_total_suite suites (arc-agi-3 77/77 Adapter dominance, rsi-bench frontierrsi-overall), never merging $/task and $/suite on one axis. Exclude 7 $0-cost eval rows from log-scale axes with explicit badge counts (1 TB 4.0, 1 SWE-Verified, 5 WeirdML v1). On Terminal-Bench (165 token-tagged runs across 2.1/3.0/4.0/4.1), expose Tokens/task (n=165) and strict FLOPs/task = 2 * N_active * T_tokens requiring params_active_b IS NOT NULL OR (architecture_type = 'dense' AND params_total_b IS NOT NULL) — yielding 42 exact active-parameter MoE runs (23 models, 2.72e16 -> 8.36e18 FLOPs/task) and cleanly quarantining 123 undisclosed-active runs, including 2 xai/grok-4.7 (2,100B total, null arch/active) rows. Add reference overlays for the $17/task ARC-1 human panel, Refinement scaffolds, and TB 4.1 xhigh->max saturation arrows.",
+      "Pool inference_cost_usd_per_task and inference_cost_usd_total into a single normalized USD column and include all 17 (benchmark, version) pairs including the 114 Epoch ARC mirror duplicates.",
+      "Fall back to params_total_b when params_active_b and architecture_type are null, multiplying xai/grok-4.7 (2,100B total) as if it were a dense model and inflating active FLOPs/task."
+    ],
+    "recommended_option": "(Recommended) Implement pure TS apps/playground/src/features/economics/pareto-engine.ts + ParetoFrontierHero.tsx (client:load, heightPx=440) covering 10 canonical non-duplicate independent suites (1,212 runs, excluding 114 redundant Epoch arc-agi-1 v1 / arc-agi-2 v2 mirrors): 8 usd_per_task suites (arc-agi-1, arc-agi-2, terminal-bench-4.1, terminal-bench-4.0, swe-bench-verified, weirdml-v1, weirdml-v3, re-bench) and 2 strictly isolated usd_total_suite suites (arc-agi-3 77/77 Adapter dominance, rsi-bench frontierrsi-overall), never merging $/task and $/suite on one axis. Exclude 7 $0-cost eval rows from log-scale axes with explicit badge counts (1 TB 4.0, 1 SWE-Verified, 5 WeirdML v1). On Terminal-Bench (165 token-tagged runs across 2.1/3.0/4.0/4.1), expose Tokens/task (n=165) and strict FLOPs/task = 2 * N_active * T_tokens requiring params_active_b IS NOT NULL OR (architecture_type = 'dense' AND params_total_b IS NOT NULL) — yielding 42 exact active-parameter MoE runs (23 models, 2.72e16 -> 8.36e18 FLOPs/task) and cleanly quarantining 123 undisclosed-active runs, including 2 xai/grok-4.7 (2,100B total, null arch/active) rows. Add reference overlays for the $17/task ARC-1 human panel, Refinement scaffolds, and TB 4.1 xhigh->max saturation arrows.",
+    "chosen_option": "(Recommended) Implement pure TS apps/playground/src/features/economics/pareto-engine.ts + ParetoFrontierHero.tsx (client:load, heightPx=440) covering 10 canonical non-duplicate independent suites (1,212 runs, excluding 114 redundant Epoch arc-agi-1 v1 / arc-agi-2 v2 mirrors): 8 usd_per_task suites (arc-agi-1, arc-agi-2, terminal-bench-4.1, terminal-bench-4.0, swe-bench-verified, weirdml-v1, weirdml-v3, re-bench) and 2 strictly isolated usd_total_suite suites (arc-agi-3 77/77 Adapter dominance, rsi-bench frontierrsi-overall), never merging $/task and $/suite on one axis. Exclude 7 $0-cost eval rows from log-scale axes with explicit badge counts (1 TB 4.0, 1 SWE-Verified, 5 WeirdML v1). On Terminal-Bench (165 token-tagged runs across 2.1/3.0/4.0/4.1), expose Tokens/task (n=165) and strict FLOPs/task = 2 * N_active * T_tokens requiring params_active_b IS NOT NULL OR (architecture_type = 'dense' AND params_total_b IS NOT NULL) — yielding 42 exact active-parameter MoE runs (23 models, 2.72e16 -> 8.36e18 FLOPs/task) and cleanly quarantining 123 undisclosed-active runs, including 2 xai/grok-4.7 (2,100B total, null arch/active) rows. Add reference overlays for the $17/task ARC-1 human panel, Refinement scaffolds, and TB 4.1 xhigh->max saturation arrows.",
+    "rationale": "Prevents three classic benchmarking bugs — mixing per-task and suite-total costs ($0.06 vs $7,613), double-counting Epoch mirrors of ARC Prize data, and silently treating undisclosed sparse MoEs (grok-4.7) as dense transformers in FLOPs/task accounting.",
+    "reversibility": "easy",
+    "affected_files": [
+      "apps/playground/src/data/builders/economics.ts",
+      "apps/playground/src/features/economics/pareto-engine.ts",
+      "apps/playground/src/features/economics/ParetoFrontierHero.tsx"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P12.04",
+    "phase": 12,
+    "recorded_at": "2026-12-31T08:35:00Z",
+    "question_id": "P12.04-Q3",
+    "topic": "Dual-Scope Cost-for-Constant-Capability Deflation (All-Host vs Major-Cloud) & Honest 0 / 2,598 Live Throughput/TTFT Disclosure",
+    "question": "How should Lens 3 reconcile P2.06 (LiteLLM/major-cloud) vs all-host (OpenRouter) API price deflation and fulfill SPEC.md §15.1's blended $/M tokens vs. throughput/TTFT view given that 0 / 2,598 pricing_perf rows populate throughput_tok_s or ttft_ms?",
+    "options": [
+      "(Recommended) Render CostDeflationChart.tsx (14 quarterly/snapshot dates 2023-09-30 -> 2026-12-24 x 5 ECI bands 120-160) with URL-synced ?scope=all|major toggling exact analyzeRing1a() parity (865.8x / 681.8x ECI>=120, 138.5x / 109.1x 130, 606.1x / 477.3x 140, 79.4x / 38.2x 150, 548.8x / 337.5x 160 in 9 mo). Pair with ApiEconomicsPanel.tsx (?apiView=eci|dispersion|mlperf) featuring an explicit '0 / 2,598 pricing_perf tok/s & TTFT disclosed (paywalled upstream)' honesty banner: (1) eci shows 2026-12-24 ECI vs Min Blended $/M (n=190 matched paid models, excluding 68 $0 free-tier rows, noting 90.0% median prompt-cache discount across n=677 rows); (2) dispersion shows top-20 same-day multi-host price spreads (n=232 multi-host models, 53 >= 2x, 16 >= 4x, max 15.65x mistral-small-3, 13.13x deepseek-v4.1-flash-1214); (3) mlperf shows the 9 audited human_ai_bandwidth MLPerf v6.0 & production decode/prefill/TTFT SLA anchors (DeepSeek-R1, DeepSeek-V3, gpt-oss-120b, Llama-3.1-405B) strictly without fabricating per-host speed columns.",
+      "Silently drop the throughput/TTFT sub-view or synthesize estimated tok/s / TTFT values from parameter counts, violating AGENTS.md zero-fabrication rules.",
+      "Display only the All-Host OpenRouter floor (865.8x), obscuring the Major-Cloud / First-Party comparison (681.8x / 38.2x at ECI>=150)."
+    ],
+    "recommended_option": "(Recommended) Render CostDeflationChart.tsx (14 quarterly/snapshot dates 2023-09-30 -> 2026-12-24 x 5 ECI bands 120-160) with URL-synced ?scope=all|major toggling exact analyzeRing1a() parity (865.8x / 681.8x ECI>=120, 138.5x / 109.1x 130, 606.1x / 477.3x 140, 79.4x / 38.2x 150, 548.8x / 337.5x 160 in 9 mo). Pair with ApiEconomicsPanel.tsx (?apiView=eci|dispersion|mlperf) featuring an explicit '0 / 2,598 pricing_perf tok/s & TTFT disclosed (paywalled upstream)' honesty banner: (1) eci shows 2026-12-24 ECI vs Min Blended $/M (n=190 matched paid models, excluding 68 $0 free-tier rows, noting 90.0% median prompt-cache discount across n=677 rows); (2) dispersion shows top-20 same-day multi-host price spreads (n=232 multi-host models, 53 >= 2x, 16 >= 4x, max 15.65x mistral-small-3, 13.13x deepseek-v4.1-flash-1214); (3) mlperf shows the 9 audited human_ai_bandwidth MLPerf v6.0 & production decode/prefill/TTFT SLA anchors (DeepSeek-R1, DeepSeek-V3, gpt-oss-120b, Llama-3.1-405B) strictly without fabricating per-host speed columns.",
+    "chosen_option": "(Recommended) Render CostDeflationChart.tsx (14 quarterly/snapshot dates 2023-09-30 -> 2026-12-24 x 5 ECI bands 120-160) with URL-synced ?scope=all|major toggling exact analyzeRing1a() parity (865.8x / 681.8x ECI>=120, 138.5x / 109.1x 130, 606.1x / 477.3x 140, 79.4x / 38.2x 150, 548.8x / 337.5x 160 in 9 mo). Pair with ApiEconomicsPanel.tsx (?apiView=eci|dispersion|mlperf) featuring an explicit '0 / 2,598 pricing_perf tok/s & TTFT disclosed (paywalled upstream)' honesty banner: (1) eci shows 2026-12-24 ECI vs Min Blended $/M (n=190 matched paid models, excluding 68 $0 free-tier rows, noting 90.0% median prompt-cache discount across n=677 rows); (2) dispersion shows top-20 same-day multi-host price spreads (n=232 multi-host models, 53 >= 2x, 16 >= 4x, max 15.65x mistral-small-3, 13.13x deepseek-v4.1-flash-1214); (3) mlperf shows the 9 audited human_ai_bandwidth MLPerf v6.0 & production decode/prefill/TTFT SLA anchors (DeepSeek-R1, DeepSeek-V3, gpt-oss-120b, Llama-3.1-405B) strictly without fabricating per-host speed columns.",
+    "rationale": "Reconciles OpenRouter aggregator floors with first-party/major-cloud pricing transparently, surfaces the upstream 0 / 2,598 live speed telemetry gap honestly, and repurposes real audited MLPerf v6.0 / production SLA anchors already validated in Ring 3C (human_ai_bandwidth).",
+    "reversibility": "easy",
+    "affected_files": [
+      "apps/playground/src/data/builders/economics.ts",
+      "apps/playground/src/features/economics/CostDeflationChart.tsx",
+      "apps/playground/src/features/economics/ApiEconomicsPanel.tsx"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P12.04",
+    "phase": 12,
+    "recorded_at": "2026-12-31T08:35:00Z",
+    "question_id": "P12.04-Q4",
+    "topic": "3-Stage Proliferation Lag, HF License W-Curve & 5-Band Obsidian Telemetry HUD Layout",
+    "question": "How should Lens 3 present the 3-stage proliferation lag (Closed -> Open-Weight -> Consumer/Prosumer HW), the 2026 gap re-widening U-curve, the N=410 Hugging Face SPDX license cycle, and all mandatory DESIGN_SYSTEM.md §6.2 & §7 HUD bands?",
+    "options": [
+      "(Recommended) Deliver the 5-band Obsidian Telemetry HUD (DESIGN_SYSTEM.md §6.2 & §7 copy budgets) with ProliferationLagChart.tsx (?lagView=stages|gap|licenses: 10 ECI thresholds 115-160 separating Lag 1 Any, Lag 1 OSI, Lag 2 <=36B 24GB GPU, and Lag 2 <=125B 128GB; 16 quarterly gap rows 2023-Q1 -> 2026-Q4 highlighting -5.56 -> -16.17/-18.50 re-widening; N=410 HF OSI W-curve 2018-2026) and 4-tab EconomicsEvidenceTable.tsx (?tab=pareto|deflation|pricing|proliferation, searchable/sortable, <= 15 words/cell, RFC-4180 CSV export). Band 1 LensHeader (<= 22-word thesis); Band 2 LensKpiStrip (4 cards: ECI>=120 Deflation 865.8x / 681.8x, ARC-AGI-1 Peak $0.059/task, API Speed / Spread 0% / 15.65x, Lag 1 / 24GB Total 4.3->8.0 / 12.2m); Band 5 CounterEvidenceDrawer (5 tight [Caveat] -> [Anchor] -> [Impact] bullets covering 0/2,598 live tok/s & TTFT, 123/165 undisclosed active FLOPs incl. xai/grok-4.7, $0/suite-total/mirror exclusions, 15.65x host dispersion & 90% cache-hit distortion, and U-curve proliferation + custom-license re-fragmentation).",
+      "Render only a static 2-stage Closed -> Open lag table omitting total-param <=36B/<=125B envelopes, the 2026 U-curve re-widening, and the N=410 HF license cycle."
+    ],
+    "recommended_option": "(Recommended) Deliver the 5-band Obsidian Telemetry HUD (DESIGN_SYSTEM.md §6.2 & §7 copy budgets) with ProliferationLagChart.tsx (?lagView=stages|gap|licenses: 10 ECI thresholds 115-160 separating Lag 1 Any, Lag 1 OSI, Lag 2 <=36B 24GB GPU, and Lag 2 <=125B 128GB; 16 quarterly gap rows 2023-Q1 -> 2026-Q4 highlighting -5.56 -> -16.17/-18.50 re-widening; N=410 HF OSI W-curve 2018-2026) and 4-tab EconomicsEvidenceTable.tsx (?tab=pareto|deflation|pricing|proliferation, searchable/sortable, <= 15 words/cell, RFC-4180 CSV export). Band 1 LensHeader (<= 22-word thesis); Band 2 LensKpiStrip (4 cards: ECI>=120 Deflation 865.8x / 681.8x, ARC-AGI-1 Peak $0.059/task, API Speed / Spread 0% / 15.65x, Lag 1 / 24GB Total 4.3->8.0 / 12.2m); Band 5 CounterEvidenceDrawer (5 tight [Caveat] -> [Anchor] -> [Impact] bullets covering 0/2,598 live tok/s & TTFT, 123/165 undisclosed active FLOPs incl. xai/grok-4.7, $0/suite-total/mirror exclusions, 15.65x host dispersion & 90% cache-hit distortion, and U-curve proliferation + custom-license re-fragmentation).",
+    "chosen_option": "(Recommended) Deliver the 5-band Obsidian Telemetry HUD (DESIGN_SYSTEM.md §6.2 & §7 copy budgets) with ProliferationLagChart.tsx (?lagView=stages|gap|licenses: 10 ECI thresholds 115-160 separating Lag 1 Any, Lag 1 OSI, Lag 2 <=36B 24GB GPU, and Lag 2 <=125B 128GB; 16 quarterly gap rows 2023-Q1 -> 2026-Q4 highlighting -5.56 -> -16.17/-18.50 re-widening; N=410 HF OSI W-curve 2018-2026) and 4-tab EconomicsEvidenceTable.tsx (?tab=pareto|deflation|pricing|proliferation, searchable/sortable, <= 15 words/cell, RFC-4180 CSV export). Band 1 LensHeader (<= 22-word thesis); Band 2 LensKpiStrip (4 cards: ECI>=120 Deflation 865.8x / 681.8x, ARC-AGI-1 Peak $0.059/task, API Speed / Spread 0% / 15.65x, Lag 1 / 24GB Total 4.3->8.0 / 12.2m); Band 5 CounterEvidenceDrawer (5 tight [Caveat] -> [Anchor] -> [Impact] bullets covering 0/2,598 live tok/s & TTFT, 123/165 undisclosed active FLOPs incl. xai/grok-4.7, $0/suite-total/mirror exclusions, 15.65x host dispersion & 90% cache-hit distortion, and U-curve proliferation + custom-license re-fragmentation).",
+    "rationale": "Directly encodes Paper I's empirical U-curve finding (SPEC.md §15.1 + content/eras/epoch-0-to-4-validation.md Pillar 3) alongside strict <=36B/<=125B total-parameter VRAM gating and every DESIGN_SYSTEM.md §6.2 & §7 density budget.",
+    "reversibility": "easy",
+    "affected_files": [
+      "apps/playground/src/pages/lens/03-economics.astro",
+      "apps/playground/src/features/economics/EconomicsBelowFoldDeck.tsx",
+      "apps/playground/src/features/economics/ProliferationLagChart.tsx",
+      "apps/playground/src/features/economics/EconomicsEvidenceTable.tsx",
+      "apps/playground/src/features/economics/url-state.ts"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P12.04",
+    "phase": 12,
+    "recorded_at": "2026-12-31T08:35:00Z",
+    "question_id": "P12.04-Q5",
+    "topic": "Mechanical Parity Test Suite, Pure Pareto Engine Tests & Zero-Regression Boundary",
+    "question": "What automated tests should lock P12.04 against live SQLite / analyzeRing1a() drift, unit-mixing regressions, undisclosed-active FLOPs bugs, and payload budget bloat?",
+    "options": [
+      "(Recommended) Add apps/playground/test/economics-lens.test.ts verifying: (1) LENSES[2] (03-economics) has status === 'live', primaryViews[0] === 'v_gpu_spot_depreciation', and LENSES.length === 15; (2) exact live SQLite & analyzeRing1a() parity (2,598 API pricing rows, 2,530 paid, 68 zero-cost, 0 throughput_tok_s, 0 ttft_ms, 295 v_gpu_spot_depreciation, 865.8x/681.8x ECI>=120 deflation, 1,212 canonical Pareto runs across 10 suites [8 usd_per_task, 2 usd_total_suite], 165 TB token runs, 42 exact active-param MoE FLOPs runs / 123 quarantined, 77/77 ARC-AGI-3 Adapter dominance, 232 multi-host models / max 15.65x, 677 cache-priced rows / median 0.100x, 9 MLPerf bandwidth rows, 10 proliferation thresholds, 16 quarterly gaps, 410 HF license repos / 237 OSI); (3) pure pareto-engine.ts unit tests (frontier monotonicity, $0 exclusion on log axes, costUnit isolation, xai/grok-4.7 quarantined from exact FLOPs); (4) writeGeneratedSlice() in mkdtempSync and live generated/economics.json both <= 256,000 B; (5) zero drift in packages/cli/src/db-builder.ts (86 SQL views) and apps/playground/DESIGN_SYSTEM.md. Keep data/, packages/, content/, ../portfolio, and DESIGN_SYSTEM.md byte-untouched.",
+      "Rely only on visual smoke checks without pure pareto-engine.ts or live analyzeRing1a() parity tests."
+    ],
+    "recommended_option": "(Recommended) Add apps/playground/test/economics-lens.test.ts verifying: (1) LENSES[2] (03-economics) has status === 'live', primaryViews[0] === 'v_gpu_spot_depreciation', and LENSES.length === 15; (2) exact live SQLite & analyzeRing1a() parity (2,598 API pricing rows, 2,530 paid, 68 zero-cost, 0 throughput_tok_s, 0 ttft_ms, 295 v_gpu_spot_depreciation, 865.8x/681.8x ECI>=120 deflation, 1,212 canonical Pareto runs across 10 suites [8 usd_per_task, 2 usd_total_suite], 165 TB token runs, 42 exact active-param MoE FLOPs runs / 123 quarantined, 77/77 ARC-AGI-3 Adapter dominance, 232 multi-host models / max 15.65x, 677 cache-priced rows / median 0.100x, 9 MLPerf bandwidth rows, 10 proliferation thresholds, 16 quarterly gaps, 410 HF license repos / 237 OSI); (3) pure pareto-engine.ts unit tests (frontier monotonicity, $0 exclusion on log axes, costUnit isolation, xai/grok-4.7 quarantined from exact FLOPs); (4) writeGeneratedSlice() in mkdtempSync and live generated/economics.json both <= 256,000 B; (5) zero drift in packages/cli/src/db-builder.ts (86 SQL views) and apps/playground/DESIGN_SYSTEM.md. Keep data/, packages/, content/, ../portfolio, and DESIGN_SYSTEM.md byte-untouched.",
+    "chosen_option": "(Recommended) Add apps/playground/test/economics-lens.test.ts verifying: (1) LENSES[2] (03-economics) has status === 'live', primaryViews[0] === 'v_gpu_spot_depreciation', and LENSES.length === 15; (2) exact live SQLite & analyzeRing1a() parity (2,598 API pricing rows, 2,530 paid, 68 zero-cost, 0 throughput_tok_s, 0 ttft_ms, 295 v_gpu_spot_depreciation, 865.8x/681.8x ECI>=120 deflation, 1,212 canonical Pareto runs across 10 suites [8 usd_per_task, 2 usd_total_suite], 165 TB token runs, 42 exact active-param MoE FLOPs runs / 123 quarantined, 77/77 ARC-AGI-3 Adapter dominance, 232 multi-host models / max 15.65x, 677 cache-priced rows / median 0.100x, 9 MLPerf bandwidth rows, 10 proliferation thresholds, 16 quarterly gaps, 410 HF license repos / 237 OSI); (3) pure pareto-engine.ts unit tests (frontier monotonicity, $0 exclusion on log axes, costUnit isolation, xai/grok-4.7 quarantined from exact FLOPs); (4) writeGeneratedSlice() in mkdtempSync and live generated/economics.json both <= 256,000 B; (5) zero drift in packages/cli/src/db-builder.ts (86 SQL views) and apps/playground/DESIGN_SYSTEM.md. Keep data/, packages/, content/, ../portfolio, and DESIGN_SYSTEM.md byte-untouched.",
+    "rationale": "Locks every quantitative invariant (analyzeRing1a() agreement, xai/grok-4.7 quarantine, unit isolation, <= 256,000 B ceiling, zero db-builder.ts / DESIGN_SYSTEM.md drift) mechanically in CI.",
+    "reversibility": "easy",
+    "affected_files": [
+      "apps/playground/test/economics-lens.test.ts",
+      "ROADMAP.md"
+    ],
+    "user_override_applied": false
   }
 ]
