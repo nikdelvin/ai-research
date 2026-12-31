@@ -103,9 +103,9 @@ export const LENSES: readonly LensEntry[] = [
     ringLabel: 'Ring 1A',
     paper: 'Paper I',
     stepId: 'P12.04',
-    status: 'planned',
+    status: 'live',
     hook: 'Score vs. $/task Pareto frontiers, deflation, and closed-to-consumer lag.',
-    primaryViews: ['v_gpu_spot_depreciation', 'v_chip_supply_quarterly'],
+    primaryViews: ['v_gpu_spot_depreciation', 'v_benchmark_catalog', 'analyze:ring1a'],
     featureDir: 'src/features/economics/'
   },
   {
