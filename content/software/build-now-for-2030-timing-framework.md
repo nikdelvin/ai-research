@@ -93,7 +93,7 @@ To prevent pioneer-winner survivorship bias (`AGENTS.md` §4), each `4–6` year
 
 ## 4. Six Cross-Ring Bottleneck Unlock Schedules + Macro/CapEx Digestion Boundary
 
-All six required cross-ring bottleneck tracks are anchored directly to live SQLite counts and `ai_research_preregistered` forecast probabilities (`forecasts`, `143` total / `88` preregistered):
+All six required cross-ring bottleneck tracks are anchored directly to live SQLite counts and `ai_research_preregistered` forecast probabilities (`forecasts`, `143` total / `88` preregistered at step-time P11.07; `174` total / `106` preregistered live post-P11.09):
 
 | Bottleneck Track | Live SQLite Ground Truth | Key Pre-Registered Unlock Odds (`2028–2035`) | Estimated Unlock Window | Strategic Implication |
 | :--- | :--- | :--- | :---: | :--- |
@@ -207,7 +207,7 @@ Cumulative OpenAlex `CC0-1.0` citations across `35/35` works (`0` nulls): **`115
 | 27 | `src-p1107-mlperf-inference-edge` | `dataset` | `All-Rights-Reserved` | `2025-01-01` | — | `055b67032d4b` | [source](https://mlcommons.org/benchmarks/inference-edge/) |
 | 28 | `src-p1107-w3c-webgpu` | `policy_doc` | `All-Rights-Reserved` | `2025-01-01` | — | `ddc88a718266` | [source](https://www.w3.org/TR/webgpu/) |
 | 29 | `src-p1107-w3c-webnn` | `policy_doc` | `All-Rights-Reserved` | `2025-01-01` | — | `793675784cb0` | [source](https://www.w3.org/TR/webnn/) |
-| 30 | `src-p1107-apple-coreml-docs` | `lab_blog` | `All-Rights-Reserved` | `2025-01-01` | — | `1a87a73e3f4e` | [source](https://developer.apple.com/documentation/coreml) |
+| 30 | `src-p1107-apple-coreml-docs` | `lab_blog` | `All-Rights-Reserved` | `2025-01-01` | — | `faf6f5a34186` | [source](https://developer.apple.com/documentation/coreml.md) |
 | 31 | `src-p1107-onnxruntime-docs` | `lab_blog` | `MIT` | `2025-01-01` | — | `cd1377e61873` | [source](https://onnxruntime.ai/docs/) |
 | 32 | `src-p1107-yc-rfs` | `lab_blog` | `All-Rights-Reserved` | `2025-01-01` | — | `89c2f04c7621` | [source](https://www.ycombinator.com/rfs) |
 | 33 | `src-p1107-oa-golder-tellis-1993` | `paper` | `CC0-1.0` | `1993-05-01` | 1,032 | `cbd3958f69b8` | [source](https://api.openalex.org/works/W3123704062) |

@@ -84,8 +84,8 @@ All `13` `saas-bench-pivot-*` records cite live `HTTP 200` non-SPA vendor primar
 | `freshworks` (`FRSH`) | `2026-12` | `hybrid_seat_usage` | Freshdesk seats + session-based Freddy AI Agent packs |
 | `gitlab` (`GTLB`) | `2026-12` | `hybrid_seat_usage` | DevSecOps seats bundling **`$8/$16`** included GitLab AI Credits per user/month |
 | `asana` (`ASAN`) | `2026-12` | `hybrid_seat_usage` | Credit-metered AI Studio workflow add-on amid `96%` core NDR |
-| `adobe` (`ADBE`) | `2025-02` | `hybrid_seat_usage` | Firefly web app & generative-credit tiers alongside Creative Cloud (via `news.adobe.com`) |
-| `zoom-video` (`ZM`, control) | `2026-12` | `per_seat` | **Seat-defense negative control**: bundles AI Companion at `$0` extra fee to protect renewals |
+| `adobe` (`ADBE`) | `2025-02` | `hybrid_seat_usage` | Firefly Standard (`$9.99/mo`, `2,000` video/audio credits) & Firefly Pro (`$29.99/mo`, `7,000` credits) alongside Creative Cloud (via `news.adobe.com`, Feb 2025) |
+| `zoom-video` (`ZM`, control) | `2026-12` | `hybrid_seat_usage` | **Seat-defense-to-credits transition**: shifted from earlier `$0` AI Companion bundling to rebranded **ZoomMate** (limited free `ZoomMate Basic` + paid `/user/month` tier including `2,200` AI credits/user/month) |
 | `c3-ai` (`AI`, control) | `2022-08` | `usage_consumption` | **Transition cautionary control**: Q1 FY23 vCPU/hour consumption pivot causing revenue trough |
 
 ---

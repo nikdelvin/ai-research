@@ -550,17 +550,17 @@ export const PRICING_PIVOT_SPECS: readonly PricingPivotSpec[] = [
     periodEndDate: '2026-12-30',
     eraClass: 'ai_era',
     segment: 'b2b_web_saas',
-    pricingModelType: 'per_seat',
+    pricingModelType: 'hybrid_seat_usage',
     sourceId: 'src-p1102-zoom-ai-defense',
     slug: 'p1102-zoom-ai-defense',
     url: 'https://www.zoom.com/en/products/ai-assistant/',
-    title: 'Zoom AI Assistant / Companion — Bundled $0 Seat-Defense Control',
+    title: 'Zoom ZoomMate AI Teammate — Basic Included Tier & Credit-Metered Paid Plan (2,200 AI Credits/User/Mo)',
     authorsOrOrg: 'Zoom Communications, Inc.',
     publishedAt: '2026-12-30',
     licenseSpdx: 'All-Rights-Reserved',
-    expectedPattern: /zoom|ai|assistant|teammate/i,
+    expectedPattern: /zoommate|2,200 (?:ai )?credits|credits \/user per month/i,
     notes:
-      'Seat-defense negative control: bundles AI Companion capabilities at zero extra seat surcharge in paid plans to defend core renewal rather than launching standalone metered credits.'
+      'Transition from earlier bundled $0 AI Companion seat-defense posture to rebranded ZoomMate: limited free ZoomMate Basic included with Workplace Basic alongside paid /user/month tier including 2,200 recurring AI credits per user/month.'
   },
   {
     snapshotId: 'saas-bench-pivot-c3ai-consumption-2022-08',
@@ -593,14 +593,14 @@ export const PRICING_PIVOT_SPECS: readonly PricingPivotSpec[] = [
     pricingModelType: 'hybrid_seat_usage',
     sourceId: 'src-p1102-adobe-firefly-news',
     slug: 'p1102-adobe-firefly-news',
-    url: 'https://news.adobe.com/news/2025/02/adobe-firefly-web-app',
+    url: 'https://news.adobe.com/news/2025/02/firefly-web-app-commercially-safe',
     title: 'Adobe Newsroom — Firefly Web App & Generative-Credit Subscription Tiers (Feb 2025)',
     authorsOrOrg: 'Adobe Inc.',
     publishedAt: '2025-02-12',
     licenseSpdx: 'All-Rights-Reserved',
-    expectedPattern: /adobe|firefly|newsroom/i,
+    expectedPattern: /firefly standard|firefly pro|2,000 video\/audio credits|\$9\.99/i,
     notes:
-      'Open newsroom primary (replacing WAF-403 helpx.adobe.com): tracks Creative Cloud hybrid transition adding standalone generative-credit tiers alongside core seat subscriptions.'
+      'Open newsroom primary (Feb 12, 2025, replacing WAF-403 helpx.adobe.com): tracks Creative Cloud hybrid transition adding standalone Firefly Standard ($9.99/mo, 2,000 video/audio credits) and Firefly Pro ($29.99/mo, 7,000 credits) tiers alongside core seat subscriptions.'
   }
 ]
 
@@ -1145,16 +1145,38 @@ export const parseBenchmarkitMetrics = (
  */
 export const extractPricingPivotMetadata = (
   html: string,
-  expectedPattern: RegExp
+  expectedPattern: RegExp,
+  sourceUrl?: string
 ): { readonly textLength: number; readonly matchedToken: string | null } => {
+  const canonMatch =
+    html.match(/<link[^>]+rel=["']canonical["'][^>]+href=["']([^"']+)["']/i) ??
+    html.match(/<link[^>]+href=["']([^"']+)["'][^>]+rel=["']canonical["']/i)
+  const canonHref = canonMatch?.[1]?.trim()
+  if (canonHref) {
+    let canonPathname: string | null = null
+    try {
+      canonPathname = new URL(canonHref, sourceUrl ?? 'https://example.invalid').pathname.replace(/\/+$/, '') || '/'
+    } catch {
+      canonPathname = null
+    }
+    if (canonPathname === '/') {
+      throw new Error(`Pricing pivot page silently redirected to root canonical "${canonHref}"`)
+    }
+  }
+  if (/Newsroom\s*-\s*Homepage/i.test(html)) {
+    throw new Error('Pricing pivot page returned Adobe Newsroom homepage stub instead of article')
+  }
   const t = stripHtmlText(html)
   if (t.length < 200) {
     throw new Error(`Pricing pivot page too short (${t.length} chars) — possible SPA shell or block`)
   }
   const m = t.match(expectedPattern)
+  if (!m) {
+    throw new Error(`Pricing pivot page missing expected commercial marker ${String(expectedPattern)}`)
+  }
   return {
     textLength: t.length,
-    matchedToken: m?.[0] ?? null
+    matchedToken: m[0] ?? null
   }
 }
 
@@ -1898,7 +1920,7 @@ export const createSaasBenchmarksPivotsAdapter = (): SyncAdapter => ({
         timeoutMs: 35_000,
         signal: ctx.signal
       })
-      const meta = extractPricingPivotMetadata(res.text(), spec.expectedPattern)
+      const meta = extractPricingPivotMetadata(res.text(), spec.expectedPattern, spec.url)
       sources.push({
         source_id: spec.sourceId,
         source_kind: 'policy_doc',

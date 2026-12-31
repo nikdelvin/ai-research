@@ -11,11 +11,11 @@
 | **Kind** | `lab_blog` |
 | **Authors / Organization** | Apple Inc. |
 | **Published** | `2025-01-01` |
-| **Captured** | `2026-12-30T22:47:35.458Z` |
-| **Canonical URL** | https://developer.apple.com/documentation/coreml |
+| **Captured** | `2026-12-31T04:27:52.976Z` |
+| **Canonical URL** | https://developer.apple.com/documentation/coreml.md |
 | **License SPDX** | `All-Rights-Reserved` |
 | **Storage Mode** | `structured_digest_only` |
-| **Content SHA-256** | `1a87a73e3f4e647a8300c4582d338faf1dd37e400986d395216a305313cc458f` |
+| **Content SHA-256** | `faf6f5a3418634937fc1d7d25b6caf759fb34200d623488912b255d52ee762af` |
 | **Capture Verification** | Verified against cached raw artifact SHA-256. |
 | **Citations / Velocity** | N/A (non-paper) |
 

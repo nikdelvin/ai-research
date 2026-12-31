@@ -110,6 +110,8 @@ export interface SyncContext {
   readonly prisma: PrismaTracker
   readonly env: Readonly<Record<string, string | undefined>>
   readonly signal?: AbortSignal
+  readonly mode?: CacheMode
+  readonly now?: Date
 }
 
 export interface AdapterRunOutput {
@@ -344,7 +346,9 @@ export const runAdapter = async (adapter: SyncAdapter, options: RunAdapterOption
     aliases,
     prisma,
     env,
-    signal: options.signal
+    signal: options.signal,
+    mode: options.mode ?? 'cache-first-today',
+    now: startedAt
   })
 
   if (output.databasesQueried) {

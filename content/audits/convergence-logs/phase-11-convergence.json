@@ -1,0 +1,82 @@
+[
+  {
+    "phase": 11,
+    "round": 1,
+    "recorded_at": "2026-12-31T04:31:31.305Z",
+    "checks_run": [
+      "V01-ci-full",
+      "V02-offline-adapter-replay",
+      "V03-all-epistemic-inventories-zero-gap",
+      "V04-sqlite-integrity",
+      "V05-sql-views-and-fts5",
+      "V06-zero-orphan-source-md",
+      "V07-zero-broken-relative-links",
+      "V08-zero-encoding-and-control-chars",
+      "V09-sha-and-provenance-hygiene",
+      "V10-zero-unlinked-digests",
+      "V11-workspace-and-secret-hygiene",
+      "V12-fair-and-doc-version-sync",
+      "L1-raw-cache-and-primary-truth",
+      "L2-cross-ring-reconciliation-and-math",
+      "L3-temporal-legal-security-goldwater"
+    ],
+    "defects_found_count": 5,
+    "defects_fixed_count": 5,
+    "consecutive_zero_rounds": 0,
+    "defects": [
+      {
+        "id": "D1",
+        "severity": "HIGH",
+        "category": "p1102_adobe_firefly_silent_homepage_redirect",
+        "file": "packages/pipeline/src/adapters/saas-benchmarks-pivots.ts",
+        "detail": "src-p1102-adobe-firefly-news (.cache/raw/saas-benchmarks-web/2026-12-30/p1102-adobe-firefly-news-442498a6.html, 14,882 B, vis=1,595, SHA b1d03f33c852, https://news.adobe.com/news/2025/02/adobe-firefly-web-app) silently served the Dec 9, 2026 Adobe Newsroom homepage (<title>Adobe Newsroom</title>, rel=\"canonical\": https://news.adobe.com/, meta description 'Content as a Service v3 - Newsroom - Homepage - cHTML-Prod - Wednesday, December 9, 2026 at 13:11', generative credit: false, 2025: false; its sole 'firefly' hit is a Fast Company awards bullet). Weak expectedPattern /adobe|firefly|newsroom/i at saas-benchmarks-pivots.ts:601 lacked an anti-root rel=\"canonical\" guard and leaked '[Verified HTTP-200 token=Adobe, textLen=1595]' into data/software/saas-market-panel.jsonl:407 and content/software/post-ai-software-equilibrium-and-strategy.md:175.",
+        "proposed_fix": "Preserve source_id 'src-p1102-adobe-firefly-news' and snapshot_id 'saas-bench-pivot-adobe-firefly-2025-02'. Replace URL in saas-benchmarks-pivots.ts:596 with a body-verified authentic Feb 2025 Adobe Firefly web app / generative-credit announcement (live news.adobe.com/news/news-details/2025/... or Wayback id_ capture containing 'Firefly' AND 'generative credit'/'Standard'/'Pro' and rejecting 'Newsroom - Homepage'). Tighten expectedPattern and add an anti-root rel=\"canonical\" redirect guard in saas-benchmarks-pivots.ts plus regression test in packages/pipeline/test/saas-benchmarks-pivots.test.ts. Re-cache & recompute SHA-256, update data/observations/sources.jsonl:3625 and data/software/saas-market-panel.jsonl:407 notes, regenerate content/sources/digests/p1102-adobe-firefly-news.md via phase11-cards, update content/software/post-ai-software-equilibrium-and-strategy.md:175, and refresh content/audits/phase11-coverage-inventory.md via bun run inventory:phase11 --write.",
+        "fixed": true,
+        "root_cause_fix": "Replaced URL for src-p1102-adobe-firefly-news in packages/pipeline/src/adapters/saas-benchmarks-pivots.ts with authentic Feb 12, 2025 Adobe Newsroom announcement https://news.adobe.com/news/2025/02/firefly-web-app-commercially-safe (HTTP 200, 20,635 B, SHA d3efe2b8ad279c7d1f674181e68a0bd0450fe9680da81d3f3b99bf12a19010bf, Firefly Standard $9.99/mo 2,000 video/audio credits & Firefly Pro $29.99/mo 7,000 credits); deleted obsolete Dec 2026 homepage cache; tightened expectedPattern to /firefly standard|firefly pro|2,000 video\\/audio credits|\\$9\\.99/i; hardened extractPricingPivotMetadata() with anti-root rel=canonical redirect guard, Newsroom-Homepage rejection, and mandatory expectedPattern match; synced sources.jsonl, saas-market-panel.jsonl, digest p1102-adobe-firefly-news.md, post-ai-software-equilibrium-and-strategy.md, saas-retention-valuation-and-pricing-pivots.md, and phase11-coverage-inventory.md; locked via saas-benchmarks-pivots.test.ts."
+      },
+      {
+        "id": "D2",
+        "severity": "HIGH",
+        "category": "p1106_p1107_apple_dev_empty_js_shells",
+        "file": "packages/pipeline/src/adapters/post-ai-archetypes.ts",
+        "detail": "Both src-p1106-apple-silicon-dev (18,302 B, vis=264, packages/pipeline/src/adapters/post-ai-archetypes.ts:378-388) and src-p1107-apple-coreml-docs (18,108 B, vis=258, packages/pipeline/src/adapters/platform-timing-framework.ts:523-533) cached empty JavaScript-only Apple Developer Documentation shells ('This page requires JavaScript... Automated tools and assistive tools: A Markdown version of the page content is available: View Markdown'). Cached HTML directly exposes official Markdown endpoints (https://developer.apple.com/documentation/apple-silicon.md and symmetrically coreml.md).",
+        "proposed_fix": "Preserve both source_ids intact (594 Phase 11 / 4,177 global / dup_urls === 4). Update post-ai-archetypes.ts:378-388 and platform-timing-framework.ts:523-533 to fetch Apple's official documented .md endpoints (https://developer.apple.com/documentation/apple-silicon.md and https://developer.apple.com/documentation/coreml.md, or verified non-JS official Apple primary if either returns non-200) with extension: 'md' and storage_mode: 'structured_digest_only' (no verbatim open-card mirroring). Add an anti-JS-shell guard (reject /This page requires JavaScript/i, require >= 400 substantive visible chars) in both adapters plus unit regression tests in packages/pipeline/test/{post-ai-archetypes,platform-timing-framework}.test.ts. Re-cache & recompute SHA-256, update data/observations/sources.jsonl, regenerate both digests via phase11-cards, update cited URLs in content/software/{post-ai-product-archetype-matrix,build-now-for-2030-timing-framework}.md if listed, and refresh content/audits/phase11-coverage-inventory.md via --write.",
+        "fixed": true,
+        "root_cause_fix": "Switched src-p1106-apple-silicon-dev (packages/pipeline/src/adapters/post-ai-archetypes.ts) and src-p1107-apple-coreml-docs (packages/pipeline/src/adapters/platform-timing-framework.ts) to official Apple Markdown endpoints https://developer.apple.com/documentation/apple-silicon.md (5,337 B, SHA 0af69f2eb7904986a48263bb1d5bf43d575f22483e879f8d355ad140b0306eed) and https://developer.apple.com/documentation/coreml.md (13,687 B, SHA faf6f5a3418634937fc1d7d25b6caf759fb34200d623488912b255d52ee762af) with extension md, text/markdown Accept header, requiredSubstrings, and structured_digest_only retained; deleted obsolete JS-shell caches; added anti-JS-shell and >=400 visible-char guards in parseArchetypePrimaryDocProof() and parseTimingPrimaryDocProof() with regression tests in both .test.ts files; synced sources.jsonl, regenerated both digests, updated SHA/URL references in post-ai-product-archetype-matrix.md and build-now-for-2030-timing-framework.md, and refreshed phase11-coverage-inventory.md."
+      },
+      {
+        "id": "D3",
+        "severity": "HIGH",
+        "category": "litellm_history_wall_clock_offline_cache_miss",
+        "file": "packages/pipeline/src/adapters/litellm-history.ts",
+        "detail": "V02-offline-adapter-replay failed (90/91 passed, 1 failed): litellm-history threw CacheMissError for https://api.github.com/repos/BerriAI/litellm/commits?path=model_prices_and_context_window.json&until=2026-12-31T23%3A59%3A59Z&per_page=1. resolveFutureQuarterlyCommits() (packages/pipeline/src/adapters/litellm-history.ts:623-679,701-711) reads wall-clock new Date().toISOString().slice(0, 10) unconditionally even in ctx.mode === 'offline'. When UTC rolled to 2026-12-31 (> lastPinned.date = '2026-12-24'), 2026-Q4 entered futureTargets and broke offline replay repo-wide.",
+        "proposed_fix": "Inside resolveFutureQuarterlyCommits() or its callsite at litellm-history.ts:703, catch CacheMissError strictly when ctx.mode === 'offline' and break/skip uncached future quarters (preserving replay of any already-cached future quarters and leaving live/refresh discovery unchanged). Do NOT modify pricing_perf or lastPinned. Add a deterministic regression test in packages/pipeline/test/litellm-history.test.ts confirming offline replay on 2026-12-31 and 2027-04-01 succeeds with 0 diffs and 0 CacheMissErrors.",
+        "fixed": true,
+        "root_cause_fix": "Added optional mode/now fields to SyncContext (packages/pipeline/src/index.ts), updated litellm-history.ts to read (ctx.now ?? new Date()) and catch CacheMissError inside resolveFutureQuarterlyCommits() so offline replay skips uncached wall-clock future quarters without mutating LITELLM_PINNED_QUARTERLY_SNAPSHOTS or pricing-perf.jsonl; added 2026-12-31 and 2027-04-01 offline replay regression tests in packages/pipeline/test/litellm-history.test.ts; V02 now passes 90/90 zero-auth adapters (0 diffs, 0 staged files; 1 env-gated artificial-analysis requires ARTIFICIAL_ANALYSIS_API_KEY)."
+      },
+      {
+        "id": "D4",
+        "severity": "MEDIUM",
+        "category": "p1102_zoom_ai_defense_stale_framing_vs_zoommate_credits",
+        "file": "packages/pipeline/src/adapters/saas-benchmarks-pivots.ts",
+        "detail": "src-p1102-zoom-ai-defense (https://www.zoom.com/en/products/ai-assistant/, SHA b7a5a186a663, captured 2026-12-30, vis=26,275) is described in sources.jsonl, data/software/saas-market-panel.jsonl:664, content/software/saas-retention-valuation-and-pricing-pivots.md:88, and content/software/post-ai-software-equilibrium-and-strategy.md:187 as 'bundles AI Companion capabilities at zero extra seat surcharge in paid plans ... rather than launching standalone metered credits', yet the cached 2026-12-30 HTML has 0 mentions of 'Companion' and shows rebranded ZoomMate (ZoomMate Basic free limited tier: 3 hosted meetings / 20 queries/mo + paid ZoomMate /user/month including 2,200 AI credits /user per month). saas-benchmarks-pivots.ts:561 used weak expectedPattern /zoom|ai|assistant|teammate/i.",
+        "proposed_fix": "Preserve source_id 'src-p1102-zoom-ai-defense' and snapshot_id 'saas-bench-pivot-zoom-bundled-defense-2026-12'. Align title, ai_pricing_shift_notes, and pricingModelType ('hybrid_seat_usage' on this period_kind='benchmark_cohort' row so v_saas_equilibrium_panel annual per_seat cohort remains untouched) with the live 2026-12 cached ZoomMate credit-metered source — or swap URL to a body-verified Wayback id_ snapshot of Zoom's $0 AI Companion announcement while documenting the 2026 ZoomMate credit transition in prose. Tighten expectedPattern in saas-benchmarks-pivots.ts:561, regenerate content/sources/digests/p1102-zoom-ai-defense.md via phase11-cards, sync saas-retention-valuation-and-pricing-pivots.md:88, post-ai-software-equilibrium-and-strategy.md:187, data/synthesis/findings.jsonl:112 (if Zoom $0 phrase appears), and refresh content/audits/phase11-coverage-inventory.md via --write.",
+        "fixed": true,
+        "root_cause_fix": "Aligned src-p1102-zoom-ai-defense and saas-bench-pivot-zoom-bundled-defense-2026-12 (benchmark_cohort row, keeping v_saas_equilibrium_panel annual per_seat cohort untouched) with cached 2026-12-30 ZoomMate HTML (SHA b7a5a186a663, 26,137 visible chars): updated title, pricingModelType -> hybrid_seat_usage, tightened expectedPattern to /zoommate|2,200 (?:ai )?credits|credits \\/user per month/i, and documented transition from earlier $0 AI Companion defense to ZoomMate Basic + paid /user/month plan with 2,200 AI credits/user/mo; synced sources.jsonl, saas-market-panel.jsonl, digest p1102-zoom-ai-defense.md, saas-retention-valuation-and-pricing-pivots.md, post-ai-software-equilibrium-and-strategy.md, packages/cli/src/saas-apocalypse.ts, findings.jsonl:112, and phase11-coverage-inventory.md."
+      },
+      {
+        "id": "D5",
+        "severity": "LOW",
+        "category": "stale_cross_ring_forecast_milestone_view_counts",
+        "file": "content/audits/README.md",
+        "detail": "Five active doc count drifts/ambiguities missed by Wave 4 sync: (1) content/audits/README.md:70,86 cites '143 forecasts across 11 domains' instead of 174 across 12 (+ 31 Ring 2D); (2) content/robotics/README.md:39,60 cites '14 / 69' milestones and '10 / 57' views instead of 14 / 163 and 10 / 86; (3) content/software/build-now-for-2030-timing-framework.md:96 cites unlabeled '143 total / 88 preregistered' without clarifying step-time vs. live 174 / 106; (4) content/software/README.md:58 describes v_ai_micro_saas_saturation_panel as '200 sup-p1103-* ... rows' rather than 456 joined view rows (200 sup-p1103-* + 256 P3.12/P11.02); (5) content/software/preregistered-software-saas-forecasts.md:118 writes 'OpenAlex SHA ok' without clarifying it refers to src-p1109-oa-boudreau-2010-open (theory anchor for E2 mapping).",
+        "proposed_fix": "Update content/audits/README.md:70,86 -> 174 forecasts across 12 domains (56 Ring 4 + 32 Ring 2B + 27 Ring 3C + 28 Ring 3D + 31 Ring 2D); content/robotics/README.md:39,60 -> 14 / 163 Repo Milestones and 10 / 86 SQLite Views; content/software/build-now-for-2030-timing-framework.md:96 -> explicitly tag step-time 143/88 vs. live 174 total / 106 preregistered; content/software/README.md:58 -> 456 joined view rows (200 sup-p1103-* + 256 P3.12/P11.02 across 4 disjoint strata); content/software/preregistered-software-saas-forecasts.md:118 -> clarify 'OpenAlex SHA ok (Boudreau 2010 theory anchor for E2 mapping)'. Verify packages/cli/test/pipeline.test.ts doc-sync assertions stay green.",
+        "fixed": true,
+        "root_cause_fix": "Updated all 5 stale/ambiguous cross-ring doc lines: content/audits/README.md (lines 70, 86 -> 174 forecasts across 12 domains incl. +31 Ring 2D), content/robotics/README.md (lines 39, 60 -> 14/163 milestones and 10/86 SQL views), content/software/build-now-for-2030-timing-framework.md (line 96 -> labeled step-time 143/88 vs live 174/106), content/software/README.md (line 58 -> 456 joined view rows: 200 sup-p1103-* + 256 P3.12/P11.02), and content/software/preregistered-software-saas-forecasts.md (line 118 -> OpenAlex SHA ok (Boudreau 2010 theory anchor for E2 mapping))."
+      }
+    ],
+    "ci_passed": true,
+    "commit_sha": null,
+    "notes": "Phase 11 Red-Team R1 Tick 2 root-cause fixes complete (5/5 fixed: D1 Adobe Firefly authentic Feb 2025 press release + canonical/homepage guards, D2 Apple Silicon & Core ML official .md endpoints + anti-JS-shell/400-char guards, D3 litellm-history offline wall-clock CacheMissError fix -> 90/90 zero-auth V02 pass + 1 env-gated artificial-analysis, D4 ZoomMate 2,200 AI credits alignment keeping annual per_seat OLS unchanged at R2=0.5156 / Rule-of-X=2.5403 / per_seat=-25.17%, D5 5 stale cross-ring doc counts). Verified 10/10 zero-gap inventories (0/8,648 Phase 11), 4,177/4,177 local source .md, 282/282 open-card SHA parity, dup_urls=4, 0 bare-root URLs, 0 broken links, 0 encoding defects in touched files, CITATION.cff === Croissant === 0.11.0-phase11. Advanced to Round 2 (orthogonal L4 + L5)."
+  }
+]

@@ -1,4 +1,4 @@
-# Zoom AI Assistant / Companion — Bundled $0 Seat-Defense Control
+# Zoom ZoomMate AI Teammate — Basic Included Tier & Credit-Metered Paid Plan (2,200 AI Credits/User/Mo)
 
 > **Provenance Notice**: Original factual analytical digest generated deterministically by `phase11-cards` (`storage_mode: structured_digest_only`). Contains strictly bibliographic metadata, provenance status, and cross-referenced Ring 2D canonical observations — zero copied copyrighted prose.
 
@@ -25,5 +25,5 @@
 
 ### Public & Private SaaS Financial Panel (`saas_market_panel`)
 
-- `saas-bench-pivot-zoom-bundled-defense-2026-12`: entity: `ZM`, period: `2026-12`, period_kind: `benchmark_cohort`, segment: `b2b_web_saas`, era: `ai_era`, pricing: `per_seat`
+- `saas-bench-pivot-zoom-bundled-defense-2026-12`: entity: `ZM`, period: `2026-12`, period_kind: `benchmark_cohort`, segment: `b2b_web_saas`, era: `ai_era`, pricing: `hybrid_seat_usage`
 

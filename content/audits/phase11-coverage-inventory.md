@@ -77,7 +77,7 @@
 | `src-p1101-sec-cf-zoom-video` | B_dedicated_primary_url | digest_md | 7bbccb5ead0c | `not_applicable` (n/a (dataset)) | Public-Domain | 2026-12-30 |
 | `src-p1101-sec-cf-zoominfo` | B_dedicated_primary_url | digest_md | 350ff0f516e0 | `not_applicable` (n/a (dataset)) | Public-Domain | 2026-12-30 |
 | `src-p1101-sec-cf-zscaler` | B_dedicated_primary_url | digest_md | 48d48a36d610 | `not_applicable` (n/a (dataset)) | Public-Domain | 2026-12-30 |
-| `src-p1102-adobe-firefly-news` | B_dedicated_primary_url | digest_md | b1d03f33c852 | `not_applicable` (n/a (policy_doc)) | All-Rights-Reserved | 2025-02-12 |
+| `src-p1102-adobe-firefly-news` | B_dedicated_primary_url | digest_md | d3efe2b8ad27 | `not_applicable` (n/a (policy_doc)) | All-Rights-Reserved | 2025-02-12 |
 | `src-p1102-asana-ai-studio` | B_dedicated_primary_url | digest_md | c4a3c3e6dc7b | `not_applicable` (n/a (policy_doc)) | All-Rights-Reserved | 2026-12-30 |
 | `src-p1102-benchmarkit-2024` | B_dedicated_primary_url | digest_md | 4edeb60f6f28 | `not_applicable` (n/a (policy_doc)) | All-Rights-Reserved | 2024-03-01 |
 | `src-p1102-benchmarkit-2025` | B_dedicated_primary_url | digest_md | b075b254a86e | `not_applicable` (n/a (policy_doc)) | All-Rights-Reserved | 2025-03-01 |
@@ -411,7 +411,7 @@
 | `src-p1105-stephango-file-over-app` | B_dedicated_primary_url | digest_md | 11b30bb61275 | `not_applicable` (n/a (lab_blog)) | All-Rights-Reserved | 2023-06-30 |
 | `src-p1105-supabase-self-hosting` | B_dedicated_primary_url | digest_md | 025ba645fae1 | `not_applicable` (n/a (lab_blog)) | Apache-2.0 | 2026-01-01 |
 | `src-p1106-a16z-platform-moats` | B_dedicated_primary_url | digest_md | 8410efcff42a | `not_applicable` (n/a (lab_blog)) | Public-Fact-Metadata | 2023-01-19 |
-| `src-p1106-apple-silicon-dev` | B_dedicated_primary_url | digest_md | 26faacbbd820 | `not_applicable` (n/a (lab_blog)) | Public-Fact-Metadata | 2026-12-30 |
+| `src-p1106-apple-silicon-dev` | B_dedicated_primary_url | digest_md | 0af69f2eb790 | `not_applicable` (n/a (lab_blog)) | Public-Fact-Metadata | 2026-12-30 |
 | `src-p1106-blackmagic-resolve-studio` | B_dedicated_primary_url | digest_md | 7b37ab4551e5 | `not_applicable` (n/a (lab_blog)) | Public-Fact-Metadata | 2026-12-30 |
 | `src-p1106-cncf-about` | B_dedicated_primary_url | digest_md | 0ff11f1e61ce | `not_applicable` (n/a (policy_doc)) | Public-Fact-Metadata | 2026-12-30 |
 | `src-p1106-ec-ai-act-policy` | B_dedicated_primary_url | digest_md | 600c9f29fc95 | `not_applicable` (n/a (policy_doc)) | Public-Fact-Metadata | 2026-12-30 |
@@ -481,7 +481,7 @@
 | `src-p1107-a16z-software-eating-world-2011` | B_dedicated_primary_url | digest_md | 380a216cd446 | `not_applicable` (n/a (lab_blog)) | All-Rights-Reserved | 2011-08-20 |
 | `src-p1107-android-oha-2007` | B_dedicated_primary_url | digest_md | db26d2c96e1f | `not_applicable` (n/a (lab_blog)) | All-Rights-Reserved | 2007-11-05 |
 | `src-p1107-apple-appstore-2008` | B_dedicated_primary_url | digest_md | 6b58cc403d69 | `not_applicable` (n/a (lab_blog)) | All-Rights-Reserved | 2008-07-10 |
-| `src-p1107-apple-coreml-docs` | B_dedicated_primary_url | digest_md | 1a87a73e3f4e | `not_applicable` (n/a (lab_blog)) | All-Rights-Reserved | 2025-01-01 |
+| `src-p1107-apple-coreml-docs` | B_dedicated_primary_url | digest_md | faf6f5a34186 | `not_applicable` (n/a (lab_blog)) | All-Rights-Reserved | 2025-01-01 |
 | `src-p1107-apple-iphone-2007` | B_dedicated_primary_url | digest_md | c070cd77d26f | `not_applicable` (n/a (lab_blog)) | All-Rights-Reserved | 2007-01-09 |
 | `src-p1107-aws-lambda-launch-2014` | B_dedicated_primary_url | digest_md | f355f89ae8eb | `not_applicable` (n/a (lab_blog)) | All-Rights-Reserved | 2014-11-13 |
 | `src-p1107-aws-s3-launch-2006` | B_dedicated_primary_url | digest_md | b38705d7552f | `not_applicable` (n/a (lab_blog)) | All-Rights-Reserved | 2006-03-14 |
@@ -1506,15 +1506,15 @@
 
 | Entity ID | file_present_and_size | compliance_banner | portability_and_encoding | drift_and_hygiene_clean | index_linked |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `content/software/README.md` | 41,957 B | Academic + Non-Investment-Advice banner | clean | clean | self-index (10 docs + 16 ms + inv) |
+| `content/software/README.md` | 41,965 B | Academic + Non-Investment-Advice banner | clean | clean | self-index (10 docs + 16 ms + inv) |
 | `content/software/saas-panel-and-archetypes-catalog.md` | 111,655 B | Academic + Non-Investment-Advice banner | clean | clean | content/software/README.md |
 | `content/software/sec-edgar-public-saas-panel.md` | 18,556 B | Academic + Non-Investment-Advice banner | clean | clean | content/software/README.md |
-| `content/software/saas-retention-valuation-and-pricing-pivots.md` | 17,797 B | Academic + Non-Investment-Advice banner | clean | clean | content/software/README.md |
+| `content/software/saas-retention-valuation-and-pricing-pivots.md` | 17,996 B | Academic + Non-Investment-Advice banner | clean | clean | content/software/README.md |
 | `content/software/ai-micro-saas-oversupply-and-churn.md` | 17,931 B | Academic + Non-Investment-Advice banner | clean | clean | content/software/README.md |
 | `content/software/build-vs-buy-and-incumbent-moats.md` | 30,215 B | Academic + Non-Investment-Advice banner | clean | clean | content/software/README.md |
 | `content/software/local-first-sovereign-software-resurgence.md` | 32,441 B | Academic + Non-Investment-Advice banner | clean | clean | content/software/README.md |
 | `content/software/post-ai-product-archetype-matrix.md` | 39,344 B | Academic + Non-Investment-Advice banner | clean | clean | content/software/README.md |
-| `content/software/build-now-for-2030-timing-framework.md` | 45,873 B | Academic + Non-Investment-Advice banner | clean | clean | content/software/README.md |
-| `content/software/post-ai-software-equilibrium-and-strategy.md` | 41,186 B | Academic + Non-Investment-Advice banner | clean | clean | content/software/README.md |
-| `content/software/preregistered-software-saas-forecasts.md` | 22,241 B | Academic + Non-Investment-Advice banner | clean | clean | content/software/README.md |
+| `content/software/build-now-for-2030-timing-framework.md` | 45,948 B | Academic + Non-Investment-Advice banner | clean | clean | content/software/README.md |
+| `content/software/post-ai-software-equilibrium-and-strategy.md` | 41,478 B | Academic + Non-Investment-Advice banner | clean | clean | content/software/README.md |
+| `content/software/preregistered-software-saas-forecasts.md` | 22,286 B | Academic + Non-Investment-Advice banner | clean | clean | content/software/README.md |
 

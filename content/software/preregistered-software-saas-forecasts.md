@@ -115,7 +115,7 @@ Six `question_cluster_id` pairs anchor our priors directly against live-paced Me
 
 | `question_cluster_id` | Bucket | Preregistered `p` | External Type & ID | External `p [lo, hi]` | `Δ = prereg − ext` | SHA Status |
 | :--- | :---: | :---: | :--- | :---: | :---: | :---: |
-| `cluster-p11-agentforce-outcome-2028` | `2027_2028` | `0.24` | `frontier_lab` (`salesforce` `E2`) | `0.60 [0.45, 0.75]` | **`-0.3600`** | OpenAlex SHA ok |
+| `cluster-p11-agentforce-outcome-2028` | `2027_2028` | `0.24` | `frontier_lab` (`salesforce` `E2`) | `0.60 [0.45, 0.75]` | **`-0.3600`** | OpenAlex SHA ok (Boudreau 2010 theory anchor for E2 mapping) |
 | `cluster-p11-openai-15m-biz-2030` | `2029_2030` | `0.83` | `metaculus` `#38867` (`n=33`) | `0.99 [0.84, 0.999]` | **`-0.1600`** | SHA-verified (`386,905B`) |
 | `cluster-p11-ai-10k-loc-2030` | `2029_2030` | `0.86` | `metaculus` `#11188` (`n=62`) | `0.99 [0.95, 0.999]` | **`-0.1300`** | SHA-verified (`420,685B`) |
 | `cluster-p11-oss-ai-reg-2028` | `2027_2028` | `0.14` | `metaculus` `#27034` (`n=26`) | `0.20 [0.14, 0.36]` | **`-0.0600`** | SHA-verified (`404,733B`) |

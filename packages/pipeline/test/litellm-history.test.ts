@@ -216,7 +216,7 @@ describe('litellm-history adapter end-to-end', () => {
       expect(aliasYaml).not.toContain('deepseek:deepseek/deepseek-chat')
       expect(aliasYaml).toContain('openai:gpt-4-0314')
 
-      // Exact offline replay idempotency
+      // Exact offline replay idempotency (including future wall-clock dates past lastPinned)
       const replay = await runAdapter(adapter, {
         rootDir: tmp,
         mode: 'offline',
@@ -228,6 +228,31 @@ describe('litellm-history adapter end-to-end', () => {
         expect(replay.staged.manifest.tables.find((t) => t.table === 'pricing_perf')?.added).toBe(0)
         expect(replay.staged.manifest.tables.find((t) => t.table === 'pricing_perf')?.unchanged).toBe(6)
         expect(replay.staged.manifest.tables.find((t) => t.table === 'sources')?.unchanged).toBe(3)
+      }
+
+      const futureAdapter = createLiteLlmHistoryAdapter({
+        rawBaseUrl: `http://127.0.0.1:${srv.port}`,
+        discoverFuture: true,
+        snapshots: [
+          { quarter: '2023-Q4', date: '2023-12-30', sha: 'sha2023q4' },
+          { quarter: '2025-Q1', date: '2025-03-20', sha: 'sha2025q1' },
+          { quarter: '2025-Q2', date: '2025-06-28', sha: 'sha2025q2' }
+        ]
+      })
+      for (const futureIso of ['2026-12-31T12:00:00Z', '2027-04-01T12:00:00Z']) {
+        const futureReplay = await runAdapter(futureAdapter, {
+          rootDir: tmp,
+          mode: 'offline',
+          dryRun: true,
+          nowFn: () => new Date(futureIso)
+        })
+        expect(futureReplay.status).toBe('completed')
+        if (futureReplay.status === 'completed') {
+          expect(futureReplay.staged.manifest.tables.find((t) => t.table === 'pricing_perf')?.added).toBe(0)
+          expect(futureReplay.staged.manifest.tables.find((t) => t.table === 'pricing_perf')?.updated).toBe(0)
+          expect(futureReplay.staged.manifest.tables.find((t) => t.table === 'sources')?.updated).toBe(0)
+          expect(futureReplay.staged.manifest.tables.find((t) => t.table === 'sources')?.unchanged).toBe(3)
+        }
       }
     } finally {
       srv.stop(true)

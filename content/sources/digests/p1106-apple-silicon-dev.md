@@ -11,11 +11,11 @@
 | **Kind** | `lab_blog` |
 | **Authors / Organization** | Apple Inc. |
 | **Published** | `2026-12-30` |
-| **Captured** | `2026-12-30T22:03:39.984Z` |
-| **Canonical URL** | https://developer.apple.com/documentation/apple-silicon |
+| **Captured** | `2026-12-31T04:27:52.153Z` |
+| **Canonical URL** | https://developer.apple.com/documentation/apple-silicon.md |
 | **License SPDX** | `Public-Fact-Metadata` |
 | **Storage Mode** | `structured_digest_only` |
-| **Content SHA-256** | `26faacbbd82031d18e944eefbf2831620927f034c41c4d2d986ac8d2611c6207` |
+| **Content SHA-256** | `0af69f2eb7904986a48263bb1d5bf43d575f22483e879f8d355ad140b0306eed` |
 | **Capture Verification** | Verified against cached raw artifact SHA-256. |
 | **Citations / Velocity** | N/A (non-paper) |
 

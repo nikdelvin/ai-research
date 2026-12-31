@@ -29,7 +29,7 @@ export interface PostAiArchetypeSourceSpec {
   readonly authors_or_org: string
   readonly fallbackPublishedAt: string
   readonly slug: string
-  readonly extension: 'json' | 'html'
+  readonly extension: 'json' | 'html' | 'md'
   readonly httpProviderId: string
   readonly expectedDoi?: string
   readonly expectedDocNumber?: string
@@ -378,15 +378,16 @@ export const POST_AI_ARCHETYPE_SOURCES: readonly PostAiArchetypeSourceSpec[] = [
     source_id: 'src-p1106-apple-silicon-dev',
     group: 'primary_doc',
     source_kind: 'lab_blog',
-    url: 'https://developer.apple.com/documentation/apple-silicon',
+    url: 'https://developer.apple.com/documentation/apple-silicon.md',
     license_spdx: 'Public-Fact-Metadata',
     title: 'Apple Developer Documentation — Apple Silicon Architecture & Platform Coupling',
     authors_or_org: 'Apple Inc.',
     fallbackPublishedAt: '2026-12-30',
     slug: 'p1106-apple-silicon-dev',
-    extension: 'html',
+    extension: 'md',
     httpProviderId: HTTP_PROVIDER_DOCS,
-    minBytes: 1_000
+    minBytes: 1_000,
+    requiredSubstrings: ['Apple silicon', 'arm64']
   },
   {
     source_id: 'src-p1106-blackmagic-resolve-studio',
@@ -1610,6 +1611,21 @@ export const parseArchetypePrimaryDocProof = (
   if (/\baccess\s+denied\b|\berrors\.edgesuite\.net\b/i.test(proof.title)) {
     throw new Error(`Rejected WAF-403 Access Denied stub for ${spec.source_id}: "${proof.title}"`)
   }
+  if (/This page requires JavaScript|Please turn on JavaScript in your browser/i.test(rawHtml)) {
+    throw new Error(`Rejected JS-only shell for ${spec.source_id}: "${spec.url}"`)
+  }
+  const visibleText = rawHtml
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<!--[\s\S]*?-->/g, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+  if (visibleText.length < 400) {
+    throw new Error(
+      `Rejected low-content shell (${visibleText.length} visible chars < 400) for ${spec.source_id}: "${spec.url}"`
+    )
+  }
   return proof
 }
 
@@ -1750,7 +1766,12 @@ const buildHeadersForSpec = (spec: PostAiArchetypeSourceSpec): Readonly<Record<s
       Accept: 'text/html,application/xhtml+xml,*/*'
     }
   }
-  const accept = spec.extension === 'json' ? 'application/json' : 'text/html,application/xhtml+xml,*/*'
+  const accept =
+    spec.extension === 'json'
+      ? 'application/json'
+      : spec.extension === 'md'
+        ? 'text/markdown,text/plain,*/*'
+        : 'text/html,application/xhtml+xml,*/*'
   return {
     'User-Agent': WIKIMEDIA_USER_AGENT,
     Accept: accept

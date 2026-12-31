@@ -36,7 +36,7 @@ All `3` Layer-6 robotics chokepoints are audited, linked to `blk/geopolitical-ch
 
 ---
 
-## 3. Ring 2B Historical & Market Milestone Timeline (`14 / 69` Repo Milestones)
+## 3. Ring 2B Historical & Market Milestone Timeline (`14 / 163` Repo Milestones)
 
 | Date | Event ID | Category | Milestone Title | Source |
 | :---: | :--- | :---: | :--- | :--- |
@@ -57,7 +57,7 @@ All `3` Layer-6 robotics chokepoints are audited, linked to `blk/geopolitical-ch
 
 ---
 
-## 4. Ring 2B SQLite Views (`10 / 57`) & Analytical CLI Suites (`6` Commands)
+## 4. Ring 2B SQLite Views (`10 / 86`) & Analytical CLI Suites (`6` Commands)
 
 | SQLite View (`dist/views/<name>.json`) | Backing CLI Command | Purpose |
 | :--- | :--- | :--- |

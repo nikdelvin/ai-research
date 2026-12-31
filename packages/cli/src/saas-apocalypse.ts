@@ -1910,7 +1910,7 @@ export const analyzeSaasApocalypse = (dbPath: string): SaasApocalypseReport => {
         title: 'Incumbent per_seat Cash-Flow Resilience & Enterprise Buy-Over-Build Persistence',
         empiricalAnchor: `per_seat median FCF margin climbed ${seatFcfPre}% -> ${seatFcfAi}% (+${seatFcfGain} pp) while holding Rule of 40 = ${seatR40Ai}%; Menlo enterprise survey shifted 47% build -> 24% build (P11.04).`,
         steelmannedObjection:
-          'Mature seat incumbents converted slower growth into higher free cash flow, bundled AI add-ons (Zoom $0 defense), and retained enterprise compliance gravity rather than collapsing.',
+          "Mature seat incumbents converted slower growth into higher free cash flow, bundled AI add-ons (e.g., Zoom's initial $0 AI Companion defense before its 2026 ZoomMate credit tier), and retained enterprise compliance gravity rather than collapsing.",
         bidirectional2027To2033Trigger:
           'Confirmed if per_seat maintains >= 25% median FCF margin and <= 3% enterprise logo churn to internal AI rebuilds through 2029; falsified if core ERP/CRM/HCM migrations exceed 20% of Fortune 1000.'
       },

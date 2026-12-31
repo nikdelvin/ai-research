@@ -29,7 +29,7 @@ export interface PlatformTimingSourceSpec {
   readonly authors_or_org: string
   readonly fallbackPublishedAt: string
   readonly slug: string
-  readonly extension: 'json' | 'html'
+  readonly extension: 'json' | 'html' | 'md'
   readonly httpProviderId: string
   readonly expectedDoi?: string
   readonly expectedToken?: string
@@ -523,14 +523,15 @@ export const PLATFORM_TIMING_SOURCES: readonly PlatformTimingSourceSpec[] = [
     source_id: 'src-p1107-apple-coreml-docs',
     group: 'primary_doc',
     source_kind: 'lab_blog',
-    url: 'https://developer.apple.com/documentation/coreml',
+    url: 'https://developer.apple.com/documentation/coreml.md',
     license_spdx: 'All-Rights-Reserved',
     title: 'Apple Developer Documentation — Core ML On-Device Framework',
     authors_or_org: 'Apple Inc.',
     fallbackPublishedAt: '2025-01-01',
     slug: 'p1107-apple-coreml-docs',
-    extension: 'html',
-    httpProviderId: HTTP_PROVIDER_DOCS
+    extension: 'md',
+    httpProviderId: HTTP_PROVIDER_DOCS,
+    requiredSubstrings: ['Core ML', 'machine learning models']
   },
   {
     source_id: 'src-p1107-onnxruntime-docs',
@@ -1125,6 +1126,19 @@ export const parseTimingPrimaryDocProof = (
   if (/nist\.gov\/(?:caisi|caissi)/i.test(spec.url) || SI_REBRAND_RE.test(rawHtml.slice(0, 12_000))) {
     throw new Error(`Primary document appears to be an SI-rebranded stub for ${spec.url}`)
   }
+  if (/This page requires JavaScript|Please turn on JavaScript in your browser/i.test(rawHtml)) {
+    throw new Error(`Primary document returned JS-only shell for ${spec.url}`)
+  }
+  const visibleText = rawHtml
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<!--[\s\S]*?-->/g, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+  if (visibleText.length < 400) {
+    throw new Error(`Primary document visible text too short (${visibleText.length} chars < 400) for ${spec.url}`)
+  }
   return proof
 }
 
@@ -1294,7 +1308,12 @@ const buildHeadersForSpec = (spec: PlatformTimingSourceSpec): Readonly<Record<st
       Accept: 'text/html,application/xhtml+xml,*/*'
     }
   }
-  const accept = spec.extension === 'json' ? 'application/json' : 'text/html,application/xhtml+xml,*/*'
+  const accept =
+    spec.extension === 'json'
+      ? 'application/json'
+      : spec.extension === 'md'
+        ? 'text/markdown,text/plain,*/*'
+        : 'text/html,application/xhtml+xml,*/*'
   return {
     'User-Agent': WIKIMEDIA_USER_AGENT,
     Accept: accept

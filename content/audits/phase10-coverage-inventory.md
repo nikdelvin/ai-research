@@ -1131,7 +1131,7 @@
 
 | Entity ID | file_present_and_size | compliance_banner | portability_and_encoding | drift_and_hygiene_clean | index_linked |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `content/software/README.md` | 41,957 B | Academic + Non-Investment-Advice banner | clean | clean | self-index (11 docs + 16 ms + inv) |
+| `content/software/README.md` | 41,965 B | Academic + Non-Investment-Advice banner | clean | clean | self-index (11 docs + 16 ms + inv) |
 | `content/software/product-cohort-and-ownership-events-catalog.md` | 351,170 B | Academic + Non-Investment-Advice banner | clean | clean | content/software/README.md |
 | `content/software/preweb-desktop-and-games-supply-census.md` | 14,794 B | Academic + Non-Investment-Advice banner | clean | clean | content/software/README.md |
 | `content/software/oss-packages-and-app-stores-supply-census.md` | 17,302 B | Academic + Non-Investment-Advice banner | clean | clean | content/software/README.md |

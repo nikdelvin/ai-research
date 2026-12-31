@@ -11,11 +11,11 @@
 | **Kind** | `policy_doc` |
 | **Authors / Organization** | Adobe Inc. |
 | **Published** | `2025-02-12` |
-| **Captured** | `2026-12-30T19:03:49.049Z` |
-| **Canonical URL** | https://news.adobe.com/news/2025/02/adobe-firefly-web-app |
+| **Captured** | `2026-12-31T04:27:51.181Z` |
+| **Canonical URL** | https://news.adobe.com/news/2025/02/firefly-web-app-commercially-safe |
 | **License SPDX** | `All-Rights-Reserved` |
 | **Storage Mode** | `structured_digest_only` |
-| **Content SHA-256** | `b1d03f33c8529cba96b32d446e797cd28753f2200f2ffac2e1291c12ade45777` |
+| **Content SHA-256** | `d3efe2b8ad279c7d1f674181e68a0bd0450fe9680da81d3f3b99bf12a19010bf` |
 | **Capture Verification** | Verified against cached raw artifact SHA-256. |
 | **Citations / Velocity** | N/A (non-paper) |
 

@@ -142,13 +142,41 @@ describe('saas-benchmarks-pivots pure helpers (P11.02)', () => {
     expect(bmi25.medianGrossMarginPct).toBe(77)
 
     const meta = extractPricingPivotMetadata(
-      '<html><body><p>' +
+      '<html><head><link rel="canonical" href="https://www.salesforce.com/news/press-releases/2025/05/15/agentforce-flexible-pricing-news/"></head><body><p>' +
         'Salesforce Agentforce Flex Credits pricing $500 per 100,000 credits ($0.10 per action). '.repeat(10) +
         '</p></body></html>',
-      /\$0\.10/i
+      /\$0\.10/i,
+      'https://www.salesforce.com/news/press-releases/2025/05/15/agentforce-flexible-pricing-news/'
     )
     expect(meta.matchedToken).toBe('$0.10')
+    expect(() =>
+      extractPricingPivotMetadata(
+        `<html><head><title>Adobe Newsroom</title><link rel="canonical" href="https://news.adobe.com/"><meta name="description" content="Content as a Service v3 - Newsroom - Homepage - cHTML-Prod"></head><body>${'Adobe Newsroom '.repeat(30)}</body></html>`,
+        /firefly standard|\$9\.99/i,
+        'https://news.adobe.com/news/2025/02/firefly-web-app-commercially-safe'
+      )
+    ).toThrow(/root canonical/i)
+    expect(() =>
+      extractPricingPivotMetadata(
+        `<html><head><title>Adobe Newsroom</title></head><body>Content as a Service v3 - Newsroom - Homepage ${'Adobe '.repeat(80)}</body></html>`,
+        /adobe/i
+      )
+    ).toThrow(/homepage stub/i)
+    expect(() =>
+      extractPricingPivotMetadata(
+        `<html><body>${'Unrelated marketing copy without expected pricing token. '.repeat(10)}</body></html>`,
+        /firefly standard|\$9\.99/i
+      )
+    ).toThrow(/missing expected commercial marker/i)
+
     expect(PRICING_PIVOT_SPECS.length).toBeGreaterThanOrEqual(10)
+    const adobePivot = PRICING_PIVOT_SPECS.find((s) => s.sourceId === 'src-p1102-adobe-firefly-news')
+    expect(adobePivot?.url).toBe('https://news.adobe.com/news/2025/02/firefly-web-app-commercially-safe')
+    expect(adobePivot?.url).not.toContain('/news/2025/02/adobe-firefly-web-app')
+    const zoomPivot = PRICING_PIVOT_SPECS.find((s) => s.sourceId === 'src-p1102-zoom-ai-defense')
+    expect(zoomPivot?.pricingModelType).toBe('hybrid_seat_usage')
+    expect(zoomPivot?.expectedPattern.test('ZoomMate includes 2,200 AI credits per user')).toBe(true)
+    expect(zoomPivot?.expectedPattern.test('Zoom AI Companion free')).toBe(false)
     // Verify banned WAF-403 hosts never appear
     for (const spec of PRICING_PIVOT_SPECS) {
       expect(spec.url).not.toMatch(/helpx\.adobe\.com|www\.servicenow\.com|www\.key\.com/i)

@@ -111,6 +111,27 @@ describe('P11.07 platform-timing-framework adapter invariants & pure parsers', (
       )
     ).toThrow()
     expect(() => parseTimingPrimaryDocProof('<html></html>', { url: 'https://example.org/empty' })).toThrow()
+    expect(() =>
+      parseTimingPrimaryDocProof(
+        `<html><head><title>Core ML | Apple Developer Documentation</title><script>${'x'.repeat(18_000)}</script></head><body><noscript>This page requires JavaScript. Please turn on JavaScript in your browser and refresh the page to view its content.</noscript></body></html>`,
+        { url: 'https://developer.apple.com/documentation/coreml' }
+      )
+    ).toThrow(/JS-only shell/i)
+    expect(() =>
+      parseTimingPrimaryDocProof(
+        `<html><head><title>Sparse Doc</title></head><body><p>Sparse body.</p>${'<!-- pad -->'.repeat(60)}</body></html>`,
+        { url: 'https://example.org/sparse' }
+      )
+    ).toThrow(/visible text too short/i)
+    expect(
+      parseTimingPrimaryDocProof(
+        `<!-- {"title": "Core ML"} -->\n# Core ML\n\nIntegrate machine learning models into your app on device. ${'Core ML unified model representation details. '.repeat(20)}`,
+        {
+          url: 'https://developer.apple.com/documentation/coreml.md',
+          requiredSubstrings: ['Core ML', 'machine learning models']
+        }
+      ).bytes
+    ).toBeGreaterThan(500)
 
     const kiteWb = `<html><head><title>Kite is saying farewell</title></head><body>After years of building AI code completion, Kite is saying farewell. ${'note '.repeat(120)}</body></html>`
     const wbParsed = parseWaybackCasualtySnapshot(kiteWb, {
@@ -190,8 +211,9 @@ describe('P11.07 platform-timing-framework adapter invariants & pure parsers', (
         }
         const repeat = spec.group === 'sec_edgar' ? 8000 : 120
         const token = spec.expectedToken ?? 'farewell'
+        const markers = (spec.requiredSubstrings ?? []).join(' ')
         return new Response(
-          `<html><head><title>${spec.title}</title></head><body>${token} ${'content '.repeat(repeat)}</body></html>`,
+          `<html><head><title>${spec.title}</title></head><body>${token} ${markers} ${'content '.repeat(repeat)}</body></html>`,
           { status: 200, headers: { 'content-type': 'text/html' } }
         )
       }

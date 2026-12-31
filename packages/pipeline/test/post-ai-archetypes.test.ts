@@ -217,6 +217,37 @@ describe('P11.06 post-ai-archetypes adapter invariants & pure parsers', () => {
         minBytes: 1000
       })
     ).toThrow(/geo-redirect/i)
+    expect(() =>
+      parseArchetypePrimaryDocProof(
+        `<html><head><title>Apple silicon | Apple Developer Documentation</title><script>${'x'.repeat(18_000)}</script></head><body><noscript>This page requires JavaScript. Please turn on JavaScript in your browser and refresh the page to view its content. Automated tools and assistive tools: A Markdown version of the page content is available: View Markdown</noscript></body></html>`,
+        {
+          source_id: 'src-p1106-apple-silicon-dev',
+          url: 'https://developer.apple.com/documentation/apple-silicon',
+          minBytes: 1000
+        }
+      )
+    ).toThrow(/JS-only shell/i)
+    expect(() =>
+      parseArchetypePrimaryDocProof(
+        `<html><head><title>Sparse Doc</title></head><body><p>Too short visible text.</p>${'<!-- pad -->'.repeat(150)}</body></html>`,
+        {
+          source_id: 'src-p1106-test-sparse',
+          url: 'https://example.com/sparse',
+          minBytes: 1000
+        }
+      )
+    ).toThrow(/low-content shell/i)
+    expect(
+      parseArchetypePrimaryDocProof(
+        `<!-- {"title": "Apple silicon"} -->\n# Apple silicon\n\nBuild native arm64 apps for Macs with Apple silicon. ${'Architecture and platform coupling details. '.repeat(25)}`,
+        {
+          source_id: 'src-p1106-apple-silicon-dev',
+          url: 'https://developer.apple.com/documentation/apple-silicon.md',
+          minBytes: 1000,
+          requiredSubstrings: ['Apple silicon', 'arm64']
+        }
+      ).bytes
+    ).toBeGreaterThan(1000)
 
     expect(computeCodeInsulationScore(1)).toBe(5)
     expect(computeCodeInsulationScore(3)).toBe(3)
