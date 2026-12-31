@@ -71,7 +71,7 @@ const PHASE_RINGS: Readonly<Record<number, readonly RingCode[]>> = {
   9: ['3D'],
   10: ['2C'],
   11: ['2D'],
-  12: ['X', 'M'],
+  12: ['1A', '1B', '2', '2B', '2C', '2D', '3', '3B', '3C', '3D', '4', 'X', 'M'],
   13: ['X', 'M']
 }
 
@@ -88,8 +88,8 @@ const PHASE_STEPS_PLANNED: Readonly<Record<number, number>> = {
   9: 6,
   10: 10,
   11: 9,
-  12: 27,
-  13: 19
+  12: 16,
+  13: 29
 }
 
 export interface TranscriptEvent {
@@ -1459,11 +1459,11 @@ const renderTelemetryReport = (
     '',
     '---',
     '',
-    '## 4. Methodology & Forward Refresh (`P12.25` / `P13.18`)',
+    '## 4. Methodology & Forward Refresh (`P12.16` / `P13.28`)',
     '',
     '- **Strict Turn-Bounded Active Time**: Sums inter-event intervals excluding human think/answer pauses (`USER_INPUT` and `ask_question` responses) under `60s` / `180s` (primary) / `300s` caps.',
     '- **Unified Autonomous-Protocol Timeline**: Phases `0–3` followed the exact same two-stage algorithm (`Stage A: /plan + /grill-me` → `Stage B: execute locked plan`) as Phases `4–13` (`119/122` = `97.5%` recommended-option concordance across Phases `0–3`), so every step is segmented into Tick A and Tick B under one uniform `*/2` idle model.',
-    '- **Append-Only Continuation**: Re-running `bun run extract:methodology --write --freeze phase12_initial` in `P12.25` and `--freeze phase13_pre_squash_final` in `P13.18` preserves all locked `P0.01–P9.05` rows verbatim and appends only newly executed `P9.06–P13.18` ticks.',
+    '- **Append-Only Continuation**: Re-running `bun run extract:methodology --write --freeze phase12_initial` in `P12.16` and `--freeze phase13_pre_squash_final` in `P13.28` preserves all locked `P0.01–P9.05` rows verbatim and appends only newly executed `P9.06–P13.28` ticks.',
     '- **Cost Proxy Note**: API-equivalent USD bands use transparent public tier assumptions (pro/neon/orchestrator: low `$1.25/$0.125/$10`, mid `$2.50/$0.25/$15`, high `$5.00/$0.50/$25` per 1M input/cache-read/output tokens; helium/flash-worker: low `$0.30/$0.03/$2.50`, mid `$0.60/$0.06/$3.50`, high `$1.25/$0.125/$6.00`).',
     '',
     '---',
@@ -1472,7 +1472,7 @@ const renderTelemetryReport = (
     '',
     '- **Empirical Calibration Anchors (`2026-12-28T22:47Z – 2026-12-30T02:48Z`)**: Derived from live `agy usage --json` snapshots with zero non-`ai-research` conversations active and an exact `4.000×` weekly-to-5h bucket ratio (`$501.46` proxy-mid per `100%` weekly under 1-factor blending; 2-factor OLS yields `$652.75` pure-heavy and `$324.38` pure-light per `100%` weekly with `≤2.6%` error across all three macro windows).',
     '- **Pre-Reset Metering Anomaly (`Dec 24–27`)**: At `2026-12-29T00:36Z`, `gemini-weekly` showed `5.07%` total consumed (of which `4.47%` occurred after `Dec 28 22:47Z`), indicating `Dec 24–27` (`Phases 0–5.CW4`) executed prior to a weekly reset, tier shift, or separate billing bucket. Therefore `calibrated_2factor_estimate` expresses **equivalent weekly-limit consumption at current-tier rates**, not a single continuous bucket deduction.',
-    '- **Exact Forward Logging (`P9.06–P13.18`)**: Starting `P9.06`, the `gate.sh` pre-gate script appends `{ ts, rem_5h, rem_weekly, reset_5h, reset_weekly, action, stage, phase, step_id }` to gitignored `.cache/phase-runner/quota-log.jsonl` on every live `agy usage --json` check (deduplicating unchanged `skip_quota` polls; logging errors are strictly non-fatal). Re-running `bun run extract:methodology --write` automatically upgrades ticks with matched open/close snapshots to `observed_gate_delta` (with `(rem_5h_start - rem_5h_end) / 4` fallback if a weekly reset occurs mid-tick).',
+    '- **Exact Forward Logging (`P9.06–P13.28`)**: Starting `P9.06`, the `gate.sh` pre-gate script appends `{ ts, rem_5h, rem_weekly, reset_5h, reset_weekly, action, stage, phase, step_id }` to gitignored `.cache/phase-runner/quota-log.jsonl` on every live `agy usage --json` check (deduplicating unchanged `skip_quota` polls; logging errors are strictly non-fatal). Re-running `bun run extract:methodology --write` automatically upgrades ticks with matched open/close snapshots to `observed_gate_delta` (with `(rem_5h_start - rem_5h_end) / 4` fallback if a weekly reset occurs mid-tick).',
     ''
   ]
   return lines.join('\n')
@@ -1601,7 +1601,7 @@ export const extractMethodologyTelemetry = async (
     }
   }
 
-  // 2. Extract autonomous sidecar ticks (P4.01-P9.05 and future P9.06-P13.18)
+  // 2. Extract autonomous sidecar ticks (P4.01-P9.05 and future P9.06-P13.28)
   const sidecarConvs = await listSidecarConversations(env)
   if (sidecarConvs && sidecarConvs.length > 0) {
     sidecarLsConnected = true

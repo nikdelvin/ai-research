@@ -80,9 +80,9 @@ Specific scientific standards for this step:
 
 ---
 
-## Template 4 — `[STATS]` or `[PAPER]` Reproducible Science Step Prompt (Phase 12)
+## Template 4 — `[STATS]` or `[PAPER]` Reproducible Science Step Prompt (Phase 13)
 
-Use for Phase 12 statistical modeling and manuscript steps (`P12.01`–`P12.27`, Papers I–XIII):
+Use for Phase 13 Python/Quarto SVG figure, statistical modeling, and manuscript steps (`P13.01`–`P13.26`, Papers I–XIII):
 
 ````text
 We are executing reproducible statistical/manuscript step <STEP_ID> from ROADMAP.md in `/Users/nikdelvin/Projects/ai-research`.

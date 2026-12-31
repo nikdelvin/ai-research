@@ -16,7 +16,7 @@ import { z } from '@ai-research/schema'
 import { validateDataset } from './validator.ts'
 
 export const AUTO_PHASES = [4, 5, 6, 7, 8, 9, 10, 11, 12, 13] as const
-export const HARD_BLOCKED_STEPS: ReadonlySet<string> = new Set(['P13.19'])
+export const HARD_BLOCKED_STEPS: ReadonlySet<string> = new Set(['P13.29'])
 export const DEFAULT_RUNNER_BRANCH = 'auto/phases-4-8'
 export const DEFAULT_RECIPIENT_EMAIL = 'nikdelvin.dev@gmail.com'
 export const DEFAULT_LOCK_TTL_MINUTES = 120
@@ -295,6 +295,7 @@ export type NextRunnerAction =
       readonly phase: number
       readonly completedStepsCount: number
       readonly decisionsCount: number
+      readonly nextStage: 'CONVERGENCE_W1' | 'REDTEAM'
       readonly subject: string
       readonly threadId: string | null
       readonly replyToMessageId: string | null
@@ -331,7 +332,7 @@ export type NextRunnerAction =
       readonly replyToMessageId: string | null
     }
   | {
-      readonly kind: 'hard_stop_p13_19'
+      readonly kind: 'hard_stop_p13_29'
       readonly phase: 13
       readonly reason: string
     }
@@ -474,6 +475,14 @@ export const countRecentHeavyUnits = (state: RunnerState, windowHours = 5, nowMs
   ).length
 }
 
+export const getPhaseQaProfile = (
+  phase: number,
+  defaultMaxRedteamRounds = 4
+): { readonly skipConvergence: boolean; readonly maxRedteamRounds: number } =>
+  phase === 12
+    ? { skipConvergence: true, maxRedteamRounds: 2 }
+    : { skipConvergence: false, maxRedteamRounds: defaultMaxRedteamRounds }
+
 export const getPhaseSubject = (phase: number): string => {
   const titles: Readonly<Record<number, string>> = {
     0: 'Master Specification & Private Repo Foundation',
@@ -488,8 +497,8 @@ export const getPhaseSubject = (phase: number): string => {
     9: 'Ring 3D Neurochemical Drives, Performative Niche Construction & Evolutionary Power Equilibria',
     10: 'Ring 2C History of Software, Distribution Regimes & Digital Ownership Erosion',
     11: 'Ring 2D AI-Era SaaS Apocalypse, Marginal-Code Collapse & 2026-2031 Product Architecture',
-    12: 'Reproducible Python/PyMC Statistical Suite & Quarto 13-Paper Monograph Program',
-    13: '15-Lens Interactive Observatory, CLI Expansion & Pre-Release Revalidation'
+    12: '15-Lens Interactive Scientific Report & Segregated Stats Observatory',
+    13: 'Reproducible Python/Quarto SVG Figures, 13-Paper Monograph Program & Release Gate'
   }
   return `[ai-research] Phase ${phase} — ${titles[phase] ?? `Phase ${phase}`}`
 }
@@ -779,7 +788,8 @@ export const recordRedteamRound = (
   writeAtomicText(paths.json, jsonText)
   writeAtomicText(paths.md, mdText)
 
-  const converged = nextZeroStreak >= state.zero_streak_target || fullRecord.round >= state.max_redteam_rounds
+  const effectiveMaxRounds = getPhaseQaProfile(phase, state.max_redteam_rounds).maxRedteamRounds
+  const converged = nextZeroStreak >= state.zero_streak_target || fullRecord.round >= effectiveMaxRounds
   const nextState: RunnerState = {
     ...state,
     active_phase: phase,
@@ -796,6 +806,7 @@ export const computeNextAction = (rootDir: string, providedState?: RunnerState):
   const steps = parseRoadmapSteps(rootDir)
   const completedIds = new Set(steps.filter((s) => s.completed).map((s) => s.id))
   const phase = state.active_phase
+  const qaProfile = getPhaseQaProfile(phase, state.max_redteam_rounds)
   const thread = state.gmail_threads[String(phase)]
 
   if (state.stage === 'PAUSED_USER' || state.stage === 'PAUSED_ESCALATION') {
@@ -809,10 +820,10 @@ export const computeNextAction = (rootDir: string, providedState?: RunnerState):
 
   if (state.stage === 'AWAITING_HUMAN_RELEASE_GATE') {
     return {
-      kind: 'hard_stop_p13_19',
+      kind: 'hard_stop_p13_29',
       phase: 13,
       reason:
-        'P13.01–P13.18 certified. P13.19 (history squash, private -> public flip, Zenodo v1.0.0 DOI) requires explicit human approval.'
+        'P13.01–P13.28 certified. P13.29 (history squash, private -> public flip, Zenodo v1.0.0 DOI) requires explicit human approval.'
     }
   }
 
@@ -849,6 +860,7 @@ export const computeNextAction = (rootDir: string, providedState?: RunnerState):
         phase,
         completedStepsCount: phaseSteps.length,
         decisionsCount: decisions.length,
+        nextStage: qaProfile.skipConvergence ? 'REDTEAM' : 'CONVERGENCE_W1',
         subject: thread?.subject ?? getPhaseSubject(phase),
         threadId: thread?.thread_id ?? null,
         replyToMessageId: thread?.last_message_id ?? thread?.last_processed_message_id ?? null
@@ -900,6 +912,7 @@ export const computeNextAction = (rootDir: string, providedState?: RunnerState):
       phase,
       completedStepsCount: phaseSteps.filter((s) => s.completed).length,
       decisionsCount: decisions.length,
+      nextStage: qaProfile.skipConvergence ? 'REDTEAM' : 'CONVERGENCE_W1',
       subject: thread?.subject ?? getPhaseSubject(phase),
       threadId: thread?.thread_id ?? null,
       replyToMessageId: thread?.last_message_id ?? thread?.last_processed_message_id ?? null
@@ -907,10 +920,11 @@ export const computeNextAction = (rootDir: string, providedState?: RunnerState):
   }
 
   if (
-    state.stage === 'CONVERGENCE_W1' ||
-    state.stage === 'CONVERGENCE_W2' ||
-    state.stage === 'CONVERGENCE_W3' ||
-    state.stage === 'CONVERGENCE_W4'
+    !qaProfile.skipConvergence &&
+    (state.stage === 'CONVERGENCE_W1' ||
+      state.stage === 'CONVERGENCE_W2' ||
+      state.stage === 'CONVERGENCE_W3' ||
+      state.stage === 'CONVERGENCE_W4')
   ) {
     const waveMap: Readonly<
       Record<
@@ -969,13 +983,20 @@ export const computeNextAction = (rootDir: string, providedState?: RunnerState):
     }
   }
 
-  if (state.stage === 'REDTEAM') {
+  const isConvergenceStage =
+    state.stage === 'CONVERGENCE_W1' ||
+    state.stage === 'CONVERGENCE_W2' ||
+    state.stage === 'CONVERGENCE_W3' ||
+    state.stage === 'CONVERGENCE_W4'
+
+  if (state.stage === 'REDTEAM' || (qaProfile.skipConvergence && isConvergenceStage)) {
+    const effectiveMaxRounds = qaProfile.maxRedteamRounds
     const rounds = loadPhaseRedteamRounds(rootDir, phase)
-    if (state.consecutive_zero_rounds >= state.zero_streak_target || state.redteam_round > state.max_redteam_rounds) {
+    if (state.consecutive_zero_rounds >= state.zero_streak_target || state.redteam_round > effectiveMaxRounds) {
       const exitReason =
         state.consecutive_zero_rounds >= state.zero_streak_target
           ? `Early-stopped cleanly after ${state.consecutive_zero_rounds} consecutive 0-flaw rounds`
-          : `Completed all ${state.max_redteam_rounds} red-team rounds`
+          : `Completed all ${effectiveMaxRounds} red-team rounds`
       return {
         kind: 'checkpoint_2',
         phase,
@@ -1018,7 +1039,7 @@ export const computeNextAction = (rootDir: string, providedState?: RunnerState):
       substage,
       phase,
       round: state.redteam_round,
-      maxRounds: state.max_redteam_rounds,
+      maxRounds: effectiveMaxRounds,
       consecutiveZeroRounds: state.consecutive_zero_rounds,
       zeroStreakTarget: state.zero_streak_target,
       priorRoundsSummary: summary,
@@ -1031,7 +1052,7 @@ export const computeNextAction = (rootDir: string, providedState?: RunnerState):
   const exitReason =
     state.consecutive_zero_rounds >= state.zero_streak_target
       ? `Early-stopped cleanly after ${state.consecutive_zero_rounds} consecutive 0-flaw rounds (Round ${rounds.length})`
-      : `Completed maximum ${state.max_redteam_rounds} red-team rounds`
+      : `Completed maximum ${qaProfile.maxRedteamRounds} red-team rounds`
   return {
     kind: 'checkpoint_2',
     phase,
@@ -1129,8 +1150,12 @@ export const renderCheckpointEmailHtml = (
           `<tr><td style="${tdStyle}"><code>${escapeHtml(d.step_id)}</code></td><td style="${tdStyle}">${escapeHtml(d.topic)}</td><td style="${tdStyle}"><b>${escapeHtml(d.chosen_option)}</b></td><td style="${tdStyle}">${escapeHtml(d.rationale.slice(0, 220))}</td></tr>`
       )
       .join('')
+    const qaInfo = getPhaseQaProfile(phase, state?.max_redteam_rounds ?? 4)
+    const nextStageText = qaInfo.skipConvergence
+      ? `Skipping Convergence Waves (pure UI &amp; stats segregation over already-converged tables) and proceeding directly to up to ${qaInfo.maxRedteamRounds}-round hostile red-team audit (early stop after 2 consecutive 0-flaw rounds each logging &ge;12 checks).`
+      : `Phase ${phase} 4-Wave Zero-Gap Convergence (Data Expansion → 100% Sources Provenance &amp; Local Cards → Individual Dossiers → 5-State 0-Gap CI Inventory &amp; Validator Pass) + up to ${qaInfo.maxRedteamRounds}-round full-repo &amp; cross-sectional hostile red-team loop (early stop after 2 consecutive 0-flaw rounds each logging &ge;12 checks).`
     bodyInner = `
-      <h2 style="margin:0 0 8px;color:#0f172a">Phase ${phase} Implementation Complete — Checkpoint 1 (Pre-Convergence)</h2>
+      <h2 style="margin:0 0 8px;color:#0f172a">Phase ${phase} Implementation Complete — Checkpoint 1</h2>
       <p style="color:#334155">All <b>${steps.filter((s) => s.completed).length} / ${steps.length}</b> atomic steps in Phase ${phase} passed CI and committed locally on <code>auto/phases-4-8</code>. Canonical dataset currently holds <b>${valReport.totalRows.toLocaleString('en-US')}</b> validated records (0 validation errors).</p>
       <p style="color:#334155"><b>Full Decision Log:</b> <code>content/audits/decision-logs/phase-${phase}-decisions.md</code> (${decisions.length} logged <code>/grill-me</code> choices)</p>
       ${extraNote ? `<p style="background:#f8fafc;border-left:4px solid #3b82f6;padding:10px">${escapeHtml(extraNote)}</p>` : ''}
@@ -1139,7 +1164,7 @@ export const renderCheckpointEmailHtml = (
         <thead><tr><th style="${thStyle}">Step</th><th style="${thStyle}">Topic</th><th style="${thStyle}">Chosen Option</th><th style="${thStyle}">Rationale</th></tr></thead>
         <tbody>${decRows || `<tr><td colspan="4" style="${tdStyle}">No decisions logged.</td></tr>`}</tbody>
       </table>
-      <p style="font-size:12px;color:#475569"><b>Next Automatic Stage:</b> Phase ${phase} 4-Wave Zero-Gap Convergence (Data Expansion → 100% Sources Provenance &amp; Local Cards → Individual Dossiers → 5-State 0-Gap CI Inventory &amp; Validator Pass) + up to ${state?.max_redteam_rounds ?? 4}-round full-repo &amp; cross-sectional hostile red-team loop (early stop after 2 consecutive 0-flaw rounds each logging &ge;12 checks).<br/>
+      <p style="font-size:12px;color:#475569"><b>Next Automatic Stage:</b> ${nextStageText}<br/>
       <b>Reply Commands on This Thread:</b> <code>PAUSE</code> · <code>RESUME</code> · <code>OVERRIDE P${phase}.XX: &lt;instruction&gt;</code> · <code>REDO P${phase}.XX</code></p>`
   } else if (kind === 'checkpoint_2') {
     const totalFound = rounds.reduce((s, r) => s + r.defects_found_count, 0)
@@ -1153,7 +1178,7 @@ export const renderCheckpointEmailHtml = (
     const nextMsg =
       phase < 13
         ? `Automatically transitioning to <b>Phase ${phase + 1}</b> on the next paced tick.`
-        : `<b>HARD STOP REACHED BEFORE P13.19:</b> All autonomous Phases 4–13 (through P13.18) are certified complete. P13.19 (history squash, private → public flip, Zenodo DOI) awaits your explicit manual approval.`
+        : `<b>HARD STOP REACHED BEFORE P13.29:</b> All autonomous Phases 4–13 (through P13.28) are certified complete. P13.29 (history squash, private → public flip, Zenodo DOI) awaits your explicit manual approval.`
     bodyInner = `
       <h2 style="margin:0 0 8px;color:#065f46">Phase ${phase} Zero-Gap &amp; Red-Team Certified — Checkpoint 2</h2>
       <p style="color:#334155">Phase ${phase} completed <b>${rounds.length}</b> hostile red-team round(s): <b>${totalFound}</b> flaw(s) uncovered, <b>${totalFixed}</b> root-cause fixed, final consecutive zero-flaw streak = <b>${rounds[rounds.length - 1]?.consecutive_zero_rounds ?? 0}</b>. Live DB: <b>${valReport.totalRows.toLocaleString('en-US')}</b> validated canonical records (0 errors).</p>

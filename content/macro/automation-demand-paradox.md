@@ -4,7 +4,7 @@
 
 - **Step ID / Tag**: `P4.23` (`[THEORY]`) · Reproducible CLI: `bun run analyze:demand [--json]` ([automation-demand.ts](../../packages/cli/src/automation-demand.ts)) · SQLite View `#44`: `v_automation_demand_signals` (`dist/views/v_automation_demand_signals.json`)
 - **Upstream Prerequisites**: [fred-bls-macro-labor-and-investment-2026.md](./fred-bls-macro-labor-and-investment-2026.md) (`P4.20`) · [gpu-depreciation-and-ai-debt.md](./gpu-depreciation-and-ai-debt.md) (`P4.21`) · Cross-referenced with [historical-tech-bubbles-cliometrics.md](./historical-tech-bubbles-cliometrics.md) (`P4.22`)
-- **Canonical Data Boundaries Preserved**: `55`-table manifest · `macro_labor_series` (`13,877` rows) · `sociology_indicators` (`889` rows) · `real_world_rcts` (`4` rows, `P4.24` untouched) · `forecasts` (`0` rows, `P4.32` untouched) · `sovereign-macro.jsonl` (`P7.01`) & `demographics-fiscal.jsonl` (`P7.02`) untouched · `analysis/bubble_cliometrics.py` (`P12.05`) untouched.
+- **Canonical Data Boundaries Preserved**: `55`-table manifest · `macro_labor_series` (`13,877` rows) · `sociology_indicators` (`889` rows) · `real_world_rcts` (`4` rows, `P4.24` untouched) · `forecasts` (`0` rows, `P4.32` untouched) · `sovereign-macro.jsonl` (`P7.01`) & `demographics-fiscal.jsonl` (`P7.02`) untouched · `analysis/bubble_cliometrics.py` (`P13.05`) untouched.
 
 ---
 
@@ -211,4 +211,4 @@ Aligned with `blk/macro-demand-fiscal-shock` (severity preserved at **`3/5`** gi
 - **`P4.32`** (`forecasts.jsonl`): Pre-registered, Git-SHA-anchored Brier-scored `2027–2040+` probabilities over Eq. 1–3 indicators and Regime `A–E` odds.
 - **`P5.04` / `P5.08`** (Ring 2B *Paper VI*): Coupling this cognitive-front baseline with physical robotics displacement (`US`/`China`/`EU`/`Japan-Korea`) into dual-front unemployment & fiscal equilibria.
 - **`P7.01` / `P7.02`** (Ring 3 *Paper IV*): Full `JST`/`IMF` sovereign-debt headroom and `UN WPP` × `OECD Revenue Statistics` multi-country fiscal panels.
-- **`P12.05`** (`analysis/bubble_cliometrics.py`): Publication-grade Python/Matplotlib sensitivity figures extending `analyze:demand` and `analyze:bubbles`.
+- **`P13.05`** (`analysis/bubble_cliometrics.py`): Publication-grade Python/Matplotlib sensitivity figures extending `analyze:demand` and `analyze:bubbles`.
