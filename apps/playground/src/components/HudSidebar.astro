@@ -1,0 +1,95 @@
+---
+import { getLensesByRingGroup, OVERVIEW_ENTRY, RING_GROUPS } from '@config/lenses'
+
+interface Props {
+  totalRowsLabel: string
+  lensCount: number
+}
+
+const { totalRowsLabel, lensCount } = Astro.props
+---
+
+<aside
+  transition:persist="hud-sidebar"
+  class="flex h-full min-h-screen w-72 flex-col border-r border-base-content/10 bg-base-200/95 backdrop-blur-sm"
+  aria-label="Observatory lens navigation"
+>
+  <div class="relative flex items-center justify-between border-b border-base-content/10 px-4 py-3.5">
+    <div class="border-fade-tl pointer-events-none absolute top-0 left-0 h-3 w-3" aria-hidden="true"></div>
+    <a href="/" data-astro-prefetch class="flex flex-col gap-0.5 no-underline">
+      <span class="font-display hud-chroma text-sm font-extrabold tracking-[0.14em] text-base-content uppercase">
+        AI-RESEARCH
+      </span>
+      <span class="font-mono-tabular text-[10px] text-base-content/55">
+        {totalRowsLabel} rows · {lensCount} lenses
+      </span>
+    </a>
+    <span class="badge badge-outline badge-xs font-mono-tabular border-primary/40 text-primary">HUD</span>
+  </div>
+
+  <nav class="flex-1 overflow-y-auto px-2 py-3" aria-label="Ring-grouped lenses">
+    <ul class="menu menu-sm w-full gap-0.5 p-0">
+      <li>
+        <a
+          href={OVERVIEW_ENTRY.href}
+          data-astro-prefetch
+          data-nav-href={OVERVIEW_ENTRY.href}
+          class="flex items-center justify-between rounded-field px-2.5 py-2 text-xs font-medium text-base-content/85 transition-colors hover:bg-base-300"
+        >
+          <span class="flex items-center gap-2">
+            <span class="status status-xs status-success" aria-hidden="true"></span>
+            <span class="font-display tracking-wide uppercase">{OVERVIEW_ENTRY.shortTitle}</span>
+          </span>
+          <span class="font-mono-tabular text-[10px] text-base-content/50">{OVERVIEW_ENTRY.ringLabel}</span>
+        </a>
+      </li>
+
+      {
+        RING_GROUPS.map((group) => {
+          const groupLenses = getLensesByRingGroup(group.id)
+          if (groupLenses.length === 0) return null
+          return (
+            <li class="mt-2">
+              <div class="menu-title font-mono-tabular flex items-center gap-1.5 px-2.5 pt-1 pb-0.5 text-[10px] tracking-[0.14em] text-base-content/45 uppercase">
+                <span
+                  class="inline-block h-1.5 w-1.5 shrink-0"
+                  style={`background-color: ${group.accentHex};`}
+                  aria-hidden="true"
+                />
+                <span>{group.label}</span>
+              </div>
+              <ul class="m-0 flex flex-col gap-0.5 pl-0 before:hidden">
+                {groupLenses.map((lens) => (
+                  <li>
+                    <a
+                      href={lens.href}
+                      data-astro-prefetch
+                      data-nav-href={lens.href}
+                      class="flex items-center justify-between gap-2 rounded-field px-2.5 py-1.5 text-xs text-base-content/75 transition-colors hover:bg-base-300 hover:text-base-content"
+                    >
+                      <span class="flex min-w-0 items-center gap-2">
+                        <span
+                          class={`status status-xs shrink-0 ${lens.status === 'live' ? 'status-success' : 'status-neutral'}`}
+                          title={lens.status === 'live' ? 'Live lens' : `Scheduled (${lens.stepId})`}
+                        />
+                        <span class="truncate">{lens.shortTitle}</span>
+                      </span>
+                      <span class="font-mono-tabular shrink-0 text-[10px] text-base-content/45">{lens.paper}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </li>
+          )
+        })
+      }
+    </ul>
+  </nav>
+
+  <div class="border-t border-base-content/10 px-4 py-2.5">
+    <div class="font-mono-tabular flex items-center justify-between text-[10px] text-base-content/50">
+      <span>FAIR v0.11</span>
+      <span>Static ≤250 KB/route</span>
+    </div>
+  </div>
+</aside>

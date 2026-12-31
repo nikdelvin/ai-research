@@ -1,0 +1,152 @@
+import { type CsvPrimitive, rowsToCsv, triggerDataUrlDownload, triggerTextDownload } from '@lib/csv-export'
+import { OBSIDIAN_HUD_THEME_NAME, registerObsidianHudTheme } from '@lib/echarts-theme'
+import type { ECharts, EChartsOption } from 'echarts'
+import * as echarts from 'echarts'
+import { useEffect, useRef } from 'react'
+import { ChartErrorBoundary } from './ChartErrorBoundary'
+
+export interface HudChartProps {
+  readonly option: EChartsOption
+  readonly heightPx?: number
+  readonly title: string
+  readonly subtitle?: string
+  readonly csvRows?: readonly Record<string, CsvPrimitive>[]
+  readonly csvFilename?: string
+  readonly ariaLabel: string
+  readonly sourceBadge?: string
+  readonly className?: string
+}
+
+const slugify = (input: string): string =>
+  input
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '') || 'chart'
+
+const HudChartCanvas = ({
+  option,
+  heightPx = 380,
+  title,
+  subtitle,
+  csvRows,
+  csvFilename,
+  ariaLabel,
+  sourceBadge,
+  className = ''
+}: HudChartProps) => {
+  const containerRef = useRef<HTMLDivElement | null>(null)
+  const chartRef = useRef<ECharts | null>(null)
+
+  useEffect(() => {
+    const el = containerRef.current
+    if (!el) return
+
+    registerObsidianHudTheme(echarts)
+    const chart = echarts.init(el, OBSIDIAN_HUD_THEME_NAME, { renderer: 'canvas' })
+    chartRef.current = chart
+    chart.setOption(option, { notMerge: true })
+
+    let rafId = 0
+    const observer = new ResizeObserver(() => {
+      if (rafId !== 0) cancelAnimationFrame(rafId)
+      rafId = requestAnimationFrame(() => {
+        if (!chart.isDisposed()) chart.resize()
+      })
+    })
+    observer.observe(el)
+
+    const disposeChart = (): void => {
+      if (rafId !== 0) {
+        cancelAnimationFrame(rafId)
+        rafId = 0
+      }
+      observer.disconnect()
+      if (!chart.isDisposed()) chart.dispose()
+      if (chartRef.current === chart) chartRef.current = null
+    }
+
+    document.addEventListener('astro:before-swap', disposeChart, { once: true })
+
+    return () => {
+      document.removeEventListener('astro:before-swap', disposeChart)
+      disposeChart()
+    }
+  }, [option])
+
+  const handleExportPng = (): void => {
+    const chart = chartRef.current
+    if (!chart || chart.isDisposed()) return
+    const url = chart.getDataURL({ type: 'png', pixelRatio: 2, backgroundColor: '#09090b' })
+    triggerDataUrlDownload(`${slugify(title)}.png`, url)
+  }
+
+  const handleExportCsv = (): void => {
+    if (!csvRows || csvRows.length === 0) return
+    const csv = rowsToCsv(csvRows)
+    const name = csvFilename ?? `${slugify(title)}.csv`
+    triggerTextDownload(name, csv, 'text/csv;charset=utf-8')
+  }
+
+  return (
+    <section
+      className={`relative flex flex-col border border-base-content/10 bg-base-200/75 p-4 ${className}`}
+      aria-label={ariaLabel}
+    >
+      <div className="border-fade-tl pointer-events-none absolute top-0 left-0 h-4 w-4" aria-hidden="true" />
+      <div className="border-fade-tr pointer-events-none absolute top-0 right-0 h-4 w-4" aria-hidden="true" />
+      <div className="border-fade-bl pointer-events-none absolute bottom-0 left-0 h-4 w-4" aria-hidden="true" />
+      <div className="border-fade-br pointer-events-none absolute right-0 bottom-0 h-4 w-4" aria-hidden="true" />
+
+      <div className="mb-3 flex flex-wrap items-start justify-between gap-2">
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-center gap-2">
+            <h3 className="font-display text-sm font-semibold tracking-wide text-base-content">{title}</h3>
+            {sourceBadge && (
+              <span className="badge badge-outline badge-xs font-mono-tabular border-base-content/20 text-base-content/65">
+                {sourceBadge}
+              </span>
+            )}
+          </div>
+          {subtitle && <p className="font-mono-tabular mt-0.5 text-[11px] text-base-content/60">{subtitle}</p>}
+        </div>
+        <div className="flex items-center gap-1">
+          <button
+            type="button"
+            className="btn btn-ghost btn-xs font-mono-tabular border border-base-content/15 text-[10px] uppercase"
+            onClick={handleExportPng}
+            aria-label={`Export ${title} as PNG`}
+          >
+            PNG
+          </button>
+          {csvRows && csvRows.length > 0 && (
+            <button
+              type="button"
+              className="btn btn-ghost btn-xs font-mono-tabular border border-base-content/15 text-[10px] uppercase"
+              onClick={handleExportCsv}
+              aria-label={`Export ${title} data as CSV`}
+            >
+              CSV
+            </button>
+          )}
+        </div>
+      </div>
+
+      <div
+        ref={containerRef}
+        className="w-full"
+        style={{ height: `${heightPx}px`, minHeight: `${heightPx}px` }}
+        role="img"
+        aria-label={ariaLabel}
+      />
+    </section>
+  )
+}
+
+export const HudChart = (props: HudChartProps) => {
+  const heightPx = props.heightPx ?? 380
+  return (
+    <ChartErrorBoundary title={props.title} minHeightPx={heightPx + 72}>
+      <HudChartCanvas {...props} heightPx={heightPx} />
+    </ChartErrorBoundary>
+  )
+}

@@ -1,0 +1,47 @@
+---
+import HudCornerFrame from './HudCornerFrame.astro'
+
+export interface KpiCardItem {
+  readonly label: string
+  readonly value: string
+  readonly subLabel: string
+  readonly sourceTag: string
+  readonly accent?: 'primary' | 'secondary' | 'accent' | 'warning' | 'error' | 'neutral'
+}
+
+interface Props {
+  items: readonly KpiCardItem[]
+}
+
+const { items } = Astro.props
+
+const accentTextMap = {
+  primary: 'text-primary',
+  secondary: 'text-secondary',
+  accent: 'text-accent',
+  warning: 'text-warning',
+  error: 'text-error',
+  neutral: 'text-base-content'
+} as const
+---
+
+<section class="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4" aria-label="Key telemetry indicators">
+  {
+    items.map((item) => (
+      <HudCornerFrame class="flex flex-col justify-between p-4">
+        <div class="flex items-start justify-between gap-2">
+          <span class="font-display text-[11px] font-semibold tracking-[0.12em] text-base-content/55 uppercase">
+            {item.label}
+          </span>
+          <span class="badge badge-ghost badge-xs font-mono-tabular text-[9px] text-base-content/45">
+            {item.sourceTag}
+          </span>
+        </div>
+        <p class={`font-mono-tabular mt-2 text-2xl font-bold tracking-tight ${accentTextMap[item.accent ?? 'neutral']}`}>
+          {item.value}
+        </p>
+        <p class="font-mono-tabular mt-1 text-[11px] text-base-content/60">{item.subLabel}</p>
+      </HudCornerFrame>
+    ))
+  }
+</section>

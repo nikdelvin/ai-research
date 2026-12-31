@@ -1,0 +1,98 @@
+---
+import { ClientRouter } from 'astro:transitions'
+import HudBackdrop from '@components/HudBackdrop.astro'
+import HudSidebar from '@components/HudSidebar.astro'
+import HudTopbar from '@components/HudTopbar.astro'
+import { CommandPalette } from '@components/CommandPalette'
+import type { SearchIndexPayload } from '@data/builders/overview'
+import '@styles/hud.css'
+
+interface Props {
+  title: string
+  description: string
+  ringLabel: string
+  activeTitle: string
+  totalRows: number
+  lensCount: number
+  searchIndex: SearchIndexPayload
+}
+
+const { title, description, ringLabel, activeTitle, totalRows, lensCount, searchIndex } = Astro.props
+const totalRowsLabel = totalRows.toLocaleString('en-US')
+---
+
+<!doctype html>
+<html lang="en" data-theme="obsidian-hud">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="preload" href="/fonts/outfit/latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/outfit/latin-ext.woff2" as="font" type="font/woff2" crossorigin />
+    <ClientRouter />
+  </head>
+  <body class="min-h-screen bg-base-100 text-base-content antialiased">
+    <HudBackdrop />
+
+    <div class="drawer lg:drawer-open">
+      <input id="hud-nav-drawer" type="checkbox" class="drawer-toggle" />
+
+      <div class="drawer-content flex min-h-screen min-w-0 flex-col">
+        <HudTopbar totalRowsLabel={totalRowsLabel} activeRingLabel={ringLabel} activeTitle={activeTitle} />
+
+        <main
+          class="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-5 px-4 py-5 lg:px-6"
+          data-hud-ring={ringLabel}
+          data-hud-title={activeTitle}
+        >
+          <slot />
+        </main>
+      </div>
+
+      <div class="drawer-side z-40">
+        <label for="hud-nav-drawer" aria-label="Close navigation sidebar" class="drawer-overlay"></label>
+        <HudSidebar totalRowsLabel={totalRowsLabel} lensCount={lensCount} />
+      </div>
+    </div>
+
+    <div transition:persist="hud-cmdk">
+      <CommandPalette client:load index={searchIndex} />
+    </div>
+
+    <script is:inline>
+      function syncHudChrome() {
+        const path = window.location.pathname.replace(/\/+$/, '') || '/'
+        const links = document.querySelectorAll('[data-nav-href]')
+        for (const el of links) {
+          const target = (el.getAttribute('data-nav-href') || '/').replace(/\/+$/, '') || '/'
+          const active = target === path
+          el.classList.toggle('menu-active', active)
+          el.classList.toggle('floating-underline', active)
+          if (active) {
+            el.setAttribute('aria-current', 'page')
+          } else {
+            el.removeAttribute('aria-current')
+          }
+        }
+
+        const mainEl = document.querySelector('main[data-hud-ring]')
+        const ringEl = document.getElementById('hud-active-ring')
+        const titleEl = document.getElementById('hud-active-title')
+        if (mainEl && ringEl && titleEl) {
+          ringEl.textContent = mainEl.getAttribute('data-hud-ring') || 'Ring 00'
+          titleEl.textContent = mainEl.getAttribute('data-hud-title') || 'Overview'
+        }
+
+        const drawer = document.getElementById('hud-nav-drawer')
+        if (drawer instanceof HTMLInputElement && window.innerWidth < 1024) {
+          drawer.checked = false
+        }
+      }
+
+      document.addEventListener('astro:page-load', syncHudChrome)
+      syncHudChrome()
+    </script>
+  </body>
+</html>

@@ -21,9 +21,9 @@
 | **Phase 9** | Ring 3D — *Neurochemical Drives, Performative Niche Construction & Evolutionary Power Equilibria* (**Paper IX**) | `P9.01`–`P9.06` (6) | 6 / 6 | **Complete (Zero-Gap Convergence W1–W4 Complete)** |
 | **Phase 10** | Ring 2C — *History of Software, Distribution Regimes & Digital Ownership Erosion (`1948–2026+`)* (**Paper X**) | `P10.01`–`P10.10` (10) | 10 / 10 | **Complete (Zero-Gap Convergence W1–W4 Complete)** |
 | **Phase 11** | Ring 2D — *AI-Era "SaaS Apocalypse", Marginal-Code Collapse & 2026–2031 Post-AI Product Architecture* (**Paper XI**) | `P11.01`–`P11.09` (9) | 9 / 9 | **Complete (Zero-Gap Convergence W1–W4 Complete)** |
-| **Phase 12** | **15-Lens** Interactive Scientific Report & Segregated Stats Observatory (Custom Astro 5 HUD + React 19 + Tailwind v4/daisyUI v5 + Apache ECharts; `0` CW, `max 2` RT) | `P12.01`–`P12.16` (16) | 0 / 16 | Pending |
+| **Phase 12** | **15-Lens** Interactive Scientific Report & Segregated Stats Observatory (Custom Astro 5 HUD + React 19 + Tailwind v4/daisyUI v5 + Apache ECharts; `0` CW, `max 2` RT) | `P12.01`–`P12.16` (16) | 1 / 16 | In Progress |
 | **Phase 13** | Python (`uv`/PyMC) Publication SVG Figures, **13-Paper** Quarto Monograph Program, CLI Expansion, Final Pre-Squash Audit & Public Release Gate | `P13.01`–`P13.29` (29) | 0 / 29 | Pending |
-| **Total** | **Full Concentric 13-Paper & 15-Lens Program** | **160 Atomic Steps** | **115 / 160** | **Phases 0–11 Complete · Phase 11 Red-Team Next** |
+| **Total** | **Full Concentric 13-Paper & 15-Lens Program** | **160 Atomic Steps** | **116 / 160** | **Phases 0–11 Complete · Phase 12 In Progress (`P12.01` Done)** |
 
 ---
 
@@ -794,10 +794,11 @@ To start any step in a fresh session, copy the matching prompt from [STEP_PROMPT
 
 > **Phase 12 QA Profile & UI Spec**: Pure stats segregation & UI rendering over already-converged Phases `0–11` canonical tables (`dist/ai-research.sqlite`, `dist/views/*.json`), governed verbatim by **[apps/playground/DESIGN_SYSTEM.md](./apps/playground/DESIGN_SYSTEM.md)** (Obsidian Telemetry HUD, hybrid `/` + `15` `/lens/*` Astro 5 `<ClientRouter />` routes, `<= 250 KB/route` build-time JSON slices). **Skips Convergence Waves `W1–W4`** (`0` ticks) and runs **`CHECKPOINT_1 → REDTEAM (max 2 rounds) → CHECKPOINT_2`** so all `16/16` observatory steps complete inside current weekly quota.
 
-- [ ] **`P12.01`** `[UI]` **Scaffold Custom Astro 5 Obsidian Telemetry HUD Shell, React 19 + Tailwind v4/daisyUI v5 (`obsidian-hud`), Shared Apache ECharts Kit & Build-Time JSON Pipeline (`apps/playground/`)**
+- [x] **`P12.01`** `[UI]` **Scaffold Custom Astro 5 Obsidian Telemetry HUD Shell, React 19 + Tailwind v4/daisyUI v5 (`obsidian-hud`), Shared Apache ECharts Kit & Build-Time JSON Pipeline (`apps/playground/`)**
   - **Depends On**: `P1.01`, `P2.15`, `P11.09`
   - **Target Files**: `apps/playground/`, `apps/playground/DESIGN_SYSTEM.md`, `package.json`
   - **Objective & Gate**: Static-deployable custom **Astro 5** (`<ClientRouter />` View Transitions + `data-astro-prefetch`, NO Starlight docs template) + React 19 + Tailwind v4 + daisyUI v5 (`obsidian-hud` theme) + Apache ECharts (`echarts`) shell matching `apps/playground/DESIGN_SYSTEM.md`: Executive Overview (`/`), collapsible Ring-grouped left HUD rail (`transition:persist`), top telemetry bar w/ `Cmd+K` quick-jump, `Outfit` + `JetBrains Mono` fonts, `.border-fade-*` / `.floating-underline` / `.hud-scan-grid` / `.hud-chroma` primitives, shared `HudChart` wrapper (ResizeObserver, ErrorBoundary, PNG/CSV export), and build-time aggregator enforcing `<= 250 KB/route` compact JSON slices from `dist/views/*.json` with zero backend runtime dependency. May inspect sibling `../portfolio` read-only to copy/adapt reusable Astro HUD components (`Background`, `Grad`, `Headline`, `Links`, `Timeline`, `Divider`, `Layout`), `global.css` primitives, and `Outfit` fonts per `DESIGN_SYSTEM.md` §1.1 (never modifying `../portfolio` or copying personal CV/mockups/PII).
+  - **Completed**: `2026-12-31` — Custom Astro 5 `<ClientRouter />` + React 19 + Tailwind v4 + daisyUI v5.8.3 (`obsidian-hud`) + ECharts 5.6.0 shell joined to root Bun workspace w/ unified `bun.lock`; self-hosted `Outfit` + offline `@fontsource/jetbrains-mono`; `16/16` static routes via `index.astro` + `lens/[slug].astro` (`status === 'planned'` fallback); `Cmd+K` palette; shared `HudChart` + `ChartErrorBoundary` + RFC-4180/formula-neutralized CSV & 2× PNG export; `overview.json` `13,847 B` (`5.41%`) + `search-index.json` `88,091 B` (`34.41%`) gated `<= 256,000 B`; `verify-build.ts` `0` CDN/PII/local-path hits; `5/5` new `playground-shell.test.ts` + full `bun run ci` green; `DESIGN_SYSTEM.md` & `../portfolio` untouched.
 
 - [ ] **`P12.02`** `[UI+STATS]` **Build Lens 1 (`/lens/01-progress`) — Progress, Epochs & 4-Factor Growth Explorer**
   - **Depends On**: `P12.01`, `P2.15`

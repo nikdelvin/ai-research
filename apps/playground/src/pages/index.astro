@@ -1,0 +1,99 @@
+---
+import CounterEvidenceDrawer, { type CounterEvidenceBullet } from '@components/CounterEvidenceDrawer.astro'
+import LensFooterNav from '@components/LensFooterNav.astro'
+import LensHeader from '@components/LensHeader.astro'
+import LensKpiStrip, { type KpiCardItem } from '@components/LensKpiStrip.astro'
+import { getAdjacentLenses, OVERVIEW_ENTRY } from '@config/lenses'
+import type { OverviewPayload, SearchIndexPayload } from '@data/builders/overview'
+import overviewJson from '@data/generated/overview.json'
+import searchIndexJson from '@data/generated/search-index.json'
+import { OverviewDeck } from '@features/overview/OverviewDeck'
+import HudLayout from '@layouts/HudLayout.astro'
+
+const overview = overviewJson as unknown as OverviewPayload
+const searchIndex = searchIndexJson as unknown as SearchIndexPayload
+
+const kpis: readonly KpiCardItem[] = [
+  {
+    label: 'Canonical Rows',
+    value: overview.totalRows.toLocaleString('en-US'),
+    subLabel: `${overview.populatedTables}/${overview.registeredTables} tables · ${overview.sqlViews} SQL views`,
+    sourceTag: 'summary.json',
+    accent: 'primary'
+  },
+  {
+    label: 'Primary Sources',
+    value: overview.sourceCount.toLocaleString('en-US'),
+    subLabel: `${overview.ftsIndexedRows.toLocaleString('en-US')} FTS5-indexed corpus rows`,
+    sourceTag: 'sources',
+    accent: 'accent'
+  },
+  {
+    label: 'Models Tracked',
+    value: overview.modelCount.toLocaleString('en-US'),
+    subLabel: `${overview.evalCount.toLocaleString('en-US')} eval rows · ${overview.blockerCount} blockers`,
+    sourceTag: 'models',
+    accent: 'secondary'
+  },
+  {
+    label: 'Findings & Forecasts',
+    value: `${overview.findingCount} / ${overview.forecastCount}`,
+    subLabel: `${overview.findingsByTier.E1 ?? 0} E1 laws · ${overview.regimeCount} regimes`,
+    sourceTag: 'findings',
+    accent: 'warning'
+  }
+]
+
+const caveats: readonly CounterEvidenceBullet[] = [
+  {
+    label: 'Incomplete methodology ring',
+    anchor: `${overview.populatedTables}/${overview.registeredTables} tables populated`,
+    impact: 'methodology_decisions and methodology_quality_audits freeze in P12.16 (Lens 15).'
+  },
+  {
+    label: 'Preregistered regime priors',
+    anchor: '2030/2040 A–E simplices (n=10, Σ=1.000, E5)',
+    impact: 'Subject to future Brier scoring, not consensus forecasts.'
+  },
+  {
+    label: 'Compact client search slice',
+    anchor: `Top ${searchIndex.indexedSources} of ${searchIndex.totalSources.toLocaleString('en-US')} sources`,
+    impact: 'Full archival table remains in Lens 4 and SQLite.'
+  },
+  {
+    label: 'Segregated static architecture',
+    anchor: 'dist/views/*.json (~65 MB) → ≤250 KB/route',
+    impact: 'Zero backend runtime dependency; zero raw benchmark prompts.'
+  }
+]
+
+const adjacent = getAdjacentLenses('/')
+---
+
+<HudLayout
+  title="AI Research Observatory — Obsidian Telemetry HUD"
+  description={OVERVIEW_ENTRY.hook}
+  ringLabel={OVERVIEW_ENTRY.ringLabel}
+  activeTitle={OVERVIEW_ENTRY.shortTitle}
+  totalRows={overview.totalRows}
+  lensCount={overview.lensCards.length}
+  searchIndex={searchIndex}
+>
+  <LensHeader
+    ringLabel={OVERVIEW_ENTRY.ringLabel}
+    title={OVERVIEW_ENTRY.title}
+    thesis={`${overview.totalRows.toLocaleString('en-US')} validated rows, ${overview.sourceCount.toLocaleString('en-US')} primary sources, and ${overview.findingCount} E1–E5 findings across 13 papers and 15 static lenses.`}
+    paper={OVERVIEW_ENTRY.paper}
+    views={['summary.json', 'v_forecast_scorecard', 'v_synthesis_findings', 'blockers.yaml']}
+    status="live"
+    stepId={OVERVIEW_ENTRY.stepId}
+  />
+
+  <LensKpiStrip items={kpis} />
+
+  <OverviewDeck client:load overview={overview} />
+
+  <CounterEvidenceDrawer bullets={caveats} />
+
+  <LensFooterNav prev={adjacent.prev} next={adjacent.next} />
+</HudLayout>

@@ -1,6 +1,14 @@
 {
   "files": {
-    "includes": ["packages/**/*.ts", "package.json", "tsconfig.json", "biome.json"]
+    "includes": [
+      "packages/**/*.ts",
+      "apps/playground/src/**/*.{ts,tsx}",
+      "apps/playground/scripts/**/*.ts",
+      "apps/playground/test/**/*.ts",
+      "package.json",
+      "tsconfig.json",
+      "biome.json"
+    ]
   },
   "formatter": {
     "enabled": true,

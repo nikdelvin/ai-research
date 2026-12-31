@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "workspaces": [
-    "packages/*"
+    "packages/*",
+    "apps/*"
   ],
   "scripts": {
     "validate": "bun packages/cli/src/index.ts validate",
@@ -71,7 +72,13 @@
     "lint": "biome check .",
     "format": "biome check --write .",
     "test": "bun test",
-    "ci": "bun run typecheck && bun run lint && bun test && bun run validate && bun run build:db && bun run export:parquet"
+    "ci": "bun run typecheck && bun run lint && bun test && bun run validate && bun run build:db && bun run export:parquet",
+    "playground:data": "bun apps/playground/scripts/build-data.ts",
+    "playground:dev": "bun run playground:data && bun run --cwd apps/playground dev",
+    "playground:build": "bun run playground:data && bun run --cwd apps/playground build",
+    "playground:preview": "bun run --cwd apps/playground preview",
+    "playground:check": "bun run playground:data && bun run --cwd apps/playground check",
+    "playground:ci": "bun run playground:data && bun run --cwd apps/playground check && bun run --cwd apps/playground build && bun apps/playground/scripts/verify-build.ts"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.12",

@@ -1,0 +1,27 @@
+---
+interface Props {
+  date: string
+  title: string
+  detail: string
+  last?: boolean
+}
+
+const { date, title, detail, last = false } = Astro.props
+---
+
+<div class="flex w-full flex-col gap-2 sm:flex-row sm:items-start">
+  <div class={`flex shrink-0 flex-col items-center ${last ? 'sm:h-7' : 'sm:self-stretch'}`}>
+    <div class="relative flex h-7 min-w-28 items-center justify-center border border-base-content/10 bg-base-200/80 px-2.5">
+      <div class="border-fade-tl pointer-events-none absolute top-0 left-0 h-2.5 w-2.5" aria-hidden="true"></div>
+      <div class="border-fade-tr pointer-events-none absolute top-0 right-0 h-2.5 w-2.5" aria-hidden="true"></div>
+      <div class="border-fade-bl pointer-events-none absolute bottom-0 left-0 h-2.5 w-2.5" aria-hidden="true"></div>
+      <div class="border-fade-br pointer-events-none absolute right-0 bottom-0 h-2.5 w-2.5" aria-hidden="true"></div>
+      <span class="font-mono-tabular text-[11px] font-semibold text-primary">{date}</span>
+    </div>
+    {!last && <div class="time-line hidden min-h-4 w-px flex-1 sm:block" aria-hidden="true" />}
+  </div>
+  <div class="pb-3 text-xs">
+    <p class="font-display font-semibold text-base-content">{title}</p>
+    <p class="font-mono-tabular mt-0.5 text-[11px] text-base-content/60">{detail}</p>
+  </div>
+</div>

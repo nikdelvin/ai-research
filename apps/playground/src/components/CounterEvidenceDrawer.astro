@@ -1,0 +1,47 @@
+---
+export interface CounterEvidenceBullet {
+  readonly label: string
+  readonly anchor: string
+  readonly impact: string
+}
+
+interface Props {
+  title?: string
+  bullets: readonly CounterEvidenceBullet[]
+  scopeNotice?: string
+  defaultOpen?: boolean
+}
+
+const {
+  title = 'Counter-Evidence, Limitations & Methodology',
+  bullets,
+  scopeNotice = 'Strictly academic scientific research. Non-investment-advice; zero clinical diagnosis; metadata-only copyright and anti-contamination compliance.',
+  defaultOpen = false
+} = Astro.props
+---
+
+<details
+  open={defaultOpen}
+  class="collapse collapse-arrow border border-base-content/10 bg-base-200/75"
+>
+  <summary class="collapse-title font-display flex items-center gap-2 text-xs font-semibold tracking-[0.1em] text-base-content/80 uppercase">
+    <span class="status status-xs status-warning" aria-hidden="true"></span>
+    <span>{title}</span>
+  </summary>
+  <div class="collapse-content flex flex-col gap-2.5 pt-1 text-xs">
+    <ul class="flex flex-col gap-2 border-l border-base-content/15 pl-3">
+      {
+        bullets.map((bullet) => (
+          <li class="leading-relaxed text-base-content/75">
+            <span class="font-semibold text-base-content">{bullet.label}</span>
+            <span class="font-mono-tabular text-base-content/55"> → {bullet.anchor} → </span>
+            <span>{bullet.impact}</span>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="font-mono-tabular border-t border-base-content/10 pt-2 text-[10px] text-base-content/50">
+      {scopeNotice}
+    </p>
+  </div>
+</details>
