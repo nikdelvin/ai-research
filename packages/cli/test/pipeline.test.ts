@@ -17432,4 +17432,44 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       rmSync(tmp, { recursive: true, force: true })
     }
   }, 30_000)
+
+  test('Phase 11 Red-Team R3 (D3): DESIGN_SYSTEM.md Lens 15 Pillar 3 matches live prisma-logs.jsonl funnel sums and file counts', () => {
+    const rows = readFileSync(join(REPO_ROOT, 'data/audits/prisma-logs.jsonl'), 'utf-8')
+      .trim()
+      .split('\n')
+      .map(
+        (line) =>
+          JSON.parse(line) as {
+            databases_queried?: string[]
+            n_identified?: number
+            n_deduplicated?: number
+            n_screened?: number
+            n_included?: number
+          }
+      )
+    const uniqueDbs = new Set<string>()
+    let identified = 0
+    let dedup = 0
+    let screened = 0
+    let included = 0
+    for (const row of rows) {
+      for (const dbName of row.databases_queried ?? []) uniqueDbs.add(dbName)
+      identified += row.n_identified ?? 0
+      dedup += row.n_deduplicated ?? 0
+      screened += row.n_screened ?? 0
+      included += row.n_included ?? 0
+    }
+    const fmt = (n: number): string => n.toLocaleString('en-US')
+    const designSystem = readFileSync(join(REPO_ROOT, 'apps/playground/DESIGN_SYSTEM.md'), 'utf-8')
+
+    expect(designSystem).toContain(
+      `\`${rows.length}\` sweeps · \`${uniqueDbs.size}\` unique DBs · \`${fmt(identified)} → ${fmt(dedup)} dedup → ${fmt(screened)} screened → ${fmt(included)} included\``
+    )
+    expect(designSystem).toContain('`64.5 MiB` / `65 MB`, `117` files incl. `.html`/`.csv` inventories')
+    expect(designSystem).toContain('`268` non-`sources/` files (`246` `.md` + `22` `.json`, `9.35 MB`)')
+    expect(designSystem).not.toContain('357,676')
+    expect(designSystem).not.toContain('355,876')
+    expect(designSystem).not.toContain('191,871')
+    expect(designSystem).not.toContain('`266` dossiers (`9.30 MB`)')
+  })
 })

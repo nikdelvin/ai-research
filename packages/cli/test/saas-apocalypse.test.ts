@@ -1,6 +1,6 @@
 import { Database } from 'bun:sqlite'
 import { describe, expect, test } from 'bun:test'
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import {
   analyzeSaasApocalypse,
@@ -309,5 +309,22 @@ describe('analyzeSaasApocalypse live SQLite integration (P11.08)', () => {
     expect(catalog).toContain('`21.78%`')
     expect(catalog).toContain('`P(Top-3)=21.78%`')
     expect(catalog).not.toContain('`P(Top-3)=21.77%`')
+  })
+
+  test('Phase 11 Red-Team R3 (D1): active content/software dossiers stay free of stale Zoom $0 bundled AI Companion claims', () => {
+    const softwareDir = join(REPO_ROOT, 'content/software')
+    const staleRe = /Zoom`?\s*\(`?\$0`?\s*bundled\s+AI\s+Companion/i
+    for (const entry of readdirSync(softwareDir)) {
+      if (!entry.endsWith('.md')) continue
+      const text = readFileSync(join(softwareDir, entry), 'utf-8')
+      expect(staleRe.test(text), `${entry} contains stale uncontextualized Zoom $0 bundled AI Companion phrasing`).toBe(
+        false
+      )
+    }
+
+    const retention = readFileSync(join(softwareDir, 'saas-retention-valuation-and-pricing-pivots.md'), 'utf-8')
+    const execLine16 = retention.split('\n')[15] ?? ''
+    expect(execLine16).toContain('ZoomMate')
+    expect(execLine16).toContain('`2,200` AI credits/user/month')
   })
 })

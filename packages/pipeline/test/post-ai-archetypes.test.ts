@@ -273,6 +273,17 @@ describe('P11.06 post-ai-archetypes adapter invariants & pure parsers', () => {
     expect(() => validateArchetypeMatrixInvariants(survivorOnly, loadCohortStatusMap())).toThrow()
   })
 
+  test('Phase 11 Red-Team R3 (D2): P11.06/P11.07 dossiers cite official .md Apple Developer Documentation endpoints', () => {
+    const unsuffixedAppleDocRe = /developer\.apple\.com\/documentation\/(?:apple-silicon|coreml)(?!\.md)\b/i
+    const matrix = readFileSync(join(REPO_ROOT, 'content/software/post-ai-product-archetype-matrix.md'), 'utf-8')
+    const timing = readFileSync(join(REPO_ROOT, 'content/software/build-now-for-2030-timing-framework.md'), 'utf-8')
+
+    expect(unsuffixedAppleDocRe.test(matrix)).toBe(false)
+    expect(unsuffixedAppleDocRe.test(timing)).toBe(false)
+    expect(matrix).toContain('developer.apple.com/documentation/apple-silicon.md')
+    expect(timing).toContain('developer.apple.com/documentation/coreml.md')
+  })
+
   test('offline replay produces 0 diffs against canonical data when cached', async () => {
     const srcText = readFileSync(join(REPO_ROOT, 'data/observations/sources.jsonl'), 'utf-8')
     if (!srcText.includes('"src-p1106-sec-reddit-10k-fy2025"')) return

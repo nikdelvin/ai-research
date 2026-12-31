@@ -100,7 +100,7 @@ Scores appear in the canonical four-axis order alongside derived **`code_insulat
 
 ### 4.5 `physical_hardware_coupled` (`arch-physical-hardware-coupled`, `[1, 5, 3, 4]`, `2030_2035`)
 - **Distribution & Monetization**: OEM retail, broadcast/industrial integrators, and pre-installed silicon/device channels; upfront hardware margins subsidizing bundled perpetual or maintenance-tier software.
-- **Theoretical Anchors**: Industry architectures and value appropriation (Jacobides, Knudsen & Augier 2006, `1,150` cites), modularity (Baldwin & Clark 2000), dynamic capabilities (Teece 2007), plus `developer.apple.com/documentation/apple-silicon` and `blackmagicdesign.com/products/davinciresolve/studio`.
+- **Theoretical Anchors**: Industry architectures and value appropriation (Jacobides, Knudsen & Augier 2006, `1,150` cites), modularity (Baldwin & Clark 2000), dynamic capabilities (Teece 2007), plus `developer.apple.com/documentation/apple-silicon.md` and `blackmagicdesign.com/products/davinciresolve/studio`.
 - **Balanced Analogs (`3` active / `3` non-survivors; `2` `offline_perpetual`)**: `blackmagic-davinci-resolve` (`active`), `home-assistant-os` (`active`), `apple-macos` (`active`) paired with `humane-ai-pin` (`sunset`, `2025`), `rabbit-r1-os` (`zombie`), and `bird-micromobility` (`failed_bankrupt`, `2023`).
 - **Steelmanned Failure Mode**: Inventory working-capital burn, BOM/tariff/geopolitical chokepoint shocks, physical depreciation, and consumer rejection of single-purpose AI gadgets destroy hardware-coupled ventures rapidly.
 
