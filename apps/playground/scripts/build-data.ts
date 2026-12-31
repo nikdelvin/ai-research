@@ -13,6 +13,7 @@ import {
   writeSliceBudgetManifest
 } from '../src/data/builders/shared.ts'
 import { buildTimelineData } from '../src/data/builders/timeline.ts'
+import { buildTrajectoriesData } from '../src/data/builders/trajectories.ts'
 
 const cleanStaleTimelineShards = (): void => {
   if (!existsSync(PUBLIC_TIMELINE_DATA_DIR)) return
@@ -32,6 +33,7 @@ const main = (): void => {
   const timeline = buildTimelineData()
   const corpora = buildCorporaData()
   const macro = buildMacroData()
+  const trajectories = buildTrajectoriesData()
 
   cleanStaleTimelineShards()
 
@@ -44,6 +46,7 @@ const main = (): void => {
     writeGeneratedSlice(GENERATED_DATA_DIR, 'timeline.json', timeline.core),
     writeGeneratedSlice(GENERATED_DATA_DIR, 'corpora.json', corpora),
     writeGeneratedSlice(GENERATED_DATA_DIR, 'macro.json', macro),
+    writeGeneratedSlice(GENERATED_DATA_DIR, 'trajectories.json', trajectories),
     ...timeline.shards.map((shard) =>
       writeGeneratedSlice(PUBLIC_TIMELINE_DATA_DIR, `sources-${shard.shardIndex}.json`, shard)
     )

@@ -163,7 +163,7 @@ export const LENSES: readonly LensEntry[] = [
     ringLabel: 'Ring 4',
     paper: 'Paper V',
     stepId: 'P12.08',
-    status: 'planned',
+    status: 'live',
     hook: 'Claim Δ_hype audits, 8-domain security metrics, and Brier-scored forecasts.',
     primaryViews: ['v_forecast_scorecard', 'v_claim_audits', 'v_security_threat_audits'],
     featureDir: 'src/features/trajectories/'

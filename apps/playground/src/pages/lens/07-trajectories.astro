@@ -1,0 +1,121 @@
+---
+import CounterEvidenceDrawer, { type CounterEvidenceBullet } from '@components/CounterEvidenceDrawer.astro'
+import LensFooterNav from '@components/LensFooterNav.astro'
+import LensHeader from '@components/LensHeader.astro'
+import LensKpiStrip, { type KpiCardItem } from '@components/LensKpiStrip.astro'
+import { getAdjacentLenses, getLensBySlug } from '@config/lenses'
+import type { OverviewPayload, SearchIndexPayload } from '@data/builders/overview'
+import type { TrajectoriesPayload } from '@data/builders/trajectories'
+import overviewJson from '@data/generated/overview.json'
+import searchIndexJson from '@data/generated/search-index.json'
+import trajectoriesJson from '@data/generated/trajectories.json'
+import { TrajectoriesBelowFoldDeck } from '@features/trajectories/TrajectoriesBelowFoldDeck'
+import { TrajectoriesHeroDeck } from '@features/trajectories/TrajectoriesHeroDeck'
+import HudLayout from '@layouts/HudLayout.astro'
+
+const overview = overviewJson as unknown as OverviewPayload
+const searchIndex = searchIndexJson as unknown as SearchIndexPayload
+const trajectories = trajectoriesJson as unknown as TrajectoriesPayload
+const lens = getLensBySlug('07-trajectories')
+const adjacent = getAdjacentLenses('/lens/07-trajectories')
+const m = trajectories.meta
+const metaculus = trajectories.forecasts.byForecasterType.find((t) => t.forecasterType === 'metaculus_community')
+const lab = trajectories.forecasts.byForecasterType.find((t) => t.forecasterType === 'frontier_lab')
+
+const kpis: readonly KpiCardItem[] = [
+  {
+    label: 'Blockers Sev 5/5',
+    value: `${m.blockerSev5Count} / ${m.blockerCount}`,
+    subLabel: `${m.blockerSev4Count} at 4/5 · ${m.blockerSev3Count} at 3/5 · bidirectional`,
+    sourceTag: 'blockers',
+    accent: 'error'
+  },
+  {
+    label: 'Security Audits',
+    value: `${m.securityAuditCount} / ${m.securityDomainCount} dom.`,
+    subLabel: `${m.securityIncidentCount} prod incidents · ${m.securityUnsolvedCount} unsolved · 0 CBRN`,
+    sourceTag: 'v_security_threat_audits',
+    accent: 'warning'
+  },
+  {
+    label: 'Claim Audits & Δ_hype',
+    value: `${m.claimTotalCount} / ${m.deltaHypeValidPairCount} pairs`,
+    subLabel: `${m.deltaHypeThirdPartyScaffoldCount}/${m.deltaHypeValidPairCount} 3P scaffolds · ${m.deltaHypeQuarantinedMcqCount} MCQ quarantined`,
+    sourceTag: 'v_claim_audits',
+    accent: 'primary'
+  },
+  {
+    label: 'Forecast Calibration',
+    value: `${m.forecastTotalCount} / ${metaculus?.meanBrierResolved?.toFixed(3) ?? '0.043'}`,
+    subLabel: `${m.forecastResolvedCount} resolved · Metaculus vs ${lab?.meanBrierResolved?.toFixed(3) ?? '0.352'} lab Brier`,
+    sourceTag: 'v_forecast_scorecard',
+    accent: 'accent'
+  }
+]
+
+const caveats: readonly CounterEvidenceBullet[] = [
+  {
+    label: 'Cross-unit anti-pooling & claim cohorts',
+    anchor: `pooledHypeDeltaGrandMean=null; ${m.claimFrontier39Count} P4.25 frontier+Optimus vs. ${m.claimTotalCount} total (+${m.claimRobotics9Count} P5.03 OEM)`,
+    impact: 'Heterogeneous units never average cleanly; OEM unit gaps stay separate from pp gaps.'
+  },
+  {
+    label: 'Scaffold inflation & File-Drawer confounder',
+    anchor: `${m.deltaHypeThirdPartyScaffoldCount}/${m.deltaHypeValidPairCount} (86.8%) 3P scaffolds; ${m.deltaHypeQuarantinedMcqCount} MCQ quarantined; Meta +20.2pp vs. GDM -5.1pp`,
+    impact: 'Unmatched harnesses and upstream ingestion absence inflate apparent lab hype.'
+  },
+  {
+    label: 'Theoretical vs. realized security risk',
+    anchor: `${m.securityIncidentCount} prod incidents (Cyber 7, Agentic/Poison 5, Weights 4, ID 3) vs. 0 CBRN/Align/Mil`,
+    impact: 'Prompted stress tests and kill-chain priors differ from deployed incident rates.'
+  },
+  {
+    label: 'Ecological chasm & discovery ceiling',
+    anchor: `${m.rctTotalCount} studies; ${m.discoveryTier4Count}/${m.discoveryCount} Tier-4 autonomous discoveries; METR -18.8% (38.8pp illusion)`,
+    impact: 'Saturated closed benchmarks overstate unverified real-world autonomy and R&D speed.'
+  },
+  {
+    label: 'Prospective forecast horizon & small n',
+    anchor: `${m.forecastResolvedPreregisteredCount}/${m.forecastPreregisteredCount} preregistered resolved; ${m.forecastResolvedCount} external (Metaculus n=9, Lab n=13, Econ n=4)`,
+    impact: 'Retrospective Brier benchmarks historical baselines only; 2027–2040+ odds remain untested.'
+  }
+]
+
+const thesis = '13 blockers, 181 security audits (8 domains), 48 claim audits, and 174 forecasts anchor Regime B (32% by 2030).'
+const scopeNotice = `${m.defensiveSecurityNotice} ${m.nonInvestmentAdviceNotice}`
+---
+
+<HudLayout
+  title={`${lens?.shortTitle ?? '07 Trajectories'} · ${lens?.title ?? 'Audits, Security & Preregistered Forecasts'} — AI Research Observatory`}
+  description={lens?.hook ?? 'Claim Δ_hype audits, 8-domain security metrics, and Brier-scored forecasts.'}
+  ringLabel={lens?.ringLabel ?? 'Ring 4'}
+  activeTitle={lens?.shortTitle ?? '07 Trajectories'}
+  totalRows={overview.totalRows}
+  lensCount={overview.lensCards.length}
+  searchIndex={searchIndex}
+>
+  <LensHeader
+    ringLabel={lens?.ringLabel ?? 'Ring 4'}
+    title={lens?.title ?? 'Audits, Security & Preregistered Forecasts'}
+    thesis={thesis}
+    paper={lens?.paper ?? 'Paper V'}
+    views={[
+      'v_forecast_scorecard',
+      'v_claim_audits',
+      'v_security_threat_audits',
+      'v_ecological_ground_truth'
+    ]}
+    status="live"
+    stepId="P12.08"
+  />
+
+  <LensKpiStrip items={kpis} />
+
+  <TrajectoriesHeroDeck client:load data={trajectories} />
+
+  <TrajectoriesBelowFoldDeck client:visible data={trajectories} />
+
+  <CounterEvidenceDrawer bullets={caveats} scopeNotice={scopeNotice} />
+
+  <LensFooterNav prev={adjacent.prev} next={adjacent.next} />
+</HudLayout>
