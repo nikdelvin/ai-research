@@ -5130,3 +5130,103 @@
   founded_year: 2007
   official_urls:
     - "https://www.zoominfo.com/"
+
+# Ring 2D (Phase 11 Convergence W1) — Benchmark, ecosystem, enterprise substitution, open-core & regulatory stewards
+- id: bessemer-venture-partners
+  name: "Bessemer Venture Partners"
+  org_type: capital_investor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1911
+  official_urls:
+    - "https://www.bvp.com/"
+
+- id: benchmarkit
+  name: "Benchmarkit"
+  org_type: data_provider
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2023
+  official_urls:
+    - "https://www.benchmarkit.ai/"
+
+- id: sapphire-ventures
+  name: "Sapphire Ventures"
+  org_type: capital_investor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2011
+  official_urls:
+    - "https://sapphireventures.com/"
+
+- id: chartmogul
+  name: "ChartMogul"
+  org_type: data_provider
+  country_iso2: DE
+  sec_cik: null
+  founded_year: 2014
+  official_urls:
+    - "https://chartmogul.com/"
+
+- id: product-hunt
+  name: "Product Hunt"
+  org_type: data_provider
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2013
+  official_urls:
+    - "https://www.producthunt.com/"
+
+- id: menlo-ventures
+  name: "Menlo Ventures"
+  org_type: capital_investor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1976
+  official_urls:
+    - "https://menlovc.com/"
+
+- id: klarna
+  name: "Klarna Group plc"
+  org_type: software_vendor
+  country_iso2: SE
+  sec_cik: "0002003292"
+  founded_year: 2005
+  official_urls:
+    - "https://www.klarna.com/"
+
+- id: supabase
+  name: "Supabase, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2020
+  official_urls:
+    - "https://supabase.com/"
+
+- id: n8n
+  name: "n8n GmbH"
+  org_type: software_vendor
+  country_iso2: DE
+  sec_cik: null
+  founded_year: 2019
+  official_urls:
+    - "https://n8n.io/"
+
+- id: us-gsa-fedramp
+  name: "Federal Risk and Authorization Management Program (FedRAMP / GSA)"
+  org_type: sovereign
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2011
+  official_urls:
+    - "https://www.fedramp.gov/"
+
+- id: esma
+  name: "European Securities and Markets Authority (ESMA)"
+  org_type: sovereign
+  country_iso2: EU
+  sec_cik: null
+  founded_year: 2011
+  official_urls:
+    - "https://www.esma.europa.eu/"

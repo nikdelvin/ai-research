@@ -301,7 +301,8 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     ...pkIndex.neuromodulatory_loops,
     ...pkIndex.niche_construction_equilibria,
     ...pkIndex.software_product_cohort,
-    ...pkIndex.policy_social_events
+    ...pkIndex.policy_social_events,
+    ...pkIndex.post_ai_archetypes
   ])
   for (let i = 0; i < parsed.milestones.length; i += 1) {
     const row = parsed.milestones[i]

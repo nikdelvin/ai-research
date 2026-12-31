@@ -16621,4 +16621,186 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       rmSync(tmp, { recursive: true, force: true })
     }
   }, 30_000)
+
+  test('Phase 11 W1: Pass 3e resolves post_ai_archetypes FKs and rejects dangling archetype IDs', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p11w1-p3e-'))
+    try {
+      cpSync(join(REPO_ROOT, 'data'), join(tmp, 'data'), { recursive: true })
+      cpSync(join(REPO_ROOT, 'content'), join(tmp, 'content'), { recursive: true })
+      const msPath = join(tmp, 'data', 'observations', 'milestones.jsonl')
+      const origMs = readFileSync(msPath, 'utf-8').trimEnd()
+      writeFileSync(
+        msPath,
+        `${[
+          origMs,
+          JSON.stringify({
+            event_id: 'ms-p11w1-valid-archetype',
+            date: '2019-04-01',
+            epoch_id: 'epoch-0-foundations',
+            category: 'architecture',
+            title: 'Valid post_ai_archetypes FK test',
+            summary: 'Verifies Pass 3e accepts canonical post_ai_archetypes IDs.',
+            linked_entity_ids: ['arch-local-first-sovereign-owned'],
+            source_id: 'src-p1105-ink-local-first'
+          }),
+          JSON.stringify({
+            event_id: 'ms-p11w1-dangling-archetype',
+            date: '2019-04-01',
+            epoch_id: 'epoch-0-foundations',
+            category: 'architecture',
+            title: 'Dangling post_ai_archetypes FK test',
+            summary: 'Verifies Pass 3e rejects dangling post_ai_archetypes IDs.',
+            linked_entity_ids: ['arch-nonexistent-ring2d-archetype'],
+            source_id: 'src-p1105-ink-local-first'
+          })
+        ].join('\n')}\n`,
+        'utf-8'
+      )
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.table === 'milestones' &&
+            e.message.includes('ms-p11w1-valid-archetype') &&
+            e.message.includes('arch-local-first-sovereign-owned')
+        )
+      ).toBe(false)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.table === 'milestones' &&
+            e.message.includes('ms-p11w1-dangling-archetype') &&
+            e.message.includes('arch-nonexistent-ring2d-archetype')
+        )
+      ).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  }, 30_000)
+
+  test('Phase 11 W1: 16 src-p11* milestones (5/5 epochs, 9/9 steps, 9/9 archetypes, 11/11 orgs, zero Phase 2-10 bleed) and 9/9 Phase 11 finding linkages', () => {
+    const readJsonl = (relPath: string): Record<string, unknown>[] =>
+      readFileSync(join(REPO_ROOT, relPath), 'utf-8')
+        .split('\n')
+        .filter((l) => l.trim().length > 0)
+        .map((l) => JSON.parse(l) as Record<string, unknown>)
+    const readYamlRows = (relPath: string): Record<string, unknown>[] =>
+      Bun.YAML.parse(readFileSync(join(REPO_ROOT, relPath), 'utf-8')) as Record<string, unknown>[]
+    const readYamlIds = (relPath: string): Set<string> => new Set(readYamlRows(relPath).map((r) => String(r.id)))
+
+    const milestones = readJsonl('data/observations/milestones.jsonl')
+    const sources = readJsonl('data/observations/sources.jsonl')
+    const sourceById = new Map(sources.map((s) => [String(s.source_id), s]))
+    const p11Milestones = milestones.filter((m) => typeof m.source_id === 'string' && m.source_id.startsWith('src-p11'))
+
+    expect(milestones.length).toBeGreaterThanOrEqual(163)
+    expect(p11Milestones.length).toBe(16)
+    expect(new Set(p11Milestones.map((m) => String(m.epoch_id))).size).toBe(5)
+
+    const requiredStepPrefixes = Array.from({ length: 9 }, (_, idx) => `src-p11${String(idx + 1).padStart(2, '0')}-`)
+    for (const prefix of requiredStepPrefixes) {
+      expect(p11Milestones.some((m) => String(m.source_id).startsWith(prefix))).toBe(true)
+    }
+
+    const popMythRe =
+      /\btriune brain\b|\breptilian brain\b|\blizard brain\b|\bdopamine detox\b|\bdopamine hit\b|\bchemical imbalance\b|\bcuddle hormone\b|\blove hormone\b|\bpleasure molecule\b|\bhappy hormone\b|\balpha male\b|left[- ]brain\s*\/\s*right[- ]brain|\b10%\s+of\s+the\s+brain\b|\bphrenology\b/i
+    const goldwaterRe = /\bnarcissist(?:ic|ism)?\b|\bsociopath(?:ic|y)?\b|\bpsychopath(?:ic|y)?\b|\bbipolar\b/i
+    const adviceRe = /\binvestment advice\b|\bstrong buy\b|\bbuy rating\b|\bprice target\b/i
+    const localUriRe = /file:\/\//i
+    const hasDisallowedCtrlChar = (text: string): boolean => {
+      for (let i = 0; i < text.length; i += 1) {
+        const code = text.charCodeAt(i)
+        if ((code >= 0x00 && code <= 0x08) || code === 0x0b || code === 0x0c || (code >= 0x0e && code <= 0x1f)) {
+          return true
+        }
+      }
+      return false
+    }
+
+    const archetypeIds = readYamlIds('data/software/post-ai-archetypes.yaml')
+    const figureIds = readYamlIds('data/people/figures.yaml')
+    const platformIds = readYamlIds('data/robotics/platforms.yaml')
+    const embodiedIds = new Set(readJsonl('data/robotics/embodied-models.jsonl').map((r) => String(r.id)))
+    const longWaveIds = readYamlIds('data/history/long-waves.yaml')
+    const brainIds = readYamlIds('data/cognition/brain-subsystems.yaml')
+    const loopIds = readYamlIds('data/evolutionary-dynamics/neuromodulatory-loops.yaml')
+    const caseIds = new Set(
+      readJsonl('data/evolutionary-dynamics/niche-construction-equilibria.jsonl').map((r) => String(r.case_id))
+    )
+    const pseIds = new Set(
+      readJsonl('data/macro/policy-social-events.jsonl')
+        .map((r) => String(r.event_id))
+        .filter((id) => id.startsWith('pse-p1007-'))
+    )
+
+    const coveredArchetypes = new Set<string>()
+    const referencedOrgs = new Set<string>()
+    for (const m of p11Milestones) {
+      const sid = String(m.source_id)
+      const src = sourceById.get(sid)
+      expect(src).toBeDefined()
+      expect(typeof src?.content_sha256 === 'string' && /^[a-f0-9]{64}$/.test(src.content_sha256)).toBe(true)
+
+      const prose = `${String(m.title ?? '')}\n${String(m.summary ?? '')}`
+      expect(prose.includes('\uFFFD')).toBe(false)
+      expect(hasDisallowedCtrlChar(prose)).toBe(false)
+      expect(localUriRe.test(prose)).toBe(false)
+      expect(popMythRe.test(prose)).toBe(false)
+      expect(goldwaterRe.test(prose)).toBe(false)
+      expect(adviceRe.test(prose)).toBe(false)
+
+      const linked = Array.isArray(m.linked_entity_ids) ? (m.linked_entity_ids as string[]) : []
+      expect(linked.length).toBeGreaterThanOrEqual(1)
+      for (const eid of linked) {
+        expect(figureIds.has(eid)).toBe(false)
+        expect(platformIds.has(eid)).toBe(false)
+        expect(embodiedIds.has(eid)).toBe(false)
+        expect(RING2B_SPOF_NODE_IDS.has(eid)).toBe(false)
+        expect(longWaveIds.has(eid)).toBe(false)
+        expect(brainIds.has(eid)).toBe(false)
+        expect(loopIds.has(eid)).toBe(false)
+        expect(caseIds.has(eid)).toBe(false)
+        expect(pseIds.has(eid)).toBe(false)
+        if (archetypeIds.has(eid)) coveredArchetypes.add(eid)
+        referencedOrgs.add(eid)
+      }
+    }
+
+    expect(coveredArchetypes.size).toBe(9)
+    for (const aid of archetypeIds) {
+      expect(coveredArchetypes.has(aid)).toBe(true)
+    }
+
+    const orgRows = readYamlRows('data/registries/orgs.yaml')
+    const orgById = new Map(orgRows.map((r) => [String(r.id), r]))
+    expect(orgById.size).toBeGreaterThanOrEqual(586)
+    const wave1Orgs = [
+      'bessemer-venture-partners',
+      'benchmarkit',
+      'sapphire-ventures',
+      'chartmogul',
+      'product-hunt',
+      'menlo-ventures',
+      'klarna',
+      'supabase',
+      'n8n',
+      'us-gsa-fedramp',
+      'esma'
+    ]
+    for (const oid of wave1Orgs) {
+      expect(orgById.has(oid)).toBe(true)
+      expect(referencedOrgs.has(oid)).toBe(true)
+    }
+    expect(orgById.get('klarna')?.sec_cik).toBe('0002003292')
+
+    const findings = readJsonl('data/synthesis/findings.jsonl')
+    const p11Findings = findings.filter((f) => typeof f.step_id === 'string' && f.step_id.startsWith('P11.'))
+    expect(p11Findings.length).toBe(9)
+    for (const f of p11Findings) {
+      expect(Array.isArray(f.linked_mechanism_ids) && f.linked_mechanism_ids.length > 0).toBe(true)
+      expect(Array.isArray(f.linked_blocker_ids) && f.linked_blocker_ids.length > 0).toBe(true)
+      expect(Array.isArray(f.linked_regime_ids) && f.linked_regime_ids.length > 0).toBe(true)
+    }
+  })
 })
