@@ -73,7 +73,7 @@ Many of these are mechanically enforced by `bun run validate` (`packages/schema`
 ## 5. Tech Stack, Code Conventions, and Commands
 
 - **Installed Local Runtimes**: `Bun 1.4.2`, `Node v24.22.1`. (`duckdb` CLI and Python `uv` are NOT installed yet — Parquet exports run pure-TS via `hyparquet-writer`; Python `uv` is bootstrapped in `P13.01`.)
-- **Phase 12 UI Design System (`apps/playground/DESIGN_SYSTEM.md`)**: Binding **Obsidian Telemetry HUD** spec for `P12.01–P12.16` — custom **Astro 5** (`<ClientRouter />` View Transitions, no Starlight) + React 19 + Tailwind v4 + daisyUI v5 (`obsidian-hud`) + Apache ECharts, `1` Executive Overview (`/`) + `15` `/lens/*` routes, and `<= 250 KB/route` build-time JSON slices (never ship raw multi-MB `dist/views/*.json`).
+- **Phase 12 UI Design System (`apps/playground/DESIGN_SYSTEM.md`)**: Binding **Obsidian Telemetry HUD** spec for `P12.01–P12.16` — custom **Astro 5** (`<ClientRouter />` View Transitions, no Starlight) + React 19 + Tailwind v4 + daisyUI v5 (`obsidian-hud`) + Apache ECharts, `1` Executive Overview (`/`) + `15` `/lens/*` routes, and `<= 250 KB/route` build-time JSON slices (never ship raw multi-MB `dist/views/*.json`). Sibling `../portfolio` is available read-only as a visual reference and reusable Astro/CSS/`Outfit` font starting point (never modify `../portfolio` or copy personal CV/mockups/PII).
 - **Lean Runtime Dependencies**: Prefer native `Bun.YAML.parse`, native `bun:sqlite`, native `bun test`, `fetch`, `AbortController`, and `node:crypto`. Do not add heavy npm packages when Bun/Web native APIs suffice.
 - **TypeScript & Biome Rules** (`tsconfig.json` + `biome.json`):
   - `strict: true`, `noUncheckedIndexedAccess: true`, `verbatimModuleSyntax: true`, `noExplicitAny: error`.

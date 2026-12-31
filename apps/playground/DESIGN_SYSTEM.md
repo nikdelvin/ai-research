@@ -12,6 +12,14 @@
 - **Visualization Engine**: **Apache ECharts (`echarts`)** wrapped behind one shared `HudChart` React component with our registered `obsidian-hud` theme, `ResizeObserver`, zoom/pan, and PNG/CSV export.
 - **Typography**: **`Outfit`** (`200/400/600/800`, display headings & uppercase HUD labels) + **`JetBrains Mono`** (`font-variant-numeric: tabular-nums` on every KPI, axis tick, table cell, p-value, Brier score, and timestamp). Bundle locally via `@fontsource/outfit` + `@fontsource/jetbrains-mono` (or self-hosted `public/fonts/*.woff2`) so builds succeed offline.
 
+### 1.1 Sibling Design Reference (`../portfolio` — Read-Only Starting Point)
+
+- **Permitted Read-Only Reuse (`P12.01–P12.16`)**: The sibling `../portfolio` Astro workspace is available read-only as the canonical visual reference and starting point. `P12.01` may inspect it and copy/adapt reusable styling primitives, self-hosted `Outfit` font files (`public/fonts/outfit/*.woff2`), subtle backdrop assets (toned down for high-contrast scientific chart legibility and honoring `prefers-reduced-motion`), and Astro HUD components (`src/styles/global.css`, `src/components/Background.astro`, `Grad.astro`, `Headline.astro`, `Links.astro`, `Timeline.astro`, `Divider.astro`, `Layout.astro`) into `apps/playground/`.
+- **Strict Prohibitions**:
+  1. **NEVER modify** any file inside `../portfolio`.
+  2. **NEVER copy personal content, assets, or PII** (`nikita-stadnik-cv.pdf`, `public/mockups/`, personal `og-image.jpg`, personal email/socials, `src/config.ts` personal identity, or `src/pages/*` personal copy).
+  3. **NEVER layer heavy kinetic effects** (CRT scanlines, `rgb-shift`, animated rain lines) over dense data tables or Apache ECharts canvases — keep `.hud-chroma` restricted strictly to hero titles, ring tags, and anomaly badges so charts remain ultra-crisp.
+
 ---
 
 ## 2. Hybrid Persistent-HUD Routing & `ClientRouter` Contract
