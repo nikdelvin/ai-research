@@ -327,4 +327,73 @@ describe('analyzeSaasApocalypse live SQLite integration (P11.08)', () => {
     expect(execLine16).toContain('ZoomMate')
     expect(execLine16).toContain('`2,200` AI credits/user/month')
   })
+
+  test('Phase 11 Red-Team R4 (D1 & D2): Ring 2D dossiers, findings #111-#119, and mechanisms stay free of ungrounded +9.29 pp FCF, unlabeled usage mean-vs-median, undated DFII10, and stale Zoom $0 AI defense', () => {
+    const softwareDir = join(REPO_ROOT, 'content/software')
+    const ungroundedFcfRe = /\+9\.29\s*pp/i
+    const staleZoomRe = /Zoom\s+\$0\s+AI\s+defense|Zoom`?\s*\(`?\$0`?\s*bundled\s+AI\s+Companion/i
+
+    const assertLabeledUsage = (label: string, text: string): void => {
+      if (!text.includes('-35.50%') && !text.includes('35.18%')) return
+      const lower = text.toLowerCase()
+      expect(lower.includes('mean'), `${label} cites -35.50%/35.18% without "mean" label`).toBe(true)
+      expect(lower.includes('median'), `${label} cites -35.50%/35.18% without "median" label`).toBe(true)
+      expect(text.includes('+0.32%'), `${label} cites -35.50%/35.18% without median +0.32%`).toBe(true)
+      expect(text.includes('19.60%'), `${label} cites -35.50%/35.18% without median 19.60%`).toBe(true)
+    }
+
+    for (const entry of readdirSync(softwareDir)) {
+      if (!entry.endsWith('.md')) continue
+      const text = readFileSync(join(softwareDir, entry), 'utf-8')
+      expect(ungroundedFcfRe.test(text), `${entry} contains ungrounded +9.29 pp FCF claim`).toBe(false)
+      for (const [idx, line] of text.split('\n').entries()) {
+        assertLabeledUsage(`${entry}:${idx + 1}`, line)
+      }
+    }
+
+    const findingLines = readFileSync(join(REPO_ROOT, 'data/synthesis/findings.jsonl'), 'utf-8').trim().split('\n')
+    const p11Findings = findingLines
+      .map((line) => JSON.parse(line) as { step_id?: string; counter_evidence_and_limits?: string })
+      .filter((row) => typeof row.step_id === 'string' && row.step_id.startsWith('P11.'))
+    expect(p11Findings.length).toBe(9)
+
+    for (const row of p11Findings) {
+      const raw = JSON.stringify(row)
+      expect(ungroundedFcfRe.test(raw), `${row.step_id} finding contains ungrounded +9.29 pp FCF claim`).toBe(false)
+      expect(staleZoomRe.test(raw), `${row.step_id} finding contains stale uncontextualized Zoom $0 AI defense`).toBe(
+        false
+      )
+      assertLabeledUsage(`finding:${row.step_id}`, row.counter_evidence_and_limits ?? '')
+    }
+
+    const f118 = p11Findings.find((r) => r.step_id === 'P11.08')?.counter_evidence_and_limits ?? ''
+    expect(f118).toContain('ZoomMate')
+    expect(f118).toContain('2,200 AI-credit')
+
+    const f119 = p11Findings.find((r) => r.step_id === 'P11.09')?.counter_evidence_and_limits ?? ''
+    const p1109Md = readFileSync(join(softwareDir, 'preregistered-software-saas-forecasts.md'), 'utf-8')
+    const mechYaml = readFileSync(join(REPO_ROOT, 'data/synthesis/mechanisms.yaml'), 'utf-8')
+    const mechSlice = mechYaml.slice(mechYaml.indexOf('- id: mech-marginal-code-collapse-saas-oversupply-loop'))
+
+    for (const [label, body] of [
+      ['preregistered-software-saas-forecasts.md', p1109Md],
+      ['finding:P11.09', f119],
+      ['mechanisms.yaml#mech-marginal-code-collapse-saas-oversupply-loop', mechSlice]
+    ] as const) {
+      for (const token of [
+        '+10.79 pp',
+        '18.28%',
+        '29.07%',
+        '+394 bps',
+        '2020-08',
+        '+390 bps',
+        '2021-12',
+        '+409 bps',
+        '2021-07',
+        '2026-09'
+      ]) {
+        expect(body.includes(token), `${label} missing required token "${token}"`).toBe(true)
+      }
+    }
+  })
 })

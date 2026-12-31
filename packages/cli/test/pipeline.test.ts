@@ -17465,11 +17465,59 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     expect(designSystem).toContain(
       `\`${rows.length}\` sweeps · \`${uniqueDbs.size}\` unique DBs · \`${fmt(identified)} → ${fmt(dedup)} dedup → ${fmt(screened)} screened → ${fmt(included)} included\``
     )
-    expect(designSystem).toContain('`64.5 MiB` / `65 MB`, `117` files incl. `.html`/`.csv` inventories')
-    expect(designSystem).toContain('`268` non-`sources/` files (`246` `.md` + `22` `.json`, `9.35 MB`)')
+    expect(designSystem).toContain('`64.54 MiB` / `67.7 MB`, `117` files incl. `.html`/`.csv` inventories')
+    expect(designSystem).toContain(
+      '`268` non-`sources/` files (`246` `.md` + `22` `.json`, `>= 9.35 MB` [`~9.37 MB` post-R3; exact snapshot frozen in `P12.16`])'
+    )
+    expect(designSystem).not.toContain('`64.5 MiB` / `65 MB`')
+    expect(designSystem).not.toContain('`9.35 MB`)')
     expect(designSystem).not.toContain('357,676')
     expect(designSystem).not.toContain('355,876')
     expect(designSystem).not.toContain('191,871')
     expect(designSystem).not.toContain('`266` dossiers (`9.30 MB`)')
   })
+
+  test('Phase 11 Red-Team R4 (D3): Pass 4cl rejects non-40-hex git_commit_or_doi_anchor and Pass 4cm rejects null/<1900 founded_year on Phase 11 orgs', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p11-r4-d3-'))
+    try {
+      copyRepoToTmp(tmp)
+
+      // Mutant A: founded_year: null on Phase 11 org benchmarkit
+      const orgsPath = join(tmp, 'data', 'registries', 'orgs.yaml')
+      const orgsRaw = readFileSync(orgsPath, 'utf-8')
+      const mutatedOrgs = orgsRaw.replace(/(- id: benchmarkit[\s\S]*?founded_year:\s*)2023\b/, '$1null')
+      expect(mutatedOrgs).not.toBe(orgsRaw)
+      writeFileSync(orgsPath, mutatedOrgs, 'utf-8')
+
+      // Mutant B: 7-char git_commit_or_doi_anchor on Ring 2D forecast
+      const fcPath = join(tmp, 'data', 'audits', 'forecasts.jsonl')
+      const fcRows = readFileSync(fcPath, 'utf-8')
+        .trim()
+        .split('\n')
+        .map((l) => JSON.parse(l) as Record<string, unknown>)
+      let mutatedForecast = false
+      const nextFc = fcRows.map((r) => {
+        if (!mutatedForecast && r.forecast_id === 'fcst-pre-p11-agentforce-outcome-50pct-2028') {
+          mutatedForecast = true
+          return { ...r, git_commit_or_doi_anchor: 'abcdef1' }
+        }
+        return r
+      })
+      expect(mutatedForecast).toBe(true)
+      writeFileSync(fcPath, `${nextFc.map((r) => JSON.stringify(r)).join('\n')}\n`, 'utf-8')
+
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(
+        rep.errors.some((e) => e.message.includes('Pass 4cm Wave 1 Phase 11 org founded_year violation: "benchmarkit"'))
+      ).toBe(true)
+      expect(
+        rep.errors.some((e) =>
+          e.message.includes('Pass 4cl P11.09 git SHA anchor violation: "fcst-pre-p11-agentforce-outcome-50pct-2028"')
+        )
+      ).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  }, 30_000)
 })

@@ -21,6 +21,7 @@ import {
   BANNED_ADVICE_RE,
   EXACT_NDR_OUTSIDE_WINDOW_IDS,
   FIRST_YEAR_NO_PRIOR_FY_IDS,
+  GIT_SHA40_RE,
   ISSUER_EV_NULL_IDS,
   NEG_GROWTH_CAC_NA_IDS,
   PRIVATE_SURVEY_CAC_NULL_IDS,
@@ -26972,6 +26973,15 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     for (const row of ring2dForecasts) {
       const fid = String(row.forecast_id ?? '?')
       const loc = `${loaded.forecasts.filePath}#${fid}`
+      const gitAnchor = typeof row.git_commit_or_doi_anchor === 'string' ? row.git_commit_or_doi_anchor : ''
+      if (!GIT_SHA40_RE.test(gitAnchor)) {
+        errors.push({
+          pass: 'policy',
+          table: 'forecasts',
+          location: `${loc}.git_commit_or_doi_anchor`,
+          message: `Pass 4cl P11.09 git SHA anchor violation: "${fid}" requires 40-char lowercase hex git_commit_or_doi_anchor (got "${gitAnchor}")`
+        })
+      }
       const sid = typeof row.source_id === 'string' ? row.source_id : ''
       if (sid) {
         r2dCitedSources.add(sid)
@@ -27751,6 +27761,15 @@ export const validateDataset = (rootDir: string): ValidationReport => {
             message: `Pass 4cm Wave 1 Phase 11 org violation: missing org "${orgId}"`
           })
           continue
+        }
+        const foundedYear = org.founded_year
+        if (typeof foundedYear !== 'number' || !Number.isInteger(foundedYear) || foundedYear < 1900) {
+          errors.push({
+            pass: 'policy',
+            table: 'orgs',
+            location: `${loaded.orgs.filePath}#${orgId}`,
+            message: `Pass 4cm Wave 1 Phase 11 org founded_year violation: "${orgId}" requires integer founded_year >= 1900 (got ${String(foundedYear)})`
+          })
         }
         const urls = Array.isArray(org.official_urls)
           ? org.official_urls.filter((u): u is string => typeof u === 'string')

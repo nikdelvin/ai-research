@@ -1516,5 +1516,5 @@
 | `content/software/post-ai-product-archetype-matrix.md` | 39,347 B | Academic + Non-Investment-Advice banner | clean | clean | content/software/README.md |
 | `content/software/build-now-for-2030-timing-framework.md` | 45,959 B | Academic + Non-Investment-Advice banner | clean | clean | content/software/README.md |
 | `content/software/post-ai-software-equilibrium-and-strategy.md` | 41,478 B | Academic + Non-Investment-Advice banner | clean | clean | content/software/README.md |
-| `content/software/preregistered-software-saas-forecasts.md` | 22,341 B | Academic + Non-Investment-Advice banner | clean | clean | content/software/README.md |
+| `content/software/preregistered-software-saas-forecasts.md` | 22,719 B | Academic + Non-Investment-Advice banner | clean | clean | content/software/README.md |
 

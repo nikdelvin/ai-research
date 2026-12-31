@@ -251,7 +251,7 @@ const LOCAL_URI_RE = /file:\/\/\/(?:Users|home)\//i
 const SHELL_DOLLAR_CORRUPT_RE = /(?:^|[\s(])[+-]?\.\d+[BMKT]\b/
 const REPEATED_CHAR_SHA_RE = /^([0-9a-f])\1{63}$/i
 const LOWER_HEX_SHA_RE = /^[0-9a-f]{64}$/
-const GIT_SHA40_RE = /^[0-9a-f]{40}$/
+export const GIT_SHA40_RE = /^[0-9a-f]{40}$/
 const UNLINKED_DIGEST_RE = /Total Linked Rows(?:\*\*:\s*`0`|:\s*0\b)/
 export const BANNED_ADVICE_RE =
   /\b(?:buy rating|price target|strong buy|sell recommendation|outperform rating|underperform rating|guaranteed return|stock pick|portfolio recommendation)\b|(?<!\b(?:not|never|no|nor)\s+)(?<!\b(?:financial|trading)\s+or\s+)(?<!non-)(?<!\binvestment advice\*{0,2},\s+)\b(?:financial|investment)\s+advice\b/i

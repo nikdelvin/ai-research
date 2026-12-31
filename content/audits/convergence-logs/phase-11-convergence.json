@@ -217,5 +217,74 @@
     "ci_passed": true,
     "commit_sha": null,
     "notes": "Phase 11 Red-Team R3 Tick 2 root-cause fixes complete (3/3 fixed: D1 saas-retention-valuation-and-pricing-pivots.md:16 ZoomMate 2,200 credits + regression test, D2 post-ai-product-archetype-matrix.md:103 apple-silicon.md URL + regression test, D3 apps/playground/DESIGN_SYSTEM.md:211 live PRISMA funnel sums 358,404/1,800/356,604/192,599 & 268 non-sources/ files + live-parity test). Zero canonical data/ mutations (87,105 rows across 65/67 tables, 210 prisma_logs, 4,177/4,177 local .md, dup_urls=4, phase11 inventory 0/8,648 unfilled_gap). Pre-record CI green (784/784 pass, 146,851 expect(), 131 files, 0 errors; CITATION.cff === Croissant === 0.11.0-phase11). Advancing to Round 4."
+  },
+  {
+    "phase": 11,
+    "round": 4,
+    "recorded_at": "2026-12-31T06:56:49.915Z",
+    "checks_run": [
+      "V01-ci-full",
+      "V02-offline-adapter-replay",
+      "V03-all-epistemic-inventories-zero-gap",
+      "V04-sqlite-integrity",
+      "V05-sql-views-and-fts5",
+      "V06-zero-orphan-source-md",
+      "V07-zero-broken-relative-links",
+      "V08-zero-encoding-and-control-chars",
+      "V09-sha-and-provenance-hygiene",
+      "V10-zero-unlinked-digests",
+      "V11-workspace-and-secret-hygiene",
+      "V12-fair-and-doc-version-sync",
+      "L4-adapter-schema-and-validator-edges",
+      "L5-adversarial-epistemic-and-statistical-stress"
+    ],
+    "defects_found_count": 4,
+    "defects_fixed_count": 4,
+    "consecutive_zero_rounds": 0,
+    "defects": [
+      {
+        "id": "D1",
+        "severity": "MEDIUM",
+        "category": "p1109_ungrounded_fcf_929pp_and_unlabeled_usage_mean_vs_median",
+        "file": "content/software/preregistered-software-saas-forecasts.md",
+        "detail": "Three cross-doc factual/statistical precision defects across content/software/preregistered-software-saas-forecasts.md:151,153,154 and data/synthesis/findings.jsonl:119 (Finding #119): (a) both state per_seat FCF margins expanded +9.29 pp, which matches zero slices in saas_market_panel (era_class pre_ai -> ai_era median is 18.28% -> 29.07% = +10.79 pp matching P11.01, P11.08, Finding #118, and mechanisms.yaml:959; FY2019-2022 -> FY2023-2026 = +10.04 pp, surviving-only = +7.69 pp, b2b_web_saas = +11.89 pp, 2026 Q vs pre_ai = +7.88 pp); (b) both state usage_consumption peers carry -35.50% OpM and 35.18% SBC (Finding #119: -35.50% OpM volatility) without labeling them as 2026 Q MEAN (n=18, skewed by C3.ai: OpM -263.63%/-187.62%/-168.67%, SBC 142.51%/113.09%/104.85%), directly clashing with post-ai-software-equilibrium-and-strategy.md:202 and Finding #118 which cite 2026 Q MEDIAN (+0.32% OpM, 19.60% SBC); (c) DFII10 +394 bps lacks its date span (2020-08 -1.08% -> 2026-12 +2.86%) alongside +390 bps (2021-12 -1.04% -> 2026-12 +2.86%) and full 2019+ trough-to-peak +409 bps (2021-07 -1.16% -> 2026-09 +2.93%) in P11.09:151, Finding #119, and mechanisms.yaml:959.",
+        "proposed_fix": "Update preregistered-software-saas-forecasts.md:151,153,154 and data/synthesis/findings.jsonl:119 (counter_evidence_and_limits) to +10.79 pp (18.28% -> 29.07% median, pre_ai -> ai_era), explicitly label usage_consumption 2026 Q mean OpM -35.50% / mean SBC 35.18% (n=18, C3.ai-skewed) vs. median OpM +0.32% / median SBC 19.60%, and add exact DFII10 date spans in P11.09:151, findings.jsonl:119, and mechanisms.yaml:959. Add regression assertions in packages/cli/test/saas-apocalypse.test.ts locking zero ungrounded +9.29 pp per_seat FCF claims and requiring mean/median labels on -35.50% / 35.18% across active content/software/*.md and findings.jsonl #111-#119.",
+        "fixed": true,
+        "root_cause_fix": "Updated content/software/preregistered-software-saas-forecasts.md lines 151/153/154, data/synthesis/findings.jsonl line 119 (counter_evidence_and_limits), and data/synthesis/mechanisms.yaml line 959 (mech-marginal-code-collapse-saas-oversupply-loop): replaced ungrounded +9.29 pp per_seat FCF with exact pre_ai->ai_era median +10.79 pp (18.28%->29.07%), labeled usage_consumption -35.50% OpM / 35.18% SBC explicitly as 2026 Q mean (n=18, C3.ai-skewed) vs. median (+0.32% OpM / 19.60% SBC), and added exact DFII10 date spans (+394 bps 2020-08 -1.08%->2026-12 +2.86%; +390 bps 2021-12 -1.04%->2026-12 +2.86%; +409 bps 2021-07 -1.16%->2026-09 +2.93%). Locked via new regression test in packages/cli/test/saas-apocalypse.test.ts."
+      },
+      {
+        "id": "D2",
+        "severity": "MEDIUM",
+        "category": "finding_118_stale_zoom_0_ai_defense_after_r1_r3",
+        "file": "data/synthesis/findings.jsonl",
+        "detail": "Line 118 (find-post-ai-saas-seat-discount-universal-cac-saturation-and-archetype-pareto-frontier-2026, counter_evidence_and_limits) still contains the uncontextualized phrase \"Zoom $0 AI defense\", contradicting src-p1102-zoom-ai-defense (cached 2026-12-30 ZoomMate HTML, SHA b7a5a186a663, 0 mentions of Companion), Finding #112, saas-retention-valuation-and-pricing-pivots.md:16,88, and post-ai-software-equilibrium-and-strategy.md:187,189,201. Missed because R1 D4 updated Finding #112 (not #118) and R3 D1's regression test scanned only content/software/*.md.",
+        "proposed_fix": "Update data/synthesis/findings.jsonl:118 counter_evidence_and_limits to \"Zoom's earlier $0 AI Companion defense before its 2026 ZoomMate 2,200 AI-credit tier\" (preserving all other fields and 40/40 src-p1108-oa-* isolation). Extend the R3 D1 regression test in packages/cli/test/saas-apocalypse.test.ts to scan data/synthesis/findings.jsonl lines #111-#119 alongside content/software/*.md for uncontextualized Zoom $0 AI defense/Companion phrasing.",
+        "fixed": true,
+        "root_cause_fix": "Updated data/synthesis/findings.jsonl line 118 (counter_evidence_and_limits) from stale uncontextualized \"Zoom $0 AI defense\" to \"Zoom's earlier $0 AI Companion defense before its 2026 ZoomMate 2,200 AI-credit tier\" (preserving all other fields and 40/40 src-p1108-oa-* isolation). Extended regression coverage in packages/cli/test/saas-apocalypse.test.ts across all 9 P11.* rows in findings.jsonl (#111-#119) plus active content/software/*.md dossiers."
+      },
+      {
+        "id": "D3",
+        "severity": "LOW",
+        "category": "validator_pass_4cl_4cm_missing_founded_year_and_40hex_git_sha_parity",
+        "file": "packages/cli/src/validator.ts",
+        "detail": "Full-copy /tmp mutation PoCs (Mutant A and Mutant B; Mutants C-E were properly caught) proved validateDataset() returned ok: true (0 errors) on 2 remaining parity gaps vs. buildPhase11CoverageInventory(): (1) founded_year: null (or < 1900) on Phase 11 org benchmarkit bypassed Pass 4cm (validator.ts:27744-27792) whereas phase11-inventory.ts:1241 flags missing_or_invalid_founded_year; (2) 7-char git_commit_or_doi_anchor \"abcdef1\" on Ring 2D forecast fcst-pre-p11-agentforce-outcome-50pct-2028 bypassed Pass 4cl (validator.ts:26846-26915) whereas phase11-inventory.ts:1170 requires 40-char lowercase hex GIT_SHA40_RE.",
+        "proposed_fix": "In Pass 4cm (orgs loop over p4cmAddedOrgIds), require typeof org.founded_year === 'number' && org.founded_year >= 1900. In Pass 4cl (Ring 2D forecasts loops), require /^[0-9a-f]{40}$/.test(String(row.git_commit_or_doi_anchor ?? '')). Keep both backward-safe behind existing table-length gates (zero data/ mutations) and add negative regression tests in packages/cli/test/pipeline.test.ts.",
+        "fixed": true,
+        "root_cause_fix": "Exported GIT_SHA40_RE from packages/cli/src/phase11-inventory.ts and added matching guards to packages/cli/src/validator.ts: Pass 4cl now requires 40-char lowercase hex git_commit_or_doi_anchor across Ring 2D forecasts, and Pass 4cm now requires integer founded_year >= 1900 across Phase 11 orgs (backward-safe behind existing table-length gates, zero data/ mutations). Verified with negative mutation test in packages/cli/test/pipeline.test.ts."
+      },
+      {
+        "id": "D4",
+        "severity": "LOW",
+        "category": "design_system_lens15_pillar3_content_size_post_r3_drift",
+        "file": "apps/playground/DESIGN_SYSTEM.md",
+        "detail": "R3's own runner:record-round grew content/audits/convergence-logs/phase-11-convergence.{json,md} (+12,032 B), advancing live content/ excluding sources/ from 9.35 MB to 9.37 MB (9,365,391 B) while apps/playground/DESIGN_SYSTEM.md:211 and packages/cli/test/pipeline.test.ts:17469 pin literal '9.35 MB'. On the same line, dist/views/ (67,673,748 B) is written '64.5 MiB / 65 MB' rather than exact binary vs. decimal '64.54 MiB / 67.7 MB'.",
+        "proposed_fix": "Make apps/playground/DESIGN_SYSTEM.md:211 self-stable against future convergence-log appends by writing '>= 9.35 MB (~9.37 MB post-R3; exact snapshot frozen in P12.16)' for content/ non-sources/ (268 files) and '64.54 MiB / 67.7 MB, 117 files incl. .html/.csv inventories' for dist/views/. Update packages/cli/test/pipeline.test.ts:17468-17469 in lockstep.",
+        "fixed": true,
+        "root_cause_fix": "Updated apps/playground/DESIGN_SYSTEM.md line 211 to self-stable phrasing \">= 9.35 MB [~9.37 MB post-R3; exact snapshot frozen in P12.16]\" for content/ non-sources/ (268 files) and exact binary/decimal \"64.54 MiB / 67.7 MB, 117 files incl. .html/.csv inventories\" for dist/views/. Updated lockstep assertions in packages/cli/test/pipeline.test.ts (lines 17468-17471)."
+      }
+    ],
+    "ci_passed": true,
+    "commit_sha": null,
+    "notes": "Phase 11 Red-Team R4 Tick 2 root-cause fixes complete (4/4 fixed: D1 +10.79 pp pre_ai->ai_era per_seat FCF median, labeled 2026 Q mean OpM -35.50% / mean SBC 35.18% vs median +0.32% / 19.60%, explicit DFII10 date spans in P11.09, Finding #119, and mechanisms.yaml; D2 Finding #118 ZoomMate 2,200 AI-credit framing + regression scan across #111-#119; D3 validator Pass 4cl 40-hex git_commit_or_doi_anchor and Pass 4cm integer founded_year>=1900 parity + negative mutation tests; D4 self-stable DESIGN_SYSTEM.md:211 >= 9.35 MB & 64.54 MiB / 67.7 MB). Zero canonical data/ row count changes (87,105 rows across 65/67 tables, 210 prisma_logs, 4,177/4,177 local .md, dup_urls=4, phase11 inventory 0/8,648 unfilled_gap). Pre-record CI green (786/786 pass, 146,939 expect(), 131 files, 0 errors, 65 Parquet = 6,090,748 B; CITATION.cff === Croissant === 0.11.0-phase11). Converged at Round 4 (max_redteam_rounds=4) -> CHECKPOINT_2."
   }
 ]
