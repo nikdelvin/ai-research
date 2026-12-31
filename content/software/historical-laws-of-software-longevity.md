@@ -1,6 +1,6 @@
 # Historical Laws of Software Longevity & Pre-AI to AI-Era Structural Continuity (`1948–2026+`)
 
-> **Monograph Role**: Ring 2C Capstone Empirical Synthesis (`P10.10`, **Paper X**) → Handoff Contract for **Paper XI** (Ring 2D, `P11.01–P11.09`), **Paper XII** (Ring X, `P12.23–P12.24`), and Observatory Lens 12  
+> **Monograph Role**: Ring 2C Capstone Empirical Synthesis (`P10.10`, **Paper X**) → Handoff Contract for **Paper XI** (Ring 2D, `P11.01–P11.09`), **Paper XII** (Ring X, `P13.23–P13.24`), and Observatory Lens 12 (`P12.13`)  
 > **Anti-Pooling Policy**: `pooledSoftwareLongevityLawScore: null` — survival probabilities, GAAP fish curves, storefront rejection rates, statutory exhaustion doctrines, developer RCT effect sizes, and citation counts are incommensurable units and are NEVER collapsed into a single scalar score.  
 > **Academic Research Notice**: Strictly academic economic, legal, biostatistical, and software-history research; never investment advice, never financial advice, and never trading or equity guidance.  
 > **Provenance Date**: `2026-12-30` · **Canonical Anchor**: `dist/ai-research.sqlite` (`80` SQL views / `81` JSON exports, `View #77–#80`), `bun run analyze:software-history`, Adapter `#80` (`software-longevity-laws`, `40/40` `src-p1010-oa-*` `CC0-1.0` OpenAlex works, `93,607` live citations)
@@ -166,7 +166,7 @@ Every law (`L1–L6`) is paired 1:1 with its strongest steelmanned disconfirming
 | :---: | :--- | :--- | :---: |
 | **`L1`** | `>= 30%` of `2015–2021` category-leading public ERP/SaaS incumbents suffer `>= 35%` cumulative real revenue loss via AI-native clean-sheet replacements | Public ERP/system-of-record incumbents maintain `>= 85%` gross retention and positive real FCF despite micro-SaaS oversupply | `2027–2032` · Ring 2D (`P11.01–P11.04`) |
 | **`L2`** | Ungated registries (`npm`/`CWS`/`Steam`) see median 2026-cohort downloads/revenues rise `>= 2×` over 2022 median with flat rejection rates | Mobile/cloud storefronts keep `>= 20%` rejection/purge intensity while `>= 50%` of Steam/extension supply stays in `<$1k`/`<100 user` tails | `2027–2030` · Ring 2C/2D (`P11.03`) |
-| **`L3`** | Prospective `>= 100`-product balanced cohort shows Mantel-Byar time-varying subscription survival gain at `p < 0.01`, OR Broadcom/VMware keeps `> 60%` OPM w/ `< 10%` defection | Mantel-Byar `p >= 0.05` persists, AND Broadcom/VMware loses `>= 25%` workloads or drops `< 60%` OPM following aggressive bundling | `2027–2035` · Ring 2C/2D (`P11.02`, `P12.21`) |
+| **`L3`** | Prospective `>= 100`-product balanced cohort shows Mantel-Byar time-varying subscription survival gain at `p < 0.01`, OR Broadcom/VMware keeps `> 60%` OPM w/ `< 10%` defection | Mantel-Byar `p >= 0.05` persists, AND Broadcom/VMware loses `>= 25%` workloads or drops `< 60%` OPM following aggressive bundling | `2027–2035` · Ring 2C/2D (`P11.02`, `P13.21`) |
 | **`L4`** | EU, UK, or US enacts binding statutory EOL offline-unlock / server-escrow mandates for paid software, OR `>= 25%` of top-20 `2027–2031` launches ship verifiable offline perpetual builds | `0` binding playability mandates enact, AND `cloud_revocable` launch share remains `>= 80%` across `2027–2031` commercial launches | `2027–2032` · Ring 2C/2D (`P11.05`) |
 | **`L5`** | Pre-registered mature-repo RCTs (`>= 10k` LOC legacy codebases) achieve `>= +30%` net cycle-time speedup *without* rising post-merge defect/CVE rates | Mature-repo RCTs show `< +10%` net speedup or rising revert/clone/vulnerability rates despite `> 5×` higher raw LOC emission | `2027–2030` · Ring 1A/2D/4 (`P4.24` updates) |
 | **`L6`** | `ai_native_2022_plus` converges within `±5 pp` of `2008–2021` web/mobile survival at `τ = 8 yr`, AND automated agentic ERP rewrites cut enterprise migration costs `>= 80%` | `ai_native_2022_plus` trails `2008–2021` web/mobile by `>= 10 pp` at `τ = 8 yr` while org/compliance redesign dominates realized TFP gains | `2027–2035` · Ring 2D/X (`P11.06–P11.09`) |
@@ -186,7 +186,7 @@ In **Phase 10 Convergence Wave 3 (`2026-12-30`)**, after Wave 2 `phase10-cards.t
 
 ---
 
-## 9. Paper XI, Paper X (`P12.21`), Paper XII (`P12.23–P12.24`) & Lens 12 Handoff Contract
+## 9. Paper XI, Paper X (`P13.21`), Paper XII (`P13.23–P13.24`) & Lens 12 (`P12.13`) Handoff Contract
 
 This table defines the **explicit testable prediction interface** handed directly from Ring 2C (**Paper X**) to Ring 2D (**Paper XI**), Ring X (**Paper XII**), and Observatory **Lens 12**:
 
@@ -196,9 +196,9 @@ This table defines the **explicit testable prediction interface** handed directl
 | **Paper XI — Micro-SaaS Oversupply** | `P11.03` | `L2`, `L5`, `Counter-L2` | Does `2022–2026+` AI micro-SaaS launch growth concentrate in zero-gate sub-100-user tails with rising CAC/churn vs. curated storefront survival? | Keep `supply_layer` disjoint; never splice crawlers onto official disclosures |
 | **Paper XI — Build-vs-Buy & Local-First** | `P11.04–P11.05` | `L1`, `L4`, `Counter-L4` | When do enterprises *in-house* thin SaaS vs. retain SOC2/ERP vendors, and does local-first/open-core adoption rise above the `6/42` (`14.3%`) `2022–2026` cohort share? | Report genuine cloud patching/sync/GPU-COGS trade-offs symmetrically |
 | **Paper XI — `2026–2031` Archetypes & Timing** | `P11.06–P11.09` | `L1–L6`, `Counter-L1..L6` | Score the `9`-archetype `2026–2031` builder matrix (`post_ai_archetypes`) and `2027–2035+` Brier-scored forecasts directly against `L1–L6` falsification triggers | Anti-survivorship balanced non-survivors; `pooledSoftwareLongevityLawScore: null` |
-| **Paper X — Monograph & Survival Suite** | `P12.21` | `L1–L6`, `View #77–#80` | Reproduce `KM`, `Mantel-Byar`, `Cox`, `Aalen-Johansen`, `ψ`, and Manski intervals in Python (`uv`/PyMC) verifying exact parity with `analyze:software-history` | Flag `era_class = 'pre_ai'` outcome contamination; publish `0` grand-mean half-lives |
-| **Paper XII — Cross-Domain Epilogue** | `P12.23–P12.24` | `L1–L6` + `Findings #101–#110` | Couple Ring 2C/2D software longevity loops with Ring 1A deflation, Ring 1B slopification, Ring 3D power-ESS, and Ring 4 verification blockers into joint Regime `A–E` odds | Maintain strict `E1–E5` evidence grading and bidirectional falsification |
-| **Observatory Lens 12** | `P13.x` | `View #77–#80` | Interactive **78-year Software Longevity & Ownership Explorer** separating `supply_layer`, `launch_epoch`, `t=0` ownership ratchet, and `Mantel-Byar` toggle | Zero cross-construct composite scorecards; academic disclaimer banner |
+| **Paper X — Monograph & Survival Suite** | `P13.21` | `L1–L6`, `View #77–#80` | Reproduce `KM`, `Mantel-Byar`, `Cox`, `Aalen-Johansen`, `ψ`, and Manski intervals in Python (`uv`/PyMC) verifying exact parity with `analyze:software-history` | Flag `era_class = 'pre_ai'` outcome contamination; publish `0` grand-mean half-lives |
+| **Paper XII — Cross-Domain Epilogue** | `P13.23–P13.24` | `L1–L6` + `Findings #101–#110` | Couple Ring 2C/2D software longevity loops with Ring 1A deflation, Ring 1B slopification, Ring 3D power-ESS, and Ring 4 verification blockers into joint Regime `A–E` odds | Maintain strict `E1–E5` evidence grading and bidirectional falsification |
+| **Observatory Lens 12** | `P12.13` | `View #77–#80` | Interactive **78-year Software Longevity & Ownership Explorer** separating `supply_layer`, `launch_epoch`, `t=0` ownership ratchet, and `Mantel-Byar` toggle | Zero cross-construct composite scorecards; academic disclaimer banner |
 
 ---
 

@@ -206,7 +206,7 @@ Under just `psi = 5x` unobserved pre-web infant failures, `1948–1989` `S(10)` 
 **Completed Ring 2C Links & Downstream Handoffs**:
 - **`P10.10` (Complete)**: [`historical-laws-of-software-longevity.md`](./historical-laws-of-software-longevity.md) synthesizes `L1–L6`; Wave 3 authored [Ring 2C Master Index](./README.md) & [Entity Catalog](./product-cohort-and-ownership-events-catalog.md) and promoted both Ring 2C→2D mechanisms strictly to **`partially_observed`** (`18` `src-p10*` IDs each).
 - **`P11.03` / `P11.07`**: Couple AI-era survival hazards and `H3`/`H4` bounds directly with `SEC EDGAR` SaaS panel NDR/EV compression (`P11.01`) and `4–5` yr platform-timing frameworks.
-- **`P12.11` & Observatory Lens 12**: Replicate Python `lifelines`/PyMC Bayesian survival checks directly against `dist/ai-research.sqlite` View `#80 v_software_survival_panel` (`296` rows).
+- **`P13.11` & Observatory Lens 12 (`P12.13`)**: Replicate Python `lifelines`/PyMC Bayesian survival checks directly against `dist/ai-research.sqlite` View `#80 v_software_survival_panel` (`296` rows).
 
 *Note on excluded already-canonical literature (prose cross-reference only, `0` duplicate URLs)*: Bresnahan & Greenstein (1999, `W2112390372`), Farrell & Klemperer (2007, `W3125061297`), Decan et al. (2019, `W2766195476`), and Zhou et al. (2020, `W3090035558`).
 

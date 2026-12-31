@@ -16,6 +16,20 @@ import {
   SecurityDomainSchema
 } from '@ai-research/schema'
 import { type LoadedDataset, loadDataset } from './loader.ts'
+import {
+  AGGREGATE_COHORT_TICKERS,
+  BANNED_ADVICE_RE,
+  EXACT_NDR_OUTSIDE_WINDOW_IDS,
+  FIRST_YEAR_NO_PRIOR_FY_IDS,
+  ISSUER_EV_NULL_IDS,
+  NEG_GROWTH_CAC_NA_IDS,
+  PRIVATE_SURVEY_CAC_NULL_IDS,
+  PRIVATE_SURVEY_EV_NULL_IDS,
+  STALE_P11_DIGEST_RE,
+  UNDISCLOSED_NDR_STATUSES,
+  XBRL_CAC_NULL_IDS,
+  XBRL_GM_OR_CAPEX_OMIT_ORGS
+} from './phase11-inventory.ts'
 
 export type ParsedRow = Readonly<Record<string, unknown>>
 
@@ -23403,10 +23417,41 @@ export const validateDataset = (rootDir: string): ValidationReport => {
         })
       }
 
+      if (p4cdSaasSecRows.length >= 300) {
+        const allGaapPresent =
+          row.revenue_usd_m !== null &&
+          row.yoy_growth_pct !== null &&
+          row.gross_margin_pct !== null &&
+          row.fcf_margin_pct !== null &&
+          row.rule_of_40_pct !== null
+        const isFirstYear = FIRST_YEAR_NO_PRIOR_FY_IDS.has(sid)
+        const isXbrlOmit =
+          orgId !== '' &&
+          XBRL_GM_OR_CAPEX_OMIT_ORGS.has(orgId) &&
+          (row.gross_margin_pct === null || row.fcf_margin_pct === null)
+        if (!allGaapPresent && !isFirstYear && !isXbrlOmit) {
+          errors.push({
+            pass: 'policy',
+            table: 'saas_market_panel',
+            location: loc,
+            message: `Pass 4cd P11.01 GAAP margin completeness violation: "${sid}" has unexpected null GAAP metric outside XBRL_GM_OR_CAPEX_OMIT_ORGS / FIRST_YEAR_NO_PRIOR_FY_IDS`
+          })
+        }
+      }
+
       // Guard 4 (panel prose hygiene & non-investment-advice)
       const notes = typeof row.ai_pricing_shift_notes === 'string' ? row.ai_pricing_shift_notes : ''
+      if (notes.trim().length < 40) {
+        errors.push({
+          pass: 'policy',
+          table: 'saas_market_panel',
+          location: `${loc}.ai_pricing_shift_notes`,
+          message: `Pass 4cd P11.01 notes length violation: "${sid}.ai_pricing_shift_notes" must be >= 40 chars, got ${notes.trim().length}`
+        })
+      }
       if (
         p4cdAdviceRe.test(notes) ||
+        BANNED_ADVICE_RE.test(notes) ||
         p4cdLocalUriRe.test(notes) ||
         p4cdBashDollarRe.test(notes) ||
         notes.includes('\uFFFD') ||
@@ -23859,6 +23904,95 @@ export const validateDataset = (rootDir: string): ValidationReport => {
           p4ceExactNdrOrgs.add(row.org_id)
           p4ceExactNdrRows += 1
         }
+      } else if (ndrStatus === 'exact_disclosed' || ndrStatus === 'cohort_survey_median') {
+        errors.push({
+          pass: 'policy',
+          table: 'saas_market_panel',
+          location: `${loc}.net_dollar_retention_pct`,
+          message: `Pass 4ce P11.02 NDR null-on-disclosed violation: "${sid}" has null net_dollar_retention_pct with ndr_disclosure_status="${String(ndrStatus)}"`
+        })
+      }
+
+      if (p4ceBenchRows.length >= 250) {
+        if (sid.startsWith('saas-bench-issuer-')) {
+          const isUndisclosed = typeof ndrStatus === 'string' && UNDISCLOSED_NDR_STATUSES.has(ndrStatus)
+          if (ndr === null && !isUndisclosed && !(ndrStatus === null && EXACT_NDR_OUTSIDE_WINDOW_IDS.has(sid))) {
+            errors.push({
+              pass: 'policy',
+              table: 'saas_market_panel',
+              location: `${loc}.net_dollar_retention_pct`,
+              message: `Pass 4ce P11.02 NDR whitelist violation: "${sid}" has unwhitelisted null NDR (status="${String(ndrStatus)}")`
+            })
+          }
+          if (row.ev_ntm_revenue_multiple === null && !ISSUER_EV_NULL_IDS.has(sid)) {
+            errors.push({
+              pass: 'policy',
+              table: 'saas_market_panel',
+              location: `${loc}.ev_ntm_revenue_multiple`,
+              message: `Pass 4ce P11.02 EV multiple whitelist violation: "${sid}" has unwhitelisted null ev_ntm_revenue_multiple`
+            })
+          }
+          if (
+            row.cac_payback_months === null &&
+            !NEG_GROWTH_CAC_NA_IDS.has(sid) &&
+            !XBRL_CAC_NULL_IDS.has(sid)
+          ) {
+            errors.push({
+              pass: 'policy',
+              table: 'saas_market_panel',
+              location: `${loc}.cac_payback_months`,
+              message: `Pass 4ce P11.02 CAC payback whitelist violation: "${sid}" has unwhitelisted null cac_payback_months`
+            })
+          }
+          const allGaapPresent =
+            row.revenue_usd_m !== null &&
+            row.yoy_growth_pct !== null &&
+            row.gross_margin_pct !== null &&
+            row.fcf_margin_pct !== null &&
+            row.rule_of_40_pct !== null
+          const isFirstYear = FIRST_YEAR_NO_PRIOR_FY_IDS.has(sid)
+          const isXbrlOmit =
+            typeof row.org_id === 'string' &&
+            XBRL_GM_OR_CAPEX_OMIT_ORGS.has(row.org_id) &&
+            (row.gross_margin_pct === null || row.fcf_margin_pct === null)
+          if (!allGaapPresent && !isFirstYear && !isXbrlOmit) {
+            errors.push({
+              pass: 'policy',
+              table: 'saas_market_panel',
+              location: loc,
+              message: `Pass 4ce P11.02 GAAP margin completeness violation: "${sid}" has unexpected null GAAP metric outside XBRL_GM_OR_CAPEX_OMIT_ORGS / FIRST_YEAR_NO_PRIOR_FY_IDS`
+            })
+          }
+        } else if (AGGREGATE_COHORT_TICKERS.has(cohort)) {
+          if (row.yoy_growth_pct === null) {
+            errors.push({
+              pass: 'policy',
+              table: 'saas_market_panel',
+              location: `${loc}.yoy_growth_pct`,
+              message: `Pass 4ce P11.02 aggregate cohort YoY violation: "${sid}" requires non-null yoy_growth_pct`
+            })
+          }
+          if (row.cac_payback_months === null && cohort !== 'BVP-EMCLOUD' && !PRIVATE_SURVEY_CAC_NULL_IDS.has(sid)) {
+            errors.push({
+              pass: 'policy',
+              table: 'saas_market_panel',
+              location: `${loc}.cac_payback_months`,
+              message: `Pass 4ce P11.02 aggregate cohort CAC whitelist violation: "${sid}" has unwhitelisted null cac_payback_months`
+            })
+          }
+          if (
+            row.ev_ntm_revenue_multiple === null &&
+            cohort !== 'BENCHMARKIT-PRIVATE-SAAS' &&
+            !PRIVATE_SURVEY_EV_NULL_IDS.has(sid)
+          ) {
+            errors.push({
+              pass: 'policy',
+              table: 'saas_market_panel',
+              location: `${loc}.ev_ntm_revenue_multiple`,
+              message: `Pass 4ce P11.02 aggregate cohort EV whitelist violation: "${sid}" has unwhitelisted null ev_ntm_revenue_multiple`
+            })
+          }
+        }
       }
 
       if (
@@ -23891,8 +24025,17 @@ export const validateDataset = (rootDir: string): ValidationReport => {
 
       // Guard 4: prose hygiene & non-investment-advice on notes
       const notes = typeof row.ai_pricing_shift_notes === 'string' ? row.ai_pricing_shift_notes : ''
+      if (notes.trim().length < 40) {
+        errors.push({
+          pass: 'policy',
+          table: 'saas_market_panel',
+          location: `${loc}.ai_pricing_shift_notes`,
+          message: `Pass 4ce P11.02 notes length violation: "${sid}.ai_pricing_shift_notes" must be >= 40 chars, got ${notes.trim().length}`
+        })
+      }
       if (
         p4ceAdviceRe.test(notes) ||
+        BANNED_ADVICE_RE.test(notes) ||
         p4ceLocalUriRe.test(notes) ||
         p4ceBashDollarRe.test(notes) ||
         notes.includes('\uFFFD') ||
@@ -24220,7 +24363,9 @@ export const validateDataset = (rootDir: string): ValidationReport => {
 
   // Pass 4cf: Ring 2D P11.03 AI-Era Micro-SaaS Launch Surge, Distribution Saturation & Thin-Wrapper Churn (6 mechanical guards)
   const p4cfSeries = parsed.software_supply_series.filter(
-    (r) => typeof r.source_id === 'string' && r.source_id.startsWith('src-p1103-')
+    (r) =>
+      (typeof r.source_id === 'string' && r.source_id.startsWith('src-p11')) ||
+      (typeof r.record_id === 'string' && r.record_id.startsWith('sup-p1103-'))
   )
   const p4cfSources = parsed.sources.filter(
     (r) => typeof r.source_id === 'string' && r.source_id.startsWith('src-p1103-')
@@ -24317,7 +24462,16 @@ export const validateDataset = (rootDir: string): ValidationReport => {
         })
       }
       const srcId = String(row.source_id ?? '')
-      if (srcId) p4cfCitedSourceIds.add(srcId)
+      if (!srcId.startsWith('src-p1103-')) {
+        errors.push({
+          pass: 'policy',
+          table: 'software_supply_series',
+          location: loc,
+          message: `Pass 4cf P11.03 source-isolation violation: "${recId}" must cite src-p1103-*, got "${srcId}"`
+        })
+      } else {
+        p4cfCitedSourceIds.add(srcId)
+      }
       const metric = String(row.metric_name ?? '')
       const period = String(row.period ?? '')
       const era = String(row.era_class ?? '')
@@ -24362,6 +24516,7 @@ export const validateDataset = (rootDir: string): ValidationReport => {
       const blob = `${sampling}\n${caveat}`
       if (
         p4cfAdviceRe.test(blob) ||
+        BANNED_ADVICE_RE.test(blob) ||
         p4cfLocalUriRe.test(blob) ||
         p4cfBashDollarRe.test(blob) ||
         blob.includes('\uFFFD') ||
@@ -27335,6 +27490,35 @@ export const validateDataset = (rootDir: string): ValidationReport => {
           location: loc,
           message: `Pass 4cm Phase 11 digest split violation on "${sid}": mode="${mode}", local_path="${localPath}"`
         })
+      } else {
+        const digestAbs = join(rootDir, localPath)
+        if (existsSync(digestAbs)) {
+          const digestText = readFileSync(digestAbs, 'utf-8')
+          if (Buffer.byteLength(digestText, 'utf-8') < 200) {
+            errors.push({
+              pass: 'policy',
+              table: 'sources',
+              location: localPath,
+              message: `Pass 4cm Phase 11 digest size violation: "${localPath}" is under 200 bytes`
+            })
+          }
+          if (/Total Linked Rows(?:\*\*:\s*`0`|:\s*0\b)/.test(digestText)) {
+            errors.push({
+              pass: 'policy',
+              table: 'sources',
+              location: localPath,
+              message: `Pass 4cm Phase 11 digest linkage violation: "${localPath}" reports Total Linked Rows: 0`
+            })
+          }
+          if (STALE_P11_DIGEST_RE.test(digestText)) {
+            errors.push({
+              pass: 'policy',
+              table: 'sources',
+              location: localPath,
+              message: `Pass 4cm Phase 11 digest stale-header violation: "${localPath}" contains stale "Paper VIII" or "Paper XI Synthesis Findings"`
+            })
+          }
+        }
       }
       const expectedSpdx = Object.hasOwn(PHASE11_LICENSE_OVERRIDES, sid) ? PHASE11_LICENSE_OVERRIDES[sid] : undefined
       if (expectedSpdx !== undefined && spdx !== expectedSpdx) {
@@ -27847,6 +28031,42 @@ export const validateDataset = (rootDir: string): ValidationReport => {
             message: `Pass 4cm Wave 3 mechanism violation: "${reqMechId}" status=${mStatus}, blockers=${mBlks.length}, p10=${mP10.length}, p11=${mP11.length}, shasOk=${mShasOk}`
           })
         }
+        const mElasticity =
+          typeof mech.quantified_elasticity_or_threshold === 'string'
+            ? mech.quantified_elasticity_or_threshold.trim()
+            : ''
+        const mCounter =
+          typeof mech.counter_mechanism_notes === 'string' ? mech.counter_mechanism_notes.trim() : ''
+        if (!mElasticity || !mCounter) {
+          errors.push({
+            pass: 'policy',
+            table: 'cross_ring_mechanisms',
+            location: `${loaded.cross_ring_mechanisms.filePath}#${reqMechId}`,
+            message: `Pass 4cm Wave 3 mechanism completeness violation: "${reqMechId}" requires non-empty quantified_elasticity_or_threshold and counter_mechanism_notes`
+          })
+        }
+        for (const field of [
+          'name',
+          'mechanism_summary',
+          'quantified_elasticity_or_threshold',
+          'counter_mechanism_notes'
+        ] as const) {
+          const val = typeof mech[field] === 'string' ? mech[field] : ''
+          if (
+            p4cmAdviceRe.test(val) ||
+            p4cmLocalUriRe.test(val) ||
+            p4cmBashDollarRe.test(val) ||
+            val.includes('\uFFFD') ||
+            p4cmHasCtrlChar(val)
+          ) {
+            errors.push({
+              pass: 'policy',
+              table: 'cross_ring_mechanisms',
+              location: `${loaded.cross_ring_mechanisms.filePath}#${reqMechId}.${field}`,
+              message: `Pass 4cm Wave 3 mechanism prose/advice hygiene violation in "${reqMechId}.${field}"`
+            })
+          }
+        }
       }
 
       for (const blk of parsed.blockers) {
@@ -27869,6 +28089,23 @@ export const validateDataset = (rootDir: string): ValidationReport => {
               location: `${loaded.blockers.filePath}#${bid}`,
               message: `Pass 4cm Wave 3 blocker coupling violation: "${bid}" ring="${bRing}", p11=${bP11.length}, shasOk=${bShasOk}`
             })
+          }
+          for (const field of ['name', 'mechanism', 'bull_falsification_trigger', 'bear_confirmation_trigger'] as const) {
+            const val = typeof blk[field] === 'string' ? blk[field] : ''
+            if (
+              p4cmAdviceRe.test(val) ||
+              p4cmLocalUriRe.test(val) ||
+              p4cmBashDollarRe.test(val) ||
+              val.includes('\uFFFD') ||
+              p4cmHasCtrlChar(val)
+            ) {
+              errors.push({
+                pass: 'policy',
+                table: 'blockers',
+                location: `${loaded.blockers.filePath}#${bid}.${field}`,
+                message: `Pass 4cm Wave 3 blocker prose/advice hygiene violation in "${bid}.${field}"`
+              })
+            }
           }
         } else if (bP11.length > 0) {
           errors.push({

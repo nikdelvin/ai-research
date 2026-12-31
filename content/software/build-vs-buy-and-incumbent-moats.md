@@ -123,7 +123,7 @@ Symmetric falsification requires stating the strongest empirically grounded mech
 - **`P11.06`**: [Post-AI Product Archetype Matrix](./post-ai-product-archetype-matrix.md) (`9` `post_ai_archetypes` incl. `thin_ai_wrapper_crud_control`) using `P11.04`'s compliance/liability/SoR moat axes.
 - **`P11.08`**: [Post-AI Software Equilibrium & Strategy](./post-ai-software-equilibrium-and-strategy.md) (`bun run analyze:saas-apocalypse`) integrating `P11.01`–`P11.07`; Wave 3 promoted both Ring `2C→2D` mechanisms in `data/synthesis/mechanisms.yaml` to **`empirically_observed`** and enriched `blk/verification-gap` (`30 → 38`) and `blk/liability-insurability-trust` (`46 → 54`).
 - **Master Indexes**: [Rings 2C–2D Master Index](./README.md) · [Public SaaS Panel (`46/46`) & Post-AI Archetypes (`9/9`) Catalog](./saas-panel-and-archetypes-catalog.md).
-- **`P12.12`**: Python panel econometrics over `saas_market_panel` and `post_ai_archetypes`.
+- **`P13.12`**: Python panel econometrics over `saas_market_panel` and `post_ai_archetypes`.
 
 ---
 

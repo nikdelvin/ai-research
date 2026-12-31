@@ -184,7 +184,7 @@ Because a product launched in `2023` that dies by `2026` can *only* register a d
   - **`P10.09` (Complete)**: [software-survival-and-ownership-regimes.md](./software-survival-and-ownership-regimes.md) (`software-history.ts`) stratifies Kaplan-Meier survival & hazard ratios across `launch_epoch`, `initial_ownership_regime`, and `is_ai_native_2022_plus_flag`.
   - **`P10.10` (Complete)**: [historical-laws-of-software-longevity.md](./historical-laws-of-software-longevity.md) calibrates `L5`; Wave 3 promoted both `mech-marginal-code-collapse-saas-oversupply-loop` and `mech-digital-ownership-erosion-sovereign-software-backlash` strictly to **`partially_observed`** (`18` `src-p10*` IDs each).
   - **`P11.04`**: Test enterprise *build-vs.-buy* substitution claims against the prototype-vs.-production verification wall documented here.
-  - **`P12.11`**: Generate Paper X statistical figures directly from SQLite Views `#77–#80` and `pricing_perf`/`sociology_indicators`/`v_ecological_ground_truth`.
+  - **`P13.11`**: Generate Paper X statistical figures directly from SQLite Views `#77–#80` and `pricing_perf`/`sociology_indicators`/`v_ecological_ground_truth`.
 
 ---
 

@@ -10746,7 +10746,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     )
     expect(worldview.includes('67,579')).toBe(false)
     expect(worldview.includes('`60` SQL views / `61` JSON exports')).toBe(false)
-    expect(worldview).toContain('87,102')
+    expect(worldview).toContain('87,105')
     expect(worldview).toContain('`86` SQL views / `87` JSON exports')
 
     const agency = readFileSync(join(REPO_ROOT, 'content/people/agency-vs-structure-synthesis.md'), 'utf-8')
@@ -17267,4 +17267,169 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     expect(swReadme.includes('Post-Wave 1–4,')).toBe(false)
     expect(swReadme).toContain('../audits/phase11-coverage-inventory.md')
   })
+
+  test('Phase 11 Red-Team R2 (D2): Pass 4cd-4cm close all 9 validator-vs-inventory bypass classes (M1/M25, M4/M22, M6/M20, M8, M9, M19, M14b, M15b, M17/M18/M21)', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p11-r2-d2-'))
+    try {
+      copyRepoToTmp(tmp)
+
+      // 1) M1/M25: stale "Paper VIII" / "Paper XI Synthesis Findings" + Total Linked Rows: 0 in src-p11* digest on disk
+      const srcRows = readFileSync(join(tmp, 'data', 'observations', 'sources.jsonl'), 'utf-8')
+        .trim()
+        .split('\n')
+        .map((l) => JSON.parse(l) as Record<string, unknown>)
+      const digestSrc = srcRows.find(
+        (r) =>
+          typeof r.source_id === 'string' &&
+          r.source_id.startsWith('src-p1101-') &&
+          typeof r.local_path === 'string' &&
+          r.local_path.startsWith('content/sources/digests/')
+      )
+      expect(digestSrc).toBeDefined()
+      if (digestSrc && typeof digestSrc.local_path === 'string') {
+        const digestAbs = join(tmp, digestSrc.local_path)
+        writeFileSync(
+          digestAbs,
+          `${readFileSync(digestAbs, 'utf-8')}\nPaper VIII · Paper XI Synthesis Findings\nTotal Linked Rows: 0\n`,
+          'utf-8'
+        )
+      }
+
+      // 2) M4/M22, M6/M20, M17/M18/M21 on saas_market_panel
+      const panelPath = join(tmp, 'data', 'software', 'saas-market-panel.jsonl')
+      const panelRows = readFileSync(panelPath, 'utf-8')
+        .trim()
+        .split('\n')
+        .map((l) => JSON.parse(l) as Record<string, unknown>)
+      let mutatedSecGaap = false
+      let mutatedSecNotes = false
+      let mutatedBenchNullOnDisclosed = false
+      let mutatedBenchUnwhitelistedNdr = false
+      let mutatedBenchNotes = false
+      let mutatedBenchEv = false
+      let mutatedBenchCac = false
+      const nextPanel = panelRows.map((r) => {
+        const sid = String(r.snapshot_id ?? '')
+        if (!mutatedSecGaap && sid === 'saas-sec-adobe-2023') {
+          mutatedSecGaap = true
+          return { ...r, gross_margin_pct: null }
+        }
+        if (!mutatedSecNotes && sid === 'saas-sec-adobe-2024') {
+          mutatedSecNotes = true
+          return { ...r, ai_pricing_shift_notes: 'Too short.' }
+        }
+        if (
+          !mutatedBenchNullOnDisclosed &&
+          sid.startsWith('saas-bench-issuer-') &&
+          r.ndr_disclosure_status === 'exact_disclosed' &&
+          typeof r.net_dollar_retention_pct === 'number'
+        ) {
+          mutatedBenchNullOnDisclosed = true
+          return { ...r, net_dollar_retention_pct: null }
+        }
+        if (
+          !mutatedBenchUnwhitelistedNdr &&
+          sid.startsWith('saas-bench-issuer-') &&
+          r.ndr_disclosure_status === 'exact_disclosed' &&
+          r.snapshot_id !== 'saas-bench-issuer-adobe-2024' &&
+          !mutatedBenchNotes
+        ) {
+          mutatedBenchUnwhitelistedNdr = true
+          mutatedBenchNotes = true
+          return {
+            ...r,
+            net_dollar_retention_pct: null,
+            ndr_disclosure_status: null,
+            ai_pricing_shift_notes: 'Too short.'
+          }
+        }
+        if (!mutatedBenchEv && sid.startsWith('saas-bench-issuer-') && typeof r.ev_ntm_revenue_multiple === 'number') {
+          mutatedBenchEv = true
+          return { ...r, ev_ntm_revenue_multiple: null }
+        }
+        if (!mutatedBenchCac && sid.startsWith('saas-bench-issuer-') && typeof r.cac_payback_months === 'number') {
+          mutatedBenchCac = true
+          return { ...r, cac_payback_months: null }
+        }
+        return r
+      })
+      expect(mutatedSecGaap && mutatedSecNotes && mutatedBenchNullOnDisclosed && mutatedBenchUnwhitelistedNdr).toBe(
+        true
+      )
+      expect(mutatedBenchEv && mutatedBenchCac).toBe(true)
+      writeFileSync(panelPath, `${nextPanel.map((r) => JSON.stringify(r)).join('\n')}\n`, 'utf-8')
+
+      // 3) M8, M9, M19 on sup-p1103-* software_supply_series
+      const supPath = join(tmp, 'data', 'software', 'supply-series.jsonl')
+      const supRows = readFileSync(supPath, 'utf-8')
+        .trim()
+        .split('\n')
+        .map((l) => JSON.parse(l) as Record<string, unknown>)
+      const sampleP10Src =
+        srcRows.find((r) => typeof r.source_id === 'string' && r.source_id.startsWith('src-p1001-'))?.source_id ??
+        'src-p1001-ia-metadata'
+      let supMutated = 0
+      const nextSup = supRows.map((r) => {
+        if (typeof r.record_id === 'string' && r.record_id.startsWith('sup-p1103-') && supMutated < 2) {
+          supMutated += 1
+          if (supMutated === 1) {
+            return {
+              ...r,
+              source_id: sampleP10Src,
+              sampling_frame_notes: 'Short note.'
+            }
+          }
+          return {
+            ...r,
+            left_truncation_caveat: 'Local file:///Users/dev/secret.md and buy rating'
+          }
+        }
+        return r
+      })
+      expect(supMutated).toBe(2)
+      writeFileSync(supPath, `${nextSup.map((r) => JSON.stringify(r)).join('\n')}\n`, 'utf-8')
+
+      // 4) M14b: dirty prose / file:/// / banned advice in Ring 2D cross_ring_mechanisms
+      const mechPath = join(tmp, 'data', 'synthesis', 'mechanisms.yaml')
+      const mechRaw = readFileSync(mechPath, 'utf-8')
+      const advicePhrase = ['buy', 'rating'].join(' ')
+      const mutatedMech = mechRaw.replace(
+        /(- id: mech-marginal-code-collapse-saas-oversupply-loop[\s\S]*?counter_mechanism_notes:\s*>-\n +)/,
+        `$1${advicePhrase} file:///Users/dev/mech.md `
+      )
+      expect(mutatedMech).not.toBe(mechRaw)
+      writeFileSync(mechPath, mutatedMech, 'utf-8')
+
+      // 5) M15b: dirty prose / file:/// / banned advice in Ring 2D coupled blocker
+      const blkPath = join(tmp, 'data', 'registries', 'blockers.yaml')
+      const blkRaw = readFileSync(blkPath, 'utf-8')
+      const mutatedBlk = blkRaw.replace(
+        /(- id: blk\/verification-gap[\s\S]*?bull_falsification_trigger:\s*")/,
+        `$1${advicePhrase} file:///Users/dev/blk.md `
+      )
+      expect(mutatedBlk).not.toBe(blkRaw)
+      writeFileSync(blkPath, mutatedBlk, 'utf-8')
+
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      const hasMsg = (needle: string): boolean => rep.errors.some((e) => e.message.includes(needle))
+
+      expect(hasMsg('Pass 4cm Phase 11 digest stale-header violation')).toBe(true)
+      expect(hasMsg('Pass 4cm Phase 11 digest linkage violation')).toBe(true)
+      expect(hasMsg('Pass 4cd P11.01 GAAP margin completeness violation: "saas-sec-adobe-2023"')).toBe(true)
+      expect(hasMsg('Pass 4cd P11.01 notes length violation: "saas-sec-adobe-2024.ai_pricing_shift_notes"')).toBe(true)
+      expect(hasMsg('Pass 4ce P11.02 NDR null-on-disclosed violation')).toBe(true)
+      expect(hasMsg('Pass 4ce P11.02 NDR whitelist violation')).toBe(true)
+      expect(hasMsg('Pass 4ce P11.02 notes length violation')).toBe(true)
+      expect(hasMsg('Pass 4ce P11.02 EV multiple whitelist violation')).toBe(true)
+      expect(hasMsg('Pass 4ce P11.02 CAC payback whitelist violation')).toBe(true)
+      expect(hasMsg('Pass 4cf P11.03 source-isolation violation')).toBe(true)
+      expect(hasMsg('Pass 4cf P11.03 caveat violation: sampling_frame_notes')).toBe(true)
+      expect(hasMsg('Pass 4cf P11.03 prose/advice hygiene violation')).toBe(true)
+      expect(hasMsg('Pass 4cm Wave 3 mechanism prose/advice hygiene violation')).toBe(true)
+      expect(hasMsg('Pass 4cm Wave 3 blocker prose/advice hygiene violation')).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  }, 30_000)
 })

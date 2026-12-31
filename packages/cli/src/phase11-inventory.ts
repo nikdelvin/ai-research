@@ -253,9 +253,9 @@ const REPEATED_CHAR_SHA_RE = /^([0-9a-f])\1{63}$/i
 const LOWER_HEX_SHA_RE = /^[0-9a-f]{64}$/
 const GIT_SHA40_RE = /^[0-9a-f]{40}$/
 const UNLINKED_DIGEST_RE = /Total Linked Rows(?:\*\*:\s*`0`|:\s*0\b)/
-const BANNED_ADVICE_RE =
+export const BANNED_ADVICE_RE =
   /\b(?:buy rating|price target|strong buy|sell recommendation|outperform rating|underperform rating|guaranteed return|stock pick|portfolio recommendation)\b|(?<!\b(?:not|never|no|nor)\s+)(?<!\b(?:financial|trading)\s+or\s+)(?<!non-)(?<!\binvestment advice\*{0,2},\s+)\b(?:financial|investment)\s+advice\b/i
-const STALE_P11_DIGEST_RE = /\bPaper VIII\b|Paper XI Synthesis Findings/
+export const STALE_P11_DIGEST_RE = /\bPaper VIII\b|Paper XI Synthesis Findings/
 
 const hasDisallowedControlOrReplacementChar = (text: string): boolean => {
   for (let idx = 0; idx < text.length; idx += 1) {
@@ -285,7 +285,7 @@ const FORECAST_WAF403_SOURCE_WHITELIST: ReadonlySet<string> = new Set([
 
 const FINDING_119_ID = 'find-preregistered-software-saas-ownership-and-archetype-forecasts-2026'
 
-const AGGREGATE_COHORT_TICKERS: ReadonlySet<string> = new Set([
+export const AGGREGATE_COHORT_TICKERS: ReadonlySet<string> = new Set([
   'BVP-EMCLOUD',
   'BENCHMARKIT-PRIVATE-SAAS',
   'KEYBANC-SAPPHIRE-PRIVATE-SAAS'
@@ -300,15 +300,21 @@ const COHORT_ANCHOR_TICKERS: ReadonlySet<string> = new Set([
   'ZENDESK-AI'
 ])
 
-const XBRL_GM_OR_CAPEX_OMIT_ORGS: ReadonlySet<string> = new Set(['box-inc', 'intuit', 'twilio', 'veeva', 'workday'])
+export const XBRL_GM_OR_CAPEX_OMIT_ORGS: ReadonlySet<string> = new Set([
+  'box-inc',
+  'intuit',
+  'twilio',
+  'veeva',
+  'workday'
+])
 
-const UNDISCLOSED_NDR_STATUSES: ReadonlySet<string> = new Set([
+export const UNDISCLOSED_NDR_STATUSES: ReadonlySet<string> = new Set([
   'never_disclosed',
   'qualitative_or_threshold',
   'retired_from_10k'
 ])
 
-const EXACT_NDR_OUTSIDE_WINDOW_IDS: ReadonlySet<string> = new Set([
+export const EXACT_NDR_OUTSIDE_WINDOW_IDS: ReadonlySet<string> = new Set([
   'saas-bench-issuer-asana-2020',
   'saas-bench-issuer-asana-2021',
   'saas-bench-issuer-asana-2022',
@@ -362,7 +368,7 @@ const EXACT_NDR_OUTSIDE_WINDOW_IDS: ReadonlySet<string> = new Set([
   'saas-bench-issuer-zoominfo-2021'
 ])
 
-const ISSUER_EV_NULL_IDS: ReadonlySet<string> = new Set([
+export const ISSUER_EV_NULL_IDS: ReadonlySet<string> = new Set([
   'saas-bench-issuer-asana-2020',
   'saas-bench-issuer-c3-ai-2020',
   'saas-bench-issuer-confluent-2020',
@@ -397,7 +403,7 @@ const ISSUER_EV_NULL_IDS: ReadonlySet<string> = new Set([
   'saas-bench-issuer-zoominfo-2025'
 ])
 
-const XBRL_CAC_NULL_IDS: ReadonlySet<string> = new Set([
+export const XBRL_CAC_NULL_IDS: ReadonlySet<string> = new Set([
   'saas-bench-issuer-figma-2023',
   'saas-bench-issuer-intuit-2019',
   'saas-bench-issuer-intuit-2020',
@@ -417,16 +423,16 @@ const XBRL_CAC_NULL_IDS: ReadonlySet<string> = new Set([
   'saas-bench-issuer-workday-2026'
 ])
 
-const PRIVATE_SURVEY_CAC_NULL_IDS: ReadonlySet<string> = new Set([
+export const PRIVATE_SURVEY_CAC_NULL_IDS: ReadonlySet<string> = new Set([
   'saas-bench-benchmarkit-2024',
   'saas-bench-benchmarkit-2025',
   'saas-bench-keybanc-sapphire-2024',
   'saas-bench-keybanc-sapphire-2025'
 ])
 
-const PRIVATE_SURVEY_EV_NULL_IDS: ReadonlySet<string> = new Set(['saas-bench-keybanc-sapphire-2025'])
+export const PRIVATE_SURVEY_EV_NULL_IDS: ReadonlySet<string> = new Set(['saas-bench-keybanc-sapphire-2025'])
 
-const FIRST_YEAR_NO_PRIOR_FY_IDS: ReadonlySet<string> = new Set([
+export const FIRST_YEAR_NO_PRIOR_FY_IDS: ReadonlySet<string> = new Set([
   'saas-bench-issuer-figma-2023',
   'saas-sec-asana-2019',
   'saas-sec-c3-ai-2019',
@@ -439,7 +445,7 @@ const FIRST_YEAR_NO_PRIOR_FY_IDS: ReadonlySet<string> = new Set([
   'saas-sec-snowflake-2019'
 ])
 
-const NEG_GROWTH_CAC_NA_IDS: ReadonlySet<string> = new Set([
+export const NEG_GROWTH_CAC_NA_IDS: ReadonlySet<string> = new Set([
   'saas-bench-issuer-c3-ai-2026',
   'saas-bench-issuer-chegg-2022',
   'saas-bench-issuer-chegg-2023',

@@ -182,7 +182,7 @@ Every archetype carries pre-registered **bull-confirmation** and **bear-falsific
   - `P11.08`: [Post-AI Software Equilibrium & Strategy](./post-ai-software-equilibrium-and-strategy.md) (`bun run analyze:saas-apocalypse` exact `N = 969` SMAA sensitivity rankings; `pooledArchetypeScore: null` preserved).
   - `P11.09`: [Pre-Registered Ring 2D Forecasts](./preregistered-software-saas-forecasts.md) (`31` `v5-ring2d` forecasts anchoring Section 7's bidirectional triggers).
   - Master Indexes: [Rings 2C–2D Master Index](./README.md) · [Public SaaS Panel (`46/46`) & Post-AI Archetypes (`9/9`) Catalog](./saas-panel-and-archetypes-catalog.md).
-  - `P12.12`: Reproducible Python econometrics cross-checking ordinal stability and analog Kaplan-Meier survival overlays.
+  - `P13.12`: Reproducible Python econometrics cross-checking ordinal stability and analog Kaplan-Meier survival overlays.
   - `Lens 13`: Interactive observatory sliders weighting code insulation, non-code moat, ownership resilience, and CAC defensibility.
   - `data/synthesis/mechanisms.yaml` promoted both Ring `2C→2D` mechanisms from step-time `partially_observed` to **`empirically_observed`** in Phase `11` Wave `3` (`36` sources each), and enriched `blk/liability-insurability-trust` (`46 → 54`, incl. `src-p1106-fda-samd-pccp`).
 

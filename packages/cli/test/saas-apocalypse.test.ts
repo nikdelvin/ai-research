@@ -1,5 +1,6 @@
+import { Database } from 'bun:sqlite'
 import { describe, expect, test } from 'bun:test'
-import { existsSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import {
   analyzeSaasApocalypse,
@@ -65,6 +66,46 @@ describe('saas-apocalypse pure math primitives (P11.08)', () => {
     expect(ols.coefficients[0]?.estimate).toBeCloseTo(2, 5)
     expect(ols.coefficients[1]?.estimate).toBeCloseTo(3, 5)
     expect(ols.coefficients[1]?.seCluster).toBeCloseTo(0, 5)
+    expect(ols.didSeatDiscountPct).toBeNull()
+
+    const negFcfOls = fitClusteredOls(
+      'neg_fcf',
+      [
+        [1, 0, 1, 0],
+        [1, 1, 0, 0],
+        [1, 2, 1, 1],
+        [1, 3, 0, 0],
+        [1, 4, 2, 1],
+        [1, 5, 1, 0],
+        [1, 6, 3, 1],
+        [1, 7, 2, 1]
+      ],
+      [1, 1.2, 1.0, 1.5, 1.1, 2.0, 1.3, 1.6],
+      ['c1', 'c1', 'c2', 'c2', 'c3', 'c3', 'c4', 'c4'],
+      ['intercept', 'yoy_growth_pct', 'fcf_margin_pct', 'seat_x_ai_era']
+    )
+    const negFcfCoef = negFcfOls.coefficients.find((c) => c.name === 'fcf_margin_pct')?.estimate ?? 0
+    const negDidCoef = negFcfOls.coefficients.find((c) => c.name === 'seat_x_ai_era')?.estimate ?? 0
+    expect(negFcfCoef).toBeLessThan(0)
+    expect(negFcfOls.ruleOfXRatio).toBeNull()
+    expect(negFcfOls.didSeatDiscountPct).toBeCloseTo((Math.exp(negDidCoef) - 1) * 100, 1)
+
+    const posOls = fitClusteredOls(
+      'pos_rule_of_x',
+      [
+        [1, 1, 0],
+        [1, 0, 1],
+        [1, 2, 1],
+        [1, 1, 2],
+        [1, 3, 1],
+        [1, 2, 3]
+      ],
+      [3, 1, 7, 5, 10, 9],
+      ['c1', 'c1', 'c2', 'c2', 'c3', 'c3'],
+      ['intercept', 'yoy_growth_pct', 'fcf_margin_pct']
+    )
+    expect(posOls.ruleOfXRatio).toBeCloseTo(3, 3)
+    expect(posOls.didSeatDiscountPct).toBeNull()
   })
 
   test('CES value share obeys Cobb-Douglas invariance at sigma=1 and Baumol shift at sigma<1', () => {
@@ -177,6 +218,16 @@ describe('analyzeSaasApocalypse live SQLite integration (P11.08)', () => {
     expect(aiSeat?.pValueNormal).toBeLessThan(0.02)
     expect(preSeat?.pValueNormal).toBeGreaterThan(0.2)
 
+    expect(report.clusteredOlsModels.preAiExPltrNoYearFe.ruleOfXRatio).toBeNull()
+    expect(report.clusteredOlsModels.preAiExPltrNoYearFe.didSeatDiscountPct).toBeNull()
+    expect(report.clusteredOlsModels.aiEraExPltrWithYearFe.ruleOfXRatio).toBe(2.5403)
+    expect(report.clusteredOlsModels.aiEraExPltrWithYearFe.didSeatDiscountPct).toBeNull()
+    expect(report.clusteredOlsModels.aiEraExPltrNoYearFe.ruleOfXRatio).toBe(2.6569)
+    expect(report.clusteredOlsModels.aiEraExPltrNoYearFe.didSeatDiscountPct).toBeNull()
+    expect(report.clusteredOlsModels.pooledDidExPltr.ruleOfXRatio).toBe(3.3268)
+    expect(report.clusteredOlsModels.pooledDidExPltr.perSeatDiscountPct).toBe(4.48)
+    expect(report.clusteredOlsModels.pooledDidExPltr.didSeatDiscountPct).toBe(-34.71)
+
     expect(report.hypothesisTests.cacGaapPerSeatPreVsAi.mannWhitney.pValueTwoSided).toBeLessThan(0.001)
     expect(report.hypothesisTests.cacGaapNonSeatExPltrPreVsAi.mannWhitney.pValueTwoSided).toBeLessThan(0.001)
     expect(report.hypothesisTests.cacGaapUsagePreVsAi.mannWhitney.pValueTwoSided).toBeLessThan(0.01)
@@ -197,5 +248,66 @@ describe('analyzeSaasApocalypse live SQLite integration (P11.08)', () => {
     const txt = formatSaasApocalypseReport(report)
     expect(txt).toContain('pooledSaasEquilibriumScore: null')
     expect(txt).toContain('not investment advice')
+    expect(txt).toContain('-34.71%')
+  })
+
+  test('P11.08 monograph Section 7 table & catalog match live v_post_ai_archetypes and SMAA exact rational rounding (R2 D1)', () => {
+    if (!existsSync(DB_PATH)) return
+    const report = analyzeSaasApocalypse(DB_PATH)
+    const db = new Database(DB_PATH, { readonly: true })
+    const archRows = db
+      .query('SELECT id, analog_count, active_or_acquired_analog_count FROM v_post_ai_archetypes ORDER BY id')
+      .all() as Array<{
+      readonly id: string
+      readonly analog_count: number
+      readonly active_or_acquired_analog_count: number
+    }>
+    db.close()
+
+    const byId = new Map(archRows.map((r) => [r.id, r]))
+    const smaaById = new Map(report.simplexSmaaSweep.archetypes.map((r) => [r.id, r]))
+    const gridN = report.simplexSmaaSweep.gridCount
+    const fmtPct = (p: number): string => `${((Math.round(p * gridN) / gridN) * 100).toFixed(2)}%`
+
+    const monograph = readFileSync(
+      join(REPO_ROOT, 'content/software/post-ai-software-equilibrium-and-strategy.md'),
+      'utf-8'
+    )
+    const tableLines = monograph.split('\n').filter((line) => line.startsWith('| `arch-'))
+    expect(tableLines.length).toBe(9)
+
+    let totalAlive = 0
+    let totalAnalogs = 0
+    for (const line of tableLines) {
+      const cols = line
+        .split('|')
+        .slice(1, -1)
+        .map((c) => c.trim())
+      const id = (cols[0] ?? '').replace(/`/g, '')
+      const arch = byId.get(id)
+      const smaa = smaaById.get(id)
+      expect(arch, `Missing v_post_ai_archetypes row for ${id}`).toBeDefined()
+      expect(smaa, `Missing SMAA row for ${id}`).toBeDefined()
+      if (!arch || !smaa) continue
+      expect(cols[3], `${id} Pareto`).toBe(smaa.paretoOptimal ? 'yes' : 'no')
+      expect(cols[4], `${id} P(#1)`).toBe(fmtPct(smaa.pFirst))
+      expect(cols[5], `${id} P(Top-3)`).toBe(fmtPct(smaa.pTop3))
+      expect(cols[6], `${id} P(#9)`).toBe(fmtPct(smaa.pLast))
+      expect(cols[7], `${id} Mean Rank`).toBe(smaa.meanRank.toFixed(2))
+      expect(cols[8], `${id} Range`).toBe(`${smaa.minRank}–${smaa.maxRank}`)
+      expect(cols[9], `${id} Analogs (Alive / n)`).toBe(`${arch.active_or_acquired_analog_count}/${arch.analog_count}`)
+      totalAlive += arch.active_or_acquired_analog_count
+      totalAnalogs += arch.analog_count
+    }
+    expect(totalAlive).toBe(31)
+    expect(totalAnalogs).toBe(54)
+
+    expect(monograph).toContain('`SE = 0.2200`')
+    expect(monograph).not.toContain('`SE = 0.2199`')
+
+    const catalog = readFileSync(join(REPO_ROOT, 'content/software/saas-panel-and-archetypes-catalog.md'), 'utf-8')
+    expect(catalog).toContain('`21.78%`')
+    expect(catalog).toContain('`P(Top-3)=21.78%`')
+    expect(catalog).not.toContain('`P(Top-3)=21.77%`')
   })
 })

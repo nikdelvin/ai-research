@@ -6,7 +6,7 @@
 > - **Anti-Survivorship & Balanced Analogs**: The `40`-issuer public SaaS panel retains **`5` exited/acquired controls** (`CFLT`, `HCP`, `NEWR`, `SPLK`, `ZEN`) alongside `4` desktop/EDA controls (`ADBE`, `ADSK`, `SNPS`, `U`), and the `9` `post_ai_archetypes` pair **`31` surviving products** with **`23` non-survivors (`42.6%`)** across `54` unique `software_product_cohort` analogs (`11` `offline_perpetual`).
 > - **Single-Issuer `PLTR` Outlier Isolation**: `outcome_based` contains exactly **`1`** public issuer (**Palantir**, `PLTR`, `40.25×` AI-era EV/NTM, `147.59%` 2026 Q Rule of 40) and MUST be read separately from `non_seat_ex_pltr`.
 > - **Zero Scalar Pooling**: Neither `v_saas_market_panel` (`#81`), `v_saas_benchmarks_and_pivots` (`#82`), `v_post_ai_archetypes` (`#84`), nor `v_saas_equilibrium_panel` (`#85`) computes any composite grand mean (`pooledSaasEquilibriumScore: null`, `pooledArchetypeScore: null`, `pooledBuildVsBuyScore: null`, `pooledSovereignResurgenceScore: null`, `pooledPlatformTimingScore: null`).
-> - **Live Canonical Snapshot (`2026-12-31`, Phase 11 Wave 1–4 Complete, `0.11.0-phase11`)**: `87,102` canonical rows across `65 / 67` populated tables (`86` SQL views / `87` JSON exports, `ADAPTER_REGISTRY = 91`, `207` `prisma_logs`) · **`679` `saas_market_panel`** (`283` annual + `101` `2026` `10-Q` + `295` benchmark across **`46 / 46` distinct `ticker_or_cohort`**) · **`9 / 9` `post_ai_archetypes`** (`54` balanced analogs) · `586` `orgs` (incl. `+11` W1 Ring 2D stewards) · `163` `milestones` (`16` Ring 2D + `16` Ring 2C) · **`594` Phase 11 digests** (`0` open-cards; **`4,177 / 4,177 = 100.0%` global local `.md`**) · [`phase11-coverage-inventory.md`](../audits/phase11-coverage-inventory.md) (**`0 / 8,648` `unfilled_gap`**, Pass `4cm`).
+> - **Live Canonical Snapshot (`2026-12-31`, Phase 11 Wave 1–4 Complete, `0.11.0-phase11`)**: `87,105` canonical rows across `65 / 67` populated tables (`86` SQL views / `87` JSON exports, `ADAPTER_REGISTRY = 91`, `210` `prisma_logs`) · **`679` `saas_market_panel`** (`283` annual + `101` `2026` `10-Q` + `295` benchmark across **`46 / 46` distinct `ticker_or_cohort`**) · **`9 / 9` `post_ai_archetypes`** (`54` balanced analogs) · `586` `orgs` (incl. `+11` W1 Ring 2D stewards) · `163` `milestones` (`16` Ring 2D + `16` Ring 2C) · **`594` Phase 11 digests** (`0` open-cards; **`4,177 / 4,177 = 100.0%` global local `.md`**) · [`phase11-coverage-inventory.md`](../audits/phase11-coverage-inventory.md) (**`0 / 8,648` `unfilled_gap`**, Pass `4cm`).
 
 ---
 
@@ -25,10 +25,12 @@
 
 | Pricing Model | Issuers | Annual Rows | `2026 10-Q` Rows | Exited Controls | Benchmark Rows (incl. `ZI/GTM`) |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| `per_seat` | `15` | `105` | `41` | `1` | `95` |
+| `per_seat` | `15` | `105` | `41` | `1` | `104` |
 | `hybrid_seat_usage` | `15` | `108` | `39` | `1` | `111` |
 | `usage_consumption` | `9` | `63` | `18` | `3` | `56` |
 | `outcome_based` | `1` | `7` | `3` | `0` | `7` |
+
+> *Benchmark-row reconciliation (`269 → 278 → 295`)*: Joining strictly by `ticker_or_cohort` yields `269` public-issuer benchmark rows (`per_seat = 95`); joining via `org_id` bridges ZoomInfo's `7` `GTM` rows and Zendesk's `2` `ZENDESK-AI` pivot rows (`per_seat = 104`, total `278` public-issuer rows), plus `2` private `INTERCOM-FIN` pivot rows and `15` aggregate cohort rows = `295` `benchmark_cohort` rows in `v_saas_benchmarks_and_pivots`.
 
 | `ndr_disclosure_status` (`v_saas_equilibrium_panel`, `n = 283`) | Issuer-Years | Share | Analytical Role |
 | :--- | :---: | :---: | :--- |
@@ -47,7 +49,7 @@
 | [`arch-embedded-transaction-rail`](#arch-embedded-transaction-rail) | `2026_2028` | `[5,5,2,5]` | yes | `47.99%` | `65.02%` | `0.00%` | `2.75` (`1–6`) | `3 / 3 / 0` |
 | [`arch-open-core-protocol-runtime`](#arch-open-core-protocol-runtime) | `2026_2028` | `[4,4,5,4]` | yes | `40.35%` | `52.12%` | `0.00%` | `3.08` (`1–6`) | `4 / 2 / 4` |
 | [`arch-human-trust-curated-network`](#arch-human-trust-curated-network) | `2028_2031` | `[4,4,3,5]` | yes | `2.17%` | `24.77%` | `0.00%` | `4.43` (`1–7`) | `4 / 2 / 0` |
-| [`arch-local-first-sovereign-owned`](#arch-local-first-sovereign-owned) | `2028_2031` | `[3,3,5,4]` | no | `0.00%` | `21.77%` | `0.00%` | `5.49` (`2–7`) | `5 / 1 / 4` |
+| [`arch-local-first-sovereign-owned`](#arch-local-first-sovereign-owned) | `2028_2031` | `[3,3,5,4]` | no | `0.00%` | `21.78%` | `0.00%` | `5.49` (`2–7`) | `5 / 1 / 4` |
 | [`arch-proprietary-data-system-of-record`](#arch-proprietary-data-system-of-record) | `2026_2028` | `[4,5,2,4]` | no | `0.00%` | `0.00%` | `0.00%` | `5.96` (`4–7`) | `4 / 2 / 1` |
 | [`arch-outcome-priced-vertical-agent`](#arch-outcome-priced-vertical-agent) | `2026_2028` | `[3,3,2,3]` | no | `0.00%` | `0.00%` | `0.00%` | `8.00` (`8–8`) | `3 / 3 / 0` |
 | [`arch-thin-ai-wrapper-crud-control`](#arch-thin-ai-wrapper-crud-control) | `2026_2028` | `[1,1,1,1]` | no | `0.00%` | `0.00%` | `100.00%` | `9.00` (`9–9`) | `1 / 5 / 0` |
@@ -542,7 +544,7 @@
 
 - **ID**: `arch-local-first-sovereign-owned` · **Class**: `local_first_sovereign_owned` · **Negative Control**: `false` · **Horizon**: `2028_2031` · **Tier**: `E4_EMPIRICAL_FORENSIC`
 - **4 Scored Axes + Derived Insulation**: `exposure=3` → **`code_insulation=3`** (`= 6 - exposure`) · `non_code_moat=3` · `ownership_resilience=5` · `cac_defensibility=4`
-- **Exact SMAA (`N = 969`) & Pareto**: `paretoOptimal=false` · `P(#1)=0.00%` · `P(Top-3)=21.77%` · `P(#9)=0.00%` · `meanRank=5.49` (`2–7`) · Dominated by: `arch-open-core-protocol-runtime` · Dominates: `arch-outcome-priced-vertical-agent`, `arch-thin-ai-wrapper-crud-control`
+- **Exact SMAA (`N = 969`) & Pareto**: `paretoOptimal=false` · `P(#1)=0.00%` · `P(Top-3)=21.78%` · `P(#9)=0.00%` · `meanRank=5.49` (`2–7`) · Dominated by: `arch-open-core-protocol-runtime` · Dominates: `arch-outcome-priced-vertical-agent`, `arch-thin-ai-wrapper-crud-control`
 - **Distribution**: Developer and power-user word-of-mouth, open-format community ecosystems, self-hosted repositories, and privacy-sensitive SMB/prosumer direct downloads.
 - **Monetization & Ownership**: One-time perpetual binary license, BYO-key local inference, or optional end-to-end encrypted sync add-on with offline-readable files surviving vendor exit.
 - **Linked Rings (`4`)**: `1A`, `2C`, `2D`, `3C` · **Linked Blockers (`3`)**: `blk/liability-insurability-trust`, `blk/wave3-privacy-telemetry`, `blk/ood-algorithmic-novelty`

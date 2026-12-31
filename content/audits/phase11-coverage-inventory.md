@@ -1507,14 +1507,14 @@
 | Entity ID | file_present_and_size | compliance_banner | portability_and_encoding | drift_and_hygiene_clean | index_linked |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `content/software/README.md` | 41,965 B | Academic + Non-Investment-Advice banner | clean | clean | self-index (10 docs + 16 ms + inv) |
-| `content/software/saas-panel-and-archetypes-catalog.md` | 111,655 B | Academic + Non-Investment-Advice banner | clean | clean | content/software/README.md |
+| `content/software/saas-panel-and-archetypes-catalog.md` | 112,105 B | Academic + Non-Investment-Advice banner | clean | clean | content/software/README.md |
 | `content/software/sec-edgar-public-saas-panel.md` | 18,556 B | Academic + Non-Investment-Advice banner | clean | clean | content/software/README.md |
 | `content/software/saas-retention-valuation-and-pricing-pivots.md` | 17,996 B | Academic + Non-Investment-Advice banner | clean | clean | content/software/README.md |
 | `content/software/ai-micro-saas-oversupply-and-churn.md` | 17,931 B | Academic + Non-Investment-Advice banner | clean | clean | content/software/README.md |
 | `content/software/build-vs-buy-and-incumbent-moats.md` | 30,215 B | Academic + Non-Investment-Advice banner | clean | clean | content/software/README.md |
 | `content/software/local-first-sovereign-software-resurgence.md` | 32,441 B | Academic + Non-Investment-Advice banner | clean | clean | content/software/README.md |
 | `content/software/post-ai-product-archetype-matrix.md` | 39,344 B | Academic + Non-Investment-Advice banner | clean | clean | content/software/README.md |
-| `content/software/build-now-for-2030-timing-framework.md` | 45,948 B | Academic + Non-Investment-Advice banner | clean | clean | content/software/README.md |
+| `content/software/build-now-for-2030-timing-framework.md` | 45,959 B | Academic + Non-Investment-Advice banner | clean | clean | content/software/README.md |
 | `content/software/post-ai-software-equilibrium-and-strategy.md` | 41,478 B | Academic + Non-Investment-Advice banner | clean | clean | content/software/README.md |
-| `content/software/preregistered-software-saas-forecasts.md` | 22,286 B | Academic + Non-Investment-Advice banner | clean | clean | content/software/README.md |
+| `content/software/preregistered-software-saas-forecasts.md` | 22,341 B | Academic + Non-Investment-Advice banner | clean | clean | content/software/README.md |
 

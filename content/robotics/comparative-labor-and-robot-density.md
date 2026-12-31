@@ -1,6 +1,6 @@
 # Comparative Labor Markets, Repetitive-Sector Employment & Industrial Robot Density (`US / CN / EU / DE / JP / KR`, `2015–2026`)
 
-> **Ring 2B · Paper VI · Step `P5.04` (`[DATA]`)** · Built directly from canonical SQLite (`dist/ai-research.sqlite`, `87,102` rows, `86` SQL views / `87` JSON exports, View `#52 v_comparative_labor_and_robot_density`, Adapter `#46 labor-unemployment`).
+> **Ring 2B · Paper VI · Step `P5.04` (`[DATA]`)** · Built directly from canonical SQLite (`dist/ai-research.sqlite`, `87,105` rows, `86` SQL views / `87` JSON exports, View `#52 v_comparative_labor_and_robot_density`, Adapter `#46 labor-unemployment`).
 > **Non-Investment-Advice & Academic Scope**: All labor, wage, and robotics deployment figures are derived from public statistical agencies (`FRED`, `BLS`, `Eurostat`, `OECD`, `ILOSTAT`, `World Bank`) and published `IFR` World Robotics press releases. Zero pooled cross-country grand means are reported.
 
 ---

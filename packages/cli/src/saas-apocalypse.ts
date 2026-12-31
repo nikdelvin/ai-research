@@ -100,6 +100,7 @@ export interface ClusteredOlsResult {
   readonly coefficients: readonly OlsCoefficient[]
   readonly ruleOfXRatio: number | null
   readonly perSeatDiscountPct: number | null
+  readonly didSeatDiscountPct: number | null
 }
 
 export interface WithinIssuerCohortDid {
@@ -871,9 +872,11 @@ export const fitClusteredOls = (
   const yoyCoef = coefficients.find((c) => c.name === 'yoy_growth_pct')?.estimate
   const fcfCoef = coefficients.find((c) => c.name === 'fcf_margin_pct')?.estimate
   const seatCoef = coefficients.find((c) => c.name === 'is_per_seat')?.estimate
+  const didSeatCoef = coefficients.find((c) => c.name === 'seat_x_ai_era')?.estimate
   const ruleOfXRatio =
-    yoyCoef !== undefined && fcfCoef !== undefined && Math.abs(fcfCoef) > 1e-9 ? round(yoyCoef / fcfCoef, 4) : null
+    yoyCoef !== undefined && fcfCoef !== undefined && yoyCoef > 0 && fcfCoef > 0 ? round(yoyCoef / fcfCoef, 4) : null
   const perSeatDiscountPct = seatCoef !== undefined ? round((Math.exp(seatCoef) - 1) * 100, 2) : null
+  const didSeatDiscountPct = didSeatCoef !== undefined ? round((Math.exp(didSeatCoef) - 1) * 100, 2) : null
 
   return {
     label,
@@ -884,7 +887,8 @@ export const fitClusteredOls = (
     adjR2: round(adjR2, 4),
     coefficients,
     ruleOfXRatio,
-    perSeatDiscountPct
+    perSeatDiscountPct,
+    didSeatDiscountPct
   }
 }
 
@@ -2032,7 +2036,7 @@ export const formatSaasApocalypseReport = (report: SaasApocalypseReport): string
     'M1 — Pricing-Cohort Regime Shifts (ex_PLTR where noted):',
     `  AI-era exact NDR: per_seat ${ndrTest.medianA}% (n=${ndrTest.nA}) vs non_seat ${ndrTest.medianB}% (n=${ndrTest.nB}) | MW-U z=${ndrTest.z}, p=${ndrTest.pValueTwoSided} (paired exact NDR n=${report.ndrDisclosureAttrition.pairedExactNdrIssuersTotal} underpowered)`,
     `  Clustered OLS ln(EV/NTM) AI-era+YearFE (n=${olsAi.n}, G=${olsAi.clusterCount}): R2=${olsAi.r2}, Rule-of-X=${olsAi.ruleOfXRatio}x, beta_per_seat=${seatAi?.estimate} (${olsAi.perSeatDiscountPct}%, p=${seatAi?.pValueNormal})`,
-    `  Clustered OLS pre-AI (n=${olsPre.n}, G=${olsPre.clusterCount}): R2=${olsPre.r2}, beta_per_seat=${seatPre?.estimate} (p=${seatPre?.pValueNormal}) | Pooled DiD seat×ai=${didTerm?.estimate} (p=${didTerm?.pValueNormal})`,
+    `  Clustered OLS pre-AI (n=${olsPre.n}, G=${olsPre.clusterCount}): R2=${olsPre.r2}, beta_per_seat=${seatPre?.estimate} (p=${seatPre?.pValueNormal}) | Pooled DiD seat×ai=${didTerm?.estimate} (${report.clusteredOlsModels.pooledDidExPltr.didSeatDiscountPct}%, p=${didTerm?.pValueNormal})`,
     `  GAAP CAC payback: per_seat ${cacSeat.medianA}->${cacSeat.medianB} mo (p=${cacSeat.pValueTwoSided}); non_seat_ex_pltr ${cacNonSeat.medianA}->${cacNonSeat.medianB} mo (p=${cacNonSeat.pValueTwoSided}); AI-era gap p=${cacGap.pValueTwoSided}`,
     '',
     'M2 — CES/Baumol Elasticity & Attention-Congestion Calibration:',

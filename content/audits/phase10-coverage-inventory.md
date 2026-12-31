@@ -1141,6 +1141,6 @@
 | `content/software/monetization-and-subscription-transitions.md` | 34,293 B | Academic + Non-Investment-Advice banner | clean | clean | content/software/README.md |
 | `content/software/digital-ownership-revocation-and-law.md` | 37,812 B | Academic + Non-Investment-Advice banner | clean | clean | content/software/README.md |
 | `content/software/release-cycle-compression-1969-2026.md` | 50,810 B | Academic + Non-Investment-Advice banner | clean | clean | content/software/README.md |
-| `content/software/software-survival-and-ownership-regimes.md` | 35,703 B | Academic + Non-Investment-Advice banner | clean | clean | content/software/README.md |
-| `content/software/historical-laws-of-software-longevity.md` | 53,209 B | Academic + Non-Investment-Advice banner | clean | clean | content/software/README.md |
+| `content/software/software-survival-and-ownership-regimes.md` | 35,714 B | Academic + Non-Investment-Advice banner | clean | clean | content/software/README.md |
+| `content/software/historical-laws-of-software-longevity.md` | 53,232 B | Academic + Non-Investment-Advice banner | clean | clean | content/software/README.md |
 
