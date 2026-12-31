@@ -148,7 +148,7 @@ export const LENSES: readonly LensEntry[] = [
     ringLabel: 'Rings 2 & 3A',
     paper: 'Papers III–IV',
     stepId: 'P12.07',
-    status: 'planned',
+    status: 'live',
     hook: 'Grid queues, 19-node SPOF DAG, SPV debt, and sovereign headroom.',
     primaryViews: ['v_macro_debt_reconsolidation', 'v_long_duree_ring3_synthesis', 'v_spof_blast_radius'],
     featureDir: 'src/features/macro/'

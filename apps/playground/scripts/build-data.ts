@@ -3,6 +3,7 @@ import { join } from 'node:path'
 import { buildCorporaData } from '../src/data/builders/corpora.ts'
 import { buildEconomicsData } from '../src/data/builders/economics.ts'
 import { buildLineageData } from '../src/data/builders/lineage.ts'
+import { buildMacroData } from '../src/data/builders/macro.ts'
 import { buildOverviewData, buildSearchIndexData } from '../src/data/builders/overview.ts'
 import { buildProgressData } from '../src/data/builders/progress.ts'
 import {
@@ -30,6 +31,7 @@ const main = (): void => {
   const economics = buildEconomicsData()
   const timeline = buildTimelineData()
   const corpora = buildCorporaData()
+  const macro = buildMacroData()
 
   cleanStaleTimelineShards()
 
@@ -41,6 +43,7 @@ const main = (): void => {
     writeGeneratedSlice(GENERATED_DATA_DIR, 'economics.json', economics),
     writeGeneratedSlice(GENERATED_DATA_DIR, 'timeline.json', timeline.core),
     writeGeneratedSlice(GENERATED_DATA_DIR, 'corpora.json', corpora),
+    writeGeneratedSlice(GENERATED_DATA_DIR, 'macro.json', macro),
     ...timeline.shards.map((shard) =>
       writeGeneratedSlice(PUBLIC_TIMELINE_DATA_DIR, `sources-${shard.shardIndex}.json`, shard)
     )

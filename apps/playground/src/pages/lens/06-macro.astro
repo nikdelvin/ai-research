@@ -1,0 +1,121 @@
+---
+import CounterEvidenceDrawer, { type CounterEvidenceBullet } from '@components/CounterEvidenceDrawer.astro'
+import LensFooterNav from '@components/LensFooterNav.astro'
+import LensHeader from '@components/LensHeader.astro'
+import LensKpiStrip, { type KpiCardItem } from '@components/LensKpiStrip.astro'
+import { getAdjacentLenses, getLensBySlug } from '@config/lenses'
+import type { MacroPayload } from '@data/builders/macro'
+import type { OverviewPayload, SearchIndexPayload } from '@data/builders/overview'
+import macroJson from '@data/generated/macro.json'
+import overviewJson from '@data/generated/overview.json'
+import searchIndexJson from '@data/generated/search-index.json'
+import { MacroBelowFoldDeck } from '@features/macro/MacroBelowFoldDeck'
+import { MacroHeroDeck } from '@features/macro/MacroHeroDeck'
+import HudLayout from '@layouts/HudLayout.astro'
+
+const overview = overviewJson as unknown as OverviewPayload
+const searchIndex = searchIndexJson as unknown as SearchIndexPayload
+const macro = macroJson as unknown as MacroPayload
+const lens = getLensBySlug('06-macro')
+const adjacent = getAdjacentLenses('/lens/06-macro')
+const m = macro.meta
+const fh = macro.capital.fiveHyperscalers
+const cnDom2026Q2 = macro.geopolitics.china.chipPanel.find((c) => c.quarter === m.latestCompleteChipQuarter)
+const peak2026Cape = macro.capital.bubbles.shillerAnchors.find((a) => a.period === '2026-08')
+
+const kpis: readonly KpiCardItem[] = [
+  {
+    label: 'Active / Planned DC',
+    value: `${m.dcActiveFacilityGw.toFixed(1)} / ${m.dcPlannedGw.toFixed(1)} GW`,
+    subLabel: `${m.dcCount} sites · $${(m.dcPlannedCapexUsdB / 1000).toFixed(2)}T · ${m.txUsSwSharePct.toFixed(0)}% TX+SW`,
+    sourceTag: 'v_datacenter_pipeline',
+    accent: 'primary'
+  },
+  {
+    label: '5-Hyperscaler T4 Debt',
+    value: `$${(fh.tier4NominalUsdB / 1000).toFixed(2)}T / ${fh.tier4NominalToEbitda.toFixed(2)}×`,
+    subLabel: `+$${m.netOffBsPoolUsdB.toFixed(1)}B net off-BS · SBC-FCF -$${Math.abs(fh.ttmSbcAdjustedFcfUsdB).toFixed(1)}B`,
+    sourceTag: 'macro-audit',
+    accent: 'warning'
+  },
+  {
+    label: 'Shiller CAPE Peak',
+    value: `${peak2026Cape?.cape?.toFixed(2) ?? '41.09'} / #2`,
+    subLabel: `2026-08 · 7.0% below 1999 · ICT ${macro.capital.demand.anchors.ictPctGdp.toFixed(2)}%`,
+    sourceTag: 'v_equity_valuation_cycles',
+    accent: 'error'
+  },
+  {
+    label: 'China Domestic H100e',
+    value: `${m.chinaDomesticMultiple?.toFixed(2) ?? '25.99'}× / ${cnDom2026Q2?.cnDomGlobalPct.toFixed(1) ?? '3.7'}%`,
+    subLabel: `2024-Q1→${m.latestCompleteChipQuarter} · ${m.chinaModelsIn165Plus} CN in ECI 165+`,
+    sourceTag: 'analyze:china-stack',
+    accent: 'secondary'
+  }
+]
+
+const caveats: readonly CounterEvidenceBullet[] = [
+  {
+    label: 'SPV/AUM non-additivity & 2000 contrast',
+    anchor: `$${m.netOffBsPoolUsdB.toFixed(1)}B net contingent vs. $${(m.grossInsurerChannelUsdB / 1000).toFixed(2)}T/$${(m.grossPcDcChannelUsdB / 1000).toFixed(2)}T gross channel; 9 GAAP loops vs. Lucent/Nortel`,
+    impact: 'Pooling AUM inflates leverage; 2026 structures are disclosed, not secret side letters.'
+  },
+  {
+    label: 'Right-censored AI bubble & OCF fortress',
+    anchor: `Ongoing 2026+ cycle; $${fh.ttmOcfUsdB.toFixed(1)}B 5-firm OCF; NVDA ${macro.capital.nvidiaStandalone.trailingPe.toFixed(1)}× P/E`,
+    impact: 'Credit-default severity is unresolved; cash-flow fortresses break classic CLEC analogs.'
+  },
+  {
+    label: 'Patience confounder & partial chip panel',
+    anchor: `Meta ${macro.capital.patience.summary.metaRaisedShare.metaCount}/${macro.capital.patience.summary.metaRaisedShare.totalRaised} = ${macro.capital.patience.summary.metaRaisedShare.sharePct}% raised events; 2026-Q3/Q4 only 2/1 vendors`,
+    impact: 'Small-sample concentration and incomplete quarters distort headline trends if unmasked.'
+  },
+  {
+    label: 'Unpooled macro & China pricing quarantine',
+    anchor: `pooled*=null; ${m.chinaQuarantinedPricingRows} free/sentinel prices excluded; ${m.chinaModelsIn165Plus} CN in ECI 165+`,
+    impact: 'Headline defense ($954B) dwarfs dedicated AI ($17.7B); open-weight margins trail peak frontier.'
+  },
+  {
+    label: 'Apprenticeship flow-vs-stock & scientific lag',
+    anchor: `Indeed ${macro.geopolitics.apprenticeship.flow.indeedSwPeakToLatestPct?.toFixed(1) ?? '—'}% vs. CPS +${macro.geopolitics.apprenticeship.stockAndWages.blsCps11bAge20_24SwDevDeltaPp ?? '—'}pp; academic AI ${macro.geopolitics.metascience.globalAcademicAi2017Pct?.toFixed(1) ?? '—'}%→0%; ${macro.geopolitics.metascience.ecologicalTier4AutonomousCount}/${macro.geopolitics.metascience.ecologicalScientificDiscoveryCount} Tier-4`,
+    impact: 'Hiring-cycle compression precedes structural displacement; autonomous discovery remains unverified.'
+  }
+]
+
+const thesis = `${m.dcPlannedGw.toFixed(1)} GW DC pipeline meets ${m.spofCount} SPOFs, $${(fh.tier4NominalUsdB / 1000).toFixed(2)}T Tier-4 hyperscaler debt, ${peak2026Cape?.cape?.toFixed(2) ?? '41.09'} CAPE peak, and ${m.chinaDomesticMultiple?.toFixed(2) ?? '25.99'}× China domestic H100e.`
+---
+
+<HudLayout
+  title={`${lens?.shortTitle ?? '06 Macro'} · ${lens?.title ?? 'Infra, SPOFs, Credit & Long-Durée Macro'} — AI Research Observatory`}
+  description={lens?.hook ?? 'Grid queues, 19-node SPOF DAG, SPV debt, and sovereign headroom.'}
+  ringLabel={lens?.ringLabel ?? 'Rings 2 & 3A'}
+  activeTitle={lens?.shortTitle ?? '06 Macro'}
+  totalRows={overview.totalRows}
+  lensCount={overview.lensCards.length}
+  searchIndex={searchIndex}
+>
+  <LensHeader
+    ringLabel={lens?.ringLabel ?? 'Rings 2 & 3A'}
+    title={lens?.title ?? 'Infra, SPOFs, Credit & Long-Durée Macro'}
+    thesis={thesis}
+    paper={lens?.paper ?? 'Papers III–IV'}
+    views={[
+      'v_macro_debt_reconsolidation',
+      'v_long_duree_ring3_synthesis',
+      'v_spof_blast_radius',
+      'v_china_parallel_stack_audit'
+    ]}
+    status="live"
+    stepId="P12.07"
+  />
+
+  <LensKpiStrip items={kpis} />
+
+  <MacroHeroDeck client:load data={macro} />
+
+  <MacroBelowFoldDeck client:visible data={macro} />
+
+  <CounterEvidenceDrawer bullets={caveats} scopeNotice={m.academicDisclaimer} />
+
+  <LensFooterNav prev={adjacent.prev} next={adjacent.next} />
+</HudLayout>
