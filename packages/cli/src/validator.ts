@@ -1,7 +1,12 @@
 import { createHash } from 'node:crypto'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { PHASE10_LICENSE_OVERRIDES, PHASE10_VERBATIM_OPEN_CARD_URLS } from '@ai-research/pipeline'
+import {
+  PHASE10_LICENSE_OVERRIDES,
+  PHASE10_VERBATIM_OPEN_CARD_URLS,
+  PHASE11_LICENSE_OVERRIDES,
+  PHASE11_VERBATIM_OPEN_CARD_URLS
+} from '@ai-research/pipeline'
 import {
   DATASET_MANIFEST,
   type DatasetTableName,
@@ -27162,6 +27167,718 @@ export const validateDataset = (rootDir: string): ValidationReport => {
         location: loaded.saas_market_panel.filePath,
         message: 'Pass 4cl P11.09 prerequisite non-regression violation: Ring 2D/2C table count changed unexpectedly'
       })
+    }
+  }
+
+  // Pass 4cm: Consolidated Phase 11 (Ring 2D — Paper XI) Wave 1-4 Spine, Dossier, Coupling & Universal Provenance Locks
+  const p4cmSources = parsed.sources.filter((r) => typeof r.source_id === 'string' && r.source_id.startsWith('src-p11'))
+  if (p4cmSources.length > 0 || (parsed.saas_market_panel.length >= 679 && parsed.post_ai_archetypes.length === 9)) {
+    const p4cmLowerHexShaRe = /^[0-9a-f]{64}$/
+    const p4cmRepeatedShaRe = /^(.)\1{63}$/
+    const p4cmBashDollarRe = /(?:^|[\s(])[+-]?\.\d+[BMKT]\b/
+    const p4cmLocalUriRe = /file:\/\/\/(?:Users|home)\//i
+    const p4cmAdviceRe =
+      /\b(?:buy rating|price target|strong buy|sell recommendation|outperform rating|underperform rating|guaranteed return|stock pick|portfolio recommendation)\b|(?<!\b(?:not|never|no|nor)\s+)(?<!\b(?:financial|trading)\s+or\s+)(?<!non-)(?<!\binvestment advice\*{0,2},\s+)\b(?:financial|investment)\s+advice\b/i
+    const p4cmGenericHubPaths = new Set(['', '/', '/press', '/press/', '/investors', '/investors/'])
+    const p4cmOpenCardIds = new Set(Object.keys(PHASE11_VERBATIM_OPEN_CARD_URLS))
+    const p4cmWaf403NullShaIds = new Set([
+      'src-p1109-ca-ab1921-bill',
+      'src-p1109-mc-14145-vscode-2030',
+      'src-p1109-mc-20039-adobe-figma-2024',
+      'src-p1109-mc-47028-agent-pi-breach'
+    ])
+    const p4cmAddedOrgIds = [
+      'benchmarkit',
+      'bessemer-venture-partners',
+      'chartmogul',
+      'confluent',
+      'crowdstrike',
+      'esma',
+      'freshworks',
+      'klarna',
+      'menlo-ventures',
+      'n8n',
+      'product-hunt',
+      'sapphire-ventures',
+      'supabase',
+      'us-gsa-fedramp',
+      'veeva',
+      'zoominfo',
+      'zscaler'
+    ] as const
+    const p4cmExpectedCikOrgs = new Set([
+      'confluent',
+      'crowdstrike',
+      'freshworks',
+      'klarna',
+      'veeva',
+      'zoominfo',
+      'zscaler'
+    ])
+    const p4cmCohortAnchorTickers = new Set([
+      'BVP-EMCLOUD',
+      'BENCHMARKIT-PRIVATE-SAAS',
+      'KEYBANC-SAPPHIRE-PRIVATE-SAAS',
+      'GTM',
+      'INTERCOM-FIN',
+      'ZENDESK-AI'
+    ])
+    const p4cmLayer6SpofIds = new Set([
+      'dexterous-tactile-hands',
+      'ndfeb-rare-earth-magnets',
+      'precision-robot-actuators'
+    ])
+    const p4cmMechMarginalId = 'mech-marginal-code-collapse-saas-oversupply-loop'
+    const p4cmMechOwnershipId = 'mech-digital-ownership-erosion-sovereign-software-backlash'
+    const p4cmCoupledBlockers = new Set([
+      'blk/liability-insurability-trust',
+      'blk/static-data-exhaustion',
+      'blk/verification-gap'
+    ])
+    const p4cmRequiredSteps = Array.from({ length: 9 }, (_, idx) => `P11.${String(idx + 1).padStart(2, '0')}`)
+    const p4cmRing2dFiles = [
+      'content/software/README.md',
+      'content/software/saas-panel-and-archetypes-catalog.md',
+      'content/software/sec-edgar-public-saas-panel.md',
+      'content/software/saas-retention-valuation-and-pricing-pivots.md',
+      'content/software/ai-micro-saas-oversupply-and-churn.md',
+      'content/software/build-vs-buy-and-incumbent-moats.md',
+      'content/software/local-first-sovereign-software-resurgence.md',
+      'content/software/post-ai-product-archetype-matrix.md',
+      'content/software/build-now-for-2030-timing-framework.md',
+      'content/software/post-ai-software-equilibrium-and-strategy.md',
+      'content/software/preregistered-software-saas-forecasts.md'
+    ] as const
+
+    const p4cmHasCtrlChar = (text: string): boolean => {
+      for (let i = 0; i < text.length; i += 1) {
+        const code = text.charCodeAt(i)
+        if ((code >= 0 && code <= 8) || code === 11 || code === 12 || (code >= 14 && code <= 31)) {
+          return true
+        }
+      }
+      return false
+    }
+
+    const p4cmSourceById = new Map<string, ParsedRow>()
+    const p4cmUrlOwners = new Map<string, string[]>()
+    for (const row of parsed.sources) {
+      const sid = typeof row.source_id === 'string' ? row.source_id : ''
+      if (sid) p4cmSourceById.set(sid, row)
+      const url = typeof row.canonical_url === 'string' ? row.canonical_url : ''
+      if (!url) continue
+      const arr = p4cmUrlOwners.get(url) ?? []
+      arr.push(sid || '?')
+      p4cmUrlOwners.set(url, arr)
+    }
+
+    // Guard 4: Universal src-p11* provenance, 0 open-cards / 594 digests split, hub-URL, SHA & W2 FSL license fix
+    // Note: local_path === null stays valid for non-src-p11* rows (pipeline.test.ts:395 & Phases 12-13).
+    for (const row of p4cmSources) {
+      const sid = String(row.source_id ?? '?')
+      const loc = `${loaded.sources.filePath}#${sid}`
+      const url = typeof row.canonical_url === 'string' ? row.canonical_url : ''
+      const owners = p4cmUrlOwners.get(url) ?? []
+      if (owners.length > 1) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4cm Phase 11 provenance violation: duplicate canonical_url "${url}" shared by ${owners.join(', ')}`
+        })
+      }
+      try {
+        const parsedUrl = new URL(url)
+        if (p4cmGenericHubPaths.has(parsedUrl.pathname.trim().toLowerCase())) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message: `Pass 4cm Phase 11 provenance violation: bare-root canonical_url "${url}"`
+          })
+        }
+      } catch {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4cm Phase 11 provenance violation: invalid canonical_url "${url}"`
+        })
+      }
+      const mode = String(row.storage_mode ?? '')
+      const spdx = String(row.license_spdx ?? '')
+      const localPath = typeof row.local_path === 'string' ? row.local_path : ''
+      if (mode === 'metadata_only') {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4cm Phase 11 provenance violation: storage_mode="metadata_only" regression on "${sid}"`
+        })
+      } else if (p4cmOpenCardIds.has(sid)) {
+        if (
+          mode !== 'full_markdown_snapshot' ||
+          !PERMISSIVE_SNAPSHOT_SET.has(spdx) ||
+          !localPath.startsWith('content/sources/open-cards/')
+        ) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message: `Pass 4cm Phase 11 open-card split violation on "${sid}": mode="${mode}", spdx="${spdx}", local_path="${localPath}"`
+          })
+        }
+      } else if (mode !== 'structured_digest_only' || !localPath.startsWith('content/sources/digests/')) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4cm Phase 11 digest split violation on "${sid}": mode="${mode}", local_path="${localPath}"`
+        })
+      }
+      const expectedSpdx = Object.hasOwn(PHASE11_LICENSE_OVERRIDES, sid) ? PHASE11_LICENSE_OVERRIDES[sid] : undefined
+      if (expectedSpdx !== undefined && spdx !== expectedSpdx) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4cm Phase 11 license regression on "${sid}": expected "${expectedSpdx}", got "${spdx}"`
+        })
+      }
+      if (spdx === 'All-Rights-Reserved-Metadata-Only') {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4cm Phase 11 license downgrade violation on "${sid}": fallback "All-Rights-Reserved-Metadata-Only" is forbidden on Phase 11 sources`
+        })
+      }
+      if (row.content_sha256 !== null && row.content_sha256 !== undefined) {
+        if (typeof row.content_sha256 !== 'string' || !p4cmLowerHexShaRe.test(row.content_sha256)) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message: `Pass 4cm Phase 11 SHA-256 format violation: "${sid}" requires lowercase 64-hex content_sha256`
+          })
+        } else {
+          if (p4cmRepeatedShaRe.test(row.content_sha256)) {
+            errors.push({
+              pass: 'policy',
+              table: 'sources',
+              location: loc,
+              message: `Pass 4cm Phase 11 repeated-char SHA violation on "${sid}"`
+            })
+          }
+          const syntheticHash = createHash('sha256')
+            .update(
+              JSON.stringify({
+                canonical_url: row.canonical_url,
+                source_kind: row.source_kind,
+                title: row.title,
+                authors_or_org: row.authors_or_org,
+                published_at: row.published_at
+              })
+            )
+            .digest('hex')
+          if (row.content_sha256 === syntheticHash) {
+            errors.push({
+              pass: 'policy',
+              table: 'sources',
+              location: loc,
+              message:
+                'Pass 4cm Phase 11 zero-synthetic-JSON-SHA guard violation: content_sha256 matches synthetic JSON.stringify metadata hash'
+            })
+          }
+        }
+      }
+    }
+
+    // Guard 5: Honest 4-ID WAF-403 null-SHA boundary & 214/214 complete OpenAlex count+velocity (gated on >= 550 src-p11*)
+    if (p4cmSources.length >= 550) {
+      for (const row of p4cmSources) {
+        const sid = String(row.source_id ?? '?')
+        const loc = `${loaded.sources.filePath}#${sid}`
+        if (
+          (row.content_sha256 === null || row.content_sha256 === undefined) &&
+          !p4cmWaf403NullShaIds.has(sid)
+        ) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message: `Pass 4cm Phase 11 WAF-403 null-SHA boundary violation: unallowlisted null content_sha256 on "${sid}"`
+          })
+        }
+        if (
+          row.source_kind === 'paper' &&
+          (row.citation_count === null ||
+            row.citation_count === undefined ||
+            row.citation_velocity_per_yr === null ||
+            row.citation_velocity_per_yr === undefined)
+        ) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message: `Pass 4cm Phase 11 OpenAlex citation/velocity violation: paper "${sid}" requires both non-null citation_count and citation_velocity_per_yr`
+          })
+        }
+      }
+    }
+
+    // Guards 1-3: Gated on full Ring 2D spine (saas_market_panel >= 679 && post_ai_archetypes === 9)
+    if (parsed.saas_market_panel.length >= 679 && parsed.post_ai_archetypes.length === 9) {
+      // Guard 1: Wave 1 Ring 2D spine (17/17 orgs, >=16 milestones across 5/5 epochs & 9/9 steps & 9/9 archetypes, 9/9 linked findings)
+      const p4cmReferencedOrgs = new Set<string>()
+      for (const row of parsed.saas_market_panel) {
+        if (typeof row.org_id === 'string' && row.org_id.length > 0) p4cmReferencedOrgs.add(row.org_id)
+      }
+
+      const p4cmMilestones = parsed.milestones.filter(
+        (m) => typeof m.source_id === 'string' && m.source_id.startsWith('src-p11')
+      )
+      if (p4cmMilestones.length < 16) {
+        errors.push({
+          pass: 'policy',
+          table: 'milestones',
+          location: loaded.milestones.filePath,
+          message: `Pass 4cm Wave 1 milestones violation: expected >= 16 Ring 2D milestones, got ${p4cmMilestones.length}`
+        })
+      }
+      const p4cmEpochs = new Set<string>()
+      const p4cmStepPrefixesPresent = new Set<string>()
+      const p4cmCoveredArchetypes = new Set<string>()
+      const p4cmArchetypeIds = new Set(parsed.post_ai_archetypes.map((a) => String(a.id ?? '')))
+      const p4cmFigureIds = new Set(parsed.key_figures.map((x) => String(x.id ?? '')))
+      const p4cmPlatformIds = new Set(parsed.robot_platforms.map((x) => String(x.id ?? '')))
+      const p4cmEmbodiedIds = new Set(parsed.embodied_models.map((x) => String(x.id ?? '')))
+      const p4cmLongWaveIds = new Set(parsed.long_waves.map((x) => String(x.id ?? '')))
+      const p4cmBrainIds = new Set(parsed.brain_subsystems.map((x) => String(x.id ?? '')))
+      const p4cmLoopIds = new Set(parsed.neuromodulatory_loops.map((x) => String(x.id ?? '')))
+      const p4cmCaseIds = new Set(parsed.niche_construction_equilibria.map((x) => String(x.case_id ?? '')))
+      const p4cmPseIds = new Set(parsed.policy_social_events.map((x) => String(x.event_id ?? '')))
+
+      for (const m of p4cmMilestones) {
+        const eid = String(m.event_id ?? '?')
+        const mLoc = `${loaded.milestones.filePath}#${eid}`
+        const sid = String(m.source_id ?? '')
+        const mSrc = p4cmSourceById.get(sid)
+        if (!mSrc || typeof mSrc.content_sha256 !== 'string' || !p4cmLowerHexShaRe.test(mSrc.content_sha256)) {
+          errors.push({
+            pass: 'policy',
+            table: 'milestones',
+            location: mLoc,
+            message: `Pass 4cm Wave 1 milestones provenance violation: "${eid}" requires SHA-verified source "${sid}"`
+          })
+        }
+        const matchPrefix = sid.match(/^(src-p11\d{2}-)/)
+        if (matchPrefix?.[1]) p4cmStepPrefixesPresent.add(matchPrefix[1])
+        if (typeof m.epoch_id === 'string' && m.epoch_id.length > 0) p4cmEpochs.add(m.epoch_id)
+        const linked = Array.isArray(m.linked_entity_ids)
+          ? m.linked_entity_ids.filter((v): v is string => typeof v === 'string' && v.trim().length > 0)
+          : []
+        if (linked.length === 0) {
+          errors.push({
+            pass: 'policy',
+            table: 'milestones',
+            location: mLoc,
+            message: `Pass 4cm Wave 1 milestones violation: "${eid}" requires >= 1 linked_entity_ids`
+          })
+        }
+        const bleed = linked.filter(
+          (id) =>
+            p4cmFigureIds.has(id) ||
+            p4cmPlatformIds.has(id) ||
+            p4cmEmbodiedIds.has(id) ||
+            p4cmLayer6SpofIds.has(id) ||
+            p4cmLongWaveIds.has(id) ||
+            p4cmBrainIds.has(id) ||
+            p4cmLoopIds.has(id) ||
+            p4cmCaseIds.has(id) ||
+            p4cmPseIds.has(id)
+        )
+        if (bleed.length > 0) {
+          errors.push({
+            pass: 'policy',
+            table: 'milestones',
+            location: mLoc,
+            message: `Pass 4cm Wave 1 milestones isolation violation: "${eid}" bleeds Phase 2-10 entity ID(s) ${JSON.stringify(bleed)}`
+          })
+        }
+        for (const id of linked) {
+          if (p4cmArchetypeIds.has(id)) p4cmCoveredArchetypes.add(id)
+          p4cmReferencedOrgs.add(id)
+        }
+        for (const field of ['title', 'summary'] as const) {
+          const val = typeof m[field] === 'string' ? m[field] : ''
+          if (
+            p4cmAdviceRe.test(val) ||
+            p4cmBashDollarRe.test(val) ||
+            p4cmLocalUriRe.test(val) ||
+            val.includes('\uFFFD') ||
+            p4cmHasCtrlChar(val)
+          ) {
+            errors.push({
+              pass: 'policy',
+              table: 'milestones',
+              location: `${mLoc}.${field}`,
+              message: `Pass 4cm Wave 1 milestones hygiene violation in "${eid}.${field}"`
+            })
+          }
+        }
+      }
+      if (p4cmEpochs.size < 5) {
+        errors.push({
+          pass: 'policy',
+          table: 'milestones',
+          location: loaded.milestones.filePath,
+          message: `Pass 4cm Wave 1 milestones epoch violation: expected 5/5 distinct epochs, got ${p4cmEpochs.size}`
+        })
+      }
+      for (let i = 1; i <= 9; i += 1) {
+        const prefix = `src-p11${String(i).padStart(2, '0')}-`
+        if (!p4cmStepPrefixesPresent.has(prefix)) {
+          errors.push({
+            pass: 'policy',
+            table: 'milestones',
+            location: loaded.milestones.filePath,
+            message: `Pass 4cm Wave 1 milestones step violation: missing milestone anchored to "${prefix}*"`
+          })
+        }
+      }
+      if (p4cmCoveredArchetypes.size < 9) {
+        errors.push({
+          pass: 'policy',
+          table: 'milestones',
+          location: loaded.milestones.filePath,
+          message: `Pass 4cm Wave 1 milestones archetype coverage violation: expected 9/9 post_ai_archetypes, got ${p4cmCoveredArchetypes.size}`
+        })
+      }
+
+      const p4cmOrgById = new Map(parsed.orgs.map((o) => [String(o.id ?? ''), o]))
+      for (const orgId of p4cmAddedOrgIds) {
+        const org = p4cmOrgById.get(orgId)
+        if (!org) {
+          errors.push({
+            pass: 'policy',
+            table: 'orgs',
+            location: `${loaded.orgs.filePath}#${orgId}`,
+            message: `Pass 4cm Wave 1 Phase 11 org violation: missing org "${orgId}"`
+          })
+          continue
+        }
+        const urls = Array.isArray(org.official_urls)
+          ? org.official_urls.filter((u): u is string => typeof u === 'string')
+          : []
+        if (!urls.some((u) => /^https:\/\/\S+/i.test(u))) {
+          errors.push({
+            pass: 'policy',
+            table: 'orgs',
+            location: `${loaded.orgs.filePath}#${orgId}`,
+            message: `Pass 4cm Wave 1 Phase 11 org violation: "${orgId}" lacks an https:// official_urls entry`
+          })
+        }
+        if (!p4cmReferencedOrgs.has(orgId)) {
+          errors.push({
+            pass: 'policy',
+            table: 'orgs',
+            location: `${loaded.orgs.filePath}#${orgId}`,
+            message: `Pass 4cm Wave 1 Phase 11 org violation: "${orgId}" is unreferenced in saas_market_panel or Ring 2D milestones`
+          })
+        }
+        const secCik = org.sec_cik
+        if (p4cmExpectedCikOrgs.has(orgId)) {
+          if (typeof secCik !== 'string' || !/^\d{10}$/.test(secCik)) {
+            errors.push({
+              pass: 'policy',
+              table: 'orgs',
+              location: `${loaded.orgs.filePath}#${orgId}`,
+              message: `Pass 4cm Wave 1 Phase 11 org CIK violation: "${orgId}" requires 10-digit sec_cik (got ${String(secCik)})`
+            })
+          }
+        } else if (secCik !== null && secCik !== undefined) {
+          errors.push({
+            pass: 'policy',
+            table: 'orgs',
+            location: `${loaded.orgs.filePath}#${orgId}`,
+            message: `Pass 4cm Wave 1 Phase 11 org CIK violation: non-SEC org "${orgId}" must have sec_cik=null (got ${String(secCik)})`
+          })
+        }
+      }
+
+      // Guard 1b: 9/9 P11.01-P11.09 synthesis_findings linked & src-p11* isolated
+      for (const stepId of p4cmRequiredSteps) {
+        const hit = parsed.synthesis_findings.find((f) => f.step_id === stepId)
+        if (!hit) {
+          errors.push({
+            pass: 'policy',
+            table: 'synthesis_findings',
+            location: loaded.synthesis_findings.filePath,
+            message: `Pass 4cm Wave 1 findings violation: missing Paper XII finding for "${stepId}"`
+          })
+          continue
+        }
+        const fid = String(hit.finding_id ?? stepId)
+        const sIds = Array.isArray(hit.source_ids)
+          ? hit.source_ids.filter((v): v is string => typeof v === 'string')
+          : []
+        const mechLinks = Array.isArray(hit.linked_mechanism_ids) ? hit.linked_mechanism_ids : []
+        const blkLinks = Array.isArray(hit.linked_blocker_ids) ? hit.linked_blocker_ids : []
+        const regLinks = Array.isArray(hit.linked_regime_ids) ? hit.linked_regime_ids : []
+        if (sIds.length === 0 || !sIds.every((sid) => sid.startsWith('src-p11'))) {
+          errors.push({
+            pass: 'policy',
+            table: 'synthesis_findings',
+            location: `${loaded.synthesis_findings.filePath}#${fid}`,
+            message: `Pass 4cm Wave 1 findings isolation violation: "${fid}" must cite non-empty src-p11* sources only`
+          })
+        }
+        if (mechLinks.length === 0 || blkLinks.length === 0 || regLinks.length === 0) {
+          errors.push({
+            pass: 'policy',
+            table: 'synthesis_findings',
+            location: `${loaded.synthesis_findings.filePath}#${fid}`,
+            message: `Pass 4cm Wave 1 findings graph-link violation: "${fid}" requires non-empty linked_mechanism_ids, linked_blocker_ids, and linked_regime_ids`
+          })
+        }
+      }
+
+      // Guard 2: Wave 3/4 Ring 2D dossiers (11 files), catalog anchors (46+9=55) & unified README.md parity
+      const p4cmTickers = Array.from(
+        new Set(
+          parsed.saas_market_panel
+            .map((r) => (typeof r.ticker_or_cohort === 'string' ? r.ticker_or_cohort : ''))
+            .filter(Boolean)
+        )
+      )
+      const p4cmMsEventIds = p4cmMilestones.map((m) => String(m.event_id ?? ''))
+      for (const relPath of p4cmRing2dFiles) {
+        const absPath = join(rootDir, relPath)
+        if (!existsSync(absPath)) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: relPath,
+            message: `Pass 4cm Wave 3 dossier violation: missing "${relPath}"`
+          })
+          continue
+        }
+        const text = readFileSync(absPath, 'utf-8')
+        if (Buffer.byteLength(text, 'utf-8') < 10_000) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: relPath,
+            message: `Pass 4cm Wave 3 dossier violation: "${relPath}" is under 10,000 bytes`
+          })
+        }
+        if (
+          !/academic|reproducible/i.test(text) ||
+          !/non-investment-advice|never investment advice|not investment advice|never financial|constitutes financial or investment advice/i.test(
+            text
+          )
+        ) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: relPath,
+            message: `Pass 4cm Wave 3 dossier violation: "${relPath}" missing compliance banner`
+          })
+        }
+        if (p4cmLocalUriRe.test(text)) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: relPath,
+            message: `Pass 4cm Wave 3 dossier portability violation: local file:// URI in "${relPath}"`
+          })
+        }
+        if (text.includes('\uFFFD') || p4cmHasCtrlChar(text)) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: relPath,
+            message: `Pass 4cm Wave 3 dossier encoding violation: U+FFFD or control char in "${relPath}"`
+          })
+        }
+        if (p4cmBashDollarRe.test(text)) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: relPath,
+            message: `Pass 4cm Wave 3 dossier hygiene violation: bash-$-corrupted token in "${relPath}"`
+          })
+        }
+        if (p4cmAdviceRe.test(text)) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: relPath,
+            message: `Pass 4cm Wave 3 dossier non-investment-advice violation: banned phrase in "${relPath}"`
+          })
+        }
+        if (relPath.endsWith('/saas-panel-and-archetypes-catalog.md')) {
+          if (text.includes('Phase 11 Wave 3 Complete')) {
+            errors.push({
+              pass: 'policy',
+              table: 'saas_market_panel',
+              location: relPath,
+              message:
+                'Pass 4cm Wave 4 catalog banner violation: stale "Phase 11 Wave 3 Complete" remains in saas-panel-and-archetypes-catalog.md'
+            })
+          }
+          for (const ticker of p4cmTickers) {
+            const slug = ticker
+              .toLowerCase()
+              .replace(/[^a-z0-9]+/g, '-')
+              .replace(/^-|-$/g, '')
+            const anchor = p4cmCohortAnchorTickers.has(ticker) ? `{#cohort-${slug}}` : `{#issuer-${slug}}`
+            if (!text.includes(anchor)) {
+              errors.push({
+                pass: 'policy',
+                table: 'saas_market_panel',
+                location: relPath,
+                message: `Pass 4cm Wave 3 catalog anchor violation: missing "${anchor}" in "${relPath}"`
+              })
+              break
+            }
+          }
+          for (const aid of p4cmArchetypeIds) {
+            if (!text.includes(`{#${aid}}`)) {
+              errors.push({
+                pass: 'policy',
+                table: 'post_ai_archetypes',
+                location: relPath,
+                message: `Pass 4cm Wave 3 catalog anchor violation: missing "{#${aid}}" in "${relPath}"`
+              })
+              break
+            }
+          }
+        }
+        if (relPath.endsWith('/README.md')) {
+          for (const sib of p4cmRing2dFiles) {
+            if (sib.endsWith('/README.md')) continue
+            const base = sib.split('/').pop() ?? sib
+            if (!text.includes(base)) {
+              errors.push({
+                pass: 'policy',
+                table: 'sources',
+                location: relPath,
+                message: `Pass 4cm Wave 3 index parity violation: README missing link to "${base}"`
+              })
+            }
+          }
+          if (!text.includes('../audits/phase11-coverage-inventory.md')) {
+            errors.push({
+              pass: 'policy',
+              table: 'sources',
+              location: relPath,
+              message: 'Pass 4cm Wave 3 index parity violation: README missing phase11-coverage-inventory.md link'
+            })
+          }
+          if (!text.includes('Post-Wave 1–4 & R1–R2, `0.10.0-phase10`')) {
+            errors.push({
+              pass: 'policy',
+              table: 'sources',
+              location: relPath,
+              message:
+                'Pass 4cm Wave 4 index banner violation: content/software/README.md must preserve Ring 2C milestone "Post-Wave 1–4 & R1–R2, `0.10.0-phase10`"'
+            })
+          }
+          for (const stale of ['Post-Wave 1–3', 'Post-Wave 1–4,', 'pending Wave 4', 'Phase 11 Wave 3 Complete']) {
+            if (text.includes(stale)) {
+              errors.push({
+                pass: 'policy',
+                table: 'sources',
+                location: relPath,
+                message: `Pass 4cm Wave 4 index banner violation: stale "${stale}" remains in content/software/README.md`
+              })
+            }
+          }
+          for (const eid of p4cmMsEventIds) {
+            if (!text.includes(eid)) {
+              errors.push({
+                pass: 'policy',
+                table: 'milestones',
+                location: relPath,
+                message: `Pass 4cm Wave 3 index parity violation: README missing Ring 2D milestone "${eid}"`
+              })
+            }
+          }
+        }
+      }
+
+      // Guard 3: Wave 3 empirically_observed Ring 2C->2D mechanisms & non-Ring-2 blocker isolation
+      for (const reqMechId of [p4cmMechMarginalId, p4cmMechOwnershipId] as const) {
+        const mech = parsed.cross_ring_mechanisms.find((m) => m.id === reqMechId)
+        if (!mech) {
+          errors.push({
+            pass: 'policy',
+            table: 'cross_ring_mechanisms',
+            location: `${loaded.cross_ring_mechanisms.filePath}#${reqMechId}`,
+            message: `Pass 4cm Wave 3 mechanism violation: missing "${reqMechId}"`
+          })
+          continue
+        }
+        const mStatus = String(mech.empirical_status ?? '')
+        const mBlks = Array.isArray(mech.linked_blocker_ids)
+          ? mech.linked_blocker_ids.filter((v): v is string => typeof v === 'string')
+          : []
+        const mBlkOk =
+          reqMechId === p4cmMechMarginalId
+            ? mBlks.length >= 3 && mBlks.includes('blk/static-data-exhaustion')
+            : mBlks.length >= 1
+        const mP10 = Array.isArray(mech.source_ids)
+          ? mech.source_ids.filter((v): v is string => typeof v === 'string' && v.startsWith('src-p10'))
+          : []
+        const mP11 = Array.isArray(mech.source_ids)
+          ? mech.source_ids.filter((v): v is string => typeof v === 'string' && v.startsWith('src-p11'))
+          : []
+        const mShasOk = [...mP10, ...mP11].every((sid) => {
+          const src = p4cmSourceById.get(sid)
+          return src && typeof src.content_sha256 === 'string' && p4cmLowerHexShaRe.test(src.content_sha256)
+        })
+        if (mStatus !== 'empirically_observed' || !mBlkOk || mP10.length < 18 || mP11.length < 18 || !mShasOk) {
+          errors.push({
+            pass: 'policy',
+            table: 'cross_ring_mechanisms',
+            location: `${loaded.cross_ring_mechanisms.filePath}#${reqMechId}`,
+            message: `Pass 4cm Wave 3 mechanism violation: "${reqMechId}" status=${mStatus}, blockers=${mBlks.length}, p10=${mP10.length}, p11=${mP11.length}, shasOk=${mShasOk}`
+          })
+        }
+      }
+
+      for (const blk of parsed.blockers) {
+        const bid = String(blk.id ?? '')
+        const bP11 = Array.isArray(blk.source_ids)
+          ? blk.source_ids.filter((v): v is string => typeof v === 'string' && v.startsWith('src-p11'))
+          : []
+        if (p4cmCoupledBlockers.has(bid)) {
+          const bRing = String(blk.ring ?? '')
+          const bBull = typeof blk.bull_falsification_trigger === 'string' ? blk.bull_falsification_trigger.trim() : ''
+          const bBear = typeof blk.bear_confirmation_trigger === 'string' ? blk.bear_confirmation_trigger.trim() : ''
+          const bShasOk = bP11.every((sid) => {
+            const src = p4cmSourceById.get(sid)
+            return src && typeof src.content_sha256 === 'string' && p4cmLowerHexShaRe.test(src.content_sha256)
+          })
+          if (bRing === '2' || !bBull || !bBear || bP11.length < 8 || !bShasOk) {
+            errors.push({
+              pass: 'policy',
+              table: 'blockers',
+              location: `${loaded.blockers.filePath}#${bid}`,
+              message: `Pass 4cm Wave 3 blocker coupling violation: "${bid}" ring="${bRing}", p11=${bP11.length}, shasOk=${bShasOk}`
+            })
+          }
+        } else if (bP11.length > 0) {
+          errors.push({
+            pass: 'policy',
+            table: 'blockers',
+            location: `${loaded.blockers.filePath}#${bid}`,
+            message: `Pass 4cm Wave 3 blocker isolation violation: non-coupled blocker "${bid}" contains ${bP11.length} src-p11* source(s)`
+          })
+        }
+      }
     }
   }
 

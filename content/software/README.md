@@ -6,7 +6,7 @@
 > - **Anti-Survivorship & Outcome-Contamination (`era_class = 'pre_ai'`)**: Registry supply series carry explicit left-truncation caveats (`1948–2026`), `software_product_cohort` balances survivors with `105` terminal deaths (`75` `sunset`, `30` `failed_bankrupt`), `25` `acquired`, and `32` undated `zombie` rows (stratify strictly by exogenous `launch_epoch` and `t = 0` `initial_ownership_regime` because `era_class = 'pre_ai'` has `0` `active`/`zombie` by construction), and `saas_market_panel` retains `5` exited/acquired controls (`CFLT`, `HCP`, `NEWR`, `SPLK`, `ZEN`) alongside `23/54` non-survivor archetype analogs.
 > - **Single-Issuer `PLTR` Outlier Isolation & Zero Scalar Pooling**: `outcome_based` contains `n = 1` public issuer (`PLTR`, `40.25×` AI-era EV/NTM, `147.59%` 2026 Q R40) and is always isolated from `non_seat_ex_pltr`. Neither Ring 2C (`pooledSoftwareSurvivalScore: null`, `pooledDigitalOwnershipScore: null`, `pooledReleaseCompressionScore: null`, `pooledSoftwareLongevityLawScore: null`) nor Ring 2D (`pooledSaasEquilibriumScore: null`, `pooledArchetypeScore: null`, `pooledBuildVsBuyScore: null`, `pooledSovereignResurgenceScore: null`, `pooledPlatformTimingScore: null`) computes any composite grand mean.
 > - **Honest Null Preservation**: Conway (1968) & Royce (1970) remain `citation_count: null` (`396` Ring 2C non-paper rows `null`; `380` Ring 2D non-paper rows `null`); `INTU`/`WDAY` gross margin and missing CapEx remain honestly `null`; and **`4` Phase 11 WAF-403/JS/rate-limited sources** (`src-p1109-ca-ab1921-bill`, `src-p1109-mc-14145-vscode-2030`, `src-p1109-mc-20039-adobe-figma-2024`, `src-p1109-mc-47028-agent-pi-breach`) carry honest `content_sha256: null` with zero bypass or synthetic hashing.
-> - **Live Canonical Snapshot (`2026-12-31`, Ring 2C: Post-Wave 1–4 & R1–R2, `0.10.0-phase10` · Ring 2D: Phase 11 W1–W3, pending Wave 4 `0.11.0-phase11`)**: `87,102` canonical rows across `65 / 67` populated tables (`86` SQL views / `87` JSON exports, `ADAPTER_REGISTRY = 91`, `207` `prisma_logs`) · `19` monographs (`10` Ring 2C + `9` Ring 2D) + `2` dedicated 1:1 catalogs · `10` SQLite views (`#77–#86`) · **`4,177 / 4,177 = 100.0%` global local `.md`** (`282` open-cards + `3895` digests) · `586` `orgs` (incl. `+10` Ring 2C & `+11` Ring 2D W1 stewards) · `163` `milestones` (`16` Ring 2C + `16` Ring 2D) · `119` Paper XII findings (`#101–#110` Ring 2C + `#111–#119` Ring 2D) · **both Ring 2C→2D mechanisms promoted to `empirically_observed` in Wave 3 (`18` `src-p10*` + `18` `src-p11*` = `36` each)** · `3` non-Ring-2 blockers enriched (`static-data-exhaustion=26`, `verification-gap=38`, `liability-insurability-trust=54`).
+> - **Live Canonical Snapshot (`2026-12-31`, Ring 2C: Post-Wave 1–4 & R1–R2, `0.10.0-phase10` · Ring 2D: Phase 11 W1–W4, `0.11.0-phase11`)**: `87,102` canonical rows across `65 / 67` populated tables (`86` SQL views / `87` JSON exports, `ADAPTER_REGISTRY = 91`, `207` `prisma_logs`) · `19` monographs (`10` Ring 2C + `9` Ring 2D) + `2` dedicated 1:1 catalogs · `10` SQLite views (`#77–#86`) · **`4,177 / 4,177 = 100.0%` global local `.md`** (`282` open-cards + `3,895` digests) · `586` `orgs` (incl. `+10` Ring 2C & `+11` Ring 2D W1 stewards) · `163` `milestones` (`16` Ring 2C + `16` Ring 2D) · `119` Paper XII findings (`#101–#110` Ring 2C + `#111–#119` Ring 2D) · **both Ring 2C→2D mechanisms promoted to `empirically_observed` in Wave 3 (`18` `src-p10*` + `18` `src-p11*` = `36` each)** · `3` non-Ring-2 blockers enriched (`static-data-exhaustion=26`, `verification-gap=38`, `liability-insurability-trust=54`).
 
 ---
 
@@ -30,7 +30,7 @@
 
 ## 2. Complete Ring 2D Monograph & Entity Catalog Index (`9` Monographs + `1` Catalog, `Paper XI`)
 
-| Step | Monograph / Catalog | Primary SQLite View(s) | Core Live Scope (Phase 11 Wave 3 Complete) |
+| Step | Monograph / Catalog | Primary SQLite View(s) | Core Live Scope (Phase 11 Wave 1–4 Complete) |
 | :---: | :--- | :--- | :--- |
 | `P11.01` | [Audited `SEC EDGAR` Public SaaS Panel](./sec-edgar-public-saas-panel.md) | `v_saas_market_panel` (`#81`) | `40` issuers (`283` annual + `101` `2026 10-Q`), YoY `41.42%→19.20%`, GM `74.87%→76.87%`, SBC `19.85%`, `41/41` digests, Finding `#111` |
 | `P11.02` | [SaaS Retention, Valuation & Pricing Pivots](./saas-retention-valuation-and-pricing-pivots.md) | `v_saas_benchmarks_and_pivots` (`#82`) | `+295 → 679` rows, BVP `14.13×→3.97×→3.37×→4.31×`, `13` pricing pivots, `154/154` digests (`5/5` OA = `686` cites), Finding `#112` |
@@ -45,7 +45,7 @@
 
 ---
 
-## 3. Rings 2C–2D SQLite Views (`#77–#86`) & Analytical / Audit CLIs (`4` Commands)
+## 3. Rings 2C–2D SQLite Views (`#77–#86`) & Analytical / Audit CLIs (`5` Commands)
 
 | View / CLI Command | Export / Engine | Live Scope |
 | :--- | :--- | :--- |
@@ -59,7 +59,8 @@
 | `v_post_ai_archetypes` (`#84`) | `dist/views/v_post_ai_archetypes.json` | `9` scored `2026–2031` archetypes (`54` balanced analogs, `12/13` blockers, `code_insulation = 6 - exposure`) |
 | `v_saas_equilibrium_panel` (`#85`) | `bun run analyze:saas-apocalypse [--json]` ([`saas-apocalypse.ts`](../../packages/cli/src/saas-apocalypse.ts)) | `283`-row `1:1` panel, CR1 OLS (`R²=0.5156`), Rule-of-X `2.5403×`, CES, `N=969` SMAA (`5/9` Pareto), `pooledSaasEquilibriumScore: null` |
 | `v_software_saas_forecast_scorecard` (`#86`) | `bun run score-forecasts [--json]` ([`forecast-scorer.ts`](../../packages/cli/src/forecast-scorer.ts)) | `31` `software_and_saas_evolution` forecasts (`v5-ring2d`; `174` total across `12` domains), `meanBrier=0.219516`, `BSS=+0.103643` |
-| Certified Phase 10 Inventory | `bun run inventory:phase10 [--json]` | **`0 / 6,488` `unfilled_gap`** ([`phase10-coverage-inventory.md`](../audits/phase10-coverage-inventory.md)) · *Phase 11 `inventory:phase11` deferred to Wave 4* |
+| Certified Phase 10 Inventory | `bun run inventory:phase10 [--json]` | **`0 / 6,488` `unfilled_gap`** ([`phase10-coverage-inventory.md`](../audits/phase10-coverage-inventory.md)) |
+| Certified Phase 11 Inventory | `bun run inventory:phase11 [--json]` | **`0 / 8,648` `unfilled_gap`** ([`phase11-coverage-inventory.md`](../audits/phase11-coverage-inventory.md); `8` domains, `1,446` entities, Pass `4cm`, `0.11.0-phase11`) |
 
 ---
 

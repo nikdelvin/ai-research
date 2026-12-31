@@ -24,6 +24,7 @@ import {
   computePhase8SourceIds,
   computePhase9SourceIds,
   computePhase10SourceIds,
+  computePhase11SourceIds,
   mergeStagedRun,
   PrismaTracker,
   RING2B_SPOF_NODE_IDS,
@@ -6859,7 +6860,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     }
   }, 30_000)
 
-  test('Phase 3, Phase 4, Phase 5, Phase 6, Phase 7, Phase 8, Phase 9, and Phase 10 audited sources contain zero synthetic JSON metadata SHA-256 hashes (R8 D1 + P5 W4 + P6 W4 + P7 W4 + P8 W4 + P9 W4 + P10 W4)', () => {
+  test('Phase 3, Phase 4, Phase 5, Phase 6, Phase 7, Phase 8, Phase 9, Phase 10, and Phase 11 audited sources contain zero synthetic JSON metadata SHA-256 hashes (R8 D1 + P5..P11 W4)', () => {
     const shaHex = (s: string): string => createHash('sha256').update(s).digest('hex')
     const p3 = computePhase3SourceIds(REPO_ROOT)
     const p4 = computePhase4SourceIds(REPO_ROOT)
@@ -6869,7 +6870,8 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     const p8 = computePhase8SourceIds(REPO_ROOT)
     const p9 = computePhase9SourceIds(REPO_ROOT)
     const p10 = computePhase10SourceIds(REPO_ROOT)
-    const auditedIds = new Set<string>([...p3, ...p4, ...p5, ...p6, ...p7, ...p8, ...p9, ...p10])
+    const p11 = computePhase11SourceIds(REPO_ROOT)
+    const auditedIds = new Set<string>([...p3, ...p4, ...p5, ...p6, ...p7, ...p8, ...p9, ...p10, ...p11])
     const rows = readFileSync(join(REPO_ROOT, 'data', 'observations', 'sources.jsonl'), 'utf-8')
       .split('\n')
       .filter((l) => l.trim().length > 0)
@@ -6905,7 +6907,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
         violations.push(`${row.source_id}: matches synthetic JSON.stringify metadata hash`)
       }
     }
-    expect(checked).toBeGreaterThanOrEqual(2503)
+    expect(checked).toBeGreaterThanOrEqual(3097)
     expect(violations).toEqual([])
   })
 
@@ -10723,7 +10725,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     expect(p706.includes('ready for **Wave 4**')).toBe(false)
   })
 
-  test('Phase 7 Red-Team R1 (D2/D3): P7.06 explicitly labels FY2025 vs TTM-2026 CapEx denominators and content/people/ live-snapshot lines stay synced to 0.10.0-phase10', () => {
+  test('Phase 7 Red-Team R1 (D2/D3): P7.06 explicitly labels FY2025 vs TTM-2026 CapEx denominators and content/people/ live-snapshot lines stay synced to 0.11.0-phase11', () => {
     const p706 = readFileSync(join(REPO_ROOT, 'content/macro/long-duree-geopolitics-and-metascience.md'), 'utf-8')
     expect(p706).toContain('FY2025')
     expect(p706).toContain('$378.723B')
@@ -10739,14 +10741,14 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     )
     expect(worldview.includes('67,579')).toBe(false)
     expect(worldview.includes('`60` SQL views / `61` JSON exports')).toBe(false)
-    expect(worldview).toContain('85,524')
-    expect(worldview).toContain('`80` SQL views / `81` JSON exports')
+    expect(worldview).toContain('87,102')
+    expect(worldview).toContain('`86` SQL views / `87` JSON exports')
 
     const agency = readFileSync(join(REPO_ROOT, 'content/people/agency-vs-structure-synthesis.md'), 'utf-8')
     expect(agency.includes('`346` orgs · `2,286` sources')).toBe(false)
     expect(agency.includes('currently undergoing hostile red-team revalidation')).toBe(false)
-    expect(agency).toContain('`569` orgs · `3,583` sources')
-    expect(agency).toContain('0.10.0-phase10')
+    expect(agency).toContain('`586` orgs · `4,177` sources')
+    expect(agency).toContain('0.11.0-phase11')
   })
 
   test('Pass 4bd (Phase 7 R2): hard-fails on missing SG 1999 WEO debt, IL 2026 FRED 10Y real yield, UA OECD tax, and SA WB WDI R&D', () => {
@@ -10953,11 +10955,11 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     expect(auditsReadme).toContain('`10` domains, `319` entities, `0 / 1,886` `unfilled_gap`')
     expect(auditsReadme.includes('`0 / 1,856`')).toBe(false)
 
-    expect(roboticsReadme).toContain('`3,583/3,583` repo-wide')
+    expect(roboticsReadme).toContain('`4,177/4,177` repo-wide')
     expect(roboticsReadme.includes('2,389/2,389')).toBe(false)
 
-    expect(peopleReadme).toContain('`3,583 / 3,583` (`100.0%`)')
-    expect(peopleReadme).toContain('`3,301` grounded digests')
+    expect(peopleReadme).toContain('`4,177 / 4,177` (`100.0%`)')
+    expect(peopleReadme).toContain('`3,895` grounded digests')
     expect(peopleReadme.includes('2,389 / 2,389')).toBe(false)
     expect(peopleReadme.includes('`2,112` grounded digests')).toBe(false)
   })
@@ -15355,7 +15357,6 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     const versionMatch = cff.match(/^version:\s*"([^"]+)"/m)
     expect(versionMatch).not.toBeNull()
     const cffVersion = versionMatch?.[1] ?? ''
-    expect(cffVersion).toBe('0.10.0-phase10')
     expect(cffVersion).toBe(buildCroissantMetadata([]).version)
 
     const stalePhase9Tokens = [
@@ -15393,7 +15394,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     }
 
     const evolReadme = readFileSync(join(REPO_ROOT, 'content/evolutionary-dynamics/README.md'), 'utf-8')
-    expect(evolReadme).toContain('live repo `0.10.0-phase10`')
+    expect(evolReadme).toContain(`live repo \`${buildCroissantMetadata([]).version}\``)
 
     const attrib = readFileSync(join(REPO_ROOT, 'ATTRIBUTION.md'), 'utf-8')
     expect(attrib.includes('pending Wave 2 `phase10-cards.ts` digests')).toBe(false)
@@ -17010,5 +17011,255 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(Array.isArray(f.linked_blocker_ids) && f.linked_blocker_ids.length > 0).toBe(true)
       expect(Array.isArray(f.linked_regime_ids) && f.linked_regime_ids.length > 0).toBe(true)
     }
+  })
+
+  test('Pass 4cm negative test (Phase 11 W4): catches all 5 consolidated Wave 1-4 Ring 2D spine, dossier, coupling, provenance & WAF-403/OA guards', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p11-w4-p4cm-'))
+    try {
+      copyRepoToTmp(tmp)
+
+      // Guard 1a: drop supabase org
+      const orgsPath = join(tmp, 'data', 'registries', 'orgs.yaml')
+      const orgsText = readFileSync(orgsPath, 'utf-8')
+      writeFileSync(orgsPath, orgsText.replace(/^- id: supabase\n(?: {2}.*\n)+/m, ''), 'utf-8')
+
+      // Guard 1b: bleed a key_figures ID into a Ring 2D milestone
+      const msPath = join(tmp, 'data', 'observations', 'milestones.jsonl')
+      const figId =
+        readFileSync(join(tmp, 'data', 'people', 'figures.yaml'), 'utf-8').match(/^- id:\s*(\S+)/m)?.[1] ?? 'sam-altman'
+      const msRows = readFileSync(msPath, 'utf-8')
+        .trim()
+        .split('\n')
+        .map((l) => JSON.parse(l) as Record<string, unknown>)
+      let msMutated = false
+      const nextMs = msRows.map((m) => {
+        if (!msMutated && typeof m.source_id === 'string' && m.source_id.startsWith('src-p11')) {
+          msMutated = true
+          const linked = Array.isArray(m.linked_entity_ids) ? [...m.linked_entity_ids, figId] : [figId]
+          return { ...m, linked_entity_ids: linked }
+        }
+        return m
+      })
+      writeFileSync(msPath, `${nextMs.map((r) => JSON.stringify(r)).join('\n')}\n`, 'utf-8')
+
+      // Guard 1c: empty linked_blocker_ids on P11.02 finding
+      const findPath = join(tmp, 'data', 'synthesis', 'findings.jsonl')
+      const findRows = readFileSync(findPath, 'utf-8')
+        .trim()
+        .split('\n')
+        .map((l) => JSON.parse(l) as Record<string, unknown>)
+        .map((f) => (f.step_id === 'P11.02' ? { ...f, linked_blocker_ids: [] } : f))
+      writeFileSync(findPath, `${findRows.map((r) => JSON.stringify(r)).join('\n')}\n`, 'utf-8')
+
+      // Guard 2: strip archetype anchor + drop inventory link + inject Post-Wave 1–4, & pending Wave 4
+      const catPath = join(tmp, 'content', 'software', 'saas-panel-and-archetypes-catalog.md')
+      writeFileSync(
+        catPath,
+        readFileSync(catPath, 'utf-8').replaceAll('{#arch-thin-ai-wrapper-crud-control}', ''),
+        'utf-8'
+      )
+      const readmePath = join(tmp, 'content', 'software', 'README.md')
+      writeFileSync(
+        readmePath,
+        `${readFileSync(readmePath, 'utf-8').replaceAll('../audits/phase11-coverage-inventory.md', './missing.md')}\n\nPost-Wave 1–4, pending Wave 4\n`,
+        'utf-8'
+      )
+
+      // Guard 3: downgrade mech-marginal below empirically_observed + bleed src-p1101-* onto blk/capex-depreciation-patience
+      const mechPath = join(tmp, 'data', 'synthesis', 'mechanisms.yaml')
+      const mechText = readFileSync(mechPath, 'utf-8')
+      writeFileSync(
+        mechPath,
+        mechText.replace(
+          /(- id: mech-marginal-code-collapse-saas-oversupply-loop[\s\S]*?empirical_status:\s*)empirically_observed/,
+          '$1partially_observed'
+        ),
+        'utf-8'
+      )
+      const blkPath = join(tmp, 'data', 'registries', 'blockers.yaml')
+      const blkText = readFileSync(blkPath, 'utf-8')
+      const sampleP1101 =
+        readFileSync(join(tmp, 'data', 'observations', 'sources.jsonl'), 'utf-8')
+          .trim()
+          .split('\n')
+          .map((l) => JSON.parse(l) as { source_id: string })
+          .find((s) => s.source_id.startsWith('src-p1101-'))?.source_id ?? 'src-p1101-sec-adobe'
+      writeFileSync(
+        blkPath,
+        blkText.replace(/(- id: blk\/capex-depreciation-patience[\s\S]*?source_ids:\n)/, `$1    - ${sampleP1101}\n`),
+        'utf-8'
+      )
+
+      // Guards 4 & 5: synthetic SHA + /PRESS/ + metadata_only + null SHA on src-p1101-*, fsl-template license regression, null velocity on src-p1103-oa-*
+      const srcPath = join(tmp, 'data', 'observations', 'sources.jsonl')
+      let p1101Mutated = 0
+      let p1103Mutated = false
+      const srcRows = readFileSync(srcPath, 'utf-8')
+        .trim()
+        .split('\n')
+        .map((l) => {
+          const r = JSON.parse(l) as Record<string, unknown>
+          if (r.source_id === 'src-p1105-fsl-template') {
+            return { ...r, license_spdx: 'Apache-2.0' }
+          }
+          if (typeof r.source_id === 'string' && r.source_id.startsWith('src-p1101-')) {
+            if (p1101Mutated === 0) {
+              p1101Mutated += 1
+              const nextUrl = 'https://example.org/PRESS/'
+              const syntheticHash = createHash('sha256')
+                .update(
+                  JSON.stringify({
+                    canonical_url: nextUrl,
+                    source_kind: r.source_kind,
+                    title: r.title,
+                    authors_or_org: r.authors_or_org,
+                    published_at: r.published_at
+                  })
+                )
+                .digest('hex')
+              return { ...r, canonical_url: nextUrl, content_sha256: syntheticHash, storage_mode: 'metadata_only' }
+            }
+            if (p1101Mutated === 1) {
+              p1101Mutated += 1
+              return { ...r, content_sha256: null }
+            }
+          }
+          if (
+            !p1103Mutated &&
+            typeof r.source_id === 'string' &&
+            r.source_id.startsWith('src-p1103-oa-') &&
+            r.source_kind === 'paper'
+          ) {
+            p1103Mutated = true
+            return { ...r, citation_velocity_per_yr: null }
+          }
+          return r
+        })
+      writeFileSync(srcPath, `${srcRows.map((r) => JSON.stringify(r)).join('\n')}\n`, 'utf-8')
+
+      const rep = validateDataset(tmp)
+      expect(rep.ok).toBe(false)
+      expect(
+        rep.errors.some((e) => e.message.includes('Pass 4cm Wave 1 Phase 11 org violation: missing org "supabase"'))
+      ).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4cm Wave 1 milestones isolation violation'))).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4cm Wave 1 findings graph-link violation'))).toBe(true)
+      expect(
+        rep.errors.some((e) =>
+          e.message.includes('Pass 4cm Wave 3 catalog anchor violation: missing "{#arch-thin-ai-wrapper-crud-control}"')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some((e) =>
+          e.message.includes(
+            'Pass 4cm Wave 3 index parity violation: README missing phase11-coverage-inventory.md link'
+          )
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some((e) => e.message.includes('Pass 4cm Wave 4 index banner violation: stale "Post-Wave 1–4,"'))
+      ).toBe(true)
+      expect(
+        rep.errors.some((e) => e.message.includes('Pass 4cm Wave 4 index banner violation: stale "pending Wave 4"'))
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.message.includes('Pass 4cm Wave 3 mechanism violation') &&
+            e.message.includes('mech-marginal-code-collapse-saas-oversupply-loop')
+        )
+      ).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4cm Wave 3 blocker isolation violation'))).toBe(true)
+      expect(
+        rep.errors.some((e) =>
+          e.message.includes(
+            'Pass 4cm Phase 11 provenance violation: bare-root canonical_url "https://example.org/PRESS/"'
+          )
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some((e) =>
+          e.message.includes('Pass 4cm Phase 11 provenance violation: storage_mode="metadata_only"')
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some((e) => e.message.includes('Pass 4cm Phase 11 zero-synthetic-JSON-SHA guard violation'))
+      ).toBe(true)
+      expect(
+        rep.errors.some((e) => e.message.includes('Pass 4cm Phase 11 license regression on "src-p1105-fsl-template"'))
+      ).toBe(true)
+      expect(rep.errors.some((e) => e.message.includes('Pass 4cm Phase 11 WAF-403 null-SHA boundary violation'))).toBe(
+        true
+      )
+      expect(rep.errors.some((e) => e.message.includes('Pass 4cm Phase 11 OpenAlex citation/velocity violation'))).toBe(
+        true
+      )
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  }, 30_000)
+
+  test('Phase 11 Wave 4: CITATION.cff matches Croissant 0.11.0-phase11, active doc headers carry zero superseded Phase 10 counts, ATTRIBUTION.md clears stale W2 notes, and Ring 2C/3D headers stay preserved', () => {
+    const cff = readFileSync(join(REPO_ROOT, 'CITATION.cff'), 'utf-8')
+    const versionMatch = cff.match(/^version:\s*"([^"]+)"/m)
+    expect(versionMatch).not.toBeNull()
+    const cffVersion = versionMatch?.[1] ?? ''
+    expect(cffVersion).toBe('0.11.0-phase11')
+    expect(cffVersion).toBe(buildCroissantMetadata([]).version)
+
+    const stalePhase10Tokens = [
+      '85,524',
+      '63/67',
+      '63 / 67',
+      '3,583',
+      '`80` SQL views / `81` JSON exports',
+      '`147` repo-wide'
+    ]
+    const activeHeaderDocs = [
+      'README.md',
+      'SPEC.md',
+      'content/models/README.md',
+      'content/macro/README.md',
+      'content/macro/supply-chain-country-geography.md',
+      'content/robotics/README.md',
+      'content/robotics/comparative-labor-and-robot-density.md',
+      'content/people/README.md',
+      'content/cognition/README.md',
+      'content/cognition/brain-subsystems-and-bci-catalog.md',
+      'content/evolutionary-dynamics/README.md',
+      'content/evolutionary-dynamics/neuromodulatory-loops-and-equilibria-catalog.md',
+      'content/software/README.md',
+      'content/software/saas-panel-and-archetypes-catalog.md',
+      'content/software/product-cohort-and-ownership-events-catalog.md'
+    ]
+    for (const relPath of activeHeaderDocs) {
+      const header = readFileSync(join(REPO_ROOT, relPath), 'utf-8').split('\n').slice(0, 12).join('\n')
+      for (const tok of stalePhase10Tokens) {
+        expect(header.includes(tok), `${relPath} header contains stale Phase 10 token "${tok}"`).toBe(false)
+      }
+      if (!relPath.startsWith('content/software/')) {
+        expect(header.includes('0.10.0-phase10'), `${relPath} header contains stale 0.10.0-phase10`).toBe(false)
+      }
+    }
+
+    const evolReadme = readFileSync(join(REPO_ROOT, 'content/evolutionary-dynamics/README.md'), 'utf-8')
+    expect(evolReadme).toContain('live repo `0.11.0-phase11`')
+    const swCatalog = readFileSync(
+      join(REPO_ROOT, 'content/software/product-cohort-and-ownership-events-catalog.md'),
+      'utf-8'
+    )
+    expect(swCatalog).toContain('live repo `0.11.0-phase11`')
+
+    const attrib = readFileSync(join(REPO_ROOT, 'ATTRIBUTION.md'), 'utf-8')
+    expect(attrib.includes('pending Phase 11 Wave 2')).toBe(false)
+    expect(attrib.includes('deferred to Phase 11 Wave 2')).toBe(false)
+    expect(attrib).toContain('Phase 11 Provenance Consolidation')
+    expect(attrib.includes('metadata_only')).toBe(false)
+
+    const swReadme = readFileSync(join(REPO_ROOT, 'content/software/README.md'), 'utf-8')
+    expect(swReadme).toContain('Post-Wave 1–4 & R1–R2, `0.10.0-phase10`')
+    expect(swReadme.includes('pending Wave 4')).toBe(false)
+    expect(swReadme.includes('Post-Wave 1–4,')).toBe(false)
+    expect(swReadme).toContain('../audits/phase11-coverage-inventory.md')
   })
 })
