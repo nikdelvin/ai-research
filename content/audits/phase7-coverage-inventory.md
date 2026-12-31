@@ -395,7 +395,7 @@
 
 | Entity ID | file_present_and_size | compliance_banner | portability_and_encoding | drift_and_hygiene_clean | index_linked |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `content/macro/README.md` | 30,453 B | Academic/non-investment banner | clean | clean | self-index (7 docs + 3 open-cards) |
+| `content/macro/README.md` | 30,468 B | Academic/non-investment banner | clean | clean | self-index (7 docs + 3 open-cards) |
 | `content/macro/sovereign-debt-fiscal-headroom-1870-2026.md` | 17,284 B | Academic/non-investment banner | clean | clean | content/macro/README.md |
 | `content/macro/demographics-labor-tax-collision-1950-2100.md` | 22,060 B | Academic/non-investment banner | clean | clean | content/macro/README.md |
 | `content/macro/sovereign-defense-floor-1949-2026.md` | 17,471 B | Academic/non-investment banner | clean | clean | content/macro/README.md |

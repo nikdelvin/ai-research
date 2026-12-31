@@ -115,3 +115,11 @@ All Cloudflare-`403` `producthunt.com/{about,categories/*,sitemaps_v3/*}` endpoi
 - `src-p1103-oa-w2015355316` — *Social Contagion in New Product Trial and Repeat* (`2015`, `Marketing Science`, `162` cites, `10.1287/mksc.2014.0888`)
 - `src-p1103-oa-w2134262660` — *Product Innovation Incentives: Monopoly vs. Competition* (`2013`, `JEMS`, `99` cites, `10.1111/jems.12026`)
 - `src-p1103-oa-w2888230425` — *Does Machine Translation Affect International Trade? Evidence from a Large Digital Platform* (`2019`, `Management Science`, `488` cites, `10.1287/mnsc.2019.3388`)
+
+---
+
+## 7. Post-Convergence (`W1–W3`) Provenance & Cross-Links
+
+- **Wave 2 Local Digest Parity & Velocity Repairs**: All **`34 / 34`** `src-p1103-*` sources carry verified `structured_digest_only` local digests under `content/sources/digests/p1103-*.md` (`4,177 / 4,177 = 100.0%` global local `.md`). Wave 2 also repaired all **`5`** missing `citation_velocity_per_yr` values on `src-p1103-oa-*` (`w2015355316`: `11.5`, `w2134262660`: `6.5`, `w2626931015`: `14`, `w2744045543`: `8`, `w2888230425`: `102`), bringing Phase 11 OpenAlex citation-velocity coverage to **`214 / 214 = 100.0%`**.
+- **Waves 1 & 3 Cross-Ring Synthesis**: Finding `#113` is graph-linked (`586` canonical `orgs`, `163` `milestones` incl. `16` Ring 2D), `blk/static-data-exhaustion` was enriched with `8` `src-p1103-*` IDs (`18 → 26`), and both Ring `2C→2D` mechanisms were promoted to **`empirically_observed`** in Wave 3.
+- **Navigation**: [Rings 2C–2D Master Index](./README.md) · [Public SaaS Panel (`46/46`) & Post-AI Archetypes (`9/9`) Catalog](./saas-panel-and-archetypes-catalog.md) · [P11.04 Build vs. Buy & Moats](./build-vs-buy-and-incumbent-moats.md) · [P11.08 Equilibrium & Strategy](./post-ai-software-equilibrium-and-strategy.md)

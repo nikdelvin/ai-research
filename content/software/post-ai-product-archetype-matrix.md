@@ -7,7 +7,7 @@
 - **Canonical Table**: `data/software/post-ai-archetypes.yaml` (`0 → 9` rows; populated tables `64/67 → 65/67`, Parquet exports `64 → 65`)
 - **SQLite Analytical View**: `v_post_ai_archetypes` (View `#84`, `84` SQL views / `85` JSON exports)
 - **Adapter & Provider**: Zero-auth Adapter `#87` (`post-ai-archetypes`), `data/registries/providers.yaml` `#88` (`post-ai-archetypes-sources`)
-- **Evidentiary Base**: `67` live-verified `HTTP 200`, lowercase 64-hex SHA-256, non-bare-root, zero-collision `src-p1106-*` `metadata_only` sources (`3` SEC EDGAR FY2025 `10-K` filings, `2` Federal Register JSON documents, `29` primary institutional/regulatory/architecture/pricing/strategy docs, and `33` direct OpenAlex `CC0-1.0` scholarly works `1961–2023`, **`292,204` live cumulative citations**, mean **`8,854.7`**)
+- **Evidentiary Base**: `67` live-verified `HTTP 200`, lowercase 64-hex SHA-256, non-bare-root, zero-collision `src-p1106-*` records upgraded in **Wave 2 (`phase11-cards.ts`)** from step-time `metadata_only` to **`67/67` `structured_digest_only` local digests** under `content/sources/digests/p1106-*.md` (`4,177 / 4,177 = 100.0%` global local `.md`; `3` SEC EDGAR FY2025 `10-K` filings, `2` Federal Register JSON documents, `29` primary institutional/regulatory/architecture/pricing/strategy docs, and `33` direct OpenAlex `CC0-1.0` scholarly works `1961–2023`, **`292,204` live cumulative citations**, mean **`8,854.7`**)
 - **Balanced Analog Sample**: **`54` unique `software_product_cohort` products** (`6` per archetype across all `4` segments: `31` `active`/`acquired` + `23` non-survivors [`42.6%` `failed_bankrupt`/`sunset`/`zombie`]; `11` `offline_perpetual`)
 - **Cross-Ring Scope**: `10` distinct rings (`1A`, `1B`, `2`, `2B`, `2C`, `2D`, `3`, `3C`, `3D`, `4`), `12/13` canonical `blockers`, `3/3` `target_horizon_window` values (`5` in `2026_2028`, `3` in `2028_2031`, `1` in `2030_2035`)
 - **Upstream Prerequisites**: `P5.08`, `P8.05`, `P9.05`, `P10.09`, `P11.03`, `P11.04`, `P11.05` (plus Ring 2D buyer/SaaS panel context from `P11.01` and `P11.02`)
@@ -177,13 +177,14 @@ Every archetype carries pre-registered **bull-confirmation** and **bear-falsific
   - `modelcontextprotocol.io` specification (`src-p1106-mcp-spec-2025`) carries `CC-BY-4.0` per R8 D3 license verification.
   - `github.blog/.../github-copilot-the-agent-awakens/` redirected cleanly to `https://blog.github.com/news-insights/product-news/github-copilot-the-agent-awakens/` (used directly as canonical URL).
   - Banned traps mechanically rejected by `post-ai-archetypes.ts` and Validator Pass `4ci`: Akamai-`403` `servicenow.com/platform/now-platform.html`, `823B` geo-redirect stub `airbnb.com/aircover`, bare-root `investors.adyen.com/`, SI-rebranded FDA AI/ML device list (`super-intelligence-enabled-medical-devices`), unrelated Federal Register disaster notice `2024-21208.json`, `6` dead `404`/`ENOTFOUND` URLs, `4` wrong-paper DOIs (`10.2307/20032125`, `10.1111/j.1467-6451.2010.00413.x`, `10.2202/1446-9022.1079`, `10.1287/isre.1040.0029`), and `35` already-canonical URLs.
-- **Downstream Handoffs**:
-  - `P11.07`: `4–5` year platform-timing framework mapping archetype horizons (`2026_2028`, `2028_2031`, `2030_2035`).
-  - `P11.08`: `bun run analyze:saas-apocalypse` multi-axis weight-vector sensitivity analysis over `v_post_ai_archetypes` (resolving `pooledArchetypeScore: null` transparently across alternative investor/builder/user objectives).
-  - `P11.09`: Pre-registered `2027–2035+` Brier-scored forecasts anchoring the bidirectional falsification triggers above.
+- **Completed Downstream Links & Post-Convergence (`W1–W3`)**:
+  - `P11.07`: [Build-Now-for-2030 Timing Framework](./build-now-for-2030-timing-framework.md) mapping archetype horizons (`2026_2028`, `2028_2031`, `2030_2035`).
+  - `P11.08`: [Post-AI Software Equilibrium & Strategy](./post-ai-software-equilibrium-and-strategy.md) (`bun run analyze:saas-apocalypse` exact `N = 969` SMAA sensitivity rankings; `pooledArchetypeScore: null` preserved).
+  - `P11.09`: [Pre-Registered Ring 2D Forecasts](./preregistered-software-saas-forecasts.md) (`31` `v5-ring2d` forecasts anchoring Section 7's bidirectional triggers).
+  - Master Indexes: [Rings 2C–2D Master Index](./README.md) · [Public SaaS Panel (`46/46`) & Post-AI Archetypes (`9/9`) Catalog](./saas-panel-and-archetypes-catalog.md).
   - `P12.12`: Reproducible Python econometrics cross-checking ordinal stability and analog Kaplan-Meier survival overlays.
   - `Lens 13`: Interactive observatory sliders weighting code insulation, non-code moat, ownership resilience, and CAC defensibility.
-  - `data/synthesis/mechanisms.yaml` intentionally remains at `partially_observed` on both Ring `2C→2D` mechanisms until `P11.08` / Phase `11` Wave `3`.
+  - `data/synthesis/mechanisms.yaml` promoted both Ring `2C→2D` mechanisms from step-time `partially_observed` to **`empirically_observed`** in Phase `11` Wave `3` (`36` sources each), and enriched `blk/liability-insurability-trust` (`46 → 54`, incl. `src-p1106-fda-samd-pccp`).
 
 ---
 

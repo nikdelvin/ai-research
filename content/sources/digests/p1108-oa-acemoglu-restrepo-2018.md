@@ -21,7 +21,7 @@
 
 ## Linked Canonical Observations
 
-- **Total Linked Rows**: `2` (milestones: `1`, synthesis_findings: `1`)
+- **Total Linked Rows**: `3` (milestones: `1`, synthesis_findings: `1`, cross_ring_mechanisms: `1`)
 
 ### Timeline Milestones (`milestones`)
 
@@ -30,4 +30,8 @@
 ### Paper XII Synthesis Findings (`synthesis_findings`)
 
 - `find-post-ai-saas-seat-discount-universal-cac-saturation-and-archetype-pareto-frontier-2026` (`P11.08`, `E4_EMPIRICAL_FORENSIC`): AI-Era Per-Seat Discount (-25.2%), Universal CAC Inflation, CES Value Shift & Dominated Thin-Wrapper Frontier
+
+### Cross-Ring Feedback Mechanisms (`cross_ring_mechanisms`)
+
+- `mech-marginal-code-collapse-saas-oversupply-loop` (`empirically_observed`): AI Marginal-Code Collapse, SaaS Oversupply, and Distribution/CAC Saturation
 

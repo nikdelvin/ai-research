@@ -21,9 +21,13 @@
 
 ## Linked Canonical Observations
 
-- **Total Linked Rows**: `1` (synthesis_findings: `1`)
+- **Total Linked Rows**: `2` (synthesis_findings: `1`, blockers: `1`)
 
 ### Paper XII Synthesis Findings (`synthesis_findings`)
 
 - `find-enterprise-build-vs-buy-bifurcation-and-compliance-system-of-record-moats-2026` (`P11.04`, `E4_EMPIRICAL_FORENSIC`): Enterprise Build-vs-Buy Bifurcation: Unregulated Q&A Disintermediation vs. Build-to-Buy Reversal & Compliance/ERP Moats (2022-2026+)
+
+### Structural Progress Blockers (`blockers`)
+
+- `blk/verification-gap` (ring `1`): The Verification Gap (RLVR Boundary)
 

@@ -21,7 +21,7 @@
 
 ## Linked Canonical Observations
 
-- **Total Linked Rows**: `2` (milestones: `1`, synthesis_findings: `1`)
+- **Total Linked Rows**: `4` (milestones: `1`, synthesis_findings: `1`, blockers: `1`, cross_ring_mechanisms: `1`)
 
 ### Timeline Milestones (`milestones`)
 
@@ -30,4 +30,12 @@
 ### Paper XII Synthesis Findings (`synthesis_findings`)
 
 - `find-enterprise-build-vs-buy-bifurcation-and-compliance-system-of-record-moats-2026` (`P11.04`, `E4_EMPIRICAL_FORENSIC`): Enterprise Build-vs-Buy Bifurcation: Unregulated Q&A Disintermediation vs. Build-to-Buy Reversal & Compliance/ERP Moats (2022-2026+)
+
+### Structural Progress Blockers (`blockers`)
+
+- `blk/verification-gap` (ring `1`): The Verification Gap (RLVR Boundary)
+
+### Cross-Ring Feedback Mechanisms (`cross_ring_mechanisms`)
+
+- `mech-marginal-code-collapse-saas-oversupply-loop` (`empirically_observed`): AI Marginal-Code Collapse, SaaS Oversupply, and Distribution/CAC Saturation
 

@@ -21,7 +21,7 @@
 
 ## Linked Canonical Observations
 
-- **Total Linked Rows**: `5` (software_supply_series: `4`, synthesis_findings: `1`)
+- **Total Linked Rows**: `7` (software_supply_series: `4`, synthesis_findings: `1`, blockers: `1`, cross_ring_mechanisms: `1`)
 
 ### Software Ecosystem & AI Micro-SaaS Supply Series (`software_supply_series`)
 
@@ -33,4 +33,12 @@
 ### Paper XII Synthesis Findings (`synthesis_findings`)
 
 - `find-ai-micro-saas-supply-surge-search-decay-and-wrapper-churn-cliff-2026` (`P11.03`, `E4_EMPIRICAL_FORENSIC`): AI-Era Micro-SaaS Supply Surge Collides With Search CTR Decay and a Price-Tier Thin-Wrapper Churn Cliff (2022-2026+)
+
+### Structural Progress Blockers (`blockers`)
+
+- `blk/static-data-exhaustion` (ring `1`): Static Human Data Exhaustion, AI-Slopification, and Open-Web Enclosure
+
+### Cross-Ring Feedback Mechanisms (`cross_ring_mechanisms`)
+
+- `mech-marginal-code-collapse-saas-oversupply-loop` (`empirically_observed`): AI Marginal-Code Collapse, SaaS Oversupply, and Distribution/CAC Saturation
 

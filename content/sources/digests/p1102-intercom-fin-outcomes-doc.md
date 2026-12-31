@@ -21,9 +21,13 @@
 
 ## Linked Canonical Observations
 
-- **Total Linked Rows**: `1` (saas_market_panel: `1`)
+- **Total Linked Rows**: `2` (saas_market_panel: `1`, blockers: `1`)
 
 ### Public & Private SaaS Financial Panel (`saas_market_panel`)
 
 - `saas-bench-pivot-intercom-fin-outcomes-2025-01`: entity: `INTERCOM-FIN`, period: `2025-01`, period_kind: `benchmark_cohort`, segment: `b2b_web_saas`, era: `ai_era`, pricing: `outcome_based`
+
+### Structural Progress Blockers (`blockers`)
+
+- `blk/verification-gap` (ring `1`): The Verification Gap (RLVR Boundary)
 

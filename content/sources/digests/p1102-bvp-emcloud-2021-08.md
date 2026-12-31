@@ -21,7 +21,7 @@
 
 ## Linked Canonical Observations
 
-- **Total Linked Rows**: `3` (saas_market_panel: `1`, milestones: `1`, synthesis_findings: `1`)
+- **Total Linked Rows**: `4` (saas_market_panel: `1`, milestones: `1`, synthesis_findings: `1`, cross_ring_mechanisms: `1`)
 
 ### Public & Private SaaS Financial Panel (`saas_market_panel`)
 
@@ -34,4 +34,8 @@
 ### Paper XII Synthesis Findings (`synthesis_findings`)
 
 - `find-saas-two-shock-multiple-compression-ndr-retirement-and-outcome-pricing-pivots-2026` (`P11.02`, `E1_DISCLOSED_EXACT`): Two-Shock SaaS Valuation Compression, Selective SEC 10-K NDR Retirement & Seat-to-Outcome Pricing Pivots (2021-2026)
+
+### Cross-Ring Feedback Mechanisms (`cross_ring_mechanisms`)
+
+- `mech-marginal-code-collapse-saas-oversupply-loop` (`empirically_observed`): AI Marginal-Code Collapse, SaaS Oversupply, and Distribution/CAC Saturation
 

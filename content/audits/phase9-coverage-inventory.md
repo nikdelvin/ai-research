@@ -464,13 +464,13 @@
 | `mech-performative-niche-construction-power-ess` | mechanism / reinforcing | clean | present | empirically_observed (4b/18p9) | 18/18 src-p9 SHA-verified | 18 total (18 src-p9*) |
 | `blk/adversarial-agentic-security` | blocker / ring 1-2 | clean | bull+bear present | ring 1-2 bidirectional (0 bleed) | 8/8 src-p9 SHA-verified | 83 total (8 src-p9*) |
 | `blk/geopolitical-chokepoint-shock` | blocker / ring 3 | clean | bull+bear present | ring 3 bidirectional (0 bleed) | 8/8 src-p9 SHA-verified | 50 total (8 src-p9*) |
-| `blk/liability-insurability-trust` | blocker / ring 2-3 | clean | bull+bear present | ring 2-3 bidirectional (0 bleed) | 8/8 src-p9 SHA-verified | 46 total (8 src-p9*) |
+| `blk/liability-insurability-trust` | blocker / ring 2-3 | clean | bull+bear present | ring 2-3 bidirectional (0 bleed) | 8/8 src-p9 SHA-verified | 54 total (8 src-p9*) |
 
 ## Domain G: Ring 3D Dossiers, Catalog & Master Index (8) (8 rows)
 
 | Entity ID | file_present_and_size | compliance_banner | portability_and_encoding | drift_and_hygiene_clean | index_linked |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `content/evolutionary-dynamics/README.md` | 31,720 B | Scope + Restraint banner | clean | clean | self-index (7 docs + 16 ms + inv) |
+| `content/evolutionary-dynamics/README.md` | 31,735 B | Scope + Restraint banner | clean | clean | self-index (7 docs + 16 ms + inv) |
 | `content/evolutionary-dynamics/neuromodulatory-loops-and-equilibria-catalog.md` | 116,142 B | Scope + Restraint banner | clean | clean | content/evolutionary-dynamics/README.md |
 | `content/evolutionary-dynamics/conserved-neuromodulatory-drive-loops.md` | 17,048 B | Scope + Restraint banner | clean | clean | content/evolutionary-dynamics/README.md |
 | `content/evolutionary-dynamics/performative-niche-construction-framework.md` | 40,297 B | Scope + Restraint banner | clean | clean | content/evolutionary-dynamics/README.md |

@@ -5,8 +5,8 @@
 
 - **Step**: `P11.07` (`[EVIDENCE]`, Ring `2D` — Paper XI)
 - **Adapter & Provider**: Zero-auth Adapter `#88` (`platform-timing-framework`, `ADAPTER_REGISTRY: 87 → 88`), `data/registries/providers.yaml` `#89` (`platform-timing-framework-sources`, `88 → 89`)
-- **Evidentiary Base**: **`67` live-verified `HTTP 200`, lowercase 64-hex SHA-256, non-bare-root, zero-collision `src-p1107-*` `metadata_only` sources** (`3` SEC EDGAR filings + `26` primary platform/statutory/edge-AI docs + `3` verbatim Wayback `id_` casualty captures + `35` direct OpenAlex `CC0-1.0` scholarly works `1957–2018`, **`115,194` live cumulative citations**, mean **`3,291.3`**; `sources: 4,024 → 4,091`, `dup_urls = 4` exact, `local_path: null` pending Phase 11 Wave 2 `phase11-cards.ts`)
-- **Canonical Manifest & Views**: `DATASET_MANIFEST === 67` (`65/67` populated), View `#84 v_post_ai_archetypes` (`84` SQL views / `85` JSON exports), `orgs = 575`, `post_ai_archetypes = 9`, `blockers = 13`, `forecasts = 143`, and `mechanisms = 10` (`partially_observed`) all preserved untouched
+- **Evidentiary Base**: **`67` live-verified `HTTP 200`, lowercase 64-hex SHA-256, non-bare-root, zero-collision `src-p1107-*` records** upgraded in **Wave 2 (`phase11-cards.ts`)** from step-time `metadata_only` (`4,024 → 4,091`) to **`67/67` `structured_digest_only` local digests** under `content/sources/digests/p1107-*.md` (`4,177 / 4,177 = 100.0%` global local `.md`; `3` SEC EDGAR filings + `26` primary platform/statutory/edge-AI docs + `3` verbatim Wayback `id_` casualty captures + `35` direct OpenAlex `CC0-1.0` scholarly works `1957–2018`, **`115,194` live cumulative citations**, mean **`3,291.3`**; `dup_urls = 4` exact)
+- **Canonical Manifest & Views**: `DATASET_MANIFEST === 67` (`65/67` populated), View `#84 v_post_ai_archetypes` (step-time `84` SQL views / `85` JSON exports, `orgs = 575`, `forecasts = 143`, `partially_observed`; live post-W1/W2/W3 **`86` SQL / `87` JSON views, `orgs = 586`, `forecasts = 174` [`+31` Ring 2D], `milestones = 163`, and both Ring `2C→2D` mechanisms promoted to `empirically_observed`**)
 - **Upstream Prerequisites**: `P2.09`, `P4.27`, `P4.30`, `P5.08`, `P8.02`, `P10.07`, `P11.06` (plus macro/CapEx/regime context from `P4.19`, `P4.21`, `P4.22`, `P4.32`, and survival calibration from `P10.09`)
 
 ---
@@ -160,9 +160,10 @@ Mapping Section 4's staggered clocks directly onto SQLite View `#84 v_post_ai_ar
 
 ## 8. Downstream Handoffs & Verified Upstream Quirks
 
-- **Downstream Handoffs**:
-  - **`P11.08` (`analyze:saas-apocalypse`)**: Consume Section 5's four timing bands alongside `v_post_ai_archetypes` (`9` rows) and `saas_market_panel` (`679` rows) for sensitivity-weight rankings (maintaining zero scalar grand mean) and promote/retain `mechanisms.yaml` (`partially_observed`) empirically.
-  - **`P11.09` (`software_and_saas_evolution` Forecasts)**: Register pre-registered `2027–2035+` Brier-scored forecasts anchoring Section 7's bidirectional triggers (`thin_ai_wrapper` churn, regulated-verification adoption, edge/local-first share, binding ownership legislation).
+- **Completed Downstream Links & Post-Convergence (`W1–W3`)**:
+  - **`P11.08` (`analyze:saas-apocalypse`)**: [Post-AI Software Equilibrium & Strategy](./post-ai-software-equilibrium-and-strategy.md) — completed exact `N = 969` SMAA sensitivity rankings (`pooledSaasEquilibriumScore: null`), and Wave 3 promoted both Ring `2C→2D` mechanisms in `mechanisms.yaml` to **`empirically_observed`** (`36` sources each).
+  - **`P11.09` (`software_and_saas_evolution` Forecasts)**: [Pre-Registered Ring 2D Forecasts](./preregistered-software-saas-forecasts.md) — appended `31` `v5-ring2d` forecasts (`143 → 174` across `12` domains).
+  - **Master Indexes**: [Rings 2C–2D Master Index](./README.md) · [Public SaaS Panel (`46/46`) & Post-AI Archetypes (`9/9`) Catalog](./saas-panel-and-archetypes-catalog.md).
   - **`P12.12` & `Lens 13`**: Cross-link `build-now-for-2030-timing-framework.md` and Paper XII Finding `#117` directly into the interactive `15`-lens observatory.
 - **Verified `2026-12-30/31` Upstream Quirks (Zero WAF/CAPTCHA/Auth Bypass)**:
   - **OpenAlex canonical DOI overrides (`3` works)**: `W2033739349` (McDonald & Siegel *Value of Waiting*) uses NBER DOI `10.3386/w1019`; `W2097128304` (Min, Kalwani & Robinson) uses `10.1509/jmkg.70.1.015.qxd`; `W2104884246` (Schilling *Technological Lockout*) uses `10.2307/259374`.
@@ -173,7 +174,7 @@ Mapping Section 4's staggered clocks directly onto SQLite View `#84 v_post_ai_ar
 
 ## 9. Complete `67/67` `src-p1107-*` Provenance, SEC Filing & Scholarly Citation Appendix
 
-Cumulative OpenAlex `CC0-1.0` citations across `35/35` works (`0` nulls): **`115,194`** (mean **`3,291.3`**). All `67` sources carry lowercase 64-hex SHA-256 verification and `local_path: null` pending Phase 11 Wave 2 `phase11-cards.ts`.
+Cumulative OpenAlex `CC0-1.0` citations across `35/35` works (`0` nulls): **`115,194`** (mean **`3,291.3`**). All `67` sources carry lowercase 64-hex SHA-256 verification and **`67/67` `structured_digest_only` local digests** under `content/sources/digests/p1107-*.md` (emitted by Phase 11 Wave 2 `phase11-cards.ts`; `4,177 / 4,177 = 100.0%` global local `.md`).
 
 | # | Source ID | Kind | License | Published | Cites | SHA-256 (12) | Canonical URL |
 | :---: | :--- | :--- | :--- | :---: | :---: | :---: | :--- |

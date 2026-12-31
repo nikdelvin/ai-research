@@ -89,7 +89,7 @@ Year-by-year `b2b_web_saas` medians (`FY2019–FY2026` annual + `2026` standalon
 | **`Figma` `FY2023` FCF `+206.70%`** (`OCF $1,047M`, `CapEx $4M`, `Rev $504.87M`) | `1` annual (`saas-sec-figma-2023`) | Verified per `FIG` FY2025 `10-K`: reflects one-time Adobe abandoned-merger termination fee. **Schema deviation**: widened `SaasMarketPanelSchema.fcf_margin_pct` upper bound from `100` to `300` rather than censoring audited GAAP data. |
 | **`SAP` IFRS `EUR` + specialized CapEx tag** | `7` annual (`20-F`) | All ratios computed in native `EUR` BEFORE `FRED EXUSEU` USD translation (`÷ eurPerUsd`); uses `PurchaseOfPropertyPlantAndEquipmentIntangibleAssetsOtherThanGoodwillInvestmentPropertyAndOtherNoncurrentAssets` (`FY2025`: `OCF €9,156M − CapEx €739M = €8,417M`). |
 | Multi-tag revenue switches (`SHOP`, `CHGG`, `CRWD`, `ADBE`, `TEAM`) | `5` issuers | Per-period `us-gaap` → `ifrs-full` fallback bridges `SHOP` (`Excluding→Revenues`), `CHGG` (`Including→Excluding`), `CRWD` (`Including`), `ADBE` (`Revenues`), and `TEAM` (`ifrs-full 2019–2020 → us-gaap 2021–2026`). |
-| Non-regression & `P11.02` contract | All `384` `saas-sec-*` rows | `net_dollar_retention_pct`, `cac_payback_months`, and `ev_ntm_revenue_multiple` stay strictly **`null`** pending `P11.02` append-only `saas-bench-*` rows. |
+| Non-regression & `P11.02` contract | All `384` `saas-sec-*` rows | `net_dollar_retention_pct`, `cac_payback_months`, and `ev_ntm_revenue_multiple` stay strictly **`null`** on `saas-sec-*` rows; completed in `P11.02` via `295` append-only `saas-bench-*` rows ([`v_saas_benchmarks_and_pivots`](./saas-retention-valuation-and-pricing-pivots.md)). |
 
 ---
 
@@ -103,3 +103,11 @@ Year-by-year `b2b_web_saas` medians (`FY2019–FY2026` annual + `2026` standalon
 ### Bidirectional Falsification Triggers (`2027–2031`)
 - **Confirms Structural AI "SaaS Apocalypse"**: Balanced `b2b_web_saas` median annual YoY falls `< 8%` *while* real 10Y yields fall `< 1.0%`, gross margins compress `>= 5 pp` under inference COGS, and `>= 30%` of Stratum 1–3 `per_seat` vendors record negative real revenue growth.
 - **Falsifies Structural AI "SaaS Apocalypse"**: Balanced `b2b_web_saas` median YoY re-accelerates `>= 22%` with `>= 75%` median gross margins, GAAP operating margins `>= +10%`, and `SBC <= 12%` of revenue via hybrid/outcome pricing expansion.
+
+---
+
+## 7. Post-Convergence (`W1–W3`) Provenance & Cross-Links
+
+- **Wave 2 Local Digest Parity**: All **`41 / 41`** `src-p1101-*` sources carry verified `structured_digest_only` local digests under `content/sources/digests/p1101-*.md` (`4,177 / 4,177 = 100.0%` global local `.md`).
+- **Waves 1 & 3 Cross-Ring Synthesis**: Canonical `orgs` reached **`586`** (`+11` W1 Ring 2D stewards), `milestones` reached **`163`** (`16` Ring 2D + `16` Ring 2C), Finding `#111` is graph-linked, and both Ring `2C→2D` mechanisms in `data/synthesis/mechanisms.yaml` were promoted to **`empirically_observed`** in Wave 3 (`36` sources each).
+- **Navigation**: [Rings 2C–2D Master Index](./README.md) · [Public SaaS Panel (`46/46`) & Post-AI Archetypes (`9/9`) Catalog](./saas-panel-and-archetypes-catalog.md) · [P11.02 Retention, Valuation & Pivots](./saas-retention-valuation-and-pricing-pivots.md) · [P11.08 Equilibrium & Strategy](./post-ai-software-equilibrium-and-strategy.md)

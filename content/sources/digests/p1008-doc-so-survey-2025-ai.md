@@ -33,5 +33,5 @@
 
 ### Cross-Ring Feedback Mechanisms (`cross_ring_mechanisms`)
 
-- `mech-marginal-code-collapse-saas-oversupply-loop` (`partially_observed`): AI Marginal-Code Collapse, SaaS Oversupply, and Distribution/CAC Saturation
+- `mech-marginal-code-collapse-saas-oversupply-loop` (`empirically_observed`): AI Marginal-Code Collapse, SaaS Oversupply, and Distribution/CAC Saturation
 

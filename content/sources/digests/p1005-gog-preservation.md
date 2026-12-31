@@ -36,5 +36,5 @@
 
 ### Cross-Ring Feedback Mechanisms (`cross_ring_mechanisms`)
 
-- `mech-digital-ownership-erosion-sovereign-software-backlash` (`partially_observed`): Digital Ownership Erosion Driving Regulatory Pushback and Local-First Resurgence
+- `mech-digital-ownership-erosion-sovereign-software-backlash` (`empirically_observed`): Digital Ownership Erosion Driving Regulatory Pushback and Local-First Resurgence
 

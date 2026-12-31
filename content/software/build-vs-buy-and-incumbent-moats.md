@@ -1,6 +1,6 @@
 # Enterprise "Build vs. Buy" Substitution Cases vs. Steelmanned Incumbent Moats (`P11.04`)
 
-> **Scope & Academic Notice**: Strictly academic economic, legal, and software-engineering research grounded in audited SEC EDGAR filings, statutory/regulatory standards, developer/enterprise surveys, and live SQLite canonical tables (`DATASET_MANIFEST = 67`, `83` SQL / `84` JSON views untouched). **Never investment advice**, equity research, price targets, or portfolio guidance. Zero composite scalar score is computed (**`pooledBuildVsBuyScore: null`**).
+> **Scope & Academic Notice**: Strictly academic economic, legal, and software-engineering research grounded in audited SEC EDGAR filings, statutory/regulatory standards, developer/enterprise surveys, and live SQLite canonical tables (`DATASET_MANIFEST = 67`; step-time `83` SQL / `84` JSON views, live post-W3 **`86` SQL / `87` JSON views**). **Never investment advice**, equity research, price targets, or portfolio guidance. Zero composite scalar score is computed (**`pooledBuildVsBuyScore: null`**).
 
 ---
 
@@ -19,7 +19,7 @@ Public commentary conflates Chegg's homework-search collapse, Klarna's 2024 pres
 
 ## 2. Live SQLite Cross-Ring Baseline (`P3.12`, `P4.24`, `P4.27`, `P10.08`, `P11.01–P11.03`)
 
-All prerequisite tables remain byte-untouched (`saas_market_panel: 679`, `software_supply_series: 1,204`, `software_product_cohort: 296`, `real_world_rcts: 71`, `security_audits: 181`, `claim_audits: 48`, `orgs: 575`, `post_ai_archetypes: 0` reserved for `P11.06`, `mechanisms.yaml: 10` keeping both Ring 2C→2D loops at `partially_observed`):
+All prerequisite tables remain byte-untouched (`saas_market_panel: 679`, `software_supply_series: 1,204`, `software_product_cohort: 296`, `real_world_rcts: 71`, `security_audits: 181`, `claim_audits: 48`; step-time `orgs: 575` / `post_ai_archetypes: 0` / `partially_observed`, live post-W1/W2/W3 **`orgs: 586`, `post_ai_archetypes: 9`, `milestones: 163`, and both Ring `2C→2D` loops promoted to `empirically_observed`** in `mechanisms.yaml`):
 
 ### 2.1 Audited Public SaaS Panel — Disrupted vs. Core Systems of Record (`v_saas_market_panel`, `v_saas_benchmarks_and_pivots`)
 
@@ -118,17 +118,18 @@ Symmetric falsification requires stating the strongest empirically grounded mech
 | **Moat-Erosion / "Enterprise Build-Replaces-Buy" Confirmed (Bear on Incumbent SoRs)** | (1) `Menlo` / comparable enterprise surveys show internal builds rebounding **`>= 50%`** of production GenAI workflows for `2` consecutive annual readings; (2) **`>= 25%`** of Core SoR bellwethers (`SAP`, `CRM`, `NOW`, `WDAY`, `VEEV`, `INTU`) post negative real revenue growth or `< 95%` disclosed NDR; (3) automated agentic ERP migrations cut Fortune 500 core-switch cost/duration by **`>= 60%`** vs. historical baselines; and (4) `FedRAMP 20x` lifts authorized cloud services **`>= 3×`** (past `1,550`) with AI-native entrants capturing `>= 25%` of High-impact agency reuses. |
 | **Incumbent Moat & Build-to-Buy Durability Confirmed (Bull on Regulated Platforms)** | (1) Commercial purchase share holds **`>= 75%`** across regulated industries with audited `SOC 2`/`HIPAA`/`DORA`/`SOX` requirements; (2) Core SoR median revenue growth holds **`>= 10%`** and FCF margin **`>= 25%`** with zero `>= 35%` real revenue collapse among `2015–2021` ERP leaders; (3) brownfield legacy-repo RCTs continue showing modest/conditional net gains (`< +20%`) when accounting for review/security defect rework; and (4) breach-cost escalation (`IBM >= $5M`) reinforces vendor liability transfer rather than DIY software sprawl. |
 
-**Downstream Handoffs**:
-- **`P11.05`**: Local-first, sovereign weights, open-core (`Coolify`/`n8n`/`Supabase`), and perpetual-license resurgence (`ONCE`, `Obsidian`) — countering `cloud_revocable` lock-in without losing self-hosted compliance.
-- **`P11.06`**: Populate `post_ai_archetypes` (`9` archetypes incl. `thin_ai_wrapper_crud_control`) using `P11.04`'s compliance/liability/SoR moat axes.
-- **`P11.08`**: `bun run analyze:saas-apocalypse` integrating `P11.01`–`P11.07` (keeping `data/synthesis/mechanisms.yaml` at `partially_observed` until `P11.06–P11.08`).
+**Completed Downstream Links & Post-Convergence (`W1–W3`)**:
+- **`P11.05`**: [Local-First & Sovereign-Stack Resurgence](./local-first-sovereign-software-resurgence.md) — countering `cloud_revocable` lock-in without losing self-hosted compliance.
+- **`P11.06`**: [Post-AI Product Archetype Matrix](./post-ai-product-archetype-matrix.md) (`9` `post_ai_archetypes` incl. `thin_ai_wrapper_crud_control`) using `P11.04`'s compliance/liability/SoR moat axes.
+- **`P11.08`**: [Post-AI Software Equilibrium & Strategy](./post-ai-software-equilibrium-and-strategy.md) (`bun run analyze:saas-apocalypse`) integrating `P11.01`–`P11.07`; Wave 3 promoted both Ring `2C→2D` mechanisms in `data/synthesis/mechanisms.yaml` to **`empirically_observed`** and enriched `blk/verification-gap` (`30 → 38`) and `blk/liability-insurability-trust` (`46 → 54`).
+- **Master Indexes**: [Rings 2C–2D Master Index](./README.md) · [Public SaaS Panel (`46/46`) & Post-AI Archetypes (`9/9`) Catalog](./saas-panel-and-archetypes-catalog.md).
 - **`P12.12`**: Python panel econometrics over `saas_market_panel` and `post_ai_archetypes`.
 
 ---
 
 ## 9. Complete `64/64` `src-p1104-*` Provenance & Scholarly Anchor Appendix
 
-All `64` sources are live-verified `HTTP 200`, SHA-256-hashed, non-bare-root, zero-collision `metadata_only` records (`dup_urls = 4` exact across `3,876` canonical sources; `local_path: null` pending Phase 11 Wave 2 `phase11-cards.ts`; zero `hhs.gov`, `courtlistener.com`, empty Klarna `6-K` cover-page wrappers, `survey.stackoverflow.co/2025/ai`, `8` banned wrong-paper DOIs, or `10` excluded canonical duplicates).
+All `64` sources are live-verified `HTTP 200`, SHA-256-hashed, non-bare-root, zero-collision records upgraded in **Wave 2 (`phase11-cards.ts`)** from step-time `metadata_only` (`3,876` sources) to **`64/64` `structured_digest_only` local digests** under `content/sources/digests/p1104-*.md` (`32/32` OpenAlex = **`80,151`** cites; **`4,177 / 4,177 = 100.0%`** global local `.md`; `dup_urls = 4` exact; zero `hhs.gov`, `courtlistener.com`, empty Klarna `6-K` cover-page wrappers, `survey.stackoverflow.co/2025/ai`, `8` banned wrong-paper DOIs, or `10` excluded canonical duplicates).
 
 - **SEC EDGAR Filings (`7`, `Public-Domain`)**: `src-p1104-sec-klar-20f-2025`, `src-p1104-sec-klar-6k-q3-2026-ex992`, `src-p1104-sec-klar-6k-q3-2026-fin-ex991`, `src-p1104-sec-chgg-10k-2025`, `src-p1104-sec-chgg-10q-q3-2026`, `src-p1104-sec-chgg-8k-dec-2026`, `src-p1104-sec-veev-10k-fy2026`.
 - **Statutory, Regulatory & Audit Primaries (`17`)**: `src-p1104-fedramp-marketplace-json`, `src-p1104-fedramp-20x`, `src-p1104-omb-m24-15-pdf`, `src-p1104-fr-hipaa-sec-nprm-2025`, `src-p1104-ecfr-hipaa-164c`, `src-p1104-fr-cmmc-2-rule-2024`, `src-p1104-fr-dfars-cmmc-2025`, `src-p1104-eu-dora-32022r2554`, `src-p1104-esma-dora-ctpp-2025`, `src-p1104-ec-msft-teams-ip24-3446`, `src-p1104-ec-msft-teams-ip25-2048`, `src-p1104-pcaob-as2201`, `src-p1104-aicpa-soc-suite`, `src-p1104-nist-sp800-53r5`, `src-p1104-nist-sp800-171r3`, `src-p1104-govuk-birm-collection`, `src-p1104-govuk-birm-comm-letter`.

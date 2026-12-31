@@ -108,3 +108,11 @@ All `13` `saas-bench-pivot-*` records cite live `HTTP 200` non-SPA vendor primar
 - **Bull / Seat-Incumbent Adaptation Falsification**:
   - Median `BVP EMCLOUD` `EV/NTM` recovers above **`7.5×`** on **realized revenue re-acceleration** (median `YoY >= 24%`), AND
   - Exact-disclosing incumbents (`CRM`/`HUBS`/`ASAN`/`OKTA`/`ZM`) sustain `NDR >= 108%` with `hybrid_seat_usage` AI credits representing `>= 15%` of net-new ARR and `gaap_implied_gm_adjusted` payback compressing back below **`28 mo`**.
+
+---
+
+## 8. Post-Convergence (`W1–W3`) Provenance & Cross-Links
+
+- **Wave 2 Local Digest Parity**: All **`154 / 154`** `src-p1102-*` sources carry verified `structured_digest_only` local digests under `content/sources/digests/p1102-*.md` (`5/5` OpenAlex = **`686`** cumulative cites; `4,177 / 4,177 = 100.0%` global local `.md`).
+- **Waves 1 & 3 Cross-Ring Synthesis**: Finding `#112` is graph-linked (`586` canonical `orgs`, `163` `milestones` incl. `16` Ring 2D), `blk/verification-gap` was enriched with `src-p1102-{zendesk-obp-blog,intercom-fin-outcomes-doc}` (`30 → 38`), and both Ring `2C→2D` mechanisms were promoted to **`empirically_observed`** in Wave 3 (`36` sources each).
+- **Navigation**: [Rings 2C–2D Master Index](./README.md) · [Public SaaS Panel (`46/46`) & Post-AI Archetypes (`9/9`) Catalog](./saas-panel-and-archetypes-catalog.md) · [P11.01 SEC EDGAR Panel](./sec-edgar-public-saas-panel.md) · [P11.08 Equilibrium & Strategy](./post-ai-software-equilibrium-and-strategy.md)

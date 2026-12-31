@@ -1,6 +1,6 @@
 # Ownership Backlash & Resurgence: Local-First, Sovereign Weights, Open-Core & Perpetual Licenses (`P11.05`)
 
-> **Scope & Academic Notice**: Strictly academic economic, legal, and systems-architecture research grounded in live GitHub REST API telemetry, official licensing/pricing/self-hosting/hardware documentation, verified Internet Archive Wayback `id_` preservation snapshots, `32` peer-reviewed OpenAlex `CC0-1.0` works (`54,078` cumulative live citations), and live SQLite canonical tables (`DATASET_MANIFEST = 67`, `83` SQL / `84` JSON views untouched). **Never investment advice**, equity research, price targets, or portfolio guidance. Zero composite scalar score is computed (**`pooledSovereignResurgenceScore: null`**).
+> **Scope & Academic Notice**: Strictly academic economic, legal, and systems-architecture research grounded in live GitHub REST API telemetry, official licensing/pricing/self-hosting/hardware documentation, verified Internet Archive Wayback `id_` preservation snapshots, `32` peer-reviewed OpenAlex `CC0-1.0` works (`54,078` cumulative live citations), and live SQLite canonical tables (`DATASET_MANIFEST = 67`; step-time `83` SQL / `84` JSON views, live post-W3 **`86` SQL / `87` JSON views**). **Never investment advice**, equity research, price targets, or portfolio guidance. Zero composite scalar score is computed (**`pooledSovereignResurgenceScore: null`**).
 
 ---
 
@@ -24,7 +24,7 @@ To prevent category confusion, this audit strictly separates **Data Sovereignty*
 
 ## 2. Live SQLite Cross-Ring Baseline (`P2.09`, `P2.14`, `P4.28`, `P7.04`, `P10.05`, `P10.07`, `P10.09`)
 
-All prerequisite canonical tables remain byte-untouched (`DATASET_MANIFEST = 67`, `64/67` populated, `83` SQL / `84` JSON views, `orgs: 575`, `saas_market_panel: 679`, `software_supply_series: 1,204`, `software_product_cohort: 296`, `post_ai_archetypes: 0` reserved for `P11.06`, `mechanisms.yaml: 10` keeping both Ring 2C→2D loops at `partially_observed`).
+All prerequisite canonical tables remain byte-untouched (`DATASET_MANIFEST = 67`, `saas_market_panel: 679`, `software_supply_series: 1,204`, `software_product_cohort: 296`; step-time `64/67` populated / `83` SQL views / `orgs: 575` / `post_ai_archetypes: 0` / `partially_observed`, live post-W1/W2/W3 **`65/67` populated, `86` SQL / `87` JSON views, `orgs: 586`, `post_ai_archetypes: 9`, `milestones: 163`, and both Ring `2C→2D` loops promoted to `empirically_observed`** in `mechanisms.yaml`).
 
 ### 2.1 Software Longevity, Ownership Ratchet & Statutory Ceiling (`P10.05`, `P10.07`, `P10.09`)
 - **Cohort Survival (`v_software_survival_panel`, `n=296`)**: `oss_local_first` (`n=40`: `22` active, `3` acquired, `8` sunset, `3` failed/bankrupt, `4` zombie; `11` terminal deaths) achieves Kaplan-Meier **`S(20) = 0.6554`** (`95% CI [0.4574, 0.7959]`) — nearly indistinguishable from `desktop_creative_os_devtools` (`0.6666`, `n=96`, `[0.5561, 0.7556]`), and materially above `b2b_web_saas` (`0.5189`, `n=120`, Cox Efron `HR = 1.7569, p = 0.0175`) and `games_drm_storefronts` (`0.5175`, `n=40`, `HR = 1.8166`).
@@ -82,7 +82,7 @@ Backlash against perpetual-to-subscription coercion (`Adobe`, `Autodesk`, `VMwar
 
 ## 5. Pillar 3 — Self-Hosted Open-Core Stacks & the Open-Core Double Bind
 
-Live GitHub REST API telemetry confirms massive developer adoption across self-hostable infrastructure stacks, paired with sharp licensing bifurcation (`OSI OSD`, `src-p1105-osi-osd`, `CC-BY-4.0`; `Fair Source`, `src-p1105-fair-source-about`; `FSL-1.1-ALv2`, `src-p1105-fsl-template` converting to `Apache-2.0` after 2 years):
+Live GitHub REST API telemetry confirms massive developer adoption across self-hostable infrastructure stacks, paired with sharp licensing bifurcation (`OSI OSD`, `src-p1105-osi-osd`, `CC-BY-4.0`; `Fair Source`, `src-p1105-fair-source-about`; `FSL-1.1-ALv2`, `src-p1105-fsl-template` converting to `Apache-2.0` after 2 years — *Wave 2 lockstep SPDX correction*: the template repository itself is non-OSI source-available, updated from `'Apache-2.0'` → **`'All-Rights-Reserved'`**):
 
 | Repository (GitHub REST API, `2026-12-30`) | Stars | Forks | SPDX License | Sovereignty Class | Commercial / Hosting Model |
 | :--- | ---: | ---: | :--- | :--- | :--- |
@@ -153,15 +153,15 @@ Quantized local decoding is overwhelmingly **memory-bandwidth-bound** (under bat
 
 - **Sovereign-Resurgence Confirmation (`2027–2031`)**: Verified if **(a)** `>= 1` OSI-permissive `<= 128GB`-runnable model closes within **`<= 5 ECI points`** of closed frontier and **`>= 60%`** on `ARC-AGI-3` (or successor fluid OOD suite), **(b)** `>= 25%` of surveyed SMB/prosumer SaaS spend shifts to self-hosted or perpetual/BYO-key licensing, and **(c)** `P10.09`'s `cloud → offline` reversal rate rises above **`5%`** alongside binding right-to-repair/playability legislation beyond EC `C(2026) 4110`.
 - **Cloud-Reversion Dominance (`2027–2031`)**: Verified if **(a)** the closed-vs-permissive ECI gap persists at **`>= 15 points`** with `> 75%` of `ECI >= 165` models closed or `L1`-restricted, **(b)** `>= 75%` of top open-core/local-AI brands derive `> 80%` of revenue from metered cloud/inference subscriptions (mirroring `Ollama Cloud` & `Supabase`), and **(c)** enterprise self-hosted database/workflow share stalls below `15%` outside air-gapped defense/regulated niches.
-- **Downstream Handoffs**:
-  - `data/synthesis/mechanisms.yaml` intentionally remains at **`partially_observed`** (`10` mechanisms untouched).
-  - Feeds **`P11.06`** (`post_ai_archetypes` scoring for `local_first_sovereign_owned`, `open_core_protocol_runtime`, and `byo_key_thin_client`), **`P11.07`** (`2026–2031` hardware/law timing framework), **`P11.08`** (`analyze:saas-apocalypse` equilibrium model), and **`P11.09`** (`2027–2035+` Brier-scored forecasts).
+- **Completed Downstream Links & Post-Convergence (`W1–W3`)**:
+  - `data/synthesis/mechanisms.yaml` (`10` mechanisms) promoted both Ring `2C→2D` loops — including `mech-digital-ownership-erosion-sovereign-software-backlash` — from step-time `partially_observed` to **`empirically_observed`** in Wave 3 (`18` `src-p10*` + `18` `src-p11*` = `36` sources each).
+  - Completed Ring 2D monographs: [`P11.06` Archetype Matrix](./post-ai-product-archetype-matrix.md) (`local_first_sovereign_owned`, `open_core_protocol_runtime`) · [`P11.07` Build-Now-for-2030 Timing](./build-now-for-2030-timing-framework.md) · [`P11.08` Equilibrium & Strategy](./post-ai-software-equilibrium-and-strategy.md) · [`P11.09` Pre-Registered Forecasts](./preregistered-software-saas-forecasts.md) · [Rings 2C–2D Master Index](./README.md) · [Public SaaS Panel (`46/46`) & Archetypes (`9/9`) Catalog](./saas-panel-and-archetypes-catalog.md).
 
 ---
 
 ## 9. Complete `81/81` `src-p1105-*` Provenance & OpenAlex Appendix
 
-All `81/81` zero-collision `src-p1105-*` `metadata_only` sources (`sources: 3,876 → 3,957`, `dup_urls === 4` exact, `local_path: null` pending Wave 2 `phase11-cards.ts`) passed `HTTP 200` SHA-256 verification under `.cache/raw/{sovereign-resurgence-gh,local-first-sovereign-resurgence,sovereign-resurgence-oa}/2026-12-30/`.
+All `81/81` zero-collision `src-p1105-*` sources (step-time `metadata_only`, `sources: 3,876 → 3,957`) were upgraded in **Wave 2 (`phase11-cards.ts`)** to **`81/81` `structured_digest_only` local digests** under `content/sources/digests/p1105-*.md` (`32/32` OpenAlex = **`54,078`** cites; **`4,177 / 4,177 = 100.0%`** global local `.md`; `dup_urls === 4` exact), passing `HTTP 200` SHA-256 verification under `.cache/raw/{sovereign-resurgence-gh,local-first-sovereign-resurgence,sovereign-resurgence-oa}/2026-12-30/` — including **`1` Wave 2 lockstep license fix** on **`src-p1105-fsl-template`** (`'Apache-2.0' → 'All-Rights-Reserved'`).
 
 - **Banned / Excluded Traps Verified (`0` ingested)**: `blender.org/about/license/` (`HTTP 403` WAF; replaced by `fund.blender.org/about/`), `inkandswitch.com/local-first/` (`152B` meta-refresh stub; canonical `/essay/local-first/`), `ir.amd.com/news-events/press-releases/detail/1231/` (wrong Versal RF SoC PR), bare-root `fsl.software/` & `fizzy.do/`, retired `404`s `once.com/faq` & `jetbrains.com/ai-plans/`, `7` wrong-paper DOIs (`10.1007/978-3-642-33442-9_20`, `10.3386/w32056`, `10.1145/948109.948149`, `10.1111/j.1530-9134.2011.00308.x`, `10.1016/j.jss.2009.05.001`, `10.1016/j.respol.2012.02.005`, `10.1007/s10664-019-09746-1`), `18` already-canonical OpenAlex URLs, and `13` canonical Ring 2C/2D docs.
 - **Transparent Deviations**: (1) `src-p1105-amd-ryzen-ai-max-395` uses verbatim Wayback `20250226114058id_` (`204,015B`) because live `www.amd.com` tarpits non-browser UAs (Akamai; zero UA spoofing). (2) `src-p1105-linear-sync-engine` received clean content-negotiated Markdown (`1,510B`, `text/markdown`), correcting `published_at` to `2023-06-29`. (3) `src-p1105-nvidia-dgx-spark` title/date corrected to `2025-01-06` **Project DIGITS** (`GB10`, `128GB`, later renamed DGX Spark).

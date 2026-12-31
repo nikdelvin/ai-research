@@ -21,7 +21,7 @@
 
 ## Linked Canonical Observations
 
-- **Total Linked Rows**: `2` (milestones: `1`, synthesis_findings: `1`)
+- **Total Linked Rows**: `3` (milestones: `1`, synthesis_findings: `1`, blockers: `1`)
 
 ### Timeline Milestones (`milestones`)
 
@@ -30,4 +30,8 @@
 ### Paper XII Synthesis Findings (`synthesis_findings`)
 
 - `find-build-now-for-2030-platform-timing-and-staggered-bottleneck-unlocks-2026` (`P11.07`, `E4_EMPIRICAL_FORENSIC`): Build-Now-for-2030 Platform-Timing Paradox: Collapsing Code Lead Times vs. Staggered 2026-2035+ Ecosystem Bottlenecks
+
+### Structural Progress Blockers (`blockers`)
+
+- `blk/verification-gap` (ring `1`): The Verification Gap (RLVR Boundary)
 

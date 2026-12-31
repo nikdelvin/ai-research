@@ -1121,17 +1121,17 @@
 | `find-55-year-release-cycle-compression-prototype-vs-production-bifurcation-2026` | P10.08 / cross_ring_paradox | clean | present | trigger + baseline (p10-isolated) | 90/90 src-p10 SHA-verified | 90 local .md |
 | `find-75-year-software-survival-immortal-time-collapse-and-revocability-ratchet-2026` | P10.09 / empirical_law | clean | present | trigger + baseline (p10-isolated) | 40/40 src-p10 SHA-verified | 40 local .md |
 | `find-historical-laws-software-longevity-lockin-and-ai-continuity-2026` | P10.10 / empirical_law | clean | present | trigger + baseline (p10-isolated) | 40/40 src-p10 SHA-verified | 40 local .md |
-| `mech-digital-ownership-erosion-sovereign-software-backlash` | mechanism / threshold_phase_shift | clean | present | partially_observed (1b/18p10) | 18/18 src-p10 SHA-verified | 18 total (18 src-p10*) |
-| `mech-marginal-code-collapse-saas-oversupply-loop` | mechanism / balancing | clean | present | partially_observed (3b/18p10) | 18/18 src-p10 SHA-verified | 18 total (18 src-p10*) |
-| `blk/liability-insurability-trust` | blocker / ring 2-3 | clean | bull+bear present | ring 2-3 bidirectional (0 bleed) | 8/8 src-p10 SHA-verified | 46 total (8 src-p10*) |
-| `blk/static-data-exhaustion` | blocker / ring 1 | clean | bull+bear present | ring 1 bidirectional (0 bleed) | 8/8 src-p10 SHA-verified | 18 total (8 src-p10*) |
-| `blk/verification-gap` | blocker / ring 1 | clean | bull+bear present | ring 1 bidirectional (0 bleed) | 8/8 src-p10 SHA-verified | 30 total (8 src-p10*) |
+| `mech-digital-ownership-erosion-sovereign-software-backlash` | mechanism / threshold_phase_shift | clean | present | empirically_observed (1b/18p10) | 18/18 src-p10 SHA-verified | 36 total (18 src-p10*) |
+| `mech-marginal-code-collapse-saas-oversupply-loop` | mechanism / balancing | clean | present | empirically_observed (3b/18p10) | 18/18 src-p10 SHA-verified | 36 total (18 src-p10*) |
+| `blk/liability-insurability-trust` | blocker / ring 2-3 | clean | bull+bear present | ring 2-3 bidirectional (0 bleed) | 8/8 src-p10 SHA-verified | 54 total (8 src-p10*) |
+| `blk/static-data-exhaustion` | blocker / ring 1 | clean | bull+bear present | ring 1 bidirectional (0 bleed) | 8/8 src-p10 SHA-verified | 26 total (8 src-p10*) |
+| `blk/verification-gap` | blocker / ring 1 | clean | bull+bear present | ring 1 bidirectional (0 bleed) | 8/8 src-p10 SHA-verified | 38 total (8 src-p10*) |
 
 ## Domain G: Ring 2C Dossiers, Catalog & Master Index (12) (12 rows)
 
 | Entity ID | file_present_and_size | compliance_banner | portability_and_encoding | drift_and_hygiene_clean | index_linked |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `content/software/README.md` | 22,447 B | Academic + Non-Investment-Advice banner | clean | clean | self-index (11 docs + 16 ms + inv) |
+| `content/software/README.md` | 41,777 B | Academic + Non-Investment-Advice banner | clean | clean | self-index (11 docs + 16 ms + inv) |
 | `content/software/product-cohort-and-ownership-events-catalog.md` | 351,122 B | Academic + Non-Investment-Advice banner | clean | clean | content/software/README.md |
 | `content/software/preweb-desktop-and-games-supply-census.md` | 14,794 B | Academic + Non-Investment-Advice banner | clean | clean | content/software/README.md |
 | `content/software/oss-packages-and-app-stores-supply-census.md` | 17,302 B | Academic + Non-Investment-Advice banner | clean | clean | content/software/README.md |

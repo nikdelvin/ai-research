@@ -934,8 +934,15 @@
     perception gap, DORA 2024 -7.2% delivery stability, GitClear 4x code clones, SO trust 43.0%->33%). Cohort n=296
     (pooledSoftwareSurvivalScore=null): b2b_web_saas S(20)=0.5189 (Cox Efron HR=1.7569, p=0.0175 vs desktop 0.6666);
     ai_native_2022_plus (n=32, maxT=4) S(3)=0.8138 / S(4)=0.6781 vs 2008-2021 web/mobile 0.9240 / 0.8624 (tau=4
-    chi2=3.8417, p=0.0500); Mantel-Byar switch collapse -91.17% (n=98) / -99.30% (n=100). Remains partially_observed
-    awaiting buyer-side saas_market_panel = 0 in Phase 11 (P11.01-P11.09).
+    chi2=3.8417, p=0.0500); Mantel-Byar switch collapse -91.17% (n=98) / -99.30% (n=100). Phase 11 (P11.01-P11.09 +
+    W1-W3) completes the buyer/equilibrium loop (saas_market_panel=679 across 40 SEC EDGAR public issuers + 3 pivot
+    tickers + 3 benchmark cohorts; pooledSaasEquilibriumScore=null): AI-era per_seat conditional EV/NTM discount -25.17%
+    (beta=-0.2900, p=0.009885 vs pre-AI +8.53% p=0.6733; CR1 OLS R2=0.5156, Rule-of-X 2.5403x), exact NDR 101.0% vs
+    115.0% non-seat (MW-U p=0.00129), universal GAAP CAC payback inflation (per_seat 24.78->40.47 mo +63.3%,
+    non_seat_ex_pltr 26.50->36.935 mo +39.4%, gap p=0.7350), two-shock BVP EMCLOUD 14.13x->3.97x->3.37x->4.31x, YC
+    2026 83.70% AI, Ahrefs Pos-1 CTR -58.0%, ChartMogul ARR 41%->12% and <$50/mo 23% GRR / 32% NRR vs >$250/mo
+    70%/85%, PH Graveyard 22.04% hard-dead, CES sigma=0.50 distribution share 96.31%, and SMAA (N=969) 5/9 Pareto
+    frontier with thin_ai_wrapper_crud_control locked #9/9 (100.0%).
   linked_blocker_ids:
     - blk/verification-gap
     - blk/liability-insurability-trust
@@ -949,8 +956,12 @@
     Steelmanned incumbent defenses persist via SOC2/HIPAA/FedRAMP compliance liability, multi-year ERP switching
     costs, curated proprietary systems of record, integrated cloud suites, and Jevons-style demand expansion for
     bespoke internal and vertical software rather than uniform revenue destruction across public SaaS vendors.
-    Strictly academic economic research — never financial or investment advice.
-  empirical_status: partially_observed
+    DFII10 real-rate tightening (+390-394 bps), per_seat FCF margin expansion (18.28%->29.07%), Menlo enterprise
+    build-to-buy reversal (47%->24% internal vs 53%->76% bought), 517 FedRAMP Authorized compliance moats, selective
+    NDR disclosure attrition (30 retired_from_10k leaving n=4 paired exact NDR), and single-issuer PLTR outlier
+    isolation (40.25x EV/NTM, 147.59% 2026 Q R40) bound causal attribution. Strictly academic economic research —
+    never financial or investment advice.
+  empirical_status: empirically_observed
   source_ids:
     - src-p1001-gamalytic-steam-stats
     - src-p1001-steamworks-yir-2025
@@ -970,6 +981,24 @@
     - src-p1009-oa-suissa-2008
     - src-p1010-oa-teece-1986
     - src-p1010-oa-jacobides-cennamo-gawer-2018
+    - src-p1101-sec-cf-salesforce
+    - src-p1101-sec-cf-chegg
+    - src-p1101-sec-cf-palantir
+    - src-p1102-bvp-emcloud-2021-08
+    - src-p1102-bvp-emcloud-2026-12
+    - src-p1102-bvp-atlas-rule-of-x
+    - src-p1102-benchmarkit-2025
+    - src-p1102-sf-flex-credits-pr
+    - src-p1102-intercom-fin-pricing
+    - src-p1103-yc-oss-all
+    - src-p1103-github-octoverse-2026
+    - src-p1103-sparktoro-zero-click-2024
+    - src-p1103-ahrefs-aio-ctr-2026
+    - src-p1103-chartmogul-saaspocalypse-2026
+    - src-p1103-ph-graveyard-2026
+    - src-p1104-menlo-enterprise-genai-2025
+    - src-p1106-openai-gpts-intro
+    - src-p1108-oa-acemoglu-restrepo-2018
 
 - id: mech-digital-ownership-erosion-sovereign-software-backlash
   name: Digital Ownership Erosion Driving Regulatory Pushback and Local-First Resurgence
@@ -1006,8 +1035,16 @@
     FY14 -65.0% OpInc -> FY25 $23.769B/$8.706B; Autodesk FY18 -$509.1M -> FY26 $7.206B/$1.578B; Broadcom/VMware +148%
     FY24 OpInc; Unity -17.1% FY24 rev & Sep 2024 Runtime Fee cancellation. View #79 (31 events: 13 EULA/shutdown +
     18 statutory/judicial, 0/31 other-*, 569 orgs): EC C(2026) 4110 / IP/26/1369 (1,294,188 ECI sigs) disclosure-without-
-    ownership ceiling, CA AB 2426, EU DCD 2019/770, UsedSoft vs. Vernor/ReDigi. Remains partially_observed awaiting
-    post_ai_archetypes = 0 in Phase 11 (P11.05-P11.09).
+    ownership ceiling, CA AB 2426, EU DCD 2019/770, UsedSoft vs. Vernor/ReDigi. Phase 11 (P11.05-P11.09 + W1-W3)
+    completes the sovereign-resurgence and archetype loop (post_ai_archetypes=9, 54 balanced analogs;
+    pooledSovereignResurgenceScore=null): 15 live local-first/open-core/sovereign-AI GitHub repos total 1,222,653
+    stars and 199,130 forks; 37signals documents >$10M 5-yr cloud exit plus ONCE Writebook; SMAA (N=969) ranks
+    open_core_protocol_runtime #1 in 40.35% of weights while 0 offline_perpetual analogs exist in regulated-liability,
+    transaction-rail, or human-trust archetypes; Roofline Q4 bounds cap consumer decode (M3 Ultra 50.0/43.2 tok/s vs
+    GB10 17.1 tok/s); AI-COGS and enterprise governance drive cloud reversions (Ollama Cloud $20/$100/$500, JetBrains
+    AI credits outside fallback, Canva Affinity account tether, Supabase Docker exclusions, n8n fair-code); and 31
+    Ring 2D pre-registered forecasts (v5-ring2d, 7 balanced resolved: meanBrier=0.219516, BSS=+0.103643) anchor
+    out-of-sample tests.
   linked_blocker_ids:
     - blk/liability-insurability-trust
   favors_regime_ids:
@@ -1018,9 +1055,11 @@
   counter_mechanism_notes: >-
     Cloud subscriptions deliver genuine offsetting value: continuous security patching, cross-device sync, zero
     local-hardware CapEx, collaborative real-time editing, lower upfront entry prices, and hosted inference for
-    heavy models that exceed typical consumer devices. Structural backlash explanations remain academic analysis only
-    and never financial or investment advice.
-  empirical_status: partially_observed
+    heavy models that exceed typical consumer devices. Frontier ECI 160+ holds 0 permissive/consumer models
+    (-16.17/-18.50 2026-Q4 gap) and ARC-AGI-3 drops -83.88 pp on open weights; Eighth Circuit vacatur of the FTC
+    Negative Option Rule, Colorado HB24-1121 scope limits, and EC C(2026) 4110 voluntary framing bound statutory
+    momentum. Structural backlash explanations remain academic analysis only and never financial or investment advice.
+  empirical_status: empirically_observed
   source_ids:
     - src-p1003-adobe-flash-eol-2020
     - src-p1005-google-stadia-eol
@@ -1040,3 +1079,21 @@
     - src-p1007-cjeu-usedsoft-c128-11
     - src-p1007-ca9-vernor-autodesk-2010
     - src-p1009-oa-avelino-2019-abandonment
+    - src-p1105-ink-local-first
+    - src-p1105-37s-cloud-exit-10m
+    - src-p1105-once-writebook
+    - src-p1105-stephango-file-over-app
+    - src-p1105-jetbrains-ai-quotas
+    - src-p1105-canva-all-new-affinity
+    - src-p1105-gh-n8n
+    - src-p1105-gh-ollama
+    - src-p1105-ollama-cloud-models
+    - src-p1105-supabase-self-hosting
+    - src-p1105-fsl-template
+    - src-p1105-osi-osaid-1
+    - src-p1105-apple-m3-ultra
+    - src-p1105-nvidia-dgx-spark
+    - src-p1105-oa-williams-roofline-2009
+    - src-p1106-mcp-spec-2025
+    - src-p1109-co-hb24-1121-rtr
+    - src-p1109-ftc-negative-option-2024

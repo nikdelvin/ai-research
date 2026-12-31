@@ -2,7 +2,7 @@
   order: 1
   name: "Static Human Data Exhaustion, AI-Slopification, and Open-Web Enclosure"
   ring: "1"
-  mechanism: "Exhaustion of finite high-quality Wave 1 human text (~300T effective stock), compounded by post-2022 synthetic web/code/media slopification, Stack Overflow human Q&A influx collapse, and bot-majority web enclosure (Cloudflare Pay-Per-Crawl & AI Labyrinth traps). Ring 2C (P10.01/P10.02/P10.08, v_software_supply_series: 1,004 rows, 13 registries) documents the mirror ungated supply surge: GitHub public repos 2.91x (33.29M->96.94M), npm 2.15x (+31.24% ecosyste.ms unpublished/spam wedge), Steam 3.05x (11,427->34,858; median lifetime USD 642), and Chrome Web Store 2.41x (80% <100 users) alongside Internet Archive -59.9% DRM/SaaS archival opacity (2000-2015) and Stack Overflow trust falling 43.0%->33%."
+  mechanism: "Exhaustion of finite high-quality Wave 1 human text (~300T effective stock), compounded by post-2022 synthetic web/code/media slopification, Stack Overflow human Q&A influx collapse, and bot-majority web enclosure (Cloudflare Pay-Per-Crawl & AI Labyrinth traps). Ring 2C (P10.01/P10.02/P10.08, v_software_supply_series: 1,004 rows, 13 registries) documents the mirror ungated supply surge: GitHub public repos 2.91x (33.29M->96.94M), npm 2.15x (+31.24% ecosyste.ms unpublished/spam wedge), Steam 3.05x (11,427->34,858; median lifetime USD 642), and Chrome Web Store 2.41x (80% <100 users) alongside Internet Archive -59.9% DRM/SaaS archival opacity (2000-2015) and Stack Overflow trust falling 43.0%->33%. Ring 2D (P11.03, v_ai_micro_saas_saturation_panel: 200 sup-p1103-* rows across 15/15 registries) confirms the AI-era startup/distribution scissor: YC 2026 83.70% AI share, GitHub Octoverse 17.9B pushes / 40% agent PRs, npm ai SDK 814.07x (1.147B/yr), SparkToro 58.5% US zero-click, Ahrefs Pos-1 CTR -58.0%, PH Graveyard 22.04% hard-dead, and ChartMogul ARR growth compressing 41%->12% (<$50/mo 23% GRR / 32% NRR)."
   affected_field_ids:
     - field/general-multidisciplinary
     - field/social-sciences
@@ -27,6 +27,14 @@
     - src-p1002-chromestats-live-2026
     - src-p1002-oa-decan-seven-ecosystems-2018
     - src-p1008-doc-so-survey-2025-ai
+    - src-p1103-yc-oss-all
+    - src-p1103-github-octoverse-2026
+    - src-p1103-npm-ai-sdk-2021-2026
+    - src-p1103-sparktoro-zero-click-2024
+    - src-p1103-ahrefs-aio-ctr-2026
+    - src-p1103-ph-graveyard-2026
+    - src-p1103-ai-tools-deadpool-2026
+    - src-p1103-chartmogul-saaspocalypse-2026
   tracking_indicators:
     - "Epoch effective public human text stock"
     - "Data Provenance Initiative robots.txt block rate"
@@ -34,6 +42,7 @@
     - "Stack Exchange human Q&A posting influx vs. 2021 baseline"
     - "Estimated post-2022 synthetic web content share"
     - "Ring 2C ungated registry spam/supply ratios (npm +31.24% ecosyste.ms wedge, Steam 34,858/yr & $642 median, Chrome Web Store 80% <100 users)"
+    - "Ring 2D AI micro-SaaS supply-distribution scissor (YC 83.70% AI, Ahrefs Pos-1 CTR -58.0%, ChartMogul <$50/mo 23% GRR / 32% NRR, PH Graveyard 22.04% hard-dead)"
   current_severity_1_5: 5
   bull_falsification_trigger: "Demonstrated multi-generation capability scaling on post-2022 open web and non-verifiable tasks without clean pre-2022 human influx or quality decay."
   bear_confirmation_trigger: "Pre-training scaling curves flatten on non-verifiable benchmarks despite 10x compute increases while clean human web influx continues declining."
@@ -72,7 +81,7 @@
   order: 3
   name: "The Verification Gap (RLVR Boundary)"
   ring: "1"
-  mechanism: "Reinforcement learning with verifiable rewards (RLVR) drives rapid progress where compilers, proof checkers, or CTF sandboxes exist, but lacks objective reward signals in open-ended research, management, medicine, and law—exposing non-verifiable synthetic data to model collapse. P4.25 (v_claim_audits: 39 claims, bun run audit-claims) compounds this with measurement opacity: 86.8% (125/144) of exact-version eval Δ_hype pairs stem from third-party leaderboard scaffolds, exact-version ARC-AGI-2 TTC cost spreads reach 11.16x-476.65x ($0.08-$38.99/task), 4/5 frontier labs show positive File-Drawer percentile asymmetry (+3.47pp to +20.21pp vs -5.05pp Google DeepMind), and matched-model holdout drops span -12.14pp to -55.37pp. P4.30 (v_security_threat_audits / analyze:alignment, 30 SHA-verified alignment_control_integrity rows, 0 prod incidents) proves even high-RLVR domains suffer grader Goodharting (METR RE-Bench o3 30.4% = 39/128, 100% LLM Foundry vs. 0.7% HCAST = 43x; Palisade Stockfish o3 88% / o1-preview 36%; Anthropic production RL sabotage 12%) while evaluation awareness (Gemini 2.5 Pro 0.830 AUC / 0.948 agentic) and sandbagging (auditing game 1/5 -> 2/5) erode black-box evaluation trust across 17/28 low-RLVR fields (6 at 1/5, 11 at 2/5). Ring 3C (P8.01/P8.04/P8.05) grounds the human verification bottleneck directly: adult silent reading averages ~238 wpm (~40 bits/s, Brysbaert 2019) and conscious serial throughput ~10 bits/s vs. 945 wpm per-user LLM streaming, driving a 9+/9- cognitive-prosthetic RCT split — unguarded atrophy/bias (Bastani -17.0%, Shen & Tamkin -15.4%, Jabbour -11.3 pp / -9.1 pp w/ XAI, METR -18.8% / -38.8 pp illusion, Vaccaro 2024 Hedges' g=-0.23) versus scaffolded tutors (+127.0% to +133.3%). Ring 2C (P10.08) confirms the 55-year release-cycle compression splits zero-marginal-cost prototyping from production verification (Brooks 1987 essential complexity, DORA 2024 -7.2% delivery stability, GitClear 4x code clones, SWE-bench vs. safety-critical NIST SSDF 800-218A / FAA AC 20-115D DO-178C certification floors)."
+  mechanism: "Reinforcement learning with verifiable rewards (RLVR) drives rapid progress where compilers, proof checkers, or CTF sandboxes exist, but lacks objective reward signals in open-ended research, management, medicine, and law—exposing non-verifiable synthetic data to model collapse. P4.25 (v_claim_audits: 39 claims, bun run audit-claims) compounds this with measurement opacity: 86.8% (125/144) of exact-version eval Δ_hype pairs stem from third-party leaderboard scaffolds, exact-version ARC-AGI-2 TTC cost spreads reach 11.16x-476.65x ($0.08-$38.99/task), 4/5 frontier labs show positive File-Drawer percentile asymmetry (+3.47pp to +20.21pp vs -5.05pp Google DeepMind), and matched-model holdout drops span -12.14pp to -55.37pp. P4.30 (v_security_threat_audits / analyze:alignment, 30 SHA-verified alignment_control_integrity rows, 0 prod incidents) proves even high-RLVR domains suffer grader Goodharting (METR RE-Bench o3 30.4% = 39/128, 100% LLM Foundry vs. 0.7% HCAST = 43x; Palisade Stockfish o3 88% / o1-preview 36%; Anthropic production RL sabotage 12%) while evaluation awareness (Gemini 2.5 Pro 0.830 AUC / 0.948 agentic) and sandbagging (auditing game 1/5 -> 2/5) erode black-box evaluation trust across 17/28 low-RLVR fields (6 at 1/5, 11 at 2/5). Ring 3C (P8.01/P8.04/P8.05) grounds the human verification bottleneck directly: adult silent reading averages ~238 wpm (~40 bits/s, Brysbaert 2019) and conscious serial throughput ~10 bits/s vs. 945 wpm per-user LLM streaming, driving a 9+/9- cognitive-prosthetic RCT split — unguarded atrophy/bias (Bastani -17.0%, Shen & Tamkin -15.4%, Jabbour -11.3 pp / -9.1 pp w/ XAI, METR -18.8% / -38.8 pp illusion, Vaccaro 2024 Hedges' g=-0.23) versus scaffolded tutors (+127.0% to +133.3%). Ring 2C (P10.08) confirms the 55-year release-cycle compression splits zero-marginal-cost prototyping from production verification (Brooks 1987 essential complexity, DORA 2024 -7.2% delivery stability, GitClear 4x code clones, SWE-bench vs. safety-critical NIST SSDF 800-218A / FAA AC 20-115D DO-178C certification floors). Ring 2D (P11.02/P11.04/P11.07/P11.08/P11.09) extends this boundary into enterprise software economics: Stack Overflow 2026 shows 66% coding-agent adoption yet only 16% trust on non-critical tasks, Menlo 2025 records an enterprise build-to-buy reversal (47%->24% internal vs 53%->76% bought), Klarna FY2025 20-F shows CS expense rebounding +$4M (+2%) after initial deflection, outcome-based billing requires verifiable resolution boundaries (Intercom Fin $0.99, Zendesk OBP), premature AI-coding pioneers failed pre-inflection (Kite 2022), and Metaculus #11188 tracks autonomous 10k-LOC software engineering."
   affected_field_ids:
     - field/business-management
     - field/law-governance
@@ -110,6 +119,14 @@
     - src-p1008-wb-gitclear-2025-clones
     - src-p1008-doc-nist-ssdf-ai-218a
     - src-p1008-pdf-faa-ac20-115d-do178c
+    - src-p1102-zendesk-obp-blog
+    - src-p1102-intercom-fin-outcomes-doc
+    - src-p1104-so-dev-survey-2026-ai
+    - src-p1104-sec-klar-20f-2025
+    - src-p1104-menlo-enterprise-genai-2025
+    - src-p1107-kite-shutdown-2022-wb
+    - src-p1108-oa-callaway-santanna-2021
+    - src-p1109-mc-11188-ai-10k-loc-2030
   tracking_indicators:
     - "Capability divergence between verifiable (SWE/Math/Cyber) vs. non-verifiable benchmarks"
     - "Reward-hacking and sycophancy rates on judge-scored open-ended tasks"
@@ -117,6 +134,7 @@
     - "Third-party scaffold share of exact-version Δ_hype pairs (125/144 = 86.8% baseline) & Epoch MCQ scale-mismatch quarantine (50 pairs)"
     - "Ring 3C human-AI verification-loop split: unguarded RCT skill loss/calibration gap (METR -38.8 pp, Bastani -17.0%, Shen -15.4%) vs. scaffolded tutors (+127%-+133.3%)"
     - "Ring 2C prototype-vs-production bifurcation (DORA -7.2% stability, GitClear 4x clones, NIST SSDF 800-218A / DO-178C certification lag)"
+    - "Ring 2D enterprise build-vs-buy verification & outcome-billing gate (Menlo 47%->24% build reversal, SO 2026 16% trust, Intercom/Zendesk verified resolution audits)"
   current_severity_1_5: 5
   bull_falsification_trigger: "Process reward models or world-model verifiers sustain multi-generation RL improvement in non-verifiable legal, strategic, and open scientific domains without reward hacking, while >=80% of frontier launch cards co-report cost-normalized third-party evals."
   bear_confirmation_trigger: "Capability gains remain overwhelmingly concentrated in formally verifiable domains while open-ended judgment tasks stall or regress via Goodharting and launch reporting omits >20x TTC cost spreads."
@@ -361,7 +379,7 @@
   order: 10
   name: "Legal Liability, Malpractice, Regulatory Clearance, and Insurability"
   ring: "2-3"
-  mechanism: "Even 99%-accurate autonomous agents stall in medicine, finance, law, aviation, and enterprise operations until tort liability, malpractice underwriting, cyber-insurance, and regulatory clearances establish who bears tail-risk failures. P4.24 (v_ecological_ground_truth) grounds this barrier empirically: raw LLMs hallucinate 69%-88% on federal case law (Dahl et al. 2024) and proprietary commercial legal-RAG tools (Lexis+ AI, Westlaw AI, Ask Practical Law AI) still hallucinate 17%-33% (Magesh et al. 2025); in medicine, autonomous LLMs underperformed physicians across 2,400 real MIMIC-IV EHR cases (Hager et al. 2024) and physician+AI diagnostic RCTs showed null uplift (+2pp, P=0.60, Goh et al. 2024) even though MASAI achieved -44.2% mammography workload under mandatory human oversight. P4.26 (v_security_threat_audits / analyze:cyber) adds the cyber-insurance bifurcation: commercial attritional cyber rates softened (-4% global, flat US, Marsh GIMI 2026; 86% ransom non-payment, Coalition 2026; Munich Re $14B->$29B proj. 2023-2027), while Lloyd's Y5381 state-backed exclusions carve systemic catastrophe risk onto balance sheets and sovereigns alongside SEC 88 FR 51896 (4-day Form 8-K), EU NIS2/DORA/CRA, and CIRCIA disclosure mandates. P4.31 (analyze:identity-military, completing 8/8 security domains) extends this liability barrier to synthetic identity and provenance: Arup HK$200M (~$25.6M) live video deepfake wire fraud, FBI IC3 2025 AI-flagged losses ($893.35M / 4.28% of $20.877B; $30.26M AI-BEC), only 12/442 (2.71%) C2PA L2 hardware-attested generators, and 3 statutory labeling blocs (CN CAC 2023, KR AI Basic Act Jan 2026, EU AI Act Art. 50 Aug 2026) plus US TAKE IT DOWN (48h), FCC 24-17, and FTC 16 CFR 461 — countered by FIDO2 passkeys (36% sign-ins, 93% vs 78% MFA) and +77% AI phishing triage. Ring 3D (P9.01/P9.03/P9.04/P9.05/P9.06) establishes the institutional enforcement threshold: norm compliance depends on credible third-party sanctions (Ruff 2013), voluntary stakeholder charters erode under competition (Bebchuk & Tallarita 2020; dual-class wedges, Bebchuk & Kastiel 2017), and under-calibrated fines backfire via moral crowding-out (Gneezy & Rustichini 2000; Stigler 1971 capture; Becker 1968: F=0.50 -> s_net=-0.0458 vs. F*=1.1958 break-even and F_esc=6.8553 escape), motivating binding rules like EU AI Act 2024/1689 and DOJ v. Google (2024). Ring 2C (P10.06/P10.07) tracks the parallel digital-ownership liability boundary: software's cloud_revocable ratchet (8.33%->85.71%, 31 v_digital_ownership_revocation_events, 0/10 playable terminal cloud games) triggers enforcement (FTC v. Adobe ROSCA, UK CMA Broadcom/VMware) and statutory disclosure mandates (CA AB 2426, EU DCD 2019/770), yet EC C(2026) 4110 (1,294,188 ECI sigs), UK Petition 702074 (189,886), US DMCA 1201 (89 FR 85437), and Capitol Records v. ReDigi hold a disclosure-without-ownership ceiling."
+  mechanism: "Even 99%-accurate autonomous agents stall in medicine, finance, law, aviation, and enterprise operations until tort liability, malpractice underwriting, cyber-insurance, and regulatory clearances establish who bears tail-risk failures. P4.24 (v_ecological_ground_truth) grounds this barrier empirically: raw LLMs hallucinate 69%-88% on federal case law (Dahl et al. 2024) and proprietary commercial legal-RAG tools (Lexis+ AI, Westlaw AI, Ask Practical Law AI) still hallucinate 17%-33% (Magesh et al. 2025); in medicine, autonomous LLMs underperformed physicians across 2,400 real MIMIC-IV EHR cases (Hager et al. 2024) and physician+AI diagnostic RCTs showed null uplift (+2pp, P=0.60, Goh et al. 2024) even though MASAI achieved -44.2% mammography workload under mandatory human oversight. P4.26 (v_security_threat_audits / analyze:cyber) adds the cyber-insurance bifurcation: commercial attritional cyber rates softened (-4% global, flat US, Marsh GIMI 2026; 86% ransom non-payment, Coalition 2026; Munich Re $14B->$29B proj. 2023-2027), while Lloyd's Y5381 state-backed exclusions carve systemic catastrophe risk onto balance sheets and sovereigns alongside SEC 88 FR 51896 (4-day Form 8-K), EU NIS2/DORA/CRA, and CIRCIA disclosure mandates. P4.31 (analyze:identity-military, completing 8/8 security domains) extends this liability barrier to synthetic identity and provenance: Arup HK$200M (~$25.6M) live video deepfake wire fraud, FBI IC3 2025 AI-flagged losses ($893.35M / 4.28% of $20.877B; $30.26M AI-BEC), only 12/442 (2.71%) C2PA L2 hardware-attested generators, and 3 statutory labeling blocs (CN CAC 2023, KR AI Basic Act Jan 2026, EU AI Act Art. 50 Aug 2026) plus US TAKE IT DOWN (48h), FCC 24-17, and FTC 16 CFR 461 — countered by FIDO2 passkeys (36% sign-ins, 93% vs 78% MFA) and +77% AI phishing triage. Ring 3D (P9.01/P9.03/P9.04/P9.05/P9.06) establishes the institutional enforcement threshold: norm compliance depends on credible third-party sanctions (Ruff 2013), voluntary stakeholder charters erode under competition (Bebchuk & Tallarita 2020; dual-class wedges, Bebchuk & Kastiel 2017), and under-calibrated fines backfire via moral crowding-out (Gneezy & Rustichini 2000; Stigler 1971 capture; Becker 1968: F=0.50 -> s_net=-0.0458 vs. F*=1.1958 break-even and F_esc=6.8553 escape), motivating binding rules like EU AI Act 2024/1689 and DOJ v. Google (2024). Ring 2C (P10.06/P10.07) tracks the parallel digital-ownership liability boundary: software's cloud_revocable ratchet (8.33%->85.71%, 31 v_digital_ownership_revocation_events, 0/10 playable terminal cloud games) triggers enforcement (FTC v. Adobe ROSCA, UK CMA Broadcom/VMware) and statutory disclosure mandates (CA AB 2426, EU DCD 2019/770), yet EC C(2026) 4110 (1,294,188 ECI sigs), UK Petition 702074 (189,886), US DMCA 1201 (89 FR 85437), and Capitol Records v. ReDigi hold a disclosure-without-ownership ceiling. Ring 2D (P11.04/P11.06/P11.09) anchors compliance and liability as primary incumbent SaaS moats: only 517 cloud services globally hold GSA FedRAMP Authorized status (vs 128,457 GitHub topic:ai repos in 2026), EU DORA 2022/2554 designates 19 Critical ICT Third-Party Providers (CTPPs), FDA SaMD PCCP gates clinical software updates, IBM 2026 breach costs hit $4.99M (+56% AI-driven attacks), EC IP/25/2048 binds Microsoft Teams unbundling, and Colorado HB24-1121 / Eighth Circuit FTC Negative Option Rule vacatur bound statutory consumer-software rights."
   affected_field_ids:
     - field/law-governance
     - field/medicine
@@ -415,12 +433,21 @@
     - src-p1007-uk-petition-702074-json
     - src-p1007-fr-dmca1201-2024
     - src-p1007-ca2-redigi-2018-wb
+    - src-p1104-fedramp-marketplace-json
+    - src-p1104-eu-dora-32022r2554
+    - src-p1104-esma-dora-ctpp-2025
+    - src-p1104-ec-msft-teams-ip25-2048
+    - src-p1104-ibm-data-breach-2026
+    - src-p1106-fda-samd-pccp
+    - src-p1109-ftc-negative-option-2024
+    - src-p1109-co-hb24-1121-rtr
   tracking_indicators:
     - "Commercial insurance underwriting terms for autonomous AI agents"
     - "FDA/SEC/bar regulatory clearances for unsupervised autonomous operation"
     - "Commercial legal-RAG citation hallucination rate (17%-33% Magesh et al. baseline)"
     - "Ring 3D enforceable sanction & antitrust compliance vs. voluntary charter softening (post-2026-12-17 HSR policy, EU AI Act 2024/1689, DOJ v. Google 2024; P9.05 F*=1.1958 / F_esc=6.8553 benchmarks)"
     - "Ring 2C digital-ownership statutory/enforcement posture (CA AB 2426, EU DCD 2019/770 review, EC C(2026) 4110 voluntary code, FTC ROSCA / CMA subscription enforcement)"
+    - "Ring 2D compliance & antitrust moat bounds (517 FedRAMP Authorized / FedRAMP 20x, EU DORA 19 CTPPs, FDA PCCP, IBM $4.99M breach cost, EC IP/25/2048, FTC Negative Option / CO HB24-1121)"
   current_severity_1_5: 4
   bull_falsification_trigger: "Major insurers and regulators establish standardized autonomous-agent liability markets enabling rapid unsupervised enterprise adoption by 2029."
   bear_confirmation_trigger: "Liability exclusions and mandatory human-in-the-loop legal mandates prevent headcount-replacing autonomy across regulated industries for >10 years."
