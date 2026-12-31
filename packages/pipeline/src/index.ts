@@ -82,6 +82,7 @@ import { softwareLongevityLawsAdapter } from './adapters/software-longevity-laws
 import { softwareMonetizationForensicsAdapter } from './adapters/software-monetization-forensics.ts'
 import { softwareOwnershipRevocationAdapter } from './adapters/software-ownership-revocation.ts'
 import { softwareReleaseCyclesAdapter } from './adapters/software-release-cycles.ts'
+import { softwareSaasForecastsAdapter } from './adapters/software-saas-forecasts.ts'
 import { softwareSurvivalMethodologyAdapter } from './adapters/software-survival-methodology.ts'
 import { stackExchangeAdapter } from './adapters/stack-exchange.ts'
 import { stanfordHelmAdapter } from './adapters/stanford-helm.ts'
@@ -167,7 +168,7 @@ export interface AdapterListing {
 }
 
 /**
- * Canonical registry of production sync adapters (populated across P2.02 - P11.08).
+ * Canonical registry of production sync adapters (populated across P2.02 - P11.09).
  */
 export const ADAPTER_REGISTRY: readonly SyncAdapter[] = [
   epochModelsAdapter,
@@ -258,7 +259,8 @@ export const ADAPTER_REGISTRY: readonly SyncAdapter[] = [
   localFirstSovereignResurgenceAdapter,
   postAiArchetypesAdapter,
   platformTimingFrameworkAdapter,
-  saasEquilibriumMethodologyAdapter
+  saasEquilibriumMethodologyAdapter,
+  softwareSaasForecastsAdapter
 ]
 
 export const getAdapterById = (id: string): SyncAdapter | undefined => ADAPTER_REGISTRY.find((a) => a.id === id)
@@ -481,6 +483,7 @@ export * from './adapters/software-longevity-laws.ts'
 export * from './adapters/software-monetization-forensics.ts'
 export * from './adapters/software-ownership-revocation.ts'
 export * from './adapters/software-release-cycles.ts'
+export * from './adapters/software-saas-forecasts.ts'
 export * from './adapters/software-survival-methodology.ts'
 export * from './adapters/stack-exchange.ts'
 export * from './adapters/stanford-helm.ts'

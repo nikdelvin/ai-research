@@ -20,6 +20,8 @@ export const RING3C_FORECAST_DOMAINS = ['cognitive_bandwidth_and_bci'] as const
 
 export const RING3D_FORECAST_DOMAINS = ['power_equilibria_and_coordination'] as const
 
+export const RING2D_FORECAST_DOMAINS = ['software_and_saas_evolution'] as const
+
 export const FORECAST_DOMAINS = [
   'macro_regime',
   'computer_use_agentic_security',
@@ -29,7 +31,8 @@ export const FORECAST_DOMAINS = [
   'macro_tfp_and_labor',
   ...RING2B_FORECAST_DOMAINS,
   ...RING3C_FORECAST_DOMAINS,
-  ...RING3D_FORECAST_DOMAINS
+  ...RING3D_FORECAST_DOMAINS,
+  ...RING2D_FORECAST_DOMAINS
 ] as const
 
 export const FORECAST_HORIZON_BUCKETS = [
@@ -272,9 +275,52 @@ export interface PowerEquilibriaForecastSlice {
   }
 }
 
+export interface SoftwareSaasForecastSlice {
+  readonly totals: {
+    readonly totalRows: number
+    readonly preregisteredCount: number
+    readonly externalBaselineCount: number
+    readonly resolvedCount: number
+    readonly unresolvedCount: number
+    readonly shaVerifiedSources: number
+    readonly nullShaSources: number
+    readonly domainsPopulatedCount: number
+  }
+  readonly byHorizonBucket: readonly {
+    readonly horizonBucket: string
+    readonly preregisteredCount: number
+    readonly externalBaselineCount: number
+    readonly resolvedCount: number
+  }[]
+  readonly retrospectiveSoftwareCalibration: {
+    readonly resolvedCount: number
+    readonly meanBrier: number | null
+    readonly meanLogLoss: number | null
+    readonly baseRate: number | null
+    readonly brierSkillScore: number | null
+    readonly murphyExact: MurphyDecomposition | null
+    readonly qualitativeSensitivity: readonly QualitativeSensitivityPoint[]
+  }
+  readonly pairedSoftwareDivergence: readonly BaselineDivergenceEntry[]
+  readonly liveRing2dAnchors: {
+    readonly saasEquilibriumRowsCount: number
+    readonly saasIssuersCount: number
+    readonly perSeatRowsCount: number
+    readonly hybridRowsCount: number
+    readonly usageRowsCount: number
+    readonly outcomeRowsCount: number
+    readonly aiPricingPivotCount: number
+    readonly archetypeCount: number
+    readonly negativeControlArchetypeCount: number
+    readonly microSaasSaturationRowsCount: number
+    readonly ownershipRevocationEventsCount: number
+    readonly softwareCohortRowsCount: number
+  }
+}
+
 export interface ForecastScorerReport {
   readonly stepId: 'P4.32'
-  readonly schemaVersion: 'v4-ring3d'
+  readonly schemaVersion: 'v5-ring2d'
   readonly antiPoolingPolicy: string
   readonly nonInvestmentAdviceNotice: string
   readonly totals: {
@@ -337,6 +383,7 @@ export interface ForecastScorerReport {
   readonly roboticsSlice: RoboticsForecastSlice
   readonly cognitionSlice: CognitionForecastSlice
   readonly powerEquilibriaSlice: PowerEquilibriaForecastSlice
+  readonly softwareSaasSlice: SoftwareSaasForecastSlice
 }
 
 const roundTo = (val: number, digits: number): number => {
@@ -902,9 +949,36 @@ export const scoreForecasts = (dbPath: string): ForecastScorerReport => {
       )
       .get()
 
+    const softwareRows = db.query<ForecastScorecardRow, []>('SELECT * FROM v_software_saas_forecast_scorecard').all()
+    const softwareByHorizonBucket = FORECAST_HORIZON_BUCKETS.map((horizonBucket) => {
+      const subset = softwareRows.filter((r) => r.horizon_bucket === horizonBucket)
+      return {
+        horizonBucket,
+        preregisteredCount: subset.filter((r) => r.is_preregistered === 1).length,
+        externalBaselineCount: subset.filter((r) => r.is_preregistered === 0).length,
+        resolvedCount: subset.filter((r) => r.is_resolved === 1).length
+      }
+    })
+    const softwareResolved = softwareRows.filter((r) => r.is_resolved === 1 && r.outcome_resolved !== null)
+    const softwarePairs = softwareResolved.map((r) => ({
+      p: r.probability_0_to_1,
+      y: (r.outcome_resolved ?? 0) as 0 | 1
+    }))
+    const swMurphyExact = softwarePairs.length > 0 ? computeMurphyDecomposition(softwarePairs, 'exact') : null
+    const swMeanBrier = swMurphyExact ? swMurphyExact.meanBrier : null
+    const swBaseRate = swMurphyExact ? swMurphyExact.baseRate : null
+    const swMeanLogLoss =
+      softwarePairs.length > 0
+        ? roundTo(
+            softwarePairs.reduce((acc, item) => acc + computeLogLoss(item.p, item.y), 0) / softwarePairs.length,
+            6
+          )
+        : null
+    const swBss = swMeanBrier !== null && swBaseRate !== null ? computeBrierSkillScore(swMeanBrier, swBaseRate) : null
+
     const report: ForecastScorerReport = {
       stepId: 'P4.32',
-      schemaVersion: 'v4-ring3d',
+      schemaVersion: 'v5-ring2d',
       antiPoolingPolicy:
         'ZERO_CROSS_HORIZON_GRAND_MEAN: Never pool probabilities across incompatible forecast domains, event definitions, or horizons. Compare external baselines strictly via paired question_cluster_id spreads and compute Murphy/Brier metrics solely over resolved outcomes.',
       nonInvestmentAdviceNotice:
@@ -1090,6 +1164,55 @@ export const scoreForecasts = (dbPath: string): ForecastScorerReport => {
           ),
           chinaParallelNodeCount: countOf('SELECT COUNT(*) AS c FROM v_china_parallel_stack_audit'),
           chinaDomesticGlobalShare2026Q2Pct: chinaShareRow?.cn_global_pct ?? null
+        }
+      },
+      softwareSaasSlice: {
+        totals: {
+          totalRows: softwareRows.length,
+          preregisteredCount: softwareRows.filter((r) => r.is_preregistered === 1).length,
+          externalBaselineCount: softwareRows.filter((r) => r.is_preregistered === 0).length,
+          resolvedCount: softwareRows.filter((r) => r.is_resolved === 1).length,
+          unresolvedCount: softwareRows.filter((r) => r.is_resolved === 0).length,
+          shaVerifiedSources: softwareRows.filter((r) => r.source_sha256 !== null).length,
+          nullShaSources: softwareRows.filter((r) => r.source_sha256 === null).length,
+          domainsPopulatedCount: softwareRows.length > 0 ? 1 : 0
+        },
+        byHorizonBucket: softwareByHorizonBucket,
+        retrospectiveSoftwareCalibration: {
+          resolvedCount: softwareResolved.length,
+          meanBrier: swMeanBrier,
+          meanLogLoss: swMeanLogLoss,
+          baseRate: swBaseRate,
+          brierSkillScore: swBss !== null ? roundTo(swBss, 6) : null,
+          murphyExact: swMurphyExact,
+          qualitativeSensitivity: computeQualitativeSensitivitySweep(softwareResolved)
+        },
+        pairedSoftwareDivergence: computeBaselineDivergence(softwareRows),
+        liveRing2dAnchors: {
+          saasEquilibriumRowsCount: countOf('SELECT COUNT(*) AS c FROM v_saas_equilibrium_panel'),
+          saasIssuersCount: countOf('SELECT COUNT(DISTINCT org_id) AS c FROM v_saas_equilibrium_panel'),
+          perSeatRowsCount: countOf(
+            "SELECT COUNT(*) AS c FROM v_saas_equilibrium_panel WHERE pricing_model_type = 'per_seat'"
+          ),
+          hybridRowsCount: countOf(
+            "SELECT COUNT(*) AS c FROM v_saas_equilibrium_panel WHERE pricing_model_type = 'hybrid_seat_usage'"
+          ),
+          usageRowsCount: countOf(
+            "SELECT COUNT(*) AS c FROM v_saas_equilibrium_panel WHERE pricing_model_type = 'usage_consumption'"
+          ),
+          outcomeRowsCount: countOf(
+            "SELECT COUNT(*) AS c FROM v_saas_equilibrium_panel WHERE pricing_model_type = 'outcome_based'"
+          ),
+          aiPricingPivotCount: countOf(
+            'SELECT COUNT(*) AS c FROM v_saas_benchmarks_and_pivots WHERE is_ai_pricing_pivot_case = 1'
+          ),
+          archetypeCount: countOf('SELECT COUNT(*) AS c FROM v_post_ai_archetypes'),
+          negativeControlArchetypeCount: countOf(
+            'SELECT COUNT(*) AS c FROM v_post_ai_archetypes WHERE is_negative_control = 1'
+          ),
+          microSaasSaturationRowsCount: countOf('SELECT COUNT(*) AS c FROM v_ai_micro_saas_saturation_panel'),
+          ownershipRevocationEventsCount: countOf('SELECT COUNT(*) AS c FROM v_digital_ownership_revocation_events'),
+          softwareCohortRowsCount: countOf('SELECT COUNT(*) AS c FROM v_software_survival_panel')
         }
       }
     }

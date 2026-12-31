@@ -26556,6 +26556,600 @@ export const validateDataset = (rootDir: string): ValidationReport => {
     }
   }
 
+  // Pass 4cl: Ring 2D P11.09 software_and_saas_evolution pre-registered forecasts, src-p1109-* provenance,
+  // Paper XII Finding #119 isolation, monograph hygiene & prerequisite non-regression (7 mechanical guards).
+  const ring2dForecastDomain = 'software_and_saas_evolution'
+  const ring2dForecasts = parsed.forecasts.filter((r) => r.forecast_domain === ring2dForecastDomain)
+  const p4clSources = parsed.sources.filter(
+    (r) => typeof r.source_id === 'string' && r.source_id.startsWith('src-p1109-')
+  )
+  const p4clFindings = parsed.synthesis_findings.filter((r) => r.step_id === 'P11.09')
+  if (ring2dForecasts.length > 0 || p4clSources.length > 0 || p4clFindings.length > 0) {
+    const p4clLowerHexShaRe = /^[0-9a-f]{64}$/
+    const p4clRepeatedShaRe = /^(.)\1{63}$/
+    const p4clForwardBuckets = ['2027_2028', '2029_2030', '2031_2035', '2036_2040_plus'] as const
+    const p4clQuarantinedMcRe = /\b(?:43800|39352|41806)\b/
+    const p4clBannedDois = [
+      '10.1287/mnsc.1070.0725',
+      '10.2753/mis0742-1222270102',
+      '10.1145/1327452.1327462',
+      '10.1111/1467-6451.00128',
+      '10.1287/mnsc.1040.0329',
+      '10.2139/ssrn.4596436',
+      '10.1093/jiplp/jpt245',
+      '10.1177/1745691614527464',
+      '10.1287/mnsc.2018.3081',
+      '10.1287/mnsc.2017.2877',
+      '10.1287/mksc.1090.0528',
+      '10.1111/j.1740-1461.2011.01222.x',
+      '10.1093/joclec/nhaa014',
+      '10.1214/14-aoas771',
+      '10.1017/s1930297500005015',
+      '10.2307/1884469',
+      '10.1007/978-3-642-56626-4_2',
+      '10.1093/joclec/nhz015',
+      '10.1145/1226736.1226758',
+      '10.2307/4135723',
+      '10.1086/663158',
+      '10.2307/1229500',
+      '10.2307/3481363',
+      '10.1257/0895330053147958',
+      '10.5210/fm.v9i9.1173'
+    ] as const
+    const p4clBashDollarRe = /(?:^|[\s(])[+-]?\.\d+[BMKT]\b/
+    const p4clLocalUriRe = /file:\/\/\/(?:Users|home)\//i
+    const p4clAdviceRe =
+      /\b(?:buy rating|price target|strong buy|sell recommendation|outperform rating|underperform rating|guaranteed return|stock pick|portfolio recommendation)\b|(?<!\b(?:not|never|no|nor)\s+)(?<!\b(?:financial|trading)\s+or\s+)(?<!non-)\b(?:financial|investment)\s+advice\b/i
+    const p4clHasCtrlChar = (text: string): boolean => {
+      for (let i = 0; i < text.length; i += 1) {
+        const code = text.charCodeAt(i)
+        if ((code >= 0 && code <= 8) || code === 11 || code === 12 || (code >= 14 && code <= 31)) {
+          return true
+        }
+      }
+      return false
+    }
+    const p4clCheckProse = (
+      table: DatasetTableName,
+      location: string,
+      text: string,
+      label: string
+    ): void => {
+      if (p4clAdviceRe.test(text)) {
+        errors.push({
+          pass: 'policy',
+          table,
+          location,
+          message: `Pass 4cl P11.09 non-investment-advice violation in ${label}`
+        })
+      }
+      if (
+        p4clLocalUriRe.test(text) ||
+        p4clBashDollarRe.test(text) ||
+        text.includes('\uFFFD') ||
+        p4clHasCtrlChar(text)
+      ) {
+        errors.push({
+          pass: 'policy',
+          table,
+          location,
+          message: `Pass 4cl P11.09 prose/hygiene violation in ${label}`
+        })
+      }
+    }
+
+    const r2dPrereg = ring2dForecasts.filter((r) => r.forecaster_type === 'ai_research_preregistered')
+    const r2dExternal = ring2dForecasts.filter((r) => r.forecaster_type !== 'ai_research_preregistered')
+    const r2dExternalTypes = new Set(r2dExternal.map((r) => String(r.forecaster_type ?? '')))
+
+    // Guard 1: Portfolio depth, 4 forward horizon buckets & >= 3 external forecaster_types
+    if (r2dPrereg.length < 16) {
+      errors.push({
+        pass: 'policy',
+        table: 'forecasts',
+        location: loaded.forecasts.filePath,
+        message: `Pass 4cl P11.09 portfolio violation: expected >= 16 ai_research_preregistered rows in ${ring2dForecastDomain}, got ${r2dPrereg.length}`
+      })
+    }
+    for (const bucket of p4clForwardBuckets) {
+      if (!r2dPrereg.some((r) => r.horizon_bucket === bucket)) {
+        errors.push({
+          pass: 'policy',
+          table: 'forecasts',
+          location: loaded.forecasts.filePath,
+          message: `Pass 4cl P11.09 horizon coverage violation: forward bucket "${bucket}" requires >= 1 ai_research_preregistered row`
+        })
+      }
+    }
+    if (r2dExternal.length < 10 || r2dExternalTypes.size < 3) {
+      errors.push({
+        pass: 'policy',
+        table: 'forecasts',
+        location: loaded.forecasts.filePath,
+        message: `Pass 4cl P11.09 external baseline violation: expected >= 10 external rows (got ${r2dExternal.length}) across >= 3 distinct forecaster_types (got ${r2dExternalTypes.size})`
+      })
+    }
+
+    // Guard 2 & Guard 4 (preregistered): unique cluster, null issuer, linkage, strict band
+    const r2dPreregClusters = new Map<string, string>()
+    for (const row of r2dPrereg) {
+      const fid = String(row.forecast_id ?? '?')
+      const loc = `${loaded.forecasts.filePath}#${fid}`
+      const cluster = typeof row.question_cluster_id === 'string' ? row.question_cluster_id.trim() : ''
+      if (!cluster) {
+        errors.push({
+          pass: 'policy',
+          table: 'forecasts',
+          location: loc,
+          message:
+            'Pass 4cl P11.09 cluster violation: ai_research_preregistered row requires non-null question_cluster_id'
+        })
+      } else if (r2dPreregClusters.has(cluster)) {
+        errors.push({
+          pass: 'policy',
+          table: 'forecasts',
+          location: loc,
+          message: `Pass 4cl P11.09 cluster violation: duplicate question_cluster_id "${cluster}" (also on "${r2dPreregClusters.get(cluster)}")`
+        })
+      } else {
+        r2dPreregClusters.set(cluster, fid)
+      }
+      if (row.issuer_org_id !== null) {
+        errors.push({
+          pass: 'policy',
+          table: 'forecasts',
+          location: loc,
+          message: `Pass 4cl P11.09 preregistered issuer violation: "${fid}" requires issuer_org_id=null (got ${String(row.issuer_org_id)})`
+        })
+      }
+      const linkedBlockers = Array.isArray(row.linked_blocker_ids) ? row.linked_blocker_ids : []
+      const linkedRegimes = Array.isArray(row.linked_regime_ids) ? row.linked_regime_ids : []
+      if (linkedBlockers.length < 1 || linkedRegimes.length < 1) {
+        errors.push({
+          pass: 'policy',
+          table: 'forecasts',
+          location: loc,
+          message: `Pass 4cl P11.09 linkage violation: "${fid}" requires >= 1 linked_blocker_ids (got ${linkedBlockers.length}) and >= 1 linked_regime_ids (got ${linkedRegimes.length})`
+        })
+      }
+      const pLow = typeof row.probability_low_0_to_1 === 'number' ? row.probability_low_0_to_1 : null
+      const pMid = typeof row.probability_0_to_1 === 'number' ? row.probability_0_to_1 : Number.NaN
+      const pHigh = typeof row.probability_high_0_to_1 === 'number' ? row.probability_high_0_to_1 : null
+      if (pLow === null || pHigh === null || !(pLow < pMid && pMid < pHigh)) {
+        errors.push({
+          pass: 'policy',
+          table: 'forecasts',
+          location: loc,
+          message: `Pass 4cl P11.09 probability band violation: "${fid}" requires strict low < prob < high (got low=${String(pLow)}, prob=${String(pMid)}, high=${String(pHigh)})`
+        })
+      }
+    }
+
+    // External baselines linkage, non-partial band & paired clusters
+    const r2dPairedClusters = new Set<string>()
+    for (const row of r2dExternal) {
+      const fid = String(row.forecast_id ?? '?')
+      const loc = `${loaded.forecasts.filePath}#${fid}`
+      const cluster = typeof row.question_cluster_id === 'string' ? row.question_cluster_id.trim() : ''
+      if (!cluster) {
+        errors.push({
+          pass: 'policy',
+          table: 'forecasts',
+          location: loc,
+          message: 'Pass 4cl P11.09 external cluster violation: external Ring 2D row requires non-null question_cluster_id'
+        })
+      } else if (r2dPreregClusters.has(cluster)) {
+        r2dPairedClusters.add(cluster)
+      }
+      const linkedBlockers = Array.isArray(row.linked_blocker_ids) ? row.linked_blocker_ids : []
+      const linkedRegimes = Array.isArray(row.linked_regime_ids) ? row.linked_regime_ids : []
+      if (linkedBlockers.length < 1 || linkedRegimes.length < 1) {
+        errors.push({
+          pass: 'policy',
+          table: 'forecasts',
+          location: loc,
+          message: `Pass 4cl P11.09 external linkage violation: "${fid}" requires >= 1 linked_blocker_ids and >= 1 linked_regime_ids`
+        })
+      }
+      const pLow = typeof row.probability_low_0_to_1 === 'number' ? row.probability_low_0_to_1 : null
+      const pMid = typeof row.probability_0_to_1 === 'number' ? row.probability_0_to_1 : Number.NaN
+      const pHigh = typeof row.probability_high_0_to_1 === 'number' ? row.probability_high_0_to_1 : null
+      const isMetaculus = row.forecaster_type === 'metaculus_community'
+      if (pLow === null || pHigh === null) {
+        errors.push({
+          pass: 'policy',
+          table: 'forecasts',
+          location: loc,
+          message: `Pass 4cl P11.09 external probability band violation: "${fid}" requires non-null [low, high] band (got low=${String(pLow)}, prob=${String(pMid)}, high=${String(pHigh)})`
+        })
+      } else {
+        const validBand = isMetaculus ? pLow <= pMid && pMid <= pHigh && pLow < pHigh : pLow < pMid && pMid < pHigh
+        if (!validBand) {
+          errors.push({
+            pass: 'policy',
+            table: 'forecasts',
+            location: loc,
+            message: `Pass 4cl P11.09 external probability band violation: "${fid}" invalid band (got low=${String(pLow)}, prob=${String(pMid)}, high=${String(pHigh)})`
+          })
+        }
+      }
+    }
+    if (r2dPairedClusters.size < 5) {
+      errors.push({
+        pass: 'policy',
+        table: 'forecasts',
+        location: loaded.forecasts.filePath,
+        message: `Pass 4cl P11.09 paired cluster violation: expected >= 5 paired preregistered-vs-external clusters, got ${r2dPairedClusters.size}`
+      })
+    }
+
+    // Guard 3: Balanced retrospective calibration (>= 3 resolved 0 AND >= 3 resolved 1)
+    const r2dResolved0 = ring2dForecasts.filter((r) => r.outcome_resolved === 0).length
+    const r2dResolved1 = ring2dForecasts.filter((r) => r.outcome_resolved === 1).length
+    if (r2dResolved0 < 3 || r2dResolved1 < 3) {
+      errors.push({
+        pass: 'policy',
+        table: 'forecasts',
+        location: loaded.forecasts.filePath,
+        message: `Pass 4cl P11.09 calibration balance violation: requires >= 3 outcome_resolved=0 (got ${r2dResolved0}) and >= 3 outcome_resolved=1 (got ${r2dResolved1})`
+      })
+    }
+
+    // Guard 4: Source isolation, quarantine & prose hygiene across all Ring 2D forecasts
+    const r2dCitedSources = new Set<string>()
+    for (const row of ring2dForecasts) {
+      const fid = String(row.forecast_id ?? '?')
+      const loc = `${loaded.forecasts.filePath}#${fid}`
+      const sid = typeof row.source_id === 'string' ? row.source_id : ''
+      if (sid) {
+        r2dCitedSources.add(sid)
+        if (!sid.startsWith('src-p1109-')) {
+          errors.push({
+            pass: 'policy',
+            table: 'forecasts',
+            location: loc,
+            message: `Pass 4cl P11.09 source-isolation violation: "${fid}" cites non-src-p1109-* source "${sid}"`
+          })
+        }
+        if (p4clQuarantinedMcRe.test(sid)) {
+          errors.push({
+            pass: 'policy',
+            table: 'forecasts',
+            location: loc,
+            message: `Pass 4cl P11.09 quarantined source violation: "${fid}" must not cite quarantined Metaculus question (${sid})`
+          })
+        }
+      }
+      for (const field of [
+        'question_text',
+        'resolution_threshold',
+        'resolution_criteria_summary',
+        'rationale_and_anchor_summary',
+        'counter_evidence_summary'
+      ] as const) {
+        const val = typeof row[field] === 'string' ? row[field] : ''
+        p4clCheckProse('forecasts', `${loc}.${field}`, val, `"${fid}.${field}"`)
+      }
+    }
+
+    // Guard 6: Paper XII Finding #119 (step_id === 'P11.09') isolation, links & completeness
+    if (p4clFindings.length === 0) {
+      errors.push({
+        pass: 'policy',
+        table: 'synthesis_findings',
+        location: loaded.synthesis_findings.filePath,
+        message: 'Pass 4cl P11.09 Paper XII finding violation: missing synthesis_findings entry with step_id="P11.09"'
+      })
+    }
+    const p4clReqMechs = [
+      'mech-marginal-code-collapse-saas-oversupply-loop',
+      'mech-digital-ownership-erosion-sovereign-software-backlash'
+    ] as const
+    const p4clFindingSrcUnion = new Set<string>()
+    for (const f of p4clFindings) {
+      const fid = String(f.finding_id ?? '?')
+      const loc = `${loaded.synthesis_findings.filePath}#${fid}`
+      if (f.finding_kind !== 'policy_or_macro_verdict') {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: `${loc}.finding_kind`,
+          message: `Pass 4cl P11.09 finding kind violation: expected "policy_or_macro_verdict", got "${String(f.finding_kind)}"`
+        })
+      }
+      if (f.evidence_tier !== 'E5_STRUCTURAL_ESTIMATE') {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: `${loc}.evidence_tier`,
+          message: `Pass 4cl P11.09 finding tier violation: expected "E5_STRUCTURAL_ESTIMATE", got "${String(f.evidence_tier)}"`
+        })
+      }
+      const srcIds = Array.isArray(f.source_ids) ? f.source_ids.filter((v): v is string => typeof v === 'string') : []
+      if (srcIds.length === 0 || !srcIds.every((s) => s.startsWith('src-p1109-'))) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: loc,
+          message: `Pass 4cl P11.09 finding source-isolation violation: "${fid}" must cite non-empty src-p1109-* sources only`
+        })
+      }
+      for (const sid of srcIds) {
+        if (sid.startsWith('src-p1109-')) p4clFindingSrcUnion.add(sid)
+      }
+      const rings = Array.isArray(f.rings)
+        ? new Set(f.rings.filter((v): v is string => typeof v === 'string'))
+        : new Set<string>()
+      const otherRings = [...rings].filter((r) => r !== '2D')
+      if (!rings.has('2D') || otherRings.length < 2) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: `${loc}.rings`,
+          message: `Pass 4cl P11.09 cross-ring violation: rings must include "2D" and >= 2 other distinct rings (got ${JSON.stringify([...rings])})`
+        })
+      }
+      const paperIds = Array.isArray(f.paper_ids) ? f.paper_ids.filter((v): v is string => typeof v === 'string') : []
+      if (!paperIds.includes('paper_11') || !paperIds.includes('paper_12')) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: `${loc}.paper_ids`,
+          message: 'Pass 4cl P11.09 Paper XII linkage violation: paper_ids must include both "paper_11" and "paper_12"'
+        })
+      }
+      const mechIds = Array.isArray(f.linked_mechanism_ids)
+        ? f.linked_mechanism_ids.filter((v): v is string => typeof v === 'string')
+        : []
+      for (const mid of p4clReqMechs) {
+        if (!mechIds.includes(mid)) {
+          errors.push({
+            pass: 'policy',
+            table: 'synthesis_findings',
+            location: `${loc}.linked_mechanism_ids`,
+            message: `Pass 4cl P11.09 finding mechanism link violation: "${fid}" missing "${mid}"`
+          })
+        }
+      }
+      const baseline = typeof f.baseline_or_prior_refuted === 'string' ? f.baseline_or_prior_refuted.trim() : ''
+      const counterEv = typeof f.counter_evidence_and_limits === 'string' ? f.counter_evidence_and_limits.trim() : ''
+      const falsify = typeof f.falsification_trigger === 'string' ? f.falsification_trigger.trim() : ''
+      if (baseline.length < 20 || counterEv.length < 120 || falsify.length < 80) {
+        errors.push({
+          pass: 'policy',
+          table: 'synthesis_findings',
+          location: loc,
+          message: `Pass 4cl P11.09 finding completeness violation: "${fid}" requires baseline>=20, counter_evidence>=120, falsification>=80`
+        })
+      }
+      for (const field of [
+        'title',
+        'headline_claim',
+        'quantitative_effect_summary',
+        'baseline_or_prior_refuted',
+        'counter_evidence_and_limits',
+        'falsification_trigger'
+      ] as const) {
+        const val = typeof f[field] === 'string' ? f[field] : ''
+        p4clCheckProse('synthesis_findings', `${loc}.${field}`, val, `"${fid}.${field}"`)
+      }
+    }
+
+    // Guard 5: src-p1109-* provenance, zero-dup/bare-root URL, non-synthetic SHA, banned traps, Wave-2-safe storage & 100% linkage
+    if (p4clSources.length < 44) {
+      errors.push({
+        pass: 'policy',
+        table: 'sources',
+        location: loaded.sources.filePath,
+        message: `Pass 4cl P11.09 source count violation: expected >= 44 src-p1109-* rows, got ${p4clSources.length}`
+      })
+    }
+    const p4clUrlOwners = new Map<string, string[]>()
+    for (const row of parsed.sources) {
+      const url = typeof row.canonical_url === 'string' ? row.canonical_url : ''
+      if (!url) continue
+      const arr = p4clUrlOwners.get(url) ?? []
+      arr.push(String(row.source_id ?? '?'))
+      p4clUrlOwners.set(url, arr)
+    }
+    for (const row of p4clSources) {
+      const sid = String(row.source_id ?? '?')
+      const loc = `${loaded.sources.filePath}#${sid}`
+      const url = typeof row.canonical_url === 'string' ? row.canonical_url : ''
+      const owners = p4clUrlOwners.get(url) ?? []
+      if (owners.length > 1) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4cl P11.09 provenance violation: duplicate canonical_url "${url}" shared by ${owners.join(', ')}`
+        })
+      }
+      if (p4clQuarantinedMcRe.test(sid) || p4clQuarantinedMcRe.test(url)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4cl P11.09 quarantined source violation: "${sid}" references quarantined Metaculus ID`
+        })
+      }
+      try {
+        if (new URL(url).pathname === '/') {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message: `Pass 4cl P11.09 provenance violation: bare-root canonical_url "${url}"`
+          })
+        }
+      } catch {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4cl P11.09 provenance violation: invalid canonical_url "${url}"`
+        })
+      }
+      const probeLower = `${url} ${String(row.title ?? '')} ${String(row.authors_or_org ?? '')}`.toLowerCase()
+      for (const badDoi of p4clBannedDois) {
+        if (probeLower.includes(badDoi)) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message: `Pass 4cl P11.09 banned DOI trap violation: "${badDoi}" on "${sid}"`
+          })
+        }
+      }
+      if (row.content_sha256 === null) {
+        let hostname = ''
+        try {
+          hostname = new URL(url).hostname
+        } catch {
+          hostname = ''
+        }
+        if (hostname === 'api.openalex.org') {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message: `Pass 4cl P11.09 SHA-256 violation: "${sid}" on OpenAlex CC0 cannot have null content_sha256`
+          })
+        }
+      } else if (typeof row.content_sha256 !== 'string' || !p4clLowerHexShaRe.test(row.content_sha256)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4cl P11.09 SHA-256 format violation on "${sid}": expected lowercase 64-hex content_sha256`
+        })
+      } else {
+        if (p4clRepeatedShaRe.test(row.content_sha256)) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message: `Pass 4cl P11.09 repeated-char SHA violation on "${sid}"`
+          })
+        }
+        const synthHash = createHash('sha256')
+          .update(
+            JSON.stringify({
+              canonical_url: row.canonical_url,
+              source_kind: row.source_kind,
+              title: row.title,
+              authors_or_org: row.authors_or_org,
+              published_at: row.published_at
+            })
+          )
+          .digest('hex')
+        if (row.content_sha256 === synthHash) {
+          errors.push({
+            pass: 'policy',
+            table: 'sources',
+            location: loc,
+            message:
+              'Pass 4cl P11.09 zero-synthetic-JSON-SHA guard violation: content_sha256 matches synthetic metadata hash'
+          })
+        }
+      }
+      const mode = String(row.storage_mode ?? '')
+      const spdx = String(row.license_spdx ?? '')
+      const modeOk =
+        mode === 'metadata_only' ||
+        mode === 'structured_digest_only' ||
+        (mode === 'full_markdown_snapshot' && PERMISSIVE_SNAPSHOT_SET.has(spdx))
+      if (!modeOk) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4cl P11.09 storage_mode violation: "${sid}" has disallowed storage_mode="${mode}" with license_spdx="${spdx}"`
+        })
+      }
+      if (
+        row.local_path !== null &&
+        (typeof row.local_path !== 'string' || !row.local_path.startsWith('content/sources/'))
+      ) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4cl P11.09 local_path violation: "${sid}" must be null (pre-W2) or start with content/sources/`
+        })
+      }
+      if (!r2dCitedSources.has(sid) && !p4clFindingSrcUnion.has(sid)) {
+        errors.push({
+          pass: 'policy',
+          table: 'sources',
+          location: loc,
+          message: `Pass 4cl zero-unreferenced src-p1109-* linkage violation: "${sid}" is not cited by any Ring 2D forecast or P11.09 finding`
+        })
+      }
+      p4clCheckProse('sources', loc, `${String(row.title ?? '')}\n${String(row.authors_or_org ?? '')}`, `"${sid}"`)
+    }
+
+    // Guard 7: Monograph existence, size, encoding, hygiene, anchors & prerequisite non-regression
+    const p4clMonographRel = 'content/software/preregistered-software-saas-forecasts.md'
+    const p4clMonographAbs = join(rootDir, p4clMonographRel)
+    if (!existsSync(p4clMonographAbs)) {
+      errors.push({
+        pass: 'policy',
+        table: 'forecasts',
+        location: p4clMonographRel,
+        message: `Pass 4cl P11.09 monograph lock violation: missing "${p4clMonographRel}"`
+      })
+    } else {
+      const text = readFileSync(p4clMonographAbs, 'utf-8')
+      const bytes = Buffer.byteLength(text, 'utf-8')
+      if (bytes < 8_000) {
+        errors.push({
+          pass: 'policy',
+          table: 'forecasts',
+          location: p4clMonographRel,
+          message: `Pass 4cl P11.09 monograph size violation: "${p4clMonographRel}" is ${bytes}B (< 8,000B)`
+        })
+      }
+      for (const anchor of [
+        'software_and_saas_evolution',
+        'Brier',
+        'Metaculus',
+        'per_seat',
+        'AB 2426',
+        'local-first',
+        'thin_ai_wrapper_crud_control',
+        'Counter-Evidence',
+        'Falsification',
+        'P11.08'
+      ] as const) {
+        if (!text.includes(anchor)) {
+          errors.push({
+            pass: 'policy',
+            table: 'forecasts',
+            location: p4clMonographRel,
+            message: `Pass 4cl P11.09 monograph anchor violation: missing "${anchor}" in "${p4clMonographRel}"`
+          })
+        }
+      }
+      p4clCheckProse('forecasts', p4clMonographRel, text, `"${p4clMonographRel}"`)
+    }
+
+    if (
+      parsed.saas_market_panel.length < 679 ||
+      parsed.post_ai_archetypes.length !== 9 ||
+      parsed.software_supply_series.length < 1204 ||
+      parsed.software_product_cohort.length < 296 ||
+      parsed.orgs.length < 575
+    ) {
+      errors.push({
+        pass: 'policy',
+        table: 'saas_market_panel',
+        location: loaded.saas_market_panel.filePath,
+        message: 'Pass 4cl P11.09 prerequisite non-regression violation: Ring 2D/2C table count changed unexpectedly'
+      })
+    }
+  }
+
   const totalRows = Object.values(counts).reduce((acc, n) => acc + n, 0)
 
   return {

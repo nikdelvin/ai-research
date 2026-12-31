@@ -126,7 +126,7 @@ Usage:
   bun run analyze:robot-labor [--json]                          Run Ring 2B P5.06 empirical causal robot-labor econometrics suite
   bun run analyze:robotics-tco [--json]                         Run Ring 2B P5.07 robot-FTE TCO breakeven & 8-sector S-curves suite
   bun run analyze:dual-front [--json]                           Run Ring 2B P5.08 dual-front cognitive+physical unemployment & OECD fiscal suite
-  bun run score-forecasts [--json]                              Run Ring 4 P4.32 + Ring 2B P5.09 + Ring 3C P8.06 + Ring 3D P9.06 forecast scorer (11 domains, Brier/Murphy, powerEquilibriaSlice)
+  bun run score-forecasts [--json]                              Run Ring 4 P4.32 + Ring 2B P5.09 + Ring 3C P8.06 + Ring 3D P9.06 + Ring 2D P11.09 forecast scorer (12 domains, Brier/Murphy, softwareSaasSlice)
   bun run analyze:people-network [--json]                       Run Ring 3B P6.04 interpersonal lineage, Brandes centrality & schism-reconsolidation graph suite
   bun run analyze:stance-shifts [--json]                        Run Ring 3B P6.05 longitudinal worldview evolution & stated-vs-revealed-preference audit suite
   bun run analyze:agency-structure [--json]                     Run Ring 3B P6.06 agency-vs-structure cross-ring synthesis & 8-case counterfactual suite
@@ -1006,7 +1006,7 @@ const main = async (): Promise<void> => {
       return
     }
     console.log(
-      '=== Ring 4 P4.32 + Ring 2B P5.09 + Ring 3C P8.06 + Ring 3D P9.06 Pre-Registered Forecast Set & Brier/Murphy Scorer (v4-ring3d) ==='
+      '=== Ring 4 P4.32 + Ring 2B P5.09 + Ring 3C P8.06 + Ring 3D P9.06 + Ring 2D P11.09 Pre-Registered Forecast Set & Brier/Murphy Scorer (v5-ring2d) ==='
     )
     console.log(`POLICY: ${report.antiPoolingPolicy}`)
     console.log(`NOTICE: ${report.nonInvestmentAdviceNotice}`)
@@ -1087,6 +1087,25 @@ const main = async (): Promise<void> => {
     )
     console.table(
       ps.pairedPowerDivergence.map((d) => ({
+        cluster: d.questionClusterId,
+        prereg_p: d.preregisteredProb,
+        baseline_type: d.baselineForecasterType,
+        baseline_p: d.baselineProb,
+        delta: d.deltaPreregMinusBaseline,
+        resolved: d.baselineResolved
+      }))
+    )
+    const sw = report.softwareSaasSlice
+    console.log('--- Ring 2D Software, SaaS, Digital Ownership & Archetype Forecast Slice (P11.09) ---')
+    console.log(
+      `Ring 2D rows: ${sw.totals.totalRows} (prereg=${sw.totals.preregisteredCount}, external=${sw.totals.externalBaselineCount}, resolved=${sw.totals.resolvedCount}) | Domains=${sw.totals.domainsPopulatedCount}/1 | SHA-ok=${sw.totals.shaVerifiedSources}, null-SHA=${sw.totals.nullShaSources}`
+    )
+    console.table(sw.byHorizonBucket)
+    console.log(
+      `Retrospective software/SaaS calibration: n=${sw.retrospectiveSoftwareCalibration.resolvedCount}, baseRate=${sw.retrospectiveSoftwareCalibration.baseRate}, meanBrier=${sw.retrospectiveSoftwareCalibration.meanBrier}, meanLogLoss=${sw.retrospectiveSoftwareCalibration.meanLogLoss}, BSS=${sw.retrospectiveSoftwareCalibration.brierSkillScore}`
+    )
+    console.table(
+      sw.pairedSoftwareDivergence.map((d) => ({
         cluster: d.questionClusterId,
         prereg_p: d.preregisteredProb,
         baseline_type: d.baselineForecasterType,

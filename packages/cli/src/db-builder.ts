@@ -5855,6 +5855,16 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
       WHERE a.period_kind = 'annual'
       ORDER BY a.org_id ASC, fiscal_year_int ASC
     `
+  },
+  {
+    name: 'v_software_saas_forecast_scorecard',
+    sql: `
+      CREATE VIEW v_software_saas_forecast_scorecard AS
+      SELECT *
+      FROM v_forecast_scorecard
+      WHERE forecast_domain = 'software_and_saas_evolution'
+      ORDER BY horizon_bucket ASC, resolution_date ASC, forecaster_type ASC, forecast_id ASC
+    `
   }
 ]
 

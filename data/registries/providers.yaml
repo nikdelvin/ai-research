@@ -1085,3 +1085,15 @@
   canonical_targets: ["sources"]
   refresh_cadence: quarterly
   caveats: "Zero-auth P11.08 methodological registry emitting 40 isolated HTTP-200 SHA-256-verified DOI-locked src-p1108-oa-* OpenAlex CC0-1.0 metadata_only works (10 each across P1 panel econometrics/DiD, P2 CES/Baumol elasticity, P3 free-entry/attention congestion, and P4 MCDA/SMAA/Pareto rank correlation; 1904-01-01 to 2023-04-29; local_path deferred to Phase 11 Wave 2 phase11-cards.ts). Applies canonical DOI override W3122305203 -> 10.1257/000282807780323523 (Edelman, Ostrovsky & Schwarz 2007), excludes 15 already-canonical OpenAlex URLs to preserve dup_urls = 4 exact, and mechanically bans 12 caught DOI traps (5 wrong-paper DOIs + 7 HTTP-404 DOIs). Paces direct zero-credit OpenAlex /works/W... endpoints (250ms/1-concurrent) to avoid ?search= 429 bursts. Zero WAF/CAPTCHA/auth bypass. Strictly academic economic research; never investment advice."
+
+- id: software-saas-forecasts-sources
+  name: "Ring 2D Software, SaaS, Digital Ownership & Archetype Pre-Registered Forecast Sources (1976-2026)"
+  tier: A4
+  ring: "2D"
+  auth_mode: none
+  format: "OpenAlex CC0 JSON / SEC EDGAR HTML / Federal Register JSON / State Legislature HTML / Metaculus SSR HTML"
+  license_spdx: "CC0-1.0"
+  endpoint_or_url: "https://api.openalex.org/works/W1990117446"
+  canonical_targets: ["sources"]
+  refresh_cadence: quarterly
+  caveats: "Zero-auth P11.09 forecast-source registry emitting 46 isolated src-p1109-* metadata_only/structured_digest_only sources (32 DOI-locked OpenAlex CC0-1.0 works 1976-2019, 5 official HTTP-200 statutory/SEC EDGAR primaries [Adobe 8-K, Figma Form S-1, FTC Negative Option Rule FR JSON, CA AB-1921, CO HB24-1121], and 9 live-paced Metaculus SSR HTML snapshots; local_path deferred to Phase 11 Wave 2 phase11-cards.ts). Mechanically bans 25 caught wrong-paper DOI traps, excludes 20 HTTP-404 DOIs/URLs, Cloudflare-403 ca-sb362 & 3.7 KB EU SPA shell, and honestly quarantines null-latest Metaculus #43800/#39352 and annulled #41806. Paces direct OpenAlex /works/W... (250ms/1-concurrent), statutory/SEC (2000ms/1-concurrent, no Range header, single leginfo call), and Metaculus SSR (2200ms/1-concurrent). Zero WAF/CAPTCHA/auth bypass. Strictly academic economic research; never investment advice."

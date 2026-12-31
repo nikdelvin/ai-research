@@ -144,7 +144,12 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(existsSync(dbResult.dbPath)).toBe(true)
       expect(existsSync(dbResult.croissantPath)).toBe(true)
       expect(dbResult.ftsIndexedRows).toBeGreaterThanOrEqual(200)
-      expect(dbResult.viewsWritten.length).toBe(86)
+      expect(dbResult.viewsWritten.length).toBe(87)
+      expect(existsSync(join(tmpDist, 'views', 'v_software_saas_forecast_scorecard.json'))).toBe(true)
+      const swFcRows = JSON.parse(
+        readFileSync(join(tmpDist, 'views', 'v_software_saas_forecast_scorecard.json'), 'utf-8')
+      ) as { forecast_id: string }[]
+      expect(swFcRows.length).toBeGreaterThanOrEqual(31)
       expect(existsSync(join(tmpDist, 'views', 'v_saas_equilibrium_panel.json'))).toBe(true)
       const eqRows = JSON.parse(readFileSync(join(tmpDist, 'views', 'v_saas_equilibrium_panel.json'), 'utf-8')) as {
         org_id: string | null
@@ -16524,6 +16529,94 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(hasMsg('Pass 4ck P11.08 finding completeness violation')).toBe(true)
       expect(hasMsg('Pass 4ck P11.08 monograph violation')).toBe(true)
       expect(hasMsg('Pass 4ck P11.08 prose/hygiene violation')).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  }, 30_000)
+
+  test('P11.09 Pass 4cl rejects <16 preregistered, missing bucket, duplicate cluster, unbalanced retro, degenerate band, advice phrase, unlinked source, Finding #119 bleed & missing monograph', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p1109-4cl-'))
+    try {
+      cpSync(join(REPO_ROOT, 'data'), join(tmp, 'data'), { recursive: true })
+      cpSync(join(REPO_ROOT, 'content'), join(tmp, 'content'), { recursive: true })
+
+      const adviceToken = ['buy', 'rating'].join(' ')
+      const fcPath = join(tmp, 'data/audits/forecasts.jsonl')
+      const fcRows = readFileSync(fcPath, 'utf-8')
+        .trim()
+        .split('\n')
+        .filter(Boolean)
+        .map((line) => JSON.parse(line) as Record<string, unknown>)
+
+      // Mutate Ring 2D rows: drop 3 preregistered rows (incl. 2036_2040_plus bucket),
+      // duplicate a cluster, make band degenerate, inject advice phrase, drop resolved=0 rows.
+      const non2d = fcRows.filter((r) => r.forecast_domain !== 'software_and_saas_evolution')
+      const r2d = fcRows.filter((r) => r.forecast_domain === 'software_and_saas_evolution')
+      const r2dPreregKept = r2d
+        .filter((r) => r.forecaster_type === 'ai_research_preregistered' && r.horizon_bucket !== '2036_2040_plus')
+        .slice(0, 14)
+      if (r2dPreregKept[0] && r2dPreregKept[1]) {
+        r2dPreregKept[1].question_cluster_id = r2dPreregKept[0].question_cluster_id
+        r2dPreregKept[0].probability_low_0_to_1 = r2dPreregKept[0].probability_0_to_1
+        r2dPreregKept[0].rationale_and_anchor_summary = `Bad ${adviceToken} phrasing inside forecast row.`
+      }
+      const r2dExtKept = r2d.filter(
+        (r) => r.forecaster_type !== 'ai_research_preregistered' && r.outcome_resolved !== 0
+      )
+      writeFileSync(fcPath, `${[...non2d, ...r2dPreregKept, ...r2dExtKept].map((r) => JSON.stringify(r)).join('\n')}\n`)
+
+      // Inject an unlinked src-p1109-* row
+      const srcPath = join(tmp, 'data/observations/sources.jsonl')
+      const srcLines = readFileSync(srcPath, 'utf-8').trim().split('\n').filter(Boolean)
+      srcLines.push(
+        JSON.stringify({
+          source_id: 'src-p1109-orphan-test',
+          source_kind: 'paper',
+          title: 'Orphan test source',
+          authors_or_org: 'Test Org',
+          published_at: '2026-12-31',
+          captured_at: '2026-12-31T00:00:00Z',
+          canonical_url: 'https://example.org/p1109-orphan-test',
+          wayback_url: null,
+          license_spdx: 'CC0-1.0',
+          storage_mode: 'metadata_only',
+          content_sha256: 'b'.repeat(64),
+          local_path: null,
+          citation_count: null,
+          citation_velocity_per_yr: null
+        })
+      )
+      writeFileSync(srcPath, `${srcLines.join('\n')}\n`, 'utf-8')
+
+      // Inject non-src-p1109-* bleed in Finding #119
+      const findPath = join(tmp, 'data/synthesis/findings.jsonl')
+      const findRows = readFileSync(findPath, 'utf-8')
+        .trim()
+        .split('\n')
+        .filter(Boolean)
+        .map((l) => JSON.parse(l) as Record<string, unknown>)
+      for (const f of findRows) {
+        if (f.step_id === 'P11.09' && Array.isArray(f.source_ids)) {
+          f.source_ids = ['src-p1108-oa-griliches-hausman-1986']
+        }
+      }
+      writeFileSync(findPath, `${findRows.map((r) => JSON.stringify(r)).join('\n')}\n`, 'utf-8')
+
+      // Remove monograph
+      rmSync(join(tmp, 'content/software/preregistered-software-saas-forecasts.md'), { force: true })
+
+      const report = validateDataset(tmp)
+      expect(report.ok).toBe(false)
+      const hasMsg = (needle: string): boolean => report.errors.some((e) => e.message.includes(needle))
+      expect(hasMsg('Pass 4cl P11.09 portfolio violation')).toBe(true)
+      expect(hasMsg('Pass 4cl P11.09 horizon coverage violation: forward bucket "2036_2040_plus"')).toBe(true)
+      expect(hasMsg('Pass 4cl P11.09 cluster violation: duplicate question_cluster_id')).toBe(true)
+      expect(hasMsg('Pass 4cl P11.09 calibration balance violation')).toBe(true)
+      expect(hasMsg('Pass 4cl P11.09 probability band violation')).toBe(true)
+      expect(hasMsg('Pass 4cl P11.09 non-investment-advice violation')).toBe(true)
+      expect(hasMsg('Pass 4cl zero-unreferenced src-p1109-* linkage violation: "src-p1109-orphan-test"')).toBe(true)
+      expect(hasMsg('Pass 4cl P11.09 finding source-isolation violation')).toBe(true)
+      expect(hasMsg('Pass 4cl P11.09 monograph lock violation')).toBe(true)
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }
