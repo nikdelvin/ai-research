@@ -476,7 +476,7 @@ export const buildSearchIndexData = (paths: BuilderPaths = {}): SearchIndexPaylo
       id: src.source_id,
       title: truncate(src.title, 120),
       meta: `${src.source_kind} · ${year} · ${cites}`,
-      href: '/lens/04-timeline'
+      href: `/lens/04-timeline?tab=sources&q=${encodeURIComponent(src.source_id)}`
     }
   })
 

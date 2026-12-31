@@ -7,22 +7,9 @@ import {
   PLAYGROUND_ROOT,
   type SliceBudgetManifest
 } from '../src/data/builders/shared.ts'
+import { FORBIDDEN_PATTERNS } from '../src/lib/build-hygiene.ts'
 
 const DIST_DIR = join(PLAYGROUND_ROOT, 'dist')
-
-const FORBIDDEN_PATTERNS: readonly { readonly label: string; readonly regex: RegExp }[] = [
-  { label: 'external Google Fonts CDN', regex: /fonts\.googleapis\.com|fonts\.gstatic\.com/i },
-  { label: 'external jsDelivr CDN', regex: /cdn\.jsdelivr\.net/i },
-  { label: 'external unpkg CDN', regex: /unpkg\.com/i },
-  { label: 'external cdnjs CDN', regex: /cdnjs\.cloudflare\.com/i },
-  { label: 'local /Users/ path', regex: /\/Users\// },
-  { label: 'local /home/ path', regex: /\/home\/[a-z0-9_-]+\//i },
-  { label: 'local file:// URI', regex: /file:\/\/\//i },
-  { label: 'portfolio PII (nikita)', regex: /\bnikita\b/i },
-  { label: 'portfolio PII (stadnik)', regex: /\bstadnik\b/i },
-  { label: 'portfolio domain (nikdelv.in)', regex: /nikdelv\.in/i },
-  { label: 'portfolio CV asset', regex: /nikita-stadnik-cv/i }
-]
 
 const FORBIDDEN_RAW_BLOBS: readonly string[] = [
   'v_demographics_fiscal_stress.json',
@@ -89,6 +76,22 @@ const main = (): void => {
         if (slice.bytes > MAX_ROUTE_SLICE_BYTES) {
           errors.push(`slice-budget.json reports oversized slice "${slice.fileName}": ${slice.bytes} B`)
         }
+      }
+    }
+  }
+
+  const distTimelineDir = join(DIST_DIR, 'data', 'timeline')
+  if (!existsSync(distTimelineDir)) {
+    errors.push('Missing built timeline shard directory: apps/playground/dist/data/timeline')
+  } else {
+    const shardFiles = readdirSync(distTimelineDir).filter((f) => /^sources-\d+\.json$/.test(f))
+    if (shardFiles.length === 0) {
+      errors.push('No timeline source shards (sources-*.json) found in apps/playground/dist/data/timeline')
+    }
+    for (const file of shardFiles) {
+      const size = statSync(join(distTimelineDir, file)).size
+      if (size > MAX_ROUTE_SLICE_BYTES) {
+        errors.push(`Timeline shard "data/timeline/${file}" exceeds ${MAX_ROUTE_SLICE_BYTES} B (${size} B)`)
       }
     }
   }

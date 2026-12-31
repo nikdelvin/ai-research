@@ -1,0 +1,118 @@
+---
+import CounterEvidenceDrawer, { type CounterEvidenceBullet } from '@components/CounterEvidenceDrawer.astro'
+import LensFooterNav from '@components/LensFooterNav.astro'
+import LensHeader from '@components/LensHeader.astro'
+import LensKpiStrip, { type KpiCardItem } from '@components/LensKpiStrip.astro'
+import { getAdjacentLenses, getLensBySlug } from '@config/lenses'
+import type { OverviewPayload, SearchIndexPayload } from '@data/builders/overview'
+import type { TimelinePayload } from '@data/builders/timeline'
+import overviewJson from '@data/generated/overview.json'
+import searchIndexJson from '@data/generated/search-index.json'
+import timelineJson from '@data/generated/timeline.json'
+import { TimelineBelowFoldDeck } from '@features/timeline/TimelineBelowFoldDeck'
+import { TimelineDensityHero } from '@features/timeline/TimelineDensityHero'
+import { formatCompactNumber } from '@features/timeline/timeline-engine'
+import HudLayout from '@layouts/HudLayout.astro'
+
+const overview = overviewJson as unknown as OverviewPayload
+const searchIndex = searchIndexJson as unknown as SearchIndexPayload
+const timeline = timelineJson as unknown as TimelinePayload
+const lens = getLensBySlug('04-timeline')
+const adjacent = getAdjacentLenses('/lens/04-timeline')
+const m = timeline.meta
+
+const shaPct = ((m.shaVerifiedCount / m.totalSources) * 100).toFixed(1)
+const topCitedPeak = timeline.topCited[0]
+const unindexedCitations = m.totalSources - m.citationIndexedCount
+
+const kpis: readonly KpiCardItem[] = [
+  {
+    label: 'Primary Sources',
+    value: m.totalSources.toLocaleString('en-US'),
+    subLabel: `${Math.round((m.linkedSources / m.totalSources) * 100)}% linked · ${m.uniqueDomains} domains · ${timeline.kindCounts.length} kinds`,
+    sourceTag: 'sources',
+    accent: 'primary'
+  },
+  {
+    label: 'SHA-256 / Open Cards',
+    value: `${shaPct}% / ${m.openCardCount}`,
+    subLabel: `${m.shaVerifiedCount.toLocaleString('en-US')} verified · ${m.shaNullCount} null · ${m.waybackCount} WB`,
+    sourceTag: 'provenance',
+    accent: 'accent'
+  },
+  {
+    label: 'Scholarly Citations',
+    value: formatCompactNumber(m.totalCitations),
+    subLabel: `${m.citationIndexedCount.toLocaleString('en-US')} indexed · ${topCitedPeak ? `peak ${formatCompactNumber(topCitedPeak.citations)}` : 'OpenAlex'}`,
+    sourceTag: 'openalex',
+    accent: 'warning'
+  },
+  {
+    label: 'Unified Events',
+    value: (m.milestoneCount + m.policyEventCount).toLocaleString('en-US'),
+    subLabel: `${m.milestoneCount} milestones · ${m.policyEventCount} legal/policy`,
+    sourceTag: 'events',
+    accent: 'secondary'
+  }
+]
+
+const caveats: readonly CounterEvidenceBullet[] = [
+  {
+    label: 'Honest WAF/403 null SHA-256 hashes',
+    anchor: `${m.shaNullCount}/${m.totalSources.toLocaleString('en-US')} rows (37 policy, 15 court, 7 WB)`,
+    impact: 'Zero synthetic hashes or anti-bot bypass; missing hashes mark genuinely gated hosts.'
+  },
+  {
+    label: 'Citation index coverage & 2026 recency lag',
+    anchor: `${unindexedCitations.toLocaleString('en-US')} null cites; ${m.year2026Citations.toLocaleString('en-US')} cites / ${m.year2026Sources.toLocaleString('en-US')} 2026 rows`,
+    impact: 'Non-OpenAlex blogs, filings, and recent papers systematically under-count downstream citations.'
+  },
+  {
+    label: 'Permissive license snapshot boundary',
+    anchor: `${m.openCardCount} verbatim OSI open-cards vs ${m.digestCount.toLocaleString('en-US')} digests`,
+    impact: 'Proprietary labs and paywalled publishers stay strictly metadata-and-digest only.'
+  },
+  {
+    label: 'Multi-role duplicate URLs & shared milestone source',
+    anchor: `${m.duplicateUrlGroups} intentional URL pairs; ${m.milestoneDistinctSources}/${m.milestoneCount} milestone sources`,
+    impact: 'src-arxiv-2302-13971 backs two Llama-1 milestones; duplicate URLs reflect distinct analytical roles.'
+  },
+  {
+    label: 'Direct vs. indirect field linkage & sharding',
+    anchor: `${m.fieldLinkedCount} fields (${m.fieldDirectCount} direct, ${m.fieldIndirectOnlyCount} indirect); ${m.shardCount} shards`,
+    impact: 'Indirect links route via usage_evidence -> training_sources; search auto-fetches all shards.'
+  }
+]
+
+const thesis = `${m.totalSources.toLocaleString('en-US')} primary sources (${shaPct}% SHA-256, ${formatCompactNumber(m.totalCitations)} citations), ${m.milestoneCount} milestones, and ${m.policyEventCount} legal/policy events unify ${m.referencingTables} tables from 1865–2026.`
+---
+
+<HudLayout
+  title={`${lens?.shortTitle ?? '04 Timeline'} · ${lens?.title ?? 'Unified Timeline & Source Archive'} — AI Research Observatory`}
+  description={lens?.hook ?? 'Milestones, SHA-verified primary sources, and cross-ring archival citation index.'}
+  ringLabel={lens?.ringLabel ?? 'Ring 1A/All'}
+  activeTitle={lens?.shortTitle ?? '04 Timeline'}
+  totalRows={overview.totalRows}
+  lensCount={overview.lensCards.length}
+  searchIndex={searchIndex}
+>
+  <LensHeader
+    ringLabel={lens?.ringLabel ?? 'Ring 1A/All'}
+    title={lens?.title ?? 'Unified Timeline & Source Archive'}
+    thesis={thesis}
+    paper={lens?.paper ?? 'All Rings'}
+    views={['v_provider_catalog', 'sources', 'milestones', 'policy_social_events']}
+    status="live"
+    stepId="P12.05"
+  />
+
+  <LensKpiStrip items={kpis} />
+
+  <TimelineDensityHero client:load data={timeline} />
+
+  <TimelineBelowFoldDeck client:visible data={timeline} />
+
+  <CounterEvidenceDrawer bullets={caveats} />
+
+  <LensFooterNav prev={adjacent.prev} next={adjacent.next} />
+</HudLayout>

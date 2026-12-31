@@ -1,8 +1,25 @@
+import { existsSync, readdirSync, unlinkSync } from 'node:fs'
+import { join } from 'node:path'
 import { buildEconomicsData } from '../src/data/builders/economics.ts'
 import { buildLineageData } from '../src/data/builders/lineage.ts'
 import { buildOverviewData, buildSearchIndexData } from '../src/data/builders/overview.ts'
 import { buildProgressData } from '../src/data/builders/progress.ts'
-import { GENERATED_DATA_DIR, writeGeneratedSlice, writeSliceBudgetManifest } from '../src/data/builders/shared.ts'
+import {
+  GENERATED_DATA_DIR,
+  PUBLIC_TIMELINE_DATA_DIR,
+  writeGeneratedSlice,
+  writeSliceBudgetManifest
+} from '../src/data/builders/shared.ts'
+import { buildTimelineData } from '../src/data/builders/timeline.ts'
+
+const cleanStaleTimelineShards = (): void => {
+  if (!existsSync(PUBLIC_TIMELINE_DATA_DIR)) return
+  for (const file of readdirSync(PUBLIC_TIMELINE_DATA_DIR)) {
+    if (/^sources-\d+\.json$/.test(file)) {
+      unlinkSync(join(PUBLIC_TIMELINE_DATA_DIR, file))
+    }
+  }
+}
 
 const main = (): void => {
   const overview = buildOverviewData()
@@ -10,17 +27,26 @@ const main = (): void => {
   const progress = buildProgressData()
   const lineage = buildLineageData()
   const economics = buildEconomicsData()
+  const timeline = buildTimelineData()
+
+  cleanStaleTimelineShards()
 
   const slices = [
     writeGeneratedSlice(GENERATED_DATA_DIR, 'overview.json', overview),
     writeGeneratedSlice(GENERATED_DATA_DIR, 'search-index.json', searchIndex),
     writeGeneratedSlice(GENERATED_DATA_DIR, 'progress.json', progress),
     writeGeneratedSlice(GENERATED_DATA_DIR, 'lineage.json', lineage),
-    writeGeneratedSlice(GENERATED_DATA_DIR, 'economics.json', economics)
+    writeGeneratedSlice(GENERATED_DATA_DIR, 'economics.json', economics),
+    writeGeneratedSlice(GENERATED_DATA_DIR, 'timeline.json', timeline.core),
+    ...timeline.shards.map((shard) =>
+      writeGeneratedSlice(PUBLIC_TIMELINE_DATA_DIR, `sources-${shard.shardIndex}.json`, shard)
+    )
   ]
   const manifest = writeSliceBudgetManifest(GENERATED_DATA_DIR, slices)
 
-  console.log(`Generated ${slices.length} observatory slice(s) into apps/playground/src/data/generated/:`)
+  console.log(
+    `Generated ${slices.length} observatory slice(s)/shard(s) (core -> src/data/generated/, timeline shards -> public/data/timeline/):`
+  )
   for (const slice of manifest.slices) {
     console.log(
       `  - ${slice.fileName}: ${slice.bytes.toLocaleString('en-US')} B (${slice.pctOfBudget}% of ${slice.maxBytes.toLocaleString('en-US')} B)`

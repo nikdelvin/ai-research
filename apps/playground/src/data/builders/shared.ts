@@ -11,6 +11,7 @@ export const DIST_VIEWS_DIR = join(REPO_ROOT, 'dist', 'views')
 export const DIST_DB_PATH = join(REPO_ROOT, 'dist', 'ai-research.sqlite')
 export const DATA_DIR = join(REPO_ROOT, 'data')
 export const GENERATED_DATA_DIR = join(PLAYGROUND_ROOT, 'src', 'data', 'generated')
+export const PUBLIC_TIMELINE_DATA_DIR = join(PLAYGROUND_ROOT, 'public', 'data', 'timeline')
 
 export const MAX_ROUTE_SLICE_BYTES = 256_000
 

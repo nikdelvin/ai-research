@@ -118,9 +118,9 @@ export const LENSES: readonly LensEntry[] = [
     ringLabel: 'Ring 1A/All',
     paper: 'All Rings',
     stepId: 'P12.05',
-    status: 'planned',
+    status: 'live',
     hook: 'Milestones, SHA-verified primary sources, and cross-ring archival citation index.',
-    primaryViews: ['v_provider_catalog', 'v_model_coverage_inventory'],
+    primaryViews: ['v_provider_catalog', 'v_model_coverage_inventory', 'milestones', 'sources'],
     featureDir: 'src/features/timeline/'
   },
   {
