@@ -1,6 +1,6 @@
 # Phase 11 Autonomous `/grill-me` Decision Log
 
-> **Total Logged Decisions**: `40` across `8` step(s) · **User Overrides Applied**: `0` · **Schema-Impacting Choices**: `0`  
+> **Total Logged Decisions**: `45` across `9` step(s) · **User Overrides Applied**: `0` · **Schema-Impacting Choices**: `0`  
 > **Audit Policy**: Every architectural, schema, inclusion, or methodology fork encountered during autonomous Phase 11 execution is recorded here with all options considered, the auto-selected `(Recommended)` choice, and its scientific rationale. Reply on the Phase 11 Gmail thread with `OVERRIDE <STEP_ID>: <instruction>` or `REDO <STEP_ID>` to revise any choice.
 
 ## `P11.01` (5 decisions)
@@ -458,4 +458,61 @@
 - **Chosen Option**: (Recommended) Ship atomically in Tick 2: append Pass 4ck (6 guards + >= 8 negative tests, viewsWritten.length === 86), author 10-section monograph (>= 8,000B), append Finding #118 (empirical_law, strictly 40/40 src-p1108-oa-* isolated, 117 -> 118), keep mechanisms.yaml untouched, hand off to P11.09/P12.12, and update ATTRIBUTION.md, AGENTS.md §6, and ROADMAP.md (P11.08 [x]).
 - **Rationale**: Mirrors P10.09 Pass 4ca and P11.07 Pass 4cj: guarantees 0 cross-phase adapter replay drift across all 88 prior adapters, clean 40/40 Wave 2 digest linkage, mechanical non-investment-advice hygiene, and full CI regression protection.
 - **Affected Files**: `packages/cli/src/validator.ts`, `packages/cli/test/pipeline.test.ts`, `content/software/post-ai-software-equilibrium-and-strategy.md`, `data/synthesis/findings.jsonl`, `ATTRIBUTION.md`, `AGENTS.md`, `ROADMAP.md`
+
+## `P11.09` (5 decisions)
+
+### P11.09-Q1: Additive ForecastDomainSchema extension (11 -> 12) and zero-leakage Phase 4-10 isolation
+- **Recorded**: `2026-12-31T00:05:00.000Z` · **Reversibility**: `moderate`
+- **Question**: How should P11.09 add software_and_saas_evolution inside data/audits/forecasts.jsonl while preserving DATASET_MANIFEST.length === 67, lines 1-143 immutability, RING2B (3), RING3C (1), RING3D (1), orgs.yaml (575), mechanisms.yaml (10), data/software/*, content/audits/README.md, and zero-gap Phase 4-10 boundaries?
+- **Options Considered**:
+  - (Recommended) Keep DATASET_MANIFEST.length === 67, lines 1-143 immutable, RING2B (3), RING3C (1), RING3D (1), orgs.yaml (575), mechanisms.yaml (10), data/software/*, and content/audits/README.md untouched; add software_and_saas_evolution to ForecastDomainSchema and FORECAST_DOMAINS, export RING2D_FORECAST_DOMAINS in phase4-cards.ts excluding it in both computePhase4SourceIds() and indexAllTableRefs(), and add it to Domain J SQL NOT IN in phase4-inventory.ts. **[CHOSEN]**
+  - Fold software_and_saas_evolution into RING3D_FORECAST_DOMAINS, breaking phase4-cards.test.ts:102 and leaking Ring 2D forecasts into phase9-cards.ts and phase9-inventory.ts.
+  - Create a 68th manifest table data/software/forecasts.jsonl separate from data/audits/forecasts.jsonl, violating ROADMAP.md Target Files and the locked 67-table manifest.
+- **Chosen Option**: (Recommended) Keep DATASET_MANIFEST.length === 67, lines 1-143 immutable, RING2B (3), RING3C (1), RING3D (1), orgs.yaml (575), mechanisms.yaml (10), data/software/*, and content/audits/README.md untouched; add software_and_saas_evolution to ForecastDomainSchema and FORECAST_DOMAINS, export RING2D_FORECAST_DOMAINS in phase4-cards.ts excluding it in both computePhase4SourceIds() and indexAllTableRefs(), and add it to Domain J SQL NOT IN in phase4-inventory.ts.
+- **Rationale**: Replicates the exact P5.09 -> P8.06 -> P9.06 isolation pattern (RING2B -> RING3C -> RING3D -> RING2D) so every certified Phase 4-10 boundary, pipeline.test.ts:8316-8319, and orgs.yaml/mechanisms.yaml stay unperturbed without manifest churn.
+- **Affected Files**: `packages/schema/src/audits.ts`, `packages/pipeline/src/adapters/phase4-cards.ts`, `packages/pipeline/test/phase4-cards.test.ts`, `packages/cli/src/phase4-inventory.ts`, `packages/cli/src/forecast-scorer.ts`
+
+### P11.09-Q2: Ring 2D software_and_saas_evolution forecast portfolio (31 rows) and balanced 4/3 retrospective calibration
+- **Recorded**: `2026-12-31T00:05:00.000Z` · **Reversibility**: `easy`
+- **Question**: Which concrete 2027-2038 preregistered forecasts, paired external baselines, and balanced retrospective calibration anchors should P11.09 append to data/audits/forecasts.jsonl to operationalize Paper XI's 4 pillars?
+- **Options Considered**:
+  - (Recommended) Append 31 Git-SHA-anchored rows (143 -> 174, parent commit SHA, strictly src-p1109-* cited, academic non-investment-advice): 18 ai_research_preregistered across all 4 forward buckets (5/6/5/2 or 5/5/6/2 with #15 aligned to 2031-06-01) and 4 pillars (5/4/4/5) + 6 paired forward external baselines (5 paced Metaculus SSR + 1 salesforce) + 7 balanced retrospective_scored rows (4 resolved 0 / 3 resolved 1, baseRate=0.428571, meanBrier=0.219516, meanLogLoss=0.588836, BSS=+0.103643, E2 sweep 0.356667/0.440000/0.543333); honestly exclude #43800/#39352/#41806. **[CHOSEN]**
+  - Register preregistered-only rows omitting Metaculus SSR divergence clusters and balanced retrospective 0/1 calibration controls.
+  - Fabricate crowd medians for null-latest Metaculus #43800/#39352 or score annulled #41806 as a resolved binary outcome.
+- **Chosen Option**: (Recommended) Append 31 Git-SHA-anchored rows (143 -> 174, parent commit SHA, strictly src-p1109-* cited, academic non-investment-advice): 18 ai_research_preregistered across all 4 forward buckets (5/6/5/2 or 5/5/6/2 with #15 aligned to 2031-06-01) and 4 pillars (5/4/4/5) + 6 paired forward external baselines (5 paced Metaculus SSR + 1 salesforce) + 7 balanced retrospective_scored rows (4 resolved 0 / 3 resolved 1, baseRate=0.428571, meanBrier=0.219516, meanLogLoss=0.588836, BSS=+0.103643, E2 sweep 0.356667/0.440000/0.543333); honestly exclude #43800/#39352/#41806.
+- **Rationale**: Converts P11.06-P11.08 in-sample findings (conditional -25.17% per_seat EV/NTM discount, 101% vs 115% exact NDR, universal 36.9-40.5 mo GAAP CAC inflation, 0/126 cloud-to-offline reversals, disclosure-without-ownership ceiling, #8/9 and #9/9 archetype dominance) into falsifiable out-of-sample Brier-scored bets paired against verbatim Metaculus SSR medians and balanced 4/3 historical anchors.
+- **Affected Files**: `data/audits/forecasts.jsonl`, `data/observations/sources.jsonl`, `data/audits/prisma-logs.jsonl`
+
+### P11.09-Q3: Zero-auth Adapter #90 (software-saas-forecasts.ts), SQLite View #86 and score-forecasts v5-ring2d
+- **Recorded**: `2026-12-31T00:05:00.000Z` · **Reversibility**: `moderate`
+- **Question**: Should P11.09 ingest all 46 primary sources via a registered zero-auth offline-replayable adapter (sources only) and expose Ring 2D scoring inside score-forecasts + View #86, or insert sources manually and split scoring into a standalone CLI?
+- **Options Considered**:
+  - (Recommended) Register zero-auth Adapter #90 (software-saas-forecasts, providers.yaml: 90 -> 91, ADAPTER_REGISTRY: 89 -> 90, sources only, local_path: null pending Wave 2 phase11-cards.ts) fetching 32 direct OpenAlex CC0 /works/W... works (35,454 cites) + 5 official statutory/SEC primaries + 9 paced Metaculus SSR pages (dup_urls === 4 exact, prisma_logs: 202 -> 203, 0-diff offline replay); append View #86 v_software_saas_forecast_scorecard (86 SQL / 87 JSON); bump score-forecasts to v5-ring2d (12 domains + softwareSaasSlice). **[CHOSEN]**
+  - Append src-p1109-* manually into sources.jsonl without a registered adapter, losing V02 offline-replay reproducibility and parser unit tests.
+  - Build a standalone score-software-forecasts CLI outside score-forecasts, duplicating Murphy decomposition and proper-scoring math.
+- **Chosen Option**: (Recommended) Register zero-auth Adapter #90 (software-saas-forecasts, providers.yaml: 90 -> 91, ADAPTER_REGISTRY: 89 -> 90, sources only, local_path: null pending Wave 2 phase11-cards.ts) fetching 32 direct OpenAlex CC0 /works/W... works (35,454 cites) + 5 official statutory/SEC primaries + 9 paced Metaculus SSR pages (dup_urls === 4 exact, prisma_logs: 202 -> 203, 0-diff offline replay); append View #86 v_software_saas_forecast_scorecard (86 SQL / 87 JSON); bump score-forecasts to v5-ring2d (12 domains + softwareSaasSlice).
+- **Rationale**: Mirrors P8.06 and P9.06 cleanly, reuses parseMetaculusSsrSummary verbatim, avoids OpenAlex ?filter= 429 throttling and Bun SEC gzip ZlibError, leaves local_path: null for Wave 2 phase11-cards.ts, and centralizes all Brier/Murphy math inside score-forecasts.
+- **Affected Files**: `packages/pipeline/src/adapters/software-saas-forecasts.ts`, `packages/pipeline/src/index.ts`, `packages/pipeline/src/rate-limiter.ts`, `packages/pipeline/test/software-saas-forecasts.test.ts`, `data/registries/providers.yaml`, `packages/cli/src/db-builder.ts`, `packages/cli/src/forecast-scorer.ts`, `packages/cli/src/index.ts`, `packages/cli/test/forecast-scorer.test.ts`, `packages/cli/test/pipeline.test.ts`
+
+### P11.09-Q4: Validator Pass 4cl (7 Ring 2D invariants + >= 9 negative tests) preserving Passes 4af, 4ao, 4bj, 4bq and 4ck
+- **Recorded**: `2026-12-31T00:05:00.000Z` · **Reversibility**: `moderate`
+- **Question**: Which mechanical CI invariants should Validator Pass 4cl enforce for Ring 2D software_and_saas_evolution forecasts, src-p1109-* provenance, Paper XII Finding #119, monograph hygiene, and prerequisite non-regression without disturbing prior passes?
+- **Options Considered**:
+  - (Recommended) Preserve Passes 4af, 4ao, 4bj, 4bq, and 4ck 100% intact; append Pass 4cl enforcing 7 guards (>= 16 prereg / 4 forward buckets / >= 10 ext / >= 3 ext types, unique cluster + >= 5 paired, >= 3 resolved 0 and >= 3 resolved 1, linkage + strict low < p < high prereg + non-investment-advice hygiene + #43800/#39352/#41806 quarantine, >= 44 src-p1109-* 100% linked, isolated Finding #119 linking both Ring 2C->2D mechanisms, >= 8 KB monograph and prerequisite non-regression) plus >= 9 negative unit tests. **[CHOSEN]**
+  - Rely solely on Pass 4af without Ring 2D horizon-coverage, balanced 3/3 retrospective, cluster pairing, src-p1109-* isolation, or Finding #119 hygiene locks.
+  - Fold software_and_saas_evolution into Pass 4bq, conflating Ring 3D power-equilibria invariants with Ring 2D SaaS/ownership/archetype invariants.
+- **Chosen Option**: (Recommended) Preserve Passes 4af, 4ao, 4bj, 4bq, and 4ck 100% intact; append Pass 4cl enforcing 7 guards (>= 16 prereg / 4 forward buckets / >= 10 ext / >= 3 ext types, unique cluster + >= 5 paired, >= 3 resolved 0 and >= 3 resolved 1, linkage + strict low < p < high prereg + non-investment-advice hygiene + #43800/#39352/#41806 quarantine, >= 44 src-p1109-* 100% linked, isolated Finding #119 linking both Ring 2C->2D mechanisms, >= 8 KB monograph and prerequisite non-regression) plus >= 9 negative unit tests.
+- **Rationale**: Locks Ring 2D horizon coverage, balanced retrospective calibration, paired divergence clusters, WAF/annulled quarantine, strict source isolation, non-investment-advice hygiene, and prerequisite non-regression mechanically while keeping minimal synthetic test fixtures green.
+- **Affected Files**: `packages/cli/src/validator.ts`, `packages/cli/test/pipeline.test.ts`
+
+### P11.09-Q5: Zero orgs.yaml/mechanisms.yaml/content/audits/README.md churn, 10-section monograph, Finding #119 and Phase 11 (9/9) closure
+- **Recorded**: `2026-12-31T00:05:00.000Z` · **Reversibility**: `easy`
+- **Question**: How should P11.09 preserve cross-phase adapter replay isolation, author the capstone Ring 2D forecast monograph, append Paper XII Finding #119, and close Phase 11 implementation (9/9) ahead of Checkpoint 1?
+- **Options Considered**:
+  - (Recommended) Keep orgs.yaml (575), mechanisms.yaml (10), data/software/*, and content/audits/README.md untouched; isolate all P11.09 rows and Finding #119 strictly to all 46/46 src-p1109-* IDs; author 10-section content/software/preregistered-software-saas-forecasts.md with Compliance Banner and 6 counter-evidence pillars; update ATTRIBUTION.md, AGENTS.md §5/§6, and mark P11.09 [x] in ROADMAP.md (9/9 Phase 11 complete ahead of Checkpoint 1). **[CHOSEN]**
+  - Cite src-p1101..p1108-* or Phase 2-10 source IDs inside Finding #119 or forecasts.jsonl, risking cross-phase adapter replay drift and unlinked Wave 2 digests.
+  - Edit content/audits/README.md and data/synthesis/mechanisms.yaml during P11.09, breaking pipeline.test.ts:8316-8319 and preempting Phase 11 Convergence W3/W4.
+- **Chosen Option**: (Recommended) Keep orgs.yaml (575), mechanisms.yaml (10), data/software/*, and content/audits/README.md untouched; isolate all P11.09 rows and Finding #119 strictly to all 46/46 src-p1109-* IDs; author 10-section content/software/preregistered-software-saas-forecasts.md with Compliance Banner and 6 counter-evidence pillars; update ATTRIBUTION.md, AGENTS.md §5/§6, and mark P11.09 [x] in ROADMAP.md (9/9 Phase 11 complete ahead of Checkpoint 1).
+- **Rationale**: Mirrors P8.06-Q5 and P9.06-Q5: protects every certified Phase 2-10 and P11.01-P11.08 boundary while closing Phase 11 implementation (9/9) cleanly ahead of Checkpoint 1 and 4-Wave Zero-Gap Convergence (W1-W4).
+- **Affected Files**: `content/software/preregistered-software-saas-forecasts.md`, `data/synthesis/findings.jsonl`, `ATTRIBUTION.md`, `AGENTS.md`, `ROADMAP.md`
 
