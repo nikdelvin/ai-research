@@ -717,5 +717,121 @@
       "ROADMAP.md"
     ],
     "user_override_applied": false
+  },
+  {
+    "step_id": "P12.07",
+    "phase": 12,
+    "recorded_at": "2026-12-31T10:20:00Z",
+    "question_id": "P12.07-Q1",
+    "topic": "Single Dictionary-Interned <= 256 KB Route Slice vs. Sharding, Direct 6-Analyzer Reuse & Locked db-builder.ts",
+    "question": "How should Lens 6 (/lens/06-macro) deliver all three Ring 2 & 3A sub-tabs (Infrastructure/SPOF DAG, Corporate Debt/Private Credit/Equity Cycles/Bubbles, Long-Duree/China Stack/Metascience) within <= 256,000 B while keeping packages/cli/src/db-builder.ts untouched at 86 SQL / 87 JSON views?",
+    "options": [
+      "(Recommended) Keep packages/cli/src/db-builder.ts untouched (86 SQL / 87 JSON views) and keep LENSES[5] (06-macro) primaryViews[0] === 'v_macro_debt_reconsolidation' (8 rows stable in Overview) while flipping status: 'live'. Reuse all 6 canonical analyzers directly (analyzeSpofDag, analyzeMacroDebt, analyzeHistoricalBubbles, analyzeAutomationDemand, analyzeChinaStack, analyzeLongDuree) over read-only bun:sqlite (closed in finally), emitting ONE dictionary-interned, tuple-encoded static slice apps/playground/src/data/generated/macro.json (dry-run 221,168 B raw-panel / ~190-205 KB fully tupled <= 256,000 B, zero extra shards) with deterministic multi-decade projections (227 Shiller CAPE rows, 533 sovereign debt rows, 207 UN demo rows, 343 SIPRI defense rows, 192 metascience rows, 71 DC load + 128 EIA top-9 state rows, plus 100% of 101 DCs, 19 SPOFs / 24 edges, 52 deals, 295 GPU spot rows, 26 Long-Duree entities).",
+      "Ship sharded static JSON files per sub-tab (adds extra runtime fetch complexity and failure modes when single-slice tuple-interning already achieves >= 50 KB headroom under 256,000 B).",
+      "Re-implement financial, DAG, cliometric, or China-stack math inside macro.ts or add new SQL views to db-builder.ts."
+    ],
+    "recommended_option": "(Recommended) Keep packages/cli/src/db-builder.ts untouched (86 SQL / 87 JSON views) and keep LENSES[5] (06-macro) primaryViews[0] === 'v_macro_debt_reconsolidation' (8 rows stable in Overview) while flipping status: 'live'. Reuse all 6 canonical analyzers directly (analyzeSpofDag, analyzeMacroDebt, analyzeHistoricalBubbles, analyzeAutomationDemand, analyzeChinaStack, analyzeLongDuree) over read-only bun:sqlite (closed in finally), emitting ONE dictionary-interned, tuple-encoded static slice apps/playground/src/data/generated/macro.json (dry-run 221,168 B raw-panel / ~190-205 KB fully tupled <= 256,000 B, zero extra shards) with deterministic multi-decade projections (227 Shiller CAPE rows, 533 sovereign debt rows, 207 UN demo rows, 343 SIPRI defense rows, 192 metascience rows, 71 DC load + 128 EIA top-9 state rows, plus 100% of 101 DCs, 19 SPOFs / 24 edges, 52 deals, 295 GPU spot rows, 26 Long-Duree entities).",
+    "chosen_option": "(Recommended) Keep packages/cli/src/db-builder.ts untouched (86 SQL / 87 JSON views) and keep LENSES[5] (06-macro) primaryViews[0] === 'v_macro_debt_reconsolidation' (8 rows stable in Overview) while flipping status: 'live'. Reuse all 6 canonical analyzers directly (analyzeSpofDag, analyzeMacroDebt, analyzeHistoricalBubbles, analyzeAutomationDemand, analyzeChinaStack, analyzeLongDuree) over read-only bun:sqlite (closed in finally), emitting ONE dictionary-interned, tuple-encoded static slice apps/playground/src/data/generated/macro.json (dry-run 221,168 B raw-panel / ~190-205 KB fully tupled <= 256,000 B, zero extra shards) with deterministic multi-decade projections (227 Shiller CAPE rows, 533 sovereign debt rows, 207 UN demo rows, 343 SIPRI defense rows, 192 metascience rows, 71 DC load + 128 EIA top-9 state rows, plus 100% of 101 DCs, 19 SPOFs / 24 edges, 52 deals, 295 GPU spot rows, 26 Long-Duree entities).",
+    "rationale": "Single-slice dictionary interning keeps route navigation atomic and offline-portable (~74-80% of 256,000 B with zero extra fetches), directly reuses all 6 canonical analyzers with zero formula drift, preserves Overview primaryViews[0] row stability (8 rows), and honors db-builder.ts locked 86/87 view contract.",
+    "reversibility": "moderate",
+    "affected_files": [
+      "apps/playground/src/data/builders/macro.ts",
+      "apps/playground/scripts/build-data.ts",
+      "apps/playground/src/config/lenses.ts"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P12.07",
+    "phase": 12,
+    "recorded_at": "2026-12-31T10:20:00Z",
+    "question_id": "P12.07-Q2",
+    "topic": "Non-Overlapping Off-BS Pools, Complete Chip-Quarter Guard, Unpooled Macro Metrics & Confounder Disclosures",
+    "question": "How should macro.ts and macro-engine.ts enforce quantitative accuracy across Ring 2 & 3A's high-risk accounting, temporal-completeness, pooling, and confounder boundaries?",
+    "options": [
+      "(Recommended) Enforce all 5 Ring 2 & 3A statistical/accounting invariants: (1) complete 6-vendor chip panel cutoff at 2026-Q2 (masking/badging partial 2026-Q3/2026-Q4); (2) strict separation of the $271.096B non-overlapping net contingent pool (include_in_net_off_bs_sum = 1, 8 deals) & 4-tier hyperscaler leverage ladder ($560.45B -> $2,237.92B) from gross insurer/private-credit channel AUM ($4,777.09B / $1,280.5B never added to corporate debt); (3) explicit contrast between legally GAAP-disclosed 2026 loops (9 E1 pools + 10/20/35% E5 bands) and 2000 Lucent/Nortel fraud controls, plus excluding right-censored debt defaults from the ongoing 2022-2026+ AI bubble; (4) pooledLongDureeStressScore === null & pooledGrandMean === null, 68 free/sentinel API pricing rows quarantined from China margin ratios (0 CN models in ECI 165+), and SIPRI headline defense ($954.4B/$335.5B) strictly separated from dedicated sovereign AI/compute outlays (US $17.72B = 2.61%, CN $3.17B/yr = 0.47%); (5) Apprenticeship hiring flow (Indeed -64.2%, NY Fed 5.23%) separated from incumbent stock (BLS CPS +0.42pp), and Meta's 12/19 = 63.16% share flagged on the Patience Thermometer.",
+      "Pool gross insurer/private-credit AUM into corporate debt totals, include incomplete 2026-Q3/Q4 chip quarters in headline market-share curves, or compute composite cross-country stress scores."
+    ],
+    "recommended_option": "(Recommended) Enforce all 5 Ring 2 & 3A statistical/accounting invariants: (1) complete 6-vendor chip panel cutoff at 2026-Q2 (masking/badging partial 2026-Q3/2026-Q4); (2) strict separation of the $271.096B non-overlapping net contingent pool (include_in_net_off_bs_sum = 1, 8 deals) & 4-tier hyperscaler leverage ladder ($560.45B -> $2,237.92B) from gross insurer/private-credit channel AUM ($4,777.09B / $1,280.5B never added to corporate debt); (3) explicit contrast between legally GAAP-disclosed 2026 loops (9 E1 pools + 10/20/35% E5 bands) and 2000 Lucent/Nortel fraud controls, plus excluding right-censored debt defaults from the ongoing 2022-2026+ AI bubble; (4) pooledLongDureeStressScore === null & pooledGrandMean === null, 68 free/sentinel API pricing rows quarantined from China margin ratios (0 CN models in ECI 165+), and SIPRI headline defense ($954.4B/$335.5B) strictly separated from dedicated sovereign AI/compute outlays (US $17.72B = 2.61%, CN $3.17B/yr = 0.47%); (5) Apprenticeship hiring flow (Indeed -64.2%, NY Fed 5.23%) separated from incumbent stock (BLS CPS +0.42pp), and Meta's 12/19 = 63.16% share flagged on the Patience Thermometer.",
+    "chosen_option": "(Recommended) Enforce all 5 Ring 2 & 3A statistical/accounting invariants: (1) complete 6-vendor chip panel cutoff at 2026-Q2 (masking/badging partial 2026-Q3/2026-Q4); (2) strict separation of the $271.096B non-overlapping net contingent pool (include_in_net_off_bs_sum = 1, 8 deals) & 4-tier hyperscaler leverage ladder ($560.45B -> $2,237.92B) from gross insurer/private-credit channel AUM ($4,777.09B / $1,280.5B never added to corporate debt); (3) explicit contrast between legally GAAP-disclosed 2026 loops (9 E1 pools + 10/20/35% E5 bands) and 2000 Lucent/Nortel fraud controls, plus excluding right-censored debt defaults from the ongoing 2022-2026+ AI bubble; (4) pooledLongDureeStressScore === null & pooledGrandMean === null, 68 free/sentinel API pricing rows quarantined from China margin ratios (0 CN models in ECI 165+), and SIPRI headline defense ($954.4B/$335.5B) strictly separated from dedicated sovereign AI/compute outlays (US $17.72B = 2.61%, CN $3.17B/yr = 0.47%); (5) Apprenticeship hiring flow (Indeed -64.2%, NY Fed 5.23%) separated from incumbent stock (BLS CPS +0.42pp), and Meta's 12/19 = 63.16% share flagged on the Patience Thermometer.",
+    "rationale": "Prevents the five signature Ring 2 & 3A analytical errors: double-counting overlapping SPV/AUM pools, partial-quarter market-share spikes, conflating GAAP-disclosed loops with 2000 fraud, right-censoring bias in ongoing bubbles, and pooling incomparable cross-domain indicators or Meta-concentrated earnings events.",
+    "reversibility": "easy",
+    "affected_files": [
+      "apps/playground/src/data/builders/macro.ts",
+      "apps/playground/src/features/macro/macro-engine.ts"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P12.07",
+    "phase": 12,
+    "recorded_at": "2026-12-31T10:20:00Z",
+    "question_id": "P12.07-Q3",
+    "topic": "Academic Non-Investment-Advice Guardrail, E5 Tagging, Source Deep-Links & Zero-Leak Hygiene",
+    "question": "How should Lens 6 enforce AGENTS.md section 4 non-investment-advice rule, E5_STRUCTURAL_ESTIMATE transparency, citation traceability, and static hygiene checks?",
+    "options": [
+      "(Recommended) Surface the mandatory AGENTS.md section 4 / SPEC.md section 14 academic non-investment-advice disclaimer prominently in the Capital sub-tab & Band 5 drawer (academicDisclaimer carried from analyzeMacroDebt()), badge E5_STRUCTURAL_ESTIMATE explicitly on compound SPOF hazard probabilities, circular-revenue sensitivity bands, and macro depreciation hurdles, deep-link every source_id cleanly to /lens/04-timeline?tab=sources&q=<encoded>, and mechanically assert 0 FORBIDDEN_PATTERNS hits across macro.json and built /lens/06-macro assets.",
+      "Hide the academic disclaimer inside footer metadata or present E5 structural sensitivity bands as observed GAAP actuals."
+    ],
+    "recommended_option": "(Recommended) Surface the mandatory AGENTS.md section 4 / SPEC.md section 14 academic non-investment-advice disclaimer prominently in the Capital sub-tab & Band 5 drawer (academicDisclaimer carried from analyzeMacroDebt()), badge E5_STRUCTURAL_ESTIMATE explicitly on compound SPOF hazard probabilities, circular-revenue sensitivity bands, and macro depreciation hurdles, deep-link every source_id cleanly to /lens/04-timeline?tab=sources&q=<encoded>, and mechanically assert 0 FORBIDDEN_PATTERNS hits across macro.json and built /lens/06-macro assets.",
+    "chosen_option": "(Recommended) Surface the mandatory AGENTS.md section 4 / SPEC.md section 14 academic non-investment-advice disclaimer prominently in the Capital sub-tab & Band 5 drawer (academicDisclaimer carried from analyzeMacroDebt()), badge E5_STRUCTURAL_ESTIMATE explicitly on compound SPOF hazard probabilities, circular-revenue sensitivity bands, and macro depreciation hurdles, deep-link every source_id cleanly to /lens/04-timeline?tab=sources&q=<encoded>, and mechanically assert 0 FORBIDDEN_PATTERNS hits across macro.json and built /lens/06-macro assets.",
+    "rationale": "Satisfies AGENTS.md section 4 and SPEC.md section 14 non-investment-advice and epistemic-tier rules transparently while connecting every filing, docket, and macro series directly to Lens 4's SHA-verified primary source archive.",
+    "reversibility": "easy",
+    "affected_files": [
+      "apps/playground/src/data/builders/macro.ts",
+      "apps/playground/src/pages/lens/06-macro.astro",
+      "apps/playground/src/features/macro/CapitalCreditForensicsCharts.tsx",
+      "apps/playground/test/macro-lens.test.ts"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P12.07",
+    "phase": 12,
+    "recorded_at": "2026-12-31T10:20:00Z",
+    "question_id": "P12.07-Q4",
+    "topic": "5-Band Obsidian Telemetry HUD Layout, 3 URL-Synced Sub-Tabs (infra|capital|geopolitics), Live 3-6 yr GPU Breakeven Calculator & Copy-Density Contract",
+    "question": "How should /lens/06-macro organize the three dense sub-tabs mandated by ROADMAP.md (P12.07) and SPEC.md section 15.1 (Lens 6) inside DESIGN_SYSTEM.md section 6.2 5-band anatomy and section 7 copy budgets?",
+    "options": [
+      "(Recommended) Ship apps/playground/src/pages/lens/06-macro.astro + apps/playground/src/features/macro/ implementing all 5 bands of DESIGN_SYSTEM.md section 6.2 & 7: Band 1 LensHeader (<= 22-word thesis), Band 2 4-card LensKpiStrip, Band 3 MacroHeroDeck.tsx (client:load, heightPx={400}) with persistent URL-synced 3-sub-tab bar (?section=infra|capital|geopolitics) + sub-tab hero chart, Band 3-4 MacroBelowFoldDeck.tsx (client:visible, synced via URL + custom window event) housing InfraGridDcCharts, CapitalCreditForensicsCharts (incl. interactive 3-6 yr GPU CRF/depreciation revenue-hurdle calculator), GeopoliticsLongDureeCharts, and searchable/paginated MacroExplorerTable w/ RFC-4180 CSV export, and Band 5 5-bullet CounterEvidenceDrawer.",
+      "Render all 3 sub-tabs stacked vertically on one massive scrolling canvas with simultaneous client:load ECharts instances (breaks sub-tab UX and bloats initial hydration)."
+    ],
+    "recommended_option": "(Recommended) Ship apps/playground/src/pages/lens/06-macro.astro + apps/playground/src/features/macro/ implementing all 5 bands of DESIGN_SYSTEM.md section 6.2 & 7: Band 1 LensHeader (<= 22-word thesis), Band 2 4-card LensKpiStrip, Band 3 MacroHeroDeck.tsx (client:load, heightPx={400}) with persistent URL-synced 3-sub-tab bar (?section=infra|capital|geopolitics) + sub-tab hero chart, Band 3-4 MacroBelowFoldDeck.tsx (client:visible, synced via URL + custom window event) housing InfraGridDcCharts, CapitalCreditForensicsCharts (incl. interactive 3-6 yr GPU CRF/depreciation revenue-hurdle calculator), GeopoliticsLongDureeCharts, and searchable/paginated MacroExplorerTable w/ RFC-4180 CSV export, and Band 5 5-bullet CounterEvidenceDrawer.",
+    "chosen_option": "(Recommended) Ship apps/playground/src/pages/lens/06-macro.astro + apps/playground/src/features/macro/ implementing all 5 bands of DESIGN_SYSTEM.md section 6.2 & 7: Band 1 LensHeader (<= 22-word thesis), Band 2 4-card LensKpiStrip, Band 3 MacroHeroDeck.tsx (client:load, heightPx={400}) with persistent URL-synced 3-sub-tab bar (?section=infra|capital|geopolitics) + sub-tab hero chart, Band 3-4 MacroBelowFoldDeck.tsx (client:visible, synced via URL + custom window event) housing InfraGridDcCharts, CapitalCreditForensicsCharts (incl. interactive 3-6 yr GPU CRF/depreciation revenue-hurdle calculator), GeopoliticsLongDureeCharts, and searchable/paginated MacroExplorerTable w/ RFC-4180 CSV export, and Band 5 5-bullet CounterEvidenceDrawer.",
+    "rationale": "Matches SPEC.md section 15.1 Lens 6's exact 3-sub-tab design and ROADMAP.md (P12.07) verbatim while keeping first paint fast (client:load single hero deck, rest client:visible), zero CLS (min-height), URL-synced state taxonomy (zero global store), and telegraphic zero-fluff copy budgets.",
+    "reversibility": "easy",
+    "affected_files": [
+      "apps/playground/src/pages/lens/06-macro.astro",
+      "apps/playground/src/features/macro/url-state.ts",
+      "apps/playground/src/features/macro/MacroHeroDeck.tsx",
+      "apps/playground/src/features/macro/InfraGridDcCharts.tsx",
+      "apps/playground/src/features/macro/CapitalCreditForensicsCharts.tsx",
+      "apps/playground/src/features/macro/GeopoliticsLongDureeCharts.tsx",
+      "apps/playground/src/features/macro/MacroExplorerTable.tsx",
+      "apps/playground/src/features/macro/MacroBelowFoldDeck.tsx"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P12.07",
+    "phase": 12,
+    "recorded_at": "2026-12-31T10:20:00Z",
+    "question_id": "P12.07-Q5",
+    "topic": "Pure Engine, Live 6-Analyzer Parity, Accounting/Budget & Hygiene Test Contract",
+    "question": "Which mechanical automated tests should guard P12.07 against drift across the 6 analyzers, accidental off-BS double-counting, incomplete chip-quarter leakage, GPU breakeven math divergence, and slice budget bloat?",
+    "options": [
+      "(Recommended) Implement pure TS apps/playground/src/features/macro/macro-engine.ts (zero React/DOM/SQLite imports) and add apps/playground/test/macro-lens.test.ts mechanically locking: LENSES[5] (06-macro) live/v_macro_debt_reconsolidation at [0], exact live SQLite & 6-analyzer parity across all 3 sub-tabs, GPU breakeven CRF formula parity against computeCapitalRecoveryFactor(), strict $271.096B non-overlapping net contingent pool & 2026-Q2 chip cutoff, macro.json <= 256,000 B in mkdtempSync & live output, 0 FORBIDDEN_PATTERNS hits, academicDisclaimer non-empty, pure macro-engine.ts filter/sort/CSV/graph unit tests, and zero drift in packages/cli/src/db-builder.ts (86 SQL views), apps/playground/DESIGN_SYSTEM.md, data/, packages/, content/, and ../portfolio.",
+      "Rely solely on astro build smoke checks without 6-analyzer parity, CRF math, contingent-pool, or payload-budget tests."
+    ],
+    "recommended_option": "(Recommended) Implement pure TS apps/playground/src/features/macro/macro-engine.ts (zero React/DOM/SQLite imports) and add apps/playground/test/macro-lens.test.ts mechanically locking: LENSES[5] (06-macro) live/v_macro_debt_reconsolidation at [0], exact live SQLite & 6-analyzer parity across all 3 sub-tabs, GPU breakeven CRF formula parity against computeCapitalRecoveryFactor(), strict $271.096B non-overlapping net contingent pool & 2026-Q2 chip cutoff, macro.json <= 256,000 B in mkdtempSync & live output, 0 FORBIDDEN_PATTERNS hits, academicDisclaimer non-empty, pure macro-engine.ts filter/sort/CSV/graph unit tests, and zero drift in packages/cli/src/db-builder.ts (86 SQL views), apps/playground/DESIGN_SYSTEM.md, data/, packages/, content/, and ../portfolio.",
+    "chosen_option": "(Recommended) Implement pure TS apps/playground/src/features/macro/macro-engine.ts (zero React/DOM/SQLite imports) and add apps/playground/test/macro-lens.test.ts mechanically locking: LENSES[5] (06-macro) live/v_macro_debt_reconsolidation at [0], exact live SQLite & 6-analyzer parity across all 3 sub-tabs, GPU breakeven CRF formula parity against computeCapitalRecoveryFactor(), strict $271.096B non-overlapping net contingent pool & 2026-Q2 chip cutoff, macro.json <= 256,000 B in mkdtempSync & live output, 0 FORBIDDEN_PATTERNS hits, academicDisclaimer non-empty, pure macro-engine.ts filter/sort/CSV/graph unit tests, and zero drift in packages/cli/src/db-builder.ts (86 SQL views), apps/playground/DESIGN_SYSTEM.md, data/, packages/, content/, and ../portfolio.",
+    "rationale": "Locks every Ring 2 & 3A scientific, accounting, legal, and payload-budget invariant mechanically in CI across future observatory and analyzer edits.",
+    "reversibility": "easy",
+    "affected_files": [
+      "apps/playground/src/features/macro/macro-engine.ts",
+      "apps/playground/test/macro-lens.test.ts",
+      "ROADMAP.md"
+    ],
+    "user_override_applied": false
   }
 ]
