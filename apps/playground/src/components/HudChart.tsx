@@ -1,6 +1,6 @@
 import { type CsvPrimitive, rowsToCsv, triggerDataUrlDownload, triggerTextDownload } from '@lib/csv-export'
 import { OBSIDIAN_HUD_THEME_NAME, registerObsidianHudTheme } from '@lib/echarts-theme'
-import type { ECharts, EChartsOption } from 'echarts'
+import type { ECElementEvent, ECharts, EChartsOption } from 'echarts'
 import * as echarts from 'echarts'
 import { useEffect, useRef } from 'react'
 import { ChartErrorBoundary } from './ChartErrorBoundary'
@@ -15,6 +15,7 @@ export interface HudChartProps {
   readonly ariaLabel: string
   readonly sourceBadge?: string
   readonly className?: string
+  readonly onChartClick?: (params: ECElementEvent) => void
 }
 
 const slugify = (input: string): string =>
@@ -32,10 +33,13 @@ const HudChartCanvas = ({
   csvFilename,
   ariaLabel,
   sourceBadge,
-  className = ''
+  className = '',
+  onChartClick
 }: HudChartProps) => {
   const containerRef = useRef<HTMLDivElement | null>(null)
   const chartRef = useRef<ECharts | null>(null)
+  const onClickRef = useRef(onChartClick)
+  onClickRef.current = onChartClick
 
   useEffect(() => {
     const el = containerRef.current
@@ -45,6 +49,11 @@ const HudChartCanvas = ({
     const chart = echarts.init(el, OBSIDIAN_HUD_THEME_NAME, { renderer: 'canvas' })
     chartRef.current = chart
     chart.setOption(option, { notMerge: true })
+
+    const handleClick = (params: ECElementEvent): void => {
+      onClickRef.current?.(params)
+    }
+    chart.on('click', handleClick)
 
     let rafId = 0
     const observer = new ResizeObserver(() => {
@@ -61,7 +70,10 @@ const HudChartCanvas = ({
         rafId = 0
       }
       observer.disconnect()
-      if (!chart.isDisposed()) chart.dispose()
+      if (!chart.isDisposed()) {
+        chart.off('click', handleClick)
+        chart.dispose()
+      }
       if (chartRef.current === chart) chartRef.current = null
     }
 

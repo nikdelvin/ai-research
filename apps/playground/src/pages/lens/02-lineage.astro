@@ -1,0 +1,121 @@
+---
+import CounterEvidenceDrawer, { type CounterEvidenceBullet } from '@components/CounterEvidenceDrawer.astro'
+import LensFooterNav from '@components/LensFooterNav.astro'
+import LensHeader from '@components/LensHeader.astro'
+import LensKpiStrip, { type KpiCardItem } from '@components/LensKpiStrip.astro'
+import { getAdjacentLenses, getLensBySlug } from '@config/lenses'
+import type { LineagePayload } from '@data/builders/lineage'
+import type { OverviewPayload, SearchIndexPayload } from '@data/builders/overview'
+import lineageJson from '@data/generated/lineage.json'
+import overviewJson from '@data/generated/overview.json'
+import searchIndexJson from '@data/generated/search-index.json'
+import { LineageBelowFoldDeck } from '@features/lineage/LineageBelowFoldDeck'
+import { LineageTreeHero } from '@features/lineage/LineageTreeHero'
+import HudLayout from '@layouts/HudLayout.astro'
+
+const overview = overviewJson as unknown as OverviewPayload
+const searchIndex = searchIndexJson as unknown as SearchIndexPayload
+const lineage = lineageJson as unknown as LineagePayload
+const lens = getLensBySlug('02-lineage')
+const adjacent = getAdjacentLenses('/lens/02-lineage')
+
+const e1 = lineage.eraArchRollups[1]
+const e4 = lineage.eraArchRollups[4]
+const e4Ratio = e4 && e4.dense > 0 ? (e4.moe / e4.dense).toFixed(2) : '—'
+const e4ParamPct = e4 ? ((e4.hasParams / Math.max(1, e4.n)) * 100).toFixed(1) : '—'
+const e1ParamPct = e1 ? ((e1.hasParams / Math.max(1, e1.n)) * 100).toFixed(1) : '—'
+const e4UndiscPct = e4 ? ((e4.undisclosed / Math.max(1, e4.n)) * 100).toFixed(1) : '—'
+const totalUndiscArch = lineage.eraArchRollups.reduce((sum, r) => sum + r.undisclosed, 0)
+const explicitEdgePct = ((lineage.meta.explicitEdgeCount / Math.max(1, lineage.meta.totalModels)) * 100).toFixed(1)
+
+const kpis: readonly KpiCardItem[] = [
+  {
+    label: 'Lineage Corpus',
+    value: lineage.meta.totalModels.toLocaleString('en-US'),
+    subLabel: `${lineage.meta.familyCount} families · ${lineage.meta.explicitEdgeCount} DAG edges`,
+    sourceTag: 'models_t1+t2',
+    accent: 'primary'
+  },
+  {
+    label: 'Epoch 4 MoE Shift',
+    value: `${e4?.moe ?? 0} vs ${e4?.dense ?? 0}`,
+    subLabel: `${e4Ratio}× dense · ${lineage.meta.moeAvgActivePct}% active`,
+    sourceTag: 'architecture',
+    accent: 'accent'
+  },
+  {
+    label: 'Param Disclosure',
+    value: `${e4ParamPct}% E4`,
+    subLabel: `down from ${e1ParamPct}% E1 · ${totalUndiscArch} undisc`,
+    sourceTag: 'disclosure',
+    accent: 'warning'
+  },
+  {
+    label: 'Nominal / Eff. Ctx',
+    value: `${Math.round(lineage.meta.maxNominalContext / 1_000_000)}M / 0%`,
+    subLabel: `${lineage.meta.ctx1mPlusCount} >=1M · 0/${lineage.meta.totalModels.toLocaleString('en-US')} eff-ctx95`,
+    sourceTag: 'context',
+    accent: 'error'
+  }
+]
+
+const caveats: readonly CounterEvidenceBullet[] = [
+  {
+    label: 'Effective context completely undisclosed',
+    anchor: `0/${lineage.meta.totalModels.toLocaleString('en-US')} effective_context_95pct; bench/ruler obs=${lineage.meta.rulerObsCount}`,
+    impact: `Nominal windows up to 5M overstate recall; Fiction.LiveBench (16k, n=${lineage.meta.fictionLiveBenchModels}) is the only active proxy.`
+  },
+  {
+    label: 'Epoch 4 architecture & param collapse',
+    anchor: `${e4?.undisclosed ?? 0}/${e4?.n ?? 0} (${e4UndiscPct}%) E4 arch undisclosed; params fell ${e1ParamPct}% → ${e4ParamPct}%`,
+    impact: 'Reported MoE counts reflect open-weight disclosure; closed frontier architectures remain largely opaque.'
+  },
+  {
+    label: 'Sparse explicit DAG & date inversions',
+    anchor: `${lineage.meta.explicitEdgeCount}/${lineage.meta.totalModels.toLocaleString('en-US')} (${explicitEdgePct}%) explicit edges; ${lineage.meta.dateInversionCount} release-date inversions`,
+    impact: 'qwen-vl→qwen-7b, dit-xl-2+DG→dit-xl-2, and flan-137b→lamda reflect paper vs. checkpoint dates.'
+  },
+  {
+    label: 'Cross-harness & self-reported inflation',
+    anchor: `${lineage.meta.strictHarnessCount} strict 6-key harnesses (${lineage.meta.strictEvalTupleCount.toLocaleString('en-US')} scores); non-comparable overlaps excluded`,
+    impact: '4-key mode exposes TTC effort mismatches (e.g., o3 vs Claude Sonnet 4: 18 mismatches).'
+  },
+  {
+    label: 'Tier-1 / Tier-2 SKU & alias splits',
+    anchor: 'Canonical Flags #4–#15 in content/models/README.md (e.g., snapshot aliases, closed variants)',
+    impact: 'Date-pinned API snapshots are preserved separately rather than merged across retraining updates.'
+  }
+]
+
+const thesis = `${lineage.meta.totalModels.toLocaleString('en-US')} models span ${lineage.meta.familyCount} families and ${lineage.meta.explicitEdgeCount} lineage edges; Epoch 4 flipped ${e4Ratio}× MoE (${lineage.meta.moeAvgActivePct}% active) as parameter disclosure fell to ${e4ParamPct}%.`
+---
+
+<HudLayout
+  title={`${lens?.shortTitle ?? '02 Lineage'} · ${lens?.title ?? 'Model Lineage Tree & Side-by-Side Diff'} — AI Research Observatory`}
+  description={lens?.hook ?? '2017–2026+ genealogy tree with architecture, parameter, and harness-matched eval diffs.'}
+  ringLabel={lens?.ringLabel ?? 'Ring 1A'}
+  activeTitle={lens?.shortTitle ?? '02 Lineage'}
+  totalRows={overview.totalRows}
+  lensCount={overview.lensCards.length}
+  searchIndex={searchIndex}
+>
+  <LensHeader
+    ringLabel={lens?.ringLabel ?? 'Ring 1A'}
+    title={lens?.title ?? 'Model Lineage Tree & Side-by-Side Diff'}
+    thesis={thesis}
+    paper={lens?.paper ?? 'Paper I'}
+    views={['v_model_lineage', 'v_model_coverage_inventory', 'models', 'models_tier2', 'evals']}
+    status="live"
+    stepId="P12.03"
+  />
+
+  <LensKpiStrip items={kpis} />
+
+  <LineageTreeHero client:load data={lineage} />
+
+  <LineageBelowFoldDeck client:visible data={lineage} />
+
+  <CounterEvidenceDrawer bullets={caveats} />
+
+  <LensFooterNav prev={adjacent.prev} next={adjacent.next} />
+</HudLayout>

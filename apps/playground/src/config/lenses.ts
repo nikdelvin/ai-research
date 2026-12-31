@@ -88,9 +88,9 @@ export const LENSES: readonly LensEntry[] = [
     ringLabel: 'Ring 1A',
     paper: 'Paper I',
     stepId: 'P12.03',
-    status: 'planned',
+    status: 'live',
     hook: '2017–2026+ genealogy tree with architecture, parameter, and harness-matched eval diffs.',
-    primaryViews: ['v_model_lineage', 'v_benchmark_catalog'],
+    primaryViews: ['v_model_lineage', 'v_model_coverage_inventory', 'v_benchmark_catalog'],
     featureDir: 'src/features/lineage/'
   },
   {

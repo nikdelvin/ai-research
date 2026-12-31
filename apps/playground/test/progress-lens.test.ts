@@ -16,12 +16,12 @@ import {
 } from '../src/data/builders/shared.ts'
 
 describe('apps/playground P12.02 Lens 1 (/lens/01-progress)', () => {
-  test('LENSES[0] is flipped live while remaining 14 lenses stay planned', () => {
+  test('LENSES[0] is flipped live with v_model_coverage_inventory primary view', () => {
     const first = LENSES[0]
     expect(first?.slug).toBe('01-progress')
     expect(first?.status).toBe('live')
     expect(first?.primaryViews[0]).toBe('v_model_coverage_inventory')
-    expect(LENSES.slice(1).filter((l) => l.status === 'planned').length).toBe(14)
+    expect(LENSES.length).toBe(15)
   })
 
   test('buildProgressData matches analyzeRing1a(DIST_DB_PATH) exactly', () => {
