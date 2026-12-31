@@ -285,7 +285,7 @@ const isSyntheticOrPlaceholderSha = (sha: string, row: Record<string, unknown>):
  * Preserves downstream source-artifact enrichments (`local_path`, upgraded `storage_mode` + snapshot SHA,
  * non-fallback `license_spdx`, OpenAlex `citation_count`/`citation_velocity_per_yr`, and `wayback_url`) when a raw
  * dataset adapter re-emits a `metadata_only` `PrimarySource` row already enriched by `ring1b-cards`, `model-cards`,
- * `phase6-cards`, `phase7-cards`, `phase8-cards`, `phase9-cards`, `phase10-cards`, or `arxiv`.
+ * `phase6-cards`, `phase7-cards`, `phase8-cards`, `phase9-cards`, `phase10-cards`, `phase11-cards`, or `arxiv`.
  */
 export const preserveCanonicalSourceEnrichments = (
   rootDir: string,

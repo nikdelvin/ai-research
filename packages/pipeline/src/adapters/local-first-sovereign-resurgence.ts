@@ -661,7 +661,7 @@ export const LOCAL_FIRST_SOVEREIGN_SOURCES: readonly SovereignResurgenceSourceSp
     group: 'primary_doc',
     source_kind: 'policy_doc',
     url: 'https://fsl.software/FSL-1.1-ALv2.template.md',
-    license_spdx: 'Apache-2.0',
+    license_spdx: 'All-Rights-Reserved',
     title: 'Functional Source License Version 1.1, ALv2 Future License Template (FSL-1.1-ALv2)',
     authors_or_org: 'Functional Software, Inc. (Sentry)',
     fallbackPublishedAt: '2024-02-01',

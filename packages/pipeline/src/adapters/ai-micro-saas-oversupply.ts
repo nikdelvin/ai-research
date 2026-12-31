@@ -918,6 +918,7 @@ interface OpenAlexWork {
   readonly doi?: string | null
   readonly title?: string
   readonly publication_date?: string | null
+  readonly publication_year?: number | null
   readonly cited_by_count?: number | null
   readonly counts_by_year?: readonly { readonly year: number; readonly cited_by_count: number }[]
   readonly authorships?: readonly { readonly author?: { readonly display_name?: string } }[]
@@ -2129,7 +2130,11 @@ export const createAiMicroSaaSOversupplyAdapter = (): SyncAdapter => ({
         .filter((n): n is string => typeof n === 'string' && n.length > 0)
         .slice(0, 5)
         .join(', ')
-      const vel = computeVelocityFromOpenAlex({ counts_by_year: w.counts_by_year ? [...w.counts_by_year] : undefined })
+      const vel = computeVelocityFromOpenAlex({
+        cited_by_count: w.cited_by_count,
+        publication_year: w.publication_year,
+        counts_by_year: w.counts_by_year ? [...w.counts_by_year] : undefined
+      })
       pushSource({
         source_id: `src-p1103-oa-${oaId.toLowerCase()}`,
         source_kind: 'paper',

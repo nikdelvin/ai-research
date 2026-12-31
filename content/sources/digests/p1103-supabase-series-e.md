@@ -1,0 +1,29 @@
+# Supabase Series E Announcement (2025)
+
+> **Provenance Notice**: Original factual analytical digest generated deterministically by `phase11-cards` (`storage_mode: structured_digest_only`). Contains strictly bibliographic metadata, provenance status, and cross-referenced Ring 2D canonical observations — zero copied copyrighted prose.
+
+## Source Metadata
+
+| Field | Value |
+| :--- | :--- |
+| **Source ID** | `src-p1103-supabase-series-e` |
+| **Ring** | `Ring 2D` |
+| **Kind** | `lab_blog` |
+| **Authors / Organization** | Supabase |
+| **Published** | `2025-10-03` |
+| **Captured** | `2026-12-30T19:45:39.507Z` |
+| **Canonical URL** | https://supabase.com/blog/supabase-series-e |
+| **License SPDX** | `All-Rights-Reserved` |
+| **Storage Mode** | `structured_digest_only` |
+| **Content SHA-256** | `2cd8c8186079552ae315640e47e4bc45099ba1ab6dd95bb84d614100c62b7d05` |
+| **Capture Verification** | Verified against cached raw artifact SHA-256. |
+| **Citations / Velocity** | N/A (non-paper) |
+
+## Linked Canonical Observations
+
+- **Total Linked Rows**: `1` (synthesis_findings: `1`)
+
+### Paper XII Synthesis Findings (`synthesis_findings`)
+
+- `find-ai-micro-saas-supply-surge-search-decay-and-wrapper-churn-cliff-2026` (`P11.03`, `E4_EMPIRICAL_FORENSIC`): AI-Era Micro-SaaS Supply Surge Collides With Search CTR Decay and a Price-Tier Thin-Wrapper Churn Cliff (2022-2026+)
+

@@ -1,0 +1,34 @@
+# Business Model Innovation: Opportunities and Barriers
+
+> **Provenance Notice**: Original factual analytical digest generated deterministically by `phase11-cards` (`storage_mode: structured_digest_only`). Contains strictly bibliographic metadata, provenance status, and cross-referenced Ring 2D canonical observations — zero copied copyrighted prose.
+
+## Source Metadata
+
+| Field | Value |
+| :--- | :--- |
+| **Source ID** | `src-p1106-oa-chesbrough-2010` |
+| **Ring** | `Ring 2D` |
+| **Kind** | `paper` |
+| **Authors / Organization** | Henry W. Chesbrough |
+| **Published** | `2009-08-27` |
+| **Captured** | `2026-12-30T22:05:15.441Z` |
+| **Canonical URL** | https://api.openalex.org/works/W2132789787 |
+| **License SPDX** | `CC0-1.0` |
+| **Storage Mode** | `structured_digest_only` |
+| **Content SHA-256** | `bcea7504ea8623dc9ba71ce24fa83ec6b12ba9c82eed12543ae41b2368512e8c` |
+| **Capture Verification** | Verified against cached raw artifact SHA-256. |
+| **Citations / Velocity** | 6,043 total (372.5/yr via OpenAlex CC0) |
+
+## Linked Canonical Observations
+
+- **Total Linked Rows**: `3` (post_ai_archetypes: `2`, synthesis_findings: `1`)
+
+### Post-AI Product & Business-Model Archetypes (`post_ai_archetypes`)
+
+- `arch-local-first-sovereign-owned` (Local-First Sovereign Owned Software): class: `local_first_sovereign_owned`, horizon: `2028_2031`, negative_control: `false`
+- `arch-open-core-protocol-runtime` (Open-Core Protocol & Neutral Runtime): class: `open_core_protocol_runtime`, horizon: `2026_2028`, negative_control: `false`
+
+### Paper XII Synthesis Findings (`synthesis_findings`)
+
+- `find-post-ai-product-archetype-matrix-non-code-moat-vs-ownership-tradeoff-2026` (`P11.06`, `E4_EMPIRICAL_FORENSIC`): Post-AI Product Archetypes Exhibit a Non-Dominating Trade-Off Between Non-Code Moat Durability and Digital-Ownership Sovereignty
+

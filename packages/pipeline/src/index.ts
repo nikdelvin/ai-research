@@ -58,6 +58,7 @@ import { phase7CardsAdapter } from './adapters/phase7-cards.ts'
 import { phase8CardsAdapter } from './adapters/phase8-cards.ts'
 import { phase9CardsAdapter } from './adapters/phase9-cards.ts'
 import { phase10CardsAdapter } from './adapters/phase10-cards.ts'
+import { phase11CardsAdapter } from './adapters/phase11-cards.ts'
 import { platformTimingFrameworkAdapter } from './adapters/platform-timing-framework.ts'
 import { postAiArchetypesAdapter } from './adapters/post-ai-archetypes.ts'
 import { ring1bCardsAdapter } from './adapters/ring1b-cards.ts'
@@ -226,6 +227,7 @@ export const ADAPTER_REGISTRY: readonly SyncAdapter[] = [
   phase8CardsAdapter,
   phase9CardsAdapter,
   phase10CardsAdapter,
+  phase11CardsAdapter,
   jstMaddisonImfAdapter,
   unOecdAdapter,
   sipriDefenseAdapter,
@@ -361,6 +363,7 @@ export const runAdapter = async (adapter: SyncAdapter, options: RunAdapterOption
     'phase8-cards',
     'phase9-cards',
     'phase10-cards',
+    'phase11-cards',
     'model-cards',
     'hf-cards',
     'arxiv'
@@ -459,6 +462,7 @@ export * from './adapters/phase7-cards.ts'
 export * from './adapters/phase8-cards.ts'
 export * from './adapters/phase9-cards.ts'
 export * from './adapters/phase10-cards.ts'
+export * from './adapters/phase11-cards.ts'
 export * from './adapters/platform-timing-framework.ts'
 export * from './adapters/post-ai-archetypes.ts'
 export * from './adapters/ring1b-cards.ts'

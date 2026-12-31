@@ -8197,6 +8197,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       'packages/pipeline/src/adapters/phase8-cards.ts',
       'packages/pipeline/src/adapters/phase9-cards.ts',
       'packages/pipeline/src/adapters/phase10-cards.ts',
+      'packages/pipeline/src/adapters/phase11-cards.ts',
       'packages/cli/src/phase5-inventory.ts',
       'content/audits/phase5-coverage-inventory.md',
       'content/audits/structural-blockers-and-regimes.md',
@@ -15725,22 +15726,56 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
         .split('\n')
         .filter((l) => l.trim().length > 0)
         .map((l) => JSON.parse(l) as Record<string, unknown>)
-      srcRows.push({
-        source_id: 'src-p1101-sec-cf-orphan-test',
-        source_kind: 'dataset',
-        title: 'Orphan Bare-Root P11.01 Source Test',
-        authors_or_org: 'U.S. Securities and Exchange Commission',
-        published_at: '2026-12-30',
-        captured_at: '2026-12-30T00:00:00.000Z',
-        canonical_url: 'https://example.org/',
-        wayback_url: null,
-        license_spdx: 'Public-Domain',
-        storage_mode: 'metadata_only',
-        content_sha256: 'ab'.repeat(32),
-        local_path: null,
-        citation_count: null,
-        citation_velocity_per_yr: null
-      })
+      srcRows.push(
+        {
+          source_id: 'src-p1101-sec-cf-orphan-test',
+          source_kind: 'dataset',
+          title: 'Orphan Bare-Root P11.01 Source Test',
+          authors_or_org: 'U.S. Securities and Exchange Commission',
+          published_at: '2026-12-30',
+          captured_at: '2026-12-30T00:00:00.000Z',
+          canonical_url: 'https://example.org/',
+          wayback_url: null,
+          license_spdx: 'Public-Domain',
+          storage_mode: 'metadata_only',
+          content_sha256: 'ab'.repeat(32),
+          local_path: null,
+          citation_count: null,
+          citation_velocity_per_yr: null
+        },
+        {
+          source_id: 'src-p1101-sec-wrong-dir-test',
+          source_kind: 'sec_filing',
+          title: 'Wrong Directory Digest P11.01 Source Test',
+          authors_or_org: 'U.S. Securities and Exchange Commission',
+          published_at: '2026-12-30',
+          captured_at: '2026-12-30T00:00:00.000Z',
+          canonical_url: 'https://www.sec.gov/Archives/edgar/data/1/wrong-dir-test.htm',
+          wayback_url: null,
+          license_spdx: 'Public-Domain',
+          storage_mode: 'structured_digest_only',
+          content_sha256: 'cd'.repeat(32),
+          local_path: 'content/sources/open-cards/wrong-dir-test.md',
+          citation_count: null,
+          citation_velocity_per_yr: null
+        },
+        {
+          source_id: 'src-p1101-sec-nonperm-snap-test',
+          source_kind: 'sec_filing',
+          title: 'Non-Permissive Snapshot P11.01 Source Test',
+          authors_or_org: 'U.S. Securities and Exchange Commission',
+          published_at: '2026-12-30',
+          captured_at: '2026-12-30T00:00:00.000Z',
+          canonical_url: 'https://www.sec.gov/Archives/edgar/data/1/nonperm-snap-test.htm',
+          wayback_url: null,
+          license_spdx: 'All-Rights-Reserved',
+          storage_mode: 'full_markdown_snapshot',
+          content_sha256: 'ef'.repeat(32),
+          local_path: 'content/sources/open-cards/nonperm-snap-test.md',
+          citation_count: null,
+          citation_velocity_per_yr: null
+        }
+      )
       writeFileSync(srcPath, `${srcRows.map((r) => JSON.stringify(r)).join('\n')}\n`, 'utf-8')
 
       const rep = validateDataset(tmp)
@@ -15752,6 +15787,26 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(hasMsg('Pass 4cd P11.01 prose/advice hygiene violation')).toBe(true)
       expect(hasMsg('Pass 4cd P11.01 provenance violation: bare-root canonical_url')).toBe(true)
       expect(hasMsg('Pass 4cd P11.01 unreferenced source violation: "src-p1101-sec-cf-orphan-test"')).toBe(true)
+      expect(
+        hasMsg(
+          'Pass 4cd P11.01 storage_mode violation: "src-p1101-sec-cf-orphan-test" has disallowed mode="metadata_only"'
+        )
+      ).toBe(true)
+      expect(
+        hasMsg(
+          'Pass 4cd P11.01 storage_mode violation: "src-p1101-sec-wrong-dir-test" has disallowed mode="structured_digest_only"'
+        )
+      ).toBe(true)
+      expect(
+        rep.errors.some(
+          (e) =>
+            e.pass === 'schema' &&
+            e.table === 'sources' &&
+            e.message.includes(
+              'storage_mode "full_markdown_snapshot" requires a permissive SPDX license; got "All-Rights-Reserved"'
+            )
+        )
+      ).toBe(true)
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }
@@ -16119,6 +16174,38 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
           local_path: null,
           citation_count: null,
           citation_velocity_per_yr: null
+        }),
+        JSON.stringify({
+          source_id: 'src-p1105-bad-wrong-dir-test',
+          source_kind: 'lab_blog',
+          title: 'Bad wrong directory digest',
+          authors_or_org: 'Test',
+          published_at: '2026-12-31',
+          captured_at: '2026-12-31T00:00:00Z',
+          canonical_url: 'https://example.org/p1105-wrong-dir-test',
+          wayback_url: null,
+          license_spdx: 'All-Rights-Reserved',
+          storage_mode: 'structured_digest_only',
+          content_sha256: '11b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90',
+          local_path: 'content/sources/open-cards/p1105-bad-wrong-dir-test.md',
+          citation_count: null,
+          citation_velocity_per_yr: null
+        }),
+        JSON.stringify({
+          source_id: 'src-p1105-bad-nonperm-snap-test',
+          source_kind: 'policy_doc',
+          title: 'Bad non-permissive snapshot',
+          authors_or_org: 'Test',
+          published_at: '2026-12-31',
+          captured_at: '2026-12-31T00:00:00Z',
+          canonical_url: 'https://example.org/p1105-nonperm-snap-test',
+          wayback_url: null,
+          license_spdx: 'All-Rights-Reserved',
+          storage_mode: 'full_markdown_snapshot',
+          content_sha256: '21b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90',
+          local_path: 'content/sources/open-cards/p1105-bad-nonperm-snap-test.md',
+          citation_count: null,
+          citation_velocity_per_yr: null
         })
       )
       writeFileSync(srcPath, `${srcLines.join('\n')}\n`, 'utf-8')
@@ -16165,6 +16252,24 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(hasMsg('Pass 4ch P11.05 prose/advice hygiene violation')).toBe(true)
       expect(hasMsg('Pass 4ch P11.05 finding kind violation')).toBe(true)
       expect(hasMsg('Pass 4ch P11.05 finding source-isolation violation')).toBe(true)
+      expect(
+        hasMsg('Pass 4ch P11.05 storage_mode violation: "src-p1105-bad-dup-test" has disallowed mode="metadata_only"')
+      ).toBe(true)
+      expect(
+        hasMsg(
+          'Pass 4ch P11.05 storage_mode violation: "src-p1105-bad-wrong-dir-test" has disallowed mode="structured_digest_only"'
+        )
+      ).toBe(true)
+      expect(
+        report.errors.some(
+          (e) =>
+            e.pass === 'schema' &&
+            e.table === 'sources' &&
+            e.message.includes(
+              'storage_mode "full_markdown_snapshot" requires a permissive SPDX license; got "All-Rights-Reserved"'
+            )
+        )
+      ).toBe(true)
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }
@@ -16473,6 +16578,38 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
           local_path: null,
           citation_count: null,
           citation_velocity_per_yr: null
+        }),
+        JSON.stringify({
+          source_id: 'src-p1108-oa-bad-snapshot-test',
+          source_kind: 'paper',
+          title: 'Disallowed OpenAlex Open-Card Snapshot Test',
+          authors_or_org: 'Test Author',
+          published_at: '2026-12-31',
+          captured_at: '2026-12-31T00:00:00Z',
+          canonical_url: 'https://openalex.org/W9999999991',
+          wayback_url: null,
+          license_spdx: 'CC0-1.0',
+          storage_mode: 'full_markdown_snapshot',
+          content_sha256: 'a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90',
+          local_path: 'content/sources/open-cards/p1108-oa-bad-snapshot-test.md',
+          citation_count: 1,
+          citation_velocity_per_yr: 1
+        }),
+        JSON.stringify({
+          source_id: 'src-p1108-oa-bad-wrong-dir-test',
+          source_kind: 'paper',
+          title: 'Wrong Directory Digest Path Test',
+          authors_or_org: 'Test Author',
+          published_at: '2026-12-31',
+          captured_at: '2026-12-31T00:00:00Z',
+          canonical_url: 'https://openalex.org/W9999999992',
+          wayback_url: null,
+          license_spdx: 'CC0-1.0',
+          storage_mode: 'structured_digest_only',
+          content_sha256: 'b1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90',
+          local_path: 'content/sources/open-cards/p1108-oa-bad-wrong-dir-test.md',
+          citation_count: 1,
+          citation_velocity_per_yr: 1
         })
       )
       writeFileSync(srcPath, `${srcLines.join('\n')}\n`, 'utf-8')
@@ -16529,6 +16666,21 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(hasMsg('Pass 4ck P11.08 finding completeness violation')).toBe(true)
       expect(hasMsg('Pass 4ck P11.08 monograph violation')).toBe(true)
       expect(hasMsg('Pass 4ck P11.08 prose/hygiene violation')).toBe(true)
+      expect(
+        hasMsg(
+          'Pass 4ck P11.08 storage_mode violation: "src-p1108-oa-bad-trap-test" requires structured_digest_only with content/sources/digests/ local_path'
+        )
+      ).toBe(true)
+      expect(
+        hasMsg(
+          'Pass 4ck P11.08 storage_mode violation: "src-p1108-oa-bad-snapshot-test" requires structured_digest_only with content/sources/digests/ local_path'
+        )
+      ).toBe(true)
+      expect(
+        hasMsg(
+          'Pass 4ck P11.08 storage_mode violation: "src-p1108-oa-bad-wrong-dir-test" requires structured_digest_only with content/sources/digests/ local_path'
+        )
+      ).toBe(true)
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }
@@ -16584,6 +16736,38 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
           local_path: null,
           citation_count: null,
           citation_velocity_per_yr: null
+        }),
+        JSON.stringify({
+          source_id: 'src-p1109-wrong-dir-test',
+          source_kind: 'dataset',
+          title: 'Wrong directory digest test source',
+          authors_or_org: 'Test Org',
+          published_at: '2026-12-31',
+          captured_at: '2026-12-31T00:00:00Z',
+          canonical_url: 'https://example.org/p1109-wrong-dir-test',
+          wayback_url: null,
+          license_spdx: 'All-Rights-Reserved',
+          storage_mode: 'structured_digest_only',
+          content_sha256: 'c1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90',
+          local_path: 'content/sources/open-cards/p1109-wrong-dir-test.md',
+          citation_count: null,
+          citation_velocity_per_yr: null
+        }),
+        JSON.stringify({
+          source_id: 'src-p1109-nonperm-snap-test',
+          source_kind: 'dataset',
+          title: 'Non-permissive snapshot test source',
+          authors_or_org: 'Test Org',
+          published_at: '2026-12-31',
+          captured_at: '2026-12-31T00:00:00Z',
+          canonical_url: 'https://example.org/p1109-nonperm-snap-test',
+          wayback_url: null,
+          license_spdx: 'All-Rights-Reserved',
+          storage_mode: 'full_markdown_snapshot',
+          content_sha256: 'd1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90',
+          local_path: 'content/sources/open-cards/p1109-nonperm-snap-test.md',
+          citation_count: null,
+          citation_velocity_per_yr: null
         })
       )
       writeFileSync(srcPath, `${srcLines.join('\n')}\n`, 'utf-8')
@@ -16617,6 +16801,27 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(hasMsg('Pass 4cl zero-unreferenced src-p1109-* linkage violation: "src-p1109-orphan-test"')).toBe(true)
       expect(hasMsg('Pass 4cl P11.09 finding source-isolation violation')).toBe(true)
       expect(hasMsg('Pass 4cl P11.09 monograph lock violation')).toBe(true)
+      expect(
+        hasMsg(
+          'Pass 4cl P11.09 storage_mode violation: "src-p1109-orphan-test" has disallowed storage_mode="metadata_only"'
+        )
+      ).toBe(true)
+      expect(hasMsg('Pass 4cl P11.09 local_path violation: "src-p1109-orphan-test"')).toBe(true)
+      expect(
+        hasMsg(
+          'Pass 4cl P11.09 storage_mode violation: "src-p1109-wrong-dir-test" has disallowed storage_mode="structured_digest_only"'
+        )
+      ).toBe(true)
+      expect(
+        report.errors.some(
+          (e) =>
+            e.pass === 'schema' &&
+            e.table === 'sources' &&
+            e.message.includes(
+              'storage_mode "full_markdown_snapshot" requires a permissive SPDX license; got "All-Rights-Reserved"'
+            )
+        )
+      ).toBe(true)
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }
@@ -16741,6 +16946,9 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       const src = sourceById.get(sid)
       expect(src).toBeDefined()
       expect(typeof src?.content_sha256 === 'string' && /^[a-f0-9]{64}$/.test(src.content_sha256)).toBe(true)
+      expect(src?.storage_mode).toBe('structured_digest_only')
+      expect(typeof src?.local_path === 'string' && src.local_path.startsWith('content/sources/digests/')).toBe(true)
+      expect(existsSync(join(REPO_ROOT, String(src?.local_path)))).toBe(true)
 
       const prose = `${String(m.title ?? '')}\n${String(m.summary ?? '')}`
       expect(prose.includes('\uFFFD')).toBe(false)

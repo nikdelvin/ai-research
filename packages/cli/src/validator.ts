@@ -23555,6 +23555,7 @@ export const validateDataset = (rootDir: string): ValidationReport => {
       }
       const spdx = String(row.license_spdx ?? '')
       const mode = String(row.storage_mode ?? '')
+      const localPath = typeof row.local_path === 'string' ? row.local_path : ''
       if (spdx !== 'Public-Domain') {
         errors.push({
           pass: 'policy',
@@ -23564,15 +23565,16 @@ export const validateDataset = (rootDir: string): ValidationReport => {
         })
       }
       const modeOk =
-        mode === 'metadata_only' ||
-        mode === 'structured_digest_only' ||
-        (mode === 'full_markdown_snapshot' && PERMISSIVE_SNAPSHOT_SET.has(spdx))
+        (mode === 'structured_digest_only' && localPath.startsWith('content/sources/digests/')) ||
+        (mode === 'full_markdown_snapshot' &&
+          PERMISSIVE_SNAPSHOT_SET.has(spdx) &&
+          localPath.startsWith('content/sources/open-cards/'))
       if (!modeOk) {
         errors.push({
           pass: 'policy',
           table: 'sources',
           location: loc,
-          message: `Pass 4cd P11.01 storage_mode violation: "${sid}" has disallowed mode="${mode}" for license_spdx="${spdx}"`
+          message: `Pass 4cd P11.01 storage_mode violation: "${sid}" has disallowed mode="${mode}" for license_spdx="${spdx}" and local_path="${String(row.local_path ?? null)}"`
         })
       }
       if (typeof row.content_sha256 !== 'string' || !p4cdLowerHexShaRe.test(row.content_sha256)) {
@@ -24002,16 +24004,18 @@ export const validateDataset = (rootDir: string): ValidationReport => {
       }
       const spdx = String(row.license_spdx ?? '')
       const mode = String(row.storage_mode ?? '')
+      const localPath = typeof row.local_path === 'string' ? row.local_path : ''
       const modeOk =
-        mode === 'metadata_only' ||
-        mode === 'structured_digest_only' ||
-        (mode === 'full_markdown_snapshot' && PERMISSIVE_SNAPSHOT_SET.has(spdx))
+        (mode === 'structured_digest_only' && localPath.startsWith('content/sources/digests/')) ||
+        (mode === 'full_markdown_snapshot' &&
+          PERMISSIVE_SNAPSHOT_SET.has(spdx) &&
+          localPath.startsWith('content/sources/open-cards/'))
       if (!modeOk) {
         errors.push({
           pass: 'policy',
           table: 'sources',
           location: loc,
-          message: `Pass 4ce P11.02 storage_mode violation: "${sid}" has disallowed mode="${mode}" for license_spdx="${spdx}"`
+          message: `Pass 4ce P11.02 storage_mode violation: "${sid}" has disallowed mode="${mode}" for license_spdx="${spdx}" and local_path="${String(row.local_path ?? null)}"`
         })
       }
       if (typeof row.content_sha256 !== 'string' || !p4ceLowerHexShaRe.test(row.content_sha256)) {
@@ -24441,16 +24445,18 @@ export const validateDataset = (rootDir: string): ValidationReport => {
       }
       const spdx = String(row.license_spdx ?? '')
       const mode = String(row.storage_mode ?? '')
+      const localPath = typeof row.local_path === 'string' ? row.local_path : ''
       const modeOk =
-        mode === 'metadata_only' ||
-        mode === 'structured_digest_only' ||
-        (mode === 'full_markdown_snapshot' && PERMISSIVE_SNAPSHOT_SET.has(spdx))
+        (mode === 'structured_digest_only' && localPath.startsWith('content/sources/digests/')) ||
+        (mode === 'full_markdown_snapshot' &&
+          PERMISSIVE_SNAPSHOT_SET.has(spdx) &&
+          localPath.startsWith('content/sources/open-cards/'))
       if (!modeOk) {
         errors.push({
           pass: 'policy',
           table: 'sources',
           location: loc,
-          message: `Pass 4cf P11.03 storage_mode violation: "${sid}" has disallowed mode="${mode}" for license_spdx="${spdx}"`
+          message: `Pass 4cf P11.03 storage_mode violation: "${sid}" has disallowed mode="${mode}" for license_spdx="${spdx}" and local_path="${String(row.local_path ?? null)}"`
         })
       }
       if (typeof row.content_sha256 !== 'string' || !p4cfLowerHexShaRe.test(row.content_sha256)) {
@@ -24772,16 +24778,18 @@ export const validateDataset = (rootDir: string): ValidationReport => {
       }
       const spdx = String(row.license_spdx ?? '')
       const mode = String(row.storage_mode ?? '')
+      const localPath = typeof row.local_path === 'string' ? row.local_path : ''
       const modeOk =
-        mode === 'metadata_only' ||
-        mode === 'structured_digest_only' ||
-        (mode === 'full_markdown_snapshot' && PERMISSIVE_SNAPSHOT_SET.has(spdx))
+        (mode === 'structured_digest_only' && localPath.startsWith('content/sources/digests/')) ||
+        (mode === 'full_markdown_snapshot' &&
+          PERMISSIVE_SNAPSHOT_SET.has(spdx) &&
+          localPath.startsWith('content/sources/open-cards/'))
       if (!modeOk) {
         errors.push({
           pass: 'policy',
           table: 'sources',
           location: loc,
-          message: `Pass 4cg P11.04 storage_mode violation: "${sid}" has disallowed mode="${mode}" for license_spdx="${spdx}"`
+          message: `Pass 4cg P11.04 storage_mode violation: "${sid}" has disallowed mode="${mode}" for license_spdx="${spdx}" and local_path="${String(row.local_path ?? null)}"`
         })
       }
       if (typeof row.content_sha256 !== 'string' || !p4cgLowerHexShaRe.test(row.content_sha256)) {
@@ -25144,16 +25152,18 @@ export const validateDataset = (rootDir: string): ValidationReport => {
       }
       const spdx = String(row.license_spdx ?? '')
       const mode = String(row.storage_mode ?? '')
+      const localPath = typeof row.local_path === 'string' ? row.local_path : ''
       const modeOk =
-        mode === 'metadata_only' ||
-        mode === 'structured_digest_only' ||
-        (mode === 'full_markdown_snapshot' && PERMISSIVE_SNAPSHOT_SET.has(spdx))
+        (mode === 'structured_digest_only' && localPath.startsWith('content/sources/digests/')) ||
+        (mode === 'full_markdown_snapshot' &&
+          PERMISSIVE_SNAPSHOT_SET.has(spdx) &&
+          localPath.startsWith('content/sources/open-cards/'))
       if (!modeOk) {
         errors.push({
           pass: 'policy',
           table: 'sources',
           location: loc,
-          message: `Pass 4ch P11.05 storage_mode violation: "${sid}" has disallowed mode="${mode}" for license_spdx="${spdx}"`
+          message: `Pass 4ch P11.05 storage_mode violation: "${sid}" has disallowed mode="${mode}" for license_spdx="${spdx}" and local_path="${String(row.local_path ?? null)}"`
         })
       }
       if (typeof row.content_sha256 !== 'string' || !p4chLowerHexShaRe.test(row.content_sha256)) {
@@ -25683,16 +25693,18 @@ export const validateDataset = (rootDir: string): ValidationReport => {
           message: `Pass 4ci P11.06 provenance violation: invalid or synthetic SHA-256 on "${sid}"`
         })
       }
-      if (
-        mode !== 'metadata_only' &&
-        mode !== 'structured_digest_only' &&
-        !(PERMISSIVE_SNAPSHOT_LICENSES as readonly string[]).includes(lic)
-      ) {
+      const localPath = typeof src.local_path === 'string' ? src.local_path : ''
+      const modeOk =
+        (mode === 'structured_digest_only' && localPath.startsWith('content/sources/digests/')) ||
+        (mode === 'full_markdown_snapshot' &&
+          PERMISSIVE_SNAPSHOT_SET.has(lic) &&
+          localPath.startsWith('content/sources/open-cards/'))
+      if (!modeOk) {
         errors.push({
           pass: 'policy',
           table: 'sources',
           location: loc,
-          message: `Pass 4ci P11.06 storage_mode violation: "${sid}" uses "${mode}" with license "${lic}"`
+          message: `Pass 4ci P11.06 storage_mode violation: "${sid}" uses "${mode}" with license "${lic}" and local_path="${String(src.local_path ?? null)}"`
         })
       }
       if (sid.startsWith('src-p1106-oa-') && lic !== 'CC0-1.0') {
@@ -26009,16 +26021,18 @@ export const validateDataset = (rootDir: string): ValidationReport => {
           message: `Pass 4cj P11.07 provenance violation: invalid or synthetic SHA-256 on "${sid}"`
         })
       }
-      if (
-        mode !== 'metadata_only' &&
-        mode !== 'structured_digest_only' &&
-        !(PERMISSIVE_SNAPSHOT_LICENSES as readonly string[]).includes(lic)
-      ) {
+      const localPath = typeof src.local_path === 'string' ? src.local_path : ''
+      const modeOk =
+        (mode === 'structured_digest_only' && localPath.startsWith('content/sources/digests/')) ||
+        (mode === 'full_markdown_snapshot' &&
+          PERMISSIVE_SNAPSHOT_SET.has(lic) &&
+          localPath.startsWith('content/sources/open-cards/'))
+      if (!modeOk) {
         errors.push({
           pass: 'policy',
           table: 'sources',
           location: loc,
-          message: `Pass 4cj P11.07 storage_mode violation: "${sid}" uses "${mode}" with license "${lic}"`
+          message: `Pass 4cj P11.07 storage_mode violation: "${sid}" uses "${mode}" with license "${lic}" and local_path="${String(src.local_path ?? null)}"`
         })
       }
       if (sid.startsWith('src-p1107-oa-') && lic !== 'CC0-1.0') {
@@ -26332,16 +26346,13 @@ export const validateDataset = (rootDir: string): ValidationReport => {
           message: `Pass 4ck P11.08 provenance violation: invalid or synthetic SHA-256 on "${sid}"`
         })
       }
-      if (
-        mode !== 'metadata_only' &&
-        mode !== 'structured_digest_only' &&
-        !(PERMISSIVE_SNAPSHOT_LICENSES as readonly string[]).includes(lic)
-      ) {
+      const localPath = typeof src.local_path === 'string' ? src.local_path : ''
+      if (mode !== 'structured_digest_only' || !localPath.startsWith('content/sources/digests/')) {
         errors.push({
           pass: 'policy',
           table: 'sources',
           location: loc,
-          message: `Pass 4ck P11.08 storage_mode violation: "${sid}" uses "${mode}" with license "${lic}"`
+          message: `Pass 4ck P11.08 storage_mode violation: "${sid}" requires structured_digest_only with content/sources/digests/ local_path, got mode="${mode}" license="${lic}" local_path="${String(src.local_path ?? null)}"`
         })
       }
       const owners = p4ckUrlOwners.get(url) ?? []
@@ -27056,27 +27067,30 @@ export const validateDataset = (rootDir: string): ValidationReport => {
       }
       const mode = String(row.storage_mode ?? '')
       const spdx = String(row.license_spdx ?? '')
+      const localPath = typeof row.local_path === 'string' ? row.local_path : ''
       const modeOk =
-        mode === 'metadata_only' ||
-        mode === 'structured_digest_only' ||
-        (mode === 'full_markdown_snapshot' && PERMISSIVE_SNAPSHOT_SET.has(spdx))
+        (mode === 'structured_digest_only' && localPath.startsWith('content/sources/digests/')) ||
+        (mode === 'full_markdown_snapshot' &&
+          PERMISSIVE_SNAPSHOT_SET.has(spdx) &&
+          localPath.startsWith('content/sources/open-cards/'))
       if (!modeOk) {
         errors.push({
           pass: 'policy',
           table: 'sources',
           location: loc,
-          message: `Pass 4cl P11.09 storage_mode violation: "${sid}" has disallowed storage_mode="${mode}" with license_spdx="${spdx}"`
+          message: `Pass 4cl P11.09 storage_mode violation: "${sid}" has disallowed storage_mode="${mode}" with license_spdx="${spdx}" and local_path="${String(row.local_path ?? null)}"`
         })
       }
       if (
-        row.local_path !== null &&
-        (typeof row.local_path !== 'string' || !row.local_path.startsWith('content/sources/'))
+        typeof row.local_path !== 'string' ||
+        (!row.local_path.startsWith('content/sources/digests/') &&
+          !row.local_path.startsWith('content/sources/open-cards/'))
       ) {
         errors.push({
           pass: 'policy',
           table: 'sources',
           location: loc,
-          message: `Pass 4cl P11.09 local_path violation: "${sid}" must be null (pre-W2) or start with content/sources/`
+          message: `Pass 4cl P11.09 local_path violation: "${sid}" must point to content/sources/digests/ or content/sources/open-cards/`
         })
       }
       if (!r2dCitedSources.has(sid) && !p4clFindingSrcUnion.has(sid)) {
