@@ -136,5 +136,122 @@
       "ROADMAP.md"
     ],
     "user_override_applied": false
+  },
+  {
+    "step_id": "P12.02",
+    "phase": 12,
+    "recorded_at": "2026-12-31T07:42:05Z",
+    "question_id": "P12.02-Q1",
+    "topic": "Canonical Data Source Architecture vs. Locked packages/cli/src/db-builder.ts View Count",
+    "question": "Should Lens 1 (/lens/01-progress) add a new SQL view #87 inside packages/cli/src/db-builder.ts (breaking locked view-count assertions across pipeline.test.ts, DESIGN_SYSTEM.md, and Phase 6-11 dossiers), or build progress.json directly from analyzeRing1a(DIST_DB_PATH) plus read-only bun:sqlite queries while leaving db-builder.ts at 86 SQL / 87 JSON views?",
+    "options": [
+      "(Recommended) Keep packages/cli/src/db-builder.ts untouched at 86 SQL views / 87 JSON exports (avoiding churn across locked assertions in packages/cli/test/pipeline.test.ts:148, 10750, 17463-17478 and apps/playground/DESIGN_SYSTEM.md §6.3). Add DIST_DB_PATH = join(REPO_ROOT, 'dist', 'ai-research.sqlite') to apps/playground/src/data/builders/shared.ts and implement apps/playground/src/data/builders/progress.ts to call analyzeRing1a(dbPath) directly from ../../../../packages/cli/src/ring1a-analysis.ts alongside read-only bun:sqlite queries (new Database(dbPath, { readonly: true })) for exact point clouds (291 epoch_eci, 116 metr_horizon_{50,80}, 54 matched compute x ECI, and 8 version-locked independent benchmark trajectories) plus data/registries/eras.yaml. Emit apps/playground/src/data/generated/progress.json (<= 256,000 B) during bun run playground:data, import strictly via import type + static JSON in Astro/React so zero runtime SQLite/Node modules reach client bundles, and flip LENSES[0] (01-progress) to status: 'live' (retaining primaryViews[0] === 'v_model_coverage_inventory' so Overview's 1,199 rows badge remains exact while pages/lens/[slug].astro yields automatically).",
+      "Add a new SQL view #87 (v_ring1a_progress) in packages/cli/src/db-builder.ts and modify pipeline.test.ts:148, 10750, 17468, DESIGN_SYSTEM.md, and Phase 6-11 dossiers to bump 86 -> 87 SQL / 87 -> 88 JSON views.",
+      "Re-implement Chow, Quandt-Andrews, 4-factor OLS, METR regression, and saturation half-life math independently inside apps/playground/src/data/builders/progress.ts, risking silent formula drift from bun run analyze:ring1a."
+    ],
+    "recommended_option": "(Recommended) Keep packages/cli/src/db-builder.ts untouched at 86 SQL views / 87 JSON exports (avoiding churn across locked assertions in packages/cli/test/pipeline.test.ts:148, 10750, 17463-17478 and apps/playground/DESIGN_SYSTEM.md §6.3). Add DIST_DB_PATH = join(REPO_ROOT, 'dist', 'ai-research.sqlite') to apps/playground/src/data/builders/shared.ts and implement apps/playground/src/data/builders/progress.ts to call analyzeRing1a(dbPath) directly from ../../../../packages/cli/src/ring1a-analysis.ts alongside read-only bun:sqlite queries (new Database(dbPath, { readonly: true })) for exact point clouds (291 epoch_eci, 116 metr_horizon_{50,80}, 54 matched compute x ECI, and 8 version-locked independent benchmark trajectories) plus data/registries/eras.yaml. Emit apps/playground/src/data/generated/progress.json (<= 256,000 B) during bun run playground:data, import strictly via import type + static JSON in Astro/React so zero runtime SQLite/Node modules reach client bundles, and flip LENSES[0] (01-progress) to status: 'live' (retaining primaryViews[0] === 'v_model_coverage_inventory' so Overview's 1,199 rows badge remains exact while pages/lens/[slug].astro yields automatically).",
+    "chosen_option": "(Recommended) Keep packages/cli/src/db-builder.ts untouched at 86 SQL views / 87 JSON exports (avoiding churn across locked assertions in packages/cli/test/pipeline.test.ts:148, 10750, 17463-17478 and apps/playground/DESIGN_SYSTEM.md §6.3). Add DIST_DB_PATH = join(REPO_ROOT, 'dist', 'ai-research.sqlite') to apps/playground/src/data/builders/shared.ts and implement apps/playground/src/data/builders/progress.ts to call analyzeRing1a(dbPath) directly from ../../../../packages/cli/src/ring1a-analysis.ts alongside read-only bun:sqlite queries (new Database(dbPath, { readonly: true })) for exact point clouds (291 epoch_eci, 116 metr_horizon_{50,80}, 54 matched compute x ECI, and 8 version-locked independent benchmark trajectories) plus data/registries/eras.yaml. Emit apps/playground/src/data/generated/progress.json (<= 256,000 B) during bun run playground:data, import strictly via import type + static JSON in Astro/React so zero runtime SQLite/Node modules reach client bundles, and flip LENSES[0] (01-progress) to status: 'live' (retaining primaryViews[0] === 'v_model_coverage_inventory' so Overview's 1,199 rows badge remains exact while pages/lens/[slug].astro yields automatically).",
+    "rationale": "Reusing analyzeRing1a() directly guarantees bit-exact econometric parity with bun run analyze:ring1a, avoids duplicating statistical tests, and keeps every Phase 1-11 locked view-count regression assertion untouched (0 churn to db-builder.ts, DESIGN_SYSTEM.md, or historical dossiers).",
+    "reversibility": "moderate",
+    "affected_files": [
+      "apps/playground/src/data/builders/shared.ts",
+      "apps/playground/src/data/builders/progress.ts",
+      "apps/playground/scripts/build-data.ts",
+      "apps/playground/src/config/lenses.ts"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P12.02",
+    "phase": 12,
+    "recorded_at": "2026-12-31T07:42:05Z",
+    "question_id": "P12.02-Q2",
+    "topic": "ECI Latent Trajectory (95% CIs + Pinned IRT Anchors), Structural Breaks & Version-Locked Benchmark Curves",
+    "question": "Which capability points, uncertainty intervals, structural-break markers, and benchmark eval splits should populate Lens 1's hero capability explorer while keeping progress.json comfortably under 256,000 B?",
+    "options": [
+      "(Recommended) Include ALL 291/291 epoch_eci points (146 closed, 77 L2 open-permissive, 68 L1 open-restricted) with [ci_low, ci_high] (289 w/ 95% error whiskers + explicit isAnchor: true badge and zero synthetic whiskers for the 2 pinned IRT scale anchors anthropic/claude-3.5-sonnet-2024-06=130.0 and openai/gpt-5=150.0), overlaying the 25-point strict closed frontier, pre/post-o1 piecewise OLS lines (+4.96 vs +17.10 ECI/yr, Chow F=28.45, p=1.05e-6), and toggleable structural-break markers (2024-05-13 GPT-4o Quandt-Andrews peak supF=32.50, 2024-09-12 o1-mini Epoch 3 -> 4A break, 2023-03-14 GPT-4, 2025-01-20 DeepSeek-R1). Pair via URL-synced toggle (?view=eci|evals, ?openness=all|closed|open, ?ci=1|0, ?bench=<slug>) with 8 strictly version-locked source_type = 'independent' benchmark trajectories (bench/gpqa-diamond diamond, bench/mmlu-pro v1, bench/aime-2025 otis-mock-2024-2025, bench/frontiermath tiers-1-3-v2, bench/arc-agi-1 semi-private-v1, bench/arc-agi-2 semi-private-v2, bench/swe-bench-verified verified|epoch-verified, bench/osworld-verified verified excl. multi-rollout), projecting compact per-model peak + running SOTA frontier so progress.json stays ~110-155 KB (<= 60% of 256,000 B).",
+      "Plot raw ungrouped evals across mixed self_reported and independent versions (e.g. mixing FrontierMath Tier-4 with Tiers 1-3 and OSWorld self_reported 93.5% with independent 86.0%), corrupting apples-to-apples trajectories.",
+      "Ship only the 25-point closed ECI frontier without open-weight points, 95% CIs, or benchmark eval trajectories."
+    ],
+    "recommended_option": "(Recommended) Include ALL 291/291 epoch_eci points (146 closed, 77 L2 open-permissive, 68 L1 open-restricted) with [ci_low, ci_high] (289 w/ 95% error whiskers + explicit isAnchor: true badge and zero synthetic whiskers for the 2 pinned IRT scale anchors anthropic/claude-3.5-sonnet-2024-06=130.0 and openai/gpt-5=150.0), overlaying the 25-point strict closed frontier, pre/post-o1 piecewise OLS lines (+4.96 vs +17.10 ECI/yr, Chow F=28.45, p=1.05e-6), and toggleable structural-break markers (2024-05-13 GPT-4o Quandt-Andrews peak supF=32.50, 2024-09-12 o1-mini Epoch 3 -> 4A break, 2023-03-14 GPT-4, 2025-01-20 DeepSeek-R1). Pair via URL-synced toggle (?view=eci|evals, ?openness=all|closed|open, ?ci=1|0, ?bench=<slug>) with 8 strictly version-locked source_type = 'independent' benchmark trajectories (bench/gpqa-diamond diamond, bench/mmlu-pro v1, bench/aime-2025 otis-mock-2024-2025, bench/frontiermath tiers-1-3-v2, bench/arc-agi-1 semi-private-v1, bench/arc-agi-2 semi-private-v2, bench/swe-bench-verified verified|epoch-verified, bench/osworld-verified verified excl. multi-rollout), projecting compact per-model peak + running SOTA frontier so progress.json stays ~110-155 KB (<= 60% of 256,000 B).",
+    "chosen_option": "(Recommended) Include ALL 291/291 epoch_eci points (146 closed, 77 L2 open-permissive, 68 L1 open-restricted) with [ci_low, ci_high] (289 w/ 95% error whiskers + explicit isAnchor: true badge and zero synthetic whiskers for the 2 pinned IRT scale anchors anthropic/claude-3.5-sonnet-2024-06=130.0 and openai/gpt-5=150.0), overlaying the 25-point strict closed frontier, pre/post-o1 piecewise OLS lines (+4.96 vs +17.10 ECI/yr, Chow F=28.45, p=1.05e-6), and toggleable structural-break markers (2024-05-13 GPT-4o Quandt-Andrews peak supF=32.50, 2024-09-12 o1-mini Epoch 3 -> 4A break, 2023-03-14 GPT-4, 2025-01-20 DeepSeek-R1). Pair via URL-synced toggle (?view=eci|evals, ?openness=all|closed|open, ?ci=1|0, ?bench=<slug>) with 8 strictly version-locked source_type = 'independent' benchmark trajectories (bench/gpqa-diamond diamond, bench/mmlu-pro v1, bench/aime-2025 otis-mock-2024-2025, bench/frontiermath tiers-1-3-v2, bench/arc-agi-1 semi-private-v1, bench/arc-agi-2 semi-private-v2, bench/swe-bench-verified verified|epoch-verified, bench/osworld-verified verified excl. multi-rollout), projecting compact per-model peak + running SOTA frontier so progress.json stays ~110-155 KB (<= 60% of 256,000 B).",
+    "rationale": "Preserving all 291 ECI points with honest IRT anchor handling avoids fabricating whiskers on scale-identification pins, while strict version-locking and source_type = 'independent' filtering prevent self-reported or multi-rollout benchmark contamination across the 8 eval trajectories.",
+    "reversibility": "easy",
+    "affected_files": [
+      "apps/playground/src/data/builders/progress.ts",
+      "apps/playground/src/features/progress/CapabilityHeroChart.tsx"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P12.02",
+    "phase": 12,
+    "recorded_at": "2026-12-31T07:42:05Z",
+    "question_id": "P12.02-Q3",
+    "topic": "METR 50%/80% Time-Horizon Sensitivity (v1.0 vs v1.1, 2019-2026 vs 2022-2026)",
+    "question": "How should Lens 1 display METR's 50% and 80% autonomous task-completion horizons across suite versions (v1.0 vs v1.1) and start-date windows (2019-2026 vs 2022-2026)?",
+    "options": [
+      "(Recommended) Ship ALL 116/116 METR horizon observations (32 v1.0 p50, 32 v1.0 p80, 26 v1.1 p50, 26 v1.1 p80; 100% with [ci_low, ci_high], anchor-dated on observed_at) on a log-scale minutes Y-axis with URL-synced version (?metrVer=v1.1|v1.0) and start-window (?metrWin=full|post2022) controls. Render both p50 and p80 SOTA frontiers + fitted exponential lines + live doubling-time/Chow-p badges so both the ~5-6x p50 -> p80 reliability cliff and the honest v1.0 post2022 (>=0.5 min) null-break sensitivity (168.8d, p=0.392 n.s.) are transparently inspectable.",
+      "Plot only v1.1 p50 full 2019-2026 (105.4d post-o1) without p80, v1.0, or the 2022-2026 sensitivity toggle, obscuring the reliability cliff and suite scissor shift."
+    ],
+    "recommended_option": "(Recommended) Ship ALL 116/116 METR horizon observations (32 v1.0 p50, 32 v1.0 p80, 26 v1.1 p50, 26 v1.1 p80; 100% with [ci_low, ci_high], anchor-dated on observed_at) on a log-scale minutes Y-axis with URL-synced version (?metrVer=v1.1|v1.0) and start-window (?metrWin=full|post2022) controls. Render both p50 and p80 SOTA frontiers + fitted exponential lines + live doubling-time/Chow-p badges so both the ~5-6x p50 -> p80 reliability cliff and the honest v1.0 post2022 (>=0.5 min) null-break sensitivity (168.8d, p=0.392 n.s.) are transparently inspectable.",
+    "chosen_option": "(Recommended) Ship ALL 116/116 METR horizon observations (32 v1.0 p50, 32 v1.0 p80, 26 v1.1 p50, 26 v1.1 p80; 100% with [ci_low, ci_high], anchor-dated on observed_at) on a log-scale minutes Y-axis with URL-synced version (?metrVer=v1.1|v1.0) and start-window (?metrWin=full|post2022) controls. Render both p50 and p80 SOTA frontiers + fitted exponential lines + live doubling-time/Chow-p badges so both the ~5-6x p50 -> p80 reliability cliff and the honest v1.0 post2022 (>=0.5 min) null-break sensitivity (168.8d, p=0.392 n.s.) are transparently inspectable.",
+    "rationale": "Showing v1.0 vs v1.1 and 2019-2026 vs 2022-2026 side by side faithfully mirrors content/eras/epoch-0-to-4-validation.md Pillar 1.1 and prevents overclaiming a single-day o1 break on extrapolated sub-30s 2019-2020 anchors.",
+    "reversibility": "easy",
+    "affected_files": [
+      "apps/playground/src/data/builders/progress.ts",
+      "apps/playground/src/features/progress/MetrHorizonChart.tsx"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P12.02",
+    "phase": 12,
+    "recorded_at": "2026-12-31T07:42:05Z",
+    "question_id": "P12.02-Q4",
+    "topic": "5-Band HUD Deck Layout for 4-Factor Growth, Saturation Waves, Biological Baseline & Evidence Table",
+    "question": "How should Lens 1 arrange all five Ring 1A analytical decks, client hydration scopes, and Band 4/5 evidence surfaces to satisfy DESIGN_SYSTEM.md §1, §6.2, and §7 copy density budgets?",
+    "options": [
+      "(Recommended) Deliver the mandatory 5-band Obsidian Telemetry HUD layout (DESIGN_SYSTEM.md §6.2 & §7 copy budgets): Band 1 LensHeader (<= 22-word empirical thesis); Band 2 LensKpiStrip (4 corner-bracketed cards: Closed ECI Peak 177.25 / 3.45x o1 break, METR v1.1 p50 182.6d -> 105.4d post-o1, Frontier FLOPs +0.65 OOM/yr / 7.5% closed disclosure, Saturation Compression 34.2 -> 4.3 mo / 50T 50k-500kx bio ratio); Band 3 Interactive ECharts Deck (Row 1 full-width client:load Capability Hero Chart; Row 2 2-col client:visible METR Horizons + 4-Factor Growth Accounting [URL-synced ?growthMode=scatter|flops|ttc switching n=54 Compute x ECI OLS scatter, 2017-2026 FLOPs + disclosure collapse, and controlled within-model TTC effort deltas]; Row 3 2-col client:visible Saturation Waves [43 saturated + 3 era medians 34.2/16.3/4.3 mo] + Biological Efficiency Baseline [toggleable ?bioMode=pretrain|inference + 0.1/0.5/2.0 J/tok selector]); Band 4 searchable/sortable ProgressEvidenceTable (?tab=saturation|holdouts|ols|epochs, <= 15 words/cell); Band 5 CounterEvidenceDrawer (5 tight [Caveat] -> [Anchor] -> [Impact] bullets from epoch-0-to-4-validation.md Pillar 6).",
+      "Cram all 5 charts into one vertical single-column stack without interactive sub-mode toggles or searchable evidence table, causing excessive page height and violating compact HUD telemetry density."
+    ],
+    "recommended_option": "(Recommended) Deliver the mandatory 5-band Obsidian Telemetry HUD layout (DESIGN_SYSTEM.md §6.2 & §7 copy budgets): Band 1 LensHeader (<= 22-word empirical thesis); Band 2 LensKpiStrip (4 corner-bracketed cards: Closed ECI Peak 177.25 / 3.45x o1 break, METR v1.1 p50 182.6d -> 105.4d post-o1, Frontier FLOPs +0.65 OOM/yr / 7.5% closed disclosure, Saturation Compression 34.2 -> 4.3 mo / 50T 50k-500kx bio ratio); Band 3 Interactive ECharts Deck (Row 1 full-width client:load Capability Hero Chart; Row 2 2-col client:visible METR Horizons + 4-Factor Growth Accounting [URL-synced ?growthMode=scatter|flops|ttc switching n=54 Compute x ECI OLS scatter, 2017-2026 FLOPs + disclosure collapse, and controlled within-model TTC effort deltas]; Row 3 2-col client:visible Saturation Waves [43 saturated + 3 era medians 34.2/16.3/4.3 mo] + Biological Efficiency Baseline [toggleable ?bioMode=pretrain|inference + 0.1/0.5/2.0 J/tok selector]); Band 4 searchable/sortable ProgressEvidenceTable (?tab=saturation|holdouts|ols|epochs, <= 15 words/cell); Band 5 CounterEvidenceDrawer (5 tight [Caveat] -> [Anchor] -> [Impact] bullets from epoch-0-to-4-validation.md Pillar 6).",
+    "chosen_option": "(Recommended) Deliver the mandatory 5-band Obsidian Telemetry HUD layout (DESIGN_SYSTEM.md §6.2 & §7 copy budgets): Band 1 LensHeader (<= 22-word empirical thesis); Band 2 LensKpiStrip (4 corner-bracketed cards: Closed ECI Peak 177.25 / 3.45x o1 break, METR v1.1 p50 182.6d -> 105.4d post-o1, Frontier FLOPs +0.65 OOM/yr / 7.5% closed disclosure, Saturation Compression 34.2 -> 4.3 mo / 50T 50k-500kx bio ratio); Band 3 Interactive ECharts Deck (Row 1 full-width client:load Capability Hero Chart; Row 2 2-col client:visible METR Horizons + 4-Factor Growth Accounting [URL-synced ?growthMode=scatter|flops|ttc switching n=54 Compute x ECI OLS scatter, 2017-2026 FLOPs + disclosure collapse, and controlled within-model TTC effort deltas]; Row 3 2-col client:visible Saturation Waves [43 saturated + 3 era medians 34.2/16.3/4.3 mo] + Biological Efficiency Baseline [toggleable ?bioMode=pretrain|inference + 0.1/0.5/2.0 J/tok selector]); Band 4 searchable/sortable ProgressEvidenceTable (?tab=saturation|holdouts|ols|epochs, <= 15 words/cell); Band 5 CounterEvidenceDrawer (5 tight [Caveat] -> [Anchor] -> [Impact] bullets from epoch-0-to-4-validation.md Pillar 6).",
+    "rationale": "Splitting CapabilityHeroChart (client:load) from ProgressBelowFoldDeck (client:visible) obeys DESIGN_SYSTEM.md §1 hydration scoping, keeps above-the-fold TTI minimal, and groups all Ring 1A econometric evidence into a crisp, zero-CLS 2-column HUD grid with URL-synced state.",
+    "reversibility": "easy",
+    "affected_files": [
+      "apps/playground/src/pages/lens/01-progress.astro",
+      "apps/playground/src/features/progress/url-state.ts",
+      "apps/playground/src/features/progress/CapabilityHeroChart.tsx",
+      "apps/playground/src/features/progress/ProgressBelowFoldDeck.tsx",
+      "apps/playground/src/features/progress/MetrHorizonChart.tsx",
+      "apps/playground/src/features/progress/FourFactorChart.tsx",
+      "apps/playground/src/features/progress/SaturationWavesChart.tsx",
+      "apps/playground/src/features/progress/BioBaselineChart.tsx",
+      "apps/playground/src/features/progress/ProgressEvidenceTable.tsx"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P12.02",
+    "phase": 12,
+    "recorded_at": "2026-12-31T07:42:05Z",
+    "question_id": "P12.02-Q5",
+    "topic": "Mechanical Parity Test Suite, Live Route Verification & Zero-Regression Boundary",
+    "question": "How should P12.02 mechanically prove live analyzeRing1a() parity, payload budget compliance, placeholder replacement, and zero Phase 1-11 regressions?",
+    "options": [
+      "(Recommended) Add apps/playground/test/progress-lens.test.ts (auto-run by root bun test) asserting: (1) LENSES[0] (01-progress) has status === 'live' while 14 remaining lenses stay 'planned'; (2) buildProgressData() matches analyzeRing1a(DIST_DB_PATH) exactly (eciFrontierCount === 25, eciLatest === 177.25, o1Break.fStat, qaPeak.fStat === 32.5, metr doubling days 201.1/182.6/168.8, matchedEciComputeN === 54, saturatedReached90.length === 43, hardestActiveHoldouts.length === 15, bio 50T / 232.67 MW / 165 Terminal-Bench runs); (3) all 291 ECI points (289 w/ CI + 2 pinned anchors), all 116 METR points (100% w/ CI), and 8 independent benchmark curves contain 0 self_reported rows; (4) writeGeneratedSlice() writes progress.json <= 256,000 B. Extend verify-build.ts to confirm every status === 'live' lens HTML file omits the Scheduled Feature Slice placeholder marker while preserving 16/16 routes, 0 CDN, 0 local paths, 0 portfolio PII, and <= 256,000 B per slice. Keep data/, packages/, content/, ../portfolio, and apps/playground/DESIGN_SYSTEM.md byte-untouched (0 regressions across all 784+ existing tests).",
+      "Verify Lens 1 manually via astro build without automated parity tests against analyzeRing1a() or placeholder-leak assertions in verify-build.ts."
+    ],
+    "recommended_option": "(Recommended) Add apps/playground/test/progress-lens.test.ts (auto-run by root bun test) asserting: (1) LENSES[0] (01-progress) has status === 'live' while 14 remaining lenses stay 'planned'; (2) buildProgressData() matches analyzeRing1a(DIST_DB_PATH) exactly (eciFrontierCount === 25, eciLatest === 177.25, o1Break.fStat, qaPeak.fStat === 32.5, metr doubling days 201.1/182.6/168.8, matchedEciComputeN === 54, saturatedReached90.length === 43, hardestActiveHoldouts.length === 15, bio 50T / 232.67 MW / 165 Terminal-Bench runs); (3) all 291 ECI points (289 w/ CI + 2 pinned anchors), all 116 METR points (100% w/ CI), and 8 independent benchmark curves contain 0 self_reported rows; (4) writeGeneratedSlice() writes progress.json <= 256,000 B. Extend verify-build.ts to confirm every status === 'live' lens HTML file omits the Scheduled Feature Slice placeholder marker while preserving 16/16 routes, 0 CDN, 0 local paths, 0 portfolio PII, and <= 256,000 B per slice. Keep data/, packages/, content/, ../portfolio, and apps/playground/DESIGN_SYSTEM.md byte-untouched (0 regressions across all 784+ existing tests).",
+    "chosen_option": "(Recommended) Add apps/playground/test/progress-lens.test.ts (auto-run by root bun test) asserting: (1) LENSES[0] (01-progress) has status === 'live' while 14 remaining lenses stay 'planned'; (2) buildProgressData() matches analyzeRing1a(DIST_DB_PATH) exactly (eciFrontierCount === 25, eciLatest === 177.25, o1Break.fStat, qaPeak.fStat === 32.5, metr doubling days 201.1/182.6/168.8, matchedEciComputeN === 54, saturatedReached90.length === 43, hardestActiveHoldouts.length === 15, bio 50T / 232.67 MW / 165 Terminal-Bench runs); (3) all 291 ECI points (289 w/ CI + 2 pinned anchors), all 116 METR points (100% w/ CI), and 8 independent benchmark curves contain 0 self_reported rows; (4) writeGeneratedSlice() writes progress.json <= 256,000 B. Extend verify-build.ts to confirm every status === 'live' lens HTML file omits the Scheduled Feature Slice placeholder marker while preserving 16/16 routes, 0 CDN, 0 local paths, 0 portfolio PII, and <= 256,000 B per slice. Keep data/, packages/, content/, ../portfolio, and apps/playground/DESIGN_SYSTEM.md byte-untouched (0 regressions across all 784+ existing tests).",
+    "rationale": "Locks live statistical parity between Lens 1 and analyzeRing1a(), enforces benchmark independence and <= 256,000 B payload limits mechanically in CI, and guarantees dedicated routes cleanly replace [slug].astro placeholders across Phases 12.02-12.16.",
+    "reversibility": "easy",
+    "affected_files": [
+      "apps/playground/test/progress-lens.test.ts",
+      "apps/playground/scripts/verify-build.ts",
+      "ROADMAP.md"
+    ],
+    "user_override_applied": false
   }
 ]
