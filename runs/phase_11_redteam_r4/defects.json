@@ -1,0 +1,68 @@
+{
+  "round": 4,
+  "recorded_at": "2026-12-31T06:40:00.000Z",
+  "checks_run": [
+    "V01-ci-full",
+    "V02-offline-adapter-replay",
+    "V03-all-epistemic-inventories-zero-gap",
+    "V04-sqlite-integrity",
+    "V05-sql-views-and-fts5",
+    "V06-zero-orphan-source-md",
+    "V07-zero-broken-relative-links",
+    "V08-zero-encoding-and-control-chars",
+    "V09-sha-and-provenance-hygiene",
+    "V10-zero-unlinked-digests",
+    "V11-workspace-and-secret-hygiene",
+    "V12-fair-and-doc-version-sync",
+    "L4-adapter-schema-and-validator-edges",
+    "L5-adversarial-epistemic-and-statistical-stress"
+  ],
+  "lenses_run": [
+    "L4-adapter-schema-and-validator-edges",
+    "L5-adversarial-epistemic-and-statistical-stress"
+  ],
+  "defects_found_count": 4,
+  "defects": [
+    {
+      "id": "D1",
+      "severity": "MEDIUM",
+      "category": "p1109_ungrounded_fcf_929pp_and_unlabeled_usage_mean_vs_median",
+      "file": "content/software/preregistered-software-saas-forecasts.md",
+      "detail": "Three cross-doc factual/statistical precision defects across content/software/preregistered-software-saas-forecasts.md:151,153,154 and data/synthesis/findings.jsonl:119 (Finding #119): (a) both state per_seat FCF margins expanded +9.29 pp, which matches zero slices in saas_market_panel (era_class pre_ai -> ai_era median is 18.28% -> 29.07% = +10.79 pp matching P11.01, P11.08, Finding #118, and mechanisms.yaml:959; FY2019-2022 -> FY2023-2026 = +10.04 pp, surviving-only = +7.69 pp, b2b_web_saas = +11.89 pp, 2026 Q vs pre_ai = +7.88 pp); (b) both state usage_consumption peers carry -35.50% OpM and 35.18% SBC (Finding #119: -35.50% OpM volatility) without labeling them as 2026 Q MEAN (n=18, skewed by C3.ai: OpM -263.63%/-187.62%/-168.67%, SBC 142.51%/113.09%/104.85%), directly clashing with post-ai-software-equilibrium-and-strategy.md:202 and Finding #118 which cite 2026 Q MEDIAN (+0.32% OpM, 19.60% SBC); (c) DFII10 +394 bps lacks its date span (2020-08 -1.08% -> 2026-12 +2.86%) alongside +390 bps (2021-12 -1.04% -> 2026-12 +2.86%) and full 2019+ trough-to-peak +409 bps (2021-07 -1.16% -> 2026-09 +2.93%) in P11.09:151, Finding #119, and mechanisms.yaml:959.",
+      "proposed_fix": "Update preregistered-software-saas-forecasts.md:151,153,154 and data/synthesis/findings.jsonl:119 (counter_evidence_and_limits) to +10.79 pp (18.28% -> 29.07% median, pre_ai -> ai_era), explicitly label usage_consumption 2026 Q mean OpM -35.50% / mean SBC 35.18% (n=18, C3.ai-skewed) vs. median OpM +0.32% / median SBC 19.60%, and add exact DFII10 date spans in P11.09:151, findings.jsonl:119, and mechanisms.yaml:959. Add regression assertions in packages/cli/test/saas-apocalypse.test.ts locking zero ungrounded +9.29 pp per_seat FCF claims and requiring mean/median labels on -35.50% / 35.18% across active content/software/*.md and findings.jsonl #111-#119.",
+      "fixed": false,
+      "root_cause_fix": null
+    },
+    {
+      "id": "D2",
+      "severity": "MEDIUM",
+      "category": "finding_118_stale_zoom_0_ai_defense_after_r1_r3",
+      "file": "data/synthesis/findings.jsonl",
+      "detail": "Line 118 (find-post-ai-saas-seat-discount-universal-cac-saturation-and-archetype-pareto-frontier-2026, counter_evidence_and_limits) still contains the uncontextualized phrase \"Zoom $0 AI defense\", contradicting src-p1102-zoom-ai-defense (cached 2026-12-30 ZoomMate HTML, SHA b7a5a186a663, 0 mentions of Companion), Finding #112, saas-retention-valuation-and-pricing-pivots.md:16,88, and post-ai-software-equilibrium-and-strategy.md:187,189,201. Missed because R1 D4 updated Finding #112 (not #118) and R3 D1's regression test scanned only content/software/*.md.",
+      "proposed_fix": "Update data/synthesis/findings.jsonl:118 counter_evidence_and_limits to \"Zoom's earlier $0 AI Companion defense before its 2026 ZoomMate 2,200 AI-credit tier\" (preserving all other fields and 40/40 src-p1108-oa-* isolation). Extend the R3 D1 regression test in packages/cli/test/saas-apocalypse.test.ts to scan data/synthesis/findings.jsonl lines #111-#119 alongside content/software/*.md for uncontextualized Zoom $0 AI defense/Companion phrasing.",
+      "fixed": false,
+      "root_cause_fix": null
+    },
+    {
+      "id": "D3",
+      "severity": "LOW",
+      "category": "validator_pass_4cl_4cm_missing_founded_year_and_40hex_git_sha_parity",
+      "file": "packages/cli/src/validator.ts",
+      "detail": "Full-copy /tmp mutation PoCs (Mutant A and Mutant B; Mutants C-E were properly caught) proved validateDataset() returned ok: true (0 errors) on 2 remaining parity gaps vs. buildPhase11CoverageInventory(): (1) founded_year: null (or < 1900) on Phase 11 org benchmarkit bypassed Pass 4cm (validator.ts:27744-27792) whereas phase11-inventory.ts:1241 flags missing_or_invalid_founded_year; (2) 7-char git_commit_or_doi_anchor \"abcdef1\" on Ring 2D forecast fcst-pre-p11-agentforce-outcome-50pct-2028 bypassed Pass 4cl (validator.ts:26846-26915) whereas phase11-inventory.ts:1170 requires 40-char lowercase hex GIT_SHA40_RE.",
+      "proposed_fix": "In Pass 4cm (orgs loop over p4cmAddedOrgIds), require typeof org.founded_year === 'number' && org.founded_year >= 1900. In Pass 4cl (Ring 2D forecasts loops), require /^[0-9a-f]{40}$/.test(String(row.git_commit_or_doi_anchor ?? '')). Keep both backward-safe behind existing table-length gates (zero data/ mutations) and add negative regression tests in packages/cli/test/pipeline.test.ts.",
+      "fixed": false,
+      "root_cause_fix": null
+    },
+    {
+      "id": "D4",
+      "severity": "LOW",
+      "category": "design_system_lens15_pillar3_content_size_post_r3_drift",
+      "file": "apps/playground/DESIGN_SYSTEM.md",
+      "detail": "R3's own runner:record-round grew content/audits/convergence-logs/phase-11-convergence.{json,md} (+12,032 B), advancing live content/ excluding sources/ from 9.35 MB to 9.37 MB (9,365,391 B) while apps/playground/DESIGN_SYSTEM.md:211 and packages/cli/test/pipeline.test.ts:17469 pin literal '9.35 MB'. On the same line, dist/views/ (67,673,748 B) is written '64.5 MiB / 65 MB' rather than exact binary vs. decimal '64.54 MiB / 67.7 MB'.",
+      "proposed_fix": "Make apps/playground/DESIGN_SYSTEM.md:211 self-stable against future convergence-log appends by writing '>= 9.35 MB (~9.37 MB post-R3; exact snapshot frozen in P12.16)' for content/ non-sources/ (268 files) and '64.54 MiB / 67.7 MB, 117 files incl. .html/.csv inventories' for dist/views/. Update packages/cli/test/pipeline.test.ts:17468-17469 in lockstep.",
+      "fixed": false,
+      "root_cause_fix": null
+    }
+  ],
+  "notes": "Phase 11 Red-Team R4 Tick 1 read-only audit (V01-V12 + orthogonal deep lenses L4-adapter-schema-and-validator-edges, L5-adversarial-epistemic-and-statistical-stress; 14 checks total). Zero HIGH defects remain. V01 passed (784/784 tests, 146,851 expect(), 131 files, 540.47s; biome 298 files 0 errors / 1 pre-existing size warning validator.ts 1.1 MiB; 87,105 rows across 65/67 tables; 210 prisma_logs; 33,462 FTS5; 86 SQL / 87 JSON views; 65 Parquet = 6,090,408 B), V02 passed (90/90 default + 90/90 2027-06-01 future clock, 0 diffs, staging absent), V03 passed (10/10 zero-gap inventories + 100% disk MD parity; Phase 11 0/8,648 = 6,584/1,706/159/199/0), V04 passed (integrity ok, fk 0), V05 passed (86/86 SQL-to-JSON parity, 0 numeric non-finite, 26/26 FTS5 probes > 0), V06-V11 passed (4,177/4,177 local .md, 0 broken links/anchors across 258 authored .md incl. Pandoc {#id}, 0 U+FFFD/control chars in data/authored/digests, 282/282 open-card SHA parity, dup_urls=4, 0 bare-root URLs, 0 unlinked digests, staging/.env absent, 0 secrets). L4 verified 65/65 Parquet files via hyparquet, 67/67 JSON Schemas, 10 Phase 11 adapters clock-free, Mutants C-E caught; L5 verified LOYO OLS stability (-19.80% to -31.52%, with-PLTR -28.02%, RoX 1.82x-3.53x), 18/18 P11.09 forward rows & 35,454 OA sum, exact Brier/LogLoss/BSS/Murphy=0. Uncovered 4 genuine defects (0 HIGH, 2 MEDIUM, 2 LOW): D1 ungrounded +9.29 pp per_seat FCF + unlabeled 2026 Q mean usage OpM/SBC (-35.50%/35.18%) + undated DFII10 +394 bps in P11.09:151,153,154 & Finding #119; D2 stale Zoom $0 AI defense in Finding #118; D3 2 Pass 4cl/4cm bypass gaps (founded_year null & 7-char git SHA); D4 DESIGN_SYSTEM.md:211 post-R3 9.35->9.37 MB & 64.54 MiB / 67.7 MB unit clarity. Handed off cleanly to isolated Tick 2 Fixer; runner:record-round intentionally NOT called in Tick 1."
+}
