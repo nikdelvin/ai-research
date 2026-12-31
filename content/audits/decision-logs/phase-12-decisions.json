@@ -833,5 +833,123 @@
       "ROADMAP.md"
     ],
     "user_override_applied": false
+  },
+  {
+    "step_id": "P12.08",
+    "phase": 12,
+    "recorded_at": "2026-12-31T11:02:00Z",
+    "question_id": "P12.08-Q1",
+    "topic": "Single Dictionary-Interned <= 256 KB Route Slice vs. Sharding, Direct 9-Analyzer Reuse & Locked db-builder.ts",
+    "question": "How should Lens 7 (/lens/07-trajectories) deliver all four Ring 4 sub-tabs (13 Blockers & 5 Regimes, 6-Pillar/8-Domain Security Matrix, Lab Claim Audits & Ecological RCTs, and 174-Forecast Brier Calibration) within <= 256,000 B while keeping packages/cli/src/db-builder.ts untouched at 86 SQL / 87 JSON views?",
+    "options": [
+      "(Recommended) Keep packages/cli/src/db-builder.ts untouched (86 SQL / 87 JSON views) and keep LENSES[6] (07-trajectories) primaryViews[0] === 'v_forecast_scorecard' (174 rows stable in Overview) while flipping status: 'live'. Reuse all 9 canonical Ring 4 analyzers directly (auditClaims, analyzeEcologicalValidity, analyzeCyberAsymmetry, analyzeAgenticSecurity, analyzeWeightsProliferation, analyzeCbrnUplift, analyzeAlignmentControl, analyzeIdentityMilitary, scoreForecasts) over read-only bun:sqlite (closed in finally), emitting ONE dictionary-interned, tuple-encoded static slice apps/playground/src/data/generated/trajectories.json (dry-run 196,548 B, 76.78% of 256,000 B, ~59 KB headroom, zero extra shards) containing 100% of 13 blockers, 5 regimes, 181 security audits, 48 claim audits, 144 exact Δ_hype pairs, 71 ecological RCT studies, 174 forecasts, and 37 baseline divergences.",
+      "Ship sharded static JSON files per sub-tab (adds extra runtime fetch complexity and failure modes when single-slice tuple-interning already leaves ~59 KB headroom under 256,000 B).",
+      "Re-implement claim-audit, Murphy decomposition, or security modeling inside trajectories.ts or add new SQL views to db-builder.ts."
+    ],
+    "recommended_option": "(Recommended) Keep packages/cli/src/db-builder.ts untouched (86 SQL / 87 JSON views) and keep LENSES[6] (07-trajectories) primaryViews[0] === 'v_forecast_scorecard' (174 rows stable in Overview) while flipping status: 'live'. Reuse all 9 canonical Ring 4 analyzers directly (auditClaims, analyzeEcologicalValidity, analyzeCyberAsymmetry, analyzeAgenticSecurity, analyzeWeightsProliferation, analyzeCbrnUplift, analyzeAlignmentControl, analyzeIdentityMilitary, scoreForecasts) over read-only bun:sqlite (closed in finally), emitting ONE dictionary-interned, tuple-encoded static slice apps/playground/src/data/generated/trajectories.json (dry-run 196,548 B, 76.78% of 256,000 B, ~59 KB headroom, zero extra shards) containing 100% of 13 blockers, 5 regimes, 181 security audits, 48 claim audits, 144 exact Δ_hype pairs, 71 ecological RCT studies, 174 forecasts, and 37 baseline divergences.",
+    "chosen_option": "(Recommended) Keep packages/cli/src/db-builder.ts untouched (86 SQL / 87 JSON views) and keep LENSES[6] (07-trajectories) primaryViews[0] === 'v_forecast_scorecard' (174 rows stable in Overview) while flipping status: 'live'. Reuse all 9 canonical Ring 4 analyzers directly (auditClaims, analyzeEcologicalValidity, analyzeCyberAsymmetry, analyzeAgenticSecurity, analyzeWeightsProliferation, analyzeCbrnUplift, analyzeAlignmentControl, analyzeIdentityMilitary, scoreForecasts) over read-only bun:sqlite (closed in finally), emitting ONE dictionary-interned, tuple-encoded static slice apps/playground/src/data/generated/trajectories.json (dry-run 196,548 B, 76.78% of 256,000 B, ~59 KB headroom, zero extra shards) containing 100% of 13 blockers, 5 regimes, 181 security audits, 48 claim audits, 144 exact Δ_hype pairs, 71 ecological RCT studies, 174 forecasts, and 37 baseline divergences.",
+    "rationale": "Single-slice dictionary interning keeps route navigation atomic and offline-portable (76.78% of 256,000 B with zero extra fetches), directly reuses all 9 canonical analyzers with zero formula drift, preserves Overview primaryViews[0] row stability (174 rows), and honors db-builder.ts's locked 86/87 view contract.",
+    "reversibility": "moderate",
+    "affected_files": [
+      "apps/playground/src/data/builders/trajectories.ts",
+      "apps/playground/scripts/build-data.ts",
+      "apps/playground/src/config/lenses.ts"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P12.08",
+    "phase": 12,
+    "recorded_at": "2026-12-31T11:02:00Z",
+    "question_id": "P12.08-Q2",
+    "topic": "Strict Anti-Pooling, Claim-Cohort Reconciliation (39 vs. 48), 6-Pillar / 8-Domain Security Mapping & Forecast Horizon Separation",
+    "question": "How should trajectories.ts and trajectories-engine.ts prevent cross-unit pooling, reconcile the 39-claim auditClaims() cohort with 48 v_claim_audits rows, map 6 security pillars onto 8 schema domains, and isolate retrospective Brier scoring from prospective forecasts?",
+    "options": [
+      "(Recommended) Enforce all 5 Ring 4 statistical/accounting invariants: (1) zero cross-unit grand means (pooledHypeDeltaGrandMean === null, pooledEffectSize === null, zero cross-unit averaging across %, pp, days, USD, CVEs, or counts); (2) expose ALL 48 v_claim_audits rows with an explicit cohort toggle separating auditClaims()'s 39 P4.25 frontier-5 + Optimus cohort from the 9 P5.03 robotics OEM claims, quarantine 50 Epoch chance-adjusted MCQ scale-mismatch pairs separately from 144 valid Δ_hype pairs, and badge 125/144 = 86.81% third-party leaderboard scaffolds + the File-Drawer ingestion-coverage confounder; (3) map ALL 181 v_security_threat_audits rows across 8/8 domains grouped under the 6 AI Security Pillars (P4.26-P4.31), explicitly isolating 19 confirmed real-world incidents vs. 0 in CBRN/Alignment/Military and keeping 6 honest WAF-403 null SHAs marked transparently; (4) verify exact 2030 (6/32/16/24/22%, H=2.1673 bits) and 2040 (14/28/26/18/14%, H=2.2590 bits) Regime A-E simplices (sum === 1.0); (5) compute Murphy decomposition and Brier/Log-Loss/BSS strictly on the 26 resolved external baselines (Metaculus 0.0427, Economist 0.3400, Frontier Lab 0.3515), keeping brier_score === null on all 106 prospective ai_research_preregistered forecasts (2027-2040+).",
+      "Average hype_delta across percentage points and robot unit counts, hide the 9 P5.03 robotics OEM claims, drop the 6 null-SHA sources, or compute placeholder Brier scores for unresolved prospective forecasts."
+    ],
+    "recommended_option": "(Recommended) Enforce all 5 Ring 4 statistical/accounting invariants: (1) zero cross-unit grand means (pooledHypeDeltaGrandMean === null, pooledEffectSize === null, zero cross-unit averaging across %, pp, days, USD, CVEs, or counts); (2) expose ALL 48 v_claim_audits rows with an explicit cohort toggle separating auditClaims()'s 39 P4.25 frontier-5 + Optimus cohort from the 9 P5.03 robotics OEM claims, quarantine 50 Epoch chance-adjusted MCQ scale-mismatch pairs separately from 144 valid Δ_hype pairs, and badge 125/144 = 86.81% third-party leaderboard scaffolds + the File-Drawer ingestion-coverage confounder; (3) map ALL 181 v_security_threat_audits rows across 8/8 domains grouped under the 6 AI Security Pillars (P4.26-P4.31), explicitly isolating 19 confirmed real-world incidents vs. 0 in CBRN/Alignment/Military and keeping 6 honest WAF-403 null SHAs marked transparently; (4) verify exact 2030 (6/32/16/24/22%, H=2.1673 bits) and 2040 (14/28/26/18/14%, H=2.2590 bits) Regime A-E simplices (sum === 1.0); (5) compute Murphy decomposition and Brier/Log-Loss/BSS strictly on the 26 resolved external baselines (Metaculus 0.0427, Economist 0.3400, Frontier Lab 0.3515), keeping brier_score === null on all 106 prospective ai_research_preregistered forecasts (2027-2040+).",
+    "chosen_option": "(Recommended) Enforce all 5 Ring 4 statistical/accounting invariants: (1) zero cross-unit grand means (pooledHypeDeltaGrandMean === null, pooledEffectSize === null, zero cross-unit averaging across %, pp, days, USD, CVEs, or counts); (2) expose ALL 48 v_claim_audits rows with an explicit cohort toggle separating auditClaims()'s 39 P4.25 frontier-5 + Optimus cohort from the 9 P5.03 robotics OEM claims, quarantine 50 Epoch chance-adjusted MCQ scale-mismatch pairs separately from 144 valid Δ_hype pairs, and badge 125/144 = 86.81% third-party leaderboard scaffolds + the File-Drawer ingestion-coverage confounder; (3) map ALL 181 v_security_threat_audits rows across 8/8 domains grouped under the 6 AI Security Pillars (P4.26-P4.31), explicitly isolating 19 confirmed real-world incidents vs. 0 in CBRN/Alignment/Military and keeping 6 honest WAF-403 null SHAs marked transparently; (4) verify exact 2030 (6/32/16/24/22%, H=2.1673 bits) and 2040 (14/28/26/18/14%, H=2.2590 bits) Regime A-E simplices (sum === 1.0); (5) compute Murphy decomposition and Brier/Log-Loss/BSS strictly on the 26 resolved external baselines (Metaculus 0.0427, Economist 0.3400, Frontier Lab 0.3515), keeping brier_score === null on all 106 prospective ai_research_preregistered forecasts (2027-2040+).",
+    "rationale": "Eliminates the five classic Ring 4 analytical errors: pooling non-commensurable units, silently mismatching 39 vs. 48 claims, conflating third-party scaffold scores or scale-mismatched legacy MCQs with first-party lab bias, hiding 0 real-world incidents in theoretical risk pillars, and corrupting prospective calibration with unresolved rows.",
+    "reversibility": "easy",
+    "affected_files": [
+      "apps/playground/src/data/builders/trajectories.ts",
+      "apps/playground/src/features/trajectories/trajectories-engine.ts"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P12.08",
+    "phase": 12,
+    "recorded_at": "2026-12-31T11:02:00Z",
+    "question_id": "P12.08-Q3",
+    "topic": "Defensive-Only AI Security, Anti-Contamination (EEE), Bidirectional Falsification & Academic Scope Hygiene",
+    "question": "How should Lens 7 uphold AGENTS.md §4's defensive-only AI security policy, EEE anti-contamination rules, bidirectional falsification symmetry, non-ad-hominem claim neutrality, and non-investment-advice notice?",
+    "options": [
+      "(Recommended) Render strictly aggregate security metrics, published evaluation citations, and defensive mathematical calculators (compounding hijack, CoT opacity B*, DNA synthesis screening leakage) with zero exploit code, jailbreak prompts, malware artifacts, or CBRN synthesis protocols; display symmetric Bull+Bear triggers for all 13 blockers and Confirming+Falsifying 2027-2040 signals for all 5 regimes; surface nonInvestmentAdviceNotice prominently on the Forecasts sub-tab and Band 5 scopeNotice; keep claim audits strictly quantitative and dated (zero partisan rhetoric); deep-link every source_id to /lens/04-timeline?tab=sources&q=<encoded>; and mechanically assert 0 FORBIDDEN_PATTERNS hits across trajectories.json and built /lens/07-trajectories assets.",
+      "Omit explicit defensive-only and non-investment-advice notices on interactive calculators or display only confirming signals for dominant Regime B."
+    ],
+    "recommended_option": "(Recommended) Render strictly aggregate security metrics, published evaluation citations, and defensive mathematical calculators (compounding hijack, CoT opacity B*, DNA synthesis screening leakage) with zero exploit code, jailbreak prompts, malware artifacts, or CBRN synthesis protocols; display symmetric Bull+Bear triggers for all 13 blockers and Confirming+Falsifying 2027-2040 signals for all 5 regimes; surface nonInvestmentAdviceNotice prominently on the Forecasts sub-tab and Band 5 scopeNotice; keep claim audits strictly quantitative and dated (zero partisan rhetoric); deep-link every source_id to /lens/04-timeline?tab=sources&q=<encoded>; and mechanically assert 0 FORBIDDEN_PATTERNS hits across trajectories.json and built /lens/07-trajectories assets.",
+    "chosen_option": "(Recommended) Render strictly aggregate security metrics, published evaluation citations, and defensive mathematical calculators (compounding hijack, CoT opacity B*, DNA synthesis screening leakage) with zero exploit code, jailbreak prompts, malware artifacts, or CBRN synthesis protocols; display symmetric Bull+Bear triggers for all 13 blockers and Confirming+Falsifying 2027-2040 signals for all 5 regimes; surface nonInvestmentAdviceNotice prominently on the Forecasts sub-tab and Band 5 scopeNotice; keep claim audits strictly quantitative and dated (zero partisan rhetoric); deep-link every source_id to /lens/04-timeline?tab=sources&q=<encoded>; and mechanically assert 0 FORBIDDEN_PATTERNS hits across trajectories.json and built /lens/07-trajectories assets.",
+    "rationale": "Satisfies AGENTS.md §4 and SPEC.md §14 defensive-only, EEE anti-contamination, neutral epistemic auditing, bidirectional falsification, and academic non-investment-advice guardrails visibly and mechanically.",
+    "reversibility": "easy",
+    "affected_files": [
+      "apps/playground/src/data/builders/trajectories.ts",
+      "apps/playground/src/pages/lens/07-trajectories.astro",
+      "apps/playground/src/features/trajectories/SecurityMatrixDeck.tsx",
+      "apps/playground/src/features/trajectories/ForecastCalibrationDeck.tsx",
+      "apps/playground/test/trajectories-lens.test.ts"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P12.08",
+    "phase": 12,
+    "recorded_at": "2026-12-31T11:02:00Z",
+    "question_id": "P12.08-Q4",
+    "topic": "5-Band Obsidian Telemetry HUD Layout, 4 URL-Synced Sub-Tabs (blockers|security|audits|forecasts), Interactive Defensive-Risk & Proper-Scoring Simulators & Copy-Density Contract",
+    "question": "How should /lens/07-trajectories organize all four Ring 4 pillars mandated by ROADMAP.md (P12.08) and SPEC.md §15.1 (Lens 7) inside DESIGN_SYSTEM.md §6.2's 5-band anatomy and §7 copy budgets?",
+    "options": [
+      "(Recommended) Ship apps/playground/src/pages/lens/07-trajectories.astro + apps/playground/src/features/trajectories/ implementing all 5 bands of DESIGN_SYSTEM.md §6.2 & §7: Band 1 LensHeader (<= 22-word thesis), Band 2 4-card LensKpiStrip, Band 3 TrajectoriesHeroDeck.tsx (client:load, heightPx={400}) with persistent URL-synced 4-sub-tab bar (?section=blockers|security|audits|forecasts), Band 3-4 TrajectoriesBelowFoldDeck.tsx (client:visible, synced via URL + trajectories:section-change) housing BlockersRegimesDeck, SecurityMatrixDeck (w/ interactive defensive-risk calculators), ClaimAuditDeck, ForecastCalibrationDeck (w/ live Brier/Log-Loss/BSS sandbox), and TrajectoriesExplorerTable (30/page, CSV export, /lens/04-timeline deep links), and Band 5 5-bullet CounterEvidenceDrawer.",
+      "Render all 4 sub-tabs stacked vertically with simultaneous client:load ECharts instances (bloats hydration and obscures navigation)."
+    ],
+    "recommended_option": "(Recommended) Ship apps/playground/src/pages/lens/07-trajectories.astro + apps/playground/src/features/trajectories/ implementing all 5 bands of DESIGN_SYSTEM.md §6.2 & §7: Band 1 LensHeader (<= 22-word thesis), Band 2 4-card LensKpiStrip, Band 3 TrajectoriesHeroDeck.tsx (client:load, heightPx={400}) with persistent URL-synced 4-sub-tab bar (?section=blockers|security|audits|forecasts), Band 3-4 TrajectoriesBelowFoldDeck.tsx (client:visible, synced via URL + trajectories:section-change) housing BlockersRegimesDeck, SecurityMatrixDeck (w/ interactive defensive-risk calculators), ClaimAuditDeck, ForecastCalibrationDeck (w/ live Brier/Log-Loss/BSS sandbox), and TrajectoriesExplorerTable (30/page, CSV export, /lens/04-timeline deep links), and Band 5 5-bullet CounterEvidenceDrawer.",
+    "chosen_option": "(Recommended) Ship apps/playground/src/pages/lens/07-trajectories.astro + apps/playground/src/features/trajectories/ implementing all 5 bands of DESIGN_SYSTEM.md §6.2 & §7: Band 1 LensHeader (<= 22-word thesis), Band 2 4-card LensKpiStrip, Band 3 TrajectoriesHeroDeck.tsx (client:load, heightPx={400}) with persistent URL-synced 4-sub-tab bar (?section=blockers|security|audits|forecasts), Band 3-4 TrajectoriesBelowFoldDeck.tsx (client:visible, synced via URL + trajectories:section-change) housing BlockersRegimesDeck, SecurityMatrixDeck (w/ interactive defensive-risk calculators), ClaimAuditDeck, ForecastCalibrationDeck (w/ live Brier/Log-Loss/BSS sandbox), and TrajectoriesExplorerTable (30/page, CSV export, /lens/04-timeline deep links), and Band 5 5-bullet CounterEvidenceDrawer.",
+    "rationale": "Mirrors the proven P12.07 architecture (MacroHeroDeck + MacroBelowFoldDeck), covers all four Ring 4 dimensions required by SPEC.md §15.1 Lens 7, preserves zero CLS and fast initial paint (1 client:load hero island, rest client:visible), and enforces DESIGN_SYSTEM.md §7 telegraphic copy budgets.",
+    "reversibility": "easy",
+    "affected_files": [
+      "apps/playground/src/pages/lens/07-trajectories.astro",
+      "apps/playground/src/features/trajectories/url-state.ts",
+      "apps/playground/src/features/trajectories/TrajectoriesHeroDeck.tsx",
+      "apps/playground/src/features/trajectories/BlockersRegimesDeck.tsx",
+      "apps/playground/src/features/trajectories/SecurityMatrixDeck.tsx",
+      "apps/playground/src/features/trajectories/ClaimAuditDeck.tsx",
+      "apps/playground/src/features/trajectories/ForecastCalibrationDeck.tsx",
+      "apps/playground/src/features/trajectories/TrajectoriesExplorerTable.tsx",
+      "apps/playground/src/features/trajectories/TrajectoriesBelowFoldDeck.tsx"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P12.08",
+    "phase": 12,
+    "recorded_at": "2026-12-31T11:02:00Z",
+    "question_id": "P12.08-Q5",
+    "topic": "Pure Engine, Live 9-Analyzer Parity, Proper-Scoring/Compounding Math, Budget & Hygiene Test Contract",
+    "question": "Which mechanical automated tests should guard P12.08 against drift across the 9 Ring 4 analyzers, proper-scoring or defensive-risk formula divergence, claim-cohort mismatches, unresolved-forecast leakage, and slice budget bloat?",
+    "options": [
+      "(Recommended) Implement pure TS apps/playground/src/features/trajectories/trajectories-engine.ts (zero React/DOM/SQLite imports) and add apps/playground/test/trajectories-lens.test.ts mechanically locking: LENSES[6] (07-trajectories) live/v_forecast_scorecard at [0]/LENSES.length === 15, exact live SQLite & 9-analyzer parity, math parity against computeBrierScore/computeLogLoss/computeBrierSkillScore and compounding hijack/CoT opacity/CBRN screening formulas, trajectories.json <= 256,000 B in mkdtempSync & live output, 0 FORBIDDEN_PATTERNS hits, non-empty nonInvestmentAdviceNotice, pure unpacker/filter/sort/CSV/deep-link unit tests, and zero drift in packages/cli/src/db-builder.ts (86 SQL views), apps/playground/DESIGN_SYSTEM.md, data/, packages/, content/, and ../portfolio.",
+      "Rely solely on astro build smoke checks without 9-analyzer parity, proper-scoring/compounding math, or payload-budget tests."
+    ],
+    "recommended_option": "(Recommended) Implement pure TS apps/playground/src/features/trajectories/trajectories-engine.ts (zero React/DOM/SQLite imports) and add apps/playground/test/trajectories-lens.test.ts mechanically locking: LENSES[6] (07-trajectories) live/v_forecast_scorecard at [0]/LENSES.length === 15, exact live SQLite & 9-analyzer parity, math parity against computeBrierScore/computeLogLoss/computeBrierSkillScore and compounding hijack/CoT opacity/CBRN screening formulas, trajectories.json <= 256,000 B in mkdtempSync & live output, 0 FORBIDDEN_PATTERNS hits, non-empty nonInvestmentAdviceNotice, pure unpacker/filter/sort/CSV/deep-link unit tests, and zero drift in packages/cli/src/db-builder.ts (86 SQL views), apps/playground/DESIGN_SYSTEM.md, data/, packages/, content/, and ../portfolio.",
+    "chosen_option": "(Recommended) Implement pure TS apps/playground/src/features/trajectories/trajectories-engine.ts (zero React/DOM/SQLite imports) and add apps/playground/test/trajectories-lens.test.ts mechanically locking: LENSES[6] (07-trajectories) live/v_forecast_scorecard at [0]/LENSES.length === 15, exact live SQLite & 9-analyzer parity, math parity against computeBrierScore/computeLogLoss/computeBrierSkillScore and compounding hijack/CoT opacity/CBRN screening formulas, trajectories.json <= 256,000 B in mkdtempSync & live output, 0 FORBIDDEN_PATTERNS hits, non-empty nonInvestmentAdviceNotice, pure unpacker/filter/sort/CSV/deep-link unit tests, and zero drift in packages/cli/src/db-builder.ts (86 SQL views), apps/playground/DESIGN_SYSTEM.md, data/, packages/, content/, and ../portfolio.",
+    "rationale": "Locks every Ring 4 scientific, security, proper-scoring, falsification, and payload-budget invariant mechanically in CI across future observatory and analyzer edits.",
+    "reversibility": "easy",
+    "affected_files": [
+      "apps/playground/src/features/trajectories/trajectories-engine.ts",
+      "apps/playground/test/trajectories-lens.test.ts",
+      "ROADMAP.md"
+    ],
+    "user_override_applied": false
   }
 ]
