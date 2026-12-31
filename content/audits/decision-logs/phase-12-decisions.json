@@ -600,5 +600,122 @@
       "ROADMAP.md"
     ],
     "user_override_applied": false
+  },
+  {
+    "step_id": "P12.06",
+    "phase": 12,
+    "recorded_at": "2026-12-31T09:50:30Z",
+    "question_id": "P12.06-Q1",
+    "topic": "Single Dictionary-Interned <= 256 KB Route Slice vs. Sharding, Direct Analyzer Reuse & Locked db-builder.ts",
+    "question": "How should Lens 5 (/lens/05-corpora) ship all Ring 1B datasets (incl. CORE 16,260 aggregated/top-N, 335/335 Scolary tools, 23/42/333 open-corpus mixes, 96 E1-E4 records, 46 copyright events, 131 Common Crawl crawls, and 28-field regressions) within <= 256,000 B while keeping packages/cli/src/db-builder.ts untouched at 86 SQL / 87 JSON views?",
+    "options": [
+      "(Recommended) Keep packages/cli/src/db-builder.ts untouched (86 SQL / 87 JSON views) and keep LENSES[4] (05-corpora) primaryViews[0] === 'v_corpus_universe' (37 rows stable in Overview) while flipping status: 'live'. Reuse analyzeFields(DIST_DB_PATH) and slop-dynamics.ts directly inside build-time apps/playground/src/data/builders/corpora.ts over read-only bun:sqlite (closed in finally), emitting ONE dictionary-interned static slice apps/playground/src/data/generated/corpora.json (simulated 193,604 B, <= 256,000 B, zero extra public shards). Represent CORE's 16,260 providers via ALL 158 v_core_provider_concentration country rollups (sum = 16,260) PLUS a deterministic top-150 directory (all 21/21 hubs incl. all 13/13 API v3 stats-enriched hubs + top 129 ROR+OpenDOAR+Geo repos, badged 150 shown of 16,260) alongside 335/335 Scolary tools.",
+      "Ship sharded static JSON files for all 16,260 raw CORE rows (unnecessary payload bloat when ROADMAP.md explicitly requests aggregated/top-N CORE explorer and 193.6 KB fits single-slice with 62.4 KB headroom).",
+      "Duplicate analyzeFields() OLS/Spearman math inside corpora.ts or add a new SQL view #87 in db-builder.ts."
+    ],
+    "recommended_option": "(Recommended) Keep packages/cli/src/db-builder.ts untouched (86 SQL / 87 JSON views) and keep LENSES[4] (05-corpora) primaryViews[0] === 'v_corpus_universe' (37 rows stable in Overview) while flipping status: 'live'. Reuse analyzeFields(DIST_DB_PATH) and slop-dynamics.ts directly inside build-time apps/playground/src/data/builders/corpora.ts over read-only bun:sqlite (closed in finally), emitting ONE dictionary-interned static slice apps/playground/src/data/generated/corpora.json (simulated 193,604 B, <= 256,000 B, zero extra public shards). Represent CORE's 16,260 providers via ALL 158 v_core_provider_concentration country rollups (sum = 16,260) PLUS a deterministic top-150 directory (all 21/21 hubs incl. all 13/13 API v3 stats-enriched hubs + top 129 ROR+OpenDOAR+Geo repos, badged 150 shown of 16,260) alongside 335/335 Scolary tools.",
+    "chosen_option": "(Recommended) Keep packages/cli/src/db-builder.ts untouched (86 SQL / 87 JSON views) and keep LENSES[4] (05-corpora) primaryViews[0] === 'v_corpus_universe' (37 rows stable in Overview) while flipping status: 'live'. Reuse analyzeFields(DIST_DB_PATH) and slop-dynamics.ts directly inside build-time apps/playground/src/data/builders/corpora.ts over read-only bun:sqlite (closed in finally), emitting ONE dictionary-interned static slice apps/playground/src/data/generated/corpora.json (simulated 193,604 B, <= 256,000 B, zero extra public shards). Represent CORE's 16,260 providers via ALL 158 v_core_provider_concentration country rollups (sum = 16,260) PLUS a deterministic top-150 directory (all 21/21 hubs incl. all 13/13 API v3 stats-enriched hubs + top 129 ROR+OpenDOAR+Geo repos, badged 150 shown of 16,260) alongside 335/335 Scolary tools.",
+    "rationale": "Single-slice dictionary interning keeps initial route paint atomic and offline-portable (75.6% of 256,000 B with zero extra network fetches), directly reuses canonical analyzeFields() & slop-dynamics.ts math with zero formula drift, preserves primaryViews[0] stability in Overview (37 rows), and honors db-builder.ts's locked 86/87 view count.",
+    "reversibility": "moderate",
+    "affected_files": [
+      "apps/playground/src/data/builders/corpora.ts",
+      "apps/playground/scripts/build-data.ts",
+      "apps/playground/src/config/lenses.ts"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P12.06",
+    "phase": 12,
+    "recorded_at": "2026-12-31T09:50:30Z",
+    "question_id": "P12.06-Q2",
+    "topic": "Non-Overlapping Global Token Envelope, Mixed-Horizon Deal Accounting & Multi-Granularity Time-Series Separation",
+    "question": "How should corpora.ts and corpora-engine.ts prevent double-counting between the 37-row source catalog and overlap-free envelope, prevent pooling mixed-horizon licensing/settlement dollars, and prevent mixing monthly/quarterly/annual cadences on the same chart axis?",
+    "options": [
+      "(Recommended) Enforce 3 strict accounting invariants: (1) keep the overlap-free analyzeFields() envelope (69.29T Wave 1 [30.88T = 44.57% open] + 258.0T silos = 327.29T vs. 300T Epoch prior; 20.0T field-attributed / 30.51T source-catalog Wave 2; 7.0T Wave 3) cleanly separated from the non-additive 37-source catalog (preserving honest null tokens on src/base-search, src/scolary-directory, src/wave3-embodied-robotics); (2) never pool mixed-horizon monetized deals — display $1,500M Bartz class settlement (E3, settled_paid), $369M multi-year cumulative (3 E2 deals), and $230M/yr annualized (3 E2 deals) separately, with v_copyright_litigation_timeline booking $1,500M once; and (3) separate cadence series strictly (qaMonthly 143 SO months vs. qaAnnual 70 annual rows excluding 47 redundant SO quarterly rows; botAnnualImperva 2018-2025 vs. botMonthlyCf 2026-01..2026-11 vs. botSnapshots C2PA/protocols/YoY).",
+      "Sum raw training_sources tokens (467.13T) directly into the headline Wave 1 KPI and pool $1,500M + $369M + $230M/yr into a single $2.1B bar."
+    ],
+    "recommended_option": "(Recommended) Enforce 3 strict accounting invariants: (1) keep the overlap-free analyzeFields() envelope (69.29T Wave 1 [30.88T = 44.57% open] + 258.0T silos = 327.29T vs. 300T Epoch prior; 20.0T field-attributed / 30.51T source-catalog Wave 2; 7.0T Wave 3) cleanly separated from the non-additive 37-source catalog (preserving honest null tokens on src/base-search, src/scolary-directory, src/wave3-embodied-robotics); (2) never pool mixed-horizon monetized deals — display $1,500M Bartz class settlement (E3, settled_paid), $369M multi-year cumulative (3 E2 deals), and $230M/yr annualized (3 E2 deals) separately, with v_copyright_litigation_timeline booking $1,500M once; and (3) separate cadence series strictly (qaMonthly 143 SO months vs. qaAnnual 70 annual rows excluding 47 redundant SO quarterly rows; botAnnualImperva 2018-2025 vs. botMonthlyCf 2026-01..2026-11 vs. botSnapshots C2PA/protocols/YoY).",
+    "chosen_option": "(Recommended) Enforce 3 strict accounting invariants: (1) keep the overlap-free analyzeFields() envelope (69.29T Wave 1 [30.88T = 44.57% open] + 258.0T silos = 327.29T vs. 300T Epoch prior; 20.0T field-attributed / 30.51T source-catalog Wave 2; 7.0T Wave 3) cleanly separated from the non-additive 37-source catalog (preserving honest null tokens on src/base-search, src/scolary-directory, src/wave3-embodied-robotics); (2) never pool mixed-horizon monetized deals — display $1,500M Bartz class settlement (E3, settled_paid), $369M multi-year cumulative (3 E2 deals), and $230M/yr annualized (3 E2 deals) separately, with v_copyright_litigation_timeline booking $1,500M once; and (3) separate cadence series strictly (qaMonthly 143 SO months vs. qaAnnual 70 annual rows excluding 47 redundant SO quarterly rows; botAnnualImperva 2018-2025 vs. botMonthlyCf 2026-01..2026-11 vs. botSnapshots C2PA/protocols/YoY).",
+    "rationale": "Eliminates all three classic Ring 1B quantitative pitfalls (overlap double-counting across web/books/prose, stock-vs-flow dollar pooling, and mixed-cadence X-axis distortion) while preserving honest nulls on unmeasured aggregators and embodied robotics telemetry.",
+    "reversibility": "easy",
+    "affected_files": [
+      "apps/playground/src/data/builders/corpora.ts",
+      "apps/playground/src/features/corpora/corpora-engine.ts"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P12.06",
+    "phase": 12,
+    "recorded_at": "2026-12-31T09:50:30Z",
+    "question_id": "P12.06-Q3",
+    "topic": "Metadata-Only Shadow-Library Guardrail, E4 Forensic Quarantine & Zero-Leak Hygiene",
+    "question": "How should Lens 5 render shadow-library supply ceilings, E4 forensic claims, the Feb-2023 epistemic cliff, and source citations while honoring AGENTS.md §4 legal, epistemic, and privacy rules?",
+    "options": [
+      "(Recommended) Render v_book_supply_ceilings strictly as aggregate metadata/token counts with ZERO shadow-domain URLs, mirrors, magnets, torrents, or payload links; badge all 8 E4_EMPIRICAL_FORENSIC rows explicitly as forensic_contested citing Duan et al. (COLM 2024) MIA near-random bounds; surface the Feb 2023 Epistemic Opacity Cliff (16 pre-LLaMA-1 E1 vs. 25 post-LLaMA-1 open-science-only E1, 0 commercial frontier labs); deep-link source_id_citation / source_id references cleanly to /lens/04-timeline?tab=sources&q=<id>; and mechanically verify 0 FORBIDDEN_PATTERNS hits in corpora.json and built /lens/05-corpora assets.",
+      "Display raw metadata_stats_url values verbatim for shadow-library entries or present E4 black-box membership-inference claims alongside E1 exact disclosures without quarantine badges."
+    ],
+    "recommended_option": "(Recommended) Render v_book_supply_ceilings strictly as aggregate metadata/token counts with ZERO shadow-domain URLs, mirrors, magnets, torrents, or payload links; badge all 8 E4_EMPIRICAL_FORENSIC rows explicitly as forensic_contested citing Duan et al. (COLM 2024) MIA near-random bounds; surface the Feb 2023 Epistemic Opacity Cliff (16 pre-LLaMA-1 E1 vs. 25 post-LLaMA-1 open-science-only E1, 0 commercial frontier labs); deep-link source_id_citation / source_id references cleanly to /lens/04-timeline?tab=sources&q=<id>; and mechanically verify 0 FORBIDDEN_PATTERNS hits in corpora.json and built /lens/05-corpora assets.",
+    "chosen_option": "(Recommended) Render v_book_supply_ceilings strictly as aggregate metadata/token counts with ZERO shadow-domain URLs, mirrors, magnets, torrents, or payload links; badge all 8 E4_EMPIRICAL_FORENSIC rows explicitly as forensic_contested citing Duan et al. (COLM 2024) MIA near-random bounds; surface the Feb 2023 Epistemic Opacity Cliff (16 pre-LLaMA-1 E1 vs. 25 post-LLaMA-1 open-science-only E1, 0 commercial frontier labs); deep-link source_id_citation / source_id references cleanly to /lens/04-timeline?tab=sources&q=<id>; and mechanically verify 0 FORBIDDEN_PATTERNS hits in corpora.json and built /lens/05-corpora assets.",
+    "rationale": "Mechanically enforces AGENTS.md §4's metadata-only shadow-library guardrail, prevents conflating contested MIA forensics (E4) with ground-truth disclosures (E1), and connects every evidence row directly to Lens 4's verified source archive.",
+    "reversibility": "easy",
+    "affected_files": [
+      "apps/playground/src/data/builders/corpora.ts",
+      "apps/playground/src/features/corpora/UsageLitigationChart.tsx",
+      "apps/playground/src/features/corpora/CorporaExplorerTabs.tsx",
+      "apps/playground/test/corpora-lens.test.ts"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P12.06",
+    "phase": 12,
+    "recorded_at": "2026-12-31T09:50:30Z",
+    "question_id": "P12.06-Q4",
+    "topic": "5-Band Obsidian Telemetry HUD Layout, 6 Analytical Modules & Copy-Density Contract",
+    "question": "How should /lens/05-corpora organize the 6 required Ring 1B analytical surfaces (Wave 1-3 visualizer, 28-field quadrant plots, open-corpus treemaps, slop/bot/CC/QA trends, E1-E4 + copyright tracker, and CORE/Scolary explorer) inside DESIGN_SYSTEM.md §6.2's 5-band anatomy and §7 copy budgets?",
+    "options": [
+      "(Recommended) Ship apps/playground/src/pages/lens/05-corpora.astro + apps/playground/src/features/corpora/ implementing all 5 bands of DESIGN_SYSTEM.md §6.2 & §7 with CorporaWavesHero.tsx (client:load), CorporaBelowFoldDeck.tsx (client:visible housing FieldQuadrantChart, OpenCorpusTreemapChart, SlopBotAttritionChart, UsageLitigationChart, and 5-tab CorporaExplorerTabs), 4-card KPI strip, and 5-bullet CounterEvidenceDrawer.",
+      "Render all Ring 1B visualizations sequentially as vertical static tables without URL-synced controls, treemaps, or client:visible code-splitting."
+    ],
+    "recommended_option": "(Recommended) Ship apps/playground/src/pages/lens/05-corpora.astro + apps/playground/src/features/corpora/ implementing all 5 bands of DESIGN_SYSTEM.md §6.2 & §7 with CorporaWavesHero.tsx (client:load), CorporaBelowFoldDeck.tsx (client:visible housing FieldQuadrantChart, OpenCorpusTreemapChart, SlopBotAttritionChart, UsageLitigationChart, and 5-tab CorporaExplorerTabs), 4-card KPI strip, and 5-bullet CounterEvidenceDrawer.",
+    "chosen_option": "(Recommended) Ship apps/playground/src/pages/lens/05-corpora.astro + apps/playground/src/features/corpora/ implementing all 5 bands of DESIGN_SYSTEM.md §6.2 & §7 with CorporaWavesHero.tsx (client:load), CorporaBelowFoldDeck.tsx (client:visible housing FieldQuadrantChart, OpenCorpusTreemapChart, SlopBotAttritionChart, UsageLitigationChart, and 5-tab CorporaExplorerTabs), 4-card KPI strip, and 5-bullet CounterEvidenceDrawer.",
+    "rationale": "Matches SPEC.md §15.1 Lens 5 and ROADMAP.md verbatim while keeping hero paint lean (client:load single chart, rest client:visible), zero CLS (min-height), URL-synced state taxonomy (zero global store), and telegraphic zero-fluff copy density.",
+    "reversibility": "easy",
+    "affected_files": [
+      "apps/playground/src/pages/lens/05-corpora.astro",
+      "apps/playground/src/features/corpora/url-state.ts",
+      "apps/playground/src/features/corpora/CorporaWavesHero.tsx",
+      "apps/playground/src/features/corpora/FieldQuadrantChart.tsx",
+      "apps/playground/src/features/corpora/OpenCorpusTreemapChart.tsx",
+      "apps/playground/src/features/corpora/SlopBotAttritionChart.tsx",
+      "apps/playground/src/features/corpora/UsageLitigationChart.tsx",
+      "apps/playground/src/features/corpora/CorporaExplorerTabs.tsx",
+      "apps/playground/src/features/corpora/CorporaBelowFoldDeck.tsx"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P12.06",
+    "phase": 12,
+    "recorded_at": "2026-12-31T09:50:30Z",
+    "question_id": "P12.06-Q5",
+    "topic": "Pure Engine, Live SQLite & analyzeFields() Parity, Budget & Hygiene Test Contract",
+    "question": "Which mechanical automated tests should guard P12.06 against analyzer/SQLite drift, accidental deal-horizon pooling, incomplete CORE aggregation, shadow-library link leaks, and slice budget bloat?",
+    "options": [
+      "(Recommended) Implement pure TS apps/playground/src/features/corpora/corpora-engine.ts (zero React/DOM/SQLite imports) and add apps/playground/test/corpora-lens.test.ts verifying LENSES[4] live/v_corpus_universe at [0], exact live SQLite & analyzeFields()/slop-dynamics.ts parity, unpooled deal-horizon separation, CORE 158-country sum === 16,260 + 21/21 hubs + 13/13 stats-enriched, corpora.json <= 256,000 B in mkdtempSync & live output, 0 FORBIDDEN_PATTERNS hits and 0 shadow-payload URLs, pure corpora-engine.ts filter/sort/treemap unit tests, and zero drift in packages/cli/src/db-builder.ts, DESIGN_SYSTEM.md, data/, packages/, content/, and ../portfolio.",
+      "Rely solely on astro build smoke checks without SQLite/analyzer parity, deal-horizon, or metadata-only hygiene unit tests."
+    ],
+    "recommended_option": "(Recommended) Implement pure TS apps/playground/src/features/corpora/corpora-engine.ts (zero React/DOM/SQLite imports) and add apps/playground/test/corpora-lens.test.ts verifying LENSES[4] live/v_corpus_universe at [0], exact live SQLite & analyzeFields()/slop-dynamics.ts parity, unpooled deal-horizon separation, CORE 158-country sum === 16,260 + 21/21 hubs + 13/13 stats-enriched, corpora.json <= 256,000 B in mkdtempSync & live output, 0 FORBIDDEN_PATTERNS hits and 0 shadow-payload URLs, pure corpora-engine.ts filter/sort/treemap unit tests, and zero drift in packages/cli/src/db-builder.ts, DESIGN_SYSTEM.md, data/, packages/, content/, and ../portfolio.",
+    "chosen_option": "(Recommended) Implement pure TS apps/playground/src/features/corpora/corpora-engine.ts (zero React/DOM/SQLite imports) and add apps/playground/test/corpora-lens.test.ts verifying LENSES[4] live/v_corpus_universe at [0], exact live SQLite & analyzeFields()/slop-dynamics.ts parity, unpooled deal-horizon separation, CORE 158-country sum === 16,260 + 21/21 hubs + 13/13 stats-enriched, corpora.json <= 256,000 B in mkdtempSync & live output, 0 FORBIDDEN_PATTERNS hits and 0 shadow-payload URLs, pure corpora-engine.ts filter/sort/treemap unit tests, and zero drift in packages/cli/src/db-builder.ts, DESIGN_SYSTEM.md, data/, packages/, content/, and ../portfolio.",
+    "rationale": "Locks every scientific, legal, accounting, and payload-budget invariant mechanically in CI across future edits to Ring 1B or the observatory shell.",
+    "reversibility": "easy",
+    "affected_files": [
+      "apps/playground/src/features/corpora/corpora-engine.ts",
+      "apps/playground/test/corpora-lens.test.ts",
+      "ROADMAP.md"
+    ],
+    "user_override_applied": false
   }
 ]
