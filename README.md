@@ -103,7 +103,7 @@ bun run query "SELECT id, name, rlvr_verifiability_score_1_5 FROM v_field_capabi
 
 ## Technical Stack
 
-- **Data & Observatory Runtime (`Bun` + `TypeScript`)**: Zod v4 canonical schemas (`data/` YAML & append-only JSONL) → compiled `bun:sqlite` (FTS5) + Parquet exports → CLI query/audit tools + static **Astro Starlight & React 19** 15-lens interactive observatory.
+- **Data & Observatory Runtime (`Bun` + `TypeScript`)**: Zod v4 canonical schemas (`data/` YAML & append-only JSONL) → compiled `bun:sqlite` (FTS5) + Parquet exports → CLI query/audit tools + static custom **Astro 5 + React 19 + Tailwind v4/daisyUI v5 + Apache ECharts** Obsidian Telemetry HUD 15-lens observatory (`apps/playground/DESIGN_SYSTEM.md`).
 - **Statistical Reproduction Layer (`Python` `uv` + `Quarto`)**: Read-only consumer of exported SQLite/Parquet views running Bayesian IRT (`PyMC`/`ArviZ`), structural-break changepoint tests, mixed-effects variance decomposition, cliometric regressions, and Brier/log-loss calibration scripts for publication-ready PDF/SVG figures and LaTeX tables.
 - **Zero-Secret Core**: Every core sync, validation, database build, and statistical script runs strictly on free, open upstream datasets; optional `.env` adapters are gated cleanly for extended enrichment.
 

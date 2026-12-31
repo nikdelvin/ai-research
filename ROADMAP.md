@@ -21,7 +21,7 @@
 | **Phase 9** | Ring 3D — *Neurochemical Drives, Performative Niche Construction & Evolutionary Power Equilibria* (**Paper IX**) | `P9.01`–`P9.06` (6) | 6 / 6 | **Complete (Zero-Gap Convergence W1–W4 Complete)** |
 | **Phase 10** | Ring 2C — *History of Software, Distribution Regimes & Digital Ownership Erosion (`1948–2026+`)* (**Paper X**) | `P10.01`–`P10.10` (10) | 10 / 10 | **Complete (Zero-Gap Convergence W1–W4 Complete)** |
 | **Phase 11** | Ring 2D — *AI-Era "SaaS Apocalypse", Marginal-Code Collapse & 2026–2031 Post-AI Product Architecture* (**Paper XI**) | `P11.01`–`P11.09` (9) | 9 / 9 | **Complete (Zero-Gap Convergence W1–W4 Complete)** |
-| **Phase 12** | **15-Lens** Interactive Scientific Report & Segregated Stats Observatory (Astro Starlight + React 19 + Tailwind/daisyUI + Apache ECharts; `0` CW, `max 2` RT) | `P12.01`–`P12.16` (16) | 0 / 16 | Pending |
+| **Phase 12** | **15-Lens** Interactive Scientific Report & Segregated Stats Observatory (Custom Astro 5 HUD + React 19 + Tailwind v4/daisyUI v5 + Apache ECharts; `0` CW, `max 2` RT) | `P12.01`–`P12.16` (16) | 0 / 16 | Pending |
 | **Phase 13** | Python (`uv`/PyMC) Publication SVG Figures, **13-Paper** Quarto Monograph Program, CLI Expansion, Final Pre-Squash Audit & Public Release Gate | `P13.01`–`P13.29` (29) | 0 / 29 | Pending |
 | **Total** | **Full Concentric 13-Paper & 15-Lens Program** | **160 Atomic Steps** | **115 / 160** | **Phases 0–11 Complete · Phase 11 Red-Team Next** |
 
@@ -792,87 +792,87 @@ To start any step in a fresh session, copy the matching prompt from [STEP_PROMPT
 
 ## Phase 12 — 15-Lens Interactive Scientific Report & Segregated Stats Observatory (16 Steps)
 
-> **Phase 12 QA Profile**: Pure stats segregation & UI rendering over already-converged Phases `0–11` canonical tables (`dist/ai-research.sqlite`, `dist/views/*.json`). **Skips Convergence Waves `W1–W4`** (`0` ticks) and runs **`CHECKPOINT_1 → REDTEAM (max 2 rounds) → CHECKPOINT_2`** so all `16/16` observatory steps complete inside current weekly quota.
+> **Phase 12 QA Profile & UI Spec**: Pure stats segregation & UI rendering over already-converged Phases `0–11` canonical tables (`dist/ai-research.sqlite`, `dist/views/*.json`), governed verbatim by **[apps/playground/DESIGN_SYSTEM.md](./apps/playground/DESIGN_SYSTEM.md)** (Obsidian Telemetry HUD, hybrid `/` + `15` `/lens/*` Astro 5 `<ClientRouter />` routes, `<= 250 KB/route` build-time JSON slices). **Skips Convergence Waves `W1–W4`** (`0` ticks) and runs **`CHECKPOINT_1 → REDTEAM (max 2 rounds) → CHECKPOINT_2`** so all `16/16` observatory steps complete inside current weekly quota.
 
-- [ ] **`P12.01`** `[UI]` **Scaffold Astro Starlight + React 19 + Tailwind/daisyUI + Apache ECharts Observatory Shell, Shared Scientific Chart Kit & Static `dist/views/*.json` Pipeline (`apps/playground/`)**
+- [ ] **`P12.01`** `[UI]` **Scaffold Custom Astro 5 Obsidian Telemetry HUD Shell, React 19 + Tailwind v4/daisyUI v5 (`obsidian-hud`), Shared Apache ECharts Kit & Build-Time JSON Pipeline (`apps/playground/`)**
   - **Depends On**: `P1.01`, `P2.15`, `P11.09`
-  - **Target Files**: `apps/playground/`, `package.json`
-  - **Objective & Gate**: Static-deployable Astro Starlight + React 19 + Tailwind/daisyUI + Apache ECharts (`echarts`) shell with shared scientific chart wrappers (responsive resize, zoom, PNG export, error/suspense boundaries, URL-synced filters) reading pre-compiled `dist/views/*.json` and `content/` collections with zero backend runtime dependency.
+  - **Target Files**: `apps/playground/`, `apps/playground/DESIGN_SYSTEM.md`, `package.json`
+  - **Objective & Gate**: Static-deployable custom **Astro 5** (`<ClientRouter />` View Transitions + `data-astro-prefetch`, NO Starlight docs template) + React 19 + Tailwind v4 + daisyUI v5 (`obsidian-hud` theme) + Apache ECharts (`echarts`) shell matching `apps/playground/DESIGN_SYSTEM.md`: Executive Overview (`/`), collapsible Ring-grouped left HUD rail (`transition:persist`), top telemetry bar w/ `Cmd+K` quick-jump, `Outfit` + `JetBrains Mono` fonts, `.border-fade-*` / `.floating-underline` / `.hud-scan-grid` / `.hud-chroma` primitives, shared `HudChart` wrapper (ResizeObserver, ErrorBoundary, PNG/CSV export), and build-time aggregator enforcing `<= 250 KB/route` compact JSON slices from `dist/views/*.json` with zero backend runtime dependency.
 
-- [ ] **`P12.02`** `[UI+STATS]` **Build Lens 1 — Progress, Epochs & 4-Factor Growth Explorer**
+- [ ] **`P12.02`** `[UI+STATS]` **Build Lens 1 (`/lens/01-progress`) — Progress, Epochs & 4-Factor Growth Explorer**
   - **Depends On**: `P12.01`, `P2.15`
-  - **Target Files**: `apps/playground/src/features/progress/`, `packages/cli/src/db-builder.ts`
-  - **Objective & Gate**: Segregated Ring 1A chart-ready JSON views + interactive Apache ECharts capability curves (ECI/evals), epoch structural-break markers, METR 50%/80% time horizons, saturation waves, and biological baseline comparison.
+  - **Target Files**: `apps/playground/src/features/progress/`, `apps/playground/src/pages/lens/01-progress.astro`, `apps/playground/src/data/builders/progress.ts`, `packages/cli/src/db-builder.ts`
+  - **Objective & Gate**: Segregated Ring 1A `<= 250 KB` build-time JSON slice + 5-band Obsidian Telemetry HUD page (`DESIGN_SYSTEM.md`) with interactive Apache ECharts capability curves (ECI/evals), epoch structural-break markers, METR 50%/80% time horizons, saturation waves, and biological baseline comparison.
 
-- [ ] **`P12.03`** `[UI+STATS]` **Build Lens 2 — Model Lineage Tree & Side-by-Side Diff**
+- [ ] **`P12.03`** `[UI+STATS]` **Build Lens 2 (`/lens/02-lineage`) — Model Lineage Tree & Side-by-Side Diff**
   - **Depends On**: `P12.01`, `P4.01`, `P4.02`
-  - **Target Files**: `apps/playground/src/features/lineage/`
-  - **Objective & Gate**: Interactive 2017–2026+ genealogy tree + URL-synced side-by-side comparison of architecture, active/total params, effective context, openness, and harness-matched evals.
+  - **Target Files**: `apps/playground/src/features/lineage/`, `apps/playground/src/pages/lens/02-lineage.astro`, `apps/playground/src/data/builders/lineage.ts`
+  - **Objective & Gate**: Segregated `<= 250 KB` slice + 5-band Obsidian Telemetry HUD page (`DESIGN_SYSTEM.md`) with interactive 2017–2026+ genealogy tree and URL-synced side-by-side comparison of architecture, active/total params, effective context, openness, and harness-matched evals.
 
-- [ ] **`P12.04`** `[UI+STATS]` **Build Lens 3 — Economics, Compute-Normalized Pareto & 3-Stage Proliferation Lag**
+- [ ] **`P12.04`** `[UI+STATS]` **Build Lens 3 (`/lens/03-economics`) — Economics, Compute-Normalized Pareto & 3-Stage Proliferation Lag**
   - **Depends On**: `P12.01`, `P2.06`, `P2.09`
-  - **Target Files**: `apps/playground/src/features/economics/`
-  - **Objective & Gate**: Score vs. `$/task` & FLOPs/task Pareto frontiers, Cost-for-Constant-Capability deflation, blended `$/M` vs. throughput/TTFT, and Closed → Open → Consumer-Hardware proliferation lag charts.
+  - **Target Files**: `apps/playground/src/features/economics/`, `apps/playground/src/pages/lens/03-economics.astro`, `apps/playground/src/data/builders/economics.ts`
+  - **Objective & Gate**: Segregated `<= 250 KB` slice + 5-band Obsidian Telemetry HUD page (`DESIGN_SYSTEM.md`) with Score vs. `$/task` & FLOPs/task Pareto frontiers, Cost-for-Constant-Capability deflation, blended `$/M` vs. throughput/TTFT, and Closed → Open → Consumer-Hardware proliferation lag charts.
 
-- [ ] **`P12.05`** `[UI+STATS]` **Build Lens 4 — Primary Source & Unified Timeline Reader**
+- [ ] **`P12.05`** `[UI+STATS]` **Build Lens 4 (`/lens/04-timeline`) — Primary Source & Unified Timeline Reader**
   - **Depends On**: `P12.01`, `P2.14`
-  - **Target Files**: `apps/playground/src/features/timeline/`
-  - **Objective & Gate**: Searchable, filterable timeline uniting all `4,177+` primary papers, open model cards, proprietary blog digests, court dockets, SEC filings, and milestones linked to models, fields, figures, and blockers.
+  - **Target Files**: `apps/playground/src/features/timeline/`, `apps/playground/src/pages/lens/04-timeline.astro`, `apps/playground/src/data/builders/timeline.ts`
+  - **Objective & Gate**: Segregated `<= 250 KB` slice (+ paged/compact index) + 5-band Obsidian Telemetry HUD page (`DESIGN_SYSTEM.md`) with searchable, filterable `.time-line` reader uniting all `4,177+` primary papers, open model cards, proprietary blog digests, court dockets, SEC filings, and milestones linked to models, fields, figures, and blockers.
 
-- [ ] **`P12.06`** `[UI+STATS]` **Build Lens 5 — Training Data Universe, Copyright Moats, CORE/Scolary Explorer & Scientific Field Atlas**
+- [ ] **`P12.06`** `[UI+STATS]` **Build Lens 5 (`/lens/05-corpora`) — Training Data Universe, Copyright Moats, CORE/Scolary Explorer & Scientific Field Atlas**
   - **Depends On**: `P12.01`, `P3.10`, `P3.11`, `P3.12`, `P3.13`
-  - **Target Files**: `apps/playground/src/features/corpora/`
-  - **Objective & Gate**: Wave 1–3 visualizer, searchable CORE 16,260 & Scolary sub-provider tables, open-corpus treemaps, E1–E5 usage evidence & copyright litigation moat tracker, AI-Slopification/bot-traffic trends, and 28-field Token × Formalization × RLVR quadrant plots.
+  - **Target Files**: `apps/playground/src/features/corpora/`, `apps/playground/src/pages/lens/05-corpora.astro`, `apps/playground/src/data/builders/corpora.ts`
+  - **Objective & Gate**: Segregated `<= 250 KB` slice + 5-band Obsidian Telemetry HUD page (`DESIGN_SYSTEM.md`) with Wave 1–3 visualizer, searchable CORE 16,260 (aggregated/top-N) & Scolary sub-provider tables, open-corpus treemaps, E1–E5 usage evidence & copyright litigation moat tracker, AI-Slopification/bot-traffic trends, and 28-field Token × Formalization × RLVR quadrant plots.
 
-- [ ] **`P12.07`** `[UI+STATS]` **Build Lens 6 — Infrastructure, SPOF Supply Chain, Forensic SPVs/Private Credit/Equity Cycles, China Parallel Stack & Long-Durée Geopolitics**
+- [ ] **`P12.07`** `[UI+STATS]` **Build Lens 6 (`/lens/06-macro`) — Infrastructure, SPOF Supply Chain, Forensic SPVs/Private Credit/Equity Cycles, China Parallel Stack & Long-Durée Geopolitics**
   - **Depends On**: `P12.01`, `P4.11`, `P4.13`, `P4.14`, `P4.15`, `P4.16`, `P4.17`, `P4.22`, `P4.23`, `P7.04`, `P7.06`
-  - **Target Files**: `apps/playground/src/features/macro/`
-  - **Objective & Gate**: Interactive sub-tabs: (a) Data Centers, Grid Queues & 19-Node Hardware SPOF DAG, (b) Re-Consolidated SPV/Private-Credit Ledger, Circular Financing Graph, Empirical GPU Spot-Price Salvage Decay, Reverse-Acquihire/SBC Forensics, NVIDIA Customer Concentration, Quarterly Shareholder CapEx-Reaction, Shiller CAPE & 1840–2025 Bubble Overlay, (c) Long-Durée Debt/Demographics/Defense Floor, China Parallel Silicon/Open-Weight Margin Stack & Metascience TFP.
+  - **Target Files**: `apps/playground/src/features/macro/`, `apps/playground/src/pages/lens/06-macro.astro`, `apps/playground/src/data/builders/macro.ts`
+  - **Objective & Gate**: Segregated `<= 250 KB` slice + 5-band Obsidian Telemetry HUD page (`DESIGN_SYSTEM.md`) with interactive sub-tabs: (a) Data Centers, Grid Queues & 19-Node Hardware SPOF DAG, (b) Re-Consolidated SPV/Private-Credit Ledger, Circular Financing Graph, Empirical GPU Spot-Price Salvage Decay, Reverse-Acquihire/SBC Forensics, NVIDIA Customer Concentration, Quarterly Shareholder CapEx-Reaction, Shiller CAPE & 1840–2025 Bubble Overlay, (c) Long-Durée Debt/Demographics/Defense Floor, China Parallel Silicon/Open-Weight Margin Stack & Metascience TFP.
 
-- [ ] **`P12.08`** `[UI+STATS]` **Build Lens 7 — 13 Structural Bottlenecks, 6-Domain AI Security Matrix, 5-Regime Trajectories (`2025–2040+`) & Lab Claim Reality-Check**
+- [ ] **`P12.08`** `[UI+STATS]` **Build Lens 7 (`/lens/07-trajectories`) — 13 Structural Bottlenecks, 6-Domain AI Security Matrix, 5-Regime Trajectories (`2025–2040+`) & Lab Claim Reality-Check**
   - **Depends On**: `P12.01`, `P4.25`, `P4.26`, `P4.27`, `P4.28`, `P4.29`, `P4.30`, `P4.31`, `P4.32`, `P5.09`, `P8.06`, `P9.06`, `P11.09`
-  - **Target Files**: `apps/playground/src/features/trajectories/`
-  - **Objective & Gate**: Interactive 13-blocker tracker, 6-domain AI Security & Threat Audit matrix (`security-audits.jsonl`), 5-Regime (A–E) bidirectional falsification scorecard, `Δ_hype` & Selective Reporting Bias dashboard, and Brier-scored `174`-forecast calibration leaderboard across all `12` domains.
+  - **Target Files**: `apps/playground/src/features/trajectories/`, `apps/playground/src/pages/lens/07-trajectories.astro`, `apps/playground/src/data/builders/trajectories.ts`
+  - **Objective & Gate**: Segregated `<= 250 KB` slice + 5-band Obsidian Telemetry HUD page (`DESIGN_SYSTEM.md`) with interactive 13-blocker tracker, 6-domain AI Security & Threat Audit matrix (`security-audits.jsonl`), 5-Regime (A–E) bidirectional falsification scorecard, `Δ_hype` & Selective Reporting Bias dashboard, and Brier-scored `174`-forecast calibration leaderboard across all `12` domains.
 
-- [ ] **`P12.09`** `[UI+STATS]` **Build Lens 8 — Robotics, Embodied AI & Repetitive-Workspace Replacement Atlas**
+- [ ] **`P12.09`** `[UI+STATS]` **Build Lens 8 (`/lens/08-robotics`) — Robotics, Embodied AI & Repetitive-Workspace Replacement Atlas**
   - **Depends On**: `P12.01`, `P5.03`, `P5.07`, `P5.08`, `P5.09`
-  - **Target Files**: `apps/playground/src/features/robotics/`
-  - **Objective & Gate**: Interactive IFR industrial vs. humanoid scaling comparator (highlighting Tesla Optimus `20k/week` vs. audited shipments & robotics hardware SPOFs), VLA teleop-data tracker, interactive robot-FTE TCO vs. regional wage breakeven calculator (`US/China/EU/Japan-Korea`), 8-sector O*NET replacement S-curve explorer, and Dual-Front unemployment scenario simulator.
+  - **Target Files**: `apps/playground/src/features/robotics/`, `apps/playground/src/pages/lens/08-robotics.astro`, `apps/playground/src/data/builders/robotics.ts`
+  - **Objective & Gate**: Segregated `<= 250 KB` slice + 5-band Obsidian Telemetry HUD page (`DESIGN_SYSTEM.md`) with interactive IFR industrial vs. humanoid scaling comparator (highlighting Tesla Optimus `20k/week` vs. audited shipments & robotics hardware SPOFs), VLA teleop-data tracker, interactive robot-FTE TCO vs. regional wage breakeven calculator (`US/China/EU/Japan-Korea`), 8-sector O*NET replacement S-curve explorer, and Dual-Front unemployment scenario simulator.
 
-- [ ] **`P12.10`** `[UI+STATS]` **Build Lens 9 — *Figures Behind*: Biographies, Worldview Shifts & Power/Schism Network**
+- [ ] **`P12.10`** `[UI+STATS]` **Build Lens 9 (`/lens/09-people`) — *Figures Behind*: Biographies, Worldview Shifts & Power/Schism Network**
   - **Depends On**: `P12.01`, `P6.04`, `P6.05`, `P6.06`
-  - **Target Files**: `apps/playground/src/features/people/`
-  - **Objective & Gate**: Interactive force-directed mentor/co-founder/boardroom-schism & capital-brokerage network graph across all 7 decision-maker cohorts, searchable Goldwater-Rule documentary psychobiography dossiers, and longitudinal stated-vs-revealed-preference stance-shift timeline.
+  - **Target Files**: `apps/playground/src/features/people/`, `apps/playground/src/pages/lens/09-people.astro`, `apps/playground/src/data/builders/people.ts`
+  - **Objective & Gate**: Segregated `<= 250 KB` slice + 5-band Obsidian Telemetry HUD page (`DESIGN_SYSTEM.md`) with interactive ECharts force-directed mentor/co-founder/boardroom-schism & capital-brokerage network graph across all 7 decision-maker cohorts, searchable Goldwater-Rule documentary psychobiography dossiers, and longitudinal stated-vs-revealed-preference stance-shift timeline.
 
-- [ ] **`P12.11`** `[UI+STATS]` **Build Lens 10 — *Brain Modularity, Evolutionary Recency & Human–AI Cognitive Bandwidth Atlas* (Paper VIII)**
+- [ ] **`P12.11`** `[UI+STATS]` **Build Lens 10 (`/lens/10-cognition`) — *Brain Modularity, Evolutionary Recency & Human–AI Cognitive Bandwidth Atlas* (Paper VIII)**
   - **Depends On**: `P12.01`, `P8.05`, `P8.06`
-  - **Target Files**: `apps/playground/src/features/cognition/`
-  - **Objective & Gate**: Interactive evolutionary-onset vs. symbolic-bandwidth comparator across modular neural subsystems (`brain_subsystems`), human WPM/`bits/s` vs. frontier LLM generation/context ratios (`human_ai_bandwidth`), Genomic Bottleneck vs. Neuronal Recycling diagram, and cognitive-prosthetic synergy-vs-atrophy RCT explorer.
+  - **Target Files**: `apps/playground/src/features/cognition/`, `apps/playground/src/pages/lens/10-cognition.astro`, `apps/playground/src/data/builders/cognition.ts`
+  - **Objective & Gate**: Segregated `<= 250 KB` slice + 5-band Obsidian Telemetry HUD page (`DESIGN_SYSTEM.md`) with interactive evolutionary-onset vs. symbolic-bandwidth comparator across modular neural subsystems (`brain_subsystems`), human WPM/`bits/s` vs. frontier LLM generation/context ratios (`human_ai_bandwidth`), Genomic Bottleneck vs. Neuronal Recycling diagram, and cognitive-prosthetic synergy-vs-atrophy RCT explorer.
 
-- [ ] **`P12.12`** `[UI+STATS]` **Build Lens 11 — *Neurochemical Drives, Performative Niche Construction & Power-vs-Altruism ESS Simulator* (Paper IX)**
+- [ ] **`P12.12`** `[UI+STATS]` **Build Lens 11 (`/lens/11-evolutionary`) — *Neurochemical Drives, Performative Niche Construction & Power-vs-Altruism ESS Simulator* (Paper IX)**
   - **Depends On**: `P12.01`, `P9.05`, `P9.06`
-  - **Target Files**: `apps/playground/src/features/evolutionary/`
-  - **Objective & Gate**: Interactive neuromodulatory drive-loop reference (`neuromodulatory_loops` with myth-correction toggles), filterable `niche_construction_equilibria` case ledger, and client-side replicator-dynamics simulator exploring Power-ESS lock-in vs. Nowak/Ostrom/open-weight cooperative-escape thresholds.
+  - **Target Files**: `apps/playground/src/features/evolutionary/`, `apps/playground/src/pages/lens/11-evolutionary.astro`, `apps/playground/src/data/builders/evolutionary.ts`
+  - **Objective & Gate**: Segregated `<= 250 KB` slice + 5-band Obsidian Telemetry HUD page (`DESIGN_SYSTEM.md`) with interactive neuromodulatory drive-loop reference (`neuromodulatory_loops` with myth-correction toggles), filterable `niche_construction_equilibria` case ledger, and client-side replicator-dynamics simulator exploring Power-ESS lock-in vs. Nowak/Ostrom/open-weight cooperative-escape thresholds.
 
-- [ ] **`P12.13`** `[UI+STATS]` **Build Lens 12 — *History of Software, Survival Curves & Digital Ownership Erosion Atlas* (Paper X)**
+- [ ] **`P12.13`** `[UI+STATS]` **Build Lens 12 (`/lens/12-software-history`) — *History of Software, Survival Curves & Digital Ownership Erosion Atlas* (Paper X)**
   - **Depends On**: `P12.01`, `P10.09`, `P10.10`
-  - **Target Files**: `apps/playground/src/features/software-history/`
-  - **Objective & Gate**: Interactive 1948–2026+ multi-registry software supply timeline, filterable `296`-product survival/monetization cohort (`4` segments), Kaplan-Meier survival curves, perpetual-to-subscription transition flow, and digital-ownership revocation & statutory tracker.
+  - **Target Files**: `apps/playground/src/features/software-history/`, `apps/playground/src/pages/lens/12-software-history.astro`, `apps/playground/src/data/builders/software-history.ts`
+  - **Objective & Gate**: Segregated `<= 250 KB` slice + 5-band Obsidian Telemetry HUD page (`DESIGN_SYSTEM.md`) with interactive 1948–2026+ multi-registry software supply timeline, filterable `296`-product survival/monetization cohort (`4` segments), Kaplan-Meier survival curves, perpetual-to-subscription transition flow, and digital-ownership revocation & statutory tracker.
 
-- [ ] **`P12.14`** `[UI+STATS]` **Build Lens 13 — *AI SaaS Apocalypse Forensics & 2026–2031 Post-AI Product Archetype Lab* (Paper XI)**
+- [ ] **`P12.14`** `[UI+STATS]` **Build Lens 13 (`/lens/13-saas-apocalypse`) — *AI SaaS Apocalypse Forensics & 2026–2031 Post-AI Product Archetype Lab* (Paper XI)**
   - **Depends On**: `P12.01`, `P11.08`, `P11.09`
-  - **Target Files**: `apps/playground/src/features/saas-apocalypse/`
-  - **Objective & Gate**: Interactive public SaaS NDR / EV-NTM / CAC / Rule-of-40 panel explorer, seat-to-usage/outcome pricing pivot timeline, AI micro-SaaS oversupply tracker, and client-side weight-slider scorer across the `9` `2026–2031` post-AI product archetypes (incl. thin-wrapper control).
+  - **Target Files**: `apps/playground/src/features/saas-apocalypse/`, `apps/playground/src/pages/lens/13-saas-apocalypse.astro`, `apps/playground/src/data/builders/saas-apocalypse.ts`
+  - **Objective & Gate**: Segregated `<= 250 KB` slice + 5-band Obsidian Telemetry HUD page (`DESIGN_SYSTEM.md`) with interactive public SaaS NDR / EV-NTM / CAC / Rule-of-40 panel explorer, seat-to-usage/outcome pricing pivot timeline, AI micro-SaaS oversupply tracker, and client-side weight-slider scorer across the `9` `2026–2031` post-AI product archetypes (incl. thin-wrapper control).
 
-- [ ] **`P12.15`** `[UI+STATS]` **Build Lens 14 — Executive Cross-Domain Synthesis, Causal Feedback-Loop Graph & Master Findings Ledger (*Paper XII*)**
+- [ ] **`P12.15`** `[UI+STATS]` **Build Lens 14 (`/lens/14-synthesis`) — Executive Cross-Domain Synthesis, Causal Feedback-Loop Graph & Master Findings Ledger (*Paper XII*)**
   - **Depends On**: `P12.01`, `P2.15`, `P3.11`, `P4.32`, `P5.09`, `P6.06`, `P7.06`, `P8.06`, `P9.06`, `P10.10`, `P11.09`
-  - **Target Files**: `packages/cli/src/synthesis.ts`, `packages/cli/src/index.ts`, `data/synthesis/mechanisms.yaml`, `data/synthesis/findings.jsonl`, `apps/playground/src/features/synthesis/`
-  - **Objective & Gate**: Build deterministic Bun/TS cross-ring synthesis engine (`bun run synthesis`) syncing typed feedback-loop sensitivities (`mechanisms.yaml`) and verified `E1–E5` empirical laws/paradoxes/falsified myths (`findings.jsonl`), computing joint Regime `A–E` Bayesian posterior odds, and rendering the interactive Lens 14 causal feedback-loop DAG + master findings scorecard linking Lenses `1–13`.
+  - **Target Files**: `packages/cli/src/synthesis.ts`, `packages/cli/src/index.ts`, `data/synthesis/mechanisms.yaml`, `data/synthesis/findings.jsonl`, `apps/playground/src/features/synthesis/`, `apps/playground/src/pages/lens/14-synthesis.astro`, `apps/playground/src/data/builders/synthesis.ts`
+  - **Objective & Gate**: Build deterministic Bun/TS cross-ring synthesis engine (`bun run synthesis`) syncing typed feedback-loop sensitivities (`mechanisms.yaml`) and verified `E1–E5` empirical laws/paradoxes/falsified myths (`findings.jsonl`), computing joint Regime `A–E` Bayesian posterior odds, and rendering the `<= 250 KB` 5-band Obsidian Telemetry HUD (`DESIGN_SYSTEM.md`) Lens 14 causal feedback-loop DAG + master findings scorecard linking Lenses `1–13`.
 
-- [ ] **`P12.16`** `[UI+STATS]` **Build Lens 15 — *Research Methodology, Active-Time/Weekly-Quota Telemetry & Quality-Assurance Audit* (*Paper XIII*) & Production Static Build Gate**
+- [ ] **`P12.16`** `[UI+STATS]` **Build Lens 15 (`/lens/15-methodology`) — *Research Methodology, Active-Time/Weekly-Quota Telemetry & Quality-Assurance Audit* (*Paper XIII*) & Production Static Build Gate**
   - **Depends On**: `P12.01`, `P12.15`
-  - **Target Files**: `packages/pipeline/src/methodology-telemetry.ts`, `packages/cli/src/methodology-audit.ts`, `packages/cli/src/db-builder.ts`, `packages/cli/src/index.ts`, `data/methodology/sessions.jsonl`, `data/methodology/phase-metrics.jsonl`, `data/methodology/decisions.yaml`, `data/methodology/quality-audits.jsonl`, `apps/playground/src/features/methodology/`
-  - **Objective & Gate**: Run `bun run extract:methodology --write --freeze phase12_initial` (appending `P9.06–P12.15` ticks & live `.cache/phase-runner/quota-log.jsonl` `observed_gate_delta` rows), populate `decisions.yaml` (`SPEC v1.0 → v1.10+`) & `quality-audits.jsonl`, add `v_methodology_quality_audits` + deterministic `bun run analyze:methodology`, build Lens 15 dashboard (active vs. idle `60s`/`180s`/`300s`, hybrid weekly quota, tokens/cost proxy, PRISMA/SHA funnel & red-team defect decay), certify zero-PII enforcement, and pass full static production build of `apps/playground/`.
+  - **Target Files**: `packages/pipeline/src/methodology-telemetry.ts`, `packages/cli/src/methodology-audit.ts`, `packages/cli/src/db-builder.ts`, `packages/cli/src/index.ts`, `data/methodology/sessions.jsonl`, `data/methodology/phase-metrics.jsonl`, `data/methodology/decisions.yaml`, `data/methodology/quality-audits.jsonl`, `apps/playground/src/features/methodology/`, `apps/playground/src/pages/lens/15-methodology.astro`, `apps/playground/src/data/builders/methodology.ts`
+  - **Objective & Gate**: Run `bun run extract:methodology --write --freeze phase12_initial` (appending `P9.06–P12.15` ticks & live `.cache/phase-runner/quota-log.jsonl` `observed_gate_delta` rows), populate `decisions.yaml` (`SPEC v1.0 → v1.10+`) & `quality-audits.jsonl`, add `v_methodology_quality_audits` + deterministic `bun run analyze:methodology`, build the `<= 250 KB` 5-band Obsidian Telemetry HUD (`DESIGN_SYSTEM.md`) Lens 15 dashboard (active vs. idle `60s`/`180s`/`300s`, hybrid weekly quota, tokens/cost proxy, PRISMA/SHA funnel & red-team defect decay), certify zero-PII enforcement, and pass full static production build + per-route `<= 250 KB` slice audit of `apps/playground/`.
 
 ---
 
