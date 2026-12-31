@@ -1,0 +1,78 @@
+{
+  "round": 2,
+  "recorded_at": "2026-12-31T05:15:18.000Z",
+  "checks_run": [
+    "V01-ci-full",
+    "V02-offline-adapter-replay",
+    "V03-all-epistemic-inventories-zero-gap",
+    "V04-sqlite-integrity",
+    "V05-sql-views-and-fts5",
+    "V06-zero-orphan-source-md",
+    "V07-zero-broken-relative-links",
+    "V08-zero-encoding-and-control-chars",
+    "V09-sha-and-provenance-hygiene",
+    "V10-zero-unlinked-digests",
+    "V11-workspace-and-secret-hygiene",
+    "V12-fair-and-doc-version-sync",
+    "L4-adapter-schema-and-validator-edges",
+    "L5-adversarial-epistemic-and-statistical-stress"
+  ],
+  "lenses_run": [
+    "L4-adapter-schema-and-validator-edges",
+    "L5-adversarial-epistemic-and-statistical-stress"
+  ],
+  "defects_found_count": 5,
+  "defects": [
+    {
+      "id": "D1",
+      "severity": "HIGH",
+      "category": "p1108_archetype_analog_survival_table_contradiction",
+      "file": "content/software/post-ai-software-equilibrium-and-strategy.md",
+      "detail": "Section 7 table (content/software/post-ai-software-equilibrium-and-strategy.md:155,157,159) prints wrong Analogs (Alive / n) counts on three archetypes, contradicting live SQLite v_post_ai_archetypes, analyzeSaasApocalypse(), saas-panel-and-archetypes-catalog.md:45-53, and the monograph's own prose at lines 15 and 165 (30/48 non-control + 1/6 control = 31/54 alive, whereas Table §7 sums to 30 = 29/48 + 1/6): arch-open-core-protocol-runtime prints 3/6 vs. true 4/6 (gitlab-devops, mongodb-atlas, llama-cpp-runtime, valkey-db active); arch-local-first-sovereign-owned prints 4/6 vs. true 5/6 (obsidian-notes, ollama-local-llm, sqlite-db, zed-editor active + serif-affinity-designer acquired); arch-outcome-priced-vertical-agent prints 4/6 vs. true 3/6 (sierra-cx-agent, intercom-fin, harvey-legal-ai active). Companion rounding slips: line 81 prints pooled DiD SE = 0.2199 vs. live seCluster = 0.219962 (0.2200); line 157 and saas-panel-and-archetypes-catalog.md:50,545 print arch-local-first-sovereign-owned P(Top-3) = 21.77% from IEEE-754 truncation of 0.21775 * 100 whereas exact 211/969 = 21.7750258% rounds to 21.78%.",
+      "proposed_fix": "Fix post-ai-software-equilibrium-and-strategy.md lines 155 (3/6 -> 4/6), 157 (4/6 -> 5/6, 21.77% -> 21.78%), 159 (4/6 -> 3/6), and 81 (SE = 0.2199 -> SE = 0.2200), plus saas-panel-and-archetypes-catalog.md:50,545 (21.77% -> 21.78%). Add a live-parity regression test in packages/cli/test/saas-apocalypse.test.ts locking all 9 Section 7 rows (Analogs (Alive / n) and SMAA columns) against v_post_ai_archetypes and analyzeSaasApocalypse(). Refresh content/audits/phase11-coverage-inventory.md via bun run inventory:phase11 --write.",
+      "fixed": false,
+      "root_cause_fix": null
+    },
+    {
+      "id": "D2",
+      "severity": "MEDIUM",
+      "category": "validator_pass_4cd_4cm_vs_phase11_inventory_bypass_gaps",
+      "file": "packages/cli/src/validator.ts",
+      "detail": "Isolated /tmp mutation PoCs (M1-M26) proved validateDataset() (Passes 4cd, 4ce, 4cf, 4cm) returned ok: true (0 errors) on 9 distinct mutant classes rejected as unfilled_gap by buildPhase11CoverageInventory(): (1) M1/M25 stale 'Paper VIII' or 'Paper XI Synthesis Findings' in src-p11* digest files on disk; (2) M4/M22 exact_disclosed with net_dollar_retention_pct: null and unwhitelisted null/null NDR outside EXACT_NDR_OUTSIDE_WINDOW_IDS on saas-bench-issuer-*; (3) M6/M20 ai_pricing_shift_notes.trim().length < 40 on saas_market_panel; (4) M8 sampling_frame_notes/left_truncation_caveat < 40 chars on sup-p1103-*; (5) M9 local file:///(Users|home)/ URI / prose hygiene in sup-p1103-* notes; (6) M19 src-p10* source_id bleed on sup-p1103-*; (7) M14b dirty prose / file:/// / banned investment advice in Ring 2D cross_ring_mechanisms; (8) M15b dirty prose / file:/// / banned advice in the 3 Ring 2D coupled blockers; (9) M17/M18/M21 unwhitelisted null EV/CAC on saas-bench-issuer-* and unexpected null GAAP margins on saas-sec-* outside XBRL_GM_OR_CAPEX_OMIT_ORGS/FIRST_YEAR_NO_PRIOR_FY_IDS.",
+      "proposed_fix": "Tighten Passes 4cd (23264), 4ce (23783), 4cf (24221), and 4cm (27173) in packages/cli/src/validator.ts (zero data/ mutations; backward-safe via existing table-length gates) to full parity with phase11-inventory.ts, and add negative regression unit tests in packages/cli/test/pipeline.test.ts verifying all 9 mutant classes hard-fail validateDataset().",
+      "fixed": false,
+      "root_cause_fix": null
+    },
+    {
+      "id": "D3",
+      "severity": "MEDIUM",
+      "category": "saas_apocalypse_ols_degenerate_rule_of_x_and_did_discount_field",
+      "file": "packages/cli/src/saas-apocalypse.ts",
+      "detail": "fitClusteredOls() (packages/cli/src/saas-apocalypse.ts:871-888) emits ruleOfXRatio: -5.763 on preAiExPltrNoYearFe (dividing by negative noise fcf_margin_pct = -0.000789, p = 0.8418) because line 875 checks only Math.abs(fcfCoef) > 1e-9 instead of requiring positive growth and FCF coefficients (yoyCoef > 0 && fcfCoef > 0), forcing post-ai-software-equilibrium-and-strategy.md:78 to manually suppress it as '—'. Additionally, on pooledDidExPltr, ClusteredOlsResult exposes only perSeatDiscountPct: 4.48 (from pre-AI baseline is_per_seat = +0.043794) without an explicit didSeatDiscountPct field for seat_x_ai_era = -0.426391 (-34.71% DiD), risking silent misinterpretation by downstream Phase 12 Lens 13 UI and Phase 13 Python scripts.",
+      "proposed_fix": "Require yoyCoef > 0 && fcfCoef > 0 for ruleOfXRatio in fitClusteredOls() (preAiExPltrNoYearFe.ruleOfXRatio -> null, preserving aiEraExPltrWithYearFe = 2.5403, aiEraExPltrNoYearFe = 2.6569, pooledDidExPltr = 3.3268), add didSeatDiscountPct: number | null to ClusteredOlsResult computed strictly from seat_x_ai_era (-34.71 on pooledDidExPltr, null on single-era models), and lock both invariants with unit tests in packages/cli/test/saas-apocalypse.test.ts.",
+      "fixed": false,
+      "root_cause_fix": null
+    },
+    {
+      "id": "D4",
+      "severity": "LOW",
+      "category": "catalog_table_1_2_benchmark_count_mismatch_with_zi_gtm_header",
+      "file": "content/software/saas-panel-and-archetypes-catalog.md",
+      "detail": "Section 1.2 table (content/software/saas-panel-and-archetypes-catalog.md:26-31) labels column 6 'Benchmark Rows (incl. ZI/GTM)' yet prints per_seat = 95 (sum 269), which was joined strictly by ticker_or_cohort and therefore excludes ZoomInfo's 7 GTM rows and Zendesk's 2 ZENDESK-AI pivot rows. Live SQLite joined by org_id yields per_seat = 104 (100 issuer-year rows incl. 7 GTM + 4 pivots: ASAN, ZM, 2 ZENDESK-AI), hybrid_seat_usage = 111, usage_consumption = 56, outcome_based = 7 (sum 278; plus 2 private INTERCOM-FIN pivots + 15 aggregate cohort rows = 295).",
+      "proposed_fix": "Update content/software/saas-panel-and-archetypes-catalog.md:26-31 to report exact org_id-joined counts (per_seat: 104, total 278) matching the (incl. ZI/GTM) header with a 1-line reconciliation footnote (269 direct-ticker vs. 278 org_id-bridged + 2 private INTERCOM-FIN + 15 aggregate cohorts = 295), and refresh content/audits/phase11-coverage-inventory.md via --write.",
+      "fixed": false,
+      "root_cause_fix": null
+    },
+    {
+      "id": "D5",
+      "severity": "LOW",
+      "category": "post_232cb21_stale_p12_python_step_refs_and_post_r1_87105_row_sync",
+      "file": "content/software/README.md",
+      "detail": "(1) Following commit 232cb21 (moving the 15-lens Astro observatory to Phase 12 P12.01-P12.16 and Python/Quarto manuscripts to Phase 13 P13.01-P13.29), 8 active monographs in content/software/ still cite stale P12.* step IDs for Python/Quarto work: build-vs-buy-and-incumbent-moats.md:126 (P12.12 -> P13.12), post-ai-product-archetype-matrix.md:185 (P12.12 -> P13.12), build-now-for-2030-timing-framework.md:167 (P12.12 & Lens 13 -> P12.14 (Lens 13) & P13.12), post-ai-software-equilibrium-and-strategy.md:206 (P12.12 -> P13.12), preregistered-software-saas-forecasts.md:170 (P12.01, P12.06 -> P13.01, P13.06, P13.12 + P12.14 Lens 13), release-cycle-compression-1969-2026.md:187 (P12.11 -> P13.11), software-survival-and-ownership-regimes.md:209 (P12.11 & Lens 12 -> P13.11 & Lens 12 (P12.13)), and historical-laws-of-software-longevity.md:189,199,200 (P12.21 -> P13.21, P12.23-P12.24 -> P13.23-P13.24). (2) R1 commit 89602ac appended +3 PRISMA logs (207 -> 210), bumping live canonical records 87,102 -> 87,105 (779 tests), leaving active live-snapshot banners in README.md:5, SPEC.md:3,417, apps/playground/DESIGN_SYSTEM.md:193,211, content/software/README.md:9, content/software/saas-panel-and-archetypes-catalog.md:9, content/people/worldview-evolution-and-revealed-preferences.md:35, and packages/cli/test/pipeline.test.ts:10749 (plus Wave 4 notes in AGENTS.md:253 and ROADMAP.md:789) pinned to 87,102 / 207.",
+      "proposed_fix": "Update all 8 stale P12.* Python/Quarto pointers in content/software/*.md to exact post-232cb21 P12.13/P12.14 (UI) and P13.* (Python/Quarto) IDs (preserving Ring 2C/2D test-locked milestone banners verbatim and keeping V07 clean); update active live-snapshot banners (README.md:5, SPEC.md:3,417, DESIGN_SYSTEM.md:193,211, content/software/README.md:9, content/software/saas-panel-and-archetypes-catalog.md:9, content/people/worldview-evolution-and-revealed-preferences.md:35, and lockstep pipeline.test.ts:10749) to 87,105 canonical rows / 210 prisma_logs, while keeping AGENTS.md:253 and ROADMAP.md:789 clearly labeled as Wave 4 completion baseline (with optional parenthetical post-R1 note -> 87,105 / 210). Refresh phase10/phase11 inventories via --write if needed.",
+      "fixed": false,
+      "root_cause_fix": null
+    }
+  ],
+  "notes": "Phase 11 Red-Team R2 Tick 1 read-only audit (V01-V12 + orthogonal deep lenses L4-adapter-schema-and-validator-edges and L5-adversarial-epistemic-and-statistical-stress; 14 checks total) passed CI (779/779 pass, 146,690 expect(), 131 files, 532.77s; biome 298 files 294ms 0 errors / 1 non-blocking size warning on packages/cli/src/validator.ts 1.1 MiB > 1.0 MiB; 87,105 rows across 65/67 tables; 210 prisma_logs; 33,462 FTS5; 86 SQL / 87 JSON views [97 files in dist/views/]; 65 Parquet = 6,090,408 B), V02 (90/90 zero-auth offline replay + 90/90 2027-06-01 future-clock probe, 0 diffs / 0 errors, staging absent), V03 (10/10 zero-gap inventories w/ 100% disk MD parity, Phase 11 0/8,648 = 6,584/1,706/159/199/0), V04 (integrity ok, fk 0), V05 (86/86 SQL-to-JSON parity, 0 numeric non-finite, 26/26 FTS5 probes > 0), V06 (4,177/4,177 local source .md), V07 (258 authored .md, 0 broken links/anchors), V08 (4,220 files, 0 U+FFFD/control chars in authored files/data/digests; 1 pre-existing \\x0B in verbatim SHA-locked OSI card meta-ai-muse-glimmer-30b.md), V09-V11 (282/282 open-card SHA parity, dup_urls=4, 0 bare-root URLs, 0 unlinked digests, staging/.env absent, 0 secrets). Orthogonal L4+L5 verified controls (software.ts 4/4 .strict(), methodology.ts 4/4 .strict(), 22/22 valid YAML, 187/187 Phase 11 HTML/MD caches w/ 0 JS shells / 0 stubs < 400 vis chars, 10 benign BVP Next.js template rel=canonical tags w/ full __NEXT_DATA__, KeyBanc/Benchmarkit/RevenueCat live HTML extraction, INTU/WDAY/VEEV genuine XBRL omissions, DUOL/FIG/SAP/U/ZI 2025 forward-NTM revenue boundary, LOO OLS bSeat -0.3225 to -0.2154 across all 32 clusters, 31/31 Ring 2D forecast Brier/log-loss/band integrity, 9/9 Findings #111-119 & 2/2 Ring 2C->2D mechanisms clean) and uncovered 5 genuine defects: D1 HIGH (P11.08 §7 Analogs Alive/n contradiction 30 vs 31/54 + SE 0.2199/0.2200 & 21.77%/21.78% rounding slips), D2 MEDIUM (9 validator Pass 4cd-4cm bypass gaps vs phase11-inventory.ts via isolated /tmp M1-M26 PoCs), D3 MEDIUM (degenerate ruleOfXRatio -5.763 on preAiExPltrNoYearFe + missing didSeatDiscountPct on pooledDidExPltr), D4 LOW (catalog Table 1.2 per_seat=95/269 vs org_id-bridged 104/278 mismatching incl. ZI/GTM header), and D5 LOW (8 stale post-232cb21 P12.* Python/Quarto refs in content/software/*.md + post-R1 87,102/207 -> 87,105/210 live-snapshot banner sync). Handed off cleanly to isolated Tick 2 Fixer; runner:record-round intentionally NOT called in Tick 1."
+}
