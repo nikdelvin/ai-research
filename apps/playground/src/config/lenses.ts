@@ -133,7 +133,7 @@ export const LENSES: readonly LensEntry[] = [
     ringLabel: 'Ring 1B',
     paper: 'Paper II',
     stepId: 'P12.06',
-    status: 'planned',
+    status: 'live',
     hook: 'CORE, Common Crawl attrition, 28-field token budgets, and usage evidence.',
     primaryViews: ['v_corpus_universe', 'v_field_token_budgets', 'v_training_usage_ledger'],
     featureDir: 'src/features/corpora/'
