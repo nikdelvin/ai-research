@@ -8,6 +8,7 @@ const SHARED_DIR = dirname(fileURLToPath(import.meta.url))
 export const PLAYGROUND_ROOT = resolve(SHARED_DIR, '../../..')
 export const REPO_ROOT = resolve(PLAYGROUND_ROOT, '../..')
 export const DIST_VIEWS_DIR = join(REPO_ROOT, 'dist', 'views')
+export const DIST_DB_PATH = join(REPO_ROOT, 'dist', 'ai-research.sqlite')
 export const DATA_DIR = join(REPO_ROOT, 'data')
 export const GENERATED_DATA_DIR = join(PLAYGROUND_ROOT, 'src', 'data', 'generated')
 

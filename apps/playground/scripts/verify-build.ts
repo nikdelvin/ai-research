@@ -60,6 +60,16 @@ const main = (): void => {
     }
   }
 
+  const liveLenses = LENSES.filter((lens) => lens.status === 'live')
+  for (const lens of liveLenses) {
+    const htmlPath = join(DIST_DIR, 'lens', lens.slug, 'index.html')
+    if (!existsSync(htmlPath)) continue
+    const html = readFileSync(htmlPath, 'utf-8')
+    if (html.includes('Scheduled Feature Slice')) {
+      errors.push(`Live lens "${lens.slug}" still renders placeholder marker "Scheduled Feature Slice"`)
+    }
+  }
+
   if (!existsSync(GENERATED_DATA_DIR)) {
     errors.push('Missing generated data directory: apps/playground/src/data/generated')
   } else {
@@ -113,7 +123,7 @@ const main = (): void => {
   }
 
   console.log(
-    `verify-build PASSED: ${requiredHtml.length}/16 routes present, ${scannedTextFiles} built text assets scanned, 0 CDN/PII/local-path hits, all slices <= ${MAX_ROUTE_SLICE_BYTES.toLocaleString('en-US')} B.`
+    `verify-build PASSED: ${requiredHtml.length}/16 routes present (${liveLenses.length} live lens(es) verified placeholder-free), ${scannedTextFiles} built text assets scanned, 0 CDN/PII/local-path hits, all slices <= ${MAX_ROUTE_SLICE_BYTES.toLocaleString('en-US')} B.`
   )
 }
 

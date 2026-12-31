@@ -1,13 +1,16 @@
 import { buildOverviewData, buildSearchIndexData } from '../src/data/builders/overview.ts'
+import { buildProgressData } from '../src/data/builders/progress.ts'
 import { GENERATED_DATA_DIR, writeGeneratedSlice, writeSliceBudgetManifest } from '../src/data/builders/shared.ts'
 
 const main = (): void => {
   const overview = buildOverviewData()
   const searchIndex = buildSearchIndexData()
+  const progress = buildProgressData()
 
   const slices = [
     writeGeneratedSlice(GENERATED_DATA_DIR, 'overview.json', overview),
-    writeGeneratedSlice(GENERATED_DATA_DIR, 'search-index.json', searchIndex)
+    writeGeneratedSlice(GENERATED_DATA_DIR, 'search-index.json', searchIndex),
+    writeGeneratedSlice(GENERATED_DATA_DIR, 'progress.json', progress)
   ]
   const manifest = writeSliceBudgetManifest(GENERATED_DATA_DIR, slices)
 

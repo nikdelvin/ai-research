@@ -73,9 +73,9 @@ export const LENSES: readonly LensEntry[] = [
     ringLabel: 'Ring 1A',
     paper: 'Paper I',
     stepId: 'P12.02',
-    status: 'planned',
+    status: 'live',
     hook: 'ECI capability curves, epoch breaks, METR 50/80% horizons, saturation waves.',
-    primaryViews: ['v_model_coverage_inventory', 'v_field_capability_matrix'],
+    primaryViews: ['v_model_coverage_inventory', 'v_benchmark_catalog', 'analyze:ring1a'],
     featureDir: 'src/features/progress/'
   },
   {
