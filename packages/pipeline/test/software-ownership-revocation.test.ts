@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { PolicySocialEventSchema, PrimarySourceSchema } from '@ai-research/schema'
@@ -196,6 +196,7 @@ describe('P10.07 software-ownership-revocation adapter invariants & offline repl
   })
 
   test('offline replay against canonical cache yields 0 diffs and 0 conflicts once synced', async () => {
+    if (!existsSync(join(REPO_ROOT, '.cache', 'raw'))) return
     const srcLines = readFileSync(join(REPO_ROOT, 'data/observations/sources.jsonl'), 'utf-8')
       .split('\n')
       .filter((l) => l.includes('"src-p1007-'))

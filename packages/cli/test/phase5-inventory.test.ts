@@ -1,7 +1,7 @@
 import { Database } from 'bun:sqlite'
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { createHash } from 'node:crypto'
-import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { buildDatabase } from '../src/db-builder.ts'
@@ -44,6 +44,7 @@ describe('phase5-inventory — 10-domain Phase 5 epistemic coverage & zero-gap l
   })
 
   test('live canonical DB achieves 0 unfilled_gap across all 10 Phase 5 domains (498 entities, 2,846 audited cells)', () => {
+    if (!existsSync(join(REPO_ROOT, '.cache', 'raw'))) return
     const report = buildPhase5CoverageInventory(REPO_ROOT, sharedDbPath)
 
     expect(report.domains.length).toBe(10)
@@ -109,6 +110,7 @@ describe('phase5-inventory — 10-domain Phase 5 epistemic coverage & zero-gap l
   }, 30_000)
 
   test('anti-cheating negative test: synthetic JSON SHA, repeated-char SHA, bare-root URL, cached 404/410, and missing non-15-2051 Felten flip to unfilled_gap while 403/429 stay unreported', () => {
+    if (!existsSync(join(REPO_ROOT, '.cache', 'raw'))) return
     const tmpNeg = mkdtempSync(join(tmpdir(), 'ai-research-p5-inv-neg-'))
     const clonedDbPath = join(tmpNeg, 'ai-research.sqlite')
     const tmpMetaDir = join(tmpNeg, 'meta')

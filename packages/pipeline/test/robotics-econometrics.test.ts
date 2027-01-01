@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { mkdtempSync, rmSync } from 'node:fs'
+import { existsSync, mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import {
@@ -54,6 +54,7 @@ describe('P5.06 robotics-econometrics adapter & pure helpers', () => {
   })
 
   test('offline replay produces 0 data diffs, 0 conflicts, and 0 schema errors post-merge', async () => {
+    if (!existsSync(join(REPO_ROOT, '.cache', 'raw'))) return
     const tmpStaging = mkdtempSync(join(tmpdir(), 'ai-research-p506-replay-'))
     try {
       const res = await runAdapter(roboticsEconometricsAdapter, {

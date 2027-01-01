@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { SoftwareProductCohortSchema } from '@ai-research/schema'
 import {
@@ -286,6 +286,7 @@ describe('P10.03 software-cohort-desktop adapter parsers & invariants', () => {
   })
 
   test('supports deterministic 0-diff offline replay when canonical cohort is populated', async () => {
+    if (!existsSync(join(REPO_ROOT, '.cache', 'raw'))) return
     const cohortText = readFileSync(join(REPO_ROOT, 'data/software/product-cohort.jsonl'), 'utf-8').trim()
     if (cohortText.length === 0) return
     const adapter = buildSoftwareCohortDesktopAdapter()

@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { PrimarySourceSchema } from '@ai-research/schema'
@@ -245,6 +245,7 @@ describe('P11.05 local-first-sovereign-resurgence adapter invariants & pure pars
   }, 30_000)
 
   test('supports deterministic 0-diff offline replay when canonical src-p1105-* is populated', async () => {
+    if (!existsSync(join(REPO_ROOT, '.cache', 'raw'))) return
     const srcText = readFileSync(join(REPO_ROOT, 'data/observations/sources.jsonl'), 'utf-8')
     if (!srcText.includes('"src-p1105-gh-ollama"')) return
     const adapter = createLocalFirstSovereignResurgenceAdapter()

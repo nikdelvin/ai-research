@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import type { PrimarySource } from '@ai-research/schema'
@@ -85,6 +85,7 @@ describe('phase11-cards adapter helpers, boundaries, cached velocity repair & st
   })
 
   test('resolveCachedOpenAlexWorkBySha deterministically computes all 5 src-p1103-oa-* citation velocities from cached JSONs', () => {
+    if (!existsSync(join(REPO_ROOT, '.cache', 'raw'))) return
     const sources = readFileSync(join(REPO_ROOT, 'data/observations/sources.jsonl'), 'utf-8')
       .trim()
       .split('\n')

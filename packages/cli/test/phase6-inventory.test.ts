@@ -1,7 +1,17 @@
 import { Database } from 'bun:sqlite'
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { createHash } from 'node:crypto'
-import { copyFileSync, cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
+import {
+  copyFileSync,
+  cpSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  symlinkSync,
+  writeFileSync
+} from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { buildDatabase } from '../src/db-builder.ts'
@@ -41,6 +51,7 @@ describe('phase6-inventory — 7-domain Phase 6 epistemic coverage & zero-gap lo
   })
 
   test('live canonical DB achieves 0 unfilled_gap across all 7 Phase 6 domains (670 entities, 3,940 audited cells)', () => {
+    if (!existsSync(join(REPO_ROOT, '.cache', 'raw'))) return
     const report = buildPhase6CoverageInventory(REPO_ROOT, sharedDbPath)
 
     expect(report.domains.length).toBe(7)
@@ -123,6 +134,7 @@ describe('phase6-inventory — 7-domain Phase 6 epistemic coverage & zero-gap lo
   }, 30_000)
 
   test('anti-cheating negative test: synthetic SHA, repeated SHA, bare-root URL, cached 404/410, unindexed arXiv paper, non-whitelisted nulls, and Goldwater term flip to unfilled_gap while 403/429 stay unreported', () => {
+    if (!existsSync(join(REPO_ROOT, '.cache', 'raw'))) return
     const tmpNeg = mkdtempSync(join(tmpdir(), 'ai-research-p6-inv-neg-'))
     const clonedDbPath = join(tmpNeg, 'ai-research.sqlite')
     const tmpMetaDir = join(tmpNeg, 'meta')
@@ -295,7 +307,7 @@ describe('phase6-inventory — 7-domain Phase 6 epistemic coverage & zero-gap lo
     try {
       mkdirSync(join(tmpRoot, 'content'), { recursive: true })
       symlinkSync(join(REPO_ROOT, 'data'), join(tmpRoot, 'data'))
-      symlinkSync(join(REPO_ROOT, '.cache'), join(tmpRoot, '.cache'))
+      if (existsSync(join(REPO_ROOT, '.cache'))) symlinkSync(join(REPO_ROOT, '.cache'), join(tmpRoot, '.cache'))
       symlinkSync(join(REPO_ROOT, 'content', 'sources'), join(tmpRoot, 'content', 'sources'))
       cpSync(join(REPO_ROOT, 'content', 'people'), join(tmpRoot, 'content', 'people'), { recursive: true })
 

@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'bun:test'
+import { existsSync } from 'node:fs'
 import { resolve } from 'node:path'
 import {
   buildSaasCompanySnapshotsFromFacts,
@@ -241,6 +242,7 @@ describe('saas-edgar-panel adapter (P11.01)', () => {
   })
 
   test('offline replay against merged canonical data produces 0 diffs, 0 conflicts, and 0 schema errors', async () => {
+    if (!existsSync(resolve(REPO_ROOT, '.cache/raw'))) return
     const res = await runAdapter(saasEdgarPanelAdapter, {
       rootDir: REPO_ROOT,
       mode: 'offline',

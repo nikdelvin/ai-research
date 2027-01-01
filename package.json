@@ -74,7 +74,7 @@
     "lint": "biome check .",
     "format": "biome check --write .",
     "test": "bun test",
-    "ci": "bun run typecheck && bun run lint && bun test && bun run validate && bun run build:db && bun run export:parquet",
+    "ci": "bun run typecheck && bun run lint && bun run validate && bun run build:db && bun run export:parquet && bun run playground:data && bun test",
     "playground:data": "bun apps/playground/scripts/build-data.ts",
     "playground:dev": "bun run playground:data && bun run --cwd apps/playground dev",
     "playground:build": "bun run playground:data && bun run --cwd apps/playground build",

@@ -6270,6 +6270,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
 
   test('non-government structured_digest_only cached HTMLs declaring All Rights Reserved or non-commercial restrictions without permissive grants never carry permissive snapshot licenses (R4 D2, R5 D1)', () => {
     const rawRoot = join(REPO_ROOT, '.cache', 'raw')
+    if (!existsSync(rawRoot)) return
     const htmlBySha = new Map<string, string>()
     const walkHtml = (dir: string): void => {
       for (const entry of readdirSync(dir)) {

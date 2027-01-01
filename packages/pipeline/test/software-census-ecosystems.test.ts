@@ -345,6 +345,7 @@ describe('P10.02 software-census-ecosystems adapter parsers & invariants', () =>
   })
 
   test('offline replay produces 0 diffs and 0 conflicts against canonical data once cached', async () => {
+    if (!existsSync(join(REPO_ROOT, '.cache', 'raw'))) return
     const srcPath = join(REPO_ROOT, 'data/observations/sources.jsonl')
     if (!existsSync(srcPath) || !readFileSync(srcPath, 'utf-8').includes('src-p1002-')) return
     const adapter = buildSoftwareCensusEcosystemsAdapter()

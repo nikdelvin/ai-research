@@ -1,7 +1,17 @@
 import { Database } from 'bun:sqlite'
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { createHash } from 'node:crypto'
-import { copyFileSync, cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
+import {
+  copyFileSync,
+  cpSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  symlinkSync,
+  writeFileSync
+} from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { buildDatabase } from '../src/db-builder.ts'
@@ -44,6 +54,7 @@ describe('phase7-inventory — 10-domain Phase 7 epistemic coverage & zero-gap l
   })
 
   test('live canonical DB achieves 0 unfilled_gap across all 10 Phase 7 domains (319 entities, 1,886 audited cells)', () => {
+    if (!existsSync(join(REPO_ROOT, '.cache', 'raw'))) return
     const report = buildPhase7CoverageInventory(REPO_ROOT, sharedDbPath)
 
     expect(report.domains.length).toBe(10)
@@ -130,6 +141,7 @@ describe('phase7-inventory — 10-domain Phase 7 epistemic coverage & zero-gap l
   }, 30_000)
 
   test('anti-cheating negative test: synthetic SHA, repeated SHA, bare-root URL, cached 404/410, unallowlisted null SHA, missing OpenAlex citation, premature wave-6 end year, and non-whitelisted panel nulls flip to unfilled_gap while 403/429 stay unreported', () => {
+    if (!existsSync(join(REPO_ROOT, '.cache', 'raw'))) return
     const tmpNeg = mkdtempSync(join(tmpdir(), 'ai-research-p7-inv-neg-'))
     const clonedDbPath = join(tmpNeg, 'ai-research.sqlite')
     const tmpMetaDir = join(tmpNeg, 'meta')
@@ -321,7 +333,7 @@ describe('phase7-inventory — 10-domain Phase 7 epistemic coverage & zero-gap l
     try {
       mkdirSync(join(tmpRoot, 'content'), { recursive: true })
       symlinkSync(join(REPO_ROOT, 'data'), join(tmpRoot, 'data'))
-      symlinkSync(join(REPO_ROOT, '.cache'), join(tmpRoot, '.cache'))
+      if (existsSync(join(REPO_ROOT, '.cache'))) symlinkSync(join(REPO_ROOT, '.cache'), join(tmpRoot, '.cache'))
       symlinkSync(join(REPO_ROOT, 'content', 'sources'), join(tmpRoot, 'content', 'sources'))
       cpSync(join(REPO_ROOT, 'content', 'macro'), join(tmpRoot, 'content', 'macro'), { recursive: true })
 

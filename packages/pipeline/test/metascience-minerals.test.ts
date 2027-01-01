@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import type { SupplyChainChokepoint } from '@ai-research/schema'
 import {
@@ -453,6 +453,7 @@ describe('metascience-minerals adapter (P7.05)', () => {
       .split('\n')
       .filter((l) => l.includes('"meta-')).length
     if (canonicalCount === 0) return
+    if (!existsSync(join(REPO_ROOT, '.cache', 'raw'))) return
 
     const res = await runAdapter(adapter, { rootDir: REPO_ROOT, mode: 'offline', dryRun: true })
     expect(res.status).toBe('completed')

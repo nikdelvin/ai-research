@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import {
@@ -452,6 +452,7 @@ describe('epoch-models transformation invariants', () => {
   })
 
   test('canonical repo epoch-models offline replay produces exact 0 data diffs and 0 file drift', async () => {
+    if (!existsSync(join(REPO_ROOT, '.cache', 'raw'))) return
     const run = await runAdapter(createEpochModelsAdapter(), {
       rootDir: REPO_ROOT,
       mode: 'offline',

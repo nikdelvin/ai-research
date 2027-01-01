@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { PostAiArchetypeClassSchema, PostAiProductArchetypeSchema, PrimarySourceSchema } from '@ai-research/schema'
@@ -285,6 +285,7 @@ describe('P11.06 post-ai-archetypes adapter invariants & pure parsers', () => {
   })
 
   test('offline replay produces 0 diffs against canonical data when cached', async () => {
+    if (!existsSync(join(REPO_ROOT, '.cache', 'raw'))) return
     const srcText = readFileSync(join(REPO_ROOT, 'data/observations/sources.jsonl'), 'utf-8')
     if (!srcText.includes('"src-p1106-sec-reddit-10k-fy2025"')) return
     const tmpStaging = mkdtempSync(join(tmpdir(), 'ai-research-p1106-replay-'))

@@ -159,6 +159,7 @@ describe('P10.01 software-census-preweb adapter parsers & invariants', () => {
   })
 
   test('offline replay produces 0 diffs and 0 conflicts against canonical data once cached', async () => {
+    if (!existsSync(join(REPO_ROOT, '.cache', 'raw'))) return
     const supplyPath = join(REPO_ROOT, 'data/software/supply-series.jsonl')
     if (!existsSync(supplyPath) || readFileSync(supplyPath, 'utf-8').trim().length === 0) return
     const adapter = buildSoftwareCensusPrewebAdapter()

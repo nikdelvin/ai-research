@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'bun:test'
+import { existsSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { PrimarySourceSchema } from '@ai-research/schema'
 import { parseMetaculusSsrSummary } from '../src/adapters/cognition-forecasts.ts'
@@ -156,6 +157,7 @@ describe('P11.09 software-saas-forecasts Adapter #90', () => {
   })
 
   test('offline replay dry-run succeeds cleanly against cached raw files or zero-conflict stub', async () => {
+    if (!existsSync(resolve(REPO_ROOT, '.cache/raw'))) return
     const adapter = buildSoftwareSaasForecastsAdapter()
     const res = await runAdapter(adapter, {
       rootDir: REPO_ROOT,

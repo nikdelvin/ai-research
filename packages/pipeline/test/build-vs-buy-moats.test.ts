@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { PrimarySourceSchema } from '@ai-research/schema'
@@ -240,6 +240,7 @@ describe('P11.04 build-vs-buy-moats adapter invariants & pure parsers', () => {
   }, 30_000)
 
   test('supports deterministic 0-diff offline replay when canonical src-p1104-* is populated', async () => {
+    if (!existsSync(join(REPO_ROOT, '.cache', 'raw'))) return
     const srcText = readFileSync(join(REPO_ROOT, 'data/observations/sources.jsonl'), 'utf-8')
     if (!srcText.includes('"src-p1104-sec-klar-20f-2025"')) return
     const adapter = createBuildVsBuyMoatsAdapter()

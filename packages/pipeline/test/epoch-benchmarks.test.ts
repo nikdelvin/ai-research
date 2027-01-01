@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import {
@@ -290,6 +290,7 @@ describe('epoch-benchmarks classification and end-to-end ingestion', () => {
   })
 
   test('live offline epoch-benchmarks replay yields 0 diffs and 0 conflicts (R8 D2)', async () => {
+    if (!existsSync(join(REPO_ROOT, '.cache', 'raw'))) return
     const adapter = createEpochBenchmarksAdapter()
     const run = await runAdapter(adapter, {
       rootDir: REPO_ROOT,

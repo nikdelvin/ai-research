@@ -30,6 +30,7 @@ describe('ring1b-inventory — 5-domain Phase 3 epistemic coverage & zero-gap lo
   })
 
   test('live canonical DB achieves 0 unfilled_gap across all 5 Ring 1B domains with 100% local .md, 23 open corpora, 28 field dossiers, and 22 Tier-1 usage models', () => {
+    if (!existsSync(join(REPO_ROOT, '.cache', 'raw'))) return
     const report = buildRing1bCoverageInventory(REPO_ROOT, sharedDbPath)
 
     expect(report.domains.length).toBe(5)
@@ -151,6 +152,7 @@ describe('ring1b-inventory — 5-domain Phase 3 epistemic coverage & zero-gap lo
   }, 30_000)
 
   test('anti-cheating negative test: unbacked synthetic SHA, bare-root URL, and cached HTTP 404/410 flip cells to unfilled_gap while 403 remains unreported', () => {
+    if (!existsSync(join(REPO_ROOT, '.cache', 'raw'))) return
     const tmpNeg = mkdtempSync(join(tmpdir(), 'ai-research-r1b-inv-neg-'))
     const clonedDbPath = join(tmpNeg, 'ai-research.sqlite')
     const tmpMetaDir = join(tmpNeg, 'meta')

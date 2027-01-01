@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto'
 import {
   copyFileSync,
   cpSync,
+  existsSync,
   mkdirSync,
   mkdtempSync,
   readdirSync,
@@ -51,6 +52,7 @@ describe('phase10-inventory — 7-domain Phase 10 epistemic coverage & zero-gap 
   })
 
   test('live canonical DB achieves 0 unfilled_gap across all 7 Phase 10 domains (1,085 entities, 6,488 audited cells)', () => {
+    if (!existsSync(join(REPO_ROOT, '.cache', 'raw'))) return
     const report = buildPhase10CoverageInventory(REPO_ROOT, sharedDbPath)
 
     expect(report.domains.length).toBe(7)
@@ -135,6 +137,7 @@ describe('phase10-inventory — 7-domain Phase 10 epistemic coverage & zero-gap 
   }, 30_000)
 
   test('anti-cheating negative test: SQLite anomalies across Domains A-F flip to unfilled_gap while honest 403/429 stay unreported', () => {
+    if (!existsSync(join(REPO_ROOT, '.cache', 'raw'))) return
     const tmpNeg = mkdtempSync(join(tmpdir(), 'ai-research-p10-inv-neg-'))
     const clonedDbPath = join(tmpNeg, 'ai-research.sqlite')
     const tmpMetaDir = join(tmpNeg, 'meta')
@@ -480,7 +483,7 @@ describe('phase10-inventory — 7-domain Phase 10 epistemic coverage & zero-gap 
       const tmpDigestsDir = join(tmpRoot, 'content', 'sources', 'digests')
       mkdirSync(tmpDigestsDir, { recursive: true })
       symlinkSync(join(REPO_ROOT, 'data'), join(tmpRoot, 'data'))
-      symlinkSync(join(REPO_ROOT, '.cache'), join(tmpRoot, '.cache'))
+      if (existsSync(join(REPO_ROOT, '.cache'))) symlinkSync(join(REPO_ROOT, '.cache'), join(tmpRoot, '.cache'))
       symlinkSync(
         join(REPO_ROOT, 'content', 'sources', 'open-cards'),
         join(tmpRoot, 'content', 'sources', 'open-cards')

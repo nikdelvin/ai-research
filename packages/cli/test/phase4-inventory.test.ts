@@ -1,6 +1,6 @@
 import { Database } from 'bun:sqlite'
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
-import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { buildDatabase } from '../src/db-builder.ts'
@@ -44,6 +44,7 @@ describe('phase4-inventory — 11-domain Phase 4 epistemic coverage & zero-gap l
   })
 
   test('live canonical DB achieves 0 unfilled_gap across all 11 Phase 4 domains (1,316 entities, 7,856 audited cells)', () => {
+    if (!existsSync(join(REPO_ROOT, '.cache', 'raw'))) return
     const report = buildPhase4CoverageInventory(REPO_ROOT, sharedDbPath)
 
     expect(report.domains.length).toBe(11)
