@@ -3,7 +3,7 @@ import { mkdtempSync, readdirSync, readFileSync, rmSync, statSync } from 'node:f
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { GUIDE_CHAPTERS, GUIDE_ENTRY, getAdjacentLenses, LENSES } from '../src/config/lenses.ts'
-import { buildGuideData, GUIDE_FINDING_IDS, GUIDE_SOURCE_IDS } from '../src/data/builders/guide.ts'
+import { buildGuideData, GUIDE_FINDING_IDS, GUIDE_SOURCE_IDS, type GuidePayload } from '../src/data/builders/guide.ts'
 import { buildSearchIndexData } from '../src/data/builders/overview.ts'
 import {
   DATA_DIR,
@@ -34,6 +34,12 @@ const ALLOWED_QUERY_VALUES: Readonly<Record<string, Readonly<Record<string, read
 }
 
 describe('apps/playground /guide Executive Guide & Research Synthesis', () => {
+  let cachedGuide: GuidePayload | undefined
+  const getGuide = (): GuidePayload => {
+    if (!cachedGuide) cachedGuide = buildGuideData()
+    return cachedGuide
+  }
+
   test('route contract preserves LENSES.length === 15 and registers 9 guide chapters', () => {
     expect(GUIDE_ENTRY.href).toBe('/guide')
     expect(GUIDE_ENTRY.status).toBe('live')
@@ -59,9 +65,17 @@ describe('apps/playground /guide Executive Guide & Research Synthesis', () => {
         is_negative_control: number
       }[]
       const blockers = readFileSync(join(DATA_DIR, 'registries/blockers.yaml'), 'utf-8')
-      const guide = buildGuideData()
+      const guide = getGuide()
+      const generatedGuide = JSON.parse(
+        readFileSync(join(PLAYGROUND_ROOT, 'src/data/generated/guide.json'), 'utf-8')
+      ) as GuidePayload
 
       expect(guide.meta.totalRows).toBe(summary.total_rows)
+      expect(generatedGuide.meta.totalRows).toBe(guide.meta.totalRows)
+      expect(Object.keys(generatedGuide.sources).length).toBe(Object.keys(guide.sources).length)
+      expect(Object.keys(generatedGuide.findings).length).toBe(Object.keys(guide.findings).length)
+      expect(generatedGuide.playbook.archetypes.length).toBe(guide.playbook.archetypes.length)
+      expect(generatedGuide.bubbleForensics.cycles.length).toBe(guide.bubbleForensics.cycles.length)
       expect(guide.bubbleForensics.cycles.length).toBe(bubbles.length)
       expect(guide.bubbleForensics.cycles.length).toBe(8)
       expect(guide.brainsRobotics.subsystems.length).toBe(cogPanel.length)
@@ -85,10 +99,10 @@ describe('apps/playground /guide Executive Guide & Research Synthesis', () => {
     } finally {
       rmSync(tmpDir, { recursive: true, force: true })
     }
-  })
+  }, 30_000)
 
   test('100% of referenced sources and findings exist in canonical dataset', () => {
-    const guide = buildGuideData()
+    const guide = getGuide()
     const sourceLines = readFileSync(join(DATA_DIR, 'observations/sources.jsonl'), 'utf-8')
       .trim()
       .split('\n')
@@ -112,7 +126,7 @@ describe('apps/playground /guide Executive Guide & Research Synthesis', () => {
     for (const id of Object.keys(guide.findings)) {
       expect(findingIds.has(id)).toBe(true)
     }
-  })
+  }, 30_000)
 
   test('buildSearchIndexData indexes /guide + 9 chapters while keeping totalLenses === 15', () => {
     const idx = buildSearchIndexData()

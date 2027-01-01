@@ -578,25 +578,41 @@ const pickForecast = (byId: ReadonlyMap<string, RawForecastRow>, id: string, lab
   }
 }
 
-export const buildGuideData = (paths: BuilderPaths = {}): GuidePayload => {
+export interface GuidePrebuiltInputs {
+  readonly overview: ReturnType<typeof buildOverviewData>
+  readonly progress: ReturnType<typeof buildProgressData>
+  readonly economics: ReturnType<typeof buildEconomicsData>
+  readonly corpora: ReturnType<typeof buildCorporaData>
+  readonly macro: ReturnType<typeof buildMacroData>
+  readonly trajectories: ReturnType<typeof buildTrajectoriesData>
+  readonly robotics: ReturnType<typeof buildRoboticsData>
+  readonly people: ReturnType<typeof buildPeopleData>
+  readonly cognition: ReturnType<typeof buildCognitionData>
+  readonly evolutionary: ReturnType<typeof buildEvolutionaryData>
+  readonly softwareHistory: ReturnType<typeof buildSoftwareHistoryData>
+  readonly saas: ReturnType<typeof buildSaasApocalypseData>
+  readonly methodology: ReturnType<typeof buildMethodologyData>
+}
+
+export const buildGuideData = (paths: BuilderPaths = {}, prebuilt: Partial<GuidePrebuiltInputs> = {}): GuidePayload => {
   const viewsDir = paths.viewsDir ?? DIST_VIEWS_DIR
   const dataDir = paths.dataDir ?? DATA_DIR
   const croissantPath = paths.croissantPath ?? join(REPO_ROOT, 'dist', 'croissant.json')
   void readFileSync(croissantPath, 'utf-8')
 
-  const overview = buildOverviewData(paths)
-  const progress = buildProgressData()
-  const economics = buildEconomicsData()
-  const corpora = buildCorporaData()
-  const macro = buildMacroData()
-  const trajectories = buildTrajectoriesData()
-  const robotics = buildRoboticsData()
-  const people = buildPeopleData()
-  const cognition = buildCognitionData()
-  const evolutionary = buildEvolutionaryData()
-  const softwareHistory = buildSoftwareHistoryData()
-  const saas = buildSaasApocalypseData()
-  const methodology = buildMethodologyData()
+  const overview = prebuilt.overview ?? buildOverviewData(paths)
+  const progress = prebuilt.progress ?? buildProgressData()
+  const economics = prebuilt.economics ?? buildEconomicsData()
+  const corpora = prebuilt.corpora ?? buildCorporaData()
+  const macro = prebuilt.macro ?? buildMacroData()
+  const trajectories = prebuilt.trajectories ?? buildTrajectoriesData()
+  const robotics = prebuilt.robotics ?? buildRoboticsData()
+  const people = prebuilt.people ?? buildPeopleData()
+  const cognition = prebuilt.cognition ?? buildCognitionData()
+  const evolutionary = prebuilt.evolutionary ?? buildEvolutionaryData()
+  const softwareHistory = prebuilt.softwareHistory ?? buildSoftwareHistoryData()
+  const saas = prebuilt.saas ?? buildSaasApocalypseData()
+  const methodology = prebuilt.methodology ?? buildMethodologyData()
 
   // Provenance verification against live canonical sources and findings
   const allSources = readDataJsonl<RawSourceRow>('observations/sources.jsonl', dataDir)

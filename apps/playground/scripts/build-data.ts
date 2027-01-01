@@ -46,7 +46,6 @@ const cleanStaleSynthesisShards = (): void => {
 const main = (): void => {
   const overview = buildOverviewData()
   const searchIndex = buildSearchIndexData()
-  const guide = buildGuideData()
   const progress = buildProgressData()
   const lineage = buildLineageData()
   const economics = buildEconomicsData()
@@ -62,6 +61,24 @@ const main = (): void => {
   const saasApocalypse = buildSaasApocalypseData()
   const synthesis = buildSynthesisData()
   const methodology = buildMethodologyData()
+  const guide = buildGuideData(
+    {},
+    {
+      overview,
+      progress,
+      economics,
+      corpora,
+      macro,
+      trajectories,
+      robotics,
+      people,
+      cognition,
+      evolutionary,
+      softwareHistory,
+      saas: saasApocalypse,
+      methodology
+    }
+  )
 
   cleanStaleTimelineShards()
   cleanStaleSynthesisShards()
