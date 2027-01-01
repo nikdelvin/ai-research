@@ -1,0 +1,88 @@
+{
+  "round": 1,
+  "recorded_at": "2027-01-01T18:16:00.000Z",
+  "checks_run": [
+    "V01-ci-full",
+    "V02-offline-adapter-replay",
+    "V03-all-epistemic-inventories-zero-gap",
+    "V04-sqlite-integrity",
+    "V05-sql-views-and-fts5",
+    "V06-zero-orphan-source-md",
+    "V07-zero-broken-relative-links",
+    "V08-zero-encoding-and-control-chars",
+    "V09-sha-and-provenance-hygiene",
+    "V10-zero-unlinked-digests",
+    "V11-workspace-and-secret-hygiene",
+    "V12-fair-and-doc-version-sync",
+    "L2-cross-ring-reconciliation-and-math",
+    "L4-adapter-schema-and-validator-edges"
+  ],
+  "lenses_run": [
+    "L2-cross-ring-reconciliation-and-math",
+    "L4-adapter-schema-and-validator-edges"
+  ],
+  "defects_found_count": 6,
+  "defects": [
+    {
+      "id": "D1",
+      "severity": "HIGH",
+      "category": "v12_phase12_fair_and_doc_version_sync_drift",
+      "file": "packages/schema/src/manifest.ts",
+      "detail": "FAIR metadata, CLI header, HUD chrome, root docs, and 3 live-repo content markers lag Phase 12 completion: packages/schema/src/manifest.ts:1294 emits '0.11.0-phase11', CITATION.cff:9-10 reads \"0.11.0-phase11\" / \"2026-12-31\", packages/cli/src/index.ts:97 prints 'ai-research CLI (Phase 11)', apps/playground/src/components/HudSidebar.astro:91 hardcodes 'FAIR v0.11', README.md:5 reports 87,105 rows / 65 populated / P12.01 Next, SPEC.md:3,417,912 and AGENTS.md:85,254 and ATTRIBUTION.md carry Phase 11 headline metadata, and content/people/agency-vs-structure-synthesis.md:215, content/evolutionary-dynamics/README.md:9, and content/software/product-cohort-and-ownership-events-catalog.md:8 say live repo '0.11.0-phase11' — vs. live SQLite 87,324 rows, 67/67 populated tables, 87 SQL views / 88 JSON views, 67 Parquet exports, 33,545 FTS5 rows, and 15/15 live lenses.",
+      "proposed_fix": "Bump manifest.ts:1294 to '0.12.0-phase12', CITATION.cff:9-10 to \"0.12.0-phase12\" / \"2027-01-01\", packages/cli/src/index.ts:97 to '(Phase 12)', wire datasetVersion from buildCroissantMetadata([]).version / overview.json through HudLayout.astro into HudSidebar.astro:91, synchronize README.md, SPEC.md, AGENTS.md, ROADMAP.md, ATTRIBUTION.md, and the 3 live-repo content markers (leaving historical Phase 6 worldview doc assertions in pipeline.test.ts:10750-10751 untouched), and update packages/cli/test/pipeline.test.ts (lines 10757, 15403, 17208-17270) to lock 0.12.0-phase12 parity.",
+      "fixed": false,
+      "root_cause_fix": null
+    },
+    {
+      "id": "D2",
+      "severity": "HIGH",
+      "category": "hud_chart_destroys_recreates_canvas_on_every_option_update",
+      "file": "apps/playground/src/components/HudChart.tsx",
+      "detail": "HudChartCanvas (apps/playground/src/components/HudChart.tsx:44-86) includes [option] in the dependency array of the useEffect that executes echarts.init(...), attaches ResizeObserver and astro:before-swap listeners, and calls chart.dispose(). Every filter toggle, tab change, or simulator slider drag tears down and recreates the ECharts canvas instance across all 15 lenses, resetting zoom/pan and interrupting transitions.",
+      "proposed_fix": "Split HudChartCanvas into (1) mount-only useEffect(..., []) for echarts.init, click binding via onClickRef, ResizeObserver, astro:before-swap cleanup, initial setOption via optionRef, and dispose on unmount, and (2) update-only useEffect(..., [option]) calling chartRef.current.setOption(option, { notMerge: true }) in place. Add a regression test in apps/playground/test/ locking init/dispose separation from [option].",
+      "fixed": false,
+      "root_cause_fix": null
+    },
+    {
+      "id": "D3",
+      "severity": "HIGH",
+      "category": "broken_cross_lens_deep_links_and_write_only_url_state",
+      "file": "apps/playground/src/features/synthesis/synthesis-engine.ts",
+      "detail": "Five URL-state / cross-lens deep-link defects violate DESIGN_SYSTEM.md §3: (1) synthesis-engine.ts:703 emits /lens/07-trajectories?section=regimes&q=..., whereas TRAJ_SECTIONS (trajectories/url-state.ts:1) accepts only ['blockers','security','audits','forecasts']; (2) saas-apocalypse-engine.ts:1309 emits /lens/12-software-history?section=survival&productId=..., yet SoftwareHistoryExplorerTable.tsx never reads productId, tab, or q (despite writing tab and q at lines 163,181); (3) evolutionary/ReplicatorSimulatorDeck.tsx:37-41 writes preset, fine, sNet, gamma, omega with zero readers; (4) saas-apocalypse/SaasApocalypseHeroDeck.tsx:1036 writes issuerId with zero readers; (5) methodology/MethodologyExplorerTable.tsx:150 writes q with zero readers.",
+      "proposed_fix": "Change synthesis-engine.ts:703 section=regimes -> section=blockers and update apps/playground/test/synthesis-lens.test.ts:271; hydrate productId/tab/q in SoftwareHistoryExplorerTable.tsx (mount + astro:page-load without clobbering on initial section sync); add clamped readSimStateFromUrl(params) in evolutionary/url-state.ts and hydrate simState in EvolutionaryHeroDeck.tsx and EvolutionaryBelowFoldDeck.tsx; hydrate issuerId in SaasApocalypseBelowFoldDeck.tsx and pass selectedIssuerId into SaasExplorerTable.tsx; hydrate q in MethodologyExplorerTable.tsx. Add regression tests in apps/playground/test/ verifying valid cross-lens deep-link targets and 0 write-only writeUrlParam keys across apps/playground/src/features/.",
+      "fixed": false,
+      "root_cause_fix": null
+    },
+    {
+      "id": "D4",
+      "severity": "MEDIUM",
+      "category": "missing_data_astro_prefetch_on_44_internal_link_callsites",
+      "file": "apps/playground/scripts/verify-build.ts",
+      "detail": "DESIGN_SYSTEM.md §1 requires data-astro-prefetch on every internal link, yet 44 internal <a href> callsites across 19 TSX feature components (rendering 125 anchors in built HTML: 58 in 09-people, 16 in 10-cognition, 21 in 11-evolutionary, 30 in 13-saas-apocalypse) omit data-astro-prefetch (cognition: BandwidthAtlasDeck 1, CognitionExplorerTable 4, GenomicRecyclingDeck 4, MoravecLawDeck 1, ProstheticsForecastDeck 3; evolutionary: AccountabilityForecastDeck 2, EquilibriaLedgerDeck 2, EvolutionaryExplorerTable 4, NeuromodulatoryCircuitsDeck 1; people: AgencyCounterfactualDeck 1, BiographyDossierDeck 1, NetworkReconsolidationDeck 2, PeopleExplorerTable 3, StanceTimelineDeck 1; robotics: RoboticsExplorerTable 6; saas-apocalypse: MicroSaasSaturationDeck 1, PostAiArchetypesLab 2, PricingPivotsDeck 1, SaasExplorerTable 4), and verify-build.ts lacks an HTML link/prefetch gate.",
+      "proposed_fix": "Add data-astro-prefetch to all 44 internal <a href> callsites across the 19 TSX files and add a permanent HTML link-hygiene gate to apps/playground/scripts/verify-build.ts rejecting broken internal href=\"/...\" links, internal href=\"/...\" links missing data-astro-prefetch, and external target=\"_blank\" links missing rel=\"noopener\".",
+      "fixed": false,
+      "root_cause_fix": null
+    },
+    {
+      "id": "D5",
+      "severity": "MEDIUM",
+      "category": "lens15_methodology_hardcoded_phase12_initial_freeze_tag",
+      "file": "apps/playground/src/data/builders/methodology.ts",
+      "detail": "analyzeMethodology() auto-selects phase13_pre_squash_final > phase12_initial > phase0_to_9_baseline, but apps/playground/src/data/builders/methodology.ts:199 and apps/playground/src/features/methodology/MethodologyHeroDeck.tsx:86 hardcode 'phase12_initial', and FREEZE_TAGS in apps/playground/src/features/methodology/url-state.ts:7 omits 'phase13_pre_squash_final', blocking automatic P13.28 rollover.",
+      "proposed_fix": "Add optional freezeTag?: MethodologyFreezeTag to MethodologyBuilderPaths and pass it conditionally into analyzeMethodology() in builders/methodology.ts; filter MethodologyHeroDeck.tsx:86 by m.freezeTag === data.meta.freezeTag; add 'phase13_pre_squash_final' to FREEZE_TAGS in methodology/url-state.ts:7; add a dynamic freeze-tag regression test in apps/playground/test/methodology-lens.test.ts.",
+      "fixed": false,
+      "root_cause_fix": null
+    },
+    {
+      "id": "D6",
+      "severity": "LOW",
+      "category": "biome_lint_warnings_and_negative_currency_label_in_phase12",
+      "file": "apps/playground/src/features/people/PeopleHeroDeck.tsx",
+      "detail": "biome check . reports 4 Phase 12 warnings: PeopleHeroDeck.tsx:907 formatter '${c}B' triggers lint/suspicious/noTemplateCurlyInString and formats negative SBC-adjusted FCF values as '$-X.XB' instead of '-$X.XB'; people-engine.ts:191 p[0]!.toUpperCase() triggers noNonNullAssertion; apps/playground/test/saas-apocalypse-lens.test.ts:299-300 CANONICAL_PROFILES[0]! and [2]! trigger noNonNullAssertion. (The 5th Biome warning on packages/cli/src/validator.ts 1.1 MiB > 1.0 MiB is pre-existing outside Phase 12.)",
+      "proposed_fix": "Replace PeopleHeroDeck.tsx:907 formatter with a typed callback emitting '-$X.XB' for negatives and '$X.XB' for non-negatives; replace people-engine.ts:191 with (p[0] ?? '').toUpperCase(); narrow CANONICAL_PROFILES[0] and [2] cleanly in saas-apocalypse-lens.test.ts:299-300 without non-null assertions. Leave validator.ts size warning untouched.",
+      "fixed": false,
+      "root_cause_fix": null
+    }
+  ],
+  "notes": "Phase 12 Red-Team R1 Tick 1 read-only audit (V01-V12 + rotating deep lenses L2-cross-ring-reconciliation-and-math and L4-adapter-schema-and-validator-edges; 14 checks total). CI passed (tsc 0 errors; biome 475 files, 0 errors, 5 warnings [4 Phase 12 tracked as D6 + 1 pre-existing validator.ts size warning]; bun test 874/874 pass, 183,534 expect(), 149 files, 577.82s; apps/playground/test 78/78 pass, 36,165 expect(), 16 files, 7.34s; validate 87,324 rows across 67/67 tables, 0 errors; build:db 33,545 FTS5 rows, 87 SQL / 88 JSON views, 67 JSON Schemas; export:parquet 67 files, 6,128,302 B; playground:ci 16/16 routes, 15/15 live lenses, 84 text assets, 0 CDN/PII/local-path hits). V02 90/90 zero-auth adapters replayed with 0 diffs (+1 expected [SKIP] artificial-analysis); V03 10/10 inventories = 55,578 cells / 0 unfilled_gap; V04 integrity_check=ok / 0 FK violations; V05 87/87 non-empty SQL views; V06 4,177/4,177 local source .md / 0 orphans; V07 4,431 .md files / 0 broken links + 16 HTML pages / 0 broken internal links; V08 0 encoding/control-char hits; V09 282/282 open-card SHA parity / 0 synthetic SHAs / 0 bare-root URLs; V10 0 small/unlinked digests; V11 staging/.env absent. Verified non-defects: 26/26 slice-budget.json slices <= 256,000 B (max 249,926 B saas-apocalypse.json), UnifiedTimelineReader auto-loads all 6 shards on non-empty q, Cognition pueMult properly hydrated via readClampedNumberParam, 11-evolutionary.astro passes all 5 CounterEvidenceDrawer bullets + scopeNotice, [slug].astro intentionally emits 0 routes when 15/15 lenses are live, and all 16 routes satisfy DESIGN_SYSTEM.md §7 thesis <= 22 words, 0 filler openers, 0 unanchored adjectives, .hud-chroma restraint, and 0 as any/@ts-ignore/biome-ignore. Uncovered 6 genuine defects (D1 HIGH V12 0.11.0->0.12.0 sync, D2 HIGH HudChart [option] teardown, D3 HIGH broken cross-lens deep links & write-only URL params, D4 MEDIUM 44 missing data-astro-prefetch callsites + missing verify-build link gate, D5 MEDIUM Lens 15 hardcoded phase12_initial, D6 LOW 4 Biome warnings incl. negative currency formatter bug). Handed off cleanly to isolated Tick 2 Fixer; runner:record-round intentionally NOT called in Tick 1. L1, L3, and L5 remain 100% orthogonal for Round 2."
+}
