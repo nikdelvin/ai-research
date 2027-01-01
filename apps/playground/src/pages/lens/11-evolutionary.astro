@@ -1,0 +1,124 @@
+---
+import CounterEvidenceDrawer, { type CounterEvidenceBullet } from '@components/CounterEvidenceDrawer.astro'
+import LensFooterNav from '@components/LensFooterNav.astro'
+import LensHeader from '@components/LensHeader.astro'
+import LensKpiStrip, { type KpiCardItem } from '@components/LensKpiStrip.astro'
+import { getAdjacentLenses, getLensBySlug } from '@config/lenses'
+import type { EvolutionaryPayload } from '@data/builders/evolutionary'
+import type { OverviewPayload, SearchIndexPayload } from '@data/builders/overview'
+import evolutionaryJson from '@data/generated/evolutionary.json'
+import overviewJson from '@data/generated/overview.json'
+import searchIndexJson from '@data/generated/search-index.json'
+import { EvolutionaryBelowFoldDeck } from '@features/evolutionary/EvolutionaryBelowFoldDeck'
+import { EvolutionaryHeroDeck } from '@features/evolutionary/EvolutionaryHeroDeck'
+import HudLayout from '@layouts/HudLayout.astro'
+
+const overview = overviewJson as unknown as OverviewPayload
+const searchIndex = searchIndexJson as unknown as SearchIndexPayload
+const evolutionary = evolutionaryJson as unknown as EvolutionaryPayload
+const lens = getLensBySlug('11-evolutionary')
+const adjacent = getAdjacentLenses('/lens/11-evolutionary')
+const m = evolutionary.meta
+const bsbDip = evolutionary.analysis.sanctionSweep[1]?.netSanction ?? -0.0458
+const fStar = evolutionary.analysis.sanctionSweep[3]?.breakEvenFineFStar ?? 1.1958
+const fEsc = evolutionary.analysis.sanctionSweep[4]?.escapeFineRequired ?? 6.8553
+const s4Hopf = evolutionary.analysis.fiveCanonicalScenarios[3]?.gammaHopfCeiling ?? 0.1381
+const cal = evolutionary.forecastSummary.retrospectivePowerCalibration
+
+const kpis: readonly KpiCardItem[] = [
+  {
+    label: 'Neuromodulatory Loops',
+    value: `${m.loopCount} circuits`,
+    subLabel: `${m.neuromodulatorClassCount} classes · ${m.conservationTierCount} tiers · 100% myth-refuted`,
+    sourceTag: 'v_neuromodulatory_loops',
+    accent: 'primary'
+  },
+  {
+    label: 'Equilibria Case Ledger',
+    value: `${m.caseCount} cases · ${m.powerEssCount}/${m.coopCommonsCount}/${m.contestedMixedCount}`,
+    subLabel: '5/6 3rd-deg Power-ESS · 6/7 counter-lock-in coop',
+    sourceTag: 'v_power_equilibria_panel',
+    accent: 'secondary'
+  },
+  {
+    label: 'Sanction & Hopf Thresholds',
+    value: `F* ${fStar.toFixed(2)} · F_esc ${fEsc.toFixed(2)}`,
+    subLabel: `F=0.50 backfires ${bsbDip.toFixed(3)} · Hopf gamma<${s4Hopf.toFixed(3)}`,
+    sourceTag: 'analyze:power-equilibria',
+    accent: 'accent'
+  },
+  {
+    label: 'Coordination Forecasts',
+    value: `${m.forecastCount} fcst · BSS +${(cal.brierSkillScore ?? 0).toFixed(2)}`,
+    subLabel: `${m.preregisteredForecastCount} prereg · ${m.resolvedForecastCount} resolved Brier ${(cal.meanBrier ?? 0).toFixed(4)}`,
+    sourceTag: 'v_power_equilibria_forecast_scorecard',
+    accent: 'warning'
+  }
+]
+
+const caveats: readonly CounterEvidenceBullet[] = [
+  {
+    label: 'Heavy-tailed Pareto & small-N oligopoly',
+    anchor: 'Gabaix Pareto alpha~1.0-1.5; frontier N~5-15 labs vs infinite well-mixed ODE',
+    impact:
+      'Gaussian inverse-Mills (+1.76 to +3.37 sigma) is a conservative lower bound; small-N boardroom drift can override mean-field gradients.'
+  },
+  {
+    label: 'Network topology & chaotic non-convergence',
+    anchor: 'Ohtsuki b/c>k, Centola ~25% committed minorities, Galla-Farmer chaotic learning',
+    impact:
+      'Clustered graphs and minority cascades can tip conventions below well-mixed x_crit=0.3333, while multiplayer learning may never settle at an ESS.'
+  },
+  {
+    label: 'In-sample coding vs out-of-sample testing',
+    anchor: '21-case LM/gamma labels are in-sample (5/6 3rd-deg Power-ESS, 6/7 counter-lock-in coop)',
+    impact:
+      'Qualitative fit calibrates mechanisms; true falsification rests on 18 preregistered 2027-2040+ forecasts (2/28 WAF-403 null-SHA on #38597).'
+  },
+  {
+    label: 'Open-weight frontier ceiling & license drift',
+    anchor: '0 CN models in ECI 165+; 5/8 L2->L1 tightening at ECI>=155; irreversible weight risks',
+    impact:
+      '8.77x-40.32x API compression erodes rents below frontier, not yet at ECI 165+ or without proliferation trade-offs.'
+  },
+  {
+    label: 'Two-layer accountability & non-moralism',
+    anchor: '$709.8B TTM CapEx, $271.1B off-BS, 8/8 unreported $43.15B acquihires, 24/69 commercial reversals',
+    impact:
+      'Symmetric incentive convergence explains concentration structurally without weakening statutory, fiduciary, disclosure, or antitrust accountability.'
+  }
+]
+
+const thesis =
+  'Across 10 drive circuits and 21 equilibria, voluntary pledges trap Power-ESS while statutory fines (F*>=1.20) plus open-weight compression unlock escape.'
+---
+
+<HudLayout
+  title={`${lens?.shortTitle ?? '11 Evolutionary'} · ${lens?.title ?? 'Neurochemical Drives & Power Equilibria'} — AI Research Observatory`}
+  description={lens?.hook ?? '10 drive circuits, 21 niche-construction cases, and replicator-sanction equilibria.'}
+  ringLabel={lens?.ringLabel ?? 'Ring 3D'}
+  activeTitle={lens?.shortTitle ?? '11 Evolutionary'}
+  totalRows={overview.totalRows}
+  lensCount={overview.lensCards.length}
+  searchIndex={searchIndex}
+>
+  <LensHeader
+    ringLabel={lens?.ringLabel ?? 'Ring 3D'}
+    title={lens?.title ?? 'Neurochemical Drives & Power Equilibria'}
+    thesis={thesis}
+    paper={lens?.paper ?? 'Paper IX'}
+    views={['v_neuromodulatory_loops', 'v_niche_construction_equilibria', 'v_power_equilibria_panel']}
+    status="live"
+    stepId="P12.12"
+  />
+
+  <LensKpiStrip items={kpis} />
+
+  <EvolutionaryHeroDeck client:load data={evolutionary} />
+
+  <EvolutionaryBelowFoldDeck client:visible data={evolutionary} />
+
+  <CounterEvidenceDrawer bullets={caveats} scopeNotice={m.accountabilityAndPrecisionNotice} />
+
+  <LensFooterNav prev={adjacent.prev} next={adjacent.next} />
+</HudLayout>

@@ -3,6 +3,7 @@ import { join } from 'node:path'
 import { buildCognitionData } from '../src/data/builders/cognition.ts'
 import { buildCorporaData } from '../src/data/builders/corpora.ts'
 import { buildEconomicsData } from '../src/data/builders/economics.ts'
+import { buildEvolutionaryData } from '../src/data/builders/evolutionary.ts'
 import { buildLineageData } from '../src/data/builders/lineage.ts'
 import { buildMacroData } from '../src/data/builders/macro.ts'
 import { buildOverviewData, buildSearchIndexData } from '../src/data/builders/overview.ts'
@@ -40,6 +41,7 @@ const main = (): void => {
   const robotics = buildRoboticsData()
   const people = buildPeopleData()
   const cognition = buildCognitionData()
+  const evolutionary = buildEvolutionaryData()
 
   cleanStaleTimelineShards()
 
@@ -56,6 +58,7 @@ const main = (): void => {
     writeGeneratedSlice(GENERATED_DATA_DIR, 'robotics.json', robotics),
     writeGeneratedSlice(GENERATED_DATA_DIR, 'people.json', people),
     writeGeneratedSlice(GENERATED_DATA_DIR, 'cognition.json', cognition),
+    writeGeneratedSlice(GENERATED_DATA_DIR, 'evolutionary.json', evolutionary),
     ...timeline.shards.map((shard) =>
       writeGeneratedSlice(PUBLIC_TIMELINE_DATA_DIR, `sources-${shard.shardIndex}.json`, shard)
     )

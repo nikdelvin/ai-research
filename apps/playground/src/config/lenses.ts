@@ -223,7 +223,7 @@ export const LENSES: readonly LensEntry[] = [
     ringLabel: 'Ring 3D',
     paper: 'Paper IX',
     stepId: 'P12.12',
-    status: 'planned',
+    status: 'live',
     hook: '10 drive circuits, 21 niche-construction cases, and replicator-sanction equilibria.',
     primaryViews: ['v_neuromodulatory_loops', 'v_niche_construction_equilibria', 'v_power_equilibria_panel'],
     featureDir: 'src/features/evolutionary/'
