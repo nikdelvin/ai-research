@@ -1,0 +1,41 @@
+---
+export interface GuideDataPoint {
+  readonly label: string
+  readonly value: string
+  readonly note: string
+  readonly accent?: 'primary' | 'accent' | 'warning' | 'error' | 'secondary'
+}
+
+interface Props {
+  heading?: string
+  locale?: 'en' | 'ru'
+  items: readonly GuideDataPoint[]
+}
+
+const { heading, locale = 'en', items } = Astro.props
+const resolvedHeading = heading ?? (locale === 'ru' ? 'Что показывают данные' : 'What the data shows')
+
+const textMap: Readonly<Record<string, string>> = {
+  primary: 'text-primary',
+  accent: 'text-accent',
+  warning: 'text-warning',
+  error: 'text-error',
+  secondary: 'text-secondary'
+}
+---
+
+<div class="my-7 border-y border-base-content/12 py-4">
+  <div class="mb-3 text-xs font-medium text-base-content/55">{resolvedHeading}</div>
+  <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-base-content/10">
+    {items.map((item, idx) => {
+      const accent = item.accent ?? 'primary'
+      return (
+        <div class={idx === 0 ? 'lg:pr-5' : idx === items.length - 1 ? 'lg:pl-5' : 'lg:px-5'}>
+          <div class="text-[11px] text-base-content/55">{item.label}</div>
+          <div class={`font-mono-tabular mt-1 text-xl font-bold tracking-tight ${textMap[accent]}`}>{item.value}</div>
+          <div class="mt-1 text-xs leading-snug text-base-content/60">{item.note}</div>
+        </div>
+      )
+    })}
+  </div>
+</div>

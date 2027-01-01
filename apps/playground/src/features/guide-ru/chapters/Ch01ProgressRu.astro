@@ -1,0 +1,155 @@
+---
+import type { GuideRuPayload } from '@data/builders/guide-ru'
+import { GuideChartCard } from '../GuideChartCard'
+import ChapterShell from '../components/ChapterShell.astro'
+import DataCalloutStrip from '../components/DataCalloutStrip.astro'
+import MythRealityGrid from '../components/MythRealityGrid.astro'
+import ProveUsWrong from '../components/ProveUsWrong.astro'
+import SourcePill from '../components/SourcePill.astro'
+
+interface Props {
+  guide: GuideRuPayload
+}
+
+const { guide } = Astro.props
+const { ch1, charts, sources } = guide
+const fmt = (n: number) => n.toLocaleString('en-US')
+---
+
+<ChapterShell
+  id="ch-1"
+  number="01"
+  locale="ru"
+  title="Как на самом деле развивался ИИ (2017–2026) — без хайпа"
+  subtitle="Четыре понятных двигателя роста современных моделей — и почему интеллект 2023 года подешевел в сотни раз, а свежие человеческие данные начали иссякать."
+  takeaway={`Верхняя планка возможностей выросла с ECI ${ch1.eciStartVal.toFixed(1)} (${ch1.eciStartDate.slice(0, 4)}) до ${ch1.eciEndVal.toFixed(1)} (${ch1.eciEndDate.slice(0, 4)}), а цена за качество уровня 2023 года упала в ${ch1.deflation120DropX ? `${ch1.deflation120DropX.toFixed(0)}×` : 'десятки'} раз. При этом открытые человеческие вопросы и ответы стремительно сокращаются.`}
+  lensLinks={[
+    { label: 'Линза 01 · Прогресс', href: '/lens/01-progress' },
+    { label: 'Линза 02 · Родословная', href: '/lens/02-lineage' },
+    { label: 'Линза 03 · Экономика', href: '/lens/03-economics' },
+    { label: 'Линза 04 · Хронология', href: '/lens/04-timeline?tab=sources' },
+    { label: 'Линза 05 · Корпуса', href: '/lens/05-corpora' }
+  ]}
+>
+  <p>
+    Если читать только заголовки, кажется, что ИИ — это череда внезапных фокусов. На деле с момента выхода статьи про
+    архитектуру Transformer в 2017 году прогресс держится на четырёх вполне земных рычагах: <strong>вычисления</strong>
+    (кластеры большего размера), <strong>алгоритмы</strong> (более эффективное обучение и разреженные смеси
+    экспертов), <strong>данные</strong> (тексты, код, книги) и появившиеся с 2024 года{' '}
+    <strong>вычисления во время ответа</strong> (test-time compute), когда модели дают время подумать по шагам.
+  </p>
+  <p>
+    Аналогия простая: раньше ученику просто давали библиотеку побольше и учили быстрее читать. Рассуждающим моделям
+    ещё и положили на парту черновик с дополнительным временем на экзамене. В нашем реестре собрано{' '}
+    <strong>{ch1.eciCount}</strong> сопоставимых оценок ECI (Epoch Capabilities Index) и{' '}
+    <strong>{ch1.metrCount}</strong> замеров длительности решаемых задач по{' '}
+    <strong>{ch1.populatedBenchmarks}</strong> бенчмаркам
+    <SourcePill
+      sourceId="src-epoch-benchmark-data-2026-12-24"
+      label="Epoch ECI"
+      title={sources['src-epoch-benchmark-data-2026-12-24']?.title}
+    />
+    <SourcePill
+      sourceId="src-metr-horizon-v1-1-2026-12-24"
+      label="METR"
+      title={sources['src-metr-horizon-v1-1-2026-12-24']?.title}
+    />.
+    Из них <strong>{ch1.saturatedCount}</strong> тестов уже «пробиты» в потолок — исследователям приходится каждый год
+    придумывать более сложные задачи.
+  </p>
+
+  <DataCalloutStrip
+    locale="ru"
+    items={[
+      {
+        label: 'Потолок возможностей ECI',
+        value: `${ch1.eciStartVal.toFixed(1)} → ${ch1.eciEndVal.toFixed(1)}`,
+        note: `${ch1.eciStartDate.slice(0, 4)} → ${ch1.eciEndName} (${ch1.eciEndDate.slice(0, 4)})`,
+        accent: 'primary'
+      },
+      {
+        label: 'Падение цены (ECI ≥120)',
+        value: ch1.deflation120DropX ? `в ${ch1.deflation120DropX.toFixed(0)}× дешевле` : 'н/д',
+        note: `$${ch1.deflation120StartUsd?.toFixed(2) ?? '—'} → $${ch1.deflation120EndUsd?.toFixed(4) ?? '—'} за 1 млн токенов`,
+        accent: 'accent'
+      },
+      {
+        label: 'Спад Stack Overflow',
+        value: `${ch1.soMonthlyCollapsePct.toFixed(1)}%`,
+        note: `${fmt(ch1.soPeakOct2022)} (окт. 2022) → ${fmt(ch1.soLatestNov2026)} (нояб. 2026)`,
+        accent: 'error'
+      },
+      {
+        label: 'Объём учебных данных',
+        value: `${ch1.wave1MidT.toFixed(0)} трлн ток.`,
+        note: `Волна 1 (середина) · ${ch1.litigationCount} исков · ${ch1.rctsTotal} RCT`,
+        accent: 'warning'
+      }
+    ]}
+  />
+
+  <GuideChartCard
+    client:visible
+    locale="ru"
+    kind="capability-cost"
+    eciFrontier={charts.eciFrontier}
+    deflationQuarters={charts.deflationQuarters}
+  />
+
+  <p>
+    Самый неожиданный факт для нетехнического читателя — скорость, с которой <strong>дешевеет вчерашний уровень
+    интеллекта</strong>. Производительность уровня GPT-4 (ECI ≥ 120) падает в цене примерно в{' '}
+    <strong>{ch1.deflation120AnnualX?.toFixed(1) ?? '—'}× раза каждый год</strong>. На открытом рынке среди{' '}
+    <strong>{ch1.pricingModels2026Paid}</strong> платных моделей одна и та же сеть может отличаться по цене у разных
+    хостеров до <strong>{ch1.maxHostSpreadX.toFixed(1)}×</strong>, а кэширование контекста сбивает стоимость повторных
+    запросов до медианы <strong>{(ch1.cacheMedianRatio * 100).toFixed(0)}%</strong> от базовой ставки.
+  </p>
+
+  <h3>Тихая обратная связь: данные людей иссякают</h3>
+  <p>
+    Масштабирование упирается в любопытную экологическую петлю. Раньше программисты писали миллионы живых ответов на
+    Stack Overflow, создавая чистое топливо для обучения. Когда разработчики ушли к ассистентам, поток вопросов в месяц
+    рухнул с <strong>{fmt(ch1.soPeakOct2022)}</strong> до <strong>{fmt(ch1.soLatestNov2026)}</strong>, тогда как число
+    публичных репозиториев на GitHub выросло на <strong>+{ch1.githubGrowthPct.toFixed(1)}%</strong> — смешивая реальную
+    инженерию с валом автосгенерированного кода. Из <strong>{ch1.fieldCount}</strong> научных областей{' '}
+    <strong>{ch1.zeroBenchmarkFieldCount}</strong> до сих пор не имеют ни одного стандартного бенчмарка, а{' '}
+    <strong>{ch1.litigationCount}</strong> авторских исков закрывают свободный веб в лицензируемые загоны.
+  </p>
+
+  <MythRealityGrid
+    locale="ru"
+    pairs={[
+      {
+        myth: '«ИИ упёрся в стену — после 2023 года модели перестали умнеть».',
+        reality: `Потолок способностей стабильно рос (${ch1.eciStartVal.toFixed(1)} → ${ch1.eciEndVal.toFixed(1)} ECI), а рассуждающие режимы заметно расширили горизонт решаемых задач.`,
+        anchor: `n=${ch1.eciCount} оценок ECI · ${ch1.metrCount} замеров METR`
+      },
+      {
+        myth: '«Если тест по коду показывает 90%, опытные разработчики работают на 90% быстрее».',
+        reality: 'Полевые рандомизированные испытания (RCT) фиксируют большой разрыв между чистыми задачками и сложными реальными репозиториями — вплоть до замедления опытных мейнтейнеров.',
+        anchor: `n=${ch1.rctsTotal} полевых RCT · Линзы 01 и 07`
+      }
+    ]}
+  />
+
+  <ProveUsWrong
+    locale="ru"
+    points={[
+      {
+        claim: 'Синтетические данные и RLVR могут пробить потолок человеческого веба',
+        anchor: `Волна 2 ~${ch1.wave2MidT.toFixed(1)} трлн ток.`,
+        impact: 'В математике, коде и проверяемых симуляциях модели способны бесконечно генерировать себе новые задачи без парсинга сайтов.'
+      },
+      {
+        claim: 'Дешёвые токены могут частично субсидироваться инвесторами',
+        anchor: `Разброс хостеров до ${ch1.maxHostSpreadX.toFixed(1)}×`,
+        impact: 'Провайдеры, работающие ниже полной стоимости замены железа, могут поднять тарифы при сжатии венчурного капитала (см. главу 3).'
+      },
+      {
+        claim: 'Насыщение бенчмарков скрывает неровные сбои',
+        anchor: `${ch1.saturatedCount}/${ch1.populatedBenchmarks} тестов пробиты`,
+        impact: 'Высокий балл на статичном экзамене не гарантирует надёжной работы в длинном, меняющемся проекте.'
+      }
+    ]}
+  />
+</ChapterShell>
