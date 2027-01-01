@@ -1,6 +1,6 @@
 ---
 import LensFooterNav from '@components/LensFooterNav.astro'
-import { getAdjacentLenses, GUIDE_CHAPTERS, GUIDE_ENTRY } from '@config/lenses'
+import { getAdjacentLenses, GUIDE_CHAPTERS, GUIDE_ENTRY, GUIDE_RU_ENTRY } from '@config/lenses'
 import type { GuidePayload } from '@data/builders/guide'
 import type { OverviewPayload, SearchIndexPayload } from '@data/builders/overview'
 import guideJson from '@data/generated/guide.json'
@@ -84,6 +84,27 @@ const fmtPct = (v: number): string => `${(v * 100).toFixed(0)}%`
           <span class="badge badge-ghost badge-sm font-mono-tabular text-base-content/65">
             ~{guide.meta.estimatedReadMinutes} min read
           </span>
+          <div
+            class="font-mono-tabular ml-auto inline-flex items-center rounded-field border border-base-content/15 bg-base-100/70 p-0.5 text-[11px]"
+            role="navigation"
+            aria-label="Guide language"
+          >
+            <a
+              href={withBase(GUIDE_ENTRY.href)}
+              data-astro-prefetch
+              aria-current="page"
+              class="rounded bg-info px-2 py-0.5 font-semibold text-info-content no-underline"
+            >
+              EN
+            </a>
+            <a
+              href={withBase(GUIDE_RU_ENTRY.href)}
+              data-astro-prefetch
+              class="rounded px-2 py-0.5 text-base-content/70 no-underline transition-colors hover:text-warning"
+            >
+              RU
+            </a>
+          </div>
         </div>
 
         <h1 class="font-display hud-chroma text-3xl font-extrabold tracking-tight text-base-content sm:text-4xl">

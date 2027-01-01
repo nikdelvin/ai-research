@@ -1,0 +1,328 @@
+---
+import type { GuideRuPayload } from '@data/builders/guide-ru'
+import { GuideChartCard } from '../GuideChartCard'
+import ChapterShell from '../components/ChapterShell.astro'
+import DataCalloutStrip from '../components/DataCalloutStrip.astro'
+import MythRealityGrid from '../components/MythRealityGrid.astro'
+import ProveUsWrong from '../components/ProveUsWrong.astro'
+import SourcePill from '../components/SourcePill.astro'
+
+interface Props {
+  guide: GuideRuPayload
+}
+
+const { guide } = Astro.props
+const { ch3, charts, sources } = guide
+const fmtUsdB = (v: number | null) => (v === null ? 'н/д' : `$${v.toFixed(1)} млрд`)
+const getTrip = (id: string) => ch3.tripwires.find((t) => t.forecastId === id)
+const capexCut = getTrip('fcst-pre-hyperscaler-capex-cut-15pct-2028')
+const spvStress = getTrip('fcst-pre-neocloud-spv-stress-hy600-2029')
+const capeCompress = getTrip('fcst-pre-cape-compress-30pct-sp500dd-2029')
+const profitClears = getTrip('fcst-pre-ai-profit-clears-gpu-depr-2030')
+const regE2030 = getTrip('fcst-pre-regime-e-2030')
+const regE2040 = getTrip('fcst-pre-regime-e-2040')
+const pct = (p: number | undefined) => (p === undefined ? '—' : `${(p * 100).toFixed(0)}%`)
+const spotDiscounts = charts.gpuSpot
+  .map((g) => g.discountPct)
+  .filter((d): d is number => d !== null)
+  .map((d) => Math.abs(d))
+const spotMinPct = spotDiscounts.length > 0 ? Math.min(...spotDiscounts) : null
+const spotMaxPct = spotDiscounts.length > 0 ? Math.max(...spotDiscounts) : null
+const spotRangeText =
+  spotMinPct !== null && spotMaxPct !== null ? `${spotMinPct.toFixed(0)}%–${spotMaxPct.toFixed(0)}%` : 'заметно'
+const infraLives = charts.bubbleCycles
+  .filter((b) => !b.isOngoing && ['dotcom-telecom-1995', 'electrification-1890s', 'uk-railways-1840s'].includes(b.id))
+  .map((b) => b.assetLifeYears)
+  .filter((v): v is number => v !== null && v > 0)
+const minLifeMult = infraLives.length > 0 ? Math.min(...infraLives) / ch3.aiAssetLifeMidYr : null
+const maxLifeMult = infraLives.length > 0 ? Math.max(...infraLives) / ch3.aiAssetLifeMidYr : null
+const lifeMultText =
+  minLifeMult !== null && maxLifeMult !== null
+    ? `в ${minLifeMult.toFixed(1)}–${maxLifeMult.toFixed(1)}× быстрее`
+    : 'кратно быстрее'
+---
+
+<ChapterShell
+  id="ch-3"
+  number="03"
+  locale="ru"
+  flagship={true}
+  badge="Ключевой разбор"
+  title="Главный вопрос: ИИ — это пузырь? Когда и как он может лопнуть?"
+  subtitle="Честный разбор на простом языке: сравниваем сегодняшнюю гонку капитальных вложений со 180 годами техно-пузырей, амортизацией GPU, теневым кредитом и конкретными сигналами раннего предупреждения."
+  takeaway={`Сама технология на 100% реальна, но её инвестиционный цикл выглядит как гибридная аномалия: узкий CapEx (${ch3.b935PctGdp.toFixed(2)}% ВВП; широкий ICT ${ch3.ictPctGdp.toFixed(2)}%) близок к историческим бумам, Shiller CAPE вышел на #2 место за всю историю (${ch3.peakCape.toFixed(2)}), а чипы устаревают за ~${ch3.aiAssetLifeMidYr} года — ${lifeMultText}, чем оптика, сети или железные дороги. Резкий обвал не гарантирован, но наша априорная оценка режима E (сдувание пузыря / многолетняя пауза) составляет ${pct(regE2030?.prob)} к 2030 году.`}
+  lensLinks={[
+    { label: 'Линза 06 · Капитал и пузыри', href: '/lens/06-macro?section=capital' },
+    { label: 'Линза 07 · Прогнозы', href: '/lens/07-trajectories?section=forecasts' },
+    { label: 'Линза 14 · Синтез', href: '/lens/14-synthesis?section=bayesian' }
+  ]}
+>
+  <div class="mb-5 border border-warning/35 bg-warning/10 px-4 py-2.5 text-xs leading-relaxed text-base-content/90">
+    <strong class="font-mono-tabular text-[10px] tracking-[0.12em] text-warning uppercase">
+      Не инвестиционная рекомендация ·{' '}
+    </strong>
+    Этот раздел — исключительно академический экономический и исторический анализ по открытой отчётности и
+    предрегистрированным прогнозам. Он не является финансовым советом, оценкой акций или рекомендацией покупать либо
+    продавать какие-либо активы.
+  </div>
+
+  <h3>1. Реальная технология против перегретого цикла капитала (1840–2026)</h3>
+  <p>
+    Обычно люди спорят: «ИИ — это революция или пузырь?», будто верным может быть только одно. История доказывает
+    обратное: <strong>крупнейшие пузыри почти всегда надуваются вокруг технологий, которые действительно меняют
+    мир.</strong> Британские железные дороги 1840-х перевернули торговлю — и разорили большинство акционеров.
+    Электрификация 1920-х дала свет городам — и рухнула через пирамиды холдингов. Оптическое волокно 1999–2000 годов
+    построило фундамент современного интернета — и обанкротило десятки операторов связи.
+  </p>
+  <p>
+    Сравнение с <strong>7 завершёнными циклами с 1844 года</strong> показывает необычный гибрид
+    <SourcePill
+      sourceId="src-shiller-ie-data-2026"
+      label="Shiller CAPE"
+      title={sources['src-shiller-ie-data-2026']?.title}
+    />:
+    в отличие от убыточных доткомов, пять главных американских гиперскейлеров зарабатывают колоссальный живой денежный
+    поток. Но при этом мультипликатор Shiller CAPE взлетел до <strong>{ch3.peakCape.toFixed(2)}</strong> (
+    {ch3.peakCapePeriod}, {ch3.peakCapePctRank.toFixed(1)}-й перцентиль с 1881 года; последний срез{' '}
+    {ch3.latestCapePeriod}: <strong>{ch3.latestCape.toFixed(2)}</strong>) на фоне реальной доходности 10-летних
+    трежерис около <strong>+{ch3.latestReal10yPct.toFixed(2)}%</strong>. Это сжало премию Excess CAPE Yield до{' '}
+    <strong>{ch3.latestEcyPct.toFixed(2)}%</strong>, а концентрация топ-10 компаний в S&amp;P 500 держится на{' '}
+    <strong>{ch3.latestTop10ConcPct?.toFixed(1) ?? '—'}%</strong>.
+  </p>
+
+  <DataCalloutStrip
+    locale="ru"
+    heading="Сводка разбора пузыря (live SQLite)"
+    items={[
+      {
+        label: 'Пик Shiller CAPE в цикле ИИ',
+        value: ch3.peakCape.toFixed(2),
+        note: `${ch3.peakCapePeriod} (#2 с 1881 г.) · текущий ${ch3.latestCape.toFixed(2)}`,
+        accent: 'error'
+      },
+      {
+        label: 'CapEx ИИ в % ВВП США',
+        value: `${ch3.b935PctGdp.toFixed(2)}% / ${ch3.ictPctGdp.toFixed(2)}%`,
+        note: `Узкий BEA B935 vs. широкий ICT A679 (${ch3.b935DcPctGdp.toFixed(2)}% с ДЦ)`,
+        accent: 'warning'
+      },
+      {
+        label: 'Инверсия срока жизни',
+        value: `~${ch3.aiAssetLifeMidYr} г. vs. ${ch3.completedAssetLifeMedianYr} лет`,
+        note: 'Чипы GPU против медианы прошлых пузырей',
+        accent: 'primary'
+      },
+      {
+        label: 'Часы терпения инвесторов',
+        value: `${ch3.elapsedPatienceQtrs} / ${ch3.completedPatienceMedianQtrs} кв.`,
+        note: `Прошло vs. медиана [${ch3.completedPatienceMinQtrs}–${ch3.completedPatienceMaxQtrs}]`,
+        accent: 'secondary'
+      }
+    ]}
+  />
+
+  <GuideChartCard
+    client:visible
+    locale="ru"
+    kind="bubble-cliometrics"
+    bubbleCycles={charts.bubbleCycles}
+    gpuSpot={charts.gpuSpot}
+  />
+
+  <h3>2. Скрытые уязвимости под капотом</h3>
+  <p>
+    Переключите график выше на режим <strong>«Аренда GPU: On-Demand vs. спот»</strong>. Тоннель или оптический кабель
+    приносят аренду 25–50 лет. Видеокарта теряет ценовую власть, едва выходит следующее поколение
+    <SourcePill
+      sourceId="src-coreweave-cloud-pricing-2026"
+      label="CoreWeave"
+      title={sources['src-coreweave-cloud-pricing-2026']?.title}
+    />
+    <SourcePill
+      sourceId="src-aws-ec2-gpu-price-cut-2025-06"
+      label="AWS Price Cut"
+      title={sources['src-aws-ec2-gpu-price-cut-2025-06']?.title}
+    />:
+    чипы Blackwell уже обходят Hopper и Ampere по стоимости вычислений <code>$/H100e-ч</code>, а спотовые ставки
+    CoreWeave идут на <strong>{spotRangeText}</strong> ниже прайса On-Demand. При этом вторичный рынок опровергает миф
+    «через три года GPU стоит ноль» — 6-летние A100 всё ещё сдаются в аренду и перепродаются
+    <SourcePill
+      sourceId="src-hashrateindex-used-gpu-2026-04"
+      label="HashrateIdx"
+      title={sources['src-hashrateindex-used-gpu-2026-04']?.title}
+    />
+    <SourcePill
+      sourceId="src-serverbuyback-used-gpu-2026-12"
+      label="ServerBuyback"
+      title={sources['src-serverbuyback-used-gpu-2026-12']?.title}
+    />.
+    Настоящая ловушка — <strong>кредитное несовпадение сроков</strong>: дорогой долг на 5–6 лет под актив, основную
+    выручку с которого нужно успеть собрать в первые пару лет.
+  </p>
+  <p>
+    Поверх этого добавляются четыре финансовые конструкции (разбор в Линзе 06):{' '}
+    <strong>забалансовые SPV</strong> (<code>ASC 810/842</code>) — очищенный от дублей пул составляет{' '}
+    <strong>{fmtUsdB(ch3.netOffBsPoolUsdB)}</strong> по <strong>{ch3.netOffBsDealCount}</strong> сделкам рядом с{' '}
+    <strong>{fmtUsdB(ch3.grossPcDcChannelUsdB)}</strong> валового частного кредитования ДЦ и{' '}
+    <strong>{ch3.privateCreditCount}</strong> записями теневого кредита; <strong>круговое финансирование</strong>{' '}
+    (<code>ASC 606</code>, когда поставщик чипов инвестирует в клиента, покупающего эти же чипы);{' '}
+    <strong>концентрация клиентов</strong> (<code>ASC 280</code>); и <strong>усталость акционеров</strong> — на{' '}
+    <strong>{ch3.patienceEventCount}</strong> отчётных событиях рынок уже начал наказывать за рост CapEx и награждать
+    за дисциплину денежного потока.
+  </p>
+
+  <h3>3. Тест на заражение: сценарий 2001 против 2008</h3>
+  <div class="my-4 overflow-x-auto border border-base-content/10">
+    <table class="table table-sm font-mono-tabular text-xs">
+      <thead>
+        <tr class="border-b border-base-content/10 bg-base-300/60 text-[10px] tracking-wider text-base-content/60 uppercase">
+          <th>Параметр</th>
+          <th>Сжатие в стиле 2001 (телеком/акции)</th>
+          <th>Кризис в стиле 2008 (банки)</th>
+          <th>Где ИИ сейчас</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-base-content/10">
+        <tr>
+          <td class="font-semibold text-base-content">Главные спонсоры</td>
+          <td>Убыточные CLEC и товарные кредиты</td>
+          <td>Банки на коротком фондировании</td>
+          <td class="text-accent">Прибыльные гиперскейлеры + закредитованные неооблака</td>
+        </tr>
+        <tr>
+          <td class="font-semibold text-base-content">Кредитные спреды</td>
+          <td>BAA10Y расширился на +209 б.п.</td>
+          <td>BAA10Y взлетел на +423 б.п.</td>
+          <td class="text-accent">Спокойно: BAA10Y {ch3.latestBaa10yBps} б.п. · HY {ch3.latestHyOasBps} б.п.</td>
+        </tr>
+        <tr>
+          <td class="font-semibold text-base-content">Теневой кредит</td>
+          <td>Потери акционеров и бондхолдеров</td>
+          <td>Ночной набег на ABCP (-$350 млрд)</td>
+          <td class="text-warning">Локальные карманы в SPV / BDC / страховщиках</td>
+        </tr>
+        <tr>
+          <td class="font-semibold text-base-content">Вероятный удар</td>
+          <td>Падение техноакций, пауза CapEx</td>
+          <td>Заморозка кредита и рецессия</td>
+          <td class="text-warning">В ядре ближе к 2001; хвост риска — к 2008</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>4. Почему пузырь может <em>не</em> лопнуть (сильные аргументы быков)</h3>
+  <p>
+    Честный разбор обязан усилить и противоположный сценарий. Три подушки безопасности отличают 2026 год от 1999-го:
+    <strong>(1) Живой операционный поток:</strong> основную часть CapEx оплачивают монополии рекламы, облаков и ПО, а не
+    деньги IPO. <strong>(2) Реальный спрос на инференс:</strong> потребление API и корпоративная интеграция растут,
+    даже если окупаемость запаздывает. <strong>(3) Государственный оборонный пол:</strong> вычисления стали вопросом
+    национальной безопасности
+    <SourcePill
+      sourceId="src-idmil-sipri-milex-2025-2026"
+      label="SIPRI 2025"
+      title={sources['src-idmil-sipri-milex-2025-2026']?.title}
+    />
+    <SourcePill
+      sourceId="src-p703-sipri-trends-2025"
+      label="SIPRI Trends"
+      title={sources['src-p703-sipri-trends-2025']?.title}
+    />.
+    В 2025 году военные расходы США достигли <strong>{fmtUsdB(ch3.usDefense2025UsdB)}</strong> (Китай:{' '}
+    <strong>{fmtUsdB(ch3.cnDefense2025UsdB)}</strong>), но профильный оборонный бюджет США на ИИ и автономию в 2026-м
+    составляет <strong>{fmtUsdB(ch3.usAiDefense2026UsdB)}</strong> — всего{' '}
+    <strong>{ch3.dedicatedAiFloorPct?.toFixed(2) ?? '—'}%</strong> от CapEx гиперскейлеров (
+    {fmtUsdB(ch3.hyperscalerCapex2026UsdB)}). То есть государство даёт стратегический <em>пол</em>, но не способно
+    полностью выкупить провал коммерческого спроса.
+  </p>
+
+  <h3>5. Когда и как он может лопнуть? (Сигналы вместо гадания по датам)</h3>
+  <p>
+    Точный вторник разворота рынка не знает никто — любая календарная дата будет выдумкой. Вместо этого мы выделяем
+    <strong>окно структурного давления (2026–2030)</strong> по историческим часам терпения (прошло{' '}
+    <strong>{ch3.elapsedPatienceQtrs}</strong> кварталов при медиане прошлых циклов{' '}
+    <strong>{ch3.completedPatienceMedianQtrs}</strong>) и фиксируем проверяемые трипвайры:
+  </p>
+
+  <div class="my-4 overflow-x-auto border border-base-content/10">
+    <table class="table table-sm font-mono-tabular text-xs">
+      <thead>
+        <tr class="border-b border-base-content/10 bg-base-300/60 text-[10px] tracking-wider text-base-content/60 uppercase">
+          <th>Наблюдаемый трипвайр</th>
+          <th>Окно</th>
+          <th>Оценка</th>
+          <th>О чём это говорит</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-base-content/10">
+        <tr>
+          <td class="font-semibold text-base-content">Срез CapEx гиперскейлеров ≥15% г/г</td>
+          <td>до 2028</td>
+          <td class="text-warning">{pct(capexCut?.prob)}</td>
+          <td>Начало паузы и воздушной ямы у поставщиков</td>
+        </tr>
+        <tr>
+          <td class="font-semibold text-base-content">Стресс неооблаков / SPV (HY ≥600 б.п.)</td>
+          <td>до 2029</td>
+          <td class="text-warning">{pct(spvStress?.prob)}</td>
+          <td>Кризис рефинансирования коротких GPU-долгов</td>
+        </tr>
+        <tr>
+          <td class="font-semibold text-base-content">Сжатие CAPE и просадка ≥30%</td>
+          <td>до 2029</td>
+          <td class="text-warning">{pct(capeCompress?.prob)}</td>
+          <td>Широкая переоценка рынка на высоких ставках</td>
+        </tr>
+        <tr>
+          <td class="font-semibold text-base-content">Прибыль ИИ перекрывает амортизацию GPU</td>
+          <td>до 2030</td>
+          <td class="text-accent">{pct(profitClears?.prob)}</td>
+          <td>Мягкая посадка за счёт реального спроса</td>
+        </tr>
+        <tr>
+          <td class="font-semibold text-base-content">Режим E: сдувание пузыря / пауза</td>
+          <td>2030 / 2040</td>
+          <td class="text-error">{pct(regE2030?.prob)} / {pct(regE2040?.prob)}</td>
+          <td>Многолетний сброс перед волной внедрения</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <MythRealityGrid
+    locale="ru"
+    pairs={[
+      {
+        myth: '«Либо ИИ — полный скам, либо акции будут расти вечно».',
+        reality: 'Железные дороги, электричество и оптика доказали: великая технология спокойно сочетается с обвалом сектора на 50–85%.',
+        anchor: 'n=7 завершённых циклов · Линза 06'
+      },
+      {
+        myth: '«Если ИИ-пузырь лопнет, нас ждёт второй банковский крах 2008 года».',
+        reality: `У гиперскейлеров мощный денежный поток, а спреды спокойны (IG ${ch3.latestIgOasBps} б.п., HY ${ch3.latestHyOasBps} б.п.) — ядро ближе к сценарию 2001 года, если не разрастётся заражение в частном кредите.`,
+        anchor: 'v_private_credit_contagion'
+      }
+    ]}
+  />
+
+  <ProveUsWrong
+    locale="ru"
+    points={[
+      {
+        claim: 'Корпоративная окупаемость успеет догнать CapEx',
+        anchor: `Прибыль > аморт. p=${pct(profitClears?.prob)}`,
+        impact: 'Если агенты дадут устойчивый рост маржи уже в 2027–2028 годах, цикл плавно перейдёт в прибыль без обвала.'
+      },
+      {
+        claim: 'Зарубежные страховщики и BDC скрывают больший рычаг',
+        anchor: `Валовой канал страховщиков ${fmtUsdB(ch3.grossInsurerChannelUsdB)}`,
+        impact: 'Запаздывающие оценки непубличного кредита могут превратить локальный дефолт неооблака в более резкий шок.'
+      },
+      {
+        claim: 'Энергообеспеченные здания переживут списание видеокарт',
+        anchor: 'Смешанный срок кампуса ~11.5–15.5 лет',
+        impact: 'Даже в режиме E готовые корпуса, подстанции, оптика и открытые веса станут дешёвой базой для строителей 2030-х.'
+      }
+    ]}
+  />
+</ChapterShell>

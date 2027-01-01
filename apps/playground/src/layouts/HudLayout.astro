@@ -18,9 +18,11 @@ interface Props {
   lensCount: number
   datasetVersion?: string
   searchIndex: SearchIndexPayload
+  lang?: 'en' | 'ru'
 }
 
-const { title, description, ringLabel, activeTitle, totalRows, lensCount, datasetVersion, searchIndex } = Astro.props
+const { title, description, ringLabel, activeTitle, totalRows, lensCount, datasetVersion, searchIndex, lang = 'en' } =
+  Astro.props
 const resolvedDatasetVersion = datasetVersion ?? (overviewJson as unknown as OverviewPayload).datasetVersion
 const totalRowsLabel = totalRows.toLocaleString('en-US')
 const faviconHref = withBase('/favicon.svg')
@@ -39,7 +41,7 @@ const outfitFontCss = [200, 400, 600, 800]
 ---
 
 <!doctype html>
-<html lang="en" data-theme="obsidian-hud">
+<html lang={lang} data-theme="obsidian-hud">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

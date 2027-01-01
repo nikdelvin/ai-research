@@ -1,0 +1,22 @@
+---
+import { withBase } from '@lib/base-path'
+
+interface Props {
+  sourceId: string
+  label?: string
+  title?: string
+}
+
+const { sourceId, label, title } = Astro.props
+const display = label ?? sourceId.replace(/^src-/, '')
+const href = withBase(`/lens/04-timeline?tab=sources&q=${encodeURIComponent(sourceId)}`)
+---
+
+<a
+  href={href}
+  data-astro-prefetch
+  title={title ?? sourceId}
+  class="badge badge-outline badge-xs font-mono-tabular mx-0.5 inline-flex border-accent/40 align-middle text-[10px] text-accent no-underline transition-colors hover:border-accent hover:bg-accent/15"
+>
+  {display}
+</a>

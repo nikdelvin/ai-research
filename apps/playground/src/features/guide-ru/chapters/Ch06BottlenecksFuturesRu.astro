@@ -1,0 +1,147 @@
+---
+import type { GuideRuPayload } from '@data/builders/guide-ru'
+import { GuideChartCard } from '../GuideChartCard'
+import ChapterShell from '../components/ChapterShell.astro'
+import DataCalloutStrip from '../components/DataCalloutStrip.astro'
+import MythRealityGrid from '../components/MythRealityGrid.astro'
+import ProveUsWrong from '../components/ProveUsWrong.astro'
+
+interface Props {
+  guide: GuideRuPayload
+}
+
+const { guide } = Astro.props
+const { ch6, charts } = guide
+const sevColor = (s: number) => (s >= 5 ? 'badge-error' : s >= 4 ? 'badge-warning' : 'badge-neutral')
+const regPct = (code: string) => {
+  const found = charts.regime2030.find((r) => r.code === code)
+  return found ? `${(found.prob * 100).toFixed(0)}%` : '—'
+}
+---
+
+<ChapterShell
+  id="ch-6"
+  number="06"
+  locale="ru"
+  title="Самые жёсткие блокеры, возможные прорывы и сценарии 2027–2040+"
+  subtitle="Вместо ставки на один эффектный сюжет из фантастики мы отслеживаем 13 конкретных ограничений и пять конкурирующих режимов будущего с проверяемыми признаками."
+  takeaway={`${ch6.blockerSev5Count} из ${ch6.blockerCount} структурных блокеров стоят на максимальной тяжести (5/5), а подтверждённых автономных открытий уровня Tier-4 пока ${ch6.discoveryTier4Count}. Поэтому режим B (неравномерный Tool-AI, ${regPct('B')} к 2030 г.), режим D (насыщение, ${regPct('D')}) и режим E (сдувание пузыря, ${regPct('E')}) опережают «быстрый взлёт» (${regPct('A')}).`}
+  lensLinks={[
+    { label: 'Линза 07 · Блокеры и безопасность', href: '/lens/07-trajectories?section=blockers' },
+    { label: 'Линза 14 · Синтез и режимы', href: '/lens/14-synthesis?section=bayesian' }
+  ]}
+>
+  <p>
+    Спросите десять экспертов про ИИ в 2035 году — получите десять разных фильмов. Почему? Потому что прогресс — это
+    не одна ручка громкости, а гонка между прорывами (рассуждения, верификация, архитектуры после Transformer) и{' '}
+    <strong>{ch6.blockerCount} структурными блокерами</strong>: от исчерпания данных и кибербезопасности до
+    непрерывного обучения, энергетики и медленных институтов.
+  </p>
+
+  <DataCalloutStrip
+    locale="ru"
+    items={[
+      {
+        label: 'Структурные блокеры',
+        value: `${ch6.blockerCount}`,
+        note: `${ch6.blockerSev5Count} (5/5) · ${ch6.blockerSev4Count} (4/5) · ${ch6.blockerSev3Count} (3/5)`,
+        accent: 'error'
+      },
+      {
+        label: 'Аудиты безоп. / заявлений',
+        value: `${ch6.securityAuditCount} / ${ch6.claimAuditCount}`,
+        note: 'Оборонительные аудиты ИИ и проверки громких тезисов',
+        accent: 'warning'
+      },
+      {
+        label: 'Открытия Tier-4',
+        value: `${ch6.discoveryTier4Count}`,
+        note: 'Подтверждённых автономных смен научной парадигмы',
+        accent: 'primary'
+      },
+      {
+        label: 'Межкольцевые механизмы',
+        value: `${ch6.observedMechanismCount} / ${ch6.observedMechanismCount + ch6.partialMechanismCount}`,
+        note: `Эмпирически подтверждены (${ch6.partialMechanismCount} частично)`,
+        accent: 'accent'
+      }
+    ]}
+  />
+
+  <GuideChartCard
+    client:visible
+    locale="ru"
+    kind="regime-odds"
+    regime2030={charts.regime2030}
+    regime2040={charts.regime2040}
+  />
+
+  <h3>13 блокеров по текущей тяжести</h3>
+  <p class="text-xs text-base-content/55">
+    Официальные наименования блокеров приведены из канонического реестра <code>blockers.yaml</code> для точной сверки с
+    Линзой 07.
+  </p>
+  <div class="my-4 overflow-x-auto border border-base-content/10">
+    <table class="table table-xs font-mono-tabular text-xs">
+      <thead>
+        <tr class="border-b border-base-content/10 bg-base-300/60 text-[10px] tracking-wider text-base-content/60 uppercase">
+          <th>Тяж.</th>
+          <th>Кольцо</th>
+          <th>Блокер</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-base-content/10">
+        {ch6.blockers.map((b) => (
+          <tr>
+            <td>
+              <span class={`badge badge-outline badge-xs ${sevColor(b.severity)}`}>{b.severity}/5</span>
+            </td>
+            <td class="text-base-content/55">{b.ring}</td>
+            <td class="font-display text-xs text-base-content/85">{b.name}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Реальность оборонительной безопасности</h3>
+  <p>
+    Прежде чем автономных агентов безопасно пустить к банку, почте или корпоративным серверам, нужно закрыть{' '}
+    <strong>prompt-injection и отравление цепочек данных</strong> — блокер тяжести 5/5 по{' '}
+    <strong>{ch6.securityAuditCount}</strong> оборонительным аудитам. Даже 1% ошибок на одном шаге превращается в
+    серьёзный риск на цепочке из 50 автономных действий. Именно поэтому компании держат агентов за жёсткими контурами
+    без сохранения данных и с обязательным подтверждением человека.
+  </p>
+
+  <MythRealityGrid
+    locale="ru"
+    pairs={[
+      {
+        myth: '«Один исход предрешён: либо мгновенная утопия AGI, либо новая зима ИИ».',
+        reality: 'Предрегистрированные оценки распределены между всеми пятью режимами (A–E), отражая реальную научную и финансовую неопределённость.',
+        anchor: 'Σ = 100% · Линза 14'
+      },
+      {
+        myth: '«ИИ уже полностью заменяет независимых учёных».',
+        reality: `На сегодня зафиксировано ${ch6.discoveryTier4Count} подтверждённых автономных прорывов Tier-4; сильнейшие системы ускоряют поиск, код и лабораторную рутину.`,
+        anchor: 'Линза 07 · Аудиты заявлений'
+      }
+    ]}
+  />
+
+  <ProveUsWrong
+    locale="ru"
+    points={[
+      {
+        claim: 'Новые архитектуры или непрерывное обучение резко сдвинут вес к режимам A/C',
+        anchor: `Режим A: ${((charts.regime2030[0]?.prob ?? 0) * 100).toFixed(0)}% (2030) → ${((charts.regime2040[0]?.prob ?? 0) * 100).toFixed(0)}% (2040)`,
+        impact: 'Устойчивые победы автономного R&D на RE-Bench/PaperBench резко подняли бы апостериорную вероятность ускоренного сценария.'
+      },
+      {
+        claim: 'Строгая изоляция инструментов откроет корпоративную автономию раньше срока',
+        anchor: `${ch6.securityAuditCount} аудитов безопасности`,
+        impact: 'Если архитектурная песочница собьёт остаточную долю успешных атак ниже 0,1%, агенты войдут в компании на годы раньше базового графика.'
+      }
+    ]}
+  />
+</ChapterShell>

@@ -1,0 +1,139 @@
+---
+import type { GuideRuPayload } from '@data/builders/guide-ru'
+import ChapterShell from '../components/ChapterShell.astro'
+import DataCalloutStrip from '../components/DataCalloutStrip.astro'
+import MythRealityGrid from '../components/MythRealityGrid.astro'
+import ProveUsWrong from '../components/ProveUsWrong.astro'
+
+interface Props {
+  guide: GuideRuPayload
+}
+
+const { guide } = Astro.props
+const { ch7 } = guide
+const fmt = (n: number) => n.toLocaleString('en-US')
+---
+
+<ChapterShell
+  id="ch-7"
+  number="07"
+  locale="ru"
+  title="75 лет истории софта и встряска рынка SaaS в эпоху ИИ"
+  subtitle="Когда писать код становится дёшево, рынок захлёстывает предложение — и история доказывает: выживают владение, стоимость переключения и каналы продаж."
+  takeaway={`На выборке из ${ch7.cohortSize} продуктов (${fmt(ch7.totalSupplyRows)} рядов предложения) софт необратимо дрейфовал к отзываемой облачной аренде (${ch7.revocationEventCount} блокировок и судебных/законодательных событий). В публичном SaaS ${ch7.retiredNdrCount} эмитентов перестали раскрывать NDR при замедлении роста: дешёвый код создаёт переизбыток, а не автоматический ров.`}
+  lensLinks={[
+    { label: 'Линза 12 · История софта', href: '/lens/12-software-history?section=survival' },
+    { label: 'Линза 13 · Пост-ИИ SaaS', href: '/lens/13-saas-apocalypse?section=panel' }
+  ]}
+>
+  <p>
+    Каждая технологическая волна — мейнфреймы, ПК, веб, смартфоны и теперь ИИ — крутит одно и то же кино:{' '}
+    <strong>сначала падает цена создания софта; затем магазины заполняют тысячи клонов; в финале почти вся прибыль
+    оседает вокруг доверия, дистрибуции, данных и регуляторных замков.</strong> Чтобы избежать ошибки выжившего, мы
+    собрали <strong>{ch7.cohortSize}</strong> продуктов за десятилетия — включая{' '}
+    <strong>{ch7.terminalDeathCount}</strong> закрытий, <strong>{ch7.acquiredCount}</strong> поглощений и{' '}
+    <strong>{ch7.undatedZombieCount}</strong> «зомби»-сервисов.
+  </p>
+
+  <DataCalloutStrip
+    locale="ru"
+    items={[
+      {
+        label: 'Когорта выживаемости ПО',
+        value: `${ch7.cohortSize} прод.`,
+        note: `${ch7.terminalDeathCount} закрыто · ${ch7.acquiredCount} куплено · ${ch7.undatedZombieCount} зомби`,
+        accent: 'primary'
+      },
+      {
+        label: 'Блокировки и законы',
+        value: `${ch7.revocationEventCount}`,
+        note: `${ch7.eulaLockoutCount} отключений · ${ch7.statutoryCount} регул. событий`,
+        accent: 'error'
+      },
+      {
+        label: 'Панель публичного SaaS',
+        value: `${ch7.totalMarketRows} строк`,
+        note: `${ch7.issuerCount} эмитентов · ${ch7.retiredNdrCount} скрыли NDR`,
+        accent: 'warning'
+      },
+      {
+        label: 'Насыщение micro-SaaS',
+        value: `${ch7.saturationRowCount} строк`,
+        note: `${ch7.exactNdrCount} точных NDR · ${ch7.sub100NdrCount} ниже 100%`,
+        accent: 'secondary'
+      }
+    ]}
+  />
+
+  <h3>Выживаемость по эпохе запуска (анти-ошибка выжившего)</h3>
+  <div class="my-4 overflow-x-auto border border-base-content/10">
+    <table class="table table-sm font-mono-tabular text-xs">
+      <thead>
+        <tr class="border-b border-base-content/10 bg-base-300/60 text-[10px] tracking-wider text-base-content/60 uppercase">
+          <th>Когорта запуска</th>
+          <th>Продуктов (n)</th>
+          <th>Живые / куплены</th>
+          <th>Не выжили</th>
+          <th>Доля выживания</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-base-content/10">
+        {ch7.cohortEpochs.map((e) => (
+          <tr>
+            <td class="font-semibold text-base-content">{e.epoch}</td>
+            <td>{e.total}</td>
+            <td class="text-accent">{e.activeOrAcquired}</td>
+            <td class="text-error">{e.nonSurvivor}</td>
+            <td>{e.survivalPct.toFixed(1)}%</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="text-xs text-base-content/60">
+    Примечание: когорта 2022–2026 справа цензурирована (слишком молодая для полного отсева). Самой жёсткой оказалась
+    волна 2016–2021 годов: выход с большими расходами до созревания LLM-платформы погубил множество пионеров.
+  </p>
+
+  <h3>6 исторических законов долгожительства ПО простыми словами</h3>
+  <ol>
+    <li><strong>Офлайн и открытый код живут дольше облачной аренды:</strong> вечные лицензии и open-source лучше переживают 20-летний горизонт, потому что банкротство вендора их не выключает.</li>
+    <li><strong>Цена переключения сильнее списка фич:</strong> интерфейс копируется за недели, а накопленные записи, форматы и привычки команд держатся десятилетиями.</li>
+    <li><strong>Поглощение платформой неизбежно:</strong> как только отдельный инструмент закрывает общую боль, ОС или владелец модели встраивает его бесплатно.</li>
+    <li><strong>Переизбыток давит на слабый маркетинг:</strong> дешёвая разработка взрывает число релизов и одновременно удлиняет окупаемость привлечения клиентов (CAC).</li>
+    <li><strong>Модели оплаты двигаются за рычагом:</strong> когда ИИ сжимает число рабочих мест, вендоры уходят от подписки за «кресло» к оплате за объём или результат.</li>
+    <li><strong>Утрата владения вызывает откат:</strong> из {ch7.initialPerpetualCount} изначально «вечных» продуктов {ch7.narrowPerpetualToSubCount} ушли в подписку — подкармливая спрос на local-first и open-core.</li>
+  </ol>
+
+  <MythRealityGrid
+    locale="ru"
+    pairs={[
+      {
+        myth: '«С ИИ один программист соберёт клон Salesforce за выходные и победит».',
+        reality: 'Скопировать экраны легко. Скопировать десятилетия журналов аудита, сертификаты SOC2/FedRAMP, партнёрские сети и юридическую ответственность — нет.',
+        anchor: `Линза 13 · ${ch7.gaapCacCount} строк GAAP CAC`
+      },
+      {
+        myth: '«Весь SaaS-рынок умрёт буквально завтра».',
+        reality: 'Под сильным ударом сидят простые обёртки и перепродажа промптов; регулируемые системы учёта и платёжные рельсы держат маржу.',
+        anchor: `${ch7.analogActiveOrAcquiredCount} выживших vs. ${ch7.analogNonSurvivorCount} невыживших аналогов`
+      }
+    ]}
+  />
+
+  <ProveUsWrong
+    locale="ru"
+    points={[
+      {
+        claim: 'Границы Мански по «зомби»-продуктам',
+        anchor: `${ch7.undatedZombieCount} зомби без даты закрытия`,
+        impact: 'Часть остановившихся сервисов продолжает висеть в сети, так что реальная экономическая смертность выше числа официальных закрытий.'
+      },
+      {
+        claim: 'Стоимость удалённого инференса тянет local-first обратно в облако',
+        anchor: 'Суверенитет против тарифа GPU',
+        impact: 'Пользователи ценят локальное владение файлами, но сильнейшие модели всё ещё живут в дорогих дата-центрах — отсюда рост гибридных схем.'
+      }
+    ]}
+  />
+</ChapterShell>

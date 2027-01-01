@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { readdirSync, readFileSync } from 'node:fs'
-import { join } from 'node:path'
+import { join, relative } from 'node:path'
 import type { SaasApocalypsePayload } from '../src/data/builders/saas-apocalypse.ts'
 import { PLAYGROUND_ROOT } from '../src/data/builders/shared.ts'
 import { presetToSimState } from '../src/features/evolutionary/evolutionary-engine.ts'
@@ -128,7 +128,7 @@ describe('Phase 12 Red-Team R1 regressions (D2, D3, D4)', () => {
         if (/href\s*=\s*['"](?:https?:|#)/i.test(tag)) continue
         if (!/\bdata-astro-prefetch\b/i.test(tag)) {
           const line = src.slice(0, m.index ?? 0).split('\n').length
-          missing.push(`${f.replace(`${PLAYGROUND_ROOT}/`, '')}:${line}`)
+          missing.push(`${relative(PLAYGROUND_ROOT, f).replace(/\\/g, '/')}:${line}`)
         }
       }
     }

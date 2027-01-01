@@ -1,0 +1,33 @@
+---
+export interface MythRealityPair {
+  readonly myth: string
+  readonly reality: string
+  readonly anchor?: string
+}
+
+interface Props {
+  pairs: readonly MythRealityPair[]
+  locale?: 'en' | 'ru'
+}
+
+const { pairs, locale = 'en' } = Astro.props
+const isRu = locale === 'ru'
+---
+
+<div class="my-7 space-y-5">
+  {pairs.map((pair) => (
+    <div class="grid grid-cols-1 gap-4 border-t border-base-content/10 pt-4 md:grid-cols-2 md:gap-8">
+      <div class="border-l-2 border-error/55 pl-4">
+        <div class="mb-1 text-xs font-medium text-error/85">{isRu ? 'Частый миф' : 'Common myth'}</div>
+        <p class="m-0 text-sm leading-relaxed text-base-content/75">{pair.myth}</p>
+      </div>
+      <div class="border-l-2 border-accent/65 pl-4">
+        <div class="mb-1 text-xs font-medium text-accent">{isRu ? 'Что в данных' : 'Empirical reality'}</div>
+        <p class="m-0 text-sm leading-relaxed text-base-content/90">{pair.reality}</p>
+        {pair.anchor && (
+          <div class="font-mono-tabular mt-1.5 text-[11px] text-base-content/50">{pair.anchor}</div>
+        )}
+      </div>
+    </div>
+  ))}
+</div>

@@ -1,6 +1,14 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { GUIDE_CHAPTERS, GUIDE_ENTRY, LENSES, RING_GROUPS, type RingGroupId } from '../../config/lenses.ts'
+import {
+  GUIDE_CHAPTERS,
+  GUIDE_CHAPTERS_RU,
+  GUIDE_ENTRY,
+  GUIDE_RU_ENTRY,
+  LENSES,
+  RING_GROUPS,
+  type RingGroupId
+} from '../../config/lenses.ts'
 import {
   DATA_DIR,
   DIST_VIEWS_DIR,
@@ -225,7 +233,7 @@ export interface OverviewPayload {
   readonly lensCards: readonly OverviewLensCard[]
 }
 
-export type SearchItemKind = 'guide' | 'lens' | 'finding' | 'source'
+export type SearchItemKind = 'guide' | 'guide-ru' | 'lens' | 'finding' | 'source'
 
 export interface SearchIndexItem {
   readonly kind: SearchItemKind
@@ -243,6 +251,7 @@ export interface SearchIndexPayload {
   readonly totalFindings: number
   readonly totalLenses: number
   readonly totalGuideEntries: number
+  readonly totalGuideRuEntries: number
   readonly items: readonly SearchIndexItem[]
 }
 
@@ -478,6 +487,25 @@ export const buildSearchIndexData = (paths: BuilderPaths = {}): SearchIndexPaylo
     }))
   ]
 
+  const guideRuItems: SearchIndexItem[] = [
+    {
+      kind: 'guide-ru',
+      id: 'guide-ru-overview',
+      title: `${GUIDE_RU_ENTRY.title} (Русская версия)`,
+      meta: `${GUIDE_RU_ENTRY.ringLabel} · ${GUIDE_RU_ENTRY.paper} · гид резюме пузырь стратегия russian ru`,
+      href: GUIDE_RU_ENTRY.href,
+      status: 'live'
+    },
+    ...GUIDE_CHAPTERS_RU.map((ch) => ({
+      kind: 'guide-ru' as const,
+      id: `guide-ru-${ch.id}`,
+      title: `Гл. ${ch.number} · ${ch.title}`,
+      meta: `Линзы ${ch.lenses.join(', ')}${ch.flagship ? ' · Главное' : ''} · ${ch.keywords}`,
+      href: `${GUIDE_RU_ENTRY.href}#${ch.id}`,
+      status: 'live' as const
+    }))
+  ]
+
   const lensItems: SearchIndexItem[] = LENSES.map((lens) => ({
     kind: 'lens',
     id: lens.slug,
@@ -524,6 +552,7 @@ export const buildSearchIndexData = (paths: BuilderPaths = {}): SearchIndexPaylo
     totalFindings: findingItems.length,
     totalLenses: lensItems.length,
     totalGuideEntries: guideItems.length,
-    items: [...guideItems, ...lensItems, ...findingItems, ...sourceItems]
+    totalGuideRuEntries: guideRuItems.length,
+    items: [...guideItems, ...guideRuItems, ...lensItems, ...findingItems, ...sourceItems]
   }
 }

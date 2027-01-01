@@ -3,7 +3,7 @@ import CounterEvidenceDrawer, { type CounterEvidenceBullet } from '@components/C
 import LensFooterNav from '@components/LensFooterNav.astro'
 import LensHeader from '@components/LensHeader.astro'
 import LensKpiStrip, { type KpiCardItem } from '@components/LensKpiStrip.astro'
-import { getAdjacentLenses, GUIDE_ENTRY, OVERVIEW_ENTRY } from '@config/lenses'
+import { getAdjacentLenses, GUIDE_ENTRY, GUIDE_RU_ENTRY, OVERVIEW_ENTRY } from '@config/lenses'
 import type { OverviewPayload, SearchIndexPayload } from '@data/builders/overview'
 import overviewJson from '@data/generated/overview.json'
 import searchIndexJson from '@data/generated/search-index.json'
@@ -93,17 +93,16 @@ const adjacent = getAdjacentLenses('/')
 
   <LensKpiStrip items={kpis} />
 
-  <a
-    href={withBase(GUIDE_ENTRY.href)}
-    data-astro-prefetch
-    class="group relative flex flex-col justify-between gap-3 border border-info/30 bg-base-200/80 px-4 py-3.5 no-underline transition-colors hover:border-info/60 hover:bg-base-300/65 sm:flex-row sm:items-center"
+  <div
+    class="relative flex flex-col justify-between gap-3 border border-info/30 bg-base-200/80 px-4 py-3.5 sm:flex-row sm:items-center"
+    aria-label="Executive Guide links"
   >
     <div class="border-fade-tl pointer-events-none absolute top-0 left-0 h-3.5 w-3.5" aria-hidden="true"></div>
     <div class="border-fade-br pointer-events-none absolute right-0 bottom-0 h-3.5 w-3.5" aria-hidden="true"></div>
     <div class="flex flex-col gap-1">
       <div class="flex flex-wrap items-center gap-2">
         <span class="badge badge-outline badge-info badge-xs font-mono-tabular uppercase">Plain-English Guide</span>
-        <span class="font-display text-sm font-semibold tracking-wide text-base-content group-hover:text-info">
+        <span class="font-display text-sm font-semibold tracking-wide text-base-content">
           {GUIDE_ENTRY.title}
         </span>
       </div>
@@ -111,10 +110,23 @@ const adjacent = getAdjacentLenses('/')
         9 chapters · 15 lenses synthesized · Bubble forensics · 2026–2031 builder playbook · 5 summary charts
       </p>
     </div>
-    <span class="font-mono-tabular shrink-0 text-xs font-semibold text-info transition-transform group-hover:translate-x-0.5">
-      Read /guide →
-    </span>
-  </a>
+    <div class="flex shrink-0 flex-wrap items-center gap-2">
+      <a
+        href={withBase(GUIDE_ENTRY.href)}
+        data-astro-prefetch
+        class="btn btn-info btn-xs font-mono-tabular text-[10px] uppercase no-underline"
+      >
+        Read /guide (EN)
+      </a>
+      <a
+        href={withBase(GUIDE_RU_ENTRY.href)}
+        data-astro-prefetch
+        class="btn btn-outline btn-warning btn-xs font-mono-tabular text-[10px] uppercase no-underline"
+      >
+        Читать (RU)
+      </a>
+    </div>
+  </div>
 
   <OverviewDeck client:load overview={overview} />
 

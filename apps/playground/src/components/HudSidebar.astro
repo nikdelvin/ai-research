@@ -1,5 +1,5 @@
 ---
-import { getLensesByRingGroup, GUIDE_ENTRY, OVERVIEW_ENTRY, RING_GROUPS } from '@config/lenses'
+import { getLensesByRingGroup, GUIDE_ENTRY, GUIDE_RU_ENTRY, OVERVIEW_ENTRY, RING_GROUPS } from '@config/lenses'
 import { withBase } from '@lib/base-path'
 
 interface Props {
@@ -48,18 +48,35 @@ const shortVersion = datasetVersion.split('.').slice(0, 2).join('.')
       </li>
 
       <li>
-        <a
-          href={withBase(GUIDE_ENTRY.href)}
-          data-astro-prefetch
-          data-nav-href={withBase(GUIDE_ENTRY.href)}
-          class="flex items-center justify-between rounded-field px-2.5 py-2 text-xs font-medium text-base-content/85 transition-colors hover:bg-base-300"
-        >
-          <span class="flex items-center gap-2">
-            <span class="status status-xs status-info" aria-hidden="true"></span>
-            <span class="font-display tracking-wide uppercase">{GUIDE_ENTRY.shortTitle}</span>
-          </span>
-          <span class="font-mono-tabular text-[10px] text-info/80">Guide</span>
-        </a>
+        <div class="flex items-center justify-between gap-1.5 rounded-field px-2.5 py-1.5 transition-colors hover:bg-base-300">
+          <a
+            href={withBase(GUIDE_ENTRY.href)}
+            data-astro-prefetch
+            data-nav-href={withBase(GUIDE_ENTRY.href)}
+            class="flex min-w-0 flex-1 items-center gap-2 py-0.5 text-xs font-medium text-base-content/85 no-underline"
+          >
+            <span class="status status-xs status-info shrink-0" aria-hidden="true"></span>
+            <span class="font-display truncate tracking-wide uppercase">{GUIDE_ENTRY.shortTitle}</span>
+          </a>
+          <div class="font-mono-tabular flex shrink-0 items-center gap-1" aria-label="Guide language">
+            <a
+              href={withBase(GUIDE_ENTRY.href)}
+              data-astro-prefetch
+              data-nav-href={withBase(GUIDE_ENTRY.href)}
+              class="rounded px-1.5 py-0.5 text-[10px] font-semibold text-info no-underline ring-1 ring-info/35 transition-colors hover:bg-info/15"
+            >
+              EN
+            </a>
+            <a
+              href={withBase(GUIDE_RU_ENTRY.href)}
+              data-astro-prefetch
+              data-nav-href={withBase(GUIDE_RU_ENTRY.href)}
+              class="rounded px-1.5 py-0.5 text-[10px] font-semibold text-base-content/75 no-underline ring-1 ring-base-content/20 transition-colors hover:bg-warning/15 hover:text-warning hover:ring-warning/40"
+            >
+              RU
+            </a>
+          </div>
+        </div>
       </li>
 
       {
