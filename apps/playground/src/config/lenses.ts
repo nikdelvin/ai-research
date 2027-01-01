@@ -238,7 +238,7 @@ export const LENSES: readonly LensEntry[] = [
     ringLabel: 'Ring 2C',
     paper: 'Paper X',
     stepId: 'P12.13',
-    status: 'planned',
+    status: 'live',
     hook: '1,204 supply series, 296-product survival cohort, and cloud revocation ratchets.',
     primaryViews: ['v_software_supply_series', 'v_software_product_cohort', 'v_software_survival_panel'],
     featureDir: 'src/features/software-history/'

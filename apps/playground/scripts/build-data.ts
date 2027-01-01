@@ -16,6 +16,7 @@ import {
   writeGeneratedSlice,
   writeSliceBudgetManifest
 } from '../src/data/builders/shared.ts'
+import { buildSoftwareHistoryData } from '../src/data/builders/software-history.ts'
 import { buildTimelineData } from '../src/data/builders/timeline.ts'
 import { buildTrajectoriesData } from '../src/data/builders/trajectories.ts'
 
@@ -42,6 +43,7 @@ const main = (): void => {
   const people = buildPeopleData()
   const cognition = buildCognitionData()
   const evolutionary = buildEvolutionaryData()
+  const softwareHistory = buildSoftwareHistoryData()
 
   cleanStaleTimelineShards()
 
@@ -59,6 +61,7 @@ const main = (): void => {
     writeGeneratedSlice(GENERATED_DATA_DIR, 'people.json', people),
     writeGeneratedSlice(GENERATED_DATA_DIR, 'cognition.json', cognition),
     writeGeneratedSlice(GENERATED_DATA_DIR, 'evolutionary.json', evolutionary),
+    writeGeneratedSlice(GENERATED_DATA_DIR, 'software-history.json', softwareHistory),
     ...timeline.shards.map((shard) =>
       writeGeneratedSlice(PUBLIC_TIMELINE_DATA_DIR, `sources-${shard.shardIndex}.json`, shard)
     )

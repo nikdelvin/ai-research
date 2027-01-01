@@ -1,0 +1,114 @@
+---
+import CounterEvidenceDrawer, { type CounterEvidenceBullet } from '@components/CounterEvidenceDrawer.astro'
+import LensFooterNav from '@components/LensFooterNav.astro'
+import LensHeader from '@components/LensHeader.astro'
+import LensKpiStrip, { type KpiCardItem } from '@components/LensKpiStrip.astro'
+import { getAdjacentLenses, getLensBySlug } from '@config/lenses'
+import type { OverviewPayload, SearchIndexPayload } from '@data/builders/overview'
+import type { SoftwareHistoryPayload } from '@data/builders/software-history'
+import overviewJson from '@data/generated/overview.json'
+import searchIndexJson from '@data/generated/search-index.json'
+import softwareHistoryJson from '@data/generated/software-history.json'
+import { SoftwareHistoryBelowFoldDeck } from '@features/software-history/SoftwareHistoryBelowFoldDeck'
+import { SoftwareHistoryHeroDeck } from '@features/software-history/SoftwareHistoryHeroDeck'
+import HudLayout from '@layouts/HudLayout.astro'
+
+const overview = overviewJson as unknown as OverviewPayload
+const searchIndex = searchIndexJson as unknown as SearchIndexPayload
+const software = softwareHistoryJson as unknown as SoftwareHistoryPayload
+const lens = getLensBySlug('12-software-history')
+const adjacent = getAdjacentLenses('/lens/12-software-history')
+const m = software.meta
+
+const kpis: readonly KpiCardItem[] = [
+  {
+    label: 'Multi-Registry Supply',
+    value: `${m.totalSupplyRows.toLocaleString('en-US')} rows`,
+    subLabel: `${m.seriesCount} series · ${m.ring2cSupplyRows.toLocaleString('en-US')} 2C + ${m.ring2dFunnelRows} 2D`,
+    sourceTag: 'v_software_supply_series',
+    accent: 'primary'
+  },
+  {
+    label: 'Longitudinal Cohort',
+    value: `${m.cohortSize} products`,
+    subLabel: `4 segments · ${m.terminalDeathCount} dead · ${m.undatedZombieCount} zombies`,
+    sourceTag: 'v_software_product_cohort',
+    accent: 'secondary'
+  },
+  {
+    label: 'Cloud Revocation Ratchet',
+    value: '8.3% → 85.7%',
+    subLabel: '+77.4 pp · 0/126 cloud→offline reversals',
+    sourceTag: 'v_software_survival_panel',
+    accent: 'accent'
+  },
+  {
+    label: 'Immortal-Time Collapse',
+    value: '-91.2% / -99.3%',
+    subLabel: 'Mantel-Byar chi2 35.98 → 3.18 / 0.21',
+    sourceTag: 'analyze:software-history',
+    accent: 'warning'
+  }
+]
+
+const caveats: readonly CounterEvidenceBullet[] = [
+  {
+    label: 'Left-truncation & archival notability',
+    anchor: '1948-1989 S(5)=1.0000; psi=5x drops S(10) 0.9370->0.5918 (10x -> 0.4052)',
+    impact: 'Pre-web longevity is an archival upper bound; causal comparisons anchor on 2008-2021 cohorts.'
+  },
+  {
+    label: 'Informative censoring & undated zombies',
+    anchor: '25 acquired exits + 32 undated zombies (Manski S(20) [0.4795, 0.5872])',
+    impact: 'Aalen-Johansen CIFs and Manski bounds prevent mistaking M&A rescues or quiet abandonment for survival.'
+  },
+  {
+    label: 'Short 2022-2026 follow-up & era contamination',
+    anchor: 'AI-native n=32, maxT=4 yr (tau=4 chi2=3.84 p=0.0500); pre_ai has 0 active',
+    impact: 'No S(5+) claims are extrapolated past maxObservedT; outcome-contaminated era_class is banned from survival plots.'
+  },
+  {
+    label: 'Legitimate cloud welfare trade-offs',
+    anchor: 'CVE patching, multi-device sync, zero-install collab, variable GPU-inference COGS',
+    impact: 'Recurring revocable delivery reflects rational buyer utility alongside lock-in, not solely vendor rent extraction.'
+  },
+  {
+    label: 'Landmark OSS vs registry abandonment',
+    anchor: '10/11 continued terminal OSS vs +31.24% npm wedge & 80% CWS <100 users',
+    impact: 'Curated landmark OSS overstates typical package survival; raw registry surges never proxy commercial longevity.'
+  }
+]
+
+const thesis =
+  'Across 1,204 supply series and 296 products, cloud revocability rose 8.3% to 85.7% while Mantel-Byar collapses naive subscription survival 91%–99%.'
+---
+
+<HudLayout
+  title={`${lens?.shortTitle ?? '12 Software'} · ${lens?.title ?? 'Software Supply & Ownership Erosion'} — AI Research Observatory`}
+  description={lens?.hook ?? '1,204 supply series, 296-product survival cohort, and cloud revocation ratchets.'}
+  ringLabel={lens?.ringLabel ?? 'Ring 2C'}
+  activeTitle={lens?.shortTitle ?? '12 Software'}
+  totalRows={overview.totalRows}
+  lensCount={overview.lensCards.length}
+  searchIndex={searchIndex}
+>
+  <LensHeader
+    ringLabel={lens?.ringLabel ?? 'Ring 2C'}
+    title={lens?.title ?? 'Software Supply & Ownership Erosion'}
+    thesis={thesis}
+    paper={lens?.paper ?? 'Paper X'}
+    views={['v_software_supply_series', 'v_software_product_cohort', 'v_software_survival_panel']}
+    status="live"
+    stepId="P12.13"
+  />
+
+  <LensKpiStrip items={kpis} />
+
+  <SoftwareHistoryHeroDeck client:load data={software} />
+
+  <SoftwareHistoryBelowFoldDeck client:visible data={software} />
+
+  <CounterEvidenceDrawer bullets={caveats} scopeNotice={m.academicAndAntiSurvivorshipNotice} />
+
+  <LensFooterNav prev={adjacent.prev} next={adjacent.next} />
+</HudLayout>
