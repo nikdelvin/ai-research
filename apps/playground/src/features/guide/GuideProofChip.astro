@@ -1,0 +1,20 @@
+---
+import { withBase } from '@lib/base-path'
+
+interface Props {
+  label: string
+  href: string
+  title?: string
+}
+
+const { label, href, title } = Astro.props
+---
+
+<a
+  href={withBase(href)}
+  data-astro-prefetch
+  title={title}
+  class="badge badge-outline badge-xs font-mono-tabular mx-0.5 inline-flex border-primary/35 text-primary no-underline transition-colors hover:border-primary hover:bg-primary/10"
+>
+  {label}
+</a>

@@ -9,6 +9,7 @@ interface CommandPaletteProps {
 type FilterKind = 'all' | SearchItemKind
 
 const KIND_BADGE_MAP: Readonly<Record<SearchItemKind, string>> = {
+  guide: 'badge-info',
   lens: 'badge-primary',
   finding: 'badge-secondary',
   source: 'badge-accent'
@@ -124,6 +125,7 @@ export const CommandPalette = ({ index }: CommandPaletteProps) => {
 
   const tabs: readonly { readonly id: FilterKind; readonly label: string }[] = [
     { id: 'all', label: `All (${index.items.length})` },
+    { id: 'guide', label: `Guide (${index.totalGuideEntries})` },
     { id: 'lens', label: `Lenses (${index.totalLenses})` },
     { id: 'finding', label: `Findings (${index.totalFindings})` },
     { id: 'source', label: `Sources (${index.indexedSources}/${index.totalSources.toLocaleString('en-US')})` }

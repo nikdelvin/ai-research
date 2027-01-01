@@ -1,0 +1,31 @@
+---
+export interface GuideCounterPoint {
+  readonly headline: string
+  readonly detail: string
+}
+
+interface Props {
+  title?: string
+  items: readonly GuideCounterPoint[]
+}
+
+const { title = 'What Could Prove Us Wrong? (Counter-Evidence & Limits)', items } = Astro.props
+---
+
+<details class="collapse collapse-arrow border border-warning/25 bg-base-200/70">
+  <summary class="collapse-title font-display flex items-center gap-2 py-3 text-sm font-semibold text-base-content">
+    <span class="badge badge-outline badge-warning badge-xs font-mono-tabular uppercase">Steelman</span>
+    <span>{title}</span>
+  </summary>
+  <div class="collapse-content pt-0 pb-4">
+    <ul class="flex flex-col gap-2.5 border-t border-base-content/10 pt-3">
+      {
+        items.map((item) => (
+          <li class="text-sm leading-relaxed text-base-content/80">
+            <strong class="font-semibold text-base-content">{item.headline}:</strong> {item.detail}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</details>

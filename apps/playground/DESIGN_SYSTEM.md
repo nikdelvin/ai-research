@@ -251,3 +251,10 @@ Every visible string across `/` and `/lens/01-progress` … `/lens/15-methodolog
 
 - **❌ Verbose (Rejected)**: *"In this section, we explore how unit economics evolved over recent years. It is important to note that costs experienced a dramatic decline, which can be clearly seen in the chart below when comparing the baseline cohort to newer systems."*
 - **✅ Telemetry (Required)**: *"Median unit cost fell `−Y%` (`$A → $B`, `95% CI [L, U]`, `n=N`, `T1–T2`) · constant-quality parity · `v_example_view`."*
+
+### 7.5 Scoped Exception: `/guide` Executive Synthesis Route
+
+`§7.1–§7.4` remain strictly binding for `/` and all `15` `/lens/*` routes. The standalone `/guide` route (**Executive Guide & Research Synthesis**, pinned below Overview in `HudSidebar` and outside `LENSES.length === 15`) is the sole scoped exception permitted to use a hybrid Obsidian Telemetry HUD + long-form plain-English editorial format:
+
+- **Editorial ergonomics**: Comfortable prose measure (`~70ch` body paragraphs), sticky right-rail Table of Contents (`IntersectionObserver` scrollspy + reading progress bar + `Flagship` badges on Chapters `03` and `08`), collapsible mobile TOC, myth-vs-reality contrast cards, KPI callout strips, `5` cross-ring ECharts visuals, collapsible counter-evidence boxes, and concise inline Lens/Source proof chips.
+- **Unchanged hard invariants**: All non-editorial contracts remain binding on `/guide` — `HudLayout` / `obsidian-hud` palette / `ClientRouter`, `LENSES.length === 15` and `searchIndex.totalLenses === 15`, build-time canonical data builder (`src/data/builders/guide.ts` → `<= 250 KB` JSON slice), zero external CDNs/PII/local paths, `withBase()`, `data-astro-prefetch` on every internal link, zero `.hud-chroma` on body prose, anti-pooling (`pooledArchetypeScore: null`, `pooledInverseMoravecScore: null`), Goldwater Rule, anti-pop-neuroscience precision, anti-survivorship balance, and explicit academic / non-investment-advice framing.

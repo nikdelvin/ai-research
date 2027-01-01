@@ -4,6 +4,7 @@ import { buildCognitionData } from '../src/data/builders/cognition.ts'
 import { buildCorporaData } from '../src/data/builders/corpora.ts'
 import { buildEconomicsData } from '../src/data/builders/economics.ts'
 import { buildEvolutionaryData } from '../src/data/builders/evolutionary.ts'
+import { buildGuideData } from '../src/data/builders/guide.ts'
 import { buildLineageData } from '../src/data/builders/lineage.ts'
 import { buildMacroData } from '../src/data/builders/macro.ts'
 import { buildMethodologyData } from '../src/data/builders/methodology.ts'
@@ -45,6 +46,7 @@ const cleanStaleSynthesisShards = (): void => {
 const main = (): void => {
   const overview = buildOverviewData()
   const searchIndex = buildSearchIndexData()
+  const guide = buildGuideData()
   const progress = buildProgressData()
   const lineage = buildLineageData()
   const economics = buildEconomicsData()
@@ -67,6 +69,7 @@ const main = (): void => {
   const slices = [
     writeGeneratedSlice(GENERATED_DATA_DIR, 'overview.json', overview),
     writeGeneratedSlice(GENERATED_DATA_DIR, 'search-index.json', searchIndex),
+    writeGeneratedSlice(GENERATED_DATA_DIR, 'guide.json', guide),
     writeGeneratedSlice(GENERATED_DATA_DIR, 'progress.json', progress),
     writeGeneratedSlice(GENERATED_DATA_DIR, 'lineage.json', lineage),
     writeGeneratedSlice(GENERATED_DATA_DIR, 'economics.json', economics),

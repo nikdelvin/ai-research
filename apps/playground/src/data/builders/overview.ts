@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { LENSES, RING_GROUPS, type RingGroupId } from '../../config/lenses.ts'
+import { GUIDE_CHAPTERS, GUIDE_ENTRY, LENSES, RING_GROUPS, type RingGroupId } from '../../config/lenses.ts'
 import {
   DATA_DIR,
   DIST_VIEWS_DIR,
@@ -225,7 +225,7 @@ export interface OverviewPayload {
   readonly lensCards: readonly OverviewLensCard[]
 }
 
-export type SearchItemKind = 'lens' | 'finding' | 'source'
+export type SearchItemKind = 'guide' | 'lens' | 'finding' | 'source'
 
 export interface SearchIndexItem {
   readonly kind: SearchItemKind
@@ -242,6 +242,7 @@ export interface SearchIndexPayload {
   readonly indexedSources: number
   readonly totalFindings: number
   readonly totalLenses: number
+  readonly totalGuideEntries: number
   readonly items: readonly SearchIndexItem[]
 }
 
@@ -458,6 +459,25 @@ export const buildSearchIndexData = (paths: BuilderPaths = {}): SearchIndexPaylo
   const findings = readViewJson<RawFindingRow[]>('v_synthesis_findings.json', viewsDir)
   const sources = readDataJsonl<RawSourceRow>('observations/sources.jsonl', dataDir)
 
+  const guideItems: SearchIndexItem[] = [
+    {
+      kind: 'guide',
+      id: 'guide-overview',
+      title: GUIDE_ENTRY.title,
+      meta: `${GUIDE_ENTRY.ringLabel} · 9 chapters · plain-English synthesis`,
+      href: GUIDE_ENTRY.href,
+      status: 'live'
+    },
+    ...GUIDE_CHAPTERS.map((ch) => ({
+      kind: 'guide' as const,
+      id: ch.id,
+      title: `Ch. ${ch.num} · ${ch.title}`,
+      meta: `${ch.isFlagship ? 'Flagship chapter · ' : ''}Executive Guide · Lenses ${ch.lensSlugs.map((s) => s.slice(0, 2)).join(', ')}`,
+      href: ch.href,
+      status: 'live' as const
+    }))
+  ]
+
   const lensItems: SearchIndexItem[] = LENSES.map((lens) => ({
     kind: 'lens',
     id: lens.slug,
@@ -503,6 +523,7 @@ export const buildSearchIndexData = (paths: BuilderPaths = {}): SearchIndexPaylo
     indexedSources: sourceItems.length,
     totalFindings: findingItems.length,
     totalLenses: lensItems.length,
-    items: [...lensItems, ...findingItems, ...sourceItems]
+    totalGuideEntries: guideItems.length,
+    items: [...guideItems, ...lensItems, ...findingItems, ...sourceItems]
   }
 }

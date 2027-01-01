@@ -1,0 +1,54 @@
+---
+export interface GuideKpiItem {
+  readonly label: string
+  readonly value: string
+  readonly caption: string
+  readonly tag: string
+  readonly accent?: 'primary' | 'accent' | 'warning' | 'error' | 'secondary' | 'info'
+}
+
+interface Props {
+  heading?: string
+  items: readonly GuideKpiItem[]
+}
+
+const { heading = 'What the Data Actually Shows', items } = Astro.props
+
+const ACCENT_CLASS: Readonly<Record<NonNullable<GuideKpiItem['accent']>, string>> = {
+  primary: 'text-primary',
+  accent: 'text-accent',
+  warning: 'text-warning',
+  error: 'text-error',
+  secondary: 'text-secondary',
+  info: 'text-info'
+}
+---
+
+<section class="flex flex-col gap-2.5" aria-label={heading}>
+  <div class="font-mono-tabular flex items-center gap-2 text-[11px] tracking-[0.12em] text-base-content/55 uppercase">
+    <span class="inline-block h-1.5 w-1.5 bg-primary" aria-hidden="true"></span>
+    <span>{heading}</span>
+  </div>
+  <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+    {
+      items.map((item) => (
+        <div class="relative flex flex-col justify-between gap-2 border border-base-content/10 bg-base-200/80 p-3.5">
+          <div class="border-fade-tl pointer-events-none absolute top-0 left-0 h-3 w-3" aria-hidden="true" />
+          <div class="border-fade-br pointer-events-none absolute right-0 bottom-0 h-3 w-3" aria-hidden="true" />
+          <div>
+            <span class="font-mono-tabular text-[10px] tracking-wider text-base-content/50 uppercase">
+              {item.label}
+            </span>
+            <p class={`font-mono-tabular mt-1 text-xl font-bold ${ACCENT_CLASS[item.accent ?? 'primary']}`}>
+              {item.value}
+            </p>
+          </div>
+          <div class="flex flex-col gap-1 border-t border-base-content/10 pt-2">
+            <p class="text-xs leading-snug text-base-content/75">{item.caption}</p>
+            <span class="font-mono-tabular text-[10px] text-base-content/45">{item.tag}</span>
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</section>

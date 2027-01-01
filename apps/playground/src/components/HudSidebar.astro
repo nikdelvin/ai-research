@@ -1,5 +1,5 @@
 ---
-import { getLensesByRingGroup, OVERVIEW_ENTRY, RING_GROUPS } from '@config/lenses'
+import { getLensesByRingGroup, GUIDE_ENTRY, OVERVIEW_ENTRY, RING_GROUPS } from '@config/lenses'
 import { withBase } from '@lib/base-path'
 
 interface Props {
@@ -44,6 +44,21 @@ const shortVersion = datasetVersion.split('.').slice(0, 2).join('.')
             <span class="font-display tracking-wide uppercase">{OVERVIEW_ENTRY.shortTitle}</span>
           </span>
           <span class="font-mono-tabular text-[10px] text-base-content/50">{OVERVIEW_ENTRY.ringLabel}</span>
+        </a>
+      </li>
+
+      <li>
+        <a
+          href={withBase(GUIDE_ENTRY.href)}
+          data-astro-prefetch
+          data-nav-href={withBase(GUIDE_ENTRY.href)}
+          class="flex items-center justify-between rounded-field px-2.5 py-2 text-xs font-medium text-base-content/85 transition-colors hover:bg-base-300"
+        >
+          <span class="flex items-center gap-2">
+            <span class="status status-xs status-info" aria-hidden="true"></span>
+            <span class="font-display tracking-wide uppercase">{GUIDE_ENTRY.shortTitle}</span>
+          </span>
+          <span class="font-mono-tabular text-[10px] text-info/80">Guide</span>
         </a>
       </li>
 

@@ -301,6 +301,120 @@ export interface AdjacentLink {
   readonly subLabel: string
 }
 
+export interface GuideEntry {
+  readonly href: '/guide'
+  readonly title: string
+  readonly shortTitle: string
+  readonly ringLabel: string
+  readonly paper: string
+  readonly status: 'live'
+  readonly hook: string
+}
+
+export interface GuideChapterEntry {
+  readonly id: string
+  readonly num: string
+  readonly shortTitle: string
+  readonly title: string
+  readonly href: string
+  readonly isFlagship: boolean
+  readonly lensSlugs: readonly string[]
+}
+
+export const GUIDE_ENTRY: GuideEntry = {
+  href: '/guide',
+  title: 'Executive Guide & Research Synthesis',
+  shortTitle: 'Executive Guide',
+  ringLabel: 'All Rings',
+  paper: '13 Papers',
+  status: 'live',
+  hook: 'Plain-English 9-chapter synthesis across all 15 lenses: AI bubble forensics, physical walls, brains vs. machines & 2026–2031 builder playbook.'
+}
+
+export const GUIDE_CHAPTERS: readonly GuideChapterEntry[] = [
+  {
+    id: 'ch-01-progress',
+    num: '01',
+    shortTitle: '01 · AI Progress',
+    title: 'How AI Actually Progressed (2017–2026)',
+    href: '/guide#ch-01-progress',
+    isFlagship: false,
+    lensSlugs: ['01-progress', '02-lineage', '03-economics', '04-timeline', '05-corpora']
+  },
+  {
+    id: 'ch-02-physical',
+    num: '02',
+    shortTitle: '02 · Physical Walls',
+    title: 'The Physical Walls',
+    href: '/guide#ch-02-physical',
+    isFlagship: false,
+    lensSlugs: ['06-macro']
+  },
+  {
+    id: 'ch-03-bubble',
+    num: '03',
+    shortTitle: '03 · Bubble Forensics',
+    title: 'Is the AI Industry a Bubble?',
+    href: '/guide#ch-03-bubble',
+    isFlagship: true,
+    lensSlugs: ['06-macro', '07-trajectories', '14-synthesis']
+  },
+  {
+    id: 'ch-04-brains-robotics',
+    num: '04',
+    shortTitle: '04 · Brains & Robotics',
+    title: 'Human Brains vs. Machines & Robotics',
+    href: '/guide#ch-04-brains-robotics',
+    isFlagship: false,
+    lensSlugs: ['08-robotics', '10-cognition']
+  },
+  {
+    id: 'ch-05-people-power',
+    num: '05',
+    shortTitle: '05 · People & Power',
+    title: 'People, Incentives & Power Equilibria',
+    href: '/guide#ch-05-people-power',
+    isFlagship: false,
+    lensSlugs: ['09-people', '11-evolutionary']
+  },
+  {
+    id: 'ch-06-bottlenecks-futures',
+    num: '06',
+    shortTitle: '06 · Bottlenecks & Futures',
+    title: 'Bottlenecks, Breakthroughs & 2027–2040+ Futures',
+    href: '/guide#ch-06-bottlenecks-futures',
+    isFlagship: false,
+    lensSlugs: ['07-trajectories', '14-synthesis']
+  },
+  {
+    id: 'ch-07-software-history',
+    num: '07',
+    shortTitle: '07 · Software & SaaS',
+    title: '75 Years of Software & The SaaS Shakeout',
+    href: '/guide#ch-07-software-history',
+    isFlagship: false,
+    lensSlugs: ['12-software-history', '13-saas-apocalypse']
+  },
+  {
+    id: 'ch-08-builder-playbook',
+    num: '08',
+    shortTitle: '08 · Builder Playbook',
+    title: 'What to Build Today to Peak in 2030–2031',
+    href: '/guide#ch-08-builder-playbook',
+    isFlagship: true,
+    lensSlugs: ['12-software-history', '13-saas-apocalypse', '14-synthesis']
+  },
+  {
+    id: 'ch-09-verification',
+    num: '09',
+    shortTitle: '09 · Trust & Method',
+    title: 'How This Research Was Verified',
+    href: '/guide#ch-09-verification',
+    isFlagship: false,
+    lensSlugs: ['15-methodology', '04-timeline']
+  }
+] as const
+
 export const getAdjacentLenses = (href: string): { readonly prev: AdjacentLink; readonly next: AdjacentLink } => {
   if (href === '/') {
     const first = LENSES[0]
@@ -310,6 +424,22 @@ export const getAdjacentLenses = (href: string): { readonly prev: AdjacentLink; 
         text: last ? last.shortTitle : '15 Methodology',
         href: last ? last.href : '/lens/15-methodology',
         subLabel: last ? last.paper : 'Paper XIII'
+      },
+      next: {
+        text: first ? first.shortTitle : '01 Progress',
+        href: first ? first.href : '/lens/01-progress',
+        subLabel: first ? first.paper : 'Paper I'
+      }
+    }
+  }
+
+  if (href === '/guide') {
+    const first = LENSES[0]
+    return {
+      prev: {
+        text: OVERVIEW_ENTRY.shortTitle,
+        href: OVERVIEW_ENTRY.href,
+        subLabel: OVERVIEW_ENTRY.ringLabel
       },
       next: {
         text: first ? first.shortTitle : '01 Progress',

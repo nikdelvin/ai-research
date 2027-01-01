@@ -40,6 +40,7 @@ const main = (): void => {
 
   const requiredHtml = [
     join(DIST_DIR, 'index.html'),
+    join(DIST_DIR, 'guide', 'index.html'),
     ...LENSES.map((lens) => join(DIST_DIR, 'lens', lens.slug, 'index.html'))
   ]
   for (const htmlPath of requiredHtml) {
@@ -71,6 +72,9 @@ const main = (): void => {
         errors.push(`Generated slice "${file}" exceeds ${MAX_ROUTE_SLICE_BYTES} B (${size} B)`)
       }
     }
+    if (!existsSync(join(GENERATED_DATA_DIR, 'guide.json'))) {
+      errors.push('Missing generated Executive Guide slice: apps/playground/src/data/generated/guide.json')
+    }
     if (!existsSync(join(GENERATED_DATA_DIR, 'methodology.json'))) {
       errors.push('Missing generated Lens 15 slice: apps/playground/src/data/generated/methodology.json')
     }
@@ -79,9 +83,9 @@ const main = (): void => {
       errors.push('Missing slice-budget.json manifest')
     } else {
       const manifest = JSON.parse(readFileSync(manifestPath, 'utf-8')) as SliceBudgetManifest
-      if (manifest.slices.length < 26) {
+      if (manifest.slices.length < 27) {
         errors.push(
-          `Expected >= 26 tracked slices/shards (17 core + 6 timeline + 3 synthesis), got ${manifest.slices.length}`
+          `Expected >= 27 tracked slices/shards (18 core + 6 timeline + 3 synthesis), got ${manifest.slices.length}`
         )
       }
       for (const slice of manifest.slices) {
@@ -221,7 +225,7 @@ const main = (): void => {
   }
 
   console.log(
-    `verify-build PASSED (base=${basePath}): ${requiredHtml.length}/16 routes present (${liveLenses.length} live lens(es) verified placeholder-free), ${checkedHtmlAnchors} HTML anchors verified (0 broken/unprefetched internal links), ${scannedTextFiles} built text assets scanned, 0 CDN/PII/local-path hits, all slices <= ${MAX_ROUTE_SLICE_BYTES.toLocaleString('en-US')} B.`
+    `verify-build PASSED (base=${basePath}): ${requiredHtml.length}/17 routes present (${liveLenses.length} live lens(es) verified placeholder-free), ${checkedHtmlAnchors} HTML anchors verified (0 broken/unprefetched internal links), ${scannedTextFiles} built text assets scanned, 0 CDN/PII/local-path hits, all slices <= ${MAX_ROUTE_SLICE_BYTES.toLocaleString('en-US')} B.`
   )
 }
 
