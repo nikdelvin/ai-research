@@ -458,7 +458,7 @@ export const buildSearchIndexData = (paths: BuilderPaths = {}): SearchIndexPaylo
       id: finding.finding_id,
       title: truncate(finding.title, 120),
       meta: `${finding.step_id} · ${finding.evidence_tier.slice(0, 2)} · ${finding.finding_kind}`,
-      href: '/lens/14-synthesis',
+      href: `/lens/14-synthesis?section=findings&findingId=${encodeURIComponent(finding.finding_id)}`,
       ring
     }
   })

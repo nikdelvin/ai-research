@@ -43,6 +43,7 @@
     "analyze:power-equilibria": "bun packages/cli/src/index.ts analyze:power-equilibria",
     "analyze:software-history": "bun packages/cli/src/index.ts analyze:software-history",
     "analyze:saas-apocalypse": "bun packages/cli/src/index.ts analyze:saas-apocalypse",
+    "synthesis": "bun packages/cli/src/index.ts synthesis",
     "score-forecasts": "bun packages/cli/src/index.ts score-forecasts",
     "inventory:models": "bun packages/cli/src/index.ts inventory:models",
     "inventory:ring1b": "bun packages/cli/src/index.ts inventory:ring1b",

@@ -96,6 +96,22 @@ const main = (): void => {
     }
   }
 
+  const distSynthesisDir = join(DIST_DIR, 'data', 'synthesis')
+  if (!existsSync(distSynthesisDir)) {
+    errors.push('Missing built synthesis shard directory: apps/playground/dist/data/synthesis')
+  } else {
+    const shardFiles = readdirSync(distSynthesisDir).filter((f) => /^findings-\d+\.json$/.test(f))
+    if (shardFiles.length === 0) {
+      errors.push('No synthesis finding shards (findings-*.json) found in apps/playground/dist/data/synthesis')
+    }
+    for (const file of shardFiles) {
+      const size = statSync(join(distSynthesisDir, file)).size
+      if (size > MAX_ROUTE_SLICE_BYTES) {
+        errors.push(`Synthesis shard "data/synthesis/${file}" exceeds ${MAX_ROUTE_SLICE_BYTES} B (${size} B)`)
+      }
+    }
+  }
+
   const builtFiles = collectFiles(DIST_DIR)
   let scannedTextFiles = 0
 

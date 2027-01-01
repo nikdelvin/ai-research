@@ -268,7 +268,7 @@ export const LENSES: readonly LensEntry[] = [
     ringLabel: 'Ring X',
     paper: 'Paper XII',
     stepId: 'P12.15',
-    status: 'planned',
+    status: 'live',
     hook: '10 coupled feedback loops, 119 E1–E5 findings, and joint regime odds.',
     primaryViews: ['v_synthesis_findings', 'v_forecast_scorecard'],
     featureDir: 'src/features/synthesis/'

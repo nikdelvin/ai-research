@@ -13,11 +13,13 @@ import { buildRoboticsData } from '../src/data/builders/robotics.ts'
 import { buildSaasApocalypseData } from '../src/data/builders/saas-apocalypse.ts'
 import {
   GENERATED_DATA_DIR,
+  PUBLIC_SYNTHESIS_DATA_DIR,
   PUBLIC_TIMELINE_DATA_DIR,
   writeGeneratedSlice,
   writeSliceBudgetManifest
 } from '../src/data/builders/shared.ts'
 import { buildSoftwareHistoryData } from '../src/data/builders/software-history.ts'
+import { buildSynthesisData } from '../src/data/builders/synthesis.ts'
 import { buildTimelineData } from '../src/data/builders/timeline.ts'
 import { buildTrajectoriesData } from '../src/data/builders/trajectories.ts'
 
@@ -26,6 +28,15 @@ const cleanStaleTimelineShards = (): void => {
   for (const file of readdirSync(PUBLIC_TIMELINE_DATA_DIR)) {
     if (/^sources-\d+\.json$/.test(file)) {
       unlinkSync(join(PUBLIC_TIMELINE_DATA_DIR, file))
+    }
+  }
+}
+
+const cleanStaleSynthesisShards = (): void => {
+  if (!existsSync(PUBLIC_SYNTHESIS_DATA_DIR)) return
+  for (const file of readdirSync(PUBLIC_SYNTHESIS_DATA_DIR)) {
+    if (/^findings-\d+\.json$/.test(file)) {
+      unlinkSync(join(PUBLIC_SYNTHESIS_DATA_DIR, file))
     }
   }
 }
@@ -46,8 +57,10 @@ const main = (): void => {
   const evolutionary = buildEvolutionaryData()
   const softwareHistory = buildSoftwareHistoryData()
   const saasApocalypse = buildSaasApocalypseData()
+  const synthesis = buildSynthesisData()
 
   cleanStaleTimelineShards()
+  cleanStaleSynthesisShards()
 
   const slices = [
     writeGeneratedSlice(GENERATED_DATA_DIR, 'overview.json', overview),
@@ -65,14 +78,18 @@ const main = (): void => {
     writeGeneratedSlice(GENERATED_DATA_DIR, 'evolutionary.json', evolutionary),
     writeGeneratedSlice(GENERATED_DATA_DIR, 'software-history.json', softwareHistory),
     writeGeneratedSlice(GENERATED_DATA_DIR, 'saas-apocalypse.json', saasApocalypse),
+    writeGeneratedSlice(GENERATED_DATA_DIR, 'synthesis.json', synthesis.core),
     ...timeline.shards.map((shard) =>
       writeGeneratedSlice(PUBLIC_TIMELINE_DATA_DIR, `sources-${shard.shardIndex}.json`, shard)
+    ),
+    ...synthesis.shards.map((shard) =>
+      writeGeneratedSlice(PUBLIC_SYNTHESIS_DATA_DIR, `findings-${shard.shardIndex}.json`, shard)
     )
   ]
   const manifest = writeSliceBudgetManifest(GENERATED_DATA_DIR, slices)
 
   console.log(
-    `Generated ${slices.length} observatory slice(s)/shard(s) (core -> src/data/generated/, timeline shards -> public/data/timeline/):`
+    `Generated ${slices.length} observatory slice(s)/shard(s) (core -> src/data/generated/, timeline shards -> public/data/timeline/, synthesis shards -> public/data/synthesis/):`
   )
   for (const slice of manifest.slices) {
     console.log(
