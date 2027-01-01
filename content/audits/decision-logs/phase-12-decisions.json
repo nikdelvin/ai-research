@@ -1655,5 +1655,129 @@
       "ROADMAP.md"
     ],
     "user_override_applied": false
+  },
+  {
+    "step_id": "P12.15",
+    "phase": 12,
+    "recorded_at": "2027-01-01T16:31:23Z",
+    "question_id": "P12.15-Q1",
+    "topic": "Canonical Data Immutability vs. In-Place Sync & bun run synthesis CLI Engine Scope",
+    "question": "Should P12.15 mutate data/synthesis/{mechanisms.yaml,findings.jsonl} or db-builder.ts to backfill minor link omissions, or keep canonical Phase 0-11 datasets byte-untouched and implement bun run synthesis as a deterministic read-only analyzer/auditor over dist/ai-research.sqlite?",
+    "options": [
+      "(Recommended) Keep converged data/synthesis/mechanisms.yaml (10), data/synthesis/findings.jsonl (119), packages/cli/src/db-builder.ts (86 SQL / 87 JSON views), apps/playground/DESIGN_SYSTEM.md, content/, and ../portfolio byte-untouched (preserving locked Phase 11/12 test invariants: 87,105 rows, overview.findingCount === 119, timeline-lens totalRowRefs === 87,069 / findingLinkedCount === 2,552 / ringMap.X === 2,557). Build deterministic read-only packages/cli/src/synthesis.ts (analyzeSynthesis(dbPath, options) + formatSynthesisReport), register synthesis in packages/cli/src/index.ts (supporting --ring, --kind, --tier, --regime, --mechanism, --tau, --json per SPEC.md §15.2) and root package.json (\"synthesis\": \"bun packages/cli/src/index.ts synthesis\"), performing full cross-ring sync/link-coverage & provenance verification (7 Phase 2 unlinked-mech findings, 3 P10.03-P10.05 unlinked-blocker/regime findings, 5 P7.01-P7.05 missing paper_12 tags, blk/ood-algorithmic-novelty 0 mechs vs 8 findings / 19 forecasts, 39/2,557 honest WAF null SHAs).",
+      "Mutate data/synthesis/mechanisms.yaml / findings.jsonl or add a new SQLite view in db-builder.ts (breaks locked Phase 11/12 test invariants across playground-shell.test.ts, timeline-lens.test.ts, and pipeline.test.ts while mechanisms.yaml and findings.jsonl are already converged through Phase 11)."
+    ],
+    "recommended_option": "(Recommended) Keep converged data/synthesis/mechanisms.yaml (10), data/synthesis/findings.jsonl (119), packages/cli/src/db-builder.ts (86 SQL / 87 JSON views), apps/playground/DESIGN_SYSTEM.md, content/, and ../portfolio byte-untouched (preserving locked Phase 11/12 test invariants: 87,105 rows, overview.findingCount === 119, timeline-lens totalRowRefs === 87,069 / findingLinkedCount === 2,552 / ringMap.X === 2,557). Build deterministic read-only packages/cli/src/synthesis.ts (analyzeSynthesis(dbPath, options) + formatSynthesisReport), register synthesis in packages/cli/src/index.ts (supporting --ring, --kind, --tier, --regime, --mechanism, --tau, --json per SPEC.md §15.2) and root package.json (\"synthesis\": \"bun packages/cli/src/index.ts synthesis\"), performing full cross-ring sync/link-coverage & provenance verification (7 Phase 2 unlinked-mech findings, 3 P10.03-P10.05 unlinked-blocker/regime findings, 5 P7.01-P7.05 missing paper_12 tags, blk/ood-algorithmic-novelty 0 mechs vs 8 findings / 19 forecasts, 39/2,557 honest WAF null SHAs).",
+    "chosen_option": "(Recommended) Keep converged data/synthesis/mechanisms.yaml (10), data/synthesis/findings.jsonl (119), packages/cli/src/db-builder.ts (86 SQL / 87 JSON views), apps/playground/DESIGN_SYSTEM.md, content/, and ../portfolio byte-untouched (preserving locked Phase 11/12 test invariants: 87,105 rows, overview.findingCount === 119, timeline-lens totalRowRefs === 87,069 / findingLinkedCount === 2,552 / ringMap.X === 2,557). Build deterministic read-only packages/cli/src/synthesis.ts (analyzeSynthesis(dbPath, options) + formatSynthesisReport), register synthesis in packages/cli/src/index.ts (supporting --ring, --kind, --tier, --regime, --mechanism, --tau, --json per SPEC.md §15.2) and root package.json (\"synthesis\": \"bun packages/cli/src/index.ts synthesis\"), performing full cross-ring sync/link-coverage & provenance verification (7 Phase 2 unlinked-mech findings, 3 P10.03-P10.05 unlinked-blocker/regime findings, 5 P7.01-P7.05 missing paper_12 tags, blk/ood-algorithmic-novelty 0 mechs vs 8 findings / 19 forecasts, 39/2,557 honest WAF null SHAs).",
+    "rationale": "timeline-lens.test.ts, playground-shell.test.ts, and pipeline.test.ts lock exact Phase 0-11 row counts, db-builder.ts 86/87 views, and totalRowRefs === 87,069. Auditing the honest link-coverage gaps transparently inside analyzeSynthesis() without mutating converged canonical tables delivers bun run synthesis with zero regressions and preserves Phase 12's pure-segregation discipline.",
+    "reversibility": "moderate",
+    "affected_files": [
+      "packages/cli/src/synthesis.ts",
+      "packages/cli/src/index.ts",
+      "package.json",
+      "packages/cli/test/synthesis.test.ts"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P12.15",
+    "phase": 12,
+    "recorded_at": "2027-01-01T16:31:23Z",
+    "question_id": "P12.15-Q2",
+    "topic": "Dual-Channel Signed Bayesian Regime A-E Posterior Odds, Polarity Separation, Zero Double-Counting & Anti-Pooling",
+    "question": "How should the joint Regime A-E Bayesian posterior odds combine cross_ring_mechanisms, synthesis_findings, and pre-registered P4.32 priors without inverting falsifier polarity, double-counting Phases 1-4 evidence, or producing an ungrounded scalar grand mean?",
+    "options": [
+      "(Recommended) Enforce pooledCrossRingVerdictScore === null; drive signed Bayesian log-likelihood strictly from cross_ring_mechanisms's signed favors_regime_ids / opposes_regime_ids (never from unsigned synthesis_findings.linked_regime_ids, which includes falsifying linkages such as P4.24 on regime-a-fast-rsi — reported separately as an explicit Unsigned Regime-Relevance Diagnostic); weight each mechanism deterministically via w_eff = w_status * (0.55 + 0.45 * min(1, ln(1 + W_F)/ln(26)) * r_SHA) with split mass ±lambda_0 * w_eff / |S| (lambda_0 = 0.35 nats); expose two non-double-counting Bayesian tracks (uniform_all_10 from non-informative uniform prior + all 10 mechanisms, and prereg_2030_post_p432 / prereg_2040_post_p432 updating immutable P4.32 priors strictly with the 4 post-Phase-4 mechanisms) with SafeBayes tempering sweep (tau in {0.25, 0.50, 1.00}, default 0.50), Bayes Factors vs Regime A, Shannon entropy H, D_KL(post || prior) in bits, 10-run LOMO and 11-run LORO jackknife intervals, and explicit separation of immutable P4.32 pre-registered forecasts from diagnostic synthesis posteriors.",
+      "Treat unsigned synthesis_findings.linked_regime_ids as positive support (catastrophic polarity inversion on P4.24 Zero Tier-4 Autonomous Invention / P2.13 FrontierRSI 0%-16.8%).",
+      "Multiply all 10 mechanisms onto P4.32 priors (double-counts Phases 1-4 evidence already encoded inside P4.32's priors) or collapse all 11 rings into a single scalar verdict score."
+    ],
+    "recommended_option": "(Recommended) Enforce pooledCrossRingVerdictScore === null; drive signed Bayesian log-likelihood strictly from cross_ring_mechanisms's signed favors_regime_ids / opposes_regime_ids (never from unsigned synthesis_findings.linked_regime_ids, which includes falsifying linkages such as P4.24 on regime-a-fast-rsi — reported separately as an explicit Unsigned Regime-Relevance Diagnostic); weight each mechanism deterministically via w_eff = w_status * (0.55 + 0.45 * min(1, ln(1 + W_F)/ln(26)) * r_SHA) with split mass ±lambda_0 * w_eff / |S| (lambda_0 = 0.35 nats); expose two non-double-counting Bayesian tracks (uniform_all_10 from non-informative uniform prior + all 10 mechanisms, and prereg_2030_post_p432 / prereg_2040_post_p432 updating immutable P4.32 priors strictly with the 4 post-Phase-4 mechanisms) with SafeBayes tempering sweep (tau in {0.25, 0.50, 1.00}, default 0.50), Bayes Factors vs Regime A, Shannon entropy H, D_KL(post || prior) in bits, 10-run LOMO and 11-run LORO jackknife intervals, and explicit separation of immutable P4.32 pre-registered forecasts from diagnostic synthesis posteriors.",
+    "chosen_option": "(Recommended) Enforce pooledCrossRingVerdictScore === null; drive signed Bayesian log-likelihood strictly from cross_ring_mechanisms's signed favors_regime_ids / opposes_regime_ids (never from unsigned synthesis_findings.linked_regime_ids, which includes falsifying linkages such as P4.24 on regime-a-fast-rsi — reported separately as an explicit Unsigned Regime-Relevance Diagnostic); weight each mechanism deterministically via w_eff = w_status * (0.55 + 0.45 * min(1, ln(1 + W_F)/ln(26)) * r_SHA) with split mass ±lambda_0 * w_eff / |S| (lambda_0 = 0.35 nats); expose two non-double-counting Bayesian tracks (uniform_all_10 from non-informative uniform prior + all 10 mechanisms, and prereg_2030_post_p432 / prereg_2040_post_p432 updating immutable P4.32 priors strictly with the 4 post-Phase-4 mechanisms) with SafeBayes tempering sweep (tau in {0.25, 0.50, 1.00}, default 0.50), Bayes Factors vs Regime A, Shannon entropy H, D_KL(post || prior) in bits, 10-run LOMO and 11-run LORO jackknife intervals, and explicit separation of immutable P4.32 pre-registered forecasts from diagnostic synthesis posteriors.",
+    "rationale": "In SQLite, synthesis_findings.linked_regime_ids records unsigned relevance (9 rows reference regime-a-fast-rsi, mostly falsifiers). Separating signed mechanism polarity, tempering correlated cross-ring mechanisms via SafeBayes (tau = 0.50), and updating P4.32 strictly on the 4 post-P4.32 mechanisms preserves temporal immutability (AGENTS.md §4) and prevents spurious double-counting or polarity inversion.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/cli/src/synthesis.ts",
+      "apps/playground/src/features/synthesis/synthesis-engine.ts",
+      "apps/playground/src/data/builders/synthesis.ts"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P12.15",
+    "phase": 12,
+    "recorded_at": "2027-01-01T16:31:23Z",
+    "question_id": "P12.15-Q3",
+    "topic": "Lossless Core + Static Detail Shards Segregation (<= 256 KB) & Cmd+K Finding Deep-Link Upgrade",
+    "question": "How should Lens 14 serve all 10 verbatim mechanisms, 5 verbatim regimes, 13 blockers, and 119 verbatim findings (592.5 KB raw v_synthesis_findings incl. 2,834 source citations) without exceeding DESIGN_SYSTEM.md §3's 256,000 B per-slice ceiling?",
+    "options": [
+      "(Recommended) Keep LENSES[13] (14-synthesis) primaryViews[0] === 'v_synthesis_findings' (119 rows stable in Overview) while flipping status: 'live'. Mirror Lens 4 (P12.05)'s proven lossless Core + Static Detail Shards architecture: emit compact dictionary-interned apps/playground/src/data/generated/synthesis.json (~188-200 KB <= 256,000 B, ~55+ KB headroom) holding all 5 verbatim regimes, 13 compact blocker hub summaries (linking to /lens/07-trajectories), 10 verbatim mechanisms, all 119 compact findings (verbatim title + verbatim headline_claim + interned links + counts + shardIdx for instant zero-fetch search/filter), and analyzeSynthesis()/scoreForecasts() rollups — plus 3 gitignored static detail shards apps/playground/public/data/synthesis/findings-{0..2}.json (target 180,000 B, dry-run 178.5 KB / 178.2 KB / 56.8 KB, each <= 256,000 B) holding 100% verbatim quantitative_effect_summary, baseline_or_prior_refuted, counter_evidence_and_limits, falsification_trigger, and all 2,834 source_ids fetched lazily via unmount-scoped AbortController (concurrency <= 3). Register PUBLIC_SYNTHESIS_DATA_DIR in shared.ts, shard generation/cleanup in build-data.ts, shard existence & <= 256 KB verification in verify-build.ts, and upgrade overview.ts Cmd+K finding deep links to /lens/14-synthesis?section=findings&findingId=<encoded> (search-index.json 111,112 B <= 256 KB).",
+      "Truncate synthesis_findings prose to fit 396.4 KB into one JSON file (loses verbatim quantitative/counter-evidence/falsification text and 2,834 citations).",
+      "Fetch raw dist/views/v_synthesis_findings.json (~593 KB, directly violates DESIGN_SYSTEM.md §3)."
+    ],
+    "recommended_option": "(Recommended) Keep LENSES[13] (14-synthesis) primaryViews[0] === 'v_synthesis_findings' (119 rows stable in Overview) while flipping status: 'live'. Mirror Lens 4 (P12.05)'s proven lossless Core + Static Detail Shards architecture: emit compact dictionary-interned apps/playground/src/data/generated/synthesis.json (~188-200 KB <= 256,000 B, ~55+ KB headroom) holding all 5 verbatim regimes, 13 compact blocker hub summaries (linking to /lens/07-trajectories), 10 verbatim mechanisms, all 119 compact findings (verbatim title + verbatim headline_claim + interned links + counts + shardIdx for instant zero-fetch search/filter), and analyzeSynthesis()/scoreForecasts() rollups — plus 3 gitignored static detail shards apps/playground/public/data/synthesis/findings-{0..2}.json (target 180,000 B, dry-run 178.5 KB / 178.2 KB / 56.8 KB, each <= 256,000 B) holding 100% verbatim quantitative_effect_summary, baseline_or_prior_refuted, counter_evidence_and_limits, falsification_trigger, and all 2,834 source_ids fetched lazily via unmount-scoped AbortController (concurrency <= 3). Register PUBLIC_SYNTHESIS_DATA_DIR in shared.ts, shard generation/cleanup in build-data.ts, shard existence & <= 256 KB verification in verify-build.ts, and upgrade overview.ts Cmd+K finding deep links to /lens/14-synthesis?section=findings&findingId=<encoded> (search-index.json 111,112 B <= 256 KB).",
+    "chosen_option": "(Recommended) Keep LENSES[13] (14-synthesis) primaryViews[0] === 'v_synthesis_findings' (119 rows stable in Overview) while flipping status: 'live'. Mirror Lens 4 (P12.05)'s proven lossless Core + Static Detail Shards architecture: emit compact dictionary-interned apps/playground/src/data/generated/synthesis.json (~188-200 KB <= 256,000 B, ~55+ KB headroom) holding all 5 verbatim regimes, 13 compact blocker hub summaries (linking to /lens/07-trajectories), 10 verbatim mechanisms, all 119 compact findings (verbatim title + verbatim headline_claim + interned links + counts + shardIdx for instant zero-fetch search/filter), and analyzeSynthesis()/scoreForecasts() rollups — plus 3 gitignored static detail shards apps/playground/public/data/synthesis/findings-{0..2}.json (target 180,000 B, dry-run 178.5 KB / 178.2 KB / 56.8 KB, each <= 256,000 B) holding 100% verbatim quantitative_effect_summary, baseline_or_prior_refuted, counter_evidence_and_limits, falsification_trigger, and all 2,834 source_ids fetched lazily via unmount-scoped AbortController (concurrency <= 3). Register PUBLIC_SYNTHESIS_DATA_DIR in shared.ts, shard generation/cleanup in build-data.ts, shard existence & <= 256 KB verification in verify-build.ts, and upgrade overview.ts Cmd+K finding deep links to /lens/14-synthesis?section=findings&findingId=<encoded> (search-index.json 111,112 B <= 256 KB).",
+    "rationale": "Reusing Lens 4's established lazy shard pattern keeps core initial load safely under 205 KB (>= 50 KB headroom), preserves 100% of verbatim text and all 2,834 citation IDs with zero loss, keeps search-index.json at 43.40% of budget while turning 119 Cmd+K finding entries into direct deep links, and stays strictly gitignored via apps/playground/public/data/.",
+    "reversibility": "moderate",
+    "affected_files": [
+      "apps/playground/src/data/builders/shared.ts",
+      "apps/playground/src/data/builders/synthesis.ts",
+      "apps/playground/src/data/builders/overview.ts",
+      "apps/playground/scripts/build-data.ts",
+      "apps/playground/scripts/verify-build.ts",
+      "apps/playground/src/config/lenses.ts"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P12.15",
+    "phase": 12,
+    "recorded_at": "2027-01-01T16:31:23Z",
+    "question_id": "P12.15-Q4",
+    "topic": "5-Band Obsidian Telemetry HUD, 4 URL-Synced Sub-Tabs (loops|bayesian|findings|rings), Pure-TS Simulator Engine & Cross-Lens Bridge (Lenses 1-13)",
+    "question": "How should /lens/14-synthesis organize its causal feedback-loop graph, interactive Bayesian posterior lab, master findings ledger, and cross-ring scorecard inside DESIGN_SYSTEM.md §6.2 & §7's 5-band anatomy and copy budgets?",
+    "options": [
+      "(Recommended) Ship zero-DOM pure-TS apps/playground/src/features/synthesis/synthesis-engine.ts (<= 1e-6 CLI parity, zero SQLite/CLI/React imports: dictionary unpackers, interactive Bayesian posterior/BF/H/D_KL/LOMO/LORO engine with per-mechanism active|damped|reversed|disabled toggles, prior/window switcher, and tau in [0.10, 1.50] slider, Tarjan SCC + ring-graph stats, filter/sort/CSV builders, and deterministic Lenses 01-13 + /lens/04-timeline?tab=sources&q=<id> deep-link resolvers) + apps/playground/src/pages/lens/14-synthesis.astro + apps/playground/src/features/synthesis/ obeying DESIGN_SYSTEM.md §6.2 & §7: Band 1 LensHeader (21-word thesis <= 22 words), Band 2 4-card LensKpiStrip, Band 3 SynthesisHeroDeck.tsx (client:load, heightPx={420}, ?section=loops|bayesian|findings|rings, 4 chart modes/tab), Band 3-4 SynthesisBelowFoldDeck.tsx (client:visible, synced via URL + synthesis:* custom events, housing CausalLoopsDeck, BayesianRegimeLab, MasterFindingsDeck, CrossRingScorecardDeck, and SynthesisExplorerTable 30/page + lazy shard drawer + CSV export), Band 5 5-bullet [Caveat] -> [Anchor] -> [Impact] CounterEvidenceDrawer + scopeNotice, and LensFooterNav (prev: 13 SaaS /lens/13-saas-apocalypse, next: 15 Methodology /lens/15-methodology).",
+      "Hydrate all four sub-tabs via client:load simultaneously (bloats initial hydration and causes CLS).",
+      "Ship static precomputed posteriors only without interactive mechanism toggles, SafeBayes tempering slider, or Lenses 01-13 cross-links."
+    ],
+    "recommended_option": "(Recommended) Ship zero-DOM pure-TS apps/playground/src/features/synthesis/synthesis-engine.ts (<= 1e-6 CLI parity, zero SQLite/CLI/React imports: dictionary unpackers, interactive Bayesian posterior/BF/H/D_KL/LOMO/LORO engine with per-mechanism active|damped|reversed|disabled toggles, prior/window switcher, and tau in [0.10, 1.50] slider, Tarjan SCC + ring-graph stats, filter/sort/CSV builders, and deterministic Lenses 01-13 + /lens/04-timeline?tab=sources&q=<id> deep-link resolvers) + apps/playground/src/pages/lens/14-synthesis.astro + apps/playground/src/features/synthesis/ obeying DESIGN_SYSTEM.md §6.2 & §7: Band 1 LensHeader (21-word thesis <= 22 words), Band 2 4-card LensKpiStrip, Band 3 SynthesisHeroDeck.tsx (client:load, heightPx={420}, ?section=loops|bayesian|findings|rings, 4 chart modes/tab), Band 3-4 SynthesisBelowFoldDeck.tsx (client:visible, synced via URL + synthesis:* custom events, housing CausalLoopsDeck, BayesianRegimeLab, MasterFindingsDeck, CrossRingScorecardDeck, and SynthesisExplorerTable 30/page + lazy shard drawer + CSV export), Band 5 5-bullet [Caveat] -> [Anchor] -> [Impact] CounterEvidenceDrawer + scopeNotice, and LensFooterNav (prev: 13 SaaS /lens/13-saas-apocalypse, next: 15 Methodology /lens/15-methodology).",
+    "chosen_option": "(Recommended) Ship zero-DOM pure-TS apps/playground/src/features/synthesis/synthesis-engine.ts (<= 1e-6 CLI parity, zero SQLite/CLI/React imports: dictionary unpackers, interactive Bayesian posterior/BF/H/D_KL/LOMO/LORO engine with per-mechanism active|damped|reversed|disabled toggles, prior/window switcher, and tau in [0.10, 1.50] slider, Tarjan SCC + ring-graph stats, filter/sort/CSV builders, and deterministic Lenses 01-13 + /lens/04-timeline?tab=sources&q=<id> deep-link resolvers) + apps/playground/src/pages/lens/14-synthesis.astro + apps/playground/src/features/synthesis/ obeying DESIGN_SYSTEM.md §6.2 & §7: Band 1 LensHeader (21-word thesis <= 22 words), Band 2 4-card LensKpiStrip, Band 3 SynthesisHeroDeck.tsx (client:load, heightPx={420}, ?section=loops|bayesian|findings|rings, 4 chart modes/tab), Band 3-4 SynthesisBelowFoldDeck.tsx (client:visible, synced via URL + synthesis:* custom events, housing CausalLoopsDeck, BayesianRegimeLab, MasterFindingsDeck, CrossRingScorecardDeck, and SynthesisExplorerTable 30/page + lazy shard drawer + CSV export), Band 5 5-bullet [Caveat] -> [Anchor] -> [Impact] CounterEvidenceDrawer + scopeNotice, and LensFooterNav (prev: 13 SaaS /lens/13-saas-apocalypse, next: 15 Methodology /lens/15-methodology).",
+    "rationale": "Matches the proven P12.07-P12.14 hybrid hero/below-fold architecture with zero-CLS fixed min-height containers, gives readers live counterfactual sensitivity over all 10 mechanisms and SafeBayes tempering tau, cleanly links every finding and ring back to Lenses 01-13 and the source archive, and enforces DESIGN_SYSTEM.md §7 copy budgets.",
+    "reversibility": "easy",
+    "affected_files": [
+      "apps/playground/src/pages/lens/14-synthesis.astro",
+      "apps/playground/src/features/synthesis/url-state.ts",
+      "apps/playground/src/features/synthesis/synthesis-engine.ts",
+      "apps/playground/src/features/synthesis/SynthesisHeroDeck.tsx",
+      "apps/playground/src/features/synthesis/CausalLoopsDeck.tsx",
+      "apps/playground/src/features/synthesis/BayesianRegimeLab.tsx",
+      "apps/playground/src/features/synthesis/MasterFindingsDeck.tsx",
+      "apps/playground/src/features/synthesis/CrossRingScorecardDeck.tsx",
+      "apps/playground/src/features/synthesis/SynthesisExplorerTable.tsx",
+      "apps/playground/src/features/synthesis/SynthesisBelowFoldDeck.tsx"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P12.15",
+    "phase": 12,
+    "recorded_at": "2027-01-01T16:31:23Z",
+    "question_id": "P12.15-Q5",
+    "topic": "Dual CLI + Observatory Parity, Math, Shard-Budget, Hygiene & Immutability Test Contract",
+    "question": "Which mechanical automated tests should guard P12.15 across bun run synthesis, client/CLI Bayesian math parity, lossless shard reconstruction, <= 256 KB payload ceilings, forbidden-pattern hygiene, and canonical immutability?",
+    "options": [
+      "(Recommended) Add both packages/cli/test/synthesis.test.ts (CLI filter flags --ring/--kind/--tier/--regime/--mechanism/--tau/--json, exact 10/119/5/13/174/2,557 SQLite counts, simplex sum = 1, Bayes factor ratio identity, D_KL >= 0, H in [0, log2(5)], Tarjan SCC ['1A','1B','3C','3D'], 67/52 in-period vs post-P4.32 split, pooledCrossRingVerdictScore === null, read-only DB check) AND apps/playground/test/synthesis-lens.test.ts (LENSES[13] status === 'live' / primaryViews[0] === 'v_synthesis_findings', overview.ts Cmd+K finding deep links & search-index.json <= 256 KB, <= 1e-6 CLI-vs-client math parity, 100% lossless 36+52+31 = 119 shard reconstruction, synthesis.json <= 256,000 B + all findings-{0..2}.json <= 256,000 B in mkdtempSync & live output, 0 FORBIDDEN_PATTERNS hits, pure filter/CSV/deep-link tests, and zero drift in data/synthesis/, db-builder.ts, DESIGN_SYSTEM.md, content/, and ../portfolio).",
+      "Rely solely on astro build smoke checks without CLI parity, Bayesian identity, shard reconstruction, or immutability guards."
+    ],
+    "recommended_option": "(Recommended) Add both packages/cli/test/synthesis.test.ts (CLI filter flags --ring/--kind/--tier/--regime/--mechanism/--tau/--json, exact 10/119/5/13/174/2,557 SQLite counts, simplex sum = 1, Bayes factor ratio identity, D_KL >= 0, H in [0, log2(5)], Tarjan SCC ['1A','1B','3C','3D'], 67/52 in-period vs post-P4.32 split, pooledCrossRingVerdictScore === null, read-only DB check) AND apps/playground/test/synthesis-lens.test.ts (LENSES[13] status === 'live' / primaryViews[0] === 'v_synthesis_findings', overview.ts Cmd+K finding deep links & search-index.json <= 256 KB, <= 1e-6 CLI-vs-client math parity, 100% lossless 36+52+31 = 119 shard reconstruction, synthesis.json <= 256,000 B + all findings-{0..2}.json <= 256,000 B in mkdtempSync & live output, 0 FORBIDDEN_PATTERNS hits, pure filter/CSV/deep-link tests, and zero drift in data/synthesis/, db-builder.ts, DESIGN_SYSTEM.md, content/, and ../portfolio).",
+    "chosen_option": "(Recommended) Add both packages/cli/test/synthesis.test.ts (CLI filter flags --ring/--kind/--tier/--regime/--mechanism/--tau/--json, exact 10/119/5/13/174/2,557 SQLite counts, simplex sum = 1, Bayes factor ratio identity, D_KL >= 0, H in [0, log2(5)], Tarjan SCC ['1A','1B','3C','3D'], 67/52 in-period vs post-P4.32 split, pooledCrossRingVerdictScore === null, read-only DB check) AND apps/playground/test/synthesis-lens.test.ts (LENSES[13] status === 'live' / primaryViews[0] === 'v_synthesis_findings', overview.ts Cmd+K finding deep links & search-index.json <= 256 KB, <= 1e-6 CLI-vs-client math parity, 100% lossless 36+52+31 = 119 shard reconstruction, synthesis.json <= 256,000 B + all findings-{0..2}.json <= 256,000 B in mkdtempSync & live output, 0 FORBIDDEN_PATTERNS hits, pure filter/CSV/deep-link tests, and zero drift in data/synthesis/, db-builder.ts, DESIGN_SYSTEM.md, content/, and ../portfolio).",
+    "rationale": "Locks Bayesian normalization/BF/KL/entropy identities, signed polarity separation, Tarjan SCC detection, lossless 119-finding shard reconstruction, <= 256 KB payload budgets, and untouched canonical/portfolio guards mechanically in CI across future edits.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/cli/test/synthesis.test.ts",
+      "apps/playground/test/synthesis-lens.test.ts",
+      "ROADMAP.md"
+    ],
+    "user_override_applied": false
   }
 ]
