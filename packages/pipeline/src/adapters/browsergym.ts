@@ -114,7 +114,7 @@ export const createBrowserGymAdapter = (options: BrowserGymAdapterOptions = {}):
     id: 'browsergym-leaderboard',
     providerId: 'browsergym-leaderboard',
     description:
-      'ServiceNow BrowserGym Official Leaderboard (Apache-2.0 HF Space): WebArena, VisualWebArena, and WorkArena L1/L2/L3 enterprise workflows with 95% CIs',
+      'ServiceNow BrowserGym Official Leaderboard (MIT HF Space): WebArena, VisualWebArena, and WorkArena L1/L2/L3 enterprise workflows with 95% CIs',
     ring: '1A',
     paperId: 'paper_1',
     run: async (ctx: SyncContext) => {
@@ -152,7 +152,7 @@ export const createBrowserGymAdapter = (options: BrowserGymAdapterOptions = {}):
           captured_at: spaceRes.fetchedAt,
           canonical_url: 'https://huggingface.co/spaces/ServiceNow/browsergym-leaderboard',
           wayback_url: null,
-          license_spdx: 'Apache-2.0',
+          license_spdx: 'MIT',
           storage_mode: 'structured_digest_only',
           content_sha256: spaceRes.sha256,
           local_path: null,

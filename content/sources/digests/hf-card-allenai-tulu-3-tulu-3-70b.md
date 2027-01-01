@@ -26,4 +26,4 @@
 
 ## Empirical Evaluation Highlights
 
-- **Tulu 3 (Tülu 3) 70B** (`allenai/tulu-3-tulu-3-70b`): `bench/ifeval`: **83.3** (2026-03-19) · `bench/bbh`: **61.6** (2026-03-19) · `bench/musr`: **49.5** (2024-11-27) · `bench/mmlu-pro`: **46.5** (2026-03-19) · `bench/gpqa-diamond`: **46.3** (2025-01-27) · `bench/math-level-5`: **45.0** (2024-11-27) · `bench/math`: **42.7** (2025-01-27) · `bench/gpqa-main`: **37.3** (2024-11-27)
+- **Tulu 3 (Tülu 3) 70B** (`allenai/tulu-3-tulu-3-70b`): `bench/ifeval`: **83.3** (2026-03-19) · `bench/bbh`: **61.6** (2026-03-19) · `bench/musr`: **49.5** (2024-11-27) · `bench/mmlu-pro`: **46.5** (2026-03-19) · `bench/gpqa-diamond`: **46.3** (2025-01-27) · `bench/math`: **42.7** (2025-01-27) · `bench/gpqa-main`: **37.3** (2024-11-27) · `bench/aime-2025`: **4.4** (2025-03-07)

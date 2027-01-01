@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import {
@@ -450,4 +450,22 @@ describe('epoch-models transformation invariants', () => {
       rmSync(tmp, { recursive: true, force: true })
     }
   })
+
+  test('canonical repo epoch-models offline replay produces exact 0 data diffs and 0 file drift', async () => {
+    if (!existsSync(join(REPO_ROOT, '.cache', 'raw'))) return
+    const run = await runAdapter(createEpochModelsAdapter(), {
+      rootDir: REPO_ROOT,
+      mode: 'offline',
+      dryRun: true
+    })
+    expect(run.status).toBe('completed')
+    if (run.status !== 'completed') return
+    for (const summary of run.staged.manifest.tables) {
+      expect(summary.added).toBe(0)
+      expect(summary.updated).toBe(0)
+      expect(summary.conflicts).toBe(0)
+      expect(summary.schemaErrors).toBe(0)
+    }
+    expect(run.staged.manifest.stagedFiles?.length ?? 0).toBe(0)
+  }, 30_000)
 })

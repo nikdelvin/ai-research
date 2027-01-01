@@ -1,0 +1,748 @@
+[
+  {
+    "step_id": "P9.01",
+    "phase": 9,
+    "recorded_at": "2026-12-29T22:45:00Z",
+    "question_id": "P9.01-Q1",
+    "topic": "10-Circuit Functional Taxonomy Across 7/7 Neuromodulator Classes & 4/4 Conservation Levels",
+    "question": "NeuromodulatoryDriveSchema (.strict()), DataProviderSchema.ring (already containing '3D'), and DATASET_MANIFEST (59 tables, neuromodulatory_loops upsert) are locked. Should P9.01 populate 7 monolithic 1:1 class rows or split the three classes where distinct Ring 3D mechanisms operate separately?",
+    "options": [
+      "(Recommended) Keep DATASET_MANIFEST.length === 59, NeuromodulatoryDriveSchema .strict(), and DataProviderSchema.ring unchanged; add unit tests for NeuromodulatoryDriveSchema and NicheConstructionEquilibriumSchema in packages/schema/test/schema.test.ts; populate 10 canonical circuits covering 7/7 classes and 4/4 conservation tiers (2 pan_bilaterian, 5 vertebrate_conserved, 1 mammalian_conserved, 2 primate_expanded) splitting dopamine (mesolimbic RPE/seeking vs. nigrostriatal habit lock-in), serotonin (patience/aversion vs. social-rank calibration), and prefrontal override (dlPFC/dACC EVC metacontrol vs. vmPFC/rLPFC sanction-backed norm valuation); leave niche-construction-equilibria.jsonl (0 rows) and mechanisms.yaml untouched.",
+      "Populate only 7 monolithic 1:1 class rows merging mesolimbic wanting with nigrostriatal habit lock-in and merging cognitive-control EVC with third-party sanction compliance.",
+      "Add a 60th manifest table splitting subcortical vs. cortical drives and modifying .strict() schema fields."
+    ],
+    "recommended_option": "(Recommended) Keep DATASET_MANIFEST.length === 59, NeuromodulatoryDriveSchema .strict(), and DataProviderSchema.ring unchanged; add unit tests for NeuromodulatoryDriveSchema and NicheConstructionEquilibriumSchema in packages/schema/test/schema.test.ts; populate 10 canonical circuits covering 7/7 classes and 4/4 conservation tiers (2 pan_bilaterian, 5 vertebrate_conserved, 1 mammalian_conserved, 2 primate_expanded) splitting dopamine (mesolimbic RPE/seeking vs. nigrostriatal habit lock-in), serotonin (patience/aversion vs. social-rank calibration), and prefrontal override (dlPFC/dACC EVC metacontrol vs. vmPFC/rLPFC sanction-backed norm valuation); leave niche-construction-equilibria.jsonl (0 rows) and mechanisms.yaml untouched.",
+    "chosen_option": "(Recommended) Keep DATASET_MANIFEST.length === 59, NeuromodulatoryDriveSchema .strict(), and DataProviderSchema.ring unchanged; add unit tests for NeuromodulatoryDriveSchema and NicheConstructionEquilibriumSchema in packages/schema/test/schema.test.ts; populate 10 canonical circuits covering 7/7 classes and 4/4 conservation tiers (2 pan_bilaterian, 5 vertebrate_conserved, 1 mammalian_conserved, 2 primate_expanded) splitting dopamine (mesolimbic RPE/seeking vs. nigrostriatal habit lock-in), serotonin (patience/aversion vs. social-rank calibration), and prefrontal override (dlPFC/dACC EVC metacontrol vs. vmPFC/rLPFC sanction-backed norm valuation); leave niche-construction-equilibria.jsonl (0 rows) and mechanisms.yaml untouched.",
+    "rationale": "Splitting dopamine, serotonin, and prefrontal override preserves distinct anatomical pathways, evolutionary conservation tiers, and causal hooks needed by P9.02-P9.05 without touching the locked 59-table manifest or .strict() schemas.",
+    "reversibility": "moderate",
+    "affected_files": [
+      "packages/schema/test/schema.test.ts",
+      "data/registries/providers.yaml",
+      "data/evolutionary-dynamics/neuromodulatory-loops.yaml"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P9.01",
+    "phase": 9,
+    "recorded_at": "2026-12-29T22:45:00Z",
+    "question_id": "P9.01-Q2",
+    "topic": "Zero-Auth Adapter #64 (evolutionary-neuromodulation.ts) Over 56 Live-Verified OpenAlex CC0 Works",
+    "question": "Landmark neuroscience, neuroendocrinology, and neuroeconomics papers sit behind publisher paywalls and WAF-403 hosts, and pre-scan probes exposed 4 upstream DOI traps plus one canonical reprint redirect (Moncrieff 2022). How should P9.01 source, verify, cache, and replay primary citations?",
+    "options": [
+      "(Recommended) Build zero-auth Adapter #64 (packages/pipeline/src/adapters/evolutionary-neuromodulation.ts, providerId 'evolutionary-neuromodulation-sources', ring '3D', paperId 'paper_9') fetching 56 live-verified OpenAlex CC0 Work JSONs (130,678 cumulative cites, 1974-03-01 to 2023-06-16, 0 URL collisions preserving dup_urls = 4, real 64-hex SHA-256, strict expectedDoi lock avoiding 4 DOI traps and locking Moncrieff 2022 W4285891880 to FOCUS reprint 10.1176/appi.focus.26024112 while noting original Mol. Psych. DOI 10.1038/s41380-022-01661-0, >= '1900-01-01' date floor, storage_mode 'metadata_only', 56/56 linked), append 1 PRISMA paper_9 log (169 -> 170), and verify 0-diff offline replay.",
+      "Scrape publisher DOI landing pages directly and accept widespread WAF-403 content_sha256: null rows without OpenAlex citation metadata.",
+      "Hand-edit neuromodulatory-loops.yaml and sources.jsonl without a reproducible zero-auth pipeline adapter or offline replay test."
+    ],
+    "recommended_option": "(Recommended) Build zero-auth Adapter #64 (packages/pipeline/src/adapters/evolutionary-neuromodulation.ts, providerId 'evolutionary-neuromodulation-sources', ring '3D', paperId 'paper_9') fetching 56 live-verified OpenAlex CC0 Work JSONs (130,678 cumulative cites, 1974-03-01 to 2023-06-16, 0 URL collisions preserving dup_urls = 4, real 64-hex SHA-256, strict expectedDoi lock avoiding 4 DOI traps and locking Moncrieff 2022 W4285891880 to FOCUS reprint 10.1176/appi.focus.26024112 while noting original Mol. Psych. DOI 10.1038/s41380-022-01661-0, >= '1900-01-01' date floor, storage_mode 'metadata_only', 56/56 linked), append 1 PRISMA paper_9 log (169 -> 170), and verify 0-diff offline replay.",
+    "chosen_option": "(Recommended) Build zero-auth Adapter #64 (packages/pipeline/src/adapters/evolutionary-neuromodulation.ts, providerId 'evolutionary-neuromodulation-sources', ring '3D', paperId 'paper_9') fetching 56 live-verified OpenAlex CC0 Work JSONs (130,678 cumulative cites, 1974-03-01 to 2023-06-16, 0 URL collisions preserving dup_urls = 4, real 64-hex SHA-256, strict expectedDoi lock avoiding 4 DOI traps and locking Moncrieff 2022 W4285891880 to FOCUS reprint 10.1176/appi.focus.26024112 while noting original Mol. Psych. DOI 10.1038/s41380-022-01661-0, >= '1900-01-01' date floor, storage_mode 'metadata_only', 56/56 linked), append 1 PRISMA paper_9 log (169 -> 170), and verify 0-diff offline replay.",
+    "rationale": "OpenAlex CC0 Work JSONs provide DOI-verified bibliographic metadata, real SHA-256 digests, and live citation counts/velocities without bypassing paywalls or WAF-403 anti-bot challenges. Strict expectedDoi locking avoids look-alike DOI traps while the 1900-01-01 date floor preserves seminal 1974-2016 citations accurately.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/pipeline/src/adapters/evolutionary-neuromodulation.ts",
+      "packages/pipeline/src/index.ts",
+      "packages/pipeline/src/rate-limiter.ts",
+      "packages/pipeline/test/evolutionary-neuromodulation.test.ts",
+      "data/evolutionary-dynamics/neuromodulatory-loops.yaml",
+      "data/observations/sources.jsonl",
+      "data/audits/prisma-logs.jsonl"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P9.01",
+    "phase": 9,
+    "recorded_at": "2026-12-29T22:45:00Z",
+    "question_id": "P9.01-Q3",
+    "topic": "Anti-Pop-Neuroscience Guardrails, Replication-Crisis Counter-Evidence & Structural-vs.-Fiduciary Boundary",
+    "question": "How should P9.01 mechanically enforce epistemic precision, Goldwater-Rule compliance, and replication-crisis counter-evidence without blocking explicit naming and refutation of pop-neuroscience myths?",
+    "options": [
+      "(Recommended) Require popular_myth_corrected (>= 80 chars) with explicit refutation framing; ban pop-neuroscience cliches (triune/reptilian/lizard brain, dopamine detox, chemical imbalance, cuddle/love hormone, pleasure molecule, happy hormone, left-brain/right-brain, 10% of the brain, phrenology) and Goldwater-Rule clinical labels (narcissist, sociopath, psychopath, bipolar) across all 5 affirmative prose fields; pair seminal papers symmetrically with replication/context critiques (Moncrieff 2022 + Jauhar 2023; Kosfeld 2005 + De Dreu 2010 + Bartz 2011 + Nave 2015 + Walum 2016; Sapolsky 2005; Arnsten 2009; Spitzer 2007 + Ruff 2013); require prosocial_or_balancing_counter_mechanism (>= 80 chars) separating structural explanation from legal/fiduciary accountability.",
+      "Apply a single global regex ban across all fields including popular_myth_corrected and omit replication critiques (Nave 2015, Walum 2016, Jauhar 2023).",
+      "Document circuits descriptively without mechanical pop-science or Goldwater-Rule validator guards."
+    ],
+    "recommended_option": "(Recommended) Require popular_myth_corrected (>= 80 chars) with explicit refutation framing; ban pop-neuroscience cliches (triune/reptilian/lizard brain, dopamine detox, chemical imbalance, cuddle/love hormone, pleasure molecule, happy hormone, left-brain/right-brain, 10% of the brain, phrenology) and Goldwater-Rule clinical labels (narcissist, sociopath, psychopath, bipolar) across all 5 affirmative prose fields; pair seminal papers symmetrically with replication/context critiques (Moncrieff 2022 + Jauhar 2023; Kosfeld 2005 + De Dreu 2010 + Bartz 2011 + Nave 2015 + Walum 2016; Sapolsky 2005; Arnsten 2009; Spitzer 2007 + Ruff 2013); require prosocial_or_balancing_counter_mechanism (>= 80 chars) separating structural explanation from legal/fiduciary accountability.",
+    "chosen_option": "(Recommended) Require popular_myth_corrected (>= 80 chars) with explicit refutation framing; ban pop-neuroscience cliches (triune/reptilian/lizard brain, dopamine detox, chemical imbalance, cuddle/love hormone, pleasure molecule, happy hormone, left-brain/right-brain, 10% of the brain, phrenology) and Goldwater-Rule clinical labels (narcissist, sociopath, psychopath, bipolar) across all 5 affirmative prose fields; pair seminal papers symmetrically with replication/context critiques (Moncrieff 2022 + Jauhar 2023; Kosfeld 2005 + De Dreu 2010 + Bartz 2011 + Nave 2015 + Walum 2016; Sapolsky 2005; Arnsten 2009; Spitzer 2007 + Ruff 2013); require prosocial_or_balancing_counter_mechanism (>= 80 chars) separating structural explanation from legal/fiduciary accountability.",
+    "rationale": "Separating popular_myth_corrected (mandatory refutation cue) from affirmative prose fields (strict cliche and clinical-label ban) satisfies AGENTS.md section 4 guardrails mechanically while preserving scholarly clarity and symmetric replication-crisis evidence.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/pipeline/src/adapters/evolutionary-neuromodulation.ts",
+      "packages/cli/src/validator.ts",
+      "data/evolutionary-dynamics/neuromodulatory-loops.yaml",
+      "content/evolutionary-dynamics/conserved-neuromodulatory-drive-loops.md"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P9.01",
+    "phase": 9,
+    "recorded_at": "2026-12-29T22:45:00Z",
+    "question_id": "P9.01-Q4",
+    "topic": "Cross-Phase Card Isolation (phase4-cards.ts Regex Fix), SQLite View #71 & Zero Scalar Pooling",
+    "question": "phase4-cards.ts:436 currently skips synthesis_findings matching /^P[5-8]\\./ (which would bleed P9.* into Phase 4 digests), and ring1b-cards.ts:425 indexes synthesis_findings.source_ids globally. How should P9.01 preserve 0-diff isolation across certified Phases 2-8 while exposing SQLite analytics?",
+    "options": [
+      "(Recommended) Widen packages/pipeline/src/adapters/phase4-cards.ts:436 from /^P[5-8]\\./ to /^P(?:[5-9]|1[0-1])\\./; isolate all neuromodulatory_loops rows and Paper X Finding #95 (step_id 'P9.01') strictly to src-p901-* source_ids (0-diff replays across ring1b-cards and phase4..8-cards, dup_urls = 4 exact); append SQLite View #71 v_neuromodulatory_loops (70 -> 71 SQL / 71 -> 72 JSON exports; pipeline.test.ts:144 71 -> 72) with conservation_order, class_order, source_count, myth_correction_chars, counter_mechanism_chars, and zero composite drive-intensity score.",
+      "Leave phase4-cards.ts:436 capped at /^P[5-8]\\./ and defer v_neuromodulatory_loops until P9.05.",
+      "Add an arbitrary numeric power-drive weight column to v_neuromodulatory_loops and reuse Phase 6/8 source_ids inside Finding #95."
+    ],
+    "recommended_option": "(Recommended) Widen packages/pipeline/src/adapters/phase4-cards.ts:436 from /^P[5-8]\\./ to /^P(?:[5-9]|1[0-1])\\./; isolate all neuromodulatory_loops rows and Paper X Finding #95 (step_id 'P9.01') strictly to src-p901-* source_ids (0-diff replays across ring1b-cards and phase4..8-cards, dup_urls = 4 exact); append SQLite View #71 v_neuromodulatory_loops (70 -> 71 SQL / 71 -> 72 JSON exports; pipeline.test.ts:144 71 -> 72) with conservation_order, class_order, source_count, myth_correction_chars, counter_mechanism_chars, and zero composite drive-intensity score.",
+    "chosen_option": "(Recommended) Widen packages/pipeline/src/adapters/phase4-cards.ts:436 from /^P[5-8]\\./ to /^P(?:[5-9]|1[0-1])\\./; isolate all neuromodulatory_loops rows and Paper X Finding #95 (step_id 'P9.01') strictly to src-p901-* source_ids (0-diff replays across ring1b-cards and phase4..8-cards, dup_urls = 4 exact); append SQLite View #71 v_neuromodulatory_loops (70 -> 71 SQL / 71 -> 72 JSON exports; pipeline.test.ts:144 71 -> 72) with conservation_order, class_order, source_count, myth_correction_chars, counter_mechanism_chars, and zero composite drive-intensity score.",
+    "rationale": "Widening the Phase 4 regex guard once to P5-P11 prevents cross-phase contamination permanently at the root cause. Strict src-p901-* isolation protects all certified Phase 2-8 card adapters and dup_urls = 4, while View #71 gives clean relational ordering without inventing invalid scalar indices.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/pipeline/src/adapters/phase4-cards.ts",
+      "packages/cli/src/db-builder.ts",
+      "packages/cli/test/pipeline.test.ts",
+      "data/synthesis/findings.jsonl"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P9.01",
+    "phase": 9,
+    "recorded_at": "2026-12-29T22:45:00Z",
+    "question_id": "P9.01-Q5",
+    "topic": "Validator Pass 4bl, SQLite-Anchored Monograph & Paper X Finding #95",
+    "question": "Should P9.01 ship a dedicated mechanical Validator Pass (4bl), curated monograph dossier, and Paper X Finding #95 immediately — matching P8.01's Pass 4be + Finding #89 contract — or defer enforcement until P9.05?",
+    "options": [
+      "(Recommended) Append Validator Pass 4bl after Pass 4bk (5 mechanical guards + negative tests in packages/cli/test/pipeline.test.ts: taxonomy >= 10 / 7/7 / 4/4, myth refutation cue & >= 80-char counter-mechanism, affirmative-field pop-science + Goldwater-Rule ban, >= 56 src-p901-* provenance / 0 dup URL / 0 bare-root / real non-synthetic SHA / 100% linkage, monograph >= 2,000B clean hygiene + Paper X Finding #95 strictly citing src-p901-*); author content/evolutionary-dynamics/conserved-neuromodulatory-drive-loops.md; update ATTRIBUTION.md, AGENTS.md section 6, and mark P9.01 [x] in ROADMAP.md.",
+      "Defer Validator Pass 4bl and Paper X Finding #95 until P9.05, leaving neuromodulatory-loops.yaml checked only by baseline Zod parsing.",
+      "Mutate mech-performative-niche-construction-power-ess and Ring 2/3 blockers during P9.01 before P9.02-P9.05 equilibria and replicator dynamics are completed."
+    ],
+    "recommended_option": "(Recommended) Append Validator Pass 4bl after Pass 4bk (5 mechanical guards + negative tests in packages/cli/test/pipeline.test.ts: taxonomy >= 10 / 7/7 / 4/4, myth refutation cue & >= 80-char counter-mechanism, affirmative-field pop-science + Goldwater-Rule ban, >= 56 src-p901-* provenance / 0 dup URL / 0 bare-root / real non-synthetic SHA / 100% linkage, monograph >= 2,000B clean hygiene + Paper X Finding #95 strictly citing src-p901-*); author content/evolutionary-dynamics/conserved-neuromodulatory-drive-loops.md; update ATTRIBUTION.md, AGENTS.md section 6, and mark P9.01 [x] in ROADMAP.md.",
+    "chosen_option": "(Recommended) Append Validator Pass 4bl after Pass 4bk (5 mechanical guards + negative tests in packages/cli/test/pipeline.test.ts: taxonomy >= 10 / 7/7 / 4/4, myth refutation cue & >= 80-char counter-mechanism, affirmative-field pop-science + Goldwater-Rule ban, >= 56 src-p901-* provenance / 0 dup URL / 0 bare-root / real non-synthetic SHA / 100% linkage, monograph >= 2,000B clean hygiene + Paper X Finding #95 strictly citing src-p901-*); author content/evolutionary-dynamics/conserved-neuromodulatory-drive-loops.md; update ATTRIBUTION.md, AGENTS.md section 6, and mark P9.01 [x] in ROADMAP.md.",
+    "rationale": "Mirroring P8.01's Pass 4be + monograph + Finding #89 contract locks Phase 9's scientific, provenance, anti-pop-science, and Goldwater-Rule invariants in CI from step 1 while leaving mech-performative-niche-construction-power-ess intact until P9.05/W3 completes the empirical case ledger and replicator dynamics.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/cli/src/validator.ts",
+      "packages/cli/test/pipeline.test.ts",
+      "content/evolutionary-dynamics/conserved-neuromodulatory-drive-loops.md",
+      "data/synthesis/findings.jsonl",
+      "ATTRIBUTION.md",
+      "AGENTS.md",
+      "ROADMAP.md"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P9.02",
+    "phase": 9,
+    "recorded_at": "2026-12-29T23:12:00Z",
+    "question_id": "P9.02-Q1",
+    "topic": "Scope Boundary — Locked 59-Table Manifest, Zero Mutation of P9.01/P9.03 Tables & Untouched db-builder.ts",
+    "question": "ROADMAP.md specifies P9.02 target files strictly as data/observations/sources.jsonl and content/evolutionary-dynamics/performative-niche-construction-framework.md, while niche-construction-equilibria.jsonl is owned by P9.03 and upgrading mech-performative-niche-construction-power-ess is owned by P9.05/W3. Should P9.02 keep the manifest, existing Ring 3D/3C tables, mechanisms.yaml, and db-builder.ts untouched?",
+    "options": [
+      "(Recommended) Keep DATASET_MANIFEST.length === 59, data/evolutionary-dynamics/neuromodulatory-loops.yaml (10), data/evolutionary-dynamics/niche-construction-equilibria.jsonl (0; reserved for P9.03), data/synthesis/mechanisms.yaml (8; empirical upgrade reserved for P9.05/W3), data/registries/blockers.yaml (13), and packages/cli/src/db-builder.ts (71 SQL / 72 JSON views; pipeline.test.ts:144 = 72) byte-untouched. Anchor P9.02 on live read-only queries against v_neuromodulatory_loops (10) and v_brain_subsystems (12), 48 fresh src-p902-* OpenAlex CC0 primaries, monograph content/evolutionary-dynamics/performative-niche-construction-framework.md, Validator Pass 4bm, and Paper X Finding #96.",
+      "Pre-populate niche-construction-equilibria.jsonl or add a 60th manifest table / SQLite View #72 in P9.02.",
+      "Retroactively edit neuromodulatory-loops.yaml or upgrade mechanisms.yaml during P9.02 before P9.03-P9.05 empirical cases and replicator thresholds are built."
+    ],
+    "recommended_option": "(Recommended) Keep DATASET_MANIFEST.length === 59, data/evolutionary-dynamics/neuromodulatory-loops.yaml (10), data/evolutionary-dynamics/niche-construction-equilibria.jsonl (0; reserved for P9.03), data/synthesis/mechanisms.yaml (8; empirical upgrade reserved for P9.05/W3), data/registries/blockers.yaml (13), and packages/cli/src/db-builder.ts (71 SQL / 72 JSON views; pipeline.test.ts:144 = 72) byte-untouched. Anchor P9.02 on live read-only queries against v_neuromodulatory_loops (10) and v_brain_subsystems (12), 48 fresh src-p902-* OpenAlex CC0 primaries, monograph content/evolutionary-dynamics/performative-niche-construction-framework.md, Validator Pass 4bm, and Paper X Finding #96.",
+    "chosen_option": "(Recommended) Keep DATASET_MANIFEST.length === 59, data/evolutionary-dynamics/neuromodulatory-loops.yaml (10), data/evolutionary-dynamics/niche-construction-equilibria.jsonl (0; reserved for P9.03), data/synthesis/mechanisms.yaml (8; empirical upgrade reserved for P9.05/W3), data/registries/blockers.yaml (13), and packages/cli/src/db-builder.ts (71 SQL / 72 JSON views; pipeline.test.ts:144 = 72) byte-untouched. Anchor P9.02 on live read-only queries against v_neuromodulatory_loops (10) and v_brain_subsystems (12), 48 fresh src-p902-* OpenAlex CC0 primaries, monograph content/evolutionary-dynamics/performative-niche-construction-framework.md, Validator Pass 4bm, and Paper X Finding #96.",
+    "rationale": "Preserves the locked 59-table manifest and crisp Ring 3D step boundaries (P9.03 owns the balanced empirical case ledger; P9.05 owns the closed-form replicator-dynamics CLI solver and upgrading mech-performative-niche-construction-power-ess). Leaving neuromodulatory-loops.yaml and db-builder.ts byte-untouched guarantees exact 0-diff replays on evolutionary-neuromodulation and keeps pipeline.test.ts:144 (72 JSON exports) stable.",
+    "reversibility": "easy",
+    "affected_files": [
+      "data/observations/sources.jsonl",
+      "content/evolutionary-dynamics/performative-niche-construction-framework.md",
+      "data/synthesis/findings.jsonl",
+      "packages/cli/src/validator.ts"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P9.02",
+    "phase": 9,
+    "recorded_at": "2026-12-29T23:12:00Z",
+    "question_id": "P9.02-Q2",
+    "topic": "Zero-Auth Adapter #65 (evolutionary-niche-framework.ts) Over 48 Live-Verified OpenAlex CC0 Works & Upstream Quirk Handling",
+    "question": "Foundational papers across evolutionary biology, theoretical neuroscience, performative ML, cultural evolution, and institutional economics sit behind publisher paywalls and WAF-403 hosts, while OpenAlex /works?search= consumes daily IP credits and DOI lookups exposed three wrong-paper traps plus one canonical NeurIPS redirect (Hardt 2022). How should P9.02 source, verify, cache, and replay its primary literature?",
+    "options": [
+      "(Recommended) Register zero-auth Adapter #65 (packages/pipeline/src/adapters/evolutionary-niche-framework.ts, id: evolutionary-niche-framework, providerId: evolutionary-niche-framework-sources, ring: 3D, paperId: paper_9, requiredEnvVars: []) in packages/pipeline/src/index.ts, packages/pipeline/src/rate-limiter.ts, and data/registries/providers.yaml (68 -> 69, preserving YAML comments), fetching via direct zero-credit OpenAlex Work URLs (x-ratelimit-cost-usd: 0) all 48 live-verified DOI-locked src-p902-* metadata_only OpenAlex CC0 works (1948-01-01 to 2023-07-03, 116,458 cumulative live citations, mean 2,426.2, 0 URL collisions keeping dup_urls = 4 exact; avoiding 3 wrong-paper DOI traps 10.48550/arxiv.2011.01885, 10.1016/j.jtbi.2008.11.022, 10.1093/oxfordjournals.jleo.a036865; locking Hardt 2022 W7133193486 to canonical NeurIPS DOI 10.52202/068431-1669; >= 1900-01-01 date floor), emitting 1 PRISMA paper_9 log (170 -> 171), leaving local_path null for Wave 2 phase9-cards.ts, and locking 0-diff offline replay in evolutionary-niche-framework.test.ts.",
+      "Fetch papers via a one-off script under .cache/phase-runner/ outside ADAPTER_REGISTRY, forfeiting V02-offline-adapter-replay coverage and preserveCanonicalSourceEnrichments() protection.",
+      "Scrape paywalled publisher HTML landing pages directly, incurring avoidable WAF-403 content_sha256: null records."
+    ],
+    "recommended_option": "(Recommended) Register zero-auth Adapter #65 (packages/pipeline/src/adapters/evolutionary-niche-framework.ts, id: evolutionary-niche-framework, providerId: evolutionary-niche-framework-sources, ring: 3D, paperId: paper_9, requiredEnvVars: []) in packages/pipeline/src/index.ts, packages/pipeline/src/rate-limiter.ts, and data/registries/providers.yaml (68 -> 69, preserving YAML comments), fetching via direct zero-credit OpenAlex Work URLs (x-ratelimit-cost-usd: 0) all 48 live-verified DOI-locked src-p902-* metadata_only OpenAlex CC0 works (1948-01-01 to 2023-07-03, 116,458 cumulative live citations, mean 2,426.2, 0 URL collisions keeping dup_urls = 4 exact; avoiding 3 wrong-paper DOI traps 10.48550/arxiv.2011.01885, 10.1016/j.jtbi.2008.11.022, 10.1093/oxfordjournals.jleo.a036865; locking Hardt 2022 W7133193486 to canonical NeurIPS DOI 10.52202/068431-1669; >= 1900-01-01 date floor), emitting 1 PRISMA paper_9 log (170 -> 171), leaving local_path null for Wave 2 phase9-cards.ts, and locking 0-diff offline replay in evolutionary-niche-framework.test.ts.",
+    "chosen_option": "(Recommended) Register zero-auth Adapter #65 (packages/pipeline/src/adapters/evolutionary-niche-framework.ts, id: evolutionary-niche-framework, providerId: evolutionary-niche-framework-sources, ring: 3D, paperId: paper_9, requiredEnvVars: []) in packages/pipeline/src/index.ts, packages/pipeline/src/rate-limiter.ts, and data/registries/providers.yaml (68 -> 69, preserving YAML comments), fetching via direct zero-credit OpenAlex Work URLs (x-ratelimit-cost-usd: 0) all 48 live-verified DOI-locked src-p902-* metadata_only OpenAlex CC0 works (1948-01-01 to 2023-07-03, 116,458 cumulative live citations, mean 2,426.2, 0 URL collisions keeping dup_urls = 4 exact; avoiding 3 wrong-paper DOI traps 10.48550/arxiv.2011.01885, 10.1016/j.jtbi.2008.11.022, 10.1093/oxfordjournals.jleo.a036865; locking Hardt 2022 W7133193486 to canonical NeurIPS DOI 10.52202/068431-1669; >= 1900-01-01 date floor), emitting 1 PRISMA paper_9 log (170 -> 171), leaving local_path null for Wave 2 phase9-cards.ts, and locking 0-diff offline replay in evolutionary-niche-framework.test.ts.",
+    "rationale": "Direct OpenAlex CC0 Work JSON endpoints incur zero credit cost (x-ratelimit-cost-usd: 0), avoid paywall/WAF-403 anti-bot challenges, yield 48/48 real lowercase 64-hex SHA-256 digests, and enforce strict expectedDoi identity locking against all three look-alike DOI traps caught during pre-scan.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/pipeline/src/adapters/evolutionary-niche-framework.ts",
+      "packages/pipeline/src/index.ts",
+      "packages/pipeline/src/rate-limiter.ts",
+      "packages/pipeline/test/evolutionary-niche-framework.test.ts",
+      "data/registries/providers.yaml",
+      "data/observations/sources.jsonl",
+      "data/audits/prisma-logs.jsonl"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P9.02",
+    "phase": 9,
+    "recorded_at": "2026-12-29T23:12:00Z",
+    "question_id": "P9.02-Q3",
+    "topic": "Unified Formal Dynamical Architecture & Five Mathematical/Empirical Destabilization Regimes",
+    "question": "How should P9.02 formalize the core adaptive-network law unifying Evolutionary Niche Construction, Active Inference, Performative Prediction, and minimum-energy intergenerational cultural imitation — including conditions where environment-shaping destabilizes equilibria — without prematurely building P9.05's numerical solver?",
+    "options": [
+      "(Recommended) Unify Evolutionary Niche Construction, Active Inference, Performative Prediction & Power, and Minimum-Energy Intergenerational Cultural Imitation onto SPEC.md section 9.6 coupled eco-evolutionary ODEs (dx_i/dt = x_i * (u_i(x, E_t) - u_bar(x, E_t)), dE_t/dt = gamma * (E*(x) - E_t)), bridged to P8.03 and P9.01 (#2 dorsal-striatal habit caching, #5 HPA control-seeking, #9/#10 stress-fragile dlPFC and sanction-sensitive rLPFC). Explicitly derive 5 destabilization regimes: (1) Performative over-sensitivity (epsilon >= gamma_sc / beta breaking RRM contraction & splitting theta_PS vs theta_PO), (2) Stateful lag & Hopf-bifurcation oscillating tragedy of the commons, (3) Multiplayer & adversarial reflexivity (Narang, Hardt 2016, Lucas 1976, Campbell 1979), (4) Conformist cultural overshoot & evolutionary suicide (Rogers 1988, Whitehead & Richerson 2009, Parvinen 2005, Rankin 2005), and (5) Recursive synthetic bias/collapse & 1987 Black-Scholes tail-break (Taori & Hashimoto 2023, Ensign 2018, MacKenzie & Millo 2003; prose cross-ref to Ring 1B src-arxiv-2305-17493 vs src-arxiv-2404-01413).",
+      "Treat environment-shaping as monotonically self-stabilizing without contraction thresholds, Hopf oscillations, or Lucas/Campbell destabilization conditions.",
+      "Implement the P9.05 packages/cli/src/power-equilibria.ts numerical replicator-dynamics CLI solver prematurely inside P9.02."
+    ],
+    "recommended_option": "(Recommended) Unify Evolutionary Niche Construction, Active Inference, Performative Prediction & Power, and Minimum-Energy Intergenerational Cultural Imitation onto SPEC.md section 9.6 coupled eco-evolutionary ODEs (dx_i/dt = x_i * (u_i(x, E_t) - u_bar(x, E_t)), dE_t/dt = gamma * (E*(x) - E_t)), bridged to P8.03 and P9.01 (#2 dorsal-striatal habit caching, #5 HPA control-seeking, #9/#10 stress-fragile dlPFC and sanction-sensitive rLPFC). Explicitly derive 5 destabilization regimes: (1) Performative over-sensitivity (epsilon >= gamma_sc / beta breaking RRM contraction & splitting theta_PS vs theta_PO), (2) Stateful lag & Hopf-bifurcation oscillating tragedy of the commons, (3) Multiplayer & adversarial reflexivity (Narang, Hardt 2016, Lucas 1976, Campbell 1979), (4) Conformist cultural overshoot & evolutionary suicide (Rogers 1988, Whitehead & Richerson 2009, Parvinen 2005, Rankin 2005), and (5) Recursive synthetic bias/collapse & 1987 Black-Scholes tail-break (Taori & Hashimoto 2023, Ensign 2018, MacKenzie & Millo 2003; prose cross-ref to Ring 1B src-arxiv-2305-17493 vs src-arxiv-2404-01413).",
+    "chosen_option": "(Recommended) Unify Evolutionary Niche Construction, Active Inference, Performative Prediction & Power, and Minimum-Energy Intergenerational Cultural Imitation onto SPEC.md section 9.6 coupled eco-evolutionary ODEs (dx_i/dt = x_i * (u_i(x, E_t) - u_bar(x, E_t)), dE_t/dt = gamma * (E*(x) - E_t)), bridged to P8.03 and P9.01 (#2 dorsal-striatal habit caching, #5 HPA control-seeking, #9/#10 stress-fragile dlPFC and sanction-sensitive rLPFC). Explicitly derive 5 destabilization regimes: (1) Performative over-sensitivity (epsilon >= gamma_sc / beta breaking RRM contraction & splitting theta_PS vs theta_PO), (2) Stateful lag & Hopf-bifurcation oscillating tragedy of the commons, (3) Multiplayer & adversarial reflexivity (Narang, Hardt 2016, Lucas 1976, Campbell 1979), (4) Conformist cultural overshoot & evolutionary suicide (Rogers 1988, Whitehead & Richerson 2009, Parvinen 2005, Rankin 2005), and (5) Recursive synthetic bias/collapse & 1987 Black-Scholes tail-break (Taori & Hashimoto 2023, Ensign 2018, MacKenzie & Millo 2003; prose cross-ref to Ring 1B src-arxiv-2305-17493 vs src-arxiv-2404-01413).",
+    "rationale": "Mapping all four literatures onto one shared coupled-state formalism exposes the exact mathematical parameters (epsilon, beta, gamma, imitation share, replacement-vs.-accumulation rate) separating stabilizing niche lock-in from oscillatory collapse or evolutionary suicide — giving P9.05 precise closed-form target equations without jumping ahead of P9.03 and P9.04.",
+    "reversibility": "easy",
+    "affected_files": [
+      "content/evolutionary-dynamics/performative-niche-construction-framework.md",
+      "data/synthesis/findings.jsonl"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P9.02",
+    "phase": 9,
+    "recorded_at": "2026-12-29T23:12:00Z",
+    "question_id": "P9.02-Q4",
+    "topic": "Six-Pillar Steelmanned Counter-Evidence, Boundary Conditions & Non-Moralism / Goldwater-Rule Discipline",
+    "question": "Niche construction, the Free Energy Principle, path dependence, and conformist-imitation theories each face serious peer-reviewed critiques. What counter-evidence and falsification bounds are required to keep P9.02 rigorous and free of overclaiming or pop-science metaphors?",
+    "options": [
+      "(Recommended) Dedicate a full six-pillar steelmanned counter-evidence & bidirectional falsification architecture inside performative-niche-construction-framework.md: (1) Extended-Phenotype redundancy critique (Dawkins 2004, Scott-Phillips et al. 2014), (2) Active Inference / FEP Dark-Room & sparse-coupling limits (Sun & Firestone 2020, Biehl et al. 2021, Aguilera et al. 2022), (3) Arbitrage & 3rd-degree lock-in skepticism (Liebowitz & Margolis 1995, Page 2006), (4) Rogers Paradox & critical-social-learning bounds (Rogers 1988, Enquist et al. 2007, Muthukrishna et al. 2016, Mesoudi & Thornton 2018), (5) Accumulation-vs.-replacement bounds on recursive model collapse (Gerstgrasser 2024 prose cross-ref) & 1987 counter-performativity (MacKenzie & Millo 2003), and (6) Structural Explanation != Legal/Fiduciary Exoneration + Goldwater-Rule clinical-label & pop-neuroscience cliché ban enforced mechanically on Finding #96 and monograph prose, paired with a bidirectional falsification matrix.",
+      "Cite only supportive Laland/Friston/Perdomo/Boyd papers without steelmanning Extended-Phenotype, FEP, or 3rd-degree lock-in critics.",
+      "Treat the Free Energy Principle as an unrestricted universal physical law of markets and institutions without Aguilera 2022 and Biehl 2021 scope conditions."
+    ],
+    "recommended_option": "(Recommended) Dedicate a full six-pillar steelmanned counter-evidence & bidirectional falsification architecture inside performative-niche-construction-framework.md: (1) Extended-Phenotype redundancy critique (Dawkins 2004, Scott-Phillips et al. 2014), (2) Active Inference / FEP Dark-Room & sparse-coupling limits (Sun & Firestone 2020, Biehl et al. 2021, Aguilera et al. 2022), (3) Arbitrage & 3rd-degree lock-in skepticism (Liebowitz & Margolis 1995, Page 2006), (4) Rogers Paradox & critical-social-learning bounds (Rogers 1988, Enquist et al. 2007, Muthukrishna et al. 2016, Mesoudi & Thornton 2018), (5) Accumulation-vs.-replacement bounds on recursive model collapse (Gerstgrasser 2024 prose cross-ref) & 1987 counter-performativity (MacKenzie & Millo 2003), and (6) Structural Explanation != Legal/Fiduciary Exoneration + Goldwater-Rule clinical-label & pop-neuroscience cliché ban enforced mechanically on Finding #96 and monograph prose, paired with a bidirectional falsification matrix.",
+    "chosen_option": "(Recommended) Dedicate a full six-pillar steelmanned counter-evidence & bidirectional falsification architecture inside performative-niche-construction-framework.md: (1) Extended-Phenotype redundancy critique (Dawkins 2004, Scott-Phillips et al. 2014), (2) Active Inference / FEP Dark-Room & sparse-coupling limits (Sun & Firestone 2020, Biehl et al. 2021, Aguilera et al. 2022), (3) Arbitrage & 3rd-degree lock-in skepticism (Liebowitz & Margolis 1995, Page 2006), (4) Rogers Paradox & critical-social-learning bounds (Rogers 1988, Enquist et al. 2007, Muthukrishna et al. 2016, Mesoudi & Thornton 2018), (5) Accumulation-vs.-replacement bounds on recursive model collapse (Gerstgrasser 2024 prose cross-ref) & 1987 counter-performativity (MacKenzie & Millo 2003), and (6) Structural Explanation != Legal/Fiduciary Exoneration + Goldwater-Rule clinical-label & pop-neuroscience cliché ban enforced mechanically on Finding #96 and monograph prose, paired with a bidirectional falsification matrix.",
+    "rationale": "Steelmanning Dawkins 2004, Scott-Phillips 2014, Biehl 2021, Aguilera 2022, Liebowitz & Margolis 1995, and Enquist 2007 establishes exact empirical falsification criteria separating true recursive performative lock-in from ordinary selection, misapplied physics metaphors, or benign first/second-degree historical contingency.",
+    "reversibility": "easy",
+    "affected_files": [
+      "content/evolutionary-dynamics/performative-niche-construction-framework.md",
+      "data/synthesis/findings.jsonl",
+      "packages/cli/src/validator.ts"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P9.02",
+    "phase": 9,
+    "recorded_at": "2026-12-29T23:12:00Z",
+    "question_id": "P9.02-Q5",
+    "topic": "Cross-Phase Zero-Diff Isolation (48/48 src-p902-* Linked in Finding #96), Validator Pass 4bm & P9.03/P9.05 Handoffs",
+    "question": "ring1b-cards.ts:425 indexes synthesis_findings.source_ids globally, and Wave 2 phase9-cards.ts will require zero unlinked digests. How should P9.02 record Paper X Finding #96, lock mechanical validation, and avoid cross-phase replay drift across all 64 existing adapters?",
+    "options": [
+      "(Recommended) Append Paper X Finding #96 (find-performative-niche-construction-stability-and-destabilization-bounds-2026, step_id: P9.02, finding_kind: cross_ring_paradox, rings: [3D, 3C, 1B, 2, 3B], paper_ids: [paper_9, paper_8, paper_2, paper_3, paper_7, paper_10], evidence_tier: E4_EMPIRICAL_FORENSIC, confidence_level: high) citing strictly all 48/48 src-p902-* IDs (0 cross-phase bleed, 0-diff replays across all 64 existing adapters, 48/48 linkage ready for Wave 2 phase9-cards.ts). Append Validator Pass 4bm after Pass 4bl (5 mechanical guards + 6 negative unit tests in packages/cli/test/pipeline.test.ts, Wave-2-safe storage_mode acceptance); include explicit handoff tables to P9.03, P9.04, and P9.05; update ATTRIBUTION.md, AGENTS.md section 6, and mark P9.02 [x] in ROADMAP.md.",
+      "Cite only a partial subset of src-p902-* inside Finding #96, leaving unlinked Wave 2 digests that trigger V10-zero-unlinked-digests.",
+      "Cite src-p803-*, src-p805-friston-2010, src-p901-*, or src-arxiv-2305-17493 inside Finding #96's source_ids, risking ring1b-cards replay drift."
+    ],
+    "recommended_option": "(Recommended) Append Paper X Finding #96 (find-performative-niche-construction-stability-and-destabilization-bounds-2026, step_id: P9.02, finding_kind: cross_ring_paradox, rings: [3D, 3C, 1B, 2, 3B], paper_ids: [paper_9, paper_8, paper_2, paper_3, paper_7, paper_10], evidence_tier: E4_EMPIRICAL_FORENSIC, confidence_level: high) citing strictly all 48/48 src-p902-* IDs (0 cross-phase bleed, 0-diff replays across all 64 existing adapters, 48/48 linkage ready for Wave 2 phase9-cards.ts). Append Validator Pass 4bm after Pass 4bl (5 mechanical guards + 6 negative unit tests in packages/cli/test/pipeline.test.ts, Wave-2-safe storage_mode acceptance); include explicit handoff tables to P9.03, P9.04, and P9.05; update ATTRIBUTION.md, AGENTS.md section 6, and mark P9.02 [x] in ROADMAP.md.",
+    "chosen_option": "(Recommended) Append Paper X Finding #96 (find-performative-niche-construction-stability-and-destabilization-bounds-2026, step_id: P9.02, finding_kind: cross_ring_paradox, rings: [3D, 3C, 1B, 2, 3B], paper_ids: [paper_9, paper_8, paper_2, paper_3, paper_7, paper_10], evidence_tier: E4_EMPIRICAL_FORENSIC, confidence_level: high) citing strictly all 48/48 src-p902-* IDs (0 cross-phase bleed, 0-diff replays across all 64 existing adapters, 48/48 linkage ready for Wave 2 phase9-cards.ts). Append Validator Pass 4bm after Pass 4bl (5 mechanical guards + 6 negative unit tests in packages/cli/test/pipeline.test.ts, Wave-2-safe storage_mode acceptance); include explicit handoff tables to P9.03, P9.04, and P9.05; update ATTRIBUTION.md, AGENTS.md section 6, and mark P9.02 [x] in ROADMAP.md.",
+    "rationale": "Mirroring P8.03's Pass 4bg + Finding #91 isolation contract protects all 64 certified adapters from cross-phase drift, prevents unlinked Wave 2 digests, enforces anti-pop-science and Goldwater-Rule hygiene mechanically in CI, and frames the empirical paradox that recursive environment-shaping stabilizes and destabilizes equilibria depending on explicit contraction thresholds.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/cli/src/validator.ts",
+      "packages/cli/test/pipeline.test.ts",
+      "data/synthesis/findings.jsonl",
+      "content/evolutionary-dynamics/performative-niche-construction-framework.md",
+      "ATTRIBUTION.md",
+      "AGENTS.md",
+      "ROADMAP.md"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P9.03",
+    "phase": 9,
+    "recorded_at": "2026-12-29T23:41:00Z",
+    "question_id": "P9.03-Q1",
+    "topic": "Balanced 21-Case Taxonomy Across 6/6 Scales & 3/3 Polarities + P9.02 Handoff Contract",
+    "question": "niche_construction_equilibria (.strict(), append_only) is the final unpopulated table in the 59-table manifest (58/59 -> 59/59). Should P9.03 populate a minimal skewed ledger or a full-factorial balanced case ledger embedding P9.02 §9's four handoff tags without altering .strict() schemas?",
+    "options": [
+      "(Recommended) Keep DATASET_MANIFEST.length === 59 (reaching 59/59 = 100.0% populated canonical tables!), NicheConstructionEquilibriumSchema (.strict(), append_only), orgs.yaml (350), neuromodulatory-loops.yaml (10), mechanisms.yaml (8; mech-performative-niche-construction-power-ess upgrade reserved for P9.05/W3), and blockers.yaml (13) byte-untouched. Populate exactly 21 canonical niche_construction_equilibria rows with exact 1:1:1 polarity balance (7 power_ess_lock_in, 7 cooperative_or_commons_equilibrium, 7 contested_mixed_regime) covering 6/6 NicheDomainScaleSchema scales and 18/18 non-empty (domain_scale x equilibrium_polarity) full-factorial cells — cleanly splitting Hyperscaler CapEx vs. Dual-Class Founder Control, Linux Kernel vs. Wikipedia, and Sovereign Silicon Autarky vs. Voluntary AI Summits — and embed all four P9.02 §9 handoff tags inside existing .strict() prose fields.",
+      "Populate a smaller skewed 12-row ledger omitting full-factorial (scale x polarity) cells or collapsing Linux/Wikipedia and Hyperscaler/Dual-Class into single rows.",
+      "Add new columns to NicheConstructionEquilibriumSchema (schema_breaking) to store the four P9.02 handoff tags as separate fields."
+    ],
+    "recommended_option": "(Recommended) Keep DATASET_MANIFEST.length === 59 (reaching 59/59 = 100.0% populated canonical tables!), NicheConstructionEquilibriumSchema (.strict(), append_only), orgs.yaml (350), neuromodulatory-loops.yaml (10), mechanisms.yaml (8; mech-performative-niche-construction-power-ess upgrade reserved for P9.05/W3), and blockers.yaml (13) byte-untouched. Populate exactly 21 canonical niche_construction_equilibria rows with exact 1:1:1 polarity balance (7 power_ess_lock_in, 7 cooperative_or_commons_equilibrium, 7 contested_mixed_regime) covering 6/6 NicheDomainScaleSchema scales and 18/18 non-empty (domain_scale x equilibrium_polarity) full-factorial cells — cleanly splitting Hyperscaler CapEx vs. Dual-Class Founder Control, Linux Kernel vs. Wikipedia, and Sovereign Silicon Autarky vs. Voluntary AI Summits — and embed all four P9.02 §9 handoff tags inside existing .strict() prose fields.",
+    "chosen_option": "(Recommended) Keep DATASET_MANIFEST.length === 59 (reaching 59/59 = 100.0% populated canonical tables!), NicheConstructionEquilibriumSchema (.strict(), append_only), orgs.yaml (350), neuromodulatory-loops.yaml (10), mechanisms.yaml (8; mech-performative-niche-construction-power-ess upgrade reserved for P9.05/W3), and blockers.yaml (13) byte-untouched. Populate exactly 21 canonical niche_construction_equilibria rows with exact 1:1:1 polarity balance (7 power_ess_lock_in, 7 cooperative_or_commons_equilibrium, 7 contested_mixed_regime) covering 6/6 NicheDomainScaleSchema scales and 18/18 non-empty (domain_scale x equilibrium_polarity) full-factorial cells — cleanly splitting Hyperscaler CapEx vs. Dual-Class Founder Control, Linux Kernel vs. Wikipedia, and Sovereign Silicon Autarky vs. Voluntary AI Summits — and embed all four P9.02 §9 handoff tags inside existing .strict() prose fields.",
+    "rationale": "Exact 7/7/7 polarity symmetry and 18/18 full-factorial coverage directly satisfy ROADMAP.md's balanced-case-ledger gate without confirmation bias toward either Power-ESS fatalism or commons optimism, while avoiding schema churn on the locked 59-table manifest.",
+    "reversibility": "moderate",
+    "affected_files": [
+      "data/evolutionary-dynamics/niche-construction-equilibria.jsonl",
+      "content/evolutionary-dynamics/power-ess-vs-cooperative-equilibria.md"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P9.03",
+    "phase": 9,
+    "recorded_at": "2026-12-29T23:41:00Z",
+    "question_id": "P9.03-Q2",
+    "topic": "Zero-Auth Adapter #66 (evolutionary-equilibria-ledger.ts) Over 86 Live-Verified DOI-Locked OpenAlex CC0 Works & Upstream Quirk Handling",
+    "question": "Foundational evolutionary game theory, commons, corporate governance, open-source, and treaty works span paywalled journals and university presses, while OpenAlex /works?search= returned HTTP 429 and concurrency-6 bursts triggered transient HTTP 429s alongside 9 canonical DOI redirects, 1 empty authorships[] record (Keohane 1984), 8 wrong-paper DOI traps, and 2 already-canonical works. How should P9.03 ingest, verify, cache, and replay these cases and citations?",
+    "options": [
+      "(Recommended) Register zero-auth Adapter #66 (packages/pipeline/src/adapters/evolutionary-equilibria-ledger.ts, providerId 'evolutionary-equilibria-ledger-sources', ring '3D', paperId 'paper_9', requiredEnvVars []) in index.ts, rate-limiter.ts ({ minIntervalMs: 150, maxConcurrent: 2 }), and providers.yaml (69 -> 70); fetch 86 direct zero-credit OpenAlex /works/W... CC0 works (1964-07-01 to 2024-11-27, 355,188 cites, mean 4,130.1, dup_urls = 4), lock 9 canonical DOI redirects, fall back to spec.fallbackAuthors on W4237897854 (Keohane 1984), ban 8 caught DOI traps and exclude 2 duplicates (Autor 2020, DeepSeek-R1 2025), enforce >= '1900-01-01' date floor, emit 1 PRISMA paper_9 log (171 -> 172), defer local_path to Wave 2 phase9-cards.ts, and lock 0-diff offline replay.",
+      "Hand-author niche-construction-equilibria.jsonl and sources.jsonl directly without registering a deterministic pipeline adapter, forfeiting V02-offline-adapter-replay protection.",
+      "Scrape paywalled publisher HTML landing pages directly, incurring avoidable WAF-403 content_sha256: null records."
+    ],
+    "recommended_option": "(Recommended) Register zero-auth Adapter #66 (packages/pipeline/src/adapters/evolutionary-equilibria-ledger.ts, providerId 'evolutionary-equilibria-ledger-sources', ring '3D', paperId 'paper_9', requiredEnvVars []) in index.ts, rate-limiter.ts ({ minIntervalMs: 150, maxConcurrent: 2 }), and providers.yaml (69 -> 70); fetch 86 direct zero-credit OpenAlex /works/W... CC0 works (1964-07-01 to 2024-11-27, 355,188 cites, mean 4,130.1, dup_urls = 4), lock 9 canonical DOI redirects, fall back to spec.fallbackAuthors on W4237897854 (Keohane 1984), ban 8 caught DOI traps and exclude 2 duplicates (Autor 2020, DeepSeek-R1 2025), enforce >= '1900-01-01' date floor, emit 1 PRISMA paper_9 log (171 -> 172), defer local_path to Wave 2 phase9-cards.ts, and lock 0-diff offline replay.",
+    "chosen_option": "(Recommended) Register zero-auth Adapter #66 (packages/pipeline/src/adapters/evolutionary-equilibria-ledger.ts, providerId 'evolutionary-equilibria-ledger-sources', ring '3D', paperId 'paper_9', requiredEnvVars []) in index.ts, rate-limiter.ts ({ minIntervalMs: 150, maxConcurrent: 2 }), and providers.yaml (69 -> 70); fetch 86 direct zero-credit OpenAlex /works/W... CC0 works (1964-07-01 to 2024-11-27, 355,188 cites, mean 4,130.1, dup_urls = 4), lock 9 canonical DOI redirects, fall back to spec.fallbackAuthors on W4237897854 (Keohane 1984), ban 8 caught DOI traps and exclude 2 duplicates (Autor 2020, DeepSeek-R1 2025), enforce >= '1900-01-01' date floor, emit 1 PRISMA paper_9 log (171 -> 172), defer local_path to Wave 2 phase9-cards.ts, and lock 0-diff offline replay.",
+    "rationale": "Direct OpenAlex CC0 /works/W... endpoints incur zero credit cost, eliminate paywall/WAF-403 failures, yield 86/86 real 64-hex SHA-256 digests, and enforce strict expectedDoi checks against all 8 caught look-alike DOI traps while maxConcurrent: 2 prevents burst HTTP 429s.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/pipeline/src/adapters/evolutionary-equilibria-ledger.ts",
+      "packages/pipeline/src/index.ts",
+      "packages/pipeline/src/rate-limiter.ts",
+      "packages/pipeline/test/evolutionary-equilibria-ledger.test.ts",
+      "data/registries/providers.yaml",
+      "data/evolutionary-dynamics/niche-construction-equilibria.jsonl",
+      "data/observations/sources.jsonl",
+      "data/audits/prisma-logs.jsonl"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P9.03",
+    "phase": 9,
+    "recorded_at": "2026-12-29T23:41:00Z",
+    "question_id": "P9.03-Q3",
+    "topic": "Symmetric Steelmanned Counter-Evidence, Bidirectional Falsification & Anti-Pop-Science / Goldwater-Rule Discipline Across All 21 Cases",
+    "question": "Should steelmanned counter-explanations and empirical falsification triggers be weighted toward power_ess_lock_in cases only, or enforced symmetrically across every single row — including critiques of commons, open-source, open-weight, and treaty cases?",
+    "options": [
+      "(Recommended) Require steelmanned_counter_explanation >= 100 chars and concrete empirical falsification_condition >= 80 chars on every one of the 21 rows — steelmanning critiques equally against BOTH Power-ESS claims and cooperative/commons/open-weight/treaty claims — and mechanically enforce pop-neuroscience cliché and Goldwater-Rule clinical-label bans across all 21 rows and Paper X Finding #97 while separating structural explanation from legal/fiduciary accountability for P9.04.",
+      "Apply steelmanned critiques strictly to power_ess_lock_in cases while treating commons and open-weight equilibria uncritically.",
+      "Defer empirical falsification conditions to P9.05 and P9.06."
+    ],
+    "recommended_option": "(Recommended) Require steelmanned_counter_explanation >= 100 chars and concrete empirical falsification_condition >= 80 chars on every one of the 21 rows — steelmanning critiques equally against BOTH Power-ESS claims and cooperative/commons/open-weight/treaty claims — and mechanically enforce pop-neuroscience cliché and Goldwater-Rule clinical-label bans across all 21 rows and Paper X Finding #97 while separating structural explanation from legal/fiduciary accountability for P9.04.",
+    "chosen_option": "(Recommended) Require steelmanned_counter_explanation >= 100 chars and concrete empirical falsification_condition >= 80 chars on every one of the 21 rows — steelmanning critiques equally against BOTH Power-ESS claims and cooperative/commons/open-weight/treaty claims — and mechanically enforce pop-neuroscience cliché and Goldwater-Rule clinical-label bans across all 21 rows and Paper X Finding #97 while separating structural explanation from legal/fiduciary accountability for P9.04.",
+    "rationale": "Symmetric steelmanning enforces AGENTS.md §4's bidirectional falsification rule directly at the case-row level, preventing romanticization of commons/open-weight equilibria or deterministic fatalism about hyperscaler concentration while keeping prose Goldwater-neutral ahead of P9.04.",
+    "reversibility": "easy",
+    "affected_files": [
+      "data/evolutionary-dynamics/niche-construction-equilibria.jsonl",
+      "content/evolutionary-dynamics/power-ess-vs-cooperative-equilibria.md",
+      "packages/cli/src/validator.ts",
+      "data/synthesis/findings.jsonl"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P9.03",
+    "phase": 9,
+    "recorded_at": "2026-12-29T23:41:00Z",
+    "question_id": "P9.03-Q4",
+    "topic": "SQLite View #72 v_niche_construction_equilibria, Zero Scalar Pooling & Cross-Phase Card Isolation",
+    "question": "How should niche_construction_equilibria be exposed in SQLite/JSON views and how should P9.03 reference prerequisite Ring 2, 3A, 3B, and 3D findings without triggering cross-phase replay drift on existing card adapters?",
+    "options": [
+      "(Recommended) Append SQLite View #72 v_niche_construction_equilibria in packages/cli/src/db-builder.ts (71 -> 72 SQL views / 72 -> 73 JSON exports incl. summary.json; update pipeline.test.ts:144 to 73) with zero pooled composite score. Isolate all 21 rows and Paper X Finding #97 strictly to src-p903-* source_ids (86/86 linked, 0 unreferenced, 0 cross-phase bleed, guaranteeing 0-diff replays across all 65 existing adapters), cross-referencing live Ring 2/3A/3B/3D SQLite metrics strictly in prose and empirical_indicator_summary.",
+      "Skip adding a SQLite view for niche_construction_equilibria until P9.05.",
+      "Mix Phase 4-8 or src-p901-*/src-p902-* IDs directly into niche_construction_equilibria.source_ids and Finding #97, risking ring1b-cards replay drift."
+    ],
+    "recommended_option": "(Recommended) Append SQLite View #72 v_niche_construction_equilibria in packages/cli/src/db-builder.ts (71 -> 72 SQL views / 72 -> 73 JSON exports incl. summary.json; update pipeline.test.ts:144 to 73) with zero pooled composite score. Isolate all 21 rows and Paper X Finding #97 strictly to src-p903-* source_ids (86/86 linked, 0 unreferenced, 0 cross-phase bleed, guaranteeing 0-diff replays across all 65 existing adapters), cross-referencing live Ring 2/3A/3B/3D SQLite metrics strictly in prose and empirical_indicator_summary.",
+    "chosen_option": "(Recommended) Append SQLite View #72 v_niche_construction_equilibria in packages/cli/src/db-builder.ts (71 -> 72 SQL views / 72 -> 73 JSON exports incl. summary.json; update pipeline.test.ts:144 to 73) with zero pooled composite score. Isolate all 21 rows and Paper X Finding #97 strictly to src-p903-* source_ids (86/86 linked, 0 unreferenced, 0 cross-phase bleed, guaranteeing 0-diff replays across all 65 existing adapters), cross-referencing live Ring 2/3A/3B/3D SQLite metrics strictly in prose and empirical_indicator_summary.",
+    "rationale": "Mirrors P9.01 View #71 and P9.02 Finding #96 isolation exactly — exposing structured, ordered rows directly for Lens 11 and P9.05 with zero artificial scalar pooling while keeping all 65 certified adapters 0-diff offline replayable.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/cli/src/db-builder.ts",
+      "packages/cli/test/pipeline.test.ts",
+      "data/evolutionary-dynamics/niche-construction-equilibria.jsonl",
+      "data/synthesis/findings.jsonl"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P9.03",
+    "phase": 9,
+    "recorded_at": "2026-12-29T23:41:00Z",
+    "question_id": "P9.03-Q5",
+    "topic": "Validator Pass 4bn, Monograph Dossier, Paper X Finding #97 & Downstream P9.04/P9.05 Handoffs",
+    "question": "How should CI mechanically lock P9.03's balance, provenance, epistemic-depth, hygiene, and dossier guarantees without prematurely upgrading mech-performative-niche-construction-power-ess before P9.04/P9.05?",
+    "options": [
+      "(Recommended) Append Validator Pass 4bn after Pass 4bm (6 mechanical guards + 7 negative unit test assertions in pipeline.test.ts, Wave-2-safe storage_mode); author SQLite-anchored 9-section dossier content/evolutionary-dynamics/power-ess-vs-cooperative-equilibria.md (>= 6,000 bytes); append Paper X Finding #97 (find-power-ess-vs-cooperative-commons-equilibria-case-ledger-2026, cross_ring_paradox, 96 -> 97, strictly 86/86 src-p903-*); add handoffs to P9.04/P9.05/P9.06; update ATTRIBUTION.md, AGENTS.md §6, and mark P9.03 [x] in ROADMAP.md.",
+      "Skip a dedicated Pass 4bn and rely solely on Zod schema validation, leaving polarity balance, full-factorial coverage, anti-pop-science hygiene, and src-p903-* isolation unguarded.",
+      "Upgrade mech-performative-niche-construction-power-ess from structural_hypothesis to empirically_observed prematurely inside P9.03 before P9.04/P9.05."
+    ],
+    "recommended_option": "(Recommended) Append Validator Pass 4bn after Pass 4bm (6 mechanical guards + 7 negative unit test assertions in pipeline.test.ts, Wave-2-safe storage_mode); author SQLite-anchored 9-section dossier content/evolutionary-dynamics/power-ess-vs-cooperative-equilibria.md (>= 6,000 bytes); append Paper X Finding #97 (find-power-ess-vs-cooperative-commons-equilibria-case-ledger-2026, cross_ring_paradox, 96 -> 97, strictly 86/86 src-p903-*); add handoffs to P9.04/P9.05/P9.06; update ATTRIBUTION.md, AGENTS.md §6, and mark P9.03 [x] in ROADMAP.md.",
+    "chosen_option": "(Recommended) Append Validator Pass 4bn after Pass 4bm (6 mechanical guards + 7 negative unit test assertions in pipeline.test.ts, Wave-2-safe storage_mode); author SQLite-anchored 9-section dossier content/evolutionary-dynamics/power-ess-vs-cooperative-equilibria.md (>= 6,000 bytes); append Paper X Finding #97 (find-power-ess-vs-cooperative-commons-equilibria-case-ledger-2026, cross_ring_paradox, 96 -> 97, strictly 86/86 src-p903-*); add handoffs to P9.04/P9.05/P9.06; update ATTRIBUTION.md, AGENTS.md §6, and mark P9.03 [x] in ROADMAP.md.",
+    "rationale": "Pass 4bn mechanically locks 7/7/7 balance, zero cross-phase source bleed, real SHA-256 provenance, counter-explanation depth, and anti-pop-science / Goldwater-Rule hygiene while keeping mechanism empirical promotion cleanly aligned with P9.05.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/cli/src/validator.ts",
+      "packages/cli/test/pipeline.test.ts",
+      "content/evolutionary-dynamics/power-ess-vs-cooperative-equilibria.md",
+      "data/synthesis/findings.jsonl",
+      "ATTRIBUTION.md",
+      "AGENTS.md",
+      "ROADMAP.md"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P9.04",
+    "phase": 9,
+    "recorded_at": "2026-12-30T00:08:00Z",
+    "question_id": "P9.04-Q1",
+    "topic": "Scope Boundary & Locked 59-Table Manifest",
+    "question": "Should P9.04 leave the 59-table manifest, db-builder.ts (72 SQL / 73 JSON views), and all prerequisite canonical tables untouched while reserving mechanism empirical-status promotion for P9.05?",
+    "options": [
+      "(Recommended) Keep DATASET_MANIFEST (59/59 populated), db-builder.ts (72 SQL / 73 JSON exports; pipeline.test.ts:144 = 73), structured_financing_deals (52), corporate_financials (121), policy_social_events, key_figures (59), figure_stance_shifts (81), figure_relationships (117), neuromodulatory_loops (10), niche_construction_equilibria (21), mechanisms.yaml (8), and blockers.yaml (13) byte-untouched; ground P9.04 strictly on read-only live SQLite + CLI triangulation, 48 fresh src-p904-* works, dossier, Pass 4bo, and Finding #98.",
+      "Add a 60th manifest table or SQLite View #73 in P9.04 before P9.05.",
+      "Prematurely upgrade mech-performative-niche-construction-power-ess or append extra rows to niche_construction_equilibria / structured_financing_deals inside P9.04."
+    ],
+    "recommended_option": "(Recommended) Keep DATASET_MANIFEST (59/59 populated), db-builder.ts (72 SQL / 73 JSON exports; pipeline.test.ts:144 = 73), structured_financing_deals (52), corporate_financials (121), policy_social_events, key_figures (59), figure_stance_shifts (81), figure_relationships (117), neuromodulatory_loops (10), niche_construction_equilibria (21), mechanisms.yaml (8), and blockers.yaml (13) byte-untouched; ground P9.04 strictly on read-only live SQLite + CLI triangulation, 48 fresh src-p904-* works, dossier, Pass 4bo, and Finding #98.",
+    "chosen_option": "(Recommended) Keep DATASET_MANIFEST (59/59 populated), db-builder.ts (72 SQL / 73 JSON exports; pipeline.test.ts:144 = 73), structured_financing_deals (52), corporate_financials (121), policy_social_events, key_figures (59), figure_stance_shifts (81), figure_relationships (117), neuromodulatory_loops (10), niche_construction_equilibria (21), mechanisms.yaml (8), and blockers.yaml (13) byte-untouched; ground P9.04 strictly on read-only live SQLite + CLI triangulation, 48 fresh src-p904-* works, dossier, Pass 4bo, and Finding #98.",
+    "rationale": "Preserving the locked 59/59 populated manifest and 72 SQL / 73 JSON views avoids view churn, keeps all 66 certified adapters 0-diff offline replayable, and ties mechanism empirical promotion cleanly to P9.05's closed-form replicator solver.",
+    "reversibility": "easy",
+    "affected_files": [
+      "data/observations/sources.jsonl",
+      "content/evolutionary-dynamics/structural-non-moralism-frontier-ai-capital.md",
+      "data/synthesis/findings.jsonl",
+      "packages/cli/src/validator.ts"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P9.04",
+    "phase": 9,
+    "recorded_at": "2026-12-30T00:08:00Z",
+    "question_id": "P9.04-Q2",
+    "topic": "Zero-Auth Adapter #67 (evolutionary-accountability-audit.ts) & 48 OpenAlex CC0 Works",
+    "question": "How should P9.04 ingest, verify, cache, and replay its corporate governance, fiduciary law, organizational deviance, legal accountability, capture, and disclosure literature?",
+    "options": [
+      "(Recommended) Register zero-auth Adapter #67 (evolutionary-accountability-audit, providers: 70 -> 71, paced { minIntervalMs: 150, maxConcurrent: 2 }) fetching 48 direct zero-credit OpenAlex CC0 /works/W... records (P1:10, P2:8, P3:8, P4:9, P5:13; 1937-2021, 217,554 cites, mean 4,532.4, 48/48 non-empty authorships[], dup_urls = 4 exact), locking 5 canonical DOI redirects, banning 3 wrong-paper DOI traps, excluding Buckholtz & Marois 2012 (W1978745469), enforcing >= 1900-01-01 date floor, emitting 1 PRISMA paper_9 log (172 -> 173), and locking 0-diff offline replay.",
+      "Reuse Phase 4/6/P9.03 source_ids directly inside Finding #98 without a dedicated src-p904-* adapter, risking ring1b-cards cross-phase replay drift.",
+      "Scrape paywalled law-review and journal HTML landing pages directly, incurring avoidable WAF-403 null-SHA records."
+    ],
+    "recommended_option": "(Recommended) Register zero-auth Adapter #67 (evolutionary-accountability-audit, providers: 70 -> 71, paced { minIntervalMs: 150, maxConcurrent: 2 }) fetching 48 direct zero-credit OpenAlex CC0 /works/W... records (P1:10, P2:8, P3:8, P4:9, P5:13; 1937-2021, 217,554 cites, mean 4,532.4, 48/48 non-empty authorships[], dup_urls = 4 exact), locking 5 canonical DOI redirects, banning 3 wrong-paper DOI traps, excluding Buckholtz & Marois 2012 (W1978745469), enforcing >= 1900-01-01 date floor, emitting 1 PRISMA paper_9 log (172 -> 173), and locking 0-diff offline replay.",
+    "chosen_option": "(Recommended) Register zero-auth Adapter #67 (evolutionary-accountability-audit, providers: 70 -> 71, paced { minIntervalMs: 150, maxConcurrent: 2 }) fetching 48 direct zero-credit OpenAlex CC0 /works/W... records (P1:10, P2:8, P3:8, P4:9, P5:13; 1937-2021, 217,554 cites, mean 4,532.4, 48/48 non-empty authorships[], dup_urls = 4 exact), locking 5 canonical DOI redirects, banning 3 wrong-paper DOI traps, excluding Buckholtz & Marois 2012 (W1978745469), enforcing >= 1900-01-01 date floor, emitting 1 PRISMA paper_9 log (172 -> 173), and locking 0-diff offline replay.",
+    "rationale": "Direct zero-credit OpenAlex CC0 endpoints eliminate paywall and WAF-403 failures, yield 48/48 real SHA-256 digests with zero empty authorships[], lock expectedDoi against all 3 caught DOI traps, and protect all 66 existing adapters from cross-phase drift.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/pipeline/src/adapters/evolutionary-accountability-audit.ts",
+      "packages/pipeline/src/index.ts",
+      "packages/pipeline/src/rate-limiter.ts",
+      "packages/pipeline/test/evolutionary-accountability-audit.test.ts",
+      "data/registries/providers.yaml",
+      "data/observations/sources.jsonl",
+      "data/audits/prisma-logs.jsonl"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P9.04",
+    "phase": 9,
+    "recorded_at": "2026-12-30T00:08:00Z",
+    "question_id": "P9.04-Q3",
+    "topic": "Six-Dimension Cross-Ring Empirical Symmetry Test & Zero Scalar Pooling",
+    "question": "How should P9.04 empirically test whether frontier AI capital concentration arises symmetrically from structural equilibria rather than uniquely malicious actors without inventing a subjective scalar score?",
+    "options": [
+      "(Recommended) Test D1-D6 quantitatively across live SQLite and macro-audit / analyze:stance-shifts / analyze:agency-structure with pooledNonMoralismScore: null (D1 governance-structure invariance of CapEx/leases/GPU-life/buyback-collapse; D2 HSR reverse-acquihire & off-BS SPV symmetry; D3 revealed-preference reversal gradient across roles/charters; D4 value-chain rent position vs. executive virtue; D5 Form 4 numerator-vs-denominator refutation; D6 extreme dual-class leverage & agency tails).",
+      "Compute a subjective numerical 'structure vs. agency %' or 'moral culpability %' composite score.",
+      "Audit only hyperscaler CapEx without pairing P6.05/P6.06 revealed-preference reversals and P4.17 Form 4 / ASC 805 controls."
+    ],
+    "recommended_option": "(Recommended) Test D1-D6 quantitatively across live SQLite and macro-audit / analyze:stance-shifts / analyze:agency-structure with pooledNonMoralismScore: null (D1 governance-structure invariance of CapEx/leases/GPU-life/buyback-collapse; D2 HSR reverse-acquihire & off-BS SPV symmetry; D3 revealed-preference reversal gradient across roles/charters; D4 value-chain rent position vs. executive virtue; D5 Form 4 numerator-vs-denominator refutation; D6 extreme dual-class leverage & agency tails).",
+    "chosen_option": "(Recommended) Test D1-D6 quantitatively across live SQLite and macro-audit / analyze:stance-shifts / analyze:agency-structure with pooledNonMoralismScore: null (D1 governance-structure invariance of CapEx/leases/GPU-life/buyback-collapse; D2 HSR reverse-acquihire & off-BS SPV symmetry; D3 revealed-preference reversal gradient across roles/charters; D4 value-chain rent position vs. executive virtue; D5 Form 4 numerator-vs-denominator refutation; D6 extreme dual-class leverage & agency tails).",
+    "rationale": "All six observable dimensions jointly falsify both naive bad-apple CEO caricatures and over-deterministic fatalism while keeping every claim traceable to live SQLite metrics with zero artificial scalar pooling.",
+    "reversibility": "easy",
+    "affected_files": [
+      "content/evolutionary-dynamics/structural-non-moralism-frontier-ai-capital.md",
+      "data/synthesis/findings.jsonl"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P9.04",
+    "phase": 9,
+    "recorded_at": "2026-12-30T00:08:00Z",
+    "question_id": "P9.04-Q4",
+    "topic": "Two-Layer Accountability Separation Theorem & Six-Pillar Counter-Evidence",
+    "question": "How should P9.04 prevent structural neuro-economic explanation from sliding into legal or moral exoneration while steelmanning critiques of both determinism and deterrence?",
+    "options": [
+      "(Recommended) Formalize the Two-Layer Accountability Separation Theorem (Layer 1 positive structural non-moralism strengthens rather than weakens Layer 2 legal, fiduciary, disclosure, and antitrust accountability); pair 6 steelmanned counter-evidence pillars (CEO fixed effects/overconfidence/leverage tails/agency AND regulatory capture/fine crowding-out/perverse liability/stakeholder-pledge limits); preserve Lucent/Nortel fraud vs. 2026 GAAP-disclosed boundary; ban pop-neuro clichés, Goldwater-Rule labels, and 'investment advice' substring.",
+      "Treat structural determinism as a moral or legal excuse reducing fiduciary or antitrust accountability.",
+      "Treat statutory deterrence as frictionless without steelmanning regulatory capture, fine crowding-out, and perverse corporate liability."
+    ],
+    "recommended_option": "(Recommended) Formalize the Two-Layer Accountability Separation Theorem (Layer 1 positive structural non-moralism strengthens rather than weakens Layer 2 legal, fiduciary, disclosure, and antitrust accountability); pair 6 steelmanned counter-evidence pillars (CEO fixed effects/overconfidence/leverage tails/agency AND regulatory capture/fine crowding-out/perverse liability/stakeholder-pledge limits); preserve Lucent/Nortel fraud vs. 2026 GAAP-disclosed boundary; ban pop-neuro clichés, Goldwater-Rule labels, and 'investment advice' substring.",
+    "chosen_option": "(Recommended) Formalize the Two-Layer Accountability Separation Theorem (Layer 1 positive structural non-moralism strengthens rather than weakens Layer 2 legal, fiduciary, disclosure, and antitrust accountability); pair 6 steelmanned counter-evidence pillars (CEO fixed effects/overconfidence/leverage tails/agency AND regulatory capture/fine crowding-out/perverse liability/stakeholder-pledge limits); preserve Lucent/Nortel fraud vs. 2026 GAAP-disclosed boundary; ban pop-neuro clichés, Goldwater-Rule labels, and 'investment advice' substring.",
+    "rationale": "Enforces AGENTS.md §4 strictly: when competitive equilibria erode voluntary charters and reward stealth consolidation, binding external rules become more essential — subject to realistic capture and crowding-out constraints.",
+    "reversibility": "easy",
+    "affected_files": [
+      "content/evolutionary-dynamics/structural-non-moralism-frontier-ai-capital.md",
+      "data/synthesis/findings.jsonl",
+      "packages/cli/src/validator.ts"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P9.04",
+    "phase": 9,
+    "recorded_at": "2026-12-30T00:08:00Z",
+    "question_id": "P9.04-Q5",
+    "topic": "Cross-Phase Isolation, Paper X Finding #98, Pass 4bo & Downstream Handoffs",
+    "question": "How should P9.04 mechanically lock provenance isolation, hygiene bans, mechanism links, and P4.14 non-regression in CI without disturbing certified adapters?",
+    "options": [
+      "(Recommended) Append Paper X Finding #98 (policy_or_macro_verdict, 97 -> 98) strictly citing 48/48 src-p904-* IDs; append Validator Pass 4bo (6 guards incl. include_in_net_off_bs_sum === 8 + 7 negative test assertions in pipeline.test.ts); author 9-section dossier; hand off sanction/penalty hooks to P9.05-P9.06; update ATTRIBUTION.md, AGENTS.md §6, and ROADMAP.md (P9.04 [x]).",
+      "Skip a dedicated Pass 4bo and rely solely on Zod schema validation.",
+      "Mix src-p414-*, src-p605-*, or src-p903-* IDs inside Finding #98 source_ids, risking ring1b-cards replay drift."
+    ],
+    "recommended_option": "(Recommended) Append Paper X Finding #98 (policy_or_macro_verdict, 97 -> 98) strictly citing 48/48 src-p904-* IDs; append Validator Pass 4bo (6 guards incl. include_in_net_off_bs_sum === 8 + 7 negative test assertions in pipeline.test.ts); author 9-section dossier; hand off sanction/penalty hooks to P9.05-P9.06; update ATTRIBUTION.md, AGENTS.md §6, and ROADMAP.md (P9.04 [x]).",
+    "chosen_option": "(Recommended) Append Paper X Finding #98 (policy_or_macro_verdict, 97 -> 98) strictly citing 48/48 src-p904-* IDs; append Validator Pass 4bo (6 guards incl. include_in_net_off_bs_sum === 8 + 7 negative test assertions in pipeline.test.ts); author 9-section dossier; hand off sanction/penalty hooks to P9.05-P9.06; update ATTRIBUTION.md, AGENTS.md §6, and ROADMAP.md (P9.04 [x]).",
+    "rationale": "Matches Pass 4bl/4bm/4bn isolation identically — preventing Wave 2 unlinked digests, cross-phase adapter drift, hygiene regressions, and any disturbance to P4.14's 8-row $271.096B off-BS contingent pool.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/cli/src/validator.ts",
+      "packages/cli/test/pipeline.test.ts",
+      "data/synthesis/findings.jsonl",
+      "content/evolutionary-dynamics/structural-non-moralism-frontier-ai-capital.md",
+      "ATTRIBUTION.md",
+      "AGENTS.md",
+      "ROADMAP.md"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P9.05",
+    "phase": 9,
+    "recorded_at": "2026-12-30T01:38:00Z",
+    "question_id": "P9.05-Q1",
+    "topic": "Closed-Form Coupled Replicator + Gaussian Trait Selection + Endogenous Niche Math Architecture & Scope Boundary",
+    "question": "How should P9.05 solve SPEC.md §9.6's coupled replicator-niche ODEs alongside Gaussian population trait distributions, Perdomo performative drift, Weitz/Tilman Hopf oscillations, and P9.04's Becker-Stigler-Bowles sanction term without inventing a subjective scalar composite score or breaking certified cross-phase adapters?",
+    "options": [
+      "(Recommended) Keep DATASET_MANIFEST (63 tables, 59/63 populated), data/synthesis/mechanisms.yaml (10 rows, deferring mech-performative-niche-construction-power-ess upgrade cleanly to Phase 9 Convergence W3), and all prerequisite canonical tables byte-untouched. Implement a 5-module closed-form + deterministic RK4 mathematical suite in packages/cli/src/power-equilibria.ts with pooledPowerEquilibriumScore: null (coupled SPEC.md §9.6 ODE + Weitz-Tilman 2x2 Jacobian/Hopf/RK4, Perdomo contraction & wedge, Gaussian inverse-Mills/Granovetter/Price-Lande drift, Becker-Stigler-Bowles sanction formula, and H1-H5 live read-only calibration).",
+      "Collapse replicator stability, Gaussian tail selection, Hopf oscillation, and CapEx/stance metrics into a single 0-100 Power-ESS Lock-In Index and mutate mechanisms.yaml inside P9.05 before P9.06 / Wave 2 phase9-cards.ts.",
+      "Run black-box Monte Carlo simulation without closed-form Jacobian/Hopf/inverse-Mills proofs or Gaussian trait coupling."
+    ],
+    "recommended_option": "(Recommended) Keep DATASET_MANIFEST (63 tables, 59/63 populated), data/synthesis/mechanisms.yaml (10 rows, deferring mech-performative-niche-construction-power-ess upgrade cleanly to Phase 9 Convergence W3), and all prerequisite canonical tables byte-untouched. Implement a 5-module closed-form + deterministic RK4 mathematical suite in packages/cli/src/power-equilibria.ts with pooledPowerEquilibriumScore: null (coupled SPEC.md §9.6 ODE + Weitz-Tilman 2x2 Jacobian/Hopf/RK4, Perdomo contraction & wedge, Gaussian inverse-Mills/Granovetter/Price-Lande drift, Becker-Stigler-Bowles sanction formula, and H1-H5 live read-only calibration).",
+    "chosen_option": "(Recommended) Keep DATASET_MANIFEST (63 tables, 59/63 populated), data/synthesis/mechanisms.yaml (10 rows, deferring mech-performative-niche-construction-power-ess upgrade cleanly to Phase 9 Convergence W3), and all prerequisite canonical tables byte-untouched. Implement a 5-module closed-form + deterministic RK4 mathematical suite in packages/cli/src/power-equilibria.ts with pooledPowerEquilibriumScore: null (coupled SPEC.md §9.6 ODE + Weitz-Tilman 2x2 Jacobian/Hopf/RK4, Perdomo contraction & wedge, Gaussian inverse-Mills/Granovetter/Price-Lande drift, Becker-Stigler-Bowles sanction formula, and H1-H5 live read-only calibration).",
+    "rationale": "Exact closed-form eigenvalues, Hopf ceilings, inverse-Mills ratios, and deterministic RK4 cross-checks make every threshold auditable and falsifiable with zero ad-hoc scalar pooling, while deferring mechanisms.yaml upgrade to Phase 9 Convergence W3 protects all 67 certified adapters from cross-phase replay drift.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/cli/src/power-equilibria.ts",
+      "content/evolutionary-dynamics/replicator-dynamics-and-niche-lock-in.md"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P9.05",
+    "phase": 9,
+    "recorded_at": "2026-12-30T01:38:00Z",
+    "question_id": "P9.05-Q2",
+    "topic": "SQLite View #73 v_power_equilibria_panel & Zero-Dependency CLI Analyzer",
+    "question": "Should P9.05 append SQLite View #73 v_power_equilibria_panel (1:1 over the 21 niche_construction_equilibria rows) alongside bun run analyze:power-equilibria [--json] calling certified Ring 2/3A/3B analyzers read-only?",
+    "options": [
+      "(Recommended) Append SQLite View #73 v_power_equilibria_panel to packages/cli/src/db-builder.ts (72 -> 73 SQL views / 73 -> 74 JSON exports incl. summary.json; update pipeline.test.ts:144 to 74) emitting 21 rows 1:1 with deterministic SQL CASE parses (0 'other'); build zero-dependency packages/cli/src/power-equilibria.ts calling analyzeMacroDebt, analyzeChinaStack, analyzeStanceShifts, and analyzeAgencyStructure read-only; wire analyze:power-equilibria in index.ts and package.json; add unit + live-SQLite tests in power-equilibria.test.ts.",
+      "Leave db-builder.ts at 72 SQL views and compute P9.02 tag summaries ad hoc inside CLI prose without an Observatory JSON export.",
+      "Duplicate Ring 2/3A/3B SQL queries inline inside power-equilibria.ts instead of invoking the certified read-only analyzers directly."
+    ],
+    "recommended_option": "(Recommended) Append SQLite View #73 v_power_equilibria_panel to packages/cli/src/db-builder.ts (72 -> 73 SQL views / 73 -> 74 JSON exports incl. summary.json; update pipeline.test.ts:144 to 74) emitting 21 rows 1:1 with deterministic SQL CASE parses (0 'other'); build zero-dependency packages/cli/src/power-equilibria.ts calling analyzeMacroDebt, analyzeChinaStack, analyzeStanceShifts, and analyzeAgencyStructure read-only; wire analyze:power-equilibria in index.ts and package.json; add unit + live-SQLite tests in power-equilibria.test.ts.",
+    "chosen_option": "(Recommended) Append SQLite View #73 v_power_equilibria_panel to packages/cli/src/db-builder.ts (72 -> 73 SQL views / 73 -> 74 JSON exports incl. summary.json; update pipeline.test.ts:144 to 74) emitting 21 rows 1:1 with deterministic SQL CASE parses (0 'other'); build zero-dependency packages/cli/src/power-equilibria.ts calling analyzeMacroDebt, analyzeChinaStack, analyzeStanceShifts, and analyzeAgencyStructure read-only; wire analyze:power-equilibria in index.ts and package.json; add unit + live-SQLite tests in power-equilibria.test.ts.",
+    "rationale": "A 1:1 21-row SQLite view cleanly feeds Observatory Lens 12 without fan-out or synthetic summary rows, and invoking certified read-only analyzers directly eliminates numerical drift against Rings 2, 3A, and 3B.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/cli/src/db-builder.ts",
+      "packages/cli/src/power-equilibria.ts",
+      "packages/cli/src/index.ts",
+      "package.json",
+      "packages/cli/test/power-equilibria.test.ts",
+      "packages/cli/test/pipeline.test.ts"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P9.05",
+    "phase": 9,
+    "recorded_at": "2026-12-30T01:38:00Z",
+    "question_id": "P9.05-Q3",
+    "topic": "Zero-Auth Adapter #68 (evolutionary-replicator-theory.ts) Over 40 Live-Verified OpenAlex CC0 Works",
+    "question": "How should P9.05 ingest, verify, cache, and replay the primary mathematical literature backing replicator dynamics, Gaussian Price-Lande selection, tournament tails, threshold cascades, eco-evolutionary sanctions, and finite-N/network/Pareto counter-evidence?",
+    "options": [
+      "(Recommended) Register zero-auth Adapter #68 (evolutionary-replicator-theory.ts, providers.yaml 71 -> 72, paced minIntervalMs=150 maxConcurrent=2, HISTORICAL_DATE_FLOOR=1900-01-01) fetching 40/40 direct zero-credit OpenAlex CC0 /works/W... records (1970-2019, 76,775 cites, dup_urls=4, banning HTTP-404 trap 10.2307/1803469), emitting 1 PRISMA paper_9 log (173 -> 174), deferring local_path: null to Wave 2 phase9-cards.ts, and locking 0-diff offline replay.",
+      "Cite src-p902..p904-* directly inside Finding #99 without a dedicated src-p905-* adapter, forfeiting foundational mathematical citations and risking cross-step bleed.",
+      "Scrape paywalled publisher HTML pages directly, incurring avoidable WAF-403 null SHAs."
+    ],
+    "recommended_option": "(Recommended) Register zero-auth Adapter #68 (evolutionary-replicator-theory.ts, providers.yaml 71 -> 72, paced minIntervalMs=150 maxConcurrent=2, HISTORICAL_DATE_FLOOR=1900-01-01) fetching 40/40 direct zero-credit OpenAlex CC0 /works/W... records (1970-2019, 76,775 cites, dup_urls=4, banning HTTP-404 trap 10.2307/1803469), emitting 1 PRISMA paper_9 log (173 -> 174), deferring local_path: null to Wave 2 phase9-cards.ts, and locking 0-diff offline replay.",
+    "chosen_option": "(Recommended) Register zero-auth Adapter #68 (evolutionary-replicator-theory.ts, providers.yaml 71 -> 72, paced minIntervalMs=150 maxConcurrent=2, HISTORICAL_DATE_FLOOR=1900-01-01) fetching 40/40 direct zero-credit OpenAlex CC0 /works/W... records (1970-2019, 76,775 cites, dup_urls=4, banning HTTP-404 trap 10.2307/1803469), emitting 1 PRISMA paper_9 log (173 -> 174), deferring local_path: null to Wave 2 phase9-cards.ts, and locking 0-diff offline replay.",
+    "rationale": "Direct zero-credit OpenAlex CC0 /works/W... endpoints avoid paywall WAF-403 null SHAs, yield 40/40 verified lowercase 64-hex SHA-256 digests with 0 URL collisions, pace below burst HTTP 429 limits, ban the caught 10.2307/1803469 trap, and keep all 68 adapters 0-diff offline replayable.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/pipeline/src/adapters/evolutionary-replicator-theory.ts",
+      "packages/pipeline/src/index.ts",
+      "packages/pipeline/src/rate-limiter.ts",
+      "packages/pipeline/test/evolutionary-replicator-theory.test.ts",
+      "data/registries/providers.yaml",
+      "data/observations/sources.jsonl",
+      "data/audits/prisma-logs.jsonl"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P9.05",
+    "phase": 9,
+    "recorded_at": "2026-12-30T01:38:00Z",
+    "question_id": "P9.05-Q4",
+    "topic": "Six-Pillar Steelmanned Counter-Evidence & Bidirectional 2027-2035 Falsification",
+    "question": "What mathematical and empirical critiques must bound P9.05's closed-form replicator and Gaussian-trait equations so Paper IX never overstates deterministic mean-field ODEs as universal social physics?",
+    "options": [
+      "(Recommended) Embed 6 steelmanned counter-evidence pillars (Pareto power-law tails, finite-N stochastic drift, network topology & committed-minority cascades, chaotic learning & ZD extortion-vs-generosity, in-sample calibration vs. out-of-sample caveat, and Two-Layer Accountability Separation) plus a 2027-2035 bidirectional falsification matrix in both analyze:power-equilibria (H1-H5) and the 10-section monograph.",
+      "Present closed-form Gaussian/replicator equations as exact predictive physics of frontier AI markets without finite-N, Pareto-tail, or network caveats.",
+      "Discard closed-form ODEs altogether as unfalsifiable instead of deriving explicit numerical escape thresholds and bidirectional 2027-2035 falsification criteria."
+    ],
+    "recommended_option": "(Recommended) Embed 6 steelmanned counter-evidence pillars (Pareto power-law tails, finite-N stochastic drift, network topology & committed-minority cascades, chaotic learning & ZD extortion-vs-generosity, in-sample calibration vs. out-of-sample caveat, and Two-Layer Accountability Separation) plus a 2027-2035 bidirectional falsification matrix in both analyze:power-equilibria (H1-H5) and the 10-section monograph.",
+    "chosen_option": "(Recommended) Embed 6 steelmanned counter-evidence pillars (Pareto power-law tails, finite-N stochastic drift, network topology & committed-minority cascades, chaotic learning & ZD extortion-vs-generosity, in-sample calibration vs. out-of-sample caveat, and Two-Layer Accountability Separation) plus a 2027-2035 bidirectional falsification matrix in both analyze:power-equilibria (H1-H5) and the 10-section monograph.",
+    "rationale": "Satisfies AGENTS.md §4 strictly by steelmanning Pareto tails (Gabaix 2009), small-N stochastic drift (Nowak 2004, Traulsen 2005, Imhof 2005), network/minority tipping (Ohtsuki 2006, Centola 2018, Watts 2002), and chaotic/ZD dynamics while keeping in-sample calibration cleanly separated from P9.06 out-of-sample forecasts.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/cli/src/power-equilibria.ts",
+      "content/evolutionary-dynamics/replicator-dynamics-and-niche-lock-in.md",
+      "data/synthesis/findings.jsonl"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P9.05",
+    "phase": 9,
+    "recorded_at": "2026-12-30T01:38:00Z",
+    "question_id": "P9.05-Q5",
+    "topic": "Cross-Phase Isolation, Paper XII Finding #99, Validator Pass 4bp & 10-Section Monograph",
+    "question": "How should P9.05 enforce provenance isolation, hygiene bans, view parity, and dossier completeness mechanically in CI while handing clean numerical thresholds to P9.06?",
+    "options": [
+      "(Recommended) Append Paper XII Finding #99 (empirical_law, 98 -> 99, paper_12 included) citing strictly 40/40 src-p905-* IDs exclusively; append Validator Pass 4bp (6 guards + 8 negative test assertions + missing-dossier test in pipeline.test.ts); author 10-section monograph (>= 8,000B) w/ P9.06 handoff; update ATTRIBUTION.md, AGENTS.md §6, and ROADMAP.md (P9.05 [x]).",
+      "Skip Validator Pass 4bp because P9.05 is a [THEORY] step.",
+      "Mix src-p901..p904-* IDs inside Finding #99, risking cross-phase adapter drift."
+    ],
+    "recommended_option": "(Recommended) Append Paper XII Finding #99 (empirical_law, 98 -> 99, paper_12 included) citing strictly 40/40 src-p905-* IDs exclusively; append Validator Pass 4bp (6 guards + 8 negative test assertions + missing-dossier test in pipeline.test.ts); author 10-section monograph (>= 8,000B) w/ P9.06 handoff; update ATTRIBUTION.md, AGENTS.md §6, and ROADMAP.md (P9.05 [x]).",
+    "chosen_option": "(Recommended) Append Paper XII Finding #99 (empirical_law, 98 -> 99, paper_12 included) citing strictly 40/40 src-p905-* IDs exclusively; append Validator Pass 4bp (6 guards + 8 negative test assertions + missing-dossier test in pipeline.test.ts); author 10-section monograph (>= 8,000B) w/ P9.06 handoff; update ATTRIBUTION.md, AGENTS.md §6, and ROADMAP.md (P9.05 [x]).",
+    "rationale": "Mirrors Pass 4bl/4bm/4bn/4bo isolation — preventing unlinked Wave 2 digests, cross-phase ring1b-cards replay drift, hygiene regressions, and unauthorized mutation of mechanisms.yaml, niche_construction_equilibria, or P4.14's 8-row $271.096B off-BS pool.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/cli/src/validator.ts",
+      "packages/cli/test/pipeline.test.ts",
+      "data/synthesis/findings.jsonl",
+      "content/evolutionary-dynamics/replicator-dynamics-and-niche-lock-in.md",
+      "ATTRIBUTION.md",
+      "AGENTS.md",
+      "ROADMAP.md"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P9.06",
+    "phase": 9,
+    "recorded_at": "2026-12-30T03:20:00Z",
+    "question_id": "P9.06-Q1",
+    "topic": "Additive ForecastDomainSchema Extension (10 -> 11) & Zero-Leakage Phase 4-8 Isolation",
+    "question": "How should P9.06 add the power_equilibria_and_coordination domain inside data/audits/forecasts.jsonl while preserving DATASET_MANIFEST.length === 67, lines 1-115 immutability, RING2B_FORECAST_DOMAINS.size === 3, RING3C_FORECAST_DOMAINS.size === 1, orgs.yaml (350), mechanisms.yaml (10), content/audits/README.md, and zero-gap Phase 4-8 boundaries?",
+    "options": [
+      "(Recommended) Keep DATASET_MANIFEST.length === 67, lines 1-115 of data/audits/forecasts.jsonl byte-immutable, RING2B_FORECAST_DOMAINS.size === 3, RING3C_FORECAST_DOMAINS.size === 1, orgs.yaml (350), mechanisms.yaml (10), and content/audits/README.md untouched. Add 'power_equilibria_and_coordination' to ForecastDomainSchema and FORECAST_DOMAINS, export RING3D_FORECAST_DOMAINS in phase4-cards.ts (excluding it in both computePhase4SourceIds and indexAllTableRefs), and exclude it in phase4-inventory.ts Domain J SQL NOT IN.",
+      "Add 'power_equilibria_and_coordination' inside RING3C_FORECAST_DOMAINS, breaking phase4-cards.test.ts:100, phase8-cards.ts, and Phase 8 inventory isolation.",
+      "Create a 68th manifest table data/evolutionary-dynamics/forecasts.jsonl separate from data/audits/forecasts.jsonl, violating ROADMAP.md Target Files and the locked 67-table manifest."
+    ],
+    "recommended_option": "(Recommended) Keep DATASET_MANIFEST.length === 67, lines 1-115 of data/audits/forecasts.jsonl byte-immutable, RING2B_FORECAST_DOMAINS.size === 3, RING3C_FORECAST_DOMAINS.size === 1, orgs.yaml (350), mechanisms.yaml (10), and content/audits/README.md untouched. Add 'power_equilibria_and_coordination' to ForecastDomainSchema and FORECAST_DOMAINS, export RING3D_FORECAST_DOMAINS in phase4-cards.ts (excluding it in both computePhase4SourceIds and indexAllTableRefs), and exclude it in phase4-inventory.ts Domain J SQL NOT IN.",
+    "chosen_option": "(Recommended) Keep DATASET_MANIFEST.length === 67, lines 1-115 of data/audits/forecasts.jsonl byte-immutable, RING2B_FORECAST_DOMAINS.size === 3, RING3C_FORECAST_DOMAINS.size === 1, orgs.yaml (350), mechanisms.yaml (10), and content/audits/README.md untouched. Add 'power_equilibria_and_coordination' to ForecastDomainSchema and FORECAST_DOMAINS, export RING3D_FORECAST_DOMAINS in phase4-cards.ts (excluding it in both computePhase4SourceIds and indexAllTableRefs), and exclude it in phase4-inventory.ts Domain J SQL NOT IN.",
+    "rationale": "Replicates the exact P5.09 -> P8.06 isolation pattern (RING2B -> RING3C -> RING3D_FORECAST_DOMAINS) so certified Phase 4-8 boundaries, pipeline.test.ts:8108, and orgs.yaml/mechanisms.yaml stay completely unperturbed without brittle ID-prefix filtering or manifest schema churn.",
+    "reversibility": "moderate",
+    "affected_files": [
+      "packages/schema/src/audits.ts",
+      "packages/pipeline/src/adapters/phase4-cards.ts",
+      "packages/pipeline/test/phase4-cards.test.ts",
+      "packages/cli/src/phase4-inventory.ts",
+      "packages/cli/src/forecast-scorer.ts"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P9.06",
+    "phase": 9,
+    "recorded_at": "2026-12-30T03:20:00Z",
+    "question_id": "P9.06-Q2",
+    "topic": "Ring 3D power_equilibria_and_coordination Forecast Portfolio (28 Rows) & Balanced 3/2 Retrospective Calibration",
+    "question": "Which concrete 2027-2040+ forecasts, paired external baselines, and balanced retrospective calibration anchors should P9.06 append to data/audits/forecasts.jsonl to operationalize P9.05 H1-H5 across concentration, open weights, international treaties, and lab governance reversals?",
+    "options": [
+      "(Recommended) Append 28 Git-SHA-anchored rows (115 -> 143, parent commit SHA, strictly src-p906-* cited, academic non-investment-advice) in power_equilibria_and_coordination: 18 ai_research_preregistered rows (5/5/4/4 across 4 pillars, 2/8/6/2 across 4 forward horizon buckets, strict low < prob < high, issuer_org_id=null) + 5 paired forward external baselines (4 live-paced Metaculus SSR #38597/#45465/#6728/#16005 + 1 frontier_lab anthropic) + 5 balanced retrospective_scored rows (3 resolved 0 / 2 resolved 1, baseRate=0.400, meanBrier=0.144500, BSS=+0.397916, [0.70,0.80,0.90] qualitative sensitivity sweep); exclude WAF-403 #39163 and #38418 honestly.",
+      "Register 10-12 preregistered rows only, omitting Metaculus SSR baselines, paired divergence clusters, and balanced retrospective 0/1 calibration controls.",
+      "Fabricate community medians for Cloudflare WAF-403 Metaculus #39163 and #38418, or include only failed governance pledges (baseRate=0.0, undefined BSS)."
+    ],
+    "recommended_option": "(Recommended) Append 28 Git-SHA-anchored rows (115 -> 143, parent commit SHA, strictly src-p906-* cited, academic non-investment-advice) in power_equilibria_and_coordination: 18 ai_research_preregistered rows (5/5/4/4 across 4 pillars, 2/8/6/2 across 4 forward horizon buckets, strict low < prob < high, issuer_org_id=null) + 5 paired forward external baselines (4 live-paced Metaculus SSR #38597/#45465/#6728/#16005 + 1 frontier_lab anthropic) + 5 balanced retrospective_scored rows (3 resolved 0 / 2 resolved 1, baseRate=0.400, meanBrier=0.144500, BSS=+0.397916, [0.70,0.80,0.90] qualitative sensitivity sweep); exclude WAF-403 #39163 and #38418 honestly.",
+    "chosen_option": "(Recommended) Append 28 Git-SHA-anchored rows (115 -> 143, parent commit SHA, strictly src-p906-* cited, academic non-investment-advice) in power_equilibria_and_coordination: 18 ai_research_preregistered rows (5/5/4/4 across 4 pillars, 2/8/6/2 across 4 forward horizon buckets, strict low < prob < high, issuer_org_id=null) + 5 paired forward external baselines (4 live-paced Metaculus SSR #38597/#45465/#6728/#16005 + 1 frontier_lab anthropic) + 5 balanced retrospective_scored rows (3 resolved 0 / 2 resolved 1, baseRate=0.400, meanBrier=0.144500, BSS=+0.397916, [0.70,0.80,0.90] qualitative sensitivity sweep); exclude WAF-403 #39163 and #38418 honestly.",
+    "rationale": "Directly converts P9.05 in-sample thresholds (2.5x CapEx/D&A, 6-12 mo vs. >=36 mo open-weight lag, F*/F_esc sanction bindingness, >=50% RSP softening, dual-class persistence) into falsifiable out-of-sample Brier-scored bets paired against verbatim Metaculus SSR baselines and balanced 3/2 retrospective anchors while strictly respecting WAF non-bypass rules.",
+    "reversibility": "easy",
+    "affected_files": [
+      "data/audits/forecasts.jsonl",
+      "data/observations/sources.jsonl",
+      "data/audits/prisma-logs.jsonl"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P9.06",
+    "phase": 9,
+    "recorded_at": "2026-12-30T03:20:00Z",
+    "question_id": "P9.06-Q3",
+    "topic": "Zero-Auth Adapter #69 (evolutionary-forecasts.ts), SQLite View #76 & score-forecasts powerEquilibriaSlice (v4-ring3d)",
+    "question": "Should P9.06 ingest all 40 primary sources via a registered zero-auth offline-replayable adapter (sources only) and expose Ring 3D scoring inside score-forecasts + View #76, or insert sources manually and split scoring into a separate CLI?",
+    "options": [
+      "(Recommended) Register zero-auth Adapter #69 (evolutionary-forecasts, providers.yaml: 72 -> 73, sources only, local_path=null pending Wave 2 phase9-cards.ts, HISTORICAL_DATE_FLOOR='1900-01-01') fetching 30 direct OpenAlex CC0 /works/W... works + 4 official statutory/antitrust/treaty primaries + 6 paced Metaculus SSR pages (reusing parseMetaculusSsrSummary, dup_urls=4 exact, prisma_logs: 174 -> 175, 0-diff offline replay). Append SQLite View #76 v_power_equilibria_forecast_scorecard (75 -> 76 SQL / 76 -> 77 JSON) and extend forecast-scorer.ts to v4-ring3d (11 domains + powerEquilibriaSlice, zero cross-horizon grand mean).",
+      "Append src-p906-* rows manually into sources.jsonl without a registered adapter, losing V02-offline-adapter-replay reproducibility and parser unit tests.",
+      "Create a standalone score-power-forecasts CLI disconnected from score-forecasts, duplicating Murphy decomposition and proper-scoring math across two modules."
+    ],
+    "recommended_option": "(Recommended) Register zero-auth Adapter #69 (evolutionary-forecasts, providers.yaml: 72 -> 73, sources only, local_path=null pending Wave 2 phase9-cards.ts, HISTORICAL_DATE_FLOOR='1900-01-01') fetching 30 direct OpenAlex CC0 /works/W... works + 4 official statutory/antitrust/treaty primaries + 6 paced Metaculus SSR pages (reusing parseMetaculusSsrSummary, dup_urls=4 exact, prisma_logs: 174 -> 175, 0-diff offline replay). Append SQLite View #76 v_power_equilibria_forecast_scorecard (75 -> 76 SQL / 76 -> 77 JSON) and extend forecast-scorer.ts to v4-ring3d (11 domains + powerEquilibriaSlice, zero cross-horizon grand mean).",
+    "chosen_option": "(Recommended) Register zero-auth Adapter #69 (evolutionary-forecasts, providers.yaml: 72 -> 73, sources only, local_path=null pending Wave 2 phase9-cards.ts, HISTORICAL_DATE_FLOOR='1900-01-01') fetching 30 direct OpenAlex CC0 /works/W... works + 4 official statutory/antitrust/treaty primaries + 6 paced Metaculus SSR pages (reusing parseMetaculusSsrSummary, dup_urls=4 exact, prisma_logs: 174 -> 175, 0-diff offline replay). Append SQLite View #76 v_power_equilibria_forecast_scorecard (75 -> 76 SQL / 76 -> 77 JSON) and extend forecast-scorer.ts to v4-ring3d (11 domains + powerEquilibriaSlice, zero cross-horizon grand mean).",
+    "rationale": "Replicates the P8.06 (cognition-forecasts.ts + View #70) architecture cleanly across Ring 3D, reuses parseMetaculusSsrSummary (>100 KB & recency_weighted guards), leaves local_path=null for Wave 2 phase9-cards.ts (matching P9.01-P9.05), and centralizes all proper-scoring math in score-forecasts.",
+    "reversibility": "moderate",
+    "affected_files": [
+      "packages/pipeline/src/adapters/evolutionary-forecasts.ts",
+      "packages/pipeline/src/index.ts",
+      "packages/pipeline/src/rate-limiter.ts",
+      "packages/pipeline/test/evolutionary-forecasts.test.ts",
+      "data/registries/providers.yaml",
+      "packages/cli/src/db-builder.ts",
+      "packages/cli/src/forecast-scorer.ts",
+      "packages/cli/src/index.ts",
+      "packages/cli/test/forecast-scorer.test.ts",
+      "packages/cli/test/pipeline.test.ts"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P9.06",
+    "phase": 9,
+    "recorded_at": "2026-12-30T03:20:00Z",
+    "question_id": "P9.06-Q4",
+    "topic": "Validator Pass 4bq (7 Ring 3D Forecast Invariants + >= 9 Negative Tests) Preserving Passes 4af, 4ao, 4bj & 4bp",
+    "question": "Which mechanical CI invariants should Validator Pass 4bq enforce specifically for Ring 3D power_equilibria_and_coordination forecasts, src-p906-* provenance, Paper XII Finding #100, monograph hygiene, and prerequisite tables without disturbing Passes 4af, 4ao, 4bj, or 4bp?",
+    "options": [
+      "(Recommended) Preserve Passes 4af, 4ao, 4bj, and 4bp 100% intact, and append Pass 4bq (gated on ring3dForecasts.length > 0) enforcing 7 guards (+ >= 9 negative tests): >=16 preregistered across 4 forward buckets & >=8 external across >=3 external forecaster_types; unique cluster + >=4 paired clusters; >=2 resolved 0 and >=2 resolved 1; issuer_org_id=null on prereg, links >=1, strict low < p < high (null allowed strictly on metaculus_community), hygiene & WAF-403 #39163/#38418 quarantine; >=38 src-p906-* 100% linked & non-synthetic SHAs; isolated Finding #100 (src-p906-* only, paper_9 & paper_12, mech-performative-niche-construction-power-ess); >=8 KB monograph + prerequisite non-regression (21, 10, 8 net off-BS).",
+      "Rely solely on Pass 4af without Ring 3D horizon-coverage, balanced 2/2 retrospective, cluster pairing, src-p906-* isolation, or Finding #100 hygiene locks.",
+      "Fold power_equilibria_and_coordination into Pass 4bj, conflating Ring 3C BCI/cognition invariants with Ring 3D concentration/treaty/governance invariants."
+    ],
+    "recommended_option": "(Recommended) Preserve Passes 4af, 4ao, 4bj, and 4bp 100% intact, and append Pass 4bq (gated on ring3dForecasts.length > 0) enforcing 7 guards (+ >= 9 negative tests): >=16 preregistered across 4 forward buckets & >=8 external across >=3 external forecaster_types; unique cluster + >=4 paired clusters; >=2 resolved 0 and >=2 resolved 1; issuer_org_id=null on prereg, links >=1, strict low < p < high (null allowed strictly on metaculus_community), hygiene & WAF-403 #39163/#38418 quarantine; >=38 src-p906-* 100% linked & non-synthetic SHAs; isolated Finding #100 (src-p906-* only, paper_9 & paper_12, mech-performative-niche-construction-power-ess); >=8 KB monograph + prerequisite non-regression (21, 10, 8 net off-BS).",
+    "chosen_option": "(Recommended) Preserve Passes 4af, 4ao, 4bj, and 4bp 100% intact, and append Pass 4bq (gated on ring3dForecasts.length > 0) enforcing 7 guards (+ >= 9 negative tests): >=16 preregistered across 4 forward buckets & >=8 external across >=3 external forecaster_types; unique cluster + >=4 paired clusters; >=2 resolved 0 and >=2 resolved 1; issuer_org_id=null on prereg, links >=1, strict low < p < high (null allowed strictly on metaculus_community), hygiene & WAF-403 #39163/#38418 quarantine; >=38 src-p906-* 100% linked & non-synthetic SHAs; isolated Finding #100 (src-p906-* only, paper_9 & paper_12, mech-performative-niche-construction-power-ess); >=8 KB monograph + prerequisite non-regression (21, 10, 8 net off-BS).",
+    "rationale": "Locks every Ring 3D forecast, anti-pop-science, Goldwater-Rule, non-investment-advice, source-isolation, and prerequisite non-regression constraint mechanically while keeping all prior passes intact and synthetic minimal unit-test fixtures green.",
+    "reversibility": "moderate",
+    "affected_files": [
+      "packages/cli/src/validator.ts",
+      "packages/cli/test/pipeline.test.ts"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P9.06",
+    "phase": 9,
+    "recorded_at": "2026-12-30T03:20:00Z",
+    "question_id": "P9.06-Q5",
+    "topic": "Zero orgs.yaml/mechanisms.yaml Churn, 10-Section Monograph, Paper XII Finding #100 & Phase 9 (6/6) Closure",
+    "question": "How should P9.06 preserve cross-phase adapter replay isolation, author the capstone Ring 3D forecast monograph, append milestone Paper XII Finding #100, and close Phase 9 implementation (6/6) ahead of Checkpoint 1?",
+    "options": [
+      "(Recommended) Keep orgs.yaml (350), mechanisms.yaml (10, deferred to Phase 9 W3), data/evolutionary-dynamics/* (10 circuits, 21 cases), and content/audits/README.md untouched. Isolate all P9.06 forecast rows and Paper XII Finding #100 (find-preregistered-power-equilibria-open-weight-and-coordination-forecasts-2026, 99 -> 100, policy_or_macro_verdict) strictly to src-p906-* IDs exclusively. Author 10-section monograph content/evolutionary-dynamics/preregistered-power-equilibria-forecasts.md with Compliance Banner, 6 counter-evidence pillars, and [0.70,0.80,0.90] sensitivity sweep; update ATTRIBUTION.md, AGENTS.md §5/§6, and ROADMAP.md (P9.06 [x], 6/6 Phase 9, 96/161 total).",
+      "Cite src-p901..p905-* or Phase 2-8 source IDs inside Finding #100 or forecasts.jsonl, risking cross-phase adapter replay drift.",
+      "Edit content/audits/README.md and data/synthesis/mechanisms.yaml during P9.06, breaking packages/cli/test/pipeline.test.ts:8108 and pre-empting Phase 9 Convergence W3/W4."
+    ],
+    "recommended_option": "(Recommended) Keep orgs.yaml (350), mechanisms.yaml (10, deferred to Phase 9 W3), data/evolutionary-dynamics/* (10 circuits, 21 cases), and content/audits/README.md untouched. Isolate all P9.06 forecast rows and Paper XII Finding #100 (find-preregistered-power-equilibria-open-weight-and-coordination-forecasts-2026, 99 -> 100, policy_or_macro_verdict) strictly to src-p906-* IDs exclusively. Author 10-section monograph content/evolutionary-dynamics/preregistered-power-equilibria-forecasts.md with Compliance Banner, 6 counter-evidence pillars, and [0.70,0.80,0.90] sensitivity sweep; update ATTRIBUTION.md, AGENTS.md §5/§6, and ROADMAP.md (P9.06 [x], 6/6 Phase 9, 96/161 total).",
+    "chosen_option": "(Recommended) Keep orgs.yaml (350), mechanisms.yaml (10, deferred to Phase 9 W3), data/evolutionary-dynamics/* (10 circuits, 21 cases), and content/audits/README.md untouched. Isolate all P9.06 forecast rows and Paper XII Finding #100 (find-preregistered-power-equilibria-open-weight-and-coordination-forecasts-2026, 99 -> 100, policy_or_macro_verdict) strictly to src-p906-* IDs exclusively. Author 10-section monograph content/evolutionary-dynamics/preregistered-power-equilibria-forecasts.md with Compliance Banner, 6 counter-evidence pillars, and [0.70,0.80,0.90] sensitivity sweep; update ATTRIBUTION.md, AGENTS.md §5/§6, and ROADMAP.md (P9.06 [x], 6/6 Phase 9, 96/161 total).",
+    "rationale": "Mirrors P8.06-Q5 and P9.05-Q5: protects every certified Phase 2-8 and P9.01-P9.05 boundary (0 digest drift, 0 unlinked Wave 2 digests, pipeline.test.ts:8108 intact) while closing Phase 9 implementation (6/6) cleanly for Checkpoint 1 and 4-Wave Zero-Gap Convergence (W1-W4).",
+    "reversibility": "easy",
+    "affected_files": [
+      "content/evolutionary-dynamics/preregistered-power-equilibria-forecasts.md",
+      "data/synthesis/findings.jsonl",
+      "ATTRIBUTION.md",
+      "AGENTS.md",
+      "ROADMAP.md"
+    ],
+    "user_override_applied": false
+  }
+]

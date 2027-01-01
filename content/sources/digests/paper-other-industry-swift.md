@@ -19,7 +19,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `other-industry/swift` | Swift | T2 | `2023-08-30` | `robotics_vla` | `dense` | `L0_closed_api` | `Proprietary` | 0.000056804B | — | — |
+| `other-industry/swift` | Swift | T2 | `2023-08-30` | `robotics_vla` | `rl_policy` | `L0_closed_api` | `Proprietary` | 0.000056804B | — | — |
 
 ## Grounded Factual Overview
 

@@ -11,7 +11,7 @@
 | **Authors / Organization** | deepseek-ai |
 | **Published** | `2024-12-26` |
 | **Canonical URL** | https://huggingface.co/deepseek-ai/DeepSeek-V3 |
-| **License / Terms** | `Custom-Open-Weights` |
+| **License / Terms** | `DeepSeek-Model-License` |
 | **Provenance SHA-256** | `7400834f7567776c9f431034e3721803a794e467d8e99c01fe454fd988c2f70b` |
 
 ## Linked Canonical Models

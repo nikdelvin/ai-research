@@ -1,0 +1,122 @@
+---
+import CounterEvidenceDrawer, { type CounterEvidenceBullet } from '@components/CounterEvidenceDrawer.astro'
+import LensFooterNav from '@components/LensFooterNav.astro'
+import LensHeader from '@components/LensHeader.astro'
+import LensKpiStrip, { type KpiCardItem } from '@components/LensKpiStrip.astro'
+import { getAdjacentLenses, getLensBySlug } from '@config/lenses'
+import type { MethodologyPayload } from '@data/builders/methodology'
+import type { OverviewPayload, SearchIndexPayload } from '@data/builders/overview'
+import methodologyJson from '@data/generated/methodology.json'
+import overviewJson from '@data/generated/overview.json'
+import searchIndexJson from '@data/generated/search-index.json'
+import { MethodologyBelowFoldDeck } from '@features/methodology/MethodologyBelowFoldDeck'
+import { MethodologyHeroDeck } from '@features/methodology/MethodologyHeroDeck'
+import HudLayout from '@layouts/HudLayout.astro'
+
+const overview = overviewJson as unknown as OverviewPayload
+const searchIndex = searchIndexJson as unknown as SearchIndexPayload
+const methodology = methodologyJson as unknown as MethodologyPayload
+const lens = getLensBySlug('15-methodology')
+const adjacent = getAdjacentLenses('/lens/15-methodology')
+
+const p1 = methodology.opsSnapshot.pillar_1_crawl_cache
+const p2 = methodology.opsSnapshot.pillar_2_web_sources
+const p4 = methodology.opsSnapshot.pillar_4_planning_governance
+const p5 = methodology.opsSnapshot.pillar_5_qa_convergence
+const p7 = methodology.opsSnapshot.pillar_7_compute_quota
+const shaPct = p2.total_sources > 0 ? ((p2.sha_verified_count / p2.total_sources) * 100).toFixed(1) : '0.0'
+const opt0Pct =
+  p4.decisions_logged_total > 0 ? ((p4.option0_concordance_count / p4.decisions_logged_total) * 100).toFixed(2) : '0.00'
+const remLatest = p7.rem_weekly_latest !== null ? `${(p7.rem_weekly_latest * 100).toFixed(1)}% left` : 'n/a'
+
+const kpis: readonly KpiCardItem[] = [
+  {
+    label: 'Net Active Hours',
+    value: `${p7.net_active_hours_180s.toFixed(2)}h`,
+    subLabel: `60s ${p7.net_active_hours_60s.toFixed(1)}h · 300s ${p7.net_active_hours_300s.toFixed(1)}h`,
+    sourceTag: 'v_methodology_sessions',
+    accent: 'primary'
+  },
+  {
+    label: 'Corpus & Sources',
+    value: `${p2.total_sources.toLocaleString('en-US')} src`,
+    subLabel: `${shaPct}% SHA · ${(p1.raw_bytes_total / 1e9).toFixed(2)} GB cache`,
+    sourceTag: 'ops-snapshots.json',
+    accent: 'accent'
+  },
+  {
+    label: 'QA & Convergence',
+    value: `${p5.defects_fixed}/${p5.defects_found}`,
+    subLabel: `${p5.cells_audited.toLocaleString('en-US')} cells · ${p5.unfilled_gaps} unfilled_gap`,
+    sourceTag: 'v_methodology_quality_audits',
+    accent: 'secondary'
+  },
+  {
+    label: 'Hybrid Weekly Quota',
+    value: `${p7.weekly_quota_pct_total.toFixed(1)}%`,
+    subLabel: `${p7.weekly_quota_pct_observed.toFixed(1)}% obs · ${remLatest}`,
+    sourceTag: 'quota-log + 2f OLS',
+    accent: 'warning'
+  }
+]
+
+const caveats: readonly CounterEvidenceBullet[] = [
+  {
+    label: 'Pre-reset weekly quota metering anomaly',
+    anchor: 'Dec 24–27 ran before reset (5.07% shown Dec 29)',
+    impact: 'P0–P9.05 uses calibrated 2-factor equivalents; P9.06+ uses live gate deltas.'
+  },
+  {
+    label: 'Legacy pre-fix classifier rows preserved append-only',
+    anchor: `${methodology.auditRollup.totals.legacyBlockedWithCommitCount} locked P0–P9.05 rows carry rollback flag w/ commit`,
+    impact: 'Baseline stays immutable; P9.06+ extractor fixes nested-brace and rollback checks.'
+  },
+  {
+    label: 'Self-red-team blind spots & sycophancy risk',
+    anchor: `${p5.defects_fixed}/${p5.defects_found} defects caught by same-family agents (${p5.redteam_rounds} rounds)`,
+    impact: 'External human peer review and clean-room replication remain essential in P13.28.'
+  },
+  {
+    label: 'Phase 7 unlabeled Option-0 concordance gap',
+    anchor: `${p4.recommended_concordance_count}/${p4.decisions_logged_total} literal prefix vs ${p4.option0_concordance_count}/${p4.decisions_logged_total} Option-0 (${opt0Pct}%)`,
+    impact: 'Both figures reported; 10 Phase 7 rows omitted prefix without overrides.'
+  },
+  {
+    label: 'Initial Phase 12 freeze & unitemized historical count',
+    anchor: `P2-R3 lists 5 itemized / 10 total (+${p5.unitemized_historical_defects} med/low); P13 pending`,
+    impact: 'Unitemized P2-R3 count stays flagged honestly; final freeze refreshes in P13.28.'
+  }
+]
+
+const thesis = `Across 13 phases, ${methodology.meta.counts.sessions} hashed ticks built ${overview.populatedTables}/${overview.registeredTables} tables, ${p5.cells_audited.toLocaleString('en-US')} zero-gap cells, and ${p5.defects_fixed}/${p5.defects_found} fixes under zero-PII.`
+---
+
+<HudLayout
+  title={`${lens?.shortTitle ?? '15 Methodology'} · ${lens?.title ?? 'Research Operations & Telemetry'} — AI Research Observatory`}
+  description={lens?.hook ?? '7-pillar zero-PII crawl, PRISMA, decision, QA, and quota telemetry.'}
+  ringLabel={lens?.ringLabel ?? 'Ring M'}
+  activeTitle={lens?.shortTitle ?? '15 Methodology'}
+  totalRows={overview.totalRows}
+  lensCount={overview.lensCards.length}
+  searchIndex={searchIndex}
+>
+  <LensHeader
+    ringLabel={lens?.ringLabel ?? 'Ring M'}
+    title={lens?.title ?? 'Research Operations & Telemetry'}
+    thesis={thesis}
+    paper={lens?.paper ?? 'Paper XIII'}
+    views={['v_methodology_sessions', 'v_methodology_phase_metrics', 'v_methodology_quality_audits']}
+    status="live"
+    stepId="P12.16"
+  />
+
+  <LensKpiStrip items={kpis} />
+
+  <MethodologyHeroDeck client:load data={methodology} />
+
+  <MethodologyBelowFoldDeck client:visible data={methodology} />
+
+  <CounterEvidenceDrawer bullets={caveats} scopeNotice={methodology.meta.scopeNotice} />
+
+  <LensFooterNav prev={adjacent.prev} next={adjacent.next} />
+</HudLayout>

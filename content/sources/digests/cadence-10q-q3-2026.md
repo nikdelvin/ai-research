@@ -1,0 +1,36 @@
+# Cadence Design Systems, Inc. — Quarterly Report on Form 10-Q for Period Ended September 30, 2026 (Q3 2026)
+
+> **Provenance Notice**: Original factual analytical digest generated deterministically by `phase4-cards` (`storage_mode: structured_digest_only`). Contains strictly bibliographic metadata, provenance status, and cross-referenced canonical observations — zero copied copyrighted prose.
+
+## Source Metadata
+
+| Field | Value |
+| :--- | :--- |
+| **Source ID** | `src-cadence-10q-q3-2026` |
+| **Kind** | `sec_filing` |
+| **Authors / Organization** | Cadence Design Systems, Inc. (SEC EDGAR CIK 0000813672) |
+| **Published** | `2026-10-28` |
+| **Captured** | `2026-12-26T08:36:00Z` |
+| **Canonical URL** | https://www.sec.gov/Archives/edgar/data/813672/000081367226000121/cdns-20260930.htm |
+| **License SPDX** | `All-Rights-Reserved` |
+| **Storage Mode** | `structured_digest_only` |
+| **Content SHA-256** | `2cab467df1251492667098573d5a4e781221830b527bf6a35b30b4e87787be2d` |
+| **Capture Verification** | Verified against cached raw artifact SHA-256. |
+| **Citations / Velocity** | N/A (non-paper or unindexed) |
+
+## Linked Canonical Observations
+
+- **Total Linked Rows**: `3` (synthesis_findings: `1`, cross_ring_mechanisms: `1`, supply_chokepoints: `1`)
+
+### Paper X Synthesis Findings (`synthesis_findings`)
+
+- `find-us-design-quartz-power-chokepoint-funnel-and-asic-grid-divergence-2026` (`P4.07`, `E4_EMPIRICAL_FORENSIC`): US Design, Optics, Spruce Pine Quartz & Power-Delivery Monopolies Funnel Both GPUs and Custom ASICs Into Sold-Out 2029-2031+ Grid Queues
+
+### Cross-Ring Feedback Mechanisms (`cross_ring_mechanisms`)
+
+- `mech-spof-geopolitics-vs-defense-floor` (`empirically_observed`): Hardware Supply-Chain SPOF Concentration vs. Sovereign Defense Floor Underwriting
+
+### Hardware Supply-Chain Chokepoints (`supply_chokepoints`)
+
+- `us-eda-software` (`eda_software`, top-country share `80%`): Leading-Edge Electronic Design Automation (EDA) Software Triopoly
+

@@ -1,0 +1,68 @@
+{
+  "round": 2,
+  "recorded_at": "2026-12-29T06:13:00.000Z",
+  "checks_run": [
+    "V01-ci-full",
+    "V02-offline-adapter-replay",
+    "V03-all-epistemic-inventories-zero-gap",
+    "V04-sqlite-integrity",
+    "V05-sql-views-and-fts5",
+    "V06-zero-orphan-source-md",
+    "V07-zero-broken-relative-links",
+    "V08-zero-encoding-and-control-chars",
+    "V09-sha-and-provenance-hygiene",
+    "V10-zero-unlinked-digests",
+    "V11-workspace-and-secret-hygiene",
+    "V12-fair-and-doc-version-sync",
+    "L4-adapter-schema-and-validator-edges",
+    "L5-adversarial-epistemic-and-statistical-stress"
+  ],
+  "lenses_run": [
+    "L4-adapter-schema-and-validator-edges",
+    "L5-adversarial-epistemic-and-statistical-stress"
+  ],
+  "defects_found_count": 4,
+  "defects": [
+    {
+      "id": "D1",
+      "severity": "HIGH",
+      "category": "preserve_enrichments_license_spdx_clobber",
+      "file": "packages/pipeline/src/staging.ts",
+      "detail": "preserveCanonicalSourceEnrichments() (lines 261-329) preserves storage_mode='full_markdown_snapshot' and local_path when an upstream adapter re-emits a canonical source with fallback license_spdx='All-Rights-Reserved-Metadata-Only', yet silently overwrites license_spdx to 'All-Rights-Reserved-Metadata-Only'. Confirmed live on src-p6w1-github-openpi (Apache-2.0 -> ARR while keeping full_markdown_snapshot, violating Pass 4a/4aw) and normalized Phase 6 rows (e.g., CC-BY-SA-4.0 -> ARR).",
+      "proposed_fix": "Import isPermissiveSnapshotLicense in packages/pipeline/src/staging.ts and preserve canonical non-fallback prev.license_spdx when incoming next.license_spdx === 'All-Rights-Reserved-Metadata-Only' or when next.storage_mode === 'full_markdown_snapshot' and !isPermissiveSnapshotLicense(next.license_spdx) while isPermissiveSnapshotLicense(prev.license_spdx), while allowing explicit non-fallback updates (e.g. MIT -> Apache-2.0). Add regression tests in packages/pipeline/test/phase6-cards.test.ts.",
+      "fixed": false,
+      "root_cause_fix": null
+    },
+    {
+      "id": "D2",
+      "severity": "HIGH",
+      "category": "agency_structure_hardcoded_verdicts_and_robotics_string",
+      "file": "packages/cli/src/agency-structure.ts",
+      "detail": "analyzeAgencyStructure() hardcodes all four hypothesis verdict literals (H1='supported', H2='mixed_conditional', H3='supported', H4='supported' at lines 900, 914, 927, 941) and hardcodes 'Western humanoids 100–1,000 vs Proteus 200,000 / FANUC 110,000' at line 931. Feeding a falsified/empty SQLite DB (NVIDIA 30% H100-eq share, DeepSeek 0% open-weight, 0 deals, 0 robots) still returned supported/mixed_conditional/supported/supported.",
+      "proposed_fix": "Replace H1-H4 hardcoded verdicts with deterministic metric-driven rules aligned with agency-vs-structure-synthesis.md §6 thresholds (returning 'refuted' when falsified or empty), derive the line 931 robotics summary string dynamically from robMap (falling back to 'n/a'), and add adversarial falsification & empty-DB regression tests in packages/cli/test/agency-structure.test.ts while verifying live DB retains H1=supported, H2=mixed_conditional, H3=supported, H4=supported.",
+      "fixed": false,
+      "root_cause_fix": null
+    },
+    {
+      "id": "D3",
+      "severity": "MEDIUM",
+      "category": "reconsolidation_self_hub_confounding_and_stance_shifts_sql_note",
+      "file": "packages/cli/src/people-network.ts",
+      "detail": "(1) In people-network.ts, 6 of the 27 distinctSplinterOrChallengedIds (andy-jassy, cc-wei, christophe-fouquet, mark-zuckerberg, satya-nadella, sundar-pichai) are themselves in CAPITAL_AND_SPOF_HUBS (incl. 2 alliance CEO handoffs: cc-wei, christophe-fouquet), accounting for 6/13 1-hop re-couplings (13/27=48.1% broad vs 7/19=36.8% strict non-hub splinter principals). (2) stance-shifts.ts:508 omits CASE WHEN period_kind='quarterly' THEN 0 ELSE 1 END ASC tie-breaking used in agency-structure.ts:506 & db-builder.ts:3902. (3) stance-shifts.ts:638 inaccurately says 'tesla and xai are mapped directly' despite 0 key_figures having primary_org_id='xai' (xai's 8 claim_audits are excluded because elon-musk's primary_org_id is 'tesla').",
+      "proposed_fix": "Preserve backward-compatible reconsolidationMetrics fields (13/27=48.1%) in people-network.ts and add additive sensitivity fields (selfHubTargetIds, strictNonHubSplinterIds, strictNonHubRecoupledWithin1HopCount, strictNonHubRecoupledWithin2HopsCount, strictNonHubRecoupledWithin2HopsPct=36.8), surfacing strict sensitivity in H2 and content/people/mentor-lineages-and-lab-schisms.md §7. Add period_kind='quarterly' tie-break to stance-shifts.ts:508 and correct claimAuditMappingNote line 638 regarding xai. Lock both with tests in people-network.test.ts and stance-shifts.test.ts.",
+      "fixed": false,
+      "root_cause_fix": null
+    },
+    {
+      "id": "D4",
+      "severity": "MEDIUM",
+      "category": "ring3b_monograph_pre_wave_internal_drift",
+      "file": "content/people/worldview-evolution-and-revealed-preferences.md",
+      "detail": "Six Ring 3B Markdown files retain superseded pre-Wave-1/2/4 counts and status text contradicting live SQLite (67,578 rows): worldview-evolution-and-revealed-preferences.md lines 110 (5/9=55.6% vs 5/10=50.0%), 115 (4/11=36.4% vs 4/16=25.0%), 138 (6 consistent, 3 evolved / 9 records vs 6 consistent, 4 evolved / 10 records); agency-vs-structure-synthesis.md lines 117 (21 vs 23 OpenAlex-cited papers), 188 ('Pre-Convergence Readiness Summary'), 215 ('Ready for Wave 4'); cohort-1-2:51, cohort-3-4:54, cohort-5-7:52 summary tables ('100% metadata_only' vs post-Wave-2 structured_digest_only); content/people/README.md lines 127/134 ('21' OpenAlex-cited papers omitting shared src-vla-arxiv-2410-24164 [4,964 cites] and src-paper-other-industry-pi0-5-pi-0-5 [3,256 cites]).",
+      "proposed_fix": "Synchronize all 6 Ring 3B Markdown files to live post-Wave-4 SQLite counts (preserving dated historical ingest notes untouched and keeping data/ byte-untouched), add both missing shared VLA papers to content/people/README.md §6 (23 total), and add regression assertions in packages/cli/test/pipeline.test.ts banning the superseded internal strings.",
+      "fixed": false,
+      "root_cause_fix": null
+    }
+  ],
+  "notes": "Phase 6 Red-Team R2 read-only hostile audit (V01-V12 + orthogonal deep lenses L4/L5; 14 checks total) passed 12/12 core vectors and uncovered 4 defects (2 HIGH, 2 MEDIUM, 0 LOW) with zero canonical data/ mutations required. Handed off cleanly to isolated Tick 2 Fixer."
+}

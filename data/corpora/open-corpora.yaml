@@ -102,8 +102,151 @@
   org_id: eleutherai
   release_date: "2025-06-05"
   total_tokens_billions: 1800
-  raw_size_tb: 8.0
+  raw_size_tb: 7.558
   license_spdx: "CC-BY-4.0"
   primary_domains: ["open_licensed_web", "academic", "code", "public_domain_books", "government"]
   upstream_url: "https://huggingface.co/common-pile"
-  notes: "8TB strictly open-licensed/public-domain pretraining corpus anchoring CC-BY peS2o, public books, and permissive code."
+  notes: "7.56 TB raw (~1.8T raw est.) strictly open-licensed/public-domain corpus across 30 sources; drops to 1.84 TB / 463.6B filtered Comma tokens, upsampled up to 6x (1,034.4B Comma v0.1-1T) and 12x (Comma v0.1-2T)."
+
+- id: nemotron-cc
+  name: "Nemotron-CC (Real + Synthetic Common Crawl)"
+  org_id: nvidia
+  release_date: "2024-12-03"
+  total_tokens_billions: 6249.1
+  raw_size_tb: 28.0
+  license_spdx: "ODC-BY-1.0"
+  primary_domains: ["web", "synthetic_rewrites", "educational_web"]
+  upstream_url: "https://arxiv.org/abs/2412.02595"
+  notes: "6.3T-token hybrid Wave 1->2 corpus combining 4.38T globally fuzzy-deduplicated Common Crawl tokens (5 quality tiers) with 1.87T synthetic LLM rewrites across 6 prompt templates; audits cross-snapshot duplication in FineWeb-Edu and DCLM."
+
+- id: olmo2-dolmino
+  name: "OLMo 2 Mix 1124 & Dolmino Mid-Training Mix"
+  org_id: allenai
+  release_date: "2024-12-31"
+  total_tokens_billions: 3900
+  raw_size_tb: 22.38
+  license_spdx: "ODC-BY-1.0"
+  primary_domains: ["web", "code", "academic", "math", "synthetic_math"]
+  upstream_url: "https://arxiv.org/abs/2501.00656"
+  notes: "Two-stage open training recipe: 3.90T OLMo 2 1124 web/code/STEM pretraining mix plus 843.3B Dolmino high-quality & synthetic-math mid-training pool annealed into 50B/100B/300B stages with up to 4x upsampling."
+
+- id: c4
+  name: "C4 (Colossal Clean Crawled Corpus)"
+  org_id: google-deepmind
+  release_date: "2019-10-23"
+  total_tokens_billions: 156
+  raw_size_tb: 0.305
+  license_spdx: "ODC-BY-1.0"
+  primary_domains: ["web"]
+  upstream_url: "https://huggingface.co/datasets/allenai/c4"
+  notes: "Google T5 foundational Common Crawl clean English corpus (305 GB / 156B tokens clean en; 2.3 TB en.noclean; 9.7 TB multilingual mC4 across 108 languages)."
+
+- id: roots
+  name: "BigScience ROOTS Corpus"
+  org_id: bigscience
+  release_date: "2022-07-06"
+  total_tokens_billions: 350
+  raw_size_tb: 1.614
+  license_spdx: "BigScience-ROOTS-1.0"
+  primary_domains: ["multilingual_web", "academic", "code", "books"]
+  upstream_url: "https://arxiv.org/abs/2303.03915"
+  notes: "1.61 TB multilingual open-science pretraining corpus for BLOOM-176B spanning 46 natural languages (English 30.0%, Simplified Chinese 16.2%, French 12.9%, Spanish 10.8%) plus 13 programming languages (10.8%)."
+
+- id: starcoderdata
+  name: "StarCoderData (The Stack v1.2 Filtered)"
+  org_id: bigcode
+  release_date: "2023-05-04"
+  total_tokens_billions: 250
+  raw_size_tb: 0.816
+  license_spdx: "Permissive-Code-Mix"
+  primary_domains: ["code", "issues", "commits", "notebooks"]
+  upstream_url: "https://arxiv.org/abs/2305.06161"
+  notes: "815.68 GB (~250B tokens, 305.9M files) permissive code corpus powering StarCoder-15.5B across 86 programming languages plus GitHub Issues (54.4 GB), Git Commits (64.0 GB), and Jupyter Notebooks (13.1 GB)."
+
+- id: refinedweb
+  name: "Falcon RefinedWeb"
+  org_id: tii
+  release_date: "2023-06-01"
+  total_tokens_billions: 600
+  raw_size_tb: 2.767
+  license_spdx: "ODC-BY-1.0"
+  primary_domains: ["web"]
+  upstream_url: "https://huggingface.co/datasets/tiiuae/falcon-refinedweb"
+  notes: "5T-token internal TII Common Crawl pipeline with 600B-token public extract (2.77 TB unpacked, 968M docs) demonstrating web-only stringent filtering rivals curated mixes."
+
+- id: slimpajama-627b
+  name: "SlimPajama-627B"
+  org_id: cerebras
+  release_date: "2023-06-15"
+  total_tokens_billions: 627
+  raw_size_tb: 0.895
+  license_spdx: "Apache-2.0"
+  primary_domains: ["web", "code", "academic", "books", "qa"]
+  upstream_url: "https://arxiv.org/abs/2309.10818"
+  notes: "Global MinHashLSH-deduplicated cleaning of RedPajama-1T removing 49.60% duplicate bytes across 7 domains (CommonCrawl 52.2%, C4 26.7%, GitHub 5.2%, ArXiv 4.6%, Books 4.2%, Wikipedia 3.8%, StackExchange 3.3%)."
+
+- id: openwebmath
+  name: "OpenWebMath"
+  org_id: other-academic
+  release_date: "2023-10-10"
+  total_tokens_billions: 14.7
+  raw_size_tb: 0.057
+  license_spdx: "ODC-BY-1.0"
+  primary_domains: ["math", "physics", "educational_web"]
+  upstream_url: "https://huggingface.co/datasets/open-web-math/open-web-math"
+  notes: "14.7B tokens (6.32M docs, 56.65 GB) of LaTeX/MathJax web text extracted from >200B Common Crawl HTML pages across >130k domains (StackExchange 9.55%, Nature 3.14%, PhysicsForums 2.38%)."
+
+- id: proof-pile-2
+  name: "Proof-Pile-2 (Llemma Math Corpus)"
+  org_id: eleutherai
+  release_date: "2023-10-16"
+  total_tokens_billions: 55
+  raw_size_tb: 0.21
+  license_spdx: "Permissive-Math-Mix"
+  primary_domains: ["math", "formal_proofs", "academic", "code"]
+  upstream_url: "https://huggingface.co/datasets/EleutherAI/proof-pile-2"
+  notes: "55B-token mathematical & formal-proof pretraining mixture for Llemma-7B/34B uniting RedPajama arXiv (29B), OpenWebMath (15B), and 17-language AlgebraicStack (11B incl. Python, Isabelle, Lean, Coq, C++, Fortran)."
+
+- id: txt360
+  name: "TxT360 (LLM360 Pretraining Blend)"
+  org_id: llm360
+  release_date: "2024-10-01"
+  total_tokens_billions: 5083.11
+  raw_size_tb: 10.357
+  license_spdx: "ODC-BY-1.0"
+  primary_domains: ["web", "academic", "legal", "patents", "qa", "math"]
+  upstream_url: "https://huggingface.co/datasets/LLM360/TxT360"
+  notes: "5.08T-token (5,083.11B exact Table 2 sum; 10.36 TB; ODC-BY-1.0) fully open pretraining corpus spanning 99 Common Crawl snapshots (4.83T) plus 10 curated non-web domains (Papers 154.96B, Wikipedia 35.98B, StackExchange 27.76B, FreeLaw 16.7B, DM Math 5.23B, USPTO 4.95B, PG-19, Europarl)."
+
+- id: finemath
+  name: "FineMath & InfiMM-WebMath (3+ / 4+)"
+  org_id: huggingface
+  release_date: "2025-02-04"
+  total_tokens_billions: 54.5
+  raw_size_tb: 0.234
+  license_spdx: "ODC-BY-1.0"
+  primary_domains: ["math", "educational_web"]
+  upstream_url: "https://huggingface.co/datasets/HuggingFaceTB/finemath"
+  notes: "54.5B tokens (35.3M docs, 234.3 GB) of Llama-3.1-70B-classifier-filtered step-by-step mathematical reasoning from Common Crawl (FineMath-3+ 34B, InfiMM-WebMath-3+ 20.5B; high-precision 4+ subsets 9.6B & 8.5B) powering SmolLM2."
+
+- id: finepdfs
+  name: "FinePDFs"
+  org_id: huggingface
+  release_date: "2025-09-01"
+  total_tokens_billions: 2918.79
+  raw_size_tb: 3.65
+  license_spdx: "ODC-BY-1.0"
+  primary_domains: ["pdfs", "multilingual_documents", "academic", "government"]
+  upstream_url: "https://huggingface.co/datasets/HuggingFaceFW/finepdfs"
+  notes: "2.92T tokens (475.0M PDF documents, 3.65 TB across 1,733 languages; English 1,190.65B = 40.79%) unlocking non-HTML institutional, technical, and archival PDF documents at pretraining scale."
+
+- id: pleias-common-corpus
+  name: "Pleias Common Corpus"
+  org_id: pleias
+  release_date: "2025-06-01"
+  total_tokens_billions: 2267.07
+  raw_size_tb: 9.1
+  license_spdx: "CC-BY-4.0"
+  primary_domains: ["open_licensed_web", "cultural_heritage", "government", "academic", "code", "semantic"]
+  upstream_url: "https://huggingface.co/datasets/PleIAs/common_corpus"
+  notes: "2.27T-token (ICLR 2026 Oral) fully open-licensed & public-domain multilingual corpus spanning 6 traceable collections: OpenCulture (967.0B), OpenGovernment (579.2B), OpenSource (283.2B), OpenScience (281.2B), OpenWeb (88.5B), and OpenSemantic (68.0B)."

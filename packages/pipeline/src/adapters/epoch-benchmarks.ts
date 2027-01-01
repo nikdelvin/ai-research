@@ -152,6 +152,15 @@ export const inferEpochReasoningEffort = (params: {
     if (/^(low|minimal|4k|2k|1k)$/.test(explicit)) return 'low'
     if (/^(none|no[\s_-]?thinking|off)$/.test(explicit)) return 'none'
   }
+  const parenMatch = params.modelVersion.match(/\((\d+)k\s+thinking\)/i)
+  if (parenMatch?.[1]) {
+    const budgetK = Number(parenMatch[1])
+    if (budgetK >= 120) return 'max'
+    if (budgetK >= 48) return 'xhigh'
+    if (budgetK >= 23) return 'high'
+    if (budgetK >= 8) return 'medium'
+    if (budgetK >= 1) return 'low'
+  }
   const suffixMatch = params.modelVersion.trim().match(/_([^_]+)$/)
   const suffix = suffixMatch?.[1]?.toLowerCase() ?? ''
   if (!suffix) return null
@@ -186,8 +195,14 @@ export const inferEpochReasoningEffort = (params: {
   return null
 }
 
+const NEGATIVE_THINKING_RE =
+  /(?:no[\s_-]+thinking|non[\s_-]+thinking|unknown[\s_-]+thinking|non[\s_-]+reasoning|_none$|_unknown$)/i
+const EXPLICIT_THINKING_MV_RE = /(?:_thinking|-thinking|-reasoner|-reasoning|deep-think)(?:$|-|_|\s)/i
+const EXPLICIT_THINKING_DISPLAY_RE = /\((?:default\s+)?thinking(?:\b|;|\))/i
+
 export const inferElicitationMode = (params: {
   readonly modelVersion: string
+  readonly displayName?: string
   readonly reasoningEffort?: string
   readonly harnessOrAgent?: string
   readonly shots?: string
@@ -207,6 +222,14 @@ export const inferElicitationMode = (params: {
   const shotsNum = parseFiniteNumber(params.shots)
   if (shotsNum !== null && shotsNum > 0) {
     return 'few_shot'
+  }
+  const combined = `${params.modelVersion} ${params.displayName ?? ''}`
+  if (
+    !NEGATIVE_THINKING_RE.test(combined) &&
+    (EXPLICIT_THINKING_MV_RE.test(params.modelVersion) ||
+      (params.displayName !== undefined && EXPLICIT_THINKING_DISPLAY_RE.test(params.displayName)))
+  ) {
+    return 'cot'
   }
   return 'zero_shot'
 }
@@ -307,6 +330,7 @@ const computeCiBounds = (
 
 interface ModelMetaInfo {
   readonly modelName: string
+  readonly displayName: string
   readonly org: string
   readonly date: string
   readonly accessibility: string
@@ -393,6 +417,7 @@ export const createEpochBenchmarksAdapter = (urls: EpochBenchmarksUrls = {}): Sy
         if (modelName.length === 0) continue
         const info: ModelMetaInfo = {
           modelName,
+          displayName: (r['Display name'] ?? '').trim(),
           org: (r.Organization ?? '').trim(),
           date: (r.date ?? '').trim(),
           accessibility: (r['Model accessibility'] ?? '').trim()
@@ -408,6 +433,7 @@ export const createEpochBenchmarksAdapter = (urls: EpochBenchmarksUrls = {}): Sy
         if (mv.length === 0 || modelName.length === 0) continue
         const info: ModelMetaInfo = {
           modelName,
+          displayName: display,
           org: (r.organization ?? '').trim(),
           date: (r.date ?? '').trim(),
           accessibility: (r.accessibility ?? '').trim()
@@ -419,14 +445,19 @@ export const createEpochBenchmarksAdapter = (urls: EpochBenchmarksUrls = {}): Sy
       }
 
       // Track existing canonical models so we NEVER overwrite richer P2.02 metadata
-      const existingCanonicalModelIds = new Set<string>([
-        ...loadCanonicalTable(ctx.rootDir, 'models')
-          .map((r) => r.id)
-          .filter((id): id is string => typeof id === 'string'),
+      const modelReleaseById = new Map<string, string>()
+      const existingCanonicalModelIds = new Set<string>()
+      for (const r of [
+        ...loadCanonicalTable(ctx.rootDir, 'models'),
         ...loadCanonicalTable(ctx.rootDir, 'models_tier2')
-          .map((r) => r.id)
-          .filter((id): id is string => typeof id === 'string')
-      ])
+      ]) {
+        if (typeof r.id === 'string') {
+          existingCanonicalModelIds.add(r.id)
+          if (typeof r.release_date === 'string' && ISO_DATE_RE.test(r.release_date)) {
+            modelReleaseById.set(r.id, r.release_date)
+          }
+        }
+      }
 
       const newlyMintedModels: ModelRelease[] = []
       const newAliases: EntityAlias[] = []
@@ -636,12 +667,15 @@ export const createEpochBenchmarksAdapter = (urls: EpochBenchmarksUrls = {}): Sy
           const fallbackModelName =
             mvInfo?.modelName ?? mv.replace(/_(low|medium|med|high|xhigh|max|none|minimal)$/i, '')
           const fallbackDate = (row['Release date'] ?? '').trim()
-          const canonicalModelId = resolveOrAutoMintModel(
-            fallbackModelName,
-            mvInfo?.org || row.Organization || '',
-            mvInfo?.date || fallbackDate,
-            mvInfo?.accessibility || ''
-          )
+          const mvOverrideHit = mv.length > 0 ? ctx.aliases.lookup('model', 'epoch-benchmarks', mv) : null
+          const canonicalModelId = mvOverrideHit?.resolved
+            ? mvOverrideHit.canonicalId
+            : resolveOrAutoMintModel(
+                fallbackModelName,
+                mvInfo?.org || row.Organization || '',
+                mvInfo?.date || fallbackDate,
+                mvInfo?.accessibility || ''
+              )
 
           if (!canonicalModelId) {
             ctx.prisma.recordScreened(1)
@@ -667,7 +701,7 @@ export const createEpochBenchmarksAdapter = (urls: EpochBenchmarksUrls = {}): Sy
             benchIntro,
             capturedDate
           )
-          const elicitationMode = inferElicitationMode({ modelVersion: mv })
+          const elicitationMode = inferElicitationMode({ modelVersion: mv, displayName: mvInfo?.displayName })
           const reasoningEffort = inferEpochReasoningEffort({ modelVersion: mv })
 
           evals.push({
@@ -725,7 +759,10 @@ export const createEpochBenchmarksAdapter = (urls: EpochBenchmarksUrls = {}): Sy
 
         const modelName = (row.Model ?? row.model ?? '').trim()
         const fallbackDate = (row.date ?? rawRow?.['Release date'] ?? '').trim()
-        const canonicalModelId = resolveOrAutoMintModel(modelName, rawRow?.Organization ?? '', fallbackDate, '')
+        const mvOverrideHit = mv.length > 0 ? ctx.aliases.lookup('model', 'epoch-benchmarks', mv) : null
+        const canonicalModelId = mvOverrideHit?.resolved
+          ? mvOverrideHit.canonicalId
+          : resolveOrAutoMintModel(modelName, rawRow?.Organization ?? '', fallbackDate, '')
         if (!canonicalModelId) {
           ctx.prisma.recordScreened(1)
           ctx.prisma.recordExcluded('unresolved_entity', 1)
@@ -746,8 +783,10 @@ export const createEpochBenchmarksAdapter = (urls: EpochBenchmarksUrls = {}): Sy
         const sourceType = classifyEpochSourceType(sourceFile, rawSource)
         const harnessName = inferHarnessName({ sourceFile, rawRow, sourceType })
         const rawEffort = rawRow?.['Reasoning effort'] ?? rawRow?.['Reasoning level']
+        const mvInfo = mv.length > 0 ? metaByModelVersion.get(mv) : undefined
         const elicitationMode = inferElicitationMode({
           modelVersion: mv,
+          displayName: mvInfo?.displayName,
           reasoningEffort: rawEffort,
           harnessOrAgent: rawRow?.Agent ?? rawRow?.Harness ?? rawRow?.Scaffold,
           shots: rawRow?.Shots
@@ -757,7 +796,10 @@ export const createEpochBenchmarksAdapter = (urls: EpochBenchmarksUrls = {}): Sy
         const scorePct = round2(Math.min(100, Math.max(0, perf * 100)))
         const { ciLow, ciHigh } = computeCiBounds(scorePct, rawRow)
         const benchIntro = benchIntroById.get(mapping.id) ?? null
-        const observedAt = extractObservedDate(rawRow, fallbackDate || capturedDate, benchIntro, capturedDate)
+        const rawObservedAt = extractObservedDate(rawRow, fallbackDate || capturedDate, benchIntro, capturedDate)
+        const overrideReleaseDate = mvOverrideHit?.resolved ? modelReleaseById.get(canonicalModelId) : undefined
+        const observedAt =
+          overrideReleaseDate && rawObservedAt < overrideReleaseDate ? overrideReleaseDate : rawObservedAt
         const costPerTask =
           parseNonNegativeNumber(rawRow?.['Cost per task']) ?? parseNonNegativeNumber(rawRow?.['Cost per run'])
         const tokensPerTaskRaw = parseNonNegativeNumber(rawRow?.['Tokens per task'])

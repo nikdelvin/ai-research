@@ -11,7 +11,7 @@
   name: "Anthropic"
   org_type: frontier_lab
   country_iso2: US
-  sec_cik: null
+  sec_cik: "0002130357"
   founded_year: 2021
   official_urls:
     - "https://www.anthropic.com"
@@ -209,7 +209,7 @@
   name: "CoreWeave"
   org_type: hyperscaler
   country_iso2: US
-  sec_cik: null
+  sec_cik: "0001769628"
   founded_year: 2017
   official_urls:
     - "https://www.coreweave.com"
@@ -731,7 +731,7 @@
   name: "Agility Robotics"
   org_type: robotics_oem
   country_iso2: US
-  sec_cik: null
+  sec_cik: "0002074973"
   founded_year: 2015
   official_urls:
     - "https://agilityrobotics.com"
@@ -853,3 +853,4380 @@
   founded_year: 1990
   official_urls:
     - "https://www.apollo.com"
+
+- id: bigscience
+  name: "BigScience Research Workshop"
+  org_type: open_collective
+  country_iso2: FR
+  sec_cik: null
+  founded_year: 2021
+  official_urls:
+    - "https://bigscience.huggingface.co"
+
+- id: llm360
+  name: "LLM360 (Petuum / MBZUAI)"
+  org_type: open_collective
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2023
+  official_urls:
+    - "https://www.llm360.ai"
+
+- id: pleias
+  name: "Pleias"
+  org_type: open_collective
+  country_iso2: FR
+  sec_cik: null
+  founded_year: 2024
+  official_urls:
+    - "https://pleias.fr"
+
+# Ring 2 — AI Infrastructure, Neocloud, Sovereign & Tenant Operators (P4.03 Epoch Data Centers)
+- id: nebius
+  name: "Nebius Group N.V."
+  org_type: hyperscaler
+  country_iso2: NL
+  sec_cik: "0001513845"
+  founded_year: 2024
+  official_urls:
+    - "https://nebius.com"
+
+- id: nscale
+  name: "Nscale"
+  org_type: hyperscaler
+  country_iso2: GB
+  sec_cik: null
+  founded_year: 2024
+  official_urls:
+    - "https://www.nscale.com"
+
+- id: g42
+  name: "G42"
+  org_type: sovereign
+  country_iso2: AE
+  sec_cik: null
+  founded_year: 2018
+  official_urls:
+    - "https://www.g42.ai"
+
+- id: core42
+  name: "Core42 (G42)"
+  org_type: sovereign
+  country_iso2: AE
+  sec_cik: null
+  founded_year: 2023
+  official_urls:
+    - "https://www.core42.ai"
+
+- id: ai-xpv-platform
+  name: "AI XPV Platform"
+  org_type: capital_investor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2025
+  official_urls:
+    - "https://www.apollo.com/insights-news/pressreleases/2026/06/apollo-leads-35-billion-capital-solution-for-broadcom-ai-xpv-platform-in-partnership-with-blackstone-and-leading-global-banks-3308896"
+
+- id: cipher-mining
+  name: "Cipher Mining Inc."
+  org_type: hyperscaler
+  country_iso2: US
+  sec_cik: "0001819989"
+  founded_year: 2021
+  official_urls:
+    - "https://www.ciphermining.com"
+
+- id: firmus
+  name: "Firmus Technologies"
+  org_type: hyperscaler
+  country_iso2: AU
+  sec_cik: null
+  founded_year: 2019
+  official_urls:
+    - "https://firmus.co"
+
+- id: china-mobile
+  name: "China Mobile Limited"
+  org_type: hyperscaler
+  country_iso2: CN
+  sec_cik: null
+  founded_year: 1997
+  official_urls:
+    - "https://www.chinamobileltd.com"
+
+- id: china-unicom
+  name: "China Unicom"
+  org_type: hyperscaler
+  country_iso2: CN
+  sec_cik: null
+  founded_year: 1994
+  official_urls:
+    - "https://www.chinaunicom.com.hk"
+
+- id: reflection-ai
+  name: "Reflection AI"
+  org_type: frontier_lab
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2024
+  official_urls:
+    - "https://reflection.ai"
+
+# Ring 2 — AI Accelerator Designers (P4.04 Epoch AI Chip Sales)
+- id: cambricon
+  name: "Cambricon Technologies Corporation Limited"
+  org_type: chipmaker
+  country_iso2: CN
+  sec_cik: null
+  founded_year: 2016
+  official_urls:
+    - "https://www.cambricon.com"
+
+# Ring 3 — European EUV Lithography & Optical Monopolies (P4.05)
+- id: carl-zeiss-smt
+  name: "Carl Zeiss SMT GmbH"
+  org_type: chipmaker
+  country_iso2: DE
+  sec_cik: null
+  founded_year: 2001
+  official_urls:
+    - "https://www.zeiss.com/semiconductor-manufacturing-technology"
+
+- id: trumpf
+  name: "TRUMPF SE + Co. KG"
+  org_type: chipmaker
+  country_iso2: DE
+  sec_cik: null
+  founded_year: 1923
+  official_urls:
+    - "https://www.trumpf.com"
+
+# Ring 3 — East-Asian Foundry, Substrate, Wafer/Resist, Inspection & HBM Monopolies (P4.06)
+- id: ajinomoto
+  name: "Ajinomoto Co., Inc."
+  org_type: chipmaker
+  country_iso2: JP
+  sec_cik: null
+  founded_year: 1909
+  official_urls:
+    - "https://www.ajinomoto.com"
+
+- id: ibiden
+  name: "IBIDEN Co., Ltd."
+  org_type: chipmaker
+  country_iso2: JP
+  sec_cik: null
+  founded_year: 1912
+  official_urls:
+    - "https://www.ibiden.com"
+
+- id: unimicron
+  name: "Unimicron Technology Corporation"
+  org_type: chipmaker
+  country_iso2: TW
+  sec_cik: null
+  founded_year: 1990
+  official_urls:
+    - "https://www.unimicron.com"
+
+- id: shinko-electric
+  name: "Shinko Electric Industries Co., Ltd."
+  org_type: chipmaker
+  country_iso2: JP
+  sec_cik: null
+  founded_year: 1946
+  official_urls:
+    - "https://www.shinko.co.jp"
+
+- id: shin-etsu
+  name: "Shin-Etsu Chemical Co., Ltd."
+  org_type: chipmaker
+  country_iso2: JP
+  sec_cik: null
+  founded_year: 1926
+  official_urls:
+    - "https://www.shinetsu.co.jp"
+
+- id: sumco
+  name: "SUMCO Corporation"
+  org_type: chipmaker
+  country_iso2: JP
+  sec_cik: null
+  founded_year: 1999
+  official_urls:
+    - "https://www.sumcosi.com"
+
+- id: jsr
+  name: "JSR Corporation"
+  org_type: chipmaker
+  country_iso2: JP
+  sec_cik: null
+  founded_year: 1957
+  official_urls:
+    - "https://www.jsr.co.jp"
+
+- id: tokyo-ohka-kogyo
+  name: "Tokyo Ohka Kogyo Co., Ltd. (TOK)"
+  org_type: chipmaker
+  country_iso2: JP
+  sec_cik: null
+  founded_year: 1940
+  official_urls:
+    - "https://www.tok.co.jp"
+
+- id: fujifilm
+  name: "FUJIFILM Holdings Corporation"
+  org_type: chipmaker
+  country_iso2: JP
+  sec_cik: null
+  founded_year: 1934
+  official_urls:
+    - "https://holdings.fujifilm.com"
+
+- id: lasertec
+  name: "Lasertec Corporation"
+  org_type: chipmaker
+  country_iso2: JP
+  sec_cik: null
+  founded_year: 1960
+  official_urls:
+    - "https://www.lasertec.co.jp"
+
+- id: sk-hynix
+  name: "SK hynix Inc."
+  org_type: chipmaker
+  country_iso2: KR
+  sec_cik: null
+  founded_year: 1983
+  official_urls:
+    - "https://www.skhynix.com"
+
+- id: samsung-electronics
+  name: "Samsung Electronics Co., Ltd."
+  org_type: chipmaker
+  country_iso2: KR
+  sec_cik: null
+  founded_year: 1969
+  official_urls:
+    - "https://www.samsung.com/semiconductor"
+
+- id: micron
+  name: "Micron Technology, Inc."
+  org_type: chipmaker
+  country_iso2: US
+  sec_cik: "0000723125"
+  founded_year: 1978
+  official_urls:
+    - "https://www.micron.com"
+
+# Ring 3 — US Design/Interconnect, Quartz & Industrial Power/Cooling Monopolies (P4.07)
+- id: synopsys
+  name: "Synopsys, Inc."
+  org_type: chipmaker
+  country_iso2: US
+  sec_cik: "0000883241"
+  founded_year: 1986
+  official_urls:
+    - "https://www.synopsys.com"
+
+- id: cadence
+  name: "Cadence Design Systems, Inc."
+  org_type: chipmaker
+  country_iso2: US
+  sec_cik: "0000813672"
+  founded_year: 1988
+  official_urls:
+    - "https://www.cadence.com"
+
+- id: siemens-eda
+  name: "Siemens EDA (Siemens Digital Industries Software)"
+  org_type: chipmaker
+  country_iso2: DE
+  sec_cik: null
+  founded_year: 1981
+  official_urls:
+    - "https://eda.sw.siemens.com"
+
+- id: coherent
+  name: "Coherent Corp."
+  org_type: chipmaker
+  country_iso2: US
+  sec_cik: "0000820318"
+  founded_year: 1971
+  official_urls:
+    - "https://www.coherent.com"
+
+- id: lumentum
+  name: "Lumentum Holdings Inc."
+  org_type: chipmaker
+  country_iso2: US
+  sec_cik: "0001633978"
+  founded_year: 2015
+  official_urls:
+    - "https://www.lumentum.com"
+
+- id: innolight
+  name: "Zhongji Innolight Co., Ltd."
+  org_type: chipmaker
+  country_iso2: CN
+  sec_cik: null
+  founded_year: 2008
+  official_urls:
+    - "https://www.innolight.com"
+
+- id: sibelco
+  name: "SCR-Sibelco NV"
+  org_type: industrial_supplier
+  country_iso2: BE
+  sec_cik: null
+  founded_year: 1872
+  official_urls:
+    - "https://www.sibelco.com"
+
+- id: the-quartz-corp
+  name: "The Quartz Corp"
+  org_type: industrial_supplier
+  country_iso2: NO
+  sec_cik: null
+  founded_year: 2011
+  official_urls:
+    - "https://www.thequartzcorp.com"
+
+- id: ge-vernova
+  name: "GE Vernova Inc."
+  org_type: industrial_supplier
+  country_iso2: US
+  sec_cik: "0001996810"
+  founded_year: 2024
+  official_urls:
+    - "https://www.gevernova.com"
+
+- id: siemens-energy
+  name: "Siemens Energy AG (rebranding to Omterra)"
+  org_type: industrial_supplier
+  country_iso2: DE
+  sec_cik: null
+  founded_year: 2020
+  official_urls:
+    - "https://www.omterra.com"
+
+- id: mitsubishi-heavy-industries
+  name: "Mitsubishi Heavy Industries, Ltd."
+  org_type: industrial_supplier
+  country_iso2: JP
+  sec_cik: null
+  founded_year: 1884
+  official_urls:
+    - "https://www.mhi.com"
+
+- id: hitachi-energy
+  name: "Hitachi Energy Ltd"
+  org_type: industrial_supplier
+  country_iso2: CH
+  sec_cik: null
+  founded_year: 2020
+  official_urls:
+    - "https://www.hitachienergy.com"
+
+- id: hd-hyundai-electric
+  name: "HD Hyundai Electric Co., Ltd."
+  org_type: industrial_supplier
+  country_iso2: KR
+  sec_cik: null
+  founded_year: 2017
+  official_urls:
+    - "https://www.hd-hyundaielectric.com"
+
+- id: nippon-steel
+  name: "Nippon Steel Corporation"
+  org_type: industrial_supplier
+  country_iso2: JP
+  sec_cik: null
+  founded_year: 1950
+  official_urls:
+    - "https://www.nipponsteel.com"
+
+- id: cleveland-cliffs
+  name: "Cleveland-Cliffs Inc."
+  org_type: industrial_supplier
+  country_iso2: US
+  sec_cik: "0000764065"
+  founded_year: 1847
+  official_urls:
+    - "https://www.clevelandcliffs.com"
+
+- id: vertiv
+  name: "Vertiv Holdings Co"
+  org_type: industrial_supplier
+  country_iso2: US
+  sec_cik: "0001674101"
+  founded_year: 2016
+  official_urls:
+    - "https://www.vertiv.com"
+
+- id: schneider-electric
+  name: "Schneider Electric SE"
+  org_type: industrial_supplier
+  country_iso2: FR
+  sec_cik: null
+  founded_year: 1836
+  official_urls:
+    - "https://www.se.com"
+
+- id: eaton
+  name: "Eaton Corporation plc"
+  org_type: industrial_supplier
+  country_iso2: IE
+  sec_cik: "0001551182"
+  founded_year: 1911
+  official_urls:
+    - "https://www.eaton.com"
+
+- id: delta-electronics
+  name: "Delta Electronics, Inc."
+  org_type: industrial_supplier
+  country_iso2: TW
+  sec_cik: null
+  founded_year: 1971
+  official_urls:
+    - "https://www.deltaww.com"
+
+# Ring 3 — Critical Minerals, Industrial Gases & Sovereign Reshoring Anchors (P4.08)
+- id: intel
+  name: "Intel Corporation"
+  org_type: chipmaker
+  country_iso2: US
+  sec_cik: "0000050863"
+  founded_year: 1968
+  official_urls:
+    - "https://www.intel.com"
+
+- id: amkor
+  name: "Amkor Technology, Inc."
+  org_type: chipmaker
+  country_iso2: US
+  sec_cik: "0001047127"
+  founded_year: 1968
+  official_urls:
+    - "https://amkor.com"
+
+- id: rapidus
+  name: "Rapidus Corporation"
+  org_type: chipmaker
+  country_iso2: JP
+  sec_cik: null
+  founded_year: 2022
+  official_urls:
+    - "https://www.rapidus.inc"
+
+- id: smic
+  name: "Semiconductor Manufacturing International Corporation (SMIC)"
+  org_type: chipmaker
+  country_iso2: CN
+  sec_cik: null
+  founded_year: 2000
+  official_urls:
+    - "https://www.smics.com"
+
+- id: cxmt
+  name: "ChangXin Memory Technologies, Inc. (CXMT)"
+  org_type: chipmaker
+  country_iso2: CN
+  sec_cik: null
+  founded_year: 2016
+  official_urls:
+    - "https://www.cxmt.com"
+
+- id: codelco
+  name: "Corporación Nacional del Cobre de Chile (Codelco)"
+  org_type: industrial_supplier
+  country_iso2: CL
+  sec_cik: null
+  founded_year: 1976
+  official_urls:
+    - "https://www.codelco.com"
+
+- id: freeport-mcmoran
+  name: "Freeport-McMoRan Inc."
+  org_type: industrial_supplier
+  country_iso2: US
+  sec_cik: "0000831259"
+  founded_year: 1987
+  official_urls:
+    - "https://www.fcx.com"
+
+- id: bhp
+  name: "BHP Group Limited"
+  org_type: industrial_supplier
+  country_iso2: AU
+  sec_cik: "0000811809"
+  founded_year: 1885
+  official_urls:
+    - "https://www.bhp.com"
+
+- id: jiangxi-copper
+  name: "Jiangxi Copper Company Limited"
+  org_type: industrial_supplier
+  country_iso2: CN
+  sec_cik: null
+  founded_year: 1979
+  official_urls:
+    - "https://www.jxcc.com"
+
+- id: air-liquide
+  name: "Air Liquide S.A."
+  org_type: industrial_supplier
+  country_iso2: FR
+  sec_cik: null
+  founded_year: 1902
+  official_urls:
+    - "https://www.airliquide.com"
+
+- id: linde
+  name: "Linde plc"
+  org_type: industrial_supplier
+  country_iso2: IE
+  sec_cik: "0001707925"
+  founded_year: 1879
+  official_urls:
+    - "https://www.linde.com"
+
+# Ring 3 — WFE Equipment & Memory Export-Control Targets (P4.09)
+- id: applied-materials
+  name: "Applied Materials, Inc."
+  org_type: chipmaker
+  country_iso2: US
+  sec_cik: "0000006951"
+  founded_year: 1967
+  official_urls:
+    - "https://www.appliedmaterials.com"
+
+- id: lam-research
+  name: "Lam Research Corporation"
+  org_type: chipmaker
+  country_iso2: US
+  sec_cik: "0000707549"
+  founded_year: 1980
+  official_urls:
+    - "https://www.lamresearch.com"
+
+- id: kla
+  name: "KLA Corporation"
+  org_type: chipmaker
+  country_iso2: US
+  sec_cik: "0000319201"
+  founded_year: 1975
+  official_urls:
+    - "https://www.kla.com"
+
+- id: tokyo-electron
+  name: "Tokyo Electron Limited (TEL)"
+  org_type: chipmaker
+  country_iso2: JP
+  sec_cik: null
+  founded_year: 1963
+  official_urls:
+    - "https://www.tel.com"
+
+- id: asm-international
+  name: "ASM International N.V."
+  org_type: chipmaker
+  country_iso2: NL
+  sec_cik: null
+  founded_year: 1968
+  official_urls:
+    - "https://www.asm.com"
+
+- id: ymtc
+  name: "Yangtze Memory Technologies Corp. (YMTC)"
+  org_type: chipmaker
+  country_iso2: CN
+  sec_cik: null
+  founded_year: 2016
+  official_urls:
+    - "https://www.ymtc.com"
+
+# Ring 2 — Structured Financing SPV, Private-Credit & Historical Telecom Benchmark Entities (P4.14)
+- id: sb-energy
+  name: "SB Energy Corp."
+  org_type: industrial_supplier
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2019
+  official_urls:
+    - "https://sbenergy.com"
+
+- id: crux-ai
+  name: "Crux AI"
+  org_type: frontier_lab
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2026
+  official_urls:
+    - "https://abc.xyz"
+
+- id: blackstone
+  name: "Blackstone Inc."
+  org_type: capital_investor
+  country_iso2: US
+  sec_cik: "0001393818"
+  founded_year: 1985
+  official_urls:
+    - "https://www.blackstone.com"
+
+- id: pimco
+  name: "Pacific Investment Management Company LLC (PIMCO)"
+  org_type: capital_investor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1971
+  official_urls:
+    - "https://www.pimco.com"
+
+- id: blackrock
+  name: "BlackRock, Inc."
+  org_type: capital_investor
+  country_iso2: US
+  sec_cik: "0002012383"
+  founded_year: 1988
+  official_urls:
+    - "https://www.blackrock.com"
+
+- id: magnetar
+  name: "Magnetar Capital"
+  org_type: capital_investor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2005
+  official_urls:
+    - "https://www.magnetar.com"
+
+- id: lucent-technologies
+  name: "Lucent Technologies Inc."
+  org_type: industrial_supplier
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1996
+  official_urls:
+    - "https://www.sec.gov/newsroom/press-releases/2004-67-lucent-settles-sec-enforcement-action-charging-company-11-billion-accounting-fraud"
+
+- id: nortel-networks
+  name: "Nortel Networks Corporation"
+  org_type: industrial_supplier
+  country_iso2: CA
+  sec_cik: null
+  founded_year: 1895
+  official_urls:
+    - "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-20333"
+
+- id: vast-ai
+  name: "Vast.ai, Inc."
+  org_type: hyperscaler
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2018
+  official_urls:
+    - "https://vast.ai"
+
+- id: runpod
+  name: "RunPod, Inc."
+  org_type: hyperscaler
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2022
+  official_urls:
+    - "https://www.runpod.io"
+
+- id: lambda
+  name: "Lambda, Inc."
+  org_type: hyperscaler
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2012
+  official_urls:
+    - "https://lambda.ai"
+
+- id: sf-compute
+  name: "San Francisco Compute Company"
+  org_type: hyperscaler
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2023
+  official_urls:
+    - "https://sfcompute.com"
+
+- id: silicon-data
+  name: "Silicon Data, Inc."
+  org_type: data_provider
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2024
+  official_urls:
+    - "https://www.silicondata.com"
+
+- id: kkr
+  name: "KKR & Co. Inc."
+  org_type: capital_investor
+  country_iso2: US
+  sec_cik: "0001404912"
+  founded_year: 1976
+  official_urls:
+    - "https://www.kkr.com"
+
+- id: mgx
+  name: "MGX"
+  org_type: capital_investor
+  country_iso2: AE
+  sec_cik: null
+  founded_year: 2024
+  official_urls:
+    - "https://www.mgx.ae"
+
+- id: cppib
+  name: "Canada Pension Plan Investment Board"
+  org_type: capital_investor
+  country_iso2: CA
+  sec_cik: null
+  founded_year: 1997
+  official_urls:
+    - "https://www.cppinvestments.com"
+
+- id: calpers
+  name: "California Public Employees' Retirement System"
+  org_type: capital_investor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1932
+  official_urls:
+    - "https://www.calpers.ca.gov"
+
+- id: crusoe
+  name: "Crusoe Energy Systems LLC"
+  org_type: hyperscaler
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2018
+  official_urls:
+    - "https://www.crusoe.ai"
+
+- id: aligned-data-centers
+  name: "Aligned Data Centers"
+  org_type: hyperscaler
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2013
+  official_urls:
+    - "https://aligneddc.com"
+
+- id: adept-ai
+  name: "Adept AI Labs, Inc."
+  org_type: frontier_lab
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2022
+  official_urls:
+    - "https://www.adept.ai"
+
+- id: scale-ai
+  name: "Scale AI, Inc."
+  org_type: data_provider
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2016
+  official_urls:
+    - "https://scale.com"
+
+- id: windsurf
+  name: "Windsurf (Exafunction, Inc.)"
+  org_type: frontier_lab
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2021
+  official_urls:
+    - "https://windsurf.com"
+
+- id: groq
+  name: "Groq, Inc."
+  org_type: chipmaker
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2016
+  official_urls:
+    - "https://groq.com"
+
+- id: poolside
+  name: "Poolside, Inc."
+  org_type: frontier_lab
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2023
+  official_urls:
+    - "https://poolside.ai"
+
+- id: covariant
+  name: "Covariant.ai, Inc."
+  org_type: robotics_oem
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2017
+  official_urls:
+    - "https://covariant.ai"
+
+- id: constellation-energy
+  name: "Constellation Energy Corporation"
+  org_type: industrial_supplier
+  country_iso2: US
+  sec_cik: "0001868275"
+  founded_year: 2022
+  official_urls:
+    - "https://www.constellationenergy.com"
+
+- id: talen-energy
+  name: "Talen Energy Corporation"
+  org_type: industrial_supplier
+  country_iso2: US
+  sec_cik: "0001622536"
+  founded_year: 2015
+  official_urls:
+    - "https://www.talenenergy.com"
+
+- id: entergy
+  name: "Entergy Corporation"
+  org_type: industrial_supplier
+  country_iso2: US
+  sec_cik: "0000065984"
+  founded_year: 1913
+  official_urls:
+    - "https://www.entergy.com"
+
+- id: vistra
+  name: "Vistra Corp."
+  org_type: industrial_supplier
+  country_iso2: US
+  sec_cik: "0001692819"
+  founded_year: 2016
+  official_urls:
+    - "https://www.vistracorp.com"
+
+- id: aep
+  name: "American Electric Power Company, Inc."
+  org_type: industrial_supplier
+  country_iso2: US
+  sec_cik: "0000004904"
+  founded_year: 1906
+  official_urls:
+    - "https://www.aep.com"
+
+- id: kairos-power
+  name: "Kairos Power LLC"
+  org_type: industrial_supplier
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2016
+  official_urls:
+    - "https://kairospower.com"
+
+- id: x-energy
+  name: "X-energy Reactor Company, LLC"
+  org_type: industrial_supplier
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2009
+  official_urls:
+    - "https://x-energy.com"
+
+- id: oklo
+  name: "Oklo Inc."
+  org_type: industrial_supplier
+  country_iso2: US
+  sec_cik: "0001849056"
+  founded_year: 2013
+  official_urls:
+    - "https://oklo.com"
+
+- id: humain
+  name: "HUMAIN (Saudi Public Investment Fund)"
+  org_type: sovereign
+  country_iso2: SA
+  sec_cik: null
+  founded_year: 2025
+  official_urls:
+    - "https://www.humain.com"
+
+- id: darpa
+  name: "Defense Advanced Research Projects Agency (DARPA)"
+  org_type: sovereign
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1958
+  official_urls:
+    - "https://www.darpa.mil"
+
+- id: cisa
+  name: "Cybersecurity and Infrastructure Security Agency (CISA)"
+  org_type: sovereign
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2018
+  official_urls:
+    - "https://www.cisa.gov"
+
+- id: nist
+  name: "National Institute of Standards and Technology (NIST)"
+  org_type: sovereign
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1901
+  official_urls:
+    - "https://www.nist.gov"
+
+- id: uk-aisi
+  name: "UK AI Security Institute (AISI)"
+  org_type: eval_org
+  country_iso2: GB
+  sec_cik: null
+  founded_year: 2023
+  official_urls:
+    - "https://www.aisi.gov.uk"
+
+- id: us-caisi
+  name: "U.S. Center for AI Standards and Innovation (CAISI)"
+  org_type: eval_org
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2025
+  official_urls:
+    - "https://www.nist.gov/caisi"
+
+- id: mitre
+  name: "The MITRE Corporation"
+  org_type: eval_org
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1958
+  official_urls:
+    - "https://www.mitre.org"
+
+- id: lloyds-of-london
+  name: "Lloyd's of London"
+  org_type: capital_investor
+  country_iso2: GB
+  sec_cik: null
+  founded_year: 1871
+  official_urls:
+    - "https://www.lloyds.com"
+
+- id: verizon
+  name: "Verizon Communications Inc. (DBIR)"
+  org_type: data_provider
+  country_iso2: US
+  sec_cik: "0000732712"
+  founded_year: 1983
+  official_urls:
+    - "https://www.verizon.com"
+
+- id: mandiant
+  name: "Mandiant (Google Cloud)"
+  org_type: data_provider
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2004
+  official_urls:
+    - "https://cloud.google.com/security/consulting/mandiant"
+
+- id: european-commission
+  name: "European Commission"
+  org_type: sovereign
+  country_iso2: EU
+  sec_cik: null
+  founded_year: 1958
+  official_urls:
+    - "https://commission.europa.eu"
+
+- id: us-sec
+  name: "U.S. Securities and Exchange Commission (SEC)"
+  org_type: sovereign
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1934
+  official_urls:
+    - "https://www.sec.gov"
+
+- id: us-white-house
+  name: "Executive Office of the President of the United States"
+  org_type: sovereign
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1939
+  official_urls:
+    - "https://www.whitehouse.gov"
+
+- id: owasp
+  name: "OWASP Foundation (GenAI Security Project)"
+  org_type: open_collective
+  country_iso2: GLOBAL
+  sec_cik: null
+  founded_year: 2001
+  official_urls:
+    - "https://genai.owasp.org"
+
+- id: eth-zurich
+  name: "ETH Zurich"
+  org_type: academic
+  country_iso2: CH
+  sec_cik: null
+  founded_year: 1855
+  official_urls:
+    - "https://ethz.ch"
+
+- id: alan-turing-institute
+  name: "The Alan Turing Institute"
+  org_type: academic
+  country_iso2: GB
+  sec_cik: null
+  founded_year: 2015
+  official_urls:
+    - "https://www.turing.ac.uk"
+
+- id: invariant-labs
+  name: "Invariant Labs"
+  org_type: eval_org
+  country_iso2: CH
+  sec_cik: null
+  founded_year: 2024
+  official_urls:
+    - "https://invariantlabs.ai"
+
+- id: jfrog
+  name: "JFrog Ltd."
+  org_type: data_provider
+  country_iso2: IL
+  sec_cik: null
+  founded_year: 2008
+  official_urls:
+    - "https://jfrog.com"
+
+- id: rand
+  name: "RAND Corporation"
+  org_type: eval_org
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1948
+  official_urls:
+    - "https://www.rand.org"
+
+- id: ntia
+  name: "National Telecommunications and Information Administration (NTIA)"
+  org_type: sovereign
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1978
+  official_urls:
+    - "https://www.ntia.gov"
+
+- id: princeton
+  name: "Princeton University"
+  org_type: academic
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1746
+  official_urls:
+    - "https://www.princeton.edu"
+
+- id: imperial-college
+  name: "Imperial College London"
+  org_type: academic
+  country_iso2: GB
+  sec_cik: null
+  founded_year: 1907
+  official_urls:
+    - "https://www.imperial.ac.uk"
+
+- id: cais
+  name: "Center for AI Safety (CAIS)"
+  org_type: eval_org
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2022
+  official_urls:
+    - "https://www.safe.ai"
+
+- id: ibbis
+  name: "International Biosecurity and Biosafety Initiative for Science (IBBIS)"
+  org_type: eval_org
+  country_iso2: CH
+  sec_cik: null
+  founded_year: 2024
+  official_urls:
+    - "https://ibbis.bio"
+
+- id: igsc
+  name: "International Gene Synthesis Consortium (IGSC)"
+  org_type: eval_org
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2009
+  official_urls:
+    - "https://genesynthesisconsortium.org"
+
+- id: nti
+  name: "Nuclear Threat Initiative (NTI)"
+  org_type: eval_org
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2001
+  official_urls:
+    - "https://www.nti.org"
+
+- id: securebio
+  name: "SecureBio"
+  org_type: eval_org
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2022
+  official_urls:
+    - "https://securebio.org"
+
+- id: futurehouse
+  name: "FutureHouse"
+  org_type: eval_org
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2023
+  official_urls:
+    - "https://www.futurehouse.org"
+
+- id: epfl
+  name: "École Polytechnique Fédérale de Lausanne (EPFL)"
+  org_type: academic
+  country_iso2: CH
+  sec_cik: null
+  founded_year: 1969
+  official_urls:
+    - "https://www.epfl.ch"
+
+- id: us-hhs
+  name: "U.S. Department of Health and Human Services (HHS / ASPR)"
+  org_type: sovereign
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1953
+  official_urls:
+    - "https://www.hhs.gov"
+
+- id: us-ostp
+  name: "White House Office of Science and Technology Policy (OSTP)"
+  org_type: sovereign
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1976
+  official_urls:
+    - "https://www.whitehouse.gov/ostp/"
+
+- id: california-legislature
+  name: "California State Legislature & Office of the Governor"
+  org_type: sovereign
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1850
+  official_urls:
+    - "https://www.gov.ca.gov"
+
+- id: apollo-research
+  name: "Apollo Research"
+  org_type: eval_org
+  country_iso2: GB
+  sec_cik: null
+  founded_year: 2023
+  official_urls:
+    - "https://www.apolloresearch.ai"
+
+- id: redwood-research
+  name: "Redwood Research"
+  org_type: eval_org
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2021
+  official_urls:
+    - "https://www.redwoodresearch.org"
+
+- id: palisade-research
+  name: "Palisade Research"
+  org_type: eval_org
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2023
+  official_urls:
+    - "https://palisaderesearch.org"
+
+- id: far-ai
+  name: "FAR.AI"
+  org_type: eval_org
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2022
+  official_urls:
+    - "https://far.ai"
+
+- id: fbi
+  name: "Federal Bureau of Investigation (FBI IC3)"
+  org_type: sovereign
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1908
+  official_urls:
+    - "https://www.ic3.gov"
+
+- id: ftc
+  name: "Federal Trade Commission (FTC)"
+  org_type: sovereign
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1914
+  official_urls:
+    - "https://www.ftc.gov"
+
+- id: fcc
+  name: "Federal Communications Commission (FCC)"
+  org_type: sovereign
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1934
+  official_urls:
+    - "https://www.fcc.gov"
+
+- id: us-congress
+  name: "United States Congress"
+  org_type: sovereign
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1789
+  official_urls:
+    - "https://www.govinfo.gov"
+
+- id: us-dod
+  name: "U.S. Department of Defense (DoD / CDAO)"
+  org_type: sovereign
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1947
+  official_urls:
+    - "https://www.defense.gov"
+
+- id: us-state-dept
+  name: "U.S. Department of State"
+  org_type: sovereign
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1789
+  official_urls:
+    - "https://www.state.gov"
+
+- id: china-cac
+  name: "Cyberspace Administration of China (CAC)"
+  org_type: sovereign
+  country_iso2: CN
+  sec_cik: null
+  founded_year: 2014
+  official_urls:
+    - "https://www.cac.gov.cn"
+
+- id: south-korea-msit
+  name: "South Korea Ministry of Science and ICT (MSIT)"
+  org_type: sovereign
+  country_iso2: KR
+  sec_cik: null
+  founded_year: 2017
+  official_urls:
+    - "https://elaw.klri.re.kr"
+
+- id: un-ga
+  name: "United Nations General Assembly"
+  org_type: sovereign
+  country_iso2: GLOBAL
+  sec_cik: null
+  founded_year: 1945
+  official_urls:
+    - "https://docs.un.org"
+
+- id: nato
+  name: "North Atlantic Treaty Organization (NATO)"
+  org_type: sovereign
+  country_iso2: BE
+  sec_cik: null
+  founded_year: 1949
+  official_urls:
+    - "https://www.nato.int"
+
+- id: icrc
+  name: "International Committee of the Red Cross (ICRC)"
+  org_type: eval_org
+  country_iso2: CH
+  sec_cik: null
+  founded_year: 1863
+  official_urls:
+    - "https://www.icrc.org"
+
+- id: sipri
+  name: "Stockholm International Peace Research Institute (SIPRI)"
+  org_type: eval_org
+  country_iso2: SE
+  sec_cik: null
+  founded_year: 1966
+  official_urls:
+    - "https://www.sipri.org"
+
+- id: csis
+  name: "Center for Strategic and International Studies (CSIS)"
+  org_type: eval_org
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1962
+  official_urls:
+    - "https://www.csis.org"
+
+- id: c2pa
+  name: "Coalition for Content Provenance and Authenticity (C2PA)"
+  org_type: open_collective
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2021
+  official_urls:
+    - "https://spec.c2pa.org"
+
+- id: fido-alliance
+  name: "FIDO Alliance"
+  org_type: open_collective
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2012
+  official_urls:
+    - "https://fidoalliance.org"
+
+- id: entrust
+  name: "Entrust Corporation"
+  org_type: industrial_supplier
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1969
+  official_urls:
+    - "https://www.entrust.com"
+
+- id: arup
+  name: "Arup Group Limited"
+  org_type: industrial_supplier
+  country_iso2: GB
+  sec_cik: null
+  founded_year: 1946
+  official_urls:
+    - "https://www.arup.com"
+
+- id: palantir
+  name: "Palantir Technologies Inc."
+  org_type: hyperscaler
+  country_iso2: US
+  sec_cik: "0001321655"
+  founded_year: 2003
+  official_urls:
+    - "https://investors.palantir.com"
+
+- id: harvard-university
+  name: "Harvard University"
+  org_type: academic
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1636
+  official_urls:
+    - "https://www.harvard.edu"
+
+- id: hong-kong-polyu
+  name: "The Hong Kong Polytechnic University (PolyU)"
+  org_type: academic
+  country_iso2: HK
+  sec_cik: null
+  founded_year: 1937
+  official_urls:
+    - "https://www.polyu.edu.hk"
+
+- id: case-western-reserve-university
+  name: "Case Western Reserve University"
+  org_type: academic
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1826
+  official_urls:
+    - "https://case.edu"
+
+- id: university-of-surrey
+  name: "University of Surrey (DECaDE)"
+  org_type: academic
+  country_iso2: GB
+  sec_cik: null
+  founded_year: 1966
+  official_urls:
+    - "https://www.surrey.ac.uk"
+
+- id: georgia-tech
+  name: "Georgia Institute of Technology"
+  org_type: academic
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1885
+  official_urls:
+    - "https://www.gatech.edu"
+
+- id: metaculus
+  name: "Metaculus"
+  org_type: eval_org
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2015
+  official_urls:
+    - "https://www.metaculus.com"
+
+- id: philadelphia-fed
+  name: "Federal Reserve Bank of Philadelphia"
+  org_type: sovereign
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1914
+  official_urls:
+    - "https://www.philadelphiafed.org"
+
+- id: cbo
+  name: "Congressional Budget Office (U.S.)"
+  org_type: sovereign
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1974
+  official_urls:
+    - "https://www.cbo.gov"
+
+- id: imf
+  name: "International Monetary Fund (IMF)"
+  org_type: sovereign
+  country_iso2: GLOBAL
+  sec_cik: null
+  founded_year: 1944
+  official_urls:
+    - "https://www.imf.org"
+
+- id: goldman-sachs
+  name: "Goldman Sachs Group"
+  org_type: capital_investor
+  country_iso2: US
+  sec_cik: "0000886982"
+  founded_year: 1869
+  official_urls:
+    - "https://www.goldmansachs.com"
+
+- id: bis
+  name: "Bank for International Settlements (BIS)"
+  org_type: sovereign
+  country_iso2: CH
+  sec_cik: null
+  founded_year: 1930
+  official_urls:
+    - "https://www.bis.org"
+
+# Phase 4 Convergence Wave 1: Evaluator, Regulator, Grid & Industry Institutions
+- id: cloudflare
+  name: "Cloudflare, Inc."
+  org_type: data_provider
+  country_iso2: US
+  sec_cik: "0001477333"
+  founded_year: 2009
+  official_urls:
+    - "https://www.cloudflare.com"
+    - "https://radar.cloudflare.com"
+
+- id: us-doj
+  name: "U.S. Department of Justice"
+  org_type: sovereign
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1870
+  official_urls:
+    - "https://www.justice.gov"
+
+- id: prc-mofcom
+  name: "Ministry of Commerce of the People's Republic of China (MOFCOM)"
+  org_type: sovereign
+  country_iso2: CN
+  sec_cik: null
+  founded_year: 2003
+  official_urls:
+    - "https://english.mofcom.gov.cn"
+
+- id: pjm-interconnection
+  name: "PJM Interconnection L.L.C."
+  org_type: industrial_supplier
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1927
+  official_urls:
+    - "https://www.pjm.com"
+
+- id: ireland-cru
+  name: "Commission for Regulation of Utilities (CRU, Ireland)"
+  org_type: sovereign
+  country_iso2: IE
+  sec_cik: null
+  founded_year: 1999
+  official_urls:
+    - "https://www.cru.ie"
+
+- id: city-of-amsterdam
+  name: "Municipality of Amsterdam"
+  org_type: sovereign
+  country_iso2: NL
+  sec_cik: null
+  founded_year: 1300
+  official_urls:
+    - "https://www.amsterdam.nl"
+
+- id: netherlands-gov
+  name: "Government of the Netherlands"
+  org_type: sovereign
+  country_iso2: NL
+  sec_cik: null
+  founded_year: 1815
+  official_urls:
+    - "https://www.government.nl"
+
+- id: city-of-tucson
+  name: "City of Tucson, Arizona"
+  org_type: sovereign
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1775
+  official_urls:
+    - "https://www.tucsonaz.gov"
+
+- id: uiuc
+  name: "University of Illinois Urbana-Champaign (UIUC)"
+  org_type: academic
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1867
+  official_urls:
+    - "https://illinois.edu"
+
+- id: rutgers-university
+  name: "Rutgers, The State University of New Jersey"
+  org_type: academic
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1766
+  official_urls:
+    - "https://www.rutgers.edu"
+
+- id: columbia-university
+  name: "Columbia University"
+  org_type: academic
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1754
+  official_urls:
+    - "https://www.columbia.edu"
+
+- id: penn-state
+  name: "The Pennsylvania State University"
+  org_type: academic
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1855
+  official_urls:
+    - "https://www.psu.edu"
+
+- id: chinese-academy-of-sciences
+  name: "Chinese Academy of Sciences (CAS)"
+  org_type: academic
+  country_iso2: CN
+  sec_cik: null
+  founded_year: 1949
+  official_urls:
+    - "https://english.cas.cn"
+
+- id: coalition-cyber
+  name: "Coalition, Inc."
+  org_type: data_provider
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2017
+  official_urls:
+    - "https://www.coalitioninc.com"
+
+- id: marsh
+  name: "Marsh LLC (Marsh McLennan)"
+  org_type: capital_investor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1871
+  official_urls:
+    - "https://www.marsh.com"
+
+- id: munich-re
+  name: "Munich Re (Münchener Rückversicherungs-Gesellschaft AG)"
+  org_type: capital_investor
+  country_iso2: DE
+  sec_cik: null
+  founded_year: 1880
+  official_urls:
+    - "https://www.munichre.com"
+
+- id: arcadia-impact
+  name: "Arcadia Impact"
+  org_type: eval_org
+  country_iso2: GB
+  sec_cik: null
+  founded_year: 2023
+  official_urls:
+    - "https://www.arcadiaimpact.org"
+
+- id: bcg
+  name: "Boston Consulting Group (BCG)"
+  org_type: data_provider
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1963
+  official_urls:
+    - "https://www.bcg.com"
+
+- id: insilico-medicine
+  name: "Insilico Medicine"
+  org_type: industrial_supplier
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2014
+  official_urls:
+    - "https://insilico.com"
+
+- id: ucl
+  name: "University College London (UCL)"
+  org_type: academic
+  country_iso2: GB
+  sec_cik: null
+  founded_year: 1826
+  official_urls:
+    - "https://www.ucl.ac.uk"
+
+- id: american-federation-of-musicians
+  name: "American Federation of Musicians (AFM)"
+  org_type: open_collective
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1896
+  official_urls:
+    - "https://www.afm.org"
+
+- id: universal-music-group
+  name: "Universal Music Group N.V. (UMG)"
+  org_type: data_provider
+  country_iso2: NL
+  sec_cik: null
+  founded_year: 1934
+  official_urls:
+    - "https://www.universalmusic.com"
+
+- id: warner-music-group
+  name: "Warner Music Group Corp. (WMG)"
+  org_type: data_provider
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1958
+  official_urls:
+    - "https://www.wmg.com"
+
+- id: ubtech-robotics
+  name: "UBTECH Robotics Corp Ltd"
+  org_type: robotics_oem
+  country_iso2: CN
+  sec_cik: null
+  founded_year: 2012
+  official_urls:
+    - "https://www.ubtrobot.com"
+
+- id: galbot
+  name: "Galbot (Beijing Galaxy General Robotics)"
+  org_type: robotics_oem
+  country_iso2: CN
+  sec_cik: null
+  founded_year: 2023
+  official_urls:
+    - "https://www.galbot.com"
+
+- id: leju-robotics
+  name: "Leju Robotics"
+  org_type: robotics_oem
+  country_iso2: CN
+  sec_cik: null
+  founded_year: 2016
+  official_urls:
+    - "https://www.lejurobot.com"
+
+- id: booster-robotics
+  name: "Booster Robotics"
+  org_type: robotics_oem
+  country_iso2: CN
+  sec_cik: null
+  founded_year: 2023
+  official_urls:
+    - "https://www.boosterobotics.com"
+
+- id: toyota-research-institute
+  name: "Toyota Research Institute (TRI)"
+  org_type: robotics_oem
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2016
+  official_urls:
+    - "https://www.tri.global"
+
+- id: mp-materials
+  name: "MP Materials Corp."
+  org_type: industrial_supplier
+  country_iso2: US
+  sec_cik: "0001801368"
+  founded_year: 2017
+  official_urls:
+    - "https://mpmaterials.com"
+
+- id: novanta-inc
+  name: "Novanta Inc. (ATI Industrial Automation)"
+  org_type: industrial_supplier
+  country_iso2: US
+  sec_cik: "0001076930"
+  founded_year: 1968
+  official_urls:
+    - "https://www.novanta.com"
+
+- id: shadow-robot
+  name: "Shadow Robot Company Ltd."
+  org_type: industrial_supplier
+  country_iso2: GB
+  sec_cik: null
+  founded_year: 1997
+  official_urls:
+    - "https://www.shadowrobot.com"
+
+- id: ifr
+  name: "International Federation of Robotics (IFR)"
+  org_type: data_provider
+  country_iso2: DE
+  sec_cik: null
+  founded_year: 1987
+  official_urls:
+    - "https://ifr.org"
+
+- id: morgan-stanley
+  name: "Morgan Stanley"
+  org_type: capital_investor
+  country_iso2: US
+  sec_cik: "0000895421"
+  founded_year: 1935
+  official_urls:
+    - "https://www.morganstanley.com"
+
+- id: fourier-intelligence
+  name: "Fourier Intelligence (Fourier)"
+  org_type: robotics_oem
+  country_iso2: CN
+  sec_cik: null
+  founded_year: 2015
+  official_urls:
+    - "https://www.fftai.com"
+
+- id: apptronik
+  name: "Apptronik"
+  org_type: robotics_oem
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2016
+  official_urls:
+    - "https://apptronik.com"
+
+# Ring 3B / Paper VII Cohort 1-2 Organizations (P6.01)
+- id: essential-ai
+  name: "Essential AI"
+  org_type: frontier_lab
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2023
+  official_urls:
+    - "https://essential.ai/about"
+
+- id: eureka-labs
+  name: "Eureka Labs"
+  org_type: frontier_lab
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2024
+  official_urls:
+    - "https://karpathy.ai/zero-to-hero.html"
+
+- id: world-labs
+  name: "World Labs"
+  org_type: frontier_lab
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2024
+  official_urls:
+    - "https://www.worldlabs.ai/blog"
+
+- id: ami-labs
+  name: "Advanced Machine Intelligence Labs (AMI Labs)"
+  org_type: frontier_lab
+  country_iso2: FR
+  sec_cik: null
+  founded_year: 2025
+  official_urls:
+    - "https://en.wikipedia.org/wiki/AMI_Labs"
+
+- id: idsia
+  name: "IDSIA (Dalle Molle Institute for Artificial Intelligence)"
+  org_type: academic
+  country_iso2: CH
+  sec_cik: null
+  founded_year: 1988
+  official_urls:
+    - "https://people.idsia.ch/~juergen/"
+
+- id: kaust
+  name: "King Abdullah University of Science and Technology (KAUST)"
+  org_type: academic
+  country_iso2: SA
+  sec_cik: null
+  founded_year: 2009
+  official_urls:
+    - "https://www.kaust.edu.sa/en/study/faculty/jurgen-schmidhuber"
+
+- id: university-of-alberta
+  name: "University of Alberta (RLAI / Amii)"
+  org_type: academic
+  country_iso2: CA
+  sec_cik: null
+  founded_year: 1908
+  official_urls:
+    - "https://en.wikipedia.org/wiki/Richard_S._Sutton"
+
+- id: nyu
+  name: "New York University (Courant / Tandon)"
+  org_type: academic
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1831
+  official_urls:
+    - "https://engineering.nyu.edu/faculty/yann-lecun"
+
+- id: caltech
+  name: "California Institute of Technology (Caltech)"
+  org_type: academic
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1891
+  official_urls:
+    - "https://www.caltech.edu/"
+
+- id: university-of-cambridge
+  name: "University of Cambridge"
+  org_type: academic
+  country_iso2: GB
+  sec_cik: null
+  founded_year: 1209
+  official_urls:
+    - "https://www.cam.ac.uk/"
+
+- id: inria
+  name: "Inria (French National Institute for Research in Digital Science and Technology)"
+  org_type: academic
+  country_iso2: FR
+  sec_cik: null
+  founded_year: 1967
+  official_urls:
+    - "https://www.inria.fr/en"
+
+- id: zhejiang-university
+  name: "Zhejiang University"
+  org_type: academic
+  country_iso2: CN
+  sec_cik: null
+  founded_year: 1897
+  official_urls:
+    - "https://www.zju.edu.cn/english/"
+
+- id: high-flyer
+  name: "High-Flyer Quantitative Investment Management"
+  org_type: capital_investor
+  country_iso2: CN
+  sec_cik: null
+  founded_year: 2016
+  official_urls:
+    - "https://en.wikipedia.org/wiki/Liang_Wenfeng"
+
+- id: y-combinator
+  name: "Y Combinator"
+  org_type: capital_investor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2005
+  official_urls:
+    - "https://www.ycombinator.com/"
+
+- id: spacex
+  name: "SpaceX (incl. SpaceX Super Intelligence)"
+  org_type: frontier_lab
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2002
+  official_urls:
+    - "https://x.ai/about"
+
+- id: isomorphic-labs
+  name: "Isomorphic Labs"
+  org_type: frontier_lab
+  country_iso2: GB
+  sec_cik: null
+  founded_year: 2021
+  official_urls:
+    - "https://deepmind.google/about/"
+
+# Ring 3B / Paper VII Cohort 3-4 Organizations (P6.02)
+- id: rai-institute
+  name: "Robotics and AI Institute (RAI Institute)"
+  org_type: frontier_lab
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2022
+  official_urls:
+    - "https://rai-inst.com/team/marc-raibert/"
+
+- id: sk-group
+  name: "SK Group (SK Inc.)"
+  org_type: capital_investor
+  country_iso2: KR
+  sec_cik: null
+  founded_year: 1953
+  official_urls:
+    - "https://en.wikipedia.org/wiki/SK_Group"
+
+- id: texas-instruments
+  name: "Texas Instruments Incorporated"
+  org_type: chipmaker
+  country_iso2: US
+  sec_cik: "0000097476"
+  founded_year: 1930
+  official_urls:
+    - "https://en.wikipedia.org/wiki/Morris_Chang"
+
+- id: yale-university
+  name: "Yale University"
+  org_type: academic
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1701
+  official_urls:
+    - "https://www.tsmc.com/english/aboutTSMC/executives"
+
+- id: oregon-state-university
+  name: "Oregon State University"
+  org_type: academic
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1868
+  official_urls:
+    - "https://nvidianews.nvidia.com/bios/jensen-huang"
+
+- id: university-of-florida
+  name: "University of Florida"
+  org_type: academic
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1853
+  official_urls:
+    - "https://en.wikipedia.org/wiki/Brett_Adcock"
+
+- id: usc
+  name: "University of Southern California (USC)"
+  org_type: academic
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1880
+  official_urls:
+    - "https://en.wikipedia.org/wiki/Karol_Hausman"
+
+- id: archer-aviation
+  name: "Archer Aviation Inc."
+  org_type: industrial_supplier
+  country_iso2: US
+  sec_cik: "0001824502"
+  founded_year: 2018
+  official_urls:
+    - "https://en.wikipedia.org/wiki/Brett_Adcock"
+
+- id: hyundai-motor-group
+  name: "Hyundai Motor Group"
+  org_type: industrial_supplier
+  country_iso2: KR
+  sec_cik: null
+  founded_year: 2000
+  official_urls:
+    - "https://en.wikipedia.org/wiki/Boston_Dynamics"
+
+- id: northeastern-university
+  name: "Northeastern University"
+  org_type: academic
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1898
+  official_urls:
+    - "https://en.wikipedia.org/wiki/Marc_Raibert"
+
+- id: korea-university
+  name: "Korea University"
+  org_type: academic
+  country_iso2: KR
+  sec_cik: null
+  founded_year: 1905
+  official_urls:
+    - "https://en.wikipedia.org/wiki/Chey_Tae-won"
+
+- id: university-of-chicago
+  name: "University of Chicago"
+  org_type: academic
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1890
+  official_urls:
+    - "https://en.wikipedia.org/wiki/Chey_Tae-won"
+
+- id: zhejiang-sci-tech-university
+  name: "Zhejiang Sci-Tech University"
+  org_type: academic
+  country_iso2: CN
+  sec_cik: null
+  founded_year: 1897
+  official_urls:
+    - "https://en.wikipedia.org/wiki/Wang_Xingxing"
+
+- id: shanghai-university
+  name: "Shanghai University"
+  org_type: academic
+  country_iso2: CN
+  sec_cik: null
+  founded_year: 1922
+  official_urls:
+    - "https://en.wikipedia.org/wiki/Wang_Xingxing"
+
+- id: uestc
+  name: "University of Electronic Science and Technology of China (UESTC)"
+  org_type: academic
+  country_iso2: CN
+  sec_cik: null
+  founded_year: 1956
+  official_urls:
+    - "https://en.wikipedia.org/wiki/AgiBot"
+
+- id: warsaw-university-of-technology
+  name: "Warsaw University of Technology"
+  org_type: academic
+  country_iso2: PL
+  sec_cik: null
+  founded_year: 1915
+  official_urls:
+    - "https://en.wikipedia.org/wiki/Karol_Hausman"
+
+- id: grenoble-inp
+  name: "Grenoble INP (Institut Polytechnique de Grenoble)"
+  org_type: academic
+  country_iso2: FR
+  sec_cik: null
+  founded_year: 1900
+  official_urls:
+    - "https://www.asml.com/en/company/governance/board-of-management"
+
+- id: nycu
+  name: "National Yang Ming Chiao Tung University (formerly NCTU)"
+  org_type: academic
+  country_iso2: TW
+  sec_cik: null
+  founded_year: 1896
+  official_urls:
+    - "https://www.tsmc.com/english/aboutTSMC/executives"
+
+- id: greylock
+  name: "Greylock Partners"
+  org_type: capital_investor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1965
+  official_urls:
+    - "https://greylock.com/team/reid-hoffman/"
+
+- id: founders-fund
+  name: "Founders Fund"
+  org_type: capital_investor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2005
+  official_urls:
+    - "https://foundersfund.com/team/peter-thiel/"
+
+- id: andreessen-horowitz
+  name: "Andreessen Horowitz (a16z)"
+  org_type: capital_investor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2009
+  official_urls:
+    - "https://a16z.com/author/marc-andreessen/"
+
+- id: khosla-ventures
+  name: "Khosla Ventures"
+  org_type: capital_investor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2004
+  official_urls:
+    - "https://www.khoslaventures.com/team/vinod-khosla/"
+
+- id: craft-ventures
+  name: "Craft Ventures"
+  org_type: capital_investor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2017
+  official_urls:
+    - "https://www.craftventures.com/team/david-sacks"
+
+- id: us-commerce
+  name: "U.S. Department of Commerce"
+  org_type: sovereign
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1903
+  official_urls:
+    - "https://www.commerce.gov/about/leadership/gina-m-raimondo"
+
+- id: github
+  name: "GitHub, Inc."
+  org_type: frontier_lab
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2008
+  official_urls:
+    - "https://github.blog/news-insights/company-news/thank-you-github/"
+
+- id: linkedin
+  name: "LinkedIn Corporation"
+  org_type: frontier_lab
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2002
+  official_urls:
+    - "https://en.wikipedia.org/wiki/Reid_Hoffman"
+
+- id: paypal
+  name: "PayPal Holdings, Inc."
+  org_type: capital_investor
+  country_iso2: US
+  sec_cik: "0001633917"
+  founded_year: 1998
+  official_urls:
+    - "https://en.wikipedia.org/wiki/Peter_Thiel"
+
+- id: sun-microsystems
+  name: "Sun Microsystems, Inc."
+  org_type: chipmaker
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1982
+  official_urls:
+    - "https://en.wikipedia.org/wiki/Vinod_Khosla"
+
+- id: manas-ai
+  name: "Manas AI"
+  org_type: frontier_lab
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2025
+  official_urls:
+    - "https://en.wikipedia.org/wiki/Reid_Hoffman"
+
+- id: raise-us
+  name: "RAISE US"
+  org_type: eval_org
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2025
+  official_urls:
+    - "https://www.raiseus.ai/about"
+
+- id: dtu
+  name: "Technical University of Denmark (DTU)"
+  org_type: academic
+  country_iso2: DK
+  sec_cik: null
+  founded_year: 1829
+  official_urls:
+    - "https://en.wikipedia.org/wiki/Margrethe_Vestager"
+
+- id: iit-delhi
+  name: "Indian Institute of Technology Delhi"
+  org_type: academic
+  country_iso2: IN
+  sec_cik: null
+  founded_year: 1961
+  official_urls:
+    - "https://en.wikipedia.org/wiki/Vinod_Khosla"
+
+- id: iit-kharagpur
+  name: "Indian Institute of Technology Kharagpur"
+  org_type: academic
+  country_iso2: IN
+  sec_cik: null
+  founded_year: 1951
+  official_urls:
+    - "https://en.wikipedia.org/wiki/Sundar_Pichai"
+
+- id: manipal-institute-of-technology
+  name: "Manipal Institute of Technology"
+  org_type: academic
+  country_iso2: IN
+  sec_cik: null
+  founded_year: 1957
+  official_urls:
+    - "https://en.wikipedia.org/wiki/Satya_Nadella"
+
+- id: uw-milwaukee
+  name: "University of Wisconsin–Milwaukee"
+  org_type: academic
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1956
+  official_urls:
+    - "https://en.wikipedia.org/wiki/Satya_Nadella"
+
+- id: upenn
+  name: "University of Pennsylvania"
+  org_type: academic
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1740
+  official_urls:
+    - "https://en.wikipedia.org/wiki/Marc_Rowan"
+
+- id: university-of-copenhagen
+  name: "University of Copenhagen"
+  org_type: academic
+  country_iso2: DK
+  sec_cik: null
+  founded_year: 1479
+  official_urls:
+    - "https://en.wikipedia.org/wiki/Margrethe_Vestager"
+
+- id: neuralink
+  name: "Neuralink Corp."
+  org_type: frontier_lab
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2016
+  official_urls:
+    - "https://clinicaltrials.gov/study/NCT06429735"
+
+- id: synchron
+  name: "Synchron, Inc."
+  org_type: frontier_lab
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2012
+  official_urls:
+    - "https://clinicaltrials.gov/study/NCT05035823"
+
+- id: paradromics
+  name: "Paradromics, Inc."
+  org_type: frontier_lab
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2015
+  official_urls:
+    - "https://clinicaltrials.gov/study/NCT07357428"
+
+- id: braingate
+  name: "BrainGate Consortium / Massachusetts General Hospital"
+  org_type: academic
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2004
+  official_urls:
+    - "https://clinicaltrials.gov/study/NCT06094205"
+
+- id: linux-foundation
+  name: "The Linux Foundation"
+  org_type: open_collective
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2000
+  official_urls:
+    - "https://www.linuxfoundation.org/"
+
+- id: wikimedia-foundation
+  name: "Wikimedia Foundation"
+  org_type: open_collective
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2003
+  official_urls:
+    - "https://wikimediafoundation.org/"
+
+- id: ietf
+  name: "Internet Engineering Task Force (IETF)"
+  org_type: open_collective
+  country_iso2: GLOBAL
+  sec_cik: null
+  founded_year: 1986
+  official_urls:
+    - "https://www.ietf.org/"
+
+- id: w3c
+  name: "World Wide Web Consortium (W3C)"
+  org_type: open_collective
+  country_iso2: GLOBAL
+  sec_cik: null
+  founded_year: 1994
+  official_urls:
+    - "https://www.w3.org/"
+
+- id: iaea
+  name: "International Atomic Energy Agency (IAEA)"
+  org_type: sovereign
+  country_iso2: GLOBAL
+  sec_cik: null
+  founded_year: 1957
+  official_urls:
+    - "https://www.iaea.org/"
+
+- id: cern
+  name: "European Organization for Nuclear Research (CERN)"
+  org_type: academic
+  country_iso2: CH
+  sec_cik: null
+  founded_year: 1954
+  official_urls:
+    - "https://home.cern/"
+
+- id: arxiv
+  name: "arXiv (Cornell University)"
+  org_type: academic
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1991
+  official_urls:
+    - "https://arxiv.org/"
+
+- id: sas-institute
+  name: "SAS Institute Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1976
+  official_urls:
+    - "https://www.sas.com/"
+
+- id: micro-focus
+  name: "Micro Focus International"
+  org_type: software_vendor
+  country_iso2: GB
+  sec_cik: null
+  founded_year: 1976
+  official_urls:
+    - "https://www.microfocus.com/"
+
+- id: digital-equipment
+  name: "Digital Equipment Corporation (DEC)"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1957
+  official_urls: []
+
+- id: sap
+  name: "SAP SE"
+  org_type: software_vendor
+  country_iso2: DE
+  sec_cik: "0001000184"
+  founded_year: 1972
+  official_urls:
+    - "https://www.sap.com/"
+
+- id: novell
+  name: "Novell, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1979
+  official_urls: []
+
+- id: wang-laboratories
+  name: "Wang Laboratories, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1951
+  official_urls: []
+
+- id: symbolics
+  name: "Symbolics, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1980
+  official_urls: []
+
+- id: silicon-graphics
+  name: "Silicon Graphics, Inc. (SGI)"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1981
+  official_urls: []
+
+- id: digital-research
+  name: "Digital Research, Inc. (DRI)"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1974
+  official_urls: []
+
+- id: xerox
+  name: "Xerox Corporation"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1906
+  official_urls:
+    - "https://www.xerox.com/"
+
+- id: commodore-international
+  name: "Commodore International"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1954
+  official_urls: []
+
+- id: atari-corp
+  name: "Atari Corporation"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1984
+  official_urls: []
+
+- id: next-computer
+  name: "NeXT Computer, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1985
+  official_urls: []
+
+- id: go-corporation
+  name: "GO Corporation"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1987
+  official_urls: []
+
+- id: general-magic
+  name: "General Magic, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1990
+  official_urls: []
+
+- id: be-inc
+  name: "Be Incorporated"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1990
+  official_urls: []
+
+- id: taligent
+  name: "Taligent, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1992
+  official_urls: []
+
+- id: palm
+  name: "Palm, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1992
+  official_urls: []
+
+- id: red-hat
+  name: "Red Hat, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1993
+  official_urls:
+    - "https://www.redhat.com/"
+
+- id: micropro
+  name: "MicroPro International"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1978
+  official_urls: []
+
+- id: visicorp
+  name: "VisiCorp (Personal Software)"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1976
+  official_urls: []
+
+- id: ashton-tate
+  name: "Ashton-Tate Corporation"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1980
+  official_urls: []
+
+- id: wordperfect-corp
+  name: "WordPerfect Corporation (Satellite Software International)"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1979
+  official_urls: []
+
+- id: lotus-development
+  name: "Lotus Development Corporation"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1982
+  official_urls: []
+
+- id: borland
+  name: "Borland Software Corporation"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1983
+  official_urls: []
+
+- id: claris
+  name: "Claris International Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1987
+  official_urls:
+    - "https://www.claris.com/"
+
+- id: intuit
+  name: "Intuit Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0000896878"
+  founded_year: 1983
+  official_urls:
+    - "https://www.intuit.com/"
+
+- id: netscape
+  name: "Netscape Communications Corporation"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1994
+  official_urls: []
+
+- id: aldus
+  name: "Aldus Corporation"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1984
+  official_urls: []
+
+- id: adobe
+  name: "Adobe Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0000796343"
+  founded_year: 1982
+  official_urls:
+    - "https://www.adobe.com/"
+
+- id: quark
+  name: "Quark Software Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1981
+  official_urls:
+    - "https://www.quark.com/"
+
+- id: macromedia
+  name: "Macromedia, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1992
+  official_urls: []
+
+- id: corel
+  name: "Corel Corporation (Alludo)"
+  org_type: software_vendor
+  country_iso2: CA
+  sec_cik: null
+  founded_year: 1985
+  official_urls:
+    - "https://www.coreldraw.com/"
+
+- id: invision
+  name: "InVisionApp Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2011
+  official_urls: []
+
+- id: sketch-bv
+  name: "Sketch B.V."
+  org_type: software_vendor
+  country_iso2: NL
+  sec_cik: null
+  founded_year: 2010
+  official_urls:
+    - "https://www.sketch.com/"
+
+- id: serif-europe
+  name: "Serif (Europe) Ltd."
+  org_type: software_vendor
+  country_iso2: GB
+  sec_cik: null
+  founded_year: 1987
+  official_urls:
+    - "https://affinity.serif.com/"
+
+- id: figma
+  name: "Figma, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001579878"
+  founded_year: 2012
+  official_urls:
+    - "https://www.figma.com/"
+
+- id: dassault-systemes
+  name: "Dassault Systèmes SE"
+  org_type: software_vendor
+  country_iso2: FR
+  sec_cik: null
+  founded_year: 1981
+  official_urls:
+    - "https://www.3ds.com/"
+
+- id: autodesk
+  name: "Autodesk, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0000769397"
+  founded_year: 1982
+  official_urls:
+    - "https://www.autodesk.com/"
+
+- id: mathworks
+  name: "The MathWorks, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1984
+  official_urls:
+    - "https://www.mathworks.com/"
+
+- id: wolfram-research
+  name: "Wolfram Research, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1987
+  official_urls:
+    - "https://www.wolfram.com/"
+
+- id: avid-technology
+  name: "Avid Technology, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1987
+  official_urls:
+    - "https://www.avid.com/"
+
+- id: trimble
+  name: "Trimble Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0000864749"
+  founded_year: 1978
+  official_urls:
+    - "https://www.trimble.com/"
+
+- id: blackmagic-design
+  name: "Blackmagic Design Pty Ltd"
+  org_type: software_vendor
+  country_iso2: AU
+  sec_cik: null
+  founded_year: 2001
+  official_urls:
+    - "https://www.blackmagicdesign.com/"
+
+- id: metrowerks
+  name: "Metrowerks"
+  org_type: software_vendor
+  country_iso2: CA
+  sec_cik: null
+  founded_year: 1985
+  official_urls: []
+
+- id: symantec
+  name: "Symantec Corporation (Gen Digital)"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1982
+  official_urls: []
+
+- id: jetbrains
+  name: "JetBrains s.r.o."
+  org_type: software_vendor
+  country_iso2: CZ
+  sec_cik: null
+  founded_year: 2000
+  official_urls:
+    - "https://www.jetbrains.com/"
+
+- id: vmware
+  name: "VMware, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1998
+  official_urls:
+    - "https://www.vmware.com/"
+
+- id: unity-technologies
+  name: "Unity Software Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001810806"
+  founded_year: 2004
+  official_urls:
+    - "https://unity.com/"
+
+- id: sublime-hq
+  name: "Sublime HQ Pty Ltd"
+  org_type: software_vendor
+  country_iso2: AU
+  sec_cik: null
+  founded_year: 2008
+  official_urls:
+    - "https://www.sublimehq.com/"
+
+- id: kite-inc
+  name: "Kite (Manhattan Engineering Inc.)"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2014
+  official_urls: []
+
+- id: zed-industries
+  name: "Zed Industries, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2021
+  official_urls:
+    - "https://zed.dev/"
+
+# Ring 2C / Paper X — P10.04 Cohort 2 (Web SaaS, Mobile & 2022-2026+ AI-Era Vendors)
+- id: servicenow
+  name: "ServiceNow, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001373715"
+  founded_year: 2004
+  official_urls:
+    - "https://www.servicenow.com/"
+
+- id: workday
+  name: "Workday, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001327811"
+  founded_year: 2005
+  official_urls:
+    - "https://www.workday.com/"
+
+- id: atlassian
+  name: "Atlassian Corporation"
+  org_type: software_vendor
+  country_iso2: AU
+  sec_cik: "0001650372"
+  founded_year: 2002
+  official_urls:
+    - "https://www.atlassian.com/"
+
+- id: hubspot
+  name: "HubSpot, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001404655"
+  founded_year: 2006
+  official_urls:
+    - "https://www.hubspot.com/"
+
+- id: shopify
+  name: "Shopify Inc."
+  org_type: software_vendor
+  country_iso2: CA
+  sec_cik: "0001594805"
+  founded_year: 2006
+  official_urls:
+    - "https://www.shopify.com/"
+
+- id: snowflake
+  name: "Snowflake Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001640147"
+  founded_year: 2012
+  official_urls:
+    - "https://www.snowflake.com/"
+
+- id: datadog
+  name: "Datadog, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001561550"
+  founded_year: 2010
+  official_urls:
+    - "https://www.datadoghq.com/"
+
+- id: twilio
+  name: "Twilio Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001447669"
+  founded_year: 2008
+  official_urls:
+    - "https://www.twilio.com/"
+
+- id: okta
+  name: "Okta, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001660134"
+  founded_year: 2009
+  official_urls:
+    - "https://www.okta.com/"
+
+- id: mongodb
+  name: "MongoDB, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001441816"
+  founded_year: 2007
+  official_urls:
+    - "https://www.mongodb.com/"
+
+- id: gitlab
+  name: "GitLab Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001653482"
+  founded_year: 2014
+  official_urls:
+    - "https://about.gitlab.com/"
+
+- id: docusign
+  name: "DocuSign, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001261333"
+  founded_year: 2003
+  official_urls:
+    - "https://www.docusign.com/"
+
+- id: zendesk
+  name: "Zendesk, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001463172"
+  founded_year: 2007
+  official_urls:
+    - "https://www.zendesk.com/"
+
+- id: splunk
+  name: "Splunk Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001353283"
+  founded_year: 2003
+  official_urls:
+    - "https://www.splunk.com/"
+
+- id: hashicorp
+  name: "HashiCorp, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001720671"
+  founded_year: 2012
+  official_urls:
+    - "https://www.hashicorp.com/"
+
+- id: new-relic
+  name: "New Relic, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001448056"
+  founded_year: 2008
+  official_urls:
+    - "https://newrelic.com/"
+
+- id: zoom-video
+  name: "Zoom Communications, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001585521"
+  founded_year: 2011
+  official_urls:
+    - "https://www.zoom.com/"
+
+- id: asana
+  name: "Asana, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001477720"
+  founded_year: 2008
+  official_urls:
+    - "https://asana.com/"
+
+- id: slack-technologies
+  name: "Slack Technologies, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001764925"
+  founded_year: 2009
+  official_urls:
+    - "https://slack.com/"
+
+- id: dropbox
+  name: "Dropbox, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001467623"
+  founded_year: 2007
+  official_urls:
+    - "https://www.dropbox.com/"
+
+- id: box-inc
+  name: "Box, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001372612"
+  founded_year: 2005
+  official_urls:
+    - "https://www.box.com/"
+
+- id: chegg
+  name: "Chegg, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001364954"
+  founded_year: 2005
+  official_urls:
+    - "https://www.chegg.com/"
+
+- id: groupon
+  name: "Groupon, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001490281"
+  founded_year: 2008
+  official_urls:
+    - "https://www.groupon.com/"
+
+- id: netflix
+  name: "Netflix, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001065280"
+  founded_year: 1997
+  official_urls:
+    - "https://www.netflix.com/"
+
+- id: reddit
+  name: "Reddit, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001713445"
+  founded_year: 2005
+  official_urls:
+    - "https://www.redditinc.com/"
+
+- id: duolingo
+  name: "Duolingo, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001562088"
+  founded_year: 2011
+  official_urls:
+    - "https://www.duolingo.com/"
+
+- id: x-corp
+  name: "X Corp. (formerly Twitter, Inc.)"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001418091"
+  founded_year: 2006
+  official_urls:
+    - "https://x.com/"
+
+- id: spotify
+  name: "Spotify Technology S.A."
+  org_type: software_vendor
+  country_iso2: LU
+  sec_cik: "0001639920"
+  founded_year: 2006
+  official_urls:
+    - "https://www.spotify.com/"
+
+- id: uber
+  name: "Uber Technologies, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001543151"
+  founded_year: 2009
+  official_urls:
+    - "https://www.uber.com/"
+
+- id: airbnb
+  name: "Airbnb, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001559720"
+  founded_year: 2008
+  official_urls:
+    - "https://www.airbnb.com/"
+
+- id: doordash
+  name: "DoorDash, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001792789"
+  founded_year: 2013
+  official_urls:
+    - "https://www.doordash.com/"
+
+- id: snap-inc
+  name: "Snap Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001564408"
+  founded_year: 2011
+  official_urls:
+    - "https://www.snap.com/"
+
+- id: bird-global
+  name: "Bird Global, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001861449"
+  founded_year: 2017
+  official_urls:
+    - "https://www.bird.co/"
+
+- id: c3-ai
+  name: "C3.ai, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001577526"
+  founded_year: 2009
+  official_urls:
+    - "https://c3.ai/"
+
+- id: heroku
+  name: "Heroku (Salesforce, Inc.)"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2007
+  official_urls:
+    - "https://www.heroku.com/"
+
+- id: parse-inc
+  name: "Parse, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2011
+  official_urls: []
+
+- id: notion-labs
+  name: "Notion Labs, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2013
+  official_urls:
+    - "https://www.notion.com/"
+
+- id: stripe
+  name: "Stripe, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2010
+  official_urls:
+    - "https://stripe.com/"
+
+- id: intercom
+  name: "Intercom, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2011
+  official_urls:
+    - "https://www.intercom.com/"
+
+- id: canva
+  name: "Canva Pty Ltd"
+  org_type: software_vendor
+  country_iso2: AU
+  sec_cik: null
+  founded_year: 2013
+  official_urls:
+    - "https://www.canva.com/"
+
+- id: 37signals
+  name: "37signals LLC"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1999
+  official_urls:
+    - "https://37signals.com/"
+
+- id: evernote
+  name: "Evernote Corporation"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2007
+  official_urls:
+    - "https://evernote.com/"
+
+- id: yammer
+  name: "Yammer, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2008
+  official_urls: []
+
+- id: skype-technologies
+  name: "Skype Technologies S.a.r.l."
+  org_type: software_vendor
+  country_iso2: LU
+  sec_cik: null
+  founded_year: 2003
+  official_urls: []
+
+- id: hopin
+  name: "Hopin Ltd."
+  org_type: software_vendor
+  country_iso2: GB
+  sec_cik: null
+  founded_year: 2019
+  official_urls: []
+
+- id: fast-af
+  name: "Fast AF, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2019
+  official_urls: []
+
+- id: convoy-inc
+  name: "Convoy, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2015
+  official_urls: []
+
+- id: olive-ai
+  name: "Olive AI, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2012
+  official_urls: []
+
+- id: bench-accounting
+  name: "Bench Accounting, Inc."
+  org_type: software_vendor
+  country_iso2: CA
+  sec_cik: null
+  founded_year: 2012
+  official_urls: []
+
+- id: geocities
+  name: "GeoCities (Beverly Hills Internet)"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1994
+  official_urls: []
+
+- id: napster-inc
+  name: "Napster, Inc. (Classic)"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1999
+  official_urls: []
+
+- id: delicious-inc
+  name: "Delicious, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2003
+  official_urls: []
+
+- id: mozilla-corp
+  name: "Mozilla Corporation"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2005
+  official_urls:
+    - "https://www.mozilla.org/"
+
+- id: 6wunderkinder
+  name: "6Wunderkinder GmbH"
+  org_type: software_vendor
+  country_iso2: DE
+  sec_cik: null
+  founded_year: 2010
+  official_urls: []
+
+- id: skiff-world
+  name: "Skiff (Skiff World, Inc.)"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2020
+  official_urls: []
+
+- id: myspace-inc
+  name: "Myspace LLC"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2003
+  official_urls:
+    - "https://myspace.com/"
+
+- id: tumblr-inc
+  name: "Tumblr, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2007
+  official_urls:
+    - "https://www.tumblr.com/"
+
+- id: escape-media
+  name: "Escape Media Group, Inc. (Grooveshark)"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2006
+  official_urls: []
+
+- id: rdio-inc
+  name: "Rdio, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2010
+  official_urls: []
+
+- id: whatsapp-inc
+  name: "WhatsApp Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2009
+  official_urls:
+    - "https://www.whatsapp.com/"
+
+- id: instagram-inc
+  name: "Instagram, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2010
+  official_urls:
+    - "https://www.instagram.com/"
+
+- id: telegram-fz
+  name: "Telegram FZ-LLC"
+  org_type: software_vendor
+  country_iso2: AE
+  sec_cik: null
+  founded_year: 2013
+  official_urls:
+    - "https://telegram.org/"
+
+- id: strava
+  name: "Strava, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2009
+  official_urls:
+    - "https://www.strava.com/"
+
+- id: foursquare
+  name: "Foursquare Labs, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2009
+  official_urls:
+    - "https://foursquare.com/"
+
+- id: alpha-exploration
+  name: "Alpha Exploration Co. (Clubhouse)"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2020
+  official_urls:
+    - "https://www.clubhouse.com/"
+
+- id: vine-labs
+  name: "Vine Labs, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2012
+  official_urls: []
+
+- id: periscope-inc
+  name: "Periscope, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2014
+  official_urls: []
+
+- id: life-on-air
+  name: "Life on Air, Inc. (Houseparty)"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2015
+  official_urls: []
+
+- id: dark-sky-co
+  name: "The Dark Sky Company, LLC"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2011
+  official_urls: []
+
+- id: quibi-holdings
+  name: "Quibi Holdings, LLC"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2018
+  official_urls: []
+
+- id: elevenlabs
+  name: "ElevenLabs Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2022
+  official_urls:
+    - "https://elevenlabs.io/"
+
+- id: suno-ai
+  name: "Suno, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2022
+  official_urls:
+    - "https://suno.com/"
+
+- id: harvey-ai
+  name: "Harvey AI Corporation"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2022
+  official_urls:
+    - "https://www.harvey.ai/"
+
+- id: sierra-ai
+  name: "Sierra Technologies, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2023
+  official_urls:
+    - "https://sierra.ai/"
+
+- id: cognition-labs
+  name: "Cognition AI, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2023
+  official_urls:
+    - "https://cognition.ai/"
+
+- id: vercel
+  name: "Vercel Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2015
+  official_urls:
+    - "https://vercel.com/"
+
+- id: lovable-labs
+  name: "Lovable Labs AB"
+  org_type: software_vendor
+  country_iso2: SE
+  sec_cik: null
+  founded_year: 2023
+  official_urls:
+    - "https://lovable.dev/"
+
+- id: stackblitz
+  name: "StackBlitz, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2017
+  official_urls:
+    - "https://stackblitz.com/"
+
+- id: replit
+  name: "Replit, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2016
+  official_urls:
+    - "https://replit.com/"
+
+- id: casetext
+  name: "Casetext Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2013
+  official_urls: []
+
+- id: mosaicml
+  name: "MosaicML, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2021
+  official_urls: []
+
+- id: builder-ai
+  name: "Builder.ai (Engineer.ai Corp.)"
+  org_type: software_vendor
+  country_iso2: GB
+  sec_cik: null
+  founded_year: 2016
+  official_urls: []
+
+- id: synapse-financial
+  name: "Synapse Financial Technologies, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2014
+  official_urls: []
+
+- id: forward-health
+  name: "Forward Health, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2016
+  official_urls: []
+
+- id: tally-technologies
+  name: "Tally Technologies, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2015
+  official_urls: []
+
+- id: humane-inc
+  name: "Humane Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2018
+  official_urls: []
+
+- id: artifact-news
+  name: "Artifact (Nokto, Inc.)"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2022
+  official_urls: []
+
+- id: tome-app
+  name: "Tome (Magical Team, Inc.)"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2020
+  official_urls: []
+
+- id: neeva-inc
+  name: "Neeva, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2019
+  official_urls: []
+
+- id: sunrise-atelier
+  name: "Sunrise Atelier, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2012
+  official_urls: []
+
+- id: jasper-ai
+  name: "Jasper AI, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2021
+  official_urls:
+    - "https://www.jasper.ai/"
+
+- id: copy-ai
+  name: "Copy.ai, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2020
+  official_urls:
+    - "https://www.copy.ai/"
+
+- id: rabbit-inc
+  name: "Rabbit Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2020
+  official_urls:
+    - "https://www.rabbit.tech/"
+
+- id: prisma-labs
+  name: "Prisma Labs, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2016
+  official_urls:
+    - "https://prisma-ai.com/"
+
+# Ring 2C P10.05 Cohort 3 — Video Games, Digital Storefronts & OSS/Local-First (56 new orgs: 39 software_vendor + 17 open_collective)
+- id: electronic-arts
+  name: "Electronic Arts Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0000712515"
+  founded_year: 1982
+  official_urls:
+    - "https://www.ea.com/"
+
+- id: take-two-interactive
+  name: "Take-Two Interactive Software, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0000946581"
+  founded_year: 1993
+  official_urls:
+    - "https://www.take2games.com/"
+
+- id: roblox-corp
+  name: "Roblox Corporation"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001315098"
+  founded_year: 2004
+  official_urls:
+    - "https://corp.roblox.com/"
+
+- id: sony-interactive
+  name: "Sony Interactive Entertainment LLC"
+  org_type: software_vendor
+  country_iso2: JP
+  sec_cik: "0000313838"
+  founded_year: 1993
+  official_urls:
+    - "https://sonyinteractive.com/"
+
+- id: warner-bros-games
+  name: "Warner Bros. Games (Warner Bros. Discovery, Inc.)"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001437107"
+  founded_year: 2004
+  official_urls:
+    - "https://www.warnerbrosgames.com/"
+
+- id: activision-blizzard
+  name: "Activision Blizzard, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0000718877"
+  founded_year: 1979
+  official_urls:
+    - "https://www.activisionblizzard.com/"
+
+- id: zynga
+  name: "Zynga Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001439404"
+  founded_year: 2007
+  official_urls:
+    - "https://www.zynga.com/"
+
+- id: elastic-nv
+  name: "Elastic N.V."
+  org_type: software_vendor
+  country_iso2: NL
+  sec_cik: "0001707753"
+  founded_year: 2012
+  official_urls:
+    - "https://www.elastic.co/"
+
+- id: sco-group
+  name: "The SCO Group, Inc. (formerly Caldera Systems)"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001102542"
+  founded_year: 1994
+  official_urls:
+    - "https://en.wikipedia.org/wiki/SCO_Group"
+
+- id: nintendo
+  name: "Nintendo Co., Ltd."
+  org_type: software_vendor
+  country_iso2: JP
+  sec_cik: null
+  founded_year: 1889
+  official_urls:
+    - "https://www.nintendo.co.jp/ir/en/"
+
+- id: id-software
+  name: "id Software LLC"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1991
+  official_urls:
+    - "https://www.idsoftware.com/"
+
+- id: cyan-worlds
+  name: "Cyan Worlds, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1987
+  official_urls:
+    - "https://cyan.com/"
+
+- id: valve
+  name: "Valve Corporation"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1996
+  official_urls:
+    - "https://www.valvesoftware.com/"
+
+- id: hasbro-interactive
+  name: "Hasbro Interactive, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1995
+  official_urls:
+    - "https://en.wikipedia.org/wiki/Hasbro_Interactive"
+
+- id: cd-projekt
+  name: "CD Projekt S.A."
+  org_type: software_vendor
+  country_iso2: PL
+  sec_cik: null
+  founded_year: 1994
+  official_urls:
+    - "https://www.cdprojekt.com/en/"
+
+- id: itch-io
+  name: "itch.io Corp."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2013
+  official_urls:
+    - "https://itch.io/"
+
+- id: epic-games
+  name: "Epic Games, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1991
+  official_urls:
+    - "https://www.epicgames.com/"
+
+- id: mojang-studios
+  name: "Mojang Studios AB"
+  org_type: software_vendor
+  country_iso2: SE
+  sec_cik: null
+  founded_year: 2009
+  official_urls:
+    - "https://www.minecraft.net/"
+
+- id: riot-games
+  name: "Riot Games, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2006
+  official_urls:
+    - "https://www.riotgames.com/"
+
+- id: larian-studios
+  name: "Larian Studios NV"
+  org_type: software_vendor
+  country_iso2: BE
+  sec_cik: null
+  founded_year: 1996
+  official_urls:
+    - "https://larian.com/"
+
+- id: ouya-inc
+  name: "Ouya, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2012
+  official_urls:
+    - "https://en.wikipedia.org/wiki/Ouya"
+
+- id: ubisoft
+  name: "Ubisoft Entertainment SA"
+  org_type: software_vendor
+  country_iso2: FR
+  sec_cik: null
+  founded_year: 1986
+  official_urls:
+    - "https://www.ubisoft.com/"
+
+- id: square-enix
+  name: "Square Enix Holdings Co., Ltd."
+  org_type: software_vendor
+  country_iso2: JP
+  sec_cik: null
+  founded_year: 1975
+  official_urls:
+    - "https://www.square-enix.com/"
+
+- id: onlive-inc
+  name: "OnLive, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2003
+  official_urls:
+    - "https://en.wikipedia.org/wiki/OnLive"
+
+- id: bad-juju-games
+  name: "Bad Juju Games, Inc. (Desura)"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2012
+  official_urls:
+    - "https://en.wikipedia.org/wiki/Desura"
+
+- id: telltale-games
+  name: "Telltale Games (Telltale, Inc.)"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2004
+  official_urls:
+    - "https://telltale.com/"
+
+- id: 38-studios
+  name: "38 Studios, LLC"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2006
+  official_urls:
+    - "https://en.wikipedia.org/wiki/38_Studios"
+
+- id: hwaci-sqlite
+  name: "Hwaci (SQLite Consortium)"
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2000
+  official_urls:
+    - "https://www.sqlite.org/"
+
+- id: dynalist-obsidian
+  name: "Dynalist Inc. (Obsidian)"
+  org_type: software_vendor
+  country_iso2: CA
+  sec_cik: null
+  founded_year: 2020
+  official_urls:
+    - "https://obsidian.md/"
+
+- id: ollama-inc
+  name: "Ollama Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2023
+  official_urls:
+    - "https://ollama.com/"
+
+- id: redis-ltd
+  name: "Redis Ltd."
+  org_type: software_vendor
+  country_iso2: IL
+  sec_cik: null
+  founded_year: 2011
+  official_urls:
+    - "https://redis.io/"
+
+- id: docker-inc
+  name: "Docker, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2010
+  official_urls:
+    - "https://www.docker.com/"
+
+- id: mysql-ab
+  name: "MySQL AB"
+  org_type: software_vendor
+  country_iso2: SE
+  sec_cik: null
+  founded_year: 1995
+  official_urls:
+    - "https://www.mysql.com/"
+
+- id: muse-group
+  name: "Muse Group"
+  org_type: software_vendor
+  country_iso2: CY
+  sec_cik: null
+  founded_year: 2021
+  official_urls:
+    - "https://www.mu.se/"
+
+- id: standard-notes-inc
+  name: "Standard Notes, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2016
+  official_urls:
+    - "https://standardnotes.com/"
+
+- id: cyanogen-inc
+  name: "Cyanogen Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2013
+  official_urls:
+    - "https://en.wikipedia.org/wiki/CyanogenMod"
+
+- id: coreos-inc
+  name: "CoreOS, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2013
+  official_urls:
+    - "https://en.wikipedia.org/wiki/Container_Linux"
+
+- id: mandriva-sa
+  name: "Mandriva S.A."
+  org_type: software_vendor
+  country_iso2: FR
+  sec_cik: null
+  founded_year: 1998
+  official_urls:
+    - "https://en.wikipedia.org/wiki/Mandriva_Linux"
+
+- id: rethinkdb-inc
+  name: "RethinkDB, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2009
+  official_urls:
+    - "https://rethinkdb.com/"
+
+- id: free-software-foundation
+  name: "Free Software Foundation"
+  org_type: open_collective
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1985
+  official_urls:
+    - "https://www.fsf.org/"
+
+- id: debian-project
+  name: "Debian Project"
+  org_type: open_collective
+  country_iso2: GLOBAL
+  sec_cik: null
+  founded_year: 1993
+  official_urls:
+    - "https://www.debian.org/"
+
+- id: blender-foundation
+  name: "Blender Foundation"
+  org_type: open_collective
+  country_iso2: NL
+  sec_cik: null
+  founded_year: 2002
+  official_urls:
+    - "https://www.blender.org/"
+
+- id: postgresql-global
+  name: "PostgreSQL Global Development Group"
+  org_type: open_collective
+  country_iso2: GLOBAL
+  sec_cik: null
+  founded_year: 1996
+  official_urls:
+    - "https://www.postgresql.org/"
+
+- id: videolan
+  name: "VideoLAN"
+  org_type: open_collective
+  country_iso2: FR
+  sec_cik: null
+  founded_year: 2001
+  official_urls:
+    - "https://www.videolan.org/"
+
+- id: wordpress-foundation
+  name: "WordPress Foundation"
+  org_type: open_collective
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2010
+  official_urls:
+    - "https://wordpressfoundation.org/"
+
+- id: software-freedom-conservancy
+  name: "Software Freedom Conservancy"
+  org_type: open_collective
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2006
+  official_urls:
+    - "https://sfconservancy.org/"
+
+- id: document-foundation
+  name: "The Document Foundation"
+  org_type: open_collective
+  country_iso2: DE
+  sec_cik: null
+  founded_year: 2010
+  official_urls:
+    - "https://www.documentfoundation.org/"
+
+- id: syncthing-foundation
+  name: "Syncthing Foundation"
+  org_type: open_collective
+  country_iso2: SE
+  sec_cik: null
+  founded_year: 2013
+  official_urls:
+    - "https://syncthing.net/"
+
+- id: open-home-foundation
+  name: "Open Home Foundation"
+  org_type: open_collective
+  country_iso2: CH
+  sec_cik: null
+  founded_year: 2024
+  official_urls:
+    - "https://www.openhomefoundation.org/"
+
+- id: godot-foundation
+  name: "Godot Foundation"
+  org_type: open_collective
+  country_iso2: NL
+  sec_cik: null
+  founded_year: 2022
+  official_urls:
+    - "https://godot.foundation/"
+
+- id: ggml-ai
+  name: "ggml.ai (llama.cpp Contributors)"
+  org_type: open_collective
+  country_iso2: BG
+  sec_cik: null
+  founded_year: 2023
+  official_urls:
+    - "https://github.com/ggml-org/llama.cpp"
+
+- id: apache-software-foundation
+  name: "The Apache Software Foundation"
+  org_type: open_collective
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1999
+  official_urls:
+    - "https://www.apache.org/"
+
+- id: pidgin-project
+  name: "Pidgin Project (IM Freedom)"
+  org_type: open_collective
+  country_iso2: GLOBAL
+  sec_cik: null
+  founded_year: 1998
+  official_urls:
+    - "https://pidgin.im/"
+
+- id: xfree86-project
+  name: "The XFree86 Project, Inc."
+  org_type: open_collective
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1992
+  official_urls:
+    - "https://www.xfree86.org/"
+
+- id: truecrypt-foundation
+  name: "TrueCrypt Foundation"
+  org_type: open_collective
+  country_iso2: GLOBAL
+  sec_cik: null
+  founded_year: 2004
+  official_urls:
+    - "https://en.wikipedia.org/wiki/TrueCrypt"
+
+- id: eclipse-foundation
+  name: "Eclipse Foundation AISBL"
+  org_type: open_collective
+  country_iso2: BE
+  sec_cik: null
+  founded_year: 2004
+  official_urls:
+    - "https://www.eclipse.org/"
+
+- id: uk-parliament
+  name: "Parliament of the United Kingdom"
+  org_type: sovereign
+  country_iso2: GB
+  sec_cik: null
+  founded_year: 1707
+  official_urls:
+    - "https://www.parliament.uk/"
+
+- id: us-courts-ca2
+  name: "U.S. Court of Appeals for the Second Circuit"
+  org_type: sovereign
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1891
+  official_urls:
+    - "https://www.ca2.uscourts.gov/"
+
+- id: us-courts-ca9
+  name: "U.S. Court of Appeals for the Ninth Circuit"
+  org_type: sovereign
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1891
+  official_urls:
+    - "https://www.ca9.uscourts.gov/"
+
+- id: us-copyright-office
+  name: "United States Copyright Office"
+  org_type: sovereign
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1897
+  official_urls:
+    - "https://www.copyright.gov/"
+
+- id: cjeu
+  name: "Court of Justice of the European Union (CJEU)"
+  org_type: sovereign
+  country_iso2: EU
+  sec_cik: null
+  founded_year: 1952
+  official_urls:
+    - "https://curia.europa.eu/"
+
+- id: accc
+  name: "Australian Competition and Consumer Commission (ACCC)"
+  org_type: sovereign
+  country_iso2: AU
+  sec_cik: null
+  founded_year: 1995
+  official_urls:
+    - "https://www.accc.gov.au/"
+
+- id: french-cour-de-cassation
+  name: "Cour de cassation (France)"
+  org_type: sovereign
+  country_iso2: FR
+  sec_cik: null
+  founded_year: 1790
+  official_urls:
+    - "https://www.courdecassation.fr/"
+
+- id: uk-cma
+  name: "Competition and Markets Authority (UK CMA)"
+  org_type: sovereign
+  country_iso2: GB
+  sec_cik: null
+  founded_year: 2014
+  official_urls:
+    - "https://www.gov.uk/government/organisations/competition-and-markets-authority"
+
+- id: internet-archive
+  name: "Internet Archive"
+  org_type: open_collective
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1996
+  official_urls:
+    - "https://archive.org/"
+
+- id: software-heritage
+  name: "Software Heritage"
+  org_type: open_collective
+  country_iso2: FR
+  sec_cik: null
+  founded_year: 2016
+  official_urls:
+    - "https://www.softwareheritage.org/"
+
+# Ring 2D (P11.01) — Additional audited public SaaS vendors
+- id: crowdstrike
+  name: "CrowdStrike Holdings, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001535527"
+  founded_year: 2011
+  official_urls:
+    - "https://www.crowdstrike.com/"
+
+- id: veeva
+  name: "Veeva Systems Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001393052"
+  founded_year: 2007
+  official_urls:
+    - "https://www.veeva.com/"
+
+- id: zscaler
+  name: "Zscaler, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001713683"
+  founded_year: 2007
+  official_urls:
+    - "https://www.zscaler.com/"
+
+- id: confluent
+  name: "Confluent, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001699838"
+  founded_year: 2014
+  official_urls:
+    - "https://www.confluent.io/"
+
+- id: freshworks
+  name: "Freshworks Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001544522"
+  founded_year: 2010
+  official_urls:
+    - "https://www.freshworks.com/"
+
+- id: zoominfo
+  name: "ZoomInfo Technologies Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: "0001794515"
+  founded_year: 2007
+  official_urls:
+    - "https://www.zoominfo.com/"
+
+# Ring 2D (Phase 11 Convergence W1) — Benchmark, ecosystem, enterprise substitution, open-core & regulatory stewards
+- id: bessemer-venture-partners
+  name: "Bessemer Venture Partners"
+  org_type: capital_investor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1911
+  official_urls:
+    - "https://www.bvp.com/"
+
+- id: benchmarkit
+  name: "Benchmarkit"
+  org_type: data_provider
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2023
+  official_urls:
+    - "https://www.benchmarkit.ai/"
+
+- id: sapphire-ventures
+  name: "Sapphire Ventures"
+  org_type: capital_investor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2011
+  official_urls:
+    - "https://sapphireventures.com/"
+
+- id: chartmogul
+  name: "ChartMogul"
+  org_type: data_provider
+  country_iso2: DE
+  sec_cik: null
+  founded_year: 2014
+  official_urls:
+    - "https://chartmogul.com/"
+
+- id: product-hunt
+  name: "Product Hunt"
+  org_type: data_provider
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2013
+  official_urls:
+    - "https://www.producthunt.com/"
+
+- id: menlo-ventures
+  name: "Menlo Ventures"
+  org_type: capital_investor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 1976
+  official_urls:
+    - "https://menlovc.com/"
+
+- id: klarna
+  name: "Klarna Group plc"
+  org_type: software_vendor
+  country_iso2: SE
+  sec_cik: "0002003292"
+  founded_year: 2005
+  official_urls:
+    - "https://www.klarna.com/"
+
+- id: supabase
+  name: "Supabase, Inc."
+  org_type: software_vendor
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2020
+  official_urls:
+    - "https://supabase.com/"
+
+- id: n8n
+  name: "n8n GmbH"
+  org_type: software_vendor
+  country_iso2: DE
+  sec_cik: null
+  founded_year: 2019
+  official_urls:
+    - "https://n8n.io/"
+
+- id: us-gsa-fedramp
+  name: "Federal Risk and Authorization Management Program (FedRAMP / GSA)"
+  org_type: sovereign
+  country_iso2: US
+  sec_cik: null
+  founded_year: 2011
+  official_urls:
+    - "https://www.fedramp.gov/"
+
+- id: esma
+  name: "European Securities and Markets Authority (ESMA)"
+  org_type: sovereign
+  country_iso2: EU
+  sec_cik: null
+  founded_year: 2011
+  official_urls:
+    - "https://www.esma.europa.eu/"

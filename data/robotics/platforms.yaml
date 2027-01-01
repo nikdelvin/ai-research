@@ -14,12 +14,20 @@
   target_asp_usd: 25000
   claimed_annual_production_units: 1040000
   verified_annual_shipments_units: 1000
+  verified_shipments_period: "2025"
   human_teleop_ratio_notes: "Internal Fremont pilot & Optimus Academy data-collection fleet; teleoperation and remote-assisted demonstrations documented alongside autonomous neural policy rollouts."
   embodied_ai_stack: "Tesla End-to-End Vision-Action Neural Stack (FSD lineage)"
   primary_use_cases:
     - "Internal EV factory battery-cell sorting and parts kitting"
     - "General repetitive factory & future domestic tasks"
-  notes: "Targets 20,000 units/week (~1.04M/yr) at scaled Fremont/Gigafactory lines — ~1.7x the entire global industrial robotics industry's 2025 output (603,307 units, IFR). Dexterous 22-DoF hand assembly and tactile durability are primary gating bottlenecks."
+  source_ids:
+    - "src-tesla-optimus-20k-week-2026"
+    - "src-p503-tesla-10k-fy2025"
+    - "src-vla-tesla-10q-q3-2026"
+    - "src-p503-tesla-def14a-2026"
+    - "src-rob-cp-humanoid-2025"
+    - "src-rob-ifr-wr2026-pres-pdf"
+  notes: "P5.03 audited: targets 20,000 units/week (~1.04M/yr; 2026 DEF 14A Milestone #3 references '1 million bots delivered') — 1.72x IFR 2025 global industrial robot output (603,307) and 27.37x cumulative Q3 2026 humanoids (~38,000). FY2025 Form 10-K ($94.83B rev, $6.41B R&D, $8.53B CapEx, 1.66M vehicles) discloses zero Optimus deliveries or segment revenue; Counterpoint 2025 implies ~5% share (~800-1,000 pilot units). Requires 2,080-4,160 t/yr NdFeB, 29.1M-52.0M actuators/yr (8.04x-14.37x global industrial), and 45.76M hand DoFs/yr; 22-DoF hand durability remains the #1 bottleneck."
 
 - id: agibot-a2
   org_id: agibot
@@ -34,12 +42,18 @@
   target_asp_usd: 35000
   claimed_annual_production_units: 15000
   verified_annual_shipments_units: 12000
+  verified_shipments_period: "2026-9M"
   human_teleop_ratio_notes: "Backed by dedicated AgiBot World large-scale teleoperation data factory; deployed primarily in commercial service, retail, and structured industrial pilots."
   embodied_ai_stack: "AgiBot GO-1 Vision-Language-Latent-Action (ViLLA)"
   primary_use_cases:
     - "Commercial service and exhibition reception"
     - "Structured electronics assembly and logistics pilots"
-  notes: "Global volume leader across 2026 independent humanoid shipment trackers (~33-40% share of ~38k cumulative global humanoids through Q3 2026), leveraging China's dense domestic actuator supply chain."
+  source_ids:
+    - "src-rob-cp-humanoid-h1-2026"
+    - "src-rob-cp-humanoid-q3-2026"
+    - "src-rob-agibot-omdia-2025"
+    - "src-rob-scmp-omdia-2025"
+  notes: "Global volume leader across 2025-2026 independent humanoid shipment trackers (Omdia 2025: 5,168 units / ~38-39% share; Counterpoint H1 2026: ~9,700 units / >43%; Q3 2026: 28.8% share of >16,000 units), leveraging China's dense domestic actuator supply chain."
 
 - id: unitree-g1
   org_id: unitree-robotics
@@ -54,12 +68,17 @@
   target_asp_usd: 16000
   claimed_annual_production_units: 20000
   verified_annual_shipments_units: 10000
+  verified_shipments_period: "2026-9M"
   human_teleop_ratio_notes: "Widely used as an affordable hardware platform for reinforcement learning, teleop datasets, and academic labs rather than autonomous multi-shift industrial work."
   embodied_ai_stack: "UnifoLM / Open-Ecosystem RL & Third-Party VLA Policies"
   primary_use_cases:
     - "Research labs, robotics developer kits, and education"
     - "Commercial demonstrations and light inspection"
-  notes: "Demonstrates aggressive Chinese hardware BOM compression (~$16k base ASP), though audited deployments remain heavily skewed toward R&D/education rather than unsupervised factory replacement."
+  source_ids:
+    - "src-rob-cp-humanoid-h1-2026"
+    - "src-rob-cp-humanoid-q3-2026"
+    - "src-rob-scmp-omdia-2025"
+  notes: "Demonstrates aggressive Chinese hardware BOM compression (~$16k base ASP), shipping 4,200 units in 2025 (Omdia, 32%), >7,000 in H1 2026 (Counterpoint, 31%), and 26.1% share in Q3 2026; audited deployments remain skewed toward R&D/education/entertainment."
 
 - id: figure-02
   org_id: figure-ai
@@ -74,12 +93,19 @@
   target_asp_usd: 50000
   claimed_annual_production_units: 100000
   verified_annual_shipments_units: 500
+  verified_shipments_period: "2025"
   human_teleop_ratio_notes: "Structured automotive sheet-metal loading pilots (BMW Spartanburg) and logistics parcel handling using onboard Helix VLA; human supervision required for exception recovery."
   embodied_ai_stack: "Figure Helix Dual-System VLA (7Hz semantic + 200Hz visuomotor)"
   primary_use_cases:
     - "Automotive body-shop sheet-metal insertion"
     - "Logistics parcel sorting and warehouse handling"
-  notes: "Transitioned from OpenAI partnership to proprietary in-house Helix VLA architecture targeting BotQ high-volume manufacturing lines."
+  source_ids:
+    - "src-rob-ifr-service-2026"
+    - "src-rob-ifr-wr2026-pres-pdf"
+    - "src-p503-figure-botq-2025"
+    - "src-p503-figure-bmw-2025"
+    - "src-p503-figure-03-2025"
+  notes: "P5.03 audited: transitioned from OpenAI partnership to proprietary Helix VLA. BotQ (Mar 2025) targets 12,000/yr initial line and 100,000 robots (3,000,000 actuators) over 4 years; 11-month BMW Spartanburg Figure 02 pilot loaded 90,000+ parts across 1,250+ runtime hours (30,000+ X3 vehicles) prior to retiring F.02 for Figure 03 (Oct 2025 paperclip-sensitivity custom tactile hands)."
 
 - id: boston-dynamics-atlas-electric
   org_id: boston-dynamics
@@ -88,18 +114,25 @@
   status: internal_pilot
   payload_kg: 25
   dof_total: 36
-  hand_dof_per_hand: 12
+  hand_dof_per_hand: 13
   battery_runtime_hours: 4
   est_bom_usd: 75000
   target_asp_usd: 120000
   claimed_annual_production_units: 30000
   verified_annual_shipments_units: 100
-  human_teleop_ratio_notes: "Autonomous automotive engine-cover sequencing pilots inside Hyundai factories with Toyota Research Institute (TRI) Large Behavior Model collaboration."
+  verified_shipments_period: "2025"
+  human_teleop_ratio_notes: "Autonomous automotive engine-cover sequencing pilots inside Hyundai Motor Group Metaplant America (HMGMA / RMAC) with Toyota Research Institute (TRI) Large Behavior Model collaboration."
   embodied_ai_stack: "Boston Dynamics Whole-Body Control + TRI Large Behavior Models"
   primary_use_cases:
     - "Heavy automotive parts sequencing"
     - "Industrial material handling"
-  notes: "Superhuman 360-degree joint articulation designed explicitly for industrial ergonomics rather than strict human kinematic mimicry."
+  source_ids:
+    - "src-rob-ifr-service-2026"
+    - "src-rob-ifr-wr2026-pres-pdf"
+    - "src-p503-bd-atlas-electric"
+    - "src-p503-bd-atlas-evolution"
+    - "src-p503-bd-robot-hands"
+  notes: "P5.03 audited: superhuman 360-degree joint articulation paired with Oct 2026 directly actuated 13-DoF industrial hand built for sim-to-real RL and durability rather than fragile human mimicry; Dec 2026 blog confirms HMGMA RMAC pilot sequencing."
 
 - id: agility-digit
   org_id: agility-robotics
@@ -114,12 +147,19 @@
   target_asp_usd: 100000
   claimed_annual_production_units: 10000
   verified_annual_shipments_units: 200
+  verified_shipments_period: "2025"
   human_teleop_ratio_notes: "First paid commercial Robots-as-a-Service (RaaS) humanoid tote-handling deployments (GXO Logistics / Spanx); intentionally uses simple 2-DoF paddle end-effectors to bypass dexterous-hand fragility."
   embodied_ai_stack: "Agility Arc Fleet Orchestration + Whole-Body Control"
   primary_use_cases:
     - "Warehouse tote transfer from AMRs to conveyors"
     - "Structured fulfillment center logistics"
-  notes: "Illustrates the pragmatic engineering trade-off: sacrificing multi-finger hand dexterity for immediate paid commercial uptime on narrow repetitive tote-moving workflows."
+  source_ids:
+    - "src-rob-ifr-service-2026"
+    - "src-rob-ifr-wr2026-pres-pdf"
+    - "src-p503-agility-robofab-2023"
+    - "src-p503-agility-gxo-expand"
+    - "src-p503-agility-aglt-nasdaq"
+  notes: "P5.03 audited: Salem, OR RoboFab (70,000 sq ft) carries 10,000/yr nameplate ceiling. GXO Flowery Branch RaaS deployment surpassed 100,000 totes moved (Oct 2026), and Agility listed on Nasdaq as AGLT (~$465M gross capital, Nov 2026) — illustrating pragmatic trade-off sacrificing multi-finger dexterity for immediate paid commercial uptime."
 
 - id: 1x-neo
   org_id: 1x-technologies
@@ -134,12 +174,19 @@
   target_asp_usd: 30000
   claimed_annual_production_units: 10000
   verified_annual_shipments_units: 200
-  human_teleop_ratio_notes: "Explicitly relies on hybrid autonomous-plus-human-teleoperator fallback in early residential home deployments to safely collect domestic Wave 3B physical data."
+  verified_shipments_period: "2025"
+  human_teleop_ratio_notes: "Product page explicitly discloses Expert Mode ('For complex tasks NEO doesn't know, an Expert from 1X can remotely supervise its actions at scheduled times to help it learn new abilities') alongside autonomous defaults for domestic Wave 3B data collection."
   embodied_ai_stack: "1X World Model + End-to-End Tendon-Driven Policy"
   primary_use_cases:
     - "Domestic household chores and home assistance"
     - "Light eldercare support pilots"
-  notes: "Soft tendon-driven low-mass (~30kg) architecture prioritizes inherent human-contact safety over heavy industrial payload."
+  source_ids:
+    - "src-rob-ifr-service-2026"
+    - "src-rob-ifr-wr2026-pres-pdf"
+    - "src-vla-1x-world-model"
+    - "src-vla-1x-neo-gamma"
+    - "src-p503-1x-neo-product"
+  notes: "P5.03 audited: soft tendon-driven low-mass (~30kg) architecture prioritizes inherent human-contact safety over heavy industrial payload and candidly documents Expert Mode human-in-the-loop supervision rather than claiming full zero-shot residential autonomy."
 
 - id: amazon-proteus-amr
   org_id: amazon
@@ -154,12 +201,21 @@
   target_asp_usd: null
   claimed_annual_production_units: 250000
   verified_annual_shipments_units: 200000
+  verified_shipments_period: "2025"
   human_teleop_ratio_notes: "Fully autonomous production fulfillment fleet exceeding 750,000-1,000,000 deployed mobile robots globally; exception handling performed by onsite human associates."
   embodied_ai_stack: "Amazon Fleet Orchestration + Tactile/Vision Picking (Sparrow/Vulcan)"
   primary_use_cases:
     - "Goods-to-person warehouse pod transport"
     - "High-speed fulfillment picking, sorting, and palletizing"
-  notes: "Empirical gold-standard proof of non-humanoid physical automation at scale: specialized wheeled AMRs + fixed suction/tactile arms dramatically compress labor-per-package without bipedal complexity."
+  source_ids:
+    - "src-rob-amzn-520k-2022"
+    - "src-rob-amzn-750k-2023"
+    - "src-rob-amzn-vulcan-2025"
+    - "src-rob-amzn-1m-2025"
+    - "src-rob-amzn-10k-fy2022"
+    - "src-rob-amzn-10k-fy2023"
+    - "src-amazon-10k-fy2025"
+  notes: "Empirical gold-standard proof of non-humanoid physical automation at scale: 520,000 (2022) -> 750,000 (2023) -> 1,000,000 (mid-2025, DeepFleet) specialized wheeled AMRs + tactile arms (Vulcan) across >300 sites."
 
 - id: fanuc-industrial-6axis-ref
   org_id: fanuc
@@ -174,9 +230,158 @@
   target_asp_usd: 55000
   claimed_annual_production_units: 120000
   verified_annual_shipments_units: 110000
+  verified_shipments_period: "2025"
   human_teleop_ratio_notes: "Zero teleoperation; deterministic caged 24/7 multi-decade operation (>100,000 hr MTBF) anchored to factory power."
   embodied_ai_stack: "Deterministic Servo Kinematics + Vision-Guided Bin Picking"
   primary_use_cases:
     - "Automotive spot welding, painting, and heavy assembly"
     - "High-throughput electronics and palletizing cells"
-  notes: "Benchmark baseline representing mature IFR industrial robotics (~603,307 global installations in 2025, 5.079M operational stock): sets the reliability, speed, and TCO hurdle humanoids must beat."
+  source_ids:
+    - "src-rob-ifr-wr2026-global"
+    - "src-rob-reliamag-wr2026-summary"
+  notes: "Benchmark baseline representing mature IFR industrial robotics (603,307 global installations in 2025, 5,079,078 operational stock): sets the reliability, speed, and TCO hurdle humanoids must beat."
+
+- id: ubtech-walker-s
+  org_id: ubtech-robotics
+  name: "UBTECH Walker S / Walker S2 / U1"
+  form_factor: humanoid_bipedal
+  status: commercial_pilot
+  payload_kg: 15
+  dof_total: 41
+  hand_dof_per_hand: 6
+  battery_runtime_hours: 3
+  est_bom_usd: null
+  target_asp_usd: null
+  claimed_annual_production_units: 5000
+  verified_annual_shipments_units: 1000
+  verified_shipments_period: "2026-H1"
+  human_teleop_ratio_notes: "Deployed across automotive/3C manufacturing pilots (Walker S) and commercial reception/service venues (U1 bionic lineup); multi-robot coordination via BrainNet 2.0 + Co-Agent."
+  embodied_ai_stack: "UBTECH BrainNet 2.0 + Co-Agent Multi-Robot Collaboration"
+  primary_use_cases:
+    - "Automotive and 3C electronics factory pilots"
+    - "Commercial reception, guidance, and exhibition services"
+  source_ids:
+    - "src-rob-cp-humanoid-2025"
+    - "src-rob-cp-humanoid-h1-2026"
+    - "src-rob-cp-humanoid-q3-2026"
+  notes: "HKEX-listed humanoid pioneer; Counterpoint tracked marginally over 5% share in 2025, ~1,000 units (4.4% share) in H1 2026, and a surge to #3 globally at 19.8% share in Q3 2026 (management raised 2026 Walker S guidance from 2,000-3,000 to 5,000 units)."
+
+- id: galbot-g1
+  org_id: galbot
+  name: "Galbot G1"
+  form_factor: humanoid_wheeled
+  status: commercial_pilot
+  payload_kg: null
+  dof_total: null
+  hand_dof_per_hand: null
+  battery_runtime_hours: null
+  est_bom_usd: null
+  target_asp_usd: null
+  claimed_annual_production_units: null
+  verified_annual_shipments_units: 1100
+  verified_shipments_period: "2026-H1"
+  human_teleop_ratio_notes: "Wheeled dual-arm humanoid deployed in unmanned retail kiosks (Galaxy Space Capsule) and Meituan pharmacy fulfillment pilots; teleop-vs-autonomy ratio undisclosed."
+  embodied_ai_stack: "Galbot GraspVLA / TrackVLA & Embodied Foundation Policies"
+  primary_use_cases:
+    - "Unmanned retail kiosk fulfillment (Galaxy Space Capsule)"
+    - "Pharmacy picking and structured commercial logistics"
+  source_ids:
+    - "src-rob-cp-humanoid-h1-2026"
+    - "src-rob-cp-humanoid-q3-2026"
+  notes: "Counterpoint H1 2026 #3 globally (>1,100 units, ~5% share) and Q3 2026 #5 (5.0% share); closes the humanoid_wheeled form-factor taxonomy gap. Private BOM, ASP, payload, DoF, and runtime kept honestly null."
+
+- id: leju-kuavo
+  org_id: leju-robotics
+  name: "Leju KUAVO (Kuafu)"
+  form_factor: humanoid_bipedal
+  status: commercial_pilot
+  payload_kg: null
+  dof_total: null
+  hand_dof_per_hand: null
+  battery_runtime_hours: null
+  est_bom_usd: null
+  target_asp_usd: null
+  claimed_annual_production_units: null
+  verified_annual_shipments_units: 650
+  verified_shipments_period: "2026-H1"
+  human_teleop_ratio_notes: "Deployed across industrial and commercial service pilots in China; continuous autonomous-vs-teleop intervention ratio undisclosed."
+  embodied_ai_stack: "Leju KUAVO Embodied Control & Open-Ecosystem Policies"
+  primary_use_cases:
+    - "Structured manufacturing and logistics pilots"
+    - "Commercial service and research demonstrations"
+  source_ids:
+    - "src-rob-cp-humanoid-2025"
+    - "src-rob-cp-humanoid-h1-2026"
+    - "src-rob-scmp-omdia-2025"
+  notes: "Counterpoint 2025 (5% share) and H1 2026 #5 globally (650 units, 2.9% share). Private BOM, ASP, payload, DoF, and battery runtime kept honestly null."
+
+- id: booster-t1
+  org_id: booster-robotics
+  name: "Booster Robotics T1 / K1"
+  form_factor: humanoid_bipedal
+  status: commercial_pilot
+  payload_kg: null
+  dof_total: null
+  hand_dof_per_hand: null
+  battery_runtime_hours: null
+  est_bom_usd: null
+  target_asp_usd: null
+  claimed_annual_production_units: null
+  verified_annual_shipments_units: null
+  verified_shipments_period: null
+  human_teleop_ratio_notes: "Developer, academic research, education, and RoboCup competition humanoid platform; autonomous industrial uptime not applicable/undisclosed."
+  embodied_ai_stack: "Booster Robotics Developer SDK & RL Locomotion Stack"
+  primary_use_cases:
+    - "Academic robotics education and developer kits"
+    - "Humanoid locomotion research and RoboCup competitions"
+  source_ids:
+    - "src-rob-cp-humanoid-q3-2026"
+  notes: "Counterpoint Q3 2026 #4 globally (5.3% share); integer shipment unit counts are not disclosed in the public summary and remain honestly null alongside private BOM, ASP, and hardware specs."
+
+- id: fourier-gr1
+  org_id: fourier-intelligence
+  name: "Fourier GR-1 / GR-2"
+  form_factor: humanoid_bipedal
+  status: commercial_pilot
+  payload_kg: null
+  dof_total: null
+  hand_dof_per_hand: null
+  battery_runtime_hours: null
+  est_bom_usd: null
+  target_asp_usd: null
+  claimed_annual_production_units: null
+  verified_annual_shipments_units: null
+  verified_shipments_period: null
+  human_teleop_ratio_notes: "Primary real-world humanoid evaluation embodiment for NVIDIA GR00T N1 (88h teleop + 827h synthetic video) and GR00T N1.5 bimanual tasks; continuous production intervention ratio undisclosed."
+  embodied_ai_stack: "Fourier Control Stack & Third-Party VLAs (NVIDIA GR00T N1 / N1.5)"
+  primary_use_cases:
+    - "Bimanual manipulation research and VLA evaluation"
+    - "Industrial and rehabilitation/service pilot programs"
+  source_ids:
+    - "src-rob-scmp-omdia-2025"
+    - "src-vla-arxiv-2503-14734"
+  notes: "Omdia 2025 top Chinese humanoid shipper and primary real-world evaluation embodiment for NVIDIA GR00T N1/N1.5; undisclosed unit totals, BOM, ASP, and detailed specs remain honestly null."
+
+- id: apptronik-apollo
+  org_id: apptronik
+  name: "Apptronik Apollo"
+  form_factor: humanoid_bipedal
+  status: commercial_pilot
+  payload_kg: null
+  dof_total: null
+  hand_dof_per_hand: null
+  battery_runtime_hours: null
+  est_bom_usd: null
+  target_asp_usd: null
+  claimed_annual_production_units: null
+  verified_annual_shipments_units: null
+  verified_shipments_period: null
+  human_teleop_ratio_notes: "Commercial industrial humanoid evaluation platform partnered with Google DeepMind Gemini Robotics; continuous multi-shift autonomous-vs-teleop intervention ratio undisclosed."
+  embodied_ai_stack: "Apptronik Whole-Body Control & Google DeepMind Gemini Robotics"
+  primary_use_cases:
+    - "Industrial logistics and manufacturing pilot evaluation"
+    - "Generalist embodied VLA evaluation (Gemini Robotics)"
+  source_ids:
+    - "src-vla-arxiv-2503-20020"
+    - "src-vla-deepmind-gemini-robotics"
+  notes: "U.S. commercial humanoid evaluation platform for Google DeepMind Gemini Robotics (arXiv:2503.20020); undisclosed unit shipments, private BOM, ASP, and specs remain honestly null."

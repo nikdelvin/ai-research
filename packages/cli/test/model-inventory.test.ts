@@ -1,6 +1,6 @@
 import { Database } from 'bun:sqlite'
 import { describe, expect, test } from 'bun:test'
-import { existsSync, mkdtempSync, rmSync } from 'node:fs'
+import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { buildDatabase } from '../src/db-builder.ts'
@@ -291,6 +291,11 @@ describe('model-inventory — full deduplicated model coverage & universal 5-sta
       expect(md).toContain('## 1. Universal 5-State Epistemic Resolution Matrix (`unfilled_gap = 0`)')
       expect(md).toContain('## 6. Complete 1199-Model Inventory Ledger')
       expect(md).toContain('`openai/gpt-6.1-skydive`')
+
+      // D1 lock: committed inventory Markdown matches freshly compiled SQLite output (timestamp-stripped)
+      const stripTimestamps = (s: string): string => s.replace(/^.*Generated.*\d{4}-\d{2}-\d{2}T.*$/gm, '').trimEnd()
+      const diskMd = readFileSync(join(REPO_ROOT, 'content/audits/model-coverage-inventory.md'), 'utf-8')
+      expect(stripTimestamps(diskMd)).toBe(stripTimestamps(md))
 
       const html = renderInventoryHtml(inv)
       expect(html).toContain('Universal 5-State Epistemic Matrix by Column')

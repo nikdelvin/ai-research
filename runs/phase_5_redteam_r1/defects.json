@@ -1,0 +1,70 @@
+{
+  "round": 1,
+  "recorded_at": "2026-12-28T23:45:30.000Z",
+  "checks_run": [
+    "V01-ci-full",
+    "V02-offline-adapter-replay",
+    "V03-all-epistemic-inventories-zero-gap",
+    "V04-sqlite-integrity",
+    "V05-sql-views-and-fts5",
+    "V06-zero-orphan-source-md",
+    "V07-zero-broken-relative-links",
+    "V08-zero-encoding-and-control-chars",
+    "V09-sha-and-provenance-hygiene",
+    "V10-zero-unlinked-digests",
+    "V11-workspace-and-secret-hygiene",
+    "V12-fair-and-doc-version-sync",
+    "L1-raw-cache-and-primary-truth",
+    "L2-cross-ring-reconciliation-and-math",
+    "L3-temporal-legal-security-goldwater"
+  ],
+  "lenses_run": [
+    "L1-raw-cache-and-primary-truth",
+    "L2-cross-ring-reconciliation-and-math",
+    "L3-temporal-legal-security-goldwater"
+  ],
+  "defects_found_count": 4,
+  "defects": [
+    {
+      "id": "D1",
+      "severity": "HIGH",
+      "category": "taxonomy_stale_paper_viii_synthesis_emitters_digests_and_dossiers",
+      "file": "packages/pipeline/src/adapters/phase5-cards.ts",
+      "detail": "Post-a7b8077 expansion reassigned Paper VIII to Ring 3C (Modular Brains) and moved Cross-Domain Epilogue / Synthesis Findings to Paper X. While data/synthesis/findings.jsonl (0 hits) and validator.ts Pass 4ap were updated, 4 code emitters still output Paper VIII for synthesis_findings (packages/pipeline/src/adapters/ring1b-cards.ts:343, phase4-cards.ts:437, phase5-cards.ts:385, packages/cli/src/phase5-inventory.ts:946), generating 720 stale digest headings ('### Paper VIII Synthesis Findings') and 9 stale rows in content/audits/phase5-coverage-inventory.md, plus stale Paper VIII synthesis labels in 12 active authored dossiers (content/audits/structural-blockers-and-regimes.md [13], content/robotics/{empirical-robot-employment-studies:9,dual-front-unemployment-synthesis:9,humanoid-scaling-and-optimus-audit:5,preregistered-robotics-forecasts:144}, content/macro/{spof-east-asia-silicon-hbm:6,spof-europe-euv-monopolies:6,spof-us-design-power-quartz:6,governance-acquihires-sbc-insiders:9,historical-tech-bubbles-cliometrics:5,supply-chain-country-geography:6}, content/corpora/training-usage-evidence-ledger.md:124) and AGENTS.md:177-183.",
+      "proposed_fix": "Update all 4 source emitters (ring1b-cards.ts:343, phase4-cards.ts:437, phase5-cards.ts:385, phase5-inventory.ts:946) from Paper VIII to Paper X; replay & merge ring1b-cards, phase4-cards, and phase5-cards offline (confirming 0 diffs & 0 stagedFiles on re-replay); regenerate inventory:phase5 --write after build:db; update the 12 active authored dossiers and AGENTS.md:177-183 while leaving Ring 3C Modular Brains Paper VIII references and historical decision-logs/runs untouched; add a permanent regression test in packages/cli/test/pipeline.test.ts banning stale Paper VIII synthesis labels across emitters, digests, inventory markdown, and active authored dossiers.",
+      "fixed": false,
+      "root_cause_fix": null
+    },
+    {
+      "id": "D2",
+      "severity": "MEDIUM",
+      "category": "lint_biome_warning_validator_optional_chain",
+      "file": "packages/cli/src/validator.ts",
+      "detail": "biome check . emitted 1 warning (lint/complexity/useOptionalChain) at packages/cli/src/validator.ts:5608 on 'if (!row || row.forecaster_type !== \"ai_research_preregistered\") continue'.",
+      "proposed_fix": "Replace line 5608 with 'if (row?.forecaster_type !== \"ai_research_preregistered\") continue' without weakening any validation check so bun run lint exits 0 with 0 errors and 0 warnings.",
+      "fixed": false,
+      "root_cause_fix": null
+    },
+    {
+      "id": "D3",
+      "severity": "MEDIUM",
+      "category": "fair_and_doc_version_count_step_drift_post_a7b8077",
+      "file": "README.md",
+      "detail": "8 active doc headers/notes drifted post-a7b8077 (55->59 tables, 66,967->66,969 rows, Phases 0-8->0-11) and Phase 5 completion: README.md:5, SPEC.md:3, and AGENTS.md:184 report 66,967 (AGENTS.md:184 also says 'Phases 6-8'); content/models/README.md:4 reports 61,438 across 47/55; content/macro/supply-chain-country-geography.md:5 reports 61,438 and 15/19 current (19/19 audited post-P4.10/P5.03); content/robotics/comparative-labor-and-robot-density.md:3 reports 66,966 post-W3; content/robotics/dual-front-unemployment-synthesis.md:10,211 cites pre-expansion P7.13/P7.07 (now P10.07/P10.01); content/robotics/preregistered-robotics-forecasts.md:144 cites 'P8 Observatory' and P7.13 (now P11.09 and P10.07).",
+      "proposed_fix": "Sync exact post-merge dist/views/summary.json totalRows (expected 66,972 after 3 card-adapter replays) and 50/59 tables, 19/19 SPOFs, Phases 6-11, P10.01/P10.07/P11.09 across all 8 files; add forward-safe regression tests in packages/cli/test/pipeline.test.ts locking CITATION.cff version === buildCroissantMetadata().version and banning pre-Phase-5 stale strings (61,438, 47/55, 0.4.0-phase4) in active headers without asserting brittle exact totalRows equality.",
+      "fixed": false,
+      "root_cause_fix": null
+    },
+    {
+      "id": "D4",
+      "severity": "MEDIUM",
+      "category": "epistemic_inventory_stale_deferred_to_phase5_labels",
+      "file": "packages/cli/src/phase4-inventory.ts",
+      "detail": "Following Phase 5 completion, packages/cli/src/phase4-inventory.ts (lines 16,18,267,336,759-767) still marks src-tesla-optimus-20k-week-2026 SHA as video_media_deferred_p5_03 ('null (video deferred P5.03)') and 5 cells of claim-tesla-optimus-20k-week as ring2b_deferred_p5_03 ('deferred P5.03'), and packages/cli/src/ring1b-inventory.ts (lines 16,251,259,284,294) still marks 3 cells of src/wave3-embodied-robotics as ring2b_pending_wave3b ('Ring 2B P5.01').",
+      "proposed_fix": "Reclassify src-tesla-optimus-20k-week-2026 in phase4-inventory.ts to unreported (video_media_oembed_only) and the 5 claim-tesla-optimus-20k-week cells to not_applicable (superseded by P5.03 row); reclassify the 3 src/wave3-embodied-robotics cells in ring1b-inventory.ts to not_applicable (tracked in Ring 2B embodied_models); remove obsolete deferred reason literals; regenerate inventory:phase4 --write and inventory:ring1b --write post-build:db; add regression assertions in phase4-inventory.test.ts and ring1b-inventory.test.ts locking zero deferred-P5.03/pending-Wave-3B labels while preserving unfilled_gap === 0.",
+      "fixed": false,
+      "root_cause_fix": null
+    }
+  ],
+  "notes": "Phase 5 Red-Team R1 read-only audit (V01-V12 + rotating deep lenses L1/L2/L3; 15 checks total) found 4 defects (1 HIGH, 3 MEDIUM, 0 LOW). Handed off cleanly to isolated Tick 2 Fixer; L4-adapter-schema-and-validator-edges and L5-adversarial-epistemic-and-statistical-stress remain orthogonal for Round 2."
+}

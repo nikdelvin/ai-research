@@ -1,0 +1,29 @@
+# Terms of Use
+
+> **Provenance Notice**: Original factual analytical digest generated deterministically by `phase10-cards` (`storage_mode: structured_digest_only`). Contains strictly bibliographic metadata, provenance status, and cross-referenced Ring 2C canonical observations — zero copied copyrighted prose.
+
+## Source Metadata
+
+| Field | Value |
+| :--- | :--- |
+| **Source ID** | `src-p1007-oa-lemley-2006-tou` |
+| **Ring** | `Ring 2C` |
+| **Kind** | `paper` |
+| **Authors / Organization** | Mark A. Lemley |
+| **Published** | `2006-01-01` |
+| **Captured** | `2026-12-30T12:18:25.614Z` |
+| **Canonical URL** | https://api.openalex.org/works/W7134259130 |
+| **License SPDX** | `CC0-1.0` |
+| **Storage Mode** | `structured_digest_only` |
+| **Content SHA-256** | `eb6c97a390508efbe012a9ac37a4831da45a53c7ccfacf8e907b76f5c0961a74` |
+| **Capture Verification** | Verified against cached raw artifact SHA-256. |
+| **Citations / Velocity** | 95 total (9.5/yr via OpenAlex CC0) |
+
+## Linked Canonical Observations
+
+- **Total Linked Rows**: `1` (synthesis_findings: `1`)
+
+### Paper XII Synthesis Findings (`synthesis_findings`)
+
+- `find-digital-ownership-revocation-disclosure-without-ownership-ceiling-2026` (`P10.07`, `E3_LEGAL_REGULATORY_RECORD`): The 2024-2026 Disclosure-Without-Ownership Ceiling: Revocable Software Licenses vs. Statutory Counter-Movements
+

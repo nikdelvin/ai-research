@@ -72,7 +72,8 @@ export const VERIFIED_PAPER_EVALS: readonly VerifiedPaperEvalEntry[] = [
     score: 43.9,
     elicitationMode: 'few_shot',
     harnessName: 'primary-paper-hendrycks-2020',
-    observedAt: '2020-09-07'
+    observedAt: '2020-09-07',
+    sourceIdOverride: 'src-arxiv-2009-03300'
   },
   {
     modelId: 'google-deepmind/chinchilla-70b',
@@ -663,6 +664,29 @@ export const createPaperEvalsAdapter = (options: PaperEvalsAdapterOptions = {}):
           estimation_method: 'disclosed_exact',
           confidence: 'high',
           source_id: 'src-arxiv-2402-00838'
+        })
+        ctx.prisma.recordIncluded(1)
+      }
+      if (enableOpenCardTokenMining && modelsById.has('openai/gpt-3-175b') && sourcesById.has('src-arxiv-2005-14165')) {
+        ctx.prisma.recordIdentified(1)
+        ctx.prisma.recordScreened(1)
+        existingNonSelfTokenModels.add('openai/gpt-3-175b')
+        computeRecords.push({
+          record_id: 'comp-paper-openai-gpt-3-175b',
+          model_id: 'openai/gpt-3-175b',
+          training_flops_low: null,
+          training_flops_mid: 3.14e23,
+          training_flops_high: null,
+          training_tokens_trillions: 0.3,
+          hardware_type: 'NVIDIA Tesla V100',
+          chip_count_est: null,
+          training_power_mw: null,
+          training_cost_usd_est: null,
+          algo_efficiency_tags: ['primary_paper_disclosed_tokens', 'brown_2020_table_2_2'],
+          energy_joules_per_task_est: null,
+          estimation_method: 'disclosed_exact',
+          confidence: 'high',
+          source_id: 'src-arxiv-2005-14165'
         })
         ctx.prisma.recordIncluded(1)
       }

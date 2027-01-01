@@ -26,4 +26,4 @@
 
 ## Empirical Evaluation Highlights
 
-- **Llama 3 8B Lunaris** (`other-industry/l3-lunaris-8b`): `bench/ifeval`: **69.0** (2026-03-19) · `bench/bbh`: **52.4** (2026-03-19) · `bench/mmlu-pro`: **37.9** (2026-03-19) · `bench/musr`: **37.3** (2024-08-13) · `bench/gpqa-main`: **30.1** (2024-08-13) · `bench/math`: **9.1** (2026-03-19) · `bench/math-level-5`: **9.1** (2024-08-13)
+- **Llama 3 8B Lunaris** (`other-industry/l3-lunaris-8b`): `bench/ifeval`: **69.0** (2026-03-19) · `bench/bbh`: **52.4** (2026-03-19) · `bench/mmlu-pro`: **37.9** (2026-03-19) · `bench/musr`: **37.3** (2024-08-13) · `bench/gpqa-main`: **30.1** (2024-08-13) · `bench/math`: **9.1** (2026-03-19)

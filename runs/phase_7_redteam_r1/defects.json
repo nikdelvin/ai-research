@@ -1,0 +1,60 @@
+{
+  "round": 1,
+  "recorded_at": "2026-12-29T12:52:00.000Z",
+  "checks_run": [
+    "V01-ci-full",
+    "V02-offline-adapter-replay",
+    "V03-all-epistemic-inventories-zero-gap",
+    "V04-sqlite-integrity",
+    "V05-sql-views-and-fts5",
+    "V06-zero-orphan-source-md",
+    "V07-zero-broken-relative-links",
+    "V08-zero-encoding-and-control-chars",
+    "V09-sha-and-provenance-hygiene",
+    "V10-zero-unlinked-digests",
+    "V11-workspace-and-secret-hygiene",
+    "V12-fair-and-doc-version-sync",
+    "L1-raw-cache-and-primary-truth",
+    "L2-cross-ring-reconciliation-and-math",
+    "L3-temporal-legal-security-goldwater"
+  ],
+  "lenses_run": [
+    "L1-raw-cache-and-primary-truth",
+    "L2-cross-ring-reconciliation-and-math",
+    "L3-temporal-legal-security-goldwater"
+  ],
+  "defects_found_count": 3,
+  "defects": [
+    {
+      "id": "D1",
+      "severity": "MEDIUM",
+      "category": "ci_test_timeout_flake_copyRepoToTmp",
+      "file": "packages/cli/test/pipeline.test.ts",
+      "detail": "bun run ci failed with 483 pass / 1 fail / 95,941 expect() across 87 files (257.87s): packages/cli/test/pipeline.test.ts:544 ('mergeStagedRun passes 4-pass validateDataset on valid multi-table merge and atomically rolls back on dangling FK') timed out at 9,652.57ms against Bun's implicit 5,000ms default timeout under parallel load (isolated run passes in 3,578.10ms). Exactly 50 copyRepoToTmp() tests in pipeline.test.ts omit an explicit timeout argument at the 82,147-row dataset scale.",
+      "proposed_fix": "Add explicit 30_000 ms timeout argument to all 50 copyRepoToTmp() tests in packages/cli/test/pipeline.test.ts (matching phase6-inventory.test.ts and phase7-inventory.test.ts) without weakening any assertion, schema check, or validator rule, then confirm bun run ci passes 484/484 cleanly.",
+      "fixed": false,
+      "root_cause_fix": null
+    },
+    {
+      "id": "D2",
+      "severity": "MEDIUM",
+      "category": "mixed_year_capex_denominator_unlabeled_in_p706",
+      "file": "content/macro/long-duree-geopolitics-and-metascience.md",
+      "detail": "In v_sovereign_defense_floor and v_long_duree_ring3_synthesis, latest_sovereign_ai_pct_capex uses same-year denominators (FY2025 $378.723B for 2025 rows EU 0.57%, GB 0.14%, IN 0.06% vs. TTM-2026 $678.06B for 2026 rows US 2.61%, CN 0.47%, CA 0.04%). The SQL math is sound, but content/macro/long-duree-geopolitics-and-metascience.md §1.1 (L21-L35) and §4 Pillar 3 (L75) list those percentages side by side without labeling the denominators, visually overstating EU/GB/IN shares relative to US/CN by 1.79x (unified TTM-2026 equivalents: EU 0.32%, GB 0.08%, IN 0.03%).",
+      "proposed_fix": "Preserve same-year SQL view math untouched; add explicit FY25 ($378.723B) vs. TTM26 ($678.06B) basis tags and unified TTM-2026 equivalents (EU 0.32%, GB 0.08%, IN 0.03%) in P7.06 §1.1 table footnote/cells and §4 L75 prose, plus a regression check in packages/cli/test/pipeline.test.ts.",
+      "fixed": false,
+      "root_cause_fix": null
+    },
+    {
+      "id": "D3",
+      "severity": "LOW",
+      "category": "stale_phase6_live_snapshot_lines_in_content_people",
+      "file": "content/people/worldview-evolution-and-revealed-preferences.md",
+      "detail": "Two active present-tense live-snapshot passages in content/people/ retain superseded Phase 6 counts after Phase 7 Wave 4 (0.7.0-phase7, 82,147 rows, 2,389 sources, 66 SQL / 67 JSON views): worldview-evolution-and-revealed-preferences.md:35 ('67,579 total canonical rows post-R3; 60 SQL views / 61 JSON exports') and agency-vs-structure-synthesis.md:32 ('346 orgs · 2,286 sources' under 'Live SQLite Value') plus L215 ('FAIR 0.6.0-phase6 sync' active status). Dated historical Wave 2 capture bullets are accurate and excluded.",
+      "proposed_fix": "Update worldview-evolution-and-revealed-preferences.md:35 (82,147 rows, 66 SQL / 67 JSON views) and agency-vs-structure-synthesis.md:32,215 (2,389 sources; note Phase 6 milestone superseded by live 0.7.0-phase7) while leaving historical dated Wave 2 notes untouched, and extend the Phase 7 Wave 4 doc-sync assertion in packages/cli/test/pipeline.test.ts.",
+      "fixed": false,
+      "root_cause_fix": null
+    }
+  ],
+  "notes": "Phase 7 Red-Team R1 read-only audit (V01-V12 + rotating deep lenses L1/L2/L3; 15 checks total) found 3 defects (0 HIGH, 2 MEDIUM, 1 LOW). Zero canonical data/ corruption detected (56/56 adapters offline 0-diff, 6/6 inventories 0 unfilled_gap w/ 100% MD parity, 24/24 analytical CLIs finite JSON, 2,389/2,389 local source .md, 103/104 Phase 7 disk-backed SHAs + 1 honest WAF-403 null). Handed off cleanly to isolated Tick 2 Fixer; L4-adapter-schema-and-validator-edges and L5-adversarial-epistemic-and-statistical-stress remain orthogonal for Round 2."
+}

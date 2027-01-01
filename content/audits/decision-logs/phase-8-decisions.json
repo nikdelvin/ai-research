@@ -1,0 +1,756 @@
+[
+  {
+    "step_id": "P8.01",
+    "phase": 8,
+    "recorded_at": "2026-12-29T16:07:00Z",
+    "question_id": "P8.01-Q1",
+    "topic": "12-Subsystem Taxonomy Coverage & Additive DataProviderSchema.ring Extension ('3C', '3D')",
+    "question": "BrainSubsystemSpecSchema (.strict()) and DATASET_MANIFEST (59 tables) are locked, whereas DataProviderSchema.ring (packages/schema/src/core.ts:61) omits '3C' and '3D'. How should P8.01 structure the ~10-14 biological neural subsystems and register its Ring 3C provider?",
+    "options": [
+      "(Recommended) Keep DATASET_MANIFEST.length === 59 and BrainSubsystemSpecSchema .strict() unchanged; extend DataProviderSchema.ring additively with '3C' and '3D' (matching RingCodeSchema); populate 12 subsystems covering 11/11 modalities, 5/5 evolutionary buckets, 4/4 genomic splits, and 3/3 Moravec polarities (6 human_dominant, 3 mixed_transitional, 3 silicon_dominant), splitting nonverbal_spatial_conceptual_thought into sub-hippocampal-spatial-map vs. sub-symbolic-formal-math-reasoning.",
+      "Populate only 10 subsystems leaving chemosensory_taste_smell or cultural_self_evolution_lt10kyr sparse and mapping cognition-subsystems-sources onto an inaccurate ring: '3' tag.",
+      "Add a 60th manifest table splitting sensory vs. symbolic subsystems and altering BrainSubsystemSpecSchema fields."
+    ],
+    "recommended_option": "(Recommended) Keep DATASET_MANIFEST.length === 59 and BrainSubsystemSpecSchema .strict() unchanged; extend DataProviderSchema.ring additively with '3C' and '3D' (matching RingCodeSchema); populate 12 subsystems covering 11/11 modalities, 5/5 evolutionary buckets, 4/4 genomic splits, and 3/3 Moravec polarities (6 human_dominant, 3 mixed_transitional, 3 silicon_dominant), splitting nonverbal_spatial_conceptual_thought into sub-hippocampal-spatial-map vs. sub-symbolic-formal-math-reasoning.",
+    "chosen_option": "(Recommended) Keep DATASET_MANIFEST.length === 59 and BrainSubsystemSpecSchema .strict() unchanged; extend DataProviderSchema.ring additively with '3C' and '3D' (matching RingCodeSchema); populate 12 subsystems covering 11/11 modalities, 5/5 evolutionary buckets, 4/4 genomic splits, and 3/3 Moravec polarities (6 human_dominant, 3 mixed_transitional, 3 silicon_dominant), splitting nonverbal_spatial_conceptual_thought into sub-hippocampal-spatial-map vs. sub-symbolic-formal-math-reasoning.",
+    "rationale": "Extending DataProviderSchema.ring to include '3C' and '3D' aligns it with RingCodeSchema without perturbing existing providers or the locked 59-table manifest. Twelve subsystems cover every enum axis while splitting nonverbal_spatial_conceptual_thought provides a within-domain control contrasting ancient spatial navigation against culturally recycled formal mathematics.",
+    "reversibility": "moderate",
+    "affected_files": [
+      "packages/schema/src/core.ts",
+      "packages/schema/test/schema.test.ts",
+      "data/registries/providers.yaml",
+      "data/cognition/brain-subsystems.yaml"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P8.01",
+    "phase": 8,
+    "recorded_at": "2026-12-29T16:07:00Z",
+    "question_id": "P8.01-Q2",
+    "topic": "Zero-Auth Adapter #57 (cognition-subsystems.ts) Over 36 Live-Verified OpenAlex CC0 Works",
+    "question": "Landmark peer-reviewed neuroscience papers sit behind publisher paywalls and WAF-403 walls that yield null SHAs and brittle scraping. How should P8.01 source, cache, hash, and replay primary citations for brain-subsystems.yaml?",
+    "options": [
+      "(Recommended) Build zero-auth Adapter #57 (packages/pipeline/src/adapters/cognition-subsystems.ts, ring '3C', paperId 'paper_8') fetching 36 live-verified OpenAlex CC0 Work JSONs (0 URL collisions, dup_urls = 4 exact, expectedDoi check, >= '1900-01-01' date floor, real SHA-256, live citation counts/velocities, storage_mode 'metadata_only', 36/36 linked in brain_subsystems), append 1 PRISMA paper_8 log (159 -> 160), and verify 0-diff offline replay.",
+      "Scrape publisher DOI landing pages directly and accept ~70% WAF-403 content_sha256: null rows with no OpenAlex citation counts.",
+      "Hand-edit brain-subsystems.yaml and sources.jsonl without a reproducible zero-auth pipeline adapter or offline replay test."
+    ],
+    "recommended_option": "(Recommended) Build zero-auth Adapter #57 (packages/pipeline/src/adapters/cognition-subsystems.ts, ring '3C', paperId 'paper_8') fetching 36 live-verified OpenAlex CC0 Work JSONs (0 URL collisions, dup_urls = 4 exact, expectedDoi check, >= '1900-01-01' date floor, real SHA-256, live citation counts/velocities, storage_mode 'metadata_only', 36/36 linked in brain_subsystems), append 1 PRISMA paper_8 log (159 -> 160), and verify 0-diff offline replay.",
+    "chosen_option": "(Recommended) Build zero-auth Adapter #57 (packages/pipeline/src/adapters/cognition-subsystems.ts, ring '3C', paperId 'paper_8') fetching 36 live-verified OpenAlex CC0 Work JSONs (0 URL collisions, dup_urls = 4 exact, expectedDoi check, >= '1900-01-01' date floor, real SHA-256, live citation counts/velocities, storage_mode 'metadata_only', 36/36 linked in brain_subsystems), append 1 PRISMA paper_8 log (159 -> 160), and verify 0-diff offline replay.",
+    "rationale": "OpenAlex CC0 API responses deliver DOI-verified bibliographic metadata, citation counts, and velocities without hitting paywalls or WAF-403 anti-bot challenges, while remaining 100% reproducible via local caching and 0-diff offline replay. Using a 1900-01-01 date floor preserves authentic publication dates across classic 1992-2016 neuroscience landmarks.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/pipeline/src/adapters/cognition-subsystems.ts",
+      "packages/pipeline/src/index.ts",
+      "packages/pipeline/src/rate-limiter.ts",
+      "packages/pipeline/test/cognition-subsystems.test.ts",
+      "data/cognition/brain-subsystems.yaml",
+      "data/observations/sources.jsonl",
+      "data/audits/prisma-logs.jsonl"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P8.01",
+    "phase": 8,
+    "recorded_at": "2026-12-29T16:07:00Z",
+    "question_id": "P8.01-Q3",
+    "topic": "Single-Level Bandwidth Basis Isolation & Non-Additive Metabolic Power Shares",
+    "question": "Peripheral sensory nerves (~10^7-10^9 bits/s) differ by ~8 orders of magnitude from conscious behavioral throughput (~10-40 bits/s), and 60-80% of the ~20 W brain energy budget funds overlapping baseline signaling. How should effective_bandwidth_bits_per_sec_est and metabolic_power_share_pct_est avoid cross-level splicing or fabricated 100% partitions?",
+    "options": [
+      "(Recommended) Restrict effective_bandwidth_bits_per_sec_est strictly to behavioral/functional cortical output channel capacity in bits/s (capped <= 1,000 bits/s in Pass 4be; 6/12 populated: 15, 35, 39.15, 40, 10, 10; 6/12 honest null; peripheral rates documented in prose only and queued for P8.02) and populate metabolic_power_share_pct_est strictly with non-additive overlapping literature estimates (6/12 populated: 18, 12, 8, 6, 5, 4%; 6/12 honest null; never summed to 100%).",
+      "Populate all 12 rows by mixing 10^7 optic-nerve peripheral bits/s with 10 conscious behavioral bits/s in the same column and scaling regional metabolic guesses to sum to 100%.",
+      "Leave effective_bandwidth_bits_per_sec_est and metabolic_power_share_pct_est null on all 12 rows despite published peer-reviewed numbers."
+    ],
+    "recommended_option": "(Recommended) Restrict effective_bandwidth_bits_per_sec_est strictly to behavioral/functional cortical output channel capacity in bits/s (capped <= 1,000 bits/s in Pass 4be; 6/12 populated: 15, 35, 39.15, 40, 10, 10; 6/12 honest null; peripheral rates documented in prose only and queued for P8.02) and populate metabolic_power_share_pct_est strictly with non-additive overlapping literature estimates (6/12 populated: 18, 12, 8, 6, 5, 4%; 6/12 honest null; never summed to 100%).",
+    "chosen_option": "(Recommended) Restrict effective_bandwidth_bits_per_sec_est strictly to behavioral/functional cortical output channel capacity in bits/s (capped <= 1,000 bits/s in Pass 4be; 6/12 populated: 15, 35, 39.15, 40, 10, 10; 6/12 honest null; peripheral rates documented in prose only and queued for P8.02) and populate metabolic_power_share_pct_est strictly with non-additive overlapping literature estimates (6/12 populated: 18, 12, 8, 6, 5, 4%; 6/12 honest null; never summed to 100%).",
+    "rationale": "Mixing peripheral receptor bandwidths with conscious behavioral throughput in one numeric column creates a 6-8 order-of-magnitude unit splice. Biological cortical energy is dominated by overlapping intrinsic baseline signaling, so fabricated additive partitions summing to 100% violate AGENTS.md §4 neurobiological precision.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/pipeline/src/adapters/cognition-subsystems.ts",
+      "packages/cli/src/validator.ts",
+      "data/cognition/brain-subsystems.yaml",
+      "content/cognition/modular-brain-subsystems-and-evolutionary-timeline.md"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P8.01",
+    "phase": 8,
+    "recorded_at": "2026-12-29T16:07:00Z",
+    "question_id": "P8.01-Q4",
+    "topic": "Neurobiological Precision, Anti-Pop-Science Guardrails, Anendophasia Terminology & Counter-Evidence",
+    "question": "Evolutionary-prior framing risks genetic determinism or pop-neuroscience clichés, and ROADMAP.md uses 'anendophonia' whereas Nedergaard & Lupyan (2024) defines the construct as anendophasia. How should P8.01 lock epistemic precision, terminology, and step boundaries?",
+    "options": [
+      "(Recommended) Require non-zero onset uncertainty bands (low < mid < high) consistent with bucket windows; >= 80-char plasticity_and_counter_evidence_notes citing primary counter-evidence (Arcaro 2017, Bedny 2011, Saffran 1996, Pessoa & Adolphs 2010, Gerkin & Castro 2015, Nedergaard & Lupyan 2024 anendophasia noting anendophonia once for FTS5, Fedorenko 2024); ban pop-neuroscience myths in Pass 4be; keep human-ai-bandwidth.jsonl (0 rows) untouched until P8.02 and mechanisms.yaml untouched until P8.05/W3.",
+      "Present genomic priors as fixed innate modules without citing Arcaro 2017, Bedny 2011, or Gerkin & Castro 2015 counter-evidence.",
+      "Pre-populate human-ai-bandwidth.jsonl rows during P8.01 ahead of P8.02."
+    ],
+    "recommended_option": "(Recommended) Require non-zero onset uncertainty bands (low < mid < high) consistent with bucket windows; >= 80-char plasticity_and_counter_evidence_notes citing primary counter-evidence (Arcaro 2017, Bedny 2011, Saffran 1996, Pessoa & Adolphs 2010, Gerkin & Castro 2015, Nedergaard & Lupyan 2024 anendophasia noting anendophonia once for FTS5, Fedorenko 2024); ban pop-neuroscience myths in Pass 4be; keep human-ai-bandwidth.jsonl (0 rows) untouched until P8.02 and mechanisms.yaml untouched until P8.05/W3.",
+    "chosen_option": "(Recommended) Require non-zero onset uncertainty bands (low < mid < high) consistent with bucket windows; >= 80-char plasticity_and_counter_evidence_notes citing primary counter-evidence (Arcaro 2017, Bedny 2011, Saffran 1996, Pessoa & Adolphs 2010, Gerkin & Castro 2015, Nedergaard & Lupyan 2024 anendophasia noting anendophonia once for FTS5, Fedorenko 2024); ban pop-neuroscience myths in Pass 4be; keep human-ai-bandwidth.jsonl (0 rows) untouched until P8.02 and mechanisms.yaml untouched until P8.05/W3.",
+    "rationale": "Enforces AGENTS.md §4's Neurobiological Precision & Anti-Pop-Science Guardrail mechanically via Pass 4be, corrects informal terminology to peer-reviewed anendophasia while retaining FTS5 discoverability, and keeps human-ai-bandwidth.jsonl cleanly scoped to P8.02.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/pipeline/src/adapters/cognition-subsystems.ts",
+      "packages/cli/src/validator.ts",
+      "data/cognition/brain-subsystems.yaml",
+      "content/cognition/modular-brain-subsystems-and-evolutionary-timeline.md"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P8.01",
+    "phase": 8,
+    "recorded_at": "2026-12-29T16:07:00Z",
+    "question_id": "P8.01-Q5",
+    "topic": "Phase 2-7 Zero-Diff Isolation, View #67 (v_brain_subsystems), Pass 4be, Monograph & Finding #89",
+    "question": "Certified Phases 2-7 maintain 0 unfilled_gap, 55/55 zero-auth zero-diff adapters (ring1b-cards.ts:425 indexes synthesis_findings.source_ids globally), dup_urls = 4, and 66 SQL / 67 JSON views. How should P8.01 expose SQLite analytics, validation, monograph synthesis, and Finding #89 without regressions?",
+    "options": [
+      "(Recommended) Isolate all brain_subsystems rows and Finding #89 (find-modular-brain-evolutionary-recency-gradient-2026, step_id 'P8.01') strictly to src-p801-* source_ids; leave mechanisms.yaml and blockers.yaml untouched; append SQLite View #67 v_brain_subsystems (66 -> 67 SQL / 67 -> 68 JSON views; pipeline.test.ts:143 -> 68) using native LOG10() with zero pooled cross-unit means; append Validator Pass 4be (5 guards + negative tests); author modular-brain-subsystems-and-evolutionary-timeline.md; update ATTRIBUTION.md, AGENTS.md, and ROADMAP.md (P8.01 [x]).",
+      "Reuse Phase 2-7 source_ids inside Finding #89 and defer adding v_brain_subsystems or Pass 4be until P8.05.",
+      "Add a pooled cross-subsystem metabolic/bandwidth composite row to v_brain_subsystems."
+    ],
+    "recommended_option": "(Recommended) Isolate all brain_subsystems rows and Finding #89 (find-modular-brain-evolutionary-recency-gradient-2026, step_id 'P8.01') strictly to src-p801-* source_ids; leave mechanisms.yaml and blockers.yaml untouched; append SQLite View #67 v_brain_subsystems (66 -> 67 SQL / 67 -> 68 JSON views; pipeline.test.ts:143 -> 68) using native LOG10() with zero pooled cross-unit means; append Validator Pass 4be (5 guards + negative tests); author modular-brain-subsystems-and-evolutionary-timeline.md; update ATTRIBUTION.md, AGENTS.md, and ROADMAP.md (P8.01 [x]).",
+    "chosen_option": "(Recommended) Isolate all brain_subsystems rows and Finding #89 (find-modular-brain-evolutionary-recency-gradient-2026, step_id 'P8.01') strictly to src-p801-* source_ids; leave mechanisms.yaml and blockers.yaml untouched; append SQLite View #67 v_brain_subsystems (66 -> 67 SQL / 67 -> 68 JSON views; pipeline.test.ts:143 -> 68) using native LOG10() with zero pooled cross-unit means; append Validator Pass 4be (5 guards + negative tests); author modular-brain-subsystems-and-evolutionary-timeline.md; update ATTRIBUTION.md, AGENTS.md, and ROADMAP.md (P8.01 [x]).",
+    "rationale": "Isolating src-p801-* protects ring1b-cards (global synthesis_findings index) and guarantees 0-diff offline replays across all 56 certified Phase 2-7 adapters, while shipping v_brain_subsystems and Pass 4be now gives P8.02-P8.06 a SQLite-native, mechanically validated base without invalid pooled averages.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/cli/src/db-builder.ts",
+      "packages/cli/src/validator.ts",
+      "packages/cli/test/pipeline.test.ts",
+      "content/cognition/modular-brain-subsystems-and-evolutionary-timeline.md",
+      "data/synthesis/findings.jsonl",
+      "ATTRIBUTION.md",
+      "AGENTS.md",
+      "ROADMAP.md"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P8.02",
+    "phase": 8,
+    "recorded_at": "2026-12-29T16:40:00Z",
+    "question_id": "P8.02-Q1",
+    "topic": "29-Row Benchmark Scope (10/11 Categories, 5/6 Units; P8.04 Boundary) & Locked 59-Table Manifest",
+    "question": "HumanAiBandwidthBenchmarkSchema (.strict()) defines 11 channel categories and 6 metric units including cognitive_prosthetic_rct and effect_pct meant for P8.04. How should P8.02 partition human-ai-bandwidth.jsonl cleanly without pre-empting P8.04 or misusing units?",
+    "options": [
+      "(Recommended) Keep DATASET_MANIFEST.length === 59 and HumanAiBandwidthBenchmarkSchema (.strict()) unchanged; populate 29 canonical rows spanning 10/11 categories and 5/6 units (reserving cognitive_prosthetic_rct and effect_pct for P8.04); report Heavey & Hurlburt (2008) 26% DES prevalence in population_or_phenomenon_notes rather than misusing pct_accuracy; validate ai_comparator_model_id against models UNION models_tier2 in Pass 4bf.",
+      "Populate all 11/11 categories and 6/6 units in P8.02 by prematurely inserting cognitive_prosthetic_rct rows ahead of P8.04 and reusing pct_accuracy for inner-speech DES prevalence.",
+      "Add a 60th manifest table separating biological human I/O channels from silicon serving metrics."
+    ],
+    "recommended_option": "(Recommended) Keep DATASET_MANIFEST.length === 59 and HumanAiBandwidthBenchmarkSchema (.strict()) unchanged; populate 29 canonical rows spanning 10/11 categories and 5/6 units (reserving cognitive_prosthetic_rct and effect_pct for P8.04); report Heavey & Hurlburt (2008) 26% DES prevalence in population_or_phenomenon_notes rather than misusing pct_accuracy; validate ai_comparator_model_id against models UNION models_tier2 in Pass 4bf.",
+    "chosen_option": "(Recommended) Keep DATASET_MANIFEST.length === 59 and HumanAiBandwidthBenchmarkSchema (.strict()) unchanged; populate 29 canonical rows spanning 10/11 categories and 5/6 units (reserving cognitive_prosthetic_rct and effect_pct for P8.04); report Heavey & Hurlburt (2008) 26% DES prevalence in population_or_phenomenon_notes rather than misusing pct_accuracy; validate ai_comparator_model_id against models UNION models_tier2 in Pass 4bf.",
+    "rationale": "Preserving the locked 59-table manifest and reserving cognitive_prosthetic_rct (effect_pct) for P8.04 keeps step boundaries crisp and prevents unit distortion, while validating ai_comparator_model_id against models UNION models_tier2 covers both model tiers without altering manifest FKs.",
+    "reversibility": "easy",
+    "affected_files": [
+      "data/cognition/human-ai-bandwidth.jsonl",
+      "packages/cli/src/validator.ts",
+      "packages/schema/test/schema.test.ts"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P8.02",
+    "phase": 8,
+    "recorded_at": "2026-12-29T16:40:00Z",
+    "question_id": "P8.02-Q2",
+    "topic": "Bridging 0/2,598 pricing_perf.throughput_tok_s Gap via Zero-Auth Adapter #58 (cognition-bandwidth.ts)",
+    "question": "Live SQLite audit found 0/2,598 llm_api_token rows in pricing_perf carry non-null throughput_tok_s or ttft_ms (artificial-analysis requires optional API key), and phase4-cards.ts indexes pricing_perf globally. How should P8.02 obtain audited silicon throughput and latency paired with live pricing_perf anchors?",
+    "options": [
+      "(Recommended) Keep data/observations/pricing-perf.jsonl byte-untouched (0-diff across all 57 existing adapters); build zero-auth Adapter #58 (packages/pipeline/src/adapters/cognition-bandwidth.ts, ring '3C', paperId 'paper_8') fetching 30 fresh non-colliding src-p802-* metadata_only sources (27 OpenAlex CC0 works 1951-2025 w/ expectedDoi or title-match guard for DOI-less Brown 1992 + 3 raw GitHub permissive primaries: MLPerf v6.0 summary_results.json, loadgen/mlperf.conf, DeepSeek Day 6 overview) parsed dynamically from cached bytes, linking 30/30 inside human_ai_bandwidth, pairing 16 rows across 6 live-priced canonical models, appending 1 PRISMA paper_8 log (160 -> 161), and verifying 0-diff offline replay.",
+      "Backfill hardcoded throughput_tok_s values into data/observations/pricing-perf.jsonl directly, breaking phase4-cards.ts zero-diff replay and mixing unversioned telemetry into the historical pricing ledger.",
+      "Leave all ai_metric_value cells null pending an optional ARTIFICIAL_ANALYSIS_API_KEY."
+    ],
+    "recommended_option": "(Recommended) Keep data/observations/pricing-perf.jsonl byte-untouched (0-diff across all 57 existing adapters); build zero-auth Adapter #58 (packages/pipeline/src/adapters/cognition-bandwidth.ts, ring '3C', paperId 'paper_8') fetching 30 fresh non-colliding src-p802-* metadata_only sources (27 OpenAlex CC0 works 1951-2025 w/ expectedDoi or title-match guard for DOI-less Brown 1992 + 3 raw GitHub permissive primaries: MLPerf v6.0 summary_results.json, loadgen/mlperf.conf, DeepSeek Day 6 overview) parsed dynamically from cached bytes, linking 30/30 inside human_ai_bandwidth, pairing 16 rows across 6 live-priced canonical models, appending 1 PRISMA paper_8 log (160 -> 161), and verifying 0-diff offline replay.",
+    "chosen_option": "(Recommended) Keep data/observations/pricing-perf.jsonl byte-untouched (0-diff across all 57 existing adapters); build zero-auth Adapter #58 (packages/pipeline/src/adapters/cognition-bandwidth.ts, ring '3C', paperId 'paper_8') fetching 30 fresh non-colliding src-p802-* metadata_only sources (27 OpenAlex CC0 works 1951-2025 w/ expectedDoi or title-match guard for DOI-less Brown 1992 + 3 raw GitHub permissive primaries: MLPerf v6.0 summary_results.json, loadgen/mlperf.conf, DeepSeek Day 6 overview) parsed dynamically from cached bytes, linking 30/30 inside human_ai_bandwidth, pairing 16 rows across 6 live-priced canonical models, appending 1 PRISMA paper_8 log (160 -> 161), and verifying 0-diff offline replay.",
+    "rationale": "MLPerf Inference v6.0 and DeepSeek Day 6 H800 production telemetry deliver audited, permissive-licensed, zero-auth throughput and latency figures parsed deterministically from cached raw bytes, while joining live pricing_perf prices inside SQLite View #68 protects pricing_perf immutability and certified Phase 2-7 offline replays.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/pipeline/src/adapters/cognition-bandwidth.ts",
+      "packages/pipeline/src/index.ts",
+      "packages/pipeline/src/rate-limiter.ts",
+      "packages/pipeline/test/cognition-bandwidth.test.ts",
+      "data/registries/providers.yaml",
+      "data/cognition/human-ai-bandwidth.jsonl",
+      "data/observations/sources.jsonl",
+      "data/audits/prisma-logs.jsonl"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P8.02",
+    "phase": 8,
+    "recorded_at": "2026-12-29T16:40:00Z",
+    "question_id": "P8.02-Q3",
+    "topic": "Unit-Matched Ratio Direction, Shannon bits/tok (5.5 Mid, [4.0, 10.0] Sweep) & Serving-Scale Isolation",
+    "question": "How should P8.02 avoid inverted latency ratios, raw UTF-8 bitrate inflation (32 bits/tok), and rack-vs-user throughput conflation when computing silicon_to_human_ratio?",
+    "options": [
+      "(Recommended) Lock same-unit parity (ai_metric_unit === human_metric_unit) with ratio = ai/human for wpm/bits_per_sec/watts/pct_accuracy and ratio = human/ai for ms (<= 2% tol., so > 1 means silicon faster for ms); use 1 tok/s = 45.0 wpm and Shannon entropy mid = 5.5 bits/tok with [4.0, 5.5, 10.0] dossier sensitivity sweep (banning 32 bits/tok); label exact serving scales on every silicon row; keep 13 honest human-only nulls; forbid any cross-unit or cross-scale pooled grand mean.",
+      "Use raw ASCII/UTF-8 character encodings (~32 bits/tok) and compute ai / human uniformly across both bits/s and ms.",
+      "Compare a single 72-GPU GB300 NVL72 rack aggregate figure directly against one human reader without reporting per-user or per-GPU baselines or power draw."
+    ],
+    "recommended_option": "(Recommended) Lock same-unit parity (ai_metric_unit === human_metric_unit) with ratio = ai/human for wpm/bits_per_sec/watts/pct_accuracy and ratio = human/ai for ms (<= 2% tol., so > 1 means silicon faster for ms); use 1 tok/s = 45.0 wpm and Shannon entropy mid = 5.5 bits/tok with [4.0, 5.5, 10.0] dossier sensitivity sweep (banning 32 bits/tok); label exact serving scales on every silicon row; keep 13 honest human-only nulls; forbid any cross-unit or cross-scale pooled grand mean.",
+    "chosen_option": "(Recommended) Lock same-unit parity (ai_metric_unit === human_metric_unit) with ratio = ai/human for wpm/bits_per_sec/watts/pct_accuracy and ratio = human/ai for ms (<= 2% tol., so > 1 means silicon faster for ms); use 1 tok/s = 45.0 wpm and Shannon entropy mid = 5.5 bits/tok with [4.0, 5.5, 10.0] dossier sensitivity sweep (banning 32 bits/tok); label exact serving scales on every silicon row; keep 13 honest human-only nulls; forbid any cross-unit or cross-scale pooled grand mean.",
+    "rationale": "Shannon linguistic entropy avoids inflating LLM bitrates by 6x-8x with raw UTF-8 overhead, while separating serving scales and tagging ratio_direction prevents misleading rack-vs-brain headline ratios and inverted latency interpretations.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/pipeline/src/adapters/cognition-bandwidth.ts",
+      "packages/cli/src/validator.ts",
+      "packages/cli/src/db-builder.ts",
+      "content/cognition/human-ai-bandwidth-benchmarks.md"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P8.02",
+    "phase": 8,
+    "recorded_at": "2026-12-29T16:40:00Z",
+    "question_id": "P8.02-Q4",
+    "topic": "Six-Pillar Steelmanned Counter-Evidence (bits/J, RULER Context Collapse, KV-Cache Inflation, Speed-Reading, Anendophasia, 10^8:1 Compression)",
+    "question": "Which peer-reviewed counter-evidence pillars must be structurally required on every row and in the curated dossier to prevent overstating silicon advantage?",
+    "options": [
+      "(Recommended) Require >= 80-char cited counter_evidence_and_limits plus Pass 4be pop-neuroscience myth ban on all rows, and include a six-pillar dossier synthesis: (1) watts/bits-per-Joule power normalization (20 W brain vs. 1,400 W 1x GB300 / 100.8 kW NVL72 GPU-TGP only), (2) Hsieh 2024 RULER & Liu 2024 Lost-in-the-Middle context decay, (3) DeepSeek 56.3% KV-cache hit inflation (2.29x) & DistServe/Sarathi-Serve tradeoffs, (4) Rayner 2016/Brysbaert 2019 speed-reading & Foulke & Sticht 1969 listening ceilings, (5) Heavey & Hurlburt 2008 26% DES + Nedergaard & Lupyan 2024 anendophasia (noting anendophonia once), and (6) 10^8:1 sensory-to-conscious compression.",
+      "Present headline silicon-to-human ratios without power-normalized bits/J, RULER context decay, or KV-cache hit decomposition.",
+      "Fold P8.04 cognitive-offloading and developer-RCT rework findings into P8.02 before P8.04 runs."
+    ],
+    "recommended_option": "(Recommended) Require >= 80-char cited counter_evidence_and_limits plus Pass 4be pop-neuroscience myth ban on all rows, and include a six-pillar dossier synthesis: (1) watts/bits-per-Joule power normalization (20 W brain vs. 1,400 W 1x GB300 / 100.8 kW NVL72 GPU-TGP only), (2) Hsieh 2024 RULER & Liu 2024 Lost-in-the-Middle context decay, (3) DeepSeek 56.3% KV-cache hit inflation (2.29x) & DistServe/Sarathi-Serve tradeoffs, (4) Rayner 2016/Brysbaert 2019 speed-reading & Foulke & Sticht 1969 listening ceilings, (5) Heavey & Hurlburt 2008 26% DES + Nedergaard & Lupyan 2024 anendophasia (noting anendophonia once), and (6) 10^8:1 sensory-to-conscious compression.",
+    "chosen_option": "(Recommended) Require >= 80-char cited counter_evidence_and_limits plus Pass 4be pop-neuroscience myth ban on all rows, and include a six-pillar dossier synthesis: (1) watts/bits-per-Joule power normalization (20 W brain vs. 1,400 W 1x GB300 / 100.8 kW NVL72 GPU-TGP only), (2) Hsieh 2024 RULER & Liu 2024 Lost-in-the-Middle context decay, (3) DeepSeek 56.3% KV-cache hit inflation (2.29x) & DistServe/Sarathi-Serve tradeoffs, (4) Rayner 2016/Brysbaert 2019 speed-reading & Foulke & Sticht 1969 listening ceilings, (5) Heavey & Hurlburt 2008 26% DES + Nedergaard & Lupyan 2024 anendophasia (noting anendophonia once), and (6) 10^8:1 sensory-to-conscious compression.",
+    "rationale": "Enforces AGENTS.md §4 Neurobiological Precision & Anti-Pop-Science Policy mechanically while converting a naive speedup table into a falsifiable audit quantifying energy, context-fidelity, and cache-accounting deflators.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/pipeline/src/adapters/cognition-bandwidth.ts",
+      "packages/cli/src/validator.ts",
+      "content/cognition/human-ai-bandwidth-benchmarks.md",
+      "data/synthesis/findings.jsonl"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P8.02",
+    "phase": 8,
+    "recorded_at": "2026-12-29T16:40:00Z",
+    "question_id": "P8.02-Q5",
+    "topic": "Phase 2-7 & P8.01 Zero-Diff Isolation, View #68 (v_human_ai_bandwidth), Pass 4bf, Monograph & Finding #90",
+    "question": "Certified Phases 2-7 and P8.01 maintain 0 unfilled_gap, 56/56 zero-auth zero-diff adapters, dup_urls = 4, and 67 SQL / 68 JSON views. How should P8.02 ship SQLite joins, validation, dossier synthesis, and Paper X Finding #90 without regressions?",
+    "options": [
+      "(Recommended) Isolate Paper X Finding #90 (find-human-ai-bandwidth-asymmetry-and-power-context-bounds-2026, step_id 'P8.02', cross_ring_paradox) strictly to src-p802-* source_ids; leave brain-subsystems.yaml, pricing-perf.jsonl, mechanisms.yaml, and blockers.yaml untouched; append SQLite View #68 v_human_ai_bandwidth (68 SQL / 69 JSON views; pipeline.test.ts:143 -> 69) joining models UNION models_tier2, epoch_eci, and live pricing_perf with zero pooled grand mean; append Validator Pass 4bf (6 guards + 8 negative tests); author human-ai-bandwidth-benchmarks.md; update ATTRIBUTION.md, AGENTS.md, and ROADMAP.md (P8.02 [x]).",
+      "Cite src-p801-* or Phase 2-7 source_ids inside Finding #90, risking cross-phase card-adapter diffs on ring1b-cards.",
+      "Defer v_human_ai_bandwidth and Pass 4bf until P8.05 and ship raw JSONL rows without SQLite pricing/ECI joins."
+    ],
+    "recommended_option": "(Recommended) Isolate Paper X Finding #90 (find-human-ai-bandwidth-asymmetry-and-power-context-bounds-2026, step_id 'P8.02', cross_ring_paradox) strictly to src-p802-* source_ids; leave brain-subsystems.yaml, pricing-perf.jsonl, mechanisms.yaml, and blockers.yaml untouched; append SQLite View #68 v_human_ai_bandwidth (68 SQL / 69 JSON views; pipeline.test.ts:143 -> 69) joining models UNION models_tier2, epoch_eci, and live pricing_perf with zero pooled grand mean; append Validator Pass 4bf (6 guards + 8 negative tests); author human-ai-bandwidth-benchmarks.md; update ATTRIBUTION.md, AGENTS.md, and ROADMAP.md (P8.02 [x]).",
+    "chosen_option": "(Recommended) Isolate Paper X Finding #90 (find-human-ai-bandwidth-asymmetry-and-power-context-bounds-2026, step_id 'P8.02', cross_ring_paradox) strictly to src-p802-* source_ids; leave brain-subsystems.yaml, pricing-perf.jsonl, mechanisms.yaml, and blockers.yaml untouched; append SQLite View #68 v_human_ai_bandwidth (68 SQL / 69 JSON views; pipeline.test.ts:143 -> 69) joining models UNION models_tier2, epoch_eci, and live pricing_perf with zero pooled grand mean; append Validator Pass 4bf (6 guards + 8 negative tests); author human-ai-bandwidth-benchmarks.md; update ATTRIBUTION.md, AGENTS.md, and ROADMAP.md (P8.02 [x]).",
+    "rationale": "Isolating src-p802-* inside Finding #90 preserves 0-diff offline replays across all 57 existing adapters (including ring1b-cards' global synthesis_findings index) and keeps dup_urls = 4 exact, while View #68 pairs bandwidth rows directly against live pricing_perf costs and context windows without mutating canonical Ring 1A tables.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/cli/src/db-builder.ts",
+      "packages/cli/src/validator.ts",
+      "packages/cli/test/pipeline.test.ts",
+      "content/cognition/human-ai-bandwidth-benchmarks.md",
+      "data/synthesis/findings.jsonl",
+      "ATTRIBUTION.md",
+      "AGENTS.md",
+      "ROADMAP.md"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P8.03",
+    "phase": 8,
+    "recorded_at": "2026-12-29T17:14:00Z",
+    "question_id": "P8.03-Q1",
+    "topic": "Scope Boundary — Locked 59-Table Manifest, Zero Mutation of P8.01/P8.02 Tables & Untouched db-builder.ts (68 SQL / 69 JSON Views)",
+    "question": "ROADMAP.md lists P8.03 target files strictly as data/observations/sources.jsonl and content/cognition/genomic-bottleneck-and-neuronal-recycling.md, with no new table or SQL view requested. Should P8.03 leave DATASET_MANIFEST, brain-subsystems.yaml, human-ai-bandwidth.jsonl, mechanisms.yaml, and db-builder.ts completely untouched?",
+    "options": [
+      "(Recommended) Keep DATASET_MANIFEST.length === 59, data/cognition/brain-subsystems.yaml (12), data/cognition/human-ai-bandwidth.jsonl (29; cognitive_prosthetic_rct + effect_pct reserved for P8.04), data/synthesis/mechanisms.yaml (8; mech-evolutionary-recency-inverse-moravec-prosthetic reserved for P8.05), data/registries/blockers.yaml (13), and packages/cli/src/db-builder.ts (68 SQL / 69 JSON views; pipeline.test.ts:143 = 69) byte-untouched. Anchor P8.03 strictly on live read-only queries against Views #67 v_brain_subsystems, #68 v_human_ai_bandwidth, models/compute (analyze:ring1a biologicalBaseline), 40 fresh src-p803-* OpenAlex CC0 primaries, curated monograph content/cognition/genomic-bottleneck-and-neuronal-recycling.md, Validator Pass 4bg, and Paper X Finding #91.",
+      "Add a 60th manifest table (data/cognition/genomic-plasticity-evidence.jsonl) and SQLite View #69 in P8.03.",
+      "Retroactively append src-p803-* citations into brain-subsystems.yaml and mechanisms.yaml, risking cognition-subsystems replay drift and pre-empting P8.05."
+    ],
+    "recommended_option": "(Recommended) Keep DATASET_MANIFEST.length === 59, data/cognition/brain-subsystems.yaml (12), data/cognition/human-ai-bandwidth.jsonl (29; cognitive_prosthetic_rct + effect_pct reserved for P8.04), data/synthesis/mechanisms.yaml (8; mech-evolutionary-recency-inverse-moravec-prosthetic reserved for P8.05), data/registries/blockers.yaml (13), and packages/cli/src/db-builder.ts (68 SQL / 69 JSON views; pipeline.test.ts:143 = 69) byte-untouched. Anchor P8.03 strictly on live read-only queries against Views #67 v_brain_subsystems, #68 v_human_ai_bandwidth, models/compute (analyze:ring1a biologicalBaseline), 40 fresh src-p803-* OpenAlex CC0 primaries, curated monograph content/cognition/genomic-bottleneck-and-neuronal-recycling.md, Validator Pass 4bg, and Paper X Finding #91.",
+    "chosen_option": "(Recommended) Keep DATASET_MANIFEST.length === 59, data/cognition/brain-subsystems.yaml (12), data/cognition/human-ai-bandwidth.jsonl (29; cognitive_prosthetic_rct + effect_pct reserved for P8.04), data/synthesis/mechanisms.yaml (8; mech-evolutionary-recency-inverse-moravec-prosthetic reserved for P8.05), data/registries/blockers.yaml (13), and packages/cli/src/db-builder.ts (68 SQL / 69 JSON views; pipeline.test.ts:143 = 69) byte-untouched. Anchor P8.03 strictly on live read-only queries against Views #67 v_brain_subsystems, #68 v_human_ai_bandwidth, models/compute (analyze:ring1a biologicalBaseline), 40 fresh src-p803-* OpenAlex CC0 primaries, curated monograph content/cognition/genomic-bottleneck-and-neuronal-recycling.md, Validator Pass 4bg, and Paper X Finding #91.",
+    "rationale": "Respects the locked 59-table manifest and crisp Ring 3C step boundaries (P8.04 owns cognitive_prosthetic_rct + effect_pct; P8.05 owns populating mech-evolutionary-recency-inverse-moravec-prosthetic and cognition-analysis.ts) while guaranteeing exact 0-diff offline replays on Adapters #57 and #58.",
+    "reversibility": "easy",
+    "affected_files": [
+      "data/observations/sources.jsonl",
+      "content/cognition/genomic-bottleneck-and-neuronal-recycling.md",
+      "data/synthesis/findings.jsonl",
+      "packages/cli/src/validator.ts"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P8.03",
+    "phase": 8,
+    "recorded_at": "2026-12-29T17:14:00Z",
+    "question_id": "P8.03-Q2",
+    "topic": "Deterministic Zero-Auth Adapter #59 (cognition-genomic-recycling.ts) & 40 Live-Verified DOI-Locked OpenAlex CC0 Primaries",
+    "question": "Should P8.03 ingest its 40 peer-reviewed neuroscience, connectomics, archaeology, genetics, plasticity, and developmental-ML primaries via a registered zero-auth pipeline adapter (ADAPTER_REGISTRY #59) or via a throwaway fetch script?",
+    "options": [
+      "(Recommended) Register zero-auth Adapter #59 (packages/pipeline/src/adapters/cognition-genomic-recycling.ts, id 'cognition-genomic-recycling', providerId 'cognition-genomic-recycling-sources', ring '3C', paperId 'paper_8', requiredEnvVars []) in packages/pipeline/src/index.ts, packages/pipeline/src/rate-limiter.ts, and data/registries/providers.yaml (63 -> 64, preserving YAML comments). Fetch & SHA-256-cache 40 live-verified non-colliding src-p803-* metadata_only OpenAlex CC0 works (1963-2024, 37,450 cumulative cites, mean 936.3, 100% expectedDoi assertion, >= 1900-01-01 historical date floor, dup_urls = 4 exact, local_path null deferred to Phase 8 Convergence Wave 2), emit 1 PrismaScreeningLog (paper_8, 161 -> 162), and lock 0-diff offline replay in cognition-genomic-recycling.test.ts.",
+      "Fetch papers via a one-off script under .cache/phase-runner/ outside ADAPTER_REGISTRY, forfeiting V02-offline-adapter-replay coverage and preserveCanonicalSourceEnrichments() protection.",
+      "Scrape paywalled publisher HTML pages (science.org, nature.com, cell.com), incurring avoidable WAF 403s and null SHAs."
+    ],
+    "recommended_option": "(Recommended) Register zero-auth Adapter #59 (packages/pipeline/src/adapters/cognition-genomic-recycling.ts, id 'cognition-genomic-recycling', providerId 'cognition-genomic-recycling-sources', ring '3C', paperId 'paper_8', requiredEnvVars []) in packages/pipeline/src/index.ts, packages/pipeline/src/rate-limiter.ts, and data/registries/providers.yaml (63 -> 64, preserving YAML comments). Fetch & SHA-256-cache 40 live-verified non-colliding src-p803-* metadata_only OpenAlex CC0 works (1963-2024, 37,450 cumulative cites, mean 936.3, 100% expectedDoi assertion, >= 1900-01-01 historical date floor, dup_urls = 4 exact, local_path null deferred to Phase 8 Convergence Wave 2), emit 1 PrismaScreeningLog (paper_8, 161 -> 162), and lock 0-diff offline replay in cognition-genomic-recycling.test.ts.",
+    "chosen_option": "(Recommended) Register zero-auth Adapter #59 (packages/pipeline/src/adapters/cognition-genomic-recycling.ts, id 'cognition-genomic-recycling', providerId 'cognition-genomic-recycling-sources', ring '3C', paperId 'paper_8', requiredEnvVars []) in packages/pipeline/src/index.ts, packages/pipeline/src/rate-limiter.ts, and data/registries/providers.yaml (63 -> 64, preserving YAML comments). Fetch & SHA-256-cache 40 live-verified non-colliding src-p803-* metadata_only OpenAlex CC0 works (1963-2024, 37,450 cumulative cites, mean 936.3, 100% expectedDoi assertion, >= 1900-01-01 historical date floor, dup_urls = 4 exact, local_path null deferred to Phase 8 Convergence Wave 2), emit 1 PrismaScreeningLog (paper_8, 161 -> 162), and lock 0-diff offline replay in cognition-genomic-recycling.test.ts.",
+    "rationale": "Mirrors cognition-subsystems.ts (#57) and cognition-bandwidth.ts (#58), ensuring deterministic 0-diff offline replay across future V02 red-team sweeps, strict expectedDoi identity verification eliminating wrong-paper DOI traps, and clean CC0 licensing with 40/40 SHA-256 hashes.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/pipeline/src/adapters/cognition-genomic-recycling.ts",
+      "packages/pipeline/src/index.ts",
+      "packages/pipeline/src/rate-limiter.ts",
+      "packages/pipeline/test/cognition-genomic-recycling.test.ts",
+      "data/registries/providers.yaml",
+      "data/observations/sources.jsonl",
+      "data/audits/prisma-logs.jsonl"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P8.03",
+    "phase": 8,
+    "recorded_at": "2026-12-29T17:14:00Z",
+    "question_id": "P8.03-Q3",
+    "topic": "Information-Theoretic Audit of Zador's Genomic Bottleneck (10^5x-10^7x Compression), Three-Timescale Taxonomy & Multimodal Exposure Accounting",
+    "question": "How should P8.03 rigorously test the claim that human evolution pre-trained a neural network and passed the weights through DNA without endorsing a false weight-table analogy or omitting quantitative comparisons to live frontier model checkpoints?",
+    "options": [
+      "(Recommended) Separate and quantify three layers with low/mid/high uncertainty bounds: (1) Genomic Bottleneck bit-budget accounting (Nurk 2022 raw 763.8 MB / 728.4 MiB, Rands 2014 62.6 MB, Christmas 2023 Zoonomia 25.2-81.7 MB, exons 11.5 MB vs. Pakkenberg 2003 1.5e14 / Tang 2001 1.64e14 synapses x Bartol 2015 4.7 bits = 88.1-96.3 TB weights, 656.3 TB w/ sparse graph addressing -> 1.15e5x-8.59e5x raw / 1.08e6x-2.60e7x Zoonomia) contrasted with live SQLite frontier checkpoints (Llama-3.1-405B 405-810 GB, DeepSeek-V3/R1 671 GB FP8) and analyze:ring1a (50T tokens = 500,000x vs. 100M, 232.67 MW = 11,633,500x 20 W brain), establishing DNA as a low-Kolmogorov-complexity generative wiring program & regularizer; (2) Three-Timescale Regime Decomposition over v_brain_subsystems (Ancient 8/12, Gene-Culture 2/12, Cultural Recycling 2/12); and (3) Multimodal Exposure Denominator Correction via Gilkerson 2017 LENA + ~1e15 raw sensory bits over 5 years (Frank 2023).",
+      "Adopt the DNA = evolutionary weight checkpoint metaphor uncritically and compare raw 763.8 MB DNA against 50T text tokens without Zoonomia constraint bounds or multimodal sensory exposure.",
+      "Report only qualitative prose without closed-form compression ratios or live SQLite model-checkpoint couplings."
+    ],
+    "recommended_option": "(Recommended) Separate and quantify three layers with low/mid/high uncertainty bounds: (1) Genomic Bottleneck bit-budget accounting (Nurk 2022 raw 763.8 MB / 728.4 MiB, Rands 2014 62.6 MB, Christmas 2023 Zoonomia 25.2-81.7 MB, exons 11.5 MB vs. Pakkenberg 2003 1.5e14 / Tang 2001 1.64e14 synapses x Bartol 2015 4.7 bits = 88.1-96.3 TB weights, 656.3 TB w/ sparse graph addressing -> 1.15e5x-8.59e5x raw / 1.08e6x-2.60e7x Zoonomia) contrasted with live SQLite frontier checkpoints (Llama-3.1-405B 405-810 GB, DeepSeek-V3/R1 671 GB FP8) and analyze:ring1a (50T tokens = 500,000x vs. 100M, 232.67 MW = 11,633,500x 20 W brain), establishing DNA as a low-Kolmogorov-complexity generative wiring program & regularizer; (2) Three-Timescale Regime Decomposition over v_brain_subsystems (Ancient 8/12, Gene-Culture 2/12, Cultural Recycling 2/12); and (3) Multimodal Exposure Denominator Correction via Gilkerson 2017 LENA + ~1e15 raw sensory bits over 5 years (Frank 2023).",
+    "chosen_option": "(Recommended) Separate and quantify three layers with low/mid/high uncertainty bounds: (1) Genomic Bottleneck bit-budget accounting (Nurk 2022 raw 763.8 MB / 728.4 MiB, Rands 2014 62.6 MB, Christmas 2023 Zoonomia 25.2-81.7 MB, exons 11.5 MB vs. Pakkenberg 2003 1.5e14 / Tang 2001 1.64e14 synapses x Bartol 2015 4.7 bits = 88.1-96.3 TB weights, 656.3 TB w/ sparse graph addressing -> 1.15e5x-8.59e5x raw / 1.08e6x-2.60e7x Zoonomia) contrasted with live SQLite frontier checkpoints (Llama-3.1-405B 405-810 GB, DeepSeek-V3/R1 671 GB FP8) and analyze:ring1a (50T tokens = 500,000x vs. 100M, 232.67 MW = 11,633,500x 20 W brain), establishing DNA as a low-Kolmogorov-complexity generative wiring program & regularizer; (2) Three-Timescale Regime Decomposition over v_brain_subsystems (Ancient 8/12, Gene-Culture 2/12, Cultural Recycling 2/12); and (3) Multimodal Exposure Denominator Correction via Gilkerson 2017 LENA + ~1e15 raw sensory bits over 5 years (Frank 2023).",
+    "rationale": "Exact T2T/Zoonomia/connectomic bit-budget accounting exposes the 5-7 order-of-magnitude compression bottleneck directly, prevents conflating decimal MB with MiB or text tokens with embodied multimodal streams, and cleanly links Ring 1A biologicalBaseline to Ring 3C v_brain_subsystems.",
+    "reversibility": "easy",
+    "affected_files": [
+      "content/cognition/genomic-bottleneck-and-neuronal-recycling.md",
+      "data/synthesis/findings.jsonl"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P8.03",
+    "phase": 8,
+    "recorded_at": "2026-12-29T17:14:00Z",
+    "question_id": "P8.03-Q4",
+    "topic": "Five-Pillar Steelmanned Counter-Evidence (Activity-Dependent Wiring, Pluripotent Plasticity, BabyLM/SAYCam, Holocene Sweeps + FOXP2 Refutation & Falsification)",
+    "question": "What counter-evidence and falsification criteria are required to prevent P8.03 from overstating genomic determinism or repeating outdated genetics narratives?",
+    "options": [
+      "(Recommended) Include five steelmanned pillars in the monograph: (1) developmental wiring & spontaneous prenatal retinal waves (Sperry 1963, Hubel & Wiesel 1970, Meister 1991, Ackman 2012, Arcaro 2017); (2) pluripotent cross-modal cortical plasticity vs. pre-reading white-matter VWFA connectivity (von Melchner 2000, Sadato 1996, Bedny 2011/2017, Merabet 2008 vs. Saygin 2016); (3) Core Knowledge (Spelke & Kinzler 2007, Lake 2017) vs. statistical learning & BabyLM/SAYCam developmental ML (Saffran 1996, Frank 2023, Orhan 2020, Warstadt 2023, Hu 2024, Vong 2024 61h headcam); (4) Holocene single-locus sweeps (Laland 2010, Richerson 2010, Boyd 2011, Tishkoff 2007 LCT) paired with explicit refutation of the outdated recent FOXP2 sweep myth (Atkinson et al. 2018 Cell); and (5) bidirectional falsification criteria handing to P8.05 and P9.02.",
+      "Present Zador (2019) and Dehaene (2007) uncritically without Bedny (2017), Vong (2024), BabyLM, or Atkinson (2018).",
+      "Repeat the outdated 2002 FOXP2 recent-human-sweep claim without checking Atkinson et al. (2018)."
+    ],
+    "recommended_option": "(Recommended) Include five steelmanned pillars in the monograph: (1) developmental wiring & spontaneous prenatal retinal waves (Sperry 1963, Hubel & Wiesel 1970, Meister 1991, Ackman 2012, Arcaro 2017); (2) pluripotent cross-modal cortical plasticity vs. pre-reading white-matter VWFA connectivity (von Melchner 2000, Sadato 1996, Bedny 2011/2017, Merabet 2008 vs. Saygin 2016); (3) Core Knowledge (Spelke & Kinzler 2007, Lake 2017) vs. statistical learning & BabyLM/SAYCam developmental ML (Saffran 1996, Frank 2023, Orhan 2020, Warstadt 2023, Hu 2024, Vong 2024 61h headcam); (4) Holocene single-locus sweeps (Laland 2010, Richerson 2010, Boyd 2011, Tishkoff 2007 LCT) paired with explicit refutation of the outdated recent FOXP2 sweep myth (Atkinson et al. 2018 Cell); and (5) bidirectional falsification criteria handing to P8.05 and P9.02.",
+    "chosen_option": "(Recommended) Include five steelmanned pillars in the monograph: (1) developmental wiring & spontaneous prenatal retinal waves (Sperry 1963, Hubel & Wiesel 1970, Meister 1991, Ackman 2012, Arcaro 2017); (2) pluripotent cross-modal cortical plasticity vs. pre-reading white-matter VWFA connectivity (von Melchner 2000, Sadato 1996, Bedny 2011/2017, Merabet 2008 vs. Saygin 2016); (3) Core Knowledge (Spelke & Kinzler 2007, Lake 2017) vs. statistical learning & BabyLM/SAYCam developmental ML (Saffran 1996, Frank 2023, Orhan 2020, Warstadt 2023, Hu 2024, Vong 2024 61h headcam); (4) Holocene single-locus sweeps (Laland 2010, Richerson 2010, Boyd 2011, Tishkoff 2007 LCT) paired with explicit refutation of the outdated recent FOXP2 sweep myth (Atkinson et al. 2018 Cell); and (5) bidirectional falsification criteria handing to P8.05 and P9.02.",
+    "rationale": "Steelmanning prenatal retinal waves, surgical cross-modal rewiring, BabyLM/SAYCam developmental ML, and genuine Holocene lactase sweeps while correcting the FOXP2 recent-sweep myth eliminates confirmation bias and gives P8.05 empirically falsifiable bounds.",
+    "reversibility": "easy",
+    "affected_files": [
+      "content/cognition/genomic-bottleneck-and-neuronal-recycling.md",
+      "data/synthesis/findings.jsonl"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P8.03",
+    "phase": 8,
+    "recorded_at": "2026-12-29T17:14:00Z",
+    "question_id": "P8.03-Q5",
+    "topic": "Zero-Diff Cross-Phase Isolation, Paper X Finding #91 (First falsified_myth Linking 40/40 src-p803-*), Pass 4bg & P8.05/P9.02 Handoffs",
+    "question": "How should P8.03 log Finding #91 (activating falsified_myth for the first time among 91 findings), link all 40/40 src-p803-* sources to avoid unlinked Wave 2 digests, enforce mechanical validation, and avoid cross-phase replay drift?",
+    "options": [
+      "(Recommended) Append Paper X Finding #91 (find-genomic-bottleneck-neuronal-recycling-and-plasticity-bounds-2026, step_id 'P8.03', finding_kind 'falsified_myth', 90 -> 91) isolated strictly to all 40/40 src-p803-* IDs (zero Phase 2-7, src-p801-*, or src-p802-* bleed), append Validator Pass 4bg (5 guards + 6 negative unit tests in pipeline.test.ts), include explicit P8.05 and P9.02 handoffs, and update ATTRIBUTION.md, AGENTS.md §6, and ROADMAP.md (P8.03 [x]).",
+      "Cite only a partial subset (~10) of src-p803-* inside Finding #91, leaving 30 unlinked src-p803-* rows that fail V10-zero-unlinked-digests in Wave 2.",
+      "Cite src-p801-*/src-p802-* or Phase 2-7 IDs inside Finding #91, risking cross-phase card-adapter replay drift on ring1b-cards."
+    ],
+    "recommended_option": "(Recommended) Append Paper X Finding #91 (find-genomic-bottleneck-neuronal-recycling-and-plasticity-bounds-2026, step_id 'P8.03', finding_kind 'falsified_myth', 90 -> 91) isolated strictly to all 40/40 src-p803-* IDs (zero Phase 2-7, src-p801-*, or src-p802-* bleed), append Validator Pass 4bg (5 guards + 6 negative unit tests in pipeline.test.ts), include explicit P8.05 and P9.02 handoffs, and update ATTRIBUTION.md, AGENTS.md §6, and ROADMAP.md (P8.03 [x]).",
+    "chosen_option": "(Recommended) Append Paper X Finding #91 (find-genomic-bottleneck-neuronal-recycling-and-plasticity-bounds-2026, step_id 'P8.03', finding_kind 'falsified_myth', 90 -> 91) isolated strictly to all 40/40 src-p803-* IDs (zero Phase 2-7, src-p801-*, or src-p802-* bleed), append Validator Pass 4bg (5 guards + 6 negative unit tests in pipeline.test.ts), include explicit P8.05 and P9.02 handoffs, and update ATTRIBUTION.md, AGENTS.md §6, and ROADMAP.md (P8.03 [x]).",
+    "rationale": "Activates the unused falsified_myth taxonomy class accurately for refuting the DNA-as-weight-table and recent-FOXP2-sweep myths, preserves 0-diff offline replay across all 58 existing adapters, and guarantees 100% Wave 2 source linkage with zero unlinked digests.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/cli/src/validator.ts",
+      "packages/cli/test/pipeline.test.ts",
+      "data/synthesis/findings.jsonl",
+      "content/cognition/genomic-bottleneck-and-neuronal-recycling.md",
+      "ATTRIBUTION.md",
+      "AGENTS.md",
+      "ROADMAP.md"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P8.04",
+    "phase": 8,
+    "recorded_at": "2026-12-29T17:39:00Z",
+    "question_id": "P8.04-Q1",
+    "topic": "Completing human_ai_bandwidth (11/11 Categories, 6/6 Units) & View #68 ratio_direction Fix",
+    "question": "P8.02 reserved channel_category: 'cognitive_prosthetic_rct' and human_metric_unit: 'effect_pct' for P8.04, real-world-rcts.jsonl (71 rows) is locked by certified Phase 4/5 inventories, Pass 4bf requires all-null or all-non-null AI fields, and View #68 labels every ai_metric_value IS NULL row 'human_only_baseline'. How should P8.04 store cognitive-prosthetic RCTs cleanly without mutating P4.24 or mislabeling human+AI RCTs?",
+    "options": [
+      "(Recommended) Keep DATASET_MANIFEST.length === 59, HumanAiBandwidthBenchmarkSchema (.strict()), real-world-rcts.jsonl (71 rows), brain-subsystems.yaml (12), mechanisms.yaml (8), and 68 SQL / 69 JSON views unchanged in count. Append 18 balanced primary-verified cognitive_prosthetic_rct rows (effect_pct) to data/cognition/human-ai-bandwidth.jsonl (29 -> 47, completing 11/11 categories and 6/6 units) with ai_comparator_model_id/ai_metric_value/ai_metric_unit/silicon_to_human_ratio set to null. Update View #68 v_human_ai_bandwidth ratio_direction CASE to emit 'signed_rct_effect_pct' whenever channel_category = 'cognitive_prosthetic_rct' OR human_metric_unit = 'effect_pct' (updating pipeline.test.ts:155-171). Zero pooled cross-metric grand mean.",
+      "Append P8.04 studies directly into data/observations/real-world-rcts.jsonl, risking Phase 4/5 inventory and ecological-validity.test.ts regressions while leaving cognitive_prosthetic_rct and effect_pct unused.",
+      "Force arbitrary positive silicon_to_human_ratio values onto signed RCT effects and leave ratio_direction mislabeled as 'human_only_baseline'."
+    ],
+    "recommended_option": "(Recommended) Keep DATASET_MANIFEST.length === 59, HumanAiBandwidthBenchmarkSchema (.strict()), real-world-rcts.jsonl (71 rows), brain-subsystems.yaml (12), mechanisms.yaml (8), and 68 SQL / 69 JSON views unchanged in count. Append 18 balanced primary-verified cognitive_prosthetic_rct rows (effect_pct) to data/cognition/human-ai-bandwidth.jsonl (29 -> 47, completing 11/11 categories and 6/6 units) with ai_comparator_model_id/ai_metric_value/ai_metric_unit/silicon_to_human_ratio set to null. Update View #68 v_human_ai_bandwidth ratio_direction CASE to emit 'signed_rct_effect_pct' whenever channel_category = 'cognitive_prosthetic_rct' OR human_metric_unit = 'effect_pct' (updating pipeline.test.ts:155-171). Zero pooled cross-metric grand mean.",
+    "chosen_option": "(Recommended) Keep DATASET_MANIFEST.length === 59, HumanAiBandwidthBenchmarkSchema (.strict()), real-world-rcts.jsonl (71 rows), brain-subsystems.yaml (12), mechanisms.yaml (8), and 68 SQL / 69 JSON views unchanged in count. Append 18 balanced primary-verified cognitive_prosthetic_rct rows (effect_pct) to data/cognition/human-ai-bandwidth.jsonl (29 -> 47, completing 11/11 categories and 6/6 units) with ai_comparator_model_id/ai_metric_value/ai_metric_unit/silicon_to_human_ratio set to null. Update View #68 v_human_ai_bandwidth ratio_direction CASE to emit 'signed_rct_effect_pct' whenever channel_category = 'cognitive_prosthetic_rct' OR human_metric_unit = 'effect_pct' (updating pipeline.test.ts:155-171). Zero pooled cross-metric grand mean.",
+    "rationale": "Appending 18 cognitive_prosthetic_rct rows closes the exact enum reservation left by P8.02 (11/11 categories, 6/6 units) while leaving certified real-world-rcts.jsonl (71 rows) and Phase 4/5 inventories untouched. Adding the 'signed_rct_effect_pct' branch in View #68 eliminates silent semantic mislabeling ('human_only_baseline') for signed human+AI treatment effects without adding an extra SQL view or altering schema strictness.",
+    "reversibility": "easy",
+    "affected_files": [
+      "data/cognition/human-ai-bandwidth.jsonl",
+      "packages/cli/src/db-builder.ts",
+      "packages/cli/test/pipeline.test.ts",
+      "packages/cli/src/validator.ts"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P8.04",
+    "phase": 8,
+    "recorded_at": "2026-12-29T17:39:00Z",
+    "question_id": "P8.04-Q2",
+    "topic": "Zero-Auth Adapter #60 (cognition-prosthetics.ts) Over 48 Live-Verified DOI-Locked OpenAlex CC0 Works",
+    "question": "Should P8.04 ingest its 48 primary citations and 18 cognitive_prosthetic_rct rows via a registered zero-auth pipeline adapter (ADAPTER_REGISTRY #60) with strict DOI-identity locking and 0-diff offline replay, or via ad-hoc manual JSONL edits?",
+    "options": [
+      "(Recommended) Register zero-auth Adapter #60 (packages/pipeline/src/adapters/cognition-prosthetics.ts, id 'cognition-prosthetics', providerId 'cognition-prosthetics-sources', ring '3C', paperId 'paper_8', requiredEnvVars []) in index.ts, rate-limiter.ts, and providers.yaml (64 -> 65, preserving YAML comments). Fetch & SHA-256-cache 48 live-verified DOI-locked non-colliding src-p804-* metadata_only OpenAlex CC0 works (1983-11-01 to 2026-12-21, 107,405 cumulative cites, mean 2,237.6, 0 missing DOIs, 0 URL collisions preserving dup_urls = 4, avoiding 3 DOI/ID traps), emit 18 cognitive_prosthetic_rct rows and 1 PRISMA paper_8 log (162 -> 163), and lock 0-diff offline replay for both Adapter #60 and Adapter #58.",
+      "Hand-edit data/cognition/human-ai-bandwidth.jsonl and data/observations/sources.jsonl without a registered pipeline adapter, forfeiting V02-offline-adapter-replay coverage and preserveCanonicalSourceEnrichments() safety.",
+      "Scrape paywalled publisher HTML (science.org, thelancet.com, jamanetwork.com, pnas.org, nature.com), producing avoidable WAF 403 null-SHA records."
+    ],
+    "recommended_option": "(Recommended) Register zero-auth Adapter #60 (packages/pipeline/src/adapters/cognition-prosthetics.ts, id 'cognition-prosthetics', providerId 'cognition-prosthetics-sources', ring '3C', paperId 'paper_8', requiredEnvVars []) in index.ts, rate-limiter.ts, and providers.yaml (64 -> 65, preserving YAML comments). Fetch & SHA-256-cache 48 live-verified DOI-locked non-colliding src-p804-* metadata_only OpenAlex CC0 works (1983-11-01 to 2026-12-21, 107,405 cumulative cites, mean 2,237.6, 0 missing DOIs, 0 URL collisions preserving dup_urls = 4, avoiding 3 DOI/ID traps), emit 18 cognitive_prosthetic_rct rows and 1 PRISMA paper_8 log (162 -> 163), and lock 0-diff offline replay for both Adapter #60 and Adapter #58.",
+    "chosen_option": "(Recommended) Register zero-auth Adapter #60 (packages/pipeline/src/adapters/cognition-prosthetics.ts, id 'cognition-prosthetics', providerId 'cognition-prosthetics-sources', ring '3C', paperId 'paper_8', requiredEnvVars []) in index.ts, rate-limiter.ts, and providers.yaml (64 -> 65, preserving YAML comments). Fetch & SHA-256-cache 48 live-verified DOI-locked non-colliding src-p804-* metadata_only OpenAlex CC0 works (1983-11-01 to 2026-12-21, 107,405 cumulative cites, mean 2,237.6, 0 missing DOIs, 0 URL collisions preserving dup_urls = 4, avoiding 3 DOI/ID traps), emit 18 cognitive_prosthetic_rct rows and 1 PRISMA paper_8 log (162 -> 163), and lock 0-diff offline replay for both Adapter #60 and Adapter #58.",
+    "rationale": "Follows the exact zero-auth OpenAlex CC0 pattern proven in Adapters #57-#59, avoiding publisher paywalls and WAF 403s while guaranteeing SHA-256 provenance, exact expectedDoi identity verification, >= 1900-01-01 historical publication dates, and deterministic 0-diff offline replays across both cognition-prosthetics and cognition-bandwidth.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/pipeline/src/adapters/cognition-prosthetics.ts",
+      "packages/pipeline/src/index.ts",
+      "packages/pipeline/src/rate-limiter.ts",
+      "packages/pipeline/test/cognition-prosthetics.test.ts",
+      "data/registries/providers.yaml",
+      "data/cognition/human-ai-bandwidth.jsonl",
+      "data/observations/sources.jsonl",
+      "data/audits/prisma-logs.jsonl"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P8.04",
+    "phase": 8,
+    "recorded_at": "2026-12-29T17:39:00Z",
+    "question_id": "P8.04-Q3",
+    "topic": "Strict Native-Unit Discipline (Banning Fake Hedges' g-to-% Conversions) & Five-Regime Stratification",
+    "question": "Landmark cognitive-prosthetic meta-analyses report standardized effect sizes in Hedges' g (Vaccaro 2024, Delgado 2018, Clinton 2019), whereas individual RCTs and clinical audits report direct % or pp effects. How should P8.04 prevent unit distortion while preserving complete quantitative coverage?",
+    "options": [
+      "(Recommended) Restrict human_ai_bandwidth effect_pct rows (18 rows) strictly to primary-verified % / pp treatment effects (zero fake g * 100 conversions) with balanced polarity (8 positive synergy rows spanning +4.4 pp to +133.3% vs. 10 negative atrophy/automation-bias/overconfidence/homogenization rows spanning -6.0 pp to -38.8 pp), honest E1 vs. E4 (Budzyn 2025 observational) discrimination, and 5-regime stratification with zero pooled grand mean. Report native Hedges' g meta-analyses verbatim in monograph prose and row notes.",
+      "Convert Hedges' g values into synthetic percentages (g * 100) to pad human_ai_bandwidth row counts.",
+      "Pool all 18 effect_pct rows into a single headline mean across time speedup, exam scores, diagnostic pp, and cosine similarity."
+    ],
+    "recommended_option": "(Recommended) Restrict human_ai_bandwidth effect_pct rows (18 rows) strictly to primary-verified % / pp treatment effects (zero fake g * 100 conversions) with balanced polarity (8 positive synergy rows spanning +4.4 pp to +133.3% vs. 10 negative atrophy/automation-bias/overconfidence/homogenization rows spanning -6.0 pp to -38.8 pp), honest E1 vs. E4 (Budzyn 2025 observational) discrimination, and 5-regime stratification with zero pooled grand mean. Report native Hedges' g meta-analyses verbatim in monograph prose and row notes.",
+    "chosen_option": "(Recommended) Restrict human_ai_bandwidth effect_pct rows (18 rows) strictly to primary-verified % / pp treatment effects (zero fake g * 100 conversions) with balanced polarity (8 positive synergy rows spanning +4.4 pp to +133.3% vs. 10 negative atrophy/automation-bias/overconfidence/homogenization rows spanning -6.0 pp to -38.8 pp), honest E1 vs. E4 (Budzyn 2025 observational) discrimination, and 5-regime stratification with zero pooled grand mean. Report native Hedges' g meta-analyses verbatim in monograph prose and row notes.",
+    "rationale": "Standardized mean differences (g) are dimensionless SD multiples and cannot be converted linearly into % without study-specific control means and SDs; preserving native units prevents mathematical distortion while the balanced 8 positive / 10 negative split enforces anti-cherry-picking symmetry across all five regimes. Separating observational E4 (Budzyn 2025) from randomized E1 trials matches P4.24 evidentiary hygiene.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/pipeline/src/adapters/cognition-prosthetics.ts",
+      "packages/cli/src/validator.ts",
+      "content/cognition/cognitive-prosthetics-synergy-vs-atrophy.md"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P8.04",
+    "phase": 8,
+    "recorded_at": "2026-12-29T17:39:00Z",
+    "question_id": "P8.04-Q4",
+    "topic": "Live Epistemic QC Quarantine (Gerlich EoC, Wang & Fan Retraction, Kosmyna Critique) & Six-Pillar Counter-Evidence",
+    "question": "Live OpenAlex verification uncovered Gerlich (2025) Expression of Concern (2026-12-21, W7253818710), Wang & Fan (2025) Retraction (2026-04-22, W7155241087), and Kosmyna et al. (2025) preprint critique (arXiv:2601.00856, W7119232951), plus replication nuances (Camerer 2018; Urry 2021). How should P8.04 enforce steelmanned balance and mechanical quarantine?",
+    "options": [
+      "(Recommended) Mechanically quarantine src-p804-kosmyna-2025, src-p804-kosmyna-comment-2026, src-p804-gerlich-eoc-2026, and src-p804-wang-fan-retraction-2026 out of human_ai_bandwidth (Pass 4bh Guard 2 hard-fails if any appears on a cognitive_prosthetic_rct row) while cataloging all 4 in sources.jsonl, Finding #92, and the monograph's Epistemic Quality-Control & Replication Audit section. Synthesize 6 steelmanned counter-evidence pillars: scaffolded pedagogy, replication checks on classic offloading claims, task-regime complementarity, cognitive forcing/explanations, P7.06 Apprenticeship Cliff macro-micro tension, and bidirectional falsification criteria.",
+      "Include Kosmyna (2025) EEG figures and Gerlich (2025) correlations as headline RCT rows alongside peer-reviewed PNAS/JAMA/Lancet studies.",
+      "Omit Gerlich EoC and Wang & Fan Retraction silently without documenting why viral AI-cognition claims were excluded."
+    ],
+    "recommended_option": "(Recommended) Mechanically quarantine src-p804-kosmyna-2025, src-p804-kosmyna-comment-2026, src-p804-gerlich-eoc-2026, and src-p804-wang-fan-retraction-2026 out of human_ai_bandwidth (Pass 4bh Guard 2 hard-fails if any appears on a cognitive_prosthetic_rct row) while cataloging all 4 in sources.jsonl, Finding #92, and the monograph's Epistemic Quality-Control & Replication Audit section. Synthesize 6 steelmanned counter-evidence pillars: scaffolded pedagogy, replication checks on classic offloading claims, task-regime complementarity, cognitive forcing/explanations, P7.06 Apprenticeship Cliff macro-micro tension, and bidirectional falsification criteria.",
+    "chosen_option": "(Recommended) Mechanically quarantine src-p804-kosmyna-2025, src-p804-kosmyna-comment-2026, src-p804-gerlich-eoc-2026, and src-p804-wang-fan-retraction-2026 out of human_ai_bandwidth (Pass 4bh Guard 2 hard-fails if any appears on a cognitive_prosthetic_rct row) while cataloging all 4 in sources.jsonl, Finding #92, and the monograph's Epistemic Quality-Control & Replication Audit section. Synthesize 6 steelmanned counter-evidence pillars: scaffolded pedagogy, replication checks on classic offloading claims, task-regime complementarity, cognitive forcing/explanations, P7.06 Apprenticeship Cliff macro-micro tension, and bidirectional falsification criteria.",
+    "rationale": "Mechanically quarantining retracted, EoC-flagged, and heavily critiqued preprint sources prevents viral low-rigor claims from contaminating quantitative datasets while preserving transparency by documenting why they were excluded. Enforcing 6 counter-evidence pillars satisfies AGENTS.md §4's Neurobiological Precision and bidirectional-falsification mandate.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/pipeline/src/adapters/cognition-prosthetics.ts",
+      "packages/cli/src/validator.ts",
+      "content/cognition/cognitive-prosthetics-synergy-vs-atrophy.md",
+      "data/synthesis/findings.jsonl"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P8.04",
+    "phase": 8,
+    "recorded_at": "2026-12-29T17:39:00Z",
+    "question_id": "P8.04-Q5",
+    "topic": "Cross-Phase Zero-Diff Isolation, Validator Pass 4bh (6 Guards + 8 Negative Tests), Finding #92 & Monograph",
+    "question": "Certified Phases 2-7 and P8.01-P8.03 maintain 0 unfilled_gap, 59/59 zero-auth zero-diff adapters (ring1b-cards.ts:425 indexes synthesis_findings.source_ids globally), and dup_urls = 4. How should P8.04 enforce 100% Wave 2 source linkage (48/48 src-p804-*), lock mechanical validation, and prevent cross-phase replay drift?",
+    "options": [
+      "(Recommended) Append Paper X Finding #92 (find-cognitive-prosthetics-synergy-offloading-asymmetry-2026, step_id 'P8.04', cross_ring_paradox, rings ['3C','1B','3','4'], paper_ids ['paper_8','paper_2','paper_4','paper_5','paper_10']) citing strictly all 48/48 src-p804-* IDs (zero Phase 2-7 or src-p801..p803-* IDs inside Finding #92 -> 0-diff on all 59 existing adapters and 0 unlinked Wave 2 digests). Leave brain-subsystems.yaml, real-world-rcts.jsonl, mechanisms.yaml, and blockers.yaml untouched. Add Validator Pass 4bh (6 guards + 8 negative unit tests in pipeline.test.ts), author content/cognition/cognitive-prosthetics-synergy-vs-atrophy.md cross-linking P3.12/P4.24/P7.06/P8.02, and update ATTRIBUTION.md, AGENTS.md, and ROADMAP.md (P8.04 [x]).",
+      "Cite src-metr-oss-dev-rct-early-2025 or src-p706-stanford-canaries-2025 inside Finding #92, breaking cross-phase isolation on ring1b-cards / phase4-cards / phase7-cards.",
+      "Cite only ~10 of the 48 src-p804-* works in structured tables, leaving 38 unlinked digests that fail V10-zero-unlinked-digests in Wave 2."
+    ],
+    "recommended_option": "(Recommended) Append Paper X Finding #92 (find-cognitive-prosthetics-synergy-offloading-asymmetry-2026, step_id 'P8.04', cross_ring_paradox, rings ['3C','1B','3','4'], paper_ids ['paper_8','paper_2','paper_4','paper_5','paper_10']) citing strictly all 48/48 src-p804-* IDs (zero Phase 2-7 or src-p801..p803-* IDs inside Finding #92 -> 0-diff on all 59 existing adapters and 0 unlinked Wave 2 digests). Leave brain-subsystems.yaml, real-world-rcts.jsonl, mechanisms.yaml, and blockers.yaml untouched. Add Validator Pass 4bh (6 guards + 8 negative unit tests in pipeline.test.ts), author content/cognition/cognitive-prosthetics-synergy-vs-atrophy.md cross-linking P3.12/P4.24/P7.06/P8.02, and update ATTRIBUTION.md, AGENTS.md, and ROADMAP.md (P8.04 [x]).",
+    "chosen_option": "(Recommended) Append Paper X Finding #92 (find-cognitive-prosthetics-synergy-offloading-asymmetry-2026, step_id 'P8.04', cross_ring_paradox, rings ['3C','1B','3','4'], paper_ids ['paper_8','paper_2','paper_4','paper_5','paper_10']) citing strictly all 48/48 src-p804-* IDs (zero Phase 2-7 or src-p801..p803-* IDs inside Finding #92 -> 0-diff on all 59 existing adapters and 0 unlinked Wave 2 digests). Leave brain-subsystems.yaml, real-world-rcts.jsonl, mechanisms.yaml, and blockers.yaml untouched. Add Validator Pass 4bh (6 guards + 8 negative unit tests in pipeline.test.ts), author content/cognition/cognitive-prosthetics-synergy-vs-atrophy.md cross-linking P3.12/P4.24/P7.06/P8.02, and update ATTRIBUTION.md, AGENTS.md, and ROADMAP.md (P8.04 [x]).",
+    "rationale": "Strict src-p804-* isolation inside Finding #92 protects ring1b-cards.ts's global synthesis_findings index and keeps all 59 existing zero-auth adapters 0-diff on offline replay, while guaranteeing 48/48 structured-table linkage (0 unlinked Wave 2 digests) for phase8-cards.ts. Validator Pass 4bh mechanically enforces unit integrity, quarantine bans, provenance, and monograph completeness.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/cli/src/validator.ts",
+      "packages/cli/test/pipeline.test.ts",
+      "data/synthesis/findings.jsonl",
+      "content/cognition/cognitive-prosthetics-synergy-vs-atrophy.md",
+      "ATTRIBUTION.md",
+      "AGENTS.md",
+      "ROADMAP.md"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P8.05",
+    "phase": 8,
+    "recorded_at": "2026-12-29T18:22:00Z",
+    "question_id": "P8.05-Q1",
+    "topic": "Formal Statistical Architecture of the Evolutionary-Recency Inverse-Moravec Law, Anti-Pooling Discipline & Power-Cost Sign Disambiguation",
+    "question": "SPEC.md §9.5 states Moravec Advantage as a function of log10(EvolutionaryOnsetYears), GenomicPrior, and PhysicalActuation, while v_brain_subsystems has n=12 ordinal polarity rows with strong onset-vs-genomic collinearity and v_human_ai_bandwidth contains a power-cost sign-inversion trap (bw-conscious-power-watts ratio=70 = 1,400 W / 20 W penalty) plus a symbolic QWERTY projection (bw-motor-typing-skilled-wpm 25x). How should P8.05 formalize the statistical test without overfitting, spurious pooling, or mutating certified upstream tables?",
+    "options": [
+      "(Recommended) Keep DATASET_MANIFEST.length === 59 and all certified data/cognition/{brain-subsystems.yaml,human-ai-bandwidth.jsonl}, data/robotics/, data/observations/real-world-rcts.jsonl, data/audits/forecasts.jsonl, and data/synthesis/mechanisms.yaml byte-for-byte untouched (deferring mech-evolutionary-recency-inverse-moravec-prosthetic empirical update to Phase 8 Convergence W3 to preserve ring1b-cards 0-diff). Formalize a 5-Hypothesis Stratified Inverse-Moravec Model (H1-H5) with pooledInverseMoravecScore: null: primary non-parametric inference via exact 18,480-partition permutation test (rho=+0.7866, p1=0.002219, p2=0.004275), low/mid/high onset bounds, and LOO jackknife; transparent 1/2/3-factor intercept OLS disclosing exact collinearity between log10(onset) and GenomicPrior (p=0.9964) alongside orthogonal significance of PhysicalActuation (R2: 0.7931 -> 0.8913, p=0.0191); strict unit-pure bandwidth stratification classifying bw-conscious-power-watts (70x) as a power-cost penalty (0.0143x efficiency) and separating bw-motor-typing-skilled-wpm (25x) as a symbolic keyboard interface.",
+      "Collapse subsystem polarity, bits/s, wpm, ms, watts, VLA Hz, and RCT effect_pct into a single 0-100 Inverse-Moravec Composite Index and treat bw-conscious-power-watts ratio=70 as a silicon win.",
+      "Edit data/synthesis/mechanisms.yaml and mutate v_human_ai_bandwidth silicon_to_human_ratio on bw-conscious-power-watts inside P8.05, risking Phase 3-7 ring1b-cards and Pass 4bf regressions."
+    ],
+    "recommended_option": "(Recommended) Keep DATASET_MANIFEST.length === 59 and all certified data/cognition/{brain-subsystems.yaml,human-ai-bandwidth.jsonl}, data/robotics/, data/observations/real-world-rcts.jsonl, data/audits/forecasts.jsonl, and data/synthesis/mechanisms.yaml byte-for-byte untouched (deferring mech-evolutionary-recency-inverse-moravec-prosthetic empirical update to Phase 8 Convergence W3 to preserve ring1b-cards 0-diff). Formalize a 5-Hypothesis Stratified Inverse-Moravec Model (H1-H5) with pooledInverseMoravecScore: null: primary non-parametric inference via exact 18,480-partition permutation test (rho=+0.7866, p1=0.002219, p2=0.004275), low/mid/high onset bounds, and LOO jackknife; transparent 1/2/3-factor intercept OLS disclosing exact collinearity between log10(onset) and GenomicPrior (p=0.9964) alongside orthogonal significance of PhysicalActuation (R2: 0.7931 -> 0.8913, p=0.0191); strict unit-pure bandwidth stratification classifying bw-conscious-power-watts (70x) as a power-cost penalty (0.0143x efficiency) and separating bw-motor-typing-skilled-wpm (25x) as a symbolic keyboard interface.",
+    "chosen_option": "(Recommended) Keep DATASET_MANIFEST.length === 59 and all certified data/cognition/{brain-subsystems.yaml,human-ai-bandwidth.jsonl}, data/robotics/, data/observations/real-world-rcts.jsonl, data/audits/forecasts.jsonl, and data/synthesis/mechanisms.yaml byte-for-byte untouched (deferring mech-evolutionary-recency-inverse-moravec-prosthetic empirical update to Phase 8 Convergence W3 to preserve ring1b-cards 0-diff). Formalize a 5-Hypothesis Stratified Inverse-Moravec Model (H1-H5) with pooledInverseMoravecScore: null: primary non-parametric inference via exact 18,480-partition permutation test (rho=+0.7866, p1=0.002219, p2=0.004275), low/mid/high onset bounds, and LOO jackknife; transparent 1/2/3-factor intercept OLS disclosing exact collinearity between log10(onset) and GenomicPrior (p=0.9964) alongside orthogonal significance of PhysicalActuation (R2: 0.7931 -> 0.8913, p=0.0191); strict unit-pure bandwidth stratification classifying bw-conscious-power-watts (70x) as a power-cost penalty (0.0143x efficiency) and separating bw-motor-typing-skilled-wpm (25x) as a symbolic keyboard interface.",
+    "rationale": "Using the exact 18,480-partition permutation test avoids fragile asymptotic assumptions at n=12, explicitly reporting GenomicPrior collinearity prevents over-claiming three independent coefficients, and quarantining watts (0.0143x efficiency) and QWERTY typing preserves unit honesty while keeping all certified upstream tables and ring1b-cards byte-for-byte intact.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/cli/src/cognition-analysis.ts",
+      "content/cognition/evolutionary-recency-inverse-moravec-law.md"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P8.05",
+    "phase": 8,
+    "recorded_at": "2026-12-29T18:22:00Z",
+    "question_id": "P8.05-Q2",
+    "topic": "SQLite View #69 v_cognition_inverse_moravec_panel & Zero-Dependency CLI Analyzer (bun run analyze:cognition [--json])",
+    "question": "Currently db-builder.ts exports 68 SQL views / 69 JSON exports (pipeline.test.ts:143 asserts 69), and ROADMAP.md requires a deterministic bun run analyze:cognition [--json] analyzer coupling Ring 1A P2.15 biological baselines, Ring 2B P5.02 VLA/Moravec 2.0 limits, and human_ai_bandwidth ratios. Should P8.05 add a dedicated 12-row SQLite summary view and call analyzeRing1a(dbPath) directly read-only?",
+    "options": [
+      "(Recommended) Append SQLite View #69 v_cognition_inverse_moravec_panel to packages/cli/src/db-builder.ts (68 -> 69 SQL views / 69 -> 70 JSON exports incl. summary.json, updating packages/cli/test/pipeline.test.ts:143 69 -> 70) emitting exactly 12 subsystem rows via correlated scalar subqueries (zero fan-out, zero synthetic grand-mean row) with evolutionary_class, physical_actuation_flag, genomic_prior_ordinal, and unit-stratified human_ai_bandwidth counts/extrema. Build zero-dependency packages/cli/src/cognition-analysis.ts (analyzeCognition(dbPath) + formatCognitionReport(report)) + CLI bun run analyze:cognition [--json] + packages/cli/test/cognition-analysis.test.ts calling analyzeRing1a(dbPath) read-only and querying v_cognition_inverse_moravec_panel, v_human_ai_bandwidth, v_embodied_vla_landscape, v_robotics_platforms, and v_ecological_ground_truth.",
+      "Leave db-builder.ts at 68 SQL views and compute all subsystem-vs-bandwidth summaries manually in prose.",
+      "Duplicate Ring 1A biological-efficiency queries inline inside cognition-analysis.ts instead of calling analyzeRing1a(dbPath) directly, risking drift against P2.15."
+    ],
+    "recommended_option": "(Recommended) Append SQLite View #69 v_cognition_inverse_moravec_panel to packages/cli/src/db-builder.ts (68 -> 69 SQL views / 69 -> 70 JSON exports incl. summary.json, updating packages/cli/test/pipeline.test.ts:143 69 -> 70) emitting exactly 12 subsystem rows via correlated scalar subqueries (zero fan-out, zero synthetic grand-mean row) with evolutionary_class, physical_actuation_flag, genomic_prior_ordinal, and unit-stratified human_ai_bandwidth counts/extrema. Build zero-dependency packages/cli/src/cognition-analysis.ts (analyzeCognition(dbPath) + formatCognitionReport(report)) + CLI bun run analyze:cognition [--json] + packages/cli/test/cognition-analysis.test.ts calling analyzeRing1a(dbPath) read-only and querying v_cognition_inverse_moravec_panel, v_human_ai_bandwidth, v_embodied_vla_landscape, v_robotics_platforms, and v_ecological_ground_truth.",
+    "chosen_option": "(Recommended) Append SQLite View #69 v_cognition_inverse_moravec_panel to packages/cli/src/db-builder.ts (68 -> 69 SQL views / 69 -> 70 JSON exports incl. summary.json, updating packages/cli/test/pipeline.test.ts:143 69 -> 70) emitting exactly 12 subsystem rows via correlated scalar subqueries (zero fan-out, zero synthetic grand-mean row) with evolutionary_class, physical_actuation_flag, genomic_prior_ordinal, and unit-stratified human_ai_bandwidth counts/extrema. Build zero-dependency packages/cli/src/cognition-analysis.ts (analyzeCognition(dbPath) + formatCognitionReport(report)) + CLI bun run analyze:cognition [--json] + packages/cli/test/cognition-analysis.test.ts calling analyzeRing1a(dbPath) read-only and querying v_cognition_inverse_moravec_panel, v_human_ai_bandwidth, v_embodied_vla_landscape, v_robotics_platforms, and v_ecological_ground_truth.",
+    "rationale": "Mirrors P7.06's View #66 + analyze:long-duree pattern: correlated scalar subqueries guarantee exact 1:1 cardinality (12 rows, zero fan-out) ready for Observatory Lens 10, while invoking analyzeRing1a(dbPath) directly guarantees zero numerical drift against P2.15.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/cli/src/db-builder.ts",
+      "packages/cli/src/cognition-analysis.ts",
+      "packages/cli/src/index.ts",
+      "package.json",
+      "packages/cli/test/cognition-analysis.test.ts",
+      "packages/cli/test/pipeline.test.ts"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P8.05",
+    "phase": 8,
+    "recorded_at": "2026-12-29T18:22:00Z",
+    "question_id": "P8.05-Q3",
+    "topic": "Zero-Auth Adapter #61 (cognition-moravec-theory.ts) Over 32 Live-Verified OpenAlex CC0 Foundational Works (203,089 Cumulative Citations)",
+    "question": "Should P8.05 anchor its theoretical lineage (Moravec, Brooks, Harnad, Fodor, Marr, Newell & Simon, Shannon, Landauer, Laughlin, Sterling & Laughlin, Balasubramanian, Levy & Calvert, Wolpert, Todorov, Friston, Chollet, Marcus, Goyal & Bengio, Hassabis, Yamins & DiCarlo, Richards, Geirhos, Silver) via a registered zero-auth pipeline adapter with strict identity locks and 0-diff offline replay, or via manual JSONL edits?",
+    "options": [
+      "(Recommended) Register zero-auth Adapter #61 (packages/pipeline/src/adapters/cognition-moravec-theory.ts, id 'cognition-moravec-theory', providerId 'cognition-moravec-theory-sources', ring '3C', paperId 'paper_8', requiredEnvVars [], HISTORICAL_DATE_FLOOR='1900-01-01') in packages/pipeline/src/index.ts, packages/pipeline/src/rate-limiter.ts, and data/registries/providers.yaml (65 -> 66, preserving YAML comments). Fetch and SHA-256-cache 32 live-verified non-colliding src-p805-* metadata_only OpenAlex CC0 works (31 DOI-locked + 1 DOI-less title-locked Moravec 1998 W2166815360, 1948-2022, 203,089 cumulative citations, mean 6,346.5, dup_urls = 4 exact; avoiding duplicates cisek-2019/lennie-2003/attwell-laughlin-2001/lake-2017 and traps 10.2307/j.ctv1pnc1k7 and 10.2307/1575314), emit 1 PrismaScreeningLog (paper_id 'paper_8', 163 -> 164), and verify 0-diff offline replay in packages/pipeline/test/cognition-moravec-theory.test.ts.",
+      "Append src-p805-* manually to sources.jsonl without a registered pipeline adapter, forfeiting V02-offline-adapter-replay and preserveCanonicalSourceEnrichments() coverage.",
+      "Scrape publisher pages (MIT Press, Nature, ScienceDirect, PNAS) directly, producing avoidable WAF-403 null-SHA rows."
+    ],
+    "recommended_option": "(Recommended) Register zero-auth Adapter #61 (packages/pipeline/src/adapters/cognition-moravec-theory.ts, id 'cognition-moravec-theory', providerId 'cognition-moravec-theory-sources', ring '3C', paperId 'paper_8', requiredEnvVars [], HISTORICAL_DATE_FLOOR='1900-01-01') in packages/pipeline/src/index.ts, packages/pipeline/src/rate-limiter.ts, and data/registries/providers.yaml (65 -> 66, preserving YAML comments). Fetch and SHA-256-cache 32 live-verified non-colliding src-p805-* metadata_only OpenAlex CC0 works (31 DOI-locked + 1 DOI-less title-locked Moravec 1998 W2166815360, 1948-2022, 203,089 cumulative citations, mean 6,346.5, dup_urls = 4 exact; avoiding duplicates cisek-2019/lennie-2003/attwell-laughlin-2001/lake-2017 and traps 10.2307/j.ctv1pnc1k7 and 10.2307/1575314), emit 1 PrismaScreeningLog (paper_id 'paper_8', 163 -> 164), and verify 0-diff offline replay in packages/pipeline/test/cognition-moravec-theory.test.ts.",
+    "chosen_option": "(Recommended) Register zero-auth Adapter #61 (packages/pipeline/src/adapters/cognition-moravec-theory.ts, id 'cognition-moravec-theory', providerId 'cognition-moravec-theory-sources', ring '3C', paperId 'paper_8', requiredEnvVars [], HISTORICAL_DATE_FLOOR='1900-01-01') in packages/pipeline/src/index.ts, packages/pipeline/src/rate-limiter.ts, and data/registries/providers.yaml (65 -> 66, preserving YAML comments). Fetch and SHA-256-cache 32 live-verified non-colliding src-p805-* metadata_only OpenAlex CC0 works (31 DOI-locked + 1 DOI-less title-locked Moravec 1998 W2166815360, 1948-2022, 203,089 cumulative citations, mean 6,346.5, dup_urls = 4 exact; avoiding duplicates cisek-2019/lennie-2003/attwell-laughlin-2001/lake-2017 and traps 10.2307/j.ctv1pnc1k7 and 10.2307/1575314), emit 1 PrismaScreeningLog (paper_id 'paper_8', 163 -> 164), and verify 0-diff offline replay in packages/pipeline/test/cognition-moravec-theory.test.ts.",
+    "rationale": "Follows the exact zero-auth OpenAlex CC0 pattern proven in Adapters #57-#60, preserving authentic 1948-2022 publication dates via 1900-01-01, avoiding paywall WAF-403 null-SHAs, catching wrong-DOI traps mechanically, and keeping dup_urls = 4 exact.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/pipeline/src/adapters/cognition-moravec-theory.ts",
+      "packages/pipeline/src/index.ts",
+      "packages/pipeline/src/rate-limiter.ts",
+      "packages/pipeline/test/cognition-moravec-theory.test.ts",
+      "data/registries/providers.yaml",
+      "data/observations/sources.jsonl",
+      "data/audits/prisma-logs.jsonl"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P8.05",
+    "phase": 8,
+    "recorded_at": "2026-12-29T18:22:00Z",
+    "question_id": "P8.05-Q4",
+    "topic": "Six-Pillar Steelmanned Counter-Evidence & Bidirectional 2027-2035 Falsification Matrix",
+    "question": "What counter-evidence and disconfirming thresholds must bound the Evolutionary-Recency Inverse-Moravec Law so P8.05 avoids evolutionary determinism or hand-waving around sparse MoE energy efficiency and sim-to-real RL gains?",
+    "options": [
+      "(Recommended) Embed six steelmanned counter-evidence pillars and a bidirectional 2027-2035 falsification matrix in both analyze:cognition (H1-H5) and content/cognition/evolutionary-recency-inverse-moravec-law.md, handing cleanly to P8.06: (1) n=12 small-sample & ordinal-label tautology risk; (2) ancient feedforward sensory erosion (210 Myr auditory & 60 Myr ventral vision already mixed_transitional); (3) Scale / Reward-is-Enough / Sim-to-Real RL counter-thesis (Silver 2021, Sutton 2019, GR00T N1 9.4x sim, Helix 02 1,000 Hz S0); (4) sparse MoE bits/J energy inversion (DeepSeek-R1 13.68 & GPT-OSS-120B 36.95 GPU-TGP-only vs 1.96 speech, contrasted w/ dense Llama-3.1-405B 1.00 & 232.67 MW training); (5) symbolic exceptions (TTFT 21.4x human win, RULER 128k 44.5%, 60 wpm QWERTY bottleneck); and (6) cognitive-prosthetic verification-rate paradox (9+/9- split).",
+      "Claim evolutionary onset monotonically determines AI capability across all tasks with zero exceptions or counter-evidence.",
+      "Treat Silver (2021) and sim-to-real RL as already falsifying Moravec's Paradox 2.0 despite 0/27 continuous production intervention disclosures and 2-5 hr humanoid battery walls."
+    ],
+    "recommended_option": "(Recommended) Embed six steelmanned counter-evidence pillars and a bidirectional 2027-2035 falsification matrix in both analyze:cognition (H1-H5) and content/cognition/evolutionary-recency-inverse-moravec-law.md, handing cleanly to P8.06: (1) n=12 small-sample & ordinal-label tautology risk; (2) ancient feedforward sensory erosion (210 Myr auditory & 60 Myr ventral vision already mixed_transitional); (3) Scale / Reward-is-Enough / Sim-to-Real RL counter-thesis (Silver 2021, Sutton 2019, GR00T N1 9.4x sim, Helix 02 1,000 Hz S0); (4) sparse MoE bits/J energy inversion (DeepSeek-R1 13.68 & GPT-OSS-120B 36.95 GPU-TGP-only vs 1.96 speech, contrasted w/ dense Llama-3.1-405B 1.00 & 232.67 MW training); (5) symbolic exceptions (TTFT 21.4x human win, RULER 128k 44.5%, 60 wpm QWERTY bottleneck); and (6) cognitive-prosthetic verification-rate paradox (9+/9- split).",
+    "chosen_option": "(Recommended) Embed six steelmanned counter-evidence pillars and a bidirectional 2027-2035 falsification matrix in both analyze:cognition (H1-H5) and content/cognition/evolutionary-recency-inverse-moravec-law.md, handing cleanly to P8.06: (1) n=12 small-sample & ordinal-label tautology risk; (2) ancient feedforward sensory erosion (210 Myr auditory & 60 Myr ventral vision already mixed_transitional); (3) Scale / Reward-is-Enough / Sim-to-Real RL counter-thesis (Silver 2021, Sutton 2019, GR00T N1 9.4x sim, Helix 02 1,000 Hz S0); (4) sparse MoE bits/J energy inversion (DeepSeek-R1 13.68 & GPT-OSS-120B 36.95 GPU-TGP-only vs 1.96 speech, contrasted w/ dense Llama-3.1-405B 1.00 & 232.67 MW training); (5) symbolic exceptions (TTFT 21.4x human win, RULER 128k 44.5%, 60 wpm QWERTY bottleneck); and (6) cognitive-prosthetic verification-rate paradox (9+/9- split).",
+    "rationale": "Satisfies AGENTS.md §4's Neurobiological Precision & bidirectional-falsification mandate while addressing the strongest quantitative counter-arguments directly, including our own P8.02 sparse-MoE bits/J evidence and P5.02 dual-system Hz convergence.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/cli/src/cognition-analysis.ts",
+      "content/cognition/evolutionary-recency-inverse-moravec-law.md",
+      "data/synthesis/findings.jsonl"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P8.05",
+    "phase": 8,
+    "recorded_at": "2026-12-29T18:22:00Z",
+    "question_id": "P8.05-Q5",
+    "topic": "Cross-Phase Zero-Diff Isolation, Validator Pass 4bi (6 Guards + 8 Negative Tests), 10-Section Monograph & Paper X Finding #93",
+    "question": "Certified Phases 2-7 and P8.01-P8.04 maintain 0 unfilled_gap, 60/60 zero-auth zero-diff adapters (ring1b-cards.ts:425 scans synthesis_findings.source_ids globally), and dup_urls = 4. How should P8.05 guarantee 100% Wave 2 source linkage (32/32 src-p805-*), lock validator invariants, and avoid cross-phase replay drift?",
+    "options": [
+      "(Recommended) Append Paper X Finding #93 (find-evolutionary-recency-inverse-moravec-three-factor-law-2026, step_id 'P8.05', finding_kind 'empirical_law', rings ['3C','1A','2B','4'], paper_ids ['paper_8','paper_1','paper_6','paper_5','paper_10'], evidence_tier 'E4_EMPIRICAL_FORENSIC', confidence_level 'high') citing strictly all 32/32 src-p805-* IDs exclusively (0 cross-phase bleed, 0 unlinked Wave 2 digests). Add Validator Pass 4bi (6 guards + 8 negative unit tests in packages/cli/test/pipeline.test.ts), author 10-section SQLite-anchored monograph content/cognition/evolutionary-recency-inverse-moravec-law.md with explicit P8.06 forecast handoff, update ATTRIBUTION.md and AGENTS.md, and mark P8.05 [x] in ROADMAP.md.",
+      "Mix src-p801..p804-* or Ring 1A/2B source IDs inside Finding #93, breaking ring1b-cards / cross-phase replay isolation.",
+      "Skip Validator Pass 4bi because P8.05 is a [THEORY] step."
+    ],
+    "recommended_option": "(Recommended) Append Paper X Finding #93 (find-evolutionary-recency-inverse-moravec-three-factor-law-2026, step_id 'P8.05', finding_kind 'empirical_law', rings ['3C','1A','2B','4'], paper_ids ['paper_8','paper_1','paper_6','paper_5','paper_10'], evidence_tier 'E4_EMPIRICAL_FORENSIC', confidence_level 'high') citing strictly all 32/32 src-p805-* IDs exclusively (0 cross-phase bleed, 0 unlinked Wave 2 digests). Add Validator Pass 4bi (6 guards + 8 negative unit tests in packages/cli/test/pipeline.test.ts), author 10-section SQLite-anchored monograph content/cognition/evolutionary-recency-inverse-moravec-law.md with explicit P8.06 forecast handoff, update ATTRIBUTION.md and AGENTS.md, and mark P8.05 [x] in ROADMAP.md.",
+    "chosen_option": "(Recommended) Append Paper X Finding #93 (find-evolutionary-recency-inverse-moravec-three-factor-law-2026, step_id 'P8.05', finding_kind 'empirical_law', rings ['3C','1A','2B','4'], paper_ids ['paper_8','paper_1','paper_6','paper_5','paper_10'], evidence_tier 'E4_EMPIRICAL_FORENSIC', confidence_level 'high') citing strictly all 32/32 src-p805-* IDs exclusively (0 cross-phase bleed, 0 unlinked Wave 2 digests). Add Validator Pass 4bi (6 guards + 8 negative unit tests in packages/cli/test/pipeline.test.ts), author 10-section SQLite-anchored monograph content/cognition/evolutionary-recency-inverse-moravec-law.md with explicit P8.06 forecast handoff, update ATTRIBUTION.md and AGENTS.md, and mark P8.05 [x] in ROADMAP.md.",
+    "rationale": "Mirrors P7.06 Pass 4bc and P8.04 Pass 4bh: isolates Finding #93 cleanly to src-p805-* (0 cross-phase bleed, 0 unlinked Wave 2 digests), mechanically locks provenance/hygiene/anchors, and leaves certified mechanisms.yaml untouched until Phase 8 Convergence W3.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/cli/src/validator.ts",
+      "packages/cli/test/pipeline.test.ts",
+      "data/synthesis/findings.jsonl",
+      "content/cognition/evolutionary-recency-inverse-moravec-law.md",
+      "ATTRIBUTION.md",
+      "AGENTS.md",
+      "ROADMAP.md"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P8.06",
+    "phase": 8,
+    "recorded_at": "2026-12-29T18:48:00Z",
+    "question_id": "P8.06-Q1",
+    "topic": "Additive ForecastDomainSchema Extension (9 -> 10) & Zero-Leakage Phase 4/5/6/7 Isolation",
+    "question": "How should P8.06 add the cognitive_bandwidth_and_bci domain inside data/audits/forecasts.jsonl while keeping DATASET_MANIFEST.length === 59, lines 1-88 immutable, RING2B_FORECAST_DOMAINS.size === 3, Phase 4 0/7,856, Phase 5 0-gap, and content/audits/README.md passing?",
+    "options": [
+      "(Recommended) Keep DATASET_MANIFEST.length === 59, lines 1-88 of data/audits/forecasts.jsonl byte-immutable, RING2B_FORECAST_DOMAINS.size === 3, and content/audits/README.md untouched. Add 'cognitive_bandwidth_and_bci' to ForecastDomainSchema (packages/schema/src/audits.ts) and FORECAST_DOMAINS (packages/cli/src/forecast-scorer.ts). Export RING3C_FORECAST_DOMAINS = new Set(['cognitive_bandwidth_and_bci']) in packages/pipeline/src/adapters/phase4-cards.ts, excluding it in BOTH computePhase4SourceIds() and indexAllTableRefs(), and add 'cognitive_bandwidth_and_bci' to Domain J's NOT IN clause in packages/cli/src/phase4-inventory.ts (locking 652 Phase 4 sources, 56 Domain J forecasts, 0/7,856 unfilled_gap, byte-exact phase4-coverage-inventory.md, and 32 Phase 5 forecasts at 0 unfilled_gap).",
+      "Add 'cognitive_bandwidth_and_bci' into RING2B_FORECAST_DOMAINS instead of defining a separate RING3C_FORECAST_DOMAINS, breaking phase4-cards.test.ts:98, phase5-cards.ts, and phase5-inventory.test.ts:26.",
+      "Create a 60th manifest table data/cognition/forecasts.jsonl separate from data/audits/forecasts.jsonl, violating ROADMAP.md Target Files and the locked 59-table manifest."
+    ],
+    "recommended_option": "(Recommended) Keep DATASET_MANIFEST.length === 59, lines 1-88 of data/audits/forecasts.jsonl byte-immutable, RING2B_FORECAST_DOMAINS.size === 3, and content/audits/README.md untouched. Add 'cognitive_bandwidth_and_bci' to ForecastDomainSchema (packages/schema/src/audits.ts) and FORECAST_DOMAINS (packages/cli/src/forecast-scorer.ts). Export RING3C_FORECAST_DOMAINS = new Set(['cognitive_bandwidth_and_bci']) in packages/pipeline/src/adapters/phase4-cards.ts, excluding it in BOTH computePhase4SourceIds() and indexAllTableRefs(), and add 'cognitive_bandwidth_and_bci' to Domain J's NOT IN clause in packages/cli/src/phase4-inventory.ts (locking 652 Phase 4 sources, 56 Domain J forecasts, 0/7,856 unfilled_gap, byte-exact phase4-coverage-inventory.md, and 32 Phase 5 forecasts at 0 unfilled_gap).",
+    "chosen_option": "(Recommended) Keep DATASET_MANIFEST.length === 59, lines 1-88 of data/audits/forecasts.jsonl byte-immutable, RING2B_FORECAST_DOMAINS.size === 3, and content/audits/README.md untouched. Add 'cognitive_bandwidth_and_bci' to ForecastDomainSchema (packages/schema/src/audits.ts) and FORECAST_DOMAINS (packages/cli/src/forecast-scorer.ts). Export RING3C_FORECAST_DOMAINS = new Set(['cognitive_bandwidth_and_bci']) in packages/pipeline/src/adapters/phase4-cards.ts, excluding it in BOTH computePhase4SourceIds() and indexAllTableRefs(), and add 'cognitive_bandwidth_and_bci' to Domain J's NOT IN clause in packages/cli/src/phase4-inventory.ts (locking 652 Phase 4 sources, 56 Domain J forecasts, 0/7,856 unfilled_gap, byte-exact phase4-coverage-inventory.md, and 32 Phase 5 forecasts at 0 unfilled_gap).",
+    "rationale": "Replicates the exact P5.09 isolation pattern (RING2B_FORECAST_DOMAINS -> RING3C_FORECAST_DOMAINS) so certified Phase 4 (652 sources, 56 forecasts, 0/7,856 unfilled_gap) and Phase 5 (32 Ring 2B forecasts, 0-gap) boundaries remain completely unperturbed without brittle ID-prefix filtering or manifest schema churn.",
+    "reversibility": "moderate",
+    "affected_files": [
+      "packages/schema/src/audits.ts",
+      "packages/pipeline/src/adapters/phase4-cards.ts",
+      "packages/pipeline/test/phase4-cards.test.ts",
+      "packages/cli/src/phase4-inventory.ts",
+      "packages/cli/src/forecast-scorer.ts"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P8.06",
+    "phase": 8,
+    "recorded_at": "2026-12-29T18:48:00Z",
+    "question_id": "P8.06-Q2",
+    "topic": "Ring 3C cognitive_bandwidth_and_bci Forecast Portfolio (26-29 Rows) & Balanced Retrospective Calibration",
+    "question": "Which concrete 2027-2040+ forecasts, external Metaculus baselines, and balanced retrospective calibration anchors should P8.06 append to data/audits/forecasts.jsonl to cover BCI throughput (bits/s), symbolic bandwidth/wall-socket efficiency, cognitive-offloading vs. amplification RCTs, and non-degenerate retrospective scoring?",
+    "options": [
+      "(Recommended) Append 26-29 Git-SHA-anchored rows (parent SHA before Tick 2 commit; strictly academic non-investment-advice) in cognitive_bandwidth_and_bci (88 -> 114-117, lines 1-88 immutable): 17 ai_research_preregistered unresolved forward rows (8 Pillar A BCI throughput/FDA + 4 Pillar B wall-socket bits/J, TTFT, RULER & reading + 5 Pillar C RCT productivity, deskilling/amplification & calibration across all 4 forward horizon buckets) + 9-12 external & balanced retrospective rows (4-5 paced Metaculus SSR baselines #23937/#372/#4319/#2955 and optional #4966; 4-5 balanced retrospective_scored rows with >=2 resolved 0 and >=2 resolved 1 for Neuralink 2020 [0], METR ex-ante +24% [0], Neuralink PRIME 2024 [1], Synchron SWITCH 2023 [1], and optional MC #9551 [1]; 1 pending frontier_lab baseline).",
+      "Register 8-10 uncalibrated preregistered rows only, omitting Metaculus baselines, ClinicalTrials.gov anchors, and retrospective 0/1 scoring controls.",
+      "Include only failed Neuralink 2020 human-implant timeline claims (base rate 0.0, undefined BSS) and fabricate Metaculus crowd medians for HTTP-403 questions like #40281."
+    ],
+    "recommended_option": "(Recommended) Append 26-29 Git-SHA-anchored rows (parent SHA before Tick 2 commit; strictly academic non-investment-advice) in cognitive_bandwidth_and_bci (88 -> 114-117, lines 1-88 immutable): 17 ai_research_preregistered unresolved forward rows (8 Pillar A BCI throughput/FDA + 4 Pillar B wall-socket bits/J, TTFT, RULER & reading + 5 Pillar C RCT productivity, deskilling/amplification & calibration across all 4 forward horizon buckets) + 9-12 external & balanced retrospective rows (4-5 paced Metaculus SSR baselines #23937/#372/#4319/#2955 and optional #4966; 4-5 balanced retrospective_scored rows with >=2 resolved 0 and >=2 resolved 1 for Neuralink 2020 [0], METR ex-ante +24% [0], Neuralink PRIME 2024 [1], Synchron SWITCH 2023 [1], and optional MC #9551 [1]; 1 pending frontier_lab baseline).",
+    "chosen_option": "(Recommended) Append 26-29 Git-SHA-anchored rows (parent SHA before Tick 2 commit; strictly academic non-investment-advice) in cognitive_bandwidth_and_bci (88 -> 114-117, lines 1-88 immutable): 17 ai_research_preregistered unresolved forward rows (8 Pillar A BCI throughput/FDA + 4 Pillar B wall-socket bits/J, TTFT, RULER & reading + 5 Pillar C RCT productivity, deskilling/amplification & calibration across all 4 forward horizon buckets) + 9-12 external & balanced retrospective rows (4-5 paced Metaculus SSR baselines #23937/#372/#4319/#2955 and optional #4966; 4-5 balanced retrospective_scored rows with >=2 resolved 0 and >=2 resolved 1 for Neuralink 2020 [0], METR ex-ante +24% [0], Neuralink PRIME 2024 [1], Synchron SWITCH 2023 [1], and optional MC #9551 [1]; 1 pending frontier_lab baseline).",
+    "rationale": "Directly operationalizes P8.05's H2/H3/H5 falsification axes alongside clinical BCI throughput (bits/s), pairs directly against live-paced Metaculus SSR questions, avoids BSS degeneracy with balanced 0/1 retrospective anchors (2/4 base rate + [0.70, 0.80, 0.90] qualitative sensitivity sweep), and honestly excludes HTTP-403 #40281 without bypass.",
+    "reversibility": "easy",
+    "affected_files": [
+      "data/audits/forecasts.jsonl",
+      "data/registries/orgs.yaml",
+      "data/observations/sources.jsonl",
+      "data/audits/prisma-logs.jsonl"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P8.06",
+    "phase": 8,
+    "recorded_at": "2026-12-29T18:48:00Z",
+    "question_id": "P8.06-Q3",
+    "topic": "Zero-Auth Adapter #62 (cognition-forecasts.ts), SQLite View #70 & score-forecasts cognitionSlice",
+    "question": "Should P8.06 ingest its BCI/ClinicalTrials/Metaculus primary sources via a registered zero-auth offline-replayable adapter and expose Ring 3C scoring inside score-forecasts + View #70, or insert sources manually and split scoring into a separate CLI?",
+    "options": [
+      "(Recommended) Register zero-auth Adapter #62 (packages/pipeline/src/adapters/cognition-forecasts.ts, providers.yaml 66 -> 67, sources only, HISTORICAL_DATE_FLOOR='1900-01-01') fetching 21 DOI-locked OpenAlex CC0 works (17,975 cites) + 4 ClinicalTrials.gov v2 JSON trials + 5-6 paced Metaculus SSR HTML pages (minIntervalMs 2200, maxConcurrent 1, >100 KB & recency_weighted check, honest null SHA on WAF/challenge, zero bypass), 0 URL collisions (dup_urls=4), 1 PRISMA paper_8 log (164 -> 165), 0-diff offline replay. Append SQLite View #70 v_cognition_forecast_scorecard (69 -> 70 SQL / 70 -> 71 JSON; pipeline.test.ts:143 -> 71). Extend forecast-scorer.ts (FORECAST_DOMAINS 9 -> 10, RING3C_FORECAST_DOMAINS, schemaVersion 'v3-ring3c', cognitionSlice, zero grand mean, assertFiniteJson) and update index.ts & forecast-scorer.test.ts.",
+      "Append src-p806-* rows manually into sources.jsonl without registering a zero-auth adapter, losing V02-offline-adapter-replay reproducibility and parser tests.",
+      "Create a standalone score-cognition-forecasts CLI disconnected from score-forecasts, fragmenting proper-scoring and Murphy decomposition logic across two modules."
+    ],
+    "recommended_option": "(Recommended) Register zero-auth Adapter #62 (packages/pipeline/src/adapters/cognition-forecasts.ts, providers.yaml 66 -> 67, sources only, HISTORICAL_DATE_FLOOR='1900-01-01') fetching 21 DOI-locked OpenAlex CC0 works (17,975 cites) + 4 ClinicalTrials.gov v2 JSON trials + 5-6 paced Metaculus SSR HTML pages (minIntervalMs 2200, maxConcurrent 1, >100 KB & recency_weighted check, honest null SHA on WAF/challenge, zero bypass), 0 URL collisions (dup_urls=4), 1 PRISMA paper_8 log (164 -> 165), 0-diff offline replay. Append SQLite View #70 v_cognition_forecast_scorecard (69 -> 70 SQL / 70 -> 71 JSON; pipeline.test.ts:143 -> 71). Extend forecast-scorer.ts (FORECAST_DOMAINS 9 -> 10, RING3C_FORECAST_DOMAINS, schemaVersion 'v3-ring3c', cognitionSlice, zero grand mean, assertFiniteJson) and update index.ts & forecast-scorer.test.ts.",
+    "chosen_option": "(Recommended) Register zero-auth Adapter #62 (packages/pipeline/src/adapters/cognition-forecasts.ts, providers.yaml 66 -> 67, sources only, HISTORICAL_DATE_FLOOR='1900-01-01') fetching 21 DOI-locked OpenAlex CC0 works (17,975 cites) + 4 ClinicalTrials.gov v2 JSON trials + 5-6 paced Metaculus SSR HTML pages (minIntervalMs 2200, maxConcurrent 1, >100 KB & recency_weighted check, honest null SHA on WAF/challenge, zero bypass), 0 URL collisions (dup_urls=4), 1 PRISMA paper_8 log (164 -> 165), 0-diff offline replay. Append SQLite View #70 v_cognition_forecast_scorecard (69 -> 70 SQL / 70 -> 71 JSON; pipeline.test.ts:143 -> 71). Extend forecast-scorer.ts (FORECAST_DOMAINS 9 -> 10, RING3C_FORECAST_DOMAINS, schemaVersion 'v3-ring3c', cognitionSlice, zero grand mean, assertFiniteJson) and update index.ts & forecast-scorer.test.ts.",
+    "rationale": "Emitting sources only from Adapter #62 replicates the zero-diff replay contract proven in Adapters #59 and #61, pacing Metaculus SSR prevents ~5.4 KB burst rate-limit shells without bypassing any block, and View #70 + cognitionSlice keep all proper-scoring math centralized for Observatory Lens 10.",
+    "reversibility": "moderate",
+    "affected_files": [
+      "packages/pipeline/src/adapters/cognition-forecasts.ts",
+      "packages/pipeline/src/index.ts",
+      "packages/pipeline/src/rate-limiter.ts",
+      "packages/pipeline/test/cognition-forecasts.test.ts",
+      "data/registries/providers.yaml",
+      "packages/cli/src/db-builder.ts",
+      "packages/cli/src/forecast-scorer.ts",
+      "packages/cli/src/index.ts",
+      "packages/cli/test/forecast-scorer.test.ts",
+      "packages/cli/test/pipeline.test.ts"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P8.06",
+    "phase": 8,
+    "recorded_at": "2026-12-29T18:48:00Z",
+    "question_id": "P8.06-Q4",
+    "topic": "Validator Pass 4bj (7 Ring 3C Forecast Invariants + >=8 Negative Tests) Preserving Passes 4af, 4ao & 4bi",
+    "question": "Which mechanical CI invariants should Validator Pass 4bj enforce specifically for Ring 3C cognitive_bandwidth_and_bci forecasts, src-p806-* provenance, Paper X Finding #94, and the monograph without disturbing Pass 4af, 4ao, or 4bi?",
+    "options": [
+      "(Recommended) Keep Passes 4af, 4ao, and 4bi 100% intact, and append Pass 4bj (gated on ring3cForecasts.length > 0) enforcing 7 guards (+ >=8 negative tests in pipeline.test.ts): (1) >=15 preregistered spanning 4 forward horizon buckets + >=4 external across >=2 external types; (2) unique non-null question_cluster_id + >=3 paired clusters; (3) >=2 resolved 0 AND >=2 resolved 1 within cognitive_bandwidth_and_bci; (4) linked_blocker_ids >= 1, linked_regime_ids >= 1, strict low < p < high, zero pop-neuroscience myths; (5) >=24 src-p806-* sources (0 dup URLs, 0 bare-root, 0 synthetic/repeated SHAs, safe storage_mode, 100% linked); (6) Finding #94 strictly src-p806-* isolated, rings incl. '3C' + >=2 others, length guards, zero pop-myths/bash-$; (7) monograph exists, >=8,000 bytes, clean encoding, zero file:// or bash-$, required anchors.",
+      "Rely solely on Pass 4af without Ring 3C horizon-coverage, balanced 2/2 retrospective, strict probability-band, src-p806-* linkage, or Finding #94 isolation guards.",
+      "Fold cognitive_bandwidth_and_bci into Pass 4ao, conflating Ring 2B robotics invariants with Ring 3C BCI/cognition invariants."
+    ],
+    "recommended_option": "(Recommended) Keep Passes 4af, 4ao, and 4bi 100% intact, and append Pass 4bj (gated on ring3cForecasts.length > 0) enforcing 7 guards (+ >=8 negative tests in pipeline.test.ts): (1) >=15 preregistered spanning 4 forward horizon buckets + >=4 external across >=2 external types; (2) unique non-null question_cluster_id + >=3 paired clusters; (3) >=2 resolved 0 AND >=2 resolved 1 within cognitive_bandwidth_and_bci; (4) linked_blocker_ids >= 1, linked_regime_ids >= 1, strict low < p < high, zero pop-neuroscience myths; (5) >=24 src-p806-* sources (0 dup URLs, 0 bare-root, 0 synthetic/repeated SHAs, safe storage_mode, 100% linked); (6) Finding #94 strictly src-p806-* isolated, rings incl. '3C' + >=2 others, length guards, zero pop-myths/bash-$; (7) monograph exists, >=8,000 bytes, clean encoding, zero file:// or bash-$, required anchors.",
+    "chosen_option": "(Recommended) Keep Passes 4af, 4ao, and 4bi 100% intact, and append Pass 4bj (gated on ring3cForecasts.length > 0) enforcing 7 guards (+ >=8 negative tests in pipeline.test.ts): (1) >=15 preregistered spanning 4 forward horizon buckets + >=4 external across >=2 external types; (2) unique non-null question_cluster_id + >=3 paired clusters; (3) >=2 resolved 0 AND >=2 resolved 1 within cognitive_bandwidth_and_bci; (4) linked_blocker_ids >= 1, linked_regime_ids >= 1, strict low < p < high, zero pop-neuroscience myths; (5) >=24 src-p806-* sources (0 dup URLs, 0 bare-root, 0 synthetic/repeated SHAs, safe storage_mode, 100% linked); (6) Finding #94 strictly src-p806-* isolated, rings incl. '3C' + >=2 others, length guards, zero pop-myths/bash-$; (7) monograph exists, >=8,000 bytes, clean encoding, zero file:// or bash-$, required anchors.",
+    "rationale": "Locks every Ring 3C provenance, anti-pop-science, calibration balance, cluster pairing, and monograph hygiene requirement mechanically while leaving Pass 4af, Pass 4ao, and Pass 4bi untouched and minimal synthetic unit-test fixtures green.",
+    "reversibility": "moderate",
+    "affected_files": [
+      "packages/cli/src/validator.ts",
+      "packages/cli/test/pipeline.test.ts"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P8.06",
+    "phase": 8,
+    "recorded_at": "2026-12-29T18:48:00Z",
+    "question_id": "P8.06-Q5",
+    "topic": "Minimal orgs.yaml Additions, 9-Section Monograph, Paper X Finding #94 & Phase 8 (6/6) Closure",
+    "question": "How should P8.06 handle missing BCI org issuers, preserve cross-phase adapter replay isolation, author the capstone Ring 3C forecast monograph, and close Phase 8 implementation (6/6) ahead of Checkpoint 1?",
+    "options": [
+      "(Recommended) Preserve all 346 existing orgs & YAML comments in data/registries/orgs.yaml, appending only missing cited issuers (neuralink, synchron, plus paradromics if cited; reuse existing metaculus, metr, meta-ai). Keep data/synthesis/mechanisms.yaml (8), data/cognition/* (12 subsystems, 47 bandwidth rows), and content/audits/README.md untouched. Author 9-section content/cognition/preregistered-cognition-forecasts.md with Compliance Banner, 6 steelmanned counter-evidence pillars, qualitative [0.70, 0.80, 0.90] Brier sensitivity sweep, and append-only v2 policy. Append Paper X Finding #94 (policy_or_macro_verdict, E5_STRUCTURAL_ESTIMATE, strictly src-p806-* isolated), update ATTRIBUTION.md and AGENTS.md, and mark P8.06 [x] in ROADMAP.md (6/6 complete ahead of Checkpoint 1).",
+      "Cite Phase 3/4 or src-p801..p805-* source IDs inside Finding #94, risking ring1b-cards replay drift and breaking P8.06 source isolation.",
+      "Edit content/audits/README.md and data/synthesis/mechanisms.yaml during P8.06, breaking packages/cli/test/pipeline.test.ts:8051 and pre-empting Phase 8 Convergence W3/W4."
+    ],
+    "recommended_option": "(Recommended) Preserve all 346 existing orgs & YAML comments in data/registries/orgs.yaml, appending only missing cited issuers (neuralink, synchron, plus paradromics if cited; reuse existing metaculus, metr, meta-ai). Keep data/synthesis/mechanisms.yaml (8), data/cognition/* (12 subsystems, 47 bandwidth rows), and content/audits/README.md untouched. Author 9-section content/cognition/preregistered-cognition-forecasts.md with Compliance Banner, 6 steelmanned counter-evidence pillars, qualitative [0.70, 0.80, 0.90] Brier sensitivity sweep, and append-only v2 policy. Append Paper X Finding #94 (policy_or_macro_verdict, E5_STRUCTURAL_ESTIMATE, strictly src-p806-* isolated), update ATTRIBUTION.md and AGENTS.md, and mark P8.06 [x] in ROADMAP.md (6/6 complete ahead of Checkpoint 1).",
+    "chosen_option": "(Recommended) Preserve all 346 existing orgs & YAML comments in data/registries/orgs.yaml, appending only missing cited issuers (neuralink, synchron, plus paradromics if cited; reuse existing metaculus, metr, meta-ai). Keep data/synthesis/mechanisms.yaml (8), data/cognition/* (12 subsystems, 47 bandwidth rows), and content/audits/README.md untouched. Author 9-section content/cognition/preregistered-cognition-forecasts.md with Compliance Banner, 6 steelmanned counter-evidence pillars, qualitative [0.70, 0.80, 0.90] Brier sensitivity sweep, and append-only v2 policy. Append Paper X Finding #94 (policy_or_macro_verdict, E5_STRUCTURAL_ESTIMATE, strictly src-p806-* isolated), update ATTRIBUTION.md and AGENTS.md, and mark P8.06 [x] in ROADMAP.md (6/6 complete ahead of Checkpoint 1).",
+    "rationale": "Mirrors P5.09-Q5 and P8.05-Q5: protects all certified Phase 2-7 and P8.01-P8.05 boundaries (0 digest drift, 0 unlinked Wave 2 digests, pipeline.test.ts:8051 intact) while closing Phase 8 implementation (6/6) cleanly for Checkpoint 1 and Convergence W1-W4.",
+    "reversibility": "easy",
+    "affected_files": [
+      "data/registries/orgs.yaml",
+      "content/cognition/preregistered-cognition-forecasts.md",
+      "data/synthesis/findings.jsonl",
+      "ATTRIBUTION.md",
+      "AGENTS.md",
+      "ROADMAP.md"
+    ],
+    "user_override_applied": false
+  }
+]

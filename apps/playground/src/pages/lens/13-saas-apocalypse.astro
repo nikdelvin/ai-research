@@ -1,0 +1,114 @@
+---
+import CounterEvidenceDrawer, { type CounterEvidenceBullet } from '@components/CounterEvidenceDrawer.astro'
+import LensFooterNav from '@components/LensFooterNav.astro'
+import LensHeader from '@components/LensHeader.astro'
+import LensKpiStrip, { type KpiCardItem } from '@components/LensKpiStrip.astro'
+import { getAdjacentLenses, getLensBySlug } from '@config/lenses'
+import type { OverviewPayload, SearchIndexPayload } from '@data/builders/overview'
+import type { SaasApocalypsePayload } from '@data/builders/saas-apocalypse'
+import overviewJson from '@data/generated/overview.json'
+import saasApocalypseJson from '@data/generated/saas-apocalypse.json'
+import searchIndexJson from '@data/generated/search-index.json'
+import { SaasApocalypseBelowFoldDeck } from '@features/saas-apocalypse/SaasApocalypseBelowFoldDeck'
+import { SaasApocalypseHeroDeck } from '@features/saas-apocalypse/SaasApocalypseHeroDeck'
+import HudLayout from '@layouts/HudLayout.astro'
+
+const overview = overviewJson as unknown as OverviewPayload
+const searchIndex = searchIndexJson as unknown as SearchIndexPayload
+const saas = saasApocalypseJson as unknown as SaasApocalypsePayload
+const lens = getLensBySlug('13-saas-apocalypse')
+const adjacent = getAdjacentLenses('/lens/13-saas-apocalypse')
+const m = saas.meta
+
+const kpis: readonly KpiCardItem[] = [
+  {
+    label: 'Public SaaS Panel',
+    value: `${m.totalMarketRows} rows`,
+    subLabel: `${m.issuerCount} issuers · ${m.annualRowCount} annual · ${m.quarterlyRowCount} 2026 Q`,
+    sourceTag: 'v_saas_market_panel',
+    accent: 'primary'
+  },
+  {
+    label: 'AI-Era Seat Discount',
+    value: '-25.2%',
+    subLabel: 'OLS R2 0.52 · p=0.0099 ex_PLTR',
+    sourceTag: 'analyze:saas-apocalypse',
+    accent: 'error'
+  },
+  {
+    label: 'GAAP CAC Inflation',
+    value: '24.8 → 40.5 mo',
+    subLabel: 'Seat +63% · Non-seat +39% · gap p=0.74',
+    sourceTag: 'v_saas_equilibrium_panel',
+    accent: 'warning'
+  },
+  {
+    label: 'Thin-Wrapper Control',
+    value: '#9/9 · 100%',
+    subLabel: 'N=969 simplex · 1/6 vs 30/48 analogs',
+    sourceTag: 'v_post_ai_archetypes',
+    accent: 'accent'
+  }
+]
+
+const caveats: readonly CounterEvidenceBullet[] = [
+  {
+    label: 'Macro interest-rate & ZIRP confounder',
+    anchor: 'real 10y yield -1.16%→+2.93%; BVP-EMCLOUD 14.13x→3.97x before ChatGPT',
+    impact: 'Multiple compression mixes discount-rate repricing with AI seat concerns; watch 2027-2031 rate-easing sensitivity.'
+  },
+  {
+    label: 'NDR selective disclosure & small paired sample',
+    anchor: '30 retired_from_10k rows; paired exact NDR n=4 (1 seat, 3 non-seat)',
+    impact: 'Cross-sectional NDR gaps are well powered (p=0.0013), but within-issuer paired DiD remains underpowered.'
+  },
+  {
+    label: 'Incumbent FCF resilience & buy-over-build',
+    anchor: 'per_seat median FCF 18.3%→29.1% (R40 41.8%); Menlo 47%→24% internal build',
+    impact: 'Mature incumbents monetize slower growth and compliance moats rather than collapsing immediately.'
+  },
+  {
+    label: 'Single-issuer PLTR outlier & pure-usage drag',
+    anchor: 'outcome_based n=1 (PLTR 40.25x, R40 147.6%); usage OpM -13.9% SBC 24.6%',
+    impact: 'PLTR is isolated by default (ex_PLTR); pure consumption carries inference-COGS and margin volatility.'
+  },
+  {
+    label: 'Ordinal rubric ties & CES elasticity risk',
+    anchor: '[5,5,3,4] tie (regulated vs hardware); sigma=1.50 flips distShare to 3.7%',
+    impact: 'Additive weights cannot capture inventory/FDA shocks; agent marketplaces could bypass human attention limits.'
+  }
+]
+
+const thesis =
+  'Across 40 public SaaS issuers, per-seat multiples carry a -25.2% AI-era discount, CAC inflation is market-wide, and thin wrappers rank last.'
+---
+
+<HudLayout
+  title={`${lens?.shortTitle ?? '13 SaaS'} · ${lens?.title ?? 'AI-Era SaaS & Post-AI Archetypes'} — AI Research Observatory`}
+  description={lens?.hook ?? '679 SaaS market rows, micro-SaaS saturation, and 9 scored builder archetypes.'}
+  ringLabel={lens?.ringLabel ?? 'Ring 2D'}
+  activeTitle={lens?.shortTitle ?? '13 SaaS'}
+  totalRows={overview.totalRows}
+  lensCount={overview.lensCards.length}
+  searchIndex={searchIndex}
+>
+  <LensHeader
+    ringLabel={lens?.ringLabel ?? 'Ring 2D'}
+    title={lens?.title ?? 'AI-Era SaaS & Post-AI Archetypes'}
+    thesis={thesis}
+    paper={lens?.paper ?? 'Paper XI'}
+    views={['v_saas_market_panel', 'v_ai_micro_saas_saturation_panel', 'v_saas_equilibrium_panel']}
+    status="live"
+    stepId="P12.14"
+  />
+
+  <LensKpiStrip items={kpis} />
+
+  <SaasApocalypseHeroDeck client:load data={saas} />
+
+  <SaasApocalypseBelowFoldDeck client:visible data={saas} />
+
+  <CounterEvidenceDrawer bullets={caveats} scopeNotice={m.nonInvestmentAdviceNotice} />
+
+  <LensFooterNav prev={adjacent.prev} next={adjacent.next} />
+</HudLayout>

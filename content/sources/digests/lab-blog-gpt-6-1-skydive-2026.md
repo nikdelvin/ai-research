@@ -12,7 +12,7 @@
 | **Published** | `2026-12-01` |
 | **Canonical URL** | https://openai.com/index/meet-skydive/ |
 | **License / Terms** | `Proprietary` |
-| **Provenance SHA-256** | `0c0db661e951e77ca6ae8d4cc53305dbc642d6771d4f955a8d60d698c3375625` |
+| **Provenance SHA-256** | `245dad54863e584845896448bf945e622adedd938cae6bd1715a2a08247e3d18` |
 
 ## Linked Canonical Models
 

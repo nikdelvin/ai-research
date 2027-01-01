@@ -1,0 +1,119 @@
+---
+import CounterEvidenceDrawer, { type CounterEvidenceBullet } from '@components/CounterEvidenceDrawer.astro'
+import LensFooterNav from '@components/LensFooterNav.astro'
+import LensHeader from '@components/LensHeader.astro'
+import LensKpiStrip, { type KpiCardItem } from '@components/LensKpiStrip.astro'
+import { getAdjacentLenses, getLensBySlug } from '@config/lenses'
+import type { CorporaPayload } from '@data/builders/corpora'
+import type { OverviewPayload, SearchIndexPayload } from '@data/builders/overview'
+import corporaJson from '@data/generated/corpora.json'
+import overviewJson from '@data/generated/overview.json'
+import searchIndexJson from '@data/generated/search-index.json'
+import { CorporaBelowFoldDeck } from '@features/corpora/CorporaBelowFoldDeck'
+import { CorporaWavesHero } from '@features/corpora/CorporaWavesHero'
+import HudLayout from '@layouts/HudLayout.astro'
+
+const overview = overviewJson as unknown as OverviewPayload
+const searchIndex = searchIndexJson as unknown as SearchIndexPayload
+const corpora = corporaJson as unknown as CorporaPayload
+const lens = getLensBySlug('05-corpora')
+const adjacent = getAdjacentLenses('/lens/05-corpora')
+const m = corpora.meta
+const env = corpora.envelope
+const dcriCorr = corpora.fieldStats.corrs.find((c) => c.predictor === 'dcri_score')
+const pvBench = corpora.fieldStats.pv.find((p) => p.outcome === 'linked_benchmarks')
+const pvEval = corpora.fieldStats.pv.find((p) => p.outcome === 'log10_eval_rows')
+const pvSat = corpora.fieldStats.pv.find((p) => p.outcome === 'saturated_benchmarks')
+
+const kpis: readonly KpiCardItem[] = [
+  {
+    label: 'Wave 1 + Silos',
+    value: `${env.combinedWave1PlusSilosMidT.toFixed(1)}T`,
+    subLabel: `${env.wave1NonOverlapping28FieldsMidT.toFixed(2)}T public · ${env.wave1OpenSharePct.toFixed(1)}% open · +9.1% Epoch`,
+    sourceTag: 'analyze:fields',
+    accent: 'primary'
+  },
+  {
+    label: 'Field DCRI / R²',
+    value: `${dcriCorr?.spearman.rho.toFixed(3) ?? '0.831'} / ${((pvBench?.fullR2 ?? 0.6244) * 100).toFixed(1)}%`,
+    subLabel: `n=27 fields · W1 only ${((pvEval?.r2TokensOnly ?? 0.0203) * 100).toFixed(1)}–${((pvSat?.r2TokensOnly ?? 0.0553) * 100).toFixed(1)}%`,
+    sourceTag: 'v_field_token_budgets',
+    accent: 'accent'
+  },
+  {
+    label: 'Open-Web Enclosure',
+    value: `${corpora.botSnapshots.cfHtmlGlobalDec2026Pct?.toFixed(1) ?? '59.8'}% / ${m.soMonthlyCollapsePct.toFixed(1)}%`,
+    subLabel: 'CF HTML bots · SO Oct-22→Nov-26',
+    sourceTag: 'bots + qa',
+    accent: 'error'
+  },
+  {
+    label: 'E1–E4 & Copyright',
+    value: `${m.usageCount} / ${m.litigationCount}`,
+    subLabel: `${m.usageE4Count} E4 contested · ${m.litigationJurisdictions} jurisdictions`,
+    sourceTag: 'ledger + moat',
+    accent: 'warning'
+  }
+]
+
+const ce = corpora.fieldStats.counter
+const caveats: readonly CounterEvidenceBullet[] = [
+  {
+    label: 'Math Stock Paradox & benchmark bias',
+    anchor: `${ce.mathStockParadox.mathWave1MidB}B W1 (rank ${ce.mathStockParadox.mathWave1RankOf28}/28) vs ${ce.mathStockParadox.mathSaturatedBenchmarks}/${ce.mathStockParadox.mathLinkedBenchmarks} sat; ${ce.benchmarkSelectionBias.top5PlusCsGeneralSharePct}% Top-5+CS+Gen; ${ce.benchmarkSelectionBias.zeroBenchmarkCount} zero-bench`,
+    impact: 'Token volume alone mispredicts frontier capability without RLVR verifiability and coverage balance.'
+  },
+  {
+    label: 'Exam-vs-reality split',
+    anchor: `Med ${ce.examVsRealitySplit.clinicalMedicineMaxExamPct?.toFixed(1)}% / Law ${ce.examVsRealitySplit.lawGovernanceMaxExamPct?.toFixed(1)}% exams vs WorkArena L3 ${ce.examVsRealitySplit.computerUseWorkArenaL3MaxPct?.toFixed(1)}% (${ce.examVsRealitySplit.rctStudiesCount} RCTs)`,
+    impact: 'Multiple-choice saturation masks physical wet-lab friction and multi-step enterprise decay.'
+  },
+  {
+    label: 'CORE stats sparsity & UNKNOWN geo',
+    anchor: `${m.coreStatsEnrichedCount}/${m.coreTotalCount.toLocaleString('en-US')} stats-enriched hubs (${(m.coreEnrichedMetadataSum / 1e6).toFixed(1)}M meta); ${m.coreUnknownCountryCount.toLocaleString('en-US')} UNKNOWN`,
+    impact: 'Repository counts proxy institutional breadth rather than verified token volume.'
+  },
+  {
+    label: 'E4 MIA quarantine & copyright moat leaks',
+    anchor: `${m.usageE4Count} E4 contested (Duan et al. 2024); $${corpora.dealBuckets.settledUsdM.toLocaleString('en-US')}M settled · $${corpora.dealBuckets.multiYearCumulativeUsdM}M multi-yr · $${corpora.dealBuckets.annualizedUsdM}M/yr`,
+    impact: 'Black-box MIAs cannot prove training inclusion; lawful scanning and RLVR soften text moats.'
+  },
+  {
+    label: 'Hybrid slop & Wave 3 enterprise wall',
+    anchor: `Ahrefs ${corpora.botSnapshots.slopModality.ahrefsAnyAiPct}% any-AI vs ${corpora.botSnapshots.slopModality.ahrefsPureAiPct}% pure-AI; 5/5 ZDR/HIPAA/MDM enterprise tiers`,
+    impact: 'Consumer opt-out telemetry skews Wave 3 away from regulated enterprise workflows.'
+  }
+]
+
+const thesis = `Wave 1 totals ${env.wave1NonOverlapping28FieldsMidT.toFixed(2)}T public tokens (+${env.firstPartyPlatformSilosMidT}T silos); DCRI predicts capability (ρ=${dcriCorr?.spearman.rho.toFixed(3) ?? '0.831'}) as bots hit ${corpora.botSnapshots.cfHtmlGlobalDec2026Pct?.toFixed(1) ?? '59.8'}% and E1 disclosures vanish.`
+---
+
+<HudLayout
+  title={`${lens?.shortTitle ?? '05 Corpora'} · ${lens?.title ?? 'Training Data Universe & E1–E5 Ledger'} — AI Research Observatory`}
+  description={lens?.hook ?? 'CORE, Common Crawl attrition, 28-field token budgets, and usage evidence.'}
+  ringLabel={lens?.ringLabel ?? 'Ring 1B'}
+  activeTitle={lens?.shortTitle ?? '05 Corpora'}
+  totalRows={overview.totalRows}
+  lensCount={overview.lensCards.length}
+  searchIndex={searchIndex}
+>
+  <LensHeader
+    ringLabel={lens?.ringLabel ?? 'Ring 1B'}
+    title={lens?.title ?? 'Training Data Universe & E1–E5 Ledger'}
+    thesis={thesis}
+    paper={lens?.paper ?? 'Paper II'}
+    views={['v_corpus_universe', 'v_field_token_budgets', 'v_training_usage_ledger', 'v_core_provider_concentration']}
+    status="live"
+    stepId="P12.06"
+  />
+
+  <LensKpiStrip items={kpis} />
+
+  <CorporaWavesHero client:load data={corpora} />
+
+  <CorporaBelowFoldDeck client:visible data={corpora} />
+
+  <CounterEvidenceDrawer bullets={caveats} />
+
+  <LensFooterNav prev={adjacent.prev} next={adjacent.next} />
+</HudLayout>

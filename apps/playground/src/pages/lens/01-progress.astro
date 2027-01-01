@@ -1,0 +1,124 @@
+---
+import CounterEvidenceDrawer, { type CounterEvidenceBullet } from '@components/CounterEvidenceDrawer.astro'
+import LensFooterNav from '@components/LensFooterNav.astro'
+import LensHeader from '@components/LensHeader.astro'
+import LensKpiStrip, { type KpiCardItem } from '@components/LensKpiStrip.astro'
+import { getAdjacentLenses, getLensBySlug } from '@config/lenses'
+import type { OverviewPayload, SearchIndexPayload } from '@data/builders/overview'
+import type { ProgressPayload } from '@data/builders/progress'
+import overviewJson from '@data/generated/overview.json'
+import progressJson from '@data/generated/progress.json'
+import searchIndexJson from '@data/generated/search-index.json'
+import { CapabilityHeroChart } from '@features/progress/CapabilityHeroChart'
+import { ProgressBelowFoldDeck } from '@features/progress/ProgressBelowFoldDeck'
+import HudLayout from '@layouts/HudLayout.astro'
+
+const overview = overviewJson as unknown as OverviewPayload
+const searchIndex = searchIndexJson as unknown as SearchIndexPayload
+const progress = progressJson as unknown as ProgressPayload
+const lens = getLensBySlug('01-progress')
+const adjacent = getAdjacentLenses('/lens/01-progress')
+
+const eciLatest = progress.eciFrontier[progress.eciFrontier.length - 1]
+const metrV11P50 = progress.metr.fitsFull.find((f) => f.index === 'p50' && f.version === 'v1.1')
+const metrV10PostP50 = progress.metr.fitsPost2022.find((f) => f.index === 'p50' && f.version === 'v1.0')
+const era0 = progress.saturation.eraMedians[0]?.medianPostLaunchMonths
+const era2 = progress.saturation.eraMedians[2]?.medianPostLaunchMonths
+const satRatio = era0 && era2 && era2 > 0 ? (era0 / era2).toFixed(1) : '—'
+const latestTok = progress.biological.sampleEfficiencyByYear[progress.biological.sampleEfficiencyByYear.length - 1]
+const flopsSlope = progress.fourFactor.flopsOomPerYear?.slope
+
+const kpis: readonly KpiCardItem[] = [
+  {
+    label: 'Closed ECI Peak',
+    value: eciLatest ? eciLatest.value.toFixed(2) : '—',
+    subLabel: `${progress.breaks.o1Chow.slopeRatio.toFixed(2)}× o1 break · n=${progress.meta.eciCount}`,
+    sourceTag: 'epoch_eci',
+    accent: 'primary'
+  },
+  {
+    label: 'METR v1.1 p50',
+    value:
+      metrV11P50?.doublingDays && metrV11P50?.postO1DoublingDays
+        ? `${metrV11P50.doublingDays.toFixed(1)}d → ${metrV11P50.postO1DoublingDays.toFixed(1)}d`
+        : '—',
+    subLabel: `p=${metrV11P50?.chowP ? metrV11P50.chowP.toExponential(1) : '—'} · v1.0 post2022 smooth`,
+    sourceTag: 'metr_horizon',
+    accent: 'error'
+  },
+  {
+    label: 'Frontier FLOPs',
+    value: flopsSlope !== undefined ? `+${flopsSlope.toFixed(2)} OOM/yr` : '—',
+    subLabel: `${progress.fourFactor.disclosureByOpenness.closedPct.toFixed(1)}% closed disc · n=${progress.fourFactor.matchedPoints.length}`,
+    sourceTag: 'compute',
+    accent: 'warning'
+  },
+  {
+    label: 'Saturation / Bio',
+    value: era0 && era2 ? `${era0.toFixed(1)} → ${era2.toFixed(1)} mo` : '—',
+    subLabel: `${satRatio}× faster · ${latestTok?.maxTokensT.toFixed(0) ?? '—'}T (50k–500k×)`,
+    sourceTag: 'benchmarks',
+    accent: 'accent'
+  }
+]
+
+const caveats: readonly CounterEvidenceBullet[] = [
+  {
+    label: 'Running-max autocorrelation & break timing',
+    anchor: `DW=${progress.breaks.durbinWatson?.toFixed(3) ?? '—'}; quarterly peak shifts to 2023-Q4..2024-Q2 (p_bonf=0.198)`,
+    impact: 'Acceleration began in H1 2024, not strictly at o1 alone.'
+  },
+  {
+    label: 'METR start-date & suite sensitivity',
+    anchor: `v1.0 post-2022 (≥0.5m) fits smooth ${metrV10PostP50?.doublingDays?.toFixed(1) ?? '—'}d exponential (Chow p=${metrV10PostP50?.chowP?.toFixed(3) ?? '—'} n.s.)`,
+    impact: 'Sub-30s extrapolated 2019–2020 anchors amplify the apparent v1.0 break.'
+  },
+  {
+    label: 'Compute disclosure collapse & token conflation',
+    anchor: `${progress.fourFactor.disclosureByOpenness.closedPct.toFixed(1)}% closed ECI FLOP disclosure; 36T–50T mixes processed and unique tokens`,
+    impact: 'OLS compute shares depend heavily on open-weight reporting selection.'
+  },
+  {
+    label: 'Real-world RCT & RSI ceiling',
+    anchor: 'Early-2025 OSS RCT −18.8% (n=246); FrontierRSI post-training 0–16.8% (n=18)',
+    impact: 'Benchmark gains do not confirm net production speedup or takeoff.'
+  },
+  {
+    label: 'Linguistic-only biological ratio',
+    anchor: '50T text tokens vs 100M–1B words omits ~10¹⁴–10¹⁵ sensory bits',
+    impact: '50k–500k× ratio excludes multimodal visual/proprioceptive input and genomic priors.'
+  }
+]
+
+const thesis = `Closed ECI reached ${eciLatest?.value.toFixed(2) ?? '177.25'} (${progress.breaks.o1Chow.slopeRatio.toFixed(2)}× post-o1 Chow break, p=${progress.breaks.o1Chow.pValue.toExponential(2)}) as saturation compressed ${satRatio}× across ${progress.meta.modelsTotal.toLocaleString('en-US')} models.`
+---
+
+<HudLayout
+  title={`${lens?.shortTitle ?? '01 Progress'} · ${lens?.title ?? 'Progress, Epochs & 4-Factor Growth'} — AI Research Observatory`}
+  description={lens?.hook ?? 'ECI capability curves, epoch breaks, METR 50/80% horizons, saturation waves.'}
+  ringLabel={lens?.ringLabel ?? 'Ring 1A'}
+  activeTitle={lens?.shortTitle ?? '01 Progress'}
+  totalRows={overview.totalRows}
+  lensCount={overview.lensCards.length}
+  searchIndex={searchIndex}
+>
+  <LensHeader
+    ringLabel={lens?.ringLabel ?? 'Ring 1A'}
+    title={lens?.title ?? 'Progress, Epochs & 4-Factor Growth'}
+    thesis={thesis}
+    paper={lens?.paper ?? 'Paper I'}
+    views={['epoch_eci', 'metr_horizon', 'evals', 'compute', 'analyze:ring1a']}
+    status="live"
+    stepId="P12.02"
+  />
+
+  <LensKpiStrip items={kpis} />
+
+  <CapabilityHeroChart client:load data={progress} />
+
+  <ProgressBelowFoldDeck client:visible data={progress} />
+
+  <CounterEvidenceDrawer bullets={caveats} />
+
+  <LensFooterNav prev={adjacent.prev} next={adjacent.next} />
+</HudLayout>

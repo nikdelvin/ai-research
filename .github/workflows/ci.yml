@@ -20,5 +20,8 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
-      - name: Typecheck, lint, test, validate, build SQLite & Parquet
+      - name: Typecheck, lint, validate, build DB/Parquet/slices, and test
         run: bun run ci
+
+      - name: Build and verify Astro playground for GitHub Pages
+        run: bun run playground:pages

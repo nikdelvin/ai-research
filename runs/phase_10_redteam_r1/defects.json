@@ -1,0 +1,70 @@
+{
+  "round": 1,
+  "recorded_at": "2026-12-30T16:19:00.000Z",
+  "checks_run": [
+    "V01-ci-full",
+    "V02-offline-adapter-replay",
+    "V03-all-epistemic-inventories-zero-gap",
+    "V04-sqlite-integrity",
+    "V05-sql-views-and-fts5",
+    "V06-zero-orphan-source-md",
+    "V07-zero-broken-relative-links",
+    "V08-zero-encoding-and-control-chars",
+    "V09-sha-and-provenance-hygiene",
+    "V10-zero-unlinked-digests",
+    "V11-workspace-and-secret-hygiene",
+    "V12-fair-and-doc-version-sync",
+    "L1-raw-cache-and-primary-truth",
+    "L2-cross-ring-reconciliation-and-math",
+    "L3-temporal-legal-security-goldwater"
+  ],
+  "lenses_run": [
+    "L1-raw-cache-and-primary-truth",
+    "L2-cross-ring-reconciliation-and-math",
+    "L3-temporal-legal-security-goldwater"
+  ],
+  "defects_found_count": 4,
+  "defects": [
+    {
+      "id": "D1",
+      "severity": "HIGH",
+      "category": "p1007_wrong_eu_decision_32024d1792_vs_32024d1824",
+      "file": "packages/pipeline/src/adapters/software-ownership-revocation.ts",
+      "detail": "src-p1007-eu-skg-decision-2024-1792 (.cache/raw/software-ownership-revocation-sources/2026-12-30/p1007-eu-skg-dec-2024-1792-7d1631f6.xhtml, 13,512 B, SHA 8388d0a6b0fe, https://publications.europa.eu/resource/celex/32024D1792) actually contains Council Decision (EU) 2024/1792 of 18 June 2024 appointing Italian Committee of the Regions members, NOT Stop Destroying Videogames. Cached EC ECI Register API JSON (src-p1007-ec-eci-skg-register-api) and live EU CELLAR verification confirm the true act is Commission Implementing Decision (EU) 2024/1824 (32024D1824, OJ L 2024/1824, 28.6.2024, notified under C(2024) 3860). Propagated into pse-p1007-eu-skg-eci-registered-2024, Finding #107, digital-ownership-revocation-and-law.md:99-100,185, and product-cohort-and-ownership-events-catalog.md:2300-2305.",
+      "proposed_fix": "Fetch https://publications.europa.eu/resource/celex/32024D1824 (Accept-Language: en) into .cache/raw/software-ownership-revocation-sources/2026-12-30/, compute exact SHA-256, rename src-p1007-eu-skg-decision-2024-1792 -> src-p1007-eu-skg-decision-2024-1824 across software-ownership-revocation.ts, sources.jsonl, pse-p1007-eu-skg-eci-registered-2024 (docket Decision-EU-2024-1824-ECI-2024-000007), Finding #107, digital-ownership-revocation-and-law.md:99-100,185, and product-cohort-and-ownership-events-catalog.md:2300-2305; delete stale p1007-eu-skg-decision-2024-1792.md and emit p1007-eu-skg-decision-2024-1824.md via phase10-cards; add CELLAR content-authenticity guard asserting 'Stop Destroying Videogames' & '2024/1824' and rejecting 'Committee of the Regions' + regression test in software-ownership-revocation.test.ts; refresh phase10-coverage-inventory.md via --write (651 Phase 10 / 3,583 global / dup_urls === 4).",
+      "fixed": false,
+      "root_cause_fix": null
+    },
+    {
+      "id": "D2",
+      "severity": "HIGH",
+      "category": "p1003_wrong_apple_support_kb_102561_aperture_eol",
+      "file": "packages/pipeline/src/adapters/software-cohort-desktop.ts",
+      "detail": "src-p1003-apple-aperture-eol (.cache/raw/vendor-docs-cohort/2026-12-30/doc-apple-aperture-eol-cf9443d7.html, 120,392 B, SHA 3b420728f828, https://support.apple.com/en-us/102561) is titled 'If you see error 9, 4005, 4013, or 4014 when you restore your iPhone, iPad, or iPod touch - Apple Support' with zero occurrences of Aperture, iPhoto, or Photos for OS X.",
+      "proposed_fix": "Keep source_id src-p1003-apple-aperture-eol; replace URL in software-cohort-desktop.ts:786 with a verified live or Wayback id_ Apple Support Aperture-to-Photos EOL notice (e.g., Wayback id_ of https://support.apple.com/en-us/HT209594 or verified live Apple Support article) whose HTML explicitly contains 'Aperture', 'Photos', and 'macOS Catalina' and rejects 'error 9'. Add content-authenticity guard in software-cohort-desktop.ts + regression test in software-cohort-desktop.test.ts, re-cache SHA-256, update sources.jsonl, regenerate content/sources/digests/p1003-apple-aperture-eol.md via phase10-cards, and refresh phase10-coverage-inventory.md via --write.",
+      "fixed": false,
+      "root_cause_fix": null
+    },
+    {
+      "id": "D3",
+      "severity": "HIGH",
+      "category": "p10_eight_silent_http200_homepage_acquirer_wrong_post_redirects",
+      "file": "packages/pipeline/src/adapters/software-cohort-desktop.ts",
+      "detail": "Eight SHA-backed Phase 10 HTML caches silently returned HTTP 200 for unrelated 2026 homepages, blog indexes, acquirer marketing, or wrong-year posts: (1) src-p1003-adobe-cc-2013-news -> Dec 2026 Adobe Newsroom homepage (rel=canonical news.adobe.com/; 2013/Creative Cloud/CS6 false); (2) src-p1003-sketchup-classic-end-2020 -> 2026 SketchUp Blog index (perpetual/discontinu/Nov 4 2020 false); (3) src-p1004-intuit-mint-eol-2024 -> Credit Karma tracker page (Minters/sunset false); (4) src-p1004-whatsapp-free-2016 -> empty WhatsApp Blog shell (1,131 visible chars; 0.99/annual fee/no longer charge false); (5) src-p1004-olive-ai-wb-2023 -> acquirer Waystar homepage (Olive/shutdown false); (6) src-p1005-wb-multiversus -> generic Warner Bros. Games homepage (Season 5/offline/May 30 false); (7) src-p1005-docker-sub-2021 -> unrelated Nov 2024 pricing post (Aug 31 2021/250 employees/10 million false); (8) src-p1006-37signals-once-blog-2023 -> generic 2026 HEY World marketing page (Jason Fried/Campfire/uppercase ONCE false).",
+      "proposed_fix": "Keep all 8 source_ids intact (651 Phase 10 sources, dup_urls === 4). Swap each broken URL in software-cohort-desktop.ts, software-cohort-web-ai.ts, software-cohort-games-oss.ts, and software-monetization-forensics.ts to a verified authentic Wayback id_ capture (or non-redirecting primary URL/SEC filing) containing exact target event terms. Add required-substring + anti-homepage-redirect (rel=canonical path check) guards in all 4 adapters plus a permanent regression test in packages/cli/test/pipeline.test.ts covering all 10 D1-D3 cached payloads. Re-cache & recompute SHA-256 hashes, refresh all 8 digests via phase10-cards, update cited SHA-12s in content/software/*.md + phase10-coverage-inventory.md, and verify 80/80 zero-auth offline adapter replays at 0-diff / 0 staged drift.",
+      "fixed": false,
+      "root_cause_fix": null
+    },
+    {
+      "id": "D4",
+      "severity": "HIGH",
+      "category": "p1009_cox_ph_lrt_wrong_df_and_non_finite_ci_high",
+      "file": "packages/cli/src/software-history.ts",
+      "detail": "fitCoxPh() (packages/cli/src/software-history.ts:1110) calls chiSquare1dfPValue(lrtChi2) (df=1) for multivariate p=2 and p=3 Cox PH models, understating segment_vs_desktop_baseline (df=3, LRT=8.8781) Efron lrtPValue by 10.7x (0.002886 vs true 0.030956) and initial_ownership_vs_offline_baseline (df=2, LRT=9.1380) Efron lrtPValue by 4.1x (0.002504 vs true 0.010368), leaking into content/software/software-survival-and-ownership-regimes.md:47,50 and data/synthesis/findings.jsonl:109 (Finding #109). Separately, coxModels[2].lateWindowEfron.coefficients[2] (all-zero epoch_2022_2026 for t>4) produces se=10000 and non-finite ciHigh=Infinity (silently serialized to null), and hypotheses[0].counterEvidenceNote (line 1616) hardcodes 'χ²=3.19 (p=0.074)' vs live 3.1787 / 0.0746.",
+      "proposed_fix": "Implement exact chiSquarePValue(chi2, df) via regularized upper incomplete gamma recurrence for all integer df >= 1 (keeping chiSquare1dfPValue delegating to df=1). Add lrtDf: number to CoxFitResult using effective identifiable covariate count (3 segment, 2 initial_ownership, 3 full / 2 late launch_epoch). Flag zero-information covariates (info[j][j] <= 1e-12 pre-ridge) with identifiable: false and null se/ciLow/ciHigh/waldZ/pValue so SoftwareHistoryReport has 0 non-finite numbers. Interpolate live mb98.chi2 and mb98.pValue in hypotheses[0].counterEvidenceNote. Update software-survival-and-ownership-regimes.md:47,50, Finding #109 (LRT=8.8781, df=3, p=0.0310), affected p1009-*.md digests via phase10-cards, and phase10-coverage-inventory.md via --write. Add unit/integration regression tests in packages/cli/test/software-history.test.ts locking df=1..4 p-values and recursive finite-number checks across SoftwareHistoryReport.",
+      "fixed": false,
+      "root_cause_fix": null
+    }
+  ],
+  "notes": "Phase 10 Red-Team R1 Tick 1 read-only audit (V01-V12 + rotating deep lenses L1-raw-cache-and-primary-truth, L2-cross-ring-reconciliation-and-math, L3-temporal-legal-security-goldwater; 15 checks total) passed CI (704/704 pass, 129,977 expect(), 119 files, 396.88s; biome 275 files 0/0/0; 85,524 rows across 63/67 tables; 31,898 FTS5; 80 SQL / 81 JSON views; 63 Parquet = 5,832,200 B), 80/80 offline zero-auth adapter replays (0-diff/0-drift), 9/9 zero-gap epistemic inventories w/ 100% disk MD parity, SQLite integrity, 27/27 analytical CLIs, 3,583/3,583 local source .md, V07 (3,539 authored .md, 0 broken links/anchors), V08-V12 (0/647 Phase 10 digests stale Paper X; 0 GFM pipe mismatches across 12 content/software/*.md), L1 authentic controls (253/255 OpenAlex = 439,529 cites, 4/4 open-cards, 7/7 PDFs, msft-ebooks-eol-2019-wb verified), and L3 temporal/hygiene/methodology zero-PII checks — uncovering 4 genuine HIGH defects (D1 wrong EU Decision 32024D1792 vs 32024D1824, D2 wrong Apple Support KB 102561 iPhone restore error on Aperture EOL, D3 8 silent HTTP-200 homepage/blog-index/acquirer/wrong-post redirects, D4 Cox PH LRT df=1 bug + non-finite Infinity ciHigh + H1 hardcoded χ²=3.19 in software-history.ts). Handed off cleanly to isolated Tick 2 Fixer; runner:record-round intentionally NOT called in Tick 1. L4-adapter-schema-and-validator-edges and L5-adversarial-epistemic-and-statistical-stress remain 100% orthogonal for Round 2."
+}

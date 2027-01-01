@@ -3,7 +3,13 @@ import { cpSync, mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import type { EvalObservation } from '@ai-research/schema'
-import { createArcPrizeAdapter, mergeStagedRun, parseArcModelConfig, runAdapter } from '../src/index.ts'
+import {
+  createArcPrizeAdapter,
+  mergeStagedRun,
+  parseArcModelConfig,
+  reconcileArcModel,
+  runAdapter
+} from '../src/index.ts'
 
 const REPO_ROOT = resolve(import.meta.dir, '../../..')
 
@@ -296,5 +302,97 @@ describe('@ai-research/pipeline arc-prize adapter', () => {
     } finally {
       rmSync(tmp, { recursive: true, force: true })
     }
+  })
+
+  test('reconcileArcModel routes deepseek_r1_0528-openrouter to may-2025 variant while keeping base R1 intact', () => {
+    const canonicalModels = new Set(['deepseek/deepseek-r1', 'deepseek/deepseek-r1-may-2025'])
+    const modelsByOrg = new Map([['deepseek', canonicalModels]])
+    const stubCtx = {
+      aliases: { lookup: () => ({ resolved: false, canonicalId: null }) }
+    } as unknown as Parameters<typeof reconcileArcModel>[0]['ctx']
+
+    expect(
+      reconcileArcModel({
+        baseName: 'DeepSeek R1',
+        rawModelId: 'deepseek_r1_0528-openrouter',
+        providerId: 'DeepSeek',
+        modelType: 'CoT',
+        ctx: stubCtx,
+        canonicalModels,
+        modelsByOrg
+      })
+    ).toBe('deepseek/deepseek-r1-may-2025')
+
+    expect(
+      reconcileArcModel({
+        baseName: 'DeepSeek R1',
+        rawModelId: 'R1',
+        providerId: 'DeepSeek',
+        modelType: 'CoT',
+        ctx: stubCtx,
+        canonicalModels,
+        modelsByOrg
+      })
+    ).toBe('deepseek/deepseek-r1')
+  })
+
+  test('routes Grok 4 (Fast Reasoning) / grok-4-fast-reasoning strictly to xai/grok-4-fast while keeping flagship grok-4 intact (R6 D1)', () => {
+    const parsedFast = parseArcModelConfig(
+      {
+        modelId: 'grok-4-fast-reasoning',
+        modelDisplayName: 'Grok 4 (Fast Reasoning)',
+        modelType: 'CoT',
+        providerId: 'xAI'
+      },
+      'v2'
+    )
+    expect(parsedFast).toEqual({
+      baseName: 'Grok 4 Fast',
+      isProviderAdapter: false,
+      harnessName: 'arc-prize-standard',
+      harnessVersion: null,
+      elicitationMode: 'cot',
+      reasoningEffort: null
+    })
+
+    const canonicalModels = new Set(['xai/grok-4', 'xai/grok-4-fast'])
+    const modelsByOrg = new Map([['xai', canonicalModels]])
+    const stubCtx = {
+      aliases: { lookup: () => ({ resolved: false, canonicalId: null }) }
+    } as unknown as Parameters<typeof reconcileArcModel>[0]['ctx']
+
+    expect(
+      reconcileArcModel({
+        baseName: parsedFast.baseName,
+        rawModelId: 'grok-4-fast-reasoning',
+        providerId: 'xAI',
+        modelType: 'CoT',
+        ctx: stubCtx,
+        canonicalModels,
+        modelsByOrg
+      })
+    ).toBe('xai/grok-4-fast')
+
+    const parsedFlagship = parseArcModelConfig(
+      {
+        modelId: 'grok-4-0709',
+        modelDisplayName: 'Grok 4 (Thinking)',
+        modelType: 'CoT',
+        providerId: 'xAI'
+      },
+      'v2'
+    )
+    expect(parsedFlagship.baseName).toBe('Grok 4')
+    expect(
+      reconcileArcModel({
+        baseName: parsedFlagship.baseName,
+        rawModelId: 'grok-4-0709',
+        providerId: 'xAI',
+        modelType: 'CoT',
+        ctx: stubCtx,
+        canonicalModels,
+        modelsByOrg
+      })
+    ).toBe('xai/grok-4')
   })
 })

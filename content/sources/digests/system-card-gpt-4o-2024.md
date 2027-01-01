@@ -12,7 +12,7 @@
 | **Published** | `2024-08-08` |
 | **Canonical URL** | https://openai.com/index/gpt-4o-system-card/ |
 | **License / Terms** | `Proprietary` |
-| **Provenance SHA-256** | `347ca1d4e6cae2029c41afcb705aa6ed9bf840d54e5ad7167ecaa5987ce07177` |
+| **Provenance SHA-256** | `c8798b4e2b6dcc5b6acee3541b06eff28cb22e1d9363145f101bfc6d8f391048` |
 
 ## Linked Canonical Models
 

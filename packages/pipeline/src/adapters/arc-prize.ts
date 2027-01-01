@@ -151,6 +151,7 @@ const STATIC_ARC_ANCHORS: Readonly<Record<string, string>> = {
   'google-deepmind:gemini-4-hydrogen': 'google-deepmind/gemini-4-hydrogen',
   'google-deepmind:gemini-4-neon': 'google-deepmind/gemini-4-neon',
   'deepseek:deepseek-r1': 'deepseek/deepseek-r1',
+  'deepseek:deepseek-r1-0528-openrouter': 'deepseek/deepseek-r1-may-2025',
   'deepseek:deepseek-v3.2': 'deepseek/deepseek-v3.2',
   'deepseek:deepseek-v4-flash-0731': 'deepseek/deepseek-v4-flash-0731',
   'deepseek:deepseek-v4-pro-0813': 'deepseek/deepseek-v4-pro-0813',
@@ -165,6 +166,8 @@ const STATIC_ARC_ANCHORS: Readonly<Record<string, string>> = {
   'xai:grok-3': 'xai/grok-3',
   'xai:grok-3-mini': 'xai/grok-3-mini',
   'xai:grok-4': 'xai/grok-4',
+  'xai:grok-4-fast': 'xai/grok-4-fast',
+  'xai:grok-4-fast-reasoning': 'xai/grok-4-fast',
   'xai:grok-4.20': 'xai/grok-4.20',
   'xai:grok-4.5': 'xai/grok-4.5',
   'xai:grok-4.6': 'xai/grok-4.6',
@@ -274,6 +277,7 @@ export const parseArcModelConfig = (row: RawArcPrizeEvaluation, majorVersion: 'v
   let reasoningEffort: EvalObservation['reasoning_effort'] = null
   const versionTags: string[] = []
   let sawThinkingToken = false
+  let sawFastVariant = false
 
   for (const tok of parenTokens) {
     const lower = tok.toLowerCase()
@@ -312,6 +316,7 @@ export const parseArcModelConfig = (row: RawArcPrizeEvaluation, majorVersion: 'v
       lower === 'fast reasoning'
     ) {
       sawThinkingToken = true
+      if (lower === 'fast reasoning') sawFastVariant = true
     } else if (/^\d{2}\/\d{2}$/.test(lower) || /^\d{1,2}\/\d{2}$/.test(lower)) {
       // Checkpoint month/day tag (e.g. 05/28, 25/07, 2/26) - preserve in harnessVersion for disambiguation
       versionTags.push(`rev-${lower.replace('/', '-')}`)
@@ -339,11 +344,12 @@ export const parseArcModelConfig = (row: RawArcPrizeEvaluation, majorVersion: 'v
     versionTags.push('cot-synthesis')
   }
 
-  const baseName = rawDisplay
+  const strippedBase = rawDisplay
     .replace(/\s*-\s*Provider Adapter\b/gi, '')
     .replace(/\s*\([^)]*\)\s*/g, ' ')
     .replace(/\s+/g, ' ')
     .trim()
+  const baseName = sawFastVariant && !/\bfast\b/i.test(strippedBase) ? `${strippedBase} Fast` : strippedBase
 
   let harnessName: string
   if (majorVersion === 'v3') {
@@ -416,7 +422,13 @@ export const reconcileArcModel = (params: {
   if (gpt4oDateMatch?.[1]) probes.push(gpt4oDateMatch[1])
   if (baseSlug.length > 0) probes.push(baseSlug)
 
-  // 1. Static anchor table first
+  // 1. Static anchor table first (check exact rawIdSlug before baseSlug probes)
+  if (rawIdSlug.length > 0) {
+    const exactRawAnchor = STATIC_ARC_ANCHORS[`${org}:${rawIdSlug}`]
+    if (exactRawAnchor && params.canonicalModels.has(exactRawAnchor)) {
+      return exactRawAnchor
+    }
+  }
   for (const slug of probes) {
     const anchor = STATIC_ARC_ANCHORS[`${org}:${slug}`]
     if (anchor && params.canonicalModels.has(anchor)) {
@@ -620,8 +632,12 @@ export const createArcPrizeAdapter = (options: ArcPrizeAdapterOptions = {}): Syn
             source_id: sourceId
           })
 
-          // Emit unambiguous base-name alias (skip generic GPT-4o to preserve dated checkpoint accuracy)
-          if (config.baseName.length > 0 && config.baseName.toLowerCase() !== 'gpt-4o') {
+          // Emit unambiguous base-name alias (skip generic GPT-4o & dated DeepSeek R1 variants)
+          if (
+            config.baseName.length > 0 &&
+            config.baseName.toLowerCase() !== 'gpt-4o' &&
+            !(config.baseName.toLowerCase() === 'deepseek r1' && canonicalModelId !== 'deepseek/deepseek-r1')
+          ) {
             const aliasKey = `model::arc-prize::${config.baseName}`
             if (!seenAliasKeys.has(aliasKey)) {
               seenAliasKeys.add(aliasKey)

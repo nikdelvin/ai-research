@@ -18,7 +18,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `nvidia/eagle-2` | Eagle 2 | T2 | `2025-01-20` | `robotics_vla` | `dense` | `L1_open_weights_restricted` | `Non-Commercial-Research` | 8.93B | — | — |
+| `nvidia/eagle-2` | Eagle 2 | T2 | `2025-01-20` | `omni_multimodal` | `dense` | `L1_open_weights_restricted` | `Non-Commercial-Research` | 8.93B | 33k | — |
 
 ## Grounded Factual Overview
 

@@ -12,7 +12,7 @@
 | **Published** | `2025-02-17` |
 | **Canonical URL** | https://x.ai/blog/grok-3 |
 | **License / Terms** | `Proprietary` |
-| **Provenance SHA-256** | `efe6ead8c8a94a3c5070d57b99d4304a8ff961e98ed6667c04dc2d55f3e6baac` |
+| **Provenance SHA-256** | `70de926c5026f57daabbb4be7f74cab97d9b622714b2276239b46ffdda77d9c2` |
 
 ## Linked Canonical Models
 

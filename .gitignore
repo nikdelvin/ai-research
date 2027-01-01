@@ -18,6 +18,9 @@ node_modules/
 .astro/
 .turbo/
 .wrangler/
+apps/playground/src/data/generated/
+apps/playground/public/data/
+apps/playground/dist/
 
 # Python (uv) / Quarto statistical analysis artifacts
 .venv/

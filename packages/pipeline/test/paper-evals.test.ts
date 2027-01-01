@@ -87,4 +87,73 @@ describe('Wave 4D paper-evals & open-card token mining adapter', () => {
       rmSync(tmp, { recursive: true, force: true })
     }
   })
+
+  test('routes GPT-3 MMLU to src-arxiv-2009-03300 and emits comp-paper-openai-gpt-3-175b (0.3T) with 0-diff replay', async () => {
+    const tmp = createFixtureWorkspace()
+    try {
+      const sourcesPath = join(tmp, 'data/observations/sources.jsonl')
+      if (!readFileSync(sourcesPath, 'utf-8').includes('"src-arxiv-2009-03300"')) {
+        writeFileSync(
+          sourcesPath,
+          `${readFileSync(sourcesPath, 'utf-8').trimEnd()}\n${JSON.stringify({
+            source_id: 'src-arxiv-2009-03300',
+            source_kind: 'paper',
+            title: 'Measuring Massive Multitask Language Understanding (arXiv:2009.03300)',
+            authors_or_org: 'Dan Hendrycks et al. (UC Berkeley)',
+            published_at: '2020-09-07',
+            captured_at: '2026-12-27T05:00:00Z',
+            canonical_url: 'https://arxiv.org/abs/2009.03300',
+            wayback_url: null,
+            license_spdx: 'arXiv-Non-Exclusive-Distribution',
+            storage_mode: 'metadata_only',
+            content_sha256: null,
+            local_path: null,
+            citation_count: null,
+            citation_velocity_per_yr: null
+          })}\n`,
+          'utf-8'
+        )
+      }
+      const computePath = join(tmp, 'data/observations/compute.jsonl')
+      const keptCompute = readFileSync(computePath, 'utf-8')
+        .split('\n')
+        .filter((l) => l.trim().length > 0 && !l.includes('"comp-paper-openai-gpt-3-175b"'))
+      writeFileSync(computePath, `${keptCompute.join('\n')}\n`, 'utf-8')
+
+      const adapter = createPaperEvalsAdapter({
+        curatedEvals: [
+          {
+            modelId: 'openai/gpt-3-175b',
+            benchmarkId: 'bench/mmlu',
+            benchmarkVersion: 'mmlu-5-shot',
+            score: 43.9,
+            elicitationMode: 'few_shot',
+            harnessName: 'primary-paper-hendrycks-2020',
+            observedAt: '2020-09-07',
+            sourceIdOverride: 'src-arxiv-2009-03300'
+          }
+        ],
+        enableOpenCardTokenMining: true
+      })
+
+      const run1 = await runAdapter(adapter, { rootDir: tmp, mode: 'offline' })
+      expect(run1.status).toBe('completed')
+      if (run1.status !== 'completed') return
+
+      const evalDiff = run1.staged.tableDiffs.find((d) => d.table === 'evals')
+      const mmlu = ((evalDiff?.added ?? []) as Record<string, unknown>[]).find(
+        (e) => e.obs_id === 'eval-paper-openai-gpt-3-175b-mmlu'
+      )
+      expect(mmlu?.source_id).toBe('src-arxiv-2009-03300')
+
+      const compDiff = run1.staged.tableDiffs.find((d) => d.table === 'compute')
+      const gpt3Comp = ((compDiff?.added ?? []) as Record<string, unknown>[]).find(
+        (c) => c.record_id === 'comp-paper-openai-gpt-3-175b'
+      )
+      expect(gpt3Comp?.training_tokens_trillions).toBe(0.3)
+      expect(gpt3Comp?.source_id).toBe('src-arxiv-2005-14165')
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  })
 })

@@ -1,9 +1,11 @@
+import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join, relative } from 'node:path'
 import {
   DATASET_MANIFEST,
   type DatasetEntrySpec,
   type DatasetTableName,
+  isPermissiveSnapshotLicense,
   type PrismaScreeningLog,
   PrismaScreeningLogSchema
 } from '@ai-research/schema'
@@ -13,7 +15,7 @@ import type { RecordedCacheArtifact } from './http-cache.ts'
 export type TableWritePolicy = 'append_only' | 'upsert'
 
 /**
- * Table-aware write policy across all 54 registered canonical tables:
+ * Table-aware write policy across all 67 registered canonical tables:
  * - `append_only`: Immutable historical observations, financial filings, macro series, and audit/synthesis ledgers.
  * - `upsert`: Curated registries, automated sub-provider directories, cross-ring mechanisms, and mutable facility statuses.
  */
@@ -36,6 +38,7 @@ export const TABLE_WRITE_POLICY: Readonly<Record<DatasetTableName, TableWritePol
   core_data_providers: 'upsert',
   scolary_tools: 'upsert',
   openalex_field_stats: 'upsert',
+  common_crawl_stats: 'upsert',
   historical_bubbles: 'upsert',
   long_waves: 'upsert',
   supply_chokepoints: 'upsert',
@@ -43,8 +46,13 @@ export const TABLE_WRITE_POLICY: Readonly<Record<DatasetTableName, TableWritePol
   robot_platforms: 'upsert',
   occupation_exposure: 'upsert',
   embodied_models: 'upsert',
+  software_product_cohort: 'upsert',
+  post_ai_archetypes: 'upsert',
   key_figures: 'upsert',
+  brain_subsystems: 'upsert',
+  neuromodulatory_loops: 'upsert',
   cross_ring_mechanisms: 'upsert',
+  methodology_decisions: 'upsert',
 
   // Immutable historical observations, corporate/macro time-series, and epistemic audits (append_only)
   evals: 'append_only',
@@ -63,6 +71,8 @@ export const TABLE_WRITE_POLICY: Readonly<Record<DatasetTableName, TableWritePol
   policy_social_events: 'append_only',
   macro_labor_series: 'append_only',
   robotics_deployments: 'append_only',
+  software_supply_series: 'append_only',
+  saas_market_panel: 'append_only',
   sovereign_macro: 'append_only',
   demographics_fiscal: 'append_only',
   metascience_tfp: 'append_only',
@@ -70,11 +80,16 @@ export const TABLE_WRITE_POLICY: Readonly<Record<DatasetTableName, TableWritePol
   sociology_indicators: 'append_only',
   figure_relationships: 'append_only',
   figure_stance_shifts: 'append_only',
+  human_ai_bandwidth: 'append_only',
+  niche_construction_equilibria: 'append_only',
   claim_audits: 'append_only',
   security_audits: 'append_only',
   forecasts: 'append_only',
   prisma_logs: 'append_only',
-  synthesis_findings: 'append_only'
+  synthesis_findings: 'append_only',
+  methodology_sessions: 'append_only',
+  methodology_phase_metrics: 'append_only',
+  methodology_quality_audits: 'append_only'
 }
 
 export type CanonicalRow = Readonly<Record<string, unknown>>
@@ -247,6 +262,123 @@ const normalizeForJson = (value: unknown): unknown => {
 }
 
 export const canonicalStringify = (value: unknown): string => JSON.stringify(normalizeForJson(value))
+
+const REPEATED_CHAR_SHA_RE = /^([0-9a-f])\1{63}$/i
+
+const isSyntheticOrPlaceholderSha = (sha: string, row: Record<string, unknown>): boolean => {
+  if (REPEATED_CHAR_SHA_RE.test(sha)) return true
+  const syntheticHash = createHash('sha256')
+    .update(
+      JSON.stringify({
+        canonical_url: row.canonical_url,
+        source_kind: row.source_kind,
+        title: row.title,
+        authors_or_org: row.authors_or_org,
+        published_at: row.published_at
+      })
+    )
+    .digest('hex')
+  return sha.toLowerCase() === syntheticHash
+}
+
+/**
+ * Preserves downstream source-artifact enrichments (`local_path`, upgraded `storage_mode` + snapshot SHA,
+ * non-fallback `license_spdx`, OpenAlex `citation_count`/`citation_velocity_per_yr`, and `wayback_url`) when a raw
+ * dataset adapter re-emits a `metadata_only` `PrimarySource` row already enriched by `ring1b-cards`, `model-cards`,
+ * `phase6-cards`, `phase7-cards`, `phase8-cards`, `phase9-cards`, `phase10-cards`, `phase11-cards`, or `arxiv`.
+ */
+export const preserveCanonicalSourceEnrichments = (
+  rootDir: string,
+  incoming: readonly unknown[]
+): readonly unknown[] => {
+  const existingRows = loadCanonicalTable(rootDir, 'sources')
+  if (existingRows.length === 0) return incoming
+  const existingById = new Map<string, CanonicalRow>()
+  for (const row of existingRows) {
+    if (typeof row.source_id === 'string') existingById.set(row.source_id, row)
+  }
+
+  return incoming.map((item) => {
+    if (!isRecord(item) || typeof item.source_id !== 'string') return item
+    const prev = existingById.get(item.source_id)
+    if (!prev) return item
+    const next: Record<string, unknown> = { ...item }
+    if (
+      next.storage_mode === 'metadata_only' &&
+      typeof prev.storage_mode === 'string' &&
+      prev.storage_mode !== 'metadata_only'
+    ) {
+      next.storage_mode = prev.storage_mode
+      if (typeof prev.local_path === 'string' && next.local_path === null) {
+        next.local_path = prev.local_path
+      }
+      if (
+        typeof prev.content_sha256 === 'string' &&
+        (prev.storage_mode === 'full_markdown_snapshot' || next.content_sha256 === null)
+      ) {
+        next.content_sha256 = prev.content_sha256
+      }
+    } else if (next.local_path === null && typeof prev.local_path === 'string') {
+      next.local_path = prev.local_path
+      if (prev.storage_mode === 'full_markdown_snapshot') {
+        next.storage_mode = prev.storage_mode
+      }
+      if (
+        typeof prev.content_sha256 === 'string' &&
+        (prev.storage_mode === 'full_markdown_snapshot' || next.content_sha256 === null)
+      ) {
+        next.content_sha256 = prev.content_sha256
+      }
+    }
+    if (next.content_sha256 === null && typeof prev.content_sha256 === 'string') {
+      next.content_sha256 = prev.content_sha256
+    }
+    if (typeof prev.license_spdx === 'string' && typeof next.license_spdx === 'string') {
+      const incomingIsFallback = next.license_spdx === 'All-Rights-Reserved-Metadata-Only'
+      const prevIsNonFallback = prev.license_spdx !== 'All-Rights-Reserved-Metadata-Only'
+      const snapshotDowngrade =
+        next.storage_mode === 'full_markdown_snapshot' &&
+        !isPermissiveSnapshotLicense(next.license_spdx) &&
+        isPermissiveSnapshotLicense(prev.license_spdx)
+      if ((incomingIsFallback && prevIsNonFallback) || snapshotDowngrade) {
+        next.license_spdx = prev.license_spdx
+      }
+    }
+    if (next.citation_count === null && typeof prev.citation_count === 'number') {
+      next.citation_count = prev.citation_count
+    }
+    if (next.citation_velocity_per_yr === null && typeof prev.citation_velocity_per_yr === 'number') {
+      next.citation_velocity_per_yr = prev.citation_velocity_per_yr
+    }
+    if (next.wayback_url === null && typeof prev.wayback_url === 'string') {
+      next.wayback_url = prev.wayback_url
+    }
+    if (typeof next.canonical_url === 'string' && typeof prev.canonical_url === 'string') {
+      try {
+        const nextPath = new URL(next.canonical_url).pathname
+        const prevPath = new URL(prev.canonical_url).pathname
+        if (isGenericHubPath(nextPath) && !isGenericHubPath(prevPath)) {
+          next.canonical_url = prev.canonical_url
+        }
+      } catch {
+        // Ignore malformed URLs; downstream schema validation handles them
+      }
+    }
+    if (
+      typeof next.content_sha256 === 'string' &&
+      (isSyntheticOrPlaceholderSha(next.content_sha256, item) ||
+        isSyntheticOrPlaceholderSha(next.content_sha256, next)) &&
+      (typeof prev.content_sha256 === 'string' || prev.content_sha256 === null)
+    ) {
+      next.content_sha256 = prev.content_sha256
+    }
+    return next
+  })
+}
+
+const GENERIC_HUB_PATHS = new Set(['', '/', '/press', '/press/', '/investors', '/investors/'])
+
+const isGenericHubPath = (pathname: string): boolean => GENERIC_HUB_PATHS.has(pathname.trim().toLowerCase())
 
 export const extractRowKey = (spec: DatasetEntrySpec, row: CanonicalRow): string | null => {
   if (spec.table === 'aliases') {
@@ -701,8 +833,15 @@ const writeTableRows = (
     return
   }
 
-  // YAML format: preserve comments on pure append to existing non-empty file
-  if (updatedCount === 0 && addedRows.length > 0 && existingRawContent && existingRawContent.trim().length > 0) {
+  // YAML format: preserve comments on pure append to existing non-empty list file (never append below a stub `[]`)
+  const hasExistingRows = mergedRows.length > addedRows.length
+  if (
+    updatedCount === 0 &&
+    addedRows.length > 0 &&
+    hasExistingRows &&
+    existingRawContent &&
+    existingRawContent.trim().length > 0
+  ) {
     const serializedAdditions = Bun.YAML.stringify(addedRows, null, 2).trimEnd()
     const base = existingRawContent.trimEnd()
     writeFileSync(fullPath, `${base}\n\n${serializedAdditions}\n`, 'utf-8')

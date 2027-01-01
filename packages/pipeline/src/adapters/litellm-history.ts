@@ -1,5 +1,5 @@
-import type { EntityAlias, PricingPerformancePoint, PrimarySource } from '@ai-research/schema'
-import { sanitizeSlug } from '../http-cache.ts'
+import type { EntityAlias, PricingPerformancePointInput, PrimarySource } from '@ai-research/schema'
+import { CacheMissError, sanitizeSlug } from '../http-cache.ts'
 import type { SyncAdapter, SyncContext } from '../index.ts'
 import { loadCanonicalTable } from '../staging.ts'
 import { sanitizeModelSlug } from './epoch-models.ts'
@@ -656,14 +656,22 @@ export const resolveFutureQuarterlyCommits = async (params: {
 
   for (const target of futureTargets) {
     const url = `${commitsApiUrl}?path=${LITELLM_PRICE_FILE_PATH}&until=${encodeURIComponent(target.until)}&per_page=1`
-    const res = await ctx.http.fetch({
-      providerId: 'litellm-prices',
-      url,
-      slug: `commits-${target.quarter.toLowerCase()}`,
-      extension: 'json',
-      headers,
-      signal: ctx.signal
-    })
+    let res: Awaited<ReturnType<typeof ctx.http.fetch>>
+    try {
+      res = await ctx.http.fetch({
+        providerId: 'litellm-prices',
+        url,
+        slug: `commits-${target.quarter.toLowerCase()}`,
+        extension: 'json',
+        headers,
+        signal: ctx.signal
+      })
+    } catch (err) {
+      if (err instanceof CacheMissError) {
+        continue
+      }
+      throw err
+    }
     const commits = res.json<readonly { sha?: string; commit?: { committer?: { date?: string } } }[]>()
     const top = commits[0]
     if (top?.sha && top.commit?.committer?.date) {
@@ -699,7 +707,7 @@ export const createLiteLlmHistoryAdapter = (options: LiteLlmHistoryAdapterOption
     paperId: 'paper_1',
     optionalEnvVars: ['GITHUB_TOKEN'],
     run: async (ctx: SyncContext) => {
-      const nowIso = new Date().toISOString().slice(0, 10)
+      const nowIso = (ctx.now ?? new Date()).toISOString().slice(0, 10)
       const extraSnapshots = discoverFuture
         ? await resolveFutureQuarterlyCommits({
             ctx,
@@ -718,7 +726,7 @@ export const createLiteLlmHistoryAdapter = (options: LiteLlmHistoryAdapterOption
       const index = buildCanonicalIndex(tier1Rows, tier2Rows)
 
       const sources: PrimarySource[] = []
-      const pricingPoints: PricingPerformancePoint[] = []
+      const pricingPoints: PricingPerformancePointInput[] = []
       const newAliases: EntityAlias[] = []
       const latestContextByModel = new Map<string, number>()
 

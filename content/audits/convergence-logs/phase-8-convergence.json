@@ -1,0 +1,239 @@
+[
+  {
+    "phase": 8,
+    "round": 1,
+    "recorded_at": "2026-12-29T21:16:35.651Z",
+    "checks_run": [
+      "V01-ci-full",
+      "V02-offline-adapter-replay",
+      "V03-all-epistemic-inventories-zero-gap",
+      "V04-sqlite-integrity",
+      "V05-sql-views-and-fts5",
+      "V06-zero-orphan-source-md",
+      "V07-zero-broken-relative-links",
+      "V08-zero-encoding-and-control-chars",
+      "V09-sha-and-provenance-hygiene",
+      "V10-zero-unlinked-digests",
+      "V11-workspace-and-secret-hygiene",
+      "V12-fair-and-doc-version-sync",
+      "L1-raw-cache-and-primary-truth",
+      "L2-cross-ring-reconciliation-and-math",
+      "L3-temporal-legal-security-goldwater"
+    ],
+    "defects_found_count": 4,
+    "defects_fixed_count": 4,
+    "consecutive_zero_rounds": 0,
+    "defects": [
+      {
+        "id": "D1",
+        "severity": "HIGH",
+        "category": "view68_watts_ratio_direction_sign_inversion",
+        "file": "packages/cli/src/db-builder.ts",
+        "detail": "View #68 v_human_ai_bandwidth (packages/cli/src/db-builder.ts:4663-4668) checks only cognitive_prosthetic_rct/effect_pct, ai_metric_value IS NULL, and human_metric_unit = 'ms', so bw-conscious-power-watts (20 W brain vs. 1,400 W GB300 GPU TGP, silicon_to_human_ratio = 70.0 = ai/human) falls through to ELSE 'higher_is_better_ai_over_human'. That inverted direction leaked into dist/views/v_human_ai_bandwidth.json, packages/cli/test/pipeline.test.ts:191-193, and content/cognition/human-ai-bandwidth-benchmarks.md:25,32, directly contradicting cognition-analysis.ts:926 ('power_cost_penalty_not_speedup') and P8.05:80.",
+        "proposed_fix": "Leave data/cognition/human-ai-bandwidth.jsonl byte-untouched (70.0 stays exact ai/human multiple); add WHEN hb.human_metric_unit = 'watts' THEN 'lower_is_better_ai_over_human_cost_penalty' in packages/cli/src/db-builder.ts:4663-4668; update packages/cli/test/pipeline.test.ts:188-194 to enforce 'lower_is_better_ai_over_human_cost_penalty' for watts and reject 'higher_is_better_ai_over_human' on bw-conscious-power-watts; update content/cognition/human-ai-bandwidth-benchmarks.md:25,32; rebuild dist/ via bun run build:db.",
+        "fixed": true,
+        "root_cause_fix": "Kept data/cognition/human-ai-bandwidth.jsonl byte-untouched (70.0 remains exact ai/human multiple); added WHEN hb.human_metric_unit = 'watts' THEN 'lower_is_better_ai_over_human_cost_penalty' to View #68 v_human_ai_bandwidth in packages/cli/src/db-builder.ts:4667; updated packages/cli/test/pipeline.test.ts:188-203 to enforce lower_is_better_ai_over_human_cost_penalty for watts and reject higher_is_better_ai_over_human on bw-conscious-power-watts; updated content/cognition/human-ai-bandwidth-benchmarks.md:25,32; rebuilt dist/ai-research.sqlite & dist/views/v_human_ai_bandwidth.json and verified both emit ratio_direction=lower_is_better_ai_over_human_cost_penalty with silicon_to_human_ratio=70."
+      },
+      {
+        "id": "D2",
+        "severity": "MEDIUM",
+        "category": "p802_bits_per_joule_speech_vs_reading_denominator_mismatch",
+        "file": "content/cognition/human-ai-bandwidth-benchmarks.md",
+        "detail": "content/cognition/human-ai-bandwidth-benchmarks.md:108 defines 1.96 bits/J (39.15/20 = 1.9575) for human speech and 2.00 bits/J (40/20) for human silent reading, yet lines 110-111 report DeepSeek-R1 13.68 bits/J as '~7.0× brain symbolic reading' and gpt-oss-120b 36.95 bits/J as '~18.9× brain symbolic reading'. Exact quotients against 2.00 bits/J silent reading are 6.84× (~6.8×) and 18.48× (~18.5×); 7.0× (6.99×) and 18.9× (18.88×) used the 1.9575 bits/J speech denominator.",
+        "proposed_fix": "Update content/cognition/human-ai-bandwidth-benchmarks.md:110-111 to display both exact quotients explicitly ('~6.8× brain silent reading [2.00 bits/J] / ~7.0× brain speech [1.96 bits/J]' and '~18.5× brain silent reading [2.00 bits/J] / ~18.9× brain speech [1.96 bits/J]'), and add a regression assertion in packages/cli/test/pipeline.test.ts banning '~7.0× brain symbolic reading' and '~18.9× brain symbolic reading'.",
+        "fixed": true,
+        "root_cause_fix": "Updated content/cognition/human-ai-bandwidth-benchmarks.md:110-111 to display both exact quotients explicitly: DeepSeek-R1 13.68 bits/J (~6.8x brain silent reading [2.00 bits/J] / ~7.0x brain speech [1.96 bits/J], GPU-TGP only) and gpt-oss-120b 36.95 bits/J (~18.5x brain silent reading [2.00 bits/J] / ~18.9x brain speech [1.96 bits/J], GPU-TGP only); added permanent regression assertions in packages/cli/test/pipeline.test.ts banning the mislabeled reading phrases."
+      },
+      {
+        "id": "D3",
+        "severity": "LOW",
+        "category": "phase8_biome_lint_warnings_and_dead_read",
+        "file": "packages/cli/src/phase8-inventory.ts",
+        "detail": "bun run lint (biome check ., 227 files) exits 0 but emits 5 warnings + 4 infos introduced in Phase 8: unused catalogAbs/catalogText performing a dead synchronous readFileSync at packages/cli/src/phase8-inventory.ts:367-368, 4 useOptionalChain warnings on !work.doi || !work.doi.toLowerCase() in packages/pipeline/src/adapters/cognition-{subsystems,bandwidth,genomic-recycling,prosthetics}.ts (L394, L454, L440, L532), 1 useTemplate info at packages/cli/test/pipeline.test.ts:11498, and 3 noUselessStringRaw infos at packages/pipeline/test/cognition-forecasts.test.ts:56-58.",
+        "proposed_fix": "Delete unused catalogAbs/catalogText in packages/cli/src/phase8-inventory.ts:367-368, switch the 4 cognition adapter DOI checks to optional chaining, convert pipeline.test.ts:11498 to a template literal, remove redundant String.raw calls at cognition-forecasts.test.ts:56-58, verify biome check . reports 0 errors / 0 warnings / 0 infos, and confirm 62/62 zero-auth adapters replay offline at 0-diff.",
+        "fixed": true,
+        "root_cause_fix": "Deleted dead catalogAbs/catalogText synchronous readFileSync in packages/cli/src/phase8-inventory.ts:367-368; converted 4 DOI guards to optional chaining in packages/pipeline/src/adapters/cognition-{subsystems,bandwidth,genomic-recycling,prosthetics}.ts (L394, L454, L440, L532); switched packages/cli/test/pipeline.test.ts:11498-11520 to a template literal; removed redundant String.raw on lines 56-58 of packages/pipeline/test/cognition-forecasts.test.ts (retaining line 55). Verified biome check . reports 0 errors / 0 warnings / 0 infos across 227 files and 62/62 zero-auth adapters replay offline at 0-diff/0-staged-files."
+      },
+      {
+        "id": "D4",
+        "severity": "LOW",
+        "category": "finding_90_missing_wave1_wave2_sync_parity",
+        "file": "data/synthesis/findings.jsonl",
+        "detail": "5/6 Ring 3C Paper X findings (#89, #91, #92, #93, #94) include explicit Wave 1-2 sync provenance and live-count notes inside data/synthesis/findings.jsonl. Finding #90 (P8.02, find-human-ai-bandwidth-asymmetry-and-power-context-bounds-2026) is the sole omission: its quantitative_effect_summary stops at 29 rows without noting the post-Wave-1 59-row live total, Wave 2's 1 CC0-1.0 verbatim open-card (p802-deepseek-open-infra-2025.md) + 29 local digests, or View #68's watts power-cost penalty direction.",
+        "proposed_fix": "Append the concise Wave 1-2 sync and watts cost-penalty parity note strictly to quantitative_effect_summary of line 90 in data/synthesis/findings.jsonl while keeping finding_id, title, step_id, evidence_tier, and source_ids byte-identical (zero p802-*.md digest drift, 82,519 rows unchanged), and assert 6/6 Ring 3C findings carry Wave 2 provenance parity in packages/cli/test/pipeline.test.ts.",
+        "fixed": true,
+        "root_cause_fix": "Appended the Wave 1-2 sync and View #68 watts cost-penalty parity sentence strictly to quantitative_effect_summary on data/synthesis/findings.jsonl:90 (find-human-ai-bandwidth-asymmetry-and-power-context-bounds-2026) while keeping finding_id, title, step_id, evidence_tier, and source_ids byte-identical (0 p802-*.md digest drift, 82,519 canonical rows unchanged, prisma_logs=169); added regression assertions in packages/cli/test/pipeline.test.ts confirming 6/6 Ring 3C findings carry Wave 1-2/Wave 2 sync parity."
+      }
+    ],
+    "ci_passed": true,
+    "commit_sha": null,
+    "notes": "Phase 8 Red-Team R1 Tick 2 remediated 4/4 defects (1 HIGH: D1 View #68 watts ratio_direction sign inversion; 1 MEDIUM: D2 P8.02 bits/J speech-vs-reading denominator mismatch; 2 LOW: D3 5 Biome warnings + 4 infos incl. dead readFileSync -> 0 errors / 0 warnings / 0 infos across 227 files, D4 Finding #90 Wave 1-2 sync parity) with zero data/cognition/* or canonical row-count drift (82,519 rows across 57/59 populated tables, 169 prisma_logs, 2,613/2,613 local source .md, 29,254 FTS5 rows, 70 SQL / 71 JSON views, 57 Parquet files = 5,315,793 B). Verified V02 (62/62 zero-auth adapters 0-diff/0-staged-files, 1 skipped artificial-analysis), V03 (phase8-inventory 0/2,118 unfilled_gap + phase8-coverage-inventory.md refreshed), V08 (0 encoding/control chars), V12 (CITATION.cff === dist/croissant.json === 0.8.0-phase8), and full bun run ci PASSED (546 pass / 0 fail / 101,274 expect() across 96 files in 244.32s, tsc 0 errors, biome 227 files 0 errors / 0 warnings / 0 infos). Advancing to Red-Team R2/4 (L4 + L5 orthogonal)."
+  },
+  {
+    "phase": 8,
+    "round": 2,
+    "recorded_at": "2026-12-29T21:46:05.000Z",
+    "checks_run": [
+      "V01-ci-full",
+      "V02-offline-adapter-replay",
+      "V03-all-epistemic-inventories-zero-gap",
+      "V04-sqlite-integrity",
+      "V05-sql-views-and-fts5",
+      "V06-zero-orphan-source-md",
+      "V07-zero-broken-relative-links",
+      "V08-zero-encoding-and-control-chars",
+      "V09-sha-and-provenance-hygiene",
+      "V10-zero-unlinked-digests",
+      "V11-workspace-and-secret-hygiene",
+      "V12-fair-and-doc-version-sync",
+      "L4-adapter-schema-and-validator-edges",
+      "L5-adversarial-epistemic-and-statistical-stress"
+    ],
+    "defects_found_count": 4,
+    "defects_fixed_count": 4,
+    "consecutive_zero_rounds": 0,
+    "defects": [
+      {
+        "id": "D1",
+        "severity": "MEDIUM",
+        "category": "pass4bf_four_way_bandwidth_validator_bypass",
+        "file": "packages/cli/src/validator.ts",
+        "detail": "In an isolated /tmp PoC, validateDataset() Pass 4bf (packages/cli/src/validator.ts:11781-11874) returned ok=true with 0 errors after injecting 4 simultaneous defects into human_ai_bandwidth: (a) dangling non-null ai_comparator_model_id='deepseek/deepseek-r1' on human-only row bw-auditory-conversation-listen-wpm while ai_metric_value/ai_metric_unit/silicon_to_human_ratio were null; (b) negative ai_metric_value=-500 on paired row bw-speech-production-rate-wpm silently bypassing the humanVal>0 && aiVal>0 ratio check; (c) non-RCT CI containment breach (160 outside [200, 250]); and (d) partial one-sided CI (low=250, high=null). Live canonical rows are clean (ciOut=[], nonPositivePaired=[], partialAi=[]).",
+        "proposed_fix": "Tighten Pass 4bf in packages/cli/src/validator.ts:11781-11874 to enforce 4-field all-or-none comparator parity, strict positivity on paired non-RCT human_metric_value and ai_metric_value, symmetric non-partial CIs, and universal ciLow <= humanVal <= ciHigh containment across all 59 rows; add negative regression tests in packages/cli/test/pipeline.test.ts locking all 4 failure modes.",
+        "fixed": true,
+        "root_cause_fix": "Tightened Pass 4bf in packages/cli/src/validator.ts to enforce (a) 4-field all-or-none comparator parity across (ai_comparator_model_id, ai_metric_value, ai_metric_unit, silicon_to_human_ratio), (b) strict positivity on paired non-RCT human_metric_value and ai_metric_value, (c) symmetric non-partial CIs, and (d) universal ciLow <= humanVal <= ciHigh containment across all 59 human_ai_bandwidth rows (0 live canonical violations); added negative regression test 'Phase 8 Red-Team R2' in packages/cli/test/pipeline.test.ts locking all 4 failure modes."
+      },
+      {
+        "id": "D2",
+        "severity": "MEDIUM",
+        "category": "p806_mc9551_27h_vs_3_2h_timestamp_arithmetic_error",
+        "file": "content/cognition/preregistered-cognition-forecasts.md",
+        "detail": "content/cognition/preregistered-cognition-forecasts.md:137 claims Metaculus #9551's cached recency_weighted.latest.start_time (2024-01-30T01:49:48Z) occurred '~27 hours after' actual_resolve_time (2024-01-29T22:37:00Z). Exact subtraction is 3 hours 12 minutes 48 seconds (~3.2 hours) — an off-by-24h (8.4x) arithmetic error. Cached HTML recency_weighted.history (114 entries) shows fc: 109 -> 108 -> 111, median_norm: 0.2172 -> 0.2167 -> 0.2031, and historical SSR entries omit forecast_values CDF bins.",
+        "proposed_fix": "Keep append-only data/audits/forecasts.jsonl strictly byte-untouched; update content/cognition/preregistered-cognition-forecasts.md:137 to state '~3.2 hours (3h 12m 48s) after' with exact recency_weighted.history context (fc: 109 -> 108 -> 111, median_norm: 0.2172 -> 0.2167 -> 0.2031, historical SSR entries omit forecast_values CDF bins); add regression assertion in packages/cli/test/pipeline.test.ts banning '~27 hours after'.",
+        "fixed": true,
+        "root_cause_fix": "Kept append-only data/audits/forecasts.jsonl strictly byte-untouched; updated content/cognition/preregistered-cognition-forecasts.md:137 to state '~3.2 hours (3h 12m 48s) after' with cached recency_weighted.history context (114 entries: fc: 109 -> 108 -> 111, median_norm: 0.2172 -> 0.2167 -> 0.2031, historical SSR entries omit forecast_values CDF bins); added regression assertions in packages/cli/test/pipeline.test.ts banning '~27 hours after' and requiring '~3.2 hours (3h 12m 48s) after' and 'recency_weighted.history'."
+      },
+      {
+        "id": "D3",
+        "severity": "MEDIUM",
+        "category": "metaculus_ssr_parser_drops_iso_date_continuous_range",
+        "file": "packages/pipeline/src/adapters/cognition-forecasts.ts",
+        "detail": "parseMetaculusSsrSummary() (packages/pipeline/src/adapters/cognition-forecasts.ts:84, 530-531, 607-622) passes scaling.continuous_range through asNumberArrayOrNull(), silently returning continuousRange=null on 2/2 (100%) real cached Phase 8 continuous Metaculus SSR HTML pages (#2955 and #9551, cdfLen=201) because real date questions serialize continuous_range as 201 ISO-8601 date strings (masked by the numeric-only [0, 0.5, 1] fixture at packages/pipeline/test/cognition-forecasts.test.ts:57).",
+        "proposed_fix": "Upgrade scaling.continuous_range parsing in packages/pipeline/src/adapters/cognition-forecasts.ts to accept both finite numeric arrays and ISO-8601 date-string arrays (converting valid ISO strings to Unix epoch seconds via Date.parse(s)/1000 matching range_min/range_max, rejecting mixed/invalid entries to null), preserving readonly number[] | null return type and 0-diff offline replay; add unit tests in packages/pipeline/test/cognition-forecasts.test.ts covering numeric, ISO-date, and malformed/mixed arrays.",
+        "fixed": true,
+        "root_cause_fix": "Added ISO_DATE_RANGE_RE and asContinuousRangeOrNull() in packages/pipeline/src/adapters/cognition-forecasts.ts accepting both finite numeric arrays and ISO-8601 date-string arrays (normalized to Unix epoch seconds via Date.parse(s)/1000, rejecting mixed/malformed/empty arrays to null) while preserving the readonly number[] | null contract; verified live cached HTML replay returns exact 201-point epoch-second endpoints for #2955 (1563926400..2240524800) and #9551 (1640995200..2051222400); added unit tests in packages/pipeline/test/cognition-forecasts.test.ts."
+      },
+      {
+        "id": "D4",
+        "severity": "LOW",
+        "category": "staging_preserve_enrichments_missing_press_investors_hub_paths",
+        "file": "packages/pipeline/src/staging.ts",
+        "detail": "preserveCanonicalSourceEnrichments() (packages/pipeline/src/staging.ts:348-358) guards only nextPath === '/' || nextPath === '', omitting /press/ and /investors/ generic hub paths banned by Pass 4bk (packages/cli/src/validator.ts:13782) and phase8-inventory.ts:111. In an isolated PoC, incoming https://clinicaltrials.gov/press/ clobbered src-p806-ct-neuralink-prime's canonical https://clinicaltrials.gov/api/v2/studies/NCT06429735.",
+        "proposed_fix": "Add isGenericHubPath(pathname) matching '', '/', '/press', '/press/', '/investors', '/investors/' (case-insensitive) in packages/pipeline/src/staging.ts and use it inside preserveCanonicalSourceEnrichments() lines 348-358; add unit test in packages/pipeline/test/phase8-cards.test.ts verifying /press/ and /investors/ do not clobber dedicated canonical URLs while legitimate dedicated-URL updates still pass through.",
+        "fixed": true,
+        "root_cause_fix": "Added GENERIC_HUB_PATHS and case-insensitive isGenericHubPath(pathname) matching '', '/', '/press', '/press/', '/investors', '/investors/' in packages/pipeline/src/staging.ts and applied it inside preserveCanonicalSourceEnrichments() so generic hub URLs cannot clobber dedicated canonical URLs; added regression unit test in packages/pipeline/test/phase8-cards.test.ts covering /, /press/, /press, /PRESS/, /investors/, /investors, and dedicated-URL updates."
+      }
+    ],
+    "ci_passed": true,
+    "commit_sha": null,
+    "notes": "Phase 8 Red-Team R2 Tick 2 remediated 4/4 defects (0 HIGH, 3 MEDIUM, 1 LOW: D1 Pass 4bf 4-way human_ai_bandwidth validator bypass, D2 P8.06:137 Metaculus #9551 ~27h vs ~3.2h timestamp arithmetic error, D3 parseMetaculusSsrSummary ISO-8601 continuous_range dropped to null, D4 staging.ts /press/ & /investors/ hub-URL clobber) with zero canonical data/ mutations (82,519 rows across 57/59 populated tables, 169 prisma_logs, 2,613/2,613 local source .md, 29,254 FTS5 rows, 70 SQL / 71 JSON views, 57 Parquet files = 5,315,793 B). Verified D3 live cached HTMLs (#2955 and #9551 both 201 points matching range_min/range_max), V02 (62/62 zero-auth adapters 0-diff/0-staged-files, 1 skipped artificial-analysis), V03 (7/7 epistemic inventories 0 unfilled_gap: models 0/17,985, ring1b 0/1,312, phase4 0/7,856, phase5 0/2,846, phase6 0/3,940, phase7 0/1,886, phase8 0/2,118), and full bun run ci PASSED (549 pass / 0 fail / 101,300 expect() across 96 files in 257.43s, tsc 0 errors, biome 227 files 0 errors / 0 warnings / 0 infos). Advancing to Red-Team R3/4."
+  },
+  {
+    "phase": 8,
+    "round": 3,
+    "recorded_at": "2026-12-29T21:59:30.000Z",
+    "checks_run": [
+      "V01-ci-full",
+      "V02-offline-adapter-replay",
+      "V03-all-epistemic-inventories-zero-gap",
+      "V04-sqlite-integrity",
+      "V05-sql-views-and-fts5",
+      "V06-zero-orphan-source-md",
+      "V07-zero-broken-relative-links",
+      "V08-zero-encoding-and-control-chars",
+      "V09-sha-and-provenance-hygiene",
+      "V10-zero-unlinked-digests",
+      "V11-workspace-and-secret-hygiene",
+      "V12-fair-and-doc-version-sync",
+      "L1-raw-cache-and-primary-truth",
+      "L2-cross-ring-reconciliation-and-math",
+      "L3-temporal-legal-security-goldwater"
+    ],
+    "defects_found_count": 0,
+    "defects_fixed_count": 0,
+    "consecutive_zero_rounds": 1,
+    "defects": [],
+    "ci_passed": true,
+    "commit_sha": null,
+    "notes": "Phase 8 Red-Team R3 read-only audit (V01-V12 + strictly orthogonal L1-raw-cache-and-primary-truth, L2-cross-ring-reconciliation-and-math, and L3-temporal-legal-security-goldwater; 15 checks total) passed clean sweep with 0 defects (HIGH: 0, MEDIUM: 0, LOW: 0). Verified full bun run ci (tsc 0 errors, biome 227 files 0 errors / 0 warnings / 0 infos, 549 pass / 0 fail / 101,300 expect() across 96 files in 261.98s, validate 82,519 rows across 57/59 tables / 0 errors, 29,254 FTS5 rows, 70 SQL / 71 JSON views, 57 Parquet files = 5,315,793 B), 62/62 offline zero-auth adapter replays (0-diff/0-staged-files, 1 skipped artificial-analysis), 7/7 zero-gap epistemic inventories w/ 100% disk MD parity (models 0/17,985, ring1b 0/1,312, phase4 0/7,856, phase5 0/2,846, phase6 0/3,940, phase7 0/1,886, phase8 0/2,118), 25/25 analytical CLIs exiting 0 w/ finite JSON, 206/206 cached OpenAlex JSONs matching sources.jsonl 1:1 (564,110 cites), R2-fixed parseMetaculusSsrSummary() yielding 201-point epoch-second continuousRange on #2955 and #9551 w/ exact CDFs (0.521964, 0.593878) and deltaH=3.2135h (3h 12m 49s), all R1/R2 fixes intact, and all L3 temporal/SPDX/defensive-security/Goldwater/anti-pop-neuroscience/falsification checks passing cleanly. Zero-Defect Fast Path: Tick 2 skipped, consecutive_zero_rounds 0 -> 1, advancing to R4/4."
+  },
+  {
+    "phase": 8,
+    "round": 4,
+    "recorded_at": "2026-12-29T22:26:30.000Z",
+    "checks_run": [
+      "V01-ci-full",
+      "V02-offline-adapter-replay",
+      "V03-all-epistemic-inventories-zero-gap",
+      "V04-sqlite-integrity",
+      "V05-sql-views-and-fts5",
+      "V06-zero-orphan-source-md",
+      "V07-zero-broken-relative-links",
+      "V08-zero-encoding-and-control-chars",
+      "V09-sha-and-provenance-hygiene",
+      "V10-zero-unlinked-digests",
+      "V11-workspace-and-secret-hygiene",
+      "V12-fair-and-doc-version-sync",
+      "L4-adapter-schema-and-validator-edges",
+      "L5-adversarial-epistemic-and-statistical-stress"
+    ],
+    "defects_found_count": 4,
+    "defects_fixed_count": 4,
+    "consecutive_zero_rounds": 0,
+    "defects": [
+      {
+        "id": "D1",
+        "severity": "MEDIUM",
+        "category": "metaculus_ssr_parser_drops_resolution_beyond_2500_chars",
+        "file": "packages/pipeline/src/adapters/cognition-forecasts.ts",
+        "detail": "parseMetaculusSsrSummary() (packages/pipeline/src/adapters/cognition-forecasts.ts:644-663) slices only normalized.slice(qIdx, qIdx + 2500) from \"id\":<questionId>, and matches only quoted strings via /\"resolution\":\"([^\"]+)\"/. Across 5/5 (100%) real cached Phase 8 Metaculus SSR HTML pages (.cache/raw/metaculus-ssr/2026-12-29/), \"resolution\": occurs outside the 2,500-char slice (+2,801 on #23937, +2,967 on #4319, +3,009 on #372, +3,128 on #2955, +3,537 on #9551; recency_weighted starts at +3,990 to +9,281). Consequently, on resolved #9551 (metaculus-9551-95601051.html), \"resolution\":\"2024-01-28T12:00:00+00:00\" at +3,537 silently returns resolution: null. Numeric JSON resolutions are also ignored despite the string | number | null contract. Masked because packages/pipeline/test/cognition-forecasts.test.ts:58 placed \"resolution\":null ~100 chars after \"id\":.",
+        "proposed_fix": "Keep created_at and title on qSlice = normalized.slice(qIdx, qIdx + 2500), scan resolution over normalized.slice(qIdx, bestBlockStart > qIdx ? Math.min(bestBlockStart, qIdx + 12_000) : qIdx + 12_000), parse literal null -> null, quoted non-\"null\" string -> string, and finite JSON number -> number; verify live cached HTML replay returns '2024-01-28T12:00:00+00:00' on #9551 and null on #2955/#23937/#372/#4319 with 0-diff offline replay; add unit tests in packages/pipeline/test/cognition-forecasts.test.ts covering offset +3,500 date string, numeric resolution, and offset +3,100 null.",
+        "fixed": true,
+        "root_cause_fix": "Kept created_at and title extraction on qSlice = normalized.slice(qIdx, qIdx + 2500) and expanded resolution scanning in packages/pipeline/src/adapters/cognition-forecasts.ts to normalized.slice(qIdx, bestBlockStart > qIdx ? Math.min(bestBlockStart, qIdx + 12_000) : qIdx + 12_000), parsing literal null -> null, quoted non-empty non-\"null\" strings -> string, and finite JSON numbers -> number. Verified live cached SSR HTML replay returns resolution='2024-01-28T12:00:00+00:00' on #9551 (201-point range [1640995200, 2051222400]) and null on #2955 (201-point range [1563926400, 2240524800]), #23937, #372, and #4319 (#4966 remains uncached WAF-403). Added offset unit tests in packages/pipeline/test/cognition-forecasts.test.ts covering +3,500 ISO date string, numeric values (42.5, 0, -1.25), and +3,100 null/\"null\" while ignoring an earlier i18n decoy."
+      },
+      {
+        "id": "D2",
+        "severity": "MEDIUM",
+        "category": "pass4be_brain_subsystems_latency_and_zero_power_validator_bypass",
+        "file": "packages/cli/src/validator.ts",
+        "detail": "phase8-inventory.ts:524-547 flags unfilled_gap on any brain_subsystems row with partial/null latency (processing_latency_ms_low === null || processing_latency_ms_high === null) or metabolic_power_share_pct_est <= 0, yet BrainSubsystemSpecSchema (packages/schema/src/cognition.ts:51-54) permits nullable latency and .min(0) power share, and Pass 4be (packages/cli/src/validator.ts:11436-11509) omits both checks. Mutating a subsystem to partial latency (low=20, high=null), both-null latency, or metabolic_power_share_pct_est=0 passes validateDataset() (ok=true, 0 errors) while nulling v_brain_subsystems.processing_latency_ms_mid and silently dropping it from onsetVsLatencyLogLog (packages/cli/src/cognition-analysis.ts:569). All 12/12 live canonical rows are clean (nullLat=[], zeroPower=[]).",
+        "proposed_fix": "Tighten Pass 4be (packages/cli/src/validator.ts:11436-11500) to require finite positive ordered latency bounds (typeof latLow === 'number' && typeof latHigh === 'number' && Number.isFinite(latLow) && Number.isFinite(latHigh) && latLow > 0 && latLow <= latHigh) and strictly positive metabolic_power_share_pct_est when non-null (typeof power === 'number' && (power <= 0 || power > 100)); add negative regression tests in packages/cli/test/pipeline.test.ts locking partial latency, both-null latency, and zero power share.",
+        "fixed": true,
+        "root_cause_fix": "Tightened Pass 4be in packages/cli/src/validator.ts (keeping BrainSubsystemSpecSchema backward-compatible) to require finite positive ordered processing_latency_ms_low <= processing_latency_ms_high and strictly positive non-null metabolic_power_share_pct_est (0 < power <= 100), leaving all 12/12 live canonical rows passing cleanly. Added negative regression assertions in packages/cli/test/pipeline.test.ts ('Phase 8 Red-Team R4') locking partial latency (sub-vestibular-balance-gyroscope), both-null latency (sub-chemosensory-olfaction-gustation), and zero metabolic power (sub-auditory-spatial-acoustic)."
+      },
+      {
+        "id": "D3",
+        "severity": "MEDIUM",
+        "category": "pass4bj_cognition_forecasts_four_way_validator_bypass",
+        "file": "packages/cli/src/validator.ts",
+        "detail": "phase8-inventory.ts:728-815 enforces four Ring 3C cognitive_bandwidth_and_bci forecast invariants skipped by validateDataset() (Pass 4aw L4327-4372 + Pass 4bj L13286-13435): (a) WAF-403 src-p806-mc-4966-neuralink-fda is not banned on cognitive_bandwidth_and_bci forecasts; (b) Pass 4bj applies strict low < p < high only to r3cPrereg, allowing partial one-sided (low=0.2, high=null) or degenerate (low=p=high) bands on r3cExternal; (c) Pass 4aw never rejects non-null issuer_org_id on ai_research_preregistered; and (d) Pass 4bj enforces linked_blocker_ids.length >= 1 & linked_regime_ids.length >= 1 only on r3cPrereg, skipping r3cExternal. All 27/27 live canonical rows are clean (has4966=[], preregWithIssuer=[], extPartialBand=[], extBadStrictBand=[], extMissingLinks=[]; only #2955 and #9551 carry honest (null, null) bands).",
+        "proposed_fix": "Tighten Pass 4bj (packages/cli/src/validator.ts:13328-13435) across all ring3cForecasts to: (a) reject source_id === 'src-p806-mc-4966-neuralink-fda'; (b) reject non-null issuer_org_id on ai_research_preregistered; (c) enforce linked_blocker_ids.length >= 1 & linked_regime_ids.length >= 1 on r3cExternal; and (d) enforce symmetric non-partial bands (pLow === null) === (pHigh === null) and strict pLow < pMid && pMid < pHigh whenever present on r3cExternal (allowing (null, null) solely on forecaster_type === 'metaculus_community'); add negative regression tests in packages/cli/test/pipeline.test.ts locking all 4 failure modes.",
+        "fixed": true,
+        "root_cause_fix": "Tightened Pass 4bj in packages/cli/src/validator.ts across all ring3cForecasts to (a) reject WAF-403 placeholder src-p806-mc-4966-neuralink-fda on source_id, (b) reject non-null issuer_org_id on ai_research_preregistered, (c) require >= 1 linked_blocker_ids and >= 1 linked_regime_ids on r3cExternal, and (d) forbid partial one-sided bands, restrict (null, null) bands strictly to forecaster_type='metaculus_community', and enforce strict low < prob < high on r3cExternal. Added negative regression assertions covering all 4 modes (7 mutated forecasts) in packages/cli/test/pipeline.test.ts ('Phase 8 Red-Team R4')."
+      },
+      {
+        "id": "D4",
+        "severity": "LOW",
+        "category": "pass4bk_and_phase8_inventory_hub_url_parity_vs_staging",
+        "file": "packages/cli/src/validator.ts",
+        "detail": "Round 2 D4 upgraded packages/pipeline/src/staging.ts:371-373 (isGenericHubPath) to reject '', '/', '/press', '/press/', '/investors', and '/investors/' case-insensitively, yet Pass 4bk (packages/cli/src/validator.ts:13815) and isBareRootUrl() (packages/cli/src/phase8-inventory.ts:108-115) still check only case-sensitive pathname === '/' || pathname === '/press/' || pathname === '/investors/', allowing /press, /investors, /PRESS/, and /INVESTORS/ to bypass both validateDataset() and inventory:phase8.",
+        "proposed_fix": "Normalize pathname.trim().toLowerCase() against new Set(['', '/', '/press', '/press/', '/investors', '/investors/']) in both packages/cli/src/validator.ts:13815 (Pass 4bk) and packages/cli/src/phase8-inventory.ts:108-115 (isBareRootUrl); add negative regression tests in packages/cli/test/pipeline.test.ts and packages/cli/test/phase8-inventory.test.ts confirming /press, /PRESS/, and /investors hard-fail.",
+        "fixed": true,
+        "root_cause_fix": "Aligned both Pass 4bk (packages/cli/src/validator.ts) and isBareRootUrl() (packages/cli/src/phase8-inventory.ts) to staging.ts by checking pathname.trim().toLowerCase() against Set(['', '/', '/press', '/press/', '/investors', '/investors/']). Added negative regression assertions for /press, /PRESS/, /investors, and /INVESTORS/ in packages/cli/test/pipeline.test.ts ('Phase 8 Red-Team R4') and for /press, /PRESS/, and /investors in packages/cli/test/phase8-inventory.test.ts (unfilled_gap >= 16)."
+      }
+    ],
+    "ci_passed": true,
+    "commit_sha": null,
+    "notes": "Phase 8 Red-Team R4 Tick 2 remediated 4/4 defects (0 HIGH, 3 MEDIUM, 1 LOW: D1 parseMetaculusSsrSummary resolution truncation past 2,500 chars + numeric JSON parsing, D2 Pass 4be latency/zero-power guards, D3 Pass 4bj 4-way cognitive_bandwidth_and_bci forecast guards, D4 Pass 4bk & phase8-inventory case-insensitive hub-URL parity) with zero canonical data/ mutations (82,519 rows across 57/59 populated tables, 169 prisma_logs, 2,613/2,613 local source .md, 29,254 FTS5 rows, 70 SQL / 71 JSON views, 57 Parquet files = 5,315,793 B). Verified D1 live cached SSR HTML replay (#9551 resolution='2024-01-28T12:00:00+00:00', #2955/#23937/#372/#4319 null), V02 (62/62 zero-auth adapters 0-diff/0-staged-files, 1 skipped artificial-analysis), V03 (7/7 inventories 0 unfilled_gap: models 0/17,985, ring1b 0/1,312, phase4 0/7,856, phase5 0/2,846, phase6 0/3,940, phase7 0/1,886, phase8 0/2,118 + refreshed phase8-coverage-inventory.md), and full bun run ci PASSED (551 pass / 0 fail / 101,335 expect() across 96 files in 237.64s, tsc 0 errors, biome 227 files 0 errors / 0 warnings / 0 infos). Advancing to CHECKPOINT_2."
+  }
+]

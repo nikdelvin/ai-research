@@ -1,0 +1,407 @@
+[
+  {
+    "phase": 2,
+    "round": 1,
+    "recorded_at": "2026-12-24T23:59:00.000Z",
+    "checks_run": [
+      "V01-ci-full",
+      "V02-offline-adapter-replay-17",
+      "V03-terra-skydive-separation",
+      "V04-split-identity-twins",
+      "V05-swebench-temporal",
+      "V06-eee-temporal",
+      "V07-openness-l2-leaks",
+      "V08-pricing-math",
+      "V09-prisma-parity",
+      "V10-quandt-andrews-p215"
+    ],
+    "defects_found_count": 7,
+    "defects_fixed_count": 7,
+    "consecutive_zero_rounds": 0,
+    "defects": [
+      {
+        "id": "P2-R1-D1",
+        "severity": "HIGH",
+        "category": "temporal_entity_conflation",
+        "file": "data/registries/models.yaml",
+        "detail": "GPT-6.1 Terra (2026-10-26) was conflated with GPT-6.1 Skydive (2026-12-01).",
+        "proposed_fix": "Split Terra onto Tier-2 openai/gpt-6.1-terra and keep Skydive strictly on 2026-12-01.",
+        "fixed": true,
+        "root_cause_fix": "Split 18 evals, 6 composites, and 2 pricing rows onto openai/gpt-6.1-terra."
+      },
+      {
+        "id": "P2-R1-D2",
+        "severity": "HIGH",
+        "category": "split_identity_and_openness",
+        "file": "packages/pipeline/src/adapters/openrouter.ts",
+        "detail": "16 split-identity Tier-2 twins and restricted L1 weights labeled L2.",
+        "proposed_fix": "Consolidate 16 duplicate pairs and tighten suffix/openness classifiers.",
+        "fixed": true,
+        "root_cause_fix": "Merged 16 pairs and fixed Gemma 2/3, Llama 3, Mistral-Large-4, Nemotron-3-Ultra, Amazon Ergo openness."
+      },
+      {
+        "id": "P2-R1-D3",
+        "severity": "HIGH",
+        "category": "upstream_mis_tagging",
+        "file": "packages/pipeline/src/adapters/swebench.ts",
+        "detail": "12 upstream SWE-bench June-Oct 2024 rows retroactively tagged newer checkpoints.",
+        "proposed_fix": "Correct checkpoint aliases and clamp split dates >= split.introducedDate.",
+        "fixed": true,
+        "root_cause_fix": "Fixed 12 SWE-bench mis-tags and added split introduction guards."
+      },
+      {
+        "id": "P2-R1-D4",
+        "severity": "MEDIUM",
+        "category": "missing_date_clamp",
+        "file": "packages/pipeline/src/adapters/epoch-benchmarks.ts",
+        "detail": "422 missing Started-at fallback dates predated benchmark introduction.",
+        "proposed_fix": "Clamp fallback dates to >= benchmark.introduced_date and parse underscore effort suffixes.",
+        "fixed": true,
+        "root_cause_fix": "Clamped 422 fallback dates and hardened reasoning_effort extraction."
+      },
+      {
+        "id": "P2-R1-D5",
+        "severity": "MEDIUM",
+        "category": "temporal_guards_multi_adapter",
+        "file": "packages/pipeline/src/adapters/evaleval-eee.ts",
+        "detail": "Pre-release tau-bench/RE-Bench/gemini-1.5-pro timestamp mismatches.",
+        "proposed_fix": "Guard qwen3-max tau-bench, LiveBench cutoffs, RE-Bench >= 2024-11-22, and Gemini pricing split.",
+        "fixed": true,
+        "root_cause_fix": "Applied temporal guards across evaleval-eee, frontier-suites, metr, and litellm-history."
+      },
+      {
+        "id": "P2-R1-D6",
+        "severity": "HIGH",
+        "category": "validator_pass4_hardening",
+        "file": "packages/cli/src/validator.ts",
+        "detail": "Pass 4 lacked hard-fail guards for CI bounds, param ratio, pricing math, PRISMA, and temporal windows.",
+        "proposed_fix": "Add 6 hard-fail CI guards and negative tests in pipeline.test.ts.",
+        "fixed": true,
+        "root_cause_fix": "Added 6 hard-fail Pass 4 guards with regression test coverage."
+      },
+      {
+        "id": "P2-R1-D7",
+        "severity": "MEDIUM",
+        "category": "econometrics_saturation_scope",
+        "file": "packages/cli/src/ring1a-analysis.ts",
+        "detail": "P2.15 lacked unconstrained Quandt-Andrews sweep and launch-saturation exclusion.",
+        "proposed_fix": "Add m=20 Quandt-Andrews sup-F sweep and dual-scope cost deflation.",
+        "fixed": true,
+        "root_cause_fix": "Added sup-F sweep peaking at GPT-4o 2024-05-13 (p_bonf <= 7.44e-6) and dual-scope deflation."
+      }
+    ],
+    "ci_passed": true,
+    "commit_sha": "67f1ea7",
+    "notes": "Retrospective reconstruction from C2 walkthrough.md (Phase 2 Red-Team Revalidation Round 1; 22,037 rows, 17/17 zero-diff replay)."
+  },
+  {
+    "phase": 2,
+    "round": 2,
+    "recorded_at": "2026-12-25T01:45:00.000Z",
+    "checks_run": [
+      "V01-ci-full",
+      "V02-offline-adapter-replay-17",
+      "V03-metr-anchor-dates",
+      "V04-eee-saturation-anchoring",
+      "V05-durbin-watson-sensitivity",
+      "V06-residual-twins",
+      "V07-param-backfills",
+      "V08-litellm-corrupt-prices",
+      "V09-lmarena-prerelease",
+      "V10-pass4f-4g-prisma"
+    ],
+    "defects_found_count": 8,
+    "defects_fixed_count": 8,
+    "consecutive_zero_rounds": 0,
+    "defects": [
+      {
+        "id": "P2-R2-D1",
+        "severity": "HIGH",
+        "category": "econometric_join_artifact",
+        "file": "packages/cli/src/ring1a-analysis.ts",
+        "detail": "METR join-date artifact mis-ordered gpt-3.5-turbo-instruct.",
+        "proposed_fix": "Order METR horizons by official benchmark anchor dates.",
+        "fixed": true,
+        "root_cause_fix": "Restored anchor-date protocol; METR v1.0 p50 >=0.5 min smooth 168.8d (p=0.392)."
+      },
+      {
+        "id": "P2-R2-D2",
+        "severity": "HIGH",
+        "category": "retroactive_eval_inflation",
+        "file": "packages/cli/src/ring1a-analysis.ts",
+        "detail": "2026 EEE ingestion dates inflated historical saturation lags by +10..+29 mo.",
+        "proposed_fix": "Anchor crossing dates to max(introduced_date, min(release_date, observed_at)).",
+        "fixed": true,
+        "root_cause_fix": "Compressed post-launch saturation medians to 45.8 -> 16.6 -> 4.8 mo."
+      },
+      {
+        "id": "P2-R2-D3",
+        "severity": "MEDIUM",
+        "category": "autocorrelation_diagnostics",
+        "file": "packages/cli/src/ring1a-analysis.ts",
+        "detail": "Missing Durbin-Watson and non-running-max sensitivity diagnostics.",
+        "proposed_fix": "Add Chow DW and Quarterly Closed Max Quandt-Andrews sweep.",
+        "fixed": true,
+        "root_cause_fix": "Added DW and quarterly closed-max sweep confirming two-stage H1-H2 2024 acceleration."
+      },
+      {
+        "id": "P2-R2-D4",
+        "severity": "HIGH",
+        "category": "split_identity_twins",
+        "file": "data/registries/models-tier2.jsonl",
+        "detail": "14 residual split-identity model groups (15 duplicate rows).",
+        "proposed_fix": "Consolidate Kimi K2, Mistral Large 4, Qwen3-235B, and 11 other pairs.",
+        "fixed": true,
+        "root_cause_fix": "models_tier2 consolidated 1,199 -> 1,184; matched compute x ECI OLS n=54."
+      },
+      {
+        "id": "P2-R2-D5",
+        "severity": "MEDIUM",
+        "category": "missing_parameter_bias",
+        "file": "packages/pipeline/src/adapters/epoch-models.ts",
+        "detail": "102 open-weight <N>B models lacked params_total_b.",
+        "proposed_fix": "Add inferParamsFromModelName across epoch-models, epoch-benchmarks, openrouter.",
+        "fixed": true,
+        "root_cause_fix": "Backfilled 102 parameter counts curing +3.3..+7.7 mo Lag 2 bias."
+      },
+      {
+        "id": "P2-R2-D6",
+        "severity": "HIGH",
+        "category": "corrupt_pricing_outliers",
+        "file": "packages/pipeline/src/adapters/litellm-history.ts",
+        "detail": "6 corrupt LiteLLM rows (pplx-70b-online $125/M typo + 5 swapped Cohere rows).",
+        "proposed_fix": "Exclude verified upstream corrupt records explicitly.",
+        "fixed": true,
+        "root_cause_fix": "pricing_perf cleaned 2,543 -> 2,537."
+      },
+      {
+        "id": "P2-R2-D7",
+        "severity": "MEDIUM",
+        "category": "prerelease_composite",
+        "file": "packages/pipeline/src/adapters/lmarena.ts",
+        "detail": "qwq-32b-preview (-66d) and pre-release composite leaks.",
+        "proposed_fix": "Add 45d pre-release guard for non-METR composites.",
+        "fixed": true,
+        "root_cause_fix": "composites cleaned 5,197 -> 5,193."
+      },
+      {
+        "id": "P2-R2-D8",
+        "severity": "MEDIUM",
+        "category": "validator_and_prisma_bug",
+        "file": "packages/cli/src/validator.ts",
+        "detail": "Missing Pass 4f/4g guards and off-by-1 dedup PRISMA bug in epoch-benchmarks.",
+        "proposed_fix": "Add Pass 4f (composites) & 4g (compute) and fix PRISMA counter.",
+        "fixed": true,
+        "root_cause_fix": "Added Pass 4f/4g and reconciled prisma-logs.jsonl across 17 adapters."
+      }
+    ],
+    "ci_passed": true,
+    "commit_sha": "67f1ea7",
+    "notes": "Retrospective reconstruction from C2 walkthrough.md (Phase 2 Round-2 Remediation; 22,011 rows, 0 anomalies)."
+  },
+  {
+    "phase": 2,
+    "round": 3,
+    "recorded_at": "2026-12-25T02:10:00.000Z",
+    "checks_run": [
+      "V01-ci-full",
+      "V02-eee-raw-metadata-audit",
+      "V03-multi-day-twins",
+      "V04-milestone-fk-parity",
+      "V05-doc-link-audit",
+      "V06-parquet-parity",
+      "V07-croissant-version"
+    ],
+    "defects_found_count": 10,
+    "defects_fixed_count": 10,
+    "consecutive_zero_rounds": 0,
+    "defects": [
+      {
+        "id": "P2-R3-D1",
+        "severity": "HIGH",
+        "category": "oracle_feedback_contamination",
+        "file": "packages/pipeline/src/adapters/evaleval-eee.ts",
+        "detail": "138/138 UK AISI aisi-inference-scaling rows used oracle answer_feedback retries.",
+        "proposed_fix": "Remove all 3 AISI oracle rules (59 -> 56) and add negative unit test.",
+        "fixed": true,
+        "root_cause_fix": "Removed 18 contaminated eval rows and reconciled PRISMA (2,251 -> 2,233)."
+      },
+      {
+        "id": "P2-R3-D2",
+        "severity": "MEDIUM",
+        "category": "silent_zero_match_filter",
+        "file": "packages/cli/src/ring1a-analysis.ts",
+        "detail": "tau-bench filter dropped 25 tau2-bench 1.0.1 pass^4 rows and included multi-rollout OSWorld.",
+        "proposed_fix": "Fix |1.0.1 filter, exclude multi-rollout, compute within-regime DW.",
+        "fixed": true,
+        "root_cause_fix": "Restored tau2-bench (48.63%), RSI-bench (32.5%), within-regime DW (1.249)."
+      },
+      {
+        "id": "P2-R3-D3",
+        "severity": "MEDIUM",
+        "category": "split_identity_twins",
+        "file": "data/registries/models-tier2.jsonl",
+        "detail": "4 multi-day split-identity twins (1,206 -> 1,202 models).",
+        "proposed_fix": "Merge qwen3.5-plus/flash, seed-2-1-turbo, and gemini-2.5-flash-image pairs.",
+        "fixed": true,
+        "root_cause_fix": "Unified ECI, LMArena, evals, 1M contexts, and pricing."
+      },
+      {
+        "id": "P2-R3-D4",
+        "severity": "MEDIUM",
+        "category": "dangling_milestone_fk",
+        "file": "data/observations/milestones.jsonl",
+        "detail": "2 milestones referenced \"stanford\" instead of \"stanford-university\".",
+        "proposed_fix": "Fix entity IDs and add mechanical Pass 3e FK validation.",
+        "fixed": true,
+        "root_cause_fix": "Added Pass 3e FK check with negative regression test."
+      },
+      {
+        "id": "P2-R3-D5",
+        "severity": "LOW",
+        "category": "fair_version_and_doc_drift",
+        "file": "packages/schema/src/manifest.ts",
+        "detail": "Croissant stuck at 0.1.0-phase1 and README/SPEC stale counts.",
+        "proposed_fix": "Bump Croissant to 0.2.0-phase2 and sync docs across repo.",
+        "fixed": true,
+        "root_cause_fix": "Bumped Croissant to 0.2.0-phase2 and aligned README, SPEC, AGENTS, findings."
+      }
+    ],
+    "ci_passed": true,
+    "commit_sha": "67f1ea7",
+    "notes": "Retrospective reconstruction summarizing Phase 2 Rounds 3–4 fixes (10 Round-3 + 2 Round-4 defects collapsed into 5 grouped entries; Round 5 converged 0 defects across 15 vectors)."
+  },
+  {
+    "phase": 2,
+    "round": 4,
+    "recorded_at": "2026-12-25T05:20:00.000Z",
+    "checks_run": [
+      "V1-moe-active-total",
+      "V2-dense-active-total",
+      "V3-standalone-family",
+      "V4-non-llm-eci",
+      "V5-eee-helm-overlap",
+      "V6-eee-hf-overlap",
+      "V7-wmt14-purity",
+      "V8-summary-quality",
+      "V9-duplicate-source-urls",
+      "V10-open-card-arch",
+      "V11-orphan-md-links",
+      "V12-eci-ols-count"
+    ],
+    "defects_found_count": 6,
+    "defects_fixed_count": 6,
+    "consecutive_zero_rounds": 0,
+    "defects": [
+      {
+        "id": "P2-R4-D1",
+        "severity": "HIGH",
+        "category": "benchmark_purity_and_overlap",
+        "file": "packages/pipeline/src/adapters/stanford-helm.ts",
+        "detail": "HELM Lite WMT-14 5-pair X->EN mixed into EN->DE and 258 EEE×HELM overlaps.",
+        "proposed_fix": "Register bench/wmt14-5pair-en and deduplicate EEE overlaps.",
+        "fixed": true,
+        "root_cause_fix": "Isolated wmt14-5pair-en (73 rows) and reduced HELM rows 692 -> 442 zero-duplicate."
+      },
+      {
+        "id": "P2-R4-D2",
+        "severity": "HIGH",
+        "category": "sql_join_fanout",
+        "file": "packages/cli/src/ring1a-analysis.ts",
+        "detail": "Ungrouped LEFT JOIN compute fanned out ECI model count.",
+        "proposed_fix": "Aggregate compute rows per model before joining ECI.",
+        "fixed": true,
+        "root_cause_fix": "Restored 291/291 ECI counting and Model B OLS n=32 -> n=35."
+      },
+      {
+        "id": "P2-R4-D3",
+        "severity": "MEDIUM",
+        "category": "moe_dense_contradictions",
+        "file": "packages/cli/src/validator.ts",
+        "detail": "4 MoE/dense contradictions and missing Pass 4b guard.",
+        "proposed_fix": "Fix 4 models and enforce params_active_b < params_total_b * 0.99 on MoE.",
+        "fixed": true,
+        "root_cause_fix": "Fixed 4 models, added OLMo-7B compute, added Pass 4b guard."
+      },
+      {
+        "id": "P2-R4-D4",
+        "severity": "MEDIUM",
+        "category": "corrupt_summaries",
+        "file": "packages/pipeline/src/adapters/model-enrichment.ts",
+        "detail": "6 raw-URL/emoji/non-English model summaries.",
+        "proposed_fix": "Replace with clean English prose and add corrupt_or_non_english check.",
+        "fixed": true,
+        "root_cause_fix": "0 corrupt/non-English summaries locked in model-inventory.ts."
+      },
+      {
+        "id": "P2-R4-D5",
+        "severity": "LOW",
+        "category": "epistemic_taxonomy",
+        "file": "packages/cli/src/model-inventory.ts",
+        "detail": "Post-GPT-4 commercial closed papers needed undisclosed_proprietary distinction.",
+        "proposed_fix": "Expose org_type in v_model_coverage_inventory and apply >=2023-03-01 rule.",
+        "fixed": true,
+        "root_cause_fix": "Updated v_model_coverage_inventory and model-coverage-inventory.md."
+      },
+      {
+        "id": "P2-R4-D6",
+        "severity": "LOW",
+        "category": "doc_sync",
+        "file": "content/eras/epoch-0-to-4-validation.md",
+        "detail": "Refresh digests, findings, and docs post-Round-6.",
+        "proposed_fix": "Re-run model-cards, sync findings/README/SPEC/AGENTS.",
+        "fixed": true,
+        "root_cause_fix": "1,079/1,079 local .md verified, 0 unfilled_gap."
+      }
+    ],
+    "ci_passed": true,
+    "commit_sha": "67f1ea7",
+    "notes": "Retrospective reconstruction of Phase 2 Round-6 Convergence (12/12 forensic vectors clean post-fix)."
+  },
+  {
+    "phase": 2,
+    "round": 5,
+    "recorded_at": "2026-12-25T06:20:00.000Z",
+    "checks_run": [
+      "P2-PROBE-01",
+      "P2-PROBE-02",
+      "P2-PROBE-03",
+      "P2-PROBE-04",
+      "P2-PROBE-05",
+      "P2-PROBE-06",
+      "P2-PROBE-07",
+      "P2-PROBE-08",
+      "P2-PROBE-09",
+      "P2-PROBE-10",
+      "P2-PROBE-11",
+      "P2-PROBE-12",
+      "P2-PROBE-13",
+      "P2-PROBE-14",
+      "P2-PROBE-15",
+      "P2-PROBE-16",
+      "P2-PROBE-17",
+      "P2-PROBE-18",
+      "P2-PROBE-19",
+      "P2-PROBE-20",
+      "P2-PROBE-21",
+      "P2-PROBE-22",
+      "P2-PROBE-23",
+      "P2-PROBE-24",
+      "P2-PROBE-25",
+      "P2-PROBE-26",
+      "P2-PROBE-27",
+      "P2-PROBE-28",
+      "P2-PROBE-29",
+      "P2-PROBE-30",
+      "P2-PROBE-31",
+      "P2-PROBE-32"
+    ],
+    "defects_found_count": 0,
+    "defects_fixed_count": 0,
+    "consecutive_zero_rounds": 2,
+    "defects": [],
+    "ci_passed": true,
+    "commit_sha": "67f1ea7",
+    "notes": "Retrospective reconstruction of Phase 2 Rounds 7–11 final convergence: 3 remaining twins merged to 1,199 models, 0 / 17,985 unfilled_gap, 22/22 zero-diff offline adapter replay, 32/32 adversarial probes = 0 defects (27/27 clean R8 + 32/32 clean R11)."
+  }
+]

@@ -1,0 +1,1113 @@
+[
+  {
+    "step_id": "P11.01",
+    "phase": 11,
+    "recorded_at": "2026-12-30T18:17:00.000Z",
+    "question_id": "P11.01-Q1",
+    "topic": "Stratified 40-issuer public software/SaaS universe and anti-survivorship controls",
+    "question": "P11.01 requires 30+ representative public software/SaaS bellwethers (2019-2026+) including all 15 roadmap-named vendors while obeying anti-survivorship and non-investment-advice guardrails and avoiding alias-resolver drift on models_tier2. How should the issuer universe and org registry be structured?",
+    "options": [
+      "(Recommended) Construct a balanced 40-issuer stratified public software/SaaS panel across 5 non-overlapping strata: Core Enterprise Systems-of-Record (9: salesforce, servicenow, workday, intuit, sap, hubspot, atlassian, veeva, palantir), Cloud Infra/Consumption/Observability/Security (10: snowflake, datadog, cloudflare, mongodb, twilio, elastic-nv, okta, crowdstrike, zscaler, confluent), Per-Seat Workflow/Collaboration/Commerce/DevOps/EdTech (13: shopify, zoom-video, docusign, asana, gitlab, duolingo, chegg, dropbox, box-inc, freshworks, zoominfo, c3-ai, figma), Desktop-to-Cloud/CAD/Game/EDA Controls (4, segment desktop_creative_os_devtools: adobe, autodesk, unity-technologies, synopsys), and Anti-Survivorship Exited/Acquired/Take-Private Controls (4: hashicorp, splunk, new-relic, zendesk). Reuses 34 existing orgs.yaml CIKs, appends 6 collision-free software_vendor orgs (569 -> 575), and excludes hyperscalers to avoid duplicating P4.12 companyfacts URLs.",
+      "Restrict strictly to 30 currently active surviving US-only SaaS stocks, introducing survivorship bias and omitting regulated-vertical, security, SMB support, sales-intel contraction, and exited/acquired controls.",
+      "Include hyperscalers (Microsoft, Alphabet, Amazon, Oracle) inside saas_market_panel, duplicating P4.12 corporate_financials companyfacts URLs and confounding SaaS unit economics with hardware/cloud-CapEx conglomerates."
+    ],
+    "recommended_option": "(Recommended) Construct a balanced 40-issuer stratified public software/SaaS panel across 5 non-overlapping strata: Core Enterprise Systems-of-Record (9: salesforce, servicenow, workday, intuit, sap, hubspot, atlassian, veeva, palantir), Cloud Infra/Consumption/Observability/Security (10: snowflake, datadog, cloudflare, mongodb, twilio, elastic-nv, okta, crowdstrike, zscaler, confluent), Per-Seat Workflow/Collaboration/Commerce/DevOps/EdTech (13: shopify, zoom-video, docusign, asana, gitlab, duolingo, chegg, dropbox, box-inc, freshworks, zoominfo, c3-ai, figma), Desktop-to-Cloud/CAD/Game/EDA Controls (4, segment desktop_creative_os_devtools: adobe, autodesk, unity-technologies, synopsys), and Anti-Survivorship Exited/Acquired/Take-Private Controls (4: hashicorp, splunk, new-relic, zendesk). Reuses 34 existing orgs.yaml CIKs, appends 6 collision-free software_vendor orgs (569 -> 575), and excludes hyperscalers to avoid duplicating P4.12 companyfacts URLs.",
+    "chosen_option": "(Recommended) Construct a balanced 40-issuer stratified public software/SaaS panel across 5 non-overlapping strata: Core Enterprise Systems-of-Record (9: salesforce, servicenow, workday, intuit, sap, hubspot, atlassian, veeva, palantir), Cloud Infra/Consumption/Observability/Security (10: snowflake, datadog, cloudflare, mongodb, twilio, elastic-nv, okta, crowdstrike, zscaler, confluent), Per-Seat Workflow/Collaboration/Commerce/DevOps/EdTech (13: shopify, zoom-video, docusign, asana, gitlab, duolingo, chegg, dropbox, box-inc, freshworks, zoominfo, c3-ai, figma), Desktop-to-Cloud/CAD/Game/EDA Controls (4, segment desktop_creative_os_devtools: adobe, autodesk, unity-technologies, synopsys), and Anti-Survivorship Exited/Acquired/Take-Private Controls (4: hashicorp, splunk, new-relic, zendesk). Reuses 34 existing orgs.yaml CIKs, appends 6 collision-free software_vendor orgs (569 -> 575), and excludes hyperscalers to avoid duplicating P4.12 companyfacts URLs.",
+    "rationale": "Exceeds the 30+ gate while balancing AI beneficiaries, regulated/enterprise moats, disrupted per-seat incumbents, consumption-priced infra, desktop-to-cloud controls, and 4 exited/acquired controls against survivorship bias, without duplicating P4.12 hyperscaler companyfacts URLs.",
+    "reversibility": "easy",
+    "affected_files": [
+      "data/registries/orgs.yaml",
+      "packages/pipeline/src/adapters/saas-edgar-panel.ts",
+      "data/software/saas-market-panel.jsonl"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P11.01",
+    "phase": 11,
+    "recorded_at": "2026-12-30T18:17:00.000Z",
+    "question_id": "P11.01-Q2",
+    "topic": "Additive SaasMarketPanelSchema operating-leverage extension and P11.02 append_only contract",
+    "question": "P11.01 requires audited operating leverage while TABLE_WRITE_POLICY.saas_market_panel is append_only and P11.02 appends NDR/CAC/EV-NTM rows, yet Phase 1 SaasMarketPanelSchema lacks operating_margin_pct, fcf_margin_pct, rd_pct_revenue, sbc_pct_revenue, period_kind, filing_type, and period_end_date. How should the schema and P11.01-P11.02 boundary be designed?",
+    "options": [
+      "(Recommended) Extend SaasMarketPanelSchema strictly additively with 7 nullable().default(null) fields (period_kind, filing_type, period_end_date, operating_margin_pct, fcf_margin_pct, rd_pct_revenue, sbc_pct_revenue), keeping DATASET_MANIFEST at 67 tables, .strict(), and append_only. Compute audited GAAP rule_of_40_pct = round2(yoy_growth_pct + fcf_margin_pct) when both inputs are non-null, and keep NDR/CAC/EV-NTM strictly null on saas-sec-* rows so P11.02 appends non-colliding saas-bench-* rows cleanly.",
+      "Leave SaasMarketPanelSchema unextended and omit GAAP operating margin, FCF margin, R&D %, and SBC %, failing the operating-leverage gate and hiding the GAAP-vs-FCF SBC wedge.",
+      "Switch TABLE_WRITE_POLICY.saas_market_panel from append_only to upsert so P11.02 mutates P11.01 rows in place, violating append-only temporal immutability and breaking offline replay."
+    ],
+    "recommended_option": "(Recommended) Extend SaasMarketPanelSchema strictly additively with 7 nullable().default(null) fields (period_kind, filing_type, period_end_date, operating_margin_pct, fcf_margin_pct, rd_pct_revenue, sbc_pct_revenue), keeping DATASET_MANIFEST at 67 tables, .strict(), and append_only. Compute audited GAAP rule_of_40_pct = round2(yoy_growth_pct + fcf_margin_pct) when both inputs are non-null, and keep NDR/CAC/EV-NTM strictly null on saas-sec-* rows so P11.02 appends non-colliding saas-bench-* rows cleanly.",
+    "chosen_option": "(Recommended) Extend SaasMarketPanelSchema strictly additively with 7 nullable().default(null) fields (period_kind, filing_type, period_end_date, operating_margin_pct, fcf_margin_pct, rd_pct_revenue, sbc_pct_revenue), keeping DATASET_MANIFEST at 67 tables, .strict(), and append_only. Compute audited GAAP rule_of_40_pct = round2(yoy_growth_pct + fcf_margin_pct) when both inputs are non-null, and keep NDR/CAC/EV-NTM strictly null on saas-sec-* rows so P11.02 appends non-colliding saas-bench-* rows cleanly.",
+    "rationale": "Auditing operating leverage requires separating GAAP operating margin, FCF margin, R&D intensity, and SBC dilution. Additive nullable defaults preserve .strict() safety and 67-table manifest stability while cleanly isolating P11.01 saas-sec-* rows from P11.02 saas-bench-* appends.",
+    "reversibility": "moderate",
+    "affected_files": [
+      "packages/schema/src/software.ts",
+      "packages/pipeline/src/adapters/saas-edgar-panel.ts",
+      "packages/cli/src/db-builder.ts",
+      "packages/cli/src/validator.ts"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P11.01",
+    "phase": 11,
+    "recorded_at": "2026-12-30T18:17:00.000Z",
+    "question_id": "P11.01-Q3",
+    "topic": "Annual plus 2026 10-Q bridge, XBRL tag-switch quirks, honest nulls and fiscal-window era_class",
+    "question": "Live SEC EDGAR probes revealed Dec/Nov-FYE issuers at FY2025 10-K, revenue/GAAP-to-IFRS tag switches, missing GrossProfit/COGS on Workday and Intuit, 15 annual rows lacking standalone PP&E CapEx, 52/53-week end-date shifts, and non-Dec FY2023 fiscal years mostly in calendar 2022. How should extraction, missingness, and era_class work?",
+    "options": [
+      "(Recommended) Emit all 283 audited annual 10-K/20-F rows (2019-2026, period_kind annual, using 2018 revenue for 2019 YoY) plus standalone 2026 10-Q quarterly bridge rows (35 active US-GAAP filers) via decumulateYtdFlow, separated by period_kind. Use per-period multi-tag us-gaap/ifrs-full fallback, compute SAP ratios in native EUR before FRED EXUSEU USD translation with SAP's IFRS CapEx tag, match YoY ends within +/-14 days (350..380d), keep honest nulls (Workday/Intuit GM 16; CapEx/FCF/Rule-of-40 15), and assign fiscal-window era_class relative to 2023-01-01.",
+      "Ingest annual 10-K/20-F rows only, leaving 16 active Dec/Nov-FYE bellwethers with zero 2026 coverage despite the 2019-2026+ gate.",
+      "Impute missing Workday/Intuit COGS from CostsAndExpenses residual or classify non-Dec FY2023 (Feb 2022-Jan 2023) wholly as ai_era."
+    ],
+    "recommended_option": "(Recommended) Emit all 283 audited annual 10-K/20-F rows (2019-2026, period_kind annual, using 2018 revenue for 2019 YoY) plus standalone 2026 10-Q quarterly bridge rows (35 active US-GAAP filers) via decumulateYtdFlow, separated by period_kind. Use per-period multi-tag us-gaap/ifrs-full fallback, compute SAP ratios in native EUR before FRED EXUSEU USD translation with SAP's IFRS CapEx tag, match YoY ends within +/-14 days (350..380d), keep honest nulls (Workday/Intuit GM 16; CapEx/FCF/Rule-of-40 15), and assign fiscal-window era_class relative to 2023-01-01.",
+    "chosen_option": "(Recommended) Emit all 283 audited annual 10-K/20-F rows (2019-2026, period_kind annual, using 2018 revenue for 2019 YoY) plus standalone 2026 10-Q quarterly bridge rows (35 active US-GAAP filers) via decumulateYtdFlow, separated by period_kind. Use per-period multi-tag us-gaap/ifrs-full fallback, compute SAP ratios in native EUR before FRED EXUSEU USD translation with SAP's IFRS CapEx tag, match YoY ends within +/-14 days (350..380d), keep honest nulls (Workday/Intuit GM 16; CapEx/FCF/Rule-of-40 15), and assign fiscal-window era_class relative to 2023-01-01.",
+    "rationale": "Reusing sec-edgar.ts duration classification and YTD de-cumulation eliminates TTM leakage while giving Dec/Nov-FYE issuers live 2026 visibility. Native EUR ratios eliminate FX drift, honest nulls prevent E1 fabrication, and fiscal-window era_class keeps calendar-2022 ZIRP growth out of ai_era.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/pipeline/src/adapters/saas-edgar-panel.ts",
+      "packages/pipeline/test/saas-edgar-panel.test.ts",
+      "data/software/saas-market-panel.jsonl",
+      "AGENTS.md"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P11.01",
+    "phase": 11,
+    "recorded_at": "2026-12-30T18:17:00.000Z",
+    "question_id": "P11.01-Q4",
+    "topic": "Zero-auth Adapter #82 (saas-edgar-panel.ts) and 41 zero-collision src-p1101-* sources",
+    "question": "Phase 10 already emitted submissions/CIK*.json URLs while reserving companyfacts/CIK*.json for P11.01, and sources.jsonl locks dup_urls === 4 exact. How should Adapter #82 cache, pace, isolate, and replay its primary sources?",
+    "options": [
+      "(Recommended) Build zero-auth Adapter #82 (saas-edgar-panel, providerId saas-edgar-panel-sources, ADAPTER_REGISTRY 81 -> 82, providers.yaml 82 -> 83), reusing buildSecHeaders and sec-edgar-xbrl/fred-bls rate-limiter buckets with p1101- cache slugs. Emit strictly 41 zero-collision Public-Domain metadata_only SHA-256 src-p1101-* sources (40 companyfacts + 1 FRED EXUSEU 2018-2026 CSV; local_path null deferred to Wave 2 phase11-cards.ts), keeping dup_urls === 4 exact (3,583 -> 3,624) plus 1 paper_11 PRISMA log (193 -> 194) and 0-diff offline replay.",
+      "Fold the 40 SaaS issuers into P4.12 sec-edgar.ts, mixing Ring 2 corporate_financials with Ring 2D saas_market_panel and risking certified Phase 4 replay drift.",
+      "Emit submissions/CIK*.json rows into sources.jsonl, creating 34 duplicate canonical URLs and breaking dup_urls === 4 hygiene."
+    ],
+    "recommended_option": "(Recommended) Build zero-auth Adapter #82 (saas-edgar-panel, providerId saas-edgar-panel-sources, ADAPTER_REGISTRY 81 -> 82, providers.yaml 82 -> 83), reusing buildSecHeaders and sec-edgar-xbrl/fred-bls rate-limiter buckets with p1101- cache slugs. Emit strictly 41 zero-collision Public-Domain metadata_only SHA-256 src-p1101-* sources (40 companyfacts + 1 FRED EXUSEU 2018-2026 CSV; local_path null deferred to Wave 2 phase11-cards.ts), keeping dup_urls === 4 exact (3,583 -> 3,624) plus 1 paper_11 PRISMA log (193 -> 194) and 0-diff offline replay.",
+    "chosen_option": "(Recommended) Build zero-auth Adapter #82 (saas-edgar-panel, providerId saas-edgar-panel-sources, ADAPTER_REGISTRY 81 -> 82, providers.yaml 82 -> 83), reusing buildSecHeaders and sec-edgar-xbrl/fred-bls rate-limiter buckets with p1101- cache slugs. Emit strictly 41 zero-collision Public-Domain metadata_only SHA-256 src-p1101-* sources (40 companyfacts + 1 FRED EXUSEU 2018-2026 CSV; local_path null deferred to Wave 2 phase11-cards.ts), keeping dup_urls === 4 exact (3,583 -> 3,624) plus 1 paper_11 PRISMA log (193 -> 194) and 0-diff offline replay.",
+    "rationale": "A dedicated Ring 2D adapter preserves certified Phase 4 replay isolation while reusing SEC's 120ms/2 rate limiter and Akamai-safe User-Agent. Omitting duplicate submissions/*.json keeps dup_urls === 4 intact and prepares clean Phase 11 Wave 2 digest coverage.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/pipeline/src/adapters/saas-edgar-panel.ts",
+      "packages/pipeline/src/index.ts",
+      "packages/pipeline/src/rate-limiter.ts",
+      "packages/pipeline/test/saas-edgar-panel.test.ts",
+      "data/registries/providers.yaml",
+      "data/observations/sources.jsonl",
+      "data/audits/prisma-logs.jsonl"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P11.01",
+    "phase": 11,
+    "recorded_at": "2026-12-30T18:17:00.000Z",
+    "question_id": "P11.01-Q5",
+    "topic": "SQLite View #81 v_saas_market_panel, Validator Pass 4cd, dossier and Paper XII Finding #111",
+    "question": "Should P11.01 land only raw JSONL rows and defer SQLite views, mechanical accounting locks, dossier, and Paper XII recording to P11.08, or lock them atomically at P11.01?",
+    "options": [
+      "(Recommended) Land atomically in Tick 2: add SQLite View #81 v_saas_market_panel (80 -> 81 SQL / 81 -> 82 JSON; pipeline.test.ts:147 -> 82, zero pooled grand mean), append Validator Pass 4cd (6 mechanical guards + negative tests), author content/software/sec-edgar-public-saas-panel.md (>= 4,500B), append Paper XII Finding #111 (E1_DISCLOSED_EXACT, strictly src-p1101-* isolated), keep mechanisms.yaml at partially_observed, and update ATTRIBUTION.md, AGENTS.md §6, and ROADMAP.md (P11.01 [x]).",
+      "Defer View #81, Pass 4cd, dossier, and Finding #111 until P11.08, leaving P11.02-P11.07 without live SQLite queries or mechanical accounting checks.",
+      "Collapse annual, quarterly, and future P11.02 cohort benchmarks into a single unstratified grand mean across all 40 issuers."
+    ],
+    "recommended_option": "(Recommended) Land atomically in Tick 2: add SQLite View #81 v_saas_market_panel (80 -> 81 SQL / 81 -> 82 JSON; pipeline.test.ts:147 -> 82, zero pooled grand mean), append Validator Pass 4cd (6 mechanical guards + negative tests), author content/software/sec-edgar-public-saas-panel.md (>= 4,500B), append Paper XII Finding #111 (E1_DISCLOSED_EXACT, strictly src-p1101-* isolated), keep mechanisms.yaml at partially_observed, and update ATTRIBUTION.md, AGENTS.md §6, and ROADMAP.md (P11.01 [x]).",
+    "chosen_option": "(Recommended) Land atomically in Tick 2: add SQLite View #81 v_saas_market_panel (80 -> 81 SQL / 81 -> 82 JSON; pipeline.test.ts:147 -> 82, zero pooled grand mean), append Validator Pass 4cd (6 mechanical guards + negative tests), author content/software/sec-edgar-public-saas-panel.md (>= 4,500B), append Paper XII Finding #111 (E1_DISCLOSED_EXACT, strictly src-p1101-* isolated), keep mechanisms.yaml at partially_observed, and update ATTRIBUTION.md, AGENTS.md §6, and ROADMAP.md (P11.01 [x]).",
+    "rationale": "Atomic delivery mirrors Phase 10 discipline, giving P11.02-P11.08 one audited SQL surface while mechanically blocking Rule-of-40 drift, leaked P11.02 fields, investment-advice phrasing, and unlinked provenance in CI.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/cli/src/db-builder.ts",
+      "packages/cli/src/validator.ts",
+      "packages/cli/test/pipeline.test.ts",
+      "content/software/sec-edgar-public-saas-panel.md",
+      "data/synthesis/findings.jsonl",
+      "ATTRIBUTION.md",
+      "AGENTS.md",
+      "ROADMAP.md"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P11.02",
+    "phase": 11,
+    "recorded_at": "2026-12-30T18:52:00.000Z",
+    "question_id": "P11.02-Q1",
+    "topic": "Additive SaasMarketPanelSchema methodological discriminators and append_only non-mutation contract with P11.01",
+    "question": "P11.02 must append NDR, EV/NTM multiples, CAC payback, and AI pricing-pivot cases into data/software/saas-market-panel.jsonl while TABLE_WRITE_POLICY.saas_market_panel is append_only and P11.01 saas-sec-* rows remain byte-for-byte immutable — yet SaasMarketPanelSchema lacks explicit discriminators distinguishing exact vs. retired NDR, GAAP implied vs. survey CAC payback, and consensus NTM vs. realized-forward vs. LTM multiples. How should the schema and append layout be structured?",
+    "options": [
+      "(Recommended) Add 3 strictly additive nullable().default(null) methodological discriminator fields to SaasMarketPanelSchema (ndr_disclosure_status, cac_payback_method, ev_multiple_basis), keeping DATASET_MANIFEST at 67 tables, .strict(), append_only, and all 384 P11.01 saas-sec-* rows untouched. Emit all P11.02 rows strictly as saas-bench-* with period_kind benchmark_cohort and filing_type earnings_or_benchmark across macro/industry cohorts (BVP-EMCLOUD, KEYBANC-SAPPHIRE-PRIVATE-SAAS, BENCHMARKIT-PRIVATE-SAAS), per-issuer annual overlays (saas-bench-issuer-<orgId>-<YYYY>), and pricing-pivot case controls (saas-bench-pivot-* incl. intercom INTERCOM-FIN and zendesk ZENDESK-AI; 0 orgs.yaml edits).",
+      "Store P11.02 metrics without method discriminators, mixing consensus BVP EV/NTM with trailing LTM multiples and GAAP blended payback with private-survey New-ARR payback and forcing brittle prose regexes in P11.08.",
+      "Mutate P11.01 saas-sec-* rows in place to backfill NDR/CAC/EV-NTM, breaking append_only immutability, Pass 4cd Guard 2, and saas-edgar-panel 0-diff offline replay."
+    ],
+    "recommended_option": "(Recommended) Add 3 strictly additive nullable().default(null) methodological discriminator fields to SaasMarketPanelSchema (ndr_disclosure_status, cac_payback_method, ev_multiple_basis), keeping DATASET_MANIFEST at 67 tables, .strict(), append_only, and all 384 P11.01 saas-sec-* rows untouched. Emit all P11.02 rows strictly as saas-bench-* with period_kind benchmark_cohort and filing_type earnings_or_benchmark across macro/industry cohorts (BVP-EMCLOUD, KEYBANC-SAPPHIRE-PRIVATE-SAAS, BENCHMARKIT-PRIVATE-SAAS), per-issuer annual overlays (saas-bench-issuer-<orgId>-<YYYY>), and pricing-pivot case controls (saas-bench-pivot-* incl. intercom INTERCOM-FIN and zendesk ZENDESK-AI; 0 orgs.yaml edits).",
+    "chosen_option": "(Recommended) Add 3 strictly additive nullable().default(null) methodological discriminator fields to SaasMarketPanelSchema (ndr_disclosure_status, cac_payback_method, ev_multiple_basis), keeping DATASET_MANIFEST at 67 tables, .strict(), append_only, and all 384 P11.01 saas-sec-* rows untouched. Emit all P11.02 rows strictly as saas-bench-* with period_kind benchmark_cohort and filing_type earnings_or_benchmark across macro/industry cohorts (BVP-EMCLOUD, KEYBANC-SAPPHIRE-PRIVATE-SAAS, BENCHMARKIT-PRIVATE-SAAS), per-issuer annual overlays (saas-bench-issuer-<orgId>-<YYYY>), and pricing-pivot case controls (saas-bench-pivot-* incl. intercom INTERCOM-FIN and zendesk ZENDESK-AI; 0 orgs.yaml edits).",
+    "rationale": "Explicit nullable defaults prevent downstream P11.08 regressions from pooling consensus forward EV/NTM with trailing LTM ratios, GAAP blended payback with survey New-ARR payback, or retired NDRs with imputations while preserving append_only immutability of P11.01 saas-sec-* rows and the 67-table manifest.",
+    "reversibility": "moderate",
+    "affected_files": [
+      "packages/schema/src/software.ts",
+      "packages/pipeline/src/adapters/saas-benchmarks-pivots.ts",
+      "packages/cli/src/db-builder.ts",
+      "packages/cli/src/validator.ts"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P11.02",
+    "phase": 11,
+    "recorded_at": "2026-12-30T18:52:00.000Z",
+    "question_id": "P11.02-Q2",
+    "topic": "Two-layer zero-auth valuation multiple architecture (BVP EMCLOUD live + Wayback vs. Yahoo v8 + SEC companyfacts bridge)",
+    "question": "meritechcapital.com/benchmarking returns Framer 404 and meritechanalytics.com is an auth/SPA portal, while cloudindex.bvp.com/companies exposes S&P Capital IQ consensus EV/NTM JSON (23 overlapping P11.01 issuers in 2026, n=57..75 across 2021-2026 Wayback snapshots) and Yahoo Finance v8 + cached P11.01 companyfacts cover all 35/35 active issuers (incl. ZoomInfo GTM). How should valuation multiples be constructed without paywalls or crumb bypasses?",
+    "options": [
+      "(Recommended) Combine two explicitly tagged zero-auth valuation layers without paywalled terminals or WAF/crumb bypass: (1) primary consensus forward EV/NTM Revenue (ev_multiple_basis: bvp_consensus_ntm) parsed deterministically from 10 live + immutable Wayback id_ captures of cloudindex.bvp.com/companies (__NEXT_DATA__.props.pageProps.capIq, n=57..75, 2021-03 through 2026-12), emitting both 10 BVP-EMCLOUD cohort rows and overlapping P11.01 constituent snapshots (23 in 2026); and (2) audited full-panel valuation bridge using pinned Yahoo Finance v8/finance/chart monthly closes (35/35 active tickers incl. ZoomInfo GTM + WCLD/CLOU/IGV ETFs) joined to cached P11.01 companyfacts (40/40 shares, cash & ST investments, total debt) to compute EV_t/Revenue_{t+1} (realized_forward_ntm, 2019-2025) and EV_t/Revenue_t (trailing_ltm, 2026). Never mislabel trailing LTM as consensus NTM.",
+      "Rely solely on live 2026-12 BVP EMCLOUD without historical Wayback snapshots or Yahoo/SEC bridge, losing the 2021->2022 ZIRP shock vs. 2024->2026 AI de-rating comparison and dropping 17 non-EMCLOUD panel controls.",
+      "Scrape paywalled Meritech/Capital IQ portals or attempt Yahoo v10/v7 crumb bypass, violating zero-auth reproducibility and anti-bypass guardrails."
+    ],
+    "recommended_option": "(Recommended) Combine two explicitly tagged zero-auth valuation layers without paywalled terminals or WAF/crumb bypass: (1) primary consensus forward EV/NTM Revenue (ev_multiple_basis: bvp_consensus_ntm) parsed deterministically from 10 live + immutable Wayback id_ captures of cloudindex.bvp.com/companies (__NEXT_DATA__.props.pageProps.capIq, n=57..75, 2021-03 through 2026-12), emitting both 10 BVP-EMCLOUD cohort rows and overlapping P11.01 constituent snapshots (23 in 2026); and (2) audited full-panel valuation bridge using pinned Yahoo Finance v8/finance/chart monthly closes (35/35 active tickers incl. ZoomInfo GTM + WCLD/CLOU/IGV ETFs) joined to cached P11.01 companyfacts (40/40 shares, cash & ST investments, total debt) to compute EV_t/Revenue_{t+1} (realized_forward_ntm, 2019-2025) and EV_t/Revenue_t (trailing_ltm, 2026). Never mislabel trailing LTM as consensus NTM.",
+    "chosen_option": "(Recommended) Combine two explicitly tagged zero-auth valuation layers without paywalled terminals or WAF/crumb bypass: (1) primary consensus forward EV/NTM Revenue (ev_multiple_basis: bvp_consensus_ntm) parsed deterministically from 10 live + immutable Wayback id_ captures of cloudindex.bvp.com/companies (__NEXT_DATA__.props.pageProps.capIq, n=57..75, 2021-03 through 2026-12), emitting both 10 BVP-EMCLOUD cohort rows and overlapping P11.01 constituent snapshots (23 in 2026); and (2) audited full-panel valuation bridge using pinned Yahoo Finance v8/finance/chart monthly closes (35/35 active tickers incl. ZoomInfo GTM + WCLD/CLOU/IGV ETFs) joined to cached P11.01 companyfacts (40/40 shares, cash & ST investments, total debt) to compute EV_t/Revenue_{t+1} (realized_forward_ntm, 2019-2025) and EV_t/Revenue_t (trailing_ltm, 2026). Never mislabel trailing LTM as consensus NTM.",
+    "rationale": "Pairing live + Wayback BVP capIq JSON with pinned Yahoo v8 + cached SEC companyfacts separates the 2021->2022 rate shock (14.13x -> 3.97x) from the 2024-12->2026-05 AI de-rating trough (6.60x -> 3.37x) while covering all 35/35 active issuers (incl. GTM) with 100% zero-auth reproducibility and honest basis tagging.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/pipeline/src/adapters/saas-benchmarks-pivots.ts",
+      "packages/pipeline/test/saas-benchmarks-pivots.test.ts",
+      "data/software/saas-market-panel.jsonl"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P11.02",
+    "phase": 11,
+    "recorded_at": "2026-12-30T18:52:00.000Z",
+    "question_id": "P11.02-Q3",
+    "topic": "Audited SEC 10-K NDR extraction, selective metric-retirement audit and dual-definition CAC payback separation",
+    "question": "Live SEC EDGAR 10-K probes showed exact NDR disclosures alongside qualitative bands/caps, gross-renewal-only reporting, and at least 6 issuers omitting NDR in FY25/FY26 10-Ks, while public GAAP blended CAC payback (26.3->38.3 mo contemporaneous) differs structurally from private-survey New-ARR payback (14-23 mo). How should NDR and CAC payback be recorded?",
+    "options": [
+      "(Recommended) Extract net_dollar_retention_pct (E1_DISCLOSED_EXACT, ndr_disclosure_status: exact_disclosed) strictly from official immutable SEC EDGAR 10-K HTML filings (sequential <=10 req/s, zero Range headers) across exact-disclosing P11.01 issuers (2019-2026, targeting >=15 issuers and >=45 issuer-years). Keep net_dollar_retention_pct honestly null for qualitative_or_threshold (Datadog, Autodesk, GitLab >=130% cap), retired_from_10k (DocuSign, Zscaler, Palantir, Unity, Zoom, MongoDB), and never_disclosed cases, quantifying selective NDR retirement bias in the dossier. Separate gaap_implied_gm_adjusted blended payback ((S&M_t/(DeltaRev_t*GM_t))*12 when yoy>0 and gm>0, null otherwise; lagged sensitivity in dossier) from survey_new_arr_median (KeyBanc x Sapphire + Benchmarkit).",
+      "Impute missing/retired vendor NDRs from revenue growth or treat qualitative bands like high-110%s as E1_DISCLOSED_EXACT point values, fabricating audited metrics and hiding disclosure-retirement bias.",
+      "Pool public GAAP blended payback (~25-39 mo, which includes renewal S&M + SBC) directly with private-survey New-ARR payback (~14-23 mo) into a single unlabeled column."
+    ],
+    "recommended_option": "(Recommended) Extract net_dollar_retention_pct (E1_DISCLOSED_EXACT, ndr_disclosure_status: exact_disclosed) strictly from official immutable SEC EDGAR 10-K HTML filings (sequential <=10 req/s, zero Range headers) across exact-disclosing P11.01 issuers (2019-2026, targeting >=15 issuers and >=45 issuer-years). Keep net_dollar_retention_pct honestly null for qualitative_or_threshold (Datadog, Autodesk, GitLab >=130% cap), retired_from_10k (DocuSign, Zscaler, Palantir, Unity, Zoom, MongoDB), and never_disclosed cases, quantifying selective NDR retirement bias in the dossier. Separate gaap_implied_gm_adjusted blended payback ((S&M_t/(DeltaRev_t*GM_t))*12 when yoy>0 and gm>0, null otherwise; lagged sensitivity in dossier) from survey_new_arr_median (KeyBanc x Sapphire + Benchmarkit).",
+    "chosen_option": "(Recommended) Extract net_dollar_retention_pct (E1_DISCLOSED_EXACT, ndr_disclosure_status: exact_disclosed) strictly from official immutable SEC EDGAR 10-K HTML filings (sequential <=10 req/s, zero Range headers) across exact-disclosing P11.01 issuers (2019-2026, targeting >=15 issuers and >=45 issuer-years). Keep net_dollar_retention_pct honestly null for qualitative_or_threshold (Datadog, Autodesk, GitLab >=130% cap), retired_from_10k (DocuSign, Zscaler, Palantir, Unity, Zoom, MongoDB), and never_disclosed cases, quantifying selective NDR retirement bias in the dossier. Separate gaap_implied_gm_adjusted blended payback ((S&M_t/(DeltaRev_t*GM_t))*12 when yoy>0 and gm>0, null otherwise; lagged sensitivity in dossier) from survey_new_arr_median (KeyBanc x Sapphire + Benchmarkit).",
+    "rationale": "Treating metric retirement and qualitative bands as explicit null states turns missingness itself into a measurable disclosure-decay signal while obeying E1_DISCLOSED_EXACT hygiene, and separating GAAP blended payback from survey New-ARR payback prevents conflating renewal S&M and SBC with net-new acquisition efficiency.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/pipeline/src/adapters/saas-benchmarks-pivots.ts",
+      "content/software/saas-retention-valuation-and-pricing-pivots.md",
+      "data/software/saas-market-panel.jsonl"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P11.02",
+    "phase": 11,
+    "recorded_at": "2026-12-30T18:52:00.000Z",
+    "question_id": "P11.02-Q4",
+    "topic": "Zero-auth Adapter #83 (saas-benchmarks-pivots.ts), seat-to-usage/outcome pricing-pivot corpus and zero-collision provenance",
+    "question": "P10.04 holds earlier Salesforce/Intercom/Zendesk pricing URLs, P10.06 holds 16 SEC HTML filings, P11.01 holds 40 companyfacts URLs, sources.jsonl locks dup_urls === 4 exact, and helpx.adobe.com/www.servicenow.com/www.key.com return HTTP 403. How should Adapter #83 source, isolate, and replay its benchmarks and AI pricing-pivot records?",
+    "options": [
+      "(Recommended) Build zero-auth Adapter #83 (saas-benchmarks-pivots, providerId saas-benchmarks-pivots-sources, ADAPTER_REGISTRY 82 -> 83, providers.yaml 83 -> 84, p1102- cache slugs, 1 paper_11 PRISMA log 194 -> 195, 0-diff offline replay, 0 orgs.yaml edits). Emit strictly non-bare-root, HTTP-200 SHA-256-verified, zero-collision src-p1102-* metadata_only sources (local_path null pending Wave 2 phase11-cards.ts), keeping dup_urls === 4 exact by excluding P10.04/P10.06/P11.01 URLs and never bypassing WAF-403 hosts. Document >=10 verifiable seat -> hybrid/usage/outcome transitions (Salesforce Agentforce Flex Credits $500/100k = $0.10/action, Intercom Fin $0.99/outcome / $1.99 voice, Zendesk AI AR/OBP, HubSpot, Freshworks, GitLab, Asana, ServiceNow, Adobe, plus Zoom $0 AI Companion and C3.ai FY23 controls) alongside 5 verified OpenAlex CC0-1.0 SaaS economics papers.",
+      "Reuse P10.04 pricing URLs or merge P11.02 into saas-edgar-panel.ts, creating duplicate canonical URLs (breaking dup_urls === 4) and risking certified P11.01 replay drift.",
+      "Document pricing pivots purely in prose without structured saas_market_panel rows or verifiable primary source SHAs."
+    ],
+    "recommended_option": "(Recommended) Build zero-auth Adapter #83 (saas-benchmarks-pivots, providerId saas-benchmarks-pivots-sources, ADAPTER_REGISTRY 82 -> 83, providers.yaml 83 -> 84, p1102- cache slugs, 1 paper_11 PRISMA log 194 -> 195, 0-diff offline replay, 0 orgs.yaml edits). Emit strictly non-bare-root, HTTP-200 SHA-256-verified, zero-collision src-p1102-* metadata_only sources (local_path null pending Wave 2 phase11-cards.ts), keeping dup_urls === 4 exact by excluding P10.04/P10.06/P11.01 URLs and never bypassing WAF-403 hosts. Document >=10 verifiable seat -> hybrid/usage/outcome transitions (Salesforce Agentforce Flex Credits $500/100k = $0.10/action, Intercom Fin $0.99/outcome / $1.99 voice, Zendesk AI AR/OBP, HubSpot, Freshworks, GitLab, Asana, ServiceNow, Adobe, plus Zoom $0 AI Companion and C3.ai FY23 controls) alongside 5 verified OpenAlex CC0-1.0 SaaS economics papers.",
+    "chosen_option": "(Recommended) Build zero-auth Adapter #83 (saas-benchmarks-pivots, providerId saas-benchmarks-pivots-sources, ADAPTER_REGISTRY 82 -> 83, providers.yaml 83 -> 84, p1102- cache slugs, 1 paper_11 PRISMA log 194 -> 195, 0-diff offline replay, 0 orgs.yaml edits). Emit strictly non-bare-root, HTTP-200 SHA-256-verified, zero-collision src-p1102-* metadata_only sources (local_path null pending Wave 2 phase11-cards.ts), keeping dup_urls === 4 exact by excluding P10.04/P10.06/P11.01 URLs and never bypassing WAF-403 hosts. Document >=10 verifiable seat -> hybrid/usage/outcome transitions (Salesforce Agentforce Flex Credits $500/100k = $0.10/action, Intercom Fin $0.99/outcome / $1.99 voice, Zendesk AI AR/OBP, HubSpot, Freshworks, GitLab, Asana, ServiceNow, Adobe, plus Zoom $0 AI Companion and C3.ai FY23 controls) alongside 5 verified OpenAlex CC0-1.0 SaaS economics papers.",
+    "rationale": "Dedicated Adapter #83 isolates P11.02 from certified P11.01 replay while reusing existing orgs.yaml entries (intercom, zendesk, and 40 P11.01 issuers). Replacing WAF-403 portals with HTTP-200 official primaries preserves anti-bypass hygiene and dup_urls === 4.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/pipeline/src/adapters/saas-benchmarks-pivots.ts",
+      "packages/pipeline/src/index.ts",
+      "packages/pipeline/src/rate-limiter.ts",
+      "packages/pipeline/test/saas-benchmarks-pivots.test.ts",
+      "data/registries/providers.yaml",
+      "data/observations/sources.jsonl",
+      "data/audits/prisma-logs.jsonl"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P11.02",
+    "phase": 11,
+    "recorded_at": "2026-12-30T18:52:00.000Z",
+    "question_id": "P11.02-Q5",
+    "topic": "View #81 upgrade + SQLite View #82 v_saas_benchmarks_and_pivots, Validator Pass 4ce, dossier and Paper XII Finding #112",
+    "question": "Should P11.02 land only JSONL benchmark rows and defer SQLite views, mechanical method-tag guards, empirical synthesis, and Paper XII recording to P11.08, or lock all four atomically at P11.02?",
+    "options": [
+      "(Recommended) Ship atomically in Tick 2: expose 3 additive columns in View #81 v_saas_market_panel and append SQLite View #82 v_saas_benchmarks_and_pivots (81 -> 82 SQL / 82 -> 83 JSON; pipeline.test.ts:147 -> 83, zero pooled grand mean), append Validator Pass 4ce (6 guards + negative tests), author content/software/saas-retention-valuation-and-pricing-pivots.md (>= 5,500B), append Paper XII Finding #112 (E1_DISCLOSED_EXACT, strictly src-p1102-* isolated), keep mechanisms.yaml at partially_observed, and update ATTRIBUTION.md, AGENTS.md §6, and ROADMAP.md (P11.02 [x]).",
+      "Defer View #82, Pass 4ce, and Finding #112 until P11.08, leaving P11.02 benchmarks unguarded against method conflation, bare-root URLs, or NDR fabrication.",
+      "Pool public EMCLOUD, private KeyBanc/Benchmarkit surveys, and individual issuers into one blended headline score."
+    ],
+    "recommended_option": "(Recommended) Ship atomically in Tick 2: expose 3 additive columns in View #81 v_saas_market_panel and append SQLite View #82 v_saas_benchmarks_and_pivots (81 -> 82 SQL / 82 -> 83 JSON; pipeline.test.ts:147 -> 83, zero pooled grand mean), append Validator Pass 4ce (6 guards + negative tests), author content/software/saas-retention-valuation-and-pricing-pivots.md (>= 5,500B), append Paper XII Finding #112 (E1_DISCLOSED_EXACT, strictly src-p1102-* isolated), keep mechanisms.yaml at partially_observed, and update ATTRIBUTION.md, AGENTS.md §6, and ROADMAP.md (P11.02 [x]).",
+    "chosen_option": "(Recommended) Ship atomically in Tick 2: expose 3 additive columns in View #81 v_saas_market_panel and append SQLite View #82 v_saas_benchmarks_and_pivots (81 -> 82 SQL / 82 -> 83 JSON; pipeline.test.ts:147 -> 83, zero pooled grand mean), append Validator Pass 4ce (6 guards + negative tests), author content/software/saas-retention-valuation-and-pricing-pivots.md (>= 5,500B), append Paper XII Finding #112 (E1_DISCLOSED_EXACT, strictly src-p1102-* isolated), keep mechanisms.yaml at partially_observed, and update ATTRIBUTION.md, AGENTS.md §6, and ROADMAP.md (P11.02 [x]).",
+    "rationale": "Atomic delivery mirrors P11.01 and Phase 10 discipline, giving P11.03-P11.08 one audited SQL surface separating BVP consensus NTM, Yahoo+SEC realized-forward/LTM, GAAP implied CAC payback, survey New-ARR payback, and exact vs. retired NDR while mechanically blocking method conflation and WAF-403 drift in CI.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/cli/src/db-builder.ts",
+      "packages/cli/src/validator.ts",
+      "packages/cli/test/pipeline.test.ts",
+      "content/software/saas-retention-valuation-and-pricing-pivots.md",
+      "data/synthesis/findings.jsonl",
+      "ATTRIBUTION.md",
+      "AGENTS.md",
+      "ROADMAP.md"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P11.03",
+    "phase": 11,
+    "recorded_at": "2026-12-30T19:35:00.000Z",
+    "question_id": "P11.03-Q1",
+    "topic": "Zero-schema-mutation reuse of SoftwareSupplySeriesSchema (15/15 registries) and backward-safe Phase 10 inventory isolation",
+    "question": "SoftwareSupplySeriesSchema already reserves yc_directory and product_hunt (15 enum values, 13 populated by Phase 10), while phase10-inventory.ts:559-563 queries all software_supply_series rows without scoping to WHERE source_id LIKE 'src-p10%' and pipeline.test.ts:291,295 hardcodes 13 registries and 3 supply layers. How should P11.03 store AI-era launch, saturation, and churn series without breaking Phase 10 certification or inflating the manifest?",
+    "options": [
+      "(Recommended) Keep SoftwareSupplySeriesSchema (packages/schema/src/software.ts) and DATASET_MANIFEST.length === 67 untouched (append_only, all 1,004 Phase 10 src-p1001-*/src-p1002-* rows byte-for-byte immutable); populate both reserved registries (yc_directory and product_hunt, achieving 15/15 enum coverage) plus disjoint github, npm, and other_open_registry sup-p1103-* rows (0 composite-key collisions). Scope packages/cli/src/phase10-inventory.ts Domain B (software_supply_series) strictly to WHERE source_id LIKE 'src-p10%' (matching Domain A & Domain F) so bun run inventory:phase10 and phase10-inventory.test.ts remain locked at 0 / 6,488 unfilled_gap (54 Phase 10 series, 1,004 Phase 10 rows) with zero weakened negative tests. Classify yc_directory, product_hunt, and P11.03 saturation/churn metrics cleanly into a 4th supply_layer (startup_launch_and_distribution_funnel) in View #77 v_software_supply_series (updating pipeline.test.ts:291,295 13 -> 15 registries and 3 -> 4 supply layers).",
+      "Add a 68th canonical table strictly for P11.03, breaking DATASET_MANIFEST.length === 67 stability and leaving yc_directory and product_hunt permanently unpopulated in SoftwareRegistrySourceSchema.",
+      "Leave phase10-inventory.ts unscoped or relax phase10-inventory.test.ts assertions to tolerate Phase 11 rows bleeding into Phase 10's frozen audit counts."
+    ],
+    "recommended_option": "(Recommended) Keep SoftwareSupplySeriesSchema (packages/schema/src/software.ts) and DATASET_MANIFEST.length === 67 untouched (append_only, all 1,004 Phase 10 src-p1001-*/src-p1002-* rows byte-for-byte immutable); populate both reserved registries (yc_directory and product_hunt, achieving 15/15 enum coverage) plus disjoint github, npm, and other_open_registry sup-p1103-* rows (0 composite-key collisions). Scope packages/cli/src/phase10-inventory.ts Domain B (software_supply_series) strictly to WHERE source_id LIKE 'src-p10%' (matching Domain A & Domain F) so bun run inventory:phase10 and phase10-inventory.test.ts remain locked at 0 / 6,488 unfilled_gap (54 Phase 10 series, 1,004 Phase 10 rows) with zero weakened negative tests. Classify yc_directory, product_hunt, and P11.03 saturation/churn metrics cleanly into a 4th supply_layer (startup_launch_and_distribution_funnel) in View #77 v_software_supply_series (updating pipeline.test.ts:291,295 13 -> 15 registries and 3 -> 4 supply layers).",
+    "chosen_option": "(Recommended) Keep SoftwareSupplySeriesSchema (packages/schema/src/software.ts) and DATASET_MANIFEST.length === 67 untouched (append_only, all 1,004 Phase 10 src-p1001-*/src-p1002-* rows byte-for-byte immutable); populate both reserved registries (yc_directory and product_hunt, achieving 15/15 enum coverage) plus disjoint github, npm, and other_open_registry sup-p1103-* rows (0 composite-key collisions). Scope packages/cli/src/phase10-inventory.ts Domain B (software_supply_series) strictly to WHERE source_id LIKE 'src-p10%' (matching Domain A & Domain F) so bun run inventory:phase10 and phase10-inventory.test.ts remain locked at 0 / 6,488 unfilled_gap (54 Phase 10 series, 1,004 Phase 10 rows) with zero weakened negative tests. Classify yc_directory, product_hunt, and P11.03 saturation/churn metrics cleanly into a 4th supply_layer (startup_launch_and_distribution_funnel) in View #77 v_software_supply_series (updating pipeline.test.ts:291,295 13 -> 15 registries and 3 -> 4 supply layers).",
+    "rationale": "Zero schema mutation preserves the 67-table manifest and unlocks the exact two registry slots (yc_directory, product_hunt) pre-allocated during Phase 1 for P11.03. Scoping phase10-inventory.ts Domain B to src-p10% matches its own Domain A and Domain F conventions, keeping Phase 10's zero-gap lock intact without weakening any negative test while isolating startup_launch_and_distribution_funnel rows from archival/package layers.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/cli/src/phase10-inventory.ts",
+      "packages/cli/src/db-builder.ts",
+      "packages/cli/test/pipeline.test.ts",
+      "data/software/supply-series.jsonl"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P11.03",
+    "phase": 11,
+    "recorded_at": "2026-12-30T19:35:00.000Z",
+    "question_id": "P11.03-Q2",
+    "topic": "Multi-frame AI launch velocity architecture (YC dual-metric tag-quirk correction, Product Hunt CC-BY-4.0 Graveyard vs. WAF-403 ban, GitHub/npm/Vercel/Supabase/Stripe)",
+    "question": "Live probes uncovered yc-oss W26/X26 empty tags[] arrays, Cloudflare-403 challenges on www.producthunt.com/{about,categories/*,sitemaps_v3/product_about_sitemap.xml.gz}, rightaichoice/product-hunt-graveyard-2026 CC-BY-4.0 JSONs with a cautionary 42.8% resource_link_rot diagnostic, and a 404 on Apple's 2025 Transparency Report PDF. How should launch velocity and mortality be extracted cleanly?",
+    "options": [
+      "(Recommended) Ingest strictly verified HTTP 200 zero-auth feeds while banning Cloudflare-403 Product Hunt paths (/about, /categories/*, product_about_sitemap.xml.gz) and the 404 2025 Apple PDF: (1) yc_directory (yc-oss/api/companies/all.json + meta.json): emit annual 2015-2026 total cohort counts, cohort inactive rates, and both yc_ai_tagged_share_pct (strict tag-only lower bound documenting W26/X26 empty-tags artifact) and yc_ai_text_or_tag_share_pct (description+tag upper bound); (2) product_hunt (rightaichoice/product-hunt-graveyard-2026 CC-BY-4.0 JSONs, DOI 10.5281/zenodo.21598672): emit 2023-2025 PH top-launch AI share (40.70% -> 34.89% -> 33.41%), AI vs. non-AI hard-dead (dead+parked) & redirected_away mortality rates, plus 2026 AI Tools Deadpool conservative main_site_down (1.7%), first_party_broken_link (5.1%), and wrapper_dependence (3.9%) — strictly banning 42.8% resource_link_rot from mortality metrics; (3) github & npm: live GitHub Search API topic:ai & topic:llm annual repo counts (2019-2026), GitHub Octoverse 2026 pushes/commits/PRs/agent-PR share, and npm annual downloads for ai SDK & @supabase/supabase-js (2021-2026); and (4) other_open_registry: Vercel (Series F, Ship 2026, AI SDK 6), Supabase (Series E/F, Lovable Cloud), Stripe 2025, RevenueCat 2025/2026, and a16z Top 100 (Ed. 4-6).",
+      "Rely solely on YC tags[] (falsely reporting an AI collapse to 26.4% in W26/X26) or ingest 42.8% resource_link_rot as an AI-tool mortality headline.",
+      "Attempt headless browser / WAF bypass on Product Hunt 403 endpoints or extrapolate/fabricate 2025 Apple App Store Transparency Report numbers."
+    ],
+    "recommended_option": "(Recommended) Ingest strictly verified HTTP 200 zero-auth feeds while banning Cloudflare-403 Product Hunt paths (/about, /categories/*, product_about_sitemap.xml.gz) and the 404 2025 Apple PDF: (1) yc_directory (yc-oss/api/companies/all.json + meta.json): emit annual 2015-2026 total cohort counts, cohort inactive rates, and both yc_ai_tagged_share_pct (strict tag-only lower bound documenting W26/X26 empty-tags artifact) and yc_ai_text_or_tag_share_pct (description+tag upper bound); (2) product_hunt (rightaichoice/product-hunt-graveyard-2026 CC-BY-4.0 JSONs, DOI 10.5281/zenodo.21598672): emit 2023-2025 PH top-launch AI share (40.70% -> 34.89% -> 33.41%), AI vs. non-AI hard-dead (dead+parked) & redirected_away mortality rates, plus 2026 AI Tools Deadpool conservative main_site_down (1.7%), first_party_broken_link (5.1%), and wrapper_dependence (3.9%) — strictly banning 42.8% resource_link_rot from mortality metrics; (3) github & npm: live GitHub Search API topic:ai & topic:llm annual repo counts (2019-2026), GitHub Octoverse 2026 pushes/commits/PRs/agent-PR share, and npm annual downloads for ai SDK & @supabase/supabase-js (2021-2026); and (4) other_open_registry: Vercel (Series F, Ship 2026, AI SDK 6), Supabase (Series E/F, Lovable Cloud), Stripe 2025, RevenueCat 2025/2026, and a16z Top 100 (Ed. 4-6).",
+    "chosen_option": "(Recommended) Ingest strictly verified HTTP 200 zero-auth feeds while banning Cloudflare-403 Product Hunt paths (/about, /categories/*, product_about_sitemap.xml.gz) and the 404 2025 Apple PDF: (1) yc_directory (yc-oss/api/companies/all.json + meta.json): emit annual 2015-2026 total cohort counts, cohort inactive rates, and both yc_ai_tagged_share_pct (strict tag-only lower bound documenting W26/X26 empty-tags artifact) and yc_ai_text_or_tag_share_pct (description+tag upper bound); (2) product_hunt (rightaichoice/product-hunt-graveyard-2026 CC-BY-4.0 JSONs, DOI 10.5281/zenodo.21598672): emit 2023-2025 PH top-launch AI share (40.70% -> 34.89% -> 33.41%), AI vs. non-AI hard-dead (dead+parked) & redirected_away mortality rates, plus 2026 AI Tools Deadpool conservative main_site_down (1.7%), first_party_broken_link (5.1%), and wrapper_dependence (3.9%) — strictly banning 42.8% resource_link_rot from mortality metrics; (3) github & npm: live GitHub Search API topic:ai & topic:llm annual repo counts (2019-2026), GitHub Octoverse 2026 pushes/commits/PRs/agent-PR share, and npm annual downloads for ai SDK & @supabase/supabase-js (2021-2026); and (4) other_open_registry: Vercel (Series F, Ship 2026, AI SDK 6), Supabase (Series E/F, Lovable Cloud), Stripe 2025, RevenueCat 2025/2026, and a16z Top 100 (Ed. 4-6).",
+    "rationale": "Emitting both tag-only and text+tag YC bounds exposes the upstream W26/X26 schema-omission artifact instead of misreporting it as a demand crash. Substituting the DOI-archived CC-BY-4.0 Product Hunt Graveyard / Deadpool dataset honors strict anti-bypass policy on Cloudflare 403 pages while separating genuine mortality (main_site_down 1.7%, ph-graveyard hard-dead 22.04%) from derived-URL noise (resource_link_rot 42.8%).",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/pipeline/src/adapters/ai-micro-saas-oversupply.ts",
+      "packages/pipeline/test/ai-micro-saas-oversupply.test.ts",
+      "data/software/supply-series.jsonl"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P11.03",
+    "phase": 11,
+    "recorded_at": "2026-12-30T19:35:00.000Z",
+    "question_id": "P11.03-Q3",
+    "topic": "Coupling launch oversupply to P3.12 organic-search/bot decay and P11.02 CAC payback plus independent churn/CTR triangulation",
+    "question": "P11.03 must couple AI-era launch oversupply directly to P3.12 bot/AI-slopification and organic-search click decay (Pew CTR) without duplicating canonical URLs (dup_urls === 4) or conflating heterogeneous ratios into a misleading index. How should cross-ring coupling and independent churn/CTR triangulation be structured?",
+    "options": [
+      "(Recommended) Keep P3.12 (src-pew-research-ai-overviews-ctr-2025, Cloudflare Radar, Imperva, Stack Overflow), P10.02 (AppBrain, Apple 2022-2024, Chrome Web Store, Steam), and P11.02 (GAAP CAC payback 26.01 -> 38.26 mo) untouched with zero duplicate canonical URLs (dup_urls === 4 exact). Append independent P11.03 saturation & churn series into software_supply_series: SparkToro x Datos 2024 (58.5% US / 59.7% EU zero-click, 360/374 open-web clicks/1k), Ahrefs (-34.5% Apr 2025 -> -58.0% Feb 2026 Pos-1 CTR), ChartMogul 16-quarter private SaaS ARR growth panel (Q4 2022-Q3 2026: Median 41% -> 12%, Top-25% 138% -> 59%, Bottom-25% +4% -> -14%), ChartMogul 2025 AI-native price-tier GRR/NRR (<$50/mo 23%/32% vs $50-$249/mo 45%/61% vs >$250/mo 70%/85%) & 2026 stage/deal-size benchmarks, and RevenueCat (>400x top-5%/bottom-25% skew, 30% Month-1 annual cancel). Couple all four rings read-only inside SQLite View #83 v_ai_micro_saas_saturation_panel using explicit disjoint panel_dimension strata (strictly zero pooled grand mean).",
+      "Re-ingest Pew Research, AppBrain, or Octoverse 2024-2025 URLs into sources.jsonl under src-p1103-*, creating duplicate canonical URLs and breaking dup_urls === 4.",
+      "Pool launch multiples, organic CTR declines, and monthly churn rates into one composite AI SaaS saturation score or assert uncritically that vibecoding is collapsing enterprise SaaS retention."
+    ],
+    "recommended_option": "(Recommended) Keep P3.12 (src-pew-research-ai-overviews-ctr-2025, Cloudflare Radar, Imperva, Stack Overflow), P10.02 (AppBrain, Apple 2022-2024, Chrome Web Store, Steam), and P11.02 (GAAP CAC payback 26.01 -> 38.26 mo) untouched with zero duplicate canonical URLs (dup_urls === 4 exact). Append independent P11.03 saturation & churn series into software_supply_series: SparkToro x Datos 2024 (58.5% US / 59.7% EU zero-click, 360/374 open-web clicks/1k), Ahrefs (-34.5% Apr 2025 -> -58.0% Feb 2026 Pos-1 CTR), ChartMogul 16-quarter private SaaS ARR growth panel (Q4 2022-Q3 2026: Median 41% -> 12%, Top-25% 138% -> 59%, Bottom-25% +4% -> -14%), ChartMogul 2025 AI-native price-tier GRR/NRR (<$50/mo 23%/32% vs $50-$249/mo 45%/61% vs >$250/mo 70%/85%) & 2026 stage/deal-size benchmarks, and RevenueCat (>400x top-5%/bottom-25% skew, 30% Month-1 annual cancel). Couple all four rings read-only inside SQLite View #83 v_ai_micro_saas_saturation_panel using explicit disjoint panel_dimension strata (strictly zero pooled grand mean).",
+    "chosen_option": "(Recommended) Keep P3.12 (src-pew-research-ai-overviews-ctr-2025, Cloudflare Radar, Imperva, Stack Overflow), P10.02 (AppBrain, Apple 2022-2024, Chrome Web Store, Steam), and P11.02 (GAAP CAC payback 26.01 -> 38.26 mo) untouched with zero duplicate canonical URLs (dup_urls === 4 exact). Append independent P11.03 saturation & churn series into software_supply_series: SparkToro x Datos 2024 (58.5% US / 59.7% EU zero-click, 360/374 open-web clicks/1k), Ahrefs (-34.5% Apr 2025 -> -58.0% Feb 2026 Pos-1 CTR), ChartMogul 16-quarter private SaaS ARR growth panel (Q4 2022-Q3 2026: Median 41% -> 12%, Top-25% 138% -> 59%, Bottom-25% +4% -> -14%), ChartMogul 2025 AI-native price-tier GRR/NRR (<$50/mo 23%/32% vs $50-$249/mo 45%/61% vs >$250/mo 70%/85%) & 2026 stage/deal-size benchmarks, and RevenueCat (>400x top-5%/bottom-25% skew, 30% Month-1 annual cancel). Couple all four rings read-only inside SQLite View #83 v_ai_micro_saas_saturation_panel using explicit disjoint panel_dimension strata (strictly zero pooled grand mean).",
+    "rationale": "Coupling P3.12, P10.02, P11.02, and P11.03 inside a read-only SQLite view preserves single-owner URL provenance (dup_urls === 4) while directly triangulating Pew's -46.7% CTR decay against Ahrefs's -34.5% -> -58.0% panel and exposing ChartMogul's central empirical nuance: flat enterprise retention paired with an acute new-customer acquisition drop (-15% to -25%) and severe <$50/mo thin-wrapper churn (23% GRR / 32% NRR).",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/pipeline/src/adapters/ai-micro-saas-oversupply.ts",
+      "packages/cli/src/db-builder.ts",
+      "content/software/ai-micro-saas-oversupply-and-churn.md"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P11.03",
+    "phase": 11,
+    "recorded_at": "2026-12-30T19:35:00.000Z",
+    "question_id": "P11.03-Q4",
+    "topic": "Zero-auth Adapter #84 (ai-micro-saas-oversupply.ts), zero-collision provenance and 0 orgs.yaml edits",
+    "question": "P3.12, P10.02, P10.04, and P10.09-P10.10 already hold earlier Pew, Octoverse 2024-2025, Apple/AppBrain, v0/Lovable, and OpenAlex URLs, while sources.jsonl locks dup_urls === 4 exact and SoftwareSupplySeriesSchema has no org_id foreign key. How should Adapter #84 isolate, pace, and replay its sources?",
+    "options": [
+      "(Recommended) Build zero-auth Adapter #84 (packages/pipeline/src/adapters/ai-micro-saas-oversupply.ts, id: ai-micro-saas-oversupply, providerId: ai-micro-saas-oversupply-sources, ring: 2D, paperId: paper_11, requiredEnvVars: [], optionalEnvVars: [], ADAPTER_REGISTRY: 83 -> 84, providers.yaml: 84 -> 85, p1103- cache slugs, 1 new paper_11 PRISMA log 195 -> 196, 0 orgs.yaml edits since SoftwareSupplySeriesSchema has no org_id FK, 0-diff offline replay). Emit strictly non-bare-root (pathname !== '/'), HTTP-200 SHA-256-verified, zero-collision src-p1103-* metadata_only sources (local_path: null pending Phase 11 Wave 2 phase11-cards.ts), keeping dup_urls === 4 exact across sources.jsonl (explicitly excluding P3.12 Pew, P10.02 Octoverse 2024-2025/Apple/AppBrain, P10.04 announcing-v0-generative-ui & lovable.dev/blog, and Phase 10's W2135785147/W2951692784/W3021774595/W2560464957 OpenAlex works), while adding 5 verified zero-collision OpenAlex CC0-1.0 papers (W2626931015, W2744045543, W2015355316, W2134262660, W2888230425).",
+      "Extend P10.02 software-census-ecosystems.ts, mixing Ring 2C and Ring 2D concerns and risking certified Phase 10 0-diff offline replay drift.",
+      "Insert unreferenced vendor rows into data/registries/orgs.yaml even though software_supply_series carries no org_id foreign key and key stewards (y-combinator, github, vercel, shopify, stripe, lovable-labs, replit) already exist."
+    ],
+    "recommended_option": "(Recommended) Build zero-auth Adapter #84 (packages/pipeline/src/adapters/ai-micro-saas-oversupply.ts, id: ai-micro-saas-oversupply, providerId: ai-micro-saas-oversupply-sources, ring: 2D, paperId: paper_11, requiredEnvVars: [], optionalEnvVars: [], ADAPTER_REGISTRY: 83 -> 84, providers.yaml: 84 -> 85, p1103- cache slugs, 1 new paper_11 PRISMA log 195 -> 196, 0 orgs.yaml edits since SoftwareSupplySeriesSchema has no org_id FK, 0-diff offline replay). Emit strictly non-bare-root (pathname !== '/'), HTTP-200 SHA-256-verified, zero-collision src-p1103-* metadata_only sources (local_path: null pending Phase 11 Wave 2 phase11-cards.ts), keeping dup_urls === 4 exact across sources.jsonl (explicitly excluding P3.12 Pew, P10.02 Octoverse 2024-2025/Apple/AppBrain, P10.04 announcing-v0-generative-ui & lovable.dev/blog, and Phase 10's W2135785147/W2951692784/W3021774595/W2560464957 OpenAlex works), while adding 5 verified zero-collision OpenAlex CC0-1.0 papers (W2626931015, W2744045543, W2015355316, W2134262660, W2888230425).",
+    "chosen_option": "(Recommended) Build zero-auth Adapter #84 (packages/pipeline/src/adapters/ai-micro-saas-oversupply.ts, id: ai-micro-saas-oversupply, providerId: ai-micro-saas-oversupply-sources, ring: 2D, paperId: paper_11, requiredEnvVars: [], optionalEnvVars: [], ADAPTER_REGISTRY: 83 -> 84, providers.yaml: 84 -> 85, p1103- cache slugs, 1 new paper_11 PRISMA log 195 -> 196, 0 orgs.yaml edits since SoftwareSupplySeriesSchema has no org_id FK, 0-diff offline replay). Emit strictly non-bare-root (pathname !== '/'), HTTP-200 SHA-256-verified, zero-collision src-p1103-* metadata_only sources (local_path: null pending Phase 11 Wave 2 phase11-cards.ts), keeping dup_urls === 4 exact across sources.jsonl (explicitly excluding P3.12 Pew, P10.02 Octoverse 2024-2025/Apple/AppBrain, P10.04 announcing-v0-generative-ui & lovable.dev/blog, and Phase 10's W2135785147/W2951692784/W3021774595/W2560464957 OpenAlex works), while adding 5 verified zero-collision OpenAlex CC0-1.0 papers (W2626931015, W2744045543, W2015355316, W2134262660, W2888230425).",
+    "rationale": "A dedicated Ring 2D adapter guarantees 0-diff replay isolation from Phase 10 (P10.02) and explicit 6500ms single-concurrency pacing for GitHub's unauthenticated 10 req/min Search API. Zero-collision URL curation and 5 verified OpenAlex CC0-1.0 additions preserve dup_urls === 4 exact and prepare Wave 2 phase11-cards.ts.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/pipeline/src/adapters/ai-micro-saas-oversupply.ts",
+      "packages/pipeline/src/index.ts",
+      "packages/pipeline/src/rate-limiter.ts",
+      "packages/pipeline/test/ai-micro-saas-oversupply.test.ts",
+      "data/registries/providers.yaml",
+      "data/observations/sources.jsonl",
+      "data/audits/prisma-logs.jsonl"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P11.03",
+    "phase": 11,
+    "recorded_at": "2026-12-30T19:35:00.000Z",
+    "question_id": "P11.03-Q5",
+    "topic": "View #77 upgrade + SQLite View #83 v_ai_micro_saas_saturation_panel, Validator Pass 4cf, dossier and Paper XII Finding #113",
+    "question": "Should P11.03 land only raw supply-series.jsonl appends and defer SQLite coupling, mechanical anti-inflation guards, dossier synthesis, and Paper XII recording to P11.08, or ship all four atomically at P11.03 matching P11.01/P11.02 precedent?",
+    "options": [
+      "(Recommended) Ship all four atomically in Tick 2: (1) upgrade View #77 v_software_supply_series with startup_launch_and_distribution_funnel as the 4th supply_layer and append SQLite View #83 v_ai_micro_saas_saturation_panel (82 -> 83 SQL / 83 -> 84 JSON exports; update pipeline.test.ts:147 -> 84 and lines 291,295 -> 15, 4, zero pooled grand mean); (2) append Validator Pass 4cf after Pass 4ce (6 mechanical guards + negative tests in pipeline.test.ts); (3) author SQLite-anchored dossier content/software/ai-micro-saas-oversupply-and-churn.md (>= 5,500B, academic non-investment-advice notice, launch-velocity census, search/bot funnel collapse coupling P3.12+SparkToro+Ahrefs, ChartMogul/RevenueCat/PH-Graveyard churn & price-tier bifurcation, >= 5 steelmanned counter-evidence pillars, bidirectional 2027-2031 falsification triggers); and (4) append Paper XII Finding #113 (step_id: P11.03, finding_kind: cross_ring_paradox, rings: [2D, 2C, 1B], paper_ids: [paper_11, paper_10, paper_2, paper_12], evidence_tier: E4_EMPIRICAL_FORENSIC, confidence_level: high, strictly src-p1103-* isolated), keep data/synthesis/mechanisms.yaml at partially_observed, and update ATTRIBUTION.md, AGENTS.md §6, and ROADMAP.md (P11.03 [x]).",
+      "Defer View #83, Pass 4cf, and Finding #113 until P11.08, leaving P11.03 supply rows unguarded against composite-key collisions, resource_link_rot mortality inflation, or Cloudflare-403 URL drift.",
+      "Collapse launch velocity, organic-search CTR decay, and thin-wrapper churn into a single pooled grand mean."
+    ],
+    "recommended_option": "(Recommended) Ship all four atomically in Tick 2: (1) upgrade View #77 v_software_supply_series with startup_launch_and_distribution_funnel as the 4th supply_layer and append SQLite View #83 v_ai_micro_saas_saturation_panel (82 -> 83 SQL / 83 -> 84 JSON exports; update pipeline.test.ts:147 -> 84 and lines 291,295 -> 15, 4, zero pooled grand mean); (2) append Validator Pass 4cf after Pass 4ce (6 mechanical guards + negative tests in pipeline.test.ts); (3) author SQLite-anchored dossier content/software/ai-micro-saas-oversupply-and-churn.md (>= 5,500B, academic non-investment-advice notice, launch-velocity census, search/bot funnel collapse coupling P3.12+SparkToro+Ahrefs, ChartMogul/RevenueCat/PH-Graveyard churn & price-tier bifurcation, >= 5 steelmanned counter-evidence pillars, bidirectional 2027-2031 falsification triggers); and (4) append Paper XII Finding #113 (step_id: P11.03, finding_kind: cross_ring_paradox, rings: [2D, 2C, 1B], paper_ids: [paper_11, paper_10, paper_2, paper_12], evidence_tier: E4_EMPIRICAL_FORENSIC, confidence_level: high, strictly src-p1103-* isolated), keep data/synthesis/mechanisms.yaml at partially_observed, and update ATTRIBUTION.md, AGENTS.md §6, and ROADMAP.md (P11.03 [x]).",
+    "chosen_option": "(Recommended) Ship all four atomically in Tick 2: (1) upgrade View #77 v_software_supply_series with startup_launch_and_distribution_funnel as the 4th supply_layer and append SQLite View #83 v_ai_micro_saas_saturation_panel (82 -> 83 SQL / 83 -> 84 JSON exports; update pipeline.test.ts:147 -> 84 and lines 291,295 -> 15, 4, zero pooled grand mean); (2) append Validator Pass 4cf after Pass 4ce (6 mechanical guards + negative tests in pipeline.test.ts); (3) author SQLite-anchored dossier content/software/ai-micro-saas-oversupply-and-churn.md (>= 5,500B, academic non-investment-advice notice, launch-velocity census, search/bot funnel collapse coupling P3.12+SparkToro+Ahrefs, ChartMogul/RevenueCat/PH-Graveyard churn & price-tier bifurcation, >= 5 steelmanned counter-evidence pillars, bidirectional 2027-2031 falsification triggers); and (4) append Paper XII Finding #113 (step_id: P11.03, finding_kind: cross_ring_paradox, rings: [2D, 2C, 1B], paper_ids: [paper_11, paper_10, paper_2, paper_12], evidence_tier: E4_EMPIRICAL_FORENSIC, confidence_level: high, strictly src-p1103-* isolated), keep data/synthesis/mechanisms.yaml at partially_observed, and update ATTRIBUTION.md, AGENTS.md §6, and ROADMAP.md (P11.03 [x]).",
+    "rationale": "Atomic delivery mirrors P11.01 and P11.02, giving P11.04-P11.08 one audited cross-ring SQL view (View #83) that mechanically blocks mortality-metric inflation, Cloudflare-403 drift, weak truncation caveats, and bare-root/duplicate URLs in CI while keeping mechanisms.yaml conservatively at partially_observed.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/cli/src/db-builder.ts",
+      "packages/cli/src/validator.ts",
+      "packages/cli/test/pipeline.test.ts",
+      "content/software/ai-micro-saas-oversupply-and-churn.md",
+      "data/synthesis/findings.jsonl",
+      "ATTRIBUTION.md",
+      "AGENTS.md",
+      "ROADMAP.md"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P11.04",
+    "phase": 11,
+    "recorded_at": "2026-12-30T20:15:30.000Z",
+    "question_id": "P11.04-Q1",
+    "topic": "Scope boundary, 67-table manifest, View #83 preservation and cross-ring prerequisite linking",
+    "question": "P11.04 is an [EVIDENCE] audit targeting data/observations/sources.jsonl and content/software/build-vs-buy-and-incumbent-moats.md. Should it leave the 67-table manifest, SQLite View #83 (83 SQL / 84 JSON views), all prerequisite tables, and mechanisms.yaml untouched while cross-linking live SQLite anchors from P4.24, P10.08, P11.01, P11.02, P11.03, P3.12, and P4.26-P4.27?",
+    "options": [
+      "(Recommended) Keep DATASET_MANIFEST.length === 67 (64/67 populated), packages/cli/src/db-builder.ts (83 SQL / 84 JSON views; pipeline.test.ts:147 === 84), data/registries/orgs.yaml (575), saas_market_panel (679), software_supply_series (1,204), software_product_cohort (296), real_world_rcts (71), security_audits (181), claim_audits (48), post_ai_archetypes (0, reserved strictly for P11.06), and data/synthesis/mechanisms.yaml (10, keeping both Ring 2C->2D loops at partially_observed) byte-untouched. Synthesize live SQLite anchors across P4.24, P10.08, P11.01, P11.02, P11.03, P3.12, and P4.26-P4.27 with pooledBuildVsBuyScore: null.",
+      "Add a 68th canonical table or a new SQLite view for P11.04 substitution cases, churning DATASET_MANIFEST and pipeline.test.ts ahead of P11.06 (post_ai_archetypes).",
+      "Mutate saas_market_panel, claim_audits, or mechanisms.yaml inside P11.04, overlapping P11.01-P11.02, P4.25, and P11.06-P11.08."
+    ],
+    "recommended_option": "(Recommended) Keep DATASET_MANIFEST.length === 67 (64/67 populated), packages/cli/src/db-builder.ts (83 SQL / 84 JSON views; pipeline.test.ts:147 === 84), data/registries/orgs.yaml (575), saas_market_panel (679), software_supply_series (1,204), software_product_cohort (296), real_world_rcts (71), security_audits (181), claim_audits (48), post_ai_archetypes (0, reserved strictly for P11.06), and data/synthesis/mechanisms.yaml (10, keeping both Ring 2C->2D loops at partially_observed) byte-untouched. Synthesize live SQLite anchors across P4.24, P10.08, P11.01, P11.02, P11.03, P3.12, and P4.26-P4.27 with pooledBuildVsBuyScore: null.",
+    "chosen_option": "(Recommended) Keep DATASET_MANIFEST.length === 67 (64/67 populated), packages/cli/src/db-builder.ts (83 SQL / 84 JSON views; pipeline.test.ts:147 === 84), data/registries/orgs.yaml (575), saas_market_panel (679), software_supply_series (1,204), software_product_cohort (296), real_world_rcts (71), security_audits (181), claim_audits (48), post_ai_archetypes (0, reserved strictly for P11.06), and data/synthesis/mechanisms.yaml (10, keeping both Ring 2C->2D loops at partially_observed) byte-untouched. Synthesize live SQLite anchors across P4.24, P10.08, P11.01, P11.02, P11.03, P3.12, and P4.26-P4.27 with pooledBuildVsBuyScore: null.",
+    "rationale": "Every quantitative prerequisite (P4.24 RCTs/CWE, P10.08 55-year compression, P11.01-P11.02 audited public SaaS panels, P11.03 supply/saturation/churn, P3.12 Stack Overflow, P4.26-P4.27 agentic/cyber risks) is already stored in live SQLite views. Keeping the 67-table manifest, 83 SQL views, post_ai_archetypes, and mechanisms.yaml untouched mirrors P10.08 cleanly and prevents premature schema or mechanism drift before P11.06-P11.08.",
+    "reversibility": "easy",
+    "affected_files": [
+      "content/software/build-vs-buy-and-incumbent-moats.md",
+      "packages/cli/src/validator.ts"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P11.04",
+    "phase": 11,
+    "recorded_at": "2026-12-30T20:15:30.000Z",
+    "question_id": "P11.04-Q2",
+    "topic": "Zero-auth Adapter #85 (build-vs-buy-moats.ts), 64 live-verified zero-collision src-p1104-* sources and providers.yaml #86",
+    "question": "Live 2026-12-30/31 probes uncovered Akamai-403 on hhs.gov, 401 on courtlistener.com, empty 6-K cover-page wrappers on Klarna's Q3 2026 filings, 404 on legacy stackoverflow.blog/okta.com/eba.europa.eu slugs, 8 wrong-paper OpenAlex DOI traps, 10 already-canonical duplicate URLs, and OpenAlex ?search= 429 bursts. How should P11.04 ingest its primary evidence reproducibly?",
+    "options": [
+      "(Recommended) Register providers.yaml #86 (build-vs-buy-moats-sources, 85 -> 86, preserve YAML comments) and build zero-auth Adapter #85 (packages/pipeline/src/adapters/build-vs-buy-moats.ts, id: build-vs-buy-moats, providerId: build-vs-buy-moats-sources, ring: 2D, paperId: paper_11, requiredEnvVars: [], optionalEnvVars: [], ADAPTER_REGISTRY: 84 -> 85, p1104- cache slugs under .cache/raw/build-vs-buy-moats/<YYYY-MM-DD>/, 1 paper_11 PRISMA log 196 -> 197, 0 orgs.yaml edits, 0-diff offline replay). Emit strictly 64 live-verified HTTP 200 SHA-256-hashed non-bare-root zero-collision src-p1104-* metadata_only sources (7 SEC EDGAR filings + 17 statutory/regulatory/audit primaries + 8 industry/survey primaries + 32 direct OpenAlex CC0-1.0 works paced >= 250ms / maxConcurrent: 1, 80,151 cumulative live citations; sources: 3,812 -> 3,876, dup_urls === 4 exact, local_path: null pending Wave 2 phase11-cards.ts). Mechanically ban Akamai-403 hhs.gov, 401 courtlistener.com, raw 6-K cover-page wrappers (form6-kxklarnagroupplcxq3n.htm, form6-kxklarnagroupplcxq3f.htm), survey.stackoverflow.co/2025/ai, 8 caught wrong-paper DOI traps, and 10 excluded canonical duplicate URLs.",
+      "Hand-append sources.jsonl without an adapter, breaking repo-wide V02 zero-diff offline replay guarantees.",
+      "Attempt WAF/403 bypass on hhs.gov or auth bypass on courtlistener.com, or ingest 6-K cover-page shells and unverified ?search= OpenAlex hits."
+    ],
+    "recommended_option": "(Recommended) Register providers.yaml #86 (build-vs-buy-moats-sources, 85 -> 86, preserve YAML comments) and build zero-auth Adapter #85 (packages/pipeline/src/adapters/build-vs-buy-moats.ts, id: build-vs-buy-moats, providerId: build-vs-buy-moats-sources, ring: 2D, paperId: paper_11, requiredEnvVars: [], optionalEnvVars: [], ADAPTER_REGISTRY: 84 -> 85, p1104- cache slugs under .cache/raw/build-vs-buy-moats/<YYYY-MM-DD>/, 1 paper_11 PRISMA log 196 -> 197, 0 orgs.yaml edits, 0-diff offline replay). Emit strictly 64 live-verified HTTP 200 SHA-256-hashed non-bare-root zero-collision src-p1104-* metadata_only sources (7 SEC EDGAR filings + 17 statutory/regulatory/audit primaries + 8 industry/survey primaries + 32 direct OpenAlex CC0-1.0 works paced >= 250ms / maxConcurrent: 1, 80,151 cumulative live citations; sources: 3,812 -> 3,876, dup_urls === 4 exact, local_path: null pending Wave 2 phase11-cards.ts). Mechanically ban Akamai-403 hhs.gov, 401 courtlistener.com, raw 6-K cover-page wrappers (form6-kxklarnagroupplcxq3n.htm, form6-kxklarnagroupplcxq3f.htm), survey.stackoverflow.co/2025/ai, 8 caught wrong-paper DOI traps, and 10 excluded canonical duplicate URLs.",
+    "chosen_option": "(Recommended) Register providers.yaml #86 (build-vs-buy-moats-sources, 85 -> 86, preserve YAML comments) and build zero-auth Adapter #85 (packages/pipeline/src/adapters/build-vs-buy-moats.ts, id: build-vs-buy-moats, providerId: build-vs-buy-moats-sources, ring: 2D, paperId: paper_11, requiredEnvVars: [], optionalEnvVars: [], ADAPTER_REGISTRY: 84 -> 85, p1104- cache slugs under .cache/raw/build-vs-buy-moats/<YYYY-MM-DD>/, 1 paper_11 PRISMA log 196 -> 197, 0 orgs.yaml edits, 0-diff offline replay). Emit strictly 64 live-verified HTTP 200 SHA-256-hashed non-bare-root zero-collision src-p1104-* metadata_only sources (7 SEC EDGAR filings + 17 statutory/regulatory/audit primaries + 8 industry/survey primaries + 32 direct OpenAlex CC0-1.0 works paced >= 250ms / maxConcurrent: 1, 80,151 cumulative live citations; sources: 3,812 -> 3,876, dup_urls === 4 exact, local_path: null pending Wave 2 phase11-cards.ts). Mechanically ban Akamai-403 hhs.gov, 401 courtlistener.com, raw 6-K cover-page wrappers (form6-kxklarnagroupplcxq3n.htm, form6-kxklarnagroupplcxq3f.htm), survey.stackoverflow.co/2025/ai, 8 caught wrong-paper DOI traps, and 10 excluded canonical duplicate URLs.",
+    "rationale": "Every single one of the 64 endpoints returned HTTP 200 with 0 collisions against all 3,812 existing sources.jsonl rows and 0 bare-root paths. Replacing Akamai-403 hhs.gov with eCFR 45 CFR Part 164 Subpart C + Federal Register 2024-30983.json and using Klarna's actual 6-K exhibit HTMLs guarantees reproducible, legally clean primary evidence with 0-diff offline replay.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/pipeline/src/adapters/build-vs-buy-moats.ts",
+      "packages/pipeline/src/index.ts",
+      "packages/pipeline/src/rate-limiter.ts",
+      "packages/pipeline/test/build-vs-buy-moats.test.ts",
+      "data/registries/providers.yaml",
+      "data/observations/sources.jsonl",
+      "data/audits/prisma-logs.jsonl"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P11.04",
+    "phase": 11,
+    "recorded_at": "2026-12-30T20:15:30.000Z",
+    "question_id": "P11.04-Q3",
+    "topic": "Forensic four-regime enterprise substitution taxonomy",
+    "question": "Public commentary lumps Chegg's collapse, Klarna's pre-IPO PR announcements, corporate shadow AI, and SAP/Salesforce enterprise ERP durability into a single SaaS replacement story. How should P11.04 stratify enterprise substitution cases without conflating unrelated business models?",
+    "options": [
+      "(Recommended) Enforce a strict 4-regime substitution taxonomy with pooledBuildVsBuyScore: null: (1) Unregulated Knowledge/Q&A Disintermediation (Chegg audited collapse + Chegg v. Google + Stack Overflow -99.32% & OverflowAPI pivot); (2) Pre-IPO SaaS Consolidation & PR-vs-20-F Reality (Klarna -$37M FY24 -> +$4M FY25 CS rebound, -34.9% FTEs, $1.24M rev/emp, zero audited full-ERP replacement); (3) Point-Tool Seat Compression & Shadow-AI Sprawl (ZI/ASAN/DOCU/ChartMogul <$50/mo + Menlo 47%->24% build / 53%->76% buy + Zylo +108%/+393% + IBM 2026); and (4) Core Systems of Record & ERP Gravity (SAP, CRM, NOW, WDAY, VEEV, INTU, CRWD, PLTR).",
+      "Treat Klarna's PR announcements and Chegg's revenue collapse as proof of universal enterprise SaaS replacement across Systems of Record.",
+      "Collapse unregulated B2C homework Q&A, point-tool shadow AI, and regulated ERP systems into a single pooled enterprise replacement score."
+    ],
+    "recommended_option": "(Recommended) Enforce a strict 4-regime substitution taxonomy with pooledBuildVsBuyScore: null: (1) Unregulated Knowledge/Q&A Disintermediation (Chegg audited collapse + Chegg v. Google + Stack Overflow -99.32% & OverflowAPI pivot); (2) Pre-IPO SaaS Consolidation & PR-vs-20-F Reality (Klarna -$37M FY24 -> +$4M FY25 CS rebound, -34.9% FTEs, $1.24M rev/emp, zero audited full-ERP replacement); (3) Point-Tool Seat Compression & Shadow-AI Sprawl (ZI/ASAN/DOCU/ChartMogul <$50/mo + Menlo 47%->24% build / 53%->76% buy + Zylo +108%/+393% + IBM 2026); and (4) Core Systems of Record & ERP Gravity (SAP, CRM, NOW, WDAY, VEEV, INTU, CRWD, PLTR).",
+    "chosen_option": "(Recommended) Enforce a strict 4-regime substitution taxonomy with pooledBuildVsBuyScore: null: (1) Unregulated Knowledge/Q&A Disintermediation (Chegg audited collapse + Chegg v. Google + Stack Overflow -99.32% & OverflowAPI pivot); (2) Pre-IPO SaaS Consolidation & PR-vs-20-F Reality (Klarna -$37M FY24 -> +$4M FY25 CS rebound, -34.9% FTEs, $1.24M rev/emp, zero audited full-ERP replacement); (3) Point-Tool Seat Compression & Shadow-AI Sprawl (ZI/ASAN/DOCU/ChartMogul <$50/mo + Menlo 47%->24% build / 53%->76% buy + Zylo +108%/+393% + IBM 2026); and (4) Core Systems of Record & ERP Gravity (SAP, CRM, NOW, WDAY, VEEV, INTU, CRWD, PLTR).",
+    "rationale": "Comparing Klarna's FY2025 Form 20-F directly against its 2024 press headlines reveals why audited filings must override media narratives: structural disintermediation hits unregulated, static information-lookup layers (Chegg, Stack Overflow), while regulated enterprise buyers overwhelmingly shifted toward buying (53% -> 76% Menlo) once pilot maintenance and security liabilities surfaced.",
+    "reversibility": "easy",
+    "affected_files": [
+      "content/software/build-vs-buy-and-incumbent-moats.md",
+      "data/synthesis/findings.jsonl"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P11.04",
+    "phase": 11,
+    "recorded_at": "2026-12-30T20:15:30.000Z",
+    "question_id": "P11.04-Q4",
+    "topic": "Five incumbent moat pillars vs. six moat-erosion counter-evidence pillars and bidirectional falsification",
+    "question": "How should P11.04 evaluate incumbent defenses (SOC2/HIPAA/FedRAMP, ERP switching costs, audit trails, system-of-record gravity, bundling) symmetrically against real moat-erosion mechanisms without degenerating into either SaaS apologetics or apocalypse hype?",
+    "options": [
+      "(Recommended) Quantify 5 primary-anchored incumbent moat pillars (Compliance/Liability Shield [517 FedRAMP, HIPAA, CMMC 2.0, EU DORA 19 CTPPs, SOX 404/PCAOB AS 2201, SOC 2], ERP/SoR Switching & Migration Hazard [Birmingham Oracle Fusion, Veeva 7-yr migration], Suite Bundling & AI Absorption [EC IP/24/3446 & IP/25/2048, Zylo 92%], Brownfield Maintenance & Verification Debt [METR -18.8%/DORA -7.2%/GitClear 4x/SO 2026 trust wall], and Jevons Bespoke Expansion) balanced against 6 steelmanned moat-erosion counter-evidence pillars (seat compression, AI migration deflation, headless UI disintermediation, FedRAMP 20x/compliance automation, antitrust/portability mandates, and survey/survivorship bias) with 2027-2031 bidirectional falsification triggers and strict non-investment-advice notice.",
+      "Present incumbent moats qualitatively with zero live FedRAMP/DORA/SEC anchors or omit counter-evidence pillars.",
+      "Assume compliance moats are permanently immutable despite FedRAMP 20x, automated compliance, and headless agent disintermediation."
+    ],
+    "recommended_option": "(Recommended) Quantify 5 primary-anchored incumbent moat pillars (Compliance/Liability Shield [517 FedRAMP, HIPAA, CMMC 2.0, EU DORA 19 CTPPs, SOX 404/PCAOB AS 2201, SOC 2], ERP/SoR Switching & Migration Hazard [Birmingham Oracle Fusion, Veeva 7-yr migration], Suite Bundling & AI Absorption [EC IP/24/3446 & IP/25/2048, Zylo 92%], Brownfield Maintenance & Verification Debt [METR -18.8%/DORA -7.2%/GitClear 4x/SO 2026 trust wall], and Jevons Bespoke Expansion) balanced against 6 steelmanned moat-erosion counter-evidence pillars (seat compression, AI migration deflation, headless UI disintermediation, FedRAMP 20x/compliance automation, antitrust/portability mandates, and survey/survivorship bias) with 2027-2031 bidirectional falsification triggers and strict non-investment-advice notice.",
+    "chosen_option": "(Recommended) Quantify 5 primary-anchored incumbent moat pillars (Compliance/Liability Shield [517 FedRAMP, HIPAA, CMMC 2.0, EU DORA 19 CTPPs, SOX 404/PCAOB AS 2201, SOC 2], ERP/SoR Switching & Migration Hazard [Birmingham Oracle Fusion, Veeva 7-yr migration], Suite Bundling & AI Absorption [EC IP/24/3446 & IP/25/2048, Zylo 92%], Brownfield Maintenance & Verification Debt [METR -18.8%/DORA -7.2%/GitClear 4x/SO 2026 trust wall], and Jevons Bespoke Expansion) balanced against 6 steelmanned moat-erosion counter-evidence pillars (seat compression, AI migration deflation, headless UI disintermediation, FedRAMP 20x/compliance automation, antitrust/portability mandates, and survey/survivorship bias) with 2027-2031 bidirectional falsification triggers and strict non-investment-advice notice.",
+    "rationale": "Pairing live GSA FedRAMP Marketplace counts (517 authorized), EU DORA 19 CTPP designations, Birmingham statutory oversight, and Veeva 10-K migration friction against concrete erosion vectors (seat compression, FedRAMP 20x, EC IP/25/2048) satisfies AGENTS.md sections 3-4 bidirectional falsification rigorously.",
+    "reversibility": "easy",
+    "affected_files": [
+      "content/software/build-vs-buy-and-incumbent-moats.md",
+      "data/synthesis/findings.jsonl"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P11.04",
+    "phase": 11,
+    "recorded_at": "2026-12-30T20:15:30.000Z",
+    "question_id": "P11.04-Q5",
+    "topic": "Validator Pass 4cg, Paper XII Finding #114 (strict src-p1104-* isolation) and downstream handoffs",
+    "question": "Should P11.04 land only prose and source rows now and defer validation guards and Paper XII synthesis until P11.08, or ship Pass 4cg, the dossier, and Finding #114 atomically matching P11.01-P11.03 precedent?",
+    "options": [
+      "(Recommended) Ship atomically in Tick 2: Pass 4cg (6 guards + negative tests keeping viewsWritten.length === 84), 9-section dossier (>= 6,500 bytes), Paper XII Finding #114 (cross_ring_paradox, E4_EMPIRICAL_FORENSIC, strictly 64/64 src-p1104-* isolated, 113 -> 114), mechanisms.yaml kept at partially_observed, handoffs to P11.05/P11.06/P11.08/P12.12, and updates to ATTRIBUTION.md, AGENTS.md §6, and ROADMAP.md (P11.04 [x]).",
+      "Defer Pass 4cg and Finding #114 to P11.08, leaving src-p1104-* sources unlinked and unguarded against WAF-403 / cover-wrapper / wrong-DOI regressions.",
+      "Cite src-p1101-*/src-p1102-*/src-p1103-* directly inside Finding #114 source_ids, breaking per-adapter isolation."
+    ],
+    "recommended_option": "(Recommended) Ship atomically in Tick 2: Pass 4cg (6 guards + negative tests keeping viewsWritten.length === 84), 9-section dossier (>= 6,500 bytes), Paper XII Finding #114 (cross_ring_paradox, E4_EMPIRICAL_FORENSIC, strictly 64/64 src-p1104-* isolated, 113 -> 114), mechanisms.yaml kept at partially_observed, handoffs to P11.05/P11.06/P11.08/P12.12, and updates to ATTRIBUTION.md, AGENTS.md §6, and ROADMAP.md (P11.04 [x]).",
+    "chosen_option": "(Recommended) Ship atomically in Tick 2: Pass 4cg (6 guards + negative tests keeping viewsWritten.length === 84), 9-section dossier (>= 6,500 bytes), Paper XII Finding #114 (cross_ring_paradox, E4_EMPIRICAL_FORENSIC, strictly 64/64 src-p1104-* isolated, 113 -> 114), mechanisms.yaml kept at partially_observed, handoffs to P11.05/P11.06/P11.08/P12.12, and updates to ATTRIBUTION.md, AGENTS.md §6, and ROADMAP.md (P11.04 [x]).",
+    "rationale": "Atomic delivery mirrors P10.08 and P11.01-P11.03, enforcing 100% citation linkage, banned-host/wrapper/DOI blocks, non-investment-advice hygiene, and FAIR portability immediately in CI while isolating Finding #114 strictly to src-p1104-*.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/cli/src/validator.ts",
+      "packages/cli/test/pipeline.test.ts",
+      "content/software/build-vs-buy-and-incumbent-moats.md",
+      "data/synthesis/findings.jsonl",
+      "ATTRIBUTION.md",
+      "AGENTS.md",
+      "ROADMAP.md"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P11.05",
+    "phase": 11,
+    "recorded_at": "2026-12-30T20:57:00.000Z",
+    "question_id": "P11.05-Q1",
+    "topic": "Scope boundary, locked 67-table manifest, View #83 preservation and cross-ring prerequisite linking",
+    "question": "P11.05 is an [EVIDENCE] audit targeting data/observations/sources.jsonl and content/software/local-first-sovereign-software-resurgence.md. Should it leave the 67-table manifest, SQLite View #83 (83 SQL / 84 JSON views), all prerequisite tables, orgs.yaml, post_ai_archetypes, and mechanisms.yaml byte-untouched while cross-linking live SQLite anchors from P2.09, P2.14, P4.28, P7.04, P10.05, P10.06, P10.07, P10.09, and P11.01-P11.04?",
+    "options": [
+      "(Recommended) Keep DATASET_MANIFEST.length === 67 (64/67 populated), packages/cli/src/db-builder.ts (83 SQL / 84 JSON views; pipeline.test.ts:147 === 84), data/registries/orgs.yaml (575), saas_market_panel (679), software_supply_series (1,204), software_product_cohort (296), post_ai_archetypes (0, strictly reserved for P11.06), and data/synthesis/mechanisms.yaml (10, keeping both Ring 2C->2D loops at partially_observed) byte-untouched. Cross-link live SQLite quantitative anchors across P2.09, P2.14, P4.28, P7.04, P10.05, P10.06, P10.07, P10.09, and P11.01-P11.04 with pooledSovereignResurgenceScore: null.",
+      "Add a 68th canonical table or a new SQLite view for local-first/open-core/sovereign-AI products, churning DATASET_MANIFEST and pipeline.test.ts ahead of P11.06 (post_ai_archetypes).",
+      "Mutate software_product_cohort, software_supply_series, saas_market_panel, or mechanisms.yaml inside P11.05, overlapping certified Phase 10 tables and P11.06-P11.08."
+    ],
+    "recommended_option": "(Recommended) Keep DATASET_MANIFEST.length === 67 (64/67 populated), packages/cli/src/db-builder.ts (83 SQL / 84 JSON views; pipeline.test.ts:147 === 84), data/registries/orgs.yaml (575), saas_market_panel (679), software_supply_series (1,204), software_product_cohort (296), post_ai_archetypes (0, strictly reserved for P11.06), and data/synthesis/mechanisms.yaml (10, keeping both Ring 2C->2D loops at partially_observed) byte-untouched. Cross-link live SQLite quantitative anchors across P2.09, P2.14, P4.28, P7.04, P10.05, P10.06, P10.07, P10.09, and P11.01-P11.04 with pooledSovereignResurgenceScore: null.",
+    "chosen_option": "(Recommended) Keep DATASET_MANIFEST.length === 67 (64/67 populated), packages/cli/src/db-builder.ts (83 SQL / 84 JSON views; pipeline.test.ts:147 === 84), data/registries/orgs.yaml (575), saas_market_panel (679), software_supply_series (1,204), software_product_cohort (296), post_ai_archetypes (0, strictly reserved for P11.06), and data/synthesis/mechanisms.yaml (10, keeping both Ring 2C->2D loops at partially_observed) byte-untouched. Cross-link live SQLite quantitative anchors across P2.09, P2.14, P4.28, P7.04, P10.05, P10.06, P10.07, P10.09, and P11.01-P11.04 with pooledSovereignResurgenceScore: null.",
+    "rationale": "Mirroring P10.08 and P11.04, every longitudinal cohort, revocation event, proliferation-lag, ARC-AGI, and open-weight pricing table already resides in live SQLite. Preserving the 67-table manifest, 83 SQL views, post_ai_archetypes (0), and mechanisms.yaml (partially_observed) avoids premature schema churn before P11.06 scores all 9 archetypes (including local_first_sovereign_owned and open_core_protocol_runtime).",
+    "reversibility": "easy",
+    "affected_files": [
+      "content/software/local-first-sovereign-software-resurgence.md",
+      "packages/cli/src/validator.ts"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P11.05",
+    "phase": 11,
+    "recorded_at": "2026-12-30T20:57:00.000Z",
+    "question_id": "P11.05-Q2",
+    "topic": "Zero-auth Adapter #86 (local-first-sovereign-resurgence.ts), 81 live-verified zero-collision src-p1105-* sources and providers.yaml #87",
+    "question": "Live 2026-12-30/31 probes uncovered HTTP 403 WAF on blender.org/about/license/, a 152B meta-refresh stub on inkandswitch.com/local-first/, bare-root fsl.software/ and fizzy.do/, a wrong press-release slug (ir.amd.com/.../1231/), 7 wrong-paper OpenAlex DOI traps, 18 already-canonical OpenAlex duplicates, and GitHub unauthenticated 60 req/hr rate limits. How should P11.05 ingest its primary evidence deterministically?",
+    "options": [
+      "(Recommended) Register providers.yaml #87 (local-first-sovereign-resurgence-sources, 86 -> 87, preserve YAML comments) and build zero-auth Adapter #86 (packages/pipeline/src/adapters/local-first-sovereign-resurgence.ts, id: 'local-first-sovereign-resurgence', providerId: 'local-first-sovereign-resurgence-sources', ring: '2D', paperId: 'paper_11', requiredEnvVars: [], optionalEnvVars: [], ADAPTER_REGISTRY: 85 -> 86, p1105- cache slugs under .cache/raw/local-first-sovereign-resurgence/<YYYY-MM-DD>/, 1 paper_11 PRISMA log 197 -> 198, 0 orgs.yaml edits, 0-diff offline replay). Emit strictly 81 live-verified HTTP 200 SHA-256-hashed non-bare-root zero-collision src-p1105-* metadata_only sources (15 GitHub REST API repo telemetry endpoints paced 300ms/1-concurrent + 34 primary architecture/licensing/pricing/self-hosting/consumer-hardware docs + 32 direct OpenAlex CC0-1.0 works paced 250ms/1-concurrent = 54,078 cumulative live citations; sources: 3,876 -> 3,957, dup_urls === 4 exact, local_path: null pending Wave 2 phase11-cards.ts). Mechanically ban blender.org/about/license, inkandswitch.com/local-first/ stub, ir.amd.com/news-events/press-releases/detail/1231/, bare-root fsl.software/ and fizzy.do/, all 7 caught wrong-paper DOIs, and all excluded canonical duplicate URLs.",
+      "Append sources.jsonl manually without a registered adapter, breaking repo-wide V02 zero-diff offline replay invariants.",
+      "Scrape GitHub HTML or bypass WAF 403 on blender.org/about/license/, or ingest unverified ?search= OpenAlex results."
+    ],
+    "recommended_option": "(Recommended) Register providers.yaml #87 (local-first-sovereign-resurgence-sources, 86 -> 87, preserve YAML comments) and build zero-auth Adapter #86 (packages/pipeline/src/adapters/local-first-sovereign-resurgence.ts, id: 'local-first-sovereign-resurgence', providerId: 'local-first-sovereign-resurgence-sources', ring: '2D', paperId: 'paper_11', requiredEnvVars: [], optionalEnvVars: [], ADAPTER_REGISTRY: 85 -> 86, p1105- cache slugs under .cache/raw/local-first-sovereign-resurgence/<YYYY-MM-DD>/, 1 paper_11 PRISMA log 197 -> 198, 0 orgs.yaml edits, 0-diff offline replay). Emit strictly 81 live-verified HTTP 200 SHA-256-hashed non-bare-root zero-collision src-p1105-* metadata_only sources (15 GitHub REST API repo telemetry endpoints paced 300ms/1-concurrent + 34 primary architecture/licensing/pricing/self-hosting/consumer-hardware docs + 32 direct OpenAlex CC0-1.0 works paced 250ms/1-concurrent = 54,078 cumulative live citations; sources: 3,876 -> 3,957, dup_urls === 4 exact, local_path: null pending Wave 2 phase11-cards.ts). Mechanically ban blender.org/about/license, inkandswitch.com/local-first/ stub, ir.amd.com/news-events/press-releases/detail/1231/, bare-root fsl.software/ and fizzy.do/, all 7 caught wrong-paper DOIs, and all excluded canonical duplicate URLs.",
+    "chosen_option": "(Recommended) Register providers.yaml #87 (local-first-sovereign-resurgence-sources, 86 -> 87, preserve YAML comments) and build zero-auth Adapter #86 (packages/pipeline/src/adapters/local-first-sovereign-resurgence.ts, id: 'local-first-sovereign-resurgence', providerId: 'local-first-sovereign-resurgence-sources', ring: '2D', paperId: 'paper_11', requiredEnvVars: [], optionalEnvVars: [], ADAPTER_REGISTRY: 85 -> 86, p1105- cache slugs under .cache/raw/local-first-sovereign-resurgence/<YYYY-MM-DD>/, 1 paper_11 PRISMA log 197 -> 198, 0 orgs.yaml edits, 0-diff offline replay). Emit strictly 81 live-verified HTTP 200 SHA-256-hashed non-bare-root zero-collision src-p1105-* metadata_only sources (15 GitHub REST API repo telemetry endpoints paced 300ms/1-concurrent + 34 primary architecture/licensing/pricing/self-hosting/consumer-hardware docs + 32 direct OpenAlex CC0-1.0 works paced 250ms/1-concurrent = 54,078 cumulative live citations; sources: 3,876 -> 3,957, dup_urls === 4 exact, local_path: null pending Wave 2 phase11-cards.ts). Mechanically ban blender.org/about/license, inkandswitch.com/local-first/ stub, ir.amd.com/news-events/press-releases/detail/1231/, bare-root fsl.software/ and fizzy.do/, all 7 caught wrong-paper DOIs, and all excluded canonical duplicate URLs.",
+    "rationale": "All 81 endpoints returned HTTP 200 with 0 collisions against 3,876 canonical sources and 0 bare-root paths. Bounding GitHub API requests to 15 deterministic repo JSONs (<= 25% of the unauthenticated 60/hr quota) and caching under .cache/raw/ guarantees clean 0-diff offline replay while extracting exact live star, fork, and SPDX license telemetry.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/pipeline/src/adapters/local-first-sovereign-resurgence.ts",
+      "packages/pipeline/src/index.ts",
+      "packages/pipeline/src/rate-limiter.ts",
+      "packages/pipeline/test/local-first-sovereign-resurgence.test.ts",
+      "data/registries/providers.yaml",
+      "data/observations/sources.jsonl",
+      "data/audits/prisma-logs.jsonl"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P11.05",
+    "phase": 11,
+    "recorded_at": "2026-12-30T20:57:00.000Z",
+    "question_id": "P11.05-Q3",
+    "topic": "Four-pillar sovereign-software and ownership-backlash stratification (zero scalar pooling)",
+    "question": "Public narratives conflate plain-text note apps (Obsidian), source-available workflow engines (n8n), cloud-monetized open-core backends (Supabase), perpetual binary tools (ONCE, REAPER, JetBrains), and local LLM runners (Ollama, llama.cpp) into a single post-cloud resurgence wave. How should P11.05 stratify ownership-backlash traction without conflating radically different legal, architectural, and unit-economic regimes?",
+    "options": [
+      "(Recommended) Stratify into 4 distinct non-pooled empirical pillars (pooledSovereignResurgenceScore: null), explicitly separating data sovereignty, license sovereignty (OSI vs fair-code vs proprietary), and compute/execution sovereignty: (1) Local-First and CRDT Sync Architectures (Ink & Switch, Automerge, Yjs, ElectricSQL, Linear, Figma, SQLite, Logseq, Anytype); (2) Perpetual / One-Time and Fallback Licenses (37signals ONCE Writebook/Campfire + $10M+ Cloud Exit + Kamal, Obsidian File-Over-App, REAPER $60/$225, Blender Fund, JetBrains Perpetual Fallback contrasted against JetBrains AI cloud quotas and Canva All-New Affinity account-tethered freemium shift); (3) Self-Hosted Open-Core Stacks and License-Switch Dynamics (Coolify Apache-2.0 vs n8n $180M/$2.5B fair-code Community/SUL vs Supabase Apache-2.0 with explicit Docker self-hosting feature exclusions vs PocketBase/Nextcloud and OSI OSD/Fair Source/FSL-1.1, cross-linked to P10.05 Redis->Valkey->AGPLv3 and HashiCorp->OpenTofu); and (4) Consumer-Hardware Sovereign AI and Local Open Weights (Ollama 192k stars + Cloud Models paradox, llama.cpp 141k, vLLM 100k, MLX 30k, Open WebUI 163k, LM Studio proprietary terms, OSI OSAID 1.0, Apple M3 Ultra/RTX 5090/DGX Spark/Ryzen AI Max+ 395 coupled quantitatively to P2.09 ARC-AGI, P2.14 3-stage proliferation lag, P4.28 openness envelopes, and P7.04 8.77x-40.32x API compression and 5/8 L2->L1 retreat).",
+      "Collapse all four categories into a single composite Sovereign Resurgence Index or treat GitHub stars alone as proof of revenue displacement of cloud SaaS.",
+      "Treat source-available (n8n, Anytype, FSL) and proprietary local apps (Obsidian, LM Studio, Affinity) as equivalent to OSI-permissive open source (Coolify, llama.cpp, PocketBase)."
+    ],
+    "recommended_option": "(Recommended) Stratify into 4 distinct non-pooled empirical pillars (pooledSovereignResurgenceScore: null), explicitly separating data sovereignty, license sovereignty (OSI vs fair-code vs proprietary), and compute/execution sovereignty: (1) Local-First and CRDT Sync Architectures (Ink & Switch, Automerge, Yjs, ElectricSQL, Linear, Figma, SQLite, Logseq, Anytype); (2) Perpetual / One-Time and Fallback Licenses (37signals ONCE Writebook/Campfire + $10M+ Cloud Exit + Kamal, Obsidian File-Over-App, REAPER $60/$225, Blender Fund, JetBrains Perpetual Fallback contrasted against JetBrains AI cloud quotas and Canva All-New Affinity account-tethered freemium shift); (3) Self-Hosted Open-Core Stacks and License-Switch Dynamics (Coolify Apache-2.0 vs n8n $180M/$2.5B fair-code Community/SUL vs Supabase Apache-2.0 with explicit Docker self-hosting feature exclusions vs PocketBase/Nextcloud and OSI OSD/Fair Source/FSL-1.1, cross-linked to P10.05 Redis->Valkey->AGPLv3 and HashiCorp->OpenTofu); and (4) Consumer-Hardware Sovereign AI and Local Open Weights (Ollama 192k stars + Cloud Models paradox, llama.cpp 141k, vLLM 100k, MLX 30k, Open WebUI 163k, LM Studio proprietary terms, OSI OSAID 1.0, Apple M3 Ultra/RTX 5090/DGX Spark/Ryzen AI Max+ 395 coupled quantitatively to P2.09 ARC-AGI, P2.14 3-stage proliferation lag, P4.28 openness envelopes, and P7.04 8.77x-40.32x API compression and 5/8 L2->L1 retreat).",
+    "chosen_option": "(Recommended) Stratify into 4 distinct non-pooled empirical pillars (pooledSovereignResurgenceScore: null), explicitly separating data sovereignty, license sovereignty (OSI vs fair-code vs proprietary), and compute/execution sovereignty: (1) Local-First and CRDT Sync Architectures (Ink & Switch, Automerge, Yjs, ElectricSQL, Linear, Figma, SQLite, Logseq, Anytype); (2) Perpetual / One-Time and Fallback Licenses (37signals ONCE Writebook/Campfire + $10M+ Cloud Exit + Kamal, Obsidian File-Over-App, REAPER $60/$225, Blender Fund, JetBrains Perpetual Fallback contrasted against JetBrains AI cloud quotas and Canva All-New Affinity account-tethered freemium shift); (3) Self-Hosted Open-Core Stacks and License-Switch Dynamics (Coolify Apache-2.0 vs n8n $180M/$2.5B fair-code Community/SUL vs Supabase Apache-2.0 with explicit Docker self-hosting feature exclusions vs PocketBase/Nextcloud and OSI OSD/Fair Source/FSL-1.1, cross-linked to P10.05 Redis->Valkey->AGPLv3 and HashiCorp->OpenTofu); and (4) Consumer-Hardware Sovereign AI and Local Open Weights (Ollama 192k stars + Cloud Models paradox, llama.cpp 141k, vLLM 100k, MLX 30k, Open WebUI 163k, LM Studio proprietary terms, OSI OSAID 1.0, Apple M3 Ultra/RTX 5090/DGX Spark/Ryzen AI Max+ 395 coupled quantitatively to P2.09 ARC-AGI, P2.14 3-stage proliferation lag, P4.28 openness envelopes, and P7.04 8.77x-40.32x API compression and 5/8 L2->L1 retreat).",
+    "rationale": "Disentangling data, license, and compute sovereignty exposes the defining empirical paradox of 2025-2026: developer/prosumer demand for local-first and self-hosted tools is surging (>1M combined GitHub stars across the audited stack), yet the exact moment a product crosses into multi-user enterprise sync/compliance (Supabase cloud-only PITR/branching/SOC2) or frontier AI inference COGS (Ollama Cloud Models, JetBrains AI quotas, Canva Pro AI in Affinity), recurring cloud monetization reasserts itself.",
+    "reversibility": "easy",
+    "affected_files": [
+      "content/software/local-first-sovereign-software-resurgence.md",
+      "data/synthesis/findings.jsonl"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P11.05",
+    "phase": 11,
+    "recorded_at": "2026-12-30T20:57:00.000Z",
+    "question_id": "P11.05-Q4",
+    "topic": "Economic and physical ceiling quantification vs. six steelmanned counter-evidence pillars and bidirectional falsification",
+    "question": "How should P11.05 evaluate the structural ceilings of local-first, perpetual, self-hosted, and local-AI models symmetrically against their strongest tailwinds without falling into either sovereign-tech romanticism or cloud determinism?",
+    "options": [
+      "(Recommended) Derive explicit roofline memory-bandwidth and TCO physics (tok/s <= BW / (active_params * bytes_per_param): 800 GB/s M3 Ultra vs 256 GB/s Strix Halo vs 1.79 TB/s RTX 5090 against 32GB VRAM ceiling and P2.05/P7.04 $0.15-$0.60/M cloud APIs) alongside six steelmanned counter-evidence / economic-limit pillars: (1) Frontier Capability and OOD Wall (0 permissive/consumer models at ECI 160+, -16.17/-18.50 2026-Q4 ECI gap, P2.09 ARC-AGI-3 83.88 pp open-weight drop, 5/8 L2->L1 retreat); (2) AI Inference COGS vs. Perpetual Pricing Incompatibility (Ollama Cloud, JetBrains AI quotas, Canva Pro AI add-ons); (3) Local-First Enterprise Governance and CRDT Limits (RBAC revocation, tombstone/memory overhead, cross-client schema migrations, SOC 2/HIPAA/eDiscovery audit trails); (4) Self-Hosting DevOps Tax and Open-Core Feature Gating (Ops/CVE/backup cost + Supabase cloud-exclusive PITR/branching/Management API + n8n fair-code restrictions + Overney 2020 OSS donation scarcity); (5) Memory-Bandwidth Roofline and Utilization Break-Even Trap (low-utilization local hardware amortization + quantization degradation vs commodity cloud inference); and (6) Star-Count Inflation and Survivorship Bias (P10.09 0/126 cloud->offline reversals and 6/42 2022-2026 offline launches). Anchor explicit 2027-2031 bidirectional falsification triggers and strict non-investment-advice framing.",
+      "Celebrate GitHub star growth and 37signals cloud-exit savings without modeling memory-bandwidth physics, quantization degradation, DevOps TCO, or cloud-monetization reversion (Ollama/JetBrains/Affinity/Supabase).",
+      "Dismiss local-first and sovereign AI outright as irrelevant niches despite 68k-216k star traction, $2.5B/$10B valuations, 12.2 mo ECI 155 consumer-hardware lag, and P10.07 ownership backlash."
+    ],
+    "recommended_option": "(Recommended) Derive explicit roofline memory-bandwidth and TCO physics (tok/s <= BW / (active_params * bytes_per_param): 800 GB/s M3 Ultra vs 256 GB/s Strix Halo vs 1.79 TB/s RTX 5090 against 32GB VRAM ceiling and P2.05/P7.04 $0.15-$0.60/M cloud APIs) alongside six steelmanned counter-evidence / economic-limit pillars: (1) Frontier Capability and OOD Wall (0 permissive/consumer models at ECI 160+, -16.17/-18.50 2026-Q4 ECI gap, P2.09 ARC-AGI-3 83.88 pp open-weight drop, 5/8 L2->L1 retreat); (2) AI Inference COGS vs. Perpetual Pricing Incompatibility (Ollama Cloud, JetBrains AI quotas, Canva Pro AI add-ons); (3) Local-First Enterprise Governance and CRDT Limits (RBAC revocation, tombstone/memory overhead, cross-client schema migrations, SOC 2/HIPAA/eDiscovery audit trails); (4) Self-Hosting DevOps Tax and Open-Core Feature Gating (Ops/CVE/backup cost + Supabase cloud-exclusive PITR/branching/Management API + n8n fair-code restrictions + Overney 2020 OSS donation scarcity); (5) Memory-Bandwidth Roofline and Utilization Break-Even Trap (low-utilization local hardware amortization + quantization degradation vs commodity cloud inference); and (6) Star-Count Inflation and Survivorship Bias (P10.09 0/126 cloud->offline reversals and 6/42 2022-2026 offline launches). Anchor explicit 2027-2031 bidirectional falsification triggers and strict non-investment-advice framing.",
+    "chosen_option": "(Recommended) Derive explicit roofline memory-bandwidth and TCO physics (tok/s <= BW / (active_params * bytes_per_param): 800 GB/s M3 Ultra vs 256 GB/s Strix Halo vs 1.79 TB/s RTX 5090 against 32GB VRAM ceiling and P2.05/P7.04 $0.15-$0.60/M cloud APIs) alongside six steelmanned counter-evidence / economic-limit pillars: (1) Frontier Capability and OOD Wall (0 permissive/consumer models at ECI 160+, -16.17/-18.50 2026-Q4 ECI gap, P2.09 ARC-AGI-3 83.88 pp open-weight drop, 5/8 L2->L1 retreat); (2) AI Inference COGS vs. Perpetual Pricing Incompatibility (Ollama Cloud, JetBrains AI quotas, Canva Pro AI add-ons); (3) Local-First Enterprise Governance and CRDT Limits (RBAC revocation, tombstone/memory overhead, cross-client schema migrations, SOC 2/HIPAA/eDiscovery audit trails); (4) Self-Hosting DevOps Tax and Open-Core Feature Gating (Ops/CVE/backup cost + Supabase cloud-exclusive PITR/branching/Management API + n8n fair-code restrictions + Overney 2020 OSS donation scarcity); (5) Memory-Bandwidth Roofline and Utilization Break-Even Trap (low-utilization local hardware amortization + quantization degradation vs commodity cloud inference); and (6) Star-Count Inflation and Survivorship Bias (P10.09 0/126 cloud->offline reversals and 6/42 2022-2026 offline launches). Anchor explicit 2027-2031 bidirectional falsification triggers and strict non-investment-advice framing.",
+    "rationale": "Grounding the economic boundary in Roofline physics (Williams 2009), quantization trade-offs (Huang 2024, Frantar 2023, Lin 2023), OSS funding realities (Overney 2020), and live counter-cases (Ollama Cloud, JetBrains AI, Canva Affinity, Supabase self-hosting gaps) directly honors AGENTS.md sections 3-4 bidirectional falsification and supplies calibrated inputs for P11.06 archetype scoring.",
+    "reversibility": "easy",
+    "affected_files": [
+      "content/software/local-first-sovereign-software-resurgence.md",
+      "data/synthesis/findings.jsonl"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P11.05",
+    "phase": 11,
+    "recorded_at": "2026-12-30T20:57:00.000Z",
+    "question_id": "P11.05-Q5",
+    "topic": "Validator Pass 4ch, Paper XII Finding #115 (strict src-p1105-* isolation) and downstream handoffs",
+    "question": "Should P11.05 land Pass 4ch, the 9-section dossier, and Paper XII Finding #115 atomically matching P11.01-P11.04 precedent, or defer validation and synthesis until P11.06/P11.08?",
+    "options": [
+      "(Recommended) Ship all four atomically in Tick 2: (1) append Validator Pass 4ch after Pass 4cg (6 mechanical guards + negative tests in packages/cli/test/pipeline.test.ts keeping viewsWritten.length === 84); (2) author 9-section SQLite-anchored dossier content/software/local-first-sovereign-software-resurgence.md (>= 6,500 bytes); (3) append Paper XII Finding #115 (finding_id: 'find-ownership-backlash-sovereign-stack-resurgence-and-cloud-reversion-limits-2026', step_id: 'P11.05', finding_kind: 'cross_ring_paradox', rings: ['2D', '2C', '1A', '3'], paper_ids: ['paper_11', 'paper_10', 'paper_1', 'paper_4', 'paper_12'], evidence_tier: 'E4_EMPIRICAL_FORENSIC', confidence_level: 'high', strictly 81/81 src-p1105-* isolated; synthesis_findings: 114 -> 115); and (4) keep data/synthesis/mechanisms.yaml at partially_observed, hand off cleanly to P11.06, P11.07, P11.08, and P11.09, and update ATTRIBUTION.md, AGENTS.md §6, and ROADMAP.md (P11.05 [x]).",
+      "Defer Pass 4ch and Finding #115 until P11.08, leaving 81 src-p1105-* sources unlinked and unguarded against WAF-403 / stub / wrong-DOI regressions.",
+      "Mix src-p1005-* or src-p704-* IDs into Finding #115 source_ids, breaking per-adapter source isolation."
+    ],
+    "recommended_option": "(Recommended) Ship all four atomically in Tick 2: (1) append Validator Pass 4ch after Pass 4cg (6 mechanical guards + negative tests in packages/cli/test/pipeline.test.ts keeping viewsWritten.length === 84); (2) author 9-section SQLite-anchored dossier content/software/local-first-sovereign-software-resurgence.md (>= 6,500 bytes); (3) append Paper XII Finding #115 (finding_id: 'find-ownership-backlash-sovereign-stack-resurgence-and-cloud-reversion-limits-2026', step_id: 'P11.05', finding_kind: 'cross_ring_paradox', rings: ['2D', '2C', '1A', '3'], paper_ids: ['paper_11', 'paper_10', 'paper_1', 'paper_4', 'paper_12'], evidence_tier: 'E4_EMPIRICAL_FORENSIC', confidence_level: 'high', strictly 81/81 src-p1105-* isolated; synthesis_findings: 114 -> 115); and (4) keep data/synthesis/mechanisms.yaml at partially_observed, hand off cleanly to P11.06, P11.07, P11.08, and P11.09, and update ATTRIBUTION.md, AGENTS.md §6, and ROADMAP.md (P11.05 [x]).",
+    "chosen_option": "(Recommended) Ship all four atomically in Tick 2: (1) append Validator Pass 4ch after Pass 4cg (6 mechanical guards + negative tests in packages/cli/test/pipeline.test.ts keeping viewsWritten.length === 84); (2) author 9-section SQLite-anchored dossier content/software/local-first-sovereign-software-resurgence.md (>= 6,500 bytes); (3) append Paper XII Finding #115 (finding_id: 'find-ownership-backlash-sovereign-stack-resurgence-and-cloud-reversion-limits-2026', step_id: 'P11.05', finding_kind: 'cross_ring_paradox', rings: ['2D', '2C', '1A', '3'], paper_ids: ['paper_11', 'paper_10', 'paper_1', 'paper_4', 'paper_12'], evidence_tier: 'E4_EMPIRICAL_FORENSIC', confidence_level: 'high', strictly 81/81 src-p1105-* isolated; synthesis_findings: 114 -> 115); and (4) keep data/synthesis/mechanisms.yaml at partially_observed, hand off cleanly to P11.06, P11.07, P11.08, and P11.09, and update ATTRIBUTION.md, AGENTS.md §6, and ROADMAP.md (P11.05 [x]).",
+    "rationale": "Atomic delivery replicates P10.08 and P11.01-P11.04, mechanically locking 100% src-p1105-* citation linkage, banned WAF-403/stub/wrong-DOI hygiene, non-investment-advice compliance, and FAIR portability in CI while isolating Finding #115 cleanly to src-p1105-*.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/cli/src/validator.ts",
+      "packages/cli/test/pipeline.test.ts",
+      "content/software/local-first-sovereign-software-resurgence.md",
+      "data/synthesis/findings.jsonl",
+      "ATTRIBUTION.md",
+      "AGENTS.md",
+      "ROADMAP.md"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P11.06",
+    "phase": 11,
+    "recorded_at": "2026-12-30T21:55:21.733Z",
+    "question_id": "P11.06-Q1",
+    "topic": "Schema reuse, populated table advancement (64/67 -> 65/67), View #84 v_post_ai_archetypes and mechanisms.yaml preservation",
+    "question": "Should P11.06 reuse the existing .strict() PostAiProductArchetypeSchema and add SQLite View #84 v_post_ai_archetypes while holding data/synthesis/mechanisms.yaml at partially_observed, or defer View #84 / promote mechanisms prematurely?",
+    "options": [
+      "(Recommended) Reuse .strict() PostAiProductArchetypeSchema and DATASET_MANIFEST === 67 without schema mutation; populate data/software/post-ai-archetypes.yaml (0 -> 9 rows, lifting populated tables 64/67 -> 65/67 & Parquet 64 -> 65); add SQLite View #84 v_post_ai_archetypes in packages/cli/src/db-builder.ts (83 -> 84 SQL / 84 -> 85 JSON exports; updating pipeline.test.ts:147 84 -> 85 with View #84 assertions) exposing code_insulation_1_5 = (6 - code_commoditization_exposure_1_5), live software_product_cohort analog survival counts (analog_count, active_or_acquired_analog_count, non_survivor_analog_count, offline_perpetual_analog_count), linked_ring_count, linked_blocker_count, source_count, and zero hardcoded composite grand mean (pooledArchetypeScore: null); keep orgs.yaml (575), saas_market_panel (679), software_supply_series (1,204), software_product_cohort (296), and data/synthesis/mechanisms.yaml (10, both Ring 2C->2D loops at partially_observed, verified backward-safe under Pass 4cc & phase10-inventory.ts) byte-untouched until P11.08 / Phase 11 Wave 3.",
+      "Defer View #84 until P11.08, leaving post_ai_archetypes without a static JSON view for P11.07 and Lens 13.",
+      "Promote mechanisms.yaml to empirically_observed inside P11.06 ahead of P11.07-P11.08 equilibrium modeling and Phase 11 Wave 3 convergence."
+    ],
+    "recommended_option": "(Recommended) Reuse .strict() PostAiProductArchetypeSchema and DATASET_MANIFEST === 67 without schema mutation; populate data/software/post-ai-archetypes.yaml (0 -> 9 rows, lifting populated tables 64/67 -> 65/67 & Parquet 64 -> 65); add SQLite View #84 v_post_ai_archetypes in packages/cli/src/db-builder.ts (83 -> 84 SQL / 84 -> 85 JSON exports; updating pipeline.test.ts:147 84 -> 85 with View #84 assertions) exposing code_insulation_1_5 = (6 - code_commoditization_exposure_1_5), live software_product_cohort analog survival counts (analog_count, active_or_acquired_analog_count, non_survivor_analog_count, offline_perpetual_analog_count), linked_ring_count, linked_blocker_count, source_count, and zero hardcoded composite grand mean (pooledArchetypeScore: null); keep orgs.yaml (575), saas_market_panel (679), software_supply_series (1,204), software_product_cohort (296), and data/synthesis/mechanisms.yaml (10, both Ring 2C->2D loops at partially_observed, verified backward-safe under Pass 4cc & phase10-inventory.ts) byte-untouched until P11.08 / Phase 11 Wave 3.",
+    "chosen_option": "(Recommended) Reuse .strict() PostAiProductArchetypeSchema and DATASET_MANIFEST === 67 without schema mutation; populate data/software/post-ai-archetypes.yaml (0 -> 9 rows, lifting populated tables 64/67 -> 65/67 & Parquet 64 -> 65); add SQLite View #84 v_post_ai_archetypes in packages/cli/src/db-builder.ts (83 -> 84 SQL / 84 -> 85 JSON exports; updating pipeline.test.ts:147 84 -> 85 with View #84 assertions) exposing code_insulation_1_5 = (6 - code_commoditization_exposure_1_5), live software_product_cohort analog survival counts (analog_count, active_or_acquired_analog_count, non_survivor_analog_count, offline_perpetual_analog_count), linked_ring_count, linked_blocker_count, source_count, and zero hardcoded composite grand mean (pooledArchetypeScore: null); keep orgs.yaml (575), saas_market_panel (679), software_supply_series (1,204), software_product_cohort (296), and data/synthesis/mechanisms.yaml (10, both Ring 2C->2D loops at partially_observed, verified backward-safe under Pass 4cc & phase10-inventory.ts) byte-untouched until P11.08 / Phase 11 Wave 3.",
+    "rationale": "PostAiProductArchetypeSchema already captures every field required by P11.06 and SPEC.md section 9.8 with .strict() enforcement. Adding View #84 now gives P11.07, P11.08, and Lens 13 a clean, dynamically joined cohort-survival surface with zero scalar grand-mean leakage, while deferring mechanisms.yaml promotion keeps causal-loop status aligned with full Ring 2D completion in P11.08 / Wave 3.",
+    "reversibility": "easy",
+    "affected_files": [
+      "data/software/post-ai-archetypes.yaml",
+      "packages/cli/src/db-builder.ts",
+      "packages/cli/test/pipeline.test.ts"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P11.06",
+    "phase": 11,
+    "recorded_at": "2026-12-30T21:55:21.733Z",
+    "question_id": "P11.06-Q2",
+    "topic": "Zero-auth Adapter #87 (post-ai-archetypes.ts), 67 live-verified zero-collision src-p1106-* sources and providers.yaml #88",
+    "question": "Should P11.06 register a deterministic zero-auth adapter (#87) emitting 9 archetypes alongside 67 live-verified HTTP 200 src-p1106-* sources (SEC 10-Ks, regulatory/architecture/pricing primaries, and OpenAlex CC0-1.0 works), or hand-author post-ai-archetypes.yaml without an adapter / reuse only src-p1101..p1105?",
+    "options": [
+      "(Recommended) Register providers.yaml #88 (post-ai-archetypes-sources, 87 -> 88, preserve YAML comments) and build zero-auth Adapter #87 (packages/pipeline/src/adapters/post-ai-archetypes.ts, id: 'post-ai-archetypes', providerId: 'post-ai-archetypes-sources', ring: '2D', paperId: 'paper_11', requiredEnvVars: [], optionalEnvVars: [], ADAPTER_REGISTRY: 86 -> 87, p1106- cache slugs under .cache/raw/post-ai-archetypes/<YYYY-MM-DD>/, 1 paper_11 PRISMA log 198 -> 199, 0 orgs.yaml edits, 0-diff offline replay) emitting 9 post_ai_archetypes rows (1:1 across all 9 PostAiArchetypeClassSchema classes) and 67 live-verified HTTP 200 SHA-256-hashed non-bare-root zero-collision src-p1106-* metadata_only sources (3 SEC EDGAR FY2025 10-K filings [Reddit, Airbnb, Shopify, paced 350ms/1-concurrent without Range headers] + 31 primary docs + 33 direct OpenAlex CC0-1.0 works paced 250ms/1-concurrent = 292,204 live cites, mean 8,854.7; sources: 3,957 -> 4,024, dup_urls === 4 exact, local_path: null pending Phase 11 Wave 2 phase11-cards.ts), mechanically banning WAF-403 servicenow.com, 823B airbnb.com/aircover, bare-root investors.adyen.com/, SI-rebranded FDA AI/ML list, wrong FR 2024-21208.json, 4 wrong-paper DOIs, 6 dead 404s, and all 35 canonical duplicates.",
+      "Hand-author post-ai-archetypes.yaml directly without a registered adapter, breaking the repo-wide V02 zero-diff offline replay invariant.",
+      "Reuse existing src-p1101..p1105 source IDs exclusively without adding primary economic and regulatory literature for transaction rails, regulated liability, hardware coupling, and reputation markets."
+    ],
+    "recommended_option": "(Recommended) Register providers.yaml #88 (post-ai-archetypes-sources, 87 -> 88, preserve YAML comments) and build zero-auth Adapter #87 (packages/pipeline/src/adapters/post-ai-archetypes.ts, id: 'post-ai-archetypes', providerId: 'post-ai-archetypes-sources', ring: '2D', paperId: 'paper_11', requiredEnvVars: [], optionalEnvVars: [], ADAPTER_REGISTRY: 86 -> 87, p1106- cache slugs under .cache/raw/post-ai-archetypes/<YYYY-MM-DD>/, 1 paper_11 PRISMA log 198 -> 199, 0 orgs.yaml edits, 0-diff offline replay) emitting 9 post_ai_archetypes rows (1:1 across all 9 PostAiArchetypeClassSchema classes) and 67 live-verified HTTP 200 SHA-256-hashed non-bare-root zero-collision src-p1106-* metadata_only sources (3 SEC EDGAR FY2025 10-K filings [Reddit, Airbnb, Shopify, paced 350ms/1-concurrent without Range headers] + 31 primary docs + 33 direct OpenAlex CC0-1.0 works paced 250ms/1-concurrent = 292,204 live cites, mean 8,854.7; sources: 3,957 -> 4,024, dup_urls === 4 exact, local_path: null pending Phase 11 Wave 2 phase11-cards.ts), mechanically banning WAF-403 servicenow.com, 823B airbnb.com/aircover, bare-root investors.adyen.com/, SI-rebranded FDA AI/ML list, wrong FR 2024-21208.json, 4 wrong-paper DOIs, 6 dead 404s, and all 35 canonical duplicates.",
+    "chosen_option": "(Recommended) Register providers.yaml #88 (post-ai-archetypes-sources, 87 -> 88, preserve YAML comments) and build zero-auth Adapter #87 (packages/pipeline/src/adapters/post-ai-archetypes.ts, id: 'post-ai-archetypes', providerId: 'post-ai-archetypes-sources', ring: '2D', paperId: 'paper_11', requiredEnvVars: [], optionalEnvVars: [], ADAPTER_REGISTRY: 86 -> 87, p1106- cache slugs under .cache/raw/post-ai-archetypes/<YYYY-MM-DD>/, 1 paper_11 PRISMA log 198 -> 199, 0 orgs.yaml edits, 0-diff offline replay) emitting 9 post_ai_archetypes rows (1:1 across all 9 PostAiArchetypeClassSchema classes) and 67 live-verified HTTP 200 SHA-256-hashed non-bare-root zero-collision src-p1106-* metadata_only sources (3 SEC EDGAR FY2025 10-K filings [Reddit, Airbnb, Shopify, paced 350ms/1-concurrent without Range headers] + 31 primary docs + 33 direct OpenAlex CC0-1.0 works paced 250ms/1-concurrent = 292,204 live cites, mean 8,854.7; sources: 3,957 -> 4,024, dup_urls === 4 exact, local_path: null pending Phase 11 Wave 2 phase11-cards.ts), mechanically banning WAF-403 servicenow.com, 823B airbnb.com/aircover, bare-root investors.adyen.com/, SI-rebranded FDA AI/ML list, wrong FR 2024-21208.json, 4 wrong-paper DOIs, 6 dead 404s, and all 35 canonical duplicates.",
+    "rationale": "Every single archetype introduced beyond P11.01-P11.05 (two-sided reputation networks, embedded payment rails, FDA/TPRM/PCI liability barriers, RBV/dynamic-capabilities moat theory, and agency-theory outcome contracting) requires primary peer-reviewed and filing-level grounding. All 67 endpoints were verified live HTTP 200 with 0 collisions against 3,957 canonical sources and 0 bare-root paths, ensuring clean 0-diff offline replay.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/pipeline/src/adapters/post-ai-archetypes.ts",
+      "packages/pipeline/src/index.ts",
+      "packages/pipeline/src/rate-limiter.ts",
+      "packages/pipeline/test/post-ai-archetypes.test.ts",
+      "data/registries/providers.yaml",
+      "data/software/post-ai-archetypes.yaml",
+      "data/observations/sources.jsonl",
+      "data/audits/prisma-logs.jsonl"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P11.06",
+    "phase": 11,
+    "recorded_at": "2026-12-30T21:55:21.733Z",
+    "question_id": "P11.06-Q3",
+    "topic": "Calibrated 1-5 ordinal scoring rubric, polarity inversion and zero scalar pooling (pooledArchetypeScore: null)",
+    "question": "How should the four 1-5 ordinal scoring axes — including code_commoditization_exposure_1_5 whose polarity is inverted relative to the other three axes — be calibrated and exposed without fabricating a single arbitrary composite winner?",
+    "options": [
+      "(Recommended) Ground every 1-5 score in live SQLite baselines across P5.08, P8.05, P9.05, P10.09, and P11.01-P11.05; explicitly track the inverted polarity of code_commoditization_exposure_1_5 (5 = worst exposure) via code_insulation_1_5 = (6 - code_commoditization_exposure_1_5) in View #84 v_post_ai_archetypes; enforce pooledArchetypeScore: null (deferring weight-vector sensitivity rankings to P11.08 analyze:saas-apocalypse and Lens 13 sliders); span all 3/3 target_horizon_window values (5 in 2026_2028, 3 in 2028_2031, 1 in 2030_2035); preserve genuine multi-axis trade-offs (no universal winner: e.g., high-moat rails/SoRs score 2 on ownership-backlash resilience while high-sovereignty local-first scores 3 on code exposure and non-code moat), with thin_ai_wrapper_crud_control (is_negative_control: true, [5, 1, 1, 1]) as the strictly dominated empirical control.",
+      "Hardcode an equal-weighted composite scalar rank in post_ai_archetypes or View #84, violating zero-scalar-pooling discipline and preempting P11.08 sensitivity analysis.",
+      "Score code_commoditization_exposure_1_5 positively (5 = insulated), contradicting the field name and breaking downstream consumers."
+    ],
+    "recommended_option": "(Recommended) Ground every 1-5 score in live SQLite baselines across P5.08, P8.05, P9.05, P10.09, and P11.01-P11.05; explicitly track the inverted polarity of code_commoditization_exposure_1_5 (5 = worst exposure) via code_insulation_1_5 = (6 - code_commoditization_exposure_1_5) in View #84 v_post_ai_archetypes; enforce pooledArchetypeScore: null (deferring weight-vector sensitivity rankings to P11.08 analyze:saas-apocalypse and Lens 13 sliders); span all 3/3 target_horizon_window values (5 in 2026_2028, 3 in 2028_2031, 1 in 2030_2035); preserve genuine multi-axis trade-offs (no universal winner: e.g., high-moat rails/SoRs score 2 on ownership-backlash resilience while high-sovereignty local-first scores 3 on code exposure and non-code moat), with thin_ai_wrapper_crud_control (is_negative_control: true, [5, 1, 1, 1]) as the strictly dominated empirical control.",
+    "chosen_option": "(Recommended) Ground every 1-5 score in live SQLite baselines across P5.08, P8.05, P9.05, P10.09, and P11.01-P11.05; explicitly track the inverted polarity of code_commoditization_exposure_1_5 (5 = worst exposure) via code_insulation_1_5 = (6 - code_commoditization_exposure_1_5) in View #84 v_post_ai_archetypes; enforce pooledArchetypeScore: null (deferring weight-vector sensitivity rankings to P11.08 analyze:saas-apocalypse and Lens 13 sliders); span all 3/3 target_horizon_window values (5 in 2026_2028, 3 in 2028_2031, 1 in 2030_2035); preserve genuine multi-axis trade-offs (no universal winner: e.g., high-moat rails/SoRs score 2 on ownership-backlash resilience while high-sovereignty local-first scores 3 on code exposure and non-code moat), with thin_ai_wrapper_crud_control (is_negative_control: true, [5, 1, 1, 1]) as the strictly dominated empirical control.",
+    "rationale": "Preserving multi-axis ordinal profiles without a hardcoded grand mean enforces AGENTS.md non-pooling discipline across Rings 2B-3D, highlights the core trade-off between moat durability / CAC defensibility and digital-ownership sovereignty, and lets P11.08 and Lens 13 test explicit preference weight vectors transparently while flagging code_commoditization_exposure_1_5's inverted polarity mechanically.",
+    "reversibility": "easy",
+    "affected_files": [
+      "data/software/post-ai-archetypes.yaml",
+      "packages/cli/src/db-builder.ts",
+      "content/software/post-ai-product-archetype-matrix.md"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P11.06",
+    "phase": 11,
+    "recorded_at": "2026-12-30T21:55:21.733Z",
+    "question_id": "P11.06-Q4",
+    "topic": "Anti-survivorship balanced empirical analogs (54 cohort links), cross-ring blocker coupling (12/13), six counter-evidence pillars and bidirectional falsification",
+    "question": "How should empirical_analog_product_ids and linked_blocker_ids be selected to defeat survivorship bias and couple Ring 2D rigorously to upstream rings?",
+    "options": [
+      "(Recommended) Anchor 54 unique verified software_product_cohort IDs (6 per archetype across all 4 segments, 0 duplicates) where every single archetype (9/9) pairs surviving (active/acquired) products with >= 1 non-survivor (failed_bankrupt, sunset, or zombie), and the negative control includes 1 active peer (stackblitz-bolt-new) alongside 5 zombie/sunset/failed wrappers to avoid 100% outcome-selection bias; couple 12/13 canonical blockers and 10 distinct rings (1A, 1B, 2, 2B, 2C, 2D, 3, 3C, 3D, 4); enforce mandatory steelmanned_failure_mode, bull_confirmation_trigger, and bear_falsification_trigger on every row plus 6 steelmanned counter-evidence pillars and strict academic non-investment-advice framing in the dossier.",
+      "Cite only surviving flagship winners (Stripe, Salesforce, Obsidian, Palantir) as historical analogs, violating AGENTS.md section 4 anti-survivorship rules.",
+      "Leave empirical_analog_product_ids or linked_blocker_ids sparse or empty and defer blocker linkage to P11.08."
+    ],
+    "recommended_option": "(Recommended) Anchor 54 unique verified software_product_cohort IDs (6 per archetype across all 4 segments, 0 duplicates) where every single archetype (9/9) pairs surviving (active/acquired) products with >= 1 non-survivor (failed_bankrupt, sunset, or zombie), and the negative control includes 1 active peer (stackblitz-bolt-new) alongside 5 zombie/sunset/failed wrappers to avoid 100% outcome-selection bias; couple 12/13 canonical blockers and 10 distinct rings (1A, 1B, 2, 2B, 2C, 2D, 3, 3C, 3D, 4); enforce mandatory steelmanned_failure_mode, bull_confirmation_trigger, and bear_falsification_trigger on every row plus 6 steelmanned counter-evidence pillars and strict academic non-investment-advice framing in the dossier.",
+    "chosen_option": "(Recommended) Anchor 54 unique verified software_product_cohort IDs (6 per archetype across all 4 segments, 0 duplicates) where every single archetype (9/9) pairs surviving (active/acquired) products with >= 1 non-survivor (failed_bankrupt, sunset, or zombie), and the negative control includes 1 active peer (stackblitz-bolt-new) alongside 5 zombie/sunset/failed wrappers to avoid 100% outcome-selection bias; couple 12/13 canonical blockers and 10 distinct rings (1A, 1B, 2, 2B, 2C, 2D, 3, 3C, 3D, 4); enforce mandatory steelmanned_failure_mode, bull_confirmation_trigger, and bear_falsification_trigger on every row plus 6 steelmanned counter-evidence pillars and strict academic non-investment-advice framing in the dossier.",
+    "rationale": "Pairing winners and failures inside every single archetype — e.g., stripe-payments/shopify-commerce alongside fast-checkout/convoy-freight/groupon-deals, and okta-identity/cadence-virtuoso alongside synapse-baas/forward-carepods — mechanically prevents pick-the-survivor storytelling and demonstrates that even strong structural moats fail via unit-economics burn, compliance collapse, or platform shifts.",
+    "reversibility": "easy",
+    "affected_files": [
+      "data/software/post-ai-archetypes.yaml",
+      "content/software/post-ai-product-archetype-matrix.md",
+      "data/synthesis/findings.jsonl"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P11.06",
+    "phase": 11,
+    "recorded_at": "2026-12-30T21:55:21.733Z",
+    "question_id": "P11.06-Q5",
+    "topic": "Validator Pass 4ci, Paper XII Finding #116 (strict src-p1106-* isolation) and downstream handoffs",
+    "question": "Should P11.06 land Validator Pass 4ci, the 9-section dossier, and Paper XII Finding #116 atomically matching P11.01-P11.05 precedent, or defer validation and synthesis until P11.08?",
+    "options": [
+      "(Recommended) Ship atomically in Tick 2 matching P11.01-P11.05 precedent: (1) append Validator Pass 4ci after Pass 4ch (6 mechanical guards + negative tests in packages/cli/test/pipeline.test.ts + View #84 assertion at viewsWritten.length === 85); (2) author 9-section SQLite-anchored dossier content/software/post-ai-product-archetype-matrix.md (>= 7,500 bytes); (3) append Paper XII Finding #116 (finding_id: 'find-post-ai-product-archetype-matrix-non-code-moat-vs-ownership-tradeoff-2026', step_id: 'P11.06', finding_kind: 'cross_ring_paradox', rings: ['2D', '2C', '2B', '3C', '3D', '1A'], paper_ids: ['paper_11', 'paper_10', 'paper_6', 'paper_8', 'paper_9', 'paper_12'], evidence_tier: 'E4_EMPIRICAL_FORENSIC', confidence_level: 'high', strictly 67/67 src-p1106-* isolated; synthesis_findings: 115 -> 116); and (4) keep mechanisms.yaml untouched at partially_observed, hand off cleanly to P11.07-P11.09, P12.12, and Lens 13, and update ATTRIBUTION.md, AGENTS.md §6, and ROADMAP.md (P11.06 [x]).",
+      "Defer Pass 4ci and Finding #116 until P11.08, leaving post_ai_archetypes and 67 src-p1106-* sources unguarded against WAF-403 / stub / wrong-DOI / survivorship regressions.",
+      "Mix src-p1101..p1105 IDs into Finding #116 source_ids, breaking per-adapter source isolation."
+    ],
+    "recommended_option": "(Recommended) Ship atomically in Tick 2 matching P11.01-P11.05 precedent: (1) append Validator Pass 4ci after Pass 4ch (6 mechanical guards + negative tests in packages/cli/test/pipeline.test.ts + View #84 assertion at viewsWritten.length === 85); (2) author 9-section SQLite-anchored dossier content/software/post-ai-product-archetype-matrix.md (>= 7,500 bytes); (3) append Paper XII Finding #116 (finding_id: 'find-post-ai-product-archetype-matrix-non-code-moat-vs-ownership-tradeoff-2026', step_id: 'P11.06', finding_kind: 'cross_ring_paradox', rings: ['2D', '2C', '2B', '3C', '3D', '1A'], paper_ids: ['paper_11', 'paper_10', 'paper_6', 'paper_8', 'paper_9', 'paper_12'], evidence_tier: 'E4_EMPIRICAL_FORENSIC', confidence_level: 'high', strictly 67/67 src-p1106-* isolated; synthesis_findings: 115 -> 116); and (4) keep mechanisms.yaml untouched at partially_observed, hand off cleanly to P11.07-P11.09, P12.12, and Lens 13, and update ATTRIBUTION.md, AGENTS.md §6, and ROADMAP.md (P11.06 [x]).",
+    "chosen_option": "(Recommended) Ship atomically in Tick 2 matching P11.01-P11.05 precedent: (1) append Validator Pass 4ci after Pass 4ch (6 mechanical guards + negative tests in packages/cli/test/pipeline.test.ts + View #84 assertion at viewsWritten.length === 85); (2) author 9-section SQLite-anchored dossier content/software/post-ai-product-archetype-matrix.md (>= 7,500 bytes); (3) append Paper XII Finding #116 (finding_id: 'find-post-ai-product-archetype-matrix-non-code-moat-vs-ownership-tradeoff-2026', step_id: 'P11.06', finding_kind: 'cross_ring_paradox', rings: ['2D', '2C', '2B', '3C', '3D', '1A'], paper_ids: ['paper_11', 'paper_10', 'paper_6', 'paper_8', 'paper_9', 'paper_12'], evidence_tier: 'E4_EMPIRICAL_FORENSIC', confidence_level: 'high', strictly 67/67 src-p1106-* isolated; synthesis_findings: 115 -> 116); and (4) keep mechanisms.yaml untouched at partially_observed, hand off cleanly to P11.07-P11.09, P12.12, and Lens 13, and update ATTRIBUTION.md, AGENTS.md §6, and ROADMAP.md (P11.06 [x]).",
+    "rationale": "Atomic delivery mirrors P11.01-P11.05, mechanically enforcing archetype bijection, single negative-control dominance, balanced non-survivor analogs, 100% src-p1106-* citation isolation, banned WAF/stub/FR/DOI hygiene, non-investment-advice compliance, and FAIR portability inside CI.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/cli/src/validator.ts",
+      "packages/cli/test/pipeline.test.ts",
+      "content/software/post-ai-product-archetype-matrix.md",
+      "data/synthesis/findings.jsonl",
+      "ATTRIBUTION.md",
+      "AGENTS.md",
+      "ROADMAP.md"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P11.07",
+    "phase": 11,
+    "recorded_at": "2026-12-30T22:38:16.555Z",
+    "question_id": "P11.07-Q1",
+    "topic": "Scope boundary, 67-table manifest (65/67 populated), View #84 preservation and zero scalar pooling (pooledPlatformTimingScore: null)",
+    "question": "P11.07 is an [EVIDENCE] step targeting content/software/build-now-for-2030-timing-framework.md and data/synthesis/findings.jsonl. Should it leave the 67-table manifest (65/67 populated), SQLite View #84 (84 SQL / 85 JSON exports), orgs.yaml, post_ai_archetypes, blockers.yaml, forecasts.jsonl, and mechanisms.yaml byte-untouched while enforcing pooledPlatformTimingScore: null?",
+    "options": [
+      "(Recommended) Keep DATASET_MANIFEST.length === 67 (65/67 populated), packages/cli/src/db-builder.ts (84 SQL / 85 JSON views; pipeline.test.ts:147 === 85), orgs.yaml (575), post_ai_archetypes (9), saas_market_panel (679), software_supply_series (1,204), software_product_cohort (296), blockers.yaml (13), forecasts.jsonl (143), and mechanisms.yaml (10, partially_observed) byte-untouched; cross-link live SQLite anchors across all 7 prerequisites (P2.09, P4.27, P4.30, P5.08, P8.02, P10.07, P11.06) plus macro/regime baselines with pooledPlatformTimingScore: null.",
+      "Add a 68th canonical table or View #85 for timing windows, churning DATASET_MANIFEST ahead of P11.08 (analyze:saas-apocalypse) and P11.09.",
+      "Mutate post_ai_archetypes.yaml horizon windows or mechanisms.yaml inside P11.07, overlapping certified P11.06 / P11.08 boundaries."
+    ],
+    "recommended_option": "(Recommended) Keep DATASET_MANIFEST.length === 67 (65/67 populated), packages/cli/src/db-builder.ts (84 SQL / 85 JSON views; pipeline.test.ts:147 === 85), orgs.yaml (575), post_ai_archetypes (9), saas_market_panel (679), software_supply_series (1,204), software_product_cohort (296), blockers.yaml (13), forecasts.jsonl (143), and mechanisms.yaml (10, partially_observed) byte-untouched; cross-link live SQLite anchors across all 7 prerequisites (P2.09, P4.27, P4.30, P5.08, P8.02, P10.07, P11.06) plus macro/regime baselines with pooledPlatformTimingScore: null.",
+    "chosen_option": "(Recommended) Keep DATASET_MANIFEST.length === 67 (65/67 populated), packages/cli/src/db-builder.ts (84 SQL / 85 JSON views; pipeline.test.ts:147 === 85), orgs.yaml (575), post_ai_archetypes (9), saas_market_panel (679), software_supply_series (1,204), software_product_cohort (296), blockers.yaml (13), forecasts.jsonl (143), and mechanisms.yaml (10, partially_observed) byte-untouched; cross-link live SQLite anchors across all 7 prerequisites (P2.09, P4.27, P4.30, P5.08, P8.02, P10.07, P11.06) plus macro/regime baselines with pooledPlatformTimingScore: null.",
+    "rationale": "Mirroring P11.04 and P11.05, every empirical archetype, survival cohort, bottleneck, and pre-registered 2027-2035 unlock probability already lives inside live SQLite. Preserving DATASET_MANIFEST === 67, View #84, post_ai_archetypes (9), and mechanisms.yaml (partially_observed) prevents premature schema churn right before P11.08 equilibrium modeling and P11.09 forecast registration.",
+    "reversibility": "easy",
+    "affected_files": [
+      "content/software/build-now-for-2030-timing-framework.md",
+      "packages/cli/src/validator.ts",
+      "data/synthesis/findings.jsonl"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P11.07",
+    "phase": 11,
+    "recorded_at": "2026-12-30T22:38:16.555Z",
+    "question_id": "P11.07-Q2",
+    "topic": "Zero-auth Adapter #88 (platform-timing-framework.ts), 67 live-verified zero-collision src-p1107-* sources and providers.yaml #89",
+    "question": "Live 2026-12-30/31 probes uncovered WAF-403 blocks on fcc.gov and iso.org, SI-rebranded nist.gov/caisi/caissi, EUR-Lex 202/0B, commission.europa.eu 429, homepage-redirect media.ford.com, wrong-post pytorch.org/blog/pytorch-foundation/, ?bc=HL Salesforce redirect, rate-limited api.github.com, 6 dead 404 URLs, 12 wrong-paper DOI traps, and 37 already-canonical URLs (29 OpenAlex + 8 primary/SEC). How should P11.07 ingest its timing literature, historical platform dates, casualty filings, and statutory clocks?",
+    "options": [
+      "(Recommended) Register providers.yaml #89 (platform-timing-framework-sources, 88 -> 89, preserve YAML comments) and build zero-auth Adapter #88 (packages/pipeline/src/adapters/platform-timing-framework.ts, ADAPTER_REGISTRY: 87 -> 88, p1107- cache slugs, 1 paper_11 PRISMA log 200 -> 201, 0 orgs.yaml edits, 0-diff offline replay) emitting 67 live-verified HTTP 200 SHA-256 non-bare-root zero-collision src-p1107-* metadata_only sources (3 SEC EDGAR filings [Workday FY2026 10-K, Uber FY2025 10-K, Ford Q3 2022 10-Q] + 29 primary platform/casualty/statutory/edge docs + 35 direct OpenAlex CC0-1.0 works 1957-2018 = 115,194 live citations, mean 3,291.3; sources: 4,024 -> 4,091, dup_urls === 4 exact, local_path: null pending Wave 2 phase11-cards.ts), mechanically banning WAF-403 fcc.gov & iso.org, SI-rebranded nist.gov/caisi/caissi, EUR-Lex 202/0B, commission.europa.eu 429, homepage-redirect media.ford.com, wrong-post pytorch.org/blog/pytorch-foundation/, ?bc=HL Salesforce redirect, rate-limited api.github.com, 6 dead 404s, 12 caught wrong-paper DOIs, and 37 excluded canonical URLs.",
+      "Write content/software/build-now-for-2030-timing-framework.md without an adapter or new primary sources, leaving timing theory and historical platform/casualty dates uncited in sources.jsonl and breaking P11.04/P11.05 V02 offline-replay parity.",
+      "Use unauthenticated api.github.com or OpenAlex ?filter=/?search= queries, triggering HTTP 403/429 instability during live refresh."
+    ],
+    "recommended_option": "(Recommended) Register providers.yaml #89 (platform-timing-framework-sources, 88 -> 89, preserve YAML comments) and build zero-auth Adapter #88 (packages/pipeline/src/adapters/platform-timing-framework.ts, ADAPTER_REGISTRY: 87 -> 88, p1107- cache slugs, 1 paper_11 PRISMA log 200 -> 201, 0 orgs.yaml edits, 0-diff offline replay) emitting 67 live-verified HTTP 200 SHA-256 non-bare-root zero-collision src-p1107-* metadata_only sources (3 SEC EDGAR filings [Workday FY2026 10-K, Uber FY2025 10-K, Ford Q3 2022 10-Q] + 29 primary platform/casualty/statutory/edge docs + 35 direct OpenAlex CC0-1.0 works 1957-2018 = 115,194 live citations, mean 3,291.3; sources: 4,024 -> 4,091, dup_urls === 4 exact, local_path: null pending Wave 2 phase11-cards.ts), mechanically banning WAF-403 fcc.gov & iso.org, SI-rebranded nist.gov/caisi/caissi, EUR-Lex 202/0B, commission.europa.eu 429, homepage-redirect media.ford.com, wrong-post pytorch.org/blog/pytorch-foundation/, ?bc=HL Salesforce redirect, rate-limited api.github.com, 6 dead 404s, 12 caught wrong-paper DOIs, and 37 excluded canonical URLs.",
+    "chosen_option": "(Recommended) Register providers.yaml #89 (platform-timing-framework-sources, 88 -> 89, preserve YAML comments) and build zero-auth Adapter #88 (packages/pipeline/src/adapters/platform-timing-framework.ts, ADAPTER_REGISTRY: 87 -> 88, p1107- cache slugs, 1 paper_11 PRISMA log 200 -> 201, 0 orgs.yaml edits, 0-diff offline replay) emitting 67 live-verified HTTP 200 SHA-256 non-bare-root zero-collision src-p1107-* metadata_only sources (3 SEC EDGAR filings [Workday FY2026 10-K, Uber FY2025 10-K, Ford Q3 2022 10-Q] + 29 primary platform/casualty/statutory/edge docs + 35 direct OpenAlex CC0-1.0 works 1957-2018 = 115,194 live citations, mean 3,291.3; sources: 4,024 -> 4,091, dup_urls === 4 exact, local_path: null pending Wave 2 phase11-cards.ts), mechanically banning WAF-403 fcc.gov & iso.org, SI-rebranded nist.gov/caisi/caissi, EUR-Lex 202/0B, commission.europa.eu 429, homepage-redirect media.ford.com, wrong-post pytorch.org/blog/pytorch-foundation/, ?bc=HL Salesforce redirect, rate-limited api.github.com, 6 dead 404s, 12 caught wrong-paper DOIs, and 37 excluded canonical URLs.",
+    "rationale": "Every timing mechanism (Golder & Tellis 1993, Adner & Kapoor 2016, McDonald & Siegel 1986, Dixit 1989, Ewens, Nanda & Rhodes-Kropf 2018) and historical pre-inflection date (AWS S3 2006, iPhone 2007, App Store 2008, LTE Rel-8, TensorFlow 2015, Copilot 2021-2022, Kite / OnLive / Google Glass Wayback id_ captures, Ford Q3 2022 Argo AI $2.7B impairment) requires direct, SHA-256-anchored, zero-collision provenance. All 67 URLs verified live HTTP 200 with 0 collisions against 4,024 canonical sources and 0 bare-root paths.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/pipeline/src/adapters/platform-timing-framework.ts",
+      "packages/pipeline/src/index.ts",
+      "packages/pipeline/src/rate-limiter.ts",
+      "packages/pipeline/test/platform-timing-framework.test.ts",
+      "data/registries/providers.yaml",
+      "data/observations/sources.jsonl",
+      "data/audits/prisma-logs.jsonl"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P11.07",
+    "phase": 11,
+    "recorded_at": "2026-12-30T22:38:16.555Z",
+    "question_id": "P11.07-Q3",
+    "topic": "Balanced three-wave historical calibration (2006->2012 Cloud, 2008->2014 Mobile, 2016->2022 Dev-AI) and 3-gate real-options readiness rule",
+    "question": "How should P11.07 extract generalizable timing rules from 2006->2012 cloud, 2008->2014 mobile, and 2016->2022 dev-AI without succumbing to pioneer-winner survivorship bias or arbitrary composite scoring?",
+    "options": [
+      "(Recommended) Pair every historical 4-6 year pre-inflection build window with BOTH surviving platform winners (Workday/Shopify/Twilio/Okta/Datadog/Stripe; Airbnb/Uber/WhatsApp/Instagram/Strava; Hugging Face/TensorFlow/GitHub Copilot) AND empirically documented premature casualties (Google Wave, OnLive, RethinkDB, Heroku PaaS squeeze; Foursquare, Google Glass Explorer, CyanogenMod, Quibi; Kite shut down 2022-11-16 14 days before ChatGPT, IBM Watson Health 2022 divestiture, Argo AI $2.7B Ford Q3 2022 impairment, Olive AI, Humane AI Pin), formalizing a non-pooled 3-Gate Real-Options Ecosystem-Bottleneck Readiness Rule (Adner & Kapoor 2016 x McDonald & Siegel 1986 x Dixit 1989 x Golder & Tellis 1993 x Ewens, Nanda & Rhodes-Kropf 2018): (1) Bottleneck unlock probability by T_inflect, (2) Capital-efficiency / runway survivability through a 2027-2029 Regime E CapEx digestion shock, and (3) Non-fast-followable time-compression asset accumulation (Dierickx & Cool 1989).",
+      "Cite only surviving decacorns (AWS, Uber, Stripe, Cursor), inducing severe survivorship bias (AGENTS.md §4 violation) and falsely implying early entry always dominates.",
+      "Collapse timing decisions into a single composite Build-Now Timing Score (0-100), violating zero-scalar-pooling discipline and hiding irreversible burn-rate vs. unlock-delay trade-offs."
+    ],
+    "recommended_option": "(Recommended) Pair every historical 4-6 year pre-inflection build window with BOTH surviving platform winners (Workday/Shopify/Twilio/Okta/Datadog/Stripe; Airbnb/Uber/WhatsApp/Instagram/Strava; Hugging Face/TensorFlow/GitHub Copilot) AND empirically documented premature casualties (Google Wave, OnLive, RethinkDB, Heroku PaaS squeeze; Foursquare, Google Glass Explorer, CyanogenMod, Quibi; Kite shut down 2022-11-16 14 days before ChatGPT, IBM Watson Health 2022 divestiture, Argo AI $2.7B Ford Q3 2022 impairment, Olive AI, Humane AI Pin), formalizing a non-pooled 3-Gate Real-Options Ecosystem-Bottleneck Readiness Rule (Adner & Kapoor 2016 x McDonald & Siegel 1986 x Dixit 1989 x Golder & Tellis 1993 x Ewens, Nanda & Rhodes-Kropf 2018): (1) Bottleneck unlock probability by T_inflect, (2) Capital-efficiency / runway survivability through a 2027-2029 Regime E CapEx digestion shock, and (3) Non-fast-followable time-compression asset accumulation (Dierickx & Cool 1989).",
+    "chosen_option": "(Recommended) Pair every historical 4-6 year pre-inflection build window with BOTH surviving platform winners (Workday/Shopify/Twilio/Okta/Datadog/Stripe; Airbnb/Uber/WhatsApp/Instagram/Strava; Hugging Face/TensorFlow/GitHub Copilot) AND empirically documented premature casualties (Google Wave, OnLive, RethinkDB, Heroku PaaS squeeze; Foursquare, Google Glass Explorer, CyanogenMod, Quibi; Kite shut down 2022-11-16 14 days before ChatGPT, IBM Watson Health 2022 divestiture, Argo AI $2.7B Ford Q3 2022 impairment, Olive AI, Humane AI Pin), formalizing a non-pooled 3-Gate Real-Options Ecosystem-Bottleneck Readiness Rule (Adner & Kapoor 2016 x McDonald & Siegel 1986 x Dixit 1989 x Golder & Tellis 1993 x Ewens, Nanda & Rhodes-Kropf 2018): (1) Bottleneck unlock probability by T_inflect, (2) Capital-efficiency / runway survivability through a 2027-2029 Regime E CapEx digestion shock, and (3) Non-fast-followable time-compression asset accumulation (Dierickx & Cool 1989).",
+    "rationale": "In software_product_cohort, 2006-2012 launches show 34/64 surviving vs. 30/64 non-surviving and 2016-2021 shows only 10/31 surviving vs. 21/31 non-surviving. Pioneers like Kite (14 days before ChatGPT), OnLive (cloud gaming latency), Google Glass (battery/social/privacy), and Argo AI ($2.7B write-off) prove that arriving before the ecosystem bottleneck clears destroys capital unless the firm survives via low burn and accumulates non-fast-followable assets.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/pipeline/src/adapters/platform-timing-framework.ts",
+      "content/software/build-now-for-2030-timing-framework.md"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P11.07",
+    "phase": 11,
+    "recorded_at": "2026-12-30T22:38:16.555Z",
+    "question_id": "P11.07-Q4",
+    "topic": "Six cross-ring bottleneck unlock schedules mapped 1:1 to P11.06's 9 archetypes, premature-bet quarantine and six counter-evidence pillars",
+    "question": "Should all 6 cross-ring bottleneck clocks be treated as unlocking uniformly around 2030, or stratified explicitly by binding unlock probability, CapEx digestion exposure, and archetype horizon (2026_2028 / 2028_2031 / 2030_2035)?",
+    "options": [
+      "(Recommended) Map all 6 required cross-ring bottleneck tracks (P2.09 local hardware, P4.27 agentic security, P4.30 verification/control, P5.08 physical robotics, P8.02 cognitive bandwidth, P10.07 ownership/compliance law) + P4.19/P4.21/P4.22 macro CapEx/grid constraints directly onto live pre-registered 2027-2035 probabilities and P11.06's 9 archetypes, separating (a) Ready-Now 2026-2028 structural builds (embedded_transaction_rail, proprietary_data_system_of_record, open_core_protocol_runtime, narrowly verifiable outcome_priced_vertical_agent), (b) Build-Now-for-2028-2031 time-compression moat builders (regulated_liability_verification, human_trust_curated_network, local_first_sovereign_owned), (c) Long-Horizon 2030-2035 physical builds (structured industrial physical_hardware_coupled), and (d) Quarantined Premature Bets (2026-2029) (unsupervised Wave-3 desktop autonomy p=0.12-0.18, general domestic humanoids p=0.04-0.18, consumer cortical BCIs p=0.08-0.14, legislation-dependent ownership plays, thin_ai_wrapper_crud_control). Pair with 6 steelmanned counter-evidence pillars, bidirectional 2027-2033 falsification triggers, and strict academic non-investment-advice framing.",
+      "Treat all 6 bottleneck clocks as unlocking uniformly by 2030, erasing the critical asymmetry between already-binding compliance clocks (2026-2028), permanent biological bandwidth ceilings (P8.02), and post-2030 physical robotics (P5.08).",
+      "Omit P4.21/P4.22 CapEx digestion (Regime E 0.22, fcst-pre-hyperscaler-capex-cut-15pct-2028 p=0.46) from startup timing analysis."
+    ],
+    "recommended_option": "(Recommended) Map all 6 required cross-ring bottleneck tracks (P2.09 local hardware, P4.27 agentic security, P4.30 verification/control, P5.08 physical robotics, P8.02 cognitive bandwidth, P10.07 ownership/compliance law) + P4.19/P4.21/P4.22 macro CapEx/grid constraints directly onto live pre-registered 2027-2035 probabilities and P11.06's 9 archetypes, separating (a) Ready-Now 2026-2028 structural builds (embedded_transaction_rail, proprietary_data_system_of_record, open_core_protocol_runtime, narrowly verifiable outcome_priced_vertical_agent), (b) Build-Now-for-2028-2031 time-compression moat builders (regulated_liability_verification, human_trust_curated_network, local_first_sovereign_owned), (c) Long-Horizon 2030-2035 physical builds (structured industrial physical_hardware_coupled), and (d) Quarantined Premature Bets (2026-2029) (unsupervised Wave-3 desktop autonomy p=0.12-0.18, general domestic humanoids p=0.04-0.18, consumer cortical BCIs p=0.08-0.14, legislation-dependent ownership plays, thin_ai_wrapper_crud_control). Pair with 6 steelmanned counter-evidence pillars, bidirectional 2027-2033 falsification triggers, and strict academic non-investment-advice framing.",
+    "chosen_option": "(Recommended) Map all 6 required cross-ring bottleneck tracks (P2.09 local hardware, P4.27 agentic security, P4.30 verification/control, P5.08 physical robotics, P8.02 cognitive bandwidth, P10.07 ownership/compliance law) + P4.19/P4.21/P4.22 macro CapEx/grid constraints directly onto live pre-registered 2027-2035 probabilities and P11.06's 9 archetypes, separating (a) Ready-Now 2026-2028 structural builds (embedded_transaction_rail, proprietary_data_system_of_record, open_core_protocol_runtime, narrowly verifiable outcome_priced_vertical_agent), (b) Build-Now-for-2028-2031 time-compression moat builders (regulated_liability_verification, human_trust_curated_network, local_first_sovereign_owned), (c) Long-Horizon 2030-2035 physical builds (structured industrial physical_hardware_coupled), and (d) Quarantined Premature Bets (2026-2029) (unsupervised Wave-3 desktop autonomy p=0.12-0.18, general domestic humanoids p=0.04-0.18, consumer cortical BCIs p=0.08-0.14, legislation-dependent ownership plays, thin_ai_wrapper_crud_control). Pair with 6 steelmanned counter-evidence pillars, bidirectional 2027-2033 falsification triggers, and strict academic non-investment-advice framing.",
+    "rationale": "Live pre-registered probabilities vary by an order of magnitude across bottlenecks — from p=0.78 enterprise ZDR persistence and p=0.66 open-weight coding lag <=12 mo down to p=0.12 prompt-injection <0.1025%, p=0.04 Optimus 20k/week, and p=0.08 elective healthy cortical BCIs. Stratifying timing prescriptions directly against these asymmetric clocks and Regime E (p=0.22) separates durable time-compression investments from capital-incinerating premature bets.",
+    "reversibility": "easy",
+    "affected_files": [
+      "content/software/build-now-for-2030-timing-framework.md",
+      "data/synthesis/findings.jsonl"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P11.07",
+    "phase": 11,
+    "recorded_at": "2026-12-30T22:38:16.555Z",
+    "question_id": "P11.07-Q5",
+    "topic": "Validator Pass 4cj, Paper XII Finding #117 (strict src-p1107-* isolation) and downstream handoffs",
+    "question": "Should P11.07 land Validator Pass 4cj, the 9-section dossier, and Paper XII Finding #117 atomically matching P11.04-P11.06 precedent, or defer validation and synthesis until P11.08?",
+    "options": [
+      "(Recommended) Ship atomically in Tick 2 matching P11.04-P11.06 precedent: (1) append Validator Pass 4cj after Pass 4ci (6 mechanical guards + negative tests in packages/cli/test/pipeline.test.ts keeping viewsWritten.length === 85); (2) author 9-section SQLite-anchored dossier content/software/build-now-for-2030-timing-framework.md (>= 7,500 bytes); (3) append Paper XII Finding #117 (finding_id: 'find-build-now-for-2030-platform-timing-and-staggered-bottleneck-unlocks-2026', step_id: 'P11.07', finding_kind: 'cross_ring_paradox', rings: ['2D', '1A', '2B', '2C', '3C', '4'], paper_ids: ['paper_11', 'paper_1', 'paper_5', 'paper_6', 'paper_8', 'paper_10', 'paper_12'], evidence_tier: 'E4_EMPIRICAL_FORENSIC', confidence_level: 'high', strictly 67/67 src-p1107-* isolated; synthesis_findings: 116 -> 117); and (4) keep mechanisms.yaml untouched at partially_observed, hand off cleanly to P11.08 (analyze:saas-apocalypse) and P11.09 (software_and_saas_evolution forecasts), and update ATTRIBUTION.md, AGENTS.md §6, and ROADMAP.md (P11.07 [x]).",
+      "Defer Pass 4cj and Finding #117 until P11.08, leaving 67 src-p1107-* sources unguarded against WAF-403 / SI-rebranding / wrong-DOI regressions.",
+      "Mix src-p1106-* or upstream src-p4*/src-p8* IDs into Finding #117 source_ids, breaking per-adapter source isolation."
+    ],
+    "recommended_option": "(Recommended) Ship atomically in Tick 2 matching P11.04-P11.06 precedent: (1) append Validator Pass 4cj after Pass 4ci (6 mechanical guards + negative tests in packages/cli/test/pipeline.test.ts keeping viewsWritten.length === 85); (2) author 9-section SQLite-anchored dossier content/software/build-now-for-2030-timing-framework.md (>= 7,500 bytes); (3) append Paper XII Finding #117 (finding_id: 'find-build-now-for-2030-platform-timing-and-staggered-bottleneck-unlocks-2026', step_id: 'P11.07', finding_kind: 'cross_ring_paradox', rings: ['2D', '1A', '2B', '2C', '3C', '4'], paper_ids: ['paper_11', 'paper_1', 'paper_5', 'paper_6', 'paper_8', 'paper_10', 'paper_12'], evidence_tier: 'E4_EMPIRICAL_FORENSIC', confidence_level: 'high', strictly 67/67 src-p1107-* isolated; synthesis_findings: 116 -> 117); and (4) keep mechanisms.yaml untouched at partially_observed, hand off cleanly to P11.08 (analyze:saas-apocalypse) and P11.09 (software_and_saas_evolution forecasts), and update ATTRIBUTION.md, AGENTS.md §6, and ROADMAP.md (P11.07 [x]).",
+    "chosen_option": "(Recommended) Ship atomically in Tick 2 matching P11.04-P11.06 precedent: (1) append Validator Pass 4cj after Pass 4ci (6 mechanical guards + negative tests in packages/cli/test/pipeline.test.ts keeping viewsWritten.length === 85); (2) author 9-section SQLite-anchored dossier content/software/build-now-for-2030-timing-framework.md (>= 7,500 bytes); (3) append Paper XII Finding #117 (finding_id: 'find-build-now-for-2030-platform-timing-and-staggered-bottleneck-unlocks-2026', step_id: 'P11.07', finding_kind: 'cross_ring_paradox', rings: ['2D', '1A', '2B', '2C', '3C', '4'], paper_ids: ['paper_11', 'paper_1', 'paper_5', 'paper_6', 'paper_8', 'paper_10', 'paper_12'], evidence_tier: 'E4_EMPIRICAL_FORENSIC', confidence_level: 'high', strictly 67/67 src-p1107-* isolated; synthesis_findings: 116 -> 117); and (4) keep mechanisms.yaml untouched at partially_observed, hand off cleanly to P11.08 (analyze:saas-apocalypse) and P11.09 (software_and_saas_evolution forecasts), and update ATTRIBUTION.md, AGENTS.md §6, and ROADMAP.md (P11.07 [x]).",
+    "rationale": "Atomic delivery mirrors P11.04-P11.06, mechanically locking 67/67 src-p1107-* source isolation, banned WAF/SI-rebrand/429/202/wrong-DOI hygiene, three-wave casualty coverage, non-investment-advice compliance, and FAIR portability inside CI.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/cli/src/validator.ts",
+      "packages/cli/test/pipeline.test.ts",
+      "content/software/build-now-for-2030-timing-framework.md",
+      "data/synthesis/findings.jsonl",
+      "ATTRIBUTION.md",
+      "AGENTS.md",
+      "ROADMAP.md"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P11.08",
+    "phase": 11,
+    "recorded_at": "2026-12-30T23:19:45.000Z",
+    "question_id": "P11.08-Q1",
+    "topic": "Five-module post-AI equilibrium, econometric and archetype architecture plus scope boundary",
+    "question": "How should P11.08 test NDR/EV-multiple/CAC regime shifts across per_seat vs. hybrid_seat_usage/usage_consumption/outcome_based cohorts, model code-vs-distribution elasticity, and rank the 9 post-AI archetypes without collapsing metrics into a single grand-mean score, letting PLTR (n=1 public outcome_based issuer) distort non-seat averages, or prematurely mutating mechanisms.yaml?",
+    "options": [
+      "(Recommended) Keep DATASET_MANIFEST === 67 (65/67 pop.), prerequisite tables, and mechanisms.yaml (10, partially_observed) untouched; implement zero-dep M1-M5 suite in packages/cli/src/saas-apocalypse.ts with pooledSaasEquilibriumScore: null, explicit ex_PLTR sensitivity, clustered OLS/DiD, CES/Baumol attention-congestion model, N=969 SMAA simplex & Pareto frontier, 13-pivot audit, and H1-H5 + 6 counter-evidence pillars.",
+      "Pool PLTR with hybrid/usage without ex_PLTR sensitivity and emit a single scalar SaaS Apocalypse Index (0-100).",
+      "Upgrade data/synthesis/mechanisms.yaml to empirically_observed inside P11.08 ahead of P11.09 forecasts and Phase 11 Wave 3 convergence."
+    ],
+    "recommended_option": "(Recommended) Keep DATASET_MANIFEST === 67 (65/67 pop.), prerequisite tables, and mechanisms.yaml (10, partially_observed) untouched; implement zero-dep M1-M5 suite in packages/cli/src/saas-apocalypse.ts with pooledSaasEquilibriumScore: null, explicit ex_PLTR sensitivity, clustered OLS/DiD, CES/Baumol attention-congestion model, N=969 SMAA simplex & Pareto frontier, 13-pivot audit, and H1-H5 + 6 counter-evidence pillars.",
+    "chosen_option": "(Recommended) Keep DATASET_MANIFEST === 67 (65/67 pop.), prerequisite tables, and mechanisms.yaml (10, partially_observed) untouched; implement zero-dep M1-M5 suite in packages/cli/src/saas-apocalypse.ts with pooledSaasEquilibriumScore: null, explicit ex_PLTR sensitivity, clustered OLS/DiD, CES/Baumol attention-congestion model, N=969 SMAA simplex & Pareto frontier, 13-pivot audit, and H1-H5 + 6 counter-evidence pillars.",
+    "rationale": "Exploratory live SQLite diagnostics prove that pooling PLTR (40.25x EV/NTM) would distort non_seat multiples, GAAP CAC payback rose universally across both per_seat (+63.3%) and non_seat_ex_pltr (+39.4%), and per_seat suffers a conditional -25.2% EV/NTM discount (p=0.00988) only in ai_era. Keeping pooledSaasEquilibriumScore: null avoids scalar-pooling distortion and preserves mechanisms.yaml boundaries until Wave 3.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/cli/src/saas-apocalypse.ts",
+      "content/software/post-ai-software-equilibrium-and-strategy.md"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P11.08",
+    "phase": 11,
+    "recorded_at": "2026-12-30T23:19:45.000Z",
+    "question_id": "P11.08-Q2",
+    "topic": "SQLite View #85 v_saas_equilibrium_panel (283 rows 1:1) and zero-dependency CLI analyzer",
+    "question": "Should P11.08 append View #85 v_saas_equilibrium_panel (283 rows 1:1) alongside bun run analyze:saas-apocalypse [--json], bridging ZI/GTM on org_id='zoominfo' and isolating forward NTM, exact NDR, and GAAP CAC denominators?",
+    "options": [
+      "(Recommended) Append SQLite View #85 v_saas_equilibrium_panel (283 rows 1:1, 84 -> 85 SQL / 85 -> 86 JSON exports, pipeline.test.ts:147 -> 86, 0 'other'), build zero-dependency packages/cli/src/saas-apocalypse.ts + CLI bun run analyze:saas-apocalypse [--json], and add pure-math + live-SQLite unit tests in packages/cli/test/saas-apocalypse.test.ts.",
+      "Keep 84 SQL views and re-join saas_market_panel ad hoc inside CLI code without exposing an Observatory Lens 13 / Phase 12 JSON view export.",
+      "Emit aggregated cohort-era summary rows inside a SQL view that mixes index, pivot, and issuer-year granularities."
+    ],
+    "recommended_option": "(Recommended) Append SQLite View #85 v_saas_equilibrium_panel (283 rows 1:1, 84 -> 85 SQL / 85 -> 86 JSON exports, pipeline.test.ts:147 -> 86, 0 'other'), build zero-dependency packages/cli/src/saas-apocalypse.ts + CLI bun run analyze:saas-apocalypse [--json], and add pure-math + live-SQLite unit tests in packages/cli/test/saas-apocalypse.test.ts.",
+    "chosen_option": "(Recommended) Append SQLite View #85 v_saas_equilibrium_panel (283 rows 1:1, 84 -> 85 SQL / 85 -> 86 JSON exports, pipeline.test.ts:147 -> 86, 0 'other'), build zero-dependency packages/cli/src/saas-apocalypse.ts + CLI bun run analyze:saas-apocalypse [--json], and add pure-math + live-SQLite unit tests in packages/cli/test/saas-apocalypse.test.ts.",
+    "rationale": "Mirrors P8.05 (View #69), P9.05 (View #73), and P10.09 (View #80): a clean 1:1 283-row analytical view eliminates ZI/GTM ticker-join traps, isolates forward NTM / exact NDR / GAAP CAC denominators mechanically, directly serves Observatory Lens 13 and Phase 12 analysis/saas_apocalypse.py, and avoids mixing granularities.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/cli/src/db-builder.ts",
+      "packages/cli/src/saas-apocalypse.ts",
+      "packages/cli/src/index.ts",
+      "package.json",
+      "packages/cli/test/saas-apocalypse.test.ts",
+      "packages/cli/test/pipeline.test.ts"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P11.08",
+    "phase": 11,
+    "recorded_at": "2026-12-30T23:19:45.000Z",
+    "question_id": "P11.08-Q3",
+    "topic": "Zero-auth Adapter #89 (saas-equilibrium-methodology.ts) over 40 live-verified DOI-locked OpenAlex CC0 works and providers.yaml #90",
+    "question": "How should P11.08 ground its panel econometrics, CES/Baumol elasticity, free-entry attention-congestion, and MCDA/SMAA weight-sensitivity theory in verifiable zero-collision primary sources while respecting OpenAlex ?search= 429 limits and caught DOI traps?",
+    "options": [
+      "(Recommended) Register providers.yaml #90 (89 -> 90) and zero-auth Adapter #89 (saas-equilibrium-methodology.ts, ADAPTER_REGISTRY: 88 -> 89, p1108- slugs, { minIntervalMs: 250, maxConcurrent: 1 }) fetching 40/40 direct DOI-locked OpenAlex CC0-1.0 works (1904-2023, 280,930 cites, dup_urls === 4 exact, 1 PRISMA paper_11 log 201 -> 202), banning 15 canonical overlaps and 12 caught wrong-paper/404 DOI traps, with 0-diff offline replay.",
+      "Reuse src-p1101..p1107-* inside Finding #118 without a dedicated methodology adapter, forfeiting econometric/CES/MCDA primary provenance and causing cross-step source-isolation bleed.",
+      "Query OpenAlex via ?search= or scrape paywalled publisher HTML, triggering HTTP 429/403 instability."
+    ],
+    "recommended_option": "(Recommended) Register providers.yaml #90 (89 -> 90) and zero-auth Adapter #89 (saas-equilibrium-methodology.ts, ADAPTER_REGISTRY: 88 -> 89, p1108- slugs, { minIntervalMs: 250, maxConcurrent: 1 }) fetching 40/40 direct DOI-locked OpenAlex CC0-1.0 works (1904-2023, 280,930 cites, dup_urls === 4 exact, 1 PRISMA paper_11 log 201 -> 202), banning 15 canonical overlaps and 12 caught wrong-paper/404 DOI traps, with 0-diff offline replay.",
+    "chosen_option": "(Recommended) Register providers.yaml #90 (89 -> 90) and zero-auth Adapter #89 (saas-equilibrium-methodology.ts, ADAPTER_REGISTRY: 88 -> 89, p1108- slugs, { minIntervalMs: 250, maxConcurrent: 1 }) fetching 40/40 direct DOI-locked OpenAlex CC0-1.0 works (1904-2023, 280,930 cites, dup_urls === 4 exact, 1 PRISMA paper_11 log 201 -> 202), banning 15 canonical overlaps and 12 caught wrong-paper/404 DOI traps, with 0-diff offline replay.",
+    "rationale": "Direct zero-credit OpenAlex CC0 /works/W... endpoints bypass ?search= 429 throttling and publisher paywalls, preserve authentic 1904-1999 publication dates via HISTORICAL_DATE_FLOOR = '1900-01-01', lock out 5 caught wrong-paper DOI collisions and 7 404 DOIs, maintain dup_urls === 4 exact, and keep V02 offline replay deterministic across all 89 adapters.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/pipeline/src/adapters/saas-equilibrium-methodology.ts",
+      "packages/pipeline/src/index.ts",
+      "packages/pipeline/src/rate-limiter.ts",
+      "packages/pipeline/test/saas-equilibrium-methodology.test.ts",
+      "data/registries/providers.yaml",
+      "data/observations/sources.jsonl",
+      "data/audits/prisma-logs.jsonl"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P11.08",
+    "phase": 11,
+    "recorded_at": "2026-12-30T23:19:45.000Z",
+    "question_id": "P11.08-Q4",
+    "topic": "Six-pillar steelmanned counter-evidence, negative-control rigor and non-investment-advice compliance",
+    "question": "What econometric confounders, selection biases, and counter-mechanisms must bound P11.08's SaaS-apocalypse equilibrium claims and 9-archetype rankings so Paper XI never over-claims deterministic SaaS collapse or crosses into investment advice?",
+    "options": [
+      "(Recommended) Embed all 6 steelmanned counter-evidence pillars (rate/ZIRP confounder, NDR disclosure attrition, per_seat FCF resilience, PLTR outlier & pure-usage volatility, ordinal rubric/BOM sensitivity, sigma >= 1 CES counter-case) + bidirectional 2027-2033 falsification matrix + strict academic non-investment-advice banner.",
+      "Present raw pre_ai -> ai_era EV/NTM compression and PLTR-pooled non-seat averages as proof that SaaS is dead.",
+      "Present a single deterministic #1-#9 archetype leaderboard without Pareto dominance, simplex intervals, or steelmanned failure modes."
+    ],
+    "recommended_option": "(Recommended) Embed all 6 steelmanned counter-evidence pillars (rate/ZIRP confounder, NDR disclosure attrition, per_seat FCF resilience, PLTR outlier & pure-usage volatility, ordinal rubric/BOM sensitivity, sigma >= 1 CES counter-case) + bidirectional 2027-2033 falsification matrix + strict academic non-investment-advice banner.",
+    "chosen_option": "(Recommended) Embed all 6 steelmanned counter-evidence pillars (rate/ZIRP confounder, NDR disclosure attrition, per_seat FCF resilience, PLTR outlier & pure-usage volatility, ordinal rubric/BOM sensitivity, sigma >= 1 CES counter-case) + bidirectional 2027-2033 falsification matrix + strict academic non-investment-advice banner.",
+    "rationale": "Satisfies AGENTS.md §4's non-investment-advice, anti-survivorship, and bidirectional-falsification mandates while steelmanning the strongest econometric and economic objections directly against our own n=283 public SaaS panel and 9-archetype matrix.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/cli/src/saas-apocalypse.ts",
+      "content/software/post-ai-software-equilibrium-and-strategy.md",
+      "data/synthesis/findings.jsonl"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P11.08",
+    "phase": 11,
+    "recorded_at": "2026-12-30T23:19:45.000Z",
+    "question_id": "P11.08-Q5",
+    "topic": "Cross-phase zero-diff isolation, Validator Pass 4ck, Paper XII Finding #118 and 10-section monograph",
+    "question": "How should P11.08 mechanically lock View #85 parity (85 SQL / 86 JSON views), 40/40 src-p1108-oa-* provenance isolation, non-investment-advice hygiene, and monograph rigor in CI while setting up clean handoffs to P11.09 and P12.12?",
+    "options": [
+      "(Recommended) Ship atomically in Tick 2: append Pass 4ck (6 guards + >= 8 negative tests, viewsWritten.length === 86), author 10-section monograph (>= 8,000B), append Finding #118 (empirical_law, strictly 40/40 src-p1108-oa-* isolated, 117 -> 118), keep mechanisms.yaml untouched, hand off to P11.09/P12.12, and update ATTRIBUTION.md, AGENTS.md §6, and ROADMAP.md (P11.08 [x]).",
+      "Defer Pass 4ck or Finding #118 to P11.09, leaving 40 src-p1108-oa-* sources unguarded against DOI traps and cross-phase bleed.",
+      "Mix src-p1101..p1107-* IDs into Finding #118, breaking per-adapter isolation and risking replay drift."
+    ],
+    "recommended_option": "(Recommended) Ship atomically in Tick 2: append Pass 4ck (6 guards + >= 8 negative tests, viewsWritten.length === 86), author 10-section monograph (>= 8,000B), append Finding #118 (empirical_law, strictly 40/40 src-p1108-oa-* isolated, 117 -> 118), keep mechanisms.yaml untouched, hand off to P11.09/P12.12, and update ATTRIBUTION.md, AGENTS.md §6, and ROADMAP.md (P11.08 [x]).",
+    "chosen_option": "(Recommended) Ship atomically in Tick 2: append Pass 4ck (6 guards + >= 8 negative tests, viewsWritten.length === 86), author 10-section monograph (>= 8,000B), append Finding #118 (empirical_law, strictly 40/40 src-p1108-oa-* isolated, 117 -> 118), keep mechanisms.yaml untouched, hand off to P11.09/P12.12, and update ATTRIBUTION.md, AGENTS.md §6, and ROADMAP.md (P11.08 [x]).",
+    "rationale": "Mirrors P10.09 Pass 4ca and P11.07 Pass 4cj: guarantees 0 cross-phase adapter replay drift across all 88 prior adapters, clean 40/40 Wave 2 digest linkage, mechanical non-investment-advice hygiene, and full CI regression protection.",
+    "reversibility": "easy",
+    "affected_files": [
+      "packages/cli/src/validator.ts",
+      "packages/cli/test/pipeline.test.ts",
+      "content/software/post-ai-software-equilibrium-and-strategy.md",
+      "data/synthesis/findings.jsonl",
+      "ATTRIBUTION.md",
+      "AGENTS.md",
+      "ROADMAP.md"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P11.09",
+    "phase": 11,
+    "recorded_at": "2026-12-31T00:05:00.000Z",
+    "question_id": "P11.09-Q1",
+    "topic": "Additive ForecastDomainSchema extension (11 -> 12) and zero-leakage Phase 4-10 isolation",
+    "question": "How should P11.09 add software_and_saas_evolution inside data/audits/forecasts.jsonl while preserving DATASET_MANIFEST.length === 67, lines 1-143 immutability, RING2B (3), RING3C (1), RING3D (1), orgs.yaml (575), mechanisms.yaml (10), data/software/*, content/audits/README.md, and zero-gap Phase 4-10 boundaries?",
+    "options": [
+      "(Recommended) Keep DATASET_MANIFEST.length === 67, lines 1-143 immutable, RING2B (3), RING3C (1), RING3D (1), orgs.yaml (575), mechanisms.yaml (10), data/software/*, and content/audits/README.md untouched; add software_and_saas_evolution to ForecastDomainSchema and FORECAST_DOMAINS, export RING2D_FORECAST_DOMAINS in phase4-cards.ts excluding it in both computePhase4SourceIds() and indexAllTableRefs(), and add it to Domain J SQL NOT IN in phase4-inventory.ts.",
+      "Fold software_and_saas_evolution into RING3D_FORECAST_DOMAINS, breaking phase4-cards.test.ts:102 and leaking Ring 2D forecasts into phase9-cards.ts and phase9-inventory.ts.",
+      "Create a 68th manifest table data/software/forecasts.jsonl separate from data/audits/forecasts.jsonl, violating ROADMAP.md Target Files and the locked 67-table manifest."
+    ],
+    "recommended_option": "(Recommended) Keep DATASET_MANIFEST.length === 67, lines 1-143 immutable, RING2B (3), RING3C (1), RING3D (1), orgs.yaml (575), mechanisms.yaml (10), data/software/*, and content/audits/README.md untouched; add software_and_saas_evolution to ForecastDomainSchema and FORECAST_DOMAINS, export RING2D_FORECAST_DOMAINS in phase4-cards.ts excluding it in both computePhase4SourceIds() and indexAllTableRefs(), and add it to Domain J SQL NOT IN in phase4-inventory.ts.",
+    "chosen_option": "(Recommended) Keep DATASET_MANIFEST.length === 67, lines 1-143 immutable, RING2B (3), RING3C (1), RING3D (1), orgs.yaml (575), mechanisms.yaml (10), data/software/*, and content/audits/README.md untouched; add software_and_saas_evolution to ForecastDomainSchema and FORECAST_DOMAINS, export RING2D_FORECAST_DOMAINS in phase4-cards.ts excluding it in both computePhase4SourceIds() and indexAllTableRefs(), and add it to Domain J SQL NOT IN in phase4-inventory.ts.",
+    "rationale": "Replicates the exact P5.09 -> P8.06 -> P9.06 isolation pattern (RING2B -> RING3C -> RING3D -> RING2D) so every certified Phase 4-10 boundary, pipeline.test.ts:8316-8319, and orgs.yaml/mechanisms.yaml stay unperturbed without manifest churn.",
+    "reversibility": "moderate",
+    "affected_files": [
+      "packages/schema/src/audits.ts",
+      "packages/pipeline/src/adapters/phase4-cards.ts",
+      "packages/pipeline/test/phase4-cards.test.ts",
+      "packages/cli/src/phase4-inventory.ts",
+      "packages/cli/src/forecast-scorer.ts"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P11.09",
+    "phase": 11,
+    "recorded_at": "2026-12-31T00:05:00.000Z",
+    "question_id": "P11.09-Q2",
+    "topic": "Ring 2D software_and_saas_evolution forecast portfolio (31 rows) and balanced 4/3 retrospective calibration",
+    "question": "Which concrete 2027-2038 preregistered forecasts, paired external baselines, and balanced retrospective calibration anchors should P11.09 append to data/audits/forecasts.jsonl to operationalize Paper XI's 4 pillars?",
+    "options": [
+      "(Recommended) Append 31 Git-SHA-anchored rows (143 -> 174, parent commit SHA, strictly src-p1109-* cited, academic non-investment-advice): 18 ai_research_preregistered across all 4 forward buckets (5/6/5/2 or 5/5/6/2 with #15 aligned to 2031-06-01) and 4 pillars (5/4/4/5) + 6 paired forward external baselines (5 paced Metaculus SSR + 1 salesforce) + 7 balanced retrospective_scored rows (4 resolved 0 / 3 resolved 1, baseRate=0.428571, meanBrier=0.219516, meanLogLoss=0.588836, BSS=+0.103643, E2 sweep 0.356667/0.440000/0.543333); honestly exclude #43800/#39352/#41806.",
+      "Register preregistered-only rows omitting Metaculus SSR divergence clusters and balanced retrospective 0/1 calibration controls.",
+      "Fabricate crowd medians for null-latest Metaculus #43800/#39352 or score annulled #41806 as a resolved binary outcome."
+    ],
+    "recommended_option": "(Recommended) Append 31 Git-SHA-anchored rows (143 -> 174, parent commit SHA, strictly src-p1109-* cited, academic non-investment-advice): 18 ai_research_preregistered across all 4 forward buckets (5/6/5/2 or 5/5/6/2 with #15 aligned to 2031-06-01) and 4 pillars (5/4/4/5) + 6 paired forward external baselines (5 paced Metaculus SSR + 1 salesforce) + 7 balanced retrospective_scored rows (4 resolved 0 / 3 resolved 1, baseRate=0.428571, meanBrier=0.219516, meanLogLoss=0.588836, BSS=+0.103643, E2 sweep 0.356667/0.440000/0.543333); honestly exclude #43800/#39352/#41806.",
+    "chosen_option": "(Recommended) Append 31 Git-SHA-anchored rows (143 -> 174, parent commit SHA, strictly src-p1109-* cited, academic non-investment-advice): 18 ai_research_preregistered across all 4 forward buckets (5/6/5/2 or 5/5/6/2 with #15 aligned to 2031-06-01) and 4 pillars (5/4/4/5) + 6 paired forward external baselines (5 paced Metaculus SSR + 1 salesforce) + 7 balanced retrospective_scored rows (4 resolved 0 / 3 resolved 1, baseRate=0.428571, meanBrier=0.219516, meanLogLoss=0.588836, BSS=+0.103643, E2 sweep 0.356667/0.440000/0.543333); honestly exclude #43800/#39352/#41806.",
+    "rationale": "Converts P11.06-P11.08 in-sample findings (conditional -25.17% per_seat EV/NTM discount, 101% vs 115% exact NDR, universal 36.9-40.5 mo GAAP CAC inflation, 0/126 cloud-to-offline reversals, disclosure-without-ownership ceiling, #8/9 and #9/9 archetype dominance) into falsifiable out-of-sample Brier-scored bets paired against verbatim Metaculus SSR medians and balanced 4/3 historical anchors.",
+    "reversibility": "easy",
+    "affected_files": [
+      "data/audits/forecasts.jsonl",
+      "data/observations/sources.jsonl",
+      "data/audits/prisma-logs.jsonl"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P11.09",
+    "phase": 11,
+    "recorded_at": "2026-12-31T00:05:00.000Z",
+    "question_id": "P11.09-Q3",
+    "topic": "Zero-auth Adapter #90 (software-saas-forecasts.ts), SQLite View #86 and score-forecasts v5-ring2d",
+    "question": "Should P11.09 ingest all 46 primary sources via a registered zero-auth offline-replayable adapter (sources only) and expose Ring 2D scoring inside score-forecasts + View #86, or insert sources manually and split scoring into a standalone CLI?",
+    "options": [
+      "(Recommended) Register zero-auth Adapter #90 (software-saas-forecasts, providers.yaml: 90 -> 91, ADAPTER_REGISTRY: 89 -> 90, sources only, local_path: null pending Wave 2 phase11-cards.ts) fetching 32 direct OpenAlex CC0 /works/W... works (35,454 cites) + 5 official statutory/SEC primaries + 9 paced Metaculus SSR pages (dup_urls === 4 exact, prisma_logs: 202 -> 203, 0-diff offline replay); append View #86 v_software_saas_forecast_scorecard (86 SQL / 87 JSON); bump score-forecasts to v5-ring2d (12 domains + softwareSaasSlice).",
+      "Append src-p1109-* manually into sources.jsonl without a registered adapter, losing V02 offline-replay reproducibility and parser unit tests.",
+      "Build a standalone score-software-forecasts CLI outside score-forecasts, duplicating Murphy decomposition and proper-scoring math."
+    ],
+    "recommended_option": "(Recommended) Register zero-auth Adapter #90 (software-saas-forecasts, providers.yaml: 90 -> 91, ADAPTER_REGISTRY: 89 -> 90, sources only, local_path: null pending Wave 2 phase11-cards.ts) fetching 32 direct OpenAlex CC0 /works/W... works (35,454 cites) + 5 official statutory/SEC primaries + 9 paced Metaculus SSR pages (dup_urls === 4 exact, prisma_logs: 202 -> 203, 0-diff offline replay); append View #86 v_software_saas_forecast_scorecard (86 SQL / 87 JSON); bump score-forecasts to v5-ring2d (12 domains + softwareSaasSlice).",
+    "chosen_option": "(Recommended) Register zero-auth Adapter #90 (software-saas-forecasts, providers.yaml: 90 -> 91, ADAPTER_REGISTRY: 89 -> 90, sources only, local_path: null pending Wave 2 phase11-cards.ts) fetching 32 direct OpenAlex CC0 /works/W... works (35,454 cites) + 5 official statutory/SEC primaries + 9 paced Metaculus SSR pages (dup_urls === 4 exact, prisma_logs: 202 -> 203, 0-diff offline replay); append View #86 v_software_saas_forecast_scorecard (86 SQL / 87 JSON); bump score-forecasts to v5-ring2d (12 domains + softwareSaasSlice).",
+    "rationale": "Mirrors P8.06 and P9.06 cleanly, reuses parseMetaculusSsrSummary verbatim, avoids OpenAlex ?filter= 429 throttling and Bun SEC gzip ZlibError, leaves local_path: null for Wave 2 phase11-cards.ts, and centralizes all Brier/Murphy math inside score-forecasts.",
+    "reversibility": "moderate",
+    "affected_files": [
+      "packages/pipeline/src/adapters/software-saas-forecasts.ts",
+      "packages/pipeline/src/index.ts",
+      "packages/pipeline/src/rate-limiter.ts",
+      "packages/pipeline/test/software-saas-forecasts.test.ts",
+      "data/registries/providers.yaml",
+      "packages/cli/src/db-builder.ts",
+      "packages/cli/src/forecast-scorer.ts",
+      "packages/cli/src/index.ts",
+      "packages/cli/test/forecast-scorer.test.ts",
+      "packages/cli/test/pipeline.test.ts"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P11.09",
+    "phase": 11,
+    "recorded_at": "2026-12-31T00:05:00.000Z",
+    "question_id": "P11.09-Q4",
+    "topic": "Validator Pass 4cl (7 Ring 2D invariants + >= 9 negative tests) preserving Passes 4af, 4ao, 4bj, 4bq and 4ck",
+    "question": "Which mechanical CI invariants should Validator Pass 4cl enforce for Ring 2D software_and_saas_evolution forecasts, src-p1109-* provenance, Paper XII Finding #119, monograph hygiene, and prerequisite non-regression without disturbing prior passes?",
+    "options": [
+      "(Recommended) Preserve Passes 4af, 4ao, 4bj, 4bq, and 4ck 100% intact; append Pass 4cl enforcing 7 guards (>= 16 prereg / 4 forward buckets / >= 10 ext / >= 3 ext types, unique cluster + >= 5 paired, >= 3 resolved 0 and >= 3 resolved 1, linkage + strict low < p < high prereg + non-investment-advice hygiene + #43800/#39352/#41806 quarantine, >= 44 src-p1109-* 100% linked, isolated Finding #119 linking both Ring 2C->2D mechanisms, >= 8 KB monograph and prerequisite non-regression) plus >= 9 negative unit tests.",
+      "Rely solely on Pass 4af without Ring 2D horizon-coverage, balanced 3/3 retrospective, cluster pairing, src-p1109-* isolation, or Finding #119 hygiene locks.",
+      "Fold software_and_saas_evolution into Pass 4bq, conflating Ring 3D power-equilibria invariants with Ring 2D SaaS/ownership/archetype invariants."
+    ],
+    "recommended_option": "(Recommended) Preserve Passes 4af, 4ao, 4bj, 4bq, and 4ck 100% intact; append Pass 4cl enforcing 7 guards (>= 16 prereg / 4 forward buckets / >= 10 ext / >= 3 ext types, unique cluster + >= 5 paired, >= 3 resolved 0 and >= 3 resolved 1, linkage + strict low < p < high prereg + non-investment-advice hygiene + #43800/#39352/#41806 quarantine, >= 44 src-p1109-* 100% linked, isolated Finding #119 linking both Ring 2C->2D mechanisms, >= 8 KB monograph and prerequisite non-regression) plus >= 9 negative unit tests.",
+    "chosen_option": "(Recommended) Preserve Passes 4af, 4ao, 4bj, 4bq, and 4ck 100% intact; append Pass 4cl enforcing 7 guards (>= 16 prereg / 4 forward buckets / >= 10 ext / >= 3 ext types, unique cluster + >= 5 paired, >= 3 resolved 0 and >= 3 resolved 1, linkage + strict low < p < high prereg + non-investment-advice hygiene + #43800/#39352/#41806 quarantine, >= 44 src-p1109-* 100% linked, isolated Finding #119 linking both Ring 2C->2D mechanisms, >= 8 KB monograph and prerequisite non-regression) plus >= 9 negative unit tests.",
+    "rationale": "Locks Ring 2D horizon coverage, balanced retrospective calibration, paired divergence clusters, WAF/annulled quarantine, strict source isolation, non-investment-advice hygiene, and prerequisite non-regression mechanically while keeping minimal synthetic test fixtures green.",
+    "reversibility": "moderate",
+    "affected_files": [
+      "packages/cli/src/validator.ts",
+      "packages/cli/test/pipeline.test.ts"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P11.09",
+    "phase": 11,
+    "recorded_at": "2026-12-31T00:05:00.000Z",
+    "question_id": "P11.09-Q5",
+    "topic": "Zero orgs.yaml/mechanisms.yaml/content/audits/README.md churn, 10-section monograph, Finding #119 and Phase 11 (9/9) closure",
+    "question": "How should P11.09 preserve cross-phase adapter replay isolation, author the capstone Ring 2D forecast monograph, append Paper XII Finding #119, and close Phase 11 implementation (9/9) ahead of Checkpoint 1?",
+    "options": [
+      "(Recommended) Keep orgs.yaml (575), mechanisms.yaml (10), data/software/*, and content/audits/README.md untouched; isolate all P11.09 rows and Finding #119 strictly to all 46/46 src-p1109-* IDs; author 10-section content/software/preregistered-software-saas-forecasts.md with Compliance Banner and 6 counter-evidence pillars; update ATTRIBUTION.md, AGENTS.md §5/§6, and mark P11.09 [x] in ROADMAP.md (9/9 Phase 11 complete ahead of Checkpoint 1).",
+      "Cite src-p1101..p1108-* or Phase 2-10 source IDs inside Finding #119 or forecasts.jsonl, risking cross-phase adapter replay drift and unlinked Wave 2 digests.",
+      "Edit content/audits/README.md and data/synthesis/mechanisms.yaml during P11.09, breaking pipeline.test.ts:8316-8319 and preempting Phase 11 Convergence W3/W4."
+    ],
+    "recommended_option": "(Recommended) Keep orgs.yaml (575), mechanisms.yaml (10), data/software/*, and content/audits/README.md untouched; isolate all P11.09 rows and Finding #119 strictly to all 46/46 src-p1109-* IDs; author 10-section content/software/preregistered-software-saas-forecasts.md with Compliance Banner and 6 counter-evidence pillars; update ATTRIBUTION.md, AGENTS.md §5/§6, and mark P11.09 [x] in ROADMAP.md (9/9 Phase 11 complete ahead of Checkpoint 1).",
+    "chosen_option": "(Recommended) Keep orgs.yaml (575), mechanisms.yaml (10), data/software/*, and content/audits/README.md untouched; isolate all P11.09 rows and Finding #119 strictly to all 46/46 src-p1109-* IDs; author 10-section content/software/preregistered-software-saas-forecasts.md with Compliance Banner and 6 counter-evidence pillars; update ATTRIBUTION.md, AGENTS.md §5/§6, and mark P11.09 [x] in ROADMAP.md (9/9 Phase 11 complete ahead of Checkpoint 1).",
+    "rationale": "Mirrors P8.06-Q5 and P9.06-Q5: protects every certified Phase 2-10 and P11.01-P11.08 boundary while closing Phase 11 implementation (9/9) cleanly ahead of Checkpoint 1 and 4-Wave Zero-Gap Convergence (W1-W4).",
+    "reversibility": "easy",
+    "affected_files": [
+      "content/software/preregistered-software-saas-forecasts.md",
+      "data/synthesis/findings.jsonl",
+      "ATTRIBUTION.md",
+      "AGENTS.md",
+      "ROADMAP.md"
+    ],
+    "user_override_applied": false
+  }
+]

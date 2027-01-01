@@ -3,6 +3,7 @@ import {
   ConfidenceSchema,
   CountryOrGlobalSchema,
   EvalSourceTypeSchema,
+  EvidenceTierSchema,
   IsoDateSchema,
   IsoTimestampSchema,
   isPermissiveSnapshotLicense,
@@ -26,10 +27,12 @@ export const OrganizationSchema = z.object({
     'open_collective',
     'chipmaker',
     'robotics_oem',
+    'industrial_supplier',
     'capital_investor',
     'sovereign',
     'eval_org',
-    'data_provider'
+    'data_provider',
+    'software_vendor'
   ]),
   country_iso2: CountryOrGlobalSchema,
   sec_cik: z
@@ -37,7 +40,7 @@ export const OrganizationSchema = z.object({
     .regex(/^\d{10}$/)
     .nullable()
     .default(null),
-  founded_year: z.number().int().min(1800).max(2035).nullable().default(null),
+  founded_year: z.number().int().min(1000).max(2035).nullable().default(null),
   official_urls: z.array(UrlSchema).default([])
 })
 
@@ -56,7 +59,7 @@ export const DataProviderSchema = z.object({
   id: SlugIdSchema,
   name: z.string().min(1),
   tier: z.enum(['A1', 'A2', 'A3', 'A4', 'B', 'C', 'D']),
-  ring: z.enum(['1A', '1B', '2', '2B', '3', '3B', '4', 'X']),
+  ring: z.enum(['1A', '1B', '2', '2B', '2C', '2D', '3', '3B', '3C', '3D', '4', 'X', 'M']),
   auth_mode: z.enum(['none', 'free_key_optional', 'env_key_required', 'manual_citation']),
   format: z.string().min(1),
   license_spdx: z.string().min(1),
@@ -201,16 +204,47 @@ export const EvalObservationSchema = z
 
 export const PricingPerformancePointSchema = z.object({
   point_id: SlugIdSchema,
-  model_id: NamespacedIdSchema,
+  pricing_kind: z.enum(['llm_api_token', 'gpu_cloud_rental', 'gpu_secondary_hardware']).default('llm_api_token'),
+  model_id: NamespacedIdSchema.nullable().default(null),
   provider_host: z.string().min(1),
   observed_at: IsoDateSchema,
-  price_input_per_m_usd: z.number().nonnegative().nullable(),
-  price_output_per_m_usd: z.number().nonnegative().nullable(),
+  price_input_per_m_usd: z.number().nonnegative().nullable().default(null),
+  price_output_per_m_usd: z.number().nonnegative().nullable().default(null),
   price_cached_input_per_m_usd: z.number().nonnegative().nullable().default(null),
   blended_3to1_usd: z.number().nonnegative().nullable().default(null),
   throughput_tok_s: z.number().positive().nullable().default(null),
   ttft_ms: z.number().nonnegative().nullable().default(null),
   is_dynamic_sentinel: z.boolean().default(false),
+  gpu_generation: z
+    .enum(['A100', 'H100', 'H200', 'GH200', 'B200', 'GB200', 'B300', 'GB300', 'MI300X'])
+    .nullable()
+    .default(null),
+  gpu_form_factor: z.string().min(1).nullable().default(null),
+  gpu_count_per_unit: z.number().int().positive().nullable().default(null),
+  vram_gb_per_gpu: z.number().int().positive().nullable().default(null),
+  pricing_tier: z
+    .enum([
+      'on_demand',
+      'spot_interruptible',
+      'community_p2p',
+      'reserved_1y',
+      'reserved_cluster',
+      'market_index_blended',
+      'market_index_neocloud',
+      'resale_secondary_card',
+      'resale_secondary_server',
+      'msrp_new_chip'
+    ])
+    .nullable()
+    .default(null),
+  gpu_hourly_usd: z.number().positive().nullable().default(null),
+  gpu_hourly_p25_usd: z.number().positive().nullable().default(null),
+  gpu_hourly_min_usd: z.number().positive().nullable().default(null),
+  gpu_sample_size_n: z.number().int().positive().nullable().default(null),
+  gpu_secondary_price_usd: z.number().positive().nullable().default(null),
+  hardware_age_months: z.number().int().nonnegative().nullable().default(null),
+  evidence_tier: EvidenceTierSchema.nullable().default(null),
+  pricing_notes: z.string().min(1).nullable().default(null),
   source_id: SlugIdSchema
 })
 
@@ -276,6 +310,30 @@ export const CompositeIndexPointSchema = z.object({
   source_id: SlugIdSchema
 })
 
+export const InstitutionalRegimeSchema = z.enum([
+  'us_wage_arbitrage',
+  'eu_union_retraining_and_firm',
+  'jp_kr_aging_shortage_pull',
+  'cn_wage_demographic_transition',
+  'enterprise_warehouse_fulfillment',
+  'cross_country_multi_regime'
+])
+
+export const AnalysisUnitLevelSchema = z.enum([
+  'local_labor_market',
+  'firm_or_plant',
+  'industry_or_country',
+  'worker_panel',
+  'enterprise_facility'
+])
+
+export const EmploymentEffectDirectionSchema = z.enum([
+  'negative_displacement',
+  'null_or_offset_reallocation',
+  'positive_complementary_or_scale',
+  'mixed_firm_gain_market_loss'
+])
+
 export const RealWorldImpactStudySchema = z.object({
   study_id: SlugIdSchema,
   title: z.string().min(1),
@@ -284,7 +342,8 @@ export const RealWorldImpactStudySchema = z.object({
     'clinical_trial',
     'legal_study',
     'verified_scientific_discovery',
-    'enterprise_deployment'
+    'enterprise_deployment',
+    'causal_econometric_study'
   ]),
   field_id: NamespacedIdSchema,
   sample_size_n: z.number().int().positive().nullable().default(null),
@@ -294,7 +353,70 @@ export const RealWorldImpactStudySchema = z.object({
   ci_high: z.number().nullable().default(null),
   published_at: IsoDateSchema,
   source_id: SlugIdSchema,
-  caveats: z.string().min(1)
+  caveats: z.string().min(1),
+  study_design: z
+    .enum([
+      'rct_lab_controlled',
+      'rct_field_experiment',
+      'prospective_clinical_trial',
+      'quasi_experimental_di_d',
+      'quasi_experimental_iv_shift_share',
+      'quasi_experimental_event_study',
+      'observational_enterprise_audit',
+      'scientific_discovery_benchmark',
+      'scientific_discovery_experimental'
+    ])
+    .nullable()
+    .default(null),
+  domain_pillar: z
+    .enum([
+      'developer_software',
+      'clinical_medicine',
+      'legal_governance',
+      'enterprise_knowledge_work',
+      'scientific_discovery',
+      'cybersecurity',
+      'physical_robotics'
+    ])
+    .nullable()
+    .default(null),
+  novelty_tier: z
+    .enum([
+      'not_applicable',
+      'tier0_literature_reproduction',
+      'tier1_in_silico_screening',
+      'tier2_formal_algorithmic_improvement',
+      'tier3_wetlab_or_clinical_validated_artifact',
+      'tier4_paradigm_new_theory'
+    ])
+    .nullable()
+    .default(null),
+  control_baseline: z
+    .enum([
+      'human_unassisted',
+      'human_standard_tools',
+      'prior_sota_algorithm',
+      'prior_model_generation',
+      'quasi_experimental_counterfactual',
+      'observational_no_control'
+    ])
+    .nullable()
+    .default(null),
+  outcome_metric: z.string().min(1).nullable().default(null),
+  tool_or_model_evaluated: z.string().min(1).nullable().default(null),
+  physical_or_clinical_verified: z
+    .enum(['verified_independent', 'verified_author_lab', 'in_silico_only', 'disputed_or_partial', 'not_applicable'])
+    .nullable()
+    .default(null),
+  evidence_tier: EvidenceTierSchema.nullable().default(null),
+  country_or_region: z.string().min(2).nullable().default(null),
+  institutional_regime: InstitutionalRegimeSchema.nullable().default(null),
+  analysis_unit_level: AnalysisUnitLevelSchema.nullable().default(null),
+  identification_strategy: z.string().min(5).nullable().default(null),
+  sample_period: z.string().min(4).nullable().default(null),
+  employment_effect_direction: EmploymentEffectDirectionSchema.nullable().default(null),
+  wage_effect_summary: z.string().min(5).nullable().default(null),
+  secondary_source_ids: z.array(SlugIdSchema).default([])
 })
 
 export const PrimarySourceSchema = z
@@ -357,8 +479,10 @@ export type EntityAlias = z.infer<typeof EntityAliasSchema>
 export type EvalBenchmark = z.infer<typeof EvalBenchmarkSchema>
 export type EvalObservation = z.infer<typeof EvalObservationSchema>
 export type PricingPerformancePoint = z.infer<typeof PricingPerformancePointSchema>
+export type PricingPerformancePointInput = z.input<typeof PricingPerformancePointSchema>
 export type TrainingComputeRecord = z.infer<typeof TrainingComputeRecordSchema>
 export type CompositeIndexPoint = z.infer<typeof CompositeIndexPointSchema>
 export type RealWorldImpactStudy = z.infer<typeof RealWorldImpactStudySchema>
+export type RealWorldImpactStudyInput = z.input<typeof RealWorldImpactStudySchema>
 export type PrimarySource = z.infer<typeof PrimarySourceSchema>
 export type MilestoneEvent = z.infer<typeof MilestoneEventSchema>

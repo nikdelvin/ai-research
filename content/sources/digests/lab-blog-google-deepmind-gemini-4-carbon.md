@@ -12,7 +12,7 @@
 | **Published** | `2026-11-10` |
 | **Canonical URL** | https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/ |
 | **License / Terms** | `Proprietary` |
-| **Provenance SHA-256** | `259da86068bb09bf1c41bf46ebf3cf32bbdc1afaca22538659b3449ca80b6fe9` |
+| **Provenance SHA-256** | `26f52429ef7a64e5ed1c570d5a08cb8a040b226bf22502376e562d96718ef354` |
 
 ## Linked Canonical Models
 

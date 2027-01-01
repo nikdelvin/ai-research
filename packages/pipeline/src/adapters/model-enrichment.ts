@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import type { ModelRelease, PrimarySource } from '@ai-research/schema'
-import { sanitizeSlug, sha256Hex } from '../http-cache.ts'
+import { sanitizeSlug } from '../http-cache.ts'
 import type { SyncAdapter, SyncContext } from '../index.ts'
 import { loadCanonicalTable } from '../staging.ts'
 import {
@@ -347,17 +347,7 @@ export const createModelEnrichmentAdapter = (options: ModelEnrichmentAdapterOpti
             wayback_url: prev?.wayback_url ?? null,
             license_spdx: spec.licenseSpdx ?? 'Proprietary',
             storage_mode: 'structured_digest_only',
-            content_sha256:
-              prev?.content_sha256 ??
-              sha256Hex(
-                JSON.stringify({
-                  canonical_url: spec.canonicalUrl,
-                  source_kind: spec.sourceKind,
-                  title: spec.title,
-                  authors_or_org: spec.authorsOrOrg,
-                  published_at: spec.publishedAt
-                })
-              ),
+            content_sha256: prev?.content_sha256 ?? null,
             local_path: prev?.local_path ?? null,
             citation_count: prev?.citation_count ?? null,
             citation_velocity_per_yr: prev?.citation_velocity_per_yr ?? null

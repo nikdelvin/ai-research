@@ -1,0 +1,116 @@
+---
+import CounterEvidenceDrawer, { type CounterEvidenceBullet } from '@components/CounterEvidenceDrawer.astro'
+import LensFooterNav from '@components/LensFooterNav.astro'
+import LensHeader from '@components/LensHeader.astro'
+import LensKpiStrip, { type KpiCardItem } from '@components/LensKpiStrip.astro'
+import { getAdjacentLenses, getLensBySlug } from '@config/lenses'
+import type { OverviewPayload, SearchIndexPayload } from '@data/builders/overview'
+import type { SynthesisPayload } from '@data/builders/synthesis'
+import overviewJson from '@data/generated/overview.json'
+import searchIndexJson from '@data/generated/search-index.json'
+import synthesisJson from '@data/generated/synthesis.json'
+import { SynthesisBelowFoldDeck } from '@features/synthesis/SynthesisBelowFoldDeck'
+import { SynthesisHeroDeck } from '@features/synthesis/SynthesisHeroDeck'
+import HudLayout from '@layouts/HudLayout.astro'
+
+const overview = overviewJson as unknown as OverviewPayload
+const searchIndex = searchIndexJson as unknown as SearchIndexPayload
+const synthesis = synthesisJson as unknown as SynthesisPayload
+const lens = getLensBySlug('14-synthesis')
+const adjacent = getAdjacentLenses('/lens/14-synthesis')
+const t = synthesis.meta.totals
+const p = synthesis.meta.provenance.union
+const uPost = synthesis.analysis.bayesian.tracksActive.uniform_all_10.posterior
+
+const kpis: readonly KpiCardItem[] = [
+  {
+    label: 'Feedback Loops',
+    value: `${t.mechanismCount} loops`,
+    subLabel: `${t.observedMechanismCount} observed · ${synthesis.analysis.ringGraph.directedEdgeCount} edges · 4-ring SCC`,
+    sourceTag: 'cross_ring_mechanisms',
+    accent: 'primary'
+  },
+  {
+    label: 'Master Findings',
+    value: `${t.findingCount} findings`,
+    subLabel: `${synthesis.analysis.findingsByTier.E1 ?? 0} E1 · ${synthesis.analysis.findingsByTier.E4 ?? 0} E4 · ${t.inPeriodFindingCount} pre / ${t.postP432FindingCount} post`,
+    sourceTag: 'v_synthesis_findings',
+    accent: 'secondary'
+  },
+  {
+    label: 'Uniform Posterior',
+    value: `D ${((uPost[3] ?? 0) * 100).toFixed(1)}% · A ${((uPost[0] ?? 0) * 100).toFixed(1)}%`,
+    subLabel: `tau=0.50 · B ${((uPost[1] ?? 0) * 100).toFixed(1)} · E ${((uPost[4] ?? 0) * 100).toFixed(1)} · no pool`,
+    sourceTag: 'bun run synthesis',
+    accent: 'accent'
+  },
+  {
+    label: 'Ring X Provenance',
+    value: `${p.shaVerified.toLocaleString('en-US')} / ${p.uniqueSources.toLocaleString('en-US')}`,
+    subLabel: `${p.nullSha} null WAF · ${(p.totalCitations / 1_000_000).toFixed(2)}M cites · ${t.forecastCount} fcst`,
+    sourceTag: 'sources + forecasts',
+    accent: 'warning'
+  }
+]
+
+const caveats: readonly CounterEvidenceBullet[] = [
+  {
+    label: 'Unsigned finding linkages vs signed mechanisms',
+    anchor: '9 findings tag regime-a-fast-rsi (incl. P4.24/P2.13 falsifiers)',
+    impact: 'Bayesian updates use signed cross_ring_mechanisms only; finding links are relevance diagnostics.'
+  },
+  {
+    label: 'Cross-ring dependence & correlated evidence',
+    anchor: 'tau=1.00 pushes A to 1.21%; tau=0.25 leaves A at 10.63%',
+    impact: 'SafeBayes tempering (default tau=0.50) prevents overconfident double-counting across overlapping rings.'
+  },
+  {
+    label: 'Small post-P4.32 update sample & immutable priors',
+    anchor: '4 post-P4.32 mechanisms; KL=0.0146b (2030) / 0.0274b (2040)',
+    impact: 'Locked P4.32 forecasts stay unchanged; diagnostic posteriors do not overwrite preregistered probabilities.'
+  },
+  {
+    label: 'Audited link-coverage omissions across phases',
+    anchor: '7 P2 unlinked-mech; 3 P10 empty blk/reg; 5 P7 no paper_12; 1 blk 0-mech',
+    impact: 'Gaps are surfaced explicitly without mutating converged canonical tables.'
+  },
+  {
+    label: 'Honest WAF nulls & zero scalar grand mean',
+    anchor: '39/2,557 Ring X null SHAs (7/377 mech); pooledCrossRingVerdictScore=null',
+    impact: 'Missing hashes are unbypassed 403/JS walls; 11 rings resist single-number compression.'
+  }
+]
+
+const thesis =
+  'Across 11 rings, 10 signed loops oppose Fast-RSI (0/8) and keep Tool-AI, Saturation, and Reset near-tied inside a 4-ring feedback core.'
+---
+
+<HudLayout
+  title={`${lens?.shortTitle ?? '14 Synthesis'} · ${lens?.title ?? 'Cross-Domain Synthesis Epilogue'} — AI Research Observatory`}
+  description={lens?.hook ?? '10 coupled feedback loops, 119 E1–E5 findings, and joint regime odds.'}
+  ringLabel={lens?.ringLabel ?? 'Ring X'}
+  activeTitle={lens?.shortTitle ?? '14 Synthesis'}
+  totalRows={overview.totalRows}
+  lensCount={overview.lensCards.length}
+  searchIndex={searchIndex}
+>
+  <LensHeader
+    ringLabel={lens?.ringLabel ?? 'Ring X'}
+    title={lens?.title ?? 'Cross-Domain Synthesis Epilogue'}
+    thesis={thesis}
+    paper={lens?.paper ?? 'Paper XII'}
+    views={['v_synthesis_findings', 'v_forecast_scorecard']}
+    status="live"
+    stepId="P12.15"
+  />
+
+  <LensKpiStrip items={kpis} />
+
+  <SynthesisHeroDeck client:load data={synthesis} />
+
+  <SynthesisBelowFoldDeck client:visible data={synthesis} />
+
+  <CounterEvidenceDrawer bullets={caveats} scopeNotice={synthesis.meta.scopeNotice} />
+
+  <LensFooterNav prev={adjacent.prev} next={adjacent.next} />
+</HudLayout>

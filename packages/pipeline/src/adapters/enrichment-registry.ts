@@ -404,56 +404,56 @@ export const UPGRADED_PROVENANCE_URLS: Readonly<Record<string, UpgradedPrimarySo
     publishedAt: '2025-07-07'
   },
   'other-industry/extract': {
-    canonicalUrl: 'https://docs.scaledown.ai/',
+    canonicalUrl: 'https://docs.scaledown.ai/introduction',
     title: 'ScaleDown Official Model Documentation (Extract, Summarize, Toolcall Fast)',
     authorsOrOrg: 'ScaleDown',
     sourceKind: 'model_card',
     publishedAt: '2026-10-13'
   },
   'other-industry/summarize': {
-    canonicalUrl: 'https://docs.scaledown.ai/',
+    canonicalUrl: 'https://docs.scaledown.ai/introduction',
     title: 'ScaleDown Official Model Documentation (Extract, Summarize, Toolcall Fast)',
     authorsOrOrg: 'ScaleDown',
     sourceKind: 'model_card',
     publishedAt: '2026-10-13'
   },
   'other-industry/toolcall-fast': {
-    canonicalUrl: 'https://docs.scaledown.ai/',
+    canonicalUrl: 'https://docs.scaledown.ai/introduction',
     title: 'ScaleDown Official Model Documentation (Extract, Summarize, Toolcall Fast)',
     authorsOrOrg: 'ScaleDown',
     sourceKind: 'model_card',
     publishedAt: '2026-12-15'
   },
   'other-industry/aion-2.0': {
-    canonicalUrl: 'https://www.aionlabs.ai/',
+    canonicalUrl: 'https://www.aionlabs.ai/models/',
     title: 'Aion Labs Platform & Creative Writing Model Suite (Aion 2.0 / 3.0 / 3.5)',
     authorsOrOrg: 'Aion Labs',
     sourceKind: 'model_card',
     publishedAt: '2026-02-23'
   },
   'other-industry/aion-3.0': {
-    canonicalUrl: 'https://www.aionlabs.ai/',
+    canonicalUrl: 'https://www.aionlabs.ai/models/',
     title: 'Aion Labs Platform & Creative Writing Model Suite (Aion 2.0 / 3.0 / 3.5)',
     authorsOrOrg: 'Aion Labs',
     sourceKind: 'model_card',
     publishedAt: '2026-07-07'
   },
   'other-industry/aion-3.0-mini': {
-    canonicalUrl: 'https://www.aionlabs.ai/',
+    canonicalUrl: 'https://www.aionlabs.ai/models/',
     title: 'Aion Labs Platform & Creative Writing Model Suite (Aion 2.0 / 3.0 / 3.5)',
     authorsOrOrg: 'Aion Labs',
     sourceKind: 'model_card',
     publishedAt: '2026-07-07'
   },
   'other-industry/aion-3.5': {
-    canonicalUrl: 'https://www.aionlabs.ai/',
+    canonicalUrl: 'https://www.aionlabs.ai/models/',
     title: 'Aion Labs Platform & Creative Writing Model Suite (Aion 2.0 / 3.0 / 3.5)',
     authorsOrOrg: 'Aion Labs',
     sourceKind: 'model_card',
     publishedAt: '2026-09-23'
   },
   'other-industry/aion-3.5-mini': {
-    canonicalUrl: 'https://www.aionlabs.ai/',
+    canonicalUrl: 'https://www.aionlabs.ai/models/',
     title: 'Aion Labs Platform & Creative Writing Model Suite (Aion 2.0 / 3.0 / 3.5)',
     authorsOrOrg: 'Aion Labs',
     sourceKind: 'model_card',

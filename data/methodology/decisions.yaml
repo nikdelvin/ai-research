@@ -1,0 +1,223 @@
+- decision_id: dec-v100-bootstrap-concentric-spec
+  recorded_at: "2026-12-24"
+  spec_version: v1.0.0
+  category: vision_expansion
+  initiator: human_steering
+  title: Establish concentric 5-paper scientific monograph architecture
+  trigger_context: Initial scoping required a rigorous, reproducible frame unifying AI capability scaling, training data, physical infrastructure, macro history, and trajectories.
+  decision_taken: Structure the repository as concentric Rings 1A through 4 mapped to Papers I-V with append-only temporal immutability and FAIR exports.
+  alternatives_rejected: A single ad-hoc blog post or static spreadsheet lacking relational foreign keys, provenance hashes, or falsification triggers.
+  measurable_impact: Anchored all subsequent phases inside one canonical Zod-validated monorepo with automated SQLite, FTS5, Croissant, and Parquet compilation.
+  linked_paper_ids: [paper_1, paper_2, paper_3, paper_4, paper_5]
+  linked_phase_numbers: [0]
+  git_anchor_short: "642c431"
+
+- decision_id: dec-v101-defensive-security-and-foundation
+  recorded_at: "2026-12-24"
+  spec_version: v1.1.0
+  category: epistemic_guardrail
+  initiator: human_steering
+  title: Lock anti-contamination, metadata-only corpora, and defensive security schemas
+  trigger_context: Preparing a public-ready scientific repository required mechanical barriers against benchmark leaks, copyrighted payloads, and offensive security artifacts.
+  decision_taken: Enforce .strict() Zod rejection of raw eval prompts and exploit code, permissive-license snapshot allowlists, and SHA-256 disk parity checks.
+  alternatives_rejected: Relying on informal editorial review guidelines or committing raw benchmark corpora for downstream inspection.
+  measurable_impact: Bootstrapped a 90-step atomic roadmap with zero leaked eval prompts, zero copyrighted payloads, and mechanical Pass 1-4 validation.
+  linked_paper_ids: [paper_1, paper_2, paper_5]
+  linked_phase_numbers: [1]
+  git_anchor_short: "1847093"
+
+- decision_id: dec-v102-ring1a-model-inventory-expansion
+  recorded_at: "2026-12-25"
+  spec_version: v1.2.0
+  category: research_loop
+  initiator: empirical_anomaly
+  title: Introduce 5-state epistemic taxonomy and 1,199-model coverage inventory
+  trigger_context: Initial Phase 2 sweeps revealed thousands of sparse cells where proprietary silence risked conflation with missing ingestion work.
+  decision_taken: Classify every audited cell into populated, not_applicable, undisclosed_proprietary, unreported, or unfilled_gap and require zero unfilled_gap before phase closure.
+  alternatives_rejected: Treating undisclosed proprietary fields as generic nulls or narrowing coverage strictly to flagship headline models.
+  measurable_impact: Raised Ring 1A coverage to 1,199 models and 17,985 audited cells with zero unfilled_gap entries.
+  linked_paper_ids: [paper_1]
+  linked_phase_numbers: [2]
+  git_anchor_short: "73f5fbe"
+
+- decision_id: dec-v103-ring1a-eleven-round-redteam
+  recorded_at: "2026-12-25"
+  spec_version: v1.2.1
+  category: quality_gate
+  initiator: redteam_audit
+  title: Mandate hostile multi-round red-team remediation after Ring 1A defects
+  trigger_context: Post-convergence checks uncovered temporal entity conflations, split-identity twins, and retroactive composite inflation in Phase 2 data.
+  decision_taken: Institutionalize rotating hostile audit rounds requiring root-cause fixes, regression tests, and two consecutive zero-defect sweeps prior to checkpointing.
+  alternatives_rejected: Accepting single-pass CI green status without adversarial cross-table verification.
+  measurable_impact: Eliminated 31 Phase 2 defects across five logged convergence rounds including 100% clean final sweep R5 across 32 checks.
+  linked_paper_ids: [paper_1]
+  linked_phase_numbers: [2]
+  git_anchor_short: "67f1ea7"
+
+- decision_id: dec-v104-ring1b-permissive-source-cards
+  recorded_at: "2026-12-26"
+  spec_version: v1.3.0
+  category: source_policy
+  initiator: human_steering
+  title: Require 100% local open-card or structured-digest provenance backing
+  trigger_context: Proprietary lab blogs and WAF-protected portals risked link rot, while full mirroring of non-permissive text violated copyright hygiene.
+  decision_taken: Save verbatim markdown snapshots strictly for OSI/CC permissive SPDX sources and grounded structured digests with honest null SHAs on WAF-403 hosts.
+  alternatives_rejected: Bypassing WAF challenges, storing unauthorized web mirrors, or keeping external URLs with no local digest backing.
+  measurable_impact: Achieved 100% local markdown coverage across 115 Phase 3 cards and scaled cleanly to 4,177 total canonical sources with zero synthetic hashes.
+  linked_paper_ids: [paper_2]
+  linked_phase_numbers: [3]
+  git_anchor_short: "4d2cf9b"
+
+- decision_id: dec-v105-phase4-convergence-protocol
+  recorded_at: "2026-12-27"
+  spec_version: v1.4.0
+  category: quality_gate
+  initiator: redteam_audit
+  title: Standardize 4-wave zero-gap convergence and validator Pass 4ag for infra rings
+  trigger_context: Ring 2 hardware SPOFs, off-balance-sheet SPVs, and defensive security audits introduced cross-table accounting complexity vulnerable to silent drift.
+  decision_taken: Require dedicated W1-W4 convergence waves culminating in a permanent Pass 4ag validator gate and 10-round hostile red-team audit.
+  alternatives_rejected: Closing infrastructure and credit chapters after initial adapter ingestion without dedicated URL/SHA upgrades or dossier parity checks.
+  measurable_impact: Verified 40/40 defects fixed across 10 Phase 4 red-team rounds with zero unfilled epistemic gaps.
+  linked_paper_ids: [paper_3, paper_5]
+  linked_phase_numbers: [4]
+  git_anchor_short: "4864908"
+
+- decision_id: dec-v106-phase5-robotics-ring2b
+  recorded_at: "2026-12-28"
+  spec_version: v1.5.0
+  category: phase_decomposition
+  initiator: human_steering
+  title: Split embodied AI, humanoid scaling, and dual-front labor into Ring 2B (Paper VI)
+  trigger_context: Physical-world robotics deployments, NdFeB magnet chokepoints, and repetitive-task replacement economics exceeded the scope of compute-only Ring 2.
+  decision_taken: Allocate Phase 5 (9 steps) to Paper VI uniting IFR industrial stock, VLA models, TCO breakeven curves, and 52-SOC dual-front exposure.
+  alternatives_rejected: Folding robotics benchmarks inside Ring 1A capability curves or deferring physical labor displacement to a qualitative appendix.
+  measurable_impact: Produced Pass 4ap zero-gap validation and 13/13 fixed red-team defects across 4 Phase 5 audit rounds.
+  linked_paper_ids: [paper_6]
+  linked_phase_numbers: [5]
+  git_anchor_short: "d025853"
+
+- decision_id: dec-v107-phase6-goldwater-rule-ring3b
+  recorded_at: "2026-12-29"
+  spec_version: v1.6.0
+  category: epistemic_guardrail
+  initiator: human_steering
+  title: Enforce strict Goldwater Rule and anti-doxxing boundaries on Ring 3B (Paper VII)
+  trigger_context: Documentary analysis of 59 decision-makers created legal, ethical, and reputational risks if psychological speculation or private PII entered canonical records.
+  decision_taken: Restrict Ring 3B records strictly to verifiable public filings, essays, and interviews, banning clinical diagnoses, private PII, and uncited gossip via .strict() schemas.
+  alternatives_rejected: Storing unconstrained biographical notes or informal media commentary on individual executives and founders.
+  measurable_impact: Verified 59 figures, 117 directed relationship edges, 81 stance shifts, and 15/15 fixed Phase 6 defects under Pass 4aw.
+  linked_paper_ids: [paper_7]
+  linked_phase_numbers: [6]
+  git_anchor_short: "197dbd9"
+
+- decision_id: dec-v108-phase7-long-duree-anti-pooling
+  recorded_at: "2026-12-29"
+  spec_version: v1.7.0
+  category: research_loop
+  initiator: empirical_anomaly
+  title: Mandate null pooled scalar scores across heterogeneous sovereign and historical pillars
+  trigger_context: Combining fiscal headroom, defense floors, China domestic silicon parity, and metascience TFP into one index obscured contradictory causal signals.
+  decision_taken: "Require explicit pooledLongDureeStressScore: null and comparable null grand-means across analytical suites, keeping sub-pillars disaggregated."
+  alternatives_rejected: Constructing an arbitrary weighted composite stress score across incommensurable macro and hardware indicators.
+  measurable_impact: Locked disaggregated evaluation across Phases 6-12 (including 14/14 Phase 7 red-team fixes under Pass 4bd).
+  linked_paper_ids: [paper_4]
+  linked_phase_numbers: [7]
+  git_anchor_short: "e08a8a6"
+
+- decision_id: dec-v109-phase8-anti-pop-neuroscience-ring3c
+  recorded_at: "2026-12-30"
+  spec_version: v1.8.0
+  category: epistemic_guardrail
+  initiator: empirical_anomaly
+  title: Require peer-reviewed priors and myth corrections in Ring 3C cognition schemas
+  trigger_context: Cognitive neuroscience comparisons between human bandwidth and frontier LLMs frequently suffer from pop-science oversimplification and missing uncertainty bands.
+  decision_taken: Require onset/bandwidth intervals, peer-reviewed citations, and explicit plasticity/counter-evidence notes across Ring 3C (Paper VIII) tables.
+  alternatives_rejected: Summarizing evolutionary brain analogies qualitatively without numeric bandwidth bounds or counter-evidence trials.
+  measurable_impact: Validated 12 neural subsystems, Inverse-Moravec permutation test, and 12/12 fixed Phase 8 defects under Pass 4bk.
+  linked_paper_ids: [paper_8]
+  linked_phase_numbers: [8]
+  git_anchor_short: "f6d4c35"
+
+- decision_id: dec-v110-add-papers-x-xi-software-saas
+  recorded_at: "2026-12-30"
+  spec_version: v1.9.0
+  category: vision_expansion
+  initiator: human_steering
+  title: Expand monograph program with Paper X (software history) and Paper XI (post-AI SaaS)
+  trigger_context: Evaluating AI-era software disruption required a 75-year empirical baseline distinguishing secular ownership erosion from post-2023 generative compression.
+  decision_taken: Add Ring 2C (Phase 10, Paper X) and Ring 2D (Phase 11, Paper XI) with strict non-investment-advice and balanced non-survivor sampling rules.
+  alternatives_rejected: Analyzing 2024-2026 SaaS valuations in isolation without historical perpetual-to-subscription survival cohorts.
+  measurable_impact: Expanded canonical scope to 13 papers, 67 registered tables, and 1,204+ software supply series plus 296 survival cohorts.
+  linked_paper_ids: [paper_10, paper_11]
+  linked_phase_numbers: [10, 11]
+  git_anchor_short: "412a5e3"
+
+- decision_id: dec-v111-paper-xiii-zero-pii-telemetry
+  recorded_at: "2026-12-30"
+  spec_version: v1.10.0
+  category: automation_engineering
+  initiator: operational_incident
+  title: Launch Paper XIII (Ring M) zero-PII tick telemetry and live weekly-quota gate logging
+  trigger_context: Pre-reset Dec 24-27 metering anomalies and unattended autonomous ticks created blind spots in active-time accounting and weekly-quota burn rates.
+  decision_taken: Implement SHA-hashed sess-<hex> transcripts, 60s/180s/300s turn-gap caps, standardized */2 idle bounds, and live gate.sh quota logging into Ring M schemas.
+  alternatives_rejected: Relying on coarse wall-clock timestamps or committing raw local conversation transcripts with paths and prompt envelopes.
+  measurable_impact: Captured 328 locked P0-P9.05 baseline rows plus exact forward observed_gate_delta logs with zero PII leaks.
+  linked_paper_ids: [paper_13]
+  linked_phase_numbers: [9, 12, 13]
+  git_anchor_short: "d83d028"
+
+- decision_id: dec-v112-phase10-software-survival-pass4cc
+  recorded_at: "2026-12-30"
+  spec_version: v1.10.1
+  category: source_policy
+  initiator: redteam_audit
+  title: Enforce balanced non-survivor cohorts and left-truncation bounds in Ring 2C
+  trigger_context: Historical software directories heavily over-represent surviving incumbents and omit delisted or shuttered products across 1948-2026.
+  decision_taken: Require explicit left-truncation caveats, Manski zombie bounds, and Pass 4cc verification of 296 balanced surviving/failed software records.
+  alternatives_rejected: Estimating longevity solely from currently live package registries or active app store listings.
+  measurable_impact: Completed Phase 10 with 10/10 fixed red-team defects and zero unfilled gaps across Pass 4cc.
+  linked_paper_ids: [paper_10]
+  linked_phase_numbers: [10]
+  git_anchor_short: "2ac50f4"
+
+- decision_id: dec-v113-phase11-saas-edgar-pass4cm
+  recorded_at: "2026-12-31"
+  spec_version: v1.10.2
+  category: quality_gate
+  initiator: redteam_audit
+  title: Lock SEC EDGAR SaaS panel completeness and non-advice rules under Pass 4cm
+  trigger_context: "Wave 3-4 audits flagged potential NDR omissions, stale digest headers, and investment-advice phrasing drift across Ring 2D builder archetypes."
+  decision_taken: Harden Passes 4cd-4cm with GAAP margin completeness, NDR disclosure whitelists, stale-digest guards, and banned-advice regex enforcement.
+  alternatives_rejected: Soft warnings on missing SaaS metrics or unverified third-party blog multiples without SEC XBRL reconciliation.
+  measurable_impact: Closed Phase 11 with 17/17 fixed red-team defects, 594 sources verified, and 8,648 zero-gap cells.
+  linked_paper_ids: [paper_11]
+  linked_phase_numbers: [11]
+  git_anchor_short: "a8cf6c1"
+
+- decision_id: dec-v114-split-phase12-ui-phase13-manuscripts
+  recorded_at: "2026-12-31"
+  spec_version: v1.10.3
+  category: phase_decomposition
+  initiator: operational_incident
+  title: Decouple Astro 15-lens observatory (Phase 12) from Python/Quarto manuscripts (Phase 13)
+  trigger_context: Combining static web observatory engineering and multi-paper statistical manuscript generation inside one phase inflated verification blast radius and skipped-test risk.
+  decision_taken: "Build 16-step Phase 12 (0 CW, 2 RT) for apps/playground and 29-step Phase 13 (hard stop before P13.29) for reproducible papers and release freeze."
+  alternatives_rejected: Bundling web UI rendering, Matplotlib figure generation, and Zenodo release prep into one monolithic final phase.
+  measurable_impact: Enabled clean 16-route static build gating ahead of manuscript drafting while preserving the hard P13.29 human release stop.
+  linked_paper_ids: [paper_12, paper_13]
+  linked_phase_numbers: [12, 13]
+  git_anchor_short: "232cb21"
+
+- decision_id: dec-v115-obsidian-hud-and-7pillar-lens15
+  recorded_at: "2026-12-31"
+  spec_version: v1.10.4
+  category: automation_engineering
+  initiator: human_steering
+  title: Adopt Obsidian Telemetry HUD (<=250 KB/route) and 7-pillar clean-room Lens 15
+  trigger_context: Raw dist/views exports reached 65 MB and naive Lens 15 active-time dashboards omitted crawl scale, PRISMA yield, decision concordance, and clean-room independence.
+  decision_taken: Mandate Astro 5 + React 19 + ECharts with build-time <=256,000 B slices, zero external CDNs, and tracked zero-PII 7-pillar aggregates in data/methodology/ops-snapshots.json.
+  alternatives_rejected: Shipping Starlight docs-wiki templates, loading multi-MB JSON views client-side, or reading local .cache/ directories during public builds.
+  measurable_impact: Locked 15/15 live static routes, byte-identical clean-room Lens 15 rendering, and full 67/67 canonical table coverage.
+  linked_paper_ids: [paper_13]
+  linked_phase_numbers: [12]
+  git_anchor_short: "c4750a8"

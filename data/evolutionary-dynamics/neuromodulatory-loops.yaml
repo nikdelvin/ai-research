@@ -1,0 +1,160 @@
+- id: loop-dopamine-mesolimbic-rpe-seeking
+  system_name: Mesolimbic Dopamine Reward-Prediction-Error & Incentive-Salience Seeking Circuit
+  primary_neuromodulator_class: dopamine_rpe_seeking
+  evolutionary_conservation_level: pan_bilaterian
+  core_computational_role: "Midbrain VTA dopamine bursts compute temporal-difference reward prediction errors (TD-RPE) and assign incentive salience (\"wanting\") to cues predicting unexpected payoff, energizing exploratory foraging, alerting, and effort allocation across rewarding and aversive events (Schultz et al. 1997; Berridge & Robinson 1998; Bromberg-Martin et al. 2010; Salamone & Correa 2012)."
+  problem_solving_and_possession_loop_role: "Because TD-RPE decays once an outcome becomes fully predicted, this SEEKING substrate sustains goal-directed search, hypothesis testing, tool acquisition, and accumulation of option-value assets rather than terminating at static comfort (Hills 2006; Alcaro & Panksepp 2011; Berridge & Kringelbach 2015)."
+  economic_and_tech_incentive_mapping: "In frontier AI and venture markets, variable-schedule breakthroughs, benchmark surprises, equity optionality, and compute-cluster scaling sustain relentless capital mobilization whenever expected upside surprises exceed realized free cash flow."
+  popular_myth_corrected: "Refutes the pop-neuroscience myth that dopamine is a pure \"pleasure molecule\" or \"happy hormone\" requiring a \"dopamine detox\": Berridge & Robinson (1998) and Berridge & Kringelbach (2015) prove mesolimbic dopamine drives anticipatory wanting, effort exertion, and learning updates rather than opioid-mediated hedonic liking."
+  prosocial_or_balancing_counter_mechanism: "Dissociated opioid hedonic consummation, aversive RPE updates, and curiosity-directed scientific or open-source exploration redirect SEEKING away from zero-sum hoarding; explaining these conserved incentive circuits structurally never replaces legal, fiduciary, or governance accountability for speculative conduct."
+  source_ids: 
+    - src-p901-schultz-1997
+    - src-p901-berridge-robinson-1998
+    - src-p901-hills-2006
+    - src-p901-bromberg-martin-2010
+    - src-p901-alcaro-panksepp-2011
+    - src-p901-salamone-correa-2012
+    - src-p901-berridge-kringelbach-2015
+- id: loop-dopamine-nigrostriatal-habit-control
+  system_name: Nigrostriatal Dopamine Vigor & Dorsal-Striatal Habit Caching Circuit
+  primary_neuromodulator_class: dopamine_rpe_seeking
+  evolutionary_conservation_level: vertebrate_conserved
+  core_computational_role: "Substantia nigra pars compacta projections to dorsal striatum encode tonic response vigor tied to average reward rate and opportunity cost (Niv et al. 2007), while shifting repeated action sequences from goal-directed dorsomedial loops into amortized dorsolateral habit chunks conserved across chordates (Yin & Knowlton 2006; Graybiel 2008; Balleine & O’Doherty 2010; Yamamoto & Vernier 2011)."
+  problem_solving_and_possession_loop_role: "By caching proven motor and decision policies as low-energy model-free routines once outcome variance drops, the dorsal striatum frees finite cortical deliberation bandwidth — yet resists updating cached possession or control scripts when environmental payoffs shift (Daw et al. 2005)."
+  economic_and_tech_incentive_mapping: "Mirrors organizational standard operating procedures, legacy capital-allocation playbooks, default cloud procurement habits, and incumbent distribution moats that persist past their optimal horizon because model-free repetition carries lower immediate switching cost than re-planning."
+  popular_myth_corrected: "Refutes the oversimplified myth that habits are mindless reflex failures unrelated to value computation: Yin & Knowlton (2006), Graybiel (2008), and Daw et al. (2005) demonstrate that dorsal-striatal caching is an uncertainty-sensitive Bayesian efficiency trade-off amortizing metabolic and decision latency."
+  prosocial_or_balancing_counter_mechanism: "Prefrontal model-based override, explicit institutional sunset clauses, periodic zero-based audits, and open-benchmark re-evaluations force cached routines to re-contest empirical validity; structural habit inertia explains institutional lag without excusing fiduciary or regulatory negligence."
+  source_ids: 
+    - src-p901-yin-knowlton-2006
+    - src-p901-niv-2007
+    - src-p901-graybiel-2008
+    - src-p901-balleine-odoherty-2010
+    - src-p901-yamamoto-vernier-2011
+    - src-p901-daw-2005
+- id: loop-serotonin-patience-aversion
+  system_name: Dorsal Raphe Serotonin Temporal Patience & Aversive-Inhibition Circuit
+  primary_neuromodulator_class: serotonin_status_calibration
+  evolutionary_conservation_level: pan_bilaterian
+  core_computational_role: "Dorsal raphe nucleus (DRN) serotonergic firing modulates behavioral inhibition, aversive-prediction pruning, and waiting for delayed rewards rather than driving a single monotonic valence scalar (Cools et al. 2008; Dayan & Huys 2009; Crockett et al. 2009; Miyazaki et al. 2014)."
+  problem_solving_and_possession_loop_role: "Sustained waiting tolerance lets problem solvers bridge multi-step investment gaps and avoid impulsive loss-chasing, pruning high-risk dead ends while maintaining persistence when payoff delays remain predictable and credible."
+  economic_and_tech_incentive_mapping: "Connects conceptually to investor patience horizons across multi-year fab, energy-grid, and foundation-model R&D buildouts, where credible milestone visibility buffers panic liquidation relative to opaque delayed-cash-flow narratives."
+  popular_myth_corrected: "Refutes the reductive \"chemical imbalance\" and \"happy hormone\" myths: Moncrieff et al. (2022) umbrella review found no consistent support for low baseline serotonin causing depression, while Jauhar et al. (2023) countered that receptor-plasticity and treatment effects remain far more nuanced than either simplistic slogan."
+  prosocial_or_balancing_counter_mechanism: "Long-horizon scientific replication, transparent milestone escrows, and delayed-payoff cooperative institutions align patience with verifiable progress rather than blind sunk-cost endurance; biological accounts of impatience never displace legal disclosure duties or fiduciary accountability."
+  source_ids: 
+    - src-p901-cools-2008
+    - src-p901-dayan-huys-2009
+    - src-p901-crockett-2009
+    - src-p901-miyazaki-2014
+    - src-p901-moncrieff-2022
+    - src-p901-jauhar-2023
+- id: loop-serotonin-social-rank-calibration
+  system_name: Serotonergic Social-Rank Calibration & Harm-Aversion Circuit
+  primary_neuromodulator_class: serotonin_status_calibration
+  evolutionary_conservation_level: vertebrate_conserved
+  core_computational_role: "Across phylogenetically distant lineages from crustaceans to primates, serotonergic signaling interacts bidirectionally with social rank, alliance building, and harm aversion — with behavioral polarity reversing depending on baseline status, prior contest outcomes, and coalition context (Raleigh et al. 1991; Edwards & Kravitz 1997; Crockett et al. 2010; Watanabe & Yamamoto 2015)."
+  problem_solving_and_possession_loop_role: "Calibrates willingness to contest scarce resources, hold territory, or defer to dominant rivals while weighing interpersonal harm costs; status acquisition depends as much on prosocial alliance recruitment as on agonistic suppression (Raleigh et al. 1991; Crockett et al. 2010)."
+  economic_and_tech_incentive_mapping: "Informs academic prestige hierarchies, open-source maintainer reputation games, and executive positioning inside winner-take-most compute and talent markets where relative rank shapes capital access and boardroom leverage."
+  popular_myth_corrected: "Refutes the deterministic myth that high serotonin linearly enforces alpha dominance across individuals: Raleigh et al. (1991) showed dominance transitions in vervet monkeys relied on affiliative female alliances, and Edwards & Kravitz (1997) plus Crockett et al. (2010) demonstrate steep context dependence and harm-aversion effects."
+  prosocial_or_balancing_counter_mechanism: "Egalitarian prestige norms, blind peer review, open-source attribution ledgers, and distributed board governance buffer raw zero-sum status contests; recognizing conserved rank-calibration mechanisms never absolves market participants of antitrust or fiduciary accountability."
+  source_ids: 
+    - src-p901-raleigh-1991
+    - src-p901-edwards-kravitz-1997
+    - src-p901-crockett-2010
+    - src-p901-watanabe-yamamoto-2015
+- id: loop-hpa-cortisol-uncertainty-control
+  system_name: "HPA-Axis Cortisol Uncertainty, Control & Social-Evaluative Threat Loop"
+  primary_neuromodulator_class: hpa_cortisol_stress_control
+  evolutionary_conservation_level: vertebrate_conserved
+  core_computational_role: "The hypothalamic-pituitary-adrenal (HPA) axis releases glucocorticoids in a four-mode adaptive cascade (permissive, suppressive, stimulatory, preparative) to mobilize metabolic energy specifically under high uncertainty and uncontrollable social-evaluative threat, turning maladaptive through chronic allostatic load (McEwen 1998; Sapolsky et al. 2000; Dickerson & Kemeny 2004; Peters et al. 2017)."
+  problem_solving_and_possession_loop_role: "Because perceived controllability powerfully down-regulates dorsal raphe and HPA threat signaling (Maier & Watkins 2005; Sherman et al. 2012), owning proprietary tools, compute reserves, and capital buffers functions physiologically as uncertainty-reduction insurance while acute threat narrows cognitive flexibility (Arnsten 2009)."
+  economic_and_tech_incentive_mapping: "Explains why executive cohorts and sovereign states aggressively stockpile GPUs, critical minerals, IP portfolios, and defensive liquidity buffers under competitive uncertainty — seeking structural controllability rather than purely hedonistic consumption."
+  popular_myth_corrected: "Refutes the reductive myth that cortisol is merely a \"toxic stress hormone\" or that subordinate status uniformly causes higher stress across species: Sapolsky et al. (2000) detail essential metabolic regulation, and Sapolsky (2005) proves hierarchy stability, harassment rates, and coping outlets govern which rank bears peak physiological load."
+  prosocial_or_balancing_counter_mechanism: "Transparent governance, institutional safety nets, predictable regulatory rules, and verifiable mutual-security treaties reduce uncertainty without zero-sum hoarding; understanding HPA control-seeking structurally never excuses unlawful monopolization or evading fiduciary oversight."
+  source_ids: 
+    - src-p901-mcewen-1998
+    - src-p901-sapolsky-2000
+    - src-p901-dickerson-kemeny-2004
+    - src-p901-maier-watkins-2005
+    - src-p901-sapolsky-2005
+    - src-p901-sherman-2012
+    - src-p901-peters-2017
+    - src-p901-arnsten-2009
+- id: loop-noradrenaline-lc-explore-exploit
+  system_name: Locus Coeruleus Noradrenaline Adaptive-Gain & Explore-Exploit Circuit
+  primary_neuromodulator_class: noradrenaline_arousal_vigilance
+  evolutionary_conservation_level: vertebrate_conserved
+  core_computational_role: "Tonic versus phasic locus coeruleus norepinephrine (LC-NE) firing implements an inverted-U adaptive-gain controller that switches networks between focused task exploitation (moderate tonic, crisp phasic bursts) and broad exploratory network resets when unexpected uncertainty spikes (Aston-Jones & Cohen 2005; Yu & Dayan 2005; Bouret & Sara 2005; Jepma & Nieuwenhuis 2011)."
+  problem_solving_and_possession_loop_role: Prevents premature lock-in to failing strategies by triggering rapid functional disengagement and hypothesis scanning when prediction errors exceed expected noise — yet excessive tonic arousal degrades working memory and favors rigid defensive reactions (Arnsten 2009).
+  economic_and_tech_incentive_mapping: "Parallels capital-market and R&D portfolio switching between intense scaling exploitation (dense Transformer training runs) and exploratory pivoting (alternative architectures, robotics, inference-time compute) when marginal benchmark returns unexpectedly flatten."
+  popular_myth_corrected: "Refutes the linear productivity myth that higher arousal or vigilance monotonically sharpens focus: Aston-Jones & Cohen (2005) and Arnsten (2009) establish a strict inverted-U curve where excessive tonic noradrenaline fractures prefrontal task focus into distractible scanning and stress-driven rigidity."
+  prosocial_or_balancing_counter_mechanism: "Protected basic-research grants, explicit uncertainty disclosures, cooling-off periods, and stage-gated exploration budgets stabilize societal explore-exploit balance without crisis-driven panic swings; neural arousal limits explain reactive errors without excusing legal or safety-governance breaches."
+  source_ids: 
+    - src-p901-aston-jones-cohen-2005
+    - src-p901-yu-dayan-2005
+    - src-p901-bouret-sara-2005
+    - src-p901-jepma-nieuwenhuis-2011
+    - src-p901-arnsten-2009
+- id: loop-oxytocin-vasopressin-parochial-bonding
+  system_name: "Oxytocin-Vasopressin Social-Salience, Bonding & Parochial-Altruism Circuit"
+  primary_neuromodulator_class: oxytocin_vasopressin_prosocial
+  evolutionary_conservation_level: mammalian_conserved
+  core_computational_role: "Hypothalamic oxytocin and vasopressin neuropeptides descend from ancient reproductive peptides (Garrison et al. 2012) expanded in mammals to heighten social-cue salience, pair bonding, and selective trust modulation (Donaldson & Young 2008; Shamay-Tsoory & Abu-Akel 2016) — operating with pronounced context and person dependence rather than uniform warmth (Bartz et al. 2011)."
+  problem_solving_and_possession_loop_role: "Stabilizes high-trust small-group coalitions capable of pooling risk, defending shared territory, and transferring tacit expertise across generations, while simultaneously sharpening in-group favoritism and defensive aggression toward perceived out-group rivals (De Dreu et al. 2010)."
+  economic_and_tech_incentive_mapping: "Aligns with tightly knit founder networks, repeat co-investment syndicates, mentor-diaspora recruiting, and national-champion coalitions that solve coordination friction inside teams while risking insularity, crony protection, and inter-bloc race dynamics."
+  popular_myth_corrected: "Refutes the widespread \"cuddle hormone\" and universal \"love hormone\" myth: De Dreu et al. (2010) proved oxytocin intensifies parochial altruism and out-group defense, Bartz et al. (2011) showed strong context reversal, and Nave et al. (2015) plus Walum et al. (2016) exposed severe replication failures and low statistical power in Kosfeld et al. (2005)-style intranasal trust claims."
+  prosocial_or_balancing_counter_mechanism: "Cross-group civic institutions, open-standards treaties, transparent third-party verification, and diverse conflict-of-interest boards extend cooperation beyond parochial in-groups; evolutionary coalition psychology never excuses insider dealing, collusion, or fiduciary self-dealing under law."
+  source_ids: 
+    - src-p901-kosfeld-2005
+    - src-p901-donaldson-young-2008
+    - src-p901-de-dreu-2010
+    - src-p901-bartz-2011
+    - src-p901-garrison-2012
+    - src-p901-shamay-tsoory-2016
+    - src-p901-nave-2015
+    - src-p901-walum-2016
+- id: loop-opioid-hedonic-consummation-buffering
+  system_name: "Endogenous Opioid Hedonic Consummation, Opponent-Process & Attachment-Buffering Circuit"
+  primary_neuromodulator_class: endogenous_opioid_hedonic
+  evolutionary_conservation_level: vertebrate_conserved
+  core_computational_role: "Localized mu-opioid hotspots in nucleus accumbens and ventral pallidum mediate consummatory hedonic \"liking\" and pain-pleasure valuation (Leknes & Tracey 2008; Berridge & Kringelbach 2015), regulated by opponent-process allostatic down-regulation that pulls static reward states back toward baseline after repeated exposure (Solomon & Corbit 1974; Koob & Le Moal 2001)."
+  problem_solving_and_possession_loop_role: "Separates consummation satisfaction from dopaminergic pursuit: rapid opponent-process adaptation erodes the hedonic return of static wealth or possession plateaus, creating hedonic treadmills unless buffered by durable social attachment bonds (Machin & Dunbar 2011)."
+  economic_and_tech_incentive_mapping: "Helps explain why realized capital milestones and market-share victories rarely terminate expansion races at a fixed sufficiency threshold — diminishing static marginal utility keeps attention returning to relative growth, defensive moats, and next-horizon targets."
+  popular_myth_corrected: "Refutes the myth that hedonic enjoyment and craving share one unified dopamine reward dial: Solomon & Corbit (1974), Koob & Le Moal (2001), and Berridge & Kringelbach (2015) prove mu-opioid consummation (\"liking\") is anatomically separable from incentive salience (\"wanting\") and actively down-regulates under repetition."
+  prosocial_or_balancing_counter_mechanism: "Durable social attachment networks, non-rivalrous scientific/cultural commons enjoyment, and intrinsic craft mastery decouple human well-being from endless positional accumulation; opponent-process biology never diminishes legal responsibility or fiduciary duty for excessive risk-taking."
+  source_ids: 
+    - src-p901-solomon-corbit-1974
+    - src-p901-koob-le-moal-2001
+    - src-p901-leknes-tracey-2008
+    - src-p901-machin-dunbar-2011
+    - src-p901-berridge-kringelbach-2015
+- id: loop-pfc-cognitive-control-metacontrol
+  system_name: Primate-Expanded dlPFC/dACC Expected-Value-of-Control & Metacontrol Override Circuit
+  primary_neuromodulator_class: prefrontal_executive_override
+  evolutionary_conservation_level: primate_expanded
+  core_computational_role: "Granular lateral prefrontal cortex and dorsal anterior cingulate integrate active goal maintenance (Miller & Cohen 2001) with the Expected Value of Control (Shenhav et al. 2013) to arbitrate dynamically between expensive model-based planning and cheap habitual control (Daw et al. 2005; Hare et al. 2009), expanding dramatically in primate lineages (Preuss & Wise 2022)."
+  problem_solving_and_possession_loop_role: "Enables counterfactual simulation, delayed-gratification self-control, and override of short-sighted acquisitive or threat-driven impulses — yet remains metabolically costly and acutely fragile under high stress, sleep loss, or time pressure when catecholamine surges weaken dlPFC recurrent firing (Arnsten 2009)."
+  economic_and_tech_incentive_mapping: "Governs strategic patience, architectural rigor, and safety-gate discipline inside frontier AI labs and capital allocators — explaining why crisis compression, quarterly earnings pressure, and intense race deadlines systematically degrade deliberative risk review."
+  popular_myth_corrected: "Refutes the \"triune brain\" / \"reptilian brain\" myth casting prefrontal cortex as an infallible rational CEO overruling primitive instincts: Preuss & Wise (2022) detail graded vertebrate/primate homology, and Arnsten (2009) plus Shenhav et al. (2013) show PFC control is cost-rationed and rapidly offline-switched under acute stress."
+  prosocial_or_balancing_counter_mechanism: "Externalized pre-commitments, mandatory cooling-off windows, independent adversarial red-team boards, and auditable staging gates compensate for stress-fragile executive control; neural fragility under deadline pressure never lowers statutory, safety, or fiduciary accountability."
+  source_ids: 
+    - src-p901-miller-cohen-2001
+    - src-p901-daw-2005
+    - src-p901-arnsten-2009
+    - src-p901-hare-2009
+    - src-p901-shenhav-2013
+    - src-p901-preuss-wise-2022
+- id: loop-pfc-vmpfc-norm-prosocial-valuation
+  system_name: vmPFC / rLPFC Fairness Valuation & Sanction-Enforced Institutional Norm Circuit
+  primary_neuromodulator_class: prefrontal_executive_override
+  evolutionary_conservation_level: primate_expanded
+  core_computational_role: "Ventromedial and right lateral prefrontal networks integrate social-preference utility against immediate self-interest (Sanfey et al. 2003; Fehr & Camerer 2007), while causal neuroimaging and noninvasive stimulation demonstrate that rLPFC norm compliance adjusts sharply to the credibility of third-party punishment and sanction risk (Spitzer et al. 2007; Buckholtz & Marois 2012; Ruff et al. 2013)."
+  problem_solving_and_possession_loop_role: "Allows large-scale non-kin groups to stabilize property boundaries, contract credibility, and public-goods contribution — transforming costly one-off enforcement into internalized expectations as long as third-party adjudication stays visibly credible."
+  economic_and_tech_incentive_mapping: "Directly underpins antitrust deterrence, corporate governance charters, disclosure enforcement, and international AI safety/compute treaties: voluntary pledges alone face severe defection pressure once market payoffs swamp reputational penalties."
+  popular_myth_corrected: "Refutes the naive myth that human fairness norms operate as purely self-sustaining altruistic intuition independent of enforcement: Spitzer et al. (2007) and Ruff et al. (2013) prove rLPFC-dependent compliance drops steeply when credible third-party sanctions are removed or perturbed."
+  prosocial_or_balancing_counter_mechanism: "Independent courts, credible antitrust and fiduciary law, transparent audit rights, and enforceable third-party sanctions preserve cooperative equilibria at civilizational scale; structural neuro-evolutionary explanation never exonerates illegal conduct or substitutes for legal and fiduciary accountability."
+  source_ids: 
+    - src-p901-sanfey-2003
+    - src-p901-fehr-camerer-2007
+    - src-p901-spitzer-2007
+    - src-p901-buckholtz-marois-2012
+    - src-p901-ruff-2013

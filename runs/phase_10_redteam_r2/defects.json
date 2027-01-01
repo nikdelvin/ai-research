@@ -1,0 +1,68 @@
+{
+  "round": 2,
+  "recorded_at": "2026-12-30T16:58:00Z",
+  "checks_run": [
+    "V01-ci-full",
+    "V02-offline-adapter-replay",
+    "V03-all-epistemic-inventories-zero-gap",
+    "V04-sqlite-integrity",
+    "V05-sql-views-and-fts5",
+    "V06-zero-orphan-source-md",
+    "V07-zero-broken-relative-links",
+    "V08-zero-encoding-and-control-chars",
+    "V09-sha-and-provenance-hygiene",
+    "V10-zero-unlinked-digests",
+    "V11-workspace-and-secret-hygiene",
+    "V12-fair-and-doc-version-sync",
+    "L4-adapter-schema-and-validator-edges",
+    "L5-adversarial-epistemic-and-statistical-stress"
+  ],
+  "lenses_run": [
+    "L4-adapter-schema-and-validator-edges",
+    "L5-adversarial-epistemic-and-statistical-stress"
+  ],
+  "defects_found_count": 4,
+  "defects": [
+    {
+      "id": "D1",
+      "severity": "HIGH",
+      "category": "p1009_stale_aalen_johansen_cif_table_in_monograph",
+      "file": "content/software/software-survival-and-ownership-regimes.md",
+      "detail": "Section 5.1 lines 83-84 print stale Aalen-Johansen competing-risks CIF values contradicting both live analyzeSoftwareHistory() and independent SQLite re-computation: b2b_web_saas (n=120) prints CIF_death(10)=0.3177, CIF_acq(10)=0.0954 (+3.25 pp / +51.7% relative error vs true 0.0629), S_free(10)=0.5869 (vs 0.6200), CIF_death(20)=0.4530 (vs 0.4477), CIF_acq(20)=0.1095 (vs 0.1161), S_free(20)=0.4375 (vs 0.4363); games_drm_storefronts (n=40) prints CIF_death(10)=0.3690 (vs 0.3605), CIF_acq(10)=0.0263 (-2.45 pp / -48.2% relative error vs true 0.0508), S_free(10)=0.6047 (vs 0.5887), CIF_death(20)=0.4712 (vs 0.4633), CIF_acq(20)=0.0562 (vs 0.0508), S_free(20)=0.4726 (vs 0.4859). Originated in initial P10.09 commit 18b9e8cb; zero bleed into findings.jsonl or mechanisms.yaml.",
+      "proposed_fix": "Update content/software/software-survival-and-ownership-regimes.md:83-84 to exact live analyzeSoftwareHistory() values, add a regression test in packages/cli/test/software-history.test.ts locking all 4 Section 5.1 segment rows against live competingRisksBySegment (h=10,20), and refresh content/audits/phase10-coverage-inventory.md via bun run inventory:phase10 --write.",
+      "fixed": false,
+      "root_cause_fix": null
+    },
+    {
+      "id": "D2",
+      "severity": "MEDIUM",
+      "category": "validator_pass_4bs_4cc_vs_phase10_inventory_bypass_gaps",
+      "file": "packages/cli/src/validator.ts",
+      "detail": "Isolated /tmp mutation PoCs (M1-M31) proved validateDataset() returned ok: true (0 errors) on 8 distinct mutant classes rejected as unfilled_gap by buildPhase10CoverageInventory(): (M1/M18) reserved Phase 11 registry_source (product_hunt, yc_directory) in Pass 4bs/4bt; (M2) local file:///(Users|home)/ URI in software_supply_series notes (Pass 4bs/4bt); (M3/M20) one-sided pricing_shift_year / pricing_shift_summary across Pass 4bu/4bv/4bw; (M5/M19) active product with non-null failure_mechanism across Pass 4bu/4bv/4bw; (M10) <40-char pricing_shift_summary in Pass 4bu (inconsistent with Pass 4bv/4bw); (M11/M22) local file:/// URI in software_product_cohort text fields (Pass 4bu/4bv/4bw); (M14/M23/M24) non-null physical/geo cols (hazard_class, bilateral_theater, monetary_impact_usd_m, capacity_mw, power_source_type), <80-char summary, and local file:/// URI in digital_ownership_consumer_law policy_social_events (Pass 4by); and (M26) PHASE10_LICENSE_OVERRIDES downgrade on structured_digest_only Phase 10 sources (PHASE10_LICENSE_OVERRIDES absent from Pass 4cc).",
+      "proposed_fix": "Tighten Pass 4bs (17884-17967), 4bt (18322-18393), 4bu (18777-18868), 4bv (19288-19387), 4bw (19869-19958), 4by (20689-20713), and 4cc in packages/cli/src/validator.ts to full parity with phase10-inventory.ts (importing PHASE10_LICENSE_OVERRIDES from @ai-research/pipeline; zero data/ mutations), and add negative regression tests in packages/cli/test/pipeline.test.ts verifying all 8 mutant classes hard-fail validateDataset().",
+      "fixed": false,
+      "root_cause_fix": null
+    },
+    {
+      "id": "D3",
+      "severity": "MEDIUM",
+      "category": "cox_ph_monotone_separation_unflagged_2e270_ci_high",
+      "file": "packages/cli/src/software-history.ts",
+      "detail": "In coxModels[2].earlyWindowEfron (launch_epoch_vs_1990_2007_baseline, split t=4, 0 deaths in 1948-1989 within t<=4), epoch_1948_1989 hits the hard Newton-Raphson clamp beta=-12 yet fitCoxPh() (lines 1112-1163) emits identifiable: true, se=323.7749, hazardRatio=0, ciLow=0, ciHigh=2.4328947656615915e+270, waldZ=-0.0371, pValue=0.970435 because preRidgeDiag > 1e-12 and 2.43e+270 < Number.MAX_VALUE. Overall LRT (lrtChi2=30.1146, lrtDf=3, p=0.000001) remains valid under monotone separation; only Wald SE/CI/z/p break down.",
+      "proposed_fix": "Add monotoneSeparated: boolean to CoxCoefficient in packages/cli/src/software-history.ts. Trigger monotoneSeparated=true when Math.abs(b) >= 11.99 || rawSe > 50 || !Number.isFinite(rCiHigh) || rCiHigh > 1e6, keeping identifiable=true (preserving valid lrtDf=3) while emitting null se/ciLow/ciHigh/waldZ/pValue. Add regression tests in packages/cli/test/software-history.test.ts confirming epoch_1948_1989 early window sets monotoneSeparated=true, preserves lrtDf=3, and every non-null ciHigh <= 1e6 across all coxModels.",
+      "fixed": false,
+      "root_cause_fix": null
+    },
+    {
+      "id": "D4",
+      "severity": "LOW",
+      "category": "p10_inventory_stale_label_guard_and_minor_oss_fork_note",
+      "file": "packages/cli/src/phase10-inventory.ts",
+      "detail": "packages/cli/src/phase10-inventory.ts:226,380 checks only STALE_PAPER8_RE (/\\bPaper VIII\\b/) on src-p10* digests, missing stale 'Paper X Synthesis Findings' regressions. Separately, content/software/historical-laws-of-software-longevity.md:35 writes '9/11 forked terminal lineages' (matching P10.05) without clarifying the '10/11 continued terminal OSS lineages' count (incl. apache-harmony -> OpenJDK successor) printed on lines 17, 39, 115 and in P10.09.",
+      "proposed_fix": "Add STALE_P10_DIGEST_RE = /\\bPaper VIII\\b|Paper X Synthesis Findings/ in packages/cli/src/phase10-inventory.ts and apply at line 380 for src-p10* digests (keeping STALE_PAPER8_RE for content/software/*.md). Clarify historical-laws-of-software-longevity.md:35 ('9/11 direct/CNCF forks; 10/11 incl. OpenJDK successor per P10.09'). Add a negative unit test in packages/cli/test/phase10-inventory.test.ts and refresh content/audits/phase10-coverage-inventory.md via --write.",
+      "fixed": false,
+      "root_cause_fix": null
+    }
+  ],
+  "notes": "Phase 10 Red-Team R2 Tick 1 read-only audit (V01-V12 + orthogonal deep lenses L4-adapter-schema-and-validator-edges and L5-adversarial-epistemic-and-statistical-stress; 14 checks total) passed ALL 12 mandatory vectors: CI (706/706 pass, 130,092 expect(), 119 files, 405.08s; biome 275 files 0/0/0; 85,524 rows across 63/67 tables; 31,898 FTS5; 80 SQL / 81 JSON views; 63 Parquet = 5,832,482 B), 80/80 zero-auth offline adapter replays (0 diffs/conflicts/schema errors), 9/9 zero-gap inventories w/ 100% disk MD parity (0/6,488 Phase 10, 196,471 B), SQLite integrity/FK, V05 views & 19 FTS5 probes, V06 (3,583/3,583 local .md), V07 (3,539 authored .md, 0 missing/broken; em-dash -- GFM slug verified), V08 (3,627 files, 0 bad chars), V09 (282/282 open-card SHA parity, dup_urls=4), V10 (0 small/unlinked/template bugs/stale headings), V11 (0 real secrets), V12 (0.10.0-phase10 synced, 0 active R1 leftovers). Orthogonal L4+L5 verified controls (651/651 phase10-cards consistency, FDA EO 14434 title authentic, 45 non-discrete shifts / 32 zombies / 2 pre-DOI classics justified, 0 non-finite values, chiSquarePValue max err 2.99e-8, MAX_AJ_IDENTITY_GAP=0) and uncovered 4 genuine defects (D1 [HIGH] stale Aalen-Johansen CIF table in P10.09 monograph lines 83-84, D2 [MEDIUM] 8-class validator Pass 4bs-4cc bypass gaps vs phase10-inventory.ts, D3 [MEDIUM] unflagged Cox monotone separation beta=-12 / ciHigh=2.43e+270 on epoch_1948_1989 early window, D4 [LOW] STALE_P10_DIGEST_RE gap + 9/11 vs 10/11 clarification in historical-laws-of-software-longevity.md:35). Handed off cleanly to fresh isolated Tick 2 Fixer; runner:record-round intentionally NOT called in Tick 1."
+}

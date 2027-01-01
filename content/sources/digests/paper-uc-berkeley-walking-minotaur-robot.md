@@ -19,7 +19,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `uc-berkeley/walking-minotaur-robot` | Walking Minotaur robot | T2 | `2019-06-19` | `robotics_vla` | `—` | `L0_closed_api` | `Proprietary` | — | — | — |
+| `uc-berkeley/walking-minotaur-robot` | Walking Minotaur robot | T2 | `2019-06-19` | `robotics_vla` | `rl_policy` | `L0_closed_api` | `Proprietary` | — | — | — |
 
 ## Grounded Factual Overview
 

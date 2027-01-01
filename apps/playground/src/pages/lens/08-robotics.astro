@@ -1,0 +1,121 @@
+---
+import CounterEvidenceDrawer, { type CounterEvidenceBullet } from '@components/CounterEvidenceDrawer.astro'
+import LensFooterNav from '@components/LensFooterNav.astro'
+import LensHeader from '@components/LensHeader.astro'
+import LensKpiStrip, { type KpiCardItem } from '@components/LensKpiStrip.astro'
+import { getAdjacentLenses, getLensBySlug } from '@config/lenses'
+import type { OverviewPayload, SearchIndexPayload } from '@data/builders/overview'
+import type { RoboticsPayload } from '@data/builders/robotics'
+import overviewJson from '@data/generated/overview.json'
+import roboticsJson from '@data/generated/robotics.json'
+import searchIndexJson from '@data/generated/search-index.json'
+import { RoboticsBelowFoldDeck } from '@features/robotics/RoboticsBelowFoldDeck'
+import { RoboticsHeroDeck } from '@features/robotics/RoboticsHeroDeck'
+import HudLayout from '@layouts/HudLayout.astro'
+
+const overview = overviewJson as unknown as OverviewPayload
+const searchIndex = searchIndexJson as unknown as SearchIndexPayload
+const robotics = roboticsJson as unknown as RoboticsPayload
+const lens = getLensBySlug('08-robotics')
+const adjacent = getAdjacentLenses('/lens/08-robotics')
+const m = robotics.meta
+const a = robotics.dualFront.usMacroAnchors
+
+const kpis: readonly KpiCardItem[] = [
+  {
+    label: 'IFR 2025 vs Humanoids',
+    value: `${Math.round(m.ifr2025GlobalInstalls / 1000)}k / ${Math.round(m.q32026CumulativeHumanoids / 1000)}k`,
+    subLabel: `2.29× tracker spread · ${m.breakFlagCount} break flags`,
+    sourceTag: 'v_robotics_deployments_panel',
+    accent: 'primary'
+  },
+  {
+    label: 'Embodied VLA Telemetry',
+    value: `${m.vlaModelCount} / 0% interv.`,
+    subLabel: `${m.vlaTeleopDisclosedCount} teleop · ${m.vlaSimDisclosedCount} sim · 1 kHz S0`,
+    sourceTag: 'v_embodied_vla_landscape',
+    accent: 'warning'
+  },
+  {
+    label: '2030 Robot-FTE TCO',
+    value: '$31.7k / 2-sh.',
+    subLabel: '1:8 teleop · 0.34× DE · 2.07× CN',
+    sourceTag: 'analyze:robotics-tco',
+    accent: 'accent'
+  },
+  {
+    label: 'Dual-Front Exposure',
+    value: `${(a.physicalPanelEmpK / 1000).toFixed(1)}M / ${m.physicalSocCount} SOC`,
+    subLabel: `$${(a.physicalLoadedWageBillUsdB / 1000).toFixed(2)}T bill · ${a.dualExposedSocCount} dual · ${a.spofCap2035ScaleFactor.toFixed(3)}× cap`,
+    sourceTag: 'v_dual_front_exposure_summary',
+    accent: 'error'
+  }
+]
+
+const caveats: readonly CounterEvidenceBullet[] = [
+  {
+    label: 'Tracker & census breaks',
+    anchor: '2025 humanoids: IFR ~7k / Omdia 13.3k / Counterpoint ~16k; CN break 470→166→193/10k',
+    impact: 'Non-comparable taxonomies never pool; zero interpolation across NBS census breaks.'
+  },
+  {
+    label: 'Undisclosed autonomy & sim mixing',
+    anchor: `${m.vlaTeleopDisclosedCount}/${m.vlaModelCount} teleop hrs, ${m.vlaSimDisclosedCount}/${m.vlaModelCount} sim hrs (GR00T N1 9.4×), ${m.vlaInterventionDisclosedCount}/${m.vlaModelCount} continuous intervention %`,
+    impact: 'Lab demos omit sustained production intervention driving real teleop OPEX.'
+  },
+  {
+    label: 'Gross task-FTE vs. Layer-6 SPOF ceiling',
+    anchor: `2035 mid build ${a.impliedUs2035MidBuildUnitsK.toFixed(1)}k/yr = 303% of IFR 2025 flow (${a.spofCap2035ScaleFactor.toFixed(3)}× cap); NdFeB 90% CN`,
+    impact: 'Unconstrained S-curves ignore magnet, actuator, and tactile-hand buildout limits.'
+  },
+  {
+    label: 'Wage accounting & Amazon confounder',
+    anchor: 'DE/EU Eurostat 1.00× un-multiplied; JPN S13 2021; Amazon rev/emp +55.7% AWS+CPI',
+    impact: 'Regional payback depends on statutory burden, FX, and consolidated segment mix.'
+  },
+  {
+    label: 'Causal wedge & prospective horizon',
+    anchor: `7/8 firm gains vs 4/6 local losses; 0/${m.forecastPreregisteredCount} prereg resolved; 3 OEM Brier 0.240`,
+    impact: 'Own-firm studies hide business stealing; 2027–2040+ trajectories stay untested.'
+  }
+]
+
+const thesis =
+  'IFR 603k industrial output dwarfs ~38k humanoids; 1:8 teleop TCO ($31.7k) beats US/EU wages yet hits Layer-6 SPOF walls.'
+const scopeNotice = `E5_STRUCTURAL_ESTIMATE gross task-FTE vs. net unemployment distinction; zero subjective Brier odds in P5.08. ${m.academicDisclaimer}`
+---
+
+<HudLayout
+  title={`${lens?.shortTitle ?? '08 Robotics'} · ${lens?.title ?? 'Embodied AI, Robotics & Labor Front'} — AI Research Observatory`}
+  description={lens?.hook ?? 'IFR scaling, VLA models, TCO breakeven, and 52-SOC dual-front exposure.'}
+  ringLabel={lens?.ringLabel ?? 'Ring 2B'}
+  activeTitle={lens?.shortTitle ?? '08 Robotics'}
+  totalRows={overview.totalRows}
+  lensCount={overview.lensCards.length}
+  searchIndex={searchIndex}
+>
+  <LensHeader
+    ringLabel={lens?.ringLabel ?? 'Ring 2B'}
+    title={lens?.title ?? 'Embodied AI, Robotics & Labor Front'}
+    thesis={thesis}
+    paper={lens?.paper ?? 'Paper VI'}
+    views={[
+      'v_robotics_deployments_panel',
+      'v_embodied_vla_landscape',
+      'v_occupation_exposure_panel',
+      'v_dual_front_exposure_summary'
+    ]}
+    status="live"
+    stepId="P12.09"
+  />
+
+  <LensKpiStrip items={kpis} />
+
+  <RoboticsHeroDeck client:load data={robotics} />
+
+  <RoboticsBelowFoldDeck client:visible data={robotics} />
+
+  <CounterEvidenceDrawer bullets={caveats} scopeNotice={scopeNotice} />
+
+  <LensFooterNav prev={adjacent.prev} next={adjacent.next} />
+</HudLayout>

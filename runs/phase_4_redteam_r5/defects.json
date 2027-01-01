@@ -1,0 +1,60 @@
+{
+  "round": 5,
+  "recorded_at": "2026-12-27T10:07:05.000Z",
+  "checks_run": [
+    "V01-ci-full",
+    "V02-offline-adapter-replay",
+    "V03-all-epistemic-inventories-zero-gap",
+    "V04-sqlite-integrity",
+    "V05-sql-views-and-fts5",
+    "V06-zero-orphan-source-md",
+    "V07-zero-broken-relative-links",
+    "V08-zero-encoding-and-control-chars",
+    "V09-sha-and-provenance-hygiene",
+    "V10-zero-unlinked-digests",
+    "V11-workspace-and-secret-hygiene",
+    "V12-fair-and-doc-version-sync",
+    "L1-raw-cache-and-primary-truth",
+    "L2-cross-ring-reconciliation-and-math",
+    "L3-temporal-legal-security-goldwater"
+  ],
+  "lenses_run": [
+    "L1-raw-cache-and-primary-truth",
+    "L2-cross-ring-reconciliation-and-math",
+    "L3-temporal-legal-security-goldwater"
+  ],
+  "defects_found_count": 3,
+  "defects": [
+    {
+      "id": "D1",
+      "severity": "HIGH",
+      "category": "legal_cached_html_noncommercial_permissive_overclaim",
+      "file": "data/observations/sources.jsonl",
+      "detail": "src-weight-stanford-alpaca-2023 (https://crfm.stanford.edu/2023/03/13/alpaca.html, SHA 03237f956051...) claims license_spdx Apache-2.0 (and ATTRIBUTION.md:183 lists Apache-2.0 / Metadata Only + Fair-Use Citation), contradicting the cached HTML (.cache/raw/weight-security/2026-12-27/stanford-alpaca.html, 25,895 B) which contains zero Apache-2.0 grant, explicitly declares 'intended only for academic research and any commercial use is prohibited', and carries '© 2021-2025. Stanford Center for Research on Foundation Models.' R4's HTML guard (packages/cli/test/pipeline.test.ts:5565-5621) checked only 'all rights reserved', missing explicit non-commercial prohibitions.",
+      "proposed_fix": "Reclassify src-weight-stanford-alpaca-2023 from Apache-2.0 to All-Rights-Reserved in data/observations/sources.jsonl, update ATTRIBUTION.md:183 to All-Rights-Reserved (Metadata Only + Fair-Use Citation), replay and merge phase4-cards --offline to refresh content/sources/digests/weight-stanford-alpaca-2023.md, and extend packages/cli/test/pipeline.test.ts:5565-5621 to also reject non-government structured_digest_only cached HTMLs declaring explicit non-commercial prohibition without an accompanying CC/MIT/Apache grant.",
+      "fixed": false,
+      "root_cause_fix": null
+    },
+    {
+      "id": "D2",
+      "severity": "MEDIUM",
+      "category": "temporal_causality_published_after_captured",
+      "file": "data/observations/sources.jsonl",
+      "detail": "7 sources.jsonl rows record published_at '2026-12-27' strictly after UTC captured_at ('2026-12-26T23:20:00Z' or '2026-12-26T23:58:00Z'), contradicting .cache/raw/ UTC mtimes and NVD JSON timestamp '2026-12-26T23:19:03.400': src-cyber-nvd-api-total-2026, src-agentic-mitre-atlas-data-yaml-2026, src-agentic-mcp-security-best-practices-2026, src-agentic-google-model-armor-docs-2026, src-agentic-hf-safetensors-docs-2026, src-agentic-hf-security-pickle-2026, and src-agentic-hf-security-malware-2026. Validator Pass 4ag lacks a published_at <= captured_at guard.",
+      "proposed_fix": "Update published_at from '2026-12-27' to '2026-12-26' on all 7 rows in data/observations/sources.jsonl, replay and merge phase4-cards --offline to refresh all 7 digests, add a hard-fail temporal-causality check (published_at.slice(0, 10) <= captured_at.slice(0, 10)) inside packages/cli/src/validator.ts Pass 4ag, and add negative + control unit tests in packages/cli/test/pipeline.test.ts.",
+      "fixed": false,
+      "root_cause_fix": null
+    },
+    {
+      "id": "D3",
+      "severity": "MEDIUM",
+      "category": "attribution_and_finding_waf_and_count_drift",
+      "file": "ATTRIBUTION.md",
+      "detail": "6 stale provenance/count statements diverge from live sources.jsonl: ATTRIBUTION.md:88 lists se.com as null-SHA WAF-403 (live src-schneider-motivair-acquisition-2025 is SHA-verified 14e849279d03..., 8 HTTP-200 + 1 null on innolight.com); ATTRIBUTION.md:98 states 29 HTTP-200 + 6 null-SHA for P4.19 (exact 35-source batch is 31 HTTP-200 + 4 null: loudoun.gov, atlantaga.gov, jlarc.virginia.gov, midwestadvocates.org; ferc.gov is P4.10 and dis.puc.state.oh.us uningested); ATTRIBUTION.md:190 says '6 records' while enumerating 7; ATTRIBUTION.md:207 says '10 records (9 SHA + 1 null)' while enumerating 9 (8 SHA + 1 null on ftc.gov); ATTRIBUTION.md:209 says '6 records (6/6 SHA)' while enumerating 5; and data/synthesis/findings.jsonl Finding #54 (P4.19) still lists pwcva.gov among 7 null-SHA WAF-403 hosts instead of live 4 null-SHA P4.19 hosts.",
+      "proposed_fix": "Reconcile ATTRIBUTION.md lines 88, 98, 190, 207, and 209 plus data/synthesis/findings.jsonl Finding #54 counter_evidence_and_limits 1:1 with live sources.jsonl; add a permanent stale-WAF-claim regression test in packages/cli/test/pipeline.test.ts checking ATTRIBUTION.md and data/synthesis/findings.jsonl; rebuild bun run build:db strictly before regenerating all 3 committed inventory Markdown ledgers; and sync post-merge dist/views/summary.json canonical row count and R5/10 remediated status across README.md:5, SPEC.md:3, ROADMAP.md:21,434, content/models/README.md:4, and content/macro/supply-chain-country-geography.md:5.",
+      "fixed": false,
+      "root_cause_fix": null
+    }
+  ],
+  "notes": "Phase 4 Red-Team R5 Tick 1 audit executed all 12 mandatory vectors (V01-V12) plus 3 orthogonal rotating deep lenses (L1-raw-cache-and-primary-truth, L2-cross-ring-reconciliation-and-math, L3-temporal-legal-security-goldwater; 15 checks total) read-only. bun run ci exited 0 (294 pass / 0 fail, 61,416 rows, 1m38s); V02 41/41 zero-auth adapters 0 diffs & 0 stagedFiles. Found 3 genuine defects (1 HIGH, 2 MEDIUM, 0 LOW); handed off to isolated Tick 2 Fixer with zero code/data/content edits."
+}

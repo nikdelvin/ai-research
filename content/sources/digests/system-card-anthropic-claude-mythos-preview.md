@@ -12,7 +12,7 @@
 | **Published** | `2026-04-07` |
 | **Canonical URL** | https://www-cdn.anthropic.com/7624816413e9b4d2e3ba620c5a5e091b98b190a5/Claude%20Mythos%20Preview%20System%20Card.pdf |
 | **License / Terms** | `Proprietary` |
-| **Provenance SHA-256** | `0c5623c16ad1a68ac62c493a2b2443ce10cd3008d9be80933782e04548b56ca7` |
+| **Provenance SHA-256** | `55f6ed1c0735ec1b5b14d99c91794fb759ac4647edc64381123b68be89fd3225` |
 
 ## Linked Canonical Models
 

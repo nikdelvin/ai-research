@@ -746,7 +746,7 @@ export const analyzeRing1a = (dbPath: string): Ring1aAnalysisReport => {
       modelsTotal: scalar('SELECT COUNT(*) AS n FROM models') + scalar('SELECT COUNT(*) AS n FROM models_tier2'),
       evalsTotal: scalar('SELECT COUNT(*) AS n FROM evals'),
       compositesTotal: scalar('SELECT COUNT(*) AS n FROM composites'),
-      pricingPointsTotal: scalar('SELECT COUNT(*) AS n FROM pricing_perf'),
+      pricingPointsTotal: scalar("SELECT COUNT(*) AS n FROM pricing_perf WHERE pricing_kind = 'llm_api_token'"),
       computeRecordsTotal: scalar('SELECT COUNT(*) AS n FROM compute'),
       sourcesTotal: scalar('SELECT COUNT(*) AS n FROM sources'),
       realWorldRctsTotal: scalar('SELECT COUNT(*) AS n FROM real_world_rcts')
@@ -1152,7 +1152,7 @@ export const analyzeRing1a = (dbPath: string): Ring1aAnalysisReport => {
                   cp.value AS eci
            FROM pricing_perf p
            JOIN composites cp ON cp.model_id = p.model_id AND cp.index_id = 'epoch_eci'
-           WHERE p.blended_3to1_usd IS NOT NULL AND p.blended_3to1_usd > 0 AND p.is_dynamic_sentinel = 0
+           WHERE p.pricing_kind = 'llm_api_token' AND p.blended_3to1_usd IS NOT NULL AND p.blended_3to1_usd > 0 AND p.is_dynamic_sentinel = 0
              ${majorCloudOnly ? "AND (p.provider_host LIKE 'litellm:%' OR p.provider_host LIKE 'models-dev:%')" : ''}
            GROUP BY p.observed_at, p.model_id, cp.value
            ORDER BY p.observed_at ASC, minBlendedUsd ASC`

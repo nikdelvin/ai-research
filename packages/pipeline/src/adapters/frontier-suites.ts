@@ -1395,7 +1395,7 @@ export const createFrontierSuitesAdapter = (options: FrontierSuitesAdapterOption
         captured_at: kbRes.fetchedAt,
         canonical_url: kernelBenchUrl,
         wayback_url: null,
-        license_spdx: 'arXiv-Attribution',
+        license_spdx: 'CC-BY-4.0',
         storage_mode: 'structured_digest_only',
         content_sha256: kbRes.sha256,
         local_path: null,

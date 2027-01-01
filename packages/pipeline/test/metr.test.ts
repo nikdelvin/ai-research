@@ -222,6 +222,16 @@ describe('@ai-research/pipeline P2.11 METR Time Horizons, RE-Bench & Developer R
       expect(earlyRct?.measured_effect_pct).toBe(-18.8)
       expect(earlyRct?.perceived_effect_pct).toBe(20)
       expect(earlyRct?.sample_size_n).toBe(4)
+      for (const r of rcts) {
+        expect(r.domain_pillar).toBe('developer_software')
+        expect(r.study_design).not.toBeNull()
+        expect(r.novelty_tier).toBe('not_applicable')
+        expect(r.control_baseline).not.toBeNull()
+        expect(r.outcome_metric).not.toBeNull()
+        expect(r.tool_or_model_evaluated).not.toBeNull()
+        expect(r.physical_or_clinical_verified).toBe('not_applicable')
+        expect(r.evidence_tier).toBe('E1_DISCLOSED_EXACT')
+      }
 
       expect(mergeStagedRun(tmp, 'metr_test_1', { apply: true }).ok).toBe(true)
 

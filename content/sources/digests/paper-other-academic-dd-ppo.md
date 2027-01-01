@@ -19,7 +19,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `other-academic/dd-ppo` | DD-PPO | T2 | `2019-12-19` | `robotics_vla` | `—` | `L0_closed_api` | `Proprietary` | — | — | — |
+| `other-academic/dd-ppo` | DD-PPO | T2 | `2019-12-19` | `robotics_vla` | `rl_policy` | `L0_closed_api` | `Proprietary` | — | — | — |
 
 ## Grounded Factual Overview
 

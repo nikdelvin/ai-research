@@ -1,0 +1,53 @@
+---
+interface Props {
+  totalRowsLabel: string
+  activeRingLabel: string
+  activeTitle: string
+}
+
+const { totalRowsLabel, activeRingLabel, activeTitle } = Astro.props
+---
+
+<header
+  transition:persist="hud-topbar"
+  class="sticky top-0 z-30 flex h-12 w-full items-center justify-between gap-3 border-b border-base-content/10 bg-base-100/90 px-3 backdrop-blur-md lg:px-5"
+>
+  <div class="flex min-w-0 items-center gap-2.5">
+    <label
+      for="hud-nav-drawer"
+      class="btn btn-ghost btn-sm btn-square drawer-button lg:hidden"
+      aria-label="Open lens navigation"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="h-4 w-4">
+        <path stroke-linecap="square" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+    </label>
+
+    <div id="hud-active-indicator" class="flex min-w-0 items-center gap-2">
+      <span
+        id="hud-active-ring"
+        class="badge badge-outline badge-xs font-mono-tabular hud-chroma border-primary/45 text-primary uppercase"
+      >
+        {activeRingLabel}
+      </span>
+      <span id="hud-active-title" class="truncate text-xs font-medium text-base-content/85">{activeTitle}</span>
+    </div>
+  </div>
+
+  <div class="flex shrink-0 items-center gap-2.5">
+    <div class="font-mono-tabular hidden items-center gap-1.5 text-[10px] text-base-content/60 sm:flex">
+      <span class="status status-xs status-success" aria-hidden="true"></span>
+      <span>{totalRowsLabel} rows · 13 Papers · 15 Lenses</span>
+    </div>
+
+    <button
+      type="button"
+      data-open-cmdk
+      class="btn btn-ghost btn-xs font-mono-tabular gap-1.5 border border-base-content/15 text-[11px] font-normal text-base-content/75 hover:border-primary/50 hover:text-base-content"
+      aria-label="Open quick-jump palette"
+    >
+      <span class="hidden sm:inline">Jump</span>
+      <kbd class="kbd kbd-xs">⌘K</kbd>
+    </button>
+  </div>
+</header>

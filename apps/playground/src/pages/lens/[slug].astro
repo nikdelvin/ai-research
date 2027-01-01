@@ -1,0 +1,150 @@
+---
+import CounterEvidenceDrawer, { type CounterEvidenceBullet } from '@components/CounterEvidenceDrawer.astro'
+import HudCornerFrame from '@components/HudCornerFrame.astro'
+import LensFooterNav from '@components/LensFooterNav.astro'
+import LensHeader from '@components/LensHeader.astro'
+import LensKpiStrip, { type KpiCardItem } from '@components/LensKpiStrip.astro'
+import { getAdjacentLenses, LENSES, type LensEntry } from '@config/lenses'
+import type { OverviewPayload, SearchIndexPayload } from '@data/builders/overview'
+import overviewJson from '@data/generated/overview.json'
+import searchIndexJson from '@data/generated/search-index.json'
+import HudLayout from '@layouts/HudLayout.astro'
+import { withBase } from '@lib/base-path'
+
+export const getStaticPaths = () =>
+  LENSES.filter((lens) => lens.status === 'planned').map((lens) => ({
+    params: { slug: lens.slug },
+    props: { lens }
+  }))
+
+interface Props {
+  lens: LensEntry
+}
+
+const { lens } = Astro.props
+const overview = overviewJson as unknown as OverviewPayload
+const searchIndex = searchIndexJson as unknown as SearchIndexPayload
+const lensCard = overview.lensCards.find((card) => card.slug === lens.slug)
+const adjacent = getAdjacentLenses(lens.href)
+
+const kpis: readonly KpiCardItem[] = [
+  {
+    label: 'Ring & Paper',
+    value: lens.ringLabel,
+    subLabel: lens.paper,
+    sourceTag: lens.stepId,
+    accent: 'primary'
+  },
+  {
+    label: 'Primary View Rows',
+    value: (lensCard?.primaryViewRows ?? 0).toLocaleString('en-US'),
+    subLabel: lensCard?.primaryView ?? 'summary.json',
+    sourceTag: 'sqlite',
+    accent: 'accent'
+  },
+  {
+    label: 'Route Budget Cap',
+    value: '≤250 KB',
+    subLabel: 'Build-time segregated JSON slice',
+    sourceTag: 'DESIGN_SYSTEM',
+    accent: 'secondary'
+  },
+  {
+    label: 'Build Status',
+    value: 'SCHEDULED',
+    subLabel: `Dedicated page ships in ${lens.stepId}`,
+    sourceTag: 'P12.01',
+    accent: 'warning'
+  }
+]
+
+const caveats: readonly CounterEvidenceBullet[] = [
+  {
+    label: 'Placeholder telemetry route',
+    anchor: `${lens.stepId} pending`,
+    impact: 'Prevents 404 links inside the persistent 15-lens HUD rail.'
+  },
+  {
+    label: 'Zero route collision design',
+    anchor: 'getStaticPaths() filters status === "planned"',
+    impact: `Automatically yields when ${lens.stepId} adds dedicated ${lens.slug}.astro and flips status.`
+  },
+  {
+    label: 'Upstream data already live',
+    anchor: `${lens.primaryViews.length} canonical SQLite views verified`,
+    impact: 'Underlying Phases 0–11 tables are already built and validated.'
+  }
+]
+---
+
+<HudLayout
+  title={`${lens.shortTitle} · ${lens.title} — AI Research Observatory`}
+  description={lens.hook}
+  ringLabel={lens.ringLabel}
+  activeTitle={lens.shortTitle}
+  totalRows={overview.totalRows}
+  lensCount={overview.lensCards.length}
+  searchIndex={searchIndex}
+>
+  <LensHeader
+    ringLabel={lens.ringLabel}
+    title={lens.title}
+    thesis={lens.hook}
+    paper={lens.paper}
+    views={lens.primaryViews}
+    status="planned"
+    stepId={lens.stepId}
+  />
+
+  <LensKpiStrip items={kpis} />
+
+  <HudCornerFrame cornerSize="md" class="p-5">
+    <div class="flex flex-col gap-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="font-display text-sm font-semibold tracking-wide text-base-content">
+          Scheduled Feature Slice · {lens.stepId}
+        </h2>
+        <span class="badge badge-outline badge-xs font-mono-tabular border-base-content/20 text-base-content/60">
+          {lens.featureDir}
+        </span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="table table-xs">
+          <thead>
+            <tr class="font-mono-tabular text-[10px] tracking-wider text-base-content/50 uppercase">
+              <th>Contract</th>
+              <th>Assigned Value</th>
+            </tr>
+          </thead>
+          <tbody class="font-mono-tabular text-xs">
+            <tr class="border-base-content/10">
+              <td class="text-base-content/55">Route</td>
+              <td class="text-primary">{lens.href}</td>
+            </tr>
+            <tr class="border-base-content/10">
+              <td class="text-base-content/55">Primary SQLite Views</td>
+              <td class="text-base-content/85">{lens.primaryViews.join(', ')}</td>
+            </tr>
+            <tr class="border-base-content/10">
+              <td class="text-base-content/55">Feature Directory</td>
+              <td class="text-base-content/85">{lens.featureDir}</td>
+            </tr>
+            <tr class="border-base-content/10">
+              <td class="text-base-content/55">Anatomy</td>
+              <td class="text-base-content/85">5-band HUD · ECharts · ≤250 KB JSON slice</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <a href={withBase('/')} data-astro-prefetch class="btn btn-outline btn-xs font-mono-tabular">
+          ← Return to Executive Overview
+        </a>
+      </div>
+    </div>
+  </HudCornerFrame>
+
+  <CounterEvidenceDrawer bullets={caveats} />
+
+  <LensFooterNav prev={adjacent.prev} next={adjacent.next} />
+</HudLayout>

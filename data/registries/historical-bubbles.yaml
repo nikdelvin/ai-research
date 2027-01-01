@@ -6,15 +6,39 @@
   peak_capex_pct_gdp_low: 4.0
   peak_capex_pct_gdp_high: 6.0
   asset_useful_life_years: 50
+  asset_useful_life_years_low: 40
+  asset_useful_life_years_high: 60
+  asset_survival_class: multi_decade_physical
   buildout_to_productivity_lag_years: 20
   equity_drawdown_pct: 66
+  broad_market_drawdown_pct: null
+  equity_drawdown_scope: "British railway equity index (1845-1850 peak-to-trough, Odlyzko / Campbell-Turner); pre-1881 US S&P 500 unavailable."
   debt_default_severity: severe
   investor_patience_quarters: 16
+  peak_shiller_cape: null
+  trough_shiller_cape: null
+  peak_excess_cape_yield_pct: null
+  peak_index_top10_concentration_pct: null
+  peak_real_10y_yield_pct: null
+  peak_credit_spread_bps: null
+  trough_credit_spread_bps: null
+  credit_spread_metric_note: "Pre-1986 Moody's BAA10Y / US Shiller CAPE unavailable for 1840s United Kingdom."
+  capex_gdp_scope_note: "Gross British railway fixed capital formation as % of UK GDP (peak ~4%-6% in 1847; Odlyzko / Mitchell)."
+  financing_regime: equity_calls_and_debentures
+  vendor_or_shadow_financing_intensity: moderate
+  financing_structure_notes: "Funded primarily via partly-paid equity subscription calls (scrip) and railway debentures rather than bank CDO/SPV pyramids; dividends were frequently paid out of newly raised share capital."
+  linked_long_wave_id: wave-2-steam-railways
+  perez_phase_classification: installation_frenzy_to_crash
+  evidence_tier: E5_STRUCTURAL_ESTIMATE
   red_flags_present:
     - "Speculative competing routes with overlapping unprofitable mileage"
     - "Dividends paid out of newly raised capital rather than operating profit"
     - "Massive private CapEx absorbing ~5% of national GDP"
   post_crash_infra_survival_notes: "Equity investors suffered massive losses, but the physical 50-year rail tracks survived restructuring and transformed British industrial commerce."
+  source_ids:
+    - src-odlyzko-uk-railway-mania-2010
+    - src-campbell-turner-railway-mania-2012
+    - src-perez-technological-revolutions-2002
 
 - id: electrification-1890s
   name: "Electrification and Electric Utilities (1890s-1920s)"
@@ -24,14 +48,39 @@
   peak_capex_pct_gdp_low: 1.0
   peak_capex_pct_gdp_high: 2.0
   asset_useful_life_years: 35
+  asset_useful_life_years_low: 30
+  asset_useful_life_years_high: 50
+  asset_survival_class: multi_decade_physical
   buildout_to_productivity_lag_years: 35
   equity_drawdown_pct: 80
+  broad_market_drawdown_pct: 80.61
+  equity_drawdown_scope: "US electric utility holding-company equities (e.g., Middle West Utilities / Insull pyramid, 1929-1932); broad S&P 500 real drawdown 80.61% (1929-09 to 1932-06)."
   debt_default_severity: severe
   investor_patience_quarters: 24
+  peak_shiller_cape: 32.56
+  trough_shiller_cape: 5.57
+  peak_excess_cape_yield_pct: -0.61
+  peak_index_top10_concentration_pct: null
+  peak_real_10y_yield_pct: null
+  peak_credit_spread_bps: null
+  trough_credit_spread_bps: null
+  credit_spread_metric_note: "Pre-1986 Moody's BAA10Y unavailable in live SQLite; Shiller GS10 was 3.39% (1929-09) -> 3.53% (1932-06)."
+  capex_gdp_scope_note: "US electric light, power, and distribution capital expenditure (~1%-2% of US GDP during peak 1920s buildout; David 1990)."
+  financing_regime: pyramided_holding_debt_and_margin
+  vendor_or_shadow_financing_intensity: high
+  financing_structure_notes: "Multi-tiered holding-company pyramids (Insull empire) layered debt and preferred stock over operating utilities, masking leverage until the 1929-1932 contraction triggered the Public Utility Holding Company Act of 1935."
+  linked_long_wave_id: wave-3-steel-electricity
+  perez_phase_classification: deployment_boom_crash
+  evidence_tier: E5_STRUCTURAL_ESTIMATE
   red_flags_present:
     - "Pyramided utility holding-company debt leverage (Insull collapse)"
     - "30-40 year lag before factories redesigned workflows around unit-drive motors"
   post_crash_infra_survival_notes: "Productivity surged only after complete physical factory redesign and New Deal grid regulation; electrical infrastructure endured for decades."
+  source_ids:
+    - src-david-dynamo-computer-1990
+    - src-sec-puhca-1935-history
+    - src-shiller-ie-data-2026
+    - src-perez-technological-revolutions-2002
 
 - id: radio-rca-1920s
   name: "Radio and RCA Boom (1920s)"
@@ -41,14 +90,38 @@
   peak_capex_pct_gdp_low: 0.3
   peak_capex_pct_gdp_high: 0.6
   asset_useful_life_years: 12
+  asset_useful_life_years_low: 8
+  asset_useful_life_years_high: 15
+  asset_survival_class: medium_decade_hybrid
   buildout_to_productivity_lag_years: 10
   equity_drawdown_pct: 95
+  broad_market_drawdown_pct: 80.61
+  equity_drawdown_scope: "Flagship RCA common equity peak-to-trough (>95%, 1929-1932); broad S&P 500 real drawdown 80.61% (1929-09 to 1932-06)."
   debt_default_severity: moderate
   investor_patience_quarters: 20
+  peak_shiller_cape: 32.56
+  trough_shiller_cape: 5.57
+  peak_excess_cape_yield_pct: -0.61
+  peak_index_top10_concentration_pct: null
+  peak_real_10y_yield_pct: null
+  peak_credit_spread_bps: null
+  trough_credit_spread_bps: null
+  credit_spread_metric_note: "Pre-1986 Moody's BAA10Y unavailable in live SQLite; Shiller GS10 was 3.39% (1929-09) -> 3.53% (1932-06)."
+  capex_gdp_scope_note: "US radio broadcast receiver, transmitter, and network buildout (~0.3%-0.6% of US GDP)."
+  financing_regime: retail_margin_equity
+  vendor_or_shadow_financing_intensity: moderate
+  financing_structure_notes: "Driven by retail call-money margin speculation (up to ~90% loan-to-value) and speculative pools in non-dividend frontier equities rather than corporate bond pyramids (White 1990 JEP)."
+  linked_long_wave_id: wave-4-oil-mass-production
+  perez_phase_classification: installation_frenzy_to_crash
+  evidence_tier: E5_STRUCTURAL_ESTIMATE
   red_flags_present:
     - "Extreme equity valuation decoupling from near-term earnings"
     - "Margin-debt retail speculation in flagship frontier equities"
   post_crash_infra_survival_notes: "RCA stock fell >95% yet broadcast radio penetrated nearly every household within a decade."
+  source_ids:
+    - src-white-1929-crash-jep-1990
+    - src-shiller-ie-data-2026
+    - src-perez-technological-revolutions-2002
 
 - id: dotcom-telecom-1995
   name: "Dot-Com and Telecom Dark Fiber Overbuild (1995-2002)"
@@ -58,15 +131,43 @@
   peak_capex_pct_gdp_low: 1.2
   peak_capex_pct_gdp_high: 1.6
   asset_useful_life_years: 25
+  asset_useful_life_years_low: 20
+  asset_useful_life_years_high: 30
+  asset_survival_class: multi_decade_physical
   buildout_to_productivity_lag_years: 12
   equity_drawdown_pct: 85
+  broad_market_drawdown_pct: 46.82
+  equity_drawdown_scope: "Telecom/CLEC & Nasdaq-100 sector collapse (~78%-85%+); broad S&P 500 real drawdown 46.82% (2000-08 2905.07 -> 2003-02 1544.87)."
   debt_default_severity: severe
   investor_patience_quarters: 18
+  peak_shiller_cape: 44.2
+  trough_shiller_cape: 21.21
+  peak_excess_cape_yield_pct: -1.09
+  peak_index_top10_concentration_pct: null
+  peak_real_10y_yield_pct: null
+  peak_credit_spread_bps: 173
+  trough_credit_spread_bps: 382
+  credit_spread_metric_note: "Moody's BAA10Y (1999-12 CAPE peak 173 bps -> 2002-10 cycle max 382 bps; 2000-08 real S&P peak 251 bps; live SQLite equity_valuations)."
+  capex_gdp_scope_note: "US telecom/fiber core buildout ~1.2%-1.6% GDP; BEA 2000-Q4 B935 Computers 1.001%, Y034 Info Processing Equip 2.912%, B985 Software 1.549%, broad A679 ICT 4.461% GDP."
+  financing_regime: vendor_financing_and_hy_telecom_debt
+  vendor_or_shadow_financing_intensity: extreme
+  financing_structure_notes: "Heavy equipment-maker vendor financing to cash-burning CLECs (Lucent SEC 2004-67/LR-18715, Nortel LR-20333), high-yield telecom bond issuance, and WorldCom $3.8B+ line-cost capitalization fraud (SEC LR-17588)."
+  linked_long_wave_id: wave-5-ict-microprocessors
+  perez_phase_classification: installation_frenzy_to_crash
+  evidence_tier: E5_STRUCTURAL_ESTIMATE
   red_flags_present:
     - "Massive vendor financing by equipment makers (Lucent, Nortel, Cisco)"
     - "85-95% dark fiber capacity initially unlit; WorldCom accounting fraud"
     - "High-yield telecom debt surge paired with collapsing bandwidth prices"
   post_crash_infra_survival_notes: "Debt and equity holders were wiped out, but cheap surviving 25-year dark fiber subsidized the next two decades of Web 2.0, streaming, and cloud computing."
+  source_ids:
+    - src-sec-lucent-2004-67-lr18715
+    - src-sec-nortel-lr20333-2007
+    - src-sec-worldcom-lr17588-2002
+    - src-shiller-ie-data-2026
+    - src-fred-baa10y-2026
+    - src-fred-bea-nipa-capex-labor-2026
+    - src-perez-technological-revolutions-2002
 
 - id: genomics-biotech-2000
   name: "Human Genome and Genomics Biotech Boom (1999-2002)"
@@ -76,14 +177,38 @@
   peak_capex_pct_gdp_low: 0.1
   peak_capex_pct_gdp_high: 0.3
   asset_useful_life_years: 15
+  asset_useful_life_years_low: 10
+  asset_useful_life_years_high: 20
+  asset_survival_class: ip_protocol_intangible
   buildout_to_productivity_lag_years: 18
   equity_drawdown_pct: 80
+  broad_market_drawdown_pct: 46.82
+  equity_drawdown_scope: "Pure-play genomics equities (e.g., Celera/Human Genome Sciences ~80%+, 2000-2002); broad S&P 500 real drawdown 46.82% (2000-08 -> 2003-02)."
   debt_default_severity: low
   investor_patience_quarters: 10
+  peak_shiller_cape: 44.2
+  trough_shiller_cape: 21.21
+  peak_excess_cape_yield_pct: -1.09
+  peak_index_top10_concentration_pct: null
+  peak_real_10y_yield_pct: null
+  peak_credit_spread_bps: 173
+  trough_credit_spread_bps: 382
+  credit_spread_metric_note: "Moody's BAA10Y (1999-12 173 bps -> 2002-10 382 bps; live SQLite equity_valuations)."
+  capex_gdp_scope_note: "Private + public genomics sequencing R&D/CapEx (~0.1%-0.3% of US GDP); co-occurred with 1999-2000 dot-com equity peak."
+  financing_regime: vc_and_public_biotech_equity
+  vendor_or_shadow_financing_intensity: low
+  financing_structure_notes: "Funded overwhelmingly by venture equity and secondary biotech IPOs with minimal corporate debt or vendor-financing leverage, explaining low debt-default severity despite ~80% equity losses."
+  linked_long_wave_id: wave-5-ict-microprocessors
+  perez_phase_classification: sector_subcycle_within_wave
+  evidence_tier: E5_STRUCTURAL_ESTIMATE
   red_flags_present:
     - "Breakthrough reading/sequencing speed mistaken for instant clinical cures"
     - "Underestimation of physical biology and FDA trial timelines"
-  post_crash_infra_survival_notes: "Sequencing costs fell faster than Moore's Law, eventually powering mRNA vaccines and precision oncology 15-20 years later."
+  post_crash_infra_survival_notes: "Sequencing costs fell faster than Moore's Law (NHGRI), eventually powering mRNA vaccines and precision oncology 15-20 years later."
+  source_ids:
+    - src-nhgri-dna-sequencing-costs-2025
+    - src-shiller-ie-data-2026
+    - src-fred-baa10y-2026
 
 - id: cleantech-solar-2008
   name: "Cleantech 1.0 and Solar Manufacturing Boom (2006-2012)"
@@ -93,14 +218,41 @@
   peak_capex_pct_gdp_low: 0.3
   peak_capex_pct_gdp_high: 0.7
   asset_useful_life_years: 25
+  asset_useful_life_years_low: 20
+  asset_useful_life_years_high: 30
+  asset_survival_class: multi_decade_physical
   buildout_to_productivity_lag_years: 12
   equity_drawdown_pct: 75
+  broad_market_drawdown_pct: 51.7
+  equity_drawdown_scope: "Western solar/cleantech equities & VC-backed manufacturing (2008-2012, ~75%+); broad S&P 500 GFC real drawdown 51.70% (2007-10 -> 2009-03)."
   debt_default_severity: moderate
   investor_patience_quarters: 14
+  peak_shiller_cape: 27.42
+  trough_shiller_cape: 13.32
+  peak_excess_cape_yield_pct: 1.2
+  peak_index_top10_concentration_pct: null
+  peak_real_10y_yield_pct: 2.65
+  peak_credit_spread_bps: 159
+  trough_credit_spread_bps: 582
+  credit_spread_metric_note: "Moody's BAA10Y (2007-06 pre-GFC CAPE peak 159 bps -> 2008-12 crisis peak 582 bps; 2009-03 trough 574 bps; DFII10 2.65% -> 1.43%)."
+  capex_gdp_scope_note: "Global/US solar PV and VC-backed cleantech manufacturing buildout (~0.3%-0.7% GDP); solar PV module costs fell $132.38/W (1975) -> $0.12/W (2025, OWID)."
+  financing_regime: vc_subsidy_and_manufacturing_debt
+  vendor_or_shadow_financing_intensity: moderate
+  financing_structure_notes: "Mismatched short-horizon Silicon Valley VC equity ($25B+, Gaddy et al. 2017) plus subsidized manufacturing project debt collided with Chinese polysilicon/module commoditization and the 2008 GFC shadow-banking freeze (FEDS 2009-36: -$350B ABCP in 5 months)."
+  linked_long_wave_id: wave-5-ict-microprocessors
+  perez_phase_classification: sector_subcycle_within_wave
+  evidence_tier: E5_STRUCTURAL_ESTIMATE
   red_flags_present:
     - "Hardware commoditization crushed Western VC-backed margins as Chinese manufacturing scaled"
     - "Heavy reliance on subsidies and policy continuity"
-  post_crash_infra_survival_notes: "Early equity investors lost heavily, yet solar PV became the cheapest marginal electricity source in human history."
+  post_crash_infra_survival_notes: "Early equity investors lost heavily, yet solar PV became the cheapest marginal electricity source in human history ($0.12/W module price in 2025)."
+  source_ids:
+    - src-gaddy-mit-cleantech-vc-2017
+    - src-owid-solar-pv-prices-2025
+    - src-shiller-ie-data-2026
+    - src-fred-dfii10-2026
+    - src-fred-baa10y-2026
+    - src-fed-feds-2009-36-abcp
 
 - id: av-hype-2015
   name: "Autonomous Vehicles First Wave (2015-2023)"
@@ -110,31 +262,98 @@
   peak_capex_pct_gdp_low: 0.1
   peak_capex_pct_gdp_high: 0.2
   asset_useful_life_years: 4
+  asset_useful_life_years_low: 3
+  asset_useful_life_years_high: 5
+  asset_survival_class: short_obsolescence_silicon
   buildout_to_productivity_lag_years: 10
   equity_drawdown_pct: 70
+  broad_market_drawdown_pct: 25.54
+  equity_drawdown_scope: "Pure-play AV/LiDAR SPACs & OEM write-downs (Argo AI, Cruise, ~70%-90%+); broad S&P 500 2021-2022 real drawdown 25.54% (2021-11 -> 2022-10)."
   debt_default_severity: low
   investor_patience_quarters: 26
+  peak_shiller_cape: 38.58
+  trough_shiller_cape: 27.08
+  peak_excess_cape_yield_pct: 3.11
+  peak_index_top10_concentration_pct: null
+  peak_real_10y_yield_pct: -1.07
+  peak_credit_spread_bps: 181
+  trough_credit_spread_bps: 228
+  credit_spread_metric_note: "Moody's BAA10Y (2021-11 ZIRP peak 181 bps -> 2022-10 trough 228 bps; DFII10 swung +265 bps from -1.07% to +1.58%)."
+  capex_gdp_scope_note: "Corporate AV R&D and test-fleet CapEx (~0.1%-0.2% US GDP), small relative to national macro aggregates but heavy on sponsoring OEMs."
+  financing_regime: corporate_rd_and_spac_equity
+  vendor_or_shadow_financing_intensity: low
+  financing_structure_notes: "Funded largely out of OEM corporate R&D balance sheets and ZIRP-era SPAC equity (minimal debt contagion). Ford FY2022 10-K recorded a $2.7B pre-tax Argo AI impairment; GM FY2024 10-K halted Cruise robotaxi funding with $522M net charges ($173M non-cash restructuring) after $529M in 2023."
+  linked_long_wave_id: wave-6-ai-biotech-energy
+  perez_phase_classification: sector_subcycle_within_wave
+  evidence_tier: E5_STRUCTURAL_ESTIMATE
   red_flags_present:
     - "Repeated unfulfilled 1-2 year executive promises of full nationwide L5 autonomy"
     - "Long-tail 99.999% safety reliability and liability bottleneck underestimated"
     - "High annual R&D cash burn with short-lived sensor/compute hardware"
   post_crash_infra_survival_notes: "Most startups folded or consolidated (Argo, Cruise reset) before disciplined leaders (Waymo) achieved steady commercial robotaxi scaling."
+  source_ids:
+    - src-ford-10k-fy2022-argo-ai
+    - src-gm-10k-fy2024-cruise
+    - src-shiller-ie-data-2026
+    - src-fred-dfii10-2026
+    - src-fred-baa10y-2026
 
 - id: ai-cycle-2022-present
   name: "Generative AI and Frontier Infrastructure Supercycle (2022-Present)"
   era_start_year: 2022
   peak_year: null
   trough_year: null
-  peak_capex_pct_gdp_low: 1.0
-  peak_capex_pct_gdp_high: 2.5
-  asset_useful_life_years: 5
+  peak_capex_pct_gdp_low: 1.55
+  peak_capex_pct_gdp_high: 2.82
+  asset_useful_life_years: 4.5
+  asset_useful_life_years_low: 3.0
+  asset_useful_life_years_high: 6.0
+  asset_survival_class: short_obsolescence_silicon
   buildout_to_productivity_lag_years: null
   equity_drawdown_pct: null
+  broad_market_drawdown_pct: null
+  equity_drawdown_scope: "Ongoing cycle (right-censored; S&P 500 real pullback -4.80% from 2026-08 peak 7779.45 to 2026-12 7405.98)."
   debt_default_severity: ongoing
   investor_patience_quarters: null
+  peak_shiller_cape: 41.09
+  trough_shiller_cape: null
+  peak_excess_cape_yield_pct: 1.11
+  peak_index_top10_concentration_pct: 40.66
+  peak_real_10y_yield_pct: 2.44
+  peak_credit_spread_bps: 159
+  trough_credit_spread_bps: null
+  credit_spread_metric_note: "Moody's BAA10Y 159 bps at 2026-08 CAPE peak (158 bps 2026-12); ICE BofA HY OAS 263->355 bps, IG OAS 80->96 bps (ongoing, no trough)."
+  capex_gdp_scope_note: "4-tier 2026-Q3 ladder (GDP $33,067.81B): Tier 1 BEA B935 Computers 1.552%; Tier 2 B935+C30 DC 1.822% ($602.49B SAAR); Tier 2B Memo 5-hyperscaler global CapEx / US GDP 2.15% True-TTM ($709.81B) to 2.82% Q-ann. ($930.99B); Tier 3 broad A679 ICT 5.382% (Y034 Info Equip 2.844% = -0.068 pp vs 2000-Q4; B985 Software 2.538%)."
+  financing_regime: hyperscaler_ocf_spv_leases_and_private_credit
+  vendor_or_shadow_financing_intensity: high
+  financing_structure_notes: "Bifurcated hybrid: $728.10B/yr 5-hyperscaler OCF funds core CapEx (unlike 1999 CLECs), layered with $1,278.75B uncommenced leases, $271.10B net contingent off-BS SPVs/backstops (NVDA $178.0B, META $45.20B), CoreWeave $46.87B debt ($10.97B 2027 wall), and ~$1.5T BIS-tracked AI debt (94x NAIC/Solvency II capital-charge wedge)."
+  linked_long_wave_id: wave-6-ai-biotech-energy
+  perez_phase_classification: ongoing_installation_test
+  evidence_tier: E5_STRUCTURAL_ESTIMATE
   red_flags_present:
     - "Short 3-6 yr GPU economic useful life vs. 30-50 yr historical rail/fiber assets"
     - "Circular vendor financing, off-balance-sheet SPVs, and neocloud GPU-backed debt"
     - "Grid interconnection lead times (3-7 yr) lagging 1.5-2 yr silicon cycles"
     - "Large gap between annualized infrastructure CapEx and audited net AI gross profit"
-  post_crash_infra_survival_notes: "Active empirical test: tracked neutrally against both Self-Sustaining Value-Return (Regime A/B) and CapEx Reset & Digestion (Regime E)."
+  post_crash_infra_survival_notes: "Active empirical test (16 elapsed quarters 2022-Q4..2026-Q4, right-censored): core silicon runs 3-6 yr economic lives while 30%-50% of CapEx funds 20-30 yr shells/substations (~11.5-15.5 yr CapEx-weighted blend). Surviving Perez deployment assets would be powered shells, interconnects, grid upgrades, and open-weight models—not depreciated GPUs."
+  source_ids:
+    - src-shiller-ie-data-2026
+    - src-fred-bea-nipa-capex-labor-2026
+    - src-census-c30-privsatime-2026
+    - src-fred-dfii10-2026
+    - src-fred-baa10y-2026
+    - src-fred-bamlh0a0hym2-2026
+    - src-fred-bamlc0a0cm-2026
+    - src-sec-voo-nport-top10-2026
+    - src-ssga-spy-holdings-2026
+    - src-bis-bulletin-143-2026
+    - src-fed-fsr-2026-05-leverage
+    - src-coreweave-10q-q3-2026
+    - src-alphabet-10q-q3-fy2026
+    - src-amazon-10q-q3-fy2026
+    - src-meta-ai-10q-q3-fy2026
+    - src-microsoft-10q-q1-fy2027
+    - src-oracle-10q-q2-fy2027
+    - src-nvidia-10q-q3-fy2027
+    - src-silicon-data-gpu-indices-2026
+    - src-perez-technological-revolutions-2002

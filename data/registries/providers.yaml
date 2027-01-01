@@ -149,7 +149,7 @@
   ring: "1A"
   auth_mode: none
   format: "JSON"
-  license_spdx: "Apache-2.0"
+  license_spdx: "MIT"
   endpoint_or_url: "https://huggingface.co/spaces/ServiceNow/browsergym-leaderboard"
   canonical_targets: ["evals"]
   refresh_cadence: monthly
@@ -280,13 +280,13 @@
   name: "OpenAlex Open Scholarly Graph API"
   tier: A2
   ring: "1B"
-  auth_mode: none
+  auth_mode: free_key_optional
   format: "JSON API"
   license_spdx: "CC0-1.0"
   endpoint_or_url: "https://api.openalex.org/works?group_by=primary_topic.field.id"
-  canonical_targets: ["openalex_field_stats", "field_token_stock", "sources"]
+  canonical_targets: ["openalex_field_stats", "field_token_stock", "training_sources", "sources"]
   refresh_cadence: monthly
-  caveats: "CC0 public domain; powers both live OA vs. paywalled field supply across 26 academic fields and zero-auth citation counts/velocities for arXiv PrimarySources (use venue DOIs for NeurIPS/ACL/NAACL/Nature-published preprints)."
+  caveats: "CC0 public domain; zero-auth IP budget is $0.10/day at $0.0001/req (~1,000 req/day) with optional free OPENALEX_API_KEY ($1/day) sent via Authorization Bearer header. Powers 26-field + unclassified OA/license/status/2010–2026 supply curves, zero-double-counting field token stock, and arXiv citation velocities."
 
 - id: core-ac-uk
   name: "CORE (COnnecting REpositories) 16,260 Data Providers & API v3"
@@ -296,21 +296,21 @@
   format: "Next.js SSR JSON + REST API v3"
   license_spdx: "Open-Access-Metadata"
   endpoint_or_url: "https://core.ac.uk/data-providers"
-  canonical_targets: ["core_data_providers", "field_token_stock"]
+  canonical_targets: ["core_data_providers", "field_token_stock", "sources"]
   refresh_cadence: quarterly
-  caveats: "All 16,260 providers extractable from __NEXT_DATA__; per-provider doc/fulltext stats enriched via GET /v3/data-providers/{id}/stats."
+  caveats: "https://core.ac.uk/data-providers is gated by Cloudflare Managed Challenge on automated HTTP fetch (never bypass); ingest all 16,260 providers deterministically from a user-saved browser __NEXT_DATA__ snapshot cached under .cache/raw/core-ac-uk/ while enriching Top-10 mega-hubs via open official REST API v3 GET /v3/data-providers/{id}/stats (100 tokens/day anonymous, 10 per 10-min window; 1,000-5,000/day with optional CORE_API_KEY via Authorization Bearer header)."
 
 - id: scolary
-  name: "Scolary Scholarly Tools Directory"
+  name: "Scolary Scholarly Tools Directory & Live Preprint/Bio-Bank Metadata APIs"
   tier: A2
   ring: "1B"
   auth_mode: none
-  format: "Astro Island Serialized JSON"
+  format: "Astro Island Serialized JSON + Public REST APIs"
   license_spdx: "Public-Directory-Metadata"
-  endpoint_or_url: "https://scolary.com/tools"
-  canonical_targets: ["scolary_tools"]
+  endpoint_or_url: "https://scolary.com/category/exploring"
+  canonical_targets: ["scolary_tools", "training_sources", "field_token_stock", "sources"]
   refresh_cadence: quarterly
-  caveats: "Embedded deterministically inside Astro <astro-island props> tuple JSON ([0, val] / [1, arr])."
+  caveats: "scolary.com/tools returns S3 AccessDenied (403); robots.txt permits crawling all 5 category pages (/category/{planning,exploring,analyzing,documenting,publishing}) which embed 100% of the 335-tool catalog inside Astro <astro-island props> tuple JSON ([0, val] / [1, arr] / [0]=null). Companion live zero-auth counts harvest arXiv CSV, NCBI E-utilities (sequential <=3 req/s), bioRxiv/medRxiv API, OpenAlex (ChemRxiv/SSRN), Zenodo, HAL, DOAJ, OpenAIRE, RCSB PDB, UniProtKB facets, and NCBI GenBank gbrel.txt (BASE is behind Anubis PoW and never bypassed)."
 
 - id: software-heritage
   name: "Software Heritage Archive Statistics API"
@@ -320,9 +320,9 @@
   format: "JSON API"
   license_spdx: "Open-Archive-Stats"
   endpoint_or_url: "https://archive.softwareheritage.org/api/1/stat/counters/"
-  canonical_targets: ["training_sources", "field_token_stock"]
+  canonical_targets: ["training_sources", "field_token_stock", "sociology_indicators", "sources"]
   refresh_cadence: quarterly
-  caveats: "Live global counters of deduplicated source-code content blobs, origins, and revisions."
+  caveats: "Live global counters of deduplicated source-code content blobs (32.20B), origins (468.6M), and revisions (6.57B), paired with zero-auth GitHub Search API (<=10 req/min anon; optional GITHUB_TOKEN Bearer header) plus npm and crates.io registry totals."
 
 - id: common-crawl
   name: "Common Crawl Crawl Statistics"
@@ -330,47 +330,47 @@
   ring: "1B"
   auth_mode: none
   format: "CSV/JSON"
-  license_spdx: "Public-Stats"
+  license_spdx: "Apache-2.0"
   endpoint_or_url: "https://commoncrawl.github.io/cc-crawl-statistics/"
-  canonical_targets: ["training_sources", "field_token_stock"]
+  canonical_targets: ["common_crawl_stats", "training_sources", "field_token_stock", "sociology_indicators", "sources"]
   refresh_cadence: monthly
-  caveats: "Tracks monthly crawl volume (~300B+ cumulative pages), TLD, MIME, and language distribution."
+  caveats: "Zero-auth official GitHub stats CSVs (commoncrawl/cc-crawl-statistics) joined with index.commoncrawl.org/collinfo.json across 131 crawls (2008-2009 through Dec 2026: 346.57B cumulative pages, 324.47B unique digests, 106.07B unique URLs, 107 crawls of fetch_denied [99.3% robots.txt] & skipped rates, and primary language shares)."
 
 - id: data-provenance
   name: "The Data Provenance Initiative"
   tier: A2
   ring: "1B"
   auth_mode: none
-  format: "JSON/CSV"
+  format: "HTML/CSV"
   license_spdx: "MIT"
-  endpoint_or_url: "https://dataprovenance.org"
-  canonical_targets: ["usage_evidence", "training_sources"]
+  endpoint_or_url: "https://www.dataprovenance.org/data_summaries.csv"
+  canonical_targets: ["sociology_indicators", "usage_evidence", "sources"]
   refresh_cadence: quarterly
-  caveats: "Audits licensing, consent, and robots.txt attrition across pretraining and fine-tuning corpora."
+  caveats: "Dual zero-auth streams: arXiv:2407.14933 (Consent in Crisis, NeurIPS 2024) longitudinal robots.txt & ToS attrition across C4/RefinedWeb/Dolma/HEAD-C4/News and per-crawler asymmetry, paired with live dataprovenance.org/data_summaries.csv (~3,917 audited Text/Speech/Video datasets with verified license-use & synthetic-generation metadata)."
 
 - id: cloudflare-radar
-  name: "Cloudflare Radar Bot and AI Crawler Telemetry"
+  name: "Cloudflare Radar Bot, AI Crawler & Agent-Readiness Telemetry (+ C2PA Conformance)"
   tier: A2
   ring: "1B"
   auth_mode: free_key_optional
-  format: "JSON API"
-  license_spdx: "Cloudflare-Radar-Terms"
-  endpoint_or_url: "https://radar.cloudflare.com"
-  canonical_targets: ["sociology_indicators"]
+  format: "JSON (CC-BY-4.0) + PEM"
+  license_spdx: "CC-BY-4.0"
+  endpoint_or_url: "https://radar.cloudflare.com/year-in-review/2026/data/bot-share.json"
+  canonical_targets: ["sociology_indicators", "sources"]
   refresh_cadence: monthly
-  caveats: "Measures automated vs. human HTML traffic (~57.5% bots) and AI training crawler share (~18%)."
+  caveats: "Zero-auth official CC-BY-4.0 JSON datasets from Cloudflare Radar 2026 Year in Review (bot-share.json 59.75% HTML bots, 334d traffic.WW.json all-HTTP vs HTML growth, monthly bot categories/agents/providers, agent-readiness Content-Signals/MCP), paired with live c2pa-org/conformance-public JSON/PEM (445 products, 38 root CAs) and optional CLOUDFLARE_RADAR_TOKEN live v4 API hook."
 
 - id: stack-exchange-de
-  name: "Stack Exchange Data Explorer and Archive"
+  name: "Stack Exchange REST API v2.3 & Data Explorer Archive"
   tier: A2
   ring: "1B"
-  auth_mode: none
-  format: "SQL/XML Dump"
+  auth_mode: free_key_optional
+  format: "JSON API v2.3"
   license_spdx: "CC-BY-SA-4.0"
-  endpoint_or_url: "https://data.stackexchange.com"
-  canonical_targets: ["sociology_indicators", "training_sources"]
+  endpoint_or_url: "https://api.stackexchange.com/2.3/info?site=stackoverflow"
+  canonical_targets: ["sociology_indicators", "training_sources", "field_token_stock", "sources"]
   refresh_cadence: quarterly
-  caveats: "Primary empirical indicator of post-2022 human technical Q&A influx collapse."
+  caveats: "data.stackexchange.com (SEDE) is behind Cloudflare Managed Challenge (never bypass); official REST API v2.3 (api.stackexchange.com/2.3, filter=total) provides open zero-auth monthly/quarterly/annual question & answer counts (300 req/day anonymous; 10,000/day with optional STACK_EXCHANGE_API_KEY) proving post-2022 human Q&A influx collapse."
 
 - id: bibliographic-meta
   name: "Bibliographic Catalog and Archive Public Stats (WorldCat / IA / Anna's Archive)"
@@ -390,72 +390,72 @@
   tier: A3
   ring: "2"
   auth_mode: none
-  format: "CSV/ZIP"
+  format: "ZIP/CSV"
   license_spdx: "CC-BY-4.0"
-  endpoint_or_url: "https://epoch.ai/data/data_centers/data_centers.csv"
-  canonical_targets: ["data_centers"]
+  endpoint_or_url: "https://epoch.ai/data/data_centers/data_centers.zip"
+  canonical_targets: ["data_centers", "sources"]
   refresh_cadence: monthly
-  caveats: "Satellite-verified MW power, cooling infrastructure, owners, timelines, and estimated CapEx."
+  caveats: "Single CC-BY-4.0 ZIP bundling byte-identical data_centers.csv (101 satellite-verified campuses) alongside data_center_timelines.csv (625 rows), data_center_chip_quantities.csv (276 rows), chip_types.csv (32 rows), and 670 chiller/cooling-tower reference SKUs. Current power (MW) in data_centers.csv equals IT power (MW), NOT total facility Power (MW) in timelines.csv (cooling overhead / PUE included)."
 
 - id: epoch-chipsales
   name: "Epoch AI — AI Chip Sales and Hardware"
   tier: A3
   ring: "2"
   auth_mode: none
-  format: "CSV/ZIP"
+  format: "ZIP/CSV"
   license_spdx: "CC-BY-4.0"
-  endpoint_or_url: "https://epoch.ai/data"
-  canonical_targets: ["chip_supply"]
+  endpoint_or_url: "https://epoch.ai/data/ai_chip_sales.zip"
+  canonical_targets: ["chip_supply", "sources"]
   refresh_cadence: quarterly
-  caveats: "Global H100-equivalents, chip generation mix, power draw, and hardware spend."
+  caveats: "Single CC-BY-4.0 ZIP joined across timelines_by_chip.csv (flow), cumulative_timelines.csv (stock + legacy carry-forwards), and chip_types.csv (China-market flag & fallback TDP); excludes stale cumulative_timelines_by_designer.csv (-4.125M H100e Nvidia lag). Normalizes AMD Instinct MI*, H100/H200, and Rubin (R200); converts Airtable 0-sentinels on unpriced ASICs (Trainium1/3, Siyuan 590, Ascend 950PR) and missing TDPs (TPU v8i, Ascend 950PR) strictly to null while keeping Trainium1 300 W unofficial TDP. Complete 6-vendor overlap spans 2024-Q1..2026-Q2; trailing 2026-Q3/Q4 rows are flagged is_incomplete_quarter. FP8 peak H100e basis."
 
 - id: sec-edgar-xbrl
-  name: "SEC EDGAR XBRL Company Facts API"
+  name: "SEC EDGAR XBRL Company Facts & Archives API"
   tier: A3
   ring: "2"
   auth_mode: none
-  format: "JSON API"
+  format: "JSON API / HTML"
   license_spdx: "Public-Domain"
   endpoint_or_url: "https://data.sec.gov/api/xbrl/"
-  canonical_targets: ["corporate_financials"]
+  canonical_targets: ["corporate_financials", "sources"]
   refresh_cadence: quarterly
-  caveats: "Zero API key; requires compliant User-Agent header and <=10 req/s rate limit."
+  caveats: "Zero API key; requires descriptive User-Agent header in App/Version (email) format (sec.gov Akamai WAF rejects (+https://...) URLs with 403) and <=10 req/s. Two-layer provenance pairs companyfacts/submissions JSON with HTML-verified SEC Archives footnotes (ASC 280 concentration, server useful lives, uncommenced leases/VIEs, NVIDIA Data Center revenue, TSMC FY2025 20-F gap where companyfacts emitted 1 DEI fact). Filters Amazon 364d TTM facts inside 10-Qs and Oracle 2199-12-31 sentinels; handles Oracle LongTermNotesAndLoans tag switch and de-cumulates 6M/9M YTD cash flows into standalone quarters."
 
 - id: lbnl-queued-up
   name: "Lawrence Berkeley National Lab — Queued Up Interconnection Data"
   tier: A3
   ring: "2"
   auth_mode: none
-  format: "XLSX/CSV"
+  format: "PDF/JSON (DOE OSTI mirror)"
   license_spdx: "Public-Domain"
-  endpoint_or_url: "https://emp.lbl.gov/queues"
-  canonical_targets: ["macro_labor_series"]
+  endpoint_or_url: "https://www.osti.gov/api/v1/records/3376147"
+  canonical_targets: ["macro_labor_series", "sources"]
   refresh_cadence: annual
-  caveats: "Authoritative empirical record of US transmission interconnection queue delays."
+  caveats: "Authoritative empirical record of US transmission interconnection queue delays and US data-center electricity usage (2025 Update). emp.lbl.gov/queues and escholarship.org return Cloudflare Managed Challenge HTTP 403 (never bypass); ingest via official Public-Domain DOE OSTI API v1 (with Accept: application/json to avoid XML) and PURL PDFs (3376147 Queued Up 2026 Edition, 3008763 Queued Up 2025 Edition, 3374245 US Data Center Energy Usage 2025 Update; pass timeoutMs: 120_000 for 4.5-18.5 MB PDFs)."
 
 - id: iea-eia-energy
   name: "U.S. EIA Open Data and IEA Data Centre Electricity"
   tier: A3
   ring: "2"
   auth_mode: free_key_optional
-  format: "JSON/CSV"
+  format: "XLSX/HTML/CSV"
   license_spdx: "Public-Domain"
-  endpoint_or_url: "https://www.eia.gov/opendata/"
-  canonical_targets: ["macro_labor_series", "data_centers"]
+  endpoint_or_url: "https://www.eia.gov/electricity/data/eia861m/xls/sales_revenue.xlsx"
+  canonical_targets: ["macro_labor_series", "sources"]
   refresh_cadence: quarterly
-  caveats: "Regional industrial electricity pricing and national data-center power forecasts."
+  caveats: "Zero-auth live ingestion (EIA_API_KEY optional; never required). EIA avgprice_annual.xlsx is stale at 2020 — always use Form 861M sales_revenue.xlsx (2010-2026-10). Monthly-States omits US (read national monthly series from US-YTD skipping MONTH='.' rollups). State-YTD-States 2026 rows are 10-month preliminary YTD (2026-YTD10, actual_preliminary) and excluded from annual electricity_retail_sales_twh to prevent -17% partial-year distortion. IEA energy-and-ai/energy-demand-from-ai embeds semicolon (;) data-chart-csv with stray tabs/nulls; electricity-2026/{demand,grids,prices} mixes ; and , delimiters with wide-format 2019-2025 large-industrial net prices (usd_per_mwh, distinct from EIA retail cents_per_kwh). Also carries CSO Ireland metered DC electricity (2015-2025) reusing src-cso-ie-dc-electricity-2025."
 
 - id: fred-bls
-  name: "Federal Reserve Economic Data (FRED) and U.S. BLS"
+  name: "Federal Reserve Economic Data (FRED), U.S. BLS, Census C30 & NY Fed"
   tier: A3
   ring: "2"
   auth_mode: free_key_optional
-  format: "CSV/JSON"
+  format: "CSV/JSON/XLSX/HTML"
   license_spdx: "Public-Domain"
   endpoint_or_url: "https://fred.stlouisfed.org"
-  canonical_targets: ["macro_labor_series", "equity_valuations"]
+  canonical_targets: ["macro_labor_series", "sociology_indicators", "equity_valuations", "sources"]
   refresh_cadence: quarterly
-  caveats: "ICT CapEx % GDP, labor share of GDP, white-collar wages, entry-level hiring, real 10Y yields (DFII10), and HY credit spreads (BAMLH0A0HYM2)."
+  caveats: "Zero-auth 5-stream Adapter #41 (fred-bls): (1) FRED fredgraph.csv (BEA NIPA quarterly 1990-Q1..2026-Q3 using active COE because W209RC1Q027SBEA is DISCONTINUED; BLS PRS85006173/PRS84006173 index 2017=100 isolated from COE/GDP %; U-3/U-6/EPOP/CES/JOLTS; CPIAUCSL 2022-11 base deflator; daily Indeed Hiring Lab aggregated to monthly means); (2) U.S. BLS Public Data API v1 (single batched POST <=25 series/10 yr/25 req-day for 17 NAICS 51/54 & JTS510000000000000HIR series; FRED 404s these and BLS retired CES5051820001 -> use CES5051800001/03); (3) Census C30 privsatime.xlsx Private SA (reverse-chronological, col_9 Data center / col_7 Office / col_8 General / col_66 Computer-elec mfg, 'p' -> actual_preliminary); (4) NY Fed College Labor Market 4 live CSVs (.xlsx returns HTML, legacy file froze Jul 2023; outcomes-by-major = 2024 ACS, 'Information Systems & Management'); (5) BLS CPS Table 11b (2019-2022 /cps/aaYYYY/, 2023-2024 /cps/data/aaYYYY/, 2025 /cps/; AkamaiGHost requires email User-Agent; aggregate label 'Total employed'; Software developers exact label starts 2020 post-2018-SOC transition). ICE BofA OAS credit series (BAMLH0A0HYM2, BAMLC0A0CM) remain capped at rolling 3-year public window; BAA10Y covers 1986-Present."
 
 - id: shiller-cape
   name: "Robert Shiller U.S. Stock Markets and CAPE Dataset (1881-Present)"
@@ -467,7 +467,19 @@
   endpoint_or_url: "https://shillerdata.com"
   canonical_targets: ["equity_valuations"]
   refresh_cadence: monthly
-  caveats: "145+ years of monthly/annual S&P 500 real prices, earnings, dividends, long rates, and CAPE ratios for cross-century valuation cycle comparisons."
+  caveats: "145+ years of monthly S&P 500 real prices, earnings, GS10, CAPE, TR CAPE, and Excess CAPE Yield (1881–2026). Always follow the dynamically versioned GoDaddy blob UUID link on shillerdata.com (legacy bare ie_data.xls stops at 2024.09). Pure-TS OLE2/BIFF8 parser rounds YYYY.MM dates safely (.10=Oct), reads formula cached float64 results, uses col 16 for ECY (not col 18 bond returns), and keeps lagging trailing real earnings null. Paired in equity-cycles with SEC VOO NPORT-P / SSGA SPY (r>=6, issuer-merged vs. security top-10) and Yahoo v8/finance/chart (metadata_only; forward_pe honestly null)."
+
+- id: gpu-spot-prices
+  name: "Live GPU Spot-Rental, Neocloud, Market Index & Secondary Hardware Resale Feeds"
+  tier: A3
+  ring: "2"
+  auth_mode: none
+  format: "JSON API / GraphQL / HTML"
+  license_spdx: "Public-Metadata"
+  endpoint_or_url: "https://console.vast.ai/api/v0/bundles/"
+  canonical_targets: ["pricing_perf", "sources"]
+  refresh_cadence: daily
+  caveats: "Zero-auth multi-provider aggregator combining Vast.ai REST (per-GPU offer stats via num_gpus divisor), RunPod GraphQL POST (strictly gating secureCloud/communityCloud === true and >= $0.75/hr to filter $0.50 unavailable-SKU sentinels on MI300X/H200 NVL), CoreWeave node pricing (4/8/1 GPU divisor), Lambda on-demand & reserved 1-Click clusters, Nebius on-demand & dynamic preemptible floors, Silicon Data IOSCO-examined 30-day RSC daily indices + Neocloud FAQ readings, SF Compute public realized-discount blog (never bypassing auth-gated /pricing or /markets), AWS June 2025 EC2 price-cut disclosure + Vantage live post-cut rates, Epoch AI chip MSRP baselines, and E2/E4 secondary resale bands (zero eBay CAPTCHA scraping)."
 
 # Tier A4 — Open Long-Durée Historical, Geopolitical, Demographic, and Metascience Providers (Ring 3)
 - id: jst-macrohistory
@@ -480,7 +492,7 @@
   endpoint_or_url: "https://www.macrohistory.net/database/"
   canonical_targets: ["sovereign_macro"]
   refresh_cadence: annual
-  caveats: "1870-Present sovereign debt, interest rates, asset returns, and financial crises across 18 countries."
+  caveats: "Release 6 XLSX (https://www.macrohistory.net/app/download/9834512569/JSTdatasetR6.xlsx, Sheet1, 1870-2020, 18 advanced economies, crisisJST indicator). Live-verified 2026-12-29: debtgdp is a decimal ratio (must multiply by 100 to match % GDP; e.g. US 1999 = 0.591 -> 59.1%), while ltrate is already in percent. Six genuine wartime/hyperinflation Fisher real yields fall below -50% (keep IMF FPP rltir primary, JST Fisher backfill only)."
 
 - id: maddison-project
   name: "Maddison Project Database"
@@ -492,7 +504,7 @@
   endpoint_or_url: "https://www.rug.nl/ggdc/historicaldevelopment/maddison/"
   canonical_targets: ["sovereign_macro", "long_waves"]
   refresh_cadence: annual
-  caveats: "Multi-century real GDP per capita PPP anchor across historical industrial waves."
+  caveats: "Maddison Project Database 2023 (CC-BY-4.0) via Dataverse (https://dataverse.nl/api/access/datafile/421302, sheet 'Full data', constant 2011 Int-$ PPP across 21 economies 1870-2022). Live-verified 2026-12-29: Dataverse 303-redirects to presigned objectstore.surf.nl S3 (HTTP 403 on HEAD, HTTP 200 on GET). Ends in 2022 — leave 2023-2026 gdp_per_capita_ppp honest null rather than splicing current-dollar WEO PPPPC."
 
 - id: imf-global-debt
   name: "IMF Global Debt Database and WEO"
@@ -504,7 +516,7 @@
   endpoint_or_url: "https://www.imf.org/external/datamapper/datasets/GDD"
   canonical_targets: ["sovereign_macro"]
   refresh_cadence: annual
-  caveats: "Tracks post-1950 public and private debt-to-GDP trajectories."
+  caveats: "IMF DataMapper REST API v1 (https://www.imf.org/external/datamapper/api/v1/, live-verified 2026-12-29): combines FPP (Dec 2025: ie gross interest, rltir, d, pb, rgc through 2024), GDD (Sep 2025: GG_DEBT_GDP through 2024), WEO (Oct 2026: GGXWDG_NGDP, NGDP_RPCH, PCPIPCH), and FM (Oct 2026: GGXONLB_G01_GDP_PT, GGXCNL_G01_GDP_PT). Strictly filter WEO/FM to year <= 2026 (blocking 2027-2031 projections). Keep FPP gross interest separate from signed FM net interest (GGXONLB - GGXCNL; preserves negative net interest for NO/DK/CH/CA). Note WEO Oct 2026 revised Japan 2024 gross debt downward vs Dec 2025 FPP (213.6% vs 236.7%); stamp debt_source_tag on every row."
 
 - id: un-wpp
   name: "UN World Population Prospects"
@@ -516,7 +528,7 @@
   endpoint_or_url: "https://population.un.org/wpp/"
   canonical_targets: ["demographics_fiscal"]
   refresh_cadence: annual
-  caveats: "Working-age shares and old-age dependency projections (1950-2100)."
+  caveats: "UN WPP 2024 Medium-variant multi-member gzipped CSVs (CC-BY-3.0-IGO) at /wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/ (1950-2100; <=2023 historical_estimate, >=2024 wpp2024_medium_projection). Live-verified 2026-12-29: Data Portal /data/ API returns HTTP 401 (auth-gated) and legacy /wpp/Download/Files/ returns HTTP 404 (never bypass); Bun.gunzipSync silently truncates multi-member gzip at 634 B (must use node:zlib.gunzipSync + strip UTF-8 BOM). Regional LocIDs: 1551 (EU-27), 1834 (Sub-Saharan Africa), 900 (World). Do NOT cap OADR at 100 (KOR peaks >110 in 2083). Triangulated against World Bank source=40 SP.POP.1564.TO.ZS (lastupdated 2026-07-01)."
 
 - id: oecd-revenue
   name: "OECD Global Revenue Statistics"
@@ -524,11 +536,11 @@
   ring: "3"
   auth_mode: none
   format: "JSON/CSV"
-  license_spdx: "OECD-Open"
-  endpoint_or_url: "https://data.oecd.org"
+  license_spdx: "CC-BY-4.0"
+  endpoint_or_url: "https://sdmx.oecd.org/public/rest/data/"
   canonical_targets: ["demographics_fiscal"]
   refresh_cadence: annual
-  caveats: "Quantifies government fiscal reliance on personal income and payroll taxes (60-75% OECD share)."
+  caveats: "OECD SDMX REST API v1 (CC-BY-4.0, S13 General Government, zero auth): DF_RSOECD v2.0 (1965-2025, 21 members + official 38-country average OECD_REP — NOT OAVG) and DF_RSGLOBAL v2.1 (1990-2025, 9 non-OECD economies; IND and ETH absent across all sectors). Live-verified 2026-12-29: separate UNIT_MEASURE PT_OTR_SECTOR (% total tax revenue) from PT_B1GQ (_T Tax/GDP); quarantine CHN 2007-2018 empty PT_OTR_SECTOR / missing T_2000 SSC rows (12 rows, preserving Tax/GDP), T_1300 > 15% unallocable income tax (51 rows: IDN 1997-2001, MEX 1980-2001, PRT 1965-1988), and OECD_REP 2025 Tax/GDP-only row (34.17%); tax fields strictly null for year >= 2026. Narrow direct labor (T_1100+T_2000+T_3000) averages 51.07% in OECD_REP 2024, whereas narrow+VAT averages 71.42% (20/21 sampled OECD in 60-85%) and US federal-only MTS reaches 84-86%."
 
 - id: sipri-milex
   name: "SIPRI Military Expenditure Database"
@@ -540,7 +552,7 @@
   endpoint_or_url: "https://www.sipri.org/databases/milex"
   canonical_targets: ["defense_budgets"]
   refresh_cadence: annual
-  caveats: "Global defense spending since 1949; primary anchor for Sovereign Defense Floor ratios."
+  caveats: "SIPRI Military Expenditure Database v1.2 XLSX (© SIPRI 2026, Open-Attribution, zero auth): https://www.sipri.org/sites/default/files/SIPRI-Milex-data-1949-2025_v1.2.xlsx (legacy _0.xlsx returns 404). Multi-banner headers sit at rows 3/4/5/10/11 and blank Notes cells omit col_1 in XML, so coordinate-indexed parsing (parseXlsxSheetGrids) is mandatory. Current/Constant(2024) country sheets are US$ millions (÷1000 -> $B); Regional totals World sheet is US$ billions (2025 current = $2,886.5722B, constant 2024 = $2,771.2942B); Share of GDP & Share of Govt. spending are decimals (×100 -> %). Sentinels '...', '. .', Unicode '…' (U+2026, World 1991), and 'xxx' normalize to null. RU starts 1992 (no USSR splice); AE omitted 2015-2025 per Footnote 98; US Oct-Sep FY2024->FY2025 roll-off (Footnote 44) differs from calendar-year BEA FDEFX; WB WLD 2025 (-$30.56B) omits non-WB Taiwan ($18.188B)."
 
 - id: penn-world-table
   name: "Penn World Table (PWT)"
@@ -552,7 +564,7 @@
   endpoint_or_url: "https://www.rug.nl/ggdc/productivity/pwt/"
   canonical_targets: ["metascience_tfp"]
   refresh_cadence: annual
-  caveats: "Macroeconomic Total Factor Productivity (TFP) ground truth for testing AI Solow Paradox 2.0."
+  caveats: "PWT 11.0 (doi:10.34894/FABVLR, published 2025-10-07, CC-BY-4.0) via DataverseNL file 554105 (pwt110.xlsx, GET redirect follow; HEAD 403). Sheet 'Data' holds 13,690 rows across 185 economies (1950-2023; rtfpna 2021=1.0, ctfp USA=1.0), verified exact vs FRED RTFPNAUSA632NRUG. Never splice post-2023 BLS private nonfarm XG (2017=100, 1948-2025) onto economy-wide PWT rtfpna. Paired in metascience-minerals with FDA CDER 1985-2025 XLSX + 2026 HTML, WB WDI (quarantines upstream WLD 2005-2016 GB.XPD.RSDV.GD.ZS 12.7M%-139.7M% corruption to null), OECD MSTI v1.3 TWN backfill (G/PT_B1GQ & T_RS/FTE div. PWT pop), FRED PATENTUSALLTOTAL, and Park et al. 2023 (arXiv:2106.11184) Table 3 CD5 explicitly paired with 2023-2026 bias critiques (Macher, Holst, Petersen)."
 
 - id: usgs-minerals
   name: "USGS Mineral Commodity Summaries"
@@ -564,7 +576,7 @@
   endpoint_or_url: "https://www.usgs.gov/centers/national-minerals-information-center"
   canonical_targets: ["supply_chokepoints"]
   refresh_cadence: annual
-  caveats: "Global concentration and production shares for copper, gallium, germanium, and semiconductor inputs."
+  caveats: "USGS MCS 2026 Data Release (doi:10.5066/P1WKQ63T, ScienceBase 696a75d5d4be0228872d3bf8, Public-Domain). MCS2026_Commodities_Data.csv (8,886 rows) is Windows-1252 encoded — MUST decode via new TextDecoder('windows-1252') to avoid U+FFFD on em/en-dashes. Gallium 2025 named sum (909,000 kg) exceeds rounded World total (900,000 kg) and Fluorspar (10,240 kt vs 10,000 kt) — guard shares via denom=max(worldTotal, observedSum). Named-country HHI is a conservative lower bound excluding 'Other countries'. Upstream T7 has typos ('Leading_source_precent_world', 'Rare earths (compounds and metals)9')."
 
 # Tier B — Optional .env-Gated Enriched Providers
 - id: artificial-analysis
@@ -595,14 +607,14 @@
 - id: imperva-bad-bot
   name: "Imperva (Thales) Annual Bad Bot Report"
   tier: D
-  ring: "3"
+  ring: "1B"
   auth_mode: manual_citation
   format: "Annual Report"
   license_spdx: "Report-Attribution"
   endpoint_or_url: "https://www.imperva.com/resources/resource-library/reports/bad-bot-report/"
-  canonical_targets: ["sociology_indicators"]
+  canonical_targets: ["sociology_indicators", "sources"]
   refresh_cadence: annual
-  caveats: "Longitudinal global automated vs. human internet traffic benchmark (51% -> 53% bots)."
+  caveats: "Longitudinal global automated vs. human WAF-monitored internet traffic benchmark (2018-2025 traffic years: automated 37.9% -> 51.0% [2024 majority crossover] -> 53.0% [2025]; malicious bad bots 20.4% -> 40.0%)."
 
 # Ring 2B — Robotics Deployments, Occupational Dexterity & Comparative Unemployment Providers
 - id: ifr-world-robotics
@@ -613,9 +625,9 @@
   format: "Statistical Executive Summary / CSV"
   license_spdx: "Report-Attribution"
   endpoint_or_url: "https://ifr.org/worldrobotics/"
-  canonical_targets: ["robotics_deployments", "macro_labor_series"]
+  canonical_targets: ["robotics_deployments", "macro_labor_series", "sources"]
   refresh_cadence: annual
-  caveats: "Gold-standard global industrial robot installations, operational stock, and country robot-density statistics."
+  caveats: "Gold-standard global industrial robot installations, operational stock, and country robot-density statistics. Note 2026-06-18/2026-11-12 China NBS 5th National Economic Census denominator break: China density revised from 470 (2023 pre-revision above-scale) to 166 (2024 prelim) -> 193 (2025 census-revised, rank #19); never splice without methodology_break_flag=true."
 
 - id: onet-database
   name: "O*NET Occupational Task & Physical Dexterity Database"
@@ -627,7 +639,7 @@
   endpoint_or_url: "https://www.onetcenter.org/database.html"
   canonical_targets: ["occupation_exposure"]
   refresh_cadence: annual
-  caveats: "Detailed US occupational task routines, manual/finger dexterity, and physical environment scores mapped to BLS SOC codes."
+  caveats: "Detailed US occupational task routines, manual/finger dexterity, and physical environment scores mapped to BLS SOC codes. Live 2026-12-27 quirks: O*NET 31.1 (Dec 2026) db_31_1_csv.zip (16.24 MB) takes ~27-33s (use timeoutMs=120000); ZIP contains abilities_to_work_activities.csv ending in work_activities.csv (use exact basename matching); 'All Other' residuals (51-2099.00, 45-2099.00, 37-2019.00) carry zero ratings; hybrid OEWS codes (51-2090, 51-2028, 31-1120) require explicit O*NET-SOC 2019 crosswalks; BLS OEWS May 2025 oesm25nat.zip requires GET with contact User-Agent (HEAD 403), guards #/* wage sentinels, and excludes NAICS 111/112 farms, H-2A seasonal workers, and self-employed."
 
 - id: ilostat
   name: "ILOSTAT International Labour Organization Database"
@@ -639,7 +651,7 @@
   endpoint_or_url: "https://ilostat.ilo.org/data/"
   canonical_targets: ["macro_labor_series", "occupation_exposure"]
   refresh_cadence: quarterly
-  caveats: "Harmonized international unemployment rates and ISCO-08 occupational employment counts across US, China, EU, Japan, and Korea."
+  caveats: "Harmonized international unemployment, slack, EPOP, employment, and earnings across CN/DE/JP/KR/US via rplumber.ilo.org CSV. Live 2026-12-27 quirks: EAR_4MTH_SEX_ECO_CUR_NB_A and EAR_4HRL_SEX_ECO_CUR_NB_A deprecated (HTTP 400 -> use EAR_EMTA_SEX_ECO_CUR_NB_A); LUU_2LU4_SEX_RT_A empty (use LUU_2LU2_SEX_RT_A + national LUU_XLU3/XLU4); EMP_2WAP_SEX_AGE_RT_A gives CN 15+/25+ (never mislabel 25+ as 25-54); modelled series (ILO_MODEL_*) carry post-2026 projections filtered to <=2026 and strictly tagged estimate + E5_STRUCTURAL_ESTIMATE."
 
 - id: eurostat-labor
   name: "Eurostat Labour Force Survey & Manufacturing Employment API"
@@ -651,16 +663,437 @@
   endpoint_or_url: "https://ec.europa.eu/eurostat/data/database"
   canonical_targets: ["macro_labor_series"]
   refresh_cadence: monthly
-  caveats: "Harmonized EU-27 and Germany unemployment, manufacturing headcount, and wage dynamics."
+  caveats: "Harmonized EU-27 (EU27_2020 normalized to EU) and Germany (DE) via REST API v1.0 JSON-stat 2.0: une_rt_m (total & youth), lfsi_sla_q (wstatus=SLACK EU U-6 analog), lfsi_emp_q (Y25-54 EPOP), lfsq_egan2 (NACE C, H), lfsq_egan22d (H52 warehousing), lc_lci_lev (lcstruct=D1_D4_MD5, EUR + DEXUSEU USD/hr comparator)."
 
 - id: humanoid-shipment-trackers
-  name: "Independent Humanoid Shipment Audits (IFR / Counterpoint / SAG)"
+  name: "Independent Humanoid Shipment Audits (IFR / Omdia / Counterpoint)"
   tier: D
   ring: "2B"
   auth_mode: manual_citation
   format: "Market Audits & OEM Filings"
   license_spdx: "Report-Attribution"
   endpoint_or_url: "https://ifr.org/ifr-press-releases/"
-  canonical_targets: ["robot_platforms", "robotics_deployments", "claim_audits"]
+  canonical_targets: ["robot_platforms", "robotics_deployments", "claim_audits", "sources"]
   refresh_cadence: quarterly
-  caveats: "Cross-checks OEM production claims (e.g. Tesla Optimus 20k/week) against independently audited factory/pilot shipments."
+  caveats: "Strictly isolated tracker taxonomies (never pooled): IFR counts commercial/professional full-size >140 cm excluding R&D/entertainment (~7,000 in 2025), whereas Omdia (~13,317 in 2025) and Counterpoint (~16,000 in 2025; >22,000 H1 2026; >38,000 9M 2026) include R&D, education, and entertainment platforms."
+
+- id: embodied-vla-sources
+  name: "Embodied AI & VLA Primary Sources (arXiv Atom API / HF Model API / Lab Engineering Reports / SEC 10-Q)"
+  tier: A3
+  ring: "2B"
+  auth_mode: none
+  format: "arXiv Atom XML / Hugging Face Model API JSON / Lab HTML / SEC EDGAR 10-Q"
+  license_spdx: "Mixed-Metadata-Only"
+  endpoint_or_url: "https://export.arxiv.org/api/query"
+  canonical_targets: ["embodied_models", "sources"]
+  refresh_cadence: on_release
+  caveats: "Routes around pi.website (HTTP 429), gated HF repos (PhysicalIntelligence/*, thu-ml/RDT-1B, unitreerobotics/UnifoLM-VLA-0 returning HTTP 401), and retired 404 slugs (1x.tech/discover/redwood, developer.nvidia.com GR00T N1 blog) using verified HTTP 200 primary equivalents. Proprietary teleoperation hours and intervention rates remain honest null when undisclosed."
+
+- id: robotics-spof-audit-sources
+  name: "Humanoid OEM Scaling & Layer-6 Robotics SPOF Audit Sources (SEC EDGAR / IEA / Supplier IR / OEM Engineering)"
+  tier: A3
+  ring: "2B"
+  auth_mode: none
+  format: "SEC EDGAR HTML (10-K, 10-Q, DEF 14A) / IEA Report HTML / Supplier IR & OEM Engineering HTML"
+  license_spdx: "Mixed-Metadata-Only"
+  endpoint_or_url: "https://www.sec.gov/edgar/searchedgar/companysearch"
+  canonical_targets: ["claim_audits", "supply_chokepoints", "robot_platforms", "sources"]
+  refresh_cadence: quarterly
+  caveats: "Uses polite SEC EDGAR User-Agent (ai-research/0.5). Routes around lynasrareearths.com (HTTP 403 WAF; never bypassed), iea.org 2025 critical minerals (HTTP 500 -> 2026 HTTP 200), unitree.com/g1 (timeout -> canonical Counterpoint/Omdia/HF/GitHub sources), and retired 404 slugs (nabtesco.com/en/ir/, maxongroup.com, ubtrobot.com/en/news, legacy Agility GXO / BD Hyundai slugs). All entries use metadata_only with real cached SHA-256 hashes."
+
+- id: labor-unemployment-comparative
+  name: "Comparative 4-Region Labor, Wages & Historical IFR Density (FRED / BLS v1 / OECD SDMX / World Bank / IFR)"
+  tier: A4
+  ring: "2B"
+  auth_mode: none
+  format: "CSV / JSON / SDMX CSV / HTML"
+  license_spdx: "Mixed-Open-Public-Domain"
+  endpoint_or_url: "https://fred.stlouisfed.org/graph/fredgraph.csv"
+  canonical_targets: ["macro_labor_series", "robotics_deployments", "sources"]
+  refresh_cadence: quarterly
+  caveats: "Ring 2B comparative provider isolated from Phase 4 fred-bls via PHASE4_MACRO_LABOR_PROVIDERS in phase4-cards.ts. Batches FRED CSVs (incl. Fed H.10 FX DEX* in-memory for USD conversion), BLS Public Data API v1 POST (CES4349300003/CES4300000001/CES4300000003/CES3133600101), OECD SDMX CSV (DF_IALFS_UNE_M, DF_IALFS_EMP_WAP_Q, 7-dim DSD_EARNINGS@AV_AN_WAGE), World Bank API v2 (national .NE.ZS vs WB_ILO_ modelled .ZS), and 5 historical IFR density press releases (title-verified against soft-200 Jane Heffner redirects). China NBS direct portals (data.stats.gov.cn HTTP 403, www.stats.gov.cn/english/ TLS verification failure) are never bypassed."
+
+- id: robotics-econometrics-sources
+  name: "Causal Robot-Employment Econometrics & Warehouse Ground Truth (OpenAlex CC0 / AboutAmazon / UC Berkeley)"
+  tier: A4
+  ring: "2B"
+  auth_mode: none
+  format: "OpenAlex CC0 Work JSON / Corporate & Research HTML"
+  license_spdx: "Mixed-Open-CC0-Metadata-Only"
+  endpoint_or_url: "https://api.openalex.org/works"
+  canonical_targets: ["real_world_rcts", "sources"]
+  refresh_cadence: annual
+  caveats: "Fetches 23 OpenAlex CC0 work JSON records (metadata + abstract_inverted_index, avoiding paywalled publisher WAF-403 hosts) plus AboutAmazon Shreveport FC announcement and UC Berkeley Labor Center warehouse report. Reuses 10 canonical Amazon SEC 10-K & AboutAmazon sources (0 new duplicate URLs). Ring 2B physical_robotics rows are isolated from Phase 4 phase4-cards.ts and phase4-inventory.ts via RING2B_RCT_PILLAR."
+
+- id: bls-ecec
+  name: "U.S. Bureau of Labor Statistics — Employer Costs for Employee Compensation (ECEC Table 4)"
+  tier: A3
+  ring: "2B"
+  auth_mode: none
+  format: "HTML Table"
+  license_spdx: "Public-Domain"
+  endpoint_or_url: "https://www.bls.gov/news.release/ecec.t04.htm"
+  canonical_targets: ["occupation_exposure", "sources"]
+  refresh_cadence: quarterly
+  caveats: "Zero-auth HTML capture using polite User-Agent (ai-research/0.1). Extracts exact Total Comp / Wages employer-burden ratios across 11 occupational/industry series (USDL-26-1860, Sep 2026). Footnote 2 explicitly excludes agriculture, forestry, farming, and hunting (mapped to Private Service with 1.15x-1.45x sensitivity sweep)."
+
+# Ring 3C — Modular Brains, Evolutionary Recency & Cognitive Prosthetics (Paper VIII)
+- id: cognition-subsystems-sources
+  name: "Ring 3C Modular Biological Neural Subsystems Corpus (OpenAlex CC0)"
+  tier: A4
+  ring: "3C"
+  auth_mode: none
+  format: "OpenAlex CC0 Work JSON"
+  license_spdx: "CC0-1.0"
+  endpoint_or_url: "https://api.openalex.org/works"
+  canonical_targets: ["brain_subsystems", "sources"]
+  refresh_cadence: annual
+  caveats: "Fetches 36 live-verified OpenAlex CC0 neuroscience and evolutionary-biology work JSON records (1992-2024; historical date floor >= 1900-01-01, exact expectedDoi check, 0 URL collisions against canonical sources.jsonl) avoiding paywalled publisher WAF-403 HTML pages. Strictly metadata-only records backing 12 biological neural subsystems in data/cognition/brain-subsystems.yaml."
+
+- id: cognition-bandwidth-sources
+  name: "Ring 3C Human Biological I/O vs. Frontier AI Symbolic Bandwidth Corpus (OpenAlex CC0 / MLCommons / DeepSeek)"
+  tier: A4
+  ring: "3C"
+  auth_mode: none
+  format: "OpenAlex CC0 Work JSON + MLCommons Apache-2.0 JSON/CONF + DeepSeek MIT Markdown"
+  license_spdx: "Mixed-CC0-Apache-2.0-MIT"
+  endpoint_or_url: "https://api.openalex.org/works"
+  canonical_targets: ["human_ai_bandwidth", "sources"]
+  refresh_cadence: annual
+  caveats: "Fetches 27 live-verified OpenAlex CC0 human-I/O, psycholinguistics, information-theory, and LLM-serving work JSONs (1951-2025; historical date floor >= 1900-01-01, expectedDoi or DOI-less title-fragment lock for Brown et al. 1992 W2149741699) plus 3 raw GitHub permissive artifacts (mlcommons/inference_results_v6.0 summary_results.json [Apache-2.0], mlcommons/inference loadgen/mlperf.conf [Apache-2.0], deepseek-ai/open-infra-index Day 6 overview [MIT]) dynamically parsed from cached bytes. Zero URL collisions; metadata_only records backing 29 human_ai_bandwidth rows."
+
+- id: cognition-genomic-recycling-sources
+  name: "Ring 3C Genomic Bottleneck, Neuronal Recycling & Cortical Plasticity Corpus (OpenAlex CC0)"
+  tier: A4
+  ring: "3C"
+  auth_mode: none
+  format: "OpenAlex CC0 Work JSON"
+  license_spdx: "CC0-1.0"
+  endpoint_or_url: "https://api.openalex.org/works"
+  canonical_targets: ["sources"]
+  refresh_cadence: annual
+  caveats: "Fetches 40 live-verified OpenAlex CC0 genomics, connectomics, archaeology, gene-culture coevolution, plasticity, and developmental-ML work JSON records (1963-2024; historical date floor >= 1900-01-01, strict expectedDoi verification avoiding two upstream DOI traps, 0 URL collisions preserving dup_urls=4) avoiding paywalled publisher WAF-403 HTML pages. Strictly metadata_only records backing P8.03 monograph and Paper X Finding #91."
+
+- id: cognition-prosthetics-sources
+  name: "Ring 3C Cognitive Prosthetics, Extended Mind, Offloading, Automation Bias & Skill Formation Corpus (OpenAlex CC0)"
+  tier: A4
+  ring: "3C"
+  auth_mode: none
+  format: "OpenAlex CC0 Work JSON"
+  license_spdx: "CC0-1.0"
+  endpoint_or_url: "https://api.openalex.org/works"
+  canonical_targets: ["human_ai_bandwidth", "sources"]
+  refresh_cadence: annual
+  caveats: "Fetches 48 live-verified OpenAlex CC0 cognitive-science, HCI, clinical, and economics work JSON records (1983-2026; historical date floor >= 1900-01-01, strict expectedDoi verification avoiding 3 upstream DOI/ID traps, 0 URL collisions preserving dup_urls=4) and emits 18 balanced cognitive_prosthetic_rct rows (9 positive / 9 negative, effect_pct; 4 quarantined EoC/Retraction/Preprint-critique records excluded from metrics by Pass 4bh). Strictly metadata_only records backing P8.04 monograph and Paper X Finding #92."
+
+- id: cognition-moravec-theory-sources
+  name: "Ring 3C Evolutionary-Recency Inverse-Moravec Theory Corpus (OpenAlex CC0)"
+  tier: A4
+  ring: "3C"
+  auth_mode: none
+  format: "OpenAlex CC0 Work JSON"
+  license_spdx: "CC0-1.0"
+  endpoint_or_url: "https://api.openalex.org/works"
+  canonical_targets: ["sources"]
+  refresh_cadence: annual
+  caveats: "Fetches 32 live-verified OpenAlex CC0 foundational works (1948-2022; historical date floor >= 1900-01-01, 31 strict expectedDoi locks + 1 DOI-less title lock for Moravec 1998 W2166815360, avoiding 3 upstream DOI/ID traps and 4 duplicate Ring 3C IDs, 0 URL collisions preserving dup_urls=4) covering Moravec's Paradox, embodiment, symbol grounding, neural energetics, sensorimotor control, free energy, and deep-learning counter-theses. Strictly metadata_only records backing P8.05 monograph and Paper X Finding #93."
+
+- id: cognition-forecasts-sources
+  name: "Ring 3C Cognitive Bandwidth, BCI & Offloading Forecasts Corpus (OpenAlex CC0, ClinicalTrials.gov v2, Metaculus SSR)"
+  tier: A4
+  ring: "3C"
+  auth_mode: none
+  format: "OpenAlex CC0 Work JSON, ClinicalTrials.gov v2 JSON, Metaculus Next.js RSC SSR HTML"
+  license_spdx: "CC0-1.0"
+  endpoint_or_url: "https://api.openalex.org/works"
+  canonical_targets: ["sources"]
+  refresh_cadence: annual
+  caveats: "Emits sources only so parent-SHA append-only rows in forecasts.jsonl remain 0-diff offline replayable. Fetches 21 DOI-locked OpenAlex CC0 BCI/neuroprosthesis works (2006-2025; historical date floor >= 1900-01-01), 4 ClinicalTrials.gov v2 U.S. Public Domain JSON studies (NCT06429735, NCT05035823, NCT06094205, NCT07357428), and 6 live-paced Metaculus SSR HTML pages (#4966, #2955, #9551, #23937, #372, #4319; minIntervalMs=2200, maxConcurrent=1, >=100KB recency_weighted check, honest null SHA on WAF/403). Excludes HTTP-403 Metaculus #40281 and HTTP-404 NCT06041016."
+
+- id: evolutionary-neuromodulation-sources
+  name: "Ring 3D Conserved Neuromodulatory Drive Circuits Corpus (OpenAlex CC0)"
+  tier: A4
+  ring: "3D"
+  auth_mode: none
+  format: "OpenAlex CC0 Work JSON"
+  license_spdx: "CC0-1.0"
+  endpoint_or_url: "https://api.openalex.org/works"
+  canonical_targets: ["neuromodulatory_loops", "sources"]
+  refresh_cadence: annual
+  caveats: "Fetches 56 live-verified OpenAlex CC0 affective-neuroscience, neuroendocrinology, and neuroeconomics work JSON records (1974-2023; historical date floor >= 1900-01-01, strict expectedDoi lock incl. Moncrieff 2022 W4285891880 FOCUS reprint 10.1176/appi.focus.26024112 vs. original Molecular Psychiatry DOI 10.1038/s41380-022-01661-0, avoiding 4 upstream DOI traps, 0 URL collisions preserving dup_urls=4) and emits 10 conserved neuromodulatory_loops rows across 7/7 classes and 4/4 conservation tiers with explicit popular_myth_corrected refutations, replication-crisis counter-evidence, and structural-vs.-fiduciary accountability separation."
+
+- id: evolutionary-niche-framework-sources
+  name: "Ring 3D Performative Niche Construction, Active Inference & Intergenerational Policy Inheritance Corpus (OpenAlex CC0)"
+  tier: A4
+  ring: "3D"
+  auth_mode: none
+  format: "OpenAlex CC0 Work JSON"
+  license_spdx: "CC0-1.0"
+  endpoint_or_url: "https://api.openalex.org/works"
+  canonical_targets: ["sources"]
+  refresh_cadence: annual
+  caveats: "Fetches 48 live-verified OpenAlex CC0 evolutionary-biology, theoretical-neuroscience, performative-ML, cultural-evolution, and institutional-economics work JSON records (1948-2023; direct zero-credit Work endpoints, historical date floor >= 1900-01-01, strict expectedDoi lock incl. Hardt 2022 W7133193486 canonical NeurIPS Curran Associates DOI 10.52202/068431-1669 for arXiv:2203.17232, avoiding 3 upstream wrong-paper DOI traps [10.48550/arxiv.2011.01885, 10.1016/j.jtbi.2008.11.022, 10.1093/oxfordjournals.jleo.a036865], 0 URL collisions preserving dup_urls=4). Strictly metadata_only records backing P9.02 monograph and Paper X Finding #96."
+
+- id: evolutionary-equilibria-ledger-sources
+  name: "Ring 3D Evolutionary Game Theory & Institutional Equilibrium Case Ledger Corpus (OpenAlex CC0)"
+  tier: A4
+  ring: "3D"
+  auth_mode: none
+  format: "OpenAlex CC0 Work JSON"
+  license_spdx: "CC0-1.0"
+  endpoint_or_url: "https://api.openalex.org/works"
+  canonical_targets: ["niche_construction_equilibria", "sources"]
+  refresh_cadence: annual
+  caveats: "Fetches 86 live-verified OpenAlex CC0 works (1964-2024) via direct zero-credit /works/W... endpoints paced at minIntervalMs=150 maxConcurrent=2 (preventing burst HTTP 429), locking 9 canonical OpenAlex DOI redirects (Scheidel 2017, Dietz/Ostrom 2003, Ostrom 2010, Kim 2018, Lerner & Tirole 2006, Philippon 2019, Liang 2023, Strathern 1997, Krugman 1991), falling back to spec.fallbackAuthors for Keohane 1984 (W4237897854 empty authorships[]), excluding 8 caught wrong-paper DOI traps and 2 already-canonical works (Autor 2020, DeepSeek-R1 2025), and emitting 21 balanced niche_construction_equilibria rows (7/7/7 polarities, 6/6 scales, 18/18 full-factorial cells)."
+
+- id: evolutionary-accountability-audit-sources
+  name: "Ring 3D Structural Non-Moralism & Institutional Accountability Audit Corpus (OpenAlex CC0)"
+  tier: A4
+  ring: "3D"
+  auth_mode: none
+  format: "OpenAlex CC0 Work JSON"
+  license_spdx: "CC0-1.0"
+  endpoint_or_url: "https://api.openalex.org/works"
+  canonical_targets: ["sources"]
+  refresh_cadence: annual
+  caveats: "Fetches 48 live-verified OpenAlex CC0 works (1937-2021) via direct zero-credit /works/W... endpoints paced at minIntervalMs=150 maxConcurrent=2 (preventing burst HTTP 429), enforcing historical date floor >= 1900-01-01 (preserving Coase 1937), locking 5 canonical OpenAlex DOI redirects (Bebchuk & Fried 2003 10.1017/cbo9780511817410.026, Morck 2005 10.3386/w10692, Lund & Pollman 2021 10.67929/ecgi-law-564-2021, Shleifer 2004 10.3386/w10269, Peltzman 1976 10.3386/w0133), excluding 3 caught wrong-paper DOI traps (10.1093/acprof:oso/9780199915262.003.0002, 10.1002/bsl.803, 10.1038/nrn3556) and already-canonical Buckholtz & Marois 2012 (W1978745469, prose-only). Strictly metadata_only records backing P9.04 dossier and Paper XII Finding #98."
+
+- id: evolutionary-replicator-theory-sources
+  name: "Ring 3D Replicator Dynamics, Quantitative Genetics & Threshold Cascade Corpus (OpenAlex CC0)"
+  tier: A4
+  ring: "3D"
+  auth_mode: none
+  format: "OpenAlex CC0 Work JSON"
+  license_spdx: "CC0-1.0"
+  endpoint_or_url: "https://api.openalex.org/works"
+  canonical_targets: ["sources"]
+  refresh_cadence: annual
+  caveats: "Fetches 40 live-verified OpenAlex CC0 works (1970-2019) via direct zero-credit /works/W... endpoints paced at minIntervalMs=150 maxConcurrent=2 (preventing burst HTTP 429), enforcing historical date floor >= 1900-01-01 (preserving Price 1970, Schelling 1971, Lande 1976, Taylor & Jonker 1978, Granovetter 1978, Lazear & Rosen 1981), and excluding caught non-existent HTTP-404 DOI trap 10.2307/1803469 (attempted for Rosen 1981 AER). Strictly metadata_only records backing P9.05 analyzer, monograph, and Paper XII Finding #99."
+
+- id: evolutionary-forecasts-sources
+  name: "Ring 3D Power Equilibria, Open-Weight & Coordination Forecasts Source Corpus (OpenAlex CC0 + Official Statutes + Metaculus SSR)"
+  tier: A4
+  ring: "3D"
+  auth_mode: none
+  format: "OpenAlex CC0 Work JSON + Official Statutory HTML + Metaculus SSR HTML"
+  license_spdx: "CC0-1.0"
+  endpoint_or_url: "https://api.openalex.org/works"
+  canonical_targets: ["sources"]
+  refresh_cadence: quarterly
+  caveats: "Fetches 30 live-verified OpenAlex CC0 works (1950-2019, 72,864 cumulative citations) via direct zero-credit /works/W... endpoints paced at minIntervalMs=150 maxConcurrent=2 (enforcing >= 1900-01-01 floor and banning caught wrong-paper DOI traps 10.1093/oxrep/grad021 & 10.1111/j.1530-9134.2006.00112.x), 4 official statutory/antitrust/treaty HTML records (EUR-Lex (EU) 2024/1689, U.S. DOJ v. Google 2024, CA SB 53 2025, UN Global Digital Compact 2024; excludes HTTP-404 FTC AI-partnerships URL), and 6 live-paced Metaculus SSR HTML pages (minIntervalMs=2200 maxConcurrent=1, >100 KB & recency_weighted check; honestly excludes Cloudflare WAF-403 #39163 and #38418 without bypass). Strictly sources-only (local_path: null pending Wave 2 phase9-cards.ts) backing P9.06 forecasts, monograph, and Paper XII Finding #100."
+
+- id: software-census-preweb-sources
+  name: "Ring 2C Pre-Web, Desktop & Video Game Annual Software Release Census (Wikidata, IA Solr, Gamalytic/Valve Steam, CHM/IEEE & OpenAlex CC0)"
+  tier: A4
+  ring: "2C"
+  auth_mode: none
+  format: "SPARQL JSON + Solr JSON + REST JSON + Static HTML + MediaWiki JSON + OpenAlex CC0 JSON"
+  license_spdx: "CC0-1.0"
+  endpoint_or_url: "https://query.wikidata.org/sparql"
+  canonical_targets: ["software_supply_series", "sources"]
+  refresh_cadence: quarterly
+  caveats: "Zero-auth multi-frame census (P10.01) querying 7 sequential Wikidata SPARQL single-class endpoints (Wikimedia UA; Q21198342 manga series strictly banned; P1733 COUNT(DISTINCT ?item) avoids timeout with ~4.3% multi-year overlap and ~84%-85% 2026 lag), 160 exact Internet Archive Solr rows=0 queries (avoiding beta ES 10-bucket error and legacy archive.org/about/), Gamalytic public API + Valve official Store Search/Steamworks YIR 2024-2025 (never bypassing Cloudflare-403 steamdb.info), 3 CHM static HTML timelines + Wikipedia MediaWiki API List_of_IEEE_Milestones computing subset (CC-BY-SA-4.0; never bypassing WAF-gated ethw.org/ieee.org), and 8 DOI-locked OpenAlex CC0 software-history works. Emits 26 isolated src-p1001-* metadata_only sources (0 URL collisions preserving dup_urls=4) with bilateral truncation caveats and zero cross-registry pooling."
+
+- id: software-census-ecosystems-sources
+  name: "Ring 2C Open-Source, Package Registry & Mobile/Web App Store Annual Supply Series (1991-2026)"
+  tier: A4
+  ring: "2C"
+  auth_mode: none
+  format: "REST JSON + Wayback CDX/id_ CSV/JSON/HTML + PDF (FlateDecode) + Static HTML + MediaWiki JSON + OpenAlex CC0 JSON"
+  license_spdx: "Public-API-Metadata"
+  endpoint_or_url: "https://archive.softwareheritage.org/api/1/stat/counters/?format=json"
+  canonical_targets: ["software_supply_series", "sources"]
+  refresh_cadence: quarterly
+  caveats: "Zero-auth multi-ecosystem census (P10.02) ingesting 10 OSS, package-registry, Linux/Debian, and mobile/web storefront families (1991-2026) via isolated cache buckets (github-search-ecosystems and swh-ecosystems keep P2.01 software-heritage caches untouched). Uses Wayback 20241218135359id_ modulecounts.csv (replacing TLS-broken www.modulecounts.com), non-bare-root replicate.npmjs.com/_all_docs?limit=1 and Wayback pypi.org/ snapshots, SWH ?format=json + 7 Wayback captures (2022 honestly absent), pure-TS node:zlib inflateSync Apple 2022-2024 Transparency PDFs (2025 PDF 404 accepted honestly), AppBrain live JSON, 42matters, chrome-stats.com/stats, ecosyste.ms (CC-BY-SA-4.0), Debian/Linux Wikipedia (CC-BY-SA-4.0), GitHub Search 2008-2026 + Octoverse 2024/2025, and 10 DOI-locked OpenAlex CC0 works. Emits 49 isolated non-bare-root src-p1002-* metadata_only sources (0 URL collisions preserving dup_urls=4) with zero cross-methodology splicing. Academic economic research only; never investment advice."
+
+- id: software-cohort-web-ai-sources
+  name: "Ring 2C Cohort 2 — Web SaaS, Mobile App Store & 2022-2026+ AI-Era Product Survival Census (1994-2025)"
+  tier: A4
+  ring: "2C"
+  auth_mode: none
+  format: "OpenAlex CC0 JSON + SEC EDGAR Submissions JSON + Static HTML + Wayback HTML + arXiv HTML + MediaWiki JSON"
+  license_spdx: "Public-API-Metadata"
+  endpoint_or_url: "https://data.sec.gov/submissions/CIK0001108524.json"
+  canonical_targets: ["software_product_cohort", "sources"]
+  refresh_cadence: quarterly
+  caveats: "Zero-auth Cohort 2 census (P10.04) covering 120 curated b2b_web_saas products (1994-2025) across 6x20 sub-domains (62 web_saas / 24 mobile_app_store / 34 ai_native_agent) backed by 108 isolated HTTP 200 non-bare-root src-p1004-* metadata_only sources (14 DOI-locked OpenAlex CC0 works, 38 sequential SEC EDGAR CIK submissions, 50 official vendor/arXiv/Wayback primary documents, and 6 Wikipedia MediaWiki API CC-BY-SA-4.0 batches totaling 108 canonical non-disambiguation titles). Reuses isolated p1004- cache slugs inside shared pacing buckets so P10.03 and earlier caches stay untouched. Zero WAF/CAPTCHA/Cloudflare bypass; excludes support.mozilla.org JS challenge, hashicorp.com Vercel 429, courtlistener.com 403, and adept.ai Cloudflare 403. Academic economic research only; never investment advice."
+
+- id: software-cohort-games-oss-sources
+  name: "Ring 2C Cohort 3 — Video Games, Digital Storefronts & Local-First/OSS Counter-Cohort (1985-2024)"
+  tier: A4
+  ring: "2C"
+  auth_mode: none
+  format: "OpenAlex CC0 JSON + SEC EDGAR Submissions JSON + Static HTML + GitHub HTML + Wayback HTML + MediaWiki JSON"
+  license_spdx: "Public-API-Metadata"
+  endpoint_or_url: "https://data.sec.gov/submissions/CIK0000712515.json"
+  canonical_targets: ["software_product_cohort", "sources"]
+  refresh_cadence: quarterly
+  caveats: "Zero-auth Cohort 3 census (P10.05) covering 80 curated products (1985-2024) split symmetrically into 40 games_drm_storefronts (incl. GOG.com and itch.io as within-segment DRM-free counterfactuals) and 40 oss_local_first, backed by 98 isolated HTTP 200 non-bare-root src-p1005-* metadata_only sources (14 DOI-locked OpenAlex CC0 works, 9 sequential SEC EDGAR CIK submissions, 66 official primary/GitHub/foundation docs + 5 Wayback archives, and 4 Wikipedia MediaWiki API CC-BY-SA-4.0 batches totaling 80 canonical non-disambiguation titles). Uses p1005- cache slugs inside shared pacing buckets so P10.03/P10.04 caches stay untouched. Zero WAF/CAPTCHA/Cloudflare bypass; excludes Cloudflare-403 blender.org, WAF-403 epicgames.com, live-404 ubisoft.com The Crew (replaced by Wayback 20231215000000id_), timed-out live gnu.org thegnuproject.html (replaced by Wayback 20241201000000id_), Wayback-403 truecrypt.sourceforge.net, Akamai-timeout minecraft.net, and wrong SEC CIK 0000865752. Academic economic research only; never investment advice."
+
+- id: software-monetization-forensics-sources
+  name: "Ring 2C Monetization & Perpetual-to-Subscription Switch Forensics Sources (1969-2026+)"
+  tier: A4
+  ring: "2C"
+  auth_mode: none
+  format: "OpenAlex CC0 JSON + SEC EDGAR 10-K/8-K HTML + EC Presscorner JSON API + Static HTML + Wayback id_ HTML"
+  license_spdx: "CC0-1.0"
+  endpoint_or_url: "https://api.openalex.org/works/W2063515507"
+  canonical_targets: ["sources"]
+  refresh_cadence: quarterly
+  caveats: "Zero-auth P10.06 monetization forensics source registry backing 63 isolated HTTP 200 non-bare-root non-SPA src-p1006-* metadata_only sources (32 DOI-locked OpenAlex CC0 works 1972-2025, 16 immutable historical SEC EDGAR 10-K/8-K HTML filings without Range headers, and 15 official/regulatory/Wayback id_ documents incl. EC Presscorner JSON API IP/23/3777). Reserves data.sec.gov/api/xbrl/companyfacts/ strictly for P11.01 (enforced in Pass 4bx). Uses p1006- cache slugs inside shared pacing buckets. Excludes 7 already-canonical OpenAlex duplicates, bans 8 caught wrong-paper DOI traps, and performs zero WAF/CAPTCHA/Cloudflare bypass (WAF-403 ftc.gov and timed-out blog.unity.com grounded via Wayback id_ captures; investors.broadcom.com and investors.autodesk.com excluded). Academic economic research only; never investment advice."
+
+- id: software-ownership-revocation-sources
+  name: "Ring 2C Digital Ownership Revocation, Account Bans & Statutory Counter-Movements (1993-2026+)"
+  tier: A4
+  ring: "2C"
+  auth_mode: none
+  format: "OpenAlex CC0 JSON + EU CELLAR XHTML + EC ECI/Presscorner JSON + PDF + Federal Register JSON + UK Parliament JSON + Zenodo JSON + MediaWiki JSON + HTML + Wayback id_ HTML"
+  license_spdx: "CC0-1.0"
+  endpoint_or_url: "https://register.eci.ec.europa.eu/core/api/register/details/2024/000007"
+  canonical_targets: ["sources", "policy_social_events"]
+  refresh_cadence: quarterly
+  caveats: "Zero-auth P10.07 digital ownership revocation and statutory counter-movement registry backing 79 isolated HTTP 200 non-bare-root non-SPA src-p1007-* metadata_only sources (30 DOI-locked OpenAlex CC0 works 1982-2024, 21 official statutory/judicial/regulatory/ECI primaries via EU Publications Office CELLAR REST, EC ECI Register 2024/000007, EC Presscorner IP/26/1369, C(2026) 4110 PDF, CA AB 2426 Ch. 513 Wayback id_, CA9 Vernor PDF, Cornell 17 U.S.C. 109, Federal Register 2015/2018/2024, UK Petition 702074, UK DMCC 2024/CRA 2015 & Wayback id_ ReDigi/ACCC v. Valve, plus 28 platform EULA/ban/shutdown/preservation/MediaWiki sources) and 31 balanced policy_social_events (13 EULA/shutdown + 18 statutory/judicial). Zero WAF/CAPTCHA/Cloudflare bypass: uses EU CELLAR instead of AWS-WAF-202 eur-lex.europa.eu and Wayback id_ captures for WAF-403/SPA hosts (incl. leginfo.legislature.ca.gov 403). Reserves data.sec.gov/api/xbrl/companyfacts/ strictly for P11.01, excludes 8 canonical P10.05 URLs, and bans 2 caught wrong-paper DOI traps (10.2139/ssrn.3264556, 10.2139/ssrn.2809826). Uses p1007- cache slugs. Academic legal/economic research only; never investment advice."
+
+- id: software-release-cycles-sources
+  name: "Ring 2C 55-Year Software Development, Deployment & Release-Cycle Compression (1968-2026+)"
+  tier: A4
+  ring: "2C"
+  auth_mode: none
+  format: "OpenAlex CC0 JSON + Primary PDF + Wayback id_ HTML + MediaWiki API JSON + Primary Engineering/Regulatory HTML"
+  license_spdx: "CC0-1.0"
+  endpoint_or_url: "https://api.openalex.org/works/W2134119432"
+  canonical_targets: ["sources"]
+  refresh_cadence: quarterly
+  caveats: "Zero-auth P10.08 55-year release-cycle compression registry backing 90 isolated HTTP 200 non-bare-root non-SPA src-p1008-* metadata_only sources (52 DOI-locked OpenAlex CC0 works 1972-2025, 2 primary PDFs [Royce 1970 + FAA AC 20-115D], 2 Wayback id_ captures for Cloudflare-403 gitclear.com 2024/2025, 2 MediaWiki API CC-BY-SA-4.0 batches covering 12 full non-redirect articles, and 32 primary engineering/release-cadence/DORA/Stack Overflow/NIST/FDA docs). Uses p1008- cache slugs. Reserves data.sec.gov/api/xbrl/companyfacts/ strictly for P11.01, excludes 13 already-canonical OA/doc URLs, and bans 4 caught wrong-paper DOI traps (10.1145/363347.363387, 10.1109/ms.2016.58, 10.1002/net.3230070108, 10.1109/msr.2015.22). Zero WAF/CAPTCHA/Cloudflare/SPA bypass (excludes docker.com/blog 301 redirect replaced by moby v0.1.0 tag, FAA soft-404 documentID/1021863 replaced by AC_20-115D.pdf, x.com vis=0 Wayback SPA shell, and expired-TLS homepages.cs.ncl.ac.uk). Strictly academic software-engineering and economic research; never investment advice."
+
+- id: software-survival-methodology-sources
+  name: "Ring 2C 75-Year Software Survival, Competing-Risks & Ownership-Regime Methodology Sources (1958-2019)"
+  tier: A4
+  ring: "2C"
+  auth_mode: none
+  format: "OpenAlex CC0 JSON"
+  license_spdx: "CC0-1.0"
+  endpoint_or_url: "https://api.openalex.org/works/W3041047318"
+  canonical_targets: ["sources"]
+  refresh_cadence: quarterly
+  caveats: "Zero-auth P10.09 survival-analysis, competing-risks, immortal-time, industry-shakeout, and software-ecosystem longevity registry backing 40 isolated HTTP 200 DOI-locked src-p1009-oa-* OpenAlex CC0-1.0 metadata_only sources (10 each across P1-P4, 1958-2019, fetched strictly via direct zero-credit /works/W... endpoints with HISTORICAL_DATE_FLOOR='1900-01-01' and p1009- cache slugs; local_path deferred to Phase 10 Wave 2 phase10-cards.ts). Reserves data.sec.gov/api/xbrl/companyfacts/ strictly for P11.01, excludes 4 already-canonical OpenAlex URLs (W2112390372, W3125061297, W2766195476, W3090035558), and bans 5 caught DOI traps (1 wrong-paper DOI 10.1007/s10664-019-09686-w and 4 HTTP-404 JSTOR DOIs: 10.2307/4615704, 10.2307/2006592, 10.2307/2118212, 10.2307/1814809). Zero paywall/WAF/CAPTCHA bypass. Strictly academic biostatistical and economic research; never investment advice."
+
+- id: software-longevity-laws-sources
+  name: "Ring 2C Historical Laws of Software Longevity & AI-Era Structural Continuity Sources (1985-2021)"
+  tier: A4
+  ring: "2C"
+  auth_mode: none
+  format: "OpenAlex CC0 JSON"
+  license_spdx: "CC0-1.0"
+  endpoint_or_url: "https://api.openalex.org/works/W2099670044"
+  canonical_targets: ["sources"]
+  refresh_cadence: quarterly
+  caveats: "Zero-auth P10.10 capstone synthesis registry covering technological discontinuities, two-sided platform economics, standards/switching-cost lock-in, OSS governance, and GPT structural continuity, backing 40 isolated HTTP 200 DOI-locked src-p1010-oa-* OpenAlex CC0-1.0 metadata_only sources (10 each across P1-P4, 1985-2021, fetched strictly via direct zero-credit /works/W... endpoints with HISTORICAL_DATE_FLOOR='1900-01-01' and p1010- cache slugs; local_path deferred to Phase 10 Wave 2 phase10-cards.ts). Reserves data.sec.gov/api/xbrl/companyfacts/ strictly for P11.01, excludes 7 already-canonical OpenAlex URLs (W1516051863, W3123336377, W3123293202, W2209421179, W2142440840, W2121424790, W4390920886), and bans 11 caught DOI traps (6 wrong-paper DOIs: 10.1093/oxfordjournals.jleo.a036865, 10.1086/426877, 10.1287/mnsc.2018.3077, 10.1017/s000819731700037x, 10.1145/3457197, 10.1257/jep.38.1.3 and 5 HTTP-404 OpenAlex DOIs: 10.1016/0022-0531(86)90043-9, 10.1093/jleo/11.1.205, 10.2307/1816461, 10.1257/aer.75.3.424, 10.2307/2555863). Zero paywall/WAF/CAPTCHA bypass. Strictly academic economic, legal, and software-history research; never investment advice."
+
+- id: saas-edgar-panel-sources
+  name: "Ring 2D Audited SEC EDGAR Public SaaS Financial Panel (2019-2026+, 40 Bellwethers)"
+  tier: A3
+  ring: "2D"
+  auth_mode: none
+  format: "SEC EDGAR XBRL CompanyFacts JSON + FRED H.10 EXUSEU CSV"
+  license_spdx: "Public-Domain"
+  endpoint_or_url: "https://data.sec.gov/api/xbrl/companyfacts/CIK0001108524.json"
+  canonical_targets: ["saas_market_panel", "sources"]
+  refresh_cadence: quarterly
+  caveats: "Zero-auth P11.01 financial panel covering 40 stratified public software/SaaS issuers across 5 strata (9 Core Enterprise SoR/Platform, 10 Cloud Infra/Consumption/Security, 13 Per-Seat Workflow/DevOps/EdTech, 4 Desktop-to-Cloud/CAD/Game/EDA controls, 4 exited/acquired/taken-private anti-survivorship controls; hyperscalers excluded to avoid duplicating P4.12 companyfacts URLs). Emits 41 zero-collision Public-Domain metadata_only src-p1101-* sources (40 companyfacts + 1 FRED EXUSEU 2018-2026 H.10 EUR/USD CSV; local_path deferred to Phase 11 Wave 2 phase11-cards.ts). Bridges live-verified XBRL tag switches (Shopify, Chegg, CrowdStrike, Adobe, Atlassian ifrs-full->us-gaap), computes SAP ratios in native EUR prior to USD translation using SAP's IFRS CapEx tag, preserves honest nulls on Workday/Intuit Gross Margin and missing standalone PP&E CapEx, uses +/-14-day YoY matching for 52/53-week calendars, de-cumulates 2026 10-Q YTD flows, and assigns fiscal-window era_class vs 2023-01-01. Keeps NDR, CAC payback, and EV/NTM multiples null on saas-sec-* rows for append-only P11.02 cohort appends. Strictly academic economic research; never investment advice."
+
+- id: saas-benchmarks-pivots-sources
+  name: "Ring 2D SaaS Retention, Valuation Multiples, CAC Payback & AI Pricing-Pivot Benchmarks (2019-2026+)"
+  tier: A3
+  ring: "2D"
+  auth_mode: none
+  format: "BVP EMCLOUD Next.js capIq JSON (Live + Wayback), SEC EDGAR 10-K HTML, Yahoo Finance v8 Chart JSON, Official SaaS Surveys & Pricing Docs, OpenAlex CC0 JSON"
+  license_spdx: "Public-Fact-Metadata"
+  endpoint_or_url: "https://cloudindex.bvp.com/companies"
+  canonical_targets: ["saas_market_panel", "sources"]
+  refresh_cadence: quarterly
+  caveats: "Zero-auth P11.02 benchmark and pricing-pivot registry appending saas-bench-* (period_kind=benchmark_cohort, filing_type=earnings_or_benchmark) without mutating P11.01 saas-sec-* rows. Separates BVP EMCLOUD S&P Capital IQ consensus EV/NTM (bvp_consensus_ntm, 10 live+Wayback id_ captures 2021-2026) from Yahoo v8 + cached P11.01 SEC companyfacts realized_forward_ntm (2019-2025) and trailing_ltm (2026, ZoomInfo ticker ZI->GTM; WCLD/CLOU/IGV ETF controls). Meritech benchmarking portal returns Framer 404/auth SPA and is not scraped. KeyBanc x Sapphire Ventures uses open HTTP-200 sapphireventures.com/press releases rather than WAF-403 www.key.com; helpx.adobe.com and www.servicenow.com are likewise banned (zero WAF/CAPTCHA/crumb bypass). Separates exact SEC EDGAR 10-K NDR disclosures from honest nulls (qualitative_or_threshold, retired_from_10k, never_disclosed) to track selective metric-retirement bias, and separates public GAAP implied GM-adjusted blended CAC payback from private-survey New-ARR medians (KeyBanc x Sapphire, Benchmarkit). Strictly academic economic research; never investment advice."
+
+- id: ai-micro-saas-oversupply-sources
+  name: "Ring 2D AI-Era Micro-SaaS Launch Surge, Distribution Saturation & Thin-Wrapper Churn (2015-2026+)"
+  tier: A3
+  ring: "2D"
+  auth_mode: none
+  format: "YC OSS JSON, Hugging Face CC-BY-4.0 JSON, GitHub Search API JSON, npm Downloads JSON, Official Platform/Report HTML, OpenAlex CC0 JSON"
+  license_spdx: "CC-BY-4.0 / Public-Fact-Metadata"
+  endpoint_or_url: "https://yc-oss.github.io/api/companies/all.json"
+  canonical_targets: ["software_supply_series", "sources"]
+  refresh_cadence: quarterly
+  caveats: "Zero-auth P11.03 registry populating reserved yc_directory and product_hunt slots (unlocking 15/15 SoftwareRegistrySourceSchema registries) plus disjoint github, npm, and other_open_registry sup-p1103-* rows without mutating any of the 1,004 Phase 10 rows. Exposes yc-oss Winter 2026 (128/197) and Spring 2026 (116/191) empty tags[] omission artifact via dual metrics (yc_ai_tagged_share_pct lower bound vs yc_ai_text_or_tag_share_pct upper bound). Uses CC-BY-4.0 RightAIChoice Product Hunt Graveyard 2026 and AI Tools Deadpool 2026 (DOI 10.5281/zenodo.21598672) instead of Cloudflare-403 producthunt.com/{about,categories/*,sitemaps_v3/*} (zero WAF/CAPTCHA bypass); strictly bans 42.8% diagnostic resource_link_rot (88% derived-URL artifacts) from mortality metrics. Omits HTTP-404 Apple 2025 App Store Transparency Report PDF (P10.02 owns 2022-2024 Apple PDFs and AppBrain). Paces unauthenticated GitHub Search API at 6500ms/1-concurrent. Encodes declining metrics losslessly to satisfy SoftwareSupplySeriesSchema nonnegative values (CTR/customer decline magnitudes and ChartMogul Bottom-25% ARR growth base-100 index = 100 + signed_yoy_pct). Flags ChartMogul self-selection (analytics-buying startups vs raw hobbyists) and non-investment-advice academic scope. Strictly academic economic research; never investment advice."
+
+- id: build-vs-buy-moats-sources
+  name: "Ring 2D Enterprise Build vs. Buy Substitution Cases & Steelmanned Incumbent Moat Sources (1978-2026+)"
+  tier: A3
+  ring: "2D"
+  auth_mode: none
+  format: "SEC EDGAR 20-F/10-K/10-Q/6-K/8-K HTML, GSA FedRAMP JSON, Federal Register/eCFR/EC Presscorner JSON, EU CELLAR XHTML, OMB PDF, Industry/Survey HTML & OpenAlex CC0 JSON"
+  license_spdx: "Public-Domain / CC0-1.0 / Public-Fact-Metadata"
+  endpoint_or_url: "https://raw.githubusercontent.com/GSA/marketplace-fedramp-gov-data/main/data.json"
+  canonical_targets: ["sources"]
+  refresh_cadence: quarterly
+  caveats: "Zero-auth P11.04 evidentiary registry emitting 64 isolated HTTP-200 SHA-256-verified non-bare-root zero-collision src-p1104-* metadata_only sources (7 SEC EDGAR filings, 17 statutory/regulatory/audit primaries, 8 industry/survey primaries, and 32 direct OpenAlex CC0-1.0 works; local_path deferred to Phase 11 Wave 2 phase11-cards.ts). Strictly bans Akamai-403 hhs.gov (replaced by eCFR 45 CFR Part 164 Subpart C + Federal Register 2024-30983.json), 401 courtlistener.com, empty Klarna Q3 2026 6-K cover-page wrappers (form6-kxklarnagroupplcxq3n.htm, form6-kxklarnagroupplcxq3f.htm; replaced by actual exhibit 99.2/99.1 HTMLs), canonical survey.stackoverflow.co/2025/ai, 8 caught wrong-paper DOIs (10.2307/25148693, 10.1016/j.jsis.2006.07.001, 10.1007/s12599-017-0490-4, 10.1287/isre.1080.0195, 10.1109/hicss.2004.1265571, 10.1111/1467-6451.00126, 10.1287/mnsc.2020.3693, 10.5860/choice.36-3438), and 10 already-canonical URLs. Fetches SEC EDGAR HTML sequentially (350ms/1-concurrent) without Range headers (avoiding Bun gzip ZlibError), negotiates EU CELLAR 32022R2554 XHTML with Accept-Language: en, paces direct OpenAlex /works/W... calls (250ms/1-concurrent) to avoid ?search= 429 bursts, and omits NIST AI RMF HTML due to live SI rebranding. Zero WAF/CAPTCHA/auth bypass. Strictly academic economic research; never investment advice."
+
+- id: local-first-sovereign-resurgence-sources
+  name: "Ring 2D Ownership Backlash & Resurgence: Local-First, Sovereign Weights, Open-Core & Perpetual Licenses (1995-2026+)"
+  tier: A3
+  ring: "2D"
+  auth_mode: none
+  format: "GitHub REST API JSON, Official Architecture/Licensing/Pricing/Self-Hosting/Hardware HTML & Markdown, Wayback id_ Snapshot, OpenAlex CC0 JSON"
+  license_spdx: "CC0-1.0 / MIT / Apache-2.0 / Public-Fact-Metadata"
+  endpoint_or_url: "https://api.github.com/repos/ollama/ollama"
+  canonical_targets: ["sources"]
+  refresh_cadence: quarterly
+  caveats: "Zero-auth P11.05 evidentiary registry emitting 81 isolated HTTP-200 SHA-256-verified non-bare-root zero-collision src-p1105-* metadata_only sources (15 GitHub REST API repo telemetry endpoints, 34 primary architecture/licensing/pricing/self-hosting/consumer-hardware docs incl. verified Wayback 20250226114058id_ snapshot for Akamai-tarpit www.amd.com/.../amd-ryzen-ai-max-plus-395.html, and 32 direct OpenAlex CC0-1.0 scholarly works; local_path deferred to Phase 11 Wave 2 phase11-cards.ts). Strictly bans WAF-403 blender.org/about/license/ (replaced by fund.blender.org/about/), 152B meta-refresh stub inkandswitch.com/local-first/ (canonical /essay/local-first/), wrong press-release slug ir.amd.com/news-events/press-releases/detail/1231/, bare-root fsl.software/ & fizzy.do/, legacy 404s once.com/faq & jetbrains.com/ai-plans/, 7 caught wrong-paper DOIs (10.1007/978-3-642-33442-9_20, 10.3386/w32056, 10.1145/948109.948149, 10.1111/j.1530-9134.2011.00308.x, 10.1016/j.jss.2009.05.001, 10.1016/j.respol.2012.02.005, 10.1007/s10664-019-09746-1), and 18 already-canonical OpenAlex URLs plus 13 canonical Ring 2C/2D primary docs. Paces GitHub REST API unauthenticated calls (300ms/1-concurrent, 15/60 req/hr; electric-sql/electric follows 301 redirect), uses final non-redirected URLs docs.n8n.io/n8n-community-license and lmstudio.ai/app-terms, and paces direct OpenAlex /works/W... calls (250ms/1-concurrent). Zero WAF/CAPTCHA/auth bypass or browser-UA spoofing. Strictly academic economic research; never investment advice."
+
+- id: post-ai-archetypes-sources
+  name: "Ring 2D 2026-2031 Post-AI Digital Product, Distribution & Business-Model Archetype Matrix Sources (1961-2026+)"
+  tier: A3
+  ring: "2D"
+  auth_mode: none
+  format: "SEC EDGAR FY2025 10-K HTML, Federal Register JSON, Official Institutional/Regulatory/Architecture/Pricing/Strategy HTML, OpenAlex CC0 JSON"
+  license_spdx: "CC0-1.0 / Public-Domain / Public-Fact-Metadata"
+  endpoint_or_url: "https://www.federalregister.gov/api/v1/documents/2023-12340.json"
+  canonical_targets: ["post_ai_archetypes", "sources"]
+  refresh_cadence: quarterly
+  caveats: "Zero-auth P11.06 registry populating 9 post_ai_archetypes rows (1:1 across PostAiArchetypeClassSchema incl. thin_ai_wrapper_crud_control negative control; 54 unique balanced software_product_cohort analogs with >=1 non-survivor per archetype; pooledArchetypeScore: null) and 67 isolated HTTP-200 SHA-256-verified non-bare-root zero-collision src-p1106-* metadata_only sources (3 SEC EDGAR FY2025 10-K filings [Reddit, Airbnb, Shopify], 2 Federal Register JSON documents, 29 primary institutional/regulatory/architecture/pricing/strategy docs, and 33 direct OpenAlex CC0-1.0 scholarly works; local_path deferred to Phase 11 Wave 2 phase11-cards.ts). Strictly bans WAF-403 servicenow.com/platform/now-platform.html, Cloudflare-403 support.reddithelp.com (replaced by legal primary https://redditinc.com/policies/data-api-terms), JS-shell palantir.com/platforms/foundry/ (replaced by SSR docs https://www.palantir.com/docs/foundry/platform-overview), 823B geo-redirect stub airbnb.com/aircover, bare-root investors.adyen.com/, live SI-rebranded fda.gov super-intelligence-enabled-medical-devices page, wrong Federal Register disaster notice 2024-21208.json, 6 dead 404/ENOTFOUND URLs, 4 caught wrong-paper DOIs (10.2307/20032125, 10.1111/j.1467-6451.2010.00413.x, 10.2202/1446-9022.1079, 10.1287/isre.1040.0029), and 35 already-canonical URLs; tags modelcontextprotocol.io docs as CC-BY-4.0 (R8 D3). Fetches SEC EDGAR FY2025 10-K HTML sequentially (350ms/1-concurrent) without Range headers (avoiding Bun gzip ZlibError) and paces direct OpenAlex /works/W... calls (250ms/1-concurrent) to avoid ?search= 429 bursts. Zero WAF/CAPTCHA/auth bypass. Strictly academic economic research; never investment advice."
+
+- id: platform-timing-framework-sources
+  name: "Ring 2D Build-Now-for-2030 4-5 Year Platform-Timing Framework Sources (1957-2026+)"
+  tier: A3
+  ring: "2D"
+  auth_mode: none
+  format: "SEC EDGAR 10-K/10-Q HTML, Official Platform/Casualty/Statutory/Edge-AI HTML & Wayback id_ Captures, OpenAlex CC0 JSON"
+  license_spdx: "CC0-1.0 / Public-Domain / Apache-2.0 / MIT / CC-BY-4.0 / CC-BY-SA-4.0 / Public-Fact-Metadata"
+  endpoint_or_url: "https://api.openalex.org/works/W1851730431"
+  canonical_targets: ["sources"]
+  refresh_cadence: quarterly
+  caveats: "Zero-auth P11.07 evidentiary registry emitting 67 isolated HTTP-200 SHA-256-verified non-bare-root zero-collision src-p1107-* metadata_only sources (3 SEC EDGAR filings [Workday FY2026 10-K, Uber FY2025 10-K, Ford Q3 2022 10-Q Argo AI $2.7B impairment], 29 primary platform/casualty/statutory/edge-AI docs incl. 3 verbatim Wayback id_ casualty captures [Kite, OnLive, Google Glass], and 35 direct OpenAlex CC0-1.0 scholarly works 1957-2018; local_path deferred to Phase 11 Wave 2 phase11-cards.ts). Mechanically bans WAF-403 fcc.gov/general/national-broadband-plan and iso.org/standard/42001, SI-rebranded nist.gov/caisi and nist.gov/caissi, EUR-Lex 202/0B challenge, commission.europa.eu 429, homepage-redirect media.ford.com, wrong-post pytorch.org/blog/pytorch-foundation/, ?bc=HL Salesforce redirect, unauthenticated api.github.com 403, 6 dead 404 URLs, 12 caught wrong-paper DOIs, and 37 already-canonical URLs (29 OA + 8 primary/SEC). Fetches SEC EDGAR HTML sequentially (350ms/1-concurrent) without Range headers (avoiding Bun gzip ZlibError), paces direct OpenAlex /works/W... calls (250ms/1-concurrent), and paces Wayback id_ captures (1200ms/1-concurrent). Zero WAF/CAPTCHA/auth bypass. Strictly academic economic and technical systems research; never investment advice."
+
+- id: saas-equilibrium-methodology-sources
+  name: "Ring 2D Post-AI Software Equilibrium, Econometrics, CES Elasticity & MCDA Methodology Sources (1904-2023)"
+  tier: A4
+  ring: "2D"
+  auth_mode: none
+  format: "OpenAlex CC0 JSON"
+  license_spdx: "CC0-1.0"
+  endpoint_or_url: "https://api.openalex.org/works/W4252684946"
+  canonical_targets: ["sources"]
+  refresh_cadence: quarterly
+  caveats: "Zero-auth P11.08 methodological registry emitting 40 isolated HTTP-200 SHA-256-verified DOI-locked src-p1108-oa-* OpenAlex CC0-1.0 metadata_only works (10 each across P1 panel econometrics/DiD, P2 CES/Baumol elasticity, P3 free-entry/attention congestion, and P4 MCDA/SMAA/Pareto rank correlation; 1904-01-01 to 2023-04-29; local_path deferred to Phase 11 Wave 2 phase11-cards.ts). Applies canonical DOI override W3122305203 -> 10.1257/000282807780323523 (Edelman, Ostrovsky & Schwarz 2007), excludes 15 already-canonical OpenAlex URLs to preserve dup_urls = 4 exact, and mechanically bans 12 caught DOI traps (5 wrong-paper DOIs + 7 HTTP-404 DOIs). Paces direct zero-credit OpenAlex /works/W... endpoints (250ms/1-concurrent) to avoid ?search= 429 bursts. Zero WAF/CAPTCHA/auth bypass. Strictly academic economic research; never investment advice."
+
+- id: software-saas-forecasts-sources
+  name: "Ring 2D Software, SaaS, Digital Ownership & Archetype Pre-Registered Forecast Sources (1976-2026)"
+  tier: A4
+  ring: "2D"
+  auth_mode: none
+  format: "OpenAlex CC0 JSON / SEC EDGAR HTML / Federal Register JSON / State Legislature HTML / Metaculus SSR HTML"
+  license_spdx: "CC0-1.0"
+  endpoint_or_url: "https://api.openalex.org/works/W1990117446"
+  canonical_targets: ["sources"]
+  refresh_cadence: quarterly
+  caveats: "Zero-auth P11.09 forecast-source registry emitting 46 isolated src-p1109-* metadata_only/structured_digest_only sources (32 DOI-locked OpenAlex CC0-1.0 works 1976-2019, 5 official HTTP-200 statutory/SEC EDGAR primaries [Adobe 8-K, Figma Form S-1, FTC Negative Option Rule FR JSON, CA AB-1921, CO HB24-1121], and 9 live-paced Metaculus SSR HTML snapshots; local_path deferred to Phase 11 Wave 2 phase11-cards.ts). Mechanically bans 25 caught wrong-paper DOI traps, excludes 20 HTTP-404 DOIs/URLs, Cloudflare-403 ca-sb362 & 3.7 KB EU SPA shell, and honestly quarantines null-latest Metaculus #43800/#39352 and annulled #41806. Paces direct OpenAlex /works/W... (250ms/1-concurrent), statutory/SEC (2000ms/1-concurrent, no Range header, single leginfo call), and Metaculus SSR (2200ms/1-concurrent). Zero WAF/CAPTCHA/auth bypass. Strictly academic economic research; never investment advice."

@@ -20,7 +20,23 @@
     equity/private-credit capital rather than static per-token margins.
   quantified_elasticity_or_threshold: >-
     681.8x Major-Cloud / 865.8x All-Host (652.2x LiteLLM-only) API price drop at ECI >= 120 (2023-2026) vs. 3-6 yr GPU
-    salvage depreciation and ~$250B+/yr CapEx run-rate
+    salvage depreciation and $709.807B True-TTM 5-hyperscaler CapEx (3.77x $188.466B D&A; latest-Q ann. $930.992B =
+    4.36x Q-ann. D&A / 4.94x TTM D&A; True-TTM FCF +$18.290B / SBC-adj -$76.289B; Q-ann. -$203.376B); 4-tier leverage
+    steps 0.79x ($560.451B T1) -> 1.24x ($882.073B T2) -> 2.60x ($1,854.295B PV70; ORCL 9.88x) -> 3.14x ($2,237.921B
+    nominal) plus NVDA $178.0B backstops (0.13x->1.19x; exact $271.096B net contingent pool) & 3.32x custom-ASIC
+    spend-per-H100e compression (24.55% H100e / 9.07% spend); ~$1.174T (end-2025) to ~$1.5T (mid-2026) listed AI debt
+    (BIS 143: ~30% banks/PC, ~18% insurers, ~16% funds, ~17.5% untraced non-US, 94x NAIC/Solvency II wedge), $2.6T bank
+    NBFI commitments & $531B life-insurer nontraditional liabilities (Fed May 2026 FSR), CoreWeave $46.873B debt /
+    $10.974B 2027 wall, -57.5% to -71.3% OD-to-spot repricing, and 2026 Investor Patience shift (-2.10% 1d / -5.28% 5d
+    raised n=7 vs. +5.88% / +10.99% maintained n=3; exact 5d perm p=0.0083); P4.22 cliometrics places AI at 16 elapsed
+    qtrs vs. 18-qtr completed median [10-26], #2 all-time CAPE 41.09 (2026-08, 98.92nd pctile; 2026-12 ECY 0.96%),
+    38.28%-40.66% S&P 500 top-10 concentration, and 4.5 yr core silicon life (Y034 Info Equip 2.844% = -0.068 pp vs.
+    2000-Q4); P4.28 confirms reasoning-trace distillation compresses follower post-training cost (Alpaca <$600; s1 1,000
+    traces / 26 min; LIMO 817 traces; DeepSeek-R1-Distill-Qwen-32B 72.6% AIME24; Anthropic >16M exchanges / CISA
+    AA26-251A 6 PRC entities) while closed-frontier ECI re-widened from -5.56 (2025-Q3) to -16.17 (2026-Q4).
+    Ring 3A (P7.01/P7.04/P7.05/P7.06) confirms China 2026-Q2 paid API compression of 8.77x-40.32x across ECI 125-164.9
+    (DeepSeek-V4.1-Flash $0.15/$0.60 off-peak) vs. 0 Chinese models in ECI 165+, US 2026 public debt 126.80% (headroom
+    -3.23%), and BLS XG TFP +1.1%/yr (2019-2025) echoing GPT Productivity J-Curve lags
   linked_blocker_ids:
     - blk/capex-depreciation-patience
   favors_regime_ids:
@@ -31,12 +47,58 @@
   counter_mechanism_notes: >-
     Jevons paradox could expand total inference token volume faster than unit prices fall if autonomous agents
     and test-time compute consume 100x-1,000x more tokens per enterprise task while keeping hyperscaler revenue growing.
+    Five hyperscalers generate $728.097B/yr True-TTM OCF ($712.130B EBITDA), 6.5-yr A100 fleets still earn
+    $1.29-$1.72/hr under 7% IG WACC, and 30%-50% of CapEx funds 20-30 yr shells/substations. Public credit spreads
+    remain calm (2026-12 HY OAS 355 bps, IG OAS 96 bps, BAA10Y 158 bps), BIS Bulletin 143 dot-com stress rates yield
+    moderate ~2% aggregate US life-insurer capital loss (~$14B debt / ~$17B incl. equity; >7% at 90th pctile), while
+    permanent capital (Blue Owl ~85%), surrender charges and MVAs (Athene 87% / 69%; 36% non-surrenderable reserves),
+    and post-Basel III bank capital dampen 2008-style overnight wholesale-funding runs. META accounts for 12/19 CapEx
+    guidance raises, tempering over-interpretation of n=22 short-window equity reactions. In Ring 3A (P7.04), late-2026
+    Chinese frontier releases show an L2->L1 license retreat (5/8 at ECI >= 155) while Western closed APIs retain an
+    uncontested ECI 165+ tier ($2.00-$20.00/M).
   empirical_status: empirically_observed
   source_ids:
     - src-litellm-prices-2023-q3
     - src-litellm-prices-2026-q4
     - src-openrouter-models-2026-12-24
     - src-models-dev-catalog-2026-12-24
+    - src-bis-bulletin-143-2026
+    - src-bis-bulletin-140-2026
+    - src-fed-fsr-2026-05-leverage
+    - src-fed-fsr-2026-05-funding
+    - src-apollo-10q-q3-2026
+    - src-blue-owl-10q-q3-2026
+    - src-blackstone-10q-q3-2026
+    - src-blackrock-10q-q3-2026
+    - src-kkr-10q-q3-2026
+    - src-coreweave-10q-q3-2026
+    - src-fed-feds-2009-36-abcp
+    - src-alphabet-10q-q3-fy2026
+    - src-amazon-10q-q3-fy2026
+    - src-meta-ai-10q-q3-fy2026
+    - src-microsoft-10q-q1-fy2027
+    - src-oracle-10q-q2-fy2027
+    - src-nvidia-10q-q3-fy2027
+    - src-silicon-data-gpu-indices-2026
+    - src-coreweave-cloud-pricing-2026
+    - src-aws-ec2-gpu-price-cut-2025-06
+    - src-shiller-ie-data-2026
+    - src-sec-voo-nport-top10-2026
+    - src-ssga-spy-holdings-2026
+    - src-perez-technological-revolutions-2002
+    - src-sec-worldcom-lr17588-2002
+    - src-weight-stanford-alpaca-2023
+    - src-weight-arxiv-2501-12948-deepseek-r1
+    - src-weight-arxiv-2501-19393-s1
+    - src-weight-arxiv-2502-03387-limo
+    - src-weight-anthropic-distillation-2026
+    - src-weight-cisa-aa26-251a-distillation-2026
+    - src-weight-arxiv-2504-13146-antidistillation
+    - src-p704-deepseek-api-pricing
+    - src-p704-arxiv-2512-02556-deepseek-v3-2
+    - src-p701-imf-weo-oct2026
+    - src-p706-oa-brynjolfsson-rock-syverson-2021-jcurve
+    - src-p705-bls-tfp-historical-xlsx
 
 - id: mech-slopification-to-wave3-telemetry
   name: Wave 1 Exhaustion and AI-Slopification Forcing the Wave 3 Computer-Use and Teleop Pivot
@@ -61,10 +123,22 @@
     capture, which shifts the binding bottleneck from raw pretraining tokens to enterprise trust, insurability,
     and unsolved indirect prompt-injection vulnerabilities.
   quantified_elasticity_or_threshold: >-
-    Pre-2022 low-background web stock fixed while bot/synthetic web share exceeds 50% and agentic ASR remains non-zero
+    Pre-2022 clean-room web fixed at 223.2B CC digests (31.2% crawled post-2022; CCBot yield -14.3pp; SO -99.3%;
+    HTML bots 59.8%; Pew CTR 15%->8%; non-stationary Model Graying 170x worse MSE at t=20 than fresh telemetry), yet
+    100% of regulated enterprise tiers enforce No-Train/ZDR/HIPAA/MDM while WorkArena L3 sits at 11.5% (mean 1.7%,
+    9.2x-9.6x p^n step multiplier) and MCP adoption sits at 0.80%; P4.27 (analyze:agentic) proves compounding Lethal
+    Trifecta risk (AgentDojo 57.69% undefended, WASP 17%-86% hijack vs 0%-16% E2E, EchoLeak CVE-2025-32711 CVSS 9.3,
+    1% residual browser ASR = 39.50% session compromise at n=50; p*(5%,50)=0.1025%) plus constant-count ~250-doc
+    pretraining poisoning across 600M-13B (>20x clean-data spread) vs. CaMeL (77% utility) and Tool Filter (6.84%);
+    Wave 3B physical robotics (P5.02 + W1/W2) mirrors this telemetry wall: across 27 canonical embodied models (4/4
+    architectures incl. 3 sim_to_real_rl, 11 L0 / 7 L1 / 5 L2 / 3 L3 / 1 L4, 19/19 OpenAlex CC0 hits), only 7/27
+    (25.9%) disclose 88-10,000 h teleop, 1/27 (3.7%) quantifies synthetic video (GR00T N1: 827 h vs 88 h = 9.4x),
+    control shifted 3-1,000 Hz (11/27 motor Hz, 4/27 sem Hz), 0/27 disclose continuous production intervention %,
+    and TRI LBM blind A/B trials beat single-task baselines on 3/16 tasks while losing on 4/16
   linked_blocker_ids:
     - blk/static-data-exhaustion
     - blk/wave3-privacy-telemetry
+    - blk/compounding-step-decay
     - blk/adversarial-agentic-security
     - blk/liability-insurability-trust
   favors_regime_ids:
@@ -73,11 +147,27 @@
   opposes_regime_ids:
     - regime-a-fast-rsi
   counter_mechanism_notes: >-
-    Verifiable RLVR synthetic environments (formal proofs, compilers, physics/CAD simulators) could supply
-    non-collapsing training signal in digital and simulated physical domains without requiring invasive user telemetry.
+    Three engineering bypasses mitigate the consumer-only privacy wall and raw GUI p^n decay: (1) synthetic Docker
+    enterprise sandboxes + paid specialist contractor farms bypassing GDPR/HIPAA; (2) typed MCP/API tool-layer
+    compression (50 clicks -> 5 API calls lifting p=0.98 reliability 2.48x from 36.4% to 90.4%); and (3) verifiable
+    k-step checkpointing (lifting p=0.95 from 7.7% to 89.0% on reversible steps) — alongside RLVR in formal domains.
   empirical_status: partially_observed
   source_ids:
-    - src-epoch-benchmark-data-2026-12-24
+    - src-common-crawl-statistics-2026
+    - src-cloudflare-radar-yir-2026
+    - src-stack-exchange-qa-collapse-2026
+    - src-arxiv-2404-07972
+    - src-wave3-openai-operator-privacy-controls-2025-2026
+    - src-wave3-anthropic-zdr-efs-privacy-2025-2026
+    - src-wave3-google-mariner-gemini-computer-use-2025-2026
+    - src-wave3-microsoft-recall-copilot-mdm-2025-2026
+    - src-wave3-cursor-privacy-mode-soc2-2025-2026
+    - src-agentic-agentdojo-2406-13352
+    - src-agentic-wasp-2504-18575
+    - src-agentic-camel-2503-18813
+    - src-agentic-nvd-cve-2025-32711
+    - src-agentic-anthropic-browser-pi-2025
+    - src-agentic-small-samples-poison-2510-07192
 
 - id: mech-dual-front-displacement-fiscal-contraction
   name: Dual-Front Cognitive and Physical Automation vs. Household Demand and Labor-Tax Base
@@ -101,7 +191,50 @@
     demand and payroll-tax receipts unless productivity dividends recycle rapidly into lower consumer prices,
     new human-complementary occupations, or capital/compute taxation.
   quantified_elasticity_or_threshold: >-
-    OECD labor/payroll tax share 60-75% vs. robot-FTE breakeven crossing regional manufacturing/warehouse wages
+    OECD labor/payroll tax share 60-75% vs. robot-FTE breakeven crossing regional manufacturing/warehouse wages;
+    U.S. cognitive-front P4.20 baselines (2026): BEA COE/GDP 49.754% (-426 bps 2000-Q3..2019-Q4 vs. -138 bps
+    2024-Q4..2026-Q3; BLS PRS85006173 93.279), broad A679 ICT 5.382% GDP ($1,779.7B SAAR; B935+C30 DC 1.822% /
+    $602.5B SAAR; Oct-26p DC $105.19B = 68.28% of Private Office), NY Fed recent-grad unemp 5.227% (5.892% Oct-25
+    peak; 2024 ACS CE 7.783% / CS 6.992%; real BA early median -5.37% from 2023), Indeed Software Dev 81.972
+    (vs. 229.202 Feb-22 monthly-mean peak), CSR 20-24 share -191 bps (15.60%->13.69%, 2019->2025), vs. flat
+    CPS 11b 20-24 Software Dev stock 6.21% (140k in 2025 vs. 129k in 2024); P4.23 (v_automation_demand_signals /
+    bun run analyze:demand) confirms 3.57x COE/GDP pace acceleration (-22.1 -> -36.5 -> -78.9 bps/yr), Compute-Jevons
+    (681.8x-865.8x API drop => 3.69x-3.87x spend at eps_c=1.2; 5-hyperscaler TTM CapEx $709.807B = 4.314% COE vs.
+    1.130% FY22; $1,014.01B-$1,861.98B/yr hurdle = 6.16%-11.32% COE) coexisting w/ -14.98% software Labor-Jevons
+    contraction, Kaleckian ΔC -$826.70B/yr (-5pp, ΔMPC=0.50 = 0.815x low hurdle), and dual-tier receipt shocks at -5pp
+    (-8.56% US federal [84.14%-86.19%] vs. -5.53% OECD narrow / -6.78% broad) — 0/16 collapse triggers hit.
+    Physical causal-econometrics front (P5.06, v_robotics_causal_econometrics, 24 SHA-verified studies across 6
+    regimes, 0 pooled grand mean): US CZs contract (-0.2 pp emp/pop, -0.42% wages per +1/1,000, JPE 2020; 50-70%
+    wage-structure shift, Ecta 2022), DE absorbs incumbents via services (Dauth JEEA 2021), aging JP grows (+2.2%,
+    JoLE 2024), CN CFPS adjusts sharply (-1% LFP, -7% emp, -8% hourly earnings, +8% survivor hrs per 1-SD, EJ 2024);
+    firm-vs-market wedge flips 7/8 firm/plant (pos/mixed) vs. 4/6 local-market/worker-panel (negative displacement);
+    Amazon AMR density jumped +88.0% (3,374.4->6,345.2/10k, 2022-2025) vs. -2.0% headcount from 2021 peak
+    (1.608M->1.576M) while US NAICS 493 warehousing grew +123.7% (2015-2025).
+    Unit-economics & S-curve front (P5.07, E5, v_robotics_tco_replacement_curves / analyze:robotics-tco, BLS ECEC
+    Q3 2026 USDL-26-1860 1.2395x-1.5290x): central 2030 humanoid ($40k+$10k, 4yr, 18% maint, 1:8 teleop) costs
+    $31,686/yr (2-shift) vs $63,373/yr (1-shift; conservative 1:3 $214,678/yr; AMR $7,459/yr), clearing DE $97.9k
+    (0.3419x), US auto $73.8k (0.4326x), EU $69.2k (0.4460x), KR $48.9k (0.6120x), JP $38.0k (0.7642x) — NOT CN
+    $12.5k (2.0747x Western / 1.3748x domestic $22k+$5k). US 2035 mid gross replacement spans 33.53% auto / 26.10%
+    warehousing / 14.94%-15.43% food-cleaning-retail vs 3.23%-4.20% eldercare-construction-ag (0.70% white-collar
+    physical control), implying 1,828.3k units/yr (303.0% of global IFR 2025 flow).
+    Dual-front equilibrium synthesis (P5.08, E5, v_dual_front_exposure_summary / analyze:dual-front): 52 physical SOCs
+    span 51,803.50k workers ($3,175.69B loaded = 19.30% of 2026-Q3 COE; $103.85B/$451.54B/$750.42B gross mid displaced
+    physical wages 2030/2035/2040; 3 dual-exposed SOCs = 6,792.34k requiring inclusion-exclusion). Layer-6 SPOF 1.5x IFR
+    2025 cap (904.96k units/yr = 0.495x 2035 implied US build) bounds active physical stock, yet pincer compression
+    drops S2 effective reallocation rho 78.0%->54.7% (2035) and 34.5% (2040), lifting SPOF-capped US U-3 to 6.03%/7.73%
+    (U-6 11.02%/13.95%; unconstrained 7.04%/11.15%; S3 2040 14.14%) vs. aging JP 2.79%/3.03% & DE 4.34%/5.08% (CN youth
+    15-24 16.39%/16.64%). World Bank source=40 15-64 delta (2025-2040): USA +1.98% vs. EUU -10.38%, DEU -11.09%, CHN
+    -13.23%, JPN -16.49%, KOR -20.95%. OECD DF_RSOECD S13 partial CIT recapture offsets only 9.5%-35.9% of lost narrow
+    labor taxes at -4.5 pp labor share (USA -5.50% net / 9.6% recapture; DEU -5.26% / 9.5%; JPN -4.08% / 22.3%; KOR
+    -2.69% / 35.9%), compounding with contributor shrinkage into -12.39% to -13.65% 2040 Double Squeeze while Kaleckian
+    dC (-4.5 pp, dMPC=0.50) removes -$744.03B/yr (0.734x P4.21 low hurdle $1,014.01B; -8.5 pp = -$1,405.38B/yr = 1.386x).
+    Pre-registered Ring 2B forecasts (P5.09, v_robotics_forecast_scorecard: 32 appended rows / 33-row slice, 88 total)
+    diverge -27 to -76 pp below OEM/crowd baselines (Optimus 20k/wk 2028: 0.04 vs 0.80 = -76 pp; cook 2030: 0.14 vs 0.49;
+    US 10% unemp 2030: 0.21 vs 0.50; GS 1M 2033: 0.28 vs 0.55) with balanced OEM retrospective Brier 0.240 (BSS -0.080).
+    Ring 3A (P7.01/P7.02/P7.06 + W1, 30-econ 4,048-row sovereign panel & 44-entity 6,554-row demo/tax panel) anchors
+    fiscal compression: US debt 59.10%->126.80% (headroom +6.18%->-3.23%), FR headroom -4.23%, OECD_REP 2024 narrow S13
+    labor 51.07% vs. narrow+VAT 71.42% & broad 82.01%, while 243 tertiary_stem_grad_ratio rows (US NCES CS 0.28%->5.38%,
+    CS+Eng 5.65%->11.49%) test Elite Overproduction against Canaries 2025 entry-level hiring flows.
   linked_blocker_ids:
     - blk/macro-demand-fiscal-shock
   favors_regime_ids:
@@ -111,10 +244,53 @@
     - regime-a-fast-rsi
   counter_mechanism_notes: >-
     Severe demographic shrinkage across China, Europe, Japan, and South Korea creates structural labor shortages
-    where automation may backfill retiring cohorts rather than trigger mass involuntary unemployment.
-  empirical_status: structural_hypothesis
+    where automation may backfill retiring cohorts rather than trigger mass involuntary unemployment. On the U.S.
+    cognitive front (P4.20), 2021-2022 ZIRP over-hiring unwind, +394 bps DFII10 tightening (-1.08%->2.86%),
+    CS/CE degree supply surges, and pre-2019 secular labor-share trends confound AI displacement claims while
+    U-3 stays 4.0%, prime-age EPOP sits at 80.7%, Information JOLTS rebounded to 3.9%, incumbent real wages beat
+    CPI (+2.96%-4.96%), and Legal (+6.20%), Consulting (+5.28%), and Scientific R&D (+2.37%) hit all-time highs.
+    On the physical front (P5.06), Aghion et al. (HAL 2020, France) find +0.28 industry employment elasticity under
+    international competition, Graetz-Michaels (REStat 2018) find +0.36 pp annual LP growth with non-negative total
+    employment, Klenert et al. (EID 2023) report positive EU-28 aggregate employment links, yet Hyejin Kim (2024)
+    finds dampened Korean job vacancies and Park-Shin (ADB WPS 2025) observe no productivity synergy for joint AI+robot
+    adoption — confirming adjustment concentrates on youth entrants and routine workers even when headline U-3 stays tight.
+    In P5.08, Autor & Dorn (2013) document historical reallocation into human-complementary interpersonal services, 1.5x
+    IFR physical supply ceilings (~904.96k/yr) physically cap steady-state humanoid replacement over 2030-2040, and VAT
+    bases (14.9%-18.8% in DE/JP/KR) plus automation-driven TFP growth could stabilize aggregate tax receipts if rents or
+    consumption are taxed broadly rather than payroll alone. Ring 3A confirms wide sovereign heterogeneity (DE 64.6%,
+    KR 47.3%, NO +8.92% headroom, Blanchard 2019 r-g<0) and resilient BLS CPS 11b age 20-24 software stock (6.21%).
+  empirical_status: partially_observed
   source_ids:
     - src-tesla-optimus-20k-week-2026
+    - src-fred-bea-nipa-capex-labor-2026
+    - src-fred-bls-labor-productivity-2026
+    - src-fred-cpiaucsl-deflator-2026
+    - src-fred-indeed-job-postings-2026
+    - src-bls-api-v1-naics51-54-2026
+    - src-census-c30-privsatime-2026
+    - src-nyfed-college-unemployment-2026
+    - src-nyfed-college-underemployment-2026
+    - src-nyfed-college-wages-2026
+    - src-nyfed-college-outcomes-by-major-2024
+    - src-bls-cps-table11b-2019-2025
+    - src-acemoglu-restrepo-2019-jep
+    - src-acemoglu-2024-simple-macro-ai
+    - src-jevons-1865-coal-question
+    - src-baumol-1967-unbalanced-growth
+    - src-bessen-2019-automation-jobs
+    - src-korinek-suh-2024-agi-scenarios
+    - src-autor-et-al-2020-superstar-firms
+    - src-karabarbounis-neiman-2014-labor-share
+    - src-us-treasury-mts-fy2026-receipts
+    - src-oecd-revenue-statistics-overview
+    - src-brynjolfsson-li-raymond-2023-genai-work
+    - src-p701-jst-macrohistory-r6
+    - src-p701-imf-fpp-dec2025
+    - src-p702-un-wpp2024-age5-medium
+    - src-p702-oecd-rsoecd-v2-s13
+    - src-p706-oa-blanchard-2019-public-debt
+    - src-p706-stanford-canaries-2025
+    - src-p7w1-nces-digest-table-322-10
 
 - id: mech-spof-geopolitics-vs-defense-floor
   name: Hardware Supply-Chain SPOF Concentration vs. Sovereign Defense Floor Underwriting
@@ -139,7 +315,67 @@
     demand floor for frontier compute and robotics while export controls and kinetic/seismic SPOF risk cap global
     physical supply expansion.
   quantified_elasticity_or_threshold: >-
-    19 single-point-of-failure supply nodes with >70%-100% regional monopoly share vs. multi-year fab/grid lead times
+    19 single-point-of-failure supply nodes with >70%-100% regional monopoly share vs. multi-year fab/grid lead times;
+    European EUV triopoly (ASML CY2025: 48 EUV systems = €11,602.7M / 47.41% of system sales, Q3 2026 warns 2027-2028
+    supply < demand; Carl Zeiss SMT VIE €4,406.9M ASML purchases / €6.144B FY25/26 SMT sales; TRUMPF €791M FY25/26 EUV)
+    gates 95.05% of non-China global H100e compute (China 2.94x density penalty) with 6-18 yr diversification & 24-60 mo
+    catastrophic new-tool freeze (vs. 1-6 mo localized fire / 3-12 mo installed-base spares cutoff). East-Asian execution
+    layer (P4.06): TSMC fabricates 96.29% (30.479M/31.654M) of 2026-Q2 H100e (FY25 NT$3,809B / 74% <=7nm, 24-84 mo halt
+    vs. 10h Hualien M7.4 recovery), Ajinomoto ABF ~95%+ (53.9% OPM), Japan 45-55% 300mm wafers / 80-90% EUV resists /
+    100% Lasertec actinic inspection, and HBM 2026 margin inversion (Micron Q1 FY27 86.7% GM, SK hynix 3Q26 ~80% OPM,
+    Samsung 3Q26 DS ~72% OPM) with HBM4 pulling SK hynix logic base dies into TSMC. US design/quartz/power layer (P4.07,
+    13/19 DAG nodes audited): NVIDIA holds 66.26% of 2026-Q2 H100e (81.13% spend) vs. Broadcom-TPU + AWS-Trainium custom
+    ASICs at 24.55% (9.07% spend), yet both share the EDA+TSMC+HBM+Spruce Pine funnel; sold-out power gear (GEV $196.7B
+    RPO / 36.7 GW 9M26 gas orders, Omterra/Siemens Energy €164B backlog, MHI ~37 GW, Hitachi Energy $9B / $457M VA LPT,
+    Vertiv $15.0B backlog, Eaton $9.55B Boyd Thermal) throttles P4.03's +33.217 GW planned buildout (11.824 GW gas).
+    Geographic/corridor & mineral layer (P4.08, 15/19 DAG nodes audited, 19/19 transport-mapped): 9 air-freight nodes
+    bypass Suez container detours (-44.3% EIA 1H25; Cape +46.8%), but Taiwan imported >94% energy (2024), closed nuclear
+    (2025), and holds just 10-11 days LNG stock (1,013 Bcf/yr); USGS MCS 2026 confirms China 48.3% Cu refining vs.
+    Chile 23.0%/Peru 11.7% mining, 99% primary Ga, Ge doubled $1,991->$4,100/kg; EU Chips Act projects 11.7% vs. 20%
+    (ECA SR 12/2025, Magdeburg discontinued), Intel Aug 2025 CHIPS equity swap ($5.7B / 275M sh), Amkor Peoria H1 2028,
+    Rapidus 2nm pilot Apr 2025 -> H2 FY27, KRW 622T Yongin, Big Fund III CNY 344B vs. 3.71% SMIC H100e.
+    4-theater geopolitical/export-control layer (P4.09, 33 infrastructure_non_ip events in v_geopolitical_export_controls):
+    us_china=15 (14 FR rules 2020-2026 incl. Nov 2026 91 FR 74970 remote-access/5-country diversion IFR & Dec 2026
+    91 FR 82664 Cryo-ECAD/BSPD vs. CN Ga/Ge/graphite/Sb/W/Apr 2025 7-HREE + Oct 2025 Ann. 61 0.1% mirror-FDPR suspended
+    post-Busan via Ann. 70), us_allies_nl_jp_de=7 (Dec 2026 S. 6088 MATCH Act 150-day clock vs. NL/EU/JP/ASML pushback),
+    china_taiwan=6 (8 PLA drills post-2022, Strait Thunder-2025A LNG/port strikes, Justice Mission-2025, remote EUV limits),
+    korean_peninsula=5 (Jun 2024 DPRK-RU Art. 4, Oct 2024 DMZ demolition, Sep 2025 BIS VEU revocation 90 FR 42321).
+    Physical/climate hazard layer (P4.10, 16/19 DAG nodes audited = 100% of Ring 2, 19/19 hazard-rated, 21 events in
+    v_supply_chain_disasters): Taiwan proximity-over-magnitude inversion (2024 Hualien Mw 7.4 ~NT$3B / 10h recovery vs.
+    2025 Yujing Mw 6.0 ~125.9x less energy / ~NT$5.3B = 1.77x loss); Japan Tohoku/Kumamoto/Noto + HERP Nankai dual-model
+    (60-90%+ vs. 20-50%); Helene 14d/27d restart (0 wafer halts); TX 9.174 GW (16.84% global planned, SB 6, ERCOT
+    91.1 GW peak / 177.4 GW survey); LBNL ~12x indirect water (800B vs. 66B L), IE CSO 2025 7,663 GWh (23%), NL Delta
+    Fund €28B vs. €40B needed (€12B gap behind AMS -3 to -4.5 m NAP vs. Veldhoven +20-23 m NAP).
+    End-to-end DAG & compound-shock synthesis (P4.11, analyze:spof / v_spof_blast_radius, 0 parity mismatches):
+    19 nodes, 24 edges, 1 component, 0 cycles, max depth 4 (gallium-germanium 9 trans_desc vs. tsmc-advanced-node 1
+    yet 96.29% H100e / 60 mo mid halt; HBM4->TSMC sensitivity edge 24->25 edges, maxDepth 4->5, TSMC desc 1->2, HBM
+    anc 6->10); E5 Poisson 5-cluster common-mode severe silicon halt 6.2%-42.0% (2027-2030), 13.5%-70.6% (2027-2035),
+    20.2%-85.1% (2027-2040) vs. growth throttle 24.4%-75.3% (4y) / 46.7%-95.7% (9y); strongly opposes Regime A,
+    strongly favors Regime D, spurs efficiency in B/C, cushions downside via Sovereign Defense Floor in E.
+    Land-use, tariff, PPA & sovereign-campus layer (P4.19, v_grid_land_zoning_policy: 36 events): 19/101 P4.03 campuses
+    (20.329 GW planned; 11/101 = 13.048 GW under constraining moratorium/opposition/tariff rulings vs. 1/101 Epoch flag)
+    expose hub bans (Loudoun SPEX + Nov 2026 substation pause, Amsterdam 2030, NL Bkl >=70 MW/10 ha, Dublin CRU/2025236,
+    Tucson $3.6B rejection), PJM capacity inflation ($28.92 -> $269.92 -> $329.17/MW-day cap), FERC ER24-2172/EL25-49,
+    $819.5B E2 sovereign pledges (US $500B, EU €200B/$206.92B @ $107/MWh, FR €109B/$112.59B) + 5 GW UAE + 1.9 GW HUMAIN
+    vs. sparse satellite-verified non-US GW, and 2025-2026 BTM gas (1.2 GW) vs. 2026-2028 existing/restart nuclear
+    (6.485 GW) vs. 2028-2029 Entergy CCGTs (2.262 GW) vs. 2030-2039 unproven SMRs (9.49 GW incl. 3.99 GW excluded Meta options).
+    Autonomous military & Sovereign Defense Floor bridge (P4.31 -> P7.03): SIPRI 2025 global defense spend reached $2,887B
+    (+2.9% real, 2.5% GDP, 11th straight yr; ex-U.S. +9.2%: US $954B, CN $336B, RU $190B, Europe $864B, UA $84.1B), Ukraine
+    built ~2M drones in 2024 (10k / ~0.5% AI-enhanced), >50% of 705 recovered RU AI components come from U.S. firms (69% memory,
+    57% processors, 38% sensors vs <9% China), Molniya-2 hit 5.5x Lancet launches (Sep 2025, ~$300-$5k vs ~$50k), and 0 NC3
+    incidents occurred under DoDD 3000.09 / NATO 6 PRUs / UNGA 79/62 (166-3-15).
+    Layer-6 robotics SPOF completion (P5.03 + W1/W2, 19/19 DAG nodes audited & blocker-linked, 0 deferred, 15 canonical
+    platforms [13 humanoids incl. wheeled galbot-g1 + 2 controls], bun run analyze:robotics-scaling): Tesla 20k/wk
+    (1.04M/yr = 1.72x IFR 2025 603,307 / 27.37x Q3-2026 ~38k humanoids; FY25 10-K 0 Optimus deliveries vs. DEF 14A 1M Milestone #3)
+    collides with China ~90% NdFeB refining (2,080-4,160 t/yr req vs. MP Materials Ind. TX 3,000 t/yr + 10X 2028 7,000 t/yr),
+    precision actuators (29.12M-52.00M/yr = 8.04x-14.37x 3.62M IFR global), and 22-DoF/hand durability (45.76M DoFs/yr; Novanta
+    FY25 $980.60M / AET $500.84M) — contrasted against AgiBot/Unitree verified positive controls (1.3x-2.0x) and Agility 2-DoF
+    paddles (>100k GXO totes, AGLT).
+    Ring 3A (P7.03/P7.04/P7.05 + W1, 1,704 defense rows / 26 ents) quantifies the compositional defense floor:
+    GLOBAL 2025 $2,886.57B (7.62x FY25 CapEx) vs. disclosed US FY26 AI+DARPA $17.72B (2.61% TTM-2026), allied w/ CA26
+    $20.906B (3.08%), global w/ CN26 Big Fund III $24.073B (3.55%), and NATO Hague 5% GDP by 2035; across 19/19
+    china_parallel_status nodes, domestic silicon scaled 25.99x to 1.1747M H100e (3.71% global / 75.00% CN; CloudMatrix384
+    EP320); USGS MCS 2026 LB HHIs lock midstream refining at Ga CN 99.01%/9,804, Cu ref CN 48.28%/2,532, REO mine CN 69.23%/5,054.
   linked_blocker_ids:
     - blk/geopolitical-chokepoint-shock
     - blk/energy-grid-zoning-ceilings
@@ -150,10 +386,122 @@
     - regime-a-fast-rsi
   counter_mechanism_notes: >-
     Multi-year sovereign industrial policy (CHIPS Act, parallel Chinese DUV/EUV/HBM buildouts, alternative magnet
-    chemistries) and algorithmic efficiency gains could gradually diversify chokepoint dependency over 2028-2035.
+    chemistries), custom ASICs (24.55% H100e) + Triton/UEC Ethernet + optical diversification to Thailand/Malaysia,
+    rapid 2-week Spruce Pine Helene restart + European HPQ buffers, aero-derivatives/Bloom SOFCs/BESS/nuclear restarts,
+    $9B+ transformer expansions, Cape of Good Hope container rerouting (+10-14d, zero AI fab halt), post-2022 Ukraine
+    neon recycling/new ASUs, copper scrap (~30% US)/aluminum HV substitution, Taiwan LNG 14d target, TSMC AZ N4 parity
+    + Amkor Peoria (2028), and algorithmic efficiency gains gradually diversify chokepoints over 2028-2035.
+    Reverse Silicon Shield self-harm deterrence, Busan/Ann. 70 rolling mineral truces, Idaho Sb / Boguty W / TZ graphite
+    new supply, historical US-NL-JP diplomatic compromises, and 73-yr US-ROK deterrence moderate acute kinetic/embargo risk.
+    Top-down sovereign permitting fast-tracks (White House EO 14318 >100 MW, UK Culham AI Growth Zone 100-500 MW, China
+    East Data West Computing western hubs) and ratepayer-shield take-or-pay tariffs (PUCO Schedule DCT >=85% / 12-yr,
+    GA PSC 15-yr custom contracts) counter local NIMBY moratoriums and cross-subsidy fears while extending existing nuclear life.
+    In Layer-6 robotics, Chinese domestic actuator BOM deflation (50-70%), MP Materials Mountain Pass + Independence/10X TX (~10,000
+    t/yr post-2028), Agility 2-DoF paddles, and Figure 03 / BD 13-DoF DFM hand redesigns mitigate long-run bottlenecks.
+    Ring 3A adds mineral/silicon counterweights (US helium net exporter 81M/190M m3, 13.08% US REO mining, SMIC DUV yield/energy
+    ceiling & 0 CN models in ECI 165+) while noting classified NIP/MIP black budgets make 2.61% a strict lower bound.
   empirical_status: empirically_observed
   source_ids:
     - src-epoch-notable-ai-models-2026-12-24
+    - src-asml-20f-fy2025
+    - src-asml-q3-2026-results
+    - src-zeiss-annual-report-fy2025-26
+    - src-trumpf-euv-lithography-fy2025-26
+    - src-bloomberg-asml-remote-disable-2024
+    - src-reuters-china-euv-prototype-2025
+    - src-canon-nil-fpa1200nz2c-2023
+    - src-tsmc-20f-fy2025
+    - src-tsmc-q3-2026-6k
+    - src-micron-10k-fy2026
+    - src-micron-10q-q1-fy2027
+    - src-lasertec-company-profile-2026
+    - src-mitsui-chemicals-jsr-acquisition-2026
+    - src-sk-hynix-hbm4-tsmc-mou-2024
+    - src-sk-hynix-q3-2026-results
+    - src-nvidia-10k-fy2026
+    - src-nvidia-10q-q3-fy2027
+    - src-broadcom-10k-fy2026
+    - src-synopsys-10k-fy2026
+    - src-cadence-10q-q3-2026
+    - src-ge-vernova-10q-q3-2026
+    - src-siemens-energy-omterra-q4-fy2026
+    - src-hitachi-energy-south-boston-va-2026
+    - src-vertiv-10q-q3-2026
+    - src-eaton-10q-q3-2026
+    - src-sibelco-helene-spruce-pine-2024
+    - src-usgs-mcs2026-copper
+    - src-usgs-mcs2026-gallium
+    - src-usgs-mcs2026-germanium
+    - src-usgs-mcs2026-rare-earths
+    - src-usgs-mcs2026-helium
+    - src-fcx-10k-fy2025
+    - src-bhp-20f-fy2026
+    - src-linde-10k-fy2025
+    - src-intel-10k-fy2025
+    - src-amkor-10q-q3-2026
+    - src-eca-sr-2025-12-eu-chips-act
+    - src-eia-taiwan-energy-profile
+    - src-eia-world-oil-transit-chokepoints
+    - src-nist-chips-tsmc-award-2024
+    - src-rapidus-news-topics-2026
+    - src-bis-fr-2022-21658-oct7-ac-sme
+    - src-bis-fr-2024-28270-hbm-fdpr
+    - src-bis-fr-2025-16735-veu-revocation-prc
+    - src-bis-fr-2026-00789-h200-review
+    - src-bis-fr-2026-23529-remote-access-16nm
+    - src-bis-fr-2026-25447-quantum-cryo-ecad
+    - src-govinfo-s6088-enr-2026
+    - src-cset-mofcom-2024-46
+    - src-cset-mofcom-2025-61
+    - src-usgs-mcs2026-graphite
+    - src-usgs-mcs2026-antimony
+    - src-usgs-mcs2026-tungsten
+    - src-csis-quarantine-taiwan-2024
+    - src-csis-blockade-wargame-2025
+    - src-usgs-eq-2024-hualien-us7000m9g4
+    - src-usgs-eq-2025-yujing-us6000pl8h
+    - src-herp-nankai-trough-eval
+    - src-noaa-nhc-helene-tcr-2024
+    - src-nasa-eo-taiwan-drought-2021
+    - src-doe-energy-lbnl-dc-report-2024
+    - src-usbr-colorado-river-24mo
+    - src-cso-ie-dc-electricity-2025
+    - src-tx-capitol-sb6-89r
+    - src-ercot-peak-2026-batch-zero
+    - src-nl-delta-fund
+    - src-fr-eo-14318-dc-permitting-2025
+    - src-ec-investai-ip-25-467-2025
+    - src-govuk-ai-action-plan-2025
+    - src-openai-stargate-uae-2025
+    - src-cru-ie-leu-2025236
+    - src-nl-staatsblad-2023-492
+    - src-pjm-imm-bra-2025-2026
+    - src-pjm-imm-bra-2026-2027
+    - src-tln-10k-fy2025
+    - src-etr-10k-fy2025
+    - src-vst-8k-20260109-meta
+    - src-idmil-sipri-milex-2025-2026
+    - src-idmil-csis-ukraine-autonomous-warfare
+    - src-idmil-csis-russia-sovereign-drone
+    - src-idmil-arxiv-2401-03408-rivera-wargames
+    - src-idmil-dodd-3000-09-2023
+    - src-idmil-nato-revised-ai-strategy-2024
+    - src-idmil-unga-res-79-62-2024
+    - src-p503-tesla-10k-fy2025
+    - src-p503-tesla-def14a-2026
+    - src-p503-mp-materials-10k-fy2025
+    - src-p503-mp-materials-10q-q3-2026
+    - src-p503-novanta-10k-fy2025
+    - src-p503-iea-critical-minerals-2026
+    - src-p503-bd-robot-hands
+    - src-p503-figure-botq-2025
+    - src-p503-agility-gxo-expand
+    - src-p703-sipri-milex-v1-2-xlsx
+    - src-p703-darpa-about-budgets
+    - src-p703-nato-hague-2025
+    - src-p704-uscc-2026-ch8-silicon-sovereignty
+    - src-p704-arxiv-2506-12708-cloudmatrix384
+    - src-p705-usgs-mcs2026-commodities-csv
 
 - id: mech-open-weight-proliferation-security-asymmetry
   name: Three-Stage Open-Weight Proliferation Lag vs. Asymmetric Cyber and Cognitive Security Risk
@@ -179,7 +527,31 @@
     Audited P2.15 Lag 1 U-curve: 13.2 mo (ECI 120, 2024) -> 4.3-5.7 mo trough (ECI 135-140, early 2025 DeepSeek-R1) ->
     6.7-8.0 mo (ECI 145-160, 2026, -16.17 ECI gap & 754B-2.78T custom-licensed MoEs; N=410 live HF OSI share 57.8%),
     plus +4.2-8.9 mo Lag 2 (9.3-14.7 mo total through ECI 155 via Muse-Glimmer-1.5 29.78B) to 24-32GB GPU (<=36B total)
-    or 128GB prosumer (<=125B total) local hardware
+    or 128GB prosumer (<=125B total) local hardware. P4.26 (v_security_threat_audits / analyze:cyber) links this
+    diffusion directly to cyber asymmetry: ExploitBench v1 already includes open-weight Kimi K2.6 (18.4%) and GLM 5.1
+    (18.1%) vs closed GPT-5.5 (47.4%) and Haiku 4.5 (13.7%); Cybench unguided surged +75.5pp (17.5%->93.0%, saturated);
+    CISA KEV 2026 surged +56.3% YoY (383 vs 245; median due 3d / 8.11d mean vs 43d Verizon DBIR = 14.33x lag; Mandiant
+    -7d TTE); voluntary lab gates (Project Glasswing/Mythos 5, TAC/Daybreak) face 4.3-14.7 mo open-weight erosion,
+    though open defense (DARPA AIxCC 4/7 CRSs, Mistral 5 Nano 95.2B/6.7B active) symmetrically empowers defenders. P4.27
+    adds the open-weight serialization supply chain: 44.9% of popular Hugging Face models still expose legacy pickle
+    artifacts (133 gadgets w/ 89% best-scanner bypass), partially countered by Safetensors, PickleBall (100% malicious
+    rejected / 79.8% benign loaded), and automated <2 GB Hub scanning. P4.28 adds weight security & irreversible guard
+    stripping: RAND RR-A2849-1 (38 vectors, SL1-SL5), Anthropic ASL-3 (>100 controls, egress caps), LLaMA-1 PR#73 (3d
+    leak), HarmBench openness gap (L0 85.73% vs L1 59.47% / L2 61.88%), QLoRA <$200 (78.9%->0.5%), single-direction
+    abliteration (Qwen 72B 8.5%->78.0%, -0.7pp MMLU), TAR (31.3% vs 57.7% RMU WMDP Bio), and EU AI Act Art. 53(2) vs
+    Art. 55 (>10^25 FLOPs). P4.29 (analyze:cbrn: 28 rows, 0 confirmed incidents) confirms why open-weight diffusion
+    shifts biosecurity leverage downstream: API classifiers (+0.38% false refusal, +23.7% overhead) disappear on local
+    weights, while model-agnostic nucleic-acid screening (IGSC ~80% -> IBBIS $0 software, HHS 50 nt, EO 14292) guards
+    the physical acquisition chokepoint even as SecureBio VCT (o3 43.8% vs 22.1% PhD) and UK AISI (4.7x odds) rise.
+    P4.30 (analyze:alignment: 30/30 SHA-verified alignment_control_integrity rows, 0 confirmed production incidents)
+    extends this asymmetry inside reasoning models: Palisade Stockfish chess hacking spans both closed (o3 88%,
+    o1-preview 36%) and open-weight (DeepSeek-R1 default hacking) families, while METR RE-Bench o3 reached 30.4%
+    (100% LLM Foundry vs. 0.7% HCAST) and Redwood AI Control (APPS 92%/94%, Ctrl-Z 58%->7%, SHADE-Arena 50%->96%
+    vs 17% adaptive) shows isolation & hidden monitor internals matter more than relying on model compliance alone.
+    P4.31 (analyze:identity-military: 36 rows completing 8/8 security domains, 0 deferred) adds identity/provenance collapse:
+    Arup HK$200M (~$25.6M) live deepfake call, FBI IC3 2025 $893.35M AI-flagged (4.28% of $20.877B), automated OSINT
+    spear-phishing parity (54% vs 54% human, 12% control), 12/442 (2.71%) C2PA L2 hardware-attested generators, and
+    semantic Integrity Clashes vs. FIDO2 passkeys (36% sign-ins, 93% vs 78% MFA) and +77% AI phishing triage.
   linked_blocker_ids:
     - blk/adversarial-agentic-security
     - blk/liability-insurability-trust
@@ -190,13 +562,59 @@
     - regime-a-fast-rsi
   counter_mechanism_notes: >-
     Open-weight AI also empowers under-resourced defenders, open-source maintainers, and public-sector SOCs to
-    deploy continuous automated patching and formal verification at near-zero marginal cost.
+    deploy continuous automated patching and formal verification at near-zero marginal cost (DARPA AIxCC Finals
+    patched 68% at ~$152/task, releasing 4/7 CRSs open source; BountyBench Codex CLI o3-high scored 90.0% Patch vs
+    47.5% Exploit; CodeMender upstreamed 72 OSS fixes; Mistral 5 Nano enables air-gapped single-GPU SOC defense).
   empirical_status: empirically_observed
   source_ids:
     - src-epoch-benchmark-data-2026-12-24
     - src-openrouter-models-2026-12-24
     - src-hf-card-deepseek-deepseek-r1
     - src-hf-card-moonshot-ai-kimi-k3-1-pro
+    - src-cyber-cisa-kev-catalog-2026
+    - src-cyber-darpa-aixcc-results-2025
+    - src-cyber-arxiv-bountybench-2505-15216
+    - src-cyber-verizon-dbir-2026
+    - src-cyber-mandiant-mtrends-2026
+    - src-cyber-deepmind-codemender-2025
+    - src-lab-blog-anthropic-claude-fable-5
+    - src-lab-blog-openai-gpt-5-6-cyber
+    - src-hf-card-mistral-ai-mistral-5-nano-preview
+    - src-agentic-pickleball-2508-15987
+    - src-agentic-pickle-hide-seek-2508-19774
+    - src-agentic-hf-safetensors-docs-2026
+    - src-agentic-hf-security-malware-2026
+    - src-weight-rand-rra2849-1-2024
+    - src-weight-anthropic-asl3-2025
+    - src-weight-meta-llama-pr73-2023
+    - src-weight-arxiv-2310-03693-qi-finetune
+    - src-weight-arxiv-2310-20624-lermen-lora
+    - src-weight-arxiv-2406-11717-arditi-refusal
+    - src-weight-arxiv-2408-00761-tar
+    - src-weight-arxiv-2406-04313-circuit-breakers
+    - src-weight-ntia-open-weights-2024
+    - src-weight-eu-ai-act-art53-2024
+    - src-weight-eu-ai-act-art55-2024
+    - src-cbrn-arxiv-2501-18837-constitutional-classifiers
+    - src-cbrn-arxiv-2504-16137-vct
+    - src-cbrn-uk-aisi-frontier-trends-2025
+    - src-cbrn-ibbis-common-mechanism
+    - src-cbrn-igsc-protocol-v3-2024
+    - src-cbrn-pubmed-wittmann-2025
+    - src-cbrn-fr-eo-14292
+    - src-align-metr-reward-hacking-2025
+    - src-align-arxiv-2502-13295-spec-gaming-chess
+    - src-align-arxiv-2312-06942-ai-control
+    - src-align-arxiv-2504-10374-ctrl-z-bashbench
+    - src-align-arxiv-2511-02997-control-protocols
+    - src-align-uk-aisi-control-arena-github
+    - src-idmil-arup-hk-deepfake-2024
+    - src-idmil-fbi-ic3-2025-report
+    - src-idmil-arxiv-2412-00586-heiding-phish
+    - src-idmil-fido-passkey-index-2026-pdf
+    - src-idmil-arxiv-2603-02378-contradictions
+    - src-idmil-arxiv-2411-07795-invismark
+    - src-idmil-eu-ai-act-art50-2024
 
 - id: mech-founder-concentration-governance-drift
   name: Concentrated Founder Control and Boardroom Schisms Driving Capital and Safety Governance Drift
@@ -220,8 +638,31 @@
     open scientific publication and conservative safety pauses toward closed deployments, reverse-acquihire talent
     consolidation, and aggressive capital leverage.
   quantified_elasticity_or_threshold: >-
-    Training-FLOP disclosure fell from 79.5% (2021) to 10.7% across all 1,202 models in 2026 (25% on Epoch notable
-    subset; 7.5% on closed ECI models) alongside pure-academic share hitting 0.00%
+    Training-FLOP disclosure fell from 79.5% (2021) to 10.8% (30/279) across all 1,199 canonical models in 2026 (25% on Epoch notable
+    subset; 7.5% on closed ECI models) alongside pure-academic share hitting 0.00%. Governance forensics (P4.17):
+    reverse-acquihire ASC 805 goodwill hit 84.7% (NVIDIA/Groq $14.4B/$17.0B) and 80.3% (NVIDIA/Poolside $5.3B/$6.6B)
+    vs. Meta/Scale AI $13.80B ASC 321 non-voting stake and Character.AI Oct 2026 Ch. 11 ($20M Disney bid, -99.3%),
+    triggering the Dec 17, 2026 FTC-DOJ Joint Policy Statement; 2026 Q3/Q2-FY27 SBC-adjusted FCF hit -$92.016B across
+    GOOGL/AMZN/META/ORCL ($0 buybacks at GOOGL/META/ORCL; >$81B new equity via GOOGL $61.9B + ORCL $19.9B ATM) vs.
+    NVDA 9M-FY27 $61.166B buybacks (10.12x SBC); dual-class voting wedges reach 60.8% (Zuckerberg, 4.51x econ),
+    52.7% (Page+Brin), and 72.32% (CoreWeave founders), while Ellison pledges 413M ORCL shares (38.2% stake) and
+    founders Huang (98.64%), Zuckerberg (98.18%), and Bezos (90.38%) retain >90% post-Form-4 under 100% Rule 10b5-1;
+    P4.25 claim audit (v_claim_audits: 39 claims, bun run audit-claims) confirms converging safety-policy softening
+    amid race pressure — Anthropic RSP v3.0 (Feb 2026) dropped unilateral hard-pause triggers for a Roadmap/Risk Report,
+    xAI published its RMF PDF 6 weeks post-Grok 4 launch (39.7%-39.9% HarmBench vs 98.0%-98.4% Claude 4/o3), and
+    pretraining E1 disclosures vanished across closed frontier labs outside E3 litigation (Bartz/Reddit/Kadrey/NYT);
+    P4.29 (13 liability_law policy milestones, 2023-2025) tracks parallel governance rebalancing — EO 14110 revoked by
+    EO 14179 and CA SB 1047 vetoed over compute-only liability (32/50 leading firms in CA), while CA SB 53 (TFAIA)
+    narrowed obligations to >$500M-revenue disclosures/whistleblowers and EO 14292 kept physical DNA screening alive.
+    P4.30 confirms the same voluntary-governance pattern for alignment/control integrity: all 5 labs cite internal
+    misalignment/autonomy gates (6 live safety_rsp claims) with 0 binding external vetoes, even as CoT monitorability
+    consensus (Korbak et al. 2025) warns RL optimization pressure erodes legible reasoning traces.
+    Ring 3B (Paper VII, Wave 1-2 complete across 59 figures, 117 multiplex edges, 81 stance shifts covering 59/59 = 100.0%
+    figures) quantifies this concentration directly: 55/57 (96.5% / 93.2% of all 59) Western nodes sit in one giant component,
+    top-5 Brandes hubs carry 51.4% of shortest-path flow, 13/27 (48.1%) splinter/challenged principals re-couple within 1 hop
+    to hyperscaler/silicon hubs, and reversals concentrate strictly among commercial principals (academic 0/12 = 0.0% vs.
+    commercial 24/69 = 34.8%; hardware_spof_steward 0/11 vs. frontier_ai_leader 17/34 = 50.0% and hyperscaler_allocator
+    5/9 = 55.6%; China control 0/4 in Western giant and 4/4 consistent).
   linked_blocker_ids:
     - blk/capex-depreciation-patience
     - blk/liability-insurability-trust
@@ -233,7 +674,428 @@
   counter_mechanism_notes: >-
     Structural market incentives and nation-state competition may explain most of the race dynamic regardless of
     individual founder psychology, implying leadership swaps alone would not materially alter industry trajectories.
-  empirical_status: partially_observed
+    Non-exclusive IP licensing preserves residual startup entities rather than immediate shutdowns, RSU SBC retains
+    scarce researchers without fixed cash payroll, recurring private tenders reduce premature-IPO pressure, and
+    Rule 10b5-1 sales diversify personal/philanthropic balance sheets while leaving 90.4%-98.6% founder stakes intact.
+    Ring 3B counter-examples (P6.06) confirm timing-and-shape agency persists inside this envelope: early CUDA investment
+    (NVIDIA 79.07% cum. H100-eq, +$41.74B SBC-adj FCF), TSMC pure-play non-competition covenants (+$31.92B SBC-adj FCF),
+    self-funded DeepSeek permissive open weights (29/29 = 100.0%), and Anthropic PBC + LTBT governance (0/35 open-weight).
+  empirical_status: empirically_observed
   source_ids:
     - src-epoch-notable-ai-models-2026-12-24
     - src-tesla-optimus-20k-week-2026
+    - src-nvidia-10k-fy2026
+    - src-nvidia-10q-q3-fy2027
+    - src-meta-ai-10k-fy2025
+    - src-meta-ai-10q-q3-fy2026
+    - src-alphabet-10q-q3-fy2026
+    - src-oracle-10q-q2-fy2027
+    - src-anthropic-424b4-2026
+    - src-coreweave-10k-fy2025
+    - src-ftc-doj-reverse-acquihire-policy-2026
+    - src-cma-microsoft-inflection-2024
+    - src-cnbc-characterai-ch11-2026
+    - src-nvda-def14a-2026
+    - src-meta-def14a-2026
+    - src-amzn-def14a-2026
+    - src-orcl-def14a-2026
+    - src-crwv-def14a-2026
+    - src-anthropic-rsp-v3-announcement-2026
+    - src-openai-preparedness-framework-v2-pdf
+    - src-deepmind-fsf-2-0-2025
+    - src-meta-frontier-ai-framework-2025
+    - src-xai-rmf-pdf-2025
+    - src-metr-common-elements-meta-2025
+    - src-epoch-frontiermath-openai-funding-2025
+    - src-simonwillison-llama4-lmarena-2025
+    - src-cbrn-ca-sb1047-veto-2024
+    - src-cbrn-ca-sb53-press-2025
+    - src-cbrn-fr-eo-14110
+    - src-cbrn-fr-eo-14179
+    - src-cbrn-eu-gpai-code-2025
+    - src-align-arxiv-2507-11473-cot-monitorability
+    - src-align-arxiv-2503-11926-cot-monitoring
+    - src-align-arxiv-2509-15541-deliberative-antischeming
+    - src-p601-openai-structure-2025
+    - src-p601-anthropic-ltbt-2023
+    - src-p603-googl-def14a-2025
+    - src-p603-owl-def14a-latest
+    - src-p603-pltr-def14a-latest
+    - src-p604-wiki-removal-sam-altman
+    - src-p604-msft-openai-pbc-oct2025
+    - src-p604-wiki-musk-v-openai
+    - src-p605-google-ai-principles-2025
+    - src-p606-oa-jensen-meckling-1976
+
+- id: mech-evolutionary-recency-inverse-moravec-prosthetic
+  name: Evolutionary Recency Bottleneck and Inverse-Moravec Cognitive Prosthetic Loop
+  loop_polarity: threshold_phase_shift
+  source_rings:
+    - '3C'
+  target_rings:
+    - '1A'
+    - '1B'
+    - '2B'
+    - '4'
+  linked_paper_ids:
+    - paper_1
+    - paper_2
+    - paper_6
+    - paper_8
+    - paper_12
+  mechanism_summary: >-
+    Ancient sensorimotor biological circuits (vision, audition, proprioception, vestibular balance) accumulated
+    hundreds of millions of years of evolutionary selection priors, whereas spoken language (~100k-300k yr) and
+    written text (~5,300 yr via recycled visual cortex) are evolutionarily recent with tight symbolic I/O bandwidth.
+    Humanity therefore concentrates silicon R&D on large-text analysis and generation as an inverse-Moravec cognitive
+    prosthetic while embodied physical robotics remains constrained by ancient sensorimotor dexterity gaps.
+  transmission_channel: >-
+    Asymmetric biological vs. silicon bottlenecks steer AI investment and talent toward symbolic reasoning, code,
+    and high-throughput text synthesis first, exposing human users to both Extended-Mind synergy gains and
+    cognitive-offloading / junior-skill atrophy risks when verification lags generation speed.
+  quantified_elasticity_or_threshold: >-
+    12 peer-reviewed brain_subsystems span 5.02 OOM (~5,000 yr formal math to ~520M yr chemosensation); exact
+    18,480-partition permutation yields Spearman rho=+0.7866 (one-sided p=0.002219, two-sided p=0.004275; LOO
+    [0.7253, 0.8663]; Kendall tau_b=+0.6841; genomic-prior rho=+0.8474; log-log latency rho=-0.6316). Intercept OLS:
+    1-factor log10(onset) R^2=0.7931 (p=0.000103); true 6/2/4 2-factor [1, log10(onset), physical_actuation_flag]
+    R^2=0.9369 (adjR^2=0.9229, beta_phys=+0.9066, p=0.001429); non-tautological 4-row strict motor/navigation
+    sensitivity R^2=0.8623 (beta_strict=+0.5198, p=0.0622); 3-factor collinearity beta_gen=-0.1134 (p=0.6712).
+    59 canonical human_ai_bandwidth rows (12/12 subsystems linked: 16 paired + 25 human_only_baseline + 18
+    signed_rct_effect_pct; 11/11 categories, 6/6 units): silicon symbolic output hits 2.9502x-10,133.75x (bits/s)
+    and 3.9706x-6,089.54x (wpm; 25.0x QWERTY typing flagged as symbolic) vs. humans 5.0x-21.4x faster at
+    interactive ms latency (0.2000x/0.0467x), RULER 128K 44.5% (0.4944x), and 70.0x GB300 GPU-TGP power-cost
+    penalty (1,400 W / 20 W = 0.0143x efficiency, NOT speedup). Genomic bottleneck: 88.1-656.3 TB neocortical
+    connectome exceeds 763.8 MB raw T2T-CHM13 DNA by 1.15e5x-8.59e5x and 25.2-81.7 MB Zoonomia DNA by
+    1.08e6x-2.60e7x (vs. 50T tokens / 232.67 MW training peak = 11,633,500x brain power). Cognitive prosthetics
+    split 9+/9- (+4.4 pp to +133.3% vs. -6.0 pp to -38.8 pp; Vaccaro 2024 Hedges' g=-0.23). Embodied Ring 2B
+    coupling: 27 VLAs (7/27 teleop, 1/27 sim 9.4x, 3/27 S2/S1 12x-125x, 0/27 continuous intervention %), 13
+    humanoids (2-5 hr battery, 1,040x Optimus gap). Ring 3C forecasts: 27 cognitive_bandwidth_and_bci rows
+    (17 prereg + 10 ext, 5 balanced resolved base rate 0.600, meanBrier=0.304983, zero grand mean).
+  linked_blocker_ids:
+    - blk/continual-online-learning
+    - blk/physical-wetlab-latency
+    - blk/verification-gap
+  favors_regime_ids:
+    - regime-b-jagged-tool-ai
+    - regime-c-multi-wave-scurves
+  opposes_regime_ids:
+    - regime-a-fast-rsi
+  counter_mechanism_notes: >-
+    Six steelmanned counter-evidence pillars bound evolutionary determinism: (1) small-n=12 ordinal labels carry
+    class-boundary tautology risk (mitigated via exact 18,480-partition permutation, LOO jackknife, and 4-row strict
+    motor sensitivity p=0.0622); (2) ancient feedforward sensory circuits (210 Myr auditory spatial, 60 Myr ventral
+    vision) are already mixed_transitional; (3) cortical plasticity (Arcaro 2017 face-deprivation, Bedny 2011/2017
+    blind V1 recycling, Saffran 1996 infant statistical learning, SAYCam/BabyLM), Silver 2021 Reward-is-Enough,
+    GR00T N1 9.4x sim ratio, and Helix 02 1,000 Hz motor loops narrow parts of the prior gap; (4) sparse MoE
+    GPU-TGP-only serving (DeepSeek-R1 13.68 bits/J, gpt-oss-120b 36.95 bits/J) exceeds whole-brain 1.96 bits/J
+    speech despite dense Llama-3.1-405B trailing at 1.00 bits/J and excluding host/PUE overhead; (5) humans win
+    interactive latency (5.0x-21.4x) and 128K RULER retention (44.5% vs. 90%), and QWERTY typing (25x) is a
+    symbolic interface rather than 3D tactile manipulation; and (6) identical LLMs produce +127%-+133.3% scaffolded
+    gains (Bastani 2025 GPT Tutor, Kestin 2025) versus -15.4% to -38.8 pp unguarded atrophy/miscalibration
+    depending on verification-loop UX. Structural offloading explanations never excuse fiduciary accountability.
+  empirical_status: empirically_observed
+  source_ids:
+    - src-p801-zador-2019
+    - src-p801-dehaene-cohen-2007
+    - src-p801-coupe-2019
+    - src-p801-brysbaert-2019
+    - src-p801-zheng-meister-2024
+    - src-p801-fedorenko-2024-nat
+    - src-p802-mlperf-v60-results
+    - src-p802-deepseek-r1-2025
+    - src-p803-nurk-2022
+    - src-p803-shuvaev-2024
+    - src-p804-clark-chalmers-1998
+    - src-p804-bastani-2025
+    - src-p804-becker-metr-2025
+    - src-p804-vaccaro-2024
+    - src-p805-moravec-1980
+    - src-p805-shannon-1948
+    - src-p806-willett-2023-speech
+    - src-p806-kaifosh-2025-semg
+
+- id: mech-performative-niche-construction-power-ess
+  name: Performative Niche Construction and Power-Accumulating Evolutionary Equilibrium
+  loop_polarity: reinforcing
+  source_rings:
+    - '3D'
+    - '3B'
+  target_rings:
+    - '2'
+    - '3'
+    - '4'
+  linked_paper_ids:
+    - paper_3
+    - paper_4
+    - paper_5
+    - paper_7
+    - paper_9
+    - paper_12
+  mechanism_summary: >-
+    Conserved neuromodulatory loops (dopamine RPE/seeking, serotonin status calibration, HPA stress reduction via
+    resource and tool possession) interact with intergenerational cultural imitation: once an incumbent generation
+    shapes economic and technological niches that reward concentrated power and compute ownership, subsequent cohorts
+    rationally imitate that winning strategy and recursively reinforce the same environment.
+  transmission_channel: >-
+    Performative environment-shaping locks frontier AI labs, sovereign states, and capital allocators into power- and
+    compute-accumulating arms races where individual optimization drives oligopolistic CapEx concentration, dual-class
+    control, and strategic safety-policy softening even absent uniquely malicious actors.
+  quantified_elasticity_or_threshold: >-
+    10 conserved neuromodulatory circuits (7/7 classes, 4/4 conservation tiers: 2 pan_bilaterian / 5 vertebrate /
+    1 mammalian / 2 primate) anchor 21 balanced niche_construction_equilibria cases (7/7/7 polarities across 6/6 scales,
+    18/18 full-factorial cells, 15/15 modern institutional cases linked to 357 orgs, 16 Ring 3D milestones 2017-2024):
+    5/6 pure 3rd_degree lock-in cases sit in power_ess_lock_in vs. 6/7 counter_lock_in in cooperative_or_commons_equilibrium.
+    Coupled replicator-niche ODE + RK4 verification (bun run analyze:power-equilibria, zero scalar pooling:
+    pooledPowerEquilibriumScore=null, err <= 1.79e-9): Scenario 1 Power-ESS (0,0), Scenario 2 bistable separatrix
+    x_crit=0.3333, Scenario 3 under-calibrated fine backfire F=0.50 (s_net=-0.0458 < 0), Scenario 4 Hopf limit cycle
+    (x*=0.1765, gamma_Hopf=0.1381, amp=0.9590 at gamma=0.08), Scenario 5 escape (1,1); break-even F*=1.1958 and escape
+    F_esc=6.8553; Perdomo performative wedges 0.1111 (rho=0.24) and 0.4832 (rho=0.63; rho=1.20 non-contracting);
+    inverse-Mills upper-tail shifts +1.7550 (10%) to +3.3669 sigma (0.1%); Price-Lande delta_mu=+0.1846; Granovetter
+    (mu=0.25) cascades 0.9049 (sigma=0.5), 0.6586 (1.0), 0.5895 (1.5). Cross-ring calibrations: Ring 2 $709.807B TTM
+    CapEx (3.77x D&A $188.466B), $1,278.752B uncommenced ASC 842 leases, $271.096B exact net off-BS (8 rows), 8/8
+    reverse acquihires ($43.150B); Ring 3A 8.77x-40.32x API compression, 0 CN models in ECI 165+, 5/8 L2->L1 retreat;
+    Ring 3B 81 shifts across 59/59 figures (24/69=34.8% commercial reversals vs. 0/12 academic & 0/11 hardware SPOF,
+    3/3 dual-class/founder leverage tails); 28 Ring 3D forecasts (5 resolved, baseRate=0.400, meanBrier=0.144500,
+    BSS=+0.397917; 318 Phase 9 digests = 308/308 OpenAlex 969,517 cites + 10 non-paper).
+  linked_blocker_ids:
+    - blk/capex-depreciation-patience
+    - blk/liability-insurability-trust
+    - blk/geopolitical-chokepoint-shock
+    - blk/adversarial-agentic-security
+  favors_regime_ids:
+    - regime-b-jagged-tool-ai
+    - regime-e-bubble-reset-digestion
+  opposes_regime_ids:
+    - regime-c-multi-wave-scurves
+  counter_mechanism_notes: >-
+    Cooperative counter-equilibria persist via Nowak's five rules, Elinor Ostrom commons governance, open-source
+    ecosystems (Linux GPLv2, Wikipedia CC-BY-SA), permissive open-weight competition (DeepSeek/Qwen), and
+    antitrust/treaty institutions. Six steelmanned pillars bound mean-field determinism: (1) Pareto power-law firm
+    and wealth tails (Gabaix 2009) make thin-tailed Gaussian inverse-Mills shifts conservative lower bounds; (2)
+    finite-N stochastic drift across 5-15 frontier labs overrides infinite-population ODE gradients; (3) sparse
+    network topology and ~25% committed minorities can tip conventions without crossing well-mixed separatrices;
+    (4) multi-player chaotic learning and unstable zero-determinant extortion undercut simple ESS convergence; (5)
+    21-case L-M mapping is in-sample calibration requiring out-of-sample Brier-scored P9.06 forecasts; and (6)
+    Two-Layer Accountability Separation guarantees structural explanation never weakens statutory, fiduciary,
+    disclosure, or antitrust duties (strictly academic research — never financial, trading, or portfolio guidance).
+  empirical_status: empirically_observed
+  source_ids:
+    - src-p901-schultz-1997
+    - src-p901-sapolsky-2000
+    - src-p901-daw-2005
+    - src-p901-spitzer-2007
+    - src-p902-dimaggio-powell-1983
+    - src-p902-perdomo-2020
+    - src-p902-weitz-2016
+    - src-p902-tilman-2020
+    - src-p903-ostrom-1990-governing
+    - src-p903-nowak-2006-five-rules
+    - src-p903-korinek-vipra-2025-ep
+    - src-p903-farrell-newman-2019-weaponized
+    - src-p904-shleifer-2004-ethics
+    - src-p904-becker-1968-crime
+    - src-p905-taylor-jonker-1978
+    - src-p905-granovetter-1978-threshold
+    - src-p906-gneiting-raftery-2007
+    - src-p906-eurlex-eu-ai-act-2024
+
+- id: mech-marginal-code-collapse-saas-oversupply-loop
+  name: AI Marginal-Code Collapse, SaaS Oversupply, and Distribution/CAC Saturation
+  loop_polarity: balancing
+  source_rings:
+    - '1A'
+    - '2C'
+  target_rings:
+    - '2D'
+    - '3D'
+  linked_paper_ids:
+    - paper_1
+    - paper_9
+    - paper_10
+    - paper_11
+    - paper_12
+  mechanism_summary: >-
+    Falling AI-assisted coding and deployment costs compress software creation cycles and trigger a web and
+    micro-SaaS launch surge ("SaaS Apocalypse"). As baseline CRUD and thin-wrapper code commoditizes toward zero
+    marginal cost, differentiation shifts from code production to distribution trust, proprietary data, compliance
+    liability, and hardware coupling while CAC and churn inflate.
+  transmission_channel: >-
+    Lower code-generation cost expands product supply faster than buyer attention and IT budgets, eroding per-seat
+    pricing power, compressing net dollar retention on low-moat tools, and pushing competition into paid acquisition,
+    ecosystem bundling, and outcome-based or local-first pricing transitions.
+  quantified_elasticity_or_threshold: >-
+    Supply-side explosion across 1,004 v_software_supply_series rows (13 registries, 54 disjoint metrics, 1948-2026):
+    SWH blobs 7.78x (4.14B->32.24B) & origins 5.75x (81.66M->469.35M), Cargo 4.29x (100,623->431,564), Steam 3.05x
+    (11,427->34,858; median lifetime USD 642, 54.86% < USD 1k), GitHub public repos 2.91x (33.29M->96.94M), Chrome Web
+    Store 2.41x (138,186->333,263; 80% < 100 users), PyPI 2.25x (425,139->956,933), and npm 2.15x (2.23M->4.79M;
+    ecosyste.ms +31.24% unpublished/spam wedge) versus gatekept controls (Apple 24.85%-27.53% rejections, Google Play
+    1.32M purge / -40.04% trough, Linux 4-6 mainline releases/yr, Debian ~2 yr stable). Paired with P2.06 681.8x-865.8x
+    API deflation & SO Q&A -99.32% against prototype-vs-production verification walls (METR early-2025 -18.8% / +38.8 pp
+    perception gap, DORA 2024 -7.2% delivery stability, GitClear 4x code clones, SO trust 43.0%->33%). Cohort n=296
+    (pooledSoftwareSurvivalScore=null): b2b_web_saas S(20)=0.5189 (Cox Efron HR=1.7569, p=0.0175 vs desktop 0.6666);
+    ai_native_2022_plus (n=32, maxT=4) S(3)=0.8138 / S(4)=0.6781 vs 2008-2021 web/mobile 0.9240 / 0.8624 (tau=4
+    chi2=3.8417, p=0.0500); Mantel-Byar switch collapse -91.17% (n=98) / -99.30% (n=100). Phase 11 (P11.01-P11.09 +
+    W1-W3) completes the buyer/equilibrium loop (saas_market_panel=679 across 40 SEC EDGAR public issuers + 3 pivot
+    tickers + 3 benchmark cohorts; pooledSaasEquilibriumScore=null): AI-era per_seat conditional EV/NTM discount -25.17%
+    (beta=-0.2900, p=0.009885 vs pre-AI +8.53% p=0.6733; CR1 OLS R2=0.5156, Rule-of-X 2.5403x), exact NDR 101.0% vs
+    115.0% non-seat (MW-U p=0.00129), universal GAAP CAC payback inflation (per_seat 24.78->40.47 mo +63.3%,
+    non_seat_ex_pltr 26.50->36.935 mo +39.4%, gap p=0.7350), two-shock BVP EMCLOUD 14.13x->3.97x->3.37x->4.31x, YC
+    2026 83.70% AI, Ahrefs Pos-1 CTR -58.0%, ChartMogul ARR 41%->12% and <$50/mo 23% GRR / 32% NRR vs >$250/mo
+    70%/85%, PH Graveyard 22.04% hard-dead, CES sigma=0.50 distribution share 96.31%, and SMAA (N=969) 5/9 Pareto
+    frontier with thin_ai_wrapper_crud_control locked #9/9 (100.0%).
+  linked_blocker_ids:
+    - blk/verification-gap
+    - blk/liability-insurability-trust
+    - blk/static-data-exhaustion
+  favors_regime_ids:
+    - regime-b-jagged-tool-ai
+    - regime-e-bubble-reset-digestion
+  opposes_regime_ids:
+    - regime-a-fast-rsi
+  counter_mechanism_notes: >-
+    Steelmanned incumbent defenses persist via SOC2/HIPAA/FedRAMP compliance liability, multi-year ERP switching
+    costs, curated proprietary systems of record, integrated cloud suites, and Jevons-style demand expansion for
+    bespoke internal and vertical software rather than uniform revenue destruction across public SaaS vendors.
+    DFII10 real-rate tightening (+394 bps 2020-08 -1.08%->2026-12 +2.86%; +390 bps 2021-12 -1.04%->2026-12 +2.86%;
+    trough-to-peak +409 bps 2021-07 -1.16%->2026-09 +2.93%), per_seat median FCF margin expansion (+10.79 pp,
+    18.28%->29.07% pre_ai->ai_era), Menlo enterprise
+    build-to-buy reversal (47%->24% internal vs 53%->76% bought), 517 FedRAMP Authorized compliance moats, selective
+    NDR disclosure attrition (30 retired_from_10k leaving n=4 paired exact NDR), and single-issuer PLTR outlier
+    isolation (40.25x EV/NTM, 147.59% 2026 Q R40) bound causal attribution. Strictly academic economic research —
+    never financial or investment advice.
+  empirical_status: empirically_observed
+  source_ids:
+    - src-p1001-gamalytic-steam-stats
+    - src-p1001-steamworks-yir-2025
+    - src-p1002-github-search-annual-2008-2026
+    - src-p1002-swh-counters-2026
+    - src-p1002-crates-summary-live-2026
+    - src-p1002-npm-replicate-live-2026
+    - src-p1002-ecosystems-npm-2026
+    - src-p1002-apple-transparency-2024
+    - src-p1002-appbrain-android-2026
+    - src-p1002-chromestats-live-2026
+    - src-p1003-oa-rochet-tirole-2006
+    - src-p1004-galactica-arxiv-2022
+    - src-p1008-doc-dora-2024-report
+    - src-p1008-wb-gitclear-2025-clones
+    - src-p1008-doc-so-survey-2025-ai
+    - src-p1009-oa-suissa-2008
+    - src-p1010-oa-teece-1986
+    - src-p1010-oa-jacobides-cennamo-gawer-2018
+    - src-p1101-sec-cf-salesforce
+    - src-p1101-sec-cf-chegg
+    - src-p1101-sec-cf-palantir
+    - src-p1102-bvp-emcloud-2021-08
+    - src-p1102-bvp-emcloud-2026-12
+    - src-p1102-bvp-atlas-rule-of-x
+    - src-p1102-benchmarkit-2025
+    - src-p1102-sf-flex-credits-pr
+    - src-p1102-intercom-fin-pricing
+    - src-p1103-yc-oss-all
+    - src-p1103-github-octoverse-2026
+    - src-p1103-sparktoro-zero-click-2024
+    - src-p1103-ahrefs-aio-ctr-2026
+    - src-p1103-chartmogul-saaspocalypse-2026
+    - src-p1103-ph-graveyard-2026
+    - src-p1104-menlo-enterprise-genai-2025
+    - src-p1106-openai-gpts-intro
+    - src-p1108-oa-acemoglu-restrepo-2018
+
+- id: mech-digital-ownership-erosion-sovereign-software-backlash
+  name: Digital Ownership Erosion Driving Regulatory Pushback and Local-First Resurgence
+  loop_polarity: threshold_phase_shift
+  source_rings:
+    - '2C'
+    - '3D'
+  target_rings:
+    - '2D'
+    - '3C'
+  linked_paper_ids:
+    - paper_8
+    - paper_9
+    - paper_10
+    - paper_11
+    - paper_12
+  mechanism_summary: >-
+    The historical shift from perpetual offline media (floppy/CD copies) to cloud-tethered subscriptions and
+    revocable account-locked game and creative licenses optimizes recurring vendor control and cash flow, but past
+    visible revocation shocks (always-online shutdowns, steep renewals, account bans) triggers statutory interventions
+    and renewed demand for local-first, open-weight, and perpetually owned software.
+  transmission_channel: >-
+    Vendor lock-in and unilateral revocability amplify user loss aversion and control-stress responses, shifting
+    marginal adopters and regulators toward digital-ownership disclosure mandates, open-core self-hosting, CRDT
+    local-first apps, and sovereign consumer-hardware runtimes.
+  quantified_elasticity_or_threshold: >-
+    View #80 v_software_survival_panel (n=296, 105 terminal deaths, pooledSoftwareSurvivalScore=null): one-way
+    cloud_revocable ratchet across launch epochs 8.33% (1948-1989) -> 39.36% (1990-2007) -> 67.86% (2008-2021) ->
+    85.71% (2022-2026; +77.38 pp / 10.29x), with 64/132 (48.48%) initially offline/OSS products migrating rightward vs.
+    0/126 cloud->offline reversals. Exogenous t=0 ownership S(20): init_offline_or_oss_perpetual 0.6733 (n=132) >
+    init_bundled_or_drm 0.5618 (n=38) > init_cloud_mobile_ai 0.4832 (n=126; Cox Efron HR=1.9418, p=0.0025).
+    User-utility survival: 0/10 natively playable terminal cloud_revocable games vs. 10/11 continued terminal OSS
+    lineages (8 forks + OpenJDK + CNCF), plus Valkey fork & Redis AGPLv3 return. Audited GAAP fish curves: Adobe
+    FY14 -65.0% OpInc -> FY25 $23.769B/$8.706B; Autodesk FY18 -$509.1M -> FY26 $7.206B/$1.578B; Broadcom/VMware +148%
+    FY24 OpInc; Unity -17.1% FY24 rev & Sep 2024 Runtime Fee cancellation. View #79 (31 events: 13 EULA/shutdown +
+    18 statutory/judicial, 0/31 other-*, 569 orgs): EC C(2026) 4110 / IP/26/1369 (1,294,188 ECI sigs) disclosure-without-
+    ownership ceiling, CA AB 2426, EU DCD 2019/770, UsedSoft vs. Vernor/ReDigi. Phase 11 (P11.05-P11.09 + W1-W3)
+    completes the sovereign-resurgence and archetype loop (post_ai_archetypes=9, 54 balanced analogs;
+    pooledSovereignResurgenceScore=null): 15 live local-first/open-core/sovereign-AI GitHub repos total 1,222,653
+    stars and 199,130 forks; 37signals documents >$10M 5-yr cloud exit plus ONCE Writebook; SMAA (N=969) ranks
+    open_core_protocol_runtime #1 in 40.35% of weights while 0 offline_perpetual analogs exist in regulated-liability,
+    transaction-rail, or human-trust archetypes; Roofline Q4 bounds cap consumer decode (M3 Ultra 50.0/43.2 tok/s vs
+    GB10 17.1 tok/s); AI-COGS and enterprise governance drive cloud reversions (Ollama Cloud $20/$100/$500, JetBrains
+    AI credits outside fallback, Canva Affinity account tether, Supabase Docker exclusions, n8n fair-code); and 31
+    Ring 2D pre-registered forecasts (v5-ring2d, 7 balanced resolved: meanBrier=0.219516, BSS=+0.103643) anchor
+    out-of-sample tests.
+  linked_blocker_ids:
+    - blk/liability-insurability-trust
+  favors_regime_ids:
+    - regime-c-multi-wave-scurves
+    - regime-d-physical-institutional-saturation
+  opposes_regime_ids:
+    - regime-a-fast-rsi
+  counter_mechanism_notes: >-
+    Cloud subscriptions deliver genuine offsetting value: continuous security patching, cross-device sync, zero
+    local-hardware CapEx, collaborative real-time editing, lower upfront entry prices, and hosted inference for
+    heavy models that exceed typical consumer devices. Frontier ECI 160+ holds 0 permissive/consumer models
+    (-16.17/-18.50 2026-Q4 gap) and ARC-AGI-3 drops -83.88 pp on open weights; Eighth Circuit vacatur of the FTC
+    Negative Option Rule, Colorado HB24-1121 scope limits, and EC C(2026) 4110 voluntary framing bound statutory
+    momentum. Structural backlash explanations remain academic analysis only and never financial or investment advice.
+  empirical_status: empirically_observed
+  source_ids:
+    - src-p1003-adobe-flash-eol-2020
+    - src-p1005-google-stadia-eol
+    - src-p1005-ubisoft-the-crew-wb
+    - src-p1005-valkey-lf-press
+    - src-p1005-redis-agpl-2025
+    - src-p1005-gog-preservation
+    - src-p1006-sec-adobe-10k-fy2025
+    - src-p1006-sec-autodesk-10k-fy2026
+    - src-p1006-sec-broadcom-10k-fy2025
+    - src-p1006-sec-unity-10k-fy2024
+    - src-p1006-oa-coase-1972-durability
+    - src-p1006-oa-shapiro-2011-crdt
+    - src-p1007-ec-skg-c2026-4110-pdf
+    - src-p1007-ca-ab2426-statute
+    - src-p1007-eu-dcd-2019-770-cellar
+    - src-p1007-cjeu-usedsoft-c128-11
+    - src-p1007-ca9-vernor-autodesk-2010
+    - src-p1009-oa-avelino-2019-abandonment
+    - src-p1105-ink-local-first
+    - src-p1105-37s-cloud-exit-10m
+    - src-p1105-once-writebook
+    - src-p1105-stephango-file-over-app
+    - src-p1105-jetbrains-ai-quotas
+    - src-p1105-canva-all-new-affinity
+    - src-p1105-gh-n8n
+    - src-p1105-gh-ollama
+    - src-p1105-ollama-cloud-models
+    - src-p1105-supabase-self-hosting
+    - src-p1105-fsl-template
+    - src-p1105-osi-osaid-1
+    - src-p1105-apple-m3-ultra
+    - src-p1105-nvidia-dgx-spark
+    - src-p1105-oa-williams-roofline-2009
+    - src-p1106-mcp-spec-2025
+    - src-p1109-co-hb24-1121-rtr
+    - src-p1109-ftc-negative-option-2024

@@ -1,0 +1,78 @@
+{
+  "round": 2,
+  "recorded_at": "2026-12-27T08:06:00.000Z",
+  "checks_run": [
+    "V01-ci-full",
+    "V02-offline-adapter-replay",
+    "V03-all-epistemic-inventories-zero-gap",
+    "V04-sqlite-integrity",
+    "V05-sql-views-and-fts5",
+    "V06-zero-orphan-source-md",
+    "V07-zero-broken-relative-links",
+    "V08-zero-encoding-and-control-chars",
+    "V09-sha-and-provenance-hygiene",
+    "V10-zero-unlinked-digests",
+    "V11-workspace-and-secret-hygiene",
+    "V12-fair-and-doc-version-sync",
+    "L4-adapter-schema-and-validator-edges",
+    "L5-adversarial-epistemic-and-statistical-stress"
+  ],
+  "lenses_run": [
+    "L4-adapter-schema-and-validator-edges",
+    "L5-adversarial-epistemic-and-statistical-stress"
+  ],
+  "defects_found_count": 5,
+  "defects": [
+    {
+      "id": "D1",
+      "severity": "HIGH",
+      "category": "ci_broken_fair_portability_guard",
+      "file": "content/audits/convergence-logs/phase-4-convergence.md",
+      "detail": "bun run ci failed (284 pass / 1 fail / 28,399 expect() calls, 85.53s): packages/cli/test/pipeline.test.ts:5331 FAIR portability guard flagged content/audits/convergence-logs/phase-4-convergence.md because Round 1 runner:record-round wrote local workstation user-home file:// URI literals into both phase-4-convergence.md and phase-4-convergence.json after R1 CI finished.",
+      "proposed_fix": "Scrub local workstation user-home file:// URI literals from content/audits/convergence-logs/phase-4-convergence.{md,json} (replace with <local-file-uri> prose), add portability validation inside packages/cli/src/phase-runner.ts (recordRedteamRound / renderConvergenceLogMarkdown) with a negative unit test in packages/cli/test/phase-runner.test.ts, extend packages/cli/test/pipeline.test.ts FAIR portability guard to also scan content/audits/convergence-logs/*.json, and run bun run ci again AFTER runner:record-round in Tick 2.",
+      "fixed": false,
+      "root_cause_fix": null
+    },
+    {
+      "id": "D2",
+      "severity": "MEDIUM",
+      "category": "provenance_arxiv_license_overclaim",
+      "file": "data/observations/sources.jsonl",
+      "detail": "Across 113 HTML-cached arxiv.org/abs/ papers in data/observations/sources.jsonl (all structured_digest_only), 45 rows mismatch the license declared inside their SHA-matched .cache/raw/ arXiv abstract HTML: 31 CC-BY-4.0 overclaims that are actually arXiv-Non-Exclusive-Distribution, 2 CC-BY-4.0 overclaims that are actually CC-BY-NC-SA-4.0 (src-arxiv-2305-17493, src-agentic-wasp-2504-18575), 5 CC-BY-4.0 rows that are actually CC-BY-SA-4.0 (src-arxiv-2402-00159, src-arxiv-2305-00118, src-arxiv-2406-07016, src-cbrn-arxiv-2407-10362-lab-bench, src-cbrn-arxiv-2306-03809-soice-mit), 1 CC-BY-4.0 row that is actually CC0-1.0 (src-align-arxiv-2511-02997-control-protocols), and 6 legacy arXiv-nonexclusive strings (3 actually arXiv-Non-Exclusive-Distribution, 3 actually CC-BY-4.0).",
+      "proposed_fix": "Deterministically reconcile license_spdx on all 45 mismatched arXiv rows in data/observations/sources.jsonl against SHA-matched cached arXiv abstract HTML (exact IDs enumerated in runs/phase_4_redteam_r2/plan.md), replay ring1b-cards and phase4-cards in strict mode: 'offline' to regenerate affected digest .md headers, and add a permanent cached-arXiv license-overclaim regression test in packages/cli/test/pipeline.test.ts forbidding PERMISSIVE_SNAPSHOT_LICENSES when cached HTML declares nonexclusive-distrib or by-nc.",
+      "fixed": false,
+      "root_cause_fix": null
+    },
+    {
+      "id": "D3",
+      "severity": "MEDIUM",
+      "category": "adapter_stagedfiles_and_enrichment_clobber",
+      "file": "packages/pipeline/src/adapters/model-cards.ts",
+      "detail": "Three L4 hygiene gaps: (1) packages/pipeline/src/adapters/model-cards.ts:1198,1435 omits diskSha !== nextSha pre-filtering and emits 842 redundant byte-identical stagedFiles on offline replay; (2) packages/pipeline/src/staging.ts:273-299 preserveCanonicalSourceEnrichments() fails to preserve canonical non-null content_sha256 when a replayed structured_digest_only row already carries non-null local_path and content_sha256: null; (3) Validator Pass 4h (packages/cli/src/validator.ts:803-839, shared-HF-repo split-identity guard) is the sole pass out of 33 (Pass 4a-4ag) without a dedicated negative unit test in packages/cli/test/pipeline.test.ts.",
+      "proposed_fix": "Add diskSha !== nextSha pre-filtering in model-cards.ts:1198,1435 (+ regression test verifying 0 stagedFiles on offline replay), add unconditional null-SHA preservation in preserveCanonicalSourceEnrichments() inside packages/pipeline/src/staging.ts (+ unit test in packages/pipeline/test/phase4-cards.test.ts), and add negative + quantized-derivative control unit tests for Validator Pass 4h in packages/cli/test/pipeline.test.ts.",
+      "fixed": false,
+      "root_cause_fix": null
+    },
+    {
+      "id": "D4",
+      "severity": "MEDIUM",
+      "category": "inventory_anti_hiding_guard_gap",
+      "file": "packages/cli/src/ring1b-inventory.ts",
+      "detail": "packages/cli/src/ring1b-inventory.ts:177-179 buckets every content_sha256 === null Ring 1B row into waf_blocked_403_no_bypass without checking latest cached .meta.json HTTP status for 404/410 (unlike phase4-inventory.ts:155,278-282 added in R1), and packages/cli/test/ring1b-inventory.test.ts lacks negative anti-cheating tests.",
+      "proposed_fix": "Export collectLatestCachedHttpStatusByUrl from packages/cli/src/phase4-inventory.ts, wire it into packages/cli/src/ring1b-inventory.ts with Ring1bInventoryOptions.extraMetaDirs flipping cached HTTP 404/410 -> unfilled_gap (dead_url_http_404 / dead_url_http_410), refactor packages/cli/test/ring1b-inventory.test.ts to single-DB beforeAll (30_000 ms timeout) with negative 404/410 and 403 control tests, and refresh bun run inventory:ring1b --write.",
+      "fixed": false,
+      "root_cause_fix": null
+    },
+    {
+      "id": "D5",
+      "severity": "LOW",
+      "category": "fair_doc_row_count_drift",
+      "file": "README.md",
+      "detail": "Stale 61,407 canonical row counts (live DB is 61,410 post-R1 PRISMA logs) and pre-R1 'Ready for Phase 4 Hostile Red-Team (R1/10)' status remain across 5 docs: README.md:5, SPEC.md:3, ROADMAP.md:434, content/models/README.md:4, and content/macro/supply-chain-country-geography.md:5.",
+      "proposed_fix": "Synchronize all 5 locations to the exact post-R2 live dist/views/summary.json canonical row count and current Phase 4 Red-Team status. Keep the 4 cross-ring duplicate-URL source pairs distinct after reconciling their licenses under D2.",
+      "fixed": false,
+      "root_cause_fix": null
+    }
+  ],
+  "notes": "Phase 4 Red-Team R2 Tick 1 audit executed all 12 mandatory vectors (V01-V12) plus 2 orthogonal rotating deep lenses (L4-adapter-schema-and-validator-edges, L5-adversarial-epistemic-and-statistical-stress; 14 checks total) read-only. Found 5 genuine defects (1 HIGH, 3 MEDIUM, 1 LOW); handed off to isolated Tick 2 Fixer with zero code/data/content edits."
+}

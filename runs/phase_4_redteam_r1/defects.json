@@ -1,0 +1,70 @@
+{
+  "round": 1,
+  "recorded_at": "2026-12-27T07:23:30.000Z",
+  "checks_run": [
+    "V01-ci-full",
+    "V02-offline-adapter-replay",
+    "V03-all-epistemic-inventories-zero-gap",
+    "V04-sqlite-integrity",
+    "V05-sql-views-and-fts5",
+    "V06-zero-orphan-source-md",
+    "V07-zero-broken-relative-links",
+    "V08-zero-encoding-and-control-chars",
+    "V09-sha-and-provenance-hygiene",
+    "V10-zero-unlinked-digests",
+    "V11-workspace-and-secret-hygiene",
+    "V12-fair-and-doc-version-sync",
+    "L1-raw-cache-and-primary-truth",
+    "L2-cross-ring-reconciliation-and-math",
+    "L3-temporal-legal-security-goldwater"
+  ],
+  "lenses_run": [
+    "L1-raw-cache-and-primary-truth",
+    "L2-cross-ring-reconciliation-and-math",
+    "L3-temporal-legal-security-goldwater"
+  ],
+  "defects_found_count": 4,
+  "defects": [
+    {
+      "id": "D1",
+      "severity": "HIGH",
+      "category": "ci_test_timeout",
+      "file": "packages/cli/test/phase4-inventory.test.ts",
+      "detail": "bun run ci failed (282 pass / 1 fail, 91.12s): 'anti-cheating negative test: unbacked synthetic SHA and bare-root URL flip cells to unfilled_gap' timed out at 6517.23ms (> 5000ms default) because both tests independently run full buildDatabase(REPO_ROOT, tmpDist).",
+      "proposed_fix": "Build the SQLite database once in beforeAll (clean up in afterAll), clone only the .sqlite file for the isolated negative tamper test (zero assertions weakened), and set explicit 30_000 ms timeout on both tests.",
+      "fixed": false,
+      "root_cause_fix": null
+    },
+    {
+      "id": "D2",
+      "severity": "HIGH",
+      "category": "adapter_offline_replay_drift",
+      "file": "data/registries/models-tier2.jsonl",
+      "detail": "Offline replay across 41 zero-auth adapters showed 40/41 at 0 diff / 0 file drift, while epoch-models reported updated: 6 on models_tier2.org_id (other-academic -> eth-zurich: dit-xl-2-plus-cads, pg-swgan; columbia-university: ferret-13b, dropout-lstm-plus-noise-bernoulli-wt2; chinese-academy-of-sciences: zidong-taichu, senet-imagenet) after Phase 4 expanded data/registries/orgs.yaml.",
+      "proposed_fix": "Replay and merge epoch-models --offline so org_id re-attributes cleanly while preserving canonical model IDs (keeping the 1 evals FK row on other-academic/senet-imagenet intact), refresh bun run inventory:models --write, and lock epoch-models 0-diff offline replay in a unit test.",
+      "fixed": false,
+      "root_cause_fix": null
+    },
+    {
+      "id": "D3",
+      "severity": "MEDIUM",
+      "category": "provenance_mislabeled_waf_403",
+      "file": "data/observations/sources.jsonl",
+      "detail": "Clean live GET audit of 42 non-CourtListener/non-YouTube null-SHA sources revealed 4 rows mislabeled waf_blocked_403_no_bypass that return genuine HTTP 200 primaries: src-counterpoint-dram-hbm-share-2026 (stored 404 -> live 200 at https://counterpointresearch.com/en/insights/global-dram-and-hbm-market-share, 317203B), src-pwc-digital-gateway-2026 (stored 403 '404 Redirect Page' -> live 200 at https://www.pwcva.gov/department/planning-office/pw-digital-gateway, 582071B), src-adept-update-blog-2024 (live 200, 19328B HTML), and Ring 1B src-e2-academic-publisher-deals-wiley-tf-2024-2025 (live 200, 168827B %PDF-). packages/cli/src/phase4-inventory.ts:224 assigns all non-deferred null-SHA rows to waf_blocked_403_no_bypass without checking cached .meta.json for HTTP 404/410.",
+      "proposed_fix": "Upgrade the 2 moved URLs (and remove false WAF-403 title suffixes) in data/observations/sources.jsonl and PHASE4_URL_UPGRADES in packages/pipeline/src/adapters/phase4-cards.ts, live-capture and SHA-256 hash all 4 HTTP-200 primaries (zero bypass; keep genuine WAF/JS-challenge hosts null), regenerate their 4 local digests, update packages/cli/src/phase4-inventory.ts so cached .meta.json HTTP 404/410 flips sha256_integrity to unfilled_gap (+ negative unit test), refresh inventory:phase4 --write (43->40 WAF-403) and inventory:ring1b --write (17->16 WAF-403), and sync affected dossier/doc references.",
+      "fixed": false,
+      "root_cause_fix": null
+    },
+    {
+      "id": "D4",
+      "severity": "MEDIUM",
+      "category": "fair_portability_local_file_uris",
+      "file": "ROADMAP.md",
+      "detail": "107 hardcoded workstation <local-file-uri>/... URIs appear across ROADMAP.md (105) and content/macro/fred-bls-macro-labor-and-investment-2026.md:167 (2), degrading FAIR portability across GitHub and Zenodo releases even though 0 relative links are broken.",
+      "proposed_fix": "Convert the 2 links in content/macro/fred-bls-macro-labor-and-investment-2026.md:167 to ../../packages/... and all 105 links in ROADMAP.md to ./... repo-relative links, confirm 0 broken relative links, and add a permanent regression test rejecting local-user or local-home file URIs in content/**/*.md and public root docs (README.md, SPEC.md, ROADMAP.md, ATTRIBUTION.md). Leave SHA-locked verbatim third-party open-card content/sources/open-cards/meta-ai-muse-glimmer-30b.md untouched.",
+      "fixed": false,
+      "root_cause_fix": null
+    }
+  ],
+  "notes": "Phase 4 Red-Team R1 audit (V01-V12 + rotating deep lenses L1/L2/L3; 15 checks total) found 4 defects (2 HIGH, 2 MEDIUM, 0 LOW). Handed off cleanly to fresh isolated Tick 2 Fixer; L4 and L5 remain orthogonal for Round 2."
+}

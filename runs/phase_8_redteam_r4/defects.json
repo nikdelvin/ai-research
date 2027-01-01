@@ -1,0 +1,68 @@
+{
+  "round": 4,
+  "recorded_at": "2026-12-29T22:16:00.000Z",
+  "checks_run": [
+    "V01-ci-full",
+    "V02-offline-adapter-replay",
+    "V03-all-epistemic-inventories-zero-gap",
+    "V04-sqlite-integrity",
+    "V05-sql-views-and-fts5",
+    "V06-zero-orphan-source-md",
+    "V07-zero-broken-relative-links",
+    "V08-zero-encoding-and-control-chars",
+    "V09-sha-and-provenance-hygiene",
+    "V10-zero-unlinked-digests",
+    "V11-workspace-and-secret-hygiene",
+    "V12-fair-and-doc-version-sync",
+    "L4-adapter-schema-and-validator-edges",
+    "L5-adversarial-epistemic-and-statistical-stress"
+  ],
+  "lenses_run": [
+    "L4-adapter-schema-and-validator-edges",
+    "L5-adversarial-epistemic-and-statistical-stress"
+  ],
+  "defects_found_count": 4,
+  "defects": [
+    {
+      "id": "D1",
+      "severity": "MEDIUM",
+      "category": "metaculus_ssr_parser_drops_resolution_beyond_2500_chars",
+      "file": "packages/pipeline/src/adapters/cognition-forecasts.ts",
+      "detail": "parseMetaculusSsrSummary() (packages/pipeline/src/adapters/cognition-forecasts.ts:644-663) slices only normalized.slice(qIdx, qIdx + 2500) from \"id\":<questionId>, and matches only quoted strings via /\"resolution\":\"([^\"]+)\"/. Across 5/5 (100%) real cached Phase 8 Metaculus SSR HTML pages (.cache/raw/metaculus-ssr/2026-12-29/), \"resolution\": occurs outside the 2,500-char slice (+2,801 on #23937, +2,967 on #4319, +3,009 on #372, +3,128 on #2955, +3,537 on #9551; recency_weighted starts at +3,990 to +9,281). Consequently, on resolved #9551 (metaculus-9551-95601051.html), \"resolution\":\"2024-01-28T12:00:00+00:00\" at +3,537 silently returns resolution: null. Numeric JSON resolutions are also ignored despite the string | number | null contract. Masked because packages/pipeline/test/cognition-forecasts.test.ts:58 placed \"resolution\":null ~100 chars after \"id\":.",
+      "proposed_fix": "Keep created_at and title on qSlice = normalized.slice(qIdx, qIdx + 2500), scan resolution over normalized.slice(qIdx, bestBlockStart > qIdx ? Math.min(bestBlockStart, qIdx + 12_000) : qIdx + 12_000), parse literal null -> null, quoted non-\"null\" string -> string, and finite JSON number -> number; verify live cached HTML replay returns '2024-01-28T12:00:00+00:00' on #9551 and null on #2955/#23937/#372/#4319 with 0-diff offline replay; add unit tests in packages/pipeline/test/cognition-forecasts.test.ts covering offset +3,500 date string, numeric resolution, and offset +3,100 null.",
+      "fixed": false,
+      "root_cause_fix": null
+    },
+    {
+      "id": "D2",
+      "severity": "MEDIUM",
+      "category": "pass4be_brain_subsystems_latency_and_zero_power_validator_bypass",
+      "file": "packages/cli/src/validator.ts",
+      "detail": "phase8-inventory.ts:524-547 flags unfilled_gap on any brain_subsystems row with partial/null latency (processing_latency_ms_low === null || processing_latency_ms_high === null) or metabolic_power_share_pct_est <= 0, yet BrainSubsystemSpecSchema (packages/schema/src/cognition.ts:51-54) permits nullable latency and .min(0) power share, and Pass 4be (packages/cli/src/validator.ts:11436-11509) omits both checks. Mutating a subsystem to partial latency (low=20, high=null), both-null latency, or metabolic_power_share_pct_est=0 passes validateDataset() (ok=true, 0 errors) while nulling v_brain_subsystems.processing_latency_ms_mid and silently dropping it from onsetVsLatencyLogLog (packages/cli/src/cognition-analysis.ts:569). All 12/12 live canonical rows are clean (nullLat=[], zeroPower=[]).",
+      "proposed_fix": "Tighten Pass 4be (packages/cli/src/validator.ts:11436-11500) to require finite positive ordered latency bounds (typeof latLow === 'number' && typeof latHigh === 'number' && Number.isFinite(latLow) && Number.isFinite(latHigh) && latLow > 0 && latLow <= latHigh) and strictly positive metabolic_power_share_pct_est when non-null (typeof power === 'number' && (power <= 0 || power > 100)); add negative regression tests in packages/cli/test/pipeline.test.ts locking partial latency, both-null latency, and zero power share.",
+      "fixed": false,
+      "root_cause_fix": null
+    },
+    {
+      "id": "D3",
+      "severity": "MEDIUM",
+      "category": "pass4bj_cognition_forecasts_four_way_validator_bypass",
+      "file": "packages/cli/src/validator.ts",
+      "detail": "phase8-inventory.ts:728-815 enforces four Ring 3C cognitive_bandwidth_and_bci forecast invariants skipped by validateDataset() (Pass 4aw L4327-4372 + Pass 4bj L13286-13435): (a) WAF-403 src-p806-mc-4966-neuralink-fda is not banned on cognitive_bandwidth_and_bci forecasts; (b) Pass 4bj applies strict low < p < high only to r3cPrereg, allowing partial one-sided (low=0.2, high=null) or degenerate (low=p=high) bands on r3cExternal; (c) Pass 4aw never rejects non-null issuer_org_id on ai_research_preregistered; and (d) Pass 4bj enforces linked_blocker_ids.length >= 1 & linked_regime_ids.length >= 1 only on r3cPrereg, skipping r3cExternal. All 27/27 live canonical rows are clean (has4966=[], preregWithIssuer=[], extPartialBand=[], extBadStrictBand=[], extMissingLinks=[]; only #2955 and #9551 carry honest (null, null) bands).",
+      "proposed_fix": "Tighten Pass 4bj (packages/cli/src/validator.ts:13328-13435) across all ring3cForecasts to: (a) reject source_id === 'src-p806-mc-4966-neuralink-fda'; (b) reject non-null issuer_org_id on ai_research_preregistered; (c) enforce linked_blocker_ids.length >= 1 & linked_regime_ids.length >= 1 on r3cExternal; and (d) enforce symmetric non-partial bands (pLow === null) === (pHigh === null) and strict pLow < pMid && pMid < pHigh whenever present on r3cExternal (allowing (null, null) solely on forecaster_type === 'metaculus_community'); add negative regression tests in packages/cli/test/pipeline.test.ts locking all 4 failure modes.",
+      "fixed": false,
+      "root_cause_fix": null
+    },
+    {
+      "id": "D4",
+      "severity": "LOW",
+      "category": "pass4bk_and_phase8_inventory_hub_url_parity_vs_staging",
+      "file": "packages/cli/src/validator.ts",
+      "detail": "Round 2 D4 upgraded packages/pipeline/src/staging.ts:371-373 (isGenericHubPath) to reject '', '/', '/press', '/press/', '/investors', and '/investors/' case-insensitively, yet Pass 4bk (packages/cli/src/validator.ts:13815) and isBareRootUrl() (packages/cli/src/phase8-inventory.ts:108-115) still check only case-sensitive pathname === '/' || pathname === '/press/' || pathname === '/investors/', allowing /press, /investors, /PRESS/, and /INVESTORS/ to bypass both validateDataset() and inventory:phase8.",
+      "proposed_fix": "Normalize pathname.trim().toLowerCase() against new Set(['', '/', '/press', '/press/', '/investors', '/investors/']) in both packages/cli/src/validator.ts:13815 (Pass 4bk) and packages/cli/src/phase8-inventory.ts:108-115 (isBareRootUrl); add negative regression tests in packages/cli/test/pipeline.test.ts and packages/cli/test/phase8-inventory.test.ts confirming /press, /PRESS/, and /investors hard-fail.",
+      "fixed": false,
+      "root_cause_fix": null
+    }
+  ],
+  "notes": "Phase 8 Red-Team R4 Tick 1 read-only audit (V01-V12 + strictly orthogonal L4-adapter-schema-and-validator-edges and L5-adversarial-epistemic-and-statistical-stress; 14 checks total) passed full bun run ci (tsc 0 errors, biome 227 files 0 errors / 0 warnings / 0 infos, 549 pass / 0 fail / 101,300 expect() across 96 files in 242.48s, validate 82,519 rows across 57/59 tables / 0 errors, 29,254 FTS5 rows, 70 SQL / 71 JSON views, 57 Parquet files = 5,315,793 B), 62/62 offline zero-auth adapter replays (0-diff/0-staged), 7/7 zero-gap epistemic inventories w/ 100% disk MD parity, 57/57 Parquet round-trip, exact Student-t Simpson parity (<3.2e-14), geometric-mean onset sensitivity, and V04-V12. Uncovered 4 genuine defects (0 HIGH, 3 MEDIUM, 1 LOW: D1 parseMetaculusSsrSummary resolution truncated past 2,500B on 5/5 real HTMLs incl. #9551, D2 Pass 4be latency & zero-power validator bypass, D3 Pass 4bj 4-way cognition_forecasts validator bypass, D4 Pass 4bk & phase8-inventory generic hub URL case/slash parity vs staging.ts). Handed off cleanly to isolated Tick 2 Fixer; runner:record-round intentionally NOT called in Tick 1."
+}

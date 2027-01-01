@@ -8,56 +8,274 @@
   upstream_dependency_ids: []
   top_country_concentration_pct: 80
   lead_time_to_diversify_years: 6
+  lead_time_years_low: 4
+  lead_time_years_high: 10
   estimated_global_halt_months_if_failed: 12
+  halt_months_low: 6
+  halt_months_high: 24
   kinetic_or_embargo_risk_level: medium
-  natural_hazard_and_climate_risk: "Single-town extreme weather and flooding exposure; Hurricane Helene (Sept 2024) temporarily halted mining and rail transport in Spruce Pine."
-  engineering_defense_and_resilience: "Strategic crucible stockpiles (~3-6 months at wafer makers), rapid flood restoration, and slow qualification of synthetic quartz alternatives."
-  notes: "Melting polysilicon into 300mm monocrystalline semiconductor wafers requires ultra-pure quartz crucibles sourced overwhelmingly from one Appalachian deposit."
+  natural_hazard_risk_level: high
+  primary_hazard_types: [extreme_weather_flood, industrial_fire_grid]
+  natural_hazard_and_climate_risk: "Single-town Appalachian extreme weather and flooding exposure; Hurricane Helene (NOAA NHC AL092024, Sep 26, 2024) halted Spruce Pine mining (two-tier disruption: ~0.5-1 mo operational halt in 2024 with Sibelco restarting Oct 10 and The Quartz Corp phased return Oct 23, zero reported downstream wafer halts, vs. 6-24 mo catastrophic global wafer halt if prolonged flooding/loss depletes downstream crucible buffers)."
+  engineering_defense_and_resilience: "Strategic crucible and HPQ feedstock stockpiles (~3-6 mo at wafer makers and TQC European depots), rapid road/water/power restoration, and ongoing qualification of synthetic fused quartz alternatives (higher cost, purity/bubble parity still maturing)."
+  annual_capacity_ceiling: "Single geological deposit (Spruce Pine alaskite pegmatite, Mitchell County, NC) supplying ~80%+ of global ultra-high-purity quartz sand for semiconductor Czochralski crucibles, operated by European-owned duopoly SCR-Sibelco NV (BE, private/family-controlled) and The Quartz Corp (NO, Imerys/Norsk Mineral JV founded 2011; Drag, Norway refining)."
+  key_sites:
+    - "Spruce Pine, Mitchell County, NC, US (SCR-Sibelco NV & The Quartz Corp alaskite pegmatite mines & beneficiation plants)"
+    - "Drag, Nordland, NO (The Quartz Corp high-purity quartz chemical refining facility)"
+  sub_tier_dependencies:
+    - "Appalachian rail/highway freight corridors & municipal power/water grids damaged during Hurricane Helene (Sep 2024)"
+    - "HF/HCl acid-leaching and thermal-purification consumables for sub-ppm boron/phosphorus removal"
+    - "Single-use high-purity fused quartz crucible fabricators feeding Shin-Etsu & SUMCO 300mm ingot pullers (P4.06)"
+  primary_source_ids:
+    - src-sibelco-helene-spruce-pine-2024
+    - src-tqc-spruce-pine-reopen-2024
+    - src-noaa-nhc-helene-tcr-2024
+  last_audited_at: "2026-12-26"
+  primary_transport_mode: ocean_heavy_bulk
+  maritime_corridors: [trans_atlantic, north_sea_english_channel, trans_pacific, panama_canal]
+  key_ports_and_airports:
+    - "Port of Savannah, GA & Port of Charleston, SC (US — container/bulk HPQ sand export)"
+    - "Port of Drag / Narvik (NO — TQC refining import/export)"
+    - "Ports of Yokohama & Tokyo / Imari (JP — crucible feedstock import)"
+  reshoring_programs:
+    - "Synthetic fused-quartz crucible R&D (Heraeus, Shin-Etsu, Tosoh — pilot/qualification stage)"
+    - "European HPQ feedstock & wafer-maker crucible buffer depots (~3-6 mo)"
+  notes: "Two-tier disruption model grounded in Hurricane Helene (Sep 26 -> Oct 10 Sibelco / Oct 23 TQC phased restart = ~0.5-1 mo with zero reported downstream wafer shortage due to European feedstock buffers) vs. prolonged structural mine loss (6/12/24 mo global halt; 4/6/10 yr diversification). Foreign ownership quirk: both operators of the US deposit are European-domiciled (Sibelco BE, TQC NO). Counter-evidence: synthetic quartz crucibles (e.g., Heraeus/Shin-Etsu/Tosoh R&D) and rapid 2-week Helene restart refute naive single-storm collapse claims."
+  china_parallel_status: lagging_1_to_3_gen
+  china_domestic_champions:
+    - "Jiangsu Pacific Quartz"
+    - "Synthetic quartz crucible R&D institutes"
+  china_gap_vs_frontier_years_low: 2
+  china_gap_vs_frontier_years_high: 5
+  china_parallel_assessment: "Domestic quartz makers supply solar-grade and mature-node semiconductor crucibles, but <5nm Czochralski inner-layer ultra-low-bubble/sub-ppm purity parity with Spruce Pine alaskite sand remains unverified in HVM."
+  china_parallel_source_ids:
+    - src-p704-uscc-2026-ch8-silicon-sovereignty
+    - src-p704-uscc-2025-ch6-innovation-flywheels
+  usgs_mineral_audit_edition: "MCS2026"
+  usgs_mine_top_country_iso2: null
+  usgs_mine_top_share_pct: null
+  usgs_mine_hhi_0_to_10000: null
+  usgs_refining_top_country_iso2: null
+  usgs_refining_top_share_pct: null
+  usgs_refining_hhi_0_to_10000: null
+  usgs_us_net_import_reliance_label: "NA (US salient only; no world table)"
+  usgs_mineral_audit_summary: "USGS MCS 2026 Ground high-purity quartz reports US salient statistics only (Sold or used 100,000 t in 2025e, unit value USD 500-12,000/t, Net import reliance NA) with zero world country production table; mine/refining shares and HHI are kept honest null rather than substituting non-USGS estimates."
+  usgs_mineral_source_ids:
+    - src-p705-usgs-mcs2026-commodities-csv
+    - src-p705-usgs-mcs2026-t7-salient
+    - src-p705-usgs-mcs2026-fig2-reliance
+    - src-p705-usgs-mcs2026-t4-export-ctrl
 
 - id: gallium-germanium
   name: "Gallium, Germanium, Rare Earths, and Semiconductor Neon/Helium"
   category: critical_mineral
   country_iso2s: [CN, UA, US, QA]
-  dominant_geography: "China (Gallium ~98% / Germanium ~60-80% / Rare Earth Refining)"
+  dominant_geography: "China (Gallium 99% / Germanium leading refiner / Rare Earth Mine 69%) & US/Qatar (Helium)"
   key_monopoly_companies: ["China state-affiliated refiners", "Air Liquide", "Linde"]
   upstream_dependency_ids: []
   top_country_concentration_pct: 85
   lead_time_to_diversify_years: 5
+  lead_time_years_low: 3
+  lead_time_years_high: 9
   estimated_global_halt_months_if_failed: 9
+  halt_months_low: 6
+  halt_months_high: 18
   kinetic_or_embargo_risk_level: high
-  natural_hazard_and_climate_risk: "Refining pollution/water rules and geopolitical trade route disruptions (Black Sea neon shock in 2022 after Ukraine invasion)."
-  engineering_defense_and_resilience: "Gas recycling systems inside EUV/DUV fabs, strategic stockpiling, and allied refining buildout."
-  notes: "Essential for compound semiconductors, power electronics, optical transceivers, and lithography excimer lasers; primary lever of Chinese retaliatory export controls."
+  natural_hazard_risk_level: medium
+  primary_hazard_types: [drought_water_stress, industrial_fire_grid]
+  natural_hazard_and_climate_risk: "Refining pollution/water rules, Chinese export licensing & temporary bans (Aug 2023 Ga/Ge controls; Dec 2024 US ban suspended 1 yr Nov 2025; Apr/Oct 2025 heavy-REE controls), and geopolitical trade route disruptions (Black Sea neon shock in 2022 after Ukraine invasion)."
+  engineering_defense_and_resilience: "Gas recycling systems inside EUV/DUV fabs, strategic stockpiling, Linde/Air Liquide non-Ukrainian ASU neon expansion, and allied Ga/Ge recovery from bauxite/zinc refineries (US DOE/DoW DPA Title III)."
+  annual_capacity_ceiling: "USGS MCS 2026 disaggregated ceilings: (1) Primary low-purity gallium 900,000 kg (2025e; world capacity ~1.7M kg): China 900,000 kg (~99% share; 1.6M kg capacity), Russia 6,000 kg, Japan 3,000 kg, US 0 kg since 1987 (100% net import reliance; metal unit value $439->$580/kg). (2) Germanium: zero US primary refinery; China export ban cut US metal imports -67% (21,000->7,000 kg) & China Jan-Sep exports 36,656 (2023)->7,520 kg (2025); EU min-99.999% price doubled $1,991->$4,100/kg (peaked $5,380/kg Oct 2025). (3) Rare earths: 390,000 t REO mine (2025e: China 270,000 t / 69.2%, US 51,000 t / 13.1%; US compounds/metals import reliance 67% vs. >95% 2021-22). (4) Helium 190M m3 (2025e: US 81M m3 net exporter, Qatar 63M m3, Russia 18M m3); Neon ~800M L (US 110M L, 52% import reliance; Kr 93%, Xe 98%). Linde FY25 10-K: $33,986M sales (Americas $15,208M, EMEA $8,549M, APAC $6,661M); Air Liquide Electronics ~16% of Gas & Services."
+  key_sites:
+    - "Guangxi / Shandong / Henan, CN (Bayer-alumina gallium byproduct extraction)"
+    - "Yunnan / Inner Mongolia, CN (zinc/lignite germanium refining)"
+    - "Baotou (Inner Mongolia) & Ganzhou (Jiangxi), CN (light & heavy rare-earth separation)"
+    - "Ras Laffan, QA & Texas / Kansas / Wyoming / Beaumont cavern, US (Grade-A helium hubs)"
+    - "US / EU / JP / KR air separation units (Linde plc, IE domicile; Air Liquide S.A., FR) & legacy Mariupol/Odesa, UA neon baseline"
+    - "Louisiana / Texas, US ($29.9M DPA Title III Ga/Sc demo) & St. George, UT / Quapaw, OK (Ge wafer/fiber processing)"
+  sub_tier_dependencies:
+    - "Bauxite-to-alumina Bayer liquor circuits (~50 ppm Ga) & zinc/lignite smelting flue dust (Ge)"
+    - "Large cryogenic Air Separation Units (ASUs) tied to steelmaking/semiconductor oxygen demand (Ne/Kr/Xe)"
+    - "Chinese export-license customs approvals (MOFCOM Aug 2023 Ga/Ge; Apr 2025 heavy-REE Sm/Gd/Tb/Dy/Lu/Sc/Y)"
+  primary_source_ids:
+    - src-usgs-mcs2026-gallium
+    - src-usgs-mcs2026-germanium
+    - src-usgs-mcs2026-rare-earths
+    - src-usgs-mcs2026-helium
+    - src-linde-10k-fy2025
+    - src-air-liquide-fy2025-results
+  last_audited_at: "2026-12-26"
+  primary_transport_mode: hybrid_air_sea
+  maritime_corridors: [south_china_sea, malacca_strait, hormuz_arabian_sea, black_sea_bosphorus, trans_pacific]
+  key_ports_and_airports:
+    - "Shanghai Pudong (PVG) & Shenzhen (SZX) air cargo (high-purity Ga/Ge wafers & ingots)"
+    - "Ports of Qingdao, Tianjin & Shanghai (CN — rare-earth & bulk mineral exports)"
+    - "Ras Laffan Port (QA — liquid helium ISO tank exports via Hormuz/Malacca)"
+    - "Port of Houston (US) & Ports of Rotterdam (NL) / Busan (KR)"
+  reshoring_programs:
+    - "US DoW DPA Title III $29.9M Louisiana Ga/Sc recovery demo & DOE $6M Ga R&D / $1B critical-minerals initiative (2025)"
+    - "Allied Ga recovery projects announced in Australia, Canada, Greece, Kazakhstan & South Korea"
+    - "EU Critical Raw Materials Act (2024: 10% extraction / 40% processing / 25% recycling 2030 targets)"
+    - "Post-2022 non-Ukrainian ASU neon expansion & closed-loop excimer-laser gas recycling"
+  notes: "Composite material/gas node audited against USGS MCS 2026 PDFs. Separates China-concentrated Ga (~99% primary)/Ge (price doubled $1,991->$4,100/kg)/heavy-REEs from US-net-exporter helium (81M m3 + Qatar 63M m3) and diversified neon. Counter-evidence: 2022 Ukraine neon shock resolved without global fab halts via recycling and new non-Ukrainian ASUs; Nov 2025 1-yr suspension of China's Dec 2024 US Ga/Ge ban eased immediate panic (while Apr 2025 heavy-REE controls remain active)."
+  china_parallel_status: china_dominant_exporter
+  china_domestic_champions:
+    - "Chinalco (gallium byproduct)"
+    - "China Rare Earth Group"
+    - "China Northern Rare Earth"
+  china_gap_vs_frontier_years_low: 0
+  china_gap_vs_frontier_years_high: 0
+  china_parallel_assessment: "Upstream reverse-leverage stronghold: USCC 2026 Ch. 8 confirms China controls dominant global refining/processing of gallium, germanium, and critical rare earths, using licensing regimes as asymmetric counter-leverage to allied silicon controls."
+  china_parallel_source_ids:
+    - src-p704-uscc-2026-ch8-silicon-sovereignty
+    - src-p704-uscc-2025-ch6-innovation-flywheels
+  usgs_mineral_audit_edition: "MCS2026"
+  usgs_mine_top_country_iso2: null
+  usgs_mine_top_share_pct: null
+  usgs_mine_hhi_0_to_10000: null
+  usgs_refining_top_country_iso2: "CN"
+  usgs_refining_top_share_pct: 99.01
+  usgs_refining_hhi_0_to_10000: 9804
+  usgs_us_net_import_reliance_label: "100% (Gallium); >50% (Germanium); 67% (REO)"
+  usgs_mineral_audit_summary: "USGS MCS 2026 (2025e) Gallium primary byproduct refining: China 900,000 kg, Russia 6,000 kg, Japan 3,000 kg; named sum 909,000 kg exceeds rounded World total 900,000 kg, so denom=max(world,named)=909,000 kg yields CN 99.01% / lower-bound HHI 9804. Germanium has no MCS2026 world country table (>50% US net import reliance); Helium 2025e (190M m3): US 81M m3 (42.63%, net exporter), Qatar 63M m3 (33.16%)."
+  usgs_mineral_source_ids:
+    - src-p705-usgs-mcs2026-commodities-csv
+    - src-p705-usgs-mcs2026-t7-salient
+    - src-p705-usgs-mcs2026-fig2-reliance
+    - src-p705-usgs-mcs2026-t4-export-ctrl
 
 - id: copper-supply
   name: "Refined Copper for Grid Expansion and Data-Center Power Distribution"
   category: critical_mineral
   country_iso2s: [CL, PE, CN]
-  dominant_geography: "Chile & Peru (Mining) / China (Refining ~45%)"
+  dominant_geography: "Chile (23.0%) & Peru (11.7%) Mining / China (48.3% 2025e Refining)"
   key_monopoly_companies: ["Codelco", "Freeport-McMoRan", "BHP", "Jiangxi Copper"]
   upstream_dependency_ids: []
   top_country_concentration_pct: 45
   lead_time_to_diversify_years: 12
+  lead_time_years_low: 8
+  lead_time_years_high: 18
   estimated_global_halt_months_if_failed: 18
+  halt_months_low: 12
+  halt_months_high: 30
   kinetic_or_embargo_risk_level: medium
-  natural_hazard_and_climate_risk: "Andean seismicity, severe drought in Chilean Atacama mining regions, and long environmental permitting cycles."
-  engineering_defense_and_resilience: "Desalinated water pipelines for mines, aluminum substitution in overhead transmission lines, and urban scrap recycling."
-  notes: "New copper mines require 10-15 years from discovery to production; gigawatt AI data centers compete directly with global grid electrification and EVs."
+  natural_hazard_risk_level: high
+  primary_hazard_types: [seismic_tsunami, drought_water_stress, industrial_fire_grid]
+  natural_hazard_and_climate_risk: "Andean seismicity, severe drought in Chilean Atacama mining regions, smelter industrial accidents (PTFI Grasberg Sep 2025 mud rush / Oct 2024 smelter fire), and 10-15 yr permitting cycles."
+  engineering_defense_and_resilience: "Desalinated seawater pipelines for Atacama mines, aluminum substitution in overhead transmission lines, Indonesian downstream smelting (Manyar), and urban scrap recycling (~30% of US copper supply)."
+  annual_capacity_ceiling: "USGS MCS 2026 (2025e): World mine production 23,000 kt (Chile 5,300 kt / 23.0%, DRC 3,200 kt / 13.9%, Peru 2,700 kt / 11.7%, China 1,800 kt / 7.8%, Russia 1,300 kt, US 1,000 kt / 4.3%; 980,000 kt global reserves). World refinery production 29,000 kt (China 14,000 kt / 48.3% [2024: 12,400 kt / 44.9%], DRC 2,800 kt, Chile 1,700 kt, Japan 1,400 kt, Russia 950 kt, US 850 kt, KR 610 kt, DE 610 kt, PE 340 kt). Added to US Final 2025 Critical Minerals List (Nov 7, 2025, 90 FR 50494); US net import reliance jumped 45%->57% in 2025 (COMEX avg record $4.80/lb). Audited miners/smelters: BHP FY26 20-F (Jun 30, 2026) 1,953 kt Cu (Escondida 1,261 kt, $5.74/lb realized, $18.19B Cu EBITDA); FCX FY25 10-K $25,915M rev (9M 2026 $20,809M, $4.5B CapEx, Cerro Verde PE + El Abra CL + Grasberg ID); Codelco 2025 1.44M t total; Jiangxi Copper ~2.38M t cathode (2025, Guixi mega-smelter)."
+  key_sites:
+    - "Escondida, Chuquicamata, El Teniente, Collahuasi & El Abra, CL (Atacama/Andean mining belt)"
+    - "Cerro Verde (Arequipa), Las Bambas & Antamina, PE (southern/central Andean copper mines)"
+    - "Guixi (Jiangxi Copper), Shandong, Zhejiang & Anhui, CN (48.3% global refining hub)"
+    - "Morenci, AZ & El Paso, TX refinery, US (~70% of US mine output in Arizona; 2 primary US smelters)"
+    - "Grasberg / Manyar smelter (Eastern Java), ID (Freeport-McMoRan PTFI downstreaming)"
+  sub_tier_dependencies:
+    - "Atacama seawater desalination plants, high-altitude pipelines & Andean HV power lines"
+    - "Handymax/Supramax bulk concentrate ocean carriers & Panamax/Capesize port loading terminals"
+    - "Chinese coastal smelting & electro-refining capacity (2x-4x higher throughput than US/EU/JP)"
+    - "Sulfuric acid byproduct handling & high-voltage copper winding-rod mills for transformers/data centers"
+  primary_source_ids:
+    - src-usgs-mcs2026-copper
+    - src-fcx-10k-fy2025
+    - src-fcx-10q-q3-2026
+    - src-bhp-20f-fy2026
+    - src-codelco-annual-report-2025
+  last_audited_at: "2026-12-26"
+  primary_transport_mode: ocean_heavy_bulk
+  maritime_corridors: [trans_pacific, east_china_sea_korea_strait, panama_canal, suez_red_sea]
+  key_ports_and_airports:
+    - "Ports of Antofagasta, Mejillones & Coloso (Escondida), CL (concentrate & cathode exports)"
+    - "Ports of Callao & Matarani, PE (Cerro Verde / Antamina / Las Bambas exports)"
+    - "Ports of Qingdao, Ningbo-Zhoushan & Shanghai, CN (primary concentrate import gateways)"
+  reshoring_programs:
+    - "US Final 2025 Critical Minerals List designation for copper (Nov 7, 2025; new AZ mines & GA/KY secondary plants)"
+    - "EU Critical Raw Materials Act (2024: 10% mining / 40% refining / 25% recycling 2030 targets)"
+    - "Indonesia Grasberg / Manyar copper smelter downstreaming (PTFI first cathode Jul 2025)"
+    - "Chile/Peru brownfield concentrator & desalination extensions (BHP Escondida 230-270 ktpa CY31-32)"
+  notes: "Strictly separates mining (Chile 23.0% + DRC 13.9% + Peru 11.7% in 2025e) from smelting/refining (China 48.3% 2025e vs. 44.9% 2024 — retaining canonical top_country_concentration_pct=45 as baseline 2024 floor while documenting 2025e rise to 48.3%). Counter-evidence: copper scrap supplies ~30% of US demand, aluminum substitutes in HV overhead transmission lines, and fiber replaces copper in telecom links. Fiscal calendars differ: BHP Jun 30 vs. FCX/Codelco/Jiangxi Dec 31."
+  china_parallel_status: china_dominant_exporter
+  china_domestic_champions:
+    - "Jiangxi Copper"
+    - "Tongling Nonferrous"
+  china_gap_vs_frontier_years_low: 0
+  china_gap_vs_frontier_years_high: 0
+  china_parallel_assessment: "Midstream smelting and electro-refining dominance (~48.3% global refined output in 2025e) despite import reliance on Andean/DRC concentrates; positions China as cost-setting hub for grid transformers, cooling plates, and power distribution."
+  china_parallel_source_ids:
+    - src-p704-uscc-2025-ch6-innovation-flywheels
+  usgs_mineral_audit_edition: "MCS2026"
+  usgs_mine_top_country_iso2: "CL"
+  usgs_mine_top_share_pct: 23.03
+  usgs_mine_hhi_0_to_10000: 1036
+  usgs_refining_top_country_iso2: "CN"
+  usgs_refining_top_share_pct: 48.28
+  usgs_refining_hhi_0_to_10000: 2532
+  usgs_us_net_import_reliance_label: "57% (refined copper, 2025e)"
+  usgs_mineral_audit_summary: "USGS MCS 2026 (2025e) Copper separates dispersed mining (Chile 5,300 / 23,013 kt = 23.03%, lower-bound named HHI 1036, Other countries 13.04%) from concentrated smelting/refining (China 14,000 / 29,000 kt = 48.28%, lower-bound named HHI 2532, Other countries 7.24%). Added to US Final 2025 Critical Minerals List."
+  usgs_mineral_source_ids:
+    - src-p705-usgs-mcs2026-commodities-csv
+    - src-p705-usgs-mcs2026-t7-salient
+    - src-p705-usgs-mcs2026-fig2-reliance
+    - src-p705-usgs-mcs2026-t4-export-ctrl
 
 - id: freshwater-arid-hubs
   name: "Municipal Freshwater Allocation in Arid Data-Center and Fab Hubs"
   category: water
   country_iso2s: [TW, US, IE, ES, AE]
-  dominant_geography: "Taiwan Science Parks, US Southwest, Northern Virginia, Ireland, Spain, Gulf"
+  dominant_geography: "Taiwan Science Parks, US Southwest, Texas, Northern Virginia, Ireland, Spain, Gulf"
   key_monopoly_companies: ["Regional municipal & industrial water utilities"]
   upstream_dependency_ids: []
   top_country_concentration_pct: 35
   lead_time_to_diversify_years: 3
+  lead_time_years_low: 2
+  lead_time_years_high: 6
   estimated_global_halt_months_if_failed: 6
+  halt_months_low: 1
+  halt_months_high: 12
   kinetic_or_embargo_risk_level: medium
-  natural_hazard_and_climate_risk: "Climate-driven multi-year droughts (Taiwan 2021 fab-water crisis requiring water-truck convoys; US Southwest Colorado River depletion) and heatwaves reducing cooling efficiency."
-  engineering_defense_and_resilience: "TSMC >85% fab water reclamation & dedicated desalination plants; shift from evaporative cooling towers to closed-loop direct-to-chip liquid cooling."
-  notes: "Water stress triggers both physical fab interruptions and fierce municipal zoning moratoriums against new AI campuses."
+  natural_hazard_risk_level: high
+  primary_hazard_types: [drought_water_stress, heatwave_wet_bulb]
+  natural_hazard_and_climate_risk: "Climate-driven multi-year droughts (Taiwan 2021 56-yr worst fab-water crisis requiring water-truck convoys; USBR Colorado River Basin ongoing Lake Mead/Powell shortage affecting US SW 4.469 GW; Spain Aragón/Madrid agricultural-vs-DC water friction), extreme heatwaves elevating wet-bulb PUE penalties (TX 9.174 GW / ERCOT 91.1 GW July 2026 peak; UAE Abu Dhabi 1.400 GW 45-50°C ambient), and grid/water moratorium pressures (Ireland CSO 2025 7,663 GWh = 23% national share)."
+  engineering_defense_and_resilience: "TSMC ~88.1% process water recycling (2024), 18% reclaimed-water substitution (23.53M m3 in 2025; >60% 2030 target), and dedicated Hsinchu/Tainan desalination & Phoenix IRWP (targeting up to 90% wastewater recycling); shift from evaporative cooling towers (20/30 tagged P4.03 campuses) to 40-45°C warm-water closed-loop direct-to-chip (DLC) liquid cooling with dry rejection; ERCOT post-Uri winterization, BESS, and TX SB 6 (signed 2025-06-20)."
+  annual_capacity_ceiling: "Cross-hub water & wet-bulb constraints: (1) U.S. DOE/LBNL 2024 report (176 TWh in 2023; 325-580 TWh 2028E): 66B L (~17.4B gal) direct on-site evaporation vs. ~800B L indirect thermoelectric power-plant water (~12x asymmetry). (2) Live P4.03 satellite-verified archive (101 campuses, 54.465 GW planned): only 10/101 disclose water (8,997.96 M gal/yr; New Carlisle IN = 7,665 M gal/yr = 85.2%); TX #1 region globally (15 sites, 9.174 GW = 16.84%, 0/15 water disclosed), US SW (NM 2.723 / AZ 0.767 / UT 0.590 / NV 0.389 = 4.469 GW, 8.21%, 2/8 water disclosed), VA (7 sites, 1.984 GW, 4/7 evap, 0/7 water), CN Inner Mongolia (5 sites, 3.372 GW, 2/5 evap), MY Johor (4 sites, 1.956 GW, 2/4 evap), AE Abu Dhabi (1.400 GW, desalinated/wet-bulb). (3) Cloud hubs omitted by satellite training filter (0 Epoch sites in IE/ES): Ireland CSO 2025 = 7,663 GWh (23% metered share, +10% YoY vs. 6,973 GWh rev. 2024; 2015 base 5%); Spain Aragón/Madrid drought licensing caps; Taiwan 2025 reclaimed water = 23.53M m3 (18% substitution)."
+  key_sites:
+    - "Hsinchu, Taichung & Tainan Science Parks, TW (TSMC ultra-pure water, 2021 drought water-truck corridors, 23.53M m3 reclaimed in 2025)"
+    - "Texas ERCOT corridor, US (15 satellite-verified AI sites = 9.174 GW, 0/15 water disclosed; July 2026 91.1 GW peak)"
+    - "US Southwest Colorado River Basin — Phoenix AZ, Los Lunas/NM, UT & NV (8 sites = 4.469 GW; USBR shortage operations)"
+    - "Northern Virginia, US (7 sites = 1.984 GW, 4/7 evaporative cooling towers, 0/7 water disclosed) & New Carlisle, IN (7,665 M gal/yr)"
+    - "Dublin, IE (CSO 2025: 7,663 GWh / 23% electricity share), Aragón/Madrid, ES (drought water scrutiny) & Abu Dhabi, AE (1.400 GW Stargate UAE desalination)"
+  sub_tier_dependencies:
+    - "Regional surface reservoirs & river compacts (Taiwan Shihmen/Tsengwen/Baoshan; USBR Colorado River Lake Mead/Powell)"
+    - "Thermoelectric power-plant cooling water (accounting for ~12x indirect water vs. direct on-site evaporation per LBNL 2024)"
+    - "Municipal wastewater treatment & desalination plants (Gulf seawater RO, Taiwan Hsinchu/Tainan desalination)"
+    - "Cooling-tower vs. dry-cooler heat rejection hardware (liquid-cooling-power-gear) balancing WUE vs. PUE"
+  primary_source_ids:
+    - src-nasa-eo-taiwan-drought-2021
+    - src-doe-energy-lbnl-dc-report-2024
+    - src-usbr-colorado-river-24mo
+    - src-cso-ie-dc-electricity-2025
+    - src-cso-ie-dc-electricity-2024
+    - src-tx-capitol-sb6-89r
+    - src-ercot-peak-2026-batch-zero
+    - src-epoch-data-centers-2026-12-26
+    - src-tsmc-20f-fy2025
+  last_audited_at: "2026-12-26"
+  primary_transport_mode: local_utility
+  maritime_corridors: []
+  key_ports_and_airports: []
+  reshoring_programs:
+    - "Taiwan science-park reclaimed-water plants (18% / 23.53M m3 in 2025; >60% 2030 target) & dedicated Hsinchu/Tainan desalination builds"
+    - "TSMC Arizona 15-acre Industrial Water Reclamation Plant (IRWP, targeting ~90% recycling) & US SW closed-loop mandates"
+    - "Texas 89(R) SB 6 large-load (>=75 MW) curtailment/interconnection law (effective 2025-06-20)"
+    - "EU Energy Efficiency Directive water/power disclosure & Spain regional drought licensing guardrails"
+  notes: "Full P4.10 audit completes 16/19 DAG nodes (100% of Ring 2 silicon/mineral/power/water nodes; 3 Ring 2B robotics nodes stay unaudited for P5.03). Resolves P4.03's 90.1% water-disclosure gap (10/101 sites) alongside LBNL's ~12x indirect-to-direct water asymmetry and WUE-vs-PUE thermodynamic trade-off: naive evaporative cooling minimizes PUE at peak wet-bulb cost to local aquifers, while 40-45°C warm-water closed-loop DLC enables low-water dry rejection at modest chiller/fan penalty. Counter-evidence: zero global AI wafer halts occurred during Taiwan's 2021 56-yr drought thanks to recycling + water-truck logistics, and closed-loop DLC materially lowers direct WUE across next-gen Blackwell/Rubin racks."
+  china_parallel_status: not_applicable
+  china_domestic_champions: []
+  china_gap_vs_frontier_years_low: null
+  china_gap_vs_frontier_years_high: null
+  china_parallel_assessment: "Localized hydrological and wet-bulb utility constraint rather than an export-controlled technology node; China faces parallel arid cooling trade-offs across 5 Inner Mongolia AI data-center sites (3.372 GW planned in P4.03 archive)."
+  china_parallel_source_ids:
+    - src-p704-uscc-2026-ch8-silicon-sovereignty
 
 # Layer 1 — Wafers, Photoresists, and Packaging Substrates (Japan Quasi-Monopoly)
 - id: japan-wafers-photoresists
@@ -69,42 +287,186 @@
   upstream_dependency_ids: [spruce-pine-quartz, gallium-germanium]
   top_country_concentration_pct: 85
   lead_time_to_diversify_years: 6
+  lead_time_years_low: 4
+  lead_time_years_high: 10
   estimated_global_halt_months_if_failed: 18
+  halt_months_low: 9
+  halt_months_high: 30
   kinetic_or_embargo_risk_level: high
-  natural_hazard_and_climate_risk: "High Japanese seismic & tsunami exposure (Nankai Trough megathrust risk; 2011 Tohoku & 2024 Noto earthquakes disrupted regional wafer plants)."
-  engineering_defense_and_resilience: "Japan seismic building codes, multi-site domestic plant dispersion, and Japan METI strategic chemical reserves."
-  notes: "Japan controls ~55-60% of 300mm silicon wafers and ~80-90% of leading-edge EUV photoresists and ultra-pure chemicals; previously weaponized in the 2019 Japan-South Korea trade dispute."
+  natural_hazard_risk_level: critical
+  primary_hazard_types: [seismic_tsunami, extreme_weather_flood]
+  natural_hazard_and_climate_risk: "High Japanese multi-corridor seismic & tsunami exposure: 2011 Tohoku M9.1 (USGS official20110311054624120_30, 29 km; disrupted Shin-Etsu Shirakawa), 2016 Kumamoto M7.0 (us20005iis, 10 km; Kyushu Silicon Island), 2024 Noto Peninsula M7.5 (us6000m0xl, 10 km; Shin-Etsu Naoetsu), plus HERP Nankai Trough M8-9 megathrust dual-model 30-yr probability (60-90%+ Model A / 20-50% Model B across Mie/Shizuoka/Hyogo/Kyushu)."
+  engineering_defense_and_resilience: "Japan seismic building codes, multi-site domestic plant dispersion, METI strategic chemical reserves, and localized overseas plants (Fujifilm Hsinchu TW slurry/materials hub opening late 2026)."
+  annual_capacity_ceiling: "Disaggregated shares: Shin-Etsu Chemical (FY26 ended Mar 31, 2026: ¥2,573.9B total / ¥1,015.7B Electronics Materials) + SUMCO (FY25 ended Dec 31, 2025: ¥409.6B) hold ~45-55% of global 300mm prime silicon wafers (higher in <3nm epi); TOK (FY25 ended Dec 31, 2025: ¥237.0B sales, ¥47.4B OP) + JSR (privatized by JIC 2024; ¥1.84T Mitsui Chemicals buyout announced Nov 9, 2026, DBJ ¥200B preferred equity) + Fujifilm (FY25 ended Mar 31, 2026 Electronics: ¥456.2B sales, ¥100.9B OP) + Shin-Etsu command ~80-90% of global leading-edge EUV photoresists and ultra-pure etchants."
+  key_sites:
+    - "Fukushima / Niigata / Gunma (Isesaki), JP (Shin-Etsu 300mm wafers & EUV photoresists)"
+    - "Saga (Imari) / Nagasaki / Chitose, JP (SUMCO 300mm silicon wafers)"
+    - "Yokkaichi, Mie, JP (JSR Corporation — JIC-privatized 2024, Mitsui Chemicals ¥1.84T exit announced Nov 2026)"
+    - "Kanagawa / Kumamoto / Koriyama, JP (Tokyo Ohka Kogyo EUV photoresists)"
+    - "Shizuoka / Oita, JP & Hsinchu, TW / US / BE hubs (FUJIFILM Electronic Materials)"
+  sub_tier_dependencies:
+    - "Spruce Pine UHPQ quartz crucibles for 300mm Czochralski ingot pulling"
+    - "11N electronic-grade polysilicon feedstock & ultra-pure argon/hydrogen atmospheres"
+    - "Fluorinated polymers, photoacid generators (PAGs) & metal-oxide resist (MOR) tin-cluster precursors"
+    - "Ultra-high-purity hydrogen fluoride (HF) & fluorinated polyimide distillation (2019 JP-KR export-control precedent)"
+  primary_source_ids:
+    - src-shinetsu-fy2026-results
+    - src-sumco-financial-highlights-2026
+    - src-tok-fy2026-results-release
+    - src-mitsui-chemicals-jsr-acquisition-2026
+    - src-usgs-eq-2011-tohoku
+    - src-usgs-eq-2016-kumamoto-us20005iis
+    - src-usgs-eq-2024-noto-us6000m0xl
+    - src-herp-nankai-trough-eval
+  last_audited_at: "2026-12-26"
+  primary_transport_mode: air_freight_dominant
+  maritime_corridors: [east_china_sea_korea_strait, taiwan_strait, trans_pacific]
+  key_ports_and_airports:
+    - "Tokyo Narita (NRT) & Haneda (HND) / Kansai (KIX) / Fukuoka (FUK) air cargo (wafers & resists)"
+    - "Ports of Yokohama, Hakata (Fukuoka) & Yokkaichi (JP — bulk precursor/solvent shipments)"
+    - "Taipei Taoyuan (TPE) & Incheon (ICN) air cargo (fab receiving)"
+  reshoring_programs:
+    - "Japan METI strategic chemical & semiconductor-material supply subsidies"
+    - "FUJIFILM Hsinchu (TW) localized slurry/materials hub (late 2026) & US/BE resist plants"
+    - "JIC-backed Mitsui Chemicals ¥1.84T JSR consolidation (Nov 2026)"
+  notes: "Composite material tier separating two distinct monopoly ratios: ~45-55% Japanese global share in 300mm silicon wafers (Shin-Etsu + SUMCO; ~60% in select prime/epi specs) vs. ~80-90% in leading-edge EUV photoresists (TOK, JSR, Shin-Etsu, Fujifilm) — previously leveraged in the 2019 Japan-South Korea export-control dispute. Unaligned fiscal calendars: Shin-Etsu & Fujifilm end Mar 31; SUMCO & TOK end Dec 31. On Nov 9, 2026, Mitsui Chemicals resolved to acquire 100% of JSR from JIC for ¥1.84T enterprise value (~$11.6B; expected close H2 FY2027), uniting EUV pellicles and CAR/MOR photoresists."
+  china_parallel_status: lagging_1_to_3_gen
+  china_domestic_champions:
+    - "National Silicon Industry Group (NSIG)"
+    - "Red Avenue / Beixu Electronic Materials"
+    - "Crystal Clear Electronic Material"
+  china_gap_vs_frontier_years_low: 3
+  china_gap_vs_frontier_years_high: 7
+  china_parallel_assessment: "Domestic 300mm wafers and KrF/ArF mature photoresists are scaling under Big Fund III materials prioritization, yet advanced ArF immersion and EUV photoresists/ultra-pure etchants remain heavily reliant on Japanese incumbents."
+  china_parallel_source_ids:
+    - src-p704-uscc-2026-ch8-silicon-sovereignty
+    - src-p704-wiki-big-fund-detail
+  usgs_mineral_audit_edition: "MCS2026"
+  usgs_mine_top_country_iso2: "CN"
+  usgs_mine_top_share_pct: 58.62
+  usgs_mine_hhi_0_to_10000: 3889
+  usgs_refining_top_country_iso2: "CN"
+  usgs_refining_top_share_pct: 86.96
+  usgs_refining_hhi_0_to_10000: 7589
+  usgs_us_net_import_reliance_label: "100% (Fluorspar); >50% (Silicon metal & FeSi)"
+  usgs_mineral_audit_summary: "Upstream mineral feedstocks ONLY (distinct from Japanese 11N prime silicon wafers & EUV photoresists): USGS MCS 2026 (2025e) Fluorspar mine (HF etchant feedstock) CN 6,000 / 10,235 kt (58.62%, lower-bound HHI 3889, Other 1.95%; denom=max(world 10000, observed 10235)). Metallurgical Silicon metal CN 4,000 / 4,600 kt (86.96%, lower-bound HHI 7589, Other 1%, excludes withheld US production 'W')."
+  usgs_mineral_source_ids:
+    - src-p705-usgs-mcs2026-commodities-csv
+    - src-p705-usgs-mcs2026-t7-salient
+    - src-p705-usgs-mcs2026-fig2-reliance
+    - src-p705-usgs-mcs2026-t4-export-ctrl
 
 - id: ajinomoto-abf-substrate
   name: "Ajinomoto Build-up Film (ABF) Insulation Substrate for Advanced GPUs"
   category: packaging_substrate
   country_iso2s: [JP, TW]
-  dominant_geography: "Japan (Ajinomoto Fine-Techno, Ibiden) & Taiwan (Unimicron)"
+  dominant_geography: "Japan (Ajinomoto Fine-Techno, Ibiden, Shinko Electric) & Taiwan (Unimicron)"
   key_monopoly_companies: ["Ajinomoto", "Ibiden", "Unimicron", "Shinko Electric"]
   upstream_dependency_ids: []
   top_country_concentration_pct: 95
   lead_time_to_diversify_years: 5
+  lead_time_years_low: 3
+  lead_time_years_high: 8
   estimated_global_halt_months_if_failed: 24
+  halt_months_low: 12
+  halt_months_high: 36
   kinetic_or_embargo_risk_level: high
-  natural_hazard_and_climate_risk: "Japanese earthquake exposure (Gunma/Gifu plants) and Taiwanese seismic/typhoon exposure at substrate fabs (Unimicron factory fire in 2020 caused global substrate shortages)."
-  engineering_defense_and_resilience: "Cleanroom fire suppression upgrades, multi-plant Japanese capacity expansion, and glass-core substrate R&D."
-  notes: "One Japanese food-seasoning conglomerate (Ajinomoto) holds a ~95%+ global monopoly on the insulating polymer film required inside every NVIDIA, AMD, Google TPU, and Intel server package."
+  natural_hazard_risk_level: critical
+  primary_hazard_types: [seismic_tsunami, industrial_fire_grid, extreme_weather_flood]
+  natural_hazard_and_climate_risk: "Japanese earthquake exposure across HERP Nankai Trough & Kanto/Chubu belts (Kawasaki/Gunma resin plants; Gifu Ibiden FC-BGA fabs; Nagano Shinko Electric) and Taiwanese seismic/typhoon/fire exposure at substrate fabs (Unimicron Taoyuan Shanying plant fire Oct 28, 2020 & Feb 4, 2021 tightened global IC substrate capacity)."
+  engineering_defense_and_resilience: "Cleanroom fire-suppression upgrades, Ibiden ~¥500B multi-year Electronics CapEx (Ono & Gama expansions through FY2027), JIC-led Shinko Electric privatization for long-horizon CapEx, and glass-core/TGV substrate R&D."
+  annual_capacity_ceiling: "Ajinomoto Fine-Techno (standalone FY25 ended Mar 31, 2026, merging into parent Apr 1, 2027): ¥98,383M sales, ¥53,012M operating profit (53.9% OPM) — ~95%+ global monopoly on server/GPU ABF insulation film; downstream FC-BGA tier: Ibiden FY25 (ended Mar 31, 2026) ¥416.2B consolidated sales (~68% Electronics, ~¥500B multi-year expansion), Unimicron FY25 (ended Dec 31, 2025) NT$131.24B revenue, Shinko Electric FY25 (ended Mar 31, 2025, delisted June 2025 via JIC) ¥215.02B."
+  key_sites:
+    - "Kawasaki, Kanagawa & Gunma, JP (Ajinomoto Fine-Techno ABF polymer film & varnish lines)"
+    - "Ogaki / Ono / Gama, Gifu, JP (Ibiden high-layer AI server FC-BGA substrate fabs)"
+    - "Taoyuan & Hsinchu, TW (Unimicron ABF/BT substrate campuses)"
+    - "Nagano, JP (Shinko Electric Industries — JIC-privatized & delisted June 2025)"
+  sub_tier_dependencies:
+    - "Ultra-low-CTE silica spherical filler & specialty epoxy thermoset resin chemistry"
+    - "Laser micro-via drilling & semi-additive copper-plating (SAP) equipment"
+    - "High-layer-count (>16-20L) large-body FC-BGA warpage metrology & lamination presses"
+  primary_source_ids:
+    - src-ajinomoto-aft-merger-2026
+    - src-shinko-electric-jic-buyout-2025
+    - src-herp-nankai-trough-eval
+  last_audited_at: "2026-12-26"
+  primary_transport_mode: air_freight_dominant
+  maritime_corridors: [east_china_sea_korea_strait, taiwan_strait, trans_pacific]
+  key_ports_and_airports:
+    - "Tokyo Narita (NRT) & Chubu Centrair / Nagoya (NGO) air cargo (ABF film & FC-BGA)"
+    - "Taipei Taoyuan (TPE) air cargo (Unimicron substrates & TSMC CoWoS assembly)"
+    - "Ports of Yokohama & Nagoya (JP — silica filler & resin chemical precursors)"
+  reshoring_programs:
+    - "Ibiden ~¥500B Ono & Gama (Gifu, JP) domestic substrate expansion through FY2027"
+    - "JIC privatization of Shinko Electric (Jun 2025) & glass-core/TGV substrate R&D (US/JP/KR)"
+  notes: "One food-seasoning conglomerate (Ajinomoto, founded 1909) sustains a ~95%+ global monopoly and 53.9% standalone operating margin at wholly-owned Ajinomoto Fine-Techno (scheduled for absorption-type merger into parent effective April 1, 2027; board resolution Nov 26, 2026). Fiscal calendars differ: Ajinomoto/Ibiden/Shinko end Mar 31 vs. Unimicron Dec 31. Shinko Electric delisted from TSE Prime in June 2025 following JICC-04 tender offer (with DNP & Mitsui Chemicals). Counter-evidence tracked: glass-core/TGV substrates remain in prototyping/pilot stage with zero 2026 HVM GPU displacement."
+  china_parallel_status: pilot_or_prototype_only
+  china_domestic_champions:
+    - "JCET (XDFOI packaging)"
+    - "Tongfu Microelectronics"
+    - "Shennan Circuits"
+  china_gap_vs_frontier_years_low: 3
+  china_gap_vs_frontier_years_high: 6
+  china_parallel_assessment: "Big Fund-backed OSATs (JCET XDFOI, Tongfu Microelectronics) are advancing 2.5D logic-HBM integration, but high-layer GPU ABF insulation polymer films and large-body FC-BGA warpage/thermal parity remain Japan/Taiwan-gated."
+  china_parallel_source_ids:
+    - src-p704-uscc-2026-ch8-silicon-sovereignty
+    - src-p704-wiki-jcet-co
+    - src-p704-wiki-big-fund-detail
 
 # Layer 2 — EUV Lithography Optical, Laser, and Inspection Monopolies (Europe & Japan)
 - id: zeiss-euv-mirrors
   name: "Ultra-Smooth EUV Bragg Optical Mirrors"
   category: optical_mirrors
   country_iso2s: [DE]
-  dominant_geography: "Oberkochen, Baden-Wuerttemberg, Germany (Carl Zeiss SMT)"
+  dominant_geography: "Oberkochen & Wetzlar, Germany (Carl Zeiss SMT GmbH)"
   key_monopoly_companies: ["Carl Zeiss SMT"]
   upstream_dependency_ids: []
   top_country_concentration_pct: 100
   lead_time_to_diversify_years: 12
+  lead_time_years_low: 10
+  lead_time_years_high: 18
   estimated_global_halt_months_if_failed: 48
+  halt_months_low: 24
+  halt_months_high: 60
   kinetic_or_embargo_risk_level: critical
-  natural_hazard_and_climate_risk: "Low seismicity, moderate European flood/energy-grid risk; extreme single-site industrial fire or sabotage concentration risk in Oberkochen."
-  engineering_defense_and_resilience: "Deep-cleanroom physical security, bespoke vibration-isolated fabrication halls, and multi-year co-engineering exclusivity with ASML."
-  notes: "100% global single-company monopoly on multi-layer molybdenum-silicon EUV mirrors (flatness equivalent to <0.1mm bump scaled to the size of Germany); without Zeiss mirrors, zero EUV scanners can be built."
+  natural_hazard_risk_level: low
+  primary_hazard_types: [industrial_fire_grid, extreme_weather_flood]
+  natural_hazard_and_climate_risk: "Low seismicity, moderate European flood/energy-grid risk; extreme single-site industrial fire or sabotage concentration risk across Oberkochen and Wetzlar cleanroom optical halls."
+  engineering_defense_and_resilience: "Deep-cleanroom physical security, bespoke vibration-isolated fabrication halls, ~25,000 m² Oberkochen expansion + Roßdorf R&D cleanroom additions, and ASML 2021 framework agreement (24.9% equity stake, variable pricing, minimum adjusted FCF-floor prepayments, €1,907.5M long-term loans at 0.01%-1% capped interest guaranteed by Carl Zeiss AG, and €1,191.9M advance payments as of Dec 31, 2025)."
+  annual_capacity_ceiling: "Single-customer optical columns matched to ASML EUV ramp (~48 EUV systems recognized in FY2025; +30% Low-NA capacity target in 2027); SMT segment revenue €6.144B in FY2025/26 (ended Sep 30, 2026; +22% YoY vs. €5.055B FY24/25) vs. €4,406.9M ASML CY2025 purchases (FY offset + non-ASML/DUV/service delta)."
+  key_sites:
+    - "Oberkochen, Baden-Wuerttemberg, DE (SMT HQ & EUV optical column fab, ~25,000 m² expansion)"
+    - "Wetzlar, Hesse, DE (precision lithography optical systems & testing)"
+    - "Roßdorf, Hesse, DE (SMT R&D cleanroom expansion)"
+  sub_tier_dependencies:
+    - "SCHOTT ZERODUR near-zero-expansion glass-ceramic mirror substrates (Mainz, DE)"
+    - "Corning ULE / EXTREME ULE titania-silicate mirror & photomask blanks (Canton, NY, US)"
+    - "Multi-layer Mo/Si Bragg coating deposition & picometer-accuracy metrology tooling"
+  primary_source_ids:
+    - src-asml-20f-fy2025
+    - src-zeiss-annual-report-fy2025-26
+    - src-subtier-schott-zerodur-euv
+  last_audited_at: "2026-12-26"
+  primary_transport_mode: air_freight_dominant
+  maritime_corridors: [north_sea_english_channel, trans_atlantic]
+  key_ports_and_airports:
+    - "Frankfurt (FRA) & Stuttgart (STR) air cargo (vibration-isolated EUV optical columns)"
+    - "Amsterdam Schiphol (AMS) / Eindhoven (EIN) (final ASML Veldhoven integration)"
+    - "Port of Rotterdam (NL — SCHOTT/Corning specialty blank & frame transfers)"
+  reshoring_programs:
+    - "Carl Zeiss SMT ~25,000 m² Oberkochen cleanroom & Roßdorf R&D expansion (DE — domestic expansion only; zero non-DE clone)"
+    - "ASML €1.91B long-term loan + €1.19B advance payments underwriting capacity (no EU Chips Act <5nm mirror substitute)"
+  notes: "100% global single-company monopoly on multi-layer molybdenum-silicon EUV Bragg mirrors; audited ASML FY2025 Form 20-F Note 25 classifies Carl Zeiss SMT Holding GmbH & Co. KG as an unconsolidated VIE ('two companies, one business': €3,325.9M CY2023 -> €3,946.5M CY2024 -> €4,406.9M CY2025 purchases; €22.5M CY2025 High-NA R&D funding). Fiscal calendars differ: ZEISS ends Sep 30 vs. ASML Dec 31."
+  china_parallel_status: zero_domestic_hvm_chokepoint
+  china_domestic_champions:
+    - "CAS optical institutes (R&D)"
+    - "Domestic EUV optics consortia"
+  china_gap_vs_frontier_years_low: 10
+  china_gap_vs_frontier_years_high: 15
+  china_parallel_assessment: "Zero domestic commercial substitute for Carl Zeiss SMT picometer-surface Mo/Si EUV Bragg optical columns; USCC 2026 Ch. 8 notes extreme multi-tier precision bottlenecks keep domestic EUV optics strictly in R&D."
+  china_parallel_source_ids:
+    - src-p704-uscc-2026-ch8-silicon-sovereignty
+    - src-p704-wiki-smee
 
 - id: trumpf-lasertec-euv-subsystems
   name: "EUV CO2 Plasma Drive Lasers and Actinic Mask-Inspection Systems"
@@ -115,11 +477,54 @@
   upstream_dependency_ids: [gallium-germanium]
   top_country_concentration_pct: 100
   lead_time_to_diversify_years: 8
+  lead_time_years_low: 6
+  lead_time_years_high: 12
   estimated_global_halt_months_if_failed: 36
+  halt_months_low: 18
+  halt_months_high: 48
   kinetic_or_embargo_risk_level: high
-  natural_hazard_and_climate_risk: "Japan seismic risk (Lasertec Yokohama facilities) and German industrial energy price shocks."
-  engineering_defense_and_resilience: "Specialized dual-country engineering spares and ASML vertical integration of Cymer tin-droplet light sources."
-  notes: "TRUMPF exclusively supplies the 30kW+ CO2 drive lasers hitting 50,000 tin droplets/sec to create 13.5nm plasma; Lasertec holds a ~100% global monopoly on actinic EUV photomask inspection."
+  natural_hazard_risk_level: high
+  primary_hazard_types: [seismic_tsunami, industrial_fire_grid]
+  natural_hazard_and_climate_risk: "Single-site integration concentration at TRUMPF Ditzingen/Schramberg (DE), German industrial energy-price shocks, and Kanto/Tokyo Bay seismic exposure at Lasertec HQ & Innovation Park in Yokohama, Kanagawa (JP)."
+  engineering_defense_and_resilience: "ASML vertical integration of Cymer (acquired 2013, San Diego CA + Pyeongtaek KR 13,000 m² light-source facility extended in 2025), dual-country spares inventories, and Lasertec Yokohama seismic engineering plus fab-side ACTIS A200HiT incoming-inspection redundancy."
+  annual_capacity_ceiling: "Matched to ASML EUV scanner output (~48 recognized CY2025); TRUMPF EUV laser division sales €791M in FY2025/26 (ended Jun 30, 2026; +9.2% YoY vs. €724M FY24/25, €943M FY23/24). Lasertec (100% actinic EUV patterned mask inspection, FY ended Jun 30): FY2025 sales ¥251,477M (OP ¥122,843M, orders ¥105,226M) -> FY2026 sales ¥230,485M (-8.3% YoY, OP ¥105,259M) with rebounding FY2026 orders ¥237,504M driven by High-NA ACTIS A300 & 3x-throughput fab-side ACTIS A200HiT."
+  key_sites:
+    - "Ditzingen, Baden-Wuerttemberg, DE (TRUMPF HQ & EUV drive-laser amplifier integration)"
+    - "Schramberg, Baden-Wuerttemberg, DE (TRUMPF Laser SE manufacturing hub)"
+    - "San Diego, CA, US (Cymer/ASML LPP tin-droplet EUV light source)"
+    - "Pyeongtaek, KR (Cymer/ASML light-source facility, extended to 13,000 m² in 2025)"
+    - "Yokohama, Kanagawa, JP (Lasertec HQ & Innovation Park — ACTIS A150/A300/A200HiT actinic EUV mask inspection)"
+  sub_tier_dependencies:
+    - "Coherent (ex-II-VI) CVD ZnSe infrared optics & synthetic diamond heat-spreader windows for 10.6 um CO2 lasers"
+    - "Ultra-pure molten tin droplet generator & high-voltage RF drive-laser amplifiers (>450,000 parts, 17-20+ metric tons)"
+    - "Lasertec proprietary URASHIMA high-brightness 13.5nm EUV light source & High-NA anamorphic through-pellicle inspection optics (direct fab/mask-shop dependency for tsmc-advanced-node & hbm-memory)"
+  primary_source_ids:
+    - src-asml-20f-fy2025
+    - src-trumpf-euv-lithography-fy2025-26
+    - src-lasertec-company-profile-2026
+    - src-lasertec-actis-a300-2026
+  last_audited_at: "2026-12-26"
+  primary_transport_mode: air_freight_dominant
+  maritime_corridors: [north_sea_english_channel, trans_atlantic, trans_pacific, east_china_sea_korea_strait]
+  key_ports_and_airports:
+    - "Frankfurt (FRA) & Stuttgart (STR) air cargo (TRUMPF 17-20+ t CO2 drive-laser amplifiers)"
+    - "San Diego (SAN) / Los Angeles (LAX) & Incheon (ICN) air cargo (Cymer LPP light sources)"
+    - "Tokyo Narita (NRT) & Haneda (HND) air cargo (Lasertec ACTIS A300/A200HiT tools)"
+    - "Port of Rotterdam (NL) & Port of Yokohama (JP — crated support sub-assemblies)"
+  reshoring_programs:
+    - "Cymer/ASML Pyeongtaek (KR) 13,000 m² light-source hub extension (2025)"
+    - "Lasertec Yokohama Innovation Park expansion (no non-JP commercial actinic inspection clone)"
+  notes: "Composite multi-sub-monopoly node preserving 19-node DAG topology: top_country_concentration_pct=100 reflects 100% single-country concentration per constituent sub-monopoly. P4.05 audited TRUMPF SE + Co. KG (30-40 kW+ CO2 drive lasers, >450k parts, 17-20+ t; FY ends Jun 30) and Cymer/ASML (LPP 50,000 tin droplets/sec 13.5nm source); P4.06 completes Lasertec Corporation (Yokohama, JP; FY ends Jun 30), closing the P4.05 deferral. Note direct DAG boundary: Lasertec inspects EUV photomasks directly at wafer fabs/mask shops (tsmc-advanced-node, hbm-memory) rather than inside ASML Veldhoven assembly; kept acyclic via ASML inheritance."
+  china_parallel_status: zero_domestic_hvm_chokepoint
+  china_domestic_champions:
+    - "SMEE (inspection R&D)"
+    - "CAS LPP/laser research groups"
+  china_gap_vs_frontier_years_low: 8
+  china_gap_vs_frontier_years_high: 12
+  china_parallel_assessment: "Zero domestic HVM equivalent to TRUMPF 30-40 kW+ CO2 EUV drive lasers, Cymer LPP tin-droplet light sources, or Lasertec ACTIS actinic EUV mask-inspection systems; laboratory prototypes have not yielded HVM scanners."
+  china_parallel_source_ids:
+    - src-p704-uscc-2026-ch8-silicon-sovereignty
+    - src-p704-wiki-smee
 
 - id: asml-euv
   name: "Extreme Ultraviolet (EUV and High-NA EUV) Lithography Systems"
@@ -130,11 +535,66 @@
   upstream_dependency_ids: [zeiss-euv-mirrors, trumpf-lasertec-euv-subsystems]
   top_country_concentration_pct: 100
   lead_time_to_diversify_years: 10
+  lead_time_years_low: 8
+  lead_time_years_high: 15
   estimated_global_halt_months_if_failed: 48
+  halt_months_low: 24
+  halt_months_high: 60
   kinetic_or_embargo_risk_level: critical
-  natural_hazard_and_climate_risk: "Low seismicity; long-term Dutch coastal sea-level/flood-defense exposure (Veldhoven sits inland in Noord-Brabant, mitigated by Delta Works); grid congestion in the Netherlands."
-  engineering_defense_and_resilience: "Distributed 5,000+ European/US/Japanese precision sub-tier suppliers, remote kill-switch/maintenance software lockout capability, and strict Dutch/US export controls."
-  notes: "100% global monopoly on EUV/High-NA EUV scanners (~USD 200M-380M each); focal point of US-Netherlands-China semiconductor export restrictions."
+  natural_hazard_risk_level: medium
+  primary_hazard_types: [coastal_flood_sea_level, industrial_fire_grid]
+  natural_hazard_and_climate_risk: "Low seismicity; elevation asymmetry across Netherlands hubs — inland Veldhoven assembly sits at ~+20-23 m NAP (safe from coastal storm surge), whereas Schiphol Airport (AMS, 3x 747 freighters per EUV scanner) sits at ~-3 to -4.5 m NAP alongside Port of Rotterdam behind Maeslantkering / Delta Works (Delta Fund: €28B available vs. €40B needed through 2050 = €12B gap); Dutch TenneT grid congestion constrains rapid campus expansion. Localized subcomponent risk exemplified by Jan 2, 2022 ASML Berlin fire (FY2022 20-F Item 3D)."
+  engineering_defense_and_resilience: "5,100 global suppliers (900 product-related = 72% of €16.2B spend, 4,200 non-product-related = 28%; 47% NL, 12% NA, 7% Asia), >44,209 FTEs (Q3 2026 >45,500), remote maintenance/diagnostics lockout capability (Bloomberg May 2024), strict Dutch/US export-control licensing, and Brainport Eindhoven campus expansion."
+  annual_capacity_ceiling: "CY2025 recognized: 48 EUV systems (€11,602.7M = 47.41% of €24,474.3M system sales: 44 NXE €10,445.8M + 4 EXE €1,156.9M); total net sales €32,667.3M (backlog €38.8B; IBM service/options €8,193.0M). Q3 2026 6-K guides FY2026 €44-45B, plans +30% Low-NA EUV & DUVi capacity in 2027, investigates >30% in 2028, and warns planned 2027-2028 supply will not fully meet demand."
+  key_sites:
+    - "Veldhoven, Noord-Brabant, NL (HQ & final EUV/High-NA assembly)"
+    - "Eindhoven / Brainport (BIC North), NL (planned new campus expansion)"
+    - "Berlin, DE (ASML Berlin GmbH / ex-Berliner Glas, 10 buildings, 53,000 m² wafer clamps & optical modules)"
+    - "San Diego, CA, US (Cymer/ASML EUV light-source R&D & manufacturing)"
+    - "Wilton, CT, US (5 buildings — lithography optics, sensors & mechatronics)"
+    - "Linkou & Tainan, TW (manufacturing, service & logistics hubs)"
+    - "Pyeongtaek, KR (Cymer light-source site, 13,000 m²)"
+  sub_tier_dependencies:
+    - "5,100 global suppliers (900 product-related generating 72% of €16.2B spend)"
+    - "Carl Zeiss SMT sole-source EUV/High-NA optical columns (€4,406.9M CY2025 purchases; unconsolidated VIE)"
+    - "TRUMPF sole-source CO2 drive laser amplifiers (Ditzingen/Schramberg, DE)"
+    - "ASML Berlin GmbH electrostatic wafer clamps & reticle optical modules (acquired Oct 2020 for €257.1M)"
+    - "Wilton, CT precision alignment & wafer-stage mechatronics"
+  primary_source_ids:
+    - src-asml-20f-fy2025
+    - src-asml-20f-fy2022-berlin-fire
+    - src-asml-q3-2026-results
+    - src-asml-investor-day-2024
+    - src-bloomberg-asml-remote-disable-2024
+    - src-reuters-china-euv-prototype-2025
+    - src-canon-nil-fpa1200nz2c-2023
+    - src-canon-nil-tie-delivery-2024
+    - src-nl-delta-programme
+    - src-nl-delta-fund
+    - src-wiki-nl-delta-works
+  last_audited_at: "2026-12-26"
+  primary_transport_mode: air_freight_dominant
+  maritime_corridors: [north_sea_english_channel, trans_atlantic, suez_red_sea, malacca_strait, south_china_sea, taiwan_strait]
+  key_ports_and_airports:
+    - "Amsterdam Schiphol (AMS) air cargo (3x Boeing 747 freighters per EUV scanner; 40 containers/180 t)"
+    - "Taipei Taoyuan (TPE), Incheon (ICN) & Phoenix Sky Harbor (PHX) air cargo (fab delivery)"
+    - "Port of Rotterdam (NL — ocean transport of heavy non-optical steel frames & DUV sub-modules)"
+  reshoring_programs:
+    - "ASML Brainport Eindhoven (BIC North) domestic campus expansion (NL grid-congestion bound)"
+    - "China Big Fund III (CNY 344B, May 2024) domestic EUV/DUV prototype push (no HVM chips)"
+    - "EU Chips Act (ECA SR 12/2025: 11.7% 2030 projection vs. 20% target; Intel Magdeburg discontinued)"
+  notes: "100% global monopoly on EUV (NXE:3800E: 1.26 MW, 230 wph) and High-NA EUV (EXE:5000A: 1.37 MW, 53 wph; EXE:5200B: 175 wph shipped Apr 2025). Two-regime disruption: Tier 1 localized component fire (1-6 mo mitigation, 2022 Berlin precedent), Tier 2 catastrophic Veldhoven/Oberkochen loss (24-60 mo freeze on new capacity while installed scanners run), Tier 3 installed-base spares/software cutoff (3-12 mo degradation; May 2024 remote-disablement tether). Counter-evidence tracked: China Shenzhen 13.5nm photon-generating EUV prototype (no working chips yet), Canon FPA-1200NZ2C NIL (14nm/5nm-equiv), and DUV SAQP multi-patterning."
+  china_parallel_status: zero_domestic_hvm_chokepoint
+  china_domestic_champions:
+    - "SMEE (DUV/R&D)"
+    - "Big Fund III lithography consortia"
+  china_gap_vs_frontier_years_low: 8
+  china_gap_vs_frontier_years_high: 15
+  china_parallel_assessment: "Zero domestic HVM EUV scanner; USCC 2026 Ch. 8 documents SMEE leadership noting even blueprints could not replicate ASML EUV tooling, forcing reliance on DUV multi-patterning that lowers yields and hits physical scaling ceilings."
+  china_parallel_source_ids:
+    - src-p704-uscc-2026-ch8-silicon-sovereignty
+    - src-p704-wiki-smee
+    - src-p704-wiki-big-fund-detail
 
 # Layer 3 — EDA Design, Foundry Fabrication, CoWoS Packaging, Memory, and Interconnects
 - id: us-eda-software
@@ -146,102 +606,431 @@
   upstream_dependency_ids: []
   top_country_concentration_pct: 80
   lead_time_to_diversify_years: 7
+  lead_time_years_low: 5
+  lead_time_years_high: 12
   estimated_global_halt_months_if_failed: 24
+  halt_months_low: 12
+  halt_months_high: 36
   kinetic_or_embargo_risk_level: high
-  natural_hazard_and_climate_risk: "Software IP is geographically replicable (minimal physical disaster exposure), but human R&D teams concentrate in earthquake-prone Silicon Valley."
-  engineering_defense_and_resilience: "Cloud-replicated codebases and global R&D offices; primary chokepoint is legal US BIS export-control licensing rather than physical hazard."
-  notes: "Virtually impossible to tape out sub-5nm AI accelerators without Synopsys, Cadence, or Siemens EDA toolchains and TSMC PDKs."
+  natural_hazard_risk_level: low
+  primary_hazard_types: [seismic_tsunami]
+  natural_hazard_and_climate_risk: "Software IP is geographically replicable (minimal physical disaster exposure), though core R&D clusters in Silicon Valley & Oregon seismic zones; dominant hazard is sovereign export-control revocation (2025 US BIS May->July licensing cycle)."
+  engineering_defense_and_resilience: "Multi-region cloud-replicated codebases and global engineering teams (Synopsys 77% ex-US FTEs); foundry PDK qualification lock-in and US-EAR-controlled license servers govern legal access."
+  annual_capacity_ceiling: "Audited triopoly scale (>90% sub-5nm tape-out share): Synopsys FY2026 (ended Oct 31, 2026, full-year post-Ansys closed Jul 17, 2025 for $34.86B) $9,774.0M revenue (Design Automation $7,915.6M [81%], Design IP $1,858.4M [19%]; 73.2% GM; $979.6M [10.0%] China; ~24,800 FTEs, 82% engineers). Cadence FY2025 (ended Dec 31, 2025) $5,296.8M rev ($1,492.0M OP, $7.8B RPO, 13% China, ~13,800 FTEs) -> Q3 2026 $1,633.3M (+22% YoY; 69% Core EDA / 15% IP / 16% SD&A; $8.2B RPO; 16% China). Siemens EDA (ex-Mentor Graphics, founded 1981; inside Siemens DI Software €7.2B FY26, standalone EDA undisclosed)."
+  key_sites:
+    - "Sunnyvale, CA, US (Synopsys HQ; Ansys multiphysics HQ Canonsburg, PA)"
+    - "San Jose, CA, US (Cadence Design Systems HQ & Core EDA/Palladium R&D)"
+    - "Wilsonville, OR, US & Munich, DE (Siemens EDA — US-origin Mentor Graphics IP subject to US EAR)"
+  sub_tier_dependencies:
+    - "TSMC/Samsung/Intel certified <5nm GAA/FinFET process design kits (PDKs) & sign-off rule decks"
+    - "US BIS Export Administration Regulations (ECCN 3D991/3E991 May-Jul 2025 China licensing cycle & Entity List rules)"
+    - "Embedded semiconductor interface IP libraries (PCIe/UCIe/SerDes/HBM PHYs) & emulation hardware"
+  primary_source_ids:
+    - src-synopsys-10k-fy2026
+    - src-cadence-10k-fy2025
+    - src-cadence-10q-q3-2026
+  last_audited_at: "2026-12-26"
+  primary_transport_mode: digital_ip
+  maritime_corridors: []
+  key_ports_and_airports: []
+  reshoring_programs:
+    - "China Big Fund III (CNY 344B, May 2024) backing Empyrean Technology & domestic EDA (<5nm GAA gap persists)"
+    - "Open-source OpenROAD / SKY130 digital-flow initiatives (mature nodes only)"
+  notes: "Composite node isolating EDA+IP from newly consolidated multiphysics simulation (Synopsys $34.86B Ansys acquisition closed Jul 17, 2025). top_country_concentration_pct=80 reflects US legal jurisdiction over Synopsys, Cadence, and US-origin Siemens EDA (ex-Mentor Graphics) IP — demonstrated by BIS's late-May 2025 China licensing letters rescinded Jul 2-3, 2025 following London trade talks. Counter-evidence: China's Empyrean Technology (mature/analog EDA) and open-source OpenROAD/SKY130 advance mature-node self-sufficiency, but lack certified <3nm GAA sign-off."
+  china_parallel_status: lagging_1_to_3_gen
+  china_domestic_champions:
+    - "Empyrean Technology"
+    - "Primarius Technologies"
+    - "Semitronix"
+  china_gap_vs_frontier_years_low: 4
+  china_gap_vs_frontier_years_high: 8
+  china_parallel_assessment: "Beijing-based Empyrean Technology gained domestic analog and mature-node EDA traction prior to US Entity List designation in Dec 2024, but certified sub-5nm GAA digital sign-off and PDK ecosystems still lag US EDA incumbents."
+  china_parallel_source_ids:
+    - src-p704-uscc-2026-ch8-silicon-sovereignty
+    - src-p704-wiki-empyrean-eda
 
 - id: tsmc-advanced-node
   name: "Leading-Edge Foundry (<5nm Logic) and CoWoS 2.5D Advanced Packaging"
   category: semiconductor_fab
   country_iso2s: [TW]
-  dominant_geography: "Taiwan (Hsinchu, Taichung, Tainan Science Parks)"
+  dominant_geography: "Taiwan (Hsinchu, Taichung, Tainan, Kaohsiung, Chiayi Science Parks)"
   key_monopoly_companies: ["TSMC"]
   upstream_dependency_ids: [asml-euv, japan-wafers-photoresists, ajinomoto-abf-substrate, us-eda-software, freshwater-arid-hubs]
   top_country_concentration_pct: 90
   lead_time_to_diversify_years: 7
+  lead_time_years_low: 5
+  lead_time_years_high: 12
   estimated_global_halt_months_if_failed: 60
+  halt_months_low: 24
+  halt_months_high: 84
   kinetic_or_embargo_risk_level: critical
-  natural_hazard_and_climate_risk: "Extreme seismicity along the Philippine Sea-Eurasian plate boundary (1999 Jiji M7.6; April 2024 Hualien M7.4), typhoons, and periodic island droughts (2021). Direct shallow M7.5+ rupture beneath Hsinchu or Tainan remains a severe tail risk."
-  engineering_defense_and_resilience: "World-leading seismic engineering: base-isolation dampers, structural shear walls, automated seismic-trip wafer lockdowns, >85% water recycling, and rapid cleanroom recalibration (restoring >70-80% tool availability within 24h after Hualien 2024). Overseas fabs (Arizona, Kumamoto, Dresden) remain 1-2 nodes behind without full local CoWoS parity."
-  notes: "Primary geopolitical single point of failure in global AI: manufactures ~90%+ of frontier AI accelerators (NVIDIA, Google TPU, AMD, Amazon Trainium, Apple) directly inside the Taiwan Strait flashpoint."
+  natural_hazard_risk_level: critical
+  primary_hazard_types: [seismic_tsunami, drought_water_stress, extreme_weather_flood]
+  natural_hazard_and_climate_risk: "Extreme seismicity along the Philippine Sea-Eurasian plate boundary — proximity-over-magnitude inversion: 1999 Chi-Chi/Jiji Mw 7.7 mwc (usp0009eq0, 33 km), 2016 Meinong Mw 6.4 mww (us20004y6h, 23 km), Apr 2, 2024 UTC Hualien Mw 7.4 mww (us7000m9g4, 40 km, ~NT$3B Q2 2024 net loss), vs. Jan 20, 2025 UTC Dapu/Yujing Mw 6.0 mww (us6000pl8h, 16 km — ~125.9x less seismic energy yet ~NT$5.3B Q1 2025 net loss = 1.77x Hualien due to closer/shallower Tainan geometry). Direct shallow M7.5+ rupture beneath Hsinchu or Tainan remains a severe tail risk; typhoons & 2021 56-yr worst island drought compound exposure."
+  engineering_defense_and_resilience: "Base-isolation dampers, automated seismic-trip lockdowns, rapid cleanroom recalibration (>70% overall tool recovery & >80% at Fab 18 within 10h of Hualien M7.4, zero EUV damage), ~88.1% process water recycling (2024), 18% reclaimed-water substitution (23.53M m3 in 2025), and overseas AZ/JP/DE diversification trailing Taiwan frontier/CoWoS scale."
+  annual_capacity_ceiling: "Audited FY2025 20-F (ended Dec 31, 2025): NT$3,809,054M (US$121,423M, +31.6% YoY; 59.9% GM, 44.6% NM, NT$1,697,604M net income), 15.022M 12-inch eq wafers shipped (>17M annual capacity), 74% <=7nm wafer revenue (3nm 24%, 5nm 36%, 7nm 14%), 58% HPC, 75% North America revenue, NT$1,272,411M (US$40,895M) CapEx, 2026 CapEx guidance US$52-56B, 90,557 FTEs. 9M 2026 (6-K): NT$3,898,727M (+41.1% YoY, 66.8% GM); Nov 2026 YTD (11M) NT$5,047,524M (+45.3% YoY). CoWoS 2.5D packaging: ~75-80k wpm exit-2025 -> ~120-140k+ wpm targeted exit-2026 (TrendForce)."
+  key_sites:
+    - "Hsinchu Science Park, TW (HQ, Fab 12/20 [2nm] & AP; 33,507 FTEs)"
+    - "Southern Taiwan Science Park — Tainan, TW (Fab 14/18 [3nm/5nm] & AP8; 24,702 FTEs)"
+    - "Central Taiwan Science Park — Taichung, TW (Fab 15 & planned F25; 8,830 FTEs)"
+    - "Kaohsiung Nanzih Tech Park, TW (Fab 22 [2nm]; 4,756 FTEs) & Chiayi AP7 (CoWoS)"
+    - "Phoenix, AZ, US (Fab 21 — 4.78M m²; N4 live, N3 H2 2027, 5,290 NA FTEs) + Amkor Peoria 10-yr packaging pact (HVM target H1 2028)"
+    - "Kumamoto, JP (JASM Fab 23 — 476k m², 2,447 JP FTEs; 40-12nm live, Fab 2 expanding)"
+    - "Dresden, DE (ESMC Fab 24 — 514k m², 209 EU FTEs; 28-12nm automotive)"
+  sub_tier_dependencies:
+    - "ASML EUV & High-NA EUV scanners (Veldhoven, NL — zero non-EU commercial substitute)"
+    - "Lasertec ACTIS actinic EUV patterned mask inspection (Yokohama, JP — direct fab/mask-shop dependency)"
+    - "Japanese 300mm silicon wafers & EUV photoresists (Shin-Etsu, SUMCO, JSR, TOK, Fujifilm)"
+    - "Ajinomoto ABF polymer film & Ibiden/Unimicron/Shinko FC-BGA substrates"
+    - "US EDA triopoly PDKs (Synopsys, Cadence, Siemens EDA) & Taiwan HV grid/reclaimed water"
+  primary_source_ids:
+    - src-tsmc-20f-fy2025
+    - src-tsmc-20f-fy2024
+    - src-tsmc-q3-2026-6k
+    - src-amkor-tsmc-arizona-packaging-2026
+    - src-nist-chips-tsmc-award-2024
+    - src-intel-10k-fy2025
+    - src-amkor-10q-q3-2026
+    - src-eca-sr-2025-12-eu-chips-act
+    - src-rapidus-news-topics-2026
+    - src-eia-taiwan-energy-profile
+    - src-usgs-eq-1999-chichi-usp0009eq0
+    - src-usgs-eq-2016-meinong-us20004y6h
+    - src-usgs-eq-2024-hualien-us7000m9g4
+    - src-usgs-eq-2025-yujing-us6000pl8h
+    - src-nasa-eo-taiwan-drought-2021
+  last_audited_at: "2026-12-26"
+  primary_transport_mode: air_freight_dominant
+  maritime_corridors: [taiwan_strait, south_china_sea, malacca_strait, hormuz_arabian_sea, east_china_sea_korea_strait, trans_pacific]
+  key_ports_and_airports:
+    - "Taipei Taoyuan (TPE) & Kaohsiung (KHH) air cargo (finished AI accelerator wafers & dies)"
+    - "Yung-An (576 Bcf), Taichung (293 Bcf) & Taoyuan (144 Bcf) LNG terminals (TW — 10-11 day gas stock; 1,013 Bcf/yr)"
+    - "Port of Kaohsiung & Port of Taichung (TW — bulk fab chemicals & energy imports)"
+    - "Phoenix Sky Harbor (PHX, US), Kumamoto (KMJ, JP) & Dresden (DRS, DE)"
+  reshoring_programs:
+    - "US CHIPS Act: TSMC AZ Fab 21 ($6.6B grant + $5B loan; N4 live, N3 H2 2027) + Amkor Peoria ($407M award, $0 drawn, H1 2028)"
+    - "US CHIPS Act: Intel ($5.7B accelerated/equity Aug 2025; Ohio slowed; Magdeburg/Poland discontinued) & Samsung Taylor TX (2nm -> 2027)"
+    - "EU Chips Act: ECA SR 12/2025 projects 11.7% 2030 share vs. 20% target (€4.5B EC-managed / €86B); ESMC Dresden 28-12nm only"
+    - "Japan METI: JASM Kumamoto (40-12nm / 6nm) & Rapidus Chitose IIM-1 (2nm GAA pilot Apr 2025; HVM target H2 FY2027)"
+    - "Korea MOTIE KRW 622T Yongin Mega Cluster (2024-2047) & China Big Fund III (CNY 344B, May 2024)"
+  notes: "Three-tier disruption model: Tier 1 seismic event (<0.25 mo: Apr 2024 Hualien M7.4 >70% tool recovery in 10h, NT$3B net loss), Tier 2 localized drought/power/fab shock (1-6 mo: 2021 Taiwan drought; Jan 2025 quake NT$5.3B net loss), Tier 3 Taiwan Strait blockade/kinetic/Hsinchu-Tainan direct M7.5+ rupture (24-84 mo; diversify 5-12 yr). Maritime Energy Cliff (EIA Apr 2026): Taiwan imported >94% of energy in 2024, closed its last nuclear reactor in 2025, and holds just 10-11 days of LNG storage across Yung-An/Taichung/Taoyuan (1,013 Bcf/yr) — proving blockade halts fabs via electricity even if chips fly. Live P4.04 SQLite reconciliation (2026-Q2, 31.654M H100e): 30.479M H100e (96.29%) fabricated at TSMC vs. 1.175M H100e (3.71%) on domestic SMIC silicon."
+  china_parallel_status: lagging_1_to_3_gen
+  china_domestic_champions:
+    - "SMIC"
+    - "Hua Hong Semiconductor (HLMC 28/22nm)"
+    - "JCET"
+  china_gap_vs_frontier_years_low: 3
+  china_gap_vs_frontier_years_high: 6
+  china_parallel_assessment: "SMIC pushed DUV multi-patterning to N+3 (Kirin 9030 density > TSMC N6, yet mid-2023 perf & lower energy efficiency; Ascend yields ~20%->~40% by Feb 2025 vs 60-80% Blackwell). Domestic silicon = 3.71% of global 2026-Q2 H100e (1.175M vs TSMC 96.29%)."
+  china_parallel_source_ids:
+    - src-p704-uscc-2026-ch8-silicon-sovereignty
+    - src-p704-wiki-smic
+    - src-p704-wiki-hua-hong
+    - src-p704-wiki-jcet-co
 
 - id: hbm-memory
   name: "High-Bandwidth Memory (HBM3E and HBM4) Vertical DRAM Stacks"
   category: memory
   country_iso2s: [KR, US, JP, TW]
-  dominant_geography: "South Korea (Icheon, Cheongju, Pyeongtaek — ~80%+) & Micron (JP/TW/US)"
+  dominant_geography: "South Korea (Icheon, Cheongju, Pyeongtaek — ~77-82% mid-2026) & Micron (TW/JP/US/SG)"
   key_monopoly_companies: ["SK Hynix", "Samsung Electronics", "Micron Technology"]
   upstream_dependency_ids: [asml-euv, japan-wafers-photoresists]
   top_country_concentration_pct: 80
   lead_time_to_diversify_years: 4
+  lead_time_years_low: 3
+  lead_time_years_high: 7
   estimated_global_halt_months_if_failed: 24
+  halt_months_low: 12
+  halt_months_high: 36
   kinetic_or_embargo_risk_level: high
-  natural_hazard_and_climate_risk: "Korean Peninsula military escalation risk (artillery/missile proximity to Seoul-Icheon-Pyeongtaek belt), Micron Hiroshima/Taiwan seismic risk, and extreme yield sensitivity."
-  engineering_defense_and_resilience: "Micron expansion in Idaho/New York and Japan (Hiroshima), SK Hynix Indiana packaging plant planned, and multi-vendor qualification."
-  notes: "HBM bandwidth and stack yield govern frontier LLM long-context and reasoning inference throughput; SK Hynix dominates NVIDIA's leading-edge HBM supply."
+  natural_hazard_risk_level: high
+  primary_hazard_types: [seismic_tsunami, drought_water_stress, industrial_fire_grid]
+  natural_hazard_and_climate_risk: "Korean Peninsula military escalation risk (artillery/missile proximity to Seoul-Icheon-Pyeongtaek belt), Micron Taiwan/Hiroshima seismic risk (FY26 long-lived assets: $27.6B TW / 43.1% + $7.2B JP / 11.3%; Hualien 2024 & Nankai Trough exposure), and extreme TSV/hybrid-bond yield sensitivity."
+  engineering_defense_and_resilience: "Micron CHIPS expansion (up to $6.1B grants across Boise ID [2 fabs] & Clay NY [2 fabs], plus up to ¥536B / ~$3.4B remaining Japan Hiroshima subsidy commitment & Singapore expansion) and SK Hynix $4B+ West Lafayette, IN packaging facility (broke ground Aug 27, 2026; $458M CHIPS package; HBM4E HVM targeted H2 2029)."
+  annual_capacity_ceiling: "Historic 2026 AI memory super-cycle & margin inversion: Micron FY2026 10-K (ended Sep 3, 2026) $133,188M revenue (3.56x FY25 $37,378M; DRAM $100,679M), 80.7% GM, $84,969M net income, $30,712M CapEx, ~61,000 FTEs — Q1 FY2027 10-Q (ended Dec 3, 2026) $63,613M revenue (4.66x YoY!), 86.7% GM, $52,763M OP! SK hynix FY2025 KRW 97.15T revenue (49% OPM) -> 3Q26 KRW 104.62T revenue / KRW 83.33T OP (~80% OPM). Samsung 3Q26 DS KRW 147.1T revenue / KRW 106.5T OP (~72% OPM; DX mobile swung to -KRW 0.8T loss on memory BOM). Mid-2026 HBM revenue shares: SK Hynix ~44-50% (shifting toward ~32-37% as HBM4 ramps), Samsung recovering toward ~33-40%, Micron ~18-23%."
+  key_sites:
+    - "Icheon & Cheongju (M15X), KR (SK Hynix core DRAM/HBM fabs)"
+    - "Pyeongtaek & Hwaseong, KR (Samsung DS DRAM/HBM & turnkey 4nm HBM4 logic base-die foundry)"
+    - "Taichung, TW ($27.6B TW PP&E/ROU) & Hiroshima, JP ($7.2B JP PP&E/ROU) — Micron HBM volume hubs"
+    - "Boise, ID & Clay, NY, US (Micron CHIPS greenfield fabs; $14.5B US PP&E/ROU) & Singapore ($12.3B)"
+    - "West Lafayette, IN, US (SK Hynix $4B+ HBM packaging plant; HVM H2 2029)"
+  sub_tier_dependencies:
+    - "ASML EUV DRAM lithography (1-beta/1-gamma nodes) & Lasertec ACTIS actinic mask inspection"
+    - "TSMC 12nm/5nm/4nm logic base-die foundry (SK Hynix Apr 2024 HBM4 MOU — pulls SK Hynix into Taiwan logic chokepoint)"
+    - "MR-MUF (SK Hynix) vs. TC-NCF (Samsung/Micron) thermal-compression & hybrid bonding tools (Hanmi, ASMPT, Besi)"
+    - "Ultra-thin TSV wafer grinding, known-good-die (KGD) test handlers & ABF/interposer CoWoS integration"
+  primary_source_ids:
+    - src-micron-10k-fy2026
+    - src-micron-10q-q1-fy2027
+    - src-sk-hynix-hbm4-tsmc-mou-2024
+    - src-sk-hynix-q3-2026-results
+    - src-samsung-q3-2026-results
+    - src-counterpoint-dram-hbm-share-2026
+  last_audited_at: "2026-12-26"
+  primary_transport_mode: air_freight_dominant
+  maritime_corridors: [east_china_sea_korea_strait, taiwan_strait, south_china_sea, malacca_strait, trans_pacific]
+  key_ports_and_airports:
+    - "Seoul Incheon (ICN) air cargo (KR HBM3E/HBM4 known-good-die shipments)"
+    - "Taipei Taoyuan (TPE), Hiroshima (HIJ) & Singapore Changi (SIN) air cargo (Micron hubs)"
+    - "Port of Busan / Pyeongtaek (KR) & Port of Taichung (TW — bulk precursors & energy)"
+  reshoring_programs:
+    - "Micron US CHIPS Act ($6.17B awards: Boise ID & Clay NY) + Japan METI Hiroshima (~¥536B) & Singapore"
+    - "SK hynix $4B+ West Lafayette, IN HBM packaging plant ($458M CHIPS; HVM target H2 2029)"
+    - "Korea MOTIE KRW 622T Yongin Semiconductor Mega Cluster (2024-2047; SK hynix KRW 122T + Samsung KRW 360T)"
+  notes: "Four incompatible fiscal calendars: SK Hynix & Samsung end Dec 31 (KRW); Micron ends ~Aug 31/Sep 3 (US$ 52/53-week). HBM4 (2,048-bit interface, 12H 36GB / 16H 48GB) marks a structural coupling shift: SK Hynix outsources HBM4 logic base dies to TSMC (Apr 2024 MOU), intensifying Taiwan concentration, while Samsung leverages turnkey internal foundry base dies and Micron scales 1-beta HBM4 volume production (Q1 FY27 GM hit 86.7% with zero >10% single customer). Counter-evidence: CXMT (~9% general DRAM) remains blocked from advanced HBM by EUV/equipment export controls; Micron US/JP expansion & SK Hynix Indiana diversify long-term."
+  china_parallel_status: pilot_or_prototype_only
+  china_domestic_champions:
+    - "CXMT (ChangXin Memory Technologies)"
+    - "Huawei (HiBL 1.0 / HiZQ 2.0)"
+    - "YMTC (NAND partner)"
+  china_gap_vs_frontier_years_low: 3
+  china_gap_vs_frontier_years_high: 5
+  china_parallel_assessment: "USCC 2026 Ch. 8 cites late-Aug 2026 reporting that CXMT began small-quantity HBM3E sampling (tested by Alibaba T-Head and Cambricon) for 2027 ramp without public performance metrics; ~2 gen behind SK hynix/Samsung/Micron HBM3E/HBM4 volume."
+  china_parallel_source_ids:
+    - src-p704-uscc-2026-ch8-silicon-sovereignty
+    - src-p704-wiki-cxmt
+    - src-p704-wiki-ymtc
+    - src-p704-wiki-big-fund-detail
 
 - id: nvidia-broadcom-optical
   name: "AI Accelerator Architecture, CUDA Ecosystem, and 800G/1.6T Optical Interconnects"
   category: accelerator_interconnect
   country_iso2s: [US, CN, TW]
-  dominant_geography: "USA (NVIDIA, Broadcom, Coherent) & China/SE Asia (InnoLight optical assembly)"
+  dominant_geography: "USA (NVIDIA, Broadcom, Coherent, Lumentum) & China/SE Asia (InnoLight, Coherent/Lumentum assembly)"
   key_monopoly_companies: ["NVIDIA", "Broadcom", "Coherent", "Lumentum", "InnoLight"]
   upstream_dependency_ids: [tsmc-advanced-node, hbm-memory, us-eda-software, gallium-germanium]
   top_country_concentration_pct: 85
   lead_time_to_diversify_years: 5
+  lead_time_years_low: 3
+  lead_time_years_high: 8
   estimated_global_halt_months_if_failed: 24
+  halt_months_low: 12
+  halt_months_high: 36
   kinetic_or_embargo_risk_level: high
-  natural_hazard_and_climate_risk: "Upstream dependence on Taiwan/Korea silicon + Indium Phosphide/Gallium Arsenide laser substrates concentrated in China/Japan."
-  engineering_defense_and_resilience: "Hyperscaler custom ASIC diversification (Google TPU, AWS Trainium, Meta MTIA), Ultra Ethernet Consortium vs. InfiniBand, and Thailand/Malaysia optical transceiver assembly shifts."
-  notes: "Multi-hundred-thousand-GPU training clusters fail without ultra-low-latency NVLink/InfiniBand/Ethernet switching and 800G-1.6T silicon-photonics optical transceivers."
+  natural_hazard_risk_level: medium
+  primary_hazard_types: [extreme_weather_flood, seismic_tsunami, industrial_fire_grid]
+  natural_hazard_and_climate_risk: "Upstream dependence on Taiwan/Korea silicon + Indium Phosphide (InP)/Gallium Arsenide laser wafers, ~6,000 NVIDIA networking R&D FTEs in Israel (conflict/military-duty risk disclosed in FY26 10-K), and 5.85M sq ft Coherent manufacturing footprint in China."
+  engineering_defense_and_resilience: "Hyperscaler custom ASIC diversification (Google TPU + AWS Trainium = 24.55% of 2026-Q2 H100e), Ultra Ethernet Consortium vs. InfiniBand, PyTorch/Triton compiler portability, and optical transceiver assembly diversification into Thailand, Malaysia, Vietnam, and US (Sherman TX, Greensboro NC)."
+  annual_capacity_ceiling: "Disaggregated composite: (1) NVIDIA (FY26 ended Jan 25, 2026): $215,938M rev (+65% YoY; Data Center $193,737M [Compute $162,361M, Networking $31,376M +142%]; 71.1% GM, 60.4% OPM, $120,067M NI, $18,497M R&D, $13.0B Groq IP license, ~42k FTEs); Q3 FY27 (ended Oct 25, 2026) $115,844M (+103% YoY; Data Center $107.6B; 9M $293,681M). (2) Broadcom (FY26 ended Nov 1, 2026): $106,531M rev (+67% YoY), isolating Semiconductor Solutions $74,897M (70%, +103% YoY, 61% OPM; custom XPUs + Ethernet switches) from VMware Infrastructure Software $31,634M (30%, +17% YoY). (3) Optics: Coherent FY26 (Jun 30, 2026) $7,118M (Datacenter & Comms $5,275M +40% YoY vs. Industrial $1,844M; Q1 FY27 $2,370.3M, ~51.5k FTEs); Lumentum FY26 (Jun 27, 2026) $3,014.0M (+83.2% YoY, 41.7% GM; Q1 FY27 $1,262.6M 2.37x YoY, 51.0% GM, ~13.8k FTEs); Zhongji Innolight FY25 ~CNY 38.2B (800G/1.6T leader, Thailand ramp)."
+  key_sites:
+    - "Santa Clara, CA, US (NVIDIA HQ) & Yokneam / Tel Aviv, IL (~6,000 networking/InfiniBand/NVLink FTEs)"
+    - "Palo Alto & San Jose, CA, US (Broadcom HQ — custom AI XPU & Tomahawk/Jericho Ethernet switching R&D)"
+    - "Sherman, TX (700k sq ft) & Fremont, CA, US; China (5.85M sq ft); Malaysia (1.16M sq ft) — Coherent Corp."
+    - "San Jose, CA & Greensboro, NC, US; Thailand / UK / JP — Lumentum Holdings InP/EML lasers & transceivers"
+    - "Suzhou, Jiangsu, CN & Thailand — Zhongji Innolight 800G/1.6T optical module assembly"
+  sub_tier_dependencies:
+    - "TSMC <5nm logic + CoWoS-L & SK hynix/Samsung/Micron HBM3E/HBM4 (shared funnel for GPUs & custom ASICs)"
+    - "US EDA triopoly sign-off toolchains (Synopsys, Cadence, Siemens EDA)"
+    - "Indium Phosphide (InP) & GaAs substrates + EML/VCSEL laser epitaxy (exposed to China gallium/germanium/indium controls)"
+    - "ASC 280 buyer concentration: NVDA FY26 top-2 direct = 36% (9M FY27 top-4 = 48%); AVGO FY26 1 distributor = 49% (top-5 end = ~50%)"
+  primary_source_ids:
+    - src-nvidia-10k-fy2026
+    - src-nvidia-10q-q3-fy2027
+    - src-broadcom-10k-fy2026
+    - src-coherent-10k-fy2026
+    - src-coherent-10q-q1-fy2027
+    - src-lumentum-10k-fy2026
+    - src-lumentum-10q-q1-fy2027
+    - src-innolight-corporate-profile-2026
+  last_audited_at: "2026-12-26"
+  primary_transport_mode: air_freight_dominant
+  maritime_corridors: [taiwan_strait, south_china_sea, malacca_strait, trans_pacific]
+  key_ports_and_airports:
+    - "Taipei Taoyuan (TPE), Hong Kong (HKG), Shanghai Pudong (PVG) & Bangkok (BKK) air cargo (GPUs & 800G/1.6T optics)"
+    - "San Francisco (SFO) / Dallas-Fort Worth (DFW) & Penang (PEN) air cargo"
+    - "Ports of Shanghai, Shenzhen & Laem Chabang (TH — optical chassis/rack sub-assemblies)"
+  reshoring_programs:
+    - "Optical transceiver assembly shift from China to Thailand, Malaysia, Vietnam & US (Sherman TX / Greensboro NC)"
+    - "China Big Fund III (CNY 344B) supporting domestic AI accelerators (Huawei Ascend, Cambricon)"
+  notes: "Composite node preserving 19-node DAG while separating design/IP monopoly (US) from optical transceiver assembly (CN/SE Asia). Live P4.04 SQLite join (2026-Q2, 31.6538M H100e / $492.52B priced spend) refutes naive '>90% CUDA monopoly' claims: NVIDIA holds 66.26% H100e (20.9748M) / 81.13% spend ($399.60B) while Broadcom-TPU (Alphabet 6.2411M, 19.72%) + AWS Trainium (1.5313M, 4.84%) already supply 24.55% H100e at only 9.07% ($44.65B) of spend — yet BOTH stay trapped in the exact same EDA+TSMC+HBM+Spruce Pine funnel. Note Coherent retains legacy iivi-*.htm SEC filenames; Innolight profile site serves anti-bot JS challenge (honest null SHA)."
+  china_parallel_status: lagging_1_to_3_gen
+  china_domestic_champions:
+    - "Huawei HiSilicon (Ascend 910C / CloudMatrix384)"
+    - "Cambricon Technologies (Siyuan 590)"
+    - "Zhongji Innolight (optics)"
+  china_gap_vs_frontier_years_low: 2
+  china_gap_vs_frontier_years_high: 4
+  china_parallel_assessment: "Split node: single-die Ascend 910C trails Nvidia B200 ~3x TPP (12,800 vs 40,000) & ~2.5x HBM bandwidth (3.2 vs 8 TB/s), offset partly by CloudMatrix384 supernodes (384 Ascend NPUs, EP320, vllm-ascend). Upstream China leads optical preform (59%)/fiber (57%)/cable (47%)."
+  china_parallel_source_ids:
+    - src-p704-uscc-2026-ch8-silicon-sovereignty
+    - src-p704-arxiv-2506-12708-cloudmatrix384
+    - src-p704-huawei-annual-report-2025
+    - src-p704-github-vllm-ascend
+    - src-p704-wiki-cambricon
+    - src-p704-wiki-hisilicon
 
 # Layer 4 — Data-Center Power Generation, Grid Transmission, and Thermal Industrial Chain
 - id: heavy-duty-gas-turbines
   name: "Heavy-Duty Industrial Gas Turbines for Behind-the-Meter GW Data Centers"
   category: power_cooling_equipment
   country_iso2s: [US, DE, JP]
-  dominant_geography: "USA (GE Vernova), Germany (Siemens Energy), Japan (Mitsubishi Heavy Industries)"
+  dominant_geography: "USA (GE Vernova), Germany (Siemens Energy / Omterra), Japan (Mitsubishi Heavy Industries)"
   key_monopoly_companies: ["GE Vernova", "Siemens Energy", "Mitsubishi Heavy Industries"]
   upstream_dependency_ids: [copper-supply]
   top_country_concentration_pct: 75
   lead_time_to_diversify_years: 5
+  lead_time_years_low: 3
+  lead_time_years_high: 8
   estimated_global_halt_months_if_failed: 24
+  halt_months_low: 12
+  halt_months_high: 36
   kinetic_or_embargo_risk_level: low
-  natural_hazard_and_climate_risk: "Climate decarbonization mandates colliding with emergency natural-gas buildouts; extreme heatwaves reduce gas-turbine efficiency and spike peak grid load."
-  engineering_defense_and_resilience: "Aero-derivative smaller turbines, nuclear plant restarts (Three Mile Island), and battery/solar hybrids while awaiting multi-year turbine delivery slots."
-  notes: "Order books for large combined-cycle gas turbines are sold out 3-5+ years ahead due to hyperscalers bypassing utility grid queues."
+  natural_hazard_risk_level: medium
+  primary_hazard_types: [seismic_tsunami, heatwave_wet_bulb, extreme_weather_flood]
+  natural_hazard_and_climate_risk: "Multi-year sold-out production queues colliding with surging AI behind-the-meter natural-gas builds; extreme heatwaves derate gas-turbine output and spike peak load (ERCOT 91.1 GW July 2026 record; 15 TX campuses = 9.174 GW); MHI Takasago sits in Hyogo Nankai corridor; regional air-permitting/decarbonization lawsuits."
+  engineering_defense_and_resilience: "Aero-derivative smaller turbines (GEV 127 orders 9M 2026), solid-oxide fuel cells (Bloom Energy), battery/solar hybrids, nuclear restarts (Three Mile Island), and annualized factory capacity ramps (GEV targeting 20 GW -> 30 GW/yr by 2030)."
+  annual_capacity_ceiling: "Allied H/J-class triopoly (~75%+ combined share vs. lower US-only share): GE Vernova Power (FY25 rev $19,767M [total $38,068M incl. Wind -$598M EBITDA loss], 29.8 GW gas orders / 15.3 GW sales, $94.4B RPO; 9M 2026 Power $16,516M / $3,139M EBITDA, 36.7 GW orders [135 HDGT + 127 aero], 12.8 GW sales, $130.9B RPO; ~75k total FTEs). Siemens Energy / Omterra (FY26 ended Sep 30, 2026: €44.2B group rev, €68.1B orders, 1.54 book-to-bill, €164B record backlog, Gas Services & Grid Tech record highs; ~60 GW+ mid-2026 turbine backlog). MHI Energy Systems (FY25: 35 large-frame GTCC = 16 GW orders, 35 GW backlog; 1H FY26: 19 units / 8 GW, ~37 GW backlog)."
+  key_sites:
+    - "Greenville, SC & Schenectady, NY, US (GE Vernova H-class heavy-duty gas turbine manufacturing & HQ)"
+    - "Berlin, DE & Charlotte, NC, US (Siemens Energy / Omterra large gas turbine manufacturing hubs)"
+    - "Takasago, Hyogo, JP & Savannah, GA, US (Mitsubishi Heavy Industries GTCC / J-class hubs)"
+  sub_tier_dependencies:
+    - "Single-crystal nickel-superalloy hot-section turbine blade investment casting (Precision Castparts / Howmet Aerospace)"
+    - "Large closed-die steel rotor forgings & specialty thermal-barrier ceramic coatings"
+    - "Refined copper generators, HRSG steam boilers & high-pressure natural-gas pipeline taps"
+  primary_source_ids:
+    - src-ge-vernova-10k-fy2025
+    - src-ge-vernova-10q-q3-2026
+    - src-siemens-energy-omterra-q4-fy2026
+    - src-mhi-fy2025-4q-qa
+  last_audited_at: "2026-12-26"
+  primary_transport_mode: ocean_heavy_bulk
+  maritime_corridors: [trans_atlantic, trans_pacific, suez_red_sea, panama_canal]
+  key_ports_and_airports:
+    - "Ports of Charleston, SC, Savannah, GA & Albany, NY (US — 100-400t heavy-lift turbine breakbulk)"
+    - "Port of Hamburg / Bremen & Inland Westhafen Berlin (DE — Siemens Energy / Omterra rotors)"
+    - "Port of Kobe / Takasago (JP — MHI GTCC shipments)"
+  reshoring_programs:
+    - "GE Vernova domestic capacity ramp (20 GW -> 30 GW/yr target by 2030; Greenville SC & Schenectady NY)"
+    - "Siemens Energy / Omterra Charlotte NC & MHI Savannah GA localized US assembly/service expansion"
+  notes: "top_country_concentration_pct=75 represents the allied H/J-class triopoly (US/DE/JP) rather than single-country US share. Isolates GEV Power/Electrification from Wind (-$585M 9M26 EBITDA) and notes Siemens Energy AG's July 2026 rebrand to Omterra (omterra.com). Production slots are effectively booked into 2029-2031+. Live P4.03 SQLite join: 8/101 satellite-verified campuses explicitly disclose natural_gas (11.824 GW = 21.7% of all planned 54.465 GW / 39.0% of the 30.297 GW with disclosed power mix; 64 sites omit mix)."
+  china_parallel_status: lagging_1_to_3_gen
+  china_domestic_champions:
+    - "Dongfang Electric"
+    - "Shanghai Electric"
+    - "Harbin Electric"
+  china_gap_vs_frontier_years_low: 3
+  china_gap_vs_frontier_years_high: 6
+  china_parallel_assessment: "Domestic turbine OEMs deploy commercial F-class frames but lag the US/DE/JP H/J-class triopoly on single-crystal superalloy hot-section longevity; China mitigates grid bottlenecks via state coal/hydro/UHV expansion rather than BTM gas turbines."
+  china_parallel_source_ids:
+    - src-p704-uscc-2025-ch6-innovation-flywheels
+    - src-p704-uscc-2026-ch8-silicon-sovereignty
 
 - id: grid-transformers
   name: "Large Power Transformers (LPTs), HVDC Switchgear, and GOES Electrical Steel"
   category: grid_hardware
   country_iso2s: [CH, DE, KR, US, CN]
-  dominant_geography: "Specialized Global Manufacturing (Grain-Oriented Electrical Steel bottleneck)"
-  key_monopoly_companies: ["Hitachi Energy", "Siemens Energy", "GE Vernova", "Hyundai Electric", "Nippon Steel", "Cleveland-Cliffs"]
+  dominant_geography: "Specialized Global LPT OEMs (CH/DE/US/KR) & Concentrated Hi-B GOES Steel (JP/US/CN)"
+  key_monopoly_companies: ["Hitachi Energy", "Siemens Energy", "GE Vernova", "HD Hyundai Electric", "Nippon Steel", "Cleveland-Cliffs"]
   upstream_dependency_ids: [copper-supply]
   top_country_concentration_pct: 45
   lead_time_to_diversify_years: 4
+  lead_time_years_low: 3
+  lead_time_years_high: 7
   estimated_global_halt_months_if_failed: 24
+  halt_months_low: 12
+  halt_months_high: 36
   kinetic_or_embargo_risk_level: medium
-  natural_hazard_and_climate_risk: "Extreme weather (hurricanes, wildfires, winter storms like Texas 2021) destroys aging utility transformers faster than replacements ship, worsening grid waitlists."
-  engineering_defense_and_resilience: "Federal strategic transformer reserves, domestic US GOES steel capacity expansion, and hyperscaler direct long-term reservation contracts."
-  notes: "Multi-year lead times (2-4 years) for utility-scale step-up/step-down transformers directly throttle gigawatt AI campus energization."
+  natural_hazard_risk_level: high
+  primary_hazard_types: [extreme_weather_flood, heatwave_wet_bulb, industrial_fire_grid]
+  natural_hazard_and_climate_risk: "Extreme weather (hurricanes, wildfires, Winter Storm Uri Feb 2021 freezes) destroys aging utility transformers faster than replacements ship, compounding 120-210+ week UHV lead times and TX SB 6 / ERCOT 91.1 GW peak / 177.4 GW Batch Zero queue stress; heavy multi-hundred-ton transport limits."
+  engineering_defense_and_resilience: "Multi-billion global OEM factory expansions (Hitachi Energy $9B global / $457M South Boston VA LPT + $528M MS; GEV Prolec GE acquisition; HD Hyundai Electric Ulsan + Alabama 765kV lines), Nippon Steel $11B U.S. Steel GOES expansion roadmap, federal reserves, and amorphous-metal core R&D."
+  annual_capacity_ceiling: "Multi-country LPT OEMs (~45% top-country share) gated by hi-B GOES electrical steel: Hitachi Energy ($9B global plan, broke ground Jun 29, 2026 on $457M South Boston VA LPT plant); GE Vernova Electrification (FY25 rev $9,642M; 9M 2026 $10,459M / $1,939M EBITDA, $46.1B RPO incl. $5.0B Prolec GE); Siemens Energy / Omterra Grid Technologies (record FY26 revenue, ~€51B segment backlog); HD Hyundai Electric (FY25 KRW 4.08T rev, #1 US 765kV UHV share); Nippon Steel (Japan GOES leader + Apr 2026 U.S. Steel integration); Cleveland-Cliffs (sole integrated US GOES producer, FY25 Steelmaking $18,063M / total $18,610M, -$1,428M net loss, ~25k FTEs)."
+  key_sites:
+    - "Ludvika & Västerås, SE / South Boston, VA, US ($457M LPT expansion, Jun 2026) — Hitachi Energy"
+    - "Nuremberg, DE & Dresden, DE — Siemens Energy / Omterra Grid Technologies"
+    - "Ulsan, KR & Montgomery, AL, US — HD Hyundai Electric 765kV UHV transformer lines"
+    - "Butler, PA & Zanesville, OH, US (Cleveland-Cliffs sole-US GOES) & Yawata/Hirohata, JP (Nippon Steel)"
+  sub_tier_dependencies:
+    - "High-permeability grain-oriented electrical steel (hi-B GOES) cold-rolled silicon steel laminations"
+    - "High-voltage condenser bushings, on-load tap changers (OLTCs) & kraft cellulose insulation board"
+    - "Continuously transposed copper winding cable & specialized 200-400+ metric-ton rail/Schnabel transport"
+  primary_source_ids:
+    - src-hitachi-energy-south-boston-va-2026
+    - src-ge-vernova-10q-q3-2026
+    - src-siemens-energy-omterra-q4-fy2026
+    - src-cleveland-cliffs-10k-fy2025
+    - src-nippon-steel-uss-electrical-steel-2026
+  last_audited_at: "2026-12-26"
+  primary_transport_mode: ocean_heavy_bulk
+  maritime_corridors: [trans_atlantic, trans_pacific, east_china_sea_korea_strait, suez_red_sea, north_sea_english_channel]
+  key_ports_and_airports:
+    - "Port of Ulsan (KR — HD Hyundai Electric 765 kV UHV Ro-Ro/heavy-lift exports)"
+    - "Port of Gothenburg (SE) & Port of Hamburg / Rotterdam (EU — Hitachi/Omterra LPTs)"
+    - "Ports of Norfolk, VA, Mobile, AL & Houston, TX (US — Schnabel-car inland rail transfers)"
+  reshoring_programs:
+    - "Hitachi Energy $9B global expansion ($457M South Boston VA LPT plant broke ground Jun 2026 + $528M MS)"
+    - "HD Hyundai Electric Montgomery AL 765 kV line & Nippon Steel / U.S. Steel GOES electrical steel roadmap"
+  notes: "Composite node separating diversified LPT assembly (multi-country) from concentrated hi-B GOES electrical steel (single-firm US domestic supply at Cleveland-Cliffs Butler/Zanesville, supplemented by Japan's Nippon Steel & planned U.S. Steel Big River GOES line). Multi-year LPT delivery queues (120-210+ weeks for UHV units) throttle P4.03's +33.217 GW incremental planned campus power even after generation is contracted. Counter-evidence: record OEM CapEx ($9B Hitachi Energy, Prolec GE, U.S. Steel GOES) and amorphous-metal cores ease post-2028 deficits."
+  china_parallel_status: commercial_parity_or_cost_leader
+  china_domestic_champions:
+    - "TBEA"
+    - "China XD Electric"
+    - "Baowu Steel (hi-B GOES)"
+  china_gap_vs_frontier_years_low: 0
+  china_gap_vs_frontier_years_high: 0
+  china_parallel_assessment: "Cost-competitive global scale across UHV AC/DC power transformers, switchgear, and hi-B GOES electrical steel; electrification reaches 29% of China final energy consumption vs 21% US (USCC 2026 Ch. 8 footnote citing 2025 Ch. 10)."
+  china_parallel_source_ids:
+    - src-p704-uscc-2026-ch8-silicon-sovereignty
+    - src-p704-uscc-2025-ch6-innovation-flywheels
 
 - id: liquid-cooling-power-gear
   name: "Direct-to-Chip Liquid Cooling CDUs, UPS, and High-Density Power Distribution"
   category: power_cooling_equipment
   country_iso2s: [US, FR, TW]
-  dominant_geography: "USA (Vertiv, Eaton), France (Schneider Electric), Taiwan (Delta Electronics)"
+  dominant_geography: "USA (Vertiv, Eaton [IE domicile]), France (Schneider Electric/Motivair), Taiwan (Delta Electronics)"
   key_monopoly_companies: ["Vertiv", "Schneider Electric", "Eaton", "Delta Electronics"]
   upstream_dependency_ids: [copper-supply, freshwater-arid-hubs]
   top_country_concentration_pct: 60
   lead_time_to_diversify_years: 2
+  lead_time_years_low: 1
+  lead_time_years_high: 4
   estimated_global_halt_months_if_failed: 12
+  halt_months_low: 6
+  halt_months_high: 18
   kinetic_or_embargo_risk_level: low
-  natural_hazard_and_climate_risk: "Rising ambient wet-bulb temperatures from climate change increase cooling energy overhead (PUE degradation) across Southern US, Middle East, and Asian hubs."
-  engineering_defense_and_resilience: "Closed-loop liquid cooling mandatory for 100kW+ Blackwell/Rubin racks, modular prefabricated power skids, and multi-continent assembly."
-  notes: "Rack power densities jumping from ~15kW to 120kW-600kW+ require specialized liquid Coolant Distribution Units (CDUs) and switchgear with stretched delivery schedules."
+  natural_hazard_risk_level: medium
+  primary_hazard_types: [heatwave_wet_bulb, drought_water_stress, industrial_fire_grid]
+  natural_hazard_and_climate_risk: "Rising ambient wet-bulb temperatures degrade heat-rejection efficiency and push southern US (TX 9.174 GW, SW 4.469 GW)/Gulf (AE 1.400 GW)/Asian (MY Johor 1.956 GW) campuses toward 40-45°C warm-water closed-loop DLC & dry hybrids (trading modest PUE penalty for zero evaporative water); coolant leak/biofouling/quick-disconnect reliability exposure."
+  engineering_defense_and_resilience: "Closed-loop direct-to-chip CDUs mandatory for 120-600 kW+ Blackwell/Rubin racks, modular prefabricated power skids (Eaton Fibrebond), multi-continent assembly, and 2025-2026 vertical M&A consolidation (Schneider/Motivair, Vertiv/PurgeRite, Eaton/$9.55B Boyd Thermal)."
+  annual_capacity_ceiling: "Rapidly consolidating 4-firm tier: Vertiv (FY25 rev $10,229.9M, $1,829.7M OP, $1,332.8M NI, $15.0B backlog [2.08x YoY vs. $7.2B], ~34k FTEs; 9M 2026 $10,236.6M [Q3 $4,312.8M +61.2% YoY, $983.8M OP, $764.5M NI]; PurgeRite acq. Dec 2025). Eaton (IE domicile; FY25 total $27,448M [97k FTEs]; isolating Electrical Americas $13,276M [29.9% OPM] + Electrical Global $6,815M from Aerospace $4,249M / Vehicle $2,505M; 9M 2026 $24,929M, $26.2B backlog, $9.55B Boyd Thermal liquid-cooling acq. Mar 12, 2026 + Fibrebond). Schneider Electric (FR; 75% Motivair stake Feb 2025, $850M EV, European CDU doubling). Delta Electronics (TW; 11M 2026 NT$686,293M +36.9% YoY; Nov NT$71,959M, Power Electronics 53% / Infrastructure 34%)."
+  key_sites:
+    - "Westerville, OH & Delaware, OH, US (Vertiv HQ & thermal management manufacturing)"
+    - "Dublin, IE (legal domicile) / Beachwood, OH, US (Eaton Electrical HQ) & Boyd Thermal global sites"
+    - "Rueil-Malmaison, FR & Buffalo, NY, US (Schneider Electric / Motivair CDU plants)"
+    - "Taipei & Taoyuan, TW (Delta Electronics high-density server power & 3MW-class CDUs)"
+  sub_tier_dependencies:
+    - "Precision brazed-plate heat exchangers, variable-speed canned-motor pumps & leak-free QDCs (quick-disconnect couplings)"
+    - "Medium-voltage switchgear, static transfer switches, high-capacity busways & UPS battery packs"
+    - "Cold-plate copper skiving & PG25/glycol thermal-loop fluid conditioning services (PurgeRite)"
+  primary_source_ids:
+    - src-vertiv-10k-fy2025
+    - src-vertiv-10q-q3-2026
+    - src-eaton-10k-fy2025
+    - src-eaton-10q-q3-2026
+    - src-schneider-motivair-acquisition-2025
+    - src-delta-nov-2026-revenue
+  last_audited_at: "2026-12-26"
+  primary_transport_mode: hybrid_air_sea
+  maritime_corridors: [taiwan_strait, south_china_sea, trans_pacific, trans_atlantic, suez_red_sea]
+  key_ports_and_airports:
+    - "Ports of Taipei/Keelung (TW), Los Angeles/Long Beach (US) & Le Havre/Rotterdam (EU — skids/CDUs)"
+    - "Columbus (CMH), Buffalo (BUF) & Taipei Taoyuan (TPE) air cargo (QDCs, cold plates & rush CDU parts)"
+  reshoring_programs:
+    - "Eaton $9.55B Boyd Thermal acquisition (Mar 2026) & Fibrebond US prefabricated power skids"
+    - "Schneider Electric / Motivair EU & Buffalo NY CDU capacity doubling; Vertiv Ohio/MX/EU lines"
+  notes: "Fastest-diversifying physical node (1/2/4 yr) yet acutely tight in 2026 due to 15 kW -> 120-600 kW+ rack jump triggering $10.4B+ in liquid-cooling M&A (Eaton/Boyd $9.55B Mar 2026 + Schneider/Motivair $850M EV Feb 2025). Resolves P4.03 satellite visibility artifact: live data_centers shows 0/101 liquid_direct_to_chip tags because Epoch's 30/101 tagged sites observe external heat rejection (evaporative towers 20 / 7.795 GW, air chillers 7 / 2.706 GW, dry condensers 1+1 hybrid) rather than indoor rack CDUs. Schneider Motivair PDF returns HTTP 403 WAF (honest null SHA)."
+  china_parallel_status: commercial_parity_or_cost_leader
+  china_domestic_champions:
+    - "Huawei Digital Power"
+    - "Envicool"
+    - "Domestic rack-power & CDU OEMs"
+  china_gap_vs_frontier_years_low: 0
+  china_gap_vs_frontier_years_high: 1
+  china_parallel_assessment: "Rapid domestic scaling of closed-loop liquid cooling CDUs and modular power distribution supporting high-density supernodes such as Huawei CloudMatrix384 (384 Ascend NPUs + 192 Kunpeng CPUs per rack domain)."
+  china_parallel_source_ids:
+    - src-p704-arxiv-2506-12708-cloudmatrix384
+    - src-p704-uscc-2025-ch6-innovation-flywheels
 
 # Layer 6 — Embodied AI & Humanoid Robotics Physical Hardware Chokepoints (Ring 2B)
 - id: ndfeb-rare-earth-magnets
@@ -249,15 +1038,73 @@
   category: rare_earth_magnets
   country_iso2s: [CN, JP]
   dominant_geography: "China (~90% global rare-earth magnet processing & heavy-REE separation; Japan ~8%)"
-  key_monopoly_companies: ["JL MAG Rare-Earth", "Zhong Ke San Huan", "Proterial (Hitachi Metals)", "Shin-Etsu Chemical"]
+  key_monopoly_companies: ["JL MAG Rare-Earth", "Zhong Ke San Huan", "Proterial (Hitachi Metals)", "Shin-Etsu Chemical", "MP Materials"]
   upstream_dependency_ids: [gallium-germanium]
   top_country_concentration_pct: 90
   lead_time_to_diversify_years: 7
+  lead_time_years_low: 5
+  lead_time_years_high: 12
   estimated_global_halt_months_if_failed: 24
+  halt_months_low: 12
+  halt_months_high: 36
   kinetic_or_embargo_risk_level: critical
-  natural_hazard_and_climate_risk: "Heavy rare-earth mining environmental/tailings regulation and Chinese export-license tightening (2025-2026 dual-use controls)."
-  engineering_defense_and_resilience: "MP Materials / Lynas non-Chinese separation buildout, heavy-REE-reduced grain-boundary diffusion magnets, and ferrite/wound-rotor fallback designs (heavier, lower torque density)."
-  notes: "Each full-size humanoid robot requires ~2-4 kg of high-grade NdFeB permanent magnets across 28-40+ rotary/linear joint actuators; scaling to 1M+ humanoids/yr collides directly with EV traction-motor magnet supply and Chinese export controls."
+  natural_hazard_risk_level: medium
+  primary_hazard_types: [drought_water_stress, extreme_weather_flood]
+  natural_hazard_and_climate_risk: "Heavy rare-earth mining environmental/tailings regulation and Chinese export-license tightening (MOFCOM Apr 2025 7-HREE controls; Oct 2025 Ann. 61 0.1% mirror-FDPR de minimis threshold)."
+  engineering_defense_and_resilience: "MP Materials (Mountain Pass, CA / Independence Fort Worth & 10X Northlake, TX) and Lynas non-Chinese separation buildout, heavy-REE-reduced grain-boundary diffusion magnets, and ferrite/wound-rotor fallback designs (heavier, lower torque density)."
+  annual_capacity_ceiling: "USGS MCS 2026 (2025e): global rare-earth mine 390,000 t REO (China 270,000 t / 69.2%; US 51,000 t / 13.1%; US compounds/metals import reliance 67%), while China retains ~90%+ of global sintered NdFeB magnet refining/processing (IEA 2026 Critical Minerals Outlook; MOFCOM Ann. 61). Audited US reshoring benchmark — MP Materials (SEC FY2025 10-K, filed 2026-02-26; Q3 2026 10-Q, filed 2026-11-06): FY2025 revenue $224.44M (Q3 2026 $147.66M +176% YoY; 9M 2026 $346.79M; Magnetics ext. $56.23M 9M), 50,692 MTs REO & 2,599 MTs separated NdPr oxide (+101% YoY; ceased all China sales Jul 2025 under DoW PPA), Independence Fort Worth TX commenced NdFeB magnets Dec 2025 targeting 3,000 MTs/yr (barely 1x Optimus 1.04M/yr mid-envelope demand of 3,120 t/yr before EVs/wind/defense), plus 10X Northlake TX (spring 2026 groundbreaking, 2028 commissioning, 7,000 MTs/yr est., $140M DoW EBITDA floor)."
+  key_sites:
+    - "Baotou (Inner Mongolia) & Ganzhou (Jiangxi), CN (light/heavy-REE separation & sintered NdFeB hubs)"
+    - "Mountain Pass, CA, US (MP Materials mining/separation, 50,692 MTs REO / 2,599 MTs NdPr in FY2025)"
+    - "Fort Worth (Independence, Dec 2025 start -> 3,000 MTs/yr) & Northlake (10X, 2028 -> 7,000 MTs/yr), TX, US"
+    - "Japan sintered NdFeB specialty lines (Proterial / Shin-Etsu Chemical)"
+  sub_tier_dependencies:
+    - "Heavy rare-earth oxides (Dy/Tb) for high-coercivity servo magnets operating at elevated motor temperatures"
+    - "MOFCOM export-licensing clearances (Apr 2025 HREE controls & Ann. 61 0.1% de minimis rule)"
+    - "Electrowinning metal-reduction furnaces, strip-casting, jet-milling, and sintering press tooling"
+    - "Grain-boundary-diffusion IP and acid-leaching environmental tailings permits"
+  primary_source_ids:
+    - src-usgs-mcs2026-rare-earths
+    - src-cset-mofcom-2025-61
+    - src-p503-iea-critical-minerals-2026
+    - src-p503-mp-materials-10k-fy2025
+    - src-p503-mp-materials-10q-q3-2026
+  last_audited_at: "2026-12-27"
+  primary_transport_mode: hybrid_air_sea
+  maritime_corridors: [south_china_sea, east_china_sea_korea_strait, malacca_strait, trans_pacific]
+  key_ports_and_airports:
+    - "Ports of Tianjin, Qingdao & Shanghai (CN — Baotou/Ganzhou sintered NdFeB magnet exports)"
+    - "Port of Yokohama (JP) & Port of Los Angeles / Long Beach (US)"
+  reshoring_programs:
+    - "MP Materials Mountain Pass CA -> Independence TX (3,000 MTs/yr) + 10X Northlake TX (7,000 MTs/yr est., 2028; DoW $140M EBITDA floor)"
+    - "Lynas Rare Earths (AU/MY/US; lynasrareearths.com HTTP 403 WAF, unmirrored)"
+    - "EU Critical Raw Materials Act (2024: 40% processing / 25% recycling 2030 targets) & Japan JOGMEC diversification"
+  notes: "P5.03 audit complete (17/19 DAG nodes). Each full-size humanoid requires ~2-4 kg of high-grade NdFeB permanent magnets (2,080 / 3,120 / 4,160 metric tons/yr at 1.04M/yr Optimus target). Counter-evidence: MP Materials Independence TX + 10X Northlake TX combine for ~10,000 MTs/yr post-2028 US capacity, and grain-boundary-diffusion / heavy-REE-free R&D lowers Dy/Tb intensity over time."
+  china_parallel_status: china_dominant_exporter
+  china_domestic_champions:
+    - "JL MAG Rare-Earth"
+    - "Zhong Ke San Huan"
+    - "China Rare Earth Group"
+  china_gap_vs_frontier_years_low: 0
+  china_gap_vs_frontier_years_high: 0
+  china_parallel_assessment: "Core reverse-leverage chokepoint (~90% global sintered NdFeB magnet processing & heavy-REE Dy/Tb separation), directly feeding EV/robotics flywheels documented in USCC 2025 Ch. 6 and MOFCOM licensing regimes."
+  china_parallel_source_ids:
+    - src-p704-uscc-2025-ch6-innovation-flywheels
+    - src-p704-uscc-2026-ch8-silicon-sovereignty
+  usgs_mineral_audit_edition: "MCS2026"
+  usgs_mine_top_country_iso2: "CN"
+  usgs_mine_top_share_pct: 69.23
+  usgs_mine_hhi_0_to_10000: 5054
+  usgs_refining_top_country_iso2: null
+  usgs_refining_top_share_pct: null
+  usgs_refining_hhi_0_to_10000: null
+  usgs_us_net_import_reliance_label: "67% (REO compounds & metals); 100% (Heavy REEs)"
+  usgs_mineral_audit_summary: "USGS MCS 2026 (2025e) REO mining: China 270,000 / 390,000 t (69.23%), US 51,000 t (13.08%), lower-bound named-country mine HHI 5054 (excl. Other countries residual 0.14%). Magnet refining/separation is NOT disaggregated in MCS2026_Commodities_Data.csv (kept null rather than conflating mining with ~90% China sintered NdFeB magnet processing)."
+  usgs_mineral_source_ids:
+    - src-p705-usgs-mcs2026-commodities-csv
+    - src-p705-usgs-mcs2026-t7-salient
+    - src-p705-usgs-mcs2026-fig2-reliance
+    - src-p705-usgs-mcs2026-t4-export-ctrl
 
 - id: precision-robot-actuators
   name: "Harmonic/Cycloidal Reducers, Planetary Roller Screws, and Frameless Torque Motors"
@@ -268,11 +1115,53 @@
   upstream_dependency_ids: [ndfeb-rare-earth-magnets]
   top_country_concentration_pct: 65
   lead_time_to_diversify_years: 4
+  lead_time_years_low: 2
+  lead_time_years_high: 7
   estimated_global_halt_months_if_failed: 12
+  halt_months_low: 6
+  halt_months_high: 24
   kinetic_or_embargo_risk_level: high
-  natural_hazard_and_climate_risk: "Japanese precision-machining seismic risk (Nagano/Mie plants) and ultra-high-precision CNC grinding machine backlogs."
-  engineering_defense_and_resilience: "Rapid Chinese domestic planetary-roller-screw and harmonic-reducer scaling (bringing actuator BOM down 50-70% in 2024-2026) and vertically integrated OEM actuator lines."
-  notes: "Joint actuators and reducers represent ~45-60% of a humanoid robot's Bill of Materials; backlash, wear life under continuous 2-shift load, and CNC thread-grinding throughput gate mass production."
+  natural_hazard_risk_level: high
+  primary_hazard_types: [seismic_tsunami, industrial_fire_grid]
+  natural_hazard_and_climate_risk: "Japanese precision-machining seismic risk (Nagano/Mie plants) and ultra-high-precision CNC thread-grinding machine backlogs."
+  engineering_defense_and_resilience: "Rapid Chinese domestic planetary-roller-screw and harmonic-reducer scaling (bringing actuator BOM down 50-70% in 2024-2026) and vertically integrated OEM actuator lines (Figure BotQ targets 3M actuators/4 yr)."
+  annual_capacity_ceiling: "IFR World Robotics 2026 baseline: 603,307 global industrial robot installations in 2025 (~3.62M implied 6-axis industrial joint actuators/yr). Scaling Tesla Optimus alone to 20k/wk (1.04M/yr) at [28, 40, 50] actuators/unit requires [29.12M, 41.60M, 52.00M] precision actuators/yr — 8.04x-14.37x the entire global industrial robot actuator industry. Incumbent Japanese strain-wave/cycloidal leaders (Harmonic Drive Systems IR, Nabtesco IR; static HTML shells JS-rendered, revenues not scraped from blank DOM) and Swiss/German planetary-roller-screw makers face acute CNC thread-grinding lead times, while Figure BotQ (2025-03-15) targets 3.0M internal actuators over 4 years (100k robots)."
+  key_sites:
+    - "Hotaka / Matsumoto, Nagano, JP (Harmonic Drive Systems strain-wave gear plants)"
+    - "Tsu, Mie, JP (Nabtesco precision cycloidal reduction-gear plants)"
+    - "Suzhou & Zhejiang, CN (Leaderdrive harmonic reducers, Sanhua actuator assemblies)"
+    - "Switzerland / Germany (Rollvis / Bosch Rexroth planetary roller screws; Maxon motors)"
+  sub_tier_dependencies:
+    - "Sintered NdFeB permanent magnets for high-torque-density frameless brushless motors"
+    - "Ultra-high-precision CNC internal/external thread-grinding machines for planetary roller screws"
+    - "Specialty high-fatigue bearing steels, cross-roller bearings, and optical/magnetic absolute encoders"
+    - "Thermal-management potting resins and zero-backlash flex-spline metallurgy"
+  primary_source_ids:
+    - src-p503-hds-ir-highlights
+    - src-p503-nabtesco-ir-finance
+    - src-rob-ifr-wr2026-global
+    - src-rob-ifr-wr2026-pres-pdf
+    - src-p503-figure-botq-2025
+  last_audited_at: "2026-12-27"
+  primary_transport_mode: hybrid_air_sea
+  maritime_corridors: [east_china_sea_korea_strait, south_china_sea, trans_pacific, north_sea_english_channel, suez_red_sea]
+  key_ports_and_airports:
+    - "Port of Nagoya (JP), Port of Shanghai / Ningbo (CN) & Port of Hamburg (DE)"
+    - "Chubu Centrair (NGO) & Shanghai Pudong (PVG) air cargo (precision rush actuators)"
+  reshoring_programs:
+    - "China domestic actuator/planetary-roller-screw scaling (Suzhou/Zhejiang, Leaderdrive/Sanhua)"
+    - "US/EU vertically integrated OEM actuator lines (Tesla Fremont/Austin, Figure BotQ 3M/4-yr target)"
+  notes: "P5.03 audit complete (18/19 DAG nodes). Joint actuators/reducers represent ~45-60% of humanoid BOM; 1.04M/yr humanoids demand 8.04x-14.37x global 2025 industrial robot actuator flow. Counter-evidence: Chinese domestic supply deflation (50-70% BOM reduction 2024-2026; Unitree G1 ~$16k ASP) proves high-volume cost curves exist for lighter-duty actuators. Upstream IR quirk: HDS & Nabtesco static HTML IR pages are JS-rendered shells (maxongroup.com 404); no unverified yen figures imputed."
+  china_parallel_status: commercial_parity_or_cost_leader
+  china_domestic_champions:
+    - "Leaderdrive"
+    - "Sanhua Intelligent Controls"
+    - "EV-crossover actuator suppliers"
+  china_gap_vs_frontier_years_low: 0
+  china_gap_vs_frontier_years_high: 2
+  china_parallel_assessment: "EV manufacturing overcapacity accelerates China actuator/harmonic-drive scaling (USCC 2025 Ch. 6 interlocking flywheel table: actuators, harmonic systems, thermal management), compressing humanoid BOM while high-end endurance closes vs JP."
+  china_parallel_source_ids:
+    - src-p704-uscc-2025-ch6-innovation-flywheels
 
 - id: dexterous-tactile-hands
   name: "Multi-DoF Dexterous Robotic Hands, Miniature Actuators, and Tactile Sensor Arrays"
@@ -283,8 +1172,51 @@
   upstream_dependency_ids: [ndfeb-rare-earth-magnets, precision-robot-actuators]
   top_country_concentration_pct: 55
   lead_time_to_diversify_years: 4
+  lead_time_years_low: 2
+  lead_time_years_high: 7
   estimated_global_halt_months_if_failed: 12
+  halt_months_low: 6
+  halt_months_high: 18
   kinetic_or_embargo_risk_level: medium
+  natural_hazard_risk_level: low
+  primary_hazard_types: [industrial_fire_grid, heatwave_wet_bulb]
   natural_hazard_and_climate_risk: "Micro-actuator thermal fatigue, tendon/cable stretch, and elastomer tactile-skin delamination under factory oils/abrasion."
-  engineering_defense_and_resilience: "Modular field-replaceable hand cartridges, forearm-mounted actuator relocation (Optimus Gen 3), and hybrid vision-plus-force-torque control."
-  notes: "Widely documented as the #1 hardware engineering and manual-assembly bottleneck delaying Tesla Optimus and peer humanoids from moving from hundreds of pilot units to tens of thousands per week."
+  engineering_defense_and_resilience: "Modular field-replaceable hand cartridges, forearm-mounted actuator relocation (Optimus Gen 3), directly actuated fewer-DoF industrial hands (Boston Dynamics Atlas 13-DoF), and 2-DoF paddle commercial bypasses (Agility Digit >100k totes at GXO)."
+  annual_capacity_ceiling: "No industrial supplier today manufactures millions of multi-DoF tactile hands/yr. Audited force/torque sensor benchmark — Novanta Inc. (SEC FY2025 10-K, filed 2026-02-23; acquired ATI Industrial Automation in 2021 for $223.9M): FY2025 total revenue $980.60M (+3.3% YoY), Automation Enabling Technologies segment $500.84M (+2.1% YoY). Reference Shadow Dexterous Hand packs 20 tendon-driven motors + tactile fingertips at research scale. Scaling Tesla Optimus (22 DoFs/hand = 44 hand DoFs/unit) to 20k/wk (1.04M/yr) requires 45.76M miniature hand DoFs/yr — an order-of-magnitude leap beyond current precision end-of-arm production."
+  key_sites:
+    - "Fremont, CA & Austin, TX, US (Tesla Optimus 22-DoF hand R&D & pilot assembly)"
+    - "San Jose, CA, US (Figure AI BotQ Figure 03 paperclip-sensitivity custom tactile hands)"
+    - "Waltham, MA, US (Boston Dynamics 13-DoF directly actuated Atlas hand)"
+    - "Apex, NC / Bedford, MA, US (Novanta / ATI Industrial Automation force-torque sensors)"
+    - "London, GB (Shadow Robot Company) & Beijing / Shenzhen, CN (Inspire-Robots micro-linear hands)"
+  sub_tier_dependencies:
+    - "Miniature coreless DC / brushless micro-motors and precision micro-planetary gearheads"
+    - "Multi-axis MEMS force-torque and capacitive/optical tactile fingertip arrays (Novanta/ATI, custom OEM)"
+    - "Ultra-high-molecular-weight polyethylene (UHMWPE) / steel tendon cables & abrasion-resistant elastomer skins"
+    - "Sub-millimeter manual/automated wire-harness routing and thermal potting inside constrained palm volumes"
+  primary_source_ids:
+    - src-p503-novanta-10k-fy2025
+    - src-p503-shadow-dexterous-hand
+    - src-p503-bd-robot-hands
+    - src-p503-figure-03-2025
+    - src-p503-tesla-10k-fy2025
+    - src-vla-tesla-10q-q3-2026
+  last_audited_at: "2026-12-27"
+  primary_transport_mode: air_freight_dominant
+  maritime_corridors: [trans_pacific, south_china_sea]
+  key_ports_and_airports:
+    - "Austin (AUS) / San Francisco (SFO, US) & Beijing (PEK) / Shenzhen (SZX, CN) air cargo"
+    - "Frankfurt (FRA) / Zurich (ZRH, CH-DE) & Tokyo Narita (NRT, JP) air cargo (micro-motors/MEMS)"
+  reshoring_programs:
+    - "US/CN vertically integrated humanoid OEM hand assembly lines (Tesla Optimus Gen 3, Figure BotQ, BD Atlas 13-DoF)"
+  notes: "P5.03 audit complete (19/19 DAG nodes — 100% of Ring 2 + Ring 2B SPOFs audited). Widely documented as the #1 hardware reliability and manual-assembly bottleneck delaying mass-volume humanoids (45.76M hand DoFs/yr at 20k/wk Optimus). Counter-evidence: pragmatic commercial bypasses (Agility Digit 2-DoF paddles >100k GXO totes; Nasdaq: AGLT) and Boston Dynamics' directly actuated 13-DoF hand explicitly trade human mimicry for industrial uptime and sim-to-real durability."
+  china_parallel_status: commercial_parity_or_cost_leader
+  china_domestic_champions:
+    - "Inspire-Robots"
+    - "Unitree Robotics"
+    - "AgiBot"
+  china_gap_vs_frontier_years_low: 0
+  china_gap_vs_frontier_years_high: 2
+  china_parallel_assessment: "Rapid iteration in domestic miniature linear-actuator multi-DoF hands leveraged by China EV/consumer-electronics industrial commons, though million-unit industrial reliability remains unproven globally across both US and Chinese OEMs."
+  china_parallel_source_ids:
+    - src-p704-uscc-2025-ch6-innovation-flywheels

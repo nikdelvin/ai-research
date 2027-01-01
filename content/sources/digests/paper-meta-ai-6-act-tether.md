@@ -18,7 +18,7 @@
 
 | Model ID | Name | Tier | Release | Modality | Arch | Openness | License | Params (Total / Active B) | Context | ECI |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `meta-ai/6-act-tether` | 6-Act Tether | T2 | `2021-08-03` | `robotics_vla` | `dense` | `L2_open_weights_permissive` | `Open-Weights-Unrestricted` | 0.005B | — | — |
+| `meta-ai/6-act-tether` | 6-Act Tether | T2 | `2021-08-03` | `robotics_vla` | `rl_policy` | `L2_open_weights_permissive` | `Open-Weights-Unrestricted` | 0.005B | — | — |
 
 ## Grounded Factual Overview
 

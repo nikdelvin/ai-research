@@ -2,7 +2,7 @@
 
 Use these copy-paste prompt templates to execute any atomic step from [ROADMAP.md](./ROADMAP.md) inside a **brand-new, clean context window** while preserving 100% of our engineering standards, scientific rigor, and governance guardrails.
 
-> **How to use**: Pick your target Step ID (e.g., `P2.01`, `P3.02`, `P3.10`, `P4.05`, `P4.12`, `P4.14`, `P4.16`, `P4.26`–`P4.31`, `P5.04`) from [ROADMAP.md](./ROADMAP.md), select the matching template below, replace `<STEP_ID>` (and any optional `<EXTRA_NOTES>`), and paste into a fresh session in `/Users/nikdelvin/Projects/ai-research`.
+> **How to use**: Pick your target Step ID (e.g., `P2.01`, `P3.02`, `P3.10`, `P4.05`, `P4.12`, `P4.14`, `P4.16`, `P4.26`–`P4.31`, `P5.04`, `P8.01`–`P8.06`, `P9.01`–`P9.06`, `P10.01`–`P10.10`, `P11.01`–`P11.09`) from [ROADMAP.md](./ROADMAP.md), select the matching template below, replace `<STEP_ID>` (and any optional `<EXTRA_NOTES>`), and paste into a fresh session in `/Users/nikdelvin/Projects/ai-research`.
 
 ---
 
@@ -29,7 +29,7 @@ Additional focus / notes for this step (optional): <NONE>
 
 ## Template 2 — `[DATA]` Ingestion Step Prompt (Single Upstream Data Source)
 
-Use for steps tagged `[DATA]` (e.g., `P2.02` Epoch Models, `P2.04` OpenRouter, `P3.01` OpenAlex, `P3.02` CORE 16,260, `P3.03` Scolary, `P4.12` SEC EDGAR XBRL, `P4.13` Equity Cycles & Shiller CAPE, `P4.15` Live GPU Spot-Rental Decay, `P5.01` JST/Maddison):
+Use for steps tagged `[DATA]` (e.g., `P2.02` Epoch Models, `P2.04` OpenRouter, `P3.01` OpenAlex, `P3.02` CORE 16,260, `P3.03` Scolary, `P4.12` SEC EDGAR XBRL, `P4.13` Equity Cycles & Shiller CAPE, `P4.15` Live GPU Spot-Rental Decay, `P5.01` IFR Robotics, `P7.01` JST/Maddison):
 
 ````text
 We are executing `[DATA]` ingestion step <STEP_ID> from ROADMAP.md in `/Users/nikdelvin/Projects/ai-research`.
@@ -55,7 +55,7 @@ Specific goals for this `[DATA]` step:
 
 ## Template 3 — `[THEORY]`, `[EVIDENCE]`, or `[AUDIT]` Deep-Analysis Step Prompt
 
-Use for steps tagged `[THEORY]`, `[EVIDENCE]`, `[AUDIT]`, `[DOSSIER]`, or `[FORECAST]` (e.g., `P2.15` Epoch Validation, `P3.09` E1–E4 Evidence Ledger, `P3.10` Copyright Litigation & Licensing Moats, `P3.11` Top-5 Scientific Fields, `P3.12` AI-Slopification, `P3.13` Wave-3 Skydive, `P4.05`–`P4.11` Supply-Chain SPOF Audits, `P4.14` Forensic SPVs/Circular Financing/Customer Concentration, `P4.16` Private Credit/Shadow-Banking Contagion, `P4.17` Reverse-Acquihires/SBC/Insider Forensics, `P4.21` GPU Depreciation & Re-Consolidated Leverage, `P4.22` Tech-Bubble & Equity-Cycle Cliometrics, `P4.23` Automation-Demand Paradox, `P4.25` Lab-Claim Audits, `P4.26`–`P4.31` 6-Part AI Security Pillar, `P4.32` Pre-Registered Forecasts, `P5.04` China Parallel Silicon & Open-Weight Margin Weapon):
+Use for steps tagged `[THEORY]`, `[EVIDENCE]`, `[AUDIT]`, `[DOSSIER]`, or `[FORECAST]` (e.g., `P2.15`, `P3.09`–`P3.13`, `P4.05`–`P4.11`, `P4.14`–`P4.17`, `P4.21`–`P4.32`, `P5.03`–`P5.09`, `P6.01`–`P6.06`, `P7.04`–`P7.06`, **`P8.02`–`P8.06` Paper VIII**, **`P9.02`–`P9.06` Paper IX**, **`P10.06`–`P10.10` Paper X**, **`P11.04`–`P11.09` Paper XI**):
 
 ````text
 We are executing scientific analysis step <STEP_ID> from ROADMAP.md in `/Users/nikdelvin/Projects/ai-research`.
@@ -80,9 +80,9 @@ Specific scientific standards for this step:
 
 ---
 
-## Template 4 — `[STATS]` or `[PAPER]` Reproducible Science Step Prompt (Phase 5)
+## Template 4 — `[STATS]` or `[PAPER]` Reproducible Science Step Prompt (Phase 13)
 
-Use for Phase 5 statistical modeling and manuscript steps (`P5.07`–`P5.16`):
+Use for Phase 13 Python/Quarto SVG figure, statistical modeling, and manuscript steps (`P13.01`–`P13.26`, Papers I–XIII):
 
 ````text
 We are executing reproducible statistical/manuscript step <STEP_ID> from ROADMAP.md in `/Users/nikdelvin/Projects/ai-research`.

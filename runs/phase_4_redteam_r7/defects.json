@@ -1,0 +1,70 @@
+{
+  "round": 7,
+  "recorded_at": "2026-12-27T11:24:33.153Z",
+  "checks_run": [
+    "V01-ci-full",
+    "V02-offline-adapter-replay",
+    "V03-all-epistemic-inventories-zero-gap",
+    "V04-sqlite-integrity",
+    "V05-sql-views-and-fts5",
+    "V06-zero-orphan-source-md",
+    "V07-zero-broken-relative-links",
+    "V08-zero-encoding-and-control-chars",
+    "V09-sha-and-provenance-hygiene",
+    "V10-zero-unlinked-digests",
+    "V11-workspace-and-secret-hygiene",
+    "V12-fair-and-doc-version-sync",
+    "L1-raw-cache-and-primary-truth",
+    "L2-cross-ring-reconciliation-and-math",
+    "L3-temporal-legal-security-goldwater"
+  ],
+  "lenses_run": [
+    "L1-raw-cache-and-primary-truth",
+    "L2-cross-ring-reconciliation-and-math",
+    "L3-temporal-legal-security-goldwater"
+  ],
+  "defects_found_count": 4,
+  "defects": [
+    {
+      "id": "D1",
+      "severity": "HIGH",
+      "category": "data_semantics_bea_y034_b985_swap_across_adapter_view_and_dossier",
+      "file": "packages/pipeline/src/adapters/fred-bls.ts",
+      "detail": "Official FRED/BEA metadata (and exact identity Y034 + B985 = A679: $303.843B + $161.654B = $465.497B in 2000-Q4; $940.401B + $839.294B = $1,779.695B in 2026-Q3) defines Y034RC1Q027SBEA as Information Processing Equipment (2.912% -> 2.844%, -0.068 pp) and B985RC1Q027SBEA as Private Fixed Investment: Intellectual Property Products: Software (1.549% -> 2.538%, +0.989 pp). Currently packages/pipeline/src/adapters/fred-bls.ts:946-963 labels Y034 as bea_software_ipp / Private Fixed Investment: Software and B985 as bea_comm_equipment / Communication Equipment across 588 rows in data/observations/macro-labor-series.jsonl; packages/cli/src/db-builder.ts:2019-2060 projects Y034 as software_usd_b/software_pct_gdp and B985 as comm_equip_usd_b/comm_equip_pct_gdp in public view v_macro_capex_and_labor_share (and dist/views/v_macro_capex_and_labor_share.json); and content/macro/fred-bls-macro-labor-and-investment-2026.md:15-27 publishes Software Y034 (% GDP) (2.912% -> 2.844%). Zero downstream SQL callers or tests reference comm_equip_usd_b/comm_equip_pct_gdp or software_usd_b/software_pct_gdp.",
+      "proposed_fix": "Fix beaCapexSpecs in packages/pipeline/src/adapters/fred-bls.ts:946-963 (Y034 -> bea_info_processing_equipment / Information Processing Equipment; B985 -> bea_software_ipp / Private Fixed Investment: Software), fix v_macro_capex_and_labor_share in packages/cli/src/db-builder.ts:2019-2060 (B985 -> software_usd_b/software_pct_gdp; Y034 -> info_proc_equip_usd_b/info_proc_equip_pct_gdp), replay and merge fred-bls --offline (588 rows updated strictly on region_or_segment/notes), update content/macro/fred-bls-macro-labor-and-investment-2026.md:15-27, update workaround notes in packages/cli/src/bubble-cliometrics.ts:434-436 (preserving beaAliasWarning field shape), content/macro/historical-tech-bubbles-cliometrics.md:61, and AGENTS.md:110, and add permanent regression tests in packages/pipeline/test/fred-bls.test.ts and packages/cli/test/pipeline.test.ts.",
+      "fixed": false,
+      "root_cause_fix": null
+    },
+    {
+      "id": "D2",
+      "severity": "HIGH",
+      "category": "legal_permissive_license_overclaims_nyfed_justia_eu_and_ci_guards",
+      "file": "data/observations/sources.jsonl",
+      "detail": "Six canonical sources carry statutory/copyright license misclassifications: (a) src-nyfed-college-unemployment-2026, src-nyfed-college-underemployment-2026, src-nyfed-college-wages-2026, and src-nyfed-college-outcomes-by-major-2024 are hardcoded Public-Domain in packages/pipeline/src/adapters/fred-bls.ts:1880,1896,1912,1928 and sources.jsonl despite the Federal Reserve Bank of New York being a regional Reserve Bank (not a U.S. federal agency under 17 U.S.C. § 105) whose Terms of Use reserve IP/copyright; (b) src-e3-disney-universal-v-midjourney-2025-2026 (dockets.justia.com) is tagged CC0-1.0 despite Justia being a proprietary commercial legal portal (distinct from Free Law Project's courtlistener.com); (c) src-e3-china-beijing-guangzhou-ai-copyright-2024-2025 (intellectual-property-helpdesk.ec.europa.eu, managed by EISMEA/EC) is tagged Public-Domain instead of CC-BY-4.0 under European Commission Decision 2011/833/EU (contradicting all 8/8 other *.europa.eu rows).",
+      "proposed_fix": "Set license_spdx: 'All-Rights-Reserved' on all 4 newyorkfed.org sources in packages/pipeline/src/adapters/fred-bls.ts:1880,1896,1912,1928 (merged via fred-bls --offline alongside D1); reclassify src-e3-disney-universal-v-midjourney-2025-2026 (CC0-1.0 -> All-Rights-Reserved) and src-e3-china-beijing-guangzhou-ai-copyright-2024-2025 (Public-Domain -> CC-BY-4.0) in data/observations/sources.jsonl; refresh all 6 digest headers via ring1b-cards --offline (2) and phase4-cards --offline (4); sync ATTRIBUTION.md:71,92 and content/macro/fred-bls-macro-labor-and-investment-2026.md:3; extend proprietaryHosts in packages/cli/test/pipeline.test.ts:5582 with all regional Federal Reserve Bank domains (newyorkfed.org, chicagofed.org, atlantafed.org, dallasfed.org, frbsf.org, kansascityfed.org, richmondfed.org, clevelandfed.org, minneapolisfed.org, bostonfed.org) plus justia.com/dockets.justia.com; and add a permanent CI check forbidding Public-Domain/US-Public-Domain on *.europa.eu.",
+      "fixed": false,
+      "root_cause_fix": null
+    },
+    {
+      "id": "D3",
+      "severity": "MEDIUM",
+      "category": "fair_doc_p425_audit_claims_numerical_drift",
+      "file": "content/audits/frontier-lab-claim-audits.md",
+      "detail": "Live bun run audit-claims --json diverges from content/audits/frontier-lab-claim-audits.md, data/synthesis/findings.jsonl Finding #60, data/registries/blockers.yaml:66,91, and content/audits/structural-blockers-and-regimes.md:59,61: live fileDrawerBias reports meta-ai +20.20pp (337 ind, 38.34 omitted vs stale +19.19pp/344/39.35), anthropic +10.11pp (67.36/57.25 vs +10.27pp/67.53/57.26), openai +3.47pp (56.16/52.69 vs +3.78pp/56.48/52.70), google-deepmind -5.06pp (629 ind, 53.00 omitted vs -4.90pp/633/52.84), xai +14.33pp (unchanged); ARC-AGI-1 -> ARC-AGI-2 holdout mean drop is -24.80pp (n=104, post-R6 D1) vs stale -24.85pp; and frontier-lab-claim-audits.md:24 states 'security_audits remains 0, forecasts remains 0' without clarifying it is the P4.25 step-completion baseline.",
+      "proposed_fix": "Synchronize content/audits/frontier-lab-claim-audits.md, data/synthesis/findings.jsonl Finding #60, data/registries/blockers.yaml:66,91, and content/audits/structural-blockers-and-regimes.md:59,61 1:1 with live bun run audit-claims --json (clarifying frontier-lab-claim-audits.md:24 as the P4.25 step-completion baseline and preserving dated ROADMAP.md:388 history or adding a brief R7 erratum), and add a permanent numerical-parity regression test in packages/cli/test/claim-auditor.test.ts locking frontier-lab-claim-audits.md and Finding #60 to live auditClaims() File-Drawer asymmetries and ARC-AGI-1 -> ARC-AGI-2 mean drop.",
+      "fixed": false,
+      "root_cause_fix": null
+    },
+    {
+      "id": "D4",
+      "severity": "MEDIUM",
+      "category": "temporal_causality_security_audits_after_source_capture",
+      "file": "data/audits/security-audits.jsonl",
+      "detail": "Three external-evaluator security_audits rows carry evaluated_at strictly after their linked source.captured_at (and for Cloudflare Radar, 10 days after published_at 2026-12-16): cyber-latency-nist-nvd-backlog-triage (NIST National Vulnerability Database, 2026-12-27 vs src-cyber-nvd-api-total-2026 captured 2026-12-26T23:20:00Z), poison-defense-hf-safetensors-zero-copy (Hugging Face, 2026-12-27 vs src-agentic-hf-security-malware-2026 captured 2026-12-26T23:58:00Z), and agentic-gov-mcp-radar-low-adoption (Cloudflare Radar Year in Review 2026, 2026-12-26 vs src-cloudflare-radar-yir-2026 published 2026-12-16 / captured 2026-12-25T20:55:22.802Z). Validator Pass 4ae lacks a temporal-causality check between security_audits.evaluated_at and sources.captured_at. (The 6 ai-research cross-ring meta-evaluation rows dated 2026-12-27 are legitimate syntheses referencing earlier primaries.)",
+      "proposed_fix": "Update evaluated_at in data/audits/security-audits.jsonl (cyber-latency-nist-nvd-backlog-triage -> 2026-12-26, poison-defense-hf-safetensors-zero-copy -> 2026-12-26, agentic-gov-mcp-radar-low-adoption -> 2026-12-16); refresh linked digests via phase4-cards --offline (combined with D2); add a hard-fail Pass 4ae temporal-causality guard in packages/cli/src/validator.ts enforcing evaluated_at.slice(0, 10) <= src.captured_at.slice(0, 10) on external-evaluator security_audits rows (!evaluator_name.toLowerCase().startsWith('ai-research')); add negative + ai-research control unit tests in packages/cli/test/pipeline.test.ts; rebuild bun run build:db strictly before regenerating all 3 committed inventory Markdown ledgers (--write); and sync exact post-merge dist/views/summary.json canonical row count & R7/10 remediated status across README.md:5, SPEC.md:3, ROADMAP.md:21,434, content/models/README.md:4, and content/macro/supply-chain-country-geography.md:5.",
+      "fixed": false,
+      "root_cause_fix": null
+    }
+  ],
+  "notes": "Phase 4 Red-Team R7 Tick 1 audit executed all 12 mandatory vectors (V01-V12) plus 3 orthogonal rotating deep lenses (L1-raw-cache-and-primary-truth, L2-cross-ring-reconciliation-and-math, L3-temporal-legal-security-goldwater; 15 checks total) read-only. bun run ci exited 0 (302 pass / 0 fail / 28,485 expect() calls, 61,420 validated rows, 1m37s); V02 41/41 zero-auth adapters completed with 0 diffs & 0 stagedFiles; V03 all 3 inventories 0 unfilled_gap; L1 verified all 6/6 R6 D4 Tier-1 anchors genuine HTTP 200 primaries and bibliographic-meta.ts hashing 6 real cached Solr JSONs. Found 4 genuine defects (2 HIGH, 2 MEDIUM, 0 LOW); handed off to isolated Tick 2 Fixer with zero code/data/content edits."
+}

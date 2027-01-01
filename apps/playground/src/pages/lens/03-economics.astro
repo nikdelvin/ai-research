@@ -1,0 +1,120 @@
+---
+import CounterEvidenceDrawer, { type CounterEvidenceBullet } from '@components/CounterEvidenceDrawer.astro'
+import LensFooterNav from '@components/LensFooterNav.astro'
+import LensHeader from '@components/LensHeader.astro'
+import LensKpiStrip, { type KpiCardItem } from '@components/LensKpiStrip.astro'
+import { getAdjacentLenses, getLensBySlug } from '@config/lenses'
+import type { EconomicsPayload } from '@data/builders/economics'
+import type { OverviewPayload, SearchIndexPayload } from '@data/builders/overview'
+import economicsJson from '@data/generated/economics.json'
+import overviewJson from '@data/generated/overview.json'
+import searchIndexJson from '@data/generated/search-index.json'
+import { EconomicsBelowFoldDeck } from '@features/economics/EconomicsBelowFoldDeck'
+import { ParetoFrontierHero } from '@features/economics/ParetoFrontierHero'
+import HudLayout from '@layouts/HudLayout.astro'
+
+const overview = overviewJson as unknown as OverviewPayload
+const searchIndex = searchIndexJson as unknown as SearchIndexPayload
+const economics = economicsJson as unknown as EconomicsPayload
+const lens = getLensBySlug('03-economics')
+const adjacent = getAdjacentLenses('/lens/03-economics')
+
+const def120All = economics.deflation.summaryAll.find((r) => r.eciThreshold === 120)
+const def120Major = economics.deflation.summaryMajor.find((r) => r.eciThreshold === 120)
+const q4Gap = economics.proliferation.quarterlyGaps[economics.proliferation.quarterlyGaps.length - 1]
+const lag135 = economics.proliferation.thresholds.find((t) => t.thresholdEci === 135)
+const lag150 = economics.proliferation.thresholds.find((t) => t.thresholdEci === 150)
+const lag155 = economics.proliferation.thresholds.find((t) => t.thresholdEci === 155)
+const arc1Ratio = economics.meta.arc1PeakCostUsd > 0 ? Math.round(17 / economics.meta.arc1PeakCostUsd) : 0
+
+const kpis: readonly KpiCardItem[] = [
+  {
+    label: 'ECI≥120 Deflation',
+    value: `${def120All?.dropFactorX.toFixed(1) ?? '—'}× / ${def120Major?.dropFactorX.toFixed(1) ?? '—'}×`,
+    subLabel: 'all-host / major-cloud · 2023–2026',
+    sourceTag: 'pricing_perf',
+    accent: 'primary'
+  },
+  {
+    label: 'ARC-AGI-1 Peak',
+    value: `$${economics.meta.arc1PeakCostUsd.toFixed(3)}/task`,
+    subLabel: `${economics.meta.arc1PeakScore.toFixed(1)}% · ${arc1Ratio}× under $17 human`,
+    sourceTag: 'evals',
+    accent: 'accent'
+  },
+  {
+    label: 'API Speed / Spread',
+    value: `0% / ${economics.meta.maxHostSpreadX.toFixed(2)}×`,
+    subLabel: `${economics.meta.pricingTpsPopulated}/${economics.meta.pricingApiRows.toLocaleString('en-US')} tok/s · ${economics.meta.multiHostModels2026} multi-host`,
+    sourceTag: 'pricing_perf',
+    accent: 'warning'
+  },
+  {
+    label: 'Lag 1 / 24GB Total',
+    value: `${lag135?.lag1AnyMonths?.toFixed(1) ?? '4.3'}→${lag150?.lag1AnyMonths?.toFixed(1) ?? '8.0'} / ${lag155?.totalClosedToConsumer24GbMonths?.toFixed(1) ?? '12.2'}m`,
+    subLabel: `U-curve · ${q4Gap?.gapAnyEci?.toFixed(2) ?? '-16.17'} ECI Q4 gap`,
+    sourceTag: 'analyze:ring1a',
+    accent: 'error'
+  }
+]
+
+const caveats: readonly CounterEvidenceBullet[] = [
+  {
+    label: 'Missing live API speed/latency telemetry',
+    anchor: `${economics.meta.pricingTpsPopulated}/${economics.meta.pricingApiRows.toLocaleString('en-US')} pricing_perf tok/s & TTFT`,
+    impact: 'Paywalled upstream; MLPerf v6.0 anchors appear separately without synthetic per-host speeds.'
+  },
+  {
+    label: 'Undisclosed sparse active parameters',
+    anchor: `${economics.meta.tbQuarantinedFlopsRuns}/${economics.meta.tbTokenRuns} TB runs quarantined (incl. ${economics.meta.tbGrok47QuarantinedRuns} xai/grok-4.7)`,
+    impact: 'Prevents inflating 2,100B total-parameter MoEs as dense models in FLOPs/task.'
+  },
+  {
+    label: 'Cost-unit isolation & deduplication',
+    anchor: `${economics.meta.zeroCostExcludedRuns} $0 evals, 2 $/suite benchmarks, ${economics.meta.excludedMirrorRuns} Epoch mirrors excluded`,
+    impact: 'Stops log-axis crashes, $/suite vs $/task mixing, and ARC double-counting.'
+  },
+  {
+    label: 'Host dispersion & prompt-cache distortion',
+    anchor: `${economics.meta.maxHostSpreadX.toFixed(2)}× max spread; ${((1 - economics.meta.cacheMedianRatio2026) * 100).toFixed(0)}% med. cache disc. (n=${economics.meta.cachePricedRows2026})`,
+    impact: 'Headline list prices vary over 15× across hosts and omit cache-hit shares.'
+  },
+  {
+    label: 'U-curve proliferation & license cycle',
+    anchor: `Lag 1 trough ${lag135?.lag1AnyMonths?.toFixed(1) ?? '4.3'} → ${lag150?.lag1AnyMonths?.toFixed(1) ?? '8.0'} mo; ${economics.meta.hfOsiPct}% OSI (N=${economics.meta.hfTotalRepos})`,
+    impact: 'Open weights have not permanently closed frontier gaps or eliminated custom licenses.'
+  }
+]
+
+const thesis = `ECI≥120 API prices fell ${def120All?.dropFactorX.toFixed(1) ?? '865.8'}× all-host (${def120Major?.dropFactorX.toFixed(1) ?? '681.8'}× major-cloud) over 2023–2026 while Lag 1 traced a ${lag135?.lag1AnyMonths?.toFixed(1) ?? '4.3'}→${lag150?.lag1AnyMonths?.toFixed(1) ?? '8.0'} mo U-curve.`
+---
+
+<HudLayout
+  title={`${lens?.shortTitle ?? '03 Economics'} · ${lens?.title ?? 'Economics, Pareto & Proliferation Lag'} — AI Research Observatory`}
+  description={lens?.hook ?? 'Score vs. $/task Pareto frontiers, deflation, and closed-to-consumer lag.'}
+  ringLabel={lens?.ringLabel ?? 'Ring 1A'}
+  activeTitle={lens?.shortTitle ?? '03 Economics'}
+  totalRows={overview.totalRows}
+  lensCount={overview.lensCards.length}
+  searchIndex={searchIndex}
+>
+  <LensHeader
+    ringLabel={lens?.ringLabel ?? 'Ring 1A'}
+    title={lens?.title ?? 'Economics, Pareto & Proliferation Lag'}
+    thesis={thesis}
+    paper={lens?.paper ?? 'Paper I'}
+    views={['pricing_perf', 'evals', 'composites', 'human_ai_bandwidth', 'analyze:ring1a']}
+    status="live"
+    stepId="P12.04"
+  />
+
+  <LensKpiStrip items={kpis} />
+
+  <ParetoFrontierHero client:load data={economics} />
+
+  <EconomicsBelowFoldDeck client:visible data={economics} />
+
+  <CounterEvidenceDrawer bullets={caveats} />
+
+  <LensFooterNav prev={adjacent.prev} next={adjacent.next} />
+</HudLayout>

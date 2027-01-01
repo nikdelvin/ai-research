@@ -10,7 +10,7 @@
 | **Kind** | `model_card` |
 | **Authors / Organization** | ScaleDown |
 | **Published** | `2026-10-13` |
-| **Canonical URL** | https://docs.scaledown.ai/ |
+| **Canonical URL** | https://docs.scaledown.ai/introduction |
 | **License / Terms** | `Proprietary` |
 | **Provenance SHA-256** | `51c6b4da3e3f26b722137988fabc96d37c238d4f033cfdbc0755b9dd22abc28e` |
 

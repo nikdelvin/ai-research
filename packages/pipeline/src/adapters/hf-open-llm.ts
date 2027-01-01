@@ -167,6 +167,9 @@ export const createHfOpenLlmAdapter = (options: HfOpenLlmAdapterOptions = {}): S
           typeof row.benchmark_id === 'string'
         ) {
           existingEeeHfV2Keys.add(`${row.model_id}::${row.benchmark_id}`)
+          if (row.benchmark_id === 'bench/math' && row.benchmark_version === 'level-5') {
+            existingEeeHfV2Keys.add(`${row.model_id}::bench/math-level-5`)
+          }
         }
       }
 

@@ -12,7 +12,7 @@
 | **Published** | `2024-09-12` |
 | **Canonical URL** | https://openai.com/index/openai-o1-system-card/ |
 | **License / Terms** | `Proprietary` |
-| **Provenance SHA-256** | `2ab755826ab009259d4f4f9b006dd7f261cc4b3f06db687acc8ba4c81275a495` |
+| **Provenance SHA-256** | `d6a61d4b17193189ebb33d680a11aa89881eebc8abe64d11306e6fc22671ebe9` |
 
 ## Linked Canonical Models
 

@@ -12,7 +12,7 @@
 | **Published** | `2026-08-11` |
 | **Canonical URL** | https://openai.com/index/expanding-daybreak-as-the-cyber-defense-window-narrows/ |
 | **License / Terms** | `Proprietary` |
-| **Provenance SHA-256** | `f188033fd89a90028c10c7c2597806130945a659b2ff766a3337ce5874aed73d` |
+| **Provenance SHA-256** | `3cdc9e37986c5ba7df578b29842771804dde2dd142f6ae12115ca9c73dd6c3ac` |
 
 ## Linked Canonical Models
 
