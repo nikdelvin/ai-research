@@ -492,6 +492,361 @@ export const MethodologyQualityAuditSchema = z
     assertZeroPii(val, ctx)
   })
 
+const DOMAIN_ONLY_RE = /^(?:[a-z0-9-]+\.)+[a-z0-9-]{2,}$/i
+
+const OpsExtensionCountSchema = z
+  .object({
+    ext: z.string().min(1).max(20),
+    count: z.number().int().nonnegative()
+  })
+  .strict()
+
+const OpsDomainCountSchema = z
+  .object({
+    domain: z
+      .string()
+      .min(3)
+      .max(120)
+      .refine((d) => DOMAIN_ONLY_RE.test(d), 'Domain aggregate must be hostname only (no scheme, path, or query)'),
+    count: z.number().int().positive()
+  })
+  .strict()
+
+const OpsPillar1CrawlCacheSchema = z
+  .object({
+    provider_count: z.number().int().nonnegative(),
+    raw_files_total: z.number().int().nonnegative(),
+    raw_bytes_total: z.number().int().nonnegative(),
+    extension_counts: z.array(OpsExtensionCountSchema),
+    adapters_total: z.number().int().nonnegative(),
+    adapters_zero_auth: z.number().int().nonnegative(),
+    adapters_optional_env: z.number().int().nonnegative()
+  })
+  .strict()
+
+const OpsPillar2WebSourcesSchema = z
+  .object({
+    total_sources: z.number().int().nonnegative(),
+    unique_domains: z.number().int().nonnegative(),
+    top_domains: z.array(OpsDomainCountSchema).max(15),
+    other_domains_count: z.number().int().nonnegative(),
+    sha_verified_count: z.number().int().nonnegative(),
+    sha_null_count: z.number().int().nonnegative(),
+    wayback_count: z.number().int().nonnegative(),
+    open_cards_count: z.number().int().nonnegative(),
+    digests_count: z.number().int().nonnegative(),
+    local_md_count: z.number().int().nonnegative(),
+    local_md_bytes: z.number().int().nonnegative(),
+    citation_indexed_count: z.number().int().nonnegative(),
+    cumulative_citations: z.number().int().nonnegative(),
+    citation_velocity_count: z.number().int().nonnegative()
+  })
+  .strict()
+
+const OpsPillar3PrismaYieldSchema = z
+  .object({
+    prisma_sweeps: z.number().int().nonnegative(),
+    unique_databases: z.number().int().nonnegative(),
+    records_identified: z.number().int().nonnegative(),
+    records_deduplicated: z.number().int().nonnegative(),
+    records_screened: z.number().int().nonnegative(),
+    records_included: z.number().int().nonnegative(),
+    canonical_rows: z.number().int().nonnegative(),
+    registered_tables: z.number().int().nonnegative(),
+    populated_tables: z.number().int().nonnegative(),
+    fts_indexed_rows: z.number().int().nonnegative(),
+    sql_views: z.number().int().nonnegative(),
+    json_views: z.number().int().nonnegative(),
+    dist_sqlite_bytes: z.number().int().nonnegative(),
+    dist_views_files: z.number().int().nonnegative(),
+    dist_views_bytes: z.number().int().nonnegative(),
+    dist_parquet_files: z.number().int().nonnegative(),
+    dist_parquet_bytes: z.number().int().nonnegative(),
+    content_non_sources_files: z.number().int().nonnegative(),
+    content_non_sources_md_files: z.number().int().nonnegative(),
+    content_non_sources_json_files: z.number().int().nonnegative(),
+    content_non_sources_bytes: z.number().int().nonnegative(),
+    content_dossier_words: z.number().int().nonnegative()
+  })
+  .strict()
+
+const OpsPillar4PlanningGovernanceSchema = z
+  .object({
+    run_folders: z.number().int().nonnegative(),
+    run_files: z.number().int().nonnegative(),
+    run_bytes: z.number().int().nonnegative(),
+    decisions_logged_total: z.number().int().nonnegative(),
+    recommended_concordance_count: z.number().int().nonnegative(),
+    option0_concordance_count: z.number().int().nonnegative(),
+    user_overrides_count: z.number().int().nonnegative(),
+    schema_breaking_count: z.number().int().nonnegative(),
+    curated_spec_decisions_count: z.number().int().nonnegative()
+  })
+  .strict()
+
+const OpsPillar5QaConvergenceSchema = z
+  .object({
+    inventories_count: z.number().int().nonnegative(),
+    cells_audited: z.number().int().nonnegative(),
+    populated_cells: z.number().int().nonnegative(),
+    not_applicable_cells: z.number().int().nonnegative(),
+    undisclosed_proprietary_cells: z.number().int().nonnegative(),
+    unreported_cells: z.number().int().nonnegative(),
+    unfilled_gaps: z.number().int().nonnegative(),
+    redteam_rounds: z.number().int().nonnegative(),
+    redteam_checks_run: z.number().int().nonnegative(),
+    defects_found: z.number().int().nonnegative(),
+    defects_fixed: z.number().int().nonnegative(),
+    defects_critical_high: z.number().int().nonnegative(),
+    defects_medium_low: z.number().int().nonnegative(),
+    unitemized_historical_defects: z.number().int().nonnegative(),
+    ci_tests_passing: z.number().int().nonnegative(),
+    ci_assertions_passing: z.number().int().nonnegative()
+  })
+  .strict()
+
+const OpsPillar6RunnerVelocitySchema = z
+  .object({
+    total_sessions: z.number().int().nonnegative(),
+    productive_sessions: z.number().int().nonnegative(),
+    overhead_sessions: z.number().int().nonnegative(),
+    local_git_commits: z.number().int().nonnegative(),
+    outbox_html_count: z.number().int().nonnegative(),
+    lock_or_overlap_skips: z.number().int().nonnegative(),
+    quota_skips: z.number().int().nonnegative()
+  })
+  .strict()
+
+const OpsPillar7ComputeQuotaSchema = z
+  .object({
+    net_active_hours_60s: z.number().finite().nonnegative(),
+    net_active_hours_180s: z.number().finite().nonnegative(),
+    net_active_hours_300s: z.number().finite().nonnegative(),
+    gross_active_hours_180s: z.number().finite().nonnegative(),
+    standardized_2min_idle_hours: z.number().finite().nonnegative(),
+    standardized_2min_wall_hours: z.number().finite().nonnegative(),
+    total_input_tokens: z.number().int().nonnegative(),
+    total_cache_read_tokens: z.number().int().nonnegative(),
+    total_output_tokens: z.number().int().nonnegative(),
+    cache_hit_ratio: z.number().finite().min(0).max(1),
+    api_cost_proxy_usd_low: z.number().finite().nonnegative(),
+    api_cost_proxy_usd_mid: z.number().finite().nonnegative(),
+    api_cost_proxy_usd_high: z.number().finite().nonnegative(),
+    weekly_quota_pct_observed: z.number().finite().nonnegative(),
+    weekly_quota_pct_estimated: z.number().finite().nonnegative(),
+    weekly_quota_pct_total: z.number().finite().nonnegative(),
+    weekly_quota_pct_low: z.number().finite().nonnegative(),
+    weekly_quota_pct_high: z.number().finite().nonnegative(),
+    sessions_with_observed_quota: z.number().int().nonnegative(),
+    live_gate_open_ticks: z.number().int().nonnegative(),
+    live_gate_skip_quota_ticks: z.number().int().nonnegative(),
+    rem_weekly_start: z.number().finite().min(0).max(1).nullable(),
+    rem_weekly_latest: z.number().finite().min(0).max(1).nullable(),
+    quota_window_start: IsoTimestampSchema.nullable(),
+    quota_window_end: IsoTimestampSchema.nullable()
+  })
+  .strict()
+
+/**
+ * Clean-room-safe, zero-PII 7-pillar operational telemetry aggregate snapshot
+ * for Lens 15 (Paper XIII, DESIGN_SYSTEM.md §6.3).
+ */
+export const MethodologyOpsSnapshotSchema = z
+  .object({
+    snapshot_id: SlugIdSchema,
+    freeze_tag: MethodologyFreezeTagSchema,
+    captured_at: IsoTimestampSchema,
+    pillar_1_crawl_cache: OpsPillar1CrawlCacheSchema,
+    pillar_2_web_sources: OpsPillar2WebSourcesSchema,
+    pillar_3_prisma_yield: OpsPillar3PrismaYieldSchema,
+    pillar_4_planning_governance: OpsPillar4PlanningGovernanceSchema,
+    pillar_5_qa_convergence: OpsPillar5QaConvergenceSchema,
+    pillar_6_runner_velocity: OpsPillar6RunnerVelocitySchema,
+    pillar_7_compute_quota: OpsPillar7ComputeQuotaSchema,
+    notes: z.string().min(3).max(500).nullable().default(null)
+  })
+  .strict()
+  .superRefine((val, ctx) => {
+    const p1 = val.pillar_1_crawl_cache
+    const extSum = p1.extension_counts.reduce((acc, e) => acc + e.count, 0)
+    if (extSum > p1.raw_files_total) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'pillar_1 extension_counts sum must be <= raw_files_total',
+        path: ['pillar_1_crawl_cache', 'extension_counts']
+      })
+    }
+    if (p1.adapters_zero_auth + p1.adapters_optional_env !== p1.adapters_total) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'pillar_1 adapters_zero_auth + adapters_optional_env must equal adapters_total',
+        path: ['pillar_1_crawl_cache', 'adapters_total']
+      })
+    }
+
+    const p2 = val.pillar_2_web_sources
+    if (p2.sha_verified_count + p2.sha_null_count !== p2.total_sources) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'pillar_2 sha_verified_count + sha_null_count must equal total_sources',
+        path: ['pillar_2_web_sources', 'total_sources']
+      })
+    }
+    if (p2.open_cards_count + p2.digests_count !== p2.total_sources) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'pillar_2 open_cards_count + digests_count must equal total_sources',
+        path: ['pillar_2_web_sources', 'total_sources']
+      })
+    }
+    if (p2.local_md_count > p2.total_sources) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'pillar_2 local_md_count must be <= total_sources',
+        path: ['pillar_2_web_sources', 'local_md_count']
+      })
+    }
+
+    const p3 = val.pillar_3_prisma_yield
+    if (p3.records_screened > p3.records_identified) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'pillar_3 records_screened must be <= records_identified',
+        path: ['pillar_3_prisma_yield', 'records_screened']
+      })
+    }
+    if (p3.records_included > p3.records_screened) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'pillar_3 records_included must be <= records_screened',
+        path: ['pillar_3_prisma_yield', 'records_included']
+      })
+    }
+    if (p3.populated_tables > p3.registered_tables) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'pillar_3 populated_tables must be <= registered_tables',
+        path: ['pillar_3_prisma_yield', 'populated_tables']
+      })
+    }
+
+    const p4 = val.pillar_4_planning_governance
+    if (p4.recommended_concordance_count > p4.decisions_logged_total) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'pillar_4 recommended_concordance_count must be <= decisions_logged_total',
+        path: ['pillar_4_planning_governance', 'recommended_concordance_count']
+      })
+    }
+    if (p4.option0_concordance_count > p4.decisions_logged_total) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'pillar_4 option0_concordance_count must be <= decisions_logged_total',
+        path: ['pillar_4_planning_governance', 'option0_concordance_count']
+      })
+    }
+    if (p4.recommended_concordance_count > p4.option0_concordance_count) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'pillar_4 recommended_concordance_count must be <= option0_concordance_count',
+        path: ['pillar_4_planning_governance', 'option0_concordance_count']
+      })
+    }
+
+    const p5 = val.pillar_5_qa_convergence
+    const cellSum =
+      p5.populated_cells +
+      p5.not_applicable_cells +
+      p5.undisclosed_proprietary_cells +
+      p5.unreported_cells +
+      p5.unfilled_gaps
+    if (cellSum !== p5.cells_audited) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'pillar_5 epistemic cell counts must sum to cells_audited',
+        path: ['pillar_5_qa_convergence', 'cells_audited']
+      })
+    }
+    if (p5.defects_fixed > p5.defects_found) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'pillar_5 defects_fixed must be <= defects_found',
+        path: ['pillar_5_qa_convergence', 'defects_fixed']
+      })
+    }
+    if (p5.defects_critical_high + p5.defects_medium_low !== p5.defects_found) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'pillar_5 defects_critical_high + defects_medium_low must equal defects_found',
+        path: ['pillar_5_qa_convergence', 'defects_found']
+      })
+    }
+
+    const p6 = val.pillar_6_runner_velocity
+    if (p6.productive_sessions + p6.overhead_sessions !== p6.total_sessions) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'pillar_6 productive_sessions + overhead_sessions must equal total_sessions',
+        path: ['pillar_6_runner_velocity', 'total_sessions']
+      })
+    }
+
+    const p7 = val.pillar_7_compute_quota
+    if (p7.net_active_hours_60s > p7.net_active_hours_180s || p7.net_active_hours_180s > p7.net_active_hours_300s) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'pillar_7 net active hours must satisfy 60s <= 180s <= 300s',
+        path: ['pillar_7_compute_quota', 'net_active_hours_180s']
+      })
+    }
+    if (
+      p7.api_cost_proxy_usd_low > p7.api_cost_proxy_usd_mid ||
+      p7.api_cost_proxy_usd_mid > p7.api_cost_proxy_usd_high
+    ) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'pillar_7 api_cost_proxy_usd bands must satisfy low <= mid <= high',
+        path: ['pillar_7_compute_quota', 'api_cost_proxy_usd_mid']
+      })
+    }
+    if (p7.weekly_quota_pct_low > p7.weekly_quota_pct_total || p7.weekly_quota_pct_total > p7.weekly_quota_pct_high) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'pillar_7 weekly_quota_pct bands must satisfy low <= total <= high',
+        path: ['pillar_7_compute_quota', 'weekly_quota_pct_total']
+      })
+    }
+    assertZeroPii(val, ctx)
+  })
+
+export const MethodologyOpsSnapshotFileSchema = z
+  .array(MethodologyOpsSnapshotSchema)
+  .min(1)
+  .superRefine((rows, ctx) => {
+    const seenTags = new Set<string>()
+    const seenIds = new Set<string>()
+    for (let i = 0; i < rows.length; i += 1) {
+      const row = rows[i]
+      if (!row) continue
+      if (seenTags.has(row.freeze_tag)) {
+        ctx.addIssue({
+          code: 'custom',
+          message: `Duplicate freeze_tag "${row.freeze_tag}" in ops-snapshots.json`,
+          path: [i, 'freeze_tag']
+        })
+      }
+      seenTags.add(row.freeze_tag)
+      if (seenIds.has(row.snapshot_id)) {
+        ctx.addIssue({
+          code: 'custom',
+          message: `Duplicate snapshot_id "${row.snapshot_id}" in ops-snapshots.json`,
+          path: [i, 'snapshot_id']
+        })
+      }
+      seenIds.add(row.snapshot_id)
+    }
+  })
+
 export type MethodologyTrackType = z.infer<typeof MethodologyTrackTypeSchema>
 export type MethodologyTickRole = z.infer<typeof MethodologyTickRoleSchema>
 export type MethodologyOutcomeStatus = z.infer<typeof MethodologyOutcomeStatusSchema>
@@ -506,3 +861,5 @@ export type MethodologySession = z.infer<typeof MethodologySessionSchema>
 export type MethodologyPhaseMetric = z.infer<typeof MethodologyPhaseMetricSchema>
 export type MethodologyDecision = z.infer<typeof MethodologyDecisionSchema>
 export type MethodologyQualityAudit = z.infer<typeof MethodologyQualityAuditSchema>
+export type MethodologyOpsSnapshot = z.infer<typeof MethodologyOpsSnapshotSchema>
+export type MethodologyOpsSnapshotFile = z.infer<typeof MethodologyOpsSnapshotFileSchema>

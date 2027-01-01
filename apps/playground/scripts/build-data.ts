@@ -6,6 +6,7 @@ import { buildEconomicsData } from '../src/data/builders/economics.ts'
 import { buildEvolutionaryData } from '../src/data/builders/evolutionary.ts'
 import { buildLineageData } from '../src/data/builders/lineage.ts'
 import { buildMacroData } from '../src/data/builders/macro.ts'
+import { buildMethodologyData } from '../src/data/builders/methodology.ts'
 import { buildOverviewData, buildSearchIndexData } from '../src/data/builders/overview.ts'
 import { buildPeopleData } from '../src/data/builders/people.ts'
 import { buildProgressData } from '../src/data/builders/progress.ts'
@@ -58,6 +59,7 @@ const main = (): void => {
   const softwareHistory = buildSoftwareHistoryData()
   const saasApocalypse = buildSaasApocalypseData()
   const synthesis = buildSynthesisData()
+  const methodology = buildMethodologyData()
 
   cleanStaleTimelineShards()
   cleanStaleSynthesisShards()
@@ -79,6 +81,7 @@ const main = (): void => {
     writeGeneratedSlice(GENERATED_DATA_DIR, 'software-history.json', softwareHistory),
     writeGeneratedSlice(GENERATED_DATA_DIR, 'saas-apocalypse.json', saasApocalypse),
     writeGeneratedSlice(GENERATED_DATA_DIR, 'synthesis.json', synthesis.core),
+    writeGeneratedSlice(GENERATED_DATA_DIR, 'methodology.json', methodology),
     ...timeline.shards.map((shard) =>
       writeGeneratedSlice(PUBLIC_TIMELINE_DATA_DIR, `sources-${shard.shardIndex}.json`, shard)
     ),

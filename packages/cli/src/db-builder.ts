@@ -5090,13 +5090,41 @@ const ANALYTICAL_VIEWS_SQL: readonly { readonly name: string; readonly sql: stri
         redteam_rounds_executed,
         defects_found_total,
         defects_fixed_total,
+        convergence_cells_audited,
+        convergence_unfilled_gaps,
         cumulative_canonical_rows,
         cumulative_registered_tables,
         cumulative_sources,
+        cumulative_sources_sha_verified,
         cumulative_tests_passing,
+        cumulative_dossier_words,
         notes
       FROM methodology_phase_metrics
       ORDER BY freeze_tag ASC, phase_number ASC
+    `
+  },
+  {
+    name: 'v_methodology_quality_audits',
+    sql: `
+      CREATE VIEW v_methodology_quality_audits AS
+      SELECT
+        audit_id,
+        phase_number,
+        audit_kind,
+        round_or_wave_number,
+        executed_at,
+        checks_or_cells_evaluated,
+        defects_found_total,
+        defects_critical_high,
+        defects_medium_low,
+        defects_fixed,
+        remaining_unfilled_gaps,
+        root_cause_categories,
+        ci_tests_passing,
+        ci_assertions_passing,
+        notes
+      FROM methodology_quality_audits
+      ORDER BY phase_number ASC, audit_kind ASC, round_or_wave_number ASC, audit_id ASC
     `
   },
   {

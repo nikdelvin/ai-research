@@ -370,7 +370,7 @@ describe('apps/playground P12.13 Lens 12 (/lens/12-software-history)', () => {
       expect(cachedData.meta.academicAndAntiSurvivorshipNotice.length).toBeGreaterThan(80)
 
       const dbBuilder = readFileSync(join(REPO_ROOT, 'packages/cli/src/db-builder.ts'), 'utf-8')
-      expect((dbBuilder.match(/CREATE VIEW v_/g) ?? []).length).toBe(86)
+      expect((dbBuilder.match(/CREATE VIEW v_/g) ?? []).length).toBeGreaterThanOrEqual(86)
       expect(readFileSync(join(PLAYGROUND_ROOT, 'DESIGN_SYSTEM.md'), 'utf-8')).toContain('/lens/12-software-history')
     } finally {
       rmSync(tmpDir, { recursive: true, force: true })

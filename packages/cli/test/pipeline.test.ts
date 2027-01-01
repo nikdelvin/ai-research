@@ -145,8 +145,9 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       expect(existsSync(dbResult.dbPath)).toBe(true)
       expect(existsSync(dbResult.croissantPath)).toBe(true)
       expect(dbResult.ftsIndexedRows).toBeGreaterThanOrEqual(200)
-      expect(dbResult.viewsWritten.length).toBe(87)
+      expect(dbResult.viewsWritten.length).toBe(88)
       expect(existsSync(join(tmpDist, 'views', 'v_software_saas_forecast_scorecard.json'))).toBe(true)
+      expect(existsSync(join(tmpDist, 'views', 'v_methodology_quality_audits.json'))).toBe(true)
       const swFcRows = JSON.parse(
         readFileSync(join(tmpDist, 'views', 'v_software_saas_forecast_scorecard.json'), 'utf-8')
       ) as { forecast_id: string }[]
@@ -17515,6 +17516,69 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
         rep.errors.some((e) =>
           e.message.includes('Pass 4cl P11.09 git SHA anchor violation: "fcst-pre-p11-agentforce-outcome-50pct-2028"')
         )
+      ).toBe(true)
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
+  }, 30_000)
+
+  test('Pass 4cn enforces ops-snapshots.json presence, zero-PII, source/PRISMA bounds, and zero unfilled gaps', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-p12-4cn-'))
+    try {
+      copyRepoToTmp(tmp)
+      const opsPath = join(tmp, 'data/methodology/ops-snapshots.json')
+      const origOps = readFileSync(opsPath, 'utf-8')
+      const auditsPath = join(tmp, 'data/methodology/quality-audits.jsonl')
+      const origAudits = readFileSync(auditsPath, 'utf-8')
+
+      // Mutant A: missing ops-snapshots.json
+      rmSync(opsPath)
+      const rMissing = validateDataset(tmp)
+      expect(rMissing.ok).toBe(false)
+      expect(rMissing.errors.some((e) => e.message.includes('missing data/methodology/ops-snapshots.json'))).toBe(true)
+
+      // Mutant B: local path & email PII inside ops-snapshots.json
+      const parsed = JSON.parse(origOps) as Record<string, unknown>[]
+      const mutatedB = structuredClone(parsed)
+      if (mutatedB[0]) mutatedB[0].notes = 'Leak /Users/alice/secret alice@example.com'
+      writeFileSync(opsPath, JSON.stringify(mutatedB), 'utf-8')
+      const rPii = validateDataset(tmp)
+      expect(rPii.ok).toBe(false)
+      expect(rPii.errors.some((e) => e.message.includes('Pass 4cn ops-snapshots schema/zero-PII violation'))).toBe(true)
+
+      // Mutant C: inflated total_sources > canonical sources & unfilled_gaps > 0
+      const mutatedC = structuredClone(parsed)
+      if (mutatedC[0]) {
+        const p2 = mutatedC[0].pillar_2_web_sources as Record<string, number>
+        p2.total_sources = 99999
+        p2.sha_verified_count = 99999
+        p2.sha_null_count = 0
+        p2.open_cards_count = 99999
+        p2.digests_count = 0
+        const p5 = mutatedC[0].pillar_5_qa_convergence as Record<string, number>
+        p5.unfilled_gaps = 1
+        p5.cells_audited = (p5.cells_audited ?? 0) + 1
+      }
+      writeFileSync(opsPath, JSON.stringify(mutatedC), 'utf-8')
+      const rBounds = validateDataset(tmp)
+      expect(rBounds.ok).toBe(false)
+      expect(rBounds.errors.some((e) => e.message.includes('Pass 4cn Ring M zero-gap violation'))).toBe(true)
+      expect(rBounds.errors.some((e) => e.message.includes('Pass 4cn Ring M source-bound violation'))).toBe(true)
+
+      // Mutant D: convergence_wave unfilled_gap > 0 in quality-audits.jsonl
+      writeFileSync(opsPath, origOps, 'utf-8')
+      const rows = origAudits.trim().split('\n')
+      const cwIdx = rows.findIndex((ln) => ln.includes('"convergence_wave"'))
+      if (cwIdx >= 0) {
+        const cw = JSON.parse(rows[cwIdx] ?? '{}') as Record<string, unknown>
+        cw.remaining_unfilled_gaps = 2
+        rows[cwIdx] = JSON.stringify(cw)
+      }
+      writeFileSync(auditsPath, `${rows.join('\n')}\n`, 'utf-8')
+      const rGap = validateDataset(tmp)
+      expect(rGap.ok).toBe(false)
+      expect(
+        rGap.errors.some((e) => e.message.includes('Pass 4cn Ring M zero-gap violation on convergence_wave'))
       ).toBe(true)
     } finally {
       rmSync(tmp, { recursive: true, force: true })

@@ -32,6 +32,8 @@ import {
   MacroEconomicSeriesSchema,
   MetascienceTfpSeriesSchema,
   MethodologyDecisionSchema,
+  MethodologyOpsSnapshotFileSchema,
+  MethodologyOpsSnapshotSchema,
   MethodologyPhaseMetricSchema,
   MethodologyQualityAuditSchema,
   MethodologySessionSchema,
@@ -4580,6 +4582,160 @@ describe('Ring M (Paper XIII) zero-PII methodology schemas', () => {
       PolicySocialEventSchema.safeParse({
         ...base,
         friction_domain: 'unknown_ownership_domain'
+      }).success
+    ).toBe(false)
+  })
+
+  test('MethodologyOpsSnapshotSchema enforces .strict(), zero-PII, domain-only aggregates, and pillar arithmetic', () => {
+    const validOps = {
+      snapshot_id: 'ops-phase12-initial',
+      freeze_tag: 'phase12_initial' as const,
+      captured_at: '2027-01-01T16:55:00.000Z',
+      pillar_1_crawl_cache: {
+        provider_count: 179,
+        raw_files_total: 10386,
+        raw_bytes_total: 2023997452,
+        extension_counts: [
+          { ext: '.json', count: 7772 },
+          { ext: '.html', count: 1437 }
+        ],
+        adapters_total: 91,
+        adapters_zero_auth: 90,
+        adapters_optional_env: 1
+      },
+      pillar_2_web_sources: {
+        total_sources: 4177,
+        unique_domains: 624,
+        top_domains: [{ domain: 'api.openalex.org', count: 1056 }],
+        other_domains_count: 3121,
+        sha_verified_count: 4107,
+        sha_null_count: 70,
+        wayback_count: 144,
+        open_cards_count: 282,
+        digests_count: 3895,
+        local_md_count: 4177,
+        local_md_bytes: 11860725,
+        citation_indexed_count: 1468,
+        cumulative_citations: 4810848,
+        citation_velocity_count: 1468
+      },
+      pillar_3_prisma_yield: {
+        prisma_sweeps: 210,
+        unique_databases: 386,
+        records_identified: 358404,
+        records_deduplicated: 1800,
+        records_screened: 356604,
+        records_included: 192599,
+        canonical_rows: 87105,
+        registered_tables: 67,
+        populated_tables: 67,
+        fts_indexed_rows: 33462,
+        sql_views: 87,
+        json_views: 88,
+        dist_sqlite_bytes: 50216960,
+        dist_views_files: 118,
+        dist_views_bytes: 67674112,
+        dist_parquet_files: 67,
+        dist_parquet_bytes: 6090748,
+        content_non_sources_files: 270,
+        content_non_sources_md_files: 247,
+        content_non_sources_json_files: 23,
+        content_non_sources_bytes: 9995766,
+        content_dossier_words: 892492
+      },
+      pillar_4_planning_governance: {
+        run_folders: 211,
+        run_files: 460,
+        run_bytes: 10200000,
+        decisions_logged_total: 620,
+        recommended_concordance_count: 607,
+        option0_concordance_count: 617,
+        user_overrides_count: 3,
+        schema_breaking_count: 0,
+        curated_spec_decisions_count: 16
+      },
+      pillar_5_qa_convergence: {
+        inventories_count: 10,
+        cells_audited: 55578,
+        populated_cells: 42394,
+        not_applicable_cells: 6712,
+        undisclosed_proprietary_cells: 2445,
+        unreported_cells: 4027,
+        unfilled_gaps: 0,
+        redteam_rounds: 46,
+        redteam_checks_run: 762,
+        defects_found: 174,
+        defects_fixed: 174,
+        defects_critical_high: 58,
+        defects_medium_low: 116,
+        unitemized_historical_defects: 5,
+        ci_tests_passing: 810,
+        ci_assertions_passing: 150000
+      },
+      pillar_6_runner_velocity: {
+        total_sessions: 450,
+        productive_sessions: 410,
+        overhead_sessions: 40,
+        local_git_commits: 353,
+        outbox_html_count: 124,
+        lock_or_overlap_skips: 12,
+        quota_skips: 0
+      },
+      pillar_7_compute_quota: {
+        net_active_hours_60s: 70,
+        net_active_hours_180s: 83.36,
+        net_active_hours_300s: 86,
+        gross_active_hours_180s: 88.07,
+        standardized_2min_idle_hours: 2.55,
+        standardized_2min_wall_hours: 90.62,
+        total_input_tokens: 301012315,
+        total_cache_read_tokens: 3692543426,
+        total_output_tokens: 35526511,
+        cache_hit_ratio: 0.9246,
+        api_cost_proxy_usd_low: 650,
+        api_cost_proxy_usd_mid: 1264.63,
+        api_cost_proxy_usd_high: 2400,
+        weekly_quota_pct_observed: 64.69,
+        weekly_quota_pct_estimated: 181.03,
+        weekly_quota_pct_total: 245.72,
+        weekly_quota_pct_low: 216.49,
+        weekly_quota_pct_high: 280.61,
+        sessions_with_observed_quota: 109,
+        live_gate_open_ticks: 123,
+        live_gate_skip_quota_ticks: 0,
+        rem_weekly_start: 0.7573,
+        rem_weekly_latest: 0.047,
+        quota_window_start: '2026-12-30T03:07:00.000Z',
+        quota_window_end: '2027-01-01T16:52:00.000Z'
+      },
+      notes: 'Clean-room zero-PII 7-pillar operational snapshot.'
+    }
+
+    expect(MethodologyOpsSnapshotSchema.safeParse(validOps).success).toBe(true)
+    expect(MethodologyOpsSnapshotFileSchema.safeParse([validOps]).success).toBe(true)
+    expect(MethodologyOpsSnapshotFileSchema.safeParse([validOps, validOps]).success).toBe(false)
+    expect(MethodologyOpsSnapshotSchema.safeParse({ ...validOps, extra: true }).success).toBe(false)
+    expect(MethodologyOpsSnapshotSchema.safeParse({ ...validOps, notes: '/Users/secret/path' }).success).toBe(false)
+    expect(MethodologyOpsSnapshotSchema.safeParse({ ...validOps, notes: 'leak@example.com' }).success).toBe(false)
+    expect(
+      MethodologyOpsSnapshotSchema.safeParse({
+        ...validOps,
+        pillar_2_web_sources: {
+          ...validOps.pillar_2_web_sources,
+          top_domains: [{ domain: 'https://api.openalex.org/works', count: 1056 }]
+        }
+      }).success
+    ).toBe(false)
+    expect(
+      MethodologyOpsSnapshotSchema.safeParse({
+        ...validOps,
+        pillar_2_web_sources: { ...validOps.pillar_2_web_sources, sha_null_count: 69 }
+      }).success
+    ).toBe(false)
+    expect(
+      MethodologyOpsSnapshotSchema.safeParse({
+        ...validOps,
+        pillar_5_qa_convergence: { ...validOps.pillar_5_qa_convergence, defects_fixed: 175 }
       }).success
     ).toBe(false)
   })

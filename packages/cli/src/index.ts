@@ -34,6 +34,7 @@ import { FORECAST_DOMAINS, scoreForecasts } from './forecast-scorer.ts'
 import { analyzeIdentityMilitary } from './identity-military.ts'
 import { analyzeLongDuree, formatLongDureeReport } from './long-duree-synthesis.ts'
 import { analyzeMacroDebt } from './macro-debt-analysis.ts'
+import { analyzeMethodology, formatMethodologyReport } from './methodology-audit.ts'
 import { buildModelCoverageInventory, writeModelInventoryArtifacts } from './model-inventory.ts'
 import { exportParquet } from './parquet-exporter.ts'
 import { analyzePeopleNetwork, formatPeopleNetworkReport } from './people-network.ts'
@@ -108,6 +109,7 @@ Usage:
   bun run export:parquet                                        Export populated tables to dist/parquet/*.parquet (pure-TS)
   bun run extract:methodology [--write] [--dry-run] [--freeze <tag>] [--json]
                                                                 Extract zero-PII Tick A/B telemetry & calibrated */2 idle into data/methodology/
+  bun run analyze:methodology [--freeze <tag>] [--json]         Run read-only Ring M 7-pillar methodology, quota & QA audit suite
   bun run query "<sql>" [--json]                                Run read-only SQL query against dist/ai-research.sqlite
   bun run search "<fts>" [--limit N]                            Full-text search across all indexed entities
   bun run analyze:ring1a [--json]                               Run reproducible Ring 1A P2.15 statistical validation suite
@@ -3058,6 +3060,37 @@ const main = async (): Promise<void> => {
         `Tick A: ${res.tickACount} (mean ${res.tickAMeanMin}m) | Tick B: ${res.tickBCount} (mean ${res.tickBMeanMin}m) | API Cost Proxy Mid: $${res.apiCostProxyMidUsd}`
       )
     }
+    return
+  }
+
+  if (command === 'analyze:methodology') {
+    const jsonFlag = args.includes('--json')
+    if (!existsSync(dbPath)) {
+      console.error(`Database not found at ${dbPath}. Run "bun run build:db" first.`)
+      process.exit(1)
+    }
+    const freezeIdx = args.indexOf('--freeze')
+    const freezeRaw = freezeIdx >= 0 ? args[freezeIdx + 1] : undefined
+    let freezeTag: ReturnType<typeof MethodologyFreezeTagSchema.parse> | undefined
+    if (freezeRaw !== undefined) {
+      const parsedFreeze = MethodologyFreezeTagSchema.safeParse(freezeRaw)
+      if (!parsedFreeze.success) {
+        console.error(
+          `Invalid --freeze "${freezeRaw}" (expected phase0_to_9_baseline | phase12_initial | phase13_pre_squash_final).`
+        )
+        process.exit(1)
+      }
+      freezeTag = parsedFreeze.data
+    }
+    const report = analyzeMethodology(dbPath, {
+      ...(freezeTag ? { freezeTag } : {}),
+      opsSnapshotsPath: join(rootDir, 'data/methodology/ops-snapshots.json')
+    })
+    if (jsonFlag) {
+      console.log(JSON.stringify(report, null, 2))
+      return
+    }
+    console.log(formatMethodologyReport(report))
     return
   }
 

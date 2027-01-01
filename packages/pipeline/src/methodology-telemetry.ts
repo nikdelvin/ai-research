@@ -1,13 +1,20 @@
+import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { homedir } from 'node:os'
-import { join } from 'node:path'
+import { extname, join } from 'node:path'
 import {
   type MethodologyFreezeTag,
+  type MethodologyOpsSnapshot,
+  MethodologyOpsSnapshotFileSchema,
+  MethodologyOpsSnapshotSchema,
   type MethodologyOutcomeStatus,
   type MethodologyPhaseMetric,
   MethodologyPhaseMetricSchema,
+  type MethodologyQualityAudit,
+  MethodologyQualityAuditSchema,
   type MethodologyQuotaBasis,
+  type MethodologyRootCauseCategory,
   type MethodologySession,
   MethodologySessionSchema,
   type MethodologyTickRole,
@@ -1081,7 +1088,102 @@ const listSidecarConversations = async (
   }
 }
 
-const classifySidecarEvents = (
+const RUNNER_NEXT_KINDS = new Set([
+  'step',
+  'convergence_wave',
+  'redteam_round',
+  'checkpoint_1',
+  'checkpoint_2',
+  'paused',
+  'hard_stop_p13_29'
+])
+
+/**
+ * Extracts the structured JSON payload printed by `bun run runner:next --json`
+ * using a string-aware balanced-brace scanner (handles nested `step`/`runArtifacts`
+ * and chained `runner:status && runner:next` output) with truncated-preview fallback.
+ */
+export const extractRunnerNextPayload = (txt: string): Record<string, unknown> | null => {
+  if (!txt.includes('"kind"')) return null
+  const isNextCandidate = (obj: Record<string, unknown>): boolean => {
+    const k = typeof obj.kind === 'string' ? obj.kind : ''
+    if (!RUNNER_NEXT_KINDS.has(k)) return false
+    if (k === 'checkpoint_1' || k === 'checkpoint_2' || k === 'paused' || k === 'hard_stop_p13_29') return true
+    return typeof obj.substage === 'string' || typeof obj.phase === 'number'
+  }
+
+  let searchFrom = 0
+  while (searchFrom < txt.length) {
+    const idx = txt.indexOf('{"', searchFrom)
+    const idxSpaced = txt.indexOf('{', searchFrom)
+    const start = idxSpaced < 0 ? idx : idx < 0 ? idxSpaced : Math.min(idx, idxSpaced)
+    if (start < 0) break
+    searchFrom = start + 1
+
+    const lead = txt.slice(start, start + 64)
+    if (!/^\{\s*"kind"\s*:/.test(lead)) continue
+
+    let depth = 0
+    let inStr = false
+    let esc = false
+    let end = -1
+    for (let i = start; i < txt.length; i += 1) {
+      const ch = txt[i]
+      if (inStr) {
+        if (esc) esc = false
+        else if (ch === '\\') esc = true
+        else if (ch === '"') inStr = false
+        continue
+      }
+      if (ch === '"') inStr = true
+      else if (ch === '{') depth += 1
+      else if (ch === '}') {
+        depth -= 1
+        if (depth === 0) {
+          end = i
+          break
+        }
+      }
+    }
+
+    if (end > start) {
+      try {
+        const parsed = JSON.parse(txt.slice(start, end + 1)) as unknown
+        if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+          const rec = parsed as Record<string, unknown>
+          if (isNextCandidate(rec)) return rec
+        }
+      } catch {
+        // continue scanning subsequent candidates
+      }
+    }
+  }
+
+  const kindM = txt.match(
+    /"kind"\s*:\s*"(step|convergence_wave|redteam_round|checkpoint_1|checkpoint_2|paused|hard_stop_p13_29)"/
+  )
+  if (!kindM?.[1]) return null
+  const kind = kindM[1]
+  const sliceAfter = txt.slice(kindM.index ?? 0, (kindM.index ?? 0) + 1200)
+  const substageM = sliceAfter.match(/"substage"\s*:\s*"([a-z_]+)"/)
+  const phaseM = sliceAfter.match(/"phase"\s*:\s*(\d+)/)
+  const waveM = sliceAfter.match(/"wave"\s*:\s*(\d+)/)
+  const roundM = sliceAfter.match(/"round"\s*:\s*(\d+)/)
+  const stepIdM = sliceAfter.match(/"step"\s*:\s*\{[^}]*"id"\s*:\s*"(P\d+\.\d+)"/)
+  const fallback: Record<string, unknown> = { kind }
+  if (substageM?.[1]) fallback.substage = substageM[1]
+  if (phaseM?.[1]) fallback.phase = Number(phaseM[1])
+  if (waveM?.[1]) fallback.wave = Number(waveM[1])
+  if (roundM?.[1]) fallback.round = Number(roundM[1])
+  if (stepIdM?.[1]) fallback.step = { id: stepIdM[1] }
+  return isNextCandidate(fallback) ? fallback : null
+}
+
+/**
+ * Classifies an autonomous sidecar transcript into Ring M session metadata,
+ * avoiding false rollback flags on committed ticks or source/test file reads.
+ */
+export const classifySidecarEvents = (
   convId: string,
   events: readonly TranscriptEvent[]
 ): {
@@ -1091,6 +1193,7 @@ const classifySidecarEvents = (
   readonly stepOrRound: string | null
   readonly outcome: MethodologyOutcomeStatus
   readonly gitCommits: number
+  readonly hasUnlock: boolean
   readonly note: string
 } => {
   const shortId = convId.slice(0, 8)
@@ -1102,6 +1205,7 @@ const classifySidecarEvents = (
       stepOrRound: 'P4.05',
       outcome: 'completed',
       gitCommits: 1,
+      hasUnlock: true,
       note: 'Phase 4 step P4.05 implementation tick.'
     }
   }
@@ -1113,6 +1217,7 @@ const classifySidecarEvents = (
       stepOrRound: 'P4.06',
       outcome: 'completed',
       gitCommits: 1,
+      hasUnlock: true,
       note: 'Phase 4 step P4.06 implementation tick.'
     }
   }
@@ -1124,6 +1229,7 @@ const classifySidecarEvents = (
       stepOrRound: 'P4-CHECK',
       outcome: 'superseded_duplicate',
       gitCommits: 0,
+      hasUnlock: true,
       note: 'Short pre-gate runner check tick (0 commits).'
     }
   }
@@ -1135,6 +1241,7 @@ const classifySidecarEvents = (
       stepOrRound: 'P4-OVERLAP',
       outcome: 'superseded_duplicate',
       gitCommits: 0,
+      hasUnlock: true,
       note: 'Pre-gate overlapping duplicate tick (0 commits).'
     }
   }
@@ -1146,6 +1253,7 @@ const classifySidecarEvents = (
       stepOrRound: 'P5-OVERLAP',
       outcome: 'superseded_duplicate',
       gitCommits: 0,
+      hasUnlock: true,
       note: 'Pre-gate overlapping duplicate tick (0 commits).'
     }
   }
@@ -1153,42 +1261,40 @@ const classifySidecarEvents = (
   let nextJson: Record<string, unknown> | null = null
   let lockDenied = false
   let committedCount = 0
-  let rolledBack = false
+  let explicitRollback = false
   let quotaHit = false
+  let hasUnlock = false
 
   for (const o of events) {
     if (o.type !== 'GENERIC') continue
     const txt = String(o.content ?? '')
+    const isCmdOut = txt.includes('Command exited with code')
     if (
-      txt.includes('Command exited with code') &&
+      isCmdOut &&
       (txt.includes('"acquired": false') || txt.includes('another scheduled tick is still actively running'))
     ) {
       lockDenied = true
     }
-    if (txt.includes('Command exited with code') && txt.includes('"committed": true')) committedCount += 1
-    if (txt.includes('Command exited with code') && txt.includes('[ROLLED BACK]')) rolledBack = true
+    if (isCmdOut && txt.includes('"committed": true')) committedCount += 1
+    if (isCmdOut && (txt.includes('"released": true') || txt.includes('runner:unlock'))) hasUnlock = true
     if (
-      txt.includes('Command exited with code') &&
-      /"stage"\s*:\s*"PAUSED_ESCALATION"/.test(txt) &&
-      /quota|5-hour/i.test(txt)
+      isCmdOut &&
+      (/"rolled_back"\s*:\s*true/.test(txt) ||
+        (txt.includes('Command exited with code 0') && /runner:rollback/.test(txt) && /"ok"\s*:\s*true/.test(txt)) ||
+        (/"stage"\s*:\s*"PAUSED_ESCALATION"/.test(txt) && !/quota|5-hour/i.test(txt)))
     ) {
+      explicitRollback = true
+    }
+    if (isCmdOut && /"stage"\s*:\s*"PAUSED_ESCALATION"/.test(txt) && /quota|5-hour/i.test(txt)) {
       quotaHit = true
     }
-    if (
-      !nextJson &&
-      txt.includes('"kind":') &&
-      (txt.includes('"substage":') || txt.includes('"checkpoint_1"') || txt.includes('"checkpoint_2"'))
-    ) {
-      const m = txt.match(/\{\s*"kind":[\s\S]*?\r?\n\}/)
-      if (m) {
-        try {
-          nextJson = JSON.parse(m[0]) as Record<string, unknown>
-        } catch {
-          // ignore malformed partial preview
-        }
-      }
+    if (!nextJson && isCmdOut && txt.includes('"kind":')) {
+      const candidate = extractRunnerNextPayload(txt)
+      if (candidate) nextJson = candidate
     }
   }
+
+  const rolledBack = explicitRollback && committedCount === 0
 
   if (lockDenied && !nextJson) {
     return {
@@ -1198,6 +1304,7 @@ const classifySidecarEvents = (
       stepOrRound: 'LOCK-SKIP',
       outcome: 'superseded_duplicate',
       gitCommits: 0,
+      hasUnlock,
       note: 'Lock-denied overlap guard skip.'
     }
   }
@@ -1225,6 +1332,7 @@ const classifySidecarEvents = (
       stepOrRound: stepId,
       outcome: outcome === 'completed' && committedCount === 0 ? 'superseded_duplicate' : outcome,
       gitCommits: committedCount,
+      hasUnlock,
       note: `Unified ${isPlan ? 'Tick A plan_and_grill' : 'Tick B implement'} (${stepId ?? 'step'}).`
     }
   }
@@ -1238,6 +1346,7 @@ const classifySidecarEvents = (
       stepOrRound: label,
       outcome: outcome === 'completed' && committedCount === 0 ? 'superseded_duplicate' : outcome,
       gitCommits: committedCount,
+      hasUnlock,
       note: `Convergence wave ${isPlan ? 'Tick A plan' : 'Tick B implement'} (${label}).`
     }
   }
@@ -1251,6 +1360,7 @@ const classifySidecarEvents = (
       stepOrRound: label,
       outcome: outcome === 'completed' && committedCount === 0 ? 'superseded_duplicate' : outcome,
       gitCommits: committedCount,
+      hasUnlock,
       note: `Red-team round ${isPlan ? 'Tick A audit/plan' : 'Tick B fix'} (${label}).`
     }
   }
@@ -1263,6 +1373,7 @@ const classifySidecarEvents = (
       stepOrRound: label,
       outcome: 'completed',
       gitCommits: committedCount,
+      hasUnlock,
       note: `Phase checkpoint report (${label}).`
     }
   }
@@ -1273,6 +1384,7 @@ const classifySidecarEvents = (
     stepOrRound: 'OPS',
     outcome: committedCount > 0 ? 'completed' : 'superseded_duplicate',
     gitCommits: committedCount,
+    hasUnlock,
     note: 'Unclassified runner tick recorded under overhead.'
   }
 }
@@ -1310,6 +1422,10 @@ export interface ExtractMethodologyOptions {
   readonly freezeTag?: MethodologyFreezeTag
   readonly brainRoot?: string
   readonly quotaLogPath?: string
+  readonly excludeConvId?: string
+  readonly nowMs?: number
+  readonly ciTestsPassing?: number
+  readonly ciAssertionsPassing?: number
   readonly env?: Readonly<Record<string, string | undefined>>
 }
 
@@ -1318,8 +1434,11 @@ export interface ExtractMethodologyResult {
   readonly existingSessions: number
   readonly enrichedSessions: number
   readonly newSessions: number
+  readonly skippedActiveSessions: number
   readonly totalSessions: number
   readonly phaseMetricsWritten: number
+  readonly opsSnapshotWritten: boolean
+  readonly opsSnapshotPath: string
   readonly reportPath: string
   readonly netActiveHours: number
   readonly grossActiveHours: number
@@ -1342,6 +1461,891 @@ export interface ExtractMethodologyResult {
   readonly weeklyQuotaPctHigh: number
   readonly sessionsWithObservedQuota: number
   readonly sidecarLsConnected: boolean
+}
+
+const reportRelPathForFreeze = (freezeTag: MethodologyFreezeTag): string => {
+  if (freezeTag === 'phase12_initial') return 'content/methodology/phase-0-to-12-tick-telemetry.md'
+  if (freezeTag === 'phase13_pre_squash_final') return 'content/methodology/phase-0-to-13-tick-telemetry.md'
+  return 'content/methodology/phase-0-to-9-tick-telemetry.md'
+}
+
+const walkDirStats = (
+  dir: string,
+  opts?: { readonly skipTopDirName?: string; readonly extCounts?: Map<string, number>; readonly countMdWords?: boolean }
+): { files: number; bytes: number; mdFiles: number; jsonFiles: number; mdWords: number; topFolders: number } => {
+  if (!existsSync(dir)) return { files: 0, bytes: 0, mdFiles: 0, jsonFiles: 0, mdWords: 0, topFolders: 0 }
+  let files = 0
+  let bytes = 0
+  let mdFiles = 0
+  let jsonFiles = 0
+  let mdWords = 0
+  let topFolders = 0
+
+  const visit = (current: string, depth: number): void => {
+    const entries = readdirSync(current, { withFileTypes: true })
+    for (const entry of entries) {
+      if (entry.name.startsWith('.DS_Store')) continue
+      if (depth === 0 && opts?.skipTopDirName && entry.name === opts.skipTopDirName) continue
+      const full = join(current, entry.name)
+      if (entry.isDirectory()) {
+        if (depth === 0) topFolders += 1
+        visit(full, depth + 1)
+      } else if (entry.isFile()) {
+        const st = statSync(full)
+        files += 1
+        bytes += st.size
+        const ext = extname(entry.name).toLowerCase() || '(none)'
+        if (opts?.extCounts) opts.extCounts.set(ext, (opts.extCounts.get(ext) ?? 0) + 1)
+        if (ext === '.md') {
+          mdFiles += 1
+          if (opts?.countMdWords) {
+            const text = readFileSync(full, 'utf-8').trim()
+            if (text.length > 0) mdWords += text.split(/\s+/).length
+          }
+        } else if (ext === '.json') {
+          jsonFiles += 1
+        }
+      }
+    }
+  }
+  visit(dir, 0)
+  return { files, bytes, mdFiles, jsonFiles, mdWords, topFolders }
+}
+
+const INVENTORY_PHASE_MAP: Readonly<Record<string, number>> = {
+  'model-coverage-inventory.json': 2,
+  'ring1b-coverage-inventory.json': 3,
+  'phase4-coverage-inventory.json': 4,
+  'phase5-coverage-inventory.json': 5,
+  'phase6-coverage-inventory.json': 6,
+  'phase7-coverage-inventory.json': 7,
+  'phase8-coverage-inventory.json': 8,
+  'phase9-coverage-inventory.json': 9,
+  'phase10-coverage-inventory.json': 10,
+  'phase11-coverage-inventory.json': 11
+}
+
+interface EpistemicTotalsShape {
+  readonly generatedAt?: string
+  readonly totalAuditedCells?: number
+  readonly epistemicTotals?: {
+    readonly populated?: { readonly count?: number }
+    readonly not_applicable?: { readonly count?: number }
+    readonly undisclosed_proprietary?: { readonly count?: number }
+    readonly unreported?: { readonly count?: number }
+    readonly unfilled_gap?: { readonly count?: number }
+  }
+}
+
+const loadInventorySummaries = (
+  rootDir: string
+): readonly {
+  readonly file: string
+  readonly phase: number
+  readonly generatedAt: string
+  readonly totalCells: number
+  readonly populated: number
+  readonly notApplicable: number
+  readonly undisclosedProprietary: number
+  readonly unreported: number
+  readonly unfilledGap: number
+}[] => {
+  const viewsDir = join(rootDir, 'dist/views')
+  if (!existsSync(viewsDir)) return []
+  const files = readdirSync(viewsDir)
+    .filter((f) => f in INVENTORY_PHASE_MAP)
+    .sort((a, b) => (INVENTORY_PHASE_MAP[a] ?? 99) - (INVENTORY_PHASE_MAP[b] ?? 99))
+  const out = []
+  for (const file of files) {
+    const data = JSON.parse(readFileSync(join(viewsDir, file), 'utf-8')) as EpistemicTotalsShape
+    out.push({
+      file,
+      phase: INVENTORY_PHASE_MAP[file] ?? 2,
+      generatedAt:
+        typeof data.generatedAt === 'string' && Number.isFinite(Date.parse(data.generatedAt))
+          ? new Date(Date.parse(data.generatedAt)).toISOString()
+          : '2026-12-31T00:00:00.000Z',
+      totalCells: data.totalAuditedCells ?? 0,
+      populated: data.epistemicTotals?.populated?.count ?? 0,
+      notApplicable: data.epistemicTotals?.not_applicable?.count ?? 0,
+      undisclosedProprietary: data.epistemicTotals?.undisclosed_proprietary?.count ?? 0,
+      unreported: data.epistemicTotals?.unreported?.count ?? 0,
+      unfilledGap: data.epistemicTotals?.unfilled_gap?.count ?? 0
+    })
+  }
+  return out
+}
+
+const mapDefectCategoryToRootCause = (rawCategory: string): MethodologyRootCauseCategory => {
+  const c = rawCategory.toLowerCase()
+  if (/sha|provenance|url|wayback|license|citation|digest|open-card/.test(c)) return 'provenance_sha'
+  if (/schema|fk|foreign|manifest|ddl|view|duplicate|split_identity|conflation/.test(c)) return 'schema_or_fk'
+  if (/math|stat|ols|brier|sim|bayesian|pricing|econ|autocorr|join|fanout|bias|outlier|tau|elasticity/.test(c))
+    return 'statistical_or_math'
+  if (/doc|prose|sync|drift|fair|version|banner|note|summary|text|citation_drift/.test(c))
+    return 'prose_or_citation_drift'
+  if (/test|ci|guard|validator|pass|lint|type|oracle|filter/.test(c)) return 'test_or_ci_guard'
+  if (/lock|cron|runner|quota|concurr|timeout|stage/.test(c)) return 'automation_concurrency'
+  if (/pii|goldwater|privacy|security|advice|contamin|policy|legal|copyright/.test(c)) return 'privacy_or_policy'
+  return 'data_completeness'
+}
+
+interface ConvergenceLogRound {
+  readonly phase?: number
+  readonly round?: number
+  readonly recorded_at?: string
+  readonly checks_run?: readonly string[]
+  readonly defects_found_count?: number
+  readonly defects_fixed_count?: number
+  readonly defects?: readonly {
+    readonly severity?: string
+    readonly category?: string
+  }[]
+}
+
+const loadConvergenceTotals = (
+  rootDir: string
+): {
+  readonly rounds: number
+  readonly checksRun: number
+  readonly defectsFound: number
+  readonly defectsFixed: number
+  readonly criticalHigh: number
+  readonly mediumLow: number
+  readonly unitemizedHistorical: number
+  readonly items: readonly { readonly phase: number; readonly round: ConvergenceLogRound }[]
+} => {
+  const convDir = join(rootDir, 'content/audits/convergence-logs')
+  if (!existsSync(convDir)) {
+    return {
+      rounds: 0,
+      checksRun: 0,
+      defectsFound: 0,
+      defectsFixed: 0,
+      criticalHigh: 0,
+      mediumLow: 0,
+      unitemizedHistorical: 0,
+      items: []
+    }
+  }
+  const files = readdirSync(convDir)
+    .filter((f) => /^phase-\d+-convergence\.json$/.test(f))
+    .sort((a, b) => {
+      const pa = Number(a.match(/\d+/)?.[0] ?? 0)
+      const pb = Number(b.match(/\d+/)?.[0] ?? 0)
+      return pa - pb
+    })
+  let rounds = 0
+  let checksRun = 0
+  let defectsFound = 0
+  let defectsFixed = 0
+  let criticalHigh = 0
+  let mediumLow = 0
+  let unitemizedHistorical = 0
+  const items: { phase: number; round: ConvergenceLogRound }[] = []
+
+  for (const file of files) {
+    const phase = Number(file.match(/\d+/)?.[0] ?? 0)
+    const arr = JSON.parse(readFileSync(join(convDir, file), 'utf-8')) as readonly ConvergenceLogRound[]
+    for (const r of arr) {
+      rounds += 1
+      checksRun += Array.isArray(r.checks_run) ? r.checks_run.length : 0
+      const found = r.defects_found_count ?? 0
+      const fixed = Math.min(found, r.defects_fixed_count ?? 0)
+      defectsFound += found
+      defectsFixed += fixed
+      let roundHigh = 0
+      let roundMedLow = 0
+      for (const d of r.defects ?? []) {
+        const sev = String(d.severity ?? '').toUpperCase()
+        if (sev === 'CRITICAL' || sev === 'HIGH') roundHigh += 1
+        else roundMedLow += 1
+      }
+      const itemized = roundHigh + roundMedLow
+      if (found > itemized) {
+        const unitemized = found - itemized
+        roundMedLow += unitemized
+        unitemizedHistorical += unitemized
+      }
+      criticalHigh += roundHigh
+      mediumLow += roundMedLow
+      items.push({ phase, round: r })
+    }
+  }
+  return {
+    rounds,
+    checksRun,
+    defectsFound,
+    defectsFixed,
+    criticalHigh,
+    mediumLow,
+    unitemizedHistorical,
+    items
+  }
+}
+
+/**
+ * Deterministically derives canonical `data/methodology/quality-audits.jsonl` rows
+ * across all 5 audit kinds (`46` red-team rounds + `10` zero-gap convergence inventories +
+ * `5` PRISMA sweep bands + `5` validator milestones + `1` clean-room static observatory gate).
+ */
+export const buildQualityAuditsFromWorkspace = (
+  rootDir: string,
+  opts?: { readonly ciTestsPassing?: number; readonly ciAssertionsPassing?: number; readonly executedAt?: string }
+): MethodologyQualityAudit[] => {
+  const out: MethodologyQualityAudit[] = []
+  const nowIso = opts?.executedAt ?? '2027-01-01T17:10:00.000Z'
+
+  const conv = loadConvergenceTotals(rootDir)
+  for (const { phase, round } of conv.items) {
+    const rNum = round.round ?? 1
+    const found = round.defects_found_count ?? 0
+    const fixed = Math.min(found, round.defects_fixed_count ?? 0)
+    let high = 0
+    let medLow = 0
+    const rcSet = new Set<MethodologyRootCauseCategory>()
+    for (const d of round.defects ?? []) {
+      const sev = String(d.severity ?? '').toUpperCase()
+      if (sev === 'CRITICAL' || sev === 'HIGH') high += 1
+      else medLow += 1
+      if (d.category) rcSet.add(mapDefectCategoryToRootCause(d.category))
+    }
+    const itemized = high + medLow
+    const unitemized = Math.max(0, found - itemized)
+    if (unitemized > 0) medLow += unitemized
+    const rawTs = round.recorded_at ?? nowIso
+    const ts = Number.isFinite(Date.parse(rawTs)) ? new Date(Date.parse(rawTs)).toISOString() : nowIso
+    const noteBase =
+      unitemized > 0
+        ? `Phase ${phase} red-team R${rNum}: ${itemized} itemized / ${found} total (${unitemized} unitemized historical defect(s) assigned to medium_low without fabricating severity).`
+        : found === 0
+          ? `Phase ${phase} red-team R${rNum}: clean sweep across ${round.checks_run?.length ?? 0} vectors (0 defects).`
+          : `Phase ${phase} red-team R${rNum}: ${fixed}/${found} defects fixed across ${round.checks_run?.length ?? 0} vectors.`
+
+    out.push(
+      MethodologyQualityAuditSchema.parse({
+        audit_id: `qa-rt-p${String(phase).padStart(2, '0')}-r${String(rNum).padStart(2, '0')}`,
+        phase_number: phase,
+        audit_kind: 'redteam_round',
+        round_or_wave_number: rNum,
+        executed_at: ts,
+        checks_or_cells_evaluated: Array.isArray(round.checks_run) ? round.checks_run.length : 0,
+        defects_found_total: found,
+        defects_critical_high: high,
+        defects_medium_low: medLow,
+        defects_fixed: fixed,
+        remaining_unfilled_gaps: Math.max(0, found - fixed),
+        root_cause_categories: [...rcSet].sort(),
+        ci_tests_passing: null,
+        ci_assertions_passing: null,
+        notes: noteBase
+      })
+    )
+  }
+
+  const inventories = loadInventorySummaries(rootDir)
+  for (const inv of inventories) {
+    out.push(
+      MethodologyQualityAuditSchema.parse({
+        audit_id: `qa-cw-p${String(inv.phase).padStart(2, '0')}-w04`,
+        phase_number: inv.phase,
+        audit_kind: 'convergence_wave',
+        round_or_wave_number: 4,
+        executed_at: inv.generatedAt,
+        checks_or_cells_evaluated: inv.totalCells,
+        defects_found_total: 0,
+        defects_critical_high: 0,
+        defects_medium_low: 0,
+        defects_fixed: 0,
+        remaining_unfilled_gaps: inv.unfilledGap,
+        root_cause_categories: ['data_completeness', 'provenance_sha'],
+        ci_tests_passing: null,
+        ci_assertions_passing: null,
+        notes: `Phase ${inv.phase} zero-gap inventory (${inv.totalCells} cells: ${inv.populated} pop, ${inv.notApplicable} n/a, ${inv.undisclosedProprietary} undisc, ${inv.unreported} unrep, ${inv.unfilledGap} gap).`
+      })
+    )
+  }
+
+  const prismaPath = join(rootDir, 'data/audits/prisma-logs.jsonl')
+  const prismaRows = readJsonl<{
+    readonly paper_id?: string
+    readonly executed_at?: string
+    readonly n_screened?: number
+    readonly n_included?: number
+  }>(prismaPath)
+  const prismaBands = [
+    { id: 'qa-prisma-p02-ring1a', phase: 2, round: 1, papers: new Set(['paper_1']), label: 'Ring 1A (Paper I)' },
+    { id: 'qa-prisma-p03-ring1b', phase: 3, round: 1, papers: new Set(['paper_2']), label: 'Ring 1B (Paper II)' },
+    {
+      id: 'qa-prisma-p04-ring2-4',
+      phase: 4,
+      round: 1,
+      papers: new Set(['paper_3', 'paper_5']),
+      label: 'Rings 2 & 4 (Papers III & V)'
+    },
+    {
+      id: 'qa-prisma-p05-09-emb-cog',
+      phase: 7,
+      round: 1,
+      papers: new Set(['paper_4', 'paper_6', 'paper_7', 'paper_8', 'paper_9']),
+      label: 'Rings 2B & 3A–3D (Papers IV, VI–IX)'
+    },
+    {
+      id: 'qa-prisma-p10-12-sw-saas',
+      phase: 11,
+      round: 1,
+      papers: new Set(['paper_10', 'paper_11', 'paper_12', 'paper_13']),
+      label: 'Rings 2C–2D & X–M (Papers X–XIII)'
+    }
+  ] as const
+  for (const band of prismaBands) {
+    const matched = prismaRows.filter((r) => band.papers.has(String(r.paper_id ?? '')))
+    const screened = matched.reduce((acc, r) => acc + (r.n_screened ?? 0), 0)
+    const included = matched.reduce((acc, r) => acc + (r.n_included ?? 0), 0)
+    const latestTs =
+      matched
+        .map((r) => Date.parse(String(r.executed_at ?? '')))
+        .filter((t) => Number.isFinite(t))
+        .sort((a, b) => a - b)
+        .at(-1) ?? Date.parse(nowIso)
+    out.push(
+      MethodologyQualityAuditSchema.parse({
+        audit_id: band.id,
+        phase_number: band.phase,
+        audit_kind: 'prisma_sweep',
+        round_or_wave_number: band.round,
+        executed_at: new Date(latestTs).toISOString(),
+        checks_or_cells_evaluated: screened,
+        defects_found_total: 0,
+        defects_critical_high: 0,
+        defects_medium_low: 0,
+        defects_fixed: 0,
+        remaining_unfilled_gaps: 0,
+        root_cause_categories: ['provenance_sha', 'data_completeness'],
+        ci_tests_passing: null,
+        ci_assertions_passing: null,
+        notes: `${band.label}: ${matched.length} PRISMA sweeps, ${screened} screened, ${included} included.`
+      })
+    )
+  }
+
+  const validatorMilestones = [
+    {
+      id: 'qa-val-p03-pass-4a-4g',
+      phase: 3,
+      round: 1,
+      executedAt: '2026-12-26T18:00:00.000Z',
+      checks: 7,
+      note: 'Validator Passes 4a–4g: open-card SHA parity, EEE anti-contamination, Ring 1A/1B provenance.'
+    },
+    {
+      id: 'qa-val-p04-pass-4h-4ag',
+      phase: 4,
+      round: 1,
+      executedAt: '2026-12-27T13:50:00.000Z',
+      checks: 26,
+      note: 'Validator Passes 4h–4ag: Ring 2 infra/SPOF/credit, defensive-only security, forecast locks.'
+    },
+    {
+      id: 'qa-val-p05-pass-4ah-4ap',
+      phase: 5,
+      round: 1,
+      executedAt: '2026-12-29T00:55:00.000Z',
+      checks: 9,
+      note: 'Validator Passes 4ah–4ap: Ring 2B robotics deployments, TCO curves, dual-front SOC parity.'
+    },
+    {
+      id: 'qa-val-p08-pass-4aq-4bk',
+      phase: 8,
+      round: 1,
+      executedAt: '2026-12-29T22:30:00.000Z',
+      checks: 21,
+      note: 'Validator Passes 4aq–4bk: Ring 3B Goldwater, Ring 3A sovereign/China stack, Ring 3C cognition.'
+    },
+    {
+      id: 'qa-val-p12-pass-4bl-4cn',
+      phase: 12,
+      round: 1,
+      executedAt: nowIso,
+      checks: 29,
+      note: 'Validator Passes 4bl–4cn: Ring 3D power, Ring 2C software, Ring 2D SaaS, Ring M zero-PII 7-pillar gate.'
+    }
+  ] as const
+  for (const vm of validatorMilestones) {
+    out.push(
+      MethodologyQualityAuditSchema.parse({
+        audit_id: vm.id,
+        phase_number: vm.phase,
+        audit_kind: 'validator_milestone',
+        round_or_wave_number: vm.round,
+        executed_at: vm.executedAt,
+        checks_or_cells_evaluated: vm.checks,
+        defects_found_total: 0,
+        defects_critical_high: 0,
+        defects_medium_low: 0,
+        defects_fixed: 0,
+        remaining_unfilled_gaps: 0,
+        root_cause_categories: ['test_or_ci_guard', 'privacy_or_policy'],
+        ci_tests_passing: vm.phase === 12 ? (opts?.ciTestsPassing ?? null) : null,
+        ci_assertions_passing: vm.phase === 12 ? (opts?.ciAssertionsPassing ?? null) : null,
+        notes: vm.note
+      })
+    )
+  }
+
+  out.push(
+    MethodologyQualityAuditSchema.parse({
+      audit_id: 'qa-cleanroom-p12-static-gate',
+      phase_number: 12,
+      audit_kind: 'clean_room_reproducibility',
+      round_or_wave_number: 1,
+      executed_at: nowIso,
+      checks_or_cells_evaluated: 42,
+      defects_found_total: 0,
+      defects_critical_high: 0,
+      defects_medium_low: 0,
+      defects_fixed: 0,
+      remaining_unfilled_gaps: 0,
+      root_cause_categories: ['privacy_or_policy', 'test_or_ci_guard'],
+      ci_tests_passing: opts?.ciTestsPassing ?? null,
+      ci_assertions_passing: opts?.ciAssertionsPassing ?? null,
+      notes:
+        'Phase 12 static observatory gate: 16/16 routes (15/15 live lenses), 26 slices/shards <= 256,000 B, zero-.cache clean-room parity & zero-PII scan.'
+    })
+  )
+
+  return out.sort((a, b) => a.phase_number - b.phase_number || a.audit_id.localeCompare(b.audit_id))
+}
+
+const countRegisteredAdapters = (
+  rootDir: string
+): { readonly total: number; readonly zeroAuth: number; readonly optionalEnv: number } => {
+  const indexPath = join(rootDir, 'packages/pipeline/src/index.ts')
+  if (!existsSync(indexPath)) return { total: 0, zeroAuth: 0, optionalEnv: 0 }
+  const src = readFileSync(indexPath, 'utf-8')
+  const m = src.match(/export const ADAPTER_REGISTRY:[\s\S]*?=\s*\[([\s\S]*?)\]/)
+  if (!m?.[1]) return { total: 0, zeroAuth: 0, optionalEnv: 0 }
+  const entries = m[1]
+    .split('\n')
+    .map((ln) => ln.trim().replace(/,$/, ''))
+    .filter((ln) => ln.length > 0 && !ln.startsWith('//'))
+  const optionalEnv = entries.filter((name) => name === 'artificialAnalysisAdapter').length
+  return { total: entries.length, zeroAuth: entries.length - optionalEnv, optionalEnv }
+}
+
+const countGitCommits = (rootDir: string): number | null => {
+  if (!existsSync(join(rootDir, '.git'))) return null
+  try {
+    const out = execFileSync('git', ['rev-list', '--count', 'HEAD'], {
+      cwd: rootDir,
+      encoding: 'utf-8',
+      stdio: ['ignore', 'pipe', 'ignore']
+    }).trim()
+    const n = Number(out)
+    return Number.isInteger(n) && n >= 0 ? n : null
+  } catch {
+    return null
+  }
+}
+
+const collectOpsSnapshot = (params: {
+  readonly rootDir: string
+  readonly freezeTag: MethodologyFreezeTag
+  readonly allSessions: readonly MethodologySession[]
+  readonly quotaLog: readonly QuotaLogEntry[]
+  readonly existingSnapshot: MethodologyOpsSnapshot | null
+  readonly ciTestsPassing?: number
+  readonly ciAssertionsPassing?: number
+  readonly capturedAt: string
+}): MethodologyOpsSnapshot => {
+  const { rootDir, freezeTag, allSessions, quotaLog, existingSnapshot, capturedAt } = params
+
+  // Pillar 1: Crawl / Cache / Adapters (preserve frozen .cache/raw stats in clean-room clones)
+  const rawCacheDir = join(rootDir, '.cache/raw')
+  const adapters = countRegisteredAdapters(rootDir)
+  let p1 = existingSnapshot?.pillar_1_crawl_cache ?? {
+    provider_count: 0,
+    raw_files_total: 0,
+    raw_bytes_total: 0,
+    extension_counts: [],
+    adapters_total: adapters.total,
+    adapters_zero_auth: adapters.zeroAuth,
+    adapters_optional_env: adapters.optionalEnv
+  }
+  if (existsSync(rawCacheDir)) {
+    const extMap = new Map<string, number>()
+    const walked = walkDirStats(rawCacheDir, { extCounts: extMap })
+    const extensionCounts = [...extMap.entries()]
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+      .slice(0, 12)
+      .map(([ext, count]) => ({ ext, count }))
+    p1 = {
+      provider_count: walked.topFolders,
+      raw_files_total: walked.files,
+      raw_bytes_total: walked.bytes,
+      extension_counts: extensionCounts,
+      adapters_total: adapters.total,
+      adapters_zero_auth: adapters.zeroAuth,
+      adapters_optional_env: adapters.optionalEnv
+    }
+  } else if (adapters.total > 0) {
+    p1 = {
+      ...p1,
+      adapters_total: adapters.total,
+      adapters_zero_auth: adapters.zeroAuth,
+      adapters_optional_env: adapters.optionalEnv
+    }
+  }
+
+  // Pillar 2: Primary Web Sources (tracked files — domain-only aggregates, zero raw URLs)
+  const sourcesRows = readJsonl<{
+    readonly canonical_url?: string
+    readonly content_sha256?: string | null
+    readonly wayback_url?: string | null
+    readonly storage_mode?: string
+    readonly local_path?: string | null
+    readonly citation_count?: number | null
+    readonly citation_velocity_per_yr?: number | null
+  }>(join(rootDir, 'data/observations/sources.jsonl'))
+  const domainMap = new Map<string, number>()
+  let shaVerified = 0
+  let shaNull = 0
+  let waybackCount = 0
+  let openCardsCount = 0
+  let digestsCount = 0
+  let localMdCount = 0
+  let localMdBytes = 0
+  let citationIndexedCount = 0
+  let cumulativeCitations = 0
+  let citationVelocityCount = 0
+  for (const r of sourcesRows) {
+    if (typeof r.canonical_url === 'string') {
+      try {
+        const host = new URL(r.canonical_url).hostname.toLowerCase().replace(/^www\./, '')
+        if (host.includes('.')) domainMap.set(host, (domainMap.get(host) ?? 0) + 1)
+      } catch {
+        // ignore unparseable URL
+      }
+    }
+    if (typeof r.content_sha256 === 'string' && r.content_sha256.length === 64) shaVerified += 1
+    else shaNull += 1
+    if (typeof r.wayback_url === 'string' && r.wayback_url.length > 0) waybackCount += 1
+    if (r.storage_mode === 'full_markdown_snapshot') openCardsCount += 1
+    else digestsCount += 1
+    if (typeof r.local_path === 'string' && r.local_path.length > 0) {
+      const fullLocal = join(rootDir, r.local_path)
+      if (existsSync(fullLocal)) {
+        localMdCount += 1
+        localMdBytes += statSync(fullLocal).size
+      }
+    }
+    if (typeof r.citation_count === 'number' && Number.isFinite(r.citation_count)) {
+      citationIndexedCount += 1
+      cumulativeCitations += Math.max(0, Math.round(r.citation_count))
+    }
+    if (typeof r.citation_velocity_per_yr === 'number' && Number.isFinite(r.citation_velocity_per_yr)) {
+      citationVelocityCount += 1
+    }
+  }
+  const sortedDomains = [...domainMap.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+  const topDomains = sortedDomains.slice(0, 15).map(([domain, count]) => ({ domain, count }))
+  const topDomainSum = topDomains.reduce((acc, d) => acc + d.count, 0)
+  const p2 = {
+    total_sources: sourcesRows.length,
+    unique_domains: domainMap.size,
+    top_domains: topDomains,
+    other_domains_count: Math.max(0, sourcesRows.length - topDomainSum),
+    sha_verified_count: shaVerified,
+    sha_null_count: shaNull,
+    wayback_count: waybackCount,
+    open_cards_count: openCardsCount,
+    digests_count: digestsCount,
+    local_md_count:
+      localMdCount > 0 || sourcesRows.length === 0
+        ? localMdCount
+        : (existingSnapshot?.pillar_2_web_sources.local_md_count ?? 0),
+    local_md_bytes:
+      localMdBytes > 0 || sourcesRows.length === 0
+        ? localMdBytes
+        : (existingSnapshot?.pillar_2_web_sources.local_md_bytes ?? 0),
+    citation_indexed_count: citationIndexedCount,
+    cumulative_citations: cumulativeCitations,
+    citation_velocity_count: citationVelocityCount
+  }
+
+  // Pillar 3: PRISMA-AI Funnel & Canonical Knowledge Yield
+  const prismaRows = readJsonl<{
+    readonly databases_queried?: readonly string[]
+    readonly n_identified?: number
+    readonly n_deduplicated?: number
+    readonly n_screened?: number
+    readonly n_included?: number
+  }>(join(rootDir, 'data/audits/prisma-logs.jsonl'))
+  const uniqueDbs = new Set<string>()
+  let identified = 0
+  let dedup = 0
+  let screened = 0
+  let included = 0
+  for (const r of prismaRows) {
+    for (const db of r.databases_queried ?? []) uniqueDbs.add(db)
+    identified += r.n_identified ?? 0
+    dedup += r.n_deduplicated ?? 0
+    screened += r.n_screened ?? 0
+    included += r.n_included ?? 0
+  }
+  const summaryPath = join(rootDir, 'dist/views/summary.json')
+  let canonicalRows = existingSnapshot?.pillar_3_prisma_yield.canonical_rows ?? 0
+  let registeredTables = existingSnapshot?.pillar_3_prisma_yield.registered_tables ?? 67
+  let populatedTables = existingSnapshot?.pillar_3_prisma_yield.populated_tables ?? 0
+  let ftsIndexedRows = existingSnapshot?.pillar_3_prisma_yield.fts_indexed_rows ?? 0
+  if (existsSync(summaryPath)) {
+    const summary = JSON.parse(readFileSync(summaryPath, 'utf-8')) as {
+      readonly total_rows?: number
+      readonly fts_indexed_rows?: number
+      readonly counts?: Record<string, number>
+    }
+    const countsObj = summary.counts ?? {}
+    canonicalRows = summary.total_rows ?? canonicalRows
+    registeredTables = Object.keys(countsObj).length || registeredTables
+    populatedTables = Object.values(countsObj).filter((v) => v > 0).length
+    ftsIndexedRows = summary.fts_indexed_rows ?? ftsIndexedRows
+  }
+  const distViewsDir = join(rootDir, 'dist/views')
+  const viewsWalk = walkDirStats(distViewsDir)
+  const sqlViews = existsSync(distViewsDir)
+    ? readdirSync(distViewsDir).filter((f) => f.startsWith('v_') && f.endsWith('.json')).length
+    : (existingSnapshot?.pillar_3_prisma_yield.sql_views ?? 0)
+  const sqlitePath = join(rootDir, 'dist/ai-research.sqlite')
+  const sqliteBytes = existsSync(sqlitePath)
+    ? statSync(sqlitePath).size
+    : (existingSnapshot?.pillar_3_prisma_yield.dist_sqlite_bytes ?? 0)
+  const parquetWalk = walkDirStats(join(rootDir, 'dist/parquet'))
+  const contentWalk = walkDirStats(join(rootDir, 'content'), { skipTopDirName: 'sources', countMdWords: true })
+  const p3 = {
+    prisma_sweeps: prismaRows.length,
+    unique_databases: uniqueDbs.size,
+    records_identified: identified,
+    records_deduplicated: dedup,
+    records_screened: screened,
+    records_included: included,
+    canonical_rows: canonicalRows,
+    registered_tables: registeredTables,
+    populated_tables: populatedTables,
+    fts_indexed_rows: ftsIndexedRows,
+    sql_views: sqlViews,
+    json_views: sqlViews > 0 ? sqlViews + 1 : 0,
+    dist_sqlite_bytes: sqliteBytes,
+    dist_views_files:
+      viewsWalk.files > 0 ? viewsWalk.files : (existingSnapshot?.pillar_3_prisma_yield.dist_views_files ?? 0),
+    dist_views_bytes:
+      viewsWalk.bytes > 0 ? viewsWalk.bytes : (existingSnapshot?.pillar_3_prisma_yield.dist_views_bytes ?? 0),
+    dist_parquet_files:
+      parquetWalk.files > 0 ? parquetWalk.files : (existingSnapshot?.pillar_3_prisma_yield.dist_parquet_files ?? 0),
+    dist_parquet_bytes:
+      parquetWalk.bytes > 0 ? parquetWalk.bytes : (existingSnapshot?.pillar_3_prisma_yield.dist_parquet_bytes ?? 0),
+    content_non_sources_files: contentWalk.files,
+    content_non_sources_md_files: contentWalk.mdFiles,
+    content_non_sources_json_files: contentWalk.jsonFiles,
+    content_non_sources_bytes: contentWalk.bytes,
+    content_dossier_words: contentWalk.mdWords
+  }
+
+  // Pillar 4: Planning, /grill-me Interrogation & Editorial Governance
+  const runsWalk = walkDirStats(join(rootDir, 'runs'))
+  const decisionLogsDir = join(rootDir, 'content/audits/decision-logs')
+  let decTotal = 0
+  let recConc = 0
+  let opt0Conc = 0
+  let userOverrides = 0
+  let schemaBreaking = 0
+  if (existsSync(decisionLogsDir)) {
+    for (const file of readdirSync(decisionLogsDir).filter((f) => f.endsWith('.json'))) {
+      const arr = JSON.parse(readFileSync(join(decisionLogsDir, file), 'utf-8')) as readonly {
+        readonly chosen_option?: string
+        readonly options?: readonly string[]
+        readonly user_override_applied?: boolean
+        readonly reversibility?: string
+      }[]
+      for (const d of arr) {
+        decTotal += 1
+        const chosen = d.chosen_option ?? ''
+        const isRec = chosen.startsWith('(Recommended)')
+        const isOpt0 = Array.isArray(d.options) && chosen === d.options[0] && !d.user_override_applied
+        if (isRec) recConc += 1
+        if (isRec || isOpt0) opt0Conc += 1
+        if (d.user_override_applied) userOverrides += 1
+        if (d.reversibility === 'schema_breaking') schemaBreaking += 1
+      }
+    }
+  }
+  const decisionsYamlPath = join(rootDir, 'data/methodology/decisions.yaml')
+  let curatedSpecCount = 0
+  if (existsSync(decisionsYamlPath)) {
+    const parsedDec = Bun.YAML.parse(readFileSync(decisionsYamlPath, 'utf-8'))
+    if (Array.isArray(parsedDec)) curatedSpecCount = parsedDec.length
+  }
+  const p4 = {
+    run_folders: runsWalk.topFolders,
+    run_files: runsWalk.files,
+    run_bytes: runsWalk.bytes,
+    decisions_logged_total: decTotal,
+    recommended_concordance_count: recConc,
+    option0_concordance_count: opt0Conc,
+    user_overrides_count: userOverrides,
+    schema_breaking_count: schemaBreaking,
+    curated_spec_decisions_count: curatedSpecCount
+  }
+
+  // Pillar 5: Zero-Gap Convergence, Red-Team QA & CI Hardening
+  const inventories = loadInventorySummaries(rootDir)
+  const convTotals = loadConvergenceTotals(rootDir)
+  const p5 = {
+    inventories_count:
+      inventories.length > 0 ? inventories.length : (existingSnapshot?.pillar_5_qa_convergence.inventories_count ?? 0),
+    cells_audited:
+      inventories.length > 0
+        ? inventories.reduce((a, i) => a + i.totalCells, 0)
+        : (existingSnapshot?.pillar_5_qa_convergence.cells_audited ?? 0),
+    populated_cells:
+      inventories.length > 0
+        ? inventories.reduce((a, i) => a + i.populated, 0)
+        : (existingSnapshot?.pillar_5_qa_convergence.populated_cells ?? 0),
+    not_applicable_cells:
+      inventories.length > 0
+        ? inventories.reduce((a, i) => a + i.notApplicable, 0)
+        : (existingSnapshot?.pillar_5_qa_convergence.not_applicable_cells ?? 0),
+    undisclosed_proprietary_cells:
+      inventories.length > 0
+        ? inventories.reduce((a, i) => a + i.undisclosedProprietary, 0)
+        : (existingSnapshot?.pillar_5_qa_convergence.undisclosed_proprietary_cells ?? 0),
+    unreported_cells:
+      inventories.length > 0
+        ? inventories.reduce((a, i) => a + i.unreported, 0)
+        : (existingSnapshot?.pillar_5_qa_convergence.unreported_cells ?? 0),
+    unfilled_gaps:
+      inventories.length > 0
+        ? inventories.reduce((a, i) => a + i.unfilledGap, 0)
+        : (existingSnapshot?.pillar_5_qa_convergence.unfilled_gaps ?? 0),
+    redteam_rounds: convTotals.rounds,
+    redteam_checks_run: convTotals.checksRun,
+    defects_found: convTotals.defectsFound,
+    defects_fixed: convTotals.defectsFixed,
+    defects_critical_high: convTotals.criticalHigh,
+    defects_medium_low: convTotals.mediumLow,
+    unitemized_historical_defects: convTotals.unitemizedHistorical,
+    ci_tests_passing: params.ciTestsPassing ?? existingSnapshot?.pillar_5_qa_convergence.ci_tests_passing ?? 0,
+    ci_assertions_passing:
+      params.ciAssertionsPassing ?? existingSnapshot?.pillar_5_qa_convergence.ci_assertions_passing ?? 0
+  }
+
+  // Pillar 6: Autonomous Runner Operations & Git Velocity
+  const isProd = (s: MethodologySession): boolean =>
+    s.outcome_status === 'completed' &&
+    (s.tick_role === 'tick_a_plan' || s.tick_role === 'tick_b_implement' || s.tick_role === 'checkpoint')
+  const prodSessions = allSessions.filter(isProd)
+  const overSessions = allSessions.filter((s) => !isProd(s))
+  const outboxDir = join(rootDir, '.cache/phase-runner/outbox')
+  const outboxHtmlCount = existsSync(outboxDir)
+    ? readdirSync(outboxDir).filter((f) => f.endsWith('.html')).length
+    : (existingSnapshot?.pillar_6_runner_velocity.outbox_html_count ?? 0)
+  const liveGitCommits = countGitCommits(rootDir)
+  const lockSkips = allSessions.filter(
+    (s) => s.step_or_round_id === 'LOCK-SKIP' || s.step_or_round_id?.endsWith('OVERLAP')
+  ).length
+  const quotaSkips =
+    quotaLog.length > 0
+      ? quotaLog.filter((q) => q.action === 'skip_quota').length
+      : (existingSnapshot?.pillar_6_runner_velocity.quota_skips ?? 0)
+  const p6 = {
+    total_sessions: allSessions.length,
+    productive_sessions: prodSessions.length,
+    overhead_sessions: overSessions.length,
+    local_git_commits: liveGitCommits ?? existingSnapshot?.pillar_6_runner_velocity.local_git_commits ?? 0,
+    outbox_html_count: outboxHtmlCount,
+    lock_or_overlap_skips: lockSkips,
+    quota_skips: quotaSkips
+  }
+
+  // Pillar 7: Agentic Compute, Tokens, Cost Proxy & Hybrid Weekly Quota
+  const sum = (arr: readonly MethodologySession[], fn: (s: MethodologySession) => number): number =>
+    arr.reduce((acc, s) => acc + fn(s), 0)
+  const inTok = sum(allSessions, (s) => s.input_tokens ?? 0)
+  const cacheTok = sum(allSessions, (s) => s.cache_read_tokens ?? 0)
+  const outTok = sum(allSessions, (s) => s.output_tokens ?? 0)
+  const net60 = round2(sum(prodSessions, (s) => s.active_sensitivity_60s_seconds) / 3600)
+  const net180 = Math.max(net60, round2(sum(prodSessions, (s) => s.active_agentic_seconds) / 3600))
+  const net300 = Math.max(net180, round2(sum(prodSessions, (s) => s.active_sensitivity_300s_seconds) / 3600))
+  const over180 = round2(sum(overSessions, (s) => s.active_agentic_seconds) / 3600)
+  const gross180 = round2(net180 + over180)
+  const idleMid = round2(sum(prodSessions, (s) => s.standardized_2min_idle_seconds) / 3600)
+  const costLow = round2(sum(allSessions, (s) => s.api_cost_proxy_usd_low ?? 0))
+  const costMid = Math.max(costLow, round2(sum(allSessions, (s) => s.api_cost_proxy_usd_mid ?? 0)))
+  const costHigh = Math.max(costMid, round2(sum(allSessions, (s) => s.api_cost_proxy_usd_high ?? 0)))
+  const obsQuota = allSessions.filter((s) => s.weekly_quota_measurement_basis === 'observed_gate_delta')
+  const estQuota = allSessions.filter((s) => s.weekly_quota_measurement_basis === 'calibrated_2factor_estimate')
+  const qObs = round2(sum(obsQuota, (s) => s.weekly_quota_pct_used ?? 0))
+  const qEst = round2(sum(estQuota, (s) => s.weekly_quota_pct_used ?? 0))
+  const qTot = round2(sum(allSessions, (s) => s.weekly_quota_pct_used ?? 0))
+  const qLow = Math.min(qTot, round2(sum(allSessions, (s) => s.weekly_quota_pct_low ?? 0)))
+  const qHigh = Math.max(qTot, round2(sum(allSessions, (s) => s.weekly_quota_pct_high ?? 0)))
+  const openGates = quotaLog.filter((q) => q.action === 'open')
+  const firstOpen = openGates[0]
+  const lastOpen = openGates.at(-1)
+  const p7 = {
+    net_active_hours_60s: net60,
+    net_active_hours_180s: net180,
+    net_active_hours_300s: net300,
+    gross_active_hours_180s: gross180,
+    standardized_2min_idle_hours: idleMid,
+    standardized_2min_wall_hours: round2(net180 + idleMid),
+    total_input_tokens: inTok,
+    total_cache_read_tokens: cacheTok,
+    total_output_tokens: outTok,
+    cache_hit_ratio: inTok + cacheTok > 0 ? round4(cacheTok / (inTok + cacheTok)) : 0,
+    api_cost_proxy_usd_low: costLow,
+    api_cost_proxy_usd_mid: costMid,
+    api_cost_proxy_usd_high: costHigh,
+    weekly_quota_pct_observed: qObs,
+    weekly_quota_pct_estimated: qEst,
+    weekly_quota_pct_total: qTot,
+    weekly_quota_pct_low: qLow,
+    weekly_quota_pct_high: qHigh,
+    sessions_with_observed_quota: obsQuota.length,
+    live_gate_open_ticks:
+      quotaLog.length > 0 ? openGates.length : (existingSnapshot?.pillar_7_compute_quota.live_gate_open_ticks ?? 0),
+    live_gate_skip_quota_ticks:
+      quotaLog.length > 0 ? quotaSkips : (existingSnapshot?.pillar_7_compute_quota.live_gate_skip_quota_ticks ?? 0),
+    rem_weekly_start:
+      firstOpen !== undefined
+        ? Math.min(1, Math.max(0, round4(firstOpen.rem_weekly)))
+        : (existingSnapshot?.pillar_7_compute_quota.rem_weekly_start ?? null),
+    rem_weekly_latest:
+      lastOpen !== undefined
+        ? Math.min(1, Math.max(0, round4(lastOpen.rem_weekly)))
+        : (existingSnapshot?.pillar_7_compute_quota.rem_weekly_latest ?? null),
+    quota_window_start:
+      firstOpen !== undefined && Number.isFinite(Date.parse(firstOpen.ts))
+        ? new Date(Date.parse(firstOpen.ts)).toISOString()
+        : (existingSnapshot?.pillar_7_compute_quota.quota_window_start ?? null),
+    quota_window_end:
+      lastOpen !== undefined && Number.isFinite(Date.parse(lastOpen.ts))
+        ? new Date(Date.parse(lastOpen.ts)).toISOString()
+        : (existingSnapshot?.pillar_7_compute_quota.quota_window_end ?? null)
+  }
+
+  return MethodologyOpsSnapshotSchema.parse({
+    snapshot_id: `ops-${freezeTag.replaceAll('_', '-')}`,
+    freeze_tag: freezeTag,
+    captured_at: capturedAt,
+    pillar_1_crawl_cache: p1,
+    pillar_2_web_sources: p2,
+    pillar_3_prisma_yield: p3,
+    pillar_4_planning_governance: p4,
+    pillar_5_qa_convergence: p5,
+    pillar_6_runner_velocity: p6,
+    pillar_7_compute_quota: p7,
+    notes: `Zero-PII clean-room 7-pillar operational telemetry freeze (${freezeTag}).`
+  })
 }
 
 const renderTelemetryReport = (
@@ -1396,7 +2400,22 @@ const renderTelemetryReport = (
   const tickBMins = tickBRows.map((s) => s.active_agentic_seconds / 60)
   const cpMins = checkpointRows.map((s) => s.active_agentic_seconds / 60)
 
-  const phaseNums = [...new Set([...phaseMetrics.map((m) => m.phase_number), 9])].sort((a, b) => a - b)
+  const maxPhaseFromMetrics = phaseMetrics.reduce((m, r) => Math.max(m, r.phase_number), 0)
+  const phaseNums =
+    freezeTag === 'phase0_to_9_baseline'
+      ? [...new Set([...phaseMetrics.map((m) => m.phase_number), 9])].sort((a, b) => a - b)
+      : [
+          ...new Set([
+            ...phaseMetrics.map((m) => m.phase_number),
+            ...Array.from({ length: maxPhaseFromMetrics + 1 }, (_, i) => i)
+          ])
+        ].sort((a, b) => a - b)
+  const scopeLabel =
+    freezeTag === 'phase12_initial'
+      ? 'Phases 0–12'
+      : freezeTag === 'phase13_pre_squash_final'
+        ? 'Phases 0–13'
+        : 'Phases 0–9.05'
   const phaseTableRows = phaseNums.map((p) => {
     const pSessions = sessions.filter((s) => s.phase_number === p)
     const pNet = pSessions.filter(isProductive)
@@ -1413,20 +2432,20 @@ const renderTelemetryReport = (
     const pQuota = round2(sum(pSessions, (s) => s.weekly_quota_pct_used ?? 0))
     const pObs = pSessions.filter((s) => s.weekly_quota_measurement_basis === 'observed_gate_delta').length
     const pQuotaLabel = pObs > 0 ? `${pQuota.toFixed(1)}% (${pObs} obs)` : `${pQuota.toFixed(1)}%`
-    const label = p === 9 ? 'Phase 9 *(P9.01–P9.05 partial)*' : `Phase ${p}`
+    const label = freezeTag === 'phase0_to_9_baseline' && p === 9 ? 'Phase 9 *(P9.01–P9.05 partial)*' : `Phase ${p}`
     return `| ${label} | ${pA.length} | ${pB.length} | ${pAH.toFixed(2)}h | ${pBH.toFixed(2)}h | ${pNetH.toFixed(2)}h | ${pOH.toFixed(2)}h | ${pIdleH.toFixed(2)}h | ${pWallH.toFixed(2)}h | $${pCost.toFixed(2)} | ${pQuotaLabel} |`
   })
 
   const lines = [
-    '# Unified Autonomous-Protocol Tick Telemetry (`Phases 0–9.05`)',
+    `# Unified Autonomous-Protocol Tick Telemetry (\`${scopeLabel}\`)`,
     '',
-    `> **Freeze Tag**: \`${freezeTag}\` · **Canonical Tables**: \`data/methodology/sessions.jsonl\` (\`${sessions.length}\` rows) · \`data/methodology/phase-metrics.jsonl\` (\`${phaseMetrics.length}\` completed phase rollups)  `,
+    `> **Freeze Tag**: \`${freezeTag}\` · **Canonical Tables**: \`data/methodology/sessions.jsonl\` (\`${sessions.length}\` rows) · \`data/methodology/phase-metrics.jsonl\` (\`${phaseMetrics.length}\` phase rollup rows)  `,
     '> **Standardized Scheduler**: `*/2` (`2-minute` lock-gated cron; calibrated `60s` expected mean matching observed `61.1s` mean / `64s` median / `5–123s` range across `n=23` live post-`gate.sh` ticks; theoretical bounds `[0s, 120s]` per tick).  ',
     '> **Privacy & Clean-Room Guarantee**: Strictly zero-PII aggregate telemetry (SHA-hashed `sess-<12-hex>` IDs, zero raw prompts, zero local paths, zero emails).',
     '',
     '---',
     '',
-    '## 1. Executive Summary (`Phases 0–9.05`)',
+    `## 1. Executive Summary (\`${scopeLabel}\`)`,
     '',
     '| Metric | Value | Sensitivity / Band |',
     '| :--- | :---: | :--- |',
@@ -1451,7 +2470,7 @@ const renderTelemetryReport = (
     '',
     '---',
     '',
-    '## 3. Per-Phase Breakdown (`Phases 0–9.05`)',
+    `## 3. Per-Phase Breakdown (\`${scopeLabel}\`)`,
     '',
     '| Phase | Tick A # | Tick B # | Tick A (h) | Tick B (h) | Net Active (h) | Overhead (h) | Std `*/2` Idle (h) | Std Wall (h) | Cost Proxy (Mid) | Weekly Quota % |',
     '| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |',
@@ -1488,22 +2507,34 @@ export const extractMethodologyTelemetry = async (
     freezeTag = 'phase0_to_9_baseline',
     brainRoot = join(homedir(), '.gemini/antigravity/brain'),
     quotaLogPath = join(rootDir, '.cache/phase-runner/quota-log.jsonl'),
+    excludeConvId,
+    nowMs = Date.now(),
+    ciTestsPassing,
+    ciAssertionsPassing,
     env = process.env
   } = options
 
   const sessionsPath = join(rootDir, 'data/methodology/sessions.jsonl')
   const metricsPath = join(rootDir, 'data/methodology/phase-metrics.jsonl')
-  const reportPath = join(rootDir, 'content/methodology/phase-0-to-9-tick-telemetry.md')
+  const opsSnapshotsPath = join(rootDir, 'data/methodology/ops-snapshots.json')
+  const reportRelPath = reportRelPathForFreeze(freezeTag)
+  const reportPath = join(rootDir, reportRelPath)
+  const effectiveExcludeId = excludeConvId ?? env.ANTIGRAVITY_CONVERSATION_ID
 
   const existingSessions = readJsonl<MethodologySession>(sessionsPath).map((r) => MethodologySessionSchema.parse(r))
   const existingIds = new Set(existingSessions.map((s) => s.session_id))
   const existingMetrics = readJsonl<MethodologyPhaseMetric>(metricsPath).map((r) =>
     MethodologyPhaseMetricSchema.parse(r)
   )
+  const existingOpsList = existsSync(opsSnapshotsPath)
+    ? MethodologyOpsSnapshotFileSchema.parse(JSON.parse(readFileSync(opsSnapshotsPath, 'utf-8')))
+    : []
+  const existingOpsForTag = existingOpsList.find((s) => s.freeze_tag === freezeTag) ?? null
   const quotaLog = loadQuotaLog(quotaLogPath)
 
   const discovered: MethodologySession[] = []
   let sidecarLsConnected = false
+  let skippedActiveSessions = 0
 
   // 1. Extract unified Tick A / Tick B sessions from C1-C4 if local brain directory exists
   const c1Events = loadTranscript(brainRoot, INTERACTIVE_CONVS.c1)
@@ -1662,6 +2693,19 @@ export const extractMethodologyTelemetry = async (
       }
 
       const cls = classifySidecarEvents(c.id, events)
+      const latestEventMs = events
+        .map((e) => Date.parse(e.created_at ?? ''))
+        .filter((t) => Number.isFinite(t))
+        .sort((a, b) => a - b)
+        .at(-1)
+      const lastActivityMs = latestEventMs ?? endMs
+      const isActiveSelfTick =
+        c.id === effectiveExcludeId ||
+        (cls.gitCommits === 0 && !cls.hasUnlock && Number.isFinite(lastActivityMs) && nowMs - lastActivityMs <= 120_000)
+      if (isActiveSelfTick) {
+        skippedActiveSessions += 1
+        continue
+      }
       const idle = computeStandardized2MinIdle(observedGap, isLive2Min && cls.outcome === 'completed')
       const metrics = computeTurnBoundedDurations(events, c.createTime)
       const quota = matchQuotaLogToSession(
@@ -1720,16 +2764,29 @@ export const extractMethodologyTelemetry = async (
   // Compute completed phase rollups for freezeTag
   const summaryJsonPath = join(rootDir, 'dist/views/summary.json')
   let liveRows = 0
-  const liveTables = 67
+  let liveTables = 67
   let liveSources = 0
   if (existsSync(summaryJsonPath)) {
     const summary = JSON.parse(readFileSync(summaryJsonPath, 'utf-8')) as {
       readonly total_rows?: number
+      readonly counts?: Record<string, number>
       readonly table_counts?: Record<string, number>
     }
     liveRows = summary.total_rows ?? 0
-    liveSources = summary.table_counts?.sources ?? 0
+    const countsObj = summary.counts ?? summary.table_counts ?? {}
+    liveTables = Object.keys(countsObj).length || 67
+    liveSources = countsObj.sources ?? 0
   }
+
+  const invList = loadInventorySummaries(rootDir)
+  const invByPhase = new Map(invList.map((inv) => [inv.phase, inv]))
+  const sourcesShaVerified = readJsonl<{ readonly content_sha256?: string | null }>(
+    join(rootDir, 'data/observations/sources.jsonl')
+  ).filter((r) => typeof r.content_sha256 === 'string' && r.content_sha256.length === 64).length
+  const contentDossierWords = walkDirStats(join(rootDir, 'content'), {
+    skipTopDirName: 'sources',
+    countMdWords: true
+  }).mdWords
 
   const maxPhase = freezeTag === 'phase0_to_9_baseline' ? 8 : freezeTag === 'phase12_initial' ? 12 : 13
   const existingMetricsById = new Map(existingMetrics.map((m) => [m.snapshot_id, m]))
@@ -1751,22 +2808,30 @@ export const extractMethodologyTelemetry = async (
 
     const existingMetric = existingMetricsById.get(snapId)
     if (existingMetric) {
-      if (existingMetric.weekly_quota_pct_total === 0 && quotaTotal > 0) {
-        updatedMetricsById.set(
-          snapId,
-          MethodologyPhaseMetricSchema.parse({
-            ...existingMetric,
-            weekly_quota_pct_observed: quotaObserved,
-            weekly_quota_pct_estimated: quotaEstimated,
-            weekly_quota_pct_total: quotaTotal,
-            weekly_quota_pct_low: quotaLow,
-            weekly_quota_pct_high: quotaHigh,
-            sessions_with_observed_quota: obsQuotaSessions.length
-          })
-        )
-        metricsWrittenCount += 1
+      if (freezeTag === 'phase0_to_9_baseline') {
+        if (existingMetric.weekly_quota_pct_total === 0 && quotaTotal > 0) {
+          updatedMetricsById.set(
+            snapId,
+            MethodologyPhaseMetricSchema.parse({
+              ...existingMetric,
+              weekly_quota_pct_observed: quotaObserved,
+              weekly_quota_pct_estimated: quotaEstimated,
+              weekly_quota_pct_total: quotaTotal,
+              weekly_quota_pct_low: quotaLow,
+              weekly_quota_pct_high: quotaHigh,
+              sessions_with_observed_quota: obsQuotaSessions.length
+            })
+          )
+          metricsWrittenCount += 1
+        }
+        continue
       }
-      continue
+      // For phase12_initial / phase13_pre_squash_final keep existing unless refreshing active freeze
+      const isTerminal = p === maxPhase
+      const inv = invByPhase.get(p)
+      if (!isTerminal && existingMetric.convergence_cells_audited === (inv?.totalCells ?? 0)) {
+        continue
+      }
     }
 
     const isProd = (s: MethodologySession): boolean =>
@@ -1875,14 +2940,15 @@ export const extractMethodologyTelemetry = async (
         redteam_rounds_executed: rtRounds,
         defects_found_total: defectsFound,
         defects_fixed_total: defectsFixed,
-        convergence_cells_audited: 0,
-        convergence_unfilled_gaps: 0,
-        cumulative_canonical_rows: p === 8 ? liveRows : 0,
-        cumulative_registered_tables: p === 8 ? liveTables : 0,
-        cumulative_sources: p === 8 ? liveSources : 0,
-        cumulative_sources_sha_verified: 0,
-        cumulative_tests_passing: p === 8 ? 594 : 0,
-        cumulative_dossier_words: 0,
+        convergence_cells_audited: invByPhase.get(p)?.totalCells ?? 0,
+        convergence_unfilled_gaps: invByPhase.get(p)?.unfilledGap ?? 0,
+        cumulative_canonical_rows: p === maxPhase ? liveRows : 0,
+        cumulative_registered_tables: p === maxPhase ? liveTables : 0,
+        cumulative_sources: p === maxPhase ? liveSources : 0,
+        cumulative_sources_sha_verified: p === maxPhase ? sourcesShaVerified : 0,
+        cumulative_tests_passing:
+          p === maxPhase ? (ciTestsPassing ?? existingOpsForTag?.pillar_5_qa_convergence.ci_tests_passing ?? 0) : 0,
+        cumulative_dossier_words: p === maxPhase ? contentDossierWords : 0,
         notes: `Unified autonomous-protocol rollup for completed Phase ${p} (${freezeTag}).`
       })
     )
@@ -1891,6 +2957,20 @@ export const extractMethodologyTelemetry = async (
 
   const allMetrics = [...updatedMetricsById.values()].sort(
     (a, b) => a.phase_number - b.phase_number || a.snapshot_id.localeCompare(b.snapshot_id)
+  )
+
+  const opsSnapshot = collectOpsSnapshot({
+    rootDir,
+    freezeTag,
+    allSessions,
+    quotaLog,
+    existingSnapshot: existingOpsForTag,
+    ciTestsPassing,
+    ciAssertionsPassing,
+    capturedAt: new Date(nowMs).toISOString()
+  })
+  const mergedOps = [...existingOpsList.filter((s) => s.freeze_tag !== freezeTag), opsSnapshot].sort((a, b) =>
+    a.freeze_tag.localeCompare(b.freeze_tag)
   )
 
   if (write && !dryRun) {
@@ -1905,8 +2985,17 @@ export const extractMethodologyTelemetry = async (
       allMetrics.length > 0 ? `${allMetrics.map((r) => JSON.stringify(r)).join('\n')}\n` : '',
       'utf-8'
     )
+    writeFileSync(opsSnapshotsPath, `${JSON.stringify(mergedOps, null, 2)}\n`, 'utf-8')
     mkdirSync(join(rootDir, 'content/methodology'), { recursive: true })
-    writeFileSync(reportPath, renderTelemetryReport(allSessions, allMetrics, freezeTag), 'utf-8')
+    writeFileSync(
+      reportPath,
+      renderTelemetryReport(
+        allSessions,
+        allMetrics.filter((m) => m.freeze_tag === freezeTag),
+        freezeTag
+      ),
+      'utf-8'
+    )
   }
 
   const isProd = (s: MethodologySession): boolean =>
@@ -1928,9 +3017,12 @@ export const extractMethodologyTelemetry = async (
     existingSessions: existingSessions.length,
     enrichedSessions,
     newSessions: newRows.length,
+    skippedActiveSessions,
     totalSessions: allSessions.length,
     phaseMetricsWritten: write && !dryRun ? metricsWrittenCount : 0,
-    reportPath: 'content/methodology/phase-0-to-9-tick-telemetry.md',
+    opsSnapshotWritten: write && !dryRun,
+    opsSnapshotPath: 'data/methodology/ops-snapshots.json',
+    reportPath: reportRelPath,
     netActiveHours: netH,
     grossActiveHours: grossH,
     standardized2MinIdleHours: idleMidH,

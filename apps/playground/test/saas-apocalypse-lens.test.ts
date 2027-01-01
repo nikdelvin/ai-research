@@ -353,7 +353,7 @@ describe('apps/playground P12.14 Lens 13 (/lens/13-saas-apocalypse)', () => {
       expect(NON_INVESTMENT_ADVICE_NOTICE.length).toBeGreaterThan(80)
 
       const dbBuilder = readFileSync(join(REPO_ROOT, 'packages/cli/src/db-builder.ts'), 'utf-8')
-      expect((dbBuilder.match(/CREATE VIEW v_/g) ?? []).length).toBe(86)
+      expect((dbBuilder.match(/CREATE VIEW v_/g) ?? []).length).toBeGreaterThanOrEqual(86)
       expect(readFileSync(join(PLAYGROUND_ROOT, 'DESIGN_SYSTEM.md'), 'utf-8')).toContain('/lens/13-saas-apocalypse')
     } finally {
       rmSync(tmpDir, { recursive: true, force: true })

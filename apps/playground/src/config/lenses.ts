@@ -283,9 +283,9 @@ export const LENSES: readonly LensEntry[] = [
     ringLabel: 'Ring M',
     paper: 'Paper XIII',
     stepId: 'P12.16',
-    status: 'planned',
+    status: 'live',
     hook: '7-pillar zero-PII crawl, PRISMA, decision, QA, and quota telemetry.',
-    primaryViews: ['v_methodology_sessions', 'v_methodology_phase_metrics'],
+    primaryViews: ['v_methodology_sessions', 'v_methodology_phase_metrics', 'v_methodology_quality_audits'],
     featureDir: 'src/features/methodology/'
   }
 ] as const

@@ -10,6 +10,10 @@ import {
 import {
   DATASET_MANIFEST,
   type DatasetTableName,
+  MethodologyAuditKindSchema,
+  MethodologyDecisionCategorySchema,
+  MethodologyDecisionInitiatorSchema,
+  MethodologyOpsSnapshotFileSchema,
   PERMISSIVE_SNAPSHOT_LICENSES,
   PostAiArchetypeClassSchema,
   RepetitiveSectorGroupSchema,
@@ -28134,6 +28138,175 @@ export const validateDataset = (rootDir: string): ValidationReport => {
             message: `Pass 4cm Wave 3 blocker isolation violation: non-coupled blocker "${bid}" contains ${bP11.length} src-p11* source(s)`
           })
         }
+      }
+    }
+  }
+
+  // Pass 4cn: Ring M (Paper XIII) phase12_initial 7-pillar zero-PII & quality-audit gate
+  if (parsed.methodology_decisions.length > 0 || parsed.methodology_quality_audits.length > 0) {
+    const opsPath = join(rootDir, 'data/methodology/ops-snapshots.json')
+    if (!existsSync(opsPath)) {
+      errors.push({
+        pass: 'policy',
+        table: 'methodology_phase_metrics',
+        location: 'data/methodology/ops-snapshots.json',
+        message: 'Pass 4cn Ring M violation: missing data/methodology/ops-snapshots.json'
+      })
+    } else {
+      try {
+        const rawOps = JSON.parse(readFileSync(opsPath, 'utf-8')) as unknown
+        const parsedOps = MethodologyOpsSnapshotFileSchema.safeParse(rawOps)
+        if (!parsedOps.success) {
+          for (const issue of parsedOps.error.issues) {
+            errors.push({
+              pass: 'policy',
+              table: 'methodology_phase_metrics',
+              location: `data/methodology/ops-snapshots.json#${issue.path.join('.')}`,
+              message: `Pass 4cn ops-snapshots schema/zero-PII violation: ${issue.message}`
+            })
+          }
+        } else {
+          const p12Ops = parsedOps.data.find((s) => s.freeze_tag === 'phase12_initial')
+          if (!p12Ops) {
+            errors.push({
+              pass: 'policy',
+              table: 'methodology_phase_metrics',
+              location: 'data/methodology/ops-snapshots.json',
+              message: 'Pass 4cn Ring M violation: ops-snapshots.json missing freeze_tag="phase12_initial"'
+            })
+          } else {
+            if (p12Ops.pillar_5_qa_convergence.unfilled_gaps !== 0) {
+              errors.push({
+                pass: 'policy',
+                table: 'methodology_quality_audits',
+                location: 'data/methodology/ops-snapshots.json#pillar_5_qa_convergence.unfilled_gaps',
+                message: `Pass 4cn Ring M zero-gap violation: expected unfilled_gaps=0, got ${p12Ops.pillar_5_qa_convergence.unfilled_gaps}`
+              })
+            }
+            if (
+              p12Ops.pillar_2_web_sources.total_sources <= 0 ||
+              p12Ops.pillar_2_web_sources.total_sources > parsed.sources.length
+            ) {
+              errors.push({
+                pass: 'policy',
+                table: 'methodology_phase_metrics',
+                location: 'data/methodology/ops-snapshots.json#pillar_2_web_sources.total_sources',
+                message: `Pass 4cn Ring M source-bound violation: ops total_sources=${p12Ops.pillar_2_web_sources.total_sources} vs canonical sources=${parsed.sources.length}`
+              })
+            }
+            if (
+              p12Ops.pillar_3_prisma_yield.prisma_sweeps <= 0 ||
+              p12Ops.pillar_3_prisma_yield.prisma_sweeps > parsed.prisma_logs.length
+            ) {
+              errors.push({
+                pass: 'policy',
+                table: 'methodology_phase_metrics',
+                location: 'data/methodology/ops-snapshots.json#pillar_3_prisma_yield.prisma_sweeps',
+                message: `Pass 4cn Ring M PRISMA-bound violation: ops prisma_sweeps=${p12Ops.pillar_3_prisma_yield.prisma_sweeps} vs canonical prisma_logs=${parsed.prisma_logs.length}`
+              })
+            }
+          }
+        }
+      } catch (err) {
+        errors.push({
+          pass: 'parse',
+          table: 'methodology_phase_metrics',
+          location: 'data/methodology/ops-snapshots.json',
+          message: `Pass 4cn Ring M parse error: ${err instanceof Error ? err.message : String(err)}`
+        })
+      }
+    }
+
+    if (parsed.methodology_decisions.length < 12) {
+      errors.push({
+        pass: 'policy',
+        table: 'methodology_decisions',
+        location: loaded.methodology_decisions.filePath,
+        message: `Pass 4cn Ring M violation: expected >= 12 curated decisions, got ${parsed.methodology_decisions.length}`
+      })
+    }
+    const decCats = new Set(parsed.methodology_decisions.map((d) => String(d.category ?? '')))
+    for (const reqCat of MethodologyDecisionCategorySchema.options) {
+      if (!decCats.has(reqCat)) {
+        errors.push({
+          pass: 'policy',
+          table: 'methodology_decisions',
+          location: loaded.methodology_decisions.filePath,
+          message: `Pass 4cn Ring M category coverage violation: missing "${reqCat}"`
+        })
+      }
+    }
+    const decInits = new Set(parsed.methodology_decisions.map((d) => String(d.initiator ?? '')))
+    for (const reqInit of MethodologyDecisionInitiatorSchema.options) {
+      if (!decInits.has(reqInit)) {
+        errors.push({
+          pass: 'policy',
+          table: 'methodology_decisions',
+          location: loaded.methodology_decisions.filePath,
+          message: `Pass 4cn Ring M initiator coverage violation: missing "${reqInit}"`
+        })
+      }
+    }
+
+    if (parsed.methodology_quality_audits.length < 67) {
+      errors.push({
+        pass: 'policy',
+        table: 'methodology_quality_audits',
+        location: loaded.methodology_quality_audits.filePath,
+        message: `Pass 4cn Ring M violation: expected >= 67 quality_audits rows, got ${parsed.methodology_quality_audits.length}`
+      })
+    }
+    const auditKinds = new Set(parsed.methodology_quality_audits.map((a) => String(a.audit_kind ?? '')))
+    for (const reqKind of MethodologyAuditKindSchema.options) {
+      if (!auditKinds.has(reqKind)) {
+        errors.push({
+          pass: 'policy',
+          table: 'methodology_quality_audits',
+          location: loaded.methodology_quality_audits.filePath,
+          message: `Pass 4cn Ring M audit_kind coverage violation: missing "${reqKind}"`
+        })
+      }
+    }
+    const rtAudits = parsed.methodology_quality_audits.filter((a) => a.audit_kind === 'redteam_round')
+    if (rtAudits.length < 46) {
+      errors.push({
+        pass: 'policy',
+        table: 'methodology_quality_audits',
+        location: loaded.methodology_quality_audits.filePath,
+        message: `Pass 4cn Ring M violation: expected >= 46 redteam_round audits, got ${rtAudits.length}`
+      })
+    }
+    for (const rt of rtAudits) {
+      const pNum = Number(rt.phase_number ?? 0)
+      const found = Number(rt.defects_found_total ?? 0)
+      const fixed = Number(rt.defects_fixed ?? 0)
+      if (pNum >= 2 && pNum <= 11 && fixed !== found) {
+        errors.push({
+          pass: 'policy',
+          table: 'methodology_quality_audits',
+          location: `${loaded.methodology_quality_audits.filePath}#${String(rt.audit_id ?? '')}`,
+          message: `Pass 4cn Ring M unfixed defect violation on closed Phase ${pNum}: fixed=${fixed} vs found=${found}`
+        })
+      }
+    }
+    const cwAudits = parsed.methodology_quality_audits.filter((a) => a.audit_kind === 'convergence_wave')
+    if (cwAudits.length < 10) {
+      errors.push({
+        pass: 'policy',
+        table: 'methodology_quality_audits',
+        location: loaded.methodology_quality_audits.filePath,
+        message: `Pass 4cn Ring M violation: expected >= 10 convergence_wave audits, got ${cwAudits.length}`
+      })
+    }
+    for (const cw of cwAudits) {
+      const gaps = Number(cw.remaining_unfilled_gaps ?? 0)
+      if (gaps !== 0) {
+        errors.push({
+          pass: 'policy',
+          table: 'methodology_quality_audits',
+          location: `${loaded.methodology_quality_audits.filePath}#${String(cw.audit_id ?? '')}`,
+          message: `Pass 4cn Ring M zero-gap violation on convergence_wave "${String(cw.audit_id ?? '')}": gaps=${gaps}`
+        })
       }
     }
   }

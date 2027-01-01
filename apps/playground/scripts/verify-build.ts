@@ -48,6 +48,9 @@ const main = (): void => {
   }
 
   const liveLenses = LENSES.filter((lens) => lens.status === 'live')
+  if (liveLenses.length !== LENSES.length) {
+    errors.push(`Expected all ${LENSES.length} lenses live for Phase 12 gate, got ${liveLenses.length}`)
+  }
   for (const lens of liveLenses) {
     const htmlPath = join(DIST_DIR, 'lens', lens.slug, 'index.html')
     if (!existsSync(htmlPath)) continue
@@ -67,11 +70,19 @@ const main = (): void => {
         errors.push(`Generated slice "${file}" exceeds ${MAX_ROUTE_SLICE_BYTES} B (${size} B)`)
       }
     }
+    if (!existsSync(join(GENERATED_DATA_DIR, 'methodology.json'))) {
+      errors.push('Missing generated Lens 15 slice: apps/playground/src/data/generated/methodology.json')
+    }
     const manifestPath = join(GENERATED_DATA_DIR, 'slice-budget.json')
     if (!existsSync(manifestPath)) {
       errors.push('Missing slice-budget.json manifest')
     } else {
       const manifest = JSON.parse(readFileSync(manifestPath, 'utf-8')) as SliceBudgetManifest
+      if (manifest.slices.length < 26) {
+        errors.push(
+          `Expected >= 26 tracked slices/shards (17 core + 6 timeline + 3 synthesis), got ${manifest.slices.length}`
+        )
+      }
       for (const slice of manifest.slices) {
         if (slice.bytes > MAX_ROUTE_SLICE_BYTES) {
           errors.push(`slice-budget.json reports oversized slice "${slice.fileName}": ${slice.bytes} B`)
@@ -130,6 +141,14 @@ const main = (): void => {
       if (pattern.regex.test(content)) {
         errors.push(`Forbidden ${pattern.label} detected in apps/playground/dist/${rel}`)
       }
+    }
+    if (/\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/i.test(content)) {
+      errors.push(`Zero-PII email address detected in apps/playground/dist/${rel}`)
+    }
+    if (
+      /<USER_REQUEST>|USER_EXPLICIT|ANTIGRAVITY_CSRF_TOKEN|FIREBASE_TOKEN|(?:API_KEY|SECRET_KEY)\s*=/i.test(content)
+    ) {
+      errors.push(`Zero-PII raw prompt or secret marker detected in apps/playground/dist/${rel}`)
     }
   }
 
