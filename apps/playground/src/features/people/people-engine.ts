@@ -188,7 +188,7 @@ export const humanizeToken = (token: string): string =>
   token
     .split(/[_-]+/)
     .filter((p) => p.length > 0)
-    .map((p) => p[0]!.toUpperCase() + p.slice(1))
+    .map((p) => (p[0] ?? '').toUpperCase() + p.slice(1))
     .join(' ')
 
 export const sourceArchiveHref = (sourceId: string): string =>

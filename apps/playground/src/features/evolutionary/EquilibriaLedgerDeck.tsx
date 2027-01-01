@@ -207,6 +207,7 @@ export const EquilibriaLedgerDeck = ({
                   key={sid}
                   href={sourceArchiveHref(sid)}
                   className="badge badge-xs badge-ghost font-mono-tabular border border-base-content/15 hover:text-primary"
+                  data-astro-prefetch
                 >
                   {sid.replace(/^src-p903-/, '')}
                 </a>
@@ -252,6 +253,7 @@ export const EquilibriaLedgerDeck = ({
               <a
                 href={sourceArchiveHref(m.sourceId)}
                 className="font-mono-tabular text-[10px] text-accent hover:underline"
+                data-astro-prefetch
               >
                 {m.sourceId}
               </a>

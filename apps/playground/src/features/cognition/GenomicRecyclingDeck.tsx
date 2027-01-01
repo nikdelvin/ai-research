@@ -120,6 +120,7 @@ export const GenomicRecyclingDeck = ({ data, dnaDenom, onDnaDenomChange }: Genom
               <a
                 href={sourceArchiveHref(gb.foxp2Refutation.sourceId)}
                 className="badge badge-outline badge-xs font-mono-tabular border-error/40 text-error"
+                data-astro-prefetch
               >
                 {gb.foxp2Refutation.sourceId}
               </a>
@@ -142,6 +143,7 @@ export const GenomicRecyclingDeck = ({ data, dnaDenom, onDnaDenomChange }: Genom
                   key={sid}
                   href={sourceArchiveHref(sid)}
                   className="badge badge-outline badge-xs font-mono-tabular border-info/40 text-info"
+                  data-astro-prefetch
                 >
                   {sid}
                 </a>
@@ -178,6 +180,7 @@ export const GenomicRecyclingDeck = ({ data, dnaDenom, onDnaDenomChange }: Genom
                   <a
                     href={sourceArchiveHref(p.sourceId)}
                     className="font-mono-tabular text-[10px] text-primary hover:underline"
+                    data-astro-prefetch
                   >
                     {p.sourceId}
                   </a>
@@ -206,6 +209,7 @@ export const GenomicRecyclingDeck = ({ data, dnaDenom, onDnaDenomChange }: Genom
                   <a
                     href={sourceArchiveHref(ms.sourceId)}
                     className="font-mono-tabular text-[10px] text-accent hover:underline"
+                    data-astro-prefetch
                   >
                     {ms.sourceId}
                   </a>

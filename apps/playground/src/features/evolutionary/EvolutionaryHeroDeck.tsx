@@ -34,6 +34,7 @@ import {
   EVOLUTIONARY_SIM_EVENT,
   type EvolutionarySection,
   type EvolutionarySimState,
+  readSimStateFromUrl,
   readUrlParam,
   SIM_HERO_MODES,
   type SimHeroMode,
@@ -121,6 +122,7 @@ export const EvolutionaryHeroDeck = ({ data }: EvolutionaryHeroDeckProps) => {
       setCircHero(readUrlParam(params, 'circHero', CIRC_HERO_MODES, 'matrix'))
       setEqHero(readUrlParam(params, 'eqHero', EQ_HERO_MODES, 'factorial'))
       setAccHero(readUrlParam(params, 'accHero', ACC_HERO_MODES, 'reversals'))
+      setSimState(readSimStateFromUrl(params, presetToSimState))
     }
     const handleSimEvent = (event: Event): void => {
       const custom = event as CustomEvent<EvolutionarySimState>

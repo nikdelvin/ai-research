@@ -382,7 +382,11 @@ export const RoboticsExplorerTable = ({ data, section }: RoboticsExplorerTablePr
                     <td>{d.breakFlag ? <span className="badge badge-error badge-xs">BREAK</span> : '—'}</td>
                     <td>
                       {d.sourceId && (
-                        <a href={sourceArchiveHref(d.sourceId)} className="link link-primary text-[10px]">
+                        <a
+                          href={sourceArchiveHref(d.sourceId)}
+                          className="link link-primary text-[10px]"
+                          data-astro-prefetch
+                        >
                           src
                         </a>
                       )}
@@ -421,7 +425,11 @@ export const RoboticsExplorerTable = ({ data, section }: RoboticsExplorerTablePr
                     <td>{c.hasPrimarySha ? '✓' : <span className="text-warning">null</span>}</td>
                     <td>
                       {c.sourceId && (
-                        <a href={sourceArchiveHref(c.sourceId)} className="link link-primary text-[10px]">
+                        <a
+                          href={sourceArchiveHref(c.sourceId)}
+                          className="link link-primary text-[10px]"
+                          data-astro-prefetch
+                        >
                           src
                         </a>
                       )}
@@ -464,7 +472,11 @@ export const RoboticsExplorerTable = ({ data, section }: RoboticsExplorerTablePr
                     <td className="text-warning">null</td>
                     <td>
                       {m.sourceId && (
-                        <a href={sourceArchiveHref(m.sourceId)} className="link link-primary text-[10px]">
+                        <a
+                          href={sourceArchiveHref(m.sourceId)}
+                          className="link link-primary text-[10px]"
+                          data-astro-prefetch
+                        >
                           src
                         </a>
                       )}
@@ -509,7 +521,11 @@ export const RoboticsExplorerTable = ({ data, section }: RoboticsExplorerTablePr
                     <td>{o.r35Mid.toFixed(2)}%</td>
                     <td>
                       {o.sourceId && (
-                        <a href={sourceArchiveHref(o.sourceId)} className="link link-primary text-[10px]">
+                        <a
+                          href={sourceArchiveHref(o.sourceId)}
+                          className="link link-primary text-[10px]"
+                          data-astro-prefetch
+                        >
                           src
                         </a>
                       )}
@@ -579,7 +595,11 @@ export const RoboticsExplorerTable = ({ data, section }: RoboticsExplorerTablePr
                     <td>{s.hasSha ? '✓' : 'null'}</td>
                     <td>
                       {s.sourceId && (
-                        <a href={sourceArchiveHref(s.sourceId)} className="link link-primary text-[10px]">
+                        <a
+                          href={sourceArchiveHref(s.sourceId)}
+                          className="link link-primary text-[10px]"
+                          data-astro-prefetch
+                        >
                           src
                         </a>
                       )}
@@ -620,7 +640,11 @@ export const RoboticsExplorerTable = ({ data, section }: RoboticsExplorerTablePr
                     <td>{f.hasSha ? '✓' : <span className="text-warning">null</span>}</td>
                     <td>
                       {f.sourceId && (
-                        <a href={sourceArchiveHref(f.sourceId)} className="link link-primary text-[10px]">
+                        <a
+                          href={sourceArchiveHref(f.sourceId)}
+                          className="link link-primary text-[10px]"
+                          data-astro-prefetch
+                        >
                           src
                         </a>
                       )}

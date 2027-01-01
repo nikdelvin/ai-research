@@ -4,7 +4,7 @@ export type MethodologySection = (typeof METHODOLOGY_SECTIONS)[number]
 export const TURN_GAP_CAPS = ['60', '180', '300'] as const
 export type TurnGapCap = (typeof TURN_GAP_CAPS)[number]
 
-export const FREEZE_TAGS = ['phase12_initial', 'phase0_to_9_baseline'] as const
+export const FREEZE_TAGS = ['phase13_pre_squash_final', 'phase12_initial', 'phase0_to_9_baseline'] as const
 export type FreezeTagOption = (typeof FREEZE_TAGS)[number]
 
 export const COMPUTE_HERO_MODES = ['hours', 'tokens', 'quota', 'tickdist'] as const

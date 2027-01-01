@@ -61,7 +61,11 @@ export const AccountabilityForecastDeck = ({ data }: AccountabilityForecastDeckP
                     <td>{d.hsrNotifiedFlag}</td>
                     <td>{d.regulatoryReviewStatus}</td>
                     <td>
-                      <a href={sourceArchiveHref(d.sourceId)} className="text-accent hover:underline">
+                      <a
+                        href={sourceArchiveHref(d.sourceId)}
+                        className="text-accent hover:underline"
+                        data-astro-prefetch
+                      >
                         src
                       </a>
                     </td>
@@ -190,7 +194,7 @@ export const AccountabilityForecastDeck = ({ data }: AccountabilityForecastDeckP
             {m.phase9NullShaSourceIds.map((id, idx) => (
               <span key={id}>
                 {idx > 0 ? ', ' : ''}
-                <a href={sourceArchiveHref(id)} className="underline hover:text-primary">
+                <a href={sourceArchiveHref(id)} className="underline hover:text-primary" data-astro-prefetch>
                   {id}
                 </a>
               </span>

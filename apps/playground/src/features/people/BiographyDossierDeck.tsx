@@ -290,6 +290,7 @@ export const BiographyDossierDeck = ({ data, selectedFigureId, onSelectFigure }:
                       key={sid}
                       href={sourceArchiveHref(sid)}
                       className="badge badge-info badge-outline badge-xs font-mono-tabular hover:badge-info"
+                      data-astro-prefetch
                     >
                       {sid}
                     </a>

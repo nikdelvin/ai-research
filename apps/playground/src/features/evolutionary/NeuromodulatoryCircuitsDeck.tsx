@@ -175,6 +175,7 @@ export const NeuromodulatoryCircuitsDeck = ({
                     key={sid}
                     href={sourceArchiveHref(sid)}
                     className="badge badge-xs badge-ghost font-mono-tabular border border-base-content/15 hover:border-primary hover:text-primary"
+                    data-astro-prefetch
                   >
                     {sid.replace(/^src-p901-/, '')}
                   </a>

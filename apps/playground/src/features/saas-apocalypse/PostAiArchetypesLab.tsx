@@ -233,6 +233,7 @@ export const PostAiArchetypesLab = ({ data, profile, weights, selectedArchId, on
                   key={pid}
                   href={softwareCohortHref(pid)}
                   className={`badge badge-sm font-mono-tabular ${alive ? 'badge-soft badge-success' : 'badge-soft badge-error'}`}
+                  data-astro-prefetch
                 >
                   {an?.name ?? pid} ({an?.analysis_duration_years ?? '?'}y) →
                 </a>
@@ -298,6 +299,7 @@ export const PostAiArchetypesLab = ({ data, profile, weights, selectedArchId, on
                 key={ms.event_id}
                 href={sourceArchiveHref(ms.source_id)}
                 className="badge badge-outline badge-xs font-mono-tabular border-base-content/20"
+                data-astro-prefetch
               >
                 {ms.date.slice(0, 7)} {ms.title.slice(0, 24)}
               </a>

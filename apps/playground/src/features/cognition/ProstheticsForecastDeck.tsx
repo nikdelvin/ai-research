@@ -71,6 +71,7 @@ export const ProstheticsForecastDeck = ({ data }: ProstheticsForecastDeckProps) 
                 <a
                   href={sourceArchiveHref(row.sourceId)}
                   className="font-mono-tabular mt-1 inline-block text-[10px] text-accent hover:underline"
+                  data-astro-prefetch
                 >
                   {row.sourceId}
                 </a>
@@ -103,6 +104,7 @@ export const ProstheticsForecastDeck = ({ data }: ProstheticsForecastDeckProps) 
               <a
                 href={sourceArchiveHref(q.sourceId)}
                 className="font-mono-tabular mt-1 inline-block text-[10px] text-error hover:underline"
+                data-astro-prefetch
               >
                 {q.sourceId}
               </a>
@@ -206,6 +208,7 @@ export const ProstheticsForecastDeck = ({ data }: ProstheticsForecastDeckProps) 
                 <a
                   href={sourceArchiveHref(trial.sourceId)}
                   className="font-mono-tabular mt-1 inline-block text-[10px] text-primary hover:underline"
+                  data-astro-prefetch
                 >
                   {trial.sourceId}
                 </a>

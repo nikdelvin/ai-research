@@ -153,9 +153,12 @@ export interface MethodologyPayload {
   >
 }
 
+type MethodologyFreezeTagOpt = NonNullable<NonNullable<Parameters<typeof analyzeMethodology>[1]>['freezeTag']>
+
 export interface MethodologyBuilderPaths {
   readonly dbPath?: string
   readonly opsSnapshotsPath?: string
+  readonly freezeTag?: MethodologyFreezeTagOpt
 }
 
 const r2 = (n: number): number => Math.round(n * 100) / 100
@@ -196,7 +199,7 @@ export const buildMethodologyData = (paths: MethodologyBuilderPaths = {}): Metho
   }
 
   const report = analyzeMethodology(dbPath, {
-    freezeTag: 'phase12_initial',
+    ...(paths.freezeTag ? { freezeTag: paths.freezeTag } : {}),
     opsSnapshotsPath
   })
 
@@ -204,7 +207,7 @@ export const buildMethodologyData = (paths: MethodologyBuilderPaths = {}): Metho
     throw new Error('Anti-pooling invariant violated: pooledCrossUnitEfficiencyScore must be null')
   }
   if (!report.opsSnapshot) {
-    throw new Error('Missing phase12_initial snapshot in data/methodology/ops-snapshots.json')
+    throw new Error(`Missing ${report.freezeTag} snapshot in data/methodology/ops-snapshots.json`)
   }
   if (!report.zeroPiiCheck.passed) {
     throw new Error(`Zero-PII check failed: ${report.zeroPiiCheck.violations.join('; ')}`)

@@ -296,8 +296,13 @@ describe('apps/playground P12.14 Lens 13 (/lens/13-saas-apocalypse)', () => {
     }
 
     expect(CANONICAL_PROFILES.length).toBe(6)
-    const eq = scoreArchetypesWithWeights(archetypes, CANONICAL_PROFILES[0]!.weights)
-    const dist = scoreArchetypesWithWeights(archetypes, CANONICAL_PROFILES[2]!.weights)
+    const profile0 = CANONICAL_PROFILES[0]
+    const profile2 = CANONICAL_PROFILES[2]
+    expect(profile0).toBeDefined()
+    expect(profile2).toBeDefined()
+    if (!profile0 || !profile2) throw new Error('Expected canonical profiles 0 and 2')
+    const eq = scoreArchetypesWithWeights(archetypes, profile0.weights)
+    const dist = scoreArchetypesWithWeights(archetypes, profile2.weights)
     const sEq = archetypes.map((a) => eq.find((x) => x.id === a.id)?.score ?? 0)
     const sDist = archetypes.map((a) => dist.find((x) => x.id === a.id)?.score ?? 0)
     expect(Math.abs(computeSpearmanRho(sEq, sDist) - cliSpearman(sEq, sDist))).toBeLessThanOrEqual(1e-6)

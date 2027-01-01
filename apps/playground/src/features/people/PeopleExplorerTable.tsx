@@ -212,7 +212,7 @@ export const PeopleExplorerTable = ({ data, section, onSelectFigure }: PeopleExp
                   </td>
                   <td>
                     {f.primarySourceIds[0] && (
-                      <a href={sourceArchiveHref(f.primarySourceIds[0])} className="link link-info">
+                      <a href={sourceArchiveHref(f.primarySourceIds[0])} className="link link-info" data-astro-prefetch>
                         {f.primarySourceIds[0]}
                       </a>
                     )}
@@ -252,7 +252,7 @@ export const PeopleExplorerTable = ({ data, section, onSelectFigure }: PeopleExp
                   <td>{e.isCrossCohort ? 'Yes' : 'No'}</td>
                   <td>{e.hasSha ? '✓' : 'WAF null'}</td>
                   <td>
-                    <a href={sourceArchiveHref(e.sourceId)} className="link link-info">
+                    <a href={sourceArchiveHref(e.sourceId)} className="link link-info" data-astro-prefetch>
                       {e.sourceId}
                     </a>
                   </td>
@@ -304,7 +304,7 @@ export const PeopleExplorerTable = ({ data, section, onSelectFigure }: PeopleExp
                   </td>
                   <td>
                     {s.sourceIds[0] && (
-                      <a href={sourceArchiveHref(s.sourceIds[0])} className="link link-info">
+                      <a href={sourceArchiveHref(s.sourceIds[0])} className="link link-info" data-astro-prefetch>
                         {s.sourceIds[0]}
                       </a>
                     )}

@@ -233,7 +233,11 @@ export const CognitionExplorerTable = ({ data, section, onSelectSubsystem }: Cog
                   </td>
                   <td>
                     {s.sourceIds[0] && (
-                      <a href={sourceArchiveHref(s.sourceIds[0])} className="text-accent hover:underline">
+                      <a
+                        href={sourceArchiveHref(s.sourceIds[0])}
+                        className="text-accent hover:underline"
+                        data-astro-prefetch
+                      >
                         src
                       </a>
                     )}
@@ -279,7 +283,11 @@ export const CognitionExplorerTable = ({ data, section, onSelectSubsystem }: Cog
                     </td>
                     <td>{r.evidenceTier}</td>
                     <td>
-                      <a href={sourceArchiveHref(r.sourceId)} className="text-accent hover:underline">
+                      <a
+                        href={sourceArchiveHref(r.sourceId)}
+                        className="text-accent hover:underline"
+                        data-astro-prefetch
+                      >
                         src
                       </a>
                     </td>
@@ -315,7 +323,7 @@ export const CognitionExplorerTable = ({ data, section, onSelectSubsystem }: Cog
                   <td>{f.outcomeResolved !== null ? f.outcomeResolved : 'open'}</td>
                   <td>{f.brierScore !== null ? f.brierScore.toFixed(4) : 'null'}</td>
                   <td>
-                    <a href={sourceArchiveHref(f.sourceId)} className="text-accent hover:underline">
+                    <a href={sourceArchiveHref(f.sourceId)} className="text-accent hover:underline" data-astro-prefetch>
                       src
                     </a>
                   </td>
@@ -350,7 +358,7 @@ export const CognitionExplorerTable = ({ data, section, onSelectSubsystem }: Cog
                   <td>{e.perceptionRealityGapPp !== null ? `${e.perceptionRealityGapPp} pp` : '—'}</td>
                   <td>{e.publishedAt}</td>
                   <td>
-                    <a href={sourceArchiveHref(e.sourceId)} className="text-accent hover:underline">
+                    <a href={sourceArchiveHref(e.sourceId)} className="text-accent hover:underline" data-astro-prefetch>
                       src
                     </a>
                   </td>

@@ -109,6 +109,24 @@ export interface EvolutionarySimState {
   readonly steps: number
 }
 
+export const readSimStateFromUrl = (
+  params: URLSearchParams,
+  resolvePreset: (key: Exclude<SimPresetKey, 'custom'>) => EvolutionarySimState
+): EvolutionarySimState => {
+  const preset = readUrlParam(params, 'preset', SIM_PRESET_KEYS, 'scen4')
+  const base = resolvePreset(preset === 'custom' ? 'scen4' : preset)
+  const hasNumericOverride = params.has('fine') || params.has('sNet') || params.has('gamma') || params.has('omega')
+  if (preset !== 'custom' && !hasNumericOverride) return base
+  return {
+    ...base,
+    preset,
+    fine: readClampedNumberParam(params, 'fine', 0, 8, base.fine),
+    sNet: readClampedNumberParam(params, 'sNet', -0.5, 2.0, base.sNet),
+    gamma: readClampedNumberParam(params, 'gamma', 0.02, 1.0, base.gamma),
+    omegaOpenWeight: readClampedNumberParam(params, 'omega', 0, 0.85, base.omegaOpenWeight)
+  }
+}
+
 export interface EvolutionaryCaseFilterPatch {
   readonly scale?: string
   readonly polarity?: string

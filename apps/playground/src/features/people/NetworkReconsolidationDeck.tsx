@@ -297,7 +297,7 @@ export const NetworkReconsolidationDeck = ({
                           <span>
                             {e.startYear ?? '—'}–{e.endYear ?? 'present'}
                           </span>
-                          <a href={sourceArchiveHref(e.sourceId)} className="link link-info">
+                          <a href={sourceArchiveHref(e.sourceId)} className="link link-info" data-astro-prefetch>
                             {e.sourceId}
                           </a>
                         </div>
@@ -334,7 +334,7 @@ export const NetworkReconsolidationDeck = ({
                           <span>
                             {e.startYear ?? '—'}–{e.endYear ?? 'present'}
                           </span>
-                          <a href={sourceArchiveHref(e.sourceId)} className="link link-info">
+                          <a href={sourceArchiveHref(e.sourceId)} className="link link-info" data-astro-prefetch>
                             {e.sourceId}
                           </a>
                         </div>

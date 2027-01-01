@@ -94,7 +94,7 @@ const rootDir = resolve(import.meta.dir, '../../..')
 const dbPath = join(rootDir, 'dist', 'ai-research.sqlite')
 
 const printUsage = (): void => {
-  console.log(`ai-research CLI (Phase 11)
+  console.log(`ai-research CLI (Phase 12)
 
 Usage:
   bun run validate                                              Validate all YAML/JSONL registries, FKs, and governance policies

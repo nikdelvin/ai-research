@@ -27,7 +27,8 @@ import {
   type SaasProfileId,
   type SaasSection,
   type SaasSegmentFilter,
-  type SaturationSelectDetail
+  type SaturationSelectDetail,
+  writeUrlParam
 } from './url-state'
 
 interface SaasApocalypseBelowFoldDeckProps {
@@ -51,6 +52,7 @@ export const SaasApocalypseBelowFoldDeck = ({ data }: SaasApocalypseBelowFoldDec
   const [profile, setProfile] = useState<SaasProfileId>('equal_25_25_25_25')
   const [weights, setWeights] = useState<readonly [number, number, number, number]>([0.25, 0.25, 0.25, 0.25])
   const [selectedArchId, setSelectedArchId] = useState('arch-embedded-transaction-rail')
+  const [selectedIssuerId, setSelectedIssuerId] = useState('')
 
   useEffect(() => {
     const sync = (): void => {
@@ -69,6 +71,7 @@ export const SaasApocalypseBelowFoldDeck = ({ data }: SaasApocalypseBelowFoldDec
       setZeroClick(readNumParam(p, 'zeroClick', 0.58, 0, 0.9))
       setProfile(readUrlParam(p, 'profile', SAAS_PROFILE_IDS, 'equal_25_25_25_25'))
       setSelectedArchId(readFreeTextParam(p, 'archetypeId', 'arch-embedded-transaction-rail'))
+      setSelectedIssuerId(readFreeTextParam(p, 'issuerId', ''))
       setWeights(
         normalizeWeights([
           readNumParam(p, 'wCode', 0.25, 0, 1),
@@ -86,6 +89,7 @@ export const SaasApocalypseBelowFoldDeck = ({ data }: SaasApocalypseBelowFoldDec
     const onIssuer = (e: Event): void => {
       const d = (e as CustomEvent<IssuerSelectDetail>).detail
       if (!d) return
+      if (d.issuerId !== undefined) setSelectedIssuerId(d.issuerId)
       if (d.cohort !== undefined) setCohort(d.cohort)
       if (d.era !== undefined) setEra(d.era)
       if (d.segment !== undefined) setSegment(d.segment)
@@ -192,6 +196,11 @@ export const SaasApocalypseBelowFoldDeck = ({ data }: SaasApocalypseBelowFoldDec
           segment={segment}
           exPltr={exPltr}
           dim={dim}
+          selectedIssuerId={selectedIssuerId}
+          onClearIssuer={() => {
+            setSelectedIssuerId('')
+            writeUrlParam('issuerId', '', '')
+          }}
         />
       </div>
     </div>

@@ -1,5 +1,6 @@
+import { Database } from 'bun:sqlite'
 import { describe, expect, test } from 'bun:test'
-import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { analyzeMethodology } from '../../../packages/cli/src/methodology-audit.ts'
@@ -20,6 +21,7 @@ import {
   computeTickDistributions,
   unpackSessions
 } from '../src/features/methodology/methodology-engine.ts'
+import { FREEZE_TAGS } from '../src/features/methodology/url-state.ts'
 import { findForbiddenPatternHits } from '../src/lib/build-hygiene.ts'
 
 const OPS_PATH = join(REPO_ROOT, 'data/methodology/ops-snapshots.json')
@@ -110,5 +112,56 @@ describe('apps/playground P12.16 Lens 15 (Methodology & 7-Pillar Telemetry)', ()
     expect(
       /<USER_REQUEST>|USER_EXPLICIT|ANTIGRAVITY_CSRF_TOKEN|FIREBASE_TOKEN|(?:API_KEY|SECRET_KEY)\s*=/i.test(serialized)
     ).toBe(false)
+  })
+
+  test('Phase 12 Red-Team R1 (D5): buildMethodologyData auto-rolls over to phase13_pre_squash_final when present', () => {
+    expect(FREEZE_TAGS).toContain('phase13_pre_squash_final')
+    const heroSrc = readFileSync(join(PLAYGROUND_ROOT, 'src/features/methodology/MethodologyHeroDeck.tsx'), 'utf-8')
+    expect(heroSrc).toContain('m.freezeTag === data.meta.freezeTag')
+    expect(heroSrc).not.toContain("m.freezeTag === 'phase12_initial'")
+
+    const defaultPayload = buildMethodologyData({ dbPath: DIST_DB_PATH, opsSnapshotsPath: OPS_PATH })
+    expect(defaultPayload.meta.freezeTag).toBe('phase12_initial')
+
+    const tmp = mkdtempSync(join(tmpdir(), 'ai-research-lens15-freeze-'))
+    try {
+      mkdirSync(join(tmp, 'dist'), { recursive: true })
+      mkdirSync(join(tmp, 'data/methodology'), { recursive: true })
+      const tmpDb = join(tmp, 'dist/ai-research.sqlite')
+      const tmpOps = join(tmp, 'data/methodology/ops-snapshots.json')
+      copyFileSync(DIST_DB_PATH, tmpDb)
+
+      const db = new Database(tmpDb)
+      const cols = (db.query('PRAGMA table_info(methodology_phase_metrics)').all() as { name: string }[]).map(
+        (c) => c.name
+      )
+      const sample = db
+        .query("SELECT * FROM methodology_phase_metrics WHERE freeze_tag = 'phase12_initial' LIMIT 1")
+        .get() as Record<string, unknown>
+      const cloned: Record<string, unknown> = {
+        ...sample,
+        snapshot_id: 'pm-phase13-synthetic-test',
+        freeze_tag: 'phase13_pre_squash_final'
+      }
+      const placeholders = cols.map(() => '?').join(', ')
+      const stmt = db.query(`INSERT INTO methodology_phase_metrics (${cols.join(', ')}) VALUES (${placeholders})`)
+      stmt.run(...(cols.map((c) => cloned[c] ?? null) as never[]))
+      db.close()
+
+      const opsRows = JSON.parse(readFileSync(OPS_PATH, 'utf-8')) as Record<string, unknown>[]
+      const p12Snap = opsRows.find((r) => r.freeze_tag === 'phase12_initial')
+      if (!p12Snap) throw new Error('Expected phase12_initial snapshot in ops-snapshots.json')
+      const p13Snap = {
+        ...p12Snap,
+        snapshot_id: 'ops-phase13-synthetic-test',
+        freeze_tag: 'phase13_pre_squash_final'
+      }
+      writeFileSync(tmpOps, `${JSON.stringify([...opsRows, p13Snap], null, 2)}\n`, 'utf-8')
+
+      const rolled = buildMethodologyData({ dbPath: tmpDb, opsSnapshotsPath: tmpOps })
+      expect(rolled.meta.freezeTag).toBe('phase13_pre_squash_final')
+    } finally {
+      rmSync(tmp, { recursive: true, force: true })
+    }
   })
 })

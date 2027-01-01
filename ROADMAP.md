@@ -792,7 +792,7 @@ To start any step in a fresh session, copy the matching prompt from [STEP_PROMPT
 
 ## Phase 12 — 15-Lens Interactive Scientific Report & Segregated Stats Observatory (16 Steps)
 
-> **Phase 12 QA Profile & UI Spec**: Pure stats segregation & UI rendering over already-converged Phases `0–11` canonical tables (`dist/ai-research.sqlite`, `dist/views/*.json`), governed verbatim by **[apps/playground/DESIGN_SYSTEM.md](./apps/playground/DESIGN_SYSTEM.md)** (Obsidian Telemetry HUD, hybrid `/` + `15` `/lens/*` Astro 5 `<ClientRouter />` routes, `<= 250 KB/route` build-time JSON slices). **Skips Convergence Waves `W1–W4`** (`0` ticks) and runs **`CHECKPOINT_1 → REDTEAM (max 2 rounds) → CHECKPOINT_2`** so all `16/16` observatory steps complete inside current weekly quota.
+> **Phase 12 QA Profile & UI Spec**: `16/16` steps complete (`0.12.0-phase12`: `87,324` rows, `67/67` populated tables, `87` SQL / `88` JSON views, `67` Parquet exports, `33,545` FTS5 rows, `15/15` live Observatory lenses). Pure stats segregation & UI rendering over canonical tables (`dist/ai-research.sqlite`, `dist/views/*.json`), governed verbatim by **[apps/playground/DESIGN_SYSTEM.md](./apps/playground/DESIGN_SYSTEM.md)** (Obsidian Telemetry HUD, hybrid `/` + `15` `/lens/*` Astro 5 `<ClientRouter />` routes, `<= 250 KB/route` build-time JSON slices). **Skips Convergence Waves `W1–W4`** (`0` ticks) and runs **`CHECKPOINT_1 → REDTEAM (R1/2 remediated, max 2 rounds) → CHECKPOINT_2`**.
 
 - [x] **`P12.01`** `[UI]` **Scaffold Custom Astro 5 Obsidian Telemetry HUD Shell, React 19 + Tailwind v4/daisyUI v5 (`obsidian-hud`), Shared Apache ECharts Kit & Build-Time JSON Pipeline (`apps/playground/`)**
   - **Depends On**: `P1.01`, `P2.15`, `P11.09`

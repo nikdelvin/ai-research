@@ -1,6 +1,15 @@
-import { readdirSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { LENSES, RING_GROUPS, type RingGroupId } from '../../config/lenses.ts'
-import { DATA_DIR, DIST_VIEWS_DIR, parseJsonStringArray, readDataJsonl, readDataYaml, readViewJson } from './shared.ts'
+import {
+  DATA_DIR,
+  DIST_VIEWS_DIR,
+  parseJsonStringArray,
+  REPO_ROOT,
+  readDataJsonl,
+  readDataYaml,
+  readViewJson
+} from './shared.ts'
 
 export const TABLE_TO_RING_GROUP: Readonly<Record<string, RingGroupId>> = {
   eras: '1A',
@@ -190,6 +199,7 @@ export interface OverviewLensCard {
 }
 
 export interface OverviewPayload {
+  readonly datasetVersion: string
   readonly generatedAt: string
   readonly totalRows: number
   readonly ftsIndexedRows: number
@@ -296,11 +306,18 @@ const safeViewRowCount = (viewName: string, viewsDir: string): number => {
 export interface BuilderPaths {
   readonly viewsDir?: string
   readonly dataDir?: string
+  readonly croissantPath?: string
 }
 
 export const buildOverviewData = (paths: BuilderPaths = {}): OverviewPayload => {
   const viewsDir = paths.viewsDir ?? DIST_VIEWS_DIR
   const dataDir = paths.dataDir ?? DATA_DIR
+  const croissantPath = paths.croissantPath ?? join(REPO_ROOT, 'dist', 'croissant.json')
+  const croissantRaw = JSON.parse(readFileSync(croissantPath, 'utf-8')) as { version?: unknown }
+  if (typeof croissantRaw.version !== 'string' || croissantRaw.version.trim().length === 0) {
+    throw new Error(`Invalid or missing version in ${croissantPath}`)
+  }
+  const datasetVersion = croissantRaw.version.trim()
 
   const summary = readViewJson<SummaryJson>('summary.json', viewsDir)
   const forecasts = readViewJson<RawForecastRow[]>('v_forecast_scorecard.json', viewsDir)
@@ -407,6 +424,7 @@ export const buildOverviewData = (paths: BuilderPaths = {}): OverviewPayload => 
   })
 
   return {
+    datasetVersion,
     generatedAt: summary.generated_at,
     totalRows: summary.total_rows,
     ftsIndexedRows: summary.fts_indexed_rows,

@@ -37,6 +37,8 @@ interface SaasExplorerTableProps {
   readonly segment: SaasSegmentFilter
   readonly exPltr: boolean
   readonly dim: string
+  readonly selectedIssuerId?: string
+  readonly onClearIssuer?: () => void
 }
 
 const PAGE_SIZE = 30
@@ -48,7 +50,17 @@ const TAB_LABELS: Readonly<Record<SaasTableTab, string>> = {
   forecasts: 'Forecasts (31)'
 }
 
-export const SaasExplorerTable = ({ data, section, cohort, era, segment, exPltr, dim }: SaasExplorerTableProps) => {
+export const SaasExplorerTable = ({
+  data,
+  section,
+  cohort,
+  era,
+  segment,
+  exPltr,
+  dim,
+  selectedIssuerId = '',
+  onClearIssuer
+}: SaasExplorerTableProps) => {
   const [tab, setTab] = useState<SaasTableTab>(SECTION_DEFAULT_TABLE[section])
   const [query, setQuery] = useState('')
   const [page, setPage] = useState(0)
@@ -60,6 +72,13 @@ export const SaasExplorerTable = ({ data, section, cohort, era, segment, exPltr,
     setExpandedId(null)
   }, [section])
 
+  useEffect(() => {
+    if (selectedIssuerId.trim().length > 0) {
+      setTab('panel')
+      setPage(0)
+    }
+  }, [selectedIssuerId])
+
   const issuers = useMemo(() => unpackIssuers(data.issuers, data.dicts), [data])
   const annual = useMemo(() => unpackAnnualPanel(data.annualPanel, issuers, data.dicts), [data, issuers])
   const quarterly = useMemo(() => unpackQuarterlyPanel(data.quarterlyPanel, issuers, data.dicts), [data, issuers])
@@ -69,8 +88,8 @@ export const SaasExplorerTable = ({ data, section, cohort, era, segment, exPltr,
   const forecasts = useMemo(() => unpackForecasts(data.forecasts, data.dicts), [data])
 
   const filteredPanel = useMemo(
-    () => filterPanelRows(annual, { cohort, era, segment, exPltr, query }),
-    [annual, cohort, era, segment, exPltr, query]
+    () => filterPanelRows(annual, { issuerId: selectedIssuerId, cohort, era, segment, exPltr, query }),
+    [annual, selectedIssuerId, cohort, era, segment, exPltr, query]
   )
   const filteredPivots = useMemo(() => filterPivotRows(pivots, query), [pivots, query])
   const filteredSat = useMemo(
@@ -137,6 +156,16 @@ export const SaasExplorerTable = ({ data, section, cohort, era, segment, exPltr,
           ))}
         </div>
         <div className="flex flex-wrap items-center gap-2">
+          {selectedIssuerId.trim().length > 0 && (
+            <button
+              type="button"
+              onClick={onClearIssuer}
+              className="btn btn-xs btn-accent btn-soft font-mono-tabular border border-accent/40"
+              aria-label={`Clear issuer filter ${selectedIssuerId}`}
+            >
+              Issuer: {selectedIssuerId} ×
+            </button>
+          )}
           <input
             type="search"
             placeholder="Search rows…"
@@ -190,7 +219,7 @@ export const SaasExplorerTable = ({ data, section, cohort, era, segment, exPltr,
                   <td>{r.rule_of_x_2x?.toFixed(1) ?? '—'}</td>
                   <td>{r.sm_to_rd_ratio?.toFixed(2) ?? '—'}</td>
                   <td>
-                    <a href={sourceArchiveHref(r.source_id)} className="link link-primary">
+                    <a href={sourceArchiveHref(r.source_id)} className="link link-primary" data-astro-prefetch>
                       Archive
                     </a>
                   </td>
@@ -255,7 +284,7 @@ export const SaasExplorerTable = ({ data, section, cohort, era, segment, exPltr,
                     <td>{row.ev}</td>
                     <td className="text-base-content/75">{row.note}</td>
                     <td>
-                      <a href={sourceArchiveHref(row.src)} className="link link-primary">
+                      <a href={sourceArchiveHref(row.src)} className="link link-primary" data-astro-prefetch>
                         Archive
                       </a>
                     </td>
@@ -293,7 +322,7 @@ export const SaasExplorerTable = ({ data, section, cohort, era, segment, exPltr,
                   <td className={r.signed_value < 0 ? 'text-error font-semibold' : ''}>{r.signed_value}</td>
                   <td className="text-base-content/55">{r.unit}</td>
                   <td>
-                    <a href={sourceArchiveHref(r.source_id)} className="link link-primary">
+                    <a href={sourceArchiveHref(r.source_id)} className="link link-primary" data-astro-prefetch>
                       Archive
                     </a>
                   </td>
@@ -334,6 +363,7 @@ export const SaasExplorerTable = ({ data, section, cohort, era, segment, exPltr,
                     <td>
                       <a
                         href={sourceArchiveHref(f.source_id)}
+                        data-astro-prefetch
                         className="link link-primary"
                         onClick={(e) => e.stopPropagation()}
                       >

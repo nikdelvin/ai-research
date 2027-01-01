@@ -18,6 +18,7 @@ import {
   type EvolutionarySection,
   type EvolutionarySimState,
   readFreeTextParam,
+  readSimStateFromUrl,
   readUrlParam,
   writeUrlParam
 } from './url-state'
@@ -47,6 +48,7 @@ export const EvolutionaryBelowFoldDeck = ({ data }: EvolutionaryBelowFoldDeckPro
       if (cId) setSelectedCaseId(cId)
       setScaleFilter(readFreeTextParam(params, 'scale', 'all'))
       setPolarityFilter(readFreeTextParam(params, 'polarity', 'all'))
+      setSimState(readSimStateFromUrl(params, presetToSimState))
     }
     const onSection = (event: Event): void => {
       const custom = event as CustomEvent<EvolutionarySection>

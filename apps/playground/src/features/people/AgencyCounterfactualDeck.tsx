@@ -192,6 +192,7 @@ export const AgencyCounterfactualDeck = ({ data, onJumpToDossier }: AgencyCounte
                       key={sid}
                       href={sourceArchiveHref(sid)}
                       className="badge badge-ghost badge-xs font-mono-tabular text-[9px]"
+                      data-astro-prefetch
                     >
                       {sid}
                     </a>

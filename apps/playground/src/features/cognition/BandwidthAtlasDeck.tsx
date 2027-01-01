@@ -260,6 +260,7 @@ export const BandwidthAtlasDeck = ({
                 <a
                   href={sourceArchiveHref(row.sourceId)}
                   className="font-mono-tabular mt-1 inline-block text-[10px] text-accent hover:underline"
+                  data-astro-prefetch
                 >
                   {row.sourceId}
                 </a>

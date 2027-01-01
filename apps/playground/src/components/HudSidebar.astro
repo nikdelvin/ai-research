@@ -4,9 +4,11 @@ import { getLensesByRingGroup, OVERVIEW_ENTRY, RING_GROUPS } from '@config/lense
 interface Props {
   totalRowsLabel: string
   lensCount: number
+  datasetVersion: string
 }
 
-const { totalRowsLabel, lensCount } = Astro.props
+const { totalRowsLabel, lensCount, datasetVersion } = Astro.props
+const shortVersion = datasetVersion.split('.').slice(0, 2).join('.')
 ---
 
 <aside
@@ -88,7 +90,7 @@ const { totalRowsLabel, lensCount } = Astro.props
 
   <div class="border-t border-base-content/10 px-4 py-2.5">
     <div class="font-mono-tabular flex items-center justify-between text-[10px] text-base-content/50">
-      <span>FAIR v0.11</span>
+      <span title={`FAIR Croissant ${datasetVersion}`}>FAIR v{shortVersion}</span>
       <span>Static ≤250 KB/route</span>
     </div>
   </div>

@@ -904,7 +904,17 @@ export const PeopleHeroDeck = ({ data }: PeopleHeroDeckProps) => {
                 const v = p.sbcAdjustedFcfUsdB ?? 0
                 return { value: v, itemStyle: { color: v >= 0 ? '#34d399' : '#fb7185' } }
               }),
-              label: { show: true, position: 'right', color: '#f4f4f5', fontSize: 10, formatter: '${c}B' }
+              label: {
+                show: true,
+                position: 'right',
+                color: '#f4f4f5',
+                fontSize: 10,
+                formatter: (params: { readonly value?: unknown }): string => {
+                  const v = typeof params.value === 'number' ? params.value : Number(params.value)
+                  if (!Number.isFinite(v)) return ''
+                  return v < 0 ? `-$${Math.abs(v)}B` : `$${v}B`
+                }
+              }
             }
           ]
         },

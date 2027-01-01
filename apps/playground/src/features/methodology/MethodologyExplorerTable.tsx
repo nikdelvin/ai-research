@@ -1,6 +1,6 @@
 import type { MethodologyPayload } from '@data/builders/methodology'
 import { triggerTextDownload } from '@lib/csv-export'
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import {
   activeSecondsForCap,
   buildAuditsCsv,
@@ -9,7 +9,13 @@ import {
   buildSessionsCsv,
   type UnpackedSession
 } from './methodology-engine'
-import { METHODOLOGY_TABLE_TABS, type MethodologyTableTab, type TurnGapCap, writeUrlParam } from './url-state'
+import {
+  METHODOLOGY_TABLE_TABS,
+  type MethodologyTableTab,
+  readFreeTextParam,
+  type TurnGapCap,
+  writeUrlParam
+} from './url-state'
 
 interface MethodologyExplorerTableProps {
   readonly data: MethodologyPayload
@@ -32,6 +38,19 @@ export const MethodologyExplorerTable = ({ data, sessions, cap, tab, onTabChange
   const [query, setQuery] = useState('')
   const [page, setPage] = useState(0)
   const [sortDesc, setSortDesc] = useState(true)
+
+  useEffect(() => {
+    const sync = (): void => {
+      const p = new URLSearchParams(window.location.search)
+      setQuery(readFreeTextParam(p, 'q', ''))
+      setPage(0)
+    }
+    sync()
+    document.addEventListener('astro:page-load', sync)
+    return () => {
+      document.removeEventListener('astro:page-load', sync)
+    }
+  }, [])
 
   const q = query.trim().toLowerCase()
 

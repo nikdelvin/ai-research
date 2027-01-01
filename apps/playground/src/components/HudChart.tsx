@@ -38,6 +38,8 @@ const HudChartCanvas = ({
 }: HudChartProps) => {
   const containerRef = useRef<HTMLDivElement | null>(null)
   const chartRef = useRef<ECharts | null>(null)
+  const optionRef = useRef(option)
+  optionRef.current = option
   const onClickRef = useRef(onChartClick)
   onClickRef.current = onChartClick
 
@@ -48,7 +50,7 @@ const HudChartCanvas = ({
     registerObsidianHudTheme(echarts)
     const chart = echarts.init(el, OBSIDIAN_HUD_THEME_NAME, { renderer: 'canvas' })
     chartRef.current = chart
-    chart.setOption(option, { notMerge: true })
+    chart.setOption(optionRef.current, { notMerge: true })
 
     const handleClick = (params: ECElementEvent): void => {
       onClickRef.current?.(params)
@@ -83,6 +85,12 @@ const HudChartCanvas = ({
       document.removeEventListener('astro:before-swap', disposeChart)
       disposeChart()
     }
+  }, [])
+
+  useEffect(() => {
+    const chart = chartRef.current
+    if (!chart || chart.isDisposed()) return
+    chart.setOption(option, { notMerge: true })
   }, [option])
 
   const handleExportPng = (): void => {

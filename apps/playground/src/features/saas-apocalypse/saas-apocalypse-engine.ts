@@ -1148,6 +1148,7 @@ export const summarizeFilteredCohort = (rows: readonly UnpackedAnnualRow[]): Fil
 }
 
 export interface PanelFilterOpts {
+  readonly issuerId?: string
   readonly cohort?: string
   readonly era?: string
   readonly segment?: string
@@ -1160,8 +1161,13 @@ export const filterPanelRows = (
   opts: PanelFilterOpts = {}
 ): UnpackedAnnualRow[] => {
   const q = (opts.query ?? '').trim().toLowerCase()
+  const issuerId = (opts.issuerId ?? '').trim()
   return rows.filter((r) => {
-    if (opts.exPltr && r.is_pltr_outcome_outlier === 1) return false
+    if (issuerId.length > 0) {
+      if (r.org_id !== issuerId) return false
+    } else if (opts.exPltr && r.is_pltr_outcome_outlier === 1) {
+      return false
+    }
     if (opts.cohort && opts.cohort !== 'all' && r.pricing_model_type !== opts.cohort) return false
     if (opts.era && opts.era !== 'all' && r.era_class !== opts.era) return false
     if (opts.segment && opts.segment !== 'all' && r.segment !== opts.segment) return false

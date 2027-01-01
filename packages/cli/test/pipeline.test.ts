@@ -10754,7 +10754,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     expect(agency.includes('`346` orgs · `2,286` sources')).toBe(false)
     expect(agency.includes('currently undergoing hostile red-team revalidation')).toBe(false)
     expect(agency).toContain('`586` orgs · `4,177` sources')
-    expect(agency).toContain('0.11.0-phase11')
+    expect(agency).toContain('0.12.0-phase12')
   })
 
   test('Pass 4bd (Phase 7 R2): hard-fails on missing SG 1999 WEO debt, IL 2026 FRED 10Y real yield, UA OECD tax, and SA WB WDI R&D', () => {
@@ -17210,7 +17210,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     const versionMatch = cff.match(/^version:\s*"([^"]+)"/m)
     expect(versionMatch).not.toBeNull()
     const cffVersion = versionMatch?.[1] ?? ''
-    expect(cffVersion).toBe('0.11.0-phase11')
+    expect(cffVersion).toBe('0.12.0-phase12')
     expect(cffVersion).toBe(buildCroissantMetadata([]).version)
 
     const stalePhase10Tokens = [
@@ -17249,12 +17249,12 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     }
 
     const evolReadme = readFileSync(join(REPO_ROOT, 'content/evolutionary-dynamics/README.md'), 'utf-8')
-    expect(evolReadme).toContain('live repo `0.11.0-phase11`')
+    expect(evolReadme).toContain('live repo `0.12.0-phase12`')
     const swCatalog = readFileSync(
       join(REPO_ROOT, 'content/software/product-cohort-and-ownership-events-catalog.md'),
       'utf-8'
     )
-    expect(swCatalog).toContain('live repo `0.11.0-phase11`')
+    expect(swCatalog).toContain('live repo `0.12.0-phase12`')
 
     const attrib = readFileSync(join(REPO_ROOT, 'ATTRIBUTION.md'), 'utf-8')
     expect(attrib.includes('pending Phase 11 Wave 2')).toBe(false)
@@ -17584,4 +17584,26 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
       rmSync(tmp, { recursive: true, force: true })
     }
   }, 30_000)
+
+  test('Phase 12 Red-Team R1 (D1): CITATION.cff, Croissant, CLI header, HudSidebar, and README stay synced to 0.12.0-phase12', () => {
+    const cff = readFileSync(join(REPO_ROOT, 'CITATION.cff'), 'utf-8')
+    const versionMatch = cff.match(/^version:\s*"([^"]+)"/m)
+    const dateMatch = cff.match(/^date-released:\s*"([^"]+)"/m)
+    expect(versionMatch?.[1]).toBe('0.12.0-phase12')
+    expect(versionMatch?.[1]).toBe(buildCroissantMetadata([]).version)
+    expect(dateMatch?.[1]).toBe('2027-01-01')
+
+    const cliIndex = readFileSync(join(REPO_ROOT, 'packages/cli/src/index.ts'), 'utf-8')
+    expect(cliIndex).toContain('ai-research CLI (Phase 12)')
+
+    const hudSidebar = readFileSync(join(REPO_ROOT, 'apps/playground/src/components/HudSidebar.astro'), 'utf-8')
+    expect(hudSidebar).not.toContain('FAIR v0.11')
+    expect(hudSidebar).toContain('datasetVersion')
+
+    const readme = readFileSync(join(REPO_ROOT, 'README.md'), 'utf-8').split('\n').slice(0, 12).join('\n')
+    expect(readme).toContain('87,324')
+    expect(readme).toContain('`67` populated / `67`')
+    expect(readme).toContain('0.12.0-phase12')
+    expect(readme).toContain('15/15')
+  })
 })

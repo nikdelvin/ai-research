@@ -83,8 +83,10 @@ export const MethodologyHeroDeck = ({ data }: MethodologyHeroDeckProps) => {
   const sessions = useMemo(() => unpackSessions(data), [data])
   const p12Metrics = useMemo(
     () =>
-      data.phaseMetrics.filter((m) => m.freezeTag === 'phase12_initial').sort((a, b) => a.phaseNumber - b.phaseNumber),
-    [data.phaseMetrics]
+      data.phaseMetrics
+        .filter((m) => m.freezeTag === data.meta.freezeTag)
+        .sort((a, b) => a.phaseNumber - b.phaseNumber),
+    [data.phaseMetrics, data.meta.freezeTag]
   )
   const phaseHours = useMemo(() => computePhaseHoursFromSessions(sessions, cap), [sessions, cap])
   const decaySeries = useMemo(() => computeDefectDecayByPhase(data.qualityAudits), [data.qualityAudits])

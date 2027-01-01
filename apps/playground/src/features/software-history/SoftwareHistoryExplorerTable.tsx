@@ -1,6 +1,6 @@
 import type { SoftwareHistoryPayload } from '@data/builders/software-history'
 import { rowsToCsv, triggerTextDownload } from '@lib/csv-export'
-import { Fragment, useEffect, useMemo, useState } from 'react'
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import {
   buildCohortCsvRows,
   buildMilestonesCsvRows,
@@ -22,8 +22,11 @@ import {
   unpackSupplySeries
 } from './software-history-engine'
 import {
+  readFreeTextParam,
+  readUrlParam,
   SECTION_DEFAULT_TABLE,
   SECTION_TABLE_TABS,
+  SOFTWARE_TABLE_TABS,
   type SoftwareSection,
   type SoftwareTableTab,
   writeUrlParam
@@ -64,9 +67,51 @@ export const SoftwareHistoryExplorerTable = ({
   const [epochFilter, setEpochFilter] = useState('all')
   const [lifeFilter, setLifeFilter] = useState('all')
   const [expandedId, setExpandedId] = useState<string | null>(null)
+  const prevSectionRef = useRef(section)
 
   useEffect(() => {
-    setTab(SECTION_DEFAULT_TABLE[section])
+    const syncFromUrl = (): void => {
+      const params = new URLSearchParams(window.location.search)
+      const urlProductId = readFreeTextParam(params, 'productId', '').trim()
+      const urlQuery = readFreeTextParam(params, 'q', '')
+      const urlTabRaw = params.get('tab')
+      if (urlProductId.length > 0) {
+        setTab('cohort')
+        setExpandedId(urlProductId)
+        setQuery(urlQuery.length > 0 ? urlQuery : urlProductId)
+        setPage(0)
+        return
+      }
+      if (urlTabRaw !== null && (SOFTWARE_TABLE_TABS as readonly string[]).includes(urlTabRaw)) {
+        setTab(readUrlParam(params, 'tab', SOFTWARE_TABLE_TABS, SECTION_DEFAULT_TABLE[section]))
+      }
+      setQuery(urlQuery)
+    }
+    syncFromUrl()
+    document.addEventListener('astro:page-load', syncFromUrl)
+    return () => {
+      document.removeEventListener('astro:page-load', syncFromUrl)
+    }
+  }, [section])
+
+  useEffect(() => {
+    if (prevSectionRef.current === section) return
+    prevSectionRef.current = section
+    const params = new URLSearchParams(window.location.search)
+    const urlProductId = readFreeTextParam(params, 'productId', '').trim()
+    if (urlProductId.length > 0) {
+      setTab('cohort')
+      setExpandedId(urlProductId)
+      setPage(0)
+      return
+    }
+    const urlTabRaw = params.get('tab')
+    const allowed = SECTION_TABLE_TABS[section]
+    if (urlTabRaw !== null && (allowed as readonly string[]).includes(urlTabRaw)) {
+      setTab(readUrlParam(params, 'tab', allowed, SECTION_DEFAULT_TABLE[section]))
+    } else {
+      setTab(SECTION_DEFAULT_TABLE[section])
+    }
     setPage(0)
     setExpandedId(null)
   }, [section])
@@ -160,6 +205,7 @@ export const SoftwareHistoryExplorerTable = ({
                 setTab(t)
                 setPage(0)
                 setExpandedId(null)
+                writeUrlParam('productId', '', '')
                 writeUrlParam('tab', t, SECTION_DEFAULT_TABLE[section])
               }}
             >
@@ -178,6 +224,7 @@ export const SoftwareHistoryExplorerTable = ({
             onChange={(e) => {
               setQuery(e.target.value)
               setPage(0)
+              writeUrlParam('productId', '', '')
               writeUrlParam('q', e.target.value, '')
             }}
           />

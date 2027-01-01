@@ -236,7 +236,11 @@ export const EvolutionaryExplorerTable = ({
                   <td>{c.linkedOrgIds.length}</td>
                   <td>
                     {c.sourceIds[0] && (
-                      <a href={sourceArchiveHref(c.sourceIds[0])} className="text-accent hover:underline">
+                      <a
+                        href={sourceArchiveHref(c.sourceIds[0])}
+                        className="text-accent hover:underline"
+                        data-astro-prefetch
+                      >
                         {c.sourceIds.length}
                       </a>
                     )}
@@ -277,7 +281,11 @@ export const EvolutionaryExplorerTable = ({
                   <td>{l.prosocialCounterMechanism.length}</td>
                   <td>
                     {l.sourceIds[0] && (
-                      <a href={sourceArchiveHref(l.sourceIds[0])} className="text-accent hover:underline">
+                      <a
+                        href={sourceArchiveHref(l.sourceIds[0])}
+                        className="text-accent hover:underline"
+                        data-astro-prefetch
+                      >
                         {l.sourceIds.length}
                       </a>
                     )}
@@ -316,6 +324,7 @@ export const EvolutionaryExplorerTable = ({
                     <a
                       href={sourceArchiveHref(f.sourceId)}
                       className={f.shaVerified ? 'text-accent hover:underline' : 'text-warning hover:underline'}
+                      data-astro-prefetch
                     >
                       {f.shaVerified ? 'sha✓' : 'WAF-null'}
                     </a>
@@ -345,7 +354,11 @@ export const EvolutionaryExplorerTable = ({
                   <td className="max-w-[320px] truncate">{ms.title}</td>
                   <td>{ms.epochId}</td>
                   <td>
-                    <a href={sourceArchiveHref(ms.sourceId)} className="text-accent hover:underline">
+                    <a
+                      href={sourceArchiveHref(ms.sourceId)}
+                      className="text-accent hover:underline"
+                      data-astro-prefetch
+                    >
                       src
                     </a>
                   </td>

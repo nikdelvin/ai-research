@@ -267,6 +267,7 @@ export const MoravecLawDeck = ({
                     key={sid}
                     href={sourceArchiveHref(sid)}
                     className="badge badge-outline badge-xs font-mono-tabular border-primary/40 text-primary hover:bg-primary/15"
+                    data-astro-prefetch
                   >
                     {sid}
                   </a>

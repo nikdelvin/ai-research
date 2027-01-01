@@ -216,6 +216,7 @@ export const StanceTimelineDeck = ({ data, onSelectFigure }: StanceTimelineDeckP
                       key={sid}
                       href={sourceArchiveHref(sid)}
                       className="badge badge-outline badge-xs font-mono-tabular text-[9px]"
+                      data-astro-prefetch
                     >
                       {sid}
                     </a>

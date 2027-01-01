@@ -268,7 +268,7 @@ describe('apps/playground P12.15 Lens 14 (/lens/14-synthesis)', () => {
     expect(stepToLensHref('P11.08')).toBe('/lens/13-saas-apocalypse')
     expect(sourceArchiveHref('src-abc')).toBe('/lens/04-timeline?tab=sources&q=src-abc')
     expect(blockerTrajectoryHref('blk/ood-algorithmic-novelty')).toBe(
-      '/lens/07-trajectories?section=regimes&q=blk%2Food-algorithmic-novelty'
+      '/lens/07-trajectories?section=blockers&q=blk%2Food-algorithmic-novelty'
     )
   })
 })

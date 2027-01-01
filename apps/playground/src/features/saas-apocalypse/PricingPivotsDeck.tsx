@@ -138,7 +138,7 @@ export const PricingPivotsDeck = ({ data }: PricingPivotsDeckProps) => {
                 </div>
                 <div className="mt-2 flex items-center justify-between text-[10px] font-mono-tabular text-base-content/50">
                   <span>{p.evidence_tier}</span>
-                  <a href={sourceArchiveHref(p.source_id)} className="link link-primary">
+                  <a href={sourceArchiveHref(p.source_id)} className="link link-primary" data-astro-prefetch>
                     Source →
                   </a>
                 </div>

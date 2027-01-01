@@ -700,7 +700,7 @@ export const sourceArchiveHref = (sourceId: string): string =>
   `/lens/04-timeline?tab=sources&q=${encodeURIComponent(sourceId)}`
 
 export const blockerTrajectoryHref = (blockerId: string): string =>
-  `/lens/07-trajectories?section=regimes&q=${encodeURIComponent(blockerId)}`
+  `/lens/07-trajectories?section=blockers&q=${encodeURIComponent(blockerId)}`
 
 export const humanizeToken = (raw: string): string => raw.replace(/[_-]+/g, ' ')
 

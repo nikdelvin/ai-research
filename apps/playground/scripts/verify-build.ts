@@ -124,7 +124,20 @@ const main = (): void => {
   }
 
   const builtFiles = collectFiles(DIST_DIR)
+  const validRoutes = new Set<string>()
+  for (const fullPath of builtFiles) {
+    const rel = fullPath.replace(`${DIST_DIR}/`, '')
+    if (rel === 'index.html') {
+      validRoutes.add('/')
+    } else if (rel.endsWith('/index.html')) {
+      validRoutes.add(`/${rel.slice(0, -'/index.html'.length)}`)
+    } else {
+      validRoutes.add(`/${rel}`)
+    }
+  }
+
   let scannedTextFiles = 0
+  let checkedHtmlAnchors = 0
 
   for (const fullPath of builtFiles) {
     const rel = fullPath.replace(`${DIST_DIR}/`, '')
@@ -150,6 +163,32 @@ const main = (): void => {
     ) {
       errors.push(`Zero-PII raw prompt or secret marker detected in apps/playground/dist/${rel}`)
     }
+
+    if (rel.endsWith('.html')) {
+      for (const match of content.matchAll(/<a\b[^>]*>/gi)) {
+        const tag = match[0]
+        const hrefMatch = tag.match(/\bhref\s*=\s*(?:"([^"]*)"|'([^']*)')/i)
+        const href = hrefMatch?.[1] ?? hrefMatch?.[2] ?? ''
+        if (!href) continue
+        checkedHtmlAnchors += 1
+
+        if (href.startsWith('/')) {
+          const pathOnly = (href.split(/[?#]/)[0] ?? '/').replace(/\/+$/, '') || '/'
+          if (!validRoutes.has(pathOnly)) {
+            errors.push(`Broken internal link "${href}" (normalized "${pathOnly}") in apps/playground/dist/${rel}`)
+          }
+          if (!/\bdata-astro-prefetch\b/i.test(tag)) {
+            errors.push(`Internal link "${href}" missing data-astro-prefetch in apps/playground/dist/${rel}`)
+          }
+        } else if (/^https?:\/\//i.test(href) && /\btarget\s*=\s*(?:"_blank"|'_blank')/i.test(tag)) {
+          const relMatch = tag.match(/\brel\s*=\s*(?:"([^"]*)"|'([^']*)')/i)
+          const relAttr = relMatch?.[1] ?? relMatch?.[2] ?? ''
+          if (!/\bnoopener\b/i.test(relAttr)) {
+            errors.push(`External target="_blank" link "${href}" missing rel="noopener" in apps/playground/dist/${rel}`)
+          }
+        }
+      }
+    }
   }
 
   if (errors.length > 0) {
@@ -161,7 +200,7 @@ const main = (): void => {
   }
 
   console.log(
-    `verify-build PASSED: ${requiredHtml.length}/16 routes present (${liveLenses.length} live lens(es) verified placeholder-free), ${scannedTextFiles} built text assets scanned, 0 CDN/PII/local-path hits, all slices <= ${MAX_ROUTE_SLICE_BYTES.toLocaleString('en-US')} B.`
+    `verify-build PASSED: ${requiredHtml.length}/16 routes present (${liveLenses.length} live lens(es) verified placeholder-free), ${checkedHtmlAnchors} HTML anchors verified (0 broken/unprefetched internal links), ${scannedTextFiles} built text assets scanned, 0 CDN/PII/local-path hits, all slices <= ${MAX_ROUTE_SLICE_BYTES.toLocaleString('en-US')} B.`
   )
 }
 

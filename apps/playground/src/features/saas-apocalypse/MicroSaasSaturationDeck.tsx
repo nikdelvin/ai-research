@@ -99,7 +99,11 @@ export const MicroSaasSaturationDeck = ({
               </option>
             ))}
           </select>
-          <a href="/lens/12-software-history?section=supply" className="btn btn-outline btn-xs font-mono-tabular">
+          <a
+            href="/lens/12-software-history?section=supply"
+            className="btn btn-outline btn-xs font-mono-tabular"
+            data-astro-prefetch
+          >
             Ring 2C Supply →
           </a>
         </div>
