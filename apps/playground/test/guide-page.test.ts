@@ -162,4 +162,19 @@ describe('apps/playground /guide Executive Guide & Research Synthesis', () => {
     expect(ds).toContain('### 7.5 Scoped Exception: `/guide` Executive Synthesis Route')
     expect(ds).toContain('LENSES.length === 15')
   })
+
+  test('all 5 GuideCharts ECharts islands carry client hydration directives', () => {
+    const src = readFileSync(join(PLAYGROUND_ROOT, 'src/pages/guide.astro'), 'utf-8')
+    const chartNames = [
+      'ProgressDeflationChart',
+      'BubbleCliometricsChart',
+      'InverseMoravecChart',
+      'RegimeSimplexChart',
+      'ArchetypeScorecardChart'
+    ]
+    for (const name of chartNames) {
+      const pattern = new RegExp(`<${name}\\s+client:(load|visible|idle)\\b`)
+      expect(pattern.test(src)).toBe(true)
+    }
+  })
 })

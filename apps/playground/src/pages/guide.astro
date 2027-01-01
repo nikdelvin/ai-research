@@ -90,7 +90,7 @@ const fmtPct = (v: number): string => `${(v * 100).toFixed(0)}%`
           What Is Actually Happening With AI — Explained Clearly
         </h1>
 
-        <p class="mt-3 max-w-[68ch] text-base leading-relaxed text-base-content/80 sm:text-lg">
+        <p class="mt-3 text-base leading-relaxed text-base-content/80 sm:text-lg">
           A plain-English tour through <strong>{guide.meta.totalRows.toLocaleString('en-US')} validated rows</strong>,{' '}
           <strong>{guide.meta.sourceCount.toLocaleString('en-US')} primary sources</strong>, and{' '}
           <strong>13 research papers</strong> — from how models really improved, to whether the AI boom is a bubble
@@ -147,7 +147,7 @@ const fmtPct = (v: number): string => `${(v * 100).toFixed(0)}%`
           lenses={['Lens 01', 'Lens 02', 'Lens 03', 'Lens 04', 'Lens 05']}
         />
 
-        <div class="flex max-w-[70ch] flex-col gap-4 text-[15.5px] leading-[1.78] text-base-content/88">
+        <div class="flex flex-col gap-4 text-[15.5px] leading-[1.78] text-base-content/88">
           <p>
             Think of modern AI like a student preparing for exams. Between 2017 and 2023, labs mostly made progress by
             giving the student a <strong>bigger desk and more books</strong> (more compute chips and more scraped web
@@ -246,7 +246,7 @@ const fmtPct = (v: number): string => `${(v * 100).toFixed(0)}%`
           ]}
         />
 
-        <ProgressDeflationChart data={p} />
+        <ProgressDeflationChart client:load data={p} />
 
         <GuideMythReality
           items={[
@@ -303,7 +303,7 @@ const fmtPct = (v: number): string => `${(v * 100).toFixed(0)}%`
           lenses={['Lens 06 · Infra & Geopolitics']}
         />
 
-        <div class="flex max-w-[70ch] flex-col gap-4 text-[15.5px] leading-[1.78] text-base-content/88">
+        <div class="flex flex-col gap-4 text-[15.5px] leading-[1.78] text-base-content/88">
           <p>
             Calling AI “the cloud” hides one of the biggest physical supply chains ever built. You cannot download a
             power substation, a cooling chiller, or a 350-ton electrical transformer. Across the{' '}
@@ -461,7 +461,7 @@ const fmtPct = (v: number): string => `${(v * 100).toFixed(0)}%`
           lenses={['Lens 06 · Capital', 'Lens 07 · Forecasts', 'Lens 14 · Synthesis']}
         />
 
-        <div class="flex max-w-[70ch] flex-col gap-4 text-[15.5px] leading-[1.78] text-base-content/88">
+        <div class="flex flex-col gap-4 text-[15.5px] leading-[1.78] text-base-content/88">
           <h3 class="font-display mt-1 text-xl font-bold text-base-content">
             1. A technology can be real and still be an overbuilt bubble
           </h3>
@@ -582,9 +582,9 @@ const fmtPct = (v: number): string => `${(v * 100).toFixed(0)}%`
           ]}
         />
 
-        <BubbleCliometricsChart data={bf} />
+        <BubbleCliometricsChart client:visible data={bf} />
 
-        <div class="flex max-w-[70ch] flex-col gap-4 text-[15.5px] leading-[1.78] text-base-content/88">
+        <div class="flex flex-col gap-4 text-[15.5px] leading-[1.78] text-base-content/88">
           <h3 class="font-display mt-1 text-xl font-bold text-base-content">
             3. The 2001 vs. 2008 Contagion Test: Equity crash or banking crisis?
           </h3>
@@ -760,7 +760,7 @@ const fmtPct = (v: number): string => `${(v * 100).toFixed(0)}%`
           lenses={['Lens 08 · Robotics', 'Lens 10 · Cognition']}
         />
 
-        <div class="flex max-w-[70ch] flex-col gap-4 text-[15.5px] leading-[1.78] text-base-content/88">
+        <div class="flex flex-col gap-4 text-[15.5px] leading-[1.78] text-base-content/88">
           <p>
             Why can AI pass the bar exam while struggling to fold a wrinkled T-shirt? Biologists trace it to the{' '}
             <strong>Inverse-Moravec Law</strong>. Reading and writing are only <strong>~5,300 years old</strong> — the
@@ -846,7 +846,7 @@ const fmtPct = (v: number): string => `${(v * 100).toFixed(0)}%`
           ]}
         />
 
-        <InverseMoravecChart data={br} />
+        <InverseMoravecChart client:visible data={br} />
 
         <GuideMythReality
           items={[
@@ -902,7 +902,7 @@ const fmtPct = (v: number): string => `${(v * 100).toFixed(0)}%`
           lenses={['Lens 09 · People', 'Lens 11 · Evolutionary']}
         />
 
-        <div class="flex max-w-[70ch] flex-col gap-4 text-[15.5px] leading-[1.78] text-base-content/88">
+        <div class="flex flex-col gap-4 text-[15.5px] leading-[1.78] text-base-content/88">
           <p>
             When observers see boardroom coups and breakaway labs, it is tempting to blame personalities. Instead, we
             audited strictly public records — filings, interviews, essays, and board changes — across{' '}
@@ -1035,7 +1035,7 @@ const fmtPct = (v: number): string => `${(v * 100).toFixed(0)}%`
           lenses={['Lens 07 · Trajectories', 'Lens 14 · Synthesis']}
         />
 
-        <div class="flex max-w-[70ch] flex-col gap-4 text-[15.5px] leading-[1.78] text-base-content/88">
+        <div class="flex flex-col gap-4 text-[15.5px] leading-[1.78] text-base-content/88">
           <p>
             Every flashy AI demo runs into one of <strong>{fut.blockers.length} structural bottlenecks</strong> —{' '}
             <strong>{fut.sev5Count} rated critical (5/5)</strong>, <strong>{fut.sev4Count} high (4/5)</strong>, and{' '}
@@ -1081,7 +1081,7 @@ const fmtPct = (v: number): string => `${(v * 100).toFixed(0)}%`
           </p>
         </div>
 
-        <RegimeSimplexChart data={fut} />
+        <RegimeSimplexChart client:visible data={fut} />
 
         <div class="overflow-x-auto border border-base-content/10 bg-base-200/75">
           <div class="border-b border-base-content/10 px-4 py-2.5">
@@ -1154,7 +1154,7 @@ const fmtPct = (v: number): string => `${(v * 100).toFixed(0)}%`
           lenses={['Lens 12 · Software History', 'Lens 13 · Post-AI SaaS']}
         />
 
-        <div class="flex max-w-[70ch] flex-col gap-4 text-[15.5px] leading-[1.78] text-base-content/88">
+        <div class="flex flex-col gap-4 text-[15.5px] leading-[1.78] text-base-content/88">
           <p>
             To understand what happens to software when AI makes writing code nearly free, we looked backward across{' '}
             <strong>78 years</strong>: <strong>{sw.cohortCount} surviving and failed products</strong> (avoiding
@@ -1279,7 +1279,7 @@ const fmtPct = (v: number): string => `${(v * 100).toFixed(0)}%`
           lenses={['Lens 12', 'Lens 13 · Archetypes', 'Lens 14 · Timing']}
         />
 
-        <div class="flex max-w-[70ch] flex-col gap-4 text-[15.5px] leading-[1.78] text-base-content/88">
+        <div class="flex flex-col gap-4 text-[15.5px] leading-[1.78] text-base-content/88">
           <h3 class="font-display mt-1 text-xl font-bold text-base-content">
             1. Why “obvious” AI apps get commoditized inside 18 months
           </h3>
@@ -1321,7 +1321,7 @@ const fmtPct = (v: number): string => `${(v * 100).toFixed(0)}%`
           </p>
         </div>
 
-        <ArchetypeScorecardChart data={pb} />
+        <ArchetypeScorecardChart client:visible data={pb} />
 
         <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
           <div class="relative border border-success/35 bg-base-200/80 p-4">
@@ -1481,7 +1481,7 @@ const fmtPct = (v: number): string => `${(v * 100).toFixed(0)}%`
           lenses={['Lens 15 · Methodology', 'Lens 04 · Source Archive']}
         />
 
-        <div class="flex max-w-[70ch] flex-col gap-4 text-[15.5px] leading-[1.78] text-base-content/88">
+        <div class="flex flex-col gap-4 text-[15.5px] leading-[1.78] text-base-content/88">
           <p>
             Most AI essays mix screenshots, anonymous rumors, and cherry-picked demos. This observatory follows a strict{' '}
             <strong>FAIR reproducible pipeline</strong>: raw upstream data from{' '}
