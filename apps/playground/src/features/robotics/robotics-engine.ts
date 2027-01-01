@@ -11,6 +11,7 @@ import type {
   TrajectoryTuple,
   VlaModelTuple
 } from '@data/builders/robotics'
+import { withBase } from '@lib/base-path'
 import type { CsvPrimitive } from '@lib/csv-export'
 
 export type HardwareRegimeId = 'low_tco_optimistic' | 'mid_central_2030' | 'high_tco_conservative'
@@ -417,7 +418,7 @@ const round2 = (n: number): number => Math.round(n * 100) / 100
 const clamp = (v: number, min: number, max: number): number => Math.min(max, Math.max(min, v))
 
 export const sourceArchiveHref = (sourceId: string): string =>
-  `/lens/04-timeline?tab=sources&q=${encodeURIComponent(sourceId)}`
+  withBase(`/lens/04-timeline?tab=sources&q=${encodeURIComponent(sourceId)}`)
 
 export const humanizeToken = (raw: string | null | undefined): string => {
   if (!raw) return 'n/a'

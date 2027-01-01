@@ -1,4 +1,5 @@
 import type { SynthesisFindingShardPayload, SynthesisPayload } from '@data/builders/synthesis'
+import { withBase } from '@lib/base-path'
 import { rowsToCsv, triggerTextDownload } from '@lib/csv-export'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
@@ -78,7 +79,7 @@ export const SynthesisExplorerTable = ({
       setFailedShards((prev) => prev.filter((id) => id !== shardIndex))
 
       try {
-        const res = await fetch(meta.url, { signal: controller.signal })
+        const res = await fetch(withBase(meta.url), { signal: controller.signal })
         if (!res.ok) throw new Error(`HTTP ${res.status}`)
         const payload = (await res.json()) as SynthesisFindingShardPayload
         if (!controller.signal.aborted) {

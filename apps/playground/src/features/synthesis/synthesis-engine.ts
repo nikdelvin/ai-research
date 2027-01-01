@@ -7,6 +7,7 @@ import type {
   SynthesisMechanismRecord,
   SynthesisPayload
 } from '@data/builders/synthesis'
+import { withBase } from '@lib/base-path'
 import type { CsvPrimitive } from '@lib/csv-export'
 import type { MechanismOverrideMode, SynthesisPriorTrack } from './url-state'
 
@@ -639,30 +640,30 @@ export const buildForecastDivergenceCsvRows = (
 export const ringToLensHref = (ring: string): string => {
   switch (ring) {
     case '1A':
-      return '/lens/01-progress'
+      return withBase('/lens/01-progress')
     case '1B':
-      return '/lens/05-corpora'
+      return withBase('/lens/05-corpora')
     case '2':
     case '3':
-      return '/lens/06-macro'
+      return withBase('/lens/06-macro')
     case '2B':
-      return '/lens/08-robotics'
+      return withBase('/lens/08-robotics')
     case '2C':
-      return '/lens/12-software-history'
+      return withBase('/lens/12-software-history')
     case '2D':
-      return '/lens/13-saas-apocalypse'
+      return withBase('/lens/13-saas-apocalypse')
     case '3B':
-      return '/lens/09-people'
+      return withBase('/lens/09-people')
     case '3C':
-      return '/lens/10-cognition'
+      return withBase('/lens/10-cognition')
     case '3D':
-      return '/lens/11-evolutionary'
+      return withBase('/lens/11-evolutionary')
     case '4':
-      return '/lens/07-trajectories'
+      return withBase('/lens/07-trajectories')
     case 'M':
-      return '/lens/15-methodology'
+      return withBase('/lens/15-methodology')
     default:
-      return '/lens/14-synthesis'
+      return withBase('/lens/14-synthesis')
   }
 }
 
@@ -670,37 +671,37 @@ export const stepToLensHref = (stepId: string): string => {
   const phase = parsePhase(stepId)
   switch (phase) {
     case 2:
-      return '/lens/01-progress'
+      return withBase('/lens/01-progress')
     case 3:
-      return '/lens/05-corpora'
+      return withBase('/lens/05-corpora')
     case 4: {
       const stepNum = Number(stepId.split('.')[1] ?? 0)
-      return stepNum >= 24 ? '/lens/07-trajectories' : '/lens/06-macro'
+      return withBase(stepNum >= 24 ? '/lens/07-trajectories' : '/lens/06-macro')
     }
     case 5:
-      return '/lens/08-robotics'
+      return withBase('/lens/08-robotics')
     case 6:
-      return '/lens/09-people'
+      return withBase('/lens/09-people')
     case 7:
-      return '/lens/06-macro'
+      return withBase('/lens/06-macro')
     case 8:
-      return '/lens/10-cognition'
+      return withBase('/lens/10-cognition')
     case 9:
-      return '/lens/11-evolutionary'
+      return withBase('/lens/11-evolutionary')
     case 10:
-      return '/lens/12-software-history'
+      return withBase('/lens/12-software-history')
     case 11:
-      return '/lens/13-saas-apocalypse'
+      return withBase('/lens/13-saas-apocalypse')
     default:
-      return '/lens/14-synthesis'
+      return withBase('/lens/14-synthesis')
   }
 }
 
 export const sourceArchiveHref = (sourceId: string): string =>
-  `/lens/04-timeline?tab=sources&q=${encodeURIComponent(sourceId)}`
+  withBase(`/lens/04-timeline?tab=sources&q=${encodeURIComponent(sourceId)}`)
 
 export const blockerTrajectoryHref = (blockerId: string): string =>
-  `/lens/07-trajectories?section=blockers&q=${encodeURIComponent(blockerId)}`
+  withBase(`/lens/07-trajectories?section=blockers&q=${encodeURIComponent(blockerId)}`)
 
 export const humanizeToken = (raw: string): string => raw.replace(/[_-]+/g, ' ')
 

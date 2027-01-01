@@ -1,4 +1,5 @@
 import type { SynthesisPayload } from '@data/builders/synthesis'
+import { withBase } from '@lib/base-path'
 import {
   blockerTrajectoryHref,
   CANONICAL_SYNTHESIS_RINGS,
@@ -55,7 +56,7 @@ export const CrossRingScorecardDeck = ({ data }: CrossRingScorecardDeckProps) =>
           )
         })}
         <a
-          href="/lens/04-timeline"
+          href={withBase('/lens/04-timeline')}
           data-astro-prefetch
           className="flex flex-col gap-1 border border-accent/30 bg-accent/10 p-2.5 hover:border-accent"
         >

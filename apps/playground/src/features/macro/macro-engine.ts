@@ -24,6 +24,7 @@ import type {
   SpofNodeTuple,
   ZoningTuple
 } from '@data/builders/macro'
+import { withBase } from '@lib/base-path'
 import type { CsvPrimitive } from '@lib/csv-export'
 
 export interface DcRow {
@@ -372,7 +373,7 @@ const pick = (arr: readonly string[], idx: number): string => arr[idx] ?? 'unkno
 const round2 = (v: number): number => Math.round(v * 100) / 100
 
 export const sourceArchiveHref = (sourceId: string): string =>
-  `/lens/04-timeline?tab=sources&q=${encodeURIComponent(sourceId)}`
+  withBase(`/lens/04-timeline?tab=sources&q=${encodeURIComponent(sourceId)}`)
 
 export const humanizeToken = (raw: string): string => raw.replaceAll('_', ' ').replaceAll('-', ' ').trim()
 

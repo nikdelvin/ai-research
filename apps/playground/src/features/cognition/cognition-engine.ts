@@ -9,6 +9,7 @@ import type {
   MilestoneTuple,
   SubsystemTuple
 } from '@data/builders/cognition'
+import { withBase } from '@lib/base-path'
 import type { CsvPrimitive } from '@lib/csv-export'
 import type { DnaDenomKey, EvolutionaryClassFilter, OnsetBound } from './url-state'
 
@@ -225,7 +226,7 @@ export const DNA_DENOMINATORS: Readonly<
 }
 
 export const sourceArchiveHref = (sourceId: string): string =>
-  `/lens/04-timeline?tab=sources&q=${encodeURIComponent(sourceId)}`
+  withBase(`/lens/04-timeline?tab=sources&q=${encodeURIComponent(sourceId)}`)
 
 export const formatCompactYears = (years: number): string => {
   if (years >= 1_000_000) return `${(years / 1_000_000).toFixed(years >= 100_000_000 ? 0 : 1)} Myr`

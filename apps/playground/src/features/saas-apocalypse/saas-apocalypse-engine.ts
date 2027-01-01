@@ -12,6 +12,7 @@ import type {
   SaasDicts,
   SaturationSeriesTuple
 } from '@data/builders/saas-apocalypse'
+import { withBase } from '@lib/base-path'
 import type { CsvPrimitive } from '@lib/csv-export'
 
 export const COHORT_ORDER = ['per_seat', 'hybrid_seat_usage', 'usage_consumption', 'outcome_based'] as const
@@ -1309,7 +1310,7 @@ export const buildForecastCsvRows = (rows: readonly UnpackedForecast[]): Record<
   }))
 
 export const sourceArchiveHref = (sourceId: string): string =>
-  `/lens/04-timeline?tab=sources&q=${encodeURIComponent(sourceId)}`
+  withBase(`/lens/04-timeline?tab=sources&q=${encodeURIComponent(sourceId)}`)
 
 export const softwareCohortHref = (productId: string): string =>
-  `/lens/12-software-history?section=survival&productId=${encodeURIComponent(productId)}`
+  withBase(`/lens/12-software-history?section=survival&productId=${encodeURIComponent(productId)}`)

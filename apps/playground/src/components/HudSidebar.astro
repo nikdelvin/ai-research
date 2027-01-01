@@ -1,5 +1,6 @@
 ---
 import { getLensesByRingGroup, OVERVIEW_ENTRY, RING_GROUPS } from '@config/lenses'
+import { withBase } from '@lib/base-path'
 
 interface Props {
   totalRowsLabel: string
@@ -18,7 +19,7 @@ const shortVersion = datasetVersion.split('.').slice(0, 2).join('.')
 >
   <div class="relative flex items-center justify-between border-b border-base-content/10 px-4 py-3.5">
     <div class="border-fade-tl pointer-events-none absolute top-0 left-0 h-3 w-3" aria-hidden="true"></div>
-    <a href="/" data-astro-prefetch class="flex flex-col gap-0.5 no-underline">
+    <a href={withBase('/')} data-astro-prefetch class="flex flex-col gap-0.5 no-underline">
       <span class="font-display hud-chroma text-sm font-extrabold tracking-[0.14em] text-base-content uppercase">
         AI-RESEARCH
       </span>
@@ -33,9 +34,9 @@ const shortVersion = datasetVersion.split('.').slice(0, 2).join('.')
     <ul class="menu menu-sm w-full gap-0.5 p-0">
       <li>
         <a
-          href={OVERVIEW_ENTRY.href}
+          href={withBase(OVERVIEW_ENTRY.href)}
           data-astro-prefetch
-          data-nav-href={OVERVIEW_ENTRY.href}
+          data-nav-href={withBase(OVERVIEW_ENTRY.href)}
           class="flex items-center justify-between rounded-field px-2.5 py-2 text-xs font-medium text-base-content/85 transition-colors hover:bg-base-300"
         >
           <span class="flex items-center gap-2">
@@ -64,9 +65,9 @@ const shortVersion = datasetVersion.split('.').slice(0, 2).join('.')
                 {groupLenses.map((lens) => (
                   <li>
                     <a
-                      href={lens.href}
+                      href={withBase(lens.href)}
                       data-astro-prefetch
-                      data-nav-href={lens.href}
+                      data-nav-href={withBase(lens.href)}
                       class="flex items-center justify-between gap-2 rounded-field px-2.5 py-1.5 text-xs text-base-content/75 transition-colors hover:bg-base-300 hover:text-base-content"
                     >
                       <span class="flex min-w-0 items-center gap-2">

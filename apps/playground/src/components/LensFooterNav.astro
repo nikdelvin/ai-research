@@ -1,5 +1,6 @@
 ---
 import type { AdjacentLink } from '@config/lenses'
+import { withBase } from '@lib/base-path'
 
 interface Props {
   prev: AdjacentLink
@@ -17,7 +18,7 @@ const { prev, next } = Astro.props
   <div class="border-fade-br pointer-events-none absolute right-0 bottom-0 h-7 w-7" aria-hidden="true"></div>
 
   <a
-    href={prev.href}
+    href={withBase(prev.href)}
     data-astro-prefetch
     class="floating-underline inline-flex flex-col items-start px-2 py-1 text-left no-underline"
   >
@@ -27,7 +28,7 @@ const { prev, next } = Astro.props
   </a>
 
   <a
-    href={next.href}
+    href={withBase(next.href)}
     data-astro-prefetch
     class="floating-underline inline-flex flex-col items-end px-2 py-1 text-right no-underline"
   >

@@ -1,5 +1,6 @@
 import { HudChart } from '@components/HudChart'
 import type { OverviewPayload, RegimeProbabilityPoint } from '@data/builders/overview'
+import { withBase } from '@lib/base-path'
 import type { EChartsOption, SeriesOption } from 'echarts'
 import { useEffect, useMemo, useState } from 'react'
 
@@ -395,7 +396,7 @@ export const OverviewDeck = ({ overview }: OverviewDeckProps) => {
           {overview.lensCards.map((lens) => (
             <a
               key={lens.slug}
-              href={lens.href}
+              href={withBase(lens.href)}
               data-astro-prefetch
               className="group relative flex flex-col justify-between gap-3 border border-base-content/10 bg-base-200/75 p-4 no-underline transition-colors hover:border-primary/45 hover:bg-base-300/60"
             >

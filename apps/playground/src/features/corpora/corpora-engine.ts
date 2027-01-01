@@ -16,6 +16,7 @@ import type {
   UsageEvidenceTuple,
   UsageTierCode
 } from '@data/builders/corpora'
+import { withBase } from '@lib/base-path'
 import type { CsvPrimitive } from '@lib/csv-export'
 
 const CORE_FLAG_ROR = 1
@@ -242,7 +243,7 @@ export const formatCompactCount = (n: number | null): string => {
 }
 
 export const sourceArchiveHref = (sourceId: string): string =>
-  `/lens/04-timeline?tab=sources&q=${encodeURIComponent(sourceId)}`
+  withBase(`/lens/04-timeline?tab=sources&q=${encodeURIComponent(sourceId)}`)
 
 export const safeExternalUrl = (url: string | null | undefined): string | null => {
   if (!url) return null

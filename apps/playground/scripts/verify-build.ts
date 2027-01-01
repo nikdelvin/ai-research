@@ -7,6 +7,7 @@ import {
   PLAYGROUND_ROOT,
   type SliceBudgetManifest
 } from '../src/data/builders/shared.ts'
+import { normalizeBasePath } from '../src/lib/base-path.ts'
 import { FORBIDDEN_PATTERNS } from '../src/lib/build-hygiene.ts'
 
 const DIST_DIR = join(PLAYGROUND_ROOT, 'dist')
@@ -123,16 +124,19 @@ const main = (): void => {
     }
   }
 
+  const basePath = normalizeBasePath(process.env.ASTRO_BASE)
   const builtFiles = collectFiles(DIST_DIR)
   const validRoutes = new Set<string>()
   for (const fullPath of builtFiles) {
     const rel = fullPath.replace(`${DIST_DIR}/`, '')
     if (rel === 'index.html') {
-      validRoutes.add('/')
+      validRoutes.add(basePath)
     } else if (rel.endsWith('/index.html')) {
-      validRoutes.add(`/${rel.slice(0, -'/index.html'.length)}`)
+      const route = `/${rel.slice(0, -'/index.html'.length)}`
+      validRoutes.add(basePath === '/' ? route : `${basePath}${route}`)
     } else {
-      validRoutes.add(`/${rel}`)
+      const route = `/${rel}`
+      validRoutes.add(basePath === '/' ? route : `${basePath}${route}`)
     }
   }
 
@@ -164,7 +168,24 @@ const main = (): void => {
       errors.push(`Zero-PII raw prompt or secret marker detected in apps/playground/dist/${rel}`)
     }
 
+    if (rel.endsWith('.css') && basePath !== '/') {
+      if (/url\(\s*['"]?\/fonts\//.test(content)) {
+        errors.push(`Unprefixed /fonts/ URL detected in apps/playground/dist/${rel} for base=${basePath}`)
+      }
+    }
+
     if (rel.endsWith('.html')) {
+      for (const match of content.matchAll(/<link\b[^>]*>/gi)) {
+        const tag = match[0]
+        const hrefMatch = tag.match(/\bhref\s*=\s*(?:"([^"]*)"|'([^']*)')/i)
+        const href = hrefMatch?.[1] ?? hrefMatch?.[2] ?? ''
+        if (!href?.startsWith('/')) continue
+        const pathOnly = (href.split(/[?#]/)[0] ?? '/').replace(/\/+$/, '') || '/'
+        if (!validRoutes.has(pathOnly)) {
+          errors.push(`Broken <link> asset "${href}" (normalized "${pathOnly}") in apps/playground/dist/${rel}`)
+        }
+      }
+
       for (const match of content.matchAll(/<a\b[^>]*>/gi)) {
         const tag = match[0]
         const hrefMatch = tag.match(/\bhref\s*=\s*(?:"([^"]*)"|'([^']*)')/i)
@@ -200,7 +221,7 @@ const main = (): void => {
   }
 
   console.log(
-    `verify-build PASSED: ${requiredHtml.length}/16 routes present (${liveLenses.length} live lens(es) verified placeholder-free), ${checkedHtmlAnchors} HTML anchors verified (0 broken/unprefetched internal links), ${scannedTextFiles} built text assets scanned, 0 CDN/PII/local-path hits, all slices <= ${MAX_ROUTE_SLICE_BYTES.toLocaleString('en-US')} B.`
+    `verify-build PASSED (base=${basePath}): ${requiredHtml.length}/16 routes present (${liveLenses.length} live lens(es) verified placeholder-free), ${checkedHtmlAnchors} HTML anchors verified (0 broken/unprefetched internal links), ${scannedTextFiles} built text assets scanned, 0 CDN/PII/local-path hits, all slices <= ${MAX_ROUTE_SLICE_BYTES.toLocaleString('en-US')} B.`
   )
 }
 

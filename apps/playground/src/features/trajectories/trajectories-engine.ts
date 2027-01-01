@@ -13,6 +13,7 @@ import type {
   SecurityAuditTuple,
   TrajectoriesDicts
 } from '@data/builders/trajectories'
+import { withBase } from '@lib/base-path'
 import type { CsvPrimitive } from '@lib/csv-export'
 
 export const DEFAULT_LOG_LOSS_EPS = 1e-6
@@ -615,7 +616,7 @@ export const computeSensitivityRow = (
 export const humanizeToken = (raw: string): string => raw.replaceAll('_', ' ').replaceAll('-', ' ')
 
 export const sourceArchiveHref = (sourceId: string): string =>
-  `/lens/04-timeline?tab=sources&q=${encodeURIComponent(sourceId)}`
+  withBase(`/lens/04-timeline?tab=sources&q=${encodeURIComponent(sourceId)}`)
 
 export const filterBlockers = (rows: readonly UnpackedBlocker[], query: string, ring: string): UnpackedBlocker[] => {
   const q = query.trim().toLowerCase()

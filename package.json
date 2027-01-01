@@ -80,7 +80,8 @@
     "playground:build": "bun run playground:data && bun run --cwd apps/playground build",
     "playground:preview": "bun run --cwd apps/playground preview",
     "playground:check": "bun run playground:data && bun run --cwd apps/playground check",
-    "playground:ci": "bun run playground:data && bun run --cwd apps/playground check && bun run --cwd apps/playground build && bun apps/playground/scripts/verify-build.ts"
+    "playground:ci": "bun run playground:data && bun run --cwd apps/playground check && bun run --cwd apps/playground build && bun apps/playground/scripts/verify-build.ts",
+    "playground:pages": "ASTRO_BASE=/ai-research ASTRO_SITE=https://nikdelvin.github.io bun run playground:ci"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.12",

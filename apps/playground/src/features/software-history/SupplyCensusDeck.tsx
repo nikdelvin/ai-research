@@ -1,4 +1,5 @@
 import type { SoftwareHistoryPayload } from '@data/builders/software-history'
+import { withBase } from '@lib/base-path'
 import { useMemo, useState } from 'react'
 import {
   computeSupplyEraDeltas,
@@ -146,7 +147,7 @@ export const SupplyCensusDeck = ({
         </div>
 
         <a
-          href="/lens/13-saas-apocalypse"
+          href={withBase('/lens/13-saas-apocalypse')}
           data-astro-prefetch
           className="btn btn-outline btn-xs font-mono-tabular border-warning/40 text-warning"
         >

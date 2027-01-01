@@ -6,6 +6,7 @@ import type {
   SoftwareHistoryDicts,
   SupplySeriesTuple
 } from '@data/builders/software-history'
+import { withBase } from '@lib/base-path'
 import type { CsvPrimitive } from '@lib/csv-export'
 
 const RING2D_NOTE =
@@ -1951,4 +1952,4 @@ export const buildMilestonesCsvRows = (rows: readonly UnpackedMilestone[]): Reco
   }))
 
 export const sourceArchiveHref = (sourceId: string): string =>
-  `/lens/04-timeline?tab=sources&q=${encodeURIComponent(sourceId)}`
+  withBase(`/lens/04-timeline?tab=sources&q=${encodeURIComponent(sourceId)}`)

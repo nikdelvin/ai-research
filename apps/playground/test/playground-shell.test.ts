@@ -12,6 +12,7 @@ import {
   REPO_ROOT,
   writeGeneratedSlice
 } from '../src/data/builders/shared.ts'
+import { normalizeBasePath, withBase } from '../src/lib/base-path.ts'
 import { escapeCsvCell, rowsToCsv } from '../src/lib/csv-export.ts'
 import { buildObsidianHudTheme, HUD_PALETTE, OBSIDIAN_HUD_THEME_NAME } from '../src/lib/echarts-theme.ts'
 
@@ -127,5 +128,29 @@ describe('apps/playground P12.01 shell, slices & ECharts kit', () => {
       { metric: 'ok', note: null, value: 0 }
     ])
     expect(csv).toBe('metric,note,value\n\'=1+1,"hello, ""world""",12.5\nok,,0\n')
+  })
+
+  test('base-path helper normalizes root and GitHub Pages subpath idempotently', () => {
+    expect(normalizeBasePath(undefined)).toBe('/')
+    expect(normalizeBasePath('')).toBe('/')
+    expect(normalizeBasePath('/')).toBe('/')
+    expect(normalizeBasePath('/ai-research')).toBe('/ai-research')
+    expect(normalizeBasePath('/ai-research/')).toBe('/ai-research')
+    expect(normalizeBasePath('ai-research')).toBe('/ai-research')
+
+    expect(withBase('/', '/')).toBe('/')
+    expect(withBase('/lens/12-software-history?section=supply', '/')).toBe('/lens/12-software-history?section=supply')
+
+    expect(withBase('/', '/ai-research')).toBe('/ai-research/')
+    expect(withBase('/lens/12-software-history?section=supply', '/ai-research')).toBe(
+      '/ai-research/lens/12-software-history?section=supply'
+    )
+    expect(withBase('/data/timeline/sources-0.json', '/ai-research')).toBe('/ai-research/data/timeline/sources-0.json')
+
+    expect(withBase('/ai-research/lens/01-progress', '/ai-research')).toBe('/ai-research/lens/01-progress')
+    expect(withBase('/ai-research/', '/ai-research')).toBe('/ai-research/')
+    expect(withBase('https://example.com/path', '/ai-research')).toBe('https://example.com/path')
+    expect(withBase('#top', '/ai-research')).toBe('#top')
+    expect(withBase('//cdn.example.com/a', '/ai-research')).toBe('//cdn.example.com/a')
   })
 })

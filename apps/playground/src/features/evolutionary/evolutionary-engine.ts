@@ -6,6 +6,7 @@ import type {
   LoopTuple,
   MilestoneTuple
 } from '@data/builders/evolutionary'
+import { withBase } from '@lib/base-path'
 import type { CsvPrimitive } from '@lib/csv-export'
 import type { EvolutionarySimState, SimPresetKey } from './url-state'
 
@@ -530,7 +531,7 @@ export const HORIZON_LABELS: Readonly<Record<string, string>> = {
 }
 
 export const sourceArchiveHref = (sourceId: string): string =>
-  `/lens/04-timeline?tab=sources&q=${encodeURIComponent(sourceId)}`
+  withBase(`/lens/04-timeline?tab=sources&q=${encodeURIComponent(sourceId)}`)
 
 const roundTo = (v: number, digits: number): number => {
   const f = 10 ** digits

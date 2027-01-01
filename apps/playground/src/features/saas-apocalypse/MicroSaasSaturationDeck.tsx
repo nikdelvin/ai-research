@@ -1,4 +1,5 @@
 import type { SaasApocalypsePayload } from '@data/builders/saas-apocalypse'
+import { withBase } from '@lib/base-path'
 import { useMemo } from 'react'
 import {
   computeAttentionCongestionCac,
@@ -100,7 +101,7 @@ export const MicroSaasSaturationDeck = ({
             ))}
           </select>
           <a
-            href="/lens/12-software-history?section=supply"
+            href={withBase('/lens/12-software-history?section=supply')}
             className="btn btn-outline btn-xs font-mono-tabular"
             data-astro-prefetch
           >

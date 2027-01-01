@@ -12,6 +12,7 @@ import type {
   StanceShiftTuple,
   StanceTopic
 } from '@data/builders/people'
+import { withBase } from '@lib/base-path'
 import type { CsvPrimitive } from '@lib/csv-export'
 
 export interface FigureRecord {
@@ -192,7 +193,7 @@ export const humanizeToken = (token: string): string =>
     .join(' ')
 
 export const sourceArchiveHref = (sourceId: string): string =>
-  `/lens/04-timeline?tab=sources&q=${encodeURIComponent(sourceId)}`
+  withBase(`/lens/04-timeline?tab=sources&q=${encodeURIComponent(sourceId)}`)
 
 export const unpackFigures = (tuples: readonly FigureTuple[], dicts: PeopleDicts): FigureRecord[] =>
   tuples.map((t) => {

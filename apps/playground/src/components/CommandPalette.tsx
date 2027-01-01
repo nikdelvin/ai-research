@@ -1,4 +1,5 @@
 import type { SearchIndexPayload, SearchItemKind } from '@data/builders/overview'
+import { withBase } from '@lib/base-path'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 interface CommandPaletteProps {
@@ -14,11 +15,12 @@ const KIND_BADGE_MAP: Readonly<Record<SearchItemKind, string>> = {
 }
 
 const navigateToHref = async (href: string): Promise<void> => {
+  const target = withBase(href)
   try {
     const { navigate } = await import('astro:transitions/client')
-    await navigate(href)
+    await navigate(target)
   } catch {
-    window.location.assign(href)
+    window.location.assign(target)
   }
 }
 

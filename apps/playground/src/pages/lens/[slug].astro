@@ -9,6 +9,7 @@ import type { OverviewPayload, SearchIndexPayload } from '@data/builders/overvie
 import overviewJson from '@data/generated/overview.json'
 import searchIndexJson from '@data/generated/search-index.json'
 import HudLayout from '@layouts/HudLayout.astro'
+import { withBase } from '@lib/base-path'
 
 export const getStaticPaths = () =>
   LENSES.filter((lens) => lens.status === 'planned').map((lens) => ({
@@ -136,7 +137,7 @@ const caveats: readonly CounterEvidenceBullet[] = [
         </table>
       </div>
       <div>
-        <a href="/" data-astro-prefetch class="btn btn-outline btn-xs font-mono-tabular">
+        <a href={withBase('/')} data-astro-prefetch class="btn btn-outline btn-xs font-mono-tabular">
           ← Return to Executive Overview
         </a>
       </div>

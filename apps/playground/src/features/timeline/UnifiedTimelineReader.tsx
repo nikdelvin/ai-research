@@ -1,4 +1,5 @@
 import type { TimelinePayload, TimelineShardPayload } from '@data/builders/timeline'
+import { withBase } from '@lib/base-path'
 import { rowsToCsv, triggerTextDownload } from '@lib/csv-export'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
@@ -137,7 +138,7 @@ export const UnifiedTimelineReader = ({ data }: UnifiedTimelineReaderProps) => {
             continue
           }
           try {
-            const res = await fetch(shardMeta.url, { signal: controller.signal })
+            const res = await fetch(withBase(shardMeta.url), { signal: controller.signal })
             if (!res.ok) throw new Error(`HTTP ${res.status}`)
             const payload = (await res.json()) as TimelineShardPayload
             const unpacked = payload.items.map((tuple) => unpackSourceTuple(tuple, data.dicts))
