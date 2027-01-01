@@ -6,6 +6,7 @@ import { buildLineageData } from '../src/data/builders/lineage.ts'
 import { buildMacroData } from '../src/data/builders/macro.ts'
 import { buildOverviewData, buildSearchIndexData } from '../src/data/builders/overview.ts'
 import { buildProgressData } from '../src/data/builders/progress.ts'
+import { buildRoboticsData } from '../src/data/builders/robotics.ts'
 import {
   GENERATED_DATA_DIR,
   PUBLIC_TIMELINE_DATA_DIR,
@@ -34,6 +35,7 @@ const main = (): void => {
   const corpora = buildCorporaData()
   const macro = buildMacroData()
   const trajectories = buildTrajectoriesData()
+  const robotics = buildRoboticsData()
 
   cleanStaleTimelineShards()
 
@@ -47,6 +49,7 @@ const main = (): void => {
     writeGeneratedSlice(GENERATED_DATA_DIR, 'corpora.json', corpora),
     writeGeneratedSlice(GENERATED_DATA_DIR, 'macro.json', macro),
     writeGeneratedSlice(GENERATED_DATA_DIR, 'trajectories.json', trajectories),
+    writeGeneratedSlice(GENERATED_DATA_DIR, 'robotics.json', robotics),
     ...timeline.shards.map((shard) =>
       writeGeneratedSlice(PUBLIC_TIMELINE_DATA_DIR, `sources-${shard.shardIndex}.json`, shard)
     )

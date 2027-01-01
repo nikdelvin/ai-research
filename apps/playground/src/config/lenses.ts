@@ -178,7 +178,7 @@ export const LENSES: readonly LensEntry[] = [
     ringLabel: 'Ring 2B',
     paper: 'Paper VI',
     stepId: 'P12.09',
-    status: 'planned',
+    status: 'live',
     hook: 'IFR scaling, VLA models, TCO breakeven, and 52-SOC dual-front exposure.',
     primaryViews: ['v_robotics_deployments_panel', 'v_occupation_exposure_panel', 'v_dual_front_exposure_summary'],
     featureDir: 'src/features/robotics/'
