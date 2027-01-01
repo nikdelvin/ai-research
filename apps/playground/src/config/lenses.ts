@@ -193,7 +193,7 @@ export const LENSES: readonly LensEntry[] = [
     ringLabel: 'Ring 3B',
     paper: 'Paper VII',
     stepId: 'P12.10',
-    status: 'planned',
+    status: 'live',
     hook: '59 decision-makers, 117 relationship edges, and 81 stated-vs-revealed stance shifts.',
     primaryViews: ['v_key_figures', 'v_figure_relationships', 'v_figure_stance_shifts'],
     featureDir: 'src/features/people/'

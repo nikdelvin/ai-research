@@ -1,0 +1,120 @@
+---
+import CounterEvidenceDrawer, { type CounterEvidenceBullet } from '@components/CounterEvidenceDrawer.astro'
+import LensFooterNav from '@components/LensFooterNav.astro'
+import LensHeader from '@components/LensHeader.astro'
+import LensKpiStrip, { type KpiCardItem } from '@components/LensKpiStrip.astro'
+import { getAdjacentLenses, getLensBySlug } from '@config/lenses'
+import type { OverviewPayload, SearchIndexPayload } from '@data/builders/overview'
+import type { PeoplePayload } from '@data/builders/people'
+import overviewJson from '@data/generated/overview.json'
+import peopleJson from '@data/generated/people.json'
+import searchIndexJson from '@data/generated/search-index.json'
+import { PeopleBelowFoldDeck } from '@features/people/PeopleBelowFoldDeck'
+import { PeopleHeroDeck } from '@features/people/PeopleHeroDeck'
+import HudLayout from '@layouts/HudLayout.astro'
+
+const overview = overviewJson as unknown as OverviewPayload
+const searchIndex = searchIndexJson as unknown as SearchIndexPayload
+const people = peopleJson as unknown as PeoplePayload
+const lens = getLensBySlug('09-people')
+const adjacent = getAdjacentLenses('/lens/09-people')
+const m = people.meta
+const rec = people.network.reconsolidationMetrics
+
+const kpis: readonly KpiCardItem[] = [
+  {
+    label: 'Figures & Giant Core',
+    value: `${m.figureCount} / ${m.giantComponentSize} core`,
+    subLabel: `${m.giantComponentShareOfConnectedPct}% connected · ${m.isolatedFigureIds.length} isolates · 0/4 CN`,
+    sourceTag: 'v_key_figures',
+    accent: 'primary'
+  },
+  {
+    label: 'Multiplex Power Graph',
+    value: `${m.edgeCount} / 8 types`,
+    subLabel: `${m.multiplexPairCount} multiplex · ${m.crossCohortSharePct}% cross-cohort · top-5 ${m.top5BetweennessSharePct}%`,
+    sourceTag: 'v_figure_relationships',
+    accent: 'secondary'
+  },
+  {
+    label: 'Stated vs Revealed',
+    value: `${m.shiftCount} / ${m.shiftDistinctFigures} (${m.shiftFigureCoveragePct}%)`,
+    subLabel: `34.8% comm. vs 0% acad. rev. · ${m.shiftShaAnchoredCount}/${m.shiftCount} SHA`,
+    sourceTag: 'v_figure_stance_shifts',
+    accent: 'warning'
+  },
+  {
+    label: 'Schism Reconsolidation',
+    value: `${rec.recoupledWithin2HopsCount}/${rec.distinctSplinterOrChallengedIds.length} · ${rec.strictNonHubRecoupledWithin2HopsCount}/${rec.strictNonHubSplinterIds.length}`,
+    subLabel: `${rec.recoupledWithin2HopsPct}% broad · ${rec.strictNonHubRecoupledWithin2HopsPct}% strict · ${m.counterfactualCaseCount} cases`,
+    sourceTag: 'v_figure_agency_structure_panel',
+    accent: 'error'
+  }
+]
+
+const caveats: readonly CounterEvidenceBullet[] = [
+  {
+    label: 'Sample-selection small-world bias',
+    anchor: '55/57 connected (96.5%) across 59 curated leaders; top-5 Brandes 51.4%',
+    impact: 'Elite-roster sampling inflates cohesion vs. broad researcher populations (>= 150 falsifier).'
+  },
+  {
+    label: 'Schism reconsolidation sensitivity',
+    anchor: 'Broad 13/27 (48.1%) drops to strict non-hub 7/19 (36.8%) excluding 6 self-hubs',
+    impact: 'H2 stays mixed-conditional; shared cloud/TSMC dependence reflects fixed-cost scale, not collusion.'
+  },
+  {
+    label: 'Commercial incentive & volume bias',
+    anchor: 'Commercial 24/69 (34.8%) vs academic 0/12 (0%); reversed orgs 13/35 claims, 16 deals',
+    impact: '1,000x compute scaling and exposure volume explain shifts without attributing bad faith.'
+  },
+  {
+    label: 'China isolation vs. open-science spillover',
+    anchor: '0/4 China controls in Western giant; 0 cross-West edges; DeepSeek 29/29 open',
+    impact: 'Social-graph disjointness does not block arXiv/Transformer/RLVR convergence across borders.'
+  },
+  {
+    label: 'WAF-403 nulls & non-double-counting',
+    anchor: '6/59 null birth_year; 4/117 FTC WAF null-SHA edges; xAI 8 claims excluded from Tesla',
+    impact: 'Public-record caps and umbrella rules (google-deepmind -> alphabet) prevent fabricated precision.'
+  }
+]
+
+const thesis =
+  '55/57 connected leaders form one Western core (top-5 51.4% flow); commercial reversals hit 34.8% vs 0% academic, China 0/4 disjoint.'
+---
+
+<HudLayout
+  title={`${lens?.shortTitle ?? '09 People'} · ${lens?.title ?? 'Figures Behind & Power Networks'} — AI Research Observatory`}
+  description={lens?.hook ?? '59 decision-makers, 117 relationship edges, and 81 stated-vs-revealed stance shifts.'}
+  ringLabel={lens?.ringLabel ?? 'Ring 3B'}
+  activeTitle={lens?.shortTitle ?? '09 People'}
+  totalRows={overview.totalRows}
+  lensCount={overview.lensCards.length}
+  searchIndex={searchIndex}
+>
+  <LensHeader
+    ringLabel={lens?.ringLabel ?? 'Ring 3B'}
+    title={lens?.title ?? 'Figures Behind & Power Networks'}
+    thesis={thesis}
+    paper={lens?.paper ?? 'Paper VII'}
+    views={[
+      'v_key_figures',
+      'v_figure_relationships',
+      'v_figure_stance_shifts',
+      'v_figure_agency_structure_panel'
+    ]}
+    status="live"
+    stepId="P12.10"
+  />
+
+  <LensKpiStrip items={kpis} />
+
+  <PeopleHeroDeck client:load data={people} />
+
+  <PeopleBelowFoldDeck client:visible data={people} />
+
+  <CounterEvidenceDrawer bullets={caveats} scopeNotice={m.goldwaterRuleNotice} />
+
+  <LensFooterNav prev={adjacent.prev} next={adjacent.next} />
+</HudLayout>
