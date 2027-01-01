@@ -1538,5 +1538,122 @@
       "ROADMAP.md"
     ],
     "user_override_applied": false
+  },
+  {
+    "step_id": "P12.14",
+    "phase": 12,
+    "recorded_at": "2027-01-01T16:04:00Z",
+    "question_id": "P12.14-Q1",
+    "topic": "Single Lossless Dictionary-Interned <= 256 KB Route Slice, 679-Row Market Partition, 456-Row Saturation Grouping & Client-Recomputed SMAA/CES vs. Sharding",
+    "question": "How should Lens 13 (/lens/13-saas-apocalypse) deliver all 679 v_saas_market_panel rows, 456 v_ai_micro_saas_saturation_panel rows, 9 v_post_ai_archetypes + 54 analogs, 31 v_software_saas_forecast_scorecard rows, 9 P11.* findings, 16 milestones, 2 mechanisms, and full equilibrium/SMAA/CES/congestion analytics within <= 256,000 B while keeping packages/cli/src/db-builder.ts untouched at 86 SQL / 87 JSON views?",
+    "options": [
+      "(Recommended) Keep db-builder.ts untouched (86 SQL / 87 JSON views) and keep LENSES[12] (13-saas-apocalypse) primaryViews[0] === 'v_saas_market_panel' (679 rows stable in Overview) while flipping status: 'live'. Reuse analyzeSaasApocalypse(DIST_DB_PATH) and scoreForecasts(DIST_DB_PATH).softwareSaasSlice plus read-only bun:sqlite queries (closed in finally) to emit ONE lossless, dictionary-interned static slice apps/playground/src/data/generated/saas-apocalypse.json (verified dry-run 221,706 B = 86.60% of 256,000 B, 34,294 B headroom): 40 issuers, 283 annualPanel joined 1:1 with 267 regular benchmarks (preserving ZI -> GTM, 0/283 drift), 101 quarterlyPanel, 15 cohortIndexes, 13 verbatim pricingPivots, 93 saturationSeries (456 rows), 9 verbatim archetypes + 54 analogs, 31 forecasts, 9 P11.* findings, 16 milestones, 2 mechanisms, and trimmed analysis slice (omitting client-recomputable CES/congestion/SMAA/Pareto/profiles/pivots).",
+      "Shard Ring 2D datasets into runtime public/data/saas-apocalypse/*.json files (unnecessary fetch complexity and offline failure modes when the full lossless single slice fits at 86.60% of budget with 34,294 B headroom).",
+      "Drop quarterly/benchmark/forecast rows or truncate archetype, pricing-pivot, or finding prose to squeeze under budget."
+    ],
+    "recommended_option": "(Recommended) Keep db-builder.ts untouched (86 SQL / 87 JSON views) and keep LENSES[12] (13-saas-apocalypse) primaryViews[0] === 'v_saas_market_panel' (679 rows stable in Overview) while flipping status: 'live'. Reuse analyzeSaasApocalypse(DIST_DB_PATH) and scoreForecasts(DIST_DB_PATH).softwareSaasSlice plus read-only bun:sqlite queries (closed in finally) to emit ONE lossless, dictionary-interned static slice apps/playground/src/data/generated/saas-apocalypse.json (verified dry-run 221,706 B = 86.60% of 256,000 B, 34,294 B headroom): 40 issuers, 283 annualPanel joined 1:1 with 267 regular benchmarks (preserving ZI -> GTM, 0/283 drift), 101 quarterlyPanel, 15 cohortIndexes, 13 verbatim pricingPivots, 93 saturationSeries (456 rows), 9 verbatim archetypes + 54 analogs, 31 forecasts, 9 P11.* findings, 16 milestones, 2 mechanisms, and trimmed analysis slice (omitting client-recomputable CES/congestion/SMAA/Pareto/profiles/pivots).",
+    "chosen_option": "(Recommended) Keep db-builder.ts untouched (86 SQL / 87 JSON views) and keep LENSES[12] (13-saas-apocalypse) primaryViews[0] === 'v_saas_market_panel' (679 rows stable in Overview) while flipping status: 'live'. Reuse analyzeSaasApocalypse(DIST_DB_PATH) and scoreForecasts(DIST_DB_PATH).softwareSaasSlice plus read-only bun:sqlite queries (closed in finally) to emit ONE lossless, dictionary-interned static slice apps/playground/src/data/generated/saas-apocalypse.json (verified dry-run 221,706 B = 86.60% of 256,000 B, 34,294 B headroom): 40 issuers, 283 annualPanel joined 1:1 with 267 regular benchmarks (preserving ZI -> GTM, 0/283 drift), 101 quarterlyPanel, 15 cohortIndexes, 13 verbatim pricingPivots, 93 saturationSeries (456 rows), 9 verbatim archetypes + 54 analogs, 31 forecasts, 9 P11.* findings, 16 milestones, 2 mechanisms, and trimmed analysis slice (omitting client-recomputable CES/congestion/SMAA/Pareto/profiles/pivots).",
+    "rationale": "Partitioning v_saas_market_panel cleanly (283 + 101 + 267 + 15 + 13 = 679) eliminates repeated issuer strings and redundant boilerplate benchmark overlay notes, grouping 456 saturation rows into 93 series compresses them to 12.9 KB, and recomputing SMAA/CES/Pareto/profiles client-side trims ~20.6 KB — leaving 34,294 B of headroom below 256,000 B with zero dropped rows and honoring db-builder.ts's locked 86/87 view contract.",
+    "reversibility": "moderate",
+    "affected_files": [
+      "apps/playground/src/data/builders/saas-apocalypse.ts",
+      "apps/playground/scripts/build-data.ts",
+      "apps/playground/src/config/lenses.ts"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P12.14",
+    "phase": 12,
+    "recorded_at": "2027-01-01T16:04:00Z",
+    "question_id": "P12.14-Q2",
+    "topic": "Anti-Pooling, PLTR Single-Issuer Outlier Isolation, Method-Discriminator Guards, NDR Retirement Transparency & Non-Investment-Advice Notice",
+    "question": "How should saas-apocalypse.ts and saas-apocalypse-engine.ts prevent naive cross-cohort/cross-method pooling, isolate the PLTR single-issuer outlier, expose NDR selective retirement, keep saturation dimensions disjoint, and enforce non-investment-advice hygiene?",
+    "options": [
+      "(Recommended) Mechanically enforce all 7 Ring 2D invariants: pooledSaasEquilibriumScore === null & ZERO_CROSS_HORIZON_GRAND_MEAN; ex_PLTR default with opt-in PLTR + 4 desktop/EDA + 5 exited controls; strict method-discriminator separation (exact_disclosed NDR, gaap_implied_gm_adjusted CAC, forward NTM excl. 7 trailing_ltm, 2023 spanning isolated); explicit n=4 underpowered paired NDR & 8 sub-100% contraction rows; disjoint saturation dimensions with negative signed polarity preserved; thin_ai_wrapper_crud_control (#9/9 100%, 1/6 vs 30/48) + tied [5,5,3,4] disclosure + H1-H5/CE1-CE6 + NON_INVESTMENT_ADVICE_NOTICE; and honest 590/594 (4 WAF/JS null) SHA transparency.",
+      "Pool PLTR into non-seat medians, blend trailing_ltm/survey CAC/retired NDR into single unsegmented series, plot disjoint saturation dimensions on one raw axis, or omit the non-investment-advice notice."
+    ],
+    "recommended_option": "(Recommended) Mechanically enforce all 7 Ring 2D invariants: pooledSaasEquilibriumScore === null & ZERO_CROSS_HORIZON_GRAND_MEAN; ex_PLTR default with opt-in PLTR + 4 desktop/EDA + 5 exited controls; strict method-discriminator separation (exact_disclosed NDR, gaap_implied_gm_adjusted CAC, forward NTM excl. 7 trailing_ltm, 2023 spanning isolated); explicit n=4 underpowered paired NDR & 8 sub-100% contraction rows; disjoint saturation dimensions with negative signed polarity preserved; thin_ai_wrapper_crud_control (#9/9 100%, 1/6 vs 30/48) + tied [5,5,3,4] disclosure + H1-H5/CE1-CE6 + NON_INVESTMENT_ADVICE_NOTICE; and honest 590/594 (4 WAF/JS null) SHA transparency.",
+    "chosen_option": "(Recommended) Mechanically enforce all 7 Ring 2D invariants: pooledSaasEquilibriumScore === null & ZERO_CROSS_HORIZON_GRAND_MEAN; ex_PLTR default with opt-in PLTR + 4 desktop/EDA + 5 exited controls; strict method-discriminator separation (exact_disclosed NDR, gaap_implied_gm_adjusted CAC, forward NTM excl. 7 trailing_ltm, 2023 spanning isolated); explicit n=4 underpowered paired NDR & 8 sub-100% contraction rows; disjoint saturation dimensions with negative signed polarity preserved; thin_ai_wrapper_crud_control (#9/9 100%, 1/6 vs 30/48) + tied [5,5,3,4] disclosure + H1-H5/CE1-CE6 + NON_INVESTMENT_ADVICE_NOTICE; and honest 590/594 (4 WAF/JS null) SHA transparency.",
+    "rationale": "Replicates P11.08's exact ex_PLTR / method-discriminator / anti-pooling safeguards, P11.09's ZERO_CROSS_HORIZON_GRAND_MEAN and honest null-SHA transparency, and AGENTS.md §4's non-investment-advice rule directly inside Lens 13.",
+    "reversibility": "easy",
+    "affected_files": [
+      "apps/playground/src/data/builders/saas-apocalypse.ts",
+      "apps/playground/src/features/saas-apocalypse/saas-apocalypse-engine.ts"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P12.14",
+    "phase": 12,
+    "recorded_at": "2027-01-01T16:04:00Z",
+    "question_id": "P12.14-Q3",
+    "topic": "Zero-DOM Pure-TS Client Archetype Weight-Slider Scorer, SMAA Simplex, CES/Congestion Simulator & SQL-Exact Unpacker Engine",
+    "question": "How should Lens 13 deliver interactive 4-weight post-AI archetype scoring, live N=969 SMAA simplex checks, CES/Baumol & attention-congestion sliders, filtered issuer stats, and 0-mismatch SQL unpacking without importing SQLite or CLI code into client chunks?",
+    "options": [
+      "(Recommended) Build zero-DOM pure TS apps/playground/src/features/saas-apocalypse/saas-apocalypse-engine.ts (<= 1e-6 parity with packages/cli/src/saas-apocalypse.ts, zero SQLite/CLI/React imports) implementing exact SQL-parity unpackers (0/283 drift via symmetric round-half-away-from-zero), live 4-weight archetype slider scorer (CANONICAL_PROFILES, scoreArchetypesWithWeights, computeSpearmanRho, computeKendallTau, computeParetoFrontier, runSimplexWeightSweep N=969), live computeCesValueShare & computeAttentionCongestionCac simulators, live computeMannWhitneyU cohort stats, filter/sort/pagination/RFC-4180 CSV builders across 4 explorer tabs (panel, pivots, saturation, forecasts), and cross-lens deep links (/lens/04-timeline & /lens/12-software-history).",
+      "Ship static pre-computed archetype rankings only without live client-side weight sliders, SMAA simplex, CES/congestion simulation, or live cohort stats."
+    ],
+    "recommended_option": "(Recommended) Build zero-DOM pure TS apps/playground/src/features/saas-apocalypse/saas-apocalypse-engine.ts (<= 1e-6 parity with packages/cli/src/saas-apocalypse.ts, zero SQLite/CLI/React imports) implementing exact SQL-parity unpackers (0/283 drift via symmetric round-half-away-from-zero), live 4-weight archetype slider scorer (CANONICAL_PROFILES, scoreArchetypesWithWeights, computeSpearmanRho, computeKendallTau, computeParetoFrontier, runSimplexWeightSweep N=969), live computeCesValueShare & computeAttentionCongestionCac simulators, live computeMannWhitneyU cohort stats, filter/sort/pagination/RFC-4180 CSV builders across 4 explorer tabs (panel, pivots, saturation, forecasts), and cross-lens deep links (/lens/04-timeline & /lens/12-software-history).",
+    "chosen_option": "(Recommended) Build zero-DOM pure TS apps/playground/src/features/saas-apocalypse/saas-apocalypse-engine.ts (<= 1e-6 parity with packages/cli/src/saas-apocalypse.ts, zero SQLite/CLI/React imports) implementing exact SQL-parity unpackers (0/283 drift via symmetric round-half-away-from-zero), live 4-weight archetype slider scorer (CANONICAL_PROFILES, scoreArchetypesWithWeights, computeSpearmanRho, computeKendallTau, computeParetoFrontier, runSimplexWeightSweep N=969), live computeCesValueShare & computeAttentionCongestionCac simulators, live computeMannWhitneyU cohort stats, filter/sort/pagination/RFC-4180 CSV builders across 4 explorer tabs (panel, pivots, saturation, forecasts), and cross-lens deep links (/lens/04-timeline & /lens/12-software-history).",
+    "rationale": "Zero-DOM pure TS keeps saas-apocalypse.json lean (221,706 B), powers real-time client-side archetype weighting, CES/congestion curves, and filtered cohort tests, and enables exact <= 1e-6 CLI parity testing under bun test.",
+    "reversibility": "easy",
+    "affected_files": [
+      "apps/playground/src/features/saas-apocalypse/saas-apocalypse-engine.ts",
+      "apps/playground/src/features/saas-apocalypse/PostAiArchetypesLab.tsx",
+      "apps/playground/src/features/saas-apocalypse/MicroSaasSaturationDeck.tsx",
+      "apps/playground/test/saas-apocalypse-lens.test.ts"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P12.14",
+    "phase": 12,
+    "recorded_at": "2027-01-01T16:04:00Z",
+    "question_id": "P12.14-Q4",
+    "topic": "5-Band Obsidian Telemetry HUD Layout, 4 URL-Synced Sub-Tabs (panel|pivots|saturation|archetypes) & Copy-Density Contract",
+    "question": "How should /lens/13-saas-apocalypse organize every Ring 2D panel mandated by ROADMAP.md (P12.14) and SPEC.md §15.1 (Lens 13) inside DESIGN_SYSTEM.md §6.2's 5-band anatomy and §7 copy budgets?",
+    "options": [
+      "(Recommended) Ship apps/playground/src/pages/lens/13-saas-apocalypse.astro + apps/playground/src/features/saas-apocalypse/ obeying DESIGN_SYSTEM.md §6.2 & §7: Band 1 LensHeader (21-word thesis <= 22 words), Band 2 4-card LensKpiStrip, Band 3 SaasApocalypseHeroDeck.tsx (client:load, heightPx={420}) with persistent URL-synced 4-sub-tab bar (?section=panel|pivots|saturation|archetypes) and 4 chart modes per tab, Band 3-4 SaasApocalypseBelowFoldDeck.tsx (client:visible, synced via URL + saas:section-change, saas:issuer-select, saas:saturation-select, saas:archetype-select) housing PublicSaasPanelDeck, PricingPivotsDeck, MicroSaasSaturationDeck, PostAiArchetypesLab, and SaasExplorerTable (30/page, <= 15-word cells, 4 tabs, CSV export, cross-lens deep links), Band 5 5-bullet [Caveat] -> [Anchor] -> [Impact] CounterEvidenceDrawer + nonInvestmentAdviceNotice, and LensFooterNav (prev: 12 Software /lens/12-software-history, next: 14 Synthesis /lens/14-synthesis).",
+      "Hydrate all four sub-tabs simultaneously via client:load (bloats initial hydration and causes CLS)."
+    ],
+    "recommended_option": "(Recommended) Ship apps/playground/src/pages/lens/13-saas-apocalypse.astro + apps/playground/src/features/saas-apocalypse/ obeying DESIGN_SYSTEM.md §6.2 & §7: Band 1 LensHeader (21-word thesis <= 22 words), Band 2 4-card LensKpiStrip, Band 3 SaasApocalypseHeroDeck.tsx (client:load, heightPx={420}) with persistent URL-synced 4-sub-tab bar (?section=panel|pivots|saturation|archetypes) and 4 chart modes per tab, Band 3-4 SaasApocalypseBelowFoldDeck.tsx (client:visible, synced via URL + saas:section-change, saas:issuer-select, saas:saturation-select, saas:archetype-select) housing PublicSaasPanelDeck, PricingPivotsDeck, MicroSaasSaturationDeck, PostAiArchetypesLab, and SaasExplorerTable (30/page, <= 15-word cells, 4 tabs, CSV export, cross-lens deep links), Band 5 5-bullet [Caveat] -> [Anchor] -> [Impact] CounterEvidenceDrawer + nonInvestmentAdviceNotice, and LensFooterNav (prev: 12 Software /lens/12-software-history, next: 14 Synthesis /lens/14-synthesis).",
+    "chosen_option": "(Recommended) Ship apps/playground/src/pages/lens/13-saas-apocalypse.astro + apps/playground/src/features/saas-apocalypse/ obeying DESIGN_SYSTEM.md §6.2 & §7: Band 1 LensHeader (21-word thesis <= 22 words), Band 2 4-card LensKpiStrip, Band 3 SaasApocalypseHeroDeck.tsx (client:load, heightPx={420}) with persistent URL-synced 4-sub-tab bar (?section=panel|pivots|saturation|archetypes) and 4 chart modes per tab, Band 3-4 SaasApocalypseBelowFoldDeck.tsx (client:visible, synced via URL + saas:section-change, saas:issuer-select, saas:saturation-select, saas:archetype-select) housing PublicSaasPanelDeck, PricingPivotsDeck, MicroSaasSaturationDeck, PostAiArchetypesLab, and SaasExplorerTable (30/page, <= 15-word cells, 4 tabs, CSV export, cross-lens deep links), Band 5 5-bullet [Caveat] -> [Anchor] -> [Impact] CounterEvidenceDrawer + nonInvestmentAdviceNotice, and LensFooterNav (prev: 12 Software /lens/12-software-history, next: 14 Synthesis /lens/14-synthesis).",
+    "rationale": "Mirrors the proven P12.07-P12.13 hybrid hero/below-fold architecture, keeps initial paint lean (1 client:load hero island, rest client:visible, fixed min-height containers), covers every panel mandated by SPEC.md §15.1 Lens 13 and P11.08-P11.09, and satisfies DESIGN_SYSTEM.md §7 copy budgets.",
+    "reversibility": "easy",
+    "affected_files": [
+      "apps/playground/src/pages/lens/13-saas-apocalypse.astro",
+      "apps/playground/src/features/saas-apocalypse/url-state.ts",
+      "apps/playground/src/features/saas-apocalypse/SaasApocalypseHeroDeck.tsx",
+      "apps/playground/src/features/saas-apocalypse/PublicSaasPanelDeck.tsx",
+      "apps/playground/src/features/saas-apocalypse/PricingPivotsDeck.tsx",
+      "apps/playground/src/features/saas-apocalypse/MicroSaasSaturationDeck.tsx",
+      "apps/playground/src/features/saas-apocalypse/PostAiArchetypesLab.tsx",
+      "apps/playground/src/features/saas-apocalypse/SaasExplorerTable.tsx",
+      "apps/playground/src/features/saas-apocalypse/SaasApocalypseBelowFoldDeck.tsx"
+    ],
+    "user_override_applied": false
+  },
+  {
+    "step_id": "P12.14",
+    "phase": 12,
+    "recorded_at": "2027-01-01T16:04:00Z",
+    "question_id": "P12.14-Q5",
+    "topic": "Analyzer Parity, <= 1e-6 SMAA/CES/Stats Math Parity, Exact Unpacker Parity, Anti-Pooling Hygiene & Payload-Budget Test Contract",
+    "question": "Which mechanical automated tests should guard P12.14 against drift across analyzeSaasApocalypse, scoreForecasts().softwareSaasSlice, SQLite unpacker parity, SMAA/CES/MW-U math parity, anti-pooling/outlier rules, provenance counts, and payload budget bloat?",
+    "options": [
+      "(Recommended) Add apps/playground/test/saas-apocalypse-lens.test.ts locking LENSES[12] (13-saas-apocalypse) status === 'live' / primaryViews[0] === 'v_saas_market_panel' / LENSES.length === 15, exact live SQLite + analyzeSaasApocalypse(DIST_DB_PATH) + scoreForecasts(DIST_DB_PATH).softwareSaasSlice parity across all counts and 590/594 (4 honest null SHAs) provenance, 0-mismatch SQL unpackers (283+101+15+13+456), <= 1e-6 math parity (computeCesValueShare, computeAttentionCongestionCac, computeParetoFrontier, runSimplexWeightSweep N=969, 6 CANONICAL_PROFILES, computeSpearmanRho, computeKendallTau, computeMannWhitneyU), pooledSaasEquilibriumScore === null, pairedTestUnderpowered === true, saas-apocalypse.json <= 256,000 B in mkdtempSync & live output, 0 FORBIDDEN_PATTERNS hits, non-empty nonInvestmentAdviceNotice, pure slider/filter/sort/CSV/deep-link unit tests, and zero drift in db-builder.ts, DESIGN_SYSTEM.md, data/, packages/, content/, and ../portfolio.",
+      "Rely solely on astro build smoke checks without SMAA/CES/stats parity, SQL unpacker parity, anti-pooling locks, or payload-budget guards."
+    ],
+    "recommended_option": "(Recommended) Add apps/playground/test/saas-apocalypse-lens.test.ts locking LENSES[12] (13-saas-apocalypse) status === 'live' / primaryViews[0] === 'v_saas_market_panel' / LENSES.length === 15, exact live SQLite + analyzeSaasApocalypse(DIST_DB_PATH) + scoreForecasts(DIST_DB_PATH).softwareSaasSlice parity across all counts and 590/594 (4 honest null SHAs) provenance, 0-mismatch SQL unpackers (283+101+15+13+456), <= 1e-6 math parity (computeCesValueShare, computeAttentionCongestionCac, computeParetoFrontier, runSimplexWeightSweep N=969, 6 CANONICAL_PROFILES, computeSpearmanRho, computeKendallTau, computeMannWhitneyU), pooledSaasEquilibriumScore === null, pairedTestUnderpowered === true, saas-apocalypse.json <= 256,000 B in mkdtempSync & live output, 0 FORBIDDEN_PATTERNS hits, non-empty nonInvestmentAdviceNotice, pure slider/filter/sort/CSV/deep-link unit tests, and zero drift in db-builder.ts, DESIGN_SYSTEM.md, data/, packages/, content/, and ../portfolio.",
+    "chosen_option": "(Recommended) Add apps/playground/test/saas-apocalypse-lens.test.ts locking LENSES[12] (13-saas-apocalypse) status === 'live' / primaryViews[0] === 'v_saas_market_panel' / LENSES.length === 15, exact live SQLite + analyzeSaasApocalypse(DIST_DB_PATH) + scoreForecasts(DIST_DB_PATH).softwareSaasSlice parity across all counts and 590/594 (4 honest null SHAs) provenance, 0-mismatch SQL unpackers (283+101+15+13+456), <= 1e-6 math parity (computeCesValueShare, computeAttentionCongestionCac, computeParetoFrontier, runSimplexWeightSweep N=969, 6 CANONICAL_PROFILES, computeSpearmanRho, computeKendallTau, computeMannWhitneyU), pooledSaasEquilibriumScore === null, pairedTestUnderpowered === true, saas-apocalypse.json <= 256,000 B in mkdtempSync & live output, 0 FORBIDDEN_PATTERNS hits, non-empty nonInvestmentAdviceNotice, pure slider/filter/sort/CSV/deep-link unit tests, and zero drift in db-builder.ts, DESIGN_SYSTEM.md, data/, packages/, content/, and ../portfolio.",
+    "rationale": "Locks every Ring 2D regression/SMAA/CES/congestion formula, SQL round-half-away-from-zero unpacker rule, ex_PLTR/anti-pooling invariant, honest null-SHA provenance count, and <= 256,000 B budget ceiling mechanically in CI across future edits.",
+    "reversibility": "easy",
+    "affected_files": [
+      "apps/playground/src/features/saas-apocalypse/saas-apocalypse-engine.ts",
+      "apps/playground/test/saas-apocalypse-lens.test.ts",
+      "ROADMAP.md"
+    ],
+    "user_override_applied": false
   }
 ]
