@@ -23,6 +23,7 @@ import {
   LAYER_LABELS,
   LIFECYCLE_ORDER,
   REGIME_LABELS,
+  resolveDefaultSupplyMetric,
   SEGMENT_LABELS,
   SEGMENT_ORDER,
   SUPPLY_LAYER_ORDER,
@@ -129,10 +130,7 @@ export const SoftwareHistoryHeroDeck = ({ data }: SoftwareHistoryHeroDeckProps) 
   const cohortRows = useMemo(() => unpackCohort(data.cohort, data.dicts), [data])
   const revEvents = useMemo(() => unpackRevocationEvents(data.revocations, data.dicts), [data])
 
-  const defaultMetric =
-    seriesList.find((s) => s.metric_name === 'steam_games_released_annual')?.metric_name ??
-    seriesList[0]?.metric_name ??
-    ''
+  const defaultMetric = useMemo(() => resolveDefaultSupplyMetric(seriesList), [seriesList])
 
   const [section, setSection] = useState<SoftwareSection>('supply')
   const [supHero, setSupHero] = useState<SupHeroMode>('timeline')
@@ -160,6 +158,8 @@ export const SoftwareHistoryHeroDeck = ({ data }: SoftwareHistoryHeroDeckProps) 
       const detail = (event as CustomEvent<SupplySelectDetail>).detail
       if (detail?.metric && seriesList.some((s) => s.metric_name === detail.metric)) {
         setSelectedMetric(detail.metric)
+        setSupHero('timeline')
+        writeUrlParam('supHero', 'timeline', 'timeline')
       }
     }
     syncFromUrl()
@@ -219,10 +219,15 @@ export const SoftwareHistoryHeroDeck = ({ data }: SoftwareHistoryHeroDeckProps) 
               r.supply_layer === meta?.supply_layer
           )
           .sort((a, b) => a.period.localeCompare(b.period))
-        const isFlow = meta?.series_kind === 'annual_flow'
+        const isSnapshot = pts.length <= 1
+        const useBar = meta?.series_kind === 'annual_flow' || isSnapshot
+        const spanLabel =
+          pts.length > 1
+            ? `${meta?.minPeriod ?? ''}–${meta?.maxPeriod ?? ''}, ${pts.length} pts`
+            : `single-period snapshot (${meta?.minPeriod ?? ''})`
         return {
           title: `${meta?.registry_source ?? 'supply'} · ${meta?.metric_name ?? ''}`,
-          subtitle: `Isolated ${meta?.series_kind ?? ''} in ${LAYER_LABELS[meta?.supply_layer ?? ''] ?? ''} (never pooled across layers).`,
+          subtitle: `Isolated ${meta?.series_kind ?? ''} (${spanLabel}) in ${LAYER_LABELS[meta?.supply_layer ?? ''] ?? ''} (never pooled across layers).`,
           sourceBadge: 'v_software_supply_series',
           csvFilename: `lens12-supply-${meta?.metric_name ?? 'series'}.csv`,
           csvRows: pts.map((p) => ({
@@ -252,14 +257,15 @@ export const SoftwareHistoryHeroDeck = ({ data }: SoftwareHistoryHeroDeckProps) 
             series: [
               {
                 name: meta?.metric_name ?? 'value',
-                type: isFlow ? 'bar' : 'line',
+                type: useBar ? 'bar' : 'line',
+                barMaxWidth: isSnapshot ? 72 : undefined,
                 data: pts.map((p) => ({
                   value: p.value,
                   itemStyle: { color: RISK_COLORS[p.truncation_risk_class] ?? '#22d3ee' }
                 })),
                 lineStyle: { color: '#22d3ee', width: 2 },
                 itemStyle: { color: '#22d3ee' },
-                areaStyle: isFlow ? undefined : { color: 'rgba(34,211,238,0.12)' },
+                areaStyle: useBar ? undefined : { color: 'rgba(34,211,238,0.12)' },
                 symbolSize: 6
               }
             ]
@@ -950,7 +956,18 @@ export const SoftwareHistoryHeroDeck = ({ data }: SoftwareHistoryHeroDeckProps) 
     data
   ])
 
-  const ring2cSeries = useMemo(() => seriesList.filter((s) => !s.is_ring2d_funnel), [seriesList])
+  const ring2cMulti = useMemo(() => seriesList.filter((s) => !s.is_ring2d_funnel && s.pointCount > 1), [seriesList])
+  const ring2cSnapshots = useMemo(
+    () => seriesList.filter((s) => !s.is_ring2d_funnel && s.pointCount <= 1),
+    [seriesList]
+  )
+  const ring2dMulti = useMemo(() => seriesList.filter((s) => s.is_ring2d_funnel && s.pointCount > 1), [seriesList])
+  const ring2dSnapshots = useMemo(() => seriesList.filter((s) => s.is_ring2d_funnel && s.pointCount <= 1), [seriesList])
+
+  const formatSeriesOption = (s: (typeof seriesList)[number]): string =>
+    `${s.registry_source} · ${s.metric_name} (${
+      s.pointCount > 1 ? `${s.minPeriod}–${s.maxPeriod}, ${s.pointCount} pts` : `${s.minPeriod} snapshot`
+    })`
 
   return (
     <section className="flex flex-col gap-3" aria-label="Lens 12 hero observatory">
@@ -1042,21 +1059,33 @@ export const SoftwareHistoryHeroDeck = ({ data }: SoftwareHistoryHeroDeckProps) 
             value={selectedMetric}
             onChange={(e) => handleMetricChange(e.target.value)}
           >
-            <optgroup label="Ring 2C (54 primary series)">
-              {ring2cSeries.map((s) => (
+            <optgroup label={`Ring 2C Time Series (${ring2cMulti.length})`}>
+              {ring2cMulti.map((s) => (
                 <option key={s.key} value={s.metric_name}>
-                  {s.registry_source} · {s.metric_name} ({s.pointCount} pts)
+                  {formatSeriesOption(s)}
                 </option>
               ))}
             </optgroup>
-            <optgroup label="Ring 2D Cross-Ref (75 P11.03 funnel series)">
-              {seriesList
-                .filter((s) => s.is_ring2d_funnel)
-                .map((s) => (
-                  <option key={s.key} value={s.metric_name}>
-                    {s.registry_source} · {s.metric_name} ({s.pointCount} pts)
-                  </option>
-                ))}
+            <optgroup label={`Ring 2C Single-Period Snapshots (${ring2cSnapshots.length})`}>
+              {ring2cSnapshots.map((s) => (
+                <option key={s.key} value={s.metric_name}>
+                  {formatSeriesOption(s)}
+                </option>
+              ))}
+            </optgroup>
+            <optgroup label={`Ring 2D Funnel Time Series (${ring2dMulti.length})`}>
+              {ring2dMulti.map((s) => (
+                <option key={s.key} value={s.metric_name}>
+                  {formatSeriesOption(s)}
+                </option>
+              ))}
+            </optgroup>
+            <optgroup label={`Ring 2D Funnel Snapshots (${ring2dSnapshots.length})`}>
+              {ring2dSnapshots.map((s) => (
+                <option key={s.key} value={s.metric_name}>
+                  {formatSeriesOption(s)}
+                </option>
+              ))}
             </optgroup>
           </select>
           <span className="badge badge-outline badge-xs font-mono-tabular border-warning/40 text-warning">

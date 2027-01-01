@@ -5,6 +5,7 @@ import { OwnershipTrackerDeck } from './OwnershipTrackerDeck'
 import { SoftwareHistoryExplorerTable } from './SoftwareHistoryExplorerTable'
 import { SupplyCensusDeck } from './SupplyCensusDeck'
 import { SurvivalCurvesDeck } from './SurvivalCurvesDeck'
+import { DEFAULT_SUPPLY_METRIC } from './software-history-engine'
 import {
   type EventSelectDetail,
   MB_MODES,
@@ -30,7 +31,7 @@ export const SoftwareHistoryBelowFoldDeck = ({ data }: SoftwareHistoryBelowFoldD
   const [section, setSection] = useState<SoftwareSection>('supply')
   const [selectedLayer, setSelectedLayer] = useState('all')
   const [selectedRegistry, setSelectedRegistry] = useState('all')
-  const [selectedMetric, setSelectedMetric] = useState('steam_games_released_annual')
+  const [selectedMetric, setSelectedMetric] = useState(DEFAULT_SUPPLY_METRIC)
   const [jurisdictionFilter, setJurisdictionFilter] = useState('all')
   const [regimeFilter, setRegimeFilter] = useState('all')
   const [psi, setPsi] = useState<PsiParam>('1')
@@ -43,7 +44,7 @@ export const SoftwareHistoryBelowFoldDeck = ({ data }: SoftwareHistoryBelowFoldD
       setSection(readUrlParam(params, 'section', SOFTWARE_SECTIONS, 'supply'))
       setSelectedLayer(readFreeTextParam(params, 'layer', 'all'))
       setSelectedRegistry(readFreeTextParam(params, 'registry', 'all'))
-      setSelectedMetric(readFreeTextParam(params, 'metric', 'steam_games_released_annual'))
+      setSelectedMetric(readFreeTextParam(params, 'metric', DEFAULT_SUPPLY_METRIC))
       setJurisdictionFilter(readFreeTextParam(params, 'jurisdiction', 'all'))
       setRegimeFilter(readFreeTextParam(params, 'regime', 'all'))
       setPsi(readUrlParam(params, 'psi', PSI_VALUES, '1'))

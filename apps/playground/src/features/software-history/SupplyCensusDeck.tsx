@@ -2,6 +2,7 @@ import type { SoftwareHistoryPayload } from '@data/builders/software-history'
 import { useMemo, useState } from 'react'
 import {
   computeSupplyEraDeltas,
+  DEFAULT_SUPPLY_METRIC,
   LAYER_LABELS,
   SUPPLY_LAYER_ORDER,
   sourceArchiveHref,
@@ -50,6 +51,7 @@ export const SupplyCensusDeck = ({
   const activeSeries =
     filteredSeries.find((s) => s.metric_name === selectedMetric) ??
     seriesList.find((s) => s.metric_name === selectedMetric) ??
+    filteredSeries.find((s) => s.pointCount > 1) ??
     filteredSeries[0] ??
     seriesList[0]
 
@@ -68,7 +70,7 @@ export const SupplyCensusDeck = ({
 
   const pickMetric = (metricName: string, layer: string, registry: string): void => {
     onSelectSupply({ metric: metricName, layer, registry })
-    writeUrlParam('metric', metricName, '')
+    writeUrlParam('metric', metricName, DEFAULT_SUPPLY_METRIC)
     writeUrlParam('layer', layer, 'all')
     writeUrlParam('registry', registry, 'all')
     dispatchSoftwareSupplySelect({ metric: metricName, layer, registry })

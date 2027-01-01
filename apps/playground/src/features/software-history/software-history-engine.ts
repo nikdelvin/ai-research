@@ -31,6 +31,15 @@ export const INIT_REGIME_ORDER = [
 
 export const CURRENT_TIER_ORDER = ['offline_perpetual', 'drm_tethered', 'cloud_revocable'] as const
 
+export const DEFAULT_SUPPLY_METRIC = 'steam_gamalytic_games_released_annual'
+
+export const resolveDefaultSupplyMetric = (seriesList: readonly UnpackedSupplySeriesMeta[]): string =>
+  seriesList.find((s) => s.metric_name === DEFAULT_SUPPLY_METRIC)?.metric_name ??
+  seriesList.find((s) => !s.is_ring2d_funnel && s.pointCount > 1)?.metric_name ??
+  seriesList.find((s) => s.pointCount > 1)?.metric_name ??
+  seriesList[0]?.metric_name ??
+  ''
+
 export const SUPPLY_LAYER_ORDER = [
   'encyclopedic_archival_or_curated_census',
   'package_or_code_volume',

@@ -30,12 +30,14 @@ import {
   computePerpetualImmortalTimeSuite,
   computeSegmentSurvival,
   computeSupplyEraDeltas,
+  DEFAULT_SUPPLY_METRIC,
   EPOCH_ORDER,
   filterCohort,
   filterMilestones,
   filterRevocations,
   filterSupplyRows,
   INIT_REGIME_ORDER,
+  resolveDefaultSupplyMetric,
   roundHalfAwayFromZero,
   SEGMENT_ORDER,
   sourceArchiveHref,
@@ -330,6 +332,21 @@ describe('apps/playground P12.13 Lens 12 (/lens/12-software-history)', () => {
 
     expect(seriesList.length).toBe(129)
     expect(findings.length).toBe(10)
+
+    const defaultSeries = seriesList.find((s) => s.metric_name === DEFAULT_SUPPLY_METRIC)
+    expect(defaultSeries).toBeDefined()
+    expect(defaultSeries?.pointCount).toBe(24)
+    expect(defaultSeries?.minPeriod).toBe('2003')
+    expect(defaultSeries?.maxPeriod).toBe('2026')
+    expect(defaultSeries?.is_ring2d_funnel).toBe(false)
+    expect(resolveDefaultSupplyMetric(seriesList)).toBe(DEFAULT_SUPPLY_METRIC)
+
+    const withoutDefault = seriesList.filter((s) => s.metric_name !== DEFAULT_SUPPLY_METRIC)
+    expect(withoutDefault[0]?.pointCount).toBe(1)
+    const fallbackMetric = resolveDefaultSupplyMetric(withoutDefault)
+    const fallbackSeries = withoutDefault.find((s) => s.metric_name === fallbackMetric)
+    expect(fallbackSeries?.is_ring2d_funnel).toBe(false)
+    expect(fallbackSeries?.pointCount ?? 0).toBeGreaterThan(1)
 
     for (const graph of [buildMonetizationFlowLinks(cohortRows), buildOwnershipRatchetFlowLinks(cohortRows)]) {
       const left = new Set(graph.nodes.filter((n) => n.depth === 0).map((n) => n.name))
