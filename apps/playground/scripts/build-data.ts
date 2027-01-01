@@ -1,5 +1,6 @@
 import { existsSync, readdirSync, unlinkSync } from 'node:fs'
 import { join } from 'node:path'
+import { buildCognitionData } from '../src/data/builders/cognition.ts'
 import { buildCorporaData } from '../src/data/builders/corpora.ts'
 import { buildEconomicsData } from '../src/data/builders/economics.ts'
 import { buildLineageData } from '../src/data/builders/lineage.ts'
@@ -38,6 +39,7 @@ const main = (): void => {
   const trajectories = buildTrajectoriesData()
   const robotics = buildRoboticsData()
   const people = buildPeopleData()
+  const cognition = buildCognitionData()
 
   cleanStaleTimelineShards()
 
@@ -53,6 +55,7 @@ const main = (): void => {
     writeGeneratedSlice(GENERATED_DATA_DIR, 'trajectories.json', trajectories),
     writeGeneratedSlice(GENERATED_DATA_DIR, 'robotics.json', robotics),
     writeGeneratedSlice(GENERATED_DATA_DIR, 'people.json', people),
+    writeGeneratedSlice(GENERATED_DATA_DIR, 'cognition.json', cognition),
     ...timeline.shards.map((shard) =>
       writeGeneratedSlice(PUBLIC_TIMELINE_DATA_DIR, `sources-${shard.shardIndex}.json`, shard)
     )

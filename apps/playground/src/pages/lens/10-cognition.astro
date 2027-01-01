@@ -1,0 +1,121 @@
+---
+import CounterEvidenceDrawer, { type CounterEvidenceBullet } from '@components/CounterEvidenceDrawer.astro'
+import LensFooterNav from '@components/LensFooterNav.astro'
+import LensHeader from '@components/LensHeader.astro'
+import LensKpiStrip, { type KpiCardItem } from '@components/LensKpiStrip.astro'
+import { getAdjacentLenses, getLensBySlug } from '@config/lenses'
+import type { CognitionPayload } from '@data/builders/cognition'
+import type { OverviewPayload, SearchIndexPayload } from '@data/builders/overview'
+import cognitionJson from '@data/generated/cognition.json'
+import overviewJson from '@data/generated/overview.json'
+import searchIndexJson from '@data/generated/search-index.json'
+import { CognitionBelowFoldDeck } from '@features/cognition/CognitionBelowFoldDeck'
+import { CognitionHeroDeck } from '@features/cognition/CognitionHeroDeck'
+import HudLayout from '@layouts/HudLayout.astro'
+
+const overview = overviewJson as unknown as OverviewPayload
+const searchIndex = searchIndexJson as unknown as SearchIndexPayload
+const cognition = cognitionJson as unknown as CognitionPayload
+const lens = getLensBySlug('10-cognition')
+const adjacent = getAdjacentLenses('/lens/10-cognition')
+const m = cognition.meta
+const er = cognition.analysis.evolutionaryRecency
+const bw = cognition.analysis.bandwidthAtlas
+
+const kpis: readonly KpiCardItem[] = [
+  {
+    label: 'Inverse-Moravec Gradient',
+    value: `rho = +${er.spearmanMid.toFixed(4)}`,
+    subLabel: `${m.subsystemCount} subsystems · ${er.onsetSpanOrdersOfMagnitude.toFixed(2)} OOM · perm p=${er.exactPermutation.oneSidedP.toFixed(4)}`,
+    sourceTag: 'v_brain_subsystems',
+    accent: 'primary'
+  },
+  {
+    label: 'Symbolic vs Latency/Power',
+    value: `${Math.round(bw.unitBounds.bitsPerSec.minRatio ?? 0)}×–${Math.round(bw.unitBounds.bitsPerSec.maxRatio ?? 0).toLocaleString('en-US')}×`,
+    subLabel: `5-21× human TTFT · ${bw.powerWattsRow.siliconOverHumanPowerPenaltyX}× GPU power tax`,
+    sourceTag: 'v_human_ai_bandwidth',
+    accent: 'secondary'
+  },
+  {
+    label: 'Genomic Compression',
+    value: '1.15e5–2.6e7×',
+    subLabel: '763.8 MB DNA vs 88–656 TB connectome',
+    sourceTag: 'P8.03',
+    accent: 'accent'
+  },
+  {
+    label: 'Prosthetics & BCI Ledger',
+    value: `${m.rctPositiveCount}+ / ${m.rctNegativeCount}- · ${m.forecastCount} fcst`,
+    subLabel: `+133% tutor vs -38.8pp illusion · ${m.quarantinedSourceCount} quarantined`,
+    sourceTag: 'v_cognition_forecast_scorecard',
+    accent: 'warning'
+  }
+]
+
+const caveats: readonly CounterEvidenceBullet[] = [
+  {
+    label: 'Small-n & polarity overlap',
+    anchor: `n=12; physical_actuation_flag matches 6/6 human_dominant (R^2=${(er.ols2FactorOnsetAndPhysical?.r2 ?? 0).toFixed(4)} -> strict 4-row ${(er.ols2FactorStrictMotorSensitivity?.r2 ?? 0).toFixed(4)}, p=${(er.ols2FactorStrictMotorSensitivity?.pValues[2] ?? 0).toFixed(4)})`,
+    impact: `Exact ${er.exactPermutation.totalPerms.toLocaleString('en-US')} perm (p1=${er.exactPermutation.oneSidedP.toFixed(4)}) & LOO [${er.leaveOneOut.minRho.toFixed(4)}, ${er.leaveOneOut.maxRho.toFixed(4)}] bound but do not eliminate small-n risk.`
+  },
+  {
+    label: 'Feedforward sensory & MoE inversions',
+    anchor: '210 Myr auditory & 60 Myr vision mixed; MoE 13.7-37.0 bits/J GPU-TGP vs 1.96 speech',
+    impact: 'Digitization erodes ancient passive sensing, while GPU-TGP excludes host CPU/DRAM/PUE overhead.'
+  },
+  {
+    label: 'Serving-scale, cache & QWERTY caveats',
+    anchor: `DeepSeek 56.3% KV-cache inflates 2.29×; typing 25× = QWERTY; 0/${m.pricingPerfTotalRows.toLocaleString('en-US')} live pricing speed`,
+    impact: 'Always separate per-user, 1-GPU, and 8-GPU scales; typing != 3D tactile dexterity.'
+  },
+  {
+    label: 'Plasticity & multimodal exposure bounds',
+    anchor: 'Retinal waves, cross-modal V1, SAYCam 61 h & ~10^15-bit sensory stream',
+    impact: 'DNA is a generative wiring program, not weights; FOXP2 recent sweep refuted (Atkinson 2018).'
+  },
+  {
+    label: 'Verification-rate split & literature quarantine',
+    anchor: `9+/9- RCTs (Vaccaro g=-0.23); ${m.quarantinedSourceCount} EoC/retracted/preprint works quarantined; #4966 WAF null-SHA`,
+    impact: 'Interface forcing functions govern atrophy; zero fake g->% conversions or retracted citations.'
+  }
+]
+
+const thesis =
+  'Across 12 neural subsystems (5.02 OOM, rho=+0.7866, p=0.0022), silicon outpaces symbolic throughput 3x-10,134x while losing latency, power, and unguarded RCTs.'
+---
+
+<HudLayout
+  title={`${lens?.shortTitle ?? '10 Cognition'} · ${lens?.title ?? 'Modular Brains & Cognitive Prosthetics'} — AI Research Observatory`}
+  description={lens?.hook ?? '12 neural subsystems, Inverse-Moravec test, human–AI bandwidth, and 18 RCTs.'}
+  ringLabel={lens?.ringLabel ?? 'Ring 3C'}
+  activeTitle={lens?.shortTitle ?? '10 Cognition'}
+  totalRows={overview.totalRows}
+  lensCount={overview.lensCards.length}
+  searchIndex={searchIndex}
+>
+  <LensHeader
+    ringLabel={lens?.ringLabel ?? 'Ring 3C'}
+    title={lens?.title ?? 'Modular Brains & Cognitive Prosthetics'}
+    thesis={thesis}
+    paper={lens?.paper ?? 'Paper VIII'}
+    views={[
+      'v_brain_subsystems',
+      'v_human_ai_bandwidth',
+      'v_cognition_inverse_moravec_panel',
+      'v_cognition_forecast_scorecard'
+    ]}
+    status="live"
+    stepId="P12.11"
+  />
+
+  <LensKpiStrip items={kpis} />
+
+  <CognitionHeroDeck client:load data={cognition} />
+
+  <CognitionBelowFoldDeck client:visible data={cognition} />
+
+  <CounterEvidenceDrawer bullets={caveats} scopeNotice={m.neurobiologicalPrecisionNotice} />
+
+  <LensFooterNav prev={adjacent.prev} next={adjacent.next} />
+</HudLayout>

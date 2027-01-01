@@ -208,7 +208,7 @@ export const LENSES: readonly LensEntry[] = [
     ringLabel: 'Ring 3C',
     paper: 'Paper VIII',
     stepId: 'P12.11',
-    status: 'planned',
+    status: 'live',
     hook: '12 neural subsystems, Inverse-Moravec test, human–AI bandwidth, and 18 RCTs.',
     primaryViews: ['v_brain_subsystems', 'v_human_ai_bandwidth', 'v_cognition_inverse_moravec_panel'],
     featureDir: 'src/features/cognition/'
