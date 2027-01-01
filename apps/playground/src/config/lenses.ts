@@ -253,7 +253,7 @@ export const LENSES: readonly LensEntry[] = [
     ringLabel: 'Ring 2D',
     paper: 'Paper XI',
     stepId: 'P12.14',
-    status: 'planned',
+    status: 'live',
     hook: '679 SaaS market rows, micro-SaaS saturation, and 9 scored builder archetypes.',
     primaryViews: ['v_saas_market_panel', 'v_ai_micro_saas_saturation_panel', 'v_saas_equilibrium_panel'],
     featureDir: 'src/features/saas-apocalypse/'
